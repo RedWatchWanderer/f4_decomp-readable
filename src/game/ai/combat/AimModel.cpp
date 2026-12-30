@@ -33,9 +33,9 @@ void BSResource_Streamer_RescheduleEntry_NiNode(void* table, RegistryItem* item,
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool AimModel_lambda_3917b636_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool AimModel_lambda_3917b636_operator_call(const RegistryKey* key, RegistryItem* const& aHandle)
 {
-    RegistryItem* entry = item;
+    RegistryItem* entry = aHandle;
     if (entry) {
         BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB->table, entry, key->id);
     }
@@ -56,10 +56,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool AimModel_lambda_4b841932_operator_call(void* context, Entry** item)
+bool AimModel_lambda_4b841932_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -275,17 +275,17 @@ void AimModel::ApplyShotRecoil() {
   if (actor->gunStateValue() != Sighted &&
       actor->gunStateValue() != FireSighted)
     amount *= hipFireMultiplier;
-  NiPoint2 offset = targetRecoilHead;
+  NiPoint2 totalRecoilRad = targetRecoilHead;
   float radians = amount * DEG_TO_RAD_AimModel;
   impulse.yaw *= radians;
   impulse.pitch *= radians;
-  offset.yaw += impulse.yaw;
-  offset.pitch += impulse.pitch;
+  totalRecoilRad.yaw += impulse.yaw;
+  totalRecoilRad.pitch += impulse.pitch;
   float limit = fAimModelRecoilMaxYawDeg_uValue_str * DEG_TO_RAD_AimModel;
-  offset.yaw = offset.yaw > limit   ? limit
-               : offset.yaw >= 0.0f ? offset.yaw
+  totalRecoilRad.yaw = totalRecoilRad.yaw > limit   ? limit
+               : totalRecoilRad.yaw >= 0.0f ? totalRecoilRad.yaw
                                     : 0.0f;
-  targetRecoilHead = offset;
+  targetRecoilHead = totalRecoilRad;
   float spread = coneIncrease + cone;
   cone = spread > 1.0f ? 1.0f : spread;
   ++shots;
@@ -368,7 +368,7 @@ extern void AIProcess_ForEachEquippedWeapon_lambda_28bbe9e8(void *, const ConeAd
 inline float toRadians(float degrees) {
   return degrees * 0.017453292519943295f;
 }
-void AimModel::AimModel_GetFireConeRadiusExtents(float &maximum, float &minimum) const {
+void AimModel::AimModel_GetFireConeRadiusExtents(float &arfMax, float &arfMin) const {
   float stance = ((actor->stanceFlags >> 11) == 1) ? coneSneakMultiplier : 1.0f;
   unsigned limbs = CombatFormulas_GetNumCrippledAttackConditions(actor);
   float sights = 1.0f;
@@ -398,21 +398,21 @@ void AimModel::AimModel_GetFireConeRadiusExtents(float &maximum, float &minimum)
     minOffset = fAimModelAIAccuracyConeMinExtentOffsetMin_uValue_str + (fAimModelAIAccuracyConeMinExtentOffsetMax_uValue_str - fAimModelAIAccuracyConeMinExtentOffsetMin_uValue_str) * t;
     maxOffset = fAimModelAIAccuracyConeMaxExtentOffsetMin_uValue_str + (fAimModelAIAccuracyConeMaxExtentOffsetMax_uValue_str - fAimModelAIAccuracyConeMaxExtentOffsetMin_uValue_str) * t;
   }
-  float multiplier = 1.0f;
+  float fentryPointMult = 1.0f;
   void *process = actor->pCurrentProcess;
   if (process && actor->methods->isSet(actor, 0x86)) {
-    ConeAdjustment args = {this, &multiplier};
+    ConeAdjustment args = {this, &fentryPointMult};
     AIProcess_ForEachEquippedWeapon_lambda_28bbe9e8(process, args);
   }
-  float scale = 0.5f * stance * sights * multiplier;
+  float scale = 0.5f * stance * sights * fentryPointMult;
   float hi = scale * maxFactor * maxConeDegrees + maxOffset;
   if (hi >= fAimModelFireConeAngleLimitMax_uValue_str)
     hi = fAimModelFireConeAngleLimitMax_uValue_str;
-  maximum = toRadians(hi);
+  arfMax = toRadians(hi);
   float lo = scale * minFactor * minConeDegrees + minOffset;
   if (lo >= fAimModelFireConeAngleLimitMin_uValue_str)
     lo = fAimModelFireConeAngleLimitMin_uValue_str;
-  minimum = toRadians(lo);
+  arfMin = toRadians(lo);
 }
 }   // namespace ns_AimModel_GetFireConeRadiusExtents
 
@@ -484,10 +484,10 @@ float AimModelDistanceSqFunctor::operator()(float afAngle1, float afRadius1, flo
 namespace ns_AimModel_lambda_f0b5c00c_helper_func_cdecl {
 extern float BSAngleWrapAndAbs(float angle);
 
-extern "C" float AimModel_lambda_f0b5c00c_helper_func_cdecl(float afAngle1, float r1, float afAngle2, float r2) {
-    float r1Sq = r1 * r1;
-    float r2Sq = r2 * r2;
-    return (r1Sq + r2Sq) - (cosf(BSAngleWrapAndAbs(afAngle1 - afAngle2)) * (r1 * 2.0f * r2));
+extern "C" float AimModel_lambda_f0b5c00c_helper_func_cdecl(float afAngle1, float afRadius1, float afAngle2, float afRadius2) {
+    float r1Sq = afRadius1 * afRadius1;
+    float r2Sq = afRadius2 * afRadius2;
+    return (r1Sq + r2Sq) - (cosf(BSAngleWrapAndAbs(afAngle1 - afAngle2)) * (afRadius1 * 2.0f * afRadius2));
 }
 }   // namespace ns_AimModel_lambda_f0b5c00c_helper_func_cdecl
 
@@ -521,10 +521,10 @@ void BGSEntryPoint_HandleEntryPoint(uint32_t event, void* target, LinkedItem* it
 
 // src: reasoned name (one instance of a visitor template). For an item owned by the actor, sends event 0x86 and
 // stops (0); otherwise asks for the next item.
-uint32_t AimModel_lambda_28bbe9e8_operator_call(ActorEventFunctor* functor, LinkedItem* item)
+uint32_t AimModel_lambda_28bbe9e8_operator_call(ActorEventFunctor* functor, LinkedItem* arWeapon)
 {
-    if (item->link->owner == functor->actor) {
-        BGSEntryPoint_HandleEntryPoint(0x86, functor->actor->target, item, functor->extra);
+    if (arWeapon->link->owner == functor->actor) {
+        BGSEntryPoint_HandleEntryPoint(0x86, functor->actor->target, arWeapon, functor->extra);
         return 0;
     }
     return 1;
@@ -541,9 +541,9 @@ void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, Registr
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool AimModel_lambda_44b991b4_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool AimModel_lambda_44b991b4_operator_call(const RegistryKey* key, RegistryItem* const& aHandle)
 {
-    RegistryItem* entry = item;
+    RegistryItem* entry = aHandle;
     if (entry) {
         BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->table, entry, key->id);
     }
@@ -561,9 +561,9 @@ void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, Registry
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool AimModel_lambda_e7434047_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool AimModel_lambda_e7434047_operator_call(const RegistryKey* key, RegistryItem* const& aHandle)
 {
-    RegistryItem* entry = item;
+    RegistryItem* entry = aHandle;
     if (entry) {
         BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->table, entry, key->id);
     }
@@ -576,9 +576,9 @@ namespace ns_AimModel_lambda_759377ae_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool AimModel_lambda_759377ae_operator_call(void*, void* entry)
+bool AimModel_lambda_759377ae_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_AimModel_lambda_759377ae_operator_call
@@ -590,9 +590,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool AimModel_lambda_759377ae_helper_func_cdecl(void* const& item)
+bool AimModel_lambda_759377ae_helper_func_cdecl(void* const& aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_AimModel_lambda_759377ae_helper_func_cdecl
@@ -604,10 +604,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool AimModel_lambda_7186d0a3_operator_call(void* context, ManagedObject* const& object)
+bool AimModel_lambda_7186d0a3_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -624,10 +624,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool AimModel_lambda_7186d0a3_helper_func_cdecl(ManagedObject* const& object)
+bool AimModel_lambda_7186d0a3_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -650,10 +650,10 @@ struct TypeMatcher {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int AimModel_lambda_cd81819d_operator_call(TypeMatcher* matcher, Form** slot)
+int AimModel_lambda_cd81819d_operator_call(TypeMatcher* matcher, Form** arEquippedItem)
 {
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, slot);
+    if ((*arEquippedItem)->formType == *matcher->type)
+        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
     return 1;
 }
 }   // namespace ns_AimModel_lambda_cd81819d_operator_call
@@ -708,11 +708,11 @@ void BGSEntryPoint_HandleEntryPoint(uint32_t event, void* target, RefEvent* subj
 
 // src: reasoned name (one instance of a visitor template). Sends event 0x86 to the target's handler when the event
 // belongs to it and stops; otherwise asks for the next one.
-uint32_t AimModel_lambda_2024637e_operator_call(TargetEventFunctor* functor, RefEvent* event)
+uint32_t AimModel_lambda_2024637e_operator_call(TargetEventFunctor* functor, RefEvent* arEquippedItem)
 {
     TargetAndExtra* context = functor->context;
-    if (event->ref->owner == context->target) {
-        BGSEntryPoint_HandleEntryPoint(0x86, context->target->handler, event, context->extra);
+    if (arEquippedItem->ref->owner == context->target) {
+        BGSEntryPoint_HandleEntryPoint(0x86, context->target->handler, arEquippedItem, context->extra);
         return 0;
     }
     return 1;
@@ -732,10 +732,10 @@ struct TypeMatcher {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int AimModel_lambda_87045905_operator_call(TypeMatcher* matcher, Form** slot)
+int AimModel_lambda_87045905_operator_call(TypeMatcher* matcher, Form** arEquippedItem)
 {
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, slot);
+    if ((*arEquippedItem)->formType == *matcher->type)
+        BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
     return 1;
 }
 }   // namespace ns_AimModel_lambda_87045905_operator_call
@@ -751,13 +751,13 @@ struct Ctx { uint8_t* flag; Pair** pairs; };
 
 void BGSEntryPoint_HandleEntryPoint(uint32_t code, void* a, Event* event, void* b);
 
-int AimModel_lambda_40d6f3c0_operator_call(Ctx* ctx, Event* event)
+int AimModel_lambda_40d6f3c0_operator_call(Ctx* ctx, Event* arEquippedItem)
 {
-    if (event->obj->flag == *ctx->flag) {
+    if (arEquippedItem->obj->flag == *ctx->flag) {
         Pair* pair = *ctx->pairs;
         int result = 1;
-        if (event->mid->inner == pair->first) {
-            BGSEntryPoint_HandleEntryPoint(0x86, pair->first->field88, event, pair->second);
+        if (arEquippedItem->mid->inner == pair->first) {
+            BGSEntryPoint_HandleEntryPoint(0x86, pair->first->field88, arEquippedItem, pair->second);
             result = 0;
         }
         return result;
@@ -791,12 +791,12 @@ public:
 };
 
 // Appends the pair; returns its index (0xFFFFFFFF on failure).
-uint32_t BSTArray_BSTTuple_float_float_BSScrapArrayAllocator_Add_float_float(ScrapArray* array, float x, float y)
+uint32_t BSTArray_BSTTuple_float_float_BSScrapArrayAllocator_Add_float_float(ScrapArray* array, float aP0, float aP1)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(array);
     uint32_t index = array->base.AddUninitialized(functor, array->capacity, sizeof(Pair));
     if (index != 0xffffffff)
-        new (&array->data[index]) Pair(x, y);
+        new (&array->data[index]) Pair(aP0, aP1);
     return index;
 }
 }   // namespace ns_BSTArray_BSTTuple_float_float_BSScrapArrayAllocator_Add_float_float
@@ -935,7 +935,7 @@ void* AIProcess_GetEquippedItemArray(void* object);
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 uint32_t BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_40d6f3c0(void* object, PointerPair* pair);
 
-uint32_t AIProcess_ForEachEquippedItem_lambda_2024637e(void* object, FlagValue flag, void* input)
+uint32_t AIProcess_ForEachEquippedItem_lambda_2024637e(void* object, FlagValue aeFormType, void* arFunctor)
 {
     BSSpinLock* lock = AIProcess_GetEquippedItemArrayLock(object);
     if (lock) {
@@ -944,7 +944,7 @@ uint32_t AIProcess_ForEachEquippedItem_lambda_2024637e(void* object, FlagValue f
     uint32_t result;
     void* target = AIProcess_GetEquippedItemArray(object);
     if (target) {
-        PointerPair pair = { &flag, input };
+        PointerPair pair = { &aeFormType, arFunctor };
         result = BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_40d6f3c0(target, &pair);
     } else {
         result = 1;
@@ -1020,14 +1020,14 @@ void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFun
 
 // src: reasoned name (BSScrapArray<T>::BSScrapArray(uint32_t), one instance of the template, written out as a
 // free function). Starts empty on the scrap heap and reserves room for the given number of 8-byte items.
-ScrapArray8* BSScrapArray_BSTTuple_float_float_ctor(ScrapArray8* array, uint32_t count)
+ScrapArray8* BSScrapArray_BSTTuple_float_float_ctor(ScrapArray8* array, uint32_t auiReserveSize)
 {
     array->heap = 0;
     array->data = 0;
     array->capacity = 0;
     BSTArrayBase_ctor(array);
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(array);
-    BSTArrayBase_InitialReserve(array, allocator, count, 8);
+    BSTArrayBase_InitialReserve(array, allocator, auiReserveSize, 8);
     return array;
 }
 }   // namespace ns_BSScrapArray_BSTTuple_float_float_ctor
@@ -1044,14 +1044,14 @@ void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFun
 
 // src: reasoned name (BSScrapArray<T>::BSScrapArray(uint32_t), one instance of the template, written out as a
 // free function). Starts empty on the scrap heap and reserves room for the given number of 8-byte items.
-ScrapArray8* BSTArray_BSTTuple_float_float_BSScrapArrayAllocator_ctor(ScrapArray8* array, uint32_t count)
+ScrapArray8* BSTArray_BSTTuple_float_float_BSScrapArrayAllocator_ctor(ScrapArray8* array, uint32_t aiReserveSize)
 {
     array->heap = 0;
     array->data = 0;
     array->capacity = 0;
     BSTArrayBase_ctor(array);
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(array);
-    BSTArrayBase_InitialReserve(array, allocator, count, 8);
+    BSTArrayBase_InitialReserve(array, allocator, aiReserveSize, 8);
     return array;
 }
 }   // namespace ns_BSTArray_BSTTuple_float_float_BSScrapArrayAllocator_ctor
@@ -1165,10 +1165,10 @@ public:
     void BSTArray_BSTTuple_float_float_BSScrapArrayAllocator_Clear(bool enable);
 };
 
-void NiCamera::BSTArray_BSTTuple_float_float_BSScrapArrayAllocator_Clear(bool enable)
+void NiCamera::BSTArray_BSTTuple_float_float_BSScrapArrayAllocator_Clear(bool abFreeMemory)
 {
     if (unk08) {
-        if (enable) {
+        if (abFreeMemory) {
             BSScrapArrayAllocator_Deallocate(this);
         }
         *((uint32_t*)this + 6) = 0;
@@ -1190,10 +1190,10 @@ struct ScrapPointerArray {
 };
 
 // Reserve room for `capacity` pointers.
-bool ScrapPointerArray::BSTArray_BSTTuple_float_float_BSScrapArrayAllocator_InitialReserve(uint32_t capacity)
+bool ScrapPointerArray::BSTArray_BSTTuple_float_float_BSScrapArrayAllocator_InitialReserve(uint32_t aiReserveSize)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    return BSTArrayBase_InitialReserve(&base, functor, capacity, sizeof(void*));
+    return BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, sizeof(void*));
 }
 }   // namespace ns_BSTArray_BSTTuple_float_float_BSScrapArrayAllocator_InitialReserve
 

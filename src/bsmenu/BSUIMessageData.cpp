@@ -396,15 +396,15 @@ private:
 static_assert(sizeof(BSUIMessageData) == 0x30, "UI message allocation layout");
 
 // src: PC_PDB_2019 0x14204fa20
-void BSUIMessageData::SendUIStringFloatMessage(const BSFixedString& menu, UI_MESSAGE_TYPE type,
-                                               const BSFixedString& text, float number) {
+void BSUIMessageData::SendUIStringFloatMessage(const BSFixedString& arMenuName, UI_MESSAGE_TYPE aeType,
+                                               const BSFixedString& arFixedString, float afData) {
     ScopedMemoryContext memoryContext(0x42);
     if (BSTSingletonSDMBase_pinstanceS_UIMessageQueue) {
         BSUIMessageData* data = new BSUIMessageData;
-        std::unique_ptr<BSUIMessageData> message(data);
-        data->string = text;
-        data->value.number = number;
-        BSTSingletonSDMBase_pinstanceS_UIMessageQueue->AddMessage(menu, type, message);
+        std::unique_ptr<BSUIMessageData> pdata(data);
+        data->string = arFixedString;
+        data->value.number = afData;
+        BSTSingletonSDMBase_pinstanceS_UIMessageQueue->AddMessage(arMenuName, aeType, pdata);
     }
 }
 }   // namespace ns_BSUIMessageData_SendUIStringFloatMessage
@@ -634,15 +634,15 @@ public:
 extern "C" UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 
 // src: PC_PDB_2019 0x14204fd90
-void BSUIScaleformData::SendUIScaleformEvent(const BSFixedString& menu, Scaleform::GFx::Event* event)
+void BSUIScaleformData::SendUIScaleformEvent(const BSFixedString& arMenuName, Scaleform::GFx::Event* apEvent)
 {
     enum { kUIMemoryContext = 0x42 };
     MemoryContext context(kUIMemoryContext);
     if (BSTSingletonSDMBase_pinstanceS_UIMessageQueue) {
-        std::unique_ptr<BSUIScaleformData> data(new BSUIScaleformData);
-        if (data) {
-            data->event = event;
-            BSTSingletonSDMBase_pinstanceS_UIMessageQueue->AddMessage(menu, kScaleformEvent, data);
+        std::unique_ptr<BSUIScaleformData> pdata(new BSUIScaleformData);
+        if (pdata) {
+            pdata->event = apEvent;
+            BSTSingletonSDMBase_pinstanceS_UIMessageQueue->AddMessage(arMenuName, kScaleformEvent, pdata);
         }
     }
 }

@@ -206,9 +206,9 @@ void Scaleform_Render_Math2D_LinePointDistance_TessVertex(uint64_t v1, uint64_t 
 namespace ns_Scaleform_Alg_LowerBound_OuterEdgeType {
 void Scaleform_Alg_LowerBoundSliced_OuterEdgeType(void* apThis, int aiA, void* apB, void* apC, void* apD);
 
-void Scaleform_Alg_LowerBound_OuterEdgeType(void** apThis, void* apA, void* apB)
+void Scaleform_Alg_LowerBound_OuterEdgeType(void** arr, void* val, void* less)
 {
-	Scaleform_Alg_LowerBoundSliced_OuterEdgeType(apThis, 0, apThis[1], apA, apB);
+	Scaleform_Alg_LowerBoundSliced_OuterEdgeType(arr, 0, arr[1], val, less);
 }
 }   // namespace ns_Scaleform_Alg_LowerBound_OuterEdgeType
 
@@ -216,9 +216,9 @@ void Scaleform_Alg_LowerBound_OuterEdgeType(void** apThis, void* apA, void* apB)
 namespace ns_Scaleform_Alg_LowerBound_Render_ArrayPaged_Tessellator_StrokerEdgeType_4_16_uint {
 void Scaleform_Alg_LowerBoundSliced_Render_ArrayPaged_Tessellator_StrokerEdgeType_4_16_uint(void* apThis, int aiA, void* apB, void* apC, void* apD);
 
-void Scaleform_Alg_LowerBound_Render_ArrayPaged_Tessellator_StrokerEdgeType_4_16_uint(void** apThis, void* apA, void* apB)
+void Scaleform_Alg_LowerBound_Render_ArrayPaged_Tessellator_StrokerEdgeType_4_16_uint(void** arr, void* val, void* less)
 {
-	Scaleform_Alg_LowerBoundSliced_Render_ArrayPaged_Tessellator_StrokerEdgeType_4_16_uint(apThis, 0, apThis[1], apA, apB);
+	Scaleform_Alg_LowerBoundSliced_Render_ArrayPaged_Tessellator_StrokerEdgeType_4_16_uint(arr, 0, arr[1], val, less);
 }
 }   // namespace ns_Scaleform_Alg_LowerBound_Render_ArrayPaged_Tessellator_StrokerEdgeType_4_16_uint
 
@@ -226,9 +226,9 @@ void Scaleform_Alg_LowerBound_Render_ArrayPaged_Tessellator_StrokerEdgeType_4_16
 namespace ns_Scaleform_Alg_LowerBound_Render_ArrayPaged_Tessellator_StrokerEdgeType_4_16_bool {
 void Scaleform_Alg_LowerBoundSliced_Render_ArrayPaged_Tessellator_StrokerEdgeType_4_16_bool(void* apThis, int aiA, void* apB, void* apC, void* apD);
 
-void Scaleform_Alg_LowerBound_Render_ArrayPaged_Tessellator_StrokerEdgeType_4_16_bool(void** apThis, void* apA, void* apB)
+void Scaleform_Alg_LowerBound_Render_ArrayPaged_Tessellator_StrokerEdgeType_4_16_bool(void** arr, void* val, void* less)
 {
-	Scaleform_Alg_LowerBoundSliced_Render_ArrayPaged_Tessellator_StrokerEdgeType_4_16_bool(apThis, 0, apThis[1], apA, apB);
+	Scaleform_Alg_LowerBoundSliced_Render_ArrayPaged_Tessellator_StrokerEdgeType_4_16_bool(arr, 0, arr[1], val, less);
 }
 }   // namespace ns_Scaleform_Alg_LowerBound_Render_ArrayPaged_Tessellator_StrokerEdgeType_4_16_bool
 
@@ -248,20 +248,20 @@ struct Deque16 {
 
 typedef bool (*Pred16)(const OuterEdgeType*, const void*);
 
-int64_t Scaleform_Alg_LowerBoundSliced_OuterEdgeType(Deque16* d, int64_t first, int64_t last, const void* value, Pred16 pred)
+int64_t Scaleform_Alg_LowerBoundSliced_OuterEdgeType(Deque16* arr, int64_t start, int64_t end, const void* val, Pred16 less)
 {
-    int64_t count = last - first;
+    int64_t count = end - start;
     while (count > 0) {
         int64_t half = count >> 1;
-        int64_t mid = first + half;
-        if (pred(d->At(mid), value)) {
-            first = mid + 1;
+        int64_t mid = start + half;
+        if (less(arr->At(mid), val)) {
+            start = mid + 1;
             count -= half + 1;
         } else {
             count = half;
         }
     }
-    return first;
+    return start;
 }
 }   // namespace ns_Scaleform_Alg_LowerBoundSliced_OuterEdgeType
 
@@ -278,20 +278,20 @@ struct Container
     void*** buckets;
 };
 
-int64_t Scaleform_Alg_LowerBoundSliced_Render_ArrayPaged_Tessellator_StrokerEdgeType_4_16_uint(Container* self, int64_t low, int64_t high, int* key, CompareFn compare)
+int64_t Scaleform_Alg_LowerBoundSliced_Render_ArrayPaged_Tessellator_StrokerEdgeType_4_16_uint(Container* arr, int64_t start, int64_t end, int* val, CompareFn less)
 {
-    int64_t count = high - low;
-    int64_t index = low;
+    int64_t count = end - start;
+    int64_t index = start;
 
     while (count > 0)
     {
         int64_t half = count >> 1;
         int64_t mid = half + index;
 
-        void*** bucket = self->buckets;
+        void*** bucket = arr->buckets;
         void* item = &bucket[(uint64_t)mid >> 4][mid & 0xf];
 
-        if (compare(item, *key))
+        if (less(item, *val))
         {
             index = mid + 1;
             count = count - half - 1;
@@ -319,18 +319,18 @@ struct SearchContainer
 
 typedef bool (*SearchPredicate)(void* element, void* context);
 
-int64_t Scaleform_Alg_LowerBoundSliced_Render_ArrayPaged_Tessellator_StrokerEdgeType_4_16_bool(SearchContainer* container, int64_t low, int64_t high, void* context, SearchPredicate predicate)
+int64_t Scaleform_Alg_LowerBoundSliced_Render_ArrayPaged_Tessellator_StrokerEdgeType_4_16_bool(SearchContainer* arr, int64_t start, int64_t end, void* val, SearchPredicate less)
 {
-    int64_t count = high - low;
+    int64_t count = end - start;
     while (count > 0)
     {
         int64_t half = count >> 1;
-        int64_t mid = half + low;
-        void** block = container->blocks[(uint64_t)mid >> 4];
+        int64_t mid = half + start;
+        void** block = arr->blocks[(uint64_t)mid >> 4];
         void* element = &block[mid & 0xf];
-        if (predicate(element, context))
+        if (less(element, val))
         {
-            low = mid + 1;
+            start = mid + 1;
             count = count - half - 1;
         }
         else
@@ -338,7 +338,7 @@ int64_t Scaleform_Alg_LowerBoundSliced_Render_ArrayPaged_Tessellator_StrokerEdge
             count = half;
         }
     }
-    return low;
+    return start;
 }
 }   // namespace ns_Scaleform_Alg_LowerBoundSliced_Render_ArrayPaged_Tessellator_StrokerEdgeType_4_16_bool
 
@@ -470,7 +470,7 @@ namespace Scaleform
         // src: PC_PDB_2019 0x14236f550
         template <class ArrayType>
         template <class GetStyleFunc>
-        bool TessBaseLineIterator<ArrayType>::Next(GetStyleFunc getStyle)
+        bool TessBaseLineIterator<ArrayType>::Next(GetStyleFunc style)
         {
             FlagFirst = false;
             if (Num)
@@ -479,7 +479,7 @@ namespace Scaleform
                 VertexLeft = VertexRight;
                 Chain = &Elements[Index++];
                 VertexRight = Num ? Elements[Index].vertex : VertexRightmost;
-                Style = getStyle(Chain);
+                Style = style(Chain);
                 return true;
             }
             return false;
@@ -528,9 +528,9 @@ struct CmpVer1
 extern "C" void Scaleform_Alg_QuickSortSliced_ArrayJagged(void* self, int32_t mode, void* value, CmpVer1 arg);
 
 // Forwards the stored value with a zero mode selector.
-extern "C" void Scaleform_Alg_QuickSort_ArrayJagged(void* self, CmpVer1 arg)
+extern "C" void Scaleform_Alg_QuickSort_ArrayJagged(void* arr, CmpVer1 less)
 {
-    Scaleform_Alg_QuickSortSliced_ArrayJagged(self, 0, *(void**)self, arg);
+    Scaleform_Alg_QuickSortSliced_ArrayJagged(arr, 0, *(void**)arr, less);
 }
 }   // namespace ns_Scaleform_Alg_QuickSort_ArrayJagged
 
@@ -545,21 +545,21 @@ struct TessVertex {
     float y;
 };
 
-bool Scaleform_Render_TessIntersection(const TessVertex* a, const TessVertex* b,
-                   const TessVertex* c, const TessVertex* d,
-                   float* outX, float* outY, float threshold)
+bool Scaleform_Render_TessIntersection(const TessVertex* v1, const TessVertex* v2,
+                   const TessVertex* v3, const TessVertex* v4,
+                   float* outX, float* outY, float epsilon)
 {
-    float cross = (b->x - a->x) * (d->y - c->y) - (b->y - a->y) * (d->x - c->x);
+    float cross = (v2->x - v1->x) * (v4->y - v3->y) - (v2->y - v1->y) * (v4->x - v3->x);
     float absCross = (float)fabs((double)cross);
-    if (threshold > absCross)
+    if (epsilon > absCross)
         return false;
 
-    float t = ((a->y - c->y) * (d->x - c->x) - (a->x - c->x) * (d->y - c->y)) / cross;
+    float t = ((v1->y - v3->y) * (v4->x - v3->x) - (v1->x - v3->x) * (v4->y - v3->y)) / cross;
     if (t <= 0.0f || t >= real_3f800000)
         return false;
 
-    *outX = a->x + (b->x - a->x) * t;
-    *outY = a->y + (b->y - a->y) * t;
+    *outX = v1->x + (v2->x - v1->x) * t;
+    *outY = v1->y + (v2->y - v1->y) * t;
     return true;
 }
 }   // namespace ns_Scaleform_Render_TessIntersection
@@ -586,14 +586,14 @@ struct TessVertex
 
 }}
 
-float Scaleform_Render_Math2D_TurnRatio_TessVertex(const Scaleform::Render::TessVertex& previous, const Scaleform::Render::TessVertex& corner,
-                    const Scaleform::Render::TessVertex& next, float lengthIn, float lengthOut)
+float Scaleform_Render_Math2D_TurnRatio_TessVertex(const Scaleform::Render::TessVertex& v1, const Scaleform::Render::TessVertex& v2,
+                    const Scaleform::Render::TessVertex& v3, float len1, float len2)
 {
-    float inX = corner.x - previous.x;
-    float inY = corner.y - previous.y;
-    float outX = next.x - corner.x;
-    float outY = next.y - corner.y;
-    float ratio = (inX * outX + inY * outY) / (lengthIn * lengthOut * 2);
+    float inX = v2.x - v1.x;
+    float inY = v2.y - v1.y;
+    float outX = v3.x - v2.x;
+    float outY = v3.y - v2.y;
+    float ratio = (inX * outX + inY * outY) / (len1 * len2 * 2);
     if (outX * inY > outY * inX)
         ratio = 1 - ratio;
     return ratio - 0.5f;
@@ -679,43 +679,43 @@ struct Tessellator {
     Tessellator* Scaleform_Render_Tessellator_ctor(LinearHeap* workHeap, LinearHeap* meshHeap);
 };
 
-Tessellator* Tessellator::Scaleform_Render_Tessellator_ctor(LinearHeap* workHeap, LinearHeap* meshHeap) {
+Tessellator* Tessellator::Scaleform_Render_Tessellator_ctor(LinearHeap* heap1, LinearHeap* heap2) {
     dispatch = Scaleform_Render_Tessellator_vftable;
-    workingStorage = workHeap;
-    meshStorage = meshHeap;
+    workingStorage = heap1;
+    meshStorage = heap2;
     pathCount = 0;
     pageSize = 65536;
     vertexLimit = 65534;
-    meshVertices.Init(meshHeap);
+    meshVertices.Init(heap2);
     meshVertexCount = 0;
-    sourcePaths.Init(workHeap);
-    sourceVertices.Init(workHeap);
+    sourcePaths.Init(heap1);
+    sourceVertices.Init(heap1);
     currentPath = 0;
-    sortedPaths.Init(workHeap);
-    edges.Init(workHeap);
-    scanLevels.Init(workHeap);
-    chains.Init(workHeap);
-    sortedChains.Init(workHeap);
-    activeChains.Init(workHeap);
-    intersections.Init(workHeap);
-    interiorChains.Init(workHeap);
-    exteriorChains.Init(workHeap);
-    styles.Init(workHeap);
+    sortedPaths.Init(heap1);
+    edges.Init(heap1);
+    scanLevels.Init(heap1);
+    chains.Init(heap1);
+    sortedChains.Init(heap1);
+    activeChains.Init(heap1);
+    intersections.Init(heap1);
+    interiorChains.Init(heap1);
+    exteriorChains.Init(heap1);
+    styles.Init(heap1);
     lastY = -1e30f;
     minX = 1e30f;
     minY = 1e30f;
     maxX = -1e30f;
     maxY = -1e30f;
-    monotones.Init(workHeap);
-    monotoneVertices.Init(workHeap);
-    pendingEnds.Init(workHeap);
-    baselines.Init(workHeap);
-    outputVertices.Init(meshHeap);
-    outputTriangles.Init(meshHeap);
-    outputMeshes.Init(meshHeap);
-    meshIndices.Init(meshHeap);
-    meshStyles.Init(meshHeap);
-    styleTable.Init(workHeap);
+    monotones.Init(heap1);
+    monotoneVertices.Init(heap1);
+    pendingEnds.Init(heap1);
+    baselines.Init(heap1);
+    outputVertices.Init(heap2);
+    outputTriangles.Init(heap2);
+    outputMeshes.Init(heap2);
+    meshIndices.Init(heap2);
+    meshStyles.Init(heap2);
+    styleTable.Init(heap1);
     styleMask = 0;
     styleCount = 0;
     lastStyle = -1;
@@ -723,17 +723,17 @@ Tessellator* Tessellator::Scaleform_Render_Tessellator_ctor(LinearHeap* workHeap
     edgeWidth = 0.5f;
     edgeAA = true;
     tolerance = 0.01f;
-    fanEdges.Init(workHeap);
-    fanVertices.Init(workHeap);
-    outerEdges.Init(workHeap);
-    vertexMap.Init(workHeap);
-    edgeFans.Init(workHeap);
-    starVertices.Init(workHeap);
-    innerEdges.Init(workHeap);
-    strokerEdges.Init(workHeap);
-    edgePairs.Init(workHeap);
-    edgeVertices.Init(workHeap);
-    joins.Init(workHeap);
+    fanEdges.Init(heap1);
+    fanVertices.Init(heap1);
+    outerEdges.Init(heap1);
+    vertexMap.Init(heap1);
+    edgeFans.Init(heap1);
+    starVertices.Init(heap1);
+    innerEdges.Init(heap1);
+    strokerEdges.Init(heap1);
+    edgePairs.Init(heap1);
+    edgeVertices.Init(heap1);
+    joins.Init(heap1);
     joinCount = 0;
     return this;
 }
@@ -775,9 +775,9 @@ struct PagedArray {
 };
 
 // The entry at the index.
-Entry* PagedArray::Scaleform_Render_ArrayPaged_unsigned_int_4_16_operator_index(uint64_t index) const
+Entry* PagedArray::Scaleform_Render_ArrayPaged_unsigned_int_4_16_operator_index(uint64_t i) const
 {
-    return &pages[index >> 4][index & 15];
+    return &pages[i >> 4][i & 15];
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_unsigned_int_4_16_operator_index
 
@@ -789,9 +789,9 @@ struct Object
     uint64_t** unknown020;
 };
 
-uint64_t* Scaleform_Render_ArrayPaged_operator_index_Tessellator_MonoChainType_8_Render_Tessellator(Object* object, uint64_t index)
+uint64_t* Scaleform_Render_ArrayPaged_operator_index_Tessellator_MonoChainType_8_Render_Tessellator(Object* object, uint64_t i)
 {
-    return &object->unknown020[index >> 4][index & 0xf];
+    return &object->unknown020[i >> 4][i & 0xf];
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_operator_index_Tessellator_MonoChainType_8_Render_Tessellator
 
@@ -811,9 +811,9 @@ struct PagedArray {
 };
 
 // The entry at the index.
-Entry* PagedArray::Scaleform_Render_ArrayPaged_operator_index_Tessellator_MonoChainType_8_Render_Tessellator_2(uint64_t index) const
+Entry* PagedArray::Scaleform_Render_ArrayPaged_operator_index_Tessellator_MonoChainType_8_Render_Tessellator_2(uint64_t i) const
 {
-    return &pages[index >> 4][index & 15];
+    return &pages[i >> 4][i & 15];
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_operator_index_Tessellator_MonoChainType_8_Render_Tessellator_2
 
@@ -833,9 +833,9 @@ struct PagedArray {
 };
 
 // The entry at the index.
-Entry* PagedArray::Scaleform_Render_ArrayPaged_operator_index_MonoVertexType_2(uint64_t index) const
+Entry* PagedArray::Scaleform_Render_ArrayPaged_operator_index_MonoVertexType_2(uint64_t i) const
 {
-    return &pages[index >> 4][index & 15];
+    return &pages[i >> 4][i & 15];
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_operator_index_MonoVertexType_2
 
@@ -855,9 +855,9 @@ struct PagedArray {
 };
 
 // The entry at the index.
-Entry* PagedArray::Scaleform_Render_ArrayPaged_operator_index_MonoVertexType_8(uint64_t index) const
+Entry* PagedArray::Scaleform_Render_ArrayPaged_operator_index_MonoVertexType_8(uint64_t i) const
 {
-    return &pages[index >> 4][index & 15];
+    return &pages[i >> 4][i & 15];
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_operator_index_MonoVertexType_8
 
@@ -883,9 +883,9 @@ struct PagedArray
 };
 
 // Address of the slot at the index (16 slots per page).
-void** Scaleform_Render_ArrayPaged_operator_index_EdgeType(PagedArray* array, uint64_t index)
+void** Scaleform_Render_ArrayPaged_operator_index_EdgeType(PagedArray* array, uint64_t i)
 {
-    return &array->pages[index >> 4][index & 15];
+    return &array->pages[i >> 4][i & 15];
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_operator_index_EdgeType
 
@@ -902,10 +902,10 @@ struct Object
     Entry** blocks;
 };
 
-Entry* Scaleform_Render_ArrayPaged_operator_index_InnerQuadType(Object* object, uint64_t index)
+Entry* Scaleform_Render_ArrayPaged_operator_index_InnerQuadType(Object* object, uint64_t i)
 {
-    Entry* block = object->blocks[index >> 4];
-    return &block[index & 0xf];
+    Entry* block = object->blocks[i >> 4];
+    return &block[i & 0xf];
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_operator_index_InnerQuadType
 
@@ -925,9 +925,9 @@ struct PagedArray {
 };
 
 // The entry at the index.
-Entry* PagedArray::Scaleform_Render_ArrayPaged_operator_index_Tessellator_IntersectionType(uint64_t index) const
+Entry* PagedArray::Scaleform_Render_ArrayPaged_operator_index_Tessellator_IntersectionType(uint64_t i) const
 {
-    return &pages[index >> 4][index & 15];
+    return &pages[i >> 4][i & 15];
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_operator_index_Tessellator_IntersectionType
 
@@ -956,11 +956,11 @@ public:
     uint64_t* Pages;
 };
 
-MonoVertexType* Scaleform_Render_ArrayPaged_operator_index_Tessellator_MonoVertexType_16_Render_Tessellator(ArrayPaged_MonoVertexType_4_16* thisPtr, uint64_t idx)
+MonoVertexType* Scaleform_Render_ArrayPaged_operator_index_Tessellator_MonoVertexType_16_Render_Tessellator(ArrayPaged_MonoVertexType_4_16* thisPtr, uint64_t i)
 {
     uint64_t* pages = thisPtr->Pages;
-    uint64_t pageIdx = idx >> 4;
-    uint64_t off = idx & 0xF;
+    uint64_t pageIdx = i >> 4;
+    uint64_t off = i & 0xF;
     uint64_t pageBase = pages[pageIdx];
     return (MonoVertexType*)(pageBase + (off << 4));
 }
@@ -1055,9 +1055,9 @@ struct PagedArray {
 };
 
 // The entry at the index.
-Entry* PagedArray::Scaleform_Render_ArrayPaged_operator_index_Tessellator_ScanChainType_8_Render_Tessellator(uint64_t index) const
+Entry* PagedArray::Scaleform_Render_ArrayPaged_operator_index_Tessellator_ScanChainType_8_Render_Tessellator(uint64_t i) const
 {
-    return &pages[index >> 4][index & 15];
+    return &pages[i >> 4][i & 15];
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_operator_index_Tessellator_ScanChainType_8_Render_Tessellator
 
@@ -1077,9 +1077,9 @@ struct PagedArray {
 };
 
 // The entry at the index.
-Entry* PagedArray::Scaleform_Render_ArrayPaged_operator_index_Tessellator_ScanChainType_8_Render_Tessellator_2(uint64_t index) const
+Entry* PagedArray::Scaleform_Render_ArrayPaged_operator_index_Tessellator_ScanChainType_8_Render_Tessellator_2(uint64_t i) const
 {
-    return &pages[index >> 4][index & 15];
+    return &pages[i >> 4][i & 15];
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_operator_index_Tessellator_ScanChainType_8_Render_Tessellator_2
 
@@ -1099,9 +1099,9 @@ struct PagedArray {
 };
 
 // The entry at the index.
-Entry* PagedArray::Scaleform_Render_ArrayPaged_operator_index_Tessellator_SrcVertexType_16_Render_Tessellator(uint64_t index) const
+Entry* PagedArray::Scaleform_Render_ArrayPaged_operator_index_Tessellator_SrcVertexType_16_Render_Tessellator(uint64_t i) const
 {
-    return &pages[index >> 4][index & 15];
+    return &pages[i >> 4][i & 15];
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_operator_index_Tessellator_SrcVertexType_16_Render_Tessellator
 
@@ -1121,9 +1121,9 @@ struct PagedArray {
 };
 
 // The entry at the index.
-Entry* PagedArray::Scaleform_Render_ArrayPaged_operator_index_Tessellator_SrcVertexType_16_Render_Tessellator_2(uint64_t index) const
+Entry* PagedArray::Scaleform_Render_ArrayPaged_operator_index_Tessellator_SrcVertexType_16_Render_Tessellator_2(uint64_t i) const
 {
-    return &pages[index >> 4][index & 15];
+    return &pages[i >> 4][i & 15];
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_operator_index_Tessellator_SrcVertexType_16_Render_Tessellator_2
 
@@ -1143,9 +1143,9 @@ struct PagedArray {
 };
 
 // The entry at the index.
-Entry* PagedArray::Scaleform_Render_ArrayPaged_operator_index_StarVertexType(uint64_t index) const
+Entry* PagedArray::Scaleform_Render_ArrayPaged_operator_index_StarVertexType(uint64_t i) const
 {
-    return &pages[index >> 4][index & 15];
+    return &pages[i >> 4][i & 15];
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_operator_index_StarVertexType
 
@@ -1165,9 +1165,9 @@ struct PagedArray {
 };
 
 // The entry at the index.
-Entry* PagedArray::Scaleform_Render_ArrayPaged_operator_index_Tessellator_StrokerEdgeType_16_Render_Tessellator(uint64_t index) const
+Entry* PagedArray::Scaleform_Render_ArrayPaged_operator_index_Tessellator_StrokerEdgeType_16_Render_Tessellator(uint64_t i) const
 {
-    return &pages[index >> 4][index & 15];
+    return &pages[i >> 4][i & 15];
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_operator_index_Tessellator_StrokerEdgeType_16_Render_Tessellator
 
@@ -1187,9 +1187,9 @@ struct PagedArray {
 };
 
 // The entry at the index.
-Entry* PagedArray::Scaleform_Render_ArrayPaged_operator_index_Tessellator_StrokerEdgeType_16_Render_Tessellator_2(uint64_t index) const
+Entry* PagedArray::Scaleform_Render_ArrayPaged_operator_index_Tessellator_StrokerEdgeType_16_Render_Tessellator_2(uint64_t i) const
 {
-    return &pages[index >> 4][index & 15];
+    return &pages[i >> 4][i & 15];
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_operator_index_Tessellator_StrokerEdgeType_16_Render_Tessellator_2
 
@@ -1222,16 +1222,16 @@ extern "C" uint64_t Scaleform_Render_ArrayPaged_Scaleform_Render_TessMesh_4_4_op
 // @f4 0x142372260
 namespace ns_Scaleform_Render_ArrayPaged_operator_index_TessVertex_16_Render_Tessellator {
 // src: REASONED splits the index into a block number and the entry within that block.
-const uint32_t* GetPagedDwordEntryAt20Shift4Stride14(const uint32_t* const* const* fields, size_t index) {
-    return fields[4][index >> 4] + (index & 0xf) * 5;
+const uint32_t* GetPagedDwordEntryAt20Shift4Stride14(const uint32_t* const* const* fields, size_t i) {
+    return fields[4][i >> 4] + (i & 0xf) * 5;
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_operator_index_TessVertex_16_Render_Tessellator
 
 // @f4 0x142372280
 namespace ns_Scaleform_Render_ArrayPaged_operator_index_TessVertex_16_Render_Tessellator_2 {
 // src: REASONED splits the index into a block number and the entry within that block.
-const uint32_t* GetPagedDwordEntryAt20Shift4Stride14(const uint32_t* const* const* fields, size_t index) {
-    return fields[4][index >> 4] + (index & 0xf) * 5;
+const uint32_t* GetPagedDwordEntryAt20Shift4Stride14(const uint32_t* const* const* fields, size_t i) {
+    return fields[4][i >> 4] + (i & 0xf) * 5;
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_operator_index_TessVertex_16_Render_Tessellator_2
 
@@ -1251,9 +1251,9 @@ struct PagedArray {
 };
 
 // The entry at the index.
-Entry* PagedArray::Scaleform_Render_ArrayPaged_operator_index_TmpEdgeAAType(uint64_t index) const
+Entry* PagedArray::Scaleform_Render_ArrayPaged_operator_index_TmpEdgeAAType(uint64_t i) const
 {
-    return &pages[index >> 3][index & 7];
+    return &pages[i >> 3][i & 7];
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_operator_index_TmpEdgeAAType
 
@@ -1297,9 +1297,9 @@ struct PointerRun
 };
 
 // Address of element a_index.
-int* IntRun::Scaleform_Render_ArrayUnsafe_int_operator_index_Render_Tessellator(unsigned __int64 a_index)
+int* IntRun::Scaleform_Render_ArrayUnsafe_int_operator_index_Render_Tessellator(unsigned __int64 i)
 {
-	return &m_data[a_index];
+	return &m_data[i];
 }
 }   // namespace ns_Scaleform_Render_ArrayUnsafe_int_operator_index_Render_Tessellator
 
@@ -1343,9 +1343,9 @@ struct PointerRun
 };
 
 // Address of element a_index.
-unsigned int* UIntRun::Scaleform_Render_ArrayUnsafe_int_operator_index_Render_Tessellator_2(unsigned __int64 a_index)
+unsigned int* UIntRun::Scaleform_Render_ArrayUnsafe_int_operator_index_Render_Tessellator_2(unsigned __int64 i)
 {
-	return &m_data[a_index];
+	return &m_data[i];
 }
 }   // namespace ns_Scaleform_Render_ArrayUnsafe_int_operator_index_Render_Tessellator_2
 
@@ -1389,9 +1389,9 @@ struct PointerRun
 };
 
 // Address of element a_index.
-float* FloatRun::Scaleform_Render_ArrayUnsafe_unsigned_long_operator_index(unsigned __int64 a_index)
+float* FloatRun::Scaleform_Render_ArrayUnsafe_unsigned_long_operator_index(unsigned __int64 i)
 {
-	return &m_data[a_index];
+	return &m_data[i];
 }
 }   // namespace ns_Scaleform_Render_ArrayUnsafe_unsigned_long_operator_index
 
@@ -1435,9 +1435,9 @@ struct PointerRun
 };
 
 // Address of element a_index.
-void** PointerRun::Scaleform_Render_ArrayUnsafe_operator_index_MonoChainType(unsigned __int64 a_index)
+void** PointerRun::Scaleform_Render_ArrayUnsafe_operator_index_MonoChainType(unsigned __int64 i)
 {
-	return &m_data[a_index];
+	return &m_data[i];
 }
 }   // namespace ns_Scaleform_Render_ArrayUnsafe_operator_index_MonoChainType
 
@@ -1482,9 +1482,9 @@ struct PagedArray {
 };
 
 // The entry at the index.
-Entry* PagedArray::Scaleform_Render_ArrayJagged_ArrayAdaptor_operator_index(uint64_t index) const
+Entry* PagedArray::Scaleform_Render_ArrayJagged_ArrayAdaptor_operator_index(uint64_t i) const
 {
-    return &pages[index >> 4][index & 15];
+    return &pages[i >> 4][i & 15];
 }
 }   // namespace ns_Scaleform_Render_ArrayJagged_ArrayAdaptor_operator_index
 
@@ -1546,15 +1546,15 @@ struct Object
     TableHolder* holder;
 };
 
-bool Scaleform_Render_Tessellator_CmpVer1_operator_call(Object* object, const uint32_t& first, const uint32_t& second)
+bool Scaleform_Render_Tessellator_CmpVer1_operator_call(Object* object, const uint32_t& a, const uint32_t& b)
 {
-    uint64_t firstIndex = first;
+    uint64_t firstIndex = a;
     TableHolder* holder = object->holder;
     Entry** entries = holder->entries;
     uint64_t firstSlot = firstIndex & 0xf;
     uint64_t firstBucket = firstIndex >> 4;
     Entry* firstEntry = entries[firstBucket] + firstSlot;
-    uint64_t secondIndex = second;
+    uint64_t secondIndex = b;
     uint64_t secondSlot = secondIndex & 0xf;
     uint64_t secondBucket = secondIndex >> 4;
     Entry* secondEntry = entries[secondBucket] + secondSlot;
@@ -1647,13 +1647,13 @@ struct Tessellator {
     void* unk90;
 };
 
-extern "C" void Scaleform_Render_Tessellator_AddVertex(Tessellator* self, float xmm1, float xmm2)
+extern "C" void Scaleform_Render_Tessellator_AddVertex(Tessellator* self, float x, float y)
 {
     uint64_t idx = self->unk78 >> 4;
     uint8_t* base = reinterpret_cast<uint8_t*>(self) + 0x70;
     float pair[2];
-    pair[0] = xmm1;
-    pair[1] = xmm2;
+    pair[0] = x;
+    pair[1] = y;
     if (idx >= *reinterpret_cast<uint64_t*>(base + 0x10)) {
         Scaleform_Render_ArrayPaged_allocPage_Tessellator_SrcVertexType(base, idx);
     }
@@ -2478,7 +2478,7 @@ namespace Scaleform
             ArrayPaged<SrcVertexType, 4, 16> SrcVertices;
         };
 
-        void Tessellator::GetSrcBounds(float* self, float* y1, float* x2, float* y2) const
+        void Tessellator::GetSrcBounds(float* x1, float* y1, float* x2, float* y2) const
         {
             // start from an empty box and grow it around every source vertex
             float lowX = 1e30f;
@@ -2497,7 +2497,7 @@ namespace Scaleform
                 if (v.y > highY)
                     highY = v.y;
             }
-            *self = lowX;
+            *x1 = lowX;
             *y1 = lowY;
             *x2 = highX;
             *y2 = highY;
@@ -2642,9 +2642,9 @@ struct Tessellator {
 };
 
 // Copies up to count vertices that belong to the mesh, advancing its scan position.
-uint32_t Tessellator::GetVertices(TessMesh* mesh, TessVertex* vertices, uint32_t count) {
+uint32_t Tessellator::GetVertices(TessMesh* mesh, TessVertex* vertices, uint32_t num) {
     uint32_t i = 0;
-    while (i < count && mesh->startVertex < GetMeshVertices().GetSize()) {
+    while (i < num && mesh->startVertex < GetMeshVertices().GetSize()) {
         const TessVertex& vertex = GetMeshVertices()[mesh->startVertex];
         if (vertex.mesh == mesh->meshIdx)
             vertices[i++] = GetMeshVertices()[mesh->startVertex];
@@ -2688,18 +2688,18 @@ bool Scaleform::Render::Math2D::Intersection(float ax, float ay, float bx, float
 namespace ns_Scaleform_Render_Math2D_LinePointDistance_float {
 extern "C" float sqrtf_2(float x);
 
-extern "C" float Scaleform_Render_Math2D_LinePointDistance_float(float x0, float y0, float x2, float y1, float px, float py)
+extern "C" float Scaleform_Render_Math2D_LinePointDistance_float(float x1, float y1, float x2, float y2, float x, float y)
 {
-    float dx = x2 - x0;
-    float dy = y1 - y0;
+    float dx = x2 - x1;
+    float dy = y2 - y1;
     float len = sqrtf_2(dy * dy + dx * dx);
     if (len == 0.0f) {
-        float ex = px - x0;
-        float ey = py - y0;
+        float ex = x - x1;
+        float ey = y - y1;
         return sqrtf_2(ey * ey + ex * ex);
     }
-    float nx = px - x2;
-    float ny = py - y1;
+    float nx = x - x2;
+    float ny = y - y2;
     return (nx * dy - ny * dx) / len;
 }
 }   // namespace ns_Scaleform_Render_Math2D_LinePointDistance_float
@@ -2731,15 +2731,15 @@ struct ArenaSet
     void Scaleform_Render_ArrayJagged_PushBack(uint64_t index, const TriangleType* value);
 };
 
-void ArenaSet::Scaleform_Render_ArrayJagged_PushBack(uint64_t index, const TriangleType* value)
+void ArenaSet::Scaleform_Render_ArrayJagged_PushBack(uint64_t i, const TriangleType* val)
 {
-    Arena* arena = &arenas[index];
+    Arena* arena = &arenas[i];
     uint64_t block = arena->count >> 4;
     if (block >= arena->blocks)
         InsertSplitArenaPointerTableBlock(&first, &arena->count, block);
     TriangleType* slot = &arena->table[block][arena->count & 0xf];
-    *slot = *value;
-    ++arenas[index].count;
+    *slot = *val;
+    ++arenas[i].count;
 }
 }   // namespace ns_Scaleform_Render_ArrayJagged_PushBack
 
@@ -2757,13 +2757,13 @@ struct IntegerBlockStorage
 extern void Scaleform_Render_ArrayPaged_unsigned_int_3_4_allocPage(IntegerBlockStorage* storage, unsigned __int64 blockIndex);
 
 // src: reasoned name; appends an integer to segmented storage with eight integers per block.
-void AppendIntegerToBlockStorage(IntegerBlockStorage* storage, const int* value)
+void AppendIntegerToBlockStorage(IntegerBlockStorage* storage, const int* val)
 {
     unsigned __int64 blockIndex = storage->size >> 3;
     if (blockIndex >= storage->blockCount)
         Scaleform_Render_ArrayPaged_unsigned_int_3_4_allocPage(storage, blockIndex);
     unsigned int offset = static_cast<unsigned int>(storage->size) & 7;
-    storage->blocks[blockIndex][offset] = *value;
+    storage->blocks[blockIndex][offset] = *val;
     ++storage->size;
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_unsigned_int_3_4_PushBack
@@ -2780,7 +2780,7 @@ struct Cls {
     uint32_t** blocks;
 };
 
-extern "C" void Scaleform_Render_ArrayPaged_unsigned_int_4_16_PushBack(Cls* self, uint32_t* value)
+extern "C" void Scaleform_Render_ArrayPaged_unsigned_int_4_16_PushBack(Cls* self, uint32_t* val)
 {
     uint64_t index = self->count >> 4;
     if (index >= self->capacity) {
@@ -2788,7 +2788,7 @@ extern "C" void Scaleform_Render_ArrayPaged_unsigned_int_4_16_PushBack(Cls* self
     }
     uint32_t offset = static_cast<uint32_t>(self->count) & 0xF;
     uint32_t* block = self->blocks[index];
-    block[offset] = *value;
+    block[offset] = *val;
     ++self->count;
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_unsigned_int_4_16_PushBack
@@ -2809,14 +2809,14 @@ struct BlockList {
 void Scaleform_Render_ArrayPaged_allocPage_Tessellator_MonoChainType_8(BlockList* list, uint64_t block);
 
 // Append `item`, adding a block when the last one is full.
-void BlockList::Scaleform_Render_ArrayPaged_PushBack_Tessellator_MonoChainType_8(void* const& item)
+void BlockList::Scaleform_Render_ArrayPaged_PushBack_Tessellator_MonoChainType_8(void* const& val)
 {
     uint64_t block = count >> 4;
     if (block >= blockCount)
     {
         Scaleform_Render_ArrayPaged_allocPage_Tessellator_MonoChainType_8(this, block);
     }
-    blocks[block][count & 0xf] = item;
+    blocks[block][count & 0xf] = val;
     ++count;
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_PushBack_Tessellator_MonoChainType_8
@@ -2834,12 +2834,12 @@ struct Object
 
 void Scaleform_Render_ArrayPaged_allocPage_MonoVertexType_2(Object* object, uint64_t blockIndex);
 
-void Scaleform_Render_ArrayPaged_PushBack_MonoVertexType_2(Object* object, uint64_t* value)
+void Scaleform_Render_ArrayPaged_PushBack_MonoVertexType_2(Object* object, uint64_t* val)
 {
     uint64_t blockIndex = object->count >> 4;
     if (blockIndex >= object->blockCount)
         Scaleform_Render_ArrayPaged_allocPage_MonoVertexType_2(object, blockIndex);
-    object->blocks[blockIndex][(uint32_t)object->count & 0xf] = *value;
+    object->blocks[blockIndex][(uint32_t)object->count & 0xf] = *val;
     object->count++;
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_PushBack_MonoVertexType_2
@@ -2894,13 +2894,13 @@ struct Object
 
 void Scaleform_Render_ArrayPaged_allocPage_BaseLineType(Object* object, uint64_t blockIndex);
 
-void Scaleform_Render_ArrayPaged_PushBack_BaseLineType(Object* object, const BaseLineType* value)
+void Scaleform_Render_ArrayPaged_PushBack_BaseLineType(Object* object, const BaseLineType* val)
 {
     uint64_t blockIndex = object->count >> 4;
     if (blockIndex >= object->blockCount)
         Scaleform_Render_ArrayPaged_allocPage_BaseLineType(object, blockIndex);
     uint32_t slot = (uint32_t)object->count & 0xf;
-    object->blocks[blockIndex][slot] = *value;
+    object->blocks[blockIndex][slot] = *val;
     ++object->count;
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_PushBack_BaseLineType
@@ -2921,14 +2921,14 @@ struct BlockList {
 void Scaleform_Render_ArrayPaged_allocPage_EdgeType(BlockList* list, uint64_t block);
 
 // Append `item`, adding a block when the last one is full.
-void BlockList::Scaleform_Render_ArrayPaged_PushBack_EdgeType(void* const& item)
+void BlockList::Scaleform_Render_ArrayPaged_PushBack_EdgeType(void* const& val)
 {
     uint64_t block = count >> 4;
     if (block >= blockCount)
     {
         Scaleform_Render_ArrayPaged_allocPage_EdgeType(this, block);
     }
-    blocks[block][count & 0xf] = item;
+    blocks[block][count & 0xf] = val;
     ++count;
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_PushBack_EdgeType
@@ -2954,7 +2954,7 @@ struct SegArray {
     InnerQuadType** chunks;        // 0x20
 };
 
-void Scaleform_Render_ArrayPaged_PushBack_InnerQuadType(SegArray* aThis, const Elem* aValue)
+void Scaleform_Render_ArrayPaged_PushBack_InnerQuadType(SegArray* aThis, const Elem* val)
 {
     size_t idx = aThis->count >> 4;
     if (idx >= aThis->chunkCount)
@@ -2962,8 +2962,8 @@ void Scaleform_Render_ArrayPaged_PushBack_InnerQuadType(SegArray* aThis, const E
 
     InnerQuadType* chunk = aThis->chunks[idx];
     size_t slot = aThis->count & 0xf;
-    chunk->items[slot].first = aValue->first;
-    chunk->items[slot].second = aValue->second;
+    chunk->items[slot].first = val->first;
+    chunk->items[slot].second = val->second;
     ++aThis->count;
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_PushBack_InnerQuadType
@@ -2988,7 +2988,7 @@ struct Container
 
 void Scaleform_Render_ArrayPaged_allocPage_Tessellator_IntersectionType(Container* container, uint64_t index);
 
-void Scaleform_Render_ArrayPaged_PushBack_Tessellator_IntersectionType(Container* container, IntersectionType* source)
+void Scaleform_Render_ArrayPaged_PushBack_Tessellator_IntersectionType(Container* container, IntersectionType* val)
 {
     uint64_t index = container->count >> 4;
     if (index >= container->capacity)
@@ -2998,9 +2998,9 @@ void Scaleform_Render_ArrayPaged_PushBack_Tessellator_IntersectionType(Container
     uint32_t slot = (uint32_t)container->count & 0xf;
     IntersectionType* block = container->blocks[index];
     IntersectionType* dest = &block[slot];
-    dest->unknown000 = source->unknown000;
-    dest->unknown004 = source->unknown004;
-    dest->unknown008 = source->unknown008;
+    dest->unknown000 = val->unknown000;
+    dest->unknown004 = val->unknown004;
+    dest->unknown008 = val->unknown008;
     ++container->count;
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_PushBack_Tessellator_IntersectionType
@@ -3035,7 +3035,7 @@ struct RecordPool {
 
 void Scaleform_Render_ArrayPaged_allocPage_Tessellator_MonoChainType(void* pool, uint64_t blockIndex);
 
-void Scaleform_Render_ArrayPaged_PushBack_Tessellator_MonoChainType(RecordPool* pool, const MonoChainType* source)
+void Scaleform_Render_ArrayPaged_PushBack_Tessellator_MonoChainType(RecordPool* pool, const MonoChainType* val)
 {
     uint64_t blockIndex = pool->count >> 4;
     if (blockIndex >= pool->blockCapacity)
@@ -3045,7 +3045,7 @@ void Scaleform_Render_ArrayPaged_PushBack_Tessellator_MonoChainType(RecordPool* 
     MonoChainType* block = (MonoChainType*)pool->blocks[blockIndex];
     MonoChainType* dest = block + slot;
 
-    *dest = *source;
+    *dest = *val;
     pool->count++;
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_PushBack_Tessellator_MonoChainType
@@ -3069,7 +3069,7 @@ struct Object
 
 void Scaleform_Render_ArrayPaged_allocPage_Tessellator_MonoVertexType(Object* object, uint64_t blockIndex);
 
-void Scaleform_Render_ArrayPaged_PushBack_Tessellator_MonoVertexType(Object* object, const MonoVertexType* value)
+void Scaleform_Render_ArrayPaged_PushBack_Tessellator_MonoVertexType(Object* object, const MonoVertexType* val)
 {
     uint64_t blockIndex = object->count >> 4;
     if (blockIndex >= object->capacity)
@@ -3078,7 +3078,7 @@ void Scaleform_Render_ArrayPaged_PushBack_Tessellator_MonoVertexType(Object* obj
     }
     uint32_t slot = (uint32_t)object->count & 0xf;
     MonoVertexType* block = object->blocks[blockIndex];
-    block[slot] = *value;
+    block[slot] = *val;
     ++object->count;
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_PushBack_Tessellator_MonoVertexType
@@ -3106,12 +3106,12 @@ struct BlockList
 void Scaleform_Render_ArrayPaged_allocPage_MonotoneType(BlockList* list, size_t blockIndex);
 
 // Appends a record, adding a block first when the last one is full.
-void BlockList::Scaleform_Render_ArrayPaged_PushBack_MonotoneType(const MonotoneType& record)
+void BlockList::Scaleform_Render_ArrayPaged_PushBack_MonotoneType(const MonotoneType& val)
 {
     size_t block = count / 16;
     if (block >= blockCount)
         Scaleform_Render_ArrayPaged_allocPage_MonotoneType(this, block);
-    blocks[block][count % 16] = record;
+    blocks[block][count % 16] = val;
     ++count;
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_PushBack_MonotoneType
@@ -3135,7 +3135,7 @@ struct Object
 
 void Scaleform_Render_ArrayPaged_allocPage_OuterEdgeType(Object* object, uint64_t blockIndex);
 
-void Scaleform_Render_ArrayPaged_PushBack_OuterEdgeType(Object* object, const OuterEdgeType* value)
+void Scaleform_Render_ArrayPaged_PushBack_OuterEdgeType(Object* object, const OuterEdgeType* val)
 {
     uint64_t blockIndex = object->count >> 4;
     if (blockIndex >= object->capacity)
@@ -3144,7 +3144,7 @@ void Scaleform_Render_ArrayPaged_PushBack_OuterEdgeType(Object* object, const Ou
     }
     uint32_t slot = (uint32_t)object->count & 0xf;
     OuterEdgeType* block = object->blocks[blockIndex];
-    block[slot] = *value;
+    block[slot] = *val;
     ++object->count;
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_PushBack_OuterEdgeType
@@ -3167,7 +3167,7 @@ struct Object
 
 void Scaleform_Render_ArrayPaged_allocPage_Tessellator_PathType(Object* object, uint64_t blockIndex);
 
-void Scaleform_Render_ArrayPaged_PushBack_Tessellator_PathType(Object* object, const PathType* value)
+void Scaleform_Render_ArrayPaged_PushBack_Tessellator_PathType(Object* object, const PathType* val)
 {
     uint64_t blockIndex = object->count >> 4;
     if (blockIndex >= object->capacity)
@@ -3176,7 +3176,7 @@ void Scaleform_Render_ArrayPaged_PushBack_Tessellator_PathType(Object* object, c
     }
     uint32_t slot = (uint32_t)object->count & 0xf;
     PathType* block = object->blocks[blockIndex];
-    block[slot] = *value;
+    block[slot] = *val;
     ++object->count;
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_PushBack_Tessellator_PathType
@@ -3238,14 +3238,14 @@ struct PagedRecords
     void Scaleform_Render_ArrayPaged_PushBack_ScanChainType(const ScanChainType& record);
 };
 
-void PagedRecords::Scaleform_Render_ArrayPaged_PushBack_ScanChainType(const ScanChainType& record)
+void PagedRecords::Scaleform_Render_ArrayPaged_PushBack_ScanChainType(const ScanChainType& val)
 {
     const size_t pageIndex = size / RecordPage::Capacity;
     if (pageIndex >= pageCount)
     {
         Scaleform_Render_ArrayPaged_allocPage_ScanChainType(pageIndex);
     }
-    pages[pageIndex]->records[size % RecordPage::Capacity] = record;
+    pages[pageIndex]->records[size % RecordPage::Capacity] = val;
     ++size;
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_PushBack_ScanChainType
@@ -3267,13 +3267,13 @@ struct PagedArray
     void Scaleform_Render_ArrayPaged_PushBack_Tessellator_SrcVertexType(Entry* const& value);
 };
 
-void PagedArray::Scaleform_Render_ArrayPaged_PushBack_Tessellator_SrcVertexType(Entry* const& value)
+void PagedArray::Scaleform_Render_ArrayPaged_PushBack_Tessellator_SrcVertexType(Entry* const& val)
 {
     const size_t block = size / 16;
     if (block >= blockCount)
         Scaleform_Render_ArrayPaged_allocPage_Tessellator_SrcVertexType(block);
 
-    blocks[block][size % 16] = value;
+    blocks[block][size % 16] = val;
     ++size;
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_PushBack_Tessellator_SrcVertexType
@@ -3294,14 +3294,14 @@ struct BlockList {
 void Scaleform_Render_ArrayPaged_allocPage_StarVertexType(BlockList* list, uint64_t block);
 
 // Append `item`, adding a block when the last one is full.
-void BlockList::Scaleform_Render_ArrayPaged_PushBack_StarVertexType(void* const& item)
+void BlockList::Scaleform_Render_ArrayPaged_PushBack_StarVertexType(void* const& val)
 {
     uint64_t block = count >> 4;
     if (block >= blockCount)
     {
         Scaleform_Render_ArrayPaged_allocPage_StarVertexType(this, block);
     }
-    blocks[block][count & 0xf] = item;
+    blocks[block][count & 0xf] = val;
     ++count;
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_PushBack_StarVertexType
@@ -3322,14 +3322,14 @@ struct BlockList {
 void Scaleform_Render_ArrayPaged_allocPage_StrokerEdgeType(BlockList* list, uint64_t block);
 
 // Append `item`, adding a block when the last one is full.
-void BlockList::Scaleform_Render_ArrayPaged_PushBack_StrokerEdgeType(void* const& item)
+void BlockList::Scaleform_Render_ArrayPaged_PushBack_StrokerEdgeType(void* const& val)
 {
     uint64_t block = count >> 4;
     if (block >= blockCount)
     {
         Scaleform_Render_ArrayPaged_allocPage_StrokerEdgeType(this, block);
     }
-    blocks[block][count & 0xf] = item;
+    blocks[block][count & 0xf] = val;
     ++count;
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_PushBack_StrokerEdgeType
@@ -3358,13 +3358,13 @@ struct Object
 
 void Scaleform_Render_ArrayPaged_Scaleform_Render_TessMesh_4_4_allocPage(Object* object, uint64_t blockIndex);
 
-void Scaleform_Render_ArrayPaged_Scaleform_Render_TessMesh_4_4_PushBack(Object* object, const TessMesh* value)
+void Scaleform_Render_ArrayPaged_Scaleform_Render_TessMesh_4_4_PushBack(Object* object, const TessMesh* val)
 {
     uint64_t blockIndex = object->count >> 4;
     if (blockIndex >= object->blockCount)
         Scaleform_Render_ArrayPaged_Scaleform_Render_TessMesh_4_4_allocPage(object, blockIndex);
     uint32_t slot = (uint32_t)object->count & 0xf;
-    object->blocks[blockIndex][slot] = *value;
+    object->blocks[blockIndex][slot] = *val;
     ++object->count;
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_Scaleform_Render_TessMesh_4_4_PushBack
@@ -3385,12 +3385,12 @@ struct Table {
     Elem20** pages;
 };
 
-void target(Table* self, const Elem20& item) {
+void target(Table* self, const Elem20& val) {
     uint64_t block = self->count >> 4;
     if (block >= self->blockCap) {
         InsertArenaPointerTableBlockOfSize140(&self->unk00, block);
     }
-    self->pages[block][self->count & 0xF] = item;
+    self->pages[block][self->count & 0xF] = val;
     ++self->count;
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_Scaleform_Render_TessVertex_4_16_PushBack
@@ -3413,7 +3413,7 @@ struct TmpEdgeAAType {
     uint64_t unk10;
 };
 
-extern "C" void Scaleform_Render_ArrayPaged_PushBack_TmpEdgeAAType(Cls* self, TmpEdgeAAType* item)
+extern "C" void Scaleform_Render_ArrayPaged_PushBack_TmpEdgeAAType(Cls* self, TmpEdgeAAType* val)
 {
     uint64_t idx = self->unk08 >> 3;
     if (idx >= self->unk10) {
@@ -3423,9 +3423,9 @@ extern "C" void Scaleform_Render_ArrayPaged_PushBack_TmpEdgeAAType(Cls* self, Tm
     uint64_t offset = static_cast<uint64_t>(slot) * 3;
     TmpEdgeAAType* dst = reinterpret_cast<TmpEdgeAAType*>(
         reinterpret_cast<uint8_t*>(self->unk20[idx]) + offset * 8);
-    dst->unk00 = item->unk00;
-    dst->unk08 = item->unk08;
-    dst->unk10 = item->unk10;
+    dst->unk00 = val->unk00;
+    dst->unk08 = val->unk08;
+    dst->unk10 = val->unk10;
     ++self->unk08;
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_PushBack_TmpEdgeAAType
@@ -3463,19 +3463,19 @@ struct Container {
     void* data;
 };
 
-extern "C" void Scaleform_Render_ArrayUnsafe_int_Resize(Container* self, uint64_t newCount)
+extern "C" void Scaleform_Render_ArrayUnsafe_int_Resize(Container* self, uint64_t size)
 {
-    if (newCount > self->count) {
-        uint64_t bytes = newCount * 4;
+    if (size > self->count) {
+        uint64_t bytes = size * 4;
         void* block = Scaleform_Render_LinearHeap_Alloc(self->unk00, bytes);
         memset_2(block, 0, bytes);
         if (self->data != nullptr && self->count != 0) {
             memcpy_2(block, self->data, self->count * 4);
         }
         self->data = block;
-        self->count = newCount;
+        self->count = size;
     } else {
-        self->count = newCount;
+        self->count = size;
     }
 }
 }   // namespace ns_Scaleform_Render_ArrayUnsafe_int_Resize
@@ -3525,17 +3525,17 @@ struct ArenaPointerArray {
 };
 
 // Sets the capacity, moving the pointers into a larger zero-filled block from the arena when it grows.
-void ArenaPointerArray::Scaleform_Render_ArrayUnsafe_Resize_MonoChainType(size_t count)
+void ArenaPointerArray::Scaleform_Render_ArrayUnsafe_Resize_MonoChainType(size_t size)
 {
-    if (count > capacity) {
-        void** block = static_cast<void**>(arena->Scaleform_Render_LinearHeap_Alloc(count * sizeof(void*)));
-        memset(block, 0, count * sizeof(void*));
+    if (size > capacity) {
+        void** block = static_cast<void**>(arena->Scaleform_Render_LinearHeap_Alloc(size * sizeof(void*)));
+        memset(block, 0, size * sizeof(void*));
         if (data && capacity) {
             memcpy(block, data, capacity * sizeof(void*));
         }
         data = block;
     }
-    capacity = count;
+    capacity = size;
 }
 }   // namespace ns_Scaleform_Render_ArrayUnsafe_Resize_MonoChainType
 
@@ -3551,11 +3551,11 @@ struct Cls {
     void* unk10;
 };
 
-extern "C" void Scaleform_Render_ArrayUnsafe_Resize_EdgeAAType(Cls* self, uint64_t count)
+extern "C" void Scaleform_Render_ArrayUnsafe_Resize_EdgeAAType(Cls* self, uint64_t size)
 {
-    if (count > self->unk08) {
+    if (size > self->unk08) {
         void* old = self->unk00;
-        uint64_t bytes = count * 0x18;
+        uint64_t bytes = size * 0x18;
         void* mem = Scaleform_Render_LinearHeap_Alloc(old, bytes);
         memset_2(mem, 0, bytes);
         void* src = self->unk10;
@@ -3566,10 +3566,10 @@ extern "C" void Scaleform_Render_ArrayUnsafe_Resize_EdgeAAType(Cls* self, uint64
             }
         }
         self->unk10 = mem;
-        self->unk08 = count;
+        self->unk08 = size;
         return;
     }
-    self->unk08 = count;
+    self->unk08 = size;
 }
 }   // namespace ns_Scaleform_Render_ArrayUnsafe_Resize_EdgeAAType
 
@@ -3582,10 +3582,10 @@ struct Tessellator
     uint8_t unk3b4[0x1c];
 };
 
-extern "C" void Scaleform_Render_Tessellator_SetEdgeAAWidth(Tessellator* self, float val)
+extern "C" void Scaleform_Render_Tessellator_SetEdgeAAWidth(Tessellator* self, float w)
 {
-    self->value = val;
-    if (val > 0.0f)
+    self->value = w;
+    if (w > 0.0f)
     {
         *(uint8_t*)&self->unk3b4[0] = 1;
     }
@@ -3797,14 +3797,14 @@ struct Tessellator {
 };
 
 // Looks up the name and scope of the indexed entry in the resolver's table.
-void* Tessellator::Scaleform_Render_Tessellator_SortTrianglesByVertex1(uint32_t index)
+void* Tessellator::Scaleform_Render_Tessellator_SortTrianglesByVertex1(uint32_t meshIdx)
 {
-    uint64_t slot = index;
+    uint64_t slot = meshIdx;
     void* name = entries[slot].name;
-    NamePair pair;
-    pair.scope = entries[slot].scope;
-    pair.name = name;
-    return Scaleform_Alg_QuickSortSliced_ArrayJagged(&pair, 0, name, reinterpret_cast<LookupTable*>(table));
+    NamePair adaptor;
+    adaptor.scope = entries[slot].scope;
+    adaptor.name = name;
+    return Scaleform_Alg_QuickSortSliced_ArrayJagged(&adaptor, 0, name, reinterpret_cast<LookupTable*>(table));
 }
 }   // namespace ns_Scaleform_Render_Tessellator_SortTrianglesByVertex1
 
@@ -3830,24 +3830,24 @@ struct BufferSegments
 
 void Scaleform_Render_ArrayJagged_AddArray(BufferSegments*);
 
-bool Scaleform_Render_ArrayJagged_Split(BufferSegments* segments, size_t index, size_t splitOffset)
+bool Scaleform_Render_ArrayJagged_Split(BufferSegments* segments, size_t i, size_t at)
 {
-    BufferSegment& segment = segments->At(index);
+    BufferSegment& segment = segments->At(i);
     size_t originalSize = segment.byteSize;
-    if (splitOffset >= originalSize)
+    if (at >= originalSize)
         return false;
 
-    size_t firstSize = splitOffset & ~size_t(15);
-    splitOffset /= 16;
-    size_t remainingUsed = segment.usedWords - splitOffset;
-    size_t remainingCapacity = segment.wordCapacity - splitOffset;
-    uint64_t* remainingWords = segment.words + splitOffset;
+    size_t firstSize = at & ~size_t(15);
+    at /= 16;
+    size_t remainingUsed = segment.usedWords - at;
+    size_t remainingCapacity = segment.wordCapacity - at;
+    uint64_t* remainingWords = segment.words + at;
 
     Scaleform_Render_ArrayJagged_AddArray(segments);
 
-    segments->At(index).usedWords = splitOffset;
-    segments->At(index).wordCapacity = splitOffset;
-    segments->At(index).byteSize = firstSize;
+    segments->At(i).usedWords = at;
+    segments->At(i).wordCapacity = at;
+    segments->At(i).byteSize = firstSize;
 
     size_t last = segments->count - 1;
     segments->At(last).usedWords = remainingUsed;
@@ -4079,22 +4079,22 @@ Matrix2x4<float> Tessellator::StretchTo(float x1, float y1, float x2, float y2)
         MaxX = -1e30f;
         MaxY = -1e30f;
         for (size_t i = 0; i < MeshVertices.GetSize(); ++i) {
-            const TessVertex vertex = MeshVertices[i];
-            if (vertex.x < MinX)
-                MinX = vertex.x;
-            if (vertex.y < MinY)
-                MinY = vertex.y;
-            if (vertex.x > MaxX)
-                MaxX = vertex.x;
-            if (vertex.y > MaxY)
-                MaxY = vertex.y;
+            const TessVertex v = MeshVertices[i];
+            if (v.x < MinX)
+                MinX = v.x;
+            if (v.y < MinY)
+                MinY = v.y;
+            if (v.x > MaxX)
+                MaxX = v.x;
+            if (v.y > MaxY)
+                MaxY = v.y;
         }
     }
     if (MinX < MaxX && MinY < MaxY) {
         matrix.SetRectToRect(MinX, MinY, MaxX, MaxY, x1, y1, x2, y2);
         for (size_t i = 0; i < MeshVertices.GetSize(); ++i) {
-            TessVertex& vertex = MeshVertices[i];
-            matrix.Transform(&vertex.x, &vertex.y);
+            TessVertex& v = MeshVertices[i];
+            matrix.Transform(&v.x, &v.y);
         }
         matrix.Invert();
     }
@@ -4827,19 +4827,19 @@ public:
     ArrayPaged<TessVertex, 4, 16> MeshVertices;     // 318
 };
 
-unsigned Tessellator::addEventVertex(const SrcVertexType& self)
+unsigned Tessellator::addEventVertex(const SrcVertexType& v1)
 {
-    float x = self.x;
+    float x = v1.x;
     if (x > LastX) {
         LastX = x;
-        TessVertex v;
-        v.x = x;
-        v.y = self.y;
-        v.Idx[0] = v.Idx[1] = 0xFFFF;
-        v.Styles[0] = v.Styles[1] = 0xFFFF;
-        v.Flags = 2;
-        v.Mesh = 0;
-        MeshVertices.PushBack(v);
+        TessVertex v2;
+        v2.x = x;
+        v2.y = v1.y;
+        v2.Idx[0] = v2.Idx[1] = 0xFFFF;
+        v2.Styles[0] = v2.Styles[1] = 0xFFFF;
+        v2.Flags = 2;
+        v2.Mesh = 0;
+        MeshVertices.PushBack(v2);
     }
     return (unsigned)MeshVertices.GetSize() - 1;
 }
@@ -5015,18 +5015,18 @@ struct Tessellator {
 };
 
 // Queues a link between two different IDs.  src: reasoned name
-void Tessellator::addStrokerEdge(uint32_t from, uint32_t to)
+void Tessellator::addStrokerEdge(uint32_t ia, uint32_t ib)
 {
-    StrokerEdgeType link;
-    link.from = from & 0xfffffff;
-    link.to = to & 0xfffffff;
-    if (link.from == link.to)
+    StrokerEdgeType e;
+    e.from = ia & 0xfffffff;
+    e.to = ib & 0xfffffff;
+    if (e.from == e.to)
         return;
     LinkQueue* queue = &links;
     uint64_t block = queue->size >> 4;
     if (block >= queue->blockCount)
         Scaleform_Render_ArrayPaged_allocPage_StrokerEdgeType(queue, block);
-    queue->blocks[block][(uint32_t)queue->size & 0xf] = link;
+    queue->blocks[block][(uint32_t)queue->size & 0xf] = e;
     ++queue->size;
 }
 }   // namespace ns_Scaleform_Render_Tessellator_addStrokerEdge
@@ -5424,19 +5424,19 @@ struct Tessellator {
 };
 
 // Grows the word array until it covers the index, optionally sets the bit, and tracks the largest index seen.
-void Tessellator::Scaleform_Render_Tessellator_addStyle(uint32_t index, bool set)
+void Tessellator::Scaleform_Render_Tessellator_addStyle(uint32_t style, bool complex)
 {
-    if (index == 0)
+    if (style == 0)
         return;
-    size_t bit = index;
+    size_t bit = style;
     while (words.count * 32 <= bit)
         words.Resize(words.count ? words.count * 2 : 8);
-    if (set) {
-        words.data[bit >> 5] |= 1 << (index & 31);
+    if (complex) {
+        words.data[bit >> 5] |= 1 << (style & 31);
         modified = 1;
     }
-    if (maxIndex < index)
-        maxIndex = index;
+    if (maxIndex < style)
+        maxIndex = style;
 }
 }   // namespace ns_Scaleform_Render_Tessellator_addStyle
 
@@ -5891,21 +5891,21 @@ void Tessellator::addTriangleAA(MonoVertexType* self,
 namespace ns_Scaleform_Render_ArrayJagged_allocPage {
 extern void* Scaleform_Render_LinearHeap_Alloc(void*, size_t);
 // src: REASONED from the split arena and table arguments, doubling growth, and installed pointer.
-void InsertSplitArenaPointerTableBlock(void* const* arena, uintptr_t* table, size_t index) {
-    if(index >= table[2]) {
-        if(table[3]) {
-            void* storage=Scaleform_Render_LinearHeap_Alloc(*arena, 16*table[2]);
-            memcpy(storage,reinterpret_cast<const void*>(table[3]),8*table[1]);
-            table[3]=reinterpret_cast<uintptr_t>(storage);
-            table[2]*=2;
+void InsertSplitArenaPointerTableBlock(void* const* arena, uintptr_t* a, size_t nb) {
+    if(nb >= a[2]) {
+        if(a[3]) {
+            void* storage=Scaleform_Render_LinearHeap_Alloc(*arena, 16*a[2]);
+            memcpy(storage,reinterpret_cast<const void*>(a[3]),8*a[1]);
+            a[3]=reinterpret_cast<uintptr_t>(storage);
+            a[2]*=2;
         } else {
-            table[2]=16;
-            table[3]=reinterpret_cast<uintptr_t>(Scaleform_Render_LinearHeap_Alloc(*arena,128));
+            a[2]=16;
+            a[3]=reinterpret_cast<uintptr_t>(Scaleform_Render_LinearHeap_Alloc(*arena,128));
         }
     }
     void* entry=Scaleform_Render_LinearHeap_Alloc(*arena,0x180);
-    reinterpret_cast<void**>(table[3])[index]=entry;
-    ++table[1];
+    reinterpret_cast<void**>(a[3])[nb]=entry;
+    ++a[1];
 }
 }   // namespace ns_Scaleform_Render_ArrayJagged_allocPage
 
@@ -5914,8 +5914,8 @@ namespace ns_Scaleform_Render_ArrayPaged_unsigned_int_3_4_allocPage {
 extern void* Scaleform_Render_LinearHeap_Alloc(void*, size_t);
 
 // src: REASONED allocates or grows the arena-backed pointer table and installs the allocated block at the requested index.
-void InsertArenaPointerTableBlockOfSize20(uintptr_t* fields, size_t index) {
-    if (index >= fields[3]) {
+void InsertArenaPointerTableBlockOfSize20(uintptr_t* fields, size_t nb) {
+    if (nb >= fields[3]) {
         if (fields[4]) {
             void* table = Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields[0]), 16 * fields[3]);
             memcpy(table, reinterpret_cast<const void*>(fields[4]), 8 * fields[2]);
@@ -5927,7 +5927,7 @@ void InsertArenaPointerTableBlockOfSize20(uintptr_t* fields, size_t index) {
         }
     }
     void* entry = Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields[0]), 0x20);
-    reinterpret_cast<void**>(fields[4])[index] = entry;
+    reinterpret_cast<void**>(fields[4])[nb] = entry;
     ++fields[2];
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_unsigned_int_3_4_allocPage
@@ -5958,8 +5958,8 @@ namespace ns_Scaleform_Render_ArrayPaged_allocPage_Tessellator_MonoChainType_8 {
 extern void* Scaleform_Render_LinearHeap_Alloc(void*, size_t);
 
 // src: REASONED allocates or grows the arena-backed pointer table and installs the allocated block at the requested index.
-void InsertArenaPointerTableBlockOfSize80(uintptr_t* fields, size_t index) {
-    if (index >= fields[3]) {
+void InsertArenaPointerTableBlockOfSize80(uintptr_t* fields, size_t nb) {
+    if (nb >= fields[3]) {
         if (fields[4]) {
             void* table = Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields[0]), 16 * fields[3]);
             memcpy(table, reinterpret_cast<const void*>(fields[4]), 8 * fields[2]);
@@ -5971,7 +5971,7 @@ void InsertArenaPointerTableBlockOfSize80(uintptr_t* fields, size_t index) {
         }
     }
     void* entry = Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields[0]), 0x80);
-    reinterpret_cast<void**>(fields[4])[index] = entry;
+    reinterpret_cast<void**>(fields[4])[nb] = entry;
     ++fields[2];
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_allocPage_Tessellator_MonoChainType_8
@@ -5989,8 +5989,8 @@ struct PointerTable {
 
 extern "C" void* Scaleform_Render_LinearHeap_Alloc(void* allocator, size_t bytes);
 
-void Scaleform_Render_ArrayPaged_allocPage_MonoVertexType_2(PointerTable* self, uint64_t index) {
-    if (index >= self->capacity) {
+void Scaleform_Render_ArrayPaged_allocPage_MonoVertexType_2(PointerTable* self, uint64_t nb) {
+    if (nb >= self->capacity) {
         if (self->entries) {
             void* grown = Scaleform_Render_LinearHeap_Alloc(self->allocator, self->capacity * 16);
             memcpy(grown, self->entries, self->count * 8);
@@ -6002,7 +6002,7 @@ void Scaleform_Render_ArrayPaged_allocPage_MonoVertexType_2(PointerTable* self, 
         }
     }
     void* element = Scaleform_Render_LinearHeap_Alloc(self->allocator, 128);
-    self->entries[index] = element;
+    self->entries[nb] = element;
     ++self->count;
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_allocPage_MonoVertexType_2
@@ -6012,8 +6012,8 @@ namespace ns_Scaleform_Render_ArrayPaged_allocPage_MonoVertexType_8 {
 extern void* Scaleform_Render_LinearHeap_Alloc(void*, size_t);
 
 // src: REASONED allocates or grows the arena-backed pointer table and installs the allocated block at the requested index.
-void InsertArenaPointerTableBlockOfSize80(uintptr_t* fields, size_t index) {
-    if (index >= fields[3]) {
+void InsertArenaPointerTableBlockOfSize80(uintptr_t* fields, size_t nb) {
+    if (nb >= fields[3]) {
         if (fields[4]) {
             void* table = Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields[0]), 16 * fields[3]);
             memcpy(table, reinterpret_cast<const void*>(fields[4]), 8 * fields[2]);
@@ -6025,7 +6025,7 @@ void InsertArenaPointerTableBlockOfSize80(uintptr_t* fields, size_t index) {
         }
     }
     void* entry = Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields[0]), 0x80);
-    reinterpret_cast<void**>(fields[4])[index] = entry;
+    reinterpret_cast<void**>(fields[4])[nb] = entry;
     ++fields[2];
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_allocPage_MonoVertexType_8
@@ -6035,8 +6035,8 @@ namespace ns_Scaleform_Render_ArrayPaged_allocPage_BaseLineType {
 extern void* Scaleform_Render_LinearHeap_Alloc(void*, size_t);
 
 // src: REASONED allocates or grows the arena-backed pointer table and installs the allocated block at the requested index.
-void InsertArenaPointerTableBlockOfSize1C0(uintptr_t* fields, size_t index) {
-    if (index >= fields[3]) {
+void InsertArenaPointerTableBlockOfSize1C0(uintptr_t* fields, size_t nb) {
+    if (nb >= fields[3]) {
         if (fields[4]) {
             void* table = Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields[0]), 16 * fields[3]);
             memcpy(table, reinterpret_cast<const void*>(fields[4]), 8 * fields[2]);
@@ -6048,7 +6048,7 @@ void InsertArenaPointerTableBlockOfSize1C0(uintptr_t* fields, size_t index) {
         }
     }
     void* entry = Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields[0]), 0x1c0);
-    reinterpret_cast<void**>(fields[4])[index] = entry;
+    reinterpret_cast<void**>(fields[4])[nb] = entry;
     ++fields[2];
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_allocPage_BaseLineType
@@ -6058,8 +6058,8 @@ namespace ns_Scaleform_Render_ArrayPaged_allocPage_EdgeType {
 extern void* Scaleform_Render_LinearHeap_Alloc(void*, size_t);
 
 // src: REASONED allocates or grows the arena-backed pointer table and installs the allocated block at the requested index.
-void InsertArenaPointerTableBlockOfSize80(uintptr_t* fields, size_t index) {
-    if (index >= fields[3]) {
+void InsertArenaPointerTableBlockOfSize80(uintptr_t* fields, size_t nb) {
+    if (nb >= fields[3]) {
         if (fields[4]) {
             void* table = Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields[0]), 16 * fields[3]);
             memcpy(table, reinterpret_cast<const void*>(fields[4]), 8 * fields[2]);
@@ -6071,7 +6071,7 @@ void InsertArenaPointerTableBlockOfSize80(uintptr_t* fields, size_t index) {
         }
     }
     void* entry = Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields[0]), 0x80);
-    reinterpret_cast<void**>(fields[4])[index] = entry;
+    reinterpret_cast<void**>(fields[4])[nb] = entry;
     ++fields[2];
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_allocPage_EdgeType
@@ -6081,8 +6081,8 @@ namespace ns_Scaleform_Render_ArrayPaged_allocPage_InnerQuadType {
 extern void* Scaleform_Render_LinearHeap_Alloc(void*, size_t);
 
 // src: REASONED allocates or grows the arena-backed pointer table and installs the allocated block at the requested index.
-void InsertArenaPointerTableBlockOfSize100(uintptr_t* fields, size_t index) {
-    if (index >= fields[3]) {
+void InsertArenaPointerTableBlockOfSize100(uintptr_t* fields, size_t nb) {
+    if (nb >= fields[3]) {
         if (fields[4]) {
             void* table = Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields[0]), 16 * fields[3]);
             memcpy(table, reinterpret_cast<const void*>(fields[4]), 8 * fields[2]);
@@ -6094,7 +6094,7 @@ void InsertArenaPointerTableBlockOfSize100(uintptr_t* fields, size_t index) {
         }
     }
     void* entry = Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields[0]), 0x100);
-    reinterpret_cast<void**>(fields[4])[index] = entry;
+    reinterpret_cast<void**>(fields[4])[nb] = entry;
     ++fields[2];
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_allocPage_InnerQuadType
@@ -6104,8 +6104,8 @@ namespace ns_Scaleform_Render_ArrayPaged_allocPage_Tessellator_IntersectionType 
 extern void* Scaleform_Render_LinearHeap_Alloc(void*, size_t);
 
 // src: REASONED allocates or grows the arena-backed pointer table and installs the allocated block at the requested index.
-void InsertArenaPointerTableBlockOfSizeC0(uintptr_t* fields, size_t index) {
-    if (index >= fields[3]) {
+void InsertArenaPointerTableBlockOfSizeC0(uintptr_t* fields, size_t nb) {
+    if (nb >= fields[3]) {
         if (fields[4]) {
             void* table = Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields[0]), 16 * fields[3]);
             memcpy(table, reinterpret_cast<const void*>(fields[4]), 8 * fields[2]);
@@ -6117,7 +6117,7 @@ void InsertArenaPointerTableBlockOfSizeC0(uintptr_t* fields, size_t index) {
         }
     }
     void* entry = Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields[0]), 0xc0);
-    reinterpret_cast<void**>(fields[4])[index] = entry;
+    reinterpret_cast<void**>(fields[4])[nb] = entry;
     ++fields[2];
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_allocPage_Tessellator_IntersectionType
@@ -6127,8 +6127,8 @@ namespace ns_Scaleform_Render_ArrayPaged_allocPage_Tessellator_MonoChainType {
 extern void* Scaleform_Render_LinearHeap_Alloc(void*, size_t);
 
 // src: REASONED allocates or grows the arena-backed pointer table and installs the allocated block at the requested index.
-void InsertArenaPointerTableBlockOfSize2C0(uintptr_t* fields, size_t index) {
-    if (index >= fields[3]) {
+void InsertArenaPointerTableBlockOfSize2C0(uintptr_t* fields, size_t nb) {
+    if (nb >= fields[3]) {
         if (fields[4]) {
             void* table = Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields[0]), 16 * fields[3]);
             memcpy(table, reinterpret_cast<const void*>(fields[4]), 8 * fields[2]);
@@ -6140,7 +6140,7 @@ void InsertArenaPointerTableBlockOfSize2C0(uintptr_t* fields, size_t index) {
         }
     }
     void* entry = Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields[0]), 0x2c0);
-    reinterpret_cast<void**>(fields[4])[index] = entry;
+    reinterpret_cast<void**>(fields[4])[nb] = entry;
     ++fields[2];
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_allocPage_Tessellator_MonoChainType
@@ -6165,9 +6165,9 @@ struct PageTable
     void** pages;
 };
 
-void PageTable::Scaleform_Render_ArrayPaged_allocPage_Tessellator_MonoVertexType(unsigned long long a_page)
+void PageTable::Scaleform_Render_ArrayPaged_allocPage_Tessellator_MonoVertexType(unsigned long long nb)
 {
-    if (a_page >= capacity) {
+    if (nb >= capacity) {
         if (pages) {
             void** grown = static_cast<void**>(Scaleform_Render_LinearHeap_Alloc(arena, capacity * 16));
             memcpy(grown, pages, pageCount * 8);
@@ -6178,7 +6178,7 @@ void PageTable::Scaleform_Render_ArrayPaged_allocPage_Tessellator_MonoVertexType
             pages = static_cast<void**>(Scaleform_Render_LinearHeap_Alloc(arena, 0x80));
         }
     }
-    pages[a_page] = Scaleform_Render_LinearHeap_Alloc(arena, 0x100);
+    pages[nb] = Scaleform_Render_LinearHeap_Alloc(arena, 0x100);
     ++pageCount;
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_allocPage_Tessellator_MonoVertexType
@@ -6209,8 +6209,8 @@ namespace ns_Scaleform_Render_ArrayPaged_allocPage_OuterEdgeType {
 extern void* Scaleform_Render_LinearHeap_Alloc(void*, size_t);
 
 // src: REASONED allocates or grows the arena-backed pointer table and installs the allocated block at the requested index.
-void InsertArenaPointerTableBlockOfSize100(uintptr_t* fields, size_t index) {
-    if (index >= fields[3]) {
+void InsertArenaPointerTableBlockOfSize100(uintptr_t* fields, size_t nb) {
+    if (nb >= fields[3]) {
         if (fields[4]) {
             void* table = Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields[0]), 16 * fields[3]);
             memcpy(table, reinterpret_cast<const void*>(fields[4]), 8 * fields[2]);
@@ -6222,7 +6222,7 @@ void InsertArenaPointerTableBlockOfSize100(uintptr_t* fields, size_t index) {
         }
     }
     void* entry = Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields[0]), 0x100);
-    reinterpret_cast<void**>(fields[4])[index] = entry;
+    reinterpret_cast<void**>(fields[4])[nb] = entry;
     ++fields[2];
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_allocPage_OuterEdgeType
@@ -6232,8 +6232,8 @@ namespace ns_Scaleform_Render_ArrayPaged_allocPage_Tessellator_PathType {
 extern void* Scaleform_Render_LinearHeap_Alloc(void*, size_t);
 
 // src: REASONED allocates or grows the arena-backed pointer table and installs the allocated block at the requested index.
-void InsertArenaPointerTableBlockOfSize100(uintptr_t* fields, size_t index) {
-    if (index >= fields[3]) {
+void InsertArenaPointerTableBlockOfSize100(uintptr_t* fields, size_t nb) {
+    if (nb >= fields[3]) {
         if (fields[4]) {
             void* table = Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields[0]), 16 * fields[3]);
             memcpy(table, reinterpret_cast<const void*>(fields[4]), 8 * fields[2]);
@@ -6245,7 +6245,7 @@ void InsertArenaPointerTableBlockOfSize100(uintptr_t* fields, size_t index) {
         }
     }
     void* entry = Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields[0]), 0x100);
-    reinterpret_cast<void**>(fields[4])[index] = entry;
+    reinterpret_cast<void**>(fields[4])[nb] = entry;
     ++fields[2];
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_allocPage_Tessellator_PathType
@@ -6255,8 +6255,8 @@ namespace ns_Scaleform_Render_ArrayPaged_allocPage_PendingEndType {
 extern void* Scaleform_Render_LinearHeap_Alloc(void*, size_t);
 
 // src: REASONED allocates or grows the arena-backed pointer table and installs the allocated block at the requested index.
-void InsertArenaPointerTableBlockOfSize100(uintptr_t* fields, size_t index) {
-    if (index >= fields[3]) {
+void InsertArenaPointerTableBlockOfSize100(uintptr_t* fields, size_t nb) {
+    if (nb >= fields[3]) {
         if (fields[4]) {
             void* table = Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields[0]), 16 * fields[3]);
             memcpy(table, reinterpret_cast<const void*>(fields[4]), 8 * fields[2]);
@@ -6268,7 +6268,7 @@ void InsertArenaPointerTableBlockOfSize100(uintptr_t* fields, size_t index) {
         }
     }
     void* entry = Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields[0]), 0x100);
-    reinterpret_cast<void**>(fields[4])[index] = entry;
+    reinterpret_cast<void**>(fields[4])[nb] = entry;
     ++fields[2];
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_allocPage_PendingEndType
@@ -6291,9 +6291,9 @@ struct BlockMap
 };
 
 // Stores a newly allocated block at the index, growing the block table first when it is full.
-void BlockMap::Scaleform_Render_ArrayPaged_allocPage_ScanChainType(size_t index)
+void BlockMap::Scaleform_Render_ArrayPaged_allocPage_ScanChainType(size_t nb)
 {
-    if (index >= capacity)
+    if (nb >= capacity)
     {
         if (blocks)
         {
@@ -6308,7 +6308,7 @@ void BlockMap::Scaleform_Render_ArrayPaged_allocPage_ScanChainType(size_t index)
             blocks = static_cast<void**>(Scaleform_Render_LinearHeap_Alloc(pool, 0x40));
         }
     }
-    blocks[index] = Scaleform_Render_LinearHeap_Alloc(pool, 0x180);
+    blocks[nb] = Scaleform_Render_LinearHeap_Alloc(pool, 0x180);
     ++blockCount;
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_allocPage_ScanChainType
@@ -6333,9 +6333,9 @@ struct BlockTable
 	void** blocks;      // 20
 };
 
-void BlockTable::Scaleform_Render_ArrayPaged_allocPage_Tessellator_SrcVertexType(uint64_t a_index)
+void BlockTable::Scaleform_Render_ArrayPaged_allocPage_Tessellator_SrcVertexType(uint64_t nb)
 {
-	if (a_index >= capacity) {
+	if (nb >= capacity) {
 		if (blocks) {
 			void** grown = static_cast<void**>(Scaleform_Render_LinearHeap_Alloc(arena, capacity * 2 * sizeof(void*)));
 			memcpy(grown, blocks, count * sizeof(void*));
@@ -6346,7 +6346,7 @@ void BlockTable::Scaleform_Render_ArrayPaged_allocPage_Tessellator_SrcVertexType
 			blocks = static_cast<void**>(Scaleform_Render_LinearHeap_Alloc(arena, 16 * sizeof(void*)));
 		}
 	}
-	blocks[a_index] = Scaleform_Render_LinearHeap_Alloc(arena, 0x80);
+	blocks[nb] = Scaleform_Render_LinearHeap_Alloc(arena, 0x80);
 	++count;
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_allocPage_Tessellator_SrcVertexType
@@ -6356,8 +6356,8 @@ namespace ns_Scaleform_Render_ArrayPaged_allocPage_StarVertexType {
 extern void* Scaleform_Render_LinearHeap_Alloc(void*, size_t);
 
 // src: REASONED allocates or grows the arena-backed pointer table and installs the allocated block at the requested index.
-void InsertArenaPointerTableBlockOfSize80(uintptr_t* fields, size_t index) {
-    if (index >= fields[3]) {
+void InsertArenaPointerTableBlockOfSize80(uintptr_t* fields, size_t nb) {
+    if (nb >= fields[3]) {
         if (fields[4]) {
             void* table = Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields[0]), 16 * fields[3]);
             memcpy(table, reinterpret_cast<const void*>(fields[4]), 8 * fields[2]);
@@ -6369,7 +6369,7 @@ void InsertArenaPointerTableBlockOfSize80(uintptr_t* fields, size_t index) {
         }
     }
     void* entry = Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields[0]), 0x80);
-    reinterpret_cast<void**>(fields[4])[index] = entry;
+    reinterpret_cast<void**>(fields[4])[nb] = entry;
     ++fields[2];
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_allocPage_StarVertexType
@@ -6388,9 +6388,9 @@ struct BlockArray {
     void Scaleform_Render_ArrayPaged_allocPage_StrokerEdgeType(uint64_t index);
 };
 
-void BlockArray::Scaleform_Render_ArrayPaged_allocPage_StrokerEdgeType(uint64_t index)
+void BlockArray::Scaleform_Render_ArrayPaged_allocPage_StrokerEdgeType(uint64_t nb)
 {
-    if (index >= capacity) {
+    if (nb >= capacity) {
         if (blocks) {
             void** newBlocks = (void**)Scaleform_Render_LinearHeap_Alloc(allocator, capacity * 16);
             memcpy(newBlocks, blocks, count * 8);
@@ -6401,7 +6401,7 @@ void BlockArray::Scaleform_Render_ArrayPaged_allocPage_StrokerEdgeType(uint64_t 
             blocks = (void**)Scaleform_Render_LinearHeap_Alloc(allocator, 0x80);
         }
     }
-    blocks[index] = Scaleform_Render_LinearHeap_Alloc(allocator, 0x80);
+    blocks[nb] = Scaleform_Render_LinearHeap_Alloc(allocator, 0x80);
     ++count;
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_allocPage_StrokerEdgeType
@@ -6411,8 +6411,8 @@ namespace ns_Scaleform_Render_ArrayPaged_Scaleform_Render_TessMesh_4_4_allocPage
 extern void* Scaleform_Render_LinearHeap_Alloc(void*, size_t);
 
 // src: REASONED allocates or grows the arena-backed pointer table and installs the allocated block at the requested index.
-void InsertArenaPointerTableBlockOfSize1C0(uintptr_t* fields, size_t index) {
-    if (index >= fields[3]) {
+void InsertArenaPointerTableBlockOfSize1C0(uintptr_t* fields, size_t nb) {
+    if (nb >= fields[3]) {
         if (fields[4]) {
             void* table = Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields[0]), 16 * fields[3]);
             memcpy(table, reinterpret_cast<const void*>(fields[4]), 8 * fields[2]);
@@ -6424,7 +6424,7 @@ void InsertArenaPointerTableBlockOfSize1C0(uintptr_t* fields, size_t index) {
         }
     }
     void* entry = Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields[0]), 0x1c0);
-    reinterpret_cast<void**>(fields[4])[index] = entry;
+    reinterpret_cast<void**>(fields[4])[nb] = entry;
     ++fields[2];
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_Scaleform_Render_TessMesh_4_4_allocPage
@@ -6434,8 +6434,8 @@ namespace ns_Scaleform_Render_ArrayPaged_Scaleform_Render_TessVertex_4_16_allocP
 extern void* Scaleform_Render_LinearHeap_Alloc(void*, size_t);
 
 // src: REASONED allocates or grows the arena-backed pointer table and installs the allocated block at the requested index.
-void InsertArenaPointerTableBlockOfSize140(uintptr_t* fields, size_t index) {
-    if (index >= fields[3]) {
+void InsertArenaPointerTableBlockOfSize140(uintptr_t* fields, size_t nb) {
+    if (nb >= fields[3]) {
         if (fields[4]) {
             void* table = Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields[0]), 16 * fields[3]);
             memcpy(table, reinterpret_cast<const void*>(fields[4]), 8 * fields[2]);
@@ -6447,7 +6447,7 @@ void InsertArenaPointerTableBlockOfSize140(uintptr_t* fields, size_t index) {
         }
     }
     void* entry = Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields[0]), 0x140);
-    reinterpret_cast<void**>(fields[4])[index] = entry;
+    reinterpret_cast<void**>(fields[4])[nb] = entry;
     ++fields[2];
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_Scaleform_Render_TessVertex_4_16_allocPage
@@ -6457,8 +6457,8 @@ namespace ns_Scaleform_Render_ArrayPaged_allocPage_TmpEdgeAAType {
 extern void* Scaleform_Render_LinearHeap_Alloc(void*, size_t);
 
 // src: REASONED allocates or grows the arena-backed pointer table and installs the allocated block at the requested index.
-void InsertArenaPointerTableBlockOfSizeC0(uintptr_t* fields, size_t index) {
-    if (index >= fields[3]) {
+void InsertArenaPointerTableBlockOfSizeC0(uintptr_t* fields, size_t nb) {
+    if (nb >= fields[3]) {
         if (fields[4]) {
             void* table = Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields[0]), 16 * fields[3]);
             memcpy(table, reinterpret_cast<const void*>(fields[4]), 8 * fields[2]);
@@ -6470,7 +6470,7 @@ void InsertArenaPointerTableBlockOfSizeC0(uintptr_t* fields, size_t index) {
         }
     }
     void* entry = Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields[0]), 0xc0);
-    reinterpret_cast<void**>(fields[4])[index] = entry;
+    reinterpret_cast<void**>(fields[4])[nb] = entry;
     ++fields[2];
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_allocPage_TmpEdgeAAType
@@ -6996,11 +6996,11 @@ struct MonoChainType
     float unknown010;
 };
 
-bool Scaleform_Render_Tessellator_cmpActiveChains(MonoChainType* first, MonoChainType* second)
+bool Scaleform_Render_Tessellator_cmpActiveChains(MonoChainType* a, MonoChainType* b)
 {
-    if (first->unknown00c != second->unknown00c)
-        return second->unknown00c > first->unknown00c;
-    return first->unknown010 < second->unknown010;
+    if (a->unknown00c != b->unknown00c)
+        return b->unknown00c > a->unknown00c;
+    return a->unknown010 < b->unknown010;
 }
 }   // namespace ns_Scaleform_Render_Tessellator_cmpActiveChains
 
@@ -7013,14 +7013,14 @@ struct TmpEdgeAAType
     uint32_t unk14;
 };
 
-extern "C" bool Scaleform_Render_Tessellator_cmpEdgeAA(TmpEdgeAAType* self, TmpEdgeAAType* other)
+extern "C" bool Scaleform_Render_Tessellator_cmpEdgeAA(TmpEdgeAAType* a, TmpEdgeAAType* b)
 {
-    if (self->unk10 == other->unk10)
+    if (a->unk10 == b->unk10)
     {
-        return (self->unk14 < other->unk14);
+        return (a->unk14 < b->unk14);
     }
 
-    return (other->unk10 > self->unk10);
+    return (b->unk10 > a->unk10);
 }
 }   // namespace ns_Scaleform_Render_Tessellator_cmpEdgeAA
 
@@ -7052,13 +7052,13 @@ struct MonoChainType
 };
 
 // Orders items by position: x, then y, then z.
-bool Scaleform_Render_Tessellator_cmpMonoChains(const MonoChainType* first, const MonoChainType* second)
+bool Scaleform_Render_Tessellator_cmpMonoChains(const MonoChainType* a, const MonoChainType* b)
 {
-    if (first->x != second->x)
-        return first->x < second->x;
-    if (first->y != second->y)
-        return first->y < second->y;
-    return first->z < second->z;
+    if (a->x != b->x)
+        return a->x < b->x;
+    if (a->y != b->y)
+        return a->y < b->y;
+    return a->z < b->z;
 }
 }   // namespace ns_Scaleform_Render_Tessellator_cmpMonoChains
 
@@ -7524,38 +7524,38 @@ class Tessellator
 };
 
 // src: PC_PDB_2019 0x142377780
-bool Tessellator::computeMiter(const TessVertex& first, const TessVertex& middle,
-                              const TessVertex& last, TessVertex* miter, TessVertex* bevel)
+bool Tessellator::computeMiter(const TessVertex& v1, const TessVertex& v2,
+                              const TessVertex& v3, TessVertex* newVer1, TessVertex* newVer2)
 {
-    float x = middle.x;
-    float y = middle.y;
-    const float firstLength = Math2D::Distance(first, middle);
-    const float lastLength = Math2D::Distance(middle, last);
-    float turn = Math2D::TurnRatio(first, middle, last, firstLength, lastLength);
+    float x = v2.x;
+    float y = v2.y;
+    const float firstLength = Math2D::Distance(v1, v2);
+    const float lastLength = Math2D::Distance(v2, v3);
+    float turn = Math2D::TurnRatio(v1, v2, v3, firstLength, lastLength);
     const bool outside = turn < 0;
     const float epsilon = (firstLength + lastLength) * IntersectionEpsilon;
-    const float firstOffsetX = EdgeAAWidth * (middle.y - first.y) / firstLength;
-    const float firstOffsetY = EdgeAAWidth * (first.x - middle.x) / firstLength;
-    const float lastOffsetX = EdgeAAWidth * (last.y - middle.y) / lastLength;
-    const float lastOffsetY = EdgeAAWidth * (middle.x - last.x) / lastLength;
+    const float firstOffsetX = EdgeAAWidth * (v2.y - v1.y) / firstLength;
+    const float firstOffsetY = EdgeAAWidth * (v1.x - v2.x) / firstLength;
+    const float lastOffsetX = EdgeAAWidth * (v3.y - v2.y) / lastLength;
+    const float lastOffsetY = EdgeAAWidth * (v2.x - v3.x) / lastLength;
     bool split = false;
 
     turn = fabsf(turn);
     if (turn < 0.125f) {
         if (firstLength > lastLength) {
-            x = middle.x + firstOffsetX;
-            y = middle.y + firstOffsetY;
+            x = v2.x + firstOffsetX;
+            y = v2.y + firstOffsetY;
         } else {
-            x = middle.x + lastOffsetX;
-            y = middle.y + lastOffsetY;
+            x = v2.x + lastOffsetX;
+            y = v2.y + lastOffsetY;
         }
     } else {
-        if (Math2D::Intersection(first.x + firstOffsetX, first.y + firstOffsetY,
-                                 middle.x + firstOffsetX, middle.y + firstOffsetY,
-                                 middle.x + lastOffsetX, middle.y + lastOffsetY,
-                                 last.x + lastOffsetX, last.y + lastOffsetY,
+        if (Math2D::Intersection(v1.x + firstOffsetX, v1.y + firstOffsetY,
+                                 v2.x + firstOffsetX, v2.y + firstOffsetY,
+                                 v2.x + lastOffsetX, v2.y + lastOffsetY,
+                                 v3.x + lastOffsetX, v3.y + lastOffsetY,
                                  &x, &y, epsilon)) {
-            const float distance = Math2D::Distance(middle.x, middle.y, x, y);
+            const float distance = Math2D::Distance(v2.x, v2.y, x, y);
             float limit;
             if (outside) {
                 limit = EdgeAAWidth * 4.0f;
@@ -7563,26 +7563,26 @@ bool Tessellator::computeMiter(const TessVertex& first, const TessVertex& middle
                 limit = (firstLength < lastLength ? firstLength : lastLength) / turn;
             }
             if (distance > limit) {
-                if (bevel) {
+                if (newVer2) {
                     const float extension = outside ? 2.0f : 0.0f;
-                    x = middle.x + firstOffsetX - extension * firstOffsetY;
-                    y = middle.y + firstOffsetY + extension * firstOffsetX;
-                    bevel->x = middle.x + lastOffsetX + extension * lastOffsetY;
-                    bevel->y = middle.y + lastOffsetY - extension * lastOffsetX;
+                    x = v2.x + firstOffsetX - extension * firstOffsetY;
+                    y = v2.y + firstOffsetY + extension * firstOffsetX;
+                    newVer2->x = v2.x + lastOffsetX + extension * lastOffsetY;
+                    newVer2->y = v2.y + lastOffsetY - extension * lastOffsetX;
                     split = true;
                 } else {
                     limit /= distance;
-                    x = middle.x + (x - middle.x) * limit;
-                    y = middle.y + (y - middle.y) * limit;
+                    x = v2.x + (x - v2.x) * limit;
+                    y = v2.y + (y - v2.y) * limit;
                 }
             }
         } else {
-            x = middle.x;
-            y = middle.y;
+            x = v2.x;
+            y = v2.y;
         }
     }
-    miter->x = x;
-    miter->y = y;
+    newVer1->x = x;
+    newVer1->y = y;
     return split;
 }
 
@@ -7782,31 +7782,31 @@ class Tessellator
 };
 
 // src: PC_PDB_2019 0x142377ba0
-void Tessellator::connectPendingToLeft(ScanChainType* scan, unsigned vertex)
+void Tessellator::connectPendingToLeft(ScanChainType* scan, unsigned targetVertex)
 {
     MonotoneType* monotone = scan->monotone;
     unsigned style = monotone->style;
     BaseLineType* base = monotone->lowerBase;
     monotone->lowerBase = 0;
 
-    PendingEndType first(base->vertexLeft, scan->monotone);
-    TessBaseLineIterator<ArrayPaged<PendingEndType, 4, 4> > it(PendingEnds, base, &first);
+    PendingEndType scanLeft(base->vertexLeft, scan->monotone);
+    TessBaseLineIterator<ArrayPaged<PendingEndType, 4, 4> > it(PendingEnds, base, &scanLeft);
     do {
         PendingEndType* pending = const_cast<PendingEndType*>(it.Chain);
         if (it.Vertex1 != it.Vertex2) {
             if (it.First) {
                 growMonotone(scan->monotone, it.Vertex2);
-                growMonotone(scan->monotone, vertex, vertex);
+                growMonotone(scan->monotone, targetVertex, targetVertex);
             } else {
                 if (it.Style != style || !pending->monotone) {
                     pending->monotone = startMonotone(style);
                     growMonotone(pending->monotone, it.Vertex1, it.Vertex2);
                 }
                 if (it.Remaining) {
-                    growMonotone(pending->monotone, vertex, vertex);
+                    growMonotone(pending->monotone, targetVertex, targetVertex);
                 } else {
                     scan->monotone = pending->monotone;
-                    growMonotone(scan->monotone, vertex | LeftFlag);
+                    growMonotone(scan->monotone, targetVertex | LeftFlag);
                 }
             }
         }
@@ -7979,15 +7979,15 @@ class Tessellator
 };
 
 // src: PC_PDB_2019 0x1423787b0
-void Tessellator::connectPendingToRight(ScanChainType* scan, unsigned vertex)
+void Tessellator::connectPendingToRight(ScanChainType* scan, unsigned targetVertex)
 {
     MonotoneType* monotone = scan->monotone;
     BaseLineType* base = monotone->lowerBase;
     unsigned style = monotone->style;
     monotone->lowerBase = 0;
 
-    PendingEndType first(base->vertexLeft, scan->monotone);
-    TessBaseLineIterator<ArrayPaged<PendingEndType, 4, 4> > it(PendingEnds, base, &first, style);
+    PendingEndType scanLeft(base->vertexLeft, scan->monotone);
+    TessBaseLineIterator<ArrayPaged<PendingEndType, 4, 4> > it(PendingEnds, base, &scanLeft, style);
 
     // Close the incoming monotone at the first pending endpoint and the new right vertex.
     {
@@ -8012,7 +8012,7 @@ void Tessellator::connectPendingToRight(ScanChainType* scan, unsigned vertex)
     }
     {
         MonotoneType* segment = scan->monotone;
-        unsigned vertexIndex = vertex;
+        unsigned vertexIndex = targetVertex;
         MonoVertexType newVertex(vertexIndex);
         if (!segment->start) {
             MonoVertices.PushBack(newVertex);
@@ -8080,8 +8080,8 @@ void Tessellator::connectPendingToRight(ScanChainType* scan, unsigned vertex)
             {
                 // The new vertex is both sides of each surviving interval.
                 MonotoneType* segment = pending->monotone;
-                if (vertex != InvalidVertex) {
-                    unsigned vertexIndex = vertex | LeftFlag;
+                if (targetVertex != InvalidVertex) {
+                    unsigned vertexIndex = targetVertex | LeftFlag;
                     MonoVertexType newVertex(vertexIndex);
                     if (!segment->start) {
                         MonoVertices.PushBack(newVertex);
@@ -8099,8 +8099,8 @@ void Tessellator::connectPendingToRight(ScanChainType* scan, unsigned vertex)
                         }
                     }
                 }
-                if (vertex != InvalidVertex) {
-                    unsigned vertexIndex = vertex & ~LeftFlag;
+                if (targetVertex != InvalidVertex) {
+                    unsigned vertexIndex = targetVertex & ~LeftFlag;
                     MonoVertexType newVertex(vertexIndex);
                     if (!segment->start) {
                         MonoVertices.PushBack(newVertex);
@@ -8248,46 +8248,46 @@ class Tessellator {
 };
 
 // src: PC_PDB_2019 0x1423790b0
-void Tessellator::connectStarting(ScanChainType* chain, BaseLineType* base) {
+void Tessellator::connectStarting(ScanChainType* scan, BaseLineType* upperBase) {
     const unsigned invalidVertex = ~0u;
     const unsigned vertexMask = 0x0fffffffu;
     const unsigned leftFlag = 0x80000000u;
 
-    if (chain && chain->Monotone) {
-        unsigned vertex = lastMonoVertex(chain->Monotone);
-        base->VertexLeft = base->VertexRight = invalidVertex;
+    if (scan && scan->Monotone) {
+        unsigned vertex = lastMonoVertex(scan->Monotone);
+        upperBase->VertexLeft = upperBase->VertexRight = invalidVertex;
         for (unsigned count = 0; count < 2; ++count) {
-            if (vertex == invalidVertex || base->Y > Vertices[vertex & vertexMask].Y)
+            if (vertex == invalidVertex || upperBase->Y > Vertices[vertex & vertexMask].Y)
                 break;
             if (vertex & leftFlag)
-                base->VertexLeft = vertex & vertexMask;
+                upperBase->VertexLeft = vertex & vertexMask;
             else
-                base->VertexRight = vertex;
-            removeLastMonoVertex(chain->Monotone);
-            vertex = lastMonoVertex(chain->Monotone);
+                upperBase->VertexRight = vertex;
+            removeLastMonoVertex(scan->Monotone);
+            vertex = lastMonoVertex(scan->Monotone);
         }
 
-        if (chain->Monotone->PendingBase)
-            return connectStartingToPending(chain, base);
+        if (scan->Monotone->PendingBase)
+            return connectStartingToPending(scan, upperBase);
 
         if (vertex == invalidVertex) {
-            if (base->VertexRight != invalidVertex) {
-                vertex = base->VertexRight;
-                base->VertexRight = invalidVertex;
-                growMonotone(chain->Monotone, vertex);
-            } else if (base->VertexLeft != invalidVertex) {
-                vertex = base->VertexLeft;
-                base->VertexLeft = invalidVertex;
-                growMonotone(chain->Monotone, vertex);
+            if (upperBase->VertexRight != invalidVertex) {
+                vertex = upperBase->VertexRight;
+                upperBase->VertexRight = invalidVertex;
+                growMonotone(scan->Monotone, vertex);
+            } else if (upperBase->VertexLeft != invalidVertex) {
+                vertex = upperBase->VertexLeft;
+                upperBase->VertexLeft = invalidVertex;
+                growMonotone(scan->Monotone, vertex);
             }
         }
 
         if (vertex & leftFlag)
-            connectStartingToLeft(chain, base, vertex & vertexMask);
+            connectStartingToLeft(scan, upperBase, vertex & vertexMask);
         else
-            connectStartingToRight(chain, base, vertex);
+            connectStartingToRight(scan, upperBase, vertex);
     }
-    base->NumChains = 0;
+    upperBase->NumChains = 0;
 }
 
 } // namespace Render
@@ -8758,17 +8758,17 @@ void Tessellator::replaceMonotone(PendingEndType* end, unsigned style)
 }
 
 // src: PC_PDB_2019 0x142379f70
-void Tessellator::connectStartingToPending(ScanChainType* chain, BaseLineType* upperBase)
+void Tessellator::connectStartingToPending(ScanChainType* scan, BaseLineType* upperBase)
 {
-    BaseLineType* lowerBase = chain->monotone->lowerBase;
-    unsigned style = chain->monotone->style;
-    chain->monotone->lowerBase = 0;
+    BaseLineType* lowerBase = scan->monotone->lowerBase;
+    unsigned style = scan->monotone->style;
+    scan->monotone->lowerBase = 0;
 
-    PendingEndType first;
-    first.vertex = lowerBase->vertexLeft;
-    first.monotone = chain->monotone;
-    TessBaseLineIterator<PendingEndArray> pending(PendingEnds, lowerBase, &first);
-    TessBaseLineIterator<ScanChainArray> starting(ChainsAbove, upperBase, chain);
+    PendingEndType scanLeft;
+    scanLeft.vertex = lowerBase->vertexLeft;
+    scanLeft.monotone = scan->monotone;
+    TessBaseLineIterator<PendingEndArray> pending(PendingEnds, lowerBase, &scanLeft);
+    TessBaseLineIterator<ScanChainArray> starting(ChainsAbove, upperBase, scan);
     // Keep the last pending segment for the tail when there are more starting chains.
     unsigned pendingLimit = pending.NumChains < starting.NumChains;
 
@@ -8993,14 +8993,14 @@ class Tessellator {
 };
 
 // src: PC_PDB_2019 0x14237b850
-void Tessellator::connectStartingToRight(ScanChainType* chain, BaseLineType* base, unsigned vertex)
+void Tessellator::connectStartingToRight(ScanChainType* scan, BaseLineType* upperBase, unsigned targetVertex)
 {
-    ScanChainType* leftAbove = base->leftAbove == ~0u ? chain : &ChainsAbove[base->leftAbove];
+    ScanChainType* leftAbove = upperBase->leftAbove == ~0u ? scan : &ChainsAbove[upperBase->leftAbove];
     TessBaseLineIterator<ArrayPaged<ScanChainType, 4, 8>> it = {
-        ChainsAbove, base->firstChain, base->numChains, base->vertexRight, chain, base->vertexLeft,
-        ChainsAbove[base->firstChain].vertex, base->styleLeft, true
+        ChainsAbove, upperBase->firstChain, upperBase->numChains, upperBase->vertexRight, scan, upperBase->vertexLeft,
+        ChainsAbove[upperBase->firstChain].vertex, upperBase->styleLeft, true
     };
-    unsigned styleRight = chain->monotone->style;
+    unsigned styleRight = scan->monotone->style;
 
     do {
         ScanChainType* current = it.Chain;
@@ -9008,7 +9008,7 @@ void Tessellator::connectStartingToRight(ScanChainType* chain, BaseLineType* bas
             growMonotone(current->monotone, it.LeftVertex, it.RightVertex);
         } else if (it.LeftVertex != it.RightVertex) {
             replaceMonotone(current, styleRight);
-            growMonotone(current->monotone, vertex, vertex);
+            growMonotone(current->monotone, targetVertex, targetVertex);
             growMonotone(current->monotone, it.LeftVertex, it.RightVertex);
         }
 
@@ -9023,7 +9023,7 @@ void Tessellator::connectStartingToRight(ScanChainType* chain, BaseLineType* bas
             }
         }
     } while (it.Next(getStyleRight));
-    base->numChains = 0;
+    upperBase->numChains = 0;
 }
 
 } // namespace Render
@@ -10210,16 +10210,16 @@ struct Tessellator
 
 void InsertArenaPointerTableBlockOfSize140(uint64_t* table, uint64_t block);
 
-void Tessellator::Scaleform_Render_Tessellator_emitStrokerVertex(float a, float b)
+void Tessellator::Scaleform_Render_Tessellator_emitStrokerVertex(float x, float y)
 {
-    TessVertex e;
-    e.a = a;
-    e.b = b;
-    e.id = -1;
-    e.s1 = 1;
-    e.s2 = 1;
-    e.z = 0;
-    queue.PushBack(e);
+    TessVertex v;
+    v.a = x;
+    v.b = y;
+    v.id = -1;
+    v.s1 = 1;
+    v.s2 = 1;
+    v.z = 0;
+    queue.PushBack(v);
 }
 }   // namespace ns_Scaleform_Render_Tessellator_emitStrokerVertex
 
@@ -11122,10 +11122,10 @@ public:
     void growMonotone(MonotoneType* m, unsigned int v);
 };
 
-void Tessellator::growMonotone(MonotoneType* m, unsigned int v) {
+void Tessellator::growMonotone(MonotoneType* m, unsigned int vertex) {
     MonoVertexType mv;
-    mv.v1 = v;
-    mv.v2 = v;
+    mv.v1 = vertex;
+    mv.v2 = vertex;
     mv.next = 0;
     if (m->start == 0) {
         MonoVertices.PushBack(mv);
@@ -11135,7 +11135,7 @@ void Tessellator::growMonotone(MonotoneType* m, unsigned int v) {
         m->lastIdx = (unsigned int)(MonoVertices.Size - 1);
     } else {
         MonoVertexType& tail = MonoVertices.At(m->lastIdx);
-        if (tail.v1 == v) {
+        if (tail.v1 == vertex) {
             return;
         }
         MonoVertices.PushBack(mv);
@@ -11896,11 +11896,11 @@ struct Entry {
     uint32_t unk10;
 };
 
-extern "C" uint32_t Scaleform_Render_Tessellator_nextChainInBundle(Tessellator* self, uint32_t a, uint32_t b, uint32_t c)
+extern "C" uint32_t Scaleform_Render_Tessellator_nextChainInBundle(Tessellator* self, uint32_t below, uint32_t above, uint32_t vertex)
 {
     Entry* r10 = nullptr;
     Entry* r11 = nullptr;
-    uint32_t ebx = a;
+    uint32_t ebx = below;
     if (static_cast<uint64_t>(ebx) < self->unk230) {
         uint64_t* rax = self->unk248;
         uint64_t rdx = static_cast<uint64_t>(ebx) >> 4;
@@ -11909,7 +11909,7 @@ extern "C" uint32_t Scaleform_Render_Tessellator_nextChainInBundle(Tessellator* 
         uint64_t rcx = static_cast<uint64_t>(ebx) * 3;
         r10 = reinterpret_cast<Entry*>(reinterpret_cast<uint8_t*>(rax) + rcx * 8);
     }
-    uint32_t ecx = b;
+    uint32_t ecx = above;
     if (static_cast<uint64_t>(ecx) < self->unk258) {
         uint64_t* rax = self->unk270;
         uint64_t rdx = static_cast<uint64_t>(ecx) >> 4;
@@ -11926,12 +11926,12 @@ extern "C" uint32_t Scaleform_Render_Tessellator_nextChainInBundle(Tessellator* 
         }
     }
     if (r11 != nullptr) {
-        if (r11->unk10 == c) {
+        if (r11->unk10 == vertex) {
             return 2;
         }
     }
     if (r10 != nullptr) {
-        if (r10->unk10 == c) {
+        if (r10->unk10 == vertex) {
             return 3;
         }
     }
@@ -12355,11 +12355,11 @@ struct Tessellator {
     void Scaleform_Render_Tessellator_perceiveStyles(const NodeList* list);
 };
 
-void Tessellator::Scaleform_Render_Tessellator_perceiveStyles(const NodeList* list) {
+void Tessellator::Scaleform_Render_Tessellator_perceiveStyles(const NodeList* aet) {
     memset(arr, 0, cap * 4);
     uint16_t prevVal = 0;
-    for (uint64_t i = 0; i < list->count; ++i) {
-        Node* node = list->chunks[i >> 4][i & 0xF];
+    for (uint64_t i = 0; i < aet->count; ++i) {
+        Node* node = aet->chunks[i >> 4][i & 0xF];
         node->flags &= static_cast<uint16_t>(~4);
         if ((node->flags & 2) == 0) {
             uint32_t idx1 = node->idx1;
@@ -12591,14 +12591,14 @@ void Tessellator::processEdgeAA()
         TmpEdgeFan.Clear();
         for (size_t j = 0; j < vertex.Mesh; ++j) {
             const EdgeAAType& edge = EdgeFans[vertex.idx + j];
-            TmpEdgeAAType tmp;
-            tmp.center = edge.center;
-            tmp.ray = edge.ray;
-            tmp.style = edge.style;
-            unsigned rayVertex = tmp.ray->srcVer & VertexMask;
-            unsigned centerVertex = tmp.center->srcVer & VertexMask;
-            tmp.slope = slopeRatio(MeshVertices[centerVertex], MeshVertices[rayVertex]);
-            TmpEdgeFan.PushBack(tmp);
+            TmpEdgeAAType te;
+            te.center = edge.center;
+            te.ray = edge.ray;
+            te.style = edge.style;
+            unsigned rayVertex = te.ray->srcVer & VertexMask;
+            unsigned centerVertex = te.center->srcVer & VertexMask;
+            te.slope = slopeRatio(MeshVertices[centerVertex], MeshVertices[rayVertex]);
+            TmpEdgeFan.PushBack(te);
         }
 
         Alg::QuickSort(TmpEdgeFan, cmpEdgeAA);
@@ -12607,14 +12607,14 @@ void Tessellator::processEdgeAA()
         unsigned slope = 0;
         for (size_t j = 0; j < TmpEdgeFan.GetSize(); ++j) {
             EdgeAAType& edge = EdgeFans[vertex.idx + j];
-            const TmpEdgeAAType& tmp = TmpEdgeFan[j];
-            edge.center = tmp.center;
-            edge.ray = tmp.ray;
-            edge.style = static_cast<uint16_t>(tmp.style);
+            const TmpEdgeAAType& te = TmpEdgeFan[j];
+            edge.center = te.center;
+            edge.ray = te.ray;
+            edge.style = static_cast<uint16_t>(te.style);
             edge.slope = static_cast<uint16_t>(slope);
-            if (tmp.slope != lastSlope) {
+            if (te.slope != lastSlope) {
                 ++slope;
-                lastSlope = tmp.slope;
+                lastSlope = te.slope;
             }
         }
         processFan(vertex.idx, vertex.idx + vertex.Mesh);
@@ -13843,35 +13843,35 @@ struct ScanChainType
 };
 
 // src: reasoned name — caches an entry for the given flags, recycling a stale one.
-void Scaleform_Render_Tessellator_replaceMonotone_ScanChainType(void* context, ScanChainType* holder, uint32_t flags)
+void Scaleform_Render_Tessellator_replaceMonotone_ScanChainType(void* context, ScanChainType* scan, uint32_t style)
 {
-    if (flags == 0)
+    if (style == 0)
         return;
 
-    if (!holder->m_pEntry)
+    if (!scan->m_pEntry)
     {
-        holder->m_pEntry = (MonotoneType*)Scaleform_Render_Tessellator_startMonotone(context, flags);
+        scan->m_pEntry = (MonotoneType*)Scaleform_Render_Tessellator_startMonotone(context, style);
         return;
     }
 
-    MonotoneType* cached = holder->m_pEntry;
-    if (cached->m_kField10.m_kHalves.m_uFlags14 != flags && cached->m_uField00 != 0)
+    MonotoneType* cached = scan->m_pEntry;
+    if (cached->m_kField10.m_kHalves.m_uFlags14 != style && cached->m_uField00 != 0)
     {
-        MonotoneType* entry = (MonotoneType*)Scaleform_Render_Tessellator_startMonotone(context, flags);
-        MonotoneType* old = holder->m_pEntry;
+        MonotoneType* entry = (MonotoneType*)Scaleform_Render_Tessellator_startMonotone(context, style);
+        MonotoneType* old = scan->m_pEntry;
         entry->m_uField00 = old->m_uField00;
         entry->m_uField08 = old->m_uField08;
         entry->m_kField10.m_uPacked = old->m_kField10.m_uPacked;
         entry->m_uField18 = old->m_uField18;
 
-        cached = holder->m_pEntry;
+        cached = scan->m_pEntry;
         cached->m_uField00 = 0;
         cached->m_uField08 = 0xffffffffffffffffull;
         cached->m_kField10.m_kHalves.m_uField10 = 0xffffffff;
         cached->m_uField18 = 0;
     }
 
-    cached->m_kField10.m_kHalves.m_uFlags14 = flags;
+    cached->m_kField10.m_kHalves.m_uFlags14 = style;
 }
 }   // namespace ns_Scaleform_Render_Tessellator_replaceMonotone_ScanChainType
 

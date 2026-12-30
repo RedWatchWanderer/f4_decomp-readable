@@ -232,9 +232,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSAutoWater_lambda_4f536c80_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
+bool BGSAutoWater_lambda_4f536c80_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -246,9 +246,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSAutoWater_lambda_6cce5e85_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *value, *key);
+bool BGSAutoWater_lambda_6cce5e85_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -261,10 +261,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSAutoWater_lambda_be002b9e_operator_call(void* context, ManagedObject* const& object)
+bool BGSAutoWater_lambda_be002b9e_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -286,10 +286,10 @@ struct RefTarget {
 extern char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* owner, RefTarget* target);
 
-bool BGSAutoWater_lambda_be002b9e_helper_func_cdecl(RefTarget** targetRef)
+bool BGSAutoWater_lambda_be002b9e_helper_func_cdecl(RefTarget** aHandle)
 {
     char* owner = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    RefTarget* target = *targetRef;
+    RefTarget* target = *aHandle;
     uint32_t kind = target->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(owner + 0x100, target);
@@ -317,9 +317,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool BGSAutoWater_lambda_dc76ac0c_helper_func_cdecl(void* const& item)
+bool BGSAutoWater_lambda_dc76ac0c_helper_func_cdecl(void* const& aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSAutoWater_lambda_dc76ac0c_helper_func_cdecl
@@ -347,12 +347,12 @@ struct RefArray {
 };
 
 // Appends a reference-counted pointer to an array, taking a reference, and returns its index.
-unsigned int BSTArray_Add_BSMultiBoundAABB(RefArray* array, BSMultiBoundAABB* item)
+unsigned int BSTArray_Add_BSMultiBoundAABB(RefArray* array, BSMultiBoundAABB* aP0)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     unsigned int index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xFFFFFFFF) {
-        new (&static_cast<RefPointer*>(array->allocator.data)[index]) RefPointer(item);
+        new (&static_cast<RefPointer*>(array->allocator.data)[index]) RefPointer(aP0);
     }
     return index;
 }
@@ -406,11 +406,11 @@ void BSTArray_SubBound_BSTArrayHeapAllocator_InitialSetup(void*, int, int);
 void BSTArrayBase_ctor(void*);
 void BSTArrayHeapAllocator_ctor(void*);
 
-void* BSTArray_SubBound_BSTArrayHeapAllocator_ctor(void* apArg1, int apArg2, int apArg3)
+void* BSTArray_SubBound_BSTArrayHeapAllocator_ctor(void* apArg1, int aiReserveSize, int aiInitialSize)
 {
     BSTArrayHeapAllocator_ctor(apArg1);
     BSTArrayBase_ctor((uint8_t*)apArg1 + 0x10);
-    BSTArray_SubBound_BSTArrayHeapAllocator_InitialSetup(apArg1, apArg2, apArg3);
+    BSTArray_SubBound_BSTArrayHeapAllocator_InitialSetup(apArg1, aiReserveSize, aiInitialSize);
     return apArg1;
 }
 }   // namespace ns_BSTArray_SubBound_BSTArrayHeapAllocator_ctor
@@ -573,13 +573,13 @@ struct SubBound {
 struct Item16Array : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
-uint32_t BSTArray_SubBound_BSTArrayHeapAllocator_Add(Item16Array* array, const SubBound* item)
+uint32_t BSTArray_SubBound_BSTArrayHeapAllocator_Add(Item16Array* array, const SubBound* amValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(array);
     uint32_t index = array->AddUninitialized(functor, array->capacity, sizeof(SubBound));
     SubBound* slot = &static_cast<SubBound*>(array->data)[index];
     if (slot)
-        *slot = *item;
+        *slot = *amValue;
     return index;
 }
 }   // namespace ns_BSTArray_SubBound_BSTArrayHeapAllocator_Add
@@ -610,21 +610,21 @@ void BoundBuilder_Coalesce(BoundBuilder* list, AreaRect** grown);  // merges the
 // src: reasoned name (adds a point to a set of areas; the real name is not known yet).
 // When a rectangle contains the point, grows it to keep the margin around the point and, if it grew and there are
 // others, merges the ones it now overlaps. Otherwise adds a new rectangle of the margin around the point.
-void BoundBuilder::AddPoint(const float* point)
+void BoundBuilder::AddPoint(const float* arWaterPoint)
 {
-    AreaRect* rect = !base.size ? NULL : static_cast<AreaRect*>(allocator.data);
-    for (; rect != (!base.size ? NULL : static_cast<AreaRect*>(allocator.data) + base.size); ++rect) {
-        if (point[0] > rect->maxX || !(point[0] >= rect->minX) || point[1] > rect->maxY || !(point[1] >= rect->minY)) {
+    AreaRect* it = !base.size ? NULL : static_cast<AreaRect*>(allocator.data);
+    for (; it != (!base.size ? NULL : static_cast<AreaRect*>(allocator.data) + base.size); ++it) {
+        if (arWaterPoint[0] > it->maxX || !(arWaterPoint[0] >= it->minX) || arWaterPoint[1] > it->maxY || !(arWaterPoint[1] >= it->minY)) {
             continue;
         }
         const float margin = fInclusiveSpanC;
-        const float x = point[0];
-        const float y = point[1];
+        const float x = arWaterPoint[0];
+        const float y = arWaterPoint[1];
         const float maxX = x + margin;
         const float minX = x - margin;
         const float maxY = y + margin;
         const float minY = y - margin;
-        AreaRect* found = rect;
+        AreaRect* found = it;
         bool grown = false;
         if (maxX > found->maxX) {
             found->maxX = maxX;
@@ -641,12 +641,12 @@ void BoundBuilder::AddPoint(const float* point)
             grown = true;
         }
         if (grown && base.size > 1) {
-            BoundBuilder_Coalesce(this, &rect);
+            BoundBuilder_Coalesce(this, &it);
         }
         return;
     }
-    const AreaRect around(point[0] - fInclusiveSpanC, point[1] - fInclusiveSpanC, point[0] + fInclusiveSpanC,
-                          point[1] + fInclusiveSpanC);
+    const AreaRect around(arWaterPoint[0] - fInclusiveSpanC, arWaterPoint[1] - fInclusiveSpanC, arWaterPoint[0] + fInclusiveSpanC,
+                          arWaterPoint[1] + fInclusiveSpanC);
     const uint32_t index = base.AddUninitialized(BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>(&allocator),
                                                        allocator.capacity, sizeof(AreaRect));
     new (&static_cast<AreaRect*>(allocator.data)[index]) AreaRect(around);
@@ -698,10 +698,10 @@ struct Anonymous_namespace_SubBoundArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void Anonymous_namespace_SubBoundArray::Clear(bool freeMemory)
+void Anonymous_namespace_SubBoundArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -729,7 +729,7 @@ struct ScrapArr {
 };
 
 // src: reasoned name (clear 24-byte refcounted scrap array, optionally freeing buffer)
-void ScrapArr::BSTArray_NiPointer_BSMultiBoundAABB_BSTArrayHeapAllocator_Clear(bool freeMem) {
+void ScrapArr::BSTArray_NiPointer_BSMultiBoundAABB_BSTArrayHeapAllocator_Clear(bool abFreeMemory) {
     Elem8* p = data;
     if (p) {
         if (size) {
@@ -742,7 +742,7 @@ void ScrapArr::BSTArray_NiPointer_BSMultiBoundAABB_BSTArrayHeapAllocator_Clear(b
                 --i;
             } while (i);
         }
-        if (freeMem) {
+        if (abFreeMemory) {
             BSTArrayHeapAllocator_Deallocate();
         }
         size = 0;
@@ -884,20 +884,20 @@ struct ShapeAllocation
 BSMultiBoundAABB* SubBound_CreateMultiBound(const SubBound* parameters, float scale);
 uint32_t BSTArrayBase_AddUninitialized(uint32_t* count, ShapeAllocation* allocator, uint32_t capacity, uint32_t entrySize);
 
-void BoundBuilder_GetMultiBounds(const Array<SubBound>* source, Array<BSMultiBoundAABB*>* shapes, float scale)
+void BoundBuilder_GetMultiBounds(const Array<SubBound>* source, Array<BSMultiBoundAABB*>* arMultiBoundsA, float afWaterHeight)
 {
     const SubBound* current = source->GetIterator(0);
     const SubBound* end = source->GetIterator(source->count);
     for (; current != end; ++current)
     {
-        BSMultiBoundAABB* shape = SubBound_CreateMultiBound(current, scale);
-        const uint32_t capacity = shapes->capacity;
-        ShapeAllocation allocator = {&BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, shapes};
-        const uint32_t index = BSTArrayBase_AddUninitialized(&shapes->count, &allocator, capacity, sizeof(BSMultiBoundAABB*));
+        BSMultiBoundAABB* shape = SubBound_CreateMultiBound(current, afWaterHeight);
+        const uint32_t capacity = arMultiBoundsA->capacity;
+        ShapeAllocation allocator = {&BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, arMultiBoundsA};
+        const uint32_t index = BSTArrayBase_AddUninitialized(&arMultiBoundsA->count, &allocator, capacity, sizeof(BSMultiBoundAABB*));
         allocator.dispatch = &BSTArrayBase_IAllocatorFunctor_vftable;
         if (index != uint32_t(-1))
         {
-            BSMultiBoundAABB** slot = shapes->entries + index;
+            BSMultiBoundAABB** slot = arMultiBoundsA->entries + index;
             if (slot)
             {
                 *slot = shape;
@@ -924,10 +924,10 @@ struct Array {
 void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
 
 // Reserves room for the count, growing through the allocator.
-void Array::BSTArray_SubBound_BSTArrayHeapAllocator_InitialReserve(uint32_t count)
+void Array::BSTArray_SubBound_BSTArrayHeapAllocator_InitialReserve(uint32_t aiReserveSize)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, count, 16);
+    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 16);
 }
 }   // namespace ns_BSTArray_SubBound_BSTArrayHeapAllocator_InitialReserve
 
@@ -993,9 +993,9 @@ struct Anonymous_namespace_SubBoundArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void Anonymous_namespace_SubBoundArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void Anonymous_namespace_SubBoundArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, 16  /* sizeof(`anonymous_namespace'::SubBound) */);
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 16  /* sizeof(`anonymous_namespace'::SubBound) */);
 }
 }   // namespace ns_BSTArray_SubBound_BSTArrayHeapAllocator_MoveItems
 
@@ -1067,9 +1067,9 @@ public:
 // Removes the element the iterator points at; returns an iterator to the element now at that index.
 // src: PC_PDB_2019 0x1407d2fd0
 template <class T, class Allocator>
-BSTArrayIterator<T> BSTArray<T, Allocator>::RemoveAt(BSTArrayIterator<T> it)
+BSTArrayIterator<T> BSTArray<T, Allocator>::RemoveAt(BSTArrayIterator<T> aWhere)
 {
-    uint32_t index = IndexOf(it);
+    uint32_t index = IndexOf(aWhere);
     Remove(index, 1);
     return BSTArrayIterator<T>(size == 0 ? 0 : static_cast<T*>(this->data) + index);
 }

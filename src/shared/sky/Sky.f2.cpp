@@ -57,7 +57,7 @@ void BSSoundHandle_SetVolume(SkySound* handle, float volume);       // sets the 
 // src: reasoned name (plays a sound at a volume; the real name is not known yet).
 // Unless sounds are muted or off: makes sure the handle's sound is started and playing, then sets its volume when it
 // differs by more than 0.01.
-void SkySound::Play(float volume)
+void SkySound::Play(float afVol)
 {
     if (BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->muteCount > 0 || TES_bLoadingMenuOpen) {
         return;
@@ -73,8 +73,8 @@ void SkySound::Play(float volume)
             BSSoundHandle_Play(this);
         }
     }
-    if (fabsf(BSSoundHandle_GetVolume(this) - volume) > 0.01f) {
-        BSSoundHandle_SetVolume(this, volume);
+    if (fabsf(BSSoundHandle_GetVolume(this) - afVol) > 0.01f) {
+        BSSoundHandle_SetVolume(this, afVol);
     }
 }
 }   // namespace ns_SkySound_Play
@@ -2742,50 +2742,50 @@ bool Sky::UpdateSkyStaticReference(SkyStaticRefData& data)
 {
     bool bResult = false;
     BSPointerHandle<TESObjectREFR> hRef = data.hRef;
-    NiPointer<TESObjectREFR> spRef;
-    BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hRef, spRef);
-    if (spRef && spRef->Get3D()) {
-        SkyStaticFindFunctor functor(spRef->data.objectReference);
+    NiPointer<TESObjectREFR> spskyStaticRef;
+    BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hRef, spskyStaticRef);
+    if (spskyStaticRef && spskyStaticRef->Get3D()) {
+        SkyStaticFindFunctor findMe(spskyStaticRef->data.objectReference);
         float fCurrentAlpha = 0.0f;
         float fLastAlpha = 0.0f;
         if (pCurrentWeather) {
             if (GetFlag(22)) {
-                functor.bFound = data.bInCurrentWeather;
+                findMe.bFound = data.bInCurrentWeather;
             } else {
-                pCurrentWeather->ForEachSkyStatic(functor);
-                if (functor.bFound) {
+                pCurrentWeather->ForEachSkyStatic(findMe);
+                if (findMe.bFound) {
                     data.bInCurrentWeather = true;
                 } else {
                     data.bInCurrentWeather = false;
                 }
             }
-            if (functor.bFound) {
+            if (findMe.bFound) {
                 fCurrentAlpha = 1.0f;
-                functor.bFound = false;
+                findMe.bFound = false;
             }
         } else {
             data.bInCurrentWeather = false;
         }
         if (pLastWeather) {
             if (GetFlag(22)) {
-                functor.bFound = data.bInLastWeather;
+                findMe.bFound = data.bInLastWeather;
             } else {
-                pLastWeather->ForEachSkyStatic(functor);
-                if (functor.bFound) {
+                pLastWeather->ForEachSkyStatic(findMe);
+                if (findMe.bFound) {
                     data.bInLastWeather = true;
                 } else {
                     data.bInLastWeather = false;
                 }
             }
-            if (functor.bFound) {
+            if (findMe.bFound) {
                 fLastAlpha = 1.0f;
             }
         } else {
             data.bInLastWeather = false;
         }
         float fAlpha = (1.0f - fCurrentWeatherPct) * fLastAlpha + fCurrentWeatherPct * fCurrentAlpha;
-        float fDeltaY = spRef->data.location.y - pPlayer_2->data.location.y;
-        float fDeltaX = spRef->data.location.x - pPlayer_2->data.location.x;
+        float fDeltaY = spskyStaticRef->data.location.y - pPlayer_2->data.location.y;
+        float fDeltaX = spskyStaticRef->data.location.x - pPlayer_2->data.location.x;
         float fDistanceSquared = fDeltaY * fDeltaY;
         fDistanceSquared += fDeltaX * fDeltaX;
         float fDistance = sqrtf(fDistanceSquared);
@@ -2797,13 +2797,13 @@ bool Sky::UpdateSkyStaticReference(SkyStaticRefData& data)
             fAlpha *= fFade / fFadeLength;
         }
         if (!GetFlag(22) || (fAlpha > 0.0f && fAlpha < 1.0f)) {
-            BSShaderUtil::SetMaterialAlpha(spRef->Get3D(), fAlpha, false);
+            BSShaderUtil::SetMaterialAlpha(spskyStaticRef->Get3D(), fAlpha, false);
         }
-        spRef->Get3D()->SetAppCulled(fAlpha < 0.01f);
+        spskyStaticRef->Get3D()->SetAppCulled(fAlpha < 0.01f);
         bResult = true;
     }
-    if (spRef.m_pObject) {
-        spRef.m_pObject->DecRefCount();
+    if (spskyStaticRef.m_pObject) {
+        spskyStaticRef.m_pObject->DecRefCount();
     }
     return bResult;
 }
@@ -2982,10 +2982,10 @@ struct RGBColor {
 };
 
 // src: REASONED from the CIELAB inverse transfer, D65 white point and sRGB transfer
-void ConvertLabToRGB(const LabColor& lab, RGBColor& rgb) {
-    float y = (lab.lightness + 16.0f) / 116.0f;
-    float x = lab.a / 500.0f + y;
-    float z = y - lab.b / 200.0f;
+void ConvertLabToRGB(const LabColor& cielch, RGBColor& aOut) {
+    float y = (cielch.lightness + 16.0f) / 116.0f;
+    float x = cielch.a / 500.0f + y;
+    float z = y - cielch.b / 200.0f;
 
     y = y * y * y > 0.008856f ? y * y * y : (y - 16.0f / 116.0f) / 7.787f;
     x = x * x * x > 0.008856 ? x * x * x : (x - 16.0f / 116.0f) / 7.787f;
@@ -3001,9 +3001,9 @@ void ConvertLabToRGB(const LabColor& lab, RGBColor& rgb) {
     r = r > 0.0031308f ? 1.055f * powf(r, 1.0f / 2.4f) - 0.055f : 12.92f * r;
     g = g > 0.0031308f ? 1.055f * powf(g, 1.0f / 2.4f) - 0.055f : 12.92f * g;
     b = b > 0.0031308f ? 1.055f * powf(b, 1.0f / 2.4f) - 0.055f : 12.92f * b;
-    rgb.red = r;
-    rgb.green = g;
-    rgb.blue = b;
+    aOut.red = r;
+    aOut.green = g;
+    aOut.blue = b;
 }
 }   // namespace ns_ColorCIELabToRGB
 
@@ -3019,7 +3019,7 @@ struct NiColor {
     float lightness, a, b;
 };
 
-void ColorRGBtoCIELab(const ColorRGB& rgb, NiColor& lab) {
+void ColorRGBtoCIELab(const ColorRGB& rgb, NiColor& aOut) {
     float r = rgb.red;
     float g = rgb.green;
     float b = rgb.blue;
@@ -3036,9 +3036,9 @@ void ColorRGBtoCIELab(const ColorRGB& rgb, NiColor& lab) {
     x = x > 0.008856f ? powf(x, 1.0f / 3.0f) : 7.787f * x + 16.0f / 116.0f;
     y = y > 0.008856f ? powf(y, 1.0f / 3.0f) : 7.787f * y + 16.0f / 116.0f;
     z = z > 0.008856f ? powf(z, 1.0f / 3.0f) : 7.787f * z + 16.0f / 116.0f;
-    lab.lightness = 116.0f * y - 16.0f;
-    lab.a = 500.0f * (x - y);
-    lab.b = 200.0f * (y - z);
+    aOut.lightness = 116.0f * y - 16.0f;
+    aOut.a = 500.0f * (x - y);
+    aOut.b = 200.0f * (y - z);
 }
 }   // namespace ns_ColorRGBtoCIELab
 

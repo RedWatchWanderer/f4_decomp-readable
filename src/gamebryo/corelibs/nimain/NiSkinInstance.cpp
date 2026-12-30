@@ -56,7 +56,7 @@ unsigned __int64 NiSkinInstance_ctor(unsigned __int64);
 void NiSkinInstance_CopyMembers(unsigned __int64, unsigned __int64, unsigned __int64);
 void NiSkinInstance_PostCopy(unsigned __int64, unsigned __int64, unsigned __int64);
 
-unsigned __int64 NiSkinInstance_CreateClone(unsigned __int64 auiArg0, unsigned __int64 auiArg1)
+unsigned __int64 NiSkinInstance_CreateClone(unsigned __int64 auiArg0, unsigned __int64 kCloning)
 {
 	unsigned char needClone = NiSkinInstance_NeedClone();
 	if (!(unsigned char)needClone)
@@ -78,8 +78,8 @@ unsigned __int64 NiSkinInstance_CreateClone(unsigned __int64 auiArg0, unsigned _
 	{
 	v0 = 0;
 	}
-	NiSkinInstance_CopyMembers(auiArg0, v0, auiArg1);
-	NiSkinInstance_PostCopy(auiArg0, v0, auiArg1);
+	NiSkinInstance_CopyMembers(auiArg0, v0, kCloning);
+	NiSkinInstance_PostCopy(auiArg0, v0, kCloning);
 	return v0;
 }
 }   // namespace ns_NiSkinInstance_CreateClone
@@ -112,11 +112,11 @@ public:
 
 // src: PC_PDB_2019 0x141bcdb60 (function name)
 // src: PDB 1.10.155 (parameter names, class names, member names, member types, base classes)
-void NiSkinInstance::CopyMembers(NiSkinInstance* dest, NiCloningProcess& cloning)
+void NiSkinInstance::CopyMembers(NiSkinInstance* pkDest, NiCloningProcess& kCloning)
 {
-    NiObject::CopyMembers(dest, cloning);
-    dest->m_spSkinData = this->m_spSkinData;
-    dest->m_spSkinPartition = this->m_spSkinPartition;
+    NiObject::CopyMembers(pkDest, kCloning);
+    pkDest->m_spSkinData = this->m_spSkinData;
+    pkDest->m_spSkinPartition = this->m_spSkinPartition;
 }
 }   // namespace ns_NiSkinInstance_CopyMembers
 
@@ -325,17 +325,17 @@ public:
     NiAVObject** bones;
 };
 
-bool NiSkinInstance::NiSkinInstance_RegisterStreamables(NiStream& stream)
+bool NiSkinInstance::NiSkinInstance_RegisterStreamables(NiStream& kStream)
 {
-    if (!NiObject::NiObject_RegisterStreamables(stream))
+    if (!NiObject::NiObject_RegisterStreamables(kStream))
         return false;
-    skinData->RegisterStreamables(stream);
+    skinData->RegisterStreamables(kStream);
     if (skinPartition)
-        skinPartition->RegisterStreamables(stream);
-    skeletonRoot->RegisterStreamables(stream);
+        skinPartition->RegisterStreamables(kStream);
+    skeletonRoot->RegisterStreamables(kStream);
     const uint32_t count = skinData->boneCount;
     for (uint32_t i = 0; i < count; ++i)
-        bones[i]->RegisterStreamables(stream);
+        bones[i]->RegisterStreamables(kStream);
     return true;
 }
 }   // namespace ns_NiSkinInstance_RegisterStreamables
@@ -444,16 +444,16 @@ public:
     NiAVObject** bones;
 };
 
-void NiSkinInstance::NiSkinInstance_SaveBinary(NiStream& stream)
+void NiSkinInstance::NiSkinInstance_SaveBinary(NiStream& kStream)
 {
-    NiObject::NiObject_SaveBinary(stream);
-    stream.SaveLinkID(skinData);
-    stream.SaveLinkID(skinPartition);
-    stream.SaveLinkID(skeletonRoot);
-    uint32_t count = skinData->boneCount;
-    stream.ostr->Write(&count, sizeof(count));
-    for (uint32_t i = 0; i < count; ++i)
-        stream.SaveLinkID(bones[i]);
+    NiObject::NiObject_SaveBinary(kStream);
+    kStream.SaveLinkID(skinData);
+    kStream.SaveLinkID(skinPartition);
+    kStream.SaveLinkID(skeletonRoot);
+    uint32_t uiBoneCount = skinData->boneCount;
+    kStream.ostr->Write(&uiBoneCount, sizeof(uiBoneCount));
+    for (uint32_t i = 0; i < uiBoneCount; ++i)
+        kStream.SaveLinkID(bones[i]);
 }
 }   // namespace ns_NiSkinInstance_SaveBinary
 
@@ -543,11 +543,11 @@ public:
     NiObject* skinPartition;
 };
 
-bool NiSkinInstance::NiSkinInstance_IsEqual(NiObject* object)
+bool NiSkinInstance::NiSkinInstance_IsEqual(NiObject* pkObject)
 {
-    if (!NiObject::NiObject_IsEqual(object))
+    if (!NiObject::NiObject_IsEqual(pkObject))
         return false;
-    NiSkinInstance* other = static_cast<NiSkinInstance*>(object);
+    NiSkinInstance* other = static_cast<NiSkinInstance*>(pkObject);
     if (!skinData->IsEqual(other->skinData))
         return false;
     if (skinPartition && !skinPartition->IsEqual(other->skinPartition))
@@ -607,7 +607,7 @@ public:
 };
 
 // Builds a clone of source in this memory: base construction, default fields, then the clone copy steps.
-NiSkinInstance* NiSkinInstance::NiSkinInstance_ctor_NiCloningProcess(NiSkinInstance& source, NiCloningProcess& process)
+NiSkinInstance* NiSkinInstance::NiSkinInstance_ctor_NiCloningProcess(NiSkinInstance& arInstance, NiCloningProcess& kCloning)
 {
     NiObject_ctor(this);
     const void* const** vtableSlot = &vtable;
@@ -631,8 +631,8 @@ NiSkinInstance* NiSkinInstance::NiSkinInstance_ctor_NiCloningProcess(NiSkinInsta
     visdata_SegmentDeltas_pTerminator = &BSTScatterTableKernel_deadbeef_uint_BSFixedString;
     visdata_SegmentDeltas_pTable = 0;
     BSFixedString_ctor_2(&name, BSGeometrySegmentFlagData_SegmentBoneDisabledC);
-    source.NiSkinInstance_CopyMembers(this, process);
-    source.NiSkinInstance_PostCopy(this, process);
+    arInstance.NiSkinInstance_CopyMembers(this, kCloning);
+    arInstance.NiSkinInstance_PostCopy(this, kCloning);
     return this;
 }
 }   // namespace ns_NiSkinInstance_ctor_NiCloningProcess
@@ -868,9 +868,9 @@ struct NiSkinInstance
     void GetBoneToRootParentTransform(NiTransform& result, unsigned int index) const;
 };
 
-void NiSkinInstance::GetBoneToRootParentTransform(NiTransform& result, unsigned int index) const
+void NiSkinInstance::GetBoneToRootParentTransform(NiTransform& kTransform, unsigned int uiBone) const
 {
-    NiAVObject* bone = bones[index];
+    NiAVObject* bone = bones[uiBone];
     NiAVObject* ancestor;
 
     if (!skeleton)
@@ -888,7 +888,7 @@ void NiSkinInstance::GetBoneToRootParentTransform(NiTransform& result, unsigned 
     }
 
 done:
-    GetBoneToRPHelper(bone, ancestor, result);
+    GetBoneToRPHelper(bone, ancestor, kTransform);
 }
 }   // namespace ns_NiSkinInstance_GetBoneToRootParentTransform
 
@@ -1691,12 +1691,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
-void* NiSkinInstance_operator_new(size_t bytes)
+void* NiSkinInstance_operator_new(size_t blocksize)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, bytes, 16, true);
+    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, blocksize, 16, true);
 }
 }   // namespace ns_NiSkinInstance_operator_new
 
@@ -1751,18 +1751,18 @@ struct RefCell42a {
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_NiSkinData_operator_assign_NiSkinInstance_2(RefCell42a* self, RefCounted42a* next)
+RefCell42a* NiPointer_NiSkinData_operator_assign_NiSkinInstance_2(RefCell42a* self, RefCounted42a* apObject)
 {
     RefCounted42a* prev = self->held;
 
-    if (prev != next) {
-        if (next != NULL) {
-            _InterlockedIncrement(&next->count);
+    if (prev != apObject) {
+        if (apObject != NULL) {
+            _InterlockedIncrement(&apObject->count);
         }
-        self->held = next;
+        self->held = apObject;
         if (prev != NULL) {
             if (_InterlockedDecrement(&prev->count) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(next));
+                prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -1805,18 +1805,18 @@ struct RefCell42a {
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_NiSkinPartition_operator_assign_NiSkinInstance_2(RefCell42a* self, RefCounted42a* next)
+RefCell42a* NiPointer_NiSkinPartition_operator_assign_NiSkinInstance_2(RefCell42a* self, RefCounted42a* apObject)
 {
     RefCounted42a* prev = self->held;
 
-    if (prev != next) {
-        if (next != NULL) {
-            _InterlockedIncrement(&next->count);
+    if (prev != apObject) {
+        if (apObject != NULL) {
+            _InterlockedIncrement(&apObject->count);
         }
-        self->held = next;
+        self->held = apObject;
         if (prev != NULL) {
             if (_InterlockedDecrement(&prev->count) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(next));
+                prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -2042,10 +2042,10 @@ struct Object {
     void NiPointer_NiSkinData_Release(NiSkinData* a_object);
 };
 
-void Object::NiPointer_NiSkinData_Release(NiSkinData* a_object)
+void Object::NiPointer_NiSkinData_Release(NiSkinData* apObject)
 {
-    if (a_object && _InterlockedDecrement(&a_object->refCount) == 0) {
-        a_object->DeleteThis();
+    if (apObject && _InterlockedDecrement(&apObject->refCount) == 0) {
+        apObject->DeleteThis();
     }
 }
 }   // namespace ns_NiPointer_NiSkinData_Release
@@ -2069,10 +2069,10 @@ struct Object {
     void NiPointer_NiSkinPartition_Release(NiSkinPartition* a_object);
 };
 
-void Object::NiPointer_NiSkinPartition_Release(NiSkinPartition* a_object)
+void Object::NiPointer_NiSkinPartition_Release(NiSkinPartition* apObject)
 {
-    if (a_object && _InterlockedDecrement(&a_object->refCount) == 0) {
-        a_object->DeleteThis();
+    if (apObject && _InterlockedDecrement(&apObject->refCount) == 0) {
+        apObject->DeleteThis();
     }
 }
 }   // namespace ns_NiPointer_NiSkinPartition_Release
@@ -2085,7 +2085,7 @@ struct __declspec(align(16)) PackedVector:NiPoint3 {PackedVector(float a,float b
 struct NiMatrix3 {NiPoint3 a;float pa;NiPoint3 b;float pb;NiPoint3 c;float pc;PackedVector operator*(const NiPoint3& v)const{return PackedVector(a.x*v.x+b.x*v.y+c.x*v.z,a.y*v.x+b.y*v.y+c.y*v.z,a.z*v.x+b.z*v.y+c.z*v.z);}};
 struct NiTransform {NiMatrix3 rotation;NiPoint3 translation;float scale;};
 struct NiBound {NiPoint3 center;float radius;void NiBound_Update_NiSkinInstance(const NiTransform& t);};
-void NiBound::NiBound_Update_NiSkinInstance(const NiTransform& t){center=(t.rotation*center)*t.scale;center+=t.translation;_mm_store_ss(&radius,_mm_mul_ss(_mm_load_ss(&t.scale),_mm_load_ss(&radius)));}
+void NiBound::NiBound_Update_NiSkinInstance(const NiTransform& xform){center=(xform.rotation*center)*xform.scale;center+=xform.translation;_mm_store_ss(&radius,_mm_mul_ss(_mm_load_ss(&xform.scale),_mm_load_ss(&radius)));}
 }   // namespace ns_NiBound_Update_NiSkinInstance
 
 // @f4 0x142aefcb0

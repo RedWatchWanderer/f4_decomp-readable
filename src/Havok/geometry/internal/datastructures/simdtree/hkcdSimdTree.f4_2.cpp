@@ -91,16 +91,16 @@ void hkcdSimdTree::checkIntegrity() const
 
 	do
 	{
-		const int nodeIdx = stack.back();
+		const int nodeIndex = stack.back();
 		stack.popBack();
-		const Node& node = m_nodes[nodeIdx];
-		visited[nodeIdx] = true;
+		const Node& node = m_nodes[nodeIndex];
+		visited[nodeIndex] = true;
 
 		hkIntVector data;
 		data.load<4>(node.m_data);
-		hkVector4fComparison empty = data.equalZeroS32();
+		hkVector4fComparison emptyData = data.equalZeroS32();
 		hkVector4fComparison used;
-		used.setNot(empty);
+		used.setNot(emptyData);
 
 		hkVector4fComparison badX, badY, badZ;
 		badX.setAnd(node.m_lx.greater(node.m_hx), used);
@@ -114,9 +114,9 @@ void hkcdSimdTree::checkIntegrity() const
 		}
 
 		hkVector4fComparison emptyBadX, emptyBadY, emptyBadZ;
-		emptyBadX.setAnd(node.m_hx.greater(node.m_lx), empty);
-		emptyBadY.setAnd(node.m_hy.greater(node.m_ly), empty);
-		emptyBadZ.setAnd(node.m_hz.greater(node.m_lz), empty);
+		emptyBadX.setAnd(node.m_hx.greater(node.m_lx), emptyData);
+		emptyBadY.setAnd(node.m_hy.greater(node.m_ly), emptyData);
+		emptyBadZ.setAnd(node.m_hz.greater(node.m_lz), emptyData);
 		if (emptyBadX.anyIsSet<hkVector4ComparisonMask::MASK_XYZW>() ||
 			emptyBadY.anyIsSet<hkVector4ComparisonMask::MASK_XYZW>() ||
 			emptyBadZ.anyIsSet<hkVector4ComparisonMask::MASK_XYZW>())
@@ -156,16 +156,16 @@ void hkcdSimdTree::checkIntegrity() const
 			const Node& node = m_nodes[i];
 			hkIntVector data;
 			data.load<4>(node.m_data);
-			hkVector4fComparison cData = data.greaterZeroS32();
-			hkVector4fComparison cx = node.m_lx.lessEqual(node.m_hx);
-			hkVector4fComparison cy = node.m_ly.lessEqual(node.m_hy);
-			hkVector4fComparison cz = node.m_lz.lessEqual(node.m_hz);
-			if (cData.getMask() != cx.getMask() ||
-				cData.getMask() != cy.getMask() ||
-				cData.getMask() != cz.getMask() ||
-				cx.getMask() != cy.getMask() ||
-				cy.getMask() != cz.getMask() ||
-				cz.getMask() != cx.getMask())
+			hkVector4fComparison validData = data.greaterZeroS32();
+			hkVector4fComparison validX = node.m_lx.lessEqual(node.m_hx);
+			hkVector4fComparison validY = node.m_ly.lessEqual(node.m_hy);
+			hkVector4fComparison validZ = node.m_lz.lessEqual(node.m_hz);
+			if (validData.getMask() != validX.getMask() ||
+				validData.getMask() != validY.getMask() ||
+				validData.getMask() != validZ.getMask() ||
+				validX.getMask() != validY.getMask() ||
+				validY.getMask() != validZ.getMask() ||
+				validZ.getMask() != validX.getMask())
 			{
 				HKCD_CHECK_ERROR(0x2369b5de, 0x425, "Inconsistent node state.");
 			}

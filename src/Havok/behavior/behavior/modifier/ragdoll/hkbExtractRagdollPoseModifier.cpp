@@ -94,16 +94,16 @@ extern unsigned char hkbModifier_vftable[];
 extern unsigned char hkbExtractRagdollPoseModifier_vftable[];
 void hkbNode_ctor(void*, void*);
 
-void* hkbExtractRagdollPoseModifier_ctor(hkbExtractRagdollPoseModifier* apArg1, Object2* apArg2)
+void* hkbExtractRagdollPoseModifier_ctor(hkbExtractRagdollPoseModifier* apArg1, Object2* mod)
 {
-    hkbNode_ctor(apArg1, apArg2);
+    hkbNode_ctor(apArg1, mod);
     apArg1->m0 = hkbModifier_vftable;
-    apArg1->m50 = apArg2->m50;
+    apArg1->m50 = mod->m50;
     apArg1->m0 = hkbExtractRagdollPoseModifier_vftable;
-    apArg1->m58 = apArg2->m58;
-    apArg1->m5a = apArg2->m5a;
-    apArg1->m5c = apArg2->m5c;
-    apArg1->m5e = apArg2->m5e;
+    apArg1->m58 = mod->m58;
+    apArg1->m5a = mod->m5a;
+    apArg1->m5c = mod->m5c;
+    apArg1->m5e = mod->m5e;
     return apArg1;
 }
 }   // namespace ns_hkbExtractRagdollPoseModifier_ctor_2
@@ -318,10 +318,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkbExtractRagdollPoseModifier_operator_new(unsigned long long value)
+void hkbExtractRagdollPoseModifier_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkbExtractRagdollPoseModifier_operator_new
 

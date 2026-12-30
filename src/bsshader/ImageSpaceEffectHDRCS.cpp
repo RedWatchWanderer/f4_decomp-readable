@@ -177,14 +177,14 @@ static inline ShaderPass* NewShaderPass() {
     return storage ? ImageSpaceShaderParam_ctor(storage) : 0;
 }
 
-void ImageSpaceEffectHDRCS_Setup(ImageSpaceEffectHDRCS* effect, ImageSpaceManager* manager)
+void ImageSpaceEffectHDRCS_Setup(ImageSpaceEffectHDRCS* effect, ImageSpaceManager* apManager)
 {
     ImageSpaceEffect_SetEffectCount(effect, 9);
     NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpaceTexture_SetSize(&effect->pTextures, 3);
     {
         ShaderPass* pass = NewShaderPass();
         ImageSpaceShaderParam_SetBlurClearMode(pass);
-        ImageShader* shader = static_cast<ImageShader*>(manager->pEffectList_m_pBase[102]);
+        ImageShader* shader = static_cast<ImageShader*>(apManager->pEffectList_m_pBase[102]);
         ImageSpaceShaderParam_ResizeConstantGroup(pass, shader->textureCount - 1, shader->targetCount);
         ImageSpaceShaderParam_SetPixelConstant_3(pass, 2, fDownSample1024, 64);
         shader->enabled = false;
@@ -194,7 +194,7 @@ void ImageSpaceEffectHDRCS_Setup(ImageSpaceEffectHDRCS* effect, ImageSpaceManage
     {
         ShaderPass* pass = NewShaderPass();
         ImageSpaceShaderParam_SetBlurClearMode(pass);
-        ImageShader* shader = static_cast<ImageShader*>(manager->pEffectList_m_pBase[110]);
+        ImageShader* shader = static_cast<ImageShader*>(apManager->pEffectList_m_pBase[110]);
         ImageSpaceShaderParam_ResizeConstantGroup(pass, shader->textureCount - 1, shader->targetCount);
         shader->enabled = false;
         ImageSpaceEffect_SetEffect(effect, 5, *shader, pass, 0);
@@ -203,7 +203,7 @@ void ImageSpaceEffectHDRCS_Setup(ImageSpaceEffectHDRCS* effect, ImageSpaceManage
     {
         ShaderPass* pass = NewShaderPass();
         ImageSpaceShaderParam_SetBlurClearMode(pass);
-        ImageShader* shader = static_cast<ImageShader*>(manager->pEffectList_m_pBase[111]);
+        ImageShader* shader = static_cast<ImageShader*>(apManager->pEffectList_m_pBase[111]);
         ImageSpaceShaderParam_ResizeConstantGroup(pass, shader->textureCount - 1, shader->targetCount);
         shader->enabled = false;
         ImageSpaceEffect_SetEffect(effect, 6, *shader, pass, 0);
@@ -212,7 +212,7 @@ void ImageSpaceEffectHDRCS_Setup(ImageSpaceEffectHDRCS* effect, ImageSpaceManage
     {
         ShaderPass* pass = NewShaderPass();
         ImageSpaceShaderParam_SetBlurClearMode(pass);
-        ImageShader* shader = static_cast<ImageShader*>(manager->pEffectList_m_pBase[113]);
+        ImageShader* shader = static_cast<ImageShader*>(apManager->pEffectList_m_pBase[113]);
         ImageSpaceShaderParam_ResizeConstantGroup(pass, shader->textureCount - 1, shader->targetCount);
         shader->enabled = false;
         ImageSpaceEffect_SetEffect(effect, 8, *shader, pass, 0);
@@ -220,7 +220,7 @@ void ImageSpaceEffectHDRCS_Setup(ImageSpaceEffectHDRCS* effect, ImageSpaceManage
     }
     {
         ShaderPass* pass = NewShaderPass();
-        ImageShader* shader = static_cast<ImageShader*>(manager->pEffectList_m_pBase[99]);
+        ImageShader* shader = static_cast<ImageShader*>(apManager->pEffectList_m_pBase[99]);
         ImageSpaceShaderParam_ResizeConstantGroup(pass, shader->textureCount - 1, shader->targetCount);
         shader->enabled = true;
         ImageSpaceEffect_SetEffect(effect, 2, *shader, pass, 0);
@@ -228,7 +228,7 @@ void ImageSpaceEffectHDRCS_Setup(ImageSpaceEffectHDRCS* effect, ImageSpaceManage
     }
     {
         ShaderPass* pass = NewShaderPass();
-        ImageShader* shader = static_cast<ImageShader*>(manager->pEffectList_m_pBase[100]);
+        ImageShader* shader = static_cast<ImageShader*>(apManager->pEffectList_m_pBase[100]);
         ImageSpaceShaderParam_ResizeConstantGroup(pass, shader->textureCount - 1, shader->targetCount);
         shader->enabled = true;
         ImageSpaceEffect_SetEffect(effect, 3, *shader, pass, 0);

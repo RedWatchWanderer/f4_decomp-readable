@@ -16,7 +16,7 @@ extern void (*g_nvapi_callReturn)(unsigned int id, unsigned __int64 start, int s
 
 _NvAPI_Status ValidateModuleHandle(_NVAPI_MODULE_ID moduleId);
 
-_NvAPI_Status NvAPI_3D_GetProperty(NvDisplayHandle__* hNvDisplay, _NV_HDCP_INFO_V2* pNvHdcpInfo)
+_NvAPI_Status NvAPI_3D_GetProperty(NvDisplayHandle__* szProfileName, _NV_HDCP_INFO_V2* p3dSetting)
 {
     _NVAPI_MODULE_ID nvapiModuleId = NVAPI_MODULE_ID_0;
     _NvAPI_Status retCode;
@@ -39,7 +39,7 @@ _NvAPI_Status NvAPI_3D_GetProperty(NvDisplayHandle__* hNvDisplay, _NV_HDCP_INFO_
     callStart = 0;
     if (g_nvapi_callStart != 0)
         g_nvapi_callStart(0x8061A4B1, &callStart);
-    retCode = cast(hNvDisplay, pNvHdcpInfo);
+    retCode = cast(szProfileName, p3dSetting);
     if (g_nvapi_callReturn != 0)
         g_nvapi_callReturn(0x8061A4B1, callStart, retCode);
     g_module_numApiInUse[nvapiModuleId] = g_module_numApiInUse[nvapiModuleId] - 1;

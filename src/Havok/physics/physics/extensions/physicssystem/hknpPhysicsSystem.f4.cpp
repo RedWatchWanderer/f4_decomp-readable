@@ -1408,16 +1408,16 @@ void hknpPhysicsSystem::createConstraints(hknpWorld* world, hkUint32 flags) {
                     data = cloned;
                 }
             }
-            hknpConstraintCinfo cinfo;
-            cinfo.m_bodyA = bodyA;
-            cinfo.m_bodyB = bodyB;
-            cinfo.m_constraintData = data;
-            cinfo.m_flags = c.m_flags;
+            hknpConstraintCinfo constraintCinfo;
+            constraintCinfo.m_bodyA = bodyA;
+            constraintCinfo.m_bodyB = bodyB;
+            constraintCinfo.m_constraintData = data;
+            constraintCinfo.m_flags = c.m_flags;
             if (flags & 2) {
-                cinfo.m_flags |= 1;
+                constraintCinfo.m_flags |= 1;
             }
-            hknpConstraintId id = world->createConstraint(cinfo);
-            m_constraintIds.pushBack(id);
+            hknpConstraintId constraintId = world->createConstraint(constraintCinfo);
+            m_constraintIds.pushBack(constraintId);
             if (cloned) {
                 cloned->removeReference();
             }
@@ -2372,22 +2372,22 @@ protected:
 template <>
 hkArrayBase<hknpMaterial>&
 hkArrayBase<hknpMaterial>::copyFromArray(
-    hkMemoryAllocator& a,
-    const hkArrayBase<hknpMaterial>& other,
+    hkMemoryAllocator& alloc,
+    const hkArrayBase<hknpMaterial>& a,
     hkTrait::TraitBool<false>)
 {
     int32_t oldSize = m_size;
-    int32_t newSize = other.m_size;
+    int32_t newSize = a.m_size;
     int32_t common = (newSize > oldSize) ? oldSize : newSize;
     int32_t cap = m_capacityAndFlags & 0x3fffffff;
     if (cap < newSize) {
         int32_t cap2 = 2 * cap;
         int32_t nextCap = (newSize < cap2) ? cap2 : newSize;
-        hkArrayUtil::_reserve(a, this, nextCap, sizeof(hknpMaterial));
+        hkArrayUtil::_reserve(alloc, this, nextCap, sizeof(hknpMaterial));
     }
     destruct(m_data + newSize, oldSize - newSize);
-    copy(m_data, other.m_data, common);
-    construct(m_data + common, other.m_data + common, newSize - common);
+    copy(m_data, a.m_data, common);
+    construct(m_data + common, a.m_data + common, newSize - common);
     m_size = newSize;
     return *this;
 }
@@ -2442,10 +2442,10 @@ private:
     hknpThreadSafetyCheck* m_check;
 };
 
-void hknpWorld::getBodyCinfo(hknpBodyId bodyId, hknpBodyCinfo& cinfoOut) const
+void hknpWorld::getBodyCinfo(hknpBodyId bodyId, hknpBodyCinfo& bodyCinfoOut) const
 {
     hknpScopedReadAccess readAccess(&m_threadSafetyCheck);
-    m_bodyManager.getBodyCinfo(bodyId, cinfoOut);
+    m_bodyManager.getBodyCinfo(bodyId, bodyCinfoOut);
 }
 }   // namespace ns_hknpWorld_getBodyCinfo
 

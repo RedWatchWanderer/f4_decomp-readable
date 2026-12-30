@@ -31,9 +31,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthclSimpleWindAction(Object* apArg1)
+void cleanupLoadedObjecthclSimpleWindAction(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthclSimpleWindAction
 

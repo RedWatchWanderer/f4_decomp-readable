@@ -43,21 +43,21 @@ public:
 
 hkResult hknpShapeUtil_buildQuadMassProperties(
     void*,
-    const hkVector4f* verts,
-    hkReal surfaceThickness,
-    hkDiagonalizedMassProperties* out)
+    const hkVector4f* vertices,
+    hkReal radius,
+    hkDiagonalizedMassProperties* massPropertiesOut)
 {
-    hkInplaceArray<hkMassElement, 2> elements(2);
-    if (hkInertiaTensorComputer::computeTriangleSurfaceMassProperties(verts[0], verts[1], verts[2], 1.0f, surfaceThickness, elements[0].m_properties) == HK_FAILURE) {
+    hkInplaceArray<hkMassElement, 2> massElements(2);
+    if (hkInertiaTensorComputer::computeTriangleSurfaceMassProperties(vertices[0], vertices[1], vertices[2], 1.0f, radius, massElements[0].m_properties) == HK_FAILURE) {
         return HK_FAILURE;
     }
-    if (hkInertiaTensorComputer::computeTriangleSurfaceMassProperties(verts[2], verts[3], verts[0], 1.0f, surfaceThickness, elements[1].m_properties) == HK_FAILURE) {
+    if (hkInertiaTensorComputer::computeTriangleSurfaceMassProperties(vertices[2], vertices[3], vertices[0], 1.0f, radius, massElements[1].m_properties) == HK_FAILURE) {
         return HK_FAILURE;
     }
-    hkMassProperties combined;
-    hkInertiaTensorComputer::combineMassProperties(elements, combined);
-    out->pack(combined);
-    if (combined.m_volume == 0.0f) {
+    hkMassProperties mp;
+    hkInertiaTensorComputer::combineMassProperties(massElements, mp);
+    massPropertiesOut->pack(mp);
+    if (mp.m_volume == 0.0f) {
         return HK_FAILURE;
     }
     return HK_SUCCESS;

@@ -41,10 +41,10 @@ namespace ns_HitData_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool HitData_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
+bool HitData_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_HitData_lambda_3917b636_operator_call
@@ -56,10 +56,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool HitData_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool HitData_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -159,9 +159,9 @@ void BGSObjectInstance_ctor_TESForm(void*, int, int);
 void HitData_Copy(void*, void*);
 void DamageImpactData_ctor(void*, void*);
 
-void* HitData_ctor_2(HitData* apArg1, void* apArg2)
+void* HitData_ctor_2(HitData* apArg1, void* arThat)
 {
-    DamageImpactData_ctor(apArg1, apArg2);
+    DamageImpactData_ctor(apArg1, arThat);
     apArg1->m40 = 0;
     (&apArg1->hSourceRef)[0] = 0;
     apArg1->spAttackData = 0;
@@ -169,7 +169,7 @@ void* HitData_ctor_2(HitData* apArg1, void* apArg2)
     apArg1->spVATSCommand = 0;
     (&apArg1->pDamageTypesA)[0] = 0;
     apArg1->EquipIndex = 0xffffffff;
-    HitData_Copy(apArg1, apArg2);
+    HitData_Copy(apArg1, arThat);
     return apArg1;
 }
 }   // namespace ns_HitData_ctor_2
@@ -964,17 +964,17 @@ uint32_t* TESObjectREFR_GetHandle(void* source, void* out);
 void HitData_ReduceDamage(HitData* target, int flag);
 void HitData_DetermineOutcome(HitData* target);
 
-void HitData::InitializeHitData(Actor* sourceA, Actor* sourceB, float value)
+void HitData::InitializeHitData(Actor* apAggressor, Actor* apTarget, float value)
 {
-    if (sourceA != 0) {
+    if (apAggressor != 0) {
         uint32_t scratch;
-        hAggressor = *Actor_GetActorHandle(sourceA, &scratch);
-        hSourceRef = *TESObjectREFR_GetHandle(sourceA, &scratch);
+        hAggressor = *Actor_GetActorHandle(apAggressor, &scratch);
+        hSourceRef = *TESObjectREFR_GetHandle(apAggressor, &scratch);
     }
 
-    if (sourceB != 0) {
+    if (apTarget != 0) {
         uint32_t scratch;
-        hTarget = *Actor_GetActorHandle(sourceB, &scratch);
+        hTarget = *Actor_GetActorHandle(apTarget, &scratch);
     }
 
     fHealthDamage = value;
@@ -1031,13 +1031,13 @@ struct HitData {
     void HitData_InitializeExplosionData_Explosion(Actor* first, Actor* second, Explosion& source, float value);
 };
 
-void HitData::HitData_InitializeExplosionData_Explosion(Actor* first, Actor* second, Explosion& source, float value) {
+void HitData::HitData_InitializeExplosionData_Explosion(Actor* apExplosionOwner, Actor* apTarget, Explosion& arExplosion, float afPower) {
     SharedTarget target;
-    target.BGSObjectInstance_ctor(source.WeaponSource);
-    HitData_InitializeExplosionData_BGSObjectInstanceT(first, second, &target, source.Explosion_GetExplosionBase(), source.Explosion_GetDamage(), value);
+    target.BGSObjectInstance_ctor(arExplosion.WeaponSource);
+    HitData_InitializeExplosionData_BGSObjectInstanceT(apExplosionOwner, apTarget, &target, arExplosion.Explosion_GetExplosionBase(), arExplosion.Explosion_GetDamage(), afPower);
     target.Release();
-    hSourceRef = source.TESObjectREFR_GetHandle();
-    if (source.IsFlag7Set())
+    hSourceRef = arExplosion.TESObjectREFR_GetHandle();
+    if (arExplosion.IsFlag7Set())
         hAggressor = BSUntypedPointerHandle_21_5_hNull;
 }
 }   // namespace ns_HitData_InitializeExplosionData_Explosion
@@ -1227,8 +1227,8 @@ class HitData {
 public:
     void ApplyTypedDamageToDestructibleRef(TESObjectREFR* target, float multiplier);
 };
-void HitData::ApplyTypedDamageToDestructibleRef(TESObjectREFR* target, float multiplier) {
-    BGSDestructibleObjectForm* destruction = target ? BGSDestructibleObjectForm::GetDestructionForm(target->baseForm) : 0;
+void HitData::ApplyTypedDamageToDestructibleRef(TESObjectREFR* apTarget, float afDamageMultiplier) {
+    BGSDestructibleObjectForm* destruction = apTarget ? BGSDestructibleObjectForm::GetDestructionForm(apTarget->baseForm) : 0;
     InstanceData* data = instance ? instance : weapon ? weapon->methods->GetInstanceData(weapon) : 0;
     if (destruction && data && data->damages) {
         Damages* values = data->damages;
@@ -1239,7 +1239,7 @@ void HitData::ApplyTypedDamageToDestructibleRef(TESObjectREFR* target, float mul
             DamageType* type = it->type;
             unsigned value = it->value;
             if (type && value && type->type == 12)
-                TaskQueueInterface_pInstance->QueueUpdateDestructibleObject(target, value * multiplier, type->resistance, false);
+                TaskQueueInterface_pInstance->QueueUpdateDestructibleObject(apTarget, value * afDamageMultiplier, type->resistance, false);
         }
     }
 }
@@ -1308,8 +1308,8 @@ struct HitData {
 };
 
 // Replaces the slot's object.
-void HitData::HitData_SetAttackData(const NiObjectPointer& incoming) {
-    spAttackData = incoming;
+void HitData::HitData_SetAttackData(const NiObjectPointer& arspAttackData) {
+    spAttackData = arspAttackData;
 }
 }   // namespace ns_HitData_SetAttackData
 
@@ -1322,9 +1322,9 @@ struct Counted {
 void BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(Counted* object);  // drops one reference
 
 // Assigns a reference-counted pointer to the member at +0x78: takes a reference on the new pointee and drops the old one.
-void HitData_SetVATSCommand(char* object, Counted* const* source)
+void HitData_SetVATSCommand(char* object, Counted* const* aspVATSCommand)
 {
-    Counted* incoming = *source;
+    Counted* incoming = *aspVATSCommand;
     Counted* old = *reinterpret_cast<Counted**>(object + 0x78);
     if (incoming != old) {
         if (incoming) {
@@ -1655,9 +1655,9 @@ namespace ns_HitData_lambda_52b39d6e_operator_call {
 // Appends an element to the container held by the wrapper. src: reasoned name
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* array, const void* element);
 
-int WrapperArrayAppend(void** owner, const void* element)
+int WrapperArrayAppend(void** owner, const void* arEquippedWeapon)
 {
-    BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*owner, element);
+    BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*owner, arEquippedWeapon);
     return 1;
 }
 }   // namespace ns_HitData_lambda_52b39d6e_operator_call
@@ -1768,9 +1768,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool HitData_lambda_a0a3f5ed_operator_call(HandleOwner* owner, void** handle)
+bool HitData_lambda_a0a3f5ed_operator_call(HandleOwner* owner, void** aHandle)
 {
-    void* entry = *handle;
+    void* entry = *aHandle;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_BSAnimationDBData((char*)BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, entry, owner->key);
@@ -1784,10 +1784,10 @@ namespace ns_HitData_lambda_b8f09657_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool HitData_lambda_b8f09657_operator_call(unsigned int* apValue, void** appObject)
+bool HitData_lambda_b8f09657_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_HitData_lambda_b8f09657_operator_call
@@ -1797,10 +1797,10 @@ namespace ns_HitData_lambda_9544e600_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool HitData_lambda_9544e600_operator_call(unsigned int* apValue, void** appObject)
+bool HitData_lambda_9544e600_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_HitData_lambda_9544e600_operator_call
@@ -1812,10 +1812,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool HitData_lambda_3dbcd7a6_operator_call(void* context, ManagedObject* const& object)
+bool HitData_lambda_3dbcd7a6_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1832,10 +1832,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool HitData_lambda_3dbcd7a6_helper_func_cdecl(ManagedObject* const& object)
+bool HitData_lambda_3dbcd7a6_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1851,9 +1851,9 @@ namespace ns_HitData_lambda_f0a9df85_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool HitData_lambda_f0a9df85_operator_call(void*, void** handle)
+bool HitData_lambda_f0a9df85_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_HitData_lambda_f0a9df85_operator_call
@@ -1863,9 +1863,9 @@ namespace ns_HitData_lambda_f0a9df85_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
-bool HitData_lambda_f0a9df85_helper_func_cdecl(void* entry)
+bool HitData_lambda_f0a9df85_helper_func_cdecl(void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_HitData_lambda_f0a9df85_helper_func_cdecl
@@ -1877,10 +1877,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool HitData_lambda_2916f4c0_operator_call(void* context, ManagedObject* const& object)
+bool HitData_lambda_2916f4c0_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -1897,10 +1897,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool HitData_lambda_2916f4c0_helper_func_cdecl(ManagedObject* const& object)
+bool HitData_lambda_2916f4c0_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -1923,10 +1923,10 @@ struct TypeMatcher {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int HitData_lambda_6e2fd0db_operator_call(TypeMatcher* matcher, Form** slot)
+int HitData_lambda_6e2fd0db_operator_call(TypeMatcher* matcher, Form** arEquippedItem)
 {
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, slot);
+    if ((*arEquippedItem)->formType == *matcher->type)
+        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
     return 1;
 }
 }   // namespace ns_HitData_lambda_6e2fd0db_operator_call
@@ -1961,9 +1961,9 @@ struct Functor
     }
 };
 
-uint32_t HitData_lambda_a8ec8d4f_operator_call(Functor* self, Form** form)
+uint32_t HitData_lambda_a8ec8d4f_operator_call(Functor* self, Form** arEquippedItem)
 {
-    return (*self)(form);
+    return (*self)(arEquippedItem);
 }
 }   // namespace ns_HitData_lambda_a8ec8d4f_operator_call
 
@@ -1984,13 +1984,13 @@ struct ItemArray {
 };
 
 // Calls a function on each element until one returns something other than 1.
-uint32_t BSTArray_EffectItem_BSTArrayHeapAllocator_ForEach_lambda_268abb99(ItemArray* items, Context* context)
+uint32_t BSTArray_EffectItem_BSTArrayHeapAllocator_ForEach_lambda_268abb99(ItemArray* items, Context* functor)
 {
     Item** it = items->begin();
     Item** end = items->end();
     uint32_t result = 1;
     while (it != end) {
-        result = HitData_lambda_268abb99_operator_call(context, *it);
+        result = HitData_lambda_268abb99_operator_call(functor, *it);
         if (result != 1)
             break;
         ++it;
@@ -2016,13 +2016,13 @@ struct ItemArray {
 };
 
 // Calls a function on each element until one returns something other than 1.
-uint32_t BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lambda_a2ad2d38(ItemArray* items, Context* context)
+uint32_t BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lambda_a2ad2d38(ItemArray* items, Context* functor)
 {
     Item** it = items->begin();
     Item** end = items->end();
     uint32_t result = 1;
     while (it != end) {
-        result = HitData_lambda_a2ad2d38_operator_call(context, *it);
+        result = HitData_lambda_a2ad2d38_operator_call(functor, *it);
         if (result != 1)
             break;
         ++it;
@@ -2051,24 +2051,24 @@ void BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lambda_a2ad2d38(void
 void HitData_lambda_a2ad2d38_operator_call(Output* output, void* value);
 
 // Casts the form, passes a target and a value to the output.
-void TESEnchantableForm_ForEachEnchantingOnForm_lambda_a2ad2d38(TESForm* form, ExtraDataList* owner, TBO_InstanceData* node, Output* output)
+void TESEnchantableForm_ForEachEnchantingOnForm_lambda_a2ad2d38(TESForm* apForm, ExtraDataList* apExtra, TBO_InstanceData* apData, Output* arFunc)
 {
-    TESEnchantableForm* enchantable = dynamic_cast<TESEnchantableForm*>(form);
+    TESEnchantableForm* enchantable = dynamic_cast<TESEnchantableForm*>(apForm);
     if (enchantable) {
-        if (!node && owner) {
-            node = ExtraDataList_GetInstanceData(owner);
+        if (!apData && apExtra) {
+            apData = ExtraDataList_GetInstanceData(apExtra);
         }
-        if (node) {
-            void* target = node->GetTarget();
+        if (apData) {
+            void* target = apData->GetTarget();
             if (target) {
-                BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lambda_a2ad2d38(target, output);
+                BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lambda_a2ad2d38(target, arFunc);
             }
         }
         void* value = enchantable->field_08;
-        if (!value && owner) {
-            value = ExtraDataList_GetEnchantment(owner);
+        if (!value && apExtra) {
+            value = ExtraDataList_GetEnchantment(apExtra);
         }
-        HitData_lambda_a2ad2d38_operator_call(output, value);
+        HitData_lambda_a2ad2d38_operator_call(arFunc, value);
     }
 }
 }   // namespace ns_TESEnchantableForm_ForEachEnchantingOnForm_lambda_a2ad2d38
@@ -2282,10 +2282,10 @@ public:
 // src: PC_PDB_2019 0x140fc2d60
 void HitData::MultLimbDamage()
 {
-    NiPointerActor spTarget = { 0 };
+    NiPointerActor sptarget = { 0 };
     uint32_t handle = hTarget;
-    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&handle, &spTarget);
-    NiPointerActor target = spTarget;
+    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&handle, &sptarget);
+    NiPointerActor target = sptarget;
     if (target.pObject)
     {
         if (eDamageLimb != 0xFFFFFFFFu)

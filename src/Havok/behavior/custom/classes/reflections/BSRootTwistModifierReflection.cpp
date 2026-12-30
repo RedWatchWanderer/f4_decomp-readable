@@ -24,9 +24,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjectBSRootTwistModifier(Object* apArg1)
+void cleanupLoadedObjectBSRootTwistModifier(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjectBSRootTwistModifier
 
@@ -47,8 +47,8 @@ private:
 void* getVtableBSRootTwistModifier()
 {
     hkFinishLoadedObjectFlag flag = { 0 };
-    BSRootTwistModifier shape(flag);
-    return *(void**)&shape;
+    BSRootTwistModifier u(flag);
+    return *(void**)&u;
 }
 }   // namespace ns_getVtableBSRootTwistModifier
 

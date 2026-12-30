@@ -411,20 +411,20 @@ class TextPrimitiveBundle {
 };
 
 // src: PC_PDB_2019 0x142479220
-void TextPrimitiveBundle::removeEntryFromLayers(BundleEntry* entry) {
+void TextPrimitiveBundle::removeEntryFromLayers(BundleEntry* e) {
     for (size_t index = 0; index < Layers.GetSize(); ++index) {
-        Layers[index]->RemoveEntry(entry);
+        Layers[index]->RemoveEntry(e);
         if (!Layers[index]->MeshCount) {
             Layers.RemoveAt(index);
             --index;
         }
     }
     if (Mask) {
-        TextMeshProvider* mesh = entry->pSourceNode->GetMeshProvider();
+        TextMeshProvider* mesh = e->pSourceNode->GetMeshProvider();
         if (mesh && mesh->HasMask()) {
-            MatrixPoolImpl::HMatrix area;
-            Scaleform_Render_TextMeshProvider_GetMaskClearBounds(mesh, &area);
-            Mask->Remove(area);
+            MatrixPoolImpl::HMatrix removeMatrix;
+            Scaleform_Render_TextMeshProvider_GetMaskClearBounds(mesh, &removeMatrix);
+            Mask->Remove(removeMatrix);
         }
         if (!Mask->GetAreaCount())
             Mask.Clear();

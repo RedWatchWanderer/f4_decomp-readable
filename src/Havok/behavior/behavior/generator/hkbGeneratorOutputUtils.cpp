@@ -251,14 +251,14 @@ public:
 };
 
 // src: PC_PDB_2019 0x14188ace0
-void hkbGeneratorOutputUtils::scaleTracksOnFraction(float fraction, hkbGeneratorOutput& output)
+void hkbGeneratorOutputUtils::scaleTracksOnFraction(float scalar, hkbGeneratorOutput& output)
 {
     const int firstTrackAfterPose = 3;
     const int lastUnscaledTrack = 4;
     for (int track = firstTrackAfterPose; track < output.m_tracks->m_masterHeader.m_numTracks; ++track)
     {
         if (track < firstTrackAfterPose || track > lastUnscaledTrack)
-            output.getTrack(track).m_header->m_onFraction *= fraction;
+            output.getTrack(track).m_header->m_onFraction *= scalar;
     }
 }
 }   // namespace ns_hkbGeneratorOutputUtils_scaleTracksOnFraction
@@ -335,18 +335,18 @@ public:
     static int computeTrackBufferSizeBytes(int numTracks, TrackInfo* trackInfo);
 };
 
-int hkbGeneratorOutputUtils::computeTrackBufferSizeBytes(int numTracks, TrackInfo* trackInfo)
+int hkbGeneratorOutputUtils::computeTrackBufferSizeBytes(int numTracks, TrackInfo* trackInfos)
 {
     int sizeBytes = 0;
     for (int i = 0; i < numTracks; ++i) {
-        const TrackInfo& info = trackInfo[i];
+        const TrackInfo& info = trackInfos[i];
         sizeBytes += (info.m_elementSizeBytes * info.m_capacity + 15) & ~15;
         if (info.m_flags & 0xC) {
             sizeBytes += (info.m_capacity + 15) & ~15;
         }
     }
     if (numTracks > 2) {
-        sizeBytes += getSizeOfBoneWeightsBuffer(trackInfo[2].m_capacity) + getSizeOfPartitionInfoBuffer();
+        sizeBytes += getSizeOfBoneWeightsBuffer(trackInfos[2].m_capacity) + getSizeOfPartitionInfoBuffer();
     }
     return int(16 + numTracks * sizeof(hkUint64[2]) + sizeBytes);
 }
@@ -1184,10 +1184,10 @@ struct hkLifoAllocator {
 
 extern DWORD hkMemoryRouter_s_memoryRouter;  // TLS slot of the memory router  src: reasoned
 
-void* hkAllocateStack_signed_char(int count)
+void* hkAllocateStack_signed_char(int n)
 {
     hkLifoAllocator* stack = (hkLifoAllocator*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    return stack->fastBlockAlloc(count);
+    return stack->fastBlockAlloc(n);
 }
 }   // namespace ns_hkAllocateStack_signed_char
 

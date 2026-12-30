@@ -30,53 +30,53 @@ typedef bool (*TraversalFilter)(const NavLocation&, const NavLocation&, int);
 extern bool TangentScalerEdgeTraversalFunctor(const NavLocation&, const NavLocation&, int);
 extern bool BSNavmeshRaycast_Cast_bool(const NavSegment&, TraversalContext&, TraversalFilter, NavLocation&);
 
-void BSPathing_CheckTangents_FindMatchingEdgeFunctorKeepSmartPointers(void*, float scale, TraversalContext& context, const PathPoint& first,
-                   const Direction& firstDir, float firstScale, const PathPoint& second,
-                   const Direction& secondDir, float secondScale, float& firstLength, float& secondLength) {
-    NavLocation start(first), end(second);
-    NavLocation front(first), back(second), intersection;
-    NavSegment crossing = {front, back.position};
-    firstLength = scale * firstScale;
-    secondLength = scale * secondScale;
+void BSPathing_CheckTangents_FindMatchingEdgeFunctorKeepSmartPointers(void*, float afMaxScale, TraversalContext& arMatchingEdgeFunctor, const PathPoint& arFirstLocation,
+                   const Direction& arFirstUnitTangent, float afFirstMagnitude, const PathPoint& arSecondLocation,
+                   const Direction& arSecondUnitTangent, float afSecondMagnitude, float& arfOutFirstMagnitude, float& arfOutSecondMagnitude) {
+    NavLocation startEdgeLoc(arFirstLocation), endEdgeLoc(arSecondLocation);
+    NavLocation startEdgeEndLocation(arFirstLocation), endEdgeEndLocation(arSecondLocation), ignore;
+    NavSegment middleCast = {startEdgeEndLocation, endEdgeEndLocation.position};
+    arfOutFirstMagnitude = afMaxScale * afFirstMagnitude;
+    arfOutSecondMagnitude = afMaxScale * afSecondMagnitude;
     for (unsigned attempt = 0; attempt < 3; ++attempt) {
-        if (firstScale != 0.0f) {
-            NiPoint3 goal = {firstDir.x, firstDir.y, firstDir.z};
-            float span = firstLength * 0.3333f;
+        if (afFirstMagnitude != 0.0f) {
+            NiPoint3 goal = {arFirstUnitTangent.x, arFirstUnitTangent.y, arFirstUnitTangent.z};
+            float span = arfOutFirstMagnitude * 0.3333f;
             goal.x *= span;
             goal.y *= span;
             goal.z *= span;
-            goal.x += start.position.x;
-            goal.y += start.position.y;
-            goal.z += start.position.z;
-            NavSegment ray = {start, goal};
-            if (!BSNavmeshRaycast_Cast_bool(ray, context, TangentScalerEdgeTraversalFunctor, front)) {
-                float dx = front.position.x - first.position.x;
-                float dy = front.position.y - first.position.y;
+            goal.x += startEdgeLoc.position.x;
+            goal.y += startEdgeLoc.position.y;
+            goal.z += startEdgeLoc.position.z;
+            NavSegment ray = {startEdgeLoc, goal};
+            if (!BSNavmeshRaycast_Cast_bool(ray, arMatchingEdgeFunctor, TangentScalerEdgeTraversalFunctor, startEdgeEndLocation)) {
+                float dx = startEdgeEndLocation.position.x - arFirstLocation.position.x;
+                float dy = startEdgeEndLocation.position.y - arFirstLocation.position.y;
                 float limit = sqrtf(dx * dx + dy * dy) * 3.0f;
-                firstLength = firstLength < limit ? firstLength : limit;
+                arfOutFirstMagnitude = arfOutFirstMagnitude < limit ? arfOutFirstMagnitude : limit;
             }
         }
-        if (secondScale != 0.0f) {
-            NiPoint3 goal = {secondDir.x, secondDir.y, secondDir.z};
-            float span = secondLength * 0.3333f;
+        if (afSecondMagnitude != 0.0f) {
+            NiPoint3 goal = {arSecondUnitTangent.x, arSecondUnitTangent.y, arSecondUnitTangent.z};
+            float span = arfOutSecondMagnitude * 0.3333f;
             goal.x *= span;
             goal.y *= span;
             goal.z *= span;
-            goal.x += end.position.x;
-            goal.y += end.position.y;
-            goal.z += end.position.z;
-            NavSegment ray = {end, goal};
-            if (!BSNavmeshRaycast_Cast_bool(ray, context, TangentScalerEdgeTraversalFunctor, back)) {
-                float dx = back.position.x - second.position.x;
-                float dy = back.position.y - second.position.y;
+            goal.x += endEdgeLoc.position.x;
+            goal.y += endEdgeLoc.position.y;
+            goal.z += endEdgeLoc.position.z;
+            NavSegment ray = {endEdgeLoc, goal};
+            if (!BSNavmeshRaycast_Cast_bool(ray, arMatchingEdgeFunctor, TangentScalerEdgeTraversalFunctor, endEdgeEndLocation)) {
+                float dx = endEdgeEndLocation.position.x - arSecondLocation.position.x;
+                float dy = endEdgeEndLocation.position.y - arSecondLocation.position.y;
                 float limit = sqrtf(dx * dx + dy * dy) * 3.0f;
-                secondLength = secondLength < limit ? secondLength : limit;
+                arfOutSecondMagnitude = arfOutSecondMagnitude < limit ? arfOutSecondMagnitude : limit;
             }
         }
-        if (BSNavmeshRaycast_Cast_bool(crossing, context, TangentScalerEdgeTraversalFunctor, intersection)) return;
-        firstLength *= 0.5f;
-        secondLength *= 0.5f;
+        if (BSNavmeshRaycast_Cast_bool(middleCast, arMatchingEdgeFunctor, TangentScalerEdgeTraversalFunctor, ignore)) return;
+        arfOutFirstMagnitude *= 0.5f;
+        arfOutSecondMagnitude *= 0.5f;
     }
-    firstLength = 0.0f;
-    secondLength = 0.0f;
+    arfOutFirstMagnitude = 0.0f;
+    arfOutSecondMagnitude = 0.0f;
 }

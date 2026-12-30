@@ -122,28 +122,28 @@ struct SmallArray : Allocator, BSTArrayBase {
 
 void UnitTestBSTSmallArray()
 {
-    SmallArray<float, BSTSmallArrayHeapAllocator<12> > a;
-    a.PushBack(1.0f);
-    a.PushBack(2.0f);
-    a.PushBack(3.0f);
-    a.PushBack(4.0f);
-    a.Remove(0, 1);
-    a.Insert(0, 1.0f);
-    a.RemoveUnordered(0, 2);
-    a.Append(3, 5.0f);
-    a[3] = 55.0f;
-    a[4] = 55.0f;
-    a[3] = 6.0f;
-    a[4] = 7.0f;
-    a.Remove(1, 3);
-    a.Insert(0, 2.0f);
-    a.Insert(0, 1.0f);
-    a.Insert(3, 6.0f);
-    a.Insert(3, 5.0f);
-    a.Insert(3, 4.0f);
-    a.PopBack();
-    a.RemoveUnordered(0, 1);
-    a.RemoveUnordered(0, 1);
-    a.Front() = 7.0f;
-    a.Back() = 2.0f;
+    SmallArray<float, BSTSmallArrayHeapAllocator<12> > floatArray;
+    floatArray.PushBack(1.0f);
+    floatArray.PushBack(2.0f);
+    floatArray.PushBack(3.0f);
+    floatArray.PushBack(4.0f);
+    floatArray.Remove(0, 1);
+    floatArray.Insert(0, 1.0f);
+    floatArray.RemoveUnordered(0, 2);
+    floatArray.Append(3, 5.0f);
+    floatArray[3] = 55.0f;
+    floatArray[4] = 55.0f;
+    floatArray[3] = 6.0f;
+    floatArray[4] = 7.0f;
+    floatArray.Remove(1, 3);
+    floatArray.Insert(0, 2.0f);
+    floatArray.Insert(0, 1.0f);
+    floatArray.Insert(3, 6.0f);
+    floatArray.Insert(3, 5.0f);
+    floatArray.Insert(3, 4.0f);
+    floatArray.PopBack();
+    floatArray.RemoveUnordered(0, 1);
+    floatArray.RemoveUnordered(0, 1);
+    floatArray.Front() = 7.0f;
+    floatArray.Back() = 2.0f;
 }

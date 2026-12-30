@@ -27,12 +27,12 @@ struct Object2
 
 void Scaleform_ArrayData_Append_Waitable(Object*, void*, void*);
 
-void* Scaleform_Array_ctor_Waitable(Object* apArg1, Object2* apArg2)
+void* Scaleform_Array_ctor_Waitable(Object* apArg1, Object2* a)
 {
     apArg1->m0 = 0;
     apArg1->m8 = 0;
     apArg1->m10 = 0;
-    Scaleform_ArrayData_Append_Waitable(apArg1, apArg2->m0, apArg2->m8);
+    Scaleform_ArrayData_Append_Waitable(apArg1, a->m0, a->m8);
     return apArg1;
 }
 }   // namespace ns_Scaleform_Array_ctor_Waitable
@@ -57,12 +57,12 @@ struct Object2
 
 void Scaleform_ArrayData_Append_Waitable(Object*, void*, void*);
 
-void* Scaleform_ArrayBase_ctor_Waitable(Object* apArg1, Object2* apArg2)
+void* Scaleform_ArrayBase_ctor_Waitable(Object* apArg1, Object2* a)
 {
     apArg1->m0 = 0;
     apArg1->m8 = 0;
     apArg1->m10 = 0;
-    Scaleform_ArrayData_Append_Waitable(apArg1, apArg2->m0, apArg2->m8);
+    Scaleform_ArrayData_Append_Waitable(apArg1, a->m0, a->m8);
     return apArg1;
 }
 }   // namespace ns_Scaleform_ArrayBase_ctor_Waitable
@@ -87,12 +87,12 @@ struct Object2
 
 void Scaleform_ArrayData_Append_Waitable(Object*, void*, void*);
 
-void* Scaleform_ArrayData_ctor_Waitable(Object* apArg1, Object2* apArg2)
+void* Scaleform_ArrayData_ctor_Waitable(Object* apArg1, Object2* a)
 {
     apArg1->m0 = 0;
     apArg1->m8 = 0;
     apArg1->m10 = 0;
-    Scaleform_ArrayData_Append_Waitable(apArg1, apArg2->m0, apArg2->m8);
+    Scaleform_ArrayData_Append_Waitable(apArg1, a->m0, a->m8);
     return apArg1;
 }
 }   // namespace ns_Scaleform_ArrayData_ctor_Waitable
@@ -180,14 +180,14 @@ void Scaleform_Waitable_ctor(void*, int, unsigned char);
 void Scaleform_Mutex_ctor(void*, unsigned char, int);
 void Scaleform_WaitCondition_ctor(void*);
 
-void* Scaleform_Event_ctor(Event* apArg1, bool apArg2, bool apArg3)
+void* Scaleform_Event_ctor(Event* apArg1, bool setInitially, bool multiWait)
 {
-    Scaleform_Waitable_ctor(apArg1, apArg3, apArg3);
+    Scaleform_Waitable_ctor(apArg1, multiWait, multiWait);
     apArg1->m0 = Scaleform_Event_vftable_Waitable;
     apArg1->m18 = Scaleform_Event_vftable_AcquireInterface;
     Scaleform_Mutex_ctor(&apArg1->m28, 1, 0);
     Scaleform_WaitCondition_ctor(&apArg1->m50);
-    apArg1->m20 = apArg2;
+    apArg1->m20 = setInitially;
     apArg1->m21 = 0;
     return apArg1;
 }
@@ -232,10 +232,10 @@ struct Locker
 
 void Scaleform_Mutex_DoLock(void*, void*);
 
-void* Scaleform_Mutex_Locker_ctor(Locker* apArg1, void* apArg2)
+void* Scaleform_Mutex_Locker_ctor(Locker* apArg1, void* pmutex)
 {
-    apArg1->m0 = apArg2;
-    Scaleform_Mutex_DoLock(apArg2, apArg2);
+    apArg1->m0 = pmutex;
+    Scaleform_Mutex_DoLock(pmutex, pmutex);
     return apArg1;
 }
 }   // namespace ns_Scaleform_Mutex_Locker_ctor
@@ -262,14 +262,14 @@ void Scaleform_Waitable_ctor(void*, int, unsigned char);
 void Scaleform_Mutex_ctor(void*, unsigned char, int);
 void Scaleform_WaitCondition_ctor(void*);
 
-void* Scaleform_Semaphore_ctor(Semaphore* apArg1, int apArg2, bool apArg3)
+void* Scaleform_Semaphore_ctor(Semaphore* apArg1, int maxValue, bool multiWait)
 {
-    Scaleform_Waitable_ctor(apArg1, apArg3, apArg3);
+    Scaleform_Waitable_ctor(apArg1, multiWait, multiWait);
     apArg1->m0 = Scaleform_Semaphore_vftable_Waitable;
     apArg1->m18 = Scaleform_Semaphore_vftable_AcquireInterface;
     Scaleform_Mutex_ctor(&apArg1->m28, 1, 0);
     Scaleform_WaitCondition_ctor(&apArg1->m50);
-    apArg1->m20 = apArg2;
+    apArg1->m20 = maxValue;
     apArg1->m24 = 0;
     return apArg1;
 }
@@ -1672,12 +1672,12 @@ struct Object
 extern Object* Scaleform_Memory_pGlobalHeap;
 void* Scaleform_SemaphoreWaitableIncrement_ctor(void*, void*, int);
 
-void* Scaleform_Semaphore_CreateWaitableIncrement(void* apArg1, int apArg2)
+void* Scaleform_Semaphore_CreateWaitableIncrement(void* apArg1, int count)
 {
     void* result = Scaleform_Memory_pGlobalHeap->vf10(0 + 0x30, 0);
     if (result != 0)
     {
-        return Scaleform_SemaphoreWaitableIncrement_ctor(result, apArg1, apArg2);
+        return Scaleform_SemaphoreWaitableIncrement_ctor(result, apArg1, count);
     }
     return result;
 }
@@ -1819,20 +1819,20 @@ struct Object5
 extern Object5* Scaleform_Memory_pGlobalHeap;
 void Scaleform_Lock_dtor(void*, CallableHandlers*);
 
-void Waitable::GetCallableHandlers(CallableHandlers* apArg2)
+void Waitable::GetCallableHandlers(CallableHandlers* ph)
 {
     void* value8 = m10;
     if (m10 != 0)
     {
         void* value = m10;
         _InterlockedExchangeAdd((long*)&m10->m0, 1);
-        void* value7 = apArg2->m0;
-        if (apArg2->m0 != 0)
+        void* value7 = ph->m0;
+        if (ph->m0 != 0)
         {
-            Object4* value3 = apArg2->m0;
-            if (_InterlockedDecrement((long*)&apArg2->m0->m0) == 0 && value3 != 0)
+            Object4* value3 = ph->m0;
+            if (_InterlockedDecrement((long*)&ph->m0->m0) == 0 && value3 != 0)
             {
-                Scaleform_Lock_dtor(&value3->m20, apArg2);
+                Scaleform_Lock_dtor(&value3->m20, ph);
                 if (value3->m8 != 0)
                 {
                     Scaleform_Memory_pGlobalHeap->vf12(value3->m8);
@@ -1841,7 +1841,7 @@ void Waitable::GetCallableHandlers(CallableHandlers* apArg2)
             }
             value7 = value3;
         }
-        apArg2->m0 = (Object4*)value;
+        ph->m0 = (Object4*)value;
         value8 = value;
     }
 }

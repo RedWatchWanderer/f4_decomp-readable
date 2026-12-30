@@ -1168,8 +1168,8 @@ public:
 // src: PC_PDB_2019 0x1408900d0
 float CombatBehaviorContextGun::CalcCooldownTime() const
 {
-	ActorSmartPtr<Actor> spAttacker(CombatBehaviorController_pCurrentThread->pTree->pController->GetAttacker());
-	return CombatAIFormulas::CalcRangedGunCooldownTime(spAttacker, Weapon);
+	ActorSmartPtr<Actor> spattacker(CombatBehaviorController_pCurrentThread->pTree->pController->GetAttacker());
+	return CombatAIFormulas::CalcRangedGunCooldownTime(spattacker, Weapon);
 }
 }   // namespace ns_CombatBehaviorContextGun_CalcCooldownTime
 
@@ -1342,11 +1342,11 @@ public:
 // src: PC_PDB_2019 0x1408901b0
 float CombatBehaviorContextGun::CalcFireWaitTime() const
 {
-	ActorSmartPtr<Actor> spAttacker(CombatBehaviorController_pCurrentThread->pTree->pController->GetAttacker());
+	ActorSmartPtr<Actor> spattacker(CombatBehaviorController_pCurrentThread->pTree->pController->GetAttacker());
 	if (pCurrentAimController != spAimController)
-		return CombatAIFormulas::CalcRangedGunSuppressionFireWaitTime(spAttacker, Weapon);
+		return CombatAIFormulas::CalcRangedGunSuppressionFireWaitTime(spattacker, Weapon);
 	else
-		return CombatAIFormulas::CalcRangedGunFireWaitTime(spAttacker, Weapon);
+		return CombatAIFormulas::CalcRangedGunFireWaitTime(spattacker, Weapon);
 }
 }   // namespace ns_CombatBehaviorContextGun_CalcFireWaitTime
 
@@ -1739,8 +1739,8 @@ public:
 // src: PC_PDB_2019 0x140891690
 void CombatBehaviorGunReload::Enter()
 {
-	ActorSmartPtr<Actor> spAttacker(CombatBehaviorController_pCurrentThread->pTree->pController->GetAttacker());
-	if (!CombatAnimation::Execute(spAttacker, CombatAnimation::ANIM_RELOAD, ActionInput::Data()))
+	ActorSmartPtr<Actor> spattacker(CombatBehaviorController_pCurrentThread->pTree->pController->GetAttacker());
+	if (!CombatAnimation::Execute(spattacker, CombatAnimation::ANIM_RELOAD, ActionInput::Data()))
 	{
 		CombatBehaviorThread* pThread = CombatBehaviorController_pCurrentThread;
 		pThread->SetFailed(true);
@@ -1988,14 +1988,14 @@ void CombatBehaviorTreeNode_AddChild(Node* node, void* context);
 void CombatBehaviorTree_AddNode(void* result, void* name, void* context);
 
 // Creates a named node, labels it and registers it.
-void* CombatBehaviorTree_AddConditionalSelectorNode_CombatBehaviorContextGun(void* result, void* name, void* owner, void* context)
+void* CombatBehaviorTree_AddConditionalSelectorNode_CombatBehaviorContextGun(void* result, void* apName, void* arCondition, void* apNode)
 {
-    Node* node = CombatBehaviorTree_CreateConditionalNode_CombatBehaviorContextGun(owner, true);
-    char buffer[260];
-    FormatTextBuffer(buffer, 260, "ConditionalNode - %s", name);
-    BSFixedString_operator_assign_2(node->name, BSFixedString(buffer));
-    CombatBehaviorTreeNode_AddChild(node, context);
-    CombatBehaviorTree_AddNode(result, name, context);
+    Node* node = CombatBehaviorTree_CreateConditionalNode_CombatBehaviorContextGun(arCondition, true);
+    char pname[260];
+    FormatTextBuffer(pname, 260, "ConditionalNode - %s", apName);
+    BSFixedString_operator_assign_2(node->name, BSFixedString(pname));
+    CombatBehaviorTreeNode_AddChild(node, apNode);
+    CombatBehaviorTree_AddNode(result, apName, apNode);
     return result;
 }
 }   // namespace ns_CombatBehaviorTree_AddConditionalSelectorNode_CombatBehaviorContextGun
@@ -2082,11 +2082,11 @@ TreeNodeResult CombatBehaviorTree_AddNode(const char* a_name, TreeBuilder* a_bui
 
 // Creates a random node: a conditional node that passes with the given chance, named "RandomNode - <name>", hands
 // it to the builder and returns the builder's result for the name.
-TreeNodeResult CombatBehaviorTree_AddRandomNode_CombatBehaviorFunc1(const char* a_name, const AttackerFunctionChanceExpression* a_chance, TreeBuilder* a_builder)
+TreeNodeResult CombatBehaviorTree_AddRandomNode_CombatBehaviorFunc1(const char* apName, const AttackerFunctionChanceExpression* arChance, TreeBuilder* apNode)
 {
 	AttackerFunctionRandomCondition condition;
 	condition.m_function = RandomBoolChance;
-	condition.m_argument = *a_chance;
+	condition.m_argument = *arChance;
 
 	if (MemoryManager_Instance_uiinitFence != 2)
 		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -2104,11 +2104,11 @@ TreeNodeResult CombatBehaviorTree_AddRandomNode_CombatBehaviorFunc1(const char* 
 		node = 0;
 	}
 
-	char buffer[260];
-	FormatTextBuffer(buffer, 260, "RandomNode - %s", a_name);
-	node->m_name.BSFixedString_operator_assign_2(BSFixedString(buffer));
-	CombatBehaviorTreeNode_AddChild(node, a_builder);
-	return CombatBehaviorTree_AddNode(a_name, a_builder);
+	char pname[260];
+	FormatTextBuffer(pname, 260, "RandomNode - %s", apName);
+	node->m_name.BSFixedString_operator_assign_2(BSFixedString(pname));
+	CombatBehaviorTreeNode_AddChild(node, apNode);
+	return CombatBehaviorTree_AddNode(apName, apNode);
 }
 }   // namespace ns_CombatBehaviorTree_AddRandomNode_CombatBehaviorFunc1
 
@@ -2938,10 +2938,10 @@ public:
 };
 
 template <class T>
-void CombatBehaviorTreeCreateContextNode<T>::LoadGame(CombatBehaviorThread* apThread, BGSLoadFormBuffer* apBuffer) const
+void CombatBehaviorTreeCreateContextNode<T>::LoadGame(CombatBehaviorThread* apThread, BGSLoadFormBuffer* apLoadGameBuffer) const
 {
     CombatBehaviorStack::ObjectPtr kObject = apThread->Stack.Allocate<T>();
-    kObject.Get<T>()->LoadGame(apBuffer);
+    kObject.Get<T>()->LoadGame(apLoadGameBuffer);
     apThread->Stack.Push(apThread->ContextPtr);
     apThread->ContextPtr = CombatBehaviorThread::ObjectPtr(&apThread->Stack, apThread->StackFrameArray.uiSize - 1);
 }

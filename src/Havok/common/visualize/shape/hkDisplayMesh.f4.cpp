@@ -218,11 +218,11 @@ public:
 void hkDisplayMesh::serializeMeshData()
 {
     m_meshAsTagfile.clear();
-    hkOstream stream(m_meshAsTagfile);
+    hkOstream buffer(m_meshAsTagfile);
     const hkClass* klass = hkSingleton_hkBuiltinTypeRegistry_s_instance->getVtableClassRegistry()->getClassFromVirtualInstance(m_mesh);
     hkDataWorldNative world;
     world.setContents(m_mesh, *klass);
-    hkBinaryTagfileWriter().save(world.getContents(), stream.getStreamWriter(), 0);
+    hkBinaryTagfileWriter().save(world.getContents(), buffer.getStreamWriter(), 0);
 }
 }   // namespace ns_hkDisplayMesh_serializeMeshData
 

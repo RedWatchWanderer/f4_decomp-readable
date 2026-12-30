@@ -96,8 +96,8 @@ extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record* record);
 
-bool TESObjectREFR_Events_lambda_4b841932_operator_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
+bool TESObjectREFR_Events_lambda_4b841932_operator_call(void* unused, Record** aHandle) {
+    Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
@@ -263,12 +263,12 @@ extern REFREventCallbacks::IEventCallbackFactory* pHead;
 
 namespace REFREventCallbacks
 {
-    IEventCallbackFactory* IEventCallbackFactory::GetFactory(const char* name)
+    IEventCallbackFactory* IEventCallbackFactory::GetFactory(const char* apType)
     {
         IEventCallbackFactory* result = 0;
         IEventCallbackFactory* factory = pHead;
         while (factory) {
-            if (_strnicmp(factory->GetName(), name, 0x50) == 0) {
+            if (_strnicmp(factory->GetName(), apType, 0x50) == 0) {
                 result = factory;
                 break;
             }
@@ -331,13 +331,13 @@ struct IEventCallbackFactory {
 extern IEventCallbackFactory* pHead;
 
 // REFREventCallbacks_IEventCallbackFactory_UnregisterFactory: unlink target from the intrusive list rooted at pHead.
-void REFREventCallbacks_IEventCallbackFactory_UnregisterFactory(IEventCallbackFactory* target) {
+void REFREventCallbacks_IEventCallbackFactory_UnregisterFactory(IEventCallbackFactory* apFactory) {
     IEventCallbackFactory* prev = pHead;
     IEventCallbackFactory* cur = prev;
     if (prev == nullptr) return;
 
     while (cur != nullptr) {
-        if (cur == target) {
+        if (cur == apFactory) {
             if (cur == pHead) {
                 pHead = cur->GetNext();
             } else {
@@ -544,9 +544,9 @@ Owner* QSource_BGSEventProcessedEvent(Object* object);
 void BSTEventSource_BGSEventProcessedEvent_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_UnregisterForEventProcessed(Object* object)
+void TESObjectREFR_Events_UnregisterForEventProcessed(Object* apSink)
 {
-    BSTEventSource_BGSEventProcessedEvent_UnregisterSink(QSource_BGSEventProcessedEvent(object), object);
+    BSTEventSource_BGSEventProcessedEvent_UnregisterSink(QSource_BGSEventProcessedEvent(apSink), apSink);
 }
 }   // namespace ns_TESObjectREFR_Events_UnregisterForEventProcessed
 
@@ -560,11 +560,11 @@ struct BGSEventProcessedEvent {
 void* QSource_BGSEventProcessedEvent();
 void BSTEventSource_BGSEventProcessedEvent_Notify(void* manager, const BGSEventProcessedEvent* key);
 
-void TESObjectREFR_Events_SendEventProcessed(uint32_t id, bool value)
+void TESObjectREFR_Events_SendEventProcessed(uint32_t auiEventID, bool abStartedQuest)
 {
     BGSEventProcessedEvent key;
-    key.uiEventID = id;
-    key.bStartedQuest = value;
+    key.uiEventID = auiEventID;
+    key.bStartedQuest = abStartedQuest;
     BSTEventSource_BGSEventProcessedEvent_Notify(QSource_BGSEventProcessedEvent(), &key);
 }
 }   // namespace ns_TESObjectREFR_Events_SendEventProcessed
@@ -589,9 +589,9 @@ Owner* QSource_TerminalMenuItemRunEvent(Object* object);
 void BSTEventSource_TerminalMenuItemRunEvent_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_UnregisterForTerminalMenuItemRun(Object* object)
+void TESObjectREFR_Events_UnregisterForTerminalMenuItemRun(Object* apSink)
 {
-    BSTEventSource_TerminalMenuItemRunEvent_UnregisterSink(QSource_TerminalMenuItemRunEvent(object), object);
+    BSTEventSource_TerminalMenuItemRunEvent_UnregisterSink(QSource_TerminalMenuItemRunEvent(apSink), apSink);
 }
 }   // namespace ns_TESObjectREFR_Events_UnregisterForTerminalMenuItemRun
 
@@ -656,9 +656,9 @@ Owner* QSource_TESActivateEvent(Object* object);
 void BSTEventSource_TESActivateEvent_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_UnregisterForActivate(Object* object)
+void TESObjectREFR_Events_UnregisterForActivate(Object* apSink)
 {
-    BSTEventSource_TESActivateEvent_UnregisterSink(QSource_TESActivateEvent(object), object);
+    BSTEventSource_TESActivateEvent_UnregisterSink(QSource_TESActivateEvent(apSink), apSink);
 }
 }   // namespace ns_TESObjectREFR_Events_UnregisterForActivate
 
@@ -740,10 +740,10 @@ void* QSource_TESActivateEvent(SmartPointer& a, SmartPointer& b);
 void BSTEventSource_TESActivateEvent_Notify(void* key, SmartPointer* pair);
 
 // src: reasoned name (pair of references handed to the engine's registration call)
-void TESObjectREFR_Events_SendActivate(SmartPointer& a, SmartPointer& b)
+void TESObjectREFR_Events_SendActivate(SmartPointer& ahObjectActivated, SmartPointer& ahActionRef)
 {
-    SmartPointer pair[2] = { a, b };
-    BSTEventSource_TESActivateEvent_Notify(QSource_TESActivateEvent(a, b), pair);
+    SmartPointer pair[2] = { ahObjectActivated, ahActionRef };
+    BSTEventSource_TESActivateEvent_Notify(QSource_TESActivateEvent(ahObjectActivated, ahActionRef), pair);
     pair[1].Release();
     pair[0].Release();
 }
@@ -769,9 +769,9 @@ Owner* QSource_TESExitFurnitureEvent(Object* object);
 void BSTEventSource_TESExitFurnitureEvent_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_UnregisterForExitFurniture(Object* object)
+void TESObjectREFR_Events_UnregisterForExitFurniture(Object* apSink)
 {
-    BSTEventSource_TESExitFurnitureEvent_UnregisterSink(QSource_TESExitFurnitureEvent(object), object);
+    BSTEventSource_TESExitFurnitureEvent_UnregisterSink(QSource_TESExitFurnitureEvent(apSink), apSink);
 }
 }   // namespace ns_TESObjectREFR_Events_UnregisterForExitFurniture
 
@@ -853,10 +853,10 @@ void* QSource_TESExitFurnitureEvent(SmartPointer& a, SmartPointer& b);
 void BSTEventSource_TESExitFurnitureEvent_Notify(void* key, SmartPointer* pair);
 
 // src: reasoned name (pair of references handed to the engine's registration call)
-void TESObjectREFR_Events_SendExitFurniture(SmartPointer& a, SmartPointer& b)
+void TESObjectREFR_Events_SendExitFurniture(SmartPointer& aspFurnitureExited, SmartPointer& aspActionRef)
 {
-    SmartPointer pair[2] = { a, b };
-    BSTEventSource_TESExitFurnitureEvent_Notify(QSource_TESExitFurnitureEvent(a, b), pair);
+    SmartPointer pair[2] = { aspFurnitureExited, aspActionRef };
+    BSTEventSource_TESExitFurnitureEvent_Notify(QSource_TESExitFurnitureEvent(aspFurnitureExited, aspActionRef), pair);
     pair[1].Release();
     pair[0].Release();
 }
@@ -882,9 +882,9 @@ Owner* QSource_TESActiveEffectApplyRemoveEvent(Object* object);
 void BSTEventSource_TESActiveEffectApplyRemoveEvent_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_UnregisterForActiveEffectApplyRemoveEvent(Object* object)
+void TESObjectREFR_Events_UnregisterForActiveEffectApplyRemoveEvent(Object* apSink)
 {
-    BSTEventSource_TESActiveEffectApplyRemoveEvent_UnregisterSink(QSource_TESActiveEffectApplyRemoveEvent(object), object);
+    BSTEventSource_TESActiveEffectApplyRemoveEvent_UnregisterSink(QSource_TESActiveEffectApplyRemoveEvent(apSink), apSink);
 }
 }   // namespace ns_TESObjectREFR_Events_UnregisterForActiveEffectApplyRemoveEvent
 
@@ -953,30 +953,30 @@ struct StackObj20
 void* QSource_TESActiveEffectApplyRemoveEvent(Object*, Object3*, unsigned short, unsigned char);
 void* BSTEventSource_TESActiveEffectApplyRemoveEvent_Notify(void*, void*);
 
-void TESObjectREFR_Events_SendActiveEffectApplyRemoveEvent(Object* apArg1, Object3* apArg2, unsigned short apArg3, bool apArg4)
+void TESObjectREFR_Events_SendActiveEffectApplyRemoveEvent(Object* ahCaster, Object3* ahTarget, unsigned short auiUniqueID, bool abIsApplied)
 {
     StackObj20 tmp;
-    tmp.m0 = (Object7*)apArg1->m0;
-    void* value2 = apArg1->m0;
-    if (apArg1->m0 != 0)
+    tmp.m0 = (Object7*)ahCaster->m0;
+    void* value2 = ahCaster->m0;
+    if (ahCaster->m0 != 0)
     {
-        void* value = apArg1->m0;
-        _InterlockedIncrement((long*)&apArg1->m0->m_uiRefCount);
+        void* value = ahCaster->m0;
+        _InterlockedIncrement((long*)&ahCaster->m0->m_uiRefCount);
         value2 = value;
     }
     tmp.m0 = (Object7*)value2;
-    tmp.m8 = (Object5*)apArg2->m0;
-    void* value4 = apArg2->m0;
-    if (apArg2->m0 != 0)
+    tmp.m8 = (Object5*)ahTarget->m0;
+    void* value4 = ahTarget->m0;
+    if (ahTarget->m0 != 0)
     {
-        void* value3 = apArg2->m0;
-        _InterlockedIncrement((long*)&apArg2->m0->m28);
+        void* value3 = ahTarget->m0;
+        _InterlockedIncrement((long*)&ahTarget->m0->m28);
         value4 = value3;
     }
     tmp.m8 = (Object5*)value4;
-    tmp.m10 = apArg3;
-    tmp.m12 = apArg4;
-    void* result = QSource_TESActiveEffectApplyRemoveEvent(apArg1, apArg2, apArg3, apArg4);
+    tmp.m10 = auiUniqueID;
+    tmp.m12 = abIsApplied;
+    void* result = QSource_TESActiveEffectApplyRemoveEvent(ahCaster, ahTarget, auiUniqueID, abIsApplied);
     BSTEventSource_TESActiveEffectApplyRemoveEvent_Notify(result, &tmp);
     if (tmp.m8 != 0)
     {
@@ -1020,9 +1020,9 @@ Owner* QSource_TESActorLocationChangeEvent(Object* object);
 void BSTEventSource_TESActorLocationChangeEvent_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_UnregisterForActorLocationChange(Object* object)
+void TESObjectREFR_Events_UnregisterForActorLocationChange(Object* apSink)
 {
-    BSTEventSource_TESActorLocationChangeEvent_UnregisterSink(QSource_TESActorLocationChangeEvent(object), object);
+    BSTEventSource_TESActorLocationChangeEvent_UnregisterSink(QSource_TESActorLocationChangeEvent(apSink), apSink);
 }
 }   // namespace ns_TESObjectREFR_Events_UnregisterForActorLocationChange
 
@@ -1065,16 +1065,16 @@ struct BSTEventSource<TESActorLocationChangeEvent>
 
 BSTEventSource<TESActorLocationChangeEvent>* QSource_TESActorLocationChangeEvent();
 
-void TESObjectREFR_Events_SendActorLocationChange(Obj** a_ref, BGSLocation* a_first, BGSLocation* a_second)
+void TESObjectREFR_Events_SendActorLocationChange(Obj** ahRef, BGSLocation* apOldLoc, BGSLocation* apNewLoc)
 {
 	Event ev;
-	Obj* p = *a_ref;
+	Obj* p = *ahRef;
 	ev.ref = p;
 	if (p)
 		_InterlockedIncrement(&p->handle.refCount);
 	ev.ref = p;
-	ev.first = a_first;
-	ev.second = a_second;
+	ev.first = apOldLoc;
+	ev.second = apNewLoc;
 	QSource_TESActorLocationChangeEvent()->Notify(reinterpret_cast<const TESActorLocationChangeEvent&>(ev));
 	Obj* q = ev.ref;
 	if (q)
@@ -1106,9 +1106,9 @@ Owner* QSource_TESBookReadEvent(Object* object);
 void BSTEventSource_TESBookReadEvent_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_UnregisterForBookRead(Object* object)
+void TESObjectREFR_Events_UnregisterForBookRead(Object* apSink)
 {
-    BSTEventSource_TESBookReadEvent_UnregisterSink(QSource_TESBookReadEvent(object), object);
+    BSTEventSource_TESBookReadEvent_UnregisterSink(QSource_TESBookReadEvent(apSink), apSink);
 }
 }   // namespace ns_TESObjectREFR_Events_UnregisterForBookRead
 
@@ -1161,15 +1161,15 @@ struct BSTEventSource<TESCellAttachDetachEvent>
 
 BSTEventSource<TESCellAttachDetachEvent>* QSource_TESCellAttachDetachEvent();
 
-void TESObjectREFR_Events_SendCellAttachDetach(Obj** a_ref, bool a_attached)
+void TESObjectREFR_Events_SendCellAttachDetach(Obj** ahObj, bool abAttached)
 {
 	Event ev;
-	Obj* p = *a_ref;
+	Obj* p = *ahObj;
 	ev.ref = p;
 	if (p)
 		_InterlockedIncrement(&p->handle.refCount);
 	ev.ref = p;
-	ev.attached = a_attached;
+	ev.attached = abAttached;
 	QSource_TESCellAttachDetachEvent()->Notify(reinterpret_cast<const TESCellAttachDetachEvent&>(ev));
 	Obj* q = ev.ref;
 	if (q)
@@ -1189,9 +1189,9 @@ Owner* QSource_TESCellFullyLoadedEvent(Object* object);
 void BSTEventSource_TESCellFullyLoadedEvent_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_UnregisterForCellFullyLoaded(Object* object)
+void TESObjectREFR_Events_UnregisterForCellFullyLoaded(Object* apSink)
 {
-    BSTEventSource_TESCellFullyLoadedEvent_UnregisterSink(QSource_TESCellFullyLoadedEvent(object), object);
+    BSTEventSource_TESCellFullyLoadedEvent_UnregisterSink(QSource_TESCellFullyLoadedEvent(apSink), apSink);
 }
 }   // namespace ns_TESObjectREFR_Events_UnregisterForCellFullyLoaded
 
@@ -1213,9 +1213,9 @@ Owner* QSource_TESCellReadyToApplyDecalsEvent(Object* object);
 void BSTEventSource_TESCellReadyToApplyDecalsEvent_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_UnregisterForCellReadyToApplyDecals(Object* object)
+void TESObjectREFR_Events_UnregisterForCellReadyToApplyDecals(Object* apSink)
 {
-    BSTEventSource_TESCellReadyToApplyDecalsEvent_UnregisterSink(QSource_TESCellReadyToApplyDecalsEvent(object), object);
+    BSTEventSource_TESCellReadyToApplyDecalsEvent_UnregisterSink(QSource_TESCellReadyToApplyDecalsEvent(apSink), apSink);
 }
 }   // namespace ns_TESObjectREFR_Events_UnregisterForCellReadyToApplyDecals
 
@@ -1237,9 +1237,9 @@ Owner* QSource_TESCombatEvent(Object* object);
 void BSTEventSource_TESCombatEvent_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_RegisterForCombat(Object* object)
+void TESObjectREFR_Events_RegisterForCombat(Object* apSink)
 {
-    BSTEventSource_TESCombatEvent_RegisterSink(QSource_TESCombatEvent(object), object);
+    BSTEventSource_TESCombatEvent_RegisterSink(QSource_TESCombatEvent(apSink), apSink);
 }
 }   // namespace ns_TESObjectREFR_Events_RegisterForCombat
 
@@ -1314,9 +1314,9 @@ struct RefPairEventSource;
 RefPairEventSource* QSource_TESCombatEvent() throw();
 void BSTEventSource_TESCombatEvent_Notify(RefPairEventSource* source, const RefPairEvent* event) throw();
 
-void TESObjectREFR_Events_SendCombat(const NiPointer<TESObjectREFR>& first, const NiPointer<TESObjectREFR>& second, unsigned int value)
+void TESObjectREFR_Events_SendCombat(const NiPointer<TESObjectREFR>& ahActor, const NiPointer<TESObjectREFR>& ahTarget, unsigned int aeNewState)
 {
-    RefPairEvent event(first, second, value);
+    RefPairEvent event(ahActor, ahTarget, aeNewState);
     BSTEventSource_TESCombatEvent_Notify(QSource_TESCombatEvent(), &event);
 }
 }   // namespace ns_TESObjectREFR_Events_SendCombat
@@ -1329,9 +1329,9 @@ Owner* QSource_TESCommandModeCompleteCommandEvent(Object* object);
 void BSTEventSource_TESCommandModeCompleteCommandEvent_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_RegisterForCommandModeCompleteCommand(Object* object)
+void TESObjectREFR_Events_RegisterForCommandModeCompleteCommand(Object* apSink)
 {
-    BSTEventSource_TESCommandModeCompleteCommandEvent_RegisterSink(QSource_TESCommandModeCompleteCommandEvent(object), object);
+    BSTEventSource_TESCommandModeCompleteCommandEvent_RegisterSink(QSource_TESCommandModeCompleteCommandEvent(apSink), apSink);
 }
 }   // namespace ns_TESObjectREFR_Events_RegisterForCommandModeCompleteCommand
 
@@ -1406,9 +1406,9 @@ struct RefPairEventSource;
 RefPairEventSource* QSource_TESCommandModeCompleteCommandEvent() throw();
 void BSTEventSource_TESCommandModeCompleteCommandEvent_Notify(RefPairEventSource* source, const RefPairEvent* event) throw();
 
-void TESObjectREFR_Events_SendCommandModeCompleteCommand(const NiPointer<TESObjectREFR>& first, const NiPointer<TESObjectREFR>& second, int value)
+void TESObjectREFR_Events_SendCommandModeCompleteCommand(const NiPointer<TESObjectREFR>& ahActor, const NiPointer<TESObjectREFR>& ahTarget, int aiCommandValue)
 {
-    RefPairEvent event(first, second, value);
+    RefPairEvent event(ahActor, ahTarget, aiCommandValue);
     BSTEventSource_TESCommandModeCompleteCommandEvent_Notify(QSource_TESCommandModeCompleteCommandEvent(), &event);
 }
 }   // namespace ns_TESObjectREFR_Events_SendCommandModeCompleteCommand
@@ -1421,9 +1421,9 @@ Owner* QSource_TESCommandModeEnterEvent(Object* object);
 void BSTEventSource_TESCommandModeEnterEvent_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_RegisterForCommandModeEnter(Object* object)
+void TESObjectREFR_Events_RegisterForCommandModeEnter(Object* apSink)
 {
-    BSTEventSource_TESCommandModeEnterEvent_RegisterSink(QSource_TESCommandModeEnterEvent(object), object);
+    BSTEventSource_TESCommandModeEnterEvent_RegisterSink(QSource_TESCommandModeEnterEvent(apSink), apSink);
 }
 }   // namespace ns_TESObjectREFR_Events_RegisterForCommandModeEnter
 
@@ -1447,9 +1447,9 @@ Owner* QSource_TESCommandModeExitEvent(Object* object);
 void BSTEventSource_TESCommandModeExitEvent_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_RegisterForCommandModeExit(Object* object)
+void TESObjectREFR_Events_RegisterForCommandModeExit(Object* apSink)
 {
-    BSTEventSource_TESCommandModeExitEvent_RegisterSink(QSource_TESCommandModeExitEvent(object), object);
+    BSTEventSource_TESCommandModeExitEvent_RegisterSink(QSource_TESCommandModeExitEvent(apSink), apSink);
 }
 }   // namespace ns_TESObjectREFR_Events_RegisterForCommandModeExit
 
@@ -1473,9 +1473,9 @@ Owner* QSource_TESCommandModeGiveCommandEvent(Object* object);
 void BSTEventSource_TESCommandModeGiveCommandEvent_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_RegisterForCommandModeGiveCommand(Object* object)
+void TESObjectREFR_Events_RegisterForCommandModeGiveCommand(Object* apSink)
 {
-    BSTEventSource_TESCommandModeGiveCommandEvent_RegisterSink(QSource_TESCommandModeGiveCommandEvent(object), object);
+    BSTEventSource_TESCommandModeGiveCommandEvent_RegisterSink(QSource_TESCommandModeGiveCommandEvent(apSink), apSink);
 }
 }   // namespace ns_TESObjectREFR_Events_RegisterForCommandModeGiveCommand
 
@@ -1550,9 +1550,9 @@ struct RefPairEventSource;
 RefPairEventSource* QSource_TESCommandModeGiveCommandEvent() throw();
 void BSTEventSource_TESCommandModeGiveCommandEvent_Notify(RefPairEventSource* source, const RefPairEvent* event) throw();
 
-void TESObjectREFR_Events_SendCommandModeGiveCommand(const NiPointer<TESObjectREFR>& first, const NiPointer<TESObjectREFR>& second, int value)
+void TESObjectREFR_Events_SendCommandModeGiveCommand(const NiPointer<TESObjectREFR>& ahActor, const NiPointer<TESObjectREFR>& ahTarget, int aiCommandValue)
 {
-    RefPairEvent event(first, second, value);
+    RefPairEvent event(ahActor, ahTarget, aiCommandValue);
     BSTEventSource_TESCommandModeGiveCommandEvent_Notify(QSource_TESCommandModeGiveCommandEvent(), &event);
 }
 }   // namespace ns_TESObjectREFR_Events_SendCommandModeGiveCommand
@@ -1565,9 +1565,9 @@ Owner* QSource_TESContainerChangedEvent(Object* object);
 void BSTEventSource_TESContainerChangedEvent_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_RegisterForContainerChanged(Object* object)
+void TESObjectREFR_Events_RegisterForContainerChanged(Object* apSink)
 {
-    BSTEventSource_TESContainerChangedEvent_RegisterSink(QSource_TESContainerChangedEvent(object), object);
+    BSTEventSource_TESContainerChangedEvent_RegisterSink(QSource_TESContainerChangedEvent(apSink), apSink);
 }
 }   // namespace ns_TESObjectREFR_Events_RegisterForContainerChanged
 
@@ -1588,7 +1588,7 @@ namespace ns_TESObjectREFR_Events_SendContainerChanged {
 extern "C" void* QSource_TESContainerChangedEvent();
 extern "C" void BSTEventSource_TESContainerChangedEvent_Notify(void* self, void* params);
 
-extern "C" void TESObjectREFR_Events_SendContainerChanged(uint32_t a, uint32_t b, uint32_t c, int d, uint32_t e, uint16_t f)
+extern "C" void TESObjectREFR_Events_SendContainerChanged(uint32_t auiOldContainerFormID, uint32_t auiNewContainerFormID, uint32_t auiBaseObjFormID, int aiItemCount, uint32_t auiReferenceFormID, uint16_t ausUniqueID)
 {
     struct {
         uint32_t p0;
@@ -1598,12 +1598,12 @@ extern "C" void TESObjectREFR_Events_SendContainerChanged(uint32_t a, uint32_t b
         uint32_t p4;
         uint16_t p5;
     } params;
-    params.p0 = a;
-    params.p1 = b;
-    params.p2 = c;
-    params.p3 = d;
-    params.p4 = e;
-    params.p5 = f;
+    params.p0 = auiOldContainerFormID;
+    params.p1 = auiNewContainerFormID;
+    params.p2 = auiBaseObjFormID;
+    params.p3 = aiItemCount;
+    params.p4 = auiReferenceFormID;
+    params.p5 = ausUniqueID;
     void* obj = QSource_TESContainerChangedEvent();
     BSTEventSource_TESContainerChangedEvent_Notify(obj, &params);
 }
@@ -1629,9 +1629,9 @@ Owner* QSource_BGSLocationLoadedEvent(Object* object);
 void BSTEventSource_BGSLocationLoadedEvent_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_UnregisterForLocationLoaded(Object* object)
+void TESObjectREFR_Events_UnregisterForLocationLoaded(Object* apSink)
 {
-    BSTEventSource_BGSLocationLoadedEvent_UnregisterSink(QSource_BGSLocationLoadedEvent(object), object);
+    BSTEventSource_BGSLocationLoadedEvent_UnregisterSink(QSource_BGSLocationLoadedEvent(apSink), apSink);
 }
 }   // namespace ns_TESObjectREFR_Events_UnregisterForLocationLoaded
 
@@ -1655,9 +1655,9 @@ Owner* QSource_TESDeferredKillEvent(Object* object);
 void BSTEventSource_TESDeferredKillEvent_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_RegisterForDeferredKill(Object* object)
+void TESObjectREFR_Events_RegisterForDeferredKill(Object* apSink)
 {
-    BSTEventSource_TESDeferredKillEvent_RegisterSink(QSource_TESDeferredKillEvent(object), object);
+    BSTEventSource_TESDeferredKillEvent_RegisterSink(QSource_TESDeferredKillEvent(apSink), apSink);
 }
 }   // namespace ns_TESObjectREFR_Events_RegisterForDeferredKill
 
@@ -1751,10 +1751,10 @@ void* QSource_TESDeferredKillEvent(SmartPointer& a, SmartPointer& b);
 void BSTEventSource_TESDeferredKillEvent_Notify(void* key, SmartPointer* pair);
 
 // src: reasoned name (pair of references handed to the engine's registration call)
-void TESObjectREFR_Events_SendDeferredKill(SmartPointer& a, SmartPointer& b)
+void TESObjectREFR_Events_SendDeferredKill(SmartPointer& arActorKilled, SmartPointer& arActorKiller)
 {
-    SmartPointer pair[2] = { a, b };
-    BSTEventSource_TESDeferredKillEvent_Notify(QSource_TESDeferredKillEvent(a, b), pair);
+    SmartPointer pair[2] = { arActorKilled, arActorKiller };
+    BSTEventSource_TESDeferredKillEvent_Notify(QSource_TESDeferredKillEvent(arActorKilled, arActorKiller), pair);
     pair[1].Release();
     pair[0].Release();
 }
@@ -1768,9 +1768,9 @@ Owner* QSource_TESDeathEvent(Object* object);
 void BSTEventSource_TESDeathEvent_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_RegisterForDeath(Object* object)
+void TESObjectREFR_Events_RegisterForDeath(Object* apSink)
 {
-    BSTEventSource_TESDeathEvent_RegisterSink(QSource_TESDeathEvent(object), object);
+    BSTEventSource_TESDeathEvent_RegisterSink(QSource_TESDeathEvent(apSink), apSink);
 }
 }   // namespace ns_TESObjectREFR_Events_RegisterForDeath
 
@@ -1914,9 +1914,9 @@ Owner* QSource_TESDestructionStageChangedEvent(Object* object);
 void BSTEventSource_TESDestructionStageChangedEvent_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_RegisterForDestructionStageChanged(Object* object)
+void TESObjectREFR_Events_RegisterForDestructionStageChanged(Object* apSink)
 {
-    BSTEventSource_TESDestructionStageChangedEvent_RegisterSink(QSource_TESDestructionStageChangedEvent(object), object);
+    BSTEventSource_TESDestructionStageChangedEvent_RegisterSink(QSource_TESDestructionStageChangedEvent(apSink), apSink);
 }
 }   // namespace ns_TESObjectREFR_Events_RegisterForDestructionStageChanged
 
@@ -1974,21 +1974,21 @@ struct StackObj20
 void* QSource_TESDestructionStageChangedEvent(Object*, int, int);
 void* BSTEventSource_TESDestructionStageChangedEvent_Notify(void*, void*);
 
-void TESObjectREFR_Events_SendDestructionStageChanged(Object* apArg1, unsigned int apArg2, unsigned int apArg3)
+void TESObjectREFR_Events_SendDestructionStageChanged(Object* ahObject, unsigned int auiStartingStage, unsigned int auiEndingStage)
 {
     StackObj20 tmp;
-    tmp.m0 = (Object3*)apArg1->m0;
-    void* value2 = apArg1->m0;
-    if (apArg1->m0 != 0)
+    tmp.m0 = (Object3*)ahObject->m0;
+    void* value2 = ahObject->m0;
+    if (ahObject->m0 != 0)
     {
-        void* value = apArg1->m0;
-        _InterlockedIncrement((long*)&apArg1->m0->m_uiRefCount);
+        void* value = ahObject->m0;
+        _InterlockedIncrement((long*)&ahObject->m0->m_uiRefCount);
         value2 = value;
     }
     tmp.m0 = (Object3*)value2;
-    tmp.m8 = apArg2;
-    tmp.mc = apArg3;
-    void* result = QSource_TESDestructionStageChangedEvent(apArg1, apArg2, apArg3);
+    tmp.m8 = auiStartingStage;
+    tmp.mc = auiEndingStage;
+    void* result = QSource_TESDestructionStageChangedEvent(ahObject, auiStartingStage, auiEndingStage);
     BSTEventSource_TESDestructionStageChangedEvent_Notify(result, &tmp);
     if (tmp.m0 != 0)
     {
@@ -2010,9 +2010,9 @@ Owner* QSource_TESEnterBleedoutEvent(Object* object);
 void BSTEventSource_TESEnterBleedoutEvent_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_RegisterForEnterBleedout(Object* object)
+void TESObjectREFR_Events_RegisterForEnterBleedout(Object* apSink)
 {
-    BSTEventSource_TESEnterBleedoutEvent_RegisterSink(QSource_TESEnterBleedoutEvent(object), object);
+    BSTEventSource_TESEnterBleedoutEvent_RegisterSink(QSource_TESEnterBleedoutEvent(apSink), apSink);
 }
 }   // namespace ns_TESObjectREFR_Events_RegisterForEnterBleedout
 
@@ -2036,9 +2036,9 @@ Owner* QSource_TESEnterSneakingEvent(Object* object);
 void BSTEventSource_TESEnterSneakingEvent_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_RegisterForEnterSneaking(Object* object)
+void TESObjectREFR_Events_RegisterForEnterSneaking(Object* apSink)
 {
-    BSTEventSource_TESEnterSneakingEvent_RegisterSink(QSource_TESEnterSneakingEvent(object), object);
+    BSTEventSource_TESEnterSneakingEvent_RegisterSink(QSource_TESEnterSneakingEvent(apSink), apSink);
 }
 }   // namespace ns_TESObjectREFR_Events_RegisterForEnterSneaking
 
@@ -2062,9 +2062,9 @@ Owner* QSource_TESEscortWaitStartEvent(Object* object);
 void BSTEventSource_TESEscortWaitStartEvent_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_RegisterForEscortWaitStart(Object* object)
+void TESObjectREFR_Events_RegisterForEscortWaitStart(Object* apSink)
 {
-    BSTEventSource_TESEscortWaitStartEvent_RegisterSink(QSource_TESEscortWaitStartEvent(object), object);
+    BSTEventSource_TESEscortWaitStartEvent_RegisterSink(QSource_TESEscortWaitStartEvent(apSink), apSink);
 }
 }   // namespace ns_TESObjectREFR_Events_RegisterForEscortWaitStart
 
@@ -2088,9 +2088,9 @@ Owner* QSource_TESEscortWaitStopEvent(Object* object);
 void BSTEventSource_TESEscortWaitStopEvent_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_RegisterForEscortWaitStop(Object* object)
+void TESObjectREFR_Events_RegisterForEscortWaitStop(Object* apSink)
 {
-    BSTEventSource_TESEscortWaitStopEvent_RegisterSink(QSource_TESEscortWaitStopEvent(object), object);
+    BSTEventSource_TESEscortWaitStopEvent_RegisterSink(QSource_TESEscortWaitStopEvent(apSink), apSink);
 }
 }   // namespace ns_TESObjectREFR_Events_RegisterForEscortWaitStop
 
@@ -2114,9 +2114,9 @@ Owner* QSource_TESEquipEvent(Object* object);
 void BSTEventSource_TESEquipEvent_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_RegisterForEquip(Object* object)
+void TESObjectREFR_Events_RegisterForEquip(Object* apSink)
 {
-    BSTEventSource_TESEquipEvent_RegisterSink(QSource_TESEquipEvent(object), object);
+    BSTEventSource_TESEquipEvent_RegisterSink(QSource_TESEquipEvent(apSink), apSink);
 }
 }   // namespace ns_TESObjectREFR_Events_RegisterForEquip
 
@@ -2154,9 +2154,9 @@ struct Locals {
     uint8_t a5;
 };
 
-extern "C" void TESObjectREFR_Events_SendEquip(Cls* self, uint32_t auiBaseObjectFormID, uint16_t ausUniqueID, uint32_t auiOriginalRefrFormID, bool abEquipped)
+extern "C" void TESObjectREFR_Events_SendEquip(Cls* ahActor, uint32_t auiBaseObjectFormID, uint16_t ausUniqueID, uint32_t auiOriginalRefrFormID, bool abEquipped)
 {
-    void* rax = self->unk00;
+    void* rax = ahActor->unk00;
     Locals loc;
     loc.ptr = rax;
     if (rax != nullptr) {
@@ -2190,9 +2190,9 @@ Owner* QSource_TESFormDeleteEvent(Object* object);
 void BSTEventSource_TESFormDeleteEvent_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_RegisterForFormDeleteEvent(Object* object)
+void TESObjectREFR_Events_RegisterForFormDeleteEvent(Object* apSink)
 {
-    BSTEventSource_TESFormDeleteEvent_RegisterSink(QSource_TESFormDeleteEvent(object), object);
+    BSTEventSource_TESFormDeleteEvent_RegisterSink(QSource_TESFormDeleteEvent(apSink), apSink);
 }
 }   // namespace ns_TESObjectREFR_Events_RegisterForFormDeleteEvent
 
@@ -2216,9 +2216,9 @@ Owner* QSource_TESFormIDRemapEvent(Object* object);
 void BSTEventSource_TESFormIDRemapEvent_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_RegisterForFormIDRemap(Object* object)
+void TESObjectREFR_Events_RegisterForFormIDRemap(Object* apSink)
 {
-    BSTEventSource_TESFormIDRemapEvent_RegisterSink(QSource_TESFormIDRemapEvent(object), object);
+    BSTEventSource_TESFormIDRemapEvent_RegisterSink(QSource_TESFormIDRemapEvent(apSink), apSink);
 }
 }   // namespace ns_TESObjectREFR_Events_RegisterForFormIDRemap
 
@@ -2244,11 +2244,11 @@ struct TESFormIDRemapEvent {
 void* QSource_TESFormIDRemapEvent();
 void BSTEventSource_TESFormIDRemapEvent_Notify(void* manager, const TESFormIDRemapEvent* key);
 
-void TESObjectREFR_Events_SendFormIDRemapEvent(uint32_t id, uint32_t value)
+void TESObjectREFR_Events_SendFormIDRemapEvent(uint32_t auiOldID, uint32_t auiNewID)
 {
     TESFormIDRemapEvent key;
-    key.uiOldID = id;
-    key.uiNewID = value;
+    key.uiOldID = auiOldID;
+    key.uiNewID = auiNewID;
     BSTEventSource_TESFormIDRemapEvent_Notify(QSource_TESFormIDRemapEvent(), &key);
 }
 }   // namespace ns_TESObjectREFR_Events_SendFormIDRemapEvent
@@ -2285,9 +2285,9 @@ Owner* QSource_TESFurnitureEvent(Object* object);
 void BSTEventSource_TESFurnitureEvent_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_UnregisterForFurniture(Object* object)
+void TESObjectREFR_Events_UnregisterForFurniture(Object* apSink)
 {
-    BSTEventSource_TESFurnitureEvent_UnregisterSink(QSource_TESFurnitureEvent(object), object);
+    BSTEventSource_TESFurnitureEvent_UnregisterSink(QSource_TESFurnitureEvent(apSink), apSink);
 }
 }   // namespace ns_TESObjectREFR_Events_UnregisterForFurniture
 
@@ -2357,9 +2357,9 @@ struct TESFurnitureEvent
 EventSource* QSource_TESFurnitureEvent();
 void BSTEventSource_TESFurnitureEvent_Notify(EventSource* events, const TESFurnitureEvent& event);
 
-void TESObjectREFR_Events_SendFurniture(const ReferencePointer& source, const ReferencePointer& target, uint32_t eventFlags)
+void TESObjectREFR_Events_SendFurniture(const ReferencePointer& ahActor, const ReferencePointer& ahTarget, uint32_t aeType)
 {
-    TESFurnitureEvent event = {source, target, eventFlags};
+    TESFurnitureEvent event = {ahActor, ahTarget, aeType};
 
     BSTEventSource_TESFurnitureEvent_Notify(QSource_TESFurnitureEvent(), event);
 
@@ -2388,9 +2388,9 @@ Owner* QSource_TESGrabReleaseEvent(Object* object);
 void BSTEventSource_TESGrabReleaseEvent_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_UnregisterForGrabReleaseEvent(Object* object)
+void TESObjectREFR_Events_UnregisterForGrabReleaseEvent(Object* apSink)
 {
-    BSTEventSource_TESGrabReleaseEvent_UnregisterSink(QSource_TESGrabReleaseEvent(object), object);
+    BSTEventSource_TESGrabReleaseEvent_UnregisterSink(QSource_TESGrabReleaseEvent(apSink), apSink);
 }
 }   // namespace ns_TESObjectREFR_Events_UnregisterForGrabReleaseEvent
 
@@ -2458,10 +2458,10 @@ struct ReferenceController;
 ReferenceController* QSource_TESGrabReleaseEvent(ReferencePointer* reference);
 void BSTEventSource_TESGrabReleaseEvent_Notify(ReferenceController* controller, TESGrabReleaseEvent* request);
 
-void TESObjectREFR_Events_SendGrabReleaseEvent(ReferencePointer* reference, bool enabled)
+void TESObjectREFR_Events_SendGrabReleaseEvent(ReferencePointer* apRef, bool abIsGrabbed)
 {
-    TESGrabReleaseEvent request(reference->object, enabled);
-    BSTEventSource_TESGrabReleaseEvent_Notify(QSource_TESGrabReleaseEvent(reference), &request);
+    TESGrabReleaseEvent request(apRef->object, abIsGrabbed);
+    BSTEventSource_TESGrabReleaseEvent_Notify(QSource_TESGrabReleaseEvent(apRef), &request);
     request.reference.Release();
 }
 }   // namespace ns_TESObjectREFR_Events_SendGrabReleaseEvent
@@ -2486,9 +2486,9 @@ Owner* QSource_TESHitEvent(Object* object);
 void BSTEventSource_TESHitEvent_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_UnregisterForHit(Object* object)
+void TESObjectREFR_Events_UnregisterForHit(Object* apSink)
 {
-    BSTEventSource_TESHitEvent_UnregisterSink(QSource_TESHitEvent(object), object);
+    BSTEventSource_TESHitEvent_UnregisterSink(QSource_TESHitEvent(apSink), apSink);
 }
 }   // namespace ns_TESObjectREFR_Events_UnregisterForHit
 
@@ -2638,9 +2638,9 @@ Owner* QSource_HolotapeChatterEvent(Object* object);
 void BSTEventSource_HolotapeChatterEvent_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_UnregisterForHolotapeChatter(Object* object)
+void TESObjectREFR_Events_UnregisterForHolotapeChatter(Object* apSink)
 {
-    BSTEventSource_HolotapeChatterEvent_UnregisterSink(QSource_HolotapeChatterEvent(object), object);
+    BSTEventSource_HolotapeChatterEvent_UnregisterSink(QSource_HolotapeChatterEvent(apSink), apSink);
 }
 }   // namespace ns_TESObjectREFR_Events_UnregisterForHolotapeChatter
 
@@ -2731,9 +2731,9 @@ Owner* QSource_HolotapePlayEvent(Object* object);
 void BSTEventSource_HolotapePlayEvent_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_UnregisterForHolotapePlay(Object* object)
+void TESObjectREFR_Events_UnregisterForHolotapePlay(Object* apSink)
 {
-    BSTEventSource_HolotapePlayEvent_UnregisterSink(QSource_HolotapePlayEvent(object), object);
+    BSTEventSource_HolotapePlayEvent_UnregisterSink(QSource_HolotapePlayEvent(apSink), apSink);
 }
 }   // namespace ns_TESObjectREFR_Events_UnregisterForHolotapePlay
 
@@ -2800,14 +2800,14 @@ struct EventDispatcher;
 EventDispatcher* QSource_HolotapePlayEvent();
 void BSTEventSource_HolotapePlayEvent_Notify(EventDispatcher* dispatcher, const HolotapePlayEvent* request);
 
-void TESObjectREFR_Events_SendHolotapePlay(TESObjectREFR* firstObject, TESObjectREFR* secondObject,
-                   uint32_t eventId, uint16_t eventFlags)
+void TESObjectREFR_Events_SendHolotapePlay(TESObjectREFR* apHolotapeOriginalRef, TESObjectREFR* apTerminal,
+                   uint32_t auiHolotapeBaseID, uint16_t ausHolotapeRefID)
 {
     HolotapePlayEvent request;
-    request.spHolotapeOriginalRef.Acquire(firstObject);
-    request.spTerminal.Acquire(secondObject);
-    request.uiHolotapeBaseID = eventId;
-    request.usHolotapeRefID = eventFlags;
+    request.spHolotapeOriginalRef.Acquire(apHolotapeOriginalRef);
+    request.spTerminal.Acquire(apTerminal);
+    request.uiHolotapeBaseID = auiHolotapeBaseID;
+    request.usHolotapeRefID = ausHolotapeRefID;
     BSTEventSource_HolotapePlayEvent_Notify(QSource_HolotapePlayEvent(), &request);
     request.spTerminal.Release();
     request.spHolotapeOriginalRef.Release();
@@ -2834,9 +2834,9 @@ Owner* QSource_WorkshopNPCTransferEvent(Object* object);
 void BSTEventSource_WorkshopNPCTransferEvent_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_UnregisterForWNPCTransfer(Object* object)
+void TESObjectREFR_Events_UnregisterForWNPCTransfer(Object* apSink)
 {
-    BSTEventSource_WorkshopNPCTransferEvent_UnregisterSink(QSource_WorkshopNPCTransferEvent(object), object);
+    BSTEventSource_WorkshopNPCTransferEvent_UnregisterSink(QSource_WorkshopNPCTransferEvent(apSink), apSink);
 }
 }   // namespace ns_TESObjectREFR_Events_UnregisterForWNPCTransfer
 
@@ -2870,17 +2870,17 @@ struct JobArguments {
 };
 
 // Submits the job and releases the payload reference.  src: reasoned name
-void TESObjectREFR_Events_SendWNPCTransferEvent(JobArguments* job, void* first, void* second)
+void TESObjectREFR_Events_SendWNPCTransferEvent(JobArguments* aspWNPCRef, void* apLocation, void* apActionKW)
 {
-    Payload* object = (Payload*)*(void**)job;
+    Payload* object = (Payload*)*(void**)aspWNPCRef;
 
     JobArguments arguments;
     arguments.object = object;
     if (object)
         _InterlockedIncrement(&object->control.count);
     arguments.object = object;
-    arguments.first = first;
-    arguments.second = second;
+    arguments.first = apLocation;
+    arguments.second = apActionKW;
 
     BSTEventSource_WorkshopNPCTransferEvent_Notify(QSource_WorkshopNPCTransferEvent(), &arguments);
 
@@ -2914,9 +2914,9 @@ Owner* QSource_TESInitScriptEvent(Object* object);
 void BSTEventSource_TESInitScriptEvent_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_UnregisterForInitScript(Object* object)
+void TESObjectREFR_Events_UnregisterForInitScript(Object* apSink)
 {
-    BSTEventSource_TESInitScriptEvent_UnregisterSink(QSource_TESInitScriptEvent(object), object);
+    BSTEventSource_TESInitScriptEvent_UnregisterSink(QSource_TESInitScriptEvent(apSink), apSink);
 }
 }   // namespace ns_TESObjectREFR_Events_UnregisterForInitScript
 
@@ -2940,9 +2940,9 @@ Owner* QSource_TESLocationClearedEvent(Object* object);
 void BSTEventSource_TESLocationClearedEvent_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_UnregisterForLocationCleared(Object* object)
+void TESObjectREFR_Events_UnregisterForLocationCleared(Object* apSink)
 {
-    BSTEventSource_TESLocationClearedEvent_UnregisterSink(QSource_TESLocationClearedEvent(object), object);
+    BSTEventSource_TESLocationClearedEvent_UnregisterSink(QSource_TESLocationClearedEvent(apSink), apSink);
 }
 }   // namespace ns_TESObjectREFR_Events_UnregisterForLocationCleared
 
@@ -2964,9 +2964,9 @@ Owner* QSource_TESLockChangedEvent(Object* object);
 void BSTEventSource_TESLockChangedEvent_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_RegisterForLockChanged(Object* object)
+void TESObjectREFR_Events_RegisterForLockChanged(Object* apSink)
 {
-    BSTEventSource_TESLockChangedEvent_RegisterSink(QSource_TESLockChangedEvent(object), object);
+    BSTEventSource_TESLockChangedEvent_RegisterSink(QSource_TESLockChangedEvent(apSink), apSink);
 }
 }   // namespace ns_TESObjectREFR_Events_RegisterForLockChanged
 
@@ -3064,9 +3064,9 @@ Owner* QSource_TESLoadGameEvent(Object* object);
 void BSTEventSource_TESLoadGameEvent_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_RegisterForLoadGame(Object* object)
+void TESObjectREFR_Events_RegisterForLoadGame(Object* apSink)
 {
-    BSTEventSource_TESLoadGameEvent_RegisterSink(QSource_TESLoadGameEvent(object), object);
+    BSTEventSource_TESLoadGameEvent_RegisterSink(QSource_TESLoadGameEvent(apSink), apSink);
 }
 }   // namespace ns_TESObjectREFR_Events_RegisterForLoadGame
 
@@ -3117,9 +3117,9 @@ Owner* QSource_TESMagicEffectApplyEvent(Object* object);
 void BSTEventSource_TESMagicEffectApplyEvent_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_UnregisterForMagicEffectApply(Object* object)
+void TESObjectREFR_Events_UnregisterForMagicEffectApply(Object* apSink)
 {
-    BSTEventSource_TESMagicEffectApplyEvent_UnregisterSink(QSource_TESMagicEffectApplyEvent(object), object);
+    BSTEventSource_TESMagicEffectApplyEvent_UnregisterSink(QSource_TESMagicEffectApplyEvent(apSink), apSink);
 }
 }   // namespace ns_TESObjectREFR_Events_UnregisterForMagicEffectApply
 
@@ -3182,9 +3182,9 @@ struct RefPairEventSource;
 RefPairEventSource* QSource_TESMagicEffectApplyEvent() throw();
 void BSTEventSource_TESMagicEffectApplyEvent_Notify(RefPairEventSource* source, const RefPairEvent* event) throw();
 
-void TESObjectREFR_Events_SendMagicEffectApply(const NiPointer<TESObjectREFR>& first, const NiPointer<TESObjectREFR>& second, unsigned int value)
+void TESObjectREFR_Events_SendMagicEffectApply(const NiPointer<TESObjectREFR>& ahTarget, const NiPointer<TESObjectREFR>& ahCaster, unsigned int auiMagicEffectFormID)
 {
-    RefPairEvent event(first, second, value);
+    RefPairEvent event(ahTarget, ahCaster, auiMagicEffectFormID);
     BSTEventSource_TESMagicEffectApplyEvent_Notify(QSource_TESMagicEffectApplyEvent(), &event);
 }
 }   // namespace ns_TESObjectREFR_Events_SendMagicEffectApply
@@ -3209,9 +3209,9 @@ Owner* QSource_TESMagicWardHitEvent(Object* object);
 void BSTEventSource_TESMagicWardHitEvent_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_UnregisterForMagicWardHit(Object* object)
+void TESObjectREFR_Events_UnregisterForMagicWardHit(Object* apSink)
 {
-    BSTEventSource_TESMagicWardHitEvent_UnregisterSink(QSource_TESMagicWardHitEvent(object), object);
+    BSTEventSource_TESMagicWardHitEvent_UnregisterSink(QSource_TESMagicWardHitEvent(apSink), apSink);
 }
 }   // namespace ns_TESObjectREFR_Events_UnregisterForMagicWardHit
 
@@ -3257,21 +3257,21 @@ static void Release(TESObjectREFR* object)
     }
 }
 
-void TESObjectREFR_Events_SendMagicWardHit(Ref* first, Ref* second, unsigned int a, unsigned int b)
+void TESObjectREFR_Events_SendMagicWardHit(Ref* aspTarget, Ref* aspCaster, unsigned int auiSpellFormID, unsigned int auiStatus)
 {
     TESMagicWardHitEvent request;
-    request.spTarget = first->ptr;
-    TESObjectREFR* p = first->ptr;
+    request.spTarget = aspTarget->ptr;
+    TESObjectREFR* p = aspTarget->ptr;
     if (p)
         _InterlockedIncrement(&p->counted.refCount);
     request.spTarget = p;
-    request.spCaster = second->ptr;
-    TESObjectREFR* q = second->ptr;
+    request.spCaster = aspCaster->ptr;
+    TESObjectREFR* q = aspCaster->ptr;
     if (q)
         _InterlockedIncrement(&q->counted.refCount);
     request.spCaster = q;
-    request.uiSpellFormID = a;
-    request.uiStatus = b;
+    request.uiSpellFormID = auiSpellFormID;
+    request.uiStatus = auiStatus;
     BSTEventSource_TESMagicWardHitEvent_Notify(QSource_TESMagicWardHitEvent(), &request);
     Release(request.spCaster);
     Release(request.spTarget);
@@ -3298,9 +3298,9 @@ Owner* QSource_TESObjectLoadedEvent(Object* object);
 void BSTEventSource_TESObjectLoadedEvent_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_UnregisterForObjectLoaded(Object* object)
+void TESObjectREFR_Events_UnregisterForObjectLoaded(Object* apSink)
 {
-    BSTEventSource_TESObjectLoadedEvent_UnregisterSink(QSource_TESObjectLoadedEvent(object), object);
+    BSTEventSource_TESObjectLoadedEvent_UnregisterSink(QSource_TESObjectLoadedEvent(apSink), apSink);
 }
 }   // namespace ns_TESObjectREFR_Events_UnregisterForObjectLoaded
 
@@ -3314,11 +3314,11 @@ struct TESObjectLoadedEvent {
 void* QSource_TESObjectLoadedEvent();
 void BSTEventSource_TESObjectLoadedEvent_Notify(void* manager, const TESObjectLoadedEvent* key);
 
-void TESObjectREFR_Events_SendObjectLoaded(uint32_t id, bool value)
+void TESObjectREFR_Events_SendObjectLoaded(uint32_t auiFormID, bool abLoaded)
 {
     TESObjectLoadedEvent key;
-    key.uiFormID = id;
-    key.bLoaded = value;
+    key.uiFormID = auiFormID;
+    key.bLoaded = abLoaded;
     BSTEventSource_TESObjectLoadedEvent_Notify(QSource_TESObjectLoadedEvent(), &key);
 }
 }   // namespace ns_TESObjectREFR_Events_SendObjectLoaded
@@ -3343,9 +3343,9 @@ Owner* QSource_TESOpenCloseEvent(Object* object);
 void BSTEventSource_TESOpenCloseEvent_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_UnregisterForOpenCloseEvent(Object* object)
+void TESObjectREFR_Events_UnregisterForOpenCloseEvent(Object* apSink)
 {
-    BSTEventSource_TESOpenCloseEvent_UnregisterSink(QSource_TESOpenCloseEvent(object), object);
+    BSTEventSource_TESOpenCloseEvent_UnregisterSink(QSource_TESOpenCloseEvent(apSink), apSink);
 }
 }   // namespace ns_TESObjectREFR_Events_UnregisterForOpenCloseEvent
 
@@ -3383,14 +3383,14 @@ void* QSource_TESOpenCloseEvent(TESObjectREFR** a, TESObjectREFR** b, bool c);
 void BSTEventSource_TESOpenCloseEvent_Notify(void* result, TESOpenCloseEvent* h);
 }
 
-void TESObjectREFR_Events_SendOpenCloseEvent(TESObjectREFR** a, TESObjectREFR** b, bool c) {
+void TESObjectREFR_Events_SendOpenCloseEvent(TESObjectREFR** apRef, TESObjectREFR** apActiveRef, bool abIsOpened) {
     TESOpenCloseEvent h;
-    h.pRef = *a;
+    h.pRef = *apRef;
     addRef(&h.pRef);
-    h.pActiveRef = *b;
+    h.pActiveRef = *apActiveRef;
     addRef(&h.pActiveRef);
-    h.bOpened = c;
-    void* result = QSource_TESOpenCloseEvent(a, b, c);
+    h.bOpened = abIsOpened;
+    void* result = QSource_TESOpenCloseEvent(apRef, apActiveRef, abIsOpened);
     BSTEventSource_TESOpenCloseEvent_Notify(result, &h);
 
     if (h.pActiveRef) {
@@ -3428,9 +3428,9 @@ Owner* QSource_TESPackageEvent(Object* object);
 void BSTEventSource_TESPackageEvent_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_UnregisterForPackage(Object* object)
+void TESObjectREFR_Events_UnregisterForPackage(Object* apSink)
 {
-    BSTEventSource_TESPackageEvent_UnregisterSink(QSource_TESPackageEvent(object), object);
+    BSTEventSource_TESPackageEvent_UnregisterSink(QSource_TESPackageEvent(apSink), apSink);
 }
 }   // namespace ns_TESObjectREFR_Events_UnregisterForPackage
 
@@ -3476,21 +3476,21 @@ struct StackObj20
 void* QSource_TESPackageEvent(int, Object*, int);
 void* BSTEventSource_TESPackageEvent_Notify(void*, void*);
 
-void TESObjectREFR_Events_SendPackage(unsigned int apArg1, Object* apArg2, int apArg3)
+void TESObjectREFR_Events_SendPackage(unsigned int auiPackageFormID, Object* ahActor, int aeType)
 {
     StackObj20 tmp;
-    tmp.m0 = (Object3*)apArg2->m0;
-    void* value2 = apArg2->m0;
-    if (apArg2->m0 != 0)
+    tmp.m0 = (Object3*)ahActor->m0;
+    void* value2 = ahActor->m0;
+    if (ahActor->m0 != 0)
     {
-        void* value = apArg2->m0;
-        _InterlockedIncrement((long*)&apArg2->m0->m_uiRefCount);
+        void* value = ahActor->m0;
+        _InterlockedIncrement((long*)&ahActor->m0->m_uiRefCount);
         value2 = value;
     }
     tmp.m0 = (Object3*)value2;
-    tmp.m8 = apArg1;
-    tmp.mc = apArg3;
-    void* result = QSource_TESPackageEvent(apArg1, apArg2, apArg3);
+    tmp.m8 = auiPackageFormID;
+    tmp.mc = aeType;
+    void* result = QSource_TESPackageEvent(auiPackageFormID, ahActor, aeType);
     BSTEventSource_TESPackageEvent_Notify(result, &tmp);
     if (tmp.m0 != 0)
     {
@@ -3524,9 +3524,9 @@ Owner* QSource_TESPerkEntryRunEvent(Object* object);
 void BSTEventSource_TESPerkEntryRunEvent_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_UnregisterForPerkEntryRun(Object* object)
+void TESObjectREFR_Events_UnregisterForPerkEntryRun(Object* apSink)
 {
-    BSTEventSource_TESPerkEntryRunEvent_UnregisterSink(QSource_TESPerkEntryRunEvent(object), object);
+    BSTEventSource_TESPerkEntryRunEvent_UnregisterSink(QSource_TESPerkEntryRunEvent(apSink), apSink);
 }
 }   // namespace ns_TESObjectREFR_Events_UnregisterForPerkEntryRun
 
@@ -3570,19 +3570,19 @@ static inline TESObjectREFR* retain(TESObjectREFR* ptr)
 void* QSource_TESPerkEntryRunEvent(uint32_t value, uint16_t index, TESObjectREFR** a, TESObjectREFR** b);
 void BSTEventSource_TESPerkEntryRunEvent_Notify(void* result, TESPerkEntryRunEvent* data);
 
-void TESObjectREFR_Events_SendPerkEntryRun(uint32_t value, uint16_t index, TESObjectREFR** a, TESObjectREFR** b)
+void TESObjectREFR_Events_SendPerkEntryRun(uint32_t auiPerkFormID, uint16_t ausPerkEntryID, TESObjectREFR** apTargetRef, TESObjectREFR** apPerkOwner)
 {
     TESPerkEntryRunEvent data;
-    TESObjectREFR* first = *a;
+    TESObjectREFR* first = *apTargetRef;
     data.pTargetRef = first;
     data.pTargetRef = retain(first);
-    TESObjectREFR* second = *b;
+    TESObjectREFR* second = *apPerkOwner;
     data.pPerkOwner = second;
     data.pPerkOwner = retain(second);
-    data.uiPerkFormID = value;
-    data.usPerkEntryID = index;
+    data.uiPerkFormID = auiPerkFormID;
+    data.usPerkEntryID = ausPerkEntryID;
 
-    void* result = QSource_TESPerkEntryRunEvent(value, index, a, b);
+    void* result = QSource_TESPerkEntryRunEvent(auiPerkFormID, ausPerkEntryID, apTargetRef, apPerkOwner);
     BSTEventSource_TESPerkEntryRunEvent_Notify(result, &data);
 
     if (data.pPerkOwner)
@@ -3612,9 +3612,9 @@ Owner* QSource_TESPickpocketFailedEvent(Object* object);
 void BSTEventSource_TESPickpocketFailedEvent_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_UnregisterForPickpocketFailed(Object* object)
+void TESObjectREFR_Events_UnregisterForPickpocketFailed(Object* apSink)
 {
-    BSTEventSource_TESPickpocketFailedEvent_UnregisterSink(QSource_TESPickpocketFailedEvent(object), object);
+    BSTEventSource_TESPickpocketFailedEvent_UnregisterSink(QSource_TESPickpocketFailedEvent(apSink), apSink);
 }
 }   // namespace ns_TESObjectREFR_Events_UnregisterForPickpocketFailed
 
@@ -3638,9 +3638,9 @@ Owner* QSource_TESQuestInitEvent(Object* object);
 void BSTEventSource_TESQuestInitEvent_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_UnregisterForQuestInit(Object* object)
+void TESObjectREFR_Events_UnregisterForQuestInit(Object* apSink)
 {
-    BSTEventSource_TESQuestInitEvent_UnregisterSink(QSource_TESQuestInitEvent(object), object);
+    BSTEventSource_TESQuestInitEvent_UnregisterSink(QSource_TESQuestInitEvent(apSink), apSink);
 }
 }   // namespace ns_TESObjectREFR_Events_UnregisterForQuestInit
 
@@ -3662,9 +3662,9 @@ Owner* QSource_TESQuestStageEvent(Object* object);
 void BSTEventSource_TESQuestStageEvent_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_RegisterForQuestStage(Object* object)
+void TESObjectREFR_Events_RegisterForQuestStage(Object* apSink)
 {
-    BSTEventSource_TESQuestStageEvent_RegisterSink(QSource_TESQuestStageEvent(object), object);
+    BSTEventSource_TESQuestStageEvent_RegisterSink(QSource_TESQuestStageEvent(apSink), apSink);
 }
 }   // namespace ns_TESObjectREFR_Events_RegisterForQuestStage
 
@@ -3737,9 +3737,9 @@ Owner* QSource_TESQuestStageItemDoneEvent(Object* object);
 void BSTEventSource_TESQuestStageItemDoneEvent_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_RegisterForQuestStageItemDone(Object* object)
+void TESObjectREFR_Events_RegisterForQuestStageItemDone(Object* apSink)
 {
-    BSTEventSource_TESQuestStageItemDoneEvent_RegisterSink(QSource_TESQuestStageItemDoneEvent(object), object);
+    BSTEventSource_TESQuestStageItemDoneEvent_RegisterSink(QSource_TESQuestStageItemDoneEvent(apSink), apSink);
 }
 }   // namespace ns_TESObjectREFR_Events_RegisterForQuestStageItemDone
 
@@ -3770,12 +3770,12 @@ struct Local20
 unsigned __int64 QSource_TESQuestStageItemDoneEvent();
 void BSTEventSource_TESQuestStageItemDoneEvent_Notify(unsigned __int64, void*);
 
-void TESObjectREFR_Events_SendQuestStageItemDone(unsigned int auiArg0, unsigned short auiArg1, unsigned char auiArg2)
+void TESObjectREFR_Events_SendQuestStageItemDone(unsigned int auiQuestFormID, unsigned short ausStageID, unsigned char aucItemID)
 {
 	Local20 kLocal20;
-	kLocal20.u0 = (unsigned int)auiArg0;
-	kLocal20.u4 = (unsigned short)auiArg1;
-	kLocal20.u6 = (unsigned char)auiArg2;
+	kLocal20.u0 = (unsigned int)auiQuestFormID;
+	kLocal20.u4 = (unsigned short)ausStageID;
+	kLocal20.u6 = (unsigned char)aucItemID;
 	unsigned __int64 tESQuestStageItemDoneEvent = QSource_TESQuestStageItemDoneEvent();
 	BSTEventSource_TESQuestStageItemDoneEvent_Notify(tESQuestStageItemDoneEvent, &kLocal20);
 }
@@ -3789,9 +3789,9 @@ Owner* QSource_TESQuestStartStopEvent(Object* object);
 void BSTEventSource_TESQuestStartStopEvent_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_RegisterForQuestStartStop(Object* object)
+void TESObjectREFR_Events_RegisterForQuestStartStop(Object* apSink)
 {
-    BSTEventSource_TESQuestStartStopEvent_RegisterSink(QSource_TESQuestStartStopEvent(object), object);
+    BSTEventSource_TESQuestStartStopEvent_RegisterSink(QSource_TESQuestStartStopEvent(apSink), apSink);
 }
 }   // namespace ns_TESObjectREFR_Events_RegisterForQuestStartStop
 
@@ -3822,12 +3822,12 @@ struct Local20
 unsigned __int64 QSource_TESQuestStartStopEvent();
 void BSTEventSource_TESQuestStartStopEvent_Notify(unsigned __int64, void*);
 
-void TESObjectREFR_Events_SendQuestStartStop(unsigned int auiArg0, bool auiArg1, bool auiArg2)
+void TESObjectREFR_Events_SendQuestStartStop(unsigned int auiQuestFormID, bool abQuestStarted, bool abQuestFailed)
 {
 	Local20 kLocal20;
-	kLocal20.u0 = (unsigned int)auiArg0;
-	kLocal20.u4 = (unsigned char)auiArg1;
-	kLocal20.u5 = (unsigned char)auiArg2;
+	kLocal20.u0 = (unsigned int)auiQuestFormID;
+	kLocal20.u4 = (unsigned char)abQuestStarted;
+	kLocal20.u5 = (unsigned char)abQuestFailed;
 	unsigned __int64 tESQuestStartStopEvent = QSource_TESQuestStartStopEvent();
 	BSTEventSource_TESQuestStartStopEvent_Notify(tESQuestStartStopEvent, &kLocal20);
 }
@@ -3841,9 +3841,9 @@ Owner* QSource_TESResetEvent(Object* object);
 void BSTEventSource_TESResetEvent_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_RegisterForReset(Object* object)
+void TESObjectREFR_Events_RegisterForReset(Object* apSink)
 {
-    BSTEventSource_TESResetEvent_RegisterSink(QSource_TESResetEvent(object), object);
+    BSTEventSource_TESResetEvent_RegisterSink(QSource_TESResetEvent(apSink), apSink);
 }
 }   // namespace ns_TESObjectREFR_Events_RegisterForReset
 
@@ -3867,9 +3867,9 @@ Owner* QSource_TESResolveNPCTemplatesEvent(Object* object);
 void BSTEventSource_TESResolveNPCTemplatesEvent_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_RegisterForResolveNPCTemplatesEvent(Object* object)
+void TESObjectREFR_Events_RegisterForResolveNPCTemplatesEvent(Object* apSink)
 {
-    BSTEventSource_TESResolveNPCTemplatesEvent_RegisterSink(QSource_TESResolveNPCTemplatesEvent(object), object);
+    BSTEventSource_TESResolveNPCTemplatesEvent_RegisterSink(QSource_TESResolveNPCTemplatesEvent(apSink), apSink);
 }
 }   // namespace ns_TESObjectREFR_Events_RegisterForResolveNPCTemplatesEvent
 
@@ -3917,9 +3917,9 @@ Owner* QSource_TESSceneEvent(Object* object);
 void BSTEventSource_TESSceneEvent_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_UnregisterForScene(Object* object)
+void TESObjectREFR_Events_UnregisterForScene(Object* apSink)
 {
-    BSTEventSource_TESSceneEvent_UnregisterSink(QSource_TESSceneEvent(object), object);
+    BSTEventSource_TESSceneEvent_UnregisterSink(QSource_TESSceneEvent(apSink), apSink);
 }
 }   // namespace ns_TESObjectREFR_Events_UnregisterForScene
 
@@ -3992,9 +3992,9 @@ Owner* QSource_TESSceneActionEvent(Object* object);
 void BSTEventSource_TESSceneActionEvent_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_UnregisterForSceneAction(Object* object)
+void TESObjectREFR_Events_UnregisterForSceneAction(Object* apSink)
 {
-    BSTEventSource_TESSceneActionEvent_UnregisterSink(QSource_TESSceneActionEvent(object), object);
+    BSTEventSource_TESSceneActionEvent_UnregisterSink(QSource_TESSceneActionEvent(apSink), apSink);
 }
 }   // namespace ns_TESObjectREFR_Events_UnregisterForSceneAction
 
@@ -4071,9 +4071,9 @@ Owner* QSource_TESScenePhaseEvent(Object* object);
 void BSTEventSource_TESScenePhaseEvent_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_UnregisterForScenePhase(Object* object)
+void TESObjectREFR_Events_UnregisterForScenePhase(Object* apSink)
 {
-    BSTEventSource_TESScenePhaseEvent_UnregisterSink(QSource_TESScenePhaseEvent(object), object);
+    BSTEventSource_TESScenePhaseEvent_UnregisterSink(QSource_TESScenePhaseEvent(apSink), apSink);
 }
 }   // namespace ns_TESObjectREFR_Events_UnregisterForScenePhase
 
@@ -4129,9 +4129,9 @@ struct Dispatcher
 Dispatcher* QSource_TESScenePhaseEvent() throw(); // the dispatcher
 
 // Sends the event built from the arguments.
-void TESObjectREFR_Events_SendScenePhase(uint32_t a, uint32_t b, uint32_t c, uint16_t d, const LocalNiPointer& e)
+void TESObjectREFR_Events_SendScenePhase(uint32_t auiSceneFormID, uint32_t auiPhaseIndex, uint32_t aeType, uint16_t ausQuestStageID, const LocalNiPointer& apCallback)
 {
-    Event event(a, b, c, d, e);
+    Event event(auiSceneFormID, auiPhaseIndex, aeType, ausQuestStageID, apCallback);
     QSource_TESScenePhaseEvent()->BSTEventSource_TESScenePhaseEvent_Notify(&event);
 }
 }   // namespace ns_TESObjectREFR_Events_SendScenePhase
@@ -4156,9 +4156,9 @@ Owner* QSource_TESSellEvent(Object* object);
 void BSTEventSource_TESSellEvent_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_UnregisterForSellEvent(Object* object)
+void TESObjectREFR_Events_UnregisterForSellEvent(Object* apSink)
 {
-    BSTEventSource_TESSellEvent_UnregisterSink(QSource_TESSellEvent(object), object);
+    BSTEventSource_TESSellEvent_UnregisterSink(QSource_TESSellEvent(apSink), apSink);
 }
 }   // namespace ns_TESObjectREFR_Events_UnregisterForSellEvent
 
@@ -4187,9 +4187,9 @@ struct Arg {
     uint16_t unk0c;
 };
 
-extern "C" void TESObjectREFR_Events_SendSellEvent(Cls* self, uint32_t auiBuyerContainerID, uint16_t ausUniqueID)
+extern "C" void TESObjectREFR_Events_SendSellEvent(Cls* apSellerActor, uint32_t auiBuyerContainerID, uint16_t ausUniqueID)
 {
-    void* rax = self->unk00;
+    void* rax = apSellerActor->unk00;
     Arg arg;
     arg.ptr = rax;
     if (rax != nullptr) {
@@ -4233,9 +4233,9 @@ Owner* QSource_TESSleepStartEvent(Object* object);
 void BSTEventSource_TESSleepStartEvent_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_UnregisterForSleepStartEvent(Object* object)
+void TESObjectREFR_Events_UnregisterForSleepStartEvent(Object* apSink)
 {
-    BSTEventSource_TESSleepStartEvent_UnregisterSink(QSource_TESSleepStartEvent(object), object);
+    BSTEventSource_TESSleepStartEvent_UnregisterSink(QSource_TESSleepStartEvent(apSink), apSink);
 }
 }   // namespace ns_TESObjectREFR_Events_UnregisterForSleepStartEvent
 
@@ -4290,9 +4290,9 @@ Owner* QSource_TESSleepStopEvent(Object* object);
 void BSTEventSource_TESSleepStopEvent_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_UnregisterForSleepStopEvent(Object* object)
+void TESObjectREFR_Events_UnregisterForSleepStopEvent(Object* apSink)
 {
-    BSTEventSource_TESSleepStopEvent_UnregisterSink(QSource_TESSleepStopEvent(object), object);
+    BSTEventSource_TESSleepStopEvent_UnregisterSink(QSource_TESSleepStopEvent(apSink), apSink);
 }
 }   // namespace ns_TESObjectREFR_Events_UnregisterForSleepStopEvent
 
@@ -4348,17 +4348,17 @@ struct StackObj20
 void* QSource_TESSleepStopEvent();
 void* BSTEventSource_TESSleepStopEvent_Notify(void*, void*);
 
-void TESObjectREFR_Events_SendSleepStopEvent(bool apArg1, Object* apArg2)
+void TESObjectREFR_Events_SendSleepStopEvent(bool abInterrupted, Object* aBed)
 {
     StackObj20 tmp;
-    TESObjectREFR* value2 = apArg2->m0;
-    if (apArg2->m0 != 0)
+    TESObjectREFR* value2 = aBed->m0;
+    if (aBed->m0 != 0)
     {
-        void* value = apArg2->m0;
-        _InterlockedIncrement((long*)&apArg2->m0->m_uiRefCount);
+        void* value = aBed->m0;
+        _InterlockedIncrement((long*)&aBed->m0->m_uiRefCount);
         value2 = (TESObjectREFR*)value;
     }
-    tmp.m0 = apArg1;
+    tmp.m0 = abInterrupted;
     tmp.m8 = (Object4*)value2;
     if (value2 != 0)
     {
@@ -4371,7 +4371,7 @@ void TESObjectREFR_Events_SendSleepStopEvent(bool apArg1, Object* apArg2)
         long result = _InterlockedExchangeAdd((long*)&sub->m8, -1);
         if (((result - 1) & 0x3ff) == 0)
         {
-            sub->unk8(apArg2);
+            sub->unk8(aBed);
         }
     }
     void* result3 = QSource_TESSleepStopEvent();
@@ -4409,9 +4409,9 @@ Owner* QSource_TESSpellCastEvent(Object* object);
 void BSTEventSource_TESSpellCastEvent_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_UnregisterForSpellCast(Object* object)
+void TESObjectREFR_Events_UnregisterForSpellCast(Object* apSink)
 {
-    BSTEventSource_TESSpellCastEvent_UnregisterSink(QSource_TESSpellCastEvent(object), object);
+    BSTEventSource_TESSpellCastEvent_UnregisterSink(QSource_TESSpellCastEvent(apSink), apSink);
 }
 }   // namespace ns_TESObjectREFR_Events_UnregisterForSpellCast
 
@@ -4439,17 +4439,17 @@ struct Arg {
     uint32_t unk08;
 };
 
-extern "C" void TESObjectREFR_Events_SendSpellCast(Cls* self, uint32_t value)
+extern "C" void TESObjectREFR_Events_SendSpellCast(Cls* ahCaster, uint32_t auiSpellFormID)
 {
     Arg arg;
-    void* rax = self->unk00;
+    void* rax = ahCaster->unk00;
     arg.ptr = rax;
     if (rax != nullptr) {
         RefCountedInc* rc0 = reinterpret_cast<RefCountedInc*>(rax);
         _InterlockedIncrement(&rc0->refCount);
     }
     arg.ptr = rax;
-    arg.unk08 = value;
+    arg.unk08 = auiSpellFormID;
     void* result = QSource_TESSpellCastEvent();
     BSTEventSource_TESSpellCastEvent_Notify(result, &arg);
     void* rcx = arg.ptr;
@@ -4485,9 +4485,9 @@ Owner* QSource_TESTopicInfoEvent(Object* object);
 void BSTEventSource_TESTopicInfoEvent_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_UnregisterForTopicInfo(Object* object)
+void TESObjectREFR_Events_UnregisterForTopicInfo(Object* apSink)
 {
-    BSTEventSource_TESTopicInfoEvent_UnregisterSink(QSource_TESTopicInfoEvent(object), object);
+    BSTEventSource_TESTopicInfoEvent_UnregisterSink(QSource_TESTopicInfoEvent(apSink), apSink);
 }
 }   // namespace ns_TESObjectREFR_Events_UnregisterForTopicInfo
 
@@ -4529,24 +4529,24 @@ extern "C" void BSTEventSource_TESTopicInfoEvent_Notify(void* pTable, TESTopicIn
 
 // src: reasoned name — builds the task payload from the caller's arguments and
 // hands it to the task table.
-void TESObjectREFR_Events_SendTopicInfo(unsigned int iFirst, TESObjectREFR** ppAsset, int32_t iSecond, uint16_t usThird,
-                   IEventCallback** ppRef)
+void TESObjectREFR_Events_SendTopicInfo(unsigned int auiTopicInfoFormID, TESObjectREFR** ahSpeaker, int32_t aeType, uint16_t ausStage,
+                   IEventCallback** apCallback)
 {
     TESTopicInfoEvent params;
 
-    TESObjectREFR* pAsset = *ppAsset;
+    TESObjectREFR* pAsset = *ahSpeaker;
     params.hSpeakerRef = pAsset;
     if (pAsset)
         _InterlockedIncrement(&pAsset->m_ref.m_iCount);
     params.hSpeakerRef = pAsset;
 
-    params.pCallback = *ppRef;
+    params.pCallback = *apCallback;
     if (params.pCallback)
         _InterlockedIncrement(&params.pCallback->m_lRefCount);
 
-    params.uiTopicInfoFormID = iFirst;
-    params.eType = iSecond;
-    params.usStage = usThird;
+    params.uiTopicInfoFormID = auiTopicInfoFormID;
+    params.eType = aeType;
+    params.usStage = ausStage;
 
     BSTEventSource_TESTopicInfoEvent_Notify(QSource_TESTopicInfoEvent(), &params);
 
@@ -4586,9 +4586,9 @@ Owner* QSource_TESTrackedStatsEvent(Object* object);
 void BSTEventSource_TESTrackedStatsEvent_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_UnregisterForTrackedStatsEvent(Object* object)
+void TESObjectREFR_Events_UnregisterForTrackedStatsEvent(Object* apSink)
 {
-    BSTEventSource_TESTrackedStatsEvent_UnregisterSink(QSource_TESTrackedStatsEvent(object), object);
+    BSTEventSource_TESTrackedStatsEvent_UnregisterSink(QSource_TESTrackedStatsEvent(apSink), apSink);
 }
 }   // namespace ns_TESObjectREFR_Events_UnregisterForTrackedStatsEvent
 
@@ -4616,9 +4616,9 @@ Owner* QSource_TESObjectREFRTranslationEvent(Object* object);
 void BSTEventSource_TESObjectREFRTranslationEvent_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_RegisterForTranslationEvent(Object* object)
+void TESObjectREFR_Events_RegisterForTranslationEvent(Object* apSink)
 {
-    BSTEventSource_TESObjectREFRTranslationEvent_RegisterSink(QSource_TESObjectREFRTranslationEvent(object), object);
+    BSTEventSource_TESObjectREFRTranslationEvent_RegisterSink(QSource_TESObjectREFRTranslationEvent(apSink), apSink);
 }
 }   // namespace ns_TESObjectREFR_Events_RegisterForTranslationEvent
 
@@ -4658,17 +4658,17 @@ struct Arg {
     uint32_t unk08;
 };
 
-extern "C" void TESObjectREFR_Events_SendTranslationEvent(Cls* self, uint32_t value)
+extern "C" void TESObjectREFR_Events_SendTranslationEvent(Cls* aspRef, uint32_t aeType)
 {
     Arg arg;
-    void* rax = self->unk00;
+    void* rax = aspRef->unk00;
     arg.ptr = rax;
     if (rax != nullptr) {
         RefCountedInc* rc0 = reinterpret_cast<RefCountedInc*>(rax);
         _InterlockedIncrement(&rc0->refCount);
     }
     arg.ptr = rax;
-    arg.unk08 = value;
+    arg.unk08 = aeType;
     void* result = QSource_TESObjectREFRTranslationEvent();
     BSTEventSource_TESObjectREFRTranslationEvent_Notify(result, &arg);
     void* rcx = arg.ptr;
@@ -4692,9 +4692,9 @@ Owner* QSource_TESTrapHitEvent(Object* object);
 void BSTEventSource_TESTrapHitEvent_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_RegisterForTrapHit(Object* object)
+void TESObjectREFR_Events_RegisterForTrapHit(Object* apSink)
 {
-    BSTEventSource_TESTrapHitEvent_RegisterSink(QSource_TESTrapHitEvent(object), object);
+    BSTEventSource_TESTrapHitEvent_RegisterSink(QSource_TESTrapHitEvent(apSink), apSink);
 }
 }   // namespace ns_TESObjectREFR_Events_RegisterForTrapHit
 
@@ -4803,11 +4803,11 @@ struct RefPairEventSource;
 RefPairEventSource* QSource_TESTrapHitEvent() throw();
 void BSTEventSource_TESTrapHitEvent_Notify(RefPairEventSource* a_source, RefPairEvent* a_event) throw();
 
-void TESObjectREFR_Events_SendTrapHit(unsigned int a_type, const EventRefPtr& a_first, const EventRefPtr& a_second,
-                   const hkVector4f& a_from, const hkVector4f& a_to, unsigned int a_value1,
-                   bool a_flag, unsigned int a_value2)
+void TESObjectREFR_Events_SendTrapHit(unsigned int aeEventType, const EventRefPtr& ahTrap, const EventRefPtr& ahActionRef,
+                   const hkVector4f& arTrapVelocity, const hkVector4f& arTrapLocation, unsigned int aeMaterial,
+                   bool abInitialHit, unsigned int aeMotionType)
 {
-    RefPairEvent event(a_first, a_second, a_type, a_from, a_to, a_value1, a_flag, a_value2);
+    RefPairEvent event(ahTrap, ahActionRef, aeEventType, arTrapVelocity, arTrapLocation, aeMaterial, abInitialHit, aeMotionType);
     BSTEventSource_TESTrapHitEvent_Notify(QSource_TESTrapHitEvent(), &event);
 }
 }   // namespace ns_TESObjectREFR_Events_SendTrapHit
@@ -4820,9 +4820,9 @@ Owner* QSource_TESTriggerEvent(Object* object);
 void BSTEventSource_TESTriggerEvent_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_RegisterForTrigger(Object* object)
+void TESObjectREFR_Events_RegisterForTrigger(Object* apSink)
 {
-    BSTEventSource_TESTriggerEvent_RegisterSink(QSource_TESTriggerEvent(object), object);
+    BSTEventSource_TESTriggerEvent_RegisterSink(QSource_TESTriggerEvent(apSink), apSink);
 }
 }   // namespace ns_TESObjectREFR_Events_RegisterForTrigger
 
@@ -4916,10 +4916,10 @@ void* QSource_TESTriggerEvent(SmartPointer& a, SmartPointer& b);
 void BSTEventSource_TESTriggerEvent_Notify(void* key, SmartPointer* pair);
 
 // src: reasoned name (pair of references handed to the engine's registration call)
-void TESObjectREFR_Events_SendTrigger(SmartPointer& a, SmartPointer& b)
+void TESObjectREFR_Events_SendTrigger(SmartPointer& ahTrigger, SmartPointer& ahActionRef)
 {
-    SmartPointer pair[2] = { a, b };
-    BSTEventSource_TESTriggerEvent_Notify(QSource_TESTriggerEvent(a, b), pair);
+    SmartPointer pair[2] = { ahTrigger, ahActionRef };
+    BSTEventSource_TESTriggerEvent_Notify(QSource_TESTriggerEvent(ahTrigger, ahActionRef), pair);
     pair[1].Release();
     pair[0].Release();
 }
@@ -4933,9 +4933,9 @@ Owner* QSource_TESTriggerEnterEvent(Object* object);
 void BSTEventSource_TESTriggerEnterEvent_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_RegisterForTriggerEnter(Object* object)
+void TESObjectREFR_Events_RegisterForTriggerEnter(Object* apSink)
 {
-    BSTEventSource_TESTriggerEnterEvent_RegisterSink(QSource_TESTriggerEnterEvent(object), object);
+    BSTEventSource_TESTriggerEnterEvent_RegisterSink(QSource_TESTriggerEnterEvent(apSink), apSink);
 }
 }   // namespace ns_TESObjectREFR_Events_RegisterForTriggerEnter
 
@@ -5029,10 +5029,10 @@ void* QSource_TESTriggerEnterEvent(SmartPointer& a, SmartPointer& b);
 void BSTEventSource_TESTriggerEnterEvent_Notify(void* key, SmartPointer* pair);
 
 // src: reasoned name (pair of references handed to the engine's registration call)
-void TESObjectREFR_Events_SendTriggerEnter(SmartPointer& a, SmartPointer& b)
+void TESObjectREFR_Events_SendTriggerEnter(SmartPointer& ahTrigger, SmartPointer& ahActionRef)
 {
-    SmartPointer pair[2] = { a, b };
-    BSTEventSource_TESTriggerEnterEvent_Notify(QSource_TESTriggerEnterEvent(a, b), pair);
+    SmartPointer pair[2] = { ahTrigger, ahActionRef };
+    BSTEventSource_TESTriggerEnterEvent_Notify(QSource_TESTriggerEnterEvent(ahTrigger, ahActionRef), pair);
     pair[1].Release();
     pair[0].Release();
 }
@@ -5046,9 +5046,9 @@ Owner* QSource_TESTriggerLeaveEvent(Object* object);
 void BSTEventSource_TESTriggerLeaveEvent_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_RegisterForTriggerLeave(Object* object)
+void TESObjectREFR_Events_RegisterForTriggerLeave(Object* apSink)
 {
-    BSTEventSource_TESTriggerLeaveEvent_RegisterSink(QSource_TESTriggerLeaveEvent(object), object);
+    BSTEventSource_TESTriggerLeaveEvent_RegisterSink(QSource_TESTriggerLeaveEvent(apSink), apSink);
 }
 }   // namespace ns_TESObjectREFR_Events_RegisterForTriggerLeave
 
@@ -5142,10 +5142,10 @@ void* QSource_TESTriggerLeaveEvent(SmartPointer& a, SmartPointer& b);
 void BSTEventSource_TESTriggerLeaveEvent_Notify(void* key, SmartPointer* pair);
 
 // src: reasoned name (pair of references handed to the engine's registration call)
-void TESObjectREFR_Events_SendTriggerLeave(SmartPointer& a, SmartPointer& b)
+void TESObjectREFR_Events_SendTriggerLeave(SmartPointer& ahTrigger, SmartPointer& ahActionRef)
 {
-    SmartPointer pair[2] = { a, b };
-    BSTEventSource_TESTriggerLeaveEvent_Notify(QSource_TESTriggerLeaveEvent(a, b), pair);
+    SmartPointer pair[2] = { ahTrigger, ahActionRef };
+    BSTEventSource_TESTriggerLeaveEvent_Notify(QSource_TESTriggerLeaveEvent(ahTrigger, ahActionRef), pair);
     pair[1].Release();
     pair[0].Release();
 }
@@ -5159,9 +5159,9 @@ Owner* QSource_TESUniqueIDChangeEvent(Object* object);
 void BSTEventSource_TESUniqueIDChangeEvent_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_RegisterForUniqueIDChange(Object* object)
+void TESObjectREFR_Events_RegisterForUniqueIDChange(Object* apSink)
 {
-    BSTEventSource_TESUniqueIDChangeEvent_RegisterSink(QSource_TESUniqueIDChangeEvent(object), object);
+    BSTEventSource_TESUniqueIDChangeEvent_RegisterSink(QSource_TESUniqueIDChangeEvent(apSink), apSink);
 }
 }   // namespace ns_TESObjectREFR_Events_RegisterForUniqueIDChange
 
@@ -5182,7 +5182,7 @@ namespace ns_TESObjectREFR_Events_SendUniqueIDChange {
 extern "C" void* QSource_TESUniqueIDChangeEvent();
 extern "C" void BSTEventSource_TESUniqueIDChangeEvent_Notify(void* self, void* params);
 
-extern "C" void TESObjectREFR_Events_SendUniqueIDChange(uint16_t a, uint32_t b, uint16_t c, uint32_t d, uint32_t e)
+extern "C" void TESObjectREFR_Events_SendUniqueIDChange(uint16_t ausOldUniqueID, uint32_t auiOldBaseID, uint16_t ausNewUniqueID, uint32_t auiNewBaseID, uint32_t auiObjectID)
 {
     struct Params {
         uint32_t unk00;
@@ -5192,11 +5192,11 @@ extern "C" void TESObjectREFR_Events_SendUniqueIDChange(uint16_t a, uint32_t b, 
         uint16_t unk0e;
     };
     Params params;
-    params.unk00 = b;
-    params.unk04 = d;
-    params.unk0c = a;
-    params.unk0e = c;
-    params.unk08 = e;
+    params.unk00 = auiOldBaseID;
+    params.unk04 = auiNewBaseID;
+    params.unk0c = ausOldUniqueID;
+    params.unk0e = ausNewUniqueID;
+    params.unk08 = auiObjectID;
     void* obj = QSource_TESUniqueIDChangeEvent();
     BSTEventSource_TESUniqueIDChangeEvent_Notify(obj, &params);
 }
@@ -5222,9 +5222,9 @@ Owner* QSource_TESWaitStartEvent(Object* object);
 void BSTEventSource_TESWaitStartEvent_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_UnregisterForWaitStartEvent(Object* object)
+void TESObjectREFR_Events_UnregisterForWaitStartEvent(Object* apSink)
 {
-    BSTEventSource_TESWaitStartEvent_UnregisterSink(QSource_TESWaitStartEvent(object), object);
+    BSTEventSource_TESWaitStartEvent_UnregisterSink(QSource_TESWaitStartEvent(apSink), apSink);
 }
 }   // namespace ns_TESObjectREFR_Events_UnregisterForWaitStartEvent
 
@@ -5238,8 +5238,8 @@ struct TESWaitStartEvent {
 void *QSource_TESWaitStartEvent();
 void BSTEventSource_TESWaitStartEvent_Notify(void *object, const TESWaitStartEvent *pair);
 
-void TESObjectREFR_Events_SendWaitStartEvent(float first, float second) {
-  TESWaitStartEvent pair = {first, second};
+void TESObjectREFR_Events_SendWaitStartEvent(float afStartTime, float afDesiredEndTime) {
+  TESWaitStartEvent pair = {afStartTime, afDesiredEndTime};
   void *result = QSource_TESWaitStartEvent();
   BSTEventSource_TESWaitStartEvent_Notify(result, &pair);
 }
@@ -5265,9 +5265,9 @@ Owner* QSource_TESWaitStopEvent(Object* object);
 void BSTEventSource_TESWaitStopEvent_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_UnregisterForWaitStopEvent(Object* object)
+void TESObjectREFR_Events_UnregisterForWaitStopEvent(Object* apSink)
 {
-    BSTEventSource_TESWaitStopEvent_UnregisterSink(QSource_TESWaitStopEvent(object), object);
+    BSTEventSource_TESWaitStopEvent_UnregisterSink(QSource_TESWaitStopEvent(apSink), apSink);
 }
 }   // namespace ns_TESObjectREFR_Events_UnregisterForWaitStopEvent
 
@@ -5292,9 +5292,9 @@ Owner* QSource_TESSwitchRaceCompleteEvent(Object* object);
 void BSTEventSource_TESSwitchRaceCompleteEvent_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_RegisterForSwitchRaceCompleteEvent(Object* object)
+void TESObjectREFR_Events_RegisterForSwitchRaceCompleteEvent(Object* apSink)
 {
-    BSTEventSource_TESSwitchRaceCompleteEvent_RegisterSink(QSource_TESSwitchRaceCompleteEvent(object), object);
+    BSTEventSource_TESSwitchRaceCompleteEvent_RegisterSink(QSource_TESSwitchRaceCompleteEvent(apSink), apSink);
 }
 }   // namespace ns_TESObjectREFR_Events_RegisterForSwitchRaceCompleteEvent
 
@@ -5318,9 +5318,9 @@ Owner* QSource_TESConsciousnessEvent(Object* object);
 void BSTEventSource_TESConsciousnessEvent_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_RegisterForConsciousnessEvent(Object* object)
+void TESObjectREFR_Events_RegisterForConsciousnessEvent(Object* apSink)
 {
-    BSTEventSource_TESConsciousnessEvent_RegisterSink(QSource_TESConsciousnessEvent(object), object);
+    BSTEventSource_TESConsciousnessEvent_RegisterSink(QSource_TESConsciousnessEvent(apSink), apSink);
 }
 }   // namespace ns_TESObjectREFR_Events_RegisterForConsciousnessEvent
 
@@ -5387,18 +5387,18 @@ struct StackObj20
 void* QSource_TESConsciousnessEvent(unsigned char, Object*);
 void* BSTEventSource_TESConsciousnessEvent_Notify(void*, void*);
 
-void TESObjectREFR_Events_SendConsciousnessEvent(bool apArg1, Object* apArg2)
+void TESObjectREFR_Events_SendConsciousnessEvent(bool abUnconscious, Object* aspActor)
 {
     StackObj20 tmp;
-    tmp.m0 = (Object3*)apArg2->m0;
-    void* value2 = apArg2->m0;
-    if (apArg2->m0 != 0)
+    tmp.m0 = (Object3*)aspActor->m0;
+    void* value2 = aspActor->m0;
+    if (aspActor->m0 != 0)
     {
-        _InterlockedIncrement((long*)&apArg2->m0->m28);
+        _InterlockedIncrement((long*)&aspActor->m0->m28);
     }
     tmp.m0 = (Object3*)value2;
-    tmp.m8 = apArg1;
-    void* result = QSource_TESConsciousnessEvent(apArg1, apArg2);
+    tmp.m8 = abUnconscious;
+    void* result = QSource_TESConsciousnessEvent(abUnconscious, aspActor);
     BSTEventSource_TESConsciousnessEvent_Notify(result, &tmp);
     if (tmp.m0 != 0)
     {
@@ -5409,9 +5409,9 @@ void TESObjectREFR_Events_SendConsciousnessEvent(bool apArg1, Object* apArg2)
             sub->unk8();
         }
     }
-    if (apArg2->m0 != 0)
+    if (aspActor->m0 != 0)
     {
-        Object5* sub2 = (Object5*)&apArg2->m0->m20;
+        Object5* sub2 = (Object5*)&aspActor->m0->m20;
         if (((_InterlockedExchangeAdd((long*)&sub2->m8, -1) - 1) & 0x3ff) == 0)
         {
             sub2->unk8();
@@ -5428,9 +5428,9 @@ Owner* QSource_TESLimbCrippleEvent(Object* object);
 void BSTEventSource_TESLimbCrippleEvent_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_RegisterForLimbCrippleEvent(Object* object)
+void TESObjectREFR_Events_RegisterForLimbCrippleEvent(Object* apSink)
 {
-    BSTEventSource_TESLimbCrippleEvent_RegisterSink(QSource_TESLimbCrippleEvent(object), object);
+    BSTEventSource_TESLimbCrippleEvent_RegisterSink(QSource_TESLimbCrippleEvent(apSink), apSink);
 }
 }   // namespace ns_TESObjectREFR_Events_RegisterForLimbCrippleEvent
 
@@ -5451,7 +5451,7 @@ namespace ns_TESObjectREFR_Events_SendLimbCrippleEvent {
 void* QSource_TESLimbCrippleEvent(void* a, bool b, void** c, bool d);
 void BSTEventSource_TESLimbCrippleEvent_Notify(void* obj, void* args);
 
-void TESObjectREFR_Events_SendLimbCrippleEvent(void* a, bool b, void** c, bool d) {
+void TESObjectREFR_Events_SendLimbCrippleEvent(void* a, bool b, void** ahCrippledActor, bool d) {
     struct {
         void* ref;
         void* a;
@@ -5459,7 +5459,7 @@ void TESObjectREFR_Events_SendLimbCrippleEvent(void* a, bool b, void** c, bool d
         bool d;
     } args;
 
-    void* first = *c;
+    void* first = *ahCrippledActor;
     args.ref = first;
     if (first) {
         _InterlockedIncrement((long*)((char*)first + 0x28));
@@ -5469,7 +5469,7 @@ void TESObjectREFR_Events_SendLimbCrippleEvent(void* a, bool b, void** c, bool d
     args.b = b;
     args.d = d;
 
-    void* obj = QSource_TESLimbCrippleEvent(a, b, c, d);
+    void* obj = QSource_TESLimbCrippleEvent(a, b, ahCrippledActor, d);
     BSTEventSource_TESLimbCrippleEvent_Notify(obj, &args);
 
     void* ref = args.ref;
@@ -5481,7 +5481,7 @@ void TESObjectREFR_Events_SendLimbCrippleEvent(void* a, bool b, void** c, bool d
         }
     }
 
-    void* held = *c;
+    void* held = *ahCrippledActor;
     if (held) {
         void* sub = (char*)held + 0x20;
         if ((_InterlockedDecrement((long*)((char*)sub + 8)) & 0x3ff) == 0) {
@@ -5512,9 +5512,9 @@ Owner* QSource_TESPickNewIdleEvent(Object* object);
 void BSTEventSource_TESPickNewIdleEvent_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_UnregisterForPickNewIdleEvent(Object* object)
+void TESObjectREFR_Events_UnregisterForPickNewIdleEvent(Object* apSink)
 {
-    BSTEventSource_TESPickNewIdleEvent_UnregisterSink(QSource_TESPickNewIdleEvent(object), object);
+    BSTEventSource_TESPickNewIdleEvent_UnregisterSink(QSource_TESPickNewIdleEvent(apSink), apSink);
 }
 }   // namespace ns_TESObjectREFR_Events_UnregisterForPickNewIdleEvent
 
@@ -5596,9 +5596,9 @@ Owner* QSource_TESOnPCDialogueTargetEvent(Object* object);
 void BSTEventSource_TESOnPCDialogueTargetEvent_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_UnregisterForOnPCDialogueTarget(Object* object)
+void TESObjectREFR_Events_UnregisterForOnPCDialogueTarget(Object* apSink)
 {
-    BSTEventSource_TESOnPCDialogueTargetEvent_UnregisterSink(QSource_TESOnPCDialogueTargetEvent(object), object);
+    BSTEventSource_TESOnPCDialogueTargetEvent_UnregisterSink(QSource_TESOnPCDialogueTargetEvent(apSink), apSink);
 }
 }   // namespace ns_TESObjectREFR_Events_UnregisterForOnPCDialogueTarget
 
@@ -5622,9 +5622,9 @@ Owner* QSource_BGSRadiationDamageEvent(Object* object);
 void BSTEventSource_BGSRadiationDamageEvent_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_UnregisterForRadiationDamage(Object* object)
+void TESObjectREFR_Events_UnregisterForRadiationDamage(Object* apSink)
 {
-    BSTEventSource_BGSRadiationDamageEvent_UnregisterSink(QSource_BGSRadiationDamageEvent(object), object);
+    BSTEventSource_BGSRadiationDamageEvent_UnregisterSink(QSource_BGSRadiationDamageEvent(apSink), apSink);
 }
 }   // namespace ns_TESObjectREFR_Events_UnregisterForRadiationDamage
 
@@ -5682,10 +5682,10 @@ extern "C" {
     void BSTEventSource_BGSRadiationDamageEvent_Notify(UpdateQueue*, UpdateRequest*);
 }
 
-void TESObjectREFR_Events_SendRadiationDamage(const ObjectPtr* reference, bool enabled)
+void TESObjectREFR_Events_SendRadiationDamage(const ObjectPtr* aspActor, bool abIngested)
 {
-    UpdateRequest request(*reference, enabled);
-    UpdateQueue* queue = QSource_BGSRadiationDamageEvent(reference);
+    UpdateRequest request(*aspActor, abIngested);
+    UpdateQueue* queue = QSource_BGSRadiationDamageEvent(aspActor);
     BSTEventSource_BGSRadiationDamageEvent_Notify(queue, &request);
     request.reference.Release();
 }
@@ -5711,9 +5711,9 @@ Owner* QSource_BGSOnPlayerHealTeammateEvent(Object* object);
 void BSTEventSource_BGSOnPlayerHealTeammateEvent_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_UnregisterForOnPlayerHealTeammate(Object* object)
+void TESObjectREFR_Events_UnregisterForOnPlayerHealTeammate(Object* apSink)
 {
-    BSTEventSource_BGSOnPlayerHealTeammateEvent_UnregisterSink(QSource_BGSOnPlayerHealTeammateEvent(object), object);
+    BSTEventSource_BGSOnPlayerHealTeammateEvent_UnregisterSink(QSource_BGSOnPlayerHealTeammateEvent(apSink), apSink);
 }
 }   // namespace ns_TESObjectREFR_Events_UnregisterForOnPlayerHealTeammate
 
@@ -5737,9 +5737,9 @@ Owner* QSource_BGSOnPlayerCompanionDismiss(Object* object);
 void BSTEventSource_BGSOnPlayerCompanionDismiss_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_UnregisterForOnPlayerCompanionDismiss(Object* object)
+void TESObjectREFR_Events_UnregisterForOnPlayerCompanionDismiss(Object* apSink)
 {
-    BSTEventSource_BGSOnPlayerCompanionDismiss_UnregisterSink(QSource_BGSOnPlayerCompanionDismiss(object), object);
+    BSTEventSource_BGSOnPlayerCompanionDismiss_UnregisterSink(QSource_BGSOnPlayerCompanionDismiss(apSink), apSink);
 }
 }   // namespace ns_TESObjectREFR_Events_UnregisterForOnPlayerCompanionDismiss
 
@@ -5763,9 +5763,9 @@ Owner* QSource_BGSOnPlayerFallLongDistances(Object* object);
 void BSTEventSource_BGSOnPlayerFallLongDistances_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_UnregisterForOnPlayerFallLongDistance(Object* object)
+void TESObjectREFR_Events_UnregisterForOnPlayerFallLongDistance(Object* apSink)
 {
-    BSTEventSource_BGSOnPlayerFallLongDistances_UnregisterSink(QSource_BGSOnPlayerFallLongDistances(object), object);
+    BSTEventSource_BGSOnPlayerFallLongDistances_UnregisterSink(QSource_BGSOnPlayerFallLongDistances(apSink), apSink);
 }
 }   // namespace ns_TESObjectREFR_Events_UnregisterForOnPlayerFallLongDistance
 
@@ -5790,9 +5790,9 @@ Owner* QSource_BGSOnPlayerModArmorWeaponEvent(Object* object);
 void BSTEventSource_BGSOnPlayerModArmorWeaponEvent_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_RegisterForOnPlayerModArmorWeapon(Object* object)
+void TESObjectREFR_Events_RegisterForOnPlayerModArmorWeapon(Object* apSink)
 {
-    BSTEventSource_BGSOnPlayerModArmorWeaponEvent_RegisterSink(QSource_BGSOnPlayerModArmorWeaponEvent(object), object);
+    BSTEventSource_BGSOnPlayerModArmorWeaponEvent_RegisterSink(QSource_BGSOnPlayerModArmorWeaponEvent(apSink), apSink);
 }
 }   // namespace ns_TESObjectREFR_Events_RegisterForOnPlayerModArmorWeapon
 
@@ -5813,9 +5813,9 @@ namespace ns_TESObjectREFR_Events_SendOnPlayerModArmorWeapon {
 uint64_t QSource_BGSOnPlayerModArmorWeaponEvent();
 void BSTEventSource_BGSOnPlayerModArmorWeaponEvent_Notify(uint64_t object, uint64_t* values);
 
-void TESObjectREFR_Events_SendOnPlayerModArmorWeapon(uint64_t first, uint64_t second)
+void TESObjectREFR_Events_SendOnPlayerModArmorWeapon(uint64_t apObject, uint64_t apModObject)
 {
-    uint64_t values[2] = { first, second };
+    uint64_t values[2] = { apObject, apModObject };
     uint64_t object = QSource_BGSOnPlayerModArmorWeaponEvent();
     BSTEventSource_BGSOnPlayerModArmorWeaponEvent_Notify(object, values);
 }
@@ -5841,9 +5841,9 @@ Owner* QSource_BGSOnPlayerCreateRobotEvent(Object* object);
 void BSTEventSource_BGSOnPlayerCreateRobotEvent_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_UnregisterForOnPlayerCreateRobot(Object* object)
+void TESObjectREFR_Events_UnregisterForOnPlayerCreateRobot(Object* apSink)
 {
-    BSTEventSource_BGSOnPlayerCreateRobotEvent_UnregisterSink(QSource_BGSOnPlayerCreateRobotEvent(object), object);
+    BSTEventSource_BGSOnPlayerCreateRobotEvent_UnregisterSink(QSource_BGSOnPlayerCreateRobotEvent(apSink), apSink);
 }
 }   // namespace ns_TESObjectREFR_Events_UnregisterForOnPlayerCreateRobot
 
@@ -5867,9 +5867,9 @@ Owner* QSource_BGSOnPlayerModRobotEvent(Object* object);
 void BSTEventSource_BGSOnPlayerModRobotEvent_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_UnregisterForOnPlayerModRobot(Object* object)
+void TESObjectREFR_Events_UnregisterForOnPlayerModRobot(Object* apSink)
 {
-    BSTEventSource_BGSOnPlayerModRobotEvent_UnregisterSink(QSource_BGSOnPlayerModRobotEvent(object), object);
+    BSTEventSource_BGSOnPlayerModRobotEvent_UnregisterSink(QSource_BGSOnPlayerModRobotEvent(apSink), apSink);
 }
 }   // namespace ns_TESObjectREFR_Events_UnregisterForOnPlayerModRobot
 
@@ -5893,9 +5893,9 @@ struct MessageManager;
 MessageManager* QSource_BGSOnPlayerModRobotEvent() throw();
 void BSTEventSource_BGSOnPlayerModRobotEvent_Notify(MessageManager* manager, const RefMessage& message) throw();
 
-void TESObjectREFR_Events_SendOnPlayerModRobot(const NiPointer<TESObjectREFR>& ref, uint64_t value)
+void TESObjectREFR_Events_SendOnPlayerModRobot(const NiPointer<TESObjectREFR>& aspRobot, uint64_t apModObject)
 {
-    RefMessage message(ref, value);
+    RefMessage message(aspRobot, apModObject);
     BSTEventSource_BGSOnPlayerModRobotEvent_Notify(QSource_BGSOnPlayerModRobotEvent(), message);
 }
 }   // namespace ns_TESObjectREFR_Events_SendOnPlayerModRobot
@@ -5920,9 +5920,9 @@ Owner* QSource_BGSOnPlayerFireWeaponEvent(Object* object);
 void BSTEventSource_BGSOnPlayerFireWeaponEvent_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_UnregisterForOnPlayerFireWeapon(Object* object)
+void TESObjectREFR_Events_UnregisterForOnPlayerFireWeapon(Object* apSink)
 {
-    BSTEventSource_BGSOnPlayerFireWeaponEvent_UnregisterSink(QSource_BGSOnPlayerFireWeaponEvent(object), object);
+    BSTEventSource_BGSOnPlayerFireWeaponEvent_UnregisterSink(QSource_BGSOnPlayerFireWeaponEvent(apSink), apSink);
 }
 }   // namespace ns_TESObjectREFR_Events_UnregisterForOnPlayerFireWeapon
 
@@ -5944,9 +5944,9 @@ Owner* QSource_BGSOnPlayerSwimmingEvent(Object* object);
 void BSTEventSource_BGSOnPlayerSwimmingEvent_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_RegisterForOnPlayerSwimming(Object* object)
+void TESObjectREFR_Events_RegisterForOnPlayerSwimming(Object* apSink)
 {
-    BSTEventSource_BGSOnPlayerSwimmingEvent_RegisterSink(QSource_BGSOnPlayerSwimmingEvent(object), object);
+    BSTEventSource_BGSOnPlayerSwimmingEvent_RegisterSink(QSource_BGSOnPlayerSwimmingEvent(apSink), apSink);
 }
 }   // namespace ns_TESObjectREFR_Events_RegisterForOnPlayerSwimming
 
@@ -5997,9 +5997,9 @@ Owner* QSource_BGSOnPlayerEnterVertibirdEvent(Object* object);
 void BSTEventSource_BGSOnPlayerEnterVertibirdEvent_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_UnregisterForOnPlayerEnterVertibird(Object* object)
+void TESObjectREFR_Events_UnregisterForOnPlayerEnterVertibird(Object* apSink)
 {
-    BSTEventSource_BGSOnPlayerEnterVertibirdEvent_UnregisterSink(QSource_BGSOnPlayerEnterVertibirdEvent(object), object);
+    BSTEventSource_BGSOnPlayerEnterVertibirdEvent_UnregisterSink(QSource_BGSOnPlayerEnterVertibirdEvent(apSink), apSink);
 }
 }   // namespace ns_TESObjectREFR_Events_UnregisterForOnPlayerEnterVertibird
 
@@ -6023,9 +6023,9 @@ Owner* QSource_BGSOnPlayerUseWorkBenchEvent(Object* object);
 void BSTEventSource_BGSOnPlayerUseWorkBenchEvent_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_UnregisterForOnPlayerUseWorkBench(Object* object)
+void TESObjectREFR_Events_UnregisterForOnPlayerUseWorkBench(Object* apSink)
 {
-    BSTEventSource_BGSOnPlayerUseWorkBenchEvent_UnregisterSink(QSource_BGSOnPlayerUseWorkBenchEvent(object), object);
+    BSTEventSource_BGSOnPlayerUseWorkBenchEvent_UnregisterSink(QSource_BGSOnPlayerUseWorkBenchEvent(apSink), apSink);
 }
 }   // namespace ns_TESObjectREFR_Events_UnregisterForOnPlayerUseWorkBench
 
@@ -6049,9 +6049,9 @@ Owner* QSource_BGSOnSpeechChallengeAvailable(Object* object);
 void BSTEventSource_BGSOnSpeechChallengeAvailable_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_UnregisterForOnSpeechChallengeAvailable(Object* object)
+void TESObjectREFR_Events_UnregisterForOnSpeechChallengeAvailable(Object* apSink)
 {
-    BSTEventSource_BGSOnSpeechChallengeAvailable_UnregisterSink(QSource_BGSOnSpeechChallengeAvailable(object), object);
+    BSTEventSource_BGSOnSpeechChallengeAvailable_UnregisterSink(QSource_BGSOnSpeechChallengeAvailable(apSink), apSink);
 }
 }   // namespace ns_TESObjectREFR_Events_UnregisterForOnSpeechChallengeAvailable
 
@@ -6076,10 +6076,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool TESObjectREFR_Events_lambda_3a83eca2_operator_call(const uint32_t& key, void* const& item)
+bool TESObjectREFR_Events_lambda_3a83eca2_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -6101,8 +6101,8 @@ extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
 
-bool TESObjectREFR_Events_lambda_af581309_operator_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
+bool TESObjectREFR_Events_lambda_af581309_operator_call(void* unused, Record** aHandle) {
+    Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
@@ -6136,9 +6136,9 @@ namespace ns_TESObjectREFR_Events_lambda_07fd786c_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool TESObjectREFR_Events_lambda_07fd786c_operator_call(void*, void* entry)
+bool TESObjectREFR_Events_lambda_07fd786c_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_TESObjectREFR_Events_lambda_07fd786c_operator_call
@@ -6170,11 +6170,11 @@ struct BSTEventSinkBGSEventProcessedEventEqualFunctor {
 
 // Find<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item from start on that equal() matches with key, or -1.
-uint32_t Find_BGSEventProcessedEvent_ArrayEqualFunctor(BSTEventSinkBGSEventProcessedEventPtrArray& array, BSTEventSinkBGSEventProcessedEvent*& key, uint32_t start, BSTEventSinkBGSEventProcessedEventEqualFunctor& equal)
+uint32_t Find_BGSEventProcessedEvent_ArrayEqualFunctor(BSTEventSinkBGSEventProcessedEventPtrArray& arArray, BSTEventSinkBGSEventProcessedEvent*& arValue, uint32_t aiStartIndex, BSTEventSinkBGSEventProcessedEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = start; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkBGSEventProcessedEvent**>(array.data)[i], key)) {
+    for (uint32_t i = aiStartIndex; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkBGSEventProcessedEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -6192,11 +6192,11 @@ struct BSTEventSinkBGSEventProcessedEventPtrArray : BSTArrayHeapAllocator, BSTAr
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find_BSTEventSink_BGSEventProcessedEvent(BSTEventSinkBGSEventProcessedEventPtrArray& array, BSTEventSinkBGSEventProcessedEvent*& key)
+uint32_t Find_BSTEventSink_BGSEventProcessedEvent(BSTEventSinkBGSEventProcessedEventPtrArray& arArray, BSTEventSinkBGSEventProcessedEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkBGSEventProcessedEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkBGSEventProcessedEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -6219,11 +6219,11 @@ struct BSTEventSinkBGSLocationLoadedEventEqualFunctor {
 
 // Find<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item from start on that equal() matches with key, or -1.
-uint32_t Find_BGSLocationLoadedEvent_ArrayEqualFunctor(BSTEventSinkBGSLocationLoadedEventPtrArray& array, BSTEventSinkBGSLocationLoadedEvent*& key, uint32_t start, BSTEventSinkBGSLocationLoadedEventEqualFunctor& equal)
+uint32_t Find_BGSLocationLoadedEvent_ArrayEqualFunctor(BSTEventSinkBGSLocationLoadedEventPtrArray& arArray, BSTEventSinkBGSLocationLoadedEvent*& arValue, uint32_t aiStartIndex, BSTEventSinkBGSLocationLoadedEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = start; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkBGSLocationLoadedEvent**>(array.data)[i], key)) {
+    for (uint32_t i = aiStartIndex; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkBGSLocationLoadedEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -6241,11 +6241,11 @@ struct BSTEventSinkBGSLocationLoadedEventPtrArray : BSTArrayHeapAllocator, BSTAr
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find_BSTEventSink_BGSLocationLoadedEvent(BSTEventSinkBGSLocationLoadedEventPtrArray& array, BSTEventSinkBGSLocationLoadedEvent*& key)
+uint32_t Find_BSTEventSink_BGSLocationLoadedEvent(BSTEventSinkBGSLocationLoadedEventPtrArray& arArray, BSTEventSinkBGSLocationLoadedEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkBGSLocationLoadedEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkBGSLocationLoadedEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -6268,11 +6268,11 @@ struct BSTEventSinkBGSOnPlayerCompanionDismissEqualFunctor {
 
 // Find<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item from start on that equal() matches with key, or -1.
-uint32_t Find_BGSOnPlayerCompanionDismiss_ArrayEqualFunctor(BSTEventSinkBGSOnPlayerCompanionDismissPtrArray& array, BSTEventSinkBGSOnPlayerCompanionDismiss*& key, uint32_t start, BSTEventSinkBGSOnPlayerCompanionDismissEqualFunctor& equal)
+uint32_t Find_BGSOnPlayerCompanionDismiss_ArrayEqualFunctor(BSTEventSinkBGSOnPlayerCompanionDismissPtrArray& arArray, BSTEventSinkBGSOnPlayerCompanionDismiss*& arValue, uint32_t aiStartIndex, BSTEventSinkBGSOnPlayerCompanionDismissEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = start; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkBGSOnPlayerCompanionDismiss**>(array.data)[i], key)) {
+    for (uint32_t i = aiStartIndex; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkBGSOnPlayerCompanionDismiss**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -6290,11 +6290,11 @@ struct BSTEventSinkBGSOnPlayerCompanionDismissPtrArray : BSTArrayHeapAllocator, 
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find_BSTEventSink_BGSOnPlayerCompanionDismiss(BSTEventSinkBGSOnPlayerCompanionDismissPtrArray& array, BSTEventSinkBGSOnPlayerCompanionDismiss*& key)
+uint32_t Find_BSTEventSink_BGSOnPlayerCompanionDismiss(BSTEventSinkBGSOnPlayerCompanionDismissPtrArray& arArray, BSTEventSinkBGSOnPlayerCompanionDismiss*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkBGSOnPlayerCompanionDismiss**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkBGSOnPlayerCompanionDismiss**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -6317,11 +6317,11 @@ struct BSTEventSinkBGSOnPlayerCreateRobotEventEqualFunctor {
 
 // Find<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item from start on that equal() matches with key, or -1.
-uint32_t Find_BGSOnPlayerCreateRobotEvent_ArrayEqualFunctor(BSTEventSinkBGSOnPlayerCreateRobotEventPtrArray& array, BSTEventSinkBGSOnPlayerCreateRobotEvent*& key, uint32_t start, BSTEventSinkBGSOnPlayerCreateRobotEventEqualFunctor& equal)
+uint32_t Find_BGSOnPlayerCreateRobotEvent_ArrayEqualFunctor(BSTEventSinkBGSOnPlayerCreateRobotEventPtrArray& arArray, BSTEventSinkBGSOnPlayerCreateRobotEvent*& arValue, uint32_t aiStartIndex, BSTEventSinkBGSOnPlayerCreateRobotEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = start; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkBGSOnPlayerCreateRobotEvent**>(array.data)[i], key)) {
+    for (uint32_t i = aiStartIndex; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkBGSOnPlayerCreateRobotEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -6339,11 +6339,11 @@ struct BSTEventSinkBGSOnPlayerCreateRobotEventPtrArray : BSTArrayHeapAllocator, 
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find_BSTEventSink_BGSOnPlayerCreateRobotEvent(BSTEventSinkBGSOnPlayerCreateRobotEventPtrArray& array, BSTEventSinkBGSOnPlayerCreateRobotEvent*& key)
+uint32_t Find_BSTEventSink_BGSOnPlayerCreateRobotEvent(BSTEventSinkBGSOnPlayerCreateRobotEventPtrArray& arArray, BSTEventSinkBGSOnPlayerCreateRobotEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkBGSOnPlayerCreateRobotEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkBGSOnPlayerCreateRobotEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -6366,11 +6366,11 @@ struct BSTEventSinkBGSOnPlayerEnterVertibirdEventEqualFunctor {
 
 // Find<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item from start on that equal() matches with key, or -1.
-uint32_t Find_BGSOnPlayerEnterVertibirdEvent_ArrayEqualFunctor(BSTEventSinkBGSOnPlayerEnterVertibirdEventPtrArray& array, BSTEventSinkBGSOnPlayerEnterVertibirdEvent*& key, uint32_t start, BSTEventSinkBGSOnPlayerEnterVertibirdEventEqualFunctor& equal)
+uint32_t Find_BGSOnPlayerEnterVertibirdEvent_ArrayEqualFunctor(BSTEventSinkBGSOnPlayerEnterVertibirdEventPtrArray& arArray, BSTEventSinkBGSOnPlayerEnterVertibirdEvent*& arValue, uint32_t aiStartIndex, BSTEventSinkBGSOnPlayerEnterVertibirdEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = start; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkBGSOnPlayerEnterVertibirdEvent**>(array.data)[i], key)) {
+    for (uint32_t i = aiStartIndex; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkBGSOnPlayerEnterVertibirdEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -6388,11 +6388,11 @@ struct BSTEventSinkBGSOnPlayerEnterVertibirdEventPtrArray : BSTArrayHeapAllocato
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find_BSTEventSink_BGSOnPlayerEnterVertibirdEvent(BSTEventSinkBGSOnPlayerEnterVertibirdEventPtrArray& array, BSTEventSinkBGSOnPlayerEnterVertibirdEvent*& key)
+uint32_t Find_BSTEventSink_BGSOnPlayerEnterVertibirdEvent(BSTEventSinkBGSOnPlayerEnterVertibirdEventPtrArray& arArray, BSTEventSinkBGSOnPlayerEnterVertibirdEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkBGSOnPlayerEnterVertibirdEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkBGSOnPlayerEnterVertibirdEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -6415,11 +6415,11 @@ struct BSTEventSinkBGSOnPlayerFallLongDistancesEqualFunctor {
 
 // Find<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item from start on that equal() matches with key, or -1.
-uint32_t Find_BGSOnPlayerFallLongDistances_ArrayEqualFunctor(BSTEventSinkBGSOnPlayerFallLongDistancesPtrArray& array, BSTEventSinkBGSOnPlayerFallLongDistances*& key, uint32_t start, BSTEventSinkBGSOnPlayerFallLongDistancesEqualFunctor& equal)
+uint32_t Find_BGSOnPlayerFallLongDistances_ArrayEqualFunctor(BSTEventSinkBGSOnPlayerFallLongDistancesPtrArray& arArray, BSTEventSinkBGSOnPlayerFallLongDistances*& arValue, uint32_t aiStartIndex, BSTEventSinkBGSOnPlayerFallLongDistancesEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = start; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkBGSOnPlayerFallLongDistances**>(array.data)[i], key)) {
+    for (uint32_t i = aiStartIndex; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkBGSOnPlayerFallLongDistances**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -6437,11 +6437,11 @@ struct BSTEventSinkBGSOnPlayerFallLongDistancesPtrArray : BSTArrayHeapAllocator,
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find_BSTEventSink_BGSOnPlayerFallLongDistances(BSTEventSinkBGSOnPlayerFallLongDistancesPtrArray& array, BSTEventSinkBGSOnPlayerFallLongDistances*& key)
+uint32_t Find_BSTEventSink_BGSOnPlayerFallLongDistances(BSTEventSinkBGSOnPlayerFallLongDistancesPtrArray& arArray, BSTEventSinkBGSOnPlayerFallLongDistances*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkBGSOnPlayerFallLongDistances**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkBGSOnPlayerFallLongDistances**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -6464,11 +6464,11 @@ struct BSTEventSinkBGSOnPlayerFireWeaponEventEqualFunctor {
 
 // Find<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item from start on that equal() matches with key, or -1.
-uint32_t Find_BGSOnPlayerFireWeaponEvent_ArrayEqualFunctor(BSTEventSinkBGSOnPlayerFireWeaponEventPtrArray& array, BSTEventSinkBGSOnPlayerFireWeaponEvent*& key, uint32_t start, BSTEventSinkBGSOnPlayerFireWeaponEventEqualFunctor& equal)
+uint32_t Find_BGSOnPlayerFireWeaponEvent_ArrayEqualFunctor(BSTEventSinkBGSOnPlayerFireWeaponEventPtrArray& arArray, BSTEventSinkBGSOnPlayerFireWeaponEvent*& arValue, uint32_t aiStartIndex, BSTEventSinkBGSOnPlayerFireWeaponEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = start; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkBGSOnPlayerFireWeaponEvent**>(array.data)[i], key)) {
+    for (uint32_t i = aiStartIndex; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkBGSOnPlayerFireWeaponEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -6486,11 +6486,11 @@ struct BSTEventSinkBGSOnPlayerFireWeaponEventPtrArray : BSTArrayHeapAllocator, B
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find_BSTEventSink_BGSOnPlayerFireWeaponEvent(BSTEventSinkBGSOnPlayerFireWeaponEventPtrArray& array, BSTEventSinkBGSOnPlayerFireWeaponEvent*& key)
+uint32_t Find_BSTEventSink_BGSOnPlayerFireWeaponEvent(BSTEventSinkBGSOnPlayerFireWeaponEventPtrArray& arArray, BSTEventSinkBGSOnPlayerFireWeaponEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkBGSOnPlayerFireWeaponEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkBGSOnPlayerFireWeaponEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -6513,11 +6513,11 @@ struct BSTEventSinkBGSOnPlayerHealTeammateEventEqualFunctor {
 
 // Find<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item from start on that equal() matches with key, or -1.
-uint32_t Find_BGSOnPlayerHealTeammateEvent_ArrayEqualFunctor(BSTEventSinkBGSOnPlayerHealTeammateEventPtrArray& array, BSTEventSinkBGSOnPlayerHealTeammateEvent*& key, uint32_t start, BSTEventSinkBGSOnPlayerHealTeammateEventEqualFunctor& equal)
+uint32_t Find_BGSOnPlayerHealTeammateEvent_ArrayEqualFunctor(BSTEventSinkBGSOnPlayerHealTeammateEventPtrArray& arArray, BSTEventSinkBGSOnPlayerHealTeammateEvent*& arValue, uint32_t aiStartIndex, BSTEventSinkBGSOnPlayerHealTeammateEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = start; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkBGSOnPlayerHealTeammateEvent**>(array.data)[i], key)) {
+    for (uint32_t i = aiStartIndex; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkBGSOnPlayerHealTeammateEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -6535,11 +6535,11 @@ struct BSTEventSinkBGSOnPlayerHealTeammateEventPtrArray : BSTArrayHeapAllocator,
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find_BSTEventSink_BGSOnPlayerHealTeammateEvent(BSTEventSinkBGSOnPlayerHealTeammateEventPtrArray& array, BSTEventSinkBGSOnPlayerHealTeammateEvent*& key)
+uint32_t Find_BSTEventSink_BGSOnPlayerHealTeammateEvent(BSTEventSinkBGSOnPlayerHealTeammateEventPtrArray& arArray, BSTEventSinkBGSOnPlayerHealTeammateEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkBGSOnPlayerHealTeammateEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkBGSOnPlayerHealTeammateEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -6562,11 +6562,11 @@ struct BSTEventSinkBGSOnPlayerModArmorWeaponEventEqualFunctor {
 
 // Find<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item from start on that equal() matches with key, or -1.
-uint32_t Find_BGSOnPlayerModArmorWeaponEvent_ArrayEqualFunctor(BSTEventSinkBGSOnPlayerModArmorWeaponEventPtrArray& array, BSTEventSinkBGSOnPlayerModArmorWeaponEvent*& key, uint32_t start, BSTEventSinkBGSOnPlayerModArmorWeaponEventEqualFunctor& equal)
+uint32_t Find_BGSOnPlayerModArmorWeaponEvent_ArrayEqualFunctor(BSTEventSinkBGSOnPlayerModArmorWeaponEventPtrArray& arArray, BSTEventSinkBGSOnPlayerModArmorWeaponEvent*& arValue, uint32_t aiStartIndex, BSTEventSinkBGSOnPlayerModArmorWeaponEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = start; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkBGSOnPlayerModArmorWeaponEvent**>(array.data)[i], key)) {
+    for (uint32_t i = aiStartIndex; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkBGSOnPlayerModArmorWeaponEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -6584,11 +6584,11 @@ struct BSTEventSinkBGSOnPlayerModArmorWeaponEventPtrArray : BSTArrayHeapAllocato
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find_BSTEventSink_BGSOnPlayerModArmorWeaponEvent(BSTEventSinkBGSOnPlayerModArmorWeaponEventPtrArray& array, BSTEventSinkBGSOnPlayerModArmorWeaponEvent*& key)
+uint32_t Find_BSTEventSink_BGSOnPlayerModArmorWeaponEvent(BSTEventSinkBGSOnPlayerModArmorWeaponEventPtrArray& arArray, BSTEventSinkBGSOnPlayerModArmorWeaponEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkBGSOnPlayerModArmorWeaponEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkBGSOnPlayerModArmorWeaponEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -6611,11 +6611,11 @@ struct BSTEventSinkBGSOnPlayerModRobotEventEqualFunctor {
 
 // Find<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item from start on that equal() matches with key, or -1.
-uint32_t Find_BGSOnPlayerModRobotEvent_ArrayEqualFunctor(BSTEventSinkBGSOnPlayerModRobotEventPtrArray& array, BSTEventSinkBGSOnPlayerModRobotEvent*& key, uint32_t start, BSTEventSinkBGSOnPlayerModRobotEventEqualFunctor& equal)
+uint32_t Find_BGSOnPlayerModRobotEvent_ArrayEqualFunctor(BSTEventSinkBGSOnPlayerModRobotEventPtrArray& arArray, BSTEventSinkBGSOnPlayerModRobotEvent*& arValue, uint32_t aiStartIndex, BSTEventSinkBGSOnPlayerModRobotEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = start; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkBGSOnPlayerModRobotEvent**>(array.data)[i], key)) {
+    for (uint32_t i = aiStartIndex; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkBGSOnPlayerModRobotEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -6633,11 +6633,11 @@ struct BSTEventSinkBGSOnPlayerModRobotEventPtrArray : BSTArrayHeapAllocator, BST
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find_BSTEventSink_BGSOnPlayerModRobotEvent(BSTEventSinkBGSOnPlayerModRobotEventPtrArray& array, BSTEventSinkBGSOnPlayerModRobotEvent*& key)
+uint32_t Find_BSTEventSink_BGSOnPlayerModRobotEvent(BSTEventSinkBGSOnPlayerModRobotEventPtrArray& arArray, BSTEventSinkBGSOnPlayerModRobotEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkBGSOnPlayerModRobotEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkBGSOnPlayerModRobotEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -6660,11 +6660,11 @@ struct BSTEventSinkBGSOnPlayerSwimmingEventEqualFunctor {
 
 // Find<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item from start on that equal() matches with key, or -1.
-uint32_t Find_BGSOnPlayerSwimmingEvent_ArrayEqualFunctor(BSTEventSinkBGSOnPlayerSwimmingEventPtrArray& array, BSTEventSinkBGSOnPlayerSwimmingEvent*& key, uint32_t start, BSTEventSinkBGSOnPlayerSwimmingEventEqualFunctor& equal)
+uint32_t Find_BGSOnPlayerSwimmingEvent_ArrayEqualFunctor(BSTEventSinkBGSOnPlayerSwimmingEventPtrArray& arArray, BSTEventSinkBGSOnPlayerSwimmingEvent*& arValue, uint32_t aiStartIndex, BSTEventSinkBGSOnPlayerSwimmingEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = start; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkBGSOnPlayerSwimmingEvent**>(array.data)[i], key)) {
+    for (uint32_t i = aiStartIndex; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkBGSOnPlayerSwimmingEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -6682,11 +6682,11 @@ struct BSTEventSinkBGSOnPlayerSwimmingEventPtrArray : BSTArrayHeapAllocator, BST
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find_BSTEventSink_BGSOnPlayerSwimmingEvent(BSTEventSinkBGSOnPlayerSwimmingEventPtrArray& array, BSTEventSinkBGSOnPlayerSwimmingEvent*& key)
+uint32_t Find_BSTEventSink_BGSOnPlayerSwimmingEvent(BSTEventSinkBGSOnPlayerSwimmingEventPtrArray& arArray, BSTEventSinkBGSOnPlayerSwimmingEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkBGSOnPlayerSwimmingEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkBGSOnPlayerSwimmingEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -6709,11 +6709,11 @@ struct BSTEventSinkBGSOnPlayerUseWorkBenchEventEqualFunctor {
 
 // Find<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item from start on that equal() matches with key, or -1.
-uint32_t Find_BGSOnPlayerUseWorkBenchEvent_ArrayEqualFunctor(BSTEventSinkBGSOnPlayerUseWorkBenchEventPtrArray& array, BSTEventSinkBGSOnPlayerUseWorkBenchEvent*& key, uint32_t start, BSTEventSinkBGSOnPlayerUseWorkBenchEventEqualFunctor& equal)
+uint32_t Find_BGSOnPlayerUseWorkBenchEvent_ArrayEqualFunctor(BSTEventSinkBGSOnPlayerUseWorkBenchEventPtrArray& arArray, BSTEventSinkBGSOnPlayerUseWorkBenchEvent*& arValue, uint32_t aiStartIndex, BSTEventSinkBGSOnPlayerUseWorkBenchEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = start; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkBGSOnPlayerUseWorkBenchEvent**>(array.data)[i], key)) {
+    for (uint32_t i = aiStartIndex; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkBGSOnPlayerUseWorkBenchEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -6731,11 +6731,11 @@ struct BSTEventSinkBGSOnPlayerUseWorkBenchEventPtrArray : BSTArrayHeapAllocator,
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find_BSTEventSink_BGSOnPlayerUseWorkBenchEvent(BSTEventSinkBGSOnPlayerUseWorkBenchEventPtrArray& array, BSTEventSinkBGSOnPlayerUseWorkBenchEvent*& key)
+uint32_t Find_BSTEventSink_BGSOnPlayerUseWorkBenchEvent(BSTEventSinkBGSOnPlayerUseWorkBenchEventPtrArray& arArray, BSTEventSinkBGSOnPlayerUseWorkBenchEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkBGSOnPlayerUseWorkBenchEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkBGSOnPlayerUseWorkBenchEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -6758,11 +6758,11 @@ struct BSTEventSinkBGSOnSpeechChallengeAvailableEqualFunctor {
 
 // Find<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item from start on that equal() matches with key, or -1.
-uint32_t Find_BGSOnSpeechChallengeAvailable_ArrayEqualFunctor(BSTEventSinkBGSOnSpeechChallengeAvailablePtrArray& array, BSTEventSinkBGSOnSpeechChallengeAvailable*& key, uint32_t start, BSTEventSinkBGSOnSpeechChallengeAvailableEqualFunctor& equal)
+uint32_t Find_BGSOnSpeechChallengeAvailable_ArrayEqualFunctor(BSTEventSinkBGSOnSpeechChallengeAvailablePtrArray& arArray, BSTEventSinkBGSOnSpeechChallengeAvailable*& arValue, uint32_t aiStartIndex, BSTEventSinkBGSOnSpeechChallengeAvailableEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = start; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkBGSOnSpeechChallengeAvailable**>(array.data)[i], key)) {
+    for (uint32_t i = aiStartIndex; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkBGSOnSpeechChallengeAvailable**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -6780,11 +6780,11 @@ struct BSTEventSinkBGSOnSpeechChallengeAvailablePtrArray : BSTArrayHeapAllocator
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find_BSTEventSink_BGSOnSpeechChallengeAvailable(BSTEventSinkBGSOnSpeechChallengeAvailablePtrArray& array, BSTEventSinkBGSOnSpeechChallengeAvailable*& key)
+uint32_t Find_BSTEventSink_BGSOnSpeechChallengeAvailable(BSTEventSinkBGSOnSpeechChallengeAvailablePtrArray& arArray, BSTEventSinkBGSOnSpeechChallengeAvailable*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkBGSOnSpeechChallengeAvailable**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkBGSOnSpeechChallengeAvailable**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -6807,11 +6807,11 @@ struct BSTEventSinkBGSRadiationDamageEventEqualFunctor {
 
 // Find<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item from start on that equal() matches with key, or -1.
-uint32_t Find_BGSRadiationDamageEvent_ArrayEqualFunctor(BSTEventSinkBGSRadiationDamageEventPtrArray& array, BSTEventSinkBGSRadiationDamageEvent*& key, uint32_t start, BSTEventSinkBGSRadiationDamageEventEqualFunctor& equal)
+uint32_t Find_BGSRadiationDamageEvent_ArrayEqualFunctor(BSTEventSinkBGSRadiationDamageEventPtrArray& arArray, BSTEventSinkBGSRadiationDamageEvent*& arValue, uint32_t aiStartIndex, BSTEventSinkBGSRadiationDamageEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = start; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkBGSRadiationDamageEvent**>(array.data)[i], key)) {
+    for (uint32_t i = aiStartIndex; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkBGSRadiationDamageEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -6829,11 +6829,11 @@ struct BSTEventSinkBGSRadiationDamageEventPtrArray : BSTArrayHeapAllocator, BSTA
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find_BSTEventSink_BGSRadiationDamageEvent(BSTEventSinkBGSRadiationDamageEventPtrArray& array, BSTEventSinkBGSRadiationDamageEvent*& key)
+uint32_t Find_BSTEventSink_BGSRadiationDamageEvent(BSTEventSinkBGSRadiationDamageEventPtrArray& arArray, BSTEventSinkBGSRadiationDamageEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkBGSRadiationDamageEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkBGSRadiationDamageEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -6856,11 +6856,11 @@ struct BSTEventSinkHolotapeChatterEventEqualFunctor {
 
 // Find<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item from start on that equal() matches with key, or -1.
-uint32_t Find_HolotapeChatterEvent_ArrayEqualFunctor(BSTEventSinkHolotapeChatterEventPtrArray& array, BSTEventSinkHolotapeChatterEvent*& key, uint32_t start, BSTEventSinkHolotapeChatterEventEqualFunctor& equal)
+uint32_t Find_HolotapeChatterEvent_ArrayEqualFunctor(BSTEventSinkHolotapeChatterEventPtrArray& arArray, BSTEventSinkHolotapeChatterEvent*& arValue, uint32_t aiStartIndex, BSTEventSinkHolotapeChatterEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = start; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkHolotapeChatterEvent**>(array.data)[i], key)) {
+    for (uint32_t i = aiStartIndex; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkHolotapeChatterEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -6878,11 +6878,11 @@ struct BSTEventSinkHolotapeChatterEventPtrArray : BSTArrayHeapAllocator, BSTArra
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find_BSTEventSink_HolotapeChatterEvent(BSTEventSinkHolotapeChatterEventPtrArray& array, BSTEventSinkHolotapeChatterEvent*& key)
+uint32_t Find_BSTEventSink_HolotapeChatterEvent(BSTEventSinkHolotapeChatterEventPtrArray& arArray, BSTEventSinkHolotapeChatterEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkHolotapeChatterEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkHolotapeChatterEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -6905,11 +6905,11 @@ struct BSTEventSinkHolotapePlayEventEqualFunctor {
 
 // Find<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item from start on that equal() matches with key, or -1.
-uint32_t Find_HolotapePlayEvent_ArrayEqualFunctor(BSTEventSinkHolotapePlayEventPtrArray& array, BSTEventSinkHolotapePlayEvent*& key, uint32_t start, BSTEventSinkHolotapePlayEventEqualFunctor& equal)
+uint32_t Find_HolotapePlayEvent_ArrayEqualFunctor(BSTEventSinkHolotapePlayEventPtrArray& arArray, BSTEventSinkHolotapePlayEvent*& arValue, uint32_t aiStartIndex, BSTEventSinkHolotapePlayEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = start; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkHolotapePlayEvent**>(array.data)[i], key)) {
+    for (uint32_t i = aiStartIndex; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkHolotapePlayEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -6927,11 +6927,11 @@ struct BSTEventSinkHolotapePlayEventPtrArray : BSTArrayHeapAllocator, BSTArrayBa
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find_BSTEventSink_HolotapePlayEvent(BSTEventSinkHolotapePlayEventPtrArray& array, BSTEventSinkHolotapePlayEvent*& key)
+uint32_t Find_BSTEventSink_HolotapePlayEvent(BSTEventSinkHolotapePlayEventPtrArray& arArray, BSTEventSinkHolotapePlayEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkHolotapePlayEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkHolotapePlayEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -6954,11 +6954,11 @@ struct BSTEventSinkTESActivateEventEqualFunctor {
 
 // Find<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item from start on that equal() matches with key, or -1.
-uint32_t Find_TESActivateEvent_ArrayEqualFunctor(BSTEventSinkTESActivateEventPtrArray& array, BSTEventSinkTESActivateEvent*& key, uint32_t start, BSTEventSinkTESActivateEventEqualFunctor& equal)
+uint32_t Find_TESActivateEvent_ArrayEqualFunctor(BSTEventSinkTESActivateEventPtrArray& arArray, BSTEventSinkTESActivateEvent*& arValue, uint32_t aiStartIndex, BSTEventSinkTESActivateEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = start; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESActivateEvent**>(array.data)[i], key)) {
+    for (uint32_t i = aiStartIndex; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESActivateEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -6976,11 +6976,11 @@ struct BSTEventSinkTESActivateEventPtrArray : BSTArrayHeapAllocator, BSTArrayBas
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find_BSTEventSink_TESActivateEvent(BSTEventSinkTESActivateEventPtrArray& array, BSTEventSinkTESActivateEvent*& key)
+uint32_t Find_BSTEventSink_TESActivateEvent(BSTEventSinkTESActivateEventPtrArray& arArray, BSTEventSinkTESActivateEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESActivateEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESActivateEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -7003,11 +7003,11 @@ struct BSTEventSinkTESActiveEffectApplyRemoveEventEqualFunctor {
 
 // Find<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item from start on that equal() matches with key, or -1.
-uint32_t Find_TESActiveEffectApplyRemoveEvent_ArrayEqualFunctor(BSTEventSinkTESActiveEffectApplyRemoveEventPtrArray& array, BSTEventSinkTESActiveEffectApplyRemoveEvent*& key, uint32_t start, BSTEventSinkTESActiveEffectApplyRemoveEventEqualFunctor& equal)
+uint32_t Find_TESActiveEffectApplyRemoveEvent_ArrayEqualFunctor(BSTEventSinkTESActiveEffectApplyRemoveEventPtrArray& arArray, BSTEventSinkTESActiveEffectApplyRemoveEvent*& arValue, uint32_t aiStartIndex, BSTEventSinkTESActiveEffectApplyRemoveEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = start; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESActiveEffectApplyRemoveEvent**>(array.data)[i], key)) {
+    for (uint32_t i = aiStartIndex; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESActiveEffectApplyRemoveEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -7025,11 +7025,11 @@ struct BSTEventSinkTESActiveEffectApplyRemoveEventPtrArray : BSTArrayHeapAllocat
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find_BSTEventSink_TESActiveEffectApplyRemoveEvent(BSTEventSinkTESActiveEffectApplyRemoveEventPtrArray& array, BSTEventSinkTESActiveEffectApplyRemoveEvent*& key)
+uint32_t Find_BSTEventSink_TESActiveEffectApplyRemoveEvent(BSTEventSinkTESActiveEffectApplyRemoveEventPtrArray& arArray, BSTEventSinkTESActiveEffectApplyRemoveEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESActiveEffectApplyRemoveEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESActiveEffectApplyRemoveEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -7052,11 +7052,11 @@ struct BSTEventSinkTESActorLocationChangeEventEqualFunctor {
 
 // Find<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item from start on that equal() matches with key, or -1.
-uint32_t Find_TESActorLocationChangeEvent_ArrayEqualFunctor(BSTEventSinkTESActorLocationChangeEventPtrArray& array, BSTEventSinkTESActorLocationChangeEvent*& key, uint32_t start, BSTEventSinkTESActorLocationChangeEventEqualFunctor& equal)
+uint32_t Find_TESActorLocationChangeEvent_ArrayEqualFunctor(BSTEventSinkTESActorLocationChangeEventPtrArray& arArray, BSTEventSinkTESActorLocationChangeEvent*& arValue, uint32_t aiStartIndex, BSTEventSinkTESActorLocationChangeEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = start; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESActorLocationChangeEvent**>(array.data)[i], key)) {
+    for (uint32_t i = aiStartIndex; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESActorLocationChangeEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -7074,11 +7074,11 @@ struct BSTEventSinkTESActorLocationChangeEventPtrArray : BSTArrayHeapAllocator, 
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find_BSTEventSink_TESActorLocationChangeEvent(BSTEventSinkTESActorLocationChangeEventPtrArray& array, BSTEventSinkTESActorLocationChangeEvent*& key)
+uint32_t Find_BSTEventSink_TESActorLocationChangeEvent(BSTEventSinkTESActorLocationChangeEventPtrArray& arArray, BSTEventSinkTESActorLocationChangeEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESActorLocationChangeEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESActorLocationChangeEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -7101,11 +7101,11 @@ struct BSTEventSinkTESBookReadEventEqualFunctor {
 
 // Find<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item from start on that equal() matches with key, or -1.
-uint32_t Find_TESBookReadEvent_ArrayEqualFunctor(BSTEventSinkTESBookReadEventPtrArray& array, BSTEventSinkTESBookReadEvent*& key, uint32_t start, BSTEventSinkTESBookReadEventEqualFunctor& equal)
+uint32_t Find_TESBookReadEvent_ArrayEqualFunctor(BSTEventSinkTESBookReadEventPtrArray& arArray, BSTEventSinkTESBookReadEvent*& arValue, uint32_t aiStartIndex, BSTEventSinkTESBookReadEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = start; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESBookReadEvent**>(array.data)[i], key)) {
+    for (uint32_t i = aiStartIndex; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESBookReadEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -7123,11 +7123,11 @@ struct BSTEventSinkTESBookReadEventPtrArray : BSTArrayHeapAllocator, BSTArrayBas
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find_BSTEventSink_TESBookReadEvent(BSTEventSinkTESBookReadEventPtrArray& array, BSTEventSinkTESBookReadEvent*& key)
+uint32_t Find_BSTEventSink_TESBookReadEvent(BSTEventSinkTESBookReadEventPtrArray& arArray, BSTEventSinkTESBookReadEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESBookReadEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESBookReadEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -7150,11 +7150,11 @@ struct BSTEventSinkTESCellAttachDetachEventEqualFunctor {
 
 // Find<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item from start on that equal() matches with key, or -1.
-uint32_t Find_TESCellAttachDetachEvent_ArrayEqualFunctor(BSTEventSinkTESCellAttachDetachEventPtrArray& array, BSTEventSinkTESCellAttachDetachEvent*& key, uint32_t start, BSTEventSinkTESCellAttachDetachEventEqualFunctor& equal)
+uint32_t Find_TESCellAttachDetachEvent_ArrayEqualFunctor(BSTEventSinkTESCellAttachDetachEventPtrArray& arArray, BSTEventSinkTESCellAttachDetachEvent*& arValue, uint32_t aiStartIndex, BSTEventSinkTESCellAttachDetachEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = start; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESCellAttachDetachEvent**>(array.data)[i], key)) {
+    for (uint32_t i = aiStartIndex; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESCellAttachDetachEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -7172,11 +7172,11 @@ struct BSTEventSinkTESCellAttachDetachEventPtrArray : BSTArrayHeapAllocator, BST
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find_BSTEventSink_TESCellAttachDetachEvent(BSTEventSinkTESCellAttachDetachEventPtrArray& array, BSTEventSinkTESCellAttachDetachEvent*& key)
+uint32_t Find_BSTEventSink_TESCellAttachDetachEvent(BSTEventSinkTESCellAttachDetachEventPtrArray& arArray, BSTEventSinkTESCellAttachDetachEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESCellAttachDetachEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESCellAttachDetachEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -7199,11 +7199,11 @@ struct BSTEventSinkTESCellFullyLoadedEventEqualFunctor {
 
 // Find<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item from start on that equal() matches with key, or -1.
-uint32_t Find_TESCellFullyLoadedEvent_ArrayEqualFunctor(BSTEventSinkTESCellFullyLoadedEventPtrArray& array, BSTEventSinkTESCellFullyLoadedEvent*& key, uint32_t start, BSTEventSinkTESCellFullyLoadedEventEqualFunctor& equal)
+uint32_t Find_TESCellFullyLoadedEvent_ArrayEqualFunctor(BSTEventSinkTESCellFullyLoadedEventPtrArray& arArray, BSTEventSinkTESCellFullyLoadedEvent*& arValue, uint32_t aiStartIndex, BSTEventSinkTESCellFullyLoadedEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = start; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESCellFullyLoadedEvent**>(array.data)[i], key)) {
+    for (uint32_t i = aiStartIndex; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESCellFullyLoadedEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -7221,11 +7221,11 @@ struct BSTEventSinkTESCellFullyLoadedEventPtrArray : BSTArrayHeapAllocator, BSTA
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find_BSTEventSink_TESCellFullyLoadedEvent(BSTEventSinkTESCellFullyLoadedEventPtrArray& array, BSTEventSinkTESCellFullyLoadedEvent*& key)
+uint32_t Find_BSTEventSink_TESCellFullyLoadedEvent(BSTEventSinkTESCellFullyLoadedEventPtrArray& arArray, BSTEventSinkTESCellFullyLoadedEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESCellFullyLoadedEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESCellFullyLoadedEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -7248,11 +7248,11 @@ struct BSTEventSinkTESCellReadyToApplyDecalsEventEqualFunctor {
 
 // Find<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item from start on that equal() matches with key, or -1.
-uint32_t Find_TESCellReadyToApplyDecalsEvent_ArrayEqualFunctor(BSTEventSinkTESCellReadyToApplyDecalsEventPtrArray& array, BSTEventSinkTESCellReadyToApplyDecalsEvent*& key, uint32_t start, BSTEventSinkTESCellReadyToApplyDecalsEventEqualFunctor& equal)
+uint32_t Find_TESCellReadyToApplyDecalsEvent_ArrayEqualFunctor(BSTEventSinkTESCellReadyToApplyDecalsEventPtrArray& arArray, BSTEventSinkTESCellReadyToApplyDecalsEvent*& arValue, uint32_t aiStartIndex, BSTEventSinkTESCellReadyToApplyDecalsEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = start; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESCellReadyToApplyDecalsEvent**>(array.data)[i], key)) {
+    for (uint32_t i = aiStartIndex; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESCellReadyToApplyDecalsEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -7270,11 +7270,11 @@ struct BSTEventSinkTESCellReadyToApplyDecalsEventPtrArray : BSTArrayHeapAllocato
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find_BSTEventSink_TESCellReadyToApplyDecalsEvent(BSTEventSinkTESCellReadyToApplyDecalsEventPtrArray& array, BSTEventSinkTESCellReadyToApplyDecalsEvent*& key)
+uint32_t Find_BSTEventSink_TESCellReadyToApplyDecalsEvent(BSTEventSinkTESCellReadyToApplyDecalsEventPtrArray& arArray, BSTEventSinkTESCellReadyToApplyDecalsEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESCellReadyToApplyDecalsEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESCellReadyToApplyDecalsEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -7297,11 +7297,11 @@ struct BSTEventSinkTESCombatEventEqualFunctor {
 
 // Find<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item from start on that equal() matches with key, or -1.
-uint32_t Find_TESCombatEvent_ArrayEqualFunctor(BSTEventSinkTESCombatEventPtrArray& array, BSTEventSinkTESCombatEvent*& key, uint32_t start, BSTEventSinkTESCombatEventEqualFunctor& equal)
+uint32_t Find_TESCombatEvent_ArrayEqualFunctor(BSTEventSinkTESCombatEventPtrArray& arArray, BSTEventSinkTESCombatEvent*& arValue, uint32_t aiStartIndex, BSTEventSinkTESCombatEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = start; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESCombatEvent**>(array.data)[i], key)) {
+    for (uint32_t i = aiStartIndex; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESCombatEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -7319,11 +7319,11 @@ struct BSTEventSinkTESCombatEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase 
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find_BSTEventSink_TESCombatEvent(BSTEventSinkTESCombatEventPtrArray& array, BSTEventSinkTESCombatEvent*& key)
+uint32_t Find_BSTEventSink_TESCombatEvent(BSTEventSinkTESCombatEventPtrArray& arArray, BSTEventSinkTESCombatEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESCombatEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESCombatEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -7346,11 +7346,11 @@ struct BSTEventSinkTESCommandModeCompleteCommandEventEqualFunctor {
 
 // Find<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item from start on that equal() matches with key, or -1.
-uint32_t Find_TESCommandModeCompleteCommandEvent_ArrayEqualFunctor(BSTEventSinkTESCommandModeCompleteCommandEventPtrArray& array, BSTEventSinkTESCommandModeCompleteCommandEvent*& key, uint32_t start, BSTEventSinkTESCommandModeCompleteCommandEventEqualFunctor& equal)
+uint32_t Find_TESCommandModeCompleteCommandEvent_ArrayEqualFunctor(BSTEventSinkTESCommandModeCompleteCommandEventPtrArray& arArray, BSTEventSinkTESCommandModeCompleteCommandEvent*& arValue, uint32_t aiStartIndex, BSTEventSinkTESCommandModeCompleteCommandEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = start; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESCommandModeCompleteCommandEvent**>(array.data)[i], key)) {
+    for (uint32_t i = aiStartIndex; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESCommandModeCompleteCommandEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -7368,11 +7368,11 @@ struct BSTEventSinkTESCommandModeCompleteCommandEventPtrArray : BSTArrayHeapAllo
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find_BSTEventSink_TESCommandModeCompleteCommandEvent(BSTEventSinkTESCommandModeCompleteCommandEventPtrArray& array, BSTEventSinkTESCommandModeCompleteCommandEvent*& key)
+uint32_t Find_BSTEventSink_TESCommandModeCompleteCommandEvent(BSTEventSinkTESCommandModeCompleteCommandEventPtrArray& arArray, BSTEventSinkTESCommandModeCompleteCommandEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESCommandModeCompleteCommandEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESCommandModeCompleteCommandEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -7395,11 +7395,11 @@ struct BSTEventSinkTESCommandModeEnterEventEqualFunctor {
 
 // Find<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item from start on that equal() matches with key, or -1.
-uint32_t Find_TESCommandModeEnterEvent_ArrayEqualFunctor(BSTEventSinkTESCommandModeEnterEventPtrArray& array, BSTEventSinkTESCommandModeEnterEvent*& key, uint32_t start, BSTEventSinkTESCommandModeEnterEventEqualFunctor& equal)
+uint32_t Find_TESCommandModeEnterEvent_ArrayEqualFunctor(BSTEventSinkTESCommandModeEnterEventPtrArray& arArray, BSTEventSinkTESCommandModeEnterEvent*& arValue, uint32_t aiStartIndex, BSTEventSinkTESCommandModeEnterEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = start; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESCommandModeEnterEvent**>(array.data)[i], key)) {
+    for (uint32_t i = aiStartIndex; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESCommandModeEnterEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -7417,11 +7417,11 @@ struct BSTEventSinkTESCommandModeEnterEventPtrArray : BSTArrayHeapAllocator, BST
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find_BSTEventSink_TESCommandModeEnterEvent(BSTEventSinkTESCommandModeEnterEventPtrArray& array, BSTEventSinkTESCommandModeEnterEvent*& key)
+uint32_t Find_BSTEventSink_TESCommandModeEnterEvent(BSTEventSinkTESCommandModeEnterEventPtrArray& arArray, BSTEventSinkTESCommandModeEnterEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESCommandModeEnterEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESCommandModeEnterEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -7444,11 +7444,11 @@ struct BSTEventSinkTESCommandModeExitEventEqualFunctor {
 
 // Find<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item from start on that equal() matches with key, or -1.
-uint32_t Find_TESCommandModeExitEvent_ArrayEqualFunctor(BSTEventSinkTESCommandModeExitEventPtrArray& array, BSTEventSinkTESCommandModeExitEvent*& key, uint32_t start, BSTEventSinkTESCommandModeExitEventEqualFunctor& equal)
+uint32_t Find_TESCommandModeExitEvent_ArrayEqualFunctor(BSTEventSinkTESCommandModeExitEventPtrArray& arArray, BSTEventSinkTESCommandModeExitEvent*& arValue, uint32_t aiStartIndex, BSTEventSinkTESCommandModeExitEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = start; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESCommandModeExitEvent**>(array.data)[i], key)) {
+    for (uint32_t i = aiStartIndex; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESCommandModeExitEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -7466,11 +7466,11 @@ struct BSTEventSinkTESCommandModeExitEventPtrArray : BSTArrayHeapAllocator, BSTA
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find_BSTEventSink_TESCommandModeExitEvent(BSTEventSinkTESCommandModeExitEventPtrArray& array, BSTEventSinkTESCommandModeExitEvent*& key)
+uint32_t Find_BSTEventSink_TESCommandModeExitEvent(BSTEventSinkTESCommandModeExitEventPtrArray& arArray, BSTEventSinkTESCommandModeExitEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESCommandModeExitEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESCommandModeExitEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -7493,11 +7493,11 @@ struct BSTEventSinkTESCommandModeGiveCommandEventEqualFunctor {
 
 // Find<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item from start on that equal() matches with key, or -1.
-uint32_t Find_TESCommandModeGiveCommandEvent_ArrayEqualFunctor(BSTEventSinkTESCommandModeGiveCommandEventPtrArray& array, BSTEventSinkTESCommandModeGiveCommandEvent*& key, uint32_t start, BSTEventSinkTESCommandModeGiveCommandEventEqualFunctor& equal)
+uint32_t Find_TESCommandModeGiveCommandEvent_ArrayEqualFunctor(BSTEventSinkTESCommandModeGiveCommandEventPtrArray& arArray, BSTEventSinkTESCommandModeGiveCommandEvent*& arValue, uint32_t aiStartIndex, BSTEventSinkTESCommandModeGiveCommandEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = start; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESCommandModeGiveCommandEvent**>(array.data)[i], key)) {
+    for (uint32_t i = aiStartIndex; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESCommandModeGiveCommandEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -7515,11 +7515,11 @@ struct BSTEventSinkTESCommandModeGiveCommandEventPtrArray : BSTArrayHeapAllocato
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find_BSTEventSink_TESCommandModeGiveCommandEvent(BSTEventSinkTESCommandModeGiveCommandEventPtrArray& array, BSTEventSinkTESCommandModeGiveCommandEvent*& key)
+uint32_t Find_BSTEventSink_TESCommandModeGiveCommandEvent(BSTEventSinkTESCommandModeGiveCommandEventPtrArray& arArray, BSTEventSinkTESCommandModeGiveCommandEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESCommandModeGiveCommandEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESCommandModeGiveCommandEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -7542,11 +7542,11 @@ struct BSTEventSinkTESConsciousnessEventEqualFunctor {
 
 // Find<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item from start on that equal() matches with key, or -1.
-uint32_t Find_TESConsciousnessEvent_ArrayEqualFunctor(BSTEventSinkTESConsciousnessEventPtrArray& array, BSTEventSinkTESConsciousnessEvent*& key, uint32_t start, BSTEventSinkTESConsciousnessEventEqualFunctor& equal)
+uint32_t Find_TESConsciousnessEvent_ArrayEqualFunctor(BSTEventSinkTESConsciousnessEventPtrArray& arArray, BSTEventSinkTESConsciousnessEvent*& arValue, uint32_t aiStartIndex, BSTEventSinkTESConsciousnessEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = start; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESConsciousnessEvent**>(array.data)[i], key)) {
+    for (uint32_t i = aiStartIndex; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESConsciousnessEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -7564,11 +7564,11 @@ struct BSTEventSinkTESConsciousnessEventPtrArray : BSTArrayHeapAllocator, BSTArr
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find_BSTEventSink_TESConsciousnessEvent(BSTEventSinkTESConsciousnessEventPtrArray& array, BSTEventSinkTESConsciousnessEvent*& key)
+uint32_t Find_BSTEventSink_TESConsciousnessEvent(BSTEventSinkTESConsciousnessEventPtrArray& arArray, BSTEventSinkTESConsciousnessEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESConsciousnessEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESConsciousnessEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -7591,11 +7591,11 @@ struct BSTEventSinkTESContainerChangedEventEqualFunctor {
 
 // Find<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item from start on that equal() matches with key, or -1.
-uint32_t Find_TESContainerChangedEvent_ArrayEqualFunctor(BSTEventSinkTESContainerChangedEventPtrArray& array, BSTEventSinkTESContainerChangedEvent*& key, uint32_t start, BSTEventSinkTESContainerChangedEventEqualFunctor& equal)
+uint32_t Find_TESContainerChangedEvent_ArrayEqualFunctor(BSTEventSinkTESContainerChangedEventPtrArray& arArray, BSTEventSinkTESContainerChangedEvent*& arValue, uint32_t aiStartIndex, BSTEventSinkTESContainerChangedEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = start; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESContainerChangedEvent**>(array.data)[i], key)) {
+    for (uint32_t i = aiStartIndex; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESContainerChangedEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -7613,11 +7613,11 @@ struct BSTEventSinkTESContainerChangedEventPtrArray : BSTArrayHeapAllocator, BST
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find_BSTEventSink_TESContainerChangedEvent(BSTEventSinkTESContainerChangedEventPtrArray& array, BSTEventSinkTESContainerChangedEvent*& key)
+uint32_t Find_BSTEventSink_TESContainerChangedEvent(BSTEventSinkTESContainerChangedEventPtrArray& arArray, BSTEventSinkTESContainerChangedEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESContainerChangedEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESContainerChangedEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -7640,11 +7640,11 @@ struct BSTEventSinkTESDeathEventEqualFunctor {
 
 // Find<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item from start on that equal() matches with key, or -1.
-uint32_t Find_TESDeathEvent_ArrayEqualFunctor(BSTEventSinkTESDeathEventPtrArray& array, BSTEventSinkTESDeathEvent*& key, uint32_t start, BSTEventSinkTESDeathEventEqualFunctor& equal)
+uint32_t Find_TESDeathEvent_ArrayEqualFunctor(BSTEventSinkTESDeathEventPtrArray& arArray, BSTEventSinkTESDeathEvent*& arValue, uint32_t aiStartIndex, BSTEventSinkTESDeathEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = start; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESDeathEvent**>(array.data)[i], key)) {
+    for (uint32_t i = aiStartIndex; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESDeathEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -7662,11 +7662,11 @@ struct BSTEventSinkTESDeathEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find_BSTEventSink_TESDeathEvent(BSTEventSinkTESDeathEventPtrArray& array, BSTEventSinkTESDeathEvent*& key)
+uint32_t Find_BSTEventSink_TESDeathEvent(BSTEventSinkTESDeathEventPtrArray& arArray, BSTEventSinkTESDeathEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESDeathEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESDeathEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -7689,11 +7689,11 @@ struct BSTEventSinkTESDeferredKillEventEqualFunctor {
 
 // Find<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item from start on that equal() matches with key, or -1.
-uint32_t Find_TESDeferredKillEvent_ArrayEqualFunctor(BSTEventSinkTESDeferredKillEventPtrArray& array, BSTEventSinkTESDeferredKillEvent*& key, uint32_t start, BSTEventSinkTESDeferredKillEventEqualFunctor& equal)
+uint32_t Find_TESDeferredKillEvent_ArrayEqualFunctor(BSTEventSinkTESDeferredKillEventPtrArray& arArray, BSTEventSinkTESDeferredKillEvent*& arValue, uint32_t aiStartIndex, BSTEventSinkTESDeferredKillEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = start; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESDeferredKillEvent**>(array.data)[i], key)) {
+    for (uint32_t i = aiStartIndex; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESDeferredKillEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -7711,11 +7711,11 @@ struct BSTEventSinkTESDeferredKillEventPtrArray : BSTArrayHeapAllocator, BSTArra
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find_BSTEventSink_TESDeferredKillEvent(BSTEventSinkTESDeferredKillEventPtrArray& array, BSTEventSinkTESDeferredKillEvent*& key)
+uint32_t Find_BSTEventSink_TESDeferredKillEvent(BSTEventSinkTESDeferredKillEventPtrArray& arArray, BSTEventSinkTESDeferredKillEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESDeferredKillEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESDeferredKillEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -7738,11 +7738,11 @@ struct BSTEventSinkTESDestructionStageChangedEventEqualFunctor {
 
 // Find<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item from start on that equal() matches with key, or -1.
-uint32_t Find_TESDestructionStageChangedEvent_ArrayEqualFunctor(BSTEventSinkTESDestructionStageChangedEventPtrArray& array, BSTEventSinkTESDestructionStageChangedEvent*& key, uint32_t start, BSTEventSinkTESDestructionStageChangedEventEqualFunctor& equal)
+uint32_t Find_TESDestructionStageChangedEvent_ArrayEqualFunctor(BSTEventSinkTESDestructionStageChangedEventPtrArray& arArray, BSTEventSinkTESDestructionStageChangedEvent*& arValue, uint32_t aiStartIndex, BSTEventSinkTESDestructionStageChangedEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = start; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESDestructionStageChangedEvent**>(array.data)[i], key)) {
+    for (uint32_t i = aiStartIndex; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESDestructionStageChangedEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -7760,11 +7760,11 @@ struct BSTEventSinkTESDestructionStageChangedEventPtrArray : BSTArrayHeapAllocat
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find_BSTEventSink_TESDestructionStageChangedEvent(BSTEventSinkTESDestructionStageChangedEventPtrArray& array, BSTEventSinkTESDestructionStageChangedEvent*& key)
+uint32_t Find_BSTEventSink_TESDestructionStageChangedEvent(BSTEventSinkTESDestructionStageChangedEventPtrArray& arArray, BSTEventSinkTESDestructionStageChangedEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESDestructionStageChangedEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESDestructionStageChangedEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -7787,11 +7787,11 @@ struct BSTEventSinkTESEnterBleedoutEventEqualFunctor {
 
 // Find<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item from start on that equal() matches with key, or -1.
-uint32_t Find_TESEnterBleedoutEvent_ArrayEqualFunctor(BSTEventSinkTESEnterBleedoutEventPtrArray& array, BSTEventSinkTESEnterBleedoutEvent*& key, uint32_t start, BSTEventSinkTESEnterBleedoutEventEqualFunctor& equal)
+uint32_t Find_TESEnterBleedoutEvent_ArrayEqualFunctor(BSTEventSinkTESEnterBleedoutEventPtrArray& arArray, BSTEventSinkTESEnterBleedoutEvent*& arValue, uint32_t aiStartIndex, BSTEventSinkTESEnterBleedoutEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = start; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESEnterBleedoutEvent**>(array.data)[i], key)) {
+    for (uint32_t i = aiStartIndex; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESEnterBleedoutEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -7809,11 +7809,11 @@ struct BSTEventSinkTESEnterBleedoutEventPtrArray : BSTArrayHeapAllocator, BSTArr
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find_BSTEventSink_TESEnterBleedoutEvent(BSTEventSinkTESEnterBleedoutEventPtrArray& array, BSTEventSinkTESEnterBleedoutEvent*& key)
+uint32_t Find_BSTEventSink_TESEnterBleedoutEvent(BSTEventSinkTESEnterBleedoutEventPtrArray& arArray, BSTEventSinkTESEnterBleedoutEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESEnterBleedoutEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESEnterBleedoutEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -7836,11 +7836,11 @@ struct BSTEventSinkTESEnterSneakingEventEqualFunctor {
 
 // Find<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item from start on that equal() matches with key, or -1.
-uint32_t Find_TESEnterSneakingEvent_ArrayEqualFunctor(BSTEventSinkTESEnterSneakingEventPtrArray& array, BSTEventSinkTESEnterSneakingEvent*& key, uint32_t start, BSTEventSinkTESEnterSneakingEventEqualFunctor& equal)
+uint32_t Find_TESEnterSneakingEvent_ArrayEqualFunctor(BSTEventSinkTESEnterSneakingEventPtrArray& arArray, BSTEventSinkTESEnterSneakingEvent*& arValue, uint32_t aiStartIndex, BSTEventSinkTESEnterSneakingEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = start; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESEnterSneakingEvent**>(array.data)[i], key)) {
+    for (uint32_t i = aiStartIndex; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESEnterSneakingEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -7858,11 +7858,11 @@ struct BSTEventSinkTESEnterSneakingEventPtrArray : BSTArrayHeapAllocator, BSTArr
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find_BSTEventSink_TESEnterSneakingEvent(BSTEventSinkTESEnterSneakingEventPtrArray& array, BSTEventSinkTESEnterSneakingEvent*& key)
+uint32_t Find_BSTEventSink_TESEnterSneakingEvent(BSTEventSinkTESEnterSneakingEventPtrArray& arArray, BSTEventSinkTESEnterSneakingEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESEnterSneakingEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESEnterSneakingEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -7885,11 +7885,11 @@ struct BSTEventSinkTESEquipEventEqualFunctor {
 
 // Find<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item from start on that equal() matches with key, or -1.
-uint32_t Find_TESEquipEvent_ArrayEqualFunctor(BSTEventSinkTESEquipEventPtrArray& array, BSTEventSinkTESEquipEvent*& key, uint32_t start, BSTEventSinkTESEquipEventEqualFunctor& equal)
+uint32_t Find_TESEquipEvent_ArrayEqualFunctor(BSTEventSinkTESEquipEventPtrArray& arArray, BSTEventSinkTESEquipEvent*& arValue, uint32_t aiStartIndex, BSTEventSinkTESEquipEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = start; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESEquipEvent**>(array.data)[i], key)) {
+    for (uint32_t i = aiStartIndex; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESEquipEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -7907,11 +7907,11 @@ struct BSTEventSinkTESEquipEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find_BSTEventSink_TESEquipEvent(BSTEventSinkTESEquipEventPtrArray& array, BSTEventSinkTESEquipEvent*& key)
+uint32_t Find_BSTEventSink_TESEquipEvent(BSTEventSinkTESEquipEventPtrArray& arArray, BSTEventSinkTESEquipEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESEquipEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESEquipEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -7934,11 +7934,11 @@ struct BSTEventSinkTESEscortWaitStartEventEqualFunctor {
 
 // Find<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item from start on that equal() matches with key, or -1.
-uint32_t Find_TESEscortWaitStartEvent_ArrayEqualFunctor(BSTEventSinkTESEscortWaitStartEventPtrArray& array, BSTEventSinkTESEscortWaitStartEvent*& key, uint32_t start, BSTEventSinkTESEscortWaitStartEventEqualFunctor& equal)
+uint32_t Find_TESEscortWaitStartEvent_ArrayEqualFunctor(BSTEventSinkTESEscortWaitStartEventPtrArray& arArray, BSTEventSinkTESEscortWaitStartEvent*& arValue, uint32_t aiStartIndex, BSTEventSinkTESEscortWaitStartEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = start; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESEscortWaitStartEvent**>(array.data)[i], key)) {
+    for (uint32_t i = aiStartIndex; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESEscortWaitStartEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -7956,11 +7956,11 @@ struct BSTEventSinkTESEscortWaitStartEventPtrArray : BSTArrayHeapAllocator, BSTA
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find_BSTEventSink_TESEscortWaitStartEvent(BSTEventSinkTESEscortWaitStartEventPtrArray& array, BSTEventSinkTESEscortWaitStartEvent*& key)
+uint32_t Find_BSTEventSink_TESEscortWaitStartEvent(BSTEventSinkTESEscortWaitStartEventPtrArray& arArray, BSTEventSinkTESEscortWaitStartEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESEscortWaitStartEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESEscortWaitStartEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -7983,11 +7983,11 @@ struct BSTEventSinkTESEscortWaitStopEventEqualFunctor {
 
 // Find<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item from start on that equal() matches with key, or -1.
-uint32_t Find_TESEscortWaitStopEvent_ArrayEqualFunctor(BSTEventSinkTESEscortWaitStopEventPtrArray& array, BSTEventSinkTESEscortWaitStopEvent*& key, uint32_t start, BSTEventSinkTESEscortWaitStopEventEqualFunctor& equal)
+uint32_t Find_TESEscortWaitStopEvent_ArrayEqualFunctor(BSTEventSinkTESEscortWaitStopEventPtrArray& arArray, BSTEventSinkTESEscortWaitStopEvent*& arValue, uint32_t aiStartIndex, BSTEventSinkTESEscortWaitStopEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = start; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESEscortWaitStopEvent**>(array.data)[i], key)) {
+    for (uint32_t i = aiStartIndex; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESEscortWaitStopEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -8005,11 +8005,11 @@ struct BSTEventSinkTESEscortWaitStopEventPtrArray : BSTArrayHeapAllocator, BSTAr
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find_BSTEventSink_TESEscortWaitStopEvent(BSTEventSinkTESEscortWaitStopEventPtrArray& array, BSTEventSinkTESEscortWaitStopEvent*& key)
+uint32_t Find_BSTEventSink_TESEscortWaitStopEvent(BSTEventSinkTESEscortWaitStopEventPtrArray& arArray, BSTEventSinkTESEscortWaitStopEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESEscortWaitStopEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESEscortWaitStopEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -8032,11 +8032,11 @@ struct BSTEventSinkTESExitFurnitureEventEqualFunctor {
 
 // Find<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item from start on that equal() matches with key, or -1.
-uint32_t Find_TESExitFurnitureEvent_ArrayEqualFunctor(BSTEventSinkTESExitFurnitureEventPtrArray& array, BSTEventSinkTESExitFurnitureEvent*& key, uint32_t start, BSTEventSinkTESExitFurnitureEventEqualFunctor& equal)
+uint32_t Find_TESExitFurnitureEvent_ArrayEqualFunctor(BSTEventSinkTESExitFurnitureEventPtrArray& arArray, BSTEventSinkTESExitFurnitureEvent*& arValue, uint32_t aiStartIndex, BSTEventSinkTESExitFurnitureEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = start; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESExitFurnitureEvent**>(array.data)[i], key)) {
+    for (uint32_t i = aiStartIndex; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESExitFurnitureEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -8054,11 +8054,11 @@ struct BSTEventSinkTESExitFurnitureEventPtrArray : BSTArrayHeapAllocator, BSTArr
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find_BSTEventSink_TESExitFurnitureEvent(BSTEventSinkTESExitFurnitureEventPtrArray& array, BSTEventSinkTESExitFurnitureEvent*& key)
+uint32_t Find_BSTEventSink_TESExitFurnitureEvent(BSTEventSinkTESExitFurnitureEventPtrArray& arArray, BSTEventSinkTESExitFurnitureEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESExitFurnitureEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESExitFurnitureEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -8081,11 +8081,11 @@ struct BSTEventSinkTESFormDeleteEventEqualFunctor {
 
 // Find<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item from start on that equal() matches with key, or -1.
-uint32_t Find_TESFormDeleteEvent_ArrayEqualFunctor(BSTEventSinkTESFormDeleteEventPtrArray& array, BSTEventSinkTESFormDeleteEvent*& key, uint32_t start, BSTEventSinkTESFormDeleteEventEqualFunctor& equal)
+uint32_t Find_TESFormDeleteEvent_ArrayEqualFunctor(BSTEventSinkTESFormDeleteEventPtrArray& arArray, BSTEventSinkTESFormDeleteEvent*& arValue, uint32_t aiStartIndex, BSTEventSinkTESFormDeleteEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = start; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESFormDeleteEvent**>(array.data)[i], key)) {
+    for (uint32_t i = aiStartIndex; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESFormDeleteEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -8103,11 +8103,11 @@ struct BSTEventSinkTESFormDeleteEventPtrArray : BSTArrayHeapAllocator, BSTArrayB
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find_BSTEventSink_TESFormDeleteEvent(BSTEventSinkTESFormDeleteEventPtrArray& array, BSTEventSinkTESFormDeleteEvent*& key)
+uint32_t Find_BSTEventSink_TESFormDeleteEvent(BSTEventSinkTESFormDeleteEventPtrArray& arArray, BSTEventSinkTESFormDeleteEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESFormDeleteEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESFormDeleteEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -8130,11 +8130,11 @@ struct BSTEventSinkTESFormIDRemapEventEqualFunctor {
 
 // Find<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item from start on that equal() matches with key, or -1.
-uint32_t Find_TESFormIDRemapEvent_ArrayEqualFunctor(BSTEventSinkTESFormIDRemapEventPtrArray& array, BSTEventSinkTESFormIDRemapEvent*& key, uint32_t start, BSTEventSinkTESFormIDRemapEventEqualFunctor& equal)
+uint32_t Find_TESFormIDRemapEvent_ArrayEqualFunctor(BSTEventSinkTESFormIDRemapEventPtrArray& arArray, BSTEventSinkTESFormIDRemapEvent*& arValue, uint32_t aiStartIndex, BSTEventSinkTESFormIDRemapEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = start; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESFormIDRemapEvent**>(array.data)[i], key)) {
+    for (uint32_t i = aiStartIndex; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESFormIDRemapEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -8152,11 +8152,11 @@ struct BSTEventSinkTESFormIDRemapEventPtrArray : BSTArrayHeapAllocator, BSTArray
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find_BSTEventSink_TESFormIDRemapEvent(BSTEventSinkTESFormIDRemapEventPtrArray& array, BSTEventSinkTESFormIDRemapEvent*& key)
+uint32_t Find_BSTEventSink_TESFormIDRemapEvent(BSTEventSinkTESFormIDRemapEventPtrArray& arArray, BSTEventSinkTESFormIDRemapEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESFormIDRemapEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESFormIDRemapEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -8179,11 +8179,11 @@ struct BSTEventSinkTESFurnitureEventEqualFunctor {
 
 // Find<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item from start on that equal() matches with key, or -1.
-uint32_t Find_TESFurnitureEvent_ArrayEqualFunctor(BSTEventSinkTESFurnitureEventPtrArray& array, BSTEventSinkTESFurnitureEvent*& key, uint32_t start, BSTEventSinkTESFurnitureEventEqualFunctor& equal)
+uint32_t Find_TESFurnitureEvent_ArrayEqualFunctor(BSTEventSinkTESFurnitureEventPtrArray& arArray, BSTEventSinkTESFurnitureEvent*& arValue, uint32_t aiStartIndex, BSTEventSinkTESFurnitureEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = start; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESFurnitureEvent**>(array.data)[i], key)) {
+    for (uint32_t i = aiStartIndex; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESFurnitureEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -8201,11 +8201,11 @@ struct BSTEventSinkTESFurnitureEventPtrArray : BSTArrayHeapAllocator, BSTArrayBa
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find_BSTEventSink_TESFurnitureEvent(BSTEventSinkTESFurnitureEventPtrArray& array, BSTEventSinkTESFurnitureEvent*& key)
+uint32_t Find_BSTEventSink_TESFurnitureEvent(BSTEventSinkTESFurnitureEventPtrArray& arArray, BSTEventSinkTESFurnitureEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESFurnitureEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESFurnitureEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -8228,11 +8228,11 @@ struct BSTEventSinkTESGrabReleaseEventEqualFunctor {
 
 // Find<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item from start on that equal() matches with key, or -1.
-uint32_t Find_TESGrabReleaseEvent_ArrayEqualFunctor(BSTEventSinkTESGrabReleaseEventPtrArray& array, BSTEventSinkTESGrabReleaseEvent*& key, uint32_t start, BSTEventSinkTESGrabReleaseEventEqualFunctor& equal)
+uint32_t Find_TESGrabReleaseEvent_ArrayEqualFunctor(BSTEventSinkTESGrabReleaseEventPtrArray& arArray, BSTEventSinkTESGrabReleaseEvent*& arValue, uint32_t aiStartIndex, BSTEventSinkTESGrabReleaseEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = start; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESGrabReleaseEvent**>(array.data)[i], key)) {
+    for (uint32_t i = aiStartIndex; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESGrabReleaseEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -8250,11 +8250,11 @@ struct BSTEventSinkTESGrabReleaseEventPtrArray : BSTArrayHeapAllocator, BSTArray
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find_BSTEventSink_TESGrabReleaseEvent(BSTEventSinkTESGrabReleaseEventPtrArray& array, BSTEventSinkTESGrabReleaseEvent*& key)
+uint32_t Find_BSTEventSink_TESGrabReleaseEvent(BSTEventSinkTESGrabReleaseEventPtrArray& arArray, BSTEventSinkTESGrabReleaseEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESGrabReleaseEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESGrabReleaseEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -8277,11 +8277,11 @@ struct BSTEventSinkTESInitScriptEventEqualFunctor {
 
 // Find<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item from start on that equal() matches with key, or -1.
-uint32_t Find_TESInitScriptEvent_ArrayEqualFunctor(BSTEventSinkTESInitScriptEventPtrArray& array, BSTEventSinkTESInitScriptEvent*& key, uint32_t start, BSTEventSinkTESInitScriptEventEqualFunctor& equal)
+uint32_t Find_TESInitScriptEvent_ArrayEqualFunctor(BSTEventSinkTESInitScriptEventPtrArray& arArray, BSTEventSinkTESInitScriptEvent*& arValue, uint32_t aiStartIndex, BSTEventSinkTESInitScriptEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = start; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESInitScriptEvent**>(array.data)[i], key)) {
+    for (uint32_t i = aiStartIndex; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESInitScriptEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -8299,11 +8299,11 @@ struct BSTEventSinkTESInitScriptEventPtrArray : BSTArrayHeapAllocator, BSTArrayB
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find_BSTEventSink_TESInitScriptEvent(BSTEventSinkTESInitScriptEventPtrArray& array, BSTEventSinkTESInitScriptEvent*& key)
+uint32_t Find_BSTEventSink_TESInitScriptEvent(BSTEventSinkTESInitScriptEventPtrArray& arArray, BSTEventSinkTESInitScriptEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESInitScriptEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESInitScriptEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -8326,11 +8326,11 @@ struct BSTEventSinkTESLimbCrippleEventEqualFunctor {
 
 // Find<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item from start on that equal() matches with key, or -1.
-uint32_t Find_TESLimbCrippleEvent_ArrayEqualFunctor(BSTEventSinkTESLimbCrippleEventPtrArray& array, BSTEventSinkTESLimbCrippleEvent*& key, uint32_t start, BSTEventSinkTESLimbCrippleEventEqualFunctor& equal)
+uint32_t Find_TESLimbCrippleEvent_ArrayEqualFunctor(BSTEventSinkTESLimbCrippleEventPtrArray& arArray, BSTEventSinkTESLimbCrippleEvent*& arValue, uint32_t aiStartIndex, BSTEventSinkTESLimbCrippleEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = start; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESLimbCrippleEvent**>(array.data)[i], key)) {
+    for (uint32_t i = aiStartIndex; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESLimbCrippleEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -8348,11 +8348,11 @@ struct BSTEventSinkTESLimbCrippleEventPtrArray : BSTArrayHeapAllocator, BSTArray
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find_BSTEventSink_TESLimbCrippleEvent(BSTEventSinkTESLimbCrippleEventPtrArray& array, BSTEventSinkTESLimbCrippleEvent*& key)
+uint32_t Find_BSTEventSink_TESLimbCrippleEvent(BSTEventSinkTESLimbCrippleEventPtrArray& arArray, BSTEventSinkTESLimbCrippleEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESLimbCrippleEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESLimbCrippleEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -8375,11 +8375,11 @@ struct BSTEventSinkTESLoadGameEventEqualFunctor {
 
 // Find<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item from start on that equal() matches with key, or -1.
-uint32_t Find_TESLoadGameEvent_ArrayEqualFunctor(BSTEventSinkTESLoadGameEventPtrArray& array, BSTEventSinkTESLoadGameEvent*& key, uint32_t start, BSTEventSinkTESLoadGameEventEqualFunctor& equal)
+uint32_t Find_TESLoadGameEvent_ArrayEqualFunctor(BSTEventSinkTESLoadGameEventPtrArray& arArray, BSTEventSinkTESLoadGameEvent*& arValue, uint32_t aiStartIndex, BSTEventSinkTESLoadGameEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = start; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESLoadGameEvent**>(array.data)[i], key)) {
+    for (uint32_t i = aiStartIndex; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESLoadGameEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -8397,11 +8397,11 @@ struct BSTEventSinkTESLoadGameEventPtrArray : BSTArrayHeapAllocator, BSTArrayBas
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find_BSTEventSink_TESLoadGameEvent(BSTEventSinkTESLoadGameEventPtrArray& array, BSTEventSinkTESLoadGameEvent*& key)
+uint32_t Find_BSTEventSink_TESLoadGameEvent(BSTEventSinkTESLoadGameEventPtrArray& arArray, BSTEventSinkTESLoadGameEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESLoadGameEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESLoadGameEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -8424,11 +8424,11 @@ struct BSTEventSinkTESLocationClearedEventEqualFunctor {
 
 // Find<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item from start on that equal() matches with key, or -1.
-uint32_t Find_TESLocationClearedEvent_ArrayEqualFunctor(BSTEventSinkTESLocationClearedEventPtrArray& array, BSTEventSinkTESLocationClearedEvent*& key, uint32_t start, BSTEventSinkTESLocationClearedEventEqualFunctor& equal)
+uint32_t Find_TESLocationClearedEvent_ArrayEqualFunctor(BSTEventSinkTESLocationClearedEventPtrArray& arArray, BSTEventSinkTESLocationClearedEvent*& arValue, uint32_t aiStartIndex, BSTEventSinkTESLocationClearedEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = start; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESLocationClearedEvent**>(array.data)[i], key)) {
+    for (uint32_t i = aiStartIndex; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESLocationClearedEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -8446,11 +8446,11 @@ struct BSTEventSinkTESLocationClearedEventPtrArray : BSTArrayHeapAllocator, BSTA
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find_BSTEventSink_TESLocationClearedEvent(BSTEventSinkTESLocationClearedEventPtrArray& array, BSTEventSinkTESLocationClearedEvent*& key)
+uint32_t Find_BSTEventSink_TESLocationClearedEvent(BSTEventSinkTESLocationClearedEventPtrArray& arArray, BSTEventSinkTESLocationClearedEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESLocationClearedEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESLocationClearedEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -8473,11 +8473,11 @@ struct BSTEventSinkTESLockChangedEventEqualFunctor {
 
 // Find<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item from start on that equal() matches with key, or -1.
-uint32_t Find_TESLockChangedEvent_ArrayEqualFunctor(BSTEventSinkTESLockChangedEventPtrArray& array, BSTEventSinkTESLockChangedEvent*& key, uint32_t start, BSTEventSinkTESLockChangedEventEqualFunctor& equal)
+uint32_t Find_TESLockChangedEvent_ArrayEqualFunctor(BSTEventSinkTESLockChangedEventPtrArray& arArray, BSTEventSinkTESLockChangedEvent*& arValue, uint32_t aiStartIndex, BSTEventSinkTESLockChangedEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = start; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESLockChangedEvent**>(array.data)[i], key)) {
+    for (uint32_t i = aiStartIndex; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESLockChangedEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -8495,11 +8495,11 @@ struct BSTEventSinkTESLockChangedEventPtrArray : BSTArrayHeapAllocator, BSTArray
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find_BSTEventSink_TESLockChangedEvent(BSTEventSinkTESLockChangedEventPtrArray& array, BSTEventSinkTESLockChangedEvent*& key)
+uint32_t Find_BSTEventSink_TESLockChangedEvent(BSTEventSinkTESLockChangedEventPtrArray& arArray, BSTEventSinkTESLockChangedEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESLockChangedEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESLockChangedEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -8522,11 +8522,11 @@ struct BSTEventSinkTESMagicEffectApplyEventEqualFunctor {
 
 // Find<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item from start on that equal() matches with key, or -1.
-uint32_t Find_TESMagicEffectApplyEvent_ArrayEqualFunctor(BSTEventSinkTESMagicEffectApplyEventPtrArray& array, BSTEventSinkTESMagicEffectApplyEvent*& key, uint32_t start, BSTEventSinkTESMagicEffectApplyEventEqualFunctor& equal)
+uint32_t Find_TESMagicEffectApplyEvent_ArrayEqualFunctor(BSTEventSinkTESMagicEffectApplyEventPtrArray& arArray, BSTEventSinkTESMagicEffectApplyEvent*& arValue, uint32_t aiStartIndex, BSTEventSinkTESMagicEffectApplyEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = start; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESMagicEffectApplyEvent**>(array.data)[i], key)) {
+    for (uint32_t i = aiStartIndex; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESMagicEffectApplyEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -8544,11 +8544,11 @@ struct BSTEventSinkTESMagicEffectApplyEventPtrArray : BSTArrayHeapAllocator, BST
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find_BSTEventSink_TESMagicEffectApplyEvent(BSTEventSinkTESMagicEffectApplyEventPtrArray& array, BSTEventSinkTESMagicEffectApplyEvent*& key)
+uint32_t Find_BSTEventSink_TESMagicEffectApplyEvent(BSTEventSinkTESMagicEffectApplyEventPtrArray& arArray, BSTEventSinkTESMagicEffectApplyEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESMagicEffectApplyEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESMagicEffectApplyEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -8571,11 +8571,11 @@ struct BSTEventSinkTESMagicWardHitEventEqualFunctor {
 
 // Find<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item from start on that equal() matches with key, or -1.
-uint32_t Find_TESMagicWardHitEvent_ArrayEqualFunctor(BSTEventSinkTESMagicWardHitEventPtrArray& array, BSTEventSinkTESMagicWardHitEvent*& key, uint32_t start, BSTEventSinkTESMagicWardHitEventEqualFunctor& equal)
+uint32_t Find_TESMagicWardHitEvent_ArrayEqualFunctor(BSTEventSinkTESMagicWardHitEventPtrArray& arArray, BSTEventSinkTESMagicWardHitEvent*& arValue, uint32_t aiStartIndex, BSTEventSinkTESMagicWardHitEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = start; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESMagicWardHitEvent**>(array.data)[i], key)) {
+    for (uint32_t i = aiStartIndex; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESMagicWardHitEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -8593,11 +8593,11 @@ struct BSTEventSinkTESMagicWardHitEventPtrArray : BSTArrayHeapAllocator, BSTArra
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find_BSTEventSink_TESMagicWardHitEvent(BSTEventSinkTESMagicWardHitEventPtrArray& array, BSTEventSinkTESMagicWardHitEvent*& key)
+uint32_t Find_BSTEventSink_TESMagicWardHitEvent(BSTEventSinkTESMagicWardHitEventPtrArray& arArray, BSTEventSinkTESMagicWardHitEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESMagicWardHitEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESMagicWardHitEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -8620,11 +8620,11 @@ struct BSTEventSinkTESObjectLoadedEventEqualFunctor {
 
 // Find<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item from start on that equal() matches with key, or -1.
-uint32_t Find_TESObjectLoadedEvent_ArrayEqualFunctor(BSTEventSinkTESObjectLoadedEventPtrArray& array, BSTEventSinkTESObjectLoadedEvent*& key, uint32_t start, BSTEventSinkTESObjectLoadedEventEqualFunctor& equal)
+uint32_t Find_TESObjectLoadedEvent_ArrayEqualFunctor(BSTEventSinkTESObjectLoadedEventPtrArray& arArray, BSTEventSinkTESObjectLoadedEvent*& arValue, uint32_t aiStartIndex, BSTEventSinkTESObjectLoadedEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = start; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESObjectLoadedEvent**>(array.data)[i], key)) {
+    for (uint32_t i = aiStartIndex; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESObjectLoadedEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -8642,11 +8642,11 @@ struct BSTEventSinkTESObjectLoadedEventPtrArray : BSTArrayHeapAllocator, BSTArra
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find_BSTEventSink_TESObjectLoadedEvent(BSTEventSinkTESObjectLoadedEventPtrArray& array, BSTEventSinkTESObjectLoadedEvent*& key)
+uint32_t Find_BSTEventSink_TESObjectLoadedEvent(BSTEventSinkTESObjectLoadedEventPtrArray& arArray, BSTEventSinkTESObjectLoadedEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESObjectLoadedEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESObjectLoadedEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -8669,11 +8669,11 @@ struct BSTEventSinkTESObjectREFRTranslationEventEqualFunctor {
 
 // Find<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item from start on that equal() matches with key, or -1.
-uint32_t Find_TESObjectREFRTranslationEvent_ArrayEqualFunctor(BSTEventSinkTESObjectREFRTranslationEventPtrArray& array, BSTEventSinkTESObjectREFRTranslationEvent*& key, uint32_t start, BSTEventSinkTESObjectREFRTranslationEventEqualFunctor& equal)
+uint32_t Find_TESObjectREFRTranslationEvent_ArrayEqualFunctor(BSTEventSinkTESObjectREFRTranslationEventPtrArray& arArray, BSTEventSinkTESObjectREFRTranslationEvent*& arValue, uint32_t aiStartIndex, BSTEventSinkTESObjectREFRTranslationEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = start; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESObjectREFRTranslationEvent**>(array.data)[i], key)) {
+    for (uint32_t i = aiStartIndex; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESObjectREFRTranslationEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -8691,11 +8691,11 @@ struct BSTEventSinkTESObjectREFRTranslationEventPtrArray : BSTArrayHeapAllocator
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find_BSTEventSink_TESObjectREFRTranslationEvent(BSTEventSinkTESObjectREFRTranslationEventPtrArray& array, BSTEventSinkTESObjectREFRTranslationEvent*& key)
+uint32_t Find_BSTEventSink_TESObjectREFRTranslationEvent(BSTEventSinkTESObjectREFRTranslationEventPtrArray& arArray, BSTEventSinkTESObjectREFRTranslationEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESObjectREFRTranslationEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESObjectREFRTranslationEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -8718,11 +8718,11 @@ struct BSTEventSinkTESOnPCDialogueTargetEventEqualFunctor {
 
 // Find<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item from start on that equal() matches with key, or -1.
-uint32_t Find_TESOnPCDialogueTargetEvent_ArrayEqualFunctor(BSTEventSinkTESOnPCDialogueTargetEventPtrArray& array, BSTEventSinkTESOnPCDialogueTargetEvent*& key, uint32_t start, BSTEventSinkTESOnPCDialogueTargetEventEqualFunctor& equal)
+uint32_t Find_TESOnPCDialogueTargetEvent_ArrayEqualFunctor(BSTEventSinkTESOnPCDialogueTargetEventPtrArray& arArray, BSTEventSinkTESOnPCDialogueTargetEvent*& arValue, uint32_t aiStartIndex, BSTEventSinkTESOnPCDialogueTargetEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = start; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESOnPCDialogueTargetEvent**>(array.data)[i], key)) {
+    for (uint32_t i = aiStartIndex; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESOnPCDialogueTargetEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -8740,11 +8740,11 @@ struct BSTEventSinkTESOnPCDialogueTargetEventPtrArray : BSTArrayHeapAllocator, B
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find_BSTEventSink_TESOnPCDialogueTargetEvent(BSTEventSinkTESOnPCDialogueTargetEventPtrArray& array, BSTEventSinkTESOnPCDialogueTargetEvent*& key)
+uint32_t Find_BSTEventSink_TESOnPCDialogueTargetEvent(BSTEventSinkTESOnPCDialogueTargetEventPtrArray& arArray, BSTEventSinkTESOnPCDialogueTargetEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESOnPCDialogueTargetEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESOnPCDialogueTargetEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -8767,11 +8767,11 @@ struct BSTEventSinkTESOpenCloseEventEqualFunctor {
 
 // Find<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item from start on that equal() matches with key, or -1.
-uint32_t Find_TESOpenCloseEvent_ArrayEqualFunctor(BSTEventSinkTESOpenCloseEventPtrArray& array, BSTEventSinkTESOpenCloseEvent*& key, uint32_t start, BSTEventSinkTESOpenCloseEventEqualFunctor& equal)
+uint32_t Find_TESOpenCloseEvent_ArrayEqualFunctor(BSTEventSinkTESOpenCloseEventPtrArray& arArray, BSTEventSinkTESOpenCloseEvent*& arValue, uint32_t aiStartIndex, BSTEventSinkTESOpenCloseEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = start; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESOpenCloseEvent**>(array.data)[i], key)) {
+    for (uint32_t i = aiStartIndex; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESOpenCloseEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -8789,11 +8789,11 @@ struct BSTEventSinkTESOpenCloseEventPtrArray : BSTArrayHeapAllocator, BSTArrayBa
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find_BSTEventSink_TESOpenCloseEvent(BSTEventSinkTESOpenCloseEventPtrArray& array, BSTEventSinkTESOpenCloseEvent*& key)
+uint32_t Find_BSTEventSink_TESOpenCloseEvent(BSTEventSinkTESOpenCloseEventPtrArray& arArray, BSTEventSinkTESOpenCloseEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESOpenCloseEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESOpenCloseEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -8816,11 +8816,11 @@ struct BSTEventSinkTESPackageEventEqualFunctor {
 
 // Find<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item from start on that equal() matches with key, or -1.
-uint32_t Find_TESPackageEvent_ArrayEqualFunctor(BSTEventSinkTESPackageEventPtrArray& array, BSTEventSinkTESPackageEvent*& key, uint32_t start, BSTEventSinkTESPackageEventEqualFunctor& equal)
+uint32_t Find_TESPackageEvent_ArrayEqualFunctor(BSTEventSinkTESPackageEventPtrArray& arArray, BSTEventSinkTESPackageEvent*& arValue, uint32_t aiStartIndex, BSTEventSinkTESPackageEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = start; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESPackageEvent**>(array.data)[i], key)) {
+    for (uint32_t i = aiStartIndex; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESPackageEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -8838,11 +8838,11 @@ struct BSTEventSinkTESPackageEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find_BSTEventSink_TESPackageEvent(BSTEventSinkTESPackageEventPtrArray& array, BSTEventSinkTESPackageEvent*& key)
+uint32_t Find_BSTEventSink_TESPackageEvent(BSTEventSinkTESPackageEventPtrArray& arArray, BSTEventSinkTESPackageEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESPackageEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESPackageEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -8865,11 +8865,11 @@ struct BSTEventSinkTESPerkEntryRunEventEqualFunctor {
 
 // Find<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item from start on that equal() matches with key, or -1.
-uint32_t Find_TESPerkEntryRunEvent_ArrayEqualFunctor(BSTEventSinkTESPerkEntryRunEventPtrArray& array, BSTEventSinkTESPerkEntryRunEvent*& key, uint32_t start, BSTEventSinkTESPerkEntryRunEventEqualFunctor& equal)
+uint32_t Find_TESPerkEntryRunEvent_ArrayEqualFunctor(BSTEventSinkTESPerkEntryRunEventPtrArray& arArray, BSTEventSinkTESPerkEntryRunEvent*& arValue, uint32_t aiStartIndex, BSTEventSinkTESPerkEntryRunEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = start; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESPerkEntryRunEvent**>(array.data)[i], key)) {
+    for (uint32_t i = aiStartIndex; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESPerkEntryRunEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -8887,11 +8887,11 @@ struct BSTEventSinkTESPerkEntryRunEventPtrArray : BSTArrayHeapAllocator, BSTArra
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find_BSTEventSink_TESPerkEntryRunEvent(BSTEventSinkTESPerkEntryRunEventPtrArray& array, BSTEventSinkTESPerkEntryRunEvent*& key)
+uint32_t Find_BSTEventSink_TESPerkEntryRunEvent(BSTEventSinkTESPerkEntryRunEventPtrArray& arArray, BSTEventSinkTESPerkEntryRunEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESPerkEntryRunEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESPerkEntryRunEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -8914,11 +8914,11 @@ struct BSTEventSinkTESPickNewIdleEventEqualFunctor {
 
 // Find<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item from start on that equal() matches with key, or -1.
-uint32_t Find_TESPickNewIdleEvent_ArrayEqualFunctor(BSTEventSinkTESPickNewIdleEventPtrArray& array, BSTEventSinkTESPickNewIdleEvent*& key, uint32_t start, BSTEventSinkTESPickNewIdleEventEqualFunctor& equal)
+uint32_t Find_TESPickNewIdleEvent_ArrayEqualFunctor(BSTEventSinkTESPickNewIdleEventPtrArray& arArray, BSTEventSinkTESPickNewIdleEvent*& arValue, uint32_t aiStartIndex, BSTEventSinkTESPickNewIdleEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = start; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESPickNewIdleEvent**>(array.data)[i], key)) {
+    for (uint32_t i = aiStartIndex; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESPickNewIdleEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -8936,11 +8936,11 @@ struct BSTEventSinkTESPickNewIdleEventPtrArray : BSTArrayHeapAllocator, BSTArray
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find_BSTEventSink_TESPickNewIdleEvent(BSTEventSinkTESPickNewIdleEventPtrArray& array, BSTEventSinkTESPickNewIdleEvent*& key)
+uint32_t Find_BSTEventSink_TESPickNewIdleEvent(BSTEventSinkTESPickNewIdleEventPtrArray& arArray, BSTEventSinkTESPickNewIdleEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESPickNewIdleEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESPickNewIdleEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -8963,11 +8963,11 @@ struct BSTEventSinkTESPickpocketFailedEventEqualFunctor {
 
 // Find<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item from start on that equal() matches with key, or -1.
-uint32_t Find_TESPickpocketFailedEvent_ArrayEqualFunctor(BSTEventSinkTESPickpocketFailedEventPtrArray& array, BSTEventSinkTESPickpocketFailedEvent*& key, uint32_t start, BSTEventSinkTESPickpocketFailedEventEqualFunctor& equal)
+uint32_t Find_TESPickpocketFailedEvent_ArrayEqualFunctor(BSTEventSinkTESPickpocketFailedEventPtrArray& arArray, BSTEventSinkTESPickpocketFailedEvent*& arValue, uint32_t aiStartIndex, BSTEventSinkTESPickpocketFailedEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = start; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESPickpocketFailedEvent**>(array.data)[i], key)) {
+    for (uint32_t i = aiStartIndex; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESPickpocketFailedEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -8985,11 +8985,11 @@ struct BSTEventSinkTESPickpocketFailedEventPtrArray : BSTArrayHeapAllocator, BST
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find_BSTEventSink_TESPickpocketFailedEvent(BSTEventSinkTESPickpocketFailedEventPtrArray& array, BSTEventSinkTESPickpocketFailedEvent*& key)
+uint32_t Find_BSTEventSink_TESPickpocketFailedEvent(BSTEventSinkTESPickpocketFailedEventPtrArray& arArray, BSTEventSinkTESPickpocketFailedEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESPickpocketFailedEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESPickpocketFailedEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -9012,11 +9012,11 @@ struct BSTEventSinkTESQuestInitEventEqualFunctor {
 
 // Find<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item from start on that equal() matches with key, or -1.
-uint32_t Find_TESQuestInitEvent_ArrayEqualFunctor(BSTEventSinkTESQuestInitEventPtrArray& array, BSTEventSinkTESQuestInitEvent*& key, uint32_t start, BSTEventSinkTESQuestInitEventEqualFunctor& equal)
+uint32_t Find_TESQuestInitEvent_ArrayEqualFunctor(BSTEventSinkTESQuestInitEventPtrArray& arArray, BSTEventSinkTESQuestInitEvent*& arValue, uint32_t aiStartIndex, BSTEventSinkTESQuestInitEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = start; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESQuestInitEvent**>(array.data)[i], key)) {
+    for (uint32_t i = aiStartIndex; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESQuestInitEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -9034,11 +9034,11 @@ struct BSTEventSinkTESQuestInitEventPtrArray : BSTArrayHeapAllocator, BSTArrayBa
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find_BSTEventSink_TESQuestInitEvent(BSTEventSinkTESQuestInitEventPtrArray& array, BSTEventSinkTESQuestInitEvent*& key)
+uint32_t Find_BSTEventSink_TESQuestInitEvent(BSTEventSinkTESQuestInitEventPtrArray& arArray, BSTEventSinkTESQuestInitEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESQuestInitEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESQuestInitEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -9061,11 +9061,11 @@ struct BSTEventSinkTESQuestStageEventEqualFunctor {
 
 // Find<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item from start on that equal() matches with key, or -1.
-uint32_t Find_TESQuestStageEvent_ArrayEqualFunctor(BSTEventSinkTESQuestStageEventPtrArray& array, BSTEventSinkTESQuestStageEvent*& key, uint32_t start, BSTEventSinkTESQuestStageEventEqualFunctor& equal)
+uint32_t Find_TESQuestStageEvent_ArrayEqualFunctor(BSTEventSinkTESQuestStageEventPtrArray& arArray, BSTEventSinkTESQuestStageEvent*& arValue, uint32_t aiStartIndex, BSTEventSinkTESQuestStageEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = start; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESQuestStageEvent**>(array.data)[i], key)) {
+    for (uint32_t i = aiStartIndex; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESQuestStageEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -9083,11 +9083,11 @@ struct BSTEventSinkTESQuestStageEventPtrArray : BSTArrayHeapAllocator, BSTArrayB
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find_BSTEventSink_TESQuestStageEvent(BSTEventSinkTESQuestStageEventPtrArray& array, BSTEventSinkTESQuestStageEvent*& key)
+uint32_t Find_BSTEventSink_TESQuestStageEvent(BSTEventSinkTESQuestStageEventPtrArray& arArray, BSTEventSinkTESQuestStageEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESQuestStageEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESQuestStageEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -9110,11 +9110,11 @@ struct BSTEventSinkTESQuestStageItemDoneEventEqualFunctor {
 
 // Find<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item from start on that equal() matches with key, or -1.
-uint32_t Find_TESQuestStageItemDoneEvent_ArrayEqualFunctor(BSTEventSinkTESQuestStageItemDoneEventPtrArray& array, BSTEventSinkTESQuestStageItemDoneEvent*& key, uint32_t start, BSTEventSinkTESQuestStageItemDoneEventEqualFunctor& equal)
+uint32_t Find_TESQuestStageItemDoneEvent_ArrayEqualFunctor(BSTEventSinkTESQuestStageItemDoneEventPtrArray& arArray, BSTEventSinkTESQuestStageItemDoneEvent*& arValue, uint32_t aiStartIndex, BSTEventSinkTESQuestStageItemDoneEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = start; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESQuestStageItemDoneEvent**>(array.data)[i], key)) {
+    for (uint32_t i = aiStartIndex; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESQuestStageItemDoneEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -9132,11 +9132,11 @@ struct BSTEventSinkTESQuestStageItemDoneEventPtrArray : BSTArrayHeapAllocator, B
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find_BSTEventSink_TESQuestStageItemDoneEvent(BSTEventSinkTESQuestStageItemDoneEventPtrArray& array, BSTEventSinkTESQuestStageItemDoneEvent*& key)
+uint32_t Find_BSTEventSink_TESQuestStageItemDoneEvent(BSTEventSinkTESQuestStageItemDoneEventPtrArray& arArray, BSTEventSinkTESQuestStageItemDoneEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESQuestStageItemDoneEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESQuestStageItemDoneEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -9159,11 +9159,11 @@ struct BSTEventSinkTESQuestStartStopEventEqualFunctor {
 
 // Find<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item from start on that equal() matches with key, or -1.
-uint32_t Find_TESQuestStartStopEvent_ArrayEqualFunctor(BSTEventSinkTESQuestStartStopEventPtrArray& array, BSTEventSinkTESQuestStartStopEvent*& key, uint32_t start, BSTEventSinkTESQuestStartStopEventEqualFunctor& equal)
+uint32_t Find_TESQuestStartStopEvent_ArrayEqualFunctor(BSTEventSinkTESQuestStartStopEventPtrArray& arArray, BSTEventSinkTESQuestStartStopEvent*& arValue, uint32_t aiStartIndex, BSTEventSinkTESQuestStartStopEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = start; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESQuestStartStopEvent**>(array.data)[i], key)) {
+    for (uint32_t i = aiStartIndex; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESQuestStartStopEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -9181,11 +9181,11 @@ struct BSTEventSinkTESQuestStartStopEventPtrArray : BSTArrayHeapAllocator, BSTAr
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find_BSTEventSink_TESQuestStartStopEvent(BSTEventSinkTESQuestStartStopEventPtrArray& array, BSTEventSinkTESQuestStartStopEvent*& key)
+uint32_t Find_BSTEventSink_TESQuestStartStopEvent(BSTEventSinkTESQuestStartStopEventPtrArray& arArray, BSTEventSinkTESQuestStartStopEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESQuestStartStopEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESQuestStartStopEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -9208,11 +9208,11 @@ struct BSTEventSinkTESResetEventEqualFunctor {
 
 // Find<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item from start on that equal() matches with key, or -1.
-uint32_t Find_TESResetEvent_ArrayEqualFunctor(BSTEventSinkTESResetEventPtrArray& array, BSTEventSinkTESResetEvent*& key, uint32_t start, BSTEventSinkTESResetEventEqualFunctor& equal)
+uint32_t Find_TESResetEvent_ArrayEqualFunctor(BSTEventSinkTESResetEventPtrArray& arArray, BSTEventSinkTESResetEvent*& arValue, uint32_t aiStartIndex, BSTEventSinkTESResetEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = start; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESResetEvent**>(array.data)[i], key)) {
+    for (uint32_t i = aiStartIndex; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESResetEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -9230,11 +9230,11 @@ struct BSTEventSinkTESResetEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find_BSTEventSink_TESResetEvent(BSTEventSinkTESResetEventPtrArray& array, BSTEventSinkTESResetEvent*& key)
+uint32_t Find_BSTEventSink_TESResetEvent(BSTEventSinkTESResetEventPtrArray& arArray, BSTEventSinkTESResetEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESResetEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESResetEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -9257,11 +9257,11 @@ struct BSTEventSinkTESResolveNPCTemplatesEventEqualFunctor {
 
 // Find<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item from start on that equal() matches with key, or -1.
-uint32_t Find_TESResolveNPCTemplatesEvent_ArrayEqualFunctor(BSTEventSinkTESResolveNPCTemplatesEventPtrArray& array, BSTEventSinkTESResolveNPCTemplatesEvent*& key, uint32_t start, BSTEventSinkTESResolveNPCTemplatesEventEqualFunctor& equal)
+uint32_t Find_TESResolveNPCTemplatesEvent_ArrayEqualFunctor(BSTEventSinkTESResolveNPCTemplatesEventPtrArray& arArray, BSTEventSinkTESResolveNPCTemplatesEvent*& arValue, uint32_t aiStartIndex, BSTEventSinkTESResolveNPCTemplatesEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = start; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESResolveNPCTemplatesEvent**>(array.data)[i], key)) {
+    for (uint32_t i = aiStartIndex; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESResolveNPCTemplatesEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -9279,11 +9279,11 @@ struct BSTEventSinkTESResolveNPCTemplatesEventPtrArray : BSTArrayHeapAllocator, 
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find_BSTEventSink_TESResolveNPCTemplatesEvent(BSTEventSinkTESResolveNPCTemplatesEventPtrArray& array, BSTEventSinkTESResolveNPCTemplatesEvent*& key)
+uint32_t Find_BSTEventSink_TESResolveNPCTemplatesEvent(BSTEventSinkTESResolveNPCTemplatesEventPtrArray& arArray, BSTEventSinkTESResolveNPCTemplatesEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESResolveNPCTemplatesEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESResolveNPCTemplatesEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -9306,11 +9306,11 @@ struct BSTEventSinkTESSceneActionEventEqualFunctor {
 
 // Find<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item from start on that equal() matches with key, or -1.
-uint32_t Find_TESSceneActionEvent_ArrayEqualFunctor(BSTEventSinkTESSceneActionEventPtrArray& array, BSTEventSinkTESSceneActionEvent*& key, uint32_t start, BSTEventSinkTESSceneActionEventEqualFunctor& equal)
+uint32_t Find_TESSceneActionEvent_ArrayEqualFunctor(BSTEventSinkTESSceneActionEventPtrArray& arArray, BSTEventSinkTESSceneActionEvent*& arValue, uint32_t aiStartIndex, BSTEventSinkTESSceneActionEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = start; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESSceneActionEvent**>(array.data)[i], key)) {
+    for (uint32_t i = aiStartIndex; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESSceneActionEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -9328,11 +9328,11 @@ struct BSTEventSinkTESSceneActionEventPtrArray : BSTArrayHeapAllocator, BSTArray
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find_BSTEventSink_TESSceneActionEvent(BSTEventSinkTESSceneActionEventPtrArray& array, BSTEventSinkTESSceneActionEvent*& key)
+uint32_t Find_BSTEventSink_TESSceneActionEvent(BSTEventSinkTESSceneActionEventPtrArray& arArray, BSTEventSinkTESSceneActionEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESSceneActionEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESSceneActionEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -9355,11 +9355,11 @@ struct BSTEventSinkTESSceneEventEqualFunctor {
 
 // Find<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item from start on that equal() matches with key, or -1.
-uint32_t Find_TESSceneEvent_ArrayEqualFunctor(BSTEventSinkTESSceneEventPtrArray& array, BSTEventSinkTESSceneEvent*& key, uint32_t start, BSTEventSinkTESSceneEventEqualFunctor& equal)
+uint32_t Find_TESSceneEvent_ArrayEqualFunctor(BSTEventSinkTESSceneEventPtrArray& arArray, BSTEventSinkTESSceneEvent*& arValue, uint32_t aiStartIndex, BSTEventSinkTESSceneEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = start; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESSceneEvent**>(array.data)[i], key)) {
+    for (uint32_t i = aiStartIndex; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESSceneEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -9377,11 +9377,11 @@ struct BSTEventSinkTESSceneEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find_BSTEventSink_TESSceneEvent(BSTEventSinkTESSceneEventPtrArray& array, BSTEventSinkTESSceneEvent*& key)
+uint32_t Find_BSTEventSink_TESSceneEvent(BSTEventSinkTESSceneEventPtrArray& arArray, BSTEventSinkTESSceneEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESSceneEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESSceneEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -9404,11 +9404,11 @@ struct BSTEventSinkTESScenePhaseEventEqualFunctor {
 
 // Find<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item from start on that equal() matches with key, or -1.
-uint32_t Find_TESScenePhaseEvent_ArrayEqualFunctor(BSTEventSinkTESScenePhaseEventPtrArray& array, BSTEventSinkTESScenePhaseEvent*& key, uint32_t start, BSTEventSinkTESScenePhaseEventEqualFunctor& equal)
+uint32_t Find_TESScenePhaseEvent_ArrayEqualFunctor(BSTEventSinkTESScenePhaseEventPtrArray& arArray, BSTEventSinkTESScenePhaseEvent*& arValue, uint32_t aiStartIndex, BSTEventSinkTESScenePhaseEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = start; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESScenePhaseEvent**>(array.data)[i], key)) {
+    for (uint32_t i = aiStartIndex; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESScenePhaseEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -9426,11 +9426,11 @@ struct BSTEventSinkTESScenePhaseEventPtrArray : BSTArrayHeapAllocator, BSTArrayB
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find_BSTEventSink_TESScenePhaseEvent(BSTEventSinkTESScenePhaseEventPtrArray& array, BSTEventSinkTESScenePhaseEvent*& key)
+uint32_t Find_BSTEventSink_TESScenePhaseEvent(BSTEventSinkTESScenePhaseEventPtrArray& arArray, BSTEventSinkTESScenePhaseEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESScenePhaseEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESScenePhaseEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -9453,11 +9453,11 @@ struct BSTEventSinkTESSellEventEqualFunctor {
 
 // Find<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item from start on that equal() matches with key, or -1.
-uint32_t Find_TESSellEvent_ArrayEqualFunctor(BSTEventSinkTESSellEventPtrArray& array, BSTEventSinkTESSellEvent*& key, uint32_t start, BSTEventSinkTESSellEventEqualFunctor& equal)
+uint32_t Find_TESSellEvent_ArrayEqualFunctor(BSTEventSinkTESSellEventPtrArray& arArray, BSTEventSinkTESSellEvent*& arValue, uint32_t aiStartIndex, BSTEventSinkTESSellEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = start; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESSellEvent**>(array.data)[i], key)) {
+    for (uint32_t i = aiStartIndex; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESSellEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -9475,11 +9475,11 @@ struct BSTEventSinkTESSellEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find_BSTEventSink_TESSellEvent(BSTEventSinkTESSellEventPtrArray& array, BSTEventSinkTESSellEvent*& key)
+uint32_t Find_BSTEventSink_TESSellEvent(BSTEventSinkTESSellEventPtrArray& arArray, BSTEventSinkTESSellEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESSellEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESSellEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -9502,11 +9502,11 @@ struct BSTEventSinkTESSleepStartEventEqualFunctor {
 
 // Find<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item from start on that equal() matches with key, or -1.
-uint32_t Find_TESSleepStartEvent_ArrayEqualFunctor(BSTEventSinkTESSleepStartEventPtrArray& array, BSTEventSinkTESSleepStartEvent*& key, uint32_t start, BSTEventSinkTESSleepStartEventEqualFunctor& equal)
+uint32_t Find_TESSleepStartEvent_ArrayEqualFunctor(BSTEventSinkTESSleepStartEventPtrArray& arArray, BSTEventSinkTESSleepStartEvent*& arValue, uint32_t aiStartIndex, BSTEventSinkTESSleepStartEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = start; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESSleepStartEvent**>(array.data)[i], key)) {
+    for (uint32_t i = aiStartIndex; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESSleepStartEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -9524,11 +9524,11 @@ struct BSTEventSinkTESSleepStartEventPtrArray : BSTArrayHeapAllocator, BSTArrayB
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find_BSTEventSink_TESSleepStartEvent(BSTEventSinkTESSleepStartEventPtrArray& array, BSTEventSinkTESSleepStartEvent*& key)
+uint32_t Find_BSTEventSink_TESSleepStartEvent(BSTEventSinkTESSleepStartEventPtrArray& arArray, BSTEventSinkTESSleepStartEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESSleepStartEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESSleepStartEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -9551,11 +9551,11 @@ struct BSTEventSinkTESSleepStopEventEqualFunctor {
 
 // Find<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item from start on that equal() matches with key, or -1.
-uint32_t Find_TESSleepStopEvent_ArrayEqualFunctor(BSTEventSinkTESSleepStopEventPtrArray& array, BSTEventSinkTESSleepStopEvent*& key, uint32_t start, BSTEventSinkTESSleepStopEventEqualFunctor& equal)
+uint32_t Find_TESSleepStopEvent_ArrayEqualFunctor(BSTEventSinkTESSleepStopEventPtrArray& arArray, BSTEventSinkTESSleepStopEvent*& arValue, uint32_t aiStartIndex, BSTEventSinkTESSleepStopEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = start; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESSleepStopEvent**>(array.data)[i], key)) {
+    for (uint32_t i = aiStartIndex; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESSleepStopEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -9573,11 +9573,11 @@ struct BSTEventSinkTESSleepStopEventPtrArray : BSTArrayHeapAllocator, BSTArrayBa
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find_BSTEventSink_TESSleepStopEvent(BSTEventSinkTESSleepStopEventPtrArray& array, BSTEventSinkTESSleepStopEvent*& key)
+uint32_t Find_BSTEventSink_TESSleepStopEvent(BSTEventSinkTESSleepStopEventPtrArray& arArray, BSTEventSinkTESSleepStopEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESSleepStopEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESSleepStopEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -9600,11 +9600,11 @@ struct BSTEventSinkTESSpellCastEventEqualFunctor {
 
 // Find<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item from start on that equal() matches with key, or -1.
-uint32_t Find_TESSpellCastEvent_ArrayEqualFunctor(BSTEventSinkTESSpellCastEventPtrArray& array, BSTEventSinkTESSpellCastEvent*& key, uint32_t start, BSTEventSinkTESSpellCastEventEqualFunctor& equal)
+uint32_t Find_TESSpellCastEvent_ArrayEqualFunctor(BSTEventSinkTESSpellCastEventPtrArray& arArray, BSTEventSinkTESSpellCastEvent*& arValue, uint32_t aiStartIndex, BSTEventSinkTESSpellCastEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = start; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESSpellCastEvent**>(array.data)[i], key)) {
+    for (uint32_t i = aiStartIndex; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESSpellCastEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -9622,11 +9622,11 @@ struct BSTEventSinkTESSpellCastEventPtrArray : BSTArrayHeapAllocator, BSTArrayBa
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find_BSTEventSink_TESSpellCastEvent(BSTEventSinkTESSpellCastEventPtrArray& array, BSTEventSinkTESSpellCastEvent*& key)
+uint32_t Find_BSTEventSink_TESSpellCastEvent(BSTEventSinkTESSpellCastEventPtrArray& arArray, BSTEventSinkTESSpellCastEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESSpellCastEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESSpellCastEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -9649,11 +9649,11 @@ struct BSTEventSinkTESSwitchRaceCompleteEventEqualFunctor {
 
 // Find<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item from start on that equal() matches with key, or -1.
-uint32_t Find_TESSwitchRaceCompleteEvent_ArrayEqualFunctor(BSTEventSinkTESSwitchRaceCompleteEventPtrArray& array, BSTEventSinkTESSwitchRaceCompleteEvent*& key, uint32_t start, BSTEventSinkTESSwitchRaceCompleteEventEqualFunctor& equal)
+uint32_t Find_TESSwitchRaceCompleteEvent_ArrayEqualFunctor(BSTEventSinkTESSwitchRaceCompleteEventPtrArray& arArray, BSTEventSinkTESSwitchRaceCompleteEvent*& arValue, uint32_t aiStartIndex, BSTEventSinkTESSwitchRaceCompleteEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = start; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESSwitchRaceCompleteEvent**>(array.data)[i], key)) {
+    for (uint32_t i = aiStartIndex; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESSwitchRaceCompleteEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -9671,11 +9671,11 @@ struct BSTEventSinkTESSwitchRaceCompleteEventPtrArray : BSTArrayHeapAllocator, B
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find_BSTEventSink_TESSwitchRaceCompleteEvent(BSTEventSinkTESSwitchRaceCompleteEventPtrArray& array, BSTEventSinkTESSwitchRaceCompleteEvent*& key)
+uint32_t Find_BSTEventSink_TESSwitchRaceCompleteEvent(BSTEventSinkTESSwitchRaceCompleteEventPtrArray& arArray, BSTEventSinkTESSwitchRaceCompleteEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESSwitchRaceCompleteEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESSwitchRaceCompleteEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -9698,11 +9698,11 @@ struct BSTEventSinkTESTopicInfoEventEqualFunctor {
 
 // Find<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item from start on that equal() matches with key, or -1.
-uint32_t Find_TESTopicInfoEvent_ArrayEqualFunctor(BSTEventSinkTESTopicInfoEventPtrArray& array, BSTEventSinkTESTopicInfoEvent*& key, uint32_t start, BSTEventSinkTESTopicInfoEventEqualFunctor& equal)
+uint32_t Find_TESTopicInfoEvent_ArrayEqualFunctor(BSTEventSinkTESTopicInfoEventPtrArray& arArray, BSTEventSinkTESTopicInfoEvent*& arValue, uint32_t aiStartIndex, BSTEventSinkTESTopicInfoEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = start; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESTopicInfoEvent**>(array.data)[i], key)) {
+    for (uint32_t i = aiStartIndex; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESTopicInfoEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -9720,11 +9720,11 @@ struct BSTEventSinkTESTopicInfoEventPtrArray : BSTArrayHeapAllocator, BSTArrayBa
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find_BSTEventSink_TESTopicInfoEvent(BSTEventSinkTESTopicInfoEventPtrArray& array, BSTEventSinkTESTopicInfoEvent*& key)
+uint32_t Find_BSTEventSink_TESTopicInfoEvent(BSTEventSinkTESTopicInfoEventPtrArray& arArray, BSTEventSinkTESTopicInfoEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESTopicInfoEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESTopicInfoEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }

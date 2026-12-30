@@ -46,9 +46,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool TEShavokUtilities_lambda_3917b636_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *value, *key);
+bool TEShavokUtilities_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -70,8 +70,8 @@ extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record* record);
 
-bool TEShavokUtilities_lambda_4b841932_operator_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
+bool TEShavokUtilities_lambda_4b841932_operator_call(void* unused, Record** aHandle) {
+    Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
@@ -299,10 +299,10 @@ struct hknpBodyId { uint32_t value; };
 struct BhkBody { uint8_t pad[0x10]; void* node; };
 struct TESObjectREFR { uint32_t pad; };
 
-TESObjectREFR* TESHavokUtilities_FindBodyIdRef(void* world, hknpBodyId id)
+TESObjectREFR* TESHavokUtilities_FindBodyIdRef(void* arWorld, hknpBodyId aBodyId)
 {
     TESObjectREFR* result = nullptr;
-    BhkBody* body = (BhkBody*)bhkNPCollisionObject_Getbhk_hknpBSWorld(world, &id);
+    BhkBody* body = (BhkBody*)bhkNPCollisionObject_Getbhk_hknpBSWorld(arWorld, &aBodyId);
     if (body)
         result = (TESObjectREFR*)TESObjectREFR_FindReferenceFor3D(body->node);
     return result;
@@ -398,11 +398,11 @@ bhkNPCollisionObject* FindFirstCollisionObject(NiAVObject* object);
 
 namespace TESHavokUtilities {
 // src: PC_PDB_2019 0x14063bbe0
-bool NotifyReferenceOfDynamicMovement(const TESObjectREFR& reference, bool moving) {
+bool NotifyReferenceOfDynamicMovement(const TESObjectREFR& arRefr, bool aEnable) {
     bool updated = false;
-    NiAVObject* object = reference.Get3D();
+    NiAVObject* object = arRefr.Get3D();
     bhkNPCollisionObjectBase* collision = nullptr;
-    if (reference.AsActor()) {
+    if (arRefr.AsActor()) {
         collision = bhkUtilFunctions::FindFirstCollisionObject(object);
     } else if (object && object->collisionObject) {
         collision = bhkNPCollisionObject::GetbhkNPCollisionObject(object);
@@ -416,10 +416,10 @@ bool NotifyReferenceOfDynamicMovement(const TESObjectREFR& reference, bool movin
             }
         }
     }
-    if (collision && collision->IsDynamicMoving() != moving) {
+    if (collision && collision->IsDynamicMoving() != aEnable) {
         updated = true;
-        collision->SetDynamicMoving(moving);
-        if (moving) {
+        collision->SetDynamicMoving(aEnable);
+        if (aEnable) {
             collision->MarkMovementChanged();
         }
     }
@@ -455,10 +455,10 @@ bool TESHavokUtilities_CheckTransChangeCallback(NiAVObject* task)
 {
     if (task == NULL || task->m_spCollisionObject != NULL)
         return true;
-    Info info = {};
-    Wrapper wrapper = { &info };
+    Info counts = {};
+    Wrapper wrapper = { &counts };
     BSVisit_TraverseScenegraphNPCollision_lambda_622235e1(task, &wrapper);
-    if (info.state == 0 || info.counter != 0 || info.flags != 0)
+    if (counts.state == 0 || counts.counter != 0 || counts.flags != 0)
         return true;
     return false;
 }
@@ -892,26 +892,26 @@ void BSVisit_TraverseScenegraphNPCollision_lambda_4e443c26(void* context, CallAr
 void hknpBSWorld_unmarkForRead(void* result);
 void hknpBSWorld_unmarkForWrite(void* result);
 
-void TESHavokUtilities_AddExplosionImpulse(NiAVObject* context, void* value2, float value3, void* value4)
+void TESHavokUtilities_AddExplosionImpulse(NiAVObject* apObject, void* aLocation, float afMagnitude, void* apHitData)
 {
     CallArgs args;
-    Output output;
+    Output writeMark;
 
-    args.value2 = value2;
-    output.result = 0;
-    args.value4Addr = &value4;
-    args.value3Addr = &value3;
-    output.state = 2;
-    args.output = &output;
+    args.value2 = aLocation;
+    writeMark.result = 0;
+    args.value4Addr = &apHitData;
+    args.value3Addr = &afMagnitude;
+    writeMark.state = 2;
+    args.output = &writeMark;
 
-    BSVisit_TraverseScenegraphNPCollision_lambda_4e443c26(context, &args);
+    BSVisit_TraverseScenegraphNPCollision_lambda_4e443c26(apObject, &args);
 
-    if (output.result != 0)
+    if (writeMark.result != 0)
     {
-        if (output.state == 0)
-            hknpBSWorld_unmarkForRead(output.result);
+        if (writeMark.state == 0)
+            hknpBSWorld_unmarkForRead(writeMark.result);
         else
-            hknpBSWorld_unmarkForWrite(output.result);
+            hknpBSWorld_unmarkForWrite(writeMark.result);
     }
 }
 }   // namespace ns_TESHavokUtilities_AddExplosionImpulse
@@ -936,10 +936,10 @@ namespace ns_TESHavokUtilities_IsTelekinesisObject {
 class bhkNPCollisionObject;
 uint8_t bhkNPCollisionObject_HasProperty_float(void*, uint32_t);
 
-bool TESHavokUtilities_IsTelekinesisObject(bhkNPCollisionObject* object)
+bool TESHavokUtilities_IsTelekinesisObject(bhkNPCollisionObject* apBody)
 {
-    if (object != 0) {
-        if (bhkNPCollisionObject_HasProperty_float(object, 0xcb2f) != 0) {
+    if (apBody != 0) {
+        if (bhkNPCollisionObject_HasProperty_float(apBody, 0xcb2f) != 0) {
             return true;
         }
     }
@@ -1003,10 +1003,10 @@ namespace ns_TESHavokUtilities_IsNonSelfDamagingThrownObject {
 class bhkNPCollisionObject;
 uint8_t bhkNPCollisionObject_HasProperty_unsigned_int(void*, uint32_t);
 
-bool TESHavokUtilities_IsNonSelfDamagingThrownObject(bhkNPCollisionObject* object)
+bool TESHavokUtilities_IsNonSelfDamagingThrownObject(bhkNPCollisionObject* apBody)
 {
-    if (object != 0) {
-        if (bhkNPCollisionObject_HasProperty_unsigned_int(object, 0xcb31) != 0) {
+    if (apBody != 0) {
+        if (bhkNPCollisionObject_HasProperty_unsigned_int(apBody, 0xcb31) != 0) {
             return true;
         }
     }
@@ -1037,11 +1037,11 @@ class bhkNPCollisionObject;
 uint8_t bhkNPCollisionObject_HasProperty_bool(void*, uint32_t);
 void bhkNPCollisionObject_RemoveProperty(void*, uint32_t);
 
-void TESHavokUtilities_ClearPlayerGrabThrownObject(bhkNPCollisionObject* object)
+void TESHavokUtilities_ClearPlayerGrabThrownObject(bhkNPCollisionObject* apBody)
 {
-    if (object != 0) {
-        if (bhkNPCollisionObject_HasProperty_bool(object, 0xcb32) != 0) {
-            bhkNPCollisionObject_RemoveProperty(object, 0xcb32);
+    if (apBody != 0) {
+        if (bhkNPCollisionObject_HasProperty_bool(apBody, 0xcb32) != 0) {
+            bhkNPCollisionObject_RemoveProperty(apBody, 0xcb32);
         }
     }
 }
@@ -1517,33 +1517,33 @@ void hknpTriangleShape_setVertices(ChildShape* child, ChildData* data, ChildData
 void hknpCollisionQueryDispatcherBase_getClosestPoints(void* dispatcher, Walker* walker, hknpClosestPointsQuery* query, hknpShapeQueryInfo* context,
                    const Filter* filter, void* arg5, void* arg6, void* arg7, bool arg8, void* arg9);
 
-void hknpClosestPointFuncs_externMeshVsShape_TEShavokUtilities(Walker* walker, const hknpClosestPointsQuery& query, const hknpShapeQueryInfo& context,
-                   const Filter* filter, void* targetShapeFilterData, void* targetShapeInfo, void* queryToTarget, bool queryAndTargetSwapped, hknpCollisionQueryCollector* collector)
+void hknpClosestPointFuncs_externMeshVsShape_TEShavokUtilities(Walker* queryContext, const hknpClosestPointsQuery& query, const hknpShapeQueryInfo& queryShapeInfo,
+                   const Filter* targetShape, void* targetShapeFilterData, void* targetShapeInfo, void* queryToTarget, bool queryAndTargetSwapped, hknpCollisionQueryCollector* collector)
 {
     Shape* shape = (Shape*)query.shape;
     ChildCollection* children = shape->children;
     for (int i = 0; i < children->GetCount(); ++i)
     {
-        ChildData data;
-        children->GetChild(i, &data);
-        ChildShape* child = walker->childShape;
+        ChildData triangleVertices;
+        children->GetChild(i, &triangleVertices);
+        ChildShape* child = queryContext->childShape;
         ChildBounds bounds;
-        hknpTriangleShape_setVertices(child, &data, &bounds.lower, &bounds.upper);
-        child->filterInfo = filter->filterInfo;
+        hknpTriangleShape_setVertices(child, &triangleVertices, &bounds.lower, &bounds.upper);
+        child->filterInfo = targetShape->filterInfo;
 
-        hknpShapeQueryInfo childContext(context);
-        childContext.path.Append(i, shape->keyBits);
+        hknpShapeQueryInfo triangleShapeInfo(queryShapeInfo);
+        triangleShapeInfo.path.Append(i, shape->keyBits);
 
         hknpClosestPointsQuery childQuery = query;
         childQuery.shape = child;
 
-        if (walker->listener)
+        if (queryContext->listener)
         {
             unsigned short childKey = children->GetChildKey(i);
-            walker->listener->OnChild(childKey, 4, context.unk00, context.unk08, shape, childContext.path.key, child,
+            queryContext->listener->OnChild(childKey, 4, queryShapeInfo.unk00, queryShapeInfo.unk08, shape, triangleShapeInfo.path.key, child,
                                       &childQuery.unk08);
         }
-        hknpCollisionQueryDispatcherBase_getClosestPoints(walker->dispatcher, walker, &childQuery, &childContext, filter, targetShapeFilterData, targetShapeInfo, queryToTarget, queryAndTargetSwapped, collector);
+        hknpCollisionQueryDispatcherBase_getClosestPoints(queryContext->dispatcher, queryContext, &childQuery, &triangleShapeInfo, targetShape, targetShapeFilterData, targetShapeInfo, queryToTarget, queryAndTargetSwapped, collector);
     }
 }
 }   // namespace ns_hknpClosestPointFuncs_externMeshVsShape_TEShavokUtilities
@@ -1731,45 +1731,45 @@ struct hknpCollisionQueryContext {
 };
 
 // src: reasoned name (Havok hknp: the shape query of a static compound shape, run against every instance in use)
-void hknpClosestPointFuncs_compoundVsShape_TEShavokUtilities(hknpCollisionQueryContext* context, const hknpClosestPointsQuery& target, const hknpShapeQueryInfo& targetInfo,
-    const hknpShape* query, const void* queryInfo, const void* queryFilterData, const hkTransformf& queryToTarget, bool swapped,
+void hknpClosestPointFuncs_compoundVsShape_TEShavokUtilities(hknpCollisionQueryContext* queryContext, const hknpClosestPointsQuery& query, const hknpShapeQueryInfo& queryShapeInfo,
+    const hknpShape* targetShape, const void* targetShapeFilterData, const void* targetShapeInfo, const hkTransformf& queryToTarget, bool queryAndTargetSwapped,
     hknpCollisionQueryCollector* collector)
 {
-    const hknpStaticCompoundShape* shape = (const hknpStaticCompoundShape*)target.m_shape;
-    for (hknpStaticCompoundShape::Iterator it(*shape); it.isValid(); it.next()) {
-        const hknpShapeInstance& instance = shape->m_instances[it.getIndex()];
+    const hknpStaticCompoundShape* shape = (const hknpStaticCompoundShape*)query.m_shape;
+    for (hknpStaticCompoundShape::Iterator iter(*shape); iter.isValid(); iter.next()) {
+        const hknpShapeInstance& instance = shape->m_instances[iter.getIndex()];
 
-        hkTransformf queryToInstance;
-        queryToInstance.hkTransformf_setMul(queryToTarget, instance.m_transform);
+        hkTransformf queryChildToTarget;
+        queryChildToTarget.hkTransformf_setMul(queryToTarget, instance.m_transform);
 
-        hkTransformf instanceToWorld;
-        SetMul(instanceToWorld, *targetInfo.m_shapeToWorld, instance.m_transform);
+        hkTransformf queryChildToWorld;
+        SetMul(queryChildToWorld, *queryShapeInfo.m_shapeToWorld, instance.m_transform);
 
         const hknpShape* childShape = instance.m_shape;
-        hknpShapeQueryInfo instanceInfo = targetInfo;
-        instanceInfo.m_shapeKeyPath.appendSubKey(it.getIndex(), shape->m_numShapeKeyBits);
-        instanceInfo.m_shapeToWorld = &instanceToWorld;
-        instanceInfo.m_shapeAabb = 0;
-        instanceInfo.m_shapeConvexRadius = childShape->m_convexRadius;
+        hknpShapeQueryInfo instanceShapeInfo = queryShapeInfo;
+        instanceShapeInfo.m_shapeKeyPath.appendSubKey(iter.getIndex(), shape->m_numShapeKeyBits);
+        instanceShapeInfo.m_shapeToWorld = &queryChildToWorld;
+        instanceShapeInfo.m_shapeAabb = 0;
+        instanceShapeInfo.m_shapeConvexRadius = childShape->m_convexRadius;
 
         __m128 scale = instance.m_scale.m_quad;
         __m128 diff = _mm_sub_ps(scale, g_vectorfConstants_3_m128_f32_0.m_quad);
         diff = _mm_castsi128_ps(_mm_srli_epi32(_mm_slli_epi32(_mm_castps_si128(diff), 1), 1));
         if ((_mm_movemask_ps(_mm_cmple_ps(diff, g_vectorfConstants_35_m128_f32_0.m_quad)) & 7) != 7) {
-            instanceInfo.m_shapeIsScaled = 1;
-            instanceInfo.m_shapeHasFlippedFaces = ~(instance.m_transform.m_col[0].m_quad.m128_u32[3] >> 5) & 1;
-            instanceInfo.m_shapeScale.m_quad = scale;
-            instanceInfo.m_shapeScaleOffset.m_quad = _mm_setzero_ps();
+            instanceShapeInfo.m_shapeIsScaled = 1;
+            instanceShapeInfo.m_shapeHasFlippedFaces = ~(instance.m_transform.m_col[0].m_quad.m128_u32[3] >> 5) & 1;
+            instanceShapeInfo.m_shapeScale.m_quad = scale;
+            instanceShapeInfo.m_shapeScaleOffset.m_quad = _mm_setzero_ps();
         }
 
-        hknpClosestPointsQuery instanceTarget = target;
-        instanceTarget.m_shape = childShape;
-        if (context->m_shapeTagCodec)
-            context->m_shapeTagCodec->decode(instance.m_shapeTag, 4, targetInfo.m_body, targetInfo.m_rootShape, shape,
-                instanceInfo.m_shapeKeyPath.m_key, childShape, &instanceTarget.m_filterData);
+        hknpClosestPointsQuery childQuery = query;
+        childQuery.m_shape = childShape;
+        if (queryContext->m_shapeTagCodec)
+            queryContext->m_shapeTagCodec->decode(instance.m_shapeTag, 4, queryShapeInfo.m_body, queryShapeInfo.m_rootShape, shape,
+                instanceShapeInfo.m_shapeKeyPath.m_key, childShape, &childQuery.m_filterData);
 
-        context->m_dispatcher->hknpCollisionQueryDispatcherBase_getClosestPoints(context, instanceTarget, instanceInfo, query, queryInfo, queryFilterData,
-            queryToInstance, swapped, collector);
+        queryContext->m_dispatcher->hknpCollisionQueryDispatcherBase_getClosestPoints(queryContext, childQuery, instanceShapeInfo, targetShape, targetShapeFilterData, targetShapeInfo,
+            queryChildToTarget, queryAndTargetSwapped, collector);
     }
 }
 }   // namespace ns_hknpClosestPointFuncs_compoundVsShape_TEShavokUtilities
@@ -1780,12 +1780,12 @@ struct hknpCollisionQueryContext;
 void hknpClosestPointFuncs_getClosestPointsFlipped_TEShavokUtilities(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data);
 void hknpClosestPointFuncs_compoundVsShape_TEShavokUtilities(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data);
 
-void hknpClosestPointFuncs_compoundVsCompound_TEShavokUtilities(hknpCollisionQueryContext* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, bool mode, uint64_t data)
+void hknpClosestPointFuncs_compoundVsCompound_TEShavokUtilities(hknpCollisionQueryContext* queryContext, DispatchSource* query, void* queryShapeInfo, DispatchField* targetShape, uint64_t targetShapeFilterData, uint64_t targetShapeInfo, uint64_t queryToTarget, bool queryAndTargetSwapped, uint64_t collector)
 {
-    if (source->unknown020->unknown012 > context->unknown012)
-        hknpClosestPointFuncs_getClosestPointsFlipped_TEShavokUtilities(object, source, count, context, value, index, flags, mode, data);
+    if (query->unknown020->unknown012 > targetShape->unknown012)
+        hknpClosestPointFuncs_getClosestPointsFlipped_TEShavokUtilities(queryContext, query, queryShapeInfo, targetShape, targetShapeFilterData, targetShapeInfo, queryToTarget, queryAndTargetSwapped, collector);
     else
-        hknpClosestPointFuncs_compoundVsShape_TEShavokUtilities(object, source, count, context, value, index, flags, mode, data);
+        hknpClosestPointFuncs_compoundVsShape_TEShavokUtilities(queryContext, query, queryShapeInfo, targetShape, targetShapeFilterData, targetShapeInfo, queryToTarget, queryAndTargetSwapped, collector);
 }
 }   // namespace ns_hknpClosestPointFuncs_compoundVsCompound_TEShavokUtilities
 
@@ -2222,16 +2222,16 @@ void hknpCastShapeFuncs_castShapeConvex_TEShavokUtilities(
     const hknpShapeCastQuery& query,
     const hknpShapeQueryInfo& queryShapeInfo,
     const hknpConvexShape* targetShape,
-    const hknpQueryFilterData& targetFilterData,
+    const hknpQueryFilterData& targetShapeFilterData,
     const hknpShapeQueryInfo& targetShapeInfo,
-    const hkTransformf& bToA,
+    const hkTransformf& queryToTarget,
     bool /*queryAndTargetSwapped*/,
     hknpCollisionQueryCollector* collector,
     hknpCollisionQueryCollector* startCollector)
 {
     bool hitFound = false;
     const hknpConvexShape* queryShape = query.m_shape;
-    hkTransformf curBToA = bToA;
+    hkTransformf curBToA = queryToTarget;
     hkSimdFloat32 bestFrac = hkSimdFloat32::getConstant<HK_QUADREAL_MAX>();
     const hkcdVertex* queryVerts = queryShape->getVertices();
     int numTargetVerts = targetShape->m_numVertices;
@@ -2274,18 +2274,18 @@ void hknpCastShapeFuncs_castShapeConvex_TEShavokUtilities(
             *reinterpret_cast<hkUint32*>(cache.m_data) = 0;
             cache.m_gskFlags = 0x41;
 
-            hkcdGsk::GetClosestPointOutput output;
+            hkcdGsk::GetClosestPointOutput result;
             hkcdGsk::GetClosestPointStatus st = hkcdGsk::getClosestPoint(
                 targetVerts, numTargetVerts,
                 queryVerts, numQueryVerts,
-                input, &cache, output);
+                input, &cache, result);
             hkSimdFloat32 dist;
-            dist.setSub(output.m_distance, combinedRadius);
+            dist.setSub(result.m_distance, combinedRadius);
             if (st > 4 || dist >= bestFrac) {
                 break;
             }
-            hitPos.setSubMul(output.m_closestPointOnA, output.m_normalInA, radB);
-            hitNormal.setNeg<4>(output.m_normalInA);
+            hitPos.setSubMul(result.m_closestPointOnA, result.m_normalInA, radB);
+            hitNormal.setNeg<4>(result.m_normalInA);
             bestFrac = dist;
         }
 
@@ -2297,7 +2297,7 @@ void hknpCastShapeFuncs_castShapeConvex_TEShavokUtilities(
             hknpCollisionResult hit;
             fillCollisionResult(
                 hit, hitPos, hitNormal, bestFrac,
-                query, queryShapeInfo, targetShape, targetFilterData, targetShapeInfo, 4);
+                query, queryShapeInfo, targetShape, targetShapeFilterData, targetShapeInfo, 4);
             startCollector->addHit(hit);
         }
 
@@ -2318,7 +2318,7 @@ void hknpCastShapeFuncs_castShapeConvex_TEShavokUtilities(
             break;
         }
         curBToA.getTranslation().mul(nextFrac);
-        curBToA.getTranslation().add(bToA.getTranslation());
+        curBToA.getTranslation().add(queryToTarget.getTranslation());
         frac = nextFrac;
         ++iter;
     } while (iter < 0x100);
@@ -2330,7 +2330,7 @@ void hknpCastShapeFuncs_castShapeConvex_TEShavokUtilities(
         hknpCollisionResult hit;
         fillCollisionResult(
             hit, hitPos, hitNormal, frac,
-            query, queryShapeInfo, targetShape, targetFilterData, targetShapeInfo, 2);
+            query, queryShapeInfo, targetShape, targetShapeFilterData, targetShapeInfo, 2);
         collector->addHit(hit);
     }
 }
@@ -2375,11 +2375,11 @@ struct Holder
 	int TEShavokUtilities_lambda_622235e1_operator_call(Obj* obj);
 };
 
-int Holder::TEShavokUtilities_lambda_622235e1_operator_call(Obj* obj)
+int Holder::TEShavokUtilities_lambda_622235e1_operator_call(Obj* apColObj)
 {
 	int value;
-	if (*bhkNPCollisionObject_GetBodyId(obj, &value) != 0x7fffffff) {
-		hknpBody* info = bhkNPCollisionObject_GetBody(obj);
+	if (*bhkNPCollisionObject_GetBodyId(apColObj, &value) != 0x7fffffff) {
+		hknpBody* info = bhkNPCollisionObject_GetBody(apColObj);
 		if (info) {
 			uint32_t flags = info->m_flags;
 			if (flags & 1)
@@ -2464,8 +2464,8 @@ extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
 
-bool TEShavokUtilities_lambda_88ea4e13_operator_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
+bool TEShavokUtilities_lambda_88ea4e13_operator_call(void* unused, Record** aHandle) {
+    Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
@@ -2483,10 +2483,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool TEShavokUtilities_lambda_88ea4e13_helper_func_cdecl(ManagedObject* const& object)
+bool TEShavokUtilities_lambda_88ea4e13_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -2513,9 +2513,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool TEShavokUtilities_lambda_3a4f4276_helper_func_cdecl(void* const& item)
+bool TEShavokUtilities_lambda_3a4f4276_helper_func_cdecl(void* const& aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_TEShavokUtilities_lambda_3a4f4276_helper_func_cdecl
@@ -2985,18 +2985,18 @@ struct SubInner2 {
 
 float bhkNPCollisionObject_GetMass(SubObject* sub);
 
-int BSVisit_TraverseScenegraphNPCollision_lambda_499c6ed8(NiAVObject* object, float** accumulator)
+int BSVisit_TraverseScenegraphNPCollision_lambda_499c6ed8(NiAVObject* apAVObject, float** visitor)
 {
     int result = 0;
-    if (object) {
-        SubObject* sub = ((Node*)object)->sub;
+    if (apAVObject) {
+        SubObject* sub = ((Node*)apAVObject)->sub;
         if (sub) {
             if (sub->UnkC8()) {
                 SubInner* inner = (SubInner*)sub;
                 if (inner->unk10) {
                     SubInner2* inner2 = (SubInner2*)inner->unk10;
                     if (!(inner2->flags & 1)) {
-                        float* target = *accumulator;
+                        float* target = *visitor;
                         float value = bhkNPCollisionObject_GetMass(sub);
                         *target = *target + value;
                     }
@@ -3005,14 +3005,14 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_499c6ed8(NiAVObject* object, fl
             }
         }
 
-        Node* node = object->AsNode();
+        Node* node = apAVObject->AsNode();
         if (node) {
             uint32_t count = node->count;
             for (uint32_t i = 0; i < count; ++i) {
                 if (result == 1)
                     break;
                 NiAVObject* child = node->children[i];
-                result = BSVisit_TraverseScenegraphNPCollision_lambda_499c6ed8(child, accumulator);
+                result = BSVisit_TraverseScenegraphNPCollision_lambda_499c6ed8(child, visitor);
             }
         }
     }
@@ -3045,24 +3045,24 @@ struct Node {
 int TEShavokUtilities_lambda_4e443c26_operator_call(Context* context, Node* node);
 
 // Visits a node's child, then recurses through the items of its owner.
-int BSVisit_TraverseScenegraphNPCollision_lambda_4e443c26(Node* node, Context* context)
+int BSVisit_TraverseScenegraphNPCollision_lambda_4e443c26(Node* apAVObject, Context* visitor)
 {
     unsigned int index = 0;
     int result = 0;
-    if (node) {
-        Node* child = node->child;
+    if (apAVObject) {
+        Node* child = apAVObject->child;
         if (child && child->vtable->queryChild(child)) {
-            result = TEShavokUtilities_lambda_4e443c26_operator_call(context, child);
+            result = TEShavokUtilities_lambda_4e443c26_operator_call(visitor, child);
         }
         if (result == 2) {
             result = 0;
         } else {
-            Node* owner = node->vtable->getOwner(node);
+            Node* owner = apAVObject->vtable->getOwner(apAVObject);
             if (owner) {
                 unsigned int count = owner->itemCount;
                 for (; index < count && result != 1; ++index) {
                     Node* item = owner->items[index];
-                    result = BSVisit_TraverseScenegraphNPCollision_lambda_4e443c26(item, context);
+                    result = BSVisit_TraverseScenegraphNPCollision_lambda_4e443c26(item, visitor);
                 }
             }
         }
@@ -3096,24 +3096,24 @@ struct Node {
 int TEShavokUtilities_lambda_622235e1_operator_call(Context* context, Node* node);
 
 // Visits a node's child, then recurses through the items of its owner.
-int BSVisit_TraverseScenegraphNPCollision_lambda_622235e1(Node* node, Context* context)
+int BSVisit_TraverseScenegraphNPCollision_lambda_622235e1(Node* apAVObject, Context* visitor)
 {
     unsigned int index = 0;
     int result = 0;
-    if (node) {
-        Node* child = node->child;
+    if (apAVObject) {
+        Node* child = apAVObject->child;
         if (child && child->vtable->queryChild(child)) {
-            result = TEShavokUtilities_lambda_622235e1_operator_call(context, child);
+            result = TEShavokUtilities_lambda_622235e1_operator_call(visitor, child);
         }
         if (result == 2) {
             result = 0;
         } else {
-            Node* owner = node->vtable->getOwner(node);
+            Node* owner = apAVObject->vtable->getOwner(apAVObject);
             if (owner) {
                 unsigned int count = owner->itemCount;
                 for (; index < count && result != 1; ++index) {
                     Node* item = owner->items[index];
-                    result = BSVisit_TraverseScenegraphNPCollision_lambda_622235e1(item, context);
+                    result = BSVisit_TraverseScenegraphNPCollision_lambda_622235e1(item, visitor);
                 }
             }
         }
@@ -3182,19 +3182,19 @@ struct Functor {
 
 // Recursively traverses scenegraph collision objects and applies the visitor.
 // src: PC_PDB_2019 0x14063f530
-uint32_t Traverse(NiAVObject* obj, Functor& fn) {
+uint32_t Traverse(NiAVObject* apAVObject, Functor& visitor) {
     uint32_t res = 0;
-    if (obj) {
-        NiCollisionObject* col = obj->colObj;
+    if (apAVObject) {
+        NiCollisionObject* col = apAVObject->colObj;
         if (col && col->Check()) {
-            res = fn(col);
+            res = visitor(col);
         }
-        NiNode* node = obj->IsNode();
+        NiNode* node = apAVObject->IsNode();
         if (node) {
             uint32_t count = node->childrenCount;
             for (uint32_t i = 0; i < count && res != 1; ++i) {
                 NiAVObject* child = node->children[i];
-                res = Traverse(child, fn);
+                res = Traverse(child, visitor);
             }
         }
     }
@@ -3227,24 +3227,24 @@ struct Node {
 int TEShavokUtilities_lambda_f5df66df_operator_call(Context* context, Node* node);
 
 // Visits a node's child, then recurses through the items of its owner.
-int BSVisit_TraverseScenegraphNPCollision_lambda_f5df66df(Node* node, Context* context)
+int BSVisit_TraverseScenegraphNPCollision_lambda_f5df66df(Node* apAVObject, Context* visitor)
 {
     unsigned int index = 0;
     int result = 0;
-    if (node) {
-        Node* child = node->child;
+    if (apAVObject) {
+        Node* child = apAVObject->child;
         if (child && child->vtable->queryChild(child)) {
-            result = TEShavokUtilities_lambda_f5df66df_operator_call(context, child);
+            result = TEShavokUtilities_lambda_f5df66df_operator_call(visitor, child);
         }
         if (result == 2) {
             result = 0;
         } else {
-            Node* owner = node->vtable->getOwner(node);
+            Node* owner = apAVObject->vtable->getOwner(apAVObject);
             if (owner) {
                 unsigned int count = owner->itemCount;
                 for (; index < count && result != 1; ++index) {
                     Node* item = owner->items[index];
-                    result = BSVisit_TraverseScenegraphNPCollision_lambda_f5df66df(item, context);
+                    result = BSVisit_TraverseScenegraphNPCollision_lambda_f5df66df(item, visitor);
                 }
             }
         }
@@ -3302,9 +3302,9 @@ void hknpClosestPointFuncs_compoundVsShape_TEShavokUtilities(CollisionDetector* 
                    const QueryFilterData* queryFilterData, void* targetShape, hkTransformf* queryToTarget, bool flipped,
                    hknpCollisionQueryCollector* collector);
 
-void hknpClosestPointFuncs_getClosestPointsFlipped_TEShavokUtilities(CollisionDetector* detector, const CollisionQuery* query, void* queryShape, void* targetShapeInfo,
-                   const QueryFilterData* targetFilterData, void* queryInfo, const hkTransformf* queryToTarget,
-                   bool flipped, hknpCollisionQueryCollector* collector)
+void hknpClosestPointFuncs_getClosestPointsFlipped_TEShavokUtilities(CollisionDetector* queryContext, const CollisionQuery* query, void* queryShapeInfo, void* targetShape,
+                   const QueryFilterData* targetShapeFilterData, void* targetShapeInfo, const hkTransformf* queryToTarget,
+                   bool queryAndTargetSwapped, hknpCollisionQueryCollector* collector)
 {
     hkTransformf targetToQuery;
     __m128 c0 = queryToTarget->m_rotation.m_quad;
@@ -3330,19 +3330,19 @@ void hknpClosestPointFuncs_getClosestPointsFlipped_TEShavokUtilities(CollisionDe
         _mm_add_ps(_mm_add_ps(_mm_mul_ps(x, c0), _mm_mul_ps(y, c1)), _mm_mul_ps(z, c2));
 
     CollisionQuery flippedQuery = *query;
-    flippedQuery.shapeInfo = targetShapeInfo;
-    flippedQuery.filterData.materialId = targetFilterData->materialId;
-    flippedQuery.filterData.collisionFilterInfo = targetFilterData->collisionFilterInfo;
-    flippedQuery.filterData.userData = targetFilterData->userData;
+    flippedQuery.shapeInfo = targetShape;
+    flippedQuery.filterData.materialId = targetShapeFilterData->materialId;
+    flippedQuery.filterData.collisionFilterInfo = targetShapeFilterData->collisionFilterInfo;
+    flippedQuery.filterData.userData = targetShapeFilterData->userData;
 
     hknpFlippedGetClosestPointsQueryCollector flippedCollector(collector);
 
-    std::swap(detector->shapeA, detector->shapeB);
+    std::swap(queryContext->shapeA, queryContext->shapeB);
 
-    hknpClosestPointFuncs_compoundVsShape_TEShavokUtilities(detector, &flippedQuery, queryInfo, query->shapeInfo, &query->filterData,
-                  queryShape, &targetToQuery, !flipped, &flippedCollector);
+    hknpClosestPointFuncs_compoundVsShape_TEShavokUtilities(queryContext, &flippedQuery, targetShapeInfo, query->shapeInfo, &query->filterData,
+                  queryShapeInfo, &targetToQuery, !queryAndTargetSwapped, &flippedCollector);
 
-    std::swap(detector->shapeA, detector->shapeB);
+    std::swap(queryContext->shapeA, queryContext->shapeB);
 }
 }   // namespace ns_hknpClosestPointFuncs_getClosestPointsFlipped_TEShavokUtilities
 
@@ -3370,11 +3370,11 @@ struct hknpBodyId
 
 // Returns the entry for the index when the table has it and its bit is set.
 // src: reasoned name
-unsigned int* hknpBodyManager_getProperty_unsigned_int(void* aOwner, hknpBodyId aIndexArg, unsigned short aId)
+unsigned int* hknpBodyManager_getProperty_unsigned_int(void* aOwner, hknpBodyId bodyId, unsigned short key)
 {
-    BitTable* table = (BitTable*)hkMapBase_getWithDefault_ushort((char*)aOwner + 0x48, aId, 0);
+    BitTable* table = (BitTable*)hkMapBase_getWithDefault_ushort((char*)aOwner + 0x48, key, 0);
     unsigned int* result = NULL;
-    unsigned int index = aIndexArg.m_value;
+    unsigned int index = bodyId.m_value;
     if (table && table->m_uiCount > index
         && ((table->m_pBits[(int)index >> 5] >> (index & 0x1F)) & 1) != 0)
         result = &table->m_pEntries[index];
@@ -3519,12 +3519,12 @@ public:
     // Returns body `id`'s value of property `key`, or null if it has none.
     // src: PC_PDB_2019 0x14063faa0
     template<typename T>
-    T* getProperty(hknpBodyId id, hkUint16 key) const
+    T* getProperty(hknpBodyId bodyId, hkUint16 key) const
     {
         const PropertyBuffer* buffer = m_propertyMap.getWithDefault(key, 0);
-        if (buffer && static_cast<unsigned int>(buffer->m_occupancy.m_numBits) > id.value() && buffer->m_occupancy.get(id.value()))
+        if (buffer && static_cast<unsigned int>(buffer->m_occupancy.m_numBits) > bodyId.value() && buffer->m_occupancy.get(bodyId.value()))
         {
-            return &static_cast<T*>(buffer->m_properties)[id.value()];
+            return &static_cast<T*>(buffer->m_properties)[bodyId.value()];
         }
         return 0;
     }
@@ -3762,23 +3762,23 @@ void hknpBodyManager_PropertyBuffer_destruct(Chunk* old) throw();
 void hkMapBase_insert_ushort(void* map, void* table, uint16_t key, Chunk* chunk) throw();
 extern char hkContainerHeapAllocator_s_alloc;
 
-void hknpBodyManager::hknpBodyManager_setProperty_unsigned_int(hknpBodyId idx, uint16_t key, const uint32_t* value)
+void hknpBodyManager::hknpBodyManager_setProperty_unsigned_int(hknpBodyId bodyId, uint16_t key, const uint32_t* value)
 {
     Chunk* chunk = hkMapBase_getWithDefault_ushort(&entries, key, 0);
     if (!chunk) {
         chunk = hknpBodyManager_PropertyBuffer_construct(4, m_bodies_m_capacityAndFlags & 0x3fffffff, 0);
         hkMapBase_insert_ushort(&entries, &hkContainerHeapAllocator_s_alloc, key, chunk);
-    } else if ((uint32_t)idx.value >= chunk->size) {
+    } else if ((uint32_t)bodyId.value >= chunk->size) {
         Chunk* bigger = hknpBodyManager_PropertyBuffer_construct(4, m_bodies_m_capacityAndFlags & 0x3fffffff, chunk);
         hknpBodyManager_PropertyBuffer_destruct(chunk);
         chunk = bigger;
         hkMapBase_insert_ushort(&entries, &hkContainerHeapAllocator_s_alloc, key, chunk);
     }
-    int64_t word = (int64_t)idx.value >> 5;
+    int64_t word = (int64_t)bodyId.value >> 5;
     uint32_t* bits = chunk->bits;
-    uint32_t mask = 1 << (idx.value & 0x1f);
+    uint32_t mask = 1 << (bodyId.value & 0x1f);
     bits[word] |= mask;
-    chunk->values[(uint32_t)idx.value] = *value;
+    chunk->values[(uint32_t)bodyId.value] = *value;
 }
 }   // namespace ns_hknpBodyManager_setProperty_unsigned_int
 
@@ -3986,7 +3986,7 @@ public:
         // Sets property `key` of body `id`, growing (or creating) the key's buffer as needed.
     // src: PC_PDB_2019 0x14063fe70
     template<typename T>
-    void setProperty(hknpBodyId id, hkUint16 key, const T& value)
+    void setProperty(hknpBodyId bodyId, hkUint16 key, const T& value)
     {
         PropertyBuffer* buffer = m_propertyMap.getWithDefault(key, 0);
         if (!buffer)
@@ -3994,15 +3994,15 @@ public:
             buffer = PropertyBuffer::construct(sizeof(T), m_bodies.getCapacity(), 0);
             m_propertyMap.insert(key, buffer);
         }
-        else if (id.value() >= static_cast<unsigned int>(buffer->m_occupancy.m_numBits))
+        else if (bodyId.value() >= static_cast<unsigned int>(buffer->m_occupancy.m_numBits))
         {
             PropertyBuffer* newBuffer = PropertyBuffer::construct(sizeof(T), m_bodies.getCapacity(), buffer);
             PropertyBuffer::destruct(buffer);
             buffer = newBuffer;
             m_propertyMap.insert(key, buffer);
         }
-        buffer->m_occupancy.set(id.value());
-        static_cast<T*>(buffer->m_properties)[id.value()] = value;
+        buffer->m_occupancy.set(bodyId.value());
+        static_cast<T*>(buffer->m_properties)[bodyId.value()] = value;
     }
 
     hknpWorld* m_world;
@@ -4047,13 +4047,13 @@ struct Holder
     uint32_t result2;           // 0x124
 };
 
-Holder* hknpShapeKeyIterator_64_ctor(Holder* self, hknpShape* source, const GetShapeKeysConfig* params)
+Holder* hknpShapeKeyIterator_64_ctor(Holder* self, hknpShape* shape, const GetShapeKeysConfig* config)
 {
-    self->source = source;
+    self->source = shape;
     GetShapeKeysConfig* p = &self->params;
-    p->m_parentShapeKeyPath = params->m_parentShapeKeyPath;
-    p->m_mask = params->m_mask;
-    p->c = params->c;
+    p->m_parentShapeKeyPath = config->m_parentShapeKeyPath;
+    p->m_mask = config->m_mask;
+    p->c = config->c;
     uint32_t* pid = &self->id;
     *pid = 0xffffffff;
     self->result = self->source->Slot20(pid, 0x40, 0xffffffff, p);

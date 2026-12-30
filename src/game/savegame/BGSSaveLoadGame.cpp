@@ -61,10 +61,10 @@ namespace ns_BGSSaveLoadGame_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSSaveLoadGame_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
+bool BGSSaveLoadGame_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_BGSSaveLoadGame_lambda_3917b636_operator_call
@@ -76,10 +76,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSSaveLoadGame_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool BGSSaveLoadGame_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -279,14 +279,14 @@ public:
     void* field20;     // +0x20
 };
 
-bool BGSSaveLoadGame_LoadForm(BGSSaveLoadGame* self, TESForm* arg)
+bool BGSSaveLoadGame_LoadForm(BGSSaveLoadGame* self, TESForm* apForm)
 {
-    char storage[0x28];
-    BGSLoadGameBuffer_ctor(storage);
+    char lfb[0x28];
+    BGSLoadGameBuffer_ctor(lfb);
     char other[0x28];
     BGSLoadFormData_ctor(other);
-    BGSLoadFormBuffer* buffer = new (storage) BGSLoadFormBuffer;
-    bool result = BGSSaveLoadGame_LoadForm_BGSLoadFormBuffer(self, arg, buffer);
+    BGSLoadFormBuffer* buffer = new (lfb) BGSLoadFormBuffer;
+    bool result = BGSSaveLoadGame_LoadForm_BGSLoadFormBuffer(self, apForm, buffer);
     ScrapHeap_Deallocate(buffer->holder, buffer->entries);
     buffer->entries = nullptr;
     buffer->holder = nullptr;
@@ -760,22 +760,22 @@ struct AllocationContext
     void Leave() { etMemContextS = previous; }
 };
 
-void BGSSaveLoadGame::LoadCell(SaveForm* form, LoadContext* context)
+void BGSSaveLoadGame::LoadCell(SaveForm* apCell, LoadContext* arBuffer)
 {
     AllocationContext allocation;
     allocation.Enter(0x67);
     if (!(static_cast<uint8_t>(iGlobalFlags >> 1) & 1))
     {
-        BGSSaveLoadGame_LoadForm_BGSLoadFormBuffer(this, form, context);
-        BGSReconstructFormsInAllFilesMap queue;
-        BGSReconstructFormsInAllFilesMap_ctor(&queue);
-        BGSSaveLoadReferencesMap_LoadReferencesForCell(&formIndex, form, &queue);
+        BGSSaveLoadGame_LoadForm_BGSLoadFormBuffer(this, apCell, arBuffer);
+        BGSReconstructFormsInAllFilesMap reconstructForms;
+        BGSReconstructFormsInAllFilesMap_ctor(&reconstructForms);
+        BGSSaveLoadReferencesMap_LoadReferencesForCell(&formIndex, apCell, &reconstructForms);
         BGSSaveLoadGame_iThreadSpecificFlags |= 2;
-        BGSReconstructFormsInAllFilesMap_ReconstructForms(&queue, true);
+        BGSReconstructFormsInAllFilesMap_ReconstructForms(&reconstructForms, true);
         BGSSaveLoadGame_iThreadSpecificFlags &= ~2u;
-        const LoadContinuation continuation = {form, context};
-        BGSConstructedForms_ForEach_LoadReconstructedFormFunctor(&queue.ConstructedForms, continuation);
-        BGSReconstructFormsInAllFilesMap_dtor(&queue);
+        const LoadContinuation continuation = {apCell, arBuffer};
+        BGSConstructedForms_ForEach_LoadReconstructedFormFunctor(&reconstructForms.ConstructedForms, continuation);
+        BGSReconstructFormsInAllFilesMap_dtor(&reconstructForms);
     }
     allocation.Leave();
 }
@@ -878,21 +878,21 @@ struct BGSSaveLoadGame
 static inline bool NotBit0(uint8_t v) { return (~v) & 1; }
 static inline bool IsBit(uint32_t v, int n) { return (v >> n) & 1; }
 
-bool BGSSaveLoadGame::BGSSaveLoadGame_ShouldAddChanges(TESForm* obj, bool force)
+bool BGSSaveLoadGame::BGSSaveLoadGame_ShouldAddChanges(TESForm* apForm, bool abForceAdd)
 {
-    if ((NotBit0(BGSSaveLoadGame_iThreadSpecificFlags) && NotBit0(flags360)) || force)
+    if ((NotBit0(BGSSaveLoadGame_iThreadSpecificFlags) && NotBit0(flags360)) || abForceAdd)
     {
-        uint32_t f = obj->iFormFlags;
+        uint32_t f = apForm->iFormFlags;
         if (IsBit(f, 14))
             return false;
-        uint32_t id = obj->iFormID;
+        uint32_t id = apForm->iFormID;
         if (id == 0)
             return false;
         if (IsBit(f, 5))
         {
             if (TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_TESDataHandler, id))
             {
-                void* p = obj->GetP();
+                void* p = apForm->GetP();
                 if (!p)
                     return false;
                 if (!TESObjectREFR_GetRefPersists(p))
@@ -950,9 +950,9 @@ public:
 };
 
 // Whether the form has any of these changes recorded.  src: modding community (Buffout 4 PDB)
-bool BGSSaveLoadGame::GetChange(TESForm* form, BGSChangeFlags flags)
+bool BGSSaveLoadGame::GetChange(TESForm* apForm, BGSChangeFlags aiChanges)
 {
-    return changesMap->BGSSaveLoadChangesMap_CheckChangeFlags(form->formID, flags);
+    return changesMap->BGSSaveLoadChangesMap_CheckChangeFlags(apForm->formID, aiChanges);
 }
 }   // namespace ns_BGSSaveLoadGame_GetChange
 
@@ -987,10 +987,10 @@ struct BGSSaveLoadGame
     BGSSaveLoadGame_GetOldChange_Part* pOldChangesMap; // 0x358
 };
 
-bool BGSSaveLoadGame::BGSSaveLoadGame_GetOldChange(BGSSaveLoadGame_GetOldChange_FormPtr form) const
+bool BGSSaveLoadGame::BGSSaveLoadGame_GetOldChange(BGSSaveLoadGame_GetOldChange_FormPtr apForm) const
 {
     if (pOldChangesMap)
-        return BGSSaveLoadChangesMap_CheckChangeFlags(pOldChangesMap, form.form->formID);
+        return BGSSaveLoadChangesMap_CheckChangeFlags(pOldChangesMap, apForm.form->formID);
     return false;
 }
 }   // namespace ns_BGSSaveLoadGame_GetOldChange
@@ -1000,9 +1000,9 @@ namespace ns_BGSSaveLoadGame_GetChangeFlags {
 void BGSSaveLoadChangesMap_GetChangeFlags(char*, char*, uint32_t);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* BGSSaveLoadGame_GetChangeFlags(char* arg0, char* arg1, char* arg2)
+char* BGSSaveLoadGame_GetChangeFlags(char* arg0, char* arg1, char* apForm)
 {
-    uint32_t value1 = *reinterpret_cast<uint32_t*>((arg2 + 0x14));
+    uint32_t value1 = *reinterpret_cast<uint32_t*>((apForm + 0x14));
     char* value2 = *reinterpret_cast<char**>((arg0 + 0x350));
     BGSSaveLoadChangesMap_GetChangeFlags(value2, arg1, value1);
     return arg1;
@@ -1134,9 +1134,9 @@ struct TESForm {
 };
 
 // Whether the item may be handled now: not while the thread or the owner is busy, and not an excluded item.
-bool BGSSaveLoadGame_ShouldRemoveChanges(const BGSSaveLoadGame* owner, TESForm* item)
+bool BGSSaveLoadGame_ShouldRemoveChanges(const BGSSaveLoadGame* owner, TESForm* apForm)
 {
-    if ((static_cast<uint8_t>(~BGSSaveLoadGame_iThreadSpecificFlags) & 1) && (static_cast<uint8_t>(~owner->state) & 1) && !item->IsExcluded()) {
+    if ((static_cast<uint8_t>(~BGSSaveLoadGame_iThreadSpecificFlags) & 1) && (static_cast<uint8_t>(~owner->state) & 1) && !apForm->IsExcluded()) {
         return true;
     }
     return false;
@@ -1192,10 +1192,10 @@ private:
 };
 
 // src: PC_PDB_2019 0x140cdd010
-void BGSSaveLoadGame::RemoveChange(TESForm* form, BGSChangeFlags changeFlags)
+void BGSSaveLoadGame::RemoveChange(TESForm* apForm, BGSChangeFlags aiChanges)
 {
-    if (BGSSaveLoadGame_iThreadSpecificFlags.CanRecordChanges() && flags.CanRecordChanges() && !form->IsTemporary()) {
-        changes->RemoveChangeFlags(form->formID, changeFlags);
+    if (BGSSaveLoadGame_iThreadSpecificFlags.CanRecordChanges() && flags.CanRecordChanges() && !apForm->IsTemporary()) {
+        changes->RemoveChangeFlags(apForm->formID, aiChanges);
     }
 }
 }   // namespace ns_BGSSaveLoadGame_RemoveChange
@@ -1704,10 +1704,10 @@ struct BGSSaveLoadGame
 };
 #pragma pack(pop)
 
-unsigned int BGSSaveLoadGame::GetChangedFormID(unsigned int auiArg1)
+unsigned int BGSSaveLoadGame::GetChangedFormID(unsigned int aiOldFormID)
 {
 	unsigned int hv0;
-	bool r0 = Get(ChangedFormIDMap, (unsigned int)auiArg1, hv0);
+	bool r0 = Get(ChangedFormIDMap, (unsigned int)aiOldFormID, hv0);
 	if (r0)
 	{
 	return hv0;
@@ -2152,7 +2152,7 @@ typedef void (*Callback)(__int64, int, __int64, int);
 extern __int64 imp_memcpy_s;
 void BSCRC32_GenerateCRC_2(__int64, int, int);
 
-void BGSSaveLoadGame_CancelInitPackageLocations(__int64 obj, __int64 obj2)
+void BGSSaveLoadGame_CancelInitPackageLocations(__int64 obj, __int64 apActor)
 {
     unsigned int value;
     __int64 value2;
@@ -2162,7 +2162,7 @@ void BGSSaveLoadGame_CancelInitPackageLocations(__int64 obj, __int64 obj2)
     __int64 ptr3;
     __int64 value4;
     __int64 value5;
-    value = *(int *)&((fields::Actor *)obj2)->iFormID;
+    value = *(int *)&((fields::Actor *)apActor)->iFormID;
     BSCRC32_GenerateCRC_2((__int64)&value2, value, 0);
     value3 = *(__int64 *)&((fields::BGSSaveLoadGame *)obj)->QueuedInitPackageLocationsActorMap_pTable;
     if (value3 != 0) {
@@ -2420,9 +2420,9 @@ struct SaveForm
 };
 
 // Sort comparison used by BGSSaveLoadGame::SaveGame: orders by the first key, then by the second.
-int SortSaveForms(const SaveForm& left, const SaveForm& right)
+int SortSaveForms(const SaveForm& arSaveForm1, const SaveForm& arSaveForm2)
 {
-    return left.primaryKey > right.primaryKey ? 1 : (left.primaryKey < right.primaryKey ? -1 : (left.secondaryKey > right.secondaryKey ? 1 : (left.secondaryKey < right.secondaryKey ? -1 : 0)));
+    return arSaveForm1.primaryKey > arSaveForm2.primaryKey ? 1 : (arSaveForm1.primaryKey < arSaveForm2.primaryKey ? -1 : (arSaveForm1.secondaryKey > arSaveForm2.secondaryKey ? 1 : (arSaveForm1.secondaryKey < arSaveForm2.secondaryKey ? -1 : 0)));
 }
 }   // namespace ns_SortSaveForms
 
@@ -2437,9 +2437,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool BGSSaveLoadGame_lambda_650f9711_operator_call(HandleOwner* owner, void** handle)
+bool BGSSaveLoadGame_lambda_650f9711_operator_call(HandleOwner* owner, void** aHandle)
 {
-    void* entry = *handle;
+    void* entry = *aHandle;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB((char*)BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, entry, owner->key);
@@ -2465,9 +2465,9 @@ namespace ns_BGSSaveLoadGame_lambda_efbdab3c_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool BGSSaveLoadGame_lambda_efbdab3c_operator_call(void*, void** handle)
+bool BGSSaveLoadGame_lambda_efbdab3c_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSSaveLoadGame_lambda_efbdab3c_operator_call
@@ -2477,9 +2477,9 @@ namespace ns_BGSSaveLoadGame_lambda_efbdab3c_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool BGSSaveLoadGame_lambda_efbdab3c_helper_func_cdecl(void* apArg)
+bool BGSSaveLoadGame_lambda_efbdab3c_helper_func_cdecl(void* aHandle)
 {
-	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, apArg);
+	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
 	return true;
 }
 }   // namespace ns_BGSSaveLoadGame_lambda_efbdab3c_helper_func_cdecl
@@ -2491,10 +2491,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSSaveLoadGame_lambda_cc728662_operator_call(void* context, ManagedObject* const& object)
+bool BGSSaveLoadGame_lambda_cc728662_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -2511,10 +2511,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSSaveLoadGame_lambda_cc728662_helper_func_cdecl(ManagedObject* const& object)
+bool BGSSaveLoadGame_lambda_cc728662_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -2664,31 +2664,31 @@ static inline void SwapItems(SortItem** a, SortItem** b)
     *a = temp;
 }
 
-uint32_t ArrayPartitionRecursive_SaveForm(SortArray* self, ItemCompare compare, uint32_t low, uint32_t high)
+uint32_t ArrayPartitionRecursive_SaveForm(SortArray* arArray, ItemCompare arFunctor, uint32_t aiLowIndex, uint32_t aiHighIndex)
 {
-    SortItem** pivot = &self->data[low];
-    uint32_t i = low;
-    uint32_t j = high;
+    SortItem** pivot = &arArray->data[aiLowIndex];
+    uint32_t i = aiLowIndex;
+    uint32_t j = aiHighIndex;
     while (i < j)
     {
         while (i < j)
         {
-            SortItem** items = self->data;
-            if (compare(&items[j], pivot) <= 0)
+            SortItem** items = arArray->data;
+            if (arFunctor(&items[j], pivot) <= 0)
                 break;
             --j;
         }
         while (i < j)
         {
-            SortItem** items = self->data;
-            if (compare(&items[i], pivot) > 0)
+            SortItem** items = arArray->data;
+            if (arFunctor(&items[i], pivot) > 0)
                 break;
             ++i;
         }
         if (i < j)
-            SwapItems(&self->data[j], &self->data[i]);
+            SwapItems(&arArray->data[j], &arArray->data[i]);
     }
-    SwapItems(&self->data[j], &self->data[low]);
+    SwapItems(&arArray->data[j], &arArray->data[aiLowIndex]);
     return j;
 }
 }   // namespace ns_ArrayPartitionRecursive_SaveForm
@@ -2698,17 +2698,17 @@ namespace ns_ArrayQuickSortRecursive_SaveForm {
 uint32_t ArrayPartitionRecursive_SaveForm(Sorter* sorter, void* data, uint32_t low, uint32_t high);
 
 // Recursive quicksort over the range [low, high): partitions, recurses on the left, loops on the right.
-void ArrayQuickSortRecursive_SaveForm(Sorter* sorter, void* data, uint32_t low, uint32_t high)
+void ArrayQuickSortRecursive_SaveForm(Sorter* arArray, void* arFunctor, uint32_t aiLowIndex, uint32_t aiHighIndex)
 {
-    if (low < high) {
+    if (aiLowIndex < aiHighIndex) {
         do {
-            uint32_t pivot = ArrayPartitionRecursive_SaveForm(sorter, data, low, high);
+            uint32_t pivot = ArrayPartitionRecursive_SaveForm(arArray, arFunctor, aiLowIndex, aiHighIndex);
             if (pivot != 0)
-                ArrayQuickSortRecursive_SaveForm(sorter, data, low, pivot - 1);
-            if (pivot >= sorter->count - 1)
+                ArrayQuickSortRecursive_SaveForm(arArray, arFunctor, aiLowIndex, pivot - 1);
+            if (pivot >= arArray->count - 1)
                 break;
-            low = pivot + 1;
-        } while (low < high);
+            aiLowIndex = pivot + 1;
+        } while (aiLowIndex < aiHighIndex);
     }
 }
 }   // namespace ns_ArrayQuickSortRecursive_SaveForm
@@ -2718,11 +2718,11 @@ namespace ns_BSTBTreePolicy_ClearEachImpl_int64 {
 extern void BSTBTreePolicy_ClearNode_int64(void* self, void* a2, void* arg, bool flag);
 extern void BSTObjectArenaScrapAlloc_Deallocate(void* self, void* node);
 
-void BSTBTreePolicy_ClearEachImpl_int64(void* self, void* arg, bool freeNodes)
+void BSTBTreePolicy_ClearEachImpl_int64(void* self, void* arFunctor, bool abFreeMemory)
 {
     uint8_t* base = static_cast<uint8_t*>(self);
-    BSTBTreePolicy_ClearNode_int64(self, base + 0x10, arg, freeNodes);
-    if (freeNodes) {
+    BSTBTreePolicy_ClearNode_int64(self, base + 0x10, arFunctor, abFreeMemory);
+    if (abFreeMemory) {
         for (uint8_t* node = *reinterpret_cast<uint8_t**>(base + 0x18); node != nullptr; ) {
             uint8_t* cur = node;
             node = *reinterpret_cast<uint8_t**>(node + 0x40);
@@ -2757,31 +2757,31 @@ struct Tree {
     void BSTBTreePolicy_ClearNode_int64(Node*& nodeRef, void* scratch, bool releaseMem);
 };
 
-void Tree::BSTBTreePolicy_ClearNode_int64(Node*& nodeRef, void* scratch, bool releaseMem) {
-    Node* node = nodeRef;
+void Tree::BSTBTreePolicy_ClearNode_int64(Node*& appNode, void* arFunctor, bool abFreeMemory) {
+    Node* node = appNode;
     if (node != nullptr) {
         uint32_t n = node->count;
         if (n != 0) {
             Node** p = node->children;
             do {
-                BSTBTreePolicy_ClearNode_int64(*p, scratch, releaseMem);
+                BSTBTreePolicy_ClearNode_int64(*p, arFunctor, abFreeMemory);
                 ++p;
             } while (--n != 0);
-            BSTBTreePolicy_ClearNode_int64(*p, scratch, releaseMem);
+            BSTBTreePolicy_ClearNode_int64(*p, arFunctor, abFreeMemory);
         }
-        if (releaseMem) {
+        if (abFreeMemory) {
             BSTObjectArenaScrapAlloc_Deallocate(this, node);
             cap -= 4;
-            nodeRef = nullptr;
+            appNode = nullptr;
             return;
         }
         node->next = freeList;
         node->count = 0;
         freeList = node;
-        nodeRef = nullptr;
+        appNode = nullptr;
         return;
     }
-    nodeRef = nullptr;
+    appNode = nullptr;
 }
 }   // namespace ns_BSTBTreePolicy_ClearNode_int64
 
@@ -2803,15 +2803,15 @@ struct ScatterTable
 };
 
 // src: reasoned name (BSTScatterTable remove: finds the key in its bucket chain and unlinks it)
-bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* entries, uint32_t hash, const uint32_t* key)
+bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* apTable, uint32_t auiHashValue, const uint32_t* arKey)
 {
     bool removed = false;
-    if (entries) {
-        ScatterTableEntry* entry = &entries[hash & (table->capacity - 1)];
+    if (apTable) {
+        ScatterTableEntry* entry = &apTable[auiHashValue & (table->capacity - 1)];
         if (entry->next) {
             ScatterTableEntry* previous = 0;
             do {
-                if (entry->key == *key) {
+                if (entry->key == *arKey) {
                     removed = true;
                     ScatterTableEntry* next = entry->next;
                     if (next == table->sentinel) {
@@ -2854,15 +2854,15 @@ struct ScatterTable
 };
 
 // src: reasoned name (BSTScatterTable remove: finds the key in its bucket chain, unlinks it)
-bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* entries, uint32_t hash, const uint32_t* key)
+bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* apTable, uint32_t auiHashValue, const uint32_t* arKey)
 {
     bool removed = false;
-    if (entries) {
-        ScatterTableEntry* entry = &entries[hash & (table->capacity - 1)];
+    if (apTable) {
+        ScatterTableEntry* entry = &apTable[auiHashValue & (table->capacity - 1)];
         if (entry->next) {
             ScatterTableEntry* previous = 0;
             do {
-                if (entry->key == *key) {
+                if (entry->key == *arKey) {
                     removed = true;
                     ScatterTableEntry* next = entry->next;
                     if (next == table->sentinel) {
@@ -2911,12 +2911,12 @@ struct Owner
 
 	void BSTHashMapBase_ConditionalRemoveAt_uint(const uint32_t& a_key, void* a_value);
 };
-void Owner::BSTHashMapBase_ConditionalRemoveAt_uint(const uint32_t& a_key, void* a_value)
+void Owner::BSTHashMapBase_ConditionalRemoveAt_uint(const uint32_t& arKey, void* arFunctor)
 {
 	Table* t = &table;
 	uint32_t hash;
-	BSCRC32_GenerateCRC_2(&hash, a_key, 0);
-	t->BSTScatterTableKernel_ConditionalRemoveAt_ShouldRemoveFormFunctor(t->entries, hash, a_key, a_value);
+	BSCRC32_GenerateCRC_2(&hash, arKey, 0);
+	t->BSTScatterTableKernel_ConditionalRemoveAt_ShouldRemoveFormFunctor(t->entries, hash, arKey, arFunctor);
 }
 }   // namespace ns_BSTHashMapBase_ConditionalRemoveAt_uint
 
@@ -3049,12 +3049,12 @@ struct Table
 	void BSTScatterTableBase_ConditionalRemoveAtImpl_uint(const uint32_t& a_key, void* a_value);
 };
 
-void Table::BSTScatterTableBase_ConditionalRemoveAtImpl_uint(const uint32_t& a_key, void* a_value)
+void Table::BSTScatterTableBase_ConditionalRemoveAtImpl_uint(const uint32_t& aKey, void* arFunctor)
 {
 	Table* t = this;
 	uint32_t hash;
-	BSCRC32_GenerateCRC_2(&hash, a_key, 0);
-	t->BSTScatterTableKernel_ConditionalRemoveAt_ShouldRemoveFormFunctor(t->entries, hash, a_key, a_value);
+	BSCRC32_GenerateCRC_2(&hash, aKey, 0);
+	t->BSTScatterTableKernel_ConditionalRemoveAt_ShouldRemoveFormFunctor(t->entries, hash, aKey, arFunctor);
 }
 }   // namespace ns_BSTScatterTableBase_ConditionalRemoveAtImpl_uint
 
@@ -3106,15 +3106,15 @@ struct Range {
     Member* begin;
 };
 
-uint32_t BSTArray_ForEach_LoadReconstructedFormFunctor(MemberList* list, LoadReconstructedFormFunctor* context)
+uint32_t BSTArray_ForEach_LoadReconstructedFormFunctor(MemberList* list, LoadReconstructedFormFunctor* functor)
 {
     Range range(list);
     for (Member* it = range.begin; it != range.end; ++it) {
-        if (context->pCell) {
+        if (functor->pCell) {
             if (it->target->slot198())
-                TESObjectCELL_AddReference_TESObjectCELL_Reference(context->pCell, it->target, 0);
+                TESObjectCELL_AddReference_TESObjectCELL_Reference(functor->pCell, it->target, 0);
         }
-        BGSSaveLoadGame_LoadForm_BGSLoadFormBuffer(pSaveLoadGame, it->target, context->rBuffer);
+        BGSSaveLoadGame_LoadForm_BGSLoadFormBuffer(pSaveLoadGame, it->target, functor->rBuffer);
     }
     return 1;
 }
@@ -3211,14 +3211,14 @@ struct BGSConstructedForms {
 };
 
 // Notifies the target and the combat manager about every member of the three lists.
-void BGSConstructedForms::BGSConstructedForms_ForEach_LoadReconstructedFormFunctor(LoadReconstructedFormFunctor* context) {
+void BGSConstructedForms::BGSConstructedForms_ForEach_LoadReconstructedFormFunctor(LoadReconstructedFormFunctor* arFunctor) {
     for (uint32_t i = 0; i < 3; ++i) {
         ActorEntryArray& list = lists[i];
         for (ActorEntry* it = list.begin(), *last = list.end(); it != last; ++it) {
-            if (context->pCell && it->actor->GetCombatGroup()) {
-                TESObjectCELL_AddReference_TESObjectCELL_Reference(context->pCell, it->actor, 0);
+            if (arFunctor->pCell && it->actor->GetCombatGroup()) {
+                TESObjectCELL_AddReference_TESObjectCELL_Reference(arFunctor->pCell, it->actor, 0);
             }
-            BGSSaveLoadGame_LoadForm_BGSLoadFormBuffer(pSaveLoadGame, it->actor, context->rBuffer);
+            BGSSaveLoadGame_LoadForm_BGSLoadFormBuffer(pSaveLoadGame, it->actor, arFunctor->rBuffer);
         }
     }
 }
@@ -3384,78 +3384,78 @@ inline void putEntry(TreePage *page, unsigned index, const Promotion &p) {
 }
 extern void BSTBTreePolicy_ShiftRight_int64(TreePage *, unsigned, unsigned);
 // src: the key length, paired records, child array, and median split.
-bool BSTBTreePolicy_InsertEntry_int64_int_ExpiredCellMapEntry_PreviousValueInvokedDetect(Tree *tree, TreePage *page, unsigned &split,
-                   Promotion &promoted, const Key &key, const Value &value,
-                   InsertResult &result, bool unique) {
+bool BSTBTreePolicy_InsertEntry_int64_int_ExpiredCellMapEntry_PreviousValueInvokedDetect(Tree *tree, TreePage *apNode, unsigned &aruiHeightModified,
+                   Promotion &arAccum, const Key &arKey, const Value &arValue,
+                   InsertResult &arPreviousValue, bool abRequireUnique) {
   unsigned index = 0;
-  unsigned count = page->count;
+  unsigned count = apNode->count;
   unsigned first = 0, last = count;
   if (count) {
     do {
       unsigned mid = (first + last) / 2;
-      if (key <= page->records[mid].key)
+      if (arKey <= apNode->records[mid].key)
         last = mid;
       else
         first = mid + 1;
     } while (first < last);
-    if (last < count && page->records[last].key == key) {
-      result.added = 0;
-      if (!unique) {
-        page->records[last].value = value;
+    if (last < count && apNode->records[last].key == arKey) {
+      arPreviousValue.added = 0;
+      if (!abRequireUnique) {
+        apNode->records[last].value = arValue;
         return true;
       }
       return false;
     }
   }
-  Promotion next;
-  if (page->children[last]) {
-    bool success = BSTBTreePolicy_InsertEntry_int64_int_ExpiredCellMapEntry_PreviousValueInvokedDetect(tree, page->children[last], split, next, key,
-                                 value, result, unique);
-    if (!split)
+  Promotion accum;
+  if (apNode->children[last]) {
+    bool success = BSTBTreePolicy_InsertEntry_int64_int_ExpiredCellMapEntry_PreviousValueInvokedDetect(tree, apNode->children[last], aruiHeightModified, accum, arKey,
+                                 arValue, arPreviousValue, abRequireUnique);
+    if (!aruiHeightModified)
       return success;
   } else {
-    next.entry.key = key;
-    next.entry.value = value;
-    split = 1;
+    accum.entry.key = arKey;
+    accum.entry.value = arValue;
+    aruiHeightModified = 1;
   }
   if (count < 4) {
-    BSTBTreePolicy_ShiftRight_int64(page, last, count);
-    putEntry(page, last, next);
-    page->count = count + 1;
-    split = 0;
+    BSTBTreePolicy_ShiftRight_int64(apNode, last, count);
+    putEntry(apNode, last, accum);
+    apNode->count = count + 1;
+    aruiHeightModified = 0;
   } else {
     TreePage *right = BSTBTreePolicy_NewNode_int64(tree);
     if (last < 2) {
-      BSTBTreePolicy_EntryAccum_AdoptNodeEntry_int64(&promoted, page, 1);
+      BSTBTreePolicy_EntryAccum_AdoptNodeEntry_int64(&arAccum, apNode, 1);
       unsigned move = 1 - last;
       if (move) {
         size_t bytes = move * sizeof(TreeEntry);
-        memmove_s(page->records + last + 1, bytes, page->records + last, bytes);
+        memmove_s(apNode->records + last + 1, bytes, apNode->records + last, bytes);
         bytes = move * sizeof(TreePage *);
-        memmove_s(page->children + 2 + last, bytes, page->children + 1 + last,
+        memmove_s(apNode->children + 2 + last, bytes, apNode->children + 1 + last,
                   bytes);
       }
-      putEntry(page, last, next);
-      memcpy_s(right->records, 2 * sizeof(TreeEntry), page->records + 2,
+      putEntry(apNode, last, accum);
+      memcpy_s(right->records, 2 * sizeof(TreeEntry), apNode->records + 2,
                2 * sizeof(TreeEntry));
-      memcpy_s(right->children + 1, 2 * sizeof(TreePage *), page->children + 3,
+      memcpy_s(right->children + 1, 2 * sizeof(TreePage *), apNode->children + 3,
                2 * sizeof(TreePage *));
     } else {
       unsigned distance = last - 2;
       if (distance) {
-        BSTBTreePolicy_EntryAccum_AdoptNodeEntry_int64(&promoted, page, 2);
-        BSTBTreePolicy_MoveToNode_int64(right, 0, page, 3, distance - 1);
-        putEntry(right, distance - 1, next);
+        BSTBTreePolicy_EntryAccum_AdoptNodeEntry_int64(&arAccum, apNode, 2);
+        BSTBTreePolicy_MoveToNode_int64(right, 0, apNode, 3, distance - 1);
+        putEntry(right, distance - 1, accum);
         index = distance;
       } else
-        promoted = next;
+        arAccum = accum;
       if (index < 2)
-        BSTBTreePolicy_MoveToNode_int64(right, index, page, 2 + index, 2 - index);
+        BSTBTreePolicy_MoveToNode_int64(right, index, apNode, 2 + index, 2 - index);
     }
-    page->count = 2;
+    apNode->count = 2;
     right->count = 2;
-    right->children[0] = promoted.right;
-    promoted.right = right;
+    right->children[0] = arAccum.right;
+    arAccum.right = right;
   }
   return true;
 }
@@ -3564,8 +3564,8 @@ struct SlotPool {
 // Acquires the pool slot from the free list or a fresh allocation,
 // then forwards the arguments to the per-type handler.
 // src: reasoned name
-void AcquireSlotAndDispatch(SlotPool *pool, unsigned long long a2,
-                             unsigned long long a3, unsigned long long a4, bool a5) {
+void AcquireSlotAndDispatch(SlotPool *pool, unsigned long long arKey,
+                             unsigned long long arValue, unsigned long long arPreviousValue, bool abRequireUnique) {
     if (pool->slot == 0) {
         PoolNode *node = pool->free_list;
         if (node != 0) {
@@ -3578,7 +3578,7 @@ void AcquireSlotAndDispatch(SlotPool *pool, unsigned long long a2,
         pool->slot = node;
         node->next = 0;
     }
-    BSTBTreePolicy_InsertEntry_int64_int_ExpiredCellMapEntry_BSTObjectArenaScrapAlloc(pool, (void *)&pool->slot, a2, a3, a4, a5);
+    BSTBTreePolicy_InsertEntry_int64_int_ExpiredCellMapEntry_BSTObjectArenaScrapAlloc(pool, (void *)&pool->slot, arKey, arValue, arPreviousValue, abRequireUnique);
 }
 }   // namespace ns_BSTBTreePolicy_InsertEntryAtRoot_int64
 
@@ -3610,7 +3610,7 @@ struct OwnerStub
 };
 
 // src: reasoned name - runs a callback over each list node, optionally frees the block, and resets the counts.
-void OwnerStub::BSTScatterTableBase_KillTable_BSPointerHandle_Actor(void (*callback)(NodeStub *, unsigned int *), unsigned char freeFlag)
+void OwnerStub::BSTScatterTableBase_KillTable_BSPointerHandle_Actor(void (*aFunctor)(NodeStub *, unsigned int *), unsigned char abFreeMemory)
 {
     NodeStub *node = this->list;
 
@@ -3619,13 +3619,13 @@ void OwnerStub::BSTScatterTableBase_KillTable_BSPointerHandle_Actor(void (*callb
         while (count != 0) {
             --count;
             if (node->field8 != 0) {
-                callback(node, &node->field4);
+                aFunctor(node, &node->field4);
                 node->field8 = 0;
             }
             ++node;
         }
 
-        if (freeFlag) {
+        if (abFreeMemory) {
             void *block = this->list;
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -3674,11 +3674,11 @@ typedef struct
     unsigned char pad2[8]; // +0x28 .. +0x2f
 } Table;
 
-void BSTScatterTableBase_KillTable_BGSSaveLoadGameUtil(Table* self, void* functor, bool freeMemory)
+void BSTScatterTableBase_KillTable_BGSSaveLoadGameUtil(Table* self, void* aFunctor, bool abFreeMemory)
 {
     Entry* entries = self->pTable;
     unsigned int z = 0;
-    void* f = functor;
+    void* f = aFunctor;
     Table* s = self;
     if (entries)
     {
@@ -3697,7 +3697,7 @@ void BSTScatterTableBase_KillTable_BGSSaveLoadGameUtil(Table* self, void* functo
                 ++entries;
             } while (remaining);
         }
-        if (freeMemory)
+        if (abFreeMemory)
         {
             Entry* tbl = s->pTable;
             if (MemoryManager_Instance_uiinitFence != 2)
@@ -3723,19 +3723,19 @@ uint32_t ArrayPartitionRecursive_SaveForm(SortList* list, void* context, uint32_
 void ArrayQuickSortRecursive_SaveForm(SortList* list, void* context, uint32_t low, uint32_t high);
 
 // Sorts a counted list by partitioning once and then sorting each side.
-void QuickSort_SaveForm(SortList* list, void* context)
+void QuickSort_SaveForm(SortList* arArray, void* arFunctor)
 {
-    uint32_t count = list->count;
+    uint32_t count = arArray->count;
     if (count > 1)
     {
         uint32_t last = count - 1;
         if (last != 0)
         {
-            uint32_t pivot = ArrayPartitionRecursive_SaveForm(list, context, 0, last);
+            uint32_t pivot = ArrayPartitionRecursive_SaveForm(arArray, arFunctor, 0, last);
             if (pivot != 0)
-                ArrayQuickSortRecursive_SaveForm(list, context, 0, pivot - 1);
-            if (pivot < list->count - 1)
-                ArrayQuickSortRecursive_SaveForm(list, context, pivot + 1, last);
+                ArrayQuickSortRecursive_SaveForm(arArray, arFunctor, 0, pivot - 1);
+            if (pivot < arArray->count - 1)
+                ArrayQuickSortRecursive_SaveForm(arArray, arFunctor, pivot + 1, last);
         }
     }
 }
@@ -3828,12 +3828,12 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPointerHandle_Actor_BGS
 void BSTScatterTableBase_Rehash_BSTScatterTableTraits_uint_BSPointerHandle_Actor(Object* object);
 
 // Retries an operation until it succeeds.
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSPointerHandle_BGSSaveLoadGame(Object* object, uint32_t* id, void* arg, void* extra)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSPointerHandle_BGSSaveLoadGame(Object* object, uint32_t* aKey, void* aValue, void* arPreviousValue)
 {
     Key key;
-    BSCRC32_GenerateCRC_2(&key, *id, 0);
+    BSCRC32_GenerateCRC_2(&key, *aKey, 0);
     uint32_t value = key.value;
-    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPointerHandle_Actor_BGSSaveLoadGame(object, object->field_20, value, id, arg, extra))
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPointerHandle_Actor_BGSSaveLoadGame(object, object->field_20, value, aKey, aValue, arPreviousValue))
         BSTScatterTableBase_Rehash_BSTScatterTableTraits_uint_BSPointerHandle_Actor(object);
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSPointerHandle_BGSSaveLoadGame
@@ -3855,14 +3855,14 @@ public:
 };
 
 // Constructs an empty array and reserves room for count items.
-BSTTupleUintUintScrapArray* BSTTupleUintUintScrapArray::BSScrapArray(uint32_t count)
+BSTTupleUintUintScrapArray* BSTTupleUintUintScrapArray::BSScrapArray(uint32_t auiReserveSize)
 {
     heap = nullptr;
     data = nullptr;
     capacity = 0;
     BSTArrayBase_ctor(this);
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_InitialReserve(this, functor, count, 8  /* sizeof(BSTTuple<uint,uint>) */);
+    BSTArrayBase_InitialReserve(this, functor, auiReserveSize, 8  /* sizeof(BSTTuple<uint,uint>) */);
     return this;
 }
 }   // namespace ns_BSScrapArray_BSTTuple_unsigned_int_unsigned_int_ctor_BGSSaveLoadGame
@@ -3884,14 +3884,14 @@ public:
 };
 
 // Constructs an empty array and reserves room for count items.
-Anonymous_namespace_SaveFormScrapArray* Anonymous_namespace_SaveFormScrapArray::BSScrapArray(uint32_t count)
+Anonymous_namespace_SaveFormScrapArray* Anonymous_namespace_SaveFormScrapArray::BSScrapArray(uint32_t auiReserveSize)
 {
     heap = nullptr;
     data = nullptr;
     capacity = 0;
     BSTArrayBase_ctor(this);
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_InitialReserve(this, functor, count, 8  /* sizeof(`anonymous_namespace'::SaveForm) */);
+    BSTArrayBase_InitialReserve(this, functor, auiReserveSize, 8  /* sizeof(`anonymous_namespace'::SaveForm) */);
     return this;
 }
 }   // namespace ns_BSScrapArray_SaveForm_ctor
@@ -3929,14 +3929,14 @@ void BSTArrayBase_ctor(BSTArrayBase* base);
 void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t itemSize);
 
 // Constructs an empty scratch array and reserves room for the requested number of eight byte items.
-ScrapArray* BSTArray_BSTTuple_unsigned_int_unsigned_int_BSScrapArrayAllocator_ctor_BGSSaveLoadGame(ScrapArray* array, uint32_t capacity)
+ScrapArray* BSTArray_BSTTuple_unsigned_int_unsigned_int_BSScrapArrayAllocator_ctor_BGSSaveLoadGame(ScrapArray* array, uint32_t aiReserveSize)
 {
     array->allocator.pScrapHeap = 0;
     array->allocator.pBuffer = 0;
     array->allocator.uiAllocSize = 0;
     BSTArrayBase_ctor(&array->base);
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&array->allocator);
-    BSTArrayBase_InitialReserve(&array->base, functor, capacity, 8);
+    BSTArrayBase_InitialReserve(&array->base, functor, aiReserveSize, 8);
     return array;
 }
 }   // namespace ns_BSTArray_BSTTuple_unsigned_int_unsigned_int_BSScrapArrayAllocator_ctor_BGSSaveLoadGame
@@ -3958,14 +3958,14 @@ public:
 };
 
 // Constructs an empty array and reserves room for count items.
-Anonymous_namespace_SaveFormScrapBSTArray* Anonymous_namespace_SaveFormScrapBSTArray::BSTArray(uint32_t count)
+Anonymous_namespace_SaveFormScrapBSTArray* Anonymous_namespace_SaveFormScrapBSTArray::BSTArray(uint32_t aiReserveSize)
 {
     heap = nullptr;
     data = nullptr;
     capacity = 0;
     BSTArrayBase_ctor(this);
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_InitialReserve(this, functor, count, 8  /* sizeof(`anonymous_namespace'::SaveForm) */);
+    BSTArrayBase_InitialReserve(this, functor, aiReserveSize, 8  /* sizeof(`anonymous_namespace'::SaveForm) */);
     return this;
 }
 }   // namespace ns_BSTArray_SaveForm_BSScrapArrayAllocator_ctor
@@ -4098,14 +4098,14 @@ struct GatherChangedFormsFunctor
     BSTArrayBase base;
 };
 
-GatherChangedFormsFunctor* GatherChangedFormsFunctor::GatherChangedFormsFunctor_ctor(uint32_t a_capacity)
+GatherChangedFormsFunctor* GatherChangedFormsFunctor::GatherChangedFormsFunctor_ctor(uint32_t auiSize)
 {
     allocator.heap = 0;
     allocator.data = 0;
     allocator.capacity = 0;
     BSTArrayBase_ctor(&base);
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, &functor, a_capacity, sizeof(void*));
+    BSTArrayBase_InitialReserve(&base, &functor, auiSize, sizeof(void*));
     return this;
 }
 }   // namespace ns_GatherChangedFormsFunctor_ctor
@@ -4129,14 +4129,14 @@ void BSTArrayBase_ctor(BSTArrayBase* base);
 void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t itemSize);
 
 // Constructs an empty scratch array and reserves room for the requested number of eight byte items.
-GatherSaveFormsFunctor* GatherSaveFormsFunctor_ctor(GatherSaveFormsFunctor* array, uint32_t capacity)
+GatherSaveFormsFunctor* GatherSaveFormsFunctor_ctor(GatherSaveFormsFunctor* array, uint32_t auiSize)
 {
     array->SaveFormsArray.pScrapHeap = 0;
     array->SaveFormsArray.pBuffer = 0;
     array->SaveFormsArray.uiAllocSize = 0;
     BSTArrayBase_ctor(&array->base);
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&array->SaveFormsArray);
-    BSTArrayBase_InitialReserve(&array->base, functor, capacity, 8);
+    BSTArrayBase_InitialReserve(&array->base, functor, auiSize, 8);
     return array;
 }
 }   // namespace ns_GatherSaveFormsFunctor_ctor
@@ -4616,7 +4616,7 @@ namespace ns_GatherSaveFormsFunctor_operator_call {
 void BSTArray_SaveForm_BSScrapArrayAllocator_Add_unsigned_int_BGSFormChanges(char*, char*, void*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t GatherSaveFormsFunctor_operator_call(char* arg0, char* arg1, char* arg2)
+uint32_t GatherSaveFormsFunctor_operator_call(char* arg0, char* aiFormID, char* arChanges)
 {
     struct Local20 {
         uint32_t f0;
@@ -4624,11 +4624,11 @@ uint32_t GatherSaveFormsFunctor_operator_call(char* arg0, char* arg1, char* arg2
         char* f8;
     };
     Local20 out1;
-    uint32_t value1 = *reinterpret_cast<uint32_t*>(arg2);
+    uint32_t value1 = *reinterpret_cast<uint32_t*>(arChanges);
     out1.f0 = value1;
-    char* value2 = *reinterpret_cast<char**>((arg2 + 0x8));
+    char* value2 = *reinterpret_cast<char**>((arChanges + 0x8));
     out1.f8 = value2;
-    BSTArray_SaveForm_BSScrapArrayAllocator_Add_unsigned_int_BGSFormChanges(arg0, arg1, &out1);
+    BSTArray_SaveForm_BSScrapArrayAllocator_Add_unsigned_int_BGSFormChanges(arg0, aiFormID, &out1);
     return 1;
 }
 }   // namespace ns_GatherSaveFormsFunctor_operator_call
@@ -4648,11 +4648,11 @@ struct Cls {
     void* unk300;
 };
 
-extern "C" int BGSSaveLoadGameUtil_InitPackageLocationsFunctor_operator_call(void* self, void* unused, void* handle)
+extern "C" int BGSSaveLoadGameUtil_InitPackageLocationsFunctor_operator_call(void* self, void* unused, void* ahActor)
 {
-    void* result = nullptr;
-    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(handle, &result);
-    void* ptr = result;
+    void* spactor = nullptr;
+    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(ahActor, &spactor);
+    void* ptr = spactor;
     if (ptr != nullptr) {
         Cls* obj = reinterpret_cast<Cls*>(ptr);
         if (obj->unk300 != nullptr) {
@@ -4753,14 +4753,14 @@ struct Arg
     Obj* obj;
 };
 
-int LoadReconstructedFormFunctor_operator_call(Handler* self, Arg* arg)
+int LoadReconstructedFormFunctor_operator_call(Handler* self, Arg* arFormData)
 {
     if (self->a)
     {
-        if (arg->obj->GetThing())
-            TESObjectCELL_AddReference_TESObjectCELL_Reference(self->a, arg->obj, 0);
+        if (arFormData->obj->GetThing())
+            TESObjectCELL_AddReference_TESObjectCELL_Reference(self->a, arFormData->obj, 0);
     }
-    BGSSaveLoadGame_LoadForm_BGSLoadFormBuffer(pSaveLoadGame, arg->obj, self->b);
+    BGSSaveLoadGame_LoadForm_BGSLoadFormBuffer(pSaveLoadGame, arFormData->obj, self->b);
     return 1;
 }
 }   // namespace ns_LoadReconstructedFormFunctor_operator_call
@@ -4955,10 +4955,10 @@ struct SourceTable
     uint64_t unknown040[4];
 };
 
-void BSTBTreePolicy_EntryAccum_AdoptNodeEntry_int64(Output* output, SourceTable* source, uint32_t index)
+void BSTBTreePolicy_EntryAccum_AdoptNodeEntry_int64(Output* output, SourceTable* apNode, uint32_t auiIndex)
 {
-    memcpy_s(output, 16, &source->unknown000[index], 16);
-    output->unknown010 = source->unknown040[index + 1];
+    memcpy_s(output, 16, &apNode->unknown000[auiIndex], 16);
+    output->unknown010 = apNode->unknown040[auiIndex + 1];
 }
 }   // namespace ns_BSTBTreePolicy_EntryAccum_AdoptNodeEntry_int64
 
@@ -4991,10 +4991,10 @@ struct BGSLoadFormDataPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BGSLoadFormDataPtrArray::Clear(bool freeMemory)
+void BGSLoadFormDataPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -5017,10 +5017,10 @@ public:
     void BSTArray_BSTTuple_unsigned_int_unsigned_int_BSScrapArrayAllocator_Clear(bool enable);
 };
 
-void NiCamera::BSTArray_BSTTuple_unsigned_int_unsigned_int_BSScrapArrayAllocator_Clear(bool enable)
+void NiCamera::BSTArray_BSTTuple_unsigned_int_unsigned_int_BSScrapArrayAllocator_Clear(bool abFreeMemory)
 {
     if (unk08) {
-        if (enable) {
+        if (abFreeMemory) {
             BSScrapArrayAllocator_Deallocate(this);
         }
         *((uint32_t*)this + 6) = 0;
@@ -5043,10 +5043,10 @@ public:
     void BSTArray_SaveForm_BSScrapArrayAllocator_Clear(bool enable);
 };
 
-void NiCamera::BSTArray_SaveForm_BSScrapArrayAllocator_Clear(bool enable)
+void NiCamera::BSTArray_SaveForm_BSScrapArrayAllocator_Clear(bool abFreeMemory)
 {
     if (unk08) {
-        if (enable) {
+        if (abFreeMemory) {
             BSScrapArrayAllocator_Deallocate(this);
         }
         *((uint32_t*)this + 6) = 0;
@@ -5138,12 +5138,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_uint_BSPointerHandle_Actor(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_uint_BSPointerHandle_Actor(void*, void* apBlock)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_uint_BSPointerHandle_Actor
 
@@ -5164,17 +5164,17 @@ struct Pool {
 void BSTObjectArenaScrapAlloc_Deallocate(Pool* pool, Item* item);
 
 // Returns the item: released through BSTObjectArenaScrapAlloc_Deallocate when discarding, else pushed on the free list.
-void BSTBTreePolicy_DeleteNode_int64(Pool* pool, Item* item, bool discard)
+void BSTBTreePolicy_DeleteNode_int64(Pool* pool, Item* apNode, bool abFreeMemory)
 {
-    if (discard) {
-        BSTObjectArenaScrapAlloc_Deallocate(pool, item);
+    if (abFreeMemory) {
+        BSTObjectArenaScrapAlloc_Deallocate(pool, apNode);
         pool->used -= 4;
         return;
     }
     Item* head = pool->free;
-    item->state = 0;
-    item->next = head;
-    pool->free = item;
+    apNode->state = 0;
+    apNode->next = head;
+    pool->free = apNode;
 }
 }   // namespace ns_BSTBTreePolicy_DeleteNode_int64
 
@@ -5375,9 +5375,9 @@ struct TESFileCollection {
     void* TESFileCollection_GetSmallFile(uint32_t a_index);
 };
 
-void* TESFileCollection::TESFileCollection_GetSmallFile(uint32_t a_index)
+void* TESFileCollection::TESFileCollection_GetSmallFile(uint32_t auiIndex)
 {
-    return a_index < SmallFileA_iSize ? SmallFileA_pBuffer[a_index] : 0;
+    return auiIndex < SmallFileA_iSize ? SmallFileA_pBuffer[auiIndex] : 0;
 }
 }   // namespace ns_TESFileCollection_GetSmallFile
 
@@ -5458,10 +5458,10 @@ struct ScrapPointerArray {
 };
 
 // Reserve room for `capacity` pointers.
-bool ScrapPointerArray::BSTArray_InitialReserve_BSTTuple_BSScrapArrayAllocator(uint32_t capacity)
+bool ScrapPointerArray::BSTArray_InitialReserve_BSTTuple_BSScrapArrayAllocator(uint32_t aiReserveSize)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    return BSTArrayBase_InitialReserve(&base, functor, capacity, sizeof(void*));
+    return BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, sizeof(void*));
 }
 }   // namespace ns_BSTArray_InitialReserve_BSTTuple_BSScrapArrayAllocator
 
@@ -5479,10 +5479,10 @@ struct ScrapPointerArray {
 };
 
 // Reserve room for `capacity` pointers.
-bool ScrapPointerArray::BSTArray_SaveForm_BSScrapArrayAllocator_InitialReserve(uint32_t capacity)
+bool ScrapPointerArray::BSTArray_SaveForm_BSScrapArrayAllocator_InitialReserve(uint32_t aiReserveSize)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    return BSTArrayBase_InitialReserve(&base, functor, capacity, sizeof(void*));
+    return BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, sizeof(void*));
 }
 }   // namespace ns_BSTArray_SaveForm_BSScrapArrayAllocator_InitialReserve
 
@@ -5511,12 +5511,12 @@ struct EntrySet
     NarrowPart narrow[4];
 };
 
-void EntrySet::BSTBTreePolicy_MoveToNode_int64(uint32_t index, const EntrySet& source, uint32_t sourceIndex, uint32_t count)
+void EntrySet::BSTBTreePolicy_MoveToNode_int64(uint32_t auiDestIndex, const EntrySet& apSourceNode, uint32_t auiSourceIndex, uint32_t auiCount)
 {
-    if (count)
+    if (auiCount)
     {
-        memcpy_s(&wide[index], count * sizeof(ExpiredCellMapEntry), &source.wide[sourceIndex], count * sizeof(ExpiredCellMapEntry));
-        memcpy_s(&narrow[index], count * sizeof(NarrowPart), &source.narrow[sourceIndex], count * sizeof(NarrowPart));
+        memcpy_s(&wide[auiDestIndex], auiCount * sizeof(ExpiredCellMapEntry), &apSourceNode.wide[auiSourceIndex], auiCount * sizeof(ExpiredCellMapEntry));
+        memcpy_s(&narrow[auiDestIndex], auiCount * sizeof(NarrowPart), &apSourceNode.narrow[auiSourceIndex], auiCount * sizeof(NarrowPart));
     }
 }
 }   // namespace ns_BSTBTreePolicy_MoveToNode_int64
@@ -5591,9 +5591,9 @@ struct Object
 };
 
 // Returns the item at the index.
-void* Object::BSTBTreePolicy_Node_QLeftEntryNode_int64(uint32_t index) const
+void* Object::BSTBTreePolicy_Node_QLeftEntryNode_int64(uint32_t auiEntryIndex) const
 {
-    return items[index];
+    return items[auiEntryIndex];
 }
 }   // namespace ns_BSTBTreePolicy_Node_QLeftEntryNode_int64
 
@@ -5608,9 +5608,9 @@ struct Object
 };
 
 // Returns the item at the index.
-void* Object::BSTBTreePolicy_Node_QRightEntryNode_int64(uint32_t index) const
+void* Object::BSTBTreePolicy_Node_QRightEntryNode_int64(uint32_t auiIndex) const
 {
-    return items[index + 1];
+    return items[auiIndex + 1];
 }
 }   // namespace ns_BSTBTreePolicy_Node_QRightEntryNode_int64
 
@@ -5788,13 +5788,13 @@ struct UnkOwner
 void BSCRC32_GenerateCRC_2(uint32_t* a_hash, uint32_t a_key, uint32_t a_seed);
 bool BSTScatterTableKernel_ConditionalRemoveAt_BSPointerHandle_Actor(UnkMap* a_map, void* a_entries, uint32_t a_hash, const uint32_t* a_key, bool* a_result);
 
-bool BSTHashMapBase_Remove_BSPointerHandle_Actor(UnkOwner* a_this, const uint32_t* a_key)
+bool BSTHashMapBase_Remove_BSPointerHandle_Actor(UnkOwner* a_this, const uint32_t* aKey)
 {
     UnkMap* map = &a_this->map;
     bool result;
     uint32_t hash;
-    BSCRC32_GenerateCRC_2(&hash, *a_key, 0);
-    return BSTScatterTableKernel_ConditionalRemoveAt_BSPointerHandle_Actor(map, map->entries, hash, a_key, &result);
+    BSCRC32_GenerateCRC_2(&hash, *aKey, 0);
+    return BSTScatterTableKernel_ConditionalRemoveAt_BSPointerHandle_Actor(map, map->entries, hash, aKey, &result);
 }
 }   // namespace ns_BSTHashMapBase_Remove_BSPointerHandle_Actor
 
@@ -5818,13 +5818,13 @@ struct UnkOwner
 void BSCRC32_GenerateCRC_2(uint32_t* a_hash, uint32_t a_key, uint32_t a_seed);
 bool BSTScatterTableKernel_ConditionalRemoveAt_BGSFormChanges_AlwaysMatchFunctor(UnkMap* a_map, void* a_entries, uint32_t a_hash, const uint32_t* a_key, bool* a_result);
 
-bool BSTHashMapBase_Remove_uint_BGSFormChanges(UnkOwner* a_this, const uint32_t* a_key)
+bool BSTHashMapBase_Remove_uint_BGSFormChanges(UnkOwner* a_this, const uint32_t* aKey)
 {
     UnkMap* map = &a_this->map;
     bool result;
     uint32_t hash;
-    BSCRC32_GenerateCRC_2(&hash, *a_key, 0);
-    return BSTScatterTableKernel_ConditionalRemoveAt_BGSFormChanges_AlwaysMatchFunctor(map, map->entries, hash, a_key, &result);
+    BSCRC32_GenerateCRC_2(&hash, *aKey, 0);
+    return BSTScatterTableKernel_ConditionalRemoveAt_BGSFormChanges_AlwaysMatchFunctor(map, map->entries, hash, aKey, &result);
 }
 }   // namespace ns_BSTHashMapBase_Remove_uint_BGSFormChanges
 
@@ -5836,10 +5836,10 @@ struct ScatterTableEntry64;
 bool BSTScatterTableKernel_ConditionalRemoveAt_BSPointerHandle_Actor(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t count, const uint64_t* key, RemovedEntry* removed);
 
 // Removes the key, discarding the removed entry.
-bool BSTScatterTableKernel_Remove_BSPointerHandle_Actor(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t count, const uint64_t* key)
+bool BSTScatterTableKernel_Remove_BSPointerHandle_Actor(ScatterTable64* table, ScatterTableEntry64* apTable, uint32_t auiHashValue, const uint64_t* aKey)
 {
-    RemovedEntry removed;
-    return BSTScatterTableKernel_ConditionalRemoveAt_BSPointerHandle_Actor(table, entries, count, key, &removed);
+    RemovedEntry functor;
+    return BSTScatterTableKernel_ConditionalRemoveAt_BSPointerHandle_Actor(table, apTable, auiHashValue, aKey, &functor);
 }
 }   // namespace ns_BSTScatterTableKernel_Remove_BSPointerHandle_Actor
 
@@ -5854,8 +5854,8 @@ bool BSTScatterTableKernel_ConditionalRemoveAt_BGSFormChanges_AlwaysMatchFunctor
 bool BSTScatterTableKernel_Remove_BGSFormChanges_BSTScatterTableDefaultKVStorage(void *apThis, void *apTable, unsigned int auiHashValue,
     const unsigned int *aKey)
 {
-    AlwaysMatchFunctor matcher;
-    return BSTScatterTableKernel_ConditionalRemoveAt_BGSFormChanges_AlwaysMatchFunctor(apThis, apTable, auiHashValue, aKey, &matcher);
+    AlwaysMatchFunctor functor;
+    return BSTScatterTableKernel_ConditionalRemoveAt_BGSFormChanges_AlwaysMatchFunctor(apThis, apTable, auiHashValue, aKey, &functor);
 }
 }   // namespace ns_BSTScatterTableKernel_Remove_BGSFormChanges_BSTScatterTableDefaultKVStorage
 
@@ -5873,12 +5873,12 @@ struct UnkMap
 void BSCRC32_GenerateCRC_2(uint32_t* out, uint32_t key, uint32_t seed);
 void* BSTScatterTableKernel_ConditionalRemoveAt_BSPointerHandle_Actor(UnkMap* map, void* entries, uint32_t hash, const uint32_t* key, bool* found);
 
-void* BSTScatterTableBase_RemoveImpl_BSPointerHandle_Actor(UnkMap* map, const uint32_t* key)
+void* BSTScatterTableBase_RemoveImpl_BSPointerHandle_Actor(UnkMap* map, const uint32_t* aKey)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_2(&hash, *key, 0);
+    BSCRC32_GenerateCRC_2(&hash, *aKey, 0);
     bool found;
-    return BSTScatterTableKernel_ConditionalRemoveAt_BSPointerHandle_Actor(map, map->entries, hash, key, &found);
+    return BSTScatterTableKernel_ConditionalRemoveAt_BSPointerHandle_Actor(map, map->entries, hash, aKey, &found);
 }
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_BSPointerHandle_Actor
 
@@ -5896,12 +5896,12 @@ struct UnkMap
 void BSCRC32_GenerateCRC_2(uint32_t* out, uint32_t key, uint32_t seed);
 void* BSTScatterTableKernel_ConditionalRemoveAt_BGSFormChanges_AlwaysMatchFunctor(UnkMap* map, void* entries, uint32_t hash, const uint32_t* key, bool* found);
 
-void* BSTScatterTableBase_RemoveImpl_uint_BGSFormChanges(UnkMap* map, const uint32_t* key)
+void* BSTScatterTableBase_RemoveImpl_uint_BGSFormChanges(UnkMap* map, const uint32_t* aKey)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_2(&hash, *key, 0);
+    BSCRC32_GenerateCRC_2(&hash, *aKey, 0);
     bool found;
-    return BSTScatterTableKernel_ConditionalRemoveAt_BGSFormChanges_AlwaysMatchFunctor(map, map->entries, hash, key, &found);
+    return BSTScatterTableKernel_ConditionalRemoveAt_BGSFormChanges_AlwaysMatchFunctor(map, map->entries, hash, aKey, &found);
 }
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_uint_BGSFormChanges
 
@@ -5928,9 +5928,9 @@ struct BGSSaveLoadReferencesMap {
 
 extern "C" void BGSCellNumericIDArrayMap_RemoveReference(void* sub, uint32_t a, uint32_t b);
 
-void BGSSaveLoadReferencesMap::RemoveReference(uint32_t a, uint32_t b) {
+void BGSSaveLoadReferencesMap::RemoveReference(uint32_t aiCellID, uint32_t aiReferenceID) {
     LockGuard guard(&lock);
-    BGSCellNumericIDArrayMap_RemoveReference(sub30, a, b);
+    BGSCellNumericIDArrayMap_RemoveReference(sub30, aiCellID, aiReferenceID);
 }
 }   // namespace ns_BGSSaveLoadReferencesMap_RemoveReference_BGSSaveLoadGame
 
@@ -5945,11 +5945,11 @@ public:
 void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
 
 // Resizes to the count, growing through the allocator.
-void Array::BSTArray_BGSLoadFormData_BSTArrayHeapAllocator_SetAllocSize(uint32_t count)
+void Array::BSTArray_BGSLoadFormData_BSTArrayHeapAllocator_SetAllocSize(uint32_t aiAllocSize)
 {
     uint32_t oldCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, count, 8);
+    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 8);
 }
 }   // namespace ns_BSTArray_BGSLoadFormData_BSTArrayHeapAllocator_SetAllocSize
 
@@ -5974,12 +5974,12 @@ inline SetEntry* GetFreeEntry(SetTable* table, SetEntry* entries)
 }
 
 // Inserts a copy of value at its hash slot; a slot held by another chain's entry is moved to a free slot first.
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPointerHandle_Actor_BGSSaveLoadGame_2(SetTable* table, SetEntry* entries, uint32_t hash, const SetEntry* value)
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPointerHandle_Actor_BGSSaveLoadGame_2(SetTable* table, SetEntry* entries, uint32_t auiHashValue, const SetEntry* apEntry)
 {
     if (entries) {
-    SetEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
+    SetEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
     if (!bucket->next) {
-        memcpy_s(bucket, sizeof(*bucket), value, sizeof(*value));
+        memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
         bucket->next = table->chainEnd;
         --table->freeCount;
         return true;
@@ -5989,7 +5989,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPointerHandle_Actor_BGS
     BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
     SetEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
     if (bucket == home) {
-        memcpy_s(freeEntry, sizeof(*freeEntry), value, sizeof(*value));
+        memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
         freeEntry->next = bucket->next;
         bucket->next = freeEntry;
     } else {
@@ -5998,7 +5998,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPointerHandle_Actor_BGS
         }
         memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
         home->next = freeEntry;
-        memcpy_s(bucket, sizeof(*bucket), value, sizeof(*value));
+        memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
         bucket->next = table->chainEnd;
     }
     return true;
@@ -6127,11 +6127,11 @@ inline uint32_t CalcHash(const uint32_t& key)
     return hash;
 }
 
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSPointerHandle_BGSSaveLoadGame_2(HashMap* map, const uint32_t* key, void* value)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSPointerHandle_BGSSaveLoadGame_2(HashMap* map, const uint32_t* aKey, void* aValue)
 {
-    uint32_t hash = CalcHash(*key);
+    uint32_t hash = CalcHash(*aKey);
     bool existed;
-    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPointerHandle_Actor_BGSSaveLoadGame(map, map->entries, hash, key, value, &existed))
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPointerHandle_Actor_BGSSaveLoadGame(map, map->entries, hash, aKey, aValue, &existed))
     {
         BSTScatterTableBase_Rehash_BSTScatterTableTraits_uint_BSPointerHandle_Actor(map);
     }

@@ -138,25 +138,25 @@ struct Object {
 
 extern uint8_t hkContainerHeapAllocator_s_alloc;
 
-uint32_t* hkFileSystem_listDirectory(void* source, uint32_t* result, void* extra, Object* collection)
+uint32_t* hkFileSystem_listDirectory(void* source, uint32_t* result, void* basePath, Object* listingOut)
 {
-    Iterator iterator;
-    hkFileSystem_Iterator_ctor(&iterator, source, extra, 0);
-    collection->source = source;
+    Iterator iter;
+    hkFileSystem_Iterator_ctor(&iter, source, basePath, 0);
+    listingOut->source = source;
 
-    while (hkFileSystem_Iterator_advance(&iterator)) {
-        if (collection->count == (collection->capacityAndFlags & 0x3FFFFFFF))
-            hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, (LocalObject*)collection, 0x28);
+    while (hkFileSystem_Iterator_advance(&iter)) {
+        if (listingOut->count == (listingOut->capacityAndFlags & 0x3FFFFFFF))
+            hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, (LocalObject*)listingOut, 0x28);
 
-        Record* item = &collection->items[collection->count];
+        Record* item = &listingOut->items[listingOut->count];
         if (item != 0) {
-            item->unk00 = iterator.m_entry_m_fs;
-            hkStringPtr_ctor_2((Item8*)&item->unk08, &iterator.m_entry_m_path);
-            item->unk10 = iterator.m_entry_m_mtime;
-            item->unk18 = iterator.m_entry_m_size;
-            item->unk20 = iterator.m_entry_m_flags;
+            item->unk00 = iter.m_entry_m_fs;
+            hkStringPtr_ctor_2((Item8*)&item->unk08, &iter.m_entry_m_path);
+            item->unk10 = iter.m_entry_m_mtime;
+            item->unk18 = iter.m_entry_m_size;
+            item->unk20 = iter.m_entry_m_flags;
         }
-        ++collection->count;
+        ++listingOut->count;
     }
 
     *result = 0;

@@ -53,11 +53,11 @@ public:
 };
 
 // src: PC_PDB_2019 0x141ce21a0
-void BSGeometryConstructor::AddCone(float afRadius2, float afRadius1, const NiPoint3& arPoint1, const NiPoint3& arPoint2, const NiColorA& arColor)
+void BSGeometryConstructor::AddCone(float afRadius1, float afRadius2, const NiPoint3& arPoint1, const NiPoint3& arPoint2, const NiColorA& arColor)
 {
     NiMatrix3 orientation;
     BSUtilities::GetRotationZToVectorTranspose(NiPoint3A(arPoint2 - arPoint1), orientation);
-    BSCylinderConstructor coneConstructor(afRadius1, afRadius2, (arPoint1 - arPoint2).Length());
+    BSCylinderConstructor coneConstructor(afRadius2, afRadius1, (arPoint1 - arPoint2).Length());
     AddShape(coneConstructor, (arPoint1 + arPoint2) * 0.5f, arColor, orientation);
 }
 }   // namespace ns_BSGeometryConstructor_AddCone

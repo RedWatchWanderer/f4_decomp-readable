@@ -50,17 +50,17 @@ BackgroundScreenModel* BackgroundScreenModel_ctor(BackgroundScreenModel* self)
     self->bShowing = 0;
     Renderer* node = Interface3D_Renderer_Create(InterfaceStrings_QBackgroundScreenModel(), 13, 0.0f, true);
     node->bHideScreenWhenDisabled = 0;
-    ArgsType options;
-    options.parent = 0;
-    options.a = 1;
-    options.b = 0;
-    options.c = 1;
-    options.d = 1;
-    options.e = 1;
-    options.f = 1;
+    ArgsType argstype;
+    argstype.parent = 0;
+    argstype.a = 1;
+    argstype.b = 0;
+    argstype.c = 1;
+    argstype.d = 1;
+    argstype.e = 1;
+    argstype.f = 1;
     NiTexture_SetAllowDegrade(false);
-    BSModelDB_Demand_BSResource("Interface/Objects/LoadScreen/LoadScreen02.nif", &self->hModel, &options);
-    BSModelDB_Demand_BSResource(str_Interface_Objects_LoadScreen_LoadScreenT, &self->hModelTranslucent, &options);
+    BSModelDB_Demand_BSResource("Interface/Objects/LoadScreen/LoadScreen02.nif", &self->hModel, &argstype);
+    BSModelDB_Demand_BSResource(str_Interface_Objects_LoadScreen_LoadScreenT, &self->hModelTranslucent, &argstype);
     BackgroundScreenModel_InitModels(self);
     NiTexture_SetAllowDegrade(true);
     return self;
@@ -208,12 +208,12 @@ struct BackgroundScreenModel
     void BackgroundScreenModel_Show(bool enablePrimary, bool forceUpdate);
 };
 
-void BackgroundScreenModel::BackgroundScreenModel_Show(bool enablePrimary, bool forceUpdate)
+void BackgroundScreenModel::BackgroundScreenModel_Show(bool Translucent, bool ForceReset)
 {
-    if (!bShowing || forceUpdate)
+    if (!bShowing || ForceReset)
     {
-        secondary->view->SetEnabled(!enablePrimary);
-        primary->view->SetEnabled(enablePrimary);
+        secondary->view->SetEnabled(!Translucent);
+        primary->view->SetEnabled(Translucent);
         Interface3D_Renderer_Enable(Interface3D_Renderer_GetByName(InterfaceStrings_QBackgroundScreenModel()), false);
         bShowing = true;
     }

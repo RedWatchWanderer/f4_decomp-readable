@@ -73,12 +73,12 @@ void hclUpdateSomeVertexFramesOperator_executeCpu(hclOperator*, ClothBuffer*);
 void hclMeshBoneDeformOperator_executeCpu(hclOperator*, ClothBuffer*, TransformSet*);
 void hclSimpleMeshBoneDeformOperator_executeCpu(hclOperator*, ClothBuffer*, TransformSet*);
 
-void hclOperatorDispatcher_dispatchCpu(hclOperator* op, const hclOperatorExecutionData* input)
+void hclOperatorDispatcher_dispatchCpu(hclOperator* op, const hclOperatorExecutionData* executionData)
 {
-    ClothInstance* instance = input->instance;
+    ClothInstance* instance = executionData->instance;
     switch (op->m_type) {
     case 1: {
-        op->hclSimulateOperator_executeCpu(instance, input->timeStep);
+        op->hclSimulateOperator_executeCpu(instance, executionData->timeStep);
         return;
     }
     case 3: {
@@ -153,9 +153,9 @@ void hclOperatorDispatcher_dispatchCpu(hclOperator* op, const hclOperatorExecuti
         ClothBuffer* second = instance->Active(skin->destination);
         TransformSet* transforms = instance->transforms[skin->transformSet];
         if (skin->useNormals)
-            hclSkinOperator_executeCpu_dual(op, first, transforms, second, input->scratch);
+            hclSkinOperator_executeCpu_dual(op, first, transforms, second, executionData->scratch);
         else
-            hclSkinOperator_executeCpu_linear(op, first, transforms, second, input->scratch);
+            hclSkinOperator_executeCpu_linear(op, first, transforms, second, executionData->scratch);
         return;
     }
     case 18:
@@ -243,13 +243,13 @@ void hclOperatorDispatcher_dispatchCpu(hclOperator* op, const hclOperatorExecuti
         return;
     }
     default: {
-        char message[512];
-        ErrorStream stream;
-        hkErrStream_ctor(&stream, message, sizeof(message));
-        hkOstream_operator_shl_char_2(&stream, "Unknown operator");
-        if (hkError_messageError(0x20238843, message, "Operator\\hclOperatorDispatcherCpu.cpp", 346))
+        char assertBuf[512];
+        ErrorStream ostr;
+        hkErrStream_ctor(&ostr, assertBuf, sizeof(assertBuf));
+        hkOstream_operator_shl_char_2(&ostr, "Unknown operator");
+        if (hkError_messageError(0x20238843, assertBuf, "Operator\\hclOperatorDispatcherCpu.cpp", 346))
             __debugbreak();
-        hkErrStream_dtor(&stream);
+        hkErrStream_dtor(&ostr);
     }
     }
 }

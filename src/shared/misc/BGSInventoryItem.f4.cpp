@@ -606,44 +606,44 @@ struct BGSInventoryItem {
 void BGSInventoryItem_MergeStacks(BGSInventoryItem* item);
 
 // Sets or clears the slot bit on the stack that holds extra; when setting it on part of a stack, splits off the rest.
-void BGSInventoryItem::SetEquipState(bool set, ExtraDataList* extra, void* actor, uint32_t count, bool marked, bool force)
+void BGSInventoryItem::SetEquipState(bool abEquip, ExtraDataList* apExtra, void* apEquipSlot, uint32_t auiNumber, bool abLockState, bool abForceEquip)
 {
-    Stack* stack = FindStack(extra);
+    Stack* stack = FindStack(apExtra);
     if (!stack) {
         return;
     }
-    if (!force && stack->GetFlag(3)) {
+    if (!abForceEquip && stack->GetFlag(3)) {
         return;
     }
     uint16_t oldFlags = stack->flags;
     uint32_t slot;
     {
         BGSObjectInstance instance;
-        slot = BGSEquipType_GetEquipSlotIndex(BGSObjectInstance_ctor_TESForm(&instance, object, ExtraDataList_GetInstanceData(stack->extra.pointer)), actor);
+        slot = BGSEquipType_GetEquipSlotIndex(BGSObjectInstance_ctor_TESForm(&instance, object, ExtraDataList_GetInstanceData(stack->extra.pointer)), apEquipSlot);
     }
     if (slot >= 3) {
         slot = 0;
     }
     uint16_t bit = static_cast<uint16_t>(1 << slot);
-    if (set) {
+    if (abEquip) {
         stack->flags |= bit;
     } else {
         stack->flags &= ~bit;
     }
-    if (marked) {
+    if (abLockState) {
         stack->flags |= 8;
     } else {
         stack->flags &= ~8;
     }
-    if (set) {
+    if (abEquip) {
         uint32_t total = stack->count;
-        if (count < total) {
-            uint32_t rest = total - count;
-            stack->count = count;
+        if (auiNumber < total) {
+            uint32_t rest = total - auiNumber;
+            stack->count = auiNumber;
             while (stack->next.pointer) {
                 stack = stack->next.pointer;
             }
-            stack->next = new Stack(extra, rest, oldFlags);
+            stack->next = new Stack(apExtra, rest, oldFlags);
         }
     }
     BGSInventoryItem_MergeStacks(this);
@@ -951,8 +951,8 @@ extern void BaseExtraList_AddExtra(void* sub, Entry1a81b0* e);
 extern void ExtraTextDisplayData_SetCustomName_char(Entry1a81b0* e, void* p10);
 
 // src: PC_PDB_2019 0x1401a81b0
-void LocalFn(Obj1a81b0* self, void* arg2, Arg1a81b0* arg3) {
-    ExtraDataList* sub = arg3->p18;
+void LocalFn(Obj1a81b0* self, void* arg2, Arg1a81b0* arStack) {
+    ExtraDataList* sub = arStack->p18;
     Entry1a81b0* e = ExtraDataList_GetTextData(sub);
     if (!e) {
         if (MemoryManager_Instance_uiinitFence != 2) {
@@ -1599,12 +1599,12 @@ struct Arg2 {
 extern bool BaseExtraList_HasExtra(void* sub, uint8_t key);
 
 // src: PC_PDB_2019 0x1401aa030
-uint32_t LocalFn(Arg1* a1, Arg2* a2) {
+uint32_t LocalFn(Arg1* a1, Arg2* arExtra) {
     uint8_t k = a1->key0;
     bool ok;
     {
-        ScopedReadLock guard(&a2->lock20);
-        ok = BaseExtraList_HasExtra(a2->sub8, k);
+        ScopedReadLock guard(&arExtra->lock20);
+        ok = BaseExtraList_HasExtra(arExtra->sub8, k);
     }
     if (ok) {
         a1->flag1 = 1;

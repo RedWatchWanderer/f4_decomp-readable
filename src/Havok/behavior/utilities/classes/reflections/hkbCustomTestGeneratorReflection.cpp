@@ -14,10 +14,10 @@ namespace ns_finishLoadedObjecthkbCustomTestGenerator {
 
 void hkbCustomTestGenerator_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
-void finishLoadedObjecthkbCustomTestGenerator(void* apThis)
+void finishLoadedObjecthkbCustomTestGenerator(void* p)
 {
-	if (apThis)
-		hkbCustomTestGenerator_ctor_hkFinishLoadedObjectFlag(apThis);
+	if (p)
+		hkbCustomTestGenerator_ctor_hkFinishLoadedObjectFlag(p);
 }
 }   // namespace ns_finishLoadedObjecthkbCustomTestGenerator
 
@@ -32,9 +32,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbCustomTestGenerator(Object* apArg1)
+void cleanupLoadedObjecthkbCustomTestGenerator(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkbCustomTestGenerator
 
@@ -44,9 +44,9 @@ void hkbCustomTestGenerator_ctor_hkFinishLoadedObjectFlag(void* buffer, uint32_t
 
 uint64_t getVtablehkbCustomTestGenerator()
 {
-    uint8_t buffer[0x690];
-    hkbCustomTestGenerator_ctor_hkFinishLoadedObjectFlag(buffer, 0);
-    return *reinterpret_cast<uint64_t*>(buffer);
+    uint8_t u[0x690];
+    hkbCustomTestGenerator_ctor_hkFinishLoadedObjectFlag(u, 0);
+    return *reinterpret_cast<uint64_t*>(u);
 }
 }   // namespace ns_getVtablehkbCustomTestGenerator
 
@@ -56,10 +56,10 @@ namespace ns_finishLoadedObjecthkbCustomTestGeneratorAnnotatedTypes {
 
 void hkbCustomTestGeneratorAnnotatedTypes_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
-void finishLoadedObjecthkbCustomTestGeneratorAnnotatedTypes(void* apThis)
+void finishLoadedObjecthkbCustomTestGeneratorAnnotatedTypes(void* p)
 {
-	if (apThis)
-		hkbCustomTestGeneratorAnnotatedTypes_ctor_hkFinishLoadedObjectFlag(apThis);
+	if (p)
+		hkbCustomTestGeneratorAnnotatedTypes_ctor_hkFinishLoadedObjectFlag(p);
 }
 }   // namespace ns_finishLoadedObjecthkbCustomTestGeneratorAnnotatedTypes
 
@@ -74,9 +74,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbCustomTestGeneratorAnnotatedTypes(Object* apArg1)
+void cleanupLoadedObjecthkbCustomTestGeneratorAnnotatedTypes(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkbCustomTestGeneratorAnnotatedTypes
 
@@ -316,8 +316,8 @@ public:
 void* getVtablehkbCustomTestGeneratorAnnotatedTypes()
 {
     const hkFinishLoadedObjectFlag flag = hkFinishLoadedObjectFlag();
-    hkbCustomTestGeneratorAnnotatedTypes local(flag);
-    return local.m_unknown00;
+    hkbCustomTestGeneratorAnnotatedTypes u(flag);
+    return u.m_unknown00;
 }
 }   // namespace ns_getVtablehkbCustomTestGeneratorAnnotatedTypes
 
@@ -343,9 +343,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbCustomTestGeneratorBoneTypes(Object* apArg1)
+void cleanupLoadedObjecthkbCustomTestGeneratorBoneTypes(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkbCustomTestGeneratorBoneTypes
 
@@ -355,9 +355,9 @@ void hkbCustomTestGeneratorBoneTypes_ctor_hkFinishLoadedObjectFlag(void* buffer,
 
 void* getVtablehkbCustomTestGeneratorBoneTypes()
 {
-    uint8_t buffer[0x5b8];
-    hkbCustomTestGeneratorBoneTypes_ctor_hkFinishLoadedObjectFlag(buffer, 0);
-    return *(void**)buffer;
+    uint8_t u[0x5b8];
+    hkbCustomTestGeneratorBoneTypes_ctor_hkFinishLoadedObjectFlag(u, 0);
+    return *(void**)u;
 }
 }   // namespace ns_getVtablehkbCustomTestGeneratorBoneTypes
 
@@ -367,10 +367,10 @@ namespace ns_finishLoadedObjecthkbCustomTestGeneratorComplexTypes {
 
 void hkbCustomTestGeneratorComplexTypes_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
-void finishLoadedObjecthkbCustomTestGeneratorComplexTypes(void* apThis)
+void finishLoadedObjecthkbCustomTestGeneratorComplexTypes(void* p)
 {
-	if (apThis)
-		hkbCustomTestGeneratorComplexTypes_ctor_hkFinishLoadedObjectFlag(apThis);
+	if (p)
+		hkbCustomTestGeneratorComplexTypes_ctor_hkFinishLoadedObjectFlag(p);
 }
 }   // namespace ns_finishLoadedObjecthkbCustomTestGeneratorComplexTypes
 
@@ -385,9 +385,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbCustomTestGeneratorComplexTypes(Object* apArg1)
+void cleanupLoadedObjecthkbCustomTestGeneratorComplexTypes(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkbCustomTestGeneratorComplexTypes
 
@@ -397,9 +397,9 @@ void hkbCustomTestGeneratorComplexTypes_ctor_hkFinishLoadedObjectFlag(void* buff
 
 void* getVtablehkbCustomTestGeneratorComplexTypes()
 {
-    uint8_t buffer[0x178];
-    hkbCustomTestGeneratorComplexTypes_ctor_hkFinishLoadedObjectFlag(buffer, 0);
-    return *(void**)buffer;
+    uint8_t u[0x178];
+    hkbCustomTestGeneratorComplexTypes_ctor_hkFinishLoadedObjectFlag(u, 0);
+    return *(void**)u;
 }
 }   // namespace ns_getVtablehkbCustomTestGeneratorComplexTypes
 
@@ -425,9 +425,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbCustomTestGeneratorHiddenTypes(Object* apArg1)
+void cleanupLoadedObjecthkbCustomTestGeneratorHiddenTypes(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkbCustomTestGeneratorHiddenTypes
 
@@ -454,9 +454,9 @@ void hkbCustomTestGeneratorHiddenTypes_ctor_hkFinishLoadedObjectFlag(void *pThis
 void *getVtablehkbCustomTestGeneratorHiddenTypes()
 {
     hkFinishLoadedObjectFlag flag = { 0 };
-    hkbCustomTestGeneratorHiddenTypes tmp;
-    hkbCustomTestGeneratorHiddenTypes_ctor_hkFinishLoadedObjectFlag(&tmp, flag);
-    return tmp.m_first;
+    hkbCustomTestGeneratorHiddenTypes u;
+    hkbCustomTestGeneratorHiddenTypes_ctor_hkFinishLoadedObjectFlag(&u, flag);
+    return u.m_first;
 }
 }   // namespace ns_getVtablehkbCustomTestGeneratorHiddenTypes
 
@@ -466,10 +466,10 @@ namespace ns_finishLoadedObjecthkbCustomTestGeneratorNestedTypes {
 
 void hkbCustomTestGeneratorNestedTypes_ctor(void* apThis);
 
-void finishLoadedObjecthkbCustomTestGeneratorNestedTypes(void* apThis)
+void finishLoadedObjecthkbCustomTestGeneratorNestedTypes(void* p)
 {
-	if (apThis)
-		hkbCustomTestGeneratorNestedTypes_ctor(apThis);
+	if (p)
+		hkbCustomTestGeneratorNestedTypes_ctor(p);
 }
 }   // namespace ns_finishLoadedObjecthkbCustomTestGeneratorNestedTypes
 
@@ -484,9 +484,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbCustomTestGeneratorNestedTypes(Object* apArg1)
+void cleanupLoadedObjecthkbCustomTestGeneratorNestedTypes(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkbCustomTestGeneratorNestedTypes
 
@@ -496,9 +496,9 @@ void hkbCustomTestGeneratorNestedTypes_ctor(void* buffer, uint32_t flags);
 
 void* getVtablehkbCustomTestGeneratorNestedTypes()
 {
-    uint8_t buffer[0x590];
-    hkbCustomTestGeneratorNestedTypes_ctor(buffer, 0);
-    return *(void**)buffer;
+    uint8_t u[0x590];
+    hkbCustomTestGeneratorNestedTypes_ctor(u, 0);
+    return *(void**)u;
 }
 }   // namespace ns_getVtablehkbCustomTestGeneratorNestedTypes
 
@@ -508,10 +508,10 @@ namespace ns_finishLoadedObjecthkbCustomTestGeneratorNestedTypesBase {
 
 void hkbCustomTestGeneratorNestedTypesBase_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
-void finishLoadedObjecthkbCustomTestGeneratorNestedTypesBase(void* apThis)
+void finishLoadedObjecthkbCustomTestGeneratorNestedTypesBase(void* p)
 {
-	if (apThis)
-		hkbCustomTestGeneratorNestedTypesBase_ctor_hkFinishLoadedObjectFlag(apThis);
+	if (p)
+		hkbCustomTestGeneratorNestedTypesBase_ctor_hkFinishLoadedObjectFlag(p);
 }
 }   // namespace ns_finishLoadedObjecthkbCustomTestGeneratorNestedTypesBase
 
@@ -526,9 +526,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbCustomTestGeneratorNestedTypesBase(Object* apArg1)
+void cleanupLoadedObjecthkbCustomTestGeneratorNestedTypesBase(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkbCustomTestGeneratorNestedTypesBase
 
@@ -548,10 +548,10 @@ namespace ns_finishLoadedObjecthkbCustomTestGeneratorSimpleTypes {
 
 void hkbCustomTestGeneratorSimpleTypes_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
-void finishLoadedObjecthkbCustomTestGeneratorSimpleTypes(void* apThis)
+void finishLoadedObjecthkbCustomTestGeneratorSimpleTypes(void* p)
 {
-	if (apThis)
-		hkbCustomTestGeneratorSimpleTypes_ctor_hkFinishLoadedObjectFlag(apThis);
+	if (p)
+		hkbCustomTestGeneratorSimpleTypes_ctor_hkFinishLoadedObjectFlag(p);
 }
 }   // namespace ns_finishLoadedObjecthkbCustomTestGeneratorSimpleTypes
 
@@ -566,9 +566,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbCustomTestGeneratorSimpleTypes(Object* apArg1)
+void cleanupLoadedObjecthkbCustomTestGeneratorSimpleTypes(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkbCustomTestGeneratorSimpleTypes
 

@@ -30,18 +30,18 @@ public:
 
 void hkDisplayPlane::getWireframeGeometry(hkArrayBase<hkVector4f>& lines, hkMemoryAllocator& a) {
     lines._setSize(a, 12);
-    hkGeometry geom;
-    hkGeometryUtils::createPlaneGeometry(m_normal, m_center, m_perpToNormal, m_extent, geom);
-    lines[0] = geom.m_vertices[0];
-    lines[1] = geom.m_vertices[1];
-    lines[2] = geom.m_vertices[1];
-    lines[3] = geom.m_vertices[2];
-    lines[4] = geom.m_vertices[2];
-    lines[5] = geom.m_vertices[3];
-    lines[6] = geom.m_vertices[3];
-    lines[7] = geom.m_vertices[0];
-    lines[8] = geom.m_vertices[0];
-    lines[9] = geom.m_vertices[2];
-    lines[10] = geom.m_vertices[1];
-    lines[11] = geom.m_vertices[3];
+    hkGeometry geometry;
+    hkGeometryUtils::createPlaneGeometry(m_normal, m_center, m_perpToNormal, m_extent, geometry);
+    lines[0] = geometry.m_vertices[0];
+    lines[1] = geometry.m_vertices[1];
+    lines[2] = geometry.m_vertices[1];
+    lines[3] = geometry.m_vertices[2];
+    lines[4] = geometry.m_vertices[2];
+    lines[5] = geometry.m_vertices[3];
+    lines[6] = geometry.m_vertices[3];
+    lines[7] = geometry.m_vertices[0];
+    lines[8] = geometry.m_vertices[0];
+    lines[9] = geometry.m_vertices[2];
+    lines[10] = geometry.m_vertices[1];
+    lines[11] = geometry.m_vertices[3];
 }

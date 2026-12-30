@@ -574,9 +574,9 @@ void hknpMxContactJacobianUtil::calculateContactPointsPosition(
     hkSimdFloat32 contactPointMinusComA_DotNormal;
     contactPointMinusComA_DotNormal.setFromFloat(
         mxJac->m_manifoldData[0].m_contactPointMinusComA_DotNormal);
-    hkVector4f angularLengths;
-    squaredAngularJacobian.horizontalAdd<3>(angularLengths);
-    if (angularLengths.getComponent<0>() < angularLengths.getComponent<1>())
+    hkVector4f dots;
+    squaredAngularJacobian.horizontalAdd<3>(dots);
+    if (dots.getComponent<0>() < dots.getComponent<1>())
         indexOfSmallerBody = 0;
     manifoldOut->m_normal = normal;
 

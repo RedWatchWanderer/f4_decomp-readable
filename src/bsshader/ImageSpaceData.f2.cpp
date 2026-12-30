@@ -68,17 +68,17 @@ struct Dst {
     float unk44;
 };
 
-extern "C" void ImageSpaceData_ApplyModifierDataLimited(Src* self, Dst* other)
+extern "C" void ImageSpaceData_ApplyModifierDataLimited(Src* self, Dst* aData)
 {
-    if (0.0f < other->unk44) {
+    if (0.0f < aData->unk44) {
         float a = self->unk98;
-        float b = other->unk40;
+        float b = aData->unk40;
         if (b <= a) {
             b = a;
         }
         float c = self->unk9c;
         self->unk98 = b;
-        float d = other->unk44;
+        float d = aData->unk44;
         if (d <= c) {
             d = c;
         }

@@ -257,16 +257,16 @@ extern Operation bnet_Ugc_Browse(void *, const bnet::BrowseParams &,
                                const SearchCallback &);
 
 // src: PC_PDB_2019 0x1425c5eb0
-uint64_t BSCreationClubManager::SearchCreationsAsync(const BSSearchParams &params,
-                                                    Completion callback) {
+uint64_t BSCreationClubManager::SearchCreationsAsync(const BSSearchParams &arSearchParams,
+                                                    Completion aCallback) {
   uint64_t id = uint64_t(-1);
   if (pParent && pParent->initialized && pAccountManager &&
       pAccountManager->IsLoggedIn(true)) {
-    int limit = params.limit, offset = params.offset, searchOrder = params.searchOrder;
+    int limit = arSearchParams.limit, offset = arSearchParams.offset, searchOrder = arSearchParams.searchOrder;
     int order = BSPlatform_GetBDKSortOrder(searchOrder);
     int sort = BSPlatform_GetBDKSortType(searchOrder);
-    bnet::BrowseParams browse(sort, order, offset, limit);
-    bnet::_detail::UgcFilterInfo &info = browse;
+    bnet::BrowseParams browseInfo(sort, order, offset, limit);
+    bnet::_detail::UgcFilterInfo &info = browseInfo;
     const char *platform = bnet_PlatformEnumToString(bnet_GetCurrentPlatform());
     info.platform.clear();
     bnet_impl_detail_FixedString_Append_char_10(&info.platform, platform);
@@ -279,33 +279,33 @@ uint64_t BSCreationClubManager::SearchCreationsAsync(const BSSearchParams &param
       info.creationClubContent.value = true;
       info.creationClubContent.present = true;
     }
-    const char *text = params.searchText.text;
+    const char *text = arSearchParams.searchText.text;
     if (text && *text) {
       info.searchText.clear();
       bnet_impl_detail_FixedString_Append_char_256(&info.searchText, text);
     }
-    const char *author = params.authorName.text;
+    const char *author = arSearchParams.authorName.text;
     if (author && *author) {
-      browse.author.clear();
-      bnet_impl_detail_FixedString_Append_char_64(&browse.author, author);
+      browseInfo.author.clear();
+      bnet_impl_detail_FixedString_Append_char_64(&browseInfo.author, author);
     }
     Categories categories;
-    BSPlatform_BSSearchParams_GetCategories(&params, &categories);
+    BSPlatform_BSSearchParams_GetCategories(&arSearchParams, &categories);
     {
-      CategoryIterator first = categories.BSTArray_begin_MainMenu_ModManager();
-      if (first.current != categories.BSTArray_end_MainMenu_ModManager().current) {
-        CreationString *cursor = first.current;
+      CategoryIterator it = categories.BSTArray_begin_MainMenu_ModManager();
+      if (it.current != categories.BSTArray_end_MainMenu_ModManager().current) {
+        CreationString *cursor = it.current;
         do {
           info.AddCategory(cursor->c_str());
           ++cursor;
         } while (cursor != categories.BSTArray_end_MainMenu_ModManager().current);
       }
     }
-    Operation op = bnet_Ugc_Browse(pAccountManager->GetService(), browse, SearchCallback(this));
-    id = op.id;
+    Operation asyncProxy = bnet_Ugc_Browse(pAccountManager->GetService(), browseInfo, SearchCallback(this));
+    id = asyncProxy.id;
     if (id != uint64_t(-1)) {
       typedef BSAsyncRequest<Completion> Request;
-      Request *request = new Request(op, std::move(callback));
+      Request *request = new Request(asyncProxy, std::move(aCallback));
       BSPlatform_BSBethesdaPlatform_AddRequest(pParent, id, request);
       BSPlatform_BSBNetLogger_SubmitRequestForLogging(id, "bnet::Ugc::Browse");
     }

@@ -21,9 +21,9 @@ struct Object
 };
 
 
-void cleanupLoadedObjecthkbSetWorldFromModelModifier(Object* apArg1)
+void cleanupLoadedObjecthkbSetWorldFromModelModifier(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkbSetWorldFromModelModifier
 
@@ -53,8 +53,8 @@ void* getVtablehkbSetWorldFromModelModifier()
 {
 	hkFinishLoadedObjectFlag flag;
 	flag.m_flag = 0;
-	hkbSetWorldFromModelModifier obj(flag);
-	return *(void**)(&obj);
+	hkbSetWorldFromModelModifier u(flag);
+	return *(void**)(&u);
 }
 }   // namespace ns_getVtablehkbSetWorldFromModelModifier
 

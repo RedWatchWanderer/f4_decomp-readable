@@ -351,20 +351,20 @@ struct Path
 	PathArgument* last;   // 08
 };
 
-Value* Path::Json_Path_resolve(Value* a_value) const
+Value* Path::Json_Path_resolve(Value* root) const
 {
 	for (PathArgument* step = first; step != last; ++step) {
 		if (step->kind == 1) {
-			if (a_value->type == 6)
-				a_value->Json_Value_size();
-			a_value = a_value->Json_Value_operator_index_uint_jsoncpp_2(step->index);
+			if (root->type == 6)
+				root->Json_Value_size();
+			root = root->Json_Value_operator_index_uint_jsoncpp_2(step->index);
 		} else if (step->kind == 2) {
-			a_value = a_value->Json_Value_find(step->key.c_str(), step->key.end());
-			if (!a_value)
-				a_value = Json_Value_nullRef;
+			root = root->Json_Value_find(step->key.c_str(), step->key.end());
+			if (!root)
+				root = Json_Value_nullRef;
 		}
 	}
-	return a_value;
+	return root;
 }
 }   // namespace ns_Json_Path_resolve_jsoncpp_2
 

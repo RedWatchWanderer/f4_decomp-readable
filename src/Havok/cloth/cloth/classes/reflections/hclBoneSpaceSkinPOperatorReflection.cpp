@@ -13,9 +13,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthclBoneSpaceSkinPOperator(Object* apArg1)
+void cleanupLoadedObjecthclBoneSpaceSkinPOperator(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthclBoneSpaceSkinPOperator
 
@@ -99,13 +99,13 @@ struct ClothOperator
 
 // Points an operator at one of the per-thread heap's scratch binding slots.
 // src: reasoned name (Havok Cloth hclOperator binding through the thread-local heap)
-void hclBoneSpaceSkinPOperator_operator_delete(ClothOperator* op, uint64_t arg)
+void hclBoneSpaceSkinPOperator_operator_delete(ClothOperator* p, uint64_t nbytes)
 {
-    uint16_t binding = op->binding;
-    uint32_t index = (binding != 0xFFFF) ? binding : (uint32_t)arg;
+    uint16_t binding = p->binding;
+    uint32_t index = (binding != 0xFFFF) ? binding : (uint32_t)nbytes;
 
     ThreadContext* ctx = (ThreadContext*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    ctx->heap->vtbl->Rebind(ctx->heap, op, index);
+    ctx->heap->vtbl->Rebind(ctx->heap, p, index);
 }
 }   // namespace ns_hclBoneSpaceSkinPOperator_operator_delete
 

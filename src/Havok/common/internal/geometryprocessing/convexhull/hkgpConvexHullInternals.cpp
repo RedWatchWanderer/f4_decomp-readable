@@ -564,11 +564,11 @@ public:
 };
 
 // src: PC_PDB_2019 0x141981ad0
-void hkgpConvexHullImpl::computeProjectionPlane(const hkVector4f* points, int numPoints, hkVector4f& plane)
+void hkgpConvexHullImpl::computeProjectionPlane(const hkVector4f* points, int numPoints, hkVector4f& planeOut)
 {
     hkSimdFloat32 areaSquaredThreshold;
     areaSquaredThreshold.setFromFloat(1.0e-5f);
-    plane.setZero();
+    planeOut.setZero();
     hkSimdFloat32 bestAreaSquared;
     bestAreaSquared.setZero();
 
@@ -584,7 +584,7 @@ void hkgpConvexHullImpl::computeProjectionPlane(const hkVector4f* points, int nu
                 normal.setCross(edgeAB, edgeAC);
                 const hkSimdFloat32 areaSquared = normal.lengthSquared<3>();
                 if (areaSquared.isGreater(bestAreaSquared)) {
-                    plane = normal;
+                    planeOut = normal;
                     bestAreaSquared = areaSquared;
                     if (areaSquared.isGreater(areaSquaredThreshold)) {
                         i = j = k = numPoints;
@@ -594,10 +594,10 @@ void hkgpConvexHullImpl::computeProjectionPlane(const hkVector4f* points, int nu
         }
     }
 
-    if (!plane.normalizeIfNotZero<3>()) {
-        plane = hkVector4f::getConstant<HK_QUADREAL_1000>();
+    if (!planeOut.normalizeIfNotZero<3>()) {
+        planeOut = hkVector4f::getConstant<HK_QUADREAL_1000>();
     }
-    plane.setW(-plane.dot<3>(points[0]));
+    planeOut.setW(-planeOut.dot<3>(points[0]));
 }
 }   // namespace ns_hkgpConvexHullImpl_computeProjectionPlane
 #pragma pop_macro("g_vectorfConstants")

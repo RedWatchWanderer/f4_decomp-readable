@@ -101,9 +101,9 @@ namespace ns_BSLODMultiIndexTriShape_GetRenderableTris {
 class BSLODMultiIndexTriShape;
 void BSLODMultiIndexTriShape_GetNumPrimitivesAtLodMode(void*, void*, int);
 
-void BSLODMultiIndexTriShape_GetRenderableTris(BSLODMultiIndexTriShape* apArg1, void* apArg2)
+void BSLODMultiIndexTriShape_GetRenderableTris(BSLODMultiIndexTriShape* apArg1, void* auiLODMode)
 {
-    BSLODMultiIndexTriShape_GetNumPrimitivesAtLodMode(apArg1, apArg2, 0);
+    BSLODMultiIndexTriShape_GetNumPrimitivesAtLodMode(apArg1, auiLODMode, 0);
 }
 }   // namespace ns_BSLODMultiIndexTriShape_GetRenderableTris
 

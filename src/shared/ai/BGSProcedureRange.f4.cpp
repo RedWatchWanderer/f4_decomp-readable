@@ -2020,83 +2020,83 @@ inline void TreePage::putEntry(unsigned index, const Promotion &p) {
 }
 extern void BSTBTreePolicy_ShiftRight_Setting(TreePage *, unsigned, unsigned);
 // src: the key length, paired records, child array, and median split.
-bool BSTBTreePolicy_InsertEntry_BGSProcedureRange(Tree *tree, TreePage *page, unsigned &split,
-                   Promotion &promoted, const BSFixedString &key,
-                   const Value &value, InsertResult &result, bool unique) {
+bool BSTBTreePolicy_InsertEntry_BGSProcedureRange(Tree *tree, TreePage *apNode, unsigned &aruiHeightModified,
+                   Promotion &arAccum, const BSFixedString &arKey,
+                   const Value &arValue, InsertResult &arPreviousValue, bool abRequireUnique) {
   unsigned index = 0;
-  unsigned count = page->count;
+  unsigned count = apNode->count;
   unsigned first = 0, last = count;
   if (count) {
     do {
       unsigned mid = (first + last) / 2;
-      const char *incoming = key.QString();
-      if (incoming <= page->records[mid].key.QString())
+      const char *incoming = arKey.QString();
+      if (incoming <= apNode->records[mid].key.QString())
         last = mid;
       else
         first = mid + 1;
     } while (first < last);
-    if (last < count && page->records[last].key.entry == key.entry) {
-      result.added = 0;
-      if (!unique) {
-        page->records[last].value = value;
+    if (last < count && apNode->records[last].key.entry == arKey.entry) {
+      arPreviousValue.added = 0;
+      if (!abRequireUnique) {
+        apNode->records[last].value = arValue;
         return true;
       }
       return false;
     }
   }
-  TreePage *child = page->children[last];
-  Promotion next;
+  TreePage *child = apNode->children[last];
+  Promotion accum;
   bool success;
   if (child) {
     success =
-        BSTBTreePolicy_InsertEntry_BGSProcedureRange(tree, child, split, next, key, value, result, unique);
+        BSTBTreePolicy_InsertEntry_BGSProcedureRange(tree, child, aruiHeightModified, accum, arKey, arValue, arPreviousValue, abRequireUnique);
   } else {
-    Value incoming = value;
-    next.entry.key = key;
-    next.entry.value = incoming;
-    split = 1;
+    Value incoming = arValue;
+    accum.entry.key = arKey;
+    accum.entry.value = incoming;
+    aruiHeightModified = 1;
     success = true;
   }
-  if (split) {
+  if (aruiHeightModified) {
     if (count < 4) {
-      BSTBTreePolicy_ShiftRight_Setting(page, last, count);
-      page->putEntry(last, next);
-      page->count = count + 1;
-      split = 0;
+      BSTBTreePolicy_ShiftRight_Setting(apNode, last, count);
+      apNode->putEntry(last, accum);
+      apNode->count = count + 1;
+      aruiHeightModified = 0;
     } else {
       TreePage *right = BSTBTreePolicy_NewNode_Setting(tree);
       if (last < 2) {
-        BSTBTreePolicy_EntryAccum_AdoptNodeEntry_Setting(&promoted, page, 1);
+        BSTBTreePolicy_EntryAccum_AdoptNodeEntry_Setting(&arAccum, apNode, 1);
         unsigned move = 1 - last;
         if (move) {
           size_t bytes = move * sizeof(TreeEntry);
-          memmove_s(page->records + last + 1, bytes, page->records + last,
+          memmove_s(apNode->records + last + 1, bytes, apNode->records + last,
                     bytes);
           bytes = move * sizeof(TreePage *);
-          memmove_s(page->children + 2 + last, bytes, page->children + 1 + last,
+          memmove_s(apNode->children + 2 + last, bytes, apNode->children + 1 + last,
                     bytes);
         }
-        page->putEntry(last, next);
-        memcpy_s(right->records, 2 * sizeof(TreeEntry), page->records + 2,
+        apNode->putEntry(last, accum);
+        memcpy_s(right->records, 2 * sizeof(TreeEntry), apNode->records + 2,
                  2 * sizeof(TreeEntry));
         memcpy_s(right->children + 1, 2 * sizeof(TreePage *),
-                 page->children + 3, 2 * sizeof(TreePage *));
+                 apNode->children + 3, 2 * sizeof(TreePage *));
       } else {
         unsigned distance = last - 2;
         if (distance) {
-          BSTBTreePolicy_EntryAccum_AdoptNodeEntry_Setting(&promoted, page, 2);
-          BSTBTreePolicy_MoveToNode_Setting(right, 0, page, 3, distance - 1);
-          right->putEntry(distance - 1, next);
+          BSTBTreePolicy_EntryAccum_AdoptNodeEntry_Setting(&arAccum, apNode, 2);
+          BSTBTreePolicy_MoveToNode_Setting(right, 0, apNode, 3, distance - 1);
+          right->putEntry(distance - 1, accum);
           index = distance;
         } else
-          promoted = next;
+          arAccum = accum;
         if (index < 2)
-          BSTBTreePolicy_MoveToNode_Setting(right, index, page, 2 + index, 2 - index);
+          BSTBTreePolicy_MoveToNode_Setting(right, index, apNode, 2 + index, 2 - index);
       }
-      page->count = 2;
+      apNode->count = 2;
       right->count = 2;
-      right->children[0] = promoted.right;
-      promoted.right = right;
+      right->children[0] = arAccum.right;
+      arAccum.right = right;
     }
     success = true;
   }
@@ -2436,17 +2436,17 @@ struct LocalContainer
     void* parallel[5];       // +0x40
 };
 
-void BSTBTreePolicy_Node_SetFromAccum_Setting(LocalContainer* self, unsigned int index,
-                   const Element* src)
+void BSTBTreePolicy_Node_SetFromAccum_Setting(LocalContainer* self, unsigned int auiIndex,
+                   const Element* arAccum)
 {
-    if (&self->slots[index] != 0)
+    if (&self->slots[auiIndex] != 0)
     {
-        Slot* slot = &self->slots[index];
-        new (&slot->name) BSFixedString(src->name);
-        slot->field08 = src->field08;
+        Slot* slot = &self->slots[auiIndex];
+        new (&slot->name) BSFixedString(arAccum->name);
+        slot->field08 = arAccum->field08;
     }
 
-    self->parallel[index + 1] = src->field10;
+    self->parallel[auiIndex + 1] = arAccum->field10;
 }
 }   // namespace ns_BSTBTreePolicy_Node_SetFromAccum_Setting
 

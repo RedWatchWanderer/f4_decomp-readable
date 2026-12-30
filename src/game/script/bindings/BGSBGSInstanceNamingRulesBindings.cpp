@@ -53,11 +53,11 @@ extern "C" void BGSInstanceNamingRules_MergeWith(void* pTarget, void* pSource);
 
 // Merges the other rule set, or reports the None argument as an error.
 // src: string ("Cannot merge an InstanceNamingRules form with a None object")
-void GameScript_mem_InstanceNamingRules_MergeWith(void* self, uint32_t uiId, void* pTarget, void* pSource)
+void GameScript_mem_InstanceNamingRules_MergeWith(void* apVM, uint32_t auiStackID, void* apSelf, void* arg1)
 {
-    if (pSource != NULL)
+    if (arg1 != NULL)
     {
-        BGSInstanceNamingRules_MergeWith(pTarget, pSource);
+        BGSInstanceNamingRules_MergeWith(apSelf, arg1);
     }
     else
     {
@@ -67,7 +67,7 @@ void GameScript_mem_InstanceNamingRules_MergeWith(void* self, uint32_t uiId, voi
         block.error.m_pText = str_Cannot_merge_an_InstanceNamingRules_form;
         BSFixedString_ctor(block.name);
 
-        (*(TargetVtbl**)self)->send(self, &block.error, uiId, 2);
+        (*(TargetVtbl**)apVM)->send(apVM, &block.error, auiStackID, 2);
         ((BSFixedString*)block.name)->~BSFixedString();
         BSScript_ICachedErrorMessage_dtor(&block.error);
     }
@@ -188,9 +188,9 @@ public:
     void BSScript_IVirtualMachine_PostErrorToLogger_char_60_uint(const char* text, int code, int subcode);
 };
 
-void IVirtualMachine::BSScript_IVirtualMachine_PostErrorToLogger_char_60_uint(const char* text, int code, int subcode) {
-    BSScript::Internal::CachedErrorMessageImpl<const char*> error(text);
-    reportError(&error, code, subcode);
+void IVirtualMachine::BSScript_IVirtualMachine_PostErrorToLogger_char_60_uint(const char* aFunctorOrString, int aStackID, int aSeverity) {
+    BSScript::Internal::CachedErrorMessageImpl<const char*> error(aFunctorOrString);
+    reportError(&error, aStackID, aSeverity);
     BSFixedString_dtor(&error.storage);
     BSScript_ICachedErrorMessage_dtor(&error);
 }
@@ -209,10 +209,10 @@ struct CachedErrorMessageImpl {
     void* cachedMessage;
 };
 
-void* BSScript_Internal_CachedErrorMessageImpl_char_ctor_BGSBGSInstanceNamingRulesBindings(CachedErrorMessageImpl* object, void* lambda)
+void* BSScript_Internal_CachedErrorMessageImpl_char_ctor_BGSBGSInstanceNamingRulesBindings(CachedErrorMessageImpl* object, void* aMessage)
 {
     BSScript_ICachedErrorMessage_ctor(object);
-    object->lambda = lambda;
+    object->lambda = aMessage;
     object->vtable = &BSScript_Internal_CachedErrorMessageImpl_char_vftable;
     BSFixedString_ctor(&object->cachedMessage);
     return object;
@@ -377,17 +377,17 @@ typedef void (*ItemCallback)(void* context, uint32_t argument, Item* item, void*
 
 Item* BSScript_TypeTraits_BGSInstanceNamingRules_ExtractFromVariable_BGSBGSInstanceNamingRulesBindings(ItemSource* source, void* context);
 
-bool BSScript_NativeFunction1_StubHandler_CallStub_BGSInstanceNamingRules(ItemSource* source, ItemCallback callback, void* extra, void* context, uint32_t argument,
-                   Variable* result)
+bool BSScript_NativeFunction1_StubHandler_CallStub_BGSInstanceNamingRules(ItemSource* arSelf, ItemCallback apStub, void* p1, void* apVM, uint32_t auiStackID,
+                   Variable* arRetValue)
 {
     bool found = true;
-    Item* item = BSScript_TypeTraits_BGSInstanceNamingRules_ExtractFromVariable_BGSBGSInstanceNamingRulesBindings(source, context);
+    Item* item = BSScript_TypeTraits_BGSInstanceNamingRules_ExtractFromVariable_BGSBGSInstanceNamingRulesBindings(arSelf, apVM);
     if (item)
-        callback(context, argument, item, extra);
+        apStub(apVM, auiStackID, item, p1);
     else
         found = false;
     Variable empty(EmptyVariable());
-    empty.Swap(*result);
+    empty.Swap(*arRetValue);
     return found;
 }
 }   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BGSInstanceNamingRules
@@ -443,11 +443,11 @@ static inline bool IsObjectType(const void* var) {
 }
 
 // src: reasoned name (unpack Papyrus object variable to form pointer for form type 0x93)
-void* UnpackScriptForm(const void* var) {
+void* UnpackScriptForm(const void* akVar) {
     void* result = 0;
-    bool valid = IsObjectType(var);
+    bool valid = IsObjectType(akVar);
     if (valid) {
-        void* obj = BSScript_Variable_AsObjectReference(var)->obj;
+        void* obj = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj) {
             valid = BSScript_Object_pHandlePolicy->IsHandleObjectAvailable(0x93u, BSScript_Object_GetHandle(obj));
         } else {
@@ -455,7 +455,7 @@ void* UnpackScriptForm(const void* var) {
         }
     }
     if (valid) {
-        void* obj2 = BSScript_Variable_AsObjectReference(var)->obj;
+        void* obj2 = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj2) {
             uint64_t handle = BSScript_Object_GetHandle(obj2);
             if (BSScript_Object_pHandlePolicy->HandleIsType(handle)) {
@@ -479,11 +479,11 @@ static inline bool IsObjectType(const void* var) {
 }
 
 // src: reasoned name (unpack Papyrus object variable to form pointer for form type 0x93)
-void* UnpackScriptForm(const void* var) {
+void* UnpackScriptForm(const void* akVar) {
     void* result = 0;
-    bool valid = IsObjectType(var);
+    bool valid = IsObjectType(akVar);
     if (valid) {
-        void* obj = BSScript_Variable_AsObjectReference(var)->obj;
+        void* obj = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj) {
             valid = BSScript_Object_pHandlePolicy->IsHandleObjectAvailable(0x93u, BSScript_Object_GetHandle(obj));
         } else {
@@ -491,7 +491,7 @@ void* UnpackScriptForm(const void* var) {
         }
     }
     if (valid) {
-        void* obj2 = BSScript_Variable_AsObjectReference(var)->obj;
+        void* obj2 = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj2) {
             uint64_t handle = BSScript_Object_GetHandle(obj2);
             if (BSScript_Object_pHandlePolicy->HandleIsType(handle)) {
@@ -552,10 +552,10 @@ struct StackFrame
     uint32_t count;
 };
 
-void* StackFrame::BSScript_TypeTraits_BGSInstanceNamingRules_GetFromStackFrame(uint32_t a_index, uint32_t a_flags, void* a_arg)
+void* StackFrame::BSScript_TypeTraits_BGSInstanceNamingRules_GetFromStackFrame(uint32_t auiIndex, uint32_t auiPageHint, void* arVM)
 {
-    if (a_index < count) {
-        return BSScript_TypeTraits_BGSInstanceNamingRules_ExtractFromVariable_BGSBGSInstanceNamingRulesBindings_2(BSScript_Stack_GetStackFrameVariable(store, this, a_index, a_flags), a_arg);
+    if (auiIndex < count) {
+        return BSScript_TypeTraits_BGSInstanceNamingRules_ExtractFromVariable_BGSBGSInstanceNamingRulesBindings_2(BSScript_Stack_GetStackFrameVariable(store, this, auiIndex, auiPageHint), arVM);
     }
     return 0;
 }
@@ -641,12 +641,12 @@ namespace BSScript {
 
 // Reads the argument from the caller's stack frame and calls the native function with it.  src: modding community
 template <class Base, class R, class A1>
-bool NativeFunction1<Base, R, A1>::MarshallAndDispatch(Variable& baseValue, IVirtualMachine& vm, uint32_t stackID,
-                                                       Variable& result, const StackFrame& frame) const
+bool NativeFunction1<Base, R, A1>::MarshallAndDispatch(Variable& arSelf, IVirtualMachine& arVM, uint32_t auiStackID,
+                                                       Variable& arRetVal, const StackFrame& arStackFrame) const
 {
-    uint32_t page = BSScript_Stack_GetPageForFrame(frame.parent, &frame);
-    A1 arg1 = 0 < frame.size ? BSScript_TypeTraits_BGSInstanceNamingRules_ExtractFromVariable_BGSBGSInstanceNamingRulesBindings_2(BSScript_Stack_GetStackFrameVariable(frame.parent, &frame, 0, page), vm) : A1();
-    return BSScript_NativeFunction1_StubHandler_CallStub_BGSInstanceNamingRules(baseValue, callback, arg1, vm, stackID, result);
+    uint32_t page = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
+    A1 arg1 = 0 < arStackFrame.size ? BSScript_TypeTraits_BGSInstanceNamingRules_ExtractFromVariable_BGSBGSInstanceNamingRulesBindings_2(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 0, page), arVM) : A1();
+    return BSScript_NativeFunction1_StubHandler_CallStub_BGSInstanceNamingRules(arSelf, callback, arg1, arVM, auiStackID, arRetVal);
 }
 
 template bool NativeFunction1<BGSInstanceNamingRules, void, const BGSInstanceNamingRules*>::MarshallAndDispatch(
@@ -672,11 +672,11 @@ extern "C" Mgr* BSScript_Object_pHandlePolicy;
 
 // Checks whether the entry passes slot validation via the manager callback.
 // src: reasoned name
-bool __fastcall CheckSlot(void* obj) {
-    bool ok = (BSScript_TypeInfo_GetRawType(obj) == 1);
+bool __fastcall CheckSlot(void* akVar) {
+    bool ok = (BSScript_TypeInfo_GetRawType(akVar) == 1);
     const bool& cond = ok;
     if (cond) {
-        void* sub = *BSScript_Variable_AsObjectReference(obj);
+        void* sub = *BSScript_Variable_AsObjectReference(akVar);
         if (sub && BSScript_Object_pHandlePolicy->Check(0x93, BSScript_Object_GetHandle(sub))) {
             return true;
         }
@@ -702,11 +702,11 @@ extern "C" Mgr* BSScript_Object_pHandlePolicy;
 
 // Checks whether the entry passes slot validation via the manager callback.
 // src: reasoned name
-bool __fastcall CheckSlot(void* obj) {
-    bool ok = (BSScript_TypeInfo_GetRawType(obj) == 1);
+bool __fastcall CheckSlot(void* akVar) {
+    bool ok = (BSScript_TypeInfo_GetRawType(akVar) == 1);
     const bool& cond = ok;
     if (cond) {
-        void* sub = *BSScript_Variable_AsObjectReference(obj);
+        void* sub = *BSScript_Variable_AsObjectReference(akVar);
         if (sub && BSScript_Object_pHandlePolicy->Check(0x93, BSScript_Object_GetHandle(sub))) {
             return true;
         }

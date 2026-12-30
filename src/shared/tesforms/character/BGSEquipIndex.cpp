@@ -13,24 +13,24 @@ struct BGSSaveGameBuffer {
     uint32_t iBufferPosition;
 };
 
-extern "C" void BGSEquipIndex_SaveGame(uint32_t* value, BGSSaveGameBuffer* buffer)
+extern "C" void BGSEquipIndex_SaveGame(uint32_t* value, BGSSaveGameBuffer* apSaveGameBuffer)
 {
-    uint32_t newSize = buffer->iBufferPosition + 4;
+    uint32_t newSize = apSaveGameBuffer->iBufferPosition + 4;
     uint32_t val = *value;
-    if (newSize > buffer->iBufferSize) {
-        BGSSaveGameBuffer_ExpandBuffer(buffer, newSize);
+    if (newSize > apSaveGameBuffer->iBufferSize) {
+        BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, newSize);
     }
-    uint32_t size = buffer->iBufferPosition;
-    uint8_t* data = buffer->Buffer;
+    uint32_t size = apSaveGameBuffer->iBufferPosition;
+    uint8_t* data = apSaveGameBuffer->Buffer;
     *reinterpret_cast<uint32_t*>(data + size) = val;
-    buffer->iBufferPosition = newSize;
+    apSaveGameBuffer->iBufferPosition = newSize;
 }
 
 // @f4 0x1402abb70
 void BGSLoadGameBuffer_LoadDataEndian(BGSLoadGameBuffer* buffer, void* destination, uint32_t byteCount, uint32_t elementSize);
 
 // src: save-game callers pass a four-byte field to the buffer's LoadDataEndian routine.
-void LoadFourByteField(uint32_t& field, BGSLoadGameBuffer* buffer)
+void LoadFourByteField(uint32_t& field, BGSLoadGameBuffer* apLoadGameBuffer)
 {
-    BGSLoadGameBuffer_LoadDataEndian(buffer, &field, sizeof(field), sizeof(field));
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &field, sizeof(field), sizeof(field));
 }

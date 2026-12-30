@@ -189,13 +189,13 @@ struct hkStringPtr {
 
 void hkStringPtr_ctor_2(hkStringPtr* item, void* arg);
 
-void hkArrayUtil_constructWithCopy_hkStringPtr(hkStringPtr* items, int count, void* arg)
+void hkArrayUtil_constructWithCopy_hkStringPtr(hkStringPtr* t, int n, void* tcopy)
 {
-    for (int i = 0; i < count; ++i) {
-        if (items != 0) {
-            hkStringPtr_ctor_2(items, arg);
+    for (int i = 0; i < n; ++i) {
+        if (t != 0) {
+            hkStringPtr_ctor_2(t, tcopy);
         }
-        ++items;
+        ++t;
     }
 }
 }   // namespace ns_hkArrayUtil_constructWithCopy_hkStringPtr
@@ -477,10 +477,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkBufferedStreamReader_operator_new(unsigned long long value)
+void hkBufferedStreamReader_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkBufferedStreamReader_operator_new
 
@@ -507,10 +507,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkBufferedStreamWriter_operator_new(unsigned long long value)
+void hkBufferedStreamWriter_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkBufferedStreamWriter_operator_new
 
@@ -587,21 +587,21 @@ struct Object3
 void hkStringPtr_ctor_2(void*, void*);
 void hkArrayUtil_reserveMore(void*, Object*, int);
 
-void hkArrayBase_hkFileSystem_Entry_pushBack(Object* apArg1, void* apArg2, Entry* apArg3)
+void hkArrayBase_hkFileSystem_Entry_pushBack(Object* apArg1, void* alloc, Entry* t)
 {
     if (apArg1->m8 == (apArg1->mc & 0x3fffffff))
     {
-        hkArrayUtil_reserveMore(apArg2, apArg1, 0x28);
+        hkArrayUtil_reserveMore(alloc, apArg1, 0x28);
     }
     Object3* value4 = (Object3*)((uint8_t*)apArg1->m0 + (__int64)apArg1->m8 * 40);
     if (((uint8_t*)apArg1->m0 + (__int64)apArg1->m8 * 40) != 0)
     {
         Object3* sub = (Object3*)((uint8_t*)apArg1->m0 + (__int64)apArg1->m8 * 40);
-        sub->m0 = apArg3->m0;
-        hkStringPtr_ctor_2(&sub->m8, &apArg3->m8);
-        sub->m10 = apArg3->m10;
-        sub->m18 = apArg3->m18;
-        sub->m20 = apArg3->m20;
+        sub->m0 = t->m0;
+        hkStringPtr_ctor_2(&sub->m8, &t->m8);
+        sub->m10 = t->m10;
+        sub->m18 = t->m18;
+        sub->m20 = t->m20;
         value4 = sub;
     }
     ++apArg1->m8;
@@ -621,14 +621,14 @@ struct Object {
 void hkArrayUtil_reserveMore(void* lock, Object* array, int32_t itemSize);
 void hkStringPtr_ctor_2(Item8*,void*);
 
-void hkArrayBase_hkStringPtr_pushBack(Object* array, void* lock, void* src)
+void hkArrayBase_hkStringPtr_pushBack(Object* array, void* alloc, void* t)
 {
     if (array->size == (int32_t)(array->sizeAndFlags & 0x3fffffff))
-        hkArrayUtil_reserveMore(lock, array, 8);
+        hkArrayUtil_reserveMore(alloc, array, 8);
 
     void* slot = (char*)array->items + (int64_t)array->size * 8;
     if (slot != 0)
-        hkStringPtr_ctor_2((Item8*)slot, src);
+        hkStringPtr_ctor_2((Item8*)slot, t);
 
     ++array->size;
 }
@@ -672,7 +672,7 @@ extern unsigned char hkContainerHeapAllocator_s_alloc[];
 void hkStringPtr_ctor_2(void*, void*);
 void hkArrayUtil_reserveMore(void*, DirectoryListing*, int);
 
-void DirectoryListing::addEntry(Entry* apArg2)
+void DirectoryListing::addEntry(Entry* ent)
 {
     if (m_entries_m_size == (m_entries_m_capacityAndFlags & 0x3fffffff))
     {
@@ -682,11 +682,11 @@ void DirectoryListing::addEntry(Entry* apArg2)
     if (((uint8_t*)m0 + (__int64)m_entries_m_size * 40) != 0)
     {
         Object3* sub = (Object3*)((uint8_t*)m0 + (__int64)m_entries_m_size * 40);
-        sub->m0 = apArg2->m0;
-        hkStringPtr_ctor_2(&sub->m8, &apArg2->m8);
-        sub->m10 = apArg2->m10;
-        sub->m18 = apArg2->m18;
-        sub->m20 = apArg2->m20;
+        sub->m0 = ent->m0;
+        hkStringPtr_ctor_2(&sub->m8, &ent->m8);
+        sub->m10 = ent->m10;
+        sub->m18 = ent->m18;
+        sub->m20 = ent->m20;
         value4 = sub;
     }
     ++m_entries_m_size;
@@ -759,7 +759,7 @@ extern unsigned char hkContainerHeapAllocator_s_alloc[];
 void hkStringPtr_ctor_2(void*, void*);
 void hkArrayUtil_reserveMore(void*, Object*, int);
 
-void hkArray_hkFileSystem_Entry_hkContainerHeapAllocator_pushBack(Object* apArg1, Entry* apArg2)
+void hkArray_hkFileSystem_Entry_hkContainerHeapAllocator_pushBack(Object* apArg1, Entry* e)
 {
     if (apArg1->m8 == (apArg1->mc & 0x3fffffff))
     {
@@ -769,11 +769,11 @@ void hkArray_hkFileSystem_Entry_hkContainerHeapAllocator_pushBack(Object* apArg1
     if (((uint8_t*)apArg1->m0 + (__int64)apArg1->m8 * 40) != 0)
     {
         Object3* sub = (Object3*)((uint8_t*)apArg1->m0 + (__int64)apArg1->m8 * 40);
-        sub->m0 = apArg2->m0;
-        hkStringPtr_ctor_2(&sub->m8, &apArg2->m8);
-        sub->m10 = apArg2->m10;
-        sub->m18 = apArg2->m18;
-        sub->m20 = apArg2->m20;
+        sub->m0 = e->m0;
+        hkStringPtr_ctor_2(&sub->m8, &e->m8);
+        sub->m10 = e->m10;
+        sub->m18 = e->m18;
+        sub->m20 = e->m20;
         value4 = sub;
     }
     ++apArg1->m8;
@@ -795,14 +795,14 @@ extern uint8_t hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserveMore(void*,Object*,int32_t);
 void hkStringPtr_ctor_2(Item8*,void*);
 
-void hkArray_hkStringPtr_hkContainerHeapAllocator_pushBack(LocalObject* array, const void* item)
+void hkArray_hkStringPtr_hkContainerHeapAllocator_pushBack(LocalObject* array, const void* e)
 {
     if (array->size == (int32_t)(array->sizeAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, (Object*)array, 8);
 
     void* slot = (char*)array->items + (int64_t)array->size * 8;
     if (slot != 0)
-        hkStringPtr_ctor_2((Item8*)slot, (void*)item);
+        hkStringPtr_ctor_2((Item8*)slot, (void*)e);
 
     ++array->size;
 }

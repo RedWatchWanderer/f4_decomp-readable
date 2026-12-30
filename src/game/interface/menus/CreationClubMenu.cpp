@@ -48,9 +48,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool CreationClubMenu_lambda_3917b636_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *value, *key);
+bool CreationClubMenu_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -63,10 +63,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool CreationClubMenu_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool CreationClubMenu_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -434,8 +434,8 @@ void CreationClub_HandleAsyncCallbackResults();
 void CreationClub_HandleQueuedActions();
 void CreationClub_PollStoreDialog();
 
-void CreationClubMenu_AdvanceMovie(CreationClubMenu* menu, float elapsed, unsigned int time) {
-    IMenu_AdvanceMovie(menu, elapsed, time);
+void CreationClubMenu_AdvanceMovie(CreationClubMenu* menu, float afTimeDelta, unsigned int auiTime) {
+    IMenu_AdvanceMovie(menu, afTimeDelta, auiTime);
     const unsigned int kUpdateState = 10;
     const unsigned int kStateMask = 0x8F;
     const unsigned int state = CreationClub_ManagerObj_Type & kStateMask;
@@ -1956,25 +1956,25 @@ static inline void FreeMemory(void* memory)
 }
 
 // Interlaced image: decode seven passes and scatter each into the full-size buffer.
-int stbi_create_png_image_CreationClubMenu(Image* image, uint8_t* source, int remaining, int elementSize, int param5, int param6, int interlaced)
+int stbi_create_png_image_CreationClubMenu(Image* a, uint8_t* image_data, int image_data_len, int out_n, int depth, int color, int interlaced)
 {
     if (interlaced == 0)
-        return stbi_create_png_image_raw_CreationClubMenu(image, source, remaining, elementSize, image->header->width, image->header->height, param5, param6);
+        return stbi_create_png_image_raw_CreationClubMenu(a, image_data, image_data_len, out_n, a->header->width, a->header->height, depth, color);
 
-    size_t totalSize = image->header->height * image->header->width * elementSize;
+    size_t totalSize = a->header->height * a->header->width * out_n;
     uint8_t* buffer = static_cast<uint8_t*>(AllocMemory(totalSize));
 
     for (int pass = 0; pass < 7; ++pass) {
-        const int startColumn[7] = { 0, 4, 0, 2, 0, 1, 0 };
-        const int startRow[7] = { 0, 0, 4, 0, 2, 0, 1 };
-        const int columnStep[7] = { 8, 8, 4, 4, 2, 2, 1 };
-        const int rowStep[7] = { 8, 8, 8, 4, 4, 2, 2 };
+        const int xorig[7] = { 0, 4, 0, 2, 0, 1, 0 };
+        const int yorig[7] = { 0, 0, 4, 0, 2, 0, 1 };
+        const int xspc[7] = { 8, 8, 4, 4, 2, 2, 1 };
+        const int yspc[7] = { 8, 8, 8, 4, 4, 2, 2 };
 
-        int columns = (image->header->width - startColumn[pass] + columnStep[pass] - 1) / columnStep[pass];
-        int rows = (image->header->height - startRow[pass] + rowStep[pass] - 1) / rowStep[pass];
+        int columns = (a->header->width - xorig[pass] + xspc[pass] - 1) / xspc[pass];
+        int rows = (a->header->height - yorig[pass] + yspc[pass] - 1) / yspc[pass];
         if (columns && rows) {
-            unsigned int passSize = (((image->header->bitsPerPixel * columns * param5 + 7) >> 3) + 1) * rows;
-            if (!stbi_create_png_image_raw_CreationClubMenu(image, source, remaining, elementSize, columns, rows, param5, param6)) {
+            unsigned int passSize = (((a->header->bitsPerPixel * columns * depth + 7) >> 3) + 1) * rows;
+            if (!stbi_create_png_image_raw_CreationClubMenu(a, image_data, image_data_len, out_n, columns, rows, depth, color)) {
                 FreeMemory(buffer);
                 return 0;
             }
@@ -1982,18 +1982,18 @@ int stbi_create_png_image_CreationClubMenu(Image* image, uint8_t* source, int re
             for (int row = 0; row < rows; ++row) {
                 for (int column = 0; column < columns; ++column) {
                     memcpy(
-                        buffer + (row * rowStep[pass] + startRow[pass]) * image->header->width * elementSize + (column * columnStep[pass] + startColumn[pass]) * elementSize,
-                        image->pixels + (row * columns + column) * elementSize,
-                        elementSize);
+                        buffer + (row * yspc[pass] + yorig[pass]) * a->header->width * out_n + (column * xspc[pass] + xorig[pass]) * out_n,
+                        a->pixels + (row * columns + column) * out_n,
+                        out_n);
                 }
             }
 
-            FreeMemory(image->pixels);
-            source += passSize;
-            remaining -= passSize;
+            FreeMemory(a->pixels);
+            image_data += passSize;
+            image_data_len -= passSize;
         }
     }
-    image->pixels = buffer;
+    a->pixels = buffer;
     return 1;
 }
 }   // namespace ns_stbi_create_png_image_CreationClubMenu
@@ -2808,32 +2808,32 @@ BSGameDataSystemUtility* BSGameDataSystemUtility_QInstance() throw();
 extern const char* sCreationsDownloadDirectory_uValue_str;
 
 // Builds the manifest path of a Creation Club entry from its contentId and version members.
-void CreationClubPluginUtility_GetManifestFilepath(const Value* entry, BSFixedString& manifestPath)
+void CreationClubPluginUtility_GetManifestFilepath(const Value* arModDataObj, BSFixedString& arManifestFile)
 {
-    ManifestPathString path;
-    ManifestMembers members;
+    ManifestPathString strmanifestFilename;
+    ManifestMembers contentIdVal;
     const char* id = 0;
     int32_t number = 0;
     bool found = false;
-    if (entry->GetMember("contentId", &members.contentId) && entry->GetMember("localVersion", &members.version) && members.version.GetType() == 3)
+    if (arModDataObj->GetMember("contentId", &contentIdVal.contentId) && arModDataObj->GetMember("localVersion", &contentIdVal.version) && contentIdVal.version.GetType() == 3)
     {
-        number = members.version.GetInt();
-        id = members.contentId.GetString();
+        number = contentIdVal.version.GetInt();
+        id = contentIdVal.contentId.GetString();
         found = true;
     }
-    else if (entry->GetMember("contentId", &members.contentId) && entry->GetMember("version", &members.version) && members.version.GetType() == 3)
+    else if (arModDataObj->GetMember("contentId", &contentIdVal.contentId) && arModDataObj->GetMember("version", &contentIdVal.version) && contentIdVal.version.GetType() == 3)
     {
-        number = members.version.GetInt();
-        id = members.contentId.GetString();
+        number = contentIdVal.version.GetInt();
+        id = contentIdVal.contentId.GetString();
         found = true;
     }
     if (found)
     {
         const char* prefix = sCreationsDownloadDirectory_uValue_str;
         const char* dataPath = BSGameDataSystemUtility_QInstance()->dataPath;
-        path.BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF("%s%s/%s-%d.manifest", dataPath, prefix, id, number);
+        strmanifestFilename.BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF("%s%s/%s-%d.manifest", dataPath, prefix, id, number);
     }
-    manifestPath.BSFixedString_operator_shl(path.c_str());
+    arManifestFile.BSFixedString_operator_shl(strmanifestFilename.c_str());
 }
 }   // namespace ns_CreationClubPluginUtility_GetManifestFilepath
 
@@ -2853,12 +2853,12 @@ extern "C" void BSReadWriteLock_UnlockRead(BSSpinLock* lock);
 extern "C" void* CreationClub_GetAsyncRequestByID(void* key);
 
 // Stores the identifier on the object registered under the given key.
-void CreationClub_StandardBnetCallbackFn(uint32_t id, void* key)
+void CreationClub_StandardBnetCallbackFn(uint32_t aeResult, void* aRequestID)
 {
     BSReadWriteLock_LockForRead(&CreationClub_AsyncLogLock);
-    RegisteredObject* object = (RegisteredObject*)CreationClub_GetAsyncRequestByID(key);
+    RegisteredObject* object = (RegisteredObject*)CreationClub_GetAsyncRequestByID(aRequestID);
     if (object != NULL)
-        object->id = id;
+        object->id = aeResult;
     BSReadWriteLock_UnlockRead(&CreationClub_AsyncLogLock);
 }
 }   // namespace ns_CreationClub_StandardBnetCallbackFn
@@ -2880,7 +2880,7 @@ extern unsigned char CreationClub_AsyncLogLock[];
 void BSReadWriteLock_LockForRead(void* object);
 void BSReadWriteLock_UnlockRead(void* object);
 
-void CreationClub_BnetStringListCallbackFn(uint32_t index, void* value)
+void CreationClub_BnetStringListCallbackFn(uint32_t aeResult, void* aRequestID)
 {
     BSReadWriteLock_LockForRead(&CreationClub_AsyncLogLock);
     uint32_t count = CreationClub_AsyncRequestLog_iSize;
@@ -2895,7 +2895,7 @@ void CreationClub_BnetStringListCallbackFn(uint32_t index, void* value)
             if (found != -1)
                 break;
             Entry* entry = *it;
-            if (entry->value == value)
+            if (entry->value == aRequestID)
                 found = i;
             ++i;
             ++it;
@@ -2903,7 +2903,7 @@ void CreationClub_BnetStringListCallbackFn(uint32_t index, void* value)
         if (found != -1)
         {
             Entry* result = entries[found];
-            result->index = index;
+            result->index = aeResult;
         }
     }
     BSReadWriteLock_UnlockRead(&CreationClub_AsyncLogLock);
@@ -3003,18 +3003,18 @@ void BSTArray_CopyTo_BSLegalDocument(const CreationList* from, CreationList* to)
 
 // Called back when a creation-list request finishes: copies the received creations and stores the
 // result code on the matching pending request.  src: reasoned name
-void OnCreationListReceived(int32_t result, uint64_t requestID, const CreationList* creations)
+void OnCreationListReceived(int32_t aeResult, uint64_t aRequestID, const CreationList* arDocumentList)
 {
     BSReadWriteLock_LockForRead(&CreationClub_AsyncLogLock);
     uint32_t index = 0xFFFFFFFF;
     for (uint32_t i = 0; i < CreationClub_AsyncRequestLog.size && index == 0xFFFFFFFF; ++i) {
-        if (CreationClub_AsyncRequestLog.data[i]->requestID == requestID)
+        if (CreationClub_AsyncRequestLog.data[i]->requestID == aRequestID)
             index = i;
     }
     if (index != 0xFFFFFFFF) {
-        if (creations->size != 0)
-            BSTArray_CopyTo_BSLegalDocument(creations, &CreationClub_LegalDocsA);
-        CreationClub_AsyncRequestLog.data[index]->result = result;
+        if (arDocumentList->size != 0)
+            BSTArray_CopyTo_BSLegalDocument(arDocumentList, &CreationClub_LegalDocsA);
+        CreationClub_AsyncRequestLog.data[index]->result = aeResult;
     }
     BSReadWriteLock_UnlockRead(&CreationClub_AsyncLogLock);
 }
@@ -3040,19 +3040,19 @@ void BSReadWriteLock_LockForRead(void* lock);
 void BSReadWriteLock_UnlockRead(void* lock);
 void BSStringT_char_1_DynamicMemoryManagementPol_Set(void* dst, void* src, int flag);
 
-void CreationClub_StringStringBnetCallbackFn(uint32_t value, void* key, void* srcA, void* srcB) {
+void CreationClub_StringStringBnetCallbackFn(uint32_t aeResult, void* aRequestID, void* apString1, void* apString2) {
     BSReadWriteLock_LockForRead(&CreationClub_AsyncLogLock);
     uint32_t n = CreationClub_AsyncRequestLog_iSize;
     uint32_t found = 0xffffffff;
     for (uint32_t i = 0; i < n && found == 0xffffffff; ++i) {
-        if (CreationClub_AsyncRequestLog[i]->key == key)
+        if (CreationClub_AsyncRequestLog[i]->key == aRequestID)
             found = i;
     }
     if (found != 0xffffffff) {
         Entry* e = CreationClub_AsyncRequestLog[found];
-        e->value = value;
-        BSStringT_char_1_DynamicMemoryManagementPol_Set(e->a, srcA, 0);
-        BSStringT_char_1_DynamicMemoryManagementPol_Set(e->b, srcB, 0);
+        e->value = aeResult;
+        BSStringT_char_1_DynamicMemoryManagementPol_Set(e->a, apString1, 0);
+        BSStringT_char_1_DynamicMemoryManagementPol_Set(e->b, apString2, 0);
     }
     BSReadWriteLock_UnlockRead(&CreationClub_AsyncLogLock);
 }
@@ -3302,12 +3302,12 @@ struct GFxValue
 extern GFxValue CreationClub_LoginObj;
 
 // Calls ShowSpinner on the global movie object with the given text, when the object is set.
-void CreationClub_ShowSpinnerText(const char* text)
+void CreationClub_ShowSpinnerText(const char* astrText)
 {
     if (CreationClub_LoginObj.GetType() > GFxValue::kType_Null)
     {
-        GFxValue argument(text);
-        CreationClub_LoginObj.Invoke("ShowSpinner", 0, &argument, 1);
+        GFxValue spinnerTextVal(astrText);
+        CreationClub_LoginObj.Invoke("ShowSpinner", 0, &spinnerTextVal, 1);
     }
 }
 }   // namespace ns_CreationClub_ShowSpinnerText
@@ -4380,13 +4380,13 @@ static inline bool IsEmpty(const char* s)
     return !s || !*s;
 }
 
-DownloadedTextureData* CreationClub_GetDownloadedTexture(const char* str)
+DownloadedTextureData* CreationClub_GetDownloadedTexture(const char* astrTextureName)
 {
     DownloadedTextureData* result = nullptr;
     for (uint32_t i = 0; !result && i < 0x7d; ++i) {
         DownloadedTextureData* entry = &CreationClub_DownloadedTexturesA[i];
-        if ((!IsEmpty(BSScaleformExternalTexture_GetTextureName(entry)) && _stricmp(BSScaleformExternalTexture_GetTextureName(entry), str) == 0) ||
-            (IsEmpty(BSScaleformExternalTexture_GetTextureName(entry)) && (!str || !*str)))
+        if ((!IsEmpty(BSScaleformExternalTexture_GetTextureName(entry)) && _stricmp(BSScaleformExternalTexture_GetTextureName(entry), astrTextureName) == 0) ||
+            (IsEmpty(BSScaleformExternalTexture_GetTextureName(entry)) && (!astrTextureName || !*astrTextureName)))
         {
             result = &CreationClub_DownloadedTexturesA[i];
         }
@@ -4426,20 +4426,20 @@ void Scaleform_GFx_Value_ObjectInterface_GetMember(void* movie, void* root, cons
 void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* objectInterface, MovieValue* value, const char* data);
 DownloadedTextureData* CreationClub_GetDownloadedTexture(const char* name);
 
-void CreationClub_OnDisplayImage(Value* menu)
+void CreationClub_OnDisplayImage(Value* arDataObj)
 {
-    MovieValue value;
-    value.objectInterface = 0;
-    value.type = 0;
-    Scaleform_GFx_Value_ObjectInterface_GetMember(menu->movie, menu->root, "imageTextureName", &value, (menu->flags & 0x8F) == 0xA);
+    MovieValue imageNameVal;
+    imageNameVal.objectInterface = 0;
+    imageNameVal.type = 0;
+    Scaleform_GFx_Value_ObjectInterface_GetMember(arDataObj->movie, arDataObj->root, "imageTextureName", &imageNameVal, (arDataObj->flags & 0x8F) == 0xA);
 
-    if ((value.type & 0x8F) == 6)
+    if ((imageNameVal.type & 0x8F) == 6)
     {
         const char* name;
-        if ((uint8_t)(value.type >> 6) & 1)
-            name = *(const char**)value.data.string;
+        if ((uint8_t)(imageNameVal.type >> 6) & 1)
+            name = *(const char**)imageNameVal.data.string;
         else
-            name = value.data.string;
+            name = imageNameVal.data.string;
 
         DownloadedTextureData* entry = CreationClub_GetDownloadedTexture(name);
         if (entry != 0)
@@ -4450,8 +4450,8 @@ void CreationClub_OnDisplayImage(Value* menu)
         }
     }
 
-    if ((uint8_t)(value.type >> 6) & 1)
-        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(value.objectInterface, &value, value.data.string);
+    if ((uint8_t)(imageNameVal.type >> 6) & 1)
+        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(imageNameVal.objectInterface, &imageNameVal, imageNameVal.data.string);
 }
 }   // namespace ns_CreationClub_OnDisplayImage
 
@@ -4510,43 +4510,43 @@ struct Value {
 extern Value CreationClub_CreationDataMap;
 extern Value CreationClub_ManagerObj;
 
-void CreationClub_QueueBundleDownload(Value* bundle) {
-    Value ownerID, item, completed, version, localVersion, ids, contentID;
+void CreationClub_QueueBundleDownload(Value* arBundle) {
+    Value newString, bundleCreation, numDownloads, version, localVersion, bundleIDs, bundleId;
     {
         Value zero(0u);
-        bundle->Set("bundleDownloadsFinished", zero);
+        arBundle->Set("bundleDownloadsFinished", zero);
         zero.Release();
     }
-    bundle->Get("bundleIDs", ids);
-    for (uint32_t index = 0; index < ids.Size(); ++index) {
-        ids.At(index, item);
-        CreationClub_CreationDataMap.Get(item.String(), item);
+    arBundle->Get("bundleIDs", bundleIDs);
+    for (uint32_t index = 0; index < bundleIDs.Size(); ++index) {
+        bundleIDs.At(index, bundleCreation);
+        CreationClub_CreationDataMap.Get(bundleCreation.String(), bundleCreation);
         {
             Value owned(true);
-            item.Set("owned", owned);
+            bundleCreation.Set("owned", owned);
             owned.Release();
         }
-        bundle->Get("contentId", contentID);
-        UIUtils_CreateManagedString(CreationClub_ManagerObj.objectInterface->movie, &ownerID, contentID.String());
-        item.Set("bundleDownloadOwnerID", ownerID);
-        if (item.Get("localVersion", localVersion) && localVersion.Type() == Value::Number &&
-            item.Get("version", version) && version.Type() == Value::Number &&
+        arBundle->Get("contentId", bundleId);
+        UIUtils_CreateManagedString(CreationClub_ManagerObj.objectInterface->movie, &newString, bundleId.String());
+        bundleCreation.Set("bundleDownloadOwnerID", newString);
+        if (bundleCreation.Get("localVersion", localVersion) && localVersion.Type() == Value::Number &&
+            bundleCreation.Get("version", version) && version.Type() == Value::Number &&
             static_cast<int32_t>(localVersion.data.number) == static_cast<int32_t>(version.data.number)) {
-            bundle->Get("bundleDownloadsFinished", completed);
-            Value count(completed.data.integer + 1);
-            bundle->Set("bundleDownloadsFinished", count);
+            arBundle->Get("bundleDownloadsFinished", numDownloads);
+            Value count(numDownloads.data.integer + 1);
+            arBundle->Set("bundleDownloadsFinished", count);
             count.Release();
         } else {
-            CreationClub_QueueCreationDownload(&item);
+            CreationClub_QueueCreationDownload(&bundleCreation);
         }
     }
-    contentID.Clear();
-    ids.Clear();
+    bundleId.Clear();
+    bundleIDs.Clear();
     localVersion.Clear();
     version.Clear();
-    completed.Clear();
-    item.Clear();
-    ownerID.Clear();
+    numDownloads.Clear();
+    bundleCreation.Clear();
+    newString.Clear();
 }
 }   // namespace ns_CreationClub_QueueBundleDownload
 
@@ -4655,25 +4655,25 @@ GFxValue::~GFxValue() {
 }
 
 void Value::CreationClub_UninstallCreation_NoUpdate() {
-    BSFixedString str;
-    CreationClubPluginUtility_GetManifestFilepath(this, &str);
-    SomeObj obj;
-    BSSystemFileStorage_ctor(&obj, BSFixedString_QString(&str), 0, 0);
-    if (BSSystemFileStorage_IsGood(&obj)) {
-        ScrapArray arr;
-        CreationClubPluginUtility_GetPluginFilesFromManifest(&obj, &arr);
-        for (BSFixedString* it = arr.begin(); it != arr.end(); ++it) {
+    BSFixedString strmanifestName;
+    CreationClubPluginUtility_GetManifestFilepath(this, &strmanifestName);
+    SomeObj manifestFile;
+    BSSystemFileStorage_ctor(&manifestFile, BSFixedString_QString(&strmanifestName), 0, 0);
+    if (BSSystemFileStorage_IsGood(&manifestFile)) {
+        ScrapArray pluginFiles;
+        CreationClubPluginUtility_GetPluginFilesFromManifest(&manifestFile, &pluginFiles);
+        for (BSFixedString* it = pluginFiles.begin(); it != pluginFiles.end(); ++it) {
             void* found = TESDataHandler_GetListFile(BSTSingletonSDMBase_pinstanceS_TESDataHandler, BSFixedString_QString(it));
             if (found) {
                 TESFile_SetChecked(found, 0);
             }
         }
-        GFxValue val1;
-        Scaleform_GFx_Value_ObjectInterface_SetMember(p0, p10, "installQueued", val1, (flags & 0x8f) == 0xa);
+        GFxValue undefVal;
+        Scaleform_GFx_Value_ObjectInterface_SetMember(p0, p10, "installQueued", undefVal, (flags & 0x8f) == 0xa);
         Scaleform_GFx_Value_ObjectInterface_SetMember(p0, p10, "uninstallQueued", GFxValue(true), (flags & 0x8f) == 0xa);
     }
     CreationClub_bDeletingMod = 0;
-    BSSystemFileStorage_dtor(&obj);
+    BSSystemFileStorage_dtor(&manifestFile);
 }
 }   // namespace ns_CreationClub_UninstallCreation_NoUpdate
 
@@ -4684,10 +4684,10 @@ extern "C" void TESDataHandler_SortAndLoadPluginsFromPluginsFile(void* self, boo
 extern "C" void* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern "C" uint8_t CreationClub_bChangedPluginOrder;
 
-extern "C" void CreationClub_SetLoadedPlugins(bool flag)
+extern "C" void CreationClub_SetLoadedPlugins(bool abRefreshData)
 {
-    uint8_t saved = flag;
-    if (flag) {
+    uint8_t saved = abRefreshData;
+    if (abRefreshData) {
         CreationClub_PopulateLibraryPluginList();
     }
     TESDataHandler_SortAndLoadPluginsFromPluginsFile(BSTSingletonSDMBase_pinstanceS_TESDataHandler, true);
@@ -4787,7 +4787,7 @@ void Scaleform_GFx_Value_ObjectInterface_SetMember(void* obj, void* data, const 
 void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* obj, Value* value, void* data);
 
 // Walks a generic array; for each element whose filename matches, stores the source value into its dataObj member.
-void CreationClub_AddCreationDataToPluginArray(const char* name, Value* source)
+void CreationClub_AddCreationDataToPluginArray(const char* astrPluginName, Value* arModDataObj)
 {
     unsigned int count;
     if ((CreationClub_LibraryPluginArray.Type & 0x8f) == 9)
@@ -4796,36 +4796,36 @@ void CreationClub_AddCreationDataToPluginArray(const char* name, Value* source)
         count = 0;
 
     for (unsigned int i = 0; i < count; ++i) {
-        Value elem;
-        Value field;
-        Value member;
-        elem.obj = nullptr; elem.Type = 0;
-        field.obj = nullptr; field.Type = 0;
-        member.obj = nullptr; member.Type = 0;
+        Value pluginObj;
+        Value currentText;
+        Value tempVal;
+        pluginObj.obj = nullptr; pluginObj.Type = 0;
+        currentText.obj = nullptr; currentText.Type = 0;
+        tempVal.obj = nullptr; tempVal.Type = 0;
 
-        Scaleform_GFx_Value_ObjectInterface_GetElement(CreationClub_LibraryPluginArray.obj, CreationClub_LibraryPluginArray.data, i, &elem);
-        Scaleform_GFx_Value_ObjectInterface_GetMember(elem.obj, elem.data, "filename", &field, IsObjectKind(elem.Type));
-        void* fieldData = IsRefcounted(field.Type) ? *static_cast<void**>(field.data) : field.data;
-        if (_stricmp(name, static_cast<const char*>(fieldData)) == 0) {
-            Scaleform_GFx_Value_ObjectInterface_GetMember(source->obj, source->data, "text", &member, IsObjectKind(source->Type));
-            Scaleform_GFx_Value_ObjectInterface_SetMember(elem.obj, elem.data, "text", &member, IsObjectKind(elem.Type));
-            Scaleform_GFx_Value_ObjectInterface_SetMember(elem.obj, elem.data, "dataObj", source, IsObjectKind(elem.Type));
+        Scaleform_GFx_Value_ObjectInterface_GetElement(CreationClub_LibraryPluginArray.obj, CreationClub_LibraryPluginArray.data, i, &pluginObj);
+        Scaleform_GFx_Value_ObjectInterface_GetMember(pluginObj.obj, pluginObj.data, "filename", &currentText, IsObjectKind(pluginObj.Type));
+        void* fieldData = IsRefcounted(currentText.Type) ? *static_cast<void**>(currentText.data) : currentText.data;
+        if (_stricmp(astrPluginName, static_cast<const char*>(fieldData)) == 0) {
+            Scaleform_GFx_Value_ObjectInterface_GetMember(arModDataObj->obj, arModDataObj->data, "text", &tempVal, IsObjectKind(arModDataObj->Type));
+            Scaleform_GFx_Value_ObjectInterface_SetMember(pluginObj.obj, pluginObj.data, "text", &tempVal, IsObjectKind(pluginObj.Type));
+            Scaleform_GFx_Value_ObjectInterface_SetMember(pluginObj.obj, pluginObj.data, "dataObj", arModDataObj, IsObjectKind(pluginObj.Type));
         }
-        if (IsRefcounted(member.Type)) {
-            Scaleform_GFx_Value_ObjectInterface_ObjectRelease(member.obj, &member, member.data);
-            member.obj = nullptr;
+        if (IsRefcounted(tempVal.Type)) {
+            Scaleform_GFx_Value_ObjectInterface_ObjectRelease(tempVal.obj, &tempVal, tempVal.data);
+            tempVal.obj = nullptr;
         }
-        bool fieldRef = IsRefcounted(field.Type);
-        member.Type = 0;
+        bool fieldRef = IsRefcounted(currentText.Type);
+        tempVal.Type = 0;
         if (fieldRef) {
-            Scaleform_GFx_Value_ObjectInterface_ObjectRelease(field.obj, &field, field.data);
-            field.obj = nullptr;
+            Scaleform_GFx_Value_ObjectInterface_ObjectRelease(currentText.obj, &currentText, currentText.data);
+            currentText.obj = nullptr;
         }
-        bool elemRef = IsRefcounted(elem.Type);
-        field.Type = 0;
+        bool elemRef = IsRefcounted(pluginObj.Type);
+        currentText.Type = 0;
         if (elemRef) {
-            Scaleform_GFx_Value_ObjectInterface_ObjectRelease(elem.obj, &elem, elem.data);
-            elem.obj = nullptr;
+            Scaleform_GFx_Value_ObjectInterface_ObjectRelease(pluginObj.obj, &pluginObj, pluginObj.data);
+            pluginObj.obj = nullptr;
         }
     }
 }
@@ -5121,8 +5121,8 @@ struct DecodedImageInfo {
 };
 
 // src: reasoned from PNG decoding and passing the loaded texture to the UI receiver.
-void LoadDownloadedPngForImageReceiver(ImageDownloadRequest* request, ImageReceiver* receiver) {
-    if (!request || !receiver) {
+void LoadDownloadedPngForImageReceiver(ImageDownloadRequest* request, ImageReceiver* apDestData) {
+    if (!request || !apDestData) {
         return;
     }
 
@@ -5192,9 +5192,9 @@ void LoadDownloadedPngForImageReceiver(ImageDownloadRequest* request, ImageRecei
     }
 
     const size_t size = components * height * width;
-    AlignedPixelBuffer buffer;
-    MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, size, 8);
-    memcpy_s(buffer, size, pixels, size);
+    AlignedPixelBuffer imageBuffer;
+    MemoryManager_AutoScrapBuffer_ctor_uint64(&imageBuffer, size, 8);
+    memcpy_s(imageBuffer, size, pixels, size);
 
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -5213,18 +5213,18 @@ void LoadDownloadedPngForImageReceiver(ImageDownloadRequest* request, ImageRecei
     const int rgba8UnormFormat = 28;
     if (components == rgbaComponents) {
         texture->pRendererTexture =
-            BSGraphics_Renderer_CreateTextureFromBuffer(&BSGraphics_gRenderer, width, height, buffer, false, false, 0, rgba8UnormFormat, false);
+            BSGraphics_Renderer_CreateTextureFromBuffer(&BSGraphics_gRenderer, width, height, imageBuffer, false, false, 0, rgba8UnormFormat, false);
     }
 
-    BSScaleformExternalTexture_SetTexture(receiver, texture);
-    BSScaleformExternalTexture_QGamebryoTexture(receiver);
+    BSScaleformExternalTexture_SetTexture(apDestData, texture);
+    BSScaleformExternalTexture_QGamebryoTexture(apDestData);
 
     void* encodedData = request->data;
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, encodedData, false);
-    MemoryManager_AutoScrapBuffer_dtor(&buffer);
+    MemoryManager_AutoScrapBuffer_dtor(&imageBuffer);
 }
 }   // namespace ns_CreationClub_LoadPNGIntoScaleformTexture
 
@@ -5492,12 +5492,12 @@ void CreationClub_InitCreationStagingFolders(void* this_ptr) {
 namespace ns_CreationClubMenu_lambda_056534fd_operator_call {
 extern "C" void BSSystemFile_DeleteFileA(const char* path);
 
-extern "C" int CreationClubMenu_lambda_056534fd_operator_call(void* self, const char* path)
+extern "C" int CreationClubMenu_lambda_056534fd_operator_call(void* self, const char* apFilePath)
 {
-    char* dot = const_cast<char*>(strrchr(path, '.'));
+    char* dot = const_cast<char*>(strrchr(apFilePath, '.'));
     if (dot != nullptr) {
         if (_stricmp(dot, ".ckm") == 0) {
-            BSSystemFile_DeleteFileA(path);
+            BSSystemFile_DeleteFileA(apFilePath);
         }
     }
     return 1;
@@ -5508,11 +5508,11 @@ extern "C" int CreationClubMenu_lambda_056534fd_operator_call(void* self, const 
 namespace ns_CreationClubMenu_lambda_056534fd_helper_func_cdecl {
 void BSSystemFile_DeleteFileA(const char* path);
 
-int32_t CreationClubMenu_lambda_056534fd_helper_func_cdecl(const char* path)
+int32_t CreationClubMenu_lambda_056534fd_helper_func_cdecl(const char* apFilePath)
 {
-    const char* extension = strrchr(path, '.');
+    const char* extension = strrchr(apFilePath, '.');
     if (extension && _stricmp(extension, ".ckm") == 0)
-        BSSystemFile_DeleteFileA(path);
+        BSSystemFile_DeleteFileA(apFilePath);
     return 1;
 }
 }   // namespace ns_CreationClubMenu_lambda_056534fd_helper_func_cdecl
@@ -5929,9 +5929,9 @@ extern unsigned int CreationClub_QueuedActions;
 extern char CreationClub_strEnteredText[];
 unsigned __int64 BSStringT_char_1_DynamicMemoryManagementPol_Set(void*, unsigned __int64, unsigned int);
 
-void CreationClub_VirtualKeyboardDone(void*, unsigned __int64 auiArg1)
+void CreationClub_VirtualKeyboardDone(void*, unsigned __int64 apEnteredText)
 {
-	unsigned __int64 set = BSStringT_char_1_DynamicMemoryManagementPol_Set(CreationClub_strEnteredText, auiArg1, 0);
+	unsigned __int64 set = BSStringT_char_1_DynamicMemoryManagementPol_Set(CreationClub_strEnteredText, apEnteredText, 0);
 	unsigned __int64 v0 = set;
 	CreationClub_QueuedActions = CreationClub_QueuedActions | 8;
 }
@@ -5963,9 +5963,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool CreationClubMenu_lambda_2d5c8dad_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *value, *key);
+bool CreationClubMenu_lambda_2d5c8dad_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -5977,9 +5977,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool CreationClubMenu_lambda_78608b07_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
+bool CreationClubMenu_lambda_78608b07_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -5991,9 +5991,9 @@ namespace ns_CreationClubMenu_lambda_c922539a_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool CreationClubMenu_lambda_c922539a_operator_call(void*, void** handle)
+bool CreationClubMenu_lambda_c922539a_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_CreationClubMenu_lambda_c922539a_operator_call
@@ -6007,9 +6007,9 @@ extern EventSource* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(EventSource* source, EventSink* sink);
 
 // Hands the sink to the global source; always succeeds.
-bool CreationClubMenu_lambda_c922539a_helper_func_cdecl(EventSink* sink)
+bool CreationClubMenu_lambda_c922539a_helper_func_cdecl(EventSink* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, sink);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_CreationClubMenu_lambda_c922539a_helper_func_cdecl
@@ -6021,10 +6021,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool CreationClubMenu_lambda_790e136b_operator_call(void* context, ManagedObject* const& object)
+bool CreationClubMenu_lambda_790e136b_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -6041,10 +6041,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool CreationClubMenu_lambda_790e136b_helper_func_cdecl(ManagedObject* const& object)
+bool CreationClubMenu_lambda_790e136b_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -6076,13 +6076,13 @@ struct ItemArray
     BSTArrayBase base;
 };
 
-void ItemArray::ClearArray_CreationClub_AsyncModRequest_BSTArrayHeapAllocator(bool release)
+void ItemArray::ClearArray_CreationClub_AsyncModRequest_BSTArrayHeapAllocator(bool abFreeMemory)
 {
     for (Item* item : *this)
         delete item;
     if (allocator.data)
     {
-        if (release)
+        if (abFreeMemory)
             allocator.Deallocate();
         base.size = 0;
     }
@@ -6235,12 +6235,12 @@ struct BSCreation {
 };
 } // namespace BSPlatform
 
-void BSTArray_ConstructItems_BSCreation(BSTArrayHeapAllocator &storage, unsigned index,
-                   unsigned count, const BSPlatform::BSCreation &source) {
+void BSTArray_ConstructItems_BSCreation(BSTArrayHeapAllocator &storage, unsigned aiStartIndex,
+                   unsigned aiCount, const BSPlatform::BSCreation &aP0) {
   BSPlatform::BSCreation *element =
-      static_cast<BSPlatform::BSCreation *>(storage.data) + index;
-  for (unsigned i = 0; i < count; ++i, ++element)
-    new (element) BSPlatform::BSCreation(source);
+      static_cast<BSPlatform::BSCreation *>(storage.data) + aiStartIndex;
+  for (unsigned i = 0; i < aiCount; ++i, ++element)
+    new (element) BSPlatform::BSCreation(aP0);
 }
 }   // namespace ns_BSTArray_ConstructItems_BSCreation
 
@@ -6258,13 +6258,13 @@ struct EntryTable
     Entry64* entries;
 };
 
-void BSTArray_ConstructItems_BSLegalDocument(EntryTable* table, uint32_t index, uint32_t count, void* context)
+void BSTArray_ConstructItems_BSLegalDocument(EntryTable* table, uint32_t aiStartIndex, uint32_t aiCount, void* aP0)
 {
-    Entry64* entry = &table->entries[index];
-    for (uint32_t i = 0; i < count; ++i)
+    Entry64* entry = &table->entries[aiStartIndex];
+    for (uint32_t i = 0; i < aiCount; ++i)
     {
         if (entry != 0)
-            BSPlatform_BSLegalDocument_ctor_2(entry, context);
+            BSPlatform_BSLegalDocument_ctor_2(entry, aP0);
         ++entry;
     }
 }
@@ -6340,37 +6340,37 @@ void BSTArray_ConstructItems_BSCreation(Unknown_Array* array, uint32_t index, ui
 
 // Copies source into dest: assigns over dest's items when it already holds enough of them, otherwise reserves room,
 // assigns over the items dest has and appends the rest. Returns false when the room cannot be had.
-bool BSTArray_CopyTo_BSCreation(const Unknown_Array* source, Unknown_Array* dest)
+bool BSTArray_CopyTo_BSCreation(const Unknown_Array* source, Unknown_Array* arDestArray)
 {
-    if (dest->base.size >= source->base.size) {
+    if (arDestArray->base.size >= source->base.size) {
         uint32_t i = 0;
         for (auto& item : *source) {
-            dest->At(i++)->BSPlatform_BSCreation_operator_assign(&item);
+            arDestArray->At(i++)->BSPlatform_BSCreation_operator_assign(&item);
         }
-        BSTArray_BSPlatform_BSCreation_BSTArrayHeapAllocator_SetSize(dest, source->base.size);
+        BSTArray_BSPlatform_BSCreation_BSTArrayHeapAllocator_SetSize(arDestArray, source->base.size);
         return true;
     }
-    if (dest->allocator.capacity < source->base.size) {
+    if (arDestArray->allocator.capacity < source->base.size) {
         Unknown_Functor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        functor.allocator = &dest->allocator;
-        if (!BSTArrayBase_SetAllocSize(&dest->base, functor, dest->allocator.capacity, source->base.size, 0x108)) {
+        functor.allocator = &arDestArray->allocator;
+        if (!BSTArrayBase_SetAllocSize(&arDestArray->base, functor, arDestArray->allocator.capacity, source->base.size, 0x108)) {
             return false;
         }
     }
     uint32_t i = 0;
-    uint32_t size = dest->base.size;
+    uint32_t size = arDestArray->base.size;
     for (auto& item : *source) {
         if (i < size) {
-            dest->At(i++)->BSPlatform_BSCreation_operator_assign(&item);
+            arDestArray->At(i++)->BSPlatform_BSCreation_operator_assign(&item);
         } else {
             Unknown_Functor functor;
             functor.vtable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-            functor.allocator = &dest->allocator;
-            uint32_t index = dest->base.AddUninitialized(reinterpret_cast<BSTArrayBase::IAllocatorFunctor&>(functor), dest->allocator.capacity, 0x108);
+            functor.allocator = &arDestArray->allocator;
+            uint32_t index = arDestArray->base.AddUninitialized(reinterpret_cast<BSTArrayBase::IAllocatorFunctor&>(functor), arDestArray->allocator.capacity, 0x108);
             functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
             if (index != 0xffffffff) {
-                BSTArray_ConstructItems_BSCreation(dest, index, 1, &item);
+                BSTArray_ConstructItems_BSCreation(arDestArray, index, 1, &item);
             }
         }
     }
@@ -6463,17 +6463,17 @@ struct SearchArray
     uint32_t count;
 };
 
-int Find_lambda_3c676674(SearchArray* array, SearchValue* target, uint32_t startIndex)
+int Find_lambda_3c676674(SearchArray* arArray, SearchValue* arValue, uint32_t aiStartIndex)
 {
-    uint32_t count = array->count;
+    uint32_t count = arArray->count;
     int found = -1;
-    for (uint64_t index = startIndex; startIndex < count; ++startIndex, ++index)
+    for (uint64_t index = aiStartIndex; aiStartIndex < count; ++aiStartIndex, ++index)
     {
         if (found != -1)
             break;
-        Entry* entry = array->entries[index];
-        if (entry->value == target->value)
-            found = (int)startIndex;
+        Entry* entry = arArray->entries[index];
+        if (entry->value == arValue->value)
+            found = (int)aiStartIndex;
     }
     return found;
 }
@@ -6494,17 +6494,17 @@ struct SearchArray
     uint32_t count;
 };
 
-int Find_lambda_62458e07(SearchArray* array, SearchValue* target, uint32_t startIndex)
+int Find_lambda_62458e07(SearchArray* arArray, SearchValue* arValue, uint32_t aiStartIndex)
 {
-    uint32_t count = array->count;
+    uint32_t count = arArray->count;
     int found = -1;
-    for (uint64_t index = startIndex; startIndex < count; ++startIndex, ++index)
+    for (uint64_t index = aiStartIndex; aiStartIndex < count; ++aiStartIndex, ++index)
     {
         if (found != -1)
             break;
-        Entry* entry = array->entries[index];
-        if (entry->value == target->value)
-            found = (int)startIndex;
+        Entry* entry = arArray->entries[index];
+        if (entry->value == arValue->value)
+            found = (int)aiStartIndex;
     }
     return found;
 }
@@ -6534,11 +6534,11 @@ struct SearchArray {
 
 // Find_lambda_fec12177: linear search for the first entry whose identifier matches
 // the key, starting at startIndex.  Returns -1 when nothing matches.
-int Find_lambda_fec12177(const SearchArray* array, const SearchKey* key, uint32_t startIndex) {
-    const uint32_t count = array->count;
+int Find_lambda_fec12177(const SearchArray* arArray, const SearchKey* arValue, uint32_t aiStartIndex) {
+    const uint32_t count = arArray->count;
     int found = -1;
-    for (uint32_t i = startIndex; i < count && found == -1; ++i) {
-        if (array->entries[i]->id == key->id) {
+    for (uint32_t i = aiStartIndex; i < count && found == -1; ++i) {
+        if (arArray->entries[i]->id == arValue->id) {
             found = static_cast<int>(i);
         }
     }
@@ -6570,11 +6570,11 @@ struct PointerArray {
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_CreationClub_DownloadImageRequest_BSTArray(PointerArray* array, void* const& item)
+int32_t Find_CreationClub_DownloadImageRequest_BSTArray(PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (array->elements[i] == item) {
+    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
+        if (arArray->elements[i] == arValue) {
             index = i;
         }
     }
@@ -6756,33 +6756,33 @@ static inline bool TestFileAttrBit(uint32_t attrs, uint32_t bit) {
 }
 
 // src: reasoned name (recursive directory entry walker with per-file callback)
-int WalkDirectoryEntries(const char* dirPath, void* ctx, bool recurse) {
+int WalkDirectoryEntries(const char* apPath, void* arFunctor, bool abRecurse) {
     int result = 1;
-    DirEntryIter iter;
-    BSSystemDir_ctor(&iter, dirPath);
-    if (iter.errorCode == 0) {
-        bool done = false;
-        while (result == 1 && !done && iter.errorCode == 0) {
-            if (BSSystemDir_NextEntry(&iter, &done) == 0 && !done) {
-                uint32_t attrs = iter.fileAttributes;
-                if (TestFileAttrBit(attrs, 4) && recurse) {
-                    if (_stricmp(iter.entryName, ".") != 0 && _stricmp(iter.entryName, "..") != 0) {
+    DirEntryIter systemDir;
+    BSSystemDir_ctor(&systemDir, apPath);
+    if (systemDir.errorCode == 0) {
+        bool bcompleted = false;
+        while (result == 1 && !bcompleted && systemDir.errorCode == 0) {
+            if (BSSystemDir_NextEntry(&systemDir, &bcompleted) == 0 && !bcompleted) {
+                uint32_t attrs = systemDir.fileAttributes;
+                if (TestFileAttrBit(attrs, 4) && abRecurse) {
+                    if (_stricmp(systemDir.entryName, ".") != 0 && _stricmp(systemDir.entryName, "..") != 0) {
                         DirPathBuf subBuf;
                         subBuf.dataPtr = 0;
                         subBuf.length = 0;
-                        FilePathUtilities_Join(dirPath, iter.entryName, &subBuf);
+                        FilePathUtilities_Join(apPath, systemDir.entryName, &subBuf);
                         const char* subPath = subBuf.dataPtr ? subBuf.dataPtr : "";
-                        result = WalkDirectoryEntries(subPath, ctx, true);
+                        result = WalkDirectoryEntries(subPath, arFunctor, true);
                     }
                 } else if ((attrs & 0x2a0) != 0) {
                     char fullPath[0x104];
-                    FormatTextBuffer(fullPath, 0x104, "%s/%s", dirPath, iter.entryName);
-                    result = CreationClubMenu_lambda_102b55c0_operator_call(ctx, fullPath);
+                    FormatTextBuffer(fullPath, 0x104, "%s/%s", apPath, systemDir.entryName);
+                    result = CreationClubMenu_lambda_102b55c0_operator_call(arFunctor, fullPath);
                 }
             }
         }
     }
-    BSSystemDir_dtor(&iter);
+    BSSystemDir_dtor(&systemDir);
     return result;
 }
 }   // namespace ns_BSSystemDir_ForEachFile_lambda_102b55c0
@@ -6817,33 +6817,33 @@ static inline bool TestFileAttrBit(uint32_t attrs, uint32_t bit) {
 }
 
 // src: reasoned name (recursive directory entry walker with per-file callback)
-int WalkDirectoryEntries(const char* dirPath, void* ctx, bool recurse) {
+int WalkDirectoryEntries(const char* apPath, void* arFunctor, bool abRecurse) {
     int result = 1;
-    DirEntryIter iter;
-    BSSystemDir_ctor(&iter, dirPath);
-    if (iter.errorCode == 0) {
-        bool done = false;
-        while (result == 1 && !done && iter.errorCode == 0) {
-            if (BSSystemDir_NextEntry(&iter, &done) == 0 && !done) {
-                uint32_t attrs = iter.fileAttributes;
-                if (TestFileAttrBit(attrs, 4) && recurse) {
-                    if (_stricmp(iter.entryName, ".") != 0 && _stricmp(iter.entryName, "..") != 0) {
+    DirEntryIter systemDir;
+    BSSystemDir_ctor(&systemDir, apPath);
+    if (systemDir.errorCode == 0) {
+        bool bcompleted = false;
+        while (result == 1 && !bcompleted && systemDir.errorCode == 0) {
+            if (BSSystemDir_NextEntry(&systemDir, &bcompleted) == 0 && !bcompleted) {
+                uint32_t attrs = systemDir.fileAttributes;
+                if (TestFileAttrBit(attrs, 4) && abRecurse) {
+                    if (_stricmp(systemDir.entryName, ".") != 0 && _stricmp(systemDir.entryName, "..") != 0) {
                         DirPathBuf subBuf;
                         subBuf.dataPtr = 0;
                         subBuf.length = 0;
-                        FilePathUtilities_Join(dirPath, iter.entryName, &subBuf);
+                        FilePathUtilities_Join(apPath, systemDir.entryName, &subBuf);
                         const char* subPath = subBuf.dataPtr ? subBuf.dataPtr : "";
-                        result = WalkDirectoryEntries(subPath, ctx, true);
+                        result = WalkDirectoryEntries(subPath, arFunctor, true);
                     }
                 } else if ((attrs & 0x2a0) != 0) {
                     char fullPath[0x104];
-                    FormatTextBuffer(fullPath, 0x104, "%s/%s", dirPath, iter.entryName);
-                    result = CreationClubMenu_lambda_4cc1b7eb_operator_call(ctx, fullPath);
+                    FormatTextBuffer(fullPath, 0x104, "%s/%s", apPath, systemDir.entryName);
+                    result = CreationClubMenu_lambda_4cc1b7eb_operator_call(arFunctor, fullPath);
                 }
             }
         }
     }
-    BSSystemDir_dtor(&iter);
+    BSSystemDir_dtor(&systemDir);
     return result;
 }
 }   // namespace ns_BSSystemDir_ForEachFile_lambda_4cc1b7eb
@@ -6878,33 +6878,33 @@ static inline bool TestFileAttrBit(uint32_t attrs, uint32_t bit) {
 }
 
 // src: reasoned name (recursive directory entry walker with per-file callback)
-int WalkDirectoryEntries(const char* dirPath, void* ctx, bool recurse) {
+int WalkDirectoryEntries(const char* apPath, void* arFunctor, bool abRecurse) {
     int result = 1;
-    DirEntryIter iter;
-    BSSystemDir_ctor(&iter, dirPath);
-    if (iter.errorCode == 0) {
-        bool done = false;
-        while (result == 1 && !done && iter.errorCode == 0) {
-            if (BSSystemDir_NextEntry(&iter, &done) == 0 && !done) {
-                uint32_t attrs = iter.fileAttributes;
-                if (TestFileAttrBit(attrs, 4) && recurse) {
-                    if (_stricmp(iter.entryName, ".") != 0 && _stricmp(iter.entryName, "..") != 0) {
+    DirEntryIter systemDir;
+    BSSystemDir_ctor(&systemDir, apPath);
+    if (systemDir.errorCode == 0) {
+        bool bcompleted = false;
+        while (result == 1 && !bcompleted && systemDir.errorCode == 0) {
+            if (BSSystemDir_NextEntry(&systemDir, &bcompleted) == 0 && !bcompleted) {
+                uint32_t attrs = systemDir.fileAttributes;
+                if (TestFileAttrBit(attrs, 4) && abRecurse) {
+                    if (_stricmp(systemDir.entryName, ".") != 0 && _stricmp(systemDir.entryName, "..") != 0) {
                         DirPathBuf subBuf;
                         subBuf.dataPtr = 0;
                         subBuf.length = 0;
-                        FilePathUtilities_Join(dirPath, iter.entryName, &subBuf);
+                        FilePathUtilities_Join(apPath, systemDir.entryName, &subBuf);
                         const char* subPath = subBuf.dataPtr ? subBuf.dataPtr : "";
-                        result = WalkDirectoryEntries(subPath, ctx, true);
+                        result = WalkDirectoryEntries(subPath, arFunctor, true);
                     }
                 } else if ((attrs & 0x2a0) != 0) {
                     char fullPath[0x104];
-                    FormatTextBuffer(fullPath, 0x104, "%s/%s", dirPath, iter.entryName);
-                    result = CreationClubMenu_lambda_b1f9f1be_operator_call(ctx, fullPath);
+                    FormatTextBuffer(fullPath, 0x104, "%s/%s", apPath, systemDir.entryName);
+                    result = CreationClubMenu_lambda_b1f9f1be_operator_call(arFunctor, fullPath);
                 }
             }
         }
     }
-    BSSystemDir_dtor(&iter);
+    BSSystemDir_dtor(&systemDir);
     return result;
 }
 }   // namespace ns_BSSystemDir_ForEachFile_lambda_b1f9f1be
@@ -6934,12 +6934,12 @@ inline void* HeapAllocate(size_t a_size)
     return MemoryManager_Instance_cbuffer.Allocate(a_size, 0, false);
 }
 
-Item* std_Allocate_Callable_fun_BNetResult(size_t a_count)
+Item* std_Allocate_Callable_fun_BNetResult(size_t _Count)
 {
     void* block = 0;
-    if (a_count == 0) {
-    } else if (static_cast<size_t>(-1) / sizeof(Item) < a_count ||
-               (block = HeapAllocate(a_count * sizeof(Item))) == 0) {
+    if (_Count == 0) {
+    } else if (static_cast<size_t>(-1) / sizeof(Item) < _Count ||
+               (block = HeapAllocate(_Count * sizeof(Item))) == 0) {
         std::_Xbad_alloc();
     }
     return static_cast<Item*>(block);
@@ -6971,12 +6971,12 @@ inline void* HeapAllocate(size_t a_size)
     return MemoryManager_Instance_cbuffer.Allocate(a_size, 0, false);
 }
 
-Item* std_Allocate_BSStringT_1_DynamicMemoryManagementPol(size_t a_count)
+Item* std_Allocate_BSStringT_1_DynamicMemoryManagementPol(size_t _Count)
 {
     void* block = 0;
-    if (a_count == 0) {
-    } else if (static_cast<size_t>(-1) / sizeof(Item) < a_count ||
-               (block = HeapAllocate(a_count * sizeof(Item))) == 0) {
+    if (_Count == 0) {
+    } else if (static_cast<size_t>(-1) / sizeof(Item) < _Count ||
+               (block = HeapAllocate(_Count * sizeof(Item))) == 0) {
         std::_Xbad_alloc();
     }
     return static_cast<Item*>(block);
@@ -7008,12 +7008,12 @@ inline void* HeapAllocate(size_t a_size)
     return MemoryManager_Instance_cbuffer.Allocate(a_size, 0, false);
 }
 
-Item* std_Allocate_Callable_fun_BSTArray_BSCreation(size_t a_count)
+Item* std_Allocate_Callable_fun_BSTArray_BSCreation(size_t _Count)
 {
     void* block = 0;
-    if (a_count == 0) {
-    } else if (static_cast<size_t>(-1) / sizeof(Item) < a_count ||
-               (block = HeapAllocate(a_count * sizeof(Item))) == 0) {
+    if (_Count == 0) {
+    } else if (static_cast<size_t>(-1) / sizeof(Item) < _Count ||
+               (block = HeapAllocate(_Count * sizeof(Item))) == 0) {
         std::_Xbad_alloc();
     }
     return static_cast<Item*>(block);
@@ -7045,12 +7045,12 @@ inline void* HeapAllocate(size_t a_size)
     return MemoryManager_Instance_cbuffer.Allocate(a_size, 0, false);
 }
 
-Item* std_Allocate_Callable_fun_BSLegalDocument(size_t a_count)
+Item* std_Allocate_Callable_fun_BSLegalDocument(size_t _Count)
 {
     void* block = 0;
-    if (a_count == 0) {
-    } else if (static_cast<size_t>(-1) / sizeof(Item) < a_count ||
-               (block = HeapAllocate(a_count * sizeof(Item))) == 0) {
+    if (_Count == 0) {
+    } else if (static_cast<size_t>(-1) / sizeof(Item) < _Count ||
+               (block = HeapAllocate(_Count * sizeof(Item))) == 0) {
         std::_Xbad_alloc();
     }
     return static_cast<Item*>(block);
@@ -7082,12 +7082,12 @@ inline void* HeapAllocate(size_t a_size)
     return MemoryManager_Instance_cbuffer.Allocate(a_size, 0, false);
 }
 
-Item* std_Allocate_Callable_fun_BNetResult_BSCreation(size_t a_count)
+Item* std_Allocate_Callable_fun_BNetResult_BSCreation(size_t _Count)
 {
     void* block = 0;
-    if (a_count == 0) {
-    } else if (static_cast<size_t>(-1) / sizeof(Item) < a_count ||
-               (block = HeapAllocate(a_count * sizeof(Item))) == 0) {
+    if (_Count == 0) {
+    } else if (static_cast<size_t>(-1) / sizeof(Item) < _Count ||
+               (block = HeapAllocate(_Count * sizeof(Item))) == 0) {
         std::_Xbad_alloc();
     }
     return static_cast<Item*>(block);
@@ -7119,12 +7119,12 @@ inline void* HeapAllocate(size_t a_size)
     return MemoryManager_Instance_cbuffer.Allocate(a_size, 0, false);
 }
 
-Item* std_Allocate_Callable_fun_int(size_t a_count)
+Item* std_Allocate_Callable_fun_int(size_t _Count)
 {
     void* block = 0;
-    if (a_count == 0) {
-    } else if (static_cast<size_t>(-1) / sizeof(Item) < a_count ||
-               (block = HeapAllocate(a_count * sizeof(Item))) == 0) {
+    if (_Count == 0) {
+    } else if (static_cast<size_t>(-1) / sizeof(Item) < _Count ||
+               (block = HeapAllocate(_Count * sizeof(Item))) == 0) {
         std::_Xbad_alloc();
     }
     return static_cast<Item*>(block);
@@ -7156,12 +7156,12 @@ inline void* HeapAllocate(size_t a_size)
     return MemoryManager_Instance_cbuffer.Allocate(a_size, 0, false);
 }
 
-Item* std_Allocate_Callable_fun_char(size_t a_count)
+Item* std_Allocate_Callable_fun_char(size_t _Count)
 {
     void* block = 0;
-    if (a_count == 0) {
-    } else if (static_cast<size_t>(-1) / sizeof(Item) < a_count ||
-               (block = HeapAllocate(a_count * sizeof(Item))) == 0) {
+    if (_Count == 0) {
+    } else if (static_cast<size_t>(-1) / sizeof(Item) < _Count ||
+               (block = HeapAllocate(_Count * sizeof(Item))) == 0) {
         std::_Xbad_alloc();
     }
     return static_cast<Item*>(block);
@@ -7201,12 +7201,12 @@ void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool
 BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* first, void* second);
 
 // Replaces the owned object of a holder with a newly created one.
-void BSGFxObject_make_unique_ptr_Value_10(Holder* target, void* first, void* second)
+void BSGFxObject_make_unique_ptr_Value_10(Holder* arPointer, void* arParam1, void* arParam2)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
-    target->Replace(Holder(memory ? BSGFxShaderFXTarget_ctor_Value_char(memory, first, second) : 0));
+    arPointer->Replace(Holder(memory ? BSGFxShaderFXTarget_ctor_Value_char(memory, arParam1, arParam2) : 0));
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_Value_10
 
@@ -7243,12 +7243,12 @@ void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool
 BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* first, void* second);
 
 // Replaces the owned object of a holder with a newly created one.
-void BSGFxObject_make_unique_ptr_Value_16(Holder* target, void* first, void* second)
+void BSGFxObject_make_unique_ptr_Value_16(Holder* arPointer, void* arParam1, void* arParam2)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
-    target->Replace(Holder(memory ? BSGFxShaderFXTarget_ctor_Value_char(memory, first, second) : 0));
+    arPointer->Replace(Holder(memory ? BSGFxShaderFXTarget_ctor_Value_char(memory, arParam1, arParam2) : 0));
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_Value_16
 
@@ -7332,12 +7332,12 @@ void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool
 BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* first, void* second);
 
 // Replaces the owned object of a holder with a newly created one.
-void BSGFxObject_make_unique_ptr_Value_13(Holder* target, void* first, void* second)
+void BSGFxObject_make_unique_ptr_Value_13(Holder* arPointer, void* arParam1, void* arParam2)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
-    target->Replace(Holder(memory ? BSGFxShaderFXTarget_ctor_Value_char(memory, first, second) : 0));
+    arPointer->Replace(Holder(memory ? BSGFxShaderFXTarget_ctor_Value_char(memory, arParam1, arParam2) : 0));
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_Value_13
 
@@ -7496,11 +7496,11 @@ Menu* TMenuFactory_CreationClubMenu_g_pCreationClubMenuNameA_CreateMenu(Argument
 void UI_RegisterMenu(UI* ui, const char* name, Menu* (*create)(Argument*), Argument* argument);
 
 // Registers the CreationClubMenu creator with the UI, creating the UI on first use.  src: STRING "CreationClubMenu"
-Registration* TMenuFactory_CreationClubMenu_g_pCreationClubMenuNameA_ctor(Registration* registration, Argument* argument)
+Registration* TMenuFactory_CreationClubMenu_g_pCreationClubMenuNameA_ctor(Registration* registration, Argument* apfStaticUpdate)
 {
     if (!BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer)
         BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer = UI_ctor(&BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
-    UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "CreationClubMenu", TMenuFactory_CreationClubMenu_g_pCreationClubMenuNameA_CreateMenu, argument);
+    UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "CreationClubMenu", TMenuFactory_CreationClubMenu_g_pCreationClubMenuNameA_CreateMenu, apfStaticUpdate);
     return registration;
 }
 }   // namespace ns_TMenuFactory_CreationClubMenu_g_pCreationClubMenuNameA_ctor
@@ -7736,8 +7736,8 @@ namespace CreationClub
 
 }
 
-CreationClub::BundleChildrenRequest::BundleChildrenRequest(uint32_t type, void* owner, void* extra) throw()
-    : CreationListRequest(type, owner, extra)
+CreationClub::BundleChildrenRequest::BundleChildrenRequest(uint32_t aType, void* aID, void* aAffectedContent) throw()
+    : CreationListRequest(aType, aID, aAffectedContent)
 {
 }
 }   // namespace ns_CreationClub_BundleChildrenRequest_ctor
@@ -7765,12 +7765,12 @@ struct Obj {
     Obj(const Obj& o);
 };
 
-Obj::Obj(const Obj& o) {
+Obj::Obj(const Obj& creation) {
     ptr = 0;
-    flags = o.flags;
-    tail = o.tail;
-    if (o.IsOwned()) {
-        void* p = o.ptr;
+    flags = creation.flags;
+    tail = creation.tail;
+    if (creation.IsOwned()) {
+        void* p = creation.ptr;
         uint64_t a3 = tail.f10;
         ptr = p;
         Scaleform_GFx_Value_ObjectInterface_ObjectAddRef(p, this, a3);
@@ -7839,9 +7839,9 @@ struct GetCreationRequest
     uint8_t  member[8]; // 0x30
 };
 
-GetCreationRequest* GetCreationRequest::CreationClub_GetCreationRequest_ctor(uint32_t i, void* x, void* y)
+GetCreationRequest* GetCreationRequest::CreationClub_GetCreationRequest_ctor(uint32_t aType, void* aID, void* aAffectedContent)
 {
-    request.Init(i, x, y);
+    request.Init(aType, aID, aAffectedContent);
     vtable = CreationClub_GetCreationRequest_vftable;
     _CreationID_pString = NULL;
     unk28 = 0;
@@ -9037,21 +9037,21 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(unsigned __int64, Arg1*, unsigned __int64);
 void MemoryManager_UpdateInitState(void*, void*);
 
-unsigned int BSContainer_ArrayElementDeleter_operator_call_DownloadCreationData(void*, Arg1* apArg1)
+unsigned int BSContainer_ArrayElementDeleter_operator_call_DownloadCreationData(void*, Arg1* apThing)
 {
-	if (apArg1)
+	if (apThing)
 	{
-	if (((unsigned char)(apArg1->u8 >> 6) & 1))
+	if (((unsigned char)(apThing->u8 >> 6) & 1))
 	{
-	Scaleform_GFx_Value_ObjectInterface_ObjectRelease(apArg1->u0, apArg1, apArg1->u10);
-	apArg1->u0 = 0;
+	Scaleform_GFx_Value_ObjectInterface_ObjectRelease(apThing->u0, apThing, apThing->u10);
+	apThing->u0 = 0;
 	}
-	apArg1->u8 = 0;
+	apThing->u8 = 0;
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
-	MemoryManager_Instance_cbuffer.Deallocate(apArg1, false);
+	MemoryManager_Instance_cbuffer.Deallocate(apThing, false);
 	}
 	return 1;
 }
@@ -9066,12 +9066,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void std_default_delete_char_0_operator_call(void*, void* block)
+void std_default_delete_char_0_operator_call(void*, void* _Ptr)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, _Ptr, false);
 }
 }   // namespace ns_std_default_delete_char_0_operator_call
 
@@ -9209,9 +9209,9 @@ struct CreationChanged_ConfirmResetCallback {
 };
 
 // The first button closes the manager and resets the looks menu; the other keeps it open.
-void CreationChanged_ConfirmResetCallback::CreationClub_CreationChanged_ConfirmResetCallback_operator_call(char choice)
+void CreationChanged_ConfirmResetCallback::CreationClub_CreationChanged_ConfirmResetCallback_operator_call(char acButtonPressed)
 {
-    if (choice == 0) {
+    if (acButtonPressed == 0) {
         CreationClub_ManagerObj.Invoke("onConfirmCloseManager", 0, 0, 0);
         LooksMenuUtils::ResetLooksMenuUtilsOnModGameReset();
     } else {
@@ -10280,14 +10280,14 @@ struct PointerArray {
 };
 
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_CreationClub_AsyncModRequest_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& item) {
+uint32_t BSTArray_CreationClub_AsyncModRequest_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
         void** slot = &elements[index];
         if (slot) {
-            *slot = item;
+            *slot = aValue;
         }
     }
     return index;
@@ -10324,14 +10324,14 @@ struct PointerArray {
 };
 
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_CreationClub_DownloadImageRequest_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& item) {
+uint32_t BSTArray_CreationClub_DownloadImageRequest_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
         void** slot = &elements[index];
         if (slot) {
-            *slot = item;
+            *slot = aValue;
         }
     }
     return index;
@@ -10410,12 +10410,12 @@ public:
 };
 
 // Adds one element built from the source; returns its index (0xFFFFFFFF on failure).
-uint32_t LocalBSTArray::BSTArray_BSPlatform_BSCreation_BSTArrayHeapAllocator_Add_CreationClubMenu(const void* source)
+uint32_t LocalBSTArray::BSTArray_BSPlatform_BSCreation_BSTArrayHeapAllocator_Add_CreationClubMenu(const void* aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
     uint32_t index = AddUninitialized(functor, capacity, 0x108);
     if (index != 0xFFFFFFFF)
-        BSTArray_ConstructItems_BSCreation(index, 1, source);
+        BSTArray_ConstructItems_BSCreation(index, 1, aValue);
     return index;
 }
 }   // namespace ns_BSTArray_BSPlatform_BSCreation_BSTArrayHeapAllocator_Add_CreationClubMenu
@@ -10439,7 +10439,7 @@ struct Array {
     uint8_t m_o10[8];
 };
 
-uint32_t BSTArray_BSPlatform_BSLegalDocument_BSTArrayHeapAllocator_Add(Array* a_this, const void* a_src) {
+uint32_t BSTArray_BSPlatform_BSLegalDocument_BSTArrayHeapAllocator_Add(Array* a_this, const void* aValue) {
     Functor functor;
     functor.vftable = &BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     functor.m_allocator = a_this;
@@ -10448,7 +10448,7 @@ uint32_t BSTArray_BSPlatform_BSLegalDocument_BSTArrayHeapAllocator_Add(Array* a_
     if (idx != 0xFFFFFFFF) {
         uint8_t* elem = a_this->m_o00 + (static_cast<uint64_t>(idx) << 6);
         if (elem) {
-            BSPlatform_BSLegalDocument_ctor_2(elem, a_src);
+            BSPlatform_BSLegalDocument_ctor_2(elem, aValue);
         }
     }
     return idx;
@@ -10591,10 +10591,10 @@ struct CreationClub_AsyncModRequestPtrArray : BSTArrayHeapAllocator, BSTArrayBas
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void CreationClub_AsyncModRequestPtrArray::Clear(bool freeMemory)
+void CreationClub_AsyncModRequestPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -10612,10 +10612,10 @@ struct CreationClub_DownloadCreationDataPtrArray : BSTArrayHeapAllocator, BSTArr
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void CreationClub_DownloadCreationDataPtrArray::Clear(bool freeMemory)
+void CreationClub_DownloadCreationDataPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -10633,10 +10633,10 @@ struct CreationClub_DownloadImageRequestPtrArray : BSTArrayHeapAllocator, BSTArr
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void CreationClub_DownloadImageRequestPtrArray::Clear(bool freeMemory)
+void CreationClub_DownloadImageRequestPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -10742,7 +10742,7 @@ struct BSPlatform_BSCreationArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array: destroys every item; frees the block too when freeMemory is set.
-void BSPlatform_BSCreationArray::Clear(bool freeMemory)
+void BSPlatform_BSCreationArray::Clear(bool abFreeMemory)
 {
     if (data) {
         BSPlatform_BSCreation* items = static_cast<BSPlatform_BSCreation*>(data);
@@ -10750,7 +10750,7 @@ void BSPlatform_BSCreationArray::Clear(bool freeMemory)
         for (uint32_t i = 0; i < count; i++) {
             items[i].BSPlatform_BSCreation_dtor();
         }
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -10778,7 +10778,7 @@ struct Arr {
     uint32_t unk14;
     uint32_t size;
 };
-void BSTArray_BSPlatform_BSLegalDocument_BSTArrayHeapAllocator_Clear(Arr* arr, bool freeMem) {
+void BSTArray_BSPlatform_BSLegalDocument_BSTArrayHeapAllocator_Clear(Arr* arr, bool abFreeMemory) {
     Elem* p = arr->data;
     if (p) {
         uint32_t n = arr->size;
@@ -10790,7 +10790,7 @@ void BSTArray_BSPlatform_BSLegalDocument_BSTArrayHeapAllocator_Clear(Arr* arr, b
                 --cnt;
             } while (cnt);
         }
-        if (freeMem) {
+        if (abFreeMemory) {
             BSTArrayHeapAllocator_Deallocate(arr);
         }
         arr->size = 0;
@@ -10817,10 +10817,10 @@ struct Array
 };
 
 // Constructs count items in place, starting at index.
-void Array::BSTArray_ConstructDefaultItems_BSCreation(uint32_t index, uint32_t count)
+void Array::BSTArray_ConstructDefaultItems_BSCreation(uint32_t aiStartIndex, uint32_t aiCount)
 {
-    Item* item = &items[index];
-    for (uint32_t i = 0; i < count; ++i, ++item)
+    Item* item = &items[aiStartIndex];
+    for (uint32_t i = 0; i < aiCount; ++i, ++item)
     {
         if (item)
         {
@@ -10846,10 +10846,10 @@ struct BSPlatform_BSLegalDocumentArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Default-constructs count items from start, in place (placement new: the address is tested for null first).
-void BSPlatform_BSLegalDocumentArray::ConstructDefaultItems(uint32_t start, uint32_t count)
+void BSPlatform_BSLegalDocumentArray::ConstructDefaultItems(uint32_t aiStartIndex, uint32_t aiCount)
 {
-    BSPlatform_BSLegalDocument* item = &static_cast<BSPlatform_BSLegalDocument*>(data)[start];
-    for (uint32_t i = 0; i < count; i++) {
+    BSPlatform_BSLegalDocument* item = &static_cast<BSPlatform_BSLegalDocument*>(data)[aiStartIndex];
+    for (uint32_t i = 0; i < aiCount; i++) {
         if (item) {
             item->BSPlatform_BSLegalDocument_ctor();
         }
@@ -10914,10 +10914,10 @@ struct SlotArray
     void BSTArray_DestructItems_BSStringT(uint32_t first, uint32_t count);
 };
 
-void SlotArray::BSTArray_DestructItems_BSStringT(uint32_t first, uint32_t count)
+void SlotArray::BSTArray_DestructItems_BSStringT(uint32_t aiStartIndex, uint32_t aiCount)
 {
-    Slot* e = &slots[first];
-    for (uint32_t i = 0; i < count; ++i)
+    Slot* e = &slots[aiStartIndex];
+    for (uint32_t i = 0; i < aiCount; ++i)
         e[i].Release();
 }
 }   // namespace ns_BSTArray_DestructItems_CreationClubMenu
@@ -11012,10 +11012,10 @@ struct BSPlatform_BSLegalDocumentArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Runs the destructor of count items from start (the block stays).
-void BSPlatform_BSLegalDocumentArray::DestructItems(uint32_t start, uint32_t count)
+void BSPlatform_BSLegalDocumentArray::DestructItems(uint32_t aiStartIndex, uint32_t aiCount)
 {
-    BSPlatform_BSLegalDocument* item = &static_cast<BSPlatform_BSLegalDocument*>(data)[start];
-    for (uint32_t i = 0; i < count; i++) {
+    BSPlatform_BSLegalDocument* item = &static_cast<BSPlatform_BSLegalDocument*>(data)[aiStartIndex];
+    for (uint32_t i = 0; i < aiCount; i++) {
         item->BSPlatform_BSLegalDocument_dtor();
         ++item;
     }
@@ -11133,10 +11133,10 @@ struct Array {
 void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
 
 // Reserves room for the count, growing through the allocator.
-void Array::BSTArray_InitialReserve_CreationClubMenu(uint32_t count)
+void Array::BSTArray_InitialReserve_CreationClubMenu(uint32_t aiReserveSize)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, count, 16);
+    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 16);
 }
 }   // namespace ns_BSTArray_InitialReserve_CreationClubMenu
 
@@ -11153,10 +11153,10 @@ struct Array {
 void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
 
 // Reserves room for the count, growing through the allocator.
-void Array::BSTArray_BSPlatform_BNetImage_BSTArrayHeapAllocator_InitialReserve(uint32_t count)
+void Array::BSTArray_BSPlatform_BNetImage_BSTArrayHeapAllocator_InitialReserve(uint32_t aiReserveSize)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, count, 24);
+    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 24);
 }
 }   // namespace ns_BSTArray_BSPlatform_BNetImage_BSTArrayHeapAllocator_InitialReserve
 
@@ -11165,18 +11165,18 @@ namespace ns_CreationClub_DownloadedTextureData_IsTextureNameMatch {
 extern "C" char* BSScaleformExternalTexture_GetTextureName(void* self);
 extern "C" __declspec(dllimport) int __cdecl _stricmp(const char* a, const char* b);
 
-extern "C" bool CreationClub_DownloadedTextureData_IsTextureNameMatch(void* self, const char* other)
+extern "C" bool CreationClub_DownloadedTextureData_IsTextureNameMatch(void* self, const char* astrTextureName)
 {
     char* a = BSScaleformExternalTexture_GetTextureName(self);
     if (a != nullptr && *a != '\0') {
         char* b = BSScaleformExternalTexture_GetTextureName(self);
-        if (_stricmp(b, other) == 0) {
+        if (_stricmp(b, astrTextureName) == 0) {
             return true;
         }
     }
     char* c = BSScaleformExternalTexture_GetTextureName(self);
     if (c == nullptr || *c == '\0') {
-        if (other == nullptr || *other == '\0') {
+        if (astrTextureName == nullptr || *astrTextureName == '\0') {
             return true;
         }
     }
@@ -11194,9 +11194,9 @@ struct CreationClub_AsyncModRequestPtrArray : BSTArrayHeapAllocator, BSTArrayBas
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void CreationClub_AsyncModRequestPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void CreationClub_AsyncModRequestPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(CreationClub_AsyncModRequest*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(CreationClub_AsyncModRequest*));
 }
 }   // namespace ns_BSTArray_CreationClub_AsyncModRequest_BSTArrayHeapAllocator_MoveItems
 
@@ -11210,9 +11210,9 @@ struct CreationClub_DownloadCreationDataPtrArray : BSTArrayHeapAllocator, BSTArr
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void CreationClub_DownloadCreationDataPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void CreationClub_DownloadCreationDataPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(CreationClub_DownloadCreationData*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(CreationClub_DownloadCreationData*));
 }
 }   // namespace ns_BSTArray_MoveItems_CreationClub
 
@@ -11291,9 +11291,9 @@ struct PointerArray {
     BSTArrayBase base;
 };
 
-Iterator PointerArray::BSTArray_CreationClub_AsyncModRequest_BSTArrayHeapAllocator_RemoveAt(Iterator pos)
+Iterator PointerArray::BSTArray_CreationClub_AsyncModRequest_BSTArrayHeapAllocator_RemoveAt(Iterator aWhere)
 {
-    uint32_t index = IndexOf(pos);
+    uint32_t index = IndexOf(aWhere);
     RemoveAt(index);
     if (base.size == 0) {
         return Iterator(0);
@@ -11334,11 +11334,11 @@ public:
 void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
 
 // Resizes to the count, growing through the allocator.
-void Array::BSTArray_BSPlatform_BSCreation_BSTArrayHeapAllocator_SetAllocSize(uint32_t count)
+void Array::BSTArray_BSPlatform_BSCreation_BSTArrayHeapAllocator_SetAllocSize(uint32_t aiAllocSize)
 {
     uint32_t oldCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, count, 264);
+    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 264);
 }
 }   // namespace ns_BSTArray_BSPlatform_BSCreation_BSTArrayHeapAllocator_SetAllocSize
 
@@ -11353,11 +11353,11 @@ public:
 void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
 
 // Resizes to the count, growing through the allocator.
-void Array::BSTArray_BSPlatform_BSLegalDocument_BSTArrayHeapAllocator_SetAllocSize(uint32_t count)
+void Array::BSTArray_BSPlatform_BSLegalDocument_BSTArrayHeapAllocator_SetAllocSize(uint32_t aiAllocSize)
 {
     uint32_t oldCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, count, 64);
+    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 64);
 }
 }   // namespace ns_BSTArray_BSPlatform_BSLegalDocument_BSTArrayHeapAllocator_SetAllocSize
 
@@ -11568,19 +11568,19 @@ extern void* std_Func_impl_vftable_Callable_fun_BSPlatform;
 
 // Clone the stored callable into dest, or into a fresh block when dest is null.
 // Virtual slot 0 of std::_Func_impl for the BNetResult/uint64_t callable.  src: RTTI
-void* std_Func_impl_Copy_Callable_fun_BSPlatform(void* self, void* dest)
+void* std_Func_impl_Copy_Callable_fun_BSPlatform(void* self, void* _Where)
 {
-    if (!dest) {
+    if (!_Where) {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        dest = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);
-        if (!dest)
+        _Where = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);
+        if (!_Where)
             std::_Xbad_alloc();
     }
-    void** out = (void**)dest;
+    void** out = (void**)_Where;
     out[0] = &std_Func_impl_vftable_Callable_fun_BSPlatform;
     out[1] = ((void**)self)[1];
-    return dest;
+    return _Where;
 }
 }   // namespace ns_std_Func_impl_Copy_Callable_fun_BSPlatform
 
@@ -11598,19 +11598,19 @@ __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_alloc();
 }
 
 // Copies the payload of the source into a block; allocates the block when none is supplied.
-CopyableBlock* std_Func_impl_Copy_BSStringT_char_DynamicMemoryManagementPol(CopyableBlock* source, CopyableBlock* where) {
-    if (where == nullptr) {
+CopyableBlock* std_Func_impl_Copy_BSStringT_char_DynamicMemoryManagementPol(CopyableBlock* source, CopyableBlock* _Where) {
+    if (_Where == nullptr) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        where = static_cast<CopyableBlock*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x18, 0, false));
-        if (where == nullptr) {
+        _Where = static_cast<CopyableBlock*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x18, 0, false));
+        if (_Where == nullptr) {
             std::_Xbad_alloc();
         }
     }
-    where->vtable = &std_Func_impl_vftable_BSStringT_char_DynamicMemoryManagementPol;
-    where->payload = source->payload;
-    return where;
+    _Where->vtable = &std_Func_impl_vftable_BSStringT_char_DynamicMemoryManagementPol;
+    _Where->payload = source->payload;
+    return _Where;
 }
 }   // namespace ns_std_Func_impl_Copy_BSStringT_char_DynamicMemoryManagementPol
 
@@ -11628,19 +11628,19 @@ __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_alloc();
 }
 
 // Copies the payload of the source into a block; allocates the block when none is supplied.
-CopyableBlock* std_Func_impl_Copy_Callable_fun_BSTArray_BSCreation(CopyableBlock* source, CopyableBlock* where) {
-    if (where == nullptr) {
+CopyableBlock* std_Func_impl_Copy_Callable_fun_BSTArray_BSCreation(CopyableBlock* source, CopyableBlock* _Where) {
+    if (_Where == nullptr) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        where = static_cast<CopyableBlock*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x18, 0, false));
-        if (where == nullptr) {
+        _Where = static_cast<CopyableBlock*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x18, 0, false));
+        if (_Where == nullptr) {
             std::_Xbad_alloc();
         }
     }
-    where->vtable = &std_Func_impl_vftable_Callable_fun_BSTArray_BSCreation;
-    where->payload = source->payload;
-    return where;
+    _Where->vtable = &std_Func_impl_vftable_Callable_fun_BSTArray_BSCreation;
+    _Where->payload = source->payload;
+    return _Where;
 }
 }   // namespace ns_std_Func_impl_Copy_Callable_fun_BSTArray_BSCreation
 
@@ -11658,19 +11658,19 @@ __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_alloc();
 }
 
 // Copies the payload of the source into a block; allocates the block when none is supplied.
-CopyableBlock* std_Func_impl_Copy_Callable_fun_BSLegalDocument(CopyableBlock* source, CopyableBlock* where) {
-    if (where == nullptr) {
+CopyableBlock* std_Func_impl_Copy_Callable_fun_BSLegalDocument(CopyableBlock* source, CopyableBlock* _Where) {
+    if (_Where == nullptr) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        where = static_cast<CopyableBlock*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x18, 0, false));
-        if (where == nullptr) {
+        _Where = static_cast<CopyableBlock*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x18, 0, false));
+        if (_Where == nullptr) {
             std::_Xbad_alloc();
         }
     }
-    where->vtable = &std_Func_impl_vftable_Callable_fun_BSLegalDocument;
-    where->payload = source->payload;
-    return where;
+    _Where->vtable = &std_Func_impl_vftable_Callable_fun_BSLegalDocument;
+    _Where->payload = source->payload;
+    return _Where;
 }
 }   // namespace ns_std_Func_impl_Copy_Callable_fun_BSLegalDocument
 
@@ -11688,19 +11688,19 @@ __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_alloc();
 }
 
 // Copies the payload of the source into a block; allocates the block when none is supplied.
-CopyableBlock* std_Func_impl_Copy_Callable_fun_BSPlatform_BSCreation(CopyableBlock* source, CopyableBlock* where) {
-    if (where == nullptr) {
+CopyableBlock* std_Func_impl_Copy_Callable_fun_BSPlatform_BSCreation(CopyableBlock* source, CopyableBlock* _Where) {
+    if (_Where == nullptr) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        where = static_cast<CopyableBlock*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x18, 0, false));
-        if (where == nullptr) {
+        _Where = static_cast<CopyableBlock*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x18, 0, false));
+        if (_Where == nullptr) {
             std::_Xbad_alloc();
         }
     }
-    where->vtable = &std_Func_impl_vftable_Callable_fun_BSPlatform_BSCreation;
-    where->payload = source->payload;
-    return where;
+    _Where->vtable = &std_Func_impl_vftable_Callable_fun_BSPlatform_BSCreation;
+    _Where->payload = source->payload;
+    return _Where;
 }
 }   // namespace ns_std_Func_impl_Copy_Callable_fun_BSPlatform_BSCreation
 
@@ -11718,19 +11718,19 @@ __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_alloc();
 }
 
 // Copies the payload of the source into a block; allocates the block when none is supplied.
-CopyableBlock* std_Func_impl_Copy_Callable_fun_int(CopyableBlock* source, CopyableBlock* where) {
-    if (where == nullptr) {
+CopyableBlock* std_Func_impl_Copy_Callable_fun_int(CopyableBlock* source, CopyableBlock* _Where) {
+    if (_Where == nullptr) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        where = static_cast<CopyableBlock*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x18, 0, false));
-        if (where == nullptr) {
+        _Where = static_cast<CopyableBlock*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x18, 0, false));
+        if (_Where == nullptr) {
             std::_Xbad_alloc();
         }
     }
-    where->vtable = &std_Func_impl_vftable_Callable_fun_int;
-    where->payload = source->payload;
-    return where;
+    _Where->vtable = &std_Func_impl_vftable_Callable_fun_int;
+    _Where->payload = source->payload;
+    return _Where;
 }
 }   // namespace ns_std_Func_impl_Copy_Callable_fun_int
 
@@ -11753,20 +11753,20 @@ extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 
 // Clones the callable into the given storage (allocating it when none is supplied) and returns the copy.
-std_Func_impl_Copy_Callable_fun_char_Callable* std_Func_impl_Copy_Callable_fun_char(std_Func_impl_Copy_Callable_fun_char_Callable* source, std_Func_impl_Copy_Callable_fun_char_Callable* destination)
+std_Func_impl_Copy_Callable_fun_char_Callable* std_Func_impl_Copy_Callable_fun_char(std_Func_impl_Copy_Callable_fun_char_Callable* source, std_Func_impl_Copy_Callable_fun_char_Callable* _Where)
 {
-    if (!destination) {
+    if (!_Where) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        destination = (std_Func_impl_Copy_Callable_fun_char_Callable*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);
-        if (!destination) {
+        _Where = (std_Func_impl_Copy_Callable_fun_char_Callable*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);
+        if (!_Where) {
             std::_Xbad_alloc();
         }
     }
-    destination->vtable = std_Func_impl_vftable_Callable_fun_char;
-    destination->function = source->function;
-    return destination;
+    _Where->vtable = std_Func_impl_vftable_Callable_fun_char;
+    _Where->function = source->function;
+    return _Where;
 }
 }   // namespace ns_std_Func_impl_Copy_Callable_fun_char
 
@@ -11826,11 +11826,11 @@ struct BNetResultCallbackFuncImpl
     MemoryManagerAllocator allocator;
 };
 
-void BNetResultCallbackFuncImpl::_Delete_this(bool deallocate)
+void BNetResultCallbackFuncImpl::_Delete_this(bool _Deallocate)
 {
     MemoryManagerAllocator al = allocator;
     al.destroy(this);
-    if (deallocate)
+    if (_Deallocate)
         al.deallocate(this, 1);
 }
 }   // namespace ns_std_Func_impl_Delete_this_Callable_fun_BSPlatform
@@ -11870,11 +11870,11 @@ struct BNetStringArrayCallbackFuncImpl
     MemoryManagerAllocator allocator;
 };
 
-void BNetStringArrayCallbackFuncImpl::_Delete_this(bool deallocate)
+void BNetStringArrayCallbackFuncImpl::_Delete_this(bool _Deallocate)
 {
     MemoryManagerAllocator al = allocator;
     al.destroy(this);
-    if (deallocate)
+    if (_Deallocate)
         al.deallocate(this, 1);
 }
 }   // namespace ns_std_Func_impl_Delete_this_BSStringT_char_DynamicMemoryManagementPol
@@ -11914,11 +11914,11 @@ struct BNetCreationArrayCallbackFuncImpl
     MemoryManagerAllocator allocator;
 };
 
-void BNetCreationArrayCallbackFuncImpl::_Delete_this(bool deallocate)
+void BNetCreationArrayCallbackFuncImpl::_Delete_this(bool _Deallocate)
 {
     MemoryManagerAllocator al = allocator;
     al.destroy(this);
-    if (deallocate)
+    if (_Deallocate)
         al.deallocate(this, 1);
 }
 }   // namespace ns_std_Func_impl_Delete_this_Callable_fun_BSTArray_BSCreation
@@ -11958,11 +11958,11 @@ struct BNetLegalDocumentArrayCallbackFuncImpl
     MemoryManagerAllocator allocator;
 };
 
-void BNetLegalDocumentArrayCallbackFuncImpl::_Delete_this(bool deallocate)
+void BNetLegalDocumentArrayCallbackFuncImpl::_Delete_this(bool _Deallocate)
 {
     MemoryManagerAllocator al = allocator;
     al.destroy(this);
-    if (deallocate)
+    if (_Deallocate)
         al.deallocate(this, 1);
 }
 }   // namespace ns_std_Func_impl_Delete_this_Callable_fun_BSLegalDocument
@@ -12002,11 +12002,11 @@ struct BNetCreationCallbackFuncImpl
     MemoryManagerAllocator allocator;
 };
 
-void BNetCreationCallbackFuncImpl::_Delete_this(bool deallocate)
+void BNetCreationCallbackFuncImpl::_Delete_this(bool _Deallocate)
 {
     MemoryManagerAllocator al = allocator;
     al.destroy(this);
-    if (deallocate)
+    if (_Deallocate)
         al.deallocate(this, 1);
 }
 }   // namespace ns_std_Func_impl_Delete_this_Callable_fun_BSPlatform_BSCreation
@@ -12046,11 +12046,11 @@ struct BNetIntCallbackFuncImpl
     MemoryManagerAllocator allocator;
 };
 
-void BNetIntCallbackFuncImpl::_Delete_this(bool deallocate)
+void BNetIntCallbackFuncImpl::_Delete_this(bool _Deallocate)
 {
     MemoryManagerAllocator al = allocator;
     al.destroy(this);
-    if (deallocate)
+    if (_Deallocate)
         al.deallocate(this, 1);
 }
 }   // namespace ns_std_Func_impl_Delete_this_Callable_fun_int
@@ -12090,11 +12090,11 @@ struct BNetStringCallbackFuncImpl
     MemoryManagerAllocator allocator;
 };
 
-void BNetStringCallbackFuncImpl::_Delete_this(bool deallocate)
+void BNetStringCallbackFuncImpl::_Delete_this(bool _Deallocate)
 {
     MemoryManagerAllocator al = allocator;
     al.destroy(this);
-    if (deallocate)
+    if (_Deallocate)
         al.deallocate(this, 1);
 }
 }   // namespace ns_std_Func_impl_Delete_this_Callable_fun_char
@@ -12449,19 +12449,19 @@ __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_alloc();
 }
 
 // Copies the payload of the source into a block; allocates the block when none is supplied.
-CopyableBlock* std_Func_impl_Move_Callable_fun_BSPlatform(CopyableBlock* source, CopyableBlock* where) {
-    if (where == nullptr) {
+CopyableBlock* std_Func_impl_Move_Callable_fun_BSPlatform(CopyableBlock* source, CopyableBlock* _Where) {
+    if (_Where == nullptr) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        where = static_cast<CopyableBlock*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x18, 0, false));
-        if (where == nullptr) {
+        _Where = static_cast<CopyableBlock*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x18, 0, false));
+        if (_Where == nullptr) {
             std::_Xbad_alloc();
         }
     }
-    where->vtable = &std_Func_impl_vftable_Callable_fun_BSPlatform;
-    where->payload = source->payload;
-    return where;
+    _Where->vtable = &std_Func_impl_vftable_Callable_fun_BSPlatform;
+    _Where->payload = source->payload;
+    return _Where;
 }
 }   // namespace ns_std_Func_impl_Move_Callable_fun_BSPlatform
 
@@ -12479,19 +12479,19 @@ __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_alloc();
 }
 
 // Copies the payload of the source into a block; allocates the block when none is supplied.
-CopyableBlock* std_Func_impl_Move_BSStringT_char_DynamicMemoryManagementPol(CopyableBlock* source, CopyableBlock* where) {
-    if (where == nullptr) {
+CopyableBlock* std_Func_impl_Move_BSStringT_char_DynamicMemoryManagementPol(CopyableBlock* source, CopyableBlock* _Where) {
+    if (_Where == nullptr) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        where = static_cast<CopyableBlock*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x18, 0, false));
-        if (where == nullptr) {
+        _Where = static_cast<CopyableBlock*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x18, 0, false));
+        if (_Where == nullptr) {
             std::_Xbad_alloc();
         }
     }
-    where->vtable = &std_Func_impl_vftable_BSStringT_char_DynamicMemoryManagementPol;
-    where->payload = source->payload;
-    return where;
+    _Where->vtable = &std_Func_impl_vftable_BSStringT_char_DynamicMemoryManagementPol;
+    _Where->payload = source->payload;
+    return _Where;
 }
 }   // namespace ns_std_Func_impl_Move_BSStringT_char_DynamicMemoryManagementPol
 
@@ -12509,19 +12509,19 @@ __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_alloc();
 }
 
 // Copies the payload of the source into a block; allocates the block when none is supplied.
-CopyableBlock* std_Func_impl_Move_Callable_fun_BSTArray_BSCreation(CopyableBlock* source, CopyableBlock* where) {
-    if (where == nullptr) {
+CopyableBlock* std_Func_impl_Move_Callable_fun_BSTArray_BSCreation(CopyableBlock* source, CopyableBlock* _Where) {
+    if (_Where == nullptr) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        where = static_cast<CopyableBlock*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x18, 0, false));
-        if (where == nullptr) {
+        _Where = static_cast<CopyableBlock*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x18, 0, false));
+        if (_Where == nullptr) {
             std::_Xbad_alloc();
         }
     }
-    where->vtable = &std_Func_impl_vftable_Callable_fun_BSTArray_BSCreation;
-    where->payload = source->payload;
-    return where;
+    _Where->vtable = &std_Func_impl_vftable_Callable_fun_BSTArray_BSCreation;
+    _Where->payload = source->payload;
+    return _Where;
 }
 }   // namespace ns_std_Func_impl_Move_Callable_fun_BSTArray_BSCreation
 
@@ -12539,19 +12539,19 @@ __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_alloc();
 }
 
 // Copies the payload of the source into a block; allocates the block when none is supplied.
-CopyableBlock* std_Func_impl_Move_Callable_fun_BSLegalDocument(CopyableBlock* source, CopyableBlock* where) {
-    if (where == nullptr) {
+CopyableBlock* std_Func_impl_Move_Callable_fun_BSLegalDocument(CopyableBlock* source, CopyableBlock* _Where) {
+    if (_Where == nullptr) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        where = static_cast<CopyableBlock*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x18, 0, false));
-        if (where == nullptr) {
+        _Where = static_cast<CopyableBlock*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x18, 0, false));
+        if (_Where == nullptr) {
             std::_Xbad_alloc();
         }
     }
-    where->vtable = &std_Func_impl_vftable_Callable_fun_BSLegalDocument;
-    where->payload = source->payload;
-    return where;
+    _Where->vtable = &std_Func_impl_vftable_Callable_fun_BSLegalDocument;
+    _Where->payload = source->payload;
+    return _Where;
 }
 }   // namespace ns_std_Func_impl_Move_Callable_fun_BSLegalDocument
 
@@ -12569,19 +12569,19 @@ __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_alloc();
 }
 
 // Copies the payload of the source into a block; allocates the block when none is supplied.
-CopyableBlock* std_Func_impl_Move_Callable_fun_BSPlatform_BSCreation(CopyableBlock* source, CopyableBlock* where) {
-    if (where == nullptr) {
+CopyableBlock* std_Func_impl_Move_Callable_fun_BSPlatform_BSCreation(CopyableBlock* source, CopyableBlock* _Where) {
+    if (_Where == nullptr) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        where = static_cast<CopyableBlock*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x18, 0, false));
-        if (where == nullptr) {
+        _Where = static_cast<CopyableBlock*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x18, 0, false));
+        if (_Where == nullptr) {
             std::_Xbad_alloc();
         }
     }
-    where->vtable = &std_Func_impl_vftable_Callable_fun_BSPlatform_BSCreation;
-    where->payload = source->payload;
-    return where;
+    _Where->vtable = &std_Func_impl_vftable_Callable_fun_BSPlatform_BSCreation;
+    _Where->payload = source->payload;
+    return _Where;
 }
 }   // namespace ns_std_Func_impl_Move_Callable_fun_BSPlatform_BSCreation
 
@@ -12609,22 +12609,22 @@ struct FuncImpl
 
 // std::_Func_impl<...>::_Move  // src: PDB 1.10.155
 // Moves the wrapped callable into a heap storage block, allocating one when needed.
-void* std_Func_impl_Move_Callable_fun_int(FuncImpl* self, FuncImpl* where)
+void* std_Func_impl_Move_Callable_fun_int(FuncImpl* self, FuncImpl* _Where)
 {
-    if (where == nullptr)
+    if (_Where == nullptr)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        where = (FuncImpl*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x18, 0, false);
-        if (where == nullptr)
+        _Where = (FuncImpl*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x18, 0, false);
+        if (_Where == nullptr)
         {
             std::_Xbad_alloc();
             __debugbreak();
         }
     }
-    where->vftable = std_Func_impl_vftable_Callable_fun_int;
-    where->callableObject = self->callableObject;
-    return where;
+    _Where->vftable = std_Func_impl_vftable_Callable_fun_int;
+    _Where->callableObject = self->callableObject;
+    return _Where;
 }
 }   // namespace ns_std_Func_impl_Move_Callable_fun_int
 
@@ -12642,19 +12642,19 @@ __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_alloc();
 }
 
 // Copies the payload of the source into a block; allocates the block when none is supplied.
-CopyableBlock* std_Func_impl_Move_Callable_fun_char(CopyableBlock* source, CopyableBlock* where) {
-    if (where == nullptr) {
+CopyableBlock* std_Func_impl_Move_Callable_fun_char(CopyableBlock* source, CopyableBlock* _Where) {
+    if (_Where == nullptr) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        where = static_cast<CopyableBlock*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x18, 0, false));
-        if (where == nullptr) {
+        _Where = static_cast<CopyableBlock*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x18, 0, false));
+        if (_Where == nullptr) {
             std::_Xbad_alloc();
         }
     }
-    where->vtable = &std_Func_impl_vftable_Callable_fun_char;
-    where->payload = source->payload;
-    return where;
+    _Where->vtable = &std_Func_impl_vftable_Callable_fun_char;
+    _Where->payload = source->payload;
+    return _Where;
 }
 }   // namespace ns_std_Func_impl_Move_Callable_fun_char
 
@@ -13013,16 +13013,16 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 
 // src: reasoned name from the element size and bad_alloc on overflow or allocation failure.
-void* Allocate24ByteElements(GameAllocator*, size_t count)
+void* Allocate24ByteElements(GameAllocator*, size_t _Count)
 {
     const size_t elementSize = 24;
     void* memory = nullptr;
-    if (count != 0) {
-        if (count <= SIZE_MAX / elementSize) {
+    if (_Count != 0) {
+        if (_Count <= SIZE_MAX / elementSize) {
             if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
-            memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
+            memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, _Count * elementSize, 0, false);
         }
         if (!memory) {
             std::_Xbad_alloc();
@@ -13044,16 +13044,16 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 
 // src: reasoned name from the element size and bad_alloc on overflow or allocation failure.
-void* Allocate24ByteElements(GameAllocator*, size_t count)
+void* Allocate24ByteElements(GameAllocator*, size_t _Count)
 {
     const size_t elementSize = 24;
     void* memory = nullptr;
-    if (count != 0) {
-        if (count <= SIZE_MAX / elementSize) {
+    if (_Count != 0) {
+        if (_Count <= SIZE_MAX / elementSize) {
             if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
-            memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
+            memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, _Count * elementSize, 0, false);
         }
         if (!memory) {
             std::_Xbad_alloc();
@@ -13075,16 +13075,16 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 
 // src: reasoned name from the element size and bad_alloc on overflow or allocation failure.
-void* Allocate24ByteElements(GameAllocator*, size_t count)
+void* Allocate24ByteElements(GameAllocator*, size_t _Count)
 {
     const size_t elementSize = 24;
     void* memory = nullptr;
-    if (count != 0) {
-        if (count <= SIZE_MAX / elementSize) {
+    if (_Count != 0) {
+        if (_Count <= SIZE_MAX / elementSize) {
             if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
-            memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
+            memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, _Count * elementSize, 0, false);
         }
         if (!memory) {
             std::_Xbad_alloc();
@@ -13106,16 +13106,16 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 
 // src: reasoned name from the element size and bad_alloc on overflow or allocation failure.
-void* Allocate24ByteElements(GameAllocator*, size_t count)
+void* Allocate24ByteElements(GameAllocator*, size_t _Count)
 {
     const size_t elementSize = 24;
     void* memory = nullptr;
-    if (count != 0) {
-        if (count <= SIZE_MAX / elementSize) {
+    if (_Count != 0) {
+        if (_Count <= SIZE_MAX / elementSize) {
             if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
-            memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
+            memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, _Count * elementSize, 0, false);
         }
         if (!memory) {
             std::_Xbad_alloc();
@@ -13137,16 +13137,16 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 
 // src: reasoned name from the element size and bad_alloc on overflow or allocation failure.
-void* Allocate24ByteElements(GameAllocator*, size_t count)
+void* Allocate24ByteElements(GameAllocator*, size_t _Count)
 {
     const size_t elementSize = 24;
     void* memory = nullptr;
-    if (count != 0) {
-        if (count <= SIZE_MAX / elementSize) {
+    if (_Count != 0) {
+        if (_Count <= SIZE_MAX / elementSize) {
             if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
-            memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
+            memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, _Count * elementSize, 0, false);
         }
         if (!memory) {
             std::_Xbad_alloc();
@@ -13168,16 +13168,16 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 
 // src: reasoned name from the element size and bad_alloc on overflow or allocation failure.
-void* Allocate24ByteElements(GameAllocator*, size_t count)
+void* Allocate24ByteElements(GameAllocator*, size_t _Count)
 {
     const size_t elementSize = 24;
     void* memory = nullptr;
-    if (count != 0) {
-        if (count <= SIZE_MAX / elementSize) {
+    if (_Count != 0) {
+        if (_Count <= SIZE_MAX / elementSize) {
             if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
-            memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
+            memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, _Count * elementSize, 0, false);
         }
         if (!memory) {
             std::_Xbad_alloc();
@@ -13199,16 +13199,16 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 
 // src: reasoned name from the element size and bad_alloc on overflow or allocation failure.
-void* Allocate24ByteElements(GameAllocator*, size_t count)
+void* Allocate24ByteElements(GameAllocator*, size_t _Count)
 {
     const size_t elementSize = 24;
     void* memory = nullptr;
-    if (count != 0) {
-        if (count <= SIZE_MAX / elementSize) {
+    if (_Count != 0) {
+        if (_Count <= SIZE_MAX / elementSize) {
             if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
-            memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
+            memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, _Count * elementSize, 0, false);
         }
         if (!memory) {
             std::_Xbad_alloc();
@@ -13348,12 +13348,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void std_allocator_deallocate_Callable_fun_BNetResult(void*, void* block)
+void std_allocator_deallocate_Callable_fun_BNetResult(void*, void* _Ptr)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, _Ptr, false);
 }
 }   // namespace ns_std_allocator_deallocate_Callable_fun_BNetResult
 
@@ -13367,12 +13367,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void std_allocator_deallocate_BSStringT_char_DynamicMemoryManagementPol(void*, void* block)
+void std_allocator_deallocate_BSStringT_char_DynamicMemoryManagementPol(void*, void* _Ptr)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, _Ptr, false);
 }
 }   // namespace ns_std_allocator_deallocate_BSStringT_char_DynamicMemoryManagementPol
 
@@ -13386,12 +13386,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void std_allocator_deallocate_Callable_fun_BSTArray_BSCreation(void*, void* block)
+void std_allocator_deallocate_Callable_fun_BSTArray_BSCreation(void*, void* _Ptr)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, _Ptr, false);
 }
 }   // namespace ns_std_allocator_deallocate_Callable_fun_BSTArray_BSCreation
 
@@ -13405,12 +13405,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void std_allocator_deallocate_Callable_fun_BSLegalDocument(void*, void* block)
+void std_allocator_deallocate_Callable_fun_BSLegalDocument(void*, void* _Ptr)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, _Ptr, false);
 }
 }   // namespace ns_std_allocator_deallocate_Callable_fun_BSLegalDocument
 
@@ -13424,12 +13424,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void std_allocator_deallocate_Callable_fun_BNetResult_BSCreation(void*, void* block)
+void std_allocator_deallocate_Callable_fun_BNetResult_BSCreation(void*, void* _Ptr)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, _Ptr, false);
 }
 }   // namespace ns_std_allocator_deallocate_Callable_fun_BNetResult_BSCreation
 
@@ -13443,12 +13443,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void std_allocator_deallocate_Callable_fun_int(void*, void* block)
+void std_allocator_deallocate_Callable_fun_int(void*, void* _Ptr)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, _Ptr, false);
 }
 }   // namespace ns_std_allocator_deallocate_Callable_fun_int
 
@@ -13462,12 +13462,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void std_allocator_deallocate_Callable_fun_char(void*, void* block)
+void std_allocator_deallocate_Callable_fun_char(void*, void* _Ptr)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, _Ptr, false);
 }
 }   // namespace ns_std_allocator_deallocate_Callable_fun_char
 

@@ -210,7 +210,7 @@ struct ImageSpaceEffectBlurCS {
     int iBlurHeight;
 };
 
-void ImageSpaceEffectBlurCS_SetBlurHeight(ImageSpaceEffectBlurCS* self, int v) { self->iBlurHeight = v; }
+void ImageSpaceEffectBlurCS_SetBlurHeight(ImageSpaceEffectBlurCS* self, int aiHeight) { self->iBlurHeight = aiHeight; }
 }   // namespace ns_ImageSpaceEffectBlurCS_SetBlurHeight
 
 // @f4 0x1428d3750
@@ -220,7 +220,7 @@ struct ImageSpaceEffectBlurCS {
     int iBlurWidth;
 };
 
-void ImageSpaceEffectBlurCS_SetBlurWidth(ImageSpaceEffectBlurCS* self, int v) { self->iBlurWidth = v; }
+void ImageSpaceEffectBlurCS_SetBlurWidth(ImageSpaceEffectBlurCS* self, int aiWidth) { self->iBlurWidth = aiWidth; }
 }   // namespace ns_ImageSpaceEffectBlurCS_SetBlurWidth
 
 // @f4 0x1428d3760
@@ -230,7 +230,7 @@ struct ImageSpaceEffectBlurCS {
     unsigned char bBrightPass;
 };
 
-void ImageSpaceEffectBlurCS_SetBrightPass(ImageSpaceEffectBlurCS* self, bool v) { self->bBrightPass = v; }
+void ImageSpaceEffectBlurCS_SetBrightPass(ImageSpaceEffectBlurCS* self, bool abBrightPass) { self->bBrightPass = abBrightPass; }
 }   // namespace ns_ImageSpaceEffectBlurCS_SetBrightPass
 
 // @f4 0x1428d3770
@@ -240,7 +240,7 @@ struct ImageSpaceEffectBlurCS {
     unsigned char bHDRPass;
 };
 
-void ImageSpaceEffectBlurCS_SetHDRPass(ImageSpaceEffectBlurCS* self, bool v) { self->bHDRPass = v; }
+void ImageSpaceEffectBlurCS_SetHDRPass(ImageSpaceEffectBlurCS* self, bool abHDRPass) { self->bHDRPass = abHDRPass; }
 }   // namespace ns_ImageSpaceEffectBlurCS_SetHDRPass
 
 // @f4 0x1428d3780
@@ -250,5 +250,5 @@ struct ImageSpaceEffectBlurCS {
     int iRadius;
 };
 
-void ImageSpaceEffectBlurCS_SetRadius(ImageSpaceEffectBlurCS* self, int v) { self->iRadius = v; }
+void ImageSpaceEffectBlurCS_SetRadius(ImageSpaceEffectBlurCS* self, int aiRadius) { self->iRadius = aiRadius; }
 }   // namespace ns_ImageSpaceEffectBlurCS_SetRadius

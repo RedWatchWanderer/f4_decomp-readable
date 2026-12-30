@@ -188,9 +188,9 @@ struct LocalHkRefPtr {
 };
 
 // src: reasoned name (stores a reference-counted pointer at an index)
-void SetHavokReference(LocalHkRefPtr* references, int index, hkReferencedObject* pointer)
+void SetHavokReference(LocalHkRefPtr* references, int type, hkReferencedObject* dispatcher)
 {
-    references[index] = pointer;
+    references[type] = dispatcher;
 }
 }   // namespace ns_hkPrimaryCommandDispatcher_registerDispatcher
 
@@ -217,9 +217,9 @@ struct hkPrimaryCommandDispatcher {
 };
 
 // src: reasoned; passes the message to slot 4 of the handler its kind selects. Name unknown.
-void* hkPrimaryCommandDispatcher::exec(const Message* message) const
+void* hkPrimaryCommandDispatcher::exec(const Message* command) const
 {
-    return handlers[message->kind]->Slot04(message);
+    return handlers[command->kind]->Slot04(command);
 }
 }   // namespace ns_hkPrimaryCommandDispatcher_exec
 
@@ -247,9 +247,9 @@ struct hkPrimaryCommandDispatcher {
 };
 
 // src: reasoned; passes the message to slot 5 of the handler its kind selects. Name unknown.
-void* hkPrimaryCommandDispatcher::print(const Message* message) const
+void* hkPrimaryCommandDispatcher::print(const Message* command) const
 {
-    return handlers[message->kind]->Slot05(message);
+    return handlers[command->kind]->Slot05(command);
 }
 }   // namespace ns_hkPrimaryCommandDispatcher_print
 
@@ -421,13 +421,13 @@ struct Buffer {
 };
 
 // src: reasoned; the next free spot in the inline 0xfe0-byte block, or hkBlockStreamBase_Writer_allocateAndAccessNewBlock when it would overflow. Name unknown.
-void* hkBlockStream_Writer_reserve(Buffer* buffer, int size)
+void* hkBlockStream_Writer_reserve(Buffer* buffer, int numBytes)
 {
     long long used = buffer->used;
-    if ((int)used + size <= 0xfe0) {
+    if ((int)used + numBytes <= 0xfe0) {
         return buffer->data + 0x20 + used;
     }
-    return hkBlockStreamBase_Writer_allocateAndAccessNewBlock(buffer, size);
+    return hkBlockStreamBase_Writer_allocateAndAccessNewBlock(buffer, numBytes);
 }
 }   // namespace ns_hkBlockStream_Writer_reserve
 

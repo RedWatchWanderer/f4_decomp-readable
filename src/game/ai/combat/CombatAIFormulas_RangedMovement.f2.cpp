@@ -239,23 +239,23 @@ public:
 };
 
 // Works out the height range from the holder's data and the point's height, then clamps it to the limit.
-void Actor::CombatAIFormulas_CalcActiveOptimalRanges(const NiPoint3* point, CombatRange* range)
+void Actor::CombatAIFormulas_CalcActiveOptimalRanges(const NiPoint3* arTargetLocation, CombatRange* arOptimalRange)
 {
     if (pCombatController) {
         CombatInventory* data = pCombatController->pCombatInventory;
         float low = CombatAIFormulas_Interpolate_3(CombatAIFormulas_CalcOffensiveMultOffset(), fCombatOptimalActiveMinimumRangeMin_uValue_str, fCombatOptimalActiveMinimumRangeMid_uValue_str, fCombatOptimalActiveMinimumRangeMax_uValue_str);
         low = Unknown_Max(low, Unknown_Max(fCombatOptimalActiveRangeActorOffset_uValue_str + data->fActorExtents, data->fActorCollisionExtents));
         float top = Unknown_Max(data->fMaxRange - fCombatActiveOptimalRangeMaxRangeOffset_uValue_str, data->fActorCollisionExtents);
-        low = Unknown_Max(low, (point->z - data_Location_z) * fCombatActiveOptimalRangeTargetHeightMult_uValue_str);
+        low = Unknown_Max(low, (arTargetLocation->z - data_Location_z) * fCombatActiveOptimalRangeTargetHeightMult_uValue_str);
         low = Unknown_Min(low, top);
         float high = Unknown_Min(fCombatOptimalActiveMaxRangeOffset_uValue_str + data->fOptimalMaxRange, fCombatOptimalActiveMaxRangeMax_uValue_str);
-        range->fMaxRange = high;
+        arOptimalRange->fMaxRange = high;
         float value = Unknown_Max(data->fOptimalMinRange - fCombatOptimalActiveMinRangeOffset_uValue_str - low, 0.0f) * fCombatOptimalActiveMinRangeMult_uValue_str + low;
         value = Unknown_Min(value, high);
-        range->fMinRange = value;
+        arOptimalRange->fMinRange = value;
         high = Unknown_Min(high, GetLimit());
-        range->fMaxRange = high;
-        range->fMinRange = Unknown_Min(value, high);
+        arOptimalRange->fMaxRange = high;
+        arOptimalRange->fMinRange = Unknown_Min(value, high);
     }
 }
 }   // namespace ns_CombatAIFormulas_CalcActiveOptimalRanges

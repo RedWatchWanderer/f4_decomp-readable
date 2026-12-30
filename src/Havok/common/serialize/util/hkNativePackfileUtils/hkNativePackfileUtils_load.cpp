@@ -68,63 +68,63 @@ struct OutPackfileBuf {
 
 extern "C" hkBuiltinTypeRegistry* hkSingleton_hkBuiltinTypeRegistry_s_instance;
 
-extern "C" void* hkNativePackfileUtils_load_2(const void* packfileData, int dataSize, OutPackfileBuf* outBuf, int outBufSize, const hkTypeInfoRegistry* typeReg) {
+extern "C" void* hkNativePackfileUtils_load_2(const void* packfileData, int packfileSize, OutPackfileBuf* outBuffer, int outBufferSize, const hkTypeInfoRegistry* userRegistry) {
     const hkPackfileHeader* header = (const hkPackfileHeader*)packfileData;
-    outBuf->m_magic = 0xd5109142;
+    outBuffer->m_magic = 0xd5109142;
 
-    new (&outBuf->m_sections) hkArray<hkPackfileSectionHeader>(
-        (hkPackfileSectionHeader*)((char*)outBuf + 0x30), header->m_numSections, header->m_numSections);
+    new (&outBuffer->m_sections) hkArray<hkPackfileSectionHeader>(
+        (hkPackfileSectionHeader*)((char*)outBuffer + 0x30), header->m_numSections, header->m_numSections);
 
     int offset = 0x30 + header->m_numSections * (int)sizeof(hkPackfileSectionHeader);
-    hkLocalArray<hkPackfileSectionHeader*> sections(header->m_numSections);
-    hkArray<hkPackfileSectionHeader>& secArr = outBuf->m_sections;
+    hkLocalArray<hkPackfileSectionHeader*> outSectionAddresses(header->m_numSections);
+    hkArray<hkPackfileSectionHeader>& secArr = outBuffer->m_sections;
     for (int i = 0; i < secArr.getSize(); ++i) {
-        sections.pushBack(&secArr[i]);
+        outSectionAddresses.pushBack(&secArr[i]);
     }
 
     for (int i = 0; i < header->m_numSections; ++i) {
         const hkPackfileSectionHeader* srcSh = hkPackfileHeader_getSectionHeader(header, packfileData, i);
         hkPackfileSectionHeader* dstSh = &secArr[i];
-        copySection(srcSh, dstSh, offset, packfileData, outBuf, dataSize, outBufSize);
+        copySection(srcSh, dstSh, offset, packfileData, outBuffer, packfileSize, outBufferSize);
         if (i == header->m_contentsSectionIndex) {
-            outBuf->m_contentsOffset = header->m_contentsSectionOffset + offset;
+            outBuffer->m_contentsOffset = header->m_contentsSectionOffset + offset;
         }
-        _applyLocalFixups(*srcSh, (int*)dstSh, offset, (char*)packfileData, (char*)outBuf);
+        _applyLocalFixups(*srcSh, (int*)dstSh, offset, (char*)packfileData, (char*)outBuffer);
         offset += dstSh->m_endOffset;
     }
 
     for (int i = 0; i < header->m_numSections; ++i) {
         const hkPackfileSectionHeader* srcSh = hkPackfileHeader_getSectionHeader(header, packfileData, i);
         if (srcSh->m_virtualFixupsOffset - srcSh->m_globalFixupsOffset) {
-            _applyGlobalFixups(*(hkPackfileSectionHeader*)srcSh, secArr[i], (char*)packfileData, (char*)outBuf, (hkPackfileSectionHeader***)&sections);
+            _applyGlobalFixups(*(hkPackfileSectionHeader*)srcSh, secArr[i], (char*)packfileData, (char*)outBuffer, (hkPackfileSectionHeader***)&outSectionAddresses);
         }
     }
 
-    new (&outBuf->m_objects) hkArray<PackfileObjectEntry>(
-        (PackfileObjectEntry*)((char*)outBuf + offset), 0, outBufSize - offset);
+    new (&outBuffer->m_objects) hkArray<PackfileObjectEntry>(
+        (PackfileObjectEntry*)((char*)outBuffer + offset), 0, outBufferSize - offset);
 
-    if (!typeReg) {
-        typeReg = hkSingleton_hkBuiltinTypeRegistry_s_instance->getLoadedObjectRegistry();
+    if (!userRegistry) {
+        userRegistry = hkSingleton_hkBuiltinTypeRegistry_s_instance->getLoadedObjectRegistry();
     }
     const hkClassNameRegistry* classReg = hkSingleton_hkBuiltinTypeRegistry_s_instance->getClassNameRegistry();
-    outBuf->m_pad28 = 0;
+    outBuffer->m_pad28 = 0;
 
-    hkArray<hkVariant> postFinish;
+    hkArray<hkVariant> postFinishObjects;
     for (int i = 0; i < header->m_numSections; ++i) {
         const hkPackfileSectionHeader* srcSh = hkPackfileHeader_getSectionHeader(header, packfileData, i);
         if (srcSh->m_exportsOffset - srcSh->m_virtualFixupsOffset) {
-            _applyVirtualFixups(*srcSh, secArr[i], (const char*)packfileData, (char*)outBuf,
-                                *(const hkArray<const hkPackfileSectionHeader*>*)&sections,
-                                &outBuf->m_objects, typeReg, classReg, postFinish);
+            _applyVirtualFixups(*srcSh, secArr[i], (const char*)packfileData, (char*)outBuffer,
+                                *(const hkArray<const hkPackfileSectionHeader*>*)&outSectionAddresses,
+                                &outBuffer->m_objects, userRegistry, classReg, postFinishObjects);
         }
     }
 
-    for (int i = 0; i < postFinish.getSize(); ++i) {
-        hkVariant v = postFinish[i];
+    for (int i = 0; i < postFinishObjects.getSize(); ++i) {
+        hkVariant v = postFinishObjects[i];
         const hkVariant* attr = v.m_class->getAttribute("hk.PostFinish");
         typedef void (*PostFinishFn)(void*);
         (*(PostFinishFn*)attr->m_object)(v.m_object);
     }
 
-    return (char*)outBuf + outBuf->m_contentsOffset;
+    return (char*)outBuffer + outBuffer->m_contentsOffset;
 }

@@ -166,20 +166,20 @@ void* BGSLensFlareSpriteData_LoadFrom(void*, void*);
 void* BSStreamer_ScrapAllocator_Allocate(void*, void*);
 void* BSStreamer_ScrapAllocator_Free(void*);
 
-int TESFile_GetChunkDataStructStream_BGSLensFlareSpriteData(TESFile* apArg1, void* apArg2)
+int TESFile_GetChunkDataStructStream_BGSLensFlareSpriteData(TESFile* apArg1, void* aStruct)
 {
-    StackObj20 tmp;
-    tmp.m8 = apArg1->m_actualChunkSize;
-    BSStreamer_ScrapAllocator_Allocate(&tmp, apArg2);
+    StackObj20 buffer;
+    buffer.m8 = apArg1->m_actualChunkSize;
+    BSStreamer_ScrapAllocator_Allocate(&buffer, aStruct);
     int value2 = apArg1->m_currentform_sFormVersion;
-    tmp.m10 = tmp.m0;
-    tmp.m18 = value2;
-    unsigned char result2 = TESFile_GetChunkData_uint(apArg1, tmp.m0, tmp.m8);
+    buffer.m10 = buffer.m0;
+    buffer.m18 = value2;
+    unsigned char result2 = TESFile_GetChunkData_uint(apArg1, buffer.m0, buffer.m8);
     if (result2 != 0)
     {
-        BGSLensFlareSpriteData_LoadFrom(apArg2, &tmp);
+        BGSLensFlareSpriteData_LoadFrom(aStruct, &buffer);
     }
-    BSStreamer_ScrapAllocator_Free(&tmp);
+    BSStreamer_ScrapAllocator_Free(&buffer);
     return result2;
 }
 }   // namespace ns_TESFile_GetChunkDataStructStream_BGSLensFlareSpriteData

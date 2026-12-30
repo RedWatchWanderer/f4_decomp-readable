@@ -1226,10 +1226,10 @@ public:
 };
 
 template <class T>
-void UsesBSGFXFunctionHandler::AddFunction(T& arOwner, void (T::*apFunction)(const Scaleform::GFx::FunctionHandler::Params&),
+void UsesBSGFXFunctionHandler::AddFunction(T& arOwner, void (T::*pMemberFunc)(const Scaleform::GFx::FunctionHandler::Params&),
                                            const BSFixedStringCS& arFuncName)
 {
-    BSGFxFunctionBase* pFunction = new BSTFunction<T>(&arOwner, apFunction, arFuncName);
+    BSGFxFunctionBase* pFunction = new BSTFunction<T>(&arOwner, pMemberFunc, arFuncName);
     pFunctionsA.Add(pFunction);
 }
 

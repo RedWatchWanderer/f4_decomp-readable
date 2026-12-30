@@ -61,10 +61,10 @@ private:
 };
 
 // src: PC_PDB_2019 0x1421ecf10
-void ResourceBinding::GetResourceData_Locked(ResourceBindData* result, unsigned int index) const
+void ResourceBinding::GetResourceData_Locked(ResourceBindData* pdata, unsigned int index) const
 {
     LockGuard guard(lock);
-    *result = index < resourceCount ? data[index] : ResourceBindData();
+    *pdata = index < resourceCount ? data[index] : ResourceBindData();
 }
 
 }

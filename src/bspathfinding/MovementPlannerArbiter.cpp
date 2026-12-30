@@ -358,11 +358,11 @@ struct IMovementControllerRegisterInterface {
 
 // src: RTTI (slot 4 of MovementPlannerArbiter's vtable); the function's name is not known. Keeps the registry it is given at +0x60 and
 // asks it (its second virtual function) for the interface IMovementPlannerSetArbitration_TypeString, stored at +0x18.
-void MovementPlannerArbiter_RegisterWithController(MovementPlannerArbiter* object, IMovementControllerRegisterInterface& registry)
+void MovementPlannerArbiter_RegisterWithController(MovementPlannerArbiter* object, IMovementControllerRegisterInterface& arRegisterInterface)
 {
     char* bytes = reinterpret_cast<char*>(object);
-    *reinterpret_cast<IMovementControllerRegisterInterface**>(bytes + 0x60) = &registry;
-    registry.Find(&IMovementPlannerSetArbitration_TypeString, bytes + 0x18);
+    *reinterpret_cast<IMovementControllerRegisterInterface**>(bytes + 0x60) = &arRegisterInterface;
+    arRegisterInterface.Find(&IMovementPlannerSetArbitration_TypeString, bytes + 0x18);
 }
 }   // namespace ns_MovementPlannerArbiter_RegisterWithController
 
@@ -400,9 +400,9 @@ void MovementPlannerArbiter_UpdateSmallDelta_MovementPlannerUpdateDataSmallDelta
 
 // src: RTTI (slot 8 of MovementPlannerArbiter's vtable); the function's name is not known. Hands the two parts of the
 // record it is given (at +0x8 and +0x10) on to MovementPlannerArbiter_UpdateSmallDelta_MovementPlannerUpdateDataSmallDelta.
-void MovementPlannerArbiter_UpdateSmallDelta_MovementUpdateDataSmallDelta(MovementPlannerArbiter* object, char* record)
+void MovementPlannerArbiter_UpdateSmallDelta_MovementUpdateDataSmallDelta(MovementPlannerArbiter* object, char* arUpdateData)
 {
-    MovementPlannerArbiter_UpdateSmallDelta_MovementPlannerUpdateDataSmallDelta(object, record + 0x8, record + 0x10);
+    MovementPlannerArbiter_UpdateSmallDelta_MovementPlannerUpdateDataSmallDelta(object, arUpdateData + 0x8, arUpdateData + 0x10);
 }
 }   // namespace ns_MovementPlannerArbiter_UpdateSmallDelta_MovementUpdateDataSmallDelta
 
@@ -453,14 +453,14 @@ public:
     PlannerArray planners;    // 0x30
 };
 
-void MovementPlannerArbiter::MovementPlannerArbiter_UpdateLargeDelta(MovementUpdateDataLargeDelta& input)
+void MovementPlannerArbiter::MovementPlannerArbiter_UpdateLargeDelta(MovementUpdateDataLargeDelta& arUpdateData)
 {
     if (!planners.empty())
     {
         Planner** it = planners.begin();
         Planner** last = planners.end();
         for (; it != last; ++it)
-            (*it)->Plan(input.data);
+            (*it)->Plan(arUpdateData.data);
     }
 }
 }   // namespace ns_MovementPlannerArbiter_UpdateLargeDelta
@@ -565,9 +565,9 @@ struct MovementPlannerArbiter {
     BSTArrayBase base;
 };
 
-bool MovementPlannerArbiter_RemoveAgent(MovementPlannerArbiter* obj, Holder** h) {
+bool MovementPlannerArbiter_RemoveAgent(MovementPlannerArbiter* obj, Holder** aspAgent) {
     bool ok = false;
-    Holder* p = *h;
+    Holder* p = *aspAgent;
     if (p) {
         void* key = p->GetKey(obj->GetId());
         ok = (key != 0);
@@ -672,10 +672,10 @@ public:
     RefCounted* target;   // 0x38
 };
 
-void MovementPlannerArbiter::SetAngleArbitration(RefCounted* const& object)
+void MovementPlannerArbiter::SetAngleArbitration(RefCounted* const& aspAngleArbitration)
 {
     RefCounted* old = target;
-    RefCounted* incoming = object;
+    RefCounted* incoming = aspAngleArbitration;
     if (incoming != old)
     {
         if (incoming)
@@ -698,9 +698,9 @@ struct Counted {
 
 // src: RTTI (slot 3 of MovementPlannerArbiter's vtable); the function's name is not known. Stores the reference-counted
 // pointer it is given at +0x40, taking a reference on it and releasing the old one.
-void MovementPlannerArbiter_SetMovementParametersArbitration(MovementPlannerArbiter* object, Counted* const* source)
+void MovementPlannerArbiter_SetMovementParametersArbitration(MovementPlannerArbiter* object, Counted* const* aspMovementParametersArbitration)
 {
-    Counted* incoming = *source;
+    Counted* incoming = *aspMovementParametersArbitration;
     Counted*& slot = *reinterpret_cast<Counted**>(reinterpret_cast<char*>(object) + 0x40);
     Counted* old = slot;
     if (incoming != old) {
@@ -765,11 +765,11 @@ struct BSPathingStreamWrite {
 
 // src: RTTI (slot 13 of MovementPlannerArbiter's vtable); the function's name is not known. Writes the flag at +0x24
 // and the float at +0x20 to the stream.
-void MovementPlannerArbiter_SaveGame(const MovementPlannerArbiter* object, BSPathingStreamWrite& stream)
+void MovementPlannerArbiter_SaveGame(const MovementPlannerArbiter* object, BSPathingStreamWrite& arStream)
 {
     const char* bytes = reinterpret_cast<const char*>(object);
-    stream.WriteFlag(*reinterpret_cast<const bool*>(bytes + 0x24));
-    stream.WriteFloat(*reinterpret_cast<const float*>(bytes + 0x20));
+    arStream.WriteFlag(*reinterpret_cast<const bool*>(bytes + 0x24));
+    arStream.WriteFloat(*reinterpret_cast<const float*>(bytes + 0x20));
 }
 }   // namespace ns_MovementPlannerArbiter_SaveGame
 
@@ -901,7 +901,7 @@ struct MovementPlannerAgentReturnDataSmallDelta
 };
 
 // Resets the node: default position, zeroed counts and pointers, then stores the two given pointers.
-MovementPlannerAgentReturnDataSmallDelta* MovementPlannerAgentReturnDataSmallDelta::MovementPlannerAgentReturnDataSmallDelta_ctor(void* firstValue, void* secondValue)
+MovementPlannerAgentReturnDataSmallDelta* MovementPlannerAgentReturnDataSmallDelta::MovementPlannerAgentReturnDataSmallDelta_ctor(void* arMovingSphereObstacles, void* arPolygonObstacles)
 {
     Translation_fWeight = 0;
     position.x = NiPoint3_ZERO;
@@ -915,8 +915,8 @@ MovementPlannerAgentReturnDataSmallDelta* MovementPlannerAgentReturnDataSmallDel
     unk68 = 0;
     unk70 = 0;
     bValidActionData = 0;
-    rMovingSphereObstacles = firstValue;
-    rPolygonObstacles = secondValue;
+    rMovingSphereObstacles = arMovingSphereObstacles;
+    rPolygonObstacles = arPolygonObstacles;
     return this;
 }
 }   // namespace ns_MovementPlannerAgentReturnDataSmallDelta_ctor
@@ -1147,14 +1147,14 @@ struct DirectionalProbe
     bool CheckVelocityAgainstObstacles(void* target, const ProbeDirection* probe, float radius, bool exact, float* distance);
 };
 
-bool DirectionalProbe::CheckVelocityAgainstObstacles(void* target, const ProbeDirection* probe, float radius, bool exact, float* distance)
+bool DirectionalProbe::CheckVelocityAgainstObstacles(void* arLocation, const ProbeDirection* arSample, float afTimeToStop, bool abMovingOnly, float* arfInOutMinTOI)
 {
-    NiPoint3 direction = NiPoint3(sinf(probe->heading), cosf(probe->heading), 0.0f) * probe->length;
-    *distance = FLT_MAX;
-    bool result = MovementPlannerArbiter_CheckVelocityAgainstMovingSpheres(target, direction, exact, distance);
-    if (probe->checkSecondary)
+    NiPoint3 velocity = NiPoint3(sinf(arSample->heading), cosf(arSample->heading), 0.0f) * arSample->length;
+    *arfInOutMinTOI = FLT_MAX;
+    bool result = MovementPlannerArbiter_CheckVelocityAgainstMovingSpheres(arLocation, velocity, abMovingOnly, arfInOutMinTOI);
+    if (arSample->checkSecondary)
     {
-        if (!secondary.CheckVelocityAgainstPolygons(target, direction, radius, distance))
+        if (!secondary.CheckVelocityAgainstPolygons(arLocation, velocity, afTimeToStop, arfInOutMinTOI))
             result = false;
     }
     return result;
@@ -1218,7 +1218,7 @@ static __forceinline void Help_2(Object2*& item, void* apArg2, void* apArg3)
     (&item->m60)[0] = 0;
 }
 
-uint32_t BSTArray_Add_MovementPlannerAgentReturnDataSmallDelta(Object* apArg1, void* apArg2, void* apArg3)
+uint32_t BSTArray_Add_MovementPlannerAgentReturnDataSmallDelta(Object* apArg1, void* aP0, void* aP1)
 {
     uint32_t result;
 
@@ -1246,8 +1246,8 @@ uint32_t BSTArray_Add_MovementPlannerAgentReturnDataSmallDelta(Object* apArg1, v
             (&item->m40)[0] = 0;
             {
                   Object2*& item_in1 = item;
-                  void* apArg2_in1 = apArg2;
-                  void* apArg3_in1 = apArg3;
+                  void* apArg2_in1 = aP0;
+                  void* apArg3_in1 = aP1;
                   (&item_in1->m50)[0] = apArg2_in1;
                   (&item_in1->m58)[0] = apArg3_in1;
                   (&item_in1->m60)[0] = 0;
@@ -1351,12 +1351,12 @@ struct ObjectArray : BSTArrayHeapAllocator, BSTArrayBase
 };
 
 // Index of the first slot holding object, or 0xffffffff.
-uint32_t ObjectArray::Find_IMovementPlannerAgent_BSTArrayHeapAllocator_IMovementPlannerAgent(TrackedObject* const& object) const
+uint32_t ObjectArray::Find_IMovementPlannerAgent_BSTArrayHeapAllocator_IMovementPlannerAgent(TrackedObject* const& arValue) const
 {
     uint32_t index = 0xffffffff;
     for (uint32_t i = 0; i < size && index == 0xffffffff; ++i)
     {
-        if (items()[i] == object)
+        if (items()[i] == arValue)
             index = i;
     }
     return index;
@@ -1496,14 +1496,14 @@ void MovementArbiter_RegisterSaveType(bool flag, void* manager);
 
 // Constructs the creator: registers it with the factory manager
 // under the factory vtable, then switches to the creator's own vtable and finishes the registration.
-CreatorObject* AutoRegisterMovementArbiterCreator_MovementPlannerArbiter_ctor(CreatorObject* object, void* manager, bool flag)
+CreatorObject* AutoRegisterMovementArbiterCreator_MovementPlannerArbiter_ctor(CreatorObject* object, void* arIdentifier, bool aucSaveType)
 {
     object->vtable = &AutoRegisterFactory_vftable_MovementPlannerArbiter;
     CreatorObject* self = object;
     FactoryBase* base = BSTSingletonImplicit_QInstance_MovementArbiter(object);
-    BSTScatterTableBase_SetAtImpl_MovementArbiter(&base->field_08, manager, &self);
+    BSTScatterTableBase_SetAtImpl_MovementArbiter(&base->field_08, arIdentifier, &self);
     object->vtable = &AutoRegisterMovementArbiterCreator_MovementPlannerArbiter_vftable;
-    MovementArbiter_RegisterSaveType(flag, manager);
+    MovementArbiter_RegisterSaveType(aucSaveType, arIdentifier);
     return object;
 }
 }   // namespace ns_AutoRegisterMovementArbiterCreator_MovementPlannerArbiter_ctor
@@ -1537,7 +1537,7 @@ struct BSTSmallArray {
     void* allocator;
 };
 
-extern "C" BSTSmallArray* BSTArray_VelocitySample_BSTSmallArrayHeapAllocator_120_ctor(BSTSmallArray* self, uint32_t count)
+extern "C" BSTSmallArray* BSTArray_VelocitySample_BSTSmallArrayHeapAllocator_120_ctor(BSTSmallArray* self, uint32_t aiReserveSize)
 {
     self->capacity = 0x80000000U;
     BSTArrayBase_ctor(reinterpret_cast<uint8_t*>(self) + 0x80);
@@ -1547,7 +1547,7 @@ extern "C" BSTSmallArray* BSTArray_VelocitySample_BSTSmallArrayHeapAllocator_120
     } functor;
     functor.vtable = &BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_120_vftable;
     functor.allocator = self;
-    BSTArrayBase_InitialReserve(reinterpret_cast<uint8_t*>(self) + 0x80, &functor, count, 0xC);
+    BSTArrayBase_InitialReserve(reinterpret_cast<uint8_t*>(self) + 0x80, &functor, aiReserveSize, 0xC);
     return self;
 }
 }   // namespace ns_BSTArray_VelocitySample_BSTSmallArrayHeapAllocator_120_ctor
@@ -1560,12 +1560,12 @@ extern bool BSTArrayBase_InitialReserve(BSTArrayBase*, void*, uint32_t, uint32_t
 extern void BSTAlignedScrapArrayAllocatorBase_ctor(void*);
 
 // src: REASONED initializes the array and reserves storage with the allocator identified by RTTI.
-uint8_t* InitializeAlignedScrapArrayFor80ByteEntries(uint8_t* fields, uint32_t count) {
+uint8_t* InitializeAlignedScrapArrayFor80ByteEntries(uint8_t* fields, uint32_t aiReserveSize) {
     BSTAlignedScrapArrayAllocatorBase_ctor(fields);
     BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x18);
     BSTArrayBase_ctor(entries);
     const void* callback[] = {BSTAlignedScrapArrayAllocator_AllocatorFunctor_vftable, fields};
-    BSTArrayBase_InitialReserve(entries, callback, count, 0x80);
+    BSTArrayBase_InitialReserve(entries, callback, aiReserveSize, 0x80);
     return fields;
 }
 }   // namespace ns_BSTArray_ctor_MovementPlannerAgentReturnDataSmallDelta
@@ -1585,7 +1585,7 @@ struct BSTSmallArray {
     void* allocator;
 };
 
-extern "C" BSTSmallArray* BSTSmallArray_VelocitySample_10_ctor(BSTSmallArray* self, uint32_t count)
+extern "C" BSTSmallArray* BSTSmallArray_VelocitySample_10_ctor(BSTSmallArray* self, uint32_t auiReserveSize)
 {
     self->capacity = 0x80000000U;
     BSTArrayBase_ctor(reinterpret_cast<uint8_t*>(self) + 0x80);
@@ -1595,7 +1595,7 @@ extern "C" BSTSmallArray* BSTSmallArray_VelocitySample_10_ctor(BSTSmallArray* se
     } functor;
     functor.vtable = &BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_120_vftable;
     functor.allocator = self;
-    BSTArrayBase_InitialReserve(reinterpret_cast<uint8_t*>(self) + 0x80, &functor, count, 0xC);
+    BSTArrayBase_InitialReserve(reinterpret_cast<uint8_t*>(self) + 0x80, &functor, auiReserveSize, 0xC);
     return self;
 }
 }   // namespace ns_BSTSmallArray_VelocitySample_10_ctor
@@ -1813,9 +1813,9 @@ struct SmartPointer {
 };
 
 // operator=: take a reference to the other pointer's object and release the old one.
-SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_MovementArbitrationScheme_IMovementParameters(const SmartPointer& other)
+SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_MovementArbitrationScheme_IMovementParameters(const SmartPointer& aRhs)
 {
-    RefCounted* newObject = other.object;
+    RefCounted* newObject = aRhs.object;
     RefCounted* oldObject = object;
     if (newObject != oldObject)
     {
@@ -1849,9 +1849,9 @@ struct SmartPointer {
 };
 
 // operator=: take a reference to the other pointer's object and release the old one.
-SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_MovementVector(const SmartPointer& other)
+SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_MovementVector(const SmartPointer& aRhs)
 {
-    RefCounted* newObject = other.object;
+    RefCounted* newObject = aRhs.object;
     RefCounted* oldObject = object;
     if (newObject != oldObject)
     {
@@ -1885,9 +1885,9 @@ struct SmartPointer {
 };
 
 // operator=: take a reference to the other pointer's object and release the old one.
-SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_NiPoint3(const SmartPointer& other)
+SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_NiPoint3(const SmartPointer& aRhs)
 {
-    RefCounted* newObject = other.object;
+    RefCounted* newObject = aRhs.object;
     RefCounted* oldObject = object;
     if (newObject != oldObject)
     {
@@ -2478,7 +2478,7 @@ public:
     BSTArrayBase base;    // 0x10
 };
 
-uint32_t BSTArray_IMovementPlannerAgent_BSTArrayHeapAllocator_Add(EntryArray* array, void* const& entry)
+uint32_t BSTArray_IMovementPlannerAgent_BSTArrayHeapAllocator_Add(EntryArray* array, void* const& aValue)
 {
     const uint32_t available = array->capacity;
     HeapAllocatorFunctor allocator(array);
@@ -2487,7 +2487,7 @@ uint32_t BSTArray_IMovementPlannerAgent_BSTArrayHeapAllocator_Add(EntryArray* ar
     {
         void** slot = static_cast<void**>(array->data) + index;
         if (slot)
-            *slot = entry;
+            *slot = aValue;
     }
     return index;
 }
@@ -2626,10 +2626,10 @@ struct IMovementPlannerAgentPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void IMovementPlannerAgentPtrArray::Clear(bool freeMemory)
+void IMovementPlannerAgentPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -2676,10 +2676,10 @@ struct SmallArray {
     BSTArrayBase              base;       // 80
 };
 
-void SmallArray::BSTArray_VelocitySample_BSTSmallArrayHeapAllocator_120_Clear(bool a_freeMemory)
+void SmallArray::BSTArray_VelocitySample_BSTSmallArrayHeapAllocator_120_Clear(bool abFreeMemory)
 {
     if (allocator.Data()) {
-        if (a_freeMemory) {
+        if (abFreeMemory) {
             allocator.BSTSmallArrayHeapAllocatorCore_Deallocate();
         }
         base.size = 0;
@@ -2893,21 +2893,21 @@ public:
     int32_t         offset;      // +0x14, byte offset into container->data
 };
 
-bool VisitReturnData::GetFirst(VisitOut* out)
+bool VisitReturnData::GetFirst(VisitOut* arRetModifier)
 {
     VisitContainer* c = container;
     bool empty = c->count == 0;
     if (!empty) {
         field10 = 0;
         VisitElement* e = (VisitElement*)(c->data + offset);
-        out->value = e->value;
+        arRetModifier->value = e->value;
         RefObject* pNew = e->object;
-        RefObject* pOld = out->object;
+        RefObject* pOld = arRetModifier->object;
         if (pNew != pOld) {
             if (pNew != nullptr) {
                 _InterlockedIncrement(&pNew->refCount);
             }
-            out->object = pNew;
+            arRetModifier->object = pNew;
             if (pOld != nullptr && _InterlockedDecrement(&pOld->refCount) == 0) {
                 delete pOld;
             }
@@ -2984,7 +2984,7 @@ struct Object
     int32_t index;
 };
 
-bool VisitReturnData_GetFirst_NiPoint3(Object* object, Values* output)
+bool VisitReturnData_GetFirst_NiPoint3(Object* object, Values* arRetModifier)
 {
     Source* source = object->source;
     bool empty = (source->count == 0);
@@ -2993,10 +2993,10 @@ bool VisitReturnData_GetFirst_NiPoint3(Object* object, Values* output)
         int32_t index = object->index;
         object->unknown010 = 0;
         const Values* values = (const Values*)(source->data + index);
-        output->unknown000 = values->unknown000;
-        output->unknown004 = values->unknown004;
-        output->unknown008 = values->unknown008;
-        output->unknown00c = values->unknown00c;
+        arRetModifier->unknown000 = values->unknown000;
+        arRetModifier->unknown004 = values->unknown004;
+        arRetModifier->unknown008 = values->unknown008;
+        arRetModifier->unknown00c = values->unknown00c;
     }
     return !empty;
 }
@@ -3067,15 +3067,15 @@ struct WeightedModifier
 };
 
 // src: PC_PDB_2019 0x14253eb90
-bool VisitReturnData_GetNext_BSTSmartPointer(VisitData* self, WeightedModifier* out)
+bool VisitReturnData_GetNext_BSTSmartPointer(VisitData* self, WeightedModifier* arRetModifier)
 {
 	++self->index;
 	bool b = self->arr->count > self->index;
 	if (b)
 	{
 		Delta* d = (Delta*)(self->arr->data + ((unsigned __int64)self->index << 7) + (unsigned __int64)(__int64)self->deltaOffset);
-		out->weight = d->weight;
-		out->value = d->value;
+		arRetModifier->weight = d->weight;
+		arRetModifier->value = d->value;
 	}
 	return b;
 }
@@ -3163,12 +3163,12 @@ public:
 
 // Steps to the next modifier and copies its weighted vector out; false past the end.
 template <>
-bool VisitReturnData<MovementVector, BSTAlignedScrapArrayAllocator<16>::Allocator>::GetNext(WeightedValue<MovementVector>& out)
+bool VisitReturnData<MovementVector, BSTAlignedScrapArrayAllocator<16>::Allocator>::GetNext(WeightedValue<MovementVector>& arRetModifier)
 {
     ++index;
     bool valid = array->size > index;
     if (valid)
-        out = array->GetData()[index].*member;
+        arRetModifier = array->GetData()[index].*member;
     return valid;
 }
 }   // namespace ns_VisitReturnData_GetNext_MovementVector
@@ -3214,9 +3214,9 @@ extern const void* const BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_120
 extern bool BSTArrayBase_InitialReserve(BSTArrayBase*, void*, uint32_t, uint32_t);
 
 // src: REASONED reserves the requested capacity using the allocator identified by RTTI.
-bool ReserveInlineArrayForCByteEntries(uint8_t* fields, uint32_t count) {
+bool ReserveInlineArrayForCByteEntries(uint8_t* fields, uint32_t aiReserveSize) {
     const void* callback[] = {BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_120_vftable, fields};
-    return BSTArrayBase_InitialReserve(reinterpret_cast<BSTArrayBase*>(fields + 0x80), callback, count, 0xc);
+    return BSTArrayBase_InitialReserve(reinterpret_cast<BSTArrayBase*>(fields + 0x80), callback, aiReserveSize, 0xc);
 }
 }   // namespace ns_BSTArray_VelocitySample_BSTSmallArrayHeapAllocator_120_InitialReserve
 
@@ -3226,9 +3226,9 @@ extern const void* const BSTAlignedScrapArrayAllocator_AllocatorFunctor_vftable[
 extern bool BSTArrayBase_InitialReserve(BSTArrayBase*, void*, uint32_t, uint32_t);
 
 // src: REASONED reserves the requested capacity using the allocator identified by RTTI.
-bool ReserveAlignedScrapArrayFor80ByteEntries(uint8_t* fields, uint32_t count) {
+bool ReserveAlignedScrapArrayFor80ByteEntries(uint8_t* fields, uint32_t aiReserveSize) {
     const void* callback[] = {BSTAlignedScrapArrayAllocator_AllocatorFunctor_vftable, fields};
-    return BSTArrayBase_InitialReserve(reinterpret_cast<BSTArrayBase*>(fields + 0x18), callback, count, 0x80);
+    return BSTArrayBase_InitialReserve(reinterpret_cast<BSTArrayBase*>(fields + 0x18), callback, aiReserveSize, 0x80);
 }
 }   // namespace ns_BSTArray_InitialReserve_MovementPlannerAgentReturnDataSmallDelta
 
@@ -3242,9 +3242,9 @@ struct IMovementPlannerAgentPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void IMovementPlannerAgentPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void IMovementPlannerAgentPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(IMovementPlannerAgent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(IMovementPlannerAgent*));
 }
 }   // namespace ns_BSTArray_IMovementPlannerAgent_BSTArrayHeapAllocator_MoveItems
 

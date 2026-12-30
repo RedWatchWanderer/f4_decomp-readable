@@ -204,10 +204,10 @@ struct Container_BSTArray_TESForm_BSTArrayHeapAllocator_ConditionalRemove_lambda
 void TESForm_AddCompileIndex(unsigned&,void*);void* BGSAudio_GetSoundDescriptor_uint(unsigned);
 struct TESObjectDOOR { char first[16];unsigned flags;char rest[0x104];void* sound1;void* sound2;void* sound3;void* p130;Container_BSTArray_TESForm_BSTArrayHeapAllocator_ConditionalRemove_lambda_2be1e6d6 links;
  bool IsDeleted()const{return(flags>>3)&1;}void* TESForm_GetFile(int);void TESForm_SetInitialized(bool);void TESObjectDOOR_InitItemImpl(); };
-void TESObjectDOOR::TESObjectDOOR_InitItemImpl(){Context context(0x62);if(!IsDeleted()){unsigned id=0;LinkFunctor_TESObjectDOOR_InitItemImpl linker={this,&id};links.BSTArray_TESForm_BSTArrayHeapAllocator_ConditionalRemove_lambda_2be1e6d6(&linker,true);
- id=(unsigned)(size_t)sound1;if(id){TESForm_AddCompileIndex(id,TESForm_GetFile(-1));sound1=BGSAudio_GetSoundDescriptor_uint(id);}
- id=(unsigned)(size_t)sound2;if(id){TESForm_AddCompileIndex(id,TESForm_GetFile(-1));sound2=BGSAudio_GetSoundDescriptor_uint(id);}
- id=(unsigned)(size_t)sound3;if(id){TESForm_AddCompileIndex(id,TESForm_GetFile(-1));sound3=BGSAudio_GetSoundDescriptor_uint(id);}
+void TESObjectDOOR::TESObjectDOOR_InitItemImpl(){Context context(0x62);if(!IsDeleted()){unsigned uitempint=0;LinkFunctor_TESObjectDOOR_InitItemImpl linker={this,&uitempint};links.BSTArray_TESForm_BSTArrayHeapAllocator_ConditionalRemove_lambda_2be1e6d6(&linker,true);
+ uitempint=(unsigned)(size_t)sound1;if(uitempint){TESForm_AddCompileIndex(uitempint,TESForm_GetFile(-1));sound1=BGSAudio_GetSoundDescriptor_uint(uitempint);}
+ uitempint=(unsigned)(size_t)sound2;if(uitempint){TESForm_AddCompileIndex(uitempint,TESForm_GetFile(-1));sound2=BGSAudio_GetSoundDescriptor_uint(uitempint);}
+ uitempint=(unsigned)(size_t)sound3;if(uitempint){TESForm_AddCompileIndex(uitempint,TESForm_GetFile(-1));sound3=BGSAudio_GetSoundDescriptor_uint(uitempint);}
  TESForm_SetInitialized(true);}}
 }   // namespace ns_TESObjectDOOR_InitItemImpl
 
@@ -973,13 +973,13 @@ bool TESObjectDOOR::Activate(TESObjectREFR* apItemActivated, TESObjectREFR* apAc
             NiTransform trans;
             NiTransform inv;
             trans.m_Translate = apItemActivated->data.Location - spotherdoor->data.Location;
-            NiMatrix3 rotparent;
-            spotherdoor->GetOrientation(rotparent);
-            NiMatrix3 rotinv;
-            rotparent.Inverse(rotinv);
             NiMatrix3 rot;
-            apItemActivated->GetOrientation(rot);
-            trans.m_Rotate = rotinv * rot;
+            spotherdoor->GetOrientation(rot);
+            NiMatrix3 rotinv;
+            rot.Inverse(rotinv);
+            NiMatrix3 rotparent;
+            apItemActivated->GetOrientation(rotparent);
+            trans.m_Rotate = rotinv * rotparent;
             trans.Invert(inv);
             NiTransform playertrans;
             pPlayer_2->GetTransform(playertrans);
@@ -3041,11 +3041,11 @@ int NiExtraDataContainer_FindIndex(NiExtraDataContainer* map, const void* key);
 void BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_Add_NiExtraData(NiExtraDataContainer* map, Entry* entry);
 void NiExtraDataContainer_CheckLargeSize(NiExtraDataContainer* map);
 
-Entry* NiExtraDataContainer::NiExtraDataContainer_GetOrCreate_lambda_8cce1953(const void* key)
+Entry* NiExtraDataContainer::NiExtraDataContainer_GetOrCreate_lambda_8cce1953(const void* arKey)
 {
     BSAutoWriteLock locker(&lock);
     Entry* result;
-    int index = NiExtraDataContainer_FindIndex(this, key);
+    int index = NiExtraDataContainer_FindIndex(this, arKey);
     if (index >= 0) {
         result = ExtraA_pBuffer[(uint32_t)index];
     } else {

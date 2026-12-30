@@ -141,17 +141,17 @@ extern "C" void BSFixedString_dtor(void*);
 extern "C" void BSScript_ICachedErrorMessage_ctor(void*) throw();
 extern "C" void BSScript_ICachedErrorMessage_dtor(void*);
 
-void GameScript_mem_Keyword_SendStoryEvent(Object2* apArg1, int apArg2, void* apArg3, void* apArg4, void* apArg5, void* apArg6, int apArg7, int apArg8)
+void GameScript_mem_Keyword_SendStoryEvent(Object2* apVM, int auiStackID, void* apSelf, void* apArg4, void* apArg5, void* apArg6, int apArg7, int arg5)
 {
     Object* global = BSTSingletonSDMBase_pinstanceS_BGSStoryTeller;
     void* arg4 = apArg4;
-    void* arg3 = apArg3;
-    int arg2 = apArg2;
-    Object2* arg1 = apArg1;
+    void* arg3 = apSelf;
+    int arg2 = auiStackID;
+    Object2* arg1 = apVM;
     if (global->md0 != 0)
     {
         unsigned char scriptEvent[12];
-        BGSScriptEvent_ctor(scriptEvent, arg3, arg4, apArg5, apArg6, apArg7, apArg8);
+        BGSScriptEvent_ctor(scriptEvent, arg3, arg4, apArg5, apArg6, apArg7, arg5);
         void* result2 = BSTSingletonImplicit_BGSStoryEventManager_QInstance();
         BGSStoryEventManager_AddEvent(result2, BGSScriptEvent_uiIndex, scriptEvent);
         return;
@@ -187,10 +187,10 @@ namespace ns_BGSBGSKeywordBindings_lambda_72a7cca9_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSBGSKeywordBindings_lambda_72a7cca9_operator_call(unsigned int* apValue, void** appObject)
+bool BGSBGSKeywordBindings_lambda_72a7cca9_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_BGSBGSKeywordBindings_lambda_72a7cca9_operator_call
@@ -200,10 +200,10 @@ namespace ns_BGSBGSKeywordBindings_lambda_a8dc0ae7_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSBGSKeywordBindings_lambda_a8dc0ae7_operator_call(unsigned int* apValue, void** appObject)
+bool BGSBGSKeywordBindings_lambda_a8dc0ae7_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_BGSBGSKeywordBindings_lambda_a8dc0ae7_operator_call
@@ -215,10 +215,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSBGSKeywordBindings_lambda_f43d32c9_operator_call(void* context, ManagedObject* const& object)
+bool BGSBGSKeywordBindings_lambda_f43d32c9_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -252,9 +252,9 @@ namespace ns_BGSBGSKeywordBindings_lambda_e1a8e113_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool BGSBGSKeywordBindings_lambda_e1a8e113_operator_call(void*, void** handle)
+bool BGSBGSKeywordBindings_lambda_e1a8e113_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSBGSKeywordBindings_lambda_e1a8e113_operator_call
@@ -264,9 +264,9 @@ namespace ns_BGSBGSKeywordBindings_lambda_e1a8e113_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
-bool BGSBGSKeywordBindings_lambda_e1a8e113_helper_func_cdecl(void* entry)
+bool BGSBGSKeywordBindings_lambda_e1a8e113_helper_func_cdecl(void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSBGSKeywordBindings_lambda_e1a8e113_helper_func_cdecl
@@ -318,12 +318,12 @@ void BSScript_NativeFunction5_ctor_BGSKeyword_bool_BGSLocation(BSScript::BGSKeyw
 namespace BSScript {
 
 // src: RTTI (BSScript::NativeLatentFunction5<BGSKeyword, bool, BGSLocation*, TESObjectREFR*, TESObjectREFR*, uint32_t, uint32_t> vtable); bool is script type 5
-BGSKeywordLatentNativeFunction5::BGSKeywordLatentNativeFunction5(const char* name, const char* className, Callback callback, TypeInfo extra)
+BGSKeywordLatentNativeFunction5::BGSKeywordLatentNativeFunction5(const char* asName, const char* asObjName, Callback apStub, TypeInfo apVM)
 {
-    BSScript_NativeFunction5_ctor_BGSKeyword_bool_BGSLocation(this, name, className, callback, extra);
+    BSScript_NativeFunction5_ctor_BGSKeyword_bool_BGSLocation(this, asName, asObjName, apStub, apVM);
     vtable = &BSScript_NativeLatentFunction5_vftable_BGSKeyword;
-    extra = TypeInfo(5); // the forwarded argument is dead here and holds the latent return type
-    latentReturnType = extra;
+    apVM = TypeInfo(5); // the forwarded argument is dead here and holds the latent return type
+    latentReturnType = apVM;
     isLatent = true;
 }
 }
@@ -412,12 +412,12 @@ extern "C" void BSScript_Variable_Cleanup(PapyrusVariable* variable);
 typedef void (*NativeFunction)(void* vm, uint32_t stackID, void* object, void* first, void* second, void* third, uint32_t fourth, uint32_t fifth);
 
 // src: reasoned name (unpacks the object, calls the native function pointer with 5 more arguments, then resets the result to none)
-bool CallNativeFunction(void* stack, NativeFunction function, void* first, void* second, void* third, uint32_t fourth, uint32_t fifth, void* vm, uint32_t stackID, PapyrusVariable* result)
+bool CallNativeFunction(void* arSelf, NativeFunction apStub, void* p1, void* p2, void* p3, uint32_t p4, uint32_t p5, void* apVM, uint32_t auiStackID, PapyrusVariable* arRetValue)
 {
     bool succeeded = true;
-    void* object = BSScript_TypeTraits_BGSKeyword_ExtractFromVariable_BGSActorBindings(stack, vm);
+    void* object = BSScript_TypeTraits_BGSKeyword_ExtractFromVariable_BGSActorBindings(arSelf, apVM);
     if (object)
-        function(vm, stackID, object, first, second, third, fourth, fifth);
+        apStub(apVM, auiStackID, object, p1, p2, p3, p4, p5);
     else
         succeeded = false;
     if (!(BSScript_Variable_QNoneValue_local_static_guard & 1)) {
@@ -429,12 +429,12 @@ bool CallNativeFunction(void* stack, NativeFunction function, void* first, void*
     }
     PapyrusVariable none;
     BSScript_Variable_Assign(&none, &BSScript_Variable_QNoneValue_noneVar);
-    uint64_t swapped = result->rawType;
-    result->rawType = none.rawType;
+    uint64_t swapped = arRetValue->rawType;
+    arRetValue->rawType = none.rawType;
     none.rawType = swapped;
     swapped = none.value;
-    none.value = result->value;
-    result->value = swapped;
+    none.value = arRetValue->value;
+    arRetValue->value = swapped;
     BSScript_Variable_Cleanup(&none);
     return succeeded;
 }
@@ -452,11 +452,11 @@ static inline bool IsObjectType(const void* var) {
 }
 
 // src: reasoned name (unpack Papyrus object variable to form pointer for form type 0x6b)
-void* UnpackScriptForm(const void* var) {
+void* UnpackScriptForm(const void* akVar) {
     void* result = 0;
-    bool valid = IsObjectType(var);
+    bool valid = IsObjectType(akVar);
     if (valid) {
-        void* obj = BSScript_Variable_AsObjectReference(var)->obj;
+        void* obj = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj) {
             valid = BSScript_Object_pHandlePolicy->IsHandleObjectAvailable(0x6bu, BSScript_Object_GetHandle(obj));
         } else {
@@ -464,7 +464,7 @@ void* UnpackScriptForm(const void* var) {
         }
     }
     if (valid) {
-        void* obj2 = BSScript_Variable_AsObjectReference(var)->obj;
+        void* obj2 = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj2) {
             uint64_t handle = BSScript_Object_GetHandle(obj2);
             if (BSScript_Object_pHandlePolicy->HandleIsType(handle)) {
@@ -942,11 +942,11 @@ extern "C" Mgr* BSScript_Object_pHandlePolicy;
 
 // Checks whether the entry passes slot validation via the manager callback.
 // src: reasoned name
-bool __fastcall CheckSlot(void* obj) {
-    bool ok = (BSScript_TypeInfo_GetRawType(obj) == 1);
+bool __fastcall CheckSlot(void* akVar) {
+    bool ok = (BSScript_TypeInfo_GetRawType(akVar) == 1);
     const bool& cond = ok;
     if (cond) {
-        void* sub = *BSScript_Variable_AsObjectReference(obj);
+        void* sub = *BSScript_Variable_AsObjectReference(akVar);
         if (sub && BSScript_Object_pHandlePolicy->Check(0x6b, BSScript_Object_GetHandle(sub))) {
             return true;
         }

@@ -27,9 +27,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbCharacterControllerModifier(Object* apArg1)
+void cleanupLoadedObjecthkbCharacterControllerModifier(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkbCharacterControllerModifier
 
@@ -60,8 +60,8 @@ public:
 // Builds the modifier and yields its first word.
 void* getVtablehkbCharacterControllerModifier()
 {
-    hkbCharacterControllerModifier modifier(hkFinishLoadedObjectFlag(0));
-    return modifier.m_pFirst;
+    hkbCharacterControllerModifier u(hkFinishLoadedObjectFlag(0));
+    return u.m_pFirst;
 }
 }   // namespace ns_getVtablehkbCharacterControllerModifier
 

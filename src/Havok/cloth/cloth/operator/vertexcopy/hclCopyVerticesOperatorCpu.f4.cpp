@@ -73,15 +73,15 @@ private:
 };
 
 // src: PC_PDB_2019 0x141e27370
-hkResult hclCopyVerticesOperator::executeCpu(const hclBuffer& input, const hclBuffer& output) const
+hkResult hclCopyVerticesOperator::executeCpu(const hclBuffer& meshIn, const hclBuffer& meshOut) const
 {
     CopyVerticesTimer timer;
-    if (m_copyNormals && input.normals.data && output.normals.data) {
-        if (input.positions.isSimd() && input.normals.isSimd() && output.positions.isSimd() && output.normals.isSimd())
-            return _execute_simd_PN(input, output);
-        return _execute_float_PN(input, output);
+    if (m_copyNormals && meshIn.normals.data && meshOut.normals.data) {
+        if (meshIn.positions.isSimd() && meshIn.normals.isSimd() && meshOut.positions.isSimd() && meshOut.normals.isSimd())
+            return _execute_simd_PN(meshIn, meshOut);
+        return _execute_float_PN(meshIn, meshOut);
     }
-    if (input.positions.isSimd() && output.positions.isSimd())
-        return _execute_simd_P(input, output);
-    return _execute_float_P(input, output);
+    if (meshIn.positions.isSimd() && meshOut.positions.isSimd())
+        return _execute_simd_P(meshIn, meshOut);
+    return _execute_float_P(meshIn, meshOut);
 }

@@ -98,10 +98,10 @@ void BSShaderRenderTargets_Create() {
         t.copyable = 0;
         t.Create(1);
         t.dynamicResolution = false;
-        DepthTarget d(width, height, 0, 1, 0, 1, 0);
-        d.Create(4, 0);
-        d.unk15 = 1;
-        d.Create(1);
+        DepthTarget dsprop(width, height, 0, 1, 0, 1, 0);
+        dsprop.Create(4, 0);
+        dsprop.unk15 = 1;
+        dsprop.Create(1);
     }
     {
         ColorTarget t(width, height, 10, 0, 0, 0, 0, -1, 0, false);
@@ -110,14 +110,14 @@ void BSShaderRenderTargets_Create() {
     }
     {
         ColorTarget t(width >> 1ull, height >> 1ull, 29, 0, 0, 0, 0, -1, 0, false);
-        ColorTarget n(width >> 1ull, height >> 1ull, 34, 0, 0, 0, 0, -1, 0, false);
+        ColorTarget prop3(width >> 1ull, height >> 1ull, 34, 0, 0, 0, 0, -1, 0, false);
         ColorTarget s(width >> 1ull, height >> 1ull, 41, 0, 0, 0, 0, -1, 0, false);
-        DepthTarget d(width >> 1ull, height >> 1ull, 0, 1, 0, 1, 0);
+        DepthTarget dsprop(width >> 1ull, height >> 1ull, 0, 1, 0, 1, 0);
         t.Create(5);
         t.Create(6, 0);
         t.Create(7);
-        n.Create(4);
-        d.Create(2, 0);
+        prop3.Create(4);
+        dsprop.Create(2, 0);
         s.Create(8);
     }
     {
@@ -197,16 +197,16 @@ void BSShaderRenderTargets_Create() {
         t.Create(23, 0);
     }
     {
-        DepthTarget d(width / 2, height / 2, 0, 1, 0, 1, 0);
-        d.Create(11, 0);
+        DepthTarget dsprop(width / 2, height / 2, 0, 1, 0, 1, 0);
+        dsprop.Create(11, 0);
     }
     {
         ColorTarget t(512, 512, 61, 0, 0, 0, 0, -1, 0, true);
         t.Create(86, 0);
     }
     {
-        DepthTarget d(512, 512, 0, 1, 0, 0, 1);
-        d.Create(8);
+        DepthTarget dsprop(512, 512, 0, 1, 0, 0, 1);
+        dsprop.Create(8);
     }
     {
         ColorTarget t(width / 4, height / 4, 24, 0, 1, 0, 0, -1, 0, false);
@@ -274,8 +274,8 @@ void BSShaderRenderTargets_Create() {
         t.Create(61);
     }
     {
-        DepthTarget d(uPipboyTargetWidth_uValue_str, uPipboyTargetHeight_uValue_str, 0, 1, 0, 1, 1);
-        d.Create(3, 0);
+        DepthTarget dsprop(uPipboyTargetWidth_uValue_str, uPipboyTargetHeight_uValue_str, 0, 1, 0, 1, 1);
+        dsprop.Create(3, 0);
     }
     {
         ColorTarget t(1024, 1024, 28, 0, 0, 1, 0, -1, 0, true);
@@ -301,10 +301,10 @@ void BSShaderRenderTargets_Create() {
         }
     }
     {
-        DepthTarget d(iShadowMapResolution_uValue_str, iShadowMapResolution_uValue_str, 0, 1, 1, 0, 1);
-        d.Create(5);
-        d.arraySize = BSShadowDirectionalLight_Compute_iDirShadowSplits_uValue_str;
-        d.Create(6);
+        DepthTarget dsprop(iShadowMapResolution_uValue_str, iShadowMapResolution_uValue_str, 0, 1, 1, 0, 1);
+        dsprop.Create(5);
+        dsprop.arraySize = BSShadowDirectionalLight_Compute_iDirShadowSplits_uValue_str;
+        dsprop.Create(6);
     }
     {
         ColorTarget t(512, 512, 10, 0, 0, 0, 0, -1, 0, true);
@@ -316,8 +316,8 @@ void BSShaderRenderTargets_Create() {
         BSGraphics_RenderTargetManager_CreateCubeMapRenderTarget(&BSGraphics_gRenderTargetManager, 0, &c, 1);
     }
     {
-        DepthTarget d(512, 512, 0, 1, 0, 1, 0);
-        d.Create(7, 0);
+        DepthTarget dsprop(512, 512, 0, 1, 0, 1, 0);
+        dsprop.Create(7, 0);
     }
     for (unsigned slot = 70; width > 1 || height > 1; ++slot) {
         if (width % 4 == 0)
@@ -344,11 +344,11 @@ void BSShaderRenderTargets_Create() {
         }
     }
     if (bNVGodraysEnable_uValue_str) {
-        unsigned quality;
-        unsigned format;
-        NVGodrays_GetBufferProperties(&quality, &format);
-        DepthTarget d(1, 1, format, 1, 0, 1, 0);
-        d.Create(10);
+        unsigned godrays_downsample_steps;
+        unsigned godrays_msaa_samples;
+        NVGodrays_GetBufferProperties(&godrays_downsample_steps, &godrays_msaa_samples);
+        DepthTarget dsprop(1, 1, godrays_msaa_samples, 1, 0, 1, 0);
+        dsprop.Create(10);
     }
 }
 }   // namespace ns_BSShaderRenderTargets_Create
@@ -358,10 +358,10 @@ namespace ns_BSShaderRenderTargets_lambda_c92cf1b4_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
-bool BSShaderRenderTargets_lambda_c92cf1b4_operator_call(unsigned int* apValue, void** appObject)
+bool BSShaderRenderTargets_lambda_c92cf1b4_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_BSShaderRenderTargets_lambda_c92cf1b4_operator_call
@@ -372,9 +372,9 @@ namespace ns_BSShaderRenderTargets_lambda_d5f144a1_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool BSShaderRenderTargets_lambda_d5f144a1_operator_call(void*, void** handle)
+bool BSShaderRenderTargets_lambda_d5f144a1_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
     return true;
 }
 }   // namespace ns_BSShaderRenderTargets_lambda_d5f144a1_operator_call

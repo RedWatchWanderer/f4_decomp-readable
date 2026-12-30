@@ -375,14 +375,14 @@ protected:
 void NiExtraDataContainer::SaveBinary(NiStream& arStream)
 {
     BSAutoReadLock kLocker(&kLock);
-    unsigned int uiCount = 0;
+    unsigned int uistream = 0;
     for (BSTArray<NiExtraData*>::iterator it = kExtraData.begin(), itEnd = kExtraData.end(); it != itEnd; ++it)
     {
         if ((*it)->IsStreamable())
-            ++uiCount;
+            ++uistream;
     }
-    arStream.pOStr->BinaryWrite(&uiCount, sizeof(uiCount));
-    if (uiCount)
+    arStream.pOStr->BinaryWrite(&uistream, sizeof(uistream));
+    if (uistream)
     {
         for (BSTArray<NiExtraData*>::iterator it = kExtraData.begin(), itEnd = kExtraData.end(); it != itEnd; ++it)
         {

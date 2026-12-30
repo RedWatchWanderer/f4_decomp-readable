@@ -83,24 +83,24 @@ private:
 };
 
 // src: PC_PDB_2019 0x14126f930
-void FavoritesManager::HandleEvent(const ButtonEvent* event)
+void FavoritesManager::HandleEvent(const ButtonEvent* apEvent)
 {
-    if (event->IsUp()) {
-        if (GetQuickkeyIndexFromString(event->QUserEvent()) != kInvalidSlot) {
-            if (!UseQuickkeyItem(GetQuickkeyIndexFromString(event->QUserEvent())))
+    if (apEvent->IsUp()) {
+        if (GetQuickkeyIndexFromString(apEvent->QUserEvent()) != kInvalidSlot) {
+            if (!UseQuickkeyItem(GetQuickkeyIndexFromString(apEvent->QUserEvent())))
                 UIUtils::PlayMenuSound("UIMenuCancel");
         } else {
             FAVORITE_SLOT slot = kInvalidSlot;
-            if (event->QUserEvent() == UserEvents::QQuickkeyUp())
+            if (apEvent->QUserEvent() == UserEvents::QQuickkeyUp())
                 slot = kUp;
-            else if (event->QUserEvent() == UserEvents::QQuickkeyDown())
+            else if (apEvent->QUserEvent() == UserEvents::QQuickkeyDown())
                 slot = kDown;
-            else if (event->QUserEvent() == UserEvents::QQuickkeyLeft())
+            else if (apEvent->QUserEvent() == UserEvents::QQuickkeyLeft())
                 slot = kLeft;
-            else if (event->QUserEvent() == UserEvents::QQuickkeyRight())
+            else if (apEvent->QUserEvent() == UserEvents::QQuickkeyRight())
                 slot = kRight;
             BSUIMessageData::SendUIMessage(InterfaceStrings::QFavoritesMenu(), kShow, slot);
         }
     }
-    event->SetHandled();
+    apEvent->SetHandled();
 }

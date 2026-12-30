@@ -43,11 +43,11 @@ struct NiPSysTurbulenceFieldModifier
 
 bool NiPSysFieldModifier_IsEqual(NiPSysTurbulenceFieldModifier* self, NiPSysTurbulenceFieldModifier* other);
 
-bool NiPSysTurbulenceFieldModifier_IsEqual(NiPSysTurbulenceFieldModifier* self, NiPSysTurbulenceFieldModifier* other)
+bool NiPSysTurbulenceFieldModifier_IsEqual(NiPSysTurbulenceFieldModifier* self, NiPSysTurbulenceFieldModifier* pkObject)
 {
-    if (!NiPSysFieldModifier_IsEqual(self, other))
+    if (!NiPSysFieldModifier_IsEqual(self, pkObject))
         return false;
-    if (other->frequency != self->frequency)
+    if (pkObject->frequency != self->frequency)
         return false;
     return true;
 }

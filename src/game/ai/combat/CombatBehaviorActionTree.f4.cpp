@@ -328,14 +328,14 @@ Node* CombatBehaviorTree_CreateConditionalNode_CombatBehaviorEquipContext(Creato
 void CombatBehaviorTreeNode_AddChild(Node* node, Context* context);
 void CombatBehaviorTree_AddNode(Result* result, const char* name, Context* context);
 
-Result* CombatBehaviorTree_AddConditionalSequenceNode_CombatBehaviorEquipContext(Result* result, const char* name, Creator* creator, Context* context)
+Result* CombatBehaviorTree_AddConditionalSequenceNode_CombatBehaviorEquipContext(Result* result, const char* apName, Creator* arCondition, Context* apNode)
 {
-    Node* node = CombatBehaviorTree_CreateConditionalNode_CombatBehaviorEquipContext(creator, 0);
-    char text[0x104];
-    FormatTextBuffer(text, sizeof(text), str_ConditionalNode_s, name);
-    node->name.BSFixedString_operator_assign_2(BSFixedString(text));
-    CombatBehaviorTreeNode_AddChild(node, context);
-    CombatBehaviorTree_AddNode(result, name, context);
+    Node* node = CombatBehaviorTree_CreateConditionalNode_CombatBehaviorEquipContext(arCondition, 0);
+    char pname[0x104];
+    FormatTextBuffer(pname, sizeof(pname), str_ConditionalNode_s, apName);
+    node->name.BSFixedString_operator_assign_2(BSFixedString(pname));
+    CombatBehaviorTreeNode_AddChild(node, apNode);
+    CombatBehaviorTree_AddNode(result, apName, apNode);
     return result;
 }
 }   // namespace ns_CombatBehaviorTree_AddConditionalSequenceNode_CombatBehaviorEquipContext
@@ -374,7 +374,7 @@ void* CombatBehaviorTree_AddNode(void* result, const char* label, NodeBase* node
 int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
 
 // Builds a node, registers its name with the owner and wraps it in a labelled result.
-void* CombatBehaviorTree_AddValueNodeT_COMBAT_WEAPON_TYPE(void* result, const char* name, const NodeData* data, Owner* owner)
+void* CombatBehaviorTree_AddValueNodeT_COMBAT_WEAPON_TYPE(void* result, const char* apName, const NodeData* arValue, Owner* apNode)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -383,19 +383,19 @@ void* CombatBehaviorTree_AddValueNodeT_COMBAT_WEAPON_TYPE(void* result, const ch
     if (memory)
     {
         CombatBehaviorTreeNode_ctor(memory);
-        memory->owner = owner;
+        memory->owner = apNode;
         memory->vtable = &CombatBehaviorTreeValueNodeT_vftable_COMBAT_WEAPON_TYPE;
-        memory->data = *data;
+        memory->data = *arValue;
         node = memory;
     }
     else
     {
         node = 0;
     }
-    BSFixedString_operator_assign_2(owner->registry, BSFixedString(name));
-    char label[0x104];
-    FormatTextBuffer(label, sizeof(label), "ValueNode - %s", name);
-    CombatBehaviorTree_AddNode(result, label, node);
+    BSFixedString_operator_assign_2(apNode->registry, BSFixedString(apName));
+    char pname[0x104];
+    FormatTextBuffer(pname, sizeof(pname), "ValueNode - %s", apName);
+    CombatBehaviorTree_AddNode(result, pname, node);
     return result;
 }
 }   // namespace ns_CombatBehaviorTree_AddValueNodeT_COMBAT_WEAPON_TYPE
@@ -476,16 +476,16 @@ TreeNodeResult CombatBehaviorTree_AddNode(const char* a_name, CombatBehaviorTree
 
 // Creates a value node over a child: the child takes the given name, the value node is named "ValueNode - <name>",
 // and the result for the value node is returned.
-TreeNodeResult CombatBehaviorTree_AddValueNodeT_unsigned_int_COMBAT_WEAPON_TYPE(const char* a_name, const WeaponTypeConstantExpression* a_expression, CombatBehaviorTreeNode* a_child)
+TreeNodeResult CombatBehaviorTree_AddValueNodeT_unsigned_int_COMBAT_WEAPON_TYPE(const char* apName, const WeaponTypeConstantExpression* arValue, CombatBehaviorTreeNode* apNode)
 {
 	if (MemoryManager_Instance_uiinitFence != 2)
 		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	WeaponTypeConstantValueNode* node = new (MemoryManager_Instance_cbuffer.Allocate(sizeof(WeaponTypeConstantValueNode), 0, false)) WeaponTypeConstantValueNode(a_child, *a_expression);
+	WeaponTypeConstantValueNode* node = new (MemoryManager_Instance_cbuffer.Allocate(sizeof(WeaponTypeConstantValueNode), 0, false)) WeaponTypeConstantValueNode(apNode, *arValue);
 
-	a_child->m_name.BSFixedString_operator_assign_2(BSFixedString(a_name));
-	char buffer[260];
-	FormatTextBuffer(buffer, 260, "ValueNode - %s", a_name);
-	return CombatBehaviorTree_AddNode(buffer, node);
+	apNode->m_name.BSFixedString_operator_assign_2(BSFixedString(apName));
+	char pname[260];
+	FormatTextBuffer(pname, 260, "ValueNode - %s", apName);
+	return CombatBehaviorTree_AddNode(pname, node);
 }
 }   // namespace ns_CombatBehaviorTree_AddValueNodeT_unsigned_int_COMBAT_WEAPON_TYPE
 
@@ -898,7 +898,7 @@ public:
 // src: PC_PDB_2019 0x1410df830
 template <>
 void CombatBehaviorTreeCreateContextNode<CombatBehaviorEquipContext>::LoadGame(
-    CombatBehaviorThread* apThread, BGSLoadFormBuffer* apBuffer) const
+    CombatBehaviorThread* apThread, BGSLoadFormBuffer* apLoadGameBuffer) const
 {
     uint32_t uiBBSize = (GetSingletonArray()->uiDataSize + 3) & ~3U;
     uint32_t uiOldOff = apThread->Stack.uiSize;
@@ -907,7 +907,7 @@ void CombatBehaviorTreeCreateContextNode<CombatBehaviorEquipContext>::LoadGame(
     uint32_t uiOff = apThread->Stack.uiSize;
     apThread->Stack.uiSize = uiNewSize;
     new (apThread->Stack.pBuffer + uiOff) CombatBehaviorEquipContext();
-    reinterpret_cast<CombatBehaviorEquipContext*>(apThread->Stack.pBuffer + uiOff)->LoadGame(apBuffer);
+    reinterpret_cast<CombatBehaviorEquipContext*>(apThread->Stack.pBuffer + uiOff)->LoadGame(apLoadGameBuffer);
     uint32_t uiFrameNew = apThread->Stack.uiSize + static_cast<uint32_t>(sizeof(CombatBehaviorThread::ObjectPtr));
     apThread->Stack.CheckBuffer(uiFrameNew);
     uint32_t uiFrameOff = apThread->Stack.uiSize;

@@ -465,13 +465,13 @@ class PipboyMapData {
 };
 
 // src: PC_PDB_2019 0x140c27740
-void PipboyMapData::UpdateMarkerPosition(PipboyObject& marker, const NiPoint3& position, float referenceHeight) {
-    marker.GetPrimitiveMember<float>(PipboyMapData_MarkerPositionXKeySC)->SetValue(position.x);
-    marker.GetPrimitiveMember<float>(PipboyMapData_MarkerPositionYKeySC)->SetValue(position.y);
+void PipboyMapData::UpdateMarkerPosition(PipboyObject& rMarker, const NiPoint3& rPosition, float afHeightReference) {
+    rMarker.GetPrimitiveMember<float>(PipboyMapData_MarkerPositionXKeySC)->SetValue(rPosition.x);
+    rMarker.GetPrimitiveMember<float>(PipboyMapData_MarkerPositionYKeySC)->SetValue(rPosition.y);
 
-    if (referenceHeight != real_7f7fffff) {
+    if (afHeightReference != real_7f7fffff) {
         enum Elevation { Level = 1, Above = 2, Below = 3 };
-        const float difference = position.z - referenceHeight;
+        const float difference = rPosition.z - afHeightReference;
         const float tolerance = fQuestMarkerZDiffThreshold_uValue_str;
         uint8_t elevation;
         if (difference > tolerance) {
@@ -479,7 +479,7 @@ void PipboyMapData::UpdateMarkerPosition(PipboyObject& marker, const NiPoint3& p
         } else {
             elevation = difference < -tolerance ? Below : Level;
         }
-        marker.GetPrimitiveMember<uint8_t>(PipboyMapData_MarkerHeightStateKeySC)->SetValue(elevation);
+        rMarker.GetPrimitiveMember<uint8_t>(PipboyMapData_MarkerHeightStateKeySC)->SetValue(elevation);
     }
 }
 }   // namespace ns_PipboyMapData_UpdateMarkerPosition
@@ -564,16 +564,16 @@ extern const char *PipboyMapData_MapExtentsNorthWestXKeySC, *PipboyMapData_MapEx
                   *PipboyMapData_MapExtentsNorthEastYKeySC, *PipboyMapData_MapExtentsSouthWestXKeySC, *PipboyMapData_MapExtentsSouthWestYKeySC;
 
 // src: reasoned from the NWX, NWY, NEX, NEY, SWX and SWY property names
-void UpdatePipboyMapCorners(PipboyDataGroup* group, PipboyMembers* members,
-                   const MapPoint& northwest, const MapPoint& northeast,
-                   const MapPoint& southwest) {
+void UpdatePipboyMapCorners(PipboyDataGroup* group, PipboyMembers* arExtents,
+                   const MapPoint& arNorthWest, const MapPoint& arNorthEast,
+                   const MapPoint& arSouthWest) {
     BSCriticalSectionGuard scope(group->lock);
-    members->update(PipboyMapData_MapExtentsNorthWestXKeySC, northwest.x);
-    members->update(PipboyMapData_MapExtentsNorthWestYKeySC, northwest.y);
-    members->update(PipboyMapData_MapExtentsNorthEastXKeySC, northeast.x);
-    members->update(PipboyMapData_MapExtentsNorthEastYKeySC, northeast.y);
-    members->update(PipboyMapData_MapExtentsSouthWestXKeySC, southwest.x);
-    members->update(PipboyMapData_MapExtentsSouthWestYKeySC, southwest.y);
+    arExtents->update(PipboyMapData_MapExtentsNorthWestXKeySC, arNorthWest.x);
+    arExtents->update(PipboyMapData_MapExtentsNorthWestYKeySC, arNorthWest.y);
+    arExtents->update(PipboyMapData_MapExtentsNorthEastXKeySC, arNorthEast.x);
+    arExtents->update(PipboyMapData_MapExtentsNorthEastYKeySC, arNorthEast.y);
+    arExtents->update(PipboyMapData_MapExtentsSouthWestXKeySC, arSouthWest.x);
+    arExtents->update(PipboyMapData_MapExtentsSouthWestYKeySC, arSouthWest.y);
 }
 }   // namespace ns_PipboyMapData_UpdateMapExtents
 

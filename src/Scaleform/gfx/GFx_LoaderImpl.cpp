@@ -319,20 +319,20 @@ extern unsigned char Scaleform_GFx_LoaderTask_vftable[];
 void Scaleform_RefCountImpl_AddRef(void*);
 void Scaleform_GFx_LoaderImpl_RegisterLoadProcess(void*, LoaderTask*);
 
-LoaderTask* Scaleform_GFx_LoaderTask_ctor(LoaderTask* apArg1, LoadStates* apArg2, int apArg3)
+LoaderTask* Scaleform_GFx_LoaderTask_ctor(LoaderTask* apArg1, LoadStates* pls, int id)
 {
     (&apArg1->m0)[0] = Scaleform_RefCountImplCore_vftable;
-    apArg1->ThisTaskId = apArg3;
+    apArg1->ThisTaskId = id;
     (&apArg1->m8)[0] = 1;
     (&apArg1->m0)[0] = Scaleform_GFx_Task_vftable;
     apArg1->m14 = 0;
     apArg1->m0 = Scaleform_GFx_LoaderTask_vftable;
-    if (apArg2 != 0)
+    if (pls != 0)
     {
-        Scaleform_RefCountImpl_AddRef(apArg2);
+        Scaleform_RefCountImpl_AddRef(pls);
     }
-    (&apArg1->pLoadStates)[0] = apArg2;
-    Scaleform_GFx_LoaderImpl_RegisterLoadProcess(apArg2->pLoaderImpl, apArg1);
+    (&apArg1->pLoadStates)[0] = pls;
+    Scaleform_GFx_LoaderImpl_RegisterLoadProcess(pls->pLoaderImpl, apArg1);
     return apArg1;
 }
 }   // namespace ns_Scaleform_GFx_LoaderTask_ctor
@@ -1116,17 +1116,17 @@ struct Object
 void Scaleform_RefCountImpl_AddRef(void*, void*);
 void Scaleform_RefCountImpl_Release(void*);
 
-void* Scaleform_Ptr_Scaleform_File_operator_assign_GFx_LoaderImpl(Object* apArg1, void* apArg2)
+void* Scaleform_Ptr_Scaleform_File_operator_assign_GFx_LoaderImpl(Object* apArg1, void* psrc)
 {
-    if (apArg2 != 0)
+    if (psrc != 0)
     {
-        Scaleform_RefCountImpl_AddRef(apArg2, apArg2);
+        Scaleform_RefCountImpl_AddRef(psrc, psrc);
     }
     if (apArg1->m0 != 0)
     {
         Scaleform_RefCountImpl_Release(apArg1->m0);
     }
-    apArg1->m0 = apArg2;
+    apArg1->m0 = psrc;
     return apArg1;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_File_operator_assign_GFx_LoaderImpl
@@ -1196,17 +1196,17 @@ struct Object
 void Scaleform_RefCountImpl_AddRef(void*, void*);
 void Scaleform_RefCountImpl_Release(void*);
 
-void* Scaleform_Ptr_Scaleform_GFx_LoadProcess_operator_assign(Object* apArg1, void* apArg2)
+void* Scaleform_Ptr_Scaleform_GFx_LoadProcess_operator_assign(Object* apArg1, void* psrc)
 {
-    if (apArg2 != 0)
+    if (psrc != 0)
     {
-        Scaleform_RefCountImpl_AddRef(apArg2, apArg2);
+        Scaleform_RefCountImpl_AddRef(psrc, psrc);
     }
     if (apArg1->m0 != 0)
     {
         Scaleform_RefCountImpl_Release(apArg1->m0);
     }
-    apArg1->m0 = apArg2;
+    apArg1->m0 = psrc;
     return apArg1;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_GFx_LoadProcess_operator_assign_GFx_LoaderImpl_2
@@ -1223,17 +1223,17 @@ struct Object
 void Scaleform_RefCountImpl_AddRef(void*, void*);
 void Scaleform_RefCountImpl_Release(void*);
 
-void* Scaleform_Ptr_Scaleform_GFx_MovieBindProcess_operator_assign(Object* apArg1, void* apArg2)
+void* Scaleform_Ptr_Scaleform_GFx_MovieBindProcess_operator_assign(Object* apArg1, void* psrc)
 {
-    if (apArg2 != 0)
+    if (psrc != 0)
     {
-        Scaleform_RefCountImpl_AddRef(apArg2, apArg2);
+        Scaleform_RefCountImpl_AddRef(psrc, psrc);
     }
     if (apArg1->m0 != 0)
     {
         Scaleform_RefCountImpl_Release(apArg1->m0);
     }
-    apArg1->m0 = apArg2;
+    apArg1->m0 = psrc;
     return apArg1;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_GFx_MovieBindProcess_operator_assign
@@ -1283,17 +1283,17 @@ struct Object
 void Scaleform_GFx_Resource_AddRef(void*, void*);
 void Scaleform_GFx_Resource_Release(void*);
 
-void* Scaleform_Ptr_Scaleform_GFx_MovieDataDef_operator_assign(Object* apArg1, void* apArg2)
+void* Scaleform_Ptr_Scaleform_GFx_MovieDataDef_operator_assign(Object* apArg1, void* psrc)
 {
-    if (apArg2 != 0)
+    if (psrc != 0)
     {
-        Scaleform_GFx_Resource_AddRef(apArg2, apArg2);
+        Scaleform_GFx_Resource_AddRef(psrc, psrc);
     }
     if (apArg1->m0 != 0)
     {
         Scaleform_GFx_Resource_Release(apArg1->m0);
     }
-    apArg1->m0 = apArg2;
+    apArg1->m0 = psrc;
     return apArg1;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_GFx_MovieDataDef_operator_assign_GFx_LoaderImpl_2
@@ -2209,17 +2209,17 @@ uint8_t * Scaleform_GFx_LoaderImpl_CreateMovie_LoadState(uint8_t *pls,uint8_t *p
     struct { uint8_t *v; } w_v1;
     uint8_t *createMovieDefImpl;
     uint8_t *v3;
-    uint8_t *home_10;
+    uint8_t *pbp;
 
     if (pmd != (uint8_t *)0x0) {
         ((Scaleform::GFx::LoadStates *)(pls))->SetRelativePathForDataDef((Scaleform::GFx::MovieDataDef *)(pmd));
     }
     v3 = (uint8_t *)0x0;
-    home_10 = (uint8_t *)0x0;
-    createMovieDefImpl = Scaleform_GFx_LoaderImpl_CreateMovieDefImpl(pls,pmd,loadConstants,&home_10,false,(uint8_t *)0x0, memoryArena);
-    w_v1.v = home_10;
+    pbp = (uint8_t *)0x0;
+    createMovieDefImpl = Scaleform_GFx_LoaderImpl_CreateMovieDefImpl(pls,pmd,loadConstants,&pbp,false,(uint8_t *)0x0, memoryArena);
+    w_v1.v = pbp;
     if (createMovieDefImpl != (uint8_t *)0x0) {
-        v3 = ((uint8_t *)(Scaleform::GFx::LoaderImpl::BindMovieAndWait((Scaleform::GFx::MovieDefImpl *)(createMovieDefImpl), (Scaleform::GFx::MovieBindProcess *)(home_10), (Scaleform::GFx::LoadStates *)(pls), loadConstants, (Scaleform::GFx::LoaderImpl::LoadStackItem *)((uint8_t *)0x0))));
+        v3 = ((uint8_t *)(Scaleform::GFx::LoaderImpl::BindMovieAndWait((Scaleform::GFx::MovieDefImpl *)(createMovieDefImpl), (Scaleform::GFx::MovieBindProcess *)(pbp), (Scaleform::GFx::LoadStates *)(pls), loadConstants, (Scaleform::GFx::LoaderImpl::LoadStackItem *)((uint8_t *)0x0))));
     }
     if (w_v1.v != (uint8_t *)0x0) {
         ((Scaleform::RefCountVImpl *)(w_v1.v))->Release();
@@ -2968,9 +2968,9 @@ namespace Scaleform
         template <class T>
         void LogBase<T>::LogParse(char const* pfmt, ...) const
         {
-            va_list args;
-            va_start(args, pfmt);
-            va_end(args);
+            va_list argList;
+            va_start(argList, pfmt);
+            va_end(argList);
         }
 
         template class LogBase<Stream>;
@@ -3684,17 +3684,17 @@ struct LoadProcess
 void Scaleform_RefCountImpl_AddRef(void*, void*);
 void Scaleform_RefCountImpl_Release(void*);
 
-void LoadProcess::SetBindProcess(void* apArg2)
+void LoadProcess::SetBindProcess(void* pbindProcess)
 {
-    if (apArg2 != 0)
+    if (pbindProcess != 0)
     {
-        Scaleform_RefCountImpl_AddRef(apArg2, apArg2);
+        Scaleform_RefCountImpl_AddRef(pbindProcess, pbindProcess);
     }
     if (pBindProcess != 0)
     {
         Scaleform_RefCountImpl_Release(pBindProcess);
     }
-    pBindProcess = apArg2;
+    pBindProcess = pbindProcess;
 }
 }   // namespace ns_Scaleform_GFx_LoadProcess_SetBindProcess
 

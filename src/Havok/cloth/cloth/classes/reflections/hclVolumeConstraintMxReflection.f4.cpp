@@ -16,9 +16,9 @@ public:
     virtual ~hclVolumeConstraintMx();
 };
 
-void finishLoadedObjecthclVolumeConstraintMx(void* a_object, int a_flag)
+void finishLoadedObjecthclVolumeConstraintMx(void* p, int finishing)
 {
-    ::new (a_object) hclVolumeConstraintMx(a_flag);
+    ::new (p) hclVolumeConstraintMx(finishing);
 }
 }   // namespace ns_finishLoadedObjecthclVolumeConstraintMx
 
@@ -36,8 +36,8 @@ public:
 
 const void* getVtablehclVolumeConstraintMx()
 {
-    uint64_t buffer[12];
-    hclVolumeConstraintMx* object = ::new (buffer) hclVolumeConstraintMx(0);
+    uint64_t u[12];
+    hclVolumeConstraintMx* object = ::new (u) hclVolumeConstraintMx(0);
     return *reinterpret_cast<const void* const*>(object);
 }
 }   // namespace ns_getVtablehclVolumeConstraintMx

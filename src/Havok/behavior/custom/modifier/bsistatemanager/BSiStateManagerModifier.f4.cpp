@@ -129,10 +129,10 @@ public:
 };
 
 // src: PC_PDB_2019 0x141f67e80
-bool BSIStateManagerModifier::isValid(const hkbCharacter* character, hkStringPtr& errorString) const
+bool BSIStateManagerModifier::isValid(const hkbCharacter* character, hkStringPtr& arErrorString) const
 {
     if (numStates < 2) {
-        errorString = str_Not_enough_states_set_up_in_manager_shou;
+        arErrorString = str_Not_enough_states_set_up_in_manager_shou;
         return false;
     }
 
@@ -141,17 +141,17 @@ bool BSIStateManagerModifier::isValid(const hkbCharacter* character, hkStringPtr
         valid = false;
         const hkbStateMachine* stateMachine = stateData[i].pStateMachine;
         if (!stateMachine) {
-            hkStringBuf error;
-            error.printf("State machine at array index %d is not set", i);
-            errorString = error.cString();
+            hkStringBuf errorString;
+            errorString.printf("State machine at array index %d is not set", i);
+            arErrorString = errorString.cString();
         } else if (stateMachine->m_type != 8) {
-            hkStringBuf error;
-            error.printf(str_Generator_set_at_array_index_d_is_not_ac, i);
-            errorString = error.cString();
+            hkStringBuf errorString;
+            errorString.printf(str_Generator_set_at_array_index_d_is_not_ac, i);
+            arErrorString = errorString.cString();
         } else if (stateMachine->getStateIndex(stateData[i].stateID) == -1) {
-            hkStringBuf error;
-            error.printf(str_The_State_machine_ID_inside_array_index, i);
-            errorString = error.cString();
+            hkStringBuf errorString;
+            errorString.printf(str_The_State_machine_ID_inside_array_index, i);
+            arErrorString = errorString.cString();
         } else {
             valid = true;
         }

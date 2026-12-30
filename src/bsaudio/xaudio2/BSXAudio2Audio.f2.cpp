@@ -33,14 +33,14 @@ struct MonitorAPO
 
 // Tracks the peak magnitude of the valid input samples; the stored peak falls off
 // by the decay factor and drops to zero once it is under 0.001.
-void MonitorAPO::Process(uint32_t inputCount, const XAPO_PROCESS_BUFFER_PARAMETERS* inputs, uint32_t outputCount,
-                               XAPO_PROCESS_BUFFER_PARAMETERS* outputs, int32_t enabled)
+void MonitorAPO::Process(uint32_t auiInputParamCount, const XAPO_PROCESS_BUFFER_PARAMETERS* apInputParams, uint32_t auiOutputParamCount,
+                               XAPO_PROCESS_BUFFER_PARAMETERS* apOutputParams, int32_t abIsEnabled)
 {
     float current = 0.0f;
-    if (enabled && inputCount && inputs && inputs->BufferFlags == 1)
+    if (abIsEnabled && auiInputParamCount && apInputParams && apInputParams->BufferFlags == 1)
     {
-        const float* samples = inputs->pBuffer;
-        uint32_t sampleCount = inputs->ValidFrameCount * channelCount;
+        const float* samples = apInputParams->pBuffer;
+        uint32_t sampleCount = apInputParams->ValidFrameCount * channelCount;
         for (uint32_t i = 0; i < sampleCount; ++i)
         {
             float magnitude = fabsf(*samples);

@@ -28,15 +28,15 @@ struct NiPSysSphericalCollider
 
 bool NiPSysCollider_IsEqual(NiPSysSphericalCollider* self, NiPSysSphericalCollider* other);
 
-bool NiPSysSphericalCollider_IsEqual(NiPSysSphericalCollider* self, NiPSysSphericalCollider* other)
+bool NiPSysSphericalCollider_IsEqual(NiPSysSphericalCollider* self, NiPSysSphericalCollider* pkObject)
 {
-	if (!NiPSysCollider_IsEqual(self, other))
+	if (!NiPSysCollider_IsEqual(self, pkObject))
 		return false;
-	if (self->colliderObj && !other->colliderObj || !self->colliderObj && other->colliderObj)
+	if (self->colliderObj && !pkObject->colliderObj || !self->colliderObj && pkObject->colliderObj)
 		return false;
-	if (self->colliderObj && other->colliderObj && !self->colliderObj->IsEqual(other->colliderObj))
+	if (self->colliderObj && pkObject->colliderObj && !self->colliderObj->IsEqual(pkObject->colliderObj))
 		return false;
-	if (self->radius != other->radius)
+	if (self->radius != pkObject->radius)
 		return false;
 	return true;
 }

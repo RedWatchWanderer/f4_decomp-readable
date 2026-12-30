@@ -121,10 +121,10 @@ public:
     NiPointer<NiInterpolator> interpolator;
 };
 
-void NiSingleInterpController::NiSingleInterpController_LoadBinary(NiStream& stream)
+void NiSingleInterpController::NiSingleInterpController_LoadBinary(NiStream& kStream)
 {
-    NiInterpController::NiInterpController_LoadBinary(stream);
-    interpolator = static_cast<NiInterpolator*>(stream.NiStream_ResolveLinkID());
+    NiInterpController::NiInterpController_LoadBinary(kStream);
+    interpolator = static_cast<NiInterpolator*>(kStream.NiStream_ResolveLinkID());
 }
 }   // namespace ns_NiSingleInterpController_LoadBinary
 
@@ -206,10 +206,10 @@ public:
 void NiInterpController_SaveBinary(NiSingleInterpController* controller, NiStream* stream);
 
 // Runs the base step for the stream, then hands the interpolator to the stream.
-bool NiSingleInterpController::NiSingleInterpController_SaveBinary(NiStream& stream)
+bool NiSingleInterpController::NiSingleInterpController_SaveBinary(NiStream& kStream)
 {
-    NiInterpController_SaveBinary(this, &stream);
-    return stream.Process(interpolator);
+    NiInterpController_SaveBinary(this, &kStream);
+    return kStream.Process(interpolator);
 }
 }   // namespace ns_NiSingleInterpController_SaveBinary
 
@@ -236,15 +236,15 @@ bool NiInterpController_IsEqual(NiSingleInterpController* controller, NiSingleIn
 
 // src: modding community (NiObject::IsEqual, slot 31, overridden by NiSingleInterpController) and RTTI. Equal when the base is equal and
 // both hold an equal interpolator, or neither holds one.
-bool IsEqual(NiSingleInterpController* controller, NiSingleInterpController* other)
+bool IsEqual(NiSingleInterpController* controller, NiSingleInterpController* pkObject)
 {
-    if (!NiInterpController_IsEqual(controller, other)) {
+    if (!NiInterpController_IsEqual(controller, pkObject)) {
         return false;
     }
-    if ((controller->interpolator && !other->interpolator) || (!controller->interpolator && other->interpolator)) {
+    if ((controller->interpolator && !pkObject->interpolator) || (!controller->interpolator && pkObject->interpolator)) {
         return false;
     }
-    if (controller->interpolator && !controller->interpolator->IsEqual(other->interpolator)) {
+    if (controller->interpolator && !controller->interpolator->IsEqual(pkObject->interpolator)) {
         return false;
     }
     return true;
@@ -309,9 +309,9 @@ public:
     NiObjectNET* target;
 };
 
-uint16_t NiSingleInterpController::NiSingleInterpController_GetInterpolatorIndexFx(const BSFixedString& id) const
+uint16_t NiSingleInterpController::NiSingleInterpController_GetInterpolatorIndexFx(const BSFixedString& arName) const
 {
-    if (target->name == id)
+    if (target->name == arName)
         return 0;
     return NiInterpController_INVALID_INDEX;
 }
@@ -374,9 +374,9 @@ public:
     NiPointer<NiInterpolator> interpolator;   // 048
 };
 
-void NiSingleInterpController::NiSingleInterpController_SetInterpolator(NiInterpolator* value, uint16_t index)
+void NiSingleInterpController::NiSingleInterpController_SetInterpolator(NiInterpolator* pkInterpolator, uint16_t usIndex)
 {
-    interpolator = value;
+    interpolator = pkInterpolator;
 }
 }   // namespace ns_NiSingleInterpController_SetInterpolator
 
@@ -500,10 +500,10 @@ public:
     NiInterpolator* interpolator;   // 048
 };
 
-void NiSingleInterpController::NiSingleInterpController_GuaranteeTimeRange(float start, float end)
+void NiSingleInterpController::NiSingleInterpController_GuaranteeTimeRange(float fStartTime, float fEndTime)
 {
     if (interpolator)
-        interpolator->GuaranteeTimeRange(start, end);
+        interpolator->GuaranteeTimeRange(fStartTime, fEndTime);
 }
 }   // namespace ns_NiSingleInterpController_GuaranteeTimeRange
 
@@ -539,11 +539,11 @@ public:
     NiInterpolator* interpolator;
 };
 
-void NiSingleInterpController::NiSingleInterpController_ProcessClone(NiCloningProcess& cloning)
+void NiSingleInterpController::NiSingleInterpController_ProcessClone(NiCloningProcess& kCloning)
 {
-    NiTimeController::NiTimeController_ProcessClone(cloning);
+    NiTimeController::NiTimeController_ProcessClone(kCloning);
     if (interpolator)
-        interpolator->ProcessClone(cloning);
+        interpolator->ProcessClone(kCloning);
 }
 }   // namespace ns_NiSingleInterpController_ProcessClone
 

@@ -24,9 +24,9 @@ struct Object2
 };
 
 
-Object2* hknpContactJacobianUtil_getBodyIdA(Object2* apArg1, void* apArg2, Object* apArg3)
+Object2* hknpContactJacobianUtil_getBodyIdA(Object2* apArg1, void* solverType, Object* jac)
 {
-    apArg1->m0 = apArg3->m8;
+    apArg1->m0 = jac->m8;
     return apArg1;
 }
 }   // namespace ns_hknpContactJacobianUtil_getBodyIdA
@@ -48,9 +48,9 @@ struct Object2
 };
 
 
-Object2* hknpContactJacobianUtil_getBodyIdB(Object2* apArg1, void* apArg2, Object* apArg3)
+Object2* hknpContactJacobianUtil_getBodyIdB(Object2* apArg1, void* solverType, Object* jac)
 {
-    apArg1->m0 = apArg3->mc;
+    apArg1->m0 = jac->mc;
     return apArg1;
 }
 }   // namespace ns_hknpContactJacobianUtil_getBodyIdB
@@ -169,13 +169,13 @@ struct Object
 };
 
 
-int hknpContactJacobianUtil_getNumContactPoints(int apArg1, Object* apArg2)
+int hknpContactJacobianUtil_getNumContactPoints(int solverType, Object* jac)
 {
-    if (apArg1 == 1)
+    if (solverType == 1)
     {
-        return apArg2->m1c;
+        return jac->m1c;
     }
-    return apArg2->m2;
+    return jac->m2;
 }
 }   // namespace ns_hknpContactJacobianUtil_getNumContactPoints
 
@@ -192,13 +192,13 @@ struct Object
 };
 
 
-int hknpContactJacobianUtil_getManifoldType(int apArg1, Object* apArg2)
+int hknpContactJacobianUtil_getManifoldType(int solverType, Object* jac)
 {
-    if (apArg1 == 1)
+    if (solverType == 1)
     {
-        return apArg2->m1a;
+        return jac->m1a;
     }
-    return apArg2->m5;
+    return jac->m5;
 }
 }   // namespace ns_hknpContactJacobianUtil_getManifoldType
 
@@ -460,14 +460,14 @@ struct Object
 };
 
 
-void hknpContactJacobianUtil_setManifoldCollisionCache(int apArg1, Object* apArg2, hknpManifoldCollisionCache* apArg3)
+void hknpContactJacobianUtil_setManifoldCollisionCache(int solverType, Object* jac, hknpManifoldCollisionCache* cache)
 {
-    if (apArg1 == 1)
+    if (solverType == 1)
     {
-        apArg2->m28 = apArg3;
+        jac->m28 = cache;
         return;
     }
-    apArg2->m38 = apArg3;
+    jac->m38 = cache;
 }
 }   // namespace ns_hknpContactJacobianUtil_setManifoldCollisionCache
 
@@ -523,16 +523,16 @@ namespace hknpMxContactJacobianUtil
 void hknpStreamContactJacobianUtil_setSurfaceVelocity(const hknpSolverInfo& solverInfo, hknpStreamContactJacobian* jacobian, const hkVector4f& linearVelocity, const hkVector4f& angularVelocity);
 
 // Sets the surface velocity on a contact jacobian of either layout.
-void hknpContactJacobianUtil_setSurfaceVelocity(int jacobianType, void* jacobian, const hknpSolverInfo& solverInfo, const hkVector4f& linearVelocity, const hkVector4f& angularVelocity)
+void hknpContactJacobianUtil_setSurfaceVelocity(int solverType, void* jac, const hknpSolverInfo& solverInfo, const hkVector4f& linVel, const hkVector4f& angVel)
 {
-    if (jacobianType == 1)
+    if (solverType == 1)
     {
-        MxJacobianHeader* header = (MxJacobianHeader*)jacobian;
-        hknpMxContactJacobianUtil::setSurfaceVelocity(solverInfo, header->m_collisionCache, (hknpMxContactJacobianBase<1>*)jacobian, 0, linearVelocity, angularVelocity);
+        MxJacobianHeader* header = (MxJacobianHeader*)jac;
+        hknpMxContactJacobianUtil::setSurfaceVelocity(solverInfo, header->m_collisionCache, (hknpMxContactJacobianBase<1>*)jac, 0, linVel, angVel);
     }
     else
     {
-        hknpStreamContactJacobianUtil_setSurfaceVelocity(solverInfo, (hknpStreamContactJacobian*)jacobian, linearVelocity, angularVelocity);
+        hknpStreamContactJacobianUtil_setSurfaceVelocity(solverInfo, (hknpStreamContactJacobian*)jac, linVel, angVel);
     }
 }
 }   // namespace ns_hknpContactJacobianUtil_setSurfaceVelocity

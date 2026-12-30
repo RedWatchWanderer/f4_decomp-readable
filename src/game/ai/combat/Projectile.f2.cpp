@@ -1039,23 +1039,23 @@ struct Projectile {
     void Sync3DWithReference(bool rotate, bool elevate, NiAVObject* node);
 };
 extern const float NI_HALF_PI_Projectile;
-void Projectile::Sync3DWithReference(bool rotate, bool elevate, NiAVObject* node) {
+void Projectile::Sync3DWithReference(bool abSyncRotation, bool abDoArcReorientation, NiAVObject* node) {
     if (!node) node = methods->getNode(this);
     if (node) {
         node->m_kLocal_m_Translate = position;
-        if (rotate) {
-            NiTransform rotation;
-            rotation.NiMatrix3_FromEulerAnglesZXY(angles.z, angles.x, angles.y);
-            node->m_kLocal = rotation;
+        if (abSyncRotation) {
+            NiTransform rot;
+            rot.NiMatrix3_FromEulerAnglesZXY(angles.z, angles.x, angles.y);
+            node->m_kLocal = rot;
         }
-        if (elevate && adjustsElevation()) {
-            NiTransform rotation = node->m_kLocal;
-            float yaw, pitch, roll;
-            rotation.NiMatrix3_ToEulerAnglesZXY(yaw, pitch, roll);
+        if (abDoArcReorientation && adjustsElevation()) {
+            NiTransform rot = node->m_kLocal;
+            float fz, pitch, fy;
+            rot.NiMatrix3_ToEulerAnglesZXY(fz, pitch, fy);
             float sine = movementDirection.z;
             pitch = -(sine > -1.0f ? (sine < 1.0f ? asinf(sine) : NI_HALF_PI_Projectile) : -NI_HALF_PI_Projectile);
-            rotation.NiMatrix3_FromEulerAnglesZXY(yaw, pitch, roll);
-            node->m_kLocal = rotation;
+            rot.NiMatrix3_FromEulerAnglesZXY(fz, pitch, fy);
+            node->m_kLocal = rot;
         }
     }
 }
@@ -1504,8 +1504,8 @@ void Projectile::SpawnCollisionEffects(TESObjectREFR *apCollidee,
                      : BSPointerHandle<TESObjectREFR>();
     NiPointer<TESObjectREFR> sprefrCause;
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hrefrCause, sprefrCause);
-    BSPointerHandleSmartPointer<TESObjectREFR> sptarget(apCollidee->GetHandle());
-    TESObjectREFR_Events_SendHit(sptarget, sprefrCause, uisourceID,
+    BSPointerHandleSmartPointer<TESObjectREFR> htarget(apCollidee->GetHandle());
+    TESObjectREFR_Events_SendHit(htarget, sprefrCause, uisourceID,
                   pObjectReference->formID,
                   pmaterial ? pmaterial->GetName() : BSFixedString_QEmptyString());
   }

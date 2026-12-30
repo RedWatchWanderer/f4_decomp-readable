@@ -73,16 +73,16 @@ private:
 };
 
 // src: PC_PDB_2019 0x142522500
-bool BSPathBuilder::BuildDetailedPath(uint32_t index)
+bool BSPathBuilder::BuildDetailedPath(uint32_t aiFirstHighLevelNode)
 {
     m_solution->ClearCurrentDetailedPath();
-    int start = -1;
-    int end = -1;
-    if (!FindLoadedNodeIndices(index, start, end))
+    int ifirstLoadedNode = -1;
+    int ilastLoadedNode = -1;
+    if (!FindLoadedNodeIndices(aiFirstHighLevelNode, ifirstLoadedNode, ilastLoadedNode))
         return true;
 
-    m_solution->m_startIndex = start;
-    m_solution->m_endIndex = end;
+    m_solution->m_startIndex = ifirstLoadedNode;
+    m_solution->m_endIndex = ilastLoadedNode;
     bool detailed = BuildDetailedPathForLoadedVirtualNodes();
     if (!detailed)
     {

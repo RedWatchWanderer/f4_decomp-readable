@@ -1253,9 +1253,9 @@ struct TmpVertexType
 	bool Scaleform_Render_Scale9GridTess_cmpSlopes(const TmpVertexType& a_other) const;
 };
 
-bool TmpVertexType::Scaleform_Render_Scale9GridTess_cmpSlopes(const TmpVertexType& a_other) const
+bool TmpVertexType::Scaleform_Render_Scale9GridTess_cmpSlopes(const TmpVertexType& b) const
 {
-	return a_other.m_key > m_key;
+	return b.m_key > m_key;
 }
 }   // namespace ns_Scaleform_Render_Scale9GridTess_cmpSlopes
 

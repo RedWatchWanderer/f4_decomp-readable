@@ -165,14 +165,14 @@ bool NiPSysMeshUpdateModifier::Update(float, NiPSysData* pkData, NiPoint3* apVer
         NiParticleInfo* pkInfo = &pkData->m_pkParticleInfo[us];
         pkMesh->SetTranslate(apVerts[us]);
         if (pfRotationAngles && pkRotationAxes) {
-            NiMatrix3 kRot;
+            NiMatrix3 kRotate;
             const NiPoint3 kAxis = pkRotationAxes[us];
-            kRot.MakeRotation(pfRotationAngles[us], kAxis);
-            pkMesh->SetRotate(kRot);
+            kRotate.MakeRotation(pfRotationAngles[us], kAxis);
+            pkMesh->SetRotate(kRotate);
         }
         pkMesh->SetScale(fabsf(pkData->m_pfRadii[us] * pkData->m_pfSizes[us]));
-        NiUpdateData kUpdate(pkInfo->m_fAge);
-        pkMesh->UpdateDownwardPass(kUpdate, 0);
+        NiUpdateData UpdateData(pkInfo->m_fAge);
+        pkMesh->UpdateDownwardPass(UpdateData, 0);
     }
     return true;
 }

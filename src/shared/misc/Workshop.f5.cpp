@@ -470,9 +470,9 @@ void Workshop::FinishDestroyItem(const ContextData &arContext, RefrPointer &arsp
     if (arspRefr->Get3D() && arspRefr->pParentCell && Workshop_IsWorkshopItem(*arspRefr.m_pObject) && pWorkshopExtra && !bSpline) {
       Workshop_ExtraData_RemoveItem(pWorkshopExtra, *arspRefr.m_pObject);
     } else if (bSpline) {
-      NiPointer<TESObjectREFR> spwire;
-      ReferenceHandles::GetSmartPointer(Workshop_hLastPlacedSplineMarker, spwire);
-      if (spwire.m_pObject) {
+      NiPointer<TESObjectREFR> spsplineStart;
+      ReferenceHandles::GetSmartPointer(Workshop_hLastPlacedSplineMarker, spsplineStart);
+      if (spsplineStart.m_pObject) {
         RefrHandle invalid;
         Workshop_LastPlacedSplineConnectionType = 0;
         Workshop_FirstPowerConnectionType = 0;
@@ -501,16 +501,16 @@ void Workshop::FinishDestroyItem(const ContextData &arContext, RefrPointer &arsp
       bhkWorld_RemoveObjects(arspRefr->Get3D(), true, true);
     }
     if (IsPowerRelated(*arspRefr.m_pObject)) {
-      SplineUtils::GatherDirectlyConnectedSplines handles;
-      ExtraDataList_ForEachPowerLink(arspRefr->extraList, handles);
-      ArrayIterator<RefrHandle> it = handles.begin();
+      SplineUtils::GatherDirectlyConnectedSplines gatherWiresFunc;
+      ExtraDataList_ForEachPowerLink(arspRefr->extraList, gatherWiresFunc);
+      ArrayIterator<RefrHandle> it = gatherWiresFunc.begin();
       ArrayIterator<RefrHandle> *pIt = &it; // Q14: keeps the iterator in memory as the game does
-      for (ArrayIterator<RefrHandle> itEnd = handles.end(); *pIt != itEnd; ++*pIt) {
-        RefrHandle hspline = **pIt;
-        RefrPointer spspline;
-        ReferenceHandles::GetSmartPointer(hspline, spspline);
-        if (spspline.m_pObject)
-          Workshop_DestroyItem(arContext, spspline, true, true, true);
+      for (ArrayIterator<RefrHandle> itEnd = gatherWiresFunc.end(); *pIt != itEnd; ++*pIt) {
+        RefrHandle ahRefr = **pIt;
+        RefrPointer spwire;
+        ReferenceHandles::GetSmartPointer(ahRefr, spwire);
+        if (spwire.m_pObject)
+          Workshop_DestroyItem(arContext, spwire, true, true, true);
       }
     }
     Workshop_ClearSnappedPowerConnections(*arspRefr.m_pObject);
@@ -619,7 +619,7 @@ struct WorkshopData {
     uint32_t ProcessRefs(RefHolder** a_holder);
 };
 
-uint32_t WorkshopData::ProcessRefs(RefHolder** a_holder) {
+uint32_t WorkshopData::ProcessRefs(RefHolder** aFunc) {
     LockGuard guard(&m_lock);
     for (int64_t i = static_cast<int32_t>(refs.size) - 1; i >= 0; --i) {
         TESObjectREFR* ref = refs.data[i];
@@ -635,7 +635,7 @@ uint32_t WorkshopData::ProcessRefs(RefHolder** a_holder) {
         if (!base) {
             continue;
         }
-        TESObjectREFR* other = (*a_holder)->ref;
+        TESObjectREFR* other = (*aFunc)->ref;
         if (other == ref) {
             continue;
         }

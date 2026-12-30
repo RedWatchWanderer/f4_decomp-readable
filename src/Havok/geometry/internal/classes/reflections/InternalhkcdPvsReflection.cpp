@@ -113,14 +113,14 @@ struct AllocatorVtable
     void (*free)(void* allocator, void* object, uint32_t size);
 };
 
-void hkcdStaticPvs_operator_delete(void* object)
+void hkcdStaticPvs_operator_delete(void* p)
 {
-    if (object != 0)
+    if (p != 0)
     {
         ThreadContext* context = (ThreadContext*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         void* allocator = context->allocator;
         AllocatorVtable* vtable = *(AllocatorVtable**)allocator;
-        vtable->free(allocator, object, 0x70);
+        vtable->free(allocator, p, 0x70);
     }
 }
 }   // namespace ns_hkcdStaticPvs_operator_delete
@@ -166,14 +166,14 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_hkcdStaticPvs_BlockHeader_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* allocator)
+void hkArrayBase_hkcdStaticPvs_BlockHeader_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* alloc)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
     if (count >= 0)
     {
-        uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        allocator->Deallocate(buffer->data, bytes);
+        uint32_t numBytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
+        alloc->Deallocate(buffer->data, numBytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);

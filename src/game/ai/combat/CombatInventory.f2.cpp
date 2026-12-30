@@ -39,14 +39,14 @@ public:
     float fEquipmentMinimumRange;  // 24
 };
 
-bool CombatEquipment::CheckItemRange(CombatInventoryItem* item) const
+bool CombatEquipment::CheckItemRange(CombatInventoryItem* apItem) const
 {
     bool result = true;
-    float range = item->GetMaxRange();
+    float range = apItem->GetMaxRange();
     if (range > 0.0f && fEquipmentScore > 0.0f && range < fEquipmentOptimalRange) {
         if (range < fEquipmentMinimumRange) {
             result = false;
-        } else if ((item->unk24 & 0xf) != 0 || fEquipmentScore * fCombatInventoryEquipmentMinScoreMult_uValue_str > item->fScore) {
+        } else if ((apItem->unk24 & 0xf) != 0 || fEquipmentScore * fCombatInventoryEquipmentMinScoreMult_uValue_str > apItem->fScore) {
             result = false;
         }
     }
@@ -138,11 +138,11 @@ private:
 };
 
 // src: PC_PDB_2019 0x1410451d0
-bool CombatInventoryResourceManager::CheckResourceUnused(CombatInventoryItem* item)
+bool CombatInventoryResourceManager::CheckResourceUnused(CombatInventoryItem* apItem)
 {
     CombatInventoryItemResource resource;
-    if (item->GetResource(inventory->controller, resource)) {
-        ActorValueEntry& entry = GetActorValueEntry(item, resource.actorValue);
+    if (apItem->GetResource(inventory->controller, resource)) {
+        ActorValueEntry& entry = GetActorValueEntry(apItem, resource.actorValue);
         if (entry.remainingValue == entry.initialValue)
             entry.remainingValue -= resource.cost;
         else

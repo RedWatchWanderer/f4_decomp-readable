@@ -71,27 +71,27 @@ public:
 };
 
 namespace hknpRagdollUtils {
-    hkResult matchBoneToBody(const hkaSkeleton* skeleton, const hknpPhysicsSystemData* systemData,
-                             hkArray<int, hkContainerHeapAllocator>& boneToBodyOut) {
-        int numBones = skeleton->m_numBones;
-        int cap = boneToBodyOut.m_capacityAndFlags & 0x3fffffff;
+    hkResult matchBoneToBody(const hkaSkeleton* skel, const hknpPhysicsSystemData* system,
+                             hkArray<int, hkContainerHeapAllocator>& mapOut) {
+        int numBones = skel->m_numBones;
+        int cap = mapOut.m_capacityAndFlags & 0x3fffffff;
         if (cap < numBones) {
             int cap2 = cap * 2;
             int newCap = (numBones < cap2) ? cap2 : numBones;
-            hkArrayUtil::_reserve(*(hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, &boneToBodyOut, newCap, 4);
+            hkArrayUtil::_reserve(*(hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, &mapOut, newCap, 4);
         }
-        int oldSize = boneToBodyOut.m_size;
+        int oldSize = mapOut.m_size;
         int diff = numBones - oldSize;
-        int* dst = boneToBodyOut.m_data + oldSize;
+        int* dst = mapOut.m_data + oldSize;
         for (int k = 0; k < diff; ++k) {
             dst[k] = -1;
         }
-        boneToBodyOut.m_size = numBones;
+        mapOut.m_size = numBones;
 
-        for (int i = 0; i < skeleton->m_numBones; ++i) {
-            for (int j = 0; j < systemData->m_numBodies; ++j) {
-                const char* bodyName = systemData->m_bodies[j].m_name.cString();
-                const char* boneName = skeleton->m_bones[i].m_name.cString();
+        for (int i = 0; i < skel->m_numBones; ++i) {
+            for (int j = 0; j < system->m_numBodies; ++j) {
+                const char* bodyName = system->m_bodies[j].m_name.cString();
+                const char* boneName = skel->m_bones[i].m_name.cString();
                 int cmp;
                 if (boneName) {
                     if (bodyName) {
@@ -103,13 +103,13 @@ namespace hknpRagdollUtils {
                     cmp = bodyName ? -1 : 0;
                 }
                 if (cmp == 0) {
-                    boneToBodyOut.m_data[i] = j;
+                    mapOut.m_data[i] = j;
                     break;
                 }
             }
         }
         hkResult res;
-        res.m_enum = (boneToBodyOut.m_size <= 0) ? 1 : 0;
+        res.m_enum = (mapOut.m_size <= 0) ? 1 : 0;
         return res;
     }
 }
@@ -219,18 +219,18 @@ void hknpRagdollUtils_ConstraintTree_ctor(Context* context, void* obj);
 void hknpRagdollUtils_optimizeInertiaOfConstraintTreeRecursive(Result* result, void* obj, void* handle, __m128* vec);
 void hknpRagdollUtils_ConstraintTree_dtor(Context* context);
 
-void hknpRagdollUtils_optimizeInertias(hknpPhysicsSystemData* obj, float value)
+void hknpRagdollUtils_optimizeInertias(hknpPhysicsSystemData* system, float inertiaFactorHint)
 {
     __m128 loaded;
     __m128 vec;
     Result result;
-    Context context;
+    Context tree;
 
-    hknpRagdollUtils_ConstraintTree_ctor(&context, obj);
-    loaded = _mm_load_ss(&value);
+    hknpRagdollUtils_ConstraintTree_ctor(&tree, system);
+    loaded = _mm_load_ss(&inertiaFactorHint);
     vec = _mm_shuffle_ps(loaded, loaded, 0);
-    hknpRagdollUtils_optimizeInertiaOfConstraintTreeRecursive(&result, obj, context.handle, &vec);
-    hknpRagdollUtils_ConstraintTree_dtor(&context);
+    hknpRagdollUtils_optimizeInertiaOfConstraintTreeRecursive(&result, system, tree.handle, &vec);
+    hknpRagdollUtils_ConstraintTree_dtor(&tree);
 }
 }   // namespace ns_hknpRagdollUtils_optimizeInertias
 
@@ -348,16 +348,16 @@ struct Collector {
     Collector(hknpPhysicsSystemData* source);
 };
 
-Collector::Collector(hknpPhysicsSystemData* source)
+Collector::Collector(hknpPhysicsSystemData* system)
 {
-    int32_t count = source->m_bodyCinfos_m_size;
+    int32_t count = system->m_bodyCinfos_m_size;
     int32_t capacity = 0;
     if (capacity < count) {
         int32_t doubled = capacity * 2;
         Result reserved;
         hkArrayUtil_reserve(&reserved, &hkContainerHeapAllocator_s_alloc, &items, count < doubled ? doubled : count, 8);
     }
-    result = hknpRagdollUtils_ConstraintTree_createConstraintTree(source, &items);
+    result = hknpRagdollUtils_ConstraintTree_createConstraintTree(system, &items);
 }
 }   // namespace ns_hknpRagdollUtils_ConstraintTree_ctor
 
@@ -568,10 +568,10 @@ struct TlsBlock
     TlsObject* object;
 };
 
-void hkAllocateChunk_hknpRagdollUtils_ConstraintTreeNode(int index)
+void hkAllocateChunk_hknpRagdollUtils_ConstraintTreeNode(int numberOfObjects)
 {
     TlsBlock* block = (TlsBlock*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    block->object->unk08(index * 8);
+    block->object->unk08(numberOfObjects * 8);
 }
 }   // namespace ns_hkAllocateChunk_hknpRagdollUtils_ConstraintTreeNode
 
@@ -602,11 +602,11 @@ struct TlsObject
     virtual void unk10(void* arg, uint32_t size);
 };
 
-void hkDeallocateChunk_hknpRagdollUtils_ConstraintTreeNode(void* arg, uint32_t index)
+void hkDeallocateChunk_hknpRagdollUtils_ConstraintTreeNode(void* ptr, uint32_t numberOfObjects)
 {
     TlsContext* ctx = (TlsContext*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     TlsObject* obj = (TlsObject*)ctx->unk58;
-    obj->unk10(arg, index * 8);
+    obj->unk10(ptr, numberOfObjects * 8);
 }
 }   // namespace ns_hkDeallocateChunk_hknpRagdollUtils_ConstraintTreeNode
 
@@ -829,14 +829,14 @@ struct Allocator
     virtual void unk10(void* object, uint32_t size);
 };
 
-void hknpRagdollUtils_ConstraintTreeNode_operator_delete(void* object)
+void hknpRagdollUtils_ConstraintTreeNode_operator_delete(void* p)
 {
-    if (object != nullptr)
+    if (p != nullptr)
     {
         void* tls = TlsGetValue(hkMemoryRouter_s_memoryRouter);
         ThreadData* threadData = (ThreadData*)tls;
         Allocator* allocator = (Allocator*)threadData->unk58;
-        allocator->unk10(object, 0x30);
+        allocator->unk10(p, 0x30);
     }
 }
 }   // namespace ns_hknpRagdollUtils_ConstraintTreeNode_operator_delete
@@ -882,14 +882,14 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_hknpRagdollUtils_ConstraintTreeNode_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* allocator)
+void hkArrayBase_hknpRagdollUtils_ConstraintTreeNode_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* alloc)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        allocator->Deallocate(buffer->data, bytes);
+        alloc->Deallocate(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
@@ -949,10 +949,10 @@ struct Array
 
 void hkArrayUtil_reserveMore(void* source, Array* array, int entrySize);
 
-hkQsTransformf* hkArrayBase_hkQsTransformf_expandOne(Array* array, void* source)
+hkQsTransformf* hkArrayBase_hkQsTransformf_expandOne(Array* array, void* alloc)
 {
     if (array->count == (array->capacity & 0x3fffffff))
-        hkArrayUtil_reserveMore(source, array, sizeof(hkQsTransformf));
+        hkArrayUtil_reserveMore(alloc, array, sizeof(hkQsTransformf));
     return array->entries + array->count++;
 }
 }   // namespace ns_hkArrayBase_hkQsTransformf_expandOne
@@ -977,10 +977,10 @@ struct EntryArray
 void hkArrayUtil_reserveMore(void*,ElementArray*,uint32_t);
 void hkStringPtr_ctor(Element*);
 
-hkaBone* hkArrayBase_hkaBone_expandOne(EntryArray* array, void* lock)
+hkaBone* hkArrayBase_hkaBone_expandOne(EntryArray* array, void* alloc)
 {
     if (array->size == (int32_t)(array->flags & 0x3fffffff))
-        hkArrayUtil_reserveMore(lock, (ElementArray*)array, 0x10);
+        hkArrayUtil_reserveMore(alloc, (ElementArray*)array, 0x10);
 
     hkaBone* entry = array->data + array->size;
     if (entry != 0)
@@ -1026,11 +1026,11 @@ public:
 
 // src: shape of hkArrayBase<T*>::_pushBack (element type unknown)
 template <class T>
-void hkArrayBase<T>::_pushBack(hkMemoryAllocator& alloc, const T& e)
+void hkArrayBase<T>::_pushBack(hkMemoryAllocator& alloc, const T& t)
 {
 	if (m_size == (m_capacityAndFlags & CAPACITY_MASK))
 		hkArrayUtil::_reserveMore(alloc, this, sizeof(T));
-	hkConstructElements(m_data + m_size, 1, e);
+	hkConstructElements(m_data + m_size, 1, t);
 	m_size++;
 }
 
@@ -1079,15 +1079,15 @@ struct HashTable
 
 void hkArrayUtil_reserve(HashSlot* slot, void* key, HashTable* table, int capacity, int mode);
 
-HashSlot* hkArrayBase_hknpRagdollUtils_ConstraintTreeNode_reserve(HashTable* table, HashSlot* slot, void* key, int capacity)
+HashSlot* hkArrayBase_hknpRagdollUtils_ConstraintTreeNode_reserve(HashTable* table, HashSlot* slot, void* alloc, int n)
 {
     const int count = table->count & 0x3FFFFFFF;
-    if (count < capacity)
+    if (count < n)
     {
         const int doubled = count * 2;
-        if (capacity < doubled)
-            capacity = doubled;
-        hkArrayUtil_reserve(slot, key, table, capacity, 8);
+        if (n < doubled)
+            n = doubled;
+        hkArrayUtil_reserve(slot, alloc, table, n, 8);
     }
     else
     {
@@ -1149,7 +1149,7 @@ struct Object2
 
 void hkQueue_hknpRagdollUtils_ConstraintTreeNode_setCapacity(Object*, int);
 
-void hkQueue_hknpRagdollUtils_ConstraintTreeNode_enqueue(Object* apArg1, Object2* apArg2)
+void hkQueue_hknpRagdollUtils_ConstraintTreeNode_enqueue(Object* apArg1, Object2* element)
 {
     if (apArg1->m14 >= apArg1->m8)
     {
@@ -1166,7 +1166,7 @@ void hkQueue_hknpRagdollUtils_ConstraintTreeNode_enqueue(Object* apArg1, Object2
     {
         apArg1->m10 = 0;
     }
-    ((void**)apArg1->m0)[(__int64)apArg1->m10] = apArg2->m0;
+    ((void**)apArg1->m0)[(__int64)apArg1->m10] = element->m0;
     ++apArg1->m10;
     ++apArg1->m14;
 }
@@ -1288,11 +1288,11 @@ public:
 void hkArrayUtil_reserveMore(hkMemoryAllocator& a, void* array, int sizeElem);   // hkArrayUtil::_reserveMore
 
 template <class T>
-void hkArray<T>::pushBack(const T& t)
+void hkArray<T>::pushBack(const T& e)
 {
     if (m_size == getCapacity())
         hkArrayUtil_reserveMore(ContainerAllocator(), this, sizeof(T));
-    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, t);
+    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, e);
     m_size++;
 }
 
@@ -1346,7 +1346,7 @@ static inline void HkAddReference(void* p)
     }
 }
 
-void hkArray_hknpConstraintCinfo_hkContainerHeapAllocator_pushBack(Object* apArg1, hknpConstraintCinfo* apArg2)
+void hkArray_hknpConstraintCinfo_hkContainerHeapAllocator_pushBack(Object* apArg1, hknpConstraintCinfo* e)
 {
     if (apArg1->m8 == (apArg1->mc & 0x3fffffff))
     {
@@ -1355,16 +1355,16 @@ void hkArray_hknpConstraintCinfo_hkContainerHeapAllocator_pushBack(Object* apArg
     if (((uint8_t*)apArg1->m0 + (__int64)apArg1->m8 * 24) != 0)
     {
         Object3* value6 = (Object3*)((uint8_t*)apArg1->m0 + (__int64)apArg1->m8 * 24);
-        if (apArg2->m_constraintData_m_pntr != 0)
+        if (e->m_constraintData_m_pntr != 0)
         {
             void* value4 = (uint8_t*)apArg1->m0 + (__int64)apArg1->m8 * 24;
-            HkAddReference(apArg2->m_constraintData_m_pntr);
+            HkAddReference(e->m_constraintData_m_pntr);
             value6 = (Object3*)value4;
         }
-        value6->m0 = apArg2->m_constraintData_m_pntr;
-        value6->m8 = apArg2->m_bodyA_m_value;
-        value6->mc = apArg2->m_bodyB_m_value;
-        value6->m10 = apArg2->m_flags_m_storage;
+        value6->m0 = e->m_constraintData_m_pntr;
+        value6->m8 = e->m_bodyA_m_value;
+        value6->mc = e->m_bodyB_m_value;
+        value6->m10 = e->m_flags_m_storage;
     }
     ++apArg1->m8;
 }
@@ -1433,11 +1433,11 @@ public:
 
 // src: PC_PDB_2019 0x1419c4c30
 template <>
-hkResult hkArray<Elem, LocalAlloc>::reserve(int n) {
+hkResult hkArray<Elem, LocalAlloc>::reserve(int size) {
     int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
+    if (cap < size) {
         int cap2 = 2 * cap;
-        int newCap = (n < cap2) ? cap2 : n;
+        int newCap = (size < cap2) ? cap2 : size;
         return hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
     }
     return hkResult(0);

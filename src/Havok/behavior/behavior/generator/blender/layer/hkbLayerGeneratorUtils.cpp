@@ -235,10 +235,10 @@ struct Partition
 
 void hkStringPtr_ctor_char(void*, int, unsigned short);
 
-void* hkaSkeleton_Partition_ctor_short(Partition* apArg1, short apArg2, short apArg3)
+void* hkaSkeleton_Partition_ctor_short(Partition* apArg1, short startIndex, short numBones)
 {
-    hkStringPtr_ctor_char(apArg1, 0, apArg3);
-    apArg1->m_startBoneIndex = apArg2;
-    apArg1->m_numBones = apArg3;
+    hkStringPtr_ctor_char(apArg1, 0, numBones);
+    apArg1->m_startBoneIndex = startIndex;
+    apArg1->m_numBones = numBones;
     return apArg1;
 }

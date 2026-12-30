@@ -109,12 +109,12 @@ struct TargetStruct {
     float value;
 };
 
-extern "C" void BSParticleShaderCubeEmitter_SetDensity(TargetStruct* self, float val)
+extern "C" void BSParticleShaderCubeEmitter_SetDensity(TargetStruct* self, float afDensity)
 {
     float threshold = real_42200000;
-    if (val < threshold)
+    if (afDensity < threshold)
     {
-        self->value = val;
+        self->value = afDensity;
         return;
     }
 

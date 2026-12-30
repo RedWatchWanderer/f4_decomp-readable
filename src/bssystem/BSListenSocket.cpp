@@ -30,15 +30,15 @@ void BSSocket_ctor();
 void BSFixedString_ctor(void*);
 void BSListenSocket_Initialize(BSListenSocket*);
 
-BSListenSocket* BSListenSocket_ctor(BSListenSocket* apThis, unsigned short auiArg1, int auiArg2, int auiArg3, int auiArg4)
+BSListenSocket* BSListenSocket_ctor(BSListenSocket* apThis, unsigned short aPort, int aAcceptTimeout, int aSendTimeout, int aReceiveTimeout)
 {
 	BSSocket_ctor();
 	apThis->pVtable = BSListenSocket_vftable;
 	BSFixedString_ctor(&apThis->k10);
-	apThis->Port = (unsigned short)((unsigned short)auiArg1);
-	apThis->AcceptTimeoutMs = (unsigned int)auiArg2;
-	apThis->SendTimeoutMs = (unsigned int)auiArg3;
-	apThis->ReceiveTimeoutMs = (unsigned int)auiArg4;
+	apThis->Port = (unsigned short)((unsigned short)aPort);
+	apThis->AcceptTimeoutMs = (unsigned int)aAcceptTimeout;
+	apThis->SendTimeoutMs = (unsigned int)aSendTimeout;
+	apThis->ReceiveTimeoutMs = (unsigned int)aReceiveTimeout;
 	BSListenSocket_Initialize(apThis);
 	return apThis;
 }
@@ -258,17 +258,17 @@ struct BSListenSocket
 
 void BSListenSocket::BSListenSocket_Bind()
 {
-    wchar_t service[10];
+    wchar_t portA[10];
     AddrInfoW hints;
     memset(&hints, 0, sizeof(hints));
     hints.ai_family = 2;     // AF_INET
     hints.ai_socktype = 1;   // SOCK_STREAM
     hints.ai_protocol = 6;   // IPPROTO_TCP
     hints.ai_flags = 1;      // AI_PASSIVE
-    _itow_s(Port, service, 10, 10);
-    AddrInfoW* result;
-    GetAddrInfoW(0, service, &hints, &result);
-    bind(socket, result->ai_addr, (int)result->ai_addrlen);
-    FreeAddrInfoW(result);
+    _itow_s(Port, portA, 10, 10);
+    AddrInfoW* paddr;
+    GetAddrInfoW(0, portA, &hints, &paddr);
+    bind(socket, paddr->ai_addr, (int)paddr->ai_addrlen);
+    FreeAddrInfoW(paddr);
 }
 }   // namespace ns_BSListenSocket_Bind

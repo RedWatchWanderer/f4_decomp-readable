@@ -45,24 +45,24 @@ extern NiPoint3 NiPoint3_ZERO;
 float NiSqrDistance_Compute_NiPoint3_NiSegment(const NiPoint3& point, const Segment& segment, float& segmentTime);
 float NiSqrDistance_Compute_NiSegment(const Segment& moving, const Segment& target, float& movingTime, float& targetTime);
 
-bool NiCapsuleBV_CapsuleSphereTestIntersect(float fraction, const NiBoundingVolume& capsule, const NiPoint3& start,
-                   const CollisionSphere* sphere, const NiPoint3& end)
+bool NiCapsuleBV_CapsuleSphereTestIntersect(float fTime, const NiBoundingVolume& capsule, const NiPoint3& kV0,
+                   const CollisionSphere* kABV1, const NiPoint3& end)
 {
-    const NiPoint3 delta = end - start;
+    const NiPoint3 delta = end - kV0;
     float movingTime;
     float targetTime;
     float distanceSquared;
     if (delta == NiPoint3_ZERO)
     {
-        distanceSquared = NiSqrDistance_Compute_NiPoint3_NiSegment(sphere->center, capsule.Geometry().axis, movingTime);
+        distanceSquared = NiSqrDistance_Compute_NiPoint3_NiSegment(kABV1->center, capsule.Geometry().axis, movingTime);
     }
     else
     {
-        const Segment path = {sphere->center, delta * fraction};
-        distanceSquared = NiSqrDistance_Compute_NiSegment(path, capsule.Geometry().axis, movingTime, targetTime);
+        const Segment kSegment = {kABV1->center, delta * fTime};
+        distanceSquared = NiSqrDistance_Compute_NiSegment(kSegment, capsule.Geometry().axis, movingTime, targetTime);
     }
 
-    const float radius = capsule.Geometry().radius + sphere->radius;
+    const float radius = capsule.Geometry().radius + kABV1->radius;
     return radius * radius >= distanceSquared;
 }
 }   // namespace ns_NiCapsuleBV_CapsuleSphereTestIntersect

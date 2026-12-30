@@ -25,9 +25,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjectBSAlignBoneModifier(Object* apArg1)
+void cleanupLoadedObjectBSAlignBoneModifier(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjectBSAlignBoneModifier
 
@@ -53,8 +53,8 @@ public:
 void *getVtableBSAlignBoneModifier()
 {
     AlignMode mode = { 0 };
-    BSAlignBoneModifier tmp(mode);
-    return tmp.m_first;
+    BSAlignBoneModifier u(mode);
+    return u.m_first;
 }
 }   // namespace ns_getVtableBSAlignBoneModifier
 

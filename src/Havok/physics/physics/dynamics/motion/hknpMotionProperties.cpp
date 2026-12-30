@@ -83,7 +83,7 @@ public:
 };
 
 // src: PC_PDB_2019 0x1417bf070
-void hknpMotionProperties::setPreset(hknpMotionPropertiesId::Preset preset, hkReal gravity, hkReal unitScale)
+void hknpMotionProperties::setPreset(hknpMotionPropertiesId::Preset preset, hkReal gravityHint, hkReal unitScaleHint)
 {
     hkString_memSet(&m_flags, 0, sizeof(*this) - offsetof(hknpMotionProperties, m_flags));
 
@@ -96,25 +96,25 @@ void hknpMotionProperties::setPreset(hknpMotionPropertiesId::Preset preset, hkRe
         m_maxAngularSpeed = 0.0f;
         m_gravityFactor = 0.0f;
         m_timeFactor = 1.0f;
-        setSolverStabilization(SOLVER_STABILIZATION_OFF, gravity);
+        setSolverStabilization(SOLVER_STABILIZATION_OFF, gravityHint);
         break;
     case hknpMotionPropertiesId::DYNAMIC:
         m_linearDamping = 0.0f;
         m_angularDamping = 0.0f;
-        m_maxLinearSpeed = 200.0f * unitScale;
+        m_maxLinearSpeed = 200.0f * unitScaleHint;
         m_maxAngularSpeed = 100.0f;
         m_gravityFactor = 1.0f;
         m_timeFactor = 1.0f;
-        setSolverStabilization(SOLVER_STABILIZATION_OFF, gravity);
+        setSolverStabilization(SOLVER_STABILIZATION_OFF, gravityHint);
         break;
     case hknpMotionPropertiesId::NO_GRAVITY:
         m_linearDamping = 0.0f;
         m_angularDamping = 0.0f;
-        m_maxLinearSpeed = 200.0f * unitScale;
+        m_maxLinearSpeed = 200.0f * unitScaleHint;
         m_maxAngularSpeed = 100.0f;
         m_gravityFactor = 0.0f;
         m_timeFactor = 1.0f;
-        setSolverStabilization(SOLVER_STABILIZATION_OFF, gravity);
+        setSolverStabilization(SOLVER_STABILIZATION_OFF, gravityHint);
         break;
     case hknpMotionPropertiesId::FROZEN:
         m_linearDamping = 30.0f;
@@ -123,16 +123,16 @@ void hknpMotionProperties::setPreset(hknpMotionPropertiesId::Preset preset, hkRe
         m_maxAngularSpeed = 0.0f;
         m_gravityFactor = 0.0f;
         m_timeFactor = 1.0f;
-        setSolverStabilization(SOLVER_STABILIZATION_OFF, gravity);
+        setSolverStabilization(SOLVER_STABILIZATION_OFF, gravityHint);
         break;
     case hknpMotionPropertiesId::DEBRIS:
         m_linearDamping = 0.01f;
         m_angularDamping = 0.5f;
-        m_maxLinearSpeed = 100.0f * unitScale;
+        m_maxLinearSpeed = 100.0f * unitScaleHint;
         m_maxAngularSpeed = 10.0f;
         m_gravityFactor = 1.0f;
         m_timeFactor = 1.0f;
-        setSolverStabilization(SOLVER_STABILIZATION_HIGH, gravity);
+        setSolverStabilization(SOLVER_STABILIZATION_HIGH, gravityHint);
         break;
     }
 

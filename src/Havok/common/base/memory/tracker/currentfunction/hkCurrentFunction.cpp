@@ -21,12 +21,12 @@ int hkString_strLen(const char* str, const char* ignored);
 void hkString_strNcpy(char* dst, const char* src, unsigned int count);
 }
 
-void hkGetMsvcClassName(const char* src, char* dst)
+void hkGetMsvcClassName(const char* type, char* typeOut)
 {
-    char* p = (char*)src + hkString_strLen(src, dst) - 1;
-    while (p >= src && *p != ':')
+    char* p = (char*)type + hkString_strLen(type, typeOut) - 1;
+    while (p >= type && *p != ':')
         --p;
     --p;
-    hkString_strNcpy(dst, src, (unsigned int)(p - src));
-    dst[p - src] = 0;
+    hkString_strNcpy(typeOut, type, (unsigned int)(p - type));
+    typeOut[p - type] = 0;
 }

@@ -57,25 +57,25 @@ struct hknpCollisionResult
     int m_hitResult; // +0x5c
 };
 
-void hknpAnyHitCollector_addHit(hknpAnyHitCollector* apArg1, const hknpCollisionResult& apArg2)
+void hknpAnyHitCollector_addHit(hknpAnyHitCollector* apArg1, const hknpCollisionResult& hit)
 {
-    if (apArg1->m_hit_m_fraction > apArg2.m_fraction)
+    if (apArg1->m_hit_m_fraction > hit.m_fraction)
     {
-        apArg1->m20 = apArg2.m0;
-        apArg1->m30 = apArg2.m10;
-        (*(int*)&apArg1->m_hit_m_fraction) = (*(int*)&apArg2.m_fraction);
-        apArg1->m_hit_m_queryBodyInfo_m_bodyId = apArg2.m_queryBodyInfo_m_bodyId;
-        apArg1->m_hit_m_queryBodyInfo_m_shapeMaterialId = apArg2.m_queryBodyInfo_m_shapeMaterialId;
-        apArg1->m_hit_m_queryBodyInfo_m_shapeKey = apArg2.m_queryBodyInfo_m_shapeKey;
-        apArg1->m_hit_m_queryBodyInfo_m_shapeCollisionFilterInfo = apArg2.m_queryBodyInfo_m_shapeCollisionFilterInfo;
-        apArg1->m_hit_m_queryBodyInfo_m_shapeUserData = apArg2.m_queryBodyInfo_m_shapeUserData;
-        apArg1->m_hit_m_hitBodyInfo_m_bodyId = apArg2.m_hitBodyInfo_m_bodyId;
-        apArg1->m_hit_m_hitBodyInfo_m_shapeMaterialId = apArg2.m_hitBodyInfo_m_shapeMaterialId;
-        apArg1->m_hit_m_hitBodyInfo_m_shapeKey = apArg2.m_hitBodyInfo_m_shapeKey;
-        apArg1->m_hit_m_hitBodyInfo_m_shapeCollisionFilterInfo = apArg2.m_hitBodyInfo_m_shapeCollisionFilterInfo;
-        apArg1->m_hit_m_hitBodyInfo_m_shapeUserData = apArg2.m_hitBodyInfo_m_shapeUserData;
-        apArg1->m_hit_m_queryType = apArg2.m_queryType;
-        apArg1->m_hit_m_hitResult = apArg2.m_hitResult;
+        apArg1->m20 = hit.m0;
+        apArg1->m30 = hit.m10;
+        (*(int*)&apArg1->m_hit_m_fraction) = (*(int*)&hit.m_fraction);
+        apArg1->m_hit_m_queryBodyInfo_m_bodyId = hit.m_queryBodyInfo_m_bodyId;
+        apArg1->m_hit_m_queryBodyInfo_m_shapeMaterialId = hit.m_queryBodyInfo_m_shapeMaterialId;
+        apArg1->m_hit_m_queryBodyInfo_m_shapeKey = hit.m_queryBodyInfo_m_shapeKey;
+        apArg1->m_hit_m_queryBodyInfo_m_shapeCollisionFilterInfo = hit.m_queryBodyInfo_m_shapeCollisionFilterInfo;
+        apArg1->m_hit_m_queryBodyInfo_m_shapeUserData = hit.m_queryBodyInfo_m_shapeUserData;
+        apArg1->m_hit_m_hitBodyInfo_m_bodyId = hit.m_hitBodyInfo_m_bodyId;
+        apArg1->m_hit_m_hitBodyInfo_m_shapeMaterialId = hit.m_hitBodyInfo_m_shapeMaterialId;
+        apArg1->m_hit_m_hitBodyInfo_m_shapeKey = hit.m_hitBodyInfo_m_shapeKey;
+        apArg1->m_hit_m_hitBodyInfo_m_shapeCollisionFilterInfo = hit.m_hitBodyInfo_m_shapeCollisionFilterInfo;
+        apArg1->m_hit_m_hitBodyInfo_m_shapeUserData = hit.m_hitBodyInfo_m_shapeUserData;
+        apArg1->m_hit_m_queryType = hit.m_queryType;
+        apArg1->m_hit_m_hitResult = hit.m_hitResult;
         (&apArg1->m_hasHit)[0] = 1;
         apArg1->m10 = _mm_setzero_ps();
     }

@@ -67,12 +67,12 @@ struct BSTEventSinkCellAttachDetachEventPtrArray : BSTArrayHeapAllocator, BSTArr
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkCellAttachDetachEventPtrArray::BSTArray_BSTEventSink_CellAttachDetachEvent_BSTArrayHeapAllocator_Add(BSTEventSinkCellAttachDetachEvent* const& item)
+uint32_t BSTEventSinkCellAttachDetachEventPtrArray::BSTArray_BSTEventSink_CellAttachDetachEvent_BSTArrayHeapAllocator_Add(BSTEventSinkCellAttachDetachEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkCellAttachDetachEvent*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkCellAttachDetachEvent**>(data)[index]) BSTEventSinkCellAttachDetachEvent*(item);
+        new (&static_cast<BSTEventSinkCellAttachDetachEvent**>(data)[index]) BSTEventSinkCellAttachDetachEvent*(aValue);
     }
     return index;
 }
@@ -88,12 +88,12 @@ struct BSTEventSinkLoadingStatusChanged_EventPtrArray : BSTArrayHeapAllocator, B
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkLoadingStatusChanged_EventPtrArray::BSTArray_Add_LoadingStatusChanged(BSTEventSinkLoadingStatusChanged_Event* const& item)
+uint32_t BSTEventSinkLoadingStatusChanged_EventPtrArray::BSTArray_Add_LoadingStatusChanged(BSTEventSinkLoadingStatusChanged_Event* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkLoadingStatusChanged_Event*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkLoadingStatusChanged_Event**>(data)[index]) BSTEventSinkLoadingStatusChanged_Event*(item);
+        new (&static_cast<BSTEventSinkLoadingStatusChanged_Event**>(data)[index]) BSTEventSinkLoadingStatusChanged_Event*(aValue);
     }
     return index;
 }
@@ -414,10 +414,10 @@ struct BSTEventSinkCellAttachDetachEventPtrArray : BSTArrayHeapAllocator, BSTArr
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkCellAttachDetachEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkCellAttachDetachEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -435,10 +435,10 @@ struct BSTEventSinkLoadingStatusChanged_EventPtrArray : BSTArrayHeapAllocator, B
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkLoadingStatusChanged_EventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkLoadingStatusChanged_EventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -456,10 +456,10 @@ struct BGSDefaultObjectPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BGSDefaultObjectPtrArray::Clear(bool freeMemory)
+void BGSDefaultObjectPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -482,10 +482,10 @@ public:
     void BSTArray_TESObjectCELL_BSScrapArrayAllocator_Clear(bool enable);
 };
 
-void NiCamera::BSTArray_TESObjectCELL_BSScrapArrayAllocator_Clear(bool enable)
+void NiCamera::BSTArray_TESObjectCELL_BSScrapArrayAllocator_Clear(bool abFreeMemory)
 {
     if (unk08) {
-        if (enable) {
+        if (abFreeMemory) {
             BSScrapArrayAllocator_Deallocate(this);
         }
         *((uint32_t*)this + 6) = 0;
@@ -503,10 +503,10 @@ struct TESObjectCELLPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void TESObjectCELLPtrArray::Clear(bool freeMemory)
+void TESObjectCELLPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -524,10 +524,10 @@ struct TESObjectREFRPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void TESObjectREFRPtrArray::Clear(bool freeMemory)
+void TESObjectREFRPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -545,10 +545,10 @@ struct BSTTupleTESActorBaseUshortArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTTupleTESActorBaseUshortArray::Clear(bool freeMemory)
+void BSTTupleTESActorBaseUshortArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -607,7 +607,7 @@ struct ReferenceArray
     BSTArrayBase base;
 };
 
-void ReferenceArray::BSTArray_NiPointer_TESObjectREFR_BSScrapArrayAllocator_Clear(bool release)
+void ReferenceArray::BSTArray_NiPointer_TESObjectREFR_BSScrapArrayAllocator_Clear(bool abFreeMemory)
 {
     if (allocator._data)
     {
@@ -615,7 +615,7 @@ void ReferenceArray::BSTArray_NiPointer_TESObjectREFR_BSScrapArrayAllocator_Clea
         uint32_t size = base.size;
         for (uint32_t i = 0; i < size; ++i)
             elements[i].~ReferencePointer();
-        if (release)
+        if (abFreeMemory)
             allocator.BSScrapArrayAllocator_Deallocate();
         base.size = 0;
     }
@@ -633,17 +633,17 @@ void MemoryManager_UpdateInitState(void* allocator, int* lockState);
 void MemoryManager_Deallocate(void* allocator, void* object, bool aligned);
 
 // Runs the finaliser and hands the block to the default allocator.
-void BSResource_REntryCache_Destroy_BGSDistantObjectBlock(void* unused, void* object)
+void BSResource_REntryCache_Destroy_BGSDistantObjectBlock(void* unused, void* apEntry)
 {
-    if (object == nullptr)
+    if (apEntry == nullptr)
         return;
 
-    BSResource_EntryBase_dtor(object);
+    BSResource_EntryBase_dtor(apEntry);
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apEntry, false);
 }
 }   // namespace ns_BSResource_REntryCache_Destroy_BGSDistantObjectBlock
 
@@ -682,16 +682,16 @@ void BSResource_EntryBase_dtor(Resource* resource);
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
-void BSResource_REntryCache_Destroy_BGSTerrainChunk(void*, Resource* resource)
+void BSResource_REntryCache_Destroy_BGSTerrainChunk(void*, Resource* apEntry)
 {
-    if (resource)
+    if (apEntry)
     {
-        BSResource_EntryBase_dtor(resource);
+        BSResource_EntryBase_dtor(apEntry);
         if (MemoryManager_Instance_uiinitFence != 2)
         {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, resource, false);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apEntry, false);
     }
 }
 }   // namespace ns_BSResource_REntryCache_Destroy_BGSTerrainChunk
@@ -769,9 +769,9 @@ void AddCellGrassTask_Finish()
 
 // @f4 0x140109b30
 namespace ns_FloatToInt {
-int FloatToIntTruncate(float value)
+int FloatToIntTruncate(float afFloat)
 {
-    return (int)value;
+    return (int)afFloat;
 }
 }   // namespace ns_FloatToInt
 
@@ -796,8 +796,8 @@ struct Caps {
     char pad[0x100]; Mgr mgr;
     int BSResource_EntryDB_BSMaterialDB_DBTraits_Force(Clip* const& clip);
 };
-int Caps::BSResource_EntryDB_BSMaterialDB_DBTraits_Force(Clip* const& clip) {
-    Clip* c = clip;
+int Caps::BSResource_EntryDB_BSMaterialDB_DBTraits_Force(Clip* const& arHandle) {
+    Clip* c = arHandle;
     int result = 0;
     unsigned int s = c->flags & 0x70000000;
     if (s == 0x10000000 || s == 0x20000000) {

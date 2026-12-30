@@ -195,11 +195,11 @@ public:
 
 uint64_t BSParticleSystemManager_DetachChild(uint64_t self, uint64_t pkChild)
 {
-    uint64_t outputValue1;
+    uint64_t spobject;
     const uint64_t value41 = *reinterpret_cast<const uint64_t*>(self);
-    outputValue1 = 0;
-    const uint64_t callResult211 = (*reinterpret_cast<const MemberCallback_15*>(value41 + 0x1e0))(self, pkChild, reinterpret_cast<uintptr_t>(&outputValue1));
-    const uint64_t value271 = outputValue1;
+    spobject = 0;
+    const uint64_t callResult211 = (*reinterpret_cast<const MemberCallback_15*>(value41 + 0x1e0))(self, pkChild, reinterpret_cast<uintptr_t>(&spobject));
+    const uint64_t value271 = spobject;
     if (value271 == 0) {
         return callResult211;
     } else {
@@ -311,11 +311,11 @@ public:
 
 uint64_t BSParticleSystemManager_DetachChildAt(uint64_t self, uint64_t i)
 {
-    uint64_t outputValue1;
+    uint64_t spobject;
     const uint64_t value41 = *reinterpret_cast<const uint64_t*>(self);
-    outputValue1 = 0;
-    const uint64_t callResult211 = (*reinterpret_cast<const MemberCallback_15*>(value41 + 0x1f0))(self, i, reinterpret_cast<uintptr_t>(&outputValue1));
-    const uint64_t value271 = outputValue1;
+    spobject = 0;
+    const uint64_t callResult211 = (*reinterpret_cast<const MemberCallback_15*>(value41 + 0x1f0))(self, i, reinterpret_cast<uintptr_t>(&spobject));
+    const uint64_t value271 = spobject;
     if (value271 == 0) {
         return callResult211;
     } else {
@@ -465,11 +465,11 @@ public:
 
 uint64_t BSParticleSystemManager_SetAt(uint64_t self, uint64_t i, uint64_t pkChild)
 {
-    uint64_t outputValue1;
+    uint64_t spobject;
     const uint64_t value41 = *reinterpret_cast<const uint64_t*>(self);
-    outputValue1 = 0;
-    const uint64_t callResult211 = (*reinterpret_cast<const MemberCallback_15*>(value41 + 0x200))(self, i, pkChild, reinterpret_cast<uintptr_t>(&outputValue1));
-    const uint64_t value271 = outputValue1;
+    spobject = 0;
+    const uint64_t callResult211 = (*reinterpret_cast<const MemberCallback_15*>(value41 + 0x200))(self, i, pkChild, reinterpret_cast<uintptr_t>(&spobject));
+    const uint64_t value271 = spobject;
     if (value271 == 0) {
         return callResult211;
     } else {
@@ -750,20 +750,20 @@ public:
     Array items;              // 0x120
 };
 
-void BSParticleSystemManager::BSParticleSystemManager_UpdateChild(void* arg, uint32_t index)
+void BSParticleSystemManager::BSParticleSystemManager_UpdateChild(void* updateData, uint32_t auiIndex)
 {
-    Item** slot = &items.data[index];
+    Item** slot = &items.data[auiIndex];
     Item* item = *slot;
     if (item)
     {
         if (item->active && item->state <= 2 && BSMasterParticleSystem_GetChildParticleCount(item) == 0)
         {
             Item* empty = 0;
-            NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_SetAt(&items, index, &empty);
+            NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_SetAt(&items, auiIndex, &empty);
         }
         else
         {
-            (*slot)->Handle(arg, 0);
+            (*slot)->Handle(updateData, 0);
         }
     }
 }
@@ -913,7 +913,7 @@ void BSReadWriteLock_UnlockRead(void* lock);
 int BSMasterParticleSystem_GetChildParticleCount(Element* element);
 void NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_SetAt(void* target, uint32_t index, uint64_t* value);
 
-void BSParticleSystemManager::UpdateAll(void* context)
+void BSParticleSystemManager::UpdateAll(void* updateData)
 {
     BSReadWriteLock_LockForRead(&ParticleSystemManagerLock);
 
@@ -931,11 +931,11 @@ void BSParticleSystemManager::UpdateAll(void* context)
         }
         else
         {
-            element->unk180(context, 0);
+            element->unk180(updateData, 0);
         }
     }
 
-    UpdateUpwardPass(context);
+    UpdateUpwardPass(updateData);
     return BSReadWriteLock_UnlockRead(&ParticleSystemManagerLock);
 }
 }   // namespace ns_BSParticleSystemManager_UpdateAll
@@ -1189,13 +1189,13 @@ struct NiAVObject
 
 // Runs the typed operation when the object has the expected type.
 // src: reasoned name
-bool BSParticleSystemManager_IsValidMasterParticleSystem(NiAVObject* obj)
+bool BSParticleSystemManager_IsValidMasterParticleSystem(NiAVObject* apObject)
 {
-    if (obj != NULL)
+    if (apObject != NULL)
     {
-        void* type = obj->m_pVtbl->m_pfn10(obj);
+        void* type = apObject->m_pVtbl->m_pfn10(apObject);
         if (type == BSMasterParticleSystem_ms_RTTI)
-            return BSParticleSystemManager_CheckEmitterRecurse(obj, obj);
+            return BSParticleSystemManager_CheckEmitterRecurse(apObject, apObject);
     }
     return false;
 }
@@ -1280,12 +1280,12 @@ struct BSParticleSystemManager
 };
 
 // Returns the child in slot index (null when out of range), under the child-list lock.
-SceneObject* BSParticleSystemManager::BSParticleSystemManager_GetMasterParticleSystem(uint32_t index)
+SceneObject* BSParticleSystemManager::BSParticleSystemManager_GetMasterParticleSystem(uint32_t auiIndex)
 {
     ReadLocker locker(&ParticleSystemManagerLock);
     SceneObject* child = 0;
-    if (index < m_kChildren_m_usMaxSize)
-        child = m_kChildren_m_pBase[index];
+    if (auiIndex < m_kChildren_m_usMaxSize)
+        child = m_kChildren_m_pBase[auiIndex];
     return child;
 }
 }   // namespace ns_BSParticleSystemManager_GetMasterParticleSystem
@@ -1420,7 +1420,7 @@ void* field180;
 void* field188;
 void* field190;
 unsigned field198;unsigned short field19c;bool marked;};
-bool BSParticleSystemManager_ReplaceEmitterRecurse(Object* object,BSMasterParticleSystem* context){if(!object)return false;if(object->Category()){if(object->GetRTTI()==NiParticleSystem_ms_RTTI){object->marked=true;Modifier* modifier=object->modifiers;while(modifier){if(modifier->GetRTTI()==BSPSysMultiTargetEmitterCtlr_ms_RTTI){modifier->context=context;return true;}modifier=modifier->next;}}return false;}else{Object* node=object?object->AsNode():0;if(node){unsigned count=node->count;for(unsigned i=0;i<count;++i){Object* child=node->children[i];if(child && !BSParticleSystemManager_ReplaceEmitterRecurse(child,context))return false;}}}return true;}
+bool BSParticleSystemManager_ReplaceEmitterRecurse(Object* apObject,BSMasterParticleSystem* apMasterSystem){if(!apObject)return false;if(apObject->Category()){if(apObject->GetRTTI()==NiParticleSystem_ms_RTTI){apObject->marked=true;Modifier* modifier=apObject->modifiers;while(modifier){if(modifier->GetRTTI()==BSPSysMultiTargetEmitterCtlr_ms_RTTI){modifier->context=apMasterSystem;return true;}modifier=modifier->next;}}return false;}else{Object* node=apObject?apObject->AsNode():0;if(node){unsigned count=node->count;for(unsigned i=0;i<count;++i){Object* child=node->children[i];if(child && !BSParticleSystemManager_ReplaceEmitterRecurse(child,apMasterSystem))return false;}}}return true;}
 }   // namespace ns_BSParticleSystemManager_ReplaceEmitterRecurse
 
 // @f4 0x141cd6950
@@ -1729,9 +1729,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool BSParticleSystemManager_lambda_0434e04d_operator_call(HandleOwner* owner, void** handle)
+bool BSParticleSystemManager_lambda_0434e04d_operator_call(HandleOwner* owner, void** aHandle)
 {
-    void* entry = *handle;
+    void* entry = *aHandle;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_NiNode((char*)BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, entry, owner->key);
@@ -1753,10 +1753,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool BSParticleSystemManager_lambda_30d21a7c_operator_call(void* context, Entry** item)
+bool BSParticleSystemManager_lambda_30d21a7c_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -1805,9 +1805,9 @@ void MemoryManager_UpdateInitState(char* heap, int* state);
 void MemoryManager_Deallocate(char* heap, void* memory, bool aligned);
 
 // Destroys and frees every element, then optionally releases the array's storage.
-void ClearArray_BSParticleSystemManager_QueuedMPS_BSTArrayHeapAllocator(ElementList* list, bool freeStorage)
+void ClearArray_BSParticleSystemManager_QueuedMPS_BSTArrayHeapAllocator(ElementList* arArray, bool abFreeMemory)
 {
-    for (Element* element : *list) {
+    for (Element* element : *arArray) {
         if (element) {
             BSParticleSystemManager_QueuedMPS_dtor(element);
             if (MemoryManager_Instance_uiinitFence != 2)
@@ -1815,10 +1815,10 @@ void ClearArray_BSParticleSystemManager_QueuedMPS_BSTArrayHeapAllocator(ElementL
             MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, element, false);
         }
     }
-    if (list->allocator.data) {
-        if (freeStorage)
-            list->allocator.Deallocate();
-        list->base.size = 0;
+    if (arArray->allocator.data) {
+        if (abFreeMemory)
+            arArray->allocator.Deallocate();
+        arArray->base.size = 0;
     }
 }
 }   // namespace ns_ClearArray_BSParticleSystemManager_QueuedMPS_BSTArrayHeapAllocator
@@ -1876,16 +1876,16 @@ struct TraversalVisitor;
 int CullChildMarkersFunctor_operator_call_BSParticleSystemManager(TraversalVisitor* visitor, TraversalNode* node);
 
 // Visit a node, then its children in order, stopping early on a result of 1; a result of 2 skips the node.
-int BSVisit_TraverseScenegraphAVObjects_CullChildMarkersFunctor_BSParticleSystemManager(TraversalNode* node, TraversalVisitor* visitor)
+int BSVisit_TraverseScenegraphAVObjects_CullChildMarkersFunctor_BSParticleSystemManager(TraversalNode* apAVObject, TraversalVisitor* visitor)
 {
     unsigned int index = 0;
     int result = 0;
-    if (node) {
-        result = CullChildMarkersFunctor_operator_call_BSParticleSystemManager(visitor, node);
+    if (apAVObject) {
+        result = CullChildMarkersFunctor_operator_call_BSParticleSystemManager(visitor, apAVObject);
         if (result == 2) {
             result = 0;
         } else {
-            TraversalChildren* group = node->GetChildren();
+            TraversalChildren* group = apAVObject->GetChildren();
             if (group) {
                 unsigned int count = group->childCount;
                 for (; index < count && result != 1; ++index) {
@@ -2126,14 +2126,14 @@ struct MarkerVisitor
 };
 
 // Applies the state when the object's name marks it as an editor, LRT, interaction or furniture marker.
-uint32_t MarkerVisitor::CullChildMarkersFunctor_operator_call_BSParticleSystemManager(SceneObject* object)
+uint32_t MarkerVisitor::CullChildMarkersFunctor_operator_call_BSParticleSystemManager(SceneObject* apObject)
 {
-    if (object) {
-        const char* name = object->name.BSFixedString_QString();
+    if (apObject) {
+        const char* name = apObject->name.BSFixedString_QString();
         if (name && *name &&
             (BSstristr_BGSModelMaterialSwap(name, "EditorMarker") || BSstristr_BGSModelMaterialSwap(name, "LRTMarker") ||
              BSstristr_BGSModelMaterialSwap(name, "AnimInteractionMarker") || BSstristr_BGSModelMaterialSwap(name, "FurnitureMarker")))
-            object->SetMarkerState(state);
+            apObject->SetMarkerState(state);
     }
     return 0;
 }
@@ -2229,12 +2229,12 @@ struct BSTEventSinkAnimationDataCleanupEventPtrArray : BSTArrayHeapAllocator, BS
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkAnimationDataCleanupEventPtrArray::BSTArray_BSParticleSystemManager_QueuedMPS_BSTArrayHeapAllocator_Add(BSTEventSinkAnimationDataCleanupEvent* const& item)
+uint32_t BSTEventSinkAnimationDataCleanupEventPtrArray::BSTArray_BSParticleSystemManager_QueuedMPS_BSTArrayHeapAllocator_Add(BSTEventSinkAnimationDataCleanupEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkAnimationDataCleanupEvent*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkAnimationDataCleanupEvent**>(data)[index]) BSTEventSinkAnimationDataCleanupEvent*(item);
+        new (&static_cast<BSTEventSinkAnimationDataCleanupEvent**>(data)[index]) BSTEventSinkAnimationDataCleanupEvent*(aValue);
     }
     return index;
 }
@@ -2268,10 +2268,10 @@ struct BSParticleSystemManager_QueuedMPSPtrArray : BSTArrayHeapAllocator, BSTArr
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSParticleSystemManager_QueuedMPSPtrArray::Clear(bool freeMemory)
+void BSParticleSystemManager_QueuedMPSPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -2443,9 +2443,9 @@ struct BSParticleSystemManager_QueuedMPSPtrArray : BSTArrayHeapAllocator, BSTArr
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSParticleSystemManager_QueuedMPSPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSParticleSystemManager_QueuedMPSPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSParticleSystemManager_QueuedMPS*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSParticleSystemManager_QueuedMPS*));
 }
 }   // namespace ns_BSTArray_MoveItems_BSParticleSystemManager
 
@@ -2479,11 +2479,11 @@ public:
 
 uint64_t BSParticleSystemManager_RemoveMasterParticleSystem_BSMasterParticleSystem(uint64_t self, uint64_t apMasterParticleSystem)
 {
-    uint64_t outputValue1;
+    uint64_t spAVObject;
     const uint64_t value41 = *reinterpret_cast<const uint64_t*>(self);
-    outputValue1 = 0;
-    const uint64_t callResult211 = (*reinterpret_cast<const MemberCallback_15*>(value41 + 0x1e0))(self, apMasterParticleSystem, reinterpret_cast<uintptr_t>(&outputValue1));
-    const uint64_t value271 = outputValue1;
+    spAVObject = 0;
+    const uint64_t callResult211 = (*reinterpret_cast<const MemberCallback_15*>(value41 + 0x1e0))(self, apMasterParticleSystem, reinterpret_cast<uintptr_t>(&spAVObject));
+    const uint64_t value271 = spAVObject;
     if (value271 == 0) {
         return callResult211;
     } else {

@@ -47,11 +47,11 @@ extern "C" void BSPathingRequest_ctor(void* self);
 extern "C" void BSPathingRequest_CopyTo(void* self, void* arg);
 extern "C" void* PathingRequest_vftable;
 
-extern "C" void* PathingRequest_ctor_2(PathingRequest* self, void* arg)
+extern "C" void* PathingRequest_ctor_2(PathingRequest* self, void* aRequest)
 {
     BSPathingRequest_ctor(self);
     *(void**)self = &PathingRequest_vftable;
-    BSPathingRequest_CopyTo(arg, self);
+    BSPathingRequest_CopyTo(aRequest, self);
     return self;
 }
 }   // namespace ns_PathingRequest_ctor_2
@@ -160,9 +160,9 @@ typedef AutoRegisterCreator<PathingRequest, BSTSmartPointerPathingFactoryManager
 
 // Constructs the creator for pathing requests and registers it under key.
 template <>
-PathingRequestCreator* PathingRequestCreator::AutoRegisterCreator_ctor_PathingRequest(const uint32_t& key)
+PathingRequestCreator* PathingRequestCreator::AutoRegisterCreator_ctor_PathingRequest(const uint32_t& arIdentifier)
 {
-    this->AutoRegisterCreator::AutoRegisterCreator(key);
+    this->AutoRegisterCreator::AutoRegisterCreator(arIdentifier);
     return this;
 }
 }   // namespace ns_AutoRegisterCreator_ctor_PathingRequest
@@ -241,19 +241,19 @@ bool BSTScatterTableKernel_SetAt_QuestPathingRequest(FactoryManager* manager, vo
 void BSTScatterTableBase_Rehash_BSPathingRequest_64(FactoryManager* manager);
 
 // Registers the factory with the factory manager, retrying until the registration is accepted.
-Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequest(Factory* factory, uint32_t id)
+Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequest(Factory* factory, uint32_t aiIdentifier)
 {
     bool inserted;
     uint32_t hash;
     Factory* owner;
 
     owner = factory;
-    uint32_t key = id;
+    uint32_t key = aiIdentifier;
     factory->vtable = &AutoRegisterFactory_vftable_PathingRequest;
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_BSPathingRequest()->manager;
     BSCRC32_GenerateCRC_2(&hash, key, 0);
     uint32_t bucket = hash;
-    while (!BSTScatterTableKernel_SetAt_QuestPathingRequest(manager, manager->registry, bucket, &id, &owner, &inserted)) {
+    while (!BSTScatterTableKernel_SetAt_QuestPathingRequest(manager, manager->registry, bucket, &aiIdentifier, &owner, &inserted)) {
         BSTScatterTableBase_Rehash_BSPathingRequest_64(manager);
     }
     factory->vtable = &AutoRegisterSmartPtrDerivedPathingType_vftable_PathingRequest;

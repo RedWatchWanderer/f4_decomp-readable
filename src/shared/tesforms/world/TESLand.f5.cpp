@@ -693,7 +693,7 @@ void TESObjectLAND::CreateGeometry(LoadedLandData* apLoadedData, unsigned auiBlo
     NiColorA* const pweights1 = pweights0 + uiVertexCount;
     NiColorA* const pcolors = pweights1 + uiVertexCount;
     NiPoint2* const ptexCoords = reinterpret_cast<NiPoint2*>(pcolors + uiVertexCount);
-    unsigned char ard[14][uiVertexCount];
+    unsigned char ptexweight[14][uiVertexCount];
     const float fcornerX = pXOffsetBLOCK[auiBlock];
     const float fcornerY = pYOffsetBLOCK[auiBlock];
     for (unsigned i = 0; i < uiVertexCount; ++i) {
@@ -707,9 +707,9 @@ void TESObjectLAND::CreateGeometry(LoadedLandData* apLoadedData, unsigned auiBlo
         pnormals[i].z = apLoadedData->pNormals[auiBlock][i * 3 + 2] * (1.0f / 127.0f);
         pnormals->Unitize();
         for (unsigned j = 0; j < 12; ++j)
-            ard[j][i] = apLoadedData->pPercentArrays[auiBlock][i][j];
-        ard[12][i] = 0;
-        ard[13][i] = 0;
+            ptexweight[j][i] = apLoadedData->pPercentArrays[auiBlock][i][j];
+        ptexweight[12][i] = 0;
+        ptexweight[13][i] = 0;
         pcolors[i].r = apLoadedData->pColors[auiBlock][i * 3] * (1.0f / 255.0f);
         pcolors[i].g = apLoadedData->pColors[auiBlock][i * 3 + 1] * (1.0f / 255.0f);
         pcolors[i].b = apLoadedData->pColors[auiBlock][i * 3 + 2] * (1.0f / 255.0f);
@@ -737,7 +737,7 @@ void TESObjectLAND::CreateGeometry(LoadedLandData* apLoadedData, unsigned auiBlo
     TESLandTexture* const pdefault = apLoadedData->pDefQuadTexture[auiBlock];
     TESLandTexture* ptexarray[12];
     memcpy_s(ptexarray, sizeof(ptexarray), apLoadedData->pQuadTextureArray[auiBlock], sizeof(ptexarray));
-    MergeMatchingTextures(pdefault, ptexarray, ard);
+    MergeMatchingTextures(pdefault, ptexarray, ptexweight);
 
     memset(psums, 0, uiVertexCount * sizeof(NiPoint3));
     for (unsigned i = 0; i < uiTriangleCount; ++i) {
@@ -782,22 +782,22 @@ void TESObjectLAND::CreateGeometry(LoadedLandData* apLoadedData, unsigned auiBlo
         pbinormals[i].z = binormal.z;
         pvertices[i].usTangentX = ConvertFloatToHalf(PackUnit(tangent.x));
         pvertices[i].ucNormal[3] = PackByte(tangent.y);
-        pvertices[i].ucWeight[1] = ard[1][i];
-        pvertices[i].ucWeight[2] = ard[2][i];
-        pvertices[i].ucWeight[3] = ard[3][i];
-        pvertices[i].ucWeight[4] = ard[4][i];
-        pvertices[i].ucWeight[5] = ard[5][i];
+        pvertices[i].ucWeight[1] = ptexweight[1][i];
+        pvertices[i].ucWeight[2] = ptexweight[2][i];
+        pvertices[i].ucWeight[3] = ptexweight[3][i];
+        pvertices[i].ucWeight[4] = ptexweight[4][i];
+        pvertices[i].ucWeight[5] = ptexweight[5][i];
         pvertices[i].ucBinormal[3] = PackByte(tangent.z);
         pvertices[i].ucBinormal[0] = PackByte(binormal.x);
         pvertices[i].ucBinormal[1] = PackByte(binormal.y);
         pvertices[i].ucBinormal[2] = PackByte(binormal.z);
-        pvertices[i].ucWeight[0] = ard[0][i];
-        pweights0[i].r = ard[0][i] * (1.0f / 255.0f);
-        pweights0[i].g = ard[1][i] * (1.0f / 255.0f);
-        pweights0[i].b = ard[2][i] * (1.0f / 255.0f);
-        pweights0[i].a = ard[3][i] * (1.0f / 255.0f);
-        pweights1[i].r = ard[4][i] * (1.0f / 255.0f);
-        pweights1[i].g = ard[5][i] * (1.0f / 255.0f);
+        pvertices[i].ucWeight[0] = ptexweight[0][i];
+        pweights0[i].r = ptexweight[0][i] * (1.0f / 255.0f);
+        pweights0[i].g = ptexweight[1][i] * (1.0f / 255.0f);
+        pweights0[i].b = ptexweight[2][i] * (1.0f / 255.0f);
+        pweights0[i].a = ptexweight[3][i] * (1.0f / 255.0f);
+        pweights1[i].r = ptexweight[4][i] * (1.0f / 255.0f);
+        pweights1[i].g = ptexweight[5][i] * (1.0f / 255.0f);
         pweights1[i].b = 0.0f;
         pweights1[i].a = 0.0f;
     }

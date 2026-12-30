@@ -178,13 +178,13 @@ struct Vector_14149e8d0 {
 void std_vector_Reallocate_basic_string(Vector_14149e8d0* v, unsigned long long count);
 
 // src: a string in the executable ("vector<T> too long"): std::vector::reserve for 32-byte elements. Name unknown.
-void std_vector_reserve_basic_string(Vector_14149e8d0* v, unsigned long long count)
+void std_vector_reserve_basic_string(Vector_14149e8d0* v, unsigned long long _Count)
 {
-    if ((unsigned long long)(v->end - v->first) < count) {
-        if (count > 0x7ffffffffffffff) {
+    if ((unsigned long long)(v->end - v->first) < _Count) {
+        if (_Count > 0x7ffffffffffffff) {
             std::_Xlength_error("vector<T> too long");
         }
-        std_vector_Reallocate_basic_string(v, count);
+        std_vector_Reallocate_basic_string(v, _Count);
     }
 }
 }   // namespace ns_std_vector_reserve_basic_string
@@ -220,13 +220,13 @@ public:
   };
 };
 
-void OurReader::Errors::std_deque_resize_OurReader(size_type newsize) {
-  if (newsize < this->_Mysize)
-    erase(std_deque_begin_OurReader_jsoncpp() + newsize, end());
-  else if (this->_Mysize < newsize) {
-    _Alty alval(this->_Getal());
+void OurReader::Errors::std_deque_resize_OurReader(size_type _Newsize) {
+  if (_Newsize < this->_Mysize)
+    erase(std_deque_begin_OurReader_jsoncpp() + _Newsize, end());
+  else if (this->_Mysize < _Newsize) {
+    _Alty _Alval(this->_Getal());
     this->_Orphan_all();
-    while (this->_Mysize < newsize) {
+    while (this->_Mysize < _Newsize) {
       if (this->_Mapsize <= this->_Mysize + 1)
         _Growmap(1);
       this->_Myoff &= this->_Mapsize - 1;
@@ -234,7 +234,7 @@ void OurReader::Errors::std_deque_resize_OurReader(size_type newsize) {
       size_type block = this->_Getblock(newoff);
       if (this->_Map[block] == pointer())
         this->_Map[block] = this->_Getal().allocate(1);
-      std::_Uninitialized_default_fill_n(this->_Map[block] + newoff % 1, 1, alval);
+      std::_Uninitialized_default_fill_n(this->_Map[block] + newoff % 1, 1, _Alval);
       ++this->_Mysize;
     }
   }
@@ -275,13 +275,13 @@ public:
   };
 };
 
-void Reader::Errors::std_deque_resize_Reader(size_type newsize) {
-  if (newsize < this->_Mysize)
-    erase(std_deque_begin_Reader_jsoncpp() + newsize, std_deque_Json_Reader_ErrorInfo_std_allocator_Json_Reader_ErrorInfo_end());
-  else if (this->_Mysize < newsize) {
-    _Alty alval(this->_Getal());
+void Reader::Errors::std_deque_resize_Reader(size_type _Newsize) {
+  if (_Newsize < this->_Mysize)
+    erase(std_deque_begin_Reader_jsoncpp() + _Newsize, std_deque_Json_Reader_ErrorInfo_std_allocator_Json_Reader_ErrorInfo_end());
+  else if (this->_Mysize < _Newsize) {
+    _Alty _Alval(this->_Getal());
     this->_Orphan_all();
-    while (this->_Mysize < newsize) {
+    while (this->_Mysize < _Newsize) {
       if (this->_Mapsize <= this->_Mysize + 1)
         _Growmap(1);
       this->_Myoff &= this->_Mapsize - 1;
@@ -289,7 +289,7 @@ void Reader::Errors::std_deque_resize_Reader(size_type newsize) {
       size_type block = this->_Getblock(newoff);
       if (this->_Map[block] == pointer())
         this->_Map[block] = this->_Getal().allocate(1);
-      std::_Uninitialized_default_fill_n(this->_Map[block] + newoff % 1, 1, alval);
+      std::_Uninitialized_default_fill_n(this->_Map[block] + newoff % 1, 1, _Alval);
       ++this->_Mysize;
     }
   }

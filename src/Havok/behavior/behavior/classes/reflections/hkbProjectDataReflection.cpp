@@ -38,9 +38,9 @@ struct Object
 };
 
 
-void cleanupLoadedObjecthkbProjectData(Object* apArg1)
+void cleanupLoadedObjecthkbProjectData(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkbProjectData
 
@@ -57,9 +57,9 @@ void hkbProjectData_ctor(Geometry* self, hkFinishLoadedObjectFlag flag);
 void* getVtablehkbProjectData()
 {
     hkFinishLoadedObjectFlag flag = {0};
-    Geometry obj;
-    hkbProjectData_ctor(&obj, flag);
-    return obj.vtable;
+    Geometry u;
+    hkbProjectData_ctor(&u, flag);
+    return u.vtable;
 }
 }   // namespace ns_getVtablehkbProjectData
 

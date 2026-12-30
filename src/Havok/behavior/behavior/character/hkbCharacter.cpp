@@ -429,13 +429,13 @@ void hkbCharacter::deactivate(bool cleanupOutput)
     uint8_t * v4;
     int index;
     int64_t v6;
-    uint8_t s68[96];
+    uint8_t context[96];
 
     if ((*(int64_t *)(self + 0x80) != 0) && (*(char *)(*(int64_t *)(self + 0x80) + 0x1aa) != '\0')) {
         v6 = *(int64_t *)(self + 0xa0);
-        hkbContext_ctor_hkbCharacter(s68,self,GetF8_hkbCharacter_deactivate(*(uint8_t **)(self + 0xa0)),GetF0_hkbCharacter_deactivate(*(uint8_t **)(self + 0xa0)));
-        ((hkbCharacter *)(self))->deactivateInternal((hkbContext const *)(s68));
-        (*(void (**)(int64_t *, uint8_t *))(**(int64_t **)(self + 0x80) + 0x50))(*(int64_t **)(self + 0x80),s68);
+        hkbContext_ctor_hkbCharacter(context,self,GetF8_hkbCharacter_deactivate(*(uint8_t **)(self + 0xa0)),GetF0_hkbCharacter_deactivate(*(uint8_t **)(self + 0xa0)));
+        ((hkbCharacter *)(self))->deactivateInternal((hkbContext const *)(context));
+        (*(void (**)(int64_t *, uint8_t *))(**(int64_t **)(self + 0x80) + 0x50))(*(int64_t **)(self + 0x80),context);
         if (*(uint8_t **)(self + 0x58) != (uint8_t *)0x0) {
             ((hkbFootIkDriver *)(*(uint8_t **)(self + 0x58)))->reset();
         }
@@ -463,7 +463,7 @@ void hkbCharacter::deactivate(bool cleanupOutput)
                 } while (index < *(int *)(listeners + 8));
             }
         }
-        hkbContext_dtor(s68);
+        hkbContext_dtor(context);
     }
     hkReferencedObject_removeReferences(*(uint8_t ***)(self + 0xa8),*(int *)(self + 0xb0),8);
     *(uint32_t *)(self + 0xb0) = 0;
@@ -493,22 +493,22 @@ void hkbCharacter_allocateOutputInternal(uint8_t*, uint8_t*);
 
 void hkbCharacter_allocateOutput(uint8_t* self)
 {
-    uint64_t l38[6];
+    uint64_t setup[6];
     uint32_t t0;
-    *(uint64_t*)(l38) = (uint64_t)1;
-    *(uint32_t*)((uint8_t*)l38 + 0x14) = 0x15;
-    *(uint32_t*)((uint8_t*)l38 + 0x24) = 0x80000000u;
-    *(uint64_t*)((uint8_t*)l38 + 0x8) = (uint64_t)0;
-    *(uint32_t*)((uint8_t*)l38 + 0x10) = 0;
-    *(uint64_t*)((uint8_t*)l38 + 0x18) = (uint64_t)0;
-    *(uint32_t*)((uint8_t*)l38 + 0x20) = 0;
-    *(uint32_t*)((uint8_t*)l38 + 0x28) = 0;
-    hkbCharacter_getOutputSetupInternal(self, ((uint8_t*)l38));
-    hkbCharacter_allocateOutputInternal(self, ((uint8_t*)l38));
-    t0 = *(uint32_t*)((uint8_t*)l38 + 0x24);
-    *(uint32_t*)((uint8_t*)l38 + 0x20) = 0;
+    *(uint64_t*)(setup) = (uint64_t)1;
+    *(uint32_t*)((uint8_t*)setup + 0x14) = 0x15;
+    *(uint32_t*)((uint8_t*)setup + 0x24) = 0x80000000u;
+    *(uint64_t*)((uint8_t*)setup + 0x8) = (uint64_t)0;
+    *(uint32_t*)((uint8_t*)setup + 0x10) = 0;
+    *(uint64_t*)((uint8_t*)setup + 0x18) = (uint64_t)0;
+    *(uint32_t*)((uint8_t*)setup + 0x20) = 0;
+    *(uint32_t*)((uint8_t*)setup + 0x28) = 0;
+    hkbCharacter_getOutputSetupInternal(self, ((uint8_t*)setup));
+    hkbCharacter_allocateOutputInternal(self, ((uint8_t*)setup));
+    t0 = *(uint32_t*)((uint8_t*)setup + 0x24);
+    *(uint32_t*)((uint8_t*)setup + 0x20) = 0;
     if (((int32_t)t0 >= 0)) {
-        ((void (*)(uint8_t*, uint64_t, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)hkContainerHeapAllocator_s_alloc + 0x20))(hkContainerHeapAllocator_s_alloc, *(uint64_t*)((uint8_t*)l38 + 0x18), ((t0 & 0x3fffffff) * 4));
+        ((void (*)(uint8_t*, uint64_t, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)hkContainerHeapAllocator_s_alloc + 0x20))(hkContainerHeapAllocator_s_alloc, *(uint64_t*)((uint8_t*)setup + 0x18), ((t0 & 0x3fffffff) * 4));
     }
 }
 }   // namespace ns_hkbCharacter_allocateOutput
@@ -528,12 +528,12 @@ struct hkbCharacter
 void hkbCharacter_ensureDriversSupportCapabilities(hkbCharacter*, int);
 void hkbCharacter_refreshOutput(hkbCharacter*);
 
-void hkbCharacter::setCapabilities(int apArg2)
+void hkbCharacter::setCapabilities(int capabilities)
 {
     int value = m_effectiveCapabilities;
-    m_capabilities = apArg2;
-    m_effectiveCapabilities = apArg2;
-    hkbCharacter_ensureDriversSupportCapabilities(this, apArg2);
+    m_capabilities = capabilities;
+    m_effectiveCapabilities = capabilities;
+    hkbCharacter_ensureDriversSupportCapabilities(this, capabilities);
     if (value != m_effectiveCapabilities)
     {
         hkbCharacter_refreshOutput(this);
@@ -608,20 +608,20 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void hkbCharacter::setAssetManager(hkbProjectAssetManager* apArg2)
+void hkbCharacter::setAssetManager(hkbProjectAssetManager* assetManager)
 {
-    if (m_assetManager != apArg2)
+    if (m_assetManager != assetManager)
     {
-        if (apArg2 != 0)
+        if (assetManager != 0)
         {
-            HkAddReference(apArg2);
+            HkAddReference(assetManager);
         }
         if (m_assetManager != 0)
         {
             hkbProjectAssetManager_unloadCharacterInstanceInternal(m_assetManager, this);
             HkRemoveReference(m_assetManager);
         }
-        m_assetManager = apArg2;
+        m_assetManager = assetManager;
     }
 }
 }   // namespace ns_hkbCharacter_setAssetManager
@@ -802,20 +802,20 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void hkbCharacter::setRagdollInterface(hkbRagdollInterface* apArg2)
+void hkbCharacter::setRagdollInterface(hkbRagdollInterface* ragdoll)
 {
-    if (apArg2 != 0)
+    if (ragdoll != 0)
     {
-        HkAddReference(apArg2);
+        HkAddReference(ragdoll);
     }
     if (m_ragdollInterface != 0)
     {
         HkRemoveReference(m_ragdollInterface);
     }
-    (&m_ragdollInterface)[0] = apArg2;
+    (&m_ragdollInterface)[0] = ragdoll;
     if (m_ragdollDriver != 0)
     {
-        hkbRagdollDriver_setRagdollInterface(m_ragdollDriver, apArg2);
+        hkbRagdollDriver_setRagdollInterface(m_ragdollDriver, ragdoll);
     }
     hkbCharacter_refreshOutput(this);
 }
@@ -1245,9 +1245,9 @@ void hkbCharacter::filterRigidBodyResults(hkbPhysicsInterface* physicsInterface,
             }
             else
             {
-                hkbCharacter* c;
-                physicsInterface->getCharacterFromRigidBody(&c, rbsInOut[i], 0x1400);
-                if ((excludeThisCharacter && c == this) || (inCharactersOnly && c == 0))
+                hkbCharacter* pv;
+                physicsInterface->getCharacterFromRigidBody(&pv, rbsInOut[i], 0x1400);
+                if ((excludeThisCharacter && pv == this) || (inCharactersOnly && pv == 0))
                 {
                     rbsInOut.removeAt(i);
                 }
@@ -1992,10 +1992,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkaBoneAttachment_operator_new(unsigned long long value)
+void hkaBoneAttachment_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkaBoneAttachment_operator_new
 
@@ -2022,10 +2022,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkbCharacterControllerDriver_operator_new(unsigned long long value)
+void hkbCharacterControllerDriver_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkbCharacterControllerDriver_operator_new
 
@@ -2099,10 +2099,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkbFootIkDriver_operator_new(unsigned long long value)
+void hkbFootIkDriver_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkbFootIkDriver_operator_new
 
@@ -2129,10 +2129,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkbHandIkDriver_operator_new(unsigned long long value)
+void hkbHandIkDriver_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkbHandIkDriver_operator_new
 
@@ -2159,10 +2159,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkbRagdollDriver_operator_new(unsigned long long value)
+void hkbRagdollDriver_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkbRagdollDriver_operator_new
 
@@ -2252,14 +2252,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkbDockingDriver_operator_delete(GameObject* object, uint64_t index)
+void hkbDockingDriver_operator_delete(GameObject* p, uint64_t nbytes)
 {
-    uint16_t stored = object->storedIndex;
+    uint16_t stored = p->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->unknown010(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkbDockingDriver_operator_delete
 
@@ -2631,10 +2631,10 @@ struct Array {
     void hkArrayBase_hkaBoneAttachment_clearAndDeallocate(hkMemoryAllocator& allocator);
 };
 // src: New Vegas Havok array clear/deallocate reference; concrete original type unknown.
-void Array::hkArrayBase_hkaBoneAttachment_clearAndDeallocate(hkMemoryAllocator& allocator) {
+void Array::hkArrayBase_hkaBoneAttachment_clearAndDeallocate(hkMemoryAllocator& alloc) {
     count = 0;
     if ((capacity & 0x80000000) == 0)
-        allocator.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(Element));
+        alloc.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(Element));
     data = 0;
     capacity = 0x80000000;
 }
@@ -2657,10 +2657,10 @@ struct Array {
     void hkArrayBase_hkbCharacter_clearAndDeallocate(hkMemoryAllocator& allocator);
 };
 // src: New Vegas Havok array clear/deallocate reference; concrete original type unknown.
-void Array::hkArrayBase_hkbCharacter_clearAndDeallocate(hkMemoryAllocator& allocator) {
+void Array::hkArrayBase_hkbCharacter_clearAndDeallocate(hkMemoryAllocator& alloc) {
     count = 0;
     if ((capacity & 0x80000000) == 0)
-        allocator.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(Element));
+        alloc.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(Element));
     data = 0;
     capacity = 0x80000000;
 }
@@ -2679,9 +2679,9 @@ struct Array {
  Element* data; int count; int capacity;
  void hkArrayBase_hkaBoneAttachment_pushBack(Allocator& allocator, const Element& value);
 };
-void Array::hkArrayBase_hkaBoneAttachment_pushBack(Allocator& allocator, const Element& value) {
- if(count==(capacity&0x3fffffff)) hkArrayUtil_reserveMore(allocator,this,sizeof(Element));
- ConstructWithCopy(data+count,1,value);
+void Array::hkArrayBase_hkaBoneAttachment_pushBack(Allocator& alloc, const Element& t) {
+ if(count==(capacity&0x3fffffff)) hkArrayUtil_reserveMore(alloc,this,sizeof(Element));
+ ConstructWithCopy(data+count,1,t);
  ++count;
 }
 }   // namespace ns_hkArrayBase_hkaBoneAttachment_pushBack
@@ -2699,9 +2699,9 @@ struct Array {
  Element* data; int count; int capacity;
  void hkArrayBase_hkbCharacter_pushBack(Allocator& allocator, const Element& value);
 };
-void Array::hkArrayBase_hkbCharacter_pushBack(Allocator& allocator, const Element& value) {
- if(count==(capacity&0x3fffffff)) hkArrayUtil_reserveMore(allocator,this,sizeof(Element));
- ConstructWithCopy(data+count,1,value);
+void Array::hkArrayBase_hkbCharacter_pushBack(Allocator& alloc, const Element& t) {
+ if(count==(capacity&0x3fffffff)) hkArrayUtil_reserveMore(alloc,this,sizeof(Element));
+ ConstructWithCopy(data+count,1,t);
  ++count;
 }
 }   // namespace ns_hkArrayBase_hkbCharacter_pushBack
@@ -2880,11 +2880,11 @@ public:
 void hkArrayUtil_reserveMore(hkMemoryAllocator& a, void* array, int sizeElem);   // hkArrayUtil::_reserveMore
 
 template <class T>
-void hkArray<T>::pushBack(const T& t)
+void hkArray<T>::pushBack(const T& e)
 {
     if (m_size == getCapacity())
         hkArrayUtil_reserveMore(ContainerAllocator(), this, sizeof(T));
-    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, t);
+    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, e);
     m_size++;
 }
 
@@ -2944,11 +2944,11 @@ public:
 void hkArrayUtil_reserveMore(hkMemoryAllocator& a, void* array, int sizeElem);   // hkArrayUtil::_reserveMore
 
 template <class T>
-void hkArray<T>::pushBack(const T& t)
+void hkArray<T>::pushBack(const T& e)
 {
     if (m_size == getCapacity())
         hkArrayUtil_reserveMore(ContainerAllocator(), this, sizeof(T));
-    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, t);
+    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, e);
     m_size++;
 }
 
@@ -2989,10 +2989,10 @@ public:
 
 // Drops the reference held by the old pointee, if any, and installs `value`
 // in the holder.  src: reasoned name (RefHolder pointer assignment that releases the previous reference)
-void AssignRefCountedPtr(RefHolder* self, RefCountedObject* value)
+void AssignRefCountedPtr(RefHolder* self, RefCountedObject* e)
 {
     RefCountedObject* old = self->ptr;
-    if (old && old != value && old->refCount.memSizeAndFlags != 0) {
+    if (old && old != e && old->refCount.memSizeAndFlags != 0) {
         uint32_t oldValue;
         uint32_t newValue;
         do {
@@ -3003,7 +3003,7 @@ void AssignRefCountedPtr(RefHolder* self, RefCountedObject* value)
         if ((uint16_t)newValue == 0)
             old->Destroy();
     }
-    self->ptr = value;
+    self->ptr = e;
 }
 }   // namespace ns_hkRefPtr_hkbCharacterControllerDriver_setAndDontIncrementRefCount
 
@@ -3030,10 +3030,10 @@ public:
     };
 };
 
-void hkRefPtr_hkbDockingDriver_setAndDontIncrementRefCount(hkbDockingDriver** slot, hkbDockingDriver* object)
+void hkRefPtr_hkbDockingDriver_setAndDontIncrementRefCount(hkbDockingDriver** slot, hkbDockingDriver* e)
 {
     hkbDockingDriver* old = *slot;
-    if (old && old != object && old->flags != 0)
+    if (old && old != e && old->flags != 0)
     {
         long expected;
         long desired;
@@ -3045,7 +3045,7 @@ void hkRefPtr_hkbDockingDriver_setAndDontIncrementRefCount(hkbDockingDriver** sl
         if ((uint16_t)desired == 0)
             old->DeleteThis();
     }
-    *slot = object;
+    *slot = e;
 }
 }   // namespace ns_hkRefPtr_hkbDockingDriver_setAndDontIncrementRefCount
 
@@ -3072,10 +3072,10 @@ public:
     };
 };
 
-void hkRefPtr_hkbFootIkDriver_setAndDontIncrementRefCount(hkbFootIkDriver** slot, hkbFootIkDriver* object)
+void hkRefPtr_hkbFootIkDriver_setAndDontIncrementRefCount(hkbFootIkDriver** slot, hkbFootIkDriver* e)
 {
     hkbFootIkDriver* old = *slot;
-    if (old && old != object && old->flags != 0)
+    if (old && old != e && old->flags != 0)
     {
         long expected;
         long desired;
@@ -3087,7 +3087,7 @@ void hkRefPtr_hkbFootIkDriver_setAndDontIncrementRefCount(hkbFootIkDriver** slot
         if ((uint16_t)desired == 0)
             old->DeleteThis();
     }
-    *slot = object;
+    *slot = e;
 }
 }   // namespace ns_hkRefPtr_hkbFootIkDriver_setAndDontIncrementRefCount
 
@@ -3145,10 +3145,10 @@ public:
     };
 };
 
-void hkRefPtr_hkbRagdollDriver_setAndDontIncrementRefCount(hkbRagdollDriver** slot, hkbRagdollDriver* object)
+void hkRefPtr_hkbRagdollDriver_setAndDontIncrementRefCount(hkbRagdollDriver** slot, hkbRagdollDriver* e)
 {
     hkbRagdollDriver* old = *slot;
-    if (old && old != object && old->flags != 0)
+    if (old && old != e && old->flags != 0)
     {
         long expected;
         long desired;
@@ -3160,6 +3160,6 @@ void hkRefPtr_hkbRagdollDriver_setAndDontIncrementRefCount(hkbRagdollDriver** sl
         if ((uint16_t)desired == 0)
             old->DeleteThis();
     }
-    *slot = object;
+    *slot = e;
 }
 }   // namespace ns_hkRefPtr_hkbRagdollDriver_setAndDontIncrementRefCount

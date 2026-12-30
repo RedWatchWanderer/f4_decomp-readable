@@ -1860,17 +1860,17 @@ UI_MESSAGE_RESULTS WorkshopMenu::ProcessMessage(UIMessage& message)
             bool placementStatusChanged = event == strPlacementStatusChanged;
             if (event == strUpdateButtons || event == strItemScrapped || placementStatusChanged) {
                 if (!placementStatusChanged) {
-                    unsigned int index = 0;
-                    unsigned int childIndex = 0;
-                    Workshop::WorkshopMenuNode* node = Workshop::GetSelectedWorkshopMenuNode(Workshop_uiCurrentRow, index);
-                    if (!Workshop::GetSelectedWorkshopMenuNode(Workshop_uiCurrentRow + 1, childIndex)) {
+                    unsigned int uiselectedIndexOffset = 0;
+                    unsigned int uicolumn = 0;
+                    Workshop::WorkshopMenuNode* pnode = Workshop::GetSelectedWorkshopMenuNode(Workshop_uiCurrentRow, uiselectedIndexOffset);
+                    if (!Workshop::GetSelectedWorkshopMenuNode(Workshop_uiCurrentRow + 1, uicolumn)) {
                         unsigned int available;
-                        if ((!Workshop::GetAvailableCount(available, Workshop_uiCurrentRow, index) ? 0 : available) == 0 || (node && node->pRecipe && Workshop::GetStoredItemCount(*node->pForm) == 0
-                            && !node->pRecipe->conditions.IsTrue(reinterpret_cast<TESObjectREFR*>(pPlayer_2),
+                        if ((!Workshop::GetAvailableCount(available, Workshop_uiCurrentRow, uiselectedIndexOffset) ? 0 : available) == 0 || (pnode && pnode->pRecipe && Workshop::GetStoredItemCount(*pnode->pForm) == 0
+                            && !pnode->pRecipe->conditions.IsTrue(reinterpret_cast<TESObjectREFR*>(pPlayer_2),
                                 reinterpret_cast<TESObjectREFR*>(pPlayer_2)))) {
-                            Workshop::ContextData data(*pPlayer_2);
+                            Workshop::ContextData workshopContext(*pPlayer_2);
                             if (Workshop::QNewItemMode() && !Workshop::IsPlacementItemWire()) {
-                                Workshop::ToggleEditMode(data);
+                                Workshop::ToggleEditMode(workshopContext);
                             }
                         }
                     }
@@ -1940,23 +1940,23 @@ UI_MESSAGE_RESULTS WorkshopMenu::ProcessMessage(UIMessage& message)
                 }
             }
         }
-        unsigned int index = 0;
-        Workshop::WorkshopMenuNode* node = Workshop::GetSelectedWorkshopMenuNode(Workshop_uiCurrentRow, index);
-        if (loaded && node) {
+        unsigned int uiselectedIndexOffset = 0;
+        Workshop::WorkshopMenuNode* pnode = Workshop::GetSelectedWorkshopMenuNode(Workshop_uiCurrentRow, uiselectedIndexOffset);
+        if (loaded && pnode) {
             {
-                unsigned int uiCount = node->pForm ? Workshop::GetStoredItemCount(*node->pForm) : 0u;
+                unsigned int uiCount = pnode->pForm ? Workshop::GetStoredItemCount(*pnode->pForm) : 0u;
                 Scaleform::GFx::Value aArgs[1];
                 aArgs[0].SetUInt(uiCount);
                 menuObj.Invoke("SetItemCount", 0, aArgs, 1);
             }
             {
-                unsigned int uiOriginFile = Workshop::GetWorkshopMenuNodeOriginFileIndex(*node);
+                unsigned int uiOriginFile = Workshop::GetWorkshopMenuNodeOriginFileIndex(*pnode);
                 Scaleform::GFx::Value aArgs[1];
                 aArgs[0].SetUInt(uiOriginFile);
                 menuObj.Invoke("SetItemIsNew", 0, aArgs, 1);
             }
         }
-        lambda_09f6a210ec1ef9c343be8cd7f7cee69a isSelected = { this, &index, &node };
+        lambda_09f6a210ec1ef9c343be8cd7f7cee69a isSelected = { this, &uiselectedIndexOffset, &pnode };
         unsigned int found = 0xFFFFFFFF; // Q14: an unsigned index (an int -1 shares one register with the reference-count decrement)
         unsigned int count = DisplayItemModelsA.size();
         for (unsigned int i = 0; i < count; ++i) {
@@ -1967,8 +1967,8 @@ UI_MESSAGE_RESULTS WorkshopMenu::ProcessMessage(UIMessage& message)
                 found = i;
             }
         }
-        int selected = found;
-        lambda_1292e8dece64b31a4fd9c75fac82193e update = { this, &selected };
+        int uiindex = found;
+        lambda_1292e8dece64b31a4fd9c75fac82193e update = { this, &uiindex };
         for (DisplayItem* it = DisplayItemModelsA.begin(), * last = DisplayItemModelsA.end(); it != last; ++it) {
             int result = update.WorkshopMenu_lambda_1292e8de_operator_call(*it);
             if (result != 1) {
@@ -2577,15 +2577,15 @@ void WorkshopMenu::UpdateDisplayName() {
     Workshop::WorkshopMenuNode *pnode = Workshop::GetSelectedWorkshopMenuNode(Workshop_uiCurrentRow, uicolumn);
     TESForm *pkeyword = pnode ? pnode->filterKeyword : 0;
     Value name;
-    Value path;
+    Value displayPath;
     NiPointer<TESObjectREFR> spref;
     RefHandleManager::GetSmartPointer(Workshop_hPlacementItem, spref);
     bool bneedsRepair = Workshop::ItemNeedsRepair(spref);
-    char displayPath[260] = "\0";
+    char path[260] = "\0";
     char delimeter[2] = ";";
-    if (Workshop::GetPathTextToWorkshopMenuNode(displayPath, delimeter)) {
-        path = displayPath;
-        MenuObj.SetMember("displayPath", path);
+    if (Workshop::GetPathTextToWorkshopMenuNode(path, delimeter)) {
+        displayPath = path;
+        MenuObj.SetMember("displayPath", displayPath);
     }
     if (pnode && pnode->children.QSize() > 0) {
         if (spref && spref->IsSpline()) {
@@ -4130,10 +4130,10 @@ public:
 };
 
 // Tells the menu movie how many items to show.  src: modding community (Buffout 4 PDB)
-void WorkshopMenu::SetItemCount(uint32_t count)
+void WorkshopMenu::SetItemCount(uint32_t auiCount)
 {
-    Scaleform::GFx::Value arg(count);
-    menuObj.Invoke("SetItemCount", 0, &arg, 1);
+    Scaleform::GFx::Value args(auiCount);
+    menuObj.Invoke("SetItemCount", 0, &args, 1);
 }
 }   // namespace ns_WorkshopMenu_SetItemCount
 
@@ -5051,7 +5051,7 @@ TESForm* TESForm_GetFormByNumericID(uint32_t formID);               // the form 
 Handle* TESObjectREFR_GetHandle(TESForm* form, Handle* handle);  // the form's handle
 uint32_t WorkshopMenu_lambda_94233652_operator_call(Visitor* visitor, Handle* handle, uint32_t value);
 
-void ExtraDataList_ForEachPowerLink_lambda_94233652(ExtraDataList* owner, Visitor* visitor)
+void ExtraDataList_ForEachPowerLink_lambda_94233652(ExtraDataList* owner, Visitor* arFunc)
 {
     Item* item;
     {
@@ -5065,7 +5065,7 @@ void ExtraDataList_ForEachPowerLink_lambda_94233652(ExtraDataList* owner, Visito
             TESForm* form = TESForm_GetFormByNumericID(entry.formID);
             Handle temporary;
             Handle handle = form ? Handle(*TESObjectREFR_GetHandle(form, &temporary)) : Handle(BSUntypedPointerHandle_21_5_hNull);
-            if (WorkshopMenu_lambda_94233652_operator_call(visitor, &handle, entry.value) != 1)
+            if (WorkshopMenu_lambda_94233652_operator_call(arFunc, &handle, entry.value) != 1)
                 break;
         }
     }
@@ -5142,7 +5142,7 @@ TESForm* TESForm_GetFormByNumericID(uint32_t formID);               // the form 
 Handle* TESObjectREFR_GetHandle(TESForm* form, Handle* handle);  // the form's handle
 uint32_t WorkshopMenu_lambda_9946887a_operator_call(Visitor* visitor, Handle* handle, uint32_t value);
 
-void ExtraDataList_ForEachPowerLink_lambda_9946887a(ExtraDataList* owner, Visitor* visitor)
+void ExtraDataList_ForEachPowerLink_lambda_9946887a(ExtraDataList* owner, Visitor* arFunc)
 {
     Item* item;
     {
@@ -5156,7 +5156,7 @@ void ExtraDataList_ForEachPowerLink_lambda_9946887a(ExtraDataList* owner, Visito
             TESForm* form = TESForm_GetFormByNumericID(entry.formID);
             Handle temporary;
             Handle handle = form ? Handle(*TESObjectREFR_GetHandle(form, &temporary)) : Handle(BSUntypedPointerHandle_21_5_hNull);
-            if (WorkshopMenu_lambda_9946887a_operator_call(visitor, &handle, entry.value) != 1)
+            if (WorkshopMenu_lambda_9946887a_operator_call(arFunc, &handle, entry.value) != 1)
                 break;
         }
     }
@@ -5297,12 +5297,12 @@ public:
 
 // Allocates and constructs a WorkshopMenu.  src: modding community (Buffout 4 PDB)
 template <>
-IMenu* TMenuFactory<WorkshopMenu, &g_pWorkshopMenuName>::CreateMenu(UIMessage& message)
+IMenu* TMenuFactory<WorkshopMenu, &g_pWorkshopMenuName>::CreateMenu(UIMessage& arMessage)
 {
     MemoryContextScope context(66);
     void* memory = Scaleform_Memory_pGlobalHeap->Alloc(0x440);  // sizeof(WorkshopMenu)
     if (memory) {
-        return static_cast<WorkshopMenu*>(memory)->WorkshopMenu_ctor(message);
+        return static_cast<WorkshopMenu*>(memory)->WorkshopMenu_ctor(arMessage);
     }
     return 0;
 }

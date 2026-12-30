@@ -875,13 +875,13 @@ struct NiRefPointer
 	NiRefObject* object;  // 00
 };
 
-NiRefPointer& NiRefPointer::NiPointer_NiParticlesData_operator_assign(NiRefObject* a_object)
+NiRefPointer& NiRefPointer::NiPointer_NiParticlesData_operator_assign(NiRefObject* apObject)
 {
 	NiRefObject* old = object;
-	if (old != a_object) {
-		if (a_object)
-			_InterlockedIncrement(&a_object->refCount);
-		object = a_object;
+	if (old != apObject) {
+		if (apObject)
+			_InterlockedIncrement(&apObject->refCount);
+		object = apObject;
 		if (old && _InterlockedDecrement(&old->refCount) == 0)
 			old->DeleteThis();
 	}
@@ -1023,7 +1023,7 @@ struct NiAVObject {
     void SetFlags(void* v);
 };
 
-void NiAVObject::SetFlags(void* v) { m_uFlags = v; }
+void NiAVObject::SetFlags(void* auiFlags) { m_uFlags = auiFlags; }
 }   // namespace ns_NiAVObject_SetFlags
 
 // @f4 0x141bb7420

@@ -119,10 +119,10 @@ extern unsigned char BSPathSmootherPOVSearch_vftable[];
 void BSTArrayBase_ctor(void*);
 void AStarSearch_BSPathSmootherPOVNode_BSPathSmootherPOVLink_12_ctor(void*, void*, void*, void*);
 
-void* BSPathSmootherPOVSearch_ctor(BSPathSmootherPOVSearch* apArg1, void* apArg2, void* apArg3, void* apArg4, void* apArg5, void* apArg6, void* apArg7, void* apArg8)
+void* BSPathSmootherPOVSearch_ctor(BSPathSmootherPOVSearch* apArg1, void* arRequest, void* arBadNodes, void* arTriSolution, void* arLinks, void* arPreferredRayCast, void* arRayValidator, void* arNodeGenerator)
 {
-    AStarSearch_BSPathSmootherPOVNode_BSPathSmootherPOVLink_12_ctor(apArg1, apArg2, apArg3, apArg4);
-    apArg1->rRequest = apArg2;
+    AStarSearch_BSPathSmootherPOVNode_BSPathSmootherPOVLink_12_ctor(apArg1, arRequest, arBadNodes, arTriSolution);
+    apArg1->rRequest = arRequest;
     apArg1->m0 = BSPathSmootherPOVSearch_vftable;
     apArg1->StartTriLocation_pNavMesh = 0;
     apArg1->StartTriLocation_usTriangle = 0xffff;
@@ -134,12 +134,12 @@ void* BSPathSmootherPOVSearch_ctor(BSPathSmootherPOVSearch* apArg1, void* apArg2
     apArg1->GoalTriLocation_Location_x = NiPoint3_ZERO;
     apArg1->GoalTriLocation_Location_y = NiPoint3_ZERO_y;
     (&apArg1->GoalTriLocation_Location_z)[0] = NiPoint3_ZERO_z;
-    apArg1->rPreferredRayCast = apArg6;
-    apArg1->rTriangles = apArg4;
-    apArg1->rRayValidator = apArg7;
-    apArg1->rBadNodes = apArg3;
-    apArg1->rNodeGenerator = apArg8;
-    (&apArg1->rEdges)[0] = apArg5;
+    apArg1->rPreferredRayCast = arPreferredRayCast;
+    apArg1->rTriangles = arTriSolution;
+    apArg1->rRayValidator = arRayValidator;
+    apArg1->rBadNodes = arBadNodes;
+    apArg1->rNodeGenerator = arNodeGenerator;
+    (&apArg1->rEdges)[0] = arLinks;
     apArg1->LeftPOVs_pScrapHeap = 0;
     apArg1->LeftPOVs_pBuffer = 0;
     apArg1->LeftPOVs_uiAllocSize = 0;
@@ -282,9 +282,9 @@ class BSPathSmootherPOVSearch;
 
 // src: RTTI (slot 2 of BSPathSmootherPOVSearch's vtable); the function's name is not known. Answers whether the state
 // record the argument points to (its pointer at +0x8) has the value 3 in its first field.
-bool BSPathSmootherPOVSearch_IsGoalNode(BSPathSmootherPOVSearch* object, void** argument)
+bool BSPathSmootherPOVSearch_IsGoalNode(BSPathSmootherPOVSearch* object, void** apNode)
 {
-    return *static_cast<int*>(argument[1]) == 3;
+    return *static_cast<int*>(apNode[1]) == 3;
 }
 }   // namespace ns_BSPathSmootherPOVSearch_IsGoalNode
 
@@ -1175,17 +1175,17 @@ namespace ns_ArrayQuickSortRecursive_AngleSinCosArc {
 uint32_t ArrayPartitionRecursive_AngleSinCosArc(Sorter* sorter, void* data, uint32_t low, uint32_t high);
 
 // Recursive quicksort over the range [low, high): partitions, recurses on the left, loops on the right.
-void ArrayQuickSortRecursive_AngleSinCosArc(Sorter* sorter, void* data, uint32_t low, uint32_t high)
+void ArrayQuickSortRecursive_AngleSinCosArc(Sorter* arArray, void* arFunctor, uint32_t aiLowIndex, uint32_t aiHighIndex)
 {
-    if (low < high) {
+    if (aiLowIndex < aiHighIndex) {
         do {
-            uint32_t pivot = ArrayPartitionRecursive_AngleSinCosArc(sorter, data, low, high);
+            uint32_t pivot = ArrayPartitionRecursive_AngleSinCosArc(arArray, arFunctor, aiLowIndex, aiHighIndex);
             if (pivot != 0)
-                ArrayQuickSortRecursive_AngleSinCosArc(sorter, data, low, pivot - 1);
-            if (pivot >= sorter->count - 1)
+                ArrayQuickSortRecursive_AngleSinCosArc(arArray, arFunctor, aiLowIndex, pivot - 1);
+            if (pivot >= arArray->count - 1)
                 break;
-            low = pivot + 1;
-        } while (low < high);
+            aiLowIndex = pivot + 1;
+        } while (aiLowIndex < aiHighIndex);
     }
 }
 }   // namespace ns_ArrayQuickSortRecursive_AngleSinCosArc
@@ -1235,18 +1235,18 @@ struct EntryArray {
 
 void BSTArrayInternal_SwapElements(void* dest, void* src, void* temp, uint32_t size);
 
-void ArrayReverse_BSPathSmootherPOVNode_BSScrapArrayAllocator(EntryArray* array, uint32_t first, uint32_t last)
+void ArrayReverse_BSPathSmootherPOVNode_BSScrapArrayAllocator(EntryArray* arArray, uint32_t auiStart, uint32_t auiEnd)
 {
-    if (first >= last)
+    if (auiStart >= auiEnd)
         return;
 
-    uint32_t i = first;
-    uint32_t j = last;
+    uint32_t i = auiStart;
+    uint32_t j = auiEnd;
     do {
         Entry16 temp;
         BSTArrayInternal_SwapElements(
-            static_cast<char*>(array->allocator.data) + (uint64_t)i * 16,
-            static_cast<char*>(array->allocator.data) + (uint64_t)j * 16,
+            static_cast<char*>(arArray->allocator.data) + (uint64_t)i * 16,
+            static_cast<char*>(arArray->allocator.data) + (uint64_t)j * 16,
             &temp,
             sizeof(Entry16));
         ++i;
@@ -1284,7 +1284,7 @@ struct BlockArray : BSScrapArrayAllocator, BSTArrayBase
     void ClearArray_BSPathSmootherPOV_BSScrapArrayAllocator(bool freeMemory);
 };
 
-void BlockArray::ClearArray_BSPathSmootherPOV_BSScrapArrayAllocator(bool freeMemory)
+void BlockArray::ClearArray_BSPathSmootherPOV_BSScrapArrayAllocator(bool abFreeMemory)
 {
     for (void* block : *this)
     {
@@ -1294,7 +1294,7 @@ void BlockArray::ClearArray_BSPathSmootherPOV_BSScrapArrayAllocator(bool freeMem
     }
     if (data)
     {
-        if (freeMemory)
+        if (abFreeMemory)
             Deallocate();
         size = 0;
     }
@@ -1328,11 +1328,11 @@ struct ClearTarget
 
 // Clears the entry and, when asked, releases every node of the list.
 // src: reasoned name
-void BSTBTreePolicy_ClearEachImpl_BSPathSmootherPOVNode(ClearTarget* self, void* arg, bool releaseList)
+void BSTBTreePolicy_ClearEachImpl_BSPathSmootherPOVNode(ClearTarget* self, void* arFunctor, bool abFreeMemory)
 {
-    BSTBTreePolicy_ClearNode_BSPathSmootherPOVNode(self, &self->item, arg, releaseList);
+    BSTBTreePolicy_ClearNode_BSPathSmootherPOVNode(self, &self->item, arFunctor, abFreeMemory);
 
-    if (releaseList) {
+    if (abFreeMemory) {
         ListNode* node = self->head;
         while (node != NULL) {
             ListNode* current = node;
@@ -1370,9 +1370,9 @@ struct TreePool
 
 void BSTObjectArenaHeapAlloc_Deallocate(TreePool* pool, TreeNode* node);
 
-void BSTBTreePolicy_ClearNode_BSPathSmootherPOVNode(TreePool* pool, TreeNode** nodePtr, void* context, bool release)
+void BSTBTreePolicy_ClearNode_BSPathSmootherPOVNode(TreePool* pool, TreeNode** appNode, void* arFunctor, bool abFreeMemory)
 {
-	TreeNode* node = *nodePtr;
+	TreeNode* node = *appNode;
 	if (node)
 	{
 		uint32_t count = node->count;
@@ -1381,12 +1381,12 @@ void BSTBTreePolicy_ClearNode_BSPathSmootherPOVNode(TreePool* pool, TreeNode** n
 			TreeNode** child = node->children;
 			do
 			{
-				BSTBTreePolicy_ClearNode_BSPathSmootherPOVNode(pool, child, context, release);
+				BSTBTreePolicy_ClearNode_BSPathSmootherPOVNode(pool, child, arFunctor, abFreeMemory);
 				++child;
 			} while (--count);
-			BSTBTreePolicy_ClearNode_BSPathSmootherPOVNode(pool, child, context, release);
+			BSTBTreePolicy_ClearNode_BSPathSmootherPOVNode(pool, child, arFunctor, abFreeMemory);
 		}
-		if (release)
+		if (abFreeMemory)
 		{
 			BSTObjectArenaHeapAlloc_Deallocate(pool, node);
 			pool->unk04 -= 84;
@@ -1398,7 +1398,7 @@ void BSTBTreePolicy_ClearNode_BSPathSmootherPOVNode(TreePool* pool, TreeNode** n
 			pool->freeList = node;
 		}
 	}
-	*nodePtr = 0;
+	*appNode = 0;
 }
 }   // namespace ns_BSTBTreePolicy_ClearNode_BSPathSmootherPOVNode
 
@@ -1442,11 +1442,11 @@ struct PathSegmentStorage {
     BSPathSmootherPOVLink *entries;
 };
 
-void BSTArray_ConstructItems_BSPathSmootherPOVLink(PathSegmentStorage *storage, unsigned int start, unsigned int count,
-                   const BSPathSmootherPOVLink &segment) {
-    BSPathSmootherPOVLink *dest = storage->entries + start;
-    for (unsigned int i = 0; i < count; ++i, ++dest)
-        new (dest) BSPathSmootherPOVLink(segment);
+void BSTArray_ConstructItems_BSPathSmootherPOVLink(PathSegmentStorage *storage, unsigned int aiStartIndex, unsigned int aiCount,
+                   const BSPathSmootherPOVLink &aP0) {
+    BSPathSmootherPOVLink *dest = storage->entries + aiStartIndex;
+    for (unsigned int i = 0; i < aiCount; ++i, ++dest)
+        new (dest) BSPathSmootherPOVLink(aP0);
 }
 }   // namespace ns_BSTArray_ConstructItems_BSPathSmootherPOVLink
 
@@ -1549,16 +1549,16 @@ struct EntryArray
     uint32_t size;
 };
 
-uint32_t Find_BSFastNavmeshEdgeHandle_ArrayEqualFunctor_BSScrapArrayAllocator(EntryArray* array, const BSFastNavmeshEdgeHandle* key, uint32_t start)
+uint32_t Find_BSFastNavmeshEdgeHandle_ArrayEqualFunctor_BSScrapArrayAllocator(EntryArray* arArray, const BSFastNavmeshEdgeHandle* arValue, uint32_t aiStartIndex)
 {
     uint32_t found = 0xFFFFFFFF;
-    uint32_t index = start;
-    while (index < array->size && found == 0xFFFFFFFF)
+    uint32_t index = aiStartIndex;
+    while (index < arArray->size && found == 0xFFFFFFFF)
     {
-        const BSFastNavmeshEdgeHandle* item = &array->items[index];
-        if (item->pNavMesh == key->pNavMesh &&
-            item->usTriangle == key->usTriangle &&
-            item->iEdgeIndex == key->iEdgeIndex)
+        const BSFastNavmeshEdgeHandle* item = &arArray->items[index];
+        if (item->pNavMesh == arValue->pNavMesh &&
+            item->usTriangle == arValue->usTriangle &&
+            item->iEdgeIndex == arValue->iEdgeIndex)
         {
             found = index;
         }
@@ -1900,26 +1900,26 @@ public:
 };
 
 // Copies the keys and values of the list starting at node into the two arrays, then sorts them.
-void Unknown::AStarSearch_GetPathToNode_BSPathSmootherPOVNode(Unknown_Node* node, Unknown_Keys* keys, Unknown_Values* values)
+void Unknown::AStarSearch_GetPathToNode_BSPathSmootherPOVNode(Unknown_Node* apFinalNode, Unknown_Keys* arReturnArray, Unknown_Values* arReturnLinkArray)
 {
-    if (node) {
-        keys->Clear();
-        values->Clear();
-        keys->Reserve(kUnknown_Reserve);
-        values->Reserve(kUnknown_Reserve);
-        while (node->next) {
-            keys->Push(node->key);
-            uint32_t index = values->AddUninitialized();
+    if (apFinalNode) {
+        arReturnArray->Clear();
+        arReturnLinkArray->Clear();
+        arReturnArray->Reserve(kUnknown_Reserve);
+        arReturnLinkArray->Reserve(kUnknown_Reserve);
+        while (apFinalNode->next) {
+            arReturnArray->Push(apFinalNode->key);
+            uint32_t index = arReturnLinkArray->AddUninitialized();
             if (index != 0xffffffff) {
-                BSTArray_ConstructItems_BSPathSmootherPOVLink(values, index, 1, &node->value);
+                BSTArray_ConstructItems_BSPathSmootherPOVLink(arReturnLinkArray, index, 1, &apFinalNode->value);
             }
-            node = node->next;
+            apFinalNode = apFinalNode->next;
         }
-        keys->Push(node->key);
-        Reverse_BSPathSmootherPOVNode_BSScrapArrayAllocator(keys);
-        uint32_t count = values->base.size;
+        arReturnArray->Push(apFinalNode->key);
+        Reverse_BSPathSmootherPOVNode_BSScrapArrayAllocator(arReturnArray);
+        uint32_t count = arReturnLinkArray->base.size;
         if (count > 1) {
-            ArrayReverse_BSPathSmootherPOVLink_BSScrapArrayAllocator(values, 0, count - 1);
+            ArrayReverse_BSPathSmootherPOVLink_BSScrapArrayAllocator(arReturnLinkArray, 0, count - 1);
         }
     }
 }
@@ -1959,71 +1959,71 @@ inline void putEntry(TreePage *page, unsigned index, const Promotion &p) {
 }
 extern void BSTBTreePolicy_ShiftRight_BSPathSmootherPOVNode(TreePage *, unsigned, unsigned);
 // src: the key length, paired records, child array, and median split.
-bool BSTBTreePolicy_InsertEntry_uint64_AStarNode_BSPathSmootherPOVNode_BSPathSmootherPOV(Tree *tree, TreePage *page, unsigned &split,
-                   Promotion &promoted, const Key &key, const Value &value,
-                   InsertResult &result, bool unique) {
+bool BSTBTreePolicy_InsertEntry_uint64_AStarNode_BSPathSmootherPOVNode_BSPathSmootherPOV(Tree *tree, TreePage *apNode, unsigned &aruiHeightModified,
+                   Promotion &arAccum, const Key &arKey, const Value &arValue,
+                   InsertResult &arPreviousValue, bool abRequireUnique) {
   unsigned index = 0;
-  unsigned count = page->count;
+  unsigned count = apNode->count;
   unsigned first = 0, last = count;
   if (count) {
     do {
       unsigned mid = (first + last) / 2;
-      if (key <= page->records[mid].key)
+      if (arKey <= apNode->records[mid].key)
         last = mid;
       else
         first = mid + 1;
     } while (first < last);
-    if (last < count && page->records[last].key == key) {
-      result.added = 0;
-      if (!unique) {
-        page->records[last].value = value;
+    if (last < count && apNode->records[last].key == arKey) {
+      arPreviousValue.added = 0;
+      if (!abRequireUnique) {
+        apNode->records[last].value = arValue;
         return true;
       }
       return false;
     }
   }
-  Promotion next;
-  if (page->children[last]) {
-    bool success = BSTBTreePolicy_InsertEntry_uint64_AStarNode_BSPathSmootherPOVNode_BSPathSmootherPOV(tree, page->children[last], split, next, key,
-                                 value, result, unique);
-    if (!split)
+  Promotion accum;
+  if (apNode->children[last]) {
+    bool success = BSTBTreePolicy_InsertEntry_uint64_AStarNode_BSPathSmootherPOVNode_BSPathSmootherPOV(tree, apNode->children[last], aruiHeightModified, accum, arKey,
+                                 arValue, arPreviousValue, abRequireUnique);
+    if (!aruiHeightModified)
       return success;
   } else {
-    next.entry.key = key;
-    next.entry.value = value;
-    split = 1;
+    accum.entry.key = arKey;
+    accum.entry.value = arValue;
+    aruiHeightModified = 1;
   }
   if (count < 84) {
-    BSTBTreePolicy_ShiftRight_BSPathSmootherPOVNode(page, last, count);
-    putEntry(page, last, next);
-    page->count = count + 1;
-    split = 0;
+    BSTBTreePolicy_ShiftRight_BSPathSmootherPOVNode(apNode, last, count);
+    putEntry(apNode, last, accum);
+    apNode->count = count + 1;
+    aruiHeightModified = 0;
   } else {
     TreePage *right = BSTBTreePolicy_NewNode_BSPathSmootherPOVNode(tree);
     if (last < 42) {
-      BSTBTreePolicy_EntryAccum_AdoptNodeEntry_BSPathSmootherPOVNode(&promoted, page, 41);
-      BSTBTreePolicy_ShiftRight_BSPathSmootherPOVNode(page, last, 41);
-      putEntry(page, last, next);
-      memcpy_s(right->records, 42 * sizeof(TreeEntry), page->records + 42,
+      BSTBTreePolicy_EntryAccum_AdoptNodeEntry_BSPathSmootherPOVNode(&arAccum, apNode, 41);
+      BSTBTreePolicy_ShiftRight_BSPathSmootherPOVNode(apNode, last, 41);
+      putEntry(apNode, last, accum);
+      memcpy_s(right->records, 42 * sizeof(TreeEntry), apNode->records + 42,
                42 * sizeof(TreeEntry));
       memcpy_s(right->children + 1, 42 * sizeof(TreePage *),
-               page->children + 43, 42 * sizeof(TreePage *));
+               apNode->children + 43, 42 * sizeof(TreePage *));
     } else {
       unsigned distance = last - 42;
       if (distance) {
-        BSTBTreePolicy_EntryAccum_AdoptNodeEntry_BSPathSmootherPOVNode(&promoted, page, 42);
-        BSTBTreePolicy_MoveToNode_BSPathSmootherPOVNode(right, 0, page, 43, distance - 1);
-        putEntry(right, distance - 1, next);
+        BSTBTreePolicy_EntryAccum_AdoptNodeEntry_BSPathSmootherPOVNode(&arAccum, apNode, 42);
+        BSTBTreePolicy_MoveToNode_BSPathSmootherPOVNode(right, 0, apNode, 43, distance - 1);
+        putEntry(right, distance - 1, accum);
         index = distance;
       } else
-        promoted = next;
+        arAccum = accum;
       if (index < 42)
-        BSTBTreePolicy_MoveToNode_BSPathSmootherPOVNode(right, index, page, 42 + index, 42 - index);
+        BSTBTreePolicy_MoveToNode_BSPathSmootherPOVNode(right, index, apNode, 42 + index, 42 - index);
     }
-    page->count = 42;
+    apNode->count = 42;
     right->count = 42;
-    right->children[0] = promoted.right;
-    promoted.right = right;
+    right->children[0] = arAccum.right;
+    arAccum.right = right;
   }
   return true;
 }
@@ -2063,16 +2063,16 @@ bool BSTBTreePolicy_InsertEntry_uint64_AStarNode_BSPathSmootherPOVNode_BSPathSmo
 Block* BSTObjectArenaHeapAlloc_Allocate(Pool* pool, int size);
 
 // Runs a lookup; when it reports new content, takes a block from the free list or allocates one, fills it and stores it in the slot.
-bool BSTBTreePolicy_InsertEntry_uint64_AStarNode_BSPathSmootherPOVNode_BSPathSmootherPOV_2(Pool* pool, Block** slot, void* first, void* second, void* value, bool flag)
+bool BSTBTreePolicy_InsertEntry_uint64_AStarNode_BSPathSmootherPOVNode_BSPathSmootherPOV_2(Pool* pool, Block** arpNode, void* arKey, void* arValue, void* arPreviousValue, bool abRequireUnique)
 {
-    Block* base = *slot;
-    Result result;
-    result.third = 0;
+    Block* base = *arpNode;
+    Result accum;
+    accum.third = 0;
     int count = 0;
-    Item item;
-    item.value = value;
-    item.count = 1;
-    bool found = BSTBTreePolicy_InsertEntry_uint64_AStarNode_BSPathSmootherPOVNode_BSPathSmootherPOV(pool, base, &count, &result, first, second, &item, flag);
+    Item pvhid;
+    pvhid.value = arPreviousValue;
+    pvhid.count = 1;
+    bool found = BSTBTreePolicy_InsertEntry_uint64_AStarNode_BSPathSmootherPOVNode_BSPathSmootherPOV(pool, base, &count, &accum, arKey, arValue, &pvhid, abRequireUnique);
     if (count != 0) {
         Block* block = pool->freeList;
         if (block) {
@@ -2083,12 +2083,12 @@ bool BSTBTreePolicy_InsertEntry_uint64_AStarNode_BSPathSmootherPOVNode_BSPathSmo
         }
         block->state = 1;
         block->next = base;
-        block->word0 = result.first;
-        block->word8 = result.second;
-        block->word548 = result.third;
-        *slot = block;
+        block->word0 = accum.first;
+        block->word8 = accum.second;
+        block->word548 = accum.third;
+        *arpNode = block;
     }
-    pool->total += item.count;
+    pool->total += pvhid.count;
     return found;
 }
 }   // namespace ns_BSTBTreePolicy_InsertEntry_uint64_AStarNode_BSPathSmootherPOVNode_BSPathSmootherPOV_2
@@ -2126,7 +2126,7 @@ struct Pool
 Page* BSTObjectArenaHeapAlloc_Allocate(Pool* pool, uint32_t size);   // allocates a page
 void BSTBTreePolicy_InsertEntry_uint64_AStarNode_BSPathSmootherPOVNode_BSPathSmootherPOV_2(Pool* pool, Page** current, void* first, void* second, void* third, bool flag);
 
-void Pool::BSTBTreePolicy_InsertEntryAtRoot_BSPathSmootherPOVNode(void* first, void* second, void* third, bool flag)
+void Pool::BSTBTreePolicy_InsertEntryAtRoot_BSPathSmootherPOVNode(void* arKey, void* arValue, void* arPreviousValue, bool abRequireUnique)
 {
     if (!current)
     {
@@ -2144,7 +2144,7 @@ void Pool::BSTBTreePolicy_InsertEntryAtRoot_BSPathSmootherPOVNode(void* first, v
         current = page;
         page->next = 0;
     }
-    BSTBTreePolicy_InsertEntry_uint64_AStarNode_BSPathSmootherPOVNode_BSPathSmootherPOV_2(this, &current, first, second, third, flag);
+    BSTBTreePolicy_InsertEntry_uint64_AStarNode_BSPathSmootherPOVNode_BSPathSmootherPOV_2(this, &current, arKey, arValue, arPreviousValue, abRequireUnique);
 }
 }   // namespace ns_BSTBTreePolicy_InsertEntryAtRoot_BSPathSmootherPOVNode
 
@@ -2154,19 +2154,19 @@ uint32_t ArrayPartitionRecursive_AngleSinCosArc(SortList* list, void* context, u
 void ArrayQuickSortRecursive_AngleSinCosArc(SortList* list, void* context, uint32_t low, uint32_t high);
 
 // Sorts a counted list by partitioning once and then sorting each side.
-void QuickSort_AngleSinCosArc(SortList* list, void* context)
+void QuickSort_AngleSinCosArc(SortList* arArray, void* arFunctor)
 {
-    uint32_t count = list->count;
+    uint32_t count = arArray->count;
     if (count > 1)
     {
         uint32_t last = count - 1;
         if (last != 0)
         {
-            uint32_t pivot = ArrayPartitionRecursive_AngleSinCosArc(list, context, 0, last);
+            uint32_t pivot = ArrayPartitionRecursive_AngleSinCosArc(arArray, arFunctor, 0, last);
             if (pivot != 0)
-                ArrayQuickSortRecursive_AngleSinCosArc(list, context, 0, pivot - 1);
-            if (pivot < list->count - 1)
-                ArrayQuickSortRecursive_AngleSinCosArc(list, context, pivot + 1, last);
+                ArrayQuickSortRecursive_AngleSinCosArc(arArray, arFunctor, 0, pivot - 1);
+            if (pivot < arArray->count - 1)
+                ArrayQuickSortRecursive_AngleSinCosArc(arArray, arFunctor, pivot + 1, last);
         }
     }
 }
@@ -2220,7 +2220,7 @@ struct BTreeNode
 };
 
 // src: PC_PDB_2019 0x1424d2e50
-bool BTreeNode::Search(const unsigned __int64& arKey, unsigned __int64** out)
+bool BTreeNode::Search(const unsigned __int64& arKey, unsigned __int64** arFunctor)
 {
     const unsigned __int64* key = &arKey;
     std::atomic_signal_fence(std::memory_order_seq_cst);
@@ -2250,7 +2250,7 @@ bool BTreeNode::Search(const unsigned __int64& arKey, unsigned __int64** out)
 
             if (high < count && node->Entries[high].First == searchKey)
             {
-                **out = node->Entries[high].Second;
+                **arFunctor = node->Entries[high].Second;
                 return true;
             }
         }
@@ -2697,10 +2697,10 @@ public:
     BSTArrayBaseInit_BSTArrayBase_ctor base;    // 0x18
 };
 
-ScrapArray_BSTArray_AngleSinCosArc_BSScrapArrayAllocator_ctor::ScrapArray_BSTArray_AngleSinCosArc_BSScrapArrayAllocator_ctor(uint32_t capacity) throw()
+ScrapArray_BSTArray_AngleSinCosArc_BSScrapArrayAllocator_ctor::ScrapArray_BSTArray_AngleSinCosArc_BSScrapArrayAllocator_ctor(uint32_t aiReserveSize) throw()
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    base.BSTArrayBase_InitialReserve(functor, capacity, 0x14);
+    base.BSTArrayBase_InitialReserve(functor, aiReserveSize, 0x14);
 }
 }   // namespace ns_BSTArray_AngleSinCosArc_BSScrapArrayAllocator_ctor
 
@@ -3523,13 +3523,13 @@ class ScrapHeap;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void* ScrapHeap_Allocate(ScrapHeap* heap, size_t bytes, uint32_t alignment);
 
-void* BSPathSmootherPOV_operator_new(size_t bytes)
+void* BSPathSmootherPOV_operator_new(size_t aiSize)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    return ScrapHeap_Allocate(heap, bytes, 8);
+    return ScrapHeap_Allocate(heap, aiSize, 8);
 }
 }   // namespace ns_BSPathSmootherPOV_operator_new
 
@@ -3563,12 +3563,12 @@ void* MemoryManager_GetThreadScrapHeap(void*);
 void MemoryManager_UpdateInitState(void*, void*);
 void ScrapHeap_Deallocate(void*, void*);
 
-uint32_t BSContainer_ArrayElementDeleter_BSPathSmootherPOV_operator_call(void*, void* object)
+uint32_t BSContainer_ArrayElementDeleter_BSPathSmootherPOV_operator_call(void*, void* apThing)
 {
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    ScrapHeap_Deallocate(MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer), object);
+    ScrapHeap_Deallocate(MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer), apThing);
     return 1;
 }
 }   // namespace ns_BSContainer_ArrayElementDeleter_BSPathSmootherPOV_operator_call
@@ -3742,17 +3742,17 @@ struct Table
 	EntryList unk68;    // 68
 };
 
-Entry* Table::AStarSearch_BSPathSmootherPOVNode_BSPathSmootherPOVLink_12_AddNode(uint64_t a_key, void* a_data, float a_weight, float a_value)
+Entry* Table::AStarSearch_BSPathSmootherPOVNode_BSPathSmootherPOVLink_12_AddNode(uint64_t aiKey, void* aNodeData, float afCost, float afHeuristic)
 {
-	Entry* entry = 0;
-	LookupContext context = { &unk10, a_data };
-	switch (AStarSearch_GetOrCreateAStarNode_BSPathSmootherPOVNode_BSPathSmootherPOVLink_12_CopyConstructNodeHelper(a_key, a_weight, &context, &entry)) {
+	Entry* pastarNode = 0;
+	LookupContext context = { &unk10, aNodeData };
+	switch (AStarSearch_GetOrCreateAStarNode_BSPathSmootherPOVNode_BSPathSmootherPOVLink_12_CopyConstructNodeHelper(aiKey, afCost, &context, &pastarNode)) {
 	case 0:
-		entry->value = a_value;
-		unk68.AStarQueue_BSPathSmootherPOVNode_BSPathSmootherPOVLink_AddNode(entry);
-		return entry;
+		pastarNode->value = afHeuristic;
+		unk68.AStarQueue_BSPathSmootherPOVNode_BSPathSmootherPOVLink_AddNode(pastarNode);
+		return pastarNode;
 	case 1:
-		return entry;
+		return pastarNode;
 	case 2:
 		return 0;
 	default:
@@ -3766,9 +3766,9 @@ namespace ns_AStarSearch_BSPathSmootherPOVNode_BSPathSmootherPOVLink_12_AddStart
 void AStarSearch_BSPathSmootherPOVNode_BSPathSmootherPOVLink_12_AddStartNode_2(void* object, void* first, void* second, float start, float value);
 
 // Calls AStarSearch_BSPathSmootherPOVNode_BSPathSmootherPOVLink_12_AddStartNode_2 with a start of 0 and the given value, passing the other arguments through.
-void AStarSearch_BSPathSmootherPOVNode_BSPathSmootherPOVLink_12_AddStartNode(void* object, void* first, void* second, float value)
+void AStarSearch_BSPathSmootherPOVNode_BSPathSmootherPOVLink_12_AddStartNode(void* object, void* aiKey, void* aNodeData, float afHeuristic)
 {
-    AStarSearch_BSPathSmootherPOVNode_BSPathSmootherPOVLink_12_AddStartNode_2(object, first, second, 0.0f, value);
+    AStarSearch_BSPathSmootherPOVNode_BSPathSmootherPOVLink_12_AddStartNode_2(object, aiKey, aNodeData, 0.0f, afHeuristic);
 }
 }   // namespace ns_AStarSearch_BSPathSmootherPOVNode_BSPathSmootherPOVLink_12_AddStartNode
 
@@ -3800,15 +3800,15 @@ struct WeightedTree {
 };
 
 // Finds or inserts the node for the key; a new node takes the value and joins the heap.
-TreeNode* WeightedTree::AStarSearch_BSPathSmootherPOVNode_BSPathSmootherPOVLink_12_AddStartNode_2(void* key, void* data, float weight, float value) {
+TreeNode* WeightedTree::AStarSearch_BSPathSmootherPOVNode_BSPathSmootherPOVLink_12_AddStartNode_2(void* aiKey, void* aNodeData, float afCost, float afHeuristic) {
     TreeNode* result = 0;
     TreeNode* node = 0;
     NodeSearch search;
     search.nodes = nodes;
-    search.data = data;
-    switch (AStarSearch_GetOrCreateAStarNode_BSPathSmootherPOVNode_BSPathSmootherPOVLink_12_CopyConstructNodeHelper(this, key, weight, &search, &node)) {
+    search.data = aNodeData;
+    switch (AStarSearch_GetOrCreateAStarNode_BSPathSmootherPOVNode_BSPathSmootherPOVLink_12_CopyConstructNodeHelper(this, aiKey, afCost, &search, &node)) {
     case 0:
-        node->value = value;
+        node->value = afHeuristic;
         AStarQueue_BSPathSmootherPOVNode_BSPathSmootherPOVLink_AddNode(reinterpret_cast<NodeHeap*>(heap), node);
     case 1:
         result = node;
@@ -3845,10 +3845,10 @@ struct SourceTable
     uint64_t unknown540[1];
 };
 
-void BSTBTreePolicy_EntryAccum_AdoptNodeEntry_BSPathSmootherPOVNode(Dest* object, SourceTable* source, uint32_t index)
+void BSTBTreePolicy_EntryAccum_AdoptNodeEntry_BSPathSmootherPOVNode(Dest* object, SourceTable* apNode, uint32_t auiIndex)
 {
-    memcpy_s(object, 16, &source->unknown000[index], 16);
-    object->unknown010 = source->unknown540[index + 1];
+    memcpy_s(object, 16, &apNode->unknown000[auiIndex], 16);
+    object->unknown010 = apNode->unknown540[auiIndex + 1];
 }
 }   // namespace ns_BSTBTreePolicy_EntryAccum_AdoptNodeEntry_BSPathSmootherPOVNode
 
@@ -3940,9 +3940,9 @@ public:
 // src: PC_PDB_2019 0x1424d4b20
 template <class T, class Alloc, unsigned int Capacity>
 template <class U>
-T* BSTObjectArena<T, Alloc, Capacity>::Allocate(const U& arU0)
+T* BSTObjectArena<T, Alloc, Capacity>::Allocate(const U& arNodeData)
 {
-    return new (Reserve()) T(arU0);
+    return new (Reserve()) T(arNodeData);
 }
 
 template AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink>*
@@ -4053,10 +4053,10 @@ public:
     void BSTArray_BSPathSmootherPOV_BSScrapArrayAllocator_Clear(bool enable);
 };
 
-void NiCamera::BSTArray_BSPathSmootherPOV_BSScrapArrayAllocator_Clear(bool enable)
+void NiCamera::BSTArray_BSPathSmootherPOV_BSScrapArrayAllocator_Clear(bool abFreeMemory)
 {
     if (unk08) {
-        if (enable) {
+        if (abFreeMemory) {
             BSScrapArrayAllocator_Deallocate(this);
         }
         *((uint32_t*)this + 6) = 0;
@@ -4100,10 +4100,10 @@ struct SmallArray {
     BSTArrayBase              base;       // 68
 };
 
-void SmallArray::BSTArray_Clear_BSPathSmootherPOVNode(bool a_freeMemory)
+void SmallArray::BSTArray_Clear_BSPathSmootherPOVNode(bool abFreeMemory)
 {
     if (allocator.Data()) {
-        if (a_freeMemory) {
+        if (abFreeMemory) {
             allocator.BSTSmallArrayHeapAllocatorCore_Deallocate();
         }
         base.size = 0;
@@ -4126,10 +4126,10 @@ public:
     void BSTArray_BSNavmesh_BSScrapArrayAllocator_Clear(bool enable);
 };
 
-void NiCamera::BSTArray_BSNavmesh_BSScrapArrayAllocator_Clear(bool enable)
+void NiCamera::BSTArray_BSNavmesh_BSScrapArrayAllocator_Clear(bool abFreeMemory)
 {
     if (unk08) {
-        if (enable) {
+        if (abFreeMemory) {
             BSScrapArrayAllocator_Deallocate(this);
         }
         *((uint32_t*)this + 6) = 0;
@@ -4152,10 +4152,10 @@ public:
     void BSTArray_AngleSinCosArc_BSScrapArrayAllocator_Clear(bool enable);
 };
 
-void NiCamera::BSTArray_AngleSinCosArc_BSScrapArrayAllocator_Clear(bool enable)
+void NiCamera::BSTArray_AngleSinCosArc_BSScrapArrayAllocator_Clear(bool abFreeMemory)
 {
     if (unk08) {
-        if (enable) {
+        if (abFreeMemory) {
             BSScrapArrayAllocator_Deallocate(this);
         }
         *((uint32_t*)this + 6) = 0;
@@ -4178,10 +4178,10 @@ public:
     void BSTArray_BSPathSmootherPOVLink_BSScrapArrayAllocator_Clear(bool enable);
 };
 
-void NiCamera::BSTArray_BSPathSmootherPOVLink_BSScrapArrayAllocator_Clear(bool enable)
+void NiCamera::BSTArray_BSPathSmootherPOVLink_BSScrapArrayAllocator_Clear(bool abFreeMemory)
 {
     if (unk08) {
-        if (enable) {
+        if (abFreeMemory) {
             BSScrapArrayAllocator_Deallocate(this);
         }
         *((uint32_t*)this + 6) = 0;
@@ -4204,10 +4204,10 @@ public:
     void BSTArray_BSPathSmootherPOVNode_BSScrapArrayAllocator_Clear(bool enable);
 };
 
-void NiCamera::BSTArray_BSPathSmootherPOVNode_BSScrapArrayAllocator_Clear(bool enable)
+void NiCamera::BSTArray_BSPathSmootherPOVNode_BSScrapArrayAllocator_Clear(bool abFreeMemory)
 {
     if (unk08) {
-        if (enable) {
+        if (abFreeMemory) {
             BSScrapArrayAllocator_Deallocate(this);
         }
         *((uint32_t*)this + 6) = 0;
@@ -4267,7 +4267,7 @@ struct ChunkQueue {
 extern "C" void __fastcall BSTObjectArenaHeapAlloc_Deallocate(ChunkQueue* q, Page* page);
 
 // Drains remaining items and releases or recycles queued pages.
-void ChunkQueue::Clear(bool freeChunks) {
+void ChunkQueue::Clear(bool abFreeMemory) {
     while (count != 0) {
         ++tailEnd;
         if (tailEnd >= head->items + 512) {
@@ -4280,7 +4280,7 @@ void ChunkQueue::Clear(bool freeChunks) {
             } else {
                 tailEnd = (Item*)nxt;
             }
-            if (freeChunks) {
+            if (abFreeMemory) {
                 BSTObjectArenaHeapAlloc_Deallocate(this, head);
             } else {
                 head->next = freeList;
@@ -4300,7 +4300,7 @@ void ChunkQueue::Clear(bool freeChunks) {
         } else {
             tailEnd = (Item*)nxt;
         }
-        if (freeChunks) {
+        if (abFreeMemory) {
             BSTObjectArenaHeapAlloc_Deallocate(this, head);
         } else {
             head->next = freeList;
@@ -4312,7 +4312,7 @@ void ChunkQueue::Clear(bool freeChunks) {
     headPtr = NULL;
     tailEnd = NULL;
     tailNext = &head;
-    if (freeChunks) {
+    if (abFreeMemory) {
         while (freeList) {
             Page* nxt = freeList->next;
             BSTObjectArenaHeapAlloc_Deallocate(this, freeList);
@@ -4488,10 +4488,10 @@ template struct CopyConstructNodeHelper<BSPathSmootherPOVNode, BSPathSmootherPOV
 namespace ns_BSTBTreePolicy_DeleteNode_BSPathSmootherPOVNode {
 void BSTObjectArenaHeapAlloc_Deallocate(void);
 
-void BSTBTreePolicy_DeleteNode_BSPathSmootherPOVNode(void* apArg1, void* apArg2, uint8_t apArg3)
+void BSTBTreePolicy_DeleteNode_BSPathSmootherPOVNode(void* apArg1, void* apNode, uint8_t abFreeMemory)
 {
     void* obj = apArg1;
-    if (apArg3 != 0)
+    if (abFreeMemory != 0)
     {
         BSTObjectArenaHeapAlloc_Deallocate();
         *((int32_t*)((uintptr_t)obj + 4)) -= 0x54;
@@ -4499,9 +4499,9 @@ void BSTBTreePolicy_DeleteNode_BSPathSmootherPOVNode(void* apArg1, void* apArg2,
     else
     {
         void* value = *((void**)((uintptr_t)obj + 0x10));
-        *((int32_t*)((uintptr_t)apArg2 + 0x7e8)) = 0;
-        *((void**)((uintptr_t)apArg2 + 0x540)) = value;
-        *((void**)((uintptr_t)obj + 0x10)) = apArg2;
+        *((int32_t*)((uintptr_t)apNode + 0x7e8)) = 0;
+        *((void**)((uintptr_t)apNode + 0x540)) = value;
+        *((void**)((uintptr_t)obj + 0x10)) = apNode;
     }
 }
 }   // namespace ns_BSTBTreePolicy_DeleteNode_BSPathSmootherPOVNode
@@ -4569,7 +4569,7 @@ struct BTreeMap
 
 // Looks up key in a B-tree map (84 sorted entries and 85 children per node).
 // On a hit, stores the entry's value and returns true.
-bool BSTBTreePolicy_GetAtImpl_BSPathSmootherPOVNode(const BTreeMap* map, const uint64_t& key, uint64_t& value)
+bool BSTBTreePolicy_GetAtImpl_BSPathSmootherPOVNode(const BTreeMap* map, const uint64_t& arKey, uint64_t& arValue)
 {
     if (map->root)
     {
@@ -4583,14 +4583,14 @@ bool BSTBTreePolicy_GetAtImpl_BSPathSmootherPOVNode(const BTreeMap* map, const u
             while (lo < hi)
             {
                 uint32_t mid = (lo + hi) >> 1;
-                if (key <= node->entries[mid].key)
+                if (arKey <= node->entries[mid].key)
                     hi = mid;
                 else
                     lo = mid + 1;
             }
-            if (hi < count && node->entries[hi].key == key)
+            if (hi < count && node->entries[hi].key == arKey)
             {
-                value = node->entries[hi].value;
+                arValue = node->entries[hi].value;
                 found = true;
                 break;
             }
@@ -4621,12 +4621,12 @@ struct Pair {
 void AStarSearch_GetOrCreateAStarNode_BSPathSmootherPOVNode_BSPathSmootherPOVLink_12_CopyConstructNodeHelper(void* object, void* first, void* second, Pair* pair, void* fourth);
 
 // Calls AStarSearch_GetOrCreateAStarNode_BSPathSmootherPOVNode_BSPathSmootherPOVLink_12_CopyConstructNodeHelper with a local pair of the object's member at +0x10 and the third argument.
-void AStarSearch_GetOrCreateAStarNode_BSPathSmootherPOV(char* object, void* first, void* second, void* third, void* fourth)
+void AStarSearch_GetOrCreateAStarNode_BSPathSmootherPOV(char* object, void* aiKey, void* afCost, void* arNodeData, void* arpRetNode)
 {
-    Pair pair;
-    pair.member = object + 0x10;
-    pair.extra = third;
-    AStarSearch_GetOrCreateAStarNode_BSPathSmootherPOVNode_BSPathSmootherPOVLink_12_CopyConstructNodeHelper(object, first, second, &pair, fourth);
+    Pair constructNodeHelper;
+    constructNodeHelper.member = object + 0x10;
+    constructNodeHelper.extra = arNodeData;
+    AStarSearch_GetOrCreateAStarNode_BSPathSmootherPOVNode_BSPathSmootherPOVLink_12_CopyConstructNodeHelper(object, aiKey, afCost, &constructNodeHelper, arpRetNode);
 }
 }   // namespace ns_AStarSearch_GetOrCreateAStarNode_BSPathSmootherPOV
 
@@ -4636,10 +4636,10 @@ struct Array : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // Moves `count` 0x14-byte items of the array at +0x8 from index `source` to index `target`.
-void BSTArray_AngleSinCosArc_BSScrapArrayAllocator_MoveItems(char* object, uint32_t target, uint32_t source, uint32_t count)
+void BSTArray_AngleSinCosArc_BSScrapArrayAllocator_MoveItems(char* object, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
     Array* array = reinterpret_cast<Array*>(object + 8);
-    array->MoveItems(array->data, target, source, count, 0x14);
+    array->MoveItems(array->data, aiDestIndex, aiSrcIndex, aiCount, 0x14);
 }
 }   // namespace ns_BSTArray_AngleSinCosArc_BSScrapArrayAllocator_MoveItems
 
@@ -4661,15 +4661,15 @@ struct Store
     uint64_t values[84];
 };
 
-void BSTBTreePolicy_MoveToNode_BSPathSmootherPOVNode(Store* destination, uint32_t destinationIndex, const Store* source, uint32_t sourceIndex,
-                   uint32_t count)
+void BSTBTreePolicy_MoveToNode_BSPathSmootherPOVNode(Store* apDestNode, uint32_t auiDestIndex, const Store* apSourceNode, uint32_t auiSourceIndex,
+                   uint32_t auiCount)
 {
-    if (count)
+    if (auiCount)
     {
-        memcpy_s(&destination->slots[destinationIndex], count * sizeof(Slot), &source->slots[sourceIndex],
-                 count * sizeof(Slot));
-        memcpy_s(&destination->values[destinationIndex], count * sizeof(uint64_t), &source->values[sourceIndex],
-                 count * sizeof(uint64_t));
+        memcpy_s(&apDestNode->slots[auiDestIndex], auiCount * sizeof(Slot), &apSourceNode->slots[auiSourceIndex],
+                 auiCount * sizeof(Slot));
+        memcpy_s(&apDestNode->values[auiDestIndex], auiCount * sizeof(uint64_t), &apSourceNode->values[auiSourceIndex],
+                 auiCount * sizeof(uint64_t));
     }
 }
 }   // namespace ns_BSTBTreePolicy_MoveToNode_BSPathSmootherPOVNode
@@ -5022,15 +5022,15 @@ public:
 	BSTArrayBase base;          // 0x18
 };
 
-void Container::BSTArray_AngleSinCosArc_BSScrapArrayAllocator_RemoveFast(uint32_t index, uint32_t count)
+void Container::BSTArray_AngleSinCosArc_BSScrapArrayAllocator_RemoveFast(uint32_t aiIndex, uint32_t aiHowMany)
 {
-	uint32_t moved = count;
-	uint32_t tail = base.size - index - count;
+	uint32_t moved = aiHowMany;
+	uint32_t tail = base.size - aiIndex - aiHowMany;
 	if (tail < moved)
 		moved = tail;
 	uint32_t newEnd = base.size - moved;
-	base.MoveItems(data, index, newEnd, moved, 0x14);
-	base.size -= count;
+	base.MoveItems(data, aiIndex, newEnd, moved, 0x14);
+	base.size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_AngleSinCosArc_BSScrapArrayAllocator_RemoveFast
 
@@ -5073,7 +5073,7 @@ public:
 
 // Removes the first page; frees it, or keeps it for reuse.  src: modding community (Buffout 4 PDB)
 template <>
-void BSTObjectArena<AStarNodeBSPathSmootherPOVNodeBSPathSmootherPOVLinkItem, BSTObjectArenaHeapAlloc, 512>::RemoveHeadPage(bool freePage)
+void BSTObjectArena<AStarNodeBSPathSmootherPOVNodeBSPathSmootherPOVLinkItem, BSTObjectArenaHeapAlloc, 512>::RemoveHeadPage(bool abFreeMemory)
 {
     Page* page = head;
     Page* next = page->next;
@@ -5085,7 +5085,7 @@ void BSTObjectArena<AStarNodeBSPathSmootherPOVNodeBSPathSmootherPOVLinkItem, BST
     } else {
         front = next->items;
     }
-    if (freePage) {
+    if (abFreeMemory) {
         BSTObjectArenaHeapAlloc_Deallocate(page);
         head = next;
     } else {
@@ -5208,7 +5208,7 @@ struct Tree {
     }
 };
 
-bool BSTBTreePolicy_SetAtImpl_uint64_AStarNode_BSPathSmootherPOVNode_BSPathSmootherPOV_2(Tree* tree, const TreeKey& key, const uint64_t& value) {
+bool BSTBTreePolicy_SetAtImpl_uint64_AStarNode_BSPathSmootherPOVNode_BSPathSmootherPOV_2(Tree* tree, const TreeKey& arKey, const uint64_t& arValue) {
     if (tree->root == 0) {
         TreeNode* first = tree->AllocNode();
         first->keyCount = 0;
@@ -5220,7 +5220,7 @@ bool BSTBTreePolicy_SetAtImpl_uint64_AStarNode_BSPathSmootherPOVNode_BSPathSmoot
     uint32_t splitNeeded = 0;
     uint8_t found;
     TreePosition position(&found);
-    bool inserted = BSTBTreePolicy_InsertEntry_uint64_AStarNode_BSPathSmootherPOVNode_BSPathSmootherPOV(tree, oldRoot, splitNeeded, split, key, value, position, false);
+    bool inserted = BSTBTreePolicy_InsertEntry_uint64_AStarNode_BSPathSmootherPOVNode_BSPathSmootherPOV(tree, oldRoot, splitNeeded, split, arKey, arValue, position, false);
     if (splitNeeded) {
         TreeNode* newRoot = tree->AllocNode();
         newRoot->keyCount = 1;
@@ -5264,13 +5264,13 @@ struct ParallelArrays
 };
 
 // Shifts the entries and keys in [first, last) up by one slot.
-void ParallelArrays::BSTBTreePolicy_ShiftRight_BSPathSmootherPOVNode(uint32_t first, uint32_t last)
+void ParallelArrays::BSTBTreePolicy_ShiftRight_BSPathSmootherPOVNode(uint32_t auiStart, uint32_t auiEnd)
 {
-    uint32_t count = last - first;
+    uint32_t count = auiEnd - auiStart;
     if (count != 0)
     {
-        ShiftUp(entries, first, count);
-        size_t index = first;
+        ShiftUp(entries, auiStart, count);
+        size_t index = auiStart;
         memmove_s(&keys[index + 1], count * sizeof(uint64_t), &keys[index], count * sizeof(uint64_t));
     }
 }
@@ -5285,11 +5285,11 @@ struct Item {
 void BSTArrayInternal_SwapElements(void* target, void* source, void* scratch, uint32_t itemSize);
 
 // Swaps two 0x14-byte items of the array whose storage is at +0x8, through a scratch item on the stack.
-void BSTArray_AngleSinCosArc_BSScrapArrayAllocator_Swap(char* array, uint32_t first, uint32_t second)
+void BSTArray_AngleSinCosArc_BSScrapArrayAllocator_Swap(char* array, uint32_t aiIndex1, uint32_t aiIndex2)
 {
     Item* items = *reinterpret_cast<Item**>(array + 8);
     char scratch[0x14];
-    BSTArrayInternal_SwapElements(&items[first], &items[second], scratch, 0x14);
+    BSTArrayInternal_SwapElements(&items[aiIndex1], &items[aiIndex2], scratch, 0x14);
 }
 }   // namespace ns_BSTArray_AngleSinCosArc_BSScrapArrayAllocator_Swap
 
@@ -5302,11 +5302,11 @@ struct Item {
 void BSTArrayInternal_SwapElements(void* target, void* source, void* scratch, uint32_t itemSize);
 
 // Swaps two 0x60-byte items of the array whose storage is at +0x8, through a scratch item on the stack.
-void BSTArray_BSPathSmootherPOVLink_BSScrapArrayAllocator_Swap(char* array, uint32_t first, uint32_t second)
+void BSTArray_BSPathSmootherPOVLink_BSScrapArrayAllocator_Swap(char* array, uint32_t aiIndex1, uint32_t aiIndex2)
 {
     Item* items = *reinterpret_cast<Item**>(array + 8);
     char scratch[0x60];
-    BSTArrayInternal_SwapElements(&items[first], &items[second], scratch, 0x60);
+    BSTArrayInternal_SwapElements(&items[aiIndex1], &items[aiIndex2], scratch, 0x60);
 }
 }   // namespace ns_BSTArray_BSPathSmootherPOVLink_BSScrapArrayAllocator_Swap
 
@@ -5319,11 +5319,11 @@ struct Item {
 void BSTArrayInternal_SwapElements(void* target, void* source, void* scratch, uint32_t itemSize);
 
 // Swaps two 16-byte items of the array whose storage is at +0x8, through a scratch item on the stack.
-void BSTArray_BSPathSmootherPOVNode_BSScrapArrayAllocator_Swap(char* array, uint32_t first, uint32_t second)
+void BSTArray_BSPathSmootherPOVNode_BSScrapArrayAllocator_Swap(char* array, uint32_t aiIndex1, uint32_t aiIndex2)
 {
     Item* items = *reinterpret_cast<Item**>(array + 8);
     char scratch[0x10];
-    BSTArrayInternal_SwapElements(&items[first], &items[second], scratch, 0x10);
+    BSTArrayInternal_SwapElements(&items[aiIndex1], &items[aiIndex2], scratch, 0x10);
 }
 }   // namespace ns_BSTArray_BSPathSmootherPOVNode_BSScrapArrayAllocator_Swap
 
@@ -5332,10 +5332,10 @@ namespace ns_BSTArrayInternal_SwapItems_AngleSinCosArc_20_Swap {
 extern "C" void BSTArrayInternal_SwapElements(void* first, void* second, void* temporary, uint32_t size);
 
 // src: reasoned name — swaps one 20-byte element through a temporary buffer.
-void SwapElement(void* first, void* second)
+void SwapElement(void* apItem1, void* apItem2)
 {
-    char temporary[0x14];
-    BSTArrayInternal_SwapElements(first, second, temporary, 0x14);
+    char tempBuffer[0x14];
+    BSTArrayInternal_SwapElements(apItem1, apItem2, tempBuffer, 0x14);
 }
 }   // namespace ns_BSTArrayInternal_SwapItems_AngleSinCosArc_20_Swap
 
@@ -5344,10 +5344,10 @@ namespace ns_BSTArrayInternal_SwapItems_BSPathSmootherPOVLink_96_Swap {
 void BSTArrayInternal_SwapElements(void* target, void* source, void* scratch, uint32_t itemSize);
 
 // Calls BSTArrayInternal_SwapElements for 0x60-byte items with room for one item on the stack.
-void BSTArrayInternal_SwapItems_BSPathSmootherPOVLink_96_Swap(void* target, void* source)
+void BSTArrayInternal_SwapItems_BSPathSmootherPOVLink_96_Swap(void* apItem1, void* apItem2)
 {
-    char scratch[0x60];
-    BSTArrayInternal_SwapElements(target, source, scratch, 0x60);
+    char tempBuffer[0x60];
+    BSTArrayInternal_SwapElements(apItem1, apItem2, tempBuffer, 0x60);
 }
 }   // namespace ns_BSTArrayInternal_SwapItems_BSPathSmootherPOVLink_96_Swap
 
@@ -5365,10 +5365,10 @@ struct ArrayStorage;
 void BSTArrayInternal_SwapElements(ArrayStorage* array, uint32_t index, Element16* scratch, uint32_t itemSize);
 
 // Calls the shared array code for 16-byte elements, giving it a scratch element on the stack.
-void BSTArrayInternal_SwapItems_BSPathSmootherPOVNode_16_Swap(ArrayStorage* array, uint32_t index)
+void BSTArrayInternal_SwapItems_BSPathSmootherPOVNode_16_Swap(ArrayStorage* apItem1, uint32_t apItem2)
 {
-    Element16 scratch;
-    BSTArrayInternal_SwapElements(array, index, &scratch, sizeof(scratch));
+    Element16 tempBuffer;
+    BSTArrayInternal_SwapElements(apItem1, apItem2, &tempBuffer, sizeof(tempBuffer));
 }
 }   // namespace ns_BSTArrayInternal_SwapItems_BSPathSmootherPOVNode_16_Swap
 

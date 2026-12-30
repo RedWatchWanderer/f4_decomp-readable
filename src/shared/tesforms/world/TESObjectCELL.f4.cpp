@@ -912,11 +912,11 @@ struct TESObjectCELL {
     Target* spExtraList;
 };
 
-bool TESObjectCELL_SetFormEditorID(TESObjectCELL* self, const char* name)
+bool TESObjectCELL_SetFormEditorID(TESObjectCELL* self, const char* apEditorID)
 {
     ScopedMemoryContext context(0x62);
-    if (strlen(name))
-        ExtraDataList_SetEditorID(self->spExtraList, name);
+    if (strlen(apEditorID))
+        ExtraDataList_SetEditorID(self->spExtraList, apEditorID);
     return true;
 }
 }   // namespace ns_TESObjectCELL_SetFormEditorID
@@ -1912,17 +1912,17 @@ extern "C" void TESRegionList_Clear(TESRegionList* region);
 struct ScopeState { unsigned int saved; ScopeState() { saved = etMemContextS; etMemContextS = 0x62; }
     ~ScopeState() { etMemContextS = saved; } };
 
-void TESObjectCELL::SetRegionList(TESRegionList* list)
+void TESObjectCELL::SetRegionList(TESRegionList* apList)
 {
     ScopeState guard;
     if (!(flags & 1)) {
         TESRegionList* cur = ExtraDataList_GetRegionList(spExtraList);
-        if (cur != list) {
+        if (cur != apList) {
             if (cur) {
                 TESRegionList_Clear(cur);
                 delete cur;
             }
-            ExtraDataList_SetRegionList(spExtraList, list);
+            ExtraDataList_SetRegionList(spExtraList, apList);
         }
     }
 }
@@ -3669,7 +3669,7 @@ void TESObjectCELL::UpdateReferences3DandProcess()
 
     CellRefLockEnter();
 
-    BSTArray<NiPointer<TESObjectREFR>, BSScrapArrayAllocator> kActorRefs(10);
+    BSTArray<NiPointer<TESObjectREFR>, BSScrapArrayAllocator> actorarray(10);
 
     for (int32_t i = static_cast<int32_t>(ReferencesA.size) - 1; i >= 0; --i)
     {
@@ -3678,7 +3678,7 @@ void TESObjectCELL::UpdateReferences3DandProcess()
         {
             NiPointer<TESObjectREFR> spRef(pRaw);
             if (spRef->AsActor())
-                kActorRefs.Add(spRef);
+                actorarray.Add(spRef);
             else
                 spRef->UpdateReference3D();
 
@@ -3705,8 +3705,8 @@ void TESObjectCELL::UpdateReferences3DandProcess()
         }
     }
 
-    for (uint32_t i = 0; i < kActorRefs.size; ++i)
-        kActorRefs[i]->UpdateReference3D();
+    for (uint32_t i = 0; i < actorarray.size; ++i)
+        actorarray[i]->UpdateReference3D();
 
     kSpinLock.Unlock();
 }
@@ -5011,7 +5011,7 @@ private:
 };
 
 // src: PC_PDB_2019 0x1403baab0
-void TESObjectCELL::BuildTeleportDoorList(BSTObjectArena<TESObjectREFR*, BSTObjectArenaScrapAlloc, 32>& doors) {
+void TESObjectCELL::BuildTeleportDoorList(BSTObjectArena<TESObjectREFR*, BSTObjectArenaScrapAlloc, 32>& arOutArray) {
     const uint32_t cellMemoryContext = 0x64;
     const unsigned char teleportExtraType = 0x2b;
     ScopedMemoryContext memoryContext(cellMemoryContext);
@@ -5021,7 +5021,7 @@ void TESObjectCELL::BuildTeleportDoorList(BSTObjectArena<TESObjectREFR*, BSTObje
         if (reference.get() && !reference->IsDeleted()) {
             TESBoundObject* base = reference->GetObjectReference();
             if (base->IsDoor() && base != pJailMarker && reference->GetExtraList()->HasExtra(teleportExtraType)) {
-                doors.Add(reference);
+                arOutArray.Add(reference);
             }
         }
     }
@@ -5742,22 +5742,22 @@ public:
 extern TESBoundObject* pDefLootBag;
 
 // src: PC_PDB_2019 0x1403bd370
-TESObjectREFR* TESObjectCELL::CreateLootBagAtRef(TESObjectREFR* reference)
+TESObjectREFR* TESObjectCELL::CreateLootBagAtRef(TESObjectREFR* apRef)
 {
     MemoryContext memoryContext(0x67);
-    NiPoint3 location;
-    if (reference && reference->GetParentCell() == this) {
-        const NiPoint3& position = reference->GetPosition();
-        location.x = position.x;
-        location.y = position.y;
-        location.z = position.z;
+    NiPoint3 pos;
+    if (apRef && apRef->GetParentCell() == this) {
+        const NiPoint3& position = apRef->GetPosition();
+        pos.x = position.x;
+        pos.y = position.y;
+        pos.z = position.z;
     } else {
-        NiPoint3 rotation;
-        DetermineCOCPlacement(location, rotation);
+        NiPoint3 ignore;
+        DetermineCOCPlacement(pos, ignore);
     }
 
     TESObjectREFR* lootBag = new TESObjectREFR;
-    lootBag->SetLocationOnReference(location);
+    lootBag->SetLocationOnReference(pos);
     lootBag->SetObjectReference(pDefLootBag);
     FillLootBag(lootBag);
     AddReference(lootBag, false);
@@ -6408,26 +6408,26 @@ struct RenderTestReferenceVisitor {
 extern "C" int TESObjectCELL_ForEachReference_TestRefs(TESObjectCELL*, RenderTestReferenceVisitor&);
 
 // src: PC_PDB_2019 0x1403bea10
-void TESObjectCELL::RenderTestCell(TESObjectCELL* cell, RENDER_TEST_DATA* limits, NiPoint3* position)
+void TESObjectCELL::RenderTestCell(TESObjectCELL* apCell, RENDER_TEST_DATA* apTestData, NiPoint3* apTestCoord)
 {
-    if (!cell) {
+    if (!apCell) {
         return;
     }
-    if (!cell->Get3D()) {
+    if (!apCell->Get3D()) {
         return;
     }
 
     const NiNode& cameraRoot = *Main_spWorldRoot;
-    RENDER_TEST_DATA defaultLimits;
-    if (limits == nullptr) {
-        limits = &defaultLimits;
+    RENDER_TEST_DATA defaultdata;
+    if (apTestData == nullptr) {
+        apTestData = &defaultdata;
     }
 
     const NiPoint3 savedPosition = cameraRoot.GetCamera()->GetLocalTranslate();
-    const NiMatrix3 savedRotation = cameraRoot.GetCamera()->GetLocalRotate();
+    const NiMatrix3 oldrot = cameraRoot.GetCamera()->GetLocalRotate();
 
-    if (!position) {
-        NavMeshArray* meshes = cell->navMeshes;
+    if (!apTestCoord) {
+        NavMeshArray* meshes = apCell->navMeshes;
         if (meshes && meshes->GetSize()) {
             // The first pass takes and releases a reference to each mesh.
             for (unsigned int index = 0; index < meshes->GetSize(); ++index) {
@@ -6447,24 +6447,24 @@ void TESObjectCELL::RenderTestCell(TESObjectCELL* cell, RENDER_TEST_DATA* limits
                     NiPoint3 center(mesh->GetVertex(triangle.vertices[0]));
                     center += mesh->GetVertex(triangle.vertices[1]);
                     center += mesh->GetVertex(triangle.vertices[2]);
-                    const NiPoint3 testPosition(center.x * 0.333333f, center.y * 0.333333f,
+                    const NiPoint3 testpos(center.x * 0.333333f, center.y * 0.333333f,
                                                center.z * 0.333333f + 118.0f);
-                    RenderTestPos(cell, testPosition, limits);
+                    RenderTestPos(apCell, testpos, apTestData);
                 }
             }
         } else {
-            RenderTestReferenceVisitor visitor(cell, limits);
-            TESObjectCELL_ForEachReference_TestRefs(cell, visitor);
+            RenderTestReferenceVisitor func(apCell, apTestData);
+            TESObjectCELL_ForEachReference_TestRefs(apCell, func);
         }
     } else {
-        RenderTestPos(cell, *position, limits);
+        RenderTestPos(apCell, *apTestCoord, apTestData);
     }
 
     cameraRoot.GetCamera()->SetLocalTranslate(savedPosition);
-    cameraRoot.GetCamera()->SetLocalRotate(savedRotation);
-    NiUpdateData update;
+    cameraRoot.GetCamera()->SetLocalRotate(oldrot);
+    NiUpdateData UpdateData;
     NiCamera* camera = cameraRoot.GetCamera();
-    camera->Update(update);
+    camera->Update(UpdateData);
 }
 }   // namespace ns_TESObjectCELL_RenderTestCell
 
@@ -6787,12 +6787,12 @@ private:
 };
 
 // src: PC_PDB_2019 0x1403bfdd0
-void TESObjectCELL::CullNonMarkerNodeMarkers(bool cull)
+void TESObjectCELL::CullNonMarkerNodeMarkers(bool abCull)
 {
     for (ptrdiff_t index = static_cast<int32_t>(references.size - 1); index >= 0; --index) {
         NiPointer<TESObjectREFR> ref(references[index]);
         if (ref.get())
-            ref->CullChildMarkers(cull);
+            ref->CullChildMarkers(abCull);
     }
 }
 }   // namespace ns_TESObjectCELL_CullNonMarkerNodeMarkers
@@ -6938,18 +6938,18 @@ struct TESObjectCELL {
     void TESObjectCELL_Revert(BGSLoadFormBuffer* arg);
 };
 
-void TESObjectCELL::TESObjectCELL_Revert(BGSLoadFormBuffer* arg)
+void TESObjectCELL::TESObjectCELL_Revert(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     TLSGuard guard(0x67);
-    TESForm_Revert(this, arg);
+    TESForm_Revert(this, apLoadGameBuffer);
     this->flags = 0;
-    if (arg->flags & 0x80000000)
+    if (apLoadGameBuffer->flags & 0x80000000)
     {
         ExtraDataList_SetSeenData(this->spExtraList, 0);
         this->flags &= 0xfffe;
         this->RemoveChange(0x80000000);
     }
-    if (arg->GetBit30())
+    if (apLoadGameBuffer->GetBit30())
     {
         ExtraDataList_SetDetachTime(this->spExtraList, 0);
         this->RemoveChange(0x70000000);
@@ -7026,23 +7026,23 @@ private:
 };
 
 // src: PC_PDB_2019 0x1403c19d0
-IntSeenData* TESObjectCELL::GetIntSeenSection(char x, char y, bool create)
+IntSeenData* TESObjectCELL::GetIntSeenSection(char acSectionX, char acSectionY, bool abCreate)
 {
     AutoMemContext memoryContext(0x67);
     IntSeenData* section = nullptr;
     if (cellFlags & kInterior) {
         section = dynamic_cast<IntSeenData*>(extraList->GetSeenData());
         IntSeenData* previous = nullptr;
-        while (section && (section->sectionX != x || section->sectionY != y)) {
+        while (section && (section->sectionX != acSectionX || section->sectionY != acSectionY)) {
             previous = section;
             section = section->nextSection;
         }
-        if (!section && create) {
+        if (!section && abCreate) {
             if (previous) {
-                section = new IntSeenData(x, y);
+                section = new IntSeenData(acSectionX, acSectionY);
                 previous->nextSection = section;
             } else {
-                section = new IntSeenData(x, y);
+                section = new IntSeenData(acSectionX, acSectionY);
                 extraList->SetSeenData(section);
                 AddChange(kSeenDataChanged);
             }
@@ -10167,14 +10167,14 @@ namespace CELLJobs
     void FlickerngLightJob(void* apData)
     {
         FlickeringLightData& kData = static_cast<FlickeringLightData*>(CELLJobs_AnimatedRefJobDataA.data)[static_cast<uint32_t>(reinterpret_cast<uint64_t>(apData))];
-        NiPointer<TESObjectREFR> spLight;
-        BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(kData.hLight, spLight);
-        if (spLight)
+        NiPointer<TESObjectREFR> spref;
+        BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(kData.hLight, spref);
+        if (spref)
         {
-            TESObjectLIGH* pBase = spLight->pObjectReference;
-            REFR_LIGHT kLight;
-            if (pBase && spLight->GetLight(kLight))
-                pBase->Update(kLight, spLight, appTimer_fDelta);
+            TESObjectLIGH* pBase = spref->pObjectReference;
+            REFR_LIGHT lightData;
+            if (pBase && spref->GetLight(lightData))
+                pBase->Update(lightData, spref, appTimer_fDelta);
         }
     }
 }
@@ -12561,13 +12561,13 @@ struct SpinLockGuard {
 };
 
 // Calls a function on each element, last to first, while it keeps returning one.
-int TESObjectCELL::ForEachReference(void* context)
+int TESObjectCELL::ForEachReference(void* aFunc)
 {
     SpinLockGuard guard(&lock);
     int result = 1;
     for (int64_t index = static_cast<int>(ReferencesA.base.size) - 1; index >= 0 && result == 1; --index) {
         void* item = static_cast<void**>(ReferencesA.allocator.data)[index];
-        result = TESObjectCELL_lambda_40eac6fc_operator_call(context, item);
+        result = TESObjectCELL_lambda_40eac6fc_operator_call(aFunc, item);
     }
     return result;
 }
@@ -12607,13 +12607,13 @@ struct SpinLockGuard {
 };
 
 // Calls a function on each element, last to first, while it keeps returning one.
-int TESObjectCELL::ForEachReference(void* context)
+int TESObjectCELL::ForEachReference(void* aFunc)
 {
     SpinLockGuard guard(&lock);
     int result = 1;
     for (int64_t index = static_cast<int>(ReferencesA.base.size) - 1; index >= 0 && result == 1; --index) {
         void* item = static_cast<void**>(ReferencesA.allocator.data)[index];
-        result = TESObjectCELL_lambda_47e2fdd8_operator_call(context, item);
+        result = TESObjectCELL_lambda_47e2fdd8_operator_call(aFunc, item);
     }
     return result;
 }
@@ -12653,13 +12653,13 @@ struct SpinLockGuard {
 };
 
 // Calls a function on each element, last to first, while it keeps returning one.
-int TESObjectCELL::ForEachReference(void* context)
+int TESObjectCELL::ForEachReference(void* aFunc)
 {
     SpinLockGuard guard(&lock);
     int result = 1;
     for (int64_t index = static_cast<int>(ReferencesA.base.size) - 1; index >= 0 && result == 1; --index) {
         void* item = static_cast<void**>(ReferencesA.allocator.data)[index];
-        result = TESObjectCELL_lambda_e34f493e_operator_call(context, item);
+        result = TESObjectCELL_lambda_e34f493e_operator_call(aFunc, item);
     }
     return result;
 }
@@ -12713,11 +12713,11 @@ int NiExtraDataContainer_FindIndex(NiExtraDataContainer* map, const void* key);
 void BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_Add_NiExtraData(NiExtraDataContainer* map, Entry* entry);
 void NiExtraDataContainer_CheckLargeSize(NiExtraDataContainer* map);
 
-Entry* NiExtraDataContainer::NiExtraDataContainer_GetOrCreate_lambda_d3d174a3(const void* key)
+Entry* NiExtraDataContainer::NiExtraDataContainer_GetOrCreate_lambda_d3d174a3(const void* arKey)
 {
     BSAutoWriteLock locker(&lock);
     Entry* result;
-    int index = NiExtraDataContainer_FindIndex(this, key);
+    int index = NiExtraDataContainer_FindIndex(this, arKey);
     if (index >= 0) {
         result = ExtraA_pBuffer[(uint32_t)index];
     } else {
@@ -12972,9 +12972,9 @@ public:
 // Changes the capacity: items past the new size are released, the rest are moved to a new block.
 // src: PC_PDB_2019 0x1403de4c0
 template <>
-void NiTArray<NiPointer<NiAVObject>, NiTNewInterface<NiPointer<NiAVObject> > >::SetSize(unsigned int newSize)
+void NiTArray<NiPointer<NiAVObject>, NiTNewInterface<NiPointer<NiAVObject> > >::SetSize(unsigned int uiMaxSize)
 {
-    uint16_t newMax = static_cast<uint16_t>(newSize);
+    uint16_t newMax = static_cast<uint16_t>(uiMaxSize);
     if (newMax == maxSize) {
         return;
     }

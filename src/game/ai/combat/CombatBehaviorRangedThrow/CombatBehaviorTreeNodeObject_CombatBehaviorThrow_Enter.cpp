@@ -57,8 +57,8 @@ public:
 
 // Pushes T's data and enters the current T.  src: modding community (Buffout 4 PDB)
 template <>
-void CombatBehaviorTreeNodeObject<CombatBehaviorThrow>::Enter(CombatBehaviorThread* thread)
+void CombatBehaviorTreeNodeObject<CombatBehaviorThrow>::Enter(CombatBehaviorThread* apThread)
 {
-    thread->stack.Allocate<CombatBehaviorThrow::Context>();
-    thread->GetObject<CombatBehaviorThrow>()->Enter();
+    apThread->stack.Allocate<CombatBehaviorThrow::Context>();
+    apThread->GetObject<CombatBehaviorThrow>()->Enter();
 }

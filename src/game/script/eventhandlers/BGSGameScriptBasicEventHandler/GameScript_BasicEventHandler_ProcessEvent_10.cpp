@@ -274,12 +274,12 @@ struct BasicEventHandler : HandlerBase, EventSink
 };
 
 // src: PC_PDB_2019 0x14145a790
-int BasicEventHandler::GameScript_BasicEventHandler_ProcessEvent_TESCommandModeCompleteCommandEvent(const LocalEvent* apEvent, void*)
+int BasicEventHandler::GameScript_BasicEventHandler_ProcessEvent_TESCommandModeCompleteCommandEvent(const LocalEvent* arEvt, void*)
 {
 	MemoryContextScope kContext(0x12);
-	unsigned __int64 uiHandle = pPolicy->GetHandleForObject(apEvent->pForm->GetFormType(), apEvent->pForm);
+	unsigned __int64 uiHandle = pPolicy->GetHandleForObject(arEvt->pForm->GetFormType(), arEvt->pForm);
 	BSTThreadScrapFunction<bool (const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount>&)> kFilter;
-	ArgsClosure kArgs = { apEvent, this };
+	ArgsClosure kArgs = { arEvt, this };
 	BSTThreadScrapFunction<bool (BSScrapArray<BSScript::Variable>&)> kFunc(kArgs, BSTThreadScrapSTLAllocator<void>());
 	BSTSmartPointer<BSScript::IStackCallbackFunctor> spCallback;
 	pGameVM->SendEventToObjectAndRelated(uiHandle, sOnCommandModeCompleteCommandEventC, kFunc, kFilter, spCallback);

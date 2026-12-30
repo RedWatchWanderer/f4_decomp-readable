@@ -25,10 +25,10 @@ public:
     void EscapeWithMask(char const * source, uint64_t length, String & output, unsigned int const * mask, bool encodeReserved);
 };
 
-void EncodeURI(char const * source, uint64_t length, String & output, bool encodeReserved)
+void EncodeURI(char const * psrc, uint64_t length, String & escapedStr, bool useUtf8)
 {
-    Formatter formatter;
-    formatter.EscapeWithMask(source, length, output, unescaped_mask_URI, encodeReserved);
+    Formatter f;
+    f.EscapeWithMask(psrc, length, escapedStr, unescaped_mask_URI, useUtf8);
 }
 
 }
@@ -62,10 +62,10 @@ public:
     void EscapeWithMask(char const * source, uint64_t length, String & output, unsigned int const * mask, bool encodeReserved);
 };
 
-void EncodeURIComponent(char const * source, uint64_t length, String & output, bool encodeReserved)
+void EncodeURIComponent(char const * psrc, uint64_t length, String & escapedStr, bool useUtf8)
 {
-    Formatter formatter;
-    formatter.EscapeWithMask(source, length, output, unescaped_mask_URIComponent, encodeReserved);
+    Formatter f;
+    f.EscapeWithMask(psrc, length, escapedStr, unescaped_mask_URIComponent, useUtf8);
 }
 
 }
@@ -144,10 +144,10 @@ public:
     void EscapeWithMask(char const * source, uint64_t length, String & output, unsigned int const * mask, bool encodeReserved);
 };
 
-void Escape(char const * source, uint64_t length, String & output, bool encodeReserved)
+void Escape(char const * psrc, uint64_t length, String & escapedStr, bool useUtf8)
 {
-    Formatter formatter;
-    formatter.EscapeWithMask(source, length, output, unescaped_mask, encodeReserved);
+    Formatter f;
+    f.EscapeWithMask(psrc, length, escapedStr, unescaped_mask, useUtf8);
 }
 
 }
@@ -247,10 +247,10 @@ public:
     bool Unescape(char const * source, uint64_t length, String & output, bool decodeReserved);
 };
 
-bool Unescape(char const * source, uint64_t length, String & output, bool decodeReserved)
+bool Unescape(char const * psrc, uint64_t length, String & unescapedStr, bool useUtf8)
 {
-    Formatter formatter;
-    return formatter.Unescape(source, length, output, decodeReserved);
+    Formatter f;
+    return f.Unescape(psrc, length, unescapedStr, useUtf8);
 }
 
 }
@@ -270,16 +270,16 @@ namespace ASUtils {
 
 void Unescape(char const* psrc, unsigned __int64 length, String* punescapedStr)
 {
-    char buffer[255];
-    char* write = buffer;
+    char buf[255];
+    char* write = buf;
     char const* end = psrc + length;
 
     while (psrc < end) {
         int current = (unsigned char)*psrc++;
-        if (write + 1 >= buffer + sizeof(buffer)) {
+        if (write + 1 >= buf + sizeof(buf)) {
             *write = 0;
-            punescapedStr->AppendString(buffer, -1);
-            write = buffer;
+            punescapedStr->AppendString(buf, -1);
+            write = buf;
         }
         if (current == '%') {
             unsigned int high = (unsigned char)psrc[0];
@@ -299,7 +299,7 @@ void Unescape(char const* psrc, unsigned __int64 length, String* punescapedStr)
         ++write;
     }
     *write = 0;
-    punescapedStr->AppendString(buffer, -1);
+    punescapedStr->AppendString(buf, -1);
 }
 
 } } }

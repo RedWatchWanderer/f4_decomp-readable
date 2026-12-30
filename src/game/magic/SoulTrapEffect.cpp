@@ -20,10 +20,10 @@ namespace ns_SoulTrapEffect_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool SoulTrapEffect_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
+bool SoulTrapEffect_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_SoulTrapEffect_lambda_3917b636_operator_call
@@ -41,10 +41,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool SoulTrapEffect_lambda_4b841932_operator_call(void* context, Entry** item)
+bool SoulTrapEffect_lambda_4b841932_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -79,14 +79,14 @@ struct Obj {
 
 // Allocates and constructs an active effect instance under guarded TLS state.
 // src: reasoned name
-void* CreateEffect(void* a, void* b, void* c) {
+void* CreateEffect(void* apCaster, void* apSpell, void* apEffect) {
     Tls guard(0x5c);
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     Obj* obj = (Obj*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x98, 0, false);
     if (obj) {
-        ActiveEffect_ctor(obj, a, b, c);
+        ActiveEffect_ctor(obj, apCaster, apSpell, apEffect);
         obj->vtbl = SoulTrapEffect_vftable;
     } else {
         obj = 0;
@@ -145,14 +145,14 @@ bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProc
 bool Actor_GetEssential(Actor* actor, bool arg);                           // Actor::GetEssential
 int Actor_GetSoulLevel(Actor* actor);                                      // Actor::GetSoulLevel
 
-bool SoulTrapEffect_CheckTarget(CheckTargetArgs* args)
+bool SoulTrapEffect_CheckTarget(CheckTargetArgs* arArgs)
 {
-    Actor* target = args->target ? MagicTarget_GetTargetAsActor(args->target) : 0;
-    ActorHandle casterHandle = args->caster ? ActorHandle(args->caster->Actor_GetActorHandle()) : BSUntypedPointerHandle_21_5_hNull;
+    Actor* target = arArgs->target ? MagicTarget_GetTargetAsActor(arArgs->target) : 0;
+    ActorHandle casterHandle = arArgs->caster ? ActorHandle(arArgs->caster->Actor_GetActorHandle()) : BSUntypedPointerHandle_21_5_hNull;
 
-    NiPointer found;
-    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(casterHandle, found);
-    NiPointer caster = found;
+    NiPointer spcaster;
+    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(casterHandle, spcaster);
+    NiPointer caster = spcaster;
 
     bool result = target != 0
         && caster != 0
@@ -602,7 +602,7 @@ Object2* MagicTarget_GetTargetAsActor(void*);
 
 void SoulTrapEffect_Update(SoulTrapEffect* apArg1, float delta)
 {
-    void* tmp;
+    void* spcaster;
     int tmp2;
     Object4* value10;
     Object2* result;
@@ -628,12 +628,12 @@ void SoulTrapEffect_Update(SoulTrapEffect* apArg1, float delta)
     }
     tmp2 = apArg1->hCaster;
     value3 = apArg1->hCaster;
-    tmp = 0;
-    result2 = BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&tmp2, &tmp);
-    value8 = tmp;
+    spcaster = 0;
+    result2 = BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&tmp2, &spcaster);
+    value8 = spcaster;
     if (value2 != 0)
     {
-        value5 = (Object3*)tmp;
+        value5 = (Object3*)spcaster;
         result3 = value2->vf192(0);
         if (result3 == 0 && value5 != 0)
         {
@@ -696,7 +696,7 @@ void* Actor_TrapSoul(void*, void*);
 
 void SoulTrapEffect_Finish(SoulTrapEffect* apArg1)
 {
-    void* tmp;
+    void* spcaster;
     int tmp2;
     void* value2;
     if (apArg1->pTarget != 0)
@@ -709,16 +709,16 @@ void SoulTrapEffect_Finish(SoulTrapEffect* apArg1)
         value2 = 0;
     }
     tmp2 = apArg1->hCaster;
-    tmp = 0;
-    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&tmp2, &tmp);
-    void* value11 = tmp;
-    if (tmp != 0)
+    spcaster = 0;
+    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&tmp2, &spcaster);
+    void* value11 = spcaster;
+    if (spcaster != 0)
     {
-        Object2* value7 = (Object2*)tmp;
+        Object2* value7 = (Object2*)spcaster;
         if (value2 != 0)
         {
-            void* value5 = tmp;
-            Actor_TrapSoul(tmp, value2);
+            void* value5 = spcaster;
+            Actor_TrapSoul(spcaster, value2);
             value7 = (Object2*)value5;
         }
         Object3* sub = (Object3*)&value7->m20;
@@ -737,10 +737,10 @@ namespace ns_SoulTrapEffect_lambda_801d60e2_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool SoulTrapEffect_lambda_801d60e2_operator_call(unsigned int* apValue, void** appObject)
+bool SoulTrapEffect_lambda_801d60e2_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_SoulTrapEffect_lambda_801d60e2_operator_call
@@ -750,10 +750,10 @@ namespace ns_SoulTrapEffect_lambda_e96c2e6e_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool SoulTrapEffect_lambda_e96c2e6e_operator_call(unsigned int* apValue, void** appObject)
+bool SoulTrapEffect_lambda_e96c2e6e_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_SoulTrapEffect_lambda_e96c2e6e_operator_call
@@ -765,10 +765,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool SoulTrapEffect_lambda_22611a03_operator_call(void* context, ManagedObject* const& object)
+bool SoulTrapEffect_lambda_22611a03_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -785,10 +785,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool SoulTrapEffect_lambda_22611a03_helper_func_cdecl(ManagedObject* const& object)
+bool SoulTrapEffect_lambda_22611a03_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -804,9 +804,9 @@ namespace ns_SoulTrapEffect_lambda_6d1ff493_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool SoulTrapEffect_lambda_6d1ff493_operator_call(void*, void** handle)
+bool SoulTrapEffect_lambda_6d1ff493_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_SoulTrapEffect_lambda_6d1ff493_operator_call
@@ -820,9 +820,9 @@ extern EventSource* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(EventSource* source, EventSink* sink);
 
 // Hands the sink to the global source; always succeeds.
-bool SoulTrapEffect_lambda_6d1ff493_helper_func_cdecl(EventSink* sink)
+bool SoulTrapEffect_lambda_6d1ff493_helper_func_cdecl(EventSink* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, sink);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_SoulTrapEffect_lambda_6d1ff493_helper_func_cdecl

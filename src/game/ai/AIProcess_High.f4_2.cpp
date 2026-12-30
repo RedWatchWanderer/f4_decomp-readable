@@ -168,28 +168,28 @@ private:
 };
 
 // src: PC_PDB_2019 0x140e3b8f0
-void AIProcess::CallforHelpQueued(Actor* actor, Crime* crime)
+void AIProcess::CallforHelpQueued(Actor* apActor, Crime* apCrime)
 {
-    if (!high || !crime)
+    if (!high || !apCrime)
         return;
 
-    const uint32_t itemHandle = crime->item.value;
-    SmartPtr item;
-    ResolveHandle(&itemHandle, item);
-    AlarmDoors doors;
-    const bool interior = actor->GetInterior();
+    const uint32_t itemHandle = apCrime->item.value;
+    SmartPtr spcrimeRef;
+    ResolveHandle(&itemHandle, spcrimeRef);
+    AlarmDoors resultsA;
+    const bool interior = apActor->GetInterior();
     const float radius = static_cast<float>(iCrimeAlarmRecDistance_uValue_str);
     if (interior) {
-        TESObjectCELL::EnumReferencesCloseToPointFromInterior(actor->parentCell, actor->position, radius,
-                                                              actor->position, radius, AIProcessPriv::FindDoorsToSendYellAlarm,
-                                                              reinterpret_cast<int64_t>(&doors));
+        TESObjectCELL::EnumReferencesCloseToPointFromInterior(apActor->parentCell, apActor->position, radius,
+                                                              apActor->position, radius, AIProcessPriv::FindDoorsToSendYellAlarm,
+                                                              reinterpret_cast<int64_t>(&resultsA));
     } else {
-        pLoadedReferenceCollection->EnumTeleportDoorsCloseToPoint(actor->position, radius, actor->position, radius,
+        pLoadedReferenceCollection->EnumTeleportDoorsCloseToPoint(apActor->position, radius, apActor->position, radius,
                                                     AIProcessPriv::FindDoorsToSendYellAlarm,
-                                                    reinterpret_cast<int64_t>(&doors));
+                                                    reinterpret_cast<int64_t>(&resultsA));
     }
-    CallForHelpVisitor visitor(actor, crime, &doors);
-    ProcessLists_ForAllProcessArrays_FindActorsToRespondCrimeAlarmVisitor(BSTSingletonSDMBase_pinstanceS_ProcessLists, visitor);
+    CallForHelpVisitor AlarmVisitor(apActor, apCrime, &resultsA);
+    ProcessLists_ForAllProcessArrays_FindActorsToRespondCrimeAlarmVisitor(BSTSingletonSDMBase_pinstanceS_ProcessLists, AlarmVisitor);
 }
 }   // namespace ns_AIProcess_CallforHelpQueued
 
@@ -516,43 +516,43 @@ static_assert(sizeof(PathingRequestCover) == 0x180, "cover request layout");
 static_assert(sizeof(BSScrapArray<PathingCoverLocation>) == 0x20, "scrap array layout");
 
 // src: PC_PDB_2019 0x140e58310
-void AIProcess::ProcessAmbushWait_High(Actor* actor)
+void AIProcess::ProcessAmbushWait_High(Actor* apActor)
 {
     TESPackage* package = AIProcess_GetPackageThatIsRunning_2(this);
-    NiPoint3 secondLocation = package->GetSecondLocationCoord(actor);
-    const float coverRadius = package->GetPackageRadiusActorToLocation(actor, false);
-    NiPointer<TESObjectREFR> targetRef;
-    ObjectRefHandleManager::GetSmartPointer(target, targetRef);
+    NiPoint3 pAmbushLoc = package->GetSecondLocationCoord(apActor);
+    const float coverRadius = package->GetPackageRadiusActorToLocation(apActor, false);
+    NiPointer<TESObjectREFR> sptarget;
+    ObjectRefHandleManager::GetSmartPointer(target, sptarget);
 
-    if (actor->GetShouldAttackActor(pPlayer_2, -1) &&
-        actor->RequestDetectionLevel(pPlayer_2, kAmbushDetectionPriority) > 0) {
+    if (apActor->GetShouldAttackActor(pPlayer_2, -1) &&
+        apActor->RequestDetectionLevel(pPlayer_2, kAmbushDetectionPriority) > 0) {
         const float alertRadius = fAmbushOverRideRadiusforPlayerDetection_uValue_str;
-        if (!(pPlayer_2->GetDistanceSqFromReference(actor, false, false, true) > alertRadius * alertRadius)) {
-            actor->StartCombat(pPlayer_2, nullptr);
-            actor->SetAmbushing(false);
+        if (!(pPlayer_2->GetDistanceSqFromReference(apActor, false, false, true) > alertRadius * alertRadius)) {
+            apActor->StartCombat(pPlayer_2, nullptr);
+            apActor->SetAmbushing(false);
             high->hasCoverGoal = false;
         }
     }
 
-    TESObjectREFR* reference = targetRef.get();
+    TESObjectREFR* reference = sptarget.get();
     if (package->target) {
         if (reference && !reference->IsDisabled()) {
             if (reference->IsDeleted()) {
                 package->SetNeverRun(reference, true);
-                actor->SetAmbushing(false);
+                apActor->SetAmbushing(false);
                 high->hasCoverGoal = false;
-                AddToProcedureIndexRunning(actor, 2);
+                AddToProcedureIndexRunning(apActor, 2);
                 goto releaseTarget;
             }
             if (reference->IsDead(true) && !currentAcquireObject) {
                 package->SetNeverRun(reference, true);
-                actor->SetAmbushing(false);
+                apActor->SetAmbushing(false);
                 high->hasCoverGoal = false;
                 goto releaseTarget;
             }
         } else {
             if (!(high->acquireRetryDelay > 0.0f)) {
-                SetTargetForPackage(actor);
+                SetTargetForPackage(apActor);
                 if (!reference)
                     high->acquireRetryDelay = 10.0f;
             } else {
@@ -562,57 +562,57 @@ void AIProcess::ProcessAmbushWait_High(Actor* actor)
     }
 
     {
-        const float distance = actor->GetDistanceSqFromPoint(package->GetLocationCoord(actor));
-        const float outerRadius = package->GetPackageRadiusActorToLocation(actor, false) + 50.0f;
+        const float distance = apActor->GetDistanceSqFromPoint(package->GetLocationCoord(apActor));
+        const float outerRadius = package->GetPackageRadiusActorToLocation(apActor, false) + 50.0f;
         if (distance > outerRadius * outerRadius) {
-            actor->SetAmbushing(false);
+            apActor->SetAmbushing(false);
             high->hasCoverGoal = false;
-            AddToProcedureIndexRunning(actor, -1);
+            AddToProcedureIndexRunning(apActor, -1);
         } else if (package->UsesCover()) {
             if (!high->hasCoverGoal) {
                 {
                     BSPathfindingTemporary<PathingRequestCover> coverRequest;
                     Pathing* pathing = BSTSingletonSDMBase_pinstanceS_Pathing;
-                    BSPathingLocation coverOrigin(pathing, secondLocation, package->GetSecondLocationWorld(actor));
-                    coverRequest.SetStart(coverOrigin);
+                    BSPathingLocation center(pathing, pAmbushLoc, package->GetSecondLocationWorld(apActor));
+                    coverRequest.SetStart(center);
                     coverRequest.searchRadius = coverRadius;
                     coverRequest.coverHeightTolerance = 1024.0f;
                     coverRequest.maxCoverPoints = 200;
-                    coverRequest.standingHeight = actor->GetHeight();
-                    coverRequest.sneakingHeight = actor->GetSneakHeight(false);
-                    coverRequest.canSneak = actor->CanSneak();
-                    BSScrapArray<PathingCoverLocation> coverPoints;
+                    coverRequest.standingHeight = apActor->GetHeight();
+                    coverRequest.sneakingHeight = apActor->GetSneakHeight(false);
+                    coverRequest.canSneak = apActor->CanSneak();
+                    BSScrapArray<PathingCoverLocation> coverLocationsArray;
                     const unsigned int found = BSTSingletonSDMBase_pinstanceS_Pathing->GetCoverPoints(
-                        BSTSmartPointer<PathingRequestCover>(&coverRequest), coverPoints);
-                    if (found && coverPoints.size) {
-                        PathingCoverLocation* bestCover = coverPoints.GetData();
+                        BSTSmartPointer<PathingRequestCover>(&coverRequest), coverLocationsArray);
+                    if (found && coverLocationsArray.size) {
+                        PathingCoverLocation* bestCover = coverLocationsArray.GetData();
                         BSPathingLocation* goal = bestCover ? &bestCover->location : nullptr;
-                        actor->SetPathfindingGoal(*goal, -1.0f, nullptr);
+                        apActor->SetPathfindingGoal(*goal, -1.0f, nullptr);
                         high->hasCoverGoal = true;
                     }
                 }
-                reference = targetRef.get();
+                reference = sptarget.get();
             } else {
-                actor->SetAmbushing(true);
+                apActor->SetAmbushing(true);
             }
-        } else if (package->GetPackageRadiusActorToLocation(actor, false) > 400.0f) {
-            ProcessWander_High(actor, &actor->position, package->GetPackageRadiusActorToLocation(actor, false));
+        } else if (package->GetPackageRadiusActorToLocation(apActor, false) > 400.0f) {
+            ProcessWander_High(apActor, &apActor->position, package->GetPackageRadiusActorToLocation(apActor, false));
         }
     }
 
     if (reference) {
         {
-            const bool atSecondLocation = package->IsTargetAtSecondLocation(actor, -1.0f);
+            const bool atSecondLocation = package->IsTargetAtSecondLocation(apActor, -1.0f);
             Actor* targetActor = nullptr;
             if (reference->IsActorReference())
                 targetActor = static_cast<Actor*>(reference);
             if (atSecondLocation && targetActor &&
                 (reference != pPlayer_2 || !pPlayer_2->BlocksSleepInterrupt())) {
-                Actor_IsPathingComplete(actor);
-                if (!actor->GetShouldAttackActor(targetActor, -1)) {
-                    actor->StartCombat(targetActor, nullptr);
+                Actor_IsPathingComplete(apActor);
+                if (!apActor->GetShouldAttackActor(targetActor, -1)) {
+                    apActor->StartCombat(targetActor, nullptr);
                     high->hasCoverGoal = false;
-                    actor->SetAmbushing(false);
+                    apActor->SetAmbushing(false);
                 }
             }
         }

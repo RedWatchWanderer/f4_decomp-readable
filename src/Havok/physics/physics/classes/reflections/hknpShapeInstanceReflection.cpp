@@ -26,11 +26,11 @@ struct hkbClipTrigger {
     hkRefObj* m_pntr;
 };
 
-void target(hkbClipTrigger* self) {
-    if (self->m_pntr) {
-        self->m_pntr->removeReference();
+void target(hkbClipTrigger* p) {
+    if (p->m_pntr) {
+        p->m_pntr->removeReference();
     }
-    self->m_pntr = nullptr;
+    p->m_pntr = nullptr;
 }
 
 // @f4 0x142ae7680

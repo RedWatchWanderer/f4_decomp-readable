@@ -22,11 +22,11 @@ struct BSTEventSinkTESTrackedStatsEventEqualFunctor {
 
 // Find<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item from start on that equal() matches with key, or -1.
-uint32_t Find_TESTrackedStatsEvent_ArrayEqualFunctor(BSTEventSinkTESTrackedStatsEventPtrArray& array, BSTEventSinkTESTrackedStatsEvent*& key, uint32_t start, BSTEventSinkTESTrackedStatsEventEqualFunctor& equal)
+uint32_t Find_TESTrackedStatsEvent_ArrayEqualFunctor(BSTEventSinkTESTrackedStatsEventPtrArray& arArray, BSTEventSinkTESTrackedStatsEvent*& arValue, uint32_t aiStartIndex, BSTEventSinkTESTrackedStatsEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = start; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESTrackedStatsEvent**>(array.data)[i], key)) {
+    for (uint32_t i = aiStartIndex; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESTrackedStatsEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -44,11 +44,11 @@ struct BSTEventSinkTESTrackedStatsEventPtrArray : BSTArrayHeapAllocator, BSTArra
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find_BSTEventSink_TESTrackedStatsEvent(BSTEventSinkTESTrackedStatsEventPtrArray& array, BSTEventSinkTESTrackedStatsEvent*& key)
+uint32_t Find_BSTEventSink_TESTrackedStatsEvent(BSTEventSinkTESTrackedStatsEventPtrArray& arArray, BSTEventSinkTESTrackedStatsEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESTrackedStatsEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESTrackedStatsEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -71,11 +71,11 @@ struct BSTEventSinkTESTrapHitEventEqualFunctor {
 
 // Find<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item from start on that equal() matches with key, or -1.
-uint32_t Find_TESTrapHitEvent_ArrayEqualFunctor(BSTEventSinkTESTrapHitEventPtrArray& array, BSTEventSinkTESTrapHitEvent*& key, uint32_t start, BSTEventSinkTESTrapHitEventEqualFunctor& equal)
+uint32_t Find_TESTrapHitEvent_ArrayEqualFunctor(BSTEventSinkTESTrapHitEventPtrArray& arArray, BSTEventSinkTESTrapHitEvent*& arValue, uint32_t aiStartIndex, BSTEventSinkTESTrapHitEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = start; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESTrapHitEvent**>(array.data)[i], key)) {
+    for (uint32_t i = aiStartIndex; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESTrapHitEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -93,11 +93,11 @@ struct BSTEventSinkTESTrapHitEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find_BSTEventSink_TESTrapHitEvent(BSTEventSinkTESTrapHitEventPtrArray& array, BSTEventSinkTESTrapHitEvent*& key)
+uint32_t Find_BSTEventSink_TESTrapHitEvent(BSTEventSinkTESTrapHitEventPtrArray& arArray, BSTEventSinkTESTrapHitEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESTrapHitEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESTrapHitEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -120,11 +120,11 @@ struct BSTEventSinkTESTriggerEnterEventEqualFunctor {
 
 // Find<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item from start on that equal() matches with key, or -1.
-uint32_t Find_TESTriggerEnterEvent_ArrayEqualFunctor(BSTEventSinkTESTriggerEnterEventPtrArray& array, BSTEventSinkTESTriggerEnterEvent*& key, uint32_t start, BSTEventSinkTESTriggerEnterEventEqualFunctor& equal)
+uint32_t Find_TESTriggerEnterEvent_ArrayEqualFunctor(BSTEventSinkTESTriggerEnterEventPtrArray& arArray, BSTEventSinkTESTriggerEnterEvent*& arValue, uint32_t aiStartIndex, BSTEventSinkTESTriggerEnterEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = start; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESTriggerEnterEvent**>(array.data)[i], key)) {
+    for (uint32_t i = aiStartIndex; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESTriggerEnterEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -142,11 +142,11 @@ struct BSTEventSinkTESTriggerEnterEventPtrArray : BSTArrayHeapAllocator, BSTArra
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find_BSTEventSink_TESTriggerEnterEvent(BSTEventSinkTESTriggerEnterEventPtrArray& array, BSTEventSinkTESTriggerEnterEvent*& key)
+uint32_t Find_BSTEventSink_TESTriggerEnterEvent(BSTEventSinkTESTriggerEnterEventPtrArray& arArray, BSTEventSinkTESTriggerEnterEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESTriggerEnterEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESTriggerEnterEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -169,11 +169,11 @@ struct BSTEventSinkTESTriggerEventEqualFunctor {
 
 // Find<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item from start on that equal() matches with key, or -1.
-uint32_t Find_TESTriggerEvent_ArrayEqualFunctor(BSTEventSinkTESTriggerEventPtrArray& array, BSTEventSinkTESTriggerEvent*& key, uint32_t start, BSTEventSinkTESTriggerEventEqualFunctor& equal)
+uint32_t Find_TESTriggerEvent_ArrayEqualFunctor(BSTEventSinkTESTriggerEventPtrArray& arArray, BSTEventSinkTESTriggerEvent*& arValue, uint32_t aiStartIndex, BSTEventSinkTESTriggerEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = start; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESTriggerEvent**>(array.data)[i], key)) {
+    for (uint32_t i = aiStartIndex; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESTriggerEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -191,11 +191,11 @@ struct BSTEventSinkTESTriggerEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find_BSTEventSink_TESTriggerEvent(BSTEventSinkTESTriggerEventPtrArray& array, BSTEventSinkTESTriggerEvent*& key)
+uint32_t Find_BSTEventSink_TESTriggerEvent(BSTEventSinkTESTriggerEventPtrArray& arArray, BSTEventSinkTESTriggerEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESTriggerEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESTriggerEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -218,11 +218,11 @@ struct BSTEventSinkTESTriggerLeaveEventEqualFunctor {
 
 // Find<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item from start on that equal() matches with key, or -1.
-uint32_t Find_TESTriggerLeaveEvent_ArrayEqualFunctor(BSTEventSinkTESTriggerLeaveEventPtrArray& array, BSTEventSinkTESTriggerLeaveEvent*& key, uint32_t start, BSTEventSinkTESTriggerLeaveEventEqualFunctor& equal)
+uint32_t Find_TESTriggerLeaveEvent_ArrayEqualFunctor(BSTEventSinkTESTriggerLeaveEventPtrArray& arArray, BSTEventSinkTESTriggerLeaveEvent*& arValue, uint32_t aiStartIndex, BSTEventSinkTESTriggerLeaveEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = start; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESTriggerLeaveEvent**>(array.data)[i], key)) {
+    for (uint32_t i = aiStartIndex; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESTriggerLeaveEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -240,11 +240,11 @@ struct BSTEventSinkTESTriggerLeaveEventPtrArray : BSTArrayHeapAllocator, BSTArra
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find_BSTEventSink_TESTriggerLeaveEvent(BSTEventSinkTESTriggerLeaveEventPtrArray& array, BSTEventSinkTESTriggerLeaveEvent*& key)
+uint32_t Find_BSTEventSink_TESTriggerLeaveEvent(BSTEventSinkTESTriggerLeaveEventPtrArray& arArray, BSTEventSinkTESTriggerLeaveEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESTriggerLeaveEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESTriggerLeaveEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -267,11 +267,11 @@ struct BSTEventSinkTESUniqueIDChangeEventEqualFunctor {
 
 // Find<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item from start on that equal() matches with key, or -1.
-uint32_t Find_TESUniqueIDChangeEvent_ArrayEqualFunctor(BSTEventSinkTESUniqueIDChangeEventPtrArray& array, BSTEventSinkTESUniqueIDChangeEvent*& key, uint32_t start, BSTEventSinkTESUniqueIDChangeEventEqualFunctor& equal)
+uint32_t Find_TESUniqueIDChangeEvent_ArrayEqualFunctor(BSTEventSinkTESUniqueIDChangeEventPtrArray& arArray, BSTEventSinkTESUniqueIDChangeEvent*& arValue, uint32_t aiStartIndex, BSTEventSinkTESUniqueIDChangeEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = start; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESUniqueIDChangeEvent**>(array.data)[i], key)) {
+    for (uint32_t i = aiStartIndex; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESUniqueIDChangeEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -289,11 +289,11 @@ struct BSTEventSinkTESUniqueIDChangeEventPtrArray : BSTArrayHeapAllocator, BSTAr
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find_BSTEventSink_TESUniqueIDChangeEvent(BSTEventSinkTESUniqueIDChangeEventPtrArray& array, BSTEventSinkTESUniqueIDChangeEvent*& key)
+uint32_t Find_BSTEventSink_TESUniqueIDChangeEvent(BSTEventSinkTESUniqueIDChangeEventPtrArray& arArray, BSTEventSinkTESUniqueIDChangeEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESUniqueIDChangeEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESUniqueIDChangeEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -316,11 +316,11 @@ struct BSTEventSinkTESWaitStartEventEqualFunctor {
 
 // Find<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item from start on that equal() matches with key, or -1.
-uint32_t Find_TESWaitStartEvent_ArrayEqualFunctor(BSTEventSinkTESWaitStartEventPtrArray& array, BSTEventSinkTESWaitStartEvent*& key, uint32_t start, BSTEventSinkTESWaitStartEventEqualFunctor& equal)
+uint32_t Find_TESWaitStartEvent_ArrayEqualFunctor(BSTEventSinkTESWaitStartEventPtrArray& arArray, BSTEventSinkTESWaitStartEvent*& arValue, uint32_t aiStartIndex, BSTEventSinkTESWaitStartEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = start; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESWaitStartEvent**>(array.data)[i], key)) {
+    for (uint32_t i = aiStartIndex; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESWaitStartEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -338,11 +338,11 @@ struct BSTEventSinkTESWaitStartEventPtrArray : BSTArrayHeapAllocator, BSTArrayBa
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find_BSTEventSink_TESWaitStartEvent(BSTEventSinkTESWaitStartEventPtrArray& array, BSTEventSinkTESWaitStartEvent*& key)
+uint32_t Find_BSTEventSink_TESWaitStartEvent(BSTEventSinkTESWaitStartEventPtrArray& arArray, BSTEventSinkTESWaitStartEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESWaitStartEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESWaitStartEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -365,11 +365,11 @@ struct BSTEventSinkTESWaitStopEventEqualFunctor {
 
 // Find<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item from start on that equal() matches with key, or -1.
-uint32_t Find_TESWaitStopEvent_ArrayEqualFunctor(BSTEventSinkTESWaitStopEventPtrArray& array, BSTEventSinkTESWaitStopEvent*& key, uint32_t start, BSTEventSinkTESWaitStopEventEqualFunctor& equal)
+uint32_t Find_TESWaitStopEvent_ArrayEqualFunctor(BSTEventSinkTESWaitStopEventPtrArray& arArray, BSTEventSinkTESWaitStopEvent*& arValue, uint32_t aiStartIndex, BSTEventSinkTESWaitStopEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = start; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESWaitStopEvent**>(array.data)[i], key)) {
+    for (uint32_t i = aiStartIndex; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESWaitStopEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -387,11 +387,11 @@ struct BSTEventSinkTESWaitStopEventPtrArray : BSTArrayHeapAllocator, BSTArrayBas
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find_BSTEventSink_TESWaitStopEvent(BSTEventSinkTESWaitStopEventPtrArray& array, BSTEventSinkTESWaitStopEvent*& key)
+uint32_t Find_BSTEventSink_TESWaitStopEvent(BSTEventSinkTESWaitStopEventPtrArray& arArray, BSTEventSinkTESWaitStopEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESWaitStopEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESWaitStopEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -414,11 +414,11 @@ struct BSTEventSinkTerminalMenuItemRunEventEqualFunctor {
 
 // Find<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item from start on that equal() matches with key, or -1.
-uint32_t Find_TerminalMenuItemRunEvent_ArrayEqualFunctor(BSTEventSinkTerminalMenuItemRunEventPtrArray& array, BSTEventSinkTerminalMenuItemRunEvent*& key, uint32_t start, BSTEventSinkTerminalMenuItemRunEventEqualFunctor& equal)
+uint32_t Find_TerminalMenuItemRunEvent_ArrayEqualFunctor(BSTEventSinkTerminalMenuItemRunEventPtrArray& arArray, BSTEventSinkTerminalMenuItemRunEvent*& arValue, uint32_t aiStartIndex, BSTEventSinkTerminalMenuItemRunEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = start; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTerminalMenuItemRunEvent**>(array.data)[i], key)) {
+    for (uint32_t i = aiStartIndex; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTerminalMenuItemRunEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -436,11 +436,11 @@ struct BSTEventSinkTerminalMenuItemRunEventPtrArray : BSTArrayHeapAllocator, BST
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find_BSTEventSink_TerminalMenuItemRunEvent(BSTEventSinkTerminalMenuItemRunEventPtrArray& array, BSTEventSinkTerminalMenuItemRunEvent*& key)
+uint32_t Find_BSTEventSink_TerminalMenuItemRunEvent(BSTEventSinkTerminalMenuItemRunEventPtrArray& arArray, BSTEventSinkTerminalMenuItemRunEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTerminalMenuItemRunEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTerminalMenuItemRunEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -463,11 +463,11 @@ struct BSTEventSinkWorkshopNPCTransferEventEqualFunctor {
 
 // Find<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item from start on that equal() matches with key, or -1.
-uint32_t Find_WorkshopNPCTransferEvent_ArrayEqualFunctor(BSTEventSinkWorkshopNPCTransferEventPtrArray& array, BSTEventSinkWorkshopNPCTransferEvent*& key, uint32_t start, BSTEventSinkWorkshopNPCTransferEventEqualFunctor& equal)
+uint32_t Find_WorkshopNPCTransferEvent_ArrayEqualFunctor(BSTEventSinkWorkshopNPCTransferEventPtrArray& arArray, BSTEventSinkWorkshopNPCTransferEvent*& arValue, uint32_t aiStartIndex, BSTEventSinkWorkshopNPCTransferEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = start; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkWorkshopNPCTransferEvent**>(array.data)[i], key)) {
+    for (uint32_t i = aiStartIndex; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkWorkshopNPCTransferEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -485,11 +485,11 @@ struct BSTEventSinkWorkshopNPCTransferEventPtrArray : BSTArrayHeapAllocator, BST
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find_BSTEventSink_WorkshopNPCTransferEvent(BSTEventSinkWorkshopNPCTransferEventPtrArray& array, BSTEventSinkWorkshopNPCTransferEvent*& key)
+uint32_t Find_BSTEventSink_WorkshopNPCTransferEvent(BSTEventSinkWorkshopNPCTransferEventPtrArray& arArray, BSTEventSinkWorkshopNPCTransferEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkWorkshopNPCTransferEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkWorkshopNPCTransferEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -512,11 +512,11 @@ struct BSTEventSinkTESHitEventEqualFunctor {
 
 // Find<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item from start on that equal() matches with key, or -1.
-uint32_t Find_TESHitEvent_ArrayEqualFunctor(BSTEventSinkTESHitEventPtrArray& array, BSTEventSinkTESHitEvent*& key, uint32_t start, BSTEventSinkTESHitEventEqualFunctor& equal)
+uint32_t Find_TESHitEvent_ArrayEqualFunctor(BSTEventSinkTESHitEventPtrArray& arArray, BSTEventSinkTESHitEvent*& arValue, uint32_t aiStartIndex, BSTEventSinkTESHitEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = start; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESHitEvent**>(array.data)[i], key)) {
+    for (uint32_t i = aiStartIndex; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESHitEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -534,11 +534,11 @@ struct BSTEventSinkTESHitEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find_BSTEventSink_TESHitEvent(BSTEventSinkTESHitEventPtrArray& array, BSTEventSinkTESHitEvent*& key)
+uint32_t Find_BSTEventSink_TESHitEvent(BSTEventSinkTESHitEventPtrArray& arArray, BSTEventSinkTESHitEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESHitEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESHitEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -561,11 +561,11 @@ struct BSTEventSinkBGSEventProcessedEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_BGSEventProcessedEvent_ArrayEqualFunctor(BSTEventSinkBGSEventProcessedEventPtrArray& array, BSTEventSinkBGSEventProcessedEvent*& key, BSTEventSinkBGSEventProcessedEventEqualFunctor& equal)
+bool IsInArray_BGSEventProcessedEvent_ArrayEqualFunctor(BSTEventSinkBGSEventProcessedEventPtrArray& arArray, BSTEventSinkBGSEventProcessedEvent*& arValue, BSTEventSinkBGSEventProcessedEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkBGSEventProcessedEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkBGSEventProcessedEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -583,11 +583,11 @@ struct BSTEventSinkBGSEventProcessedEventPtrArray : BSTArrayHeapAllocator, BSTAr
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_BSTEventSink_BGSEventProcessedEvent(BSTEventSinkBGSEventProcessedEventPtrArray& array, BSTEventSinkBGSEventProcessedEvent*& key)
+bool IsInArray_BSTEventSink_BGSEventProcessedEvent(BSTEventSinkBGSEventProcessedEventPtrArray& arArray, BSTEventSinkBGSEventProcessedEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkBGSEventProcessedEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkBGSEventProcessedEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -610,11 +610,11 @@ struct BSTEventSinkBGSLocationLoadedEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_BGSLocationLoadedEvent_ArrayEqualFunctor(BSTEventSinkBGSLocationLoadedEventPtrArray& array, BSTEventSinkBGSLocationLoadedEvent*& key, BSTEventSinkBGSLocationLoadedEventEqualFunctor& equal)
+bool IsInArray_BGSLocationLoadedEvent_ArrayEqualFunctor(BSTEventSinkBGSLocationLoadedEventPtrArray& arArray, BSTEventSinkBGSLocationLoadedEvent*& arValue, BSTEventSinkBGSLocationLoadedEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkBGSLocationLoadedEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkBGSLocationLoadedEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -632,11 +632,11 @@ struct BSTEventSinkBGSLocationLoadedEventPtrArray : BSTArrayHeapAllocator, BSTAr
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_BSTEventSink_BGSLocationLoadedEvent(BSTEventSinkBGSLocationLoadedEventPtrArray& array, BSTEventSinkBGSLocationLoadedEvent*& key)
+bool IsInArray_BSTEventSink_BGSLocationLoadedEvent(BSTEventSinkBGSLocationLoadedEventPtrArray& arArray, BSTEventSinkBGSLocationLoadedEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkBGSLocationLoadedEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkBGSLocationLoadedEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -659,11 +659,11 @@ struct BSTEventSinkBGSOnPlayerCompanionDismissEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_BGSOnPlayerCompanionDismiss_ArrayEqualFunctor(BSTEventSinkBGSOnPlayerCompanionDismissPtrArray& array, BSTEventSinkBGSOnPlayerCompanionDismiss*& key, BSTEventSinkBGSOnPlayerCompanionDismissEqualFunctor& equal)
+bool IsInArray_BGSOnPlayerCompanionDismiss_ArrayEqualFunctor(BSTEventSinkBGSOnPlayerCompanionDismissPtrArray& arArray, BSTEventSinkBGSOnPlayerCompanionDismiss*& arValue, BSTEventSinkBGSOnPlayerCompanionDismissEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkBGSOnPlayerCompanionDismiss**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkBGSOnPlayerCompanionDismiss**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -681,11 +681,11 @@ struct BSTEventSinkBGSOnPlayerCompanionDismissPtrArray : BSTArrayHeapAllocator, 
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_BSTEventSink_BGSOnPlayerCompanionDismiss(BSTEventSinkBGSOnPlayerCompanionDismissPtrArray& array, BSTEventSinkBGSOnPlayerCompanionDismiss*& key)
+bool IsInArray_BSTEventSink_BGSOnPlayerCompanionDismiss(BSTEventSinkBGSOnPlayerCompanionDismissPtrArray& arArray, BSTEventSinkBGSOnPlayerCompanionDismiss*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkBGSOnPlayerCompanionDismiss**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkBGSOnPlayerCompanionDismiss**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -708,11 +708,11 @@ struct BSTEventSinkBGSOnPlayerCreateRobotEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_BGSOnPlayerCreateRobotEvent_ArrayEqualFunctor(BSTEventSinkBGSOnPlayerCreateRobotEventPtrArray& array, BSTEventSinkBGSOnPlayerCreateRobotEvent*& key, BSTEventSinkBGSOnPlayerCreateRobotEventEqualFunctor& equal)
+bool IsInArray_BGSOnPlayerCreateRobotEvent_ArrayEqualFunctor(BSTEventSinkBGSOnPlayerCreateRobotEventPtrArray& arArray, BSTEventSinkBGSOnPlayerCreateRobotEvent*& arValue, BSTEventSinkBGSOnPlayerCreateRobotEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkBGSOnPlayerCreateRobotEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkBGSOnPlayerCreateRobotEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -730,11 +730,11 @@ struct BSTEventSinkBGSOnPlayerCreateRobotEventPtrArray : BSTArrayHeapAllocator, 
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_BSTEventSink_BGSOnPlayerCreateRobotEvent(BSTEventSinkBGSOnPlayerCreateRobotEventPtrArray& array, BSTEventSinkBGSOnPlayerCreateRobotEvent*& key)
+bool IsInArray_BSTEventSink_BGSOnPlayerCreateRobotEvent(BSTEventSinkBGSOnPlayerCreateRobotEventPtrArray& arArray, BSTEventSinkBGSOnPlayerCreateRobotEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkBGSOnPlayerCreateRobotEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkBGSOnPlayerCreateRobotEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -757,11 +757,11 @@ struct BSTEventSinkBGSOnPlayerEnterVertibirdEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_BGSOnPlayerEnterVertibirdEvent_ArrayEqualFunctor(BSTEventSinkBGSOnPlayerEnterVertibirdEventPtrArray& array, BSTEventSinkBGSOnPlayerEnterVertibirdEvent*& key, BSTEventSinkBGSOnPlayerEnterVertibirdEventEqualFunctor& equal)
+bool IsInArray_BGSOnPlayerEnterVertibirdEvent_ArrayEqualFunctor(BSTEventSinkBGSOnPlayerEnterVertibirdEventPtrArray& arArray, BSTEventSinkBGSOnPlayerEnterVertibirdEvent*& arValue, BSTEventSinkBGSOnPlayerEnterVertibirdEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkBGSOnPlayerEnterVertibirdEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkBGSOnPlayerEnterVertibirdEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -779,11 +779,11 @@ struct BSTEventSinkBGSOnPlayerEnterVertibirdEventPtrArray : BSTArrayHeapAllocato
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_BSTEventSink_BGSOnPlayerEnterVertibirdEvent(BSTEventSinkBGSOnPlayerEnterVertibirdEventPtrArray& array, BSTEventSinkBGSOnPlayerEnterVertibirdEvent*& key)
+bool IsInArray_BSTEventSink_BGSOnPlayerEnterVertibirdEvent(BSTEventSinkBGSOnPlayerEnterVertibirdEventPtrArray& arArray, BSTEventSinkBGSOnPlayerEnterVertibirdEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkBGSOnPlayerEnterVertibirdEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkBGSOnPlayerEnterVertibirdEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -806,11 +806,11 @@ struct BSTEventSinkBGSOnPlayerFallLongDistancesEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_BGSOnPlayerFallLongDistances_ArrayEqualFunctor(BSTEventSinkBGSOnPlayerFallLongDistancesPtrArray& array, BSTEventSinkBGSOnPlayerFallLongDistances*& key, BSTEventSinkBGSOnPlayerFallLongDistancesEqualFunctor& equal)
+bool IsInArray_BGSOnPlayerFallLongDistances_ArrayEqualFunctor(BSTEventSinkBGSOnPlayerFallLongDistancesPtrArray& arArray, BSTEventSinkBGSOnPlayerFallLongDistances*& arValue, BSTEventSinkBGSOnPlayerFallLongDistancesEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkBGSOnPlayerFallLongDistances**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkBGSOnPlayerFallLongDistances**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -828,11 +828,11 @@ struct BSTEventSinkBGSOnPlayerFallLongDistancesPtrArray : BSTArrayHeapAllocator,
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_BSTEventSink_BGSOnPlayerFallLongDistances(BSTEventSinkBGSOnPlayerFallLongDistancesPtrArray& array, BSTEventSinkBGSOnPlayerFallLongDistances*& key)
+bool IsInArray_BSTEventSink_BGSOnPlayerFallLongDistances(BSTEventSinkBGSOnPlayerFallLongDistancesPtrArray& arArray, BSTEventSinkBGSOnPlayerFallLongDistances*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkBGSOnPlayerFallLongDistances**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkBGSOnPlayerFallLongDistances**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -855,11 +855,11 @@ struct BSTEventSinkBGSOnPlayerFireWeaponEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_BGSOnPlayerFireWeaponEvent_ArrayEqualFunctor(BSTEventSinkBGSOnPlayerFireWeaponEventPtrArray& array, BSTEventSinkBGSOnPlayerFireWeaponEvent*& key, BSTEventSinkBGSOnPlayerFireWeaponEventEqualFunctor& equal)
+bool IsInArray_BGSOnPlayerFireWeaponEvent_ArrayEqualFunctor(BSTEventSinkBGSOnPlayerFireWeaponEventPtrArray& arArray, BSTEventSinkBGSOnPlayerFireWeaponEvent*& arValue, BSTEventSinkBGSOnPlayerFireWeaponEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkBGSOnPlayerFireWeaponEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkBGSOnPlayerFireWeaponEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -877,11 +877,11 @@ struct BSTEventSinkBGSOnPlayerFireWeaponEventPtrArray : BSTArrayHeapAllocator, B
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_BSTEventSink_BGSOnPlayerFireWeaponEvent(BSTEventSinkBGSOnPlayerFireWeaponEventPtrArray& array, BSTEventSinkBGSOnPlayerFireWeaponEvent*& key)
+bool IsInArray_BSTEventSink_BGSOnPlayerFireWeaponEvent(BSTEventSinkBGSOnPlayerFireWeaponEventPtrArray& arArray, BSTEventSinkBGSOnPlayerFireWeaponEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkBGSOnPlayerFireWeaponEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkBGSOnPlayerFireWeaponEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -904,11 +904,11 @@ struct BSTEventSinkBGSOnPlayerHealTeammateEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_BGSOnPlayerHealTeammateEvent_ArrayEqualFunctor(BSTEventSinkBGSOnPlayerHealTeammateEventPtrArray& array, BSTEventSinkBGSOnPlayerHealTeammateEvent*& key, BSTEventSinkBGSOnPlayerHealTeammateEventEqualFunctor& equal)
+bool IsInArray_BGSOnPlayerHealTeammateEvent_ArrayEqualFunctor(BSTEventSinkBGSOnPlayerHealTeammateEventPtrArray& arArray, BSTEventSinkBGSOnPlayerHealTeammateEvent*& arValue, BSTEventSinkBGSOnPlayerHealTeammateEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkBGSOnPlayerHealTeammateEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkBGSOnPlayerHealTeammateEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -926,11 +926,11 @@ struct BSTEventSinkBGSOnPlayerHealTeammateEventPtrArray : BSTArrayHeapAllocator,
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_BSTEventSink_BGSOnPlayerHealTeammateEvent(BSTEventSinkBGSOnPlayerHealTeammateEventPtrArray& array, BSTEventSinkBGSOnPlayerHealTeammateEvent*& key)
+bool IsInArray_BSTEventSink_BGSOnPlayerHealTeammateEvent(BSTEventSinkBGSOnPlayerHealTeammateEventPtrArray& arArray, BSTEventSinkBGSOnPlayerHealTeammateEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkBGSOnPlayerHealTeammateEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkBGSOnPlayerHealTeammateEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -953,11 +953,11 @@ struct BSTEventSinkBGSOnPlayerModArmorWeaponEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_BGSOnPlayerModArmorWeaponEvent_ArrayEqualFunctor(BSTEventSinkBGSOnPlayerModArmorWeaponEventPtrArray& array, BSTEventSinkBGSOnPlayerModArmorWeaponEvent*& key, BSTEventSinkBGSOnPlayerModArmorWeaponEventEqualFunctor& equal)
+bool IsInArray_BGSOnPlayerModArmorWeaponEvent_ArrayEqualFunctor(BSTEventSinkBGSOnPlayerModArmorWeaponEventPtrArray& arArray, BSTEventSinkBGSOnPlayerModArmorWeaponEvent*& arValue, BSTEventSinkBGSOnPlayerModArmorWeaponEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkBGSOnPlayerModArmorWeaponEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkBGSOnPlayerModArmorWeaponEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -975,11 +975,11 @@ struct BSTEventSinkBGSOnPlayerModArmorWeaponEventPtrArray : BSTArrayHeapAllocato
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_BSTEventSink_BGSOnPlayerModArmorWeaponEvent(BSTEventSinkBGSOnPlayerModArmorWeaponEventPtrArray& array, BSTEventSinkBGSOnPlayerModArmorWeaponEvent*& key)
+bool IsInArray_BSTEventSink_BGSOnPlayerModArmorWeaponEvent(BSTEventSinkBGSOnPlayerModArmorWeaponEventPtrArray& arArray, BSTEventSinkBGSOnPlayerModArmorWeaponEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkBGSOnPlayerModArmorWeaponEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkBGSOnPlayerModArmorWeaponEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -1002,11 +1002,11 @@ struct BSTEventSinkBGSOnPlayerModRobotEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_BGSOnPlayerModRobotEvent_ArrayEqualFunctor(BSTEventSinkBGSOnPlayerModRobotEventPtrArray& array, BSTEventSinkBGSOnPlayerModRobotEvent*& key, BSTEventSinkBGSOnPlayerModRobotEventEqualFunctor& equal)
+bool IsInArray_BGSOnPlayerModRobotEvent_ArrayEqualFunctor(BSTEventSinkBGSOnPlayerModRobotEventPtrArray& arArray, BSTEventSinkBGSOnPlayerModRobotEvent*& arValue, BSTEventSinkBGSOnPlayerModRobotEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkBGSOnPlayerModRobotEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkBGSOnPlayerModRobotEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -1024,11 +1024,11 @@ struct BSTEventSinkBGSOnPlayerModRobotEventPtrArray : BSTArrayHeapAllocator, BST
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_BSTEventSink_BGSOnPlayerModRobotEvent(BSTEventSinkBGSOnPlayerModRobotEventPtrArray& array, BSTEventSinkBGSOnPlayerModRobotEvent*& key)
+bool IsInArray_BSTEventSink_BGSOnPlayerModRobotEvent(BSTEventSinkBGSOnPlayerModRobotEventPtrArray& arArray, BSTEventSinkBGSOnPlayerModRobotEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkBGSOnPlayerModRobotEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkBGSOnPlayerModRobotEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -1051,11 +1051,11 @@ struct BSTEventSinkBGSOnPlayerSwimmingEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_BGSOnPlayerSwimmingEvent_ArrayEqualFunctor(BSTEventSinkBGSOnPlayerSwimmingEventPtrArray& array, BSTEventSinkBGSOnPlayerSwimmingEvent*& key, BSTEventSinkBGSOnPlayerSwimmingEventEqualFunctor& equal)
+bool IsInArray_BGSOnPlayerSwimmingEvent_ArrayEqualFunctor(BSTEventSinkBGSOnPlayerSwimmingEventPtrArray& arArray, BSTEventSinkBGSOnPlayerSwimmingEvent*& arValue, BSTEventSinkBGSOnPlayerSwimmingEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkBGSOnPlayerSwimmingEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkBGSOnPlayerSwimmingEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -1073,11 +1073,11 @@ struct BSTEventSinkBGSOnPlayerSwimmingEventPtrArray : BSTArrayHeapAllocator, BST
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_BSTEventSink_BGSOnPlayerSwimmingEvent(BSTEventSinkBGSOnPlayerSwimmingEventPtrArray& array, BSTEventSinkBGSOnPlayerSwimmingEvent*& key)
+bool IsInArray_BSTEventSink_BGSOnPlayerSwimmingEvent(BSTEventSinkBGSOnPlayerSwimmingEventPtrArray& arArray, BSTEventSinkBGSOnPlayerSwimmingEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkBGSOnPlayerSwimmingEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkBGSOnPlayerSwimmingEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -1100,11 +1100,11 @@ struct BSTEventSinkBGSOnPlayerUseWorkBenchEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_BGSOnPlayerUseWorkBenchEvent_ArrayEqualFunctor(BSTEventSinkBGSOnPlayerUseWorkBenchEventPtrArray& array, BSTEventSinkBGSOnPlayerUseWorkBenchEvent*& key, BSTEventSinkBGSOnPlayerUseWorkBenchEventEqualFunctor& equal)
+bool IsInArray_BGSOnPlayerUseWorkBenchEvent_ArrayEqualFunctor(BSTEventSinkBGSOnPlayerUseWorkBenchEventPtrArray& arArray, BSTEventSinkBGSOnPlayerUseWorkBenchEvent*& arValue, BSTEventSinkBGSOnPlayerUseWorkBenchEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkBGSOnPlayerUseWorkBenchEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkBGSOnPlayerUseWorkBenchEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -1122,11 +1122,11 @@ struct BSTEventSinkBGSOnPlayerUseWorkBenchEventPtrArray : BSTArrayHeapAllocator,
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_BSTEventSink_BGSOnPlayerUseWorkBenchEvent(BSTEventSinkBGSOnPlayerUseWorkBenchEventPtrArray& array, BSTEventSinkBGSOnPlayerUseWorkBenchEvent*& key)
+bool IsInArray_BSTEventSink_BGSOnPlayerUseWorkBenchEvent(BSTEventSinkBGSOnPlayerUseWorkBenchEventPtrArray& arArray, BSTEventSinkBGSOnPlayerUseWorkBenchEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkBGSOnPlayerUseWorkBenchEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkBGSOnPlayerUseWorkBenchEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -1149,11 +1149,11 @@ struct BSTEventSinkBGSOnSpeechChallengeAvailableEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_BGSOnSpeechChallengeAvailable_ArrayEqualFunctor(BSTEventSinkBGSOnSpeechChallengeAvailablePtrArray& array, BSTEventSinkBGSOnSpeechChallengeAvailable*& key, BSTEventSinkBGSOnSpeechChallengeAvailableEqualFunctor& equal)
+bool IsInArray_BGSOnSpeechChallengeAvailable_ArrayEqualFunctor(BSTEventSinkBGSOnSpeechChallengeAvailablePtrArray& arArray, BSTEventSinkBGSOnSpeechChallengeAvailable*& arValue, BSTEventSinkBGSOnSpeechChallengeAvailableEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkBGSOnSpeechChallengeAvailable**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkBGSOnSpeechChallengeAvailable**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -1171,11 +1171,11 @@ struct BSTEventSinkBGSOnSpeechChallengeAvailablePtrArray : BSTArrayHeapAllocator
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_BSTEventSink_BGSOnSpeechChallengeAvailable(BSTEventSinkBGSOnSpeechChallengeAvailablePtrArray& array, BSTEventSinkBGSOnSpeechChallengeAvailable*& key)
+bool IsInArray_BSTEventSink_BGSOnSpeechChallengeAvailable(BSTEventSinkBGSOnSpeechChallengeAvailablePtrArray& arArray, BSTEventSinkBGSOnSpeechChallengeAvailable*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkBGSOnSpeechChallengeAvailable**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkBGSOnSpeechChallengeAvailable**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -1198,11 +1198,11 @@ struct BSTEventSinkBGSRadiationDamageEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_BGSRadiationDamageEvent_ArrayEqualFunctor(BSTEventSinkBGSRadiationDamageEventPtrArray& array, BSTEventSinkBGSRadiationDamageEvent*& key, BSTEventSinkBGSRadiationDamageEventEqualFunctor& equal)
+bool IsInArray_BGSRadiationDamageEvent_ArrayEqualFunctor(BSTEventSinkBGSRadiationDamageEventPtrArray& arArray, BSTEventSinkBGSRadiationDamageEvent*& arValue, BSTEventSinkBGSRadiationDamageEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkBGSRadiationDamageEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkBGSRadiationDamageEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -1220,11 +1220,11 @@ struct BSTEventSinkBGSRadiationDamageEventPtrArray : BSTArrayHeapAllocator, BSTA
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_BSTEventSink_BGSRadiationDamageEvent(BSTEventSinkBGSRadiationDamageEventPtrArray& array, BSTEventSinkBGSRadiationDamageEvent*& key)
+bool IsInArray_BSTEventSink_BGSRadiationDamageEvent(BSTEventSinkBGSRadiationDamageEventPtrArray& arArray, BSTEventSinkBGSRadiationDamageEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkBGSRadiationDamageEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkBGSRadiationDamageEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -1247,11 +1247,11 @@ struct BSTEventSinkHolotapeChatterEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_HolotapeChatterEvent_ArrayEqualFunctor(BSTEventSinkHolotapeChatterEventPtrArray& array, BSTEventSinkHolotapeChatterEvent*& key, BSTEventSinkHolotapeChatterEventEqualFunctor& equal)
+bool IsInArray_HolotapeChatterEvent_ArrayEqualFunctor(BSTEventSinkHolotapeChatterEventPtrArray& arArray, BSTEventSinkHolotapeChatterEvent*& arValue, BSTEventSinkHolotapeChatterEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkHolotapeChatterEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkHolotapeChatterEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -1269,11 +1269,11 @@ struct BSTEventSinkHolotapeChatterEventPtrArray : BSTArrayHeapAllocator, BSTArra
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_BSTEventSink_HolotapeChatterEvent(BSTEventSinkHolotapeChatterEventPtrArray& array, BSTEventSinkHolotapeChatterEvent*& key)
+bool IsInArray_BSTEventSink_HolotapeChatterEvent(BSTEventSinkHolotapeChatterEventPtrArray& arArray, BSTEventSinkHolotapeChatterEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkHolotapeChatterEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkHolotapeChatterEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -1296,11 +1296,11 @@ struct BSTEventSinkHolotapePlayEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_HolotapePlayEvent_ArrayEqualFunctor(BSTEventSinkHolotapePlayEventPtrArray& array, BSTEventSinkHolotapePlayEvent*& key, BSTEventSinkHolotapePlayEventEqualFunctor& equal)
+bool IsInArray_HolotapePlayEvent_ArrayEqualFunctor(BSTEventSinkHolotapePlayEventPtrArray& arArray, BSTEventSinkHolotapePlayEvent*& arValue, BSTEventSinkHolotapePlayEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkHolotapePlayEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkHolotapePlayEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -1318,11 +1318,11 @@ struct BSTEventSinkHolotapePlayEventPtrArray : BSTArrayHeapAllocator, BSTArrayBa
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_BSTEventSink_HolotapePlayEvent(BSTEventSinkHolotapePlayEventPtrArray& array, BSTEventSinkHolotapePlayEvent*& key)
+bool IsInArray_BSTEventSink_HolotapePlayEvent(BSTEventSinkHolotapePlayEventPtrArray& arArray, BSTEventSinkHolotapePlayEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkHolotapePlayEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkHolotapePlayEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -1345,11 +1345,11 @@ struct BSTEventSinkTESActivateEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESActivateEvent_ArrayEqualFunctor(BSTEventSinkTESActivateEventPtrArray& array, BSTEventSinkTESActivateEvent*& key, BSTEventSinkTESActivateEventEqualFunctor& equal)
+bool IsInArray_TESActivateEvent_ArrayEqualFunctor(BSTEventSinkTESActivateEventPtrArray& arArray, BSTEventSinkTESActivateEvent*& arValue, BSTEventSinkTESActivateEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESActivateEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESActivateEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -1367,11 +1367,11 @@ struct BSTEventSinkTESActivateEventPtrArray : BSTArrayHeapAllocator, BSTArrayBas
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_BSTEventSink_TESActivateEvent(BSTEventSinkTESActivateEventPtrArray& array, BSTEventSinkTESActivateEvent*& key)
+bool IsInArray_BSTEventSink_TESActivateEvent(BSTEventSinkTESActivateEventPtrArray& arArray, BSTEventSinkTESActivateEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESActivateEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESActivateEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -1394,11 +1394,11 @@ struct BSTEventSinkTESActiveEffectApplyRemoveEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESActiveEffectApplyRemoveEvent_ArrayEqualFunctor(BSTEventSinkTESActiveEffectApplyRemoveEventPtrArray& array, BSTEventSinkTESActiveEffectApplyRemoveEvent*& key, BSTEventSinkTESActiveEffectApplyRemoveEventEqualFunctor& equal)
+bool IsInArray_TESActiveEffectApplyRemoveEvent_ArrayEqualFunctor(BSTEventSinkTESActiveEffectApplyRemoveEventPtrArray& arArray, BSTEventSinkTESActiveEffectApplyRemoveEvent*& arValue, BSTEventSinkTESActiveEffectApplyRemoveEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESActiveEffectApplyRemoveEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESActiveEffectApplyRemoveEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -1416,11 +1416,11 @@ struct BSTEventSinkTESActiveEffectApplyRemoveEventPtrArray : BSTArrayHeapAllocat
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_BSTEventSink_TESActiveEffectApplyRemoveEvent(BSTEventSinkTESActiveEffectApplyRemoveEventPtrArray& array, BSTEventSinkTESActiveEffectApplyRemoveEvent*& key)
+bool IsInArray_BSTEventSink_TESActiveEffectApplyRemoveEvent(BSTEventSinkTESActiveEffectApplyRemoveEventPtrArray& arArray, BSTEventSinkTESActiveEffectApplyRemoveEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESActiveEffectApplyRemoveEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESActiveEffectApplyRemoveEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -1443,11 +1443,11 @@ struct BSTEventSinkTESActorLocationChangeEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESActorLocationChangeEvent_ArrayEqualFunctor(BSTEventSinkTESActorLocationChangeEventPtrArray& array, BSTEventSinkTESActorLocationChangeEvent*& key, BSTEventSinkTESActorLocationChangeEventEqualFunctor& equal)
+bool IsInArray_TESActorLocationChangeEvent_ArrayEqualFunctor(BSTEventSinkTESActorLocationChangeEventPtrArray& arArray, BSTEventSinkTESActorLocationChangeEvent*& arValue, BSTEventSinkTESActorLocationChangeEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESActorLocationChangeEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESActorLocationChangeEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -1465,11 +1465,11 @@ struct BSTEventSinkTESActorLocationChangeEventPtrArray : BSTArrayHeapAllocator, 
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_BSTEventSink_TESActorLocationChangeEvent(BSTEventSinkTESActorLocationChangeEventPtrArray& array, BSTEventSinkTESActorLocationChangeEvent*& key)
+bool IsInArray_BSTEventSink_TESActorLocationChangeEvent(BSTEventSinkTESActorLocationChangeEventPtrArray& arArray, BSTEventSinkTESActorLocationChangeEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESActorLocationChangeEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESActorLocationChangeEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -1492,11 +1492,11 @@ struct BSTEventSinkTESBookReadEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESBookReadEvent_ArrayEqualFunctor(BSTEventSinkTESBookReadEventPtrArray& array, BSTEventSinkTESBookReadEvent*& key, BSTEventSinkTESBookReadEventEqualFunctor& equal)
+bool IsInArray_TESBookReadEvent_ArrayEqualFunctor(BSTEventSinkTESBookReadEventPtrArray& arArray, BSTEventSinkTESBookReadEvent*& arValue, BSTEventSinkTESBookReadEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESBookReadEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESBookReadEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -1514,11 +1514,11 @@ struct BSTEventSinkTESBookReadEventPtrArray : BSTArrayHeapAllocator, BSTArrayBas
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_BSTEventSink_TESBookReadEvent(BSTEventSinkTESBookReadEventPtrArray& array, BSTEventSinkTESBookReadEvent*& key)
+bool IsInArray_BSTEventSink_TESBookReadEvent(BSTEventSinkTESBookReadEventPtrArray& arArray, BSTEventSinkTESBookReadEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESBookReadEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESBookReadEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -1541,11 +1541,11 @@ struct BSTEventSinkTESCellAttachDetachEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESCellAttachDetachEvent_ArrayEqualFunctor(BSTEventSinkTESCellAttachDetachEventPtrArray& array, BSTEventSinkTESCellAttachDetachEvent*& key, BSTEventSinkTESCellAttachDetachEventEqualFunctor& equal)
+bool IsInArray_TESCellAttachDetachEvent_ArrayEqualFunctor(BSTEventSinkTESCellAttachDetachEventPtrArray& arArray, BSTEventSinkTESCellAttachDetachEvent*& arValue, BSTEventSinkTESCellAttachDetachEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESCellAttachDetachEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESCellAttachDetachEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -1563,11 +1563,11 @@ struct BSTEventSinkTESCellAttachDetachEventPtrArray : BSTArrayHeapAllocator, BST
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_BSTEventSink_TESCellAttachDetachEvent(BSTEventSinkTESCellAttachDetachEventPtrArray& array, BSTEventSinkTESCellAttachDetachEvent*& key)
+bool IsInArray_BSTEventSink_TESCellAttachDetachEvent(BSTEventSinkTESCellAttachDetachEventPtrArray& arArray, BSTEventSinkTESCellAttachDetachEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESCellAttachDetachEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESCellAttachDetachEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -1590,11 +1590,11 @@ struct BSTEventSinkTESCellFullyLoadedEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESCellFullyLoadedEvent_ArrayEqualFunctor(BSTEventSinkTESCellFullyLoadedEventPtrArray& array, BSTEventSinkTESCellFullyLoadedEvent*& key, BSTEventSinkTESCellFullyLoadedEventEqualFunctor& equal)
+bool IsInArray_TESCellFullyLoadedEvent_ArrayEqualFunctor(BSTEventSinkTESCellFullyLoadedEventPtrArray& arArray, BSTEventSinkTESCellFullyLoadedEvent*& arValue, BSTEventSinkTESCellFullyLoadedEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESCellFullyLoadedEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESCellFullyLoadedEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -1612,11 +1612,11 @@ struct BSTEventSinkTESCellFullyLoadedEventPtrArray : BSTArrayHeapAllocator, BSTA
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_BSTEventSink_TESCellFullyLoadedEvent(BSTEventSinkTESCellFullyLoadedEventPtrArray& array, BSTEventSinkTESCellFullyLoadedEvent*& key)
+bool IsInArray_BSTEventSink_TESCellFullyLoadedEvent(BSTEventSinkTESCellFullyLoadedEventPtrArray& arArray, BSTEventSinkTESCellFullyLoadedEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESCellFullyLoadedEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESCellFullyLoadedEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -1639,11 +1639,11 @@ struct BSTEventSinkTESCellReadyToApplyDecalsEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESCellReadyToApplyDecalsEvent_ArrayEqualFunctor(BSTEventSinkTESCellReadyToApplyDecalsEventPtrArray& array, BSTEventSinkTESCellReadyToApplyDecalsEvent*& key, BSTEventSinkTESCellReadyToApplyDecalsEventEqualFunctor& equal)
+bool IsInArray_TESCellReadyToApplyDecalsEvent_ArrayEqualFunctor(BSTEventSinkTESCellReadyToApplyDecalsEventPtrArray& arArray, BSTEventSinkTESCellReadyToApplyDecalsEvent*& arValue, BSTEventSinkTESCellReadyToApplyDecalsEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESCellReadyToApplyDecalsEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESCellReadyToApplyDecalsEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -1661,11 +1661,11 @@ struct BSTEventSinkTESCellReadyToApplyDecalsEventPtrArray : BSTArrayHeapAllocato
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_BSTEventSink_TESCellReadyToApplyDecalsEvent(BSTEventSinkTESCellReadyToApplyDecalsEventPtrArray& array, BSTEventSinkTESCellReadyToApplyDecalsEvent*& key)
+bool IsInArray_BSTEventSink_TESCellReadyToApplyDecalsEvent(BSTEventSinkTESCellReadyToApplyDecalsEventPtrArray& arArray, BSTEventSinkTESCellReadyToApplyDecalsEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESCellReadyToApplyDecalsEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESCellReadyToApplyDecalsEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -1688,11 +1688,11 @@ struct BSTEventSinkTESCombatEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESCombatEvent_ArrayEqualFunctor(BSTEventSinkTESCombatEventPtrArray& array, BSTEventSinkTESCombatEvent*& key, BSTEventSinkTESCombatEventEqualFunctor& equal)
+bool IsInArray_TESCombatEvent_ArrayEqualFunctor(BSTEventSinkTESCombatEventPtrArray& arArray, BSTEventSinkTESCombatEvent*& arValue, BSTEventSinkTESCombatEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESCombatEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESCombatEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -1710,11 +1710,11 @@ struct BSTEventSinkTESCombatEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase 
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_BSTEventSink_TESCombatEvent(BSTEventSinkTESCombatEventPtrArray& array, BSTEventSinkTESCombatEvent*& key)
+bool IsInArray_BSTEventSink_TESCombatEvent(BSTEventSinkTESCombatEventPtrArray& arArray, BSTEventSinkTESCombatEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESCombatEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESCombatEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -1737,11 +1737,11 @@ struct BSTEventSinkTESCommandModeCompleteCommandEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESCommandModeCompleteCommandEvent_ArrayEqualFunctor(BSTEventSinkTESCommandModeCompleteCommandEventPtrArray& array, BSTEventSinkTESCommandModeCompleteCommandEvent*& key, BSTEventSinkTESCommandModeCompleteCommandEventEqualFunctor& equal)
+bool IsInArray_TESCommandModeCompleteCommandEvent_ArrayEqualFunctor(BSTEventSinkTESCommandModeCompleteCommandEventPtrArray& arArray, BSTEventSinkTESCommandModeCompleteCommandEvent*& arValue, BSTEventSinkTESCommandModeCompleteCommandEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESCommandModeCompleteCommandEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESCommandModeCompleteCommandEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -1759,11 +1759,11 @@ struct BSTEventSinkTESCommandModeCompleteCommandEventPtrArray : BSTArrayHeapAllo
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_BSTEventSink_TESCommandModeCompleteCommandEvent(BSTEventSinkTESCommandModeCompleteCommandEventPtrArray& array, BSTEventSinkTESCommandModeCompleteCommandEvent*& key)
+bool IsInArray_BSTEventSink_TESCommandModeCompleteCommandEvent(BSTEventSinkTESCommandModeCompleteCommandEventPtrArray& arArray, BSTEventSinkTESCommandModeCompleteCommandEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESCommandModeCompleteCommandEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESCommandModeCompleteCommandEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -1786,11 +1786,11 @@ struct BSTEventSinkTESCommandModeEnterEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESCommandModeEnterEvent_ArrayEqualFunctor(BSTEventSinkTESCommandModeEnterEventPtrArray& array, BSTEventSinkTESCommandModeEnterEvent*& key, BSTEventSinkTESCommandModeEnterEventEqualFunctor& equal)
+bool IsInArray_TESCommandModeEnterEvent_ArrayEqualFunctor(BSTEventSinkTESCommandModeEnterEventPtrArray& arArray, BSTEventSinkTESCommandModeEnterEvent*& arValue, BSTEventSinkTESCommandModeEnterEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESCommandModeEnterEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESCommandModeEnterEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -1808,11 +1808,11 @@ struct BSTEventSinkTESCommandModeEnterEventPtrArray : BSTArrayHeapAllocator, BST
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_BSTEventSink_TESCommandModeEnterEvent(BSTEventSinkTESCommandModeEnterEventPtrArray& array, BSTEventSinkTESCommandModeEnterEvent*& key)
+bool IsInArray_BSTEventSink_TESCommandModeEnterEvent(BSTEventSinkTESCommandModeEnterEventPtrArray& arArray, BSTEventSinkTESCommandModeEnterEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESCommandModeEnterEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESCommandModeEnterEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -1835,11 +1835,11 @@ struct BSTEventSinkTESCommandModeExitEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESCommandModeExitEvent_ArrayEqualFunctor(BSTEventSinkTESCommandModeExitEventPtrArray& array, BSTEventSinkTESCommandModeExitEvent*& key, BSTEventSinkTESCommandModeExitEventEqualFunctor& equal)
+bool IsInArray_TESCommandModeExitEvent_ArrayEqualFunctor(BSTEventSinkTESCommandModeExitEventPtrArray& arArray, BSTEventSinkTESCommandModeExitEvent*& arValue, BSTEventSinkTESCommandModeExitEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESCommandModeExitEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESCommandModeExitEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -1857,11 +1857,11 @@ struct BSTEventSinkTESCommandModeExitEventPtrArray : BSTArrayHeapAllocator, BSTA
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_BSTEventSink_TESCommandModeExitEvent(BSTEventSinkTESCommandModeExitEventPtrArray& array, BSTEventSinkTESCommandModeExitEvent*& key)
+bool IsInArray_BSTEventSink_TESCommandModeExitEvent(BSTEventSinkTESCommandModeExitEventPtrArray& arArray, BSTEventSinkTESCommandModeExitEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESCommandModeExitEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESCommandModeExitEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -1884,11 +1884,11 @@ struct BSTEventSinkTESCommandModeGiveCommandEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESCommandModeGiveCommandEvent_ArrayEqualFunctor(BSTEventSinkTESCommandModeGiveCommandEventPtrArray& array, BSTEventSinkTESCommandModeGiveCommandEvent*& key, BSTEventSinkTESCommandModeGiveCommandEventEqualFunctor& equal)
+bool IsInArray_TESCommandModeGiveCommandEvent_ArrayEqualFunctor(BSTEventSinkTESCommandModeGiveCommandEventPtrArray& arArray, BSTEventSinkTESCommandModeGiveCommandEvent*& arValue, BSTEventSinkTESCommandModeGiveCommandEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESCommandModeGiveCommandEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESCommandModeGiveCommandEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -1906,11 +1906,11 @@ struct BSTEventSinkTESCommandModeGiveCommandEventPtrArray : BSTArrayHeapAllocato
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_BSTEventSink_TESCommandModeGiveCommandEvent(BSTEventSinkTESCommandModeGiveCommandEventPtrArray& array, BSTEventSinkTESCommandModeGiveCommandEvent*& key)
+bool IsInArray_BSTEventSink_TESCommandModeGiveCommandEvent(BSTEventSinkTESCommandModeGiveCommandEventPtrArray& arArray, BSTEventSinkTESCommandModeGiveCommandEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESCommandModeGiveCommandEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESCommandModeGiveCommandEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -1933,11 +1933,11 @@ struct BSTEventSinkTESConsciousnessEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESConsciousnessEvent_ArrayEqualFunctor(BSTEventSinkTESConsciousnessEventPtrArray& array, BSTEventSinkTESConsciousnessEvent*& key, BSTEventSinkTESConsciousnessEventEqualFunctor& equal)
+bool IsInArray_TESConsciousnessEvent_ArrayEqualFunctor(BSTEventSinkTESConsciousnessEventPtrArray& arArray, BSTEventSinkTESConsciousnessEvent*& arValue, BSTEventSinkTESConsciousnessEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESConsciousnessEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESConsciousnessEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -1955,11 +1955,11 @@ struct BSTEventSinkTESConsciousnessEventPtrArray : BSTArrayHeapAllocator, BSTArr
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_BSTEventSink_TESConsciousnessEvent(BSTEventSinkTESConsciousnessEventPtrArray& array, BSTEventSinkTESConsciousnessEvent*& key)
+bool IsInArray_BSTEventSink_TESConsciousnessEvent(BSTEventSinkTESConsciousnessEventPtrArray& arArray, BSTEventSinkTESConsciousnessEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESConsciousnessEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESConsciousnessEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -2010,11 +2010,11 @@ struct BSTEventSinkTESContainerChangedEventPtrArray : BSTArrayHeapAllocator, BST
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_BSTEventSink_TESContainerChangedEvent(BSTEventSinkTESContainerChangedEventPtrArray& array, BSTEventSinkTESContainerChangedEvent*& key)
+bool IsInArray_BSTEventSink_TESContainerChangedEvent(BSTEventSinkTESContainerChangedEventPtrArray& arArray, BSTEventSinkTESContainerChangedEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESContainerChangedEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESContainerChangedEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -2037,11 +2037,11 @@ struct BSTEventSinkTESDeathEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESDeathEvent_ArrayEqualFunctor(BSTEventSinkTESDeathEventPtrArray& array, BSTEventSinkTESDeathEvent*& key, BSTEventSinkTESDeathEventEqualFunctor& equal)
+bool IsInArray_TESDeathEvent_ArrayEqualFunctor(BSTEventSinkTESDeathEventPtrArray& arArray, BSTEventSinkTESDeathEvent*& arValue, BSTEventSinkTESDeathEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESDeathEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESDeathEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -2059,11 +2059,11 @@ struct BSTEventSinkTESDeathEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_BSTEventSink_TESDeathEvent(BSTEventSinkTESDeathEventPtrArray& array, BSTEventSinkTESDeathEvent*& key)
+bool IsInArray_BSTEventSink_TESDeathEvent(BSTEventSinkTESDeathEventPtrArray& arArray, BSTEventSinkTESDeathEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESDeathEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESDeathEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -2086,11 +2086,11 @@ struct BSTEventSinkTESDeferredKillEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESDeferredKillEvent_ArrayEqualFunctor(BSTEventSinkTESDeferredKillEventPtrArray& array, BSTEventSinkTESDeferredKillEvent*& key, BSTEventSinkTESDeferredKillEventEqualFunctor& equal)
+bool IsInArray_TESDeferredKillEvent_ArrayEqualFunctor(BSTEventSinkTESDeferredKillEventPtrArray& arArray, BSTEventSinkTESDeferredKillEvent*& arValue, BSTEventSinkTESDeferredKillEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESDeferredKillEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESDeferredKillEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -2108,11 +2108,11 @@ struct BSTEventSinkTESDeferredKillEventPtrArray : BSTArrayHeapAllocator, BSTArra
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_BSTEventSink_TESDeferredKillEvent(BSTEventSinkTESDeferredKillEventPtrArray& array, BSTEventSinkTESDeferredKillEvent*& key)
+bool IsInArray_BSTEventSink_TESDeferredKillEvent(BSTEventSinkTESDeferredKillEventPtrArray& arArray, BSTEventSinkTESDeferredKillEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESDeferredKillEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESDeferredKillEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -2135,11 +2135,11 @@ struct BSTEventSinkTESDestructionStageChangedEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESDestructionStageChangedEvent_ArrayEqualFunctor(BSTEventSinkTESDestructionStageChangedEventPtrArray& array, BSTEventSinkTESDestructionStageChangedEvent*& key, BSTEventSinkTESDestructionStageChangedEventEqualFunctor& equal)
+bool IsInArray_TESDestructionStageChangedEvent_ArrayEqualFunctor(BSTEventSinkTESDestructionStageChangedEventPtrArray& arArray, BSTEventSinkTESDestructionStageChangedEvent*& arValue, BSTEventSinkTESDestructionStageChangedEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESDestructionStageChangedEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESDestructionStageChangedEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -2157,11 +2157,11 @@ struct BSTEventSinkTESDestructionStageChangedEventPtrArray : BSTArrayHeapAllocat
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_BSTEventSink_TESDestructionStageChangedEvent(BSTEventSinkTESDestructionStageChangedEventPtrArray& array, BSTEventSinkTESDestructionStageChangedEvent*& key)
+bool IsInArray_BSTEventSink_TESDestructionStageChangedEvent(BSTEventSinkTESDestructionStageChangedEventPtrArray& arArray, BSTEventSinkTESDestructionStageChangedEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESDestructionStageChangedEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESDestructionStageChangedEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -2184,11 +2184,11 @@ struct BSTEventSinkTESEnterBleedoutEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESEnterBleedoutEvent_ArrayEqualFunctor(BSTEventSinkTESEnterBleedoutEventPtrArray& array, BSTEventSinkTESEnterBleedoutEvent*& key, BSTEventSinkTESEnterBleedoutEventEqualFunctor& equal)
+bool IsInArray_TESEnterBleedoutEvent_ArrayEqualFunctor(BSTEventSinkTESEnterBleedoutEventPtrArray& arArray, BSTEventSinkTESEnterBleedoutEvent*& arValue, BSTEventSinkTESEnterBleedoutEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESEnterBleedoutEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESEnterBleedoutEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -2206,11 +2206,11 @@ struct BSTEventSinkTESEnterBleedoutEventPtrArray : BSTArrayHeapAllocator, BSTArr
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_BSTEventSink_TESEnterBleedoutEvent(BSTEventSinkTESEnterBleedoutEventPtrArray& array, BSTEventSinkTESEnterBleedoutEvent*& key)
+bool IsInArray_BSTEventSink_TESEnterBleedoutEvent(BSTEventSinkTESEnterBleedoutEventPtrArray& arArray, BSTEventSinkTESEnterBleedoutEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESEnterBleedoutEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESEnterBleedoutEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -2233,11 +2233,11 @@ struct BSTEventSinkTESEnterSneakingEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESEnterSneakingEvent_ArrayEqualFunctor(BSTEventSinkTESEnterSneakingEventPtrArray& array, BSTEventSinkTESEnterSneakingEvent*& key, BSTEventSinkTESEnterSneakingEventEqualFunctor& equal)
+bool IsInArray_TESEnterSneakingEvent_ArrayEqualFunctor(BSTEventSinkTESEnterSneakingEventPtrArray& arArray, BSTEventSinkTESEnterSneakingEvent*& arValue, BSTEventSinkTESEnterSneakingEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESEnterSneakingEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESEnterSneakingEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -2255,11 +2255,11 @@ struct BSTEventSinkTESEnterSneakingEventPtrArray : BSTArrayHeapAllocator, BSTArr
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_BSTEventSink_TESEnterSneakingEvent(BSTEventSinkTESEnterSneakingEventPtrArray& array, BSTEventSinkTESEnterSneakingEvent*& key)
+bool IsInArray_BSTEventSink_TESEnterSneakingEvent(BSTEventSinkTESEnterSneakingEventPtrArray& arArray, BSTEventSinkTESEnterSneakingEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESEnterSneakingEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESEnterSneakingEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -2282,11 +2282,11 @@ struct BSTEventSinkTESEquipEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESEquipEvent_ArrayEqualFunctor(BSTEventSinkTESEquipEventPtrArray& array, BSTEventSinkTESEquipEvent*& key, BSTEventSinkTESEquipEventEqualFunctor& equal)
+bool IsInArray_TESEquipEvent_ArrayEqualFunctor(BSTEventSinkTESEquipEventPtrArray& arArray, BSTEventSinkTESEquipEvent*& arValue, BSTEventSinkTESEquipEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESEquipEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESEquipEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -2304,11 +2304,11 @@ struct BSTEventSinkTESEquipEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_BSTEventSink_TESEquipEvent(BSTEventSinkTESEquipEventPtrArray& array, BSTEventSinkTESEquipEvent*& key)
+bool IsInArray_BSTEventSink_TESEquipEvent(BSTEventSinkTESEquipEventPtrArray& arArray, BSTEventSinkTESEquipEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESEquipEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESEquipEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -2331,11 +2331,11 @@ struct BSTEventSinkTESEscortWaitStartEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESEscortWaitStartEvent_ArrayEqualFunctor(BSTEventSinkTESEscortWaitStartEventPtrArray& array, BSTEventSinkTESEscortWaitStartEvent*& key, BSTEventSinkTESEscortWaitStartEventEqualFunctor& equal)
+bool IsInArray_TESEscortWaitStartEvent_ArrayEqualFunctor(BSTEventSinkTESEscortWaitStartEventPtrArray& arArray, BSTEventSinkTESEscortWaitStartEvent*& arValue, BSTEventSinkTESEscortWaitStartEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESEscortWaitStartEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESEscortWaitStartEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -2353,11 +2353,11 @@ struct BSTEventSinkTESEscortWaitStartEventPtrArray : BSTArrayHeapAllocator, BSTA
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_BSTEventSink_TESEscortWaitStartEvent(BSTEventSinkTESEscortWaitStartEventPtrArray& array, BSTEventSinkTESEscortWaitStartEvent*& key)
+bool IsInArray_BSTEventSink_TESEscortWaitStartEvent(BSTEventSinkTESEscortWaitStartEventPtrArray& arArray, BSTEventSinkTESEscortWaitStartEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESEscortWaitStartEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESEscortWaitStartEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -2380,11 +2380,11 @@ struct BSTEventSinkTESEscortWaitStopEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESEscortWaitStopEvent_ArrayEqualFunctor(BSTEventSinkTESEscortWaitStopEventPtrArray& array, BSTEventSinkTESEscortWaitStopEvent*& key, BSTEventSinkTESEscortWaitStopEventEqualFunctor& equal)
+bool IsInArray_TESEscortWaitStopEvent_ArrayEqualFunctor(BSTEventSinkTESEscortWaitStopEventPtrArray& arArray, BSTEventSinkTESEscortWaitStopEvent*& arValue, BSTEventSinkTESEscortWaitStopEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESEscortWaitStopEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESEscortWaitStopEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -2402,11 +2402,11 @@ struct BSTEventSinkTESEscortWaitStopEventPtrArray : BSTArrayHeapAllocator, BSTAr
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_BSTEventSink_TESEscortWaitStopEvent(BSTEventSinkTESEscortWaitStopEventPtrArray& array, BSTEventSinkTESEscortWaitStopEvent*& key)
+bool IsInArray_BSTEventSink_TESEscortWaitStopEvent(BSTEventSinkTESEscortWaitStopEventPtrArray& arArray, BSTEventSinkTESEscortWaitStopEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESEscortWaitStopEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESEscortWaitStopEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -2429,11 +2429,11 @@ struct BSTEventSinkTESExitFurnitureEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESExitFurnitureEvent_ArrayEqualFunctor(BSTEventSinkTESExitFurnitureEventPtrArray& array, BSTEventSinkTESExitFurnitureEvent*& key, BSTEventSinkTESExitFurnitureEventEqualFunctor& equal)
+bool IsInArray_TESExitFurnitureEvent_ArrayEqualFunctor(BSTEventSinkTESExitFurnitureEventPtrArray& arArray, BSTEventSinkTESExitFurnitureEvent*& arValue, BSTEventSinkTESExitFurnitureEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESExitFurnitureEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESExitFurnitureEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -2451,11 +2451,11 @@ struct BSTEventSinkTESExitFurnitureEventPtrArray : BSTArrayHeapAllocator, BSTArr
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_BSTEventSink_TESExitFurnitureEvent(BSTEventSinkTESExitFurnitureEventPtrArray& array, BSTEventSinkTESExitFurnitureEvent*& key)
+bool IsInArray_BSTEventSink_TESExitFurnitureEvent(BSTEventSinkTESExitFurnitureEventPtrArray& arArray, BSTEventSinkTESExitFurnitureEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESExitFurnitureEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESExitFurnitureEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -2478,11 +2478,11 @@ struct BSTEventSinkTESFormDeleteEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESFormDeleteEvent_ArrayEqualFunctor(BSTEventSinkTESFormDeleteEventPtrArray& array, BSTEventSinkTESFormDeleteEvent*& key, BSTEventSinkTESFormDeleteEventEqualFunctor& equal)
+bool IsInArray_TESFormDeleteEvent_ArrayEqualFunctor(BSTEventSinkTESFormDeleteEventPtrArray& arArray, BSTEventSinkTESFormDeleteEvent*& arValue, BSTEventSinkTESFormDeleteEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESFormDeleteEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESFormDeleteEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -2500,11 +2500,11 @@ struct BSTEventSinkTESFormDeleteEventPtrArray : BSTArrayHeapAllocator, BSTArrayB
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_BSTEventSink_TESFormDeleteEvent(BSTEventSinkTESFormDeleteEventPtrArray& array, BSTEventSinkTESFormDeleteEvent*& key)
+bool IsInArray_BSTEventSink_TESFormDeleteEvent(BSTEventSinkTESFormDeleteEventPtrArray& arArray, BSTEventSinkTESFormDeleteEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESFormDeleteEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESFormDeleteEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -2527,11 +2527,11 @@ struct BSTEventSinkTESFormIDRemapEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESFormIDRemapEvent_ArrayEqualFunctor(BSTEventSinkTESFormIDRemapEventPtrArray& array, BSTEventSinkTESFormIDRemapEvent*& key, BSTEventSinkTESFormIDRemapEventEqualFunctor& equal)
+bool IsInArray_TESFormIDRemapEvent_ArrayEqualFunctor(BSTEventSinkTESFormIDRemapEventPtrArray& arArray, BSTEventSinkTESFormIDRemapEvent*& arValue, BSTEventSinkTESFormIDRemapEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESFormIDRemapEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESFormIDRemapEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -2549,11 +2549,11 @@ struct BSTEventSinkTESFormIDRemapEventPtrArray : BSTArrayHeapAllocator, BSTArray
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_BSTEventSink_TESFormIDRemapEvent(BSTEventSinkTESFormIDRemapEventPtrArray& array, BSTEventSinkTESFormIDRemapEvent*& key)
+bool IsInArray_BSTEventSink_TESFormIDRemapEvent(BSTEventSinkTESFormIDRemapEventPtrArray& arArray, BSTEventSinkTESFormIDRemapEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESFormIDRemapEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESFormIDRemapEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -2576,11 +2576,11 @@ struct BSTEventSinkTESFurnitureEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESFurnitureEvent_ArrayEqualFunctor(BSTEventSinkTESFurnitureEventPtrArray& array, BSTEventSinkTESFurnitureEvent*& key, BSTEventSinkTESFurnitureEventEqualFunctor& equal)
+bool IsInArray_TESFurnitureEvent_ArrayEqualFunctor(BSTEventSinkTESFurnitureEventPtrArray& arArray, BSTEventSinkTESFurnitureEvent*& arValue, BSTEventSinkTESFurnitureEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESFurnitureEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESFurnitureEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -2598,11 +2598,11 @@ struct BSTEventSinkTESFurnitureEventPtrArray : BSTArrayHeapAllocator, BSTArrayBa
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_BSTEventSink_TESFurnitureEvent(BSTEventSinkTESFurnitureEventPtrArray& array, BSTEventSinkTESFurnitureEvent*& key)
+bool IsInArray_BSTEventSink_TESFurnitureEvent(BSTEventSinkTESFurnitureEventPtrArray& arArray, BSTEventSinkTESFurnitureEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESFurnitureEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESFurnitureEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -2625,11 +2625,11 @@ struct BSTEventSinkTESGrabReleaseEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESGrabReleaseEvent_ArrayEqualFunctor(BSTEventSinkTESGrabReleaseEventPtrArray& array, BSTEventSinkTESGrabReleaseEvent*& key, BSTEventSinkTESGrabReleaseEventEqualFunctor& equal)
+bool IsInArray_TESGrabReleaseEvent_ArrayEqualFunctor(BSTEventSinkTESGrabReleaseEventPtrArray& arArray, BSTEventSinkTESGrabReleaseEvent*& arValue, BSTEventSinkTESGrabReleaseEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESGrabReleaseEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESGrabReleaseEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -2647,11 +2647,11 @@ struct BSTEventSinkTESGrabReleaseEventPtrArray : BSTArrayHeapAllocator, BSTArray
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_BSTEventSink_TESGrabReleaseEvent(BSTEventSinkTESGrabReleaseEventPtrArray& array, BSTEventSinkTESGrabReleaseEvent*& key)
+bool IsInArray_BSTEventSink_TESGrabReleaseEvent(BSTEventSinkTESGrabReleaseEventPtrArray& arArray, BSTEventSinkTESGrabReleaseEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESGrabReleaseEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESGrabReleaseEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -2674,11 +2674,11 @@ struct BSTEventSinkTESInitScriptEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESInitScriptEvent_ArrayEqualFunctor(BSTEventSinkTESInitScriptEventPtrArray& array, BSTEventSinkTESInitScriptEvent*& key, BSTEventSinkTESInitScriptEventEqualFunctor& equal)
+bool IsInArray_TESInitScriptEvent_ArrayEqualFunctor(BSTEventSinkTESInitScriptEventPtrArray& arArray, BSTEventSinkTESInitScriptEvent*& arValue, BSTEventSinkTESInitScriptEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESInitScriptEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESInitScriptEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -2696,11 +2696,11 @@ struct BSTEventSinkTESInitScriptEventPtrArray : BSTArrayHeapAllocator, BSTArrayB
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_BSTEventSink_TESInitScriptEvent(BSTEventSinkTESInitScriptEventPtrArray& array, BSTEventSinkTESInitScriptEvent*& key)
+bool IsInArray_BSTEventSink_TESInitScriptEvent(BSTEventSinkTESInitScriptEventPtrArray& arArray, BSTEventSinkTESInitScriptEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESInitScriptEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESInitScriptEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -2723,11 +2723,11 @@ struct BSTEventSinkTESLimbCrippleEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESLimbCrippleEvent_ArrayEqualFunctor(BSTEventSinkTESLimbCrippleEventPtrArray& array, BSTEventSinkTESLimbCrippleEvent*& key, BSTEventSinkTESLimbCrippleEventEqualFunctor& equal)
+bool IsInArray_TESLimbCrippleEvent_ArrayEqualFunctor(BSTEventSinkTESLimbCrippleEventPtrArray& arArray, BSTEventSinkTESLimbCrippleEvent*& arValue, BSTEventSinkTESLimbCrippleEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESLimbCrippleEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESLimbCrippleEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -2745,11 +2745,11 @@ struct BSTEventSinkTESLimbCrippleEventPtrArray : BSTArrayHeapAllocator, BSTArray
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_BSTEventSink_TESLimbCrippleEvent(BSTEventSinkTESLimbCrippleEventPtrArray& array, BSTEventSinkTESLimbCrippleEvent*& key)
+bool IsInArray_BSTEventSink_TESLimbCrippleEvent(BSTEventSinkTESLimbCrippleEventPtrArray& arArray, BSTEventSinkTESLimbCrippleEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESLimbCrippleEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESLimbCrippleEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -2772,11 +2772,11 @@ struct BSTEventSinkTESLoadGameEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESLoadGameEvent_ArrayEqualFunctor(BSTEventSinkTESLoadGameEventPtrArray& array, BSTEventSinkTESLoadGameEvent*& key, BSTEventSinkTESLoadGameEventEqualFunctor& equal)
+bool IsInArray_TESLoadGameEvent_ArrayEqualFunctor(BSTEventSinkTESLoadGameEventPtrArray& arArray, BSTEventSinkTESLoadGameEvent*& arValue, BSTEventSinkTESLoadGameEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESLoadGameEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESLoadGameEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -2794,11 +2794,11 @@ struct BSTEventSinkTESLoadGameEventPtrArray : BSTArrayHeapAllocator, BSTArrayBas
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_BSTEventSink_TESLoadGameEvent(BSTEventSinkTESLoadGameEventPtrArray& array, BSTEventSinkTESLoadGameEvent*& key)
+bool IsInArray_BSTEventSink_TESLoadGameEvent(BSTEventSinkTESLoadGameEventPtrArray& arArray, BSTEventSinkTESLoadGameEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESLoadGameEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESLoadGameEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -2821,11 +2821,11 @@ struct BSTEventSinkTESLocationClearedEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESLocationClearedEvent_ArrayEqualFunctor(BSTEventSinkTESLocationClearedEventPtrArray& array, BSTEventSinkTESLocationClearedEvent*& key, BSTEventSinkTESLocationClearedEventEqualFunctor& equal)
+bool IsInArray_TESLocationClearedEvent_ArrayEqualFunctor(BSTEventSinkTESLocationClearedEventPtrArray& arArray, BSTEventSinkTESLocationClearedEvent*& arValue, BSTEventSinkTESLocationClearedEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESLocationClearedEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESLocationClearedEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -2843,11 +2843,11 @@ struct BSTEventSinkTESLocationClearedEventPtrArray : BSTArrayHeapAllocator, BSTA
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_BSTEventSink_TESLocationClearedEvent(BSTEventSinkTESLocationClearedEventPtrArray& array, BSTEventSinkTESLocationClearedEvent*& key)
+bool IsInArray_BSTEventSink_TESLocationClearedEvent(BSTEventSinkTESLocationClearedEventPtrArray& arArray, BSTEventSinkTESLocationClearedEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESLocationClearedEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESLocationClearedEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -2870,11 +2870,11 @@ struct BSTEventSinkTESLockChangedEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESLockChangedEvent_ArrayEqualFunctor(BSTEventSinkTESLockChangedEventPtrArray& array, BSTEventSinkTESLockChangedEvent*& key, BSTEventSinkTESLockChangedEventEqualFunctor& equal)
+bool IsInArray_TESLockChangedEvent_ArrayEqualFunctor(BSTEventSinkTESLockChangedEventPtrArray& arArray, BSTEventSinkTESLockChangedEvent*& arValue, BSTEventSinkTESLockChangedEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESLockChangedEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESLockChangedEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -2892,11 +2892,11 @@ struct BSTEventSinkTESLockChangedEventPtrArray : BSTArrayHeapAllocator, BSTArray
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_BSTEventSink_TESLockChangedEvent(BSTEventSinkTESLockChangedEventPtrArray& array, BSTEventSinkTESLockChangedEvent*& key)
+bool IsInArray_BSTEventSink_TESLockChangedEvent(BSTEventSinkTESLockChangedEventPtrArray& arArray, BSTEventSinkTESLockChangedEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESLockChangedEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESLockChangedEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -2919,11 +2919,11 @@ struct BSTEventSinkTESMagicEffectApplyEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESMagicEffectApplyEvent_ArrayEqualFunctor(BSTEventSinkTESMagicEffectApplyEventPtrArray& array, BSTEventSinkTESMagicEffectApplyEvent*& key, BSTEventSinkTESMagicEffectApplyEventEqualFunctor& equal)
+bool IsInArray_TESMagicEffectApplyEvent_ArrayEqualFunctor(BSTEventSinkTESMagicEffectApplyEventPtrArray& arArray, BSTEventSinkTESMagicEffectApplyEvent*& arValue, BSTEventSinkTESMagicEffectApplyEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESMagicEffectApplyEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESMagicEffectApplyEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -2941,11 +2941,11 @@ struct BSTEventSinkTESMagicEffectApplyEventPtrArray : BSTArrayHeapAllocator, BST
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_BSTEventSink_TESMagicEffectApplyEvent(BSTEventSinkTESMagicEffectApplyEventPtrArray& array, BSTEventSinkTESMagicEffectApplyEvent*& key)
+bool IsInArray_BSTEventSink_TESMagicEffectApplyEvent(BSTEventSinkTESMagicEffectApplyEventPtrArray& arArray, BSTEventSinkTESMagicEffectApplyEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESMagicEffectApplyEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESMagicEffectApplyEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -2968,11 +2968,11 @@ struct BSTEventSinkTESMagicWardHitEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESMagicWardHitEvent_ArrayEqualFunctor(BSTEventSinkTESMagicWardHitEventPtrArray& array, BSTEventSinkTESMagicWardHitEvent*& key, BSTEventSinkTESMagicWardHitEventEqualFunctor& equal)
+bool IsInArray_TESMagicWardHitEvent_ArrayEqualFunctor(BSTEventSinkTESMagicWardHitEventPtrArray& arArray, BSTEventSinkTESMagicWardHitEvent*& arValue, BSTEventSinkTESMagicWardHitEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESMagicWardHitEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESMagicWardHitEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -2990,11 +2990,11 @@ struct BSTEventSinkTESMagicWardHitEventPtrArray : BSTArrayHeapAllocator, BSTArra
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_BSTEventSink_TESMagicWardHitEvent(BSTEventSinkTESMagicWardHitEventPtrArray& array, BSTEventSinkTESMagicWardHitEvent*& key)
+bool IsInArray_BSTEventSink_TESMagicWardHitEvent(BSTEventSinkTESMagicWardHitEventPtrArray& arArray, BSTEventSinkTESMagicWardHitEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESMagicWardHitEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESMagicWardHitEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -3017,11 +3017,11 @@ struct BSTEventSinkTESObjectLoadedEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESObjectLoadedEvent_ArrayEqualFunctor(BSTEventSinkTESObjectLoadedEventPtrArray& array, BSTEventSinkTESObjectLoadedEvent*& key, BSTEventSinkTESObjectLoadedEventEqualFunctor& equal)
+bool IsInArray_TESObjectLoadedEvent_ArrayEqualFunctor(BSTEventSinkTESObjectLoadedEventPtrArray& arArray, BSTEventSinkTESObjectLoadedEvent*& arValue, BSTEventSinkTESObjectLoadedEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESObjectLoadedEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESObjectLoadedEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -3039,11 +3039,11 @@ struct BSTEventSinkTESObjectLoadedEventPtrArray : BSTArrayHeapAllocator, BSTArra
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_BSTEventSink_TESObjectLoadedEvent(BSTEventSinkTESObjectLoadedEventPtrArray& array, BSTEventSinkTESObjectLoadedEvent*& key)
+bool IsInArray_BSTEventSink_TESObjectLoadedEvent(BSTEventSinkTESObjectLoadedEventPtrArray& arArray, BSTEventSinkTESObjectLoadedEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESObjectLoadedEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESObjectLoadedEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -3066,11 +3066,11 @@ struct BSTEventSinkTESObjectREFRTranslationEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESObjectREFRTranslationEvent_ArrayEqualFunctor(BSTEventSinkTESObjectREFRTranslationEventPtrArray& array, BSTEventSinkTESObjectREFRTranslationEvent*& key, BSTEventSinkTESObjectREFRTranslationEventEqualFunctor& equal)
+bool IsInArray_TESObjectREFRTranslationEvent_ArrayEqualFunctor(BSTEventSinkTESObjectREFRTranslationEventPtrArray& arArray, BSTEventSinkTESObjectREFRTranslationEvent*& arValue, BSTEventSinkTESObjectREFRTranslationEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESObjectREFRTranslationEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESObjectREFRTranslationEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -3088,11 +3088,11 @@ struct BSTEventSinkTESObjectREFRTranslationEventPtrArray : BSTArrayHeapAllocator
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_BSTEventSink_TESObjectREFRTranslationEvent(BSTEventSinkTESObjectREFRTranslationEventPtrArray& array, BSTEventSinkTESObjectREFRTranslationEvent*& key)
+bool IsInArray_BSTEventSink_TESObjectREFRTranslationEvent(BSTEventSinkTESObjectREFRTranslationEventPtrArray& arArray, BSTEventSinkTESObjectREFRTranslationEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESObjectREFRTranslationEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESObjectREFRTranslationEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -3115,11 +3115,11 @@ struct BSTEventSinkTESOnPCDialogueTargetEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESOnPCDialogueTargetEvent_ArrayEqualFunctor(BSTEventSinkTESOnPCDialogueTargetEventPtrArray& array, BSTEventSinkTESOnPCDialogueTargetEvent*& key, BSTEventSinkTESOnPCDialogueTargetEventEqualFunctor& equal)
+bool IsInArray_TESOnPCDialogueTargetEvent_ArrayEqualFunctor(BSTEventSinkTESOnPCDialogueTargetEventPtrArray& arArray, BSTEventSinkTESOnPCDialogueTargetEvent*& arValue, BSTEventSinkTESOnPCDialogueTargetEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESOnPCDialogueTargetEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESOnPCDialogueTargetEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -3137,11 +3137,11 @@ struct BSTEventSinkTESOnPCDialogueTargetEventPtrArray : BSTArrayHeapAllocator, B
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_BSTEventSink_TESOnPCDialogueTargetEvent(BSTEventSinkTESOnPCDialogueTargetEventPtrArray& array, BSTEventSinkTESOnPCDialogueTargetEvent*& key)
+bool IsInArray_BSTEventSink_TESOnPCDialogueTargetEvent(BSTEventSinkTESOnPCDialogueTargetEventPtrArray& arArray, BSTEventSinkTESOnPCDialogueTargetEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESOnPCDialogueTargetEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESOnPCDialogueTargetEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -3164,11 +3164,11 @@ struct BSTEventSinkTESOpenCloseEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESOpenCloseEvent_ArrayEqualFunctor(BSTEventSinkTESOpenCloseEventPtrArray& array, BSTEventSinkTESOpenCloseEvent*& key, BSTEventSinkTESOpenCloseEventEqualFunctor& equal)
+bool IsInArray_TESOpenCloseEvent_ArrayEqualFunctor(BSTEventSinkTESOpenCloseEventPtrArray& arArray, BSTEventSinkTESOpenCloseEvent*& arValue, BSTEventSinkTESOpenCloseEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESOpenCloseEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESOpenCloseEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -3186,11 +3186,11 @@ struct BSTEventSinkTESOpenCloseEventPtrArray : BSTArrayHeapAllocator, BSTArrayBa
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_BSTEventSink_TESOpenCloseEvent(BSTEventSinkTESOpenCloseEventPtrArray& array, BSTEventSinkTESOpenCloseEvent*& key)
+bool IsInArray_BSTEventSink_TESOpenCloseEvent(BSTEventSinkTESOpenCloseEventPtrArray& arArray, BSTEventSinkTESOpenCloseEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESOpenCloseEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESOpenCloseEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -3213,11 +3213,11 @@ struct BSTEventSinkTESPackageEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESPackageEvent_ArrayEqualFunctor(BSTEventSinkTESPackageEventPtrArray& array, BSTEventSinkTESPackageEvent*& key, BSTEventSinkTESPackageEventEqualFunctor& equal)
+bool IsInArray_TESPackageEvent_ArrayEqualFunctor(BSTEventSinkTESPackageEventPtrArray& arArray, BSTEventSinkTESPackageEvent*& arValue, BSTEventSinkTESPackageEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESPackageEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESPackageEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -3235,11 +3235,11 @@ struct BSTEventSinkTESPackageEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_BSTEventSink_TESPackageEvent(BSTEventSinkTESPackageEventPtrArray& array, BSTEventSinkTESPackageEvent*& key)
+bool IsInArray_BSTEventSink_TESPackageEvent(BSTEventSinkTESPackageEventPtrArray& arArray, BSTEventSinkTESPackageEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESPackageEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESPackageEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -3262,11 +3262,11 @@ struct BSTEventSinkTESPerkEntryRunEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESPerkEntryRunEvent_ArrayEqualFunctor(BSTEventSinkTESPerkEntryRunEventPtrArray& array, BSTEventSinkTESPerkEntryRunEvent*& key, BSTEventSinkTESPerkEntryRunEventEqualFunctor& equal)
+bool IsInArray_TESPerkEntryRunEvent_ArrayEqualFunctor(BSTEventSinkTESPerkEntryRunEventPtrArray& arArray, BSTEventSinkTESPerkEntryRunEvent*& arValue, BSTEventSinkTESPerkEntryRunEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESPerkEntryRunEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESPerkEntryRunEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -3284,11 +3284,11 @@ struct BSTEventSinkTESPerkEntryRunEventPtrArray : BSTArrayHeapAllocator, BSTArra
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_BSTEventSink_TESPerkEntryRunEvent(BSTEventSinkTESPerkEntryRunEventPtrArray& array, BSTEventSinkTESPerkEntryRunEvent*& key)
+bool IsInArray_BSTEventSink_TESPerkEntryRunEvent(BSTEventSinkTESPerkEntryRunEventPtrArray& arArray, BSTEventSinkTESPerkEntryRunEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESPerkEntryRunEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESPerkEntryRunEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -3311,11 +3311,11 @@ struct BSTEventSinkTESPickNewIdleEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESPickNewIdleEvent_ArrayEqualFunctor(BSTEventSinkTESPickNewIdleEventPtrArray& array, BSTEventSinkTESPickNewIdleEvent*& key, BSTEventSinkTESPickNewIdleEventEqualFunctor& equal)
+bool IsInArray_TESPickNewIdleEvent_ArrayEqualFunctor(BSTEventSinkTESPickNewIdleEventPtrArray& arArray, BSTEventSinkTESPickNewIdleEvent*& arValue, BSTEventSinkTESPickNewIdleEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESPickNewIdleEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESPickNewIdleEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -3333,11 +3333,11 @@ struct BSTEventSinkTESPickNewIdleEventPtrArray : BSTArrayHeapAllocator, BSTArray
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_BSTEventSink_TESPickNewIdleEvent(BSTEventSinkTESPickNewIdleEventPtrArray& array, BSTEventSinkTESPickNewIdleEvent*& key)
+bool IsInArray_BSTEventSink_TESPickNewIdleEvent(BSTEventSinkTESPickNewIdleEventPtrArray& arArray, BSTEventSinkTESPickNewIdleEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESPickNewIdleEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESPickNewIdleEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -3360,11 +3360,11 @@ struct BSTEventSinkTESPickpocketFailedEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESPickpocketFailedEvent_ArrayEqualFunctor(BSTEventSinkTESPickpocketFailedEventPtrArray& array, BSTEventSinkTESPickpocketFailedEvent*& key, BSTEventSinkTESPickpocketFailedEventEqualFunctor& equal)
+bool IsInArray_TESPickpocketFailedEvent_ArrayEqualFunctor(BSTEventSinkTESPickpocketFailedEventPtrArray& arArray, BSTEventSinkTESPickpocketFailedEvent*& arValue, BSTEventSinkTESPickpocketFailedEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESPickpocketFailedEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESPickpocketFailedEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -3382,11 +3382,11 @@ struct BSTEventSinkTESPickpocketFailedEventPtrArray : BSTArrayHeapAllocator, BST
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_BSTEventSink_TESPickpocketFailedEvent(BSTEventSinkTESPickpocketFailedEventPtrArray& array, BSTEventSinkTESPickpocketFailedEvent*& key)
+bool IsInArray_BSTEventSink_TESPickpocketFailedEvent(BSTEventSinkTESPickpocketFailedEventPtrArray& arArray, BSTEventSinkTESPickpocketFailedEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESPickpocketFailedEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESPickpocketFailedEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -3409,11 +3409,11 @@ struct BSTEventSinkTESQuestInitEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESQuestInitEvent_ArrayEqualFunctor(BSTEventSinkTESQuestInitEventPtrArray& array, BSTEventSinkTESQuestInitEvent*& key, BSTEventSinkTESQuestInitEventEqualFunctor& equal)
+bool IsInArray_TESQuestInitEvent_ArrayEqualFunctor(BSTEventSinkTESQuestInitEventPtrArray& arArray, BSTEventSinkTESQuestInitEvent*& arValue, BSTEventSinkTESQuestInitEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESQuestInitEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESQuestInitEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -3431,11 +3431,11 @@ struct BSTEventSinkTESQuestInitEventPtrArray : BSTArrayHeapAllocator, BSTArrayBa
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_BSTEventSink_TESQuestInitEvent(BSTEventSinkTESQuestInitEventPtrArray& array, BSTEventSinkTESQuestInitEvent*& key)
+bool IsInArray_BSTEventSink_TESQuestInitEvent(BSTEventSinkTESQuestInitEventPtrArray& arArray, BSTEventSinkTESQuestInitEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESQuestInitEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESQuestInitEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -3458,11 +3458,11 @@ struct BSTEventSinkTESQuestStageEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESQuestStageEvent_ArrayEqualFunctor(BSTEventSinkTESQuestStageEventPtrArray& array, BSTEventSinkTESQuestStageEvent*& key, BSTEventSinkTESQuestStageEventEqualFunctor& equal)
+bool IsInArray_TESQuestStageEvent_ArrayEqualFunctor(BSTEventSinkTESQuestStageEventPtrArray& arArray, BSTEventSinkTESQuestStageEvent*& arValue, BSTEventSinkTESQuestStageEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESQuestStageEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESQuestStageEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -3480,11 +3480,11 @@ struct BSTEventSinkTESQuestStageEventPtrArray : BSTArrayHeapAllocator, BSTArrayB
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_BSTEventSink_TESQuestStageEvent(BSTEventSinkTESQuestStageEventPtrArray& array, BSTEventSinkTESQuestStageEvent*& key)
+bool IsInArray_BSTEventSink_TESQuestStageEvent(BSTEventSinkTESQuestStageEventPtrArray& arArray, BSTEventSinkTESQuestStageEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESQuestStageEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESQuestStageEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -3507,11 +3507,11 @@ struct BSTEventSinkTESQuestStageItemDoneEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESQuestStageItemDoneEvent_ArrayEqualFunctor(BSTEventSinkTESQuestStageItemDoneEventPtrArray& array, BSTEventSinkTESQuestStageItemDoneEvent*& key, BSTEventSinkTESQuestStageItemDoneEventEqualFunctor& equal)
+bool IsInArray_TESQuestStageItemDoneEvent_ArrayEqualFunctor(BSTEventSinkTESQuestStageItemDoneEventPtrArray& arArray, BSTEventSinkTESQuestStageItemDoneEvent*& arValue, BSTEventSinkTESQuestStageItemDoneEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESQuestStageItemDoneEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESQuestStageItemDoneEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -3529,11 +3529,11 @@ struct BSTEventSinkTESQuestStageItemDoneEventPtrArray : BSTArrayHeapAllocator, B
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_BSTEventSink_TESQuestStageItemDoneEvent(BSTEventSinkTESQuestStageItemDoneEventPtrArray& array, BSTEventSinkTESQuestStageItemDoneEvent*& key)
+bool IsInArray_BSTEventSink_TESQuestStageItemDoneEvent(BSTEventSinkTESQuestStageItemDoneEventPtrArray& arArray, BSTEventSinkTESQuestStageItemDoneEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESQuestStageItemDoneEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESQuestStageItemDoneEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -3556,11 +3556,11 @@ struct BSTEventSinkTESQuestStartStopEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESQuestStartStopEvent_ArrayEqualFunctor(BSTEventSinkTESQuestStartStopEventPtrArray& array, BSTEventSinkTESQuestStartStopEvent*& key, BSTEventSinkTESQuestStartStopEventEqualFunctor& equal)
+bool IsInArray_TESQuestStartStopEvent_ArrayEqualFunctor(BSTEventSinkTESQuestStartStopEventPtrArray& arArray, BSTEventSinkTESQuestStartStopEvent*& arValue, BSTEventSinkTESQuestStartStopEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESQuestStartStopEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESQuestStartStopEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -3578,11 +3578,11 @@ struct BSTEventSinkTESQuestStartStopEventPtrArray : BSTArrayHeapAllocator, BSTAr
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_BSTEventSink_TESQuestStartStopEvent(BSTEventSinkTESQuestStartStopEventPtrArray& array, BSTEventSinkTESQuestStartStopEvent*& key)
+bool IsInArray_BSTEventSink_TESQuestStartStopEvent(BSTEventSinkTESQuestStartStopEventPtrArray& arArray, BSTEventSinkTESQuestStartStopEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESQuestStartStopEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESQuestStartStopEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -3605,11 +3605,11 @@ struct BSTEventSinkTESResetEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESResetEvent_ArrayEqualFunctor(BSTEventSinkTESResetEventPtrArray& array, BSTEventSinkTESResetEvent*& key, BSTEventSinkTESResetEventEqualFunctor& equal)
+bool IsInArray_TESResetEvent_ArrayEqualFunctor(BSTEventSinkTESResetEventPtrArray& arArray, BSTEventSinkTESResetEvent*& arValue, BSTEventSinkTESResetEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESResetEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESResetEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -3627,11 +3627,11 @@ struct BSTEventSinkTESResetEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_BSTEventSink_TESResetEvent(BSTEventSinkTESResetEventPtrArray& array, BSTEventSinkTESResetEvent*& key)
+bool IsInArray_BSTEventSink_TESResetEvent(BSTEventSinkTESResetEventPtrArray& arArray, BSTEventSinkTESResetEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESResetEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESResetEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -3673,11 +3673,11 @@ struct BSTEventSinkTESResolveNPCTemplatesEventPtrArray : BSTArrayHeapAllocator, 
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_BSTEventSink_TESResolveNPCTemplatesEvent(BSTEventSinkTESResolveNPCTemplatesEventPtrArray& array, BSTEventSinkTESResolveNPCTemplatesEvent*& key)
+bool IsInArray_BSTEventSink_TESResolveNPCTemplatesEvent(BSTEventSinkTESResolveNPCTemplatesEventPtrArray& arArray, BSTEventSinkTESResolveNPCTemplatesEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESResolveNPCTemplatesEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESResolveNPCTemplatesEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -3700,11 +3700,11 @@ struct BSTEventSinkTESSceneActionEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESSceneActionEvent_ArrayEqualFunctor(BSTEventSinkTESSceneActionEventPtrArray& array, BSTEventSinkTESSceneActionEvent*& key, BSTEventSinkTESSceneActionEventEqualFunctor& equal)
+bool IsInArray_TESSceneActionEvent_ArrayEqualFunctor(BSTEventSinkTESSceneActionEventPtrArray& arArray, BSTEventSinkTESSceneActionEvent*& arValue, BSTEventSinkTESSceneActionEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESSceneActionEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESSceneActionEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -3722,11 +3722,11 @@ struct BSTEventSinkTESSceneActionEventPtrArray : BSTArrayHeapAllocator, BSTArray
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_BSTEventSink_TESSceneActionEvent(BSTEventSinkTESSceneActionEventPtrArray& array, BSTEventSinkTESSceneActionEvent*& key)
+bool IsInArray_BSTEventSink_TESSceneActionEvent(BSTEventSinkTESSceneActionEventPtrArray& arArray, BSTEventSinkTESSceneActionEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESSceneActionEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESSceneActionEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -3749,11 +3749,11 @@ struct BSTEventSinkTESSceneEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESSceneEvent_ArrayEqualFunctor(BSTEventSinkTESSceneEventPtrArray& array, BSTEventSinkTESSceneEvent*& key, BSTEventSinkTESSceneEventEqualFunctor& equal)
+bool IsInArray_TESSceneEvent_ArrayEqualFunctor(BSTEventSinkTESSceneEventPtrArray& arArray, BSTEventSinkTESSceneEvent*& arValue, BSTEventSinkTESSceneEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESSceneEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESSceneEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -3771,11 +3771,11 @@ struct BSTEventSinkTESSceneEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_BSTEventSink_TESSceneEvent(BSTEventSinkTESSceneEventPtrArray& array, BSTEventSinkTESSceneEvent*& key)
+bool IsInArray_BSTEventSink_TESSceneEvent(BSTEventSinkTESSceneEventPtrArray& arArray, BSTEventSinkTESSceneEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESSceneEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESSceneEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -3798,11 +3798,11 @@ struct BSTEventSinkTESScenePhaseEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESScenePhaseEvent_ArrayEqualFunctor(BSTEventSinkTESScenePhaseEventPtrArray& array, BSTEventSinkTESScenePhaseEvent*& key, BSTEventSinkTESScenePhaseEventEqualFunctor& equal)
+bool IsInArray_TESScenePhaseEvent_ArrayEqualFunctor(BSTEventSinkTESScenePhaseEventPtrArray& arArray, BSTEventSinkTESScenePhaseEvent*& arValue, BSTEventSinkTESScenePhaseEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESScenePhaseEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESScenePhaseEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -3820,11 +3820,11 @@ struct BSTEventSinkTESScenePhaseEventPtrArray : BSTArrayHeapAllocator, BSTArrayB
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_BSTEventSink_TESScenePhaseEvent(BSTEventSinkTESScenePhaseEventPtrArray& array, BSTEventSinkTESScenePhaseEvent*& key)
+bool IsInArray_BSTEventSink_TESScenePhaseEvent(BSTEventSinkTESScenePhaseEventPtrArray& arArray, BSTEventSinkTESScenePhaseEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESScenePhaseEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESScenePhaseEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -3847,11 +3847,11 @@ struct BSTEventSinkTESSellEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESSellEvent_ArrayEqualFunctor(BSTEventSinkTESSellEventPtrArray& array, BSTEventSinkTESSellEvent*& key, BSTEventSinkTESSellEventEqualFunctor& equal)
+bool IsInArray_TESSellEvent_ArrayEqualFunctor(BSTEventSinkTESSellEventPtrArray& arArray, BSTEventSinkTESSellEvent*& arValue, BSTEventSinkTESSellEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESSellEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESSellEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -3869,11 +3869,11 @@ struct BSTEventSinkTESSellEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_BSTEventSink_TESSellEvent(BSTEventSinkTESSellEventPtrArray& array, BSTEventSinkTESSellEvent*& key)
+bool IsInArray_BSTEventSink_TESSellEvent(BSTEventSinkTESSellEventPtrArray& arArray, BSTEventSinkTESSellEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESSellEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESSellEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -3896,11 +3896,11 @@ struct BSTEventSinkTESSleepStartEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESSleepStartEvent_ArrayEqualFunctor(BSTEventSinkTESSleepStartEventPtrArray& array, BSTEventSinkTESSleepStartEvent*& key, BSTEventSinkTESSleepStartEventEqualFunctor& equal)
+bool IsInArray_TESSleepStartEvent_ArrayEqualFunctor(BSTEventSinkTESSleepStartEventPtrArray& arArray, BSTEventSinkTESSleepStartEvent*& arValue, BSTEventSinkTESSleepStartEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESSleepStartEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESSleepStartEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -3918,11 +3918,11 @@ struct BSTEventSinkTESSleepStartEventPtrArray : BSTArrayHeapAllocator, BSTArrayB
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_BSTEventSink_TESSleepStartEvent(BSTEventSinkTESSleepStartEventPtrArray& array, BSTEventSinkTESSleepStartEvent*& key)
+bool IsInArray_BSTEventSink_TESSleepStartEvent(BSTEventSinkTESSleepStartEventPtrArray& arArray, BSTEventSinkTESSleepStartEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESSleepStartEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESSleepStartEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -3945,11 +3945,11 @@ struct BSTEventSinkTESSleepStopEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESSleepStopEvent_ArrayEqualFunctor(BSTEventSinkTESSleepStopEventPtrArray& array, BSTEventSinkTESSleepStopEvent*& key, BSTEventSinkTESSleepStopEventEqualFunctor& equal)
+bool IsInArray_TESSleepStopEvent_ArrayEqualFunctor(BSTEventSinkTESSleepStopEventPtrArray& arArray, BSTEventSinkTESSleepStopEvent*& arValue, BSTEventSinkTESSleepStopEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESSleepStopEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESSleepStopEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -3967,11 +3967,11 @@ struct BSTEventSinkTESSleepStopEventPtrArray : BSTArrayHeapAllocator, BSTArrayBa
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_BSTEventSink_TESSleepStopEvent(BSTEventSinkTESSleepStopEventPtrArray& array, BSTEventSinkTESSleepStopEvent*& key)
+bool IsInArray_BSTEventSink_TESSleepStopEvent(BSTEventSinkTESSleepStopEventPtrArray& arArray, BSTEventSinkTESSleepStopEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESSleepStopEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESSleepStopEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -3994,11 +3994,11 @@ struct BSTEventSinkTESSpellCastEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESSpellCastEvent_ArrayEqualFunctor(BSTEventSinkTESSpellCastEventPtrArray& array, BSTEventSinkTESSpellCastEvent*& key, BSTEventSinkTESSpellCastEventEqualFunctor& equal)
+bool IsInArray_TESSpellCastEvent_ArrayEqualFunctor(BSTEventSinkTESSpellCastEventPtrArray& arArray, BSTEventSinkTESSpellCastEvent*& arValue, BSTEventSinkTESSpellCastEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESSpellCastEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESSpellCastEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -4016,11 +4016,11 @@ struct BSTEventSinkTESSpellCastEventPtrArray : BSTArrayHeapAllocator, BSTArrayBa
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_BSTEventSink_TESSpellCastEvent(BSTEventSinkTESSpellCastEventPtrArray& array, BSTEventSinkTESSpellCastEvent*& key)
+bool IsInArray_BSTEventSink_TESSpellCastEvent(BSTEventSinkTESSpellCastEventPtrArray& arArray, BSTEventSinkTESSpellCastEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESSpellCastEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESSpellCastEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -4043,11 +4043,11 @@ struct BSTEventSinkTESSwitchRaceCompleteEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESSwitchRaceCompleteEvent_ArrayEqualFunctor(BSTEventSinkTESSwitchRaceCompleteEventPtrArray& array, BSTEventSinkTESSwitchRaceCompleteEvent*& key, BSTEventSinkTESSwitchRaceCompleteEventEqualFunctor& equal)
+bool IsInArray_TESSwitchRaceCompleteEvent_ArrayEqualFunctor(BSTEventSinkTESSwitchRaceCompleteEventPtrArray& arArray, BSTEventSinkTESSwitchRaceCompleteEvent*& arValue, BSTEventSinkTESSwitchRaceCompleteEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESSwitchRaceCompleteEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESSwitchRaceCompleteEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -4065,11 +4065,11 @@ struct BSTEventSinkTESSwitchRaceCompleteEventPtrArray : BSTArrayHeapAllocator, B
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_BSTEventSink_TESSwitchRaceCompleteEvent(BSTEventSinkTESSwitchRaceCompleteEventPtrArray& array, BSTEventSinkTESSwitchRaceCompleteEvent*& key)
+bool IsInArray_BSTEventSink_TESSwitchRaceCompleteEvent(BSTEventSinkTESSwitchRaceCompleteEventPtrArray& arArray, BSTEventSinkTESSwitchRaceCompleteEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESSwitchRaceCompleteEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESSwitchRaceCompleteEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -4092,11 +4092,11 @@ struct BSTEventSinkTESTopicInfoEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESTopicInfoEvent_ArrayEqualFunctor(BSTEventSinkTESTopicInfoEventPtrArray& array, BSTEventSinkTESTopicInfoEvent*& key, BSTEventSinkTESTopicInfoEventEqualFunctor& equal)
+bool IsInArray_TESTopicInfoEvent_ArrayEqualFunctor(BSTEventSinkTESTopicInfoEventPtrArray& arArray, BSTEventSinkTESTopicInfoEvent*& arValue, BSTEventSinkTESTopicInfoEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESTopicInfoEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESTopicInfoEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -4114,11 +4114,11 @@ struct BSTEventSinkTESTopicInfoEventPtrArray : BSTArrayHeapAllocator, BSTArrayBa
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_BSTEventSink_TESTopicInfoEvent(BSTEventSinkTESTopicInfoEventPtrArray& array, BSTEventSinkTESTopicInfoEvent*& key)
+bool IsInArray_BSTEventSink_TESTopicInfoEvent(BSTEventSinkTESTopicInfoEventPtrArray& arArray, BSTEventSinkTESTopicInfoEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESTopicInfoEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESTopicInfoEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -4141,11 +4141,11 @@ struct BSTEventSinkTESTrackedStatsEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESTrackedStatsEvent_ArrayEqualFunctor(BSTEventSinkTESTrackedStatsEventPtrArray& array, BSTEventSinkTESTrackedStatsEvent*& key, BSTEventSinkTESTrackedStatsEventEqualFunctor& equal)
+bool IsInArray_TESTrackedStatsEvent_ArrayEqualFunctor(BSTEventSinkTESTrackedStatsEventPtrArray& arArray, BSTEventSinkTESTrackedStatsEvent*& arValue, BSTEventSinkTESTrackedStatsEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESTrackedStatsEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESTrackedStatsEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -4163,11 +4163,11 @@ struct BSTEventSinkTESTrackedStatsEventPtrArray : BSTArrayHeapAllocator, BSTArra
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_BSTEventSink_TESTrackedStatsEvent(BSTEventSinkTESTrackedStatsEventPtrArray& array, BSTEventSinkTESTrackedStatsEvent*& key)
+bool IsInArray_BSTEventSink_TESTrackedStatsEvent(BSTEventSinkTESTrackedStatsEventPtrArray& arArray, BSTEventSinkTESTrackedStatsEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESTrackedStatsEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESTrackedStatsEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -4190,11 +4190,11 @@ struct BSTEventSinkTESTrapHitEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESTrapHitEvent_ArrayEqualFunctor(BSTEventSinkTESTrapHitEventPtrArray& array, BSTEventSinkTESTrapHitEvent*& key, BSTEventSinkTESTrapHitEventEqualFunctor& equal)
+bool IsInArray_TESTrapHitEvent_ArrayEqualFunctor(BSTEventSinkTESTrapHitEventPtrArray& arArray, BSTEventSinkTESTrapHitEvent*& arValue, BSTEventSinkTESTrapHitEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESTrapHitEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESTrapHitEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -4212,11 +4212,11 @@ struct BSTEventSinkTESTrapHitEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_BSTEventSink_TESTrapHitEvent(BSTEventSinkTESTrapHitEventPtrArray& array, BSTEventSinkTESTrapHitEvent*& key)
+bool IsInArray_BSTEventSink_TESTrapHitEvent(BSTEventSinkTESTrapHitEventPtrArray& arArray, BSTEventSinkTESTrapHitEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESTrapHitEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESTrapHitEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -4239,11 +4239,11 @@ struct BSTEventSinkTESTriggerEnterEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESTriggerEnterEvent_ArrayEqualFunctor(BSTEventSinkTESTriggerEnterEventPtrArray& array, BSTEventSinkTESTriggerEnterEvent*& key, BSTEventSinkTESTriggerEnterEventEqualFunctor& equal)
+bool IsInArray_TESTriggerEnterEvent_ArrayEqualFunctor(BSTEventSinkTESTriggerEnterEventPtrArray& arArray, BSTEventSinkTESTriggerEnterEvent*& arValue, BSTEventSinkTESTriggerEnterEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESTriggerEnterEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESTriggerEnterEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -4261,11 +4261,11 @@ struct BSTEventSinkTESTriggerEnterEventPtrArray : BSTArrayHeapAllocator, BSTArra
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_BSTEventSink_TESTriggerEnterEvent(BSTEventSinkTESTriggerEnterEventPtrArray& array, BSTEventSinkTESTriggerEnterEvent*& key)
+bool IsInArray_BSTEventSink_TESTriggerEnterEvent(BSTEventSinkTESTriggerEnterEventPtrArray& arArray, BSTEventSinkTESTriggerEnterEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESTriggerEnterEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESTriggerEnterEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -4288,11 +4288,11 @@ struct BSTEventSinkTESTriggerEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESTriggerEvent_ArrayEqualFunctor(BSTEventSinkTESTriggerEventPtrArray& array, BSTEventSinkTESTriggerEvent*& key, BSTEventSinkTESTriggerEventEqualFunctor& equal)
+bool IsInArray_TESTriggerEvent_ArrayEqualFunctor(BSTEventSinkTESTriggerEventPtrArray& arArray, BSTEventSinkTESTriggerEvent*& arValue, BSTEventSinkTESTriggerEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESTriggerEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESTriggerEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -4310,11 +4310,11 @@ struct BSTEventSinkTESTriggerEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_BSTEventSink_TESTriggerEvent(BSTEventSinkTESTriggerEventPtrArray& array, BSTEventSinkTESTriggerEvent*& key)
+bool IsInArray_BSTEventSink_TESTriggerEvent(BSTEventSinkTESTriggerEventPtrArray& arArray, BSTEventSinkTESTriggerEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESTriggerEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESTriggerEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -4337,11 +4337,11 @@ struct BSTEventSinkTESTriggerLeaveEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESTriggerLeaveEvent_ArrayEqualFunctor(BSTEventSinkTESTriggerLeaveEventPtrArray& array, BSTEventSinkTESTriggerLeaveEvent*& key, BSTEventSinkTESTriggerLeaveEventEqualFunctor& equal)
+bool IsInArray_TESTriggerLeaveEvent_ArrayEqualFunctor(BSTEventSinkTESTriggerLeaveEventPtrArray& arArray, BSTEventSinkTESTriggerLeaveEvent*& arValue, BSTEventSinkTESTriggerLeaveEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESTriggerLeaveEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESTriggerLeaveEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -4359,11 +4359,11 @@ struct BSTEventSinkTESTriggerLeaveEventPtrArray : BSTArrayHeapAllocator, BSTArra
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_BSTEventSink_TESTriggerLeaveEvent(BSTEventSinkTESTriggerLeaveEventPtrArray& array, BSTEventSinkTESTriggerLeaveEvent*& key)
+bool IsInArray_BSTEventSink_TESTriggerLeaveEvent(BSTEventSinkTESTriggerLeaveEventPtrArray& arArray, BSTEventSinkTESTriggerLeaveEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESTriggerLeaveEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESTriggerLeaveEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -4386,11 +4386,11 @@ struct BSTEventSinkTESUniqueIDChangeEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESUniqueIDChangeEvent_ArrayEqualFunctor(BSTEventSinkTESUniqueIDChangeEventPtrArray& array, BSTEventSinkTESUniqueIDChangeEvent*& key, BSTEventSinkTESUniqueIDChangeEventEqualFunctor& equal)
+bool IsInArray_TESUniqueIDChangeEvent_ArrayEqualFunctor(BSTEventSinkTESUniqueIDChangeEventPtrArray& arArray, BSTEventSinkTESUniqueIDChangeEvent*& arValue, BSTEventSinkTESUniqueIDChangeEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESUniqueIDChangeEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESUniqueIDChangeEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -4408,11 +4408,11 @@ struct BSTEventSinkTESUniqueIDChangeEventPtrArray : BSTArrayHeapAllocator, BSTAr
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_BSTEventSink_TESUniqueIDChangeEvent(BSTEventSinkTESUniqueIDChangeEventPtrArray& array, BSTEventSinkTESUniqueIDChangeEvent*& key)
+bool IsInArray_BSTEventSink_TESUniqueIDChangeEvent(BSTEventSinkTESUniqueIDChangeEventPtrArray& arArray, BSTEventSinkTESUniqueIDChangeEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESUniqueIDChangeEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESUniqueIDChangeEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -4435,11 +4435,11 @@ struct BSTEventSinkTESWaitStartEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESWaitStartEvent_ArrayEqualFunctor(BSTEventSinkTESWaitStartEventPtrArray& array, BSTEventSinkTESWaitStartEvent*& key, BSTEventSinkTESWaitStartEventEqualFunctor& equal)
+bool IsInArray_TESWaitStartEvent_ArrayEqualFunctor(BSTEventSinkTESWaitStartEventPtrArray& arArray, BSTEventSinkTESWaitStartEvent*& arValue, BSTEventSinkTESWaitStartEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESWaitStartEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESWaitStartEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -4457,11 +4457,11 @@ struct BSTEventSinkTESWaitStartEventPtrArray : BSTArrayHeapAllocator, BSTArrayBa
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_BSTEventSink_TESWaitStartEvent(BSTEventSinkTESWaitStartEventPtrArray& array, BSTEventSinkTESWaitStartEvent*& key)
+bool IsInArray_BSTEventSink_TESWaitStartEvent(BSTEventSinkTESWaitStartEventPtrArray& arArray, BSTEventSinkTESWaitStartEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESWaitStartEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESWaitStartEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -4484,11 +4484,11 @@ struct BSTEventSinkTESWaitStopEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESWaitStopEvent_ArrayEqualFunctor(BSTEventSinkTESWaitStopEventPtrArray& array, BSTEventSinkTESWaitStopEvent*& key, BSTEventSinkTESWaitStopEventEqualFunctor& equal)
+bool IsInArray_TESWaitStopEvent_ArrayEqualFunctor(BSTEventSinkTESWaitStopEventPtrArray& arArray, BSTEventSinkTESWaitStopEvent*& arValue, BSTEventSinkTESWaitStopEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESWaitStopEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESWaitStopEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -4506,11 +4506,11 @@ struct BSTEventSinkTESWaitStopEventPtrArray : BSTArrayHeapAllocator, BSTArrayBas
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_BSTEventSink_TESWaitStopEvent(BSTEventSinkTESWaitStopEventPtrArray& array, BSTEventSinkTESWaitStopEvent*& key)
+bool IsInArray_BSTEventSink_TESWaitStopEvent(BSTEventSinkTESWaitStopEventPtrArray& arArray, BSTEventSinkTESWaitStopEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESWaitStopEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESWaitStopEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -4533,11 +4533,11 @@ struct BSTEventSinkTerminalMenuItemRunEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TerminalMenuItemRunEvent_ArrayEqualFunctor(BSTEventSinkTerminalMenuItemRunEventPtrArray& array, BSTEventSinkTerminalMenuItemRunEvent*& key, BSTEventSinkTerminalMenuItemRunEventEqualFunctor& equal)
+bool IsInArray_TerminalMenuItemRunEvent_ArrayEqualFunctor(BSTEventSinkTerminalMenuItemRunEventPtrArray& arArray, BSTEventSinkTerminalMenuItemRunEvent*& arValue, BSTEventSinkTerminalMenuItemRunEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTerminalMenuItemRunEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTerminalMenuItemRunEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -4555,11 +4555,11 @@ struct BSTEventSinkTerminalMenuItemRunEventPtrArray : BSTArrayHeapAllocator, BST
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_BSTEventSink_TerminalMenuItemRunEvent(BSTEventSinkTerminalMenuItemRunEventPtrArray& array, BSTEventSinkTerminalMenuItemRunEvent*& key)
+bool IsInArray_BSTEventSink_TerminalMenuItemRunEvent(BSTEventSinkTerminalMenuItemRunEventPtrArray& arArray, BSTEventSinkTerminalMenuItemRunEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTerminalMenuItemRunEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTerminalMenuItemRunEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -4582,11 +4582,11 @@ struct BSTEventSinkWorkshopNPCTransferEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_WorkshopNPCTransferEvent_ArrayEqualFunctor(BSTEventSinkWorkshopNPCTransferEventPtrArray& array, BSTEventSinkWorkshopNPCTransferEvent*& key, BSTEventSinkWorkshopNPCTransferEventEqualFunctor& equal)
+bool IsInArray_WorkshopNPCTransferEvent_ArrayEqualFunctor(BSTEventSinkWorkshopNPCTransferEventPtrArray& arArray, BSTEventSinkWorkshopNPCTransferEvent*& arValue, BSTEventSinkWorkshopNPCTransferEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkWorkshopNPCTransferEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkWorkshopNPCTransferEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -4604,11 +4604,11 @@ struct BSTEventSinkWorkshopNPCTransferEventPtrArray : BSTArrayHeapAllocator, BST
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_BSTEventSink_WorkshopNPCTransferEvent(BSTEventSinkWorkshopNPCTransferEventPtrArray& array, BSTEventSinkWorkshopNPCTransferEvent*& key)
+bool IsInArray_BSTEventSink_WorkshopNPCTransferEvent(BSTEventSinkWorkshopNPCTransferEventPtrArray& arArray, BSTEventSinkWorkshopNPCTransferEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkWorkshopNPCTransferEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkWorkshopNPCTransferEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -4631,11 +4631,11 @@ struct BSTEventSinkTESHitEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESHitEvent_ArrayEqualFunctor(BSTEventSinkTESHitEventPtrArray& array, BSTEventSinkTESHitEvent*& key, BSTEventSinkTESHitEventEqualFunctor& equal)
+bool IsInArray_TESHitEvent_ArrayEqualFunctor(BSTEventSinkTESHitEventPtrArray& arArray, BSTEventSinkTESHitEvent*& arValue, BSTEventSinkTESHitEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESHitEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESHitEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -4653,11 +4653,11 @@ struct BSTEventSinkTESHitEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_BSTEventSink_TESHitEvent(BSTEventSinkTESHitEventPtrArray& array, BSTEventSinkTESHitEvent*& key)
+bool IsInArray_BSTEventSink_TESHitEvent(BSTEventSinkTESHitEventPtrArray& arArray, BSTEventSinkTESHitEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESHitEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESHitEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }

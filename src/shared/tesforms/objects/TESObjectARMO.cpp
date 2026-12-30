@@ -47,10 +47,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool TESObjectARMO_lambda_3917b636_operator_call(const uint32_t& key, void* const& item)
+bool TESObjectARMO_lambda_3917b636_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -63,10 +63,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool TESObjectARMO_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool TESObjectARMO_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -90,10 +90,10 @@ struct FlagHolder14b5 {
     MaskResponder14b5* consulted;    // 0x08
 };
 
-int TESObjectARMO_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused, void* arg)
+int TESObjectARMO_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused, void* apSetting)
 {
-    if (arg != NULL) {
-        void* a = arg;
+    if (apSetting != NULL) {
+        void* a = apSetting;
         MaskResponder14b5* responder = self->consulted;
         unsigned char* flags = self->flags;
         unsigned char answer = responder->consult(a);
@@ -127,10 +127,10 @@ struct Callback {
     uint32_t TESObjectARMO_lambda_8070c6ed_operator_call(void* a_key, Item* a_item);
 };
 
-uint32_t Callback::TESObjectARMO_lambda_8070c6ed_operator_call(void* a_key, Item* a_item)
+uint32_t Callback::TESObjectARMO_lambda_8070c6ed_operator_call(void* a_key, Item* apSetting)
 {
-    if (a_item) {
-        *result &= checker->Unk04(a_item);
+    if (apSetting) {
+        *result &= checker->Unk04(apSetting);
     }
     return 1;
 }
@@ -205,16 +205,16 @@ enum COMPONENT_ID
 
 // src: reasoned name (the callback table holds one such function per form type; its sibling for furniture is GetComponentsFURN).
 // Returns the component with the given id of a piece of armor, or null.
-BaseFormComponent* GetComponentsARMO(TESForm* form, unsigned int componentID)
+BaseFormComponent* GetComponentsARMO(TESForm* apForm, unsigned int auiType)
 {
-    TESObjectARMO* const item = static_cast<TESObjectARMO*>(form);
-    if (componentID == COMPONENT_ID_APPA)
+    TESObjectARMO* const item = static_cast<TESObjectARMO*>(apForm);
+    if (auiType == COMPONENT_ID_APPA)
         return &item->attachParents;
-    if (componentID == COMPONENT_ID_OBJT)
+    if (auiType == COMPONENT_ID_OBJT)
         return &item->objectTemplate;
-    if (componentID == COMPONENT_ID_CINR)
+    if (auiType == COMPONENT_ID_CINR)
         return static_cast<BGSInstanceNamingRulesForm*>(item);
-    if (componentID == COMPONENT_ID_CKWD)
+    if (auiType == COMPONENT_ID_CKWD)
         return static_cast<BGSKeywordForm*>(item);
     return 0;
 }
@@ -405,15 +405,15 @@ void* BSTArrayHeapAllocator_Deallocate(void*);
 void* BSTArrayHeapAllocator_dtor(void*);
 
 // TESObjectARMO::InstanceData::operator= in the 2019 PC symbols; placeholder name kept (unspellable name (lambda/anonymous/operator): TESObjectARMO::InstanceData::operator=)
-void* TESObjectARMO_InstanceData_operator_assign(Object2* apArg1, Object* apArg2)
+void* TESObjectARMO_InstanceData_operator_assign(Object2* apArg1, Object* arData)
 {
-    apArg1->m40 = apArg2->m40;
-    apArg1->m48 = apArg2->m48;
-    apArg1->m4c = apArg2->m4c;
-    apArg1->m54 = apArg2->m54;
-    apArg1->m56 = apArg2->m56;
-    apArg1->m50 = apArg2->m50;
-    if (apArg2->m28 != 0 && apArg2->m28->m18 != 0)
+    apArg1->m40 = arData->m40;
+    apArg1->m48 = arData->m48;
+    apArg1->m4c = arData->m4c;
+    apArg1->m54 = arData->m54;
+    apArg1->m56 = arData->m56;
+    apArg1->m50 = arData->m50;
+    if (arData->m28 != 0 && arData->m28->m18 != 0)
     {
         if (apArg1->m28 == 0)
         {
@@ -434,7 +434,7 @@ void* TESObjectARMO_InstanceData_operator_assign(Object2* apArg1, Object* apArg2
             }
             apArg1->m28 = (Object4*)value4;
         }
-        apArg1->m28->vf6(apArg2->m28);
+        apArg1->m28->vf6(arData->m28);
     }
     else
     {
@@ -444,7 +444,7 @@ void* TESObjectARMO_InstanceData_operator_assign(Object2* apArg1, Object* apArg2
         }
         apArg1->m28 = 0;
     }
-    if (apArg2->m10 != 0 && apArg2->m10->m10 > 0)
+    if (arData->m10 != 0 && arData->m10->m10 > 0)
     {
         if (apArg1->m10 == 0)
         {
@@ -466,7 +466,7 @@ void* TESObjectARMO_InstanceData_operator_assign(Object2* apArg1, Object* apArg2
             }
             apArg1->m10 = (Object7*)value12;
         }
-        BSTArray_CopyTo_EnchantmentItem(apArg2->m10, apArg1->m10);
+        BSTArray_CopyTo_EnchantmentItem(arData->m10, apArg1->m10);
     }
     else
     {
@@ -492,7 +492,7 @@ void* TESObjectARMO_InstanceData_operator_assign(Object2* apArg1, Object* apArg2
         }
         apArg1->m10 = 0;
     }
-    if (apArg2->m18 != 0 && apArg2->m18->m10 > 0)
+    if (arData->m18 != 0 && arData->m18->m10 > 0)
     {
         if (apArg1->m18 == 0)
         {
@@ -514,7 +514,7 @@ void* TESObjectARMO_InstanceData_operator_assign(Object2* apArg1, Object* apArg2
             }
             apArg1->m18 = (Object9*)value27;
         }
-        BSTArray_CopyTo_BGSMaterialSwap(apArg2->m18, apArg1->m18);
+        BSTArray_CopyTo_BGSMaterialSwap(arData->m18, apArg1->m18);
     }
     else
     {
@@ -540,7 +540,7 @@ void* TESObjectARMO_InstanceData_operator_assign(Object2* apArg1, Object* apArg2
         }
         apArg1->m18 = 0;
     }
-    if (apArg2->m20 != 0)
+    if (arData->m20 != 0)
     {
         void* value41 = 0;
         if (apArg1->m20 == 0)
@@ -559,7 +559,7 @@ void* TESObjectARMO_InstanceData_operator_assign(Object2* apArg1, Object* apArg2
             apArg1->m20 = (Object10*)value40;
             value41 = value40;
         }
-        apArg1->m20->vf6(apArg2->m20);
+        apArg1->m20->vf6(arData->m20);
     }
     else
     {
@@ -569,20 +569,20 @@ void* TESObjectARMO_InstanceData_operator_assign(Object2* apArg1, Object* apArg2
         }
         apArg1->m20 = 0;
     }
-    if (apArg2->m30 != 0)
+    if (arData->m30 != 0)
     {
-        BGSTypedFormValuePair_Copy(&apArg1->m30, apArg2->m30);
+        BGSTypedFormValuePair_Copy(&apArg1->m30, arData->m30);
     }
     else
     {
-        BGSTypedFormValuePair_Clear(&apArg1->m30, apArg2->m30);
+        BGSTypedFormValuePair_Clear(&apArg1->m30, arData->m30);
     }
-    if (apArg2->m38 != 0)
+    if (arData->m38 != 0)
     {
-        BGSTypedFormValuePair_Copy(&apArg1->m38, apArg2->m38);
+        BGSTypedFormValuePair_Copy(&apArg1->m38, arData->m38);
         return apArg1;
     }
-    BGSTypedFormValuePair_Clear(&apArg1->m38, apArg2->m38);
+    BGSTypedFormValuePair_Clear(&apArg1->m38, arData->m38);
     return apArg1;
 }
 }   // namespace ns_TESObjectARMO_InstanceData_operator_assign
@@ -652,19 +652,19 @@ struct Reader
 extern "C" void TESFile_GetChunkData_uint(TESFile* stream, uint8_t* buffer, uint32_t size);
 
 // Reads the serialized bytes into the object.  src: reasoned name
-void InstanceData::Load(TESFile* stream)
+void InstanceData::Load(TESFile* apFile)
 {
     Reader reader;
     reader.field = 0;
     reader.cursor = reader.buffer;
-    TESFile_GetChunkData_uint(stream, reader.buffer, 0x58);
+    TESFile_GetChunkData_uint(apFile, reader.buffer, 0x58);
 
     field54 = *reader.cursor++;
     field55 = *reader.cursor++;
     field56 = *reader.cursor++;
     field57 = *reader.cursor++;
 
-    if (stream->m_currentform_sFormVersion >= 0x63)
+    if (apFile->m_currentform_sFormVersion >= 0x63)
     {
         field50 = *reader.cursor++;
         field51 = *reader.cursor++;
@@ -1841,10 +1841,10 @@ void TESObjectARMO::InitItemImpl()
         BGSTypedFormValuePair_InitItem(&unk280, this);
         BGSTypedFormValuePair_InitItem(&unk288, this);
         if (templateArmor) {
-            uint32_t id = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(templateArmor));
-            if (id) {
-                AddCompileIndex(id, GetFile(-1));
-                templateArmor = dynamic_cast<TESObjectARMO*>(TESForm_GetFormByNumericID(id));
+            uint32_t uitempint = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(templateArmor));
+            if (uitempint) {
+                AddCompileIndex(uitempint, GetFile(-1));
+                templateArmor = dynamic_cast<TESObjectARMO*>(TESForm_GetFormByNumericID(uitempint));
             }
         }
         if (templateArmor) {
@@ -1854,9 +1854,9 @@ void TESObjectARMO::InitItemImpl()
             CopyFromTemplate();
         } else {
             for (uint32_t i = 0; i < addons.base.size; ++i) {
-                uint32_t id = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(addons.Data()[i].addon));
-                AddCompileIndex(id, GetFile(-1));
-                TESObjectARMA* addon = dynamic_cast<TESObjectARMA*>(TESForm_GetFormByNumericID(id));
+                uint32_t uitempint = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(addons.Data()[i].addon));
+                AddCompileIndex(uitempint, GetFile(-1));
+                TESObjectARMA* addon = dynamic_cast<TESObjectARMA*>(TESForm_GetFormByNumericID(uitempint));
                 if (addon) {
                     addons.Data()[i].addon = addon;
                 } else {
@@ -1990,34 +1990,34 @@ struct Owner {
     Inner* inner;
 };
 
-void TESObjectARMO_AddToBiped(Owner* owner, TESRace* context, void* extra, uint32_t flags, uint16_t target)
+void TESObjectARMO_AddToBiped(Owner* arArmor, TESRace* apRace, void* aspBiped, uint32_t aeSex, uint16_t auiIndex)
 {
-    Table* table = &owner->inner->table;
+    Table* table = &arArmor->inner->table;
     uint16_t maxCode = 0;
 
     for (uint32_t i = 0; i < table->count; ++i)
     {
-        const EntryView& kEntries = EntryView(owner->inner->table);
+        const EntryView& kEntries = EntryView(arArmor->inner->table);
         Object* object = kEntries[i].object;
-        if (object && TESObjectARMA_UseModel(object, context))
+        if (object && TESObjectARMA_UseModel(object, apRace))
         {
             uint16_t code = table->items[i].code;
-            if (code <= target && code > maxCode)
+            if (code <= auiIndex && code > maxCode)
                 maxCode = code;
-            if (code == 0 || code == target)
-                TESObjectARMA_AddToBiped(table->items[i].object, owner, extra, flags);
+            if (code == 0 || code == auiIndex)
+                TESObjectARMA_AddToBiped(table->items[i].object, arArmor, aspBiped, aeSex);
         }
     }
 
-    if (maxCode == 0 || maxCode == target)
+    if (maxCode == 0 || maxCode == auiIndex)
         return;
 
     for (uint32_t i = 0; i < table->count; ++i)
     {
-        const EntryView& kEntries = EntryView(owner->inner->table);
+        const EntryView& kEntries = EntryView(arArmor->inner->table);
         Object* object = kEntries[i].object;
-        if (object && TESObjectARMA_UseModel(object, context) && table->items[i].code == maxCode)
-            TESObjectARMA_AddToBiped(table->items[i].object, owner, extra, flags);
+        if (object && TESObjectARMA_UseModel(object, apRace) && table->items[i].code == maxCode)
+            TESObjectARMA_AddToBiped(table->items[i].object, arArmor, aspBiped, aeSex);
     }
 }
 }   // namespace ns_TESObjectARMO_AddToBiped
@@ -2164,12 +2164,12 @@ struct TESObjectARMO {
 
 bool TESObjectARMA_UseModel(void* item, void* arg);
 
-bool TESObjectARMO::UseArmor(TESRace* arg)
+bool TESObjectARMO::UseArmor(TESRace* apRace)
 {
     bool found = false;
     for (uint32_t i = 0; i < ModelArray_iSize && !found; ++i) {
         void* item = ModelArray_pBuffer[i].item;
-        if (item != 0 && TESObjectARMA_UseModel(item, arg)) {
+        if (item != 0 && TESObjectARMA_UseModel(item, apRace)) {
             found = true;
         } else {
             found = false;
@@ -2187,12 +2187,12 @@ struct ArmorInstanceEntry {
 };
 extern bool TESObjectARMA_UseModel(void *instance, void *context);
 // src: reasoned — tests an indexed armor instance using the supplied context.
-bool TestIndexedArmorInstance(const void *armor, void *context,
-                              uint32_t index) {
+bool TestIndexedArmorInstance(const void *armor, void *apRace,
+                              uint32_t aiIndex) {
   ArmorInstanceEntry *entries = *reinterpret_cast<ArmorInstanceEntry *const *>(
       static_cast<const uint8_t *>(armor) + 0x2A8);
-  void *instance = entries[index].instance;
-  return instance && TESObjectARMA_UseModel(instance, context);
+  void *instance = entries[aiIndex].instance;
+  return instance && TESObjectARMA_UseModel(instance, apRace);
 }
 }   // namespace ns_TESObjectARMO_UseModel
 
@@ -2547,12 +2547,12 @@ bool TESObjectARMO::Protects(const ActorValueInfo& arCondition, bool abOnly) con
 namespace ns_TESObjectARMO_GetDesirability {
 // src: RTTI for TESObjectARMO and public TESForm virtual slot 73,
 // GetDesirability.
-float GetArmorDesirability(const void *armor, void *instance,
-                           const void *user) {
-  if (user && *(static_cast<const uint8_t *>(user) + 0x1A) == 65) {
+float GetArmorDesirability(const void *armor, void *apInstanceData,
+                           const void *apUser) {
+  if (apUser && *(static_cast<const uint8_t *>(apUser) + 0x1A) == 65) {
     typedef float (*GetDesirability)(const void *, void *, const void *);
-    GetDesirability *methods = *static_cast<GetDesirability *const *>(user);
-    return methods[73](user, instance, armor);
+    GetDesirability *methods = *static_cast<GetDesirability *const *>(apUser);
+    return methods[73](apUser, apInstanceData, armor);
   }
   return static_cast<float>(*reinterpret_cast<const uint16_t *>(
       static_cast<const uint8_t *>(armor) + 0x2A4));
@@ -2576,13 +2576,13 @@ struct Cls {
     uint8_t unk00[0x30];
 };
 
-extern "C" void ModDamageTypes(Cls* self, void* a, void* b, uint8_t c)
+extern "C" void ModDamageTypes(Cls* arData, void* arMod, void* apObj, uint8_t acRank)
 {
-    void** vtbl = *reinterpret_cast<void***>(b);
+    void** vtbl = *reinterpret_cast<void***>(apObj);
     typedef void* (__fastcall *Fn)(void*);
-    void* result = reinterpret_cast<Fn>(vtbl[0x2b8 / 8])(b);
+    void* result = reinterpret_cast<Fn>(vtbl[0x2b8 / 8])(apObj);
     void* r9 = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(result) + 0x30);
-    BGSTypedFormValuePair_ModValues(reinterpret_cast<uint8_t*>(self) + 0x30, a, b, r9, c);
+    BGSTypedFormValuePair_ModValues(reinterpret_cast<uint8_t*>(arData) + 0x30, arMod, apObj, r9, acRank);
 }
 }   // namespace ns_ModDamageTypes
 
@@ -2725,10 +2725,10 @@ struct Result0
 
 void BGSTypedFormValuePair_ModValues(void*, unsigned __int64, Arg2*, unsigned __int64, unsigned char);
 
-void ModActorValues(Object* apThis, unsigned __int64 auiArg1, Arg2* apArg2, unsigned char auiArg3)
+void ModActorValues(Object* arData, unsigned __int64 arMod, Arg2* apObj, unsigned char acRank)
 {
-	Result0* r0 = apArg2->V87();
-	BGSTypedFormValuePair_ModValues(&apThis->k38, auiArg1, apArg2, r0->u38, (unsigned char)((unsigned char)auiArg3));
+	Result0* r0 = apObj->V87();
+	BGSTypedFormValuePair_ModValues(&arData->k38, arMod, apObj, r0->u38, (unsigned char)((unsigned char)acRank));
 }
 }   // namespace ns_ModActorValues
 
@@ -2805,15 +2805,15 @@ struct InstanceData {
     float unk40;
 };
 
-extern "C" void ModfWeight(InstanceData* self, void* a, void* b, uint8_t c)
+extern "C" void ModfWeight(InstanceData* arData, void* arMod, void* apObj, uint8_t acRank)
 {
     float xmm2;
-    if (b != nullptr) {
-        void** vtbl = *reinterpret_cast<void***>(b);
-        void* r = reinterpret_cast<void*(*)(void*)>(vtbl[0x2b8 / 8])(b);
+    if (apObj != nullptr) {
+        void** vtbl = *reinterpret_cast<void***>(apObj);
+        void* r = reinterpret_cast<void*(*)(void*)>(vtbl[0x2b8 / 8])(apObj);
         if (r != nullptr) {
-            void** vtbl2 = *reinterpret_cast<void***>(b);
-            void* r2 = reinterpret_cast<void*(*)(void*)>(vtbl2[0x2b8 / 8])(b);
+            void** vtbl2 = *reinterpret_cast<void***>(apObj);
+            void* r2 = reinterpret_cast<void*(*)(void*)>(vtbl2[0x2b8 / 8])(apObj);
             xmm2 = *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(r2) + 0x40);
         } else {
             xmm2 = 0.0f;
@@ -2821,9 +2821,9 @@ extern "C" void ModfWeight(InstanceData* self, void* a, void* b, uint8_t c)
     } else {
         xmm2 = 0.0f;
     }
-    float xmm1 = self->unk40;
-    float result = BGSMod_Property_Mod_StepValue_float(a, xmm1, xmm2, c);
-    self->unk40 = result;
+    float xmm1 = arData->unk40;
+    float result = BGSMod_Property_Mod_StepValue_float(arMod, xmm1, xmm2, acRank);
+    arData->unk40 = result;
 }
 }   // namespace ns_ModfWeight
 
@@ -2955,10 +2955,10 @@ public:
 uint32_t BGSMod_Property_Mod_StepValue_int(void* table, uint32_t oldHandle, uint32_t newHandle, bool flag);
 
 // src: reasoned name (replaces the owner's handle with the one the source links to, or none)
-void UpdateLinkedHandle(LinkedHandleOwner* owner, void* table, LinkedHandleSource* source, bool flag)
+void UpdateLinkedHandle(LinkedHandleOwner* arData, void* arMod, LinkedHandleSource* apObj, bool acRank)
 {
-    uint32_t newHandle = source && source->GetLinkedOwner() ? source->GetLinkedOwner()->handle : 0;
-    owner->handle = BGSMod_Property_Mod_StepValue_int(table, owner->handle, newHandle, flag);
+    uint32_t newHandle = apObj && apObj->GetLinkedOwner() ? apObj->GetLinkedOwner()->handle : 0;
+    arData->handle = BGSMod_Property_Mod_StepValue_int(arMod, arData->handle, newHandle, acRank);
 }
 }   // namespace ns_ModuiValue
 
@@ -2980,11 +2980,11 @@ struct GetuiValue_Object
     uint32_t value; // 0x48
 };
 
-bool GetuiValue_Object::GetuiValue(Value* result) const
+bool GetuiValue_Object::GetuiValue(Value* arDest) const
 {
     uint32_t v = value;
-    result->eOP = 1;
-    result->uValue_f = v;
+    arDest->eOP = 1;
+    arDest->uValue_f = v;
     return true;
 }
 }   // namespace ns_GetuiValue
@@ -3018,11 +3018,11 @@ struct ValueModifier;
 int32_t BGSMod_Property_Mod_StepValue_int(const ValueModifier* modifier, int32_t value, int32_t sourceValue,
     uint8_t rank);
 
-void ModuiHealth(InstanceData* target, const ValueModifier* modifier, TESBoundObject* source,
-    uint8_t rank)
+void ModuiHealth(InstanceData* arData, const ValueModifier* arMod, TESBoundObject* apObj,
+    uint8_t acRank)
 {
-    int32_t sourceValue = source && source->GetValueData() ? source->GetValueData()->value : 0;
-    target->value = BGSMod_Property_Mod_StepValue_int(modifier, target->value, sourceValue, rank);
+    int32_t sourceValue = apObj && apObj->GetValueData() ? apObj->GetValueData()->value : 0;
+    arData->value = BGSMod_Property_Mod_StepValue_int(arMod, arData->value, sourceValue, acRank);
 }
 }   // namespace ns_ModuiHealth
 
@@ -3162,14 +3162,14 @@ struct Holder
     void ModusRating(void* a, TESBoundObject* source, uint8_t flag);
 };
 
-void Holder::ModusRating(void* a, TESBoundObject* source, uint8_t flag)
+void Holder::ModusRating(void* arMod, TESBoundObject* apObj, uint8_t acRank)
 {
     uint16_t other;
-    if (source && source->GetData())
-        other = source->GetData()->value;
+    if (apObj && apObj->GetData())
+        other = apObj->GetData()->value;
     else
         other = 0;
-    value = BGSMod_Property_Mod_StepValue_int(a, value, other, flag);
+    value = BGSMod_Property_Mod_StepValue_int(arMod, value, other, acRank);
 }
 }   // namespace ns_ModusRating
 
@@ -3188,12 +3188,12 @@ struct InstanceData
     uint16_t unk54;
 };
 
-extern "C" uint8_t GetusRating(InstanceData* self, Value* out)
+extern "C" uint8_t GetusRating(InstanceData* arData, Value* arDest)
 {
-    uint16_t val = self->unk54;
+    uint16_t val = arData->unk54;
 
-    out->eOP = 1;
-    out->uValue_f = val;
+    arDest->eOP = 1;
+    arDest->uValue_f = val;
 
     return 1;
 }
@@ -3360,11 +3360,11 @@ struct AlphaTarget {
 
 float BGSMod_Property_Mod_StepValue_float(void* target, float current, float limit, bool clamp);
 
-void AlphaTarget::ModfColorRemappingIndex_TESObjectARMO(void* target, TESBoundObject* source, bool clamp)
+void AlphaTarget::ModfColorRemappingIndex_TESObjectARMO(void* arMod, TESBoundObject* apObj, bool acRank)
 {
-    this->alpha = BGSMod_Property_Mod_StepValue_float(target, this->alpha,
-                                (source != 0 && source->getData() != 0) ? source->getData()->alpha : 0.0f,
-                                clamp);
+    this->alpha = BGSMod_Property_Mod_StepValue_float(arMod, this->alpha,
+                                (apObj != 0 && apObj->getData() != 0) ? apObj->getData()->alpha : 0.0f,
+                                acRank);
 }
 }   // namespace ns_ModfColorRemappingIndex_TESObjectARMO
 
@@ -3386,11 +3386,11 @@ struct GetfColorRemappingIndex_TESObjectARMO_Object
     float   value; // 0x44
 };
 
-bool GetfColorRemappingIndex_TESObjectARMO_Object::GetfColorRemappingIndex_TESObjectARMO(Value* result) const
+bool GetfColorRemappingIndex_TESObjectARMO_Object::GetfColorRemappingIndex_TESObjectARMO(Value* arDest) const
 {
     float v = value;
-    result->eOP = 0;
-    result->uValue_f = v;
+    arDest->eOP = 0;
+    arDest->uValue_f = v;
     return true;
 }
 }   // namespace ns_GetfColorRemappingIndex_TESObjectARMO
@@ -3410,10 +3410,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool TESObjectARMO_lambda_34395131_operator_call(const uint32_t& key, void* const& item)
+bool TESObjectARMO_lambda_34395131_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -3426,10 +3426,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool TESObjectARMO_lambda_c08968f6_operator_call(const uint32_t& key, void* const& item)
+bool TESObjectARMO_lambda_c08968f6_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -3442,10 +3442,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool TESObjectARMO_lambda_c7627856_operator_call(const uint32_t& key, void* const& item)
+bool TESObjectARMO_lambda_c7627856_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -3486,17 +3486,17 @@ struct HandlerEntry
 
 extern HandlerEntry BGSMod_Property_Bridge_TESObjectARMO_InstanceData_PropertyA[];
 
-int TESObjectARMO_lambda_cf880af0_operator_call(Object* object, Source* source, Indexed* indexed, void* context)
+int TESObjectARMO_lambda_cf880af0_operator_call(Object* object, Source* apMod, Indexed* arProp, void* acRank)
 {
-    if (source == NULL || source->unknown0c2 == 0 || source->unknown0c2 == 0x1d)
+    if (apMod == NULL || apMod->unknown0c2 == 0 || apMod->unknown0c2 == 0x1d)
     {
-        uint32_t selector = indexed->index & 0x7ff;
+        uint32_t selector = arProp->index & 0x7ff;
         if (selector < 0xe)
         {
             DispatchHandler handler = BGSMod_Property_Bridge_TESObjectARMO_InstanceData_PropertyA[selector].handler;
             if (handler != NULL)
             {
-                handler(object->unknown000->unknown000, indexed, object->unknown008->unknown000, context);
+                handler(object->unknown000->unknown000, arProp, object->unknown008->unknown000, acRank);
             }
         }
     }
@@ -3511,10 +3511,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool TESObjectARMO_lambda_ba64cfdf_operator_call(void* context, ManagedObject* const& object)
+bool TESObjectARMO_lambda_ba64cfdf_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -3531,10 +3531,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool TESObjectARMO_lambda_ba64cfdf_helper_func_cdecl(ManagedObject* const& object)
+bool TESObjectARMO_lambda_ba64cfdf_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -3549,9 +3549,9 @@ namespace ns_TESObjectARMO_lambda_8a4aac9b_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool TESObjectARMO_lambda_8a4aac9b_operator_call(void*, void* entry)
+bool TESObjectARMO_lambda_8a4aac9b_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_TESObjectARMO_lambda_8a4aac9b_operator_call
@@ -3562,9 +3562,9 @@ namespace ns_TESObjectARMO_lambda_8a4aac9b_helper_func_cdecl {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool TESObjectARMO_lambda_8a4aac9b_helper_func_cdecl(void** handle)
+bool TESObjectARMO_lambda_8a4aac9b_helper_func_cdecl(void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_TESObjectARMO_lambda_8a4aac9b_helper_func_cdecl
@@ -3576,10 +3576,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool TESObjectARMO_lambda_174d3e14_operator_call(void* context, ManagedObject* const& object)
+bool TESObjectARMO_lambda_174d3e14_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -3643,9 +3643,9 @@ struct ConditionVisitor {
 };
 
 // Records which group the entry is in and runs its handler when it matches the mode.
-uint32_t TESObjectARMO_lambda_f58185c5_operator_call(ConditionVisitor* visitor, ConditionEntry* entry) {
+uint32_t TESObjectARMO_lambda_f58185c5_operator_call(ConditionVisitor* visitor, ConditionEntry* arProp) {
     if (*visitor->mode != 3) {
-        uint32_t group = (entry->flags >> 11) & 3;
+        uint32_t group = (arProp->flags >> 11) & 3;
         if (group == 1) {
             *visitor->sawFirst = true;
         } else if (group == 2) {
@@ -3653,16 +3653,16 @@ uint32_t TESObjectARMO_lambda_f58185c5_operator_call(ConditionVisitor* visitor, 
         }
     }
     int32_t mode = *visitor->mode;
-    if (mode == 3 || static_cast<int32_t>((entry->flags >> 11) & 3) == mode) {
+    if (mode == 3 || static_cast<int32_t>((arProp->flags >> 11) & 3) == mode) {
         uint8_t flag = *visitor->flag;
         TESForm* form = *visitor->form;
         HandlerArgs* args = visitor->args;
         if (!form || form->subType == 0 || form->subType == 0x1d) {
-            uint32_t index = entry->flags & 0x7ff;
+            uint32_t index = arProp->flags & 0x7ff;
             if (index < 14) {
                 ConditionHandler handler = BGSMod_Property_Bridge_TESObjectARMO_InstanceData_PropertyA[index].handler;
                 if (handler) {
-                    handler(*args->first, entry, *args->second, flag);
+                    handler(*args->first, arProp, *args->second, flag);
                 }
             }
         }
@@ -3797,26 +3797,26 @@ struct WorkRequest
 
 extern void BGSMod_Container_ForEachPropertyMod_lambda_f58185c5(WorkSection* section, void* context);
 
-int TESObjectARMO_lambda_42a667ec_operator_call(WorkerContext* context, WorkItem* item, WorkRequest* request)
+int TESObjectARMO_lambda_42a667ec_operator_call(WorkerContext* context, WorkItem* arMod, WorkRequest* arData)
 {
-    if (request->skip)
+    if (arData->skip)
         return 1;
 
     if (*context->active)
     {
-        const bool selected = ((item->flags >> 7) & 1) != 0;
+        const bool selected = ((arMod->flags >> 7) & 1) != 0;
         if (selected)
             return 1;
     }
 
-    uint8_t priority = request->priority;
+    uint8_t priority = arData->priority;
     WorkState* state = context->state;
-    if (*state->inUse && item->ownerId != *state->ownerId)
+    if (*state->inUse && arMod->ownerId != *state->ownerId)
         return 1;
 
-    *state->current = item;
+    *state->current = arMod;
     *state->state = priority;
-    BGSMod_Container_ForEachPropertyMod_lambda_f58185c5(&item->section, state->context);
+    BGSMod_Container_ForEachPropertyMod_lambda_f58185c5(&arMod->section, state->context);
     *state->current = 0;
     *state->state = 1;
     return 1;
@@ -3874,12 +3874,12 @@ struct EntryVisitor
     int TESObjectARMO_lambda_aed367fd_operator_call(const Entry* entry);
 };
 
-int EntryVisitor::TESObjectARMO_lambda_aed367fd_operator_call(const Entry* entry)
+int EntryVisitor::TESObjectARMO_lambda_aed367fd_operator_call(const Entry* arData)
 {
     int result = 1;
-    TESForm* form = BGSObjectInstanceExtra_GetModFromID(entry->formID);
+    TESForm* form = BGSObjectInstanceExtra_GetModFromID(arData->formID);
     if (form)
-        result = context->Visit(form, entry);
+        result = context->Visit(form, arData);
     return result;
 }
 }   // namespace ns_TESObjectARMO_lambda_aed367fd_operator_call
@@ -3889,11 +3889,11 @@ namespace ns_TESObjectARMO_lambda_714ba34b_operator_call {
 void* BGSObjectInstanceExtra_GetModFromID(uint32_t value);
 int TESObjectARMO_lambda_42a667ec_operator_call(void* object, void* found, uint32_t* source);
 
-int TESObjectARMO_lambda_714ba34b_operator_call(void** object, uint32_t* source)
+int TESObjectARMO_lambda_714ba34b_operator_call(void** object, uint32_t* arData)
 {
-    void* found = BGSObjectInstanceExtra_GetModFromID(*source);
+    void* found = BGSObjectInstanceExtra_GetModFromID(*arData);
     if (found != NULL)
-        return TESObjectARMO_lambda_42a667ec_operator_call(*object, found, source);
+        return TESObjectARMO_lambda_42a667ec_operator_call(*object, found, arData);
     return 1;
 }
 }   // namespace ns_TESObjectARMO_lambda_714ba34b_operator_call
@@ -3903,9 +3903,9 @@ namespace ns_BGSMod_Property_Mod_Apply_unsigned_short {
 extern "C" int BGSMod_Property_Mod_StepValue_int(void* object, uint32_t value, uint32_t other, bool flag);
 
 // src: reasoned name — recomputes a 16-bit coordinate from the object grid state.
-void BGSMod_Property_Mod_Apply_unsigned_short(void* object, uint16_t* value, uint16_t* other, bool flag)
+void BGSMod_Property_Mod_Apply_unsigned_short(void* object, uint16_t* arData, uint16_t* arBaseData, bool acRank)
 {
-    *value = (uint16_t)BGSMod_Property_Mod_StepValue_int(object, *value, *other, flag);
+    *arData = (uint16_t)BGSMod_Property_Mod_StepValue_int(object, *arData, *arBaseData, acRank);
 }
 }   // namespace ns_BGSMod_Property_Mod_Apply_unsigned_short
 
@@ -3926,11 +3926,11 @@ struct Arg1
 
 unsigned int BGSMod_Property_Mod_StepValue_int(unsigned __int64, unsigned int, unsigned int);
 
-void BGSMod_Property_Mod_Apply_int(unsigned __int64 auiArg0, Arg1* apArg1, Arg2* apArg2)
+void BGSMod_Property_Mod_Apply_int(unsigned __int64 auiArg0, Arg1* arData, Arg2* arBaseData)
 {
-	unsigned int r0 = BGSMod_Property_Mod_StepValue_int(auiArg0, apArg1->u0, apArg2->u0);
+	unsigned int r0 = BGSMod_Property_Mod_StepValue_int(auiArg0, arData->u0, arBaseData->u0);
 	unsigned __int64 v0 = r0;
-	apArg1->u0 = (unsigned int)v0;
+	arData->u0 = (unsigned int)v0;
 }
 }   // namespace ns_BGSMod_Property_Mod_Apply_int
 
@@ -4035,24 +4035,24 @@ public:
 
 // Copies the items of source into target, reusing target's items first and adding the rest; false when target
 // cannot be grown.
-bool BSTArray_CopyTo_BGSMaterialSwap(const Unknown_Array* source, Unknown_Array* target)
+bool BSTArray_CopyTo_BGSMaterialSwap(const Unknown_Array* source, Unknown_Array* arDestArray)
 {
     bool result = true;
-    if (target->size >= source->size) {
+    if (arDestArray->size >= source->size) {
         uint32_t i = 0;
         for (auto& item : *source) {
-            target->Data()[i++] = item;
+            arDestArray->Data()[i++] = item;
         }
-        target->BSTArray_BGSMaterialSwap_BSTArrayHeapAllocator_SetSize(source->size);
-    } else if (target->capacity >= source->size || target->Reserve(source->size)) {
+        arDestArray->BSTArray_BGSMaterialSwap_BSTArrayHeapAllocator_SetSize(source->size);
+    } else if (arDestArray->capacity >= source->size || arDestArray->Reserve(source->size)) {
         uint32_t i = 0;
-        uint32_t count = target->size;
+        uint32_t count = arDestArray->size;
         for (auto& item : *source) {
             if (i < count) {
-                target->Data()[i] = item;
+                arDestArray->Data()[i] = item;
                 ++i;
             } else {
-                target->Add(item);
+                arDestArray->Add(item);
             }
         }
     } else {
@@ -4149,24 +4149,24 @@ public:
 
 // Copies the items of source into target, reusing target's items first and adding the rest; false when target
 // cannot be grown.
-bool BSTArray_CopyTo_EnchantmentItem(const Unknown_Array* source, Unknown_Array* target)
+bool BSTArray_CopyTo_EnchantmentItem(const Unknown_Array* source, Unknown_Array* arDestArray)
 {
     bool result = true;
-    if (target->size >= source->size) {
+    if (arDestArray->size >= source->size) {
         uint32_t i = 0;
         for (auto& item : *source) {
-            target->Data()[i++] = item;
+            arDestArray->Data()[i++] = item;
         }
-        target->BSTArray_EnchantmentItem_BSTArrayHeapAllocator_SetSize(source->size);
-    } else if (target->capacity >= source->size || target->Reserve(source->size)) {
+        arDestArray->BSTArray_EnchantmentItem_BSTArrayHeapAllocator_SetSize(source->size);
+    } else if (arDestArray->capacity >= source->size || arDestArray->Reserve(source->size)) {
         uint32_t i = 0;
-        uint32_t count = target->size;
+        uint32_t count = arDestArray->size;
         for (auto& item : *source) {
             if (i < count) {
-                target->Data()[i] = item;
+                arDestArray->Data()[i] = item;
                 ++i;
             } else {
-                target->Add(item);
+                arDestArray->Add(item);
             }
         }
     } else {
@@ -4186,10 +4186,10 @@ struct Holder
 
 void BGSObjectInstanceExtra_ForEachModIndexData_lambda_aed367fd(void* object, Holder** holder);
 
-void BGSObjectInstanceExtra_ForEachAttachmentAndIndex_lambda_60d6435b(void* object, void* value, uint8_t flag)
+void BGSObjectInstanceExtra_ForEachAttachmentAndIndex_lambda_60d6435b(void* object, void* value, uint8_t abIgnoreCollections)
 {
     Holder holder;
-    holder.flagPtr = &flag;
+    holder.flagPtr = &abIgnoreCollections;
     holder.unknown008 = value;
     Holder* holderPtr = &holder;
     BGSObjectInstanceExtra_ForEachModIndexData_lambda_aed367fd(object, &holderPtr);
@@ -4206,10 +4206,10 @@ struct Holder
 
 void BGSObjectInstanceExtra_ForEachModIndexData_lambda_714ba34b(void* object, Holder** holder);
 
-void BGSObjectInstanceExtra_ForEachAttachmentIndexAndRank_lambda_f59740d4(void* object, void* value, uint8_t flag)
+void BGSObjectInstanceExtra_ForEachAttachmentIndexAndRank_lambda_f59740d4(void* object, void* value, uint8_t abIgnoreCollections)
 {
     Holder holder;
-    holder.flagPtr = &flag;
+    holder.flagPtr = &abIgnoreCollections;
     holder.unknown008 = value;
     Holder* holderPtr = &holder;
     BGSObjectInstanceExtra_ForEachModIndexData_lambda_714ba34b(object, &holderPtr);
@@ -4258,10 +4258,10 @@ struct TableOwner {
 
 int TESObjectARMO_lambda_42a667ec_operator_call(void* context, void* record, TableEntry* entry);
 
-void BGSObjectInstanceExtra_ForEachModIndexData_lambda_714ba34b(void* object, void* contextPtr)
+void BGSObjectInstanceExtra_ForEachModIndexData_lambda_714ba34b(void* object, void* arFunctor)
 {
     TableOwner* owner = (TableOwner*)object;
-    void** context = (void**)contextPtr;
+    void** context = (void**)arFunctor;
     RecordTable* table = owner->table;
     if (table == 0)
         return;
@@ -4389,7 +4389,7 @@ struct BGSObjectInstanceExtra
 TESForm* BGSObjectInstanceExtra_GetModFromID(uint32_t formId);
 uint32_t TESObjectARMO_lambda_60d6435b_operator_call(void* result, TESForm* form, uint8_t kind);
 
-void BGSObjectInstanceExtra_ForEachModIndexData_lambda_aed367fd(const BGSObjectInstanceExtra* data, FormFilter* const* filter)
+void BGSObjectInstanceExtra_ForEachModIndexData_lambda_aed367fd(const BGSObjectInstanceExtra* data, FormFilter* const* arFunctor)
 {
     if (data->pValues)
     {
@@ -4402,7 +4402,7 @@ void BGSObjectInstanceExtra_ForEachModIndexData_lambda_aed367fd(const BGSObjectI
             TESForm* form = BGSObjectInstanceExtra_GetModFromID(entry.id);
             if (form)
             {
-                FormFilter* settings = *filter;
+                FormFilter* settings = *arFunctor;
                 if (!entry.skip && (!*settings->excludeFlagged || !form->IsExcluded()))
                 {
                     if (TESObjectARMO_lambda_60d6435b_operator_call(settings->result, form, entry.kind) == 0)
@@ -4423,7 +4423,7 @@ struct TableEntry {
 
 int TESObjectARMO_lambda_f58185c5_operator_call(void* context, TableEntry* entry);
 
-int BGSMod_Container_ForEachPropertyMod_lambda_f58185c5(RecordTable* table, void* context)
+int BGSMod_Container_ForEachPropertyMod_lambda_f58185c5(RecordTable* table, void* arFunctor)
 {
     uint32_t count = 0;
     TableEntry* entries = 0;
@@ -4464,7 +4464,7 @@ scanLoop:
     {
         if (index >= count)
             break;
-        result = TESObjectARMO_lambda_f58185c5_operator_call(context, &entries[index]);
+        result = TESObjectARMO_lambda_f58185c5_operator_call(arFunctor, &entries[index]);
         ++index;
     } while (result == 1);
 
@@ -4495,15 +4495,15 @@ extern TESFile* TESForm_GetFile(TESForm* owner, int index);
 extern void TESForm_AddCompileIndex(uint32_t& id, TESFile* file);
 extern TESForm* TESForm_GetFormByNumericID(uint32_t id);
 
-bool TESForm_InitItemTT_TESObjectARMO(FormReference<TESObjectARMO>& reference, uint32_t& id, TESForm* owner)
+bool TESForm_InitItemTT_TESObjectARMO(FormReference<TESObjectARMO>& apData, uint32_t& auiID, TESForm* apOwner)
 {
     bool resolved = true;
-    id = reference.id;
-    if (id && owner) {
-        TESForm_AddCompileIndex(id, TESForm_GetFile(owner, -1));
-        TESForm* form = TESForm_GetFormByNumericID(id);
-        reference.form = dynamic_cast<TESObjectARMO*>(form);
-        resolved = reference.form != 0;
+    auiID = apData.id;
+    if (auiID && apOwner) {
+        TESForm_AddCompileIndex(auiID, TESForm_GetFile(apOwner, -1));
+        TESForm* form = TESForm_GetFormByNumericID(auiID);
+        apData.form = dynamic_cast<TESObjectARMO*>(form);
+        resolved = apData.form != 0;
     }
     return resolved;
 }
@@ -4720,10 +4720,10 @@ namespace ns_BGSMod_Property_Bridge_Entry_operator_eq_TESObjectARMO {
 // addr: 0x140334d20
 // src: reasoned name — compares a stored name with an optional name, ignoring case.
 
-bool BGSMod_Property_Bridge_Entry_operator_eq_TESObjectARMO(const void *object, const char *name) {
+bool BGSMod_Property_Bridge_Entry_operator_eq_TESObjectARMO(const void *object, const char *apName) {
   const char *stored = *reinterpret_cast<const char *const *>(
       static_cast<const uint8_t *>(object) + 0x10);
-  return (stored && name) ? (_stricmp(stored, name) == 0) : false;
+  return (stored && apName) ? (_stricmp(stored, apName) == 0) : false;
 }
 }   // namespace ns_BGSMod_Property_Bridge_Entry_operator_eq_TESObjectARMO
 
@@ -4737,9 +4737,9 @@ struct Context;
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 
 // Looks the form id up and returns it only if it is a TESObjectARMO.
-TESObjectARMO* TESForm_DefaultFormIDResolver_TESObjectARMO_operator_call(Context* context, const uint32_t* formID)
+TESObjectARMO* TESForm_DefaultFormIDResolver_TESObjectARMO_operator_call(Context* context, const uint32_t* auiID)
 {
-    return dynamic_cast<TESObjectARMO*>(TESForm_GetFormByNumericID(*formID));
+    return dynamic_cast<TESObjectARMO*>(TESForm_GetFormByNumericID(*auiID));
 }
 }   // namespace ns_TESForm_DefaultFormIDResolver_TESObjectARMO_operator_call
 
@@ -4752,10 +4752,10 @@ struct Holder {
     void BGSMod_Property_Bridge_Entry_operator_call_TESObjectARMO(void* a, void* b, void* c, bool d);
 };
 
-void Holder::BGSMod_Property_Bridge_Entry_operator_call_TESObjectARMO(void* a, void* b, void* c, bool d)
+void Holder::BGSMod_Property_Bridge_Entry_operator_call_TESObjectARMO(void* arData, void* arMod, void* apObj, bool acRank)
 {
     if (callback)
-        callback(a, b, c, d);
+        callback(arData, arMod, apObj, acRank);
 }
 }   // namespace ns_BGSMod_Property_Bridge_Entry_operator_call_TESObjectARMO
 
@@ -5032,12 +5032,12 @@ struct TESObjectARMO_ArmorAddonArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Moves item to the end of the array (growing the block when needed); returns its index.
-uint32_t TESObjectARMO_ArmorAddonArray::Add(TESObjectARMO_ArmorAddon&& item)
+uint32_t TESObjectARMO_ArmorAddonArray::Add(TESObjectARMO_ArmorAddon&& amValue)
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(TESObjectARMO_ArmorAddon));
-    new (&static_cast<TESObjectARMO_ArmorAddon*>(data)[index]) TESObjectARMO_ArmorAddon(item);
+    new (&static_cast<TESObjectARMO_ArmorAddon*>(data)[index]) TESObjectARMO_ArmorAddon(amValue);
     return index;
 }
 }   // namespace ns_BSTArray_TESObjectARMO_ArmorAddon_BSTArrayHeapAllocator_Add
@@ -5057,12 +5057,12 @@ struct PairEntryArray : BSTArrayHeapAllocator, BSTArrayBase
 };
 
 // Appends a copy of the element and hands back its index, or -1 when the array could not grow.
-uint32_t BSTArray_TESObjectARMO_ArmorAddon_BSTArrayHeapAllocator_Add(PairEntryArray* array, const ArmorAddon& value)
+uint32_t BSTArray_TESObjectARMO_ArmorAddon_BSTArrayHeapAllocator_Add(PairEntryArray* array, const ArmorAddon& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
-    const uint32_t index = array->AddUninitialized(allocator, array->capacity, sizeof(value));
+    const uint32_t index = array->AddUninitialized(allocator, array->capacity, sizeof(aValue));
     if (index != uint32_t(-1))
-        ::new (static_cast<ArmorAddon*>(array->data) + index) ArmorAddon(value);
+        ::new (static_cast<ArmorAddon*>(array->data) + index) ArmorAddon(aValue);
     return index;
 }
 }   // namespace ns_BSTArray_TESObjectARMO_ArmorAddon_BSTArrayHeapAllocator_Add_2
@@ -5118,14 +5118,14 @@ struct ArgList
 
 extern "C" void BGSObjectInstanceExtra_ForEachObjectModPropertyModAndRank_lambda_cf880af0(void* context, ArgList* args, void* value, bool flag);
 
-void BGSMod_Property_Bridge_TESObjectARMO_InstanceData_ApplyMods(void* owner, Object* object, void* context, void* value)
+void BGSMod_Property_Bridge_TESObjectARMO_InstanceData_ApplyMods(void* owner, Object* apData, void* arExtra, void* apObj)
 {
     ArgList args;
-    args.unknown000 = &object;
-    args.unknown008 = &value;
-    BGSObjectInstanceExtra_ForEachObjectModPropertyModAndRank_lambda_cf880af0(context, &args, value, true);
-    if (object != 0)
-        object->unknown090(value);
+    args.unknown000 = &apData;
+    args.unknown008 = &apObj;
+    BGSObjectInstanceExtra_ForEachObjectModPropertyModAndRank_lambda_cf880af0(arExtra, &args, apObj, true);
+    if (apData != 0)
+        apData->unknown090(apObj);
 }
 }   // namespace ns_BGSMod_Property_Bridge_TESObjectARMO_InstanceData_ApplyMods_BGSObjectInstanceExtra
 
@@ -5234,10 +5234,10 @@ struct TESObjectARMO_ArmorAddonArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void TESObjectARMO_ArmorAddonArray::Clear(bool freeMemory)
+void TESObjectARMO_ArmorAddonArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -5544,9 +5544,9 @@ struct TableReader
 };
 
 // The float of the given table entry, or 1.0 when the entry has none.
-float TableReader::BGSMod_Property_Bridge_GetPropertyDisplayScale_TESObjectARMO(uint32_t a_index) const
+float TableReader::BGSMod_Property_Bridge_GetPropertyDisplayScale_TESObjectARMO(uint32_t auiIndex) const
 {
-	return BGSMod_Property_Bridge_TESObjectARMO_InstanceData_PropertyA[a_index].GetFloat();
+	return BGSMod_Property_Bridge_TESObjectARMO_InstanceData_PropertyA[auiIndex].GetFloat();
 }
 }   // namespace ns_BGSMod_Property_Bridge_GetPropertyDisplayScale_TESObjectARMO
 
@@ -5560,9 +5560,9 @@ struct Entry
 
 extern Entry BGSMod_Property_Bridge_TESObjectARMO_InstanceData_PropertyA_0_bHigherIsBad[];
 
-uint8_t BGSMod_Property_Bridge_TESObjectARMO_InstanceData_GetPropertyHigherIsBad(void* object, uint32_t index)
+uint8_t BGSMod_Property_Bridge_TESObjectARMO_InstanceData_GetPropertyHigherIsBad(void* object, uint32_t auiIndex)
 {
-    return BGSMod_Property_Bridge_TESObjectARMO_InstanceData_PropertyA_0_bHigherIsBad[index].unknown000;
+    return BGSMod_Property_Bridge_TESObjectARMO_InstanceData_PropertyA_0_bHigherIsBad[auiIndex].unknown000;
 }
 }   // namespace ns_BGSMod_Property_Bridge_TESObjectARMO_InstanceData_GetPropertyHigherIsBad
 
@@ -5613,8 +5613,8 @@ extern "C" {
     extern const void* BGSMod_Property_Bridge_TESObjectARMO_InstanceData_PropertyA_0_pName[];
 }
 
-void* BGSMod_Property_Bridge_TESObjectARMO_InstanceData_GetPropertyName(void* unused_rcx, uint32_t index) {
-    uint64_t offset = (uint64_t)index * 3;
+void* BGSMod_Property_Bridge_TESObjectARMO_InstanceData_GetPropertyName(void* unused_rcx, uint32_t auiIndex) {
+    uint64_t offset = (uint64_t)auiIndex * 3;
     offset <<= 1;
     return (void*)BGSMod_Property_Bridge_TESObjectARMO_InstanceData_PropertyA_0_pName[offset];
 }
@@ -5667,9 +5667,9 @@ public:
 // src: PC_PDB_2019 0x140335780
 template <>
 bool Bridge<TESObjectARMO::InstanceData>::GetPropertyValue(
-    unsigned int auiIndex, const TBO_InstanceData& instance, Filter::Value& value) const
+    unsigned int auiIndex, const TBO_InstanceData& arData, Filter::Value& arDest) const
 {
-    return ReadProperty<&PropertyEntry::get>(BGSMod_Property_Bridge_TESObjectARMO_InstanceData_PropertyA[auiIndex], instance, value);
+    return ReadProperty<&PropertyEntry::get>(BGSMod_Property_Bridge_TESObjectARMO_InstanceData_PropertyA[auiIndex], arData, arDest);
 }
 }
 }
@@ -5714,12 +5714,12 @@ struct TESObjectARMO_ArmorAddonArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void TESObjectARMO_ArmorAddonArray::BSTArray_TESObjectARMO_ArmorAddon_BSTArrayHeapAllocator_RemoveFast(uint32_t index, uint32_t count)
+void TESObjectARMO_ArmorAddonArray::BSTArray_TESObjectARMO_ArmorAddon_BSTArrayHeapAllocator_RemoveFast(uint32_t aiIndex, uint32_t aiHowMany)
 {
-    uint32_t remaining = size - index - count;
-    uint32_t moveCount = remaining < count ? remaining : count;
-    MoveItems(data, index, size - moveCount, moveCount, 16  /* sizeof(TESObjectARMO::ArmorAddon) */);
-    size -= count;
+    uint32_t remaining = size - aiIndex - aiHowMany;
+    uint32_t moveCount = remaining < aiHowMany ? remaining : aiHowMany;
+    MoveItems(data, aiIndex, size - moveCount, moveCount, 16  /* sizeof(TESObjectARMO::ArmorAddon) */);
+    size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_TESObjectARMO_ArmorAddon_BSTArrayHeapAllocator_RemoveFast
 
@@ -5734,11 +5734,11 @@ public:
 void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
 
 // Resizes to the count, growing through the allocator.
-void Array::BSTArray_BGSMaterialSwap_BSTArrayHeapAllocator_SetAllocSize(uint32_t count)
+void Array::BSTArray_BGSMaterialSwap_BSTArrayHeapAllocator_SetAllocSize(uint32_t aiAllocSize)
 {
     uint32_t oldCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, count, 8);
+    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 8);
 }
 }   // namespace ns_BSTArray_BGSMaterialSwap_BSTArrayHeapAllocator_SetAllocSize
 
@@ -5753,11 +5753,11 @@ public:
 void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
 
 // Resizes to the count, growing through the allocator.
-void Array::BSTArray_EnchantmentItem_BSTArrayHeapAllocator_SetAllocSize(uint32_t count)
+void Array::BSTArray_EnchantmentItem_BSTArrayHeapAllocator_SetAllocSize(uint32_t aiAllocSize)
 {
     uint32_t oldCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, count, 8);
+    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 8);
 }
 }   // namespace ns_BSTArray_EnchantmentItem_BSTArrayHeapAllocator_SetAllocSize
 
@@ -5773,24 +5773,24 @@ struct PointerArray {
 };
 
 // Sets the element count, growing the block when needed.
-bool BSTArray_BGSMaterialSwap_BSTArrayHeapAllocator_SetSize(PointerArray* array, uint32_t count)
+bool BSTArray_BGSMaterialSwap_BSTArrayHeapAllocator_SetSize(PointerArray* array, uint32_t aiNewSize)
 {
     bool ok = true;
-    if (count == 0) {
+    if (aiNewSize == 0) {
         if (array->allocator.data) {
             array->base.size = 0;
         }
-    } else if (count == array->base.size) {
+    } else if (aiNewSize == array->base.size) {
         ok = true;
-    } else if (count > array->allocator.capacity) {
+    } else if (aiNewSize > array->allocator.capacity) {
         if (array->allocator.capacity == 0) {
-            ok = BSTArrayHeapAllocator_Allocate(&array->allocator, count, 8);
+            ok = BSTArrayHeapAllocator_Allocate(&array->allocator, aiNewSize, 8);
         } else {
-            ok = BSTArrayHeapAllocator_Reallocate(&array->allocator, count, array->base.size, 0, 0, 8);
+            ok = BSTArrayHeapAllocator_Reallocate(&array->allocator, aiNewSize, array->base.size, 0, 0, 8);
         }
     }
     if (ok) {
-        array->base.size = count;
+        array->base.size = aiNewSize;
     }
     return ok;
 }
@@ -5808,24 +5808,24 @@ struct PointerArray {
 };
 
 // Sets the element count, growing the block when needed.
-bool BSTArray_EnchantmentItem_BSTArrayHeapAllocator_SetSize(PointerArray* array, uint32_t count)
+bool BSTArray_EnchantmentItem_BSTArrayHeapAllocator_SetSize(PointerArray* array, uint32_t aiNewSize)
 {
     bool ok = true;
-    if (count == 0) {
+    if (aiNewSize == 0) {
         if (array->allocator.data) {
             array->base.size = 0;
         }
-    } else if (count == array->base.size) {
+    } else if (aiNewSize == array->base.size) {
         ok = true;
-    } else if (count > array->allocator.capacity) {
+    } else if (aiNewSize > array->allocator.capacity) {
         if (array->allocator.capacity == 0) {
-            ok = BSTArrayHeapAllocator_Allocate(&array->allocator, count, 8);
+            ok = BSTArrayHeapAllocator_Allocate(&array->allocator, aiNewSize, 8);
         } else {
-            ok = BSTArrayHeapAllocator_Reallocate(&array->allocator, count, array->base.size, 0, 0, 8);
+            ok = BSTArrayHeapAllocator_Reallocate(&array->allocator, aiNewSize, array->base.size, 0, 0, 8);
         }
     }
     if (ok) {
-        array->base.size = count;
+        array->base.size = aiNewSize;
     }
     return ok;
 }

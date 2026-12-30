@@ -572,10 +572,10 @@ public:
   hkHandlePtr m_attachment;    // 0xb8
   hkbAttachmentModifier(hkFinishLoadedObjectFlag f);
 };
-hkbAttachmentModifier::hkbAttachmentModifier(hkFinishLoadedObjectFlag f)
-  : hkbModifier(f)
+hkbAttachmentModifier::hkbAttachmentModifier(hkFinishLoadedObjectFlag flag)
+  : hkbModifier(flag)
 {
-  if (f.m_finishing) m_flagByte = 0x40;
+  if (flag.m_finishing) m_flagByte = 0x40;
 }
 }   // namespace ns_hkbAttachmentModifier_ctor_hkFinishLoadedObjectFlag
 
@@ -640,10 +640,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkbAttachmentModifier_operator_new(unsigned long long value)
+void hkbAttachmentModifier_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkbAttachmentModifier_operator_new
 
@@ -670,10 +670,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkbAttachmentSetup_operator_new_hkbAttachmentModifier(unsigned long long value)
+void hkbAttachmentSetup_operator_new_hkbAttachmentModifier(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkbAttachmentSetup_operator_new_hkbAttachmentModifier
 
@@ -762,16 +762,16 @@ struct StackObj20
 
 void hkbContext_sendEventToCharacter(void*, void*, void*, void*);
 
-void hkbAttachmentModifier_sendEventToCharacter(hkbAttachmentModifier* apArg1, void* apArg2, const hkbEventProperty& apArg3, hkbSymbolIdMap* apArg4, hkbCharacter* apArg5)
+void hkbAttachmentModifier_sendEventToCharacter(hkbAttachmentModifier* apArg1, void* context, const hkbEventProperty& ep, hkbSymbolIdMap* eventIdMap, hkbCharacter* character)
 {
     StackObj20 tmp;
-    if (apArg3.m_id != -1 && apArg5 != 0)
+    if (ep.m_id != -1 && character != 0)
     {
-        void* value = apArg3.m_payload;
-        tmp.m0 = apArg3.m_id;
+        void* value = ep.m_payload;
+        tmp.m0 = ep.m_id;
         tmp.m10 = 0;
         tmp.m8 = value;
-        hkbContext_sendEventToCharacter(apArg2, &tmp, apArg5, apArg4);
+        hkbContext_sendEventToCharacter(context, &tmp, character, eventIdMap);
     }
 }
 }   // namespace ns_hkbAttachmentModifier_sendEventToCharacter

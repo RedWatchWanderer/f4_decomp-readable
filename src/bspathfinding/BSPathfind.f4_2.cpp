@@ -108,19 +108,19 @@ public:
 
 namespace BSPathingLockDataUtils {
 // src: PC_PDB_2019 0x14248c440
-bool CanActorOpenClosedDoorsOnNavmeshTriangle(BSNavmesh& navmesh, unsigned short triangle,
-    const BSTSmartPointer<BSPathingLockData>& lockData, float& cost)
+bool CanActorOpenClosedDoorsOnNavmeshTriangle(BSNavmesh& arNavmesh, unsigned short ausTriangle,
+    const BSTSmartPointer<BSPathingLockData>& lockData, float& arfOutCost)
 {
     bool canOpen = static_cast<bool>(lockData);
     if (canOpen) {
-        BSScrapArray<PathingDoorPtr> doors;
-        if (navmesh.GetClosedDoorInfoForTriangle(triangle, doors)) {
-            for (unsigned int i = 0; canOpen && i < doors.size; ++i) {
+        BSScrapArray<PathingDoorPtr> closedDoorsA;
+        if (arNavmesh.GetClosedDoorInfoForTriangle(ausTriangle, closedDoorsA)) {
+            for (unsigned int i = 0; canOpen && i < closedDoorsA.size; ++i) {
                 const BSPathingLockData* actorLock = lockData.get();
-                const PathingDoorPtr* doorData = doors.GetData();
+                const PathingDoorPtr* doorData = closedDoorsA.GetData();
                 float doorCost = 0.0f;
                 canOpen = actorLock->CanTraverse(doorData[i], doorCost);
-                cost += doorCost;
+                arfOutCost += doorCost;
             }
         }
     }
@@ -299,10 +299,10 @@ bool BSPathingSystem::BSPathing_CheckLineOfSight_NiPoint3(BSPathingLocation& aSt
             startLoc.position = aStartLocation.Location;
             RayCast rayCast = { &startLoc, &aGoalLocation };
             NavmeshKeepArray keepMeshes;
-            TraverseAdapter traverseAdapter = { &keepMeshes };
-            FindMatchingEdgeFunctor findMatchingEdgeFunctor = { apFilter };
+            TraverseAdapter findMatchingEdgeFunctor = { &keepMeshes };
+            FindMatchingEdgeFunctor traverseAdapter = { apFilter };
             NavmeshTriangleLocation hitLoc;
-            clear = BSNavmeshRaycast_Cast_FindMatchingEdgeFunctorKeepSmartPointers_CheckLineOfSightFilterAdapter(&rayCast, &traverseAdapter, &findMatchingEdgeFunctor, &hitLoc);
+            clear = BSNavmeshRaycast_Cast_FindMatchingEdgeFunctorKeepSmartPointers_CheckLineOfSightFilterAdapter(&rayCast, &findMatchingEdgeFunctor, &traverseAdapter, &hitLoc);
             if (apReturnIntersectionLocation) {
                 BSPathingLocation endLoc;
                 BSPathingLocation_operator_assign(apReturnIntersectionLocation, BSPathingLocation_ctor_ushort(&endLoc, hitLoc.position, BSNavmesh_QNavmeshInfo(hitLoc.navmesh), hitLoc.triangle));
@@ -403,14 +403,14 @@ public:
 };
 
 // src: PC_PDB_2019 0x1424929c0
-bool BSPathing::PiecewiseSmoothPath(BSPathingRequest& request, BSPathingSolution& solution,
-                                    IPathSmootherRayCast& rayCast, const NiPoint3& start, const NiPoint3& goal,
-                                    BSScrapArray<BSFastNavmeshEdgeHandle>& segmentEdges,
-                                    const BSScrapArray<BSFastNavmeshTriLocation>& triangles,
-                                    const BSScrapArray<BSFastNavmeshEdgeHandle>& edges) const
+bool BSPathing::PiecewiseSmoothPath(BSPathingRequest& arRequest, BSPathingSolution& arSolution,
+                                    IPathSmootherRayCast& arPreferredRayCast, const NiPoint3& arStartLocation, const NiPoint3& arGoalLocation,
+                                    BSScrapArray<BSFastNavmeshEdgeHandle>& arBadNodes,
+                                    const BSScrapArray<BSFastNavmeshTriLocation>& arNodes,
+                                    const BSScrapArray<BSFastNavmeshEdgeHandle>& arLinks) const
 {
-    TrianglePathWaterAndLedgeSplitter splitter(request, request.GetActorRadius());
-    return PiecewiseSmoothPath(request, solution, rayCast, splitter, start, goal, segmentEdges, triangles, edges);
+    TrianglePathWaterAndLedgeSplitter splitter(arRequest, arRequest.GetActorRadius());
+    return PiecewiseSmoothPath(arRequest, arSolution, arPreferredRayCast, splitter, arStartLocation, arGoalLocation, arBadNodes, arNodes, arLinks);
 }
 }   // namespace ns_BSPathing_PiecewiseSmoothPath_IPathSmootherRayCast_BSPathfind_2
 

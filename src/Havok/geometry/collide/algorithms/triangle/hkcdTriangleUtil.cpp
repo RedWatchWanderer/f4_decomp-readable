@@ -26,18 +26,18 @@ inline hkQuadFloat32 refinedReciprocal(hkQuadFloat32 value)
 namespace hkcdTriangleUtil {
 
 // src: PC_PDB_2019 0x1416a2c50
-void calcBarycentricCoordinates(const hkVector4f& point, const hkVector4f& a,
-                                const hkVector4f& b, const hkVector4f& c,
-                                hkVector4f& coordinates)
+void calcBarycentricCoordinates(const hkVector4f& vP, const hkVector4f& vA,
+                                const hkVector4f& vB, const hkVector4f& vC,
+                                hkVector4f& result)
 {
     hkVector4f ab, ac, normal, pa, pb, pc;
-    ab.setSub(b, a);
-    ac.setSub(c, a);
+    ab.setSub(vB, vA);
+    ac.setSub(vC, vA);
     normal.setCross(ab, ac);
 
-    pa.setSub(a, point);
-    pb.setSub(b, point);
-    pc.setSub(c, point);
+    pa.setSub(vA, vP);
+    pb.setSub(vB, vP);
+    pc.setSub(vC, vP);
 
     hkVector4f pcCross, paCross, pbCross, areas;
     hkVector4fUtil::cross_3vs1(pc, pa, pb, normal, pcCross, paCross, pbCross);
@@ -45,15 +45,15 @@ void calcBarycentricCoordinates(const hkVector4f& point, const hkVector4f& a,
     const hkSimdFloat32 total = areas.horizontalAdd<3>();
     if (total.isNotEqualZero()) {
         const hkSimdFloat32 inverse = hkSimdFloat32::convert(refinedReciprocal(total.m_real));
-        coordinates.setMul(inverse, areas);
+        result.setMul(inverse, areas);
     } else {
         // Project onto the longest edge of a degenerate triangle.
         hkVector4f bc, ca, ap, bp, cp;
-        bc.setSub(c, b);
-        ca.setSub(a, c);
-        ap.setSub(point, a);
-        bp.setSub(point, b);
-        cp.setSub(point, c);
+        bc.setSub(vC, vB);
+        ca.setSub(vA, vC);
+        ap.setSub(vP, vA);
+        bp.setSub(vP, vB);
+        cp.setSub(vP, vC);
 
         hkVector4f projections, lengthsSquared;
         hkVector4fUtil::dot3_3vs3(ap, ab, bp, bc, cp, ca, projections);
@@ -78,13 +78,13 @@ void calcBarycentricCoordinates(const hkVector4f& point, const hkVector4f& a,
         hkVector4f yz, zx;
         yz.setPermutation<hkVectorPermutation::ZXYZ>(fractions);
         zx.setPermutation<hkVectorPermutation::YZXZ>(lastEdge);
-        hkIntVector edgeCoordinates[3];
-        edgeCoordinates[2].loadAsFloat32BitRepresentation(zx);
-        edgeCoordinates[1].loadAsFloat32BitRepresentation(yz);
-        edgeCoordinates[0].loadAsFloat32BitRepresentation(complements);
+        hkIntVector bary[3];
+        bary[2].loadAsFloat32BitRepresentation(zx);
+        bary[1].loadAsFloat32BitRepresentation(yz);
+        bary[0].loadAsFloat32BitRepresentation(complements);
         hkVector4f edgeWeights;
-        edgeCoordinates[edge].storeAsFloat32BitRepresentation(edgeWeights);
-        coordinates.setSelect(longest.greaterZero(), edgeWeights, zero);
+        bary[edge].storeAsFloat32BitRepresentation(edgeWeights);
+        result.setSelect(longest.greaterZero(), edgeWeights, zero);
     }
 }
 

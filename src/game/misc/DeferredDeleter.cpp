@@ -36,10 +36,10 @@ namespace ns_DeferredDeleter_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool DeferredDeleter_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
+bool DeferredDeleter_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_DeferredDeleter_lambda_3917b636_operator_call
@@ -67,9 +67,9 @@ struct AssetManager
 extern AssetManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(AssetRegistry* registry, Asset* asset);
 
-bool DeferredDeleter_lambda_4b841932_operator_call(const void*, Asset* const& entry)
+bool DeferredDeleter_lambda_4b841932_operator_call(const void*, Asset* const& aHandle)
 {
-    Asset* asset = entry;
+    Asset* asset = aHandle;
     AssetManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     const uint32_t kind = asset->referenceState & 0x70000000u;
     if (kind == 0x10000000u || kind == 0x20000000u)
@@ -215,22 +215,22 @@ void* IDDQueueCollection_AddToQueue_BSPointerHandle(void*, Object3*, void*);
 unsigned char Actor_IsUnique(void*);
 void* BSPreCulledObjects_UpdateIDto3DMap(int, int);
 
-void DeferredDeleter_Add_BSPointerHandle(void* apArg1)
+void DeferredDeleter_Add_BSPointerHandle(void* ahRef)
 {
-    Object* tmp;
+    Object* spref;
     int tmp2;
-    tmp = 0;
-    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(apArg1, &tmp);
+    spref = 0;
+    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(ahRef, &spref);
     void* value22 = 0;
-    void* value23 = tmp;
-    if (tmp != 0)
+    void* value23 = spref;
+    if (spref != 0)
     {
         void* value17 = 0;
-        Object5* value18 = (Object5*)tmp;
-        if (tmp->m14 != 0)
+        Object5* value18 = (Object5*)spref;
+        if (spref->m14 != 0)
         {
-            Object2* value2 = (Object2*)tmp;
-            ExtraDataList_CleanUpLinkedRefs(tmp->m100, tmp, 1);
+            Object2* value2 = (Object2*)spref;
+            ExtraDataList_CleanUpLinkedRefs(spref->m100, spref, 1);
             TESObjectREFR_CleanUpNewSpecialRef(value2);
             if (value2->mf0 != 0)
             {
@@ -254,7 +254,7 @@ void DeferredDeleter_Add_BSPointerHandle(void* apArg1)
             {
                 TESObjectREFR_Events_SendFormDeleteEvent(value2->m14);
             }
-            BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_Destroy_TESDataHandler(apArg1);
+            BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_Destroy_TESDataHandler(ahRef);
             TESForm_RemoveFromDataStructures(value2);
             value2->vf65(0, 1);
             Object4* value14 = BSTSingletonSDMBase_pinstanceS_DDQueueCollection;
@@ -284,9 +284,9 @@ class TESBoundObject;
 extern void* BSTSingletonSDMBase_pinstanceS_DDQueueCollection;
 void DDQueueCollection_Add_TESBoundObject(void*, void*);
 
-void DeferredDeleter_Add_TESBoundObject(TESBoundObject* apArg1)
+void DeferredDeleter_Add_TESBoundObject(TESBoundObject* apObject)
 {
-    DDQueueCollection_Add_TESBoundObject(BSTSingletonSDMBase_pinstanceS_DDQueueCollection, apArg1);
+    DDQueueCollection_Add_TESBoundObject(BSTSingletonSDMBase_pinstanceS_DDQueueCollection, apObject);
 }
 }   // namespace ns_DeferredDeleter_Add_TESBoundObject
 
@@ -308,11 +308,11 @@ extern uint64_t BSTSingletonSDMBase_pinstanceS_AnimationQueuePolicy;
 
 void IDDQueueCollection_AddToQueue_BSAnimationGraphManager(uint8_t* field, Object* object, uint64_t value);
 
-void DeferredDeleter_Add_BSAnimationGraphManager(Object* object)
+void DeferredDeleter_Add_BSAnimationGraphManager(Object* aspAnimGraph)
 {
-    if (object->unknown000 == 0)
+    if (aspAnimGraph->unknown000 == 0)
         return;
-    IDDQueueCollection_AddToQueue_BSAnimationGraphManager(&BSTSingletonSDMBase_pinstanceS_DDQueueCollection->unknown008, object, BSTSingletonSDMBase_pinstanceS_AnimationQueuePolicy);
+    IDDQueueCollection_AddToQueue_BSAnimationGraphManager(&BSTSingletonSDMBase_pinstanceS_DDQueueCollection->unknown008, aspAnimGraph, BSTSingletonSDMBase_pinstanceS_AnimationQueuePolicy);
 }
 }   // namespace ns_DeferredDeleter_Add_BSAnimationGraphManager
 
@@ -324,13 +324,13 @@ extern "C" {
     extern void IDDQueueCollection_AddToQueue_NiAVObject(uint64_t rcx, uint64_t rdx, uint64_t r8);
 }
 
-void DeferredDeleter_Add_NiAVObject(void* rcx) {
-    if (*(uint64_t*)rcx != 0) {
+void DeferredDeleter_Add_NiAVObject(void* aspActor3D) {
+    if (*(uint64_t*)aspActor3D != 0) {
         uint64_t base = BSTSingletonSDMBase_pinstanceS_DDQueueCollection;
         uint64_t r8 = BSTSingletonSDMBase_pinstanceS_Actor3DQueuePolicy;
         uint64_t target_rcx = base + 8;
 
-        IDDQueueCollection_AddToQueue_NiAVObject(target_rcx, (uint64_t)rcx, r8);
+        IDDQueueCollection_AddToQueue_NiAVObject(target_rcx, (uint64_t)aspActor3D, r8);
     }
 }
 }   // namespace ns_DeferredDeleter_Add_NiAVObject
@@ -343,13 +343,13 @@ extern "C" {
     extern void IDDQueueCollection_AddToQueue_BSTempEffect(uint64_t rcx, uint64_t rdx, uint64_t r8);
 }
 
-void DeferredDeleter_Add_BSTempEffect(void* rcx) {
-    if (*(uint64_t*)rcx != 0) {
+void DeferredDeleter_Add_BSTempEffect(void* aspEffect) {
+    if (*(uint64_t*)aspEffect != 0) {
         uint64_t base = BSTSingletonSDMBase_pinstanceS_DDQueueCollection;
         uint64_t r8 = BSTSingletonSDMBase_pinstanceS_TempEffectQueuePolicy;
         uint64_t target_rcx = base + 8;
 
-        IDDQueueCollection_AddToQueue_BSTempEffect(target_rcx, (uint64_t)rcx, r8);
+        IDDQueueCollection_AddToQueue_BSTempEffect(target_rcx, (uint64_t)aspEffect, r8);
     }
 }
 }   // namespace ns_DeferredDeleter_Add_BSTempEffect
@@ -362,13 +362,13 @@ extern "C" {
     extern void IDDQueueCollection_AddToQueue_BipedAnim(uint64_t rcx, uint64_t rdx, uint64_t r8);
 }
 
-void DeferredDeleter_Add_BipedAnim(void* rcx) {
-    if (*(uint64_t*)rcx != 0) {
+void DeferredDeleter_Add_BipedAnim(void* aspBiped) {
+    if (*(uint64_t*)aspBiped != 0) {
         uint64_t base = BSTSingletonSDMBase_pinstanceS_DDQueueCollection;
         uint64_t r8 = BSTSingletonSDMBase_pinstanceS_BipedAnimQueuePolicy;
         uint64_t target_rcx = base + 8;
 
-        IDDQueueCollection_AddToQueue_BipedAnim(target_rcx, (uint64_t)rcx, r8);
+        IDDQueueCollection_AddToQueue_BipedAnim(target_rcx, (uint64_t)aspBiped, r8);
     }
 }
 }   // namespace ns_DeferredDeleter_Add_BipedAnim
@@ -381,13 +381,13 @@ extern "C" {
     extern void IDDQueueCollection_AddToQueue_QueuedFile(uint64_t rcx, uint64_t rdx, uint64_t r8);
 }
 
-void DeferredDeleter_Add_QueuedFile(void* rcx) {
-    if (*(uint64_t*)rcx != 0) {
+void DeferredDeleter_Add_QueuedFile(void* aspQueuedFile) {
+    if (*(uint64_t*)aspQueuedFile != 0) {
         uint64_t base = BSTSingletonSDMBase_pinstanceS_DDQueueCollection;
         uint64_t r8 = BSTSingletonSDMBase_pinstanceS_QueuedFileQueuePolicy;
         uint64_t target_rcx = base + 8;
 
-        IDDQueueCollection_AddToQueue_QueuedFile(target_rcx, (uint64_t)rcx, r8);
+        IDDQueueCollection_AddToQueue_QueuedFile(target_rcx, (uint64_t)aspQueuedFile, r8);
     }
 }
 }   // namespace ns_DeferredDeleter_Add_QueuedFile
@@ -400,13 +400,13 @@ extern "C" {
     extern void IDDQueueCollection_AddToQueue_BSCloneReserver(uint64_t rcx, uint64_t rdx, uint64_t r8);
 }
 
-void DeferredDeleter_Add_BSCloneReserver(void* rcx) {
-    if (*(uint64_t*)rcx != 0) {
+void DeferredDeleter_Add_BSCloneReserver(void* aspCloneReserver) {
+    if (*(uint64_t*)aspCloneReserver != 0) {
         uint64_t base = BSTSingletonSDMBase_pinstanceS_DDQueueCollection;
         uint64_t r8 = BSTSingletonSDMBase_pinstanceS_CloneReserverQueuePolicy;
         uint64_t target_rcx = base + 8;
 
-        IDDQueueCollection_AddToQueue_BSCloneReserver(target_rcx, (uint64_t)rcx, r8);
+        IDDQueueCollection_AddToQueue_BSCloneReserver(target_rcx, (uint64_t)aspCloneReserver, r8);
     }
 }
 }   // namespace ns_DeferredDeleter_Add_BSCloneReserver
@@ -421,9 +421,9 @@ void DDQueueCollection_Add_MuzzleFlash(DeferredDeleter_Add_MuzzleFlash_Manager* 
 extern DeferredDeleter_Add_MuzzleFlash_Manager* BSTSingletonSDMBase_pinstanceS_DDQueueCollection;
 
 // Forwards the target to the global manager.
-void DeferredDeleter_Add_MuzzleFlash(DeferredDeleter_Add_MuzzleFlash_Target* target)
+void DeferredDeleter_Add_MuzzleFlash(DeferredDeleter_Add_MuzzleFlash_Target* apFlash)
 {
-    DDQueueCollection_Add_MuzzleFlash(BSTSingletonSDMBase_pinstanceS_DDQueueCollection, target);
+    DDQueueCollection_Add_MuzzleFlash(BSTSingletonSDMBase_pinstanceS_DDQueueCollection, apFlash);
 }
 }   // namespace ns_DeferredDeleter_Add_MuzzleFlash
 
@@ -444,10 +444,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_MovieResourceQueuePolicy;
 void IDDQueueCollection_AddToQueue_MovieResource(HandleList** list, void** entry, void* context);
 
 // Hands a non-empty entry over to the global owner's list.
-void DeferredDeleter_Add_MovieResource(void** entry)
+void DeferredDeleter_Add_MovieResource(void** arResource)
 {
-    if (*entry)
-        IDDQueueCollection_AddToQueue_MovieResource(&BSTSingletonSDMBase_pinstanceS_DDQueueCollection->list, entry, BSTSingletonSDMBase_pinstanceS_MovieResourceQueuePolicy);
+    if (*arResource)
+        IDDQueueCollection_AddToQueue_MovieResource(&BSTSingletonSDMBase_pinstanceS_DDQueueCollection->list, arResource, BSTSingletonSDMBase_pinstanceS_MovieResourceQueuePolicy);
 }
 }   // namespace ns_DeferredDeleter_Add_MovieResource
 
@@ -792,9 +792,9 @@ namespace ns_DeferredDeleter_RegisterForPositionPlayer {
 extern void* BSTSingletonSDMBase_pinstanceS_DDQueueCollection;
 void BSTEventSource_PositionPlayerEvent_RegisterSink(void*, void*);
 
-void DeferredDeleter_RegisterForPositionPlayer(void* apArg1)
+void DeferredDeleter_RegisterForPositionPlayer(void* arSource)
 {
-    BSTEventSource_PositionPlayerEvent_RegisterSink(apArg1, BSTSingletonSDMBase_pinstanceS_DDQueueCollection);
+    BSTEventSource_PositionPlayerEvent_RegisterSink(arSource, BSTSingletonSDMBase_pinstanceS_DDQueueCollection);
 }
 }   // namespace ns_DeferredDeleter_RegisterForPositionPlayer
 
@@ -1197,10 +1197,10 @@ namespace ns_DeferredDeleter_lambda_aa039f3f_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool DeferredDeleter_lambda_aa039f3f_operator_call(unsigned int* apValue, void** appObject)
+bool DeferredDeleter_lambda_aa039f3f_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_DeferredDeleter_lambda_aa039f3f_operator_call
@@ -1210,10 +1210,10 @@ namespace ns_DeferredDeleter_lambda_e8cc98c1_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool DeferredDeleter_lambda_e8cc98c1_operator_call(unsigned int* apValue, void** appObject)
+bool DeferredDeleter_lambda_e8cc98c1_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_DeferredDeleter_lambda_e8cc98c1_operator_call
@@ -1225,10 +1225,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool DeferredDeleter_lambda_97444ade_operator_call(void* context, ManagedObject* const& object)
+bool DeferredDeleter_lambda_97444ade_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1245,10 +1245,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool DeferredDeleter_lambda_97444ade_helper_func_cdecl(ManagedObject* const& object)
+bool DeferredDeleter_lambda_97444ade_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1264,9 +1264,9 @@ namespace ns_DeferredDeleter_lambda_a92efc63_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool DeferredDeleter_lambda_a92efc63_operator_call(void*, void** handle)
+bool DeferredDeleter_lambda_a92efc63_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_DeferredDeleter_lambda_a92efc63_operator_call
@@ -1281,9 +1281,9 @@ extern Registry* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 bool BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(Registry* registry, EntryHandle* entry);
 
 // Passes the entry to the global registry and always reports success.
-bool DeferredDeleter_lambda_a92efc63_helper_func_cdecl(EntryHandle* entry)
+bool DeferredDeleter_lambda_a92efc63_helper_func_cdecl(EntryHandle* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_DeferredDeleter_lambda_a92efc63_helper_func_cdecl
@@ -1423,18 +1423,18 @@ struct DispatchTarget
 // Checks the object; when it passes, hands the value to the target's slot with the
 // per-thread flag raised, otherwise hands it over through the fallback routine.
 // src: reasoned name
-void DispatchValue(CheckedObject* pChecked, void* pValue, DispatchTarget* pTarget)
+void DispatchValue(CheckedObject* pChecked, void* aObject, DispatchTarget* aQueue)
 {
     if (pChecked->Check())
     {
         uint32_t uiSaved = etMemContextS_global;
         etMemContextS_global = 0x56;
-        QueueWithOverflow_NiPointer_BSTempEffect_2048_Push(&pTarget->m_uiSlot880, pValue);
+        QueueWithOverflow_NiPointer_BSTempEffect_2048_Push(&aQueue->m_uiSlot880, aObject);
         etMemContextS_global = uiSaved;
         return;
     }
 
-    CleanupQueue_CleanupNow_TempEffectQueuePolicy(pTarget, pValue);
+    CleanupQueue_CleanupNow_TempEffectQueuePolicy(aQueue, aObject);
 }
 }   // namespace ns_IDDQueueCollection_AddToQueue_BSTempEffect
 
@@ -1461,11 +1461,11 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Returns the index of the first slot at or after start that holds item, or -1.
-uint32_t PointerArray::Find_DeferredDeleter_QueueStatusEvent_ArrayEqualFunctor(void* const& item, uint32_t start) const
+uint32_t PointerArray::Find_DeferredDeleter_QueueStatusEvent_ArrayEqualFunctor(void* const& arValue, uint32_t aiStartIndex) const
 {
     uint32_t index = 0xFFFFFFFF;
-    for (uint32_t i = start; i < size && index == 0xFFFFFFFF; ++i) {
-        if (static_cast<void* const*>(data)[i] == item)
+    for (uint32_t i = aiStartIndex; i < size && index == 0xFFFFFFFF; ++i) {
+        if (static_cast<void* const*>(data)[i] == arValue)
             index = i;
     }
     return index;
@@ -1480,11 +1480,11 @@ struct PointerArray {
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_BSTEventSink_DeferredDeleter_QueueStatusEvent(PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_DeferredDeleter_QueueStatusEvent(PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (array->elements[i] == item) {
+    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
+        if (arArray->elements[i] == arValue) {
             index = i;
         }
     }
@@ -1507,11 +1507,11 @@ struct BSTEventSinkDeferredDeleter_QueueStatusEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray(BSTEventSinkDeferredDeleter_QueueStatusEventPtrArray& array, BSTEventSinkDeferredDeleter_QueueStatusEvent*& key, BSTEventSinkDeferredDeleter_QueueStatusEventEqualFunctor& equal)
+bool IsInArray(BSTEventSinkDeferredDeleter_QueueStatusEventPtrArray& arArray, BSTEventSinkDeferredDeleter_QueueStatusEvent*& arValue, BSTEventSinkDeferredDeleter_QueueStatusEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkDeferredDeleter_QueueStatusEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkDeferredDeleter_QueueStatusEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -1529,11 +1529,11 @@ struct BSTEventSinkDeferredDeleter_QueueStatusEventPtrArray : BSTArrayHeapAlloca
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray(BSTEventSinkDeferredDeleter_QueueStatusEventPtrArray& array, BSTEventSinkDeferredDeleter_QueueStatusEvent*& key)
+bool IsInArray(BSTEventSinkDeferredDeleter_QueueStatusEventPtrArray& arArray, BSTEventSinkDeferredDeleter_QueueStatusEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkDeferredDeleter_QueueStatusEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkDeferredDeleter_QueueStatusEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -6874,8 +6874,8 @@ IDDQueueCollection::~IDDQueueCollection() throw()
 // @f4 0x140d2af90
 namespace ns_NiPointer_BSCloneReserver_operator_assign_DeferredDeleter {
 // src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_BSCloneReserver_operator_assign_DeferredDeleter(OwnedRef** destination, OwnedRef* const* source) {
-    auto next = *source;
+OwnedRef** NiPointer_BSCloneReserver_operator_assign_DeferredDeleter(OwnedRef** destination, OwnedRef* const* arPtr) {
+    auto next = *arPtr;
     auto previous = *destination;
     if (previous != next) {
         if (next) {
@@ -6899,9 +6899,9 @@ struct RefCounted
 	long iRefCount;
 };
 
-RefCounted** NiPointer_QueuedFile_operator_assign_DeferredDeleter(RefCounted** apThis, RefCounted* const* apOther)
+RefCounted** NiPointer_QueuedFile_operator_assign_DeferredDeleter(RefCounted** apThis, RefCounted* const* arPtr)
 {
-	RefCounted* pNew = *apOther;
+	RefCounted* pNew = *arPtr;
 	RefCounted* pOld = *apThis;
 	if (pOld != pNew)
 	{
@@ -7287,14 +7287,14 @@ struct PointerArray {
 };
 
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_Add_DeferredDeleter(PointerArray* array, void* const& item) {
+uint32_t BSTArray_Add_DeferredDeleter(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
         void** slot = &elements[index];
         if (slot) {
-            *slot = item;
+            *slot = aValue;
         }
     }
     return index;
@@ -7349,12 +7349,12 @@ struct BSTObjectArena_MovieResource_BSTObjectArenaHeapAlloc_256_Add_Struct {
     uint32_t unk30;
 };
 
-extern "C" uint32_t BSTObjectArena_MovieResource_BSTObjectArenaHeapAlloc_256_Add(BSTObjectArena_MovieResource_BSTObjectArenaHeapAlloc_256_Add_Struct* self, uint64_t* src)
+extern "C" uint32_t BSTObjectArena_MovieResource_BSTObjectArenaHeapAlloc_256_Add(BSTObjectArena_MovieResource_BSTObjectArenaHeapAlloc_256_Add_Struct* self, uint64_t* arElem)
 {
     void* result = BSTObjectArena_MovieResource_BSTObjectArenaHeapAlloc_256_Reserve(self);
     if (result != nullptr) {
-        *reinterpret_cast<uint64_t*>(result) = src[0];
-        *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(result) + 8) = src[1];
+        *reinterpret_cast<uint64_t*>(result) = arElem[0];
+        *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(result) + 8) = arElem[1];
     }
     return self->unk30 - 1;
 }
@@ -7531,11 +7531,11 @@ struct Owner {
 void QueueWithOverflow_NiPointer_NiAVObject_64_Push(Member* member, void* arg);
 
 // Forwards to the member with the thread context set to 0x56, restoring it afterwards.
-void Owner::CleanupQueue_Add_Actor3DQueuePolicy(void* arg)
+void Owner::CleanupQueue_Add_Actor3DQueuePolicy(void* aItem)
 {
     uint32_t saved = etMemContextS;
     etMemContextS = 0x56;
-    QueueWithOverflow_NiPointer_NiAVObject_64_Push(&member, arg);
+    QueueWithOverflow_NiPointer_NiAVObject_64_Push(&member, aItem);
     etMemContextS = saved;
 }
 }   // namespace ns_CleanupQueue_Add_Actor3DQueuePolicy
@@ -7548,11 +7548,11 @@ namespace ns_CleanupQueue_Add_AnimationQueuePolicy {
 void QueueWithOverflow_Push_BSAnimationGraphManager(void* object, void* argument);
 extern __declspec(thread) int etMemContextS;
 
-void CleanupQueue_Add_AnimationQueuePolicy(char* object, void* argument)
+void CleanupQueue_Add_AnimationQueuePolicy(char* object, void* aItem)
 {
     int previous = etMemContextS;
     etMemContextS = 0x73;
-    QueueWithOverflow_Push_BSAnimationGraphManager(object + 0x80, argument);
+    QueueWithOverflow_Push_BSAnimationGraphManager(object + 0x80, aItem);
     etMemContextS = previous;
 }
 }   // namespace ns_CleanupQueue_Add_AnimationQueuePolicy
@@ -7578,11 +7578,11 @@ struct Owner {
 void QueueWithOverflow_TESBoundObject_64_Push(Member* member, void* arg);
 
 // Forwards to the member with the thread context set to 0x56, restoring it afterwards.
-void Owner::CleanupQueue_Add_BaseObjectQueuePolicy(void* arg)
+void Owner::CleanupQueue_Add_BaseObjectQueuePolicy(void* aItem)
 {
     uint32_t saved = etMemContextS;
     etMemContextS = 0x56;
-    QueueWithOverflow_TESBoundObject_64_Push(&member, arg);
+    QueueWithOverflow_TESBoundObject_64_Push(&member, aItem);
     etMemContextS = saved;
 }
 }   // namespace ns_CleanupQueue_Add_BaseObjectQueuePolicy
@@ -7608,11 +7608,11 @@ struct Owner {
 void QueueWithOverflow_Push_BipedAnim(Member* member, void* arg);
 
 // Forwards to the member with the thread context set to 0x56, restoring it afterwards.
-void Owner::CleanupQueue_Add_BipedAnimQueuePolicy(void* arg)
+void Owner::CleanupQueue_Add_BipedAnimQueuePolicy(void* aItem)
 {
     uint32_t saved = etMemContextS;
     etMemContextS = 0x56;
-    QueueWithOverflow_Push_BipedAnim(&member, arg);
+    QueueWithOverflow_Push_BipedAnim(&member, aItem);
     etMemContextS = saved;
 }
 }   // namespace ns_CleanupQueue_Add_BipedAnimQueuePolicy
@@ -7638,11 +7638,11 @@ struct Owner {
 void QueueWithOverflow_NiPointer_BSCloneReserver_64_Push(Member* member, void* arg);
 
 // Forwards to the member with the thread context set to 0x56, restoring it afterwards.
-void Owner::CleanupQueue_Add_CloneReserverQueuePolicy(void* arg)
+void Owner::CleanupQueue_Add_CloneReserverQueuePolicy(void* aItem)
 {
     uint32_t saved = etMemContextS;
     etMemContextS = 0x56;
-    QueueWithOverflow_NiPointer_BSCloneReserver_64_Push(&member, arg);
+    QueueWithOverflow_NiPointer_BSCloneReserver_64_Push(&member, aItem);
     etMemContextS = saved;
 }
 }   // namespace ns_CleanupQueue_Add_CloneReserverQueuePolicy
@@ -7661,11 +7661,11 @@ struct Obj
 
 void QueueWithOverflow_MovieResource_4_Push(void* sub, void* a);
 
-void Obj::CleanupQueue_Add_MovieResourceQueuePolicy(void* a)
+void Obj::CleanupQueue_Add_MovieResourceQueuePolicy(void* aItem)
 {
     uint32_t saved = etMemContextS;
     etMemContextS = 0x46;
-    QueueWithOverflow_MovieResource_4_Push(sub, a);
+    QueueWithOverflow_MovieResource_4_Push(sub, aItem);
     etMemContextS = saved;
 }
 }   // namespace ns_CleanupQueue_Add_MovieResourceQueuePolicy
@@ -7691,11 +7691,11 @@ struct Owner {
 void QueueWithOverflow_MuzzleFlash_32_Push(Member* member, void* arg);
 
 // Forwards to the member with the thread context set to 0x56, restoring it afterwards.
-void Owner::CleanupQueue_Add_MuzzleFlashQueuePolicy(void* arg)
+void Owner::CleanupQueue_Add_MuzzleFlashQueuePolicy(void* aItem)
 {
     uint32_t saved = etMemContextS;
     etMemContextS = 0x56;
-    QueueWithOverflow_MuzzleFlash_32_Push(&member, arg);
+    QueueWithOverflow_MuzzleFlash_32_Push(&member, aItem);
     etMemContextS = saved;
 }
 }   // namespace ns_CleanupQueue_Add_MuzzleFlashQueuePolicy
@@ -7725,10 +7725,10 @@ struct Owner
     Member member;        // 0x80
 };
 
-void Owner::CleanupQueue_Add_QueuedFileQueuePolicy(void* arg) throw()
+void Owner::CleanupQueue_Add_QueuedFileQueuePolicy(void* aItem) throw()
 {
     ScopedMemoryContext scope(0x56);
-    member.QueueWithOverflow_NiPointer_QueuedFile_64_Push(arg);
+    member.QueueWithOverflow_NiPointer_QueuedFile_64_Push(aItem);
 }
 }   // namespace ns_CleanupQueue_Add_QueuedFileQueuePolicy
 
@@ -7751,10 +7751,10 @@ struct Owner {
     Part part;
 };
 
-void CleanupQueue_Add_ReferenceQueuePolicy(Owner* self, void* a)
+void CleanupQueue_Add_ReferenceQueuePolicy(Owner* self, void* aItem)
 {
     ScopedMemoryContext scope(0x56);
-    QueueWithOverflow_Push_BSPointerHandle_2048(&self->part, a);
+    QueueWithOverflow_Push_BSPointerHandle_2048(&self->part, aItem);
 }
 }   // namespace ns_CleanupQueue_Add_ReferenceQueuePolicy
 
@@ -7769,11 +7769,11 @@ struct Owner
     void CleanupQueue_Add_TempEffectQueuePolicy(void* arg);
 };
 
-void Owner::CleanupQueue_Add_TempEffectQueuePolicy(void* arg)
+void Owner::CleanupQueue_Add_TempEffectQueuePolicy(void* aItem)
 {
     uint32_t saved = etMemContextS;
     etMemContextS = 0x56;
-    QueueWithOverflow_NiPointer_BSTempEffect_2048_Push(this + 0x880, arg);
+    QueueWithOverflow_NiPointer_BSTempEffect_2048_Push(this + 0x880, aItem);
     etMemContextS = saved;
 }
 }   // namespace ns_CleanupQueue_Add_TempEffectQueuePolicy
@@ -7840,7 +7840,7 @@ struct LockFreeQueue {
 
 // Pushes an item into a lock-free ring buffer and advances the write tail.
 // src: reasoned name
-void LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_TESBoundObject_128_0_Add(void* item) {
+void LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_TESBoundObject_128_0_Add(void* apElement) {
     long head;
     for (head = writeHead; ; head = writeHead) {
         if (((readTail ^ (head + 1)) & 0x7f) == 0) {
@@ -7849,7 +7849,7 @@ void LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_TESBoundObject_128_0_Add(v
             break;
         }
     }
-    items[head & 0x7f] = item;
+    items[head & 0x7f] = apElement;
     long tail = writeTail;
     if (items[tail & 0x7f]) {
         do {
@@ -7927,7 +7927,7 @@ struct LockFreeQueue {
 
 // Pushes an item into a lock-free ring buffer and advances the write tail.
 // src: reasoned name
-void LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_MuzzleFlash_64_0_Add(void* item) {
+void LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_MuzzleFlash_64_0_Add(void* apElement) {
     long head;
     for (head = writeHead; ; head = writeHead) {
         if (((readTail ^ (head + 1)) & 0x3f) == 0) {
@@ -7936,7 +7936,7 @@ void LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_MuzzleFlash_64_0_Add(void*
             break;
         }
     }
-    items[head & 0x3f] = item;
+    items[head & 0x3f] = apElement;
     long tail = writeTail;
     if (items[tail & 0x3f]) {
         do {
@@ -8022,7 +8022,7 @@ struct LockFreeQueue {
 
 // Pushes an item into a lock-free ring buffer and advances the write tail.
 // src: reasoned name
-void LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_MovieResource_8_0_Add(void* item) {
+void LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_MovieResource_8_0_Add(void* apElement) {
     long head;
     for (head = writeHead; ; head = writeHead) {
         if (((readTail ^ (head + 1)) & 0x7) == 0) {
@@ -8031,7 +8031,7 @@ void LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_MovieResource_8_0_Add(void
             break;
         }
     }
-    items[head & 0x7] = item;
+    items[head & 0x7] = apElement;
     long tail = writeTail;
     if (items[tail & 0x7]) {
         do {
@@ -8109,7 +8109,7 @@ struct LockFreeQueue {
 
 // Pushes an item into a lock-free ring buffer and advances the write tail.
 // src: reasoned name
-void LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_Add_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_4096(void* item) {
+void LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_Add_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_4096(void* apElement) {
     long head;
     for (head = writeHead; ; head = writeHead) {
         if (((readTail ^ (head + 1)) & 0xfff) == 0) {
@@ -8118,7 +8118,7 @@ void LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_Add_BSPointerHandle_TESObj
             break;
         }
     }
-    items[head & 0xfff] = item;
+    items[head & 0xfff] = apElement;
     long tail = writeTail;
     if (items[tail & 0xfff]) {
         do {
@@ -8196,7 +8196,7 @@ struct LockFreeQueue {
 
 // Pushes an item into a lock-free ring buffer and advances the write tail.
 // src: reasoned name
-void LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_Add_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_128(void* item) {
+void LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_Add_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_128(void* apElement) {
     long head;
     for (head = writeHead; ; head = writeHead) {
         if (((readTail ^ (head + 1)) & 0x7f) == 0) {
@@ -8205,7 +8205,7 @@ void LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_Add_BSPointerHandle_TESObj
             break;
         }
     }
-    items[head & 0x7f] = item;
+    items[head & 0x7f] = apElement;
     long tail = writeTail;
     if (items[tail & 0x7f]) {
         do {
@@ -8283,7 +8283,7 @@ struct LockFreeQueue {
 
 // Pushes an item into a lock-free ring buffer and advances the write tail.
 // src: reasoned name
-void LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_Add_BSAnimationGraphManager(void* item) {
+void LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_Add_BSAnimationGraphManager(void* apElement) {
     long head;
     for (head = writeHead; ; head = writeHead) {
         if (((readTail ^ (head + 1)) & 0x7f) == 0) {
@@ -8292,7 +8292,7 @@ void LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_Add_BSAnimationGraphManage
             break;
         }
     }
-    items[head & 0x7f] = item;
+    items[head & 0x7f] = apElement;
     long tail = writeTail;
     if (items[tail & 0x7f]) {
         do {
@@ -8370,7 +8370,7 @@ struct LockFreeQueue {
 
 // Pushes an item into a lock-free ring buffer and advances the write tail.
 // src: reasoned name
-void LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_Add_BipedAnim(void* item) {
+void LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_Add_BipedAnim(void* apElement) {
     long head;
     for (head = writeHead; ; head = writeHead) {
         if (((readTail ^ (head + 1)) & 0x7f) == 0) {
@@ -8379,7 +8379,7 @@ void LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_Add_BipedAnim(void* item) 
             break;
         }
     }
-    items[head & 0x7f] = item;
+    items[head & 0x7f] = apElement;
     long tail = writeTail;
     if (items[tail & 0x7f]) {
         do {
@@ -8457,7 +8457,7 @@ struct LockFreeQueue {
 
 // Pushes an item into a lock-free ring buffer and advances the write tail.
 // src: reasoned name
-void LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_NiPointer_BSCloneReserver_128_0_Add(void* item) {
+void LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_NiPointer_BSCloneReserver_128_0_Add(void* apElement) {
     long head;
     for (head = writeHead; ; head = writeHead) {
         if (((readTail ^ (head + 1)) & 0x7f) == 0) {
@@ -8466,7 +8466,7 @@ void LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_NiPointer_BSCloneReserver_
             break;
         }
     }
-    items[head & 0x7f] = item;
+    items[head & 0x7f] = apElement;
     long tail = writeTail;
     if (items[tail & 0x7f]) {
         do {
@@ -8544,7 +8544,7 @@ struct LockFreeQueue {
 
 // Pushes an item into a lock-free ring buffer and advances the write tail.
 // src: reasoned name
-void LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_NiPointer_BSTempEffect_4096_0_Add(void* item) {
+void LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_NiPointer_BSTempEffect_4096_0_Add(void* apElement) {
     long head;
     for (head = writeHead; ; head = writeHead) {
         if (((readTail ^ (head + 1)) & 0xfff) == 0) {
@@ -8553,7 +8553,7 @@ void LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_NiPointer_BSTempEffect_409
             break;
         }
     }
-    items[head & 0xfff] = item;
+    items[head & 0xfff] = apElement;
     long tail = writeTail;
     if (items[tail & 0xfff]) {
         do {
@@ -8631,7 +8631,7 @@ struct LockFreeQueue {
 
 // Pushes an item into a lock-free ring buffer and advances the write tail.
 // src: reasoned name
-void LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_NiPointer_BSTempEffect_32_0_Add(void* item) {
+void LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_NiPointer_BSTempEffect_32_0_Add(void* apElement) {
     long head;
     for (head = writeHead; ; head = writeHead) {
         if (((readTail ^ (head + 1)) & 0x1f) == 0) {
@@ -8640,7 +8640,7 @@ void LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_NiPointer_BSTempEffect_32_
             break;
         }
     }
-    items[head & 0x1f] = item;
+    items[head & 0x1f] = apElement;
     long tail = writeTail;
     if (items[tail & 0x1f]) {
         do {
@@ -8718,7 +8718,7 @@ struct LockFreeQueue {
 
 // Pushes an item into a lock-free ring buffer and advances the write tail.
 // src: reasoned name
-void LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_128_0_Add(void* item) {
+void LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_128_0_Add(void* apElement) {
     long head;
     for (head = writeHead; ; head = writeHead) {
         if (((readTail ^ (head + 1)) & 0x7f) == 0) {
@@ -8727,7 +8727,7 @@ void LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_128_0
             break;
         }
     }
-    items[head & 0x7f] = item;
+    items[head & 0x7f] = apElement;
     long tail = writeTail;
     if (items[tail & 0x7f]) {
         do {
@@ -8805,7 +8805,7 @@ struct LockFreeQueue {
 
 // Pushes an item into a lock-free ring buffer and advances the write tail.
 // src: reasoned name
-void LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_NiPointer_QueuedFile_128_0_Add(void* item) {
+void LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_NiPointer_QueuedFile_128_0_Add(void* apElement) {
     long head;
     for (head = writeHead; ; head = writeHead) {
         if (((readTail ^ (head + 1)) & 0x7f) == 0) {
@@ -8814,7 +8814,7 @@ void LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_NiPointer_QueuedFile_128_0
             break;
         }
     }
-    items[head & 0x7f] = item;
+    items[head & 0x7f] = apElement;
     long tail = writeTail;
     if (items[tail & 0x7f]) {
         do {
@@ -8866,12 +8866,12 @@ public:
 
 // Takes a slot from the pool at +0x800, stores the value in it and links it into the list at +0x200; false when the
 // pool is exhausted.
-bool PooledQueue::BSTLocklessQueue_ObjQueueBase_AllocAndProduce_TESBoundObject(void* const* value)
+bool PooledQueue::BSTLocklessQueue_ObjQueueBase_AllocAndProduce_TESBoundObject(void* const* apObj)
 {
     void** slot = BSTLocklessQueue_PtrMultiProdCons_TESBoundObject_128_0_Next((SlotPool*)(this + 0x800));
     if (!slot)
         return false;
-    *slot = *value;
+    *slot = *apObj;
     BSTLocklessQueue_PtrMultiProdCons_TESBoundObject_128_0_Add((SlotList*)(this + 0x200), slot);
     return true;
 }
@@ -8891,7 +8891,7 @@ struct Object
 void BSTLocklessQueue_PtrMultiProdCons_MuzzleFlash_64_0_Add(uint8_t*, void**);
 void** BSTLocklessQueue_PtrMultiProdCons_MuzzleFlash_64_0_Next(uint8_t*);  // RingQueuePop (src: f4decomp symbol map)
 
-bool BSTLocklessQueue_ObjQueueBase_AllocAndProduce_MuzzleFlash(Object* object, void** entry)
+bool BSTLocklessQueue_ObjQueueBase_AllocAndProduce_MuzzleFlash(Object* object, void** apObj)
 {
     void** node;
 
@@ -8900,7 +8900,7 @@ bool BSTLocklessQueue_ObjQueueBase_AllocAndProduce_MuzzleFlash(Object* object, v
     {
         return false;
     }
-    *node = *entry;
+    *node = *apObj;
     BSTLocklessQueue_PtrMultiProdCons_MuzzleFlash_64_0_Add(object->unknown100, node);
     return true;
 }
@@ -8937,13 +8937,13 @@ namespace ns_BSTLocklessQueue_ObjQueueBase_AllocAndProduce_TESObjectREFR_4096 {
 extern "C" void* BSTLocklessQueue_PtrMultiProdCons_Next_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_4096(void* self);
 extern "C" void BSTLocklessQueue_PtrMultiProdCons_Add_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_4096(void* self, void* param);
 
-extern "C" bool BSTLocklessQueue_ObjQueueBase_AllocAndProduce_TESObjectREFR(void* self, uint32_t* param)
+extern "C" bool BSTLocklessQueue_ObjQueueBase_AllocAndProduce_TESObjectREFR(void* self, uint32_t* apObj)
 {
     void* result = BSTLocklessQueue_PtrMultiProdCons_Next_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_4096((uint8_t*)self + 0xa200);
     if (result == nullptr) {
         return false;
     }
-    *(uint32_t*)result = *param;
+    *(uint32_t*)result = *apObj;
     BSTLocklessQueue_PtrMultiProdCons_Add_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_4096((uint8_t*)self + 0x2000, result);
     return true;
 }
@@ -8961,12 +8961,12 @@ uint32_t* BSTLocklessQueue_PtrMultiProdCons_Next_BSPointerHandle_TESObjectREFR_B
 void BSTLocklessQueue_PtrMultiProdCons_Add_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_128(void* queue, uint32_t* node);
 
 // src: reasoned name (takes a node from the pool, stores the value in it and queues it; false when the pool is empty)
-bool QueueValue(ValueQueueOwner* owner, const uint32_t* value)
+bool QueueValue(ValueQueueOwner* owner, const uint32_t* apObj)
 {
     uint32_t* node = BSTLocklessQueue_PtrMultiProdCons_Next_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_128(owner->pool);
     if (!node)
         return false;
-    *node = *value;
+    *node = *apObj;
     BSTLocklessQueue_PtrMultiProdCons_Add_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_128(owner->queue, node);
     return true;
 }
@@ -8996,13 +8996,13 @@ struct Container {
 
 void BSTLocklessQueue_PtrMultiProdCons_Add_BSAnimationGraphManager(void* queue, Slot* slot);
 
-bool BSTLocklessQueue_ObjQueueBase_AllocAndProduce_BSAnimationGraphManager(Container* self, BSAnimationGraphManager** source)
+bool BSTLocklessQueue_ObjQueueBase_AllocAndProduce_BSAnimationGraphManager(Container* self, BSAnimationGraphManager** apObj)
 {
     Slot* slot = (Slot*)RingQueuePop((DshRing*)self->ring);
     if (slot == 0)
         return false;
 
-    BSAnimationGraphManager* incoming = *source;
+    BSAnimationGraphManager* incoming = *apObj;
     BSAnimationGraphManager* previous = slot->obj;
     if (incoming != previous) {
         if (incoming != 0)
@@ -9075,13 +9075,13 @@ struct Owner
 Slot* BSTLocklessQueue_PtrMultiProdCons_NiPointer_BSCloneReserver_128_0_Next(void* queue) throw();
 void BSTLocklessQueue_PtrMultiProdCons_NiPointer_BSCloneReserver_128_0_Add(void* queue, Slot* slot) throw();
 
-bool Owner::BSTLocklessQueue_ObjQueueBase_AllocAndProduce_BSCloneReserver(Shared** source)
+bool Owner::BSTLocklessQueue_ObjQueueBase_AllocAndProduce_BSCloneReserver(Shared** apObj)
 {
     Slot* slot = BSTLocklessQueue_PtrMultiProdCons_NiPointer_BSCloneReserver_128_0_Next(queue800);
     if (!slot)
         return false;
     Shared* old = slot->object;
-    Shared* incoming = *source;
+    Shared* incoming = *apObj;
     if (old != incoming) {
         if (incoming)
             _InterlockedIncrement(&incoming->refCount);
@@ -9198,13 +9198,13 @@ struct Owner {
     RingQueue queue;
 };
 
-bool BSTLocklessQueue_ObjQueueBase_AllocAndProduce_BSTempEffect_16(Owner* self, RefObj** src)
+bool BSTLocklessQueue_ObjQueueBase_AllocAndProduce_BSTempEffect_16(Owner* self, RefObj** apObj)
 {
     Slot* slot = (Slot*)RingQueuePop(&self->queue);
     if (!slot)
         return false;
     RefObj* old = slot->ref;
-    RefObj* nw = *src;
+    RefObj* nw = *apObj;
     if (old != nw) {
         if (nw)
             _InterlockedIncrement(&nw->refCount);
@@ -9227,14 +9227,14 @@ struct Cls {
     uint8_t unk200[0x600];
 };
 
-extern "C" bool BSTLocklessQueue_ObjQueueBase_AllocAndProduce_NiAVObject(Cls* self, void** value)
+extern "C" bool BSTLocklessQueue_ObjQueueBase_AllocAndProduce_NiAVObject(Cls* self, void** apObj)
 {
     void* item = BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_128_0_Next(reinterpret_cast<uint8_t*>(self) + 0x800);
     if (item == nullptr) {
         return false;
     }
     void* old = *reinterpret_cast<void**>(item);
-    void* nw = *value;
+    void* nw = *apObj;
     if (old != nw) {
         if (nw != nullptr) {
             _InterlockedIncrement(&reinterpret_cast<RefCounted*>(nw)->refCount);
@@ -9296,22 +9296,22 @@ struct Object5
 void* BSTLocklessQueue_PtrMultiProdCons_NiPointer_QueuedFile_128_0_Add(void*, Object2*);
 Object2* BSTLocklessQueue_PtrMultiProdCons_NiPointer_QueuedFile_128_0_Next(void*);
 
-bool BSTLocklessQueue_ObjQueueBase_AllocAndProduce_QueuedFile(Object* apArg1, Object3* apArg2)
+bool BSTLocklessQueue_ObjQueueBase_AllocAndProduce_QueuedFile(Object* apArg1, Object3* apObj)
 {
     Object2* result = (Object2*)(BSTLocklessQueue_PtrMultiProdCons_NiPointer_QueuedFile_128_0_Next(&apArg1->m800));
     if (result == 0)
     {
         return 0;
     }
-    if ((void*)result->m0 != apArg2->m0)
+    if ((void*)result->m0 != apObj->m0)
     {
-        void* value4 = apArg2->m0;
+        void* value4 = apObj->m0;
         Object5* value5 = result->m0;
-        if (apArg2->m0 != 0)
+        if (apObj->m0 != 0)
         {
-            void* value2 = apArg2->m0;
+            void* value2 = apObj->m0;
             void* value3 = result->m0;
-            _InterlockedIncrement((long*)&apArg2->m0->iRefCount);
+            _InterlockedIncrement((long*)&apObj->m0->iRefCount);
             value4 = value2;
             value5 = (Object5*)value3;
         }
@@ -9351,12 +9351,12 @@ struct CleanupQueue
 // src: PC_PDB_2019 0x140d2cc40
 bool CleanupQueue::CleanNextItem()
 {
-    Ptr out = {0};
-    bool result = this->queue.QueueWithOverflow_Pop_BSAnimationGraphManager(out);
-    if (out.p)
+    Ptr topItem = {0};
+    bool result = this->queue.QueueWithOverflow_Pop_BSAnimationGraphManager(topItem);
+    if (topItem.p)
     {
-        if (_InterlockedDecrement(&out.p->refCount) == 0)
-            out.p->Destroy(1);
+        if (_InterlockedDecrement(&topItem.p->refCount) == 0)
+            topItem.p->Destroy(1);
     }
     return result;
 }
@@ -9406,17 +9406,17 @@ struct Buf {
 
 extern "C" bool CleanupQueue_CleanNextItem_MovieResourceQueuePolicy(Cls* self)
 {
-    Buf buf;
-    buf.data = nullptr;
-    buf.count = 0;
-    bool ok = QueueWithOverflow_MovieResource_4_Pop(self->unk80, &buf);
+    Buf topItem;
+    topItem.data = nullptr;
+    topItem.count = 0;
+    bool ok = QueueWithOverflow_MovieResource_4_Pop(self->unk80, &topItem);
     if (ok) {
-        uint32_t diff = Main_iFrameCounter - buf.count;
+        uint32_t diff = Main_iFrameCounter - topItem.count;
         if (diff >= 2) {
-            Movie_HandleDelete(buf.data);
+            Movie_HandleDelete(topItem.data);
             return ok;
         }
-        QueueWithOverflow_MovieResource_4_Push(self->unk700, &buf);
+        QueueWithOverflow_MovieResource_4_Push(self->unk700, &topItem);
     }
     return ok;
 }
@@ -9460,10 +9460,10 @@ unsigned char QueueWithOverflow_NiPointer_QueuedFile_64_Pop(void*, void*);
 
 int CleanupQueue_CleanNextItem_QueuedFileQueuePolicy(Object* apArg1)
 {
-    Holder tmp;
-    tmp.ptr = 0;
-    unsigned char result = QueueWithOverflow_NiPointer_QueuedFile_64_Pop(&apArg1->m80, &tmp);
-    tmp.Release();
+    Holder topItem;
+    topItem.ptr = 0;
+    unsigned char result = QueueWithOverflow_NiPointer_QueuedFile_64_Pop(&apArg1->m80, &topItem);
+    topItem.Release();
     return result;
 }
 }   // namespace ns_CleanupQueue_CleanNextItem_QueuedFileQueuePolicy
@@ -9511,14 +9511,14 @@ public:
 
 bool Manager::CleanupQueue_CleanNextItem_ReferenceQueuePolicy()
 {
-    uint32_t value = 0;
-    bool result = QueueWithOverflow_Pop_BSPointerHandle_TESObjectREFR((Source*)source, &value);
-    if (result && !ReferenceHandleCleanupPolicy_ReferenceQueuePolicy_CleanupItem((Table*)table, &value))
+    uint32_t topItem = 0;
+    bool result = QueueWithOverflow_Pop_BSPointerHandle_TESObjectREFR((Source*)source, &topItem);
+    if (result && !ReferenceHandleCleanupPolicy_ReferenceQueuePolicy_CleanupItem((Table*)table, &topItem))
     {
         uint32_t* entry = (uint32_t*)RingQueuePop((DshRing*)ring);
         if (entry)
         {
-            *entry = value;
+            *entry = topItem;
             BSTLocklessQueue_PtrMultiProdCons_Add_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_128((Sink*)sink, entry);
         }
         else
@@ -9526,7 +9526,7 @@ bool Manager::CleanupQueue_CleanNextItem_ReferenceQueuePolicy()
             BSAutoLock guard(&lock);
             uint32_t* node = BSTObjectArena_Reserve_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSTObjectArenaHeapAlloc((Pool*)pool);
             if (node)
-                *node = value;
+                *node = topItem;
         }
     }
     return result;
@@ -9564,10 +9564,10 @@ extern "C" void Movie_HandleDelete(void* object);
 // What the check looks at: the object to update and the tick it was last touched.
 
 // Runs the update when at least two ticks have passed since the object was last touched.
-bool MovieResourceCleanupPolicy_MovieResourceQueuePolicy_CleanupItem(void* self, MovieResource* update)
+bool MovieResourceCleanupPolicy_MovieResourceQueuePolicy_CleanupItem(void* self, MovieResource* arObj)
 {
-    if (Main_iFrameCounter - update->uiQueueFrame >= 2) {
-        Movie_HandleDelete(update->pTextureSet);
+    if (Main_iFrameCounter - arObj->uiQueueFrame >= 2) {
+        Movie_HandleDelete(arObj->pTextureSet);
         return true;
     }
     return false;
@@ -9646,10 +9646,10 @@ struct Handle
 	BipedAnim* p;
 };
 
-void CleanupQueue_CleanupNow_BipedAnimQueuePolicy(void* unused, Handle* src)
+void CleanupQueue_CleanupNow_BipedAnimQueuePolicy(void* unused, Handle* aItem)
 {
 	Scope scope;
-	BipedAnim* p = src->p;
+	BipedAnim* p = aItem->p;
 	if (p)
 	{
 		_InterlockedIncrement(&p->refCount);
@@ -9796,10 +9796,10 @@ struct BSTEventSinkDeferredDeleter_QueueStatusEventPtrArray : BSTArrayHeapAlloca
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkDeferredDeleter_QueueStatusEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkDeferredDeleter_QueueStatusEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -9817,10 +9817,10 @@ struct IGCQueuePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void IGCQueuePtrArray::Clear(bool freeMemory)
+void IGCQueuePtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -9869,22 +9869,22 @@ inline void PagedQueue::ReleaseHeadPage(bool freeMem) {
 }
 
 // src: reasoned name (clear POD paged queue entries and optionally release page pool)
-void ClearPagedQueue(PagedQueue* q, bool freeAll) {
+void ClearPagedQueue(PagedQueue* q, bool abFreeMemory) {
     while (q->count != 0) {
         ++q->readPtr;
         if (q->readPtr >= q->headPage->items + 256) {
-            q->ReleaseHeadPage(freeAll);
+            q->ReleaseHeadPage(abFreeMemory);
         }
         --q->count;
     }
     while (q->headPage != 0) {
-        q->ReleaseHeadPage(freeAll);
+        q->ReleaseHeadPage(abFreeMemory);
     }
     q->tailPage = 0;
     q->writePtr = 0;
     q->readPtr = 0;
     q->tailNextPtr = &q->headPage;
-    if (freeAll) {
+    if (abFreeMemory) {
         while (q->freePages != 0) {
             QueuePage* next = q->freePages->next;
             BSTObjectArenaHeapAlloc_Deallocate(q, q->freePages);
@@ -9935,22 +9935,22 @@ inline void PagedQueue::ReleaseHeadPage(bool freeMem) {
 }
 
 // src: reasoned name (clear POD paged queue entries and optionally release page pool)
-void ClearPagedQueue(PagedQueue* q, bool freeAll) {
+void ClearPagedQueue(PagedQueue* q, bool abFreeMemory) {
     while (q->count != 0) {
         ++q->readPtr;
         if (q->readPtr >= q->headPage->items + 256) {
-            q->ReleaseHeadPage(freeAll);
+            q->ReleaseHeadPage(abFreeMemory);
         }
         --q->count;
     }
     while (q->headPage != 0) {
-        q->ReleaseHeadPage(freeAll);
+        q->ReleaseHeadPage(abFreeMemory);
     }
     q->tailPage = 0;
     q->writePtr = 0;
     q->readPtr = 0;
     q->tailNextPtr = &q->headPage;
-    if (freeAll) {
+    if (abFreeMemory) {
         while (q->freePages != 0) {
             QueuePage* next = q->freePages->next;
             BSTObjectArenaHeapAlloc_Deallocate(q, q->freePages);
@@ -9989,7 +9989,7 @@ struct EntryStore16
 
 // Drops the front entries of the chain and then releases every block of the
 // chain, recycling the blocks when a_releaseBlocks is false.
-void EntryStore16::Release(bool a_releaseBlocks)
+void EntryStore16::Release(bool abFreeMemory)
 {
     while (this->numEntries != 0)
     {
@@ -10010,7 +10010,7 @@ void EntryStore16::Release(bool a_releaseBlocks)
             {
                 this->pCursor = (unsigned char*)next;
             }
-            if (a_releaseBlocks)
+            if (abFreeMemory)
                 BSTObjectArenaHeapAlloc_Deallocate(this, block);
             else
             {
@@ -10036,7 +10036,7 @@ void EntryStore16::Release(bool a_releaseBlocks)
         {
             this->pCursor = (unsigned char*)next;
         }
-        if (a_releaseBlocks)
+        if (abFreeMemory)
             BSTObjectArenaHeapAlloc_Deallocate(this, this->pBlock);
         else
         {
@@ -10051,7 +10051,7 @@ void EntryStore16::Release(bool a_releaseBlocks)
     this->pCursor = 0;
     this->pSelf = this;
 
-    if (a_releaseBlocks && this->pFreeBlock != 0)
+    if (abFreeMemory && this->pFreeBlock != 0)
     {
         do
         {
@@ -10104,22 +10104,22 @@ inline void PagedQueue::ReleaseHeadPage(bool freeMem) {
 }
 
 // src: reasoned name (clear POD paged queue entries and optionally release page pool)
-void ClearPagedQueue(PagedQueue* q, bool freeAll) {
+void ClearPagedQueue(PagedQueue* q, bool abFreeMemory) {
     while (q->count != 0) {
         ++q->readPtr;
         if (q->readPtr >= q->headPage->items + 256) {
-            q->ReleaseHeadPage(freeAll);
+            q->ReleaseHeadPage(abFreeMemory);
         }
         --q->count;
     }
     while (q->headPage != 0) {
-        q->ReleaseHeadPage(freeAll);
+        q->ReleaseHeadPage(abFreeMemory);
     }
     q->tailPage = 0;
     q->writePtr = 0;
     q->readPtr = 0;
     q->tailNextPtr = &q->headPage;
-    if (freeAll) {
+    if (abFreeMemory) {
         while (q->freePages != 0) {
             QueuePage* next = q->freePages->next;
             BSTObjectArenaHeapAlloc_Deallocate(q, q->freePages);
@@ -10188,23 +10188,23 @@ inline void PagedQueue::ReleaseHeadPage(bool freeMem) {
 }
 
 // src: reasoned name (clear refcounted smart-pointer paged queue entries and optionally release page pool)
-void ClearPagedQueue(PagedQueue* q, bool freeAll) {
+void ClearPagedQueue(PagedQueue* q, bool abFreeMemory) {
     while (q->count != 0) {
         q->readPtr->~QueueElem();
         ++q->readPtr;
         if (q->readPtr >= q->headPage->items + 256) {
-            q->ReleaseHeadPage(freeAll);
+            q->ReleaseHeadPage(abFreeMemory);
         }
         --q->count;
     }
     while (q->headPage != 0) {
-        q->ReleaseHeadPage(freeAll);
+        q->ReleaseHeadPage(abFreeMemory);
     }
     q->tailPage = 0;
     q->writePtr = 0;
     q->readPtr = 0;
     q->tailNextPtr = &q->headPage;
-    if (freeAll) {
+    if (abFreeMemory) {
         while (q->freePages != 0) {
             QueuePage* next = q->freePages->next;
             BSTObjectArenaHeapAlloc_Deallocate(q, q->freePages);
@@ -10304,7 +10304,7 @@ public:
 
 // Removes every item and page; with freePages, also frees the pages kept for reuse.  src: PC_PDB_2019 0x140d2dd10
 template <>
-void BSTObjectArena<BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount>, BSTObjectArenaHeapAlloc, 256>::Clear(bool freePages)
+void BSTObjectArena<BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount>, BSTObjectArenaHeapAlloc, 256>::Clear(bool abFreeMemory)
 {
     while (size) {
         front->~BSTSmartPointer();
@@ -10321,7 +10321,7 @@ void BSTObjectArena<BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount>
             } else {
                 front = next->items;
             }
-            if (freePages) {
+            if (abFreeMemory) {
                 this->Deallocate(page);
                 head = next;
             } else {
@@ -10342,7 +10342,7 @@ void BSTObjectArena<BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount>
         } else {
             front = next->items;
         }
-        if (freePages) {
+        if (abFreeMemory) {
             this->Deallocate(head);
         } else {
             head->next = this->freePages;
@@ -10354,7 +10354,7 @@ void BSTObjectArena<BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount>
     back = 0;
     front = 0;
     tail = &head;
-    if (freePages) {
+    if (abFreeMemory) {
         while (this->freePages) {
             Page* next = this->freePages->next;
             this->Deallocate(this->freePages);
@@ -10426,23 +10426,23 @@ inline void PagedQueue::ReleaseHeadPage(bool freeMem) {
 }
 
 // src: reasoned name (clear refcounted smart-pointer paged queue entries and optionally release page pool)
-void ClearPagedQueue(PagedQueue* q, bool freeAll) {
+void ClearPagedQueue(PagedQueue* q, bool abFreeMemory) {
     while (q->count != 0) {
         q->readPtr->~QueueElem();
         ++q->readPtr;
         if (q->readPtr >= q->headPage->items + 256) {
-            q->ReleaseHeadPage(freeAll);
+            q->ReleaseHeadPage(abFreeMemory);
         }
         --q->count;
     }
     while (q->headPage != 0) {
-        q->ReleaseHeadPage(freeAll);
+        q->ReleaseHeadPage(abFreeMemory);
     }
     q->tailPage = 0;
     q->writePtr = 0;
     q->readPtr = 0;
     q->tailNextPtr = &q->headPage;
-    if (freeAll) {
+    if (abFreeMemory) {
         while (q->freePages != 0) {
             QueuePage* next = q->freePages->next;
             BSTObjectArenaHeapAlloc_Deallocate(q, q->freePages);
@@ -10514,23 +10514,23 @@ inline void PagedQueue::ReleaseHeadPage(bool freeMem) {
 }
 
 // src: reasoned name (clear refcounted smart-pointer paged queue entries and optionally release page pool)
-void ClearPagedQueue(PagedQueue* q, bool freeAll) {
+void ClearPagedQueue(PagedQueue* q, bool abFreeMemory) {
     while (q->count != 0) {
         q->readPtr->~QueueElem();
         ++q->readPtr;
         if (q->readPtr >= q->headPage->items + 256) {
-            q->ReleaseHeadPage(freeAll);
+            q->ReleaseHeadPage(abFreeMemory);
         }
         --q->count;
     }
     while (q->headPage != 0) {
-        q->ReleaseHeadPage(freeAll);
+        q->ReleaseHeadPage(abFreeMemory);
     }
     q->tailPage = 0;
     q->writePtr = 0;
     q->readPtr = 0;
     q->tailNextPtr = &q->headPage;
-    if (freeAll) {
+    if (abFreeMemory) {
         while (q->freePages != 0) {
             QueuePage* next = q->freePages->next;
             BSTObjectArenaHeapAlloc_Deallocate(q, q->freePages);
@@ -10602,23 +10602,23 @@ inline void PagedQueue::ReleaseHeadPage(bool freeMem) {
 }
 
 // src: reasoned name (clear refcounted smart-pointer paged queue entries and optionally release page pool)
-void ClearPagedQueue(PagedQueue* q, bool freeAll) {
+void ClearPagedQueue(PagedQueue* q, bool abFreeMemory) {
     while (q->count != 0) {
         q->readPtr->~QueueElem();
         ++q->readPtr;
         if (q->readPtr >= q->headPage->items + 256) {
-            q->ReleaseHeadPage(freeAll);
+            q->ReleaseHeadPage(abFreeMemory);
         }
         --q->count;
     }
     while (q->headPage != 0) {
-        q->ReleaseHeadPage(freeAll);
+        q->ReleaseHeadPage(abFreeMemory);
     }
     q->tailPage = 0;
     q->writePtr = 0;
     q->readPtr = 0;
     q->tailNextPtr = &q->headPage;
-    if (freeAll) {
+    if (abFreeMemory) {
         while (q->freePages != 0) {
             QueuePage* next = q->freePages->next;
             BSTObjectArenaHeapAlloc_Deallocate(q, q->freePages);
@@ -10690,23 +10690,23 @@ inline void PagedQueue::ReleaseHeadPage(bool freeMem) {
 }
 
 // src: reasoned name (clear refcounted smart-pointer paged queue entries and optionally release page pool)
-void ClearPagedQueue(PagedQueue* q, bool freeAll) {
+void ClearPagedQueue(PagedQueue* q, bool abFreeMemory) {
     while (q->count != 0) {
         q->readPtr->~QueueElem();
         ++q->readPtr;
         if (q->readPtr >= q->headPage->items + 256) {
-            q->ReleaseHeadPage(freeAll);
+            q->ReleaseHeadPage(abFreeMemory);
         }
         --q->count;
     }
     while (q->headPage != 0) {
-        q->ReleaseHeadPage(freeAll);
+        q->ReleaseHeadPage(abFreeMemory);
     }
     q->tailPage = 0;
     q->writePtr = 0;
     q->readPtr = 0;
     q->tailNextPtr = &q->headPage;
-    if (freeAll) {
+    if (abFreeMemory) {
         while (q->freePages != 0) {
             QueuePage* next = q->freePages->next;
             BSTObjectArenaHeapAlloc_Deallocate(q, q->freePages);
@@ -10928,9 +10928,9 @@ struct ChunkQueue {
 };
 
 // src: reasoned name
-void PopFrontPage(ChunkQueue* q, bool freePages)
+void PopFrontPage(ChunkQueue* q, bool abFreeMemory)
 {
-    unsigned char take = freePages;
+    unsigned char take = abFreeMemory;
     q->curItem += 1;
     Page* cur = q->head;
     uint64_t* pageEnd = cur->items + 256;
@@ -10980,9 +10980,9 @@ struct ChunkQueue {
 };
 
 // src: reasoned name
-void PopFrontPage(ChunkQueue* q, bool freePages)
+void PopFrontPage(ChunkQueue* q, bool abFreeMemory)
 {
-    unsigned char take = freePages;
+    unsigned char take = abFreeMemory;
     q->curItem += 1;
     Page* cur = q->head;
     uint64_t* pageEnd = cur->items + 256;
@@ -11036,9 +11036,9 @@ struct ChunkQueue {
 };
 
 // src: reasoned name
-void PopFrontPage(ChunkQueue* q, bool freePages)
+void PopFrontPage(ChunkQueue* q, bool abFreeMemory)
 {
-    unsigned char take = freePages;
+    unsigned char take = abFreeMemory;
     q->curItem += 1;
     Page* cur = q->head;
     Item* pageEnd = cur->items + 256;
@@ -11141,7 +11141,7 @@ struct Cls {
     uint32_t count;
 };
 
-extern "C" void BSTObjectArena_ClearFront_BSAnimationGraphManager(Cls* self, uint8_t flag)
+extern "C" void BSTObjectArena_ClearFront_BSAnimationGraphManager(Cls* self, uint8_t abFreeMemory)
 {
     RefCounted* p = *self->cur;
     if (p != nullptr) {
@@ -11152,7 +11152,7 @@ extern "C" void BSTObjectArena_ClearFront_BSAnimationGraphManager(Cls* self, uin
     }
     self->cur = self->cur + 1;
     if (self->cur >= reinterpret_cast<RefCounted**>(self->vtable) + 0x100) {
-        BSTObjectArena_RemoveHeadPage_BSAnimationGraphManager(self, flag);
+        BSTObjectArena_RemoveHeadPage_BSAnimationGraphManager(self, abFreeMemory);
     }
     --self->count;
 }
@@ -11177,7 +11177,7 @@ struct Cls {
     uint32_t unk30;
 };
 
-extern "C" void BSTObjectArena_ClearFront_BipedAnim(Cls* self, bool flag)
+extern "C" void BSTObjectArena_ClearFront_BipedAnim(Cls* self, bool abFreeMemory)
 {
     RefCounted* rdi = static_cast<RefCounted*>(*self->unk28);
     if (rdi != nullptr) {
@@ -11192,7 +11192,7 @@ extern "C" void BSTObjectArena_ClearFront_BipedAnim(Cls* self, bool flag)
     void* base = *reinterpret_cast<void**>(self);
     self->unk28 = reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self->unk28) + 8);
     if (reinterpret_cast<uint8_t*>(self->unk28) >= reinterpret_cast<uint8_t*>(base) + 0x800) {
-        BSTObjectArena_RemoveHeadPage_BipedAnim(self, flag);
+        BSTObjectArena_RemoveHeadPage_BipedAnim(self, abFreeMemory);
     }
     --self->unk30;
 }
@@ -11240,12 +11240,12 @@ struct PointerQueueEA10
 	void BSTObjectArena_ClearFront_BSCloneReserver(bool a_arg);
 };
 
-void PointerQueueEA10::BSTObjectArena_ClearFront_BSCloneReserver(bool a_arg)
+void PointerQueueEA10::BSTObjectArena_ClearFront_BSCloneReserver(bool abFreeMemory)
 {
 	m_front->Release();
 	++m_front;
 	if (m_front >= m_frontPage->m_items + 256) {
-		BSTObjectArena_RemoveHeadPage_BSCloneReserver(this, a_arg);
+		BSTObjectArena_RemoveHeadPage_BSCloneReserver(this, abFreeMemory);
 	}
 	--m_count;
 }
@@ -11293,12 +11293,12 @@ struct PointerQueueEA70
 	void BSTObjectArena_ClearFront_BSTempEffect(bool a_arg);
 };
 
-void PointerQueueEA70::BSTObjectArena_ClearFront_BSTempEffect(bool a_arg)
+void PointerQueueEA70::BSTObjectArena_ClearFront_BSTempEffect(bool abFreeMemory)
 {
 	m_front->Release();
 	++m_front;
 	if (m_front >= m_frontPage->m_items + 256) {
-		BSTObjectArena_RemoveHeadPage_BSTempEffect(this, a_arg);
+		BSTObjectArena_RemoveHeadPage_BSTempEffect(this, abFreeMemory);
 	}
 	--m_count;
 }
@@ -11346,12 +11346,12 @@ struct PointerQueueEAD0
 	void BSTObjectArena_ClearFront_NiAVObject_256(bool a_arg);
 };
 
-void PointerQueueEAD0::BSTObjectArena_ClearFront_NiAVObject_256(bool a_arg)
+void PointerQueueEAD0::BSTObjectArena_ClearFront_NiAVObject_256(bool abFreeMemory)
 {
 	m_front->Release();
 	++m_front;
 	if (m_front >= m_frontPage->m_items + 256) {
-		BSTObjectArena_RemoveHeadPage_NiAVObject_256(this, a_arg);
+		BSTObjectArena_RemoveHeadPage_NiAVObject_256(this, abFreeMemory);
 	}
 	--m_count;
 }
@@ -11422,12 +11422,12 @@ struct PointerQueueEB30
 	void BSTObjectArena_ClearFront_QueuedFile(bool a_arg);
 };
 
-void PointerQueueEB30::BSTObjectArena_ClearFront_QueuedFile(bool a_arg)
+void PointerQueueEB30::BSTObjectArena_ClearFront_QueuedFile(bool abFreeMemory)
 {
 	m_front->Release();
 	++m_front;
 	if (m_front >= m_frontPage->m_items + 256) {
-		BSTObjectArena_RemoveHeadPage_QueuedFile(this, a_arg);
+		BSTObjectArena_RemoveHeadPage_QueuedFile(this, abFreeMemory);
 	}
 	--m_count;
 }

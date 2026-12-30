@@ -604,49 +604,49 @@ void Actor::KillImpl(Actor* apAttacker, float, bool abSendEvent, bool abRagdollI
         if (GraphHolder()->GetAnimationGraphManagerImpl(&graph)) BSAnimationGraphManager_ForEachAnimationGraph_UpdateRagdollConstraints(graph, &enabled);
         Counted::Release(graph);
         void* cell = Member<void*>(this, 0xb8);
-        void* world = cell ? TESObjectCELL_GetbhkWorld(cell) : 0;
-        WorldLock worldLock(world);
+        void* setWorldFunc = cell ? TESObjectCELL_GetbhkWorld(cell) : 0;
+        WorldLock worldLock(setWorldFunc);
         bhkUtilFunctions_DetachCollisionObjects(Get3D(), false);
         worldLock.Release();
     }
-    unsigned killerHandle = 0;
-    CountedOwner interaction;
-    if (TESObjectREFR_HasInteraction(this) && TESObjectREFR_GetInteraction(this, interaction.Receive())) {
-        if (RefrInteraction_IsInteractionTarget(interaction, this)) {
-            ActorVisitor visitor;
-            BSTObjectArenaScrapAllocBase_ctor(&visitor);
-            visitor.first = 0;
-            visitor.cursor = &visitor.first;
-            visitor.count = 0;
-            visitor.elements01 = _mm_setzero_si128();
-            visitor.element2 = 0;
-            visitor.capacity = 0;
-            TESObjectREFR_ForEachInteraction_lambda_0b4ea719(this, &visitor);
+    unsigned hdeathAnimTarget = 0;
+    CountedOwner spinteraction;
+    if (TESObjectREFR_HasInteraction(this) && TESObjectREFR_GetInteraction(this, spinteraction.Receive())) {
+        if (RefrInteraction_IsInteractionTarget(spinteraction, this)) {
+            ActorVisitor riderA;
+            BSTObjectArenaScrapAllocBase_ctor(&riderA);
+            riderA.first = 0;
+            riderA.cursor = &riderA.first;
+            riderA.count = 0;
+            riderA.elements01 = _mm_setzero_si128();
+            riderA.element2 = 0;
+            riderA.capacity = 0;
+            TESObjectREFR_ForEachInteraction_lambda_0b4ea719(this, &riderA);
             struct CanRagdollFunctor {} canRagdollAtCurrentLocation;
             CanRagdollFunctor* output = &canRagdollAtCurrentLocation;
-            BSTObjectArena_ForEach_Actor(&visitor, &output);
-            killerHandle = Member<unsigned>(interaction, 0x10);
-            BSTObjectArena_NiPointer_Actor_BSTObjectArenaScrapAlloc_32_dtor(&visitor);
+            BSTObjectArena_ForEach_Actor(&riderA, &output);
+            hdeathAnimTarget = Member<unsigned>(spinteraction, 0x10);
+            BSTObjectArena_NiPointer_Actor_BSTObjectArenaScrapAlloc_32_dtor(&riderA);
         } else {
             if (!KeywordBase()->HasKeyword(InteractionUtils_GetStayInFurnitureOnDeathKeyword(), false)) {
                 NiPoint3* position = &Member<NiPoint3>(this, 0xd0);
-                void* world = TESObjectREFR_GetWorldSpace(this);
-                void* cell = world ? TESWorldSpace_GetCellFromWorldCoord(world, position) : 0;
+                void* setWorldFunc = TESObjectREFR_GetWorldSpace(this);
+                void* cell = setWorldFunc ? TESWorldSpace_GetCellFromWorldCoord(setWorldFunc, position) : 0;
                 if (cell && Member<unsigned char>(cell, 0x44) == 8)
                     AIProcess_KnockExplosion(CurrentProcess(), this, position, 0);
                 else Actor_StopInteractingQuick(this, true, true, true);
             }
-            killerHandle = Member<unsigned>(interaction, 0x14);
+            hdeathAnimTarget = Member<unsigned>(spinteraction, 0x14);
         }
     }
     if (apAttacker) {
         unsigned handle;
-        killerHandle = *TESObjectREFR_GetHandle(apAttacker, &handle);
+        hdeathAnimTarget = *TESObjectREFR_GetHandle(apAttacker, &handle);
     }
-    CountedOwner controller;
-    if (CurrentProcess() && AIProcess_GetRagdollPenetrationUtil(CurrentProcess(), controller.Receive())) {
+    CountedOwner spragdollPenUtil;
+    if (CurrentProcess() && AIProcess_GetRagdollPenetrationUtil(CurrentProcess(), spragdollPenUtil.Receive())) {
         const bhkCharacterController* body = CurrentProcess() ? CurrentProcess()->GetCharController() : 0;
-        bhkRagdollPenetrationUtil_Initialize(controller, Get3D(), (body
+        bhkRagdollPenetrationUtil_Initialize(spragdollPenUtil, Get3D(), (body
             ? reinterpret_cast<const bhkNPCollisionObject*>(body)->GetCollisionFilterInfo()
             : CFilter()).group);
     }
@@ -690,8 +690,8 @@ void Actor::KillImpl(Actor* apAttacker, float, bool abSendEvent, bool abRagdollI
         }
     } else {
         if (CurrentProcess()) {
-            ActionObject* action = AIProcess_GetPoseBound(CurrentProcess());
-            if (action) action->Stop();
+            ActionObject* deathAnimAction = AIProcess_GetPoseBound(CurrentProcess());
+            if (deathAnimAction) deathAnimAction->Stop();
         }
         if (playerAttacker) TESNPC_MakeFriendIntoEnemyofPlayer(Member<void*>(this, 0xe0));
         void* attached = GetObject();
@@ -722,15 +722,15 @@ void Actor::KillImpl(Actor* apAttacker, float, bool abSendEvent, bool abRagdollI
         if (apAttacker && apAttacker->CurrentProcess()) {
             unsigned ownerHandle;
             unsigned* pOwnerHandle = AIProcess_GetCommandingActor(apAttacker->CurrentProcess(), &ownerHandle);
-            NiPointer<Actor> owner;
-            BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(pOwnerHandle, &owner);
-            if (owner) {
-                apAttacker = owner;
+            NiPointer<Actor> spcommanding;
+            BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(pOwnerHandle, &spcommanding);
+            if (spcommanding) {
+                apAttacker = spcommanding;
             }
         }
         if ((State() & 0x1e0000) != 0x20000) {
-            ActorPair event = { apAttacker, this };
-            BSTEventSource_ActorKill_Event_Notify(ActorKill_QEventSource(), &event);
+            ActorPair killActorEvent = { apAttacker, this };
+            BSTEventSource_ActorKill_Event_Notify(ActorKill_QEventSource(), &killActorEvent);
             if (playerAttacker && HasBit(Flags(), 4u)) PlayerCharacter_SetIsAMurderer(pPlayer_2);
             if (!playerVictim && (!HasBit(Flags(), 1u << 26) || playerAttacker)) {
                 float damage = CurrentProcess() ? Member<float>(CurrentProcess(), 0xa0) : 0;
@@ -743,16 +743,16 @@ void Actor::KillImpl(Actor* apAttacker, float, bool abSendEvent, bool abRagdollI
                 }
                 if (proxy || (damage > 0 && GamePlayFormulas_ShouldRewardExperienceForKill(damage, AVOwner()->GetPermanentValue(Member<void*>(BSTSingletonImplicit_ActorValue_QInstance(), 0xd8))))) {
                     short level = TESNPC_GetXPValue(Member<void*>(this, 0xe0), ExtraDataList_GetInstanceData(Member<void*>(this, 0x100)));
-                    float reward = GamePlayFormulas_GetExperienceReward(0, PlayerCharacter_GetDifficultyLevel(pPlayer_2), static_cast<float>(level));
+                    float freward = GamePlayFormulas_GetExperienceReward(0, PlayerCharacter_GetDifficultyLevel(pPlayer_2), static_cast<float>(level));
                     if (originalAttacker == TESObjectREFR_pPlayerRefr) {
                         Item victim;
                         BGSObjectInstance_ctor_TESForm(&victim, this, 0);
-                        BGSEntryPoint_HandleEntryPoint(0x52, pPlayer_2, &victim, &reward);
+                        BGSEntryPoint_HandleEntryPoint(0x52, pPlayer_2, &victim, &freward);
                         Counted::Release(victim.instance);
                     }
                     Item weapon;
                     Actor_GetCurrentWeapon(pPlayer_2, &weapon, BGSEquipIndex_DEFAULT);
-                    Actor_RewardExperience(pPlayer_2, reward, 0, this, weapon.base);
+                    Actor_RewardExperience(pPlayer_2, freward, 0, this, weapon.base);
                     Counted::Release(weapon.instance);
                 }
             }
@@ -760,52 +760,52 @@ void Actor::KillImpl(Actor* apAttacker, float, bool abSendEvent, bool abRagdollI
         if (CurrentProcess()) NotifyProcessTarget(this);
         unsigned sourceHandle;
         Member<unsigned>(this, 0x384) = (apAttacker ? ActorHandle(*TESObjectREFR_GetHandle(apAttacker, &sourceHandle)) : ActorHandle(BSUntypedPointerHandle_21_5_hNull)).value;
-        bool skipAnimation = false;
+        bool hasRagdollFunct = false;
         Counted* graph = 0;
-        if (GraphHolder()->GetAnimationGraphManagerImpl(&graph)) BSAnimationGraphManager_ForEachAnimationGraph_HasRagdollFunctor(graph, &skipAnimation);
+        if (GraphHolder()->GetAnimationGraphManagerImpl(&graph)) BSAnimationGraphManager_ForEachAnimationGraph_HasRagdollFunctor(graph, &hasRagdollFunct);
         Counted::Release(graph);
         bool played = false;
         float animationTime = 0;
-        if (!skipAnimation) {
-            unsigned targetHandle = 0;
-            Counted* pair = 0;
+        if (!hasRagdollFunct) {
+            unsigned htarget = 0;
+            Counted* spinteraction2 = 0;
             void* extras = Member<void*>(this, 0x100);
             bool hasPair;
             {
                 BSAutoReadLock locker(&Member<BSReadWriteLock>(extras, 0x20));
                 hasPair = BaseExtraList_HasExtra(&Member<void*>(extras, 8), 0xa9);
             }
-            if (hasPair && TESObjectREFR_GetInteraction(this, &pair)) {
-                unsigned partner = Member<unsigned>(pair, 0x14);
-                targetHandle = partner;
+            if (hasPair && TESObjectREFR_GetInteraction(this, &spinteraction2)) {
+                unsigned partner = Member<unsigned>(spinteraction2, 0x14);
+                htarget = partner;
                 unsigned self;
                 if (!(Member<unsigned>(this, 0x28) & 0x3ff)) self = BSUntypedPointerHandle_21_5_hNull;
                 else BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(&self, this);
-                if (partner == self) targetHandle = Member<unsigned>(pair, 0x10);
+                if (partner == self) htarget = Member<unsigned>(spinteraction2, 0x10);
             }
             Actor* target = 0;
-            BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&targetHandle, &target);
+            BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&htarget, &target);
             Actor* pTarget;
             if (abRagdollInstant) {
                 pTarget = target;
-                ActionTarget choice = { pTarget, false, false, true };
-                Actor_RagdollInstant(this, &choice);
+                ActionTarget data = { pTarget, false, false, true };
+                Actor_RagdollInstant(this, &data);
             } else {
                 void* def = Member<void*>(BSTSingletonImplicit_BGSDefaultObjectManager_QInstance(), 0x300);
                 pTarget = target;
-                TESActionData primary(this, def, pTarget);
-                if (BGSAnimationSystemUtils_RunActionOnActor_bool(this, &primary, false)) {
+                TESActionData actionData(this, def, pTarget);
+                if (BGSAnimationSystemUtils_RunActionOnActor_bool(this, &actionData, false)) {
                     played = true;
-                    animationTime = AnimationSystemUtils::GetAnimationMaxDuration(*primary.actorRef);
+                    animationTime = AnimationSystemUtils::GetAnimationMaxDuration(*actionData.actorRef);
                 } else {
                     void* fallbackDef = Member<void*>(BSTSingletonImplicit_BGSDefaultObjectManager_QInstance(), 0x2f8);
-                    TESActionData fallback(this, fallbackDef, pTarget);
-                    if (TESActionData_DoIt(&fallback))
-                        animationTime = AnimationSystemUtils::GetAnimationMaxDuration(*fallback.actorRef);
+                    TESActionData actionData2(this, fallbackDef, pTarget);
+                    if (TESActionData_DoIt(&actionData2))
+                        animationTime = AnimationSystemUtils::GetAnimationMaxDuration(*actionData2.actorRef);
                 }
             }
             if (pTarget) pTarget->ReleaseHandle();
-            Counted::Release(pair);
+            Counted::Release(spinteraction2);
         }
         if (CurrentProcess()) {
             AIProcess_ClearAllHeadTrackTargets(CurrentProcess(), this);
@@ -839,18 +839,18 @@ void Actor::KillImpl(Actor* apAttacker, float, bool abSendEvent, bool abRagdollI
             if (bVATSPlayerDeath_uValue_str) {
                 bool change = !pPlayer_2->CheckPlayer();
                 if (change) bhkNPCollisionObject_ResetSim(TESObjectREFR_Get3D(this), true);
-                void* command = 0;
-                if (Member<unsigned>(BSTSingletonSDMBase_pinstanceS_VATS, 0x40) != 1 || !VATS_GetCurrentAction(BSTSingletonSDMBase_pinstanceS_VATS, &command) || Member<unsigned>(command, 4) != 9) {
+                void* spcommand = 0;
+                if (Member<unsigned>(BSTSingletonSDMBase_pinstanceS_VATS, 0x40) != 1 || !VATS_GetCurrentAction(BSTSingletonSDMBase_pinstanceS_VATS, &spcommand) || Member<unsigned>(spcommand, 4) != 9) {
                     VATS_InitPlayerDeath(BSTSingletonSDMBase_pinstanceS_VATS);
                     if (change) {
                         void* cell = Member<void*>(this, 0xb8);
-                        void* world = cell ? TESObjectCELL_GetbhkWorld(cell) : 0;
-                        WorldLock worldLock(world);
+                        void* setWorldFunc = cell ? TESObjectCELL_GetbhkWorld(cell) : 0;
+                        WorldLock worldLock(setWorldFunc);
                         BSVisit_TraverseScenegraphNPCollision_lambda_71c87d0d(TESObjectREFR_Get3D(this), StopCollisionVelocityFunctor());
                         worldLock.Release();
                     }
                 }
-                BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(command);
+                BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(spcommand);
             } else PlayerCamera_StartBleedoutMode(BSTSingletonSDMBase_pinstanceS_PlayerCamera);
         }
         SetLife(1);
@@ -863,9 +863,9 @@ void Actor::KillImpl(Actor* apAttacker, float, bool abSendEvent, bool abRagdollI
         Update();
         if (!wasDown) Actor_AddDeathItems(this);
         if (CurrentProcess() && Actor_CanBeDisarmed(this)) {
-            unsigned owner;
-            if (!skipAnimation || (character &&
-                GetProcessLevel() == 0 && !*AIProcess_GetCommandingActor(CurrentProcess(), &owner) &&
+            unsigned spcommanding;
+            if (!hasRagdollFunct || (character &&
+                GetProcessLevel() == 0 && !*AIProcess_GetCommandingActor(CurrentProcess(), &spcommanding) &&
                 BSRandom_UnsignedInt_uint(~0u) % 100 < iDeathDropWeaponChance_uValue_str)) Actor_DropAddOnObjects(this);
         }
         ActorState* state = GetActorState();
@@ -908,14 +908,14 @@ void Actor::KillImpl(Actor* apAttacker, float, bool abSendEvent, bool abRagdollI
                 delay = 0;
             } else {
                 delay = fDyingTimer_uValue_str;
-                if (animationTime > delay && !skipAnimation) delay = animationTime;
+                if (animationTime > delay && !hasRagdollFunct) delay = animationTime;
             }
             AIProcess_SetDyingTimer(CurrentProcess(), delay);
             if (state->ReadState()) {
                 void* cell = Member<void*>(this, 0xb8);
-                GraphWorld world(cell ? TESObjectCELL_GetbhkWorld(cell) : 0, false);
+                GraphWorld setWorldFunc(cell ? TESObjectCELL_GetbhkWorld(cell) : 0, false);
                 Counted* graphManager = 0;
-                if (GraphHolder()->GetAnimationGraphManagerImpl(&graphManager)) BSAnimationGraphManager_ForEachAnimationGraph_SetPhysicsWorldFunctor(graphManager, &world);
+                if (GraphHolder()->GetAnimationGraphManagerImpl(&graphManager)) BSAnimationGraphManager_ForEachAnimationGraph_SetPhysicsWorldFunctor(graphManager, &setWorldFunc);
                 Counted::Release(graphManager);
             }
             struct LoadedRefData { char pad[0x20]; unsigned char bHas3D : 1; };
@@ -923,13 +923,13 @@ void Actor::KillImpl(Actor* apAttacker, float, bool abSendEvent, bool abRagdollI
             bool bHas3D = attachment ? (attachment->bHas3D != 0) : false;
             if (bHas3D) {
                 void* cell = Member<void*>(this, 0xb8);
-                void* world = cell ? TESObjectCELL_GetbhkWorld(cell) : 0;
-                WorldLock worldLock(world);
+                void* setWorldFunc = cell ? TESObjectCELL_GetbhkWorld(cell) : 0;
+                WorldLock worldLock(setWorldFunc);
                 bhkUtilFunctions_SetLayer(character, 32);
                 unsigned movement = (State() >> 21) & 15;
                 bool inTransition = movement - 5 <= 1;
                 if (!played && (movement == 0 || movement == 7 || inTransition)) {
-                    if (skipAnimation) {
+                    if (hasRagdollFunct) {
                         {
                             bool enabled = false;
                             Counted* graphManager = 0;
@@ -937,42 +937,42 @@ void Actor::KillImpl(Actor* apAttacker, float, bool abSendEvent, bool abRagdollI
                             Counted::Release(graphManager);
                         }
                         {
-                            GraphMode mode = { 1, false };
+                            GraphMode changeMotionFunc = { 1, false };
                             Counted* graphManager = 0;
-                            if (GraphHolder()->GetAnimationGraphManagerImpl(&graphManager)) BSAnimationGraphManager_ForEachAnimationGraph_ChangeMotionOnAttachments(graphManager, &mode);
+                            if (GraphHolder()->GetAnimationGraphManagerImpl(&graphManager)) BSAnimationGraphManager_ForEachAnimationGraph_ChangeMotionOnAttachments(graphManager, &changeMotionFunc);
                             Counted::Release(graphManager);
                         }
                         {
-                            GraphBlend blend = { false, false };
+                            GraphBlend enanbleUnlockedConstraints = { false, false };
                             Counted* graphManager = 0;
-                            if (GraphHolder()->GetAnimationGraphManagerImpl(&graphManager)) BSAnimationGraphManager_ForEachAnimationGraph_SetUnlockedBoneConstraintsEnabledFunctor(graphManager, &blend);
+                            if (GraphHolder()->GetAnimationGraphManagerImpl(&graphManager)) BSAnimationGraphManager_ForEachAnimationGraph_SetUnlockedBoneConstraintsEnabledFunctor(graphManager, &enanbleUnlockedConstraints);
                             Counted::Release(graphManager);
                         }
                         if (!abRagdollInstant && !inTransition && !HasBit(Member<unsigned>(this, 0x134), 0x200000u)) {
                             uiFlags |= 0x20000000;
                             Actor* target = 0;
-                            BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&killerHandle, &target);
+                            BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&hdeathAnimTarget, &target);
                             void* def = Member<void*>(BSTSingletonImplicit_BGSDefaultObjectManager_QInstance(), 0x300);
                             Actor* pTarget = target;
                             {
-                                TESActionData action(this, def, pTarget);
-                                if (!BGSAnimationSystemUtils_RunActionOnActor_bool(this, &action, false))
+                                TESActionData deathAnimAction(this, def, pTarget);
+                                if (!BGSAnimationSystemUtils_RunActionOnActor_bool(this, &deathAnimAction, false))
                                     uiFlags &= ~0x20000000u;
                             }
                             if (pTarget) pTarget->ReleaseHandle();
                         } else {
                             Actor* target = 0;
-                            BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&killerHandle, &target);
+                            BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&hdeathAnimTarget, &target);
                             Actor* pTarget = target;
-                            ActionTarget choice = { pTarget, false, false, true };
-                            Actor_RagdollInstant(this, &choice);
+                            ActionTarget data = { pTarget, false, false, true };
+                            Actor_RagdollInstant(this, &data);
                             if (pTarget) pTarget->ReleaseHandle();
                         }
                     } else {
                         uiFlags &= ~0x100u;
                         TESHavokUtilities_NotifyReferenceOfDynamicMovement(this, true);
-                        RagdollSetup setup;
-                        NiAVObject_Update(character, &setup);
+                        RagdollSetup update;
+                        NiAVObject_Update(character, &update);
                         bhkWorld_SetMotion(character, 1, true, true, true);
                     }
                     bool applyImpulse = CurrentProcess() ? AIProcess_GetAllowDeathForce(CurrentProcess()) : true;
@@ -1018,12 +1018,12 @@ void Actor::KillImpl(Actor* apAttacker, float, bool abSendEvent, bool abRagdollI
                     AIProcess_SetSitSleepState(CurrentProcess(), this, false);
             }
             bool enabled = false;
-            if (GraphHolder()->GetGraphVariableBool(0x21, &enabled) && enabled && skipAnimation) {
+            if (GraphHolder()->GetGraphVariableBool(0x21, &enabled) && enabled && hasRagdollFunct) {
                 if (CurrentProcess() && CurrentProcess()->GetCharController()) {
                     bhkCharacterController* body = CurrentProcess() ? CurrentProcess()->GetCharController() : 0;
                     body->SetPosition(&Member<NiPoint3>(this, 0x158), true);
-                    GraphWorld world(0, false);
-                    IAnimationGraphManagerHolder_ForEachAnimationGraph_SetPhysicsWorldFunctor(GraphHolder(), &world);
+                    GraphWorld setWorldFunc(0, false);
+                    IAnimationGraphManagerHolder_ForEachAnimationGraph_SetPhysicsWorldFunctor(GraphHolder(), &setWorldFunc);
                 }
             } else Actor_DetachCharController(this);
         } else {
@@ -1034,9 +1034,9 @@ void Actor::KillImpl(Actor* apAttacker, float, bool abSendEvent, bool abRagdollI
             unsigned relationship = 0;
             if (apAttacker)
                 relationship = BGSRelationship_iNumericValueForRelationShip[BGSRelationship_GetRelationshipLevel_TESNPC(Member<void*>(this, 0xe0), Member<void*>(apAttacker, 0xe0))];
-            DeathEvent event;
-            BGSKillActorEvent_ctor(&event, this, apAttacker, TESObjectREFR_GetCurrentLocation(this), 0, relationship);
-            BGSStoryEventManager_AddEvent(BSTSingletonImplicit_BGSStoryEventManager_QInstance(), BGSKillActorEvent_uiIndex, &event);
+            DeathEvent killActorEvent;
+            BGSKillActorEvent_ctor(&killActorEvent, this, apAttacker, TESObjectREFR_GetCurrentLocation(this), 0, relationship);
+            BGSStoryEventManager_AddEvent(BSTSingletonImplicit_BGSStoryEventManager_QInstance(), BGSKillActorEvent_uiIndex, &killActorEvent);
         }
         if (CurrentProcess()) {
             AIProcess_SetDyingFromBleedout(CurrentProcess(), false);

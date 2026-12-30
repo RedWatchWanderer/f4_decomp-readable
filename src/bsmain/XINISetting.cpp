@@ -45,17 +45,17 @@ struct Setting {
 };
 
 // Copies the part of the name before the first ':' (or all of it).
-void Setting::INISettingCollection_SubKey(char* prefix) {
-    if (!prefix) {
+void Setting::INISettingCollection_SubKey(char* apSubKey) {
+    if (!apSubKey) {
         return;
     }
-    *prefix = 0;
+    *apSubKey = 0;
     const char* text = pKey;
     if (text) {
         const char* colon = strchr(text, ':');
         size_t span = colon ? static_cast<size_t>(colon - text) : strlen(text);
         uint32_t length = static_cast<uint32_t>(span);
-        strncpy_s(prefix, length + static_cast<size_t>(1), text, length);
-        prefix[length] = 0;
+        strncpy_s(apSubKey, length + static_cast<size_t>(1), text, length);
+        apSubKey[length] = 0;
     }
 }

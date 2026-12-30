@@ -27,13 +27,13 @@ struct NavMeshSearchMaxCost
 extern void* NavMeshSearchMaxCost_vftable[];
 void BSNavmeshSearch_ctor();
 
-NavMeshSearchMaxCost* NavMeshSearchMaxCost_ctor(NavMeshSearchMaxCost* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3)
+NavMeshSearchMaxCost* NavMeshSearchMaxCost_ctor(NavMeshSearchMaxCost* apThis, unsigned __int64 arRequest, unsigned __int64 arHighLevelSolution, unsigned __int64 arBadNodeArray)
 {
 	BSNavmeshSearch_ctor();
-	apThis->rCurrentRequest = auiArg1;
-	apThis->rBadNodes = auiArg3;
+	apThis->rCurrentRequest = arRequest;
+	apThis->rBadNodes = arBadNodeArray;
 	apThis->pVtable = NavMeshSearchMaxCost_vftable;
-	apThis->rHighLevelSolution = auiArg2;
+	apThis->rHighLevelSolution = arHighLevelSolution;
 	apThis->fMaxDist = 0;
 	apThis->bHasGoalNode = 0;
 	return apThis;

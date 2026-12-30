@@ -83,15 +83,15 @@ extern char NiStepPosKey_FillDerivedVals_address[];
 extern void* NiAnimationKey_ms_inserts[];
 void NiStepPosKey_Insert();
 
-void NiStepPosKey_RegisterSupportedFunctions(unsigned int auiArg0, unsigned int auiArg1)
+void NiStepPosKey_RegisterSupportedFunctions(unsigned int eContent, unsigned int eType)
 {
-	NiAnimationKey_ms_curves[(int)((unsigned int)auiArg1) + (((int)((unsigned int)auiArg0) * 3) * 2)] = NiStepPosKey_ComputeMaxCurvature_address;
-	NiAnimationKey_ms_interps[(int)((unsigned int)auiArg1) + (((int)((unsigned int)auiArg0) * 3) * 2)] = NiStepPosKey_Interpolate;
-	NiAnimationKey_ms_interpd1s[(int)((unsigned int)auiArg1) + (((int)((unsigned int)auiArg0) * 3) * 2)] = NiStepPosKey_InterpolateD1;
-	NiAnimationKey_ms_interpd2s[(int)((unsigned int)auiArg1) + (((int)((unsigned int)auiArg0) * 3) * 2)] = NiStepPosKey_InterpolateD2;
-	NiAnimationKey_ms_equals[(int)((unsigned int)auiArg1) + (((int)((unsigned int)auiArg0) * 3) * 2)] = NiStepPosKey_Equal_address;
-	NiAnimationKey_ms_fillderived[(int)((unsigned int)auiArg1) + (((int)((unsigned int)auiArg0) * 3) * 2)] = NiStepPosKey_FillDerivedVals_address;
-	NiAnimationKey_ms_inserts[(int)((unsigned int)auiArg1) + (((int)((unsigned int)auiArg0) * 3) * 2)] = NiStepPosKey_Insert;
+	NiAnimationKey_ms_curves[(int)((unsigned int)eType) + (((int)((unsigned int)eContent) * 3) * 2)] = NiStepPosKey_ComputeMaxCurvature_address;
+	NiAnimationKey_ms_interps[(int)((unsigned int)eType) + (((int)((unsigned int)eContent) * 3) * 2)] = NiStepPosKey_Interpolate;
+	NiAnimationKey_ms_interpd1s[(int)((unsigned int)eType) + (((int)((unsigned int)eContent) * 3) * 2)] = NiStepPosKey_InterpolateD1;
+	NiAnimationKey_ms_interpd2s[(int)((unsigned int)eType) + (((int)((unsigned int)eContent) * 3) * 2)] = NiStepPosKey_InterpolateD2;
+	NiAnimationKey_ms_equals[(int)((unsigned int)eType) + (((int)((unsigned int)eContent) * 3) * 2)] = NiStepPosKey_Equal_address;
+	NiAnimationKey_ms_fillderived[(int)((unsigned int)eType) + (((int)((unsigned int)eContent) * 3) * 2)] = NiStepPosKey_FillDerivedVals_address;
+	NiAnimationKey_ms_inserts[(int)((unsigned int)eType) + (((int)((unsigned int)eContent) * 3) * 2)] = NiStepPosKey_Insert;
 }
 }   // namespace ns_NiStepPosKey_RegisterSupportedFunctions
 
@@ -104,17 +104,17 @@ struct NiAnimationKey
 
 extern "C" void NiPosKey_SaveBinary(void* object, void* element);
 
-void NiStepPosKey_SaveToStream(void* object, NiAnimationKey* elements, uint32_t count)
+void NiStepPosKey_SaveToStream(void* stream, NiAnimationKey* pkKeys, uint32_t uiNumKeys)
 {
-    if (count == 0)
+    if (uiNumKeys == 0)
         return;
 
-    uint64_t remaining = count;
-    NiAnimationKey* current = elements;
+    uint64_t remaining = uiNumKeys;
+    NiAnimationKey* current = pkKeys;
 
     do
     {
-        NiPosKey_SaveBinary(object, current);
+        NiPosKey_SaveBinary(stream, current);
         ++current;
     } while (--remaining);
 }
@@ -185,9 +185,9 @@ protected:
 };
 
 // src: TABLE (InterpolateD1 slot of the interpolation table of the animation keys; the other functions of the class are in the same row)
-void NiStepPosKey::InterpolateD1(float /*fraction*/, const NiAnimationKey* startKey, const NiAnimationKey* endKey, void* result)
+void NiStepPosKey::InterpolateD1(float /*fraction*/, const NiAnimationKey* pKey0, const NiAnimationKey* pKey1, void* pResult)
 {
-    *static_cast<NiPoint3*>(result) = static_cast<const NiStepPosKey*>(startKey)->position - static_cast<const NiStepPosKey*>(endKey)->position;
+    *static_cast<NiPoint3*>(pResult) = static_cast<const NiStepPosKey*>(pKey0)->position - static_cast<const NiStepPosKey*>(pKey1)->position;
 }
 }   // namespace ns_NiStepPosKey_InterpolateD1
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")

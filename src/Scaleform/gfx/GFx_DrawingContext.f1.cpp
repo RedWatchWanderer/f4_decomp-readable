@@ -430,8 +430,8 @@ bool DrawingContext::DefPointTestLocal(const Render::PointF& pt, bool testShape,
     {
         const Render::TreeShape* shape = (const Render::TreeShape*)pTreeContainer->GetReadOnlyData()->Children.GetAt(i);
         Render::ShapeMeshProvider* provider = shape->GetReadOnlyData()->pMeshProvider;
-        Render::RectF bounds = provider->Provider.GetIdentityBounds();
-        if (bounds.Contains(pt))
+        Render::RectF b = provider->Provider.GetIdentityBounds();
+        if (b.Contains(pt))
         {
             if (testShape)
                 return Render::HitTestFill(*provider->pShapeData, Scaleform_Render_Matrix2x4_float_Identity, pt.x, pt.y);

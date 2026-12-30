@@ -1327,11 +1327,11 @@ float BGSProcedurePatrolExecState::GetPatrolPointRadius()
 {
     float result = fStandardPatrolPointRadius;
     uint32_t handle;
-    SmartPtr sp;
+    SmartPtr spref;
     const uint32_t* resolved = PatrolActorPackageData_GetCurrentReference(pPatrolData, &handle);
-    sp.ptr = 0;
-    ResolveHandle(resolved, sp);
-    TESObjectREFR* refr = sp.ptr;
+    spref.ptr = 0;
+    ResolveHandle(resolved, spref);
+    TESObjectREFR* refr = spref.ptr;
     if (refr)
     {
         TESBoundObject* base = refr->baseObject;

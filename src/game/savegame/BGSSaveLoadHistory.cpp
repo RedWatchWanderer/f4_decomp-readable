@@ -130,16 +130,16 @@ public:
 };
 
 // src: PC_PDB_2019 0x140ce9c70
-void BGSSaveLoadHistory::AddNoteVarArgs(const char* format, char* args)
+void BGSSaveLoadHistory::AddNoteVarArgs(const char* apNote, char* aVarList)
 {
     if (!bUseSaveGameHistory_uValue_str) {
         return;
     }
-    char buffer[1024];
-    int length = vsprintf(buffer, format, args);
+    char ptempString[1024];
+    int length = vsprintf(ptempString, apNote, aVarList);
     if (length > 0) {
         char* note = static_cast<char*>(MemoryManager::GetSingleton().Allocate(length + 1, 0, false));
-        strcpy_s(note, length + 1, buffer);
+        strcpy_s(note, length + 1, ptempString);
         BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
         uint32_t index = notes.AddUninitialized(functor, allocator.capacity, sizeof(char*));
         if (index != 0xFFFFFFFF) {
@@ -176,21 +176,21 @@ void BGSSaveLoadHistory::Load(BGSSaveLoadFile * apFile)
     uint32_t addUninitialized;
     char *v3;
     uint32_t v4;
-    uint32_t home_8;
+    uint32_t icount;
     struct { uint8_t **f0; uint8_t *f1; } m_s58;
-    uint8_t s48[48];
+    uint8_t loadBuffer[48];
 
-    BGSLoadGameBuffer_ctor(s48);
-    ((BGSLoadGameBuffer *)(s48))->Load((BGSSaveLoadFile *)(a1));
-    home_8 = 0;
-    ((BGSLoadGameBuffer *)(s48))->LoadDataEndian((void *)((uint8_t *)(&home_8)), 4, 4);
-    if (*(int *)(self + 0x10) + home_8 > *(uint32_t *)(self + 8)) {
+    BGSLoadGameBuffer_ctor(loadBuffer);
+    ((BGSLoadGameBuffer *)(loadBuffer))->Load((BGSSaveLoadFile *)(a1));
+    icount = 0;
+    ((BGSLoadGameBuffer *)(loadBuffer))->LoadDataEndian((void *)((uint8_t *)(&icount)), 4, 4);
+    if (*(int *)(self + 0x10) + icount > *(uint32_t *)(self + 8)) {
         m_s58.f0 = (uint8_t **)(&BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable);
         m_s58.f1 = self;
-        BSTArrayBase_SetAllocSize((uint8_t *)(self + 0x10),(uint8_t *)&m_s58.f0,*(uint32_t *)(self + 8), *(int *)(self + 0x10) + home_8,8);
+        BSTArrayBase_SetAllocSize((uint8_t *)(self + 0x10),(uint8_t *)&m_s58.f0,*(uint32_t *)(self + 8), *(int *)(self + 0x10) + icount,8);
     }
-    for (v4 = 0; v4 < home_8; v4 = v4 + 1) {
-        v3 = ((BGSLoadGameBuffer *)(s48))->LoadStringA((char *)0x0);
+    for (v4 = 0; v4 < icount; v4 = v4 + 1) {
+        v3 = ((BGSLoadGameBuffer *)(loadBuffer))->LoadStringA((char *)0x0);
         m_s58.f0 = (uint8_t **)(&BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable);
         m_s58.f1 = self;
         addUninitialized = BSTArrayBase_AddUninitialized((uint8_t *)(self + 0x10),(uint8_t *)&m_s58.f0, acc_8_1((uint8_t *)(self)),8);
@@ -199,7 +199,7 @@ void BGSSaveLoadHistory::Load(BGSSaveLoadFile * apFile)
             *v1 = (uint64_t)(v3);
         }
     }
-    BGSLoadGameBuffer_dtor(s48);
+    BGSLoadGameBuffer_dtor(loadBuffer);
     return;
 }
 }   // namespace ns_BGSSaveLoadHistory_Load
@@ -326,13 +326,13 @@ bool BSTArrayBase_SetAllocSize(uint32_t* count, BSTArrayAllocatorFunctor<BSTArra
                   uint32_t capacity, uint32_t requested, uint32_t elementSize);
 
 // Grows the array so that additionalCount more pointers fit, if they do not already.
-void AllocateSufficient_char_BSTArrayHeapAllocator(PointerArray* array, uint32_t additionalCount)
+void AllocateSufficient_char_BSTArrayHeapAllocator(PointerArray* arArray, uint32_t auiNumToAdd)
 {
-    uint32_t requested = array->size + additionalCount;
-    if (requested > array->capacity)
+    uint32_t requested = arArray->size + auiNumToAdd;
+    if (requested > arArray->capacity)
     {
-        BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
-        BSTArrayBase_SetAllocSize(&array->size, &allocator, array->capacity, requested, sizeof(void*));
+        BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(arArray);
+        BSTArrayBase_SetAllocSize(&arArray->size, &allocator, arArray->capacity, requested, sizeof(void*));
     }
 }
 }   // namespace ns_AllocateSufficient_char_BSTArrayHeapAllocator
@@ -375,7 +375,7 @@ struct BufferArray
 
 void BSTArrayHeapAllocator_Deallocate(BufferArray* array);
 
-void BufferArray::ClearArrayOfArrays_char_BSTArrayHeapAllocator(bool releaseArray)
+void BufferArray::ClearArrayOfArrays_char_BSTArrayHeapAllocator(bool abFreeMemory)
 {
     OwnedBuffer** cursor = Begin();
     OwnedBuffer** end = End();
@@ -384,7 +384,7 @@ void BufferArray::ClearArrayOfArrays_char_BSTArrayHeapAllocator(bool releaseArra
 
     if (buffers)
     {
-        if (releaseArray)
+        if (abFreeMemory)
             BSTArrayHeapAllocator_Deallocate(this);
         count = 0;
     }
@@ -491,14 +491,14 @@ struct PointerArray {
 };
 
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_char_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& item) {
+uint32_t BSTArray_char_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
         void** slot = &elements[index];
         if (slot) {
-            *slot = item;
+            *slot = aValue;
         }
     }
     return index;
@@ -529,10 +529,10 @@ struct CharPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void CharPtrArray::Clear(bool freeMemory)
+void CharPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -548,9 +548,9 @@ struct CharPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void CharPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void CharPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(char*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(char*));
 }
 }   // namespace ns_BSTArray_char_BSTArrayHeapAllocator_MoveItems_BGSSaveLoadHistory
 
@@ -580,10 +580,10 @@ public:
 void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
 
 // Resizes to the count, growing through the allocator.
-void Array::BSTArray_char_BSTArrayHeapAllocator_SetAllocSize_BGSSaveLoadHistory(uint32_t count)
+void Array::BSTArray_char_BSTArrayHeapAllocator_SetAllocSize_BGSSaveLoadHistory(uint32_t aiAllocSize)
 {
     uint32_t oldCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, count, 8);
+    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 8);
 }
 }   // namespace ns_BSTArray_char_BSTArrayHeapAllocator_SetAllocSize_BGSSaveLoadHistory

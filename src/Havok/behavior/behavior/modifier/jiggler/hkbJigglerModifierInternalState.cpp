@@ -136,8 +136,8 @@ public:
     bool m_isActive;
 };
 
-void hkbJigglerModifier::getInternalState(hkReferencedObject& internalState) const {
-    hkbJigglerModifierInternalState& dst = (hkbJigglerModifierInternalState&)internalState;
+void hkbJigglerModifier::getInternalState(hkReferencedObject& internalStateOut) const {
+    hkbJigglerModifierInternalState& dst = (hkbJigglerModifierInternalState&)internalStateOut;
     dst.m_currentVelocitiesWS.copyFrom(m_currentVelocitiesWS);
     dst.m_currentPositions.copyFrom(m_currentPositions);
     dst.m_timeStep = m_timeStep;
@@ -205,8 +205,8 @@ public:
     unsigned char m_initNextModify_m_bool;
 };
 
-void hkbJigglerModifier::setInternalState(const hkReferencedObject& state) {
-    const hkbJigglerModifierInternalState& s = (const hkbJigglerModifierInternalState&)state;
+void hkbJigglerModifier::setInternalState(const hkReferencedObject& internalStateIn) {
+    const hkbJigglerModifierInternalState& s = (const hkbJigglerModifierInternalState&)internalStateIn;
     m_f70.copy(s.m_f10);
     m_f80.copy(s.m_f20);
     m_timeStep = s.m_timeStep;
@@ -237,9 +237,9 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkbJigglerModifierInternalState_operator_new(unsigned long long value)
+void hkbJigglerModifierInternalState_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkbJigglerModifierInternalState_operator_new

@@ -2260,12 +2260,12 @@ private:
 };
 
 // src: PC_PDB_2019 0x141d72190
-bool bhkWorld::RemovePhysicsStepListener(bhkIWorldStepListener& listener)
+bool bhkWorld::RemovePhysicsStepListener(bhkIWorldStepListener& arListener)
 {
     AutoMemContext context(kHavokContext);
     bool removed = false;
     BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> lock(StepListenerALock);
-    const uint32_t index = StepListenerA.Find(&listener);
+    const uint32_t index = StepListenerA.Find(&arListener);
     if (index != static_cast<uint32_t>(-1)) {
         StepListenerA.Remove(index);
         removed = true;
@@ -2357,13 +2357,13 @@ public:
 };
 
 // src: symbol map (?AddPhysicsSystem@bhkWorld@@QEAAXAEAVhknpPhysicsSystem@@_N@Z)
-void bhkWorld::AddPhysicsSystem(hknpPhysicsSystem& system, bool activate)
+void bhkWorld::AddPhysicsSystem(hknpPhysicsSystem& arPhysicsSystem, bool aStartActive)
 {
     hknpBSWorldLock lock(pWorld, hknpBSWorldLock::kWrite);
-    if (!activate)
-        system.addToWorld(additionMode, hknpWorld::ADD_AS_ACTIVE, hknpActivationMode::KEEP_DEACTIVATED);
+    if (!aStartActive)
+        arPhysicsSystem.addToWorld(additionMode, hknpWorld::ADD_AS_ACTIVE, hknpActivationMode::KEEP_DEACTIVATED);
     else
-        system.addToWorld(additionMode, 0, hknpActivationMode::ACTIVATE);
+        arPhysicsSystem.addToWorld(additionMode, 0, hknpActivationMode::ACTIVATE);
 }
 }   // namespace ns_bhkWorld_AddPhysicsSystem
 
@@ -3260,14 +3260,14 @@ public:
 
 template <>
 uint32_t BSTArray<DeferredPhysicsWorld::Command<DeferredPhysicsWorld::hknpBSScaleConvexShapeCommand>, BSTAlignedHeapArrayAllocator<16>::Allocator>::Add(
-    DeferredPhysicsWorld::Command<DeferredPhysicsWorld::hknpBSScaleConvexShapeCommand>&& item) {
+    DeferredPhysicsWorld::Command<DeferredPhysicsWorld::hknpBSScaleConvexShapeCommand>&& amValue) {
     uint32_t idx;
     {
         LocalFunctor func(this);
         idx = AddUninitialized(*reinterpret_cast<BSTArrayBase::IAllocatorFunctor*>(&func), capacity, sizeof(DeferredPhysicsWorld::Command<DeferredPhysicsWorld::hknpBSScaleConvexShapeCommand>));
     }
     ::new (static_cast<DeferredPhysicsWorld::Command<DeferredPhysicsWorld::hknpBSScaleConvexShapeCommand>*>(data) + idx) DeferredPhysicsWorld::Command<DeferredPhysicsWorld::hknpBSScaleConvexShapeCommand>(
-        static_cast<DeferredPhysicsWorld::Command<DeferredPhysicsWorld::hknpBSScaleConvexShapeCommand>&&>(item));
+        static_cast<DeferredPhysicsWorld::Command<DeferredPhysicsWorld::hknpBSScaleConvexShapeCommand>&&>(amValue));
     return idx;
 }
 }   // namespace ns_BSTArray_Add_hknpBSScaleConvexShapeCommand

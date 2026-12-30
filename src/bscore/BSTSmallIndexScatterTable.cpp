@@ -105,12 +105,12 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager*, int*) throw();
 
-uint32_t* BSTSmallIndexScatterTableUtil_NewTable(uint32_t count)
+uint32_t* BSTSmallIndexScatterTableUtil_NewTable(uint32_t auiSize)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    uint32_t* data = (uint32_t*)MemoryManager_Instance_cbuffer.Allocate((uint64_t)count * sizeof(uint32_t), 0, false);
-    for (uint32_t i = 0; i < count; ++i)
+    uint32_t* data = (uint32_t*)MemoryManager_Instance_cbuffer.Allocate((uint64_t)auiSize * sizeof(uint32_t), 0, false);
+    for (uint32_t i = 0; i < auiSize; ++i)
         data[i] = 0xffffffff;
     return data;
 }

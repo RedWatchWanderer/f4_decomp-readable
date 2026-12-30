@@ -56,10 +56,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool TESObjectBOOK_lambda_3917b636_operator_call(const uint32_t& key, void* const& item)
+bool TESObjectBOOK_lambda_3917b636_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -72,10 +72,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool TESObjectBOOK_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool TESObjectBOOK_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -93,9 +93,9 @@ Owner* BooksRead_QEventSource(Object* object);
 void BSTEventSource_BooksRead_Event_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void BooksRead_RegisterSink(Object* object)
+void BooksRead_RegisterSink(Object* apSink)
 {
-    BSTEventSource_BooksRead_Event_RegisterSink(BooksRead_QEventSource(object), object);
+    BSTEventSource_BooksRead_Event_RegisterSink(BooksRead_QEventSource(apSink), apSink);
 }
 }   // namespace ns_BooksRead_RegisterSink
 
@@ -107,9 +107,9 @@ Owner* BooksRead_QEventSource(Object* object);
 void BSTEventSource_BooksRead_Event_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void BooksRead_UnregisterSink(Object* object)
+void BooksRead_UnregisterSink(Object* apSink)
 {
-    BSTEventSource_BooksRead_Event_UnregisterSink(BooksRead_QEventSource(object), object);
+    BSTEventSource_BooksRead_Event_UnregisterSink(BooksRead_QEventSource(apSink), apSink);
 }
 }   // namespace ns_BooksRead_UnregisterSink
 
@@ -128,58 +128,58 @@ struct ScrapStreamer {
     uint16_t usVersion;
 };
 
-extern "C" void OBJ_BOOK_LoadFrom(OBJ_BOOK* self, ScrapStreamer* reader)
+extern "C" void OBJ_BOOK_LoadFrom(OBJ_BOOK* self, ScrapStreamer* arStreamer)
 {
     uint32_t local = 0;
-    uint8_t* p = reader->pLoc;
+    uint8_t* p = arStreamer->pLoc;
     uint8_t b0 = *p;
     self->cFlags = b0;
-    ++reader->pLoc;
+    ++arStreamer->pLoc;
 
-    uint8_t* q = reader->pLoc;
+    uint8_t* q = arStreamer->pLoc;
     uint8_t b1 = *q;
     ++q;
-    reader->pLoc = q;
+    arStreamer->pLoc = q;
     ++q;
     *reinterpret_cast<uint8_t*>(&local) = b1;
     uint8_t b2 = *(q - 1);
-    reader->pLoc = q;
+    arStreamer->pLoc = q;
     ++q;
     *(reinterpret_cast<uint8_t*>(&local) + 1) = b2;
     uint8_t b3 = *(q - 1);
-    reader->pLoc = q;
+    arStreamer->pLoc = q;
     *(reinterpret_cast<uint8_t*>(&local) + 2) = b3;
     uint8_t b4 = *q;
     ++q;
     *(reinterpret_cast<uint8_t*>(&local) + 3) = b4;
-    reader->pLoc = q;
+    arStreamer->pLoc = q;
 
-    if (reader->usVersion >= 0x81) {
-        uint8_t* r = reader->pLoc;
+    if (arStreamer->usVersion >= 0x81) {
+        uint8_t* r = arStreamer->pLoc;
         self->unk10[0] = *r;
-        ++reader->pLoc;
-        uint8_t* pos2 = reader->pLoc;
+        ++arStreamer->pLoc;
+        uint8_t* pos2 = arStreamer->pLoc;
         self->unk10[1] = *pos2;
-        ++reader->pLoc;
-        uint8_t* pos3 = reader->pLoc;
+        ++arStreamer->pLoc;
+        uint8_t* pos3 = arStreamer->pLoc;
         self->unk10[2] = *pos3;
-        ++reader->pLoc;
-        uint8_t* pos4 = reader->pLoc;
+        ++arStreamer->pLoc;
+        uint8_t* pos4 = arStreamer->pLoc;
         self->unk10[3] = *pos4;
-        ++reader->pLoc;
-        uint8_t* pos5 = reader->pLoc;
+        ++arStreamer->pLoc;
+        uint8_t* pos5 = arStreamer->pLoc;
         std::atomic_signal_fence(std::memory_order_seq_cst);
         self->unk10[4] = *pos5;
-        ++reader->pLoc;
-        uint8_t* pos6 = reader->pLoc;
+        ++arStreamer->pLoc;
+        uint8_t* pos6 = arStreamer->pLoc;
         self->unk10[5] = *pos6;
-        ++reader->pLoc;
-        uint8_t* pos7 = reader->pLoc;
+        ++arStreamer->pLoc;
+        uint8_t* pos7 = arStreamer->pLoc;
         self->unk10[6] = *pos7;
-        ++reader->pLoc;
-        uint8_t* pos8 = reader->pLoc;
+        ++arStreamer->pLoc;
+        uint8_t* pos8 = arStreamer->pLoc;
         self->unk10[7] = *pos8;
-        ++reader->pLoc;
+        ++arStreamer->pLoc;
     }
 
     uint8_t flags = self->cFlags;
@@ -795,128 +795,128 @@ void    TESForm_LoadSoundTagComponent(TESObjectBOOK* form, TESFile* file);
 void    BGSMod_Template_Items_Load(void* objectTemplate, TESFile* file);
 void    BGSKeywordForm_Load(void* keywords, TESFile* file);
 
-bool TESObjectBOOK::Load(TESFile* file)
+bool TESObjectBOOK::Load(TESFile* apFile)
 {
-    if (TESFile_GetTESForm(file) != 0x1e)
+    if (TESFile_GetTESForm(apFile) != 0x1e)
         return false;
-    TESForm_LoadForm(this, file);
+    TESForm_LoadForm(this, apFile);
     TESForm_SetInitialized(this, 0);
-    int32_t chunk = TESFile_GetTESChunk(file);
+    int32_t chunk = TESFile_GetTESChunk(apFile);
     while (chunk) {
         switch (chunk) {
         case 'CMAD':
         case 'DTSD':
         case 'TSED':
-            BGSDestructibleObjectForm_LoadChunk(this, file);
+            BGSDestructibleObjectForm_LoadChunk(this, apFile);
             break;
         case 'CDOM':
             {
-                float value = 0.0f;
-                TESFile_GetChunkData_uint(file, &value, 4);
-                static_cast<BookModel*>(this)->unk38 = value;
+                float fval = 0.0f;
+                TESFile_GetChunkData_uint(apFile, &fval, 4);
+                static_cast<BookModel*>(this)->unk38 = fval;
             }
             break;
         case 'ATAD':
-            if (file->version < 0x3e)
-                TESForm_LoadData(this, file, &teaches, 0x18);
+            if (apFile->version < 0x3e)
+                TESForm_LoadData(this, apFile, &teaches, 0x18);
             else
-                TESForm_LoadData(this, file, 0, 0);
+                TESForm_LoadData(this, apFile, 0, 0);
             break;
         case 'CSED':
-            TESDescription_LoadDescriptionData(this, file);
+            TESDescription_LoadDescriptionData(this, apFile);
             break;
         case 'DIDE':
             {
                 ContextSave context(0x62);
                 ScrapBuffer buffer;
-                MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, file->chunkSize, 8);
+                MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, apFile->chunkSize, 8);
                 char* text = buffer.data;
-                TESFile_GetChunkData_uint(file, text, file->chunkSize);
+                TESFile_GetChunkData_uint(apFile, text, apFile->chunkSize);
                 SetFormEditorID(text);
                 MemoryManager_AutoScrapBuffer_dtor(&buffer);
                 context.Restore();
             }
             break;
         case 'DAMV':
-            TESForm_LoadVMData(this, file);
+            TESForm_LoadVMData(this, apFile);
             break;
         case 'DMIF':
             {
-                uint32_t value = 0;
-                if (TESFile_GetChunkData_uint(file, &value, 4))
-                    pFeaturedItemMessage = value;
+                uint32_t fval = 0;
+                if (TESFile_GetChunkData_uint(apFile, &fval, 4))
+                    pFeaturedItemMessage = fval;
             }
             break;
         case 'DNBO':
-            LoadBounds(file);
+            LoadBounds(apFile);
             break;
         case 'LLUF':
-            TESFullName_LoadFullNameChunk(this, file);
+            TESFullName_LoadFullNameChunk(this, apFile);
             break;
         case 'MANI':
             {
-                uint32_t value = 0;
-                TESFile_GetChunkData_uint(file, &value, 4);
-                pInventoryModel = value;
+                uint32_t fval = 0;
+                TESFile_GetChunkData_uint(apFile, &fval, 4);
+                pInventoryModel = fval;
             }
             break;
         case 'MAND':
-            if (file->version < 0x4e) {
-                OBJ_BOOK old;
-                TESFile_GetChunkDataStructStream_OLD_DATA(file, &old);
-                uint8_t flags = old.cFlags;
+            if (apFile->version < 0x4e) {
+                OBJ_BOOK koldData;
+                TESFile_GetChunkDataStructStream_OLD_DATA(apFile, &koldData);
+                uint8_t flags = koldData.cFlags;
                 teaches.cFlags = flags;
                 if (flags & 1) {
-                    TESForm* form = ActorValue_RemapActorValueIndex((uint32_t)old.uTeaches);
+                    TESForm* form = ActorValue_RemapActorValueIndex((uint32_t)koldData.uTeaches);
                     teaches.uTeaches = form ? form->formID : 0;
                 } else if (flags & 4) {
-                    teaches.uTeaches = old.uTeaches;
+                    teaches.uTeaches = koldData.uTeaches;
                 }
             } else {
-                TESFile_GetChunkDataStructStream_OBJ_BOOK(file, &teaches);
+                TESFile_GetChunkDataStructStream_OBJ_BOOK(apFile, &teaches);
             }
             break;
         case 'MANC':
-            TESDescription_LoadDescriptionData(&inventoryText, file);
+            TESDescription_LoadDescriptionData(&inventoryText, apFile);
             break;
         case 'MANY':
             {
-                uint32_t value = 0;
-                TESFile_GetChunkData_uint(file, &value, 4);
-                pPickupSound = value;
+                uint32_t fval = 0;
+                TESFile_GetChunkData_uint(apFile, &fval, 4);
+                pPickupSound = fval;
             }
             break;
         case 'NRTP':
-            LoadPattern(file);
+            LoadPattern(apFile);
             break;
         case 'NOCI':
-            TESTexture_LoadTextureChunk(this, file);
+            TESTexture_LoadTextureChunk(this, apFile);
             break;
         case 'MANZ':
             {
-                uint32_t value = 0;
-                TESFile_GetChunkData_uint(file, &value, 4);
-                pPutdownSound = value;
+                uint32_t fval = 0;
+                TESFile_GetChunkData_uint(apFile, &fval, 4);
+                pPutdownSound = fval;
             }
             break;
         case 'OCIM':
-            BGSMessageIcon_LoadMessageIcon(this, file);
+            BGSMessageIcon_LoadMessageIcon(this, apFile);
             break;
         case 'LDOM':
         case 'DDOM':
         case 'DSOM':
         case 'TDOM':
-            TESModel_LoadModelChunk(this, file);
+            TESModel_LoadModelChunk(this, apFile);
             break;
         case 'SDOM':
             {
-                uint32_t value = 0;
-                TESFile_GetChunkData_uint(file, &value, 4);
-                static_cast<BookModel*>(this)->unk30 = value;
+                uint32_t fval = 0;
+                TESFile_GetChunkData_uint(apFile, &fval, 4);
+                static_cast<BookModel*>(this)->unk30 = fval;
             }
             break;
         case 'PCTS':
-            TESForm_LoadSoundTagComponent(this, file);
+            TESForm_LoadSoundTagComponent(this, apFile);
             break;
         case 'ETBO':
         case 'LMBO':
@@ -924,16 +924,16 @@ bool TESObjectBOOK::Load(TESFile* file)
             {
                 void* objectTemplate = GetObjectTemplate();
                 if (objectTemplate)
-                    BGSMod_Template_Items_Load(objectTemplate, file);
+                    BGSMod_Template_Items_Load(objectTemplate, apFile);
             }
             break;
         case 'ZISK':
-            BGSKeywordForm_Load(keywords, file);
+            BGSKeywordForm_Load(keywords, apFile);
             break;
         }
-        if (!TESFile_NextChunk(file))
+        if (!TESFile_NextChunk(apFile))
             break;
-        chunk = TESFile_GetTESChunk(file);
+        chunk = TESFile_GetTESChunk(apFile);
     }
     return true;
 }
@@ -955,11 +955,11 @@ void TESForm_AddCompileIndex(unsigned&,void*);TESForm* TESForm_GetFormByNumericI
 class TESObjectBOOK:public TESForm { public: char unknown18[0x158]; unsigned char kind; char unknown171[7]; TESForm* effect; void* p180; TESObjectSTAT* object; void TESObjectBOOK_InitItemImpl(); };
 void TESObjectBOOK::TESObjectBOOK_InitItemImpl() {
  if(IsDeleted()) return;
- unsigned id=(unsigned)(size_t)object;
- if(id){TESForm_AddCompileIndex(id,GetFile(-1));object=dynamic_cast<TESObjectSTAT*>(TESForm_GetFormByNumericID(id));}
- if(kind&4){id=(unsigned)(size_t)effect;if(id){TESForm_AddCompileIndex(id,GetFile(-1));effect=dynamic_cast<SpellItem*>(TESForm_GetFormByNumericID(id));}}
- else if(kind&1){id=(unsigned)(size_t)effect;if(id){TESForm_AddCompileIndex(id,GetFile(-1));effect=dynamic_cast<ActorValueInfo*>(TESForm_GetFormByNumericID(id));}}
- else if(kind&16){id=(unsigned)(size_t)effect;if(id){TESForm_AddCompileIndex(id,GetFile(-1));effect=dynamic_cast<BGSPerk*>(TESForm_GetFormByNumericID(id));}}
+ unsigned uitempint=(unsigned)(size_t)object;
+ if(uitempint){TESForm_AddCompileIndex(uitempint,GetFile(-1));object=dynamic_cast<TESObjectSTAT*>(TESForm_GetFormByNumericID(uitempint));}
+ if(kind&4){uitempint=(unsigned)(size_t)effect;if(uitempint){TESForm_AddCompileIndex(uitempint,GetFile(-1));effect=dynamic_cast<SpellItem*>(TESForm_GetFormByNumericID(uitempint));}}
+ else if(kind&1){uitempint=(unsigned)(size_t)effect;if(uitempint){TESForm_AddCompileIndex(uitempint,GetFile(-1));effect=dynamic_cast<ActorValueInfo*>(TESForm_GetFormByNumericID(uitempint));}}
+ else if(kind&16){uitempint=(unsigned)(size_t)effect;if(uitempint){TESForm_AddCompileIndex(uitempint,GetFile(-1));effect=dynamic_cast<BGSPerk*>(TESForm_GetFormByNumericID(uitempint));}}
  TESForm_SetInitialized(true);
 }
 }   // namespace ns_TESObjectBOOK_InitItemImpl
@@ -1231,11 +1231,11 @@ struct TESObjectBOOK
     void TESObjectBOOK_SetActorValueToAdvance(ActorValueInfo* p);
 };
 
-void TESObjectBOOK::TESObjectBOOK_SetActorValueToAdvance(ActorValueInfo* p)
+void TESObjectBOOK::TESObjectBOOK_SetActorValueToAdvance(ActorValueInfo* apVal)
 {
-    if (p) {
+    if (apVal) {
         uint8_t* f = &Data_cFlags;
-        Data_uTeaches = p;
+        Data_uTeaches = apVal;
         *f |= 1;
         for (int i = 0; i < 5; ++i) {
             if (((i - 2) & ~2) == 0)
@@ -1301,11 +1301,11 @@ struct TESObjectBOOK {
     void SetPerkToAdd(BGSPerk* target);
 };
 
-void TESObjectBOOK::SetPerkToAdd(BGSPerk* target)
+void TESObjectBOOK::SetPerkToAdd(BGSPerk* apPerk)
 {
-    if (target != 0)
+    if (apPerk != 0)
     {
-        Data_uTeaches = target;
+        Data_uTeaches = apPerk;
         Data_cFlags |= 0x10;
         for (int index = 0; index < 5; ++index)
         {
@@ -1473,18 +1473,18 @@ extern "C" void BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(Log* log, co
                               const char* action);
 
 // Logs the action that applies to the item.  src: reasoned name
-bool TESObjectBOOK_GetActivateText(TESObjectBOOK* self, TESObjectREFR* item, Log* log)
+bool TESObjectBOOK_GetActivateText(TESObjectBOOK* self, TESObjectREFR* apItemActivated, Log* arstrResultString)
 {
     if ((self->Data_cFlags & 4) != 0 && self->Data_uTeaches != NULL)
     {
-        const char* action = TESObjectREFR_IsCrimeToActivate(item) ? sSteal_uValue_str : sTake_uValue_str;
-        const char* name = TESObjectREFR_GetDisplayFullName(item);
-        BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(log, str_s_s_2, name, action);
+        const char* action = TESObjectREFR_IsCrimeToActivate(apItemActivated) ? sSteal_uValue_str : sTake_uValue_str;
+        const char* name = TESObjectREFR_GetDisplayFullName(apItemActivated);
+        BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(arstrResultString, str_s_s_2, name, action);
         return true;
     }
 
-    const char* name = TESObjectREFR_GetDisplayFullName(item);
-    BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(log, str_s_s_2, name, sRead_uValue_str);
+    const char* name = TESObjectREFR_GetDisplayFullName(apItemActivated);
+    BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(arstrResultString, str_s_s_2, name, sRead_uValue_str);
     return true;
 }
 }   // namespace ns_TESObjectBOOK_GetActivateText
@@ -1544,14 +1544,14 @@ struct TESObjectBOOK
     void __fastcall LoadGame(BGSLoadFormBuffer *buffer);  // TESObjectBOOK::LoadGame  // src: PDB 1.10.155
 };
 
-void __fastcall TESObjectBOOK::LoadGame(BGSLoadFormBuffer *buffer)
+void __fastcall TESObjectBOOK::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer)
 {
-    TESForm_LoadGame(this, buffer);
+    TESForm_LoadGame(this, apLoadGameBuffer);
     TESValueForm *valueForm = reinterpret_cast<TESValueForm*>(reinterpret_cast<char*>(this) + 0xc8);
-    TESValueForm_LoadGame(valueForm, buffer);
-    if ((buffer->iFlags & 0x60) != 0)
+    TESValueForm_LoadGame(valueForm, apLoadGameBuffer);
+    if ((apLoadGameBuffer->iFlags & 0x60) != 0)
     {
-        BGSLoadGameBuffer_LoadDataEndian(buffer, &this->Data, 1u, 1u);
+        BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &this->Data, 1u, 1u);
     }
 }
 }   // namespace ns_TESObjectBOOK_LoadGame
@@ -1600,10 +1600,10 @@ enum COMPONENT_ID
 
 // src: reasoned name (the callback table holds one such function per form type; its sibling for furniture is GetComponentsFURN).
 // Returns the component with the given id of a book, or null.
-BaseFormComponent* GetComponentsBOOK(TESForm* form, unsigned int componentID)
+BaseFormComponent* GetComponentsBOOK(TESForm* apForm, unsigned int auiType)
 {
-    TESObjectBOOK* const item = static_cast<TESObjectBOOK*>(form);
-    if (componentID == COMPONENT_ID_FEIM)
+    TESObjectBOOK* const item = static_cast<TESObjectBOOK*>(apForm);
+    if (auiType == COMPONENT_ID_FEIM)
         return static_cast<BGSFeaturedItemMessage*>(item);
     return 0;
 }
@@ -1689,8 +1689,8 @@ extern void *BooksRead_QEventSource();
 extern void BSTEventSource_BooksRead_Event_Notify(void *manager, const Event *request);
 // src: reasoned — dispatches an object and its two state flags through the
 // shared manager.
-void DispatchObjectFlagRequest(void *object, bool first, bool second) {
-  Event request = {object, first, second};
+void DispatchObjectFlagRequest(void *apBook, bool abAdvancedActorValue, bool abAddedPerk) {
+  Event request = {apBook, abAdvancedActorValue, abAddedPerk};
   void *manager = BooksRead_QEventSource();
   BSTEventSource_BooksRead_Event_Notify(manager, &request);
 }
@@ -1703,10 +1703,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool TESObjectBOOK_lambda_f4ae87c7_operator_call(const uint32_t& key, void* const& item)
+bool TESObjectBOOK_lambda_f4ae87c7_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -1719,10 +1719,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool TESObjectBOOK_lambda_00645511_operator_call(const uint32_t& key, void* const& item)
+bool TESObjectBOOK_lambda_00645511_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -1735,10 +1735,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool TESObjectBOOK_lambda_0ce8b929_operator_call(const uint32_t& key, void* const& item)
+bool TESObjectBOOK_lambda_0ce8b929_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -1749,9 +1749,9 @@ namespace ns_TESObjectBOOK_lambda_9b236f73_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool TESObjectBOOK_lambda_9b236f73_operator_call(void*, void* entry)
+bool TESObjectBOOK_lambda_9b236f73_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_TESObjectBOOK_lambda_9b236f73_operator_call
@@ -1762,9 +1762,9 @@ namespace ns_TESObjectBOOK_lambda_9b236f73_helper_func_cdecl {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool TESObjectBOOK_lambda_9b236f73_helper_func_cdecl(void** handle)
+bool TESObjectBOOK_lambda_9b236f73_helper_func_cdecl(void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_TESObjectBOOK_lambda_9b236f73_helper_func_cdecl
@@ -1776,10 +1776,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool TESObjectBOOK_lambda_386c627b_operator_call(void* context, ManagedObject* const& object)
+bool TESObjectBOOK_lambda_386c627b_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -1796,10 +1796,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool TESObjectBOOK_lambda_386c627b_helper_func_cdecl(ManagedObject* const& object)
+bool TESObjectBOOK_lambda_386c627b_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -1816,10 +1816,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool TESObjectBOOK_lambda_e5f42288_operator_call(void* context, ManagedObject* const& object)
+bool TESObjectBOOK_lambda_e5f42288_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1836,10 +1836,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool TESObjectBOOK_lambda_e5f42288_helper_func_cdecl(ManagedObject* const& object)
+bool TESObjectBOOK_lambda_e5f42288_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1864,11 +1864,11 @@ struct BSTEventSinkBooksRead_EventEqualFunctor {
 
 // Find<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item from start on that equal() matches with key, or -1.
-uint32_t Find_BooksRead_Event_ArrayEqualFunctor(BSTEventSinkBooksRead_EventPtrArray& array, BSTEventSinkBooksRead_Event*& key, uint32_t start, BSTEventSinkBooksRead_EventEqualFunctor& equal)
+uint32_t Find_BooksRead_Event_ArrayEqualFunctor(BSTEventSinkBooksRead_EventPtrArray& arArray, BSTEventSinkBooksRead_Event*& arValue, uint32_t aiStartIndex, BSTEventSinkBooksRead_EventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = start; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkBooksRead_Event**>(array.data)[i], key)) {
+    for (uint32_t i = aiStartIndex; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkBooksRead_Event**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -1886,11 +1886,11 @@ struct BSTEventSinkBooksRead_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find_BSTEventSink_BooksRead_Event(BSTEventSinkBooksRead_EventPtrArray& array, BSTEventSinkBooksRead_Event*& key)
+uint32_t Find_BSTEventSink_BooksRead_Event(BSTEventSinkBooksRead_EventPtrArray& arArray, BSTEventSinkBooksRead_Event*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkBooksRead_Event**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkBooksRead_Event**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -2031,7 +2031,7 @@ struct TESFile
 
 bool TESFile_GetChunkData_uint(TESFile* source, uint8_t* buffer, uint32_t size);
 
-bool TESFile_GetChunkDataStructStream_OLD_DATA(TESFile* source, OLD_DATA* result)
+bool TESFile_GetChunkDataStructStream_OLD_DATA(TESFile* source, OLD_DATA* aStruct)
 {
     RecordBuffer buffer;
     buffer.size = source->m_actualChunkSize;
@@ -2042,12 +2042,12 @@ bool TESFile_GetChunkDataStructStream_OLD_DATA(TESFile* source, OLD_DATA* result
     bool loaded = TESFile_GetChunkData_uint(source, buffer.data, buffer.size);
     if (loaded) {
         uint32_t value = 0;
-        buffer.Read(&result->cFlags, 1);
+        buffer.Read(&aStruct->cFlags, 1);
         buffer.Read(&value, 4);
-        if (result->cFlags & 4) {
-            result->uTeaches = value;
-        } else if (result->cFlags & 1) {
-            result->uTeaches_eActorValueToAdvance = value;
+        if (aStruct->cFlags & 4) {
+            aStruct->uTeaches = value;
+        } else if (aStruct->cFlags & 1) {
+            aStruct->uTeaches_eActorValueToAdvance = value;
         }
     }
 
@@ -2060,12 +2060,12 @@ bool TESFile_GetChunkDataStructStream_OLD_DATA(TESFile* source, OLD_DATA* result
 namespace ns_TESFile_GetChunkFormID_BGSMessage {
 extern "C" bool TESFile_GetChunkData_uint(void* self, uint32_t* out, uint32_t size);
 
-extern "C" bool TESFile_GetChunkFormID_BGSMessage(void* self, uint64_t* out)
+extern "C" bool TESFile_GetChunkFormID_BGSMessage(void* self, uint64_t* arpFormPtr)
 {
-    uint32_t value = 0;
-    bool result = TESFile_GetChunkData_uint(self, &value, 4);
+    uint32_t uiformID = 0;
+    bool result = TESFile_GetChunkData_uint(self, &uiformID, 4);
     if (result) {
-        *out = value;
+        *arpFormPtr = uiformID;
     }
     return result;
 }
@@ -2094,15 +2094,15 @@ extern TESFile* TESForm_GetFile(TESForm* owner, int index);
 extern void TESForm_AddCompileIndex(uint32_t& id, TESFile* file);
 extern TESForm* TESForm_GetFormByNumericID(uint32_t id);
 
-bool TESForm_InitItemTT_TESObjectSTAT(FormReference<TESObjectSTAT>& reference, uint32_t& id, TESForm* owner)
+bool TESForm_InitItemTT_TESObjectSTAT(FormReference<TESObjectSTAT>& apData, uint32_t& auiID, TESForm* apOwner)
 {
     bool resolved = true;
-    id = reference.id;
-    if (id && owner) {
-        TESForm_AddCompileIndex(id, TESForm_GetFile(owner, -1));
-        TESForm* form = TESForm_GetFormByNumericID(id);
-        reference.form = dynamic_cast<TESObjectSTAT*>(form);
-        resolved = reference.form != 0;
+    auiID = apData.id;
+    if (auiID && apOwner) {
+        TESForm_AddCompileIndex(auiID, TESForm_GetFile(apOwner, -1));
+        TESForm* form = TESForm_GetFormByNumericID(auiID);
+        apData.form = dynamic_cast<TESObjectSTAT*>(form);
+        resolved = apData.form != 0;
     }
     return resolved;
 }
@@ -2125,11 +2125,11 @@ struct BSTEventSinkBooksRead_EventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_BooksRead_Event_ArrayEqualFunctor(BSTEventSinkBooksRead_EventPtrArray& array, BSTEventSinkBooksRead_Event*& key, BSTEventSinkBooksRead_EventEqualFunctor& equal)
+bool IsInArray_BooksRead_Event_ArrayEqualFunctor(BSTEventSinkBooksRead_EventPtrArray& arArray, BSTEventSinkBooksRead_Event*& arValue, BSTEventSinkBooksRead_EventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkBooksRead_Event**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkBooksRead_Event**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -2147,11 +2147,11 @@ struct BSTEventSinkBooksRead_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_BSTEventSink_BooksRead_Event(BSTEventSinkBooksRead_EventPtrArray& array, BSTEventSinkBooksRead_Event*& key)
+bool IsInArray_BSTEventSink_BooksRead_Event(BSTEventSinkBooksRead_EventPtrArray& arArray, BSTEventSinkBooksRead_Event*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkBooksRead_Event**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkBooksRead_Event**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -2373,9 +2373,9 @@ struct Context;
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 
 // Looks the form id up and returns it only if it is a TESObjectSTAT.
-TESObjectSTAT* TESForm_DefaultFormIDResolver_TESObjectSTAT_operator_call(Context* context, const uint32_t* formID)
+TESObjectSTAT* TESForm_DefaultFormIDResolver_TESObjectSTAT_operator_call(Context* context, const uint32_t* auiID)
 {
-    return dynamic_cast<TESObjectSTAT*>(TESForm_GetFormByNumericID(*formID));
+    return dynamic_cast<TESObjectSTAT*>(TESForm_GetFormByNumericID(*auiID));
 }
 }   // namespace ns_TESForm_DefaultFormIDResolver_TESObjectSTAT_operator_call
 
@@ -2507,12 +2507,12 @@ struct BSTEventSinkBooksRead_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkBooksRead_EventPtrArray::BSTArray_BSTEventSink_BooksRead_Event_BSTArrayHeapAllocator_Add(BSTEventSinkBooksRead_Event* const& item)
+uint32_t BSTEventSinkBooksRead_EventPtrArray::BSTArray_BSTEventSink_BooksRead_Event_BSTArrayHeapAllocator_Add(BSTEventSinkBooksRead_Event* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkBooksRead_Event*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkBooksRead_Event**>(data)[index]) BSTEventSinkBooksRead_Event*(item);
+        new (&static_cast<BSTEventSinkBooksRead_Event**>(data)[index]) BSTEventSinkBooksRead_Event*(aValue);
     }
     return index;
 }
@@ -2544,10 +2544,10 @@ struct BGSKeywordPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 // Empties the array; the element pointers need no destructor, so only the
 // block is released, and only when freeMemory is set.
-void BSTArray_BSTEventSink_BooksRead_Event_BSTArrayHeapAllocator_Clear(BGSKeywordPtrArray* array, bool freeMemory)
+void BSTArray_BSTEventSink_BooksRead_Event_BSTArrayHeapAllocator_Clear(BGSKeywordPtrArray* array, bool abFreeMemory)
 {
     if (array->data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             array->Deallocate();
         }
         array->size = 0;
@@ -2742,9 +2742,9 @@ uint32_t TESObjectBOOK::TESObjectBOOK_GetTeachesSpell() const
 namespace ns_TESObjectBOOK_GetText {
 void TESDescription_GetDescription(unsigned __int64, unsigned __int64, unsigned int);
 
-void TESObjectBOOK_GetText(unsigned __int64 auiArg0, unsigned __int64 auiArg1)
+void TESObjectBOOK_GetText(unsigned __int64 auiArg0, unsigned __int64 arOutString)
 {
-	TESDescription_GetDescription(auiArg0 + 0xe8, auiArg1, 0);
+	TESDescription_GetDescription(auiArg0 + 0xe8, arOutString, 0);
 }
 }   // namespace ns_TESObjectBOOK_GetText
 
@@ -2756,9 +2756,9 @@ bool OBJ_BOOK_IsFlagSet(uint8_t* flags, uint32_t bit)
 
 // @f4 0x140338180
 namespace ns_OLD_DATA_IsFlagSet {
-bool OLD_DATA_IsFlagSet(uint8_t* flags, uint32_t bit)
+bool OLD_DATA_IsFlagSet(uint8_t* flags, uint32_t aeFlag)
 {
-    return (*flags & (1 << bit)) != 0;
+    return (*flags & (1 << aeFlag)) != 0;
 }
 }   // namespace ns_OLD_DATA_IsFlagSet
 
@@ -2807,15 +2807,15 @@ struct OLD_DATA {
 };
 
 // Reads the flags byte and a 32-bit id from the buffer and stores the id in the form the flags ask for.
-void OLD_DATA::OLD_DATA_LoadFrom(ScrapStreamer& buffer)
+void OLD_DATA::OLD_DATA_LoadFrom(ScrapStreamer& arStreamer)
 {
-    buffer.Read(cFlags);
-    uint32_t value = 0;
-    buffer.Read(value);
+    arStreamer.Read(cFlags);
+    uint32_t uiid = 0;
+    arStreamer.Read(uiid);
     if (cFlags & 4) {
-        id.wide = value;
+        id.wide = uiid;
     } else if (cFlags & 1) {
-        id.narrow = value;
+        id.narrow = uiid;
     }
 }
 }   // namespace ns_OLD_DATA_LoadFrom
@@ -2830,9 +2830,9 @@ struct BSTEventSinkBooksRead_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkBooksRead_EventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkBooksRead_EventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkBooksRead_Event*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkBooksRead_Event*));
 }
 }   // namespace ns_BSTArray_BSTEventSink_BooksRead_Event_BSTArrayHeapAllocator_MoveItems
 
@@ -2946,7 +2946,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_BooksRead_Event_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_BooksRead_Event_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -2960,7 +2960,7 @@ void Unknown::BSTEventSource_BooksRead_Event_Notify(const UnknownEvent* event)
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -3032,16 +3032,16 @@ struct RegistrationLists
 };
 
 // Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_BooksRead_Event_RegisterSink(RegistrationLists* lists, void* item)
+void BSTEventSource_BooksRead_Event_RegisterSink(RegistrationLists* lists, void* pSink)
 {
-	if (!item)
+	if (!pSink)
 		return;
 	BSSpinLock_Lock(&lists->lock, 0);
 	if (lists->useActive > 0)
-		lists->active.AddUnique(item);
+		lists->active.AddUnique(pSink);
 	else
-		lists->inactive.AddUnique(item);
-	uint32_t index = lists->pending.Find(item);
+		lists->inactive.AddUnique(pSink);
+	uint32_t index = lists->pending.Find(pSink);
 	if (index != 0xFFFFFFFF)
 		lists->pending.RemoveAt(index);
 	lists->lock.Unlock();
@@ -3058,12 +3058,12 @@ struct BSTEventSinkBooksRead_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkBooksRead_EventPtrArray::BSTArray_BSTEventSink_BooksRead_Event_BSTArrayHeapAllocator_RemoveFast(uint32_t index, uint32_t count)
+void BSTEventSinkBooksRead_EventPtrArray::BSTArray_BSTEventSink_BooksRead_Event_BSTArrayHeapAllocator_RemoveFast(uint32_t aiIndex, uint32_t aiHowMany)
 {
-    uint32_t remaining = size - index - count;
-    uint32_t moveCount = remaining < count ? remaining : count;
-    MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkBooksRead_Event*));
-    size -= count;
+    uint32_t remaining = size - aiIndex - aiHowMany;
+    uint32_t moveCount = remaining < aiHowMany ? remaining : aiHowMany;
+    MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(BSTEventSinkBooksRead_Event*));
+    size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_BSTEventSink_BooksRead_Event_BSTArrayHeapAllocator_RemoveFast
 
@@ -3082,10 +3082,10 @@ struct TESObjectBOOK
 };
 
 // Sets or clears flag 0x10; when setting it, resets channels 0 and 2.
-void TESObjectBOOK::TESObjectBOOK_SetAddsPerk(bool enable)
+void TESObjectBOOK::TESObjectBOOK_SetAddsPerk(bool abVal)
 {
     OBJ_BOOK* block = &Data;
-    if (enable)
+    if (abVal)
     {
         block->cFlags |= 0x10;
         for (int channel = 0; channel < 5; ++channel)
@@ -3106,10 +3106,10 @@ namespace ns_TESObjectBOOK_SetAdvancesActorValue {
 class TESObjectBOOK;
 extern "C" void OBJ_BOOK_SetFlag(void* self, uint32_t index, uint32_t flag);
 
-extern "C" void TESObjectBOOK_SetAdvancesActorValue(TESObjectBOOK* self, bool flag)
+extern "C" void TESObjectBOOK_SetAdvancesActorValue(TESObjectBOOK* self, bool abVal)
 {
     uint8_t* p = reinterpret_cast<uint8_t*>(self) + 0x170;
-    if (flag) {
+    if (abVal) {
         *p |= 1;
         for (int i = 0; i < 5; ++i) {
             if ((i - 2) == 0 || (i - 2) == 2) {
@@ -3149,23 +3149,23 @@ void TESObjectBOOK::TESObjectBOOK_SetDoesNotTeach()
 
 // @f4 0x140338870
 namespace ns_OBJ_BOOK_SetFlag {
-void OBJ_BOOK_SetFlag(uint8_t* flags, int index, bool set)
+void OBJ_BOOK_SetFlag(uint8_t* flags, int aeFlag, bool abVal)
 {
-    if (set)
+    if (abVal)
     {
-        *flags |= 1 << index;
-        if ((index & 0xfffffff9) == 0 && index != 6)
+        *flags |= 1 << aeFlag;
+        if ((aeFlag & 0xfffffff9) == 0 && aeFlag != 6)
         {
             for (int other = 0; other < 5; ++other)
             {
-                if ((other & 0xfffffff9) == 0 && other != 6 && other != index)
+                if ((other & 0xfffffff9) == 0 && other != 6 && other != aeFlag)
                     OBJ_BOOK_SetFlag(flags, other, 0);
             }
         }
     }
     else
     {
-        *flags &= ~(1 << index);
+        *flags &= ~(1 << aeFlag);
     }
 }
 }   // namespace ns_OBJ_BOOK_SetFlag
@@ -3175,10 +3175,10 @@ namespace ns_TESObjectBOOK_SetTeachesSpell {
 class TESObjectBOOK;
 extern "C" void OBJ_BOOK_SetFlag(void* self, int index, int value);
 
-extern "C" void TESObjectBOOK_SetTeachesSpell(TESObjectBOOK* self, bool flag)
+extern "C" void TESObjectBOOK_SetTeachesSpell(TESObjectBOOK* self, bool abVal)
 {
     uint8_t* p = reinterpret_cast<uint8_t*>(self) + 0x170;
-    if (flag) {
+    if (abVal) {
         *p |= 4;
         for (int i = 0; i < 5; ++i) {
             if ((i & 0xfffffffb) == 0) {
@@ -3282,25 +3282,25 @@ public:
     void UnregisterSink(BSTEventSink* sink);
 };
 
-void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
-    if (!sink) {
+void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
+    if (!pSink) {
         return;
     }
 
     LockSpinLock(lock);
 
     if (notifying > 0) {
-        if (pendingUnregisters.Find(sink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingUnregisters.Push(sink);
+        if (pendingUnregisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pendingUnregisters.Push(pSink);
         }
     } else {
-        uint32_t sinkIdx = sinks.Find(sink);
+        uint32_t sinkIdx = sinks.Find(pSink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
             BSTArray_BSTEventSink_BooksRead_Event_BSTArrayHeapAllocator_RemoveFast(&sinks, sinkIdx, 1);
         }
     }
 
-    uint32_t regIdx = pendingRegisters.Find(sink);
+    uint32_t regIdx = pendingRegisters.Find(pSink);
     if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
         pendingRegisters.RemoveFast(regIdx);
     }

@@ -82,8 +82,8 @@ public:
 };
 
 // src: PC_PDB_2019 0x14065cbf0
-float AiFormulas::GetSpeechChallengeChance(float charisma, CHARISMA_CHALLENGE_DIFFICULTY challengeLevel,
-                                            TESObjectREFR* target)
+float AiFormulas::GetSpeechChallengeChance(float afCharisma, CHARISMA_CHALLENGE_DIFFICULTY challengeLevel,
+                                            TESObjectREFR* apRefTarget)
 {
     float chance;
     switch (challengeLevel) {
@@ -92,15 +92,15 @@ float AiFormulas::GetSpeechChallengeChance(float charisma, CHARISMA_CHALLENGE_DI
         break;
     case kEasy:
     case kEasyAlternate:
-        chance = fAVDCharismaMultEasy.uValue.f * charisma + fAVDCharismaBaseEasy.uValue.f;
+        chance = fAVDCharismaMultEasy.uValue.f * afCharisma + fAVDCharismaBaseEasy.uValue.f;
         break;
     case kMedium:
     case kMediumAlternate:
-        chance = fAVDCharismaMultMedium.uValue.f * charisma + fAVDCharismaBaseMedium.uValue.f;
+        chance = fAVDCharismaMultMedium.uValue.f * afCharisma + fAVDCharismaBaseMedium.uValue.f;
         break;
     case kHard:
     case kHardAlternate:
-        chance = fAVDCharismaMultHard.uValue.f * charisma + fAVDCharismaBaseHard.uValue.f;
+        chance = fAVDCharismaMultHard.uValue.f * afCharisma + fAVDCharismaBaseHard.uValue.f;
         break;
     default:
         goto useMinimum;
@@ -111,7 +111,7 @@ float AiFormulas::GetSpeechChallengeChance(float charisma, CHARISMA_CHALLENGE_DI
     }
     if (chance >= fAVDCharismaMax.uValue.f)
         chance = fAVDCharismaMax.uValue.f;
-    BGSObjectInstance instance(target, nullptr);
+    BGSObjectInstance instance(apRefTarget, nullptr);
     BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::kModSpeechChallengeChance, pPlayer_2, &instance, &chance);
     return chance;
 }
@@ -190,14 +190,14 @@ float AiFormulas::GetBarterValue(float afBaseValue, float afCharisma, bool abSel
         fPriceFactor = (fPriceFactor >= real_3f800000) ? fPriceFactor : real_3f800000;
     }
 
-    float fNewPrice = fPriceFactor * afBaseValue;
+    float fnewPrice = fPriceFactor * afBaseValue;
     BGSObjectInstance instance(apRefTarget, nullptr);
     BGSEntryPoint::HandleEntryPoint(
         abSelling ? BGSEntryPoint::eBarterSell : BGSEntryPoint::eBarterBuy,
-        reinterpret_cast<Actor*>(pPlayer_2), &instance, &fNewPrice);
+        reinterpret_cast<Actor*>(pPlayer_2), &instance, &fnewPrice);
 
-    float fResult = fNewPrice;
-    float fRatio = fNewPrice / afBaseValue;
+    float fResult = fnewPrice;
+    float fRatio = fnewPrice / afBaseValue;
     float fLimit;
     if (abSelling)
     {
@@ -212,7 +212,7 @@ float AiFormulas::GetBarterValue(float afBaseValue, float afCharisma, bool abSel
             return fResult;
     }
     fResult = fLimit * afBaseValue;
-    fNewPrice = fResult;
+    fnewPrice = fResult;
     return fResult;
 }
 }   // namespace ns_AiFormulas_GetBarterValue

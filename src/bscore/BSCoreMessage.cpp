@@ -17,9 +17,9 @@ Owner* BSTSingletonImplicit_BSCoreMessage_MessageSource_QInstance(Object* object
 void BSTEventSource_BSCoreMessage_Event_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void BSCoreMessage_RegisterSink(Object* object)
+void BSCoreMessage_RegisterSink(Object* apSink)
 {
-    BSTEventSource_BSCoreMessage_Event_RegisterSink(BSTSingletonImplicit_BSCoreMessage_MessageSource_QInstance(object), object);
+    BSTEventSource_BSCoreMessage_Event_RegisterSink(BSTSingletonImplicit_BSCoreMessage_MessageSource_QInstance(apSink), apSink);
 }
 }   // namespace ns_BSCoreMessage_RegisterSink
 
@@ -31,9 +31,9 @@ Owner* BSTSingletonImplicit_BSCoreMessage_MessageSource_QInstance(Object* object
 void BSTEventSource_BSCoreMessage_Event_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void BSCoreMessage_UnregisterSink(Object* object)
+void BSCoreMessage_UnregisterSink(Object* apSink)
 {
-    BSTEventSource_BSCoreMessage_Event_UnregisterSink(BSTSingletonImplicit_BSCoreMessage_MessageSource_QInstance(object), object);
+    BSTEventSource_BSCoreMessage_Event_UnregisterSink(BSTSingletonImplicit_BSCoreMessage_MessageSource_QInstance(apSink), apSink);
 }
 }   // namespace ns_BSCoreMessage_UnregisterSink
 
@@ -118,9 +118,9 @@ namespace ns_BSCoreMessage_SetWarningDisabled {
 extern unsigned char BSCoreMessage_bWarningDisabledA[];
 
 // Stores a_value in slot a_slot of the table.
-void BSCoreMessage_SetWarningDisabled(int a_slot, bool a_value)
+void BSCoreMessage_SetWarningDisabled(int aeType, bool abTF)
 {
-	BSCoreMessage_bWarningDisabledA[a_slot] = a_value;
+	BSCoreMessage_bWarningDisabledA[aeType] = abTF;
 }
 }   // namespace ns_BSCoreMessage_SetWarningDisabled
 
@@ -130,9 +130,9 @@ namespace ns_BSCoreMessage_QWarningDisabled {
 extern unsigned char BSCoreMessage_bWarningDisabledA[];
 
 // Returns the byte in slot a_slot of the table.
-unsigned char BSCoreMessage_QWarningDisabled(int a_slot)
+unsigned char BSCoreMessage_QWarningDisabled(int aeType)
 {
-	return BSCoreMessage_bWarningDisabledA[a_slot];
+	return BSCoreMessage_bWarningDisabledA[aeType];
 }
 }   // namespace ns_BSCoreMessage_QWarningDisabled
 
@@ -169,9 +169,9 @@ unsigned int BSCoreMessage_QWarningContext()
 namespace ns_BSCoreMessage_GetWarningContextName {
 extern void* BSCoreMessage_WarningContextStrings[];
 
-void* BSCoreMessage_GetWarningContextName(int32_t index)
+void* BSCoreMessage_GetWarningContextName(int32_t aeType)
 {
-    return BSCoreMessage_WarningContextStrings[index];
+    return BSCoreMessage_WarningContextStrings[aeType];
 }
 }   // namespace ns_BSCoreMessage_GetWarningContextName
 
@@ -180,12 +180,12 @@ namespace ns_BSCoreMessage_GetWarningContextFromName {
 extern "C" __declspec(dllimport) int __cdecl _stricmp(const char* s1, const char* s2);
 extern "C" char* BSCoreMessage_WarningContextStrings;
 
-extern "C" uint32_t BSCoreMessage_GetWarningContextFromName(const char* name)
+extern "C" uint32_t BSCoreMessage_GetWarningContextFromName(const char* apName)
 {
     uint32_t index = 0;
     char** table = &BSCoreMessage_WarningContextStrings;
     do {
-        if (_stricmp(*table, name) == 0) {
+        if (_stricmp(*table, apName) == 0) {
             break;
         }
         ++index;
@@ -244,11 +244,11 @@ struct BSTEventSinkBSCoreMessage_EventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray(BSTEventSinkBSCoreMessage_EventPtrArray& array, BSTEventSinkBSCoreMessage_Event*& key, BSTEventSinkBSCoreMessage_EventEqualFunctor& equal)
+bool IsInArray(BSTEventSinkBSCoreMessage_EventPtrArray& arArray, BSTEventSinkBSCoreMessage_Event*& arValue, BSTEventSinkBSCoreMessage_EventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkBSCoreMessage_Event**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkBSCoreMessage_Event**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -266,11 +266,11 @@ struct BSTEventSinkBSCoreMessage_EventPtrArray : BSTArrayHeapAllocator, BSTArray
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray(BSTEventSinkBSCoreMessage_EventPtrArray& array, BSTEventSinkBSCoreMessage_Event*& key)
+bool IsInArray(BSTEventSinkBSCoreMessage_EventPtrArray& arArray, BSTEventSinkBSCoreMessage_Event*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkBSCoreMessage_Event**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkBSCoreMessage_Event**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -549,10 +549,10 @@ struct BSTEventSinkBSCoreMessage_EventPtrArray : BSTArrayHeapAllocator, BSTArray
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkBSCoreMessage_EventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkBSCoreMessage_EventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -570,9 +570,9 @@ struct BSTEventSinkBSCoreMessage_EventPtrArray : BSTArrayHeapAllocator, BSTArray
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkBSCoreMessage_EventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkBSCoreMessage_EventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkBSCoreMessage_Event*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkBSCoreMessage_Event*));
 }
 }   // namespace ns_BSTArray_MoveItems_BSCoreMessage
 
@@ -686,34 +686,34 @@ struct ListenerHub {
     void BSTEventSource_BSCoreMessage_Event_RegisterSink(Listener* listener);
 };
 
-void ListenerHub::BSTEventSource_BSCoreMessage_Event_RegisterSink(Listener* listener)
+void ListenerHub::BSTEventSource_BSCoreMessage_Event_RegisterSink(Listener* pSink)
 {
-    if (!listener)
+    if (!pSink)
         return;
     EnterCriticalSection(&cs);
     if (usePending > 0)
-        pending.AddUnique(listener);
+        pending.AddUnique(pSink);
     else
-        primary.AddUnique(listener);
-    registered.Remove(listener);
+        primary.AddUnique(pSink);
+    registered.Remove(pSink);
     LeaveCriticalSection(&cs);
 }
 }   // namespace ns_BSTEventSource_BSCoreMessage_Event_RegisterSink
 
 // @f4 0x141b16750
 namespace ns_BSTArray_RemoveFast_BSCoreMessage {
-void BSTArray_RemoveFast_BSCoreMessage(void* storage, uint32_t first, uint32_t count)
+void BSTArray_RemoveFast_BSCoreMessage(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
         BSTArrayBase elements;
     };
     ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
+    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
+    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
+    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
                               moved, 8);
-    array->elements.size -= count;
+    array->elements.size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_RemoveFast_BSCoreMessage
 
@@ -735,9 +735,9 @@ struct TrackedPointerLists {  // src: reasoned name from the synchronized pointe
 void BSTArray_RemoveFast_BSCoreMessage(TrackedPointerArray* entries, uint32_t index, uint32_t count);
 
 // src: reasoned name from the pointer removal and deferral operations
-void RemoveTrackedPointer(TrackedPointerLists* lists, void* entry)
+void RemoveTrackedPointer(TrackedPointerLists* lists, void* pSink)
 {
-    if (!entry)
+    if (!pSink)
         return;
 
     EnterCriticalSection(&lists->lock);
@@ -746,21 +746,21 @@ void RemoveTrackedPointer(TrackedPointerLists* lists, void* entry)
     if (lists->deferRemoval > 0) {
         TrackedPointerArray& entries = lists->deferred;
         for (uint32_t i = 0; i < entries.array.size && index == UINT32_MAX; ++i) {
-            if (static_cast<void**>(entries.allocator.data)[i] == entry)
+            if (static_cast<void**>(entries.allocator.data)[i] == pSink)
                 index = i;
         }
 
         if (index == UINT32_MAX) {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&entries.allocator);
             const uint32_t slot = entries.array.AddUninitialized(
-                allocator, entries.allocator.capacity, sizeof(entry));
+                allocator, entries.allocator.capacity, sizeof(pSink));
             if (slot != UINT32_MAX)
-                new (&static_cast<void**>(entries.allocator.data)[slot]) void*(entry);
+                new (&static_cast<void**>(entries.allocator.data)[slot]) void*(pSink);
         }
     } else {
         TrackedPointerArray& entries = lists->active;
         for (uint32_t i = 0; i < entries.array.size && index == UINT32_MAX; ++i) {
-            if (static_cast<void**>(entries.allocator.data)[i] == entry)
+            if (static_cast<void**>(entries.allocator.data)[i] == pSink)
                 index = i;
         }
 
@@ -772,7 +772,7 @@ void RemoveTrackedPointer(TrackedPointerLists* lists, void* entry)
     index = UINT32_MAX;
     size_t position = 0;
     for (uint32_t i = 0; i < entries.array.size && index == UINT32_MAX; ++i, ++position) {
-        if (static_cast<void**>(entries.allocator.data)[position] == entry)
+        if (static_cast<void**>(entries.allocator.data)[position] == pSink)
             index = i;
     }
 
@@ -780,7 +780,7 @@ void RemoveTrackedPointer(TrackedPointerLists* lists, void* entry)
         const uint32_t remaining = entries.array.size - index - 1;
         const uint32_t moveCount = remaining < 1 ? remaining : 1;
         entries.array.MoveItems(entries.allocator.data, index, entries.array.size - moveCount,
-                               moveCount, sizeof(entry));
+                               moveCount, sizeof(pSink));
         --entries.array.size;
     }
 

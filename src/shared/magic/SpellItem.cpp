@@ -23,10 +23,10 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* SpellItem_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
+PairB220* SpellItem_lambda_3763db3e_ctor(PairB220* self, void* _ArHandle, void* _Pres)
 {
-    self->first = first;
-    self->second = second;
+    self->first = _ArHandle;
+    self->second = _Pres;
     return self;
 }
 }   // namespace ns_SpellItem_lambda_3763db3e_ctor
@@ -58,9 +58,9 @@ bool HolderStub::SpellItem_lambda_3763db3e_operator_call(void **item)
 // @f4 0x14007d260
 namespace ns_SpellItem_lambda_3917b636_ctor {
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* SpellItem_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* SpellItem_lambda_3917b636_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 }   // namespace ns_SpellItem_lambda_3917b636_ctor
@@ -72,10 +72,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool SpellItem_lambda_3917b636_operator_call(const uint32_t& key, void* const& item)
+bool SpellItem_lambda_3917b636_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -88,10 +88,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool SpellItem_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool SpellItem_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -240,7 +240,7 @@ void SpellItem::InitItemImpl()
     uint8_t *v2;
     uint8_t *v3;
     uint64_t v4;
-    uint32_t home_8;
+    uint32_t uiID;
 
     if (!bit_3(*(uint32_t *)(self + 0x10))) {
         ((MagicItem *)(self))->MagicItem::InitItemImpl();
@@ -249,11 +249,11 @@ void SpellItem::InitItemImpl()
             (*(void (**)(uint8_t *, uint64_t))(*(int64_t *)(self + 0xd0) + 0x40))(self + 0xd0,SpellEquipSlot_pForm);
         }
         v4 = *(uint64_t *)(self + 0x128);
-        home_8 = (uint32_t)v4;
-        if (home_8 != 0) {
+        uiID = (uint32_t)v4;
+        if (uiID != 0) {
             v2 = ((uint8_t *)(((TESForm *)(self))->GetFile(-1)));
-            TESForm::AddCompileIndex(*(unsigned int *)(&home_8), (TESFile *)(v2));
-            v3 = ((uint8_t *)(TESForm::GetFormByNumericID(home_8)));
+            TESForm::AddCompileIndex(*(unsigned int *)(&uiID), (TESFile *)(v2));
+            v3 = ((uint8_t *)(TESForm::GetFormByNumericID(uiID)));
             v4 = RTDynamicCast(v3,0,(uint8_t **)(&TESForm_RTTI_Type_Descriptor), (uint8_t **)(&BGSPerk_RTTI_Type_Descriptor),0);
         }
         *(uint64_t *)(self + 0x128) = v4;
@@ -1012,11 +1012,11 @@ struct SpellItem {
     uint32_t data_eDelivery;
 };
 
-void SpellItem_SetDelivery(SpellItem* self, uint32_t value)
+void SpellItem_SetDelivery(SpellItem* self, uint32_t aeDelivery)
 {
     if (self->IsValidDelivery()) {
-        self->data_eDelivery = value;
-        MagicItem_SetDelivery(self, value);
+        self->data_eDelivery = aeDelivery;
+        MagicItem_SetDelivery(self, aeDelivery);
     }
 }
 }   // namespace ns_SpellItem_SetDelivery
@@ -1053,15 +1053,15 @@ extern float ActorValueOwner_GetClampedActorValue(void *component, const void *p
 extern float MagicFormulas_AdjustMagicSpellCost(void *component, float value, int32_t index);
 
 // src: RTTI ScrollItem; reasoned adjustment using an actor property index.
-void ApplyScrollPropertyAdjustment(void *scroll, float *value, void *actor) {
+void ApplyScrollPropertyAdjustment(void *scroll, float *arfCost, void *apActor) {
   typedef const uint8_t *(*Query)(void *);
   const uint8_t *property = reinterpret_cast<Query>(
       (*static_cast<void ***>(scroll))[122])(scroll);
-  if (actor && property &&
+  if (apActor && property &&
       *reinterpret_cast<const uint32_t *>(property + 0x170) == 2) {
-    void *component = static_cast<uint8_t *>(actor) + 0x58;
+    void *component = static_cast<uint8_t *>(apActor) + 0x58;
     int32_t index = static_cast<int32_t>(ActorValueOwner_GetClampedActorValue(component, property));
-    *value = MagicFormulas_AdjustMagicSpellCost(component, *value, index);
+    *arfCost = MagicFormulas_AdjustMagicSpellCost(component, *arfCost, index);
   }
 }
 }   // namespace ns_SpellItem_AdjustCost
@@ -1483,9 +1483,9 @@ class SpellItem;
 extern "C" void TESFile_GetChunkDataStructStream_SpellItem_Data(void* a, void* b);
 struct TESFile { char pad[0x108]; };
 
-void SpellItem_InitFromChunk(SpellItem* a, TESFile* b)
+void SpellItem_InitFromChunk(SpellItem* a, TESFile* apFile)
 {
-    TESFile_GetChunkDataStructStream_SpellItem_Data(b, (char*)a + 0x108);
+    TESFile_GetChunkDataStructStream_SpellItem_Data(apFile, (char*)a + 0x108);
 }
 }   // namespace ns_SpellItem_InitFromChunk
 
@@ -1612,9 +1612,9 @@ namespace ns_SpellItem_LoadChunkDataPostProcess {
 struct SpellItem { char pad[0x128]; void* field; };
 struct TESFile { char pad[0x2b0]; uint16_t code; };
 
-void SpellItem_LoadChunkDataPostProcess(SpellItem* a, TESFile* b)
+void SpellItem_LoadChunkDataPostProcess(SpellItem* a, TESFile* apFile)
 {
-    if (b->code < 0x22) a->field = 0;
+    if (apFile->code < 0x22) a->field = 0;
 }
 }   // namespace ns_SpellItem_LoadChunkDataPostProcess
 
@@ -1668,22 +1668,22 @@ struct Record {
 }
 
 // src: reasoned from nine sequential four-byte reads and the widened final field.
-void ReadWidenedRecord(packed_record::Record* output, packed_record::Reader* reader) {
+void ReadWidenedRecord(packed_record::Record* output, packed_record::Reader* arStreamer) {
     uint32_t first = 0;
-    uint32_t second = 0;
-    uint32_t last = 0;
-    reader->ReadWord(&first);
-    reader->ReadWord(&second);
-    reader->ReadWord(&output->words[0]);
-    reader->ReadWord(&output->words[1]);
-    reader->ReadWord(&output->words[2]);
-    reader->ReadWord(&output->words[3]);
-    reader->ReadWord(&output->words[4]);
-    reader->ReadWord(&output->words[5]);
-    reader->ReadWord(&last);
+    uint32_t uiflags = 0;
+    uint32_t uicastingPerk = 0;
+    arStreamer->ReadWord(&first);
+    arStreamer->ReadWord(&uiflags);
+    arStreamer->ReadWord(&output->words[0]);
+    arStreamer->ReadWord(&output->words[1]);
+    arStreamer->ReadWord(&output->words[2]);
+    arStreamer->ReadWord(&output->words[3]);
+    arStreamer->ReadWord(&output->words[4]);
+    arStreamer->ReadWord(&output->words[5]);
+    arStreamer->ReadWord(&uicastingPerk);
     output->first = first;
-    output->second = second;
-    output->last = last;
+    output->second = uiflags;
+    output->last = uicastingPerk;
 }
 }   // namespace ns_SpellItem_Data_LoadFrom
 
@@ -1702,10 +1702,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool SpellItem_lambda_f66419c3_operator_call(const uint32_t& key, void* const& item)
+bool SpellItem_lambda_f66419c3_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -1718,10 +1718,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool SpellItem_lambda_32545ab8_operator_call(const uint32_t& key, void* const& item)
+bool SpellItem_lambda_32545ab8_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -1734,10 +1734,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool SpellItem_lambda_8ac13456_operator_call(const uint32_t& key, void* const& item)
+bool SpellItem_lambda_8ac13456_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -1750,9 +1750,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager (the first argument is not used); always returns true.
-bool SpellItem_lambda_6df4946c_operator_call(void* context, void* const& item)
+bool SpellItem_lambda_6df4946c_operator_call(void* context, void* const& aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_SpellItem_lambda_6df4946c_operator_call
@@ -1763,9 +1763,9 @@ namespace ns_SpellItem_lambda_6df4946c_helper_func_cdecl {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool SpellItem_lambda_6df4946c_helper_func_cdecl(void** handle)
+bool SpellItem_lambda_6df4946c_helper_func_cdecl(void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_SpellItem_lambda_6df4946c_helper_func_cdecl
@@ -1777,10 +1777,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool SpellItem_lambda_f4465f32_operator_call(void* context, ManagedObject* const& object)
+bool SpellItem_lambda_f4465f32_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -1797,10 +1797,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool SpellItem_lambda_f4465f32_helper_func_cdecl(ManagedObject* const& object)
+bool SpellItem_lambda_f4465f32_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -1817,10 +1817,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool SpellItem_lambda_5a5863c5_operator_call(void* context, ManagedObject* const& object)
+bool SpellItem_lambda_5a5863c5_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1837,10 +1837,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool SpellItem_lambda_5a5863c5_helper_func_cdecl(ManagedObject* const& object)
+bool SpellItem_lambda_5a5863c5_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1856,10 +1856,10 @@ namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_4a756c42
 int BGSEquipSlot_ForEachBaseSlot_lambda_f6816733_lambda_aac571ce(void* element, void* first, void* second);
 
 // Returns the failing test result, or 1 when every entry passed.
-int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_4a756c42(PointerList* list, MatchContext* context) {
+int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_4a756c42(PointerList* list, MatchContext* functor) {
     int result = 1;
     for (void* element : *list) {
-        result = BGSEquipSlot_ForEachBaseSlot_lambda_f6816733_lambda_aac571ce(element, context->first, context->second);
+        result = BGSEquipSlot_ForEachBaseSlot_lambda_f6816733_lambda_aac571ce(element, functor->first, functor->second);
         if (result != 1)
             break;
     }
@@ -1892,13 +1892,13 @@ struct BGSEquipSlot {
 };
 
 // Checks each child recursively until one returns something other than 1.
-uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_f6816733_lambda_aac571ce(BGSEquipSlot* list, void* arg, Key** keyRef)
+uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_f6816733_lambda_aac571ce(BGSEquipSlot* list, void* arCheckSlotFunctor, Key** arFunctor)
 {
     if (list->ParentSlotA.base.size != 0) {
         if (list->IsNotFlagged()) {
             uint32_t result = 1;
             for (BGSEquipSlot* item : list->ParentSlotA) {
-                result = BGSEquipSlot_ForEachBaseSlot_lambda_f6816733_lambda_aac571ce(item, arg, keyRef);
+                result = BGSEquipSlot_ForEachBaseSlot_lambda_f6816733_lambda_aac571ce(item, arCheckSlotFunctor, arFunctor);
                 if (result != 1)
                     break;
             }
@@ -1906,7 +1906,7 @@ uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_f6816733_lambda_aac571ce(BGSEquipSl
         }
         return 1;
     }
-    return list->pConditionActorValue != *reinterpret_cast<Key**>(*keyRef);
+    return list->pConditionActorValue != *reinterpret_cast<Key**>(*arFunctor);
 }
 }   // namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_f6816733_lambda_aac571ce
 
@@ -2435,8 +2435,8 @@ struct Data {
     void SetCastingPerk(BGSPerk* value);
 };
 
-void Data::SetCastingPerk(BGSPerk* value) {
-    pCastingPerk = value;
+void Data::SetCastingPerk(BGSPerk* apPerk) {
+    pCastingPerk = apPerk;
 }
 }   // namespace ns_SpellItem_Data_SetCastingPerk
 
@@ -2454,9 +2454,9 @@ struct Data
 };
 
 // Records the depth the walk reached.
-void Data::SetCastingType(int depth)
+void Data::SetCastingType(int aeCastingType)
 {
-    eCastingType = depth;
+    eCastingType = aeCastingType;
 }
 }   // namespace ns_SpellItem_Data_SetCastingType
 

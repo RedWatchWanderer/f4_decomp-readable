@@ -54,10 +54,10 @@ struct Object {
     virtual void* unknown018(int* value);
 };
 
-void* hkMemoryAllocator_bufAlloc_hknpBodyId(Object* object, int& value)
+void* hkMemoryAllocator_bufAlloc_hknpBodyId(Object* object, int& reqNumInOut)
 {
-    int scaled = value * 4;
-    void* result = object->unknown018(&scaled);
-    value = scaled / 4;
-    return result;
+    int scaled = reqNumInOut * 4;
+    void* p = object->unknown018(&scaled);
+    reqNumInOut = scaled / 4;
+    return p;
 }

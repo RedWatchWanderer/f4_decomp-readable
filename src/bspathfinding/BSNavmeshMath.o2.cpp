@@ -228,9 +228,9 @@ inline bool IsLeft(const NiPoint3& p, const NiPoint3& q, const NiPoint3& r)
 }
 
 // Orientation test on copies of the three points.
-bool BSNavmeshMath_IsPointLeft(const NiPoint3& p, const NiPoint3& q, const NiPoint3& r)
+bool BSNavmeshMath_IsPointLeft(const NiPoint3& aPointA, const NiPoint3& aPointB, const NiPoint3& aCheckPoint)
 {
-    return IsLeft(NiPoint3(p.x, p.y), NiPoint3(q.x, q.y), NiPoint3(r.x, r.y));
+    return IsLeft(NiPoint3(aPointA.x, aPointA.y), NiPoint3(aPointB.x, aPointB.y), NiPoint3(aCheckPoint.x, aCheckPoint.y));
 }
 }   // namespace ns_BSNavmeshMath_IsPointLeft_NiPoint3
 
@@ -263,11 +263,11 @@ public:
 };
 
 // src: PC_PDB_2019 0x1424c50a0
-bool BSNavmeshMath::IsPointLeft(const NiPoint2& start, const NiPoint2& end, const NiPoint2& point)
+bool BSNavmeshMath::IsPointLeft(const NiPoint2& start, const NiPoint2& aPointB, const NiPoint2& aCheckPoint)
 {
-    const NiPoint2 edge = end - start;
+    const NiPoint2 edge = aPointB - start;
     const NiPoint2 normal = {-edge.y, edge.x};
-    const NiPoint2 offset = point - start;
+    const NiPoint2 offset = aCheckPoint - start;
     return offset.Dot(normal) > 0.0f;
 }
 }   // namespace ns_BSNavmeshMath_IsPointLeft_NiPoint2
@@ -332,29 +332,29 @@ public:
 };
 
 // src: PC_PDB_2019 0x1424c5470
-void BSNavmeshMath::ProjectPointOntoSegment(const NiPoint3& point, const NiPoint3& start,
-                                          const NiPoint3& end, NiPoint3& result)
+void BSNavmeshMath::ProjectPointOntoSegment(const NiPoint3& aPoint, const NiPoint3& aSegmentStart,
+                                          const NiPoint3& aSegmentEnd, NiPoint3& arRetPoint)
 {
-    NiPoint3 edge = end - start;
-    NiPoint3 offset = point;
-    offset -= start;
+    NiPoint3 edge = aSegmentEnd - aSegmentStart;
+    NiPoint3 offset = aPoint;
+    offset -= aSegmentStart;
     const float projection = offset.Dot(edge);
     if (!(projection > 0.0f)) {
-        result = start;
+        arRetPoint = aSegmentStart;
         return;
     }
 
     const float lengthSquared = edge.y * edge.y + edge.x * edge.x + edge.z * edge.z;
     if (projection >= lengthSquared) {
-        result = end;
+        arRetPoint = aSegmentEnd;
         return;
     }
 
     edge *= projection / lengthSquared;
-    edge += start;
-    result.x = edge.x;
-    result.y = edge.y;
-    result.z = edge.z;
+    edge += aSegmentStart;
+    arRetPoint.x = edge.x;
+    arRetPoint.y = edge.y;
+    arRetPoint.z = edge.z;
 }
 }   // namespace ns_BSNavmeshMath_ProjectPointOntoSegment_2
 

@@ -147,8 +147,8 @@ void hkbRagdollModifierUtils::keyframeBonesModifierModify(const hkbKeyframeBones
 {
     if (inOut.trackExists(0x12))
     {
-        hkbGeneratorOutput::Track track = inOut.accessTrack(0x12);
-        const int numPalette = track.m_header->m_capacity;
+        hkbGeneratorOutput::Track trackInOut = inOut.accessTrack(0x12);
+        const int numPalette = trackInOut.m_header->m_capacity;
         if (numPalette == 0)
         {
             return;
@@ -156,7 +156,7 @@ void hkbRagdollModifierUtils::keyframeBonesModifierModify(const hkbKeyframeBones
         const int numKeyframed = (mod.m_keyframeInfo.getSize() < numPalette) ? mod.m_keyframeInfo.getSize() : numPalette;
         if (numKeyframed > 0)
         {
-            const int dataBytes = (track.m_header->m_elementSizeBytes * numPalette + 15) & ~15;
+            const int dataBytes = (trackInOut.m_header->m_elementSizeBytes * numPalette + 15) & ~15;
             hkLocalBuffer<char> bufferStorage(dataBytes + numPalette);
             char* buffer = bufferStorage.m_data;
             hkQsTransformf* transforms = reinterpret_cast<hkQsTransformf*>(buffer);
@@ -164,25 +164,25 @@ void hkbRagdollModifierUtils::keyframeBonesModifierModify(const hkbKeyframeBones
             const int mapBytes = hkPointerMap<int, int>::getSizeInBytesFor(numPalette);
             hkLocalBuffer<char> mapStorage(mapBytes);
             char* mapBuffer = mapStorage.m_data;
-            hkInfoIndexMap infoIndexOfBone;
-            hkMapBase_ctor_uint64(&infoIndexOfBone, mapBuffer, mapBytes);
-            hkLocalArray<int> boneIndices(numPalette);
+            hkInfoIndexMap boneIndexToIndexMap;
+            hkMapBase_ctor_uint64(&boneIndexToIndexMap, mapBuffer, mapBytes);
+            hkLocalArray<int> boneIndicesArray(numPalette);
             for (int i = 0; i < numKeyframed; i++)
             {
                 const hkbKeyframeBonesModifier::KeyframeInfo& info = mod.m_keyframeInfo[i];
                 if (info.m_isValid)
                 {
-                    boneIndices.pushBackUnchecked(info.m_boneIndex);
-                    infoIndexOfBone.insert(info.m_boneIndex, i);
+                    boneIndicesArray.pushBackUnchecked(info.m_boneIndex);
+                    boneIndexToIndexMap.insert(info.m_boneIndex, i);
                 }
             }
-            const int numBones = boneIndices.getSize();
+            const int numBones = boneIndicesArray.getSize();
             if (numBones > 0)
             {
-                hkAlgorithm::quickSort(boneIndices.begin(), numBones);
+                hkAlgorithm::quickSort(boneIndicesArray.begin(), numBones);
                 for (int i = 0; i < numBones; i++)
                 {
-                    const int infoIndex = infoIndexOfBone.getWithDefault(boneIndices[i], -1);
+                    const int infoIndex = boneIndexToIndexMap.getWithDefault(boneIndicesArray[i], -1);
                     const hkbKeyframeBonesModifier::KeyframeInfo& info = mod.m_keyframeInfo[infoIndex];
                     transforms[i].m_rotation = info.m_keyframedRotation;
                     transforms[i].m_translation = info.m_keyframedPosition;
@@ -197,19 +197,19 @@ void hkbRagdollModifierUtils::keyframeBonesModifierModify(const hkbKeyframeBones
                 header.m_onFraction = 1.0f;
                 header.m_flags = 8;
                 header.m_type = 1;
-                hkbGeneratorOutput::ConstTrack source(&header, buffer);
-                hkbGeneratorOutputUtils::overlaySparseTrack(source, track);
-                track.m_header->m_onFraction = 1.0f;
+                hkbGeneratorOutput::ConstTrack trackIn(&header, buffer);
+                hkbGeneratorOutputUtils::overlaySparseTrack(trackIn, trackInOut);
+                trackInOut.m_header->m_onFraction = 1.0f;
             }
         }
     }
     if (inOut.trackExists(0x11))
     {
-        hkbGeneratorOutput::Track track = inOut.accessTrack(0x11);
-        if (track.m_header->m_numData > 0)
+        hkbGeneratorOutput::Track trackInOut = inOut.accessTrack(0x11);
+        if (trackInOut.m_header->m_numData > 0)
         {
-            const int capacity = track.m_header->m_capacity;
-            float* weights = reinterpret_cast<float*>(track.m_data);
+            const int capacity = trackInOut.m_header->m_capacity;
+            float* weights = reinterpret_cast<float*>(trackInOut.m_data);
             for (unsigned int i = 0; static_cast<int>(i) <= capacity - 1; i++)
             {
                 weights[i] = 0.0f;
@@ -223,7 +223,7 @@ void hkbRagdollModifierUtils::keyframeBonesModifierModify(const hkbKeyframeBones
                     weights[bone] = 1.0f;
                 }
             }
-            track.m_header->m_onFraction = 1.0f;
+            trackInOut.m_header->m_onFraction = 1.0f;
         }
     }
 }

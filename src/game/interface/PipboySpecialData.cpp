@@ -25,10 +25,10 @@ namespace ns_PipboySpecialData_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool PipboySpecialData_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
+bool PipboySpecialData_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_PipboySpecialData_lambda_3917b636_operator_call
@@ -40,10 +40,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool PipboySpecialData_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool PipboySpecialData_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -67,8 +67,8 @@ public:
     PipboyObject* specialObject;
 };
 
-PipboySpecialData::PipboySpecialData(PipboyDataGroupArg_PipboyDataGroup_ctor* manager, PipboyObject* parent)
-    : PipboyDataGroup(manager, parent), specialObject(parent)
+PipboySpecialData::PipboySpecialData(PipboyDataGroupArg_PipboyDataGroup_ctor* arThrottleManager, PipboyObject* arSpecialsArray)
+    : PipboyDataGroup(arThrottleManager, arSpecialsArray), specialObject(arSpecialsArray)
 {
 }
 }   // namespace ns_PipboySpecialData_ctor
@@ -276,15 +276,15 @@ extern BSFixedString PipboySpecialData_SpecialValueKeySC, PipboySpecialData_Spec
 extern void PipboyDataGroup_LockDataGroup(StatsGroup *);
 extern void PipboyDataGroup_UnlockDataGroup(StatsGroup *);
 
-unsigned PipboySpecialData_ProcessEvent(PipboySpecialData *sink, ActorValue *const *event,
+unsigned PipboySpecialData_ProcessEvent(PipboySpecialData *sink, ActorValue *const *evt,
                        void *source) {
   for (unsigned i = 0; i < 7; ++i) {
-    if (*event == PipboySpecialData_SpecialStatTypesSC[i]) {
+    if (*evt == PipboySpecialData_SpecialStatTypesSC[i]) {
       StatsGroup *group = reinterpret_cast<StatsGroup *>(
           reinterpret_cast<char *>(sink) - offsetof(StatsGroup, sink));
       PipboyDataGroup_LockDataGroup(group);
       PipboyObject *item = sink->mLock->items[i];
-      ActorValue *attribute = *event;
+      ActorValue *attribute = *evt;
       float current = pPlayer_2->values.current(attribute);
       item->get<PipboyScalar<int>>(PipboySpecialData_SpecialValueKeySC)
           ->set(static_cast<int>(current));
@@ -431,18 +431,18 @@ class PipboySpecialData {
 };
 
 // src: PC_PDB_2019 0x140c3fea0
-void PipboySpecialData::UpdateSpecial(PipboyObject& entry, const ActorValueInfo& actorValue)
+void PipboySpecialData::UpdateSpecial(PipboyObject& arSpecial, const ActorValueInfo& arValueinfo)
 {
-    const float current = pPlayer_2->GetActorValue(actorValue);
-    PipboyPrimitiveValue<int>* currentEntry = entry.GetPrimitiveMember<int>(PipboySpecialData_SpecialValueKeySC);
+    const float current = pPlayer_2->GetActorValue(arValueinfo);
+    PipboyPrimitiveValue<int>* currentEntry = arSpecial.GetPrimitiveMember<int>(PipboySpecialData_SpecialValueKeySC);
     currentEntry->SetValue(static_cast<int>(current));
 
     const PlayerCharacter* player = pPlayer_2;
-    float modifier = player->GetActorValueModifier(kTemporary, actorValue);
-    modifier += player->GetActorValueModifier(kPermanent, actorValue);
-    float damage = player->GetActorValueModifier(kDamage, actorValue);
+    float modifier = player->GetActorValueModifier(kTemporary, arValueinfo);
+    modifier += player->GetActorValueModifier(kPermanent, arValueinfo);
+    float damage = player->GetActorValueModifier(kDamage, arValueinfo);
     damage += modifier;
-    PipboyPrimitiveValue<int>* modifierEntry = entry.GetPrimitiveMember<int>(PipboySpecialData_SpecialModifierKeySC);
+    PipboyPrimitiveValue<int>* modifierEntry = arSpecial.GetPrimitiveMember<int>(PipboySpecialData_SpecialModifierKeySC);
     modifierEntry->SetValue(static_cast<int>(damage));
 }
 }   // namespace ns_PipboySpecialData_UpdateSpecial
@@ -488,9 +488,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool PipboySpecialData_lambda_00d55c77_operator_call(HandleOwner* owner, void** handle)
+bool PipboySpecialData_lambda_00d55c77_operator_call(HandleOwner* owner, void** aHandle)
 {
-    void* entry = *handle;
+    void* entry = *aHandle;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB((char*)BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, entry, owner->key);
@@ -504,10 +504,10 @@ namespace ns_PipboySpecialData_lambda_46a24a3f_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool PipboySpecialData_lambda_46a24a3f_operator_call(unsigned int* apValue, void** appObject)
+bool PipboySpecialData_lambda_46a24a3f_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_PipboySpecialData_lambda_46a24a3f_operator_call
@@ -518,9 +518,9 @@ namespace ns_PipboySpecialData_lambda_114518cd_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool PipboySpecialData_lambda_114518cd_operator_call(void*, void** handle)
+bool PipboySpecialData_lambda_114518cd_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_PipboySpecialData_lambda_114518cd_operator_call
@@ -534,9 +534,9 @@ extern EventSource* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(EventSource* source, EventSink* sink);
 
 // Hands the sink to the global source; always succeeds.
-bool PipboySpecialData_lambda_114518cd_helper_func_cdecl(EventSink* sink)
+bool PipboySpecialData_lambda_114518cd_helper_func_cdecl(EventSink* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, sink);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_PipboySpecialData_lambda_114518cd_helper_func_cdecl
@@ -554,10 +554,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool PipboySpecialData_lambda_4b061c22_operator_call(void* context, Entry** item)
+bool PipboySpecialData_lambda_4b061c22_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -686,10 +686,10 @@ extern "C" void* PipboySpecialData_scalar_deleting_dtor(void* p, unsigned int fl
 namespace ns_MainStatusHandler_ProcessEvent_PipboySpecialData {
 void InitSpecialActorValuePointers_PipboySpecialData(void* object, const uint32_t& value);
 
-int MainStatusHandler_ProcessEvent_PipboySpecialData(void* object, const uint32_t& value)
+int MainStatusHandler_ProcessEvent_PipboySpecialData(void* object, const uint32_t& arEvt)
 {
-    if (value == 2)
-        InitSpecialActorValuePointers_PipboySpecialData(object, value);
+    if (arEvt == 2)
+        InitSpecialActorValuePointers_PipboySpecialData(object, arEvt);
     return 0;
 }
 }   // namespace ns_MainStatusHandler_ProcessEvent_PipboySpecialData

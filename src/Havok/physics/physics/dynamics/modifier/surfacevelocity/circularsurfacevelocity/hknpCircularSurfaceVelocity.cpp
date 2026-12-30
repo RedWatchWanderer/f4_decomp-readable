@@ -27,22 +27,22 @@ struct Object4
     __m128 m0;
 };
 
-void* hknpCircularSurfaceVelocity_calcSurfaceVelocity(const hknpCircularSurfaceVelocity* apArg1, Object2* __restrict apArg2, void* __restrict apArg3, void* apArg4, Object4* __restrict apArg5, Object3* __restrict apArg6)
+void* hknpCircularSurfaceVelocity_calcSurfaceVelocity(const hknpCircularSurfaceVelocity* apArg1, Object2* __restrict positionWs, void* __restrict normalWs, void* shapeTransform, Object4* __restrict linearSurfaceVelocityWsOut, Object3* __restrict angularSurfaceVelocityWsOut)
 {
     __m128 xmm2;
     __m128 xmm1;
-    xmm2 = apArg2->m0;
+    xmm2 = positionWs->m0;
     xmm1 = apArg1->m30;
     auto t1 = apArg1->m20;
     xmm2 = _mm_sub_ps(xmm2, t1);
     __m128 xmm0 = xmm1;
-    (&apArg6->m0)[0] = xmm1;
+    (&angularSurfaceVelocityWsOut->m0)[0] = xmm1;
     xmm0 = _mm_shuffle_ps(xmm0, xmm1, 0xc9);
     xmm0 = _mm_mul_ps(xmm0, xmm2);
     xmm2 = _mm_shuffle_ps(xmm2, xmm2, 0xc9);
     xmm2 = _mm_mul_ps(xmm2, xmm1);
     xmm2 = _mm_sub_ps(xmm2, xmm0);
     xmm2 = _mm_shuffle_ps(xmm2, xmm2, 0xc9);
-    (&apArg5->m0)[0] = xmm2;
-    return apArg5;
+    (&linearSurfaceVelocityWsOut->m0)[0] = xmm2;
+    return linearSurfaceVelocityWsOut;
 }

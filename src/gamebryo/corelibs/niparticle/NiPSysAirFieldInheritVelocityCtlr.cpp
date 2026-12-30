@@ -44,7 +44,7 @@ struct NiPSysAirFieldInheritVelocityCtlr
 	char pad08[0x60 - 8];
 };
 
-NiObject* NiPSysAirFieldInheritVelocityCtlr_CreateClone(NiPSysAirFieldInheritVelocityCtlr* self, NiCloningProcess& cloning)
+NiObject* NiPSysAirFieldInheritVelocityCtlr_CreateClone(NiPSysAirFieldInheritVelocityCtlr* self, NiCloningProcess& kCloning)
 {
 	ContextSave_NiPSysAirFieldInheritVelocityCtlr_CreateClone save(0x3E);
 	if (MemoryManager_Instance_uiinitFence != 2)
@@ -57,7 +57,7 @@ NiObject* NiPSysAirFieldInheritVelocityCtlr_CreateClone(NiPSysAirFieldInheritVel
 		clone->vtbl = &NiPSysAirFieldInheritVelocityCtlr_vftable;
 	} else
 		clone = 0;
-	NiPSysModifierFloatCtlr_CopyMembers(self, clone, &cloning);
+	NiPSysModifierFloatCtlr_CopyMembers(self, clone, &kCloning);
 	save.Restore();
 	return (NiObject*)clone;
 }
@@ -332,9 +332,9 @@ public:
     void GetTargetFloatValue(float& value) const;
 };
 
-void NiPSysAirFieldInheritVelocityCtlr::GetTargetFloatValue(float& value) const
+void NiPSysAirFieldInheritVelocityCtlr::GetTargetFloatValue(float& fValue) const
 {
-    value = static_cast<NiPSysAirFieldModifier*>(modifier)->inheritVelocity;
+    fValue = static_cast<NiPSysAirFieldModifier*>(modifier)->inheritVelocity;
 }
 }   // namespace ns_NiPSysAirFieldInheritVelocityCtlr_GetTargetFloatValue
 

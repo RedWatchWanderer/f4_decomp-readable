@@ -24,9 +24,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjectBSLookAtModifier(Object* apArg1)
+void cleanupLoadedObjectBSLookAtModifier(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjectBSLookAtModifier
 
@@ -43,9 +43,9 @@ void BSLookAtModifier_ctor_hkFinishLoadedObjectFlag(Result* result, int flags);
 // Builds the result with no flags and returns its value.
 void* getVtableBSLookAtModifier()
 {
-    Result result;
-    BSLookAtModifier_ctor_hkFinishLoadedObjectFlag(&result, 0);
-    return result.value;
+    Result u;
+    BSLookAtModifier_ctor_hkFinishLoadedObjectFlag(&u, 0);
+    return u.value;
 }
 }   // namespace ns_getVtableBSLookAtModifier
 

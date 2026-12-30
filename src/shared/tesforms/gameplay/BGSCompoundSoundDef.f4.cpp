@@ -156,17 +156,17 @@ struct DescriptorResolver {
 ForEachResult ResolveDescriptorFormsFunctor_operator_call(DescriptorResolver* resolver, BGSSoundDescriptorForm* formID);
 
 // src: PC_PDB_2019 0x1402ce060
-void BGSCompoundSoundDef::InitItem(TESForm* form)
+void BGSCompoundSoundDef::InitItem(TESForm* apOwner)
 {
-    BGSSoundDescriptor::InitItem(form);
-    DescriptorResolver resolver(form);
+    BGSSoundDescriptor::InitItem(apOwner);
+    DescriptorResolver kfunctor(apOwner);
     SoundDescriptorSet::Iterator it = descriptors.begin();
     SoundDescriptorSet::Entry* last = descriptors.end();
     ForEachResult result = kContinue;
     for (; it != last && result == kContinue; ++it) {
-        result = ResolveDescriptorFormsFunctor_operator_call(&resolver, it->key);
+        result = ResolveDescriptorFormsFunctor_operator_call(&kfunctor, it->key);
     }
-    descriptors.Swap(resolver.resolved);
+    descriptors.Swap(kfunctor.resolved);
 }
 }   // namespace ns_BGSCompoundSoundDef_InitItem
 

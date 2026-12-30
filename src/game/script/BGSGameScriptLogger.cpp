@@ -107,25 +107,25 @@ struct ICachedErrorMessage {
 
 // Applies the object's name to the resource and refreshes the cache at the
 // requested level.  src: reasoned name
-void GameScript_Logger_PostErrorImpl(Logger* self, ICachedErrorMessage* pObject,
-                   int32_t iLevel)
+void GameScript_Logger_PostErrorImpl(Logger* self, ICachedErrorMessage* aErrMsg,
+                   int32_t aeSeverity)
 {
     void* pResource = self->GetResource();
     if (pResource != NULL)
     {
-        NameHolder name;
-        BSFixedString_ctor(&name);
-        pObject->GetName(&name);
-        BSLog_WriteEntry(pResource, BSFixedString_QString(&name), false);
-        ((BSFixedString*)&name)->~BSFixedString();
+        NameHolder serrorMsg;
+        BSFixedString_ctor(&serrorMsg);
+        aErrMsg->GetName(&serrorMsg);
+        BSLog_WriteEntry(pResource, BSFixedString_QString(&serrorMsg), false);
+        ((BSFixedString*)&serrorMsg)->~BSFixedString();
     }
 
-    if (iLevel >= 2)
+    if (aeSeverity >= 2)
     {
-        NameHolder name;
-        BSFixedString_ctor(&name);
-        pObject->GetName(&name);
-        ((BSFixedString*)&name)->~BSFixedString();
+        NameHolder serrorMsg;
+        BSFixedString_ctor(&serrorMsg);
+        aErrMsg->GetName(&serrorMsg);
+        ((BSFixedString*)&serrorMsg)->~BSFixedString();
     }
 }
 }   // namespace ns_GameScript_Logger_PostErrorImpl

@@ -107,18 +107,18 @@ extern NiTexture *BGSTerrainChunk_QNoiseTexture();
 extern NiTexture *BGSTerrainChunk_QDetailNormalTexture();
 
 void TESObjectLAND::InitDistantTextureBlending() {
-  NiPoint3 center = NiPoint3_ZERO;
-  center.x = (this->data->cellX + 0.5f) * 4096.0f;
-  center.y = (this->data->cellY + 0.5f) * 4096.0f;
+  NiPoint3 kcellcenter = NiPoint3_ZERO;
+  kcellcenter.x = (this->data->cellX + 0.5f) * 4096.0f;
+  kcellcenter.y = (this->data->cellY + 0.5f) * 4096.0f;
   TerrainManager *manager =
       TES_GetWorldSpace(tes_2)
           ? TESWorldSpace_GetTerrainManager(TES_GetWorldSpace(tes_2), false)
           : 0;
-  TerrainTile *tile = manager ? BGSTerrainManager_GetChunkForPoint(manager, center, 0) : 0;
+  TerrainTile *tile = manager ? BGSTerrainManager_GetChunkForPoint(manager, kcellcenter, 0) : 0;
   NiTexture *diffuse = tile ? BGSTerrainChunk_GetTexture(tile, 0) : 0;
   NiTexture *normal = BGSTerrainChunk_QNoiseTexture();
   NiTexture *noise = BGSTerrainChunk_QDetailNormalTexture();
-  NiPoint2 offset = NiPoint2_ZERO;
+  NiPoint2 kcellOffset = NiPoint2_ZERO;
   for (int i = 0; i < 4; ++i) {
     NiNode *node = this->data->quadrants[i];
     if (!node || !manager)
@@ -139,19 +139,19 @@ void TESObjectLAND::InitDistantTextureBlending() {
       material->noise = noise;
     else
       material->noise = BSGraphics_gState_pDefaultTextureNormalMap_m_pObject;
-    TexCoord uv = NiColorA_BLACK;
+    TexCoord kbaseCoord = NiColorA_BLACK;
     switch (i) {
     case 0:
-      offset = NiPoint2(0, 0);
+      kcellOffset = NiPoint2(0, 0);
       break;
     case 1:
-      offset = NiPoint2(0.5f, 0);
+      kcellOffset = NiPoint2(0.5f, 0);
       break;
     case 2:
-      offset = NiPoint2(0, 0.5f);
+      kcellOffset = NiPoint2(0, 0.5f);
       break;
     case 3:
-      offset = NiPoint2(0.5f, 0.5f);
+      kcellOffset = NiPoint2(0.5f, 0.5f);
       break;
     }
     if (tile) {
@@ -160,17 +160,17 @@ void TESObjectLAND::InitDistantTextureBlending() {
       float cx = static_cast<float>(data->cellX),
             cy = static_cast<float>(data->cellY);
       float scale = 1.0f / ((block->flags >> 21) & 0x3fcu);
-      uv.x = (cx - block->x + offset.x) * scale;
-      uv.y = (cy - block->y + offset.y) * scale;
-      while (uv.x > 1)
-        uv.x -= 1;
-      while (uv.x < 0)
-        uv.x += 1;
-      while (uv.y > 1)
-        uv.y -= 1;
-      while (uv.y < 0)
-        uv.y += 1;
-      material->uv = uv;
+      kbaseCoord.x = (cx - block->x + kcellOffset.x) * scale;
+      kbaseCoord.y = (cy - block->y + kcellOffset.y) * scale;
+      while (kbaseCoord.x > 1)
+        kbaseCoord.x -= 1;
+      while (kbaseCoord.x < 0)
+        kbaseCoord.x += 1;
+      while (kbaseCoord.y > 1)
+        kbaseCoord.y -= 1;
+      while (kbaseCoord.y < 0)
+        kbaseCoord.y += 1;
+      material->uv = kbaseCoord;
     }
   }
 }

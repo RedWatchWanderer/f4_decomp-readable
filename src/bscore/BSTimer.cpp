@@ -55,28 +55,28 @@ struct BSTimer
 extern float BSTimer_fGlobalTimeMultiplier;     // current rate
 extern float BSTimer_fGlobalTimeMultiplierTarget;     // requested rate
 
-void BSTimer::BSTimer_SetGlobalTimeMultiplier(float newRate, bool rescale)
+void BSTimer::BSTimer_SetGlobalTimeMultiplier(float afMult, bool abNow)
 {
     if (bUseGlobalTimeMultiplierTarget)
     {
-        BSTimer_fGlobalTimeMultiplierTarget = newRate;
-        if (rescale)
+        BSTimer_fGlobalTimeMultiplierTarget = afMult;
+        if (abNow)
         {
             float current = BSTimer_fGlobalTimeMultiplier;
-            float ratio = current > 0.0f ? newRate / current : 0.0f;
+            float ratio = current > 0.0f ? afMult / current : 0.0f;
             fDelta = ratio * fDelta;
             BSTimer_fGlobalTimeMultiplier = BSTimer_fGlobalTimeMultiplierTarget;
         }
     }
     else
     {
-        BSTimer_fGlobalTimeMultiplierTarget = newRate;
+        BSTimer_fGlobalTimeMultiplierTarget = afMult;
         float current = BSTimer_fGlobalTimeMultiplier;
-        if (newRate != current)
+        if (afMult != current)
         {
             fDelta = fDelta / current;
-            BSTimer_fGlobalTimeMultiplier = newRate;
-            fDelta = newRate * fDelta;
+            BSTimer_fGlobalTimeMultiplier = afMult;
+            fDelta = afMult * fDelta;
         }
     }
 }

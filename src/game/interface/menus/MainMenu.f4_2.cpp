@@ -409,10 +409,10 @@ MainMenu::MainMenu(const UIMessage&)
             BSSystemUtility_QInstance();
             BSSysInfoSystemUtility_QInstance();
             const char* languageSuffix = suffix.pString ? suffix.pString : "";
-            const char* filename = videoPath ? videoPath : str_empty;
+            const char* sztexBuf = videoPath ? videoPath : str_empty;
             unsigned audioTrack = BSSysInfoSystemUtility_GetEFIGSLanguage(language);
             PlaybackSettings defaults;
-            PlaybackSettings settings = *Movie_PlaybackSettings_Create(&defaults, filename,
+            PlaybackSettings settings = *Movie_PlaybackSettings_Create(&defaults, sztexBuf,
                 PlaybackSettings::PAUSE_GAME_MUSIC | PlaybackSettings::MUTE_GAME_AUDIO, languageSuffix, audioTrack);
             settings.Options |= PlaybackSettings::PRELOAD;
             MoviePlayer_PlayBackground(pMoviePlayer, settings);
@@ -430,11 +430,11 @@ MainMenu::MainMenu(const UIMessage&)
     if (StartMenuBase_DLC_DataVersion >= 4) {
         TexturePtr sptexture;
         for (unsigned index = 0; index < kDLCCount * 2; ++index) {
-            char filename[260];
+            char sztexBuf[260];
             unsigned dlc = index % kDLCCount + 1;
-            BSsprintf_char_uint64(filename, sizeof(filename), str_Textures_Interface_DLCBannerDLC0_u_s_dds, dlc,
+            BSsprintf_char_uint64(sztexBuf, sizeof(sztexBuf), str_Textures_Interface_DLCBannerDLC0_u_s_dds, dlc,
                 index > dlc ? str_Grey : "");
-            BSTextureDB::NameContext ctx(filename);
+            BSTextureDB::NameContext ctx(sztexBuf);
             if (BSTextureDB_Demand(ctx.pName, sptexture, true, false, 0, false, false, true) == 0)
                 BSScaleformExternalTexture_SetTexture(&DLCImageTextures[index], sptexture.m_pObject);
         }

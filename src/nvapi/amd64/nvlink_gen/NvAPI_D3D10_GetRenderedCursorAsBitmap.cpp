@@ -16,7 +16,7 @@ extern void (*g_nvapi_callReturn)(unsigned int id, unsigned __int64 start, int s
 
 _NvAPI_Status ValidateModuleHandle(_NVAPI_MODULE_ID moduleId);
 
-_NvAPI_Status NvAPI_D3D10_GetRenderedCursorAsBitmap(NvDisplayHandle__* hNvDisplay, _NV_HDCP_INFO_V2* pNvHdcpInfo)
+_NvAPI_Status NvAPI_D3D10_GetRenderedCursorAsBitmap(NvDisplayHandle__* pDev, _NV_HDCP_INFO_V2* pRenderedCursorBitmapData)
 {
     _NVAPI_MODULE_ID nvapiModuleId = NVAPI_MODULE_ID_0;
     _NvAPI_Status retCode;
@@ -39,7 +39,7 @@ _NvAPI_Status NvAPI_D3D10_GetRenderedCursorAsBitmap(NvDisplayHandle__* hNvDispla
     callStart = 0;
     if (g_nvapi_callStart != 0)
         g_nvapi_callStart(0xCAC3CE5D, &callStart);
-    retCode = cast(hNvDisplay, pNvHdcpInfo);
+    retCode = cast(pDev, pRenderedCursorBitmapData);
     if (g_nvapi_callReturn != 0)
         g_nvapi_callReturn(0xCAC3CE5D, callStart, retCode);
     g_module_numApiInUse[nvapiModuleId] = g_module_numApiInUse[nvapiModuleId] - 1;

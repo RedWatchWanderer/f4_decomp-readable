@@ -30,10 +30,10 @@ namespace ns_CombatBehaviorFlowControl_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatBehaviorFlowControl_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
+bool CombatBehaviorFlowControl_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_CombatBehaviorFlowControl_lambda_3917b636_operator_call
@@ -51,10 +51,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool CombatBehaviorFlowControl_lambda_4b841932_operator_call(void* context, Entry** item)
+bool CombatBehaviorFlowControl_lambda_4b841932_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -179,13 +179,13 @@ public:
     uint32_t size;                      // 0x20
 };
 
-bool Owner::ChildSelectorBase_ValidateChildren(const uint64_t* key)
+bool Owner::ChildSelectorBase_ValidateChildren(const uint64_t* arChildType)
 {
     bool result = true;
     for (uint32_t i = 0; i < size; ++i)
     {
         const uint64_t* p = data[i]->GetKey();
-        if (*p != *key)
+        if (*p != *arChildType)
             result = false;
     }
     return result;
@@ -261,10 +261,10 @@ class CombatBehaviorTreeNode;
 extern "C" void* CombatBehaviorTreeValueNode_unsigned_int_GetClassType(void* param);
 extern "C" void ChildSelectorBase_ValidateChildren(void* param, void* param2);
 
-void PriorityChildSelector_Validate(void* param)
+void PriorityChildSelector_Validate(void* apNode)
 {
-    void* result = CombatBehaviorTreeValueNode_unsigned_int_GetClassType(param);
-    ChildSelectorBase_ValidateChildren(param, result);
+    void* result = CombatBehaviorTreeValueNode_unsigned_int_GetClassType(apNode);
+    ChildSelectorBase_ValidateChildren(apNode, result);
 }
 }   // namespace ns_PriorityChildSelector_Validate
 
@@ -279,17 +279,17 @@ struct BGSSaveFormBuffer {
     uint32_t iBufferPosition;
 };
 
-extern "C" void RandomChanceChildSelector_SaveGame(uint32_t* value, BGSSaveFormBuffer* buffer)
+extern "C" void RandomChanceChildSelector_SaveGame(uint32_t* value, BGSSaveFormBuffer* apSaveGameBuffer)
 {
-    uint32_t newSize = buffer->iBufferPosition + 4;
+    uint32_t newSize = apSaveGameBuffer->iBufferPosition + 4;
     uint32_t val = *value;
-    if (newSize > buffer->iBufferSize) {
-        BGSSaveGameBuffer_ExpandBuffer(buffer, newSize);
+    if (newSize > apSaveGameBuffer->iBufferSize) {
+        BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, newSize);
     }
-    uint32_t size = buffer->iBufferPosition;
-    uint8_t* data = buffer->Buffer;
+    uint32_t size = apSaveGameBuffer->iBufferPosition;
+    uint8_t* data = apSaveGameBuffer->Buffer;
     *reinterpret_cast<uint32_t*>(data + size) = val;
-    buffer->iBufferPosition = newSize;
+    apSaveGameBuffer->iBufferPosition = newSize;
 }
 }   // namespace ns_RandomChanceChildSelector_SaveGame
 
@@ -299,9 +299,9 @@ class BGSLoadFormBuffer;
 class RandomChanceChildSelector;
 void BGSLoadGameBuffer_LoadDataEndian(void*, void*, int, int);
 
-void RandomChanceChildSelector_LoadGame(RandomChanceChildSelector* apArg1, BGSLoadFormBuffer* apArg2)
+void RandomChanceChildSelector_LoadGame(RandomChanceChildSelector* apArg1, BGSLoadFormBuffer* apLoadGameBuffer)
 {
-    BGSLoadGameBuffer_LoadDataEndian(apArg2, apArg1, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, apArg1, 4, 4);
 }
 }   // namespace ns_RandomChanceChildSelector_LoadGame
 
@@ -311,10 +311,10 @@ class CombatBehaviorTreeNode;
 extern "C" void* CombatBehaviorTreeValueNode_float_GetClassType(void* param);
 extern "C" void ChildSelectorBase_ValidateChildren(void* param, void* param2);
 
-void RandomChanceChildSelector_Validate(void* param)
+void RandomChanceChildSelector_Validate(void* apNode)
 {
-    void* result = CombatBehaviorTreeValueNode_float_GetClassType(param);
-    ChildSelectorBase_ValidateChildren(param, result);
+    void* result = CombatBehaviorTreeValueNode_float_GetClassType(apNode);
+    ChildSelectorBase_ValidateChildren(apNode, result);
 }
 }   // namespace ns_RandomChanceChildSelector_Validate
 
@@ -332,14 +332,14 @@ public:
 void BGSSaveGameBuffer_ExpandBuffer(BGSSaveFormBuffer* writer, uint32_t newCapacity);
 
 // Appends a 32-bit value, growing the buffer when it is full.
-void WeightedRandomChildSelector_SaveGame(const uint32_t* value, BGSSaveFormBuffer* writer)
+void WeightedRandomChildSelector_SaveGame(const uint32_t* value, BGSSaveFormBuffer* apSaveGameBuffer)
 {
     uint32_t v = *value;
-    uint32_t newSize = writer->iBufferPosition + 4;
-    if (newSize > writer->iBufferSize)
-        BGSSaveGameBuffer_ExpandBuffer(writer, newSize);
-    *(uint32_t*)&writer->Buffer[writer->iBufferPosition] = v;
-    writer->iBufferPosition = newSize;
+    uint32_t newSize = apSaveGameBuffer->iBufferPosition + 4;
+    if (newSize > apSaveGameBuffer->iBufferSize)
+        BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, newSize);
+    *(uint32_t*)&apSaveGameBuffer->Buffer[apSaveGameBuffer->iBufferPosition] = v;
+    apSaveGameBuffer->iBufferPosition = newSize;
 }
 }   // namespace ns_WeightedRandomChildSelector_SaveGame
 
@@ -349,9 +349,9 @@ class BGSLoadFormBuffer;
 class WeightedRandomChildSelector;
 void BGSLoadGameBuffer_LoadDataEndian(void*, void*, int, int);
 
-void WeightedRandomChildSelector_LoadGame(WeightedRandomChildSelector* apArg1, BGSLoadFormBuffer* apArg2)
+void WeightedRandomChildSelector_LoadGame(WeightedRandomChildSelector* apArg1, BGSLoadFormBuffer* apLoadGameBuffer)
 {
-    BGSLoadGameBuffer_LoadDataEndian(apArg2, apArg1, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, apArg1, 4, 4);
 }
 }   // namespace ns_WeightedRandomChildSelector_LoadGame
 
@@ -361,10 +361,10 @@ class CombatBehaviorTreeNode;
 extern "C" void* CombatBehaviorTreeValueNode_float_GetClassType(void* param);
 extern "C" void ChildSelectorBase_ValidateChildren(void* param, void* param2);
 
-void WeightedRandomChildSelector_Validate(void* param)
+void WeightedRandomChildSelector_Validate(void* apNode)
 {
-    void* result = CombatBehaviorTreeValueNode_float_GetClassType(param);
-    ChildSelectorBase_ValidateChildren(param, result);
+    void* result = CombatBehaviorTreeValueNode_float_GetClassType(apNode);
+    ChildSelectorBase_ValidateChildren(apNode, result);
 }
 }   // namespace ns_WeightedRandomChildSelector_Validate
 
@@ -436,27 +436,27 @@ struct CombatBehaviorTreeNode
 };
 
 // ValueChildSelector::Validate  // src: PDB 1.10.155
-bool ValueChildSelector_Validate(CombatBehaviorTreeNode* node)
+bool ValueChildSelector_Validate(CombatBehaviorTreeNode* apNode)
 {
     bool bValid = true;
     bool bNodeTypeValid = bValid;
     const BSFixedString* pValueType = CombatBehaviorTreeValueNode_unsigned_int_GetClassType();
-    if (node->GetType()->pData != pValueType->pData)
+    if (apNode->GetType()->pData != pValueType->pData)
         bNodeTypeValid = false;
 
     const BSFixedString* pChildType = CombatBehaviorTreeValueNode_unsigned_int_GetClassType();
     bool bChildrenValid = bValid;
     unsigned int index = 0;
 
-    if (node->uiChildCount > 0)
+    if (apNode->uiChildCount > 0)
     {
         do
         {
-            CombatBehaviorTreeNode* child = node->pChildArray[index];
+            CombatBehaviorTreeNode* child = apNode->pChildArray[index];
             if (child->GetType()->pData != pChildType->pData)
                 bChildrenValid = false;
             ++index;
-        } while (index < node->uiChildCount);
+        } while (index < apNode->uiChildCount);
 
         bool result = bNodeTypeValid;
         if (!bChildrenValid)
@@ -545,9 +545,9 @@ struct IndexChildSelector {
     void IndexChildSelector_SelectChild(CombatBehaviorTreeNode* a_object);
 };
 
-void IndexChildSelector::IndexChildSelector_SelectChild(CombatBehaviorTreeNode* a_object)
+void IndexChildSelector::IndexChildSelector_SelectChild(CombatBehaviorTreeNode* apNode)
 {
-    a_object->Unk0A();
+    apNode->Unk0A();
 }
 }   // namespace ns_IndexChildSelector_SelectChild
 
@@ -574,11 +574,11 @@ struct CombatBehaviorTreeNode
 
 Value* CombatBehaviorTreeValueNode_unsigned_int_GetClassType(CombatBehaviorTreeNode* object);
 
-bool IndexChildSelector_Validate(CombatBehaviorTreeNode* object)
+bool IndexChildSelector_Validate(CombatBehaviorTreeNode* apNode)
 {
     bool result = true;
-    Value* expected = CombatBehaviorTreeValueNode_unsigned_int_GetClassType(object);
-    Value* actual = object->GetType();
+    Value* expected = CombatBehaviorTreeValueNode_unsigned_int_GetClassType(apNode);
+    Value* actual = apNode->GetType();
     if (actual->unknown000 != expected->unknown000)
         result = false;
     return result;
@@ -606,9 +606,9 @@ struct RandomChoiceChildSelector
 };
 
 // src: reasoned name — compares the object's value with the global one.
-int RandomChoiceChildSelector::SelectChild(CombatBehaviorTreeNode* object)
+int RandomChoiceChildSelector::SelectChild(CombatBehaviorTreeNode* apNode)
 {
-    float a = ((VFunc*)*(void***)object)[10](object);
+    float a = ((VFunc*)*(void***)apNode)[10](apNode);
     float b = BSRandom_Float0To1();
     return a >= b;
 }
@@ -643,14 +643,14 @@ struct CombatBehaviorTreeNode : ObjectBase
 
 Match* CombatBehaviorTreeValueNode_float_GetClassType(CombatBehaviorTreeNode* object);
 
-bool RandomChoiceChildSelector_Validate(CombatBehaviorTreeNode* object)
+bool RandomChoiceChildSelector_Validate(CombatBehaviorTreeNode* apNode)
 {
     bool result = true;
-    Match* other = CombatBehaviorTreeValueNode_float_GetClassType(object);
-    Match* match = object->unknown048();
+    Match* other = CombatBehaviorTreeValueNode_float_GetClassType(apNode);
+    Match* match = apNode->unknown048();
     if (match->unknown000 != other->unknown000)
         result = false;
-    if (object->uiChildCount != 2)
+    if (apNode->uiChildCount != 2)
         result = false;
     return result;
 }
@@ -1017,12 +1017,12 @@ public:
     void CombatBehaviorParallel_SaveGame(BGSSaveGameBuffer* buffer);
 };
 
-void CombatBehaviorParallel::CombatBehaviorParallel_SaveGame(BGSSaveGameBuffer* buffer) {
-    flags.SaveGame(buffer);
+void CombatBehaviorParallel::CombatBehaviorParallel_SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) {
+    flags.SaveGame(apSaveGameBuffer);
     unsigned int n = this ? count : 0;
-    buffer->SaveVariableSizedValue(n);
+    apSaveGameBuffer->SaveVariableSizedValue(n);
     for (unsigned int i = 0; i < n; ++i) {
-        CombatBehaviorThread::Save(buffer, threads[i]);
+        CombatBehaviorThread::Save(apSaveGameBuffer, threads[i]);
     }
 }
 }   // namespace ns_CombatBehaviorParallel_SaveGame
@@ -1178,16 +1178,16 @@ struct BGSSaveFormBuffer {
     uint32_t iBufferPosition;
 };
 
-extern "C" void CombatBehaviorSpawnParallel_SaveGame(CombatBehaviorSpawnParallel* self, BGSSaveFormBuffer* buf)
+extern "C" void CombatBehaviorSpawnParallel_SaveGame(CombatBehaviorSpawnParallel* self, BGSSaveFormBuffer* apSaveGameBuffer)
 {
     CombatBehaviorParallel_SaveGame(self);
     uint32_t value = self->uiCount;
-    uint32_t newSize = buf->iBufferPosition + 4;
-    if (newSize > buf->iBufferSize) {
-        BGSSaveGameBuffer_ExpandBuffer(buf, newSize);
+    uint32_t newSize = apSaveGameBuffer->iBufferPosition + 4;
+    if (newSize > apSaveGameBuffer->iBufferSize) {
+        BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, newSize);
     }
-    *reinterpret_cast<uint32_t*>(buf->Buffer + buf->iBufferPosition) = value;
-    buf->iBufferPosition = newSize;
+    *reinterpret_cast<uint32_t*>(apSaveGameBuffer->Buffer + apSaveGameBuffer->iBufferPosition) = value;
+    apSaveGameBuffer->iBufferPosition = newSize;
 }
 }   // namespace ns_CombatBehaviorSpawnParallel_SaveGame
 
@@ -1205,10 +1205,10 @@ struct CombatBehaviorSpawnParallel
 void CombatBehaviorParallel_LoadGame();
 void BGSLoadGameBuffer_LoadDataEndian(unsigned __int64, void*, unsigned int, unsigned int);
 
-void CombatBehaviorSpawnParallel::LoadGame(unsigned __int64 auiArg1)
+void CombatBehaviorSpawnParallel::LoadGame(unsigned __int64 apLoadGameBuffer)
 {
 	CombatBehaviorParallel_LoadGame();
-	BGSLoadGameBuffer_LoadDataEndian(auiArg1, &k20, 4, 4);
+	BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &k20, 4, 4);
 }
 }   // namespace ns_CombatBehaviorSpawnParallel_LoadGame
 
@@ -1225,12 +1225,12 @@ struct CombatBehaviorDynamicConditionalNode
 
 extern float AITimer_fTimer;
 
-CombatBehaviorDynamicConditionalNode* CombatBehaviorDynamicConditionalNode_ctor(CombatBehaviorDynamicConditionalNode* apThis, float afArg1)
+CombatBehaviorDynamicConditionalNode* CombatBehaviorDynamicConditionalNode_ctor(CombatBehaviorDynamicConditionalNode* apThis, float afInterval)
 {
 	apThis->pChildThread = 0;
 	float v0 = AITimer_fTimer;
 	apThis->UpdateTimer_fStartTime = v0;
-	apThis->UpdateTimer_fTargetTime = afArg1;
+	apThis->UpdateTimer_fTargetTime = afInterval;
 	return apThis;
 }
 }   // namespace ns_CombatBehaviorDynamicConditionalNode_ctor
@@ -1477,7 +1477,7 @@ unsigned __int64 CombatBehaviorThread_ctor(unsigned __int64, unsigned __int64, T
 void CombatBehaviorThread_Descend_CombatBehaviorTreeNode(unsigned __int64, unsigned __int64);
 void CombatBehaviorThread_Load(unsigned __int64, unsigned __int64);
 
-void CombatBehaviorDynamicConditionalNode::LoadGame(unsigned __int64 auiArg1)
+void CombatBehaviorDynamicConditionalNode::LoadGame(unsigned __int64 apLoadGameBuffer)
 {
 	AITimer_LoadGame(&k8);
 	Type* v0 = CombatBehaviorController_pCurrentThread;
@@ -1495,7 +1495,7 @@ void CombatBehaviorDynamicConditionalNode::LoadGame(unsigned __int64 auiArg1)
 	}
 	pChildThread = v1;
 	CombatBehaviorThread_Descend_CombatBehaviorTreeNode(v1, v0->u138);
-	CombatBehaviorThread_Load(auiArg1, pChildThread);
+	CombatBehaviorThread_Load(apLoadGameBuffer, pChildThread);
 }
 }   // namespace ns_CombatBehaviorDynamicConditionalNode_LoadGame
 
@@ -1511,11 +1511,11 @@ struct CombatBehaviorTreeNode {
 extern bool CombatBehaviorBranch_Validate(CombatBehaviorTreeNode* self);
 extern void** CombatBehaviorTreeValueNode_unsigned_int_GetClassType();
 
-bool check_v48(CombatBehaviorTreeNode* self) {
-    bool ok = CombatBehaviorBranch_Validate(self);
+bool check_v48(CombatBehaviorTreeNode* apNode) {
+    bool ok = CombatBehaviorBranch_Validate(apNode);
     if (ok) {
         void** p = CombatBehaviorTreeValueNode_unsigned_int_GetClassType();
-        if (*self->GetType() != *p) {
+        if (*apNode->GetType() != *p) {
             ok = false;
         }
     }
@@ -1588,11 +1588,11 @@ struct CombatBehaviorRepeat
     void CombatBehaviorRepeat_LoadGame(Stream* stream);
 };
 
-void CombatBehaviorRepeat::CombatBehaviorRepeat_LoadGame(Stream* stream)
+void CombatBehaviorRepeat::CombatBehaviorRepeat_LoadGame(Stream* apLoadGameBuffer)
 {
-    CombatFlagsT_int_LoadGame(this, stream);
-    BGSLoadGameBuffer_LoadDataEndian(stream, &fRepeatTime, 4, 4);
-    AITimer_LoadGame(sub, stream);
+    CombatFlagsT_int_LoadGame(this, apLoadGameBuffer);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &fRepeatTime, 4, 4);
+    AITimer_LoadGame(sub, apLoadGameBuffer);
 }
 }   // namespace ns_CombatBehaviorRepeat_LoadGame
 
@@ -1649,10 +1649,10 @@ struct CombatBehaviorTreeNode
     virtual void* GetType();
 };
 
-bool CombatBehaviorWaitForCondition_Validate(CombatBehaviorTreeNode* self)
+bool CombatBehaviorWaitForCondition_Validate(CombatBehaviorTreeNode* apNode)
 {
-    void** p = (void**)CombatBehaviorTreeValueNode_unsigned_int_GetClassType(self);
-    void** r = (void**)self->GetType();
+    void** p = (void**)CombatBehaviorTreeValueNode_unsigned_int_GetClassType(apNode);
+    void** r = (void**)apNode->GetType();
     return *r == *p;
 }
 }   // namespace ns_CombatBehaviorWaitForCondition_Validate
@@ -1673,11 +1673,11 @@ struct Range
     Range* CombatBehaviorIdle_ctor(float maximumValue);
 };
 
-Range* Range::CombatBehaviorIdle_ctor(float maximumValue)
+Range* Range::CombatBehaviorIdle_ctor(float afTime)
 {
     this->Range::Range();
     const float minimumValue = AITimer_fTimer;
-    maximum = maximumValue;
+    maximum = afTime;
     minimum = minimumValue;
     return this;
 }
@@ -1757,10 +1757,10 @@ namespace ns_CombatBehaviorFlowControl_lambda_dc8d0307_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatBehaviorFlowControl_lambda_dc8d0307_operator_call(unsigned int* apValue, void** appObject)
+bool CombatBehaviorFlowControl_lambda_dc8d0307_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_CombatBehaviorFlowControl_lambda_dc8d0307_operator_call
@@ -1782,9 +1782,9 @@ namespace ns_CombatBehaviorFlowControl_lambda_1833a05d_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool CombatBehaviorFlowControl_lambda_1833a05d_operator_call(void*, void** handle)
+bool CombatBehaviorFlowControl_lambda_1833a05d_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_CombatBehaviorFlowControl_lambda_1833a05d_operator_call
@@ -1794,9 +1794,9 @@ namespace ns_CombatBehaviorFlowControl_lambda_1833a05d_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
-bool CombatBehaviorFlowControl_lambda_1833a05d_helper_func_cdecl(void* entry)
+bool CombatBehaviorFlowControl_lambda_1833a05d_helper_func_cdecl(void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_CombatBehaviorFlowControl_lambda_1833a05d_helper_func_cdecl
@@ -1808,10 +1808,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool CombatBehaviorFlowControl_lambda_502f50f1_operator_call(void* context, ManagedObject* const& object)
+bool CombatBehaviorFlowControl_lambda_502f50f1_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1828,10 +1828,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool CombatBehaviorFlowControl_lambda_502f50f1_helper_func_cdecl(ManagedObject* const& object)
+bool CombatBehaviorFlowControl_lambda_502f50f1_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1894,14 +1894,14 @@ void BSTArrayBase_ctor(BSTArrayBase* base);
 void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t itemSize);
 
 // Constructs an empty scratch array and reserves room for the requested number of eight byte items.
-ScrapArray* BSScrapArray_BSTTuple_unsigned_int_float_ctor_CombatBehaviorFlowControl(ScrapArray* array, uint32_t capacity)
+ScrapArray* BSScrapArray_BSTTuple_unsigned_int_float_ctor_CombatBehaviorFlowControl(ScrapArray* array, uint32_t auiReserveSize)
 {
     array->allocator.pScrapHeap = 0;
     array->allocator.pBuffer = 0;
     array->allocator.uiAllocSize = 0;
     BSTArrayBase_ctor(&array->base);
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&array->allocator);
-    BSTArrayBase_InitialReserve(&array->base, functor, capacity, 8);
+    BSTArrayBase_InitialReserve(&array->base, functor, auiReserveSize, 8);
     return array;
 }
 }   // namespace ns_BSScrapArray_BSTTuple_unsigned_int_float_ctor_CombatBehaviorFlowControl
@@ -1923,14 +1923,14 @@ public:
 };
 
 // Constructs an empty array and reserves room for count items.
-BSTTupleUintFloatScrapBSTArray* BSTTupleUintFloatScrapBSTArray::BSTArray(uint32_t count)
+BSTTupleUintFloatScrapBSTArray* BSTTupleUintFloatScrapBSTArray::BSTArray(uint32_t aiReserveSize)
 {
     heap = nullptr;
     data = nullptr;
     capacity = 0;
     BSTArrayBase_ctor(this);
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_InitialReserve(this, functor, count, 8  /* sizeof(BSTTuple<uint,float>) */);
+    BSTArrayBase_InitialReserve(this, functor, aiReserveSize, 8  /* sizeof(BSTTuple<uint,float>) */);
     return this;
 }
 }   // namespace ns_BSTArray_BSTTuple_unsigned_int_float_BSScrapArrayAllocator_ctor_CombatBehaviorFlowControl
@@ -1949,10 +1949,10 @@ struct ScrapPointerArray {
 };
 
 // Reserve room for `capacity` pointers.
-bool ScrapPointerArray::BSTArray_InitialReserve_CombatBehaviorFlowControl(uint32_t capacity)
+bool ScrapPointerArray::BSTArray_InitialReserve_CombatBehaviorFlowControl(uint32_t aiReserveSize)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    return BSTArrayBase_InitialReserve(&base, functor, capacity, sizeof(void*));
+    return BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, sizeof(void*));
 }
 }   // namespace ns_BSTArray_InitialReserve_CombatBehaviorFlowControl
 

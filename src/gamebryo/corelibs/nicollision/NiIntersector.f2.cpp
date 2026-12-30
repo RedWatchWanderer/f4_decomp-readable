@@ -28,32 +28,32 @@ struct NiIntersector
     virtual void Finish(const Point3& a, const Point3& b);
     void NiIntersector_Find(const Point3& a, const Point3& b);
 };
-void NiIntersector::NiIntersector_Find(const Point3& apPointA, const Point3& apPointB)
+void NiIntersector::NiIntersector_Find(const Point3& kV0, const Point3& kV1)
 {
     const float origin = 0.0f;
     float x = origin;
-    float fValue = Evaluate(apPointA, apPointB, x);
+    float fValue = Evaluate(kV0, kV1, x);
     if (fValue <= -m_fPseudodistanceThreshold)
     {
         m_fContactTime = x;
         m_eIntersectionType = 3;
-        Finish(apPointA, apPointB);
+        Finish(kV0, kV1);
         return;
     }
     if (fValue <= FLT_EPSILON)
     {
         m_fContactTime = x;
         m_eIntersectionType = 2;
-        Finish(apPointA, apPointB);
+        Finish(kV0, kV1);
         return;
     }
-    if (apPointB == apPointA)
+    if (kV1 == kV0)
     {
         m_eIntersectionType = 1;
         m_fContactTime = noResult;
         return;
     }
-    float fPrevValue = Evaluate(apPointA, apPointB, x - m_fDerivativeTimeStep);
+    float fPrevValue = Evaluate(kV0, kV1, x - m_fDerivativeTimeStep);
     float slope = (fValue - fPrevValue) * m_fInvDerivativeTimeStep;
     if (slope >= origin)
     {
@@ -61,10 +61,10 @@ void NiIntersector::NiIntersector_Find(const Point3& apPointA, const Point3& apP
         m_fContactTime = noResult;
         return;
     }
-    float fMaxValue = Evaluate(apPointA, apPointB, m_fMaxTime);
+    float fMaxValue = Evaluate(kV0, kV1, m_fMaxTime);
     if (fMaxValue > origin)
     {
-        fPrevValue = Evaluate(apPointA, apPointB, m_fMaxTime - m_fDerivativeTimeStep);
+        fPrevValue = Evaluate(kV0, kV1, m_fMaxTime - m_fDerivativeTimeStep);
         float maxSlope = (fMaxValue - fPrevValue) * m_fInvDerivativeTimeStep;
         if (maxSlope < origin)
         {
@@ -82,15 +82,15 @@ void NiIntersector::NiIntersector_Find(const Point3& apPointA, const Point3& apP
         m_fContactTime = noResult;
             return;
         }
-        fValue = Evaluate(apPointA, apPointB, x);
+        fValue = Evaluate(kV0, kV1, x);
         if (fValue <= m_fPseudodistanceThreshold)
         {
             m_fContactTime = x;
             m_eIntersectionType = 2;
-            Finish(apPointA, apPointB);
+            Finish(kV0, kV1);
             return;
         }
-        fPrevValue = Evaluate(apPointA, apPointB, x - m_fDerivativeTimeStep);
+        fPrevValue = Evaluate(kV0, kV1, x - m_fDerivativeTimeStep);
         slope = (fValue - fPrevValue) * m_fInvDerivativeTimeStep;
         if (slope >= origin)
         {
@@ -101,5 +101,5 @@ void NiIntersector::NiIntersector_Find(const Point3& apPointA, const Point3& apP
     }
     m_fContactTime = x;
     m_eIntersectionType = 2;
-    Finish(apPointA, apPointB);
+    Finish(kV0, kV1);
 }

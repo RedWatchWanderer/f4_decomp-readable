@@ -376,20 +376,20 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void hkbContext::setPhysicsInterface(hkbPhysicsInterface* apArg2)
+void hkbContext::setPhysicsInterface(hkbPhysicsInterface* physicsInterface)
 {
-    if (apArg2 != 0)
+    if (physicsInterface != 0)
     {
-        HkAddReference(apArg2);
+        HkAddReference(physicsInterface);
     }
     if (m_physicsInterface != 0)
     {
         HkRemoveReference(m_physicsInterface);
     }
-    (&m_physicsInterface)[0] = apArg2;
+    (&m_physicsInterface)[0] = physicsInterface;
     if (m_attachmentManager != 0)
     {
-        hkbAttachmentManager_setPhysicsInterface(m_attachmentManager, apArg2);
+        hkbAttachmentManager_setPhysicsInterface(m_attachmentManager, physicsInterface);
     }
 }
 }   // namespace ns_hkbContext_setPhysicsInterface
@@ -624,21 +624,21 @@ struct QueueEntry
     uint32_t m_characterId;
 };
 
-void hkArrayUtil_constructWithCopy_hkbSharedEventQueue_QueueEntry(QueueEntry* buffer, int count, const QueueEntry* source)
+void hkArrayUtil_constructWithCopy_hkbSharedEventQueue_QueueEntry(QueueEntry* t, int n, const QueueEntry* tcopy)
 {
-    int64_t index = count;
-    if (count > 0)
+    int64_t index = n;
+    if (n > 0)
     {
-        QueueEntry* current = buffer;
+        QueueEntry* current = t;
         for (; index != 0; --index)
         {
             if (current != nullptr)
             {
-                current->m_event_m_id = source->m_event_m_id;
-                current->m_event_m_payload = source->m_event_m_payload;
-                current->m_event_m_sender = source->m_event_m_sender;
-                current->m_character = source->m_character;
-                current->m_characterId = source->m_characterId;
+                current->m_event_m_id = tcopy->m_event_m_id;
+                current->m_event_m_payload = tcopy->m_event_m_payload;
+                current->m_event_m_sender = tcopy->m_event_m_sender;
+                current->m_character = tcopy->m_character;
+                current->m_characterId = tcopy->m_characterId;
             }
             ++current;
         }
@@ -837,21 +837,21 @@ struct QueueEntry {
     uint32_t m_characterId;
 };
 
-extern "C" void hkArrayBase_hkbSharedEventQueue_QueueEntry_pushBack(Cls* self, void* a, QueueEntry* src)
+extern "C" void hkArrayBase_hkbSharedEventQueue_QueueEntry_pushBack(Cls* self, void* alloc, QueueEntry* t)
 {
     uint32_t cap = self->flags & 0x3fffffff;
     if (static_cast<uint32_t>(self->size) == cap) {
-        hkArrayUtil_reserveMore(a, self, 0x28);
+        hkArrayUtil_reserveMore(alloc, self, 0x28);
     }
     int64_t idx = self->size;
     QueueEntry* dst = reinterpret_cast<QueueEntry*>(
         static_cast<uint8_t*>(self->data) + (idx + idx * 4) * 8);
     if (dst != nullptr) {
-        dst->m_event_m_id = src->m_event_m_id;
-        dst->m_event_m_payload = src->m_event_m_payload;
-        dst->m_event_m_sender = src->m_event_m_sender;
-        dst->m_character = src->m_character;
-        dst->m_characterId = src->m_characterId;
+        dst->m_event_m_id = t->m_event_m_id;
+        dst->m_event_m_payload = t->m_event_m_payload;
+        dst->m_event_m_sender = t->m_event_m_sender;
+        dst->m_character = t->m_character;
+        dst->m_characterId = t->m_characterId;
     }
     ++self->size;
 }
@@ -881,11 +881,11 @@ struct Entry {
     uint32_t unk20;
 };
 
-extern "C" void hkbSharedEventQueue_enqueue(hkbSharedEventQueue* self, const uint64_t* key, hkbCharacter* value)
+extern "C" void hkbSharedEventQueue_enqueue(hkbSharedEventQueue* self, const uint64_t* event, hkbCharacter* character)
 {
-    uint64_t rbp = key[0];
-    void* r14 = *reinterpret_cast<void* const*>(reinterpret_cast<const uint8_t*>(key) + 8);
-    void* r15 = *reinterpret_cast<void* const*>(reinterpret_cast<const uint8_t*>(key) + 0x10);
+    uint64_t rbp = event[0];
+    void* r14 = *reinterpret_cast<void* const*>(reinterpret_cast<const uint8_t*>(event) + 8);
+    void* r15 = *reinterpret_cast<void* const*>(reinterpret_cast<const uint8_t*>(event) + 0x10);
     EnterCriticalSection(self->cs);
     uint32_t eax = self->m_queue_m_capacityAndFlags & 0x3fffffffU;
     if (static_cast<uint32_t>(self->m_queue_m_size) == eax) {
@@ -898,7 +898,7 @@ extern "C" void hkbSharedEventQueue_enqueue(hkbSharedEventQueue* self, const uin
         entry->unk00 = static_cast<uint32_t>(rbp);
         *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(entry) + 8) = r14;
         *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(entry) + 0x10) = r15;
-        *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(entry) + 0x18) = value;
+        *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(entry) + 0x18) = character;
         entry->unk20 = 0xffffffffU;
     }
     ++self->m_queue_m_size;
@@ -920,13 +920,13 @@ struct hkbSymbolIdMap {
     VTable* vtable;
 };
 
-extern "C" void hkbEventQueue_enqueueWithInternalId_hkbEvent(void* self, uint32_t* value, hkbSymbolIdMap* obj)
+extern "C" void hkbEventQueue_enqueueWithInternalId_hkbEvent(void* self, uint32_t* event, hkbSymbolIdMap* eventIdMap)
 {
-    if (obj != nullptr) {
-        uint32_t result = obj->vtable->func20(obj, *value);
-        *value = result;
+    if (eventIdMap != nullptr) {
+        uint32_t result = eventIdMap->vtable->func20(eventIdMap, *event);
+        *event = result;
     }
-    hkQueue_hkbEvent_enqueue(self, value);
+    hkQueue_hkbEvent_enqueue(self, event);
 }
 }   // namespace ns_hkbEventQueue_enqueueWithInternalId_hkbEvent
 
@@ -965,7 +965,7 @@ extern uint8_t hkContainerHeapAllocator_s_alloc;
 
 void hkArrayUtil_reserveMore(void* lock, EntryArray* array, int32_t itemSize);
 
-void hkArray_hkbSharedEventQueue_QueueEntry_hkContainerHeapAllocator_pushBack(EntryArray* array, const QueueEntry* entry)
+void hkArray_hkbSharedEventQueue_QueueEntry_hkContainerHeapAllocator_pushBack(EntryArray* array, const QueueEntry* e)
 {
     if (array->size == (int32_t)(array->sizeAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, 0x28);
@@ -973,11 +973,11 @@ void hkArray_hkbSharedEventQueue_QueueEntry_hkContainerHeapAllocator_pushBack(En
     QueueEntry* slot = &array->items[array->size];
     if (slot != 0)
     {
-        slot->m_event_m_id = entry->m_event_m_id;
-        slot->m_event_m_payload = entry->m_event_m_payload;
-        slot->m_event_m_sender = entry->m_event_m_sender;
-        slot->m_character = entry->m_character;
-        slot->m_characterId = entry->m_characterId;
+        slot->m_event_m_id = e->m_event_m_id;
+        slot->m_event_m_payload = e->m_event_m_payload;
+        slot->m_event_m_sender = e->m_event_m_sender;
+        slot->m_character = e->m_character;
+        slot->m_characterId = e->m_characterId;
     }
     ++array->size;
 }

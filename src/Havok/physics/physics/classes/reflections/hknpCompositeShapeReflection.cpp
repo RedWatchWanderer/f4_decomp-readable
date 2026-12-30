@@ -19,14 +19,14 @@ struct CompositeShape
 
 void hknpShape_ctor(CompositeShape* shape);
 
-void finishLoadedObjecthknpCompositeShape(CompositeShape* shape, int mode)
+void finishLoadedObjecthknpCompositeShape(CompositeShape* p, int finishing)
 {
-    if (shape == 0)
+    if (p == 0)
         return;
-    hknpShape_ctor(shape);
-    shape->vtable = &hknpCompositeShape_vftable;
-    if (mode != 0)
-        shape->flags |= 4;
+    hknpShape_ctor(p);
+    p->vtable = &hknpCompositeShape_vftable;
+    if (finishing != 0)
+        p->flags |= 4;
 }
 }   // namespace ns_finishLoadedObjecthknpCompositeShape
 
@@ -41,9 +41,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthknpCompositeShape(Object* apArg1)
+void cleanupLoadedObjecthknpCompositeShape(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthknpCompositeShape
 

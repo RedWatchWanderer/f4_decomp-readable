@@ -418,15 +418,15 @@ extern const void* const NiTArray_vftable_BSAnimNoteListener[];
 void* NiMalloc_uint64(size_t bytes);
 
 // src: RTTI: constructor of NiTArray<BSAnimNoteListener::BSAnimReceiverType*, NiTMallocInterface<BSAnimNoteListener::BSAnimReceiverType*>>(maxSize, growBy)
-NiTArray_BSAnimNoteListenerBSAnimReceiverType* ConstructNiTArray_BSAnimNoteListenerBSAnimReceiverType(NiTArray_BSAnimNoteListenerBSAnimReceiverType* array, uint16_t maxSize, uint16_t growBy)
+NiTArray_BSAnimNoteListenerBSAnimReceiverType* ConstructNiTArray_BSAnimNoteListenerBSAnimReceiverType(NiTArray_BSAnimNoteListenerBSAnimReceiverType* array, uint16_t uiMaxSize, uint16_t uiGrowBy)
 {
     array->vtable = NiTArray_vftable_BSAnimNoteListener;
-    array->m_usMaxSize = maxSize;
-    array->m_usGrowBy = growBy;
+    array->m_usMaxSize = uiMaxSize;
+    array->m_usGrowBy = uiGrowBy;
     array->m_usSize = 0;
     array->m_usESize = 0;
-    if (maxSize) {
-        array->m_pBase = (void**)NiMalloc_uint64(sizeof(void*) * maxSize);
+    if (uiMaxSize) {
+        array->m_pBase = (void**)NiMalloc_uint64(sizeof(void*) * uiMaxSize);
     } else {
         array->m_pBase = nullptr;
     }
@@ -454,15 +454,15 @@ extern const void* const NiTPrimitiveArray_BSAnimNoteListener_BSAnimReceiverType
 void* NiMalloc_uint64(size_t bytes);
 
 // src: RTTI: constructor of NiTPrimitiveArray<BSAnimNoteListener::BSAnimReceiverType*>(maxSize, growBy) (base constructor inlined)
-NiTPrimitiveArray_BSAnimNoteListenerBSAnimReceiverType* ConstructNiTPrimitiveArray_BSAnimNoteListenerBSAnimReceiverType(NiTPrimitiveArray_BSAnimNoteListenerBSAnimReceiverType* array, uint16_t maxSize, uint16_t growBy)
+NiTPrimitiveArray_BSAnimNoteListenerBSAnimReceiverType* ConstructNiTPrimitiveArray_BSAnimNoteListenerBSAnimReceiverType(NiTPrimitiveArray_BSAnimNoteListenerBSAnimReceiverType* array, uint16_t uiMaxSize, uint16_t uiGrowBy)
 {
     array->vtable = NiTArray_vftable_BSAnimNoteListener;
-    array->m_usMaxSize = maxSize;
-    array->m_usGrowBy = growBy;
+    array->m_usMaxSize = uiMaxSize;
+    array->m_usGrowBy = uiGrowBy;
     array->m_usSize = 0;
     array->m_usESize = 0;
-    if (maxSize) {
-        array->m_pBase = (void**)NiMalloc_uint64(sizeof(void*) * maxSize);
+    if (uiMaxSize) {
+        array->m_pBase = (void**)NiMalloc_uint64(sizeof(void*) * uiMaxSize);
     } else {
         array->m_pBase = nullptr;
     }
@@ -557,13 +557,13 @@ struct Object
 void NiTArray_SetSize_BSAnimNoteListener(Object* object, uint32_t count, uint16_t capacity);
 void NiTArray_SetAt_BSAnimNoteListener(Object* object, uint32_t count, void* source);
 
-uint32_t NiTArray_Add_BSAnimNoteListener(Object* object, void* source)
+uint32_t NiTArray_Add_BSAnimNoteListener(Object* object, void* element)
 {
     uint32_t count = object->unknown012;
     uint16_t capacity = object->unknown010;
     if (count >= capacity)
         NiTArray_SetSize_BSAnimNoteListener(object, count + object->unknown016, capacity);
-    NiTArray_SetAt_BSAnimNoteListener(object, count, source);
+    NiTArray_SetAt_BSAnimNoteListener(object, count, element);
     return count;
 }
 }   // namespace ns_NiTArray_Add_BSAnimNoteListener
@@ -633,21 +633,21 @@ struct SlotArray
     unsigned short  occupied;
 };
 
-void NiTArray_SetAt_BSAnimNoteListener(SlotArray* array, unsigned int index, void** value)
+void NiTArray_SetAt_BSAnimNoteListener(SlotArray* array, unsigned int uiIndex, void** element)
 {
-    if (index >= array->size) {
-        array->size = (unsigned short)(index + 1);
-        if (*value) {
+    if (uiIndex >= array->size) {
+        array->size = (unsigned short)(uiIndex + 1);
+        if (*element) {
             ++array->occupied;
         }
-    } else if (*value) {
-        if (!array->slots[index]) {
+    } else if (*element) {
+        if (!array->slots[uiIndex]) {
             ++array->occupied;
         }
-    } else if (array->slots[index]) {
+    } else if (array->slots[uiIndex]) {
         --array->occupied;
     }
-    array->slots[index] = *value;
+    array->slots[uiIndex] = *element;
 }
 }   // namespace ns_NiTArray_SetAt_BSAnimNoteListener
 
@@ -664,14 +664,14 @@ struct Object
 void NiTArray_SetSize_BSAnimNoteListener(Object* object, uint32_t index);
 void NiTArray_SetAt_BSAnimNoteListener(Object* object, uint32_t index, void* context);
 
-uint32_t NiTArray_SetAtGrow_BSAnimNoteListener(Object* object, uint32_t index, void* context)
+uint32_t NiTArray_SetAtGrow_BSAnimNoteListener(Object* object, uint32_t uiIndex, void* element)
 {
-    if (index >= object->count)
+    if (uiIndex >= object->count)
     {
-        NiTArray_SetSize_BSAnimNoteListener(object, object->offset + index);
+        NiTArray_SetSize_BSAnimNoteListener(object, object->offset + uiIndex);
     }
-    NiTArray_SetAt_BSAnimNoteListener(object, index, context);
-    return index;
+    NiTArray_SetAt_BSAnimNoteListener(object, uiIndex, element);
+    return uiIndex;
 }
 }   // namespace ns_NiTArray_SetAtGrow_BSAnimNoteListener
 
@@ -693,14 +693,14 @@ struct NiTArray
 void* NiMalloc_uint64(size_t size);
 void NiFree_NiMemoryDefines(void* memory);
 
-void NiTArray_SetSize_BSAnimNoteListener(NiTArray* array, uint16_t newSize)
+void NiTArray_SetSize_BSAnimNoteListener(NiTArray* array, uint16_t uiMaxSize)
 {
-    if (newSize == array->capacity)
+    if (uiMaxSize == array->capacity)
         return;
 
-    if (newSize < array->size)
+    if (uiMaxSize < array->size)
     {
-        for (uint16_t i = newSize; i < array->size; ++i)
+        for (uint16_t i = uiMaxSize; i < array->size; ++i)
         {
             if (array->data[i])
             {
@@ -708,15 +708,15 @@ void NiTArray_SetSize_BSAnimNoteListener(NiTArray* array, uint16_t newSize)
                 --array->count;
             }
         }
-        array->size = newSize;
+        array->size = uiMaxSize;
     }
 
     void** oldData = array->data;
-    array->capacity = newSize;
+    array->capacity = uiMaxSize;
 
-    if (newSize != 0)
+    if (uiMaxSize != 0)
     {
-        array->data = static_cast<void**>(NiMalloc_uint64(static_cast<size_t>(newSize) * 8));
+        array->data = static_cast<void**>(NiMalloc_uint64(static_cast<size_t>(uiMaxSize) * 8));
         for (uint16_t i = 0; i < array->size; ++i)
             array->data[i] = oldData[i];
         for (uint16_t j = array->size; j < array->capacity; ++j)

@@ -47,22 +47,22 @@ static inline hkVector4f localAngular(hkQuaternionf rotation,
 namespace hknpAtomSolverFunctions {
 // src: SYMBOL_MAP 0x1417a7770
 template <class Accumulator, class SolverInfo, class SolverStep, class Schema>
-void solveStableStiffSpring(const SolverInfo &solverInfo, const SolverStep &,
+void solveStableStiffSpring(const SolverInfo &info, const SolverStep &,
                             const Schema &schema, Accumulator *__restrict regA,
                             Accumulator *__restrict regB,
                             hkpSolverElemTemp *__restrict temps) {
-  hkQTransform futureA, futureB;
-  hknpAtomSolverFunctions_getFuturePositions(solverInfo, regA, schema.m_comAinWorld, schema.m_coreQworldA,
-                regB, schema.m_comBinWorld, schema.m_coreQworldB, &futureA,
-                &futureB);
-  hkVector4f armA = rotateArm(futureA.getRotation(), schema.m_armVecA);
-  hkVector4f armB = rotateArm(futureB.getRotation(), schema.m_armVecB);
+  hkQTransform futureComA, futureComB;
+  hknpAtomSolverFunctions_getFuturePositions(info, regA, schema.m_comAinWorld, schema.m_coreQworldA,
+                regB, schema.m_comBinWorld, schema.m_coreQworldB, &futureComA,
+                &futureComB);
+  hkVector4f futureArmA = rotateArm(futureComA.getRotation(), schema.m_armVecA);
+  hkVector4f futureArmB = rotateArm(futureComB.getRotation(), schema.m_armVecB);
   const hkVector4f &weightsA = regA->m_invMasses;
-  hkVector4f pivotA, pivotB, delta, direction;
-  pivotA.setAdd(futureA.getTranslation(), armA);
-  pivotB.setAdd(futureB.getTranslation(), armB);
-  delta.setSub(pivotA, pivotB);
-  hkSimdFloat32 length = direction.setNormalizedEnsureUnitLength<3>(delta);
+  hkVector4f futurePivotA, futurePivotB, springVec, direction;
+  futurePivotA.setAdd(futureComA.getTranslation(), futureArmA);
+  futurePivotB.setAdd(futureComB.getTranslation(), futureArmB);
+  springVec.setSub(futurePivotA, futurePivotB);
+  hkSimdFloat32 length = direction.setNormalizedEnsureUnitLength<3>(springVec);
   const hkVector4f &limits = schema.m_limits;
   hkSimdFloat32 high = limits.getComponent<2>();
   hkSimdFloat32 low = limits.getComponent<1>();
@@ -70,48 +70,48 @@ void solveStableStiffSpring(const SolverInfo &solverInfo, const SolverStep &,
   hkVector4fComparison below = length.less(low);
   upper.setSelect(high.less(length), high, length);
   bounded.setSelect(below, low, upper);
-  hkSimdFloat32 error = bounded - length;
-  if (error.isNotEqualZero()) {
-    hkVector4f torqueA, torqueB;
+  hkSimdFloat32 springBias = bounded - length;
+  if (springBias.isNotEqualZero()) {
+    hkVector4f impAngANeg, impAngB;
     const hkVector4f &weightsB = regB->m_invMasses;
-    torqueA.setCross(armA, direction);
-    torqueB.setCross(armB, direction);
+    impAngANeg.setCross(futureArmA, direction);
+    impAngB.setCross(futureArmB, direction);
     hkVector4f linearMass, angularA, angularB;
     linearMass.setAdd(weightsA, weightsB);
     linearMass.setMax(linearMass,
                       hkVector4f::getConstant<HK_QUADREAL_EPS_SQRD>());
-    angularA.setMul(torqueA, torqueA);
+    angularA.setMul(impAngANeg, impAngANeg);
     angularA.mul(weightsA);
-    angularB.setMul(torqueB, torqueB);
+    angularB.setMul(impAngB, impAngB);
     angularB.mul(weightsB);
     hkVector4f combined;
     combined.setAdd(angularA, angularB);
     combined.setW(linearMass);
-    hkSimdFloat32 effectiveMass;
-    effectiveMass.setReciprocal<HK_ACC_23_BIT, HK_DIV_IGNORE>(
+    hkSimdFloat32 invJB;
+    invJB.setReciprocal<HK_ACC_23_BIT, HK_DIV_IGNORE>(
         combined.horizontalAdd<4>());
     hkSimdFloat32 impulse =
-        (schema.m_limits.template getComponent<3>() * error) * effectiveMass;
+        (schema.m_limits.template getComponent<3>() * springBias) * invJB;
     impulse.mul(schema.m_comAinWorld.template getComponent<3>());
-    torqueA.mul(impulse);
-    torqueB.mul(impulse);
+    impAngANeg.mul(impulse);
+    impAngB.mul(impulse);
     direction.mul(impulse);
-    hkVector4f localDeltaA = localAngular(futureA.getRotation(), torqueA);
-    hkVector4f localDeltaB = localAngular(futureB.getRotation(), torqueB);
+    hkVector4f impLocalAngANeg = localAngular(futureComA.getRotation(), impAngANeg);
+    hkVector4f impLocalAngB = localAngular(futureComB.getRotation(), impAngB);
     hkVector4f weightedA;
-    weightedA.setMul(weightsA, localDeltaA);
+    weightedA.setMul(weightsA, impLocalAngANeg);
     regA->m_angularVel.add(weightedA);
     hkVector4f weightedB;
-    weightedB.setMul(weightsB, localDeltaB);
+    weightedB.setMul(weightsB, impLocalAngB);
     regB->m_angularVel.sub(weightedB);
     regA->m_linearVel.addMul(direction,
                              regA->m_invMasses.template getComponent<3>());
     regB->m_linearVel.subMul(direction,
                              regB->m_invMasses.template getComponent<3>());
-    hkSimdFloat32 accumulated;
-    accumulated.load<1>(&temps->m_impulseApplied);
-    accumulated.add(impulse);
-    accumulated.store<1>(&temps->m_impulseApplied);
+    hkSimdFloat32 ctraintImpulseApplied;
+    ctraintImpulseApplied.load<1>(&temps->m_impulseApplied);
+    ctraintImpulseApplied.add(impulse);
+    ctraintImpulseApplied.store<1>(&temps->m_impulseApplied);
   }
 }
 template void

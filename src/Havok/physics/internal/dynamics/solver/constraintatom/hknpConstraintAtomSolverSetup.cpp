@@ -1368,66 +1368,66 @@ struct Elem {
     unsigned int key;
 };
 
-void LocalFn(Elem* arr, int count) {
-    if (count <= 1) {
+void LocalFn(Elem* base, int numMem) {
+    if (numMem <= 1) {
         return;
     }
-    Elem* loStack[64];
-    Elem* hiStack[64];
-    int sp = 0;
-    loStack[0] = arr;
-    hiStack[0] = &arr[count - 1];
+    Elem* lbStack[64];
+    Elem* ubStack[64];
+    int stackPos = 0;
+    lbStack[0] = base;
+    ubStack[0] = &base[numMem - 1];
     do {
-        Elem* lo = loStack[sp];
-        Elem* hi = hiStack[sp];
+        Elem* lb = lbStack[stackPos];
+        Elem* ub = ubStack[stackPos];
         while (true) {
-            Elem* l = lo;
-            Elem* r = hi;
-            Elem pivot = lo[(hi - lo) >> 1];
+            Elem* j = lb;
+            Elem* i = ub;
+            Elem pivot = lb[(ub - lb) >> 1];
             do {
-                while (l->key > pivot.key) {
-                    l++;
+                while (j->key > pivot.key) {
+                    j++;
                 }
-                while (pivot.key > r->key) {
-                    r--;
+                while (pivot.key > i->key) {
+                    i--;
                 }
-                if (r < l) {
+                if (i < j) {
                     break;
                 }
-                if (r != l) {
-                    Elem tmp = *r;
-                    *r = *l;
-                    *l = tmp;
+                if (i != j) {
+                    Elem tmp = *i;
+                    *i = *j;
+                    *j = tmp;
                 }
-                r--;
-                l++;
-            } while (l <= r);
-            if (lo < r) {
-                if (l < hi) {
-                    if ((hi - l) > (r - lo)) {
-                        loStack[sp] = l;
-                        hiStack[sp] = hi;
-                        sp++;
-                        hi = r;
+                i--;
+                j++;
+            } while (j <= i);
+            if (lb < i) {
+                if (j < ub) {
+                    if ((ub - j) > (i - lb)) {
+                        lbStack[stackPos] = j;
+                        ubStack[stackPos] = ub;
+                        stackPos++;
+                        ub = i;
                     } else {
-                        loStack[sp] = lo;
-                        hiStack[sp] = r;
-                        sp++;
-                        lo = l;
+                        lbStack[stackPos] = lb;
+                        ubStack[stackPos] = i;
+                        stackPos++;
+                        lb = j;
                     }
                     continue;
                 }
-                hi = r;
+                ub = i;
                 continue;
             }
-            if (l < hi) {
-                lo = l;
+            if (j < ub) {
+                lb = j;
                 continue;
             }
             break;
         }
-        sp--;
-    } while (sp >= 0);
+        stackPos--;
+    } while (stackPos >= 0);
 }
 }   // namespace ns_hkAlgorithm_explicitStackQuickSort_hknpConstraintAtomSolverSetup
 
@@ -1572,15 +1572,15 @@ struct Elem {
     unsigned int key;
 };
 
-void LocalFn(Elem* arr, int count) {
-    if (count <= 1) {
+void LocalFn(Elem* base, int numMem) {
+    if (numMem <= 1) {
         return;
     }
     Elem* loStack[64];
     Elem* hiStack[64];
     int sp = 0;
-    loStack[0] = arr;
-    hiStack[0] = &arr[count - 1];
+    loStack[0] = base;
+    hiStack[0] = &base[numMem - 1];
     do {
         Elem* lo = loStack[sp];
         Elem* hi = hiStack[sp];
@@ -1818,15 +1818,15 @@ struct HashTableCopy
 };
 void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
 
-HashSlotCopy* hkArrayBase_hknpConstraintAtomSolverSetup_ConstraintGroup_reserve(HashTableCopy* table, HashSlotCopy* slot, void* key, int capacity)
+HashSlotCopy* hkArrayBase_hknpConstraintAtomSolverSetup_ConstraintGroup_reserve(HashTableCopy* table, HashSlotCopy* slot, void* alloc, int n)
 {
-    const int count = table->count & 0x3FFFFFFF;
-    if (count < capacity)
+    const int capacity = table->count & 0x3FFFFFFF;
+    if (capacity < n)
     {
-        const int doubled = count * 2;
-        if (capacity < doubled)
-            capacity = doubled;
-        hkArrayUtil_reserve((HashSlot*)(slot), key, (HashTable*)(table), capacity, 0xc);
+        const int cap2 = capacity * 2;
+        if (n < cap2)
+            n = cap2;
+        hkArrayUtil_reserve((HashSlot*)(slot), alloc, (HashTable*)(table), n, 0xc);
     }
     else
     {
@@ -1850,15 +1850,15 @@ struct HashTable
 };
 void hkArrayUtil_reserve(LocalHashSlot*,void*,LocalHashTable*,int,int);
 
-HashSlot* hkArrayBase_hknpConstraintAtomSolverSetup_ConstraintState_reserve(HashTable* table, HashSlot* slot, void* key, int capacity)
+HashSlot* hkArrayBase_hknpConstraintAtomSolverSetup_ConstraintState_reserve(HashTable* table, HashSlot* slot, void* alloc, int n)
 {
-    const int count = table->count & 0x3FFFFFFF;
-    if (count < capacity)
+    const int capacity = table->count & 0x3FFFFFFF;
+    if (capacity < n)
     {
-        const int doubled = count * 2;
-        if (capacity < doubled)
-            capacity = doubled;
-        hkArrayUtil_reserve((LocalHashSlot*)slot, key, (LocalHashTable*)table, capacity, 8);
+        const int cap2 = capacity * 2;
+        if (n < cap2)
+            n = cap2;
+        hkArrayUtil_reserve((LocalHashSlot*)slot, alloc, (LocalHashTable*)table, n, 8);
     }
     else
     {
@@ -2015,15 +2015,15 @@ struct HashTable
 extern uint64_t hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserve(LocalHashSlot*,void*,LocalHashTable*,int,int);
 
-HashSlot* hkArray_reserve_ConstraintGroup(HashTable* table, HashSlot* slot, int capacity)
+HashSlot* hkArray_reserve_ConstraintGroup(HashTable* table, HashSlot* slot, int size)
 {
     const int count = table->count & 0x3FFFFFFF;
-    if (count < capacity)
+    if (count < size)
     {
         const int doubled = count * 2;
-        if (capacity < doubled)
-            capacity = doubled;
-        hkArrayUtil_reserve((LocalHashSlot*)slot, (void*)&hkContainerHeapAllocator_s_alloc, (LocalHashTable*)table, capacity, 0xc);
+        if (size < doubled)
+            size = doubled;
+        hkArrayUtil_reserve((LocalHashSlot*)slot, (void*)&hkContainerHeapAllocator_s_alloc, (LocalHashTable*)table, size, 0xc);
     }
     else
     {
@@ -2049,15 +2049,15 @@ struct HashTable
 extern void* hkContainerTempAllocator_s_alloc;
 void hkArrayUtil_reserve(LocalHashSlot*,void*,LocalHashTable*,int,int);
 
-HashSlot* hkArray_reserve_ConstraintState(HashTable* table, HashSlot* slot, int capacity)
+HashSlot* hkArray_reserve_ConstraintState(HashTable* table, HashSlot* slot, int size)
 {
     const int count = table->count & 0x3FFFFFFF;
-    if (count < capacity)
+    if (count < size)
     {
         const int doubled = count * 2;
-        if (capacity < doubled)
-            capacity = doubled;
-        hkArrayUtil_reserve((LocalHashSlot*)slot, &hkContainerTempAllocator_s_alloc, (LocalHashTable*)table, capacity, 8);
+        if (size < doubled)
+            size = doubled;
+        hkArrayUtil_reserve((LocalHashSlot*)slot, &hkContainerTempAllocator_s_alloc, (LocalHashTable*)table, size, 8);
     }
     else
     {
@@ -2088,14 +2088,14 @@ public:
 
 // src: PC_PDB_2019 0x1418f9490
 template <>
-void hkArray<Elem, LocalAlloc>::setSize(int n) {
+void hkArray<Elem, LocalAlloc>::setSize(int size) {
     int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
+    if (cap < size) {
         int cap2 = 2 * cap;
-        int newCap = (n < cap2) ? cap2 : n;
+        int newCap = (size < cap2) ? cap2 : size;
         hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
     }
-    m_size = n;
+    m_size = size;
 }
 }   // namespace ns_hkArray_setSize_hknpConstraintAtomSolverSetup_ConstraintState_hkContainerHeapAllocator
 

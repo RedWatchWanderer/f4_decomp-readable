@@ -40,10 +40,10 @@ struct BSSystemFile {
     uint64_t unk_field_8;
 };
 
-TargetData* BSSystemFile_ctor_BSSystemFile_Win32_2(TargetData* self, BSSystemFile& source) {
-    self->unk_field_0 = source.unk_field_0;
-    self->unk_field_8 = source.unk_field_8;
-    BSSystemFile_Invalidate(&source);
+TargetData* BSSystemFile_ctor_BSSystemFile_Win32_2(TargetData* self, BSSystemFile& aRhs) {
+    self->unk_field_0 = aRhs.unk_field_0;
+    self->unk_field_8 = aRhs.unk_field_8;
+    BSSystemFile_Invalidate(&aRhs);
     return self;
 }
 }   // namespace ns_BSSystemFile_ctor_BSSystemFile_Win32_2
@@ -64,10 +64,10 @@ struct BSSystemFile {
     uint64_t unk_field_8;
 };
 
-TargetData* BSSystemFile_ctor_BSSystemFile_Win32_3(TargetData* self, BSSystemFile* source) {
-    self->unk_field_0 = source->unk_field_0;
-    self->unk_field_8 = source->unk_field_8;
-    BSSystemFile_Invalidate(source);
+TargetData* BSSystemFile_ctor_BSSystemFile_Win32_3(TargetData* self, BSSystemFile* aRhs) {
+    self->unk_field_0 = aRhs->unk_field_0;
+    self->unk_field_8 = aRhs->unk_field_8;
+    BSSystemFile_Invalidate(aRhs);
     return self;
 }
 }   // namespace ns_BSSystemFile_ctor_BSSystemFile_Win32_3
@@ -83,15 +83,15 @@ struct Handle {
     void* handle;
 };
 
-extern "C" Handle* BSSystemFile_operator_assign_BSSystemFile_Win32(Handle* self, Handle* other)
+extern "C" Handle* BSSystemFile_operator_assign_BSSystemFile_Win32(Handle* self, Handle* aRhs)
 {
     void* handle = self->handle;
     if (handle != reinterpret_cast<void*>(-1)) {
         CloseHandle(handle);
     }
-    self->unk00 = other->unk00;
-    self->handle = other->handle;
-    BSSystemFile_Invalidate(other);
+    self->unk00 = aRhs->unk00;
+    self->handle = aRhs->handle;
+    BSSystemFile_Invalidate(aRhs);
     return self;
 }
 }   // namespace ns_BSSystemFile_operator_assign_BSSystemFile_Win32
@@ -122,9 +122,9 @@ struct Handle {
 };
 
 // src: reasoned; true when both handles hold the same value. Name unknown.
-bool operator_eq_BSSystemFile(const Handle* a, const Handle* b)
+bool operator_eq_BSSystemFile(const Handle* arLhs, const Handle* arRhs)
 {
-    return a->value == b->value;
+    return arLhs->value == arRhs->value;
 }
 }   // namespace ns_operator_eq_BSSystemFile
 
@@ -224,13 +224,13 @@ void BSSystemFile_ctor_char(BSSystemFile* out, const char* path, int create, int
 void BSSystemFile_dtor(BSSystemFile* file);
 unsigned int BSTranslateFileError_ulong(unsigned long err);
 
-unsigned int BSSystemFile_SetTime(const char* path, const _FILETIME* created, const _FILETIME* accessed, const _FILETIME* written)
+unsigned int BSSystemFile_SetTime(const char* apcPath, const _FILETIME* apCreateTime, const _FILETIME* apAccessTime, const _FILETIME* apWriteTime)
 {
     BSSystemFile file;
-    BSSystemFile_ctor_char(&file, path, 1, 0, false, 0, false);
+    BSSystemFile_ctor_char(&file, apcPath, 1, 0, false, 0, false);
     unsigned int result = file.uiFlags & 0x3fffffff;
     if (result == 0) {
-        if (!SetFileTime(file.hFile, created, accessed, written)) {
+        if (!SetFileTime(file.hFile, apCreateTime, apAccessTime, apWriteTime)) {
             result = BSTranslateFileError_ulong(GetLastError());
         }
     }
@@ -318,16 +318,16 @@ struct BSSystemFile
     int DoRead(void* buffer, uint32_t size, uint64_t* bytesRead);
 };
 
-int BSSystemFile::DoRead(void* buffer, uint32_t size, uint64_t* bytesRead)
+int BSSystemFile::DoRead(void* apvBuffer, uint32_t auiBytes, uint64_t* auiRead)
 {
 	int result = 6;
-	*bytesRead = 0;
+	*auiRead = 0;
 	if (!(uiFlags & 0x80000000)) {
-		uint32_t count = 0;
-		if (!ReadFile(hFile, buffer, size, &count, 0)) {
+		uint32_t dwBytesRead = 0;
+		if (!ReadFile(hFile, apvBuffer, auiBytes, &dwBytesRead, 0)) {
 			result = BSTranslateFileError_ulong(GetLastError());
 		} else {
-			*bytesRead = count;
+			*auiRead = dwBytesRead;
 			result = 0;
 		}
 	}
@@ -411,11 +411,11 @@ BSSystemFile::ErrorCode BSSystemFile::DoWrite(const void* apvBuffer, unsigned __
 	ErrorCode result = kUnknown;
 	auiWrite = 0;
 	if (!(flags & 0x80000000)) {
-		uint32_t count = 0;
-		if (!WriteFile(handle, apvBuffer, (uint32_t)auiBytes, &count, 0)) {
+		uint32_t dwBytesWrite = 0;
+		if (!WriteFile(handle, apvBuffer, (uint32_t)auiBytes, &dwBytesWrite, 0)) {
 			result = BSTranslateFileError(GetLastError());
 		} else {
-			auiWrite = count;
+			auiWrite = dwBytesWrite;
 			result = kNone;
 		}
 	}
@@ -492,14 +492,14 @@ int BSTranslateFileError_ulong(unsigned long error);
 
 // Moves the stream's file position and reports the resulting offset.
 // src: reasoned name from the routine's behaviour (SetFilePointerEx wrapper).
-int BSSystemFile::DoSeek(int64_t distance, unsigned long method, int64_t* outPos)
+int BSSystemFile::DoSeek(int64_t aiOffset, unsigned long aeWhence, int64_t* auiPos)
 {
     if (!(uiFlags & 0x80000000u)) {
-        int64_t newPos = 0;
-        if (!SetFilePointerEx(hFile, distance, &newPos, method))
+        int64_t lPos = 0;
+        if (!SetFilePointerEx(hFile, aiOffset, &lPos, aeWhence))
             return BSTranslateFileError_ulong(GetLastError());
 
-        *outPos = newPos;
+        *auiPos = lPos;
         return 0;
     }
     return 6;
@@ -538,14 +538,14 @@ struct BSSystemFile {
     void* hFile;
 };
 
-extern "C" int BSSystemFile_DoGetSize(const BSSystemFile* self, uint64_t* outSize)
+extern "C" int BSSystemFile_DoGetSize(const BSSystemFile* self, uint64_t* auiSize)
 {
     int64_t size;
     if (GetFileSizeEx(self->hFile, &size)) {
-        *outSize = static_cast<uint64_t>(size);
+        *auiSize = static_cast<uint64_t>(size);
         return 0;
     }
-    *outSize = 0;
+    *auiSize = 0;
     return 6;
 }
 }   // namespace ns_BSSystemFile_DoGetSize
@@ -600,21 +600,21 @@ struct BSSystemFile
 void __stdcall BSSystemFileIOCompletionRoutine(DWORD error, DWORD bytesRead, _OVERLAPPED* operation);
 int32_t BSTranslateFileError_ulong(DWORD error);
 
-int32_t BSSystemFile::BSSystemFile_DoReadAsync(void* destination, size_t length, uint64_t offset, BSSystemFileAsyncFunctor& request)
+int32_t BSSystemFile::BSSystemFile_DoReadAsync(void* apvBuffer, size_t auiBytes, uint64_t auiPos, BSSystemFileAsyncFunctor& arFunctor)
 {
     const uint32_t asyncFlag = 0x80000000;
     if (uiFlags & asyncFlag)
     {
-        request.Data.Offset = static_cast<DWORD>(offset);
-        request.Data.hEvent = &request;
-        request.Data.OffsetHigh = static_cast<DWORD>(offset >> 32);
-        request.issuingThread = GetCurrentThreadId();
-        request.status = -1;
+        arFunctor.Data.Offset = static_cast<DWORD>(auiPos);
+        arFunctor.Data.hEvent = &arFunctor;
+        arFunctor.Data.OffsetHigh = static_cast<DWORD>(auiPos >> 32);
+        arFunctor.issuingThread = GetCurrentThreadId();
+        arFunctor.status = -1;
 
-        if (!ReadFileEx(file, destination, static_cast<DWORD>(length), &request.Data, BSSystemFileIOCompletionRoutine))
+        if (!ReadFileEx(file, apvBuffer, static_cast<DWORD>(auiBytes), &arFunctor.Data, BSSystemFileIOCompletionRoutine))
         {
             const DWORD error = GetLastError();
-            request.status = 0;
+            arFunctor.status = 0;
             const DWORD endOfFile = 38;
             if (error != endOfFile)
                 return BSTranslateFileError_ulong(error);
@@ -884,10 +884,10 @@ struct Cls {
     void* ptr18;
 };
 
-extern "C" void BSSystemFileIOCompletionRoutine(Cls* self, uint32_t dwTransferred, Cls* lpOverlapped)
+extern "C" void BSSystemFileIOCompletionRoutine(Cls* dwErrorCode, uint32_t dwTransferred, Cls* lpOverlapped)
 {
     if (lpOverlapped->ptr18 != nullptr) {
-        uint32_t r = BSTranslateFileError_ulong(self);
+        uint32_t r = BSTranslateFileError_ulong(dwErrorCode);
         void* obj = lpOverlapped->ptr18;
         void** vt = *reinterpret_cast<void***>(obj);
         typedef void (*Fn)(void*, uint32_t, uint32_t);

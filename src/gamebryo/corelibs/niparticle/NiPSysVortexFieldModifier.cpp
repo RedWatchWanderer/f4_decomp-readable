@@ -45,7 +45,7 @@ struct NiPSysVortexFieldModifier
 	uint32_t pad5C;
 };
 
-NiObject* NiPSysVortexFieldModifier_CreateClone(NiPSysVortexFieldModifier* self, NiCloningProcess& cloning)
+NiObject* NiPSysVortexFieldModifier_CreateClone(NiPSysVortexFieldModifier* self, NiCloningProcess& kCloning)
 {
 	ContextSave_NiPSysVortexFieldModifier_CreateClone save(0x3E);
 	if (MemoryManager_Instance_uiinitFence != 2)
@@ -61,7 +61,7 @@ NiObject* NiPSysVortexFieldModifier_CreateClone(NiPSysVortexFieldModifier* self,
 		clone->direction.z = NiPoint3_ZERO.z;
 	} else
 		clone = 0;
-	NiPSysFieldModifier_CopyMembers(self, clone, &cloning);
+	NiPSysFieldModifier_CopyMembers(self, clone, &kCloning);
 	clone->direction = self->direction;
 	save.Restore();
 	return (NiObject*)clone;
@@ -96,10 +96,10 @@ struct NiPSysVortexFieldModifier
 void NiPSysFieldModifier_LoadBinary(NiPSysVortexFieldModifier* self, NiStream* stream);
 void NiPoint3_LoadBinary(NiPoint3* point, NiStream* stream);
 
-void NiPSysVortexFieldModifier_LoadBinary(NiPSysVortexFieldModifier* self, NiStream& stream)
+void NiPSysVortexFieldModifier_LoadBinary(NiPSysVortexFieldModifier* self, NiStream& kStream)
 {
-	NiPSysFieldModifier_LoadBinary(self, &stream);
-	NiPoint3_LoadBinary(&self->direction, &stream);
+	NiPSysFieldModifier_LoadBinary(self, &kStream);
+	NiPoint3_LoadBinary(&self->direction, &kStream);
 }
 }   // namespace ns_NiPSysVortexFieldModifier_LoadBinary
 
@@ -156,10 +156,10 @@ struct NiPSysVortexFieldModifier {
     NiPoint3 direction;
     NiPSysVortexFieldModifier* NiPSysVortexFieldModifier_ctor_char(void* a, NiAVObject* b, void* c, float d, bool e, float f, const NiPoint3& dir);
 };
-NiPSysVortexFieldModifier* NiPSysVortexFieldModifier::NiPSysVortexFieldModifier_ctor_char(void* a, NiAVObject* b, void* c, float d, bool e, float f, const NiPoint3& dir) {
-    NiPSysFieldModifier_ctor_char(this, a, b, c, d, e, f);
+NiPSysVortexFieldModifier* NiPSysVortexFieldModifier::NiPSysVortexFieldModifier_ctor_char(void* pcName, NiAVObject* pkFieldObj, void* fMagnitude, float fAttenuation, bool bUseMaxDistance, float fMaxDistance, const NiPoint3& kDirection) {
+    NiPSysFieldModifier_ctor_char(this, pcName, pkFieldObj, fMagnitude, fAttenuation, bUseMaxDistance, fMaxDistance);
     this->NiPSysVortexFieldModifier::~NiPSysVortexFieldModifier();
-    direction = dir;
+    direction = kDirection;
     return this;
 }
 }   // namespace ns_NiPSysVortexFieldModifier_ctor_char
@@ -222,15 +222,15 @@ struct NiPSysVortexFieldModifier {
     NiObject* fieldObj; // +0x30
 };
 
-void NiPSysVortexFieldModifier_ProcessClone(NiPSysVortexFieldModifier* self, NiCloningProcess& cloning)
+void NiPSysVortexFieldModifier_ProcessClone(NiPSysVortexFieldModifier* self, NiCloningProcess& kCloning)
 {
-    NiPSysModifier_ProcessClone((NiObject*)self, &cloning);
+    NiPSysModifier_ProcessClone((NiObject*)self, &kCloning);
     NiObject* clone = 0;
-    cloning.cloneMap.Lookup((NiObject*)self, clone);
+    kCloning.cloneMap.Lookup((NiObject*)self, clone);
     NiPSysVortexFieldModifier* dest = (NiPSysVortexFieldModifier*)clone;
     if (self->fieldObj) {
         NiObject* fieldClone;
-        bool cloned = cloning.cloneMap.Lookup(self->fieldObj, fieldClone);
+        bool cloned = kCloning.cloneMap.Lookup(self->fieldObj, fieldClone);
         dest->fieldObj = cloned ? fieldClone : self->fieldObj;
     }
 }

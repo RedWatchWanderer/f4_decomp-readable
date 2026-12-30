@@ -322,7 +322,7 @@ void BSFixedString_ctor_char(uint8_t*, uint8_t*);
 
 uint8_t* TESImageSpace_GetImagespaceLUTTexture(uint8_t* self, uint8_t* a1)
 {
-    uint64_t l18[2];
+    uint64_t strfilename[2];
     uint64_t v0;
     uint32_t length;
     uint8_t* string;
@@ -332,12 +332,12 @@ uint8_t* TESImageSpace_GetImagespaceLUTTexture(uint8_t* self, uint8_t* a1)
         BSFixedString_ctor(a1);
         return a1;
     } else {
-        *(uint64_t*)(l18) = (uint64_t)0;
-        *(uint32_t*)((uint8_t*)l18 + 0x8) = 0;
-        BSStringT_char_1_DynamicMemoryManagementPol_Set(((uint8_t*)l18), str_Textures, (uint64_t)0);
+        *(uint64_t*)(strfilename) = (uint64_t)0;
+        *(uint32_t*)((uint8_t*)strfilename + 0x8) = 0;
+        BSStringT_char_1_DynamicMemoryManagementPol_Set(((uint8_t*)strfilename), str_Textures, (uint64_t)0);
         string = BSFixedString_QString((self + 0x80));
-        BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(((uint8_t*)l18), string);
-        t2 = *(uint64_t*)(l18);
+        BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(((uint8_t*)strfilename), string);
+        t2 = *(uint64_t*)(strfilename);
         BSFixedString_ctor_char(a1, (uint8_t*)((t2 != (uint64_t)0) ? t2 : (uint64_t)str_empty));
         if ((t2 != (uint64_t)0)) {
             if ((*(uint32_t*)MemoryManager_Instance_uiinitFence != 2)) {

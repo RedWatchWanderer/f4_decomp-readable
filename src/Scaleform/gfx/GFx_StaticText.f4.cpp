@@ -1404,7 +1404,7 @@ public:
 
 bool StaticTextSnapshotData::IsSelected(UPInt start, UPInt end) const
 {
-    String text;
+    String ret;
     UPInt index = 0;
     for (UPInt i = 0; i < StaticTextCharRefsSize; i++)
     {

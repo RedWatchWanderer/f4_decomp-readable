@@ -47,19 +47,19 @@ struct NiPSysGravityModifier
 
 bool NiPSysModifier_IsEqual(NiPSysGravityModifier* self, NiPSysGravityModifier* other);
 
-bool NiPSysGravityModifier_IsEqual(NiPSysGravityModifier* self, NiPSysGravityModifier* other)
+bool NiPSysGravityModifier_IsEqual(NiPSysGravityModifier* self, NiPSysGravityModifier* pkObject)
 {
-	if (!(NiPSysModifier_IsEqual(self, other) && !(self->m_pkGravityObj && !other->m_pkGravityObj || !self->m_pkGravityObj && other->m_pkGravityObj) && (!self->m_pkGravityObj || !other->m_pkGravityObj || self->m_pkGravityObj->IsEqual(other->m_pkGravityObj))
-		&& other->m_kGravityAxis_x == self->m_kGravityAxis_x
-		&& other->m_kGravityAxis_y == self->m_kGravityAxis_y
-		&& other->m_kGravityAxis_z == self->m_kGravityAxis_z
-		&& other->m_fDecay == self->m_fDecay
-		&& other->m_fStrength == self->m_fStrength
-		&& other->m_eType == self->m_eType
-		&& other->m_fTurbulence == self->m_fTurbulence
-		&& other->m_fScale == self->m_fScale))
+	if (!(NiPSysModifier_IsEqual(self, pkObject) && !(self->m_pkGravityObj && !pkObject->m_pkGravityObj || !self->m_pkGravityObj && pkObject->m_pkGravityObj) && (!self->m_pkGravityObj || !pkObject->m_pkGravityObj || self->m_pkGravityObj->IsEqual(pkObject->m_pkGravityObj))
+		&& pkObject->m_kGravityAxis_x == self->m_kGravityAxis_x
+		&& pkObject->m_kGravityAxis_y == self->m_kGravityAxis_y
+		&& pkObject->m_kGravityAxis_z == self->m_kGravityAxis_z
+		&& pkObject->m_fDecay == self->m_fDecay
+		&& pkObject->m_fStrength == self->m_fStrength
+		&& pkObject->m_eType == self->m_eType
+		&& pkObject->m_fTurbulence == self->m_fTurbulence
+		&& pkObject->m_fScale == self->m_fScale))
 		return false;
-	if (other->m_bWorldAligned != self->m_bWorldAligned)
+	if (pkObject->m_bWorldAligned != self->m_bWorldAligned)
 		return false;
 	return true;
 }

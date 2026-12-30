@@ -34,12 +34,12 @@ struct LocalHclConvexPlanesShape
     uint32_t type;   // 0x10
 };
 
-void finishLoadedObjecthclConvexPlanesShape(LocalHclConvexPlanesShape* shape)
+void finishLoadedObjecthclConvexPlanesShape(LocalHclConvexPlanesShape* p)
 {
-    if (shape)
+    if (p)
     {
-        shape->type = 0xb;
-        shape->vtable = hclConvexPlanesShape_vftable;
+        p->type = 0xb;
+        p->vtable = hclConvexPlanesShape_vftable;
     }
 }
 }   // namespace ns_finishLoadedObjecthclConvexPlanesShape
@@ -174,7 +174,7 @@ void hclConvexPlanesShape_getClosestPoint(
 // hclConvexPlanesShape::getClosestPoint4Virtual  // src: PDB 1.10.155
 void hclConvexPlanesShape_getClosestPoint4Virtual(
     void* hclConvexPlanesShape,
-    const hkVector4f* localPos,
+    const hkVector4f* worldPos,
     const hkVector4f* particleRadii,
     const unsigned short* particleIndices,
     hkVector4f* pointOnSurface,
@@ -182,28 +182,28 @@ void hclConvexPlanesShape_getClosestPoint4Virtual(
     hkVector4f* signedDistance)
 {
     hkSimdFloat32 particleRadius;
-    hkSimdFloat32 dists[4];
+    hkSimdFloat32 sd0[4];
 
     particleRadius.m_real = _mm_shuffle_ps(particleRadii->m_quad, particleRadii->m_quad, 0);
-    hclConvexPlanesShape_getClosestPoint(hclConvexPlanesShape, localPos, &particleRadius, particleIndices[0],
-                  pointOnSurface, normal, &dists[0]);
+    hclConvexPlanesShape_getClosestPoint(hclConvexPlanesShape, worldPos, &particleRadius, particleIndices[0],
+                  pointOnSurface, normal, &sd0[0]);
 
     particleRadius.m_real = _mm_shuffle_ps(particleRadii->m_quad, particleRadii->m_quad, 0x55);
-    hclConvexPlanesShape_getClosestPoint(hclConvexPlanesShape, &localPos[1], &particleRadius, particleIndices[1],
-                  &pointOnSurface[1], &normal[1], &dists[1]);
+    hclConvexPlanesShape_getClosestPoint(hclConvexPlanesShape, &worldPos[1], &particleRadius, particleIndices[1],
+                  &pointOnSurface[1], &normal[1], &sd0[1]);
 
     particleRadius.m_real = _mm_shuffle_ps(particleRadii->m_quad, particleRadii->m_quad, 0xAA);
-    hclConvexPlanesShape_getClosestPoint(hclConvexPlanesShape, &localPos[2], &particleRadius, particleIndices[2],
-                  &pointOnSurface[2], &normal[2], &dists[2]);
+    hclConvexPlanesShape_getClosestPoint(hclConvexPlanesShape, &worldPos[2], &particleRadius, particleIndices[2],
+                  &pointOnSurface[2], &normal[2], &sd0[2]);
 
     particleRadius.m_real = _mm_shuffle_ps(particleRadii->m_quad, particleRadii->m_quad, 0xFF);
-    hclConvexPlanesShape_getClosestPoint(hclConvexPlanesShape, &localPos[3], &particleRadius, particleIndices[3],
-                  &pointOnSurface[3], &normal[3], &dists[3]);
+    hclConvexPlanesShape_getClosestPoint(hclConvexPlanesShape, &worldPos[3], &particleRadius, particleIndices[3],
+                  &pointOnSurface[3], &normal[3], &sd0[3]);
 
     // Pack the 4 signed distances into one hkVector4f
     signedDistance->m_quad = _mm_movelh_ps(
-        _mm_unpacklo_ps(dists[0].m_real, dists[1].m_real),
-        _mm_unpacklo_ps(dists[2].m_real, dists[3].m_real));
+        _mm_unpacklo_ps(sd0[0].m_real, sd0[1].m_real),
+        _mm_unpacklo_ps(sd0[2].m_real, sd0[3].m_real));
 }
 }   // namespace ns_hclConvexPlanesShape_getClosestPoint4
 

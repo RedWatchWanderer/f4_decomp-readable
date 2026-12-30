@@ -29,9 +29,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbGeneratorTransitionEffect(Object* apArg1)
+void cleanupLoadedObjecthkbGeneratorTransitionEffect(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkbGeneratorTransitionEffect
 
@@ -53,8 +53,8 @@ public:
 void *getVtablehkbGeneratorTransitionEffect()
 {
     hkFinishLoadedObjectFlag flag = { 0 };
-    hkbGeneratorTransitionEffect tmp(flag);
-    return tmp.m_first;
+    hkbGeneratorTransitionEffect u(flag);
+    return u.m_first;
 }
 }   // namespace ns_getVtablehkbGeneratorTransitionEffect
 

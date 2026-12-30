@@ -19,17 +19,17 @@ struct Context {
 
 float hknpCharacterProxyInternals_compareContacts(void* a, Context* context, Contact* candidate);
 
-int32_t hknpCharacterProxyInternals_findContact(void* a, Context* context, CandidateList* list, float threshold)
+int32_t hknpCharacterProxyInternals_findContact(void* a, Context* referenceContact, CandidateList* contactList, float fitnessThreshold)
 {
     int32_t best = -1;
-    if (context->limit != 0x7fffffff)
+    if (referenceContact->limit != 0x7fffffff)
     {
-        float bestValue = threshold;
+        float bestValue = fitnessThreshold;
         int32_t i = 0;
-        while (i < list->count)
+        while (i < contactList->count)
         {
-            Contact* candidate = &list->data[i];
-            float value = hknpCharacterProxyInternals_compareContacts(a, context, candidate);
+            Contact* candidate = &contactList->data[i];
+            float value = hknpCharacterProxyInternals_compareContacts(a, referenceContact, candidate);
             if (value < bestValue)
             {
                 bestValue = value;

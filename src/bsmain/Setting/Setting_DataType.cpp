@@ -14,10 +14,10 @@ enum Setting::SETTING_TYPE : int {
     ST_NONE = 9
 };
 
-Setting::SETTING_TYPE Setting::DataType(const char* key) {
+Setting::SETTING_TYPE Setting::DataType(const char* apKey) {
     SETTING_TYPE type = ST_NONE;
-    if (key) {
-        switch (key[0]) {
+    if (apKey) {
+        switch (apKey[0]) {
         case 'b': type = ST_BINARY; break;
         case 'c': type = ST_CHAR; break;
         case 'f': type = ST_FLOAT; break;

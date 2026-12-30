@@ -119,11 +119,11 @@ public:
 };
 
 // Virtual slot 12: the camera rotation from its pitch and yaw.
-void FreeCameraState::GetRotation(void* rotation)
+void FreeCameraState::GetRotation(void* arRotation)
 {
-    NiMatrix3 matrix;
-    NiMatrix3_FromEulerAnglesZXY(&matrix, pitch, yaw, 0.0f);
-    NiQuaternion_FromRotation(rotation, &matrix);
+    NiMatrix3 rotMat;
+    NiMatrix3_FromEulerAnglesZXY(&rotMat, pitch, yaw, 0.0f);
+    NiQuaternion_FromRotation(arRotation, &rotMat);
 }
 }   // namespace ns_FreeCameraState_GetRotation
 
@@ -167,12 +167,12 @@ struct Local8
 void NiQuaternion_ToRotation(unsigned __int64, void*);
 void NiMatrix3_ToEulerAnglesZXY(void*, void*, void*, void*);
 
-void FreeCameraState::SetRotation(unsigned __int64 auiArg1)
+void FreeCameraState::SetRotation(unsigned __int64 arRotation)
 {
-	Localm38 kLocalm38;
-	Local8 kLocal8;
-	NiQuaternion_ToRotation(auiArg1, &kLocalm38);
-	NiMatrix3_ToEulerAnglesZXY(&kLocalm38, &k38, &Rotation, &kLocal8);
+	Localm38 rotMat;
+	Local8 funused;
+	NiQuaternion_ToRotation(arRotation, &rotMat);
+	NiMatrix3_ToEulerAnglesZXY(&rotMat, &k38, &Rotation, &funused);
 }
 }   // namespace ns_FreeCameraState_SetRotation
 
@@ -221,12 +221,12 @@ struct InputEvent
     uint32_t _DeviceID;
 };
 
-bool FreeCameraState_ShouldHandleEvent(FreeCameraState* unused, InputEvent* object)
+bool FreeCameraState_ShouldHandleEvent(FreeCameraState* unused, InputEvent* apEvent)
 {
-    if (BSTSingletonSDMBase_pinstanceS_PlayerCamera->flag != 0 && bUseDebugGamepad_uValue_str != 0 && object->_DeviceID == 1)
+    if (BSTSingletonSDMBase_pinstanceS_PlayerCamera->flag != 0 && bUseDebugGamepad_uValue_str != 0 && apEvent->_DeviceID == 1)
         return true;
 
-    ResultObject* result = object->vtable->unk10(object);
+    ResultObject* result = apEvent->vtable->unk10(apEvent);
 
     uint32_t flags = UserEvents_QRun_local_static_guard;
     if ((flags & 1) == 0)
@@ -297,14 +297,14 @@ private:
 };
 
 // src: PC_PDB_2019 0x141245870
-void FreeCameraState::HandleEvent(const ThumbstickEvent* event) {
+void FreeCameraState::HandleEvent(const ThumbstickEvent* apEvent) {
     if (BSTSingletonSDMBase_pinstanceS_PlayerCamera->useGamepadForFreeCamera) {
-        switch (event->thumbstick) {
+        switch (apEvent->thumbstick) {
         case ThumbstickEvent::kLeft:
-            moveInput = NiPoint2(event->x, event->y);
+            moveInput = NiPoint2(apEvent->x, apEvent->y);
             break;
         case ThumbstickEvent::kRight:
-            lookInput = NiPoint2(event->x, event->y);
+            lookInput = NiPoint2(apEvent->x, apEvent->y);
             break;
         }
     }
@@ -335,47 +335,47 @@ struct BGSSaveFormBuffer {
     uint32_t iBufferPosition;
 };
 
-extern "C" void FreeCameraState_SaveGame(FreeCameraState* src, BGSSaveFormBuffer* dst)
+extern "C" void FreeCameraState_SaveGame(FreeCameraState* src, BGSSaveFormBuffer* apSaveGameBuffer)
 {
-    uint32_t idx = dst->iBufferPosition + 0xc;
+    uint32_t idx = apSaveGameBuffer->iBufferPosition + 0xc;
     float f28 = src->Translation_x;
     float f2c = src->Translation_y;
     float f30 = src->Translation_z;
-    if (idx > dst->iBufferSize) {
-        BGSSaveGameBuffer_ExpandBuffer(dst, idx);
+    if (idx > apSaveGameBuffer->iBufferSize) {
+        BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, idx);
     }
-    uint8_t* p = dst->Buffer + dst->iBufferPosition;
+    uint8_t* p = apSaveGameBuffer->Buffer + apSaveGameBuffer->iBufferPosition;
     *reinterpret_cast<float*>(p) = f28;
     *reinterpret_cast<float*>(p + 4) = f2c;
     *reinterpret_cast<float*>(p + 8) = f30;
-    dst->iBufferPosition = idx;
+    apSaveGameBuffer->iBufferPosition = idx;
 
-    BGSSaveGameBuffer_SaveDataEndian(dst, &src->unk34, 8, 4, 0);
-    BGSSaveGameBuffer_SaveDataEndian(dst, &src->unk3c, 8, 4, 0);
+    BGSSaveGameBuffer_SaveDataEndian(apSaveGameBuffer, &src->unk34, 8, 4, 0);
+    BGSSaveGameBuffer_SaveDataEndian(apSaveGameBuffer, &src->unk3c, 8, 4, 0);
 
-    uint32_t idx2 = dst->iBufferPosition + 2;
+    uint32_t idx2 = apSaveGameBuffer->iBufferPosition + 2;
     uint16_t u542 = src->iWorldZDirection;
-    if (idx2 > dst->iBufferSize) {
-        BGSSaveGameBuffer_ExpandBuffer(dst, idx2);
+    if (idx2 > apSaveGameBuffer->iBufferSize) {
+        BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, idx2);
     }
-    *reinterpret_cast<uint16_t*>(dst->Buffer + dst->iBufferPosition) = u542;
-    dst->iBufferPosition = idx2;
+    *reinterpret_cast<uint16_t*>(apSaveGameBuffer->Buffer + apSaveGameBuffer->iBufferPosition) = u542;
+    apSaveGameBuffer->iBufferPosition = idx2;
 
     uint32_t idx3 = idx2 + 1;
     uint8_t u562 = src->bRunInput;
-    if (idx3 > dst->iBufferSize) {
-        BGSSaveGameBuffer_ExpandBuffer(dst, idx3);
+    if (idx3 > apSaveGameBuffer->iBufferSize) {
+        BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, idx3);
     }
-    *(dst->Buffer + dst->iBufferPosition) = u562;
-    dst->iBufferPosition = idx3;
+    *(apSaveGameBuffer->Buffer + apSaveGameBuffer->iBufferPosition) = u562;
+    apSaveGameBuffer->iBufferPosition = idx3;
 
     uint32_t idx4 = idx3 + 1;
     uint8_t u572 = src->bLockToZPlane;
-    if (idx4 > dst->iBufferSize) {
-        BGSSaveGameBuffer_ExpandBuffer(dst, idx4);
+    if (idx4 > apSaveGameBuffer->iBufferSize) {
+        BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, idx4);
     }
-    *(dst->Buffer + dst->iBufferPosition) = u572;
-    dst->iBufferPosition = idx4;
+    *(apSaveGameBuffer->Buffer + apSaveGameBuffer->iBufferPosition) = u572;
+    apSaveGameBuffer->iBufferPosition = idx4;
 }
 }   // namespace ns_FreeCameraState_SaveGame
 

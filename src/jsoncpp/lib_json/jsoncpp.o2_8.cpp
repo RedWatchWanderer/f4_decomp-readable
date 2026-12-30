@@ -349,18 +349,18 @@ struct ErrorInfoDeque : public std::deque<Json::OurReader::ErrorInfo> {
   iterator std_deque_erase_OurReader(const_iterator firstArg, const_iterator lastArg);
 };
 
-ErrorInfoDeque::iterator ErrorInfoDeque::std_deque_erase_OurReader(const_iterator firstArg, const_iterator lastArg) {
-  iterator first = _Make_iter(firstArg);
-  iterator last = _Make_iter(lastArg);
-  size_type off = first - std_deque_begin_OurReader_jsoncpp();
-  size_type count = last - first;
+ErrorInfoDeque::iterator ErrorInfoDeque::std_deque_erase_OurReader(const_iterator _First_arg, const_iterator _Last_arg) {
+  iterator _First = _Make_iter(_First_arg);
+  iterator _Last = _Make_iter(_Last_arg);
+  size_type off = _First - std_deque_begin_OurReader_jsoncpp();
+  size_type count = _Last - _First;
 
-  if (off < static_cast<size_type>(end() - last)) {
-    std::_Move_backward(std_deque_begin_OurReader_jsoncpp(), first, last);
+  if (off < static_cast<size_type>(end() - _Last)) {
+    std::_Move_backward(std_deque_begin_OurReader_jsoncpp(), _First, _Last);
     for (; 0 < count; --count)
       pop_front();
   } else {
-    std::_Move(last, end(), first);
+    std::_Move(_Last, end(), _First);
     for (; 0 < count; --count)
       pop_back();
   }
@@ -405,18 +405,18 @@ struct ErrorInfoDeque : public std::deque<Json::Reader::ErrorInfo> {
   iterator std_deque_erase_Reader(const_iterator firstArg, const_iterator lastArg);
 };
 
-ErrorInfoDeque::iterator ErrorInfoDeque::std_deque_erase_Reader(const_iterator firstArg, const_iterator lastArg) {
-  iterator first = _Make_iter(firstArg);
-  iterator last = _Make_iter(lastArg);
-  size_type off = first - std_deque_begin_Reader_jsoncpp();
-  size_type count = last - first;
+ErrorInfoDeque::iterator ErrorInfoDeque::std_deque_erase_Reader(const_iterator _First_arg, const_iterator _Last_arg) {
+  iterator _First = _Make_iter(_First_arg);
+  iterator _Last = _Make_iter(_Last_arg);
+  size_type off = _First - std_deque_begin_Reader_jsoncpp();
+  size_type count = _Last - _First;
 
-  if (off < static_cast<size_type>(std_deque_Json_Reader_ErrorInfo_std_allocator_Json_Reader_ErrorInfo_end() - last)) {
-    std::_Move_backward(std_deque_begin_Reader_jsoncpp(), first, last);
+  if (off < static_cast<size_type>(std_deque_Json_Reader_ErrorInfo_std_allocator_Json_Reader_ErrorInfo_end() - _Last)) {
+    std::_Move_backward(std_deque_begin_Reader_jsoncpp(), _First, _Last);
     for (; 0 < count; --count)
       pop_front();
   } else {
-    std::_Move(last, std_deque_Json_Reader_ErrorInfo_std_allocator_Json_Reader_ErrorInfo_end(), first);
+    std::_Move(_Last, std_deque_Json_Reader_ErrorInfo_std_allocator_Json_Reader_ErrorInfo_end(), _First);
     for (; 0 < count; --count)
       pop_back();
   }

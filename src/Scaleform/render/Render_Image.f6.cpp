@@ -367,24 +367,24 @@ bool Texture::Update() {
   }
   if (mipmap) {
     for (unsigned plane = 0; plane < planeCount; ++plane) {
-      ImagePlane splane, dplane;
+      ImagePlane splane, tplane;
       source->GetPlane(0, plane, &splane);
       unsigned long width = splane.Width, height = splane.Height;
       for (unsigned level = 1; level < MipLevels; ++level) {
-        pMap->Data.GetPlane(level, plane, &dplane);
+        pMap->Data.GetPlane(level, plane, &tplane);
         if (!convert) {
-          GenerateMipLevel(dplane, splane, format, plane);
-          splane = dplane;
+          GenerateMipLevel(tplane, splane, format, plane);
+          splane = tplane;
 
         } else {
-          ImagePlane tplane = splane;
-          tplane.Width = (width >> 1) < 1 ? 1 : width >> 1;
-          tplane.Height = (height >> 1) < 1 ? 1 : height >> 1;
-          GenerateMipLevel(tplane, splane, format, plane);
-          ConvertImagePlane(dplane, tplane, format, plane,
+          ImagePlane dplane = splane;
+          dplane.Width = (width >> 1) < 1 ? 1 : width >> 1;
+          dplane.Height = (height >> 1) < 1 ? 1 : height >> 1;
+          GenerateMipLevel(dplane, splane, format, plane);
+          ConvertImagePlane(tplane, dplane, format, plane,
                             pFormat->GetScanlineCopyFn(), source->pPalette, 0);
-          splane.Width = tplane.Width;
-          splane.Height = tplane.Height;
+          splane.Width = dplane.Width;
+          splane.Height = dplane.Height;
         }
         width = splane.Width;
         height = splane.Height;

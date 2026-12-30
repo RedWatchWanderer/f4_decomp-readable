@@ -126,17 +126,17 @@ struct Box {
   }
 };
 
-void CombatMathUtilities_CreateBoundingBox(const ScrapPoints &points, float angle,
-                   const NiPoint3 &padding, Box &result) {
+void CombatMathUtilities_CreateBoundingBox(const ScrapPoints &arLocationArray, float afDirection,
+                   const NiPoint3 &arOffset, Box &arBox) {
   NiPoint3 center = NiPoint3_ZERO;
-  for (const NiPoint3 &point : points)
+  for (const NiPoint3 &point : arLocationArray)
     center += point;
-  center = center * (1.0f / points.items.size);
+  center = center * (1.0f / arLocationArray.items.size);
 
   NiPoint3 minimum = NiPoint3_ZERO, maximum = NiPoint3_ZERO;
-  const NiPoint3 forward(sinf(angle), cosf(angle), 0.0f);
+  const NiPoint3 forward(sinf(afDirection), cosf(afDirection), 0.0f);
   const NiPoint3 right = forward.cross(NiPoint3_UNIT_Z).unit();
-  for (const NiPoint3 &point : points) {
+  for (const NiPoint3 &point : arLocationArray) {
     const NiPoint3 offset = point - center;
     NiPoint3 local;
     local.x = offset.dot(right);
@@ -149,17 +149,17 @@ void CombatMathUtilities_CreateBoundingBox(const ScrapPoints &points, float angl
                        maximum.y > local.y ? maximum.y : local.y,
                        maximum.z > local.z ? maximum.z : local.z);
   }
-  const NiPoint3 hi = maximum + padding;
+  const NiPoint3 hi = maximum + arOffset;
   NiPoint3 lo = minimum;
-  lo -= padding;
+  lo -= arOffset;
   Box box;
   const NiPoint3 span = hi - lo;
   box.extent.x = span.x * 0.5f;
   box.extent.y = span.y * 0.5f;
   box.extent.z = span.z * 0.5f;
-  BSUtilities_RotateVector_2((lo + hi) * 0.5f, -angle, box.center, 2);
+  BSUtilities_RotateVector_2((lo + hi) * 0.5f, -afDirection, box.center, 2);
   const NiPoint3 worldCenter = box.center + center;
-  box.setRotation(-angle);
+  box.setRotation(-afDirection);
   box.center = worldCenter;
-  result = box;
+  arBox = box;
 }

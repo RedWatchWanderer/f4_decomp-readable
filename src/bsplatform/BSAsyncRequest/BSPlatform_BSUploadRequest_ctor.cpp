@@ -89,8 +89,8 @@ struct UploadRequest : AsyncRequest {
 };
 
 // src: PC_PDB_2019 0x1425e5e70
-UploadRequest::UploadRequest(AsyncProxyStorage&& proxy, CallbackFunc&& cb)
-    : AsyncRequest(static_cast<AsyncProxyStorage&&>(proxy), static_cast<CallbackFunc&&>(cb))
+UploadRequest::UploadRequest(AsyncProxyStorage&& aAsyncProxy, CallbackFunc&& aCallback)
+    : AsyncRequest(static_cast<AsyncProxyStorage&&>(aAsyncProxy), static_cast<CallbackFunc&&>(aCallback))
 {
     vftable = BSPlatform_BSUploadRequest_vftable;
     upSource = nullptr;

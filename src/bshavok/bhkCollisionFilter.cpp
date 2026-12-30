@@ -137,13 +137,13 @@ private:
 };
 
 // src: PC_PDB_2019 0x141d89040
-bool bhkCollisionFilter::FindLayerByName(const BSFixedString& name, COL_LAYER& layer) const
+bool bhkCollisionFilter::FindLayerByName(const BSFixedString& arName, COL_LAYER& areLayerValue) const
 {
     bool found = false;
     for (unsigned int i = 0; i < 64 && !found; ++i) {
-        if (name == layerNames[i]) {
+        if (arName == layerNames[i]) {
             found = true;
-            layer = static_cast<COL_LAYER>(i);
+            areLayerValue = static_cast<COL_LAYER>(i);
         }
     }
     return found;
@@ -369,9 +369,9 @@ struct Arg3
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_bhkCollisionFilter;
 void bhkCollisionFilter_IsCollisionEnabled(unsigned __int64, unsigned int, unsigned int);
 
-void bhkCollisionFilter_isCollisionEnabled_hknpQueryFilterData(void*, void*, Arg2* apArg2, Arg3* apArg3)
+void bhkCollisionFilter_isCollisionEnabled_hknpQueryFilterData(void*, void*, Arg2* queryFilterData, Arg3* body)
 {
-	bhkCollisionFilter_IsCollisionEnabled(BSTSingletonSDMBase_pinstanceS_bhkCollisionFilter, apArg2->u4, apArg3->u44);
+	bhkCollisionFilter_IsCollisionEnabled(BSTSingletonSDMBase_pinstanceS_bhkCollisionFilter, queryFilterData->u4, body->u44);
 }
 }   // namespace ns_bhkCollisionFilter_isCollisionEnabled_hknpQueryFilterData
 
@@ -395,9 +395,9 @@ struct Arg4
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_bhkCollisionFilter;
 void bhkCollisionFilter_IsCollisionEnabled(unsigned __int64, unsigned int, unsigned int);
 
-void bhkCollisionFilter_isCollisionEnabled_bool(void*, void*, void*, Arg3* apArg3, Arg4* apArg4)
+void bhkCollisionFilter_isCollisionEnabled_bool(void*, void*, void*, Arg3* shapeInputA, Arg4* shapeInputB)
 {
-	bhkCollisionFilter_IsCollisionEnabled(BSTSingletonSDMBase_pinstanceS_bhkCollisionFilter, apArg3->u4, apArg4->u4);
+	bhkCollisionFilter_IsCollisionEnabled(BSTSingletonSDMBase_pinstanceS_bhkCollisionFilter, shapeInputA->u4, shapeInputB->u4);
 }
 }   // namespace ns_bhkCollisionFilter_isCollisionEnabled_bool
 
@@ -1057,17 +1057,17 @@ struct bhkCollisionFilter
 };
 
 // bhkCollisionFilter::SetPartCollision // src: PDB 1.10.155
-void bhkCollisionFilter::SetPartCollision(int partA, int partB, bool abSet)
+void bhkCollisionFilter::SetPartCollision(int aeA, int aeB, bool abSet)
 {
 	if ( abSet )
 	{
-		uiPartFlagA[partA] |= 1u << partB;
-		uiPartFlagA[partB] |= 1u << partA;
+		uiPartFlagA[aeA] |= 1u << aeB;
+		uiPartFlagA[aeB] |= 1u << aeA;
 	}
 	else
 	{
-		uiPartFlagA[partA] &= ~(1u << partB);
-		uiPartFlagA[partB] &= ~(1u << partA);
+		uiPartFlagA[aeA] &= ~(1u << aeB);
+		uiPartFlagA[aeB] &= ~(1u << aeA);
 	}
 }
 }   // namespace ns_bhkCollisionFilter_SetPartCollision
@@ -1078,13 +1078,13 @@ struct bhkCollisionFilter {
     char pad[0x1a0]; unsigned __int64 rows[64];
     void bhkCollisionFilter_SetLayerCollision(int a, int b, bool set);
 };
-void bhkCollisionFilter::bhkCollisionFilter_SetLayerCollision(int a, int b, bool set) {
-    if (set) {
-        rows[a] |= 1ULL << b;
-        rows[b] |= 1ULL << a;
+void bhkCollisionFilter::bhkCollisionFilter_SetLayerCollision(int aeA, int aeB, bool abSet) {
+    if (abSet) {
+        rows[aeA] |= 1ULL << aeB;
+        rows[aeB] |= 1ULL << aeA;
     } else {
-        rows[a] &= ~(1ULL << b);
-        rows[b] &= ~(1ULL << a);
+        rows[aeA] &= ~(1ULL << aeB);
+        rows[aeB] &= ~(1ULL << aeA);
     }
 }
 }   // namespace ns_bhkCollisionFilter_SetLayerCollision
@@ -1098,16 +1098,16 @@ struct bhkCollisionFilter
     void SetMultiLayerCollision(int index, uint64_t value);
 };
 
-void bhkCollisionFilter::SetMultiLayerCollision(int index, uint64_t value)
+void bhkCollisionFilter::SetMultiLayerCollision(int aeA, uint64_t auiLayerBits)
 {
     uint64_t mask = 1;
-    uint64_t slot = mask << index;
-    this->bits[index] = value;
+    uint64_t slot = mask << aeA;
+    this->bits[aeA] = auiLayerBits;
     uint64_t* bits = &this->bits[0];
     uint64_t count = 0x2f;
     do
     {
-        if ((value & mask) != 0)
+        if ((auiLayerBits & mask) != 0)
             *bits |= slot;
         else
             *bits &= ~slot;
@@ -1294,8 +1294,8 @@ inline bool hknpBSCustomCollisionFilter::IsCollisionEnabled(CFilter a, CFilter b
 
 // src: PC_PDB_2019 0x141d8b860
 bool hknpBSCustomCollisionFilter::isCollisionEnabled(
-    hknpCollisionQueryType::Enum, const hknpQueryFilterData& query, const hknpBody& body) const {
-    return IsCollisionEnabled(query.m_collisionFilterInfo, body.m_collisionFilterInfo);
+    hknpCollisionQueryType::Enum, const hknpQueryFilterData& queryFilterData, const hknpBody& body) const {
+    return IsCollisionEnabled(queryFilterData.m_collisionFilterInfo, body.m_collisionFilterInfo);
 }
 }   // namespace ns_hknpBSCustomCollisionFilter_isCollisionEnabled_hknpQueryFilterData
 
@@ -1361,10 +1361,10 @@ public:
 
 // src: PC_PDB_2019 0x141d8b8d0
 bool hknpBSCustomCollisionFilter::isCollisionEnabled(hknpCollisionQueryType::Enum aType, bool abTargetShapeIsB,
-    const FilterInput& arShapeInputA, const FilterInput& arShapeInputB) const
+    const FilterInput& shapeInputA, const FilterInput& shapeInputB) const
 {
-    CFilter filter = SelectFilter(arShapeInputA.m_filterData.m_collisionFilterInfo,
-        arShapeInputB.m_filterData.m_collisionFilterInfo);
+    CFilter filter = SelectFilter(shapeInputA.m_filterData.m_collisionFilterInfo,
+        shapeInputB.m_filterData.m_collisionFilterInfo);
     if (IgnoreNoCollisionFlag || !filter.GetNoCollision())
     {
         unsigned int uiGroup = filter.GetGroup();
@@ -1419,8 +1419,8 @@ private:
 };
 
 // src: PC_PDB_2019 0x141d8b950
-bool hknpBSCustomCollisionFilter::IsCollisionEnabled(CFilter a, CFilter b) const {
-    const CFilter target = a.isInvalid() ? b : a;
+bool hknpBSCustomCollisionFilter::IsCollisionEnabled(CFilter aInfoA, CFilter aInfoB) const {
+    const CFilter target = aInfoA.isInvalid() ? aInfoB : aInfoA;
     if (!m_includeDisabled && target.collisionDisabled())
         return false;
     const hkUint32 group = target.systemGroupBits();

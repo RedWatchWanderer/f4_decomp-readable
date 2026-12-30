@@ -78,15 +78,15 @@ struct DynamicAttenuationCharacteristics {
   unsigned char attack[4], release[4];
 };
 extern float fAbsoluteMaxDistC;
-void BGSSoundOutput_DynamicAttenuationCharacteristics_GetAttenCurve(const DynamicAttenuationCharacteristics &shape, KeyList &keys) {
-  if (CurveKey *key = BSTObjectArena_Reserve_BSISoundOutputModel(&keys))
+void BGSSoundOutput_DynamicAttenuationCharacteristics_GetAttenCurve(const DynamicAttenuationCharacteristics &shape, KeyList &arAttenCurveA) {
+  if (CurveKey *key = BSTObjectArena_Reserve_BSISoundOutputModel(&arAttenCurveA))
     key->set(0.0f, 1.0f);
   if (shape.attackEnd != 0.0f) {
     float initial = shape.attack[0] * 0.01f;
-    keys.begin()->value = initial;
+    arAttenCurveA.begin()->value = initial;
     float start = shape.attackStart;
     if (start != 0.0f) {
-      if (CurveKey *key = BSTObjectArena_Reserve_BSISoundOutputModel(&keys))
+      if (CurveKey *key = BSTObjectArena_Reserve_BSISoundOutputModel(&arAttenCurveA))
         key->set(start, initial);
     }
     float step = (shape.attackEnd - shape.attackStart) * 0.25f;
@@ -94,17 +94,17 @@ void BGSSoundOutput_DynamicAttenuationCharacteristics_GetAttenCurve(const Dynami
     const unsigned char *value = shape.attack + 1;
     for (int i = 0; i < 3; ++i, time += step) {
       float level = *value * 0.01f;
-      if (CurveKey *key = BSTObjectArena_Reserve_BSISoundOutputModel(&keys))
+      if (CurveKey *key = BSTObjectArena_Reserve_BSISoundOutputModel(&arAttenCurveA))
         key->set(time, level);
       ++value;
     }
     float end = shape.attackEnd;
-    if (CurveKey *key = BSTObjectArena_Reserve_BSISoundOutputModel(&keys))
+    if (CurveKey *key = BSTObjectArena_Reserve_BSISoundOutputModel(&arAttenCurveA))
       key->set(end, 1.0f);
   }
   float release = shape.releaseStart;
   if (release != shape.attackEnd) {
-    if (CurveKey *key = BSTObjectArena_Reserve_BSISoundOutputModel(&keys))
+    if (CurveKey *key = BSTObjectArena_Reserve_BSISoundOutputModel(&arAttenCurveA))
       key->set(release, 1.0f);
   }
   float step = (shape.releaseEnd - shape.releaseStart) * 0.25f;
@@ -112,17 +112,17 @@ void BGSSoundOutput_DynamicAttenuationCharacteristics_GetAttenCurve(const Dynami
   const unsigned char *value = shape.release;
   for (int i = 0; i < 3; ++i, time += step) {
     float level = *value * 0.01f;
-    if (CurveKey *key = keys.reserveKey())
+    if (CurveKey *key = arAttenCurveA.reserveKey())
       key->set(time, level);
     ++value;
   }
   float finalValue = shape.release[3] * 0.01f;
   float end = shape.releaseEnd;
-  if (CurveKey *key = keys.reserveKey())
+  if (CurveKey *key = arAttenCurveA.reserveKey())
     key->set(end, finalValue);
   if (finalValue > 0.0f && fAbsoluteMaxDistC > shape.releaseEnd) {
     float endTime = fAbsoluteMaxDistC;
-    if (CurveKey *key = BSTObjectArena_Reserve_BSISoundOutputModel(&keys))
+    if (CurveKey *key = BSTObjectArena_Reserve_BSISoundOutputModel(&arAttenCurveA))
       key->set(endTime, finalValue);
   }
 }
@@ -189,30 +189,30 @@ struct DynamicAttenuationCharacteristics {
   unsigned char levels[8];
   float BGSSoundOutput_DynamicAttenuationCharacteristics_GetVolumeFromDistance(float distance) const;
 };
-float DynamicAttenuationCharacteristics::BGSSoundOutput_DynamicAttenuationCharacteristics_GetVolumeFromDistance(float distance) const {
+float DynamicAttenuationCharacteristics::BGSSoundOutput_DynamicAttenuationCharacteristics_GetVolumeFromDistance(float afDistance) const {
   float result = 0.00001f;
-  if (fullStart != 0.0f && distance <= start)
+  if (fullStart != 0.0f && afDistance <= start)
     return levels[0] * 0.01f;
-  if (distance >= end)
+  if (afDistance >= end)
     return levels[7] * 0.01f;
-  if (distance >= fullStart && distance <= fullEnd)
+  if (afDistance >= fullStart && afDistance <= fullEnd)
     return 1.0f;
-  CurveKeyQueue keys;
-  fillKeys(keys);
+  CurveKeyQueue attenCurve;
+  fillKeys(attenCurve);
   bool found = false;
-  KeyIterator current = keys.begin();
+  KeyIterator current = attenCurve.begin();
   ++current;
-  KeyIterator previous = keys.begin();
-  for (; !found && current.key != keys.end().key; ++current, ++previous) {
-    if (current.key->position >= distance) {
-      float fraction = (distance - previous.key->position) /
+  KeyIterator previous = attenCurve.begin();
+  for (; !found && current.key != attenCurve.end().key; ++current, ++previous) {
+    if (current.key->position >= afDistance) {
+      float fraction = (afDistance - previous.key->position) /
                        (current.key->position - previous.key->position);
       result = fraction * (current.key->value - previous.key->value) +
                previous.key->value;
       found = true;
     }
   }
-  keys.BSTObjectArena_dtor_BSISoundOutputModel();
+  attenCurve.BSTObjectArena_dtor_BSISoundOutputModel();
   return result;
 }
 }   // namespace ns_BGSSoundOutput_DynamicAttenuationCharacteristics_GetVolumeFromDistance

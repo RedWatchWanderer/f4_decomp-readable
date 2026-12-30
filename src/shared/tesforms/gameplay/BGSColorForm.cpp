@@ -290,62 +290,62 @@ public:
 };
 
 // src: symbol map (BGSColorForm::Load)
-bool BGSColorForm::Load(TESFile* file)
+bool BGSColorForm::Load(TESFile* apFile)
 {
-    if (file->GetTESForm() != 0x89)
+    if (apFile->GetTESForm() != 0x89)
         return false;
-    LoadForm(file);
+    LoadForm(apFile);
     TESForm_SetInitialized(false);
-    ChunkID chunk = file->GetTESChunk();
+    ChunkID chunk = apFile->GetTESChunk();
     while (chunk) {
         switch (chunk) {
         case CHUNK_OBND:
-            LoadBoundData(file);
+            LoadBoundData(apFile);
             break;
         case CHUNK_EDID: {
             FormTypeScope scope(0x62);
             ScrapBuffer buffer;
-            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(file->m_chunkSize, 8);
+            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_chunkSize, 8);
             char* editorID = buffer.m_data;
-            file->GetChunkData(editorID, file->m_chunkSize);
+            apFile->GetChunkData(editorID, apFile->m_chunkSize);
             SetFormEditorID(editorID);
             buffer.MemoryManager_AutoScrapBuffer_dtor();
             scope.Restore();
             break;
         }
         case CHUNK_VMAD:
-            LoadVMData(file);
+            LoadVMData(apFile);
             break;
         case CHUNK_OBTE:
         case CHUNK_OBLT:
         case CHUNK_OBML: {
             BGSObjectTemplate* objectTemplate = GetObjectTemplate();
             if (objectTemplate)
-                objectTemplate->BGSMod_Template_Items_Load(file);
+                objectTemplate->BGSMod_Template_Items_Load(apFile);
             break;
         }
         case CHUNK_FULL:
-            static_cast<TESFullName*>(this)->LoadFullNameChunk(file);
+            static_cast<TESFullName*>(this)->LoadFullNameChunk(apFile);
             break;
         case CHUNK_CNAM:
-            file->GetChunkData(&m_color, sizeof(m_color));
+            apFile->GetChunkData(&m_color, sizeof(m_color));
             break;
         case CHUNK_FNAM:
-            file->GetChunkData(&m_flags, sizeof(m_flags));
+            apFile->GetChunkData(&m_flags, sizeof(m_flags));
             break;
         case CHUNK_CTDA:
-            m_conditions.Load(file);
+            m_conditions.Load(apFile);
             break;
         case CHUNK_STCP:
-            LoadSoundTagComponent(file);
+            LoadSoundTagComponent(apFile);
             break;
         case CHUNK_PTRN:
-            LoadPreviewTransform(file);
+            LoadPreviewTransform(apFile);
             break;
         }
-        if (!file->NextChunk())
+        if (!apFile->NextChunk())
             break;
-        chunk = file->GetTESChunk();
+        chunk = apFile->GetTESChunk();
     }
     return true;
 }

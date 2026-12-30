@@ -195,16 +195,16 @@ void BSCRC32_GenerateCRC(void*, void*, unsigned int, unsigned int);
 
 unsigned int BSShaderMaterial_ComputeCRC32(BSShaderMaterial* apThis, unsigned int auiArg1)
 {
-	Localm28 kLocalm28;
-	kLocalm28.u10 = auiArg1;
-	kLocalm28.u14 = 0;
-	kLocalm28.u0 = apThis->uc;
-	kLocalm28.u8 = apThis->u1c;
+	Localm28 db;
+	db.u10 = auiArg1;
+	db.u14 = 0;
+	db.u0 = apThis->uc;
+	db.u8 = apThis->u1c;
 	unsigned int r0 = apThis->GetType();
 	unsigned int uiHash;
 	BSCRC32_GenerateCRC_2(&uiHash, r0, 0);
 	unsigned int uiResult;
-	BSCRC32_GenerateCRC(&uiResult, &kLocalm28, 0x18, uiHash);
+	BSCRC32_GenerateCRC(&uiResult, &db, 0x18, uiHash);
 	return uiResult;
 }
 }   // namespace ns_BSShaderMaterial_ComputeCRC32
@@ -242,20 +242,20 @@ void* BSMaterialManager_RegisterMaterial(void*, void*, int, int);
 
 void BSShaderMaterial_CreateDefault()
 {
-    StackObj20 tmp;
+    StackObj20 def;
     if (BSShaderMaterial_pDefault == 0)
     {
-        tmp.m8 = 0;
-        tmp.m30 = 0;
-        tmp.m10 = 0;
-        tmp.m0 = BSShaderMaterial_vftable;
-        tmp.m18 = 0;
-        tmp.m2c = 0xffffffff;
-        tmp.m1c = 0x3f800000;
-        tmp.m24 = 0x3f800000;
-        tmp.m20 = 0x3f800000;
-        tmp.m28 = 0x3f800000;
-        BSShaderMaterial_pDefault = BSMaterialManager_RegisterMaterial(BSTSingletonSDMBase_pinstanceS_BSMaterialManager, &tmp, 0, 0);
+        def.m8 = 0;
+        def.m30 = 0;
+        def.m10 = 0;
+        def.m0 = BSShaderMaterial_vftable;
+        def.m18 = 0;
+        def.m2c = 0xffffffff;
+        def.m1c = 0x3f800000;
+        def.m24 = 0x3f800000;
+        def.m20 = 0x3f800000;
+        def.m28 = 0x3f800000;
+        BSShaderMaterial_pDefault = BSMaterialManager_RegisterMaterial(BSTSingletonSDMBase_pinstanceS_BSMaterialManager, &def, 0, 0);
     }
 }
 }   // namespace ns_BSShaderMaterial_CreateDefault
@@ -292,10 +292,10 @@ struct Object;
 void BSCRC32_GenerateCRC(Handle* handle, Object* object, int kind, uint32_t value);
 
 // The kind-24 handle for the object and value.
-uint32_t BSCRC32_CRC_BSShaderMaterial_ComputeCRC32_2_Databuffer(Object* object, uint32_t value)
+uint32_t BSCRC32_CRC_BSShaderMaterial_ComputeCRC32_2_Databuffer(Object* aData, uint32_t aInitialValue)
 {
     Handle handle;
-    BSCRC32_GenerateCRC(&handle, object, 24, value);
+    BSCRC32_GenerateCRC(&handle, aData, 24, aInitialValue);
     return handle.value;
 }
 }   // namespace ns_BSCRC32_CRC_BSShaderMaterial_ComputeCRC32_2_Databuffer
@@ -305,11 +305,11 @@ namespace ns_BSCRC32_CRC_BSShaderMaterial_ComputeCRC32_2_Databuffer_BSIntToType_
 void BSCRC32_GenerateCRC(uint32_t* result, const void* data, uint32_t size, uint32_t seed);  // checksum of a block of bytes
 
 // Returns the checksum of the 0x18-byte object, continuing from seed.
-uint32_t BSCRC32_CRC_BSShaderMaterial_ComputeCRC32_2_Databuffer_BSIntToType_24(const void* object, uint32_t seed, void* unused)
+uint32_t BSCRC32_CRC_BSShaderMaterial_ComputeCRC32_2_Databuffer_BSIntToType_24(const void* aData, uint32_t aInitialValue, void* unused)
 {
-    uint32_t result;
-    BSCRC32_GenerateCRC(&result, object, 0x18, seed);
-    return result;
+    uint32_t uiCRC;
+    BSCRC32_GenerateCRC(&uiCRC, aData, 0x18, aInitialValue);
+    return uiCRC;
 }
 }   // namespace ns_BSCRC32_CRC_BSShaderMaterial_ComputeCRC32_2_Databuffer_BSIntToType_24
 
@@ -373,7 +373,7 @@ public:
 };
 
 // src: RTTI identifies the owner. The modding community documents this BSShaderMaterial slot.
-void BSShaderMaterial::ReceiveValuesFromRootMaterial(BSShaderProperty* property)
+void BSShaderMaterial::ReceiveValuesFromRootMaterial(BSShaderProperty* apProp)
 {
 }
 }   // namespace ns_BSShaderMaterial_ReceiveValuesFromRootMaterial

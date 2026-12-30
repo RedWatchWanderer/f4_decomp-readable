@@ -978,11 +978,11 @@ public:
 
 // Whether clip data was recorded for the subgraph.
 // src: PC_PDB_2019 0x14160ed40
-bool AnimationClipDataSingleton::ContainsSubgraphAndOffsetData(const SubgraphIdentifier& arIdentifier)
+bool AnimationClipDataSingleton::ContainsSubgraphAndOffsetData(const SubgraphIdentifier& arIdentifierC)
 {
     BSAutoReadLock kAutoLock(&kLock);
     SubgraphClipData* pClipData;
-    return kSubgraphClipData.GetAt(arIdentifier, pClipData) && pClipData;
+    return kSubgraphClipData.GetAt(arIdentifierC, pClipData) && pClipData;
 }
 }   // namespace ns_AnimationClipDataSingleton_ContainsSubgraphAndOffsetData
 
@@ -1674,17 +1674,17 @@ void BSResource_SDirectory2_Goto(QueryData* data, ID* filter);
 bool BSResource_SDirectory2_Next_BSTSmartPointer(QueryData* data, ID* key, EntryPtr* entry);
 void AnimationClipDataSingleton_lambda_725dab73_operator_call(void* target, ID* key, EntryPtr* entry);
 
-uint32_t BSResource_EntryDBBase_DirectoryForEachStream_lambda_725dab73(void* self, uint32_t type, void* target)
+uint32_t BSResource_EntryDBBase_DirectoryForEachStream_lambda_725dab73(void* self, uint32_t auiDirectoryID, void* arFunctor)
 {
-    ID key;
-    EntryPtr entry;
-    Query query;
+    ID id;
+    EntryPtr spstream;
+    Query hr;
     uint32_t none = 1;
-    ID filter(type);
-    BSResource_SDirectory2_Goto(query.data, &filter);
+    ID filter(auiDirectoryID);
+    BSResource_SDirectory2_Goto(hr.data, &filter);
 
-    while (BSResource_SDirectory2_Next_BSTSmartPointer(query.data, &key, &entry) && key.uiDir == type) {
-        AnimationClipDataSingleton_lambda_725dab73_operator_call(target, &key, &entry);
+    while (BSResource_SDirectory2_Next_BSTSmartPointer(hr.data, &id, &spstream) && id.uiDir == auiDirectoryID) {
+        AnimationClipDataSingleton_lambda_725dab73_operator_call(arFunctor, &id, &spstream);
         none = 0;
     }
     return none;
@@ -1922,8 +1922,8 @@ struct NamedEntry
     void* owner;
 };
 
-void BSTScatterTableKernel_ConstructEntry_LoadedGraphData(void* a_memory, void* a_owner, const BSFixedString& a_name, const uint64_t& a_value)
+void BSTScatterTableKernel_ConstructEntry_LoadedGraphData(void* apEntry, void* apNext, const BSFixedString& aKey, const uint64_t& aValue)
 {
-    new (a_memory) NamedEntry(a_owner, a_name, a_value);
+    new (apEntry) NamedEntry(apNext, aKey, aValue);
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_LoadedGraphData

@@ -167,7 +167,7 @@ extern unsigned int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void*, void*);
 
-void BGSLOSData::SetLOSData(unsigned __int64 auiArg1, unsigned int auiArg2, unsigned short auiArg3)
+void BGSLOSData::SetLOSData(unsigned __int64 apLOSData, unsigned int auiLOSDataSize, unsigned short ausIndexCount)
 {
 	unsigned __int64 u102 = pLOSData;
 	if (MemoryManager_Instance_uiinitFence != 2)
@@ -175,9 +175,9 @@ void BGSLOSData::SetLOSData(unsigned __int64 auiArg1, unsigned int auiArg2, unsi
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
 	MemoryManager_Instance_cbuffer.Deallocate((void*)u102, false);
-	pLOSData = auiArg1;
-	uiLOSDataSize = (unsigned int)auiArg2;
-	usIndexCount = (unsigned short)((unsigned short)auiArg3);
+	pLOSData = apLOSData;
+	uiLOSDataSize = (unsigned int)auiLOSDataSize;
+	usIndexCount = (unsigned short)((unsigned short)ausIndexCount);
 }
 }   // namespace ns_BGSLOSData_SetLOSData
 

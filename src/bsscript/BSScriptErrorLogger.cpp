@@ -313,14 +313,14 @@ struct ErrorLogger
 uint32_t ErrorLogger::BSScript_ErrorLogger_GetThreadErrorCount()
 {
     BSAutoLock guard(&lock);
-    PerThreadErrorCounts data;
+    PerThreadErrorCounts errorCounts;
     uint32_t threadId = GetCurrentThreadId();
     uint32_t hash;
     BSCRC32_GenerateCRC_2(&hash, threadId, 0);
     Entry* found = Find(entries, capacity, sentinel, hash, threadId);
     if (found)
-        data = found->value;
-    return data.second;
+        errorCounts = found->value;
+    return errorCounts.second;
 }
 }   // namespace ns_BSScript_ErrorLogger_GetThreadErrorCount
 
@@ -726,13 +726,13 @@ struct ErrorLogger {
 };
 
 // Builds a cached error message for the object and logs it with the given severity.
-void ErrorLogger::PostCachedError(const void* name, const void* object, uint32_t severity) {
-    ErrorCapture capture = {object, name, severity};
+void ErrorLogger::PostCachedError(const void* aErrorFunctor, const void* aFilename, uint32_t aSeverity) {
+    ErrorCapture capture = {aFilename, aErrorFunctor, aSeverity};
     CachedErrorMessage message;
     message.vtable = BSScript_Internal_CachedErrorMessageImpl_lambda_96ccd348_vftable;
     message.capture = &capture;
     BSFixedString_ctor(&message.message);
-    PostCachedError(&message, severity);
+    PostCachedError(&message, aSeverity);
     BSFixedString_dtor(&message.message);
 }
 }   // namespace ns_BSScript_ErrorLogger_PostCachedError_char
@@ -914,14 +914,14 @@ void BSFixedString_dtor(Scratch* scratch);
 void BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(void* items, CachedErrorMessage* message, uint32_t count);
 
 // Reports the message list through a cached error message object.
-void BSScript_CacheMessageAndCall_lambda_96ccd348_lambda_8e345439(void* owner, MessageArgs* args)
+void BSScript_CacheMessageAndCall_lambda_96ccd348_lambda_8e345439(void* aMessageFunctor, MessageArgs* aFunctionToCall)
 {
     CachedErrorMessage message;
     message.vtable = &BSScript_Internal_CachedErrorMessageImpl_lambda_96ccd348_vftable;
-    message.owner = owner;
+    message.owner = aMessageFunctor;
     Scratch scratch;
     BSFixedString_ctor(&scratch);
-    BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(args->items, &message, args->count);
+    BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(aFunctionToCall->items, &message, aFunctionToCall->count);
     BSFixedString_dtor(&scratch);
 }
 }   // namespace ns_BSScript_CacheMessageAndCall_lambda_96ccd348_lambda_8e345439
@@ -955,10 +955,10 @@ void BSFixedString_dtor(void* dst);
 
 // Prepares the cached-error-message wrapper for this entry, hands it to the message
 // dispatcher together with the argument record's payload, and tears the queue member down.
-void BSScript_CacheMessageAndCall_lambda_c7936a9e_lambda_fc1d8fe8(void* self, Args* aFunctionToCall) {
+void BSScript_CacheMessageAndCall_lambda_c7936a9e_lambda_fc1d8fe8(void* aMessageFunctor, Args* aFunctionToCall) {
     CachedErrorMessageImpl cemi;
     cemi.vfptr = &BSScript_Internal_CachedErrorMessageImpl_lambda_c7936a9e_vftable;
-    cemi.owner = self;
+    cemi.owner = aMessageFunctor;
     Local2 local2;
     BSFixedString_ctor(&local2);
     BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(aFunctionToCall->field08, &cemi, aFunctionToCall->field00);
@@ -992,11 +992,11 @@ struct BSTEventSinkBSScript_LogEventPtrArray : BSTArrayHeapAllocator, BSTArrayBa
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find(BSTEventSinkBSScript_LogEventPtrArray& array, BSTEventSinkBSScript_LogEvent*& key)
+uint32_t Find(BSTEventSinkBSScript_LogEventPtrArray& arArray, BSTEventSinkBSScript_LogEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkBSScript_LogEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkBSScript_LogEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -1259,7 +1259,7 @@ static ScatterIterator tableEnd(BSTScatterTableEntry* entries, unsigned int uiSi
 }
 
 // Adds the fatal count of every occupied entry to the functor's running total.
-void BSTScatterTableBase::ForEachImpl(BSScript::ErrorLogger::TotalFatalFunctor* functor) const
+void BSTScatterTableBase::ForEachImpl(BSScript::ErrorLogger::TotalFatalFunctor* aFunctor) const
 {
 	BSTScatterTableEntry* pTable = this->pTable;
 	ScatterIterator current = tableBegin(pTable, uiSize);
@@ -1267,11 +1267,11 @@ void BSTScatterTableBase::ForEachImpl(BSScript::ErrorLogger::TotalFatalFunctor* 
 
 	if (current.entry != last.entry)
 	{
-		unsigned int uiTotal = functor->uiTotal;
+		unsigned int uiTotal = aFunctor->uiTotal;
 		do
 		{
 			uiTotal += current.entry->value.uiFatalCount;
-			functor->uiTotal = uiTotal;
+			aFunctor->uiTotal = uiTotal;
 			do
 			{
 				++current.entry;
@@ -1464,18 +1464,18 @@ struct Table
 };
 
 // Looks up the key in its hashed bucket chain and copies the value out.
-bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSScript_ErrorLogger_BSScriptErrorLogger(const Table* table, const Entry* entries, uint32_t hash, const uint32_t* key,
-    PerThreadErrorCounts* outValue)
+bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSScript_ErrorLogger_BSScriptErrorLogger(const Table* table, const Entry* apTable, uint32_t auiHashValue, const uint32_t* aKey,
+    PerThreadErrorCounts* aValue)
 {
     const Entry* result = 0;
-    if (entries)
+    if (apTable)
     {
-        const Entry* entry = &entries[hash & (table->uiSize - 1)];
+        const Entry* entry = &apTable[auiHashValue & (table->uiSize - 1)];
         if (entry && entry->next)
         {
             do
             {
-                if (entry->key == *key)
+                if (entry->key == *aKey)
                 {
                     result = entry;
                     break;
@@ -1486,7 +1486,7 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSScript_ErrorLogger_BSSc
     }
     bool found = result != 0;
     if (found)
-        *outValue = result->value;
+        *aValue = result->value;
     return found;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSScript_ErrorLogger_BSScriptErrorLogger
@@ -1518,8 +1518,8 @@ public:
     bool IsInArray_BSScript(const uint64_t& value) const;
 };
 
-bool BSTArray::IsInArray_BSScript(const uint64_t& value) const {
-    return Find(value) != kInvalidIndex;
+bool BSTArray::IsInArray_BSScript(const uint64_t& arValue) const {
+    return Find(arValue) != kInvalidIndex;
 }
 }   // namespace ns_IsInArray_BSScript_LogEvent_ArrayEqualFunctor
 
@@ -1533,11 +1533,11 @@ struct BSTEventSinkBSScript_LogEventPtrArray : BSTArrayHeapAllocator, BSTArrayBa
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray(BSTEventSinkBSScript_LogEventPtrArray& array, BSTEventSinkBSScript_LogEvent*& key)
+bool IsInArray(BSTEventSinkBSScript_LogEventPtrArray& arArray, BSTEventSinkBSScript_LogEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkBSScript_LogEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkBSScript_LogEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -1578,7 +1578,7 @@ void MemoryManager_UpdateInitState(void* global, int* flag);
 void MemoryManager_Deallocate(void* global, void* block, bool mode);
 
 // Runs the callback on every chained entry, then frees the bucket block when asked to.
-void BSTScatterTableBase_KillTable_PerThreadErrorCounts(HashMap* map, EntryCallback callback, bool freeBuckets)
+void BSTScatterTableBase_KillTable_PerThreadErrorCounts(HashMap* map, EntryCallback aFunctor, bool abFreeMemory)
 {
     MapEntry* entry = map->buckets;
     if (entry != 0) {
@@ -1587,13 +1587,13 @@ void BSTScatterTableBase_KillTable_PerThreadErrorCounts(HashMap* map, EntryCallb
             do {
                 --remaining;
                 if (entry->next != 0) {
-                    callback(entry, &entry->value);
+                    aFunctor(entry, &entry->value);
                     entry->next = 0;
                 }
                 ++entry;
             } while (remaining != 0);
         }
-        if (freeBuckets) {
+        if (abFreeMemory) {
             entry = map->buckets;
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -1654,19 +1654,19 @@ inline Entry* Find(Table* table, Entry* start, const uint32_t* key)
 }
 
 // Inserts or updates an entry in a chained scatter table.
-bool BSTScatterTableKernel_SetAt_BSScript_ErrorLogger_PerThreadErrorCounts_NoOpPreviousValueFunctor(Table* table, Entry* entries, uint32_t hash, const uint32_t* key, const PerThreadErrorCounts* value)
+bool BSTScatterTableKernel_SetAt_BSScript_ErrorLogger_PerThreadErrorCounts_NoOpPreviousValueFunctor(Table* table, Entry* entries, uint32_t auiHashValue, const uint32_t* aKey, const PerThreadErrorCounts* aValue)
 {
     bool inserted = false;
     if (entries) {
-        Entry* slot = &entries[size_t(hash) & (table->capacity - 1)];
+        Entry* slot = &entries[size_t(auiHashValue) & (table->capacity - 1)];
         if (!slot->next) {
-            Fill(slot, table->sentinel, key, value);
+            Fill(slot, table->sentinel, aKey, aValue);
             --table->freeCount;
             inserted = true;
         } else {
-            Entry* found = Find(table, slot, key);
+            Entry* found = Find(table, slot, aKey);
             if (found) {
-                found->value = *value;
+                found->value = *aValue;
                 inserted = true;
             } else {
                 Entry* fresh = BSTScatterTableKernel_GetNewEntry_PerThreadErrorCounts(table, entries);
@@ -1675,7 +1675,7 @@ bool BSTScatterTableKernel_SetAt_BSScript_ErrorLogger_PerThreadErrorCounts_NoOpP
                     BSCRC32_GenerateCRC_2(&occupantHash, slot->key, 0);
                     Entry* home = &entries[size_t(occupantHash) & (table->capacity - 1)];
                     if (slot == home) {
-                        Fill(fresh, slot->next, key, value);
+                        Fill(fresh, slot->next, aKey, aValue);
                         slot->next = fresh;
                     } else {
                         while (home->next != slot) {
@@ -1683,7 +1683,7 @@ bool BSTScatterTableKernel_SetAt_BSScript_ErrorLogger_PerThreadErrorCounts_NoOpP
                         }
                         memcpy_s(fresh, sizeof(*fresh), slot, sizeof(*slot));
                         home->next = fresh;
-                        Fill(slot, table->sentinel, key, value);
+                        Fill(slot, table->sentinel, aKey, aValue);
                     }
                     inserted = true;
                 }
@@ -1710,12 +1710,12 @@ bool BSTScatterTableKernel_SetAt_BSScript_ErrorLogger_PerThreadErrorCounts_NoOpP
 void BSTScatterTableBase_Rehash_PerThreadErrorCounts(Object* object);
 
 // Retries an operation until it succeeds.
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSScript_BSScriptErrorLogger(Object* object, uint32_t* id, void* arg, void* extra)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSScript_BSScriptErrorLogger(Object* object, uint32_t* aKey, void* aValue, void* arPreviousValue)
 {
     Key key;
-    BSCRC32_GenerateCRC_2(&key, *id, 0);
+    BSCRC32_GenerateCRC_2(&key, *aKey, 0);
     uint32_t value = key.value;
-    while (!BSTScatterTableKernel_SetAt_BSScript_ErrorLogger_PerThreadErrorCounts_NoOpPreviousValueFunctor(object, object->field_20, value, id, arg, extra))
+    while (!BSTScatterTableKernel_SetAt_BSScript_ErrorLogger_PerThreadErrorCounts_NoOpPreviousValueFunctor(object, object->field_20, value, aKey, aValue, arPreviousValue))
         BSTScatterTableBase_Rehash_PerThreadErrorCounts(object);
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSScript_BSScriptErrorLogger
@@ -1803,9 +1803,9 @@ struct Object
 extern void* BSScript_Internal_CachedErrorMessageImpl_lambda_96ccd348_vftable[];
 void BSFixedString_ctor(void*);
 
-Object* BSScript_Internal_CachedErrorMessageImpl_lambda_96ccd348_ctor(Object* apThis, unsigned __int64 auiArg1)
+Object* BSScript_Internal_CachedErrorMessageImpl_lambda_96ccd348_ctor(Object* apThis, unsigned __int64 aFunctor)
 {
-	apThis->u8 = auiArg1;
+	apThis->u8 = aFunctor;
 	apThis->pVtable = BSScript_Internal_CachedErrorMessageImpl_lambda_96ccd348_vftable;
 	BSFixedString_ctor(&apThis->k10);
 	return apThis;
@@ -1826,9 +1826,9 @@ struct Object
 extern void* BSScript_Internal_CachedErrorMessageImpl_lambda_c7936a9e_vftable[];
 void BSFixedString_ctor(void*);
 
-Object* BSScript_Internal_CachedErrorMessageImpl_lambda_c7936a9e_ctor(Object* apThis, unsigned __int64 auiArg1)
+Object* BSScript_Internal_CachedErrorMessageImpl_lambda_c7936a9e_ctor(Object* apThis, unsigned __int64 aFunctor)
 {
-	apThis->u8 = auiArg1;
+	apThis->u8 = aFunctor;
 	apThis->pVtable = BSScript_Internal_CachedErrorMessageImpl_lambda_c7936a9e_vftable;
 	BSFixedString_ctor(&apThis->k10);
 	return apThis;
@@ -1852,11 +1852,11 @@ struct LogEvent
     BSFixedString sLogName;   // 0x10
 };
 
-LogEvent* BSScript_LogEvent_ctor(LogEvent* self, void* owner, uint32_t id, const char* name)
+LogEvent* BSScript_LogEvent_ctor(LogEvent* self, void* aErrorMsg, uint32_t aeSeverity, const char* asLogName)
 {
-    self->ErrorMsg = owner;
-    self->eSeverity = id;
-    BSFixedString_ctor_2(&self->sLogName, name);
+    self->ErrorMsg = aErrorMsg;
+    self->eSeverity = aeSeverity;
+    BSFixedString_ctor_2(&self->sLogName, asLogName);
     return self;
 }
 }   // namespace ns_BSScript_LogEvent_ctor
@@ -2196,12 +2196,12 @@ struct BSTEventSinkAnimationDataCleanupEventPtrArray : BSTArrayHeapAllocator, BS
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkAnimationDataCleanupEventPtrArray::BSTArray_BSTEventSink_BSScript_LogEvent_BSTArrayHeapAllocator_Add(BSTEventSinkAnimationDataCleanupEvent* const& item)
+uint32_t BSTEventSinkAnimationDataCleanupEventPtrArray::BSTArray_BSTEventSink_BSScript_LogEvent_BSTArrayHeapAllocator_Add(BSTEventSinkAnimationDataCleanupEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkAnimationDataCleanupEvent*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkAnimationDataCleanupEvent**>(data)[index]) BSTEventSinkAnimationDataCleanupEvent*(item);
+        new (&static_cast<BSTEventSinkAnimationDataCleanupEvent**>(data)[index]) BSTEventSinkAnimationDataCleanupEvent*(aValue);
     }
     return index;
 }
@@ -2236,13 +2236,13 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
-void* BSTScatterTableHeapAllocator_Allocate_PerThreadErrorCounts(ArrayAllocator*, uint32_t count)
+void* BSTScatterTableHeapAllocator_Allocate_PerThreadErrorCounts(ArrayAllocator*, uint32_t auiCount)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     const size_t elementSize = 24;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
+    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_PerThreadErrorCounts
 
@@ -2256,10 +2256,10 @@ struct BSTEventSinkBSScript_LogEventPtrArray : BSTArrayHeapAllocator, BSTArrayBa
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkBSScript_LogEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkBSScript_LogEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -2277,12 +2277,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_PerThreadErrorCounts(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_PerThreadErrorCounts(void*, void* apBlock)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_PerThreadErrorCounts
 
@@ -2304,12 +2304,12 @@ struct HashTable {
     TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSScript_ErrorLogger_BSScriptErrorLogger_2(TableEntry* table, uint32_t hash, const uint32_t& key) const; // src: reasoned name (BSTScatterTable find)
 };
 
-TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSScript_ErrorLogger_BSScriptErrorLogger_2(TableEntry* table, uint32_t hash, const uint32_t& key) const {
+TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSScript_ErrorLogger_BSScriptErrorLogger_2(TableEntry* apTable, uint32_t aHashValue, const uint32_t& aKey) const {
     TableEntry* res = 0;
-    if (table) {
-        TableEntry* entry = &table[hash & (capacity - 1)];
+    if (apTable) {
+        TableEntry* entry = &apTable[aHashValue & (capacity - 1)];
         if (entry && entry->next) {
-            uint32_t k = key;
+            uint32_t k = aKey;
             do {
                 if (entry->key == k) {
                     res = entry;
@@ -2371,14 +2371,14 @@ static inline Entry* Find(Table* table, Entry* entries, uint32_t hash, const uin
     return result;
 }
 
-bool BSTScatterTableBase_GetAtImpl_PerThreadErrorCounts(Table* table, const uint32_t* key, PerThreadErrorCounts* out)
+bool BSTScatterTableBase_GetAtImpl_PerThreadErrorCounts(Table* table, const uint32_t* aKey, PerThreadErrorCounts* aValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_2(&hash, *key, 0);
-    Entry* entry = Find(table, table->entries, hash, key);
+    BSCRC32_GenerateCRC_2(&hash, *aKey, 0);
+    Entry* entry = Find(table, table->entries, hash, aKey);
     bool found = entry != 0;
     if (found)
-        *out = entry->value;
+        *aValue = entry->value;
     return found;
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_PerThreadErrorCounts
@@ -2396,7 +2396,7 @@ void BSScriptErrorLogger_lambda_96ccd348_operator_call(void* owner, StringHandle
 void* BSFixedString_operator_assign(void* destination, StringHandle* name);
 
 // Copies the object's name into the destination, first resetting it if it still equals a shared default.
-void* BSScript_Internal_CachedErrorMessageImpl_lambda_96ccd348_GetErrorMsg(MessageObject* object, void* destination)
+void* BSScript_Internal_CachedErrorMessageImpl_lambda_96ccd348_GetErrorMsg(MessageObject* object, void* arMessage)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
@@ -2406,7 +2406,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_96ccd348_GetErrorMsg(Messa
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
         BSScriptErrorLogger_lambda_96ccd348_operator_call(object->owner, &object->name);
     }
-    return BSFixedString_operator_assign(destination, &object->name);
+    return BSFixedString_operator_assign(arMessage, &object->name);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_96ccd348_GetErrorMsg
 
@@ -2433,7 +2433,7 @@ struct NamedObject
     BSFixedString& BSScript_Internal_CachedErrorMessageImpl_lambda_c7936a9e_GetErrorMsg(BSFixedString& output);
 };
 
-BSFixedString& NamedObject::BSScript_Internal_CachedErrorMessageImpl_lambda_c7936a9e_GetErrorMsg(BSFixedString& output)
+BSFixedString& NamedObject::BSScript_Internal_CachedErrorMessageImpl_lambda_c7936a9e_GetErrorMsg(BSFixedString& arMessage)
 {
     if (!(BSFixedString_QEmptyString_local_static_guard & 1))
     {
@@ -2445,7 +2445,7 @@ BSFixedString& NamedObject::BSScript_Internal_CachedErrorMessageImpl_lambda_c793
     if (name.pData == BSFixedString_QEmptyString_empty.pData)
         BSScriptErrorLogger_lambda_c7936a9e_operator_call(source, name);
 
-    return BSFixedString_operator_assign(&output, name);
+    return BSFixedString_operator_assign(&arMessage, name);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_c7936a9e_GetErrorMsg
 
@@ -2465,15 +2465,15 @@ struct BSFixedStringIBSTCreatorIProcedureEntryKernel {
 };
 
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-BSFixedStringIBSTCreatorIProcedureEntry* BSFixedStringIBSTCreatorIProcedureEntryKernel::BSTScatterTableKernel_GetNewEntry_PerThreadErrorCounts(BSFixedStringIBSTCreatorIProcedureEntry* entries)
+BSFixedStringIBSTCreatorIProcedureEntry* BSFixedStringIBSTCreatorIProcedureEntryKernel::BSTScatterTableKernel_GetNewEntry_PerThreadErrorCounts(BSFixedStringIBSTCreatorIProcedureEntry* apTable)
 {
     BSFixedStringIBSTCreatorIProcedureEntry* entry = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
-            if (!entries[freeIndex].next) {
-                entry = &entries[freeIndex];
+            if (!apTable[freeIndex].next) {
+                entry = &apTable[freeIndex];
             }
         } while (!entry);
         --freeCount;
@@ -2489,9 +2489,9 @@ struct CharPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTArray_BSTEventSink_BSScript_LogEvent_BSTArrayHeapAllocator_MoveItems(CharPtrArray* array, uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTArray_BSTEventSink_BSScript_LogEvent_BSTArrayHeapAllocator_MoveItems(CharPtrArray* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    array->MoveItems(array->data, destIndex, srcIndex, count, sizeof(char*));
+    array->MoveItems(array->data, aiDestIndex, aiSrcIndex, aiCount, sizeof(char*));
 }
 }   // namespace ns_BSTArray_BSTEventSink_BSScript_LogEvent_BSTArrayHeapAllocator_MoveItems
 
@@ -2613,7 +2613,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_BSScript_LogEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_BSScript_LogEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -2627,7 +2627,7 @@ void Unknown::BSTEventSource_BSScript_LogEvent_Notify(const UnknownEvent* event)
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -2755,13 +2755,13 @@ extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_PerThreadErrorCounts(Scat
 extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BSScript_ErrorLogger_PerThreadErrorCounts_BSTScatterTableHeapAllocator(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
+bool BSTScatterTableKernel_SetAt_BSScript_ErrorLogger_PerThreadErrorCounts_BSTScatterTableHeapAllocator(ScatterTable* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
+        ScatterEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
         if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), source, sizeof(*source));
+            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
             bucket->next = table->chainEnd;
             --table->freeCount;
             inserted = true;
@@ -2771,7 +2771,7 @@ bool BSTScatterTableKernel_SetAt_BSScript_ErrorLogger_PerThreadErrorCounts_BSTSc
             BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
             ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), source, sizeof(*source));
+                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
                 freeEntry->next = bucket->next;
                 bucket->next = freeEntry;
             } else {
@@ -2780,7 +2780,7 @@ bool BSTScatterTableKernel_SetAt_BSScript_ErrorLogger_PerThreadErrorCounts_BSTSc
                 }
                 memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
                 home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), source, sizeof(*source));
+                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
                 bucket->next = table->chainEnd;
             }
             inserted = true;
@@ -2803,11 +2803,11 @@ inline uint32_t CalcHash(const uint32_t& key)
     return hash;
 }
 
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSScript_BSScriptErrorLogger_2(HashMap* map, const uint32_t* key, void* value)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSScript_BSScriptErrorLogger_2(HashMap* map, const uint32_t* aKey, void* aValue)
 {
-    uint32_t hash = CalcHash(*key);
+    uint32_t hash = CalcHash(*aKey);
     bool existed;
-    while (!BSTScatterTableKernel_SetAt_BSScript_ErrorLogger_PerThreadErrorCounts_NoOpPreviousValueFunctor(map, map->entries, hash, key, value, &existed))
+    while (!BSTScatterTableKernel_SetAt_BSScript_ErrorLogger_PerThreadErrorCounts_NoOpPreviousValueFunctor(map, map->entries, hash, aKey, aValue, &existed))
     {
         BSTScatterTableBase_Rehash_PerThreadErrorCounts(map);
     }

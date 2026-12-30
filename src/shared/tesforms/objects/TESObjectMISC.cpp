@@ -370,39 +370,39 @@ void    MemoryManager_UpdateInitState(void* heap, uint32_t* state);
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 
-bool TESKey::TESObjectMISC_Load(TESFile* file)
+bool TESKey::TESObjectMISC_Load(TESFile* apFile)
 {
-    TESForm_LoadForm(this, file);
+    TESForm_LoadForm(this, apFile);
     TESForm_SetInitialized(this, 0);
-    int32_t chunk = TESFile_GetTESChunk(file);
+    int32_t chunk = TESFile_GetTESChunk(apFile);
     while (chunk) {
         switch (chunk) {
         case 0x43444f4d:
             {
-                float value = 0;
-                TESFile_GetChunkData_uint(file, &value, 4);
-                static_cast<KeyModel*>(this)->colorRemap = value;
+                float fval = 0;
+                TESFile_GetChunkData_uint(apFile, &fval, 4);
+                static_cast<KeyModel*>(this)->colorRemap = fval;
             }
             break;
         case 0x41544144:
-            TESForm_LoadData(this, file, 0, 0);
+            TESForm_LoadData(this, apFile, 0, 0);
             break;
         case 0x41505643:
-            BGSTypedFormValuePair_Load(&properties, file);
+            BGSTypedFormValuePair_Load(&properties, apFile);
             break;
         case 0x44444f4d: case 0x44534f4d: case 0x4c444f4d: case 0x54444f4d:
-            TESModel_LoadModelChunk(this, file);
+            TESModel_LoadModelChunk(this, apFile);
             break;
         case 0x44414d56:
-            TESForm_LoadVMData(this, file);
+            TESForm_LoadVMData(this, apFile);
             break;
         case 0x44494445:
             {
                 ContextSave context(0x62);
                 ScrapBuffer buffer;
-                MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, file->chunkSize, 8);
+                MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, apFile->chunkSize, 8);
                 char* text = buffer.data;
-                TESFile_GetChunkData_uint(file, text, file->chunkSize);
+                TESFile_GetChunkData_uint(apFile, text, apFile->chunkSize);
                 SetFormEditorID(text);
                 MemoryManager_AutoScrapBuffer_dtor(&buffer);
                 context.Restore();
@@ -411,12 +411,12 @@ bool TESKey::TESObjectMISC_Load(TESFile* file)
         case 0x444d4946:
             {
                 uint32_t id = 0;
-                if (TESFile_GetChunkData_uint(file, &id, 4))
+                if (TESFile_GetChunkData_uint(apFile, &id, 4))
                     featuredItem = id;
             }
             break;
         case 0x444e424f:
-            LoadBounds(file);
+            LoadBounds(apFile);
             break;
         case 0x4554424f:
         case 0x4c4d424f:
@@ -424,47 +424,47 @@ bool TESKey::TESObjectMISC_Load(TESFile* file)
             {
                 void* objectTemplate = GetObjectTemplate();
                 if (objectTemplate)
-                    BGSMod_Template_Items_Load(objectTemplate, file);
+                    BGSMod_Template_Items_Load(objectTemplate, apFile);
             }
             break;
         case 0x4c4c5546:
-            TESFullName_LoadFullNameChunk(this, file);
+            TESFullName_LoadFullNameChunk(this, apFile);
             break;
         case 0x4d414e59:
             {
                 uint32_t id = 0;
-                TESFile_GetChunkData_uint(file, &id, 4);
+                TESFile_GetChunkData_uint(apFile, &id, 4);
                 pickupSound = id;
             }
             break;
         case 0x4d414e5a:
             {
                 uint32_t id = 0;
-                TESFile_GetChunkData_uint(file, &id, 4);
+                TESFile_GetChunkData_uint(apFile, &id, 4);
                 putdownSound = id;
             }
             break;
         case 0x4e4f4349:
-            TESTexture_LoadTextureChunk(this, file);
+            TESTexture_LoadTextureChunk(this, apFile);
             break;
         case 0x4e525450:
-            LoadPattern(file);
+            LoadPattern(apFile);
             break;
         case 0x4f43494d:
-            BGSMessageIcon_LoadMessageIcon(this, file);
+            BGSMessageIcon_LoadMessageIcon(this, apFile);
             break;
         case 0x50435453:
-            TESForm_LoadSoundTagComponent(this, file);
+            TESForm_LoadSoundTagComponent(this, apFile);
             break;
         case 0x53444f4d:
             {
                 uint32_t id = 0;
-                TESFile_GetChunkData_uint(file, &id, 4);
+                TESFile_GetChunkData_uint(apFile, &id, 4);
                 static_cast<KeyModel*>(this)->textureSwap = id;
             }
             break;
         case 0x434d4144: case 0x44545344: case 0x54534544:
-            BGSDestructibleObjectForm_LoadChunk(this, file);
+            BGSDestructibleObjectForm_LoadChunk(this, apFile);
             break;
         case 0x58494443:
             {
@@ -473,20 +473,20 @@ bool TESKey::TESObjectMISC_Load(TESFile* file)
                     if (MemoryManager_Instance_uiinitFence != 2)
                         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
                     extraData = MemoryManager_Instance_cbuffer.Allocate(size, 0, false);
-                    TESFile_GetChunkData_uint(file, extraData, size);
+                    TESFile_GetChunkData_uint(apFile, extraData, size);
                 }
             }
             break;
         case 0x5a49534b:
-            BGSKeywordForm_Load(keywords, file);
+            BGSKeywordForm_Load(keywords, apFile);
             break;
         default:
-            LoadUnknownChunk(file, chunk);
+            LoadUnknownChunk(apFile, chunk);
             break;
         }
-        if (!TESFile_NextChunk(file))
+        if (!TESFile_NextChunk(apFile))
             break;
-        chunk = TESFile_GetTESChunk(file);
+        chunk = TESFile_GetTESChunk(apFile);
     }
     return true;
 }
@@ -562,13 +562,13 @@ public:
 extern TESObjectMISC* pLockpick;  // Lockpick base object.
 
 // src: PC_PDB_2019 0x140344c60
-bool TESObjectMISC::IsLockpick(TESForm* form)
+bool TESObjectMISC::IsLockpick(TESForm* apForm)
 {
     bool isLockpick = false;
-    if (form) {
-        if (form == pLockpick) {
+    if (apForm) {
+        if (apForm == pLockpick) {
             isLockpick = true;
-        } else if (TESObjectREFR* reference = dynamic_cast<TESObjectREFR*>(form)) {
+        } else if (TESObjectREFR* reference = dynamic_cast<TESObjectREFR*>(apForm)) {
             if (reference->data.objectReference == pLockpick)
                 isLockpick = true;
         }
@@ -916,10 +916,10 @@ public:
     void SaveGame(BGSSaveFormBuffer* buffer);
 };
 
-void TESObjectMISC::SaveGame(BGSSaveFormBuffer* buffer)
+void TESObjectMISC::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 {
-    TESForm::SaveGame(buffer);
-    TESValueForm::SaveGame(buffer);
+    TESForm::SaveGame(apSaveGameBuffer);
+    TESValueForm::SaveGame(apSaveGameBuffer);
 }
 }   // namespace ns_TESObjectMISC_SaveGame
 
@@ -1163,14 +1163,14 @@ struct TESObjectMISC {
 };
 
 // Feeds the object's id into the table until the table accepts it.  src: reasoned name
-void TESObjectMISC::SetDefaultMod(void* arg)
+void TESObjectMISC::SetDefaultMod(void* apMod)
 {
     if (cFormType != 0x23)
         return;
     bool enabled = ((iFormFlags >> 7) & 1) != 0;
     if (!enabled)
         return;
-    if (!arg)
+    if (!apMod)
         return;
 
     uint32_t outB;
@@ -1181,7 +1181,7 @@ void TESObjectMISC::SetDefaultMod(void* arg)
     BSCRC32_GenerateCRC_2((uint32_t*)&key.value, id, 0);
     uint32_t lookupKey = key.value;
     while (!BSTScatterTableKernel_SetAt_BGSMod_Attachment_Mod_NoOpPreviousValueFunctor(DefaultModMap_at_8, DefaultModMap_pTable, lookupKey,
-                          (uint32_t*)&value.value, &arg, &outB))
+                          (uint32_t*)&value.value, &apMod, &outB))
         BSTScatterTableBase_Rehash_uint_BGSMod_Attachment_Mod(DefaultModMap_at_8);
 }
 }   // namespace ns_TESObjectMISC_SetDefaultMod
@@ -1250,13 +1250,13 @@ unsigned int __fastcall TESObjectMISC_GetComponentsValue(const TESObjectMISC* th
 namespace ns_GetComponentsMISC {
 class BaseFormComponent;
 class TESForm;
-extern "C" void* GetComponentsMISC(TESForm* self, uint32_t type)
+extern "C" void* GetComponentsMISC(TESForm* apForm, uint32_t auiType)
 {
-    if (type == 0x4d494546)
+    if (auiType == 0x4d494546)
     {
-        if (self != nullptr)
+        if (apForm != nullptr)
         {
-            return reinterpret_cast<uint8_t*>(self) + 0x148;
+            return reinterpret_cast<uint8_t*>(apForm) + 0x148;
         }
     }
     return nullptr;
@@ -1297,10 +1297,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool TESObjectMISC_lambda_baf34b6d_operator_call(const uint32_t& key, void* const& item)
+bool TESObjectMISC_lambda_baf34b6d_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -1313,10 +1313,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool TESObjectMISC_lambda_ad4efa00_operator_call(const uint32_t& key, void* const& item)
+bool TESObjectMISC_lambda_ad4efa00_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -1338,8 +1338,8 @@ extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
 
-bool TESObjectMISC_lambda_7d4c0776_operator_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
+bool TESObjectMISC_lambda_7d4c0776_operator_call(void* unused, Record** aHandle) {
+    Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
@@ -1357,10 +1357,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool TESObjectMISC_lambda_7d4c0776_helper_func_cdecl(ManagedObject* const& object)
+bool TESObjectMISC_lambda_7d4c0776_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1386,9 +1386,9 @@ namespace ns_TESObjectMISC_lambda_d29d5df3_helper_func_cdecl {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool TESObjectMISC_lambda_d29d5df3_helper_func_cdecl(void** handle)
+bool TESObjectMISC_lambda_d29d5df3_helper_func_cdecl(void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_TESObjectMISC_lambda_d29d5df3_helper_func_cdecl
@@ -1411,17 +1411,17 @@ struct TableHeader
 };
 
 // Finds the entry for key in the bucket chain and copies its value out.
-bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSMod_Attachment_TESObjectMISC(TableHeader* table, TableEntry* entries, uint32_t hash, const uint32_t* key, void** value)
+bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSMod_Attachment_TESObjectMISC(TableHeader* table, TableEntry* apTable, uint32_t auiHashValue, const uint32_t* aKey, void** aValue)
 {
 	TableEntry* found = NULL;
-	if (entries)
+	if (apTable)
 	{
-		TableEntry* entry = &entries[hash & (table->capacity - 1)];
+		TableEntry* entry = &apTable[auiHashValue & (table->capacity - 1)];
 		if (entry && entry->next)
 		{
 			do
 			{
-				if (entry->key == *key)
+				if (entry->key == *aKey)
 				{
 					found = entry;
 					break;
@@ -1432,7 +1432,7 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSMod_Attachment_TESObje
 	}
 	bool ok = found != NULL;
 	if (ok)
-		*value = found->value;
+		*aValue = found->value;
 	return ok;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSMod_Attachment_TESObjectMISC
@@ -1449,7 +1449,7 @@ extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 #define SCATTER_TABLE_COUNTS_DECLARED
 #endif
 
-void BSTScatterTableBase_KillTable_uint_BGSMod_Attachment_Mod(unsigned char* table, void (*destroy)(void* key, void* value), bool releaseStorage)
+void BSTScatterTableBase_KillTable_uint_BGSMod_Attachment_Mod(unsigned char* table, void (*aFunctor)(void* key, void* value), bool abFreeMemory)
 {
     ScatterTableCounts& counts = *reinterpret_cast<ScatterTableCounts*>(table + 4);
     unsigned char*& entries = *reinterpret_cast<unsigned char**>(table + 32);
@@ -1458,11 +1458,11 @@ void BSTScatterTableBase_KillTable_uint_BGSMod_Attachment_Mod(unsigned char* tab
         for (uint32_t remaining = counts.capacity; remaining--; entry += 24) {
             void*& next = *reinterpret_cast<void**>(entry + 16);
             if (next) {
-                destroy(entry, entry + 8);
+                aFunctor(entry, entry + 8);
                 next = nullptr;
             }
         }
-        if (releaseStorage) {
+        if (abFreeMemory) {
             unsigned char* storage = entries;
             if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -1521,19 +1521,19 @@ inline HashEntry* Find(HashTable* table, HashEntry* start, const uint32_t* key)
 }
 
 // Inserts a key and value into a chained scatter table, or updates the value of an existing key.
-bool BSTScatterTableKernel_SetAt_BGSMod_Attachment_Mod_NoOpPreviousValueFunctor(HashTable* table, HashEntry* entries, uint32_t hash, const uint32_t* key, const uintptr_t* value)
+bool BSTScatterTableKernel_SetAt_BGSMod_Attachment_Mod_NoOpPreviousValueFunctor(HashTable* table, HashEntry* entries, uint32_t auiHashValue, const uint32_t* aKey, const uintptr_t* aValue)
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
+        HashEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
         if (!bucket->next) {
-            Fill(bucket, table->chainEnd, key, value);
+            Fill(bucket, table->chainEnd, aKey, aValue);
             --table->freeCount;
             inserted = true;
         } else {
-            HashEntry* found = Find(table, bucket, key);
+            HashEntry* found = Find(table, bucket, aKey);
             if (found) {
-                found->value = *value;
+                found->value = *aValue;
                 inserted = true;
             } else {
                 HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_uint_BGSMod_Attachment_Mod(table, entries);
@@ -1542,7 +1542,7 @@ bool BSTScatterTableKernel_SetAt_BGSMod_Attachment_Mod_NoOpPreviousValueFunctor(
                     BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
                     HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
                     if (bucket == home) {
-                        Fill(freeEntry, bucket->next, key, value);
+                        Fill(freeEntry, bucket->next, aKey, aValue);
                         bucket->next = freeEntry;
                     } else {
                         while (home->next != bucket) {
@@ -1550,7 +1550,7 @@ bool BSTScatterTableKernel_SetAt_BGSMod_Attachment_Mod_NoOpPreviousValueFunctor(
                         }
                         memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
                         home->next = freeEntry;
-                        Fill(bucket, table->chainEnd, key, value);
+                        Fill(bucket, table->chainEnd, aKey, aValue);
                     }
                     inserted = true;
                 }
@@ -1577,12 +1577,12 @@ bool BSTScatterTableKernel_SetAt_BGSMod_Attachment_Mod_NoOpPreviousValueFunctor(
 void BSTScatterTableBase_Rehash_uint_BGSMod_Attachment_Mod(Object* object);
 
 // Retries an operation until it succeeds.
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BGSMod_TESObjectMISC(Object* object, uint32_t* id, void* arg, void* extra)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BGSMod_TESObjectMISC(Object* object, uint32_t* aKey, void* aValue, void* arPreviousValue)
 {
     Key key;
-    BSCRC32_GenerateCRC_2(&key, *id, 0);
+    BSCRC32_GenerateCRC_2(&key, *aKey, 0);
     uint32_t value = key.value;
-    while (!BSTScatterTableKernel_SetAt_BGSMod_Attachment_Mod_NoOpPreviousValueFunctor(object, object->field_20, value, id, arg, extra))
+    while (!BSTScatterTableKernel_SetAt_BGSMod_Attachment_Mod_NoOpPreviousValueFunctor(object, object->field_20, value, aKey, aValue, arPreviousValue))
         BSTScatterTableBase_Rehash_uint_BGSMod_Attachment_Mod(object);
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BGSMod_TESObjectMISC
@@ -1955,9 +1955,9 @@ struct UintBGSMod_Attachment_ModEntryAllocator {
 };
 
 // Allocates the entry block for count entries.
-void* UintBGSMod_Attachment_ModEntryAllocator::BSTScatterTableHeapAllocator_Allocate_BGSMod_Attachment_Mod_BSTScatterTableDefaultKVStorage(uint32_t count)
+void* UintBGSMod_Attachment_ModEntryAllocator::BSTScatterTableHeapAllocator_Allocate_BGSMod_Attachment_Mod_BSTScatterTableDefaultKVStorage(uint32_t auiCount)
 {
-    return GetMemoryManager().MemoryManager_Allocate(count * sizeof(UintBGSMod_Attachment_ModEntry), 0, false);
+    return GetMemoryManager().MemoryManager_Allocate(auiCount * sizeof(UintBGSMod_Attachment_ModEntry), 0, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSMod_Attachment_Mod_BSTScatterTableDefaultKVStorage
 
@@ -2035,12 +2035,12 @@ struct HashTable {
     TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSMod_Attachment_TESObjectMISC_2(TableEntry* table, uint32_t hash, const uint32_t& key) const; // src: reasoned name (BSTScatterTable find)
 };
 
-TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSMod_Attachment_TESObjectMISC_2(TableEntry* table, uint32_t hash, const uint32_t& key) const {
+TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSMod_Attachment_TESObjectMISC_2(TableEntry* apTable, uint32_t aHashValue, const uint32_t& aKey) const {
     TableEntry* res = 0;
-    if (table) {
-        TableEntry* entry = &table[hash & (capacity - 1)];
+    if (apTable) {
+        TableEntry* entry = &apTable[aHashValue & (capacity - 1)];
         if (entry && entry->next) {
-            uint32_t k = key;
+            uint32_t k = aKey;
             do {
                 if (entry->key == k) {
                     res = entry;
@@ -2080,10 +2080,10 @@ struct HashTable
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 
 // Looks a key up in the hash table and reports its stored value.
-bool BSTScatterTableBase_GetAtImpl_BGSMod_Attachment(HashTable* table, const uint32_t* key, uint64_t* out)
+bool BSTScatterTableBase_GetAtImpl_BGSMod_Attachment(HashTable* table, const uint32_t* aKey, uint64_t* aValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_2(&hash, *key, 0);
+    BSCRC32_GenerateCRC_2(&hash, *aKey, 0);
 
     TableBucket* found = nullptr;
     if (table->buckets != nullptr)
@@ -2093,7 +2093,7 @@ bool BSTScatterTableBase_GetAtImpl_BGSMod_Attachment(HashTable* table, const uin
         {
             do
             {
-                if (bucket->key == *key)
+                if (bucket->key == *aKey)
                 {
                     found = bucket;
                     break;
@@ -2105,7 +2105,7 @@ bool BSTScatterTableBase_GetAtImpl_BGSMod_Attachment(HashTable* table, const uin
 
     bool any = found != nullptr;
     if (any)
-        *out = found->value;
+        *aValue = found->value;
     return any;
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_uint_BGSMod_Attachment_Mod
@@ -2155,15 +2155,15 @@ struct UintBGSMod_Attachment_ModEntryKernel {
 };
 
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-UintBGSMod_Attachment_ModEntry* UintBGSMod_Attachment_ModEntryKernel::BSTScatterTableKernel_GetNewEntry_uint_BGSMod_Attachment_Mod(UintBGSMod_Attachment_ModEntry* entries)
+UintBGSMod_Attachment_ModEntry* UintBGSMod_Attachment_ModEntryKernel::BSTScatterTableKernel_GetNewEntry_uint_BGSMod_Attachment_Mod(UintBGSMod_Attachment_ModEntry* apTable)
 {
     UintBGSMod_Attachment_ModEntry* entry = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
-            if (!entries[freeIndex].next) {
-                entry = &entries[freeIndex];
+            if (!apTable[freeIndex].next) {
+                entry = &apTable[freeIndex];
             }
         } while (!entry);
         --freeCount;
@@ -2415,13 +2415,13 @@ extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_uint_BGSMod_Attachment_Mo
 extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BGSMod_Attachment_Mod_BSTScatterTableHeapAllocator(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
+bool BSTScatterTableKernel_SetAt_BGSMod_Attachment_Mod_BSTScatterTableHeapAllocator(ScatterTable* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
+        ScatterEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
         if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), source, sizeof(*source));
+            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
             bucket->next = table->chainEnd;
             --table->freeCount;
             inserted = true;
@@ -2431,7 +2431,7 @@ bool BSTScatterTableKernel_SetAt_BGSMod_Attachment_Mod_BSTScatterTableHeapAlloca
             BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
             ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), source, sizeof(*source));
+                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
                 freeEntry->next = bucket->next;
                 bucket->next = freeEntry;
             } else {
@@ -2440,7 +2440,7 @@ bool BSTScatterTableKernel_SetAt_BGSMod_Attachment_Mod_BSTScatterTableHeapAlloca
                 }
                 memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
                 home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), source, sizeof(*source));
+                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
                 bucket->next = table->chainEnd;
             }
             inserted = true;
@@ -2463,11 +2463,11 @@ inline uint32_t CalcHash(const uint32_t& key)
     return hash;
 }
 
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BGSMod_TESObjectMISC_2(HashMap* map, const uint32_t* key, void* value)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BGSMod_TESObjectMISC_2(HashMap* map, const uint32_t* aKey, void* aValue)
 {
-    uint32_t hash = CalcHash(*key);
+    uint32_t hash = CalcHash(*aKey);
     bool existed;
-    while (!BSTScatterTableKernel_SetAt_BGSMod_Attachment_Mod_NoOpPreviousValueFunctor(map, map->entries, hash, key, value, &existed))
+    while (!BSTScatterTableKernel_SetAt_BGSMod_Attachment_Mod_NoOpPreviousValueFunctor(map, map->entries, hash, aKey, aValue, &existed))
     {
         BSTScatterTableBase_Rehash_uint_BGSMod_Attachment_Mod(map);
     }

@@ -975,21 +975,21 @@ public:
 };
 
 // src: PC_PDB_2019 0x14115ec60
-bool CombatBehaviorContextMagic::CastSpell(bool dualCast) const
+bool CombatBehaviorContextMagic::CastSpell(bool abDualCast) const
 {
     bool result = false;
     if (pMagicCaster->state == 0) {
         CombatHandlePtrProxy<Actor> targetProxy = spCombatMagicCaster->GetTarget(CombatBehaviorController_pCurrentThread->pController->pCombatController);
-        CombatHandlePtr<Actor> target(targetProxy);
-        if (dualCast) {
-            CombatHandlePtr<Actor> actor(CombatBehaviorController_pCurrentThread->pController->pCombatController->GetActor());
-            result = actor->DualCastSpell(target);
+        CombatHandlePtr<Actor> sptarget(targetProxy);
+        if (abDualCast) {
+            CombatHandlePtr<Actor> spattacker(CombatBehaviorController_pCurrentThread->pController->pCombatController->GetActor());
+            result = spattacker->DualCastSpell(sptarget);
         } else if (pMagicCaster->GetCastingSource() == 3) {
-            CombatHandlePtr<Actor> actor(CombatBehaviorController_pCurrentThread->pController->pCombatController->GetActor());
-            actor->QuickRelease(pSpell, target, 0);
+            CombatHandlePtr<Actor> spattacker(CombatBehaviorController_pCurrentThread->pController->pCombatController->GetActor());
+            spattacker->QuickRelease(pSpell, sptarget, 0);
             result = true;
         } else {
-            result = pMagicCaster->CastSpell(pSpell, target, false);
+            result = pMagicCaster->CastSpell(pSpell, sptarget, false);
             if (result && pSpell->GetCastingType() == 2) {
                 spCombatMagicCaster->NotifyStartCast(CombatBehaviorController_pCurrentThread->pController->pCombatController);
                 if (spAimController) {
@@ -3650,11 +3650,11 @@ TreeNodeResult CombatBehaviorTree_AddNode(const char* a_name, TreeBuilder* a_bui
 
 // Creates a random node: a conditional node that passes with the given chance, named "RandomNode - <name>", hands
 // it to the builder and returns the builder's result for the name.
-TreeNodeResult CombatBehaviorTree_AddRandomNode_CombatBehaviorContextMagic(const char* a_name, const ChanceExpression* a_chance, TreeBuilder* a_builder)
+TreeNodeResult CombatBehaviorTree_AddRandomNode_CombatBehaviorContextMagic(const char* apName, const ChanceExpression* arChance, TreeBuilder* apNode)
 {
 	RandomCondition condition;
 	condition.m_function = RandomBoolChance;
-	condition.m_argument = *a_chance;
+	condition.m_argument = *arChance;
 
 	if (MemoryManager_Instance_uiinitFence != 2)
 		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -3671,11 +3671,11 @@ TreeNodeResult CombatBehaviorTree_AddRandomNode_CombatBehaviorContextMagic(const
 		node = 0;
 	}
 
-	char buffer[260];
-	FormatTextBuffer(buffer, 260, "RandomNode - %s", a_name);
-	node->m_name.BSFixedString_operator_assign_2(BSFixedString(buffer));
-	CombatBehaviorTreeNode_AddChild(node, a_builder);
-	return CombatBehaviorTree_AddNode(a_name, a_builder);
+	char pname[260];
+	FormatTextBuffer(pname, 260, "RandomNode - %s", apName);
+	node->m_name.BSFixedString_operator_assign_2(BSFixedString(pname));
+	CombatBehaviorTreeNode_AddChild(node, apNode);
+	return CombatBehaviorTree_AddNode(apName, apNode);
 }
 }   // namespace ns_CombatBehaviorTree_AddRandomNode_CombatBehaviorContextMagic
 
@@ -3702,14 +3702,14 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* guard);
 
-CombatBehaviorTreeNode* CombatBehaviorTree_CreateObject_CombatBehaviorCastConcentrationSpell(const bool* param)
+CombatBehaviorTreeNode* CombatBehaviorTree_CreateObject_CombatBehaviorCastConcentrationSpell(const bool* arData1)
 {
     typedef CombatBehaviorTreeNodeObject1<CombatBehaviorCastConcentrationSpell, bool> Node;
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     void* mem = MemoryManager_Instance_cbuffer.Allocate(0x30, 0, false);
-    return mem ? new (mem) Node(*param) : 0;
+    return mem ? new (mem) Node(*arData1) : 0;
 }
 }   // namespace ns_CombatBehaviorTree_CreateObject_CombatBehaviorCastConcentrationSpell_bool
 
@@ -3938,7 +3938,7 @@ public:
 // src: PC_PDB_2019 0x141164030
 template <>
 void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextMagic>::LoadGame(
-    CombatBehaviorThread* apThread, BGSLoadFormBuffer* apBuffer) const
+    CombatBehaviorThread* apThread, BGSLoadFormBuffer* apLoadGameBuffer) const
 {
     uint32_t uiBBSize = (GetSingletonArray()->uiDataSize + 3) & ~3U;
     uint32_t uiOldOff = apThread->Stack.uiSize;
@@ -3947,7 +3947,7 @@ void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextMagic>::LoadGame(
     uint32_t uiOff = apThread->Stack.uiSize;
     apThread->Stack.uiSize = uiNewSize;
     new (apThread->Stack.pBuffer + uiOff) CombatBehaviorContextMagic();
-    reinterpret_cast<CombatBehaviorContextMagic*>(apThread->Stack.pBuffer + uiOff)->LoadGame(apBuffer);
+    reinterpret_cast<CombatBehaviorContextMagic*>(apThread->Stack.pBuffer + uiOff)->LoadGame(apLoadGameBuffer);
     uint32_t uiFrameNew = apThread->Stack.uiSize + static_cast<uint32_t>(sizeof(CombatBehaviorThread::ObjectPtr));
     apThread->Stack.CheckBuffer(uiFrameNew);
     uint32_t uiFrameOff = apThread->Stack.uiSize;

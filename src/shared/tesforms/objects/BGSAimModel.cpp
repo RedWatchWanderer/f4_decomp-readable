@@ -447,51 +447,51 @@ public:
 };
 
 // src: PC_PDB_2019 (BGSAimModel::Load)
-bool BGSAimModel::Load(TESFile* file)
+bool BGSAimModel::Load(TESFile* apFile)
 {
-    TESForm_LoadForm(file);
+    TESForm_LoadForm(apFile);
     TESForm_SetInitialized(false);
-    ChunkID chunk = file->TESFile_GetTESChunk();
+    ChunkID chunk = apFile->TESFile_GetTESChunk();
     while (chunk) {
         switch (chunk) {
         case CHUNK_OBND:
-            LoadBoundData(file);
+            LoadBoundData(apFile);
             break;
         case CHUNK_EDID: {
             FormTypeScope scope(0x62);
             ScrapBuffer buffer;
-            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(file->m_chunkSize, 8);
+            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_chunkSize, 8);
             char* editorID = buffer.m_data;
-            file->TESFile_GetChunkData_uint(editorID, file->m_chunkSize);
+            apFile->TESFile_GetChunkData_uint(editorID, apFile->m_chunkSize);
             SetFormEditorID(editorID);
             buffer.MemoryManager_AutoScrapBuffer_dtor();
             scope.Restore();
             break;
         }
         case CHUNK_VMAD:
-            TESForm_LoadVMData(file);
+            TESForm_LoadVMData(apFile);
             break;
         case CHUNK_DNAM:
-            file->TESFile_GetChunkData_uint(&AimModelData, sizeof(AimModelData));
+            apFile->TESFile_GetChunkData_uint(&AimModelData, sizeof(AimModelData));
             break;
         case CHUNK_OBTE:
         case CHUNK_OBLT:
         case CHUNK_OBML: {
             BGSObjectTemplate* objectTemplate = GetObjectTemplate();
             if (objectTemplate)
-                objectTemplate->BGSMod_Template_Items_Load(file);
+                objectTemplate->BGSMod_Template_Items_Load(apFile);
             break;
         }
         case CHUNK_STCP:
-            TESForm_LoadSoundTagComponent(file);
+            TESForm_LoadSoundTagComponent(apFile);
             break;
         case CHUNK_PTRN:
-            LoadPreviewTransform(file);
+            LoadPreviewTransform(apFile);
             break;
         }
-        if (!file->NextChunk())
+        if (!apFile->NextChunk())
             break;
-        chunk = file->TESFile_GetTESChunk();
+        chunk = apFile->TESFile_GetTESChunk();
     }
     return true;
 }
@@ -530,9 +530,9 @@ public:
 	Data data;  // 20
 };
 
-void BGSAimModel::BGSAimModel_Copy(TESForm* a_source)
+void BGSAimModel::BGSAimModel_Copy(TESForm* apCopy)
 {
-	BGSAimModel* source = static_cast<BGSAimModel*>(a_source);
+	BGSAimModel* source = static_cast<BGSAimModel*>(apCopy);
 	if (source) {
 		data = source->data;
 		TESForm_CopyAllComponents(source);
@@ -645,9 +645,9 @@ Matrix4* Matrix4::BGSAimModel_Data_operator_assign(const Matrix4& other)
 namespace ns_TESFile_GetChunkDataStruct_BGSAimModel_Data {
 void TESFile_GetChunkData_uint(void*, void*, int);
 
-void TESFile_GetChunkDataStruct_BGSAimModel_Data(void* apArg1, void* apArg2)
+void TESFile_GetChunkDataStruct_BGSAimModel_Data(void* apArg1, void* aStruct)
 {
-    TESFile_GetChunkData_uint(apArg1, apArg2, 0x40);
+    TESFile_GetChunkData_uint(apArg1, aStruct, 0x40);
 }
 }   // namespace ns_TESFile_GetChunkDataStruct_BGSAimModel_Data
 

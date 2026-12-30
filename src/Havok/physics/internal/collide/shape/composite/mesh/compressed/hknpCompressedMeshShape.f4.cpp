@@ -1467,20 +1467,20 @@ void hknpCompressedMeshShapeUtil::getClosestPointsToCompressedMesh(
     const hknpShapeQueryInfo &targetShapeInfo,
     const hkTransformf &queryToTarget, bool queryAndTargetSwapped,
     hknpCollisionQueryCollector *collector) {
-  const hknpCompressedMeshShape *queryShape = static_cast<const hknpCompressedMeshShape *>(query.m_shape);
-  const hknpCompressedMeshShapeTree &treeA = queryShape->m_data->m_meshTree;
-  const hknpCompressedMeshShapeTree &treeB = targetShape->m_data->m_meshTree;
+  const hknpCompressedMeshShape *compressedMeshQueryShape = static_cast<const hknpCompressedMeshShape *>(query.m_shape);
+  const hknpCompressedMeshShapeTree &smtA = compressedMeshQueryShape->m_data->m_meshTree;
+  const hknpCompressedMeshShapeTree &smtB = targetShape->m_data->m_meshTree;
   hkTransformf targetToQuery;
   targetToQuery._setInverse(queryToTarget);
   if (!queryShapeInfo.m_shapeIsScaled && !targetShapeInfo.m_shapeIsScaled) {
     GetClosestPointsToMeshQueryUnscaled cmsQuery;
-    cmsQuery.m_decoders[0].initialize(treeA);
-    cmsQuery.m_decoders[1].initialize(treeB);
-    cmsQuery.m_bitsShift[0] = 32 - treeA.m_bitsPerKey;
-    cmsQuery.m_bitsShift[1] = 32 - treeB.m_bitsPerKey;
+    cmsQuery.m_decoders[0].initialize(smtA);
+    cmsQuery.m_decoders[1].initialize(smtB);
+    cmsQuery.m_bitsShift[0] = 32 - smtA.m_bitsPerKey;
+    cmsQuery.m_bitsShift[1] = 32 - smtB.m_bitsPerKey;
     cmsQuery.m_queryContext = queryContext;
     cmsQuery.m_query = &query;
-    cmsQuery.m_queryShape = queryShape;
+    cmsQuery.m_queryShape = compressedMeshQueryShape;
     cmsQuery.m_queryShapeInfo = &queryShapeInfo;
     cmsQuery.m_queryShapeTagCodec = queryContext->m_shapeTagCodec;
     cmsQuery.m_targetShape = targetShape;
@@ -1491,16 +1491,16 @@ void hknpCompressedMeshShapeUtil::getClosestPointsToCompressedMesh(
     cmsQuery.m_targetToQuery = targetToQuery;
     cmsQuery.m_queryAndTargetSwapped = queryAndTargetSwapped;
     cmsQuery.m_collector = collector;
-    hkcdTreeQueries_binary_GetClosestPointsToMeshQueryUnscaled_DynamicStorage5(false, treeA, treeB, MeshPairStack(), cmsQuery, 0, 0);
+    hkcdTreeQueries_binary_GetClosestPointsToMeshQueryUnscaled_DynamicStorage5(false, smtA, smtB, MeshPairStack(), cmsQuery, 0, 0);
   } else {
     GetClosestPointsToMeshQueryScaled cmsQuery;
-    cmsQuery.m_decoders[0].initialize(treeA);
-    cmsQuery.m_decoders[1].initialize(treeB);
-    cmsQuery.m_bitsShift[0] = 32 - treeA.m_bitsPerKey;
-    cmsQuery.m_bitsShift[1] = 32 - treeB.m_bitsPerKey;
+    cmsQuery.m_decoders[0].initialize(smtA);
+    cmsQuery.m_decoders[1].initialize(smtB);
+    cmsQuery.m_bitsShift[0] = 32 - smtA.m_bitsPerKey;
+    cmsQuery.m_bitsShift[1] = 32 - smtB.m_bitsPerKey;
     cmsQuery.m_queryContext = queryContext;
     cmsQuery.m_query = &query;
-    cmsQuery.m_queryShape = queryShape;
+    cmsQuery.m_queryShape = compressedMeshQueryShape;
     cmsQuery.m_queryShapeInfo = &queryShapeInfo;
     cmsQuery.m_queryShapeTagCodec = queryContext->m_shapeTagCodec;
     cmsQuery.m_targetShape = targetShape;
@@ -1511,7 +1511,7 @@ void hknpCompressedMeshShapeUtil::getClosestPointsToCompressedMesh(
     targetShapeInfo.getScaledTransform(targetToQuery, cmsQuery.m_targetToQuery);
     cmsQuery.m_queryAndTargetSwapped = queryAndTargetSwapped;
     cmsQuery.m_collector = collector;
-    hkcdTreeQueries_binary_GetClosestPointsToMeshQueryScaled_DynamicStorage5(false, treeA, treeB, MeshPairStack(), cmsQuery, 0, 0);
+    hkcdTreeQueries_binary_GetClosestPointsToMeshQueryScaled_DynamicStorage5(false, smtA, smtB, MeshPairStack(), cmsQuery, 0, 0);
   }
 }
 }   // namespace ns_hknpCompressedMeshShapeUtil_getClosestPointsToCompressedMesh
@@ -8870,14 +8870,14 @@ class hknpCompressedMeshShapeInternals : public hknpCompressedMeshShape
 hknpConvexShape* hknpCompressedMeshShapeInternals::decodeCustomPrimitive(hknpCompressedMeshShapeTreeBase::Decoder& decoder, int primitiveIndex, const hkVector4f& scale, hkUint8* buffer, int bufferSize) const
 {
 		const hkUint16* header = decoder.getCustomPrimitive(primitiveIndex);
-		hkReal radius;
+		hkReal convexRadius;
 		if ((header[0] >> 6) & 3)
 		{
-			radius = reinterpret_cast<const hkHalf*>(&header[2])->getReal();
+			convexRadius = reinterpret_cast<const hkHalf*>(&header[2])->getReal();
 		}
 		else
 		{
-			radius = m_convexRadius;
+			convexRadius = m_convexRadius;
 		}
 
 		hkAabb aabb;
@@ -8892,56 +8892,56 @@ hknpConvexShape* hknpCompressedMeshShapeInternals::decodeCustomPrimitive(hknpCom
 
 		const hkUint16 info = decoder.getCustomPrimitive(primitiveIndex)[0];
 		int numVertices = info >> 8;
-		const int shapeType = info & 0xf;
-		int numAllocatedVertices = HK_NEXT_MULTIPLE_OF(4, numVertices);
+		const int primitiveType = info & 0xf;
+		int numVerticesPadded = HK_NEXT_MULTIPLE_OF(4, numVertices);
 
 		hkcdVertex vertexBuffer[2];
-		hknpConvexShape* shape;
+		hknpConvexShape* convexShape;
 		hkcdVertex* vertices;
-		if (shapeType == 2)
+		if (primitiveType == 2)
 		{
-			hknpConvexShape* convex = new (buffer) hknpConvexShape(numAllocatedVertices, radius, sizeof(hknpConvexShape));
+			hknpConvexShape* convex = new (buffer) hknpConvexShape(numVerticesPadded, convexRadius, sizeof(hknpConvexShape));
 			convex->setMemorySizeAndFlags(0);
 			vertices = convex->getVertices();
-			shape = convex;
+			convexShape = convex;
 		}
 		else
 		{
-			radius = radius * scale(0);
-			shape = 0;
+			convexRadius = convexRadius * scale(0);
+			convexShape = 0;
 			vertices = vertexBuffer;
 		}
 
 		decoder.getCustomPrimitiveVertices(primitiveIndex, aabb, vertices, numVertices);
 
-		if (shapeType == 0)
+		if (primitiveType == 0)
 		{
-			hknpSphereShape* sphere = new (buffer) hknpSphereShape(vertices[0], radius);
+			hknpSphereShape* sphere = new (buffer) hknpSphereShape(vertices[0], convexRadius);
 			sphere->setMemorySizeAndFlags(0);
-			shape = sphere;
+			convexShape = sphere;
 		}
-		else if (shapeType == 1)
+		else if (primitiveType == 1)
 		{
-			hknpCapsuleShape* capsule = new (buffer) hknpCapsuleShape(vertices[0], vertices[1], radius);
+			hknpCapsuleShape* capsule = new (buffer) hknpCapsuleShape(vertices[0], vertices[1], convexRadius);
 			capsule->setMemorySizeAndFlags(0);
 			numVertices = 8;
-			numAllocatedVertices = numVertices;
-			shape = capsule;
+			numVerticesPadded = numVertices;
+			convexShape = capsule;
 		}
 
-		hkcdVertex* shapeVertices = shape->getVertices();
+		hkcdVertex* shapeVertices = convexShape->getVertices();
 		for (int i = 0; i < numVertices; ++i)
 		{
 			shapeVertices[i].mul(scale);
 			shapeVertices[i].setInt24W(i);
 		}
 		hkInt64 dst = numVertices;
-		for (int i = numVertices; i < numAllocatedVertices; ++i)
+		for (int i = numVertices; i < numVerticesPadded; ++i)
 		{
 			shapeVertices[dst] = shapeVertices[numVertices - 1];
 			dst++;
 		}
-		return shape;
+		return convexShape;
 	}
 }   // namespace ns_hknpCompressedMeshShapeInternals_decodeCustomPrimitive
 #pragma pop_macro("HKVOLATILE_SPECIAL_MEMBERS")

@@ -27,12 +27,12 @@ extern void TESRegionNoiseFunction_GetValue_float(void *owner, float x, float y,
                           bool second);
 // src: reasoned — normalizes a homogeneous point before forwarding its planar
 // coordinates.
-void ForwardNormalizedPoint(void *owner, const HomogeneousPoint *point,
-                            bool first, bool second) {
-  if (point->z != 0.0f) {
-    float inverse = real_3f800000 / point->z;
-    TESRegionNoiseFunction_GetValue_float(owner, inverse * point->x, inverse * point->y, first, second);
+void ForwardNormalizedPoint(void *owner, const HomogeneousPoint *arCheck,
+                            bool abInterp, bool abSmooth) {
+  if (arCheck->z != 0.0f) {
+    float inverse = real_3f800000 / arCheck->z;
+    TESRegionNoiseFunction_GetValue_float(owner, inverse * arCheck->x, inverse * arCheck->y, abInterp, abSmooth);
   } else {
-    TESRegionNoiseFunction_GetValue_float(owner, point->x, point->y, first, second);
+    TESRegionNoiseFunction_GetValue_float(owner, arCheck->x, arCheck->y, abInterp, abSmooth);
   }
 }

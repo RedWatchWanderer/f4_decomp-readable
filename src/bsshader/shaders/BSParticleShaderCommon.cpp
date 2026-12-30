@@ -17,9 +17,9 @@
 // @f4 0x14291ba80
 extern const char str_Add_your_constant_to_BSLightingShaderTec[];
 
-const char* BSParticleShaderTechniques_GetString(uint32_t index)
+const char* BSParticleShaderTechniques_GetString(uint32_t auiIndex)
 {
-    switch (index)
+    switch (auiIndex)
     {
     case 0: return "Particles";
     case 1: return "ParticlesGryColor";
@@ -48,9 +48,9 @@ extern const char str_Acceleration[];  // "Acceleration"
 extern const char str_Wind[];  // "Wind"
 
 // BSLightingShaderVertexConstants::GetString  // src: STRING "Add-your-constant-to-BSLightingShaderVertexConstants::GetString()"
-const char* BSLightingShaderVertexConstants_GetString(uint32_t index)
+const char* BSLightingShaderVertexConstants_GetString(uint32_t auiIndex)
 {
-    switch (index) {
+    switch (auiIndex) {
     case 0: return str_WorldViewProj;
     case 1: return str_fVars0;
     case 2: return str_fVars1;
@@ -72,9 +72,9 @@ const char* BSLightingShaderVertexConstants_GetString(uint32_t index)
 // src: reasoned name unknown; kept as the placeholder.
 // Maps a 13-value kind to a category: kind 0 -> 4, kinds 1-12 -> 1, anything else -> 0.
 
-uint32_t BSParticleShaderVertexConstants_GetSize(uint32_t kind)
+uint32_t BSParticleShaderVertexConstants_GetSize(uint32_t auiIndex)
 {
-    switch (kind)
+    switch (auiIndex)
     {
     case 0:
         return 4;
@@ -111,9 +111,9 @@ uint32_t BSParticleShaderVertexConstants_GetSize(uint32_t kind)
 // BSParticleShaderPixelConstants_GetString: returns the name of a shader constant by its index; an index without a name gets the text asking
 // for the constant to be added.
 
-const char* BSParticleShaderPixelConstants_GetString(uint32_t index)
+const char* BSParticleShaderPixelConstants_GetString(uint32_t auiIndex)
 {
-    switch (index)
+    switch (auiIndex)
     {
     case 0:
         return "ColorScale";
@@ -124,18 +124,18 @@ const char* BSParticleShaderPixelConstants_GetString(uint32_t index)
 
 // @f4 0x14291bc60
 // Returns 1 when the given value is zero, 0 otherwise.
-int BSParticleShaderPixelConstants_GetSize(int value)
+int BSParticleShaderPixelConstants_GetSize(int auiIndex)
 {
-    return value == 0;
+    return auiIndex == 0;
 }
 
 // @f4 0x14291bc70
 extern const char str_Add_your_constant_to_BSLightingShaderSam[];
 
 // The name of texture slot index (0 "SourceTexture", 1 "GrayscaleTexture").
-const char* BSParticleShaderSamplers_GetString(uint32_t index)
+const char* BSParticleShaderSamplers_GetString(uint32_t auiIndex)
 {
-    switch (index) {
+    switch (auiIndex) {
     case 0:
         return "SourceTexture";
     case 1:
@@ -157,46 +157,46 @@ struct ShaderMacro
 
 // Fills the defines of one shader variant (1 to 5) and ends the list with an empty entry; returns the list.
 // Fills the defines of one shader variant (1 to 5) and ends the list with an empty entry; returns the list.
-ShaderMacro* BSParticleShaderMacros_Get(unsigned int a_variant, ShaderMacro* a_defines)
+ShaderMacro* BSParticleShaderMacros_Get(unsigned int auiTechniqueID, ShaderMacro* apMacros)
 {
 	unsigned int count = 0;
-	switch (a_variant)
+	switch (auiTechniqueID)
 	{
 	case 1:
 		count = 1;
-		a_defines[0].m_name = "GRAYSCALE_TO_COLOR";
-		a_defines[0].m_definition = "";
+		apMacros[0].m_name = "GRAYSCALE_TO_COLOR";
+		apMacros[0].m_definition = "";
 		break;
 	case 2:
 		count = 1;
-		a_defines[0].m_name = "GRAYSCALE_TO_ALPHA";
-		a_defines[0].m_definition = "";
+		apMacros[0].m_name = "GRAYSCALE_TO_ALPHA";
+		apMacros[0].m_definition = "";
 		break;
 	case 3:
-		a_defines[count].m_name = "GRAYSCALE_TO_COLOR";
-		a_defines[count++].m_definition = "";
-		a_defines[count].m_name = "GRAYSCALE_TO_ALPHA";
-		a_defines[count++].m_definition = "";
+		apMacros[count].m_name = "GRAYSCALE_TO_COLOR";
+		apMacros[count++].m_definition = "";
+		apMacros[count].m_name = "GRAYSCALE_TO_ALPHA";
+		apMacros[count++].m_definition = "";
 		break;
 	case 4:
-		a_defines[count++] = ShaderMacro("ENVCUBE", "");
-		a_defines[count++] = ShaderMacro("SNOW", "");
+		apMacros[count++] = ShaderMacro("ENVCUBE", "");
+		apMacros[count++] = ShaderMacro("SNOW", "");
 		break;
 	case 5:
-		a_defines[count++] = ShaderMacro("ENVCUBE", "");
-		a_defines[count++] = ShaderMacro("RAIN", "");
+		apMacros[count++] = ShaderMacro("ENVCUBE", "");
+		apMacros[count++] = ShaderMacro("RAIN", "");
 		break;
 	}
-	a_defines[count].m_name = 0;
-	a_defines[count].m_definition = 0;
-	return a_defines;
+	apMacros[count].m_name = 0;
+	apMacros[count].m_definition = 0;
+	return apMacros;
 }
 
 // @f4 0x14291bdb0
-uint32_t BSParticleShaderMacros_GetVertexShaderID(uint32_t value)
+uint32_t BSParticleShaderMacros_GetVertexShaderID(uint32_t auiID)
 {
-    uint32_t result = value;
-    if (value - 1 <= 2)
+    uint32_t result = auiID;
+    if (auiID - 1 <= 2)
     {
         result = 0;
     }
@@ -205,7 +205,7 @@ uint32_t BSParticleShaderMacros_GetVertexShaderID(uint32_t value)
 
 // @f4 0x14291bdd0
 // Returns argument 1 unchanged.
-int BSParticleShaderMacros_GetPixelShaderID(unsigned int value) { return value; }
+int BSParticleShaderMacros_GetPixelShaderID(unsigned int auiID) { return auiID; }
 
 // @f4 0x14291bde0
 // mov eax, 7. // src: reasoned name

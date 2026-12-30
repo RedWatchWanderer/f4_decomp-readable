@@ -66,11 +66,11 @@ public:
     int value;      // 0x18
 };
 
-NiIntegerExtraData* NiIntegerExtraData::NiIntegerExtraData_CreateClone(NiCloningProcess& cloning)
+NiIntegerExtraData* NiIntegerExtraData::NiIntegerExtraData_CreateClone(NiCloningProcess& kCloning)
 {
     ScopedMemoryContext_141bb5460 context(0x3c);
     NiIntegerExtraData* clone = new NiIntegerExtraData;
-    NiExtraData_CopyMembers(clone, cloning);
+    NiExtraData_CopyMembers(clone, kCloning);
     clone->value = value;
     return clone;
 }
@@ -96,11 +96,11 @@ struct Arg1
 
 void NiExtraData_CopyMembers();
 
-void NiIntegerExtraData::CopyMembers(Arg1* apArg1)
+void NiIntegerExtraData::CopyMembers(Arg1* pDest)
 {
 	NiExtraData_CopyMembers();
 	unsigned int u182 = m_iValue;
-	apArg1->u18 = u182;
+	pDest->u18 = u182;
 }
 }   // namespace ns_NiIntegerExtraData_CopyMembers
 
@@ -254,10 +254,10 @@ public:
 };
 
 // Loads the base data and then the integer from the stream.
-void NiIntegerExtraData::NiIntegerExtraData_LoadBinary(NiStream& stream) throw()
+void NiIntegerExtraData::NiIntegerExtraData_LoadBinary(NiStream& kStream) throw()
 {
-    NiExtraData::LoadBinary(stream);
-    NiBinaryStream* reader = stream.binary;
+    NiExtraData::LoadBinary(kStream);
+    NiBinaryStream* reader = kStream.binary;
     reader->bytesRead += reader->Read(&value, 4);
 }
 }   // namespace ns_NiIntegerExtraData_LoadBinary
@@ -318,11 +318,11 @@ public:
     uint32_t integerData;   // 018
 };
 
-bool NiIntegerExtraData::NiIntegerExtraData_IsEqual(NiObject* object)
+bool NiIntegerExtraData::NiIntegerExtraData_IsEqual(NiObject* pObject)
 {
-    if (!object)
+    if (!pObject)
         return false;
-    if (integerData != static_cast<NiIntegerExtraData*>(object)->integerData)
+    if (integerData != static_cast<NiIntegerExtraData*>(pObject)->integerData)
         return false;
     return true;
 }

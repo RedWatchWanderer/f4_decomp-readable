@@ -348,72 +348,72 @@ public:
 };
 
 // src: RTTI (TESShout vtable slot 9 = TESForm::Load in the modding community's TESForm layout)
-bool TESShout::Load(TESFile* file)
+bool TESShout::Load(TESFile* apFile)
 {
-    if (file->GetTESForm() != 0x7b)
+    if (apFile->GetTESForm() != 0x7b)
         return false;
-    LoadForm(file);
+    LoadForm(apFile);
     uint32_t variation = 0;
-    ChunkID chunk = file->TESFile_GetTESChunk();
+    ChunkID chunk = apFile->TESFile_GetTESChunk();
     while (chunk) {
         switch (chunk) {
         case CHUNK_OBND:
-            LoadBoundData(file);
+            LoadBoundData(apFile);
             break;
         case CHUNK_EDID: {
             FormTypeScope scope(0x62);
             ScrapBuffer buffer;
-            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(file->m_chunkSize, 8);
+            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_chunkSize, 8);
             char* editorID = buffer.m_data;
-            file->TESFile_GetChunkData_uint(editorID, file->m_chunkSize);
+            apFile->TESFile_GetChunkData_uint(editorID, apFile->m_chunkSize);
             SetFormEditorID(editorID);
             buffer.MemoryManager_AutoScrapBuffer_dtor();
             scope.Restore();
             break;
         }
         case CHUNK_VMAD:
-            LoadVMData(file);
+            LoadVMData(apFile);
             break;
         case CHUNK_OBTE:
         case CHUNK_OBLT:
         case CHUNK_OBML: {
             BGSObjectTemplate* objectTemplate = GetObjectTemplate();
             if (objectTemplate)
-                objectTemplate->BGSMod_Template_Items_Load(file);
+                objectTemplate->BGSMod_Template_Items_Load(apFile);
             break;
         }
         case CHUNK_FULL:
-            static_cast<TESFullName*>(this)->LoadFullNameChunk(file);
+            static_cast<TESFullName*>(this)->LoadFullNameChunk(apFile);
             break;
         case CHUNK_MDOB: {
-            uint32_t formID = 0;
-            file->TESFile_GetChunkData_uint(&formID, 4);
-            m_menuDisplayObject = (TESBoundObject*)(uintptr_t)formID;
+            uint32_t uitempint = 0;
+            apFile->TESFile_GetChunkData_uint(&uitempint, 4);
+            m_menuDisplayObject = (TESBoundObject*)(uintptr_t)uitempint;
             break;
         }
         case CHUNK_ETYP: {
-            uint32_t formID = 0;
-            file->TESFile_GetChunkData_uint(&formID, 4);
-            SetEquipSlot((BGSEquipSlot*)(uintptr_t)formID);
+            uint32_t uitempint = 0;
+            apFile->TESFile_GetChunkData_uint(&uitempint, 4);
+            SetEquipSlot((BGSEquipSlot*)(uintptr_t)uitempint);
             break;
         }
         case CHUNK_DESC:
-            static_cast<TESDescription*>(this)->LoadDescriptionData(file);
+            static_cast<TESDescription*>(this)->LoadDescriptionData(apFile);
             break;
         case CHUNK_SNAM:
-            TESFile_GetChunkDataStructStream_TESShout_Variation(file, &m_variations[variation]);
+            TESFile_GetChunkDataStructStream_TESShout_Variation(apFile, &m_variations[variation]);
             ++variation;
             break;
         case CHUNK_STCP:
-            LoadSoundTagComponent(file);
+            LoadSoundTagComponent(apFile);
             break;
         case CHUNK_PTRN:
-            LoadPreviewTransform(file);
+            LoadPreviewTransform(apFile);
             break;
         }
-        if (!file->NextChunk())
+        if (!apFile->NextChunk())
             break;
-        chunk = file->TESFile_GetTESChunk();
+        chunk = apFile->TESFile_GetTESChunk();
     }
     return true;
 }
@@ -715,11 +715,11 @@ public:
 };
 
 // src: PC_PDB_2019 0x140558a80
-bool TESShout::BuildWordDisplayString(char* buffer, uint32_t bufferSize)
+bool TESShout::BuildWordDisplayString(char* apDisplayString, uint32_t uiLength)
 {
     bool result = false;
     bool needSeparator = false;
-    buffer[0] = 0;
+    apDisplayString[0] = 0;
 
     int wordCount = 0;
     for (int64_t i = 0; i < 3; ++i)
@@ -733,14 +733,14 @@ bool TESShout::BuildWordDisplayString(char* buffer, uint32_t bufferSize)
     for (int i = 0; i <= wordCount - 1; ++i)
     {
         if (needSeparator)
-            strcat_s(buffer, bufferSize, " ");
+            strcat_s(apDisplayString, uiLength, " ");
         TESWordOfPower* word = variations[i].word;
         if (word)
         {
             const char* name = word->fullName.QString();
             if (name)
             {
-                strcat_s(buffer, bufferSize, name);
+                strcat_s(apDisplayString, uiLength, name);
                 needSeparator = true;
                 result = true;
             }
@@ -979,10 +979,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool TESShout_lambda_8eecd80f_operator_call(const uint32_t& key, void* const& item)
+bool TESShout_lambda_8eecd80f_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -1005,9 +1005,9 @@ namespace ns_TESShout_lambda_641f8fb8_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool TESShout_lambda_641f8fb8_operator_call(void*, void* entry)
+bool TESShout_lambda_641f8fb8_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_TESShout_lambda_641f8fb8_operator_call
@@ -1040,8 +1040,8 @@ extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record* record);
 
-bool TESShout_lambda_dd80361e_operator_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
+bool TESShout_lambda_dd80361e_operator_call(void* unused, Record** aHandle) {
+    Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
@@ -1059,10 +1059,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool TESShout_lambda_dd80361e_helper_func_cdecl(ManagedObject* const& object)
+bool TESShout_lambda_dd80361e_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -1112,13 +1112,13 @@ struct BGSEquipSlot {
 };
 
 // Checks each child recursively until one returns something other than 1.
-uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_3f69ae31_lambda_b926c904(BGSEquipSlot* list, void* arg, Key** keyRef)
+uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_3f69ae31_lambda_b926c904(BGSEquipSlot* list, void* arCheckSlotFunctor, Key** arFunctor)
 {
     if (list->ParentSlotA.base.size != 0) {
         if (list->IsNotFlagged()) {
             uint32_t result = 1;
             for (BGSEquipSlot* item : list->ParentSlotA) {
-                result = BGSEquipSlot_ForEachBaseSlot_lambda_3f69ae31_lambda_b926c904(item, arg, keyRef);
+                result = BGSEquipSlot_ForEachBaseSlot_lambda_3f69ae31_lambda_b926c904(item, arCheckSlotFunctor, arFunctor);
                 if (result != 1)
                     break;
             }
@@ -1126,7 +1126,7 @@ uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_3f69ae31_lambda_b926c904(BGSEquipSl
         }
         return 1;
     }
-    return list->pConditionActorValue != *reinterpret_cast<Key**>(*keyRef);
+    return list->pConditionActorValue != *reinterpret_cast<Key**>(*arFunctor);
 }
 }   // namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_3f69ae31_lambda_b926c904
 
@@ -1173,7 +1173,7 @@ static inline void ReadBytes(ScratchBuffer& self, void* dest, uint32_t size)
         out[i] = *self.pos++;
 }
 
-bool TESFile_GetChunkDataStructStream_TESShout_Variation(TESFile* stream, Variation* entry)
+bool TESFile_GetChunkDataStructStream_TESShout_Variation(TESFile* stream, Variation* aStruct)
 {
     ScratchBuffer scratch;
     scratch.size = stream->m_actualChunkSize;
@@ -1188,9 +1188,9 @@ bool TESFile_GetChunkDataStructStream_TESShout_Variation(TESFile* stream, Variat
         uint32_t second = 0;
         ReadBytes(scratch, &first, 4);
         ReadBytes(scratch, &second, 4);
-        ReadBytes(scratch, entry->field10, 4);
-        entry->pWord = first;
-        entry->pSpell = second;
+        ReadBytes(scratch, aStruct->field10, 4);
+        aStruct->pWord = first;
+        aStruct->pSpell = second;
     }
 
     BSStreamer_ScrapAllocator_Free(&scratch);

@@ -181,11 +181,11 @@ void hkbCharacterControllerDriver::postPhysics(float timestep, const hkbContext 
   const hkbFootIkDriver *footIk = context.m_character->m_footIkDriver;
   float feedback = footIk ? footIk->getWorldFromModelFeedback() : 0.0f;
   m_verticalDisplacement += feedback;
-  hkVector4f actualPosition;
-  m_controller->getPosition(actualPosition);
+  hkVector4f position;
+  m_controller->getPosition(position);
   hkVector4f &worldFromModel = *reinterpret_cast<hkVector4f *>(inOut.accessData(0));
   hkbCharacterControllerDriverUtils::updateWorldFromModelPosition(
-      worldUp, actualPosition, m_expectedPosition, controlData, m_verticalDisplacement,
+      worldUp, position, m_expectedPosition, controlData, m_verticalDisplacement,
       m_horizontalDisplacement, worldFromModel);
   hkVector4f down;
   down.setNeg<4>(worldUp);

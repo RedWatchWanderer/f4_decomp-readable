@@ -15,9 +15,9 @@
 
 bool NiPSysVolumeEmitter_IsEqual(NiPSysBoxEmitter* self, NiPSysBoxEmitter* other);
 
-bool NiPSysBoxEmitter_IsEqual(NiPSysBoxEmitter* self, NiPSysBoxEmitter* other)
+bool NiPSysBoxEmitter_IsEqual(NiPSysBoxEmitter* self, NiPSysBoxEmitter* pkObject)
 {
-	return NiPSysVolumeEmitter_IsEqual(self, other) && self->m_fEmitterWidth == other->m_fEmitterWidth && self->m_fEmitterHeight == other->m_fEmitterHeight && self->m_fEmitterDepth == other->m_fEmitterDepth;
+	return NiPSysVolumeEmitter_IsEqual(self, pkObject) && self->m_fEmitterWidth == pkObject->m_fEmitterWidth && self->m_fEmitterHeight == pkObject->m_fEmitterHeight && self->m_fEmitterDepth == pkObject->m_fEmitterDepth;
 }
 
 // @f4 0x142af3080

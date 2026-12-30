@@ -98,9 +98,9 @@ struct Entry {
 
 // Allocates an entry array with every value initialised to -1.
 // src: reasoned name
-Entry* NiStepFloatKey_CreateArray(uint32_t count)
+Entry* NiStepFloatKey_CreateArray(uint32_t uiNumKeys)
 {
-    return new Entry[count];
+    return new Entry[uiNumKeys];
 }
 }   // namespace ns_NiStepFloatKey_CreateArray
 

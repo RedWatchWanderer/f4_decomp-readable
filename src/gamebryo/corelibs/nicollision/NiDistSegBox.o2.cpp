@@ -22,25 +22,25 @@ void Face_NiDistSegBox(Shape* self, uint32_t i, uint32_t j, uint32_t k,
                    const Vec3* point, const Vec3* dir, Vec3* rel,
                    void* a, void* b);
 
-void Shape::CaseNoZeros(const Vec3* point, const Vec3* dir, void* a, void* b)
+void Shape::CaseNoZeros(const Vec3* rkPnt, const Vec3* rkDir, void* fLParam, void* rfSqrDistance)
 {
-    Vec3 v;
-    v.x = point->x - origin.x;
-    v.y = point->y - origin.y;
-    v.z = point->z - origin.z;
-    if (dir->y * v.x >= dir->x * v.y)
+    Vec3 kPmE;
+    kPmE.x = rkPnt->x - origin.x;
+    kPmE.y = rkPnt->y - origin.y;
+    kPmE.z = rkPnt->z - origin.z;
+    if (rkDir->y * kPmE.x >= rkDir->x * kPmE.y)
     {
-        if (v.x * dir->z >= dir->x * v.z)
-            Face_NiDistSegBox(this, 0, 1, 2, point, dir, &v, a, b);
+        if (kPmE.x * rkDir->z >= rkDir->x * kPmE.z)
+            Face_NiDistSegBox(this, 0, 1, 2, rkPnt, rkDir, &kPmE, fLParam, rfSqrDistance);
         else
-            Face_NiDistSegBox(this, 2, 0, 1, point, dir, &v, a, b);
+            Face_NiDistSegBox(this, 2, 0, 1, rkPnt, rkDir, &kPmE, fLParam, rfSqrDistance);
     }
     else
     {
-        if (v.y * dir->z >= dir->y * v.z)
-            Face_NiDistSegBox(this, 1, 2, 0, point, dir, &v, a, b);
+        if (kPmE.y * rkDir->z >= rkDir->y * kPmE.z)
+            Face_NiDistSegBox(this, 1, 2, 0, rkPnt, rkDir, &kPmE, fLParam, rfSqrDistance);
         else
-            Face_NiDistSegBox(this, 2, 0, 1, point, dir, &v, a, b);
+            Face_NiDistSegBox(this, 2, 0, 1, rkPnt, rkDir, &kPmE, fLParam, rfSqrDistance);
     }
 }
 

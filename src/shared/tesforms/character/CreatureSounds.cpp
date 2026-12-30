@@ -152,11 +152,11 @@ struct TESForm;       // the form whose file those ids are resolved against; not
 // through it, once per entry.
 bool BSTArray_CREATURE_SOUND_BSTArrayHeapAllocator_ForEach_lambda_4031924e(FormIdArray* owner, TESForm** const& formSlot);
 
-void CreatureSounds_InitCreatureSounds(FormIdArray* owner, TESForm* form)
+void CreatureSounds_InitCreatureSounds(FormIdArray* owner, TESForm* apOwner)
 {
-    if (form)
+    if (apOwner)
     {
-        BSTArray_CREATURE_SOUND_BSTArrayHeapAllocator_ForEach_lambda_4031924e(owner, &form);
+        BSTArray_CREATURE_SOUND_BSTArrayHeapAllocator_ForEach_lambda_4031924e(owner, &apOwner);
     }
 }
 }   // namespace ns_CreatureSounds_InitCreatureSounds
@@ -174,15 +174,15 @@ struct CreatureSounds {
     uint8_t StopLoopWhenUnconscious;
 };
 
-extern "C" void CreatureSounds_Copy(CreatureSounds* self, CreatureSounds* other)
+extern "C" void CreatureSounds_Copy(CreatureSounds* self, CreatureSounds* apCopy)
 {
     if (self->ConsciousLoopsA_pBuffer != nullptr) {
         reinterpret_cast<BSTArrayHeapAllocator*>(self)->Deallocate();
         self->ConsciousLoopsA_iSize = 0;
     }
-    if (other != nullptr) {
-        BSTArray_CopyTo_CREATURE_SOUND(other, self);
-        self->StopLoopWhenUnconscious = other->StopLoopWhenUnconscious;
+    if (apCopy != nullptr) {
+        BSTArray_CopyTo_CREATURE_SOUND(apCopy, self);
+        self->StopLoopWhenUnconscious = apCopy->StopLoopWhenUnconscious;
     }
 }
 }   // namespace ns_CreatureSounds_Copy
@@ -335,9 +335,9 @@ namespace ns_CreatureSounds_lambda_a9248766_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool CreatureSounds_lambda_a9248766_operator_call(void*, void* entry)
+bool CreatureSounds_lambda_a9248766_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_CreatureSounds_lambda_a9248766_operator_call
@@ -349,9 +349,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool CreatureSounds_lambda_a9248766_helper_func_cdecl(void* const& item)
+bool CreatureSounds_lambda_a9248766_helper_func_cdecl(void* const& aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_CreatureSounds_lambda_a9248766_helper_func_cdecl
@@ -447,24 +447,24 @@ public:
 
 // Copies the items of source into target, reusing target's items first and adding the rest; false when target
 // cannot be grown.
-bool BSTArray_CopyTo_CREATURE_SOUND(const Unknown_Array* source, Unknown_Array* target)
+bool BSTArray_CopyTo_CREATURE_SOUND(const Unknown_Array* source, Unknown_Array* arDestArray)
 {
     bool result = true;
-    if (target->size >= source->size) {
+    if (arDestArray->size >= source->size) {
         uint32_t i = 0;
         for (auto& item : *source) {
-            target->Data()[i++] = item;
+            arDestArray->Data()[i++] = item;
         }
-        target->BSTArray_CREATURE_SOUND_BSTArrayHeapAllocator_SetSize(source->size);
-    } else if (target->capacity >= source->size || target->Reserve(source->size)) {
+        arDestArray->BSTArray_CREATURE_SOUND_BSTArrayHeapAllocator_SetSize(source->size);
+    } else if (arDestArray->capacity >= source->size || arDestArray->Reserve(source->size)) {
         uint32_t i = 0;
-        uint32_t count = target->size;
+        uint32_t count = arDestArray->size;
         for (auto& item : *source) {
             if (i < count) {
-                target->Data()[i] = item;
+                arDestArray->Data()[i] = item;
                 ++i;
             } else {
-                target->Add(item);
+                arDestArray->Add(item);
             }
         }
     } else {
@@ -510,16 +510,16 @@ struct KeywordEntryArray {
 };
 
 // Resolves the stored form IDs after load.
-uint32_t KeywordEntryArray::BSTArray_CREATURE_SOUND_BSTArrayHeapAllocator_ForEach_lambda_4031924e(LoadContext** context) {
+uint32_t KeywordEntryArray::BSTArray_CREATURE_SOUND_BSTArrayHeapAllocator_ForEach_lambda_4031924e(LoadContext** functor) {
     for (KeywordEntry* it = begin(), *last = end(); it != last; ++it) {
         uint32_t id = 0;
-        TESForm* owner = (*context)->owner;
+        TESForm* owner = (*functor)->owner;
         id = it->formID;
         if (id && owner) {
             TESForm::AddCompileIndex(id, owner->GetFile(-1));
             it->form = BGSAudio_GetSoundDescriptor_uint(id);
         }
-        owner = (*context)->owner;
+        owner = (*functor)->owner;
         id = it->keywordID;
         if (id && owner) {
             TESForm::AddCompileIndex(id, owner->GetFile(-1));
@@ -540,12 +540,12 @@ struct PairEntryArray : BSTArrayHeapAllocator, BSTArrayBase
 };
 
 // Appends a copy of the element and hands back its index, or -1 when the array could not grow.
-uint32_t BSTArray_CREATURE_SOUND_BSTArrayHeapAllocator_Add(PairEntryArray* array, const CREATURE_SOUND& value)
+uint32_t BSTArray_CREATURE_SOUND_BSTArrayHeapAllocator_Add(PairEntryArray* array, const CREATURE_SOUND& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
-    const uint32_t index = array->AddUninitialized(allocator, array->capacity, sizeof(value));
+    const uint32_t index = array->AddUninitialized(allocator, array->capacity, sizeof(aValue));
     if (index != uint32_t(-1))
-        ::new (static_cast<CREATURE_SOUND*>(array->data) + index) CREATURE_SOUND(value);
+        ::new (static_cast<CREATURE_SOUND*>(array->data) + index) CREATURE_SOUND(aValue);
     return index;
 }
 }   // namespace ns_BSTArray_CREATURE_SOUND_BSTArrayHeapAllocator_Add
@@ -578,10 +578,10 @@ struct CREATURE_SOUNDArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void CREATURE_SOUNDArray::Clear(bool freeMemory)
+void CREATURE_SOUNDArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -600,11 +600,11 @@ public:
 void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
 
 // Resizes to the count, growing through the allocator.
-void Array::BSTArray_CREATURE_SOUND_BSTArrayHeapAllocator_SetAllocSize(uint32_t count)
+void Array::BSTArray_CREATURE_SOUND_BSTArrayHeapAllocator_SetAllocSize(uint32_t aiAllocSize)
 {
     uint32_t oldCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, count, 16);
+    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 16);
 }
 }   // namespace ns_BSTArray_CREATURE_SOUND_BSTArrayHeapAllocator_SetAllocSize
 

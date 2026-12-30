@@ -34,7 +34,7 @@ struct BGSSaveLoadFile {
 
 Object* BSFile_ctor_char(void* memory, Source* source, uint32_t flag, uint64_t extra, bool last);
 
-BGSSaveLoadFile* BGSSaveLoadFile_ctor(BGSSaveLoadFile* holder, Source* source, bool flag, uint32_t extra)
+BGSSaveLoadFile* BGSSaveLoadFile_ctor(BGSSaveLoadFile* holder, Source* apFileName, bool abWrite, uint32_t aiBufferSize)
 {
     holder->pFile = 0;
     holder->unk110 = 0;
@@ -43,7 +43,7 @@ BGSSaveLoadFile* BGSSaveLoadFile_ctor(BGSSaveLoadFile* holder, Source* source, b
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x1b0, 0, false);
-        holder->pFile = memory ? BSFile_ctor_char(memory, source, flag != 0, extra, false) : 0;
+        holder->pFile = memory ? BSFile_ctor_char(memory, apFileName, abWrite != 0, aiBufferSize, false) : 0;
     }
     return holder;
 }
@@ -221,15 +221,15 @@ public:
 extern Type* pSaveLoadManager;
 extern unsigned int NiFile_ms_iSeekSet;
 
-void BGSSaveLoadFile::SeekSet(int auiArg1)
+void BGSSaveLoadFile::SeekSet(int aiPosition)
 {
 	Type* v0 = pSaveLoadManager;
 	if (pSaveLoadManager->u3c)
 	{
-	iSimulatedFilePosition = (unsigned int)auiArg1;
+	iSimulatedFilePosition = (unsigned int)aiPosition;
 	return;
 	}
-	pFile->V7((int)((unsigned int)auiArg1), NiFile_ms_iSeekSet);
+	pFile->V7((int)((unsigned int)aiPosition), NiFile_ms_iSeekSet);
 }
 }   // namespace ns_BGSSaveLoadFile_SeekSet
 
@@ -271,15 +271,15 @@ public:
 extern Type* pSaveLoadManager;
 extern unsigned int NiFile_ms_iSeekCur;
 
-void BGSSaveLoadFile::SeekCurrent(int auiArg1)
+void BGSSaveLoadFile::SeekCurrent(int aiPosition)
 {
 	Type* v0 = pSaveLoadManager;
 	if (pSaveLoadManager->u3c)
 	{
-	iSimulatedFilePosition = iSimulatedFilePosition + (unsigned int)auiArg1;
+	iSimulatedFilePosition = iSimulatedFilePosition + (unsigned int)aiPosition;
 	return;
 	}
-	pFile->V7((int)((unsigned int)auiArg1), NiFile_ms_iSeekCur);
+	pFile->V7((int)((unsigned int)aiPosition), NiFile_ms_iSeekCur);
 }
 }   // namespace ns_BGSSaveLoadFile_SeekCurrent
 
@@ -642,10 +642,10 @@ void BGSSaveLoadFileEntry_LoadData_BGSSaveLoadFile(BGSSaveLoadFileEntry* request
 void BGSSaveLoadHeader_LoadScreenshot(Target* target, Entry* entry, uint32_t a, uint32_t b, uint32_t c, uint32_t mode, uint32_t d);
 void BGSSaveLoadManager_CloseSaveFile(Manager* manager, Entry* entry, uint32_t flags);
 
-void BGSSaveLoadFileEntry::GetScreenshot(uint32_t mode, Target* target, uint32_t last)
+void BGSSaveLoadFileEntry::GetScreenshot(uint32_t type, Target* aspTexture, uint32_t aeUsage)
 {
 	uint32_t a, b, c;
-	if (mode == 0) {
+	if (type == 0) {
 		a = iScreenshotOffset;
 		b = iScreenshotWidth;
 		c = iScreenshotHeight;
@@ -656,7 +656,7 @@ void BGSSaveLoadFileEntry::GetScreenshot(uint32_t mode, Target* target, uint32_t
 	if (entry) {
 		if (!bLoaded)
 			BGSSaveLoadFileEntry_LoadData_BGSSaveLoadFile(this, entry);
-		BGSSaveLoadHeader_LoadScreenshot(target, entry, a, b, c, mode, last);
+		BGSSaveLoadHeader_LoadScreenshot(aspTexture, entry, a, b, c, type, aeUsage);
 		BGSSaveLoadManager_CloseSaveFile(pSaveLoadManager, entry, 0);
 	}
 }
@@ -675,10 +675,10 @@ struct BGSSaveLoadFileEntry
 
 void BGSSaveLoadFileEntry_LoadData();
 
-unsigned int BGSSaveLoadFileEntry::GetScreenshotHeight(unsigned int auiArg1)
+unsigned int BGSSaveLoadFileEntry::GetScreenshotHeight(unsigned int type)
 {
 	BGSSaveLoadFileEntry_LoadData();
-	if (!(unsigned int)auiArg1)
+	if (!(unsigned int)type)
 	{
 	return iScreenshotHeight;
 	}
@@ -696,12 +696,12 @@ struct BGSSaveLoadFileEntry {
     uint32_t SaveTime_dwHighDateTime;
 };
 
-extern "C" void BGSSaveLoadFileEntry_GetSaveCreationFileTime(BGSSaveLoadFileEntry* self, uint64_t* out)
+extern "C" void BGSSaveLoadFileEntry_GetSaveCreationFileTime(BGSSaveLoadFileEntry* self, uint64_t* arFileTime)
 {
     if (self->SaveTime_dwHighDateTime == 0 && self->SaveTime_dwLowDateTime == 0) {
         BGSSaveLoadFileEntry_LoadData(self);
     }
-    *out = *reinterpret_cast<uint64_t*>(&self->SaveTime_dwLowDateTime);
+    *arFileTime = *reinterpret_cast<uint64_t*>(&self->SaveTime_dwLowDateTime);
 }
 }   // namespace ns_BGSSaveLoadFileEntry_GetSaveCreationFileTime
 
@@ -748,22 +748,22 @@ void BGSSaveLoadFileEntry::CalculateFileTime()
     if (FileTime.halves.high != 0 || FileTime.halves.low != 0)
         return;
 
-    BSSystemFile result;
-    Info extracted;
-    WorkBuffer work;
+    BSSystemFile infofile;
+    Info info;
+    WorkBuffer pfullFileName;
 
-    BGSSaveLoadManager_GetFullPath((*&pSaveLoadManager), pFileName, &work, 0);
-    BSSystemFile_ctor_char(&result, &work, 0, 0, 0, 0, 0);
+    BGSSaveLoadManager_GetFullPath((*&pSaveLoadManager), pFileName, &pfullFileName, 0);
+    BSSystemFile_ctor_char(&infofile, &pfullFileName, 0, 0, 0, 0, 0);
 
-    if ((result.uiFlags & 0x3fffffff) == 0)
+    if ((infofile.uiFlags & 0x3fffffff) == 0)
     {
-        uint32_t code = BSSystemFile_DoGetInfo(&result, &extracted);
-        result.uiFlags = (result.uiFlags & 0x80000000u) | code;
+        uint32_t code = BSSystemFile_DoGetInfo(&infofile, &info);
+        infofile.uiFlags = (infofile.uiFlags & 0x80000000u) | code;
         if (code == 0)
-            FileTime.full = extracted.ModifyTime;
+            FileTime.full = info.ModifyTime;
     }
 
-    BSSystemFile_dtor(&result);
+    BSSystemFile_dtor(&infofile);
 }
 }   // namespace ns_BGSSaveLoadFileEntry_CalculateFileTime
 
@@ -949,9 +949,9 @@ struct BGSSaveLoadFileEntry {
     uint8_t bLoaded;
 };
 
-extern "C" void BGSSaveLoadFileEntry_LoadData_BGSSaveLoadFile(BGSSaveLoadFileEntry* self, BGSSaveLoadFile* a)
+extern "C" void BGSSaveLoadFileEntry_LoadData_BGSSaveLoadFile(BGSSaveLoadFileEntry* self, BGSSaveLoadFile* apFile)
 {
-    BGSSaveLoadHeader_LoadHeaderData(a, self);
+    BGSSaveLoadHeader_LoadHeaderData(apFile, self);
     char* ptr = static_cast<char*>(self->pFileName);
     if (BGSSaveLoadManager_IsSaveFileNameCustom(pSaveLoadManager, ptr)) {
         void* rbx = self->pLocation;

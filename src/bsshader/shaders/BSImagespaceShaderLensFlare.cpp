@@ -785,9 +785,9 @@ namespace ns_BSImagespaceShaderLensFlare_lambda_5e9e5dc8_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool BSImagespaceShaderLensFlare_lambda_5e9e5dc8_operator_call(void*, void** handle)
+bool BSImagespaceShaderLensFlare_lambda_5e9e5dc8_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
     return true;
 }
 }   // namespace ns_BSImagespaceShaderLensFlare_lambda_5e9e5dc8_operator_call
@@ -797,9 +797,9 @@ namespace ns_BSImagespaceShaderLensFlare_lambda_5e9e5dc8_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool BSImagespaceShaderLensFlare_lambda_5e9e5dc8_helper_func_cdecl(void* apArg)
+bool BSImagespaceShaderLensFlare_lambda_5e9e5dc8_helper_func_cdecl(void* aHandle)
 {
-	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, apArg);
+	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
 	return true;
 }
 }   // namespace ns_BSImagespaceShaderLensFlare_lambda_5e9e5dc8_helper_func_cdecl

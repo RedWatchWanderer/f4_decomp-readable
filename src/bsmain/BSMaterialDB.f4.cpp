@@ -153,10 +153,10 @@ static inline void Help_1()
 void BSMaterialDB_InitSDM()
 {
     Scope scope(9);
-    void* root = 0;
+    void* proot = 0;
     Help_1();
-    BSResource_GetLocationRoot(&root, false);
-    BSTSingletonSDMBase_pinstanceS_BSMaterialDB->root = root;
+    BSResource_GetLocationRoot(&proot, false);
+    BSTSingletonSDMBase_pinstanceS_BSMaterialDB->root = proot;
     BSResource_RegisterDBForExtension(BSMaterialDB_MaterialIDBGSM_uiExt, BSTSingletonSDMBase_pinstanceS_BSMaterialDB);
     BSResource_RegisterDBForExtension(BSMaterialDB_MaterialIDBGEM_uiExt, BSTSingletonSDMBase_pinstanceS_BSMaterialDB);
 }
@@ -404,14 +404,14 @@ typedef BSQueuedResourceCollection<BSResource::EntryDB<BSMaterialDB::DBTraits>, 
 
 // src: PC_PDB_2019 0x141c9fe60
 template <>
-void BSTArray<TargetHE, BSTSmallArrayHeapAllocator<48> >::Clear(bool abDeallocate) {
+void BSTArray<TargetHE, BSTSmallArrayHeapAllocator<48> >::Clear(bool abFreeMemory) {
     if (GetData()) {
         uint32_t uiCount = uiSize;
         TargetHE* pData = static_cast<TargetHE*>(GetData());
         for (uint32_t i = 0; i < uiCount; ++i) {
             pData[i].~TargetHE();
         }
-        if (abDeallocate) {
+        if (abFreeMemory) {
             Deallocate();
         }
         uiSize = 0;
@@ -591,8 +591,8 @@ public:
 template <>
 void BSResource::EntryDBBase<BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>>::EmptyLoadQueue() {
     typedef EntryDBTraits<BSMaterialDB::DBTraits, EntryDB<BSMaterialDB::DBTraits>>::CArgs ArgsT;
-    ArgsT args;
-    while (EntryT* entry = streamer.PopBestRequest(args)) {
+    ArgsT cargs;
+    while (EntryT* entry = streamer.PopBestRequest(cargs)) {
         if (EntryDBBaseUtil::TryFailEntryAction(entry) == EntryDBBaseUtil::kAction1) {
             loadQueue.Push(entry);
         }
@@ -697,18 +697,18 @@ struct Streamer {
 
 // Pops the highest-priority stream request from the streamer queue.
 // src: PC_PDB_2019 0x141ca0ab0
-Entry* Streamer::PopBestRequest(CArgs* apArgs) {
+Entry* Streamer::PopBestRequest(CArgs* arArgsResult) {
     Entry* pResult = 0;
-    StreamRequest* pDeadHead = 0;
+    StreamRequest* pdead = 0;
 
-    BSResource_Streamer_ConsumeToSchedule_BSShaderData(this, &pDeadHead);
+    BSResource_Streamer_ConsumeToSchedule_BSShaderData(this, &pdead);
     do {
         {
             AutoLightLock guard(kLock);
-            StreamRequest* pReq = BSResource_Streamer_PruneHeadProcessed_BSShaderData(this, &pDeadHead);
+            StreamRequest* pReq = BSResource_Streamer_PruneHeadProcessed_BSShaderData(this, &pdead);
             if (pReq) {
                 pResult = pReq->pEntry;
-                *apArgs = aArgs[(uint32_t)(pReq - aRequests)];
+                *arArgsResult = aArgs[(uint32_t)(pReq - aRequests)];
                 pReq->pEntry = 0;
                 if (pReq == pBestNode) {
                     StreamRequest* right = pReq->pRight;
@@ -735,16 +735,16 @@ Entry* Streamer::PopBestRequest(CArgs* apArgs) {
                 BSTIntrusiveRBTree_Remove_BSShaderData(pReq);
                 StreamRequest** ppSlot = pReq->ppSlot;
                 *ppSlot = pSentinel;
-                StreamRequest* oldHead = pDeadHead;
+                StreamRequest* oldHead = pdead;
                 pReq->ppSlot = 0;
                 --uiActiveCount;
-                pDeadHead = pReq;
+                pdead = pReq;
                 pReq->pRight = oldHead;
             }
         }
-    } while (!pResult && BSResource_Streamer_ConsumeToSchedule_BSShaderData(this, &pDeadHead));
+    } while (!pResult && BSResource_Streamer_ConsumeToSchedule_BSShaderData(this, &pdead));
 
-    BSResource_Streamer_ReleaseRequestList_BSShaderData(this, pDeadHead);
+    BSResource_Streamer_ReleaseRequestList_BSShaderData(this, pdead);
     return pResult;
 }
 
@@ -818,17 +818,17 @@ private:
 };
 
 // src: PC_PDB_2019 0x141ca0c60
-bool EntryDBBase<MaterialTraits>::PopIfSameOrBetter(unsigned int priority, bool keepResource)
+bool EntryDBBase<MaterialTraits>::PopIfSameOrBetter(unsigned int aPriority, bool abSkipIfBusy)
 {
-    MaterialTraits::CArgs args;
-    MaterialEntry* entry = streamer.PopRequestIfSameOrBetter(priority, args);
+    MaterialTraits::CArgs cargs;
+    MaterialEntry* entry = streamer.PopRequestIfSameOrBetter(aPriority, cargs);
     bool popped = entry != nullptr;
-    if (popped && !LoadEntryFromQueue(entry, args, keepResource)) {
-        entry = streamer.PopRequestIfSameOrBetter(priority, args);
+    if (popped && !LoadEntryFromQueue(entry, cargs, abSkipIfBusy)) {
+        entry = streamer.PopRequestIfSameOrBetter(aPriority, cargs);
         while (entry) {
-            if (LoadEntryFromQueue(entry, args, keepResource))
+            if (LoadEntryFromQueue(entry, cargs, abSkipIfBusy))
                 break;
-            entry = streamer.PopRequestIfSameOrBetter(priority, args);
+            entry = streamer.PopRequestIfSameOrBetter(aPriority, cargs);
         }
     }
     return popped;
@@ -933,18 +933,18 @@ struct Streamer {
 
 // Pops the highest-priority stream request if its priority is at least as urgent as auiPriority.
 // src: PC_PDB_2019 0x141ca0d40
-Entry* Streamer::PopRequestIfSameOrBetter(uint32_t auiPriority, CArgs* apArgs) {
+Entry* Streamer::PopRequestIfSameOrBetter(uint32_t aPriority, CArgs* arArgsResult) {
     Entry* pResult = 0;
-    StreamRequest* pDeadHead = 0;
+    StreamRequest* pdead = 0;
 
-    BSResource_Streamer_ConsumeToSchedule_BSShaderData(this, &pDeadHead);
+    BSResource_Streamer_ConsumeToSchedule_BSShaderData(this, &pdead);
     do {
         {
             AutoLightLock guard(kLock);
-            StreamRequest* pReq = BSResource_Streamer_PruneHeadProcessed_BSShaderData(this, &pDeadHead);
-            if (pReq && (uint32_t)(pReq->uiKey >> 32) <= auiPriority) {
+            StreamRequest* pReq = BSResource_Streamer_PruneHeadProcessed_BSShaderData(this, &pdead);
+            if (pReq && (uint32_t)(pReq->uiKey >> 32) <= aPriority) {
                 pResult = pReq->pEntry;
-                *apArgs = aArgs[(uint32_t)(pReq - aRequests)];
+                *arArgsResult = aArgs[(uint32_t)(pReq - aRequests)];
                 pReq->pEntry = 0;
                 if (pReq == pBestNode) {
                     StreamRequest* right = pReq->pRight;
@@ -971,16 +971,16 @@ Entry* Streamer::PopRequestIfSameOrBetter(uint32_t auiPriority, CArgs* apArgs) {
                 BSTIntrusiveRBTree_Remove_BSShaderData(pReq);
                 StreamRequest** ppSlot = pReq->ppSlot;
                 *ppSlot = pSentinel;
-                StreamRequest* oldHead = pDeadHead;
+                StreamRequest* oldHead = pdead;
                 pReq->ppSlot = 0;
                 --uiActiveCount;
-                pDeadHead = pReq;
+                pdead = pReq;
                 pReq->pRight = oldHead;
             }
         }
-    } while (!pResult && BSResource_Streamer_ConsumeToSchedule_BSShaderData(this, &pDeadHead));
+    } while (!pResult && BSResource_Streamer_ConsumeToSchedule_BSShaderData(this, &pdead));
 
-    BSResource_Streamer_ReleaseRequestList_BSShaderData(this, pDeadHead);
+    BSResource_Streamer_ReleaseRequestList_BSShaderData(this, pdead);
     return pResult;
 }
 

@@ -402,7 +402,7 @@ inline void GameScript_GetFromMapCallAndClear_lambda_6ceeec5b(BSTHashMap<uint64_
 BSEventNotifyControl GameScript::CombatEventHandler::ProcessEvent(const TESMagicEffectApplyEvent& arEvt, BSTEventSource<TESMagicEffectApplyEvent>*) throw()
 {
     MemoryContextScope kContext(0x12);
-    EffectSetting* pEffect = 0;
+    EffectSetting* peffect = 0;
     uint32_t uiFormID = arEvt.uiMagicEffectFormID;
     TESObjectREFR* pTarget = arEvt.hTarget;
     TESObjectREFR* pCaster = arEvt.hCaster;
@@ -410,17 +410,17 @@ BSEventNotifyControl GameScript::CombatEventHandler::ProcessEvent(const TESMagic
     {
         TESForm* pForm = TESForm::GetFormByNumericID(uiFormID);
         if (pForm && pForm->cFormType == 0x15)
-            pEffect = (EffectSetting*)pForm;
+            peffect = (EffectSetting*)pForm;
     }
     BSScript::IObjectHandlePolicy& rPolicy = pVM->GetObjectHandlePolicy();
     uint64_t htargetHandle = rPolicy.GetHandleForObject(pTarget->cFormType, pTarget);
-    MagicEffectApplyLambda aliasFunctor(this, pTarget, pCaster, pEffect);
+    MagicEffectApplyLambda dispatchFunctor(this, pTarget, pCaster, peffect);
     BSAutoLock<BSSpinLock> kLock(MagicEffectApplyLock);
-    GameScript_GetFromMapCallAndClear_lambda_6ceeec5b(MagicEffectApplyEvents, htargetHandle, aliasFunctor);
+    GameScript_GetFromMapCallAndClear_lambda_6ceeec5b(MagicEffectApplyEvents, htargetHandle, dispatchFunctor);
     if (pTarget->HasAlias())
     {
-        DispatchAndClean<Internal::MagicEffectApplyRegistrationList> dispatchFunctor(rPolicy, MagicEffectApplyEvents, aliasFunctor);
-        pTarget->ForEachAlias(&dispatchFunctor);
+        DispatchAndClean<Internal::MagicEffectApplyRegistrationList> aliasFunctor(rPolicy, MagicEffectApplyEvents, dispatchFunctor);
+        pTarget->ForEachAlias(&aliasFunctor);
     }
     return BSEventNotifyControl_kContinue;
 }

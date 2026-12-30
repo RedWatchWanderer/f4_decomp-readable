@@ -677,13 +677,13 @@ bool PlayerTerminalEnterHandler::executeHandler(Actor& arActor, const BSFixedStr
     {
         BSPointerHandle<TESObjectREFR> curFur = arActor.QCurrentProcess() ? BSPointerHandle<TESObjectREFR>(arActor.QCurrentProcess()->GetCurrentFurniture())
                                                                               : BSPointerHandle<TESObjectREFR>(BSUntypedPointerHandle_21_5_hNull);
-        NiPointer<TESObjectREFR> spfurniture;
-        BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(curFur, spfurniture);
+        NiPointer<TESObjectREFR> spfurptr;
+        BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(curFur, spfurptr);
         const BSPointerHandle<TESObjectREFR> furHandle = arActor.QCurrentProcess() ? BSPointerHandle<TESObjectREFR>(arActor.QCurrentProcess()->GetCurrentFurniture())
                                                                                    : BSPointerHandle<TESObjectREFR>(BSUntypedPointerHandle_21_5_hNull);
-        NiPointer<TESObjectREFR> spfurptr = GetReference(furHandle);
-        if (&arActor == TESObjectREFR_pPlayerRefr && spfurptr && spfurptr->QBaseObject() && spfurptr->QBaseObject()->cFormType == 0x37)
-            static_cast<BGSTerminal*>(spfurptr->QBaseObject())->Show(spfurptr);
+        NiPointer<TESObjectREFR> spfurniture = GetReference(furHandle);
+        if (&arActor == TESObjectREFR_pPlayerRefr && spfurniture && spfurniture->QBaseObject() && spfurniture->QBaseObject()->cFormType == 0x37)
+            static_cast<BGSTerminal*>(spfurniture->QBaseObject())->Show(spfurniture);
     }
     return false;
 }
@@ -2502,16 +2502,16 @@ extern TESObjectREFR* pPlayer_2;
 extern int GetExtraDataStackCount(const void*);
 class AttachReferenceHandler { protected: virtual bool executeHandler(Actor&,const BSFixedString&); };
 // src: PC_PDB_2019 0x140f6ef40
-bool AttachReferenceHandler::executeHandler(Actor& actor,const BSFixedString&) {
-    AIProcess* process=*reinterpret_cast<AIProcess**>(reinterpret_cast<char*>(&actor)+0x300);
+bool AttachReferenceHandler::executeHandler(Actor& arActor,const BSFixedString&) {
+    AIProcess* process=*reinterpret_cast<AIProcess**>(reinterpret_cast<char*>(&arActor)+0x300);
     if (process && process->GetCurrentRetrieveTarget()) {
         TESForm* target=process->GetCurrentRetrieveTarget();
         TESObjectREFR* ref=target->methods->asReference(target);
         if (ref) {
             BGSKeyword* keyword=DogmeatCanNotCarryKeyword_pForm;
             BGSKeywordForm* keywords=BGSKeywordForm::GetFormAsKeywordForm(ref->Base());
-            BGSObjectInstance instance(ref,ref->Extras()->GetInstanceData());
-            if (pPlayer_2->HasInventoryItem(instance)) { process->SetCurrentRetrieveTarget(0,&actor); return true; }
+            BGSObjectInstance refInstance(ref,ref->Extras()->GetInstanceData());
+            if (pPlayer_2->HasInventoryItem(refInstance)) { process->SetCurrentRetrieveTarget(0,&arActor); return true; }
             if (keyword && keywords) {
                 TBO_InstanceData* data=ref->Extras()->GetInstanceData();
                 if (keywords->Keywords()->HasKeyword(keyword,data)) return true;
@@ -2521,14 +2521,14 @@ bool AttachReferenceHandler::executeHandler(Actor& actor,const BSFixedString&) {
                 int count=static_cast<short>(GetExtraDataStackCount(ref->Extras()));
                 if (model) {
                     TESBoundObject* base=ref->Base();
-                    actor.QueueAttachDogObject(static_cast<ENUM_FORM_ID>(reinterpret_cast<const unsigned char*>(base)[0x1a]),model,base);
+                    arActor.QueueAttachDogObject(static_cast<ENUM_FORM_ID>(reinterpret_cast<const unsigned char*>(base)[0x1a]),model,base);
                 }
-                ref->ActivateRef(&actor,0,count,false,false,false);
+                ref->ActivateRef(&arActor,0,count,false,false,false);
             }
             return true;
         }
     }
-    AttachReference::Event event={&actor};
+    AttachReference::Event event={&arActor};
     AttachReference::SendEvent(event);
     return true;
 }
@@ -3811,14 +3811,14 @@ struct TagScope {
 };
 
 // Visits each element of a locked list until a visit reports failure.
-void BSAnimationGraphManager::ForEachAnimationGraph(void* context)
+void BSAnimationGraphManager::ForEachAnimationGraph(void* arFunctor)
 {
     TagScope tag(0x73);
     {
         AutoLock guard(&lock);
         uint32_t result = 1;
         for (uint32_t index = 0; index < spGraphA.base.size && result == 1; ++index)
-            result = RagdollSystemUtils_GetRagdollPhysicsWorldFunctor_operator_call(context, &spGraphA.begin()[index]);
+            result = RagdollSystemUtils_GetRagdollPhysicsWorldFunctor_operator_call(arFunctor, &spGraphA.begin()[index]);
     }
 }
 }   // namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_GetRagdollPhysicsWorldFunctor
@@ -3988,14 +3988,14 @@ struct CombatEventSource
     BSSpinLock lock;
 };
 
-bool CombatEventSource::CombatEventSource_IsRegistered_CombatMotionStateChangeEvent(Argument* argument)
+bool CombatEventSource::CombatEventSource_IsRegistered_CombatMotionStateChangeEvent(Argument* arDelegate)
 {
     AutoLock guard(lock);
     bool result = false;
     uint32_t key = CombatEventT_CombatMotionStateChangeEvent_uiEventID;
     Value* value;
     if (table.GetAt(key, value))
-        result = IsInArray_CombatDelegateBase(value, argument);
+        result = IsInArray_CombatDelegateBase(value, arDelegate);
     return result;
 }
 }   // namespace ns_CombatEventSource_IsRegistered_CombatMotionStateChangeEvent
@@ -4126,7 +4126,7 @@ struct CombatEventSource {
 };
 
 // Calls every callback registered under the current key, under the table's lock.
-bool CombatEventSource::NotifyInternal(void* argument)
+bool CombatEventSource::NotifyInternal(void* arEvent)
 {
     bool called = false;
     if ((uiRegisteredEvents & (1 << CombatEventT_CombatMotionStateChangeEvent_uiEventID)) > 0) {
@@ -4140,13 +4140,13 @@ bool CombatEventSource::NotifyInternal(void* argument)
         TableLookup found = find(key, hash);
         if (found.found) {
             void* list = found.entry->value;
-            CallbackArray callbacks;
-            BSTArray_CopyTo_CombatDelegateBase(list, &callbacks);
+            CallbackArray arrayCopy;
+            BSTArray_CopyTo_CombatDelegateBase(list, &arrayCopy);
 
-            for (uint32_t i = 0; i < callbacks.base.size; ++i) {
-                Callback* callback = &callbacks.data()[i];
+            for (uint32_t i = 0; i < arrayCopy.base.size; ++i) {
+                Callback* callback = &arrayCopy.data()[i];
                 if (uiModifiedCount == stamp || CombatEventSource_IsRegistered_CombatMotionStateChangeEvent(this, callback)) {
-                    callback->function(callback, argument);
+                    callback->function(callback, arEvent);
                     called = true;
                 }
             }

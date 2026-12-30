@@ -280,16 +280,16 @@ private:
 };
 
 // src: RTTI and initialization of the ordered node's sorting bound
-BSOrderedNode::BSOrderedNode(uint16_t childCapacity, const NiBound* bound)
-    : NiNode(childCapacity, true)
+BSOrderedNode::BSOrderedNode(uint16_t apNode, const NiBound* apStaticBound)
+    : NiNode(apNode, true)
 {
-    if (bound) {
-        alphaSortBound.Set(bound->center, bound->radius);
+    if (apStaticBound) {
+        alphaSortBound.Set(apStaticBound->center, apStaticBound->radius);
     } else {
         alphaSortBound.SetDefault();
     }
 
-    staticBound = bound != 0;
+    staticBound = apStaticBound != 0;
     SetFixedBound(flags, staticBound && 0.0f != alphaSortBound.radius);
 }
 }   // namespace ns_BSOrderedNode_ctor_NiNode

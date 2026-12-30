@@ -514,12 +514,12 @@ void HUDComponentBase_DisableWidgetDisplay(HUDComponentBase*); // Request the co
 
 // src: PC_PDB_2019 0x140a8a670
 void HUDQuickContainer::UpdateDisplayObject() {
-    const auto snapshot = containerEvents.Consume();
-    if (snapshot.eventReceived) {
-        if (snapshot.value.HasValue()) {
-            const CopyObject state(snapshot.value.Get());
+    const auto copyEvent = containerEvents.Consume();
+    if (copyEvent.eventReceived) {
+        if (copyEvent.value.HasValue()) {
+            const CopyObject currentState(copyEvent.value.Get());
             HUDComponentBase_EnableWidgetDisplay(this);
-            PopulateItemList(state);
+            PopulateItemList(currentState);
         } else {
             HUDComponentBase_DisableWidgetDisplay(this);
         }
@@ -866,10 +866,10 @@ public:
 };
 
 // Calls a function of the object with one argument and no result.  src: modding community (Buffout 4 PDB)
-void BSGFxObject::InvokeT(const char* name, int32_t arg)
+void BSGFxObject::InvokeT(const char* apMemberName, int32_t aArg0)
 {
-    Scaleform::GFx::Value args(arg);
-    Invoke(name, 0, &args, 1);
+    Scaleform::GFx::Value pargsA(aArg0);
+    Invoke(apMemberName, 0, &pargsA, 1);
 }
 }   // namespace ns_BSGFxObject_InvokeT_int
 
@@ -1437,13 +1437,13 @@ public:
 
 // src: shared symbols (mangled name)
 template <>
-BSTValueEventSink<QuickContainerStateEvent>::BSTEventValueData BSTValueEventSink<QuickContainerStateEvent>::CopyEventData(CopyEventDataAction aeAction)
+BSTValueEventSink<QuickContainerStateEvent>::BSTEventValueData BSTValueEventSink<QuickContainerStateEvent>::CopyEventData(CopyEventDataAction eActionFlag)
 {
     BSAutoLock<BSSpinLock> kAutoLock(kLock);
     BSTEventValueData kData(kEventData);
-    if (0 != (aeAction & kCopyEventData_ClearChanged))
+    if (0 != (eActionFlag & kCopyEventData_ClearChanged))
         kEventData.bChanged = false;
-    if (0 != (aeAction & kCopyEventData_ClearEvent))
+    if (0 != (eActionFlag & kCopyEventData_ClearEvent))
         kEventData.optEvent.Reset();
     return kData;
 }
@@ -1494,9 +1494,9 @@ struct PendingQueue {
 };
 
 // Queues the item under the lock.
-void PendingQueue::BSTValueEventSink_QuickContainerStateEvent_OnEventReceived(void* item) {
+void PendingQueue::BSTValueEventSink_QuickContainerStateEvent_OnEventReceived(void* arRHS) {
     BSAutoLock guard(&lock);
-    BSTOptional_QuickContainerStateData_operator_assign(reinterpret_cast<PendingList*>(list), item);
+    BSTOptional_QuickContainerStateData_operator_assign(reinterpret_cast<PendingList*>(list), arRHS);
     dirty = true;
 }
 }   // namespace ns_BSTValueEventSink_QuickContainerStateEvent_OnEventReceived

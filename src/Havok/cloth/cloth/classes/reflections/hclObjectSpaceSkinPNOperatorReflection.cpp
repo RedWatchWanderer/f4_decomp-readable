@@ -14,9 +14,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthclObjectSpaceSkinPNOperator(Object* apArg1)
+void cleanupLoadedObjecthclObjectSpaceSkinPNOperator(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthclObjectSpaceSkinPNOperator
 
@@ -111,14 +111,14 @@ struct hkReferencedObject
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
 // Returns an object's block to the thread's Havok heap, using the size recorded in the object when it has one.
-void hclObjectSpaceSkinOperator_operator_delete(hkReferencedObject* object, size_t size)
+void hclObjectSpaceSkinOperator_operator_delete(hkReferencedObject* p, size_t nbytes)
 {
-    size_t numBytes = size;
-    if (object->memSize != 0xffff)
-        numBytes = object->memSize;
+    size_t numBytes = nbytes;
+    if (p->memSize != 0xffff)
+        numBytes = p->memSize;
     void* router = TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* heap = *reinterpret_cast<hkMemoryAllocator**>(static_cast<uint8_t*>(router) + 0x58);
-    heap->blockFree(object, static_cast<int>(numBytes));
+    heap->blockFree(p, static_cast<int>(numBytes));
 }
 }   // namespace ns_hclObjectSpaceSkinOperator_operator_delete
 

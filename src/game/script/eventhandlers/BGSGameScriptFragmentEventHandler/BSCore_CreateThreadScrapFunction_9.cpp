@@ -154,8 +154,8 @@ public:
     ArgumentsScrapFunction* BSCore_CreateThreadScrapFunction_TopicInfoEventArguments(const TopicInfoEventArguments& arFunc) throw();
 };
 
-ArgumentsScrapFunction* ArgumentsScrapFunction::BSCore_CreateThreadScrapFunction_TopicInfoEventArguments(const TopicInfoEventArguments& arFunc) throw()
+ArgumentsScrapFunction* ArgumentsScrapFunction::BSCore_CreateThreadScrapFunction_TopicInfoEventArguments(const TopicInfoEventArguments& arFunctor) throw()
 {
-    _Resetm(ArgumentsFunction(arFunc, BSTThreadScrapSTLAllocator<void>()));
+    _Resetm(ArgumentsFunction(arFunctor, BSTThreadScrapSTLAllocator<void>()));
     return this;
 }

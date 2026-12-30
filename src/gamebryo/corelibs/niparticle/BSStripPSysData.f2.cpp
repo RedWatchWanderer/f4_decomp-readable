@@ -53,13 +53,13 @@ bool NiPSysData_IsEqual(BSStripPSysData* data, BSStripPSysData* other);  // NiPS
 
 // src: modding community (NiObject::IsEqual, slot 31, overridden by BSStripPSysData) and RTTI. Equal when the particle
 // data base is equal and the strip settings match.
-bool IsEqual(BSStripPSysData* data, BSStripPSysData* other)
+bool IsEqual(BSStripPSysData* data, BSStripPSysData* pkObject)
 {
-    if (!NiPSysData_IsEqual(data, other)) {
+    if (!NiPSysData_IsEqual(data, pkObject)) {
         return false;
     }
-    if (other->maxPointCount != data->maxPointCount || other->startCapSize != data->startCapSize ||
-        other->endCapSize != data->endCapSize || other->doZPrepass != data->doZPrepass) {
+    if (pkObject->maxPointCount != data->maxPointCount || pkObject->startCapSize != data->startCapSize ||
+        pkObject->endCapSize != data->endCapSize || pkObject->doZPrepass != data->doZPrepass) {
         return false;
     }
     return true;
@@ -274,61 +274,61 @@ struct SectionFrame {
     const NiPoint3 *direction, *firstAxis, *secondAxis;
 };
 
-bool PackParticleStripUtil_GetVerts(const SectionFrame *frame, const NiPoint3 &center, const NiPoint3 *next,
-                   float width, NiPoint3 *points, NiPoint3 *axes, NiPoint3 &direction) {
+bool PackParticleStripUtil_GetVerts(const SectionFrame *aPreviousDir, const NiPoint3 &aPoint, const NiPoint3 *aNextPoint,
+                   float afSize, NiPoint3 *aOutPoint, NiPoint3 *aOutNormal, NiPoint3 &aOutDir) {
     NiPoint3 first, second;
-    if (!frame->direction && !next)
+    if (!aPreviousDir->direction && !aNextPoint)
         return false;
     // At the last point, carry the previous frame forward.
-    if (!next) {
-        direction = *frame->direction;
-        NiPoint3 axis = direction.cross(*frame->direction);
+    if (!aNextPoint) {
+        aOutDir = *aPreviousDir->direction;
+        NiPoint3 axis = aOutDir.cross(*aPreviousDir->direction);
         axis.unitize();
-        float cosine = direction.dot(*frame->direction);
+        float cosine = aOutDir.dot(*aPreviousDir->direction);
         float angle = cosine > -1.0f ? (cosine < 1.0f ? acosf(cosine) : 0.0f) : 3.14159265f;
         NiMatrix3 rotation;
         NiMatrix3_MakeRotation_utility(&rotation, angle, axis.x, axis.y, axis.z);
-        first = rotation.rotate(*frame->firstAxis);
-        second = rotation.rotate(*frame->secondAxis);
-    } else if (!frame->direction) {
-        direction = *next;
-        direction -= center;
+        first = rotation.rotate(*aPreviousDir->firstAxis);
+        second = rotation.rotate(*aPreviousDir->secondAxis);
+    } else if (!aPreviousDir->direction) {
+        aOutDir = *aNextPoint;
+        aOutDir -= aPoint;
         // Build the initial frame from the outgoing segment.
         NiPoint3 seed(0.0f, 0.1f, 1.0f);
         seed.unitize();
-        second = seed.cross(direction);
+        second = seed.cross(aOutDir);
         second.unitize();
-        first = second.cross(direction);
+        first = second.cross(aOutDir);
         first.unitize();
     } else {
         // At an interior point, bisect the incoming and outgoing directions.
-        NiPoint3 delta = *next - center;
+        NiPoint3 delta = *aNextPoint - aPoint;
         delta.unitize();
-        direction = delta;
-        direction += *frame->direction;
-        NiPoint3_Unitize(&direction);
-        NiPoint3 axis = direction.cross(*frame->direction);
+        aOutDir = delta;
+        aOutDir += *aPreviousDir->direction;
+        NiPoint3_Unitize(&aOutDir);
+        NiPoint3 axis = aOutDir.cross(*aPreviousDir->direction);
         axis.unitize();
-        float cosine = direction.dot(*frame->direction);
+        float cosine = aOutDir.dot(*aPreviousDir->direction);
         float angle = cosine > -1.0f ? (cosine < 1.0f ? acosf(cosine) : 0.0f) : 3.14159265f;
         NiMatrix3 rotation;
         NiMatrix3_MakeRotation_utility(&rotation, angle, axis.x, axis.y, axis.z);
-        first = rotation.rotate(*frame->firstAxis);
-        second = rotation.rotate(*frame->secondAxis);
+        first = rotation.rotate(*aPreviousDir->firstAxis);
+        second = rotation.rotate(*aPreviousDir->secondAxis);
     }
-    NiPoint3_Unitize(&direction);
-    NiPoint3 side = second * (0.5f * width);
-    points[0] = center;
-    points[0] += side;
-    points[1] = center;
-    points[1] -= side;
-    side = first * (0.5f * width);
-    points[2] = center;
-    points[2] += side;
-    points[3] = center;
-    points[3] -= side;
-    axes[0] = first;
-    axes[1] = second;
+    NiPoint3_Unitize(&aOutDir);
+    NiPoint3 side = second * (0.5f * afSize);
+    aOutPoint[0] = aPoint;
+    aOutPoint[0] += side;
+    aOutPoint[1] = aPoint;
+    aOutPoint[1] -= side;
+    side = first * (0.5f * afSize);
+    aOutPoint[2] = aPoint;
+    aOutPoint[2] += side;
+    aOutPoint[3] = aPoint;
+    aOutPoint[3] -= side;
+    aOutNormal[0] = first;
+    aOutNormal[1] = second;
     return true;
 }
 }   // namespace ns_PackParticleStripUtil_GetVerts

@@ -147,24 +147,24 @@ extern void ImageSpaceEffect_SetEffectCount(ImageSpaceEffectVLSLight*,unsigned);
 extern void ImageSpaceShaderParam_ResizeConstantGroup(LightPass*,unsigned,unsigned);
 extern void ImageSpaceEffect_SetEffect(ImageSpaceEffectVLSLight*,unsigned,ShaderInterface*,LightPass*,unsigned);
 extern void ImageSpaceEffect_SetEffectInputs(ImageSpaceEffectVLSLight*,unsigned,unsigned,unsigned);
-void ImageSpaceEffectVLSLight_Setup(ImageSpaceEffectVLSLight* effect,ImageSpaceManager* context) {
+void ImageSpaceEffectVLSLight_Setup(ImageSpaceEffectVLSLight* effect,ImageSpaceManager* apManager) {
     ImageSpaceEffect_SetEffectCount(effect,9);
     LightPass* pass=createLightPass();
-    LightShader* shader=static_cast<LightShader*>(context->shaders->first);
+    LightShader* shader=static_cast<LightShader*>(apManager->shaders->first);
     ImageSpaceShaderParam_ResizeConstantGroup(pass,shader->stages-1,shader->textures);
     ImageSpaceEffect_SetEffect(effect,7,shader,pass,0);
     effect->setAt(7,pass);
     ImageSpaceEffect_SetEffectInputs(effect,7,0,1);
 
     pass=createLightPass();
-    shader=static_cast<LightShader*>(context->shaders->second);
+    shader=static_cast<LightShader*>(apManager->shaders->second);
     ImageSpaceShaderParam_ResizeConstantGroup(pass,shader->stages-1,shader->textures);
     ImageSpaceEffect_SetEffect(effect,8,shader,pass,0);
     effect->setAt(8,pass);
     ImageSpaceEffect_SetEffectInputs(effect,8,0,1);
 
     pass=createLightPass();
-    shader=static_cast<LightShader*>(context->shaders->finalShader);
+    shader=static_cast<LightShader*>(apManager->shaders->finalShader);
     ImageSpaceShaderParam_ResizeConstantGroup(pass,shader->stages-1,shader->textures);
     ImageSpaceEffect_SetEffect(effect,0,shader,pass,0);
     effect->setAt(0,pass);

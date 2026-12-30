@@ -193,9 +193,9 @@ struct Object
 
 void applyPatchesFinally(void*, void*, void*);
 
-void* hkVersionPatchManager_applyPatchesDebug(Object* apArg1, void* apArg2, void* apArg3)
+void* hkVersionPatchManager_applyPatchesDebug(Object* apArg1, void* apArg2, void* worldToUpdate)
 {
-    applyPatchesFinally(apArg2, apArg3, &apArg1->m18);
+    applyPatchesFinally(apArg2, worldToUpdate, &apArg1->m18);
     return apArg2;
 }
 }   // namespace ns_hkVersionPatchManager_applyPatchesDebug
@@ -420,9 +420,9 @@ struct UidFromClassVersion
     void* getName(int index);
 };
 
-void*UidFromClassVersion::getName(int index)
+void*UidFromClassVersion::getName(int uid)
 {
-    return items[index];
+    return items[uid];
 }
 }   // namespace ns_hkVersionPatchManager_UidFromClassVersion_getName
 
@@ -448,15 +448,15 @@ void* hkString_strDup(void*);
 void* hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(void*, void*, int);
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(void*, void*, void*);
 
-void* UidFromClassVersion::cache(void* apArg2)
+void* UidFromClassVersion::cache(void* name)
 {
-    if (apArg2 != 0)
+    if (name != 0)
     {
-        void* result = hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(&m28, apArg2, 0);
+        void* result = hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(&m28, name, 0);
         void* value4 = result;
         if (result == 0)
         {
-            void* result2 = hkString_strDup(apArg2);
+            void* result2 = hkString_strDup(name);
             hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(&m28, result2, result2);
             value4 = result2;
         }
@@ -666,20 +666,20 @@ struct PatchInfo {
     int32_t secondCount;
 };
 
-int isValidPatch(PatchInfo* arrays)
+int isValidPatch(PatchInfo* patch)
 {
-    if (arrays->firstCount == -1) {
-        if (arrays->firstData != nullptr) return 0;
-        if (arrays->secondCount == -1) return 0;
-        if (arrays->secondData != nullptr) goto succ;
+    if (patch->firstCount == -1) {
+        if (patch->firstData != nullptr) return 0;
+        if (patch->secondCount == -1) return 0;
+        if (patch->secondData != nullptr) goto succ;
         return 0;
     }
-    if (arrays->secondCount == -1) {
-        if (arrays->firstData == nullptr) return 0;
-        if (arrays->secondData == nullptr) goto succ;
+    if (patch->secondCount == -1) {
+        if (patch->firstData == nullptr) return 0;
+        if (patch->secondData == nullptr) goto succ;
         return 0;
     }
-    if (arrays->firstData == nullptr) return 0;
+    if (patch->firstData == nullptr) return 0;
     goto succ;
 succ:
     return 1;
@@ -1382,10 +1382,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkVersionPatchManager_operator_new(unsigned long long value)
+void hkVersionPatchManager_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkVersionPatchManager_operator_new
 
@@ -1410,13 +1410,13 @@ typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
-void hkVersionPatchManager_UidFromClassVersion_operator_delete(int64_t argument1)
+void hkVersionPatchManager_UidFromClassVersion_operator_delete(int64_t p)
 {
   int64_t value1;
 
-  if (argument1 != 0) {
+  if (p != 0) {
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(argument1), (uint64_t)(0x40));
+    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(p), (uint64_t)(0x40));
   }
   return;
 }
@@ -1622,14 +1622,14 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_hkVersionPatchManager_PatchInfo_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* allocator)
+void hkArrayBase_hkVersionPatchManager_PatchInfo_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* alloc)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        allocator->Deallocate(buffer->data, bytes);
+        alloc->Deallocate(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
@@ -1658,10 +1658,10 @@ struct hkArrayBase {
     int m_size;
     int m_capacityAndFlags;
 
-    void _clearAndDeallocate(hkMemoryAllocator& a) {
+    void _clearAndDeallocate(hkMemoryAllocator& alloc) {
         m_size = 0;
         if ((m_capacityAndFlags & 0x80000000) == 0) {
-            a.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
+            alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
         }
         m_data = nullptr;
         m_capacityAndFlags = 0x80000000;
@@ -1693,10 +1693,10 @@ struct hkArrayBase {
     int m_size;
     int m_capacityAndFlags;
 
-    void _clearAndDeallocate(hkMemoryAllocator& a) {
+    void _clearAndDeallocate(hkMemoryAllocator& alloc) {
         m_size = 0;
         if ((m_capacityAndFlags & 0x80000000) == 0) {
-            a.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
+            alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
         }
         m_data = nullptr;
         m_capacityAndFlags = 0x80000000;
@@ -1720,14 +1720,14 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_clearAndDeallocate_hkVersionPatchManager(ValueBuffer* buffer, hkMemoryAllocator* allocator)
+void hkArrayBase_clearAndDeallocate_hkVersionPatchManager(ValueBuffer* buffer, hkMemoryAllocator* alloc)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        allocator->Deallocate(buffer->data, bytes);
+        alloc->Deallocate(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
@@ -1748,14 +1748,14 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_clearAndDeallocate_char(ValueBuffer* buffer, hkMemoryAllocator* allocator)
+void hkArrayBase_clearAndDeallocate_char(ValueBuffer* buffer, hkMemoryAllocator* alloc)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        allocator->Deallocate(buffer->data, bytes);
+        alloc->Deallocate(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
@@ -1776,14 +1776,14 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_clearAndDeallocate_hkSerializeMultiMap_uint64(ValueBuffer* buffer, hkMemoryAllocator* allocator)
+void hkArrayBase_clearAndDeallocate_hkSerializeMultiMap_uint64(ValueBuffer* buffer, hkMemoryAllocator* alloc)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        allocator->Deallocate(buffer->data, bytes);
+        alloc->Deallocate(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
@@ -1972,9 +1972,9 @@ public:
 };
 
 template <class T>
-void hkArrayBase<T>::_insertAt(hkMemoryAllocator& alloc, int i, T const* t, int count)
+void hkArrayBase<T>::_insertAt(hkMemoryAllocator& alloc, int index, T const* p, int numtoinsert)
 {
-	_spliceInto(alloc, i, 0, t, count);
+	_spliceInto(alloc, index, 0, p, numtoinsert);
 }
 
 template void hkArrayBase<UidItem>::_insertAt(hkMemoryAllocator& alloc, int i, UidItem const* t, int count);
@@ -2052,14 +2052,14 @@ struct TwoQwordEntryArray
 
 void hkArrayUtil_reserveMore(void* lock, void* owner, int size);
 
-void hkArrayBase_UidItem_pushBack(TwoQwordEntryArray* array, void* lock, const UidItem* entry)
+void hkArrayBase_UidItem_pushBack(TwoQwordEntryArray* array, void* alloc, const UidItem* t)
 {
     if (array->size == (int32_t)(array->capacityBits & 0x3fffffff))
-        hkArrayUtil_reserveMore(lock, array, 0x10);
+        hkArrayUtil_reserveMore(alloc, array, 0x10);
 
     UidItem* slot = array->data + array->size;
     if (slot != 0)
-        *slot = *entry;
+        *slot = *t;
 
     array->size++;
 }
@@ -2084,15 +2084,15 @@ struct LocalHashTable
 };
 void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
 
-LocalHashSlot* hkArrayBase_hkVersionPatchManager_PatchInfo_reserve(LocalHashTable* table, LocalHashSlot* slot, void* key, int capacity)
+LocalHashSlot* hkArrayBase_hkVersionPatchManager_PatchInfo_reserve(LocalHashTable* table, LocalHashSlot* slot, void* alloc, int n)
 {
     const int count = table->count & 0x3FFFFFFF;
-    if (count < capacity)
+    if (count < n)
     {
         const int doubled = count * 2;
-        if (capacity < doubled)
-            capacity = doubled;
-        hkArrayUtil_reserve((HashSlot*)slot, key, (HashTable*)table, capacity, 8);
+        if (n < doubled)
+            n = doubled;
+        hkArrayUtil_reserve((HashSlot*)slot, alloc, (HashTable*)table, n, 8);
     }
     else
     {
@@ -2156,11 +2156,11 @@ struct LocalHashTable
 };
 void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
 
-LocalHashSlot* hkArrayBase_ClassVersion_reserveExactly(LocalHashTable* table, LocalHashSlot* slot, void* key, int capacity)
+LocalHashSlot* hkArrayBase_ClassVersion_reserveExactly(LocalHashTable* table, LocalHashSlot* slot, void* alloc, int n)
 {
     const int count = table->count & 0x3FFFFFFF;
-    if (count < capacity)
-        hkArrayUtil_reserve((HashSlot*)slot, key, (HashTable*)table, capacity, 0x10);
+    if (count < n)
+        hkArrayUtil_reserve((HashSlot*)slot, alloc, (HashTable*)table, n, 0x10);
     else
         slot->value = 0;
     return slot;
@@ -2646,9 +2646,9 @@ struct Object
 
 void hkMapBase_getWithDefault_uint64(void*, void*, __int64);
 
-void hkSerializeMultiMap_getFirstIndex_char(Object* apArg1, void* apArg2)
+void hkSerializeMultiMap_getFirstIndex_char(Object* apArg1, void* k)
 {
-    hkMapBase_getWithDefault_uint64(&apArg1->m10, apArg2, -1);
+    hkMapBase_getWithDefault_uint64(&apArg1->m10, k, -1);
 }
 }   // namespace ns_hkSerializeMultiMap_getFirstIndex_char
 
@@ -2664,9 +2664,9 @@ struct Object
 
 void hkMapBase_getWithDefault_uint64(void*, void*, __int64);
 
-void hkSerializeMultiMap_getFirstIndex_uint64(Object* apArg1, void* apArg2)
+void hkSerializeMultiMap_getFirstIndex_uint64(Object* apArg1, void* k)
 {
-    hkMapBase_getWithDefault_uint64(&apArg1->m10, apArg2, -1);
+    hkMapBase_getWithDefault_uint64(&apArg1->m10, k, -1);
 }
 }   // namespace ns_hkSerializeMultiMap_getFirstIndex_uint64
 
@@ -2939,9 +2939,9 @@ struct Object2
 
 int hkMapBase_findKey_uint64(void*, void*, void*);
 
-void* hkPointerMap_unsigned_int64_int_hkContainerHeapAllocator_hasKey(Object* apArg1, Object2* apArg2, void* apArg3)
+void* hkPointerMap_unsigned_int64_int_hkContainerHeapAllocator_hasKey(Object* apArg1, Object2* apArg2, void* key)
 {
-    apArg2->m0 = (hkMapBase_findKey_uint64(apArg1, apArg3, apArg3) <= apArg1->mc);
+    apArg2->m0 = (hkMapBase_findKey_uint64(apArg1, key, key) <= apArg1->mc);
     return apArg2;
 }
 }   // namespace ns_hkPointerMap_unsigned_int64_int_hkContainerHeapAllocator_hasKey
@@ -3406,11 +3406,11 @@ public:
 void hkArrayUtil_reserveMore(hkMemoryAllocator& a, void* array, int sizeElem);   // hkArrayUtil::_reserveMore
 
 template <class T>
-void hkArray<T>::pushBack(const T& t)
+void hkArray<T>::pushBack(const T& e)
 {
     if (m_size == getCapacity())
         hkArrayUtil_reserveMore(ContainerAllocator(), this, sizeof(T));
-    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, t);
+    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, e);
     m_size++;
 }
 
@@ -3436,15 +3436,15 @@ extern unsigned char hkContainerHeapAllocator_s_alloc[];
 
 void hkArrayUtil_reserveMore(unsigned char* allocator, Array* array, int entrySize);
 
-void hkArray_UidItem_hkContainerHeapAllocator_pushBack(Array* array, const UidItem* source)
+void hkArray_UidItem_hkContainerHeapAllocator_pushBack(Array* array, const UidItem* e)
 {
     if (array->count == (array->capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, array, sizeof(UidItem));
     UidItem* entry = array->entries + array->count;
     if (entry != nullptr)
     {
-        entry->uid = source->uid;
-        entry->unknown008 = source->unknown008;
+        entry->uid = e->uid;
+        entry->unknown008 = e->unknown008;
     }
     array->count++;
 }
@@ -3472,11 +3472,11 @@ extern const char hkContainerHeapAllocator_s_alloc[];
 
 void hkArrayUtil_reserve(void* dest, const char* format, Source* source, int index, int size);
 
-uint32_t* hkArray_ClassVersion_hkContainerHeapAllocator_reserveExactly(Source* source, uint32_t* dest, int index)
+uint32_t* hkArray_ClassVersion_hkContainerHeapAllocator_reserveExactly(Source* source, uint32_t* dest, int size)
 {
-    if ((int)(source->count & 0x3fffffff) < index)
+    if ((int)(source->count & 0x3fffffff) < size)
     {
-        hkArrayUtil_reserve(dest, hkContainerHeapAllocator_s_alloc, source, index, 0x10);
+        hkArrayUtil_reserve(dest, hkContainerHeapAllocator_s_alloc, source, size, 0x10);
         return dest;
     }
 
@@ -3568,9 +3568,9 @@ class hkArray : public hkArrayBase<T>
 {
 public:
     // src: PC_PDB_2019 0x1417f9c60
-    void setSize(int n, const T& fill)
+    void setSize(int size, const T& fill)
     {
-        this->_setSize(Allocator::get(this), n, fill);
+        this->_setSize(Allocator::get(this), size, fill);
     }
 };
 
@@ -3598,14 +3598,14 @@ public:
 
 // src: PC_PDB_2019 0x1417f9d00
 template <>
-void hkArray<Elem, LocalAlloc>::setSize(int n) {
+void hkArray<Elem, LocalAlloc>::setSize(int size) {
     int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
+    if (cap < size) {
         int cap2 = 2 * cap;
-        int newCap = (n < cap2) ? cap2 : n;
+        int newCap = (size < cap2) ? cap2 : size;
         hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
     }
-    m_size = n;
+    m_size = size;
 }
 }   // namespace ns_hkArray_hkVersionPatchManager_PatchInfo_hkContainerHeapAllocator_setSize
 

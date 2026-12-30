@@ -153,16 +153,16 @@ struct BSTArrayHeapAllocator {
     uint32_t iAllocSize;
 };
 
-extern "C" bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* self, uint32_t count, uint32_t itemSize)
+extern "C" bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* self, uint32_t aiMinNewSize, uint32_t aiElemSize)
 {
     uint32_t cap = 4;
-    if (count > cap) {
-        cap = count;
+    if (aiMinNewSize > cap) {
+        cap = aiMinNewSize;
     }
     if (MemoryManager_Instance_uiinitFence != 2U) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    void* ptr = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, cap * itemSize, 0, false);
+    void* ptr = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, cap * aiElemSize, 0, false);
     self->pBuffer = ptr;
     if (ptr != nullptr) {
         self->iAllocSize = cap;
@@ -201,11 +201,11 @@ void BSTArrayHeapAllocator_dtor()
 namespace ns_BSTArrayInternal_SwapElements {
 extern "C" __declspec(dllimport) int __cdecl memmove_s(void*, size_t, const void*, size_t);
 
-void BSTArrayInternal_SwapElements(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned int auiArg3)
+void BSTArrayInternal_SwapElements(unsigned __int64 apBuffer1, unsigned __int64 apBuffer2, unsigned __int64 apBufferTemp, unsigned int aiElemSize)
 {
-	memmove_s((void*)auiArg2, (unsigned int)auiArg3, (const void*)auiArg0, (unsigned int)auiArg3);
-	memmove_s((void*)auiArg0, (unsigned int)auiArg3, (const void*)auiArg1, (unsigned int)auiArg3);
-	memmove_s((void*)auiArg1, (unsigned int)auiArg3, (const void*)auiArg2, (unsigned int)auiArg3);
+	memmove_s((void*)apBufferTemp, (unsigned int)aiElemSize, (const void*)apBuffer1, (unsigned int)aiElemSize);
+	memmove_s((void*)apBuffer1, (unsigned int)aiElemSize, (const void*)apBuffer2, (unsigned int)aiElemSize);
+	memmove_s((void*)apBuffer2, (unsigned int)aiElemSize, (const void*)apBufferTemp, (unsigned int)aiElemSize);
 }
 }   // namespace ns_BSTArrayInternal_SwapElements
 
@@ -223,17 +223,17 @@ struct BSScrapArrayAllocator {
     uint32_t count;
 };
 
-extern "C" bool BSScrapArrayAllocator_Allocate(BSScrapArrayAllocator* self, uint32_t count, uint32_t itemSize)
+extern "C" bool BSScrapArrayAllocator_Allocate(BSScrapArrayAllocator* self, uint32_t auiMinNewSize, uint32_t auiElemSize)
 {
     if (MemoryManager_Instance_uiinitFence != 2U) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     void* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
     self->heap = heap;
-    void* data = ScrapHeap_Allocate(heap, count * itemSize, 8);
+    void* data = ScrapHeap_Allocate(heap, auiMinNewSize * auiElemSize, 8);
     self->data = data;
     if (data != nullptr) {
-        self->count = count;
+        self->count = auiMinNewSize;
         return true;
     }
     return false;

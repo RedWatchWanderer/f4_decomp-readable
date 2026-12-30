@@ -252,8 +252,8 @@ namespace hkcdDynamicTree
 			*tasks.expandByUnchecked(1) = rootTask;
 			hkAabb emptyAabb; emptyAabb.setEmpty();
 
-			Index oldParent = getNode(branch)->getParent();
-			const int branchSide = oldParent ? internalIndex(oldParent, branch) : 0;
+			Index branchParent = getNode(branch)->getParent();
+			const int branchSide = branchParent ? internalIndex(branchParent, branch) : 0;
 			Index newBranchRoot = 0;
 
 			{
@@ -576,11 +576,11 @@ namespace hkcdDynamicTree
 			}
 
 			// Hang the new branch where the old one was and refit the boxes above it.
-			getNode(newBranchRoot)->setParent(oldParent);
-			if (oldParent)
+			getNode(newBranchRoot)->setParent(branchParent);
+			if (branchParent)
 			{
-				getNode(oldParent)->setChild(branchSide, newBranchRoot);
-				Index parent = oldParent;
+				getNode(branchParent)->setChild(branchSide, newBranchRoot);
+				Index parent = branchParent;
 				do
 				{
 					updateAabbFromChildren(parent);

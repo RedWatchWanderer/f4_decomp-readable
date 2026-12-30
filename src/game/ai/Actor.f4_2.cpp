@@ -799,10 +799,10 @@ void Actor::InitHavok() {
 
     InitModHavok(pRoot3D);
 
-    BSTSmartPointer<bhkRagdollPenetrationUtil> spragdollPenUtil;
-    if (!pCurrentProcess || !pCurrentProcess->GetRagdollPenetrationUtil(spragdollPenUtil)) {
-        spragdollPenUtil = new bhkRagdollPenetrationUtil();
-        pCurrentProcess->SetRagdollPenetrationUtil(spragdollPenUtil);
+    BSTSmartPointer<bhkRagdollPenetrationUtil> spragdollDetection;
+    if (!pCurrentProcess || !pCurrentProcess->GetRagdollPenetrationUtil(spragdollDetection)) {
+        spragdollDetection = new bhkRagdollPenetrationUtil();
+        pCurrentProcess->SetRagdollPenetrationUtil(spragdollDetection);
     }
 
     bhkNPCollisionObject *pPoseBound = pCurrentProcess->GetPoseBound();
@@ -821,12 +821,12 @@ void Actor::InitHavok() {
 
     NiAVObject *pOldNiObj = pCharCtrl->m_pSceneObject;
     bool bShouldRagdoll = ShouldBeRagdolled();
-    BSTSmartPointer<bhkRagdollPenetrationUtil> spragdollDetection;
-    if (bShouldRagdoll && pCurrentProcess && pCurrentProcess->GetRagdollPenetrationUtil(spragdollDetection)) {
+    BSTSmartPointer<bhkRagdollPenetrationUtil> spragdollPenUtil;
+    if (bShouldRagdoll && pCurrentProcess && pCurrentProcess->GetRagdollPenetrationUtil(spragdollPenUtil)) {
         edefaultLayer = !IsDead(true) ? 8 : 0x20;
         bhkCharacterController *pCC2 = pCurrentProcess ? pCurrentProcess->GetCharController() : 0;
         int iGroup = (pCC2 ? pCC2->GetCollisionFilterInfo() : CFilter(0)).usSystemGroup;
-        bhkRagdollPenetrationUtil *pPen = spragdollDetection;
+        bhkRagdollPenetrationUtil *pPen = spragdollPenUtil;
         pPen->Initialize(Get3DVirtual(), iGroup);
     }
 
@@ -1369,14 +1369,14 @@ void Actor::UpdateMotionDrivenState()
 
     BSTSmartPointer<BSAnimationGraphManager> spanimGraph;
     if (GetAnimationGraphManagerImpl(spanimGraph)) {
-        bool bvar1 = false;
+        bool bwantAnimationDriven = false;
         bool bvar7 = false;
-        if (GetGraphVariableCacheBool(1, bvar1)) {
+        if (GetGraphVariableCacheBool(1, bwantAnimationDriven)) {
             GetGraphVariableCacheBool(7, bvar7);
-            bwantMotionDriven = !bvar1 && !bvar7;
+            bwantMotionDriven = !bwantAnimationDriven && !bvar7;
         }
         if (GetGraphVariableCacheBool(0, bwantAnimationSynced))
-            bwantMotionDriven = !bvar1 && !bvar7 && !bwantAnimationSynced;
+            bwantMotionDriven = !bwantAnimationDriven && !bvar7 && !bwantAnimationSynced;
     }
     bool bisAllowingRotation = false;
     GetGraphVariableCacheBool(8, bisAllowingRotation);
@@ -1644,81 +1644,81 @@ private:
 };
 
 // src: PC_PDB_2019 0x140d7ceb0
-void Actor::UpdateMovement_Primary(float deltaTime)
+void Actor::UpdateMovement_Primary(float afTimeDelta)
 {
-    NiPoint3 translation(NiPoint3_ZERO);
-    NiPoint3 rotation(NiPoint3_ZERO);
+    NiPoint3 moveDelta(NiPoint3_ZERO);
+    NiPoint3 angleDelta(NiPoint3_ZERO);
     const bool transformFromGraph = GetTransformFromGraph();
-    MovementHandlerOutputDataSmallDelta movement;
-    MovementTweenerOutputData tweener;
-    const bool isKnockedDown = GetKnockedDownMovementDelta(translation);
+    MovementHandlerOutputDataSmallDelta data;
+    MovementTweenerOutputData tweenerOutput;
+    const bool isKnockedDown = GetKnockedDownMovementDelta(moveDelta);
 
     if (!isKnockedDown && (!IsOnMount() || actorState.GetSitSleepState() != kSitting)) {
-        BSTSmartPointer<BSAnimationGraphManager> graphManager;
-        if (graphHolder.GetAnimationGraphManagerImpl(graphManager)) {
-            bool useGraphSpeed = false;
-            graphHolder.GetGraphVariableBool(IAnimationGraphManagerHolder::kUseGraphSpeed, useGraphSpeed);
-            if (useGraphSpeed) {
-                float speed = 0.0f;
-                graphHolder.GetGraphVariableImpl(FixedStrings_strSpeed, speed);
-                speed *= GetScale();
-                pCurrentProcess->SetDesiredSpeed(speed);
+        BSTSmartPointer<BSAnimationGraphManager> spanimGraphManager;
+        if (graphHolder.GetAnimationGraphManagerImpl(spanimGraphManager)) {
+            bool bspeedSynced = false;
+            graphHolder.GetGraphVariableBool(IAnimationGraphManagerHolder::kUseGraphSpeed, bspeedSynced);
+            if (bspeedSynced) {
+                float fspeed = 0.0f;
+                graphHolder.GetGraphVariableImpl(FixedStrings_strSpeed, fspeed);
+                fspeed *= GetScale();
+                pCurrentProcess->SetDesiredSpeed(fspeed);
             }
 
             {
                 AutoMemContext memoryContext(kMovementMemory);
-                spMovementController->UpdateSmallDelta(deltaTime, movement, tweener);
-                if (!movement.movementAngles.IsOk())
-                    movement.movementAngles = NiPoint3_ZERO;
-                if (!movement.rotationSpeed.IsOk())
-                    movement.rotationSpeed = NiPoint3_ZERO;
+                spMovementController->UpdateSmallDelta(afTimeDelta, data, tweenerOutput);
+                if (!data.movementAngles.IsOk())
+                    data.movementAngles = NiPoint3_ZERO;
+                if (!data.rotationSpeed.IsOk())
+                    data.rotationSpeed = NiPoint3_ZERO;
             }
 
-            pCurrentProcess->SetDesiredSpeed(movement.speed);
-            pCurrentProcess->SetDirection(movement.movementAngles.z);
+            pCurrentProcess->SetDesiredSpeed(data.speed);
+            pCurrentProcess->SetDirection(data.movementAngles.z);
             if (IsBeingRidden() || actorState.IsFlying()) {
-                pCurrentProcess->SetPitch(movement.movementAngles.x);
-                pCurrentProcess->SetPitchRotationSpeed(movement.rotationSpeed.x);
+                pCurrentProcess->SetPitch(data.movementAngles.x);
+                pCurrentProcess->SetPitchRotationSpeed(data.rotationSpeed.x);
                 if (actorState.IsFlying()) {
-                    pCurrentProcess->SetRoll(movement.movementAngles.y);
-                    pCurrentProcess->SetRollRotationSpeed(movement.rotationSpeed.y);
+                    pCurrentProcess->SetRoll(data.movementAngles.y);
+                    pCurrentProcess->SetRollRotationSpeed(data.rotationSpeed.y);
                 }
             }
-            pCurrentProcess->SetRoll(movement.movementAngles.y);
-            pCurrentProcess->SetHeadingRotationSpeed(movement.rotationSpeed.z);
+            pCurrentProcess->SetRoll(data.movementAngles.y);
+            pCurrentProcess->SetHeadingRotationSpeed(data.rotationSpeed.z);
         }
 
-        MovementUtils::ComputeDirectionFromEulerAngles(movement.movementAngles, translation);
+        MovementUtils::ComputeDirectionFromEulerAngles(data.movementAngles, moveDelta);
         if (!transformFromGraph)
-            AdjustSpeedToSyncToFurnitureEntry(movement.speed);
+            AdjustSpeedToSyncToFurnitureEntry(data.speed);
 
-        const float distance = movement.speed >= 5.0f ? movement.speed * deltaTime : 0.0f;
-        translation *= distance;
-        rotation = movement.rotationSpeed * deltaTime;
+        const float distance = data.speed >= 5.0f ? data.speed * afTimeDelta : 0.0f;
+        moveDelta *= distance;
+        angleDelta = data.rotationSpeed * afTimeDelta;
 
         if (!transformFromGraph) {
             if (pCurrentProcess)
-                pCurrentProcess->SetAnimationSpeed(movement.speed);
-            GetMovementVirtuals().ModifyMovementData(this, deltaTime, translation, rotation);
-            translation += tweener.additiveVelocity * deltaTime;
-            rotation += tweener.additiveRotation * deltaTime;
+                pCurrentProcess->SetAnimationSpeed(data.speed);
+            GetMovementVirtuals().ModifyMovementData(this, afTimeDelta, moveDelta, angleDelta);
+            moveDelta += tweenerOutput.additiveVelocity * afTimeDelta;
+            angleDelta += tweenerOutput.additiveRotation * afTimeDelta;
         } else {
-            ActorMovementData output;
-            output.movementAngles = movement.movementAngles;
-            output.rotationSpeed = movement.rotationSpeed;
-            output.speed = movement.speed;
-            output.additiveVelocity = tweener.additiveVelocity;
-            output.additiveRotation = tweener.additiveRotation;
-            pCurrentProcess->SetMovementOutputData(output);
+            ActorMovementData moveData;
+            moveData.movementAngles = data.movementAngles;
+            moveData.rotationSpeed = data.rotationSpeed;
+            moveData.speed = data.speed;
+            moveData.additiveVelocity = tweenerOutput.additiveVelocity;
+            moveData.additiveRotation = tweenerOutput.additiveRotation;
+            pCurrentProcess->SetMovementOutputData(moveData);
         }
     } else if (isKnockedDown) {
         pCurrentProcess->SetMovementOutputData(ActorMovementData());
     }
 
     if (!transformFromGraph)
-        GetMovementVirtuals().ApplyMovementData(this, deltaTime, NiPoint3A(translation), rotation);
+        GetMovementVirtuals().ApplyMovementData(this, afTimeDelta, NiPoint3A(moveDelta), angleDelta);
     else if (isKnockedDown)
-        StoreMovementDeltaDerivedInfoOnProcess(this, deltaTime, translation, rotation);
+        StoreMovementDeltaDerivedInfoOnProcess(this, afTimeDelta, moveDelta, angleDelta);
 }
 }   // namespace ns_Actor_UpdateMovement_Primary
 
@@ -2493,17 +2493,17 @@ extern BGSAction* ActionSwimStop_pForm;
 void SetDwordAtBA4To3F000000(unsigned int* player);
 
 // src: PC_PDB_2019 0x140db80d0
-bool Actor::SetSwimming(bool swimming)
+bool Actor::SetSwimming(bool abTF)
 {
     const bool wasSwimming = DoGetMoveModeBits(kSwimming);
-    if (swimming)
+    if (abTF)
         DoSetMoveModeBits(kSwimming);
     else
         DoClearMoveModeBits(kSwimming);
 
-    if (wasSwimming != swimming) {
+    if (wasSwimming != abTF) {
         BGSAction* action;
-        if (swimming) {
+        if (abTF) {
             action = ActionSwimStart_pForm;
         } else {
             action = ActionSwimStop_pForm;
@@ -2659,23 +2659,23 @@ public:
 };
 
 // src: PC_PDB_2019 0x140db85b0
-bool Actor::SetSneaking(bool sneaking)
+bool Actor::SetSneaking(bool abSneaking)
 {
-    if (sneaking != IsSneaking())
+    if (abSneaking != IsSneaking())
     {
-        IAnimationGraphManagerHolder_SetGraphVariable_bool(&unk048, &FixedStrings_strIsInSneak, sneaking);
-        if (sneaking)
+        IAnimationGraphManagerHolder_SetGraphVariable_bool(&unk048, &FixedStrings_strIsInSneak, abSneaking);
+        if (abSneaking)
         {
-            SpellItem* spell = 0;
-            BGSEntryPoint::HandleEntryPoint(static_cast<BGSEntryPoint::ENTRY_POINT>(0x45), this, &spell);
-            if (spell)
+            SpellItem* pspell = 0;
+            BGSEntryPoint::HandleEntryPoint(static_cast<BGSEntryPoint::ENTRY_POINT>(0x45), this, &pspell);
+            if (pspell)
             {
-                ApplySpell(spell, this, 0);
+                ApplySpell(pspell, this, 0);
             }
             NiPointer<TESObjectREFR> ref(this);
             TESObjectREFR_Events::SendEnterSneaking(ref);
         }
-        moveState = sneaking ? 1 : 0;
+        moveState = abSneaking ? 1 : 0;
     }
     return true;
 }
@@ -2788,15 +2788,15 @@ public:
 };
 
 // src: PC_PDB_2019 0x140db8940
-bool Actor::SetupTweenerForNextIdleTargetLocAndOrient(const TESIdleForm& idle, const SubgraphIdentifier& subgraph,
-                                                    const NiPoint3& location, const NiPoint3& orientation)
+bool Actor::SetupTweenerForNextIdleTargetLocAndOrient(const TESIdleForm& arIdle, const SubgraphIdentifier& arSubGraphID,
+                                                    const NiPoint3& arTargetLocation, const NiPoint3& arTargetOrient)
 {
-    BSScrapArray<AnimationSystemUtils::UtilsClipData> clips;
-    IdleResultMovementData movement;
-    return AnimationSystemUtils::GetStoredClipInfoFromEvent(subgraph, idle.animGraphName, idle.animEvent, clips) &&
-           MovementTweenerAnimationUtils::GetAnimationMovementData(*this, idle.GetFormID(), idle.formEditorID, clips,
-                                                                  movement, true) &&
-           SetupTweenerForNextIdleTargetLocAndOrient(&movement, location, orientation);
+    BSScrapArray<AnimationSystemUtils::UtilsClipData> clipData;
+    IdleResultMovementData idleData;
+    return AnimationSystemUtils::GetStoredClipInfoFromEvent(arSubGraphID, arIdle.animGraphName, arIdle.animEvent, clipData) &&
+           MovementTweenerAnimationUtils::GetAnimationMovementData(*this, arIdle.GetFormID(), arIdle.formEditorID, clipData,
+                                                                  idleData, true) &&
+           SetupTweenerForNextIdleTargetLocAndOrient(&idleData, arTargetLocation, arTargetOrient);
 }
 }   // namespace ns_Actor_SetupTweenerForNextIdleTargetLocAndOrient_SubgraphIdentifier
 
@@ -2901,20 +2901,20 @@ private:
 };
 
 // src: PC_PDB_2019 0x140db8c40
-bool Actor::SetupTweenerForNextIdleTargetLocAndOrient(IdleResultMovementData* idle, const NiPoint3& targetPosition,
-                                                    const NiPoint3& targetRotation)
+bool Actor::SetupTweenerForNextIdleTargetLocAndOrient(IdleResultMovementData* apIdleData, const NiPoint3& arTargetLocation,
+                                                    const NiPoint3& arTargetOrient)
 {
     bool success = false;
-    if (movementController.HasValue() && idle) {
+    if (movementController.HasValue() && apIdleData) {
         IMovementInterface* movementInterface = movementController->GetInterface(IMovementSetTweener_TypeString);
         if (IMovementSetTweener* tweener = static_cast<IMovementSetTweener*>(movementInterface)) {
-            NiMatrix3 rotation;
-            actorState.GetCCRotation(rotation);
-            const NiPoint3 idleTranslation = rotation.Rotate(idle->translation);
-            const NiPoint3 idleRotation = idle->rotation;
+            NiMatrix3 currentCCOrient;
+            actorState.GetCCRotation(currentCCOrient);
+            const NiPoint3 idleEndVel = currentCCOrient.Rotate(apIdleData->translation);
+            const NiPoint3 idleEndRotSpeed = apIdleData->rotation;
             MovementCorrection correction;
-            correction.SetupCorrectionTargetPosVelAndIdle(*idle, targetPosition, targetRotation, idleTranslation,
-                                                         idleRotation);
+            correction.SetupCorrectionTargetPosVelAndIdle(*apIdleData, arTargetLocation, arTargetOrient, idleEndVel,
+                                                         idleEndRotSpeed);
             success = tweener->SetTweenerData(correction);
         }
     }
@@ -3102,22 +3102,22 @@ public:
     virtual void UnequipArmorFromSlot(BIPED_OBJECT aeSlot, bool abUnk);
 };
 
-void Actor::UnequipArmorFromSlot(BIPED_OBJECT aeSlot, bool abUnk)
+void Actor::UnequipArmorFromSlot(BIPED_OBJECT aeBipedObject, bool aMarkAsReequippable)
 {
     BSTSmartPointer<BipedAnim> spBiped = GetBiped();
     if (spBiped) {
-        BIPOBJECT* pBipObj = &spBiped->object[aeSlot];
+        BIPOBJECT* pBipObj = &spBiped->object[aeBipedObject];
         if (pBipObj) {
             TESBoundObject* pObj = pBipObj->item.pObject;
             if (pObj) {
-                if (abUnk) {
-                    BGSInventoryItem::FindEquippedStackFunctor findFunctor;
-                    BGSInventoryItem::SetFlagFunctor setFunctor(4, true);
+                if (aMarkAsReequippable) {
+                    BGSInventoryItem::FindEquippedStackFunctor findEquippedStack;
+                    BGSInventoryItem::SetFlagFunctor setShouldEquip(4, true);
                     if (pBipObj->item.pObject->IsBoundObject()) {
                         FindAndWriteStackDataForInventoryItem(
                             pObj,
-                            findFunctor,
-                            setFunctor,
+                            findEquippedStack,
+                            setShouldEquip,
                             BGSInventoryList::StandardObjectCompareCallbackFn,
                             false);
                     }

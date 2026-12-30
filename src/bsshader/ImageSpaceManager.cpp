@@ -298,28 +298,28 @@ struct ImageSpaceManager
     void AddEffect(uint32_t index, ImageSpaceEffect* value);
 };
 
-void ImageSpaceManager::AddEffect(uint32_t index, ImageSpaceEffect* value)
+void ImageSpaceManager::AddEffect(uint32_t aiIndex, ImageSpaceEffect* apEffect)
 {
-    if (index >= pEffectList_m_usSize)
+    if (aiIndex >= pEffectList_m_usSize)
     {
-        pEffectList_m_usSize = (uint16_t)(index + 1);
-        if (value)
+        pEffectList_m_usSize = (uint16_t)(aiIndex + 1);
+        if (apEffect)
             ++pEffectList_m_usESize;
     }
     else
     {
-        if (value)
+        if (apEffect)
         {
-            if (pEffectList_m_pBase[index] == NULL)
+            if (pEffectList_m_pBase[aiIndex] == NULL)
                 ++pEffectList_m_usESize;
         }
         else
         {
-            if (pEffectList_m_pBase[index] != NULL)
+            if (pEffectList_m_pBase[aiIndex] != NULL)
                 pEffectList_m_usESize = (uint16_t)(pEffectList_m_usESize + 0xFFFF);
         }
     }
-    pEffectList_m_pBase[index] = value;
+    pEffectList_m_pBase[aiIndex] = apEffect;
 }
 }   // namespace ns_ImageSpaceManager_AddEffect
 
@@ -457,11 +457,11 @@ struct ImageSpaceManager {
 void ImageSpaceManager_RenderEffect_ImageSpaceEffect(ImageSpaceManager* object, void* entry, void* a, void* b, void* c);
 
 // Runs ImageSpaceManager_RenderEffect_ImageSpaceEffect on entry index in allocation context 0x1f.
-void ImageSpaceManager::RenderEffect(uint32_t index, void* a, void* b, void* c)
+void ImageSpaceManager::RenderEffect(uint32_t aiEffect, void* aiSourceTarget, void* aiDestTarget, void* apParam)
 {
     const uint32_t savedContext = etMemContextS;
     etMemContextS = 0x1F;
-    ImageSpaceManager_RenderEffect_ImageSpaceEffect(this, pEffectList_m_pBase[index], a, b, c);
+    ImageSpaceManager_RenderEffect_ImageSpaceEffect(this, pEffectList_m_pBase[aiEffect], aiSourceTarget, aiDestTarget, apParam);
     etMemContextS = savedContext;
 }
 }   // namespace ns_ImageSpaceManager_RenderEffect_ImageSpaceEffectEnum
@@ -572,11 +572,11 @@ struct ImageSpaceManager {
 void ImageSpaceManager_RenderEffect_ImageSpaceEffect_NiTexture(ImageSpaceManager* object, void* entry, void* a, void* b, void* c);
 
 // Runs ImageSpaceManager_RenderEffect_ImageSpaceEffect_NiTexture on entry index in allocation context 0x1f.
-void ImageSpaceManager::RenderEffect(uint32_t index, void* a, void* b, void* c)
+void ImageSpaceManager::RenderEffect(uint32_t aiEffect, void* apSourceBuffer, void* aiDestTarget, void* apParam)
 {
     const uint32_t savedContext = etMemContextS;
     etMemContextS = 0x1F;
-    ImageSpaceManager_RenderEffect_ImageSpaceEffect_NiTexture(this, pEffectList_m_pBase[index], a, b, c);
+    ImageSpaceManager_RenderEffect_ImageSpaceEffect_NiTexture(this, pEffectList_m_pBase[aiEffect], apSourceBuffer, aiDestTarget, apParam);
     etMemContextS = savedContext;
 }
 }   // namespace ns_ImageSpaceManager_RenderEffect_ImageSpaceEffectEnum_NiTexture
@@ -599,7 +599,7 @@ extern Root* ImageSpaceManager_pInstance;
 
 void BSImagespaceShaderCopy_CopyRenderTarget(uint64_t object, void* context, uint32_t value);
 
-void ImageSpaceManager_Copy(int value, void* context)
+void ImageSpaceManager_Copy(int auiSrc, void* auiDst)
 {
     Root* root = ImageSpaceManager_pInstance;
     Holder* holder = root->unknown018;
@@ -609,7 +609,7 @@ void ImageSpaceManager_Copy(int value, void* context)
     uint64_t adjusted = field - 0x118;
     if (adjusted == 0)
         return;
-    BSImagespaceShaderCopy_CopyRenderTarget(adjusted, context, value);
+    BSImagespaceShaderCopy_CopyRenderTarget(adjusted, auiDst, auiSrc);
 }
 }   // namespace ns_ImageSpaceManager_Copy
 
@@ -633,11 +633,11 @@ extern __declspec(thread) unsigned int etMemContextS;
 extern Type* ImageSpaceManager_pInstance;
 void ImageSpaceManager_RenderEffect_ImageSpaceEffect(Type*, unsigned __int64, unsigned int, unsigned int, unsigned __int64);
 
-void ImageSpaceManager_Gamma(int auiArg0, int auiArg1, bool auiArg2)
+void ImageSpaceManager_Gamma(int auiSrc, int auiDst, bool abResizeToFullResolution)
 {
 	unsigned int v0 = etMemContextS;
 	etMemContextS = 0x1f;
-	ImageSpaceManager_RenderEffect_ImageSpaceEffect(ImageSpaceManager_pInstance, ImageSpaceManager_pInstance->p18->a0[(unsigned __int64)((unsigned char)auiArg2 ? 0x10 : 0xe)], (unsigned int)auiArg0, (unsigned int)auiArg1, 0);
+	ImageSpaceManager_RenderEffect_ImageSpaceEffect(ImageSpaceManager_pInstance, ImageSpaceManager_pInstance->p18->a0[(unsigned __int64)((unsigned char)abResizeToFullResolution ? 0x10 : 0xe)], (unsigned int)auiSrc, (unsigned int)auiDst, 0);
 	etMemContextS = v0;
 }
 }   // namespace ns_ImageSpaceManager_Gamma
@@ -676,8 +676,8 @@ struct ImageSpaceManager {
     void SetOverrideBaseData(void* value);
 };
 
-void ImageSpaceManager::SetOverrideBaseData(void* value) {
-    pOverRideBaseData = value;
+void ImageSpaceManager::SetOverrideBaseData(void* apBaseData) {
+    pOverRideBaseData = apBaseData;
 }
 }   // namespace ns_ImageSpaceManager_SetOverrideBaseData
 
@@ -819,10 +819,10 @@ struct ImageSpaceManager {
 void ImageSpaceManager_UpdateLUTData(void* member, void* argument);
 
 // Calls ImageSpaceManager_UpdateLUTData on the member at +0x130 when an argument is given.
-void ImageSpaceManager::SetLUTData(void* argument)
+void ImageSpaceManager::SetLUTData(void* apLUTData)
 {
-    if (argument) {
-        ImageSpaceManager_UpdateLUTData(member, argument);
+    if (apLUTData) {
+        ImageSpaceManager_UpdateLUTData(member, apLUTData);
     }
 }
 }   // namespace ns_ImageSpaceManager_SetLUTData
@@ -927,9 +927,9 @@ struct ImageSpaceManager
 
 void ImageSpaceManager_UpdateLUTData(ImageSpaceLUTData* a_dst, const ImageSpaceLUTData* a_src);
 
-void ImageSpaceManager::SetOverrideLUTData(const ImageSpaceLUTData* a_src)
+void ImageSpaceManager::SetOverrideLUTData(const ImageSpaceLUTData* apLUTData)
 {
-    if (a_src) {
+    if (apLUTData) {
         if (!pOverrideLUTData) {
             if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -937,17 +937,17 @@ void ImageSpaceManager::SetOverrideLUTData(const ImageSpaceLUTData* a_src)
             ImageSpaceLUTData* mem = (ImageSpaceLUTData*)MemoryManager_Instance_cbuffer.Allocate(sizeof(ImageSpaceLUTData), 0, false);
             pOverrideLUTData = mem ? ImageSpaceLUTData_ctor(mem) : 0;
             for (uint32_t i = 0; i < 4; ++i) {
-                pOverrideLUTData->flags[i] = a_src->flags[i];
-                BSFixedString_operator_assign(&pOverrideLUTData->handles[i], &a_src->handles[i]);
-                if (BSFixedString_QLength(&a_src->handles[i])) {
-                    ImageSpaceManager_GetOrCreateLUTDataTexture(&pOverrideLUTData->resolved[i], &a_src->handles[i]);
+                pOverrideLUTData->flags[i] = apLUTData->flags[i];
+                BSFixedString_operator_assign(&pOverrideLUTData->handles[i], &apLUTData->handles[i]);
+                if (BSFixedString_QLength(&apLUTData->handles[i])) {
+                    ImageSpaceManager_GetOrCreateLUTDataTexture(&pOverrideLUTData->resolved[i], &apLUTData->handles[i]);
                     pOverrideLUTData->values[i] = pOverrideLUTData->resolved[i]->value;
                 } else {
                     pOverrideLUTData->values[i] = BSGraphics_gState_pDefaultImagespaceLUT;
                 }
             }
         } else {
-            ImageSpaceManager_UpdateLUTData(pOverrideLUTData, a_src);
+            ImageSpaceManager_UpdateLUTData(pOverrideLUTData, apLUTData);
         }
     } else {
         ImageSpaceLUTData* old = pOverrideLUTData;
@@ -981,9 +981,9 @@ extern uint32_t BSGraphics_gRenderTargetManager_pRenderTargetDataA_0_uiHeight;
 void ImageSpaceManager_CreatePartialScreenGeometry_float(void* object, float x, float y);
 
 // Runs ImageSpaceManager_CreatePartialScreenGeometry_float with the position scaled by the screen size at 0x14384fd30.
-void ImageSpaceManager_CreatePartialScreenGeometry_uint(ImageSpaceManager* object, uint32_t x, uint32_t y)
+void ImageSpaceManager_CreatePartialScreenGeometry_uint(ImageSpaceManager* object, uint32_t auiPixelsX, uint32_t auiPixelsY)
 {
-    ImageSpaceManager_CreatePartialScreenGeometry_float(object, static_cast<float>(x) / static_cast<float>(BSGraphics_gRenderTargetManager), static_cast<float>(y) / static_cast<float>(BSGraphics_gRenderTargetManager_pRenderTargetDataA_0_uiHeight));
+    ImageSpaceManager_CreatePartialScreenGeometry_float(object, static_cast<float>(auiPixelsX) / static_cast<float>(BSGraphics_gRenderTargetManager), static_cast<float>(auiPixelsY) / static_cast<float>(BSGraphics_gRenderTargetManager_pRenderTargetDataA_0_uiHeight));
 }
 }   // namespace ns_ImageSpaceManager_CreatePartialScreenGeometry_uint
 
@@ -2089,13 +2089,13 @@ struct ImageSpaceManager
     void PrepareEffectRange(int32_t first, int32_t last);
 };
 
-void ImageSpaceManager::PrepareEffectRange(int32_t first, int32_t last)
+void ImageSpaceManager::PrepareEffectRange(int32_t aiFirst, int32_t aiLast)
 {
     ImageSpaceManager_iLastEffect = -1;
     ImageSpaceManager_iActiveEffectsCount = 0;
-    if (first <= last)
+    if (aiFirst <= aiLast)
     {
-        int32_t index = first;
+        int32_t index = aiFirst;
         do
         {
             ImageSpaceEffect* entry = pEffectList_m_pBase[(uint32_t)index];
@@ -2104,7 +2104,7 @@ void ImageSpaceManager::PrepareEffectRange(int32_t first, int32_t last)
                 ++ImageSpaceManager_iActiveEffectsCount;
                 ImageSpaceManager_iLastEffect = index;
             }
-        } while (++index <= last);
+        } while (++index <= aiLast);
     }
 }
 }   // namespace ns_ImageSpaceManager_PrepareEffectRange
@@ -2333,9 +2333,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool ImageSpaceManager_lambda_f9c7a5c4_operator_call(HandleOwner* owner, void** handle)
+bool ImageSpaceManager_lambda_f9c7a5c4_operator_call(HandleOwner* owner, void** aHandle)
 {
-    void* entry = *handle;
+    void* entry = *aHandle;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_NiTexture((char*)BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, entry, owner->key);
@@ -2350,9 +2350,9 @@ namespace ns_ImageSpaceManager_lambda_c3d2559e_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool ImageSpaceManager_lambda_c3d2559e_operator_call(void*, void** handle)
+bool ImageSpaceManager_lambda_c3d2559e_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
     return true;
 }
 }   // namespace ns_ImageSpaceManager_lambda_c3d2559e_operator_call
@@ -2362,9 +2362,9 @@ namespace ns_ImageSpaceManager_lambda_c3d2559e_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool ImageSpaceManager_lambda_c3d2559e_helper_func_cdecl(void* apArg)
+bool ImageSpaceManager_lambda_c3d2559e_helper_func_cdecl(void* aHandle)
 {
-	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, apArg);
+	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
 	return true;
 }
 }   // namespace ns_ImageSpaceManager_lambda_c3d2559e_helper_func_cdecl
@@ -2605,16 +2605,16 @@ struct EffectArray {
     EffectArray* NiTArray_ImageSpaceEffect_NiTMallocInterface_ImageSpaceEffect_ctor(uint16_t initialCapacity, uint16_t growth);
 };
 
-EffectArray* EffectArray::NiTArray_ImageSpaceEffect_NiTMallocInterface_ImageSpaceEffect_ctor(uint16_t initialCapacity, uint16_t growth)
+EffectArray* EffectArray::NiTArray_ImageSpaceEffect_NiTMallocInterface_ImageSpaceEffect_ctor(uint16_t uiMaxSize, uint16_t uiGrowBy)
 {
-    capacity = initialCapacity;
+    capacity = uiMaxSize;
     dispatch = &NiTArray_ImageSpaceEffect_NiTMallocInterface_ImageSpaceEffect_vftable;
     size = 0;
     filled = 0;
-    growBy = growth;
-    if (initialCapacity) {
+    growBy = uiGrowBy;
+    if (uiMaxSize) {
         elements = static_cast<ImageSpaceEffect**>(
-            NiMalloc_uint64(static_cast<size_t>(initialCapacity) * sizeof(*elements)));
+            NiMalloc_uint64(static_cast<size_t>(uiMaxSize) * sizeof(*elements)));
         return this;
     }
     elements = 0;
@@ -2642,15 +2642,15 @@ extern const void* const NiTPrimitiveArray_ImageSpaceEffect_vftable[];
 void* NiMalloc_uint64(size_t bytes);
 
 // src: RTTI: constructor of NiTPrimitiveArray<ImageSpaceEffect*>(maxSize, growBy) (base constructor inlined)
-NiTPrimitiveArray_ImageSpaceEffect* ConstructNiTPrimitiveArray_ImageSpaceEffect(NiTPrimitiveArray_ImageSpaceEffect* array, uint16_t maxSize, uint16_t growBy)
+NiTPrimitiveArray_ImageSpaceEffect* ConstructNiTPrimitiveArray_ImageSpaceEffect(NiTPrimitiveArray_ImageSpaceEffect* array, uint16_t uiMaxSize, uint16_t uiGrowBy)
 {
     array->vtable = NiTArray_ImageSpaceEffect_NiTMallocInterface_ImageSpaceEffect_vftable;
-    array->m_usMaxSize = maxSize;
-    array->m_usGrowBy = growBy;
+    array->m_usMaxSize = uiMaxSize;
+    array->m_usGrowBy = uiGrowBy;
     array->m_usSize = 0;
     array->m_usESize = 0;
-    if (maxSize) {
-        array->m_pBase = (void**)NiMalloc_uint64(sizeof(void*) * maxSize);
+    if (uiMaxSize) {
+        array->m_pBase = (void**)NiMalloc_uint64(sizeof(void*) * uiMaxSize);
     } else {
         array->m_pBase = nullptr;
     }
@@ -18151,12 +18151,12 @@ struct CharPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t CharPtrArray::Add(char* const& item)
+uint32_t CharPtrArray::Add(char* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(char*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<char**>(data)[index]) char*(item);
+        new (&static_cast<char**>(data)[index]) char*(aValue);
     }
     return index;
 }
@@ -18383,13 +18383,13 @@ struct Context {
 extern __declspec(thread) Context* BSGraphics_pCurContext;
 extern Context* BSGraphics_pDefaultContext;
 
-void BSGraphics_Renderer_ClearTextureStencil(void* unused, uint32_t index)
+void BSGraphics_Renderer_ClearTextureStencil(void* unused, uint32_t auiStage)
 {
     RenderState& s = BSGraphics_pCurContext ? BSGraphics_pCurContext->state : BSGraphics_pDefaultContext->state;
-    if (s.values[index] != 0) {
-        s.values[index] = 0;
+    if (s.values[auiStage] != 0) {
+        s.values[auiStage] = 0;
         s.clean = 0;
-        s.dirty |= 1 << index;
+        s.dirty |= 1 << auiStage;
         s.flags |= 1;
     }
 }
@@ -18575,11 +18575,11 @@ struct ShaderMacro {
 };
 
 // src: reasoned - zero-initialises a two-pointer object and returns it.
-ShaderMacro* BSImagespaceShaderAlphaBlend_GetImagespaceFXMacros(BSImagespaceShaderAlphaBlend* self, ShaderMacro* out)
+ShaderMacro* BSImagespaceShaderAlphaBlend_GetImagespaceFXMacros(BSImagespaceShaderAlphaBlend* self, ShaderMacro* apMacros)
 {
-    out->Name = 0;
-    out->Definition = 0;
-    return out;
+    apMacros->Name = 0;
+    apMacros->Definition = 0;
+    return apMacros;
 }
 }   // namespace ns_BSImagespaceShaderAlphaBlend_GetImagespaceFXMacros
 
@@ -18592,11 +18592,11 @@ struct ShaderMacro {
 };
 
 // src: reasoned - zero-initialises a two-pointer object and returns it.
-ShaderMacro* BSImagespaceShaderAmbientOcclusion_GetImagespaceFXMacros(BSImagespaceShaderAmbientOcclusion* self, ShaderMacro* out)
+ShaderMacro* BSImagespaceShaderAmbientOcclusion_GetImagespaceFXMacros(BSImagespaceShaderAmbientOcclusion* self, ShaderMacro* apMacros)
 {
-    out->Name = 0;
-    out->Definition = 0;
-    return out;
+    apMacros->Name = 0;
+    apMacros->Definition = 0;
+    return apMacros;
 }
 }   // namespace ns_BSImagespaceShaderAmbientOcclusion_GetImagespaceFXMacros
 
@@ -18609,11 +18609,11 @@ struct ShaderMacro {
 };
 
 // src: reasoned - zero-initialises a two-pointer object and returns it.
-ShaderMacro* BSImagespaceShaderAmbientOcclusionBlur_GetImagespaceFXMacros(BSImagespaceShaderAmbientOcclusionBlur* self, ShaderMacro* out)
+ShaderMacro* BSImagespaceShaderAmbientOcclusionBlur_GetImagespaceFXMacros(BSImagespaceShaderAmbientOcclusionBlur* self, ShaderMacro* apMacros)
 {
-    out->first = 0;
-    out->second = 0;
-    return out;
+    apMacros->first = 0;
+    apMacros->second = 0;
+    return apMacros;
 }
 }   // namespace ns_BSImagespaceShaderAmbientOcclusionBlur_GetImagespaceFXMacros
 
@@ -18630,13 +18630,13 @@ struct Descriptor
 
 extern unsigned char str_11[];
 
-Descriptor* BSImagespaceShaderBlur11_GetImagespaceFXMacros(BSImagespaceShaderBlur11* object, Descriptor* descriptor)
+Descriptor* BSImagespaceShaderBlur11_GetImagespaceFXMacros(BSImagespaceShaderBlur11* object, Descriptor* apMacros)
 {
-    descriptor->unknown000 = "TEXTAP";
-    descriptor->unknown008 = str_11;
-    descriptor->unknown010 = nullptr;
-    descriptor->unknown018 = nullptr;
-    return descriptor;
+    apMacros->unknown000 = "TEXTAP";
+    apMacros->unknown008 = str_11;
+    apMacros->unknown010 = nullptr;
+    apMacros->unknown018 = nullptr;
+    return apMacros;
 }
 }   // namespace ns_BSImagespaceShaderBlur11_GetImagespaceFXMacros
 
@@ -18656,13 +18656,13 @@ struct Descriptor {
 struct Describer;
 
 // Describes the "TEXTAP" entry.  src: STRING "TEXTAP"
-Descriptor* BSImagespaceShaderBlur13_GetImagespaceFXMacros(Describer* describer, Descriptor* out)
+Descriptor* BSImagespaceShaderBlur13_GetImagespaceFXMacros(Describer* describer, Descriptor* apMacros)
 {
-    out->name = "TEXTAP";
-    out->table = &str_13;
-    out->first = 0;
-    out->second = 0;
-    return out;
+    apMacros->name = "TEXTAP";
+    apMacros->table = &str_13;
+    apMacros->first = 0;
+    apMacros->second = 0;
+    return apMacros;
 }
 }   // namespace ns_BSImagespaceShaderBlur13_GetImagespaceFXMacros
 
@@ -18682,13 +18682,13 @@ struct Descriptor {
 struct Describer;
 
 // Describes the "TEXTAP" entry.  src: STRING "TEXTAP"
-Descriptor* BSImagespaceShaderBlur15_GetImagespaceFXMacros(Describer* describer, Descriptor* out)
+Descriptor* BSImagespaceShaderBlur15_GetImagespaceFXMacros(Describer* describer, Descriptor* apMacros)
 {
-    out->name = "TEXTAP";
-    out->table = &str_15;
-    out->first = 0;
-    out->second = 0;
-    return out;
+    apMacros->name = "TEXTAP";
+    apMacros->table = &str_15;
+    apMacros->first = 0;
+    apMacros->second = 0;
+    return apMacros;
 }
 }   // namespace ns_BSImagespaceShaderBlur15_GetImagespaceFXMacros
 
@@ -18733,13 +18733,13 @@ struct Descriptor {
 struct Describer;
 
 // Describes the "TEXTAP" entry.  src: STRING "TEXTAP"
-Descriptor* BSImagespaceShaderBlur5_GetImagespaceFXMacros(Describer* describer, Descriptor* out)
+Descriptor* BSImagespaceShaderBlur5_GetImagespaceFXMacros(Describer* describer, Descriptor* apMacros)
 {
-    out->name = "TEXTAP";
-    out->table = &str_5;
-    out->first = 0;
-    out->second = 0;
-    return out;
+    apMacros->name = "TEXTAP";
+    apMacros->table = &str_5;
+    apMacros->first = 0;
+    apMacros->second = 0;
+    return apMacros;
 }
 }   // namespace ns_BSImagespaceShaderBlur5_GetImagespaceFXMacros
 
@@ -18759,13 +18759,13 @@ struct Descriptor {
 struct Describer;
 
 // Describes the "TEXTAP" entry.  src: STRING "TEXTAP"
-Descriptor* BSImagespaceShaderBlur7_GetImagespaceFXMacros(Describer* describer, Descriptor* out)
+Descriptor* BSImagespaceShaderBlur7_GetImagespaceFXMacros(Describer* describer, Descriptor* apMacros)
 {
-    out->name = "TEXTAP";
-    out->table = &str_7;
-    out->first = 0;
-    out->second = 0;
-    return out;
+    apMacros->name = "TEXTAP";
+    apMacros->table = &str_7;
+    apMacros->first = 0;
+    apMacros->second = 0;
+    return apMacros;
 }
 }   // namespace ns_BSImagespaceShaderBlur7_GetImagespaceFXMacros
 
@@ -18785,15 +18785,15 @@ struct Descriptor
 extern unsigned char str_9[];
 extern unsigned char str_empty[];
 
-Descriptor* BSImagespaceShaderBlur9_GetImagespaceFXMacros(BSImagespaceShaderBlur9* object, Descriptor* descriptor)
+Descriptor* BSImagespaceShaderBlur9_GetImagespaceFXMacros(BSImagespaceShaderBlur9* object, Descriptor* apMacros)
 {
-    descriptor->unknown000 = "TEXTAP";
-    descriptor->unknown008 = str_9;
-    descriptor->unknown010 = "COLORRANGE";
-    descriptor->unknown018 = str_empty;
-    descriptor->unknown020 = nullptr;
-    descriptor->unknown028 = nullptr;
-    return descriptor;
+    apMacros->unknown000 = "TEXTAP";
+    apMacros->unknown008 = str_9;
+    apMacros->unknown010 = "COLORRANGE";
+    apMacros->unknown018 = str_empty;
+    apMacros->unknown020 = nullptr;
+    apMacros->unknown028 = nullptr;
+    return apMacros;
 }
 }   // namespace ns_BSImagespaceShaderBlur9_GetImagespaceFXMacros
 
@@ -18805,14 +18805,14 @@ extern const char str_GRIDSIZE_X[];
 extern const char str_480[];
 
 // src: REASONED stores four referenced strings and clears the two unused descriptor slots.
-const char** BuildStringDescriptor(const void*, const char** fields) {
-    fields[0] = str_TEXTAP;
-    fields[1] = str_11;
-    fields[2] = str_GRIDSIZE_X;
-    fields[3] = str_480;
-    fields[4] = nullptr;
-    fields[5] = nullptr;
-    return fields;
+const char** BuildStringDescriptor(const void*, const char** apMacros) {
+    apMacros[0] = str_TEXTAP;
+    apMacros[1] = str_11;
+    apMacros[2] = str_GRIDSIZE_X;
+    apMacros[3] = str_480;
+    apMacros[4] = nullptr;
+    apMacros[5] = nullptr;
+    return apMacros;
 }
 }   // namespace ns_BSImagespaceShaderBlurX11_480CS_GetImagespaceFXMacros
 
@@ -18824,14 +18824,14 @@ extern const char str_GRIDSIZE_X[];
 extern const char str_480[];
 
 // src: REASONED stores four referenced strings and clears the two unused descriptor slots.
-const char** BuildStringDescriptor(const void*, const char** fields) {
-    fields[0] = str_TEXTAP;
-    fields[1] = str_13;
-    fields[2] = str_GRIDSIZE_X;
-    fields[3] = str_480;
-    fields[4] = nullptr;
-    fields[5] = nullptr;
-    return fields;
+const char** BuildStringDescriptor(const void*, const char** apMacros) {
+    apMacros[0] = str_TEXTAP;
+    apMacros[1] = str_13;
+    apMacros[2] = str_GRIDSIZE_X;
+    apMacros[3] = str_480;
+    apMacros[4] = nullptr;
+    apMacros[5] = nullptr;
+    return apMacros;
 }
 }   // namespace ns_BSImagespaceShaderBlurX13_480CS_GetImagespaceFXMacros
 
@@ -18843,14 +18843,14 @@ extern const char str_GRIDSIZE_X[];
 extern const char str_480[];
 
 // src: REASONED stores four referenced strings and clears the two unused descriptor slots.
-const char** BuildStringDescriptor(const void*, const char** fields) {
-    fields[0] = str_TEXTAP;
-    fields[1] = str_15;
-    fields[2] = str_GRIDSIZE_X;
-    fields[3] = str_480;
-    fields[4] = nullptr;
-    fields[5] = nullptr;
-    return fields;
+const char** BuildStringDescriptor(const void*, const char** apMacros) {
+    apMacros[0] = str_TEXTAP;
+    apMacros[1] = str_15;
+    apMacros[2] = str_GRIDSIZE_X;
+    apMacros[3] = str_480;
+    apMacros[4] = nullptr;
+    apMacros[5] = nullptr;
+    return apMacros;
 }
 }   // namespace ns_BSImagespaceShaderBlurX15_480CS_GetImagespaceFXMacros
 
@@ -18862,14 +18862,14 @@ extern const char str_GRIDSIZE_X[];
 extern const char str_480[];
 
 // src: REASONED stores four referenced strings and clears the two unused descriptor slots.
-const char** BuildStringDescriptor(const void*, const char** fields) {
-    fields[0] = str_TEXTAP;
-    fields[1] = str_3;
-    fields[2] = str_GRIDSIZE_X;
-    fields[3] = str_480;
-    fields[4] = nullptr;
-    fields[5] = nullptr;
-    return fields;
+const char** BuildStringDescriptor(const void*, const char** apMacros) {
+    apMacros[0] = str_TEXTAP;
+    apMacros[1] = str_3;
+    apMacros[2] = str_GRIDSIZE_X;
+    apMacros[3] = str_480;
+    apMacros[4] = nullptr;
+    apMacros[5] = nullptr;
+    return apMacros;
 }
 }   // namespace ns_BSImagespaceShaderBlurX3_480CS_GetImagespaceFXMacros
 
@@ -18881,14 +18881,14 @@ extern const char str_GRIDSIZE_X[];
 extern const char str_480[];
 
 // src: REASONED stores four referenced strings and clears the two unused descriptor slots.
-const char** BuildStringDescriptor(const void*, const char** fields) {
-    fields[0] = str_TEXTAP;
-    fields[1] = str_5;
-    fields[2] = str_GRIDSIZE_X;
-    fields[3] = str_480;
-    fields[4] = nullptr;
-    fields[5] = nullptr;
-    return fields;
+const char** BuildStringDescriptor(const void*, const char** apMacros) {
+    apMacros[0] = str_TEXTAP;
+    apMacros[1] = str_5;
+    apMacros[2] = str_GRIDSIZE_X;
+    apMacros[3] = str_480;
+    apMacros[4] = nullptr;
+    apMacros[5] = nullptr;
+    return apMacros;
 }
 }   // namespace ns_BSImagespaceShaderBlurX5_480CS_GetImagespaceFXMacros
 
@@ -18900,14 +18900,14 @@ extern const char str_GRIDSIZE_X[];
 extern const char str_480[];
 
 // src: REASONED stores four referenced strings and clears the two unused descriptor slots.
-const char** BuildStringDescriptor(const void*, const char** fields) {
-    fields[0] = str_TEXTAP;
-    fields[1] = str_7;
-    fields[2] = str_GRIDSIZE_X;
-    fields[3] = str_480;
-    fields[4] = nullptr;
-    fields[5] = nullptr;
-    return fields;
+const char** BuildStringDescriptor(const void*, const char** apMacros) {
+    apMacros[0] = str_TEXTAP;
+    apMacros[1] = str_7;
+    apMacros[2] = str_GRIDSIZE_X;
+    apMacros[3] = str_480;
+    apMacros[4] = nullptr;
+    apMacros[5] = nullptr;
+    return apMacros;
 }
 }   // namespace ns_BSImagespaceShaderBlurX7_480CS_GetImagespaceFXMacros
 
@@ -18919,14 +18919,14 @@ extern const char str_GRIDSIZE_X[];
 extern const char str_480[];
 
 // src: REASONED stores four referenced strings and clears the two unused descriptor slots.
-const char** BuildStringDescriptor(const void*, const char** fields) {
-    fields[0] = str_TEXTAP;
-    fields[1] = str_9;
-    fields[2] = str_GRIDSIZE_X;
-    fields[3] = str_480;
-    fields[4] = nullptr;
-    fields[5] = nullptr;
-    return fields;
+const char** BuildStringDescriptor(const void*, const char** apMacros) {
+    apMacros[0] = str_TEXTAP;
+    apMacros[1] = str_9;
+    apMacros[2] = str_GRIDSIZE_X;
+    apMacros[3] = str_480;
+    apMacros[4] = nullptr;
+    apMacros[5] = nullptr;
+    return apMacros;
 }
 }   // namespace ns_BSImagespaceShaderBlurX9_480CS_GetImagespaceFXMacros
 
@@ -18938,14 +18938,14 @@ extern const char str_GRIDSIZE_Y[];
 extern const char str_270[];
 
 // src: REASONED stores four referenced strings and clears the two unused descriptor slots.
-const char** BuildStringDescriptor(const void*, const char** fields) {
-    fields[0] = str_TEXTAP;
-    fields[1] = str_11;
-    fields[2] = str_GRIDSIZE_Y;
-    fields[3] = str_270;
-    fields[4] = nullptr;
-    fields[5] = nullptr;
-    return fields;
+const char** BuildStringDescriptor(const void*, const char** apMacros) {
+    apMacros[0] = str_TEXTAP;
+    apMacros[1] = str_11;
+    apMacros[2] = str_GRIDSIZE_Y;
+    apMacros[3] = str_270;
+    apMacros[4] = nullptr;
+    apMacros[5] = nullptr;
+    return apMacros;
 }
 }   // namespace ns_BSImagespaceShaderBlurY11_270CS_GetImagespaceFXMacros
 
@@ -18957,14 +18957,14 @@ extern const char str_GRIDSIZE_Y[];
 extern const char str_270[];
 
 // src: REASONED stores four referenced strings and clears the two unused descriptor slots.
-const char** BuildStringDescriptor(const void*, const char** fields) {
-    fields[0] = str_TEXTAP;
-    fields[1] = str_13;
-    fields[2] = str_GRIDSIZE_Y;
-    fields[3] = str_270;
-    fields[4] = nullptr;
-    fields[5] = nullptr;
-    return fields;
+const char** BuildStringDescriptor(const void*, const char** apMacros) {
+    apMacros[0] = str_TEXTAP;
+    apMacros[1] = str_13;
+    apMacros[2] = str_GRIDSIZE_Y;
+    apMacros[3] = str_270;
+    apMacros[4] = nullptr;
+    apMacros[5] = nullptr;
+    return apMacros;
 }
 }   // namespace ns_BSImagespaceShaderBlurY13_270CS_GetImagespaceFXMacros
 
@@ -18976,14 +18976,14 @@ extern const char str_GRIDSIZE_Y[];
 extern const char str_270[];
 
 // src: REASONED stores four referenced strings and clears the two unused descriptor slots.
-const char** BuildStringDescriptor(const void*, const char** fields) {
-    fields[0] = str_TEXTAP;
-    fields[1] = str_13;
-    fields[2] = str_GRIDSIZE_Y;
-    fields[3] = str_270;
-    fields[4] = nullptr;
-    fields[5] = nullptr;
-    return fields;
+const char** BuildStringDescriptor(const void*, const char** apMacros) {
+    apMacros[0] = str_TEXTAP;
+    apMacros[1] = str_13;
+    apMacros[2] = str_GRIDSIZE_Y;
+    apMacros[3] = str_270;
+    apMacros[4] = nullptr;
+    apMacros[5] = nullptr;
+    return apMacros;
 }
 }   // namespace ns_BSImagespaceShaderBlurY15_270CS_GetImagespaceFXMacros
 
@@ -18995,14 +18995,14 @@ extern const char str_GRIDSIZE_Y[];
 extern const char str_270[];
 
 // src: REASONED stores four referenced strings and clears the two unused descriptor slots.
-const char** BuildStringDescriptor(const void*, const char** fields) {
-    fields[0] = str_TEXTAP;
-    fields[1] = str_3;
-    fields[2] = str_GRIDSIZE_Y;
-    fields[3] = str_270;
-    fields[4] = nullptr;
-    fields[5] = nullptr;
-    return fields;
+const char** BuildStringDescriptor(const void*, const char** apMacros) {
+    apMacros[0] = str_TEXTAP;
+    apMacros[1] = str_3;
+    apMacros[2] = str_GRIDSIZE_Y;
+    apMacros[3] = str_270;
+    apMacros[4] = nullptr;
+    apMacros[5] = nullptr;
+    return apMacros;
 }
 }   // namespace ns_BSImagespaceShaderBlurY3_270CS_GetImagespaceFXMacros
 
@@ -19014,14 +19014,14 @@ extern const char str_GRIDSIZE_Y[];
 extern const char str_270[];
 
 // src: REASONED stores four referenced strings and clears the two unused descriptor slots.
-const char** BuildStringDescriptor(const void*, const char** fields) {
-    fields[0] = str_TEXTAP;
-    fields[1] = str_5;
-    fields[2] = str_GRIDSIZE_Y;
-    fields[3] = str_270;
-    fields[4] = nullptr;
-    fields[5] = nullptr;
-    return fields;
+const char** BuildStringDescriptor(const void*, const char** apMacros) {
+    apMacros[0] = str_TEXTAP;
+    apMacros[1] = str_5;
+    apMacros[2] = str_GRIDSIZE_Y;
+    apMacros[3] = str_270;
+    apMacros[4] = nullptr;
+    apMacros[5] = nullptr;
+    return apMacros;
 }
 }   // namespace ns_BSImagespaceShaderBlurY5_270CS_GetImagespaceFXMacros
 
@@ -19033,14 +19033,14 @@ extern const char str_GRIDSIZE_Y[];
 extern const char str_270[];
 
 // src: REASONED stores four referenced strings and clears the two unused descriptor slots.
-const char** BuildStringDescriptor(const void*, const char** fields) {
-    fields[0] = str_TEXTAP;
-    fields[1] = str_7;
-    fields[2] = str_GRIDSIZE_Y;
-    fields[3] = str_270;
-    fields[4] = nullptr;
-    fields[5] = nullptr;
-    return fields;
+const char** BuildStringDescriptor(const void*, const char** apMacros) {
+    apMacros[0] = str_TEXTAP;
+    apMacros[1] = str_7;
+    apMacros[2] = str_GRIDSIZE_Y;
+    apMacros[3] = str_270;
+    apMacros[4] = nullptr;
+    apMacros[5] = nullptr;
+    return apMacros;
 }
 }   // namespace ns_BSImagespaceShaderBlurY7_270CS_GetImagespaceFXMacros
 
@@ -19052,14 +19052,14 @@ extern const char str_GRIDSIZE_Y[];
 extern const char str_270[];
 
 // src: REASONED stores four referenced strings and clears the two unused descriptor slots.
-const char** BuildStringDescriptor(const void*, const char** fields) {
-    fields[0] = str_TEXTAP;
-    fields[1] = str_9;
-    fields[2] = str_GRIDSIZE_Y;
-    fields[3] = str_270;
-    fields[4] = nullptr;
-    fields[5] = nullptr;
-    return fields;
+const char** BuildStringDescriptor(const void*, const char** apMacros) {
+    apMacros[0] = str_TEXTAP;
+    apMacros[1] = str_9;
+    apMacros[2] = str_GRIDSIZE_Y;
+    apMacros[3] = str_270;
+    apMacros[4] = nullptr;
+    apMacros[5] = nullptr;
+    return apMacros;
 }
 }   // namespace ns_BSImagespaceShaderBlurY9_270CS_GetImagespaceFXMacros
 
@@ -19102,13 +19102,13 @@ struct Descriptor {
 struct Describer;
 
 // Describes the "HORIZONTAL_BLUR" entry.  src: STRING "HORIZONTAL_BLUR"
-Descriptor* BSImagespaceShaderBokehDepthOfFieldPass2_GetImagespaceFXMacros(Describer* describer, Descriptor* out)
+Descriptor* BSImagespaceShaderBokehDepthOfFieldPass2_GetImagespaceFXMacros(Describer* describer, Descriptor* apMacros)
 {
-    out->name = "HORIZONTAL_BLUR";
-    out->table = &str_empty;
-    out->first = 0;
-    out->second = 0;
-    return out;
+    apMacros->name = "HORIZONTAL_BLUR";
+    apMacros->table = &str_empty;
+    apMacros->first = 0;
+    apMacros->second = 0;
+    return apMacros;
 }
 }   // namespace ns_BSImagespaceShaderBokehDepthOfFieldPass2_GetImagespaceFXMacros
 
@@ -19128,13 +19128,13 @@ struct Descriptor {
 struct Describer;
 
 // Describes the "VERTICAL_BLUR" entry.  src: STRING "VERTICAL_BLUR"
-Descriptor* BSImagespaceShaderBokehDepthOfFieldPass3_GetImagespaceFXMacros(Describer* describer, Descriptor* out)
+Descriptor* BSImagespaceShaderBokehDepthOfFieldPass3_GetImagespaceFXMacros(Describer* describer, Descriptor* apMacros)
 {
-    out->name = "VERTICAL_BLUR";
-    out->table = &str_empty;
-    out->first = 0;
-    out->second = 0;
-    return out;
+    apMacros->name = "VERTICAL_BLUR";
+    apMacros->table = &str_empty;
+    apMacros->first = 0;
+    apMacros->second = 0;
+    return apMacros;
 }
 }   // namespace ns_BSImagespaceShaderBokehDepthOfFieldPass3_GetImagespaceFXMacros
 
@@ -19154,13 +19154,13 @@ struct Descriptor {
 struct Describer;
 
 // Describes the "COMPOSITE" entry.  src: STRING "COMPOSITE"
-Descriptor* BSImagespaceShaderBokehDepthOfFieldPass4_GetImagespaceFXMacros(Describer* describer, Descriptor* out)
+Descriptor* BSImagespaceShaderBokehDepthOfFieldPass4_GetImagespaceFXMacros(Describer* describer, Descriptor* apMacros)
 {
-    out->name = "COMPOSITE";
-    out->table = &str_empty;
-    out->first = 0;
-    out->second = 0;
-    return out;
+    apMacros->name = "COMPOSITE";
+    apMacros->table = &str_empty;
+    apMacros->first = 0;
+    apMacros->second = 0;
+    return apMacros;
 }
 }   // namespace ns_BSImagespaceShaderBokehDepthOfFieldPass4_GetImagespaceFXMacros
 
@@ -19197,14 +19197,14 @@ extern const char str_BRIGHTPASS[];
 extern const char str_empty[];
 
 // src: REASONED stores the referenced strings and clears the two terminating descriptor slots.
-const char** BSImagespaceShaderBrightPassBlur11_GetImagespaceFXMacros(const void*, const char** fields) {
-    fields[0] = str_TEXTAP;
-    fields[1] = str_11;
-    fields[2] = str_BRIGHTPASS;
-    fields[3] = str_empty;
-    fields[4] = nullptr;
-    fields[5] = nullptr;
-    return fields;
+const char** BSImagespaceShaderBrightPassBlur11_GetImagespaceFXMacros(const void*, const char** apMacros) {
+    apMacros[0] = str_TEXTAP;
+    apMacros[1] = str_11;
+    apMacros[2] = str_BRIGHTPASS;
+    apMacros[3] = str_empty;
+    apMacros[4] = nullptr;
+    apMacros[5] = nullptr;
+    return apMacros;
 }
 }   // namespace ns_BSImagespaceShaderBrightPassBlur11_GetImagespaceFXMacros
 
@@ -19216,14 +19216,14 @@ extern const char str_BRIGHTPASS[];
 extern const char str_empty[];
 
 // src: REASONED stores the referenced strings and clears the two terminating descriptor slots.
-const char** BuildStringDescriptor(const void*, const char** fields) {
-    fields[0] = str_TEXTAP;
-    fields[1] = str_13;
-    fields[2] = str_BRIGHTPASS;
-    fields[3] = str_empty;
-    fields[4] = nullptr;
-    fields[5] = nullptr;
-    return fields;
+const char** BuildStringDescriptor(const void*, const char** apMacros) {
+    apMacros[0] = str_TEXTAP;
+    apMacros[1] = str_13;
+    apMacros[2] = str_BRIGHTPASS;
+    apMacros[3] = str_empty;
+    apMacros[4] = nullptr;
+    apMacros[5] = nullptr;
+    return apMacros;
 }
 }   // namespace ns_BSImagespaceShaderBrightPassBlur13_GetImagespaceFXMacros
 
@@ -19235,14 +19235,14 @@ extern const char str_BRIGHTPASS[];
 extern const char str_empty[];
 
 // src: REASONED stores the referenced strings and clears the two terminating descriptor slots.
-const char** BuildStringDescriptor(const void*, const char** fields) {
-    fields[0] = str_TEXTAP;
-    fields[1] = str_15;
-    fields[2] = str_BRIGHTPASS;
-    fields[3] = str_empty;
-    fields[4] = nullptr;
-    fields[5] = nullptr;
-    return fields;
+const char** BuildStringDescriptor(const void*, const char** apMacros) {
+    apMacros[0] = str_TEXTAP;
+    apMacros[1] = str_15;
+    apMacros[2] = str_BRIGHTPASS;
+    apMacros[3] = str_empty;
+    apMacros[4] = nullptr;
+    apMacros[5] = nullptr;
+    return apMacros;
 }
 }   // namespace ns_BSImagespaceShaderBrightPassBlur15_GetImagespaceFXMacros
 
@@ -19260,15 +19260,15 @@ struct BSImagespaceShaderBrightPassBlur3 {
 };
 
 // src: RTTI - BSImagespaceShaderBrightPassBlur3, virtual function slot 17: the shader's defines, null-terminated.
-ShaderMacro* BSImagespaceShaderBrightPassBlur3::BSImagespaceShaderBrightPassBlur3_GetImagespaceFXMacros(ShaderMacro* defines)
+ShaderMacro* BSImagespaceShaderBrightPassBlur3::BSImagespaceShaderBrightPassBlur3_GetImagespaceFXMacros(ShaderMacro* apMacros)
 {
-    defines[0].name = "TEXTAP";
-    defines[0].definition = "3";
-    defines[1].name = "BRIGHTPASS";
-    defines[1].definition = "";
-    defines[2].name = NULL;
-    defines[2].definition = NULL;
-    return defines;
+    apMacros[0].name = "TEXTAP";
+    apMacros[0].definition = "3";
+    apMacros[1].name = "BRIGHTPASS";
+    apMacros[1].definition = "";
+    apMacros[2].name = NULL;
+    apMacros[2].definition = NULL;
+    return apMacros;
 }
 }   // namespace ns_BSImagespaceShaderBrightPassBlur3_GetImagespaceFXMacros
 
@@ -19289,15 +19289,15 @@ struct ImageSpaceShaderTechnique
 };
 
 // src: reasoned name (fills the shader define list ending in a null entry)
-ShaderDefine* ImageSpaceShaderTechnique::GetDefines(ShaderDefine* defines)
+ShaderDefine* ImageSpaceShaderTechnique::GetDefines(ShaderDefine* apMacros)
 {
-    defines[0].name = "TEXTAP";
-    defines[0].definition = str_5;
-    defines[1].name = "BRIGHTPASS";
-    defines[1].definition = str_empty;
-    defines[2].name = 0;
-    defines[2].definition = 0;
-    return defines;
+    apMacros[0].name = "TEXTAP";
+    apMacros[0].definition = str_5;
+    apMacros[1].name = "BRIGHTPASS";
+    apMacros[1].definition = str_empty;
+    apMacros[2].name = 0;
+    apMacros[2].definition = 0;
+    return apMacros;
 }
 }   // namespace ns_BSImagespaceShaderBrightPassBlur5_GetImagespaceFXMacros
 
@@ -19309,14 +19309,14 @@ extern const char str_BRIGHTPASS[];
 extern const char str_empty[];
 
 // src: REASONED stores the referenced strings and clears the two terminating descriptor slots.
-const char** BuildStringDescriptor(const void*, const char** fields) {
-    fields[0] = str_TEXTAP;
-    fields[1] = str_7;
-    fields[2] = str_BRIGHTPASS;
-    fields[3] = str_empty;
-    fields[4] = nullptr;
-    fields[5] = nullptr;
-    return fields;
+const char** BuildStringDescriptor(const void*, const char** apMacros) {
+    apMacros[0] = str_TEXTAP;
+    apMacros[1] = str_7;
+    apMacros[2] = str_BRIGHTPASS;
+    apMacros[3] = str_empty;
+    apMacros[4] = nullptr;
+    apMacros[5] = nullptr;
+    return apMacros;
 }
 }   // namespace ns_BSImagespaceShaderBrightPassBlur7_GetImagespaceFXMacros
 
@@ -19328,14 +19328,14 @@ extern const char str_BRIGHTPASS[];
 extern const char str_empty[];
 
 // src: REASONED stores the referenced strings and clears the two terminating descriptor slots.
-const char** BuildStringDescriptor(const void*, const char** fields) {
-    fields[0] = str_TEXTAP;
-    fields[1] = str_9;
-    fields[2] = str_BRIGHTPASS;
-    fields[3] = str_empty;
-    fields[4] = nullptr;
-    fields[5] = nullptr;
-    return fields;
+const char** BuildStringDescriptor(const void*, const char** apMacros) {
+    apMacros[0] = str_TEXTAP;
+    apMacros[1] = str_9;
+    apMacros[2] = str_BRIGHTPASS;
+    apMacros[3] = str_empty;
+    apMacros[4] = nullptr;
+    apMacros[5] = nullptr;
+    return apMacros;
 }
 }   // namespace ns_BSImagespaceShaderBrightPassBlur9_GetImagespaceFXMacros
 
@@ -19358,17 +19358,17 @@ extern unsigned char str_11[];
 extern unsigned char str_270[];
 extern unsigned char str_empty[];
 
-Descriptor* BSImagespaceShaderBrightPassBlurY11_270CS_GetImagespaceFXMacros(BSImagespaceShaderBrightPassBlurY11_270CS* object, Descriptor* descriptor)
+Descriptor* BSImagespaceShaderBrightPassBlurY11_270CS_GetImagespaceFXMacros(BSImagespaceShaderBrightPassBlurY11_270CS* object, Descriptor* apMacros)
 {
-    descriptor->unknown000 = "TEXTAP";
-    descriptor->unknown008 = str_11;
-    descriptor->unknown010 = "GRIDSIZE_Y";
-    descriptor->unknown018 = str_270;
-    descriptor->unknown020 = "BRIGHTPASS";
-    descriptor->unknown028 = str_empty;
-    descriptor->unknown030 = nullptr;
-    descriptor->unknown038 = nullptr;
-    return descriptor;
+    apMacros->unknown000 = "TEXTAP";
+    apMacros->unknown008 = str_11;
+    apMacros->unknown010 = "GRIDSIZE_Y";
+    apMacros->unknown018 = str_270;
+    apMacros->unknown020 = "BRIGHTPASS";
+    apMacros->unknown028 = str_empty;
+    apMacros->unknown030 = nullptr;
+    apMacros->unknown038 = nullptr;
+    return apMacros;
 }
 }   // namespace ns_BSImagespaceShaderBrightPassBlurY11_270CS_GetImagespaceFXMacros
 
@@ -19382,16 +19382,16 @@ extern const char str_BRIGHTPASS[];
 extern const char str_empty[];
 
 // src: REASONED stores the referenced strings and clears the two terminating descriptor slots.
-const char** BuildStringDescriptor(const void*, const char** fields) {
-    fields[0] = str_TEXTAP;
-    fields[1] = str_13;
-    fields[2] = str_GRIDSIZE_Y;
-    fields[3] = str_270;
-    fields[4] = str_BRIGHTPASS;
-    fields[5] = str_empty;
-    fields[6] = nullptr;
-    fields[7] = nullptr;
-    return fields;
+const char** BuildStringDescriptor(const void*, const char** apMacros) {
+    apMacros[0] = str_TEXTAP;
+    apMacros[1] = str_13;
+    apMacros[2] = str_GRIDSIZE_Y;
+    apMacros[3] = str_270;
+    apMacros[4] = str_BRIGHTPASS;
+    apMacros[5] = str_empty;
+    apMacros[6] = nullptr;
+    apMacros[7] = nullptr;
+    return apMacros;
 }
 }   // namespace ns_BSImagespaceShaderBrightPassBlurY13_270CS_GetImagespaceFXMacros
 
@@ -19405,16 +19405,16 @@ extern const char str_BRIGHTPASS[];
 extern const char str_empty[];
 
 // src: REASONED stores the referenced strings and clears the two terminating descriptor slots.
-const char** BuildStringDescriptor(const void*, const char** fields) {
-    fields[0] = str_TEXTAP;
-    fields[1] = str_15;
-    fields[2] = str_GRIDSIZE_Y;
-    fields[3] = str_270;
-    fields[4] = str_BRIGHTPASS;
-    fields[5] = str_empty;
-    fields[6] = nullptr;
-    fields[7] = nullptr;
-    return fields;
+const char** BuildStringDescriptor(const void*, const char** apMacros) {
+    apMacros[0] = str_TEXTAP;
+    apMacros[1] = str_15;
+    apMacros[2] = str_GRIDSIZE_Y;
+    apMacros[3] = str_270;
+    apMacros[4] = str_BRIGHTPASS;
+    apMacros[5] = str_empty;
+    apMacros[6] = nullptr;
+    apMacros[7] = nullptr;
+    return apMacros;
 }
 }   // namespace ns_BSImagespaceShaderBrightPassBlurY15_270CS_GetImagespaceFXMacros
 
@@ -19428,16 +19428,16 @@ extern const char str_BRIGHTPASS[];
 extern const char str_empty[];
 
 // src: REASONED stores the referenced strings and clears the two terminating descriptor slots.
-const char** BuildStringDescriptor(const void*, const char** fields) {
-    fields[0] = str_TEXTAP;
-    fields[1] = str_3;
-    fields[2] = str_GRIDSIZE_Y;
-    fields[3] = str_270;
-    fields[4] = str_BRIGHTPASS;
-    fields[5] = str_empty;
-    fields[6] = nullptr;
-    fields[7] = nullptr;
-    return fields;
+const char** BuildStringDescriptor(const void*, const char** apMacros) {
+    apMacros[0] = str_TEXTAP;
+    apMacros[1] = str_3;
+    apMacros[2] = str_GRIDSIZE_Y;
+    apMacros[3] = str_270;
+    apMacros[4] = str_BRIGHTPASS;
+    apMacros[5] = str_empty;
+    apMacros[6] = nullptr;
+    apMacros[7] = nullptr;
+    return apMacros;
 }
 }   // namespace ns_BSImagespaceShaderBrightPassBlurY3_270CS_GetImagespaceFXMacros
 
@@ -19451,16 +19451,16 @@ extern const char str_BRIGHTPASS[];
 extern const char str_empty[];
 
 // src: REASONED stores the referenced strings and clears the two terminating descriptor slots.
-const char** BuildStringDescriptor(const void*, const char** fields) {
-    fields[0] = str_TEXTAP;
-    fields[1] = str_5;
-    fields[2] = str_GRIDSIZE_Y;
-    fields[3] = str_270;
-    fields[4] = str_BRIGHTPASS;
-    fields[5] = str_empty;
-    fields[6] = nullptr;
-    fields[7] = nullptr;
-    return fields;
+const char** BuildStringDescriptor(const void*, const char** apMacros) {
+    apMacros[0] = str_TEXTAP;
+    apMacros[1] = str_5;
+    apMacros[2] = str_GRIDSIZE_Y;
+    apMacros[3] = str_270;
+    apMacros[4] = str_BRIGHTPASS;
+    apMacros[5] = str_empty;
+    apMacros[6] = nullptr;
+    apMacros[7] = nullptr;
+    return apMacros;
 }
 }   // namespace ns_BSImagespaceShaderBrightPassBlurY5_270CS_GetImagespaceFXMacros
 
@@ -19474,16 +19474,16 @@ extern const char str_BRIGHTPASS[];
 extern const char str_empty[];
 
 // src: REASONED stores the referenced strings and clears the two terminating descriptor slots.
-const char** BuildStringDescriptor(const void*, const char** fields) {
-    fields[0] = str_TEXTAP;
-    fields[1] = str_7;
-    fields[2] = str_GRIDSIZE_Y;
-    fields[3] = str_270;
-    fields[4] = str_BRIGHTPASS;
-    fields[5] = str_empty;
-    fields[6] = nullptr;
-    fields[7] = nullptr;
-    return fields;
+const char** BuildStringDescriptor(const void*, const char** apMacros) {
+    apMacros[0] = str_TEXTAP;
+    apMacros[1] = str_7;
+    apMacros[2] = str_GRIDSIZE_Y;
+    apMacros[3] = str_270;
+    apMacros[4] = str_BRIGHTPASS;
+    apMacros[5] = str_empty;
+    apMacros[6] = nullptr;
+    apMacros[7] = nullptr;
+    return apMacros;
 }
 }   // namespace ns_BSImagespaceShaderBrightPassBlurY7_270CS_GetImagespaceFXMacros
 
@@ -19495,14 +19495,14 @@ extern const char str_GRIDSIZE_Y[];
 extern const char str_270[];
 
 // src: REASONED stores four referenced strings and clears the two unused descriptor slots.
-const char** BuildStringDescriptor(const void*, const char** fields) {
-    fields[0] = str_TEXTAP;
-    fields[1] = str_9;
-    fields[2] = str_GRIDSIZE_Y;
-    fields[3] = str_270;
-    fields[4] = nullptr;
-    fields[5] = nullptr;
-    return fields;
+const char** BuildStringDescriptor(const void*, const char** apMacros) {
+    apMacros[0] = str_TEXTAP;
+    apMacros[1] = str_9;
+    apMacros[2] = str_GRIDSIZE_Y;
+    apMacros[3] = str_270;
+    apMacros[4] = nullptr;
+    apMacros[5] = nullptr;
+    return apMacros;
 }
 }   // namespace ns_BSImagespaceShaderBrightPassBlurY9_270CS_GetImagespaceFXMacros
 
@@ -19608,11 +19608,11 @@ struct ShaderMacro {
 };
 
 // src: reasoned - zero-initialises a two-pointer object and returns it.
-ShaderMacro* BSImagespaceShaderCopy_GetImagespaceFXMacros(BSImagespaceShaderCopy* self, ShaderMacro* out)
+ShaderMacro* BSImagespaceShaderCopy_GetImagespaceFXMacros(BSImagespaceShaderCopy* self, ShaderMacro* apMacros)
 {
-    out->Name = 0;
-    out->Definition = 0;
-    return out;
+    apMacros->Name = 0;
+    apMacros->Definition = 0;
+    return apMacros;
 }
 }   // namespace ns_BSImagespaceShaderCopy_GetImagespaceFXMacros
 
@@ -19632,13 +19632,13 @@ struct Descriptor {
 struct Describer;
 
 // Describes the "SCALE_BIAS" entry.  src: STRING "SCALE_BIAS"
-Descriptor* BSImagespaceShaderCopyScaleBias_GetImagespaceFXMacros(Describer* describer, Descriptor* out)
+Descriptor* BSImagespaceShaderCopyScaleBias_GetImagespaceFXMacros(Describer* describer, Descriptor* apMacros)
 {
-    out->name = "SCALE_BIAS";
-    out->table = &str_empty;
-    out->first = 0;
-    out->second = 0;
-    return out;
+    apMacros->name = "SCALE_BIAS";
+    apMacros->table = &str_empty;
+    apMacros->first = 0;
+    apMacros->second = 0;
+    return apMacros;
 }
 }   // namespace ns_BSImagespaceShaderCopyScaleBias_GetImagespaceFXMacros
 
@@ -19658,13 +19658,13 @@ struct Descriptor {
 struct Describer;
 
 // Describes the "COPY_DEPTH" entry.  src: STRING "COPY_DEPTH"
-Descriptor* BSImagespaceShaderCopyShadowMapToArray_GetImagespaceFXMacros(Describer* describer, Descriptor* out)
+Descriptor* BSImagespaceShaderCopyShadowMapToArray_GetImagespaceFXMacros(Describer* describer, Descriptor* apMacros)
 {
-    out->name = "COPY_DEPTH";
-    out->table = &str_empty;
-    out->first = 0;
-    out->second = 0;
-    return out;
+    apMacros->name = "COPY_DEPTH";
+    apMacros->table = &str_empty;
+    apMacros->first = 0;
+    apMacros->second = 0;
+    return apMacros;
 }
 }   // namespace ns_BSImagespaceShaderCopyShadowMapToArray_GetImagespaceFXMacros
 
@@ -19684,13 +19684,13 @@ struct Descriptor {
 struct Describer;
 
 // Describes the "COPY_STENCIL" entry.  src: STRING "COPY_STENCIL"
-Descriptor* BSImagespaceShaderCopyStencil_GetImagespaceFXMacros(Describer* describer, Descriptor* out)
+Descriptor* BSImagespaceShaderCopyStencil_GetImagespaceFXMacros(Describer* describer, Descriptor* apMacros)
 {
-    out->name = "COPY_STENCIL";
-    out->table = &str_empty;
-    out->first = 0;
-    out->second = 0;
-    return out;
+    apMacros->name = "COPY_STENCIL";
+    apMacros->table = &str_empty;
+    apMacros->first = 0;
+    apMacros->second = 0;
+    return apMacros;
 }
 }   // namespace ns_BSImagespaceShaderCopyStencil_GetImagespaceFXMacros
 
@@ -19710,13 +19710,13 @@ struct Descriptor {
 struct Describer;
 
 // Describes the "VIS_ALPHA" entry.  src: STRING "VIS_ALPHA"
-Descriptor* BSImagespaceShaderCopyVisAlpha_GetImagespaceFXMacros(Describer* describer, Descriptor* out)
+Descriptor* BSImagespaceShaderCopyVisAlpha_GetImagespaceFXMacros(Describer* describer, Descriptor* apMacros)
 {
-    out->name = "VIS_ALPHA";
-    out->table = &str_empty;
-    out->first = 0;
-    out->second = 0;
-    return out;
+    apMacros->name = "VIS_ALPHA";
+    apMacros->table = &str_empty;
+    apMacros->first = 0;
+    apMacros->second = 0;
+    return apMacros;
 }
 }   // namespace ns_BSImagespaceShaderCopyVisAlpha_GetImagespaceFXMacros
 
@@ -19736,13 +19736,13 @@ struct Descriptor {
 struct Describer;
 
 // Describes the "COPY_STENCIL_AND_WATER_MAT_ID" entry.  src: STRING "COPY_STENCIL_AND_WATER_MAT_ID"
-Descriptor* BSImagespaceShaderCopyWaterMask_GetImagespaceFXMacros(Describer* describer, Descriptor* out)
+Descriptor* BSImagespaceShaderCopyWaterMask_GetImagespaceFXMacros(Describer* describer, Descriptor* apMacros)
 {
-    out->name = "COPY_STENCIL_AND_WATER_MAT_ID";
-    out->table = &str_empty;
-    out->first = 0;
-    out->second = 0;
-    return out;
+    apMacros->name = "COPY_STENCIL_AND_WATER_MAT_ID";
+    apMacros->table = &str_empty;
+    apMacros->first = 0;
+    apMacros->second = 0;
+    return apMacros;
 }
 }   // namespace ns_BSImagespaceShaderCopyWaterMask_GetImagespaceFXMacros
 
@@ -19755,11 +19755,11 @@ struct ShaderMacro {
 };
 
 // src: reasoned - zero-initialises a two-pointer object and returns it.
-ShaderMacro* BSImagespaceShaderDepthOfField_GetImagespaceFXMacros(BSImagespaceShaderDepthOfField* self, ShaderMacro* out)
+ShaderMacro* BSImagespaceShaderDepthOfField_GetImagespaceFXMacros(BSImagespaceShaderDepthOfField* self, ShaderMacro* apMacros)
 {
-    out->first = 0;
-    out->second = 0;
-    return out;
+    apMacros->first = 0;
+    apMacros->second = 0;
+    return apMacros;
 }
 }   // namespace ns_BSImagespaceShaderDepthOfField_GetImagespaceFXMacros
 
@@ -19779,13 +19779,13 @@ struct Descriptor {
 struct Describer;
 
 // Describes the "FOGGED" entry.  src: STRING "FOGGED"
-Descriptor* BSImagespaceShaderDepthOfFieldFogged_GetImagespaceFXMacros(Describer* describer, Descriptor* out)
+Descriptor* BSImagespaceShaderDepthOfFieldFogged_GetImagespaceFXMacros(Describer* describer, Descriptor* apMacros)
 {
-    out->name = "FOGGED";
-    out->table = &str_empty;
-    out->first = 0;
-    out->second = 0;
-    return out;
+    apMacros->name = "FOGGED";
+    apMacros->table = &str_empty;
+    apMacros->first = 0;
+    apMacros->second = 0;
+    return apMacros;
 }
 }   // namespace ns_BSImagespaceShaderDepthOfFieldFogged_GetImagespaceFXMacros
 
@@ -19794,7 +19794,7 @@ namespace ns_BSImagespaceShaderDepthOfFieldSplitScreen_GetImagespaceFXMacros {
 struct BSImagespaceShaderDepthOfFieldSplitScreen {
     char m_pad[1];
 };
-void* BSImagespaceShaderDepthOfFieldSplitScreen_GetImagespaceFXMacros(BSImagespaceShaderDepthOfFieldSplitScreen* self, void** dst) { dst[0] = 0; dst[1] = 0; return dst; }
+void* BSImagespaceShaderDepthOfFieldSplitScreen_GetImagespaceFXMacros(BSImagespaceShaderDepthOfFieldSplitScreen* self, void** apMacros) { apMacros[0] = 0; apMacros[1] = 0; return apMacros; }
 }   // namespace ns_BSImagespaceShaderDepthOfFieldSplitScreen_GetImagespaceFXMacros
 
 // @f4 0x142802b80
@@ -19813,13 +19813,13 @@ struct Descriptor {
 struct Describer;
 
 // Describes the "DISTANT" entry.  src: STRING "DISTANT"
-Descriptor* BSImagespaceShaderDistantBlur_GetImagespaceFXMacros(Describer* describer, Descriptor* out)
+Descriptor* BSImagespaceShaderDistantBlur_GetImagespaceFXMacros(Describer* describer, Descriptor* apMacros)
 {
-    out->name = "DISTANT";
-    out->table = &str_empty;
-    out->first = 0;
-    out->second = 0;
-    return out;
+    apMacros->name = "DISTANT";
+    apMacros->table = &str_empty;
+    apMacros->first = 0;
+    apMacros->second = 0;
+    return apMacros;
 }
 }   // namespace ns_BSImagespaceShaderDistantBlur_GetImagespaceFXMacros
 
@@ -19854,7 +19854,7 @@ namespace ns_BSImagespaceShaderDoubleVision_GetImagespaceFXMacros {
 struct BSImagespaceShaderDoubleVision {
     char m_pad[1];
 };
-void* BSImagespaceShaderDoubleVision_GetImagespaceFXMacros(BSImagespaceShaderDoubleVision* self, void** dst) { dst[0] = 0; dst[1] = 0; return dst; }
+void* BSImagespaceShaderDoubleVision_GetImagespaceFXMacros(BSImagespaceShaderDoubleVision* self, void** apMacros) { apMacros[0] = 0; apMacros[1] = 0; return apMacros; }
 }   // namespace ns_BSImagespaceShaderDoubleVision_GetImagespaceFXMacros
 
 // @f4 0x142802c00
@@ -19873,13 +19873,13 @@ struct Descriptor {
 struct Describer;
 
 // Describes the "DOWNSAMPLE_DEPTH" entry.  src: STRING "DOWNSAMPLE_DEPTH"
-Descriptor* BSImagespaceShaderDownsampleDepth_GetImagespaceFXMacros(Describer* describer, Descriptor* out)
+Descriptor* BSImagespaceShaderDownsampleDepth_GetImagespaceFXMacros(Describer* describer, Descriptor* apMacros)
 {
-    out->name = "DOWNSAMPLE_DEPTH";
-    out->table = &str_empty;
-    out->first = 0;
-    out->second = 0;
-    return out;
+    apMacros->name = "DOWNSAMPLE_DEPTH";
+    apMacros->table = &str_empty;
+    apMacros->first = 0;
+    apMacros->second = 0;
+    return apMacros;
 }
 }   // namespace ns_BSImagespaceShaderDownsampleDepth_GetImagespaceFXMacros
 
@@ -19888,7 +19888,7 @@ namespace ns_BSImagespaceShaderFXAA_GetImagespaceFXMacros {
 struct BSImagespaceShaderFXAA {
     char m_pad[1];
 };
-void* BSImagespaceShaderFXAA_GetImagespaceFXMacros(BSImagespaceShaderFXAA* self, void** dst) { dst[0] = 0; dst[1] = 0; return dst; }
+void* BSImagespaceShaderFXAA_GetImagespaceFXMacros(BSImagespaceShaderFXAA* self, void** apMacros) { apMacros[0] = 0; apMacros[1] = 0; return apMacros; }
 }   // namespace ns_BSImagespaceShaderFXAA_GetImagespaceFXMacros
 
 // @f4 0x142802c40
@@ -19899,7 +19899,7 @@ namespace ns_BSImagespaceShaderGammaCorrect_GetImagespaceFXMacros {
 struct BSImagespaceShaderGammaCorrect {
     char m_pad[1];
 };
-void* BSImagespaceShaderGammaCorrect_GetImagespaceFXMacros(BSImagespaceShaderGammaCorrect* self, void** dst) { dst[0] = 0; dst[1] = 0; return dst; }
+void* BSImagespaceShaderGammaCorrect_GetImagespaceFXMacros(BSImagespaceShaderGammaCorrect* self, void** apMacros) { apMacros[0] = 0; apMacros[1] = 0; return apMacros; }
 }   // namespace ns_BSImagespaceShaderGammaCorrect_GetImagespaceFXMacros
 
 // @f4 0x142802c60
@@ -19918,13 +19918,13 @@ struct Descriptor {
 struct Describer;
 
 // Describes the "LUT" entry.  src: STRING "LUT"
-Descriptor* BSImagespaceShaderGammaCorrectLUT_GetImagespaceFXMacros(Describer* describer, Descriptor* out)
+Descriptor* BSImagespaceShaderGammaCorrectLUT_GetImagespaceFXMacros(Describer* describer, Descriptor* apMacros)
 {
-    out->name = "LUT";
-    out->table = &str_empty;
-    out->first = 0;
-    out->second = 0;
-    return out;
+    apMacros->name = "LUT";
+    apMacros->table = &str_empty;
+    apMacros->first = 0;
+    apMacros->second = 0;
+    return apMacros;
 }
 }   // namespace ns_BSImagespaceShaderGammaCorrectLUT_GetImagespaceFXMacros
 
@@ -19944,13 +19944,13 @@ struct Descriptor {
 struct Describer;
 
 // Describes the "RESIZE" entry.  src: STRING "RESIZE"
-Descriptor* BSImagespaceShaderGammaCorrectResize_GetImagespaceFXMacros(Describer* describer, Descriptor* out)
+Descriptor* BSImagespaceShaderGammaCorrectResize_GetImagespaceFXMacros(Describer* describer, Descriptor* apMacros)
 {
-    out->name = "RESIZE";
-    out->table = &str_empty;
-    out->first = 0;
-    out->second = 0;
-    return out;
+    apMacros->name = "RESIZE";
+    apMacros->table = &str_empty;
+    apMacros->first = 0;
+    apMacros->second = 0;
+    return apMacros;
 }
 }   // namespace ns_BSImagespaceShaderGammaCorrectResize_GetImagespaceFXMacros
 
@@ -19961,13 +19961,13 @@ struct CallbackDescriptor { const void* first; const void* second; void* firstVa
 extern const char str_LINEARIZE[];
 extern const char str_empty[];
 
-CallbackDescriptor* BSImagespaceShaderGammaLinearize_GetImagespaceFXMacros(void*, CallbackDescriptor* out)
+CallbackDescriptor* BSImagespaceShaderGammaLinearize_GetImagespaceFXMacros(void*, CallbackDescriptor* apMacros)
 {
-    out->first = str_LINEARIZE;
-    out->second = str_empty;
-    out->firstValue = nullptr;
-    out->secondValue = nullptr;
-    return out;
+    apMacros->first = str_LINEARIZE;
+    apMacros->second = str_empty;
+    apMacros->firstValue = nullptr;
+    apMacros->secondValue = nullptr;
+    return apMacros;
 }
 }   // namespace ns_BSImagespaceShaderGammaLinearize_GetImagespaceFXMacros
 
@@ -19987,13 +19987,13 @@ struct Descriptor {
 struct Describer;
 
 // Describes the "GREYSCALE" entry.  src: STRING "GREYSCALE"
-Descriptor* BSImagespaceShaderGreyScale_GetImagespaceFXMacros(Describer* describer, Descriptor* out)
+Descriptor* BSImagespaceShaderGreyScale_GetImagespaceFXMacros(Describer* describer, Descriptor* apMacros)
 {
-    out->name = "GREYSCALE";
-    out->table = &str_empty;
-    out->first = 0;
-    out->second = 0;
-    return out;
+    apMacros->name = "GREYSCALE";
+    apMacros->table = &str_empty;
+    apMacros->first = 0;
+    apMacros->second = 0;
+    return apMacros;
 }
 }   // namespace ns_BSImagespaceShaderGreyScale_GetImagespaceFXMacros
 
@@ -20028,16 +20028,16 @@ extern const char str_HDR[];
 extern const char str_empty[];
 
 // src: REASONED stores the referenced strings and clears the two terminating descriptor slots.
-const char** BuildStringDescriptor(const void*, const char** fields) {
-    fields[0] = str_TEXTAP;
-    fields[1] = str_15;
-    fields[2] = str_GRIDSIZE_X;
-    fields[3] = str_320;
-    fields[4] = str_HDR;
-    fields[5] = str_empty;
-    fields[6] = nullptr;
-    fields[7] = nullptr;
-    return fields;
+const char** BuildStringDescriptor(const void*, const char** apMacros) {
+    apMacros[0] = str_TEXTAP;
+    apMacros[1] = str_15;
+    apMacros[2] = str_GRIDSIZE_X;
+    apMacros[3] = str_320;
+    apMacros[4] = str_HDR;
+    apMacros[5] = str_empty;
+    apMacros[6] = nullptr;
+    apMacros[7] = nullptr;
+    return apMacros;
 }
 }   // namespace ns_BSImagespaceShaderHDRBlurX15_320CS_GetImagespaceFXMacros
 
@@ -20051,16 +20051,16 @@ extern const char str_HDR[];
 extern const char str_empty[];
 
 // src: REASONED stores the referenced strings and clears the two terminating descriptor slots.
-const char** BuildStringDescriptor(const void*, const char** fields) {
-    fields[0] = str_TEXTAP;
-    fields[1] = str_15;
-    fields[2] = str_GRIDSIZE_X;
-    fields[3] = str_480;
-    fields[4] = str_HDR;
-    fields[5] = str_empty;
-    fields[6] = nullptr;
-    fields[7] = nullptr;
-    return fields;
+const char** BuildStringDescriptor(const void*, const char** apMacros) {
+    apMacros[0] = str_TEXTAP;
+    apMacros[1] = str_15;
+    apMacros[2] = str_GRIDSIZE_X;
+    apMacros[3] = str_480;
+    apMacros[4] = str_HDR;
+    apMacros[5] = str_empty;
+    apMacros[6] = nullptr;
+    apMacros[7] = nullptr;
+    return apMacros;
 }
 }   // namespace ns_BSImagespaceShaderHDRBlurX15_480CS_GetImagespaceFXMacros
 
@@ -20080,13 +20080,13 @@ struct Descriptor {
 struct Describer;
 
 // Describes the "DOWNSAMPLE" entry.  src: STRING "DOWNSAMPLE"
-Descriptor* BSImagespaceShaderHDRDownSample16_GetImagespaceFXMacros(Describer* describer, Descriptor* out)
+Descriptor* BSImagespaceShaderHDRDownSample16_GetImagespaceFXMacros(Describer* describer, Descriptor* apMacros)
 {
-    out->name = "DOWNSAMPLE";
-    out->table = &str_16;
-    out->first = 0;
-    out->second = 0;
-    return out;
+    apMacros->name = "DOWNSAMPLE";
+    apMacros->table = &str_16;
+    apMacros->first = 0;
+    apMacros->second = 0;
+    return apMacros;
 }
 }   // namespace ns_BSImagespaceShaderHDRDownSample16_GetImagespaceFXMacros
 
@@ -20124,14 +20124,14 @@ extern const char str_LUM[];
 extern const char str_empty[];
 
 // src: REASONED stores the referenced strings and clears the two terminating descriptor slots.
-const char** BuildStringDescriptor(const void*, const char** fields) {
-    fields[0] = str_DOWNSAMPLE;
-    fields[1] = str_16;
-    fields[2] = str_LUM;
-    fields[3] = str_empty;
-    fields[4] = nullptr;
-    fields[5] = nullptr;
-    return fields;
+const char** BuildStringDescriptor(const void*, const char** apMacros) {
+    apMacros[0] = str_DOWNSAMPLE;
+    apMacros[1] = str_16;
+    apMacros[2] = str_LUM;
+    apMacros[3] = str_empty;
+    apMacros[4] = nullptr;
+    apMacros[5] = nullptr;
+    return apMacros;
 }
 }   // namespace ns_BSImagespaceShaderHDRDownSample16Lum_GetImagespaceFXMacros
 
@@ -20143,14 +20143,14 @@ extern const char str_LUM[];
 extern const char str_empty[];
 
 // src: REASONED stores the referenced strings and clears the two terminating descriptor slots.
-const char** BuildStringDescriptor(const void*, const char** fields) {
-    fields[0] = str_DOWNSAMPLE;
-    fields[1] = str_16;
-    fields[2] = str_LUM;
-    fields[3] = str_empty;
-    fields[4] = nullptr;
-    fields[5] = nullptr;
-    return fields;
+const char** BuildStringDescriptor(const void*, const char** apMacros) {
+    apMacros[0] = str_DOWNSAMPLE;
+    apMacros[1] = str_16;
+    apMacros[2] = str_LUM;
+    apMacros[3] = str_empty;
+    apMacros[4] = nullptr;
+    apMacros[5] = nullptr;
+    return apMacros;
 }
 }   // namespace ns_BSImagespaceShaderHDRDownSample16LumCS_GetImagespaceFXMacros
 
@@ -20222,13 +20222,13 @@ struct Descriptor {
 struct Describer;
 
 // Describes the "DOWNSAMPLE" entry.  src: STRING "DOWNSAMPLE"
-Descriptor* BSImagespaceShaderHDRDownSample4_GetImagespaceFXMacros(Describer* describer, Descriptor* out)
+Descriptor* BSImagespaceShaderHDRDownSample4_GetImagespaceFXMacros(Describer* describer, Descriptor* apMacros)
 {
-    out->name = "DOWNSAMPLE";
-    out->table = &str_4_2;
-    out->first = 0;
-    out->second = 0;
-    return out;
+    apMacros->name = "DOWNSAMPLE";
+    apMacros->table = &str_4_2;
+    apMacros->first = 0;
+    apMacros->second = 0;
+    return apMacros;
 }
 }   // namespace ns_BSImagespaceShaderHDRDownSample4_GetImagespaceFXMacros
 
@@ -20248,13 +20248,13 @@ struct Descriptor {
 struct Describer;
 
 // Describes the "DOWNSAMPLE" entry.  src: STRING "DOWNSAMPLE"
-Descriptor* BSImagespaceShaderHDRDownSample4CS_GetImagespaceFXMacros(Describer* describer, Descriptor* out)
+Descriptor* BSImagespaceShaderHDRDownSample4CS_GetImagespaceFXMacros(Describer* describer, Descriptor* apMacros)
 {
-    out->name = "DOWNSAMPLE";
-    out->table = &str_4_2;
-    out->first = 0;
-    out->second = 0;
-    return out;
+    apMacros->name = "DOWNSAMPLE";
+    apMacros->table = &str_4_2;
+    apMacros->first = 0;
+    apMacros->second = 0;
+    return apMacros;
 }
 }   // namespace ns_BSImagespaceShaderHDRDownSample4CS_GetImagespaceFXMacros
 
@@ -20266,14 +20266,14 @@ extern const char str_DOWNADAPT[];
 extern const char str_empty[];
 
 // src: REASONED stores the referenced strings and clears the two terminating descriptor slots.
-const char** BuildStringDescriptor(const void*, const char** fields) {
-    fields[0] = str_DOWNSAMPLE;
-    fields[1] = str_4_2;
-    fields[2] = str_DOWNADAPT;
-    fields[3] = str_empty;
-    fields[4] = nullptr;
-    fields[5] = nullptr;
-    return fields;
+const char** BuildStringDescriptor(const void*, const char** apMacros) {
+    apMacros[0] = str_DOWNSAMPLE;
+    apMacros[1] = str_4_2;
+    apMacros[2] = str_DOWNADAPT;
+    apMacros[3] = str_empty;
+    apMacros[4] = nullptr;
+    apMacros[5] = nullptr;
+    return apMacros;
 }
 }   // namespace ns_BSImagespaceShaderHDRDownSample4LightAdapt_GetImagespaceFXMacros
 
@@ -20285,14 +20285,14 @@ extern const char str_LUM[];
 extern const char str_empty[];
 
 // src: REASONED stores the referenced strings and clears the two terminating descriptor slots.
-const char** BuildStringDescriptor(const void*, const char** fields) {
-    fields[0] = str_DOWNSAMPLE;
-    fields[1] = str_4_2;
-    fields[2] = str_LUM;
-    fields[3] = str_empty;
-    fields[4] = nullptr;
-    fields[5] = nullptr;
-    return fields;
+const char** BuildStringDescriptor(const void*, const char** apMacros) {
+    apMacros[0] = str_DOWNSAMPLE;
+    apMacros[1] = str_4_2;
+    apMacros[2] = str_LUM;
+    apMacros[3] = str_empty;
+    apMacros[4] = nullptr;
+    apMacros[5] = nullptr;
+    return apMacros;
 }
 }   // namespace ns_BSImagespaceShaderHDRDownSample4LumCS_GetImagespaceFXMacros
 
@@ -20304,14 +20304,14 @@ extern const char str_LUMCLAMP[];
 extern const char str_empty[];
 
 // src: REASONED stores the referenced strings and clears the two terminating descriptor slots.
-const char** BuildStringDescriptor(const void*, const char** fields) {
-    fields[0] = str_DOWNSAMPLE;
-    fields[1] = str_4_2;
-    fields[2] = str_LUMCLAMP;
-    fields[3] = str_empty;
-    fields[4] = nullptr;
-    fields[5] = nullptr;
-    return fields;
+const char** BuildStringDescriptor(const void*, const char** apMacros) {
+    apMacros[0] = str_DOWNSAMPLE;
+    apMacros[1] = str_4_2;
+    apMacros[2] = str_LUMCLAMP;
+    apMacros[3] = str_empty;
+    apMacros[4] = nullptr;
+    apMacros[5] = nullptr;
+    return apMacros;
 }
 }   // namespace ns_BSImagespaceShaderHDRDownSample4LumClamp_GetImagespaceFXMacros
 
@@ -20395,13 +20395,13 @@ struct Descriptor {
 struct Describer;
 
 // Describes the "BLEND" entry.  src: STRING "BLEND"
-Descriptor* BSImagespaceShaderHDRTonemapBlendCinematic_GetImagespaceFXMacros(Describer* describer, Descriptor* out)
+Descriptor* BSImagespaceShaderHDRTonemapBlendCinematic_GetImagespaceFXMacros(Describer* describer, Descriptor* apMacros)
 {
-    out->name = "BLEND";
-    out->table = &str_4_2;
-    out->first = 0;
-    out->second = 0;
-    return out;
+    apMacros->name = "BLEND";
+    apMacros->table = &str_4_2;
+    apMacros->first = 0;
+    apMacros->second = 0;
+    return apMacros;
 }
 }   // namespace ns_BSImagespaceShaderHDRTonemapBlendCinematic_GetImagespaceFXMacros
 
@@ -20413,14 +20413,14 @@ extern const char str_FADE[];
 extern const char str_empty[];
 
 // src: REASONED stores the referenced strings and clears the two terminating descriptor slots.
-const char** BuildStringDescriptor(const void*, const char** fields) {
-    fields[0] = str_BLEND;
-    fields[1] = str_4_2;
-    fields[2] = str_FADE;
-    fields[3] = str_empty;
-    fields[4] = nullptr;
-    fields[5] = nullptr;
-    return fields;
+const char** BuildStringDescriptor(const void*, const char** apMacros) {
+    apMacros[0] = str_BLEND;
+    apMacros[1] = str_4_2;
+    apMacros[2] = str_FADE;
+    apMacros[3] = str_empty;
+    apMacros[4] = nullptr;
+    apMacros[5] = nullptr;
+    return apMacros;
 }
 }   // namespace ns_BSImagespaceShaderHDRTonemapBlendCinematicFade_GetImagespaceFXMacros
 
@@ -20429,7 +20429,7 @@ namespace ns_BSImagespaceShaderHUDGlass_GetImagespaceFXMacros {
 struct BSImagespaceShaderHUDGlass {
     char m_pad[1];
 };
-void* BSImagespaceShaderHUDGlass_GetImagespaceFXMacros(BSImagespaceShaderHUDGlass* self, void** dst) { dst[0] = 0; dst[1] = 0; return dst; }
+void* BSImagespaceShaderHUDGlass_GetImagespaceFXMacros(BSImagespaceShaderHUDGlass* self, void** apMacros) { apMacros[0] = 0; apMacros[1] = 0; return apMacros; }
 }   // namespace ns_BSImagespaceShaderHUDGlass_GetImagespaceFXMacros
 
 // @f4 0x1428031f0
@@ -20448,13 +20448,13 @@ struct Descriptor {
 struct Describer;
 
 // Describes the "BLURX" entry.  src: STRING "BLURX"
-Descriptor* BSImagespaceShaderHUDGlassBlurX_GetImagespaceFXMacros(Describer* describer, Descriptor* out)
+Descriptor* BSImagespaceShaderHUDGlassBlurX_GetImagespaceFXMacros(Describer* describer, Descriptor* apMacros)
 {
-    out->name = "BLURX";
-    out->table = &str_empty;
-    out->first = 0;
-    out->second = 0;
-    return out;
+    apMacros->name = "BLURX";
+    apMacros->table = &str_empty;
+    apMacros->first = 0;
+    apMacros->second = 0;
+    return apMacros;
 }
 }   // namespace ns_BSImagespaceShaderHUDGlassBlurX_GetImagespaceFXMacros
 
@@ -20474,13 +20474,13 @@ struct Descriptor {
 struct Describer;
 
 // Describes the "BLURY" entry.  src: STRING "BLURY"
-Descriptor* BSImagespaceShaderHUDGlassBlurY_GetImagespaceFXMacros(Describer* describer, Descriptor* out)
+Descriptor* BSImagespaceShaderHUDGlassBlurY_GetImagespaceFXMacros(Describer* describer, Descriptor* apMacros)
 {
-    out->name = "BLURY";
-    out->table = &str_empty;
-    out->first = 0;
-    out->second = 0;
-    return out;
+    apMacros->name = "BLURY";
+    apMacros->table = &str_empty;
+    apMacros->first = 0;
+    apMacros->second = 0;
+    return apMacros;
 }
 }   // namespace ns_BSImagespaceShaderHUDGlassBlurY_GetImagespaceFXMacros
 
@@ -20500,12 +20500,12 @@ struct Descriptor {
 struct Describer;
 
 // Describes the "CLEAR" entry.  src: STRING "CLEAR"
-Descriptor* BSImagespaceShaderHUDGlassClear_GetImagespaceFXMacros(Describer* describer, Descriptor* out)
+Descriptor* BSImagespaceShaderHUDGlassClear_GetImagespaceFXMacros(Describer* describer, Descriptor* apMacros)
 {
-    out->name = "CLEAR";
-    out->table = &str_empty;
-    out->first = 0;
-    out->second = 0;
-    return out;
+    apMacros->name = "CLEAR";
+    apMacros->table = &str_empty;
+    apMacros->first = 0;
+    apMacros->second = 0;
+    return apMacros;
 }
 }   // namespace ns_BSImagespaceShaderHUDGlassClear_GetImagespaceFXMacros

@@ -33,10 +33,10 @@ struct CubicPositionKey {
 extern int NiPosKey_ms_iSampleSize;
 extern float NiPosKey_ms_fSampleDelta;
 
-float NiTCBPosKey_ComputeMaxCurvature(const CubicPositionKey *keys, unsigned count) {
+float NiTCBPosKey_ComputeMaxCurvature(const CubicPositionKey *pkKeys, unsigned uiNumKeys) {
     float maximum = 0.0f;
-    for (unsigned i = 0; i < count - 1; ++i) {
-        const CubicPositionKey &key = keys[i];
+    for (unsigned i = 0; i < uiNumKeys - 1; ++i) {
+        const CubicPositionKey &key = pkKeys[i];
         CurvePoint velocity, acceleration, normal;
         for (int sample = 0; sample <= NiPosKey_ms_iSampleSize; ++sample) {
             float t = sample * NiPosKey_ms_fSampleDelta;
@@ -65,23 +65,23 @@ public:
     float v[15];        // 0x10
 };
 
-bool Data::NiTCBPosKey_Equal(const Data* other) const
+bool Data::NiTCBPosKey_Equal(const Data* key1) const
 {
-    if (!NiPosKey_Equal(this, other))
+    if (!NiPosKey_Equal(this, key1))
         return false;
-    return v[0] == other->v[0] &&
-        v[1] == other->v[1] &&
-        v[2] == other->v[2] &&
-        v[3] == other->v[3] &&
-        v[4] == other->v[4] &&
-        v[5] == other->v[5] &&
-        v[6] == other->v[6] &&
-        v[7] == other->v[7] &&
-        v[8] == other->v[8] &&
-        v[9] == other->v[9] &&
-        v[10] == other->v[10] &&
-        v[11] == other->v[11] &&
-        v[12] == other->v[12] &&
-        v[13] == other->v[13] &&
-        v[14] == other->v[14];
+    return v[0] == key1->v[0] &&
+        v[1] == key1->v[1] &&
+        v[2] == key1->v[2] &&
+        v[3] == key1->v[3] &&
+        v[4] == key1->v[4] &&
+        v[5] == key1->v[5] &&
+        v[6] == key1->v[6] &&
+        v[7] == key1->v[7] &&
+        v[8] == key1->v[8] &&
+        v[9] == key1->v[9] &&
+        v[10] == key1->v[10] &&
+        v[11] == key1->v[11] &&
+        v[12] == key1->v[12] &&
+        v[13] == key1->v[13] &&
+        v[14] == key1->v[14];
 }

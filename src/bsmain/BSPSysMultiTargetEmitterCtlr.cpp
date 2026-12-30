@@ -35,11 +35,11 @@ struct Arg1
 
 void NiPSysEmitterCtlr_CopyMembers();
 
-void BSPSysMultiTargetEmitterCtlr::CopyMembers(Arg1* apArg1)
+void BSPSysMultiTargetEmitterCtlr::CopyMembers(Arg1* pDest)
 {
 	NiPSysEmitterCtlr_CopyMembers();
 	unsigned short u882 = usMaxFullEmitters;
-	apArg1->u88 = (unsigned short)u882;
+	pDest->u88 = (unsigned short)u882;
 }
 }   // namespace ns_BSPSysMultiTargetEmitterCtlr_CopyMembers
 
@@ -210,9 +210,9 @@ public:
     unsigned short targetCount;
 };
 
-bool BSPSysMultiTargetEmitterCtlr::BSPSysMultiTargetEmitterCtlr_IsEqual(BSPSysMultiTargetEmitterCtlr* a_other)
+bool BSPSysMultiTargetEmitterCtlr::BSPSysMultiTargetEmitterCtlr_IsEqual(BSPSysMultiTargetEmitterCtlr* pkObject)
 {
-    if (NiPSysEmitterCtlr_IsEqual(a_other) && targets == a_other->targets && targetCount == a_other->targetCount) {
+    if (NiPSysEmitterCtlr_IsEqual(pkObject) && targets == pkObject->targets && targetCount == pkObject->targetCount) {
         return true;
     }
     return false;
@@ -234,12 +234,12 @@ struct Object
 extern void* BSPSysMultiTargetEmitterCtlr_vftable[];
 void NiPSysEmitterCtlr_ctor_char();
 
-Object* BSPSysMultiTargetEmitterCtlr_ctor_char(Object* apThis, void*, unsigned __int64 auiArg2, unsigned short auiArg3)
+Object* BSPSysMultiTargetEmitterCtlr_ctor_char(Object* apThis, void*, unsigned __int64 apMasterParticleSystem, unsigned short ausMaxFullEmitters)
 {
 	NiPSysEmitterCtlr_ctor_char();
-	apThis->u80 = auiArg2;
+	apThis->u80 = apMasterParticleSystem;
 	apThis->pVtable = BSPSysMultiTargetEmitterCtlr_vftable;
-	apThis->u88 = (unsigned short)((unsigned short)auiArg3);
+	apThis->u88 = (unsigned short)((unsigned short)ausMaxFullEmitters);
 	return apThis;
 }
 }   // namespace ns_BSPSysMultiTargetEmitterCtlr_ctor_char

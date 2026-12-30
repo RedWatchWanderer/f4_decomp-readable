@@ -267,13 +267,13 @@ extern "C" void* FixedStrings_strReloadSpeedMult;
 
 extern "C" bool BShkbAnimationGraph_SetVariableImpl_float(void* graph, void* name, float val);
 
-void Obj::TargetFunc(float** valPtr) {
+void Obj::TargetFunc(float** arFunctor) {
     MemTagGuard tag(0x73);
     LockGuard guard(&lock_c8);
     for (uint32_t i = 0; i < arr40.size; ++i) {
         void* graph = arr40.Data()[i];
         if (graph) {
-            BShkbAnimationGraph_SetVariableImpl_float(graph, &FixedStrings_strReloadSpeedMult, **valPtr);
+            BShkbAnimationGraph_SetVariableImpl_float(graph, &FixedStrings_strReloadSpeedMult, **arFunctor);
         }
     }
 }

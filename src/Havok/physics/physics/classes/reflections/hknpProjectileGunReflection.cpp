@@ -11,10 +11,10 @@ namespace ns_finishLoadedObjecthknpProjectileGun {
 
 void hknpProjectileGun_ctor(void* apThis);
 
-void finishLoadedObjecthknpProjectileGun(void* apThis)
+void finishLoadedObjecthknpProjectileGun(void* p)
 {
-	if (apThis)
-		hknpProjectileGun_ctor(apThis);
+	if (p)
+		hknpProjectileGun_ctor(p);
 }
 }   // namespace ns_finishLoadedObjecthknpProjectileGun
 
@@ -29,9 +29,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthknpProjectileGun(Object* apArg1)
+void cleanupLoadedObjecthknpProjectileGun(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthknpProjectileGun
 
@@ -48,9 +48,9 @@ void hknpProjectileGun_ctor(Result* result, int flags);
 // Builds the result with no flags and returns its value.
 void* getVtablehknpProjectileGun()
 {
-    Result result;
-    hknpProjectileGun_ctor(&result, 0);
-    return result.value;
+    Result u;
+    hknpProjectileGun_ctor(&u, 0);
+    return u.value;
 }
 }   // namespace ns_getVtablehknpProjectileGun
 

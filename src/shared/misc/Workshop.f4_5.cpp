@@ -470,15 +470,15 @@ namespace PowerUtils
 }
 
 // src: PC_PDB_2019 0x140244150
-void PowerUtils::PowerGrid::InitItem(TESForm* apForm)
+void PowerUtils::PowerGrid::InitItem(TESForm* apOwner)
 {
     GridSaveLoadData* pIter = LoadGameDataA.begin();
     GridSaveLoadData* pEnd = LoadGameDataA.end();
     for (; pIter != pEnd; ++pIter)
     {
-        TESForm::AddCompileIndex(pIter->uiNodeA, apForm->GetFile(-1));
-        TESForm::AddCompileIndex(pIter->uiNodeB, apForm->GetFile(-1));
-        TESForm::AddCompileIndex(pIter->uiFlags, apForm->GetFile(-1));
+        TESForm::AddCompileIndex(pIter->uiNodeA, apOwner->GetFile(-1));
+        TESForm::AddCompileIndex(pIter->uiNodeB, apOwner->GetFile(-1));
+        TESForm::AddCompileIndex(pIter->uiFlags, apOwner->GetFile(-1));
         const uint32_t uiFlags = pIter->uiFlags;
         const uint32_t uiNodeB = pIter->uiNodeB;
         const uint32_t uiNodeA = pIter->uiNodeA;
@@ -489,11 +489,11 @@ void PowerUtils::PowerGrid::InitItem(TESForm* apForm)
         }
     }
     LoadGameDataA.Clear();
-    BSTScrapSet<TESObjectREFR*> kPowered;
+    BSTScrapSet<TESObjectREFR*> poweredSet;
     AdjacencyMap.ForEach(AdjacencyFunction());
-    GatherPowered(kPowered, 0, false);
+    GatherPowered(poweredSet, 0, false);
     CurrentlyPoweredA.Clear();
-    kPowered.ForEach(PoweredCollector(this));
+    poweredSet.ForEach(PoweredCollector(this));
 }
 }   // namespace ns_PowerUtils_PowerGrid_InitItem
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")

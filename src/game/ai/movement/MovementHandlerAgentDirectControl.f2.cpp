@@ -34,18 +34,18 @@ public:
     NiPoint3 stored;      // 0x68
 };
 
-void MovementHandlerAgentDirectControl::MovementHandlerAgentDirectControl_RampToRotationSpeed(const NiPoint3& value, float newAmount)
+void MovementHandlerAgentDirectControl::MovementHandlerAgentDirectControl_RampToRotationSpeed(const NiPoint3& arRotationSpeedMult, float afTime)
 {
     BSAutoWriteLock guard(&lock);
-    if (newAmount < real_3c23d70a)
+    if (afTime < real_3c23d70a)
     {
-        MovementHandlerAgentDirectControl_SetRotationSpeed(&value);
+        MovementHandlerAgentDirectControl_SetRotationSpeed(&arRotationSpeedMult);
     }
     else
     {
-        stored.x = value.x;
-        stored.y = value.y;
-        stored.z = value.z;
-        State_fMovementRotationSpeedMultTimeLeft = newAmount;
+        stored.x = arRotationSpeedMult.x;
+        stored.y = arRotationSpeedMult.y;
+        stored.z = arRotationSpeedMult.z;
+        State_fMovementRotationSpeedMultTimeLeft = afTime;
     }
 }

@@ -142,17 +142,17 @@ void hkbNode_ctor();
 void BSSpringState_ctor_BSReverseSpineTwistModifier(void*);
 void hkString_memCpy(void*, void*, unsigned int);
 
-BSReverseSpineTwistModifier* BSReverseSpineTwistModifier_ctor(BSReverseSpineTwistModifier* apThis, Arg1* apArg1)
+BSReverseSpineTwistModifier* BSReverseSpineTwistModifier_ctor(BSReverseSpineTwistModifier* apThis, Arg1* mod)
 {
 	hkbNode_ctor();
 	apThis->pVtable = hkbModifier_vftable;
-	apThis->u50 = (unsigned char)apArg1->u50;
+	apThis->u50 = (unsigned char)mod->u50;
 	apThis->pVtable = BSReverseSpineTwistModifier_vftable;
 	BSSpringState_ctor_BSReverseSpineTwistModifier(&apThis->kd0);
 	apThis->ue8 = 0;
 	apThis->uf0 = 0;
 	apThis->uf4 = 0x80000000;
-	hkString_memCpy(&apThis->k58, &apArg1->k58, 0x8c);
+	hkString_memCpy(&apThis->k58, &mod->k58, 0x8c);
 	return apThis;
 }
 }   // namespace ns_BSReverseSpineTwistModifier_ctor_2

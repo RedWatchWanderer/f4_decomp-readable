@@ -30,9 +30,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSSceneActionPackage_lambda_3917b636_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *value, *key);
+bool BGSSceneActionPackage_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -54,8 +54,8 @@ extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record* record);
 
-bool BGSSceneActionPackage_lambda_4b841932_operator_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
+bool BGSSceneActionPackage_lambda_4b841932_operator_call(void* unused, Record** aHandle) {
+    Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
@@ -236,20 +236,20 @@ public:
 };
 
 // src: RTTI (vtable slot 2 of BGSSceneActionPackage)
-void BGSSceneActionPackage::InitItem(BGSScene* scene)
+void BGSSceneActionPackage::InitItem(BGSScene* apParentScene)
 {
-    BGSSceneAction_InitItem(scene);
+    BGSSceneAction_InitItem(apParentScene);
     for (uint32_t i = 0; i < m_packages.size; ++i) {
-        uint32_t formID = (uint32_t)(uintptr_t)m_packages.data_()[i];
-        TESForm::AddCompileIndex(formID, scene->GetFile(-1));
-        if (formID) {
-            TESForm* form = TESForm_GetFormByNumericID(formID);
+        uint32_t iid = (uint32_t)(uintptr_t)m_packages.data_()[i];
+        TESForm::AddCompileIndex(iid, apParentScene->GetFile(-1));
+        if (iid) {
+            TESForm* form = TESForm_GetFormByNumericID(iid);
             if (form && form->m_formType == 0x52 && ((TESPackage*)form)->TESPackage_QInterruptOverrideType() != 4)
                 m_packages.data_()[i] = (TESPackage*)form;
             else
-                formID = 0;
+                iid = 0;
         }
-        if (!formID) {
+        if (!iid) {
             m_packages.RemoveAt(i);
             --i;
         }
@@ -363,34 +363,34 @@ void* AIProcess_CheckforNewPackage(void*, Object4*, unsigned char);
 void BGSSceneActionPackage_CleanUpActionActor(BGSSceneActionPackage* apThis, BGSScene* apParentScene)
 {
     char tmp;
-    Object3* tmp2;
+    Object3* spref;
     apThis->m14 &= -2;
     void* result = TESQuest_GetAliasedRef(apParentScene->pParentQuest, &tmp, apThis->iActorID);
-    tmp2 = 0;
-    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(result, &tmp2);
+    spref = 0;
+    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(result, &spref);
     void* value3 = 0;
     if (apThis->PackagesA_iSize != 0)
     {
         value3 = ((void**)apThis->PackagesA_pBuffer)[(unsigned int)apThis->iCurrentPackIndex];
     }
     Object4* value18 = 0;
-    void* value19 = tmp2;
-    if (tmp2 != 0)
+    void* value19 = spref;
+    if (spref != 0)
     {
         Object4* value13 = 0;
-        Object6* value14 = (Object6*)tmp2;
+        Object6* value14 = (Object6*)spref;
         if (value3 != 0)
         {
-            Object4* value11 = (Object4*)(tmp2->m1a == 0x41 ? tmp2 : 0);
-            void* value12 = tmp2;
-            if ((tmp2->m1a == 0x41 ? tmp2 : 0) != 0)
+            Object4* value11 = (Object4*)(spref->m1a == 0x41 ? spref : 0);
+            void* value12 = spref;
+            if ((spref->m1a == 0x41 ? spref : 0) != 0)
             {
-                Object4* sub = (Object4*)(tmp2->m1a == 0x41 ? tmp2 : 0);
-                void* value9 = tmp2;
+                Object4* sub = (Object4*)(spref->m1a == 0x41 ? spref : 0);
+                void* value9 = spref;
                 void* value10 = sub->m300;
                 if (sub->m300 != 0 && sub->m300->m20 == value3)
                 {
-                    void* value5 = tmp2;
+                    void* value5 = spref;
                     void* value6 = sub->m300;
                     unsigned char result3 = BGSScene_IsScenePackageActionActive(apParentScene, value3, sub);
                     if (result3 == 0)
@@ -678,7 +678,7 @@ extern uint8_t* Procedure_Action;
 
 inline bool bit_3(uint32_t f) { return (f >> 3) & 1; }
 
-uint32_t BGSSceneActionPackage_CalculateCurrentScenePackageFunctor_operator_call(uint8_t *self,uint8_t *a1)
+uint32_t BGSSceneActionPackage_CalculateCurrentScenePackageFunctor_operator_call(uint8_t *self,uint8_t *apPackage)
 {
     int64_t v1;
     uint8_t *v2;
@@ -688,24 +688,24 @@ uint32_t BGSSceneActionPackage_CalculateCurrentScenePackageFunctor_operator_call
     int v5;
 
     v3 = false;
-    if (((a1 != (uint8_t *)0x0) && (v2 = *(uint8_t **)(self + 8), v2 != (uint8_t *)0x0)) && (*(int64_t *)(v2 + 0x300) != 0)) {
-        v4 = ((TESPackage *)(a1))->QualifyAsCurrentPackage((Actor *)(v2));
+    if (((apPackage != (uint8_t *)0x0) && (v2 = *(uint8_t **)(self + 8), v2 != (uint8_t *)0x0)) && (*(int64_t *)(v2 + 0x300) != 0)) {
+        v4 = ((TESPackage *)(apPackage))->QualifyAsCurrentPackage((Actor *)(v2));
         if (v4) {
             *(uint32_t *)(*(int64_t *)(self + 8) + 0x43c) = *(uint32_t *)(*(int64_t *)(self + 8) + 0x43c) | 1;
             v2 = *(uint8_t **)(self + 8);
             this_00 = *(uint8_t **)(v2 + 0x300);
-            if (*(uint8_t **)(this_00 + 0x20) != a1) {
+            if (*(uint8_t **)(this_00 + 0x20) != apPackage) {
                 if (!bit_3(*(uint32_t *)(v2 + 0x440))) {
                     ((Actor *)(v2))->EndInterruptPackage(false);
                 }
-                ((TESPackage *)(a1))->InitializeChosenPackage((Actor *)(*(uint8_t **)(self + 8)));
-                ((AIProcess *)(this_00))->SetCurrentPackage((TESPackage *)(a1), (Actor *)(*(uint8_t **)(self + 8)));
+                ((TESPackage *)(apPackage))->InitializeChosenPackage((Actor *)(*(uint8_t **)(self + 8)));
+                ((AIProcess *)(this_00))->SetCurrentPackage((TESPackage *)(apPackage), (Actor *)(*(uint8_t **)(self + 8)));
                 ((AIProcess *)(this_00))->ClearCurrentDataforProcess((Actor *)(*(uint8_t **)(self + 8)));
                 ((AIProcess *)(this_00))->SetupNewPackage();
-                ((AIProcess *)(this_00))->StartNewPackage((Actor *)(*(uint8_t **)(self + 8)), (TESPackage *)(a1));
+                ((AIProcess *)(this_00))->StartNewPackage((Actor *)(*(uint8_t **)(self + 8)), (TESPackage *)(apPackage));
                 ((AIProcess *)(this_00))->SetCommandType((COMMAND_TYPE)(0));
             }
-            v1 = *(int *)(a1 + 0xc0);
+            v1 = *(int *)(apPackage + 0xc0);
             v5 = ((AIProcess *)(this_00))->GetProcedureIndexRunning();
             if (*(int *)((&Procedure_Action)[v1] + (int64_t)v5 * 4) == 0x37) {
                 ((TESObjectREFR *)(*(uint8_t **)(self + 8)))->SetCurrentSceneActionComplete((SCENE_ACTION_TYPE)(1));
@@ -811,10 +811,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSSceneActionPackage_lambda_40c67d7b_operator_call(const uint32_t& key, void* const& item)
+bool BGSSceneActionPackage_lambda_40c67d7b_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -836,8 +836,8 @@ extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
 
-bool BGSSceneActionPackage_lambda_c070f5e4_operator_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
+bool BGSSceneActionPackage_lambda_c070f5e4_operator_call(void* unused, Record** aHandle) {
+    Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
@@ -855,10 +855,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSSceneActionPackage_lambda_c070f5e4_helper_func_cdecl(ManagedObject* const& object)
+bool BGSSceneActionPackage_lambda_c070f5e4_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -873,9 +873,9 @@ namespace ns_BGSSceneActionPackage_lambda_c19683e3_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool BGSSceneActionPackage_lambda_c19683e3_operator_call(void*, void* entry)
+bool BGSSceneActionPackage_lambda_c19683e3_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSSceneActionPackage_lambda_c19683e3_operator_call
@@ -897,12 +897,12 @@ namespace ns_BGSSceneActionPackage_lambda_af92aadb_operator_call {
 uint32_t BSTArray_EquippedItem_BSScrapArrayAllocator_Add(FormEntryArray* output, const FormEntry* entry);
 
 // src: reasoned name from comparing the form type before appending its entry.
-int CollectMatchingFormType(FormTypeCollector* collector, const FormEntry& entry)
+int CollectMatchingFormType(FormTypeCollector* collector, const FormEntry& arEquippedItem)
 {
     const uint8_t wantedType = *collector->formType;
-    const uint8_t entryType = reinterpret_cast<const uint8_t*>(entry.form)[0x1a];
+    const uint8_t entryType = reinterpret_cast<const uint8_t*>(arEquippedItem.form)[0x1a];
     if (entryType == wantedType) {
-        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*collector->output, &entry);
+        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*collector->output, &arEquippedItem);
     }
     return 1;
 }
@@ -933,10 +933,10 @@ struct TypeMatcher {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int BGSSceneActionPackage_lambda_dea8bf51_operator_call(TypeMatcher* matcher, Form** slot)
+int BGSSceneActionPackage_lambda_dea8bf51_operator_call(TypeMatcher* matcher, Form** arEquippedItem)
 {
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, slot);
+    if ((*arEquippedItem)->formType == *matcher->type)
+        BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
     return 1;
 }
 }   // namespace ns_BGSSceneActionPackage_lambda_dea8bf51_operator_call
@@ -958,13 +958,13 @@ struct ItemArray {
 };
 
 // Calls a function on each element until one returns something other than 1.
-uint32_t BSTArray_ForEach_TESPackage(ItemArray* items, Context* context)
+uint32_t BSTArray_ForEach_TESPackage(ItemArray* items, Context* functor)
 {
     Item** it = items->begin();
     Item** end = items->end();
     uint32_t result = 1;
     while (it != end) {
-        result = BGSSceneActionPackage_CalculateCurrentScenePackageFunctor_operator_call(context, *it);
+        result = BGSSceneActionPackage_CalculateCurrentScenePackageFunctor_operator_call(functor, *it);
         if (result != 1)
             break;
         ++it;

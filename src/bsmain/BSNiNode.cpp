@@ -94,7 +94,7 @@ struct BSNiNodeView {
 
 // BSNiNode virtual slot 26: allocate a node, initialise it and attach it.
 // src: RTTI (BSNiNode vtable slot 26)
-void* BSNiNode_CreateClone(BSNiNode* self, void* arg) {
+void* BSNiNode_CreateClone(BSNiNode* self, void* arCloneData) {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
@@ -108,7 +108,7 @@ void* BSNiNode_CreateClone(BSNiNode* self, void* arg) {
         node = 0;
     }
 
-    NiNode_CopyMembers(self, node, arg);
+    NiNode_CopyMembers(self, node, arCloneData);
     ((BSNiNodeView*)node)->slot51();
     return node;
 }

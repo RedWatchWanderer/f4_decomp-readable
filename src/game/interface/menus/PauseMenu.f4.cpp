@@ -977,11 +977,11 @@ void PauseMenu::TogglePauseMenu()
     UI* ui = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
     const BSFixedString& pauseMenu = InterfaceStrings::QPauseMenu();
     if (ui->GetMenuOpen(pauseMenu)) {
-        std::unique_ptr<BSUIMessageData> message = UIMessageDataFactory::CreateT<BSUIMessageData>();
-        message->text = TogglePauseFS;
+        std::unique_ptr<BSUIMessageData> pdata = UIMessageDataFactory::CreateT<BSUIMessageData>();
+        pdata->text = TogglePauseFS;
         UIMessageQueue* queue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
         const BSFixedString& menu = InterfaceStrings::QPauseMenu();
-        queue->AddMessage(menu, kUserEvent, message);
+        queue->AddMessage(menu, kUserEvent, pdata);
     } else {
         UIMessageQueue* queue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
         const BSFixedString& favorites = InterfaceStrings::QFavoritesMenu();
@@ -1194,17 +1194,17 @@ public:
 void PauseMenu::InitMainList()
 {
     MemoryContextScope memoryContext(0x42);
-    Scaleform::GFx::Value args[7];
-    args[0].SetBoolean(true);
-    args[1].SetBoolean(false);
-    args[2].SetBoolean(false);
-    args[3].SetBoolean(false);
-    args[4].SetBoolean(pSaveLoadManager && pSaveLoadManager->IsSavingAllowed()
+    Scaleform::GFx::Value propsList[7];
+    propsList[0].SetBoolean(true);
+    propsList[1].SetBoolean(false);
+    propsList[2].SetBoolean(false);
+    propsList[3].SetBoolean(false);
+    propsList[4].SetBoolean(pSaveLoadManager && pSaveLoadManager->IsSavingAllowed()
         && pPlayer_2->GetDifficultyLevel() != kDifficultySurvival);
-    args[5].SetBoolean(pSaveLoadManager && pSaveLoadManager->IsLoadingAllowed());
-    args[6].SetBoolean(true);
+    propsList[5].SetBoolean(pSaveLoadManager && pSaveLoadManager->IsLoadingAllowed());
+    propsList[6].SetBoolean(true);
     if (!menuObj.IsUndefined()) {
-        menuObj.Invoke("InitList", 0, args, 7);
+        menuObj.Invoke("InitList", 0, propsList, 7);
     }
 }
 }   // namespace ns_PauseMenu_InitMainList
@@ -1284,12 +1284,12 @@ struct SpinLockGuard {
 };
 
 // Hands an object to a helper, then appends it to the container's array under the lock.
-void UIMessageQueue::AddMessage(void* source, int count, UIMessage** objectSlot)
+void UIMessageQueue::AddMessage(void* arMenu, int aeType, UIMessage** aspMessage)
 {
     SpinLockGuard guard(&lock);
-    UIMessage_SetMenuAndType(*objectSlot, source, count);
-    UIMessage* object = *objectSlot;
-    *objectSlot = 0;
+    UIMessage_SetMenuAndType(*aspMessage, arMenu, aeType);
+    UIMessage* object = *aspMessage;
+    *aspMessage = 0;
     SmallArray* array = &MessagesA;
     BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<512> > functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity & 0x7fffffff, 8);
@@ -1419,12 +1419,12 @@ public:
 
 // Allocates and constructs a PauseMenu.  src: modding community (Buffout 4 PDB)
 template <>
-IMenu* TMenuFactory<PauseMenu, &g_pPauseMenuName>::CreateMenu(UIMessage& message)
+IMenu* TMenuFactory<PauseMenu, &g_pPauseMenuName>::CreateMenu(UIMessage& arMessage)
 {
     MemoryContextScope context(66);
     void* memory = Scaleform_Memory_pGlobalHeap->Alloc(0x268);  // sizeof(PauseMenu)
     if (memory) {
-        return static_cast<PauseMenu*>(memory)->PauseMenu_ctor(message);
+        return static_cast<PauseMenu*>(memory)->PauseMenu_ctor(arMessage);
     }
     return 0;
 }

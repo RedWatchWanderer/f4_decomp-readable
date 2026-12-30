@@ -28,9 +28,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthknpDynamicCompoundShape(Object* apArg1)
+void cleanupLoadedObjecthknpDynamicCompoundShape(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthknpDynamicCompoundShape
 
@@ -56,8 +56,8 @@ private:
 void* getVtablehknpDynamicCompoundShape()
 {
     hkFinishLoadedObjectFlag flag = { 0 };
-    hknpDynamicCompoundShape shape(flag);
-    return *(void**)&shape;
+    hknpDynamicCompoundShape u(flag);
+    return *(void**)&u;
 }
 }   // namespace ns_getVtablehknpDynamicCompoundShape
 

@@ -47,13 +47,13 @@ private:
 };
 
 // src: PC_PDB_2019 0x141f242b0
-void hkcdPlanarGeometryPlanesCollection::removePlanes(const hkBitField& planesToRemove, hkArray<int>* planeRemap)
+void hkcdPlanarGeometryPlanesCollection::removePlanes(const hkBitField& planesToRemove, hkArray<int>* planeRemapOut)
 {
     const int numPlanes = m_planes.getSize();
-    hkArray<int> localRemap;
-    hkArray<int>& remap = planeRemap ? *planeRemap : localRemap;
-    hkArray<Plane> retainedPlanes;
-    retainedPlanes.reserve(numPlanes);
+    hkArray<int> localPlaneRemap;
+    hkArray<int>& remap = planeRemapOut ? *planeRemapOut : localPlaneRemap;
+    hkArray<Plane> newPlanes;
+    newPlanes.reserve(numPlanes);
     remap.reserve(numPlanes);
     int* newEntries = remap.end();
     const int numNewEntries = numPlanes - remap.getSize();
@@ -64,13 +64,13 @@ void hkcdPlanarGeometryPlanesCollection::removePlanes(const hkBitField& planesTo
 
     for (int i = 0; i < planesToRemove.getSize(); ++i) {
         if (!planesToRemove.get(i)) {
-            remap[i] = retainedPlanes.getSize();
-            retainedPlanes.pushBack(m_planes[i]);
+            remap[i] = newPlanes.getSize();
+            newPlanes.pushBack(m_planes[i]);
         }
     }
 
-    retainedPlanes.optimizeCapacity(0, true);
-    m_planes.swap(retainedPlanes);
+    newPlanes.optimizeCapacity(0, true);
+    m_planes.swap(newPlanes);
     if (m_orientationCache) {
         delete m_orientationCache;
         m_orientationCache = 0;

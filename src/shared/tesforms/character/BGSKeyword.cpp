@@ -466,10 +466,10 @@ public:
 };
 
 // The attraction rule of a keyword, or none.  src: modding community (Buffout 4 PDB)
-BGSAttractionRule* BGSKeyword::GetAttractionRuleForKeyword(const BGSKeyword* keyword)
+BGSAttractionRule* BGSKeyword::GetAttractionRuleForKeyword(const BGSKeyword* apAttractionKeyword)
 {
     BGSAttractionRule* result = 0;
-    AttractionRuleEntry* entry = KeywordToRuleMap.Find(keyword);
+    AttractionRuleEntry* entry = KeywordToRuleMap.Find(apAttractionKeyword);
     if (entry) {
         result = entry->value;
     }
@@ -511,11 +511,11 @@ public:
 extern BSTArray<BGSKeyword*> BGSKeyword_pTypedKeywordsA[BGSKeyword::KT_COUNT];
 
 // src: PC_PDB_2019 0x140568ff0
-unsigned short BGSKeyword::GetIndexForTypedKeyword(const BGSKeyword* keyword, KeywordType type)
+unsigned short BGSKeyword::GetIndexForTypedKeyword(const BGSKeyword* apKeyword, KeywordType aeType)
 {
     unsigned short index = 0xFFFF;
-    if (type > KT_NONE && type < KT_COUNT) {
-        uint32_t found = BGSKeyword_pTypedKeywordsA[type].GetItemIndex(keyword);
+    if (aeType > KT_NONE && aeType < KT_COUNT) {
+        uint32_t found = BGSKeyword_pTypedKeywordsA[aeType].GetItemIndex(apKeyword);
         if (found != (uint32_t)-1 && found < 0xFFFF) {
             index = (unsigned short)found;
         }
@@ -537,9 +537,9 @@ struct FormTable {
 
 extern FormTable BGSKeyword_pTypedKeywordsA[];
 
-void* BGSKeyword_GetTypedKeywordByIndex(int type, uint16_t index) {
-    if (type > 0 && type < 19) {
-        if (index < BGSKeyword_pTypedKeywordsA[type].capacity) return BGSKeyword_pTypedKeywordsA[type].entries[index];
+void* BGSKeyword_GetTypedKeywordByIndex(int aeType, uint16_t aIndex) {
+    if (aeType > 0 && aeType < 19) {
+        if (aIndex < BGSKeyword_pTypedKeywordsA[aeType].capacity) return BGSKeyword_pTypedKeywordsA[aeType].entries[aIndex];
     }
     return 0;
 }
@@ -679,10 +679,10 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_BGSKeyword_ArrayEqualFunctor_BSTArray_BGSKeyword(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_BGSKeyword_ArrayEqualFunctor_BSTArray_BGSKeyword(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
     int32_t index = -1;
-    for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -697,10 +697,10 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_BGSKeyword_ArrayEqualFunctor_BSTArray_BGSKeyword_2(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_BGSKeyword_ArrayEqualFunctor_BSTArray_BGSKeyword_2(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
     int32_t index = -1;
-    for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -716,11 +716,11 @@ struct PointerArray {
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_BGSKeyword_BSTArrayHeapAllocator_BGSKeyword(PointerArray* array, void* const& item)
+int32_t Find_BGSKeyword_BSTArrayHeapAllocator_BGSKeyword(PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (array->elements[i] == item) {
+    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
+        if (arArray->elements[i] == arValue) {
             index = i;
         }
     }
@@ -736,11 +736,11 @@ struct PointerArray {
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_BGSKeyword_BSTArrayHeapAllocator_BGSKeyword_2(PointerArray* array, void* const& item)
+int32_t Find_BGSKeyword_BSTArrayHeapAllocator_BGSKeyword_2(PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (array->elements[i] == item) {
+    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
+        if (arArray->elements[i] == arValue) {
             index = i;
         }
     }
@@ -804,7 +804,7 @@ extern PoolAllocator MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(PoolAllocator* allocator, int* state);
 void MemoryManager_Deallocate(PoolAllocator* allocator, void* block, int flags);
 
-void BSTScatterTableBase_KillTable_BGSAttractionRule(PoolOwner* owner, void (*release)(PoolEntry*, void*), bool freeEntries)
+void BSTScatterTableBase_KillTable_BGSAttractionRule(PoolOwner* owner, void (*aFunctor)(PoolEntry*, void*), bool abFreeMemory)
 {
     PoolEntry* entry = owner->entries;
     if (entry != 0) {
@@ -812,12 +812,12 @@ void BSTScatterTableBase_KillTable_BGSAttractionRule(PoolOwner* owner, void (*re
         while (remaining != 0) {
             remaining--;
             if (entry->handle != 0) {
-                release(entry, entry->payload);
+                aFunctor(entry, entry->payload);
                 entry->handle = 0;
             }
             entry++;
         }
-        if (freeEntries) {
+        if (abFreeMemory) {
             PoolEntry* block = owner->entries;
             if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -858,21 +858,21 @@ struct BSTScatterTable {
 
 bool BSTScatterTable::BSTScatterTableKernel_SetAt_BGSKeyword_BGSAttractionRule_NoOpPreviousValueFunctor(
     ScatterTableEntry* entries,
-    uint32_t           hash,
-    const uint64_t*    key,
-    const uint64_t*    value) {
+    uint32_t           auiHashValue,
+    const uint64_t*    aKey,
+    const uint64_t*    aValue) {
     bool result = false;
     if (entries) {
-        ScatterTableEntry* entry = &entries[hash & (capacity - 1)];
+        ScatterTableEntry* entry = &entries[auiHashValue & (capacity - 1)];
         if (!entry->next) {
-            entry->Set(*key, *value, sentinel);
+            entry->Set(*aKey, *aValue, sentinel);
             --freeCount;
             result = true;
         } else {
             ScatterTableEntry* cur = entry;
             do {
-                if (cur->key == *key) {
-                    cur->value = *value;
+                if (cur->key == *aKey) {
+                    cur->value = *aValue;
                     result     = true;
                     break;
                 }
@@ -886,7 +886,7 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_BGSKeyword_BGSAttractionRule_N
                     BSCRC32_GenerateCRC_uint64(&existingHash, entry->key, 0);
                     ScatterTableEntry* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
-                        freeEntry->Set(*key, *value, entry->next);
+                        freeEntry->Set(*aKey, *aValue, entry->next);
                         entry->next = freeEntry;
                     } else {
                         while (home->next != entry) {
@@ -898,7 +898,7 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_BGSKeyword_BGSAttractionRule_N
                             entry,
                             sizeof(ScatterTableEntry));
                         home->next = freeEntry;
-                        entry->Set(*key, *value, sentinel);
+                        entry->Set(*aKey, *aValue, sentinel);
                     }
                     result = true;
                 }
@@ -916,12 +916,12 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BGSKeyword_BGSAttractionRule_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
 
 // Inserts a key and value into the table, growing it until the insert succeeds.
-void BSTScatterTableBase_SetAtImpl_BGSKeyword_BGSAttractionRule_BSTScatterTableKernel(ScatterTable* table, const uint64_t* key, uint64_t value, uint64_t extra)
+void BSTScatterTableBase_SetAtImpl_BGSKeyword_BGSAttractionRule_BSTScatterTableKernel(ScatterTable* table, const uint64_t* aKey, uint64_t aValue, uint64_t arPreviousValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_BGSKeyword_BGSAttractionRule_NoOpPreviousValueFunctor(table, table->entries, keyHash, key, value, extra)) {
+    while (!BSTScatterTableKernel_SetAt_BGSKeyword_BGSAttractionRule_NoOpPreviousValueFunctor(table, table->entries, keyHash, aKey, aValue, arPreviousValue)) {
         BSTScatterTableBase_Rehash_BGSAttractionRule(table);
     }
 }
@@ -1076,9 +1076,9 @@ extern TESForm *TESForm_GetFormByNumericID(uint32_t formID);
 
 // src: RTTI for TESForm and BGSAttractionRule; looks up a form and checks the
 // requested type.
-BGSAttractionRule *LookupAttractionRule(void *context, const uint32_t *formID) {
+BGSAttractionRule *LookupAttractionRule(void *context, const uint32_t *auiID) {
   (void)context;
-  return dynamic_cast<BGSAttractionRule *>(TESForm_GetFormByNumericID(*formID));
+  return dynamic_cast<BGSAttractionRule *>(TESForm_GetFormByNumericID(*auiID));
 }
 }   // namespace ns_TESForm_DefaultFormIDResolver_BGSAttractionRule_operator_call
 
@@ -1205,14 +1205,14 @@ struct PointerArray {
 };
 
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_BGSKeyword_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& item) {
+uint32_t BSTArray_BGSKeyword_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
         void** slot = &elements[index];
         if (slot) {
-            *slot = item;
+            *slot = aValue;
         }
     }
     return index;
@@ -1266,10 +1266,10 @@ struct BGSKeywordPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 // Empties the array; the element pointers need no destructor, so only the
 // block is released, and only when freeMemory is set.
-void BSTArray_BGSKeyword_BSTArrayHeapAllocator_Clear(BGSKeywordPtrArray* array, bool freeMemory)
+void BSTArray_BGSKeyword_BSTArrayHeapAllocator_Clear(BGSKeywordPtrArray* array, bool abFreeMemory)
 {
     if (array->data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             array->Deallocate();
         }
         array->size = 0;
@@ -1348,12 +1348,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_BGSAttractionRule(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_BGSAttractionRule(void*, void* apBlock)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSAttractionRule
 
@@ -1375,9 +1375,9 @@ struct Object {
     uint64_t* BSTArray_BGSKeyword_BSTArrayHeapAllocator_GetAt(uint32_t a_index);
 };
 
-uint64_t* Object::BSTArray_BGSKeyword_BSTArrayHeapAllocator_GetAt(uint32_t a_index)
+uint64_t* Object::BSTArray_BGSKeyword_BSTArrayHeapAllocator_GetAt(uint32_t aiIndex)
 {
-    return &data[a_index];
+    return &data[aiIndex];
 }
 }   // namespace ns_BSTArray_BGSKeyword_BSTArrayHeapAllocator_GetAt
 
@@ -1456,16 +1456,16 @@ struct HashMap
     HashEntry* entries;
 };
 
-bool BSTScatterTableBase_GetAtImpl_BGSAttractionRule(HashMap* map, const uint64_t* key, uint64_t* value)
+bool BSTScatterTableBase_GetAtImpl_BGSAttractionRule(HashMap* map, const uint64_t* aKey, uint64_t* aValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
     HashEntry* found = nullptr;
     if (map->entries) {
         HashEntry* entry = &map->entries[hash & (map->capacity - 1)];
         if (entry && entry->next) {
             do {
-                if (entry->key == *key) {
+                if (entry->key == *aKey) {
                     found = entry;
                     break;
                 }
@@ -1475,7 +1475,7 @@ bool BSTScatterTableBase_GetAtImpl_BGSAttractionRule(HashMap* map, const uint64_
     }
     bool result = found != nullptr;
     if (result) {
-        *value = found->value;
+        *aValue = found->value;
     }
     return result;
 }
@@ -1528,7 +1528,7 @@ struct ScatterTable {
 // Steps the table's free cursor down through the bucket array and returns the first free
 // bucket reached, or null when the table has none left. A bucket is free while its chain
 // link is null.
-ScatterTableEntry* BSTScatterTableKernel_GetNewEntry_BGSAttractionRule(ScatterTable* table, ScatterTableEntry* entries)
+ScatterTableEntry* BSTScatterTableKernel_GetNewEntry_BGSAttractionRule(ScatterTable* table, ScatterTableEntry* apTable)
 {
     ScatterTableEntry* found = nullptr;
     uint32_t freeCount = table->freeCount;
@@ -1537,7 +1537,7 @@ ScatterTableEntry* BSTScatterTableKernel_GetNewEntry_BGSAttractionRule(ScatterTa
         uint32_t index = table->freeCursor;
         do {
             table->freeCursor = (index - 1) & mask;
-            ScatterTableEntry* entry = &entries[table->freeCursor];
+            ScatterTableEntry* entry = &apTable[table->freeCursor];
             index = table->freeCursor;
             if (!entry->next)
                 found = entry;
@@ -1787,13 +1787,13 @@ struct UnkOwner
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 void BSTScatterTableKernel_ConditionalRemoveAt_BGSAttractionRule(UnkTable* table, void* entries, uint32_t hash, uint64_t* key, bool* result);
 
-void BSTHashMapBase_Remove_BGSAttractionRule(UnkOwner* owner, uint64_t* key)
+void BSTHashMapBase_Remove_BGSAttractionRule(UnkOwner* owner, uint64_t* aKey)
 {
     UnkTable* table = &owner->table;
     uint32_t hash;
     bool result;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
-    BSTScatterTableKernel_ConditionalRemoveAt_BGSAttractionRule(table, table->unk20, hash, key, &result);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
+    BSTScatterTableKernel_ConditionalRemoveAt_BGSAttractionRule(table, table->unk20, hash, aKey, &result);
 }
 }   // namespace ns_BSTHashMapBase_Remove_BGSAttractionRule
 
@@ -1826,10 +1826,10 @@ public:
     bool BSTScatterTableKernel_Remove_BGSAttractionRule(Entry* table, uint32_t hash, const uint32_t& key);
 };
 
-bool ScatterTable::BSTScatterTableKernel_Remove_BGSAttractionRule(Entry* table, uint32_t hash, const uint32_t& key)
+bool ScatterTable::BSTScatterTableKernel_Remove_BGSAttractionRule(Entry* apTable, uint32_t auiHashValue, const uint32_t& aKey)
 {
-    Pair removed;
-    return BSTScatterTableKernel_ConditionalRemoveAt_BGSAttractionRule(table, hash, key, removed);
+    Pair functor;
+    return BSTScatterTableKernel_ConditionalRemoveAt_BGSAttractionRule(apTable, auiHashValue, aKey, functor);
 }
 }   // namespace ns_BSTScatterTableKernel_Remove_BGSAttractionRule
 
@@ -1845,12 +1845,12 @@ extern void BSCRC32_GenerateCRC_uint64(unsigned* hashOut, const char* name, int 
 extern void BSTScatterTableKernel_ConditionalRemoveAt_BGSAttractionRule(HashedNameTable* table, void* buckets, unsigned hash, const char** name, bool* inserted);
 
 // src: reasoned name, twin of 0x140610a00 (hashes the string, then inserts it into the table's buckets)
-void InsertHashedName(HashedNameTable* table, const char** name)
+void InsertHashedName(HashedNameTable* table, const char** aKey)
 {
     unsigned hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *name, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
     bool inserted;
-    BSTScatterTableKernel_ConditionalRemoveAt_BGSAttractionRule(table, table->buckets, hash, name, &inserted);
+    BSTScatterTableKernel_ConditionalRemoveAt_BGSAttractionRule(table, table->buckets, hash, aKey, &inserted);
 }
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_BGSAttractionRule
 
@@ -1859,13 +1859,13 @@ namespace ns_BSTScatterTableKernel_SetAt_BGSKeyword_BGSAttractionRule_BSTScatter
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_BGSAttractionRule(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
-bool BSTScatterTableKernel_SetAt_BGSKeyword_BGSAttractionRule_BSTScatterTableHeapAllocator(HashTable* table, HashEntry* entries, uint32_t hash, const HashEntry* entry)
+bool BSTScatterTableKernel_SetAt_BGSKeyword_BGSAttractionRule_BSTScatterTableHeapAllocator(HashTable* table, HashEntry* entries, uint32_t auiHashValue, const HashEntry* apEntry)
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
+        HashEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
         if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), entry, sizeof(*entry));
+            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
             bucket->next = table->chainEnd;
             --table->freeCount;
         } else {
@@ -1874,7 +1874,7 @@ bool BSTScatterTableKernel_SetAt_BGSKeyword_BGSAttractionRule_BSTScatterTableHea
             BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
             HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), entry, sizeof(*entry));
+                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
                 freeEntry->next = bucket->next;
                 bucket->next = freeEntry;
             } else {
@@ -1882,7 +1882,7 @@ bool BSTScatterTableKernel_SetAt_BGSKeyword_BGSAttractionRule_BSTScatterTableHea
                     home = home->next;
                 memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
                 home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), entry, sizeof(*entry));
+                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
                 bucket->next = table->chainEnd;
             }
         }
@@ -1898,13 +1898,13 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BGSKeyword_BGSAttractionRule_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_BGSAttractionRule(HashMap* map);
 
-void BSTScatterTableBase_SetAtImpl_BGSKeyword_BGSAttractionRule_BSTScatterTableHeapAllocator(HashMap* map, void** key, void** value)
+void BSTScatterTableBase_SetAtImpl_BGSKeyword_BGSAttractionRule_BSTScatterTableHeapAllocator(HashMap* map, void** aKey, void** aValue)
 {
     bool result;
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_BGSKeyword_BGSAttractionRule_NoOpPreviousValueFunctor(map, map->entries, keyHash, key, value, &result))
+    while (!BSTScatterTableKernel_SetAt_BGSKeyword_BGSAttractionRule_NoOpPreviousValueFunctor(map, map->entries, keyHash, aKey, aValue, &result))
         BSTScatterTableBase_Rehash_BGSAttractionRule(map);
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSKeyword_BGSAttractionRule_BSTScatterTableHeapAllocator

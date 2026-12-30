@@ -877,17 +877,17 @@ bool TESObjectREFR::UpdateInDialogue(DialogueResponse *apResponse,
       else if (pLoadedData)
         object = pLoadedData->m_spData3D;
       float dist = BSAudioManager_GetListenerDistance(&BSAudioManager_QInstance(), location);
-      BSSoundHandle phan;
-      BSAudioManager_GetSoundHandle(&BSAudioManager_QInstance(), phan,
+      BSSoundHandle soundHand;
+      BSAudioManager_GetSoundHandle(&BSAudioManager_QInstance(), soundHand,
                     *apResponse->pVoiceSound,
                     dist, 16, 0);
       if (object)
-        BSSoundHandle_SetObjectToFollow(&phan, object);
+        BSSoundHandle_SetObjectToFollow(&soundHand, object);
       else
-        BSSoundHandle_SetPosition(&phan, location);
-      BSSoundHandle_Play(&phan);
+        BSSoundHandle_SetPosition(&soundHand, location);
+      BSSoundHandle_Play(&soundHand);
     }
-    BSSoundHandle soundHand;
+    BSSoundHandle phan;
     StopCurrentDialogue(false);
     BGSSoundOutput *output = 0;
     TESTopic *topic;
@@ -897,7 +897,7 @@ bool TESObjectREFR::UpdateInDialogue(DialogueResponse *apResponse,
       topic = item->pTopic;
     } else
       topic = 0;
-    TESObjectREFR_SpeakSoundHelper(this, BSFixedString_QString(&apResponse->strVoice), soundHand, output,
+    TESObjectREFR_SpeakSoundHelper(this, BSFixedString_QString(&apResponse->strVoice), phan, output,
                   topic);
     extra = ExtraDataList_GetSayToExtra(spExtraList);
     played = true;
@@ -905,7 +905,7 @@ bool TESObjectREFR::UpdateInDialogue(DialogueResponse *apResponse,
       DialogueItem_NextResponse(extra->pItem);
       extra->bVoiceDone = false;
       extra->fVoiceTimer = -1.0f;
-      extra->SoundHandle = soundHand;
+      extra->SoundHandle = phan;
     }
   } else
     UpdateSoundCallBack(true);
@@ -1015,9 +1015,9 @@ void TESObjectREFR::PauseCurrentDialogue()
     ExtraSayToTopicInfo* info = (ExtraSayToTopicInfo*)GetSayToTopicInfoExtraData(extraList);
     if (info)
     {
-        BSSoundHandle sound = info->sound;
-        if (BSSoundHandle_IsValid(&sound) || info->timer > 0.0f)
-            BSSoundHandle_Pause(&sound);
+        BSSoundHandle handle = info->sound;
+        if (BSSoundHandle_IsValid(&handle) || info->timer > 0.0f)
+            BSSoundHandle_Pause(&handle);
         info->stopped = true;
     }
 }
@@ -1641,18 +1641,18 @@ void ActorValueStorage_SetBaseActorValue(ActorValueStorage* storage, const Actor
 void TESObjectREFR_CheckActorValueStorage(TESObjectREFR* reference, const ActorValueInfo* value);
 void BSTEventSource_ActorValueEvents_ActorValueChangedEvent_Notify(ActorValueEventSource* source, const ActorValueChangeEvent* event);
 
-void ReferenceActorValueOwner::TESObjectREFR_ModBaseActorValue(const ActorValueInfo& value, float delta)
+void ReferenceActorValueOwner::TESObjectREFR_ModBaseActorValue(const ActorValueInfo& arInfo, float afDelta)
 {
-    if (delta != 0.0f)
+    if (afDelta != 0.0f)
     {
         TESObjectREFR* reference = Reference();
         ActorValueStorage* storage = CreateActorValueStorage(reference);
-        const float amount = ActorValueStorage_GetBaseActorValue(storage, &value);
-        ActorValueStorage_SetBaseActorValue(storage, &value, amount + delta);
-        TESObjectREFR_CheckActorValueStorage(reference, &value);
+        const float amount = ActorValueStorage_GetBaseActorValue(storage, &arInfo);
+        ActorValueStorage_SetBaseActorValue(storage, &arInfo, amount + afDelta);
+        TESObjectREFR_CheckActorValueStorage(reference, &arInfo);
         reference->AddChange(0x80000000u);
 
-        const ActorValueChangeEvent event = { &value, reference };
+        const ActorValueChangeEvent event = { &arInfo, reference };
         BSTEventSource_ActorValueEvents_ActorValueChangedEvent_Notify(Events(), &event);
     }
 }
@@ -1756,23 +1756,23 @@ inline float NormalizeModifier(int32_t modifier, const ActorValueInfo* valueInfo
     return value;
 }
 
-void ActorValueOwner::TESObjectREFR_ModActorValue(int32_t modifier, ActorValueInfo* valueInfo, float delta)
+void ActorValueOwner::TESObjectREFR_ModActorValue(int32_t aeModifier, ActorValueInfo* arInfo, float afDelta)
 {
-    if (delta != 0.0f)
+    if (afDelta != 0.0f)
     {
         TESObjectREFR* reference = reinterpret_cast<TESObjectREFR*>(
             reinterpret_cast<char*>(this) - offsetof(TESObjectREFR, actorValueOwner));
-        float* modifiers = ActorValueStorage_AddModifiers(CreateActorValueStorage(reference), valueInfo);
+        float* modifiers = ActorValueStorage_AddModifiers(CreateActorValueStorage(reference), arInfo);
         if (modifiers)
         {
-            delta += modifiers[modifier];
-            delta = NormalizeModifier(modifier, valueInfo, delta);
-            modifiers[modifier] = delta;
-            TESObjectREFR_CheckActorValueStorage(reference, valueInfo);
+            afDelta += modifiers[aeModifier];
+            afDelta = NormalizeModifier(aeModifier, arInfo, afDelta);
+            modifiers[aeModifier] = afDelta;
+            TESObjectREFR_CheckActorValueStorage(reference, arInfo);
         }
         const uint32_t changeActorValues = 0x80000000u;
         reference->form.AddChange(changeActorValues);
-        const ActorValueChangedEvent event = {valueInfo, reference};
+        const ActorValueChangedEvent event = {arInfo, reference};
         BSTEventSource_ActorValueEvents_ActorValueChangedEvent_Notify(reinterpret_cast<ActorValueEventSource*>(&eventSourceVtable),
                       &event);
     }
@@ -2061,12 +2061,12 @@ void TESObjectREFR::GetSplineGenerationParams(GenerationParams& arParams) const 
     }
     TESBoundObject* pBase = pObjectReference;
 
-    NiPoint3 kHalfExtent;
+    NiPoint3 halfExtents;
     float fLength = 0.0f;
-    pExtraList->GetBendableSplineInfo(&arParams.fThickness, &arParams.fSlack, &kHalfExtent, &arParams.bEndDetached);
+    pExtraList->GetBendableSplineInfo(&arParams.fThickness, &arParams.fSlack, &halfExtents, &arParams.bEndDetached);
 
     if ((pBase->ucFlags & 1) > 0) {
-        float fHalfLen = kHalfExtent.Length() * 2.0f;
+        float fHalfLen = halfExtents.Length() * 2.0f;
         if (fHalfLen > 0.0f) {
             float fA = (fBendableSplineSagPct_uValue_str * fHalfLen * arParams.fSlack) / (fHalfLen * fHalfLen);
             for (float fX = 0.0f; fX <= fHalfLen; fX += 0.1f) {
@@ -2085,8 +2085,8 @@ void TESObjectREFR::GetSplineGenerationParams(GenerationParams& arParams) const 
     arParams.usNumSlices = pBase->usNumTiles;
     arParams.fFlexibility = pBase->fWindSensibility;
     arParams.fWindFlexibility = pBase->fWindFlexibility;
-    arParams.kStart = -kHalfExtent;
-    arParams.kEnd = kHalfExtent;
+    arParams.kStart = -halfExtents;
+    arParams.kEnd = halfExtents;
 }
 }   // namespace ns_TESObjectREFR_GetSplineGenerationParams
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -2289,11 +2289,11 @@ public:
     LOADED_REF_DATA* loaded; // f0
 };
 
-void TESObjectREFR::TESObjectREFR_SetAngleOnReferenceY(float newValue)
+void TESObjectREFR::TESObjectREFR_SetAngleOnReferenceY(float afy)
 {
-    if (newValue != data_Angle_y) {
+    if (afy != data_Angle_y) {
         TESObjectREFR_EnsureStartingPosition();
-        data_Angle_y = newValue;
+        data_Angle_y = afy;
         if (!loaded) {
             RequestUpdate(2);
         } else if (!loaded->IsUpdatePending()) {
@@ -2684,8 +2684,8 @@ struct Object {
 };
 
 // src: reasoned name - distance from a point to this object's position
-float Object::Distance(const Vector3& p) const {
-    Vector3 diff = { p.x - position.x, p.y - position.y, p.z - position.z };
+float Object::Distance(const Vector3& aPt) const {
+    Vector3 diff = { aPt.x - position.x, aPt.y - position.y, aPt.z - position.z };
     return sqrtf(diff.y * diff.y + diff.x * diff.x + diff.z * diff.z);
 }
 }   // namespace ns_TESObjectREFR_GetDistanceFromPoint
@@ -2719,20 +2719,20 @@ struct TESObjectREFR
 
 bool TESObjectREFR_Util_ExistInSameSpace(const TESObjectREFR* source, const TESObjectREFR* target, bool allowExterior);
 
-float TESObjectREFR::TESObjectREFR_GetDistanceFromReference(const TESObjectREFR* target, bool allowDisabled, bool ignoreSpace) const
+float TESObjectREFR::TESObjectREFR_GetDistanceFromReference(const TESObjectREFR* apRef, bool abDisabled, bool abSameSpace) const
 {
     float distance = FLT_MAX;
-    if (target)
+    if (apRef)
     {
-        const uint32_t flags = target->FormFlags();
+        const uint32_t flags = apRef->FormFlags();
         const bool disabled = (static_cast<uint8_t>(flags >> 11) & 1) != 0;
-        if ((!disabled || allowDisabled) && !(static_cast<uint8_t>(flags >> 5) & 1) &&
-            (ignoreSpace || TESObjectREFR_Util_ExistInSameSpace(this, target, true)))
+        if ((!disabled || abDisabled) && !(static_cast<uint8_t>(flags >> 5) & 1) &&
+            (abSameSpace || TESObjectREFR_Util_ExistInSameSpace(this, apRef, true)))
         {
             const WorldPoint displacement = {
-                target->Position().x - Position().x,
-                target->Position().y - Position().y,
-                target->Position().z - Position().z
+                apRef->Position().x - Position().x,
+                apRef->Position().y - Position().y,
+                apRef->Position().z - Position().z
             };
             const float ySquared = displacement.y * displacement.y;
             const float zSquared = displacement.z * displacement.z;

@@ -396,7 +396,7 @@ struct StackObj70
 extern "C" void* imp_LeaveCriticalSection;
 extern "C" void* imp_EnterCriticalSection;
 
-void hkDebugDisplay::addGeometryInstance(void* apArg2, void* apArg3, void* apArg4, int apArg5, void* apArg6)
+void hkDebugDisplay::addGeometryInstance(void* instanceId, void* transform, void* id, int tag, void* shapeIdHint)
 {
     ((void (__stdcall *)(void*))imp_EnterCriticalSection)(m_arrayLock);
     int i = 0;
@@ -407,7 +407,7 @@ void hkDebugDisplay::addGeometryInstance(void* apArg2, void* apArg3, void* apArg
         do
         {
             Object2* sub = (Object2*)(*(void**)((uint8_t*)m_debugDisplayHandlers_m_data + offset));
-            sub->vf3(&tmp, apArg2, apArg3, apArg4, apArg5, apArg6);
+            sub->vf3(&tmp, instanceId, transform, id, tag, shapeIdHint);
             ++i;
             offset += 8;
         } while (i < m_debugDisplayHandlers_m_size);
@@ -457,11 +457,11 @@ public:
     hkCriticalSection* m_arrayLock;
 };
 
-void hkDebugDisplay::setGeometryPickable(hkBool self, unsigned __int64 isPickable, int id)
+void hkDebugDisplay::setGeometryPickable(hkBool isPickable, unsigned __int64 id, int tag)
 {
     m_arrayLock->enter();
     for (int i = 0; i < m_debugDisplayHandlers.getSize(); i++)
-        m_debugDisplayHandlers[i]->setGeometryPickable(self, isPickable, id);
+        m_debugDisplayHandlers[i]->setGeometryPickable(isPickable, id, tag);
     m_arrayLock->leave();
 }
 }   // namespace ns_hkDebugDisplay_setGeometryPickable
@@ -555,11 +555,11 @@ public:
     hkCriticalSection* m_arrayLock;
 };
 
-void hkDebugDisplay::updateGeometry(hkTransformf const& self, unsigned __int64 transform, int id)
+void hkDebugDisplay::updateGeometry(hkTransformf const& transform, unsigned __int64 id, int tag)
 {
     m_arrayLock->enter();
     for (int i = 0; i < m_debugDisplayHandlers.getSize(); i++)
-        m_debugDisplayHandlers[i]->updateGeometry(self, transform, id);
+        m_debugDisplayHandlers[i]->updateGeometry(transform, id, tag);
     m_arrayLock->leave();
 }
 }   // namespace ns_hkDebugDisplay_updateGeometry_hkTransformf
@@ -609,11 +609,11 @@ public:
     hkCriticalSection* m_arrayLock;
 };
 
-void hkDebugDisplay::updateGeometry(hkMatrix4f const& self, unsigned __int64 transform, int id)
+void hkDebugDisplay::updateGeometry(hkMatrix4f const& transform, unsigned __int64 id, int tag)
 {
     m_arrayLock->enter();
     for (int i = 0; i < m_debugDisplayHandlers.getSize(); i++)
-        m_debugDisplayHandlers[i]->updateGeometry(self, transform, id);
+        m_debugDisplayHandlers[i]->updateGeometry(transform, id, tag);
     m_arrayLock->leave();
 }
 }   // namespace ns_hkDebugDisplay_updateGeometry_hkMatrix4f
@@ -946,11 +946,11 @@ public:
     hkCriticalSection* m_arrayLock;
 };
 
-void hkDebugDisplay::displayPoint(hkVector4f const& self, unsigned int position, int color, int id)
+void hkDebugDisplay::displayPoint(hkVector4f const& position, unsigned int color, int id, int tag)
 {
     m_arrayLock->enter();
     for (int i = 0; i < m_debugDisplayHandlers.getSize(); i++)
-        m_debugDisplayHandlers[i]->displayPoint(self, position, color, id);
+        m_debugDisplayHandlers[i]->displayPoint(position, color, id, tag);
     m_arrayLock->leave();
 }
 }   // namespace ns_hkDebugDisplay_displayPoint
@@ -1009,11 +1009,11 @@ public:
     hkCriticalSection* m_arrayLock;
 };
 
-void hkDebugDisplay::displayLine(hkVector4f const& self, hkVector4f const& start, unsigned int end, int color, int id)
+void hkDebugDisplay::displayLine(hkVector4f const& start, hkVector4f const& end, unsigned int color, int id, int tag)
 {
     m_arrayLock->enter();
     for (int i = 0; i < m_debugDisplayHandlers.getSize(); i++)
-        m_debugDisplayHandlers[i]->displayLine(self, start, end, color, id);
+        m_debugDisplayHandlers[i]->displayLine(start, end, color, id, tag);
     m_arrayLock->leave();
 }
 }   // namespace ns_hkDebugDisplay_displayLine
@@ -1073,11 +1073,11 @@ public:
     hkCriticalSection* m_arrayLock;
 };
 
-void hkDebugDisplay::displayTriangle(hkVector4f const& self, hkVector4f const& a, hkVector4f const& b, unsigned int c, int color, int id)
+void hkDebugDisplay::displayTriangle(hkVector4f const& a, hkVector4f const& b, hkVector4f const& c, unsigned int color, int id, int tag)
 {
     m_arrayLock->enter();
     for (int i = 0; i < m_debugDisplayHandlers.getSize(); i++)
-        m_debugDisplayHandlers[i]->displayTriangle(self, a, b, c, color, id);
+        m_debugDisplayHandlers[i]->displayTriangle(a, b, c, color, id, tag);
     m_arrayLock->leave();
 }
 }   // namespace ns_hkDebugDisplay_displayTriangle
@@ -1226,13 +1226,13 @@ void hkVector4f_setRotatedDir_hkQuaternionf(void*, void*, void*);
 void hkVector4f_setTransformedPos_hkQsTransformf(void*, void*, void*, void*);
 void hkDebugDisplay_displayRay(void*, void*, void*, int, int, int);
 
-void hkDebugDisplay_displayRayModelSpace(hkDebugDisplay* apArg1, hkQsTransformf* apArg2, void* apArg3, void* apArg4, unsigned int apArg5, int apArg6, int apArg7)
+void hkDebugDisplay_displayRayModelSpace(hkDebugDisplay* apArg1, hkQsTransformf* worldFromModel, void* start, void* direction, unsigned int color, int id, int tag)
 {
-    unsigned char tmp[16];
-    unsigned char tmp2[16];
-    hkVector4f_setTransformedPos_hkQsTransformf(tmp, apArg2, apArg3, apArg4);
-    hkVector4f_setRotatedDir_hkQuaternionf(tmp2, &apArg2->m10, apArg4);
-    hkDebugDisplay_displayRay(apArg1, tmp, tmp2, apArg5, apArg6, apArg7);
+    unsigned char startWorld[16];
+    unsigned char directionWorld[16];
+    hkVector4f_setTransformedPos_hkQsTransformf(startWorld, worldFromModel, start, direction);
+    hkVector4f_setRotatedDir_hkQuaternionf(directionWorld, &worldFromModel->m10, direction);
+    hkDebugDisplay_displayRay(apArg1, startWorld, directionWorld, color, id, tag);
 }
 }   // namespace ns_hkDebugDisplay_displayRayModelSpace_hkQsTransformf
 
@@ -1629,11 +1629,11 @@ public:
     hkCriticalSection* m_arrayLock;
 };
 
-void hkDebugDisplay::displayText(char const* self, unsigned int text, int color, int id)
+void hkDebugDisplay::displayText(char const* text, unsigned int color, int id, int tag)
 {
     m_arrayLock->enter();
     for (int i = 0; i < m_debugDisplayHandlers.getSize(); i++)
-        m_debugDisplayHandlers[i]->displayText(self, text, color, id);
+        m_debugDisplayHandlers[i]->displayText(text, color, id, tag);
     m_arrayLock->leave();
 }
 }   // namespace ns_hkDebugDisplay_displayText
@@ -1695,11 +1695,11 @@ public:
     hkCriticalSection* m_arrayLock;
 };
 
-void hkDebugDisplay::display3dText(char const* self, hkVector4f const& text, unsigned int pos, int color, int id)
+void hkDebugDisplay::display3dText(char const* text, hkVector4f const& pos, unsigned int color, int id, int tag)
 {
     m_arrayLock->enter();
     for (int i = 0; i < m_debugDisplayHandlers.getSize(); i++)
-        m_debugDisplayHandlers[i]->display3dText(self, text, pos, color, id);
+        m_debugDisplayHandlers[i]->display3dText(text, pos, color, id, tag);
     m_arrayLock->leave();
 }
 }   // namespace ns_hkDebugDisplay_display3dText
@@ -1792,23 +1792,23 @@ public:
 // src: PC_PDB_2019 0x1418e8de0
 void hkDebugDisplay::displayFrame(const hkTransformf& worldFromLocal, float size, int id, int tag)
 {
-    hkVector4f v;
-    v.setZero();
-    hkVector4f pt0; pt0.setTransformedPos(worldFromLocal, v);
-    v.set(size, 0, 0, 0);
-    hkVector4f pt1; pt1.setTransformedPos(worldFromLocal, v);
-    v.set(0, size, 0, 0);
-    hkVector4f pt2; pt2.setTransformedPos(worldFromLocal, v);
-    v.set(0, 0, size, 0);
-    hkVector4f pt3; pt3.setTransformedPos(worldFromLocal, v);
+    hkVector4f vec;
+    vec.setZero();
+    hkVector4f ZERO; ZERO.setTransformedPos(worldFromLocal, vec);
+    vec.set(size, 0, 0, 0);
+    hkVector4f X; X.setTransformedPos(worldFromLocal, vec);
+    vec.set(0, size, 0, 0);
+    hkVector4f Y; Y.setTransformedPos(worldFromLocal, vec);
+    vec.set(0, 0, size, 0);
+    hkVector4f Z; Z.setTransformedPos(worldFromLocal, vec);
 
-    hkVector4f dir1; dir1.setSub(pt1, pt0);
-    hkVector4f dir2; dir2.setSub(pt2, pt0);
-    hkVector4f dir3; dir3.setSub(pt3, pt0);
+    hkVector4f dirX; dirX.setSub(X, ZERO);
+    hkVector4f dirY; dirY.setSub(Y, ZERO);
+    hkVector4f dirZ; dirZ.setSub(Z, ZERO);
 
-    displayArrow(pt0, dir1, hkColor_RED, id, tag);
-    displayArrow(pt0, dir2, hkColor_GREEN, id, tag);
-    displayArrow(pt0, dir3, hkColor_BLUE, id, tag);
+    displayArrow(ZERO, dirX, hkColor_RED, id, tag);
+    displayArrow(ZERO, dirY, hkColor_GREEN, id, tag);
+    displayArrow(ZERO, dirZ, hkColor_BLUE, id, tag);
 }
 }   // namespace ns_hkDebugDisplay_displayFrame_hkTransformf
 
@@ -1885,23 +1885,23 @@ public:
 // src: PC_PDB_2019 0x1418e8f40
 void hkDebugDisplay::displayFrame(const hkQsTransformf& worldFromLocal, float size, int id, int tag)
 {
-    hkVector4f v;
-    v.setZero();
-    hkVector4f pt0; pt0.setTransformedPos(worldFromLocal, v);
-    v.set(size, 0, 0, 0);
-    hkVector4f pt1; pt1.setTransformedPos(worldFromLocal, v);
-    v.set(0, size, 0, 0);
-    hkVector4f pt2; pt2.setTransformedPos(worldFromLocal, v);
-    v.set(0, 0, size, 0);
-    hkVector4f pt3; pt3.setTransformedPos(worldFromLocal, v);
+    hkVector4f vec;
+    vec.setZero();
+    hkVector4f ZERO; ZERO.setTransformedPos(worldFromLocal, vec);
+    vec.set(size, 0, 0, 0);
+    hkVector4f X; X.setTransformedPos(worldFromLocal, vec);
+    vec.set(0, size, 0, 0);
+    hkVector4f Y; Y.setTransformedPos(worldFromLocal, vec);
+    vec.set(0, 0, size, 0);
+    hkVector4f Z; Z.setTransformedPos(worldFromLocal, vec);
 
-    hkVector4f dir1; dir1.setSub(pt1, pt0);
-    hkVector4f dir2; dir2.setSub(pt2, pt0);
-    hkVector4f dir3; dir3.setSub(pt3, pt0);
+    hkVector4f dirX; dirX.setSub(X, ZERO);
+    hkVector4f dirY; dirY.setSub(Y, ZERO);
+    hkVector4f dirZ; dirZ.setSub(Z, ZERO);
 
-    displayArrow(pt0, dir1, hkColor_RED, id, tag);
-    displayArrow(pt0, dir2, hkColor_GREEN, id, tag);
-    displayArrow(pt0, dir3, hkColor_BLUE, id, tag);
+    displayArrow(ZERO, dirX, hkColor_RED, id, tag);
+    displayArrow(ZERO, dirY, hkColor_GREEN, id, tag);
+    displayArrow(ZERO, dirZ, hkColor_BLUE, id, tag);
 }
 }   // namespace ns_hkDebugDisplay_displayFrame_hkQsTransformf
 
@@ -2430,10 +2430,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkDebugDisplay_operator_new(unsigned long long value)
+void hkDebugDisplay_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkDebugDisplay_operator_new
 
@@ -2495,14 +2495,14 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_hkDebugDisplayHandler_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* allocator)
+void hkArrayBase_hkDebugDisplayHandler_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* alloc)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        allocator->Deallocate(buffer->data, bytes);
+        alloc->Deallocate(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
@@ -2647,11 +2647,11 @@ public:
 void hkArrayUtil_reserveMore(hkMemoryAllocator& a, void* array, int sizeElem);   // hkArrayUtil::_reserveMore
 
 template <class T>
-void hkArray<T>::pushBack(const T& t)
+void hkArray<T>::pushBack(const T& e)
 {
     if (m_size == getCapacity())
         hkArrayUtil_reserveMore(ContainerAllocator(), this, sizeof(T));
-    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, t);
+    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, e);
     m_size++;
 }
 

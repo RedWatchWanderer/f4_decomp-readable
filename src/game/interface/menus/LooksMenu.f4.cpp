@@ -3314,12 +3314,12 @@ protected:
 };
 
 // src: PC_PDB_2019 0x140b41440
-void LooksMenu::AddControl(Scaleform::GFx::Value& controls, const char* text, unsigned int changeType) {
-    Scaleform::GFx::Value control;
-    Scaleform::GFx::Scaleform_GFx_Movie_CreateObject(movie, &control);
-    control.SetMember("text", Scaleform::GFx::Value(text));
-    control.SetMember("changeType", Scaleform::GFx::Value(changeType));
-    controls.PushBack(control);
+void LooksMenu::AddControl(Scaleform::GFx::Value& entryList, const char* pLabel, unsigned int uiChangeType) {
+    Scaleform::GFx::Value obj;
+    Scaleform::GFx::Scaleform_GFx_Movie_CreateObject(movie, &obj);
+    obj.SetMember("text", Scaleform::GFx::Value(pLabel));
+    obj.SetMember("changeType", Scaleform::GFx::Value(uiChangeType));
+    entryList.PushBack(obj);
 }
 }   // namespace ns_LooksMenu_AddControl
 
@@ -3480,24 +3480,24 @@ void LooksMenu::InitializeBoneRegions()
     using Scaleform::GFx::Value;
     using namespace BGSCharacterMorph;
 
-    Value facialBoneRegions;
-    if (menuObj.GetMember("FacialBoneRegions", &facialBoneRegions)) {
-        facialBoneRegions.RemoveElements(0);
+    Value boneRegionsA;
+    if (menuObj.GetMember("FacialBoneRegions", &boneRegionsA)) {
+        boneRegionsA.RemoveElements(0);
         for (size_t characterIndex = 0; characterIndex < sizeof(LooksMenuUtils_pChargenUtils) / sizeof(LooksMenuUtils_pChargenUtils[0]); ++characterIndex) {
             BGSChargenUtils* const& chargen = LooksMenuUtils_pChargenUtils[characterIndex];
             if (!chargen)
                 continue;
 
-            Value regions;
-            movie->CreateArray(&regions);
+            Value tmpArray;
+            movie->CreateArray(&tmpArray);
             for (unsigned regionIndex = 0; regionIndex < chargen->GetFacialBoneRegionCount(); ++regionIndex) {
-                Value region;
-                Value axes;
-                movie->CreateObject(&region);
-                movie->CreateArray(&axes);
+                Value newObj;
+                Value axisArray;
+                movie->CreateObject(&newObj);
+                movie->CreateArray(&axisArray);
                 const unsigned regionID = chargen->GetFacialBoneRegionID(regionIndex);
-                region.SetMember("name", Value(chargen->GetFacialBoneRegionName(regionID)));
-                region.SetMember("banterFlavor", Value(static_cast<unsigned>(chargen->GetBanterEventFromFacialRegion(regionID))));
+                newObj.SetMember("name", Value(chargen->GetFacialBoneRegionName(regionID)));
+                newObj.SetMember("banterFlavor", Value(static_cast<unsigned>(chargen->GetBanterEventFromFacialRegion(regionID))));
                 const Group* morphGroup = chargen->GetMorphGroupFromBoneRegion(regionID);
                 for (unsigned axisIndex = kTranslateX; axisIndex <= kScaleX; ++axisIndex) {
                     if (axisIndex == kRotateY || axisIndex == kRotateZ)
@@ -3529,51 +3529,51 @@ void LooksMenu::InitializeBoneRegions()
                     }
 
                     const bool isSlider = chargen->GetValidBoneRegionSliderAxis(regionID, axis);
-                    Value axisEntry;
-                    movie->CreateObject(&axisEntry);
+                    Value axisObj;
+                    movie->CreateObject(&axisObj);
                     if (isScalingAxis || isSlider) {
-                        axisEntry.SetMember("buttonMapping", Value(LooksMenuUtils_uiASButtonMappingA[axisIndex]));
-                        axisEntry.SetMember("axisIndex", Value(static_cast<unsigned>(scalingAxis)));
+                        axisObj.SetMember("buttonMapping", Value(LooksMenuUtils_uiASButtonMappingA[axisIndex]));
+                        axisObj.SetMember("axisIndex", Value(static_cast<unsigned>(scalingAxis)));
                         if (isSlider) {
-                            axisEntry.SetMember("isSlider", Value(true));
-                            axisEntry.SetMember("axisSliderValue", Value(chargen->GetFacialBoneRegionSliderValue(regionID, scalingAxis)));
+                            axisObj.SetMember("isSlider", Value(true));
+                            axisObj.SetMember("axisSliderValue", Value(chargen->GetFacialBoneRegionSliderValue(regionID, scalingAxis)));
                         }
                         if (isScalingAxis) {
-                            axisEntry.SetMember("isScalingAxis", Value(true));
-                            axisEntry.SetMember("axisScalingValue", Value(chargen->GetFacialBoneRegionValue(regionID, scalingAxis)));
+                            axisObj.SetMember("isScalingAxis", Value(true));
+                            axisObj.SetMember("axisScalingValue", Value(chargen->GetFacialBoneRegionValue(regionID, scalingAxis)));
                         }
                     }
-                    axes.PushBack(axisEntry);
+                    axisArray.PushBack(axisObj);
                 }
 
-                region.SetMember("axisArray", axes);
-                region.SetMember("regionID", Value(regionID));
+                newObj.SetMember("axisArray", axisArray);
+                newObj.SetMember("regionID", Value(regionID));
                 if (morphGroup) {
-                    region.SetMember("presetCount", Value(chargen->GetFacialMorphPresetCount(regionID)));
-                    unsigned presetIndex = 0;
-                    float intensity = chargen->GetFacialMorphPresetValue(regionID, presetIndex);
-                    region.SetMember("presetIndex", Value(presetIndex));
-                    if (presetIndex == 0)
+                    newObj.SetMember("presetCount", Value(chargen->GetFacialMorphPresetCount(regionID)));
+                    unsigned uiactivePreset = 0;
+                    float intensity = chargen->GetFacialMorphPresetValue(regionID, uiactivePreset);
+                    newObj.SetMember("presetIndex", Value(uiactivePreset));
+                    if (uiactivePreset == 0)
                         intensity = -1.0f;
-                    region.SetMember("presetIntensity", Value(intensity));
-                    region.SetMember("presetsSupportIntensity", Value(chargen->GetFacialRegionSupportsIntensity(regionID)));
-                    region.SetMember("associatedPresetGroup", Value(morphGroup->name.QString()));
+                    newObj.SetMember("presetIntensity", Value(intensity));
+                    newObj.SetMember("presetsSupportIntensity", Value(chargen->GetFacialRegionSupportsIntensity(regionID)));
+                    newObj.SetMember("associatedPresetGroup", Value(morphGroup->name.QString()));
                 } else {
                     const unsigned groupIndex = chargen->GetFacePartCustomizationGroupIndexFromBoneRegion(regionID);
                     if (groupIndex != static_cast<unsigned>(-1)) {
-                        region.SetMember("presetCount", Value(chargen->GetFacePartCustomizationEntryCount(groupIndex)));
+                        newObj.SetMember("presetCount", Value(chargen->GetFacePartCustomizationEntryCount(groupIndex)));
                         LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->GetActiveFacePartCustomizationEntry(groupIndex);
-                        region.SetMember("presetIntensity", Value(-1.0));
-                        region.SetMember("associatedPresetGroup", Value(chargen->GetFacePartCustomizationGroupName(groupIndex)));
+                        newObj.SetMember("presetIntensity", Value(-1.0));
+                        newObj.SetMember("associatedPresetGroup", Value(chargen->GetFacePartCustomizationGroupName(groupIndex)));
                     }
                 }
 
                 const BGSHeadPart::HeadPartType headPart = chargen->GetHeadPartTypeFromFacialRegion(regionID);
                 if (headPart != BGSHeadPart::kTotal)
-                    region.SetMember("headPart", Value(static_cast<unsigned>(headPart)));
-                regions.PushBack(region);
+                    newObj.SetMember("headPart", Value(static_cast<unsigned>(headPart)));
+                tmpArray.PushBack(newObj);
             }
-            facialBoneRegions.PushBack(regions);
+            boneRegionsA.PushBack(tmpArray);
         }
     }
 }

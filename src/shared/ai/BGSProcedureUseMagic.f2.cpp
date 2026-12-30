@@ -283,17 +283,17 @@ __forceinline float D8A0WrapAngle(float angle)
 // src: reasoned name (a visitor that looks for an actor in front; the real name is not known yet).
 // For a live, undeleted actor other than the searcher and the skipped one, within range: when it lies within the
 // facing angle of the searcher's heading, marks the result found (state 2) and stops the visit (returns 0, else 1).
-uint32_t BGSProcedureUseMagic_lambda_3dd6173c_operator_call(D8A0Capture* capture, D8A0Ref* ref)
+uint32_t BGSProcedureUseMagic_lambda_3dd6173c_operator_call(D8A0Capture* capture, D8A0Ref* arRef)
 {
     uint32_t keepGoing = 1;
-    D8A0Ref* actor = D8A0AsActor(ref);
+    D8A0Ref* actor = D8A0AsActor(arRef);
     if (actor && actor != capture->self && actor != *capture->skip && !D8A0Bit(actor->flags, 11) &&
         !actor->IsDead(false)) {
-        D8A0Point direction = actor->position;
-        direction -= capture->self->position;
-        if (!(direction.x * direction.x + direction.y * direction.y + direction.z * direction.z >= *capture->rangeSquared)) {
-            if (direction.x != 0.0f || direction.y != 0.0f) {
-                const float heading = NiPoint3_GetZAngleFromVector(&direction);
+        D8A0Point toDetectedActor = actor->position;
+        toDetectedActor -= capture->self->position;
+        if (!(toDetectedActor.x * toDetectedActor.x + toDetectedActor.y * toDetectedActor.y + toDetectedActor.z * toDetectedActor.z >= *capture->rangeSquared)) {
+            if (toDetectedActor.x != 0.0f || toDetectedActor.y != 0.0f) {
+                const float heading = NiPoint3_GetZAngleFromVector(&toDetectedActor);
                 const float angle = fabsf(D8A0WrapAngle(heading - capture->self->GetHeading()));
                 if (angle < DEG_TO_RAD_BGSProcedureUseMagic * fAIAimBlockedToleranceDegrees_uValue_str) {
                     capture->result->state = 2;

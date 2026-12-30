@@ -28,10 +28,10 @@ struct hkTransformf {
     __m128 unk30;
 };
 
-void hkQsTransformf_setFromTransformNoScale(hkQsTransformf* self, const hkTransformf& source)
+void hkQsTransformf_setFromTransformNoScale(hkQsTransformf* self, const hkTransformf& transform)
 {
     hkQuaternionf_set(&self->unk10);
-    self->unk00 = source.unk30;
+    self->unk00 = transform.unk30;
     self->unk20 = g_vectorfConstants_3_m128_f32_0;
 }
 }   // namespace ns_hkQsTransformf_setFromTransformNoScale
@@ -142,12 +142,12 @@ struct ParseResult
 
 void hkMatrixDecompositionImpl_float_decompose4x4ColTransform(void* source, ParseResult* result);
 
-bool hkQsTransformf_set4x4ColumnMajor(hkQsTransformf* output, void* source)
+bool hkQsTransformf_set4x4ColumnMajor(hkQsTransformf* output, void* p)
 {
-    ParseResult result;
-    hkMatrixDecompositionImpl_float_decompose4x4ColTransform(source, &result);
-    *output = result.data;
-    return result.flag == 0;
+    ParseResult decomposition;
+    hkMatrixDecompositionImpl_float_decompose4x4ColTransform(p, &decomposition);
+    *output = decomposition.data;
+    return decomposition.flag == 0;
 }
 }   // namespace ns_hkQsTransformf_set4x4ColumnMajor
 
@@ -191,12 +191,12 @@ struct ParseResult
 
 void hkMatrixDecompositionImpl_float_decomposeMatrix(void* source, ParseResult* result);
 
-bool hkQsTransformf_set(hkQsTransformf* output, void* source)
+bool hkQsTransformf_set(hkQsTransformf* output, void* m)
 {
-    ParseResult result;
-    hkMatrixDecompositionImpl_float_decomposeMatrix(source, &result);
-    *output = result.data;
-    return result.flag == 0;
+    ParseResult decomposition;
+    hkMatrixDecompositionImpl_float_decomposeMatrix(m, &decomposition);
+    *output = decomposition.data;
+    return decomposition.flag == 0;
 }
 }   // namespace ns_hkQsTransformf_set
 

@@ -747,14 +747,14 @@ public:
     Entry* GetData() { return (capacity & 0x80000000) ? (Entry*)local : ButtonsDataA_ExtendedBuffer_Core_Buffer; }
 };
 
-void MultiActivateManager::MultiActivateManager_OnButtonRelease(uint32_t index)
+void MultiActivateManager::MultiActivateManager_OnButtonRelease(uint32_t aIndex)
 {
     BSAutoWriteLock guard(&RWLock);
-    if (ButtonsActive && !ButtonsDirty && index < ButtonsDataA_iSize)
+    if (ButtonsActive && !ButtonsDirty && aIndex < ButtonsDataA_iSize)
     {
-        Entry* entry = &GetData()[index];
+        Entry* entry = &GetData()[aIndex];
         if (entry->enabled && entry->listener)
-            entry->listener->Notify(index);
+            entry->listener->Notify(aIndex);
     }
 }
 }   // namespace ns_MultiActivateManager_OnButtonRelease
@@ -878,12 +878,12 @@ struct MultiActivateManager {
 };
 
 // Adds the item under the write lock; false when it was already present.
-bool MultiActivateManager::MultiActivateManager_SetButtonArrayIfDifferent(Item* item) {
+bool MultiActivateManager::MultiActivateManager_SetButtonArrayIfDifferent(Item* arButtonsA) {
     WriteGuard guard(&lock);
     ItemSet* items = reinterpret_cast<ItemSet*>(set);
     bool added;
-    if (!UIUtils_ArraysEqual_MultiActivateManager(items, item)) {
-        BSTArray_CopyTo_MultiActivateManager(item, items);
+    if (!UIUtils_ArraysEqual_MultiActivateManager(items, arButtonsA)) {
+        BSTArray_CopyTo_MultiActivateManager(arButtonsA, items);
         added = true;
     } else {
         added = false;
@@ -1607,12 +1607,12 @@ public:
 
 // Allocates and constructs a MultiActivateMenu.  src: modding community (Buffout 4 PDB)
 template <>
-IMenu* TMenuFactory<MultiActivateMenu, &g_pMultiActivateMenuName>::CreateMenu(UIMessage& message)
+IMenu* TMenuFactory<MultiActivateMenu, &g_pMultiActivateMenuName>::CreateMenu(UIMessage& arMessage)
 {
     MemoryContextScope context(66);
     void* memory = Scaleform_Memory_pGlobalHeap->Alloc(0xE0);  // sizeof(MultiActivateMenu)
     if (memory) {
-        return static_cast<MultiActivateMenu*>(memory)->MultiActivateMenu_ctor(message);
+        return static_cast<MultiActivateMenu*>(memory)->MultiActivateMenu_ctor(arMessage);
     }
     return 0;
 }
@@ -1662,10 +1662,10 @@ struct LockScope {
 };
 
 // Sends the source's current value (or an empty event when it has none) to one sink under the source's lock.
-int BSTValueEventSource_CompanionMenuEnabled_ProcessEvent(ValueSource* self, ValueSink** sink)
+int BSTValueEventSource_CompanionMenuEnabled_ProcessEvent(ValueSource* self, ValueSink** arEvent)
 {
     LockScope guard(&self->lock);
-    ValueSink* target = *sink;
+    ValueSink* target = *arEvent;
     if (self->hasValue) {
         target->ProcessEvent(ValueEvent(self->value), 0);
     } else {
@@ -1777,10 +1777,10 @@ public:
 
 // Sends the held value (or none) to the sink that asked.  src: modding community (Buffout 4 PDB)
 template <>
-BSEventNotifyControl BSTValueEventSource<MultiActivateUseRolloverEvent>::ProcessEvent(const BSTValueRequestEvent<MultiActivateUseRolloverEvent>& event, BSTEventSource<BSTValueRequestEvent<MultiActivateUseRolloverEvent> >* source)
+BSEventNotifyControl BSTValueEventSource<MultiActivateUseRolloverEvent>::ProcessEvent(const BSTValueRequestEvent<MultiActivateUseRolloverEvent>& arEvent, BSTEventSource<BSTValueRequestEvent<MultiActivateUseRolloverEvent> >* source)
 {
     BSAutoLock locker(dataLock);
-    BSTEventSink<BSTValueEvent<MultiActivateUseRolloverEvent> >* requester = event.requester;
+    BSTEventSink<BSTValueEvent<MultiActivateUseRolloverEvent> >* requester = arEvent.requester;
     if (optionalValue.HasValue()) {
         requester->ProcessEvent(BSTValueEvent<MultiActivateUseRolloverEvent>(optionalValue.value), 0);
     } else {

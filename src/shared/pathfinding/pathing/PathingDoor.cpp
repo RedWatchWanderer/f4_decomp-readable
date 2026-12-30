@@ -140,9 +140,9 @@ public:
 };
 
 // Virtual slot 3: writes the door id.
-void PathingDoor::Save(Stream* stream)
+void PathingDoor::Save(Stream* arStream)
 {
-    stream->WriteUInt32(doorId);
+    arStream->WriteUInt32(doorId);
 }
 }   // namespace ns_PathingDoor_Write
 
@@ -179,9 +179,9 @@ struct BSPathingStreamRead
     virtual void unknown060(uint8_t* data) {}
 };
 
-void PathingDoor_Read(PathingDoor* object, BSPathingStreamRead& source)
+void PathingDoor_Read(PathingDoor* object, BSPathingStreamRead& arStream)
 {
-    source.unknown060(&object->unknown010);
+    arStream.unknown060(&object->unknown010);
     object->ThisSideDoorLoc_uiFlags |= 2;
     object->OtherSideDoorLoc_uiFlags |= 2;
     object->hDoor = BSUntypedPointerHandle_21_5_hNull;
@@ -464,7 +464,7 @@ struct PathingDoor {
 };
 
 // Resolves the cached handle once, then reads the referenced object's value.
-bool PathingDoor::PathingDoor_GetThisSideHeading(uint32_t* value) {
+bool PathingDoor::PathingDoor_GetThisSideHeading(uint32_t* arfOutHeading) {
     if (hDoor == BSUntypedPointerHandle_21_5_hNull) {
         TESObjectREFR* form = Pathing_GetFormByNumericID(BSTSingletonSDMBase_pinstanceS_Pathing, DoorID);
         TESObjectREFR* reference = 0;
@@ -480,11 +480,11 @@ bool PathingDoor::PathingDoor_GetThisSideHeading(uint32_t* value) {
         hDoor = created;
     }
     uint32_t current = hDoor;
-    TESObjectREFR* found = 0;
-    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&current, &found);
-    TESObjectREFR* reference = found;
+    TESObjectREFR* spdoor = 0;
+    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&current, &spdoor);
+    TESObjectREFR* reference = spdoor;
     if (reference) {
-        *value = TESObjectREFR_GetLinkedDoorTeleportRotation(reference)->value;
+        *arfOutHeading = TESObjectREFR_GetLinkedDoorTeleportRotation(reference)->value;
         reference->handleRef.DecRef();
         return true;
     }
@@ -593,10 +593,10 @@ bool PathingDoor_GetOtherSideHeading(PathingDoor* self, float& arfOutHeading)
         }
         unsigned int otherBits = *nextBits;
 
-        SmartPtr spother;
-        spother.object = nullptr;
-        BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&otherBits, spother);
-        TESObjectREFR* otherDoor = spother.object;
+        SmartPtr spotherDoor;
+        spotherDoor.object = nullptr;
+        BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&otherBits, spotherDoor);
+        TESObjectREFR* otherDoor = spotherDoor.object;
         if (otherDoor != nullptr)
         {
             arfOutHeading = *reinterpret_cast<float*>(&TESObjectREFR_GetLinkedDoorTeleportRotation(otherDoor)->pad00[8]);
@@ -778,10 +778,10 @@ float PathingDoor::GetApproachDistance() const
         self->hDoor = newHandle;
     }
     uint32_t h = hDoor;
-    SmartPtr sp;
-    sp.ptr = 0;
-    ResolveHandle(&h, sp);
-    Refr* refr = sp.ptr;
+    SmartPtr spdoor;
+    spdoor.ptr = 0;
+    ResolveHandle(&h, spdoor);
+    Refr* refr = spdoor.ptr;
     if (refr)
     {
         BaseForm* base = refr->baseForm;
@@ -823,7 +823,7 @@ float PathingDoor_GetAdditionalPathingCost(__int64 obj)
     __int64 value5;
     __int64 value6;
     int value7;
-    __int64 ptr3;
+    __int64 spdoor;
     __int64 ptr4;
     __int64 ptr5;
     __int64 ptr6;
@@ -848,12 +848,12 @@ float PathingDoor_GetAdditionalPathingCost(__int64 obj)
         *(int *)&((fields::PathingDoor *)obj)->hDoor_iBits = value2;
     }
     value4 = *(int *)&((fields::PathingDoor *)obj)->hDoor_iBits;
-    value5 = (__int64)&ptr3;
+    value5 = (__int64)&spdoor;
     value6 = (__int64)&value7;
     value7 = value4;
-    ptr3 = 0;
+    spdoor = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(value6, value5);
-    ptr4 = ptr3;
+    ptr4 = spdoor;
     if (ptr4 != 0) {
         ptr5 = ExpensivePathingDoorDO_SC_pForm;
         if (ptr5 != 0) {
@@ -1040,9 +1040,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool PathingDoor_lambda_2fe95135_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
+bool PathingDoor_lambda_2fe95135_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -1054,9 +1054,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool PathingDoor_lambda_e5f6539b_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *value, *key);
+bool PathingDoor_lambda_e5f6539b_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -1069,10 +1069,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool PathingDoor_lambda_37b7f8fb_operator_call(void* context, ManagedObject* const& object)
+bool PathingDoor_lambda_37b7f8fb_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1089,10 +1089,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool PathingDoor_lambda_37b7f8fb_helper_func_cdecl(ManagedObject* const& object)
+bool PathingDoor_lambda_37b7f8fb_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1108,9 +1108,9 @@ namespace ns_PathingDoor_lambda_781539b9_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool PathingDoor_lambda_781539b9_operator_call(void*, void** handle)
+bool PathingDoor_lambda_781539b9_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_PathingDoor_lambda_781539b9_operator_call
@@ -1122,9 +1122,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool PathingDoor_lambda_781539b9_helper_func_cdecl(void* const& item)
+bool PathingDoor_lambda_781539b9_helper_func_cdecl(void* const& aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_PathingDoor_lambda_781539b9_helper_func_cdecl
@@ -1218,19 +1218,19 @@ inline HashEntry* Find(HashTable* table, HashEntry* start, const uint32_t* key)
 }
 
 // Inserts a key and value into a chained scatter table, or updates the value of an existing key.
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSPathingDoor_PathingDoor(HashTable* table, HashEntry* entries, uint32_t hash, const uint32_t* key, const uintptr_t* value)
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSPathingDoor_PathingDoor(HashTable* table, HashEntry* entries, uint32_t auiHashValue, const uint32_t* aKey, const uintptr_t* aValue)
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
+        HashEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
         if (!bucket->next) {
-            Fill(bucket, table->chainEnd, key, value);
+            Fill(bucket, table->chainEnd, aKey, aValue);
             --table->freeCount;
             inserted = true;
         } else {
-            HashEntry* found = Find(table, bucket, key);
+            HashEntry* found = Find(table, bucket, aKey);
             if (found) {
-                found->value = *value;
+                found->value = *aValue;
                 inserted = true;
             } else {
                 HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSPathingDoor(table, entries);
@@ -1239,7 +1239,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSPathingDoor
                     BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
                     HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
                     if (bucket == home) {
-                        Fill(freeEntry, bucket->next, key, value);
+                        Fill(freeEntry, bucket->next, aKey, aValue);
                         bucket->next = freeEntry;
                     } else {
                         while (home->next != bucket) {
@@ -1247,7 +1247,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSPathingDoor
                         }
                         memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
                         home->next = freeEntry;
-                        Fill(bucket, table->chainEnd, key, value);
+                        Fill(bucket, table->chainEnd, aKey, aValue);
                     }
                     inserted = true;
                 }
@@ -1319,11 +1319,11 @@ struct LocalAutoRegisterCreator {
 };
 
 // src: RTTI - AutoRegisterCreator<ZeroPitchHandler, ...> constructor: register this creator under `name`.
-LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_PathingDoor(const FixedString& name)
+LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_PathingDoor(const FixedString& arIdentifier)
 {
     vftable = AutoRegisterFactory_vftable_PathingDoor;
     void* self = this;
-    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_PathingDoor_2(BSTSingletonImplicit_QInstance_BSPathingDoor()->factories, name, self);
+    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_PathingDoor_2(BSTSingletonImplicit_QInstance_BSPathingDoor()->factories, arIdentifier, self);
     vftable = AutoRegisterCreator_vftable_PathingDoor;
     return this;
 }
@@ -1639,9 +1639,9 @@ public:
 };
 #endif
 
-void BSTDerivedCreator_PathingDoor_BSPathingDoor_Destroy(void*, BSPathingDoor* product)
+void BSTDerivedCreator_PathingDoor_BSPathingDoor_Destroy(void*, BSPathingDoor* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 }   // namespace ns_BSTDerivedCreator_PathingDoor_BSPathingDoor_Destroy
 #pragma pop_macro("BSPathingDoor_DESTRUCTOR_DECLARED")
@@ -1671,7 +1671,7 @@ struct ScatterTable24 {
 };
 
 // src: reasoned name. Finds a free slot by walking down from the last one handed out, and counts it as used.
-ScatterEntry24* BSTScatterTableKernel_GetNewEntry_BSPathingDoor(ScatterTable24* table, ScatterEntry24* entries)
+ScatterEntry24* BSTScatterTableKernel_GetNewEntry_BSPathingDoor(ScatterTable24* table, ScatterEntry24* apTable)
 {
     ScatterEntry24* result = NULL;
     const uint32_t freeCount = table->freeCount;
@@ -1679,7 +1679,7 @@ ScatterEntry24* BSTScatterTableKernel_GetNewEntry_BSPathingDoor(ScatterTable24* 
         const uint32_t mask = table->capacity - 1;
         do {
             table->freeIndex = (table->freeIndex - 1) & mask;
-            ScatterEntry24* entry = &entries[table->freeIndex];
+            ScatterEntry24* entry = &apTable[table->freeIndex];
             if (!entry->next) {
                 result = entry;
             }
@@ -1803,9 +1803,9 @@ struct Holder {
 void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_PathingDoor_2(Member* member, Arg* first, Arg** second);
 
 // Hands both arguments to the member; always succeeds.
-bool Holder::BSTFactoryManager_RegisterFactory_BSPathingDoor(Arg* first, Arg* second)
+bool Holder::BSTFactoryManager_RegisterFactory_BSPathingDoor(Arg* arName, Arg* apFactory)
 {
-    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_PathingDoor_2(&member, first, &second);
+    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_PathingDoor_2(&member, arName, &apFactory);
     return true;
 }
 }   // namespace ns_BSTFactoryManager_RegisterFactory_BSPathingDoor
@@ -1866,13 +1866,13 @@ extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSPathingDoor(ScatterTabl
 extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSPathingDoor_PathingDoor_2(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSPathingDoor_PathingDoor_2(ScatterTable* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
+        ScatterEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
         if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), source, sizeof(*source));
+            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
             bucket->next = table->chainEnd;
             --table->freeCount;
             inserted = true;
@@ -1882,7 +1882,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSPathingDoor
             BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
             ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), source, sizeof(*source));
+                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
                 freeEntry->next = bucket->next;
                 bucket->next = freeEntry;
             } else {
@@ -1891,7 +1891,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSPathingDoor
                 }
                 memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
                 home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), source, sizeof(*source));
+                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
                 bucket->next = table->chainEnd;
             }
             inserted = true;

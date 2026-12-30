@@ -28,8 +28,8 @@ struct FuncImpl
 	FuncImpl(const Lambda& a, const Allocator&) : vptr(std_Func_impl_vftable_lambda_193429bc), kLambda(a) {}
 };
 
-void* std_function_BSFixedString_cdecl_void_ctor_lambda_193429bc(char* apThis, void* apA, void* apB, const Lambda* apLambda)
+void* std_function_BSFixedString_cdecl_void_ctor_lambda_193429bc(char* apThis, void* apA, void* _Ax, const Lambda* _Func)
 {
-	*reinterpret_cast<FuncImpl**>(apThis + 0x18) = new (Heap()) FuncImpl(*apLambda, Allocator());
+	*reinterpret_cast<FuncImpl**>(apThis + 0x18) = new (Heap()) FuncImpl(*_Func, Allocator());
 	return apThis;
 }

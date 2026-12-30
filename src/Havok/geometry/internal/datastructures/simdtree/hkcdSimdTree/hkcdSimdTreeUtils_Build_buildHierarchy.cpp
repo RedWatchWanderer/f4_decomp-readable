@@ -314,25 +314,25 @@ inline void hkcdSimdTreeUtils::Build::splitRangeInFourSinglePass(
 void hkcdSimdTreeUtils::Build::buildHierarchy(
 	hkcdSimdTree::BuildContext& context,
 	const Range& rootRange,
-	hkcdSimdTree::Node* base,
-	hkcdSimdTree::Node*& nextNode)
+	hkcdSimdTree::Node* treeNodes,
+	hkcdSimdTree::Node*& freeNodes)
 {
-	Range stack[256];
-	const int minSplitSize = hkMath::max2(4, 1 << context.m_log2ClusterSize);
+	Range rangeStack[256];
+	const int minRangeSize = hkMath::max2(4, 1 << context.m_log2ClusterSize);
 	int stackSize = 1;
-	stack[0] = rootRange;
+	rangeStack[0] = rootRange;
 	if (rootRange.m_size > 4)
 	{
 		do
 		{
-			const Range r = stack[--stackSize];
-			Range children[4];
-			const int numChildren = splitRangeInFour(context, r, children, minSplitSize, true);
-			createChildren(context, children, numChildren, base, base + r.m_root, nextNode, stack, stackSize);
+			const Range range = rangeStack[--stackSize];
+			Range subRanges[4];
+			const int numChildren = splitRangeInFour(context, range, subRanges, minRangeSize, true);
+			createChildren(context, subRanges, numChildren, treeNodes, treeNodes + range.m_root, freeNodes, rangeStack, stackSize);
 		} while (stackSize != 0);
 	}
 	else
 	{
-		createChildren(context, stack, 1, base, base + rootRange.m_root, nextNode, stack, stackSize);
+		createChildren(context, rangeStack, 1, treeNodes, treeNodes + rootRange.m_root, freeNodes, rangeStack, stackSize);
 	}
 }

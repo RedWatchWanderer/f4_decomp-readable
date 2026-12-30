@@ -69,12 +69,12 @@ public:
 
 // Allocates and constructs a VignetteMenu.  src: modding community (Buffout 4 PDB)
 template <>
-IMenu* TMenuFactory<VignetteMenu, &g_pVignetteMenuName>::CreateMenu(UIMessage& message)
+IMenu* TMenuFactory<VignetteMenu, &g_pVignetteMenuName>::CreateMenu(UIMessage& arMessage)
 {
     MemoryContextScope context(66);
     void* memory = Scaleform_Memory_pGlobalHeap->Alloc(0xE8);  // sizeof(VignetteMenu)
     if (memory) {
-        return static_cast<VignetteMenu*>(memory)->VignetteMenu_ctor(message);
+        return static_cast<VignetteMenu*>(memory)->VignetteMenu_ctor(arMessage);
     }
     return 0;
 }

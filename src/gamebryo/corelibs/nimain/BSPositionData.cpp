@@ -39,13 +39,13 @@ uint64_t BSPositionData_LoadData(uint64_t, uint64_t, uint32_t);
 
 uint64_t BSPositionData_LoadBinary(uint64_t self, uint64_t arStream)
 {
-    uint32_t outputValue1;
+    uint32_t uisize;
     NiExtraData_LoadBinary();
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arStream + 0x398);
-    outputValue1 = 0;
-    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_3a*>(value2)->Invoke(reinterpret_cast<uintptr_t>(&outputValue1), 4);
+    uisize = 0;
+    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_3a*>(value2)->Invoke(reinterpret_cast<uintptr_t>(&uisize), 4);
     *reinterpret_cast<uint64_t*>(value2 + 0x8) = (*reinterpret_cast<const uint64_t*>(value2 + 0x8) + callResult2);
-    const uint32_t value7 = outputValue1;
+    const uint32_t value7 = uisize;
     const uint64_t callResult3 = BSPositionData_LoadData(self, arStream, value7);
     return callResult3;
 }
@@ -93,15 +93,15 @@ public:
     void SaveBinary(NiStream& stream);
 };
 
-void BSPositionData::SaveBinary(NiStream& stream)
+void BSPositionData::SaveBinary(NiStream& arStream)
 {
-    NiExtraData::SaveBinary(stream);
-    stream.output->Write(&count, sizeof(count));
+    NiExtraData::SaveBinary(arStream);
+    arStream.output->Write(&count, sizeof(count));
     uint32_t n = count;
     if (n)
     {
         uint32_t bytes = n * sizeof(uint16_t);
-        stream.output->Write(positions, bytes);
+        arStream.output->Write(positions, bytes);
     }
 }
 }   // namespace ns_BSPositionData_SaveBinary
@@ -280,7 +280,7 @@ void NiExtraData_ctor_BSFixedString(BSPositionData*, void*);
 void BSPositionData_LoadData(BSPositionData*, NiStream*, unsigned int);
 void NiObjectNET_AddExtraData(unsigned __int64, BSPositionData*);
 
-BSPositionData* BSPositionData_CreateFromEarlyVersion(unsigned __int64 auiArg0, NiStream& apArg1)
+BSPositionData* BSPositionData_CreateFromEarlyVersion(unsigned __int64 arGeom, NiStream& apArg1)
 {
 	Local10 kLocal10;
 	NiBinaryStream* p3982 = apArg1.m_pkIstr;
@@ -311,7 +311,7 @@ BSPositionData* BSPositionData_CreateFromEarlyVersion(unsigned __int64 auiArg0, 
 	v1 = 0;
 	}
 	BSPositionData_LoadData(v1, &apArg1, kLocal10.u0);
-	NiObjectNET_AddExtraData(auiArg0, v1);
+	NiObjectNET_AddExtraData(arGeom, v1);
 	v2 = v1;
 	}
 	else
@@ -371,15 +371,15 @@ struct BSPositionData : NiExtraData {
 extern BSPositionData *BSPositionData_ctor_uint(void *, unsigned, unsigned);
 
 // src: RTTI identifies BSPositionData and its NiExtraData base.
-BSPositionData *BSPositionData_CreateFromVertexIndexData(const unsigned char *vertices,
-                              const unsigned short *indices,
-                              unsigned vertexCount, unsigned indexCount,
-                              const VertexDescInfo &layout, bool copySkin) {
-  const unsigned vertexWords = 6 * vertexCount;
-  const unsigned totalWords = 6 * vertexCount + indexCount;
-  const unsigned skinWords = 12 * vertexCount;
+BSPositionData *BSPositionData_CreateFromVertexIndexData(const unsigned char *apVertexData,
+                              const unsigned short *apIndexData,
+                              unsigned aNumVertex, unsigned aNumIndices,
+                              const VertexDescInfo &arVertexDesc, bool aHasSkinData) {
+  const unsigned vertexWords = 6 * aNumVertex;
+  const unsigned totalWords = 6 * aNumVertex + aNumIndices;
+  const unsigned skinWords = 12 * aNumVertex;
   BSPositionData *result = 0;
-  if (vertices && indices) {
+  if (apVertexData && apIndexData) {
     if (MemoryManager_Instance_uiinitFence != 2)
       MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void *storage =
@@ -387,14 +387,14 @@ BSPositionData *BSPositionData_CreateFromVertexIndexData(const unsigned char *ve
     result = storage ? BSPositionData_ctor_uint(storage, totalWords + 2, skinWords) : 0;
 
     unsigned short *data = result->data;
-    const unsigned stride = layout.stride;
-    for (unsigned i = 0; i < vertexCount; ++i) {
-      const unsigned char *source = vertices + i * stride + layout.position;
+    const unsigned stride = arVertexDesc.stride;
+    for (unsigned i = 0; i < aNumVertex; ++i) {
+      const unsigned char *source = apVertexData + i * stride + arVertexDesc.position;
       memcpy(data + 3u * i, source, sizeof(HalfPoint));
     }
-    for (unsigned i = 0; i < vertexCount; ++i) {
-      unsigned short *dest = data + vertexCount * 3u + 3u * i;
-      const unsigned char *normal = vertices + i * stride + layout.normal;
+    for (unsigned i = 0; i < aNumVertex; ++i) {
+      unsigned short *dest = data + aNumVertex * 3u + 3u * i;
+      const unsigned char *normal = apVertexData + i * stride + arVertexDesc.normal;
       dest[0] = FloatToHalf(
           normal[0] * (2.0f / 255.0f) - 1.0f);
       dest[1] = FloatToHalf(
@@ -402,11 +402,11 @@ BSPositionData *BSPositionData_CreateFromVertexIndexData(const unsigned char *ve
       dest[2] = FloatToHalf(
           normal[2] * (2.0f / 255.0f) - 1.0f);
     }
-    memcpy(data + vertexWords, indices, sizeof(*indices) * indexCount);
-    if (copySkin) {
-      const unsigned char *skin = vertices + layout.skin;
+    memcpy(data + vertexWords, apIndexData, sizeof(*apIndexData) * aNumIndices);
+    if (aHasSkinData) {
+      const unsigned char *skin = apVertexData + arVertexDesc.skin;
       SkinVertex *output = result->skin;
-      for (unsigned i = 0; i < vertexCount; ++i) {
+      for (unsigned i = 0; i < aNumVertex; ++i) {
         const unsigned char *source = skin + i * stride;
         memcpy(output + i, source, sizeof(*output));
       }

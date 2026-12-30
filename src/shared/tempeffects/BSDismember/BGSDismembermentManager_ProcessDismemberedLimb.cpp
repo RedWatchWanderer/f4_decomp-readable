@@ -724,11 +724,11 @@ void BGSDismembermentManager::ProcessDismemberedLimb(const DISMEMBERMENT_CREATIO
         if (!aspPrevLimb) {
             bhkUtilFunctions::CreateUniquePhysicsSystem(*aspLimb);
 
-            NiTransform rotMult;
             NiTransform rot;
-            actor3D->worldTransform.InvertNonUniform(rot);
-            rotMult = rot * arInput.limbSourceNode->worldTransform;
-            aspLimb->localTransform = rotMult;
+            NiTransform rotMult;
+            actor3D->worldTransform.InvertNonUniform(rotMult);
+            rot = rotMult * arInput.limbSourceNode->worldTransform;
+            aspLimb->localTransform = rot;
         }
 
         if (dismemberNode) {

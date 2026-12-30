@@ -17,10 +17,10 @@ namespace ns_FurnitureCameraState_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool FurnitureCameraState_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
+bool FurnitureCameraState_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_FurnitureCameraState_lambda_3917b636_operator_call
@@ -32,10 +32,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool FurnitureCameraState_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool FurnitureCameraState_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -619,16 +619,16 @@ struct FurnitureCameraState {
 
 // src: RTTI (slot 12 of FurnitureCameraState's vtable); the function's name is not known. Gives the state's own
 // rotation, or (with +0x155 set) the rotation built from +0x14C, 0 and +0x150 plus the camera target's slot-199 value.
-void FurnitureCameraState_GetRotation(const FurnitureCameraState* state, NiQuaternion* rotation)
+void FurnitureCameraState_GetRotation(const FurnitureCameraState* state, NiQuaternion* arRotation)
 {
     if (state->bUseCurrentHeading) {
         CameraTargetPointer target;
         target.object = 0;
         float value = PlayerCamera_GetCameraTarget(state->rCamera, &target) ? target.object->v199() : 0.0f;
-        NiQuaternion_FromEulerAnglesXYZ(rotation, state->fPitch, 0.0f, value + state->fYaw);
+        NiQuaternion_FromEulerAnglesXYZ(arRotation, state->fPitch, 0.0f, value + state->fYaw);
         target.Release();
     } else {
-        *rotation = state->Rotation;
+        *arRotation = state->Rotation;
     }
 }
 }   // namespace ns_FurnitureCameraState_GetRotation
@@ -845,25 +845,25 @@ protected:
   void GetTranslation(NiPoint3 &position, const NiMatrix3 &rotation) const;
 };
 // src: PDB FurnitureCameraState::GetTranslation.
-void FurnitureCameraState::GetTranslation(NiPoint3 &position,
-                                          const NiMatrix3 &rotation) const {
-  ActorPointer actor;
-  if (this->camera->PlayerCamera_GetCameraTarget(actor)) {
-    position = actor->methods->getNode(actor, false)->translation;
-    position.z += actor->GetEyeLevel();
-    NiMatrix3 yaw;
-    yaw.set(RotationMatrix::aroundZ(-actor->heading()));
-    position += yaw * FocusTranslate;
+void FurnitureCameraState::GetTranslation(NiPoint3 &arTranslation,
+                                          const NiMatrix3 &arRotation) const {
+  ActorPointer sptarget;
+  if (this->camera->PlayerCamera_GetCameraTarget(sptarget)) {
+    arTranslation = sptarget->methods->getNode(sptarget, false)->translation;
+    arTranslation.z += sptarget->GetEyeLevel();
+    NiMatrix3 focusRot;
+    focusRot.set(RotationMatrix::aroundZ(-sptarget->heading()));
+    arTranslation += focusRot * FocusTranslate;
     NiPoint3 back = {0, -fZoom, 0};
-    position += rotation * back;
-    const NiPoint3 &p = actor->getPosition();
-    NiPoint3 origin = {p.x, p.y, p.z};
-    origin.z += actor->GetEyeLevel();
-    Actor *hit;
-    this->camera->ApplyCameraCaster(origin, position, hit, 0);
-    this->camera->CollideAndFadeOutActor(position, hit, true);
+    arTranslation += arRotation * back;
+    const NiPoint3 &p = sptarget->getPosition();
+    NiPoint3 casterOrigin = {p.x, p.y, p.z};
+    casterOrigin.z += sptarget->GetEyeLevel();
+    Actor *pcollideActor;
+    this->camera->ApplyCameraCaster(casterOrigin, arTranslation, pcollideActor, 0);
+    this->camera->CollideAndFadeOutActor(arTranslation, pcollideActor, true);
   }
-  actor.release();
+  sptarget.release();
 }
 }   // namespace ns_FurnitureCameraState_GetTranslation_NiMatrix3
 
@@ -872,10 +872,10 @@ namespace ns_FurnitureCameraState_lambda_f8540068_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool FurnitureCameraState_lambda_f8540068_operator_call(unsigned int* apValue, void** appObject)
+bool FurnitureCameraState_lambda_f8540068_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_FurnitureCameraState_lambda_f8540068_operator_call
@@ -885,10 +885,10 @@ namespace ns_FurnitureCameraState_lambda_f09d83ea_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool FurnitureCameraState_lambda_f09d83ea_operator_call(unsigned int* apValue, void** appObject)
+bool FurnitureCameraState_lambda_f09d83ea_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_FurnitureCameraState_lambda_f09d83ea_operator_call
@@ -899,9 +899,9 @@ namespace ns_FurnitureCameraState_lambda_f99ba986_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool FurnitureCameraState_lambda_f99ba986_operator_call(void*, void** handle)
+bool FurnitureCameraState_lambda_f99ba986_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_FurnitureCameraState_lambda_f99ba986_operator_call
@@ -911,9 +911,9 @@ namespace ns_FurnitureCameraState_lambda_f99ba986_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
-bool FurnitureCameraState_lambda_f99ba986_helper_func_cdecl(void* entry)
+bool FurnitureCameraState_lambda_f99ba986_helper_func_cdecl(void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_FurnitureCameraState_lambda_f99ba986_helper_func_cdecl
@@ -925,10 +925,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool FurnitureCameraState_lambda_558d7aa4_operator_call(void* context, ManagedObject* const& object)
+bool FurnitureCameraState_lambda_558d7aa4_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -945,10 +945,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool FurnitureCameraState_lambda_558d7aa4_helper_func_cdecl(ManagedObject* const& object)
+bool FurnitureCameraState_lambda_558d7aa4_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);

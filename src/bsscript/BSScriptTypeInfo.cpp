@@ -59,9 +59,9 @@ namespace BSScript
 		}
 		else
 		{
-			Data kType;
-			kType.eRawType = abIsArray ? kObjectArray : kObject;
-			kData = kType;
+			Data newType;
+			newType.eRawType = abIsArray ? kObjectArray : kObject;
+			kData = newType;
 		}
 		return this;
 	}
@@ -372,10 +372,10 @@ public:
 };
 
 // The value when it has type 1, otherwise null.
-IComplexType* BSScript_ObjectTypeInfo_AsThisType(IComplexType* value)
+IComplexType* BSScript_ObjectTypeInfo_AsThisType(IComplexType* apComplexType)
 {
-    if (value && value->GetType() == 1) {
-        return value;
+    if (apComplexType && apComplexType->GetType() == 1) {
+        return apComplexType;
     }
     return 0;
 }
@@ -390,10 +390,10 @@ public:
 };
 
 // The value when it has type 7, otherwise null.
-IComplexType* BSScript_StructTypeInfo_AsThisType(IComplexType* value)
+IComplexType* BSScript_StructTypeInfo_AsThisType(IComplexType* apComplexType)
 {
-    if (value && value->GetType() == 7) {
-        return value;
+    if (apComplexType && apComplexType->GetType() == 7) {
+        return apComplexType;
     }
     return 0;
 }

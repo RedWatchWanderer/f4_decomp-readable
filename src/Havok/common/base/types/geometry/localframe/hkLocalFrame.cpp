@@ -36,20 +36,20 @@ struct hkLocalFrame {
 
 void hkTransformf_setMul(void* dest, hkTransformf* a, hkTransformf* b);
 
-void hkLocalFrame::getTransformToRoot(void* dest)
+void hkLocalFrame::getTransformToRoot(void* transform)
 {
     if (getParentFrame() != 0)
     {
-        __declspec(align(16)) hkTransformf local60;
-        __declspec(align(16)) hkTransformf local20;
+        __declspec(align(16)) hkTransformf rootFromParent;
+        __declspec(align(16)) hkTransformf parentFromMe;
         hkLocalFrame* node = getParentFrame();
-        node->getTransformToRoot(&local60);
-        getLocalTransform(&local20);
-        hkTransformf_setMul(dest, &local60, &local20);
+        node->getTransformToRoot(&rootFromParent);
+        getLocalTransform(&parentFromMe);
+        hkTransformf_setMul(transform, &rootFromParent, &parentFromMe);
     }
     else
     {
-        getLocalTransform((hkTransformf*)dest);
+        getLocalTransform((hkTransformf*)transform);
     }
 }
 }   // namespace ns_hkLocalFrame_getTransformToRoot
@@ -64,13 +64,13 @@ extern void hkVector4f_setTransformedPos_hkTransformf(uint64_t, uint64_t, uint64
 void hkLocalFrame_getPositionInRoot(int64_t *self,uint64_t position)
 {
   int64_t *value1;
-  uint8_t buffer48 [64];
+  uint8_t parentTransform [64];
 
   ((Callback0V)(*(uint64_t *)(*self + 0x30)))();
   for (value1 = (int64_t *)((Callback1R)(*(uint64_t *)(*self + 0x48)))((uint64_t)(self)); value1 != (int64_t *)0x0;
       value1 = (int64_t *)((Callback1R)(*(uint64_t *)(*value1 + 0x48)))((uint64_t)(value1))) {
-    ((Callback2V)(*(uint64_t *)(*value1 + 0x20)))((uint64_t)(value1), (uint64_t)(buffer48));
-    hkVector4f_setTransformedPos_hkTransformf((uint64_t)(position), (uint64_t)(buffer48), (uint64_t)(position));
+    ((Callback2V)(*(uint64_t *)(*value1 + 0x20)))((uint64_t)(value1), (uint64_t)(parentTransform));
+    hkVector4f_setTransformedPos_hkTransformf((uint64_t)(position), (uint64_t)(parentTransform), (uint64_t)(position));
   }
   return;
 }
@@ -101,9 +101,9 @@ public:
 
 void hkLocalFrame::getLocalPosition(hkVector4f& position) const
 {
-    hkTransformf transform;
-    getTransform(transform);
-    position.m_quad = transform.m_translation.m_quad;
+    hkTransformf t;
+    getTransform(t);
+    position.m_quad = t.m_translation.m_quad;
 }
 }   // namespace ns_hkLocalFrame_getLocalPosition
 
@@ -341,17 +341,17 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void hkSimpleLocalFrame_setGroup(hkSimpleLocalFrame* apArg1, void* apArg2)
+void hkSimpleLocalFrame_setGroup(hkSimpleLocalFrame* apArg1, void* group)
 {
-    if (apArg2 != 0)
+    if (group != 0)
     {
-        HkAddReference(apArg2);
+        HkAddReference(group);
     }
     if (apArg1->m_group != 0)
     {
         HkRemoveReference(apArg1->m_group);
     }
-    apArg1->m_group = apArg2;
+    apArg1->m_group = group;
 }
 }   // namespace ns_hkSimpleLocalFrame_setGroup
 

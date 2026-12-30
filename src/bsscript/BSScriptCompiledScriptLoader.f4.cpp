@@ -279,9 +279,9 @@ bool BSScript::CompiledScriptLoader::GetClass(const char* asName, UnlinkedTypes:
         rErrorHandler.PostError(OpenErrorClosure(asName), ErrorLogger::kFatal);
         bResult = false;
     }
-    BSFixedString sName(asName);
-    bResult = bResult && ReadHeader(arUnlinkedClass) && ReadStringTable() && ReadDebuggingInfo(arUnlinkedClass, sName) &&
-              ReadUserFlagInfo(arUnlinkedClass) && FindObject(arUnlinkedClass, sName);
+    BSFixedString sobjName(asName);
+    bResult = bResult && ReadHeader(arUnlinkedClass) && ReadStringTable() && ReadDebuggingInfo(arUnlinkedClass, sobjName) &&
+              ReadUserFlagInfo(arUnlinkedClass) && FindObject(arUnlinkedClass, sobjName);
     StringTable.Clear();
     if (pScriptStore)
         pScriptStore->Close();
@@ -495,7 +495,7 @@ struct CompiledScriptLoader
     StringTable stringTable;
     bool ReadUserFlagInfo(Object *object);
 };
-bool CompiledScriptLoader::ReadUserFlagInfo(Object *object)
+bool CompiledScriptLoader::ReadUserFlagInfo(Object *arUnlinkedClass)
 {
     bool ok = true;
     unsigned short count = 0;
@@ -511,8 +511,8 @@ bool CompiledScriptLoader::ReadUserFlagInfo(Object *object)
     }
     for (unsigned i = 0; ok && i < count; ++i)
     {
-        BSFixedString name;
-        if (!BSScript_Internal_ReadableStringTable_ReadString(&stringTable, store, &name))
+        BSFixedString sname;
+        if (!BSScript_Internal_ReadableStringTable_ReadString(&stringTable, store, &sname))
         {
             const char *source = BSFixedString_QString(&store->GetName());
             Logger *logger = this->logger;
@@ -537,9 +537,9 @@ bool CompiledScriptLoader::ReadUserFlagInfo(Object *object)
             }
             else
             {
-                FlagMap &map = object->userFlags;
-                unsigned hashValue = FlagMap::hash(name);
-                while (!map.tryInsert(hashValue, name, index))
+                FlagMap &map = arUnlinkedClass->userFlags;
+                unsigned hashValue = FlagMap::hash(sname);
+                while (!map.tryInsert(hashValue, sname, index))
                     BSTScatterTableBase_Rehash_uchar_BSTScatterTableScrapAllocator(&map);
             }
         }
@@ -1737,9 +1737,9 @@ struct NamedEntry
     void* owner;
 };
 
-void BSTScatterTableKernel_ConstructEntry_Property(void* a_memory, void* a_owner, const BSFixedString& a_name, const uint64_t& a_value)
+void BSTScatterTableKernel_ConstructEntry_Property(void* apEntry, void* apNext, const BSFixedString& aKey, const uint64_t& aValue)
 {
-    new (a_memory) NamedEntry(a_owner, a_name, a_value);
+    new (apEntry) NamedEntry(apNext, aKey, aValue);
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_Property
 
@@ -1769,9 +1769,9 @@ struct NamedEntry
     void* owner;
 };
 
-void BSTScatterTableKernel_ConstructEntry_BSTScrapHashMap_Function(void* a_memory, void* a_owner, const BSFixedString& a_name, const uint64_t& a_value)
+void BSTScatterTableKernel_ConstructEntry_BSTScrapHashMap_Function(void* apEntry, void* apNext, const BSFixedString& aKey, const uint64_t& aValue)
 {
-    new (a_memory) NamedEntry(a_owner, a_name, a_value);
+    new (apEntry) NamedEntry(apNext, aKey, aValue);
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_BSTScrapHashMap_Function
 
@@ -1801,9 +1801,9 @@ struct NamedEntry
     void* owner;
 };
 
-void BSTScatterTableKernel_ConstructEntry_UnlinkedTypes_Function(void* a_memory, void* a_owner, const BSFixedString& a_name, const uint64_t& a_value)
+void BSTScatterTableKernel_ConstructEntry_UnlinkedTypes_Function(void* apEntry, void* apNext, const BSFixedString& aKey, const uint64_t& aValue)
 {
-    new (a_memory) NamedEntry(a_owner, a_name, a_value);
+    new (apEntry) NamedEntry(apNext, aKey, aValue);
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_UnlinkedTypes_Function
 
@@ -1907,7 +1907,7 @@ extern const char str_Native_function_s_cannot_have_code[];   // the message for
 const char* BSFixedString_QString(Owner* owner);
 void BSFixedString_operator_assign(Destination* destination, const BSFixedString* text);
 
-void BSScript_Internal_CachedErrorMessageImpl_lambda_48fabceb_GetErrorMsg(ErrorValue* value, Destination* destination)
+void BSScript_Internal_CachedErrorMessageImpl_lambda_48fabceb_GetErrorMsg(ErrorValue* value, Destination* arMessage)
 {
     if (value->text == EmptyString())
     {
@@ -1916,7 +1916,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_48fabceb_GetErrorMsg(ErrorV
         FormatTextBuffer(buffer, sizeof(buffer), str_Native_function_s_cannot_have_code, BSFixedString_QString(owner));
         value->text = buffer;
     }
-    BSFixedString_operator_assign(destination, &value->text);
+    BSFixedString_operator_assign(arMessage, &value->text);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_48fabceb_GetErrorMsg
 
@@ -1980,7 +1980,7 @@ extern const char str_Duplicate_static_function_s[];   // the message format
 const char* BSFixedString_QString(Owner* owner);
 void BSFixedString_operator_assign(Destination* destination, const BSFixedString* text);
 
-void BSScript_Internal_CachedErrorMessageImpl_lambda_495adafd_GetErrorMsg(ErrorValue* value, Destination* destination)
+void BSScript_Internal_CachedErrorMessageImpl_lambda_495adafd_GetErrorMsg(ErrorValue* value, Destination* arMessage)
 {
     if (value->text == EmptyString())
     {
@@ -1989,7 +1989,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_495adafd_GetErrorMsg(ErrorV
         FormatTextBuffer(buffer, sizeof(buffer), str_Duplicate_static_function_s, BSFixedString_QString(owner));
         value->text = buffer;
     }
-    BSFixedString_operator_assign(destination, &value->text);
+    BSFixedString_operator_assign(arMessage, &value->text);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_495adafd_GetErrorMsg
 
@@ -2053,7 +2053,7 @@ extern const char str_Unable_to_find_object_s[];   // the message format
 const char* BSFixedString_QString(Owner* owner);
 void BSFixedString_operator_assign(Destination* destination, const BSFixedString* text);
 
-void BSScript_Internal_CachedErrorMessageImpl_lambda_7ebb8ff6_GetErrorMsg(ErrorValue* value, Destination* destination)
+void BSScript_Internal_CachedErrorMessageImpl_lambda_7ebb8ff6_GetErrorMsg(ErrorValue* value, Destination* arMessage)
 {
     if (value->text == EmptyString())
     {
@@ -2062,7 +2062,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_7ebb8ff6_GetErrorMsg(ErrorV
         FormatTextBuffer(buffer, sizeof(buffer), str_Unable_to_find_object_s, BSFixedString_QString(owner));
         value->text = buffer;
     }
-    BSFixedString_operator_assign(destination, &value->text);
+    BSFixedString_operator_assign(arMessage, &value->text);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_7ebb8ff6_GetErrorMsg
 
@@ -2102,30 +2102,30 @@ struct PropertyGroupInfo
 };
 
 // Swaps two records member by member; the strings are swapped by moves through a temporary.
-void PropertyGroupInfo::BSScript_UnlinkedTypes_PropertyGroupInfo_Swap(PropertyGroupInfo* a_other)
+void PropertyGroupInfo::BSScript_UnlinkedTypes_PropertyGroupInfo_Swap(PropertyGroupInfo* arOther)
 {
 	{
 		BSFixedString temp;
-		temp.BSFixedString_ctor_3(&a_other->m_name00);
-		a_other->m_name00.BSFixedString_operator_assign_2(&m_name00);
+		temp.BSFixedString_ctor_3(&arOther->m_name00);
+		arOther->m_name00.BSFixedString_operator_assign_2(&m_name00);
 		m_name00.BSFixedString_operator_assign_2(&temp);
 	}
 	{
 		BSFixedString temp;
-		temp.BSFixedString_ctor_3(&a_other->m_name08);
-		a_other->m_name08.BSFixedString_operator_assign_2(&m_name08);
+		temp.BSFixedString_ctor_3(&arOther->m_name08);
+		arOther->m_name08.BSFixedString_operator_assign_2(&m_name08);
 		m_name08.BSFixedString_operator_assign_2(&temp);
 	}
 	{
 		BSFixedString temp;
-		temp.BSFixedString_ctor_3(&a_other->m_name10);
-		a_other->m_name10.BSFixedString_operator_assign_2(&m_name10);
+		temp.BSFixedString_ctor_3(&arOther->m_name10);
+		arOther->m_name10.BSFixedString_operator_assign_2(&m_name10);
 		m_name10.BSFixedString_operator_assign_2(&temp);
 	}
-	std::swap(a_other->uiUserFlags, uiUserFlags);
-	std::swap(a_other->PropertyNamesA_iSize, PropertyNamesA_iSize);
-	std::swap(a_other->PropertyNamesA_pScrapHeap, PropertyNamesA_pScrapHeap);
-	std::swap(a_other->PropertyNamesA_pBuffer, PropertyNamesA_pBuffer);
-	std::swap(a_other->PropertyNamesA_uiAllocSize, PropertyNamesA_uiAllocSize);
+	std::swap(arOther->uiUserFlags, uiUserFlags);
+	std::swap(arOther->PropertyNamesA_iSize, PropertyNamesA_iSize);
+	std::swap(arOther->PropertyNamesA_pScrapHeap, PropertyNamesA_pScrapHeap);
+	std::swap(arOther->PropertyNamesA_pBuffer, PropertyNamesA_pBuffer);
+	std::swap(arOther->PropertyNamesA_uiAllocSize, PropertyNamesA_uiAllocSize);
 }
 }   // namespace ns_BSScript_UnlinkedTypes_PropertyGroupInfo_Swap

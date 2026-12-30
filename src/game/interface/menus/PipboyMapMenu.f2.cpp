@@ -64,24 +64,24 @@ extern const NiPoint3 NiPoint3_ZERO;
 extern void BSSpinLock_Lock(BSSpinLock *, const char *);
 extern bool TESCamera_GetCameraRoot(CameraController *, CameraNode **);
 
-void nsPipboy_LocalMap_GetLocalMapCameraExtents(NiPoint3 &topLeft, NiPoint3 &topRight, NiPoint3 &bottomLeft) {
+void nsPipboy_LocalMap_GetLocalMapCameraExtents(NiPoint3 &arTopLeft, NiPoint3 &arTopRight, NiPoint3 &arBottomLeft) {
   if (nsPipboy_LocalMap_pMapRenderer) {
     BSSpinLock_Lock(&nsPipboy_LocalMap_RendererLock, 0);
-    CameraNode *node = 0;
-    if (TESCamera_GetCameraRoot(&nsPipboy_LocalMap_pMapRenderer->controller, &node)) {
-      if (NiPoint3_ZERO == node->translation)
+    CameraNode *spcameraRoot = 0;
+    if (TESCamera_GetCameraRoot(&nsPipboy_LocalMap_pMapRenderer->controller, &spcameraRoot)) {
+      if (NiPoint3_ZERO == spcameraRoot->translation)
         nsPipboy_LocalMap_pMapRenderer->controller.initialize();
       Camera *camera = nsPipboy_LocalMap_pMapRenderer->camera;
-      Frustum f = camera->frustum;
+      Frustum currFrustum = camera->frustum;
       NiPoint3 right = camera->right;
       NiPoint3 pos = camera->position;
       NiPoint3 up = camera->up;
-      topLeft = pos + right * f.left + up * f.top;
-      topRight = pos + right * f.right + up * f.top;
-      bottomLeft = pos + right * f.left + up * f.bottom;
+      arTopLeft = pos + right * currFrustum.left + up * currFrustum.top;
+      arTopRight = pos + right * currFrustum.right + up * currFrustum.top;
+      arBottomLeft = pos + right * currFrustum.left + up * currFrustum.bottom;
     }
-    if (node)
-      node->release();
+    if (spcameraRoot)
+      spcameraRoot->release();
     long count = nsPipboy_LocalMap_RendererLock.lockCount;
     long *counter = (long*)&nsPipboy_LocalMap_RendererLock.lockCount;
     if (count - 1 == 0) {

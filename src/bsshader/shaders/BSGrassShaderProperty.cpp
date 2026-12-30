@@ -193,10 +193,10 @@ namespace ns_BSGrassShaderProperty_lambda_62f22f16_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
-bool BSGrassShaderProperty_lambda_62f22f16_operator_call(unsigned int* apValue, void** appObject)
+bool BSGrassShaderProperty_lambda_62f22f16_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_BSGrassShaderProperty_lambda_62f22f16_operator_call
@@ -208,9 +208,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager (the first argument is not used); always returns true.
-bool BSGrassShaderProperty_lambda_009c4fe1_operator_call(void* context, void* const& item)
+bool BSGrassShaderProperty_lambda_009c4fe1_operator_call(void* context, void* const& aHandle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, item);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
     return true;
 }
 }   // namespace ns_BSGrassShaderProperty_lambda_009c4fe1_operator_call
@@ -307,9 +307,9 @@ public:
     uint32_t TextureClampMode;        // 0x0f0
 };
 
-void BSGrassShaderProperty::SetClampMode(uint32_t value)
+void BSGrassShaderProperty::SetClampMode(uint32_t aClampMode)
 {
-    TextureClampMode = value;
+    TextureClampMode = aClampMode;
 }
 }   // namespace ns_BSGrassShaderProperty_SetClampMode
 

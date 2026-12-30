@@ -100,24 +100,24 @@ static inline void ReleaseHandle(HandleObject* object)
     if (count & 0x3fffff) { --object->refCount; Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(object); }
 }
 
-void Scaleform::GFx::AS3::AvmDisplayObj::OnRemoved(bool flag)
+void Scaleform::GFx::AS3::AvmDisplayObj::OnRemoved(bool byTimeline)
 {
     AvmDisplayObj* owner = this;
     // Handle before name buffer: matches target's rbx-handle / rdi-this allocation.
     struct HV { uintptr_t v; } h = { owner->nextHandle };
     uint8_t* firstBuffer = &owner->context->session->arg258;
-    bool useFlag = flag;
+    bool useFlag = byTimeline;
 
     if (!h.v) h.v = owner->currentHandle;
     if (h.v & 1) --h.v;
 
     if (h.v) {
         HandleObject* target = reinterpret_cast<HandleObject*>(h.v);
-        LocalObject* local;
-        Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_CreateEventObject(target, &local, firstBuffer, true, false);
-        Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_Object_SetPtr(&local->unk50, target);
-        Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_Dispatch_fl_events(target, local, owner->context);
-        ReleaseLocal(local);
+        LocalObject* evt;
+        Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_CreateEventObject(target, &evt, firstBuffer, true, false);
+        Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_Object_SetPtr(&evt->unk50, target);
+        Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_Dispatch_fl_events(target, evt, owner->context);
+        ReleaseLocal(evt);
     }
 
     if (Scaleform_GFx_AS3_AvmDisplayObj_IsStageAccessible(owner)) {
@@ -125,10 +125,10 @@ void Scaleform::GFx::AS3::AvmDisplayObj::OnRemoved(bool flag)
         Session* active = owner->context->session;
         if (active->info->flagA8 == 0) {
             active->refresh();
-            LocalObject* local;
-            Scaleform_GFx_AS3_Classes_fl_events_EventDispatcher_CreateEventObject(active->info->handler, &local, &active->arg260, false, false);
-            owner->handleLocal(local, !useFlag);
-            ReleaseLocal(local);
+            LocalObject* evt;
+            Scaleform_GFx_AS3_Classes_fl_events_EventDispatcher_CreateEventObject(active->info->handler, &evt, &active->arg260, false, false);
+            owner->handleLocal(evt, !useFlag);
+            ReleaseLocal(evt);
         }
     }
 
@@ -2024,9 +2024,9 @@ namespace Scaleform
     // src: PC_PDB_2019 0x1420bd260
     unsigned long File::PRead32()
     {
-        unsigned long value = 0;
-        Read(&value, sizeof(value));
-        return value;
+        unsigned long v = 0;
+        Read(&v, sizeof(v));
+        return v;
     }
 }
 }   // namespace ns_Scaleform_File_PRead32
@@ -2795,7 +2795,7 @@ extern Notifier* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_GFx_AS3_Value_ReleaseInternal(Value* handle);
 
-void Value::Pick(Value** source)
+void Value::Pick(Value** v)
 {
     uint32_t flags = this->flags;
     int type = flags & 0x1f;
@@ -2812,12 +2812,12 @@ void Value::Pick(Value** source)
             Scaleform_GFx_AS3_Value_ReleaseInternal(this);
         }
     }
-    Value* next = *source;
+    Value* next = *v;
     this->flags = next->flags;
     refCount = next->refCount;
     unk10 = next->unk10;
     unk18 = next->unk18;
-    --(*source);
+    --(*v);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Value_Pick_VSBase
 
@@ -3024,33 +3024,33 @@ struct Object5
 extern Object3* Scaleform_Memory_pGlobalHeap;
 void Scaleform_GFx_AS3_Value_ReleaseInternal(void*);
 
-void VM::PickResult(Value* apArg2)
+void VM::PickResult(Value* result)
 {
-    uint32_t flags = apArg2->m0;
+    uint32_t flags = result->m0;
     if (((int)(flags & 0x1f)) > 9)
     {
         if (((uint8_t)(flags >> 9) & 1) != 0)
         {
-            void* value = apArg2->m8;
-            if (--apArg2->m8->m0 == 0)
+            void* value = result->m8;
+            if (--result->m8->m0 == 0)
             {
                 Scaleform_Memory_pGlobalHeap->vf12(value);
             }
-            apArg2->m8 = 0;
-            apArg2->m0 &= -0x220;
-            apArg2->m10 = 0;
-            apArg2->m18 = 0;
+            result->m8 = 0;
+            result->m0 &= -0x220;
+            result->m10 = 0;
+            result->m18 = 0;
         }
         else
         {
-            Scaleform_GFx_AS3_Value_ReleaseInternal(apArg2);
+            Scaleform_GFx_AS3_Value_ReleaseInternal(result);
         }
     }
     Object5* value6 = m40;
-    apArg2->m0 = value6->m0;
-    apArg2->m8 = (Object2*)value6->m8;
-    apArg2->m10 = value6->m10;
-    apArg2->m18 = value6->m18;
+    result->m0 = value6->m0;
+    result->m8 = (Object2*)value6->m8;
+    result->m10 = value6->m10;
+    result->m18 = value6->m18;
     (*(__int64*)&m40) += -0x20;
 }
 }   // namespace ns_Scaleform_GFx_AS3_VM_PickResult
@@ -3286,10 +3286,10 @@ struct Object
     uint64_t size;
 };
 
-void Scaleform_ArrayBase_PopBack_InteractiveObject(Object* self, uint64_t newSize)
+void Scaleform_ArrayBase_PopBack_InteractiveObject(Object* self, uint64_t count)
 {
     uint64_t oldSize = self->size;
-    uint64_t removed = oldSize - newSize;
+    uint64_t removed = oldSize - count;
 
     Scaleform_ArrayDataBase_ResizeNoConstruct_InteractiveObject_323(self, self, removed);
 
@@ -3327,10 +3327,10 @@ struct Container {
     uint64_t unk18;
 };
 
-void Scaleform_ArrayBase_PopBack_Value(Container* container, uint64_t newSize)
+void Scaleform_ArrayBase_PopBack_Value(Container* container, uint64_t count)
 {
     uint64_t oldSize = container->size;
-    uint64_t removed = oldSize - newSize;
+    uint64_t removed = oldSize - count;
 
     Scaleform_ArrayDataBase_ResizeNoConstruct_Value_AllocatorDH(container, container->unk18, removed);
 
@@ -3924,11 +3924,11 @@ struct State
     void PopScope(uint64_t index);
 };
 
-void State::PopScope(uint64_t index)
+void State::PopScope(uint64_t count)
 {
     Object* array = &this->array;
     uint64_t oldSize = array->size;
-    uint64_t newSize = oldSize - index;
+    uint64_t newSize = oldSize - count;
 
     Scaleform_ArrayDataBase_ResizeNoConstruct_Value_AllocatorDH(array, array->unk18, newSize);
 
@@ -4135,9 +4135,9 @@ struct Object4
 };
 
 
-void* Scaleform_GFx_AS3_Classes_UDBase_PreInit(Object* apArg1, void* apArg2, Object2* apArg3)
+void* Scaleform_GFx_AS3_Classes_UDBase_PreInit(Object* apArg1, void* apArg2, Object2* _this)
 {
-    apArg1->m28->mc8->vf8(apArg2, apArg3->m10);
+    apArg1->m28->mc8->vf8(apArg2, _this->m10);
     return apArg2;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_UDBase_PreInit
@@ -4158,10 +4158,10 @@ struct ActionQueueType {
 
 Node* Scaleform_GFx_AS3_MovieRoot_ActionQueueType_GetNewEntry();
 
-void ActionQueueType::PrependEntry(int32_t index)
+void ActionQueueType::PrependEntry(int32_t lvl)
 {
     Node* node = Scaleform_GFx_AS3_MovieRoot_ActionQueueType_GetNewEntry();
-    int64_t slot = (int64_t)index * 3;
+    int64_t slot = (int64_t)lvl * 3;
 
     Node** base = (Node**)((uint8_t*)this + slot * 8);
     node->next = base[0];
@@ -4230,20 +4230,20 @@ struct CallFrame
 Element** Scaleform_GFx_AS3_VMAbcFile_GetOpCode(void* source, CallFrame* target);
 int Scaleform_GFx_AS3_VM_OnException(VM* state, ptrdiff_t index, CallFrame* target);
 
-bool Scaleform_GFx_AS3_VM_ProcessException(VM* state, Element** slot, CallFrame* target, int* outCode)
+bool Scaleform_GFx_AS3_VM_ProcessException(VM* state, Element** cp, CallFrame* cf, int* outCode)
 {
     if (state->enabled)
     {
-        Element** holder = Scaleform_GFx_AS3_VMAbcFile_GetOpCode(target->pFile, target);
+        Element** holder = Scaleform_GFx_AS3_VMAbcFile_GetOpCode(cf->pFile, cf);
         Element* base = *holder;
-        ptrdiff_t index = *slot - base;
-        int newIndex = Scaleform_GFx_AS3_VM_OnException(state, index, target);
+        ptrdiff_t index = *cp - base;
+        int newIndex = Scaleform_GFx_AS3_VM_OnException(state, index, cf);
         if (newIndex < 0)
         {
             *outCode = 2;
             return true;
         }
-        *slot = base + newIndex;
+        *cp = base + newIndex;
     }
     return false;
 }
@@ -4309,10 +4309,10 @@ void Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_Object_SetPtr(void* t
 void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_Dispatch_fl_events(uint64_t value, Object* object, uint64_t extra);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(LocalRefCounted*);
 
-void Scaleform_GFx_AS3_AvmDisplayObj_PropagateEvent(AvmDisplayObj* holder, Event* source)
+void Scaleform_GFx_AS3_AvmDisplayObj_PropagateEvent(AvmDisplayObj* holder, Event* evtProto)
 {
     Object* object;
-    source->unkb0(&object);
+    evtProto->unkb0(&object);
 
     uint64_t count = holder->pAS3RawPtr;
     if (count == 0)
@@ -4350,9 +4350,9 @@ struct Object
 };
 
 
-void Scaleform_GFx_InteractiveObject_PropagateFocusGroupMask(Object* apArg1, unsigned short apArg2)
+void Scaleform_GFx_InteractiveObject_PropagateFocusGroupMask(Object* apArg1, unsigned short mask)
 {
-    apArg1->mbe = apArg2;
+    apArg1->mbe = mask;
 }
 }   // namespace ns_Scaleform_GFx_InteractiveObject_PropagateFocusGroupMask
 
@@ -4586,16 +4586,16 @@ struct EventId
 void Scaleform_GFx_InteractiveObject_DoMouseDrag(Stage* outer, int value);
 void Scaleform_RefCountNTSImpl_Release(Stage* outer);
 
-void Scaleform_GFx_AS3_Stage_PropagateMouseEvent(Stage* outer, EventId* msg)
+void Scaleform_GFx_AS3_Stage_PropagateMouseEvent(Stage* outer, EventId* id)
 {
     if (outer != 0)
         ++*(uint32_t*)((uint8_t*)outer + 8);
 
-    if (msg->type == 8)
+    if (id->type == 8)
     {
         MovieImpl* inner = outer->pASRoot->inner;
         if (inner->count > 0)
-            Scaleform_GFx_InteractiveObject_DoMouseDrag(outer, msg->value);
+            Scaleform_GFx_InteractiveObject_DoMouseDrag(outer, id->value);
     }
 
     if (outer != 0)
@@ -4898,17 +4898,17 @@ struct Object
 void Scaleform_ArrayDataBase_ResizeNoConstruct_Render_FillStyleType(Object* array, Object* allocator, uint64_t newCount);
 void Scaleform_RefCountImpl_AddRef(RefObj* object);
 
-void Scaleform_ArrayBase_PushBack_Render_FillStyleType_AllocatorLH(Object* array, FillStyleType* source)
+void Scaleform_ArrayBase_PushBack_Render_FillStyleType_AllocatorLH(Object* array, FillStyleType* val)
 {
     uint64_t count = array->count;
     Scaleform_ArrayDataBase_ResizeNoConstruct_Render_FillStyleType(array, array, count + 1);
     FillStyleType* dest = (array->data - 1) + array->count;
     if (dest != 0)
     {
-        dest->value = source->value;
-        if (source->ptr != 0)
-            Scaleform_RefCountImpl_AddRef(source->ptr);
-        dest->ptr = source->ptr;
+        dest->value = val->value;
+        if (val->ptr != 0)
+            Scaleform_RefCountImpl_AddRef(val->ptr);
+        dest->ptr = val->ptr;
     }
 }
 }   // namespace ns_Scaleform_ArrayBase_PushBack_Render_FillStyleType_AllocatorLH
@@ -5286,7 +5286,7 @@ struct GrowableArray
 
 void Scaleform_ArrayDataBase_Reserve_AllocatorDH_POD_328(GrowableArray* array, void* allocator, uint64_t newCapacity);
 
-void Scaleform_ArrayBase_PushBack_uint64(GrowableArray* array, uint64_t* value)
+void Scaleform_ArrayBase_PushBack_uint64(GrowableArray* array, uint64_t* val)
 {
     uint64_t count = array->count;
     uint64_t newCount = count + 1;
@@ -5308,7 +5308,7 @@ void Scaleform_ArrayBase_PushBack_uint64(GrowableArray* array, uint64_t* value)
     }
 
     array->count = newCount;
-    array->data[newCount - 1] = *value;
+    array->data[newCount - 1] = *val;
 }
 }   // namespace ns_Scaleform_ArrayBase_PushBack_uint64_328
 
@@ -6296,9 +6296,9 @@ struct RecalculateArray {
     void Scaleform_ArrayDataDH_PushBack_Tracer(const Recalculate& value);
 };
 
-void RecalculateArray::Scaleform_ArrayDataDH_PushBack_Tracer(const Recalculate& value) {
+void RecalculateArray::Scaleform_ArrayDataDH_PushBack_Tracer(const Recalculate& val) {
     resizeNoConstruct(heap, size + 1);
-    data[size - 1] = value;
+    data[size - 1] = val;
 }
 }   // namespace ns_Scaleform_ArrayDataDH_PushBack_Tracer
 
@@ -6358,7 +6358,7 @@ struct Object {
 extern "C" void Scaleform_ArrayPagedBase_allocatePage_AS3(Object* buffer, uint64_t blockIndex);
 extern "C" void Scaleform_GFx_AS3_CallFrame_ctor_AS3_All(CallFrame* slot, const void* value);
 
-void Scaleform_ArrayPagedBase_PushBack_AS3(Object* buffer, const void* value)
+void Scaleform_ArrayPagedBase_PushBack_AS3(Object* buffer, const void* val)
 {
     uint64_t blockIndex = buffer->count >> 6;
     if (blockIndex >= buffer->blockCapacity)
@@ -6366,7 +6366,7 @@ void Scaleform_ArrayPagedBase_PushBack_AS3(Object* buffer, const void* value)
 
     CallFrame* slot = &buffer->blocks[blockIndex]->slots[buffer->count & 0x3f];
     if (slot != 0)
-        Scaleform_GFx_AS3_CallFrame_ctor_AS3_All(slot, value);
+        Scaleform_GFx_AS3_CallFrame_ctor_AS3_All(slot, val);
 
     buffer->count++;
 }
@@ -6552,11 +6552,11 @@ namespace AS3 {
 using namespace Scaleform::GFx::AS3;
 
 // src: PC_PDB_2019 0x1420c2b00
-void Tracer::PushNewOpCode(Abc::Code::OpCode op)
+void Tracer::PushNewOpCode(Abc::Code::OpCode opcode)
 {
-    CalcOpStackSize(op, 0, 0);
+    CalcOpStackSize(opcode, 0, 0);
     OrigOpcodePos.PushBack(pCode->Code.GetSize());
-    pCode->Code.PushBack(op);
+    pCode->Code.PushBack(opcode);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Tracer_PushNewOpCode_AS3_All
 
@@ -6705,15 +6705,15 @@ namespace Scaleform
                 ArrayDH_POD<unsigned __int64, 328, ArrayDefaultPolicy> NewOpcodePos;
             };
 
-            void Tracer::PushNewOpCode(Abc::Code::OpCode code, unsigned __int64 first, unsigned __int64 second)
+            void Tracer::PushNewOpCode(Abc::Code::OpCode opcode, unsigned __int64 arg1, unsigned __int64 arg2)
             {
                 // the stack depth first, then the new position and the three words
-                CalcOpStackSize(code, first, second);
+                CalcOpStackSize(opcode, arg1, arg2);
 
                 NewOpcodePos.PushBack(MI.OpCode.GetSize());
-                MI.OpCode.PushBack(code);
-                MI.OpCode.PushBack(first);
-                MI.OpCode.PushBack(second);
+                MI.OpCode.PushBack(opcode);
+                MI.OpCode.PushBack(arg1);
+                MI.OpCode.PushBack(arg2);
             }
         }
     }
@@ -8863,17 +8863,17 @@ void Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_Get_uint64(ByteArray* value,
 void Scaleform_GFx_AS3_Value_ReleaseInternal(BoxedValue* value);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Namespace* nameSpace, uint32_t refCount);
 
-bool Scaleform::GFx::Value::ObjectInterface::ReadFromByteArray(void* aBuffer, unsigned char* aBytes, size_t aLength) const
+bool Scaleform::GFx::Value::ObjectInterface::ReadFromByteArray(void* pdata, unsigned char* destBuff, size_t destBuffSz) const
 {
-    ByteArray* value = reinterpret_cast<ByteArray*>(aBuffer);
-    void* buffer = aBytes;
-    size_t length = aLength;
+    ByteArray* value = reinterpret_cast<ByteArray*>(pdata);
+    void* buffer = destBuff;
+    size_t length = destBuffSz;
     VM* vm = movie->runtime->vm;
     StringView className = {str_flash_utils_ByteArray, sizeof("flash.utils.ByteArray") - 1};
-    Multiname name;
-    Scaleform_GFx_AS3_Multiname_ctor_StringDataPtr(&name, vm, &className);
+    Multiname mn;
+    Scaleform_GFx_AS3_Multiname_ctor_StringDataPtr(&mn, vm, &className);
 
-    ByteArrayClass* byteArrayClass = Scaleform_GFx_AS3_VM_Resolve2ClassTraits_Multiname_VMAppDomain(vm, &name, vm->currentDomain);
+    ByteArrayClass* byteArrayClass = Scaleform_GFx_AS3_VM_Resolve2ClassTraits_Multiname_VMAppDomain(vm, &mn, vm->currentDomain);
     bool transferred;
     if (byteArrayClass)
     {
@@ -8895,7 +8895,7 @@ bool Scaleform::GFx::Value::ObjectInterface::ReadFromByteArray(void* aBuffer, un
         transferred = false;
     }
 
-    BoxedValue& boxedName = name.name;
+    BoxedValue& boxedName = mn.name;
     ValueFlags flags = boxedName.flags;
     if (static_cast<int>(flags.kind) > ValueFlags::LastPlainKind)
     {
@@ -8918,7 +8918,7 @@ bool Scaleform::GFx::Value::ObjectInterface::ReadFromByteArray(void* aBuffer, un
         }
     }
 
-    Namespace* nameSpace = name.nameSpace;
+    Namespace* nameSpace = mn.nameSpace;
     if (nameSpace && !(reinterpret_cast<uintptr_t>(nameSpace) & 1))
     {
         if (nameSpace->refCount & 0x3fffff)
@@ -9500,7 +9500,7 @@ struct VM
 
 void Scaleform_ArrayDataBase_Reserve_GlobalObject(Object2* array, Object2* allocator, uint64_t newCapacity);
 
-void VM::RegisterGlobalObject(void* value)
+void VM::RegisterGlobalObject(void* go)
 {
     Object2* array = &this->array;
     uint64_t newSize = array->size + 1;
@@ -9519,7 +9519,7 @@ void VM::RegisterGlobalObject(void* value)
 
     void** slot = array->entries - 1 + newSize;
     if (slot != 0)
-        *slot = value;
+        *slot = go;
 }
 }   // namespace ns_Scaleform_GFx_AS3_VM_RegisterGlobalObject
 
@@ -9543,7 +9543,7 @@ struct CTraits
 void Scaleform_ArrayDataBase_ResizeNoConstruct_Multiname(void* object, void* self, uint64_t newCount);
 void Scaleform_GFx_AS3_Multiname_ctor_AS3_All(void* entry, void* arg);
 
-void CTraits::RegisterImplementedInterface(void* arg)
+void CTraits::RegisterImplementedInterface(void* mn)
 {
     PendingEntry* pending = (PendingEntry*)&ImplementsInterfaces_Data_Data;
 
@@ -9551,7 +9551,7 @@ void CTraits::RegisterImplementedInterface(void* arg)
 
     PendingEntry* entry = (PendingEntry*)((uint8_t*)pending->unk00 - 0x30 + (pending->unk08 * 3) * 16);
     if (entry != 0)
-        Scaleform_GFx_AS3_Multiname_ctor_AS3_All(entry, arg);
+        Scaleform_GFx_AS3_Multiname_ctor_AS3_All(entry, mn);
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_CTraits_RegisterImplementedInterface
 
@@ -9578,7 +9578,7 @@ struct VMFile
     void RegisterLoadedClass(RefTarget** source);
 };
 
-void VMFile::RegisterLoadedClass(RefTarget** source)
+void VMFile::RegisterLoadedClass(RefTarget** tr)
 {
     PointerArray* array = &this->array;
 
@@ -9589,7 +9589,7 @@ void VMFile::RegisterLoadedClass(RefTarget** source)
     RefTarget** slot = (RefTarget**)(data + (size - 1));
     if (slot != 0)
     {
-        RefTarget* target = *source;
+        RefTarget* target = *tr;
         *slot = target;
         if (target != 0)
         {
@@ -9779,7 +9779,7 @@ void Scaleform_GFx_AS3_VM_RegisterGlobalObject(Object*,void*);
 void Scaleform_HashSetBase_Set_Instances(void* set, void* set2, LocalGC** object);
 void Scaleform_GFx_AS3_Instances_fl_GlobalObjectScript_InitUserDefinedClassTraits(LocalGC* object);
 
-bool VMAbcFile::RegisterScrips(bool param)
+bool VMAbcFile::RegisterScrips(bool to_execute)
 {
     AbcFile* abc = this->abc;
     VM* vm = this->vm;
@@ -9800,21 +9800,21 @@ bool VMAbcFile::RegisterScrips(bool param)
         }
         LocalObject pickable;
         LocalObject* pick = Scaleform_GFx_AS3_InstanceTraits_fl_GlobalObjectScript_MakeInstance(result, &pickable);
-        LocalGC* held = pick->object;
+        LocalGC* inst = pick->object;
         if (vm->flagA8) {
-            ReleaseRef(held);
+            ReleaseRef(inst);
             ReleaseRef(result);
             return false;
         }
-        Scaleform_GFx_AS3_VM_RegisterGlobalObject((Object*)vm, held);
-        Scaleform_HashSetBase_Set_Instances(&globalObjects, &globalObjects, &held);
-        LocalGC* stable = held;
+        Scaleform_GFx_AS3_VM_RegisterGlobalObject((Object*)vm, inst);
+        Scaleform_HashSetBase_Set_Instances(&globalObjects, &globalObjects, &inst);
+        LocalGC* stable = inst;
         Scaleform_GFx_AS3_Instances_fl_GlobalObjectScript_InitUserDefinedClassTraits(stable);
         ReleaseRef(stable);
         ReleaseRef(result);
     }
 
-    if (param && count != 0) {
+    if (to_execute && count != 0) {
         GlobalObject* last = vm->deferredArray[vm->deferredCount - 1];
         last->unka0();
     }
@@ -9867,10 +9867,10 @@ void Traits::RegisterSlots() {
     for (unsigned int i = 0; i < 3; ++i) {
         Add2VT(Scaleform_GFx_AS3_fl_ObjectCI, ti_AS3_All[i]);
     }
-    TypeInfo ti = { 0, 0, 0, str_empty, str_empty, 0 };
-    ClassInfo ci = { &ti, 0 };
+    TypeInfo TNone = { 0, 0, 0, str_empty, str_empty, 0 };
+    ClassInfo CNone = { &TNone, 0 };
     for (unsigned int i = 0; i < 3; ++i) {
-        Add2VT(ci, f_AS3_All[i]);
+        Add2VT(CNone, f_AS3_All[i]);
     }
     SlotCount += 6;
 }
@@ -13680,27 +13680,27 @@ void Scaleform_HashSetBase_RemoveAlt_MultinameHash(void* self, Object* pair);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RefCounted*);
 void Scaleform_GFx_ASStringNode_ReleaseNode(Counter*);
 
-void Scaleform_GFx_AS3_MultinameHash_Remove(void* self, LocalRefCounted** objectPtr, Namespace* holder)
+void Scaleform_GFx_AS3_MultinameHash_Remove(void* self, LocalRefCounted** name, Namespace* ns)
 {
-    LocalRefCounted* object = *objectPtr;
+    LocalRefCounted* object = *name;
     ++object->refCount;
 
     Object pair;
     pair.object = object;
-    pair.holder = holder;
+    pair.holder = ns;
 
-    if (holder != 0)
-        holder->flags = (holder->flags + 1) & 0x8fbfffff;
+    if (ns != 0)
+        ns->flags = (ns->flags + 1) & 0x8fbfffff;
 
     Scaleform_HashSetBase_RemoveAlt_MultinameHash(self, &pair);
 
-    if (holder != 0 && (reinterpret_cast<uintptr_t>(holder) & 1) == 0)
+    if (ns != 0 && (reinterpret_cast<uintptr_t>(ns) & 1) == 0)
     {
-        uint32_t flags = holder->flags;
+        uint32_t flags = ns->flags;
         if ((flags & 0x3fffff) != 0)
         {
-            holder->flags = flags - 1;
-            Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal((RefCounted*)holder);
+            ns->flags = flags - 1;
+            Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal((RefCounted*)ns);
         }
     }
 
@@ -13726,13 +13726,13 @@ struct MovieRoot {
     void RemoveActionQueueEntriesFor(int index, void* object);
 };
 
-void MovieRoot::RemoveActionQueueEntriesFor(int index, void* object)
+void MovieRoot::RemoveActionQueueEntriesFor(int lvl, void* dobj)
 {
-    ListEntry* entry = buckets[index * 3];
+    ListEntry* entry = buckets[lvl * 3];
     while (entry != 0)
     {
         void* current = entry->object;
-        if (current == object)
+        if (current == dobj)
         {
             if (current != 0)
                 Scaleform_RefCountNTSImpl_Release((Outer*)current);
@@ -14573,11 +14573,11 @@ struct Object2
 
 void Scaleform_GFx_AS3_MultinameHash_RemoveValue(void*, void*);
 
-void VMFile::RemoveClassTraitValue(void* apArg2)
+void VMFile::RemoveClassTraitValue(void* val)
 {
     void* tmp;
     Object2* value = m30;
-    tmp = apArg2;
+    tmp = val;
     Scaleform_GFx_AS3_MultinameHash_RemoveValue(&value->m30, &tmp);
 }
 }   // namespace ns_Scaleform_GFx_AS3_VMFile_RemoveClassTraitValue
@@ -14620,22 +14620,22 @@ public:
     bool RemoveElements(void * object, unsigned int index, int count);
 };
 
-bool ObjectInterface::RemoveElements(void * object, unsigned int index, int count)
+bool ObjectInterface::RemoveElements(void * pdata, unsigned int idx, int count)
 {
-    ObjectData * data = (ObjectData *)object;
+    ObjectData * data = (ObjectData *)pdata;
     AS3::Impl::SparseArray * array = &data->array040;
     uint32_t length = array->count000;
-    if (index >= length)
+    if (idx >= length)
         return false;
     uint32_t limit;
     if (count < 0)
-        limit = length - index;
+        limit = length - idx;
     else
         limit = (uint32_t)count;
-    uint32_t remaining = length - index;
+    uint32_t remaining = length - idx;
     if (remaining < limit)
         limit = remaining;
-    array->CutMultipleAt(index, limit, nullptr);
+    array->CutMultipleAt(idx, limit, nullptr);
     return true;
 }
 
@@ -14730,7 +14730,7 @@ struct VObject {
 extern __int64 Scaleform_Memory_pGlobalHeap;
 __int64 Scaleform_GFx_AS3_EventChains_FindObjectIndexInChain(__int64, __int64, __int64, __int64);
 
-void Scaleform_GFx_AS3_EventChains_RemoveFromChain(__int64 obj, int value, __int64 value2)
+void Scaleform_GFx_AS3_EventChains_RemoveFromChain(__int64 obj, int evtId, __int64 value2)
 {
     __int64 ptr;
     __int64 value3;
@@ -14752,7 +14752,7 @@ void Scaleform_GFx_AS3_EventChains_RemoveFromChain(__int64 obj, int value, __int
     ptr = *(__int64*)obj;
     if (ptr != 0) {
         value3 = *(__int64*)(ptr + 8);
-        value4 = value & value3;
+        value4 = evtId & value3;
         value5 = ptr + 16;
         value6 = value4;
         value7 = value4;
@@ -14762,7 +14762,7 @@ void Scaleform_GFx_AS3_EventChains_RemoveFromChain(__int64 obj, int value, __int
                 again:
                 value8 = *(int*)(ptr2 + 8);
                 if ((value8 & value3) == value4) {
-                    if ((unsigned int)value8 == value) goto done;
+                    if ((unsigned int)value8 == evtId) goto done;
                 }
                 value7 = *(__int64*)ptr2;
                 if (value7 == -1) goto done2;
@@ -20604,10 +20604,10 @@ struct Object3
 
 extern Object3* Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_AutoPtr_Reset_ArrayPOD(Object* apArg1, void* apArg2, unsigned char apArg3)
+void Scaleform_AutoPtr_Reset_ArrayPOD(Object* apArg1, void* p, unsigned char owner)
 {
     void* value3 = apArg1->m0;
-    if (apArg1->m0 != apArg2)
+    if (apArg1->m0 != p)
     {
         void* value2 = apArg1->m0;
         if (apArg1->m0 != 0 && apArg1->m8 != 0)
@@ -20621,10 +20621,10 @@ void Scaleform_AutoPtr_Reset_ArrayPOD(Object* apArg1, void* apArg2, unsigned cha
             Scaleform_Memory_pGlobalHeap->vf12(value);
             value2 = value;
         }
-        apArg1->m0 = (Object2*)apArg2;
+        apArg1->m0 = (Object2*)p;
         value3 = value2;
     }
-    if (apArg2 != 0 && apArg3 != 0)
+    if (p != 0 && owner != 0)
     {
         apArg1->m8 = 1;
     }
@@ -20652,9 +20652,9 @@ struct ASVM
 };
 
 
-void Scaleform_AutoPtr_Scaleform_GFx_AS3_ASVM_Reset(Object* apArg1, void* apArg2, unsigned char apArg3)
+void Scaleform_AutoPtr_Scaleform_GFx_AS3_ASVM_Reset(Object* apArg1, void* p, unsigned char owner)
 {
-    if (apArg1->m0 != apArg2)
+    if (apArg1->m0 != p)
     {
         if (apArg1->m0 != 0)
         {
@@ -20662,14 +20662,14 @@ void Scaleform_AutoPtr_Scaleform_GFx_AS3_ASVM_Reset(Object* apArg1, void* apArg2
             {
                 ASVM* value = apArg1->m0;
                 apArg1->m8 = 0;
-                value->vf0(1, apArg3);
+                value->vf0(1, owner);
             }
         }
-        apArg1->m0 = (ASVM*)apArg2;
+        apArg1->m0 = (ASVM*)p;
     }
-    if (apArg2 != 0)
+    if (p != 0)
     {
-        if (apArg3 != 0)
+        if (owner != 0)
         {
             apArg1->m8 = 1;
             return;
@@ -20709,9 +20709,9 @@ struct Object2
 
 extern Object2* Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_AutoPtr_Scaleform_GFx_AS3_Abc_Reader_Reset(Object* apArg1, void* apArg2, unsigned char apArg3)
+void Scaleform_AutoPtr_Scaleform_GFx_AS3_Abc_Reader_Reset(Object* apArg1, void* p, unsigned char owner)
 {
-    if (apArg1->m0 != apArg2)
+    if (apArg1->m0 != p)
     {
         if (apArg1->m0 != 0)
         {
@@ -20719,14 +20719,14 @@ void Scaleform_AutoPtr_Scaleform_GFx_AS3_Abc_Reader_Reset(Object* apArg1, void* 
             {
                 void* value = apArg1->m0;
                 apArg1->m8 = 0;
-                Scaleform_Memory_pGlobalHeap->vf12(value, apArg3);
+                Scaleform_Memory_pGlobalHeap->vf12(value, owner);
             }
         }
-        apArg1->m0 = apArg2;
+        apArg1->m0 = p;
     }
-    if (apArg2 != 0)
+    if (p != 0)
     {
-        if (apArg3 != 0)
+        if (owner != 0)
         {
             apArg1->m8 = 1;
             return;
@@ -20775,25 +20775,25 @@ struct Object3
 extern Object3* Scaleform_Memory_pGlobalHeap;
 void Scaleform_ConstructorMov_Scaleform_GFx_AS3_Value_DestructArray(void*, void*, unsigned char);
 
-void Scaleform_AutoPtr_Scaleform_GFx_AS3_VTable_Reset(Object* apArg1, void* apArg2, unsigned char apArg3)
+void Scaleform_AutoPtr_Scaleform_GFx_AS3_VTable_Reset(Object* apArg1, void* p, unsigned char owner)
 {
     void* value3 = apArg1->m0;
-    if (apArg1->m0 != apArg2)
+    if (apArg1->m0 != p)
     {
         void* value2 = apArg1->m0;
         if (apArg1->m0 != 0 && apArg1->m8 != 0)
         {
             Object2* value = apArg1->m0;
             apArg1->m8 = 0;
-            Scaleform_ConstructorMov_Scaleform_GFx_AS3_Value_DestructArray(value->m8, value->m10, apArg3);
+            Scaleform_ConstructorMov_Scaleform_GFx_AS3_Value_DestructArray(value->m8, value->m10, owner);
             Scaleform_Memory_pGlobalHeap->vf12(value->m8);
             Scaleform_Memory_pGlobalHeap->vf12(value);
             value2 = value;
         }
-        apArg1->m0 = (Object2*)apArg2;
+        apArg1->m0 = (Object2*)p;
         value3 = value2;
     }
-    if (apArg2 != 0 && apArg3 != 0)
+    if (p != 0 && owner != 0)
     {
         apArg1->m8 = 1;
     }
@@ -20858,14 +20858,14 @@ struct Object
 
 void Scaleform_ArrayDataBase_ResizeNoConstruct_ASStringNode_340(Object* object, Object* other, uint64_t count);
 
-void Scaleform_ArrayBase_Resize_ASStringNode(Object* object, uint64_t count)
+void Scaleform_ArrayBase_Resize_ASStringNode(Object* object, uint64_t newSize)
 {
     uint64_t oldCount = object->count;
-    Scaleform_ArrayDataBase_ResizeNoConstruct_ASStringNode_340(object, object, count);
-    if (count > oldCount)
+    Scaleform_ArrayDataBase_ResizeNoConstruct_ASStringNode_340(object, object, newSize);
+    if (newSize > oldCount)
     {
         void** element = object->elements + oldCount;
-        uint64_t remaining = count - oldCount;
+        uint64_t remaining = newSize - oldCount;
         for (; remaining != 0; --remaining)
         {
             if (element)
@@ -20886,14 +20886,14 @@ struct Object
 
 void Scaleform_ArrayDataBase_ResizeNoConstruct_NamespaceSet(Object* object, Object* other, uint64_t count);
 
-void Scaleform_ArrayBase_Resize_NamespaceSet(Object* object, uint64_t count)
+void Scaleform_ArrayBase_Resize_NamespaceSet(Object* object, uint64_t newSize)
 {
     uint64_t oldCount = object->count;
-    Scaleform_ArrayDataBase_ResizeNoConstruct_NamespaceSet(object, object, count);
-    if (count > oldCount)
+    Scaleform_ArrayDataBase_ResizeNoConstruct_NamespaceSet(object, object, newSize);
+    if (newSize > oldCount)
     {
         void** element = object->elements + oldCount;
-        uint64_t remaining = count - oldCount;
+        uint64_t remaining = newSize - oldCount;
         for (; remaining != 0; --remaining)
         {
             if (element)
@@ -20922,15 +20922,15 @@ struct Object
 
 void Scaleform_ArrayDataBase_ResizeNoConstruct_ASString_323(Object* array, Object* source, uint64_t count);
 
-void Scaleform_ArrayBase_Resize_ArrayDataCC(Object* array, uint64_t count)
+void Scaleform_ArrayBase_Resize_ArrayDataCC(Object* array, uint64_t newSize)
 {
     uint64_t oldSize = array->size;
-    Scaleform_ArrayDataBase_ResizeNoConstruct_ASString_323(array, array, count);
+    Scaleform_ArrayDataBase_ResizeNoConstruct_ASString_323(array, array, newSize);
 
-    if (count > oldSize)
+    if (newSize > oldSize)
     {
         RefCounted** slot = array->data + oldSize;
-        uint64_t remaining = count - oldSize;
+        uint64_t remaining = newSize - oldSize;
         while (remaining != 0)
         {
             if (slot != 0)
@@ -21532,14 +21532,14 @@ struct Object
 
 void Scaleform_ArrayDataBase_ResizeNoConstruct_LevelInfo(Object* object, Object* other, uint64_t count);
 
-void Scaleform_ArrayData_Resize_LevelInfo(Object* object, uint64_t count)
+void Scaleform_ArrayData_Resize_LevelInfo(Object* object, uint64_t newSize)
 {
     uint64_t oldCount = object->count;
-    Scaleform_ArrayDataBase_ResizeNoConstruct_LevelInfo(object, object, count);
-    if (count > oldCount)
+    Scaleform_ArrayDataBase_ResizeNoConstruct_LevelInfo(object, object, newSize);
+    if (newSize > oldCount)
     {
         LevelInfo* element = object->elements + oldCount;
-        uint64_t remaining = count - oldCount;
+        uint64_t remaining = newSize - oldCount;
         for (; remaining != 0; --remaining)
         {
             if (element)
@@ -21596,14 +21596,14 @@ struct Object
 
 void Scaleform_ArrayDataBase_ResizeNoConstruct_InteractiveObject_323(Object* object, Object* other, uint64_t count);
 
-void Scaleform_ArrayData_Resize_InteractiveObject_323(Object* object, uint64_t count)
+void Scaleform_ArrayData_Resize_InteractiveObject_323(Object* object, uint64_t newSize)
 {
     uint64_t oldCount = object->count;
-    Scaleform_ArrayDataBase_ResizeNoConstruct_InteractiveObject_323(object, object, count);
-    if (count > oldCount)
+    Scaleform_ArrayDataBase_ResizeNoConstruct_InteractiveObject_323(object, object, newSize);
+    if (newSize > oldCount)
     {
         void** element = object->elements + oldCount;
-        uint64_t remaining = count - oldCount;
+        uint64_t remaining = newSize - oldCount;
         for (; remaining != 0; --remaining)
         {
             if (element)
@@ -21624,14 +21624,14 @@ struct Object
 
 void Scaleform_ArrayDataBase_ResizeNoConstruct_ASStringNode_340(Object* object, Object* other, uint64_t count);
 
-void Scaleform_ArrayData_Resize_ASStringNode(Object* object, uint64_t count)
+void Scaleform_ArrayData_Resize_ASStringNode(Object* object, uint64_t newSize)
 {
     uint64_t oldCount = object->count;
-    Scaleform_ArrayDataBase_ResizeNoConstruct_ASStringNode_340(object, object, count);
-    if (count > oldCount)
+    Scaleform_ArrayDataBase_ResizeNoConstruct_ASStringNode_340(object, object, newSize);
+    if (newSize > oldCount)
     {
         void** element = object->elements + oldCount;
-        uint64_t remaining = count - oldCount;
+        uint64_t remaining = newSize - oldCount;
         for (; remaining != 0; --remaining)
         {
             if (element)
@@ -21652,14 +21652,14 @@ struct Object
 
 void Scaleform_ArrayDataBase_ResizeNoConstruct_NamespaceSet(Object* object, Object* other, uint64_t count);
 
-void Scaleform_ArrayData_Resize_NamespaceSet(Object* object, uint64_t count)
+void Scaleform_ArrayData_Resize_NamespaceSet(Object* object, uint64_t newSize)
 {
     uint64_t oldCount = object->count;
-    Scaleform_ArrayDataBase_ResizeNoConstruct_NamespaceSet(object, object, count);
-    if (count > oldCount)
+    Scaleform_ArrayDataBase_ResizeNoConstruct_NamespaceSet(object, object, newSize);
+    if (newSize > oldCount)
     {
         void** element = object->elements + oldCount;
-        uint64_t remaining = count - oldCount;
+        uint64_t remaining = newSize - oldCount;
         for (; remaining != 0; --remaining)
         {
             if (element)
@@ -21680,14 +21680,14 @@ struct Object
 
 void Scaleform_ArrayDataBase_ResizeNoConstruct_ClassTraits_Traits_340(Object* object, Object* other, uint64_t count);
 
-void Scaleform_ArrayData_Resize_ClassTraits(Object* object, uint64_t count)
+void Scaleform_ArrayData_Resize_ClassTraits(Object* object, uint64_t newSize)
 {
     uint64_t oldCount = object->count;
-    Scaleform_ArrayDataBase_ResizeNoConstruct_ClassTraits_Traits_340(object, object, count);
-    if (count > oldCount)
+    Scaleform_ArrayDataBase_ResizeNoConstruct_ClassTraits_Traits_340(object, object, newSize);
+    if (newSize > oldCount)
     {
         void** element = object->elements + oldCount;
-        uint64_t remaining = count - oldCount;
+        uint64_t remaining = newSize - oldCount;
         for (; remaining != 0; --remaining)
         {
             if (element)
@@ -21708,14 +21708,14 @@ struct Object
 
 void Scaleform_ArrayDataBase_ResizeNoConstruct_AS3_SPtr_VMAbcFile(Object* object, Object* other, uint64_t count);
 
-void Scaleform_ArrayData_Resize_SPtr_VMAbcFile(Object* object, uint64_t count)
+void Scaleform_ArrayData_Resize_SPtr_VMAbcFile(Object* object, uint64_t newSize)
 {
     uint64_t oldCount = object->count;
-    Scaleform_ArrayDataBase_ResizeNoConstruct_AS3_SPtr_VMAbcFile(object, object, count);
-    if (count > oldCount)
+    Scaleform_ArrayDataBase_ResizeNoConstruct_AS3_SPtr_VMAbcFile(object, object, newSize);
+    if (newSize > oldCount)
     {
         void** element = object->elements + oldCount;
-        uint64_t remaining = count - oldCount;
+        uint64_t remaining = newSize - oldCount;
         for (; remaining != 0; --remaining)
         {
             if (element)
@@ -21736,14 +21736,14 @@ struct Object
 
 void Scaleform_ArrayDataBase_ResizeNoConstruct_VMAbcFile_340(Object* object, Object* other, uint64_t count);
 
-void Scaleform_ArrayData_Resize_VMAbcFile_340(Object* object, uint64_t count)
+void Scaleform_ArrayData_Resize_VMAbcFile_340(Object* object, uint64_t newSize)
 {
     uint64_t oldCount = object->count;
-    Scaleform_ArrayDataBase_ResizeNoConstruct_VMAbcFile_340(object, object, count);
-    if (count > oldCount)
+    Scaleform_ArrayDataBase_ResizeNoConstruct_VMAbcFile_340(object, object, newSize);
+    if (newSize > oldCount)
     {
         void** element = object->elements + oldCount;
-        uint64_t remaining = count - oldCount;
+        uint64_t remaining = newSize - oldCount;
         for (; remaining != 0; --remaining)
         {
             if (element)
@@ -21764,14 +21764,14 @@ struct Object
 
 void Scaleform_ArrayDataBase_ResizeNoConstruct_VMAppDomain(Object* object, Object* other, uint64_t count);
 
-void Scaleform_ArrayData_Resize_VMAppDomain(Object* object, uint64_t count)
+void Scaleform_ArrayData_Resize_VMAppDomain(Object* object, uint64_t newSize)
 {
     uint64_t oldCount = object->count;
-    Scaleform_ArrayDataBase_ResizeNoConstruct_VMAppDomain(object, object, count);
-    if (count > oldCount)
+    Scaleform_ArrayDataBase_ResizeNoConstruct_VMAppDomain(object, object, newSize);
+    if (newSize > oldCount)
     {
         void** element = object->elements + oldCount;
-        uint64_t remaining = count - oldCount;
+        uint64_t remaining = newSize - oldCount;
         for (; remaining != 0; --remaining)
         {
             if (element)
@@ -21792,14 +21792,14 @@ struct Object
 
 void Scaleform_ArrayDataBase_ResizeNoConstruct_DisplayObject(Object* object, Object* other, uint64_t count);
 
-void Scaleform_ArrayData_Resize_DisplayObject(Object* object, uint64_t count)
+void Scaleform_ArrayData_Resize_DisplayObject(Object* object, uint64_t newSize)
 {
     uint64_t oldCount = object->count;
-    Scaleform_ArrayDataBase_ResizeNoConstruct_DisplayObject(object, object, count);
-    if (count > oldCount)
+    Scaleform_ArrayDataBase_ResizeNoConstruct_DisplayObject(object, object, newSize);
+    if (newSize > oldCount)
     {
         void** element = object->elements + oldCount;
-        uint64_t remaining = count - oldCount;
+        uint64_t remaining = newSize - oldCount;
         for (; remaining != 0; --remaining)
         {
             if (element)
@@ -21965,15 +21965,15 @@ struct Container {
 
 void Scaleform_ArrayDataBase_ResizeNoConstruct_DisplayObjectBase(void* container, void* arg, uint64_t count);
 
-void Scaleform_ArrayDataDH_Resize_DisplayObjectBase(Container* container, uint64_t count)
+void Scaleform_ArrayDataDH_Resize_DisplayObjectBase(Container* container, uint64_t newSize)
 {
     uint64_t size = container->size;
-    Scaleform_ArrayDataBase_ResizeNoConstruct_DisplayObjectBase(container, container->allocator, count);
+    Scaleform_ArrayDataBase_ResizeNoConstruct_DisplayObjectBase(container, container->allocator, newSize);
 
-    if (count > size)
+    if (newSize > size)
     {
         void** slot = container->data + size;
-        uint64_t remaining = count - size;
+        uint64_t remaining = newSize - size;
         while (remaining)
         {
             if (slot)
@@ -22162,13 +22162,13 @@ namespace Scaleform
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_uchar_AllocatorGH {
 extern "C" void Scaleform_ArrayDataBase_Reserve_uchar_AllocatorGH(ArrData* self, void* heap, uint64_t newCap);
 
-void target(ArrData* self, void* heap, uint64_t newSize) {
+void target(ArrData* self, void* pheapAddr, uint64_t newSize) {
     if (newSize < self->size) {
         if (newSize < (self->cap >> 1)) {
-            Scaleform_ArrayDataBase_Reserve_uchar_AllocatorGH(self, heap, newSize);
+            Scaleform_ArrayDataBase_Reserve_uchar_AllocatorGH(self, pheapAddr, newSize);
         }
     } else if (newSize > self->cap) {
-        Scaleform_ArrayDataBase_Reserve_uchar_AllocatorGH(self, heap, newSize + (newSize >> 2));
+        Scaleform_ArrayDataBase_Reserve_uchar_AllocatorGH(self, pheapAddr, newSize + (newSize >> 2));
     }
     self->size = newSize;
 }
@@ -22178,13 +22178,13 @@ void target(ArrData* self, void* heap, uint64_t newSize) {
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_uchar_AllocatorGH_POD {
 extern "C" void Scaleform_ArrayDataBase_Reserve_AllocatorGH_POD(ArrData* self, void* heap, uint64_t newCap);
 
-void target(ArrData* self, void* heap, uint64_t newSize) {
+void target(ArrData* self, void* pheapAddr, uint64_t newSize) {
     if (newSize < self->size) {
         if (newSize < (self->cap >> 1)) {
-            Scaleform_ArrayDataBase_Reserve_AllocatorGH_POD(self, heap, newSize);
+            Scaleform_ArrayDataBase_Reserve_AllocatorGH_POD(self, pheapAddr, newSize);
         }
     } else if (newSize > self->cap) {
-        Scaleform_ArrayDataBase_Reserve_AllocatorGH_POD(self, heap, newSize + (newSize >> 2));
+        Scaleform_ArrayDataBase_Reserve_AllocatorGH_POD(self, pheapAddr, newSize + (newSize >> 2));
     }
     self->size = newSize;
 }
@@ -22194,13 +22194,13 @@ void target(ArrData* self, void* heap, uint64_t newSize) {
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_327_4 {
 extern "C" void Scaleform_ArrayDataBase_Reserve_327_4(ArrData* self, void* heap, uint64_t newCap);
 
-void target(ArrData* self, void* heap, uint64_t newSize) {
+void target(ArrData* self, void* pheapAddr, uint64_t newSize) {
     if (newSize < self->size) {
         if (newSize < (self->cap >> 1)) {
-            Scaleform_ArrayDataBase_Reserve_327_4(self, heap, newSize);
+            Scaleform_ArrayDataBase_Reserve_327_4(self, pheapAddr, newSize);
         }
     } else if (newSize > self->cap) {
-        Scaleform_ArrayDataBase_Reserve_327_4(self, heap, newSize + (newSize >> 2));
+        Scaleform_ArrayDataBase_Reserve_327_4(self, pheapAddr, newSize + (newSize >> 2));
     }
     self->size = newSize;
 }
@@ -22210,13 +22210,13 @@ void target(ArrData* self, void* heap, uint64_t newSize) {
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_Accelerometer {
 extern "C" void Scaleform_ArrayDataBase_Reserve_Accelerometer(ArrData* self, void* heap, uint64_t newCap);
 
-void target(ArrData* self, void* heap, uint64_t newSize) {
+void target(ArrData* self, void* pheapAddr, uint64_t newSize) {
     if (newSize < self->size) {
         if (newSize < (self->cap >> 1)) {
-            Scaleform_ArrayDataBase_Reserve_Accelerometer(self, heap, newSize);
+            Scaleform_ArrayDataBase_Reserve_Accelerometer(self, pheapAddr, newSize);
         }
     } else if (newSize > self->cap) {
-        Scaleform_ArrayDataBase_Reserve_Accelerometer(self, heap, newSize + (newSize >> 2));
+        Scaleform_ArrayDataBase_Reserve_Accelerometer(self, pheapAddr, newSize + (newSize >> 2));
     }
     self->size = newSize;
 }
@@ -22226,13 +22226,13 @@ void target(ArrData* self, void* heap, uint64_t newSize) {
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_fl_external {
 extern "C" void Scaleform_ArrayDataBase_Reserve_fl_external(ArrData* self, void* heap, uint64_t newCap);
 
-void target(ArrData* self, void* heap, uint64_t newSize) {
+void target(ArrData* self, void* pheapAddr, uint64_t newSize) {
     if (newSize < self->size) {
         if (newSize < (self->cap >> 1)) {
-            Scaleform_ArrayDataBase_Reserve_fl_external(self, heap, newSize);
+            Scaleform_ArrayDataBase_Reserve_fl_external(self, pheapAddr, newSize);
         }
     } else if (newSize > self->cap) {
-        Scaleform_ArrayDataBase_Reserve_fl_external(self, heap, newSize + (newSize >> 2));
+        Scaleform_ArrayDataBase_Reserve_fl_external(self, pheapAddr, newSize + (newSize >> 2));
     }
     self->size = newSize;
 }
@@ -22256,13 +22256,13 @@ void target(ArrData* self, void* heap, uint64_t newSize) {
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_GlobalObject {
 extern "C" void Scaleform_ArrayDataBase_Reserve_GlobalObject(ArrData* self, void* heap, uint64_t newCap);
 
-void target(ArrData* self, void* heap, uint64_t newSize) {
+void target(ArrData* self, void* pheapAddr, uint64_t newSize) {
     if (newSize < self->size) {
         if (newSize < (self->cap >> 1)) {
-            Scaleform_ArrayDataBase_Reserve_GlobalObject(self, heap, newSize);
+            Scaleform_ArrayDataBase_Reserve_GlobalObject(self, pheapAddr, newSize);
         }
     } else if (newSize > self->cap) {
-        Scaleform_ArrayDataBase_Reserve_GlobalObject(self, heap, newSize + (newSize >> 2));
+        Scaleform_ArrayDataBase_Reserve_GlobalObject(self, pheapAddr, newSize + (newSize >> 2));
     }
     self->size = newSize;
 }
@@ -22272,13 +22272,13 @@ void target(ArrData* self, void* heap, uint64_t newSize) {
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_State {
 extern "C" void Scaleform_ArrayDataBase_Reserve_State(ArrData* self, void* heap, uint64_t newCap);
 
-void target(ArrData* self, void* heap, uint64_t newSize) {
+void target(ArrData* self, void* pheapAddr, uint64_t newSize) {
     if (newSize < self->size) {
         if (newSize < (self->cap >> 1)) {
-            Scaleform_ArrayDataBase_Reserve_State(self, heap, newSize);
+            Scaleform_ArrayDataBase_Reserve_State(self, pheapAddr, newSize);
         }
     } else if (newSize > self->cap) {
-        Scaleform_ArrayDataBase_Reserve_State(self, heap, newSize + (newSize >> 2));
+        Scaleform_ArrayDataBase_Reserve_State(self, pheapAddr, newSize + (newSize >> 2));
     }
     self->size = newSize;
 }
@@ -22288,13 +22288,13 @@ void target(ArrData* self, void* heap, uint64_t newSize) {
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_VMAbcFile_329 {
 extern "C" void Scaleform_ArrayDataBase_Reserve_VMAbcFile(ArrData* self, void* heap, uint64_t newCap);
 
-void target(ArrData* self, void* heap, uint64_t newSize) {
+void target(ArrData* self, void* pheapAddr, uint64_t newSize) {
     if (newSize < self->size) {
         if (newSize < (self->cap >> 1)) {
-            Scaleform_ArrayDataBase_Reserve_VMAbcFile(self, heap, newSize);
+            Scaleform_ArrayDataBase_Reserve_VMAbcFile(self, pheapAddr, newSize);
         }
     } else if (newSize > self->cap) {
-        Scaleform_ArrayDataBase_Reserve_VMAbcFile(self, heap, newSize + (newSize >> 2));
+        Scaleform_ArrayDataBase_Reserve_VMAbcFile(self, pheapAddr, newSize + (newSize >> 2));
     }
     self->size = newSize;
 }
@@ -22775,13 +22775,13 @@ void ArrayDataBase<GFx::AS3::MethodInfo, AllocatorLH<GFx::AS3::MethodInfo, 340>,
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_Tracer {
 extern "C" void Scaleform_ArrayDataBase_Reserve_Tracer(ArrData* self, void* heap, uint64_t newCap);
 
-void target(ArrData* self, void* heap, uint64_t newSize) {
+void target(ArrData* self, void* pheapAddr, uint64_t newSize) {
     if (newSize < self->size) {
         if (newSize < (self->cap >> 1)) {
-            Scaleform_ArrayDataBase_Reserve_Tracer(self, heap, newSize);
+            Scaleform_ArrayDataBase_Reserve_Tracer(self, pheapAddr, newSize);
         }
     } else if (newSize > self->cap) {
-        Scaleform_ArrayDataBase_Reserve_Tracer(self, heap, newSize + (newSize >> 2));
+        Scaleform_ArrayDataBase_Reserve_Tracer(self, pheapAddr, newSize + (newSize >> 2));
     }
     self->size = newSize;
 }
@@ -23323,7 +23323,7 @@ struct PointerArray
 void Scaleform_GFx_ASStringNode_ReleaseNode(Counter*);
 void Scaleform_ArrayDataBase_Reserve_SPtr(PointerArray* array, void* allocator, uint64_t newCapacity);
 
-void Scaleform_ArrayDataBase_ResizeNoConstruct_ASStringNode_340(PointerArray* array, void* allocator, uint64_t newSize)
+void Scaleform_ArrayDataBase_ResizeNoConstruct_ASStringNode_340(PointerArray* array, void* pheapAddr, uint64_t newSize)
 {
     uint64_t oldSize = array->size;
     if (newSize < oldSize)
@@ -23348,14 +23348,14 @@ void Scaleform_ArrayDataBase_ResizeNoConstruct_ASStringNode_340(PointerArray* ar
             --count;
         }
         if (newSize < (array->capacity >> 1))
-            Scaleform_ArrayDataBase_Reserve_SPtr(array, allocator, newSize);
+            Scaleform_ArrayDataBase_Reserve_SPtr(array, pheapAddr, newSize);
         array->size = newSize;
     }
     else
     {
         if (newSize > array->capacity)
         {
-            Scaleform_ArrayDataBase_Reserve_SPtr(array, allocator, newSize + (newSize >> 2));
+            Scaleform_ArrayDataBase_Reserve_SPtr(array, pheapAddr, newSize + (newSize >> 2));
             array->size = newSize;
         }
         else
@@ -24963,13 +24963,13 @@ namespace Scaleform
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_ExceptionInfo {
 extern "C" void Scaleform_ArrayDataBase_Reserve_ExceptionInfo(ArrData* self, void* heap, uint64_t newCap);
 
-void target(ArrData* self, void* heap, uint64_t newSize) {
+void target(ArrData* self, void* pheapAddr, uint64_t newSize) {
     if (newSize < self->size) {
         if (newSize < (self->cap >> 1)) {
-            Scaleform_ArrayDataBase_Reserve_ExceptionInfo(self, heap, newSize);
+            Scaleform_ArrayDataBase_Reserve_ExceptionInfo(self, pheapAddr, newSize);
         }
     } else if (newSize > self->cap) {
-        Scaleform_ArrayDataBase_Reserve_ExceptionInfo(self, heap, newSize + (newSize >> 2));
+        Scaleform_ArrayDataBase_Reserve_ExceptionInfo(self, pheapAddr, newSize + (newSize >> 2));
     }
     self->size = newSize;
 }
@@ -25366,13 +25366,13 @@ void ArrayDataBase<GFx::Value, AllocatorGH_CPP<GFx::Value, 2>, ArrayDefaultPolic
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_AllocatorDH_POD_328 {
 extern "C" void Scaleform_ArrayDataBase_Reserve_AllocatorDH_POD_328(ArrData* self, void* heap, uint64_t newCap);
 
-void target(ArrData* self, void* heap, uint64_t newSize) {
+void target(ArrData* self, void* pheapAddr, uint64_t newSize) {
     if (newSize < self->size) {
         if (newSize < (self->cap >> 1)) {
-            Scaleform_ArrayDataBase_Reserve_AllocatorDH_POD_328(self, heap, newSize);
+            Scaleform_ArrayDataBase_Reserve_AllocatorDH_POD_328(self, pheapAddr, newSize);
         }
     } else if (newSize > self->cap) {
-        Scaleform_ArrayDataBase_Reserve_AllocatorDH_POD_328(self, heap, newSize + (newSize >> 2));
+        Scaleform_ArrayDataBase_Reserve_AllocatorDH_POD_328(self, pheapAddr, newSize + (newSize >> 2));
     }
     self->size = newSize;
 }
@@ -25382,13 +25382,13 @@ void target(ArrData* self, void* heap, uint64_t newSize) {
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_AllocatorLH_POD_338 {
 extern "C" void Scaleform_ArrayDataBase_Reserve_AllocatorLH_POD_338(ArrData* self, void* heap, uint64_t newCap);
 
-void target(ArrData* self, void* heap, uint64_t newSize) {
+void target(ArrData* self, void* pheapAddr, uint64_t newSize) {
     if (newSize < self->size) {
         if (newSize < (self->cap >> 1)) {
-            Scaleform_ArrayDataBase_Reserve_AllocatorLH_POD_338(self, heap, newSize);
+            Scaleform_ArrayDataBase_Reserve_AllocatorLH_POD_338(self, pheapAddr, newSize);
         }
     } else if (newSize > self->cap) {
-        Scaleform_ArrayDataBase_Reserve_AllocatorLH_POD_338(self, heap, newSize + (newSize >> 2));
+        Scaleform_ArrayDataBase_Reserve_AllocatorLH_POD_338(self, pheapAddr, newSize + (newSize >> 2));
     }
     self->size = newSize;
 }
@@ -25416,14 +25416,14 @@ struct ReturnValueHolder
 };
 void Scaleform_ArrayDataBase_ResizeNoConstruct_ASString_323(Object*,Object*,uint64_t);
 
-void ReturnValueHolder::ResizeStringArray(uint32_t requestedCount)
+void ReturnValueHolder::ResizeStringArray(uint32_t n)
 {
     ValueArray* array = &StringArray;
     uint64_t size = array->count;
-    if (requestedCount < 1)
-        requestedCount = 1;
-    uint64_t count = requestedCount;
-    Scaleform_ArrayDataBase_ResizeNoConstruct_ASString_323((Object*)array, (Object*)array, requestedCount);
+    if (n < 1)
+        n = 1;
+    uint64_t count = n;
+    Scaleform_ArrayDataBase_ResizeNoConstruct_ASString_323((Object*)array, (Object*)array, n);
     if (count > size)
     {
         ASStringNode** dest = array->data + size;
@@ -25632,21 +25632,21 @@ public:
 
 // Visitor of the cycle collector: gives back the reference the parent holds on the child and moves a listed child
 // to the end of the current list.
-void Scaleform_GFx_AS3_RefCountBaseGC_328_ScanInUseCall(RefCountCollector<328>* collector, RefCountBaseGC<328>* const* child)
+void Scaleform_GFx_AS3_RefCountBaseGC_328_ScanInUseCall(RefCountCollector<328>* prcc, RefCountBaseGC<328>* const* pchild)
 {
-    ++(*child)->refCount;
-    if ((*child)->IsMarked())
+    ++(*pchild)->refCount;
+    if ((*pchild)->IsMarked())
     {
-        (*child)->ClearMark();
-        RefCountBaseGC<328>* object = *child;
+        (*pchild)->ClearMark();
+        RefCountBaseGC<328>* object = *pchild;
         if (object->bits.inList)
         {
             object->next->prev = object->prev;
             object->prev->next = object->next;
-            object->next = collector->currentRoot->prev->next;
-            object->prev = collector->currentRoot->prev;
-            collector->currentRoot->prev->next = object;
-            collector->currentRoot->prev = object;
+            object->next = prcc->currentRoot->prev->next;
+            object->prev = prcc->currentRoot->prev;
+            prcc->currentRoot->prev->next = object;
+            prcc->currentRoot->prev = object;
         }
     }
 }
@@ -25699,14 +25699,14 @@ public:
 
 // Visitor of the cycle collector: gives back the reference the parent holds on the child and lists a child that
 // still takes part in the collection again.
-void Scaleform_GFx_AS3_RefCountBaseGC_328_ScanTempInUseCall(RefCountCollector<328>* collector, RefCountBaseGC<328>* const* child)
+void Scaleform_GFx_AS3_RefCountBaseGC_328_ScanTempInUseCall(RefCountCollector<328>* prcc, RefCountBaseGC<328>* const* pchild)
 {
-    ++(*child)->refCount;
-    const unsigned int state = (*child)->GetState();
+    ++(*pchild)->refCount;
+    const unsigned int state = (*pchild)->GetState();
     if (state != 5 && state != 0)
     {
-        (*child)->SetState(5);
-        collector->ReinsertToList(*child);
+        (*pchild)->SetState(5);
+        prcc->ReinsertToList(*pchild);
     }
 }
 
@@ -25733,27 +25733,27 @@ struct MovieRoot
     MemoryContextImpl* MemContext;
 };
 
-void Scaleform_GFx_AS3_MovieRoot_ScheduleGC(MovieRoot* outer, unsigned int mode)
+void Scaleform_GFx_AS3_MovieRoot_ScheduleGC(MovieRoot* outer, unsigned int gcFlags)
 {
-    switch (mode)
+    switch (gcFlags)
     {
     case 0:
-        mode = 8;
+        gcFlags = 8;
         break;
     case 1:
-        mode = 0x10;
+        gcFlags = 0x10;
         break;
     case 2:
-        mode = 0x20;
+        gcFlags = 0x20;
         break;
     default:
-        mode = 0;
+        gcFlags = 0;
         break;
     }
 
     MemoryContextImpl* middle = outer->MemContext;
     ASRefCountCollector* inner = middle->ASGC;
-    inner->CollectionScheduledFlags = (mode & 0xfffffffb) | 8;
+    inner->CollectionScheduledFlags = (gcFlags & 0xfffffffb) | 8;
 }
 }   // namespace ns_Scaleform_GFx_AS3_MovieRoot_ScheduleGC
 
@@ -25852,12 +25852,12 @@ struct StackObj20
 
 void Scaleform_HashSetBase_Set_DynAttrsKey(void*, void*, void*);
 
-void Scaleform_Hash_Set_Object(void* apArg1, void* apArg2, void* apArg3)
+void Scaleform_Hash_Set_Object(void* apArg1, void* key, void* value)
 {
-    StackObj20 tmp;
-    tmp.m8 = apArg3;
-    tmp.m0 = apArg2;
-    Scaleform_HashSetBase_Set_DynAttrsKey(apArg1, apArg1, &tmp);
+    StackObj20 e;
+    e.m8 = value;
+    e.m0 = key;
+    Scaleform_HashSetBase_Set_DynAttrsKey(apArg1, apArg1, &e);
 }
 }   // namespace ns_Scaleform_Hash_Set_Object
 
@@ -25879,13 +25879,13 @@ struct Object
 
 void Scaleform_HashSetBase_Set_MultinameHash(Object*, void*, void*);
 
-void Scaleform_Hash_Set_MultinameHash(Object* apArg1, void* apArg2, void* apArg3)
+void Scaleform_Hash_Set_MultinameHash(Object* apArg1, void* key, void* apArg3)
 {
-    StackObj20 tmp;
-    tmp.m0 = apArg2;
+    StackObj20 e;
+    e.m0 = key;
     void* value = apArg1->m8;
-    tmp.m8 = apArg3;
-    Scaleform_HashSetBase_Set_MultinameHash(apArg1, value, &tmp);
+    e.m8 = apArg3;
+    Scaleform_HashSetBase_Set_MultinameHash(apArg1, value, &e);
 }
 }   // namespace ns_Scaleform_Hash_Set_MultinameHash
 
@@ -25938,9 +25938,9 @@ uint64_t Context::Scaleform_Hash_Set_MovieImpl(Node** keyPtr, uint64_t* valuePtr
     uint64_t* value = valuePtr;
     uint64_t hash = key->hash;
     Context* self = this;
-    Local args;
-    (&args.keyPtr)[0] = keyPtr;
-    args.valuePtr = valuePtr;
+    Local e;
+    (&e.keyPtr)[0] = keyPtr;
+    e.valuePtr = valuePtr;
 
     if (table == 0)
         goto fail;
@@ -25982,6 +25982,6 @@ uint64_t Context::Scaleform_Hash_Set_MovieImpl(Node** keyPtr, uint64_t* valuePtr
     }
 
 fail:
-    return Scaleform_HashSetBase_add_HashNode_GFx_ASString_AS3_All_2(self, self, &args, hash);
+    return Scaleform_HashSetBase_add_HashNode_GFx_ASString_AS3_All_2(self, self, &e, hash);
 }
 }   // namespace ns_Scaleform_Hash_Set_MovieImpl

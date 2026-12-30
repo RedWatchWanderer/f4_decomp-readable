@@ -24,10 +24,10 @@ namespace ns_MuzzleFlash_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool MuzzleFlash_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
+bool MuzzleFlash_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_MuzzleFlash_lambda_3917b636_operator_call
@@ -39,10 +39,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool MuzzleFlash_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool MuzzleFlash_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -243,27 +243,27 @@ void MuzzleFlash_AttachLight(MuzzleFlash*);
 void NiTimeController_StartAnimations(unsigned __int64);
 void NiAVObject_Update(unsigned __int64, void*);
 
-void MuzzleFlash::Init(unsigned __int64 auiArg1)
+void MuzzleFlash::Init(unsigned __int64 apParentRef)
 {
-	Localm28 kLocalm28;
+	Localm28 UpdateData;
 	unsigned __int64 u102 = spAVObject;
 	if (u102)
 	{
 	bhkUtilFunctions_RemoveHavokFromSceneGraph(u102);
-	MuzzleFlash_Position3D(this, auiArg1, 0);
+	MuzzleFlash_Position3D(this, apParentRef, 0);
 	MuzzleFlash_AttachLight(this);
 	NiTimeController_StartAnimations(spAVObject);
 	unsigned __int64 u103 = spAVObject;
 	float v2 = fCellAppTime - 0.033f;
-	kLocalm28.u8 = 0;
-	kLocalm28.u10 = 1;
-	kLocalm28.f0 = v2;
-	kLocalm28.u18 = 0;
-	NiAVObject_Update(u103, &kLocalm28);
+	UpdateData.u8 = 0;
+	UpdateData.u10 = 1;
+	UpdateData.f0 = v2;
+	UpdateData.u18 = 0;
+	NiAVObject_Update(u103, &UpdateData);
 	unsigned __int64 u104 = spAVObject;
 	float v4 = fCellAppTime;
-	kLocalm28.f0 = v4;
-	NiAVObject_Update(u104, &kLocalm28);
+	UpdateData.f0 = v4;
+	NiAVObject_Update(u104, &UpdateData);
 	}
 }
 }   // namespace ns_MuzzleFlash_Init
@@ -363,16 +363,16 @@ void MuzzleFlash_Position3D(MuzzleFlash*, void*, unsigned char);
 void MuzzleFlash_UpdateLight(MuzzleFlash*, int);
 unsigned char PlayerCamera_QCameraEquals(void*, int);
 
-void MuzzleFlash::Update(float apArg2, TESObjectREFR* apArg3)
+void MuzzleFlash::Update(float afDelta, TESObjectREFR* apParentRef)
 {
     if (spAVObject == 0)
     {
         return;
     }
-    MuzzleFlash_Position3D(this, apArg3, 1);
+    MuzzleFlash_Position3D(this, apParentRef, 1);
     spAVObject->SetAppCulled((bEnabled == 0));
     unsigned char value4;
-    if (apArg3 != 0 && apArg3 == TESObjectREFR_pPlayerRefr && PlayerCamera_QCameraEquals(BSTSingletonSDMBase_pinstanceS_PlayerCamera, 0) != 0)
+    if (apParentRef != 0 && apParentRef == TESObjectREFR_pPlayerRefr && PlayerCamera_QCameraEquals(BSTSingletonSDMBase_pinstanceS_PlayerCamera, 0) != 0)
     {
         value4 = 1;
     }
@@ -399,11 +399,11 @@ void MuzzleFlash::Update(float apArg2, TESObjectREFR* apArg3)
     {
         MuzzleFlash_UpdateLight(this, value4);
     }
-    float value11 = apArg2;
+    float value11 = afDelta;
     Object3* settings = (Object3*)BSTSingletonSDMBase_pinstanceS_VATS;
     if (settings->m40 == 1 && BSTimer_fGlobalTimeMultiplier > 0.0f)
     {
-        value11 = apArg2 / BSTimer_fGlobalTimeMultiplier;
+        value11 = afDelta / BSTimer_fGlobalTimeMultiplier;
     }
     fEnableTimer = fEnableTimer - value11;
     if (bEnabled != 0)
@@ -513,13 +513,13 @@ void MuzzleFlash::MuzzleFlash_AttachLight(SpawnParent*)
     if (!context)
         return;
 
-    SpawnedObjectPtr secondary = { 0 };
-    spawned.Set(TESObjectLIGH_GenDynamic(context, 0, form, true, false, false, &secondary, 0.0f, false));
+    SpawnedObjectPtr spbsLight = { 0 };
+    spawned.Set(TESObjectLIGH_GenDynamic(context, 0, form, true, false, false, &spbsLight, 0.0f, false));
 
-    BSLight* created = secondary.object;
+    BSLight* created = spbsLight.object;
     if (created)
         created->bTemporary = true;
-    secondary.Release();
+    spbsLight.Release();
 }
 }   // namespace ns_MuzzleFlash_AttachLight
 
@@ -651,10 +651,10 @@ namespace ns_MuzzleFlash_lambda_52853042_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool MuzzleFlash_lambda_52853042_operator_call(unsigned int* apValue, void** appObject)
+bool MuzzleFlash_lambda_52853042_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_MuzzleFlash_lambda_52853042_operator_call
@@ -664,10 +664,10 @@ namespace ns_MuzzleFlash_lambda_72c0b50a_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool MuzzleFlash_lambda_72c0b50a_operator_call(unsigned int* apValue, void** appObject)
+bool MuzzleFlash_lambda_72c0b50a_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_MuzzleFlash_lambda_72c0b50a_operator_call
@@ -685,10 +685,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool MuzzleFlash_lambda_67f15132_operator_call(void* context, Entry** item)
+bool MuzzleFlash_lambda_67f15132_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -723,9 +723,9 @@ namespace ns_MuzzleFlash_lambda_2b8df501_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool MuzzleFlash_lambda_2b8df501_operator_call(void*, void** handle)
+bool MuzzleFlash_lambda_2b8df501_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_MuzzleFlash_lambda_2b8df501_operator_call
@@ -735,9 +735,9 @@ namespace ns_MuzzleFlash_lambda_2b8df501_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
-bool MuzzleFlash_lambda_2b8df501_helper_func_cdecl(void* entry)
+bool MuzzleFlash_lambda_2b8df501_helper_func_cdecl(void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_MuzzleFlash_lambda_2b8df501_helper_func_cdecl
@@ -755,10 +755,10 @@ struct TypeMatcher {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int MuzzleFlash_lambda_db231d64_operator_call(TypeMatcher* matcher, Form** slot)
+int MuzzleFlash_lambda_db231d64_operator_call(TypeMatcher* matcher, Form** arEquippedItem)
 {
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, slot);
+    if ((*arEquippedItem)->formType == *matcher->type)
+        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
     return 1;
 }
 }   // namespace ns_MuzzleFlash_lambda_db231d64_operator_call
@@ -793,9 +793,9 @@ struct Functor
     }
 };
 
-uint32_t MuzzleFlash_lambda_0cbf6b6e_operator_call(Functor* self, Form** form)
+uint32_t MuzzleFlash_lambda_0cbf6b6e_operator_call(Functor* self, Form** arEquippedItem)
 {
-    return (*self)(form);
+    return (*self)(arEquippedItem);
 }
 }   // namespace ns_MuzzleFlash_lambda_0cbf6b6e_operator_call
 

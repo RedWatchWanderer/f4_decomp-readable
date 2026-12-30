@@ -261,9 +261,9 @@ void BGSProcedureUseWeaponExecState::CleanUp(BGSProcedureCleanUpContext &arConte
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hAttackTarget,
                                                                                    spattackTarget);
     BGSDefaultObjectManager &defaults = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
-    TESActionData attackAction(ActionInput::Normal, &actor, defaults.objects[39],
+    TESActionData actionData(ActionInput::Normal, &actor, defaults.objects[39],
                                spattackTarget.pObject, ActionInput::Data(weaponEquipIndex.uiIndex));
-    attackAction.DoIt();
+    actionData.DoIt();
   }
   AIProcess *process = actor.pCurrentProcess;
   if (process) {
@@ -279,8 +279,8 @@ void BGSProcedureUseWeaponExecState::CleanUp(BGSProcedureCleanUpContext &arConte
     if (((gunState - 6) & ~2u) == 0) {
       ActionInput::Data zero(0.0f);
       BGSDefaultObjectManager &defaults = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
-      TESActionData actionData(ActionInput::Normal, &actor, defaults.objects[111], 0, zero);
-      actionData.DoIt();
+      TESActionData attackAction(ActionInput::Normal, &actor, defaults.objects[111], 0, zero);
+      attackAction.DoIt();
     }
   }
 }

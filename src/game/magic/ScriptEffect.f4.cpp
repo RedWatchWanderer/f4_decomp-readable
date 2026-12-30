@@ -25,7 +25,7 @@ struct Context { int previous;Context(int value):previous(etMemContextS){etMemCo
 extern int MemoryManager_Instance_uiinitFence;struct Heap{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};extern Heap MemoryManager_Instance_cbuffer;
 extern void* ScriptEffect_vftable[];struct Base_ActiveEffect_ctor{void** vtable;char fields[0x90];Base_ActiveEffect_ctor(void*,void*,EffectItem*);};
 struct Object:Base_ActiveEffect_ctor{void* item;void* extra;Object(void* a,void*b,EffectItem*c):Base_ActiveEffect_ctor(a,b,c){vtable=ScriptEffect_vftable;item=c->GetScript();extra=0;}static void* operator new(size_t n){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);return MemoryManager_Instance_cbuffer.MemoryManager_Allocate(n,0,false);}};
-Object* ScriptEffect_Instantiate(Actor* a,MagicItem* b,EffectItem*c){Context context(0x5c);return new Object(a,b,c);}
+Object* ScriptEffect_Instantiate(Actor* apCaster,MagicItem* apSpell,EffectItem*apEffect){Context context(0x5c);return new Object(apCaster,apSpell,apEffect);}
 }   // namespace ns_ScriptEffect_Instantiate
 
 // @f4 0x140c7f760
@@ -421,10 +421,10 @@ public:
     virtual ~ScriptedRefEffect() {}
 };
 
-ScriptedRefEffect* ScriptedRefEffect_Instantiate(Actor* caster, MagicItem* target, EffectItem* effect)
+ScriptedRefEffect* ScriptedRefEffect_Instantiate(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect)
 {
     ContextSave context(0x5c);
-    ScriptedRefEffect* result = new ScriptedRefEffect(caster, target, effect);
+    ScriptedRefEffect* result = new ScriptedRefEffect(apCaster, apSpell, apEffect);
     context.Restore();
     return result;
 }

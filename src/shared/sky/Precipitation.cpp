@@ -33,10 +33,10 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* Precipitation_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
+PairB220* Precipitation_lambda_3763db3e_ctor(PairB220* self, void* _ArHandle, void* _Pres)
 {
-    self->first = first;
-    self->second = second;
+    self->first = _ArHandle;
+    self->second = _Pres;
     return self;
 }
 }   // namespace ns_Precipitation_lambda_3763db3e_ctor
@@ -55,13 +55,13 @@ struct HolderStub
     bool Precipitation_lambda_3763db3e_operator_call(void **item);
 };
 
-bool HolderStub::Precipitation_lambda_3763db3e_operator_call(void **item)
+bool HolderStub::Precipitation_lambda_3763db3e_operator_call(void **arEntry)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (*item == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (*arEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = item;
+        *this->slot = arEntry;
 
     return *this->slot == 0;
 }
@@ -76,10 +76,10 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* Precipitation_lambda_b4f61d57_ctor(PairB220* self, void* first, void* second)
+PairB220* Precipitation_lambda_b4f61d57_ctor(PairB220* self, void* _Bres, void* _This)
 {
-    self->first = first;
-    self->second = second;
+    self->first = _Bres;
+    self->second = _This;
     return self;
 }
 }   // namespace ns_Precipitation_lambda_b4f61d57_ctor
@@ -98,10 +98,10 @@ struct FlagHolder14b5 {
     MaskResponder14b5* consulted;    // 0x08
 };
 
-int Precipitation_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused, void* arg)
+int Precipitation_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused, void* apSetting)
 {
-    if (arg != NULL) {
-        void* a = arg;
+    if (apSetting != NULL) {
+        void* a = apSetting;
         MaskResponder14b5* responder = self->consulted;
         unsigned char* flags = self->flags;
         unsigned char answer = responder->consult(a);
@@ -131,10 +131,10 @@ struct CheckAll {
 };
 
 // Folds the checker's answer for the item into the result; always continues.
-int Precipitation_lambda_8070c6ed_operator_call(CheckAll* state, Unused* unused, Item* item)
+int Precipitation_lambda_8070c6ed_operator_call(CheckAll* state, Unused* unused, Item* apSetting)
 {
-    if (item)
-        *state->result &= state->checker->Check(item);
+    if (apSetting)
+        *state->result &= state->checker->Check(apSetting);
     return 1;
 }
 }   // namespace ns_Precipitation_lambda_8070c6ed_operator_call
@@ -368,11 +368,11 @@ void* BSFixedString_QString(void*);
 int BSFixedString_QLength(void*);
 void* BSTextureDB_Request_char(void*, void*, unsigned char, unsigned char, int, int, unsigned char, unsigned char, unsigned char);
 
-void Precipitation::SetWetnessEnvMap(BSFixedString* apArg2)
+void Precipitation::SetWetnessEnvMap(BSFixedString* arName)
 {
-    if (apArg2->pData != WaterEnvMapName)
+    if (arName->pData != WaterEnvMapName)
     {
-        BSFixedString_operator_assign(&WaterEnvMapName, apArg2);
+        BSFixedString_operator_assign(&WaterEnvMapName, arName);
         BSResource_RHandleType_operator_assign_TESDataHandler(&m78, 0);
         Object3* value1 = BSShaderManager_St;
         Object4* value2 = BSGraphics_gState_pDefaultReflectionCubeMap_m_pObject;
@@ -1094,10 +1094,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool Precipitation_lambda_6acb26fa_operator_call(const uint32_t& key, void* const& item)
+bool Precipitation_lambda_6acb26fa_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -1119,8 +1119,8 @@ extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
 
-bool Precipitation_lambda_60883165_operator_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
+bool Precipitation_lambda_60883165_operator_call(void* unused, Record** aHandle) {
+    Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
@@ -1138,10 +1138,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool Precipitation_lambda_60883165_helper_func_cdecl(ManagedObject* const& object)
+bool Precipitation_lambda_60883165_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1156,9 +1156,9 @@ namespace ns_Precipitation_lambda_54240f4c_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool Precipitation_lambda_54240f4c_operator_call(void*, void* entry)
+bool Precipitation_lambda_54240f4c_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_Precipitation_lambda_54240f4c_operator_call
@@ -1512,10 +1512,10 @@ public:
     RefCounted* pointer;
 };
 
-SmartPointer& SmartPointer::NiPointer_BSGeometry_operator_assign_Precipitation(RefCounted* const& object)
+SmartPointer& SmartPointer::NiPointer_BSGeometry_operator_assign_Precipitation(RefCounted* const& arPtr)
 {
     RefCounted* old = pointer;
-    RefCounted* incoming = object;
+    RefCounted* incoming = arPtr;
     if (old != incoming)
     {
         if (incoming)
@@ -1609,9 +1609,9 @@ public:
     void* vtable;
 };
 
-bool NiObject::NiPointer_BSGeometry_operator_ne(const NiObject* other)
+bool NiObject::NiPointer_BSGeometry_operator_ne(const NiObject* ptr)
 {
-    return vtable != other->vtable;
+    return vtable != ptr->vtable;
 }
 }   // namespace ns_NiPointer_BSGeometry_operator_ne
 
@@ -1772,7 +1772,7 @@ public:
 
 // Removes every item and page; with freePages, also frees the pages kept for reuse.  src: PC_PDB_2019 0x14064b160
 template <>
-void BSTObjectArena<CullingJob::SubGroup, BSCullingGroup::CullerArenaAlloc, 16>::Clear(bool freePages)
+void BSTObjectArena<CullingJob::SubGroup, BSCullingGroup::CullerArenaAlloc, 16>::Clear(bool abFreeMemory)
 {
     while (size) {
         front->~SubGroup();
@@ -1789,7 +1789,7 @@ void BSTObjectArena<CullingJob::SubGroup, BSCullingGroup::CullerArenaAlloc, 16>:
             } else {
                 front = next->items;
             }
-            if (freePages) {
+            if (abFreeMemory) {
                 this->Deallocate(page);
                 head = next;
             } else {
@@ -1810,7 +1810,7 @@ void BSTObjectArena<CullingJob::SubGroup, BSCullingGroup::CullerArenaAlloc, 16>:
         } else {
             front = next->items;
         }
-        if (freePages) {
+        if (abFreeMemory) {
             this->Deallocate(head);
         } else {
             head->next = this->freePages;
@@ -1822,7 +1822,7 @@ void BSTObjectArena<CullingJob::SubGroup, BSCullingGroup::CullerArenaAlloc, 16>:
     back = 0;
     front = 0;
     tail = &head;
-    if (freePages) {
+    if (abFreeMemory) {
         while (this->freePages) {
             Page* next = this->freePages->next;
             this->Deallocate(this->freePages);
@@ -1875,7 +1875,7 @@ public:
 
 // Removes every item and page; with freePages, also frees the pages kept for reuse.  src: PC_PDB_2019 0x14064b2a0
 template <>
-void BSTObjectArena<BSCuller, BSCullingGroup::CullerArenaAlloc, 1>::Clear(bool freePages)
+void BSTObjectArena<BSCuller, BSCullingGroup::CullerArenaAlloc, 1>::Clear(bool abFreeMemory)
 {
     while (size) {
         front->~BSCuller();
@@ -1892,7 +1892,7 @@ void BSTObjectArena<BSCuller, BSCullingGroup::CullerArenaAlloc, 1>::Clear(bool f
             } else {
                 front = next->items;
             }
-            if (freePages) {
+            if (abFreeMemory) {
                 this->Deallocate(page);
                 head = next;
             } else {
@@ -1913,7 +1913,7 @@ void BSTObjectArena<BSCuller, BSCullingGroup::CullerArenaAlloc, 1>::Clear(bool f
         } else {
             front = next->items;
         }
-        if (freePages) {
+        if (abFreeMemory) {
             this->Deallocate(head);
         } else {
             head->next = this->freePages;
@@ -1925,7 +1925,7 @@ void BSTObjectArena<BSCuller, BSCullingGroup::CullerArenaAlloc, 1>::Clear(bool f
     back = 0;
     front = 0;
     tail = &head;
-    if (freePages) {
+    if (abFreeMemory) {
         while (this->freePages) {
             Page* next = this->freePages->next;
             this->Deallocate(this->freePages);
@@ -1951,13 +1951,13 @@ struct BSTObjectArena_ClearFront_CullingJob_Struct
     uint32_t unk30;
 };
 
-extern "C" void BSTObjectArena_ClearFront_CullingJob(BSTObjectArena_ClearFront_CullingJob_Struct* self, uint8_t flag)
+extern "C" void BSTObjectArena_ClearFront_CullingJob(BSTObjectArena_ClearFront_CullingJob_Struct* self, uint8_t abFreeMemory)
 {
     CullingJob_SubGroup_dtor(reinterpret_cast<void*>(self->unk28));
     uint64_t base = self->unk00;
     self->unk28 += 0x40;
     if (self->unk28 >= base + 0x400) {
-        BSTObjectArena_RemoveHeadPage_CullingJob(self, flag);
+        BSTObjectArena_RemoveHeadPage_CullingJob(self, abFreeMemory);
     }
     --self->unk30;
 }
@@ -1976,11 +1976,11 @@ struct Pool {
     void BSTObjectArena_BSCuller_BSCullingGroup_CullerArenaAlloc_1_ClearFront(bool flag) throw();
 };
 
-void Pool::BSTObjectArena_BSCuller_BSCullingGroup_CullerArenaAlloc_1_ClearFront(bool flag) throw() {
+void Pool::BSTObjectArena_BSCuller_BSCullingGroup_CullerArenaAlloc_1_ClearFront(bool abFreeMemory) throw() {
     BSCuller_dtor(cur);
     cur += 0x3a70;
     if (cur >= base + 0x3a70) {
-        BSTObjectArena_BSCuller_BSCullingGroup_CullerArenaAlloc_1_RemoveHeadPage(flag);
+        BSTObjectArena_BSCuller_BSCullingGroup_CullerArenaAlloc_1_RemoveHeadPage(abFreeMemory);
     }
     --count;
 }
@@ -2008,7 +2008,7 @@ struct List {
     Node* unk28;
 };
 
-extern "C" void BSTObjectArena_RemoveHeadPage_CullingJob(List* self, uint8_t flag)
+extern "C" void BSTObjectArena_RemoveHeadPage_CullingJob(List* self, uint8_t abFreeMemory)
 {
     Node* head = self->head;
     Node* saved = *reinterpret_cast<Node**>(reinterpret_cast<uint8_t*>(head) + 0x400);
@@ -2022,7 +2022,7 @@ extern "C" void BSTObjectArena_RemoveHeadPage_CullingJob(List* self, uint8_t fla
         self->unk28 = saved;
     }
 
-    if (flag != 0) {
+    if (abFreeMemory != 0) {
         BSCullingGroup_CullerArenaAlloc_Deallocate();
         self->head = saved;
         return;
@@ -2161,14 +2161,14 @@ struct Owner {
 void NiFrustumPlanes_Set_NiFrustum(FrustumPlanes* planes, void* frustum, void* world) throw();
 void BSCullingGroup_SetClipPlanes(Owner* owner, FrustumPlanes* planes) throw();
 
-void BSCullingGroup_SetCamera(Owner* owner, Camera* camera) throw()
+void BSCullingGroup_SetCamera(Owner* owner, Camera* apCamera) throw()
 {
-    owner->camera = camera;
-    FrustumPlanes planes;
-    planes.activePlanes = 0x3f;
-    planes.planeMask = 0x3f;
-    NiFrustumPlanes_Set_NiFrustum(&planes, &camera->frustum, &camera->world);
-    BSCullingGroup_SetClipPlanes(owner, &planes);
+    owner->camera = apCamera;
+    FrustumPlanes kcamplanes;
+    kcamplanes.activePlanes = 0x3f;
+    kcamplanes.planeMask = 0x3f;
+    NiFrustumPlanes_Set_NiFrustum(&kcamplanes, &apCamera->frustum, &apCamera->world);
+    BSCullingGroup_SetClipPlanes(owner, &kcamplanes);
 }
 }   // namespace ns_BSCullingGroup_SetCamera
 
@@ -2241,12 +2241,12 @@ struct BSParticleShaderCubeEmitter
     void SetOcclusionWorldViewProj(const XMMATRIX* source);
 };
 
-void BSParticleShaderCubeEmitter::SetOcclusionWorldViewProj(const XMMATRIX* source)
+void BSParticleShaderCubeEmitter::SetOcclusionWorldViewProj(const XMMATRIX* aOcclusionWorldViewProj)
 {
-    data0 = source->data0;
-    data1 = source->data1;
-    data2 = source->data2;
-    data3 = source->data3;
+    data0 = aOcclusionWorldViewProj->data0;
+    data1 = aOcclusionWorldViewProj->data1;
+    data2 = aOcclusionWorldViewProj->data2;
+    data3 = aOcclusionWorldViewProj->data3;
 }
 }   // namespace ns_BSParticleShaderCubeEmitter_SetOcclusionWorldViewProj
 
@@ -2269,12 +2269,12 @@ public:
 };
 
 // src: modding community (Buffout 4 PDB)
-void NiFrustumPlanes::SetPlane(uint32_t index, const NiPlane& plane)
+void NiFrustumPlanes::SetPlane(uint32_t ePlane, const NiPlane& kPlane)
 {
-    planes[index].normalX = plane.normalX;
-    planes[index].normalY = plane.normalY;
-    planes[index].normalZ = plane.normalZ;
-    planes[index].constant = plane.constant;
+    planes[ePlane].normalX = kPlane.normalX;
+    planes[ePlane].normalY = kPlane.normalY;
+    planes[ePlane].normalZ = kPlane.normalZ;
+    planes[ePlane].constant = kPlane.constant;
 }
 }   // namespace ns_NiFrustumPlanes_SetPlane
 
@@ -2299,9 +2299,9 @@ struct ShadowSceneNode
     void SetWetnessEnvMap(NiTexture** source);
 };
 
-void ShadowSceneNode::SetWetnessEnvMap(NiTexture** source)
+void ShadowSceneNode::SetWetnessEnvMap(NiTexture** wetnessEnvMap)
 {
-    NiTexture* incoming = *source;
+    NiTexture* incoming = *wetnessEnvMap;
     NiTexture* previous = spWetnessEnvMap;
 
     if (previous != incoming)

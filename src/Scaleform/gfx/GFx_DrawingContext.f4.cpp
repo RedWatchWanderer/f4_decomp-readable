@@ -1722,20 +1722,20 @@ namespace Scaleform
                 return false;
             }
 
-            Render::StrokeStyleType style;
-            Shapes->GetStrokeStyle(StrokeStyle, &style);
+            Render::StrokeStyleType ls;
+            Shapes->GetStrokeStyle(StrokeStyle, &ls);
 
             // a filled stroke never counts as the same
-            if (style.pFill)
+            if (ls.pFill)
             {
                 return false;
             }
 
             // widths and miter limits compare in twips; 1 is the hinting flag
-            return style.Color == rgba &&
-                   int(style.Width * 20) == int(lineWidth * 20) &&
-                   style.Flags == (((hinting) ? 1u : 0u) | scaling | caps | joins) &&
-                   int(style.Miter * 20) == int(miterLimit * 20);
+            return ls.Color == rgba &&
+                   int(ls.Width * 20) == int(lineWidth * 20) &&
+                   ls.Flags == (((hinting) ? 1u : 0u) | scaling | caps | joins) &&
+                   int(ls.Miter * 20) == int(miterLimit * 20);
         }
     }
 }

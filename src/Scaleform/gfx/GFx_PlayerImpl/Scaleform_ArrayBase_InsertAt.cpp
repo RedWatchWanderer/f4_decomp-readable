@@ -52,7 +52,7 @@ extern "C" void Scaleform_ArrayDataBase_ResizeNoConstruct_LevelInfo(ElementArray
 
 // Inserts a record before the given index, shifting the rest up by one.
 // src: reasoned name
-void ElementArray_Insert(ElementArray* self, size_t index, const LevelInfo* value)
+void ElementArray_Insert(ElementArray* self, size_t index, const LevelInfo* val)
 {
     size_t oldSize = self->size;
     size_t newSize = oldSize + 1;
@@ -70,5 +70,5 @@ void ElementArray_Insert(ElementArray* self, size_t index, const LevelInfo* valu
     }
     if (index < self->size - 1)
         memmove(&self->items[index + 1], &self->items[index], (self->size - index - 1) * sizeof(LevelInfo));
-    new (&self->items[index]) LevelInfo(*value);
+    new (&self->items[index]) LevelInfo(*val);
 }

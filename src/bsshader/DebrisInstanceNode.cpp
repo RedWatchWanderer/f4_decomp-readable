@@ -46,11 +46,11 @@ public:
 };
 
 // Creates a 16-byte aligned copy of this node and fills it from the source.
-DebrisInstanceNode* DebrisInstanceNode::NVFlex_DebrisInstanceNode_CreateClone(NodeSource* source)
+DebrisInstanceNode* DebrisInstanceNode::NVFlex_DebrisInstanceNode_CreateClone(NodeSource* cloneData)
 {
     void* memory = GameHeapAllocateAligned(0x1f0, 0x10);
     DebrisInstanceNode* clone = memory ? NVFlex_DebrisInstanceNode_ctor(memory) : 0;
-    NVFlex_DebrisInstanceNode_CopyMembers(clone, source);
+    NVFlex_DebrisInstanceNode_CopyMembers(clone, cloneData);
     return clone;
 }
 }   // namespace ns_NVFlex_DebrisInstanceNode_CreateClone
@@ -186,10 +186,10 @@ struct DebrisInstanceNode
 void NiNode_UpdateDownwardPass(DebrisInstanceNode* object, NiUpdateData* update, uint32_t phase);
 void NVFlex_DebrisInstanceNode_CacheProperties(DebrisInstanceNode* object);
 
-void DebrisInstanceNode::NVFlex_DebrisInstanceNode_UpdateDownwardPass(NiUpdateData& update, uint32_t phase)
+void DebrisInstanceNode::NVFlex_DebrisInstanceNode_UpdateDownwardPass(NiUpdateData& data, uint32_t phase)
 {
-    NiNode_UpdateDownwardPass(this, &update, phase);
-    if ((update.flags & 1) && state->NeedsRefresh())
+    NiNode_UpdateDownwardPass(this, &data, phase);
+    if ((data.flags & 1) && state->NeedsRefresh())
         NVFlex_DebrisInstanceNode_CacheProperties(this);
 }
 }   // namespace ns_NVFlex_DebrisInstanceNode_UpdateDownwardPass
@@ -512,10 +512,10 @@ namespace ns_DebrisInstanceNode_lambda_dde78b9c_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
-bool DebrisInstanceNode_lambda_dde78b9c_operator_call(unsigned int* apValue, void** appObject)
+bool DebrisInstanceNode_lambda_dde78b9c_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_DebrisInstanceNode_lambda_dde78b9c_operator_call
@@ -526,9 +526,9 @@ namespace ns_DebrisInstanceNode_lambda_78ff440d_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool DebrisInstanceNode_lambda_78ff440d_operator_call(void*, void** handle)
+bool DebrisInstanceNode_lambda_78ff440d_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
     return true;
 }
 }   // namespace ns_DebrisInstanceNode_lambda_78ff440d_operator_call

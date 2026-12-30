@@ -19,11 +19,11 @@ struct hkMemoryAllocator {
     virtual void* bufAlloc(int* value);
 };
 
-void* hkMemoryAllocator_bufAlloc_hkRadixSort_SortData16(hkMemoryAllocator* object, int& value)
+void* hkMemoryAllocator_bufAlloc_hkRadixSort_SortData16(hkMemoryAllocator* object, int& reqNumInOut)
 {
-    int scaled = value * 4;
+    int scaled = reqNumInOut * 4;
     void* result = object->bufAlloc(&scaled);
-    value = scaled / 4;
+    reqNumInOut = scaled / 4;
     return result;
 }
 }   // namespace ns_hkMemoryAllocator_bufAlloc_hkRadixSort_SortData16
@@ -43,11 +43,11 @@ public:
 
 // src: PC_PDB_2019 0x14193b610
 template <class T>
-T* hkMemoryAllocator::_bufAlloc(int& numElemsInOut)
+T* hkMemoryAllocator::_bufAlloc(int& reqNumInOut)
 {
-    int numBytes = numElemsInOut * (int)sizeof(T);
-    T* p = (T*)bufAlloc(numBytes);
-    numElemsInOut = numBytes / (int)sizeof(T);
+    int n = reqNumInOut * (int)sizeof(T);
+    T* p = (T*)bufAlloc(n);
+    reqNumInOut = n / (int)sizeof(T);
     return p;
 }
 
@@ -63,11 +63,11 @@ struct hkMemoryAllocator {
     virtual void* bufAlloc(int* value);
 };
 
-void* hkMemoryAllocator_bufAlloc_hkAabb24_16_24_WithKey(hkMemoryAllocator* object, uint32_t& value)
+void* hkMemoryAllocator_bufAlloc_hkAabb24_16_24_WithKey(hkMemoryAllocator* object, uint32_t& reqNumInOut)
 {
-    int scaled = value << 5;
+    int scaled = reqNumInOut << 5;
     void* result = object->bufAlloc(&scaled);
-    value = scaled / 32;
+    reqNumInOut = scaled / 32;
     return result;
 }
 }   // namespace ns_hkMemoryAllocator_bufAlloc_hkAabb24_16_24_WithKey
@@ -206,57 +206,57 @@ static __forceinline uint64_t yzDisjoint(const hkAabb16& a, const hkAabb16& b) {
 // 4-way unrolled 1-axis sweep scan against hkAabb16 list emitting swapped 32-bit key pairs.
 // src: PC_PDB_2019 0x1419e2ca0
 KeyPair* hk1AxisSweepT_scanList(
-    const hkAabb16& pa,
-    const hkAabb16* __restrict pb,
+    const hkAabb16& query,
+    const hkAabb16* __restrict sxyz,
     KeyPair* __restrict pairsOut,
-    const KeyPair* __restrict pairsEnd,
+    const KeyPair* __restrict end,
     int& numPairsSkipped)
 {
-    uint32_t maxX = pa.m_max[0];
-    while (pb[0].m_min[0] <= maxX) {
-        uint64_t t0 = yzDisjoint(pa, pb[0]);
-        uint64_t t1 = yzDisjoint(pa, pb[1]);
-        uint64_t t2 = yzDisjoint(pa, pb[2]);
-        uint64_t t3 = yzDisjoint(pa, pb[3]);
+    uint32_t maxX = query.m_max[0];
+    while (sxyz[0].m_min[0] <= maxX) {
+        uint64_t t0 = yzDisjoint(query, sxyz[0]);
+        uint64_t t1 = yzDisjoint(query, sxyz[1]);
+        uint64_t t2 = yzDisjoint(query, sxyz[2]);
+        uint64_t t3 = yzDisjoint(query, sxyz[3]);
         if ((t0 & t1 & t2 & t3) == 0) {
             if (t0 == 0) {
-                if (pairsOut < pairsEnd) {
-                    pairsOut->m_keyA = getKey(pb[0]);
-                    pairsOut->m_keyB = getKey(pa);
+                if (pairsOut < end) {
+                    pairsOut->m_keyA = getKey(sxyz[0]);
+                    pairsOut->m_keyB = getKey(query);
                     pairsOut++;
                 } else {
                     numPairsSkipped++;
                 }
             }
-            if (t1 == 0 && pb[1].m_min[0] <= maxX) {
-                if (pairsOut < pairsEnd) {
-                    pairsOut->m_keyA = getKey(pb[1]);
-                    pairsOut->m_keyB = getKey(pa);
+            if (t1 == 0 && sxyz[1].m_min[0] <= maxX) {
+                if (pairsOut < end) {
+                    pairsOut->m_keyA = getKey(sxyz[1]);
+                    pairsOut->m_keyB = getKey(query);
                     pairsOut++;
                 } else {
                     numPairsSkipped++;
                 }
             }
-            if (t2 == 0 && pb[2].m_min[0] <= maxX) {
-                if (pairsOut < pairsEnd) {
-                    pairsOut->m_keyA = getKey(pb[2]);
-                    pairsOut->m_keyB = getKey(pa);
+            if (t2 == 0 && sxyz[2].m_min[0] <= maxX) {
+                if (pairsOut < end) {
+                    pairsOut->m_keyA = getKey(sxyz[2]);
+                    pairsOut->m_keyB = getKey(query);
                     pairsOut++;
                 } else {
                     numPairsSkipped++;
                 }
             }
-            if (t3 == 0 && pb[3].m_min[0] <= maxX) {
-                if (pairsOut < pairsEnd) {
-                    pairsOut->m_keyA = getKey(pb[3]);
-                    pairsOut->m_keyB = getKey(pa);
+            if (t3 == 0 && sxyz[3].m_min[0] <= maxX) {
+                if (pairsOut < end) {
+                    pairsOut->m_keyA = getKey(sxyz[3]);
+                    pairsOut->m_keyB = getKey(query);
                     pairsOut++;
                 } else {
                     numPairsSkipped++;
                 }
             }
         }
-        pb += 4;
+        sxyz += 4;
     }
     return pairsOut;
 }
@@ -508,57 +508,57 @@ static __forceinline uint64_t yzDisjoint(const hkAabb16& a, const hkAabb16& b) {
 // 4-way unrolled 1-axis sweep scan against hkAabb16 list emitting 32-bit key pairs.
 // src: PC_PDB_2019 0x1419e3160
 KeyPair* hk1AxisSweepT_scanList(
-    const hkAabb16& pa,
-    const hkAabb16* __restrict pb,
+    const hkAabb16& query,
+    const hkAabb16* __restrict sxyz,
     KeyPair* __restrict pairsOut,
-    const KeyPair* __restrict pairsEnd,
+    const KeyPair* __restrict end,
     int& numPairsSkipped)
 {
-    uint32_t maxX = pa.m_max[0];
-    while (pb[0].m_min[0] <= maxX) {
-        uint64_t t0 = yzDisjoint(pa, pb[0]);
-        uint64_t t1 = yzDisjoint(pa, pb[1]);
-        uint64_t t2 = yzDisjoint(pa, pb[2]);
-        uint64_t t3 = yzDisjoint(pa, pb[3]);
+    uint32_t maxX = query.m_max[0];
+    while (sxyz[0].m_min[0] <= maxX) {
+        uint64_t t0 = yzDisjoint(query, sxyz[0]);
+        uint64_t t1 = yzDisjoint(query, sxyz[1]);
+        uint64_t t2 = yzDisjoint(query, sxyz[2]);
+        uint64_t t3 = yzDisjoint(query, sxyz[3]);
         if ((t0 & t1 & t2 & t3) == 0) {
             if (t0 == 0) {
-                if (pairsOut < pairsEnd) {
-                    pairsOut->m_keyA = getKey(pa);
-                    pairsOut->m_keyB = getKey(pb[0]);
+                if (pairsOut < end) {
+                    pairsOut->m_keyA = getKey(query);
+                    pairsOut->m_keyB = getKey(sxyz[0]);
                     pairsOut++;
                 } else {
                     numPairsSkipped++;
                 }
             }
-            if (t1 == 0 && pb[1].m_min[0] <= maxX) {
-                if (pairsOut < pairsEnd) {
-                    pairsOut->m_keyA = getKey(pa);
-                    pairsOut->m_keyB = getKey(pb[1]);
+            if (t1 == 0 && sxyz[1].m_min[0] <= maxX) {
+                if (pairsOut < end) {
+                    pairsOut->m_keyA = getKey(query);
+                    pairsOut->m_keyB = getKey(sxyz[1]);
                     pairsOut++;
                 } else {
                     numPairsSkipped++;
                 }
             }
-            if (t2 == 0 && pb[2].m_min[0] <= maxX) {
-                if (pairsOut < pairsEnd) {
-                    pairsOut->m_keyA = getKey(pa);
-                    pairsOut->m_keyB = getKey(pb[2]);
+            if (t2 == 0 && sxyz[2].m_min[0] <= maxX) {
+                if (pairsOut < end) {
+                    pairsOut->m_keyA = getKey(query);
+                    pairsOut->m_keyB = getKey(sxyz[2]);
                     pairsOut++;
                 } else {
                     numPairsSkipped++;
                 }
             }
-            if (t3 == 0 && pb[3].m_min[0] <= maxX) {
-                if (pairsOut < pairsEnd) {
-                    pairsOut->m_keyA = getKey(pa);
-                    pairsOut->m_keyB = getKey(pb[3]);
+            if (t3 == 0 && sxyz[3].m_min[0] <= maxX) {
+                if (pairsOut < end) {
+                    pairsOut->m_keyA = getKey(query);
+                    pairsOut->m_keyB = getKey(sxyz[3]);
                     pairsOut++;
                 } else {
                     numPairsSkipped++;
                 }
             }
         }
-        pb += 4;
+        sxyz += 4;
     }
     return pairsOut;
 }
@@ -710,37 +710,37 @@ static __forceinline uint64_t yzDisjoint(const hkAabb16& a, const hkAabb16& b) {
 // 2-way unrolled 1-axis sweep scan against hkAabb16 list emitting swapped 16-bit key pairs.
 // src: PC_PDB_2019 0x1419e34a0
 KeyPair* hk1AxisSweepT_scanListPadding2(
-    const hkAabb16& pa,
-    const hkAabb16* __restrict pb,
+    const hkAabb16& query,
+    const hkAabb16* __restrict sxyz,
     KeyPair* __restrict pairsOut,
-    const KeyPair* __restrict pairsEnd,
+    const KeyPair* __restrict end,
     int& numPairsSkipped)
 {
-    uint32_t maxX = pa.m_max[0];
-    while (pb[0].m_min[0] <= maxX) {
-        uint64_t t0 = yzDisjoint(pa, pb[0]);
-        uint64_t t1 = yzDisjoint(pa, pb[1]);
+    uint32_t maxX = query.m_max[0];
+    while (sxyz[0].m_min[0] <= maxX) {
+        uint64_t t0 = yzDisjoint(query, sxyz[0]);
+        uint64_t t1 = yzDisjoint(query, sxyz[1]);
         if ((t0 & t1) == 0) {
             if (t0 == 0) {
-                if (pairsOut < pairsEnd) {
-                    pairsOut->m_keyA = pb[0].m_key;
-                    pairsOut->m_keyB = pa.m_key;
+                if (pairsOut < end) {
+                    pairsOut->m_keyA = sxyz[0].m_key;
+                    pairsOut->m_keyB = query.m_key;
                     pairsOut++;
                 } else {
                     numPairsSkipped++;
                 }
             }
-            if (t1 == 0 && pb[1].m_min[0] <= maxX) {
-                if (pairsOut < pairsEnd) {
-                    pairsOut->m_keyA = pb[1].m_key;
-                    pairsOut->m_keyB = pa.m_key;
+            if (t1 == 0 && sxyz[1].m_min[0] <= maxX) {
+                if (pairsOut < end) {
+                    pairsOut->m_keyA = sxyz[1].m_key;
+                    pairsOut->m_keyB = query.m_key;
                     pairsOut++;
                 } else {
                     numPairsSkipped++;
                 }
             }
         }
-        pb += 2;
+        sxyz += 2;
     }
     return pairsOut;
 }
@@ -769,37 +769,37 @@ static __forceinline uint64_t yzDisjoint(const hkAabb16& a, const hkAabb16& b) {
 // 2-way unrolled 1-axis sweep scan against hkAabb16 list emitting swapped 32-bit key pairs.
 // src: PC_PDB_2019 0x1419e3580
 KeyPair* hk1AxisSweepT_scanListPadding2(
-    const hkAabb16& pa,
-    const hkAabb16* __restrict pb,
+    const hkAabb16& query,
+    const hkAabb16* __restrict sxyz,
     KeyPair* __restrict pairsOut,
-    const KeyPair* __restrict pairsEnd,
+    const KeyPair* __restrict end,
     int& numPairsSkipped)
 {
-    uint32_t maxX = pa.m_max[0];
-    while (pb[0].m_min[0] <= maxX) {
-        uint64_t t0 = yzDisjoint(pa, pb[0]);
-        uint64_t t1 = yzDisjoint(pa, pb[1]);
+    uint32_t maxX = query.m_max[0];
+    while (sxyz[0].m_min[0] <= maxX) {
+        uint64_t t0 = yzDisjoint(query, sxyz[0]);
+        uint64_t t1 = yzDisjoint(query, sxyz[1]);
         if ((t0 & t1) == 0) {
             if (t0 == 0) {
-                if (pairsOut < pairsEnd) {
-                    pairsOut->m_keyA = getKey(pb[0]);
-                    pairsOut->m_keyB = getKey(pa);
+                if (pairsOut < end) {
+                    pairsOut->m_keyA = getKey(sxyz[0]);
+                    pairsOut->m_keyB = getKey(query);
                     pairsOut++;
                 } else {
                     numPairsSkipped++;
                 }
             }
-            if (t1 == 0 && pb[1].m_min[0] <= maxX) {
-                if (pairsOut < pairsEnd) {
-                    pairsOut->m_keyA = getKey(pb[1]);
-                    pairsOut->m_keyB = getKey(pa);
+            if (t1 == 0 && sxyz[1].m_min[0] <= maxX) {
+                if (pairsOut < end) {
+                    pairsOut->m_keyA = getKey(sxyz[1]);
+                    pairsOut->m_keyB = getKey(query);
                     pairsOut++;
                 } else {
                     numPairsSkipped++;
                 }
             }
         }
-        pb += 2;
+        sxyz += 2;
     }
     return pairsOut;
 }
@@ -849,14 +849,14 @@ struct hk1AxisSweepT
 
 template <bool flip, class T, class AABB>
 typename hk1AxisSweepT<T, AABB>::KeyPair* hk1AxisSweepT_scanListPadding2(
-    const AABB& aabb, const AABB* __restrict pa, typename hk1AxisSweepT<T, AABB>::KeyPair* __restrict pairsOut,
+    const AABB& query, const AABB* __restrict sxyz, typename hk1AxisSweepT<T, AABB>::KeyPair* __restrict pairsOut,
     const typename hk1AxisSweepT<T, AABB>::KeyPair* __restrict end, hkPadSpu<int>& numPairsSkipped)
 {
-    hkUint32 maxX = aabb.getMaxX();
-    while (pa[0].getMinX() <= maxX)
+    hkUint32 maxX = query.getMaxX();
+    while (sxyz[0].getMinX() <= maxX)
     {
-        hkUint64 ov0 = aabb.yzDisjoint(pa[0]);
-        hkUint64 ov1 = aabb.yzDisjoint(pa[1]);
+        hkUint64 ov0 = query.yzDisjoint(sxyz[0]);
+        hkUint64 ov1 = query.yzDisjoint(sxyz[1]);
         if (!(ov0 & ov1))
         {
             if (!ov0)
@@ -865,13 +865,13 @@ typename hk1AxisSweepT<T, AABB>::KeyPair* hk1AxisSweepT_scanListPadding2(
                 {
                     if (flip)
                     {
-                        pairsOut->m_keyA = pa[0].getKey();
-                        pairsOut->m_keyB = aabb.getKey();
+                        pairsOut->m_keyA = sxyz[0].getKey();
+                        pairsOut->m_keyB = query.getKey();
                     }
                     else
                     {
-                        pairsOut->m_keyA = aabb.getKey();
-                        pairsOut->m_keyB = pa[0].getKey();
+                        pairsOut->m_keyA = query.getKey();
+                        pairsOut->m_keyB = sxyz[0].getKey();
                     }
                     pairsOut++;
                 }
@@ -880,19 +880,19 @@ typename hk1AxisSweepT<T, AABB>::KeyPair* hk1AxisSweepT_scanListPadding2(
                     ++numPairsSkipped;
                 }
             }
-            if (!ov1 && pa[1].getMinX() <= maxX)
+            if (!ov1 && sxyz[1].getMinX() <= maxX)
             {
                 if (pairsOut < end)
                 {
                     if (flip)
                     {
-                        pairsOut->m_keyA = pa[1].getKey();
-                        pairsOut->m_keyB = aabb.getKey();
+                        pairsOut->m_keyA = sxyz[1].getKey();
+                        pairsOut->m_keyB = query.getKey();
                     }
                     else
                     {
-                        pairsOut->m_keyA = aabb.getKey();
-                        pairsOut->m_keyB = pa[1].getKey();
+                        pairsOut->m_keyA = query.getKey();
+                        pairsOut->m_keyB = sxyz[1].getKey();
                     }
                     pairsOut++;
                 }
@@ -902,7 +902,7 @@ typename hk1AxisSweepT<T, AABB>::KeyPair* hk1AxisSweepT_scanListPadding2(
                 }
             }
         }
-        pa += 2;
+        sxyz += 2;
     }
     return pairsOut;
 }
@@ -1012,37 +1012,37 @@ static __forceinline uint64_t yzDisjoint(const hkAabb16& a, const hkAabb16& b) {
 // 2-way unrolled 1-axis sweep scan against hkAabb16 list emitting 32-bit key pairs.
 // src: PC_PDB_2019 0x1419e3850
 KeyPair* hk1AxisSweepT_scanListPadding2(
-    const hkAabb16& pa,
-    const hkAabb16* __restrict pb,
+    const hkAabb16& query,
+    const hkAabb16* __restrict sxyz,
     KeyPair* __restrict pairsOut,
-    const KeyPair* __restrict pairsEnd,
+    const KeyPair* __restrict end,
     int& numPairsSkipped)
 {
-    uint32_t maxX = pa.m_max[0];
-    while (pb[0].m_min[0] <= maxX) {
-        uint64_t t0 = yzDisjoint(pa, pb[0]);
-        uint64_t t1 = yzDisjoint(pa, pb[1]);
+    uint32_t maxX = query.m_max[0];
+    while (sxyz[0].m_min[0] <= maxX) {
+        uint64_t t0 = yzDisjoint(query, sxyz[0]);
+        uint64_t t1 = yzDisjoint(query, sxyz[1]);
         if ((t0 & t1) == 0) {
             if (t0 == 0) {
-                if (pairsOut < pairsEnd) {
-                    pairsOut->m_keyA = getKey(pa);
-                    pairsOut->m_keyB = getKey(pb[0]);
+                if (pairsOut < end) {
+                    pairsOut->m_keyA = getKey(query);
+                    pairsOut->m_keyB = getKey(sxyz[0]);
                     pairsOut++;
                 } else {
                     numPairsSkipped++;
                 }
             }
-            if (t1 == 0 && pb[1].m_min[0] <= maxX) {
-                if (pairsOut < pairsEnd) {
-                    pairsOut->m_keyA = getKey(pa);
-                    pairsOut->m_keyB = getKey(pb[1]);
+            if (t1 == 0 && sxyz[1].m_min[0] <= maxX) {
+                if (pairsOut < end) {
+                    pairsOut->m_keyA = getKey(query);
+                    pairsOut->m_keyB = getKey(sxyz[1]);
                     pairsOut++;
                 } else {
                     numPairsSkipped++;
                 }
             }
         }
-        pb += 2;
+        sxyz += 2;
     }
     return pairsOut;
 }
@@ -1068,37 +1068,37 @@ static __forceinline uint64_t yzDisjoint(const hkAabb24_16_24_WithKey& a, const 
 // 2-way unrolled 1-axis sweep scan against hkAabb24_16_24_WithKey list emitting 32-bit key pairs.
 // src: PC_PDB_2019 0x1419e3960
 KeyPair* hk1AxisSweepT_scanListPadding2(
-    const hkAabb24_16_24_WithKey& pa,
-    const hkAabb24_16_24_WithKey* __restrict pb,
+    const hkAabb24_16_24_WithKey& query,
+    const hkAabb24_16_24_WithKey* __restrict sxyz,
     KeyPair* __restrict pairsOut,
-    const KeyPair* __restrict pairsEnd,
+    const KeyPair* __restrict end,
     int& numPairsSkipped)
 {
-    uint32_t maxX = pa.m_max[1];
-    while (pb[0].m_min[1] <= maxX) {
-        uint64_t t0 = yzDisjoint(pa, pb[0]);
-        uint64_t t1 = yzDisjoint(pa, pb[1]);
+    uint32_t maxX = query.m_max[1];
+    while (sxyz[0].m_min[1] <= maxX) {
+        uint64_t t0 = yzDisjoint(query, sxyz[0]);
+        uint64_t t1 = yzDisjoint(query, sxyz[1]);
         if ((t0 & t1) == 0) {
             if (t0 == 0) {
-                if (pairsOut < pairsEnd) {
-                    pairsOut->m_keyA = pa.m_key;
-                    pairsOut->m_keyB = pb[0].m_key;
+                if (pairsOut < end) {
+                    pairsOut->m_keyA = query.m_key;
+                    pairsOut->m_keyB = sxyz[0].m_key;
                     pairsOut++;
                 } else {
                     numPairsSkipped++;
                 }
             }
-            if (t1 == 0 && pb[1].m_min[1] <= maxX) {
-                if (pairsOut < pairsEnd) {
-                    pairsOut->m_keyA = pa.m_key;
-                    pairsOut->m_keyB = pb[1].m_key;
+            if (t1 == 0 && sxyz[1].m_min[1] <= maxX) {
+                if (pairsOut < end) {
+                    pairsOut->m_keyA = query.m_key;
+                    pairsOut->m_keyB = sxyz[1].m_key;
                     pairsOut++;
                 } else {
                     numPairsSkipped++;
                 }
             }
         }
-        pb += 2;
+        sxyz += 2;
     }
     return pairsOut;
 }
@@ -1665,18 +1665,18 @@ struct ItemArray {
 };
 
 // Builds an array of count items in a block from the heap and returns it.
-ItemArray* hkArray_hkRadixSort_SortData16_hkContainerHeapAllocator_ctor(ItemArray* array, int count)
+ItemArray* hkArray_hkRadixSort_SortData16_hkContainerHeapAllocator_ctor(ItemArray* array, int n)
 {
     array->data = 0;
     array->size = 0;
     array->capacityAndFlags = static_cast<int>(ItemArray::kNotOwned);
-    int size = count;
-    uint32_t* block = count != 0
-        ? ItemArray::Allocate(*reinterpret_cast<BufferHeap*>(reinterpret_cast<Allocator*>(&hkContainerHeapAllocator_s_alloc)), count)
+    int size = n;
+    uint32_t* block = n != 0
+        ? ItemArray::Allocate(*reinterpret_cast<BufferHeap*>(reinterpret_cast<Allocator*>(&hkContainerHeapAllocator_s_alloc)), n)
         : 0;
     array->size = size;
     array->data = block;
-    array->capacityAndFlags = count != 0 ? count : static_cast<int>(ItemArray::kNotOwned);
+    array->capacityAndFlags = n != 0 ? n : static_cast<int>(ItemArray::kNotOwned);
     return array;
 }
 }   // namespace ns_hkArray_hkRadixSort_SortData16_hkContainerHeapAllocator_ctor
@@ -1857,10 +1857,10 @@ struct hkArrayBase {
     int m_size;
     int m_capacityAndFlags;
 
-    void _clearAndDeallocate(hkMemoryAllocator& a) {
+    void _clearAndDeallocate(hkMemoryAllocator& alloc) {
         m_size = 0;
         if ((m_capacityAndFlags & 0x80000000) == 0) {
-            a.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
+            alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
         }
         m_data = nullptr;
         m_capacityAndFlags = 0x80000000;
@@ -1892,10 +1892,10 @@ struct hkArrayBase {
     int m_size;
     int m_capacityAndFlags;
 
-    void _clearAndDeallocate(hkMemoryAllocator& a) {
+    void _clearAndDeallocate(hkMemoryAllocator& alloc) {
         m_size = 0;
         if ((m_capacityAndFlags & 0x80000000) == 0) {
-            a.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
+            alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
         }
         m_data = nullptr;
         m_capacityAndFlags = 0x80000000;
@@ -2037,13 +2037,13 @@ int collide(
     int numA,
     KeyPair* __restrict pairsOut,
     int maxNumPairs,
-    int& numPairsSkipped)
+    int& numPairsSkippedOut)
 {
     const KeyPair* pairsEnd = pairsOut + maxNumPairs;
-    numPairsSkipped = 0;
+    numPairsSkippedOut = 0;
     KeyPair* cur = pairsOut;
     for (int i = numA - 1; i > 0; --i, ++pa) {
-        cur = scanList(*pa, pa + 1, cur, pairsEnd, numPairsSkipped);
+        cur = scanList(*pa, pa + 1, cur, pairsEnd, numPairsSkippedOut);
     }
     return static_cast<int>(cur - pairsOut);
 }
@@ -2374,13 +2374,13 @@ int collide(
     int numA,
     KeyPair* __restrict pairsOut,
     int maxNumPairs,
-    int& numPairsSkipped)
+    int& numPairsSkippedOut)
 {
     const KeyPair* pairsEnd = pairsOut + maxNumPairs;
-    numPairsSkipped = 0;
+    numPairsSkippedOut = 0;
     KeyPair* cur = pairsOut;
     for (int i = numA - 1; i > 0; --i, ++pa) {
-        cur = scanList(*pa, pa + 1, cur, pairsEnd, numPairsSkipped);
+        cur = scanList(*pa, pa + 1, cur, pairsEnd, numPairsSkippedOut);
     }
     return static_cast<int>(cur - pairsOut);
 }
@@ -2735,13 +2735,13 @@ struct hk1AxisSweepT {
 };
 
 // src: PC_PDB_2019 0x1419e5d50
-int32_t hk1AxisSweepT::collide(const hkAabb* pa, int32_t numA, KeyPair* __restrict pairsOut, int32_t maxNumPairs, hkPadSpu& numPairsSkipped) {
+int32_t hk1AxisSweepT::collide(const hkAabb* pa, int32_t numA, KeyPair* __restrict pairsOut, int32_t maxNumPairs, hkPadSpu& numPairsSkippedOut) {
     KeyPair* endPair = pairsOut + maxNumPairs;
-    numPairsSkipped.m_storage = 0;
+    numPairsSkippedOut.m_storage = 0;
     KeyPair* currentPair = pairsOut;
 
     for (int32_t i = numA - 1; i > 0; --i, ++pa) {
-        currentPair = scanList(*pa, pa + 1, currentPair, endPair, numPairsSkipped);
+        currentPair = scanList(*pa, pa + 1, currentPair, endPair, numPairsSkippedOut);
     }
     return (int32_t)(currentPair - pairsOut);
 }
@@ -2937,13 +2937,13 @@ struct hk1AxisSweepT {
 };
 
 // src: PC_PDB_2019 0x1419e6080
-int32_t hk1AxisSweepT::collide(const hkAabb* pa, int32_t numA, KeyPair* __restrict pairsOut, int32_t maxNumPairs, hkPadSpu& numPairsSkipped) {
+int32_t hk1AxisSweepT::collide(const hkAabb* pa, int32_t numA, KeyPair* __restrict pairsOut, int32_t maxNumPairs, hkPadSpu& numPairsSkippedOut) {
     KeyPair* endPair = pairsOut + maxNumPairs;
-    numPairsSkipped.m_storage = 0;
+    numPairsSkippedOut.m_storage = 0;
     KeyPair* currentPair = pairsOut;
 
     for (int32_t i = numA - 1; i > 0; --i, ++pa) {
-        currentPair = scanList(*pa, pa + 1, currentPair, endPair, numPairsSkipped);
+        currentPair = scanList(*pa, pa + 1, currentPair, endPair, numPairsSkippedOut);
     }
     return (int32_t)(currentPair - pairsOut);
 }
@@ -3647,10 +3647,10 @@ public:
 // src: PC_PDB_2019 0x1419e7790
 template <>
 void hk1AxisSweepT<unsigned short, hkAabb16>::sortAabbs(hkAabb16* aabbs, int size,
-    hkArray<hkRadixSort::SortData16, hkContainerHeapAllocator>& sortArray,
-    hkArray<hkAabb16, hkContainerHeapAllocator>& sortedAabbs)
+    hkArray<hkRadixSort::SortData16, hkContainerHeapAllocator>& sortBuffer,
+    hkArray<hkAabb16, hkContainerHeapAllocator>& tempAabbs)
 {
-    hkRadixSort::SortData16* sortData = sortArray.begin();
+    hkRadixSort::SortData16* sortData = sortBuffer.begin();
     int size4 = (size + 3) & ~3;
     {
         for (int i = 0; i < size4; i++)
@@ -3664,10 +3664,10 @@ void hk1AxisSweepT<unsigned short, hkAabb16>::sortAabbs(hkAabb16* aabbs, int siz
             sortData[i].m_key = 0xffff;
         }
     }
-    hkRadixSort::sort16(sortData, size4, sortArray.begin() + size4);
+    hkRadixSort::sort16(sortData, size4, sortBuffer.begin() + size4);
     for (int i = 0; i < size; i++)
-        sortedAabbs[i] = aabbs[sortData[i].m_userData];
-    hkString::memCpy16(aabbs, sortedAabbs.begin(), size);
+        tempAabbs[i] = aabbs[sortData[i].m_userData];
+    hkString::memCpy16(aabbs, tempAabbs.begin(), size);
 }
 }   // namespace ns_hk1AxisSweepT_unsigned_short_hkAabb16_sortAabbs_hkArray
 

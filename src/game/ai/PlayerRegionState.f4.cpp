@@ -570,14 +570,14 @@ extern void BSTArray_ForEach_TESRegion(void* sub, ArgPair* pair);
 uint8_t LocalFn(Obj0f01c70* self) {
     uint32_t tmp;
     TESRegionPoint_ctor_NiPoint3(&tmp);
-    ArgPair pair;
-    pair.ptr = &tmp;
-    pair.flag = 0;
+    ArgPair isectTest;
+    isectTest.ptr = &tmp;
+    isectTest.flag = 0;
     uint8_t res;
     {
         ScopedReadLock guard(&self->lock68);
-        BSTArray_ForEach_TESRegion(self->sub30, &pair);
-        res = pair.flag;
+        BSTArray_ForEach_TESRegion(self->sub30, &isectTest);
+        res = isectTest.flag;
         self->b61 = res;
     }
     return res;
@@ -622,16 +622,16 @@ struct PlayerRegionState
     void SaveGame(BGSSaveFormBuffer* arg);
 };
 
-void PlayerRegionState::SaveGame(BGSSaveFormBuffer* arg)
+void PlayerRegionState::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 {
     ScopedLock lock((void*)&MyDataLock);
 
-    BGSSaveGameBuffer_SaveFormID_TESForm(arg, MyData_pLastKnownWeatherRegion, 0);
+    BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, MyData_pLastKnownWeatherRegion, 0);
 
     TESRegion* object = MyData_pLastKnownWeatherRegion;
     if (object != 0)
         object = object->pCurrentWeather;
-    BGSSaveGameBuffer_SaveFormID_TESForm(arg, object, 0);
+    BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, object, 0);
 }
 }   // namespace ns_PlayerRegionState_SaveGame
 
@@ -643,5 +643,5 @@ TESForm* TESForm_GetFormByNumericID(unsigned);
 struct BGSLoadFormBuffer{void BGSLoadGameBuffer_LoadFormID(unsigned*);};
 template<class T>T* ReadForm(BGSLoadFormBuffer* b){unsigned id=0;b->BGSLoadGameBuffer_LoadFormID(&id);return dynamic_cast<T*>(TESForm_GetFormByNumericID(id));}
 struct PlayerRegionState{char fields[0x48];TESRegion* region;char rest50[0x18];BSSpinLock lock;void PlayerRegionState_LoadGame(BGSLoadFormBuffer*);};
-void PlayerRegionState::PlayerRegionState_LoadGame(BGSLoadFormBuffer* b){Guard guard(&lock);region=ReadForm<TESRegion>(b);TESWeather* weather=ReadForm<TESWeather>(b);if(region&&weather)region->SetCurrentWeather(weather);}
+void PlayerRegionState::PlayerRegionState_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer){Guard guard(&lock);region=ReadForm<TESRegion>(apLoadGameBuffer);TESWeather* weather=ReadForm<TESWeather>(apLoadGameBuffer);if(region&&weather)region->SetCurrentWeather(weather);}
 }   // namespace ns_PlayerRegionState_LoadGame

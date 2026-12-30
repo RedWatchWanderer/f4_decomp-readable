@@ -38,7 +38,7 @@ struct Obj {
 
 // Allocates a property under guarded TLS mode and attaches it to the target object.
 // src: RTTI
-void* CreateGuardedProperty(void* self, void* arg) {
+void* CreateGuardedProperty(void* self, void* kCloning) {
     Tls guard(0x74);
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -50,7 +50,7 @@ void* CreateGuardedProperty(void* self, void* arg) {
     } else {
         obj = 0;
     }
-    NiBlendInterpolator_CopyMembers(self, obj, arg);
+    NiBlendInterpolator_CopyMembers(self, obj, kCloning);
     return obj;
 }
 }   // namespace ns_NiBlendTransformInterpolator_CreateClone
@@ -187,16 +187,16 @@ bool NiBlendTransformInterpolator_BlendValues(NiBlendTransformInterpolator* inte
 
 // src: modding community (NiInterpolator::Update, slot 40, overridden by NiBlendTransformInterpolator) and RTTI. One interpolator
 // stores its value directly; several are weighted and blended; the time is remembered either way.
-bool Update(NiBlendTransformInterpolator* interpolator, float time, NiObjectNET* target, NiQuatTransform& value)
+bool Update(NiBlendTransformInterpolator* interpolator, float fTime, NiObjectNET* pkInterpTarget, NiQuatTransform& kValue)
 {
     bool result = false;
     if (interpolator->m_ucInterpCount == 1) {
-        result = NiBlendTransformInterpolator_StoreSingleValue(interpolator, time, target, value);
+        result = NiBlendTransformInterpolator_StoreSingleValue(interpolator, fTime, pkInterpTarget, kValue);
     } else if (interpolator->m_ucInterpCount > 0) {
         NiBlendInterpolator_ComputeNormalizedWeights(interpolator);
-        result = NiBlendTransformInterpolator_BlendValues(interpolator, time, target, value);
+        result = NiBlendTransformInterpolator_BlendValues(interpolator, fTime, pkInterpTarget, kValue);
     }
-    interpolator->m_fLastTime = time;
+    interpolator->m_fLastTime = fTime;
     return result;
 }
 }   // namespace ns_NiBlendTransformInterpolator_Update_NiQuatTransform
@@ -394,9 +394,9 @@ public:
 };
 
 // src: PC_PDB_2019 0x141c25080
-bool NiBlendTransformInterpolator::Update(float fTime, NiObjectNET* pkInterpTarget, NiPoint3& kValue)
+bool NiBlendTransformInterpolator::Update(float fTime, NiObjectNET* pkInterpTarget, NiPoint3& fValue)
 {
-    return NiInterpolator::Update(fTime, pkInterpTarget, kValue.x);
+    return NiInterpolator::Update(fTime, pkInterpTarget, fValue.x);
 }
 }   // namespace ns_NiBlendTransformInterpolator_Update
 

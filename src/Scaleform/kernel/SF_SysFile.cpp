@@ -813,9 +813,9 @@ struct SysFile {
 
 // Loads the object; with flag 0x20 the result is wrapped in a 0x38-byte holder. On failure an empty
 // placeholder is stored and false returned.
-bool SysFile::Open(void* source, int flags, int mode)
+bool SysFile::Open(void* path, int flags, int mode)
 {
-    Set(Scaleform_FileFILEOpen(source, flags, mode));
+    Set(Scaleform_FileFILEOpen(path, flags, mode));
     if (pFile && pFile->IsValid()) {
         if (flags & 0x20) {
             void* memory = Scaleform_Memory_pGlobalHeap->Alloc(0x38, 0);

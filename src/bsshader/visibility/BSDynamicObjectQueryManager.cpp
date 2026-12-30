@@ -395,15 +395,15 @@ extern void* BSDynamicObjectQueryManager_pUmbraShadowCullerExt;
 void BSDynamicObjectQueryManager_ExecuteQueries_Umbra_OcclusionBuffer(void*, void*);
 void BSDynamicObjectQueryManager_ExecuteQueries_Umbra_ShadowCullerExt(void*, void*);
 
-void BSDynamicObjectQueryManager_JobFunc(void* apArg1)
+void BSDynamicObjectQueryManager_JobFunc(void* apData)
 {
-    BSDynamicObjectQueryManager_pJobDataTLS = apArg1;
+    BSDynamicObjectQueryManager_pJobDataTLS = apData;
     if (BSDynamicObjectQueryManager_pUmbraOcclusionBuffer != 0)
     {
-        BSDynamicObjectQueryManager_ExecuteQueries_Umbra_OcclusionBuffer(apArg1, BSDynamicObjectQueryManager_pUmbraOcclusionBuffer);
+        BSDynamicObjectQueryManager_ExecuteQueries_Umbra_OcclusionBuffer(apData, BSDynamicObjectQueryManager_pUmbraOcclusionBuffer);
         return;
     }
-    BSDynamicObjectQueryManager_ExecuteQueries_Umbra_ShadowCullerExt(apArg1, BSDynamicObjectQueryManager_pUmbraShadowCullerExt);
+    BSDynamicObjectQueryManager_ExecuteQueries_Umbra_ShadowCullerExt(apData, BSDynamicObjectQueryManager_pUmbraShadowCullerExt);
 }
 }   // namespace ns_BSDynamicObjectQueryManager_JobFunc
 
@@ -545,9 +545,9 @@ struct Pair {
 void BSLight_AddFadeNode(void* first, void* second);
 
 // Calls BSLight_AddFadeNode with the pair and answers 1.
-uint32_t BSDynamicObjectQueryManager_lambda_2672f6ee_operator_call(void* unused, Pair* pair)
+uint32_t BSDynamicObjectQueryManager_lambda_2672f6ee_operator_call(void* unused, Pair* arAddFadeNodeToLightTask)
 {
-    BSLight_AddFadeNode(pair->first, pair->second);
+    BSLight_AddFadeNode(arAddFadeNodeToLightTask->first, arAddFadeNodeToLightTask->second);
     return 1;
 }
 }   // namespace ns_BSDynamicObjectQueryManager_lambda_2672f6ee_operator_call
@@ -562,9 +562,9 @@ struct AddFadeNodeToLightTask {
 
 void BSLight_AddFadeNode(void* a, void* b);
 
-int BSDynamicObjectQueryManager_lambda_2672f6ee_helper_func_cdecl(AddFadeNodeToLightTask* p)
+int BSDynamicObjectQueryManager_lambda_2672f6ee_helper_func_cdecl(AddFadeNodeToLightTask* arAddFadeNodeToLightTask)
 {
-    BSLight_AddFadeNode(p->first, p->second);
+    BSLight_AddFadeNode(arAddFadeNodeToLightTask->first, arAddFadeNodeToLightTask->second);
     return 1;
 }
 }   // namespace ns_BSDynamicObjectQueryManager_lambda_2672f6ee_helper_func_cdecl
@@ -631,9 +631,9 @@ struct Inner {
 void BSShaderPropertyLightData_RemoveFencedLights(void* member, Inner* inner);
 
 // Calls BSShaderPropertyLightData_RemoveFencedLights for the object the second argument points to; answers 1.
-uint32_t BSDynamicObjectQueryManager_lambda_3f31a65d_operator_call(void* unused, Inner** holder)
+uint32_t BSDynamicObjectQueryManager_lambda_3f31a65d_operator_call(void* unused, Inner** arRemoveFencedLightsTask)
 {
-    Inner* inner = *holder;
+    Inner* inner = *arRemoveFencedLightsTask;
     BSShaderPropertyLightData_RemoveFencedLights(inner->member, inner);
     return 1;
 }
@@ -652,9 +652,9 @@ struct RemoveFencedLightsTask
 
 void BSShaderPropertyLightData_RemoveFencedLights(void*, BSFadeNode*);
 
-unsigned int BSDynamicObjectQueryManager_lambda_3f31a65d_helper_func_cdecl(RemoveFencedLightsTask* apThis)
+unsigned int BSDynamicObjectQueryManager_lambda_3f31a65d_helper_func_cdecl(RemoveFencedLightsTask* arRemoveFencedLightsTask)
 {
-	BSShaderPropertyLightData_RemoveFencedLights(&apThis->p0->kLightData, apThis->p0);
+	BSShaderPropertyLightData_RemoveFencedLights(&arRemoveFencedLightsTask->p0->kLightData, arRemoveFencedLightsTask->p0);
 	return 1;
 }
 }   // namespace ns_BSDynamicObjectQueryManager_lambda_3f31a65d_helper_func_cdecl
@@ -935,17 +935,17 @@ extern Unknown_Record* BSDynamicObjectQueryManager_QueriesA_pBuffer;
 extern uint32_t BSDynamicObjectQueryManager_QueriesA_iSize;
 
 // Gathers the pairs of every record into the list and, when an array is given, their triples into the array.
-void BSDynamicObjectQueryManager_ApplyQueryOutput(Unknown_List* list, Unknown_Array* array)
+void BSDynamicObjectQueryManager_ApplyQueryOutput(Unknown_List* arDynamicObjectSet, Unknown_Array* apDynamicBoundsA)
 {
     for (uint32_t i = 0; i < BSDynamicObjectQueryManager_QueriesA_iSize; ++i) {
         Unknown_Record* record = &BSDynamicObjectQueryManager_QueriesA_pBuffer[i];
         Unknown_Source* source = record->source;
         for (uint32_t j = 0; j < record->pairCount; ++j) {
-            list->Push(source->pairs[record->pairStart + j]);
+            arDynamicObjectSet->Push(source->pairs[record->pairStart + j]);
         }
-        if (array) {
+        if (apDynamicBoundsA) {
             for (uint32_t j = 0; j < record->tripleCount; ++j) {
-                array->Push(source->triples[record->tripleStart + j]);
+                apDynamicBoundsA->Push(source->triples[record->tripleStart + j]);
             }
         }
     }
@@ -1046,11 +1046,11 @@ struct Object {
 void** BSTObjectArena_Reserve_RemoveFencedLightsTask(Object* object);
 
 // Adds a slot (BSTObjectArena_Reserve_RemoveFencedLightsTask), stores the value in it and returns its index.
-int32_t BSTObjectArena_Add_RemoveFencedLightsTask(Object* object, void* value)
+int32_t BSTObjectArena_Add_RemoveFencedLightsTask(Object* object, void* aP0)
 {
     void** slot = BSTObjectArena_Reserve_RemoveFencedLightsTask(object);
     if (slot) {
-        *slot = value;
+        *slot = aP0;
     }
     return object->count - 1;
 }
@@ -1065,12 +1065,12 @@ struct Cls {
     uint32_t count;
 };
 
-extern "C" uint32_t BSTObjectArena_Add_AddFadeNodeToLightTask(Cls* self, void* a, void* b)
+extern "C" uint32_t BSTObjectArena_Add_AddFadeNodeToLightTask(Cls* self, void* aP0, void* aP1)
 {
     void* p = BSTObjectArena_Reserve_AddFadeNodeToLightTask(self);
     if (p != nullptr) {
-        *reinterpret_cast<void**>(p) = a;
-        *reinterpret_cast<void**>(static_cast<uint8_t*>(p) + 8) = b;
+        *reinterpret_cast<void**>(p) = aP0;
+        *reinterpret_cast<void**>(static_cast<uint8_t*>(p) + 8) = aP1;
     }
     return self->count - 1;
 }
@@ -1528,9 +1528,9 @@ int BSTObjectArena_ForEach_AddFadeNodeToLightTask(ChunkedQueue* queue)
 namespace ns_BSTSetBase_ForEach_lambda_d6a3a9f1 {
 void BSTScatterTableBase_ForEachImpl_lambda_d6a3a9f1(void* self, void** value);
 
-void BSTSetBase_ForEach_NiAVObject(void* self, void* value)
+void BSTSetBase_ForEach_NiAVObject(void* self, void* arFunctor)
 {
-    void* saved = value;
+    void* saved = arFunctor;
     BSTScatterTableBase_ForEachImpl_lambda_d6a3a9f1((uint8_t*)self + 8, &saved);
 }
 }   // namespace ns_BSTSetBase_ForEach_lambda_d6a3a9f1
@@ -2133,12 +2133,12 @@ struct ScrapEntryArray : BSScrapArrayAllocator, BSTArrayBase
     uint32_t BSTArray_BSDynamicObjectQueryManager_QueryData_BSScrapArrayAllocator_Add(const QueryData& item);
 };
 
-uint32_t ScrapEntryArray::BSTArray_BSDynamicObjectQueryManager_QueryData_BSScrapArrayAllocator_Add(const QueryData& item)
+uint32_t ScrapEntryArray::BSTArray_BSDynamicObjectQueryManager_QueryData_BSScrapArrayAllocator_Add(const QueryData& amValue)
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
     uint32_t index = AddUninitialized(functor, currentCapacity, sizeof(QueryData));
-    new (static_cast<QueryData*>(data) + index) QueryData(item);
+    new (static_cast<QueryData*>(data) + index) QueryData(amValue);
     return index;
 }
 }   // namespace ns_BSTArray_BSDynamicObjectQueryManager_QueryData_BSScrapArrayAllocator_Add
@@ -2172,10 +2172,10 @@ struct BSPreCulledObjects_ObjectRecordArray : BSTArrayHeapAllocator, BSTArrayBas
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSPreCulledObjects_ObjectRecordArray::Clear(bool freeMemory)
+void BSPreCulledObjects_ObjectRecordArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -2198,10 +2198,10 @@ public:
     void SetCurrentCamera(bool enable);
 };
 
-void NiCamera::SetCurrentCamera(bool enable)
+void NiCamera::SetCurrentCamera(bool abFreeMemory)
 {
     if (unk08) {
-        if (enable) {
+        if (abFreeMemory) {
             BSScrapArrayAllocator_Deallocate(this);
         }
         *((uint32_t*)this + 6) = 0;
@@ -2219,10 +2219,10 @@ struct Umbra_Vector3Array : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void Umbra_Vector3Array::Clear(bool freeMemory)
+void Umbra_Vector3Array::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -2259,7 +2259,7 @@ struct ChunkQueue {
 extern "C" void __fastcall BSTObjectArenaHeapAlloc_Deallocate(ChunkQueue* q, Page* page);
 
 // Drains remaining items and releases or recycles queued pages.
-void ChunkQueue::Clear(bool freeChunks) {
+void ChunkQueue::Clear(bool abFreeMemory) {
     while (count != 0) {
         ++tailEnd;
         if (tailEnd >= head->items + 512) {
@@ -2272,7 +2272,7 @@ void ChunkQueue::Clear(bool freeChunks) {
             } else {
                 tailEnd = (Item*)nxt;
             }
-            if (freeChunks) {
+            if (abFreeMemory) {
                 BSTObjectArenaHeapAlloc_Deallocate(this, head);
             } else {
                 head->next = freeList;
@@ -2292,7 +2292,7 @@ void ChunkQueue::Clear(bool freeChunks) {
         } else {
             tailEnd = (Item*)nxt;
         }
-        if (freeChunks) {
+        if (abFreeMemory) {
             BSTObjectArenaHeapAlloc_Deallocate(this, head);
         } else {
             head->next = freeList;
@@ -2304,7 +2304,7 @@ void ChunkQueue::Clear(bool freeChunks) {
     headPtr = NULL;
     tailEnd = NULL;
     tailNext = &head;
-    if (freeChunks) {
+    if (abFreeMemory) {
         while (freeList) {
             Page* nxt = freeList->next;
             BSTObjectArenaHeapAlloc_Deallocate(this, freeList);
@@ -2343,7 +2343,7 @@ struct ChunkQueue {
 extern "C" void __fastcall BSTObjectArenaHeapAlloc_Deallocate(ChunkQueue* q, Page* page);
 
 // Drains remaining items and releases or recycles queued pages.
-void ChunkQueue::Clear(bool freeChunks) {
+void ChunkQueue::Clear(bool abFreeMemory) {
     while (count != 0) {
         ++tailEnd;
         if (tailEnd >= head->items + 512) {
@@ -2356,7 +2356,7 @@ void ChunkQueue::Clear(bool freeChunks) {
             } else {
                 tailEnd = (Item*)nxt;
             }
-            if (freeChunks) {
+            if (abFreeMemory) {
                 BSTObjectArenaHeapAlloc_Deallocate(this, head);
             } else {
                 head->next = freeList;
@@ -2376,7 +2376,7 @@ void ChunkQueue::Clear(bool freeChunks) {
         } else {
             tailEnd = (Item*)nxt;
         }
-        if (freeChunks) {
+        if (abFreeMemory) {
             BSTObjectArenaHeapAlloc_Deallocate(this, head);
         } else {
             head->next = freeList;
@@ -2388,7 +2388,7 @@ void ChunkQueue::Clear(bool freeChunks) {
     headPtr = NULL;
     tailEnd = NULL;
     tailNext = &head;
-    if (freeChunks) {
+    if (abFreeMemory) {
         while (freeList) {
             Page* nxt = freeList->next;
             BSTObjectArenaHeapAlloc_Deallocate(this, freeList);
@@ -2422,9 +2422,9 @@ struct ChunkQueue {
 };
 
 // src: reasoned name
-void PopFrontPage(ChunkQueue* q, bool freePages)
+void PopFrontPage(ChunkQueue* q, bool abFreeMemory)
 {
-    unsigned char take = freePages;
+    unsigned char take = abFreeMemory;
     q->curItem += 1;
     Page* cur = q->head;
     Item* pageEnd = cur->items + 512;
@@ -2474,9 +2474,9 @@ struct ChunkQueue {
 };
 
 // src: reasoned name
-void PopFrontPage(ChunkQueue* q, bool freePages)
+void PopFrontPage(ChunkQueue* q, bool abFreeMemory)
 {
-    unsigned char take = freePages;
+    unsigned char take = abFreeMemory;
     q->curItem += 1;
     Page* cur = q->head;
     uint64_t* pageEnd = cur->items + 512;
@@ -2739,7 +2739,7 @@ struct PageList
 void BSTObjectArenaHeapAlloc_Deallocate(PageList* list, PageNode* page);
 
 // Advances past the current page; the page is freed or kept on the recycled list.
-void PageList::BSTObjectArena_RemoveHeadPage_AddFadeNodeToLightTask(bool releasePage)
+void PageList::BSTObjectArena_RemoveHeadPage_AddFadeNodeToLightTask(bool abFreeMemory)
 {
     PageNode* page = current;
     PageNode* next = page->next;
@@ -2756,7 +2756,7 @@ void PageList::BSTObjectArena_RemoveHeadPage_AddFadeNodeToLightTask(bool release
         readPage = next;
     }
 
-    if (releasePage)
+    if (abFreeMemory)
     {
         BSTObjectArenaHeapAlloc_Deallocate(this, page);
         current = next;
@@ -2793,7 +2793,7 @@ struct PageList
 
 void BSTObjectArenaHeapAlloc_Deallocate(PageList* list, Page* page);
 
-void PageList::BSTObjectArena_RemoveHeadPage_RemoveFencedLightsTask(bool release)
+void PageList::BSTObjectArena_RemoveHeadPage_RemoveFencedLightsTask(bool abFreeMemory)
 {
     Page* page = head;
     Page* next = page->next;
@@ -2808,7 +2808,7 @@ void PageList::BSTObjectArena_RemoveHeadPage_RemoveFencedLightsTask(bool release
     {
         cursor = next;
     }
-    if (release)
+    if (abFreeMemory)
     {
         BSTObjectArenaHeapAlloc_Deallocate(this, page);
         head = next;
@@ -3053,11 +3053,11 @@ struct BSPreCulledObjects_ObjectRecordArray : BSTArrayHeapAllocator, BSTArrayBas
 };
 
 // Grows or shrinks the block to room for newSize items.
-void BSPreCulledObjects_ObjectRecordArray::SetAllocSize(uint32_t newSize)
+void BSPreCulledObjects_ObjectRecordArray::SetAllocSize(uint32_t aiAllocSize)
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    BSTArrayBase_SetAllocSize(*this, allocator, currentCapacity, newSize, 16  /* sizeof(BSPreCulledObjects::ObjectRecord) */);
+    BSTArrayBase_SetAllocSize(*this, allocator, currentCapacity, aiAllocSize, 16  /* sizeof(BSPreCulledObjects::ObjectRecord) */);
 }
 }   // namespace ns_BSTArray_SetAllocSize_BSPreCulledObjects
 
@@ -3075,11 +3075,11 @@ struct BSDynamicObjectQueryManager_QueryDataArrayScrap : BSScrapArrayAllocator, 
 };
 
 // Grows or shrinks the block to room for newSize items.
-void BSDynamicObjectQueryManager_QueryDataArrayScrap::SetAllocSize(uint32_t newSize)
+void BSDynamicObjectQueryManager_QueryDataArrayScrap::SetAllocSize(uint32_t aiAllocSize)
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    BSTArrayBase_SetAllocSize(*this, allocator, currentCapacity, newSize, 40  /* sizeof(BSDynamicObjectQueryManager::QueryData) */);
+    BSTArrayBase_SetAllocSize(*this, allocator, currentCapacity, aiAllocSize, 40  /* sizeof(BSDynamicObjectQueryManager::QueryData) */);
 }
 }   // namespace ns_BSTArray_SetAllocSize_BSDynamicObjectQueryManager
 
@@ -3095,11 +3095,11 @@ struct Umbra_Vector3Array : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Grows or shrinks the block to room for newSize items.
-void Umbra_Vector3Array::SetAllocSize(uint32_t newSize)
+void Umbra_Vector3Array::SetAllocSize(uint32_t aiAllocSize)
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    BSTArrayBase_SetAllocSize(*this, allocator, currentCapacity, newSize, 12  /* sizeof(Umbra::Vector3) */);
+    BSTArrayBase_SetAllocSize(*this, allocator, currentCapacity, aiAllocSize, 12  /* sizeof(Umbra::Vector3) */);
 }
 }   // namespace ns_BSTArray_Umbra_Vector3_BSTArrayHeapAllocator_SetAllocSize
 

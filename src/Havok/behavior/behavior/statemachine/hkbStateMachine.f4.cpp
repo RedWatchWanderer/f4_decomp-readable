@@ -1235,7 +1235,7 @@ bool hkbStateMachine::isValid(const hkbCharacter*, hkStringPtr& errorString) con
         return false;
     }
 
-    hkStringBuf errors;
+    hkStringBuf error;
     for (int stateIndex = 0; stateIndex < m_states.getSize(); ++stateIndex) {
         const StateInfo* state = m_states[stateIndex];
         const TransitionInfoArray* transitions = state->m_transitions;
@@ -1243,12 +1243,12 @@ bool hkbStateMachine::isValid(const hkbCharacter*, hkStringPtr& errorString) con
             for (int transitionIndex = 0; transitionIndex < transitions->m_transitions.getSize(); ++transitionIndex) {
                 const TransitionInfo& transition = transitions->m_transitions[transitionIndex];
                 if (transition.m_eventId == -1 && !transition.m_condition.val()) {
-                    hkStringBuf message("Transition from state ");
-                    message += state->m_name.cString();
-                    message += " to state ";
-                    message += m_states[getStateIndex(transition.m_toStateId)]->m_name.cString();
-                    message += " should have either have a valid event or a condition.\n";
-                    errors += message.cString();
+                    hkStringBuf tempError("Transition from state ");
+                    tempError += state->m_name.cString();
+                    tempError += " to state ";
+                    tempError += m_states[getStateIndex(transition.m_toStateId)]->m_name.cString();
+                    tempError += " should have either have a valid event or a condition.\n";
+                    error += tempError.cString();
                 }
             }
         }
@@ -1259,18 +1259,18 @@ bool hkbStateMachine::isValid(const hkbCharacter*, hkStringPtr& errorString) con
         for (int transitionIndex = 0; transitionIndex < wildcardTransitions->m_transitions.getSize(); ++transitionIndex) {
             const TransitionInfo& transition = wildcardTransitions->m_transitions[transitionIndex];
             if (transition.m_eventId == -1 && !transition.m_condition.val()) {
-                hkStringBuf message("Wildcard transition to state ");
-                message += m_states[getStateIndex(transition.m_toStateId)]->m_name.cString();
-                message += " should have either have a valid event or a condition.\n";
-                errors += message.cString();
+                hkStringBuf tempError("Wildcard transition to state ");
+                tempError += m_states[getStateIndex(transition.m_toStateId)]->m_name.cString();
+                tempError += " should have either have a valid event or a condition.\n";
+                error += tempError.cString();
             }
         }
     }
 
-    if (errors.getLength() == 0) {
+    if (error.getLength() == 0) {
         return true;
     }
-    errorString = errors.cString();
+    errorString = error.cString();
     return false;
 }
 }   // namespace ns_hkbStateMachine_isValid
@@ -1471,12 +1471,12 @@ static_assert(sizeof(hkbStateMachine::ActiveTransitionInfo) == 0x28, "active tra
 static_assert(sizeof(hkbStateMachineInternalState) == 0x68, "state machine snapshot layout");
 
 // src: shared symbol map (hkbStateMachine::getInternalStateUser)
-void hkbStateMachine::getInternalStateUser(const hkbBehaviorGraph& graph, hkReferencedObject& state) const
+void hkbStateMachine::getInternalStateUser(const hkbBehaviorGraph& rootBehavior, hkReferencedObject& _internalState) const
 {
-    hkbStateMachineInternalState& stateMachineState = static_cast<hkbStateMachineInternalState&>(state);
+    hkbStateMachineInternalState& stateMachineState = static_cast<hkbStateMachineInternalState&>(_internalState);
     for (int index = m_activeTransitions.getSize() - 1; index >= 0; --index) {
         hkbTransitionEffect* effect = m_activeTransitions[index].m_transitionEffect;
-        if (graph.isActive(effect)) {
+        if (rootBehavior.isActive(effect)) {
             hkReferencedObject* effectState = effect->createInternalState();
             if (effectState) {
                 effect->getInternalState(*effectState);
@@ -1687,15 +1687,15 @@ public:
 };
 
 // src: shared symbol registry (decorated constructor name)
-hkbStateMachine::StateInfo::StateInfo(const StateInfo& other, const hkLocalArray<hkbStateListener*>& listeners)
-    : hkbBindable(other), m_generator(other.m_generator), m_stateId(other.m_stateId),
-      m_probability(other.m_probability), m_enable(other.m_enable)
+hkbStateMachine::StateInfo::StateInfo(const StateInfo& stateInfo, const hkLocalArray<hkbStateListener*>& clonedListeners)
+    : hkbBindable(stateInfo), m_generator(stateInfo.m_generator), m_stateId(stateInfo.m_stateId),
+      m_probability(stateInfo.m_probability), m_enable(stateInfo.m_enable)
 {
-    m_name.setPointerAligned(other.m_name.cString());
-    m_transitions = other.m_transitions;
-    m_enterNotifyEvents = other.m_enterNotifyEvents;
-    m_exitNotifyEvents = other.m_exitNotifyEvents;
-    m_listeners = listeners;
+    m_name.setPointerAligned(stateInfo.m_name.cString());
+    m_transitions = stateInfo.m_transitions;
+    m_enterNotifyEvents = stateInfo.m_enterNotifyEvents;
+    m_exitNotifyEvents = stateInfo.m_exitNotifyEvents;
+    m_listeners = clonedListeners;
 }
 }   // namespace ns_hkbStateMachine_StateInfo_ctor_hkLocalArray
 
@@ -2249,9 +2249,9 @@ static_assert(sizeof(hkbStateMachine::TransitionInfo) == 0x48, "TransitionInfo l
 static_assert(sizeof(hkbStateMachine::TransitionInfoReference) == 6, "TransitionInfoReference layout");
 
 // src: reasoned from the assigned decorated symbol
-void hkbStateMachine::findValidTransitions(const hkbStateMachine* nestedStateMachine, hkInt16 fromStateIndex, int eventId,
-    int toStateId, bool ignoreEventId, bool ignoreToStateId, bool isLocalWildcard, const hkbContext& context,
-    hkArray<TransitionInfoReference>& validTransitions)
+void hkbStateMachine::findValidTransitions(const hkbStateMachine* currentNestedStateMachine, hkInt16 fromStateIndex, int eventId,
+    int toStateId, bool ignoreEvents, bool ignoreToState, bool fromAnyState, const hkbContext& context,
+    hkArray<TransitionInfoReference>& transitionsOut)
 {
     const TransitionInfoArray* transitionArray =
         fromStateIndex == -1 ? m_wildcardTransitions.val() : m_states[fromStateIndex]->m_transitions.val();
@@ -2263,7 +2263,7 @@ void hkbStateMachine::findValidTransitions(const hkbStateMachine* nestedStateMac
     for (int i = 0; i < transitionArray->m_transitions.getSize(); ++i) {
         const TransitionInfo& transition = transitionArray->m_transitions[i];
         const bool inTriggerInterval = (transitionFlags[i] & TransitionInfo::FLAG_USE_TRIGGER_INTERVAL) != 0;
-        if (!ignoreEventId && transition.m_eventId != eventId) {
+        if (!ignoreEvents && transition.m_eventId != eventId) {
             if (eventId == -1) {
                 continue;
             }
@@ -2275,10 +2275,10 @@ void hkbStateMachine::findValidTransitions(const hkbStateMachine* nestedStateMac
                 continue;
             }
         }
-        if (!ignoreToStateId && transition.m_toStateId != toStateId) {
+        if (!ignoreToState && transition.m_toStateId != toStateId) {
             continue;
         }
-        if (isLocalWildcard &&
+        if (fromAnyState &&
             (transition.m_flags.noneIsSet(TransitionInfo::FLAG_IS_LOCAL_WILDCARD) ||
                 (m_currentStateId == transition.m_toStateId &&
                     transition.m_flags.noneIsSet(TransitionInfo::FLAG_ALLOW_SELF_TRANSITION_BY_TRANSITION_FROM_ANY_STATE)))) {
@@ -2291,7 +2291,7 @@ void hkbStateMachine::findValidTransitions(const hkbStateMachine* nestedStateMac
             continue;
         }
         if (transition.m_flags.anyIsSet(TransitionInfo::FLAG_FROM_NESTED_STATE_ID_IS_VALID) &&
-            (!nestedStateMachine || transition.m_fromNestedStateId != nestedStateMachine->m_currentStateId)) {
+            (!currentNestedStateMachine || transition.m_fromNestedStateId != currentNestedStateMachine->m_currentStateId)) {
             continue;
         }
 
@@ -2306,7 +2306,7 @@ void hkbStateMachine::findValidTransitions(const hkbStateMachine* nestedStateMac
                     transition.m_condition->isTrue(context));
         }
         if (isValid) {
-            TransitionInfoReference& reference = validTransitions.expandOne();
+            TransitionInfoReference& reference = transitionsOut.expandOne();
             reference.m_transitionIndex = static_cast<hkInt16>(i);
             reference.m_fromStateIndex = fromStateIndex;
         }

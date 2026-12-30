@@ -75,12 +75,12 @@ public:
 
 // Dispatches Unsubscribe synchronously via UnsubscribeAsync and flushes the platform request.
 // src: PC_PDB_2019 0x14257f550
-BNetResult BSModsManager::Unsubscribe(const char* apId) {
-    BNetResult eRes = static_cast<BNetResult>(4);
+BNetResult BSModsManager::Unsubscribe(const char* apContentId) {
+    BNetResult eresult = static_cast<BNetResult>(4);
     if (IsReady()) {
-        uint64_t reqId = UnsubscribeAsync(apId, std::bind(&BSModsManager::UnsubscribeSyncCallback, this, std::placeholders::_1, std::placeholders::_2, &eRes));
+        uint64_t reqId = UnsubscribeAsync(apContentId, std::bind(&BSModsManager::UnsubscribeSyncCallback, this, std::placeholders::_1, std::placeholders::_2, &eresult));
         pPlatform->FlushRequest(reqId);
-        return eRes;
+        return eresult;
     }
     return static_cast<BNetResult>(7);
 }

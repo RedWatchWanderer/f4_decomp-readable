@@ -225,40 +225,40 @@ static inline ShaderPass* NewShaderPass() {
     return storage ? ImageSpaceShaderParam_ctor(storage) : 0;
 }
 
-void ImageSpaceEffectBokehDepthOfField_Setup(ImageSpaceEffectBokehDepthOfField* effect, ImageSpaceManager* manager)
+void ImageSpaceEffectBokehDepthOfField_Setup(ImageSpaceEffectBokehDepthOfField* effect, ImageSpaceManager* apManager)
 {
     ImageSpaceEffect_SetEffectCount(effect, 5);
     {
         ShaderPass* pass = NewShaderPass();
-        ImageShader* shader = static_cast<ImageShader*>(manager->pEffectList_m_pBase[89]);
+        ImageShader* shader = static_cast<ImageShader*>(apManager->pEffectList_m_pBase[89]);
         ImageSpaceShaderParam_ResizeConstantGroup(pass, shader->textureCount - 1, shader->targetCount);
         effect->passes.SetAt(0, pass);
         ImageSpaceEffect_SetEffect(effect, 0, *shader, pass, 0);
     }
     {
         ShaderPass* pass = NewShaderPass();
-        ImageShader* shader = static_cast<ImageShader*>(manager->pEffectList_m_pBase[90]);
+        ImageShader* shader = static_cast<ImageShader*>(apManager->pEffectList_m_pBase[90]);
         ImageSpaceShaderParam_ResizeConstantGroup(pass, shader->textureCount - 1, shader->targetCount);
         effect->passes.SetAt(1, pass);
         ImageSpaceEffect_SetEffect(effect, 1, *shader, pass, 0);
     }
     {
         ShaderPass* pass = NewShaderPass();
-        ImageShader* shader = static_cast<ImageShader*>(manager->pEffectList_m_pBase[91]);
+        ImageShader* shader = static_cast<ImageShader*>(apManager->pEffectList_m_pBase[91]);
         ImageSpaceShaderParam_ResizeConstantGroup(pass, shader->textureCount - 1, shader->targetCount);
         effect->passes.SetAt(2, pass);
         ImageSpaceEffect_SetEffect(effect, 2, *shader, pass, 0);
     }
     {
         ShaderPass* pass = NewShaderPass();
-        ImageShader* shader = static_cast<ImageShader*>(manager->pEffectList_m_pBase[92]);
+        ImageShader* shader = static_cast<ImageShader*>(apManager->pEffectList_m_pBase[92]);
         ImageSpaceShaderParam_ResizeConstantGroup(pass, shader->textureCount - 1, shader->targetCount);
         effect->passes.SetAt(3, pass);
         ImageSpaceEffect_SetEffect(effect, 3, *shader, pass, 0);
     }
     {
         ShaderPass* pass = NewShaderPass();
-        ImageShader* shader = static_cast<ImageShader*>(manager->pEffectList_m_pBase[93]);
+        ImageShader* shader = static_cast<ImageShader*>(apManager->pEffectList_m_pBase[93]);
         ImageSpaceShaderParam_ResizeConstantGroup(pass, shader->textureCount - 1, shader->targetCount);
         effect->passes.SetAt(4, pass);
         ImageSpaceEffect_SetEffect(effect, 4, *shader, pass, 0);
@@ -293,15 +293,15 @@ extern const void* const NiTArray_bool_NiTMallocInterface_bool_vftable[];
 void* NiMalloc_uint64(size_t count);
 
 // src: RTTI: constructor of NiTArray<bool, NiTMallocInterface<bool>>(maxSize, growBy)
-NiTArray_bool* ConstructNiTArray_bool(NiTArray_bool* array, uint16_t maxSize, uint16_t growBy)
+NiTArray_bool* ConstructNiTArray_bool(NiTArray_bool* array, uint16_t uiMaxSize, uint16_t uiGrowBy)
 {
     array->vtable = NiTArray_bool_NiTMallocInterface_bool_vftable;
-    array->m_usMaxSize = maxSize;
-    array->m_usGrowBy = growBy;
+    array->m_usMaxSize = uiMaxSize;
+    array->m_usGrowBy = uiGrowBy;
     array->m_usSize = 0;
     array->m_usESize = 0;
-    if (maxSize) {
-        array->m_pBase = (bool*)NiMalloc_uint64(maxSize);
+    if (uiMaxSize) {
+        array->m_pBase = (bool*)NiMalloc_uint64(uiMaxSize);
     } else {
         array->m_pBase = nullptr;
     }
@@ -314,7 +314,7 @@ namespace ns_NiTPrimitiveArray_bool_ctor {
 struct NiTArray_bool { const void* const* vtable; void** m_pBase; uint16_t m_usMaxSize; uint16_t m_usSize; uint16_t m_usESize; uint16_t m_usGrowBy; };
 extern const void* const NiTArray_bool_NiTMallocInterface_bool_vftable[]; extern const void* const NiTPrimitiveArray_bool_vftable[];
 void* NiMalloc_uint64(size_t count);
-NiTArray_bool* ConstructNiTPrimitiveArray_bool(NiTArray_bool* a, uint16_t maxSize, uint16_t growBy) { a->vtable = NiTArray_bool_NiTMallocInterface_bool_vftable; a->m_usMaxSize = maxSize; a->m_usGrowBy = growBy; a->m_usSize = 0; a->m_usESize = 0; if (maxSize) a->m_pBase = (void**)NiMalloc_uint64(maxSize); else a->m_pBase = nullptr; a->vtable = NiTPrimitiveArray_bool_vftable; return a; }
+NiTArray_bool* ConstructNiTPrimitiveArray_bool(NiTArray_bool* a, uint16_t uiMaxSize, uint16_t uiGrowBy) { a->vtable = NiTArray_bool_NiTMallocInterface_bool_vftable; a->m_usMaxSize = uiMaxSize; a->m_usGrowBy = uiGrowBy; a->m_usSize = 0; a->m_usESize = 0; if (uiMaxSize) a->m_pBase = (void**)NiMalloc_uint64(uiMaxSize); else a->m_pBase = nullptr; a->vtable = NiTPrimitiveArray_bool_vftable; return a; }
 }   // namespace ns_NiTPrimitiveArray_bool_ctor
 
 // @f4 0x142875d40
@@ -537,13 +537,13 @@ class NiTPrimitiveArray
 public:
     virtual ~NiTPrimitiveArray() {}
 
-    void NiTArray_bool_NiTMallocInterface_bool_SetSize(uint16_t newMaxSize)
+    void NiTArray_bool_NiTMallocInterface_bool_SetSize(uint16_t uiMaxSize)
     {
-        if (newMaxSize == maxSize)
+        if (uiMaxSize == maxSize)
             return;
-        if (newMaxSize < size)
+        if (uiMaxSize < size)
         {
-            for (uint16_t i = newMaxSize; i < size; i++)
+            for (uint16_t i = uiMaxSize; i < size; i++)
             {
                 if (base[i] != T(0))
                 {
@@ -551,10 +551,10 @@ public:
                     --usedSize;
                 }
             }
-            size = newMaxSize;
+            size = uiMaxSize;
         }
         T* saved = base;
-        maxSize = newMaxSize;
+        maxSize = uiMaxSize;
         if (maxSize > 0)
         {
             base = (T*)NiMalloc_uint64(maxSize * sizeof(T));

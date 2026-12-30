@@ -17,7 +17,7 @@ public:
 
 // Moves the items into a block with room for minCount (local or on the heap).  src: modding community (Buffout 4 PDB)
 template <>
-bool BSTSmallArrayHeapAllocator<160>::Reallocate(uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize)
+bool BSTSmallArrayHeapAllocator<160>::Reallocate(uint32_t auiMinNewSizeInItems, uint32_t auiFrontCopyCount, uint32_t auiShiftCount, uint32_t auiBackCopyCount, uint32_t auiElemSize)
 {
-    return BSTSmallArrayHeapAllocatorCore_Reallocate(minCount, frontCount, shiftCount, backCount, itemSize, 160);
+    return BSTSmallArrayHeapAllocatorCore_Reallocate(auiMinNewSizeInItems, auiFrontCopyCount, auiShiftCount, auiBackCopyCount, auiElemSize, 160);
 }

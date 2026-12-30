@@ -44,9 +44,9 @@ void* BSShaderResourceManager_CreateTriShape_NiStream(void) {
 namespace ns_BSShaderResourceManager_CreateTriShape_NiPoint3_NiPoint2 {
 void BSGraphics_Utility_CreateTriShape(unsigned int, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned char);
 
-void BSShaderResourceManager_CreateTriShape_NiPoint3_NiPoint2(void*, unsigned int auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4, unsigned __int64 auiArg5, unsigned __int64 auiArg6)
+void BSShaderResourceManager_CreateTriShape_NiPoint3_NiPoint2(void*, unsigned int auiNumTriangles, unsigned __int64 auiNumVertices, unsigned __int64 apPositions, unsigned __int64 apTexCoords, unsigned __int64 apColors, unsigned __int64 apIndices)
 {
-	BSGraphics_Utility_CreateTriShape((unsigned int)auiArg1, auiArg6, auiArg2, auiArg3, auiArg4, 0, 0, 0, 0, auiArg5, 0, 0, 0, 0, 0, 0);
+	BSGraphics_Utility_CreateTriShape((unsigned int)auiNumTriangles, apIndices, auiNumVertices, apPositions, apTexCoords, 0, 0, 0, 0, apColors, 0, 0, 0, 0, 0, 0);
 }
 }   // namespace ns_BSShaderResourceManager_CreateTriShape_NiPoint3_NiPoint2
 
@@ -62,9 +62,9 @@ void* BSGraphics_Utility_CreateTriShape(uint32_t a, void* b, uint32_t c, void* p
 
 // src: RTTI (slot 1 of BSShaderResourceManager's vtable); the function's name is not known. It forwards all its
 // arguments to BSGraphics_Utility_CreateTriShape unchanged.
-void* BSShaderResourceManager_CreateTriShape_uchar(BSShaderResourceManager* manager, uint32_t a, void* b, uint32_t c, NiPoint3* apPositions, NiPoint2* apTexCoords0, NiColorA* apTexCoords1, NiPoint3* apNormals, NiPoint3* apBinormals, NiPoint3* apTangents, NiColorA* apColors, NiColorA* apSkinBoneWeights, void* apSkinBoneIndices, NiColorA* apLandscapeData1, NiColorA* apLandscapeData2, void* apEyeData, bool aGeneratePositionData)
+void* BSShaderResourceManager_CreateTriShape_uchar(BSShaderResourceManager* manager, uint32_t auiNumTriangles, void* apIndices, uint32_t auiNumVertices, NiPoint3* apPositions, NiPoint2* apTexCoords0, NiColorA* apTexCoords1, NiPoint3* apNormals, NiPoint3* apBinormals, NiPoint3* apTangents, NiColorA* apColors, NiColorA* apSkinBoneWeights, void* apSkinBoneIndices, NiColorA* apLandscapeData1, NiColorA* apLandscapeData2, void* apEyeData, bool aGeneratePositionData)
 {
-    return BSGraphics_Utility_CreateTriShape(a, b, c, apPositions, apTexCoords0, apTexCoords1, apNormals, apBinormals, apTangents, apColors, apSkinBoneWeights, apSkinBoneIndices, apLandscapeData1, apLandscapeData2, apEyeData, aGeneratePositionData);
+    return BSGraphics_Utility_CreateTriShape(auiNumTriangles, apIndices, auiNumVertices, apPositions, apTexCoords0, apTexCoords1, apNormals, apBinormals, apTangents, apColors, apSkinBoneWeights, apSkinBoneIndices, apLandscapeData1, apLandscapeData2, apEyeData, aGeneratePositionData);
 }
 }   // namespace ns_BSShaderResourceManager_CreateTriShape_uchar
 
@@ -213,10 +213,10 @@ public:
 
 void* BSGraphics_Utility_ConvertBSTriShapeToBSDynamicTriShape(BSTriShape* leaf, void* arg);
 
-void BSShaderResourceManager_ConvertBSTriShapeToBSDynamicTriShape(BSShaderResourceManager* visitor, NiNode* node, NiDefaultAVObjectPalette* arg)
+void BSShaderResourceManager_ConvertBSTriShapeToBSDynamicTriShape(BSShaderResourceManager* visitor, NiNode* apRoot, NiDefaultAVObjectPalette* apObjectPal)
 {
-    for (uint32_t i = 0; i < node->m_kChildren_m_usSize; ++i) {
-        Object* child = node->m_kChildren_m_pBase[i];
+    for (uint32_t i = 0; i < apRoot->m_kChildren_m_usSize; ++i) {
+        Object* child = apRoot->m_kChildren_m_pBase[i];
         if (!child)
             continue;
 
@@ -224,11 +224,11 @@ void BSShaderResourceManager_ConvertBSTriShapeToBSDynamicTriShape(BSShaderResour
         BSTriShape* childLeaf = child->unk50();
 
         if (childNode) {
-            visitor->ConvertBSTriShapeToBSDynamicTriShape(childNode, arg);
+            visitor->ConvertBSTriShapeToBSDynamicTriShape(childNode, apObjectPal);
         } else if (childLeaf && childLeaf->spSkinInstance != 0) {
-            void** vtable = *(void***)node;
-            void* result = BSGraphics_Utility_ConvertBSTriShapeToBSDynamicTriShape(childLeaf, arg);
-            ((void (*)(NiNode*, uint32_t, void*))vtable[0x208 / 8])(node, i, result);
+            void** vtable = *(void***)apRoot;
+            void* result = BSGraphics_Utility_ConvertBSTriShapeToBSDynamicTriShape(childLeaf, apObjectPal);
+            ((void (*)(NiNode*, uint32_t, void*))vtable[0x208 / 8])(apRoot, i, result);
         }
     }
 }
@@ -292,9 +292,9 @@ void* BSGraphics_Utility_CreateLineShape(uint32_t a, void* b, uint32_t c, void* 
 
 // src: RTTI (slot 18 of BSShaderResourceManager's vtable); the function's name is not known. It forwards all its
 // arguments to BSGraphics_Utility_CreateLineShape unchanged.
-void* BSShaderResourceManager_CreateLineShape(BSShaderResourceManager* manager, uint32_t a, void* b, uint32_t c, NiPoint3* apPositions, NiPoint2* apTexCoords0, NiColorA* apTexCoords1, NiPoint3* apNormals, NiPoint3* apBinormals, NiPoint3* apTangents, NiColorA* apColors, NiColorA* apSkinBoneWeights, void* apSkinBoneIndices, NiColorA* apLandscapeData1, NiColorA* apLandscapeData2, void* apEyeData)
+void* BSShaderResourceManager_CreateLineShape(BSShaderResourceManager* manager, uint32_t auiNumLines, void* apIndices, uint32_t auiNumVertices, NiPoint3* apPositions, NiPoint2* apTexCoords0, NiColorA* apTexCoords1, NiPoint3* apNormals, NiPoint3* apBinormals, NiPoint3* apTangents, NiColorA* apColors, NiColorA* apSkinBoneWeights, void* apSkinBoneIndices, NiColorA* apLandscapeData1, NiColorA* apLandscapeData2, void* apEyeData)
 {
-    return BSGraphics_Utility_CreateLineShape(a, b, c, apPositions, apTexCoords0, apTexCoords1, apNormals, apBinormals, apTangents, apColors, apSkinBoneWeights, apSkinBoneIndices, apLandscapeData1, apLandscapeData2, apEyeData);
+    return BSGraphics_Utility_CreateLineShape(auiNumLines, apIndices, auiNumVertices, apPositions, apTexCoords0, apTexCoords1, apNormals, apBinormals, apTangents, apColors, apSkinBoneWeights, apSkinBoneIndices, apLandscapeData1, apLandscapeData2, apEyeData);
 }
 }   // namespace ns_BSShaderResourceManager_CreateLineShape
 
@@ -341,9 +341,9 @@ void* BSGraphics_Utility_CreateDynamicLineShape(uint32_t a, uint32_t b, void* c,
 
 // src: RTTI (slot 19 of BSShaderResourceManager's vtable); the function's name is not known. It forwards its
 // arguments to BSGraphics_Utility_CreateDynamicLineShape in that call's order, with the parameters this slot does not take left at 0.
-void* BSShaderResourceManager_CreateDynamicLineShape_NiPoint3_NiPoint2(BSShaderResourceManager* manager, uint32_t a, uint32_t b, void* d, NiPoint3* e, NiPoint2* f, NiColorA* k, void* c)
+void* BSShaderResourceManager_CreateDynamicLineShape_NiPoint3_NiPoint2(BSShaderResourceManager* manager, uint32_t auiDynamicFlags, uint32_t auiNumLines, void* auiNumVertices, NiPoint3* apPositions, NiPoint2* apTexCoords, NiColorA* apColors, void* apIndices)
 {
-    return BSGraphics_Utility_CreateDynamicLineShape(a, b, c, d, e, f, 0, 0, 0, 0, k, 0, 0, 0, 0, 0);
+    return BSGraphics_Utility_CreateDynamicLineShape(auiDynamicFlags, auiNumLines, apIndices, auiNumVertices, apPositions, apTexCoords, 0, 0, 0, 0, apColors, 0, 0, 0, 0, 0);
 }
 }   // namespace ns_BSShaderResourceManager_CreateDynamicLineShape_NiPoint3_NiPoint2
 
@@ -435,21 +435,21 @@ public:
     virtual void LoadTexture(NiTexture* request);     // slot 26
 };
 
-void BSShaderResourceManager::LoadTexture(NiTexture* request)
+void BSShaderResourceManager::LoadTexture(NiTexture* apTexture)
 {
-    Temp_BSResourceNiBinaryStream_dtor temp;
-    BSResourceNiBinaryStream_ctor_BSTSmartPointer(&temp, request->name, true, 0);
-    BSGraphics_Renderer_SetTextureLoadLevel(&BSGraphics_gRenderer, request->DesiredDegradeLevel);
-    bool pinned = request->IsPinned();
-    Texture* resource = BSGraphics_Renderer_CreateTextureFromStream(&BSGraphics_gRenderer, &temp, request->options & 1, (request->options >> 1) & 1, pinned);
-    request->pRendererTexture = resource;
+    Temp_BSResourceNiBinaryStream_dtor stream;
+    BSResourceNiBinaryStream_ctor_BSTSmartPointer(&stream, apTexture->name, true, 0);
+    BSGraphics_Renderer_SetTextureLoadLevel(&BSGraphics_gRenderer, apTexture->DesiredDegradeLevel);
+    bool pinned = apTexture->IsPinned();
+    Texture* resource = BSGraphics_Renderer_CreateTextureFromStream(&BSGraphics_gRenderer, &stream, apTexture->options & 1, (apTexture->options >> 1) & 1, pinned);
+    apTexture->pRendererTexture = resource;
     if (resource)
     {
-        if (request->IsPinned() && BSGraphics_Renderer_CanTextureDegrade(&BSGraphics_gRenderer, resource))
-            request->uiFlags |= 0x40;
+        if (apTexture->IsPinned() && BSGraphics_Renderer_CanTextureDegrade(&BSGraphics_gRenderer, resource))
+            apTexture->uiFlags |= 0x40;
         else
-            request->uiFlags &= ~0x40;
-        request->DesiredDegradeLevel = resource->value;
+            apTexture->uiFlags &= ~0x40;
+        apTexture->DesiredDegradeLevel = resource->value;
         BSGraphics_Renderer_SetTextureLoadLevel(&BSGraphics_gRenderer, 0);
     }
 }
@@ -484,10 +484,10 @@ void* BSGraphics_Renderer_CreateStreamingTexture(void* renderer, void* vertices,
 
 // src: RTTI (slot 27 of BSShaderResourceManager's vtable); the function's name is not known. Creates the geometry's
 // renderer data from the two buffers it is given, under the geometry's resource state.
-void BSShaderResourceManager_CreateStreamingTexture(BSShaderResourceManager* manager, NiTexture* geometry, void* vertices, void* indices)
+void BSShaderResourceManager_CreateStreamingTexture(BSShaderResourceManager* manager, NiTexture* apTexture, void* apUserDataIn, void* apUserDataOut)
 {
-    BSGraphics_Renderer_SetTextureLoadLevel(&BSGraphics_gRenderer, geometry->DesiredDegradeLevel);
-    geometry->pRendererTexture = BSGraphics_Renderer_CreateStreamingTexture(&BSGraphics_gRenderer, vertices, geometry->option0, geometry->option1, indices, geometry->HasFlag40());
+    BSGraphics_Renderer_SetTextureLoadLevel(&BSGraphics_gRenderer, apTexture->DesiredDegradeLevel);
+    apTexture->pRendererTexture = BSGraphics_Renderer_CreateStreamingTexture(&BSGraphics_gRenderer, apUserDataIn, apTexture->option0, apTexture->option1, apUserDataOut, apTexture->HasFlag40());
     BSGraphics_Renderer_SetTextureLoadLevel(&BSGraphics_gRenderer, 0);
 }
 }   // namespace ns_BSShaderResourceManager_CreateStreamingTexture
@@ -504,9 +504,9 @@ extern unsigned char BSGraphics_gRenderer[];
 
 extern "C" bool BSGraphics_Renderer_ReadStreamingTextureData(void* data, void* item);
 
-bool BSShaderResourceManager_ReadStreamingTextureData(void* context, NiTexture* object)
+bool BSShaderResourceManager_ReadStreamingTextureData(void* context, NiTexture* apTexture)
 {
-    void* item = object->pRendererTexture;
+    void* item = apTexture->pRendererTexture;
     if (item != nullptr)
         return BSGraphics_Renderer_ReadStreamingTextureData(BSGraphics_gRenderer, item);
     return false;
@@ -531,12 +531,12 @@ bool BSGraphics_Renderer_CreateStreamingTextureArraySlice(BSRenderState* state, 
 
 // src: RTTI (slot 29 of BSShaderResourceManager's vtable); the function's name is not known. With render data, runs
 // the work under the geometry's mode on the shared render state, then resets the mode; false without render data.
-bool BSShaderResourceManager_CreateStreamingTextureArraySlice(BSShaderResourceManager* manager, NiTexture* geometry, void* a, void* b, uint32_t c)
+bool BSShaderResourceManager_CreateStreamingTextureArraySlice(BSShaderResourceManager* manager, NiTexture* apTexture, void* apUserDataIn, void* apUserDataOut, uint32_t auiSlice)
 {
-    void* renderData = geometry->pRendererTexture;
+    void* renderData = apTexture->pRendererTexture;
     if (renderData) {
-        BSGraphics_Renderer_SetTextureLoadLevel(&BSGraphics_gRenderer, geometry->DesiredDegradeLevel);
-        bool result = BSGraphics_Renderer_CreateStreamingTextureArraySlice(&BSGraphics_gRenderer, renderData, a, b, c);
+        BSGraphics_Renderer_SetTextureLoadLevel(&BSGraphics_gRenderer, apTexture->DesiredDegradeLevel);
+        bool result = BSGraphics_Renderer_CreateStreamingTextureArraySlice(&BSGraphics_gRenderer, renderData, apUserDataIn, apUserDataOut, auiSlice);
         BSGraphics_Renderer_SetTextureLoadLevel(&BSGraphics_gRenderer, 0);
         return result;
     }
@@ -562,9 +562,9 @@ struct BSShaderResourceManager
     bool BSShaderResourceManager_ReadStreamingTextureDataToArraySlice(const NiTexture* item) const;
 };
 
-bool BSShaderResourceManager::BSShaderResourceManager_ReadStreamingTextureDataToArraySlice(const NiTexture* item) const
+bool BSShaderResourceManager::BSShaderResourceManager_ReadStreamingTextureDataToArraySlice(const NiTexture* apTexture) const
 {
-    void* key = item->pRendererTexture;
+    void* key = apTexture->pRendererTexture;
     if (key)
         return BSGraphics_Renderer_ReadStreamingTextureDataToArraySlice(BSGraphics_gRenderer, key);
     return false;
@@ -602,19 +602,19 @@ struct NiTexture {
 
 // src: RTTI (slot 31 of BSShaderResourceManager's vtable); the function's name is not known. Refreshes the geometry's
 // renderer data and recomputes the geometry flags that follow from it.
-void BSShaderResourceManager_FinishStreamingTexture(BSShaderResourceManager* manager, NiTexture* geometry)
+void BSShaderResourceManager_FinishStreamingTexture(BSShaderResourceManager* manager, NiTexture* apTexture)
 {
-    Texture* data = geometry->pRendererTexture;
+    Texture* data = apTexture->pRendererTexture;
     if (data) {
         BSGraphics_Renderer_FinishStreamingTexture(&BSGraphics_gRenderer, data);
-        if (geometry->HasFlag40() && BSGraphics_Renderer_CanTextureDegrade(&BSGraphics_gRenderer, data)) {
-            geometry->uiFlags |= 0x40;
+        if (apTexture->HasFlag40() && BSGraphics_Renderer_CanTextureDegrade(&BSGraphics_gRenderer, data)) {
+            apTexture->uiFlags |= 0x40;
         } else {
-            geometry->uiFlags &= ~0x40u;
+            apTexture->uiFlags &= ~0x40u;
         }
         uint8_t value = data->unk3D;
-        geometry->uiFlags &= ~0x400u;
-        geometry->DesiredDegradeLevel = value;
+        apTexture->uiFlags &= ~0x400u;
+        apTexture->DesiredDegradeLevel = value;
     }
 }
 }   // namespace ns_BSShaderResourceManager_FinishStreamingTexture
@@ -648,15 +648,15 @@ extern char BSGraphics_gRenderer;
 void BSGraphics_Renderer_GetTextureDimensions_BSGraphicsRenderer(void* target, void* source);
 
 // src: reasoned name (resolves a form from a reference; clears two out-params when the reference is null)
-void BSShaderResourceManager_ForwardRendererData(void* unused, void* ref, uint32_t* outA, uint32_t* outB)
+void BSShaderResourceManager_ForwardRendererData(void* unused, void* apTexture, uint32_t* auiWidth, uint32_t* auiHeight)
 {
-    void* form = *(void**)((char*)ref + 0x38);
+    void* form = *(void**)((char*)apTexture + 0x38);
     if (form) {
         BSGraphics_Renderer_GetTextureDimensions_BSGraphicsRenderer(&BSGraphics_gRenderer, form);
         return;
     }
-    *outA = 0;
-    *outB = 0;
+    *auiWidth = 0;
+    *auiHeight = 0;
 }
 }   // namespace ns_BSShaderResourceManager_GetTextureWidthHeight
 
@@ -678,9 +678,9 @@ struct BSShaderResourceManager
     uint32_t BSShaderResourceManager_GetTextureFormat(NiTexture* item) const;
 };
 
-uint32_t BSShaderResourceManager::BSShaderResourceManager_GetTextureFormat(NiTexture* item) const
+uint32_t BSShaderResourceManager::BSShaderResourceManager_GetTextureFormat(NiTexture* apTexture) const
 {
-    void* key = item->pRendererTexture;
+    void* key = apTexture->pRendererTexture;
     if (key)
         return BSGraphics_Renderer_GetTextureFormat(BSGraphics_gRenderer, key);
     return 0;
@@ -730,8 +730,8 @@ bool BSGraphics_Renderer_TextureUpgrade(BSSpinLock* lock, Texture* holder, uint3
 void BSGraphics_Renderer_DecRef_Texture(BSSpinLock* lock, Texture* holder);
 Texture* BSGraphics_Renderer_TextureDegrade(BSSpinLock* lock, Texture* holder, uint32_t wanted, bool keep);
 
-bool BSShaderResourceManager_UpdateTextureToDesiredMipLevel(BSShaderResourceManager* self, NiTexture* entry, unsigned int& outLevel) {
-    uint32_t* out = &outLevel;
+bool BSShaderResourceManager_UpdateTextureToDesiredMipLevel(BSShaderResourceManager* self, NiTexture* entry, unsigned int& aruiOldLevel) {
+    uint32_t* out = &aruiOldLevel;
     Texture* holder = entry->pRendererTexture;
     uint8_t wanted = entry->DesiredDegradeLevel;
     uint32_t level = holder->level;
@@ -796,17 +796,17 @@ void BSResourceNiBinaryStream_dtor(BSResourceNiBinaryStream* stream);
 
 struct ShaderResourceManager;
 
-void BSShaderResourceManager_LoadUpgradeTextureData(ShaderResourceManager*, ShaderResource* resource)
+void BSShaderResourceManager_LoadUpgradeTextureData(ShaderResourceManager*, ShaderResource* apTexture)
 {
-    const StreamRef& source = resource->backingStream;
+    const StreamRef& source = apTexture->backingStream;
     if (source.stream)
     {
         BSResourceNiBinaryStream stream;
         BSResourceNiBinaryStream_ctor_BSTSmartPointer(&stream, source, true, false);
-        BSGraphics_Renderer_LoadUpgradeTextureDataFromStream(&BSGraphics_gRenderer, resource->registryEntry, &stream);
+        BSGraphics_Renderer_LoadUpgradeTextureDataFromStream(&BSGraphics_gRenderer, apTexture->registryEntry, &stream);
         BSResourceNiBinaryStream_dtor(&stream);
     }
-    resource->flags &= ~0x10u;
+    apTexture->flags &= ~0x10u;
 }
 }   // namespace ns_BSShaderResourceManager_LoadUpgradeTextureData
 
@@ -962,7 +962,7 @@ extern "C" void BSShaderProperty_SetFlag(void* self, uint32_t flag, uint8_t valu
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
-extern "C" void* BSShaderResourceManager_CreateDefaultEffectShaderProperty(BSShaderResourceManager* self, bool a, bool b)
+extern "C" void* BSShaderResourceManager_CreateDefaultEffectShaderProperty(BSShaderResourceManager* self, bool abVertexColors, bool abSkinned)
 {
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -976,8 +976,8 @@ extern "C" void* BSShaderResourceManager_CreateDefaultEffectShaderProperty(BSSha
     }
     BSShaderProperty_SetFlag(obj, 0x1f, 1);
     BSShaderProperty_SetFlag(obj, 0x20, 1);
-    BSShaderProperty_SetFlag(obj, 0x25, a);
-    BSShaderProperty_SetFlag(obj, 1, b);
+    BSShaderProperty_SetFlag(obj, 0x25, abVertexColors);
+    BSShaderProperty_SetFlag(obj, 1, abSkinned);
     return obj;
 }
 }   // namespace ns_BSShaderResourceManager_CreateDefaultEffectShaderProperty
@@ -1230,10 +1230,10 @@ public:
 	                    NiPoint3* a_sixth, NiPoint3* a_seventh, NiPoint3* a_eighth);
 };
 
-void* BSShaderResourceManager::CreateTangentSpace(uint32_t a_first, void* a_second, uint32_t a_third, NiPoint3* a_fourth,
-                                             NiPoint2* a_fifth, NiPoint3* a_sixth, NiPoint3* a_seventh, NiPoint3* a_eighth)
+void* BSShaderResourceManager::CreateTangentSpace(uint32_t auiNumTriangles, void* apIndices, uint32_t auiNumVertices, NiPoint3* apPositions,
+                                             NiPoint2* apTexCoords, NiPoint3* apNormals, NiPoint3* apBinormals_out, NiPoint3* apTangents_out)
 {
-	return BSGraphics_Utility_CreateTangentSpace(a_first, a_second, a_third, a_fourth, a_fifth, a_sixth, a_seventh, a_eighth);
+	return BSGraphics_Utility_CreateTangentSpace(auiNumTriangles, apIndices, auiNumVertices, apPositions, apTexCoords, apNormals, apBinormals_out, apTangents_out);
 }
 }   // namespace ns_BSShaderResourceManager_CreateTangentSpace
 
@@ -1313,24 +1313,24 @@ class BSShaderResourceManager;
 
 // src: RTTI (slot 50 of BSShaderResourceManager's vtable) and a reasoned name. Copies the current renderer settings,
 // three of the manager's tables and its global parameters, into settings.
-void GetSettings(BSShaderResourceManager* manager, ShaderManagerSettings* settings)
+void GetSettings(BSShaderResourceManager* manager, ShaderManagerSettings* aSettings)
 {
-    settings->block0 = &BSFadeNode_pfFadeOutMultiplierA;
-    settings->block1 = &BSFadeNode_fMeshLODLevel1Fade;
-    settings->block2 = &BSFadeNode_fMeshLODLevel2Fade;
-    settings->value18 = BSFadeNode_fDistanceMultiplier;
-    settings->value1c = BSFadeNode_fMeshLODFadePercent;
-    settings->value20 = BSFadeNode_fMeshLODFadeTime;
-    settings->value24 = BSFadeNode_fFadeOutAlphaThreshold;
-    settings->value28 = BSFadeNode_fFadeInAlphaThreshold;
-    settings->value2c = BSFadeNode_maxFadeIncrement;
-    settings->value30 = BSFadeNode_fActorAlphaFadeSeconds;
-    settings->value34 = BSFadeNode_fFadeInTime;
-    settings->value38 = BSFadeNode_fFadeOutTime;
-    settings->value3c = BSFadeNode_fMeshLODFadeBound;
-    settings->value40 = BSFadeNode_iFadeCounter;
-    settings->flag44 = BSFadeNode_bFadeEnabled;
-    settings->flag48 = BSFadeNode_bDrawFadingEnabled;
+    aSettings->block0 = &BSFadeNode_pfFadeOutMultiplierA;
+    aSettings->block1 = &BSFadeNode_fMeshLODLevel1Fade;
+    aSettings->block2 = &BSFadeNode_fMeshLODLevel2Fade;
+    aSettings->value18 = BSFadeNode_fDistanceMultiplier;
+    aSettings->value1c = BSFadeNode_fMeshLODFadePercent;
+    aSettings->value20 = BSFadeNode_fMeshLODFadeTime;
+    aSettings->value24 = BSFadeNode_fFadeOutAlphaThreshold;
+    aSettings->value28 = BSFadeNode_fFadeInAlphaThreshold;
+    aSettings->value2c = BSFadeNode_maxFadeIncrement;
+    aSettings->value30 = BSFadeNode_fActorAlphaFadeSeconds;
+    aSettings->value34 = BSFadeNode_fFadeInTime;
+    aSettings->value38 = BSFadeNode_fFadeOutTime;
+    aSettings->value3c = BSFadeNode_fMeshLODFadeBound;
+    aSettings->value40 = BSFadeNode_iFadeCounter;
+    aSettings->flag44 = BSFadeNode_bFadeEnabled;
+    aSettings->flag48 = BSFadeNode_bDrawFadingEnabled;
 }
 }   // namespace ns_BSShaderResourceManager_GetFadeNodeSettings
 
@@ -1386,11 +1386,11 @@ class BSShaderResourceManager;
 
 // src: RTTI (slot 51 of BSShaderResourceManager's vtable) and a reasoned name. Copies three of the renderer's vectors
 // out to the caller.
-void GetRendererVectors(BSShaderResourceManager* manager, NiPoint3& first, NiPoint3& second, NiPoint3& third)
+void GetRendererVectors(BSShaderResourceManager* manager, NiPoint3& arUp, NiPoint3& arRight, NiPoint3& arDir)
 {
-    first = NiPoint3(BSShaderManager_spMainCamera->vector80[0], BSShaderManager_spMainCamera->vector80[1], BSShaderManager_spMainCamera->vector80[2]);
-    second = NiPoint3(BSShaderManager_spMainCamera->vector90[0], BSShaderManager_spMainCamera->vector90[1], BSShaderManager_spMainCamera->vector90[2]);
-    third = NiPoint3(BSShaderManager_spMainCamera->vector70[0], BSShaderManager_spMainCamera->vector70[1], BSShaderManager_spMainCamera->vector70[2]);
+    arUp = NiPoint3(BSShaderManager_spMainCamera->vector80[0], BSShaderManager_spMainCamera->vector80[1], BSShaderManager_spMainCamera->vector80[2]);
+    arRight = NiPoint3(BSShaderManager_spMainCamera->vector90[0], BSShaderManager_spMainCamera->vector90[1], BSShaderManager_spMainCamera->vector90[2]);
+    arDir = NiPoint3(BSShaderManager_spMainCamera->vector70[0], BSShaderManager_spMainCamera->vector70[1], BSShaderManager_spMainCamera->vector70[2]);
 }
 }   // namespace ns_BSShaderResourceManager_GetCameraVectors
 
@@ -1413,9 +1413,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool BSShaderResourceManager_lambda_ebb22b8b_operator_call(HandleOwner* owner, void** handle)
+bool BSShaderResourceManager_lambda_ebb22b8b_operator_call(HandleOwner* owner, void** aHandle)
 {
-    void* entry = *handle;
+    void* entry = *aHandle;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_NiTexture((char*)BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, entry, owner->key);
@@ -1430,9 +1430,9 @@ namespace ns_BSShaderResourceManager_lambda_8eb7cd8f_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool BSShaderResourceManager_lambda_8eb7cd8f_operator_call(void*, void** handle)
+bool BSShaderResourceManager_lambda_8eb7cd8f_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
     return true;
 }
 }   // namespace ns_BSShaderResourceManager_lambda_8eb7cd8f_operator_call
@@ -1442,9 +1442,9 @@ namespace ns_BSShaderResourceManager_lambda_8eb7cd8f_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool BSShaderResourceManager_lambda_8eb7cd8f_helper_func_cdecl(void* apArg)
+bool BSShaderResourceManager_lambda_8eb7cd8f_helper_func_cdecl(void* aHandle)
 {
-	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, apArg);
+	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
 	return true;
 }
 }   // namespace ns_BSShaderResourceManager_lambda_8eb7cd8f_helper_func_cdecl

@@ -10,9 +10,9 @@ class IVirtualMachine;
 namespace GameScript {
 
 // src: STRING "AllowPCDialogue" (native function of the script class Actor)
-void AllowPCDialogue(BSScript::IVirtualMachine*, unsigned int, Actor* apActor, bool abAllow)
+void AllowPCDialogue(BSScript::IVirtualMachine*, unsigned int, Actor* apSelf, bool arg1)
 {
-    apActor->spExtraList.pPtr->SetTalkToPlayer(abAllow);
+    apSelf->spExtraList.pPtr->SetTalkToPlayer(arg1);
 }
 
 }

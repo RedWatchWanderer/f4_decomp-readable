@@ -6246,7 +6246,7 @@ struct SubImageOwner {
 };
 struct TagInfo;
 // src: PC_PDB_2019 0x142132e90
-void GFx_DefineSubImageLoader(LoadProcess *p, const TagInfo &info) {
+void GFx_DefineSubImageLoader(LoadProcess *p, const TagInfo &tagInfo) {
   unsigned id = p->stream().ReadU16();
   unsigned base = p->stream().ReadU16();
   unsigned short x1 = p->stream().ReadU16(), y1 = p->stream().ReadU16(),
@@ -7727,8 +7727,8 @@ public:
     void AddFrameName(const String& name, unsigned int frame);
 };
 
-void MovieDataDef::AddFrameName(const String& name, unsigned int frame) {
-    FrameLabelInfo info(name, pHeap, frame);
+void MovieDataDef::AddFrameName(const String& n, unsigned int num) {
+    FrameLabelInfo info(n, pHeap, num);
     Labels.PushBack(info);
 }
 

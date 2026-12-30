@@ -249,25 +249,25 @@ struct Arr
     int end;
 };
 
-void hkVector2Util_Deque_int_get(Arr* src, Arr* dst)
+void hkVector2Util_Deque_int_get(Arr* src, Arr* out)
 {
     hkMemoryAllocator& alloc = hkContainerHeapAllocator_s_alloc;
     __int64 first = src->begin;
     int count = src->end - src->begin;
     int* srcStart = src->data + first;
-    int flags = dst->cap;
+    int flags = out->cap;
     int capacity = flags & 0x3fffffff;
     int newFlags = count | 0x80000000;
     if (capacity < count)
     {
         if (flags >= 0)
-            alloc.bufFree(dst->data, capacity * 4);
+            alloc.bufFree(out->data, capacity * 4);
         int bytes = count * 4;
-        dst->data = static_cast<int*>(alloc.bufAlloc(bytes));
-        dst->cap = bytes / 4;
+        out->data = static_cast<int*>(alloc.bufAlloc(bytes));
+        out->cap = bytes / 4;
     }
-    int* dstData = dst->data;
-    dst->size = count;
+    int* dstData = out->data;
+    out->size = count;
     for (int i = 0; i < count; ++i)
         dstData[i] = srcStart[i];
     if (newFlags >= 0)

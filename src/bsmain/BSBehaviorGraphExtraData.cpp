@@ -83,11 +83,11 @@ bool NiExtraData_RegisterStreamables(void* object, NiStream* stream);   // the b
 
 // RegisterStreamables of an object that keeps a second fixed string at +0x18: registers the base class's
 // streamables, then the string.
-bool BSBehaviorGraphExtraData_RegisterStreamables(void** object, NiStream& stream)
+bool BSBehaviorGraphExtraData_RegisterStreamables(void** object, NiStream& arStream)
 {
-    bool registered = NiExtraData_RegisterStreamables(object, &stream);
+    bool registered = NiExtraData_RegisterStreamables(object, &arStream);
     if (registered) {
-        stream.RegisterFixedString(object + 3);
+        arStream.RegisterFixedString(object + 3);
     }
     return registered;
 }
@@ -139,11 +139,11 @@ void NiExtraData_SaveBinary(BSBehaviorGraphExtraData* data, NiStream* stream); /
 void NiStream_SaveFixedString(NiStream* stream, void* str);                     // saves a fixed string
 
 // Virtual slot 30 (SaveBinary): the base part, the graph file name and the skeleton flag.
-void BSBehaviorGraphExtraData::LocalSaveBinary(NiStream& stream)
+void BSBehaviorGraphExtraData::LocalSaveBinary(NiStream& arStream)
 {
-    NiExtraData_SaveBinary(this, &stream);
-    NiStream_SaveFixedString(&stream, behaviorGraphFile);
-    SaveBinary(stream.output, controlsBaseSkeleton);
+    NiExtraData_SaveBinary(this, &arStream);
+    NiStream_SaveFixedString(&arStream, behaviorGraphFile);
+    SaveBinary(arStream.output, controlsBaseSkeleton);
 }
 }   // namespace ns_BSBehaviorGraphExtraData_SaveBinary
 

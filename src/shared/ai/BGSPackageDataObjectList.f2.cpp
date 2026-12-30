@@ -19,14 +19,14 @@ struct TargetStruct
     float unk28;
 };
 
-extern "C" bool ObjectListItem_operator_gt(TargetStruct* self, TargetStruct* other)
+extern "C" bool ObjectListItem_operator_gt(TargetStruct* self, TargetStruct* arThat)
 {
-    if (self->unk24 == other->unk24)
+    if (self->unk24 == arThat->unk24)
     {
-        return (other->unk28 < self->unk28);
+        return (arThat->unk28 < self->unk28);
     }
 
-    return (self->unk24 > other->unk24);
+    return (self->unk24 > arThat->unk24);
 }
 }   // namespace ns_ObjectListItem_operator_gt
 
@@ -39,14 +39,14 @@ struct TargetStruct
     float unk28;
 };
 
-extern "C" bool ObjectListItem_operator_ge(TargetStruct* self, TargetStruct* other)
+extern "C" bool ObjectListItem_operator_ge(TargetStruct* self, TargetStruct* arThat)
 {
-    if (self->unk24 == other->unk24)
+    if (self->unk24 == arThat->unk24)
     {
-        return (other->unk28 <= self->unk28);
+        return (arThat->unk28 <= self->unk28);
     }
 
-    return (self->unk24 >= other->unk24);
+    return (self->unk24 >= arThat->unk24);
 }
 }   // namespace ns_ObjectListItem_operator_ge
 

@@ -854,9 +854,9 @@ bool AssignIfChanged(T& current, const T& value)
 }
 
 // src: PC_PDB_2019 0x140a373c0
-void HUDFloatingQuestMarkers::QuestMarker::SetCompassMarkerData(const HUDMarkerData& data)
+void HUDFloatingQuestMarkers::QuestMarker::SetCompassMarkerData(const HUDMarkerData& arMarkerData)
 {
-    const BSFixedStringCS& frame = (markerData = data).GetMajorFrame();
+    const BSFixedStringCS& frame = (markerData = arMarkerData).GetMajorFrame();
     const bool changedFrame = AssignIfChanged(majorFrame, frame);
     if (AssignIfChanged(useAlternateColor, markerData.useAlternateColor) || changedFrame) {
         if (changedFrame) {
@@ -865,9 +865,9 @@ void HUDFloatingQuestMarkers::QuestMarker::SetCompassMarkerData(const HUDMarkerD
         SetToHUDColor(useAlternateColor);
     }
     const float alpha = markerData.CalculateFloatingQuestMarkerAlpha();
-    BSGFxDisplayObjectScopedUpdate update(*this);
-    update.SetX(markerData.screenPosition.x);
-    update.SetY(markerData.screenPosition.y);
-    update.SetAlpha(alpha);
+    BSGFxDisplayObjectScopedUpdate displayInfo(*this);
+    displayInfo.SetX(markerData.screenPosition.x);
+    displayInfo.SetY(markerData.screenPosition.y);
+    displayInfo.SetAlpha(alpha);
 }
 }   // namespace ns_HUDFloatingQuestMarkers_QuestMarker_SetCompassMarkerData

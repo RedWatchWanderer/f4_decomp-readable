@@ -35,11 +35,11 @@ inline void* operator new(size_t size)
 }
 
 // Stores a heap copy of a three-pointer closure in a callback wrapper and returns the wrapper.
-Callback* std_function_ctor_lambda_1e2e2f32(Callback* callback, Closure& closure)
+Callback* std_function_ctor_lambda_1e2e2f32(Callback* callback, Closure& _Func)
 {
     Implementation* object = std::allocator<Implementation>().allocate(1);
     object->vtable = &std_Func_impl_vftable_lambda_1e2e2f32;
-    object->closure = closure;
+    object->closure = _Func;
     callback->implementation = object;
     return callback;
 }

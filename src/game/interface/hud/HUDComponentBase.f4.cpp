@@ -252,10 +252,10 @@ const HUDModeInitParams& nsHUDModes_QExperienceMeterModesA();
 const HUDModeInitParams& nsHUDModes_QQuestUpdateModesA();
 
 // Sets the part up with its HUD modes and the default fade speed.  src: PC_PDB_2019 0x140a22a70
-HUDComponentBase::HUDComponentBase(const Scaleform::GFx::Value& value, const char* name, const HUDModeInitParams& params)
-    : BSGFxShaderFXTarget(value, name),
+HUDComponentBase::HUDComponentBase(const Scaleform::GFx::Value& arFlashObject, const char* apMemberName, const HUDModeInitParams& arInitParams)
+    : BSGFxShaderFXTarget(arFlashObject, apMemberName),
 
-      hudModes(params),
+      hudModes(arInitParams),
       fadePerSecond(fDefaultFadePerSecond.uValue.f),
       valueEC(0),
       flagF0(true),

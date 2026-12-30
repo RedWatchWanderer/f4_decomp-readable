@@ -77,12 +77,12 @@ public:
     float width, height, depth, angle;
 };
 // src: PC_PDB_2019 0x1407322e0
-void BSTempEffectGeometryDecal::GetXMProjection(XMMATRIX& output, XMVECTOR& direction, XMVECTOR& opposite) {
+void BSTempEffectGeometryDecal::GetXMProjection(XMMATRIX& aOutModelToProj, XMVECTOR& aOutProjVec, XMVECTOR& aOutProjVecNeg) {
     const BSTempEffectGeometryDecal& projection = *this;
     XMMATRIX world = projection.node->m_kWorld.matrix();
     XMVECTOR axis = XMVector3Transform(XMLoadFloat3(&projection.direction), world);
-    direction = axis;
-    opposite = XMVectorNegate(axis);
+    aOutProjVec = axis;
+    aOutProjVecNeg = XMVectorNegate(axis);
     XMMATRIX local = projection.basis.matrix();
     XMMATRIX combined = XMMatrixMultiply(world, local);
     XMMATRIX spin = MatrixRotationZ(projection.angle);
@@ -90,7 +90,7 @@ void BSTempEffectGeometryDecal::GetXMProjection(XMMATRIX& output, XMVECTOR& dire
     XMMATRIX offset = MatrixTranslationFromVector(
         XMVector3Transform(XMLoadFloat3(&projection.origin), world));
     combined = XMMatrixMultiply(offset, combined);
-    XMMATRIX texture = DirectX_XMMatrixAffineTransformation2D(
+    XMMATRIX xmscalebias = DirectX_XMMatrixAffineTransformation2D(
         XMVectorReplicate(1.0f / (projection.width * 0.5f)), XMVectorZero(), 0.0f, XMVectorReplicate(0.5f));
-    output = XMMatrixMultiply(combined, texture);
+    aOutModelToProj = XMMatrixMultiply(combined, xmscalebias);
 }

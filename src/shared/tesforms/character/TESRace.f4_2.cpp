@@ -368,11 +368,11 @@ inline unsigned HashKey(unsigned key) {
 void TESRace_InitItemImpl(TESRace* race) {
     if ((bool)((race->flags >> 3) & 1)) return;
     for (unsigned i=0;i<32;++i) BSFixedString_QLength(&race->slots[i]);
-    uint32_t voice1ID, bodyID, materialID, movementID, entryID, soundID;
+    uint32_t itempint, tempint, materialID, movementID, entryID, soundID;
     LinkPointer(race,race->voices[0]);
-    if (race->voices[1]) { voice1ID=static_cast<uint32_t>(reinterpret_cast<uintptr_t>(race->voices[1])); race->voices[1]=dynamic_cast<BGSVoiceType*>(ResolveFormID(race,voice1ID)); }
+    if (race->voices[1]) { itempint=static_cast<uint32_t>(reinterpret_cast<uintptr_t>(race->voices[1])); race->voices[1]=dynamic_cast<BGSVoiceType*>(ResolveFormID(race,itempint)); }
     if (race->bodyParts) {
-        Link(race,race->bodyParts,bodyID);
+        Link(race,race->bodyParts,tempint);
     }
     if (race->material) {
         materialID=static_cast<uint32_t>(reinterpret_cast<uintptr_t>(race->material));
@@ -380,12 +380,12 @@ void TESRace_InitItemImpl(TESRace* race) {
         if (form && form->type==0x66) race->material=form;
         else race->material=0;
     }
-    uint32_t assetID;
-    Link(race,race->sounds[0],assetID);
-    Link(race,race->sounds[1],assetID);
-    Link(race,race->bloodArt,assetID);
-    Link(race,race->textures[0],assetID);
-    Link(race,race->textures[1],assetID);
+    uint32_t uiTmpID;
+    Link(race,race->sounds[0],uiTmpID);
+    Link(race,race->sounds[1],uiTmpID);
+    Link(race,race->bloodArt,uiTmpID);
+    Link(race,race->textures[0],uiTmpID);
+    Link(race,race->textures[1],uiTmpID);
     if (race->faceData[0]) {
         TESRace_FaceRelatedData_InitItem(race->faceData[0],race,0);
         TESRace_FaceRelatedData_ValidateData(race->faceData[0],race,0);
@@ -423,12 +423,12 @@ void TESRace_InitItemImpl(TESRace* race) {
     uint32_t formID;
     Link(race,race->weapon,formID);
     for (unsigned sex=0;sex<2;++sex) {
-        FixedStringBuffer260 directory,filename,stem,extension;
+        FixedStringBuffer260 rootdir,filename,projectName,extension;
         int which = (bool)((race->raceFlags2 >> 9) & 1) ? 0 : (int)sex;
         BGSBehaviorGraphModel& skeleton=race->skeletons[which];
-        FilePathUtilities_SplitPath(skeleton.methods->Path(&skeleton),&directory,&filename);
-        FilePathUtilities_SplitExt(filename.Get(),&stem,&extension);
-        BSFixedString_operator_assign_2(&race->skeletonNames[sex],BSFixedString(stem.Get()));
+        FilePathUtilities_SplitPath(skeleton.methods->Path(&skeleton),&rootdir,&filename);
+        FilePathUtilities_SplitExt(filename.Get(),&projectName,&extension);
+        BSFixedString_operator_assign_2(&race->skeletonNames[sex],BSFixedString(projectName.Get()));
     }
     Link(race,race->relatedRaces[0],formID);
     Link(race,race->relatedRaces[1],formID);
@@ -455,7 +455,7 @@ void TESRace_InitItemImpl(TESRace* race) {
             void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer,sizeof(FaceRelatedData),0,false);
             race->faceData[1] = storage ? new (storage) FaceRelatedData() : 0;
         }
-        const char* names[18][2] = {
+        const char* pSliderMorphsA[18][2] = {
             {"NoseShort", "NoseLong"},
             {"NoseDown", "NoseUp"},
             {"JawUp", "JawDown"},
@@ -475,7 +475,7 @@ void TESRace_InitItemImpl(TESRace* race) {
             {"Overbite", "Underbite"},
             {"EyesBack", "EyesForward"},
         };
-        const char** name = &names[0][1];
+        const char** name = &pSliderMorphsA[0][1];
         for (unsigned i=0; i<18; ++i, name += 2) {
             MorphPair* pair=TESRace_CreateMorphSlider(race,i);
             BSFixedString_operator_shl(&pair->first,name[-1]);
@@ -528,39 +528,39 @@ void TESRace_InitItemImpl(TESRace* race) {
             }
         inserted:;
         }
-        FixedString region;
-        BSFixedString_ctor(&region);
-        BSFixedString_operator_shl(&region,"Eyes");
-        MorphGroup* maleEyes=TESRace_GetMorphGroup(race,0,&region,true);
+        FixedString cgroupName;
+        BSFixedString_ctor(&cgroupName);
+        BSFixedString_operator_shl(&cgroupName,"Eyes");
+        MorphGroup* maleEyes=TESRace_GetMorphGroup(race,0,&cgroupName,true);
         maleEyes->indices.Add(17);
         maleEyes->indices.Add(7);
         maleEyes->indices.Add(8);
         maleEyes->indices.Add(5);
         maleEyes->indices.Add(6);
-        MorphGroup* femaleEyes=TESRace_GetMorphGroup(race,1,&region,true);
+        MorphGroup* femaleEyes=TESRace_GetMorphGroup(race,1,&cgroupName,true);
         femaleEyes->indices.Add(17);
         femaleEyes->indices.Add(7);
         femaleEyes->indices.Add(8);
         femaleEyes->indices.Add(5);
         femaleEyes->indices.Add(6);
-        BSFixedString_operator_shl(&region,"Nose");
-        MorphGroup* maleNose=TESRace_GetMorphGroup(race,0,&region,true);
+        BSFixedString_operator_shl(&cgroupName,"Nose");
+        MorphGroup* maleNose=TESRace_GetMorphGroup(race,0,&cgroupName,true);
         maleNose->indices.Add(1);
         maleNose->indices.Add(0);
-        MorphGroup* femaleNose=TESRace_GetMorphGroup(race,1,&region,true);
+        MorphGroup* femaleNose=TESRace_GetMorphGroup(race,1,&cgroupName,true);
         femaleNose->indices.Add(1);
         femaleNose->indices.Add(0);
-        BSFixedString_operator_shl(&region,"Brow");
-        MorphGroup* maleBrow=TESRace_GetMorphGroup(race,0,&region,true);
+        BSFixedString_operator_shl(&cgroupName,"Brow");
+        MorphGroup* maleBrow=TESRace_GetMorphGroup(race,0,&cgroupName,true);
         maleBrow->indices.Add(11);
         maleBrow->indices.Add(9);
         maleBrow->indices.Add(10);
-        MorphGroup* femaleBrow=TESRace_GetMorphGroup(race,1,&region,true);
+        MorphGroup* femaleBrow=TESRace_GetMorphGroup(race,1,&cgroupName,true);
         femaleBrow->indices.Add(11);
         femaleBrow->indices.Add(9);
         femaleBrow->indices.Add(10);
-        BSFixedString_operator_shl(&region,"Lip");
-        MorphGroup* maleLip=TESRace_GetMorphGroup(race,0,&region,true);
+        BSFixedString_operator_shl(&cgroupName,"Lip");
+        MorphGroup* maleLip=TESRace_GetMorphGroup(race,0,&cgroupName,true);
         maleLip->indices.Add(16);
         maleLip->indices.Add(15);
         maleLip->indices.Add(14);
@@ -569,7 +569,7 @@ void TESRace_InitItemImpl(TESRace* race) {
         maleLip->indices.Add(3);
         maleLip->indices.Add(13);
         maleLip->indices.Add(12);
-        MorphGroup* femaleLip=TESRace_GetMorphGroup(race,1,&region,true);
+        MorphGroup* femaleLip=TESRace_GetMorphGroup(race,1,&cgroupName,true);
         femaleLip->indices.Add(16);
         femaleLip->indices.Add(15);
         femaleLip->indices.Add(14);
@@ -578,52 +578,52 @@ void TESRace_InitItemImpl(TESRace* race) {
         femaleLip->indices.Add(3);
         femaleLip->indices.Add(13);
         femaleLip->indices.Add(12);
-        BSFixedString_dtor(&region);
+        BSFixedString_dtor(&cgroupName);
     }
-    GraphID graph;
-    SubgraphIdentifier_ctor_BSSubGraphDataTypes(&graph);
-    FixedString graphName;
-    BSFixedString_ctor(&graphName);
-    GraphLookup lookup;
-    BSTObjectArenaScrapAllocBase_ctor(&lookup);
-    lookup.first=0; lookup.tail=&lookup.first; lookup.count=0;
-    lookup.bounds = _mm_setzero_si128(); lookup.current=0; lookup.index=0;
+    GraphID baseGraphIdentifier;
+    SubgraphIdentifier_ctor_BSSubGraphDataTypes(&baseGraphIdentifier);
+    FixedString baseGraphName;
+    BSFixedString_ctor(&baseGraphName);
+    GraphLookup baseGraphAnimationArray;
+    BSTObjectArenaScrapAllocBase_ctor(&baseGraphAnimationArray);
+    baseGraphAnimationArray.first=0; baseGraphAnimationArray.tail=&baseGraphAnimationArray.first; baseGraphAnimationArray.count=0;
+    baseGraphAnimationArray.bounds = _mm_setzero_si128(); baseGraphAnimationArray.current=0; baseGraphAnimationArray.index=0;
     char* graphData = race->graphData;
-    bool found = BGSAnimationSubGraphDataSingleton_GetMatchedSubGraphData(BSTSingletonSDMBase_pinstanceS_BGSAnimationSubGraphDataSingleton, race->formID, 0, graphData, ScratchList(), false, &graph, &graphName, &lookup)
-        || BGSAnimationSubGraphDataSingleton_GetMatchedSubGraphData(BSTSingletonSDMBase_pinstanceS_BGSAnimationSubGraphDataSingleton, race->formID, 1, graphData, ScratchList(), false, &graph, &graphName, &lookup);
+    bool found = BGSAnimationSubGraphDataSingleton_GetMatchedSubGraphData(BSTSingletonSDMBase_pinstanceS_BGSAnimationSubGraphDataSingleton, race->formID, 0, graphData, ScratchList(), false, &baseGraphIdentifier, &baseGraphName, &baseGraphAnimationArray)
+        || BGSAnimationSubGraphDataSingleton_GetMatchedSubGraphData(BSTSingletonSDMBase_pinstanceS_BGSAnimationSubGraphDataSingleton, race->formID, 1, graphData, ScratchList(), false, &baseGraphIdentifier, &baseGraphName, &baseGraphAnimationArray);
     if (found) {
-        FixedStringBuffer260 filename,path;
-        FormatFixedString260(&filename,"%llu.txt",graph.value);
+        FixedStringBuffer260 filename,filePath;
+        FormatFixedString260(&filename,"%llu.txt",baseGraphIdentifier.value);
         const char* leaf=filename.Get();
-        FilePathUtilities_Join(AnimationStanceDataSingleton_GetAnimationStanceDataRelativePath(),leaf,&path);
-        GraphArchive* archive=0;
+        FilePathUtilities_Join(AnimationStanceDataSingleton_GetAnimationStanceDataRelativePath(),leaf,&filePath);
+        GraphArchive* handle=0;
         bool available=false;
         OpenOptions options(&available, AnimationStanceDataSingleton_GetStanceDataTypeName());
-        BShkbHkxDB_Demand(path.Get(),&archive,0,&options);
+        BShkbHkxDB_Demand(filePath.Get(),&handle,0,&options);
         BSFixedString_dtor(&options.type);
-        GraphResource* resource=0;
-        if (AnimationStanceDataSingleton_GetStanceDataForSubgraph(&graph,&resource)) {
-            RaceArray<GraphProperty> properties;
-            BSTArrayHeapAllocator_ctor(&properties);
-            BSTArrayBase_ctor(&properties);
-            resource->methods->Properties(resource,0,&properties);
+        GraphResource* spstanceData=0;
+        if (AnimationStanceDataSingleton_GetStanceDataForSubgraph(&baseGraphIdentifier,&spstanceData)) {
+            RaceArray<GraphProperty> nodeLocationArray;
+            BSTArrayHeapAllocator_ctor(&nodeLocationArray);
+            BSTArrayBase_ctor(&nodeLocationArray);
+            spstanceData->methods->Properties(spstanceData,0,&nodeLocationArray);
             unsigned key=GetStanceKey_ACTOR_STANCE_ACTOR_STANCE_MODIFIER(0,0);
-            unsigned count=properties.size;
-            GraphProperty* items=properties.Items();
+            unsigned count=nodeLocationArray.size;
+            GraphProperty* items=nodeLocationArray.Items();
             unsigned index=uint32_t(-1);
             for (unsigned i=0; i<count && index==uint32_t(-1); ++i)
                 if (key==items[i].id) index=i;
             race->defaultGraphValue=index<uint32_t(-1) ? items[index].value : 0.0f;
-            if (properties.data) {
+            if (nodeLocationArray.data) {
                 for (unsigned i=0; i<count; ++i) AnimationStanceNodeLocationData_NiPoint3_dtor(items[i].prefix);
-                properties.Deallocate(); properties.size=0;
+                nodeLocationArray.Deallocate(); nodeLocationArray.size=0;
             }
-            BSTArrayBase_dtor(&properties);
-            BSTArrayHeapAllocator_dtor(&properties);
+            BSTArrayBase_dtor(&nodeLocationArray);
+            BSTArrayHeapAllocator_dtor(&nodeLocationArray);
         }
-        GraphResource* held=resource;
+        GraphResource* held=spstanceData;
         if (held && !_InterlockedDecrement(&held->references)) held->methods->Destroy(held,1);
-        GraphArchive* kept=archive;
+        GraphArchive* kept=handle;
         if (kept) {
             ResourceManager* manager=BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
             if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(kept)) { const unsigned& previous=manager->frame+31; BSResource_EntryQueue_Push_BSAnimationDBData(&manager->queues[previous%32],kept); }
@@ -636,8 +636,8 @@ void TESRace_InitItemImpl(TESRace* race) {
     Link(race,race->quest,formID);
     race->component.methods->Link(&race->component,race);
     TESForm_SetInitialized(race,true);
-    BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_dtor(&lookup);
-    BSFixedString_dtor(&graphName);
+    BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_dtor(&baseGraphAnimationArray);
+    BSFixedString_dtor(&baseGraphName);
 }
 }   // namespace ns_TESRace_InitItemImpl
 
@@ -942,15 +942,15 @@ public:
 };
 
 // src: PC_PDB_2019 0x140604040
-BGSCharacterTint::Template::Group* TESRace::AddTintGroup(SEX sex, const char* name)
+BGSCharacterTint::Template::Group* TESRace::AddTintGroup(SEX aeSex, const char* apName)
 {
-    if (!faceRelatedData[sex]) {
-        faceRelatedData[sex] = new (MemoryManager::Instance().Allocate(sizeof(FaceRelatedData), 0, false)) FaceRelatedData();
+    if (!faceRelatedData[aeSex]) {
+        faceRelatedData[aeSex] = new (MemoryManager::Instance().Allocate(sizeof(FaceRelatedData), 0, false)) FaceRelatedData();
     }
-    if (!faceRelatedData[sex]->tintingTemplate) {
-        faceRelatedData[sex]->tintingTemplate = new (MemoryManager::Instance().Allocate(sizeof(BGSCharacterTint::Template::Groups), 0, false)) BGSCharacterTint::Template::Groups();
+    if (!faceRelatedData[aeSex]->tintingTemplate) {
+        faceRelatedData[aeSex]->tintingTemplate = new (MemoryManager::Instance().Allocate(sizeof(BGSCharacterTint::Template::Groups), 0, false)) BGSCharacterTint::Template::Groups();
     }
-    return faceRelatedData[sex]->tintingTemplate->AddGroup(name);
+    return faceRelatedData[aeSex]->tintingTemplate->AddGroup(apName);
 }
 }   // namespace ns_TESRace_AddTintGroup
 

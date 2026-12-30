@@ -89,19 +89,19 @@ public:
 };
 
 // src: PC_PDB_2019 0x140e9a370
-bool PlayerCharacter::ProcessInWater(hknpBodyId bodyId, float waterHeight, float deltaTime)
+bool PlayerCharacter::ProcessInWater(hknpBodyId aBodyId, float afWaterHeight, float afDeltaTime)
 {
     enum { kLayerMask = 0x7f, kCameraWaterLayer = 0x24 };
     const hknpWorld* world = pParentCell->GetHavokWorld()->spWorldNP.operator->();
-    if ((world->getBody(bodyId).m_collisionFilterInfo & kLayerMask) == kCameraWaterLayer) {
+    if ((world->getBody(aBodyId).m_collisionFilterInfo & kLayerMask) == kCameraWaterLayer) {
         const hknpBodyId cameraBodyId = BSTSingletonSDMBase_pinstanceS_PlayerCamera->CameraBodyId;
         if (cameraBodyId.isValid()) {
             const hknpBody& cameraBody = world->getBody(cameraBodyId);
             TESWaterSystem* waterSystem = BSTSingletonSDMBase_pinstanceS_TESWaterSystem;
             const float cameraHeight = cameraBody.m_transform.getTranslation().getComponent(2).getReal();
-            const bool underwater = waterHeight > cameraHeight;
+            const bool underwater = afWaterHeight > cameraHeight;
             if (underwater) {
-                waterSystem->SetUnderwaterVariables(true, fHk2BSScaleSC_PlayerCharacter * waterHeight);
+                waterSystem->SetUnderwaterVariables(true, fHk2BSScaleSC_PlayerCharacter * afWaterHeight);
             } else {
                 waterSystem->SetUnderwaterVariables(false, real_7f7fffff);
             }
@@ -109,7 +109,7 @@ bool PlayerCharacter::ProcessInWater(hknpBodyId bodyId, float waterHeight, float
         }
         return false;
     }
-    return Actor::ProcessInWater(bodyId, waterHeight, deltaTime);
+    return Actor::ProcessInWater(aBodyId, afWaterHeight, afDeltaTime);
 }
 }   // namespace ns_PlayerCharacter_ProcessInWater
 #pragma pop_macro("HK_MASKTOCMP_F")

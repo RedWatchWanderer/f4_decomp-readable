@@ -25,9 +25,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool MemoryLevelManager_lambda_3917b636_operator_call(HandleOwner* owner, void** handle)
+bool MemoryLevelManager_lambda_3917b636_operator_call(HandleOwner* owner, void** aHandle)
 {
-    void* entry = *handle;
+    void* entry = *aHandle;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_NiNode((char*)BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, entry, owner->key);
@@ -43,10 +43,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool MemoryLevelManager_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool MemoryLevelManager_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -360,12 +360,12 @@ extern "C" void BSGraphics_Renderer_Unlock(void* table);
 extern "C" void IOManager_Resume(void* table);
 
 // Applies the requested registration refreshes.  src: reasoned name
-void RefreshRegistrations(void* unused, RefreshFlags* flags)
+void RefreshRegistrations(void* unused, RefreshFlags* aFreeData)
 {
-    if (flags->refreshFirst != 0)
+    if (aFreeData->refreshFirst != 0)
         BSGraphics_Renderer_Unlock(BSGraphics_gRenderer);
 
-    if (flags->refreshSecond != 0)
+    if (aFreeData->refreshSecond != 0)
         IOManager_Resume(pIOManager_2);
 }
 }   // namespace ns_MemoryLevelManager_EndMemoryFree
@@ -374,9 +374,9 @@ void RefreshRegistrations(void* unused, RefreshFlags* flags)
 namespace ns_MemoryLevelManager_lambda_4f90e8c4_operator_call {
 void TESWaterForm_TryReleaseWaterMaterial(void*, void*);
 
-int MemoryLevelManager_lambda_4f90e8c4_operator_call(void* apArg1, void* apArg2)
+int MemoryLevelManager_lambda_4f90e8c4_operator_call(void* apArg1, void* apForm)
 {
-    TESWaterForm_TryReleaseWaterMaterial(apArg2, apArg2);
+    TESWaterForm_TryReleaseWaterMaterial(apForm, apForm);
     return 1;
 }
 }   // namespace ns_MemoryLevelManager_lambda_4f90e8c4_operator_call
@@ -397,10 +397,10 @@ namespace ns_MemoryLevelManager_lambda_d3eb841c_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool MemoryLevelManager_lambda_d3eb841c_operator_call(unsigned int* apValue, void** appObject)
+bool MemoryLevelManager_lambda_d3eb841c_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_MemoryLevelManager_lambda_d3eb841c_operator_call
@@ -411,9 +411,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool MemoryLevelManager_lambda_9095820e_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *value, *key);
+bool MemoryLevelManager_lambda_9095820e_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -424,10 +424,10 @@ namespace ns_MemoryLevelManager_lambda_2c04ef27_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_ModelDB;
 void BSResource_Streamer_RescheduleEntry_BGSCombinedCellGeometryDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool MemoryLevelManager_lambda_2c04ef27_operator_call(unsigned int* apValue, void** appObject)
+bool MemoryLevelManager_lambda_2c04ef27_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSCombinedCellGeometryDB(BSTSingletonSDMBase_pinstanceS_ModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BGSCombinedCellGeometryDB(BSTSingletonSDMBase_pinstanceS_ModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_MemoryLevelManager_lambda_2c04ef27_operator_call
@@ -439,10 +439,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool MemoryLevelManager_lambda_a9205569_operator_call(void* context, ManagedObject* const& object)
+bool MemoryLevelManager_lambda_a9205569_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -459,10 +459,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool MemoryLevelManager_lambda_a9205569_helper_func_cdecl(ManagedObject* const& object)
+bool MemoryLevelManager_lambda_a9205569_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -478,9 +478,9 @@ namespace ns_MemoryLevelManager_lambda_f7c8d76c_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool MemoryLevelManager_lambda_f7c8d76c_operator_call(void*, void** handle)
+bool MemoryLevelManager_lambda_f7c8d76c_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_MemoryLevelManager_lambda_f7c8d76c_operator_call
@@ -490,9 +490,9 @@ namespace ns_MemoryLevelManager_lambda_f7c8d76c_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool MemoryLevelManager_lambda_f7c8d76c_helper_func_cdecl(void* apArg)
+bool MemoryLevelManager_lambda_f7c8d76c_helper_func_cdecl(void* aHandle)
 {
-	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, apArg);
+	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
 	return true;
 }
 }   // namespace ns_MemoryLevelManager_lambda_f7c8d76c_helper_func_cdecl
@@ -504,10 +504,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_ModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool MemoryLevelManager_lambda_f92b361d_operator_call(void* context, ManagedObject* const& object)
+bool MemoryLevelManager_lambda_f92b361d_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_ModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(manager + 0x100, item);
@@ -550,9 +550,9 @@ inline void QueueIfPending(StatefulObject* a_object, ObjectManager* a_manager)
     }
 }
 
-bool MemoryLevelManager_lambda_f92b361d_helper_func_cdecl(StatefulObject** a_object)
+bool MemoryLevelManager_lambda_f92b361d_helper_func_cdecl(StatefulObject** aHandle)
 {
-    QueueIfPending(*a_object, BSTSingletonSDMBase_pinstanceS_ModelDB);
+    QueueIfPending(*aHandle, BSTSingletonSDMBase_pinstanceS_ModelDB);
     return true;
 }
 }   // namespace ns_MemoryLevelManager_lambda_f92b361d_helper_func_cdecl
@@ -583,9 +583,9 @@ public:
     BSTFormArray formArrays[159];
 };
 
-void TESDataHandler::ForEachFormOfType(int32_t formType)
+void TESDataHandler::ForEachFormOfType(int32_t aeType)
 {
-    BSTFormArray& forms = formArrays[formType];
+    BSTFormArray& forms = formArrays[aeType];
     for (TESForm* form : forms) {
         if (form) {
             TESWaterForm_TryReleaseWaterMaterial(form);
@@ -634,7 +634,7 @@ inline bool TakeHead(QueueSlot* slot, QueueNode*& taken)
 }
 
 // Takes the next slot of a ring and hands each queued node of that slot to a callback.
-void BSResource_EntryBucketQueue_Process_lambda_0ad29ab3(SlotRing* ring, Owner* owner)
+void BSResource_EntryBucketQueue_Process_lambda_0ad29ab3(SlotRing* ring, Owner* aFunctor)
 {
     uint32_t index;
     do {
@@ -663,7 +663,7 @@ void BSResource_EntryBucketQueue_Process_lambda_0ad29ab3(SlotRing* ring, Owner* 
         if (!found) {
             return;
         }
-        BSResource_EntryDBBase_ReleaseEntry_BGSBtoDB(owner->context, node, index);
+        BSResource_EntryDBBase_ReleaseEntry_BGSBtoDB(aFunctor->context, node, index);
     }
 }
 }   // namespace ns_BSResource_EntryBucketQueue_Process_lambda_0ad29ab3
@@ -826,7 +826,7 @@ inline bool TakeHead(QueueSlot* slot, QueueNode*& taken)
 }
 
 // Takes the next slot of a ring and hands each queued node of that slot to a callback.
-void BSResource_EntryBucketQueue_Process_lambda_8ae753ca(SlotRing* ring, Owner* owner)
+void BSResource_EntryBucketQueue_Process_lambda_8ae753ca(SlotRing* ring, Owner* aFunctor)
 {
     uint32_t index;
     do {
@@ -855,7 +855,7 @@ void BSResource_EntryBucketQueue_Process_lambda_8ae753ca(SlotRing* ring, Owner* 
         if (!found) {
             return;
         }
-        BSResource_EntryDBBase_ReleaseEntry_BGSBttDB(owner->context, node, index);
+        BSResource_EntryDBBase_ReleaseEntry_BGSBttDB(aFunctor->context, node, index);
     }
 }
 }   // namespace ns_BSResource_EntryBucketQueue_Process_lambda_8ae753ca
@@ -900,7 +900,7 @@ inline bool TakeHead(QueueSlot* slot, QueueNode*& taken)
 }
 
 // Takes the next slot of a ring and hands each queued node of that slot to a callback.
-void BSResource_EntryBucketQueue_Process_lambda_bd5620dd(SlotRing* ring, Owner* owner)
+void BSResource_EntryBucketQueue_Process_lambda_bd5620dd(SlotRing* ring, Owner* aFunctor)
 {
     uint32_t index;
     do {
@@ -929,7 +929,7 @@ void BSResource_EntryBucketQueue_Process_lambda_bd5620dd(SlotRing* ring, Owner* 
         if (!found) {
             return;
         }
-        BSResource_EntryDBBase_ReleaseEntry_BGSTerrainVisibilityDataDB(owner->context, node, index);
+        BSResource_EntryDBBase_ReleaseEntry_BGSTerrainVisibilityDataDB(aFunctor->context, node, index);
     }
 }
 }   // namespace ns_BSResource_EntryBucketQueue_Process_lambda_bd5620dd
@@ -961,7 +961,7 @@ struct NodeSink {
 void BSResource_EntryDBBase_ReleaseEntry_BSPrecomputedVisibility(void* target, QueueNode* node, uint32_t index);
 
 // Takes the next slot of a ring, pops one node under that slot's lock and hands it on; repeats while nodes remain.
-void BSResource_EntryBucketQueue_Process_lambda_c1846ae7(SlotRing* ring, NodeSink* sink)
+void BSResource_EntryBucketQueue_Process_lambda_c1846ae7(SlotRing* ring, NodeSink* aFunctor)
 {
     long oldValue;
     do {
@@ -998,7 +998,7 @@ void BSResource_EntryBucketQueue_Process_lambda_c1846ae7(SlotRing* ring, NodeSin
         _InterlockedExchange(&slot->lock, 0);
         if (!found)
             break;
-        BSResource_EntryDBBase_ReleaseEntry_BSPrecomputedVisibility(sink->target, node, index);
+        BSResource_EntryDBBase_ReleaseEntry_BSPrecomputedVisibility(aFunctor->target, node, index);
     }
 }
 }   // namespace ns_BSResource_EntryBucketQueue_Process_lambda_c1846ae7
@@ -1046,7 +1046,7 @@ extern "C" {
 }
 
 // Drains one bucket of the release queue, releasing every entry it finds.  src: PDB 1.10.155
-extern "C" void __fastcall BSResource_EntryBucketQueue_Process_lambda_f9a5821f(EntryBucketQueue* queue, void** database)
+extern "C" void __fastcall BSResource_EntryBucketQueue_Process_lambda_f9a5821f(EntryBucketQueue* queue, void** aFunctor)
 {
     unsigned int step;
     for (;;)
@@ -1096,7 +1096,7 @@ extern "C" void __fastcall BSResource_EntryBucketQueue_Process_lambda_f9a5821f(E
         if (tookEntry == 0)
             break;
 
-        BSResource_EntryDBBase_ReleaseEntry_BGSBtrDB(*database, entry, step);
+        BSResource_EntryDBBase_ReleaseEntry_BGSBtrDB(*aFunctor, entry, step);
     }
 }
 }   // namespace ns_BSResource_EntryBucketQueue_Process_lambda_f9a5821f
@@ -1128,8 +1128,8 @@ struct Obj {
 
 // Flushes either all staged chunks or a single chunk from the inner buffer to the target sink.
 // src: reasoned name
-void FlushRange(Obj* self, bool all) {
-    if (all) {
+void FlushRange(Obj* self, bool abFullQueue) {
+    if (abFullQueue) {
         Inner* p = &self->inner;
         void* ptr = p->arr;
         for (int i = 0; i < 0x20; ++i) {
@@ -1163,7 +1163,7 @@ struct Queue
     Node** tail;      // 0x10
 };
 
-bool Queue::BSResource_EntryQueue_Pop_BSPrecomputedVisibility(Node** out)
+bool Queue::BSResource_EntryQueue_Pop_BSPrecomputedVisibility(Node** arpEntry)
 {
     uint32_t spins = 0;
     while (_InterlockedCompareExchange(&lock, 1, 0) != 0)
@@ -1183,7 +1183,7 @@ bool Queue::BSResource_EntryQueue_Pop_BSPrecomputedVisibility(Node** out)
     Node* node = head;
     if (node)
     {
-        *out = node;
+        *arpEntry = node;
         head = node->next;
         node->next = 0;
         result = true;

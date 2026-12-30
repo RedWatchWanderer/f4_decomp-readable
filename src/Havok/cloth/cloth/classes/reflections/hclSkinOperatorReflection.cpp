@@ -21,9 +21,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthclSkinOperator(Object* apArg1)
+void cleanupLoadedObjecthclSkinOperator(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthclSkinOperator
 

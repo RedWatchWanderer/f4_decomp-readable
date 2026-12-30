@@ -136,15 +136,15 @@ Object* BSTFactoryManager_GetFactory_BShkNonTransformController(void*, void*) th
 void* BSFixedString_ctor_char(BSFixedString*, const char*) throw();
 void BSFixedString_dtor(BSFixedString*) throw();
 
-BShkNonTransformController* BShkNonTransformController_Create_hkStringPtr(void* apArg1, unsigned int apArg2, NiAVObject* apArg3)
+BShkNonTransformController* BShkNonTransformController_Create_hkStringPtr(void* apArg1, unsigned int auiSource, NiAVObject* apRoot)
 {
-    ConstructionInfo tmp;
-    tmp.m0 = apArg1;
-    BShkNonTransformController_ConstructionInfo_ParseName(&tmp);
-    tmp.m10 = apArg2;
-    tmp.m8 = apArg3;
+    ConstructionInfo cinfo;
+    cinfo.m0 = apArg1;
+    BShkNonTransformController_ConstructionInfo_ParseName(&cinfo);
+    cinfo.m10 = auiSource;
+    cinfo.m8 = apRoot;
     BSFixedString tmp3;
-    void* result2 = BSFixedString_ctor_char(&tmp3, tmp.name);
+    void* result2 = BSFixedString_ctor_char(&tmp3, cinfo.name);
     BShkNonTransformController* value6 = 0;
     void* result3 = BSTSingletonImplicit_QInstance_BShkNonTransformController();
     Object* result4 = BSTFactoryManager_GetFactory_BShkNonTransformController(result3, result2);
@@ -155,7 +155,7 @@ BShkNonTransformController* BShkNonTransformController_Create_hkStringPtr(void* 
     BSFixedString_dtor(&tmp3);
     if (value6 != 0)
     {
-        if (!value6->Init(&tmp))
+        if (!value6->Init(&cinfo))
         {
             value6->vf0(1);
             value6 = 0;
@@ -390,12 +390,12 @@ struct Table {
 };
 
 // src: reasoned name (hash-table get: copies the mapped value out when the key is present)
-bool ScatterTableGet(Table* table, const uint64_t& key, void*& value)
+bool ScatterTableGet(Table* table, const uint64_t& aKey, void*& aValue)
 {
-    Entry* entry = table->find(key);
+    Entry* entry = table->find(aKey);
     bool found = entry != 0;
     if (found)
-        value = entry->value;
+        aValue = entry->value;
     return found;
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_BShkNonTransformController
@@ -438,10 +438,10 @@ struct Owner {
 };
 
 // src: reasoned name (hash-table find returning the mapped value, or 0)
-void* ScatterTableFindValue(Owner* table, const uint64_t& key)
+void* ScatterTableFindValue(Owner* table, const uint64_t& arName)
 {
     void* value = 0;
-    Entry* e = table->table.find(key);
+    Entry* e = table->table.find(arName);
     if (e)
         value = e->value;
     return value;

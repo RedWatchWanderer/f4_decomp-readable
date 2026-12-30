@@ -39,18 +39,18 @@ struct ReaderAdapter {
     hkSocket* m_socket;
 };
 
-int hkSocket_ReaderAdapter_read(ReaderAdapter* stream, void* buffer, int count)
+int hkSocket_ReaderAdapter_read(ReaderAdapter* stream, void* buf, int nbytes)
 {
     int written = 0;
-    if (count > 0) {
+    if (nbytes > 0) {
         do {
-            int result = stream->m_socket->read((char*)buffer + written, count - written);
+            int result = stream->m_socket->read((char*)buf + written, nbytes - written);
             written += result;
             if (result == 0)
                 return written;
-        } while (written < count);
+        } while (written < nbytes);
     }
-    return count;
+    return nbytes;
 }
 }   // namespace ns_hkSocket_ReaderAdapter_read
 
@@ -101,18 +101,18 @@ struct WriterAdapter {
     hkSocket* m_socket;
 };
 
-int hkSocket_WriterAdapter_write(WriterAdapter* stream, char* buffer, int count)
+int hkSocket_WriterAdapter_write(WriterAdapter* stream, char* buf, int nbytes)
 {
     int total = 0;
-    if (count > 0) {
+    if (nbytes > 0) {
         do {
-            int read = stream->m_socket->read(buffer + total, count - total);
+            int read = stream->m_socket->read(buf + total, nbytes - total);
             total += read;
             if (read == 0)
                 return total;
-        } while (total < count);
+        } while (total < nbytes);
     }
-    return count;
+    return nbytes;
 }
 }   // namespace ns_hkSocket_WriterAdapter_write
 
@@ -188,10 +188,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkBsdSocket_operator_new(unsigned long long value)
+void hkBsdSocket_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkBsdSocket_operator_new
 

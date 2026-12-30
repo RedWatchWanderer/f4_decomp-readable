@@ -555,8 +555,8 @@ private:
     BSGFxShaderFXTarget_ctor_Scaleform_Value_ right;
 };
 
-FXCrosshairTicks::FXCrosshairTicks(const GFxValue& parent)
-    : BSGFxShaderFXTarget_ctor_Scaleform_Value_(parent),
+FXCrosshairTicks::FXCrosshairTicks(const GFxValue& arValue)
+    : BSGFxShaderFXTarget_ctor_Scaleform_Value_(arValue),
       up(*BSGFxObject_GetMember(&value, GFxValue().Storage(), str_Up)),
       down(*BSGFxObject_GetMember(&value, GFxValue().Storage(), "Down")),
       left(*BSGFxObject_GetMember(&value, GFxValue().Storage(), "Left")),

@@ -88,7 +88,7 @@ struct Elem {
     int unk1c;
 };
 
-extern "C" int hclClothData_findMeshBufferIndex(const hclClothData* self, void* rdx, int r8d, int r9d)
+extern "C" int hclClothData_findMeshBufferIndex(const hclClothData* self, void* meshName, int meshType, int meshSubType)
 {
     int ebx = 0;
     if (self->m_bufferDefinitions_m_size > 0) {
@@ -96,9 +96,9 @@ extern "C" int hclClothData_findMeshBufferIndex(const hclClothData* self, void* 
         do {
             Elem* rdi = reinterpret_cast<Elem*>(self->m_bufferDefinitions_m_data[esi]);
             uint64_t rdxv = rdi->unk10 & 0xfffffffffffffffeULL;
-            if (hkString_strCasecmp(rdx, rdxv) == 0 &&
-                rdi->unk18 == r8d &&
-                rdi->unk1c == r9d) {
+            if (hkString_strCasecmp(meshName, rdxv) == 0 &&
+                rdi->unk18 == meshType &&
+                rdi->unk1c == meshSubType) {
                 return ebx;
             }
             ++ebx;
@@ -193,16 +193,16 @@ static __forceinline void IncrementRef16(volatile long* pCounter)
 
 // Keeps a reference on the object and appends it to the owner's list.
 // src: reasoned name
-void hclClothData::addAction(hclAction* pObject)
+void hclClothData::addAction(hclAction* action)
 {
-    if (pObject->m_count.m_parts.m_sFlags != 0)
-        IncrementRef16(&pObject->m_count.m_iWord);
+    if (action->m_count.m_parts.m_sFlags != 0)
+        IncrementRef16(&action->m_count.m_iWord);
 
     ObjectList* pList = &m_actions;
     if (pList->m_iSize == (int32_t)(pList->m_uiCapacity & 0x3fffffff))
         hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, pList, 8);
 
-    pList->m_pData[pList->m_iSize++] = pObject;
+    pList->m_pData[pList->m_iSize++] = action;
 }
 }   // namespace ns_hclClothData_addAction
 

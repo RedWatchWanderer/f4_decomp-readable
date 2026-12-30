@@ -444,8 +444,8 @@ public:
 };
 
 // Constructs a pick result array in place.
-NiPick::Results* NiPick::Results::NiPick_Results_ctor(uint32_t maxSize, uint32_t growBy) {
-    this->Results::Results(maxSize, growBy);
+NiPick::Results* NiPick::Results::NiPick_Results_ctor(uint32_t uiInitialSize, uint32_t uiGrowBy) {
+    this->Results::Results(uiInitialSize, uiGrowBy);
     return this;
 }
 }   // namespace ns_NiPick_Results_ctor

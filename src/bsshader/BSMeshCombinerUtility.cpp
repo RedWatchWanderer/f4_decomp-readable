@@ -56,12 +56,12 @@ inline MemoryManager* GetManager()
 	return &MemoryManager_Instance_cbuffer;
 }
 
-void BSMeshCombinerUtility_TryScrapFree(void* block)
+void BSMeshCombinerUtility_TryScrapFree(void* apMem)
 {
-	if (ScrapHeap_IsHeapOf(GetManager()->GetThreadScrapHeap(), block))
-		ScrapHeap_Deallocate(GetManager()->GetThreadScrapHeap(), block);
+	if (ScrapHeap_IsHeapOf(GetManager()->GetThreadScrapHeap(), apMem))
+		ScrapHeap_Deallocate(GetManager()->GetThreadScrapHeap(), apMem);
 	else
-		GetManager()->Deallocate(block, true);
+		GetManager()->Deallocate(apMem, true);
 }
 }   // namespace ns_BSMeshCombinerUtility_TryScrapFree
 
@@ -342,7 +342,7 @@ enum MeshCombinerTechnique {
 }
 
 // src: PC_PDB_2019 0x14285a4d0
-void BSMeshCombinerUtility::ProcessBuffers(VertexBufferCSData& data)
+void BSMeshCombinerUtility::ProcessBuffers(VertexBufferCSData& arVBufferData)
 {
     bool hasRenderContext = false;
     if (BSGraphics_pCurContext->context) {
@@ -351,51 +351,51 @@ void BSMeshCombinerUtility::ProcessBuffers(VertexBufferCSData& data)
 
     const unsigned int groupShift = BSMeshCombinerComputeShader_Threads2ExponentS;
     const unsigned int groupSize = 1u << groupShift;
-    const unsigned int paddedCount = (groupSize - 1) + data.vertexCount;
+    const unsigned int paddedCount = (groupSize - 1) + arVBufferData.vertexCount;
     const unsigned int groupsX = (paddedCount & ~(groupSize - 1)) >> groupShift;
 
-    unsigned int technique = data.writeColors ? kWriteColors : 0;
-    if (data.expandPositions) {
+    unsigned int technique = arVBufferData.writeColors ? kWriteColors : 0;
+    if (arVBufferData.expandPositions) {
         technique |= kExpandPositions;
     }
 
-    MeshCombinerConstants constants;
-    const uint64_t destinationDesc = data.destinationDesc;
+    MeshCombinerConstants cbDesc;
+    const uint64_t destinationDesc = arVBufferData.destinationDesc;
     if (destinationDesc & kNormalAttributes) {
-        constants.sourceNormalOffset = ((data.sourceDesc >> 14) & kOffsetMask) + data.sourcePositionOffset;
-        constants.destinationNormalOffset = (destinationDesc >> 14) & kOffsetMask;
+        cbDesc.sourceNormalOffset = ((arVBufferData.sourceDesc >> 14) & kOffsetMask) + arVBufferData.sourcePositionOffset;
+        cbDesc.destinationNormalOffset = (destinationDesc >> 14) & kOffsetMask;
         technique |= kWriteNormals;
     }
     if (destinationDesc & kTangentAttributes) {
-        constants.sourceTangentOffset = ((data.sourceDesc >> 18) & kOffsetMask) + data.sourcePositionOffset;
-        constants.destinationTangentOffset = (destinationDesc >> 18) & kOffsetMask;
+        cbDesc.sourceTangentOffset = ((arVBufferData.sourceDesc >> 18) & kOffsetMask) + arVBufferData.sourcePositionOffset;
+        cbDesc.destinationTangentOffset = (destinationDesc >> 18) & kOffsetMask;
         technique |= kWriteTangents;
     }
-    if (data.writeColors) {
+    if (arVBufferData.writeColors) {
         technique |= kWriteColors;
-        constants.sourceColorOffset = ((data.sourceDesc >> 22) & kOffsetMask) + data.sourcePositionOffset;
-        constants.destinationColorOffset = (destinationDesc >> 22) & kOffsetMask;
-        if (data.sourceDesc & kColorAttributes) {
+        cbDesc.sourceColorOffset = ((arVBufferData.sourceDesc >> 22) & kOffsetMask) + arVBufferData.sourcePositionOffset;
+        cbDesc.destinationColorOffset = (destinationDesc >> 22) & kOffsetMask;
+        if (arVBufferData.sourceDesc & kColorAttributes) {
             technique |= kReadColors;
         }
     }
 
-    constants.sourcePositionOffset = data.sourcePositionOffset;
-    constants.vertexCount = data.vertexCount;
-    constants.destinationStride = static_cast<unsigned int>((destinationDesc & 0xf) << 2);
-    constants.origin.x = data.origin->x;
-    constants.origin.y = data.origin->y;
-    constants.origin.z = data.origin->z;
+    cbDesc.sourcePositionOffset = arVBufferData.sourcePositionOffset;
+    cbDesc.vertexCount = arVBufferData.vertexCount;
+    cbDesc.destinationStride = static_cast<unsigned int>((destinationDesc & 0xf) << 2);
+    cbDesc.origin.x = arVBufferData.origin->x;
+    cbDesc.origin.y = arVBufferData.origin->y;
+    cbDesc.origin.z = arVBufferData.origin->z;
 
     BSGraphics::StructuredBuffer* transforms = BSGraphics_gRenderer.CreateStructuredBuffer(
-        80, data.transformCount, false, false, data.transforms, false, false);
+        80, arVBufferData.transformCount, false, false, arVBufferData.transforms, false, false);
     if (!hasRenderContext && !BSGraphics_pCurContext->context) {
         BSGraphics_gRenderer.BSGraphics_Renderer_Lock();
     }
     BSGraphics_gRenderer.CSSetStructuredBufferSR(0, transforms);
-    BSGraphics_gRenderer.CSSetStructuredBufferSR(1, data.vertexTransformIndices);
-    BSGraphics_gRenderer.BSGraphics_Renderer_CSSetBufferUAV_VertexBuffer(0, data.destination);
-    BSGraphics_gRenderer.SetComputeConstants(reinterpret_cast<unsigned char*>(&constants), sizeof(constants));
+    BSGraphics_gRenderer.CSSetStructuredBufferSR(1, arVBufferData.vertexTransformIndices);
+    BSGraphics_gRenderer.BSGraphics_Renderer_CSSetBufferUAV_VertexBuffer(0, arVBufferData.destination);
+    BSGraphics_gRenderer.SetComputeConstants(reinterpret_cast<unsigned char*>(&cbDesc), sizeof(cbDesc));
     BSMeshCombinerComputeShader_pMeshCombinerCS->Run(technique, groupsX, 1, 1);
     BSGraphics_gRenderer.CSSetStructuredBufferSR(0, nullptr);
     BSGraphics_gRenderer.CSSetStructuredBufferSR(1, nullptr);
@@ -447,11 +447,11 @@ struct LocalVisitor {
     bool BSMeshCombinerUtility_lambda_9dda3d21_operator_call(void* const* object);
 };
 
-bool LocalVisitor::BSMeshCombinerUtility_lambda_9dda3d21_operator_call(void* const* object)
+bool LocalVisitor::BSMeshCombinerUtility_lambda_9dda3d21_operator_call(void* const* aHandle)
 {
-    if (*object != NULL)
+    if (*aHandle != NULL)
     {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->handles, *object, id);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->handles, *aHandle, id);
     }
     return false;
 }
@@ -476,9 +476,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 // Helper bound to its address in the shared symbol map.
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* a, void* b);
 
-bool BSMeshCombinerUtility_lambda_46394764_helper_func_cdecl(void* arg)
+bool BSMeshCombinerUtility_lambda_46394764_helper_func_cdecl(void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, arg);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BSMeshCombinerUtility_lambda_46394764_helper_func_cdecl

@@ -35,9 +35,9 @@ void BSResource_Streamer_RescheduleEntry_NiNode(void* table, RegistryItem* item,
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool WorldCameraMode_lambda_3917b636_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool WorldCameraMode_lambda_3917b636_operator_call(const RegistryKey* key, RegistryItem* const& aHandle)
 {
-    RegistryItem* entry = item;
+    RegistryItem* entry = aHandle;
     if (entry) {
         BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB->table, entry, key->id);
     }
@@ -58,10 +58,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool WorldCameraMode_lambda_4b841932_operator_call(void* context, Entry** item)
+bool WorldCameraMode_lambda_4b841932_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -614,8 +614,8 @@ void UpdateFrameTimer()
         float value = (float)WorldCameraMode_MapTimer_uiLastTime;
         value *= real_3a83126f;
 
-        NiUpdateData params = { value, 0, 1, 0 };
-        NiAVObject_Update(WorldCameraMode_spCloudLayer, &params);
+        NiUpdateData upd = { value, 0, 1, 0 };
+        NiAVObject_Update(WorldCameraMode_spCloudLayer, &upd);
 
         BSShaderManager_St_uiTextureTransformCurrentBuffer ^= 1;
     }
@@ -734,10 +734,10 @@ public:
 extern SettingsSwitch* WorldCameraMode_spCloudLayer;  // the settings object, when it exists
 
 // src: reasoned name. Switches the setting on unless the flag says otherwise.
-void WorldCameraMode_SetCloudsVisible(bool disabled)
+void WorldCameraMode_SetCloudsVisible(bool abVisible)
 {
     if (WorldCameraMode_spCloudLayer) {
-        WorldCameraMode_spCloudLayer->SetEnabled(!disabled);
+        WorldCameraMode_spCloudLayer->SetEnabled(!abVisible);
     }
 }
 }   // namespace ns_WorldCameraMode_SetCloudsVisible
@@ -1023,12 +1023,12 @@ void WorldCameraMode::SwitchWorldToLOD()
         TESObjectCELL_ForEachReference_MoveMapRefFunctor(psky2, &kmoveFunc);
     }
 
-    tagRECT kemptyRect;
-    kemptyRect.top = 0;
-    kemptyRect.right = 0;
-    kemptyRect.left = 0;
-    kemptyRect.bottom = 0;
-    BSShaderManager::SetLoadedRange(&kemptyRect);
+    tagRECT kemptyrect;
+    kemptyrect.top = 0;
+    kemptyrect.right = 0;
+    kemptyrect.left = 0;
+    kemptyrect.bottom = 0;
+    BSShaderManager::SetLoadedRange(&kemptyrect);
 }
 }   // namespace ns_WorldCameraMode_SwitchWorldToLOD
 
@@ -1188,9 +1188,9 @@ void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, Registr
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool WorldCameraMode_lambda_70ccfebf_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool WorldCameraMode_lambda_70ccfebf_operator_call(const RegistryKey* key, RegistryItem* const& aHandle)
 {
-    RegistryItem* entry = item;
+    RegistryItem* entry = aHandle;
     if (entry) {
         BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->table, entry, key->id);
     }
@@ -1208,9 +1208,9 @@ void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, Registry
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool WorldCameraMode_lambda_9fe1b1a3_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool WorldCameraMode_lambda_9fe1b1a3_operator_call(const RegistryKey* key, RegistryItem* const& aHandle)
 {
-    RegistryItem* entry = item;
+    RegistryItem* entry = aHandle;
     if (entry) {
         BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->table, entry, key->id);
     }
@@ -1223,9 +1223,9 @@ namespace ns_WorldCameraMode_lambda_f148fc29_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool WorldCameraMode_lambda_f148fc29_operator_call(void*, void* entry)
+bool WorldCameraMode_lambda_f148fc29_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_WorldCameraMode_lambda_f148fc29_operator_call
@@ -1237,9 +1237,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool WorldCameraMode_lambda_f148fc29_helper_func_cdecl(void* const& item)
+bool WorldCameraMode_lambda_f148fc29_helper_func_cdecl(void* const& aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_WorldCameraMode_lambda_f148fc29_helper_func_cdecl
@@ -1251,10 +1251,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool WorldCameraMode_lambda_14fd76e7_operator_call(void* context, ManagedObject* const& object)
+bool WorldCameraMode_lambda_14fd76e7_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1271,10 +1271,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool WorldCameraMode_lambda_14fd76e7_helper_func_cdecl(ManagedObject* const& object)
+bool WorldCameraMode_lambda_14fd76e7_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1302,7 +1302,7 @@ struct GridCellArray
 TESObjectCELL** GridCellArray_Get(GridCellArray* grid, uint32_t column, uint32_t row);
 uint32_t CullCellNodeFunctor_operator_call(Visitor* visitor, TESObjectCELL* occupant);
 
-uint32_t GridCellArray_ForEachAttachedCell_CullCellNodeFunctor(GridCellArray* grid, Visitor* visitor, TESObjectCELL* start)
+uint32_t GridCellArray_ForEachAttachedCell_CullCellNodeFunctor(GridCellArray* grid, Visitor* arFunctor, TESObjectCELL* apStartCell)
 {
     uint32_t result = 1;
     for (uint32_t column = 0; column < grid->iDimension && result == 1; ++column)
@@ -1312,13 +1312,13 @@ uint32_t GridCellArray_ForEachAttachedCell_CullCellNodeFunctor(GridCellArray* gr
             TESObjectCELL* occupant = *GridCellArray_Get(grid, column, row);
             if (occupant && occupant->cCellState == 8)
             {
-                if (start)
+                if (apStartCell)
                 {
-                    if (start != occupant)
+                    if (apStartCell != occupant)
                         continue;
-                    start = 0;
+                    apStartCell = 0;
                 }
-                result = CullCellNodeFunctor_operator_call(visitor, occupant);
+                result = CullCellNodeFunctor_operator_call(arFunctor, occupant);
             }
         }
     }
@@ -1411,13 +1411,13 @@ struct Cls_ctx {
     uint16_t unk132;
 };
 
-extern "C" int CullCellNodeFunctor_operator_call(uint8_t* self, void* handle)
+extern "C" int CullCellNodeFunctor_operator_call(uint8_t* self, void* arCell)
 {
     uint32_t* table = &WorldCameraMode_CulledCellNodes;
     uint64_t count = 6;
     do {
         uint32_t idx = *table;
-        Cls_ctx* ctx = static_cast<Cls_ctx*>(TESObjectCELL_Get3D(handle));
+        Cls_ctx* ctx = static_cast<Cls_ctx*>(TESObjectCELL_Get3D(arCell));
         if (ctx != nullptr && idx < ctx->unk132) {
             void* obj = ctx->unk128[idx];
             if (obj != nullptr) {
@@ -1586,11 +1586,11 @@ struct Target {
 struct Owner { virtual void p0(); virtual void b1(); virtual void b2(); virtual void b3(); virtual void b4(); virtual void b5(); virtual void b6(); virtual void b7(); virtual void b8(); virtual void b9(); virtual void b10(); virtual void b11(); virtual void b12(); virtual void b13(); virtual void b14(); virtual void b15(); virtual void b16(); virtual void b17(); virtual void b18(); virtual void b19(); virtual void b20(); virtual void b21(); virtual void b22(); virtual void b23(); virtual void b24(); virtual void b25(); virtual void b26(); virtual void b27(); virtual void b28(); virtual void b29(); virtual void b30(); virtual void b31(); virtual void b32(); virtual void b33(); virtual void b34(); virtual void b35(); virtual void b36(); virtual void b37(); virtual void b38(); virtual void b39(); virtual void b40(); virtual void b41(); virtual void b42(); virtual void b43(); virtual void b44(); virtual void b45(); virtual void b46(); virtual void b47(); virtual void b48(); virtual void b49(); virtual void b50(); virtual void b51(); virtual void b52(); virtual void b53(); virtual void b54(); virtual void b55(); virtual void b56(); virtual void b57(); virtual void Attach(Inner* obj, bool flag); };
 struct Mgr { Owner* owner; };
 
-int MoveMapRefFunctor_operator_call(Mgr* self, Target* target)
+int MoveMapRefFunctor_operator_call(Mgr* self, Target* apRef)
 {
-    if (target && target->holder->IsSet())
+    if (apRef && apRef->holder->IsSet())
     {
-        Inner* inner = target->GetInner();
+        Inner* inner = apRef->GetInner();
         inner->link->Notify(inner);
         self->owner->Attach(inner, true);
     }

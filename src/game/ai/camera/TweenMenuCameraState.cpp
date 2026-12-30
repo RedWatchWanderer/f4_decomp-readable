@@ -54,8 +54,8 @@ public:
 };
 
 // src: RTTI (TweenMenuCameraState vtable)
-TweenMenuCameraState::TweenMenuCameraState(TESCamera* camera, uint32_t id)
-    : TESCameraState(camera, id), initialRotation(NiQuaternion_IDENTITY), tweenState(0), initialOffset(NiPoint2_ZERO),
+TweenMenuCameraState::TweenMenuCameraState(TESCamera* arCamera, uint32_t auiID)
+    : TESCameraState(arCamera, auiID), initialRotation(NiQuaternion_IDENTITY), tweenState(0), initialOffset(NiPoint2_ZERO),
       currentOffset(NiPoint2_ZERO), tweenTimer(0), tweenDuration(0), tweenComplete(false)
 {
 }

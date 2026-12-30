@@ -86,8 +86,8 @@ void PipboyCompanionService::SendDataUpdate()
         if (pConnection && !bShuttingDown) {
         PipboyDataManager* pManager = BSTSingletonSDMBase_pinstanceS_PipboyDataManager;
         if (!bFullSyncDone || pManager->bHasChanges) {
-            BSBinarySerializer kSerializer(SerializationBuffer);
-            pManager->SerializeChanges(kSerializer, !bFullSyncDone);
+            BSBinarySerializer serializer(SerializationBuffer);
+            pManager->SerializeChanges(serializer, !bFullSyncDone);
             pConnection->QueueMessage(SerializationBuffer.pBuffer, SerializationBuffer.uiSize, static_cast<BSCompanionConnection::MESSAGE_TYPE>(3));
             SerializationBuffer.Clear();
             bFullSyncDone = true;

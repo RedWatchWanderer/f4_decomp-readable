@@ -341,12 +341,12 @@ struct BGSKeywordForm {
     uint32_t pad1c;
 };
 
-extern "C" void BGSKeywordForm_RemoveKeyword(BGSKeywordForm* self, BGSKeyword* item)
+extern "C" void BGSKeywordForm_RemoveKeyword(BGSKeywordForm* self, BGSKeyword* apKeyword)
 {
-    if (item == nullptr) {
+    if (apKeyword == nullptr) {
         return;
     }
-    uint32_t index = KeywordIndex(self, item);
+    uint32_t index = KeywordIndex(self, apKeyword);
     if (index != 0xFFFFFFFF) {
         uint32_t count = self->uiNumKeywords;
         void** data = self->pKeywordsA;
@@ -481,10 +481,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSKeywordForm_lambda_3917b636_operator_call(const uint32_t& key, void* const& item)
+bool BGSKeywordForm_lambda_3917b636_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -497,10 +497,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSKeywordForm_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool BGSKeywordForm_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -514,10 +514,10 @@ bool BGSKeywordForm_lambda_4b841932_operator_call(void* context, ManagedObject* 
 namespace ns_BGSKeywordForm_lambda_2134234a_operator_call {
 void BGSKeywordForm_AddKeyword(void* target, void* source);
 
-int BGSKeywordForm_lambda_2134234a_operator_call(void*** handle, void* source)
+int BGSKeywordForm_lambda_2134234a_operator_call(void*** handle, void* apKey)
 {
-    if (source != 0)
-        BGSKeywordForm_AddKeyword(**handle, source);
+    if (apKey != 0)
+        BGSKeywordForm_AddKeyword(**handle, apKey);
     return 1;
 }
 }   // namespace ns_BGSKeywordForm_lambda_2134234a_operator_call
@@ -529,10 +529,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSKeywordForm_lambda_cbc57b4b_operator_call(const uint32_t& key, void* const& item)
+bool BGSKeywordForm_lambda_cbc57b4b_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -545,10 +545,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSKeywordForm_lambda_f07b6d61_operator_call(const uint32_t& key, void* const& item)
+bool BGSKeywordForm_lambda_f07b6d61_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -561,10 +561,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSKeywordForm_lambda_a2001931_operator_call(const uint32_t& key, void* const& item)
+bool BGSKeywordForm_lambda_a2001931_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -577,9 +577,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager (the first argument is not used); always returns true.
-bool BGSKeywordForm_lambda_7ab1aec4_operator_call(void* context, void* const& item)
+bool BGSKeywordForm_lambda_7ab1aec4_operator_call(void* context, void* const& aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSKeywordForm_lambda_7ab1aec4_operator_call
@@ -591,9 +591,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool BGSKeywordForm_lambda_7ab1aec4_helper_func_cdecl(void* const& item)
+bool BGSKeywordForm_lambda_7ab1aec4_helper_func_cdecl(void* const& aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSKeywordForm_lambda_7ab1aec4_helper_func_cdecl
@@ -605,10 +605,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSKeywordForm_lambda_824e76f5_operator_call(void* context, ManagedObject* const& object)
+bool BGSKeywordForm_lambda_824e76f5_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -625,10 +625,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSKeywordForm_lambda_824e76f5_helper_func_cdecl(ManagedObject* const& object)
+bool BGSKeywordForm_lambda_824e76f5_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -645,10 +645,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSKeywordForm_lambda_0cf9b78a_operator_call(void* context, ManagedObject* const& object)
+bool BGSKeywordForm_lambda_0cf9b78a_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -761,16 +761,16 @@ public:
 };
 
 // Visits every form and the extra one.
-void BGSKeywordForm::BGSKeywordForm_ForEachKeyword_lambda_2134234a(VisitContext* context) {
+void BGSKeywordForm::BGSKeywordForm_ForEachKeyword_lambda_2134234a(VisitContext* arFunc) {
     for (uint32_t i = 0; i < uiNumKeywords; ++i) {
         VisitedForm* form = pKeywordsA[i];
         if (form) {
-            BGSKeywordForm_AddKeyword(context->holder->visitor, form);
+            BGSKeywordForm_AddKeyword(arFunc->holder->visitor, form);
         }
     }
     VisitedForm* extra = GetExtra();
     if (extra) {
-        BGSKeywordForm_AddKeyword(context->holder->visitor, extra);
+        BGSKeywordForm_AddKeyword(arFunc->holder->visitor, extra);
     }
 }
 }   // namespace ns_BGSKeywordForm_ForEachKeyword_lambda_2134234a
@@ -852,23 +852,23 @@ namespace ns_KeywordIndex {
 // addr: 0x140142070
 // src: reasoned from keyword array lookup with virtual fallback
 struct KeywordForm_140142070 { void** vtable; char pad[8]; void** arr; unsigned int count; };
-int KeywordIndex(KeywordForm_140142070* self, void* keyword) {
-    unsigned int count = self->count;
+int KeywordIndex(KeywordForm_140142070* arKW, void* apKeyword) {
+    unsigned int count = arKW->count;
     int found = -1;
     unsigned int i = 0;
     unsigned int n = 0;
     if (count) {
-        void** arr = self->arr;
+        void** arr = arKW->arr;
         do {
             unsigned int keep = 1;
-            if (arr[n] == keyword) { keep = 0; found = (int)i; }
+            if (arr[n] == apKeyword) { keep = 0; found = (int)i; }
             ++i;
             if (keep != 1) n = count;
             ++n;
         } while (n < count);
     }
-    void* p = ((void*(__fastcall*)(void*))self->vtable[7])(self);
-    if (p && p == keyword) found = (int)i;
+    void* p = ((void*(__fastcall*)(void*))arKW->vtable[7])(arKW);
+    if (p && p == apKeyword) found = (int)i;
     return found;
 }
 }   // namespace ns_KeywordIndex

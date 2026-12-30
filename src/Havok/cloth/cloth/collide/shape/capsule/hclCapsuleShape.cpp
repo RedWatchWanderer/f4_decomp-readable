@@ -56,8 +56,8 @@ struct hclCapsuleShape {
 // Binding a reference to the vtable field pins the store order: the vtable
 // store then stays after the two field stores, and rbx is saved just before
 // the call.
-hclCapsuleShape* hclCapsuleShape_ctor_hkVector4f(hclCapsuleShape* self, void* pCenter,
-                               void* pDirection, float fRadius)
+hclCapsuleShape* hclCapsuleShape_ctor_hkVector4f(hclCapsuleShape* self, void* start,
+                               void* end, float radius)
 {
     void*& pVTable = self->m_pVTable;
 
@@ -66,7 +66,7 @@ hclCapsuleShape* hclCapsuleShape_ctor_hkVector4f(hclCapsuleShape* self, void* pC
 
     pVTable = hclCapsuleShape_vftable;
 
-    hclCapsuleShape_init(self, pCenter, pDirection, fRadius);
+    hclCapsuleShape_init(self, start, end, radius);
 
     return self;
 }

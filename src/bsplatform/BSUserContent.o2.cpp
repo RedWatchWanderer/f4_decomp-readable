@@ -277,13 +277,13 @@ template <class T, class A = BSTArrayHeapAllocator>
 class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
 {
 public:
-	bool SetAllocSize(unsigned int allocSize)
+	bool SetAllocSize(unsigned int aiAllocSize)
 	{
 		BSTArrayAllocatorFunctor<A> functor(this);
 		try
 		{
 			return BSTArrayBase_SetAllocSize(reinterpret_cast<BSTArrayBase*>(reinterpret_cast<char*>(this)
-													 + sizeof(BSTArrayHeapAllocator)), functor, capacity, allocSize, sizeof(T));
+													 + sizeof(BSTArrayHeapAllocator)), functor, capacity, aiAllocSize, sizeof(T));
 		}
 		catch (...)
 		{
@@ -318,13 +318,13 @@ template <class T, class A = BSTArrayHeapAllocator>
 class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
 {
 public:
-	bool SetAllocSize(unsigned int allocSize)
+	bool SetAllocSize(unsigned int aiAllocSize)
 	{
 		BSTArrayAllocatorFunctor<A> functor(this);
 		try
 		{
 			return BSTArrayBase_SetAllocSize(reinterpret_cast<BSTArrayBase*>(reinterpret_cast<char*>(this)
-													 + sizeof(BSTArrayHeapAllocator)), functor, capacity, allocSize, sizeof(T));
+													 + sizeof(BSTArrayHeapAllocator)), functor, capacity, aiAllocSize, sizeof(T));
 		}
 		catch (...)
 		{
@@ -361,14 +361,14 @@ template <class T, class A = BSTArrayHeapAllocator>
 class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
 {
 public:
-	bool SetAllocSize(unsigned int allocSize)
+	bool SetAllocSize(unsigned int aiAllocSize)
 	{
 		BSTArrayAllocatorFunctor<A> functor(this);
 		try
 		{
 			// the BSTArrayBase subobject follows the allocator base
 			return BSTArrayBase_SetAllocSize(reinterpret_cast<BSTArrayBase*>(reinterpret_cast<char*>(this) + sizeof(BSTArrayHeapAllocator)),
-								 functor, capacity, allocSize, sizeof(T));
+								 functor, capacity, aiAllocSize, sizeof(T));
 		}
 		catch (...)
 		{
@@ -406,13 +406,13 @@ template <class T, class A = BSTArrayHeapAllocator>
 class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
 {
 public:
-	bool SetAllocSize(unsigned int allocSize)
+	bool SetAllocSize(unsigned int aiAllocSize)
 	{
 		BSTArrayAllocatorFunctor<A> functor(this);
 		try
 		{
 			return BSTArrayBase_SetAllocSize(reinterpret_cast<BSTArrayBase*>(reinterpret_cast<char*>(this)
-													 + sizeof(BSTArrayHeapAllocator)), functor, capacity, allocSize, sizeof(T));
+													 + sizeof(BSTArrayHeapAllocator)), functor, capacity, aiAllocSize, sizeof(T));
 		}
 		catch (...)
 		{

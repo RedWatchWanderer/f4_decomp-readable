@@ -237,47 +237,47 @@ public:
 };
 
 // src: symbol map (BGSIdleMarker::Load)
-bool BGSIdleMarker::Load(TESFile* file)
+bool BGSIdleMarker::Load(TESFile* apFile)
 {
-    LoadForm(file);
+    LoadForm(apFile);
     SetInitialized(false);
-    ChunkID chunk = file->GetTESChunk();
+    ChunkID chunk = apFile->GetTESChunk();
     while (chunk) {
         switch (chunk) {
         case CHUNK_OBND:
-            LoadBoundData(file);
+            LoadBoundData(apFile);
             break;
         case CHUNK_EDID: {
             FormTypeScope scope(0x62);
             ScrapBuffer buffer;
-            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(file->m_chunkSize, 8);
+            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_chunkSize, 8);
             char* editorID = buffer.m_data;
-            file->GetChunkData(editorID, file->m_chunkSize);
+            apFile->GetChunkData(editorID, apFile->m_chunkSize);
             SetFormEditorID(editorID);
             buffer.MemoryManager_AutoScrapBuffer_dtor();
             scope.Restore();
             break;
         }
         case CHUNK_VMAD:
-            LoadVMData(file);
+            LoadVMData(apFile);
             break;
         case CHUNK_KSIZ:
-            BGSKeywordForm::Load(file);
+            BGSKeywordForm::Load(apFile);
             break;
         case CHUNK_MODL:
         case CHUNK_MODT:
-            static_cast<TESModel*>(this)->LoadModelChunk(file);
+            static_cast<TESModel*>(this)->LoadModelChunk(apFile);
             break;
         case CHUNK_IDLF:
-            file->GetChunkData(&m_flags, sizeof(m_flags));
+            apFile->GetChunkData(&m_flags, sizeof(m_flags));
             break;
         case CHUNK_IDLC: {
             FormTypeScope scope(0x62);
-            if (file->m_chunkSize == 1) {
-                file->GetChunkData(&m_idleCount, sizeof(m_idleCount));
+            if (apFile->m_chunkSize == 1) {
+                apFile->GetChunkData(&m_idleCount, sizeof(m_idleCount));
             } else {
                 uint32_t count = 0;
-                file->GetChunkData(&count, sizeof(count));
+                apFile->GetChunkData(&count, sizeof(count));
                 m_idleCount = (uint8_t)count;
             }
             if (m_idleCount) {
@@ -290,20 +290,20 @@ bool BGSIdleMarker::Load(TESFile* file)
             break;
         }
         case CHUNK_IDLA:
-            LoadBGSIdleCollectionHelper::LoadIdleArray(file, m_idleCount, m_idles);
+            LoadBGSIdleCollectionHelper::LoadIdleArray(apFile, m_idleCount, m_idles);
             break;
         case CHUNK_IDLT:
-            file->GetChunkData(&m_timer, sizeof(m_timer));
+            apFile->GetChunkData(&m_timer, sizeof(m_timer));
             break;
         case CHUNK_PNAM: {
             uint32_t formID = 0;
-            file->GetChunkData(&formID, sizeof(formID));
+            apFile->GetChunkData(&formID, sizeof(formID));
             m_animArchType = (TESForm*)(uintptr_t)formID;
             break;
         }
         case CHUNK_QNAM: {
             uint32_t formID = 0;
-            file->GetChunkData(&formID, sizeof(formID));
+            apFile->GetChunkData(&formID, sizeof(formID));
             m_flavorAnim = (TESForm*)(uintptr_t)formID;
             break;
         }
@@ -312,19 +312,19 @@ bool BGSIdleMarker::Load(TESFile* file)
         case CHUNK_OBML: {
             BGSObjectTemplate* objectTemplate = GetObjectTemplate();
             if (objectTemplate)
-                objectTemplate->BGSMod_Template_Items_Load(file);
+                objectTemplate->BGSMod_Template_Items_Load(apFile);
             break;
         }
         case CHUNK_STCP:
-            LoadSoundTagComponent(file);
+            LoadSoundTagComponent(apFile);
             break;
         case CHUNK_PTRN:
-            LoadPreviewTransform(file);
+            LoadPreviewTransform(apFile);
             break;
         }
-        if (!file->NextChunk())
+        if (!apFile->NextChunk())
             break;
-        chunk = file->GetTESChunk();
+        chunk = apFile->GetTESChunk();
     }
     return true;
 }

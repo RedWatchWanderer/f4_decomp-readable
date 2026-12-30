@@ -383,7 +383,7 @@ public:
 
 // Destroys every item and frees the heap block (unless the array does not own it).  src: modding community (Buffout 4 PDB)
 template <>
-void hkArrayBase<hkRefPtr<hclClothData>>::_clearAndDeallocate(hkMemoryAllocator& allocator)
+void hkArrayBase<hkRefPtr<hclClothData>>::_clearAndDeallocate(hkMemoryAllocator& alloc)
 {
     hkRefPtr<hclClothData>* elements = m_data;
     for (int i = m_size - 1; i >= 0; i--) {
@@ -391,7 +391,7 @@ void hkArrayBase<hkRefPtr<hclClothData>>::_clearAndDeallocate(hkMemoryAllocator&
     }
     m_size = 0;
     if (m_capacityAndFlags >= 0) {
-        allocator.bufFree(m_data, (m_capacityAndFlags & CAPACITY_MASK) * static_cast<int>(sizeof(hkRefPtr<hclClothData>)));
+        alloc.bufFree(m_data, (m_capacityAndFlags & CAPACITY_MASK) * static_cast<int>(sizeof(hkRefPtr<hclClothData>)));
     }
     m_data = 0;
     m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
@@ -453,7 +453,7 @@ struct Array
     void hkArrayBase_hkRefPtr_hclCollidable_clearAndDeallocate(hkMemoryAllocator* allocator);
 };
 
-void Array::hkArrayBase_hkRefPtr_hclCollidable_clearAndDeallocate(hkMemoryAllocator* allocator)
+void Array::hkArrayBase_hkRefPtr_hclCollidable_clearAndDeallocate(hkMemoryAllocator* alloc)
 {
     Shared** base = data;
     int n = size;
@@ -467,7 +467,7 @@ void Array::hkArrayBase_hkRefPtr_hclCollidable_clearAndDeallocate(hkMemoryAlloca
     }
     size = 0;
     if (capacityAndFlags >= 0)
-        allocator->BufFree(data, (capacityAndFlags & 0x3fffffff) * 8);
+        alloc->BufFree(data, (capacityAndFlags & 0x3fffffff) * 8);
     data = 0;
     capacityAndFlags = 0x80000000;
 }

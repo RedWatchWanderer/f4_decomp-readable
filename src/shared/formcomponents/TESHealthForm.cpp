@@ -93,18 +93,18 @@ public:
 };
 
 
-uint32_t TESHealthForm_GetFormHealth(TESForm* form, TBO_InstanceData* instance) {
-    uint32_t health = instance ? instance->GetHealth() : 0;
-    if (!health && form) {
-        switch (form->GetFormType()) {
+uint32_t TESHealthForm_GetFormHealth(TESForm* apForm, TBO_InstanceData* apData) {
+    uint32_t health = apData ? apData->GetHealth() : 0;
+    if (!health && apForm) {
+        switch (apForm->GetFormType()) {
         case 0x1d:  // ARMO
-            health = static_cast<TESObjectARMO*>(form)->health;
+            health = static_cast<TESObjectARMO*>(apForm)->health;
             break;
         case 0x2c:  // AMMO
-            health = static_cast<TESAmmo*>(form)->health;
+            health = static_cast<TESAmmo*>(apForm)->health;
             break;
         default: {
-            TESHealthForm* healthForm = dynamic_cast<TESHealthForm*>(form);
+            TESHealthForm* healthForm = dynamic_cast<TESHealthForm*>(apForm);
             if (healthForm)
                 health = healthForm->health;
         }
@@ -135,9 +135,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager (the first argument is not used); always returns true.
-bool TESHealthForm_lambda_3eceb5c6_operator_call(void* context, void* const& item)
+bool TESHealthForm_lambda_3eceb5c6_operator_call(void* context, void* const& aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_TESHealthForm_lambda_3eceb5c6_operator_call

@@ -18,13 +18,13 @@ struct BSOverdrive_XAPO {
 };
 
 // src: RTTI BSOverdrive_XAPO and its XAPO processing slot
-void BSOverdrive_XAPO::Process(unsigned inputs, const XAPO_PROCESS_BUFFER_PARAMETERS *input,
-                               unsigned outputs, XAPO_PROCESS_BUFFER_PARAMETERS *output,
-                               int enabled) {
-  if (!enabled || !inputs || !input || input->BufferFlags != 1)
+void BSOverdrive_XAPO::Process(unsigned auiInputParamCount, const XAPO_PROCESS_BUFFER_PARAMETERS *apInputParams,
+                               unsigned auiOutputParamCount, XAPO_PROCESS_BUFFER_PARAMETERS *apOutputParams,
+                               int abIsEnabled) {
+  if (!abIsEnabled || !auiInputParamCount || !apInputParams || apInputParams->BufferFlags != 1)
     return;
-  float *sample = input->pBuffer;
-  unsigned count = input->ValidFrameCount * channels;
+  float *sample = apInputParams->pBuffer;
+  unsigned count = apInputParams->ValidFrameCount * channels;
   for (unsigned i = 0; i < count; ++i, ++sample) {
     float &current = *sample;
     float x = *sample; x *= inputGain;

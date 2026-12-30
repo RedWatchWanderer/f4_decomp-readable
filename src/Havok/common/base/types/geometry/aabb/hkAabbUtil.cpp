@@ -94,8 +94,8 @@ void calcAabb(const hkQsTransformf &bvToWorld, const hkAabb &aabb, hkAabb &aabbO
 
 // src: PC_PDB_2019 0x1417c3ca0
 void hkAabbUtil::calcAabb(const hkQsTransformf &bvToWorld, const hkAabb &aabb, hkAabb &aabbOut) {
-    hkTransformf transform;
-    bvToWorld.copyToTransformNoScale(transform);
+    hkTransformf bvToWorldNoScale;
+    bvToWorld.copyToTransformNoScale(bvToWorldNoScale);
     const hkSimdFloat32 half = hkSimdFloat32::getConstant<HK_QUADREAL_INV_2>();
     hkVector4f center;
     center.setAdd(aabb.m_min, aabb.m_max);
@@ -106,7 +106,7 @@ void hkAabbUtil::calcAabb(const hkQsTransformf &bvToWorld, const hkAabb &aabb, h
     center.mul(bvToWorld.m_scale);
     halfExtents.mul(bvToWorld.m_scale);
     halfExtents.setAbs(halfExtents);
-    const hkRotationf &r = transform.getRotation();
+    const hkRotationf &r = bvToWorldNoScale.getRotation();
     hkVector4f x, y, z;
     x.setBroadcast<0>(halfExtents);
     y.setBroadcast<1>(halfExtents);
@@ -121,7 +121,7 @@ void hkAabbUtil::calcAabb(const hkQsTransformf &bvToWorld, const hkAabb &aabb, h
     extents.setAdd(y, x);
     extents.add(z);
     hkVector4f worldCenter;
-    worldCenter._setTransformedPos(transform, center);
+    worldCenter._setTransformedPos(bvToWorldNoScale, center);
     aabbOut.m_max.setAdd(worldCenter, extents);
     hkVector4f negExtents;
     negExtents.setNeg<4>(extents);

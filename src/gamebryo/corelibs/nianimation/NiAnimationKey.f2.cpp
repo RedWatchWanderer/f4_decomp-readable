@@ -6,9 +6,9 @@
 #include "shared/NiQuaternion.h"
 
 // @f4 0x141c2c040
-bool NiAnimationKey_Equal(float* a, float* b)
+bool NiAnimationKey_Equal(float* key0, float* key1)
 {
-    return *a == *b;
+    return *key0 == *key1;
 }
 
 // @f4 0x141c2c4b0

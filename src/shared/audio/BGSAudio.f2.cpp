@@ -13,9 +13,9 @@ float BSAudioUtil_DecibelsToAmplitudeRatio(float decibels);  // converts the cla
 extern float fSidechainThresholdMinAmp;  // the converted value
 
 // src: reasoned name. Clamps the setting's value to [-100, 0] and stores its conversion.
-void HandleThresholdMinChange(DecibelSetting* setting)
+void HandleThresholdMinChange(DecibelSetting* arSetting)
 {
-    float value = setting->value;
+    float value = arSetting->value;
     fSidechainThresholdMinAmp = BSAudioUtil_DecibelsToAmplitudeRatio(value > 0.0f ? 0.0f : (value < -100.0f ? -100.0f : value));
 }
 }   // namespace ns_HandleThresholdMinChange
@@ -32,9 +32,9 @@ float BSAudioUtil_DecibelsToAmplitudeRatio(float decibels);  // converts the cla
 extern float fSidechainThresholdMaxAmp;  // the converted value
 
 // src: reasoned name. Clamps the setting's value to [-100, 0] and stores its conversion.
-void HandleThresholdMaxChange(DecibelSetting* setting)
+void HandleThresholdMaxChange(DecibelSetting* arSetting)
 {
-    float value = setting->value;
+    float value = arSetting->value;
     fSidechainThresholdMaxAmp = BSAudioUtil_DecibelsToAmplitudeRatio(value > 0.0f ? 0.0f : (value < -100.0f ? -100.0f : value));
 }
 }   // namespace ns_HandleThresholdMaxChange

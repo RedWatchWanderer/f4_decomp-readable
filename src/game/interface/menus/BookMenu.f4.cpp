@@ -553,19 +553,19 @@ void BookMenu::OpenBookMenu(const BSStringT<char, -1, DynamicMemoryManagementPol
         BookMenu_BookLoc.z = real_42700000;
         UIMessageQueue_AddMessage(queue, InterfaceStrings_QBookMenu(), 1);
     }
-    unsigned short usUniqueID = 0;
-    unsigned uiBaseID = 0;
+    unsigned short usuniqueID = 0;
+    unsigned uibaseID = 0;
     if (apExtraDataList) {
-        ExtraDataList_GetUniqueID(apExtraDataList, usUniqueID, uiBaseID);
+        ExtraDataList_GetUniqueID(apExtraDataList, usuniqueID, uibaseID);
         if (!apBookREFR) {
             unsigned handle;
             NiPointer<TESObjectREFR> sporiginalRef(ExtraDataList_GetOriginalReferenceHandle(apExtraDataList, &handle));
             apBookREFR = sporiginalRef.p;
         }
     }
-    if (apBookREFR || usUniqueID) {
+    if (apBookREFR || usuniqueID) {
         NiPointer<TESObjectREFR> ref(apBookREFR);
-        TESObjectREFR_Events_SendBookRead(ref, usUniqueID, uiBaseID);
+        TESObjectREFR_Events_SendBookRead(ref, usuniqueID, uibaseID);
     }
     TESObjectBOOK_Read(BookMenu_pBookObject, pPlayer_2);
 }
@@ -1608,12 +1608,12 @@ public:
 
 // Allocates and constructs a BookMenu.  src: modding community (Buffout 4 PDB)
 template <>
-IMenu* TMenuFactory<BookMenu, &g_pBookMenuName>::CreateMenu(UIMessage& message)
+IMenu* TMenuFactory<BookMenu, &g_pBookMenuName>::CreateMenu(UIMessage& arMessage)
 {
     MemoryContextScope context(66);
     void* memory = Scaleform_Memory_pGlobalHeap->Alloc(0x138);  // sizeof(BookMenu)
     if (memory) {
-        return static_cast<BookMenu*>(memory)->BookMenu_ctor(message);
+        return static_cast<BookMenu*>(memory)->BookMenu_ctor(arMessage);
     }
     return 0;
 }

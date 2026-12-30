@@ -29,9 +29,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbJigglerModifier(Object* apArg1)
+void cleanupLoadedObjecthkbJigglerModifier(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkbJigglerModifier
 
@@ -53,8 +53,8 @@ public:
 void *getVtablehkbJigglerModifier()
 {
     hkFinishLoadedObjectFlag flag = { 0 };
-    hkbJigglerModifier tmp(flag);
-    return tmp.m_first;
+    hkbJigglerModifier u(flag);
+    return u.m_first;
 }
 }   // namespace ns_getVtablehkbJigglerModifier
 

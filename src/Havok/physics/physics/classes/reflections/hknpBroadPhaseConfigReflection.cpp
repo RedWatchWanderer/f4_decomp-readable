@@ -54,9 +54,9 @@ void hknpDefaultBroadPhaseConfig_ctor_hkFinishLoadedObjectFlag(Result* result, i
 // Builds the result with no flags and returns its value.
 void* getVtablehknpDefaultBroadPhaseConfig()
 {
-    Result result;
-    hknpDefaultBroadPhaseConfig_ctor_hkFinishLoadedObjectFlag(&result, 0);
-    return result.value;
+    Result u;
+    hknpDefaultBroadPhaseConfig_ctor_hkFinishLoadedObjectFlag(&u, 0);
+    return u.value;
 }
 }   // namespace ns_getVtablehknpDefaultBroadPhaseConfig
 

@@ -58,27 +58,27 @@ void hkcdDynamicSimdTree::checkIntegrity() const {
 
     hkInplaceArray<int, 64> stack;
     stack.pushBackUnchecked(1);
-    hkArray<hkUint8> visited;
-    visited.setSize(m_nodes.getSize(), 0);
+    hkArray<hkUint8> used;
+    used.setSize(m_nodes.getSize(), 0);
     do {
-        const hkLong current = stack.back();
+        const hkLong nodeIndex = stack.back();
         stack.popBack();
-        const Node& node = m_nodes.begin()[current];
-        visited.begin()[current] = 1;
+        const Node& node = m_nodes.begin()[nodeIndex];
+        used.begin()[nodeIndex] = 1;
         for (int child = 0; child < 4; ++child) {
             unsigned data = node.m_data[child];
             if (!data) continue;
             if (data & 1) {
                 unsigned index = data >> 1;
                 const Location& loc = m_leafLocations[index];
-                if (loc.m_node != unsigned(current) || loc.m_child != unsigned(child))
+                if (loc.m_node != unsigned(nodeIndex) || loc.m_child != unsigned(child))
                     reportTreeError(0x236bb5de, "Invalid handle location.", 1240);
                 if (index >= unsigned(m_leafLocations.getSize()))
                     reportTreeError(0x236bb5df, "Leaf data out-of-range.", 1244);
             } else {
                 unsigned index = data >> 1;
                 Location loc = m_nodesParents[index];
-                if (loc.m_node != unsigned(current) || loc.m_child != unsigned(child))
+                if (loc.m_node != unsigned(nodeIndex) || loc.m_child != unsigned(child))
                     reportTreeError(0x236bb5dd, "Invalid parent.", 1253);
                 stack.pushBack(index);
             }
@@ -86,10 +86,10 @@ void hkcdDynamicSimdTree::checkIntegrity() const {
     } while (stack.getSize());
 
     for (int i = 0; i < m_nodes.getSize(); ++i) {
-        if (!visited[i]) continue;
+        if (!used[i]) continue;
         const Node& node = m_nodes[i];
-        __m128i children = _mm_load_si128(reinterpret_cast<const __m128i*>(node.m_data));
-        int mask = _mm_movemask_ps(_mm_castsi128_ps(_mm_cmpgt_epi32(children, _mm_setzero_si128())));
+        __m128i validData = _mm_load_si128(reinterpret_cast<const __m128i*>(node.m_data));
+        int mask = _mm_movemask_ps(_mm_castsi128_ps(_mm_cmpgt_epi32(validData, _mm_setzero_si128())));
         const Location& parent = m_nodesParents[i];
         if (mask) {
             if (!parent.m_node && i != 1)
@@ -178,19 +178,19 @@ int hkcdDynamicSimdTree::allocateNode(bool hasThreadContext)
         m_allocationLock.enter();
     m_numAllocations++;
 
-    int index;
+    int nodeIndex;
     if (m_freeNodes.getSize())
     {
-        index = m_freeNodes.back();
+        nodeIndex = m_freeNodes.back();
         m_freeNodes.popBack();
     }
     else
     {
-        const Node* oldNodes = m_nodes.begin();
-        index = m_nodes.getSize();
+        const Node* prevNodePtr = m_nodes.begin();
+        nodeIndex = m_nodes.getSize();
         m_nodes.expandOne().clear();
         m_nodesParents.expandOne().m_data = 0;
-        if (hasThreadContext && m_nodes.begin() != oldNodes)
+        if (hasThreadContext && m_nodes.begin() != prevNodePtr)
         {
             if (1)
             {
@@ -207,6 +207,6 @@ int hkcdDynamicSimdTree::allocateNode(bool hasThreadContext)
 
     if (hasThreadContext)
         m_allocationLock.leave();
-    return index;
+    return nodeIndex;
 }
 }   // namespace ns_hkcdDynamicSimdTree_allocateNode

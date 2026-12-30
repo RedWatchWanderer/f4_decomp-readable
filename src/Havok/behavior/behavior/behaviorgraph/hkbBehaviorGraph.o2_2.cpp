@@ -55,7 +55,7 @@ struct hkThreadLocalAllocator
 };
 
 template <typename T>
-T* hkAllocate(int numberOfObjects, int alignment)
+T* hkAllocate(int numberOfObjects, int cl)
 {
     hkThreadLocalAllocator* tls = (hkThreadLocalAllocator*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     return (T*)hkMemoryRouter::easyAlloc(*tls->m_allocator, numberOfObjects * (int)sizeof(T));
@@ -200,10 +200,10 @@ struct hkLifoAllocator {
 
 extern DWORD hkMemoryRouter_s_memoryRouter;  // TLS slot of the memory router  src: reasoned
 
-void* hkAllocateStack_hkbGeneratorOutput_hkbBehaviorGraph_3(int count)
+void* hkAllocateStack_hkbGeneratorOutput_hkbBehaviorGraph_3(int n)
 {
     hkLifoAllocator* stack = (hkLifoAllocator*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    return stack->fastBlockAlloc(count * 16);
+    return stack->fastBlockAlloc(n * 16);
 }
 }   // namespace ns_hkAllocateStack_hkbGeneratorOutput_hkbBehaviorGraph_3
 
@@ -513,7 +513,7 @@ void hkStringPtr_ctor(void*);
 void hkStringPtr_dtor(void*);
 void* hkbGeneratorSyncInfo_ctor(void*);
 
-void hkbBehaviorGraph::updateSyncOnActiveNodesImplementation(hkbContext* apArg2)
+void hkbBehaviorGraph::updateSyncOnActiveNodesImplementation(hkbContext* context)
 {
     __int64 errorString;
     hkStringPtr_ctor(&errorString);
@@ -527,10 +527,10 @@ void hkbBehaviorGraph::updateSyncOnActiveNodesImplementation(hkbContext* apArg2)
             if (((uint8_t)(((uint32_t)node->m3c) >> 1) & 1) != 0)
             {
                 Object5* clone = node->m8;
-                if (clone->vf13(apArg2->m_character, &errorString) != 0)
+                if (clone->vf13(context->m_character, &errorString) != 0)
                 {
-                    apArg2->m_behavior = node->m10;
-                    clone->vf25(apArg2);
+                    context->m_behavior = node->m10;
+                    clone->vf25(context);
                 }
                 else
                 {

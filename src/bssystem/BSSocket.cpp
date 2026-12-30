@@ -19,8 +19,8 @@ struct WSAData {
 // src: Windows import (WSAStartup); starts Winsock 2.2. Name unknown.
 int BSSocket_InitSDM()
 {
-    WSAData data;
-    return WSAStartup(0x202, &data);
+    WSAData wsaData;
+    return WSAStartup(0x202, &wsaData);
 }
 }   // namespace ns_BSSocket_InitSDM
 
@@ -90,10 +90,10 @@ namespace ns_BSSocket_Send {
 extern "C" __declspec(dllimport) int __stdcall send(void* s, const char* buf, int len, int flags);
 extern "C" void BSSocketError_FromPlatformCode(void* self, int result);
 
-extern "C" void* BSSocket_Send(void* self, void* a2, const char* buf, uint64_t len)
+extern "C" void* BSSocket_Send(void* self, void* a2, const char* apBufferC, uint64_t auiBufferSize)
 {
     void* s = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 8);
-    int result = send(s, buf, static_cast<int>(len), 0);
+    int result = send(s, apBufferC, static_cast<int>(auiBufferSize), 0);
     BSSocketError_FromPlatformCode(a2, result);
     return a2;
 }
@@ -117,12 +117,12 @@ struct Connection {
 };
 
 // Receives a packet and reports the received length.  src: reasoned name
-int* BSSocket_Receive(Connection* self, int* result, char* buffer, size_t length, int64_t* received)
+int* BSSocket_Receive(Connection* self, int* result, char* apBuffer, size_t auiBufferSize, int64_t* aruiBytesReceived)
 {
-    int count = recv(self->socket, buffer, (int)length, 0);
+    int count = recv(self->socket, apBuffer, (int)auiBufferSize, 0);
     BSSocketError_FromPlatformCode(result, count);
 
-    *received = ((int32_t)BSSocketError_NONE == *result) ? count : 0;
+    *aruiBytesReceived = ((int32_t)BSSocketError_NONE == *result) ? count : 0;
     return result;
 }
 }   // namespace ns_BSSocket_Receive

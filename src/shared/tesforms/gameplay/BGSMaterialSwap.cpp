@@ -370,60 +370,60 @@ public:
 };
 
 // src: symbol map (BGSMaterialSwap::Load)
-bool BGSMaterialSwap::Load(TESFile* file)
+bool BGSMaterialSwap::Load(TESFile* apFile)
 {
-    const uint8_t formType = file->GetTESForm();
-    char originalMaterial[0x104];
-    memset(originalMaterial, 0, sizeof(originalMaterial));
+    const uint8_t formType = apFile->GetTESForm();
+    char cmat[0x104];
+    memset(cmat, 0, sizeof(cmat));
     if (formType != 0x91)
         return false;
-    LoadForm(file);
+    LoadForm(apFile);
     SetInitialized(false);
     FormTypeScope outer(0x62);
-    ChunkID chunk = file->GetTESChunk();
+    ChunkID chunk = apFile->GetTESChunk();
     while (chunk) {
         switch (chunk) {
         case CHUNK_OBND:
-            LoadBoundData(file);
+            LoadBoundData(apFile);
             break;
         case CHUNK_EDID: {
             FormTypeScope scope(0x62);
             ScrapBuffer buffer;
-            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(file->m_chunkSize, 8);
+            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_chunkSize, 8);
             char* editorID = buffer.m_data;
-            file->GetChunkData(editorID, file->m_chunkSize);
+            apFile->GetChunkData(editorID, apFile->m_chunkSize);
             SetFormEditorID(editorID);
             buffer.MemoryManager_AutoScrapBuffer_dtor();
             scope.Restore();
             break;
         }
         case CHUNK_VMAD:
-            LoadVMData(file);
+            LoadVMData(apFile);
             break;
         case CHUNK_BNAM: {
-            file->GetChunkData(originalMaterial, sizeof(originalMaterial));
-            Entry entry;
-            entry.m_swapMaterial.BSFixedString_ctor();
-            entry.m_colorRemappingIndex = 3.402823466e+38F;
+            apFile->GetChunkData(cmat, sizeof(cmat));
+            Entry kdata;
+            kdata.m_swapMaterial.BSFixedString_ctor();
+            kdata.m_colorRemappingIndex = 3.402823466e+38F;
             BSFixedString key;
-            m_swapMap.Insert(*key.BSFixedString_ctor_char(originalMaterial), entry);
+            m_swapMap.Insert(*key.BSFixedString_ctor_char(cmat), kdata);
             key.BSFixedString_dtor();
-            entry.m_swapMaterial.BSFixedString_dtor();
+            kdata.m_swapMaterial.BSFixedString_dtor();
             break;
         }
         case CHUNK_SNAM: {
-            char swapMaterial[0x104];
-            file->GetChunkData(swapMaterial, sizeof(swapMaterial));
+            char cswap[0x104];
+            apFile->GetChunkData(cswap, sizeof(cswap));
             BSFixedString key;
-            SetSwapMaterial(*key.BSFixedString_ctor_char(originalMaterial), swapMaterial);
+            SetSwapMaterial(*key.BSFixedString_ctor_char(cmat), cswap);
             key.BSFixedString_dtor();
             break;
         }
         case CHUNK_CNAM: {
-            float index = 3.402823466e+38F;
-            file->GetChunkData(&index, sizeof(index));
+            float findex = 3.402823466e+38F;
+            apFile->GetChunkData(&findex, sizeof(findex));
             BSFixedString key;
-            SetColorRemappingIndex(*key.BSFixedString_ctor_char(originalMaterial), index);
+            SetColorRemappingIndex(*key.BSFixedString_ctor_char(cmat), findex);
             key.BSFixedString_dtor();
             break;
         }
@@ -432,19 +432,19 @@ bool BGSMaterialSwap::Load(TESFile* file)
         case CHUNK_OBML: {
             BGSObjectTemplate* objectTemplate = GetObjectTemplate();
             if (objectTemplate)
-                objectTemplate->BGSMod_Template_Items_Load(file);
+                objectTemplate->BGSMod_Template_Items_Load(apFile);
             break;
         }
         case CHUNK_STCP:
-            LoadSoundTagComponent(file);
+            LoadSoundTagComponent(apFile);
             break;
         case CHUNK_PTRN:
-            LoadPreviewTransform(file);
+            LoadPreviewTransform(apFile);
             break;
         }
-        if (!file->NextChunk())
+        if (!apFile->NextChunk())
             break;
-        chunk = file->GetTESChunk();
+        chunk = apFile->GetTESChunk();
     }
     outer.Restore();
     return true;
@@ -969,9 +969,9 @@ public:
     }
 };
 
-uint32_t BSTArray_char_BSScrapArrayAllocator_Add_char(ScrapArray<void*>* array, void* item)
+uint32_t BSTArray_char_BSScrapArrayAllocator_Add_char(ScrapArray<void*>* array, void* aP0)
 {
-    return array->push_back(item);
+    return array->push_back(aP0);
 }
 }   // namespace ns_BSTArray_char_BSScrapArrayAllocator_Add_char
 
@@ -1045,7 +1045,7 @@ static ScatterIterator tableEnd(MaterialSwapTable* table)
 extern "C" int BGSMaterialSwap_lambda_8b297e85_operator_call(MaterialSwapKey* functor, MaterialSwapKey* key, Entry* value);
 
 // src: PDB 1.10.155 - BSTScatterTableBase::ForEachImpl<lambda_8b297e>
-void BSTScatterTableBase_ForEachImpl_lambda_8b297e85(MaterialSwapTable* table, MaterialSwapKey* functor)
+void BSTScatterTableBase_ForEachImpl_lambda_8b297e85(MaterialSwapTable* table, MaterialSwapKey* aFunctor)
 {
 	ScatterIterator current = tableBegin(table);
 	ScatterIterator last = tableEnd(table);
@@ -1055,7 +1055,7 @@ void BSTScatterTableBase_ForEachImpl_lambda_8b297e85(MaterialSwapTable* table, M
 			break;
 		if (result != 1)
 			break;
-		result = BGSMaterialSwap_lambda_8b297e85_operator_call(functor, &current.entry->key, &current.entry->value);
+		result = BGSMaterialSwap_lambda_8b297e85_operator_call(aFunctor, &current.entry->key, &current.entry->value);
 		do {
 			++current.entry;
 		} while (current.entry < current.stop && current.entry->pNext == nullptr);
@@ -1189,21 +1189,21 @@ struct Table {
     Object2* entries;
 };
 
-int BSTScatterTableBase_KillTable_BGSMaterialSwap(Table* table, Callback callback, bool freeAll)
+int BSTScatterTableBase_KillTable_BGSMaterialSwap(Table* table, Callback aFunctor, bool abFreeMemory)
 {
     Object2* entry = table->entries;
     if (entry != 0) {
         uint32_t remaining = table->count;
         while (remaining--) {
             if (entry->next != 0) {
-                callback(entry, &entry->stringB);
+                aFunctor(entry, &entry->stringB);
                 entry->next = 0;
                 BSFixedString_dtor((MapEntry*)&entry->stringB);
                 BSFixedString_dtor((MapEntry*)&entry->stringA);
             }
             ++entry;
         }
-        if (freeAll) {
+        if (abFreeMemory) {
             Object2* released = table->entries;
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState((void*)&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -1316,17 +1316,17 @@ struct ScatterTable {
     bool SetAt(ScatterEntry* entries, uint32_t hash, const BSFixedString& key, const Entry& val);
 };
 
-bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const BSFixedString& key, const Entry& val) {
+bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const BSFixedString& aKey, const Entry& aValue) {
     bool result = false;
     if (entries) {
-        ScatterEntry* slot = &entries[(capacity - 1) & hash];
+        ScatterEntry* slot = &entries[(capacity - 1) & auiHashValue];
         if (!slot->next) {
-            new (slot) ScatterEntry(key, val, sentinel);
+            new (slot) ScatterEntry(aKey, aValue, sentinel);
             --freeCount;
             result = true;
         } else {
             ScatterEntry* cur = slot;
-            const char* k = key.pData;
+            const char* k = aKey.pData;
             bool found = false;
             do {
                 if (cur->key.pData == k) {
@@ -1336,7 +1336,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const BSFixedStri
                 cur = cur->next;
             } while (cur != sentinel);
             if (found) {
-                cur->val = val;
+                cur->val = aValue;
                 result = true;
             } else {
                 ScatterEntry* spare = reinterpret_cast<ScatterEntry*>(BSTScatterTableKernel_GetNewEntry_BGSMaterialSwap(this, entries));
@@ -1345,7 +1345,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const BSFixedStri
                     BSCRC32_GenerateCRC_uint64(&homeHash, reinterpret_cast<uint64_t>(slot->key.pData), 0);
                     ScatterEntry* home = &entries[(capacity - 1) & homeHash];
                     if (slot == home) {
-                        BSTScatterTableKernel_ConstructEntry_BGSMaterialSwap(spare, slot->next, &key, &val);
+                        BSTScatterTableKernel_ConstructEntry_BGSMaterialSwap(spare, slot->next, &aKey, &aValue);
                         slot->next = spare;
                     } else {
                         ScatterEntry* prev = home;
@@ -1354,7 +1354,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const BSFixedStri
                         }
                         memcpy_s(spare, sizeof(ScatterEntry), slot, sizeof(ScatterEntry));
                         prev->next = spare;
-                        BSTScatterTableKernel_ConstructEntry_BGSMaterialSwap(slot, sentinel, &key, &val);
+                        BSTScatterTableKernel_ConstructEntry_BGSMaterialSwap(slot, sentinel, &aKey, &aValue);
                     }
                     result = true;
                 }
@@ -1403,15 +1403,15 @@ inline uint32_t HashName(const BSFixedString& key)
     return hash;
 }
 
-void BSTScatterTableBase_SetAtImpl_BSFixedString_BGSMaterialSwap_Entry_BSTScatterTableKernel(NameMap* map, const BSFixedString& key, const Entry& value, bool* inserted)
+void BSTScatterTableBase_SetAtImpl_BSFixedString_BGSMaterialSwap_Entry_BSTScatterTableKernel(NameMap* map, const BSFixedString& aKey, const Entry& aValue, bool* arPreviousValue)
 {
-    const uint32_t hash = HashName(key);
-    if (!BSTScatterTableKernel_SetAt_BSFixedString_BGSMaterialSwap_Entry_NoOpPreviousValueFunctor(map, map->entries, hash, key, value, inserted))
+    const uint32_t hash = HashName(aKey);
+    if (!BSTScatterTableKernel_SetAt_BSFixedString_BGSMaterialSwap_Entry_NoOpPreviousValueFunctor(map, map->entries, hash, aKey, aValue, arPreviousValue))
     {
         do
         {
             BSTScatterTableBase_Rehash_BGSMaterialSwap(map);
-        } while (!BSTScatterTableKernel_SetAt_BSFixedString_BGSMaterialSwap_Entry_NoOpPreviousValueFunctor(map, map->entries, hash, key, value, inserted));
+        } while (!BSTScatterTableKernel_SetAt_BSFixedString_BGSMaterialSwap_Entry_NoOpPreviousValueFunctor(map, map->entries, hash, aKey, aValue, arPreviousValue));
     }
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_BGSMaterialSwap_Entry_BSTScatterTableKernel
@@ -1883,12 +1883,12 @@ struct BGSMaterialSwapPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BGSMaterialSwapPtrArray::BSTArray_BGSMaterialSwap_BSTArrayHeapAllocator_Add(BGSMaterialSwap* const& item)
+uint32_t BGSMaterialSwapPtrArray::BSTArray_BGSMaterialSwap_BSTArrayHeapAllocator_Add(BGSMaterialSwap* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BGSMaterialSwap*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BGSMaterialSwap**>(data)[index]) BGSMaterialSwap*(item);
+        new (&static_cast<BGSMaterialSwap**>(data)[index]) BGSMaterialSwap*(aValue);
     }
     return index;
 }
@@ -1914,12 +1914,12 @@ struct ScrapPointerArray : BSScrapArrayAllocator
 };
 
 // Appends a pointer and hands back its index.
-uint32_t BSTArray_char_BSScrapArrayAllocator_Add(ScrapPointerArray* array, void* const& value)
+uint32_t BSTArray_char_BSScrapArrayAllocator_Add(ScrapPointerArray* array, void* const& amValue)
 {
     const uint32_t available = array->capacity;
     ScrapAllocatorFunctor allocator(array);
-    const uint32_t index = array->count.AddUninitialized(allocator, available, sizeof(value));
-    new (array->elements + index) void*(value);
+    const uint32_t index = array->count.AddUninitialized(allocator, available, sizeof(amValue));
+    new (array->elements + index) void*(amValue);
     return index;
 }
 }   // namespace ns_BSTArray_char_BSScrapArrayAllocator_Add_BGSMaterialSwap
@@ -1984,10 +1984,10 @@ struct BGSMaterialSwapPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BGSMaterialSwapPtrArray::Clear(bool freeMemory)
+void BGSMaterialSwapPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -2010,10 +2010,10 @@ public:
     void BSTArray_char_BSScrapArrayAllocator_Clear_BGSMaterialSwap(bool enable);
 };
 
-void NiCamera::BSTArray_char_BSScrapArrayAllocator_Clear_BGSMaterialSwap(bool enable)
+void NiCamera::BSTArray_char_BSScrapArrayAllocator_Clear_BGSMaterialSwap(bool abFreeMemory)
 {
     if (unk08) {
-        if (enable) {
+        if (abFreeMemory) {
             BSScrapArrayAllocator_Deallocate(this);
         }
         *((uint32_t*)this + 6) = 0;
@@ -2139,12 +2139,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_BGSMaterialSwap(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_BGSMaterialSwap(void*, void* apBlock)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSMaterialSwap
 
@@ -2159,11 +2159,11 @@ struct Object {
 
 void BSFixedString_dtor(Object* obj);
 
-void BSTScatterTableKernel_DestructEntry_BGSMaterialSwap(Object* obj)
+void BSTScatterTableKernel_DestructEntry_BGSMaterialSwap(Object* apEntry)
 {
-    obj->field18 = 0;
-    BSFixedString_dtor(reinterpret_cast<Object*>(reinterpret_cast<uintptr_t>(obj) + 8));
-    BSFixedString_dtor(obj);
+    apEntry->field18 = 0;
+    BSFixedString_dtor(reinterpret_cast<Object*>(reinterpret_cast<uintptr_t>(apEntry) + 8));
+    BSFixedString_dtor(apEntry);
 }
 }   // namespace ns_BSTScatterTableKernel_DestructEntry_BGSMaterialSwap
 
@@ -2194,9 +2194,9 @@ struct TableOwner
 };
 
 // Looks a key up in the owner's table and returns whether it was found.
-bool BSTHashMapBase_GetAt_BGSMaterialSwap(TableOwner* owner, void* const& key, void*& value)
+bool BSTHashMapBase_GetAt_BGSMaterialSwap(TableOwner* owner, void* const& aKey, void*& aValue)
 {
-    return owner->table.Lookup(key, value);
+    return owner->table.Lookup(aKey, aValue);
 }
 }   // namespace ns_BSTHashMapBase_GetAt_BGSMaterialSwap
 
@@ -2272,13 +2272,13 @@ struct Table {
     uint32_t freeCount;
     uint32_t cursor;
 };
-Entry* BSTScatterTableKernel_GetNewEntry_BGSMaterialSwap(Table* t, Entry* entries) {
+Entry* BSTScatterTableKernel_GetNewEntry_BGSMaterialSwap(Table* t, Entry* apTable) {
     Entry* found = 0;
     if (t->freeCount) {
         uint32_t mask = t->cap - 1;
         do {
             t->cursor = (t->cursor - 1) & mask;
-            Entry* e = &entries[t->cursor];
+            Entry* e = &apTable[t->cursor];
             if (!e->next) {
                 found = e;
             }
@@ -2351,13 +2351,13 @@ struct TargetStruct
     uint32_t unk04;
 };
 
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSMaterialSwap(TargetStruct* self, uint64_t base, uint32_t mask)
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSMaterialSwap(TargetStruct* self, uint64_t apTable, uint32_t auiHashValue)
 {
     uint32_t val = self->unk04;
     val -= 1;
-    uint64_t result = static_cast<uint64_t>(val & mask);
+    uint64_t result = static_cast<uint64_t>(val & auiHashValue);
     result <<= 5;
-    result += base;
+    result += apTable;
 
     return result;
 }
@@ -2371,13 +2371,13 @@ struct TargetStruct
     uint32_t unk04;
 };
 
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSMaterialSwap_2(TargetStruct* self, uint64_t base, uint32_t mask)
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSMaterialSwap_2(TargetStruct* self, uint64_t apTable, uint32_t auiHashValue)
 {
     uint32_t val = self->unk04;
     val -= 1;
-    uint64_t result = static_cast<uint64_t>(val & mask);
+    uint64_t result = static_cast<uint64_t>(val & auiHashValue);
     result <<= 5;
-    result += base;
+    result += apTable;
 
     return result;
 }
@@ -2414,9 +2414,9 @@ struct CharPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTArray_BGSMaterialSwap_BSTArrayHeapAllocator_MoveItems(CharPtrArray* array, uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTArray_BGSMaterialSwap_BSTArrayHeapAllocator_MoveItems(CharPtrArray* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    array->MoveItems(array->data, destIndex, srcIndex, count, sizeof(char*));
+    array->MoveItems(array->data, aiDestIndex, aiSrcIndex, aiCount, sizeof(char*));
 }
 }   // namespace ns_BSTArray_BGSMaterialSwap_BSTArrayHeapAllocator_MoveItems
 
@@ -2547,18 +2547,18 @@ struct PointerArray
 void BSTArrayBase_MoveItems(uint32_t* size, void** entries, uint32_t destination,
                    uint32_t source, uint32_t count, uint32_t elementSize);
 
-void BSTArray_BGSMaterialSwap_BSTArrayHeapAllocator_Remove(PointerArray* array, uint32_t start, uint32_t count)
+void BSTArray_BGSMaterialSwap_BSTArrayHeapAllocator_Remove(PointerArray* array, uint32_t aiIndex, uint32_t aiHowMany)
 {
-    if (count == array->size)
+    if (aiHowMany == array->size)
     {
         if (array->entries)
             array->size = 0;
     }
     else
     {
-        BSTArrayBase_MoveItems(&array->size, array->entries, start, start + count,
-                      array->size - start - count, sizeof(*array->entries));
-        array->size -= count;
+        BSTArrayBase_MoveItems(&array->size, array->entries, aiIndex, aiIndex + aiHowMany,
+                      array->size - aiIndex - aiHowMany, sizeof(*array->entries));
+        array->size -= aiHowMany;
     }
 }
 }   // namespace ns_BSTArray_BGSMaterialSwap_BSTArrayHeapAllocator_Remove
@@ -2600,9 +2600,9 @@ struct PointerArray {
     BSTArrayBase base;
 };
 
-Iterator PointerArray::BSTArray_BGSMaterialSwap_BSTArrayHeapAllocator_RemoveAt(Iterator pos)
+Iterator PointerArray::BSTArray_BGSMaterialSwap_BSTArrayHeapAllocator_RemoveAt(Iterator aWhere)
 {
-    uint32_t index = IndexOf(pos);
+    uint32_t index = IndexOf(aWhere);
     RemoveAt(index);
     if (base.size == 0) {
         return Iterator(0);
@@ -2648,12 +2648,12 @@ inline SetEntry* GetFreeEntry(SetTable* table, SetEntry* entries)
 }
 
 // Inserts a copy of value at its hash slot; a slot held by another chain's entry is moved to a free slot first.
-bool BSTScatterTableKernel_SetAt_BSFixedString_BGSMaterialSwap_Entry_BSTScatterTableHeapAllocator(SetTable* table, SetEntry* entries, uint32_t hash, const SetEntry* value)
+bool BSTScatterTableKernel_SetAt_BSFixedString_BGSMaterialSwap_Entry_BSTScatterTableHeapAllocator(SetTable* table, SetEntry* entries, uint32_t auiHashValue, const SetEntry* apEntry)
 {
     if (entries) {
-    SetEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
+    SetEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
     if (!bucket->next) {
-        memcpy_s(bucket, sizeof(*bucket), value, sizeof(*value));
+        memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
         bucket->next = table->chainEnd;
         --table->freeCount;
         return true;
@@ -2663,7 +2663,7 @@ bool BSTScatterTableKernel_SetAt_BSFixedString_BGSMaterialSwap_Entry_BSTScatterT
     BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
     SetEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
     if (bucket == home) {
-        memcpy_s(freeEntry, sizeof(*freeEntry), value, sizeof(*value));
+        memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
         freeEntry->next = bucket->next;
         bucket->next = freeEntry;
     } else {
@@ -2672,7 +2672,7 @@ bool BSTScatterTableKernel_SetAt_BSFixedString_BGSMaterialSwap_Entry_BSTScatterT
         }
         memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
         home->next = freeEntry;
-        memcpy_s(bucket, sizeof(*bucket), value, sizeof(*value));
+        memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
         bucket->next = table->chainEnd;
     }
     return true;
@@ -2687,13 +2687,13 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSFixedString_BGSMaterialSwap_Entry_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_BGSMaterialSwap(HashMap* map);
 
-void BSTScatterTableBase_SetAtImpl_BSFixedString_BGSMaterialSwap_Entry_BSTScatterTableHeapAllocator(HashMap* map, void** key, void** value)
+void BSTScatterTableBase_SetAtImpl_BSFixedString_BGSMaterialSwap_Entry_BSTScatterTableHeapAllocator(HashMap* map, void** aKey, void** aValue)
 {
     bool result;
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_BSFixedString_BGSMaterialSwap_Entry_NoOpPreviousValueFunctor(map, map->entries, keyHash, key, value, &result))
+    while (!BSTScatterTableKernel_SetAt_BSFixedString_BGSMaterialSwap_Entry_NoOpPreviousValueFunctor(map, map->entries, keyHash, aKey, aValue, &result))
         BSTScatterTableBase_Rehash_BGSMaterialSwap(map);
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_BGSMaterialSwap_Entry_BSTScatterTableHeapAllocator
@@ -2718,12 +2718,12 @@ struct SourceObject {
     uint64_t unk_field_10;
 };
 
-void BSTScatterTableDefaultKVStorage_SetValue_BGSMaterialSwap(TargetObject* self, SourceObject* source) {
+void BSTScatterTableDefaultKVStorage_SetValue_BGSMaterialSwap(TargetObject* self, SourceObject* aValue) {
     TargetObject* target_plus_8 = (TargetObject*)((uint8_t*)self + 8);
 
     BSFixedString_operator_assign(target_plus_8);
 
-    uint32_t val = source->unk_field_8;
+    uint32_t val = aValue->unk_field_8;
     ((uint32_t*)target_plus_8)[2] = val;
 
 }
@@ -2749,12 +2749,12 @@ struct SourceObject {
     uint64_t unk_field_10;
 };
 
-void BSTScatterTableEntry_SetValue_BGSMaterialSwap(TargetObject* self, SourceObject* source) {
+void BSTScatterTableEntry_SetValue_BGSMaterialSwap(TargetObject* self, SourceObject* aValue) {
     TargetObject* target_plus_8 = (TargetObject*)((uint8_t*)self + 8);
 
     BSFixedString_operator_assign(target_plus_8);
 
-    uint32_t val = source->unk_field_8;
+    uint32_t val = aValue->unk_field_8;
     ((uint32_t*)target_plus_8)[2] = val;
 
 }

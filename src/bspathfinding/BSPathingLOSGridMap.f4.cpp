@@ -784,11 +784,11 @@ private:
 };
 
 // src: PC_PDB_2019 0x14251c400
-bool BSPathingLOSGrid::SetLOSMapFromSeenTriangles(BSTSmartPointer<BSPathingLOSMap>& map)
+bool BSPathingLOSGrid::SetLOSMapFromSeenTriangles(BSTSmartPointer<BSPathingLOSMap>& aspLOSMap)
 {
     for (unsigned i = 0; i < cells.size; ++i) {
         const BSPathingLOSGridCell* cell = cells[i];
-        char* visibility = map->GetArrayForNavMesh(cell->navmeshInfo->navmeshID);
+        char* visibility = aspLOSMap->GetArrayForNavMesh(cell->navmeshInfo->navmeshID);
         if (!visibility)
             continue;
 
@@ -1023,17 +1023,17 @@ private:
 };
 
 // src: PC_PDB_2019 0x14251ca80
-bool BSPathingLOSGridCell::SetLOSMapFromSeenTriangles(BSTSmartPointer<BSPathingLOSMap>& losMap) {
+bool BSPathingLOSGridCell::SetLOSMapFromSeenTriangles(BSTSmartPointer<BSPathingLOSMap>& aspLOSMap) {
     const unsigned int navmeshID = navmesh->navmeshID;
-    char* visibility = losMap->GetArrayForNavMesh(navmeshID);
+    char* visibility = aspLOSMap->GetArrayForNavMesh(navmeshID);
     if (!visibility)
         return false;
 
-    BSTSmartPointer<BSNavmesh> mesh;
-    if (!navmesh->GetNavMesh(mesh))
+    BSTSmartPointer<BSNavmesh> spmesh;
+    if (!navmesh->GetNavMesh(spmesh))
         return false;
 
-    const BSTArray<unsigned short>* triangles = mesh->GetTrianglesForGridCell(cellID);
+    const BSTArray<unsigned short>* triangles = spmesh->GetTrianglesForGridCell(cellID);
     if (!triangles)
         return false;
 
@@ -1149,18 +1149,18 @@ public:
 };
 
 // src: PC_PDB_2019 0x14251cbc0
-bool BSPathingLOSGridCell::SetSeenTrianglesFromLOSMap(BSTSmartPointer<BSPathingLOSMap>& losMap)
+bool BSPathingLOSGridCell::SetSeenTrianglesFromLOSMap(BSTSmartPointer<BSPathingLOSMap>& aspLOSMap)
 {
     uint32_t navmeshID = navmeshInfo->navmeshID;
-    char* losValues = losMap->GetArrayForNavMesh(navmeshID);
+    char* losValues = aspLOSMap->GetArrayForNavMesh(navmeshID);
     if (!losValues) {
         return false;
     }
 
     bool result;
-    BSTSmartPointer<BSNavmesh> navmesh;
+    BSTSmartPointer<BSNavmesh> spmesh;
     const BSTArray<uint16_t, BSTArrayHeapAllocator>* triangles;
-    if (navmeshInfo->GetNavMesh(navmesh) && (triangles = navmesh.get()->GetTrianglesForGridCell(gridCell)) != 0) {
+    if (navmeshInfo->GetNavMesh(spmesh) && (triangles = spmesh.get()->GetTrianglesForGridCell(gridCell)) != 0) {
         seenTriangles.Clear();
         seenTriangles.SetSize(triangles->GetSize());
         allSeen = true;
@@ -1244,21 +1244,21 @@ struct BSPathingLOSGridCell
 
 // Updates the flag of key (-1 = key, 1 = other; set gives 1). When rebuild is pending, the flag array is rebuilt from
 // the source's id list instead, unless set is true. Returns false when the source has no list or key is absent.
-bool BSPathingLOSGridCell::BSPathingLOSGridCell_SetLocationSeen(BSPathingLocation* key, bool set)
+bool BSPathingLOSGridCell::BSPathingLOSGridCell_SetLocationSeen(BSPathingLocation* arLocation, bool abSeen)
 {
-    SharedPtr object;
-    if (!BSNavmeshInfo_GetNavMesh_BSTSmartPointer(pNavMeshInfo, &object))
+    SharedPtr spmesh;
+    if (!BSNavmeshInfo_GetNavMesh_BSTSmartPointer(pNavMeshInfo, &spmesh))
         return false;
-    IdArray* ids = BSNavmesh_GetTrianglesForGridCell(object.object, id);
+    IdArray* ids = BSNavmesh_GetTrianglesForGridCell(spmesh.object, id);
     if (bAllSeen)
     {
-        if (set)
+        if (abSeen)
             return true;
         bAllSeen = false;
         BSTArray_char_BSTArrayHeapAllocator_SetSize(&flags, ids->base.size);
         for (uint32_t i = 0; i < ids->base.size; ++i)
         {
-            if (((uint16_t*)ids->allocator.data)[i] == key->id)
+            if (((uint16_t*)ids->allocator.data)[i] == arLocation->id)
                 ((int8_t*)flags.allocator.data)[i] = -1;
             else
                 ((int8_t*)flags.allocator.data)[i] = 1;
@@ -1269,9 +1269,9 @@ bool BSPathingLOSGridCell::BSPathingLOSGridCell_SetLocationSeen(BSPathingLocatio
         return false;
     for (uint32_t i = 0; i < ids->base.size; ++i)
     {
-        if (((uint16_t*)ids->allocator.data)[i] == key->id)
+        if (((uint16_t*)ids->allocator.data)[i] == arLocation->id)
         {
-            ((int8_t*)flags.allocator.data)[i] = set ? 1 : -1;
+            ((int8_t*)flags.allocator.data)[i] = abSeen ? 1 : -1;
             return true;
         }
     }

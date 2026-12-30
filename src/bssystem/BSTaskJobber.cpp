@@ -213,18 +213,18 @@ struct BSTaskJobber {
 };
 
 // Pushes the node under the spin lock.  src: reasoned name
-bool BSTaskJobber::AttachTask(Task* node)
+bool BSTaskJobber::AttachTask(Task* apTask)
 {
     bool acquired = _InterlockedCompareExchange(&m_lLock48, 1, 0) == 0;
     if (acquired) {
         _mm_mfence();
 
-        node->m_pField10 = this;
-        node->m_pField8 = 0;
+        apTask->m_pField10 = this;
+        apTask->m_pField8 = 0;
 
         Task* pOld = m_pField30;
-        pOld->m_pField0 = node;
-        m_pField30 = (Task*)((char*)node + 8);
+        pOld->m_pField0 = apTask;
+        m_pField30 = (Task*)((char*)apTask + 8);
 
         _mm_mfence();
         _InterlockedExchange(&m_lLock48, 0);
@@ -303,7 +303,7 @@ struct BSTaskJobber {
     void YieldTask(ListNode* node, void* data);
 };
 
-void BSTaskJobber::YieldTask(ListNode* node, void* data)
+void BSTaskJobber::YieldTask(ListNode* apTask, void* data)
 {
     uint32_t spinCount = 0;
     while (_InterlockedCompareExchange((long*)&lock.owningThread, 1, 0) != 0) {
@@ -316,10 +316,10 @@ void BSTaskJobber::YieldTask(ListNode* node, void* data)
     }
     _mm_mfence();
 
-    node->next = 0;
+    apTask->next = 0;
     ListNode** tailSlot = tail;
-    *tailSlot = node;
-    tail = &node->next;
+    *tailSlot = apTask;
+    tail = &apTask->next;
 
     if (&lock != 0) {
         _mm_mfence();

@@ -1539,12 +1539,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_CombatMagicEffectData(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_CombatMagicEffectData(void*, void* apBlock)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_CombatMagicEffectData
 
@@ -3576,9 +3576,9 @@ struct Object {
     uint64_t* BSTArray_NiPointer_CombatThreat_BSTArrayHeapAllocator_GetAt(uint32_t a_index);
 };
 
-uint64_t* Object::BSTArray_NiPointer_CombatThreat_BSTArrayHeapAllocator_GetAt(uint32_t a_index)
+uint64_t* Object::BSTArray_NiPointer_CombatThreat_BSTArrayHeapAllocator_GetAt(uint32_t aiIndex)
 {
-    return &data[a_index];
+    return &data[aiIndex];
 }
 }   // namespace ns_BSTArray_NiPointer_CombatThreat_BSTArrayHeapAllocator_GetAt
 
@@ -3611,12 +3611,12 @@ struct HashTable {
     TableEntry* BSTScatterTableKernel_GetAt_CombatMagicCaster_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
 };
 
-TableEntry* HashTable::BSTScatterTableKernel_GetAt_CombatMagicCaster_2(TableEntry* table, uint32_t hash, const uint64_t& key) const {
+TableEntry* HashTable::BSTScatterTableKernel_GetAt_CombatMagicCaster_2(TableEntry* apTable, uint32_t aHashValue, const uint64_t& aKey) const {
     TableEntry* res = 0;
-    if (table) {
-        TableEntry* entry = &table[hash & (capacity - 1)];
+    if (apTable) {
+        TableEntry* entry = &apTable[aHashValue & (capacity - 1)];
         if (entry && entry->next) {
-            uint64_t k = key;
+            uint64_t k = aKey;
             do {
                 if (entry->key == k) {
                     res = entry;
@@ -3652,10 +3652,10 @@ struct HashTable {
     HashEntry *buckets;   // +0x20
 };
 
-bool BSTScatterTableBase_GetAtImpl_CombatMagicEffectData(HashTable *table, const void **key, uint64_t *out)
+bool BSTScatterTableBase_GetAtImpl_CombatMagicEffectData(HashTable *table, const void **aKey, uint64_t *aValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
 
     HashEntry *found = 0;
     HashEntry *buckets = table->buckets;
@@ -3664,7 +3664,7 @@ bool BSTScatterTableBase_GetAtImpl_CombatMagicEffectData(HashTable *table, const
         HashEntry *entry = &buckets[index];
         if (entry && entry->next) {
             do {
-                if (entry->key == *key) {
+                if (entry->key == *aKey) {
                     found = entry;
                     break;
                 }
@@ -3677,7 +3677,7 @@ bool BSTScatterTableBase_GetAtImpl_CombatMagicEffectData(HashTable *table, const
 
     bool result = found != 0;
     if (result)
-        *out = found->value;
+        *aValue = found->value;
 
     return result;
 }
@@ -7395,9 +7395,9 @@ struct CombatMagicEffectDataManager {
 };
 void BSTScatterTableBase_GetAtImpl_CombatMagicEffectData(Member* member, void* const* item);
 
-void CombatMagicEffectDataManager::GetEffectData(void* item)
+void CombatMagicEffectDataManager::GetEffectData(void* auiKey)
 {
-    BSTScatterTableBase_GetAtImpl_CombatMagicEffectData(&member, &item);
+    BSTScatterTableBase_GetAtImpl_CombatMagicEffectData(&member, &auiKey);
 }
 }   // namespace ns_CombatMagicEffectDataManager_GetEffectData
 

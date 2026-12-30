@@ -551,16 +551,16 @@ struct InPlayerWorldSpaceFunctor
     bool& rbSameWorld;
 };
 
-void InPlayerWorldSpaceFunctor::MapMarker_lambda_4960f988_operator_call(BSPointerHandle<TESObjectREFR>& arHandle) const
+void InPlayerWorldSpaceFunctor::MapMarker_lambda_4960f988_operator_call(BSPointerHandle<TESObjectREFR>& ahHandle) const
 {
-    NiPointer<TESObjectREFR> spRef;
-    BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(arHandle, spRef);
+    NiPointer<TESObjectREFR> spcheckRef;
+    BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(ahHandle, spcheckRef);
     TESWorldSpace* pPlayerWorld = pPlayer_2->GetWorldspace();
     if (!pPlayerWorld)
         pPlayerWorld = pPlayer_2->pCachedWorldSpace;
-    while (spRef.pObject && !rbSameWorld && pPlayerWorld)
+    while (spcheckRef.pObject && !rbSameWorld && pPlayerWorld)
     {
-        TESWorldSpace* pRefWorld = spRef.pObject->GetWorldspace();
+        TESWorldSpace* pRefWorld = spcheckRef.pObject->GetWorldspace();
         while (!rbSameWorld && pRefWorld)
         {
             rbSameWorld = pRefWorld == pPlayerWorld;

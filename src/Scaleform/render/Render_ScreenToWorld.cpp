@@ -33,15 +33,15 @@ struct Matrix4x4
     Matrix4x4* Scaleform_Render_Matrix4x4_float_ctor_Render_ScreenToWorld(const Matrix3x4& source);
 };
 
-Matrix4x4* Matrix4x4::Scaleform_Render_Matrix4x4_float_ctor_Render_ScreenToWorld(const Matrix3x4& source)
+Matrix4x4* Matrix4x4::Scaleform_Render_Matrix4x4_float_ctor_Render_ScreenToWorld(const Matrix3x4& m)
 {
-    rows[0].CopyFrom(source.rows[0]);
-    rows[1].CopyFrom(source.rows[1]);
-    rows[2].x = source.rows[2].x;
-    rows[2].y = source.rows[2].y;
-    rows[2].z = source.rows[2].z;
+    rows[0].CopyFrom(m.rows[0]);
+    rows[1].CopyFrom(m.rows[1]);
+    rows[2].x = m.rows[2].x;
+    rows[2].y = m.rows[2].y;
+    rows[2].z = m.rows[2].z;
     uint32_t translationZ;
-    memcpy(&translationZ, &source.rows[2].w, sizeof(translationZ));
+    memcpy(&translationZ, &m.rows[2].w, sizeof(translationZ));
     rows[3].w = 1.0f;
     memcpy(&rows[2].w, &translationZ, sizeof(translationZ));
     rows[3].x = 0.0f;
@@ -64,15 +64,15 @@ struct Matrix4x4
               float m30, float m31, float m32, float m33);
 };
 
-Matrix4x4::Matrix4x4(float m00, float m01, float m02, float m03,
-                     float m10, float m11, float m12, float m13,
-                     float m20, float m21, float m22, float m23,
-                     float m30, float m31, float m32, float m33)
+Matrix4x4::Matrix4x4(float v1, float v2, float v3, float v4,
+                     float v5, float v6, float v7, float v8,
+                     float v9, float v10, float v11, float v12,
+                     float v13, float v14, float v15, float v16)
 {
-    m[0][0] = m00; m[0][1] = m01; m[0][2] = m02; m[0][3] = m03;
-    m[1][0] = m10; m[1][1] = m11; m[1][2] = m12; m[1][3] = m13;
-    m[2][0] = m20; m[2][1] = m21; m[2][2] = m22; m[2][3] = m23;
-    m[3][0] = m30; m[3][1] = m31; m[3][2] = m32; m[3][3] = m33;
+    m[0][0] = v1; m[0][1] = v2; m[0][2] = v3; m[0][3] = v4;
+    m[1][0] = v5; m[1][1] = v6; m[1][2] = v7; m[1][3] = v8;
+    m[2][0] = v9; m[2][1] = v10; m[2][2] = v11; m[2][3] = v12;
+    m[3][0] = v13; m[3][1] = v14; m[3][2] = v15; m[3][3] = v16;
 }
 }   // namespace ns_Scaleform_Render_Matrix4x4_float_ctor_Render_ScreenToWorld
 
@@ -307,9 +307,9 @@ public:
 
     // Sets this matrix to the inverse of m.
     // src: PC_PDB_2019 0x14239d500
-    void SetInverse(const Matrix4x4& m)
+    void SetInverse(const Matrix4x4& mIn)
     {
-        *this = m.GetInverse();
+        *this = mIn.GetInverse();
     }
 
     T M[4][4];

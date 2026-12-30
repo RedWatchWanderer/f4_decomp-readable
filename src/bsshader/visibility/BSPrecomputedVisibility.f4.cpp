@@ -169,7 +169,7 @@ struct TomeCollection
     void BSPrecomputedVisibility_TomeCollection_SetCellVisibilityData(void* target);
 };
 
-void TomeCollection::BSPrecomputedVisibility_TomeCollection_SetCellVisibilityData(void* target)
+void TomeCollection::BSPrecomputedVisibility_TomeCollection_SetCellVisibilityData(void* arCellVisibilityDataA)
 {
     ScopedMemoryContext memoryContext(0x27);
     ItemArray* array = &items;
@@ -179,7 +179,7 @@ void TomeCollection::BSPrecomputedVisibility_TomeCollection_SetCellVisibilityDat
         array->Deallocate();
         array->base.size = 0;
     }
-    BSTArray_CopyTo_BSPrecomputedVisibility(target, array);
+    BSTArray_CopyTo_BSPrecomputedVisibility(arCellVisibilityDataA, array);
 }
 }   // namespace ns_BSPrecomputedVisibility_TomeCollection_SetCellVisibilityData
 
@@ -1012,14 +1012,14 @@ namespace BSPrecomputedVisibility
 
     // Adds a cell's visibility data unless the cell already has some, and notes that the cells changed.
     // src: PC_PDB_2019 0x1427af130
-    void MultiCellVisibilityData::AddCellVisibilityData(unsigned int auiCellID, const BSTSmartPointer<CellVisibilityData>& arspData)
+    void MultiCellVisibilityData::AddCellVisibilityData(unsigned int aCellID, const BSTSmartPointer<CellVisibilityData>& arspCellVisData)
     {
         BSAutoLock<BSCriticalSection> kAutoLock(kLock);
         BSTArray<CellEntry>::iterator it = kCells.begin();
         BSTArray<CellEntry>::iterator& rit = it;   // Q14: the loop runs through a reference to the iterator, which keeps it in its stack slot as in the game
         for (BSTArray<CellEntry>::iterator itEnd = kCells.end(); rit != itEnd; ++rit)
         {
-            if (rit->uiCellID == auiCellID)
+            if (rit->uiCellID == aCellID)
                 return;
         }
         BSTArray<CellEntry>& rCells = kCells;   // Q14: the append goes through a reference to the array, which orders the functor set-up as in the game
@@ -1027,8 +1027,8 @@ namespace BSPrecomputedVisibility
         if (uiIndex != uint32_t(-1))
             new (&static_cast<CellEntry*>(rCells.data)[uiIndex]) CellEntry;
         CellEntry& rEntry = static_cast<CellEntry*>(rCells.data)[uiIndex];
-        rEntry.uiCellID = auiCellID;
-        rEntry.spData = arspData;
+        rEntry.uiCellID = aCellID;
+        rEntry.spData = arspCellVisData;
         bCellsChanged = true;
     }
 }

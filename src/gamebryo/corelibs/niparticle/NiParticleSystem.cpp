@@ -71,11 +71,11 @@ public:
     char data[0x1a0];
 };
 
-NiParticleSystem* NiParticleSystem::NiParticleSystem_CreateClone(NiCloningProcess& cloning)
+NiParticleSystem* NiParticleSystem::NiParticleSystem_CreateClone(NiCloningProcess& kCloning)
 {
     ScopedMemoryContext context(0x3e);
     NiParticleSystem* clone = new NiParticleSystem;
-    NiParticleSystem_CopyMembers(clone, cloning);
+    NiParticleSystem_CopyMembers(clone, kCloning);
     return clone;
 }
 }   // namespace ns_NiParticleSystem_CreateClone
@@ -112,17 +112,17 @@ void NiParticles_LoadBinary(NiParticleSystem* system, NiStream* stream);
 void NiTransform_MakeIdentity(NiTransform* transform);
 void NiStream_ReadMultipleLinkIDs(NiStream* stream);
 
-void NiParticleSystem::LoadBinary(NiStream& stream)
+void NiParticleSystem::LoadBinary(NiStream& kStream)
 {
-    NiParticles_LoadBinary(this, &stream);
-    uint8_t flag;
-    NiBinaryStream* input = stream.m_pkIstr;
-    input->m_uiAbsoluteCurrentPos += input->Read(&flag, sizeof(flag));
-    resetTransform = flag != 0;
+    NiParticles_LoadBinary(this, &kStream);
+    uint8_t bWorldSpace;
+    NiBinaryStream* input = kStream.m_pkIstr;
+    input->m_uiAbsoluteCurrentPos += input->Read(&bWorldSpace, sizeof(bWorldSpace));
+    resetTransform = bWorldSpace != 0;
     if (resetTransform) {
         NiTransform_MakeIdentity(&transform);
     }
-    NiStream_ReadMultipleLinkIDs(&stream);
+    NiStream_ReadMultipleLinkIDs(&kStream);
 }
 }   // namespace ns_NiParticleSystem_LoadBinary
 
@@ -405,15 +405,15 @@ inline NiPSysModifier* GetModifierByName(ParticleSystemView* system, const char*
 
 // src: modding community (NiObject::IsEqual, slot 31, overridden by NiParticleSystem) and RTTI. Equal when the base
 // part, two flags and every modifier (against the other's modifier of the same name) are equal.
-bool IsEqual(ParticleSystemView* system, ParticleSystemView* other)
+bool IsEqual(ParticleSystemView* system, ParticleSystemView* pkObject)
 {
-    if (!NiParticles_IsEqual(system, other) || system->unk19E != other->unk19E || system->worldSpace != other->worldSpace) {
+    if (!NiParticles_IsEqual(system, pkObject) || system->unk19E != pkObject->unk19E || system->worldSpace != pkObject->worldSpace) {
         return false;
     }
     PSysModifierNode* position = system->modifiers;
     while (position) {
         NiPSysModifier* modifier = GetNext(position);
-        if (!modifier->IsEqual(GetModifierByName(other, modifier->name))) {
+        if (!modifier->IsEqual(GetModifierByName(pkObject, modifier->name))) {
             return false;
         }
     }
@@ -592,7 +592,7 @@ struct NiParticleSystem
     void InitializeNewParticle(uint16_t kind, NiPoint3* context);
 };
 
-void NiParticleSystem::InitializeNewParticle(uint16_t kind, NiPoint3* context)
+void NiParticleSystem::InitializeNewParticle(uint16_t usNewParticle, NiPoint3* apVerts)
 {
     NiParticlesData* m_spModelData = this->m_spModelData;
     ListNode* current = m_kModifierList_m_pkHead;
@@ -600,7 +600,7 @@ void NiParticleSystem::InitializeNewParticle(uint16_t kind, NiPoint3* context)
     {
         NiParticlesData** slot = &current->node;
         ListNode* next = current->next;
-        (*slot)->GetActiveVertexCount(m_spModelData, kind, context);
+        (*slot)->GetActiveVertexCount(m_spModelData, usNewParticle, apVerts);
         current = next;
     }
 }
@@ -747,19 +747,19 @@ public:
 };
 
 // src: PDB 1.10.155 (function name; slot 49 of NiParticleSystem's vtable in the shared symbol map)
-void NiParticleSystem::UpdateSelectedDownwardPass(NiUpdateData& updateData, uint32_t updateFlags)
+void NiParticleSystem::UpdateSelectedDownwardPass(NiUpdateData& UpdateData, uint32_t uFlags)
 {
-    if (updateData.GetFlag(1)) {
-        updateData.SetFlag(16, true);
+    if (UpdateData.GetFlag(1)) {
+        UpdateData.SetFlag(16, true);
     } else {
         if (flags.TestBit(2)) {
-            NiParticleSystem_UpdateSystemTransform(updateData);
+            NiParticleSystem_UpdateSystemTransform(UpdateData);
         }
-        BSGeometry::UpdateSelectedDownwardPass(updateData, updateFlags);
+        BSGeometry::UpdateSelectedDownwardPass(UpdateData, uFlags);
     }
     BSShaderProperty* shaderProperty = static_cast<BSShaderProperty*>(spProperties[1].get());
     if (shaderProperty && (shaderProperty->ulFlags & (1ull << BSShaderProperty::BSSP_FLAG_EFFECT_LIGHTING)) > 0) {
-        updateData.Flags |= 0x200000;
+        UpdateData.Flags |= 0x200000;
     }
 }
 }   // namespace ns_NiParticleSystem_UpdateSelectedDownwardPass
@@ -1531,14 +1531,14 @@ static_assert(sizeof(NiParticles) == 0x170, "NiParticles layout");
 static_assert(sizeof(NiParticleSystem) == 0x1A0, "NiParticleSystem layout");
 
 // src: PC_PDB_2019 0x141c581b0
-void NiParticleSystem::UpdateSystemTransform(NiUpdateData& update)
+void NiParticleSystem::UpdateSystemTransform(NiUpdateData& arUpdateData)
 {
     if (m_bWorldSpace) {
         m_kWorld.m_Translate = NiPoint3_ZERO;
         m_kWorld.m_Rotate = NiMatrix3_IDENTITY;
         m_kWorld.m_fScale = (m_pkParent ? m_pkParent->GetWorldTransform().m_fScale : 1.0f) * m_kLocal.m_fScale;
     } else {
-        BSGeometry::UpdateWorldData(&update);
+        BSGeometry::UpdateWorldData(&arUpdateData);
     }
 }
 }   // namespace ns_NiParticleSystem_UpdateSystemTransform
@@ -1896,11 +1896,11 @@ struct List {
 extern ListNode* BSPointerAllocator_Allocate(unsigned int* pool);
 
 // Appends a node holding a counted reference to the list.
-void NiTPointerListBase_AddTail_NiPSysModifier(List* list, NiPSysModifier** value)
+void NiTPointerListBase_AddTail_NiPSysModifier(List* list, NiPSysModifier** element)
 {
     ListNode* node = BSPointerAllocator_Allocate(&list->count);
     NiPSysModifier* old = node->item;
-    NiPSysModifier* item = *value;
+    NiPSysModifier* item = *element;
     if (old != item) {
         if (item) {
             _InterlockedIncrement(&item->m_uiRefCount);
@@ -2033,14 +2033,14 @@ struct EntryListOwner
 
 // Drops the entry's pointer at +0x10 (set to null, the old object released), then hands the entry to the list at
 // +0x10.
-void EntryListOwner::NiTPointerListBase_DeleteItem_NiPSysModifier(ListEntry* a_entry)
+void EntryListOwner::NiTPointerListBase_DeleteItem_NiPSysModifier(ListEntry* pkItem)
 {
-	NiRefObject* old = a_entry->m_object10.m_object;
+	NiRefObject* old = pkItem->m_object10.m_object;
 	if (old) {
-		a_entry->m_object10.m_object = 0;
+		pkItem->m_object10.m_object = 0;
 		old->DecRefCount();
 	}
-	m_list.BSPointerAllocator_Deallocate(a_entry);
+	m_list.BSPointerAllocator_Deallocate(pkItem);
 }
 }   // namespace ns_NiTPointerListBase_DeleteItem_NiPSysModifier
 
@@ -2158,10 +2158,10 @@ struct Object {
     void NiPointer_NiPSysModifier_Release(NiPSysModifier* a_object);
 };
 
-void Object::NiPointer_NiPSysModifier_Release(NiPSysModifier* a_object)
+void Object::NiPointer_NiPSysModifier_Release(NiPSysModifier* apObject)
 {
-    if (a_object && _InterlockedDecrement(&a_object->refCount) == 0) {
-        a_object->DeleteThis();
+    if (apObject && _InterlockedDecrement(&apObject->refCount) == 0) {
+        apObject->DeleteThis();
     }
 }
 }   // namespace ns_NiPointer_NiPSysModifier_Release

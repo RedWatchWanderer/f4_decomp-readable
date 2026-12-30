@@ -26,10 +26,10 @@ public:
 
 extern Type* hkSingleton_hkError_s_instance;
 
-void hkError_messageReport(int auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, int auiArg3)
+void hkError_messageReport(int id, unsigned __int64 description, unsigned __int64 file, int line)
 {
 	Type* v0 = hkSingleton_hkError_s_instance;
-	v0->V4(0, (unsigned int)auiArg0, auiArg1, auiArg2, (unsigned int)auiArg3);
+	v0->V4(0, (unsigned int)id, description, file, (unsigned int)line);
 }
 }   // namespace ns_hkError_messageReport
 
@@ -50,10 +50,10 @@ public:
 
 extern Type* hkSingleton_hkError_s_instance;
 
-void hkError_messageWarning(int auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, int auiArg3)
+void hkError_messageWarning(int id, unsigned __int64 description, unsigned __int64 file, int line)
 {
 	Type* v0 = hkSingleton_hkError_s_instance;
-	v0->V4(1, (unsigned int)auiArg0, auiArg1, auiArg2, (unsigned int)auiArg3);
+	v0->V4(1, (unsigned int)id, description, file, (unsigned int)line);
 }
 }   // namespace ns_hkError_messageWarning
 
@@ -75,10 +75,10 @@ struct Obj {
 
 extern Obj* hkSingleton_hkError_s_instance;
 
-void hkError_messageAssert(int a, int64_t b, void* c, int d) // src: hkError_messageAssert
+void hkError_messageAssert(int id, int64_t description, void* file, int line) // src: hkError_messageAssert
 {
     Obj* obj = hkSingleton_hkError_s_instance;
-    obj->vtbl->dispatch(obj, 2, a, b, c, d);
+    obj->vtbl->dispatch(obj, 2, id, description, file, line);
 }
 }   // namespace ns_hkError_messageAssert
 
@@ -99,10 +99,10 @@ public:
 
 extern Type* hkSingleton_hkError_s_instance;
 
-void hkError_messageError(int auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, int auiArg3)
+void hkError_messageError(int id, unsigned __int64 description, unsigned __int64 file, int line)
 {
 	Type* v0 = hkSingleton_hkError_s_instance;
-	v0->V4(3, (unsigned int)auiArg0, auiArg1, auiArg2, (unsigned int)auiArg3);
+	v0->V4(3, (unsigned int)id, description, file, (unsigned int)line);
 }
 }   // namespace ns_hkError_messageError
 
@@ -191,31 +191,31 @@ void* hkOstream_operator_shl_char_2(void*, void*);
 void* hkOstream_operator_shl_int(void*, int);
 template<class T> inline T QLoad(const T& v) { return v; }
 
-void Object::hkReferenceCountError(void* apArg2)
+void Object::hkReferenceCountError(void* why)
 {
-    unsigned char tmp[512];
+    unsigned char assertBuf[512];
     Object& self = *this;
-    unsigned char tmp2[32];
-    hkErrStream_ctor(tmp2, tmp, 0x200);
+    unsigned char ostr[32];
+    hkErrStream_ctor(ostr, assertBuf, 0x200);
     int32_t value2 = QLoad(self.m8);
-    void* result2 = hkOstream_operator_shl_char_2(tmp2, str_Reference_count_error_on_object);
+    void* result2 = hkOstream_operator_shl_char_2(ostr, str_Reference_count_error_on_object);
 
     void* result3 = hkOstream_operator_shl(result2, this);
     void* result5 = hkOstream_operator_shl_int((hkOstream_operator_shl_char_2(result3, str_with_ref_count_of)), value2);
     void* result6 = hkOstream_operator_shl_char_2(result5, str_in);
-    void* result7 = hkOstream_operator_shl_char_2(result6, apArg2);
+    void* result7 = hkOstream_operator_shl_char_2(result6, why);
     void* __restrict result8 = hkOstream_operator_shl_char_2(result7, str_empty_53);
     void* result9 = hkOstream_operator_shl_char_2(result8, str_Are_you_calling_delete_instead_of_remove);
     void* result10 = hkOstream_operator_shl_char_2(result9, str_Have_you_called_removeReference_too_many);
     void* result11 = hkOstream_operator_shl_char_2(result10, str_In_a_multithreaded_environment_what_is_t);
     void* result12 = hkOstream_operator_shl_char_2(result11, str_Is_this_a_valid_object);
     hkOstream_operator_shl_char_2(result12, str_Do_you_have_more_than_32768_references_u);
-    int result14 = hkError_messageError(0x2c66f2d8, tmp, (const char *)(str_System_Error_hkError_cpp), 0x26);
+    int result14 = hkError_messageError(0x2c66f2d8, assertBuf, (const char *)(str_System_Error_hkError_cpp), 0x26);
     if (result14)
     {
         __debugbreak();
     }
-    hkErrStream_dtor(tmp2);
+    hkErrStream_dtor(ostr);
 }
 }   // namespace ns_hkReferenceCountError
 
@@ -228,16 +228,16 @@ extern "C" void hkErrStream_dtor(void* self);
 
 extern "C" const char str_System_Error_hkError_cpp[];
 
-extern "C" void hkErrorMessage(void* self)
+extern "C" void hkErrorMessage(void* c)
 {
-    uint8_t buf40[0x200];
-    uint8_t buf20[0x20];
-    hkErrStream_ctor(buf20, buf40, 0x200);
-    hkOstream_operator_shl_char_2(buf20, self);
-    if (hkError_messageError(0x2636fe25U, buf40, str_System_Error_hkError_cpp, 0x2d) != 0) {
+    uint8_t assertBuf[0x200];
+    uint8_t ostr[0x20];
+    hkErrStream_ctor(ostr, assertBuf, 0x200);
+    hkOstream_operator_shl_char_2(ostr, c);
+    if (hkError_messageError(0x2636fe25U, assertBuf, str_System_Error_hkError_cpp, 0x2d) != 0) {
         __debugbreak();
     }
-    hkErrStream_dtor(buf20);
+    hkErrStream_dtor(ostr);
 }
 }   // namespace ns_hkErrorMessage
 

@@ -172,7 +172,7 @@ void* MemoryManager_Allocate(void*, int, int, unsigned char);
 void* MemoryManager_UpdateInitState(void*, void*);
 Object2* NiNode_ctor(void*, int);
 
-void SkyObject::InitSkyObj(Object4* apArg2)
+void SkyObject::InitSkyObj(Object4* apSkyRoot)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
     {
@@ -206,9 +206,9 @@ void SkyObject::InitSkyObj(Object4* apArg2)
     }
     m8->m_uFlags |= 2;
     m8->m_uFlags |= 0x20;
-    if (apArg2 != 0)
+    if (apSkyRoot != 0)
     {
-        apArg2->vf58(m8, 1);
+        apSkyRoot->vf58(m8, 1);
     }
 }
 }   // namespace ns_SkyObject_InitSkyObj

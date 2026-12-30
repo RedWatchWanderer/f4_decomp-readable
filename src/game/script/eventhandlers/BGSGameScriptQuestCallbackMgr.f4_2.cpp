@@ -346,16 +346,16 @@ private:
 };
 
 // src: PC_PDB_2019 0x14134c720
-void WaitingOnQuestStageScripts::HandleItemDone(unsigned int auiStageToWaitFor, unsigned int auiStackID) {
+void WaitingOnQuestStageScripts::HandleItemDone(unsigned int auiStageID, unsigned int auiItemID) {
     StageTableKernel& table = kStages.table;
-    const unsigned int stage = auiStageToWaitFor;
+    const unsigned int stage = auiStageID;
     unsigned int hash;
     BSCRC32::GenerateCRC(hash, stage, 0);
     BSTSmartPointer<WaitingOnQuestStageItemScripts> scripts;
     if (table.GetAt(table.entries, hash, stage, scripts) && scripts) {
-        GameScript_WaitingOnQuestStageItemScripts_HandleItemDone(scripts.operator->(), auiStackID);
+        GameScript_WaitingOnQuestStageItemScripts_HandleItemDone(scripts.operator->(), auiItemID);
         if (scripts->kSuspendedScripts.size == 0)
-            table.Remove(auiStageToWaitFor);
+            table.Remove(auiStageID);
     }
 }
 }

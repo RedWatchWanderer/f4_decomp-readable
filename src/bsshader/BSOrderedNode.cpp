@@ -43,16 +43,16 @@ struct Arg1
 
 void BSNiNode_CopyMembers();
 
-void BSOrderedNode::CopyMembers(Arg1* apArg1)
+void BSOrderedNode::CopyMembers(Arg1* apDest)
 {
 	BSNiNode_CopyMembers();
 	float f14c2 = StaticBound_m_fRadius;
-	apArg1->u140 = u140;
-	apArg1->u144 = u144;
-	apArg1->u148 = u148;
-	apArg1->f14c = f14c2;
+	apDest->u140 = u140;
+	apDest->u144 = u144;
+	apDest->u148 = u148;
+	apDest->f14c = f14c2;
 	unsigned char u1502 = bHasStaticBound;
-	apArg1->u150 = (unsigned char)u1502;
+	apDest->u150 = (unsigned char)u1502;
 }
 }   // namespace ns_BSOrderedNode_CopyMembers
 

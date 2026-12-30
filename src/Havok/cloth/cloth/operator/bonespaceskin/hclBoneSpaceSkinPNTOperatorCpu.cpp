@@ -179,7 +179,7 @@ private:
 };
 
 // src: PC_PDB_2019 0x141e69e30
-void hclBoneSpaceSkinPNTOperator::executeCpu(const hclTransformSet& transforms, const hclBuffer& buffer) const
+void hclBoneSpaceSkinPNTOperator::executeCpu(const hclTransformSet& transformSetIn, const hclBuffer& bufferOut) const
 {
     using namespace hclNSBoneSpaceDeformer;
     typedef hclBoneSpaceDeformer::LocalBlockPNT LocalBlockPNT;
@@ -188,28 +188,28 @@ void hclBoneSpaceSkinPNTOperator::executeCpu(const hclTransformSet& transforms, 
     hkMonitorStream* monitor = hkMonitorStream::getInstancePtr();
     monitor->addTimer("TtBone-Space Skin (PNT)");
 
-    const int simdTangent = buffer.m_tangent.m_flags & 1;
+    const int simdTangent = bufferOut.m_tangent.m_flags & 1;
     const int format =
-        ((buffer.m_normal.m_flags & 1) ? 0x10 : 0) + ((buffer.m_position.m_flags & 1) ? 0x100 : 0) + simdTangent;
+        ((bufferOut.m_normal.m_flags & 1) ? 0x10 : 0) + ((bufferOut.m_position.m_flags & 1) ? 0x100 : 0) + simdTangent;
 
     if (m_localPNTs.getSize() > 0) {
         const LocalBlockPNT* blocks = m_localPNTs.begin();
         switch (format) {
         case 0x100:
             _executeCpu<LocalBlockPNT, PackedBlockData, SIMDComponent, FloatComponent, FloatComponent, IgnoreComponent>(
-                blocks, transforms, buffer);
+                blocks, transformSetIn, bufferOut);
             break;
         case 0x110:
             _executeCpu<LocalBlockPNT, PackedBlockData, SIMDComponent, SIMDComponent, FloatComponent, IgnoreComponent>(
-                blocks, transforms, buffer);
+                blocks, transformSetIn, bufferOut);
             break;
         case 0x111:
             _executeCpu<LocalBlockPNT, PackedBlockData, SIMDComponent, SIMDComponent, SIMDComponent, IgnoreComponent>(
-                blocks, transforms, buffer);
+                blocks, transformSetIn, bufferOut);
             break;
         default:
             _executeCpu<LocalBlockPNT, PackedBlockData, FloatComponent, FloatComponent, FloatComponent, IgnoreComponent>(
-                blocks, transforms, buffer);
+                blocks, transformSetIn, bufferOut);
             break;
         }
     } else {
@@ -217,19 +217,19 @@ void hclBoneSpaceSkinPNTOperator::executeCpu(const hclTransformSet& transforms, 
         switch (format) {
         case 0x100:
             _executeCpu<LocalBlockUnpackedPNT, UnpackedBlockData, SIMDComponent, FloatComponent, FloatComponent,
-                IgnoreComponent>(blocks, transforms, buffer);
+                IgnoreComponent>(blocks, transformSetIn, bufferOut);
             break;
         case 0x110:
             _executeCpu<LocalBlockUnpackedPNT, UnpackedBlockData, SIMDComponent, SIMDComponent, FloatComponent,
-                IgnoreComponent>(blocks, transforms, buffer);
+                IgnoreComponent>(blocks, transformSetIn, bufferOut);
             break;
         case 0x111:
             _executeCpu<LocalBlockUnpackedPNT, UnpackedBlockData, SIMDComponent, SIMDComponent, SIMDComponent,
-                IgnoreComponent>(blocks, transforms, buffer);
+                IgnoreComponent>(blocks, transformSetIn, bufferOut);
             break;
         default:
             _executeCpu<LocalBlockUnpackedPNT, UnpackedBlockData, FloatComponent, FloatComponent, FloatComponent,
-                IgnoreComponent>(blocks, transforms, buffer);
+                IgnoreComponent>(blocks, transformSetIn, bufferOut);
             break;
         }
     }
@@ -9514,12 +9514,12 @@ static __forceinline void TimerCommand(hkMonitorStream* stream, const char* name
 }
 
 // src: reasoned name (Havok "TtPrepare Matrices": transform source matrices into a LIFO local array)
-extern "C" void hclBoneSpaceSkinOperator_executeCpu_LocalBlockPNT_PackedBlockData_FloatComponent_IgnoreComponent(hclBoneSpaceSkinOperator* self, void* context, hclTransformSet* source, hclBuffer* transform)
+extern "C" void hclBoneSpaceSkinOperator_executeCpu_LocalBlockPNT_PackedBlockData_FloatComponent_IgnoreComponent(hclBoneSpaceSkinOperator* self, void* currentBlendValues, hclTransformSet* transformSetIn, hclBuffer* bufferOut)
 {
     int32_t numMatrices = self->m_indices.m_size;
     bool useIndices = numMatrices > 0;
     if (!useIndices) {
-        numMatrices = source->m_matrices.m_size;
+        numMatrices = transformSetIn->m_matrices.m_size;
     }
 
     hkMatrix4f* matrices;
@@ -9542,13 +9542,13 @@ extern "C" void hclBoneSpaceSkinOperator_executeCpu_LocalBlockPNT_PackedBlockDat
     hkMonitorStream* stream = static_cast<hkMonitorStream*>(TlsGetValue(hkMonitorStream_m_instance));
     TimerCommand(stream, "TtPrepare Matrices");
 
-    const hkMatrix4f* src = source->m_matrices.m_data;
+    const hkMatrix4f* src = transformSetIn->m_matrices.m_data;
     if (!useIndices) {
         hkMatrix4f* dst = matrices;
         for (uint32_t i = 0; i < static_cast<uint32_t>(numMatrices); i++) {
             _mm_prefetch(reinterpret_cast<const char*>(src + 1), _MM_HINT_NTA);
             _mm_prefetch(reinterpret_cast<const char*>(dst + 1), _MM_HINT_NTA);
-            dst->setMulAffine(transform->m_meshFromWorld, *src);
+            dst->setMulAffine(bufferOut->m_meshFromWorld, *src);
             src++;
             dst++;
         }
@@ -9557,7 +9557,7 @@ extern "C" void hclBoneSpaceSkinOperator_executeCpu_LocalBlockPNT_PackedBlockDat
         hkMatrix4f* dst = matrices;
         for (uint32_t i = 0; i < static_cast<uint32_t>(numMatrices); i++) {
             _mm_prefetch(reinterpret_cast<const char*>(dst + 1), _MM_HINT_NTA);
-            dst->setMulAffine(transform->m_meshFromWorld, src[*indices]);
+            dst->setMulAffine(bufferOut->m_meshFromWorld, src[*indices]);
             indices++;
             dst++;
         }
@@ -9565,7 +9565,7 @@ extern "C" void hclBoneSpaceSkinOperator_executeCpu_LocalBlockPNT_PackedBlockDat
 
     TimerCommand(stream, str_Et);
 
-    hclBoneSpaceDeformer_boneSpaceDeformCpu_LocalBlockPNT_PackedBlockData_FloatComponent_IgnoreComponent(self->m_consumer, context, matrices, transform);
+    hclBoneSpaceDeformer_boneSpaceDeformCpu_LocalBlockPNT_PackedBlockData_FloatComponent_IgnoreComponent(self->m_consumer, currentBlendValues, matrices, bufferOut);
 
     int32_t numBytes = (numMatrices * static_cast<int32_t>(sizeof(hkMatrix4f)) + 127) & ~127;
     hkLifoAllocator* lifo = static_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
@@ -9728,12 +9728,12 @@ static __forceinline void TimerCommand(hkMonitorStream* stream, const char* name
 }
 
 // src: reasoned name (Havok "TtPrepare Matrices": transform source matrices into a LIFO local array)
-extern "C" void hclBoneSpaceSkinOperator_executeCpu_LocalBlockPNT_PackedBlockData_SIMDComponent_IgnoreComponent(hclBoneSpaceSkinOperator* self, void* context, hclTransformSet* source, hclBuffer* transform)
+extern "C" void hclBoneSpaceSkinOperator_executeCpu_LocalBlockPNT_PackedBlockData_SIMDComponent_IgnoreComponent(hclBoneSpaceSkinOperator* self, void* currentBlendValues, hclTransformSet* transformSetIn, hclBuffer* bufferOut)
 {
     int32_t numMatrices = self->m_indices.m_size;
     bool useIndices = numMatrices > 0;
     if (!useIndices) {
-        numMatrices = source->m_matrices.m_size;
+        numMatrices = transformSetIn->m_matrices.m_size;
     }
 
     hkMatrix4f* matrices;
@@ -9756,13 +9756,13 @@ extern "C" void hclBoneSpaceSkinOperator_executeCpu_LocalBlockPNT_PackedBlockDat
     hkMonitorStream* stream = static_cast<hkMonitorStream*>(TlsGetValue(hkMonitorStream_m_instance));
     TimerCommand(stream, "TtPrepare Matrices");
 
-    const hkMatrix4f* src = source->m_matrices.m_data;
+    const hkMatrix4f* src = transformSetIn->m_matrices.m_data;
     if (!useIndices) {
         hkMatrix4f* dst = matrices;
         for (uint32_t i = 0; i < static_cast<uint32_t>(numMatrices); i++) {
             _mm_prefetch(reinterpret_cast<const char*>(src + 1), _MM_HINT_NTA);
             _mm_prefetch(reinterpret_cast<const char*>(dst + 1), _MM_HINT_NTA);
-            dst->setMulAffine(transform->m_meshFromWorld, *src);
+            dst->setMulAffine(bufferOut->m_meshFromWorld, *src);
             src++;
             dst++;
         }
@@ -9771,7 +9771,7 @@ extern "C" void hclBoneSpaceSkinOperator_executeCpu_LocalBlockPNT_PackedBlockDat
         hkMatrix4f* dst = matrices;
         for (uint32_t i = 0; i < static_cast<uint32_t>(numMatrices); i++) {
             _mm_prefetch(reinterpret_cast<const char*>(dst + 1), _MM_HINT_NTA);
-            dst->setMulAffine(transform->m_meshFromWorld, src[*indices]);
+            dst->setMulAffine(bufferOut->m_meshFromWorld, src[*indices]);
             indices++;
             dst++;
         }
@@ -9779,7 +9779,7 @@ extern "C" void hclBoneSpaceSkinOperator_executeCpu_LocalBlockPNT_PackedBlockDat
 
     TimerCommand(stream, str_Et);
 
-    hclBoneSpaceDeformer_boneSpaceDeformCpu_LocalBlockPNT_PackedBlockData_SIMDComponent_IgnoreComponent(self->m_consumer, context, matrices, transform);
+    hclBoneSpaceDeformer_boneSpaceDeformCpu_LocalBlockPNT_PackedBlockData_SIMDComponent_IgnoreComponent(self->m_consumer, currentBlendValues, matrices, bufferOut);
 
     int32_t numBytes = (numMatrices * static_cast<int32_t>(sizeof(hkMatrix4f)) + 127) & ~127;
     hkLifoAllocator* lifo = static_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
@@ -9942,12 +9942,12 @@ static __forceinline void TimerCommand(hkMonitorStream* stream, const char* name
 }
 
 // src: reasoned name (Havok "TtPrepare Matrices": transform source matrices into a LIFO local array)
-extern "C" void hclBoneSpaceSkinOperator_executeCpu_LocalBlockPNT_PackedBlockData_SIMDComponent_hclBoneSpaceSkinPNTOperatorCpu(hclBoneSpaceSkinOperator* self, void* context, hclTransformSet* source, hclBuffer* transform)
+extern "C" void hclBoneSpaceSkinOperator_executeCpu_LocalBlockPNT_PackedBlockData_SIMDComponent_hclBoneSpaceSkinPNTOperatorCpu(hclBoneSpaceSkinOperator* self, void* currentBlendValues, hclTransformSet* transformSetIn, hclBuffer* bufferOut)
 {
     int32_t numMatrices = self->m_indices.m_size;
     bool useIndices = numMatrices > 0;
     if (!useIndices) {
-        numMatrices = source->m_matrices.m_size;
+        numMatrices = transformSetIn->m_matrices.m_size;
     }
 
     hkMatrix4f* matrices;
@@ -9970,13 +9970,13 @@ extern "C" void hclBoneSpaceSkinOperator_executeCpu_LocalBlockPNT_PackedBlockDat
     hkMonitorStream* stream = static_cast<hkMonitorStream*>(TlsGetValue(hkMonitorStream_m_instance));
     TimerCommand(stream, "TtPrepare Matrices");
 
-    const hkMatrix4f* src = source->m_matrices.m_data;
+    const hkMatrix4f* src = transformSetIn->m_matrices.m_data;
     if (!useIndices) {
         hkMatrix4f* dst = matrices;
         for (uint32_t i = 0; i < static_cast<uint32_t>(numMatrices); i++) {
             _mm_prefetch(reinterpret_cast<const char*>(src + 1), _MM_HINT_NTA);
             _mm_prefetch(reinterpret_cast<const char*>(dst + 1), _MM_HINT_NTA);
-            dst->setMulAffine(transform->m_meshFromWorld, *src);
+            dst->setMulAffine(bufferOut->m_meshFromWorld, *src);
             src++;
             dst++;
         }
@@ -9985,7 +9985,7 @@ extern "C" void hclBoneSpaceSkinOperator_executeCpu_LocalBlockPNT_PackedBlockDat
         hkMatrix4f* dst = matrices;
         for (uint32_t i = 0; i < static_cast<uint32_t>(numMatrices); i++) {
             _mm_prefetch(reinterpret_cast<const char*>(dst + 1), _MM_HINT_NTA);
-            dst->setMulAffine(transform->m_meshFromWorld, src[*indices]);
+            dst->setMulAffine(bufferOut->m_meshFromWorld, src[*indices]);
             indices++;
             dst++;
         }
@@ -9993,7 +9993,7 @@ extern "C" void hclBoneSpaceSkinOperator_executeCpu_LocalBlockPNT_PackedBlockDat
 
     TimerCommand(stream, str_Et);
 
-    hclBoneSpaceDeformer_boneSpaceDeformCpu_LocalBlockPNT_PackedBlockData_SIMDComponent_hclBoneSpaceSkinPNTOperato(self->m_consumer, context, matrices, transform);
+    hclBoneSpaceDeformer_boneSpaceDeformCpu_LocalBlockPNT_PackedBlockData_SIMDComponent_hclBoneSpaceSkinPNTOperato(self->m_consumer, currentBlendValues, matrices, bufferOut);
 
     int32_t numBytes = (numMatrices * static_cast<int32_t>(sizeof(hkMatrix4f)) + 127) & ~127;
     hkLifoAllocator* lifo = static_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
@@ -10156,12 +10156,12 @@ static __forceinline void TimerCommand(hkMonitorStream* stream, const char* name
 }
 
 // src: reasoned name (Havok "TtPrepare Matrices": transform source matrices into a LIFO local array)
-extern "C" void hclBoneSpaceSkinOperator_executeCpu_LocalBlockPNT_PackedBlockData_SIMDComponent_hclBoneSpaceSkinPNTOperatorCpu_2(hclBoneSpaceSkinOperator* self, void* context, hclTransformSet* source, hclBuffer* transform)
+extern "C" void hclBoneSpaceSkinOperator_executeCpu_LocalBlockPNT_PackedBlockData_SIMDComponent_hclBoneSpaceSkinPNTOperatorCpu_2(hclBoneSpaceSkinOperator* self, void* currentBlendValues, hclTransformSet* transformSetIn, hclBuffer* bufferOut)
 {
     int32_t numMatrices = self->m_indices.m_size;
     bool useIndices = numMatrices > 0;
     if (!useIndices) {
-        numMatrices = source->m_matrices.m_size;
+        numMatrices = transformSetIn->m_matrices.m_size;
     }
 
     hkMatrix4f* matrices;
@@ -10184,13 +10184,13 @@ extern "C" void hclBoneSpaceSkinOperator_executeCpu_LocalBlockPNT_PackedBlockDat
     hkMonitorStream* stream = static_cast<hkMonitorStream*>(TlsGetValue(hkMonitorStream_m_instance));
     TimerCommand(stream, "TtPrepare Matrices");
 
-    const hkMatrix4f* src = source->m_matrices.m_data;
+    const hkMatrix4f* src = transformSetIn->m_matrices.m_data;
     if (!useIndices) {
         hkMatrix4f* dst = matrices;
         for (uint32_t i = 0; i < static_cast<uint32_t>(numMatrices); i++) {
             _mm_prefetch(reinterpret_cast<const char*>(src + 1), _MM_HINT_NTA);
             _mm_prefetch(reinterpret_cast<const char*>(dst + 1), _MM_HINT_NTA);
-            dst->setMulAffine(transform->m_meshFromWorld, *src);
+            dst->setMulAffine(bufferOut->m_meshFromWorld, *src);
             src++;
             dst++;
         }
@@ -10199,7 +10199,7 @@ extern "C" void hclBoneSpaceSkinOperator_executeCpu_LocalBlockPNT_PackedBlockDat
         hkMatrix4f* dst = matrices;
         for (uint32_t i = 0; i < static_cast<uint32_t>(numMatrices); i++) {
             _mm_prefetch(reinterpret_cast<const char*>(dst + 1), _MM_HINT_NTA);
-            dst->setMulAffine(transform->m_meshFromWorld, src[*indices]);
+            dst->setMulAffine(bufferOut->m_meshFromWorld, src[*indices]);
             indices++;
             dst++;
         }
@@ -10207,7 +10207,7 @@ extern "C" void hclBoneSpaceSkinOperator_executeCpu_LocalBlockPNT_PackedBlockDat
 
     TimerCommand(stream, str_Et);
 
-    hclBoneSpaceDeformer_boneSpaceDeformCpu_LocalBlockPNT_PackedBlockData_SIMDComponent_hclBoneSpaceSkinPNTOperato_2(self->m_consumer, context, matrices, transform);
+    hclBoneSpaceDeformer_boneSpaceDeformCpu_LocalBlockPNT_PackedBlockData_SIMDComponent_hclBoneSpaceSkinPNTOperato_2(self->m_consumer, currentBlendValues, matrices, bufferOut);
 
     int32_t numBytes = (numMatrices * static_cast<int32_t>(sizeof(hkMatrix4f)) + 127) & ~127;
     hkLifoAllocator* lifo = static_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
@@ -10370,12 +10370,12 @@ static __forceinline void TimerCommand(hkMonitorStream* stream, const char* name
 }
 
 // src: reasoned name (Havok "TtPrepare Matrices": transform source matrices into a LIFO local array)
-extern "C" void hclBoneSpaceSkinOperator_executeCpu_LocalBlockUnpackedPNT_UnpackedBlockData_FloatComponent(hclBoneSpaceSkinOperator* self, void* context, hclTransformSet* source, hclBuffer* transform)
+extern "C" void hclBoneSpaceSkinOperator_executeCpu_LocalBlockUnpackedPNT_UnpackedBlockData_FloatComponent(hclBoneSpaceSkinOperator* self, void* currentBlendValues, hclTransformSet* transformSetIn, hclBuffer* bufferOut)
 {
     int32_t numMatrices = self->m_indices.m_size;
     bool useIndices = numMatrices > 0;
     if (!useIndices) {
-        numMatrices = source->m_matrices.m_size;
+        numMatrices = transformSetIn->m_matrices.m_size;
     }
 
     hkMatrix4f* matrices;
@@ -10398,13 +10398,13 @@ extern "C" void hclBoneSpaceSkinOperator_executeCpu_LocalBlockUnpackedPNT_Unpack
     hkMonitorStream* stream = static_cast<hkMonitorStream*>(TlsGetValue(hkMonitorStream_m_instance));
     TimerCommand(stream, "TtPrepare Matrices");
 
-    const hkMatrix4f* src = source->m_matrices.m_data;
+    const hkMatrix4f* src = transformSetIn->m_matrices.m_data;
     if (!useIndices) {
         hkMatrix4f* dst = matrices;
         for (uint32_t i = 0; i < static_cast<uint32_t>(numMatrices); i++) {
             _mm_prefetch(reinterpret_cast<const char*>(src + 1), _MM_HINT_NTA);
             _mm_prefetch(reinterpret_cast<const char*>(dst + 1), _MM_HINT_NTA);
-            dst->setMulAffine(transform->m_meshFromWorld, *src);
+            dst->setMulAffine(bufferOut->m_meshFromWorld, *src);
             src++;
             dst++;
         }
@@ -10413,7 +10413,7 @@ extern "C" void hclBoneSpaceSkinOperator_executeCpu_LocalBlockUnpackedPNT_Unpack
         hkMatrix4f* dst = matrices;
         for (uint32_t i = 0; i < static_cast<uint32_t>(numMatrices); i++) {
             _mm_prefetch(reinterpret_cast<const char*>(dst + 1), _MM_HINT_NTA);
-            dst->setMulAffine(transform->m_meshFromWorld, src[*indices]);
+            dst->setMulAffine(bufferOut->m_meshFromWorld, src[*indices]);
             indices++;
             dst++;
         }
@@ -10421,7 +10421,7 @@ extern "C" void hclBoneSpaceSkinOperator_executeCpu_LocalBlockUnpackedPNT_Unpack
 
     TimerCommand(stream, str_Et);
 
-    hclBoneSpaceDeformer_boneSpaceDeformCpu_LocalBlockUnpackedPNT_UnpackedBlockData_FloatComponent(self->m_consumer, context, matrices, transform);
+    hclBoneSpaceDeformer_boneSpaceDeformCpu_LocalBlockUnpackedPNT_UnpackedBlockData_FloatComponent(self->m_consumer, currentBlendValues, matrices, bufferOut);
 
     int32_t numBytes = (numMatrices * static_cast<int32_t>(sizeof(hkMatrix4f)) + 127) & ~127;
     hkLifoAllocator* lifo = static_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
@@ -10584,12 +10584,12 @@ static __forceinline void TimerCommand(hkMonitorStream* stream, const char* name
 }
 
 // src: reasoned name (Havok "TtPrepare Matrices": transform source matrices into a LIFO local array)
-extern "C" void hclBoneSpaceSkinOperator_executeCpu_LocalBlockUnpackedPNT_UnpackedBlockData_SIMDComponent_IgnoreComponent(hclBoneSpaceSkinOperator* self, void* context, hclTransformSet* source, hclBuffer* transform)
+extern "C" void hclBoneSpaceSkinOperator_executeCpu_LocalBlockUnpackedPNT_UnpackedBlockData_SIMDComponent_IgnoreComponent(hclBoneSpaceSkinOperator* self, void* currentBlendValues, hclTransformSet* transformSetIn, hclBuffer* bufferOut)
 {
     int32_t numMatrices = self->m_indices.m_size;
     bool useIndices = numMatrices > 0;
     if (!useIndices) {
-        numMatrices = source->m_matrices.m_size;
+        numMatrices = transformSetIn->m_matrices.m_size;
     }
 
     hkMatrix4f* matrices;
@@ -10612,13 +10612,13 @@ extern "C" void hclBoneSpaceSkinOperator_executeCpu_LocalBlockUnpackedPNT_Unpack
     hkMonitorStream* stream = static_cast<hkMonitorStream*>(TlsGetValue(hkMonitorStream_m_instance));
     TimerCommand(stream, "TtPrepare Matrices");
 
-    const hkMatrix4f* src = source->m_matrices.m_data;
+    const hkMatrix4f* src = transformSetIn->m_matrices.m_data;
     if (!useIndices) {
         hkMatrix4f* dst = matrices;
         for (uint32_t i = 0; i < static_cast<uint32_t>(numMatrices); i++) {
             _mm_prefetch(reinterpret_cast<const char*>(src + 1), _MM_HINT_NTA);
             _mm_prefetch(reinterpret_cast<const char*>(dst + 1), _MM_HINT_NTA);
-            dst->setMulAffine(transform->m_meshFromWorld, *src);
+            dst->setMulAffine(bufferOut->m_meshFromWorld, *src);
             src++;
             dst++;
         }
@@ -10627,7 +10627,7 @@ extern "C" void hclBoneSpaceSkinOperator_executeCpu_LocalBlockUnpackedPNT_Unpack
         hkMatrix4f* dst = matrices;
         for (uint32_t i = 0; i < static_cast<uint32_t>(numMatrices); i++) {
             _mm_prefetch(reinterpret_cast<const char*>(dst + 1), _MM_HINT_NTA);
-            dst->setMulAffine(transform->m_meshFromWorld, src[*indices]);
+            dst->setMulAffine(bufferOut->m_meshFromWorld, src[*indices]);
             indices++;
             dst++;
         }
@@ -10635,7 +10635,7 @@ extern "C" void hclBoneSpaceSkinOperator_executeCpu_LocalBlockUnpackedPNT_Unpack
 
     TimerCommand(stream, str_Et);
 
-    hclBoneSpaceDeformer_boneSpaceDeformCpu_LocalBlockUnpackedPNT_UnpackedBlockData_SIMDComponent_IgnoreComponent(self->m_consumer, context, matrices, transform);
+    hclBoneSpaceDeformer_boneSpaceDeformCpu_LocalBlockUnpackedPNT_UnpackedBlockData_SIMDComponent_IgnoreComponent(self->m_consumer, currentBlendValues, matrices, bufferOut);
 
     int32_t numBytes = (numMatrices * static_cast<int32_t>(sizeof(hkMatrix4f)) + 127) & ~127;
     hkLifoAllocator* lifo = static_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
@@ -10798,12 +10798,12 @@ static __forceinline void TimerCommand(hkMonitorStream* stream, const char* name
 }
 
 // src: reasoned name (Havok "TtPrepare Matrices": transform source matrices into a LIFO local array)
-extern "C" void hclBoneSpaceSkinOperator_executeCpu_hclBoneSpaceSkinPNTOperatorCpu(hclBoneSpaceSkinOperator* self, void* context, hclTransformSet* source, hclBuffer* transform)
+extern "C" void hclBoneSpaceSkinOperator_executeCpu_hclBoneSpaceSkinPNTOperatorCpu(hclBoneSpaceSkinOperator* self, void* currentBlendValues, hclTransformSet* transformSetIn, hclBuffer* bufferOut)
 {
     int32_t numMatrices = self->m_indices.m_size;
     bool useIndices = numMatrices > 0;
     if (!useIndices) {
-        numMatrices = source->m_matrices.m_size;
+        numMatrices = transformSetIn->m_matrices.m_size;
     }
 
     hkMatrix4f* matrices;
@@ -10826,13 +10826,13 @@ extern "C" void hclBoneSpaceSkinOperator_executeCpu_hclBoneSpaceSkinPNTOperatorC
     hkMonitorStream* stream = static_cast<hkMonitorStream*>(TlsGetValue(hkMonitorStream_m_instance));
     TimerCommand(stream, "TtPrepare Matrices");
 
-    const hkMatrix4f* src = source->m_matrices.m_data;
+    const hkMatrix4f* src = transformSetIn->m_matrices.m_data;
     if (!useIndices) {
         hkMatrix4f* dst = matrices;
         for (uint32_t i = 0; i < static_cast<uint32_t>(numMatrices); i++) {
             _mm_prefetch(reinterpret_cast<const char*>(src + 1), _MM_HINT_NTA);
             _mm_prefetch(reinterpret_cast<const char*>(dst + 1), _MM_HINT_NTA);
-            dst->setMulAffine(transform->m_meshFromWorld, *src);
+            dst->setMulAffine(bufferOut->m_meshFromWorld, *src);
             src++;
             dst++;
         }
@@ -10841,7 +10841,7 @@ extern "C" void hclBoneSpaceSkinOperator_executeCpu_hclBoneSpaceSkinPNTOperatorC
         hkMatrix4f* dst = matrices;
         for (uint32_t i = 0; i < static_cast<uint32_t>(numMatrices); i++) {
             _mm_prefetch(reinterpret_cast<const char*>(dst + 1), _MM_HINT_NTA);
-            dst->setMulAffine(transform->m_meshFromWorld, src[*indices]);
+            dst->setMulAffine(bufferOut->m_meshFromWorld, src[*indices]);
             indices++;
             dst++;
         }
@@ -10849,7 +10849,7 @@ extern "C" void hclBoneSpaceSkinOperator_executeCpu_hclBoneSpaceSkinPNTOperatorC
 
     TimerCommand(stream, str_Et);
 
-    hclBoneSpaceDeformer_boneSpaceDeformCpu_hclBoneSpaceSkinPNTOperatorCpu(self->m_consumer, context, matrices, transform);
+    hclBoneSpaceDeformer_boneSpaceDeformCpu_hclBoneSpaceSkinPNTOperatorCpu(self->m_consumer, currentBlendValues, matrices, bufferOut);
 
     int32_t numBytes = (numMatrices * static_cast<int32_t>(sizeof(hkMatrix4f)) + 127) & ~127;
     hkLifoAllocator* lifo = static_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
@@ -11012,12 +11012,12 @@ static __forceinline void TimerCommand(hkMonitorStream* stream, const char* name
 }
 
 // src: reasoned name (Havok "TtPrepare Matrices": transform source matrices into a LIFO local array)
-extern "C" void hclBoneSpaceSkinOperator_executeCpu_hclBoneSpaceSkinPNTOperatorCpu_2(hclBoneSpaceSkinOperator* self, void* context, hclTransformSet* source, hclBuffer* transform)
+extern "C" void hclBoneSpaceSkinOperator_executeCpu_hclBoneSpaceSkinPNTOperatorCpu_2(hclBoneSpaceSkinOperator* self, void* currentBlendValues, hclTransformSet* transformSetIn, hclBuffer* bufferOut)
 {
     int32_t numMatrices = self->m_indices.m_size;
     bool useIndices = numMatrices > 0;
     if (!useIndices) {
-        numMatrices = source->m_matrices.m_size;
+        numMatrices = transformSetIn->m_matrices.m_size;
     }
 
     hkMatrix4f* matrices;
@@ -11040,13 +11040,13 @@ extern "C" void hclBoneSpaceSkinOperator_executeCpu_hclBoneSpaceSkinPNTOperatorC
     hkMonitorStream* stream = static_cast<hkMonitorStream*>(TlsGetValue(hkMonitorStream_m_instance));
     TimerCommand(stream, "TtPrepare Matrices");
 
-    const hkMatrix4f* src = source->m_matrices.m_data;
+    const hkMatrix4f* src = transformSetIn->m_matrices.m_data;
     if (!useIndices) {
         hkMatrix4f* dst = matrices;
         for (uint32_t i = 0; i < static_cast<uint32_t>(numMatrices); i++) {
             _mm_prefetch(reinterpret_cast<const char*>(src + 1), _MM_HINT_NTA);
             _mm_prefetch(reinterpret_cast<const char*>(dst + 1), _MM_HINT_NTA);
-            dst->setMulAffine(transform->m_meshFromWorld, *src);
+            dst->setMulAffine(bufferOut->m_meshFromWorld, *src);
             src++;
             dst++;
         }
@@ -11055,7 +11055,7 @@ extern "C" void hclBoneSpaceSkinOperator_executeCpu_hclBoneSpaceSkinPNTOperatorC
         hkMatrix4f* dst = matrices;
         for (uint32_t i = 0; i < static_cast<uint32_t>(numMatrices); i++) {
             _mm_prefetch(reinterpret_cast<const char*>(dst + 1), _MM_HINT_NTA);
-            dst->setMulAffine(transform->m_meshFromWorld, src[*indices]);
+            dst->setMulAffine(bufferOut->m_meshFromWorld, src[*indices]);
             indices++;
             dst++;
         }
@@ -11063,7 +11063,7 @@ extern "C" void hclBoneSpaceSkinOperator_executeCpu_hclBoneSpaceSkinPNTOperatorC
 
     TimerCommand(stream, str_Et);
 
-    hclBoneSpaceDeformer_boneSpaceDeformCpu_hclBoneSpaceSkinPNTOperatorCpu_2(self->m_consumer, context, matrices, transform);
+    hclBoneSpaceDeformer_boneSpaceDeformCpu_hclBoneSpaceSkinPNTOperatorCpu_2(self->m_consumer, currentBlendValues, matrices, bufferOut);
 
     int32_t numBytes = (numMatrices * static_cast<int32_t>(sizeof(hkMatrix4f)) + 127) & ~127;
     hkLifoAllocator* lifo = static_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));

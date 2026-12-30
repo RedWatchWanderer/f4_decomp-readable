@@ -234,14 +234,14 @@ struct BSLightingShaderProperty {
 };
 
 // Builds the property's render pass for one render mode, or returns none when the object is hidden.
-RenderPassArray* BSLightingShaderProperty::GetRenderPasses_LocalMap(BSGeometry* geometry, uint32_t renderMode, BSShaderAccumulator* accumulator)
+RenderPassArray* BSLightingShaderProperty::GetRenderPasses_LocalMap(BSGeometry* apGeom, uint32_t auiRenderMode, BSShaderAccumulator* accumulator)
 {
     MemoryContextScope context(28);
     RenderPassArray* result = 0;
-    GeometryProperty* property = geometry->property;
+    GeometryProperty* property = apGeom->property;
     float fade = fadeNode->fCurrentFade * material->alpha;
     if (!(flags & 0x8002) && !(property && (property->flags & 1)) && fade >= real_3f800000) {
-        uint32_t state = renderMode << 8;
+        uint32_t state = auiRenderMode << 8;
         if (lastRenderState != state) {
             lastRenderState = state;
             BSShaderProperty_RenderPassArray_Clear(&passes);
@@ -249,12 +249,12 @@ RenderPassArray* BSLightingShaderProperty::GetRenderPasses_LocalMap(BSGeometry* 
             if (property && property->GetFlag(9)) {
                 technique |= 0x80;
             }
-            if (renderMode != 0x25 && (flags & 0x4000)) {
+            if (auiRenderMode != 0x25 && (flags & 0x4000)) {
                 technique |= 0x80000;
             } else {
                 technique |= 0x2000000;
             }
-            BSRenderPass* pass = BSShaderProperty_RenderPassArray_Add(&passes, BSUtilityShader_pInstance, this, geometry, technique, 0, 0, 0, 0, 0);
+            BSRenderPass* pass = BSShaderProperty_RenderPassArray_Add(&passes, BSUtilityShader_pInstance, this, apGeom, technique, 0, 0, 0, 0, 0);
             pass->eAccumulationHint = 0;
             if (pass->pCommandBuffer) {
                 BSGraphics_Renderer_CleanupCommandBuffer(&BSGraphics_gRenderer, pass->pCommandBuffer);

@@ -1684,12 +1684,12 @@ bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive
 TESObjectCELL* TESObjectREFR_GetPackageStartLocationInteriorCell(Actor* actor);
 
 // src: reasoned name (TESPackage from RTTI; resolves PackageLocation cell for an actor)
-TESObjectCELL* TESPackage::GetLocationCell(Actor* actor) {
+TESObjectCELL* TESPackage::GetLocationCell(Actor* apActor) {
     TESObjectCELL* result = 0;
     PackageLocation* location = TESPackage_GetPackageSecondLocation(this);
     if (!location || PackageLocation_GetLocType(location) == 2) {
-        if (actor) {
-            result = TESObjectREFR_GetPackageStartLocationInteriorCell(actor);
+        if (apActor) {
+            result = TESObjectREFR_GetPackageStartLocationInteriorCell(apActor);
         }
         return result;
     }
@@ -1705,28 +1705,28 @@ TESObjectCELL* TESPackage::GetLocationCell(Actor* actor) {
         break;
     case 3:
     case 13:
-        if (actor) {
-            result = Actor_GetEditorLocationInteriorCell(actor);
+        if (apActor) {
+            result = Actor_GetEditorLocationInteriorCell(apActor);
         }
         break;
     case 6:
-        if (actor && actor->GetLinkedRef(0)) {
-            result = actor->GetLinkedRef(0)->parentCell;
+        if (apActor && apActor->GetLinkedRef(0)) {
+            result = apActor->GetLinkedRef(0)->parentCell;
         }
         break;
     case 4:
     case 5:
-        if (actor && actor->currentProcess && AIProcess_GetPackageThatIsRunning_2(actor->currentProcess) == this) {
+        if (apActor && apActor->currentProcess && AIProcess_GetPackageThatIsRunning_2(apActor->currentProcess) == this) {
             ObjectRefHandle handle;
-            ObjectRefHandle* handlePtr = AIProcess_GetGenericLocation(actor->currentProcess, &handle);
+            ObjectRefHandle* handlePtr = AIProcess_GetGenericLocation(apActor->currentProcess, &handle);
             NiPointer<TESObjectREFR> targetRef;
             BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(handlePtr, &targetRef);
             if (targetRef.ptr) {
                 result = targetRef.ptr->parentCell;
             } else {
-                result = actor->parentCell;
+                result = apActor->parentCell;
             }
-        } else if (actor == pPlayer_2 && packType == 0x1C) {
+        } else if (apActor == pPlayer_2 && packType == 0x1C) {
             NiPointer<TESObjectREFR> targetRef;
             BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&targetHandle, &targetRef);
             if (targetRef.ptr) {

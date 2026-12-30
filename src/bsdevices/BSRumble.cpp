@@ -132,12 +132,12 @@ extern uint32_t uiCurrentContinuous;
 extern Arr_1b25f50 SmallMotorContinuousA;
 extern Arr_1b25f50 BigMotorContinuousA;
 
-uint32_t __fastcall target(uint32_t kind, float val) {
+uint32_t __fastcall target(uint32_t aeType, float afIntensity) {
     RumbleLock.Lock();
     uint32_t id = uiCurrentContinuous;
-    Entry_1b25f50 entry = { val, id };
+    Entry_1b25f50 ctemp = { afIntensity, id };
     Entry_1b25f50* slot = 0;
-    if (kind == 1) {
+    if (aeType == 1) {
         BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&SmallMotorContinuousA.alloc);
         uint32_t idx = SmallMotorContinuousA.base.AddUninitialized(functor, SmallMotorContinuousA.alloc.capacity, sizeof(Entry_1b25f50));
         if (idx != static_cast<uint32_t>(-1)) {
@@ -151,7 +151,7 @@ uint32_t __fastcall target(uint32_t kind, float val) {
         }
     }
     if (slot) {
-        *slot = entry;
+        *slot = ctemp;
     }
     ++uiCurrentContinuous;
     RumbleLock.Unlock();
@@ -182,8 +182,8 @@ extern "C" unsigned long XInputSetState_2(unsigned long userIndex, XInputVibrati
 // import thunk, which fill the same two 16-bit fields)
 void XInput_StopVibration()
 {
-    XInputVibration vibration = {};
-    XInputSetState_2(0, &vibration);
+    XInputVibration XInput = {};
+    XInputSetState_2(0, &XInput);
 }
 }   // namespace ns_Rumble_PauseRumble
 
@@ -394,12 +394,12 @@ struct BSTEventSinkAnimationDataCleanupEventPtrArray : BSTArrayHeapAllocator, BS
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkAnimationDataCleanupEventPtrArray::BSTArray_Continuous_BSTArrayHeapAllocator_Add(BSTEventSinkAnimationDataCleanupEvent* const& item)
+uint32_t BSTEventSinkAnimationDataCleanupEventPtrArray::BSTArray_Continuous_BSTArrayHeapAllocator_Add(BSTEventSinkAnimationDataCleanupEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkAnimationDataCleanupEvent*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkAnimationDataCleanupEvent**>(data)[index]) BSTEventSinkAnimationDataCleanupEvent*(item);
+        new (&static_cast<BSTEventSinkAnimationDataCleanupEvent**>(data)[index]) BSTEventSinkAnimationDataCleanupEvent*(aValue);
     }
     return index;
 }
@@ -417,12 +417,12 @@ struct BSTEventSinkAnimationDataCleanupEventPtrArray : BSTArrayHeapAllocator, BS
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkAnimationDataCleanupEventPtrArray::BSTArray_Discrete_BSTArrayHeapAllocator_Add(BSTEventSinkAnimationDataCleanupEvent* const& item)
+uint32_t BSTEventSinkAnimationDataCleanupEventPtrArray::BSTArray_Discrete_BSTArrayHeapAllocator_Add(BSTEventSinkAnimationDataCleanupEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkAnimationDataCleanupEvent*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkAnimationDataCleanupEvent**>(data)[index]) BSTEventSinkAnimationDataCleanupEvent*(item);
+        new (&static_cast<BSTEventSinkAnimationDataCleanupEvent**>(data)[index]) BSTEventSinkAnimationDataCleanupEvent*(aValue);
     }
     return index;
 }
@@ -445,13 +445,13 @@ struct Anonymous_namespace_PatternArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Adds a copy of item at the end; returns its index, or -1 when the block could not grow.
-uint32_t Anonymous_namespace_PatternArray::Add(const Pattern& item)
+uint32_t Anonymous_namespace_PatternArray::Add(const Pattern& aValue)
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(Pattern));
     if (index != (uint32_t)-1) {
-        new (&static_cast<Pattern*>(data)[index]) Pattern(item);
+        new (&static_cast<Pattern*>(data)[index]) Pattern(aValue);
     }
     return index;
 }
@@ -521,10 +521,10 @@ struct Anonymous_namespace_ContinuousArray : BSTArrayHeapAllocator, BSTArrayBase
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void Anonymous_namespace_ContinuousArray::Clear(bool freeMemory)
+void Anonymous_namespace_ContinuousArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -542,10 +542,10 @@ struct Anonymous_namespace_DiscreteArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void Anonymous_namespace_DiscreteArray::Clear(bool freeMemory)
+void Anonymous_namespace_DiscreteArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -563,10 +563,10 @@ struct Anonymous_namespace_PatternArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void Anonymous_namespace_PatternArray::Clear(bool freeMemory)
+void Anonymous_namespace_PatternArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -624,9 +624,9 @@ struct Anonymous_namespace_DiscreteArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void Anonymous_namespace_DiscreteArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void Anonymous_namespace_DiscreteArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, 8  /* sizeof(`anonymous_namespace'::Discrete) */);
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 8  /* sizeof(`anonymous_namespace'::Discrete) */);
 }
 }   // namespace ns_BSTArray_Discrete_BSTArrayHeapAllocator_MoveItems
 
@@ -640,9 +640,9 @@ struct Anonymous_namespace_PatternArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void Anonymous_namespace_PatternArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void Anonymous_namespace_PatternArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, 20  /* sizeof(`anonymous_namespace'::Pattern) */);
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 20  /* sizeof(`anonymous_namespace'::Pattern) */);
 }
 }   // namespace ns_BSTArray_Pattern_BSTArrayHeapAllocator_MoveItems
 

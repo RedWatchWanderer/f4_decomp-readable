@@ -677,21 +677,21 @@ hknpWeldingUtil::motionWeldSetupResult hknpWeldingUtil::setupMotionWeldConfigBod
     hkcdWeldingUtil::MotionWeldConfig* config, hkcdVertex* vertexBufferB, hknpShapeCollector* leafShapeCollector)
 {
     const hkSimdFloat32 tolerance = accuracy;
-    const hkSimdFloat32 distance = manifold.m_gskPosition.getComponent<3>();
-    if (distance.isLess(-tolerance))
+    const hkSimdFloat32 gskDistance = manifold.m_gskPosition.getComponent<3>();
+    if (gskDistance.isLess(-tolerance))
         return PENETRATING;
-    const hkSimdFloat32 approach = -config->m_velocityDirection.dot<3>(manifold.m_normal);
-    if ((config->m_relLinearVelocity * approach).isLess(config->m_allowedApproachingVelocity))
+    const hkSimdFloat32 projection = -config->m_velocityDirection.dot<3>(manifold.m_normal);
+    if ((config->m_relLinearVelocity * projection).isLess(config->m_allowedApproachingVelocity))
         return SEPARATING;
     hkSimdFloat32 inverse;
-    inverse.setReciprocal<HK_ACC_12_BIT, HK_DIV_IGNORE>(approach);
-    if ((distance * inverse + tolerance).isGreater(config->m_maxAllowedTotalCastDistance))
+    inverse.setReciprocal<HK_ACC_12_BIT, HK_DIV_IGNORE>(projection);
+    if ((gskDistance * inverse + tolerance).isGreater(config->m_maxAllowedTotalCastDistance))
         return BEYOND_CAST;
-    const hknpShape* shape = cdBodyB.m_rootShape;
-    const hkTransformf* transform;
-    if (shape->m_dispatchType == 2) {
+    const hknpShape* shapeB = cdBodyB.m_rootShape;
+    const hkTransformf* trB;
+    if (shapeB->m_dispatchType == 2) {
         const hkTransformf& bodyTransform = cdBodyB.m_body->m_transform;
-        unsigned key = manifold.m_collisionCache->m_shapeKey;
+        unsigned leafShapeKey = manifold.m_collisionCache->m_shapeKey;
         hknpShapeCollector& collector = *leafShapeCollector;
         collector.m_shapeOut = 0;
         collector.m_parentShape = 0;
@@ -708,7 +708,7 @@ hknpWeldingUtil::motionWeldSetupResult hknpWeldingUtil::setupMotionWeldConfigBod
         }
         for (int i=0; i<10; ++i)
             collector.m_shapeTags[i] = 0xffff;
-        cdBodyB.m_rootShape->getLeafShapes(&key, 1, &collector);
+        cdBodyB.m_rootShape->getLeafShapes(&leafShapeKey, 1, &collector);
         if (collector.m_flags & 16) {
             hknpTriangleShape* triangle = collector.m_triangleShapePrototype;
             unsigned short flags = collector.m_trianglesFlags[0];
@@ -723,27 +723,27 @@ hknpWeldingUtil::motionWeldSetupResult hknpWeldingUtil::setupMotionWeldConfigBod
             collector.m_shapeOut = triangle;
         }
         collector.m_shapeTagOut = collector.m_shapeTags[0];
-        shape = collector.m_shapeOut;
-        transform = &collector.m_transformOut;
+        shapeB = collector.m_shapeOut;
+        trB = &collector.m_transformOut;
     } else {
-        transform = &cdBodyB.m_body->m_transform;
+        trB = &cdBodyB.m_body->m_transform;
     }
-    config->m_aTb._setMulInverseMul(config->m_transformA, *transform);
-    hkSimdFloat32 radius = hkSimdFloat32::fromFloat(cdBodyA.m_leafShape->m_convexRadius) +
-                           hkSimdFloat32::fromFloat(shape->m_convexRadius);
+    config->m_aTb._setMulInverseMul(config->m_transformA, *trB);
+    hkSimdFloat32 radiusSum = hkSimdFloat32::fromFloat(cdBodyA.m_leafShape->m_convexRadius) +
+                           hkSimdFloat32::fromFloat(shapeB->m_convexRadius);
     hkSimdFloat32 penetration;
-    penetration.setMax(hkSimdFloat32::getConstant<HK_QUADREAL_0>(), -(distance - radius));
+    penetration.setMax(hkSimdFloat32::getConstant<HK_QUADREAL_0>(), -(gskDistance - radiusSum));
     hkSimdFloat32 remaining = tolerance - penetration;
-    const int count = shape->getNumberOfSupportVertices();
-    const hkcdVertex* vertices = shape->getSupportVertices(vertexBufferB, 256);
-    config->m_numVerticesB = count;
+    const int numVerticesB = shapeB->getNumberOfSupportVertices();
+    const hkcdVertex* vertices = shapeB->getSupportVertices(vertexBufferB, 256);
+    config->m_numVerticesB = numVerticesB;
     config->m_verticesB = vertices;
-    hkSimdFloat32 used;
-    used.setMin(remaining, radius);
-    remaining.sub(used);
-    config->m_extraConvexRadius.setMax(hkSimdFloat32::getConstant<HK_QUADREAL_0>(), radius - remaining);
+    hkSimdFloat32 m;
+    m.setMin(remaining, radiusSum);
+    remaining.sub(m);
+    config->m_extraConvexRadius.setMax(hkSimdFloat32::getConstant<HK_QUADREAL_0>(), radiusSum - remaining);
     config->m_allowedPenetration = remaining;
-    config->m_gskDistance = distance;
+    config->m_gskDistance = gskDistance;
     return READY;
 }
 }   // namespace ns_hknpWeldingUtil_setupMotionWeldConfigBodyB

@@ -1068,11 +1068,11 @@ struct Ctx {
     Arr* arr;
 };
 
-int32_t BSClothExtraData_lambda_044ceb00_operator_call(Ctx* ctx, void* arg)
+int32_t BSClothExtraData_lambda_044ceb00_operator_call(Ctx* ctx, void* pclothData)
 {
     void* name = hclClothData_staticClass(ctx);
     Entry tmp;
-    Entry* src = hkRootLevelContainer_NamedVariant_ctor_char(&tmp, 0, arg, name);
+    Entry* src = hkRootLevelContainer_NamedVariant_ctor_char(&tmp, 0, pclothData, name);
     Arr* arr = ctx->arr;
     if (arr->m_size == (arr->m_capacityAndFlags & 0x3FFFFFFF)) {
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, arr, sizeof(Entry));
@@ -1168,11 +1168,11 @@ struct Ctx {
     Arr* arr;
 };
 
-int32_t BSClothExtraData_lambda_aad48b3b_operator_call(Ctx* ctx, void* arg)
+int32_t BSClothExtraData_lambda_aad48b3b_operator_call(Ctx* ctx, void* pskeleton)
 {
     void* name = hkaSkeleton_staticClass(ctx);
     Entry tmp;
-    Entry* src = hkRootLevelContainer_NamedVariant_ctor_char(&tmp, 0, arg, name);
+    Entry* src = hkRootLevelContainer_NamedVariant_ctor_char(&tmp, 0, pskeleton, name);
     Arr* arr = ctx->arr;
     if (arr->m_size == (arr->m_capacityAndFlags & 0x3FFFFFFF)) {
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, arr, sizeof(Entry));

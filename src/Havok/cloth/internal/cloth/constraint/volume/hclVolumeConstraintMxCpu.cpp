@@ -256,13 +256,13 @@ public:
 };
 
 // src: PC_PDB_2019 0x141f91430
-void hclVolumeConstraintMx::apply(hclSimClothInstance* simClothInstance, const hclClothInstance* clothInstance, int constraintIndex,
-                                  float strength, bool forceAll) const
+void hclVolumeConstraintMx::apply(hclSimClothInstance* simClothInstance, const hclClothInstance* clothInstance, int index,
+                                  float constraintStiffness, bool preserveVelocity) const
 {
-    if (strength > 0.0f) {
+    if (constraintStiffness > 0.0f) {
         hclConstraintInstanceData* instanceData = 0;
         for (int i = 0; i < simClothInstance->m_constraintData.getSize(); i++) {
-            if (simClothInstance->m_constraintData.m_data[i].m_index == constraintIndex) {
+            if (simClothInstance->m_constraintData.m_data[i].m_index == index) {
                 instanceData = simClothInstance->m_constraintData.m_data[i].m_data;
                 break;
             }
@@ -285,20 +285,20 @@ void hclVolumeConstraintMx::apply(hclSimClothInstance* simClothInstance, const h
         if (doFrameSingles) {
             _calculateSinglesFramePosition(instanceData->m_frame, positions);
         }
-        hkMatrix3f optimal;
-        optimal.setZero();
+        hkMatrix3f optimalRigidTransform;
+        optimalRigidTransform.setZero();
         if (doFrameBatches) {
-            _calculateBatchesOptimalRigidTransform<hclMxBatchReaderCpu<FrameBatchData> >(instanceData->m_frame, optimal, positions);
+            _calculateBatchesOptimalRigidTransform<hclMxBatchReaderCpu<FrameBatchData> >(instanceData->m_frame, optimalRigidTransform, positions);
         }
         if (doFrameSingles) {
-            _calculateSinglesOptimalRigidTransform(instanceData->m_frame, optimal, positions);
+            _calculateSinglesOptimalRigidTransform(instanceData->m_frame, optimalRigidTransform, positions);
         }
-        _extractFrameRotation(instanceData->m_frame, optimal, instanceData->m_rotation);
+        _extractFrameRotation(instanceData->m_frame, optimalRigidTransform, instanceData->m_rotation);
         if (doApplyBatches) {
-            _applyBatchesForces<hclMxBatchReaderCpu<ApplyBatchData> >(instanceData->m_frame, positions, hkSimdFloat32::fromFloat(strength));
+            _applyBatchesForces<hclMxBatchReaderCpu<ApplyBatchData> >(instanceData->m_frame, positions, hkSimdFloat32::fromFloat(constraintStiffness));
         }
         if (doApplySingles) {
-            _applySinglesForces(instanceData->m_frame, positions, hkSimdFloat32::fromFloat(strength));
+            _applySinglesForces(instanceData->m_frame, positions, hkSimdFloat32::fromFloat(constraintStiffness));
         }
         if (mStream.memoryAvailable()) {
             mStream.timerBegin("Et");

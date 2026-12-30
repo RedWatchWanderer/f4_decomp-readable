@@ -15,9 +15,9 @@
 namespace ns_BSCRC32_GetCRCTable {
 extern void* uiCRCTable[];
 
-void BSCRC32_GetCRCTable(void** apObject)
+void BSCRC32_GetCRCTable(void** apCRCTable)
 {
-	*apObject = uiCRCTable;
+	*apCRCTable = uiCRCTable;
 }
 }   // namespace ns_BSCRC32_GetCRCTable
 
@@ -147,23 +147,23 @@ namespace BSCRC32 {
     unsigned int GenerateCRC(unsigned int&,const char*,uint64_t,const char*,unsigned int);
 }
 // src: PC_PDB_2019 0x141b106b0
-unsigned int BSCRC32::GenerateCRC(unsigned int& crc,const char* text,uint64_t length,const char* remapping,unsigned int seed) {
+unsigned int BSCRC32::GenerateCRC(unsigned int& aiCRC,const char* apString,uint64_t auiNBytes,const char* apRemappingTable,unsigned int aInitialValue) {
     unsigned int count=0;
-    unsigned int currentCRC=seed;
-    if(length) {
+    unsigned int currentCRC=aInitialValue;
+    if(auiNBytes) {
         do {
-            unsigned int mapped=remapping[*text];
-            --length;
-            ++text;
+            unsigned int mapped=apRemappingTable[*apString];
+            --auiNBytes;
+            ++apString;
             if(mapped==0) break;
             unsigned int shifted=currentCRC>>8;
             size_t tableIndex=mapped;
             tableIndex^=currentCRC;
             ++count;
             currentCRC=uiCRCTable[tableIndex & 0xff]^shifted;
-        } while(length);
+        } while(auiNBytes);
     }
-    crc=currentCRC;
+    aiCRC=currentCRC;
     return count;
 }
 }   // namespace ns_BSCRC32_GenerateCRC_char_uint64

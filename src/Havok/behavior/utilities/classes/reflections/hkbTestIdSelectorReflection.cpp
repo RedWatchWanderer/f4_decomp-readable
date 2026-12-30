@@ -25,12 +25,12 @@ struct Object
 extern unsigned char hkbTestIdSelector_vftable[];
 void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void*);
 
-void finishLoadedObjecthkbTestIdSelector(Object* apArg1)
+void finishLoadedObjecthkbTestIdSelector(Object* p)
 {
-    if (apArg1 != 0)
+    if (p != 0)
     {
-        apArg1->m0 = hkbTestIdSelector_vftable;
-        hkStringPtr_ctor_hkFinishLoadedObjectFlag(&apArg1->m18);
+        p->m0 = hkbTestIdSelector_vftable;
+        hkStringPtr_ctor_hkFinishLoadedObjectFlag(&p->m18);
         return;
     }
 }
@@ -47,9 +47,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbTestIdSelector(Object* apArg1)
+void cleanupLoadedObjecthkbTestIdSelector(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkbTestIdSelector
 
@@ -81,8 +81,8 @@ struct hkbTestIdSelector
 
 void * getVtablehkbTestIdSelector()
 {
-    hkbTestIdSelector obj((hkFinishLoadedObjectFlag(0)));
-    return *(void **)&obj;
+    hkbTestIdSelector u((hkFinishLoadedObjectFlag(0)));
+    return *(void **)&u;
 }
 }   // namespace ns_getVtablehkbTestIdSelector
 

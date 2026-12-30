@@ -199,13 +199,13 @@ protected:
 };
 
 // src: PC_PDB_2019 0x1418bbc50
-bool hkbGeneratorSyncInfo::computeActiveIntervalFromOther(const hkbGeneratorSyncInfo& other, bool syncLocalTime)
+bool hkbGeneratorSyncInfo::computeActiveIntervalFromOther(const hkbGeneratorSyncInfo& other, bool recomputeLocalTime)
 {
     if (other.m_activeInterval.m_end.m_id == CLIP_BOUNDARY) {
         m_activeInterval.m_end.m_id = CLIP_BOUNDARY;
         m_activeInterval.m_end.m_time = m_duration;
     } else {
-        findNextSyncPoint(syncLocalTime ? 0.0f : m_localTime, &other.m_activeInterval.m_end.m_id, 1,
+        findNextSyncPoint(recomputeLocalTime ? 0.0f : m_localTime, &other.m_activeInterval.m_end.m_id, 1,
                           m_activeInterval.m_end);
     }
 
@@ -213,15 +213,15 @@ bool hkbGeneratorSyncInfo::computeActiveIntervalFromOther(const hkbGeneratorSync
         m_activeInterval.m_start.m_time = 0.0f;
         m_activeInterval.m_start.m_id = CLIP_BOUNDARY;
     } else {
-        findPreviousSyncPoint(syncLocalTime ? m_activeInterval.m_end.m_time : m_localTime,
+        findPreviousSyncPoint(recomputeLocalTime ? m_activeInterval.m_end.m_time : m_localTime,
                               &other.m_activeInterval.m_start.m_id, 1, m_activeInterval.m_start);
     }
 
-    if (!(m_localTime >= m_activeInterval.m_start.m_time) && !syncLocalTime) {
+    if (!(m_localTime >= m_activeInterval.m_start.m_time) && !recomputeLocalTime) {
         findNextSyncPoint(m_localTime, &other.m_activeInterval.m_start.m_id, 1, m_activeInterval.m_start);
         findNextSyncPoint(m_activeInterval.m_start.m_time, &other.m_activeInterval.m_end.m_id, 1,
                           m_activeInterval.m_end);
-    } else if (syncLocalTime) {
+    } else if (recomputeLocalTime) {
         computeLocalTimeFromOther(other);
     }
 
@@ -292,10 +292,10 @@ struct hkbGeneratorSyncInfo
 void hkString_memCpy(void*, void*, int);
 void hkbGeneratorSyncInfo_ActiveInterval_ctor(void*, void*);
 
-void* hkbGeneratorSyncInfo_ctor_2(hkbGeneratorSyncInfo* apArg1, void* apArg2)
+void* hkbGeneratorSyncInfo_ctor_2(hkbGeneratorSyncInfo* apArg1, void* syncInfo)
 {
-    hkbGeneratorSyncInfo_ActiveInterval_ctor(&apArg1->m90, apArg2);
-    hkString_memCpy(apArg1, apArg2, 0xa8);
+    hkbGeneratorSyncInfo_ActiveInterval_ctor(&apArg1->m90, syncInfo);
+    hkString_memCpy(apArg1, syncInfo, 0xa8);
     apArg1->m_isMirrored = 0;
     return apArg1;
 }

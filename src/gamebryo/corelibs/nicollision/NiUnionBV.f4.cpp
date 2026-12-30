@@ -285,5 +285,5 @@ namespace ns_NiUnionBV_ctor_2 {
 class NiBoundingVolume{public:virtual void LoadBinary();virtual void SaveBinary();virtual void v2();virtual void Type();virtual void WhichObjectIntersect();virtual void UpdateWorldData();virtual void Create();virtual NiBoundingVolume* Clone();};
 template<class T>struct NiTPrimitiveArray{virtual ~NiTPrimitiveArray();T* data;unsigned short capacity,used,size,grow;NiTPrimitiveArray(){capacity=0;used=0;size=0;grow=1;data=0;}void NiTArray_NiBoundingVolume_NiTMallocInterface_NiBoundingVolume_SetSize(unsigned short);void SetAt(unsigned i,T value){if(i>=used){used=(unsigned short)(i+1);if(value)++size;}else if(value){if(!data[i])++size;}else{if(data[i])--size;}data[i]=value;}};
 class NiUnionBV:public NiBoundingVolume{public:NiTPrimitiveArray<NiBoundingVolume*> array;NiUnionBV(const NiUnionBV&);};
-NiUnionBV::NiUnionBV(const NiUnionBV& other){array.NiTArray_NiBoundingVolume_NiTMallocInterface_NiBoundingVolume_SetSize(other.array.used);for(unsigned i=0;i<other.array.used;++i)if(other.array.data[i])array.SetAt(i,other.array.data[i]->Clone());}
+NiUnionBV::NiUnionBV(const NiUnionBV& kABV){array.NiTArray_NiBoundingVolume_NiTMallocInterface_NiBoundingVolume_SetSize(kABV.array.used);for(unsigned i=0;i<kABV.array.used;++i)if(kABV.array.data[i])array.SetAt(i,kABV.array.data[i]->Clone());}
 }   // namespace ns_NiUnionBV_ctor_2

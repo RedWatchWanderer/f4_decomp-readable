@@ -40,9 +40,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkpStiffSpringConstraintData(Object* apArg1)
+void cleanupLoadedObjecthkpStiffSpringConstraintData(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkpStiffSpringConstraintData
 
@@ -73,8 +73,8 @@ public:
 void* getVtablehkpStiffSpringConstraintData()
 {
     hkFinishLoadedObjectFlag flag = { 0 };
-    hkpStiffSpringConstraintData temp(flag);
-    return *(void**)&temp;
+    hkpStiffSpringConstraintData u(flag);
+    return *(void**)&u;
 }
 }   // namespace ns_getVtablehkpStiffSpringConstraintData
 

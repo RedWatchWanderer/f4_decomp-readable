@@ -48,10 +48,10 @@ void* NiExtraData_ctor(void*, void*);
 void* NiExtraData_SetName(void*, void*);
 void* BSTArray_ConstructItems_Blade(Object2*, int, int, void*);
 
-void* BSDismember_BSShaderDismembermentExtraData_ctor_Blade(BSShaderDismembermentExtraData* apArg1, void* apArg2)
+void* BSDismember_BSShaderDismembermentExtraData_ctor_Blade(BSShaderDismembermentExtraData* apArg1, void* arHitData)
 {
     StackObj20 tmp;
-    NiExtraData_ctor(apArg1, apArg2);
+    NiExtraData_ctor(apArg1, arHitData);
     apArg1->m0 = BSDismember_BSShaderDismembermentExtraData_vftable;
     BSTArrayHeapAllocator_ctor(&apArg1->m18);
     Object2* sub = (Object2*)&apArg1->m18;
@@ -64,7 +64,7 @@ void* BSDismember_BSShaderDismembermentExtraData_ctor_Blade(BSShaderDismembermen
     int result5 = BSTArrayBase_AddUninitialized(&sub->m10, &tmp, value6, 0xe0);
     if (result5 != -1)
     {
-        BSTArray_ConstructItems_Blade(sub, result5, 1, apArg2);
+        BSTArray_ConstructItems_Blade(sub, result5, 1, arHitData);
     }
     return apArg1;
 }
@@ -187,9 +187,9 @@ struct BSShaderDismembermentExtraData {
 };
 
 // Stores the value in entry index (0xe0 bytes each) at +0xc0.
-void BSShaderDismembermentExtraData::ChangeHitBone(uint32_t index, NiNode* value)
+void BSShaderDismembermentExtraData::ChangeHitBone(uint32_t auiIndex, NiNode* apBone)
 {
-    kHitData_pBuffer[index].value = value;
+    kHitData_pBuffer[auiIndex].value = apBone;
 }
 }   // namespace ns_BSDismember_BSShaderDismembermentExtraData_ChangeHitBone
 
@@ -206,10 +206,10 @@ namespace ns_BSShaderDismembermentData_lambda_add382bf_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
-bool BSShaderDismembermentData_lambda_add382bf_operator_call(unsigned int* apValue, void** appObject)
+bool BSShaderDismembermentData_lambda_add382bf_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_BSShaderDismembermentData_lambda_add382bf_operator_call
@@ -220,9 +220,9 @@ namespace ns_BSShaderDismembermentData_lambda_b4b30a1e_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool BSShaderDismembermentData_lambda_b4b30a1e_operator_call(void*, void** handle)
+bool BSShaderDismembermentData_lambda_b4b30a1e_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
     return true;
 }
 }   // namespace ns_BSShaderDismembermentData_lambda_b4b30a1e_operator_call
@@ -351,13 +351,13 @@ namespace ns_BSTArray_BSDismember_Blade_BSTArrayHeapAllocator_Add {
 extern void BSTArray_ConstructItems_Blade(uint8_t*, uint32_t, uint32_t, const void*);
 
 // src: REASONED adds a slot, copies one entry into it on success, and returns the index.
-uint32_t InsertHeapArrayValueOfSizeE0(uint8_t* fields, const void* value) {
+uint32_t InsertHeapArrayValueOfSizeE0(uint8_t* fields, const void* aValue) {
     BSTArrayHeapAllocator* heap = reinterpret_cast<BSTArrayHeapAllocator*>(fields);
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> callback(heap);
     BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x10);
     uint32_t index = entries->AddUninitialized(callback, heap->capacity, 0xe0);
     if (index != UINT32_MAX) {
-        BSTArray_ConstructItems_Blade(fields, index, 1, value);
+        BSTArray_ConstructItems_Blade(fields, index, 1, aValue);
     }
     return index;
 }
@@ -391,10 +391,10 @@ struct BSDismember_BladeArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSDismember_BladeArray::Clear(bool freeMemory)
+void BSDismember_BladeArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;

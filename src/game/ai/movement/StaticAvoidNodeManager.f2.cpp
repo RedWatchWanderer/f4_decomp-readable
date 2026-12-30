@@ -15,16 +15,16 @@ struct AvoidPointList {
     unsigned size;
 };
 
-int Find_StaticAvoidNode(const AvoidPointList& points, const StaticAvoidNode& target, unsigned start, const float& distanceSquared) {
+int Find_StaticAvoidNode(const AvoidPointList& arArray, const StaticAvoidNode& arValue, unsigned aiStartIndex, const float& arFunctor) {
     int found = -1;
-    unsigned size = points.size;
-    for (unsigned i = start; i < size && found == -1; ++i) {
-        const StaticAvoidNode& point = points.data[i];
-        if (point.uiFlags == target.uiFlags) {
-            float dx = target.x - point.x;
-            float dy = target.y - point.y;
-            float dz = target.z - point.z;
-            if (dx * dx + dy * dy + dz * dz < distanceSquared)
+    unsigned size = arArray.size;
+    for (unsigned i = aiStartIndex; i < size && found == -1; ++i) {
+        const StaticAvoidNode& point = arArray.data[i];
+        if (point.uiFlags == arValue.uiFlags) {
+            float dx = arValue.x - point.x;
+            float dy = arValue.y - point.y;
+            float dz = arValue.z - point.z;
+            if (dx * dx + dy * dy + dz * dz < arFunctor)
                 found = i;
         }
     }

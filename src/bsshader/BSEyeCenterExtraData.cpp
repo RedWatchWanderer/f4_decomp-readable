@@ -177,12 +177,12 @@ void NiExtraData_ctor(BSEyeCenterExtraData* data);                              
 void NiFloatsExtraData_SetArray(BSEyeCenterExtraData* data, uint32_t size, float* values);  // copies the float array
 
 // src: RTTI (BSEyeCenterExtraData constructor from the left and right eye centers)
-BSEyeCenterExtraData* BSEyeCenterExtraData_Construct(BSEyeCenterExtraData* data, const NiPoint3& left, const NiPoint3& right)
+BSEyeCenterExtraData* BSEyeCenterExtraData_Construct(BSEyeCenterExtraData* data, const NiPoint3& apCenter0, const NiPoint3& apCenter1)
 {
     NiExtraData_ctor(data);
     data->BSEyeCenterExtraData::BSEyeCenterExtraData();
-    float values[6] = {left.x, left.y, left.z, right.x, right.y, right.z};
-    NiFloatsExtraData_SetArray(data, 6, values);
+    float pfdata[6] = {apCenter0.x, apCenter0.y, apCenter0.z, apCenter1.x, apCenter1.y, apCenter1.z};
+    NiFloatsExtraData_SetArray(data, 6, pfdata);
     return data;
 }
 }   // namespace ns_BSEyeCenterExtraData_ctor_NiPoint3

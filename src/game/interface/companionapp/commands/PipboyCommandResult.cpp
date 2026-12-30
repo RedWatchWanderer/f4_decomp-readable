@@ -19,12 +19,12 @@ struct PipboyCommandResult
 
 extern void* PipboyCommandResult_vftable[];
 
-PipboyCommandResult* PipboyCommandResult_ctor(PipboyCommandResult* apThis, unsigned int auiArg1, bool auiArg2, bool auiArg3)
+PipboyCommandResult* PipboyCommandResult_ctor(PipboyCommandResult* apThis, unsigned int auiCommandId, bool abSucceeded, bool abShouldReply)
 {
-	apThis->uiCommandId = (unsigned int)auiArg1;
-	apThis->bSucceeded = (unsigned char)auiArg2;
+	apThis->uiCommandId = (unsigned int)auiCommandId;
+	apThis->bSucceeded = (unsigned char)abSucceeded;
 	apThis->pVtable = PipboyCommandResult_vftable;
-	apThis->bShouldReply = (unsigned char)auiArg3;
+	apThis->bShouldReply = (unsigned char)abShouldReply;
 	return apThis;
 }
 }   // namespace ns_PipboyCommandResult_ctor
@@ -47,16 +47,16 @@ unsigned __int64 Json_Value_operator_index_char_jsoncpp(unsigned __int64, unsign
 void Json_Value_operator_assign(unsigned __int64, unsigned __int64);
 unsigned __int64 Json_Value_ctor_bool(void*, unsigned int);
 
-void PipboyCommandResult_Serialize(const PipboyCommandResult* apThis, unsigned __int64 auiArg1)
+void PipboyCommandResult_Serialize(const PipboyCommandResult* apThis, unsigned __int64 serializedResult)
 {
 	Localm38 kLocalm38;
 	unsigned __int64 string = BSFixedStringCS_QString(PipboyCommandResult_CommandIdKeySC);
 	unsigned __int64 r1 = Json_Value_ctor_uint(&kLocalm38, apThis->uiCommandId);
-	unsigned __int64 jsoncpp = Json_Value_operator_index_char_jsoncpp(auiArg1, string);
+	unsigned __int64 jsoncpp = Json_Value_operator_index_char_jsoncpp(serializedResult, string);
 	Json_Value_operator_assign(jsoncpp, r1);
 	unsigned __int64 string2 = BSFixedStringCS_QString(PipboyCommandResult_CommandSuccessKeySC);
 	unsigned __int64 r5 = Json_Value_ctor_bool(&kLocalm38, apThis->bSucceeded);
-	unsigned __int64 jsoncpp2 = Json_Value_operator_index_char_jsoncpp(auiArg1, string2);
+	unsigned __int64 jsoncpp2 = Json_Value_operator_index_char_jsoncpp(serializedResult, string2);
 	Json_Value_operator_assign(jsoncpp2, r5);
 }
 }   // namespace ns_PipboyCommandResult_Serialize

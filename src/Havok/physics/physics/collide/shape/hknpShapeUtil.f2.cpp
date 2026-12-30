@@ -141,32 +141,32 @@ public:
 
 // src: PC_PDB_2019 0x1417ba220
 hkResult hknpShapeUtil::buildTriangleMassProperties(const hknpShape::MassConfig& massConfig,
-                                                   const hkVector4f* vertices, float convexRadius,
-                                                   hkDiagonalizedMassProperties& properties)
+                                                   const hkVector4f* vertices, float radius,
+                                                   hkDiagonalizedMassProperties& massPropertiesOut)
 {
-    hkMassProperties surface;
-    surface.m_volume = 0.0f;
-    surface.m_mass = 0.0f;
-    surface.m_centerOfMass.setZero();
-    surface.m_inertiaTensor.setZero();
+    hkMassProperties mp;
+    mp.m_volume = 0.0f;
+    mp.m_mass = 0.0f;
+    mp.m_centerOfMass.setZero();
+    mp.m_inertiaTensor.setZero();
 
-    const float thickness = convexRadius > 0.0001f ? convexRadius : 0.0001f;
+    const float thickness = radius > 0.0001f ? radius : 0.0001f;
     const hkResult result = hkInertiaTensorComputer::computeTriangleSurfaceMassProperties(
-        vertices[0], vertices[1], vertices[2], 1.0f, thickness, surface);
-    if (surface.m_volume == 0.0f)
+        vertices[0], vertices[1], vertices[2], 1.0f, thickness, mp);
+    if (mp.m_volume == 0.0f)
     {
         return HK_FAILURE;
     }
     if (result == HK_SUCCESS)
     {
-        properties.pack(surface);
+        massPropertiesOut.pack(mp);
         const float mass = massConfig.m_massOrNegativeDensity < 0.0f
-                               ? -(massConfig.m_massOrNegativeDensity * properties.m_volume)
+                               ? -(massConfig.m_massOrNegativeDensity * massPropertiesOut.m_volume)
                                : massConfig.m_massOrNegativeDensity;
         hkSimdFloat32 inertiaScale;
         inertiaScale.setFromFloat(mass * massConfig.m_inertiaFactor);
-        properties.m_inertiaTensor.mul(inertiaScale);
-        properties.m_mass = mass;
+        massPropertiesOut.m_inertiaTensor.mul(inertiaScale);
+        massPropertiesOut.m_mass = mass;
     }
     return result;
 }

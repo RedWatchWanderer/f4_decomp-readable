@@ -249,12 +249,12 @@ public:
 
 // Allocates and constructs a CreditsMenu.  src: modding community (Buffout 4 PDB)
 template <>
-IMenu* TMenuFactory<CreditsMenu, &g_pCreditsMenuName>::CreateMenu(UIMessage& message)
+IMenu* TMenuFactory<CreditsMenu, &g_pCreditsMenuName>::CreateMenu(UIMessage& arMessage)
 {
     MemoryContextScope context(66);
     void* memory = Scaleform_Memory_pGlobalHeap->Alloc(0xF0);  // sizeof(CreditsMenu)
     if (memory) {
-        return static_cast<CreditsMenu*>(memory)->CreditsMenu_ctor(message);
+        return static_cast<CreditsMenu*>(memory)->CreditsMenu_ctor(arMessage);
     }
     return 0;
 }

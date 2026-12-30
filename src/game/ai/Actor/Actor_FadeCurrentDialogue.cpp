@@ -38,16 +38,16 @@ void Actor::FadeCurrentDialogue()
     uint8_t *v2;
     int64_t v3;
     uint8_t *this_00;
-    uint64_t home_8;
+    uint64_t handle;
 
     v2 = ((uint8_t *)&(((::AIProcess *)(*(uint8_t **)(self + 0x300)))->GetSoundHandle((::ACTOR_SOUND_HANDLE)(0))));
-    home_8 = *(uint64_t *)v2;
-    v1 = ((::BSSoundHandle *)((uint8_t *)&home_8))->IsPlaying();
-    if (((v1) || (v1 = ((::BSSoundHandle *)((uint8_t *)&home_8))->IsPaused(), v1)) || (v3 = BSAudioManager_QInstance(), bit_5(*(uint32_t *)(v3 + 0x20c)))) {
+    handle = *(uint64_t *)v2;
+    v1 = ((::BSSoundHandle *)((uint8_t *)&handle))->IsPlaying();
+    if (((v1) || (v1 = ((::BSSoundHandle *)((uint8_t *)&handle))->IsPaused(), v1)) || (v3 = BSAudioManager_QInstance(), bit_5(*(uint32_t *)(v3 + 0x20c)))) {
         this_00 = ((uint8_t *)(((::AIProcess *)(*(uint8_t **)(self + 0x300)))->GetGreetingInfo()));
         ((::AIProcess *)(*(uint8_t **)(self + 0x300)))->StopCurrentIdle(*(::Actor *)(self), false, false);
         ((::AIProcess *)(*(uint8_t **)(self + 0x300)))->ClearLipAnim((::Actor *)(self));
-        ((::BSSoundHandle *)((uint8_t *)&home_8))->FadeOutAndRelease((uint16_t)iAIVoicefileFadeOut_uValue_str);
+        ((::BSSoundHandle *)((uint8_t *)&handle))->FadeOutAndRelease((uint16_t)iAIVoicefileFadeOut_uValue_str);
         if ((float)iAIVoicefileFadeOut_uValue_str * 0.001f < *(float *)(self + 0x38c)) {
             *(float *)(self + 0x38c) = (float)iAIVoicefileFadeOut_uValue_str * 0.001f;
         }

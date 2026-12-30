@@ -588,15 +588,15 @@ struct UndoPlaceHolders {
     uint32_t nodesWithPlaceholders_m_capacityAndFlags;
 };
 
-extern "C" void hkTrackerTypeTreeParser_parseTerminalType_UndoPlaceHolders_addPlaceHolder(UndoPlaceHolders* self, void** item)
+extern "C" void hkTrackerTypeTreeParser_parseTerminalType_UndoPlaceHolders_addPlaceHolder(UndoPlaceHolders* self, void** n)
 {
-    *item = reinterpret_cast<void*>(0x10);
+    *n = reinterpret_cast<void*>(0x10);
     uint32_t cap = self->nodesWithPlaceholders_m_capacityAndFlags & 0x3FFFFFFF;
     if (self->nodesWithPlaceholders_m_size == cap) {
         hkArrayUtil_reserveMore(&hkContainerTempAllocator_s_alloc, self, 8);
     }
     int32_t idx = static_cast<int32_t>(self->nodesWithPlaceholders_m_size);
-    self->nodesWithPlaceholders_m_data[idx] = item;
+    self->nodesWithPlaceholders_m_data[idx] = n;
     self->nodesWithPlaceholders_m_size++;
 }
 }   // namespace ns_hkTrackerTypeTreeParser_parseTerminalType_UndoPlaceHolders_addPlaceHolder
@@ -640,10 +640,10 @@ struct Array {
     void hkArrayBase_hkTrackerTypeTreeNode_clearAndDeallocate(hkMemoryAllocator& allocator);
 };
 // src: New Vegas Havok array clear/deallocate reference; concrete original type unknown.
-void Array::hkArrayBase_hkTrackerTypeTreeNode_clearAndDeallocate(hkMemoryAllocator& allocator) {
+void Array::hkArrayBase_hkTrackerTypeTreeNode_clearAndDeallocate(hkMemoryAllocator& alloc) {
     count = 0;
     if ((capacity & 0x80000000) == 0)
-        allocator.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(Element));
+        alloc.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(Element));
     data = 0;
     capacity = 0x80000000;
 }
@@ -662,9 +662,9 @@ struct Array {
  Element* data; int count; int capacity;
  void hkArrayBase_hkTrackerTypeTreeNode_pushBack(Allocator& allocator, const Element& value);
 };
-void Array::hkArrayBase_hkTrackerTypeTreeNode_pushBack(Allocator& allocator, const Element& value) {
- if(count==(capacity&0x3fffffff)) hkArrayUtil_reserveMore(allocator,this,sizeof(Element));
- ConstructWithCopy(data+count,1,value);
+void Array::hkArrayBase_hkTrackerTypeTreeNode_pushBack(Allocator& alloc, const Element& t) {
+ if(count==(capacity&0x3fffffff)) hkArrayUtil_reserveMore(alloc,this,sizeof(Element));
+ ConstructWithCopy(data+count,1,t);
  ++count;
 }
 }   // namespace ns_hkArrayBase_hkTrackerTypeTreeNode_pushBack
@@ -757,11 +757,11 @@ public:
 void hkArrayUtil_reserveMore(hkMemoryAllocator& a, void* array, int sizeElem);   // hkArrayUtil::_reserveMore
 
 template <class T>
-void hkArray<T>::pushBack(const T& t)
+void hkArray<T>::pushBack(const T& e)
 {
     if (m_size == getCapacity())
         hkArrayUtil_reserveMore(ContainerAllocator(), this, sizeof(T));
-    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, t);
+    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, e);
     m_size++;
 }
 

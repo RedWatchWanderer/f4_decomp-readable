@@ -490,14 +490,14 @@ float CombatThreatMap::FindAnticipatedThreats(Actor* apActor, float afStartTime,
     float fTotalPriority = 0.0f;
     if (kThreats.size())
     {
-        NiPoint3 kAnticipated;
-        CombatUtilities::CalculateAnticipatedLocation(reinterpret_cast<TESObjectREFR*>(apActor), afEndTime, kAnticipated);
-        NiPoint3 kMovement;
-        kMovement = kAnticipated - apActor->kPosition;
-        CombatMathUtilities::SweptShape<CombatMathUtilities::Capsule> kShape;
-        CombatMathUtilities::CreateMovingCapsule(apActor, kMovement, kShape);
-        const float fRadius = apActor->GetBoundRadius();
-        lambda_9c04280e47993e33d810220192b6c744 kCollect = { apIgnoreThreat, apActor, afStartTime, afEndTime, fRadius, kShape, arThreatArray };
+        NiPoint3 anticipatedLocation;
+        CombatUtilities::CalculateAnticipatedLocation(reinterpret_cast<TESObjectREFR*>(apActor), afEndTime, anticipatedLocation);
+        NiPoint3 actorMovementVector;
+        actorMovementVector = anticipatedLocation - apActor->kPosition;
+        CombatMathUtilities::SweptShape<CombatMathUtilities::Capsule> movingActorCapsule;
+        CombatMathUtilities::CreateMovingCapsule(apActor, actorMovementVector, movingActorCapsule);
+        const float factorHeading = apActor->GetBoundRadius();
+        lambda_9c04280e47993e33d810220192b6c744 kCollect = { apIgnoreThreat, apActor, afStartTime, afEndTime, factorHeading, movingActorCapsule, arThreatArray };
         {
             BSAutoReadLock kAutoLock(&kLock);
             kThreats.ForEach(kCollect);

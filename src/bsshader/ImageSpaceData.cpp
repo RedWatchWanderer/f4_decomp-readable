@@ -106,33 +106,33 @@ struct ImageSpaceBaseData
     float m54;
 };
 
-void ImageSpaceBaseData_WeightedAdd(Object2* apArg1, ImageSpaceBaseData* apArg2, float apArg3)
+void ImageSpaceBaseData_WeightedAdd(Object2* aOp1AndDest, ImageSpaceBaseData* aOp2, float afOp2Weigtht)
 {
-    apArg1->m0 = (apArg3 * apArg2->m0) + apArg1->m0;
-    apArg1->m4 = (apArg3 * apArg2->m4) + apArg1->m4;
-    apArg1->m8 = (apArg3 * apArg2->m8) + apArg1->m8;
-    apArg1->mc = (apArg3 * apArg2->mc) + apArg1->mc;
-    apArg1->m10 = (apArg3 * apArg2->m10) + apArg1->m10;
-    apArg1->m14 = (apArg3 * apArg2->m14) + apArg1->m14;
-    apArg1->m18 = (apArg3 * apArg2->m18) + apArg1->m18;
-    apArg1->m1c = (apArg3 * apArg2->m1c) + apArg1->m1c;
-    apArg1->m20 = (apArg3 * apArg2->m20) + apArg1->m20;
-    apArg1->m24 = (apArg3 * apArg2->m24) + apArg1->m24;
-    apArg1->m28 = (apArg3 * apArg2->m28) + apArg1->m28;
-    apArg1->m2c = (apArg3 * apArg2->m2c) + apArg1->m2c;
-    apArg1->m30 = (apArg3 * apArg2->m30) + apArg1->m30;
-    apArg1->m34 = (apArg3 * apArg2->m34) + apArg1->m34;
-    apArg1->m38 = (apArg3 * apArg2->m38) + apArg1->m38;
-    apArg1->m3c = (apArg3 * apArg2->m3c) + apArg1->m3c;
-    apArg1->m40 = (apArg3 * apArg2->m40) + apArg1->m40;
-    apArg1->m44 = (apArg3 * apArg2->m44) + apArg1->m44;
-    apArg1->m48 = (apArg3 * apArg2->m48) + apArg1->m48;
-    apArg1->m50 = (apArg3 * apArg2->m50) + apArg1->m50;
-    apArg1->m54 = (apArg3 * apArg2->m54) + apArg1->m54;
+    aOp1AndDest->m0 = (afOp2Weigtht * aOp2->m0) + aOp1AndDest->m0;
+    aOp1AndDest->m4 = (afOp2Weigtht * aOp2->m4) + aOp1AndDest->m4;
+    aOp1AndDest->m8 = (afOp2Weigtht * aOp2->m8) + aOp1AndDest->m8;
+    aOp1AndDest->mc = (afOp2Weigtht * aOp2->mc) + aOp1AndDest->mc;
+    aOp1AndDest->m10 = (afOp2Weigtht * aOp2->m10) + aOp1AndDest->m10;
+    aOp1AndDest->m14 = (afOp2Weigtht * aOp2->m14) + aOp1AndDest->m14;
+    aOp1AndDest->m18 = (afOp2Weigtht * aOp2->m18) + aOp1AndDest->m18;
+    aOp1AndDest->m1c = (afOp2Weigtht * aOp2->m1c) + aOp1AndDest->m1c;
+    aOp1AndDest->m20 = (afOp2Weigtht * aOp2->m20) + aOp1AndDest->m20;
+    aOp1AndDest->m24 = (afOp2Weigtht * aOp2->m24) + aOp1AndDest->m24;
+    aOp1AndDest->m28 = (afOp2Weigtht * aOp2->m28) + aOp1AndDest->m28;
+    aOp1AndDest->m2c = (afOp2Weigtht * aOp2->m2c) + aOp1AndDest->m2c;
+    aOp1AndDest->m30 = (afOp2Weigtht * aOp2->m30) + aOp1AndDest->m30;
+    aOp1AndDest->m34 = (afOp2Weigtht * aOp2->m34) + aOp1AndDest->m34;
+    aOp1AndDest->m38 = (afOp2Weigtht * aOp2->m38) + aOp1AndDest->m38;
+    aOp1AndDest->m3c = (afOp2Weigtht * aOp2->m3c) + aOp1AndDest->m3c;
+    aOp1AndDest->m40 = (afOp2Weigtht * aOp2->m40) + aOp1AndDest->m40;
+    aOp1AndDest->m44 = (afOp2Weigtht * aOp2->m44) + aOp1AndDest->m44;
+    aOp1AndDest->m48 = (afOp2Weigtht * aOp2->m48) + aOp1AndDest->m48;
+    aOp1AndDest->m50 = (afOp2Weigtht * aOp2->m50) + aOp1AndDest->m50;
+    aOp1AndDest->m54 = (afOp2Weigtht * aOp2->m54) + aOp1AndDest->m54;
 
-    uint32_t uiDst = (uint32_t)(__int64)(&apArg1->m4c)[0];
-    uint32_t uiSrc = (uint32_t)(__int64)(&apArg2->m4c)[0];
-    (&apArg1->m4c)[0] = (float)(__int64)((((uint32_t)((float)(__int64)(uiSrc >> 3) * apArg3 + (float)(__int64)(uiDst >> 3)) << 3) | ((uiSrc | uiDst) & 0xffffff87u)));
+    uint32_t uiDst = (uint32_t)(__int64)(&aOp1AndDest->m4c)[0];
+    uint32_t uiSrc = (uint32_t)(__int64)(&aOp2->m4c)[0];
+    (&aOp1AndDest->m4c)[0] = (float)(__int64)((((uint32_t)((float)(__int64)(uiSrc >> 3) * afOp2Weigtht + (float)(__int64)(uiDst >> 3)) << 3) | ((uiSrc | uiDst) & 0xffffff87u)));
 }
 }   // namespace ns_ImageSpaceBaseData_WeightedAdd
 
@@ -247,8 +247,8 @@ struct ImageSpaceData {
 };
 
 // Copies the parameters and premultiplies the colour by the intensity.
-void ImageSpaceData::ImageSpaceData_SetBaseData(const ImageSpaceBaseData& source) {
-    kBaseData = source;
+void ImageSpaceData::ImageSpaceData_SetBaseData(const ImageSpaceBaseData& apBaseData) {
+    kBaseData = apBaseData;
     fHighestTintAmount = intensity;
     color *= fHighestTintAmount;
 }

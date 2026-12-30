@@ -13,8 +13,8 @@ struct Record {
 void GSHandlerCheckCommon(void* b, Record* record, void* extra);
 
 // Runs GSHandlerCheckCommon for the record and answers 1.
-uint32_t GSHandlerCheck(void* a, void* b, void* c, Record* record)
+uint32_t GSHandlerCheck(void* ExceptionRecord, void* EstablisherFrame, void* ContextRecord, Record* DispatcherContext)
 {
-    GSHandlerCheckCommon(b, record, record->extra);
+    GSHandlerCheckCommon(EstablisherFrame, DispatcherContext, DispatcherContext->extra);
     return 1;
 }

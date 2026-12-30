@@ -1014,11 +1014,11 @@ private:
 };
 
 // src: PC_PDB_2019 0x141371e70
-bool GameVM::SaveStackCallback(BSStorage& aStorage, const BSTSmartPointer<BSScript::IStackCallbackFunctor>& aCallback) const
+bool GameVM::SaveStackCallback(BSStorage& arBuffer, const BSTSmartPointer<BSScript::IStackCallbackFunctor>& akCallback) const
 {
-    const bool hasCallback = aCallback;
-    if (hasCallback && aCallback->CanSave()) {
-        return aCallback->BaseCallbackAdapter_Save(aStorage);
+    const bool hasCallback = akCallback;
+    if (hasCallback && akCallback->CanSave()) {
+        return akCallback->BaseCallbackAdapter_Save(arBuffer);
     }
     if (hasCallback) {
         const BSScript::IVirtualMachine* vm = virtualMachine;
@@ -1026,7 +1026,7 @@ bool GameVM::SaveStackCallback(BSStorage& aStorage, const BSTSmartPointer<BSScri
             "Attempting to save callback that cannot be saved");
         vm->PostCachedErrorToLogger(message, BSScript::ErrorLogger::kError);
     }
-    return aStorage.WriteValue(static_cast<unsigned char>(0));
+    return arBuffer.WriteValue(static_cast<unsigned char>(0));
 }
 }   // namespace ns_GameVM_SaveStackCallback
 
@@ -3740,23 +3740,23 @@ __forceinline int ReadValue(const BSStorage& s, T& out) {
 }
 
 // src: PC_PDB_2019 0x1413771f0
-bool GameVM::LoadUserLogs(const BSStorage& arStream, bool* apbSuccess)
+bool GameVM::LoadUserLogs(const BSStorage& akStorage, bool* arbDataValid)
 {
     BSAutoLock<BSSpinLock> lock(slUserLogLock);
     unsigned uiCount = 0;
-    int err = ReadValue(arStream, uiCount);
+    int err = ReadValue(akStorage, uiCount);
     bool bOk = err == 0;
-    BSFixedString logName;
+    BSFixedString slogName;
     for (unsigned i = 0; i < uiCount && bOk; ++i) {
         {
             BSFixedStringCS cs;
             unsigned length = 0;
-            err = ReadValue(arStream, length);
+            err = ReadValue(akStorage, length);
             if (!err) {
                 if (length) {
                     MemoryManager::AutoScrapBuffer buffer(length + 1u, 8);
                     char* chars = static_cast<char*>(buffer.pPtr);
-                    err = arStream.read(length, reinterpret_cast<unsigned char*>(chars));
+                    err = akStorage.read(length, reinterpret_cast<unsigned char*>(chars));
                     chars[length] = 0;
                     AssignStringHandle(&cs.data, chars);
                 } else {
@@ -3768,11 +3768,11 @@ bool GameVM::LoadUserLogs(const BSStorage& arStream, bool* apbSuccess)
                     cs = BSFixedStringCS_QEmptyString_empty;
                 }
             }
-            logName = BSFixedString(cs);
+            slogName = BSFixedString(cs);
         }
         bOk = err == 0;
         if (bOk)
-            *apbSuccess = OpenUserLog(logName) && *apbSuccess;
+            *arbDataValid = OpenUserLog(slogName) && *arbDataValid;
     }
     return bOk;
 }
@@ -3895,20 +3895,20 @@ struct EventRegistrationHeadingLambda
 	BSScript::VirtualMachine* pVM;
 };
 
-void EventRegistrationHeadingLambda::BGSGameVM_lambda_452e3826_operator_call(BSFixedString& arHeading) const
+void EventRegistrationHeadingLambda::BGSGameVM_lambda_452e3826_operator_call(BSFixedString& aMessage) const
 {
-	BSFixedString objectName;
-	pVM->HandlePolicy.ConvertHandleToString(hObject, objectName);
-	BSStringT<char, 1024, FixedLengthMemoryManagementPol> heading;
+	BSFixedString objectString;
+	pVM->HandlePolicy.ConvertHandleToString(hObject, objectString);
+	BSStringT<char, 1024, FixedLengthMemoryManagementPol> buffer;
 	if (sScriptName.QLength() == 0)
 	{
-		heading.SPrintF("Event registrations for all scripts on %s:", objectName.QString());
+		buffer.SPrintF("Event registrations for all scripts on %s:", objectString.QString());
 	}
 	else
 	{
-		heading.SPrintF("Event registrations for [%s <%s>]:", sScriptName.QString(), objectName.QString());
+		buffer.SPrintF("Event registrations for [%s <%s>]:", sScriptName.QString(), objectString.QString());
 	}
-	arHeading = heading;
+	aMessage = buffer;
 }
 }   // namespace ns_BGSGameVM_lambda_452e3826_operator_call
 
@@ -4061,10 +4061,10 @@ public:
 };
 
 // Builds a cached error message from a text pointer, reports it through the handler, then destroys it.
-void IVirtualMachine::PostErrorToLogger(const char* text, uint32_t severity, uint32_t flags)
+void IVirtualMachine::PostErrorToLogger(const char* aFunctorOrString, uint32_t aStackID, uint32_t aSeverity)
 {
-    ErrorMessage message(text);
-    Report(&message, severity, flags);
+    ErrorMessage message(aFunctorOrString);
+    Report(&message, aStackID, aSeverity);
 }
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_83
 
@@ -4171,10 +4171,10 @@ public:
 };
 
 // Builds a cached error message from a text pointer, reports it through the handler, then destroys it.
-void IVirtualMachine::PostErrorToLogger(const char* text, uint32_t severity, uint32_t flags)
+void IVirtualMachine::PostErrorToLogger(const char* aFunctorOrString, uint32_t aStackID, uint32_t aSeverity)
 {
-    ErrorMessage message(text);
-    Report(&message, severity, flags);
+    ErrorMessage message(aFunctorOrString);
+    Report(&message, aStackID, aSeverity);
 }
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_4483c9eb
 
@@ -4281,10 +4281,10 @@ public:
 };
 
 // Builds a cached error message from a text pointer, reports it through the handler, then destroys it.
-void IVirtualMachine::PostErrorToLogger(const char* text, uint32_t severity, uint32_t flags)
+void IVirtualMachine::PostErrorToLogger(const char* aFunctorOrString, uint32_t aStackID, uint32_t aSeverity)
 {
-    ErrorMessage message(text);
-    Report(&message, severity, flags);
+    ErrorMessage message(aFunctorOrString);
+    Report(&message, aStackID, aSeverity);
 }
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_4b1b5559
 
@@ -4391,10 +4391,10 @@ public:
 };
 
 // Builds a cached error message from a text pointer, reports it through the handler, then destroys it.
-void IVirtualMachine::PostErrorToLogger(const char* text, uint32_t severity, uint32_t flags)
+void IVirtualMachine::PostErrorToLogger(const char* aFunctorOrString, uint32_t aStackID, uint32_t aSeverity)
 {
-    ErrorMessage message(text);
-    Report(&message, severity, flags);
+    ErrorMessage message(aFunctorOrString);
+    Report(&message, aStackID, aSeverity);
 }
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_70e12aa8
 
@@ -4501,10 +4501,10 @@ public:
 };
 
 // Builds a cached error message from a text pointer, reports it through the handler, then destroys it.
-void IVirtualMachine::PostErrorToLogger(const char* text, uint32_t severity, uint32_t flags)
+void IVirtualMachine::PostErrorToLogger(const char* aFunctorOrString, uint32_t aStackID, uint32_t aSeverity)
 {
-    ErrorMessage message(text);
-    Report(&message, severity, flags);
+    ErrorMessage message(aFunctorOrString);
+    Report(&message, aStackID, aSeverity);
 }
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_ad1e7e20
 

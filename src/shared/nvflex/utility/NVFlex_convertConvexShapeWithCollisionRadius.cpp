@@ -258,13 +258,13 @@ void convertConvexShapeWithCollisionRadius(CollisionGeometryCache* cache,const h
                     ++objectInfo.ng;
                 }
                 ++objectInfo.ns;
-                hkVector4f ea,eb;
-                ea.setTransformedPos(trans,vBuffer[i]);
-                eb.setTransformedPos(trans,vBuffer[j]);
+                hkVector4f m_a,m_b;
+                m_a.setTransformedPos(trans,vBuffer[i]);
+                m_b.setTransformedPos(trans,vBuffer[j]);
                 hkVector4f center,axis,tangent;
-                center.setAdd(ea,eb);
+                center.setAdd(m_a,m_b);
                 center.mul(xmm_3f0000003f0000003f0000003f000000);
-                axis.setSub(ea,center);
+                axis.setSub(m_a,center);
                 float halfHeight=axis.length<3>().getReal();
                 axis.normalize<3>();
                 // Q14: Share the shuffled axis between the two cross products.
@@ -330,8 +330,8 @@ void convertConvexShapeWithCollisionRadius(CollisionGeometryCache* cache,const h
                 }
                 hkVector4f padding,lo,hi;
                 padding.set(radius,radius,radius,0.0f);
-                lo.setMin(ea,eb);
-                hi.setMax(ea,eb);
+                lo.setMin(m_a,m_b);
+                hi.setMax(m_a,m_b);
                 lo.sub(padding);
                 hi.add(padding);
                 const float& lox=component(lo.m_quad,hkVector4fComparison_maskToComparison_4_utility,units);

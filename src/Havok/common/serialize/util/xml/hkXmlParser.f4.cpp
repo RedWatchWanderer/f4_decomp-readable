@@ -34,11 +34,11 @@ public:
     static int __cdecl canonicalize(char* dst, const char* src, const char* killChars);
 };
 
-hkResult hkXmlParser::Characters::canonicalize(const char* killChars)
+hkResult hkXmlParser::Characters::canonicalize(const char* spaceChars)
 {
     hkArray<char>::Temp buf;
     buf.setSize(text.getLength() + 1);
-    int n = hkXmlParser::canonicalize(buf.begin(), text.cString(), killChars);
+    int n = hkXmlParser::canonicalize(buf.begin(), text.cString(), spaceChars);
     if (n != -1) {
         text = buf.begin();
         return HK_SUCCESS;
@@ -193,7 +193,7 @@ public:
 // src: PC_PDB_2019 0x141944610
 hkResult hkXmlParser::expandNode(StartElement *start, Tree &tree,
                                  hkStreamReader *reader) {
-  hkIstream input(reader);
+  hkIstream is(reader);
   tree.clear();
   Tree::Node *parent = tree.appendChild(0, start);
   Node *node = 0;

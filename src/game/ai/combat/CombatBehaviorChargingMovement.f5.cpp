@@ -1757,17 +1757,17 @@ float CombatBehaviorContextChargingMovement::CalcRelentChance(bool abCheckGoalTo
         kDirection *= fDistance;
         NiPoint3 kSide(kDirection.y, -kDirection.x, 0.0f);
 
-        NiPoint3 pathingPointA = attackerLoc + kDirection;
-        NiPoint3 pathingPointB1 = attackerLoc + kSide;
-        NiPoint3 pathingPointB2 = attackerLoc - kSide;
+        NiPoint3 escapePointA = attackerLoc + kDirection;
+        NiPoint3 escapePointB1 = attackerLoc + kSide;
+        NiPoint3 escapePointB2 = attackerLoc - kSide;
 
-        BSPathingLocation escapePointA = BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(pathingPointA, sptarget.pPointer);
-        BSPathingLocation escapePointB1 = BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(pathingPointB1, sptarget.pPointer);
-        BSPathingLocation escapePointB2 = BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(pathingPointB2, sptarget.pPointer);
+        BSPathingLocation pathingPointA = BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(escapePointA, sptarget.pPointer);
+        BSPathingLocation pathingPointB1 = BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(escapePointB1, sptarget.pPointer);
+        BSPathingLocation pathingPointB2 = BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(escapePointB2, sptarget.pPointer);
         BSPathingLocation endPathingLocation;
 
-        if (!BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS->CheckLineOfSightRadius(escapePointA, escapePointB1, fTargetWidth, 0, 0, false)
-            && !BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS->CheckLineOfSightRadius(escapePointA, escapePointB2, fTargetWidth, 0, 0, false))
+        if (!BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS->CheckLineOfSightRadius(pathingPointA, pathingPointB1, fTargetWidth, 0, 0, false)
+            && !BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS->CheckLineOfSightRadius(pathingPointA, pathingPointB2, fTargetWidth, 0, 0, false))
         {
             fChance = 1.0f;
         }

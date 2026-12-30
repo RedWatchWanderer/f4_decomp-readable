@@ -104,20 +104,20 @@ struct VATS {
 NiPoint3* BGSCameraShot_GetTargetPos(void* source, NiPoint3* temp);
 extern "C" float Actor_GetEyeLevel(Actor* effect);
 
-void VATS::GetTargetPos(NiPoint3* out)
+void VATS::GetTargetPos(NiPoint3* arPos)
 {
     VATSCameraContext* reference = rCameraContext;
-    out->x = NiPoint3_INFINITY_POINT3;
-    out->y = NiPoint3_INFINITY_POINT3_y;
-    out->z = NiPoint3_INFINITY_POINT3_z;
+    arPos->x = NiPoint3_INFINITY_POINT3;
+    arPos->y = NiPoint3_INFINITY_POINT3_y;
+    arPos->z = NiPoint3_INFINITY_POINT3_z;
 
     if (reference->pCamera != 0) {
         NiPoint3 temp;
         NiPoint3* result = BGSCameraShot_GetTargetPos(reference->pCamera, &temp);
-        *out = *result;
+        *arPos = *result;
     }
 
-    if (NiPoint3_INFINITY_POINT3 != out->x || NiPoint3_INFINITY_POINT3_y != out->y || NiPoint3_INFINITY_POINT3_z != out->z)
+    if (NiPoint3_INFINITY_POINT3 != arPos->x || NiPoint3_INFINITY_POINT3_y != arPos->y || NiPoint3_INFINITY_POINT3_z != arPos->z)
         return;
 
     if (spVATSAttacker != 0) {
@@ -128,9 +128,9 @@ void VATS::GetTargetPos(NiPoint3* out)
         addend.m128_f32[1] = 0.0f;
         addend.m128_f32[2] = offsetDelta;
         __m128 sum = _mm_add_ps(effect->offset, addend);
-        out->x = sum.m128_f32[0];
-        out->y = sum.m128_f32[1];
-        out->z = sum.m128_f32[2];
+        arPos->x = sum.m128_f32[0];
+        arPos->y = sum.m128_f32[1];
+        arPos->z = sum.m128_f32[2];
     }
 }
 }   // namespace ns_VATS_GetTargetPos
@@ -878,7 +878,7 @@ unsigned char GetTimeUntilImpactFrameSec(__int64 arVATSAttacker, __int64 arVATST
     __int64 v1001;
     __int64 v1009;
     __int64 v1010;
-    __int64 v_lh2;
+    __int64 sptarget;
     __int64 v1011;
     __int64 v1012;
     __int64 v1017;
@@ -894,7 +894,7 @@ unsigned char GetTimeUntilImpactFrameSec(__int64 arVATSAttacker, __int64 arVATST
     __int64 v1075;
 
     {
-      char v_lh3;
+      char funused;
       __int64 t4;
       int t6;
       __int64 t14;
@@ -906,15 +906,15 @@ unsigned char GetTimeUntilImpactFrameSec(__int64 arVATSAttacker, __int64 arVATST
           v1001 = (__int64)(*(__int64*)((char*)((__int64)(arVATSTarget))));
           v1009 = (unsigned int)((unsigned int)0);
           v1010 = (__int64)(((unsigned char)(&*(unsigned char*)((char*)(v1001) + 26))[0] == (unsigned char)65) ? v1001 : v1009);
-          v_lh2 = (__int64)(v1010);
+          sptarget = (__int64)(v1010);
           if (v1010 != (__int64)0) {
               t4 = (__int64)((__int64)&*(int*)((char*)(v1010) + 40));
               t6 = (int)_InterlockedIncrement((long*)(t4));
               v1011 = (__int64)((__int64)"KillActor");
               v1012 = (__int64)((__int64)&lframe);
               v1017 = (__int64)BSFixedString_ctor_char((__int64)(v1012), (__int64)(v1011));
-              v1026 = (__int64)((__int64)&v_lh3);
-              v1027 = (__int64)((__int64)&v_lh2);
+              v1026 = (__int64)((__int64)&funused);
+              v1027 = (__int64)((__int64)&sptarget);
               GetTimesForClipFromEventOnActor_NiPointer_Actor((__int64)(v1027), (__int64)(v1017), (__int64)(arHitFrameSec), (__int64)(v1026));
               v1043 = (__int64)((__int64)&lframe);
               v1048 = (int)BSFixedString_dtor((__int64)(v1043));
@@ -936,7 +936,7 @@ unsigned char GetTimeUntilImpactFrameSec(__int64 arVATSAttacker, __int64 arVATST
           v1073 = (float)(*(float*)fVATSCameraAutoMeleeHitTimeSec_uValue_str);
           ((float*)arHitFrameSec)[0] = (float)(v1073);
       } else {
-          v1074 = (__int64)((__int64)&v_lh3);
+          v1074 = (__int64)((__int64)&funused);
           v1075 = (__int64)((__int64)FixedStrings_strHitFrame);
           v1001 = (unsigned char)GetTimesForClipFromEventOnActor_NiPointer_Actor((__int64)(arVATSAttacker), (__int64)(v1075), (__int64)(arHitFrameSec), (__int64)(v1074));
       }
@@ -1041,9 +1041,9 @@ void SpendCriticalCharge()
             PlayerCharacter_SetVATSCriticalCount(pPlayer_2, index - 1);
     }
 
-    float valueSlot = 0.0f;
-    BGSEntryPoint_HandleEntryPoint(0x8a, pPlayer_2, &valueSlot);
-    float value = valueSlot;
+    float fextraCritChance = 0.0f;
+    BGSEntryPoint_HandleEntryPoint(0x8a, pPlayer_2, &fextraCritChance);
+    float value = fextraCritChance;
     if (BSRandom_Float0To1() > value)
         return;
 

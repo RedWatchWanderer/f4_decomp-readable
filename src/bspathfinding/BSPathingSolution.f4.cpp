@@ -308,7 +308,7 @@ public:
 
 // src: PC_PDB_2019 0x1424a3370
 template <>
-uint32_t BSTArray<BSVirtualPathingNode, BSTSmallArrayHeapAllocator<112 >>::Add(const BSVirtualPathingNode& value)
+uint32_t BSTArray<BSVirtualPathingNode, BSTSmallArrayHeapAllocator<112 >>::Add(const BSVirtualPathingNode& aValue)
 {
     ArrayAllocatorFunctor functor;
     functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_112_vftable;
@@ -316,7 +316,7 @@ uint32_t BSTArray<BSVirtualPathingNode, BSTSmallArrayHeapAllocator<112 >>::Add(c
     uint32_t index = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(BSVirtualPathingNode));
     functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
     if (index != 0xFFFFFFFF) {
-        new (static_cast<BSVirtualPathingNode*>(GetData()) + index) BSVirtualPathingNode(value);
+        new (static_cast<BSVirtualPathingNode*>(GetData()) + index) BSVirtualPathingNode(aValue);
     }
     return index;
 }

@@ -149,13 +149,13 @@ bool AddStatPriv(uint32_t aeType, const BSFixedString& astrID, const char* apDis
     }
     if (notFound) {
         Unknown_ContextScope scope(kUnknown_StatContext);
-        MiscStat stat;
-        stat.eType = aeType;
-        stat.iValue = aiValue;
-        stat.strDisplayName = apDisplayName;
-        stat.strID = astrID;
-        stat.bShowIfZero = abShowIfZero;
-        MiscStatsA.Add(stat);
+        MiscStat tobeAdded;
+        tobeAdded.eType = aeType;
+        tobeAdded.iValue = aiValue;
+        tobeAdded.strDisplayName = apDisplayName;
+        tobeAdded.strID = astrID;
+        tobeAdded.bShowIfZero = abShowIfZero;
+        MiscStatsA.Add(tobeAdded);
     }
     return !notFound;
 }

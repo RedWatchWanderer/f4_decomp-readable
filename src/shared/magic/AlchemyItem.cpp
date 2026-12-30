@@ -272,21 +272,21 @@ void AlchemyItem::InitItemImpl()
     }
     MagicItem_InitItemImpl(this);
 
-    uint32_t formID;
+    uint32_t uitempID;
 
     SpellItem* spell = addiction;
-    formID = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(spell));
-    if (formID) {
-        AddCompileIndex(formID, GetFile(-1));
-        spell = dynamic_cast<SpellItem*>(TESForm_GetFormByNumericID(formID));
+    uitempID = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(spell));
+    if (uitempID) {
+        AddCompileIndex(uitempID, GetFile(-1));
+        spell = dynamic_cast<SpellItem*>(TESForm_GetFormByNumericID(uitempID));
     }
     addiction = spell;
 
     BGSSoundDescriptorForm* sound = consumptionSound;
-    formID = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(sound));
-    if (formID) {
-        AddCompileIndex(formID, GetFile(-1));
-        sound = BGSAudio_GetSoundDescriptor_uint(formID);
+    uitempID = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(sound));
+    if (uitempID) {
+        AddCompileIndex(uitempID, GetFile(-1));
+        sound = BGSAudio_GetSoundDescriptor_uint(uitempID);
     }
     consumptionSound = sound;
 }
@@ -338,9 +338,9 @@ struct AlchemyItem {
     int data_iCostOverride;
 };
 
-void AlchemyItem_InitFromChunk(AlchemyItem* a, TESFile* b)
+void AlchemyItem_InitFromChunk(AlchemyItem* a, TESFile* apFile)
 {
-    TESFile_GetChunkDataStructStream_AlchemyItem_Data(b, &a->data_iCostOverride);
+    TESFile_GetChunkDataStructStream_AlchemyItem_Data(apFile, &a->data_iCostOverride);
 }
 }   // namespace ns_AlchemyItem_InitFromChunk
 
@@ -576,15 +576,15 @@ public:
     NameString name;
 };
 
-void AlchemyItem::CopyMagicItemData(AlchemyItem* a_other)
+void AlchemyItem::CopyMagicItemData(AlchemyItem* apCopy)
 {
-    if (a_other && a_other->formType == formType) {
-        data.iCostOverride = a_other->data.iCostOverride;
-        data.iFlags = a_other->data.iFlags;
-        data.pAddictionItem = a_other->data.pAddictionItem;
-        data.fAddictionChance = a_other->data.fAddictionChance;
-        data.pConsumptionSound = a_other->data.pConsumptionSound;
-        BSFixedStringCS_operator_assign(&name, &a_other->name);
+    if (apCopy && apCopy->formType == formType) {
+        data.iCostOverride = apCopy->data.iCostOverride;
+        data.iFlags = apCopy->data.iFlags;
+        data.pAddictionItem = apCopy->data.pAddictionItem;
+        data.fAddictionChance = apCopy->data.fAddictionChance;
+        data.pConsumptionSound = apCopy->data.pConsumptionSound;
+        BSFixedStringCS_operator_assign(&name, &apCopy->name);
     }
 }
 }   // namespace ns_AlchemyItem_CopyMagicItemData
@@ -617,20 +617,20 @@ struct Data {
     void LoadFrom(ScrapStreamer* buf);
 };
 
-void Data::LoadFrom(ScrapStreamer* buf) {
-    uint32_t f1 = 0;
-    uint32_t f2 = 0;
-    uint32_t f3 = 0;
-    uint32_t f4 = 0;
-    buf->Read(&f1, 4);
-    buf->Read(&f2, 4);
-    buf->Read(&f3, 4);
-    buf->Read(&fAddictionChance, 4);
-    buf->Read(&f4, 4);
-    iCostOverride = (int32_t)f1;
-    iFlags = f2;
-    pAddictionItem = f3;
-    pConsumptionSound = f4;
+void Data::LoadFrom(ScrapStreamer* arStreamer) {
+    uint32_t ivalue = 0;
+    uint32_t uivalue = 0;
+    uint32_t uiaddictionItem = 0;
+    uint32_t uiconsumptionSound = 0;
+    arStreamer->Read(&ivalue, 4);
+    arStreamer->Read(&uivalue, 4);
+    arStreamer->Read(&uiaddictionItem, 4);
+    arStreamer->Read(&fAddictionChance, 4);
+    arStreamer->Read(&uiconsumptionSound, 4);
+    iCostOverride = (int32_t)ivalue;
+    iFlags = uivalue;
+    pAddictionItem = uiaddictionItem;
+    pConsumptionSound = uiconsumptionSound;
 }
 }   // namespace ns_AlchemyItem_Data_LoadFrom
 
@@ -683,10 +683,10 @@ enum COMPONENT_ID
 
 // src: reasoned name (the callback table holds one such function per form type; its sibling for furniture is GetComponentsFURN).
 // Returns the component with the given id of an ingestible, or null.
-BaseFormComponent* GetComponentsALCH(TESForm* form, unsigned int componentID)
+BaseFormComponent* GetComponentsALCH(TESForm* apForm, unsigned int auiType)
 {
-    AlchemyItem* const item = static_cast<AlchemyItem*>(form);
-    if (componentID == COMPONENT_ID_CCUS)
+    AlchemyItem* const item = static_cast<AlchemyItem*>(apForm);
+    if (auiType == COMPONENT_ID_CCUS)
         return static_cast<BGSCraftingUseSound*>(item);
     return 0;
 }
@@ -699,10 +699,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool AlchemyItem_lambda_501d91a8_operator_call(const uint32_t& key, void* const& item)
+bool AlchemyItem_lambda_501d91a8_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -715,10 +715,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool AlchemyItem_lambda_6c94efec_operator_call(const uint32_t& key, void* const& item)
+bool AlchemyItem_lambda_6c94efec_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -729,9 +729,9 @@ namespace ns_AlchemyItem_lambda_93f128c3_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool AlchemyItem_lambda_93f128c3_operator_call(void*, void* entry)
+bool AlchemyItem_lambda_93f128c3_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_AlchemyItem_lambda_93f128c3_operator_call
@@ -742,9 +742,9 @@ namespace ns_AlchemyItem_lambda_93f128c3_helper_func_cdecl {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool AlchemyItem_lambda_93f128c3_helper_func_cdecl(void** handle)
+bool AlchemyItem_lambda_93f128c3_helper_func_cdecl(void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_AlchemyItem_lambda_93f128c3_helper_func_cdecl
@@ -756,10 +756,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool AlchemyItem_lambda_b0dcce42_operator_call(void* context, ManagedObject* const& object)
+bool AlchemyItem_lambda_b0dcce42_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -776,10 +776,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool AlchemyItem_lambda_b0dcce42_helper_func_cdecl(ManagedObject* const& object)
+bool AlchemyItem_lambda_b0dcce42_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -794,12 +794,12 @@ namespace ns_TESFile_GetChunkFormID_BGSSoundDescriptorForm {
 extern bool TESFile_GetChunkData_uint(void* stream, void* destination, uint32_t bytes);
 
 // src: reasoned name; reads a 32-bit value and widens it when the stream read succeeds.
-bool ReadWidenedUnsignedValue(void* stream, uint64_t* output)
+bool ReadWidenedUnsignedValue(void* stream, uint64_t* arpFormPtr)
 {
-    uint32_t value = 0;
-    bool result = TESFile_GetChunkData_uint(stream, &value, sizeof(value));
+    uint32_t uiformID = 0;
+    bool result = TESFile_GetChunkData_uint(stream, &uiformID, sizeof(uiformID));
     if (result)
-        *output = value;
+        *arpFormPtr = uiformID;
     return result;
 }
 }   // namespace ns_TESFile_GetChunkFormID_BGSSoundDescriptorForm
@@ -827,15 +827,15 @@ extern TESFile* TESForm_GetFile(TESForm* owner, int index);
 extern void TESForm_AddCompileIndex(uint32_t& id, TESFile* file);
 extern TESForm* TESForm_GetFormByNumericID(uint32_t id);
 
-bool TESForm_InitItemTT_SpellItem_TESForm_DefaultFormIDResolver_SpellItem(FormReference<SpellItem>& reference, uint32_t& id, TESForm* owner)
+bool TESForm_InitItemTT_SpellItem_TESForm_DefaultFormIDResolver_SpellItem(FormReference<SpellItem>& apData, uint32_t& auiID, TESForm* apOwner)
 {
     bool resolved = true;
-    id = reference.id;
-    if (id && owner) {
-        TESForm_AddCompileIndex(id, TESForm_GetFile(owner, -1));
-        TESForm* form = TESForm_GetFormByNumericID(id);
-        reference.form = dynamic_cast<SpellItem*>(form);
-        resolved = reference.form != 0;
+    auiID = apData.id;
+    if (auiID && apOwner) {
+        TESForm_AddCompileIndex(auiID, TESForm_GetFile(apOwner, -1));
+        TESForm* form = TESForm_GetFormByNumericID(auiID);
+        apData.form = dynamic_cast<SpellItem*>(form);
+        resolved = apData.form != 0;
     }
     return resolved;
 }
@@ -1003,14 +1003,14 @@ struct FormRecord {
 };
 extern void BSFixedStringCS_operator_assign(InternedStringStorage* target, const InternedStringStorage* source);
 
-FormRecord* AlchemyItem_Data_operator_assign(FormRecord* target, const FormRecord* source)
+FormRecord* AlchemyItem_Data_operator_assign(FormRecord* target, const FormRecord* aCopy)
 {
-    target->type = source->type;
-    target->flags = source->flags;
-    target->primaryObject = source->primaryObject;
-    target->count = source->count;
-    target->secondaryObject = source->secondaryObject;
-    BSFixedStringCS_operator_assign(&target->name, &source->name);
+    target->type = aCopy->type;
+    target->flags = aCopy->flags;
+    target->primaryObject = aCopy->primaryObject;
+    target->count = aCopy->count;
+    target->secondaryObject = aCopy->secondaryObject;
+    BSFixedStringCS_operator_assign(&target->name, &aCopy->name);
     return target;
 }
 }   // namespace ns_AlchemyItem_Data_operator_assign
@@ -1021,10 +1021,10 @@ class SpellItem : public TESForm {};
 extern TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 
 // src: RTTI for TESForm and SpellItem; looks up a form and checks the requested type.
-SpellItem* LookupSpellItem(void* context, const uint32_t* formID)
+SpellItem* LookupSpellItem(void* context, const uint32_t* auiID)
 {
     (void)context;
-    return dynamic_cast<SpellItem*>(TESForm_GetFormByNumericID(*formID));
+    return dynamic_cast<SpellItem*>(TESForm_GetFormByNumericID(*auiID));
 }
 }   // namespace ns_TESForm_DefaultFormIDResolver_SpellItem_operator_call
 
@@ -1395,10 +1395,10 @@ unsigned int AlchemyItem_GetDataSize(const AlchemyItem*)
 namespace ns_BGSDefaultObjectManager_GetDefaultObject {
 extern void* BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
 // src: reasoned — retrieves a signed-index entry from the registry's pointer table.
-void* GetIndexedRegistryEntry(int32_t index)
+void* GetIndexedRegistryEntry(int32_t aeObject)
 {
     void* registry = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
-    return reinterpret_cast<void**>(static_cast<uint8_t*>(registry) + 0x20)[index];
+    return reinterpret_cast<void**>(static_cast<uint8_t*>(registry) + 0x20)[aeObject];
 }
 }   // namespace ns_BGSDefaultObjectManager_GetDefaultObject
 
@@ -2262,10 +2262,10 @@ struct AlchemyItem;
 
 typedef void* (*AlchemyItemSlot64)(AlchemyItem* self, void* a, void* b, uint32_t c, uint32_t d);
 
-void* TESForm_LoopingActivate(AlchemyItem* self, TESObjectREFR* a, TESObjectREFR* b)
+void* TESForm_LoopingActivate(AlchemyItem* self, TESObjectREFR* apItemActivated, TESObjectREFR* apActionRef)
 {
     void** vtable = *reinterpret_cast<void***>(self);
-    return reinterpret_cast<AlchemyItemSlot64>(vtable[64])(self, a, b, 0, 1);
+    return reinterpret_cast<AlchemyItemSlot64>(vtable[64])(self, apItemActivated, apActionRef, 0, 1);
 }
 }   // namespace ns_TESForm_LoopingActivate
 
@@ -2344,10 +2344,10 @@ namespace ns_BGSDefaultObjectManager_QDefaultObject {
 struct SharedEffectResources;
 
 // src: reasoned name; selects a resource from the indexed pointer table.
-void* GetEffectResourceByIndex(const SharedEffectResources* resources, int32_t index)
+void* GetEffectResourceByIndex(const SharedEffectResources* resources, int32_t aeObject)
 {
     void* const* entries = reinterpret_cast<void* const*>(reinterpret_cast<const uint8_t*>(resources) + 0x20);
-    return entries[index];
+    return entries[aeObject];
 }
 }   // namespace ns_BGSDefaultObjectManager_QDefaultObject
 
@@ -2514,7 +2514,7 @@ struct AlchemyItem {
     void SetAddictionItem(SpellItem* v);
 };
 
-void AlchemyItem::SetAddictionItem(SpellItem* v) { data_pAddictionItem = v; }
+void AlchemyItem::SetAddictionItem(SpellItem* apObject) { data_pAddictionItem = apObject; }
 }   // namespace ns_AlchemyItem_SetAddictionItem
 
 // @f4 0x14006b3a0
@@ -2527,9 +2527,9 @@ struct Data
     void SetAddictionItem(SpellItem* value);
 };
 
-void Data::SetAddictionItem(SpellItem* value)
+void Data::SetAddictionItem(SpellItem* apAddictionItem)
 {
-    pAddictionItem = value;
+    pAddictionItem = apAddictionItem;
 }
 }   // namespace ns_AlchemyItem_Data_SetAddictionItem
 
@@ -2555,7 +2555,7 @@ struct AlchemyItem {
     void SetConsumptionSound(BGSSoundDescriptorForm* v);
 };
 
-void AlchemyItem::SetConsumptionSound(BGSSoundDescriptorForm* v) { data_pConsumptionSound = v; }
+void AlchemyItem::SetConsumptionSound(BGSSoundDescriptorForm* apObject) { data_pConsumptionSound = apObject; }
 }   // namespace ns_AlchemyItem_SetConsumptionSound
 
 // @f4 0x14006b3e0
@@ -2569,8 +2569,8 @@ struct Data {
     void SetConsumptionSound(BGSSoundDescriptorForm* value);
 };
 
-void Data::SetConsumptionSound(BGSSoundDescriptorForm* value) {
-    pConsumptionSound = value;
+void Data::SetConsumptionSound(BGSSoundDescriptorForm* apConsumptionSound) {
+    pConsumptionSound = apConsumptionSound;
 }
 }   // namespace ns_AlchemyItem_Data_SetConsumptionSound
 

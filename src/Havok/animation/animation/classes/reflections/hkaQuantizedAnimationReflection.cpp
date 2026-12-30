@@ -39,9 +39,9 @@ struct Object
 };
 
 
-void cleanupLoadedObjecthkaQuantizedAnimation(Object* apArg1)
+void cleanupLoadedObjecthkaQuantizedAnimation(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkaQuantizedAnimation
 
@@ -67,12 +67,12 @@ struct hkaQuantizedAnimation
 extern unsigned char hkaQuantizedAnimation_vftable[];
 void hkaQuantizedAnimation_handleEndian(hkaQuantizedAnimation*, int);
 
-void* hkaQuantizedAnimation_ctor(hkaQuantizedAnimation* apArg1, int apArg2)
+void* hkaQuantizedAnimation_ctor(hkaQuantizedAnimation* apArg1, int flag)
 {
     apArg1->m0 = hkaQuantizedAnimation_vftable;
-    if (apArg2 != 0)
+    if (flag != 0)
     {
-        hkaQuantizedAnimation_handleEndian(apArg1, apArg2);
+        hkaQuantizedAnimation_handleEndian(apArg1, flag);
     }
     return apArg1;
 }

@@ -67,23 +67,23 @@ static __forceinline float clampWeightToSum(float remaining, float current) {
 // src: PC_PDB_2019 0x14188a490
 void hkbGeneratorOutputUtils::blendInTracks(const hkbGeneratorOutput &outputIn, hkReal weight,
                                             hkbGeneratorOutput &finalOutput, hkReal *trackWeightSums,
-                                            hkReal *sparseTrackWeights, unsigned int clampWeight) {
+                                            hkReal *sparseTrackWeights, unsigned int greedyBlend) {
   const int numTracks = hkMath::min2(outputIn.m_tracks->m_numTracks, finalOutput.m_tracks->m_numTracks);
   const bool additive = numTracks > 2 && (outputIn.m_tracks->m_trackHeaders[2].m_flags & 3);
   for (int i = 3; i < numTracks; i++) {
     if (hasTrack(finalOutput, i) && hasTrack(outputIn, i)) {
       Tracks::ConstTrack trackIn;
-      Tracks::Track trackInOut;
-      trackInOut.m_data = reinterpret_cast<float *>(reinterpret_cast<char *>(finalOutput.m_tracks) +
+      Tracks::Track trackOut;
+      trackOut.m_data = reinterpret_cast<float *>(reinterpret_cast<char *>(finalOutput.m_tracks) +
                                                     finalOutput.m_tracks->m_trackHeaders[i].m_dataOffset);
       trackIn.m_data = reinterpret_cast<float *>(reinterpret_cast<char *>(outputIn.m_tracks) +
                                                  outputIn.m_tracks->m_trackHeaders[i].m_dataOffset);
       trackIn.m_header = &outputIn.m_tracks->m_trackHeaders[i];
-      trackInOut.m_header = &finalOutput.m_tracks->m_trackHeaders[i];
+      trackOut.m_header = &finalOutput.m_tracks->m_trackHeaders[i];
       Tracks::TrackHeader *const inHeader = trackIn.m_header;
-      Tracks::TrackHeader *const outHeader = trackInOut.m_header;
+      Tracks::TrackHeader *const outHeader = trackOut.m_header;
       float *const inData = trackIn.m_data;
-      float *const outData = trackInOut.m_data;
+      float *const outData = trackOut.m_data;
       if (isValid(outputIn, i)) {
         if (i == 3 || i == 4) {
           const int numWords = (inHeader->m_elementSizeBytes * inHeader->m_capacity) >> 2;
@@ -99,7 +99,7 @@ void hkbGeneratorOutputUtils::blendInTracks(const hkbGeneratorOutput &outputIn, 
           }
           outHeader->m_onFraction = inHeader->m_onFraction;
         } else {
-          if (clampWeight) {
+          if (greedyBlend) {
             weight = clampWeightToSum(1.0f - trackWeightSums[i], weight);
           }
           outHeader->m_onFraction += weight * inHeader->m_onFraction;
@@ -107,9 +107,9 @@ void hkbGeneratorOutputUtils::blendInTracks(const hkbGeneratorOutput &outputIn, 
           if (numData > 0) {
             trackWeightSums[i] += weight;
             if (inHeader->flag(2)) {
-              hkbGeneratorOutputUtils_blendInPaletteTrack(trackIn, weight, trackInOut, sparseTrackWeights, false);
+              hkbGeneratorOutputUtils_blendInPaletteTrack(trackIn, weight, trackOut, sparseTrackWeights, false);
             } else if (inHeader->flag(3)) {
-              hkbGeneratorOutputUtils_blendInSparseTrack(trackIn, weight, trackInOut, sparseTrackWeights, false);
+              hkbGeneratorOutputUtils_blendInSparseTrack(trackIn, weight, trackOut, sparseTrackWeights, false);
             } else if (inHeader->m_type == 1) {
               const hkQsTransformf *inPose = reinterpret_cast<const hkQsTransformf *>(inData);
               hkQsTransformf *outPose = reinterpret_cast<hkQsTransformf *>(outData);

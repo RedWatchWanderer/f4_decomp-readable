@@ -99,41 +99,41 @@ extern BSLight *ShadowSceneNode_GetShadowLight(LightManager *, unsigned);
 extern unsigned BSShaderPropertyLightData_CreateActiveLightList(void *, BSLight **, unsigned, LightManager *,
                               bool);
 
-NiPoint3 DrawWorld_GetWorldLightDirForDecal(NiAVObject *object) {
+NiPoint3 DrawWorld_GetWorldLightDirForDecal(NiAVObject *apDecal) {
   NiPoint3 result;
 
   result = NiPoint3_ZERO;
   if (!BSShaderManager_St_bInterior) {
     result = DrawWorld_pShadowSceneNode->sun->light->direction;
   } else {
-    BSLight *lights[8];
+    BSLight *pplights[8];
     unsigned count = 0;
-    NiPoint3 position = object->position;
-    if (object->parent) {
+    NiPoint3 position = apDecal->position;
+    if (apDecal->parent) {
       LightNode *node;
       BSGeometry *geometry =
-          object->parent->methods->asGeometry(object->parent);
+          apDecal->parent->methods->asGeometry(apDecal->parent);
       if (geometry) {
         node = geometry->property->node;
         if (node == BSFadeNode_spNullFadeNode)
           node = 0;
       } else {
         node = static_cast<LightNode *>(
-            object->parent->methods->asNode(object->parent));
+            apDecal->parent->methods->asNode(apDecal->parent));
       }
       if (node)
-        count = BSShaderPropertyLightData_CreateActiveLightList(node->lights, lights, 8, DrawWorld_pShadowSceneNode, false);
-      position = object->parent->position;
+        count = BSShaderPropertyLightData_CreateActiveLightList(node->lights, pplights, 8, DrawWorld_pShadowSceneNode, false);
+      position = apDecal->parent->position;
     } else {
       for (unsigned i = 0; i < DrawWorld_pShadowSceneNode->count && count < 8; ++i) {
         BSLight *light = ShadowSceneNode_GetShadowLight(DrawWorld_pShadowSceneNode, i);
         if (!(light->light->flags & 1))
-          lights[count++] = light;
+          pplights[count++] = light;
       }
     }
     float closest = FLT_MAX;
     for (unsigned i = 0; i < count; ++i) {
-      BSLight *light = lights[i];
+      BSLight *light = pplights[i];
       if (light->methods->isPointLight(light)) {
         NiLight *source = light->light;
         NiPoint3 delta;

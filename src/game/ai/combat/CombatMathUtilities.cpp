@@ -45,9 +45,9 @@ void BSResource_Streamer_RescheduleEntry_NiNode(void* table, RegistryItem* item,
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool CombatMathUtilities_lambda_3917b636_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool CombatMathUtilities_lambda_3917b636_operator_call(const RegistryKey* key, RegistryItem* const& aHandle)
 {
-    RegistryItem* entry = item;
+    RegistryItem* entry = aHandle;
     if (entry) {
         BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB->table, entry, key->id);
     }
@@ -68,10 +68,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool CombatMathUtilities_lambda_4b841932_operator_call(void* context, Entry** item)
+bool CombatMathUtilities_lambda_4b841932_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -317,14 +317,14 @@ struct ShapeCollection {
 };
 
 // Whether any condition (respecting its negate bit) passes for the query.
-bool ShapeCollection::CombatMathUtilities_ShapeCollection_CheckIntersectionAny(Shape* query) {
+bool ShapeCollection::CombatMathUtilities_ShapeCollection_CheckIntersectionAny(Shape* arShape) {
     bool result = false;
     for (uint32_t i = 0; i < ShapeArray_iSize; ++i) {
         if (result) {
             break;
         }
         ConditionEntry* entry = &((capacityAndFlags & 0x80000000) ? reinterpret_cast<ConditionEntry*>(&heap) : heap)[i];
-        bool passed = CombatMathUtilities_pCheckIntersectionFunctionArray[entry->type][query->type](entry, query);
+        bool passed = CombatMathUtilities_pCheckIntersectionFunctionArray[entry->type][arShape->type](entry, arShape);
         result = passed != ((capacityAndFlags & 0x80000000) ? reinterpret_cast<ConditionEntry*>(&heap) : heap)[i].negate;
     }
     return result;
@@ -334,7 +334,7 @@ bool ShapeCollection::CombatMathUtilities_ShapeCollection_CheckIntersectionAny(S
 // @f4 0x1408c4f40
 namespace ns_CombatMathUtilities_CheckIntersection_Line_Box {
 void CombatMathUtilities_CalculateIntersection_Line_Box(void* self, void* arg, float* a, float* b);
-void QueryPair(void* self, void* arg) { float a = 0.0f; float b = 0.0f; CombatMathUtilities_CalculateIntersection_Line_Box(self, arg, &a, &b); }
+void QueryPair(void* arLine, void* arBox) { float fignore1 = 0.0f; float fignore2 = 0.0f; CombatMathUtilities_CalculateIntersection_Line_Box(arLine, arBox, &fignore1, &fignore2); }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_Line_Box
 
 // @f4 0x1408c4fe0
@@ -342,10 +342,10 @@ namespace ns_CombatMathUtilities_CheckIntersection_LineSegment_Sphere {
 float CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoint3(const float* segment, const float* point);  // squared distance from the point to the segment
 
 // src: reasoned name (one instance of a shape-test template). True when the sphere's centre lies within its radius of the segment.
-bool CombatMathUtilities_CheckIntersection_LineSegment_Sphere(const float* segment, SphereShape* sphere)
+bool CombatMathUtilities_CheckIntersection_LineSegment_Sphere(const float* arLineSegment, SphereShape* arSphere)
 {
-    float radius = sphere->radius;
-    return CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoint3(segment, sphere->center) <= radius * radius;
+    float radius = arSphere->radius;
+    return CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoint3(arLineSegment, arSphere->center) <= radius * radius;
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_LineSegment_Sphere
 
@@ -359,10 +359,10 @@ float CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoint3(const fl
 
 // src: reasoned name (one instance of a shape-overlap template). True when the point lies inside the capsule
 // (squared distance to the segment at most the radius squared).
-bool CombatMathUtilities_CheckIntersection_Capsule_Point(CapsuleShape* capsule, PointShape* other)
+bool CombatMathUtilities_CheckIntersection_Capsule_Point(CapsuleShape* arCapsule, PointShape* arPoint)
 {
-    float radius = capsule->radius;
-    return CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoint3(capsule->segment, other->point) <= radius * radius;
+    float radius = arCapsule->radius;
+    return CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoint3(arCapsule->segment, arPoint->point) <= radius * radius;
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_Capsule_Point
 
@@ -371,10 +371,10 @@ namespace ns_CombatMathUtilities_CheckIntersection_Capsule_Sphere {
 float CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoint3(const float* segment, const float* point);  // squared distance from the point to the segment
 
 // src: reasoned name (one instance of a shape-test template). True when the capsule and the sphere overlap.
-bool CombatMathUtilities_CheckIntersection_Capsule_Sphere(CapsuleShape* capsule, SphereShape* sphere)
+bool CombatMathUtilities_CheckIntersection_Capsule_Sphere(CapsuleShape* arCapsule, SphereShape* arSphere)
 {
-    float radius = capsule->radius + sphere->radius;
-    return CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoint3(capsule->segment, sphere->center) <= radius * radius;
+    float radius = arCapsule->radius + arSphere->radius;
+    return CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoint3(arCapsule->segment, arSphere->center) <= radius * radius;
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_Capsule_Sphere
 
@@ -439,30 +439,30 @@ struct Localm38
 
 float CombatMathUtilities_CalculateDistanceSquared_Parallelogram(void*, void*);
 
-unsigned char CombatMathUtilities_CheckIntersection_SweptShape_Capsule(Object* apThis, Capsule* apArg1)
+unsigned char CombatMathUtilities_CheckIntersection_SweptShape_Capsule(Object* arSweptCapsule, Capsule* arCapsule)
 {
-	Localm38 kLocalm38;
-	float v0 = apThis->fc;
-	kLocalm38.f0 = apThis->f8;
-	float f102 = apThis->f10;
-	kLocalm38.f4 = v0;
-	float f142 = apThis->f14;
-	kLocalm38.f8 = f102;
-	float f182 = apThis->f18;
-	kLocalm38.fc = f142;
-	float f1c2 = apThis->f1c;
-	kLocalm38.f10 = f182;
-	float f202 = apThis->f20;
-	kLocalm38.f14 = f1c2;
-	float f282 = apThis->f28;
-	kLocalm38.f18 = f202;
-	float f2c2 = apThis->f2c;
-	kLocalm38.f1c = f282;
-	float f302 = apThis->f30;
-	kLocalm38.f20 = f2c2;
-	kLocalm38.f24 = f302;
-	float r0 = CombatMathUtilities_CalculateDistanceSquared_Parallelogram(&kLocalm38, &apArg1->k4);
-	return ((apThis->f24 + apArg1->f20) * (apThis->f24 + apArg1->f20)) >= r0;
+	Localm38 parallelogram;
+	float v0 = arSweptCapsule->fc;
+	parallelogram.f0 = arSweptCapsule->f8;
+	float f102 = arSweptCapsule->f10;
+	parallelogram.f4 = v0;
+	float f142 = arSweptCapsule->f14;
+	parallelogram.f8 = f102;
+	float f182 = arSweptCapsule->f18;
+	parallelogram.fc = f142;
+	float f1c2 = arSweptCapsule->f1c;
+	parallelogram.f10 = f182;
+	float f202 = arSweptCapsule->f20;
+	parallelogram.f14 = f1c2;
+	float f282 = arSweptCapsule->f28;
+	parallelogram.f18 = f202;
+	float f2c2 = arSweptCapsule->f2c;
+	parallelogram.f1c = f282;
+	float f302 = arSweptCapsule->f30;
+	parallelogram.f20 = f2c2;
+	parallelogram.f24 = f302;
+	float r0 = CombatMathUtilities_CalculateDistanceSquared_Parallelogram(&parallelogram, &arCapsule->k4);
+	return ((arSweptCapsule->f24 + arCapsule->f20) * (arSweptCapsule->f24 + arCapsule->f20)) >= r0;
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Capsule
 
@@ -686,16 +686,16 @@ struct LineSegment {
     float lenSq;
 };
 
-extern "C" float CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoint3(const LineSegment& seg, const NiPoint3& pt) {
-    NiPoint3 diff = pt - seg.start;
-    float dot = seg.delta.Dot(diff);
+extern "C" float CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoint3(const LineSegment& arSegment, const NiPoint3& arPoint) {
+    NiPoint3 diff = arPoint - arSegment.start;
+    float dot = arSegment.delta.Dot(diff);
     if (!(dot > 0.0f)) {
-        return (seg.start - pt).SqrLength();
+        return (arSegment.start - arPoint).SqrLength();
     }
-    if (dot >= seg.lenSq) {
-        return ((seg.start + seg.delta) - pt).SqrLength();
+    if (dot >= arSegment.lenSq) {
+        return ((arSegment.start + arSegment.delta) - arPoint).SqrLength();
     }
-    float distSq = diff.SqrLength() - (dot * dot) / seg.lenSq;
+    float distSq = diff.SqrLength() - (dot * dot) / arSegment.lenSq;
     if (!(distSq > 0.0f)) return 0.0f;
     return distSq;
 }
@@ -744,32 +744,32 @@ struct Box
 };
 
 // The squared distance between this box and the other; zero when they touch or overlap.
-float Box::CombatMathUtilities_CalculateDistanceSquared_AABB(const Box& other) const
+float Box::CombatMathUtilities_CalculateDistanceSquared_AABB(const Box& arAABB2) const
 {
     float total;
     float gapSquared;
-    if (!(max.x >= other.min.x))
+    if (!(max.x >= arAABB2.min.x))
     {
-        float gap = other.min.x - max.x;
+        float gap = arAABB2.min.x - max.x;
         total = gap * gap;
     }
-    else if (min.x > other.max.x)
+    else if (min.x > arAABB2.max.x)
     {
-        float gap = min.x - other.max.x;
+        float gap = min.x - arAABB2.max.x;
         total = gap * gap;
     }
     else
     {
         total = 0.0f;
     }
-    if (!(max.y >= other.min.y))
+    if (!(max.y >= arAABB2.min.y))
     {
-        float gap = other.min.y - max.y;
+        float gap = arAABB2.min.y - max.y;
         gapSquared = gap * gap;
     }
-    else if (min.y > other.max.y)
+    else if (min.y > arAABB2.max.y)
     {
-        float gap = min.y - other.max.y;
+        float gap = min.y - arAABB2.max.y;
         gapSquared = gap * gap;
     }
     else
@@ -777,14 +777,14 @@ float Box::CombatMathUtilities_CalculateDistanceSquared_AABB(const Box& other) c
         gapSquared = 0.0f;
     }
     total += gapSquared;
-    if (!(max.z >= other.min.z))
+    if (!(max.z >= arAABB2.min.z))
     {
-        float gap = other.min.z - max.z;
+        float gap = arAABB2.min.z - max.z;
         gapSquared = gap * gap;
     }
-    else if (min.z > other.max.z)
+    else if (min.z > arAABB2.max.z)
     {
-        float gap = min.z - other.max.z;
+        float gap = min.z - arAABB2.max.z;
         gapSquared = gap * gap;
     }
     else
@@ -957,11 +957,11 @@ public:
 	float CombatMathUtilities_CalculateDistanceSquared_Triangle(const NiPoint3& a_point);
 };
 
-float Triangle::CombatMathUtilities_CalculateDistanceSquared_Triangle(const NiPoint3& a_point)
+float Triangle::CombatMathUtilities_CalculateDistanceSquared_Triangle(const NiPoint3& arPoint)
 {
-	NiPoint3 position;
-	CombatMathUtilities_CalculateClosestPoint_Triangle(a_point, position);
-	return (position - a_point).SqrLength();
+	NiPoint3 closestPoint;
+	CombatMathUtilities_CalculateClosestPoint_Triangle(arPoint, closestPoint);
+	return (closestPoint - arPoint).SqrLength();
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistanceSquared_Triangle
 
@@ -1023,11 +1023,11 @@ struct Line
 
     bool CombatMathUtilities_CalculateIntersection_Line_Plane(const Plane* plane, float* t) const;
 };
-bool Line::CombatMathUtilities_CalculateIntersection_Line_Plane(const Plane* plane, float* t) const
+bool Line::CombatMathUtilities_CalculateIntersection_Line_Plane(const Plane* arPlane, float* arfIntersection) const
 {
-    float denom = plane->normal.Dot(dir);
+    float denom = arPlane->normal.Dot(dir);
     if ((denom < 0.0f ? -denom : denom) > 0.0f) {
-        *t = -((plane->normal.Dot(Start) - plane->d) / denom);
+        *arfIntersection = -((arPlane->normal.Dot(Start) - arPlane->d) / denom);
         return true;
     }
     return false;
@@ -1052,13 +1052,13 @@ struct LineSegment
 
     bool CombatMathUtilities_CalculateIntersection_LineSegment_Plane(const Plane* plane, float* t) const;
 };
-bool LineSegment::CombatMathUtilities_CalculateIntersection_LineSegment_Plane(const Plane* plane, float* t) const
+bool LineSegment::CombatMathUtilities_CalculateIntersection_LineSegment_Plane(const Plane* arPlane, float* arfIntersection) const
 {
-    float denom = plane->normal.Dot(dir);
+    float denom = arPlane->normal.Dot(dir);
     if ((denom < 0.0f ? -denom : denom) > 0.0f) {
-        float hit = -((plane->normal.Dot(Start) - plane->d) / denom);
+        float hit = -((arPlane->normal.Dot(Start) - arPlane->d) / denom);
         if (!(hit >= 1.0f)) {
-            *t = hit;
+            *arfIntersection = hit;
             return true;
         }
     }
@@ -1079,18 +1079,18 @@ struct Segment {
 };
 
 // Finds the point of the segment closest to the given point.
-void Segment::CombatMathUtilities_CalculateClosestPoint_LineSegment(const NiPoint3& point, NiPoint3& closest) const
+void Segment::CombatMathUtilities_CalculateClosestPoint_LineSegment(const NiPoint3& arPoint, NiPoint3& arClosestPoint) const
 {
-    float t = direction.Dot(point - start);
+    float t = direction.Dot(arPoint - start);
     if (!(t > 0.0f)) {
-        closest.x = start.x;
-        closest.y = start.y;
-        closest.z = start.z;
+        arClosestPoint.x = start.x;
+        arClosestPoint.y = start.y;
+        arClosestPoint.z = start.z;
     }
     else if (t >= lengthSquared)
-        closest = start + direction;
+        arClosestPoint = start + direction;
     else
-        closest = start + direction * (t / lengthSquared);
+        arClosestPoint = start + direction * (t / lengthSquared);
 }
 }   // namespace ns_CombatMathUtilities_CalculateClosestPoint_LineSegment
 
@@ -1516,11 +1516,11 @@ public:
 extern void BGSSaveGameBuffer_SaveVariableSizedValue(void* writer, uint32_t value);
 extern void CombatMathUtilities_Save_Shape(void* writer, Entry* entry);
 
-void CombatMathUtilities_Save_ShapeCollection(BGSSaveGameBuffer* writer, ShapeCollection* list) {
-    BGSSaveGameBuffer_SaveVariableSizedValue(writer, list->count);
-    for (uint32_t index = 0; index < list->count; index++) {
-        Entry* entry = list->Get(index);
-        CombatMathUtilities_Save_Shape(writer, entry);
+void CombatMathUtilities_Save_ShapeCollection(BGSSaveGameBuffer* apSaveGameBuffer, ShapeCollection* arShapeCollection) {
+    BGSSaveGameBuffer_SaveVariableSizedValue(apSaveGameBuffer, arShapeCollection->count);
+    for (uint32_t index = 0; index < arShapeCollection->count; index++) {
+        Entry* entry = arShapeCollection->Get(index);
+        CombatMathUtilities_Save_Shape(apSaveGameBuffer, entry);
     }
 }
 }   // namespace ns_CombatMathUtilities_Save_ShapeCollection
@@ -1739,16 +1739,16 @@ struct Simplex : SimplexStorage, BSTArrayBase {
 
 extern void BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_48_Remove(Simplex* simplex, unsigned first, unsigned count);
 
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3& direction)
+bool CombatMathUtilities_UpdateSimplex(Simplex* arSimplex, NiPoint3& arDirection)
 {
     bool containsOrigin = false;
-    const NiPoint3 a = (*simplex)[simplex->size - 1];
+    const NiPoint3 a = (*arSimplex)[arSimplex->size - 1];
     const NiPoint3 ao = -a;
 
-    if (simplex->size == 4) {
-        const NiPoint3& b = (*simplex)[2];
-        const NiPoint3& c = (*simplex)[1];
-        const NiPoint3& d = (*simplex)[0];
+    if (arSimplex->size == 4) {
+        const NiPoint3& b = (*arSimplex)[2];
+        const NiPoint3& c = (*arSimplex)[1];
+        const NiPoint3& d = (*arSimplex)[0];
         const NiPoint3 ab = b - a;
         const NiPoint3 ac = c - a;
         const NiPoint3 ad = d - a;
@@ -1763,62 +1763,62 @@ bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3& direction)
         if (!outsideABC && !outsideACD && !outsideADB) {
             containsOrigin = true;
         } else if (outsideABC) {
-            BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_48_Remove(simplex, 0, 1);
-            direction = abc;
-            containsOrigin = CombatMathUtilities_UpdateSimplex(simplex, direction);
+            BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_48_Remove(arSimplex, 0, 1);
+            arDirection = abc;
+            containsOrigin = CombatMathUtilities_UpdateSimplex(arSimplex, arDirection);
         } else if (outsideACD) {
-            BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_48_Remove(simplex, 2, 1);
-            direction = acd;
-            containsOrigin = CombatMathUtilities_UpdateSimplex(simplex, direction);
+            BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_48_Remove(arSimplex, 2, 1);
+            arDirection = acd;
+            containsOrigin = CombatMathUtilities_UpdateSimplex(arSimplex, arDirection);
         } else if (outsideADB) {
-            BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_48_Remove(simplex, 1, 1);
-            direction = adb;
-            containsOrigin = CombatMathUtilities_UpdateSimplex(simplex, direction);
+            BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_48_Remove(arSimplex, 1, 1);
+            arDirection = adb;
+            containsOrigin = CombatMathUtilities_UpdateSimplex(arSimplex, arDirection);
         }
-    } else if (simplex->size == 3) {
-        const NiPoint3& b = (*simplex)[1];
-        const NiPoint3& c = (*simplex)[0];
+    } else if (arSimplex->size == 3) {
+        const NiPoint3& b = (*arSimplex)[1];
+        const NiPoint3& c = (*arSimplex)[0];
         const NiPoint3 ab = b - a;
         const NiPoint3 ac = c - a;
         const NiPoint3 abc = ab.Cross(ac);
 
         if (abc.Cross(ac).Dot(ao) > 0.0f) {
             if (ac.Dot(ao) > 0.0f) {
-                BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_48_Remove(simplex, 1, 1);
-                direction = ac.Cross(ao).Cross(ac);
+                BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_48_Remove(arSimplex, 1, 1);
+                arDirection = ac.Cross(ao).Cross(ac);
             } else if (ab.Dot(ao) > 0.0f) {
-                BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_48_Remove(simplex, 0, 1);
-                direction = ab.Cross(ao).Cross(ab);
+                BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_48_Remove(arSimplex, 0, 1);
+                arDirection = ab.Cross(ao).Cross(ab);
             } else {
-                BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_48_Remove(simplex, 0, 2);
-                direction = ao;
+                BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_48_Remove(arSimplex, 0, 2);
+                arDirection = ao;
             }
         } else if (ab.Cross(abc).Dot(ao) > 0.0f) {
             if (ab.Dot(ao) > 0.0f) {
-                BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_48_Remove(simplex, 0, 1);
-                direction = ab.Cross(ao).Cross(ab);
+                BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_48_Remove(arSimplex, 0, 1);
+                arDirection = ab.Cross(ao).Cross(ab);
             } else {
-                BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_48_Remove(simplex, 0, 2);
-                direction = ao;
+                BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_48_Remove(arSimplex, 0, 2);
+                arDirection = ao;
             }
         } else if (abc.Dot(ao) > 0.0f) {
-            direction = abc;
+            arDirection = abc;
         } else {
-            NiPoint3& first = (*simplex)[1];
-            NiPoint3& second = (*simplex)[0];
+            NiPoint3& first = (*arSimplex)[1];
+            NiPoint3& second = (*arSimplex)[0];
             NiPoint3 temp;
             temp = first;
             first = second;
             second = temp;
-            direction = -abc;
+            arDirection = -abc;
         }
     } else {
-        const NiPoint3 ab = (*simplex)[0] - a;
+        const NiPoint3 ab = (*arSimplex)[0] - a;
         if (ab.Dot(ao) > 0.0f) {
-            direction = ab.Cross(ao).Cross(ab);
+            arDirection = ab.Cross(ao).Cross(ab);
         } else {
-            BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_48_Remove(simplex, 0, 1);
-            direction = ao;
+            BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_48_Remove(arSimplex, 0, 1);
+            arDirection = ao;
         }
     }
     return containsOrigin;
@@ -1833,9 +1833,9 @@ struct GenericShape {
     uint16_t unk00;
 };
 
-bool CombatMathUtilities_CheckShapeID(GenericShape* obj, uint16_t candidate)
+bool CombatMathUtilities_CheckShapeID(GenericShape* arShape, uint16_t ausShapeID)
 {
-    return obj->unk00 == candidate;
+    return arShape->unk00 == ausShapeID;
 }
 }   // namespace ns_CombatMathUtilities_CheckShapeID
 
@@ -2099,9 +2099,9 @@ void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, Registr
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool CombatMathUtilities_lambda_4977c004_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool CombatMathUtilities_lambda_4977c004_operator_call(const RegistryKey* key, RegistryItem* const& aHandle)
 {
-    RegistryItem* entry = item;
+    RegistryItem* entry = aHandle;
     if (entry) {
         BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->table, entry, key->id);
     }
@@ -2119,9 +2119,9 @@ void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, Registry
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool CombatMathUtilities_lambda_84724882_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool CombatMathUtilities_lambda_84724882_operator_call(const RegistryKey* key, RegistryItem* const& aHandle)
 {
-    RegistryItem* entry = item;
+    RegistryItem* entry = aHandle;
     if (entry) {
         BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->table, entry, key->id);
     }
@@ -2134,9 +2134,9 @@ namespace ns_CombatMathUtilities_lambda_52645c70_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool CombatMathUtilities_lambda_52645c70_operator_call(void*, void* entry)
+bool CombatMathUtilities_lambda_52645c70_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_CombatMathUtilities_lambda_52645c70_operator_call
@@ -2164,10 +2164,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool CombatMathUtilities_lambda_026cca66_operator_call(void* context, Entry** item)
+bool CombatMathUtilities_lambda_026cca66_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -2185,10 +2185,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool CombatMathUtilities_lambda_026cca66_helper_func_cdecl(ManagedObject* const& object)
+bool CombatMathUtilities_lambda_026cca66_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -2290,9 +2290,9 @@ struct GenericShape {
 };
 
 // Copies 0x24 bytes from the source into the record (one instance of a block-copy helper) and returns this.
-GenericShape* GenericShape::CombatMathUtilities_GenericShape_ctor_SweptShape_Sphere(const void* source)
+GenericShape* GenericShape::CombatMathUtilities_GenericShape_ctor_SweptShape_Sphere(const void* arShape)
 {
-    memcpy_s(this, 0xa0, source, 0x24);
+    memcpy_s(this, 0xa0, arShape, 0x24);
     return this;
 }
 }   // namespace ns_CombatMathUtilities_GenericShape_ctor_SweptShape_Sphere
@@ -2322,9 +2322,9 @@ struct GenericShape {
 };
 
 // Copies 0x24 bytes from the source into the record (one instance of a block-copy helper) and returns this.
-GenericShape* GenericShape::CombatMathUtilities_GenericShape_ctor_Capsule(const void* source)
+GenericShape* GenericShape::CombatMathUtilities_GenericShape_ctor_Capsule(const void* arShape)
 {
-    memcpy_s(this, 0xa0, source, 0x24);
+    memcpy_s(this, 0xa0, arShape, 0x24);
     return this;
 }
 }   // namespace ns_CombatMathUtilities_GenericShape_ctor_Capsule
@@ -2404,9 +2404,9 @@ namespace CombatMathUtilities {
 // src: reasoned name (the shape table's line entry; for HalfSpace the table holds CalculateIntersection)
 // Without a version of its own a shape goes through the table again.
 template <class ShapeT>
-bool CalculateIntersection(const Line& line, const Shape& shape, float& entry, float& exit)
+bool CalculateIntersection(const Line& arLine, const Shape& arShape, float& arfIntersection1, float& arfIntersection2)
 {
-    return CombatMathUtilities_pShapeDataArray[shape.type].calculateLineIntersection(line, shape, entry, exit);
+    return CombatMathUtilities_pShapeDataArray[arShape.type].calculateLineIntersection(arLine, arShape, arfIntersection1, arfIntersection2);
 }
 
 template bool CalculateIntersection<SweptShape<SweptShape<AABB> >>(const Line& line, const Shape& shape, float& entry, float& exit);
@@ -2424,9 +2424,9 @@ struct DispatchEntry { DispatchHandler handlers[8]; };
 extern DispatchEntry* CombatMathUtilities_pShapeDataArray;
 #endif
 
-void CombatMathUtilities_CalculateLineIntersection_SweptShape_Box(void* context, const DispatchKey* key, void* input, void* output)
+void CombatMathUtilities_CalculateLineIntersection_SweptShape_Box(void* arLine, const DispatchKey* arShape, void* arfIntersection1, void* arfIntersection2)
 {
-    CombatMathUtilities_pShapeDataArray[key->kind].handlers[3](context, key, input, output);
+    CombatMathUtilities_pShapeDataArray[arShape->kind].handlers[3](arLine, arShape, arfIntersection1, arfIntersection2);
 }
 }   // namespace ns_CombatMathUtilities_CalculateLineIntersection_SweptShape_Box
 #pragma pop_macro("DISPATCH_TABLE_145A5CF48")
@@ -2441,9 +2441,9 @@ struct DispatchEntry { DispatchHandler handlers[8]; };
 extern DispatchEntry* CombatMathUtilities_pShapeDataArray;
 #endif
 
-void CombatMathUtilities_CalculateLineIntersection_SweptShape_Capsule(void* context, const DispatchKey* key, void* input, void* output)
+void CombatMathUtilities_CalculateLineIntersection_SweptShape_Capsule(void* arLine, const DispatchKey* arShape, void* arfIntersection1, void* arfIntersection2)
 {
-    CombatMathUtilities_pShapeDataArray[key->kind].handlers[3](context, key, input, output);
+    CombatMathUtilities_pShapeDataArray[arShape->kind].handlers[3](arLine, arShape, arfIntersection1, arfIntersection2);
 }
 }   // namespace ns_CombatMathUtilities_CalculateLineIntersection_SweptShape_Capsule
 #pragma pop_macro("DISPATCH_TABLE_145A5CF48")
@@ -2458,9 +2458,9 @@ struct DispatchEntry { DispatchHandler handlers[8]; };
 extern DispatchEntry* CombatMathUtilities_pShapeDataArray;
 #endif
 
-void CombatMathUtilities_CalculateLineIntersection_SweptShape_Cone(void* context, const DispatchKey* key, void* input, void* output)
+void CombatMathUtilities_CalculateLineIntersection_SweptShape_Cone(void* arLine, const DispatchKey* arShape, void* arfIntersection1, void* arfIntersection2)
 {
-    CombatMathUtilities_pShapeDataArray[key->kind].handlers[3](context, key, input, output);
+    CombatMathUtilities_pShapeDataArray[arShape->kind].handlers[3](arLine, arShape, arfIntersection1, arfIntersection2);
 }
 }   // namespace ns_CombatMathUtilities_CalculateLineIntersection_SweptShape_Cone
 #pragma pop_macro("DISPATCH_TABLE_145A5CF48")
@@ -2475,9 +2475,9 @@ struct DispatchEntry { DispatchHandler handlers[8]; };
 extern DispatchEntry* CombatMathUtilities_pShapeDataArray;
 #endif
 
-void CombatMathUtilities_CalculateLineIntersection_SweptShape_HalfSpace(void* context, const DispatchKey* key, void* input, void* output)
+void CombatMathUtilities_CalculateLineIntersection_SweptShape_HalfSpace(void* arLine, const DispatchKey* arShape, void* arfIntersection1, void* arfIntersection2)
 {
-    CombatMathUtilities_pShapeDataArray[key->kind].handlers[3](context, key, input, output);
+    CombatMathUtilities_pShapeDataArray[arShape->kind].handlers[3](arLine, arShape, arfIntersection1, arfIntersection2);
 }
 }   // namespace ns_CombatMathUtilities_CalculateLineIntersection_SweptShape_HalfSpace
 #pragma pop_macro("DISPATCH_TABLE_145A5CF48")
@@ -2492,9 +2492,9 @@ struct DispatchEntry { DispatchHandler handlers[8]; };
 extern DispatchEntry* CombatMathUtilities_pShapeDataArray;
 #endif
 
-void CombatMathUtilities_CalculateLineIntersection_SweptShape_Point(void* context, const DispatchKey* key, void* input, void* output)
+void CombatMathUtilities_CalculateLineIntersection_SweptShape_Point(void* arLine, const DispatchKey* arShape, void* arfIntersection1, void* arfIntersection2)
 {
-    CombatMathUtilities_pShapeDataArray[key->kind].handlers[3](context, key, input, output);
+    CombatMathUtilities_pShapeDataArray[arShape->kind].handlers[3](arLine, arShape, arfIntersection1, arfIntersection2);
 }
 }   // namespace ns_CombatMathUtilities_CalculateLineIntersection_SweptShape_Point
 #pragma pop_macro("DISPATCH_TABLE_145A5CF48")
@@ -2509,9 +2509,9 @@ struct DispatchEntry { DispatchHandler handlers[8]; };
 extern DispatchEntry* CombatMathUtilities_pShapeDataArray;
 #endif
 
-void CombatMathUtilities_CalculateLineIntersection_SweptShape_Sphere(void* context, const DispatchKey* key, void* input, void* output)
+void CombatMathUtilities_CalculateLineIntersection_SweptShape_Sphere(void* arLine, const DispatchKey* arShape, void* arfIntersection1, void* arfIntersection2)
 {
-    CombatMathUtilities_pShapeDataArray[key->kind].handlers[3](context, key, input, output);
+    CombatMathUtilities_pShapeDataArray[arShape->kind].handlers[3](arLine, arShape, arfIntersection1, arfIntersection2);
 }
 }   // namespace ns_CombatMathUtilities_CalculateLineIntersection_SweptShape_Sphere
 #pragma pop_macro("DISPATCH_TABLE_145A5CF48")
@@ -2526,9 +2526,9 @@ struct DispatchEntry { DispatchHandler handlers[8]; };
 extern DispatchEntry* CombatMathUtilities_pShapeDataArray;
 #endif
 
-void CombatMathUtilities_CalculateLineIntersection_SweptShape_AABB_2(void* context, const DispatchKey* key, void* input, void* output)
+void CombatMathUtilities_CalculateLineIntersection_SweptShape_AABB_2(void* arLine, const DispatchKey* arShape, void* arfIntersection1, void* arfIntersection2)
 {
-    CombatMathUtilities_pShapeDataArray[key->kind].handlers[3](context, key, input, output);
+    CombatMathUtilities_pShapeDataArray[arShape->kind].handlers[3](arLine, arShape, arfIntersection1, arfIntersection2);
 }
 }   // namespace ns_CombatMathUtilities_CalculateLineIntersection_SweptShape_AABB_2
 #pragma pop_macro("DISPATCH_TABLE_145A5CF48")
@@ -2543,9 +2543,9 @@ struct DispatchEntry { DispatchHandler handlers[8]; };
 extern DispatchEntry* CombatMathUtilities_pShapeDataArray;
 #endif
 
-void CombatMathUtilities_CalculateLineIntersection_SweptShape_Box_2(void* context, const DispatchKey* key, void* input, void* output)
+void CombatMathUtilities_CalculateLineIntersection_SweptShape_Box_2(void* arLine, const DispatchKey* arShape, void* arfIntersection1, void* arfIntersection2)
 {
-    CombatMathUtilities_pShapeDataArray[key->kind].handlers[3](context, key, input, output);
+    CombatMathUtilities_pShapeDataArray[arShape->kind].handlers[3](arLine, arShape, arfIntersection1, arfIntersection2);
 }
 }   // namespace ns_CombatMathUtilities_CalculateLineIntersection_SweptShape_Box_2
 #pragma pop_macro("DISPATCH_TABLE_145A5CF48")
@@ -2560,9 +2560,9 @@ struct DispatchEntry { DispatchHandler handlers[8]; };
 extern DispatchEntry* CombatMathUtilities_pShapeDataArray;
 #endif
 
-void CombatMathUtilities_CalculateLineIntersection_SweptShape_Capsule_2(void* context, const DispatchKey* key, void* input, void* output)
+void CombatMathUtilities_CalculateLineIntersection_SweptShape_Capsule_2(void* arLine, const DispatchKey* arShape, void* arfIntersection1, void* arfIntersection2)
 {
-    CombatMathUtilities_pShapeDataArray[key->kind].handlers[3](context, key, input, output);
+    CombatMathUtilities_pShapeDataArray[arShape->kind].handlers[3](arLine, arShape, arfIntersection1, arfIntersection2);
 }
 }   // namespace ns_CombatMathUtilities_CalculateLineIntersection_SweptShape_Capsule_2
 #pragma pop_macro("DISPATCH_TABLE_145A5CF48")
@@ -2577,9 +2577,9 @@ struct DispatchEntry { DispatchHandler handlers[8]; };
 extern DispatchEntry* CombatMathUtilities_pShapeDataArray;
 #endif
 
-void CombatMathUtilities_CalculateLineIntersection_SweptShape_Cone_2(void* context, const DispatchKey* key, void* input, void* output)
+void CombatMathUtilities_CalculateLineIntersection_SweptShape_Cone_2(void* arLine, const DispatchKey* arShape, void* arfIntersection1, void* arfIntersection2)
 {
-    CombatMathUtilities_pShapeDataArray[key->kind].handlers[3](context, key, input, output);
+    CombatMathUtilities_pShapeDataArray[arShape->kind].handlers[3](arLine, arShape, arfIntersection1, arfIntersection2);
 }
 }   // namespace ns_CombatMathUtilities_CalculateLineIntersection_SweptShape_Cone_2
 #pragma pop_macro("DISPATCH_TABLE_145A5CF48")
@@ -2594,9 +2594,9 @@ struct DispatchEntry { DispatchHandler handlers[8]; };
 extern DispatchEntry* CombatMathUtilities_pShapeDataArray;
 #endif
 
-void CombatMathUtilities_CalculateLineIntersection_SweptShape_HalfSpace_2(void* context, const DispatchKey* key, void* input, void* output)
+void CombatMathUtilities_CalculateLineIntersection_SweptShape_HalfSpace_2(void* arLine, const DispatchKey* arShape, void* arfIntersection1, void* arfIntersection2)
 {
-    CombatMathUtilities_pShapeDataArray[key->kind].handlers[3](context, key, input, output);
+    CombatMathUtilities_pShapeDataArray[arShape->kind].handlers[3](arLine, arShape, arfIntersection1, arfIntersection2);
 }
 }   // namespace ns_CombatMathUtilities_CalculateLineIntersection_SweptShape_HalfSpace_2
 #pragma pop_macro("DISPATCH_TABLE_145A5CF48")
@@ -2611,9 +2611,9 @@ struct DispatchEntry { DispatchHandler handlers[8]; };
 extern DispatchEntry* CombatMathUtilities_pShapeDataArray;
 #endif
 
-void CombatMathUtilities_CalculateLineIntersection_SweptShape_Point_2(void* context, const DispatchKey* key, void* input, void* output)
+void CombatMathUtilities_CalculateLineIntersection_SweptShape_Point_2(void* arLine, const DispatchKey* arShape, void* arfIntersection1, void* arfIntersection2)
 {
-    CombatMathUtilities_pShapeDataArray[key->kind].handlers[3](context, key, input, output);
+    CombatMathUtilities_pShapeDataArray[arShape->kind].handlers[3](arLine, arShape, arfIntersection1, arfIntersection2);
 }
 }   // namespace ns_CombatMathUtilities_CalculateLineIntersection_SweptShape_Point_2
 #pragma pop_macro("DISPATCH_TABLE_145A5CF48")
@@ -2628,9 +2628,9 @@ struct DispatchEntry { DispatchHandler handlers[8]; };
 extern DispatchEntry* CombatMathUtilities_pShapeDataArray;
 #endif
 
-void CombatMathUtilities_CalculateLineIntersection_SweptShape_Sphere_2(void* context, const DispatchKey* key, void* input, void* output)
+void CombatMathUtilities_CalculateLineIntersection_SweptShape_Sphere_2(void* arLine, const DispatchKey* arShape, void* arfIntersection1, void* arfIntersection2)
 {
-    CombatMathUtilities_pShapeDataArray[key->kind].handlers[3](context, key, input, output);
+    CombatMathUtilities_pShapeDataArray[arShape->kind].handlers[3](arLine, arShape, arfIntersection1, arfIntersection2);
 }
 }   // namespace ns_CombatMathUtilities_CalculateLineIntersection_SweptShape_Sphere_2
 #pragma pop_macro("DISPATCH_TABLE_145A5CF48")
@@ -2701,9 +2701,9 @@ struct DispatchEntry { DispatchHandler handlers[8]; };
 extern DispatchEntry* CombatMathUtilities_pShapeDataArray;
 #endif
 
-void CombatMathUtilities_CalculateLineIntersection_Capsule(void* context, const DispatchKey* key, void* input, void* output)
+void CombatMathUtilities_CalculateLineIntersection_Capsule(void* arLine, const DispatchKey* arShape, void* arfIntersection1, void* arfIntersection2)
 {
-    CombatMathUtilities_pShapeDataArray[key->kind].handlers[3](context, key, input, output);
+    CombatMathUtilities_pShapeDataArray[arShape->kind].handlers[3](arLine, arShape, arfIntersection1, arfIntersection2);
 }
 }   // namespace ns_CombatMathUtilities_CalculateLineIntersection_Capsule
 #pragma pop_macro("DISPATCH_TABLE_145A5CF48")
@@ -2718,9 +2718,9 @@ struct DispatchEntry { DispatchHandler handlers[8]; };
 extern DispatchEntry* CombatMathUtilities_pShapeDataArray;
 #endif
 
-void CombatMathUtilities_CalculateLineIntersection_CombatMathUtilities_Cone(void* context, const DispatchKey* key, void* input, void* output)
+void CombatMathUtilities_CalculateLineIntersection_CombatMathUtilities_Cone(void* arLine, const DispatchKey* arShape, void* arfIntersection1, void* arfIntersection2)
 {
-    CombatMathUtilities_pShapeDataArray[key->kind].handlers[3](context, key, input, output);
+    CombatMathUtilities_pShapeDataArray[arShape->kind].handlers[3](arLine, arShape, arfIntersection1, arfIntersection2);
 }
 }   // namespace ns_CombatMathUtilities_CalculateLineIntersection_CombatMathUtilities_Cone
 #pragma pop_macro("DISPATCH_TABLE_145A5CF48")
@@ -2745,9 +2745,9 @@ struct DispatchEntry { DispatchHandler handlers[8]; };
 extern DispatchEntry* CombatMathUtilities_pShapeDataArray;
 #endif
 
-void CombatMathUtilities_CalculateLineIntersection_CombatMathUtilities_Point(void* context, const DispatchKey* key, void* input, void* output)
+void CombatMathUtilities_CalculateLineIntersection_CombatMathUtilities_Point(void* arLine, const DispatchKey* arShape, void* arfIntersection1, void* arfIntersection2)
 {
-    CombatMathUtilities_pShapeDataArray[key->kind].handlers[3](context, key, input, output);
+    CombatMathUtilities_pShapeDataArray[arShape->kind].handlers[3](arLine, arShape, arfIntersection1, arfIntersection2);
 }
 }   // namespace ns_CombatMathUtilities_CalculateLineIntersection_CombatMathUtilities_Point
 #pragma pop_macro("DISPATCH_TABLE_145A5CF48")
@@ -2772,9 +2772,9 @@ struct DispatchEntry { DispatchHandler handlers[8]; };
 extern DispatchEntry* CombatMathUtilities_pShapeDataArray;
 #endif
 
-void CombatMathUtilities_CalculateSegmentIntersection_SweptShape_AABB(void* context, const DispatchKey* key, void* input, void* output)
+void CombatMathUtilities_CalculateSegmentIntersection_SweptShape_AABB(void* arSegment, const DispatchKey* arShape, void* arfIntersection1, void* arfIntersection2)
 {
-    CombatMathUtilities_pShapeDataArray[key->kind].handlers[4](context, key, input, output);
+    CombatMathUtilities_pShapeDataArray[arShape->kind].handlers[4](arSegment, arShape, arfIntersection1, arfIntersection2);
 }
 }   // namespace ns_CombatMathUtilities_CalculateSegmentIntersection_SweptShape_AABB
 #pragma pop_macro("DISPATCH_TABLE_145A5CF48")
@@ -2789,9 +2789,9 @@ struct DispatchEntry { DispatchHandler handlers[8]; };
 extern DispatchEntry* CombatMathUtilities_pShapeDataArray;
 #endif
 
-void CombatMathUtilities_CalculateSegmentIntersection_SweptShape_Box(void* context, const DispatchKey* key, void* input, void* output)
+void CombatMathUtilities_CalculateSegmentIntersection_SweptShape_Box(void* arSegment, const DispatchKey* arShape, void* arfIntersection1, void* arfIntersection2)
 {
-    CombatMathUtilities_pShapeDataArray[key->kind].handlers[4](context, key, input, output);
+    CombatMathUtilities_pShapeDataArray[arShape->kind].handlers[4](arSegment, arShape, arfIntersection1, arfIntersection2);
 }
 }   // namespace ns_CombatMathUtilities_CalculateSegmentIntersection_SweptShape_Box
 #pragma pop_macro("DISPATCH_TABLE_145A5CF48")
@@ -2806,9 +2806,9 @@ struct DispatchEntry { DispatchHandler handlers[8]; };
 extern DispatchEntry* CombatMathUtilities_pShapeDataArray;
 #endif
 
-void CombatMathUtilities_CalculateSegmentIntersection_SweptShape_Capsule(void* context, const DispatchKey* key, void* input, void* output)
+void CombatMathUtilities_CalculateSegmentIntersection_SweptShape_Capsule(void* arSegment, const DispatchKey* arShape, void* arfIntersection1, void* arfIntersection2)
 {
-    CombatMathUtilities_pShapeDataArray[key->kind].handlers[4](context, key, input, output);
+    CombatMathUtilities_pShapeDataArray[arShape->kind].handlers[4](arSegment, arShape, arfIntersection1, arfIntersection2);
 }
 }   // namespace ns_CombatMathUtilities_CalculateSegmentIntersection_SweptShape_Capsule
 #pragma pop_macro("DISPATCH_TABLE_145A5CF48")
@@ -2823,9 +2823,9 @@ struct DispatchEntry { DispatchHandler handlers[8]; };
 extern DispatchEntry* CombatMathUtilities_pShapeDataArray;
 #endif
 
-void CombatMathUtilities_CalculateSegmentIntersection_SweptShape_Cone(void* context, const DispatchKey* key, void* input, void* output)
+void CombatMathUtilities_CalculateSegmentIntersection_SweptShape_Cone(void* arSegment, const DispatchKey* arShape, void* arfIntersection1, void* arfIntersection2)
 {
-    CombatMathUtilities_pShapeDataArray[key->kind].handlers[4](context, key, input, output);
+    CombatMathUtilities_pShapeDataArray[arShape->kind].handlers[4](arSegment, arShape, arfIntersection1, arfIntersection2);
 }
 }   // namespace ns_CombatMathUtilities_CalculateSegmentIntersection_SweptShape_Cone
 #pragma pop_macro("DISPATCH_TABLE_145A5CF48")
@@ -2840,9 +2840,9 @@ struct DispatchEntry { DispatchHandler handlers[8]; };
 extern DispatchEntry* CombatMathUtilities_pShapeDataArray;
 #endif
 
-void CombatMathUtilities_CalculateSegmentIntersection_SweptShape_HalfSpace(void* context, const DispatchKey* key, void* input, void* output)
+void CombatMathUtilities_CalculateSegmentIntersection_SweptShape_HalfSpace(void* arSegment, const DispatchKey* arShape, void* arfIntersection1, void* arfIntersection2)
 {
-    CombatMathUtilities_pShapeDataArray[key->kind].handlers[4](context, key, input, output);
+    CombatMathUtilities_pShapeDataArray[arShape->kind].handlers[4](arSegment, arShape, arfIntersection1, arfIntersection2);
 }
 }   // namespace ns_CombatMathUtilities_CalculateSegmentIntersection_SweptShape_HalfSpace
 #pragma pop_macro("DISPATCH_TABLE_145A5CF48")
@@ -2857,9 +2857,9 @@ struct DispatchEntry { DispatchHandler handlers[8]; };
 extern DispatchEntry* CombatMathUtilities_pShapeDataArray;
 #endif
 
-void CombatMathUtilities_CalculateSegmentIntersection_SweptShape_Point(void* context, const DispatchKey* key, void* input, void* output)
+void CombatMathUtilities_CalculateSegmentIntersection_SweptShape_Point(void* arSegment, const DispatchKey* arShape, void* arfIntersection1, void* arfIntersection2)
 {
-    CombatMathUtilities_pShapeDataArray[key->kind].handlers[4](context, key, input, output);
+    CombatMathUtilities_pShapeDataArray[arShape->kind].handlers[4](arSegment, arShape, arfIntersection1, arfIntersection2);
 }
 }   // namespace ns_CombatMathUtilities_CalculateSegmentIntersection_SweptShape_Point
 #pragma pop_macro("DISPATCH_TABLE_145A5CF48")
@@ -2874,9 +2874,9 @@ struct DispatchEntry { DispatchHandler handlers[8]; };
 extern DispatchEntry* CombatMathUtilities_pShapeDataArray;
 #endif
 
-void CombatMathUtilities_CalculateSegmentIntersection_SweptShape_Sphere(void* context, const DispatchKey* key, void* input, void* output)
+void CombatMathUtilities_CalculateSegmentIntersection_SweptShape_Sphere(void* arSegment, const DispatchKey* arShape, void* arfIntersection1, void* arfIntersection2)
 {
-    CombatMathUtilities_pShapeDataArray[key->kind].handlers[4](context, key, input, output);
+    CombatMathUtilities_pShapeDataArray[arShape->kind].handlers[4](arSegment, arShape, arfIntersection1, arfIntersection2);
 }
 }   // namespace ns_CombatMathUtilities_CalculateSegmentIntersection_SweptShape_Sphere
 #pragma pop_macro("DISPATCH_TABLE_145A5CF48")
@@ -2891,9 +2891,9 @@ struct DispatchEntry { DispatchHandler handlers[8]; };
 extern DispatchEntry* CombatMathUtilities_pShapeDataArray;
 #endif
 
-void CombatMathUtilities_CalculateSegmentIntersection_SweptShape_AABB_2(void* context, const DispatchKey* key, void* input, void* output)
+void CombatMathUtilities_CalculateSegmentIntersection_SweptShape_AABB_2(void* arSegment, const DispatchKey* arShape, void* arfIntersection1, void* arfIntersection2)
 {
-    CombatMathUtilities_pShapeDataArray[key->kind].handlers[4](context, key, input, output);
+    CombatMathUtilities_pShapeDataArray[arShape->kind].handlers[4](arSegment, arShape, arfIntersection1, arfIntersection2);
 }
 }   // namespace ns_CombatMathUtilities_CalculateSegmentIntersection_SweptShape_AABB_2
 #pragma pop_macro("DISPATCH_TABLE_145A5CF48")
@@ -2908,9 +2908,9 @@ struct DispatchEntry { DispatchHandler handlers[8]; };
 extern DispatchEntry* CombatMathUtilities_pShapeDataArray;
 #endif
 
-void CombatMathUtilities_CalculateSegmentIntersection_SweptShape_Box_2(void* context, const DispatchKey* key, void* input, void* output)
+void CombatMathUtilities_CalculateSegmentIntersection_SweptShape_Box_2(void* arSegment, const DispatchKey* arShape, void* arfIntersection1, void* arfIntersection2)
 {
-    CombatMathUtilities_pShapeDataArray[key->kind].handlers[4](context, key, input, output);
+    CombatMathUtilities_pShapeDataArray[arShape->kind].handlers[4](arSegment, arShape, arfIntersection1, arfIntersection2);
 }
 }   // namespace ns_CombatMathUtilities_CalculateSegmentIntersection_SweptShape_Box_2
 #pragma pop_macro("DISPATCH_TABLE_145A5CF48")
@@ -2925,9 +2925,9 @@ struct DispatchEntry { DispatchHandler handlers[8]; };
 extern DispatchEntry* CombatMathUtilities_pShapeDataArray;
 #endif
 
-void CombatMathUtilities_CalculateSegmentIntersection_SweptShape_Capsule_2(void* context, const DispatchKey* key, void* input, void* output)
+void CombatMathUtilities_CalculateSegmentIntersection_SweptShape_Capsule_2(void* arSegment, const DispatchKey* arShape, void* arfIntersection1, void* arfIntersection2)
 {
-    CombatMathUtilities_pShapeDataArray[key->kind].handlers[4](context, key, input, output);
+    CombatMathUtilities_pShapeDataArray[arShape->kind].handlers[4](arSegment, arShape, arfIntersection1, arfIntersection2);
 }
 }   // namespace ns_CombatMathUtilities_CalculateSegmentIntersection_SweptShape_Capsule_2
 #pragma pop_macro("DISPATCH_TABLE_145A5CF48")
@@ -2942,9 +2942,9 @@ struct DispatchEntry { DispatchHandler handlers[8]; };
 extern DispatchEntry* CombatMathUtilities_pShapeDataArray;
 #endif
 
-void CombatMathUtilities_CalculateSegmentIntersection_SweptShape_Cone_2(void* context, const DispatchKey* key, void* input, void* output)
+void CombatMathUtilities_CalculateSegmentIntersection_SweptShape_Cone_2(void* arSegment, const DispatchKey* arShape, void* arfIntersection1, void* arfIntersection2)
 {
-    CombatMathUtilities_pShapeDataArray[key->kind].handlers[4](context, key, input, output);
+    CombatMathUtilities_pShapeDataArray[arShape->kind].handlers[4](arSegment, arShape, arfIntersection1, arfIntersection2);
 }
 }   // namespace ns_CombatMathUtilities_CalculateSegmentIntersection_SweptShape_Cone_2
 #pragma pop_macro("DISPATCH_TABLE_145A5CF48")
@@ -2959,9 +2959,9 @@ struct DispatchEntry { DispatchHandler handlers[8]; };
 extern DispatchEntry* CombatMathUtilities_pShapeDataArray;
 #endif
 
-void CombatMathUtilities_CalculateSegmentIntersection_SweptShape_HalfSpace_2(void* context, const DispatchKey* key, void* input, void* output)
+void CombatMathUtilities_CalculateSegmentIntersection_SweptShape_HalfSpace_2(void* arSegment, const DispatchKey* arShape, void* arfIntersection1, void* arfIntersection2)
 {
-    CombatMathUtilities_pShapeDataArray[key->kind].handlers[4](context, key, input, output);
+    CombatMathUtilities_pShapeDataArray[arShape->kind].handlers[4](arSegment, arShape, arfIntersection1, arfIntersection2);
 }
 }   // namespace ns_CombatMathUtilities_CalculateSegmentIntersection_SweptShape_HalfSpace_2
 #pragma pop_macro("DISPATCH_TABLE_145A5CF48")
@@ -2976,9 +2976,9 @@ struct DispatchEntry { DispatchHandler handlers[8]; };
 extern DispatchEntry* CombatMathUtilities_pShapeDataArray;
 #endif
 
-void CombatMathUtilities_CalculateSegmentIntersection_SweptShape_Point_2(void* context, const DispatchKey* key, void* input, void* output)
+void CombatMathUtilities_CalculateSegmentIntersection_SweptShape_Point_2(void* arSegment, const DispatchKey* arShape, void* arfIntersection1, void* arfIntersection2)
 {
-    CombatMathUtilities_pShapeDataArray[key->kind].handlers[4](context, key, input, output);
+    CombatMathUtilities_pShapeDataArray[arShape->kind].handlers[4](arSegment, arShape, arfIntersection1, arfIntersection2);
 }
 }   // namespace ns_CombatMathUtilities_CalculateSegmentIntersection_SweptShape_Point_2
 #pragma pop_macro("DISPATCH_TABLE_145A5CF48")
@@ -2993,9 +2993,9 @@ struct DispatchEntry { DispatchHandler handlers[8]; };
 extern DispatchEntry* CombatMathUtilities_pShapeDataArray;
 #endif
 
-void CombatMathUtilities_CalculateSegmentIntersection_SweptShape_Sphere_2(void* context, const DispatchKey* key, void* input, void* output)
+void CombatMathUtilities_CalculateSegmentIntersection_SweptShape_Sphere_2(void* arSegment, const DispatchKey* arShape, void* arfIntersection1, void* arfIntersection2)
 {
-    CombatMathUtilities_pShapeDataArray[key->kind].handlers[4](context, key, input, output);
+    CombatMathUtilities_pShapeDataArray[arShape->kind].handlers[4](arSegment, arShape, arfIntersection1, arfIntersection2);
 }
 }   // namespace ns_CombatMathUtilities_CalculateSegmentIntersection_SweptShape_Sphere_2
 #pragma pop_macro("DISPATCH_TABLE_145A5CF48")
@@ -3078,9 +3078,9 @@ struct DispatchEntry { DispatchHandler handlers[8]; };
 extern DispatchEntry* CombatMathUtilities_pShapeDataArray;
 #endif
 
-void CombatMathUtilities_CalculateSegmentIntersection_Capsule(void* context, const DispatchKey* key, void* input, void* output)
+void CombatMathUtilities_CalculateSegmentIntersection_Capsule(void* arSegment, const DispatchKey* arShape, void* arfIntersection1, void* arfIntersection2)
 {
-    CombatMathUtilities_pShapeDataArray[key->kind].handlers[4](context, key, input, output);
+    CombatMathUtilities_pShapeDataArray[arShape->kind].handlers[4](arSegment, arShape, arfIntersection1, arfIntersection2);
 }
 }   // namespace ns_CombatMathUtilities_CalculateSegmentIntersection_Capsule
 #pragma pop_macro("DISPATCH_TABLE_145A5CF48")
@@ -3095,9 +3095,9 @@ struct DispatchEntry { DispatchHandler handlers[8]; };
 extern DispatchEntry* CombatMathUtilities_pShapeDataArray;
 #endif
 
-void CombatMathUtilities_CalculateSegmentIntersection_Cone(void* context, const DispatchKey* key, void* input, void* output)
+void CombatMathUtilities_CalculateSegmentIntersection_Cone(void* arSegment, const DispatchKey* arShape, void* arfIntersection1, void* arfIntersection2)
 {
-    CombatMathUtilities_pShapeDataArray[key->kind].handlers[4](context, key, input, output);
+    CombatMathUtilities_pShapeDataArray[arShape->kind].handlers[4](arSegment, arShape, arfIntersection1, arfIntersection2);
 }
 }   // namespace ns_CombatMathUtilities_CalculateSegmentIntersection_Cone
 #pragma pop_macro("DISPATCH_TABLE_145A5CF48")
@@ -3122,9 +3122,9 @@ struct DispatchEntry { DispatchHandler handlers[8]; };
 extern DispatchEntry* CombatMathUtilities_pShapeDataArray;
 #endif
 
-void CombatMathUtilities_CalculateSegmentIntersection_Point(void* context, const DispatchKey* key, void* input, void* output)
+void CombatMathUtilities_CalculateSegmentIntersection_Point(void* arSegment, const DispatchKey* arShape, void* arfIntersection1, void* arfIntersection2)
 {
-    CombatMathUtilities_pShapeDataArray[key->kind].handlers[4](context, key, input, output);
+    CombatMathUtilities_pShapeDataArray[arShape->kind].handlers[4](arSegment, arShape, arfIntersection1, arfIntersection2);
 }
 }   // namespace ns_CombatMathUtilities_CalculateSegmentIntersection_Point
 #pragma pop_macro("DISPATCH_TABLE_145A5CF48")
@@ -3176,26 +3176,26 @@ struct SweptBounds {
   NiPoint3 normal, minimum, maximum, edge[2];
 };
 
-NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_AABB(const SweptBoundsPair &swept,
-                            const SweptBounds &bounds,
-                            const NiPoint3 &direction) {
-  NiPoint3 left = CombatMathUtilities_CalculateSupport_CombatMathUtilities_AABB(swept.box, direction);
-  if (swept.sweep.dot(direction) > 0.0f)
-    left += swept.sweep;
+NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_AABB(const SweptBoundsPair &arShape1,
+                            const SweptBounds &arShape2,
+                            const NiPoint3 &arDirection) {
+  NiPoint3 support1 = CombatMathUtilities_CalculateSupport_CombatMathUtilities_AABB(arShape1.box, arDirection);
+  if (arShape1.sweep.dot(arDirection) > 0.0f)
+    support1 += arShape1.sweep;
 
-  const NiPoint3 opposite = -direction;
-  NiPoint3 right(opposite.x > 0.0f ? bounds.maximum.x : bounds.minimum.x,
-                      opposite.y > 0.0f ? bounds.maximum.y : bounds.minimum.y,
-                      opposite.z > 0.0f ? bounds.maximum.z : bounds.minimum.z);
+  const NiPoint3 opposite = -arDirection;
+  NiPoint3 right(opposite.x > 0.0f ? arShape2.maximum.x : arShape2.minimum.x,
+                      opposite.y > 0.0f ? arShape2.maximum.y : arShape2.minimum.y,
+                      opposite.z > 0.0f ? arShape2.maximum.z : arShape2.minimum.z);
 
   for (unsigned i = 0; i < 2; ++i) {
-    const NiPoint3 &edge = bounds.edge[i];
+    const NiPoint3 &edge = arShape2.edge[i];
     const float projectedY = opposite.y * edge.y;
     if (opposite.x * edge.x + projectedY + opposite.z * edge.z > 0.0f)
       right += edge;
   }
 
-  return left - right;
+  return support1 - right;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_AABB
 
@@ -3255,22 +3255,22 @@ struct SweptOrientedBox {
 extern NiPoint3 CombatMathUtilities_CalculateSupport_Box(const Box &box, const NiPoint3 &direction);
 
 // src: support routines for the two component shapes and their directed edges
-NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_AABB_Box(const SweptBoundsPair &swept,
-                                       const SweptOrientedBox &other,
-                                       const NiPoint3 &direction) {
+NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_AABB_Box(const SweptBoundsPair &arShape1,
+                                       const SweptOrientedBox &arShape2,
+                                       const NiPoint3 &arDirection) {
   NiPoint3 first;
   {
-    NiPoint3 supportPoint = CombatMathUtilities_CalculateSupport_CombatMathUtilities_AABB(swept.box, direction);
-    if (swept.sweep.dot(direction) > 0.0f)
-      supportPoint += swept.sweep;
+    NiPoint3 supportPoint = CombatMathUtilities_CalculateSupport_CombatMathUtilities_AABB(arShape1.box, arDirection);
+    if (arShape1.sweep.dot(arDirection) > 0.0f)
+      supportPoint += arShape1.sweep;
     first = supportPoint;
   }
-  NiPoint3 opposite(-direction.x, -direction.y, -direction.z);
+  NiPoint3 opposite(-arDirection.x, -arDirection.y, -arDirection.z);
   NiPoint3 second;
   {
-    NiPoint3 supportPoint = CombatMathUtilities_CalculateSupport_Box(other.box, NiPoint3(opposite));
+    NiPoint3 supportPoint = CombatMathUtilities_CalculateSupport_Box(arShape2.box, NiPoint3(opposite));
     for (unsigned i = 0; i < 2; ++i) {
-      const NiPoint3 &edge = other.edges[i].value;
+      const NiPoint3 &edge = arShape2.edges[i].value;
       if (edge.dot(opposite) > 0.0f)
         supportPoint += edge;
     }
@@ -3340,12 +3340,12 @@ static __forceinline Vec3 SupB(void* inner, const Vec3& v1, const Vec3& v2, floa
 
 // Returns support vertex difference between nested translated bounding volumes.
 // src: reasoned name
-Vec3* GetNestedSupportDiff(Vec3* out, LocalA* a, LocalB* b, const Vec3* dir) {
-    Vec3 sA = SupA(a->inner, a->v1, *dir);
-    float nx = -dir->x;
-    float ny = -dir->y;
-    float nz = -dir->z;
-    Vec3 sB = SupB(b->inner, b->v1, b->v2, nx, ny, nz);
+Vec3* GetNestedSupportDiff(Vec3* out, LocalA* arShape1, LocalB* arShape2, const Vec3* arDirection) {
+    Vec3 sA = SupA(arShape1->inner, arShape1->v1, *arDirection);
+    float nx = -arDirection->x;
+    float ny = -arDirection->y;
+    float nz = -arDirection->z;
+    Vec3 sB = SupB(arShape2->inner, arShape2->v1, arShape2->v2, nx, ny, nz);
     out->x = sA.x - sB.x;
     out->y = sA.y - sB.y;
     out->z = sA.z - sB.z;
@@ -3413,12 +3413,12 @@ static __forceinline Vec3 SupB(void* inner, const Vec3& v1, const Vec3& v2, floa
 
 // Returns support vertex difference between nested translated bounding volumes.
 // src: reasoned name
-Vec3* GetNestedSupportDiff(Vec3* out, LocalA* a, LocalB* b, const Vec3* dir) {
-    Vec3 sA = SupA(a->inner, a->v1, *dir);
-    float nx = -dir->x;
-    float ny = -dir->y;
-    float nz = -dir->z;
-    Vec3 sB = SupB(b->inner, b->v1, b->v2, nx, ny, nz);
+Vec3* GetNestedSupportDiff(Vec3* out, LocalA* arShape1, LocalB* arShape2, const Vec3* arDirection) {
+    Vec3 sA = SupA(arShape1->inner, arShape1->v1, *arDirection);
+    float nx = -arDirection->x;
+    float ny = -arDirection->y;
+    float nz = -arDirection->z;
+    Vec3 sB = SupB(arShape2->inner, arShape2->v1, arShape2->v2, nx, ny, nz);
     out->x = sA.x - sB.x;
     out->y = sA.y - sB.y;
     out->z = sA.z - sB.z;
@@ -3486,12 +3486,12 @@ static __forceinline Vec3 SupB(void* inner, const Vec3& v1, const Vec3& v2, floa
 
 // Returns support vertex difference between nested translated bounding volumes.
 // src: reasoned name
-Vec3* GetNestedSupportDiff(Vec3* out, LocalA* a, LocalB* b, const Vec3* dir) {
-    Vec3 sA = SupA(a->inner, a->v1, *dir);
-    float nx = -dir->x;
-    float ny = -dir->y;
-    float nz = -dir->z;
-    Vec3 sB = SupB(b->inner, b->v1, b->v2, nx, ny, nz);
+Vec3* GetNestedSupportDiff(Vec3* out, LocalA* arShape1, LocalB* arShape2, const Vec3* arDirection) {
+    Vec3 sA = SupA(arShape1->inner, arShape1->v1, *arDirection);
+    float nx = -arDirection->x;
+    float ny = -arDirection->y;
+    float nz = -arDirection->z;
+    Vec3 sB = SupB(arShape2->inner, arShape2->v1, arShape2->v2, nx, ny, nz);
     out->x = sA.x - sB.x;
     out->y = sA.y - sB.y;
     out->z = sA.z - sB.z;
@@ -3557,12 +3557,12 @@ static __forceinline Vec3 SupB(const LocalB* b, float dx, float dy, float dz) {
 
 // Returns support vertex difference between translated shape A and two-extent box B.
 // src: reasoned name
-Vec3* SupportDiff(Vec3* out, LocalA* a, const LocalB* b, const Vec3* dir) {
-    Vec3 sA = SupA(a->inner, a->v1, *dir);
-    float nx = -dir->x;
-    float ny = -dir->y;
-    float nz = -dir->z;
-    Vec3 sB = SupB(b, nx, ny, nz);
+Vec3* SupportDiff(Vec3* out, LocalA* arShape1, const LocalB* arShape2, const Vec3* arDirection) {
+    Vec3 sA = SupA(arShape1->inner, arShape1->v1, *arDirection);
+    float nx = -arDirection->x;
+    float ny = -arDirection->y;
+    float nz = -arDirection->z;
+    Vec3 sB = SupB(arShape2, nx, ny, nz);
     out->x = sA.x - sB.x;
     out->y = sA.y - sB.y;
     out->z = sA.z - sB.z;
@@ -3625,12 +3625,12 @@ struct ShapeB {
 };
 
 // src: reasoned name (compute Minkowski support difference for ext(s1) vs aabb(s1))
-Vec3 ComputeSupportDiff(const ShapeA& a, const ShapeB& b, const Vec3& dir) {
-    Vec3 supA = CombatMathUtilities_CalculateSupport_CombatMathUtilities_AABB(a.baseShape, dir);
-    if (a.sweep1.Dot(dir) > 0.0f) supA += a.sweep1;
-    Vec3 negDir = -dir;
-    Vec3 supB = b.Support(negDir);
-    return supA - supB;
+Vec3 ComputeSupportDiff(const ShapeA& arShape1, const ShapeB& arShape2, const Vec3& arDirection) {
+    Vec3 support1 = CombatMathUtilities_CalculateSupport_CombatMathUtilities_AABB(arShape1.baseShape, arDirection);
+    if (arShape1.sweep1.Dot(arDirection) > 0.0f) support1 += arShape1.sweep1;
+    Vec3 negDir = -arDirection;
+    Vec3 supB = arShape2.Support(negDir);
+    return support1 - supB;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_AABB_2
 
@@ -3682,12 +3682,12 @@ static inline Vec3 SupB(void* inner, const Vec3& v, float dx, float dy, float dz
 
 // Returns support vertex difference between two translated bounding volumes.
 // src: reasoned name
-Vec3* CombatMathUtilities_CalculateSupport_SweptShape_AABB_Box_2(Vec3* out, LocalA* a, LocalB* b, const Vec3* dir) {
-    Vec3 sA = SupA(a->inner, a->ext, *dir);
-    float nx = -dir->x;
-    float ny = -dir->y;
-    float nz = -dir->z;
-    Vec3 sB = SupB(b->inner, b->ext, nx, ny, nz);
+Vec3* CombatMathUtilities_CalculateSupport_SweptShape_AABB_Box_2(Vec3* out, LocalA* arShape1, LocalB* arShape2, const Vec3* arDirection) {
+    Vec3 sA = SupA(arShape1->inner, arShape1->ext, *arDirection);
+    float nx = -arDirection->x;
+    float ny = -arDirection->y;
+    float nz = -arDirection->z;
+    Vec3 sB = SupB(arShape2->inner, arShape2->ext, nx, ny, nz);
     out->x = sA.x - sB.x;
     out->y = sA.y - sB.y;
     out->z = sA.z - sB.z;
@@ -3743,12 +3743,12 @@ static inline Vec3 SupB(void* inner, const Vec3& v, float dx, float dy, float dz
 
 // Returns support vertex difference between two translated bounding volumes.
 // src: reasoned name
-Vec3* CombatMathUtilities_CalculateSupport_SweptShape_AABB_Capsule_2(Vec3* out, LocalA* a, LocalB* b, const Vec3* dir) {
-    Vec3 sA = SupA(a->inner, a->ext, *dir);
-    float nx = -dir->x;
-    float ny = -dir->y;
-    float nz = -dir->z;
-    Vec3 sB = SupB(b->inner, b->ext, nx, ny, nz);
+Vec3* CombatMathUtilities_CalculateSupport_SweptShape_AABB_Capsule_2(Vec3* out, LocalA* arShape1, LocalB* arShape2, const Vec3* arDirection) {
+    Vec3 sA = SupA(arShape1->inner, arShape1->ext, *arDirection);
+    float nx = -arDirection->x;
+    float ny = -arDirection->y;
+    float nz = -arDirection->z;
+    Vec3 sB = SupB(arShape2->inner, arShape2->ext, nx, ny, nz);
     out->x = sA.x - sB.x;
     out->y = sA.y - sB.y;
     out->z = sA.z - sB.z;
@@ -3804,12 +3804,12 @@ static inline Vec3 SupB(void* inner, const Vec3& v, float dx, float dy, float dz
 
 // Returns support vertex difference between two translated bounding volumes.
 // src: reasoned name
-Vec3* CombatMathUtilities_CalculateSupport_SweptShape_AABB_Cone_2(Vec3* out, LocalA* a, LocalB* b, const Vec3* dir) {
-    Vec3 sA = SupA(a->inner, a->ext, *dir);
-    float nx = -dir->x;
-    float ny = -dir->y;
-    float nz = -dir->z;
-    Vec3 sB = SupB(b->inner, b->ext, nx, ny, nz);
+Vec3* CombatMathUtilities_CalculateSupport_SweptShape_AABB_Cone_2(Vec3* out, LocalA* arShape1, LocalB* arShape2, const Vec3* arDirection) {
+    Vec3 sA = SupA(arShape1->inner, arShape1->ext, *arDirection);
+    float nx = -arDirection->x;
+    float ny = -arDirection->y;
+    float nz = -arDirection->z;
+    Vec3 sB = SupB(arShape2->inner, arShape2->ext, nx, ny, nz);
     out->x = sA.x - sB.x;
     out->y = sA.y - sB.y;
     out->z = sA.z - sB.z;
@@ -3865,12 +3865,12 @@ static inline Vec3 SupB(void* inner, const Vec3& v, float dx, float dy, float dz
 
 // Returns support vertex difference between two translated bounding volumes.
 // src: reasoned name
-Vec3* CombatMathUtilities_CalculateSupport_SweptShape_AABB_HalfSpace_2(Vec3* out, LocalA* a, LocalB* b, const Vec3* dir) {
-    Vec3 sA = SupA(a->inner, a->ext, *dir);
-    float nx = -dir->x;
-    float ny = -dir->y;
-    float nz = -dir->z;
-    Vec3 sB = SupB(b->inner, b->ext, nx, ny, nz);
+Vec3* CombatMathUtilities_CalculateSupport_SweptShape_AABB_HalfSpace_2(Vec3* out, LocalA* arShape1, LocalB* arShape2, const Vec3* arDirection) {
+    Vec3 sA = SupA(arShape1->inner, arShape1->ext, *arDirection);
+    float nx = -arDirection->x;
+    float ny = -arDirection->y;
+    float nz = -arDirection->z;
+    Vec3 sB = SupB(arShape2->inner, arShape2->ext, nx, ny, nz);
     out->x = sA.x - sB.x;
     out->y = sA.y - sB.y;
     out->z = sA.z - sB.z;
@@ -3933,12 +3933,12 @@ struct ShapeB {
 };
 
 // src: reasoned name (compute Minkowski support difference for ext(s1) vs point(s1))
-Vec3 ComputeSupportDiff(const ShapeA& a, const ShapeB& b, const Vec3& dir) {
-    Vec3 supA = CombatMathUtilities_CalculateSupport_CombatMathUtilities_AABB(a.baseShape, dir);
-    if (a.sweep1.Dot(dir) > 0.0f) supA += a.sweep1;
-    Vec3 negDir = -dir;
-    Vec3 supB = b.Support(negDir);
-    return supA - supB;
+Vec3 ComputeSupportDiff(const ShapeA& arShape1, const ShapeB& arShape2, const Vec3& arDirection) {
+    Vec3 support1 = CombatMathUtilities_CalculateSupport_CombatMathUtilities_AABB(arShape1.baseShape, arDirection);
+    if (arShape1.sweep1.Dot(arDirection) > 0.0f) support1 += arShape1.sweep1;
+    Vec3 negDir = -arDirection;
+    Vec3 supB = arShape2.Support(negDir);
+    return support1 - supB;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_AABB_Point_2
 
@@ -3995,12 +3995,12 @@ struct ShapeB {
 };
 
 // src: reasoned name (compute Minkowski support difference for ext(s1) vs aabb(s0))
-Vec3 ComputeSupportDiff(const ShapeA& a, const ShapeB& b, const Vec3& dir) {
-    Vec3 supA = CombatMathUtilities_CalculateSupport_CombatMathUtilities_AABB(a.baseShape, dir);
-    if (a.sweep1.Dot(dir) > 0.0f) supA += a.sweep1;
-    Vec3 negDir = -dir;
-    Vec3 supB = b.Support(negDir);
-    return supA - supB;
+Vec3 ComputeSupportDiff(const ShapeA& arShape1, const ShapeB& arShape2, const Vec3& arDirection) {
+    Vec3 support1 = CombatMathUtilities_CalculateSupport_CombatMathUtilities_AABB(arShape1.baseShape, arDirection);
+    if (arShape1.sweep1.Dot(arDirection) > 0.0f) support1 += arShape1.sweep1;
+    Vec3 negDir = -arDirection;
+    Vec3 supB = arShape2.Support(negDir);
+    return support1 - supB;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_AABB_3
 
@@ -4099,16 +4099,16 @@ static inline Vec3 SupA(void* inner, const Vec3& v, const Vec3& dir) {
 
 // Returns support vertex difference between transformed shape A and shape B.
 // src: reasoned name
-Vec3* CombatMathUtilities_CalculateSupport_SweptShape_AABB_Capsule_3(Vec3* out, LocalA* a, void* b, const Vec3* dir) {
-    Vec3 sA = SupA(a->inner, a->ext, *dir);
-    Vec3 sB;
+Vec3* CombatMathUtilities_CalculateSupport_SweptShape_AABB_Capsule_3(Vec3* out, LocalA* arShape1, void* arShape2, const Vec3* arDirection) {
+    Vec3 sA = SupA(arShape1->inner, arShape1->ext, *arDirection);
+    Vec3 support2;
     {
-        Vec3 neg = { -dir->x, -dir->y, -dir->z };
-        CombatMathUtilities_CalculateSupport_Capsule(&sB, b, &neg);
+        Vec3 support1 = { -arDirection->x, -arDirection->y, -arDirection->z };
+        CombatMathUtilities_CalculateSupport_Capsule(&support2, arShape2, &support1);
     }
-    out->x = sA.x - sB.x;
-    out->y = sA.y - sB.y;
-    out->z = sA.z - sB.z;
+    out->x = sA.x - support2.x;
+    out->y = sA.y - support2.y;
+    out->z = sA.z - support2.z;
     return out;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_AABB_Capsule_3
@@ -4143,16 +4143,16 @@ static inline Vec3 SupA(void* inner, const Vec3& v, const Vec3& dir) {
 
 // Returns support vertex difference between transformed shape A and shape B.
 // src: reasoned name
-Vec3* CombatMathUtilities_CalculateSupport_SweptShape_AABB_Cone_3(Vec3* out, LocalA* a, void* b, const Vec3* dir) {
-    Vec3 sA = SupA(a->inner, a->ext, *dir);
-    Vec3 sB;
+Vec3* CombatMathUtilities_CalculateSupport_SweptShape_AABB_Cone_3(Vec3* out, LocalA* arShape1, void* arShape2, const Vec3* arDirection) {
+    Vec3 sA = SupA(arShape1->inner, arShape1->ext, *arDirection);
+    Vec3 support2;
     {
-        Vec3 neg = { -dir->x, -dir->y, -dir->z };
-        CombatMathUtilities_CalculateSupport_Cone(&sB, b, &neg);
+        Vec3 support1 = { -arDirection->x, -arDirection->y, -arDirection->z };
+        CombatMathUtilities_CalculateSupport_Cone(&support2, arShape2, &support1);
     }
-    out->x = sA.x - sB.x;
-    out->y = sA.y - sB.y;
-    out->z = sA.z - sB.z;
+    out->x = sA.x - support2.x;
+    out->y = sA.y - support2.y;
+    out->z = sA.z - support2.z;
     return out;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_AABB_Cone_3
@@ -4187,16 +4187,16 @@ static inline Vec3 SupA(void* inner, const Vec3& v, const Vec3& dir) {
 
 // Returns support vertex difference between transformed shape A and shape B.
 // src: reasoned name
-Vec3* CombatMathUtilities_CalculateSupport_SweptShape_AABB_HalfSpace_3(Vec3* out, LocalA* a, void* b, const Vec3* dir) {
-    Vec3 sA = SupA(a->inner, a->ext, *dir);
-    Vec3 sB;
+Vec3* CombatMathUtilities_CalculateSupport_SweptShape_AABB_HalfSpace_3(Vec3* out, LocalA* arShape1, void* arShape2, const Vec3* arDirection) {
+    Vec3 sA = SupA(arShape1->inner, arShape1->ext, *arDirection);
+    Vec3 support2;
     {
-        Vec3 neg = { -dir->x, -dir->y, -dir->z };
-        CombatMathUtilities_CalculateSupport_HalfSpace(&sB, b, &neg);
+        Vec3 support1 = { -arDirection->x, -arDirection->y, -arDirection->z };
+        CombatMathUtilities_CalculateSupport_HalfSpace(&support2, arShape2, &support1);
     }
-    out->x = sA.x - sB.x;
-    out->y = sA.y - sB.y;
-    out->z = sA.z - sB.z;
+    out->x = sA.x - support2.x;
+    out->y = sA.y - support2.y;
+    out->z = sA.z - support2.z;
     return out;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_AABB_HalfSpace_3
@@ -4227,25 +4227,25 @@ struct Point
 
 void CombatMathUtilities_CalculateSupport_CombatMathUtilities_AABB(Point3* support, const SupportBox& box, const Point3& direction);
 
-Point3 CombatMathUtilities_CalculateSupport_SweptShape_AABB_Point_3(const SweptSupportShape& shape, const Point& frame, const Point3& direction)
+Point3 CombatMathUtilities_CalculateSupport_SweptShape_AABB_Point_3(const SweptSupportShape& arShape1, const Point& arShape2, const Point3& arDirection)
 {
-    Point3 support;
-    CombatMathUtilities_CalculateSupport_CombatMathUtilities_AABB(&support, shape.box, direction);
-    const float sweepY = shape.sweep.y;
-    const float sweepX = shape.sweep.x;
-    const float sweepZ = shape.sweep.z;
-    const float projection = sweepY * direction.y + sweepX * direction.x + sweepZ * direction.z;
+    Point3 support1;
+    CombatMathUtilities_CalculateSupport_CombatMathUtilities_AABB(&support1, arShape1.box, arDirection);
+    const float sweepY = arShape1.sweep.y;
+    const float sweepX = arShape1.sweep.x;
+    const float sweepZ = arShape1.sweep.z;
+    const float projection = sweepY * arDirection.y + sweepX * arDirection.x + sweepZ * arDirection.z;
     if (projection > 0.0f)
     {
-        support.x += sweepX;
-        support.y += sweepY;
-        support.z += sweepZ;
+        support1.x += sweepX;
+        support1.y += sweepY;
+        support1.z += sweepZ;
     }
 
     Point3 relative = {
-        support.x - frame.origin.x,
-        support.y - frame.origin.y,
-        support.z - frame.origin.z
+        support1.x - arShape2.origin.x,
+        support1.y - arShape2.origin.y,
+        support1.z - arShape2.origin.z
     };
     return relative;
 }
@@ -4318,12 +4318,12 @@ static __forceinline Vec3 SupB(void* inner, const Vec3& v1, const Vec3& v2, floa
 
 // Returns support vertex difference between nested translated bounding volumes.
 // src: reasoned name
-Vec3* GetNestedSupportDiff(Vec3* out, LocalA* a, LocalB* b, const Vec3* dir) {
-    Vec3 sA = SupA(a->inner, a->v1, a->v2, *dir);
-    float nx = -dir->x;
-    float ny = -dir->y;
-    float nz = -dir->z;
-    Vec3 sB = SupB(b->inner, b->v1, b->v2, nx, ny, nz);
+Vec3* GetNestedSupportDiff(Vec3* out, LocalA* arShape1, LocalB* arShape2, const Vec3* arDirection) {
+    Vec3 sA = SupA(arShape1->inner, arShape1->v1, arShape1->v2, *arDirection);
+    float nx = -arDirection->x;
+    float ny = -arDirection->y;
+    float nz = -arDirection->z;
+    Vec3 sB = SupB(arShape2->inner, arShape2->v1, arShape2->v2, nx, ny, nz);
     out->x = sA.x - sB.x;
     out->y = sA.y - sB.y;
     out->z = sA.z - sB.z;
@@ -4384,25 +4384,25 @@ extern NiPoint3 CombatMathUtilities_CalculateSupport_Box(const Box &box, const N
 struct SweptBox {
   NiPoint3 center, minimum, maximum, edges[2];
 };
-NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_Box_AABB(const SweptOrientedBox &oriented, const SweptBox &box,
-                    const NiPoint3 &direction) {
-  NiPoint3 first = CombatMathUtilities_CalculateSupport_Box(oriented.box, direction);
+NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_Box_AABB(const SweptOrientedBox &arShape1, const SweptBox &arShape2,
+                    const NiPoint3 &arDirection) {
+  NiPoint3 support1 = CombatMathUtilities_CalculateSupport_Box(arShape1.box, arDirection);
   for (unsigned i = 0; i < 2; ++i) {
-    const NiPoint3 &edge = oriented.edges[i].value;
-    if (edge.dot(direction) > 0.0f)
-      first += edge;
+    const NiPoint3 &edge = arShape1.edges[i].value;
+    if (edge.dot(arDirection) > 0.0f)
+      support1 += edge;
   }
-  NiPoint3 opposite(direction);
+  NiPoint3 opposite(arDirection);
   opposite = -opposite;
-  NiPoint3 second(opposite.x > 0.0f ? box.maximum.x : box.minimum.x,
-               opposite.y > 0.0f ? box.maximum.y : box.minimum.y,
-               opposite.z > 0.0f ? box.maximum.z : box.minimum.z);
+  NiPoint3 second(opposite.x > 0.0f ? arShape2.maximum.x : arShape2.minimum.x,
+               opposite.y > 0.0f ? arShape2.maximum.y : arShape2.minimum.y,
+               opposite.z > 0.0f ? arShape2.maximum.z : arShape2.minimum.z);
   for (unsigned i = 0; i < 2; ++i) {
-    const NiPoint3 &edge = box.edges[i];
+    const NiPoint3 &edge = arShape2.edges[i];
     if (edge.dot(opposite) > 0.0f)
       second += edge;
   }
-  return first - second;
+  return support1 - second;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Box_AABB
 
@@ -4462,23 +4462,23 @@ struct SweptOrientedBox {
 
 extern NiPoint3 CombatMathUtilities_CalculateSupport_Box(const Box &box, const NiPoint3 &direction);
 
-NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_Box_Capsule(const SweptOrientedBox &swept, const SweptCapsule &other,
-                    const NiPoint3 &direction) {
+NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_Box_Capsule(const SweptOrientedBox &arShape1, const SweptCapsule &arShape2,
+                    const NiPoint3 &arDirection) {
   NiPoint3 first;
   {
-    NiPoint3 supportPoint = CombatMathUtilities_CalculateSupport_Box(swept.box, direction);
-    if (swept.edges[0].value.dot(direction) > 0.0f)
-      supportPoint += swept.edges[0].value;
-    if (swept.edges[1].value.dot(direction) > 0.0f)
-      supportPoint += swept.edges[1].value;
+    NiPoint3 supportPoint = CombatMathUtilities_CalculateSupport_Box(arShape1.box, arDirection);
+    if (arShape1.edges[0].value.dot(arDirection) > 0.0f)
+      supportPoint += arShape1.edges[0].value;
+    if (arShape1.edges[1].value.dot(arDirection) > 0.0f)
+      supportPoint += arShape1.edges[1].value;
     first = supportPoint;
   }
-  NiPoint3 opposite(-direction.x, -direction.y, -direction.z);
+  NiPoint3 opposite(-arDirection.x, -arDirection.y, -arDirection.z);
   NiPoint3 second;
   {
-    NiPoint3 supportPoint = CombatMathUtilities_CalculateSupport_Capsule(other.capsule, NiPoint3(opposite));
+    NiPoint3 supportPoint = CombatMathUtilities_CalculateSupport_Capsule(arShape2.capsule, NiPoint3(opposite));
     for (unsigned i = 0; i < 2; ++i) {
-      const NiPoint3 &edge = other.edges[i];
+      const NiPoint3 &edge = arShape2.edges[i];
       if (edge.dot(opposite) > 0.0f)
         supportPoint += edge;
     }
@@ -4551,23 +4551,23 @@ struct SweptOrientedBox {
 
 extern NiPoint3 CombatMathUtilities_CalculateSupport_Box(const Box &box, const NiPoint3 &direction);
 
-NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_Box_Cone(const SweptOrientedBox &swept, const SweptCone &other,
-                    const NiPoint3 &direction) {
+NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_Box_Cone(const SweptOrientedBox &arShape1, const SweptCone &arShape2,
+                    const NiPoint3 &arDirection) {
   NiPoint3 first;
   {
-    NiPoint3 supportPoint = CombatMathUtilities_CalculateSupport_Box(swept.box, direction);
-    if (swept.edges[0].value.dot(direction) > 0.0f)
-      supportPoint += swept.edges[0].value;
-    if (swept.edges[1].value.dot(direction) > 0.0f)
-      supportPoint += swept.edges[1].value;
+    NiPoint3 supportPoint = CombatMathUtilities_CalculateSupport_Box(arShape1.box, arDirection);
+    if (arShape1.edges[0].value.dot(arDirection) > 0.0f)
+      supportPoint += arShape1.edges[0].value;
+    if (arShape1.edges[1].value.dot(arDirection) > 0.0f)
+      supportPoint += arShape1.edges[1].value;
     first = supportPoint;
   }
-  NiPoint3 opposite(-direction.x, -direction.y, -direction.z);
+  NiPoint3 opposite(-arDirection.x, -arDirection.y, -arDirection.z);
   NiPoint3 second;
   {
-    NiPoint3 supportPoint = CombatMathUtilities_CalculateSupport_Cone(other.cone, NiPoint3(opposite));
+    NiPoint3 supportPoint = CombatMathUtilities_CalculateSupport_Cone(arShape2.cone, NiPoint3(opposite));
     for (unsigned i = 0; i < 2; ++i) {
-      const NiPoint3 &edge = other.edges[i];
+      const NiPoint3 &edge = arShape2.edges[i];
       if (edge.dot(opposite) > 0.0f)
         supportPoint += edge;
     }
@@ -4635,23 +4635,23 @@ struct SweptOrientedBox {
 
 extern NiPoint3 CombatMathUtilities_CalculateSupport_Box(const Box &box, const NiPoint3 &direction);
 
-NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_Box_HalfSpace(const SweptOrientedBox &swept, const SweptPlane &other,
-                    const NiPoint3 &direction) {
+NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_Box_HalfSpace(const SweptOrientedBox &arShape1, const SweptPlane &arShape2,
+                    const NiPoint3 &arDirection) {
   NiPoint3 first;
   {
-    NiPoint3 supportPoint = CombatMathUtilities_CalculateSupport_Box(swept.box, direction);
-    if (swept.edges[0].value.dot(direction) > 0.0f)
-      supportPoint += swept.edges[0].value;
-    if (swept.edges[1].value.dot(direction) > 0.0f)
-      supportPoint += swept.edges[1].value;
+    NiPoint3 supportPoint = CombatMathUtilities_CalculateSupport_Box(arShape1.box, arDirection);
+    if (arShape1.edges[0].value.dot(arDirection) > 0.0f)
+      supportPoint += arShape1.edges[0].value;
+    if (arShape1.edges[1].value.dot(arDirection) > 0.0f)
+      supportPoint += arShape1.edges[1].value;
     first = supportPoint;
   }
-  NiPoint3 opposite(-direction.x, -direction.y, -direction.z);
+  NiPoint3 opposite(-arDirection.x, -arDirection.y, -arDirection.z);
   NiPoint3 second;
   {
-    NiPoint3 supportPoint = CombatMathUtilities_CalculateSupport_HalfSpace(other.plane, NiPoint3(opposite));
+    NiPoint3 supportPoint = CombatMathUtilities_CalculateSupport_HalfSpace(arShape2.plane, NiPoint3(opposite));
     for (unsigned i = 0; i < 2; ++i) {
-      const NiPoint3 &edge = other.edges[i];
+      const NiPoint3 &edge = arShape2.edges[i];
       if (edge.dot(opposite) > 0.0f)
         supportPoint += edge;
     }
@@ -4708,21 +4708,21 @@ struct SweptOrientedBox {
 
 extern NiPoint3 CombatMathUtilities_CalculateSupport_Box(const Box &box, const NiPoint3 &direction);
 
-NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_Box_Point(const SweptOrientedBox &swept, const Patch &patch,
-                    const NiPoint3 &direction) {
-  NiPoint3 first = CombatMathUtilities_CalculateSupport_Box(swept.box, direction);
-  if (swept.edges[0].value.dot(direction) > 0.0f)
-    first += swept.edges[0].value;
-  if (swept.edges[1].value.dot(direction) > 0.0f)
-    first += swept.edges[1].value;
-  NiPoint3 opposite(-direction.x, -direction.y, -direction.z);
-  NiPoint3 second = patch.origin;
+NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_Box_Point(const SweptOrientedBox &arShape1, const Patch &arShape2,
+                    const NiPoint3 &arDirection) {
+  NiPoint3 support1 = CombatMathUtilities_CalculateSupport_Box(arShape1.box, arDirection);
+  if (arShape1.edges[0].value.dot(arDirection) > 0.0f)
+    support1 += arShape1.edges[0].value;
+  if (arShape1.edges[1].value.dot(arDirection) > 0.0f)
+    support1 += arShape1.edges[1].value;
+  NiPoint3 opposite(-arDirection.x, -arDirection.y, -arDirection.z);
+  NiPoint3 second = arShape2.origin;
   for (unsigned i = 0; i < 2; ++i) {
-    const NiPoint3 &edge = patch.edges[i];
+    const NiPoint3 &edge = arShape2.edges[i];
     if (edge.dot(opposite) > 0.0f)
       second += edge;
   }
-  return first - second;
+  return support1 - second;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Box_Point
 
@@ -4780,22 +4780,22 @@ struct SweptBox {
   unsigned shapeData[2];
   NiPoint3 minimum, maximum, sweep;
 };
-NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_Box_AABB_2(const SweptOrientedBox &oriented, const SweptBox &box,
-                    const NiPoint3 &direction) {
-  NiPoint3 first = CombatMathUtilities_CalculateSupport_Box(oriented.box, direction);
+NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_Box_AABB_2(const SweptOrientedBox &arShape1, const SweptBox &arShape2,
+                    const NiPoint3 &arDirection) {
+  NiPoint3 support1 = CombatMathUtilities_CalculateSupport_Box(arShape1.box, arDirection);
   for (unsigned i = 0; i < 2; ++i) {
-    const NiPoint3 &edge = oriented.edges[i].value;
-    if (edge.dot(direction) > 0.0f)
-      first += edge;
+    const NiPoint3 &edge = arShape1.edges[i].value;
+    if (edge.dot(arDirection) > 0.0f)
+      support1 += edge;
   }
-  NiPoint3 opposite(direction);
+  NiPoint3 opposite(arDirection);
   opposite = -opposite;
-  NiPoint3 second(opposite.x > 0.0f ? box.maximum.x : box.minimum.x,
-               opposite.y > 0.0f ? box.maximum.y : box.minimum.y,
-               opposite.z > 0.0f ? box.maximum.z : box.minimum.z);
-  if (box.sweep.dot(opposite) > 0.0f)
-    second += box.sweep;
-  return first - second;
+  NiPoint3 second(opposite.x > 0.0f ? arShape2.maximum.x : arShape2.minimum.x,
+               opposite.y > 0.0f ? arShape2.maximum.y : arShape2.minimum.y,
+               opposite.z > 0.0f ? arShape2.maximum.z : arShape2.minimum.z);
+  if (arShape2.sweep.dot(opposite) > 0.0f)
+    second += arShape2.sweep;
+  return support1 - second;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Box_AABB_2
 
@@ -4853,12 +4853,12 @@ static __forceinline Vec3 SupB(void* inner, const Vec3& v, float dx, float dy, f
 
 // Returns support vertex difference between nested translated bounding volumes.
 // src: reasoned name
-Vec3* CombatMathUtilities_CalculateSupport_SweptShape_Box_2(Vec3* out, LocalA* a, LocalB* b, const Vec3* dir) {
-    Vec3 sA = SupA(a->inner, a->v1, a->v2, *dir);
-    float nx = -dir->x;
-    float ny = -dir->y;
-    float nz = -dir->z;
-    Vec3 sB = SupB(b->inner, b->v1, nx, ny, nz);
+Vec3* CombatMathUtilities_CalculateSupport_SweptShape_Box_2(Vec3* out, LocalA* arShape1, LocalB* arShape2, const Vec3* arDirection) {
+    Vec3 sA = SupA(arShape1->inner, arShape1->v1, arShape1->v2, *arDirection);
+    float nx = -arDirection->x;
+    float ny = -arDirection->y;
+    float nz = -arDirection->z;
+    Vec3 sB = SupB(arShape2->inner, arShape2->v1, nx, ny, nz);
     out->x = sA.x - sB.x;
     out->y = sA.y - sB.y;
     out->z = sA.z - sB.z;
@@ -4921,12 +4921,12 @@ static __forceinline Vec3 SupB(void* inner, const Vec3& v, float dx, float dy, f
 
 // Returns support vertex difference between nested translated bounding volumes.
 // src: reasoned name
-Vec3* CombatMathUtilities_CalculateSupport_SweptShape_Box_Capsule_2(Vec3* out, LocalA* a, LocalB* b, const Vec3* dir) {
-    Vec3 sA = SupA(a->inner, a->v1, a->v2, *dir);
-    float nx = -dir->x;
-    float ny = -dir->y;
-    float nz = -dir->z;
-    Vec3 sB = SupB(b->inner, b->v1, nx, ny, nz);
+Vec3* CombatMathUtilities_CalculateSupport_SweptShape_Box_Capsule_2(Vec3* out, LocalA* arShape1, LocalB* arShape2, const Vec3* arDirection) {
+    Vec3 sA = SupA(arShape1->inner, arShape1->v1, arShape1->v2, *arDirection);
+    float nx = -arDirection->x;
+    float ny = -arDirection->y;
+    float nz = -arDirection->z;
+    Vec3 sB = SupB(arShape2->inner, arShape2->v1, nx, ny, nz);
     out->x = sA.x - sB.x;
     out->y = sA.y - sB.y;
     out->z = sA.z - sB.z;
@@ -4989,12 +4989,12 @@ static __forceinline Vec3 SupB(void* inner, const Vec3& v, float dx, float dy, f
 
 // Returns support vertex difference between nested translated bounding volumes.
 // src: reasoned name
-Vec3* GetNestedSupportDiff(Vec3* out, LocalA* a, LocalB* b, const Vec3* dir) {
-    Vec3 sA = SupA(a->inner, a->v1, a->v2, *dir);
-    float nx = -dir->x;
-    float ny = -dir->y;
-    float nz = -dir->z;
-    Vec3 sB = SupB(b->inner, b->v1, nx, ny, nz);
+Vec3* GetNestedSupportDiff(Vec3* out, LocalA* arShape1, LocalB* arShape2, const Vec3* arDirection) {
+    Vec3 sA = SupA(arShape1->inner, arShape1->v1, arShape1->v2, *arDirection);
+    float nx = -arDirection->x;
+    float ny = -arDirection->y;
+    float nz = -arDirection->z;
+    Vec3 sB = SupB(arShape2->inner, arShape2->v1, nx, ny, nz);
     out->x = sA.x - sB.x;
     out->y = sA.y - sB.y;
     out->z = sA.z - sB.z;
@@ -5057,12 +5057,12 @@ static __forceinline Vec3 SupB(void* inner, const Vec3& v, float dx, float dy, f
 
 // Returns support vertex difference between nested translated bounding volumes.
 // src: reasoned name
-Vec3* GetNestedSupportDiff(Vec3* out, LocalA* a, LocalB* b, const Vec3* dir) {
-    Vec3 sA = SupA(a->inner, a->v1, a->v2, *dir);
-    float nx = -dir->x;
-    float ny = -dir->y;
-    float nz = -dir->z;
-    Vec3 sB = SupB(b->inner, b->v1, nx, ny, nz);
+Vec3* GetNestedSupportDiff(Vec3* out, LocalA* arShape1, LocalB* arShape2, const Vec3* arDirection) {
+    Vec3 sA = SupA(arShape1->inner, arShape1->v1, arShape1->v2, *arDirection);
+    float nx = -arDirection->x;
+    float ny = -arDirection->y;
+    float nz = -arDirection->z;
+    Vec3 sB = SupB(arShape2->inner, arShape2->v1, nx, ny, nz);
     out->x = sA.x - sB.x;
     out->y = sA.y - sB.y;
     out->z = sA.z - sB.z;
@@ -5235,21 +5235,21 @@ struct OrientedShape
 
 NiPoint3 CombatMathUtilities_CalculateSupport_Box(const void* transform, const NiPoint3& dir);
 
-NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_Box_AABB_3(const OrientedShape* shape, const AABB* box, const NiPoint3& dir)
+NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_Box_AABB_3(const OrientedShape* arShape1, const AABB* arShape2, const NiPoint3& arDirection)
 {
-    NiPoint3 p = CombatMathUtilities_CalculateSupport_Box(&shape->transform, dir);
-    if (shape->axisA.Dot(dir) > 0.0f) {
-        p += shape->axisA;
+    NiPoint3 support1 = CombatMathUtilities_CalculateSupport_Box(&arShape1->transform, arDirection);
+    if (arShape1->axisA.Dot(arDirection) > 0.0f) {
+        support1 += arShape1->axisA;
     }
-    if (shape->axisB.Dot(dir) > 0.0f) {
-        p += shape->axisB;
+    if (arShape1->axisB.Dot(arDirection) > 0.0f) {
+        support1 += arShape1->axisB;
     }
-    NiPoint3 back = -dir;
+    NiPoint3 back = -arDirection;
     NiPoint3 corner;
-    corner.z = back.z > 0.0f ? box->max.z : box->min.z;
-    corner.y = back.y > 0.0f ? box->max.y : box->min.y;
-    corner.x = back.x > 0.0f ? box->max.x : box->min.x;
-    return p - corner;
+    corner.z = back.z > 0.0f ? arShape2->max.z : arShape2->min.z;
+    corner.y = back.y > 0.0f ? arShape2->max.y : arShape2->min.y;
+    corner.x = back.x > 0.0f ? arShape2->max.x : arShape2->min.x;
+    return support1 - corner;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Box_AABB_3
 
@@ -5289,16 +5289,16 @@ static __forceinline Vec3 SupA(void* inner, const Vec3& v1, const Vec3& v2, cons
 
 // Returns support vertex difference between two-extent translated shape A and shape B.
 // src: reasoned name
-Vec3* SupportDiff(Vec3* out, LocalA* a, void* b, const Vec3* dir) {
-    Vec3 sA = SupA(a->inner, a->v1, a->v2, *dir);
-    Vec3 sB;
+Vec3* SupportDiff(Vec3* out, LocalA* arShape1, void* arShape2, const Vec3* arDirection) {
+    Vec3 sA = SupA(arShape1->inner, arShape1->v1, arShape1->v2, *arDirection);
+    Vec3 support2;
     {
-        Vec3 neg = { -dir->x, -dir->y, -dir->z };
-        CombatMathUtilities_CalculateSupport_Box(&sB, b, &neg);
+        Vec3 support1 = { -arDirection->x, -arDirection->y, -arDirection->z };
+        CombatMathUtilities_CalculateSupport_Box(&support2, arShape2, &support1);
     }
-    out->x = sA.x - sB.x;
-    out->y = sA.y - sB.y;
-    out->z = sA.z - sB.z;
+    out->x = sA.x - support2.x;
+    out->y = sA.y - support2.y;
+    out->z = sA.z - support2.z;
     return out;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Box_3
@@ -5340,16 +5340,16 @@ static __forceinline Vec3 SupA(void* inner, const Vec3& v1, const Vec3& v2, cons
 
 // Returns support vertex difference between two-extent translated shape A and shape B.
 // src: reasoned name
-Vec3* SupportDiff(Vec3* out, LocalA* a, void* b, const Vec3* dir) {
-    Vec3 sA = SupA(a->inner, a->v1, a->v2, *dir);
-    Vec3 sB;
+Vec3* SupportDiff(Vec3* out, LocalA* arShape1, void* arShape2, const Vec3* arDirection) {
+    Vec3 sA = SupA(arShape1->inner, arShape1->v1, arShape1->v2, *arDirection);
+    Vec3 support2;
     {
-        Vec3 neg = { -dir->x, -dir->y, -dir->z };
-        CombatMathUtilities_CalculateSupport_Capsule(&sB, b, &neg);
+        Vec3 support1 = { -arDirection->x, -arDirection->y, -arDirection->z };
+        CombatMathUtilities_CalculateSupport_Capsule(&support2, arShape2, &support1);
     }
-    out->x = sA.x - sB.x;
-    out->y = sA.y - sB.y;
-    out->z = sA.z - sB.z;
+    out->x = sA.x - support2.x;
+    out->y = sA.y - support2.y;
+    out->z = sA.z - support2.z;
     return out;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Box_Capsule_3
@@ -5391,16 +5391,16 @@ static __forceinline Vec3 SupA(void* inner, const Vec3& v1, const Vec3& v2, cons
 
 // Returns support vertex difference between two-extent translated shape A and shape B.
 // src: reasoned name
-Vec3* SupportDiff(Vec3* out, LocalA* a, void* b, const Vec3* dir) {
-    Vec3 sA = SupA(a->inner, a->v1, a->v2, *dir);
-    Vec3 sB;
+Vec3* SupportDiff(Vec3* out, LocalA* arShape1, void* arShape2, const Vec3* arDirection) {
+    Vec3 sA = SupA(arShape1->inner, arShape1->v1, arShape1->v2, *arDirection);
+    Vec3 support2;
     {
-        Vec3 neg = { -dir->x, -dir->y, -dir->z };
-        CombatMathUtilities_CalculateSupport_Cone(&sB, b, &neg);
+        Vec3 support1 = { -arDirection->x, -arDirection->y, -arDirection->z };
+        CombatMathUtilities_CalculateSupport_Cone(&support2, arShape2, &support1);
     }
-    out->x = sA.x - sB.x;
-    out->y = sA.y - sB.y;
-    out->z = sA.z - sB.z;
+    out->x = sA.x - support2.x;
+    out->y = sA.y - support2.y;
+    out->z = sA.z - support2.z;
     return out;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Box_Cone_3
@@ -5442,16 +5442,16 @@ static __forceinline Vec3 SupA(void* inner, const Vec3& v1, const Vec3& v2, cons
 
 // Returns support vertex difference between two-extent translated shape A and shape B.
 // src: reasoned name
-Vec3* SupportDiff(Vec3* out, LocalA* a, void* b, const Vec3* dir) {
-    Vec3 sA = SupA(a->inner, a->v1, a->v2, *dir);
-    Vec3 sB;
+Vec3* SupportDiff(Vec3* out, LocalA* arShape1, void* arShape2, const Vec3* arDirection) {
+    Vec3 sA = SupA(arShape1->inner, arShape1->v1, arShape1->v2, *arDirection);
+    Vec3 support2;
     {
-        Vec3 neg = { -dir->x, -dir->y, -dir->z };
-        CombatMathUtilities_CalculateSupport_HalfSpace(&sB, b, &neg);
+        Vec3 support1 = { -arDirection->x, -arDirection->y, -arDirection->z };
+        CombatMathUtilities_CalculateSupport_HalfSpace(&support2, arShape2, &support1);
     }
-    out->x = sA.x - sB.x;
-    out->y = sA.y - sB.y;
-    out->z = sA.z - sB.z;
+    out->x = sA.x - support2.x;
+    out->y = sA.y - support2.y;
+    out->z = sA.z - support2.z;
     return out;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Box_HalfSpace_3
@@ -5549,23 +5549,23 @@ struct SweptCapsule {
 
 extern NiPoint3 CombatMathUtilities_CalculateSupport_Capsule(const Capsule &capsule, const NiPoint3 &direction);
 
-NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_Capsule(const SweptCapsule &swept, const SweptCapsule &other,
-                    const NiPoint3 &direction) {
+NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_Capsule(const SweptCapsule &arShape1, const SweptCapsule &arShape2,
+                    const NiPoint3 &arDirection) {
   NiPoint3 first;
   {
-    NiPoint3 supportPoint = CombatMathUtilities_CalculateSupport_Capsule(swept.capsule, direction);
-    if (swept.edges[0].dot(direction) > 0.0f)
-      supportPoint += swept.edges[0];
-    if (swept.edges[1].dot(direction) > 0.0f)
-      supportPoint += swept.edges[1];
+    NiPoint3 supportPoint = CombatMathUtilities_CalculateSupport_Capsule(arShape1.capsule, arDirection);
+    if (arShape1.edges[0].dot(arDirection) > 0.0f)
+      supportPoint += arShape1.edges[0];
+    if (arShape1.edges[1].dot(arDirection) > 0.0f)
+      supportPoint += arShape1.edges[1];
     first = supportPoint;
   }
-  NiPoint3 opposite(-direction.x, -direction.y, -direction.z);
+  NiPoint3 opposite(-arDirection.x, -arDirection.y, -arDirection.z);
   NiPoint3 second;
   {
-    NiPoint3 supportPoint = CombatMathUtilities_CalculateSupport_Capsule(other.capsule, NiPoint3(opposite));
+    NiPoint3 supportPoint = CombatMathUtilities_CalculateSupport_Capsule(arShape2.capsule, NiPoint3(opposite));
     for (unsigned i = 0; i < 2; ++i) {
-      const NiPoint3 &edge = other.edges[i];
+      const NiPoint3 &edge = arShape2.edges[i];
       if (edge.dot(opposite) > 0.0f)
         supportPoint += edge;
     }
@@ -5627,15 +5627,15 @@ struct ShapeB {
 };
 
 // src: reasoned name (compute Minkowski support difference for ext(s2) vs aabb(s2))
-Vec3 ComputeSupportDiff(const ShapeA& a, const ShapeB& b, const Vec3& dir) {
-    Vec3 supA = CombatMathUtilities_CalculateSupport_Capsule(a.baseShape, dir);
-    if (a.sweep1.Dot(dir) > 0.0f) supA += a.sweep1;
-    if (a.sweep2.Dot(dir) > 0.0f) supA += a.sweep2;
-    Vec3 negDir = -dir;
-    Vec3 supB = b.box.Support(negDir);
-    if (b.sweep1.DotYXZ(negDir) > 0.0f) supB += b.sweep1;
-    if (b.sweep2.DotYXZ(negDir) > 0.0f) supB += b.sweep2;
-    return supA - supB;
+Vec3 ComputeSupportDiff(const ShapeA& arShape1, const ShapeB& arShape2, const Vec3& arDirection) {
+    Vec3 support1 = CombatMathUtilities_CalculateSupport_Capsule(arShape1.baseShape, arDirection);
+    if (arShape1.sweep1.Dot(arDirection) > 0.0f) support1 += arShape1.sweep1;
+    if (arShape1.sweep2.Dot(arDirection) > 0.0f) support1 += arShape1.sweep2;
+    Vec3 negDir = -arDirection;
+    Vec3 supB = arShape2.box.Support(negDir);
+    if (arShape2.sweep1.DotYXZ(negDir) > 0.0f) supB += arShape2.sweep1;
+    if (arShape2.sweep2.DotYXZ(negDir) > 0.0f) supB += arShape2.sweep2;
+    return support1 - supB;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Capsule_AABB
 
@@ -5697,24 +5697,24 @@ struct SweptOrientedBox {
 extern Point CombatMathUtilities_CalculateSupport_Box(const OrientedBox &box, const Point &direction);
 
 // src: support routines for the two component shapes and their directed edges
-Point SweptCapsuleBoxSupportDifference(const SweptCapsule &swept,
-                                       const SweptOrientedBox &other,
-                                       const Point &direction) {
+Point SweptCapsuleBoxSupportDifference(const SweptCapsule &arShape1,
+                                       const SweptOrientedBox &arShape2,
+                                       const Point &arDirection) {
   Point first;
   {
-    Point supportPoint = CombatMathUtilities_CalculateSupport_Capsule(swept.capsule, direction);
-    if (swept.edges[0].dot(direction) > 0.0f)
-      supportPoint += swept.edges[0];
-    if (swept.edges[1].dot(direction) > 0.0f)
-      supportPoint += swept.edges[1];
+    Point supportPoint = CombatMathUtilities_CalculateSupport_Capsule(arShape1.capsule, arDirection);
+    if (arShape1.edges[0].dot(arDirection) > 0.0f)
+      supportPoint += arShape1.edges[0];
+    if (arShape1.edges[1].dot(arDirection) > 0.0f)
+      supportPoint += arShape1.edges[1];
     first = supportPoint;
   }
-  Point opposite(-direction.x, -direction.y, -direction.z);
+  Point opposite(-arDirection.x, -arDirection.y, -arDirection.z);
   Point second;
   {
-    Point supportPoint = CombatMathUtilities_CalculateSupport_Box(other.box, Point(opposite));
+    Point supportPoint = CombatMathUtilities_CalculateSupport_Box(arShape2.box, Point(opposite));
     for (unsigned i = 0; i < 2; ++i) {
-      const Point &edge = other.edges[i].value;
+      const Point &edge = arShape2.edges[i].value;
       if (edge.dot(opposite) > 0.0f)
         supportPoint += edge;
     }
@@ -5778,23 +5778,23 @@ struct SweptCone {
 
 extern Point CombatMathUtilities_CalculateSupport_Cone(const TruncatedCone &cone, const Point &direction);
 // src: support calls for both shapes and projections onto the sweep edges
-Point SweptCapsuleConeSupportDifference(const SweptCapsule &swept, const SweptCone &other,
-         const Point &direction) {
+Point SweptCapsuleConeSupportDifference(const SweptCapsule &arShape1, const SweptCone &arShape2,
+         const Point &arDirection) {
   Point first;
   {
-    Point supportPoint = CombatMathUtilities_CalculateSupport_Capsule(swept.capsule, direction);
-    if (swept.edges[0].dot(direction) > 0.0f)
-      supportPoint += swept.edges[0];
-    if (swept.edges[1].dot(direction) > 0.0f)
-      supportPoint += swept.edges[1];
+    Point supportPoint = CombatMathUtilities_CalculateSupport_Capsule(arShape1.capsule, arDirection);
+    if (arShape1.edges[0].dot(arDirection) > 0.0f)
+      supportPoint += arShape1.edges[0];
+    if (arShape1.edges[1].dot(arDirection) > 0.0f)
+      supportPoint += arShape1.edges[1];
     first = supportPoint;
   }
-  Point opposite(-direction.x, -direction.y, -direction.z);
+  Point opposite(-arDirection.x, -arDirection.y, -arDirection.z);
   Point second;
   {
-    Point supportPoint = CombatMathUtilities_CalculateSupport_Cone(other.cone, Point(opposite));
+    Point supportPoint = CombatMathUtilities_CalculateSupport_Cone(arShape2.cone, Point(opposite));
     for (unsigned i = 0; i < 2; ++i) {
-      const Point &edge = other.edges[i];
+      const Point &edge = arShape2.edges[i];
       if (edge.dot(opposite) > 0.0f)
         supportPoint += edge;
     }
@@ -5853,23 +5853,23 @@ struct SweptPlane {
 
 extern Point CombatMathUtilities_CalculateSupport_HalfSpace(const Plane &plane, const Point &direction);
 // src: support calls for both shapes and projections onto the sweep edges
-Point SweptCapsulePlaneSupportDifference(const SweptCapsule &swept, const SweptPlane &other,
-         const Point &direction) {
+Point SweptCapsulePlaneSupportDifference(const SweptCapsule &arShape1, const SweptPlane &arShape2,
+         const Point &arDirection) {
   Point first;
   {
-    Point supportPoint = CombatMathUtilities_CalculateSupport_Capsule(swept.capsule, direction);
-    if (swept.edges[0].dot(direction) > 0.0f)
-      supportPoint += swept.edges[0];
-    if (swept.edges[1].dot(direction) > 0.0f)
-      supportPoint += swept.edges[1];
+    Point supportPoint = CombatMathUtilities_CalculateSupport_Capsule(arShape1.capsule, arDirection);
+    if (arShape1.edges[0].dot(arDirection) > 0.0f)
+      supportPoint += arShape1.edges[0];
+    if (arShape1.edges[1].dot(arDirection) > 0.0f)
+      supportPoint += arShape1.edges[1];
     first = supportPoint;
   }
-  Point opposite(-direction.x, -direction.y, -direction.z);
+  Point opposite(-arDirection.x, -arDirection.y, -arDirection.z);
   Point second;
   {
-    Point supportPoint = CombatMathUtilities_CalculateSupport_HalfSpace(other.plane, Point(opposite));
+    Point supportPoint = CombatMathUtilities_CalculateSupport_HalfSpace(arShape2.plane, Point(opposite));
     for (unsigned i = 0; i < 2; ++i) {
-      const Point &edge = other.edges[i];
+      const Point &edge = arShape2.edges[i];
       if (edge.dot(opposite) > 0.0f)
         supportPoint += edge;
     }
@@ -5924,22 +5924,22 @@ struct SweptCapsule {
 
 extern NiPoint3 CombatMathUtilities_CalculateSupport_Capsule(const Capsule &capsule, const NiPoint3 &direction);
 
-NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Point(const SweptCapsule &swept, const Patch &patch,
-                    const NiPoint3 &direction) {
-  NiPoint3 first = CombatMathUtilities_CalculateSupport_Capsule(swept.capsule, direction);
-  if (swept.edges[0].dot(direction) > 0.0f)
-    first += swept.edges[0];
-  if (swept.edges[1].dot(direction) > 0.0f)
-    first += swept.edges[1];
-  NiPoint3 opposite(-direction.x, -direction.y, -direction.z);
-  NiPoint3 second = patch.origin;
+NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Point(const SweptCapsule &arShape1, const Patch &arShape2,
+                    const NiPoint3 &arDirection) {
+  NiPoint3 support1 = CombatMathUtilities_CalculateSupport_Capsule(arShape1.capsule, arDirection);
+  if (arShape1.edges[0].dot(arDirection) > 0.0f)
+    support1 += arShape1.edges[0];
+  if (arShape1.edges[1].dot(arDirection) > 0.0f)
+    support1 += arShape1.edges[1];
+  NiPoint3 opposite(-arDirection.x, -arDirection.y, -arDirection.z);
+  NiPoint3 second = arShape2.origin;
   for (unsigned i = 0; i < 2; ++i) {
-    const NiPoint3 &edge = patch.edges[i];
+    const NiPoint3 &edge = arShape2.edges[i];
     const float projectedY = opposite.y * edge.y;
     if (opposite.x * edge.x + projectedY + edge.z * opposite.z > 0.0f)
       second += edge;
   }
-  return first - second;
+  return support1 - second;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Point
 
@@ -5989,22 +5989,22 @@ struct SweptBox {
   unsigned shapeData[2];
   NiPoint3 minimum, maximum, sweep;
 };
-NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_Capsule_AABB_2(const SweptCapsule &swept, const SweptBox &box,
-                    const NiPoint3 &direction) {
-  NiPoint3 first = CombatMathUtilities_CalculateSupport_Capsule(swept.capsule, direction);
+NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_Capsule_AABB_2(const SweptCapsule &arShape1, const SweptBox &arShape2,
+                    const NiPoint3 &arDirection) {
+  NiPoint3 support1 = CombatMathUtilities_CalculateSupport_Capsule(arShape1.capsule, arDirection);
   for (unsigned i = 0; i < 2; ++i) {
-    const NiPoint3 &edge = swept.edges[i];
-    if (edge.dot(direction) > 0.0f)
-      first += edge;
+    const NiPoint3 &edge = arShape1.edges[i];
+    if (edge.dot(arDirection) > 0.0f)
+      support1 += edge;
   }
-  NiPoint3 opposite(direction);
+  NiPoint3 opposite(arDirection);
   opposite = -opposite;
-  NiPoint3 second(opposite.x > 0.0f ? box.maximum.x : box.minimum.x,
-               opposite.y > 0.0f ? box.maximum.y : box.minimum.y,
-               opposite.z > 0.0f ? box.maximum.z : box.minimum.z);
-  if (box.sweep.dot(opposite) > 0.0f)
-    second += box.sweep;
-  return first - second;
+  NiPoint3 second(opposite.x > 0.0f ? arShape2.maximum.x : arShape2.minimum.x,
+               opposite.y > 0.0f ? arShape2.maximum.y : arShape2.minimum.y,
+               opposite.z > 0.0f ? arShape2.maximum.z : arShape2.minimum.z);
+  if (arShape2.sweep.dot(opposite) > 0.0f)
+    second += arShape2.sweep;
+  return support1 - second;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Capsule_AABB_2
 
@@ -6062,12 +6062,12 @@ static __forceinline Vec3 SupB(void* inner, const Vec3& v, float dx, float dy, f
 
 // Returns support vertex difference between nested translated bounding volumes.
 // src: reasoned name
-Vec3* CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Box_2(Vec3* out, LocalA* a, LocalB* b, const Vec3* dir) {
-    Vec3 sA = SupA(a->inner, a->v1, a->v2, *dir);
-    float nx = -dir->x;
-    float ny = -dir->y;
-    float nz = -dir->z;
-    Vec3 sB = SupB(b->inner, b->v1, nx, ny, nz);
+Vec3* CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Box_2(Vec3* out, LocalA* arShape1, LocalB* arShape2, const Vec3* arDirection) {
+    Vec3 sA = SupA(arShape1->inner, arShape1->v1, arShape1->v2, *arDirection);
+    float nx = -arDirection->x;
+    float ny = -arDirection->y;
+    float nz = -arDirection->z;
+    Vec3 sB = SupB(arShape2->inner, arShape2->v1, nx, ny, nz);
     out->x = sA.x - sB.x;
     out->y = sA.y - sB.y;
     out->z = sA.z - sB.z;
@@ -6128,12 +6128,12 @@ static __forceinline Vec3 SupB(void* inner, const Vec3& v, float dx, float dy, f
 
 // Returns support vertex difference between nested translated bounding volumes.
 // src: reasoned name
-Vec3* CombatMathUtilities_CalculateSupport_SweptShape_Capsule_2(Vec3* out, LocalA* a, LocalB* b, const Vec3* dir) {
-    Vec3 sA = SupA(a->inner, a->v1, a->v2, *dir);
-    float nx = -dir->x;
-    float ny = -dir->y;
-    float nz = -dir->z;
-    Vec3 sB = SupB(b->inner, b->v1, nx, ny, nz);
+Vec3* CombatMathUtilities_CalculateSupport_SweptShape_Capsule_2(Vec3* out, LocalA* arShape1, LocalB* arShape2, const Vec3* arDirection) {
+    Vec3 sA = SupA(arShape1->inner, arShape1->v1, arShape1->v2, *arDirection);
+    float nx = -arDirection->x;
+    float ny = -arDirection->y;
+    float nz = -arDirection->z;
+    Vec3 sB = SupB(arShape2->inner, arShape2->v1, nx, ny, nz);
     out->x = sA.x - sB.x;
     out->y = sA.y - sB.y;
     out->z = sA.z - sB.z;
@@ -6195,12 +6195,12 @@ static __forceinline Vec3 SupB(void* inner, const Vec3& v, float dx, float dy, f
 
 // Returns support vertex difference between nested translated bounding volumes.
 // src: reasoned name
-Vec3* CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Cone_2(Vec3* out, LocalA* a, LocalB* b, const Vec3* dir) {
-    Vec3 sA = SupA(a->inner, a->v1, a->v2, *dir);
-    float nx = -dir->x;
-    float ny = -dir->y;
-    float nz = -dir->z;
-    Vec3 sB = SupB(b->inner, b->v1, nx, ny, nz);
+Vec3* CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Cone_2(Vec3* out, LocalA* arShape1, LocalB* arShape2, const Vec3* arDirection) {
+    Vec3 sA = SupA(arShape1->inner, arShape1->v1, arShape1->v2, *arDirection);
+    float nx = -arDirection->x;
+    float ny = -arDirection->y;
+    float nz = -arDirection->z;
+    Vec3 sB = SupB(arShape2->inner, arShape2->v1, nx, ny, nz);
     out->x = sA.x - sB.x;
     out->y = sA.y - sB.y;
     out->z = sA.z - sB.z;
@@ -6262,12 +6262,12 @@ static __forceinline Vec3 SupB(void* inner, const Vec3& v, float dx, float dy, f
 
 // Returns support vertex difference between nested translated bounding volumes.
 // src: reasoned name
-Vec3* GetNestedSupportDiff(Vec3* out, LocalA* a, LocalB* b, const Vec3* dir) {
-    Vec3 sA = SupA(a->inner, a->v1, a->v2, *dir);
-    float nx = -dir->x;
-    float ny = -dir->y;
-    float nz = -dir->z;
-    Vec3 sB = SupB(b->inner, b->v1, nx, ny, nz);
+Vec3* GetNestedSupportDiff(Vec3* out, LocalA* arShape1, LocalB* arShape2, const Vec3* arDirection) {
+    Vec3 sA = SupA(arShape1->inner, arShape1->v1, arShape1->v2, *arDirection);
+    float nx = -arDirection->x;
+    float ny = -arDirection->y;
+    float nz = -arDirection->z;
+    Vec3 sB = SupB(arShape2->inner, arShape2->v1, nx, ny, nz);
     out->x = sA.x - sB.x;
     out->y = sA.y - sB.y;
     out->z = sA.z - sB.z;
@@ -6454,13 +6454,13 @@ struct ShapeB {
 };
 
 // src: reasoned name (compute Minkowski support difference for ext(s2) vs aabb(s0))
-Vec3 ComputeSupportDiff(const ShapeA& a, const ShapeB& b, const Vec3& dir) {
-    Vec3 supA = CombatMathUtilities_CalculateSupport_Capsule(a.baseShape, dir);
-    if (a.sweep1.Dot(dir) > 0.0f) supA += a.sweep1;
-    if (a.sweep2.Dot(dir) > 0.0f) supA += a.sweep2;
-    Vec3 negDir = -dir;
-    Vec3 supB = b.Support(negDir);
-    return supA - supB;
+Vec3 ComputeSupportDiff(const ShapeA& arShape1, const ShapeB& arShape2, const Vec3& arDirection) {
+    Vec3 support1 = CombatMathUtilities_CalculateSupport_Capsule(arShape1.baseShape, arDirection);
+    if (arShape1.sweep1.Dot(arDirection) > 0.0f) support1 += arShape1.sweep1;
+    if (arShape1.sweep2.Dot(arDirection) > 0.0f) support1 += arShape1.sweep2;
+    Vec3 negDir = -arDirection;
+    Vec3 supB = arShape2.Support(negDir);
+    return support1 - supB;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Capsule_AABB_3
 
@@ -6571,16 +6571,16 @@ static __forceinline Vec3 SupA(void* inner, const Vec3& v1, const Vec3& v2, cons
 
 // Returns support vertex difference between two-extent translated shape A and shape B.
 // src: reasoned name
-Vec3* SupportDiff(Vec3* out, LocalA* a, void* b, const Vec3* dir) {
-    Vec3 sA = SupA(a->inner, a->v1, a->v2, *dir);
-    Vec3 sB;
+Vec3* SupportDiff(Vec3* out, LocalA* arShape1, void* arShape2, const Vec3* arDirection) {
+    Vec3 sA = SupA(arShape1->inner, arShape1->v1, arShape1->v2, *arDirection);
+    Vec3 support2;
     {
-        Vec3 neg = { -dir->x, -dir->y, -dir->z };
-        CombatMathUtilities_CalculateSupport_Capsule(&sB, b, &neg);
+        Vec3 support1 = { -arDirection->x, -arDirection->y, -arDirection->z };
+        CombatMathUtilities_CalculateSupport_Capsule(&support2, arShape2, &support1);
     }
-    out->x = sA.x - sB.x;
-    out->y = sA.y - sB.y;
-    out->z = sA.z - sB.z;
+    out->x = sA.x - support2.x;
+    out->y = sA.y - support2.y;
+    out->z = sA.z - support2.z;
     return out;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Capsule_3
@@ -6621,16 +6621,16 @@ static __forceinline Vec3 SupA(void* inner, const Vec3& v1, const Vec3& v2, cons
 
 // Returns support vertex difference between two-extent translated shape A and shape B.
 // src: reasoned name
-Vec3* SupportDiff(Vec3* out, LocalA* a, void* b, const Vec3* dir) {
-    Vec3 sA = SupA(a->inner, a->v1, a->v2, *dir);
-    Vec3 sB;
+Vec3* SupportDiff(Vec3* out, LocalA* arShape1, void* arShape2, const Vec3* arDirection) {
+    Vec3 sA = SupA(arShape1->inner, arShape1->v1, arShape1->v2, *arDirection);
+    Vec3 support2;
     {
-        Vec3 neg = { -dir->x, -dir->y, -dir->z };
-        CombatMathUtilities_CalculateSupport_Cone(&sB, b, &neg);
+        Vec3 support1 = { -arDirection->x, -arDirection->y, -arDirection->z };
+        CombatMathUtilities_CalculateSupport_Cone(&support2, arShape2, &support1);
     }
-    out->x = sA.x - sB.x;
-    out->y = sA.y - sB.y;
-    out->z = sA.z - sB.z;
+    out->x = sA.x - support2.x;
+    out->y = sA.y - support2.y;
+    out->z = sA.z - support2.z;
     return out;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Cone_3
@@ -6671,16 +6671,16 @@ static __forceinline Vec3 SupA(void* inner, const Vec3& v1, const Vec3& v2, cons
 
 // Returns support vertex difference between two-extent translated shape A and shape B.
 // src: reasoned name
-Vec3* SupportDiff(Vec3* out, LocalA* a, void* b, const Vec3* dir) {
-    Vec3 sA = SupA(a->inner, a->v1, a->v2, *dir);
-    Vec3 sB;
+Vec3* SupportDiff(Vec3* out, LocalA* arShape1, void* arShape2, const Vec3* arDirection) {
+    Vec3 sA = SupA(arShape1->inner, arShape1->v1, arShape1->v2, *arDirection);
+    Vec3 support2;
     {
-        Vec3 neg = { -dir->x, -dir->y, -dir->z };
-        CombatMathUtilities_CalculateSupport_HalfSpace(&sB, b, &neg);
+        Vec3 support1 = { -arDirection->x, -arDirection->y, -arDirection->z };
+        CombatMathUtilities_CalculateSupport_HalfSpace(&support2, arShape2, &support1);
     }
-    out->x = sA.x - sB.x;
-    out->y = sA.y - sB.y;
-    out->z = sA.z - sB.z;
+    out->x = sA.x - support2.x;
+    out->y = sA.y - support2.y;
+    out->z = sA.z - support2.z;
     return out;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Capsule_HalfSpace_3
@@ -6792,23 +6792,23 @@ struct SweptCone {
 
 extern NiPoint3 CombatMathUtilities_CalculateSupport_Cone(const Cone &cone, const NiPoint3 &direction);
 
-NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_Cone(const SweptCone &swept, const SweptCone &other,
-                    const NiPoint3 &direction) {
+NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_Cone(const SweptCone &arShape1, const SweptCone &arShape2,
+                    const NiPoint3 &arDirection) {
   NiPoint3 first;
   {
-    NiPoint3 supportPoint = CombatMathUtilities_CalculateSupport_Cone(swept.cone, direction);
-    if (swept.edges[0].dot(direction) > 0.0f)
-      supportPoint += swept.edges[0];
-    if (swept.edges[1].dot(direction) > 0.0f)
-      supportPoint += swept.edges[1];
+    NiPoint3 supportPoint = CombatMathUtilities_CalculateSupport_Cone(arShape1.cone, arDirection);
+    if (arShape1.edges[0].dot(arDirection) > 0.0f)
+      supportPoint += arShape1.edges[0];
+    if (arShape1.edges[1].dot(arDirection) > 0.0f)
+      supportPoint += arShape1.edges[1];
     first = supportPoint;
   }
-  NiPoint3 opposite(-direction.x, -direction.y, -direction.z);
+  NiPoint3 opposite(-arDirection.x, -arDirection.y, -arDirection.z);
   NiPoint3 second;
   {
-    NiPoint3 supportPoint = CombatMathUtilities_CalculateSupport_Cone(other.cone, NiPoint3(opposite));
+    NiPoint3 supportPoint = CombatMathUtilities_CalculateSupport_Cone(arShape2.cone, NiPoint3(opposite));
     for (unsigned i = 0; i < 2; ++i) {
-      const NiPoint3 &edge = other.edges[i];
+      const NiPoint3 &edge = arShape2.edges[i];
       if (edge.dot(opposite) > 0.0f)
         supportPoint += edge;
     }
@@ -6864,27 +6864,27 @@ struct SweptBounds {
   NiPoint3 normal, minimum, maximum, edge[2];
 };
 
-NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_Cone_AABB(const SweptCone &swept, const SweptBounds &bounds,
-                            const NiPoint3 &direction) {
-  NiPoint3 left = CombatMathUtilities_CalculateSupport_Cone(swept.cone, direction);
-  if (swept.edges[0].dot(direction) > 0.0f)
-    left += swept.edges[0];
-  if (swept.edges[1].dot(direction) > 0.0f)
-    left += swept.edges[1];
+NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_Cone_AABB(const SweptCone &arShape1, const SweptBounds &arShape2,
+                            const NiPoint3 &arDirection) {
+  NiPoint3 support1 = CombatMathUtilities_CalculateSupport_Cone(arShape1.cone, arDirection);
+  if (arShape1.edges[0].dot(arDirection) > 0.0f)
+    support1 += arShape1.edges[0];
+  if (arShape1.edges[1].dot(arDirection) > 0.0f)
+    support1 += arShape1.edges[1];
 
-  const NiPoint3 opposite = -direction;
-  NiPoint3 right(opposite.x > 0.0f ? bounds.maximum.x : bounds.minimum.x,
-                      opposite.y > 0.0f ? bounds.maximum.y : bounds.minimum.y,
-                      opposite.z > 0.0f ? bounds.maximum.z : bounds.minimum.z);
+  const NiPoint3 opposite = -arDirection;
+  NiPoint3 right(opposite.x > 0.0f ? arShape2.maximum.x : arShape2.minimum.x,
+                      opposite.y > 0.0f ? arShape2.maximum.y : arShape2.minimum.y,
+                      opposite.z > 0.0f ? arShape2.maximum.z : arShape2.minimum.z);
 
   for (unsigned i = 0; i < 2; ++i) {
-    const NiPoint3 &edge = bounds.edge[i];
+    const NiPoint3 &edge = arShape2.edge[i];
     const float projectedY = opposite.y * edge.y;
     if (opposite.x * edge.x + projectedY + opposite.z * edge.z > 0.0f)
       right += edge;
   }
 
-  return left - right;
+  return support1 - right;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Cone_AABB
 
@@ -6953,24 +6953,24 @@ struct SweptOrientedBox {
 extern NiPoint3 CombatMathUtilities_CalculateSupport_Box(const Box &box, const NiPoint3 &direction);
 
 // src: support routines for the two component shapes and their directed edges
-NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_Cone_Box(const SweptCone &swept,
-                                       const SweptOrientedBox &other,
-                                       const NiPoint3 &direction) {
+NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_Cone_Box(const SweptCone &arShape1,
+                                       const SweptOrientedBox &arShape2,
+                                       const NiPoint3 &arDirection) {
   NiPoint3 first;
   {
-    NiPoint3 supportPoint = CombatMathUtilities_CalculateSupport_Cone(swept.cone, direction);
-    if (swept.edges[0].dot(direction) > 0.0f)
-      supportPoint += swept.edges[0];
-    if (swept.edges[1].dot(direction) > 0.0f)
-      supportPoint += swept.edges[1];
+    NiPoint3 supportPoint = CombatMathUtilities_CalculateSupport_Cone(arShape1.cone, arDirection);
+    if (arShape1.edges[0].dot(arDirection) > 0.0f)
+      supportPoint += arShape1.edges[0];
+    if (arShape1.edges[1].dot(arDirection) > 0.0f)
+      supportPoint += arShape1.edges[1];
     first = supportPoint;
   }
-  NiPoint3 opposite(-direction.x, -direction.y, -direction.z);
+  NiPoint3 opposite(-arDirection.x, -arDirection.y, -arDirection.z);
   NiPoint3 second;
   {
-    NiPoint3 supportPoint = CombatMathUtilities_CalculateSupport_Box(other.box, NiPoint3(opposite));
+    NiPoint3 supportPoint = CombatMathUtilities_CalculateSupport_Box(arShape2.box, NiPoint3(opposite));
     for (unsigned i = 0; i < 2; ++i) {
-      const NiPoint3 &edge = other.edges[i].value;
+      const NiPoint3 &edge = arShape2.edges[i].value;
       if (edge.dot(opposite) > 0.0f)
         supportPoint += edge;
     }
@@ -7034,23 +7034,23 @@ struct SweptCapsule {
 
 extern Point CombatMathUtilities_CalculateSupport_Capsule(const Capsule &capsule, const Point &direction);
 // src: support calls for both shapes and projections onto the sweep edges
-Point SweptConeCapsuleSupportDifference(const SweptCone &swept, const SweptCapsule &other,
-         const Point &direction) {
+Point SweptConeCapsuleSupportDifference(const SweptCone &arShape1, const SweptCapsule &arShape2,
+         const Point &arDirection) {
   Point first;
   {
-    Point supportPoint = CombatMathUtilities_CalculateSupport_Cone(swept.cone, direction);
-    if (swept.edges[0].dot(direction) > 0.0f)
-      supportPoint += swept.edges[0];
-    if (swept.edges[1].dot(direction) > 0.0f)
-      supportPoint += swept.edges[1];
+    Point supportPoint = CombatMathUtilities_CalculateSupport_Cone(arShape1.cone, arDirection);
+    if (arShape1.edges[0].dot(arDirection) > 0.0f)
+      supportPoint += arShape1.edges[0];
+    if (arShape1.edges[1].dot(arDirection) > 0.0f)
+      supportPoint += arShape1.edges[1];
     first = supportPoint;
   }
-  Point opposite(-direction.x, -direction.y, -direction.z);
+  Point opposite(-arDirection.x, -arDirection.y, -arDirection.z);
   Point second;
   {
-    Point supportPoint = CombatMathUtilities_CalculateSupport_Capsule(other.capsule, Point(opposite));
+    Point supportPoint = CombatMathUtilities_CalculateSupport_Capsule(arShape2.capsule, Point(opposite));
     for (unsigned i = 0; i < 2; ++i) {
-      const Point &edge = other.edges[i];
+      const Point &edge = arShape2.edges[i];
       if (edge.dot(opposite) > 0.0f)
         supportPoint += edge;
     }
@@ -7116,23 +7116,23 @@ struct SweptPlane {
 
 extern Point CombatMathUtilities_CalculateSupport_HalfSpace(const Plane &plane, const Point &direction);
 // src: support calls for both shapes and projections onto the sweep edges
-Point SweptConePlaneSupportDifference(const SweptCone &swept, const SweptPlane &other,
-         const Point &direction) {
+Point SweptConePlaneSupportDifference(const SweptCone &arShape1, const SweptPlane &arShape2,
+         const Point &arDirection) {
   Point first;
   {
-    Point supportPoint = CombatMathUtilities_CalculateSupport_Cone(swept.cone, direction);
-    if (swept.edges[0].dot(direction) > 0.0f)
-      supportPoint += swept.edges[0];
-    if (swept.edges[1].dot(direction) > 0.0f)
-      supportPoint += swept.edges[1];
+    Point supportPoint = CombatMathUtilities_CalculateSupport_Cone(arShape1.cone, arDirection);
+    if (arShape1.edges[0].dot(arDirection) > 0.0f)
+      supportPoint += arShape1.edges[0];
+    if (arShape1.edges[1].dot(arDirection) > 0.0f)
+      supportPoint += arShape1.edges[1];
     first = supportPoint;
   }
-  Point opposite(-direction.x, -direction.y, -direction.z);
+  Point opposite(-arDirection.x, -arDirection.y, -arDirection.z);
   Point second;
   {
-    Point supportPoint = CombatMathUtilities_CalculateSupport_HalfSpace(other.plane, Point(opposite));
+    Point supportPoint = CombatMathUtilities_CalculateSupport_HalfSpace(arShape2.plane, Point(opposite));
     for (unsigned i = 0; i < 2; ++i) {
-      const Point &edge = other.edges[i];
+      const Point &edge = arShape2.edges[i];
       if (edge.dot(opposite) > 0.0f)
         supportPoint += edge;
     }
@@ -7187,22 +7187,22 @@ struct SweptCone {
 
 extern NiPoint3 CombatMathUtilities_CalculateSupport_Cone(const Cone &cone, const NiPoint3 &direction);
 
-NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_Cone_Point(const SweptCone &swept, const Patch &patch,
-                    const NiPoint3 &direction) {
-  NiPoint3 first = CombatMathUtilities_CalculateSupport_Cone(swept.cone, direction);
-  if (swept.edges[0].dot(direction) > 0.0f)
-    first += swept.edges[0];
-  if (swept.edges[1].dot(direction) > 0.0f)
-    first += swept.edges[1];
-  NiPoint3 opposite(-direction.x, -direction.y, -direction.z);
-  NiPoint3 second = patch.origin;
+NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_Cone_Point(const SweptCone &arShape1, const Patch &arShape2,
+                    const NiPoint3 &arDirection) {
+  NiPoint3 support1 = CombatMathUtilities_CalculateSupport_Cone(arShape1.cone, arDirection);
+  if (arShape1.edges[0].dot(arDirection) > 0.0f)
+    support1 += arShape1.edges[0];
+  if (arShape1.edges[1].dot(arDirection) > 0.0f)
+    support1 += arShape1.edges[1];
+  NiPoint3 opposite(-arDirection.x, -arDirection.y, -arDirection.z);
+  NiPoint3 second = arShape2.origin;
   for (unsigned i = 0; i < 2; ++i) {
-    const NiPoint3 &edge = patch.edges[i];
+    const NiPoint3 &edge = arShape2.edges[i];
     const float projectedY = opposite.y * edge.y;
     if (opposite.x * edge.x + projectedY + edge.z * opposite.z > 0.0f)
       second += edge;
   }
-  return first - second;
+  return support1 - second;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Cone_Point
 
@@ -7259,22 +7259,22 @@ struct SweptBox {
   unsigned shapeData[2];
   NiPoint3 minimum, maximum, sweep;
 };
-NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_Cone_AABB_2(const SweptCone &swept, const SweptBox &box,
-                    const NiPoint3 &direction) {
-  NiPoint3 first = CombatMathUtilities_CalculateSupport_Cone(swept.cone, direction);
+NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_Cone_AABB_2(const SweptCone &arShape1, const SweptBox &arShape2,
+                    const NiPoint3 &arDirection) {
+  NiPoint3 support1 = CombatMathUtilities_CalculateSupport_Cone(arShape1.cone, arDirection);
   for (unsigned i = 0; i < 2; ++i) {
-    const NiPoint3 &edge = swept.edges[i];
-    if (edge.dot(direction) > 0.0f)
-      first += edge;
+    const NiPoint3 &edge = arShape1.edges[i];
+    if (edge.dot(arDirection) > 0.0f)
+      support1 += edge;
   }
-  NiPoint3 opposite(direction);
+  NiPoint3 opposite(arDirection);
   opposite = -opposite;
-  NiPoint3 second(opposite.x > 0.0f ? box.maximum.x : box.minimum.x,
-               opposite.y > 0.0f ? box.maximum.y : box.minimum.y,
-               opposite.z > 0.0f ? box.maximum.z : box.minimum.z);
-  if (box.sweep.dot(opposite) > 0.0f)
-    second += box.sweep;
-  return first - second;
+  NiPoint3 second(opposite.x > 0.0f ? arShape2.maximum.x : arShape2.minimum.x,
+               opposite.y > 0.0f ? arShape2.maximum.y : arShape2.minimum.y,
+               opposite.z > 0.0f ? arShape2.maximum.z : arShape2.minimum.z);
+  if (arShape2.sweep.dot(opposite) > 0.0f)
+    second += arShape2.sweep;
+  return support1 - second;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Cone_AABB_2
 
@@ -7332,12 +7332,12 @@ static __forceinline Vec3 SupB(void* inner, const Vec3& v, float dx, float dy, f
 
 // Returns support vertex difference between nested translated bounding volumes.
 // src: reasoned name
-Vec3* GetNestedSupportDiff(Vec3* out, LocalA* a, LocalB* b, const Vec3* dir) {
-    Vec3 sA = SupA(a->inner, a->v1, a->v2, *dir);
-    float nx = -dir->x;
-    float ny = -dir->y;
-    float nz = -dir->z;
-    Vec3 sB = SupB(b->inner, b->v1, nx, ny, nz);
+Vec3* GetNestedSupportDiff(Vec3* out, LocalA* arShape1, LocalB* arShape2, const Vec3* arDirection) {
+    Vec3 sA = SupA(arShape1->inner, arShape1->v1, arShape1->v2, *arDirection);
+    float nx = -arDirection->x;
+    float ny = -arDirection->y;
+    float nz = -arDirection->z;
+    Vec3 sB = SupB(arShape2->inner, arShape2->v1, nx, ny, nz);
     out->x = sA.x - sB.x;
     out->y = sA.y - sB.y;
     out->z = sA.z - sB.z;
@@ -7399,12 +7399,12 @@ static __forceinline Vec3 SupB(void* inner, const Vec3& v, float dx, float dy, f
 
 // Returns support vertex difference between nested translated bounding volumes.
 // src: reasoned name
-Vec3* GetNestedSupportDiff(Vec3* out, LocalA* a, LocalB* b, const Vec3* dir) {
-    Vec3 sA = SupA(a->inner, a->v1, a->v2, *dir);
-    float nx = -dir->x;
-    float ny = -dir->y;
-    float nz = -dir->z;
-    Vec3 sB = SupB(b->inner, b->v1, nx, ny, nz);
+Vec3* GetNestedSupportDiff(Vec3* out, LocalA* arShape1, LocalB* arShape2, const Vec3* arDirection) {
+    Vec3 sA = SupA(arShape1->inner, arShape1->v1, arShape1->v2, *arDirection);
+    float nx = -arDirection->x;
+    float ny = -arDirection->y;
+    float nz = -arDirection->z;
+    Vec3 sB = SupB(arShape2->inner, arShape2->v1, nx, ny, nz);
     out->x = sA.x - sB.x;
     out->y = sA.y - sB.y;
     out->z = sA.z - sB.z;
@@ -7465,12 +7465,12 @@ static __forceinline Vec3 SupB(void* inner, const Vec3& v, float dx, float dy, f
 
 // Returns support vertex difference between nested translated bounding volumes.
 // src: reasoned name
-Vec3* GetNestedSupportDiff(Vec3* out, LocalA* a, LocalB* b, const Vec3* dir) {
-    Vec3 sA = SupA(a->inner, a->v1, a->v2, *dir);
-    float nx = -dir->x;
-    float ny = -dir->y;
-    float nz = -dir->z;
-    Vec3 sB = SupB(b->inner, b->v1, nx, ny, nz);
+Vec3* GetNestedSupportDiff(Vec3* out, LocalA* arShape1, LocalB* arShape2, const Vec3* arDirection) {
+    Vec3 sA = SupA(arShape1->inner, arShape1->v1, arShape1->v2, *arDirection);
+    float nx = -arDirection->x;
+    float ny = -arDirection->y;
+    float nz = -arDirection->z;
+    Vec3 sB = SupB(arShape2->inner, arShape2->v1, nx, ny, nz);
     out->x = sA.x - sB.x;
     out->y = sA.y - sB.y;
     out->z = sA.z - sB.z;
@@ -7532,12 +7532,12 @@ static __forceinline Vec3 SupB(void* inner, const Vec3& v, float dx, float dy, f
 
 // Returns support vertex difference between nested translated bounding volumes.
 // src: reasoned name
-Vec3* GetNestedSupportDiff(Vec3* out, LocalA* a, LocalB* b, const Vec3* dir) {
-    Vec3 sA = SupA(a->inner, a->v1, a->v2, *dir);
-    float nx = -dir->x;
-    float ny = -dir->y;
-    float nz = -dir->z;
-    Vec3 sB = SupB(b->inner, b->v1, nx, ny, nz);
+Vec3* GetNestedSupportDiff(Vec3* out, LocalA* arShape1, LocalB* arShape2, const Vec3* arDirection) {
+    Vec3 sA = SupA(arShape1->inner, arShape1->v1, arShape1->v2, *arDirection);
+    float nx = -arDirection->x;
+    float ny = -arDirection->y;
+    float nz = -arDirection->z;
+    Vec3 sB = SupB(arShape2->inner, arShape2->v1, nx, ny, nz);
     out->x = sA.x - sB.x;
     out->y = sA.y - sB.y;
     out->z = sA.z - sB.z;
@@ -7724,13 +7724,13 @@ struct ShapeB {
 };
 
 // src: reasoned name (compute Minkowski support difference for ext(s2) vs aabb(s0))
-Vec3 ComputeSupportDiff(const ShapeA& a, const ShapeB& b, const Vec3& dir) {
-    Vec3 supA = CombatMathUtilities_CalculateSupport_Cone(a.baseShape, dir);
-    if (a.sweep1.Dot(dir) > 0.0f) supA += a.sweep1;
-    if (a.sweep2.Dot(dir) > 0.0f) supA += a.sweep2;
-    Vec3 negDir = -dir;
-    Vec3 supB = b.Support(negDir);
-    return supA - supB;
+Vec3 ComputeSupportDiff(const ShapeA& arShape1, const ShapeB& arShape2, const Vec3& arDirection) {
+    Vec3 support1 = CombatMathUtilities_CalculateSupport_Cone(arShape1.baseShape, arDirection);
+    if (arShape1.sweep1.Dot(arDirection) > 0.0f) support1 += arShape1.sweep1;
+    if (arShape1.sweep2.Dot(arDirection) > 0.0f) support1 += arShape1.sweep2;
+    Vec3 negDir = -arDirection;
+    Vec3 supB = arShape2.Support(negDir);
+    return support1 - supB;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Cone_AABB_3
 
@@ -7842,16 +7842,16 @@ static __forceinline Vec3 SupA(void* inner, const Vec3& v1, const Vec3& v2, cons
 
 // Returns support vertex difference between two-extent translated shape A and shape B.
 // src: reasoned name
-Vec3* SupportDiff(Vec3* out, LocalA* a, void* b, const Vec3* dir) {
-    Vec3 sA = SupA(a->inner, a->v1, a->v2, *dir);
-    Vec3 sB;
+Vec3* SupportDiff(Vec3* out, LocalA* arShape1, void* arShape2, const Vec3* arDirection) {
+    Vec3 sA = SupA(arShape1->inner, arShape1->v1, arShape1->v2, *arDirection);
+    Vec3 support2;
     {
-        Vec3 neg = { -dir->x, -dir->y, -dir->z };
-        CombatMathUtilities_CalculateSupport_Capsule(&sB, b, &neg);
+        Vec3 support1 = { -arDirection->x, -arDirection->y, -arDirection->z };
+        CombatMathUtilities_CalculateSupport_Capsule(&support2, arShape2, &support1);
     }
-    out->x = sA.x - sB.x;
-    out->y = sA.y - sB.y;
-    out->z = sA.z - sB.z;
+    out->x = sA.x - support2.x;
+    out->y = sA.y - support2.y;
+    out->z = sA.z - support2.z;
     return out;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Cone_Capsule_3
@@ -7891,16 +7891,16 @@ static __forceinline Vec3 SupA(void* inner, const Vec3& v1, const Vec3& v2, cons
 
 // Returns support vertex difference between two-extent translated shape A and shape B.
 // src: reasoned name
-Vec3* SupportDiff(Vec3* out, LocalA* a, void* b, const Vec3* dir) {
-    Vec3 sA = SupA(a->inner, a->v1, a->v2, *dir);
-    Vec3 sB;
+Vec3* SupportDiff(Vec3* out, LocalA* arShape1, void* arShape2, const Vec3* arDirection) {
+    Vec3 sA = SupA(arShape1->inner, arShape1->v1, arShape1->v2, *arDirection);
+    Vec3 support2;
     {
-        Vec3 neg = { -dir->x, -dir->y, -dir->z };
-        CombatMathUtilities_CalculateSupport_Cone(&sB, b, &neg);
+        Vec3 support1 = { -arDirection->x, -arDirection->y, -arDirection->z };
+        CombatMathUtilities_CalculateSupport_Cone(&support2, arShape2, &support1);
     }
-    out->x = sA.x - sB.x;
-    out->y = sA.y - sB.y;
-    out->z = sA.z - sB.z;
+    out->x = sA.x - support2.x;
+    out->y = sA.y - support2.y;
+    out->z = sA.z - support2.z;
     return out;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Cone_3
@@ -7941,16 +7941,16 @@ static __forceinline Vec3 SupA(void* inner, const Vec3& v1, const Vec3& v2, cons
 
 // Returns support vertex difference between two-extent translated shape A and shape B.
 // src: reasoned name
-Vec3* SupportDiff(Vec3* out, LocalA* a, void* b, const Vec3* dir) {
-    Vec3 sA = SupA(a->inner, a->v1, a->v2, *dir);
-    Vec3 sB;
+Vec3* SupportDiff(Vec3* out, LocalA* arShape1, void* arShape2, const Vec3* arDirection) {
+    Vec3 sA = SupA(arShape1->inner, arShape1->v1, arShape1->v2, *arDirection);
+    Vec3 support2;
     {
-        Vec3 neg = { -dir->x, -dir->y, -dir->z };
-        CombatMathUtilities_CalculateSupport_HalfSpace(&sB, b, &neg);
+        Vec3 support1 = { -arDirection->x, -arDirection->y, -arDirection->z };
+        CombatMathUtilities_CalculateSupport_HalfSpace(&support2, arShape2, &support1);
     }
-    out->x = sA.x - sB.x;
-    out->y = sA.y - sB.y;
-    out->z = sA.z - sB.z;
+    out->x = sA.x - support2.x;
+    out->y = sA.y - support2.y;
+    out->z = sA.z - support2.z;
     return out;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Cone_HalfSpace_3
@@ -8057,23 +8057,23 @@ struct SweptPlane {
 
 extern NiPoint3 CombatMathUtilities_CalculateSupport_HalfSpace(const HalfSpace &plane, const NiPoint3 &direction);
 
-NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace(const SweptPlane &swept, const SweptPlane &other,
-                    const NiPoint3 &direction) {
+NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace(const SweptPlane &arShape1, const SweptPlane &arShape2,
+                    const NiPoint3 &arDirection) {
   NiPoint3 first;
   {
-    NiPoint3 supportPoint = CombatMathUtilities_CalculateSupport_HalfSpace(swept.plane, direction);
-    if (swept.edges[0].dot(direction) > 0.0f)
-      supportPoint += swept.edges[0];
-    if (swept.edges[1].dot(direction) > 0.0f)
-      supportPoint += swept.edges[1];
+    NiPoint3 supportPoint = CombatMathUtilities_CalculateSupport_HalfSpace(arShape1.plane, arDirection);
+    if (arShape1.edges[0].dot(arDirection) > 0.0f)
+      supportPoint += arShape1.edges[0];
+    if (arShape1.edges[1].dot(arDirection) > 0.0f)
+      supportPoint += arShape1.edges[1];
     first = supportPoint;
   }
-  NiPoint3 opposite(-direction.x, -direction.y, -direction.z);
+  NiPoint3 opposite(-arDirection.x, -arDirection.y, -arDirection.z);
   NiPoint3 second;
   {
-    NiPoint3 supportPoint = CombatMathUtilities_CalculateSupport_HalfSpace(other.plane, NiPoint3(opposite));
+    NiPoint3 supportPoint = CombatMathUtilities_CalculateSupport_HalfSpace(arShape2.plane, NiPoint3(opposite));
     for (unsigned i = 0; i < 2; ++i) {
-      const NiPoint3 &edge = other.edges[i];
+      const NiPoint3 &edge = arShape2.edges[i];
       if (edge.dot(opposite) > 0.0f)
         supportPoint += edge;
     }
@@ -8123,27 +8123,27 @@ struct SweptBounds {
   NiPoint3 normal, minimum, maximum, edge[2];
 };
 
-NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_AABB(const SweptPlane &swept, const SweptBounds &bounds,
-                            const NiPoint3 &direction) {
-  NiPoint3 left = CombatMathUtilities_CalculateSupport_HalfSpace(swept.plane, direction);
-  if (swept.edges[0].dot(direction) > 0.0f)
-    left += swept.edges[0];
-  if (swept.edges[1].dot(direction) > 0.0f)
-    left += swept.edges[1];
+NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_AABB(const SweptPlane &arShape1, const SweptBounds &arShape2,
+                            const NiPoint3 &arDirection) {
+  NiPoint3 support1 = CombatMathUtilities_CalculateSupport_HalfSpace(arShape1.plane, arDirection);
+  if (arShape1.edges[0].dot(arDirection) > 0.0f)
+    support1 += arShape1.edges[0];
+  if (arShape1.edges[1].dot(arDirection) > 0.0f)
+    support1 += arShape1.edges[1];
 
-  const NiPoint3 opposite = -direction;
-  NiPoint3 right(opposite.x > 0.0f ? bounds.maximum.x : bounds.minimum.x,
-                      opposite.y > 0.0f ? bounds.maximum.y : bounds.minimum.y,
-                      opposite.z > 0.0f ? bounds.maximum.z : bounds.minimum.z);
+  const NiPoint3 opposite = -arDirection;
+  NiPoint3 right(opposite.x > 0.0f ? arShape2.maximum.x : arShape2.minimum.x,
+                      opposite.y > 0.0f ? arShape2.maximum.y : arShape2.minimum.y,
+                      opposite.z > 0.0f ? arShape2.maximum.z : arShape2.minimum.z);
 
   for (unsigned i = 0; i < 2; ++i) {
-    const NiPoint3 &edge = bounds.edge[i];
+    const NiPoint3 &edge = arShape2.edge[i];
     const float projectedY = opposite.y * edge.y;
     if (opposite.x * edge.x + projectedY + opposite.z * edge.z > 0.0f)
       right += edge;
   }
 
-  return left - right;
+  return support1 - right;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_AABB
 
@@ -8207,24 +8207,24 @@ struct SweptOrientedBox {
 extern NiPoint3 CombatMathUtilities_CalculateSupport_Box(const Box &box, const NiPoint3 &direction);
 
 // src: support routines for the two component shapes and their directed edges
-NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Box(const SweptPlane &swept,
-                                       const SweptOrientedBox &other,
-                                       const NiPoint3 &direction) {
+NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Box(const SweptPlane &arShape1,
+                                       const SweptOrientedBox &arShape2,
+                                       const NiPoint3 &arDirection) {
   NiPoint3 first;
   {
-    NiPoint3 supportPoint = CombatMathUtilities_CalculateSupport_HalfSpace(swept.plane, direction);
-    if (swept.edges[0].dot(direction) > 0.0f)
-      supportPoint += swept.edges[0];
-    if (swept.edges[1].dot(direction) > 0.0f)
-      supportPoint += swept.edges[1];
+    NiPoint3 supportPoint = CombatMathUtilities_CalculateSupport_HalfSpace(arShape1.plane, arDirection);
+    if (arShape1.edges[0].dot(arDirection) > 0.0f)
+      supportPoint += arShape1.edges[0];
+    if (arShape1.edges[1].dot(arDirection) > 0.0f)
+      supportPoint += arShape1.edges[1];
     first = supportPoint;
   }
-  NiPoint3 opposite(-direction.x, -direction.y, -direction.z);
+  NiPoint3 opposite(-arDirection.x, -arDirection.y, -arDirection.z);
   NiPoint3 second;
   {
-    NiPoint3 supportPoint = CombatMathUtilities_CalculateSupport_Box(other.box, NiPoint3(opposite));
+    NiPoint3 supportPoint = CombatMathUtilities_CalculateSupport_Box(arShape2.box, NiPoint3(opposite));
     for (unsigned i = 0; i < 2; ++i) {
-      const NiPoint3 &edge = other.edges[i].value;
+      const NiPoint3 &edge = arShape2.edges[i].value;
       if (edge.dot(opposite) > 0.0f)
         supportPoint += edge;
     }
@@ -8283,23 +8283,23 @@ struct SweptCapsule {
 
 extern Point CombatMathUtilities_CalculateSupport_Capsule(const Capsule &capsule, const Point &direction);
 // src: support calls for both shapes and projections onto the sweep edges
-Point SweptPlaneCapsuleSupportDifference(const SweptPlane &swept, const SweptCapsule &other,
-         const Point &direction) {
+Point SweptPlaneCapsuleSupportDifference(const SweptPlane &arShape1, const SweptCapsule &arShape2,
+         const Point &arDirection) {
   Point first;
   {
-    Point supportPoint = CombatMathUtilities_CalculateSupport_HalfSpace(swept.plane, direction);
-    if (swept.edges[0].dot(direction) > 0.0f)
-      supportPoint += swept.edges[0];
-    if (swept.edges[1].dot(direction) > 0.0f)
-      supportPoint += swept.edges[1];
+    Point supportPoint = CombatMathUtilities_CalculateSupport_HalfSpace(arShape1.plane, arDirection);
+    if (arShape1.edges[0].dot(arDirection) > 0.0f)
+      supportPoint += arShape1.edges[0];
+    if (arShape1.edges[1].dot(arDirection) > 0.0f)
+      supportPoint += arShape1.edges[1];
     first = supportPoint;
   }
-  Point opposite(-direction.x, -direction.y, -direction.z);
+  Point opposite(-arDirection.x, -arDirection.y, -arDirection.z);
   Point second;
   {
-    Point supportPoint = CombatMathUtilities_CalculateSupport_Capsule(other.capsule, Point(opposite));
+    Point supportPoint = CombatMathUtilities_CalculateSupport_Capsule(arShape2.capsule, Point(opposite));
     for (unsigned i = 0; i < 2; ++i) {
-      const Point &edge = other.edges[i];
+      const Point &edge = arShape2.edges[i];
       if (edge.dot(opposite) > 0.0f)
         supportPoint += edge;
     }
@@ -8365,23 +8365,23 @@ struct SweptCone {
 
 extern Point CombatMathUtilities_CalculateSupport_Cone(const TruncatedCone &cone, const Point &direction);
 // src: support calls for both shapes and projections onto the sweep edges
-Point SweptPlaneConeSupportDifference(const SweptPlane &swept, const SweptCone &other,
-         const Point &direction) {
+Point SweptPlaneConeSupportDifference(const SweptPlane &arShape1, const SweptCone &arShape2,
+         const Point &arDirection) {
   Point first;
   {
-    Point supportPoint = CombatMathUtilities_CalculateSupport_HalfSpace(swept.plane, direction);
-    if (swept.edges[0].dot(direction) > 0.0f)
-      supportPoint += swept.edges[0];
-    if (swept.edges[1].dot(direction) > 0.0f)
-      supportPoint += swept.edges[1];
+    Point supportPoint = CombatMathUtilities_CalculateSupport_HalfSpace(arShape1.plane, arDirection);
+    if (arShape1.edges[0].dot(arDirection) > 0.0f)
+      supportPoint += arShape1.edges[0];
+    if (arShape1.edges[1].dot(arDirection) > 0.0f)
+      supportPoint += arShape1.edges[1];
     first = supportPoint;
   }
-  Point opposite(-direction.x, -direction.y, -direction.z);
+  Point opposite(-arDirection.x, -arDirection.y, -arDirection.z);
   Point second;
   {
-    Point supportPoint = CombatMathUtilities_CalculateSupport_Cone(other.cone, Point(opposite));
+    Point supportPoint = CombatMathUtilities_CalculateSupport_Cone(arShape2.cone, Point(opposite));
     for (unsigned i = 0; i < 2; ++i) {
-      const Point &edge = other.edges[i];
+      const Point &edge = arShape2.edges[i];
       if (edge.dot(opposite) > 0.0f)
         supportPoint += edge;
     }
@@ -8437,22 +8437,22 @@ struct SweptPlane {
 
 extern NiPoint3 CombatMathUtilities_CalculateSupport_HalfSpace(const HalfSpace &plane, const NiPoint3 &direction);
 
-NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Point(const SweptPlane &swept, const Patch &patch,
-                    const NiPoint3 &direction) {
-  NiPoint3 first = CombatMathUtilities_CalculateSupport_HalfSpace(swept.plane, direction);
-  if (swept.edges[0].dot(direction) > 0.0f)
-    first += swept.edges[0];
-  if (swept.edges[1].dot(direction) > 0.0f)
-    first += swept.edges[1];
-  NiPoint3 opposite(-direction.x, -direction.y, -direction.z);
-  NiPoint3 second = patch.origin;
+NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Point(const SweptPlane &arShape1, const Patch &arShape2,
+                    const NiPoint3 &arDirection) {
+  NiPoint3 support1 = CombatMathUtilities_CalculateSupport_HalfSpace(arShape1.plane, arDirection);
+  if (arShape1.edges[0].dot(arDirection) > 0.0f)
+    support1 += arShape1.edges[0];
+  if (arShape1.edges[1].dot(arDirection) > 0.0f)
+    support1 += arShape1.edges[1];
+  NiPoint3 opposite(-arDirection.x, -arDirection.y, -arDirection.z);
+  NiPoint3 second = arShape2.origin;
   for (unsigned i = 0; i < 2; ++i) {
-    const NiPoint3 &edge = patch.edges[i];
+    const NiPoint3 &edge = arShape2.edges[i];
     const float projectedY = opposite.y * edge.y;
     if (opposite.x * edge.x + projectedY + edge.z * opposite.z > 0.0f)
       second += edge;
   }
-  return first - second;
+  return support1 - second;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Point
 
@@ -8504,22 +8504,22 @@ struct SweptBox {
   unsigned shapeData[2];
   NiPoint3 minimum, maximum, sweep;
 };
-NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_AABB_2(const SweptPlane &swept, const SweptBox &box,
-                    const NiPoint3 &direction) {
-  NiPoint3 first = CombatMathUtilities_CalculateSupport_HalfSpace(swept.plane, direction);
+NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_AABB_2(const SweptPlane &arShape1, const SweptBox &arShape2,
+                    const NiPoint3 &arDirection) {
+  NiPoint3 support1 = CombatMathUtilities_CalculateSupport_HalfSpace(arShape1.plane, arDirection);
   for (unsigned i = 0; i < 2; ++i) {
-    const NiPoint3 &edge = swept.edges[i];
-    if (edge.dot(direction) > 0.0f)
-      first += edge;
+    const NiPoint3 &edge = arShape1.edges[i];
+    if (edge.dot(arDirection) > 0.0f)
+      support1 += edge;
   }
-  NiPoint3 opposite(direction);
+  NiPoint3 opposite(arDirection);
   opposite = -opposite;
-  NiPoint3 second(opposite.x > 0.0f ? box.maximum.x : box.minimum.x,
-               opposite.y > 0.0f ? box.maximum.y : box.minimum.y,
-               opposite.z > 0.0f ? box.maximum.z : box.minimum.z);
-  if (box.sweep.dot(opposite) > 0.0f)
-    second += box.sweep;
-  return first - second;
+  NiPoint3 second(opposite.x > 0.0f ? arShape2.maximum.x : arShape2.minimum.x,
+               opposite.y > 0.0f ? arShape2.maximum.y : arShape2.minimum.y,
+               opposite.z > 0.0f ? arShape2.maximum.z : arShape2.minimum.z);
+  if (arShape2.sweep.dot(opposite) > 0.0f)
+    second += arShape2.sweep;
+  return support1 - second;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_AABB_2
 
@@ -8577,12 +8577,12 @@ static __forceinline Vec3 SupB(void* inner, const Vec3& v, float dx, float dy, f
 
 // Returns support vertex difference between nested translated bounding volumes.
 // src: reasoned name
-Vec3* GetNestedSupportDiff(Vec3* out, LocalA* a, LocalB* b, const Vec3* dir) {
-    Vec3 sA = SupA(a->inner, a->v1, a->v2, *dir);
-    float nx = -dir->x;
-    float ny = -dir->y;
-    float nz = -dir->z;
-    Vec3 sB = SupB(b->inner, b->v1, nx, ny, nz);
+Vec3* GetNestedSupportDiff(Vec3* out, LocalA* arShape1, LocalB* arShape2, const Vec3* arDirection) {
+    Vec3 sA = SupA(arShape1->inner, arShape1->v1, arShape1->v2, *arDirection);
+    float nx = -arDirection->x;
+    float ny = -arDirection->y;
+    float nz = -arDirection->z;
+    Vec3 sB = SupB(arShape2->inner, arShape2->v1, nx, ny, nz);
     out->x = sA.x - sB.x;
     out->y = sA.y - sB.y;
     out->z = sA.z - sB.z;
@@ -8644,12 +8644,12 @@ static __forceinline Vec3 SupB(void* inner, const Vec3& v, float dx, float dy, f
 
 // Returns support vertex difference between nested translated bounding volumes.
 // src: reasoned name
-Vec3* GetNestedSupportDiff(Vec3* out, LocalA* a, LocalB* b, const Vec3* dir) {
-    Vec3 sA = SupA(a->inner, a->v1, a->v2, *dir);
-    float nx = -dir->x;
-    float ny = -dir->y;
-    float nz = -dir->z;
-    Vec3 sB = SupB(b->inner, b->v1, nx, ny, nz);
+Vec3* GetNestedSupportDiff(Vec3* out, LocalA* arShape1, LocalB* arShape2, const Vec3* arDirection) {
+    Vec3 sA = SupA(arShape1->inner, arShape1->v1, arShape1->v2, *arDirection);
+    float nx = -arDirection->x;
+    float ny = -arDirection->y;
+    float nz = -arDirection->z;
+    Vec3 sB = SupB(arShape2->inner, arShape2->v1, nx, ny, nz);
     out->x = sA.x - sB.x;
     out->y = sA.y - sB.y;
     out->z = sA.z - sB.z;
@@ -8711,12 +8711,12 @@ static __forceinline Vec3 SupB(void* inner, const Vec3& v, float dx, float dy, f
 
 // Returns support vertex difference between nested translated bounding volumes.
 // src: reasoned name
-Vec3* GetNestedSupportDiff(Vec3* out, LocalA* a, LocalB* b, const Vec3* dir) {
-    Vec3 sA = SupA(a->inner, a->v1, a->v2, *dir);
-    float nx = -dir->x;
-    float ny = -dir->y;
-    float nz = -dir->z;
-    Vec3 sB = SupB(b->inner, b->v1, nx, ny, nz);
+Vec3* GetNestedSupportDiff(Vec3* out, LocalA* arShape1, LocalB* arShape2, const Vec3* arDirection) {
+    Vec3 sA = SupA(arShape1->inner, arShape1->v1, arShape1->v2, *arDirection);
+    float nx = -arDirection->x;
+    float ny = -arDirection->y;
+    float nz = -arDirection->z;
+    Vec3 sB = SupB(arShape2->inner, arShape2->v1, nx, ny, nz);
     out->x = sA.x - sB.x;
     out->y = sA.y - sB.y;
     out->z = sA.z - sB.z;
@@ -8777,12 +8777,12 @@ static __forceinline Vec3 SupB(void* inner, const Vec3& v, float dx, float dy, f
 
 // Returns support vertex difference between nested translated bounding volumes.
 // src: reasoned name
-Vec3* GetNestedSupportDiff(Vec3* out, LocalA* a, LocalB* b, const Vec3* dir) {
-    Vec3 sA = SupA(a->inner, a->v1, a->v2, *dir);
-    float nx = -dir->x;
-    float ny = -dir->y;
-    float nz = -dir->z;
-    Vec3 sB = SupB(b->inner, b->v1, nx, ny, nz);
+Vec3* GetNestedSupportDiff(Vec3* out, LocalA* arShape1, LocalB* arShape2, const Vec3* arDirection) {
+    Vec3 sA = SupA(arShape1->inner, arShape1->v1, arShape1->v2, *arDirection);
+    float nx = -arDirection->x;
+    float ny = -arDirection->y;
+    float nz = -arDirection->z;
+    Vec3 sB = SupB(arShape2->inner, arShape2->v1, nx, ny, nz);
     out->x = sA.x - sB.x;
     out->y = sA.y - sB.y;
     out->z = sA.z - sB.z;
@@ -8969,13 +8969,13 @@ struct ShapeB {
 };
 
 // src: reasoned name (compute Minkowski support difference for ext(s2) vs aabb(s0))
-Vec3 ComputeSupportDiff(const ShapeA& a, const ShapeB& b, const Vec3& dir) {
-    Vec3 supA = CombatMathUtilities_CalculateSupport_HalfSpace(a.baseShape, dir);
-    if (a.sweep1.Dot(dir) > 0.0f) supA += a.sweep1;
-    if (a.sweep2.Dot(dir) > 0.0f) supA += a.sweep2;
-    Vec3 negDir = -dir;
-    Vec3 supB = b.Support(negDir);
-    return supA - supB;
+Vec3 ComputeSupportDiff(const ShapeA& arShape1, const ShapeB& arShape2, const Vec3& arDirection) {
+    Vec3 support1 = CombatMathUtilities_CalculateSupport_HalfSpace(arShape1.baseShape, arDirection);
+    if (arShape1.sweep1.Dot(arDirection) > 0.0f) support1 += arShape1.sweep1;
+    if (arShape1.sweep2.Dot(arDirection) > 0.0f) support1 += arShape1.sweep2;
+    Vec3 negDir = -arDirection;
+    Vec3 supB = arShape2.Support(negDir);
+    return support1 - supB;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_AABB_3
 
@@ -9088,16 +9088,16 @@ static __forceinline Vec3 SupA(void* inner, const Vec3& v1, const Vec3& v2, cons
 
 // Returns support vertex difference between two-extent translated shape A and shape B.
 // src: reasoned name
-Vec3* SupportDiff(Vec3* out, LocalA* a, void* b, const Vec3* dir) {
-    Vec3 sA = SupA(a->inner, a->v1, a->v2, *dir);
-    Vec3 sB;
+Vec3* SupportDiff(Vec3* out, LocalA* arShape1, void* arShape2, const Vec3* arDirection) {
+    Vec3 sA = SupA(arShape1->inner, arShape1->v1, arShape1->v2, *arDirection);
+    Vec3 support2;
     {
-        Vec3 neg = { -dir->x, -dir->y, -dir->z };
-        CombatMathUtilities_CalculateSupport_Capsule(&sB, b, &neg);
+        Vec3 support1 = { -arDirection->x, -arDirection->y, -arDirection->z };
+        CombatMathUtilities_CalculateSupport_Capsule(&support2, arShape2, &support1);
     }
-    out->x = sA.x - sB.x;
-    out->y = sA.y - sB.y;
-    out->z = sA.z - sB.z;
+    out->x = sA.x - support2.x;
+    out->y = sA.y - support2.y;
+    out->z = sA.z - support2.z;
     return out;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Capsule_3
@@ -9138,16 +9138,16 @@ static __forceinline Vec3 SupA(void* inner, const Vec3& v1, const Vec3& v2, cons
 
 // Returns support vertex difference between two-extent translated shape A and shape B.
 // src: reasoned name
-Vec3* SupportDiff(Vec3* out, LocalA* a, void* b, const Vec3* dir) {
-    Vec3 sA = SupA(a->inner, a->v1, a->v2, *dir);
-    Vec3 sB;
+Vec3* SupportDiff(Vec3* out, LocalA* arShape1, void* arShape2, const Vec3* arDirection) {
+    Vec3 sA = SupA(arShape1->inner, arShape1->v1, arShape1->v2, *arDirection);
+    Vec3 support2;
     {
-        Vec3 neg = { -dir->x, -dir->y, -dir->z };
-        CombatMathUtilities_CalculateSupport_Cone(&sB, b, &neg);
+        Vec3 support1 = { -arDirection->x, -arDirection->y, -arDirection->z };
+        CombatMathUtilities_CalculateSupport_Cone(&support2, arShape2, &support1);
     }
-    out->x = sA.x - sB.x;
-    out->y = sA.y - sB.y;
-    out->z = sA.z - sB.z;
+    out->x = sA.x - support2.x;
+    out->y = sA.y - support2.y;
+    out->z = sA.z - support2.z;
     return out;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Cone_3
@@ -9187,16 +9187,16 @@ static __forceinline Vec3 SupA(void* inner, const Vec3& v1, const Vec3& v2, cons
 
 // Returns support vertex difference between two-extent translated shape A and shape B.
 // src: reasoned name
-Vec3* SupportDiff(Vec3* out, LocalA* a, void* b, const Vec3* dir) {
-    Vec3 sA = SupA(a->inner, a->v1, a->v2, *dir);
-    Vec3 sB;
+Vec3* SupportDiff(Vec3* out, LocalA* arShape1, void* arShape2, const Vec3* arDirection) {
+    Vec3 sA = SupA(arShape1->inner, arShape1->v1, arShape1->v2, *arDirection);
+    Vec3 support2;
     {
-        Vec3 neg = { -dir->x, -dir->y, -dir->z };
-        CombatMathUtilities_CalculateSupport_HalfSpace(&sB, b, &neg);
+        Vec3 support1 = { -arDirection->x, -arDirection->y, -arDirection->z };
+        CombatMathUtilities_CalculateSupport_HalfSpace(&support2, arShape2, &support1);
     }
-    out->x = sA.x - sB.x;
-    out->y = sA.y - sB.y;
-    out->z = sA.z - sB.z;
+    out->x = sA.x - support2.x;
+    out->y = sA.y - support2.y;
+    out->z = sA.z - support2.z;
     return out;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_3
@@ -9246,22 +9246,22 @@ struct Sphere
 
 Vector3* CombatMathUtilities_CalculateSupport_HalfSpace(Vector3* result, const BaseShape* shape, const Vector3& direction);
 
-Vector3* CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Point_3(Vector3* result, const OffsetShape* shape,
-                       const Sphere* other, const Vector3& direction)
+Vector3* CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Point_3(Vector3* result, const OffsetShape* arShape1,
+                       const Sphere* arShape2, const Vector3& arDirection)
 {
-    Vector3 point;
-    CombatMathUtilities_CalculateSupport_HalfSpace(&point, &shape->base, direction);
-    if (shape->firstOffset.Dot(direction) > 0.0f)
-        point.Add(shape->firstOffset);
-    if (shape->secondOffset.Dot(direction) > 0.0f)
-        point.Add(shape->secondOffset);
+    Vector3 support1;
+    CombatMathUtilities_CalculateSupport_HalfSpace(&support1, &arShape1->base, arDirection);
+    if (arShape1->firstOffset.Dot(arDirection) > 0.0f)
+        support1.Add(arShape1->firstOffset);
+    if (arShape1->secondOffset.Dot(arDirection) > 0.0f)
+        support1.Add(arShape1->secondOffset);
 
-    point.x -= other->center.x;
-    point.y -= other->center.y;
-    point.z -= other->center.z;
-    result->x = point.x;
-    result->y = point.y;
-    result->z = point.z;
+    support1.x -= arShape2->center.x;
+    support1.y -= arShape2->center.y;
+    support1.z -= arShape2->center.z;
+    result->x = support1.x;
+    result->y = support1.y;
+    result->z = support1.z;
     return result;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Point_3
@@ -9418,21 +9418,21 @@ struct SweptBounds {
     NiPoint3 normal, minimum, maximum, edge[2];
 };
 
-NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_Point_AABB(const SupportFace& face, const SweptBounds& bounds, const NiPoint3& direction)
+NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_Point_AABB(const SupportFace& arShape1, const SweptBounds& arShape2, const NiPoint3& arDirection)
 {
-    NiPoint3 left = face.origin;
-    if (face.edge[0].dot(direction) > 0.0f)
-        left += face.edge[0];
-    if (face.edge[1].dot(direction) > 0.0f)
-        left += face.edge[1];
+    NiPoint3 left = arShape1.origin;
+    if (arShape1.edge[0].dot(arDirection) > 0.0f)
+        left += arShape1.edge[0];
+    if (arShape1.edge[1].dot(arDirection) > 0.0f)
+        left += arShape1.edge[1];
 
-    const NiPoint3 opposite = -direction;
-    NiPoint3 right(opposite.x > 0.0f ? bounds.maximum.x : bounds.minimum.x,
-                        opposite.y > 0.0f ? bounds.maximum.y : bounds.minimum.y,
-                        opposite.z > 0.0f ? bounds.maximum.z : bounds.minimum.z);
+    const NiPoint3 opposite = -arDirection;
+    NiPoint3 right(opposite.x > 0.0f ? arShape2.maximum.x : arShape2.minimum.x,
+                        opposite.y > 0.0f ? arShape2.maximum.y : arShape2.minimum.y,
+                        opposite.z > 0.0f ? arShape2.maximum.z : arShape2.minimum.z);
 
     for (unsigned i = 0; i < 2; ++i) {
-        const NiPoint3& edge = bounds.edge[i];
+        const NiPoint3& edge = arShape2.edge[i];
         const float projectedY = opposite.y * edge.y;
         if (opposite.x * edge.x + projectedY + opposite.z * edge.z > 0.0f)
             right += edge;
@@ -9498,22 +9498,22 @@ struct SweptOrientedBox {
 
 extern NiPoint3 CombatMathUtilities_CalculateSupport_Box(const Box &box, const NiPoint3 &direction);
 
-NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_Point_Box(const Patch &patch, const SweptOrientedBox &swept,
-                    const NiPoint3 &direction) {
-  NiPoint3 first = patch.origin;
-  if (patch.edges[0].dot(direction) > 0.0f)
-    first += patch.edges[0];
-  if (patch.edges[1].dot(direction) > 0.0f)
-    first += patch.edges[1];
-  const NiPoint3 opposite = -direction;
-  NiPoint3 second = CombatMathUtilities_CalculateSupport_Box(swept.box, NiPoint3(opposite));
+NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_Point_Box(const Patch &arShape1, const SweptOrientedBox &arShape2,
+                    const NiPoint3 &arDirection) {
+  NiPoint3 first = arShape1.origin;
+  if (arShape1.edges[0].dot(arDirection) > 0.0f)
+    first += arShape1.edges[0];
+  if (arShape1.edges[1].dot(arDirection) > 0.0f)
+    first += arShape1.edges[1];
+  const NiPoint3 opposite = -arDirection;
+  NiPoint3 support2 = CombatMathUtilities_CalculateSupport_Box(arShape2.box, NiPoint3(opposite));
   for (unsigned i = 0; i < 2; ++i) {
-    const NiPoint3 &edge = swept.edges[i].value;
+    const NiPoint3 &edge = arShape2.edges[i].value;
     const float projectedY = opposite.y * edge.y;
     if (opposite.x * edge.x + projectedY + edge.z * opposite.z > 0.0f)
-      second += edge;
+      support2 += edge;
   }
-  return first - second;
+  return first - support2;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Point_Box
 
@@ -9562,22 +9562,22 @@ struct SweptCapsule {
 
 extern NiPoint3 CombatMathUtilities_CalculateSupport_Capsule(const Capsule &capsule, const NiPoint3 &direction);
 
-NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_Point_Capsule(const Patch &patch, const SweptCapsule &swept,
-                    const NiPoint3 &direction) {
-  NiPoint3 first = patch.origin;
-  if (patch.edges[0].dot(direction) > 0.0f)
-    first += patch.edges[0];
-  if (patch.edges[1].dot(direction) > 0.0f)
-    first += patch.edges[1];
-  const NiPoint3 opposite = -direction;
-  NiPoint3 second = CombatMathUtilities_CalculateSupport_Capsule(swept.capsule, NiPoint3(opposite));
+NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_Point_Capsule(const Patch &arShape1, const SweptCapsule &arShape2,
+                    const NiPoint3 &arDirection) {
+  NiPoint3 first = arShape1.origin;
+  if (arShape1.edges[0].dot(arDirection) > 0.0f)
+    first += arShape1.edges[0];
+  if (arShape1.edges[1].dot(arDirection) > 0.0f)
+    first += arShape1.edges[1];
+  const NiPoint3 opposite = -arDirection;
+  NiPoint3 support2 = CombatMathUtilities_CalculateSupport_Capsule(arShape2.capsule, NiPoint3(opposite));
   for (unsigned i = 0; i < 2; ++i) {
-    const NiPoint3 &edge = swept.edges[i];
+    const NiPoint3 &edge = arShape2.edges[i];
     const float projectedY = opposite.y * edge.y;
     if (opposite.x * edge.x + projectedY + edge.z * opposite.z > 0.0f)
-      second += edge;
+      support2 += edge;
   }
-  return first - second;
+  return first - support2;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Point_Capsule
 
@@ -9642,28 +9642,28 @@ extern "C" void CombatMathUtilities_CalculateSupport_Cone(
     NiPoint3 direction);
 
 NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_Point_Cone(
-    const ExtrudedPointShape* shapeA,
-    const ExtrudedCylinderShape* shapeB,
-    const NiPoint3& direction) {
-    NiPoint3 supportA = shapeA->origin;
-    if (shapeA->sweepAxis1.Dot(direction) > 0.0f) {
-        supportA += shapeA->sweepAxis1;
+    const ExtrudedPointShape* arShape1,
+    const ExtrudedCylinderShape* arShape2,
+    const NiPoint3& arDirection) {
+    NiPoint3 supportA = arShape1->origin;
+    if (arShape1->sweepAxis1.Dot(arDirection) > 0.0f) {
+        supportA += arShape1->sweepAxis1;
     }
-    if (shapeA->sweepAxis2.Dot(direction) > 0.0f) {
-        supportA += shapeA->sweepAxis2;
-    }
-
-    NiPoint3 negDir = -direction;
-    NiPoint3 supportB;
-    CombatMathUtilities_CalculateSupport_Cone(&supportB, &shapeB->baseShape, negDir);
-    if (shapeB->sweepAxis1.Dot(negDir) > 0.0f) {
-        supportB += shapeB->sweepAxis1;
-    }
-    if (shapeB->sweepAxis2.Dot(negDir) > 0.0f) {
-        supportB += shapeB->sweepAxis2;
+    if (arShape1->sweepAxis2.Dot(arDirection) > 0.0f) {
+        supportA += arShape1->sweepAxis2;
     }
 
-    return supportA - supportB;
+    NiPoint3 negDir = -arDirection;
+    NiPoint3 support2;
+    CombatMathUtilities_CalculateSupport_Cone(&support2, &arShape2->baseShape, negDir);
+    if (arShape2->sweepAxis1.Dot(negDir) > 0.0f) {
+        support2 += arShape2->sweepAxis1;
+    }
+    if (arShape2->sweepAxis2.Dot(negDir) > 0.0f) {
+        support2 += arShape2->sweepAxis2;
+    }
+
+    return supportA - support2;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Point_Cone
 
@@ -9855,12 +9855,12 @@ struct ShapeB {
 };
 
 // src: reasoned name (compute Minkowski support difference for point(s2) vs aabb(s1))
-Vec3 ComputeSupportDiff(const ShapeA& a, const ShapeB& b, const Vec3& dir) {
-    Vec3 supA = a.pt;
-    if (a.sweep1.Dot(dir) > 0.0f) supA += a.sweep1;
-    if (a.sweep2.Dot(dir) > 0.0f) supA += a.sweep2;
-    Vec3 negDir = -dir;
-    Vec3 supB = b.Support(negDir);
+Vec3 ComputeSupportDiff(const ShapeA& arShape1, const ShapeB& arShape2, const Vec3& arDirection) {
+    Vec3 supA = arShape1.pt;
+    if (arShape1.sweep1.Dot(arDirection) > 0.0f) supA += arShape1.sweep1;
+    if (arShape1.sweep2.Dot(arDirection) > 0.0f) supA += arShape1.sweep2;
+    Vec3 negDir = -arDirection;
+    Vec3 supB = arShape2.Support(negDir);
     return supA - supB;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Point_AABB_2
@@ -9916,14 +9916,14 @@ struct ShapeB {
 };
 
 // src: reasoned name (compute Minkowski support difference for point(s2) vs ext(s1))
-Vec3 ComputeSupportDiff(const ShapeA& a, const ShapeB& b, const Vec3& dir) {
-    Vec3 supA = a.pt;
-    if (a.sweep1.Dot(dir) > 0.0f) supA += a.sweep1;
-    if (a.sweep2.Dot(dir) > 0.0f) supA += a.sweep2;
-    Vec3 negDir = -dir;
-    Vec3 supB = CombatMathUtilities_CalculateSupport_Box(b.baseShape, Vec3(negDir));
-    if (b.sweep1.Dot(negDir) > 0.0f) supB += b.sweep1;
-    return supA - supB;
+Vec3 ComputeSupportDiff(const ShapeA& arShape1, const ShapeB& arShape2, const Vec3& arDirection) {
+    Vec3 supA = arShape1.pt;
+    if (arShape1.sweep1.Dot(arDirection) > 0.0f) supA += arShape1.sweep1;
+    if (arShape1.sweep2.Dot(arDirection) > 0.0f) supA += arShape1.sweep2;
+    Vec3 negDir = -arDirection;
+    Vec3 support2 = CombatMathUtilities_CalculateSupport_Box(arShape2.baseShape, Vec3(negDir));
+    if (arShape2.sweep1.Dot(negDir) > 0.0f) support2 += arShape2.sweep1;
+    return supA - support2;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Point_Box_2
 
@@ -9978,14 +9978,14 @@ struct ShapeB {
 };
 
 // src: reasoned name (compute Minkowski support difference for point(s2) vs ext(s1))
-Vec3 ComputeSupportDiff(const ShapeA& a, const ShapeB& b, const Vec3& dir) {
-    Vec3 supA = a.pt;
-    if (a.sweep1.Dot(dir) > 0.0f) supA += a.sweep1;
-    if (a.sweep2.Dot(dir) > 0.0f) supA += a.sweep2;
-    Vec3 negDir = -dir;
-    Vec3 supB = CombatMathUtilities_CalculateSupport_Capsule(b.baseShape, Vec3(negDir));
-    if (b.sweep1.Dot(negDir) > 0.0f) supB += b.sweep1;
-    return supA - supB;
+Vec3 ComputeSupportDiff(const ShapeA& arShape1, const ShapeB& arShape2, const Vec3& arDirection) {
+    Vec3 supA = arShape1.pt;
+    if (arShape1.sweep1.Dot(arDirection) > 0.0f) supA += arShape1.sweep1;
+    if (arShape1.sweep2.Dot(arDirection) > 0.0f) supA += arShape1.sweep2;
+    Vec3 negDir = -arDirection;
+    Vec3 support2 = CombatMathUtilities_CalculateSupport_Capsule(arShape2.baseShape, Vec3(negDir));
+    if (arShape2.sweep1.Dot(negDir) > 0.0f) support2 += arShape2.sweep1;
+    return supA - support2;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Point_Capsule_2
 
@@ -10040,14 +10040,14 @@ struct ShapeB {
 };
 
 // src: reasoned name (compute Minkowski support difference for point(s2) vs ext(s1))
-Vec3 ComputeSupportDiff(const ShapeA& a, const ShapeB& b, const Vec3& dir) {
-    Vec3 supA = a.pt;
-    if (a.sweep1.Dot(dir) > 0.0f) supA += a.sweep1;
-    if (a.sweep2.Dot(dir) > 0.0f) supA += a.sweep2;
-    Vec3 negDir = -dir;
-    Vec3 supB = CombatMathUtilities_CalculateSupport_Cone(b.baseShape, Vec3(negDir));
-    if (b.sweep1.Dot(negDir) > 0.0f) supB += b.sweep1;
-    return supA - supB;
+Vec3 ComputeSupportDiff(const ShapeA& arShape1, const ShapeB& arShape2, const Vec3& arDirection) {
+    Vec3 supA = arShape1.pt;
+    if (arShape1.sweep1.Dot(arDirection) > 0.0f) supA += arShape1.sweep1;
+    if (arShape1.sweep2.Dot(arDirection) > 0.0f) supA += arShape1.sweep2;
+    Vec3 negDir = -arDirection;
+    Vec3 support2 = CombatMathUtilities_CalculateSupport_Cone(arShape2.baseShape, Vec3(negDir));
+    if (arShape2.sweep1.Dot(negDir) > 0.0f) support2 += arShape2.sweep1;
+    return supA - support2;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Point_Cone_2
 
@@ -10102,14 +10102,14 @@ struct ShapeB {
 };
 
 // src: reasoned name (compute Minkowski support difference for point(s2) vs ext(s1))
-Vec3 ComputeSupportDiff(const ShapeA& a, const ShapeB& b, const Vec3& dir) {
-    Vec3 supA = a.pt;
-    if (a.sweep1.Dot(dir) > 0.0f) supA += a.sweep1;
-    if (a.sweep2.Dot(dir) > 0.0f) supA += a.sweep2;
-    Vec3 negDir = -dir;
-    Vec3 supB = CombatMathUtilities_CalculateSupport_HalfSpace(b.baseShape, Vec3(negDir));
-    if (b.sweep1.Dot(negDir) > 0.0f) supB += b.sweep1;
-    return supA - supB;
+Vec3 ComputeSupportDiff(const ShapeA& arShape1, const ShapeB& arShape2, const Vec3& arDirection) {
+    Vec3 supA = arShape1.pt;
+    if (arShape1.sweep1.Dot(arDirection) > 0.0f) supA += arShape1.sweep1;
+    if (arShape1.sweep2.Dot(arDirection) > 0.0f) supA += arShape1.sweep2;
+    Vec3 negDir = -arDirection;
+    Vec3 support2 = CombatMathUtilities_CalculateSupport_HalfSpace(arShape2.baseShape, Vec3(negDir));
+    if (arShape2.sweep1.Dot(negDir) > 0.0f) support2 += arShape2.sweep1;
+    return supA - support2;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Point_HalfSpace_2
 
@@ -10168,12 +10168,12 @@ struct ShapeB {
 };
 
 // src: reasoned name (compute Minkowski support difference for point(s2) vs point(s1))
-Vec3 ComputeSupportDiff(const ShapeA& a, const ShapeB& b, const Vec3& dir) {
-    Vec3 supA = a.pt;
-    if (a.sweep1.Dot(dir) > 0.0f) supA += a.sweep1;
-    if (a.sweep2.Dot(dir) > 0.0f) supA += a.sweep2;
-    Vec3 negDir = -dir;
-    Vec3 supB = b.Support(negDir);
+Vec3 ComputeSupportDiff(const ShapeA& arShape1, const ShapeB& arShape2, const Vec3& arDirection) {
+    Vec3 supA = arShape1.pt;
+    if (arShape1.sweep1.Dot(arDirection) > 0.0f) supA += arShape1.sweep1;
+    if (arShape1.sweep2.Dot(arDirection) > 0.0f) supA += arShape1.sweep2;
+    Vec3 negDir = -arDirection;
+    Vec3 supB = arShape2.Support(negDir);
     return supA - supB;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Point_2
@@ -10221,10 +10221,10 @@ struct SweptShape
 };
 
 // Support point of the Minkowski difference of a twice-swept point and a box.
-NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_Point_AABB_3(const SweptShape<SweptShape<PointShape> >& first, const AABB& second, const NiPoint3& direction)
+NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_Point_AABB_3(const SweptShape<SweptShape<PointShape> >& arShape1, const AABB& arShape2, const NiPoint3& arDirection)
 {
-    NiPoint3 a = first.GetSupport(direction);
-    NiPoint3 b = second.GetSupport(-direction);
+    NiPoint3 a = arShape1.GetSupport(arDirection);
+    NiPoint3 b = arShape2.GetSupport(-arDirection);
     return NiPoint3(a.x - b.x, a.y - b.y, a.z - b.z);
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Point_AABB_3
@@ -10242,18 +10242,18 @@ struct Pair3Context {
 NiPoint3 CombatMathUtilities_CalculateSupport_Box(const void* context, const NiPoint3& direction);
 
 // Start point from the context, nudged by the vectors that face the direction, minus a helper offset.
-NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_Point_Box_3(const Pair3Context* ctx, const void* aux, const NiPoint3& direction)
+NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_Point_Box_3(const Pair3Context* arShape1, const void* arShape2, const NiPoint3& arDirection)
 {
-    NiPoint3 point = ctx->field_0c;
-    if (ctx->field_18.Dot(direction) > 0.0f) {
-        point += ctx->field_18;
+    NiPoint3 point = arShape1->field_0c;
+    if (arShape1->field_18.Dot(arDirection) > 0.0f) {
+        point += arShape1->field_18;
     }
-    if (ctx->field_24.Dot(direction) > 0.0f) {
-        point += ctx->field_24;
+    if (arShape1->field_24.Dot(arDirection) > 0.0f) {
+        point += arShape1->field_24;
     }
-    NiPoint3 reversed = -direction;
-    NiPoint3 offset = CombatMathUtilities_CalculateSupport_Box(aux, reversed);
-    return point - offset;
+    NiPoint3 reversed = -arDirection;
+    NiPoint3 support2 = CombatMathUtilities_CalculateSupport_Box(arShape2, reversed);
+    return point - support2;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Point_Box_3
 
@@ -10303,13 +10303,13 @@ struct ShapeA {
 };
 
 // src: reasoned name (compute Minkowski support difference for point(s2) vs ext(s0))
-Vec3 ComputeSupportDiff(const ShapeA& a, const void* b, const Vec3& dir) {
-    Vec3 supA = a.pt;
-    if (a.sweep1.Dot(dir) > 0.0f) supA += a.sweep1;
-    if (a.sweep2.Dot(dir) > 0.0f) supA += a.sweep2;
-    Vec3 negDir = -dir;
-    Vec3 supB = CombatMathUtilities_CalculateSupport_Capsule(b, negDir);
-    return supA - supB;
+Vec3 ComputeSupportDiff(const ShapeA& arShape1, const void* arShape2, const Vec3& arDirection) {
+    Vec3 supA = arShape1.pt;
+    if (arShape1.sweep1.Dot(arDirection) > 0.0f) supA += arShape1.sweep1;
+    if (arShape1.sweep2.Dot(arDirection) > 0.0f) supA += arShape1.sweep2;
+    Vec3 negDir = -arDirection;
+    Vec3 support2 = CombatMathUtilities_CalculateSupport_Capsule(arShape2, negDir);
+    return supA - support2;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Point_Capsule_3
 
@@ -10359,13 +10359,13 @@ struct ShapeA {
 };
 
 // src: reasoned name (compute Minkowski support difference for point(s2) vs ext(s0))
-Vec3 ComputeSupportDiff(const ShapeA& a, const void* b, const Vec3& dir) {
-    Vec3 supA = a.pt;
-    if (a.sweep1.Dot(dir) > 0.0f) supA += a.sweep1;
-    if (a.sweep2.Dot(dir) > 0.0f) supA += a.sweep2;
-    Vec3 negDir = -dir;
-    Vec3 supB = CombatMathUtilities_CalculateSupport_Cone(b, negDir);
-    return supA - supB;
+Vec3 ComputeSupportDiff(const ShapeA& arShape1, const void* arShape2, const Vec3& arDirection) {
+    Vec3 supA = arShape1.pt;
+    if (arShape1.sweep1.Dot(arDirection) > 0.0f) supA += arShape1.sweep1;
+    if (arShape1.sweep2.Dot(arDirection) > 0.0f) supA += arShape1.sweep2;
+    Vec3 negDir = -arDirection;
+    Vec3 support2 = CombatMathUtilities_CalculateSupport_Cone(arShape2, negDir);
+    return supA - support2;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Point_Cone_3
 
@@ -10415,13 +10415,13 @@ struct ShapeA {
 };
 
 // src: reasoned name (compute Minkowski support difference for point(s2) vs ext(s0))
-Vec3 ComputeSupportDiff(const ShapeA& a, const void* b, const Vec3& dir) {
-    Vec3 supA = a.pt;
-    if (a.sweep1.Dot(dir) > 0.0f) supA += a.sweep1;
-    if (a.sweep2.Dot(dir) > 0.0f) supA += a.sweep2;
-    Vec3 negDir = -dir;
-    Vec3 supB = CombatMathUtilities_CalculateSupport_HalfSpace(b, negDir);
-    return supA - supB;
+Vec3 ComputeSupportDiff(const ShapeA& arShape1, const void* arShape2, const Vec3& arDirection) {
+    Vec3 supA = arShape1.pt;
+    if (arShape1.sweep1.Dot(arDirection) > 0.0f) supA += arShape1.sweep1;
+    if (arShape1.sweep2.Dot(arDirection) > 0.0f) supA += arShape1.sweep2;
+    Vec3 negDir = -arDirection;
+    Vec3 support2 = CombatMathUtilities_CalculateSupport_HalfSpace(arShape2, negDir);
+    return supA - support2;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Point_HalfSpace_3
 
@@ -10491,24 +10491,24 @@ NiPoint3 CalculateSupport(const SweptShape<SweptShape<Point> >& arShape1, const 
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_AABB_4 {
 uint64_t CombatMathUtilities_CalculateSupport_CombatMathUtilities_AABB(uint64_t, uint64_t);
 
-uint64_t CombatMathUtilities_CalculateSupport_SweptShape_AABB_4(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint64_t CombatMathUtilities_CalculateSupport_SweptShape_AABB_4(uint64_t arg1, uint64_t arSweptShape, uint64_t arDirection)
 {
-    CombatMathUtilities_CalculateSupport_CombatMathUtilities_AABB(arg1, (arg2 + 4));
-    const float value2 = *reinterpret_cast<const float*>(arg2 + 0x30);
-    const float value3 = *reinterpret_cast<const float*>(arg3 + 0x4);
-    const float value4 = *reinterpret_cast<const float*>(arg3 + 0x8);
-    const float value5 = *reinterpret_cast<const float*>(arg2 + 0x34);
-    const float value6 = *reinterpret_cast<const float*>(arg2 + 0x38);
-    const float value7 = *reinterpret_cast<const float*>(arg3);
+    CombatMathUtilities_CalculateSupport_CombatMathUtilities_AABB(arg1, (arSweptShape + 4));
+    const float value2 = *reinterpret_cast<const float*>(arSweptShape + 0x30);
+    const float value3 = *reinterpret_cast<const float*>(arDirection + 0x4);
+    const float value4 = *reinterpret_cast<const float*>(arDirection + 0x8);
+    const float value5 = *reinterpret_cast<const float*>(arSweptShape + 0x34);
+    const float value6 = *reinterpret_cast<const float*>(arSweptShape + 0x38);
+    const float value7 = *reinterpret_cast<const float*>(arDirection);
     if (!((((value3 * value5) + (value2 * value7)) + (value4 * value6)) > _mm_cvtss_f32(_mm_setzero_ps()))) {
         return arg1;
     }
     const float value8 = *reinterpret_cast<const float*>(arg1 + 0x4);
     const float value9 = *reinterpret_cast<const float*>(arg1);
     *reinterpret_cast<float*>(arg1) = (value2 + value9);
-    const float value11 = *reinterpret_cast<const float*>(arg2 + 0x34);
+    const float value11 = *reinterpret_cast<const float*>(arSweptShape + 0x34);
     *reinterpret_cast<float*>(arg1 + 0x4) = (value8 + value11);
-    const float value13 = *reinterpret_cast<const float*>(arg2 + 0x38);
+    const float value13 = *reinterpret_cast<const float*>(arSweptShape + 0x38);
     const float value14 = *reinterpret_cast<const float*>(arg1 + 0x8);
     *reinterpret_cast<float*>(arg1 + 0x8) = (value13 + value14);
     return arg1;
@@ -10565,11 +10565,11 @@ struct ShapeB {
 };
 
 // src: reasoned name (compute Minkowski support difference for ext(s0) vs aabb(s1))
-Vec3 ComputeSupportDiff(const void* a, const ShapeB& b, const Vec3& dir) {
-    Vec3 supA = CombatMathUtilities_CalculateSupport_CombatMathUtilities_AABB(a, dir);
-    Vec3 negDir = -dir;
-    Vec3 supB = b.Support(negDir);
-    return supA - supB;
+Vec3 ComputeSupportDiff(const void* arShape1, const ShapeB& arShape2, const Vec3& arDirection) {
+    Vec3 support1 = CombatMathUtilities_CalculateSupport_CombatMathUtilities_AABB(arShape1, arDirection);
+    Vec3 negDir = -arDirection;
+    Vec3 supB = arShape2.Support(negDir);
+    return support1 - supB;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_AABB_5
 
@@ -10619,13 +10619,13 @@ struct ShapeB {
 };
 
 // src: reasoned name (compute Minkowski support difference for ext(s0) vs aabb(s2))
-Vec3 ComputeSupportDiff(const void* a, const ShapeB& b, const Vec3& dir) {
-    Vec3 supA = CombatMathUtilities_CalculateSupport_CombatMathUtilities_AABB(a, dir);
-    Vec3 negDir = -dir;
-    Vec3 supB = b.box.Support(negDir);
-    if (b.sweep1.Dot(negDir) > 0.0f) supB += b.sweep1;
-    if (b.sweep2.Dot(negDir) > 0.0f) supB += b.sweep2;
-    return supA - supB;
+Vec3 ComputeSupportDiff(const void* arShape1, const ShapeB& arShape2, const Vec3& arDirection) {
+    Vec3 support1 = CombatMathUtilities_CalculateSupport_CombatMathUtilities_AABB(arShape1, arDirection);
+    Vec3 negDir = -arDirection;
+    Vec3 supB = arShape2.box.Support(negDir);
+    if (arShape2.sweep1.Dot(negDir) > 0.0f) supB += arShape2.sweep1;
+    if (arShape2.sweep2.Dot(negDir) > 0.0f) supB += arShape2.sweep2;
+    return support1 - supB;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_AABB_6
 
@@ -10645,32 +10645,32 @@ NiPoint3 CombatMathUtilities_CalculateSupport_CombatMathUtilities_AABB(void* own
 void CombatMathUtilities_CalculateSupport_Box(NiPoint3* result, const NiPoint3* first, const NiPoint3* second);
 
 // Offsets a point against a direction relative to a placement.
-NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_AABB_Box_4(void* owner, const Placement* placement, const NiPoint3* direction)
+NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_AABB_Box_4(void* arShape1, const Placement* arShape2, const NiPoint3* arDirection)
 {
-    NiPoint3 base = CombatMathUtilities_CalculateSupport_CombatMathUtilities_AABB(owner, direction);
-    float reversedX = -direction->x;
-    float reversedY = -direction->y;
-    float reversedZ = -direction->z;
+    NiPoint3 support1 = CombatMathUtilities_CalculateSupport_CombatMathUtilities_AABB(arShape1, arDirection);
+    float reversedX = -arDirection->x;
+    float reversedY = -arDirection->y;
+    float reversedZ = -arDirection->z;
     NiPoint3 reversed;
     reversed.x = reversedX;
     reversed.y = reversedY;
     reversed.z = reversedZ;
-    NiPoint3 offset;
-    CombatMathUtilities_CalculateSupport_Box(&offset, &placement->anchor, &reversed);
-    if (placement->axisA.x * reversedX + placement->axisA.y * reversedY + placement->axisA.z * reversedZ > 0) {
-        offset.x += placement->axisA.x;
-        offset.y += placement->axisA.y;
-        offset.z += placement->axisA.z;
+    NiPoint3 support2;
+    CombatMathUtilities_CalculateSupport_Box(&support2, &arShape2->anchor, &reversed);
+    if (arShape2->axisA.x * reversedX + arShape2->axisA.y * reversedY + arShape2->axisA.z * reversedZ > 0) {
+        support2.x += arShape2->axisA.x;
+        support2.y += arShape2->axisA.y;
+        support2.z += arShape2->axisA.z;
     }
-    if (placement->axisB.x * reversedX + placement->axisB.y * reversedY + placement->axisB.z * reversedZ > 0) {
-        offset.x += placement->axisB.x;
-        offset.y += placement->axisB.y;
-        offset.z += placement->axisB.z;
+    if (arShape2->axisB.x * reversedX + arShape2->axisB.y * reversedY + arShape2->axisB.z * reversedZ > 0) {
+        support2.x += arShape2->axisB.x;
+        support2.y += arShape2->axisB.y;
+        support2.z += arShape2->axisB.z;
     }
     NiPoint3 result;
-    result.x = base.x - offset.x;
-    result.y = base.y - offset.y;
-    result.z = base.z - offset.z;
+    result.x = support1.x - support2.x;
+    result.y = support1.y - support2.y;
+    result.z = support1.z - support2.z;
     return result;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_AABB_Box_4
@@ -10700,24 +10700,24 @@ extern "C" void CombatMathUtilities_CalculateSupport_Capsule(NiPoint3* outSuppor
 
 // ComputeSweptAabbNormalizedDualSweptMinkowskiSupport  // src: reasoned
 NiPoint3 ComputeSweptAabbNormalizedDualSweptMinkowskiSupport(
-    const SweptAabbShape* shapeA,
-    const DualSweptNormalizedShape* shapeB,
-    const NiPoint3& direction) {
-    NiPoint3 supportA;
-    CombatMathUtilities_CalculateSupport_CombatMathUtilities_AABB(&supportA, shapeA, direction);
+    const SweptAabbShape* arShape1,
+    const DualSweptNormalizedShape* arShape2,
+    const NiPoint3& arDirection) {
+    NiPoint3 support1;
+    CombatMathUtilities_CalculateSupport_CombatMathUtilities_AABB(&support1, arShape1, arDirection);
 
-    NiPoint3 negDir = -direction;
-    NiPoint3 supportB;
-    CombatMathUtilities_CalculateSupport_Capsule(&supportB, &shapeB->baseShape, negDir);
+    NiPoint3 negDir = -arDirection;
+    NiPoint3 support2;
+    CombatMathUtilities_CalculateSupport_Capsule(&support2, &arShape2->baseShape, negDir);
 
-    if (shapeB->sweepAxis1.Dot(negDir) > 0.0f) {
-        supportB += shapeB->sweepAxis1;
+    if (arShape2->sweepAxis1.Dot(negDir) > 0.0f) {
+        support2 += arShape2->sweepAxis1;
     }
-    if (shapeB->sweepAxis2.Dot(negDir) > 0.0f) {
-        supportB += shapeB->sweepAxis2;
+    if (arShape2->sweepAxis2.Dot(negDir) > 0.0f) {
+        support2 += arShape2->sweepAxis2;
     }
 
-    return supportA - supportB;
+    return support1 - support2;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_AABB_Capsule_4
 
@@ -10746,24 +10746,24 @@ extern "C" void CombatMathUtilities_CalculateSupport_Cone(NiPoint3* outSupport, 
 
 // ComputeSweptAabbConvexDualSweptMinkowskiSupport  // src: reasoned
 NiPoint3 ComputeSweptAabbConvexDualSweptMinkowskiSupport(
-    const SweptAabbShape* shapeA,
-    const DualSweptConvexShape* shapeB,
-    const NiPoint3& direction) {
-    NiPoint3 supportA;
-    CombatMathUtilities_CalculateSupport_CombatMathUtilities_AABB(&supportA, shapeA, direction);
+    const SweptAabbShape* arShape1,
+    const DualSweptConvexShape* arShape2,
+    const NiPoint3& arDirection) {
+    NiPoint3 support1;
+    CombatMathUtilities_CalculateSupport_CombatMathUtilities_AABB(&support1, arShape1, arDirection);
 
-    NiPoint3 negDir = -direction;
-    NiPoint3 supportB;
-    CombatMathUtilities_CalculateSupport_Cone(&supportB, &shapeB->baseShape, negDir);
+    NiPoint3 negDir = -arDirection;
+    NiPoint3 support2;
+    CombatMathUtilities_CalculateSupport_Cone(&support2, &arShape2->baseShape, negDir);
 
-    if (shapeB->sweepAxis1.Dot(negDir) > 0.0f) {
-        supportB += shapeB->sweepAxis1;
+    if (arShape2->sweepAxis1.Dot(negDir) > 0.0f) {
+        support2 += arShape2->sweepAxis1;
     }
-    if (shapeB->sweepAxis2.Dot(negDir) > 0.0f) {
-        supportB += shapeB->sweepAxis2;
+    if (arShape2->sweepAxis2.Dot(negDir) > 0.0f) {
+        support2 += arShape2->sweepAxis2;
     }
 
-    return supportA - supportB;
+    return support1 - support2;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_AABB_Cone_4
 
@@ -10792,24 +10792,24 @@ extern "C" void CombatMathUtilities_CalculateSupport_HalfSpace(NiPoint3* outSupp
 
 // ComputeSweptAabbMinkowskiSupport  // src: reasoned
 NiPoint3 ComputeSweptAabbMinkowskiSupport(
-    const SweptAabbShape* shapeA,
-    const DualSweptShape* shapeB,
-    const NiPoint3& direction) {
-    NiPoint3 supportA;
-    CombatMathUtilities_CalculateSupport_CombatMathUtilities_AABB(&supportA, shapeA, direction);
+    const SweptAabbShape* arShape1,
+    const DualSweptShape* arShape2,
+    const NiPoint3& arDirection) {
+    NiPoint3 support1;
+    CombatMathUtilities_CalculateSupport_CombatMathUtilities_AABB(&support1, arShape1, arDirection);
 
-    NiPoint3 negDir = -direction;
-    NiPoint3 supportB;
-    CombatMathUtilities_CalculateSupport_HalfSpace(&supportB, &shapeB->baseShape, negDir);
+    NiPoint3 negDir = -arDirection;
+    NiPoint3 support2;
+    CombatMathUtilities_CalculateSupport_HalfSpace(&support2, &arShape2->baseShape, negDir);
 
-    if (shapeB->sweepAxis1.Dot(negDir) > 0.0f) {
-        supportB += shapeB->sweepAxis1;
+    if (arShape2->sweepAxis1.Dot(negDir) > 0.0f) {
+        support2 += arShape2->sweepAxis1;
     }
-    if (shapeB->sweepAxis2.Dot(negDir) > 0.0f) {
-        supportB += shapeB->sweepAxis2;
+    if (arShape2->sweepAxis2.Dot(negDir) > 0.0f) {
+        support2 += arShape2->sweepAxis2;
     }
 
-    return supportA - supportB;
+    return support1 - support2;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_AABB_HalfSpace_4
 
@@ -10828,29 +10828,29 @@ struct Frame {
 NiPoint3 CombatMathUtilities_CalculateSupport_CombatMathUtilities_AABB(const void* source, const NiPoint3* direction);
 
 // Offsets a point by each frame axis that faces against the direction, and subtracts it from a derived point.
-NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_AABB_Point_4(const void* source, const Frame* frame, const NiPoint3* direction)
+NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_AABB_Point_4(const void* arShape1, const Frame* arShape2, const NiPoint3* arDirection)
 {
-    NiPoint3 base = CombatMathUtilities_CalculateSupport_CombatMathUtilities_AABB(source, direction);
-    float dx = -direction->x;
-    float dy = -direction->y;
-    float dz = -direction->z;
-    float px = frame->origin.x;
-    float py = frame->origin.y;
-    float pz = frame->origin.z;
-    if (frame->axis0.x * dx + frame->axis0.y * dy + frame->axis0.z * dz > 0.0f) {
-        px += frame->axis0.x;
-        py += frame->axis0.y;
-        pz += frame->axis0.z;
+    NiPoint3 support1 = CombatMathUtilities_CalculateSupport_CombatMathUtilities_AABB(arShape1, arDirection);
+    float dx = -arDirection->x;
+    float dy = -arDirection->y;
+    float dz = -arDirection->z;
+    float px = arShape2->origin.x;
+    float py = arShape2->origin.y;
+    float pz = arShape2->origin.z;
+    if (arShape2->axis0.x * dx + arShape2->axis0.y * dy + arShape2->axis0.z * dz > 0.0f) {
+        px += arShape2->axis0.x;
+        py += arShape2->axis0.y;
+        pz += arShape2->axis0.z;
     }
-    if (frame->axis1.x * dx + frame->axis1.y * dy + frame->axis1.z * dz > 0.0f) {
-        px += frame->axis1.x;
-        py += frame->axis1.y;
-        pz += frame->axis1.z;
+    if (arShape2->axis1.x * dx + arShape2->axis1.y * dy + arShape2->axis1.z * dz > 0.0f) {
+        px += arShape2->axis1.x;
+        py += arShape2->axis1.y;
+        pz += arShape2->axis1.z;
     }
     NiPoint3 result;
-    result.x = base.x - px;
-    result.y = base.y - py;
-    result.z = base.z - pz;
+    result.x = support1.x - px;
+    result.y = support1.y - py;
+    result.z = support1.z - pz;
     return result;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_AABB_Point_4
@@ -10889,23 +10889,23 @@ extern "C" Vec3* CombatMathUtilities_CalculateSupport_Box(Vec3* out, const void*
 
 // Computes offset vector from transformed support point and negated direction against triangle normal.
 // src: reasoned name
-Vec3* CombatMathUtilities_CalculateSupport_SweptShape_AABB_Box_5(Vec3* out, void* a2, const Tri* tri, const Vec3* dir) {
-    Vec3 a;
-    CombatMathUtilities_CalculateSupport_CombatMathUtilities_AABB(&a, a2, dir);
-    Vec3 b;
-    float nx = -dir->x;
-    float ny = -dir->y;
-    float nz = -dir->z;
+Vec3* CombatMathUtilities_CalculateSupport_SweptShape_AABB_Box_5(Vec3* out, void* arShape1, const Tri* arShape2, const Vec3* arDirection) {
+    Vec3 support1;
+    CombatMathUtilities_CalculateSupport_CombatMathUtilities_AABB(&support1, arShape1, arDirection);
+    Vec3 support2;
+    float nx = -arDirection->x;
+    float ny = -arDirection->y;
+    float nz = -arDirection->z;
     Vec3 negDir(nx, ny, nz);
-    CombatMathUtilities_CalculateSupport_Box(&b, &tri->u10, &negDir);
-    if (tri->normal.x * nx + tri->normal.y * ny + tri->normal.z * nz > 0.0f) {
-        b.x += tri->normal.x;
-        b.y += tri->normal.y;
-        b.z += tri->normal.z;
+    CombatMathUtilities_CalculateSupport_Box(&support2, &arShape2->u10, &negDir);
+    if (arShape2->normal.x * nx + arShape2->normal.y * ny + arShape2->normal.z * nz > 0.0f) {
+        support2.x += arShape2->normal.x;
+        support2.y += arShape2->normal.y;
+        support2.z += arShape2->normal.z;
     }
-    out->x = a.x - b.x;
-    out->y = a.y - b.y;
-    out->z = a.z - b.z;
+    out->x = support1.x - support2.x;
+    out->y = support1.y - support2.y;
+    out->z = support1.z - support2.z;
     return out;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_AABB_Box_5
@@ -10940,23 +10940,23 @@ extern "C" Vec3* CombatMathUtilities_CalculateSupport_Capsule(Vec3* out, const v
 
 // Computes offset vector from transformed support point and negated direction against triangle normal.
 // src: reasoned name
-Vec3* CombatMathUtilities_CalculateSupport_SweptShape_AABB_Capsule_5(Vec3* out, void* a2, const Tri* tri, const Vec3* dir) {
-    Vec3 a;
-    CombatMathUtilities_CalculateSupport_CombatMathUtilities_AABB(&a, a2, dir);
-    Vec3 b;
-    float nx = -dir->x;
-    float ny = -dir->y;
-    float nz = -dir->z;
+Vec3* CombatMathUtilities_CalculateSupport_SweptShape_AABB_Capsule_5(Vec3* out, void* arShape1, const Tri* arShape2, const Vec3* arDirection) {
+    Vec3 support1;
+    CombatMathUtilities_CalculateSupport_CombatMathUtilities_AABB(&support1, arShape1, arDirection);
+    Vec3 support2;
+    float nx = -arDirection->x;
+    float ny = -arDirection->y;
+    float nz = -arDirection->z;
     Vec3 negDir(nx, ny, nz);
-    CombatMathUtilities_CalculateSupport_Capsule(&b, &tri->m00, &negDir);
-    if (tri->normal.x * nx + tri->normal.y * ny + tri->normal.z * nz > 0.0f) {
-        b.x += tri->normal.x;
-        b.y += tri->normal.y;
-        b.z += tri->normal.z;
+    CombatMathUtilities_CalculateSupport_Capsule(&support2, &arShape2->m00, &negDir);
+    if (arShape2->normal.x * nx + arShape2->normal.y * ny + arShape2->normal.z * nz > 0.0f) {
+        support2.x += arShape2->normal.x;
+        support2.y += arShape2->normal.y;
+        support2.z += arShape2->normal.z;
     }
-    out->x = a.x - b.x;
-    out->y = a.y - b.y;
-    out->z = a.z - b.z;
+    out->x = support1.x - support2.x;
+    out->y = support1.y - support2.y;
+    out->z = support1.z - support2.z;
     return out;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_AABB_Capsule_5
@@ -10984,19 +10984,19 @@ void CombatMathUtilities_CalculateSupport_CombatMathUtilities_AABB(Vector3* resu
 void CombatMathUtilities_CalculateSupport_Cone(Vector3* result, const void* block, const Vector3* direction);
 
 // Subtracts a projected vector from a callee-built vector, adding a normal when it faces the direction.
-Vector3 CombatMathUtilities_CalculateSupport_SweptShape_AABB_Cone_5(const void* context, const Planes* planes, const Vector3* direction) {
-    Vector3 start;
-    CombatMathUtilities_CalculateSupport_CombatMathUtilities_AABB(&start, context, direction);
-    float nx = -direction->x;
-    float ny = -direction->y;
-    float nz = -direction->z;
+Vector3 CombatMathUtilities_CalculateSupport_SweptShape_AABB_Cone_5(const void* arShape1, const Planes* arShape2, const Vector3* arDirection) {
+    Vector3 support1;
+    CombatMathUtilities_CalculateSupport_CombatMathUtilities_AABB(&support1, arShape1, arDirection);
+    float nx = -arDirection->x;
+    float ny = -arDirection->y;
+    float nz = -arDirection->z;
     Vector3 negated = { nx, ny, nz };
-    Vector3 vector;
-    CombatMathUtilities_CalculateSupport_Cone(&vector, planes->block, &negated);
-    if (Dot(planes->normal, nx, ny, nz) > 0.0f) {
-        vector += planes->normal;
+    Vector3 support2;
+    CombatMathUtilities_CalculateSupport_Cone(&support2, arShape2->block, &negated);
+    if (Dot(arShape2->normal, nx, ny, nz) > 0.0f) {
+        support2 += arShape2->normal;
     }
-    Vector3 result = { start.x - vector.x, start.y - vector.y, start.z - vector.z };
+    Vector3 result = { support1.x - support2.x, support1.y - support2.y, support1.z - support2.z };
     return result;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_AABB_Cone_5
@@ -11017,24 +11017,24 @@ struct Context_record {
 void CombatMathUtilities_CalculateSupport_CombatMathUtilities_AABB(Vector3* result, const void* context, const Vector3* point);
 void CombatMathUtilities_CalculateSupport_HalfSpace(Vector3* result, const Vector3* origin, const Vector3* direction);
 
-Vector3* CombatMathUtilities_CalculateSupport_SweptShape_AABB_HalfSpace_5(Vector3* result, const void* context, Context_record* record, const Vector3* input)
+Vector3* CombatMathUtilities_CalculateSupport_SweptShape_AABB_HalfSpace_5(Vector3* result, const void* arShape1, Context_record* arShape2, const Vector3* arDirection)
 {
-    Vector3 base;
-    CombatMathUtilities_CalculateSupport_CombatMathUtilities_AABB(&base, context, input);
-    float negatedX = -input->x;
-    float negatedY = -input->y;
-    float negatedZ = -input->z;
+    Vector3 support1;
+    CombatMathUtilities_CalculateSupport_CombatMathUtilities_AABB(&support1, arShape1, arDirection);
+    float negatedX = -arDirection->x;
+    float negatedY = -arDirection->y;
+    float negatedZ = -arDirection->z;
     Vector3 negated = { negatedX, negatedY, negatedZ };
-    Vector3 offset;
-    CombatMathUtilities_CalculateSupport_HalfSpace(&offset, &record->field_04, &negated);
-    if (record->field_24.x * negatedX + record->field_24.y * negatedY + record->field_24.z * negatedZ > 0.0f) {
-        offset.x += record->field_24.x;
-        offset.y += record->field_24.y;
-        offset.z += record->field_24.z;
+    Vector3 support2;
+    CombatMathUtilities_CalculateSupport_HalfSpace(&support2, &arShape2->field_04, &negated);
+    if (arShape2->field_24.x * negatedX + arShape2->field_24.y * negatedY + arShape2->field_24.z * negatedZ > 0.0f) {
+        support2.x += arShape2->field_24.x;
+        support2.y += arShape2->field_24.y;
+        support2.z += arShape2->field_24.z;
     }
-    result->x = base.x - offset.x;
-    result->y = base.y - offset.y;
-    result->z = base.z - offset.z;
+    result->x = support1.x - support2.x;
+    result->y = support1.y - support2.y;
+    result->z = support1.z - support2.z;
     return result;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_AABB_HalfSpace_5
@@ -11089,11 +11089,11 @@ struct ShapeB {
 };
 
 // src: reasoned name (compute Minkowski support difference for ext(s0) vs point(s1))
-Vec3 ComputeSupportDiff(const void* a, const ShapeB& b, const Vec3& dir) {
-    Vec3 supA = CombatMathUtilities_CalculateSupport_CombatMathUtilities_AABB(a, dir);
-    Vec3 negDir = -dir;
-    Vec3 supB = b.Support(negDir);
-    return supA - supB;
+Vec3 ComputeSupportDiff(const void* arShape1, const ShapeB& arShape2, const Vec3& arDirection) {
+    Vec3 support1 = CombatMathUtilities_CalculateSupport_CombatMathUtilities_AABB(arShape1, arDirection);
+    Vec3 negDir = -arDirection;
+    Vec3 supB = arShape2.Support(negDir);
+    return support1 - supB;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_AABB_Point_5
 
@@ -11115,10 +11115,10 @@ struct AABB {
 
 extern NiPoint3 CombatMathUtilities_CalculateSupport_CombatMathUtilities_AABB(const void* shapeA, const NiPoint3& dir);
 
-NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_AABB_7(const void* shapeA, const AABB* box, const NiPoint3& dir) {
-    NiPoint3 pointA = CombatMathUtilities_CalculateSupport_CombatMathUtilities_AABB(shapeA, dir);
-    NiPoint3 pointB = box->Support(-dir);
-    return pointA - pointB;
+NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_AABB_7(const void* arShape1, const AABB* arShape2, const NiPoint3& arDirection) {
+    NiPoint3 support1 = CombatMathUtilities_CalculateSupport_CombatMathUtilities_AABB(arShape1, arDirection);
+    NiPoint3 pointB = arShape2->Support(-arDirection);
+    return support1 - pointB;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_AABB_7
 
@@ -11130,14 +11130,14 @@ void CombatMathUtilities_CalculateSupport_CombatMathUtilities_AABB(Vector3* resu
 void CombatMathUtilities_CalculateSupport_Box(Vector3* result, Object* object, const Vector3* vector);
 
 // Difference of two transformed copies of one vector, the second taken for the opposite vector.
-Vector3 CombatMathUtilities_CalculateSupport_SweptShape_AABB_Box_6(Object* first, Object* second, const Vector3& vector)
+Vector3 CombatMathUtilities_CalculateSupport_SweptShape_AABB_Box_6(Object* arShape1, Object* arShape2, const Vector3& arDirection)
 {
-    Vector3 base;
-    CombatMathUtilities_CalculateSupport_CombatMathUtilities_AABB(&base, first, &vector);
-    Vector3 negated = { -vector.x, -vector.y, -vector.z };
-    Vector3 offset;
-    CombatMathUtilities_CalculateSupport_Box(&offset, second, &negated);
-    Vector3 result = { base.x - offset.x, base.y - offset.y, base.z - offset.z };
+    Vector3 support1;
+    CombatMathUtilities_CalculateSupport_CombatMathUtilities_AABB(&support1, arShape1, &arDirection);
+    Vector3 negated = { -arDirection.x, -arDirection.y, -arDirection.z };
+    Vector3 support2;
+    CombatMathUtilities_CalculateSupport_Box(&support2, arShape2, &negated);
+    Vector3 result = { support1.x - support2.x, support1.y - support2.y, support1.z - support2.z };
     return result;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_AABB_Box_6
@@ -11150,14 +11150,14 @@ void CombatMathUtilities_CalculateSupport_CombatMathUtilities_AABB(Vector3* resu
 void CombatMathUtilities_CalculateSupport_Capsule(Vector3* result, Object* object, const Vector3* vector);
 
 // Difference of two transformed copies of one vector, the second taken for the opposite vector.
-Vector3 CombatMathUtilities_CalculateSupport_SweptShape_AABB_Capsule_6(Object* first, Object* second, const Vector3& vector)
+Vector3 CombatMathUtilities_CalculateSupport_SweptShape_AABB_Capsule_6(Object* arShape1, Object* arShape2, const Vector3& arDirection)
 {
-    Vector3 base;
-    CombatMathUtilities_CalculateSupport_CombatMathUtilities_AABB(&base, first, &vector);
-    Vector3 negated = { -vector.x, -vector.y, -vector.z };
-    Vector3 offset;
-    CombatMathUtilities_CalculateSupport_Capsule(&offset, second, &negated);
-    Vector3 result = { base.x - offset.x, base.y - offset.y, base.z - offset.z };
+    Vector3 support1;
+    CombatMathUtilities_CalculateSupport_CombatMathUtilities_AABB(&support1, arShape1, &arDirection);
+    Vector3 negated = { -arDirection.x, -arDirection.y, -arDirection.z };
+    Vector3 support2;
+    CombatMathUtilities_CalculateSupport_Capsule(&support2, arShape2, &negated);
+    Vector3 result = { support1.x - support2.x, support1.y - support2.y, support1.z - support2.z };
     return result;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_AABB_Capsule_6
@@ -11188,14 +11188,14 @@ void CombatMathUtilities_CalculateSupport_CombatMathUtilities_AABB(Vector3* resu
 void CombatMathUtilities_CalculateSupport_HalfSpace(Vector3* result, Object* object, const Vector3* vector);
 
 // Difference of two transformed copies of one vector, the second taken for the opposite vector.
-Vector3 CombatMathUtilities_CalculateSupport_SweptShape_AABB_HalfSpace_6(Object* first, Object* second, const Vector3& vector)
+Vector3 CombatMathUtilities_CalculateSupport_SweptShape_AABB_HalfSpace_6(Object* arShape1, Object* arShape2, const Vector3& arDirection)
 {
-    Vector3 base;
-    CombatMathUtilities_CalculateSupport_CombatMathUtilities_AABB(&base, first, &vector);
-    Vector3 negated = { -vector.x, -vector.y, -vector.z };
-    Vector3 offset;
-    CombatMathUtilities_CalculateSupport_HalfSpace(&offset, second, &negated);
-    Vector3 result = { base.x - offset.x, base.y - offset.y, base.z - offset.z };
+    Vector3 support1;
+    CombatMathUtilities_CalculateSupport_CombatMathUtilities_AABB(&support1, arShape1, &arDirection);
+    Vector3 negated = { -arDirection.x, -arDirection.y, -arDirection.z };
+    Vector3 support2;
+    CombatMathUtilities_CalculateSupport_HalfSpace(&support2, arShape2, &negated);
+    Vector3 result = { support1.x - support2.x, support1.y - support2.y, support1.z - support2.z };
     return result;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_AABB_HalfSpace_6
@@ -11238,24 +11238,24 @@ namespace CombatMathUtilities
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Box_4 {
 uint64_t CombatMathUtilities_CalculateSupport_CombatMathUtilities_Box(uint64_t, uint64_t);
 
-uint64_t CombatMathUtilities_CalculateSupport_SweptShape_Box_4(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint64_t CombatMathUtilities_CalculateSupport_SweptShape_Box_4(uint64_t arg1, uint64_t arSweptShape, uint64_t arDirection)
 {
-    CombatMathUtilities_CalculateSupport_CombatMathUtilities_Box(arg1, (arg2 + 16));
-    const float value2 = *reinterpret_cast<const float*>(arg2 + 0x90);
-    const float value3 = *reinterpret_cast<const float*>(arg3 + 0x4);
-    const float value4 = *reinterpret_cast<const float*>(arg3 + 0x8);
-    const float value5 = *reinterpret_cast<const float*>(arg2 + 0x94);
-    const float value6 = *reinterpret_cast<const float*>(arg2 + 0x98);
-    const float value7 = *reinterpret_cast<const float*>(arg3);
+    CombatMathUtilities_CalculateSupport_CombatMathUtilities_Box(arg1, (arSweptShape + 16));
+    const float value2 = *reinterpret_cast<const float*>(arSweptShape + 0x90);
+    const float value3 = *reinterpret_cast<const float*>(arDirection + 0x4);
+    const float value4 = *reinterpret_cast<const float*>(arDirection + 0x8);
+    const float value5 = *reinterpret_cast<const float*>(arSweptShape + 0x94);
+    const float value6 = *reinterpret_cast<const float*>(arSweptShape + 0x98);
+    const float value7 = *reinterpret_cast<const float*>(arDirection);
     if (!((((value3 * value5) + (value2 * value7)) + (value4 * value6)) > _mm_cvtss_f32(_mm_setzero_ps()))) {
         return arg1;
     }
     const float value8 = *reinterpret_cast<const float*>(arg1 + 0x4);
     const float value9 = *reinterpret_cast<const float*>(arg1);
     *reinterpret_cast<float*>(arg1) = (value2 + value9);
-    const float value11 = *reinterpret_cast<const float*>(arg2 + 0x94);
+    const float value11 = *reinterpret_cast<const float*>(arSweptShape + 0x94);
     *reinterpret_cast<float*>(arg1 + 0x4) = (value8 + value11);
-    const float value13 = *reinterpret_cast<const float*>(arg2 + 0x98);
+    const float value13 = *reinterpret_cast<const float*>(arSweptShape + 0x98);
     const float value14 = *reinterpret_cast<const float*>(arg1 + 0x8);
     *reinterpret_cast<float*>(arg1 + 0x8) = (value13 + value14);
     return arg1;
@@ -11310,12 +11310,12 @@ static inline Vec3 SupB(void* inner, const Vec3& v, float dx, float dy, float dz
 
 // Returns support vertex difference between two translated bounding volumes.
 // src: reasoned name
-Vec3* CombatMathUtilities_CalculateSupport_SweptShape_Box_5(Vec3* out, LocalA* a, LocalB* b, const Vec3* dir) {
-    Vec3 sA = SupA(a->inner, a->ext, *dir);
-    float nx = -dir->x;
-    float ny = -dir->y;
-    float nz = -dir->z;
-    Vec3 sB = SupB(b->inner, b->ext, nx, ny, nz);
+Vec3* CombatMathUtilities_CalculateSupport_SweptShape_Box_5(Vec3* out, LocalA* arShape1, LocalB* arShape2, const Vec3* arDirection) {
+    Vec3 sA = SupA(arShape1->inner, arShape1->ext, *arDirection);
+    float nx = -arDirection->x;
+    float ny = -arDirection->y;
+    float nz = -arDirection->z;
+    Vec3 sB = SupB(arShape2->inner, arShape2->ext, nx, ny, nz);
     out->x = sA.x - sB.x;
     out->y = sA.y - sB.y;
     out->z = sA.z - sB.z;
@@ -11369,26 +11369,26 @@ struct SweptBounds {
   NiPoint3 normal, minimum, maximum, edge[2];
 };
 
-NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_Box_AABB_4(const SweptOrientedBox &swept,
-                            const SweptBounds &bounds,
-                            const NiPoint3 &direction) {
-  NiPoint3 left = CombatMathUtilities_CalculateSupport_Box(swept.box, direction);
-  if (swept.sweep.dot(direction) > 0.0f)
-    left += swept.sweep;
+NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_Box_AABB_4(const SweptOrientedBox &arShape1,
+                            const SweptBounds &arShape2,
+                            const NiPoint3 &arDirection) {
+  NiPoint3 support1 = CombatMathUtilities_CalculateSupport_Box(arShape1.box, arDirection);
+  if (arShape1.sweep.dot(arDirection) > 0.0f)
+    support1 += arShape1.sweep;
 
-  const NiPoint3 opposite = -direction;
-  NiPoint3 right(opposite.x > 0.0f ? bounds.maximum.x : bounds.minimum.x,
-                      opposite.y > 0.0f ? bounds.maximum.y : bounds.minimum.y,
-                      opposite.z > 0.0f ? bounds.maximum.z : bounds.minimum.z);
+  const NiPoint3 opposite = -arDirection;
+  NiPoint3 right(opposite.x > 0.0f ? arShape2.maximum.x : arShape2.minimum.x,
+                      opposite.y > 0.0f ? arShape2.maximum.y : arShape2.minimum.y,
+                      opposite.z > 0.0f ? arShape2.maximum.z : arShape2.minimum.z);
 
   for (unsigned i = 0; i < 2; ++i) {
-    const NiPoint3 &edge = bounds.edge[i];
+    const NiPoint3 &edge = arShape2.edge[i];
     const float projectedY = opposite.y * edge.y;
     if (opposite.x * edge.x + projectedY + opposite.z * edge.z > 0.0f)
       right += edge;
   }
 
-  return left - right;
+  return support1 - right;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Box_AABB_4
 
@@ -11441,21 +11441,21 @@ struct SingleSweptBox {
 
 extern NiPoint3 CombatMathUtilities_CalculateSupport_Box(const Box &box, const NiPoint3 &direction);
 
-NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_Box_6(const SingleSweptBox &left, const SweptOrientedBox &swept,
-                    const NiPoint3 &direction) {
+NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_Box_6(const SingleSweptBox &arShape1, const SweptOrientedBox &arShape2,
+                    const NiPoint3 &arDirection) {
   NiPoint3 first;
   {
-    NiPoint3 support = CombatMathUtilities_CalculateSupport_Box(left.box, direction);
-    if (left.sweep.dot(direction) > 0.0f)
-      support += left.sweep;
+    NiPoint3 support = CombatMathUtilities_CalculateSupport_Box(arShape1.box, arDirection);
+    if (arShape1.sweep.dot(arDirection) > 0.0f)
+      support += arShape1.sweep;
     first = support;
   }
-  NiPoint3 opposite(-direction.x, -direction.y, -direction.z);
+  NiPoint3 opposite(-arDirection.x, -arDirection.y, -arDirection.z);
   NiPoint3 second;
   {
-    NiPoint3 support = CombatMathUtilities_CalculateSupport_Box(swept.box, NiPoint3(opposite));
+    NiPoint3 support = CombatMathUtilities_CalculateSupport_Box(arShape2.box, NiPoint3(opposite));
     for (unsigned i = 0; i < 2; ++i) {
-      const NiPoint3 &edge = swept.edges[i].value;
+      const NiPoint3 &edge = arShape2.edges[i].value;
       if (edge.dot(opposite) > 0.0f)
         support += edge;
     }
@@ -11525,12 +11525,12 @@ static __forceinline Vec3 SupB(void* inner, const Vec3& v1, const Vec3& v2, floa
 
 // Returns support vertex difference between nested translated bounding volumes.
 // src: reasoned name
-Vec3* GetNestedSupportDiff(Vec3* out, LocalA* a, LocalB* b, const Vec3* dir) {
-    Vec3 sA = SupA(a->inner, a->v1, *dir);
-    float nx = -dir->x;
-    float ny = -dir->y;
-    float nz = -dir->z;
-    Vec3 sB = SupB(b->inner, b->v1, b->v2, nx, ny, nz);
+Vec3* GetNestedSupportDiff(Vec3* out, LocalA* arShape1, LocalB* arShape2, const Vec3* arDirection) {
+    Vec3 sA = SupA(arShape1->inner, arShape1->v1, *arDirection);
+    float nx = -arDirection->x;
+    float ny = -arDirection->y;
+    float nz = -arDirection->z;
+    Vec3 sB = SupB(arShape2->inner, arShape2->v1, arShape2->v2, nx, ny, nz);
     out->x = sA.x - sB.x;
     out->y = sA.y - sB.y;
     out->z = sA.z - sB.z;
@@ -11598,12 +11598,12 @@ static __forceinline Vec3 SupB(void* inner, const Vec3& v1, const Vec3& v2, floa
 
 // Returns support vertex difference between nested translated bounding volumes.
 // src: reasoned name
-Vec3* GetNestedSupportDiff(Vec3* out, LocalA* a, LocalB* b, const Vec3* dir) {
-    Vec3 sA = SupA(a->inner, a->v1, *dir);
-    float nx = -dir->x;
-    float ny = -dir->y;
-    float nz = -dir->z;
-    Vec3 sB = SupB(b->inner, b->v1, b->v2, nx, ny, nz);
+Vec3* GetNestedSupportDiff(Vec3* out, LocalA* arShape1, LocalB* arShape2, const Vec3* arDirection) {
+    Vec3 sA = SupA(arShape1->inner, arShape1->v1, *arDirection);
+    float nx = -arDirection->x;
+    float ny = -arDirection->y;
+    float nz = -arDirection->z;
+    Vec3 sB = SupB(arShape2->inner, arShape2->v1, arShape2->v2, nx, ny, nz);
     out->x = sA.x - sB.x;
     out->y = sA.y - sB.y;
     out->z = sA.z - sB.z;
@@ -11671,12 +11671,12 @@ static __forceinline Vec3 SupB(void* inner, const Vec3& v1, const Vec3& v2, floa
 
 // Returns support vertex difference between nested translated bounding volumes.
 // src: reasoned name
-Vec3* GetNestedSupportDiff(Vec3* out, LocalA* a, LocalB* b, const Vec3* dir) {
-    Vec3 sA = SupA(a->inner, a->v1, *dir);
-    float nx = -dir->x;
-    float ny = -dir->y;
-    float nz = -dir->z;
-    Vec3 sB = SupB(b->inner, b->v1, b->v2, nx, ny, nz);
+Vec3* GetNestedSupportDiff(Vec3* out, LocalA* arShape1, LocalB* arShape2, const Vec3* arDirection) {
+    Vec3 sA = SupA(arShape1->inner, arShape1->v1, *arDirection);
+    float nx = -arDirection->x;
+    float ny = -arDirection->y;
+    float nz = -arDirection->z;
+    Vec3 sB = SupB(arShape2->inner, arShape2->v1, arShape2->v2, nx, ny, nz);
     out->x = sA.x - sB.x;
     out->y = sA.y - sB.y;
     out->z = sA.z - sB.z;
@@ -11742,12 +11742,12 @@ static __forceinline Vec3 SupB(const LocalB* b, float dx, float dy, float dz) {
 
 // Returns support vertex difference between translated shape A and two-extent box B.
 // src: reasoned name
-Vec3* SupportDiff(Vec3* out, LocalA* a, const LocalB* b, const Vec3* dir) {
-    Vec3 sA = SupA(a->inner, a->v1, *dir);
-    float nx = -dir->x;
-    float ny = -dir->y;
-    float nz = -dir->z;
-    Vec3 sB = SupB(b, nx, ny, nz);
+Vec3* SupportDiff(Vec3* out, LocalA* arShape1, const LocalB* arShape2, const Vec3* arDirection) {
+    Vec3 sA = SupA(arShape1->inner, arShape1->v1, *arDirection);
+    float nx = -arDirection->x;
+    float ny = -arDirection->y;
+    float nz = -arDirection->z;
+    Vec3 sB = SupB(arShape2, nx, ny, nz);
     out->x = sA.x - sB.x;
     out->y = sA.y - sB.y;
     out->z = sA.z - sB.z;
@@ -11810,12 +11810,12 @@ struct ShapeB {
 };
 
 // src: reasoned name (compute Minkowski support difference for ext(s1) vs aabb(s1))
-Vec3 ComputeSupportDiff(const ShapeA& a, const ShapeB& b, const Vec3& dir) {
-    Vec3 supA = CombatMathUtilities_CalculateSupport_Box(a.baseShape, dir);
-    if (a.sweep1.Dot(dir) > 0.0f) supA += a.sweep1;
-    Vec3 negDir = -dir;
-    Vec3 supB = b.Support(negDir);
-    return supA - supB;
+Vec3 ComputeSupportDiff(const ShapeA& arShape1, const ShapeB& arShape2, const Vec3& arDirection) {
+    Vec3 support1 = CombatMathUtilities_CalculateSupport_Box(arShape1.baseShape, arDirection);
+    if (arShape1.sweep1.Dot(arDirection) > 0.0f) support1 += arShape1.sweep1;
+    Vec3 negDir = -arDirection;
+    Vec3 supB = arShape2.Support(negDir);
+    return support1 - supB;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Box_AABB_5
 
@@ -11867,12 +11867,12 @@ static inline Vec3 SupB(void* inner, const Vec3& v, float dx, float dy, float dz
 
 // Returns support vertex difference between two translated bounding volumes.
 // src: reasoned name
-Vec3* CombatMathUtilities_CalculateSupport_SweptShape_Box_Capsule_5(Vec3* out, LocalA* a, LocalB* b, const Vec3* dir) {
-    Vec3 sA = SupA(a->inner, a->ext, *dir);
-    float nx = -dir->x;
-    float ny = -dir->y;
-    float nz = -dir->z;
-    Vec3 sB = SupB(b->inner, b->ext, nx, ny, nz);
+Vec3* CombatMathUtilities_CalculateSupport_SweptShape_Box_Capsule_5(Vec3* out, LocalA* arShape1, LocalB* arShape2, const Vec3* arDirection) {
+    Vec3 sA = SupA(arShape1->inner, arShape1->ext, *arDirection);
+    float nx = -arDirection->x;
+    float ny = -arDirection->y;
+    float nz = -arDirection->z;
+    Vec3 sB = SupB(arShape2->inner, arShape2->ext, nx, ny, nz);
     out->x = sA.x - sB.x;
     out->y = sA.y - sB.y;
     out->z = sA.z - sB.z;
@@ -11928,12 +11928,12 @@ static inline Vec3 SupB(void* inner, const Vec3& v, float dx, float dy, float dz
 
 // Returns support vertex difference between two translated bounding volumes.
 // src: reasoned name
-Vec3* CombatMathUtilities_CalculateSupport_SweptShape_Box_Cone_5(Vec3* out, LocalA* a, LocalB* b, const Vec3* dir) {
-    Vec3 sA = SupA(a->inner, a->ext, *dir);
-    float nx = -dir->x;
-    float ny = -dir->y;
-    float nz = -dir->z;
-    Vec3 sB = SupB(b->inner, b->ext, nx, ny, nz);
+Vec3* CombatMathUtilities_CalculateSupport_SweptShape_Box_Cone_5(Vec3* out, LocalA* arShape1, LocalB* arShape2, const Vec3* arDirection) {
+    Vec3 sA = SupA(arShape1->inner, arShape1->ext, *arDirection);
+    float nx = -arDirection->x;
+    float ny = -arDirection->y;
+    float nz = -arDirection->z;
+    Vec3 sB = SupB(arShape2->inner, arShape2->ext, nx, ny, nz);
     out->x = sA.x - sB.x;
     out->y = sA.y - sB.y;
     out->z = sA.z - sB.z;
@@ -11989,12 +11989,12 @@ static inline Vec3 SupB(void* inner, const Vec3& v, float dx, float dy, float dz
 
 // Returns support vertex difference between two translated bounding volumes.
 // src: reasoned name
-Vec3* CombatMathUtilities_CalculateSupport_SweptShape_Box_HalfSpace_5(Vec3* out, LocalA* a, LocalB* b, const Vec3* dir) {
-    Vec3 sA = SupA(a->inner, a->ext, *dir);
-    float nx = -dir->x;
-    float ny = -dir->y;
-    float nz = -dir->z;
-    Vec3 sB = SupB(b->inner, b->ext, nx, ny, nz);
+Vec3* CombatMathUtilities_CalculateSupport_SweptShape_Box_HalfSpace_5(Vec3* out, LocalA* arShape1, LocalB* arShape2, const Vec3* arDirection) {
+    Vec3 sA = SupA(arShape1->inner, arShape1->ext, *arDirection);
+    float nx = -arDirection->x;
+    float ny = -arDirection->y;
+    float nz = -arDirection->z;
+    Vec3 sB = SupB(arShape2->inner, arShape2->ext, nx, ny, nz);
     out->x = sA.x - sB.x;
     out->y = sA.y - sB.y;
     out->z = sA.z - sB.z;
@@ -12057,12 +12057,12 @@ struct ShapeB {
 };
 
 // src: reasoned name (compute Minkowski support difference for ext(s1) vs point(s1))
-Vec3 ComputeSupportDiff(const ShapeA& a, const ShapeB& b, const Vec3& dir) {
-    Vec3 supA = CombatMathUtilities_CalculateSupport_Box(a.baseShape, dir);
-    if (a.sweep1.Dot(dir) > 0.0f) supA += a.sweep1;
-    Vec3 negDir = -dir;
-    Vec3 supB = b.Support(negDir);
-    return supA - supB;
+Vec3 ComputeSupportDiff(const ShapeA& arShape1, const ShapeB& arShape2, const Vec3& arDirection) {
+    Vec3 support1 = CombatMathUtilities_CalculateSupport_Box(arShape1.baseShape, arDirection);
+    if (arShape1.sweep1.Dot(arDirection) > 0.0f) support1 += arShape1.sweep1;
+    Vec3 negDir = -arDirection;
+    Vec3 supB = arShape2.Support(negDir);
+    return support1 - supB;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Box_Point_5
 
@@ -12119,12 +12119,12 @@ struct ShapeB {
 };
 
 // src: reasoned name (compute Minkowski support difference for ext(s1) vs aabb(s0))
-Vec3 ComputeSupportDiff(const ShapeA& a, const ShapeB& b, const Vec3& dir) {
-    Vec3 supA = CombatMathUtilities_CalculateSupport_Box(a.baseShape, dir);
-    if (a.sweep1.Dot(dir) > 0.0f) supA += a.sweep1;
-    Vec3 negDir = -dir;
-    Vec3 supB = b.Support(negDir);
-    return supA - supB;
+Vec3 ComputeSupportDiff(const ShapeA& arShape1, const ShapeB& arShape2, const Vec3& arDirection) {
+    Vec3 support1 = CombatMathUtilities_CalculateSupport_Box(arShape1.baseShape, arDirection);
+    if (arShape1.sweep1.Dot(arDirection) > 0.0f) support1 += arShape1.sweep1;
+    Vec3 negDir = -arDirection;
+    Vec3 supB = arShape2.Support(negDir);
+    return support1 - supB;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Box_AABB_6
 
@@ -12158,16 +12158,16 @@ static inline Vec3 SupA(void* inner, const Vec3& v, const Vec3& dir) {
 
 // Returns support vertex difference between transformed shape A and shape B.
 // src: reasoned name
-Vec3* CombatMathUtilities_CalculateSupport_SweptShape_Box_7(Vec3* out, LocalA* a, void* b, const Vec3* dir) {
-    Vec3 sA = SupA(a->inner, a->ext, *dir);
-    Vec3 sB;
+Vec3* CombatMathUtilities_CalculateSupport_SweptShape_Box_7(Vec3* out, LocalA* arShape1, void* arShape2, const Vec3* arDirection) {
+    Vec3 sA = SupA(arShape1->inner, arShape1->ext, *arDirection);
+    Vec3 support2;
     {
-        Vec3 neg = { -dir->x, -dir->y, -dir->z };
-        CombatMathUtilities_CalculateSupport_Box(&sB, b, &neg);
+        Vec3 support1 = { -arDirection->x, -arDirection->y, -arDirection->z };
+        CombatMathUtilities_CalculateSupport_Box(&support2, arShape2, &support1);
     }
-    out->x = sA.x - sB.x;
-    out->y = sA.y - sB.y;
-    out->z = sA.z - sB.z;
+    out->x = sA.x - support2.x;
+    out->y = sA.y - support2.y;
+    out->z = sA.z - support2.z;
     return out;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Box_7
@@ -12202,16 +12202,16 @@ static inline Vec3 SupA(void* inner, const Vec3& v, const Vec3& dir) {
 
 // Returns support vertex difference between transformed shape A and shape B.
 // src: reasoned name
-Vec3* CombatMathUtilities_CalculateSupport_SweptShape_Box_Capsule_6(Vec3* out, LocalA* a, void* b, const Vec3* dir) {
-    Vec3 sA = SupA(a->inner, a->ext, *dir);
-    Vec3 sB;
+Vec3* CombatMathUtilities_CalculateSupport_SweptShape_Box_Capsule_6(Vec3* out, LocalA* arShape1, void* arShape2, const Vec3* arDirection) {
+    Vec3 sA = SupA(arShape1->inner, arShape1->ext, *arDirection);
+    Vec3 support2;
     {
-        Vec3 neg = { -dir->x, -dir->y, -dir->z };
-        CombatMathUtilities_CalculateSupport_Capsule(&sB, b, &neg);
+        Vec3 support1 = { -arDirection->x, -arDirection->y, -arDirection->z };
+        CombatMathUtilities_CalculateSupport_Capsule(&support2, arShape2, &support1);
     }
-    out->x = sA.x - sB.x;
-    out->y = sA.y - sB.y;
-    out->z = sA.z - sB.z;
+    out->x = sA.x - support2.x;
+    out->y = sA.y - support2.y;
+    out->z = sA.z - support2.z;
     return out;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Box_Capsule_6
@@ -12246,16 +12246,16 @@ static inline Vec3 SupA(void* inner, const Vec3& v, const Vec3& dir) {
 
 // Returns support vertex difference between transformed shape A and shape B.
 // src: reasoned name
-Vec3* CombatMathUtilities_CalculateSupport_SweptShape_Box_Cone_6(Vec3* out, LocalA* a, void* b, const Vec3* dir) {
-    Vec3 sA = SupA(a->inner, a->ext, *dir);
-    Vec3 sB;
+Vec3* CombatMathUtilities_CalculateSupport_SweptShape_Box_Cone_6(Vec3* out, LocalA* arShape1, void* arShape2, const Vec3* arDirection) {
+    Vec3 sA = SupA(arShape1->inner, arShape1->ext, *arDirection);
+    Vec3 support2;
     {
-        Vec3 neg = { -dir->x, -dir->y, -dir->z };
-        CombatMathUtilities_CalculateSupport_Cone(&sB, b, &neg);
+        Vec3 support1 = { -arDirection->x, -arDirection->y, -arDirection->z };
+        CombatMathUtilities_CalculateSupport_Cone(&support2, arShape2, &support1);
     }
-    out->x = sA.x - sB.x;
-    out->y = sA.y - sB.y;
-    out->z = sA.z - sB.z;
+    out->x = sA.x - support2.x;
+    out->y = sA.y - support2.y;
+    out->z = sA.z - support2.z;
     return out;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Box_Cone_6
@@ -12290,16 +12290,16 @@ static inline Vec3 SupA(void* inner, const Vec3& v, const Vec3& dir) {
 
 // Returns support vertex difference between transformed shape A and shape B.
 // src: reasoned name
-Vec3* CombatMathUtilities_CalculateSupport_SweptShape_Box_HalfSpace_6(Vec3* out, LocalA* a, void* b, const Vec3* dir) {
-    Vec3 sA = SupA(a->inner, a->ext, *dir);
-    Vec3 sB;
+Vec3* CombatMathUtilities_CalculateSupport_SweptShape_Box_HalfSpace_6(Vec3* out, LocalA* arShape1, void* arShape2, const Vec3* arDirection) {
+    Vec3 sA = SupA(arShape1->inner, arShape1->ext, *arDirection);
+    Vec3 support2;
     {
-        Vec3 neg = { -dir->x, -dir->y, -dir->z };
-        CombatMathUtilities_CalculateSupport_HalfSpace(&sB, b, &neg);
+        Vec3 support1 = { -arDirection->x, -arDirection->y, -arDirection->z };
+        CombatMathUtilities_CalculateSupport_HalfSpace(&support2, arShape2, &support1);
     }
-    out->x = sA.x - sB.x;
-    out->y = sA.y - sB.y;
-    out->z = sA.z - sB.z;
+    out->x = sA.x - support2.x;
+    out->y = sA.y - support2.y;
+    out->z = sA.z - support2.z;
     return out;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Box_HalfSpace_6
@@ -12388,11 +12388,11 @@ Float3* CombatMathUtilities_CalculateSupport_CombatMathUtilities_Capsule(Float3*
 
 // src: reasoned name (one instance of a template). The shape's extreme point along the vector: the part's own, moved
 // by the direction when the direction points along the vector.
-Float3* CombatMathUtilities_CalculateSupport_SweptShape_Capsule_4(Float3* result, void* object, const Float3* along)
+Float3* CombatMathUtilities_CalculateSupport_SweptShape_Capsule_4(Float3* result, void* arSweptShape, const Float3* arDirection)
 {
-    DirectedShape38* shape = static_cast<DirectedShape38*>(object);
-    CombatMathUtilities_CalculateSupport_CombatMathUtilities_Capsule(result, shape->part, along);
-    if (shape->direction.x * along->x + shape->direction.y * along->y + shape->direction.z * along->z > 0.0f) {
+    DirectedShape38* shape = static_cast<DirectedShape38*>(arSweptShape);
+    CombatMathUtilities_CalculateSupport_CombatMathUtilities_Capsule(result, shape->part, arDirection);
+    if (shape->direction.x * arDirection->x + shape->direction.y * arDirection->y + shape->direction.z * arDirection->z > 0.0f) {
         result->x += shape->direction.x;
         result->y += shape->direction.y;
         result->z += shape->direction.z;
@@ -12449,12 +12449,12 @@ static inline Vec3 SupB(void* inner, const Vec3& v, float dx, float dy, float dz
 
 // Returns support vertex difference between two translated bounding volumes.
 // src: reasoned name
-Vec3* CombatMathUtilities_CalculateSupport_SweptShape_Capsule_5(Vec3* out, LocalA* a, LocalB* b, const Vec3* dir) {
-    Vec3 sA = SupA(a->inner, a->ext, *dir);
-    float nx = -dir->x;
-    float ny = -dir->y;
-    float nz = -dir->z;
-    Vec3 sB = SupB(b->inner, b->ext, nx, ny, nz);
+Vec3* CombatMathUtilities_CalculateSupport_SweptShape_Capsule_5(Vec3* out, LocalA* arShape1, LocalB* arShape2, const Vec3* arDirection) {
+    Vec3 sA = SupA(arShape1->inner, arShape1->ext, *arDirection);
+    float nx = -arDirection->x;
+    float ny = -arDirection->y;
+    float nz = -arDirection->z;
+    Vec3 sB = SupB(arShape2->inner, arShape2->ext, nx, ny, nz);
     out->x = sA.x - sB.x;
     out->y = sA.y - sB.y;
     out->z = sA.z - sB.z;
@@ -12501,26 +12501,26 @@ struct SweptBounds {
   NiPoint3 normal, minimum, maximum, edge[2];
 };
 
-NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_Capsule_AABB_4(const SweptCapsule &swept,
-                            const SweptBounds &bounds,
-                            const NiPoint3 &direction) {
-  NiPoint3 left = CombatMathUtilities_CalculateSupport_Capsule(swept.capsule, direction);
-  if (swept.sweep.dot(direction) > 0.0f)
-    left += swept.sweep;
+NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_Capsule_AABB_4(const SweptCapsule &arShape1,
+                            const SweptBounds &arShape2,
+                            const NiPoint3 &arDirection) {
+  NiPoint3 support1 = CombatMathUtilities_CalculateSupport_Capsule(arShape1.capsule, arDirection);
+  if (arShape1.sweep.dot(arDirection) > 0.0f)
+    support1 += arShape1.sweep;
 
-  const NiPoint3 opposite = -direction;
-  NiPoint3 right(opposite.x > 0.0f ? bounds.maximum.x : bounds.minimum.x,
-                      opposite.y > 0.0f ? bounds.maximum.y : bounds.minimum.y,
-                      opposite.z > 0.0f ? bounds.maximum.z : bounds.minimum.z);
+  const NiPoint3 opposite = -arDirection;
+  NiPoint3 right(opposite.x > 0.0f ? arShape2.maximum.x : arShape2.minimum.x,
+                      opposite.y > 0.0f ? arShape2.maximum.y : arShape2.minimum.y,
+                      opposite.z > 0.0f ? arShape2.maximum.z : arShape2.minimum.z);
 
   for (unsigned i = 0; i < 2; ++i) {
-    const NiPoint3 &edge = bounds.edge[i];
+    const NiPoint3 &edge = arShape2.edge[i];
     const float projectedY = opposite.y * edge.y;
     if (opposite.x * edge.x + projectedY + opposite.z * edge.z > 0.0f)
       right += edge;
   }
 
-  return left - right;
+  return support1 - right;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Capsule_AABB_4
 
@@ -12582,22 +12582,22 @@ struct SweptOrientedBox {
 extern NiPoint3 CombatMathUtilities_CalculateSupport_Box(const Box &box, const NiPoint3 &direction);
 
 // src: support routines for the two component shapes and their directed edges
-NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Box_4(const SweptCapsule &swept,
-                                       const SweptOrientedBox &other,
-                                       const NiPoint3 &direction) {
+NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Box_4(const SweptCapsule &arShape1,
+                                       const SweptOrientedBox &arShape2,
+                                       const NiPoint3 &arDirection) {
   NiPoint3 first;
   {
-    NiPoint3 supportPoint = CombatMathUtilities_CalculateSupport_Capsule(swept.capsule, direction);
-    if (swept.sweep.dot(direction) > 0.0f)
-      supportPoint += swept.sweep;
+    NiPoint3 supportPoint = CombatMathUtilities_CalculateSupport_Capsule(arShape1.capsule, arDirection);
+    if (arShape1.sweep.dot(arDirection) > 0.0f)
+      supportPoint += arShape1.sweep;
     first = supportPoint;
   }
-  NiPoint3 opposite(-direction.x, -direction.y, -direction.z);
+  NiPoint3 opposite(-arDirection.x, -arDirection.y, -arDirection.z);
   NiPoint3 second;
   {
-    NiPoint3 supportPoint = CombatMathUtilities_CalculateSupport_Box(other.box, NiPoint3(opposite));
+    NiPoint3 supportPoint = CombatMathUtilities_CalculateSupport_Box(arShape2.box, NiPoint3(opposite));
     for (unsigned i = 0; i < 2; ++i) {
-      const NiPoint3 &edge = other.edges[i].value;
+      const NiPoint3 &edge = arShape2.edges[i].value;
       if (edge.dot(opposite) > 0.0f)
         supportPoint += edge;
     }
@@ -12666,12 +12666,12 @@ static __forceinline Vec3 SupB(void* inner, const Vec3& v1, const Vec3& v2, floa
 
 // Returns support vertex difference between nested translated bounding volumes.
 // src: reasoned name
-Vec3* GetNestedSupportDiff(Vec3* out, LocalA* a, LocalB* b, const Vec3* dir) {
-    Vec3 sA = SupA(a->inner, a->v1, *dir);
-    float nx = -dir->x;
-    float ny = -dir->y;
-    float nz = -dir->z;
-    Vec3 sB = SupB(b->inner, b->v1, b->v2, nx, ny, nz);
+Vec3* GetNestedSupportDiff(Vec3* out, LocalA* arShape1, LocalB* arShape2, const Vec3* arDirection) {
+    Vec3 sA = SupA(arShape1->inner, arShape1->v1, *arDirection);
+    float nx = -arDirection->x;
+    float ny = -arDirection->y;
+    float nz = -arDirection->z;
+    Vec3 sB = SupB(arShape2->inner, arShape2->v1, arShape2->v2, nx, ny, nz);
     out->x = sA.x - sB.x;
     out->y = sA.y - sB.y;
     out->z = sA.z - sB.z;
@@ -12739,12 +12739,12 @@ static __forceinline Vec3 SupB(void* inner, const Vec3& v1, const Vec3& v2, floa
 
 // Returns support vertex difference between nested translated bounding volumes.
 // src: reasoned name
-Vec3* GetNestedSupportDiff(Vec3* out, LocalA* a, LocalB* b, const Vec3* dir) {
-    Vec3 sA = SupA(a->inner, a->v1, *dir);
-    float nx = -dir->x;
-    float ny = -dir->y;
-    float nz = -dir->z;
-    Vec3 sB = SupB(b->inner, b->v1, b->v2, nx, ny, nz);
+Vec3* GetNestedSupportDiff(Vec3* out, LocalA* arShape1, LocalB* arShape2, const Vec3* arDirection) {
+    Vec3 sA = SupA(arShape1->inner, arShape1->v1, *arDirection);
+    float nx = -arDirection->x;
+    float ny = -arDirection->y;
+    float nz = -arDirection->z;
+    Vec3 sB = SupB(arShape2->inner, arShape2->v1, arShape2->v2, nx, ny, nz);
     out->x = sA.x - sB.x;
     out->y = sA.y - sB.y;
     out->z = sA.z - sB.z;
@@ -12812,12 +12812,12 @@ static __forceinline Vec3 SupB(void* inner, const Vec3& v1, const Vec3& v2, floa
 
 // Returns support vertex difference between nested translated bounding volumes.
 // src: reasoned name
-Vec3* GetNestedSupportDiff(Vec3* out, LocalA* a, LocalB* b, const Vec3* dir) {
-    Vec3 sA = SupA(a->inner, a->v1, *dir);
-    float nx = -dir->x;
-    float ny = -dir->y;
-    float nz = -dir->z;
-    Vec3 sB = SupB(b->inner, b->v1, b->v2, nx, ny, nz);
+Vec3* GetNestedSupportDiff(Vec3* out, LocalA* arShape1, LocalB* arShape2, const Vec3* arDirection) {
+    Vec3 sA = SupA(arShape1->inner, arShape1->v1, *arDirection);
+    float nx = -arDirection->x;
+    float ny = -arDirection->y;
+    float nz = -arDirection->z;
+    Vec3 sB = SupB(arShape2->inner, arShape2->v1, arShape2->v2, nx, ny, nz);
     out->x = sA.x - sB.x;
     out->y = sA.y - sB.y;
     out->z = sA.z - sB.z;
@@ -12883,12 +12883,12 @@ static __forceinline Vec3 SupB(const LocalB* b, float dx, float dy, float dz) {
 
 // Returns support vertex difference between translated shape A and two-extent box B.
 // src: reasoned name
-Vec3* SupportDiff(Vec3* out, LocalA* a, const LocalB* b, const Vec3* dir) {
-    Vec3 sA = SupA(a->inner, a->v1, *dir);
-    float nx = -dir->x;
-    float ny = -dir->y;
-    float nz = -dir->z;
-    Vec3 sB = SupB(b, nx, ny, nz);
+Vec3* SupportDiff(Vec3* out, LocalA* arShape1, const LocalB* arShape2, const Vec3* arDirection) {
+    Vec3 sA = SupA(arShape1->inner, arShape1->v1, *arDirection);
+    float nx = -arDirection->x;
+    float ny = -arDirection->y;
+    float nz = -arDirection->z;
+    Vec3 sB = SupB(arShape2, nx, ny, nz);
     out->x = sA.x - sB.x;
     out->y = sA.y - sB.y;
     out->z = sA.z - sB.z;
@@ -12951,12 +12951,12 @@ struct ShapeB {
 };
 
 // src: reasoned name (compute Minkowski support difference for ext(s1) vs aabb(s1))
-Vec3 ComputeSupportDiff(const ShapeA& a, const ShapeB& b, const Vec3& dir) {
-    Vec3 supA = CombatMathUtilities_CalculateSupport_Capsule(a.baseShape, dir);
-    if (a.sweep1.Dot(dir) > 0.0f) supA += a.sweep1;
-    Vec3 negDir = -dir;
-    Vec3 supB = b.Support(negDir);
-    return supA - supB;
+Vec3 ComputeSupportDiff(const ShapeA& arShape1, const ShapeB& arShape2, const Vec3& arDirection) {
+    Vec3 support1 = CombatMathUtilities_CalculateSupport_Capsule(arShape1.baseShape, arDirection);
+    if (arShape1.sweep1.Dot(arDirection) > 0.0f) support1 += arShape1.sweep1;
+    Vec3 negDir = -arDirection;
+    Vec3 supB = arShape2.Support(negDir);
+    return support1 - supB;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Capsule_AABB_5
 
@@ -13008,12 +13008,12 @@ static inline Vec3 SupB(void* inner, const Vec3& v, float dx, float dy, float dz
 
 // Returns support vertex difference between two translated bounding volumes.
 // src: reasoned name
-Vec3* CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Box_5(Vec3* out, LocalA* a, LocalB* b, const Vec3* dir) {
-    Vec3 sA = SupA(a->inner, a->ext, *dir);
-    float nx = -dir->x;
-    float ny = -dir->y;
-    float nz = -dir->z;
-    Vec3 sB = SupB(b->inner, b->ext, nx, ny, nz);
+Vec3* CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Box_5(Vec3* out, LocalA* arShape1, LocalB* arShape2, const Vec3* arDirection) {
+    Vec3 sA = SupA(arShape1->inner, arShape1->ext, *arDirection);
+    float nx = -arDirection->x;
+    float ny = -arDirection->y;
+    float nz = -arDirection->z;
+    Vec3 sB = SupB(arShape2->inner, arShape2->ext, nx, ny, nz);
     out->x = sA.x - sB.x;
     out->y = sA.y - sB.y;
     out->z = sA.z - sB.z;
@@ -13069,12 +13069,12 @@ static inline Vec3 SupB(void* inner, const Vec3& v, float dx, float dy, float dz
 
 // Returns support vertex difference between two translated bounding volumes.
 // src: reasoned name
-Vec3* CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Cone_5(Vec3* out, LocalA* a, LocalB* b, const Vec3* dir) {
-    Vec3 sA = SupA(a->inner, a->ext, *dir);
-    float nx = -dir->x;
-    float ny = -dir->y;
-    float nz = -dir->z;
-    Vec3 sB = SupB(b->inner, b->ext, nx, ny, nz);
+Vec3* CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Cone_5(Vec3* out, LocalA* arShape1, LocalB* arShape2, const Vec3* arDirection) {
+    Vec3 sA = SupA(arShape1->inner, arShape1->ext, *arDirection);
+    float nx = -arDirection->x;
+    float ny = -arDirection->y;
+    float nz = -arDirection->z;
+    Vec3 sB = SupB(arShape2->inner, arShape2->ext, nx, ny, nz);
     out->x = sA.x - sB.x;
     out->y = sA.y - sB.y;
     out->z = sA.z - sB.z;
@@ -13130,12 +13130,12 @@ static inline Vec3 SupB(void* inner, const Vec3& v, float dx, float dy, float dz
 
 // Returns support vertex difference between two translated bounding volumes.
 // src: reasoned name
-Vec3* CombatMathUtilities_CalculateSupport_SweptShape_Capsule_HalfSpace_5(Vec3* out, LocalA* a, LocalB* b, const Vec3* dir) {
-    Vec3 sA = SupA(a->inner, a->ext, *dir);
-    float nx = -dir->x;
-    float ny = -dir->y;
-    float nz = -dir->z;
-    Vec3 sB = SupB(b->inner, b->ext, nx, ny, nz);
+Vec3* CombatMathUtilities_CalculateSupport_SweptShape_Capsule_HalfSpace_5(Vec3* out, LocalA* arShape1, LocalB* arShape2, const Vec3* arDirection) {
+    Vec3 sA = SupA(arShape1->inner, arShape1->ext, *arDirection);
+    float nx = -arDirection->x;
+    float ny = -arDirection->y;
+    float nz = -arDirection->z;
+    Vec3 sB = SupB(arShape2->inner, arShape2->ext, nx, ny, nz);
     out->x = sA.x - sB.x;
     out->y = sA.y - sB.y;
     out->z = sA.z - sB.z;
@@ -13198,12 +13198,12 @@ struct ShapeB {
 };
 
 // src: reasoned name (compute Minkowski support difference for ext(s1) vs point(s1))
-Vec3 ComputeSupportDiff(const ShapeA& a, const ShapeB& b, const Vec3& dir) {
-    Vec3 supA = CombatMathUtilities_CalculateSupport_Capsule(a.baseShape, dir);
-    if (a.sweep1.Dot(dir) > 0.0f) supA += a.sweep1;
-    Vec3 negDir = -dir;
-    Vec3 supB = b.Support(negDir);
-    return supA - supB;
+Vec3 ComputeSupportDiff(const ShapeA& arShape1, const ShapeB& arShape2, const Vec3& arDirection) {
+    Vec3 support1 = CombatMathUtilities_CalculateSupport_Capsule(arShape1.baseShape, arDirection);
+    if (arShape1.sweep1.Dot(arDirection) > 0.0f) support1 += arShape1.sweep1;
+    Vec3 negDir = -arDirection;
+    Vec3 supB = arShape2.Support(negDir);
+    return support1 - supB;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Point_5
 
@@ -13260,12 +13260,12 @@ struct ShapeB {
 };
 
 // src: reasoned name (compute Minkowski support difference for ext(s1) vs aabb(s0))
-Vec3 ComputeSupportDiff(const ShapeA& a, const ShapeB& b, const Vec3& dir) {
-    Vec3 supA = CombatMathUtilities_CalculateSupport_Capsule(a.baseShape, dir);
-    if (a.sweep1.Dot(dir) > 0.0f) supA += a.sweep1;
-    Vec3 negDir = -dir;
-    Vec3 supB = b.Support(negDir);
-    return supA - supB;
+Vec3 ComputeSupportDiff(const ShapeA& arShape1, const ShapeB& arShape2, const Vec3& arDirection) {
+    Vec3 support1 = CombatMathUtilities_CalculateSupport_Capsule(arShape1.baseShape, arDirection);
+    if (arShape1.sweep1.Dot(arDirection) > 0.0f) support1 += arShape1.sweep1;
+    Vec3 negDir = -arDirection;
+    Vec3 supB = arShape2.Support(negDir);
+    return support1 - supB;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Capsule_AABB_6
 
@@ -13299,16 +13299,16 @@ static inline Vec3 SupA(void* inner, const Vec3& v, const Vec3& dir) {
 
 // Returns support vertex difference between transformed shape A and shape B.
 // src: reasoned name
-Vec3* CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Box_6(Vec3* out, LocalA* a, void* b, const Vec3* dir) {
-    Vec3 sA = SupA(a->inner, a->ext, *dir);
-    Vec3 sB;
+Vec3* CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Box_6(Vec3* out, LocalA* arShape1, void* arShape2, const Vec3* arDirection) {
+    Vec3 sA = SupA(arShape1->inner, arShape1->ext, *arDirection);
+    Vec3 support2;
     {
-        Vec3 neg = { -dir->x, -dir->y, -dir->z };
-        CombatMathUtilities_CalculateSupport_Box(&sB, b, &neg);
+        Vec3 support1 = { -arDirection->x, -arDirection->y, -arDirection->z };
+        CombatMathUtilities_CalculateSupport_Box(&support2, arShape2, &support1);
     }
-    out->x = sA.x - sB.x;
-    out->y = sA.y - sB.y;
-    out->z = sA.z - sB.z;
+    out->x = sA.x - support2.x;
+    out->y = sA.y - support2.y;
+    out->z = sA.z - support2.z;
     return out;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Box_6
@@ -13343,16 +13343,16 @@ static inline Vec3 SupA(void* inner, const Vec3& v, const Vec3& dir) {
 
 // Returns support vertex difference between transformed shape A and shape B.
 // src: reasoned name
-Vec3* CombatMathUtilities_CalculateSupport_SweptShape_Capsule_7(Vec3* out, LocalA* a, void* b, const Vec3* dir) {
-    Vec3 sA = SupA(a->inner, a->ext, *dir);
-    Vec3 sB;
+Vec3* CombatMathUtilities_CalculateSupport_SweptShape_Capsule_7(Vec3* out, LocalA* arShape1, void* arShape2, const Vec3* arDirection) {
+    Vec3 sA = SupA(arShape1->inner, arShape1->ext, *arDirection);
+    Vec3 support2;
     {
-        Vec3 neg = { -dir->x, -dir->y, -dir->z };
-        CombatMathUtilities_CalculateSupport_Capsule(&sB, b, &neg);
+        Vec3 support1 = { -arDirection->x, -arDirection->y, -arDirection->z };
+        CombatMathUtilities_CalculateSupport_Capsule(&support2, arShape2, &support1);
     }
-    out->x = sA.x - sB.x;
-    out->y = sA.y - sB.y;
-    out->z = sA.z - sB.z;
+    out->x = sA.x - support2.x;
+    out->y = sA.y - support2.y;
+    out->z = sA.z - support2.z;
     return out;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Capsule_7
@@ -13387,16 +13387,16 @@ static inline Vec3 SupA(void* inner, const Vec3& v, const Vec3& dir) {
 
 // Returns support vertex difference between transformed shape A and shape B.
 // src: reasoned name
-Vec3* CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Cone_6(Vec3* out, LocalA* a, void* b, const Vec3* dir) {
-    Vec3 sA = SupA(a->inner, a->ext, *dir);
-    Vec3 sB;
+Vec3* CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Cone_6(Vec3* out, LocalA* arShape1, void* arShape2, const Vec3* arDirection) {
+    Vec3 sA = SupA(arShape1->inner, arShape1->ext, *arDirection);
+    Vec3 support2;
     {
-        Vec3 neg = { -dir->x, -dir->y, -dir->z };
-        CombatMathUtilities_CalculateSupport_Cone(&sB, b, &neg);
+        Vec3 support1 = { -arDirection->x, -arDirection->y, -arDirection->z };
+        CombatMathUtilities_CalculateSupport_Cone(&support2, arShape2, &support1);
     }
-    out->x = sA.x - sB.x;
-    out->y = sA.y - sB.y;
-    out->z = sA.z - sB.z;
+    out->x = sA.x - support2.x;
+    out->y = sA.y - support2.y;
+    out->z = sA.z - support2.z;
     return out;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Cone_6
@@ -13431,16 +13431,16 @@ static inline Vec3 SupA(void* inner, const Vec3& v, const Vec3& dir) {
 
 // Returns support vertex difference between transformed shape A and shape B.
 // src: reasoned name
-Vec3* CombatMathUtilities_CalculateSupport_SweptShape_Capsule_HalfSpace_6(Vec3* out, LocalA* a, void* b, const Vec3* dir) {
-    Vec3 sA = SupA(a->inner, a->ext, *dir);
-    Vec3 sB;
+Vec3* CombatMathUtilities_CalculateSupport_SweptShape_Capsule_HalfSpace_6(Vec3* out, LocalA* arShape1, void* arShape2, const Vec3* arDirection) {
+    Vec3 sA = SupA(arShape1->inner, arShape1->ext, *arDirection);
+    Vec3 support2;
     {
-        Vec3 neg = { -dir->x, -dir->y, -dir->z };
-        CombatMathUtilities_CalculateSupport_HalfSpace(&sB, b, &neg);
+        Vec3 support1 = { -arDirection->x, -arDirection->y, -arDirection->z };
+        CombatMathUtilities_CalculateSupport_HalfSpace(&support2, arShape2, &support1);
     }
-    out->x = sA.x - sB.x;
-    out->y = sA.y - sB.y;
-    out->z = sA.z - sB.z;
+    out->x = sA.x - support2.x;
+    out->y = sA.y - support2.y;
+    out->z = sA.z - support2.z;
     return out;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Capsule_HalfSpace_6
@@ -13502,11 +13502,11 @@ Float3* CombatMathUtilities_CalculateSupport_CombatMathUtilities_Cone(Float3* re
 
 // src: reasoned name (one instance of a template). The shape's extreme point along the vector: the part's own, moved
 // by the direction when the direction points along the vector.
-Float3* CombatMathUtilities_CalculateSupport_SweptShape_Cone_4(Float3* result, void* object, const Float3* along)
+Float3* CombatMathUtilities_CalculateSupport_SweptShape_Cone_4(Float3* result, void* arSweptShape, const Float3* arDirection)
 {
-    DirectedShape3c* shape = static_cast<DirectedShape3c*>(object);
-    CombatMathUtilities_CalculateSupport_CombatMathUtilities_Cone(result, shape->part, along);
-    if (shape->direction.x * along->x + shape->direction.y * along->y + shape->direction.z * along->z > 0.0f) {
+    DirectedShape3c* shape = static_cast<DirectedShape3c*>(arSweptShape);
+    CombatMathUtilities_CalculateSupport_CombatMathUtilities_Cone(result, shape->part, arDirection);
+    if (shape->direction.x * arDirection->x + shape->direction.y * arDirection->y + shape->direction.z * arDirection->z > 0.0f) {
         result->x += shape->direction.x;
         result->y += shape->direction.y;
         result->z += shape->direction.z;
@@ -13563,12 +13563,12 @@ static inline Vec3 SupB(void* inner, const Vec3& v, float dx, float dy, float dz
 
 // Returns support vertex difference between two translated bounding volumes.
 // src: reasoned name
-Vec3* CombatMathUtilities_CalculateSupport_SweptShape_Cone_5(Vec3* out, LocalA* a, LocalB* b, const Vec3* dir) {
-    Vec3 sA = SupA(a->inner, a->ext, *dir);
-    float nx = -dir->x;
-    float ny = -dir->y;
-    float nz = -dir->z;
-    Vec3 sB = SupB(b->inner, b->ext, nx, ny, nz);
+Vec3* CombatMathUtilities_CalculateSupport_SweptShape_Cone_5(Vec3* out, LocalA* arShape1, LocalB* arShape2, const Vec3* arDirection) {
+    Vec3 sA = SupA(arShape1->inner, arShape1->ext, *arDirection);
+    float nx = -arDirection->x;
+    float ny = -arDirection->y;
+    float nz = -arDirection->z;
+    Vec3 sB = SupB(arShape2->inner, arShape2->ext, nx, ny, nz);
     out->x = sA.x - sB.x;
     out->y = sA.y - sB.y;
     out->z = sA.z - sB.z;
@@ -13622,26 +13622,26 @@ struct SweptBounds {
   NiPoint3 normal, minimum, maximum, edge[2];
 };
 
-NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_Cone_AABB_4(const SweptCone &swept,
-                            const SweptBounds &bounds,
-                            const NiPoint3 &direction) {
-  NiPoint3 left = CombatMathUtilities_CalculateSupport_Cone(swept.cone, direction);
-  if (swept.sweep.dot(direction) > 0.0f)
-    left += swept.sweep;
+NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_Cone_AABB_4(const SweptCone &arShape1,
+                            const SweptBounds &arShape2,
+                            const NiPoint3 &arDirection) {
+  NiPoint3 support1 = CombatMathUtilities_CalculateSupport_Cone(arShape1.cone, arDirection);
+  if (arShape1.sweep.dot(arDirection) > 0.0f)
+    support1 += arShape1.sweep;
 
-  const NiPoint3 opposite = -direction;
-  NiPoint3 right(opposite.x > 0.0f ? bounds.maximum.x : bounds.minimum.x,
-                      opposite.y > 0.0f ? bounds.maximum.y : bounds.minimum.y,
-                      opposite.z > 0.0f ? bounds.maximum.z : bounds.minimum.z);
+  const NiPoint3 opposite = -arDirection;
+  NiPoint3 right(opposite.x > 0.0f ? arShape2.maximum.x : arShape2.minimum.x,
+                      opposite.y > 0.0f ? arShape2.maximum.y : arShape2.minimum.y,
+                      opposite.z > 0.0f ? arShape2.maximum.z : arShape2.minimum.z);
 
   for (unsigned i = 0; i < 2; ++i) {
-    const NiPoint3 &edge = bounds.edge[i];
+    const NiPoint3 &edge = arShape2.edge[i];
     const float projectedY = opposite.y * edge.y;
     if (opposite.x * edge.x + projectedY + opposite.z * edge.z > 0.0f)
       right += edge;
   }
 
-  return left - right;
+  return support1 - right;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Cone_AABB_4
 
@@ -13710,22 +13710,22 @@ struct SweptOrientedBox {
 extern NiPoint3 CombatMathUtilities_CalculateSupport_Box(const Box &box, const NiPoint3 &direction);
 
 // src: support routines for the two component shapes and their directed edges
-NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_Cone_Box_4(const SweptCone &swept,
-                                       const SweptOrientedBox &other,
-                                       const NiPoint3 &direction) {
+NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_Cone_Box_4(const SweptCone &arShape1,
+                                       const SweptOrientedBox &arShape2,
+                                       const NiPoint3 &arDirection) {
   NiPoint3 first;
   {
-    NiPoint3 supportPoint = CombatMathUtilities_CalculateSupport_Cone(swept.cone, direction);
-    if (swept.sweep.dot(direction) > 0.0f)
-      supportPoint += swept.sweep;
+    NiPoint3 supportPoint = CombatMathUtilities_CalculateSupport_Cone(arShape1.cone, arDirection);
+    if (arShape1.sweep.dot(arDirection) > 0.0f)
+      supportPoint += arShape1.sweep;
     first = supportPoint;
   }
-  NiPoint3 opposite(-direction.x, -direction.y, -direction.z);
+  NiPoint3 opposite(-arDirection.x, -arDirection.y, -arDirection.z);
   NiPoint3 second;
   {
-    NiPoint3 supportPoint = CombatMathUtilities_CalculateSupport_Box(other.box, NiPoint3(opposite));
+    NiPoint3 supportPoint = CombatMathUtilities_CalculateSupport_Box(arShape2.box, NiPoint3(opposite));
     for (unsigned i = 0; i < 2; ++i) {
-      const NiPoint3 &edge = other.edges[i].value;
+      const NiPoint3 &edge = arShape2.edges[i].value;
       if (edge.dot(opposite) > 0.0f)
         supportPoint += edge;
     }
@@ -13795,12 +13795,12 @@ static __forceinline Vec3 SupB(void* inner, const Vec3& v1, const Vec3& v2, floa
 
 // Returns support vertex difference between nested translated bounding volumes.
 // src: reasoned name
-Vec3* GetNestedSupportDiff(Vec3* out, LocalA* a, LocalB* b, const Vec3* dir) {
-    Vec3 sA = SupA(a->inner, a->v1, *dir);
-    float nx = -dir->x;
-    float ny = -dir->y;
-    float nz = -dir->z;
-    Vec3 sB = SupB(b->inner, b->v1, b->v2, nx, ny, nz);
+Vec3* GetNestedSupportDiff(Vec3* out, LocalA* arShape1, LocalB* arShape2, const Vec3* arDirection) {
+    Vec3 sA = SupA(arShape1->inner, arShape1->v1, *arDirection);
+    float nx = -arDirection->x;
+    float ny = -arDirection->y;
+    float nz = -arDirection->z;
+    Vec3 sB = SupB(arShape2->inner, arShape2->v1, arShape2->v2, nx, ny, nz);
     out->x = sA.x - sB.x;
     out->y = sA.y - sB.y;
     out->z = sA.z - sB.z;
@@ -13867,12 +13867,12 @@ static __forceinline Vec3 SupB(void* inner, const Vec3& v1, const Vec3& v2, floa
 
 // Returns support vertex difference between nested translated bounding volumes.
 // src: reasoned name
-Vec3* GetNestedSupportDiff(Vec3* out, LocalA* a, LocalB* b, const Vec3* dir) {
-    Vec3 sA = SupA(a->inner, a->v1, *dir);
-    float nx = -dir->x;
-    float ny = -dir->y;
-    float nz = -dir->z;
-    Vec3 sB = SupB(b->inner, b->v1, b->v2, nx, ny, nz);
+Vec3* GetNestedSupportDiff(Vec3* out, LocalA* arShape1, LocalB* arShape2, const Vec3* arDirection) {
+    Vec3 sA = SupA(arShape1->inner, arShape1->v1, *arDirection);
+    float nx = -arDirection->x;
+    float ny = -arDirection->y;
+    float nz = -arDirection->z;
+    Vec3 sB = SupB(arShape2->inner, arShape2->v1, arShape2->v2, nx, ny, nz);
     out->x = sA.x - sB.x;
     out->y = sA.y - sB.y;
     out->z = sA.z - sB.z;
@@ -13940,12 +13940,12 @@ static __forceinline Vec3 SupB(void* inner, const Vec3& v1, const Vec3& v2, floa
 
 // Returns support vertex difference between nested translated bounding volumes.
 // src: reasoned name
-Vec3* GetNestedSupportDiff(Vec3* out, LocalA* a, LocalB* b, const Vec3* dir) {
-    Vec3 sA = SupA(a->inner, a->v1, *dir);
-    float nx = -dir->x;
-    float ny = -dir->y;
-    float nz = -dir->z;
-    Vec3 sB = SupB(b->inner, b->v1, b->v2, nx, ny, nz);
+Vec3* GetNestedSupportDiff(Vec3* out, LocalA* arShape1, LocalB* arShape2, const Vec3* arDirection) {
+    Vec3 sA = SupA(arShape1->inner, arShape1->v1, *arDirection);
+    float nx = -arDirection->x;
+    float ny = -arDirection->y;
+    float nz = -arDirection->z;
+    Vec3 sB = SupB(arShape2->inner, arShape2->v1, arShape2->v2, nx, ny, nz);
     out->x = sA.x - sB.x;
     out->y = sA.y - sB.y;
     out->z = sA.z - sB.z;
@@ -14011,12 +14011,12 @@ static __forceinline Vec3 SupB(const LocalB* b, float dx, float dy, float dz) {
 
 // Returns support vertex difference between translated shape A and two-extent box B.
 // src: reasoned name
-Vec3* SupportDiff(Vec3* out, LocalA* a, const LocalB* b, const Vec3* dir) {
-    Vec3 sA = SupA(a->inner, a->v1, *dir);
-    float nx = -dir->x;
-    float ny = -dir->y;
-    float nz = -dir->z;
-    Vec3 sB = SupB(b, nx, ny, nz);
+Vec3* SupportDiff(Vec3* out, LocalA* arShape1, const LocalB* arShape2, const Vec3* arDirection) {
+    Vec3 sA = SupA(arShape1->inner, arShape1->v1, *arDirection);
+    float nx = -arDirection->x;
+    float ny = -arDirection->y;
+    float nz = -arDirection->z;
+    Vec3 sB = SupB(arShape2, nx, ny, nz);
     out->x = sA.x - sB.x;
     out->y = sA.y - sB.y;
     out->z = sA.z - sB.z;
@@ -14079,12 +14079,12 @@ struct ShapeB {
 };
 
 // src: reasoned name (compute Minkowski support difference for ext(s1) vs aabb(s1))
-Vec3 ComputeSupportDiff(const ShapeA& a, const ShapeB& b, const Vec3& dir) {
-    Vec3 supA = CombatMathUtilities_CalculateSupport_Cone(a.baseShape, dir);
-    if (a.sweep1.Dot(dir) > 0.0f) supA += a.sweep1;
-    Vec3 negDir = -dir;
-    Vec3 supB = b.Support(negDir);
-    return supA - supB;
+Vec3 ComputeSupportDiff(const ShapeA& arShape1, const ShapeB& arShape2, const Vec3& arDirection) {
+    Vec3 support1 = CombatMathUtilities_CalculateSupport_Cone(arShape1.baseShape, arDirection);
+    if (arShape1.sweep1.Dot(arDirection) > 0.0f) support1 += arShape1.sweep1;
+    Vec3 negDir = -arDirection;
+    Vec3 supB = arShape2.Support(negDir);
+    return support1 - supB;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Cone_AABB_5
 
@@ -14136,12 +14136,12 @@ static inline Vec3 SupB(void* inner, const Vec3& v, float dx, float dy, float dz
 
 // Returns support vertex difference between two translated bounding volumes.
 // src: reasoned name
-Vec3* CombatMathUtilities_CalculateSupport_SweptShape_Cone_Box_5(Vec3* out, LocalA* a, LocalB* b, const Vec3* dir) {
-    Vec3 sA = SupA(a->inner, a->ext, *dir);
-    float nx = -dir->x;
-    float ny = -dir->y;
-    float nz = -dir->z;
-    Vec3 sB = SupB(b->inner, b->ext, nx, ny, nz);
+Vec3* CombatMathUtilities_CalculateSupport_SweptShape_Cone_Box_5(Vec3* out, LocalA* arShape1, LocalB* arShape2, const Vec3* arDirection) {
+    Vec3 sA = SupA(arShape1->inner, arShape1->ext, *arDirection);
+    float nx = -arDirection->x;
+    float ny = -arDirection->y;
+    float nz = -arDirection->z;
+    Vec3 sB = SupB(arShape2->inner, arShape2->ext, nx, ny, nz);
     out->x = sA.x - sB.x;
     out->y = sA.y - sB.y;
     out->z = sA.z - sB.z;
@@ -14197,12 +14197,12 @@ static inline Vec3 SupB(void* inner, const Vec3& v, float dx, float dy, float dz
 
 // Returns support vertex difference between two translated bounding volumes.
 // src: reasoned name
-Vec3* CombatMathUtilities_CalculateSupport_SweptShape_Cone_Capsule_5(Vec3* out, LocalA* a, LocalB* b, const Vec3* dir) {
-    Vec3 sA = SupA(a->inner, a->ext, *dir);
-    float nx = -dir->x;
-    float ny = -dir->y;
-    float nz = -dir->z;
-    Vec3 sB = SupB(b->inner, b->ext, nx, ny, nz);
+Vec3* CombatMathUtilities_CalculateSupport_SweptShape_Cone_Capsule_5(Vec3* out, LocalA* arShape1, LocalB* arShape2, const Vec3* arDirection) {
+    Vec3 sA = SupA(arShape1->inner, arShape1->ext, *arDirection);
+    float nx = -arDirection->x;
+    float ny = -arDirection->y;
+    float nz = -arDirection->z;
+    Vec3 sB = SupB(arShape2->inner, arShape2->ext, nx, ny, nz);
     out->x = sA.x - sB.x;
     out->y = sA.y - sB.y;
     out->z = sA.z - sB.z;
@@ -14258,12 +14258,12 @@ static inline Vec3 SupB(void* inner, const Vec3& v, float dx, float dy, float dz
 
 // Returns support vertex difference between two translated bounding volumes.
 // src: reasoned name
-Vec3* CombatMathUtilities_CalculateSupport_SweptShape_Cone_HalfSpace_5(Vec3* out, LocalA* a, LocalB* b, const Vec3* dir) {
-    Vec3 sA = SupA(a->inner, a->ext, *dir);
-    float nx = -dir->x;
-    float ny = -dir->y;
-    float nz = -dir->z;
-    Vec3 sB = SupB(b->inner, b->ext, nx, ny, nz);
+Vec3* CombatMathUtilities_CalculateSupport_SweptShape_Cone_HalfSpace_5(Vec3* out, LocalA* arShape1, LocalB* arShape2, const Vec3* arDirection) {
+    Vec3 sA = SupA(arShape1->inner, arShape1->ext, *arDirection);
+    float nx = -arDirection->x;
+    float ny = -arDirection->y;
+    float nz = -arDirection->z;
+    Vec3 sB = SupB(arShape2->inner, arShape2->ext, nx, ny, nz);
     out->x = sA.x - sB.x;
     out->y = sA.y - sB.y;
     out->z = sA.z - sB.z;
@@ -14326,12 +14326,12 @@ struct ShapeB {
 };
 
 // src: reasoned name (compute Minkowski support difference for ext(s1) vs point(s1))
-Vec3 ComputeSupportDiff(const ShapeA& a, const ShapeB& b, const Vec3& dir) {
-    Vec3 supA = CombatMathUtilities_CalculateSupport_Cone(a.baseShape, dir);
-    if (a.sweep1.Dot(dir) > 0.0f) supA += a.sweep1;
-    Vec3 negDir = -dir;
-    Vec3 supB = b.Support(negDir);
-    return supA - supB;
+Vec3 ComputeSupportDiff(const ShapeA& arShape1, const ShapeB& arShape2, const Vec3& arDirection) {
+    Vec3 support1 = CombatMathUtilities_CalculateSupport_Cone(arShape1.baseShape, arDirection);
+    if (arShape1.sweep1.Dot(arDirection) > 0.0f) support1 += arShape1.sweep1;
+    Vec3 negDir = -arDirection;
+    Vec3 supB = arShape2.Support(negDir);
+    return support1 - supB;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Cone_Point_5
 
@@ -14388,12 +14388,12 @@ struct ShapeB {
 };
 
 // src: reasoned name (compute Minkowski support difference for ext(s1) vs aabb(s0))
-Vec3 ComputeSupportDiff(const ShapeA& a, const ShapeB& b, const Vec3& dir) {
-    Vec3 supA = CombatMathUtilities_CalculateSupport_Cone(a.baseShape, dir);
-    if (a.sweep1.Dot(dir) > 0.0f) supA += a.sweep1;
-    Vec3 negDir = -dir;
-    Vec3 supB = b.Support(negDir);
-    return supA - supB;
+Vec3 ComputeSupportDiff(const ShapeA& arShape1, const ShapeB& arShape2, const Vec3& arDirection) {
+    Vec3 support1 = CombatMathUtilities_CalculateSupport_Cone(arShape1.baseShape, arDirection);
+    if (arShape1.sweep1.Dot(arDirection) > 0.0f) support1 += arShape1.sweep1;
+    Vec3 negDir = -arDirection;
+    Vec3 supB = arShape2.Support(negDir);
+    return support1 - supB;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Cone_AABB_6
 
@@ -14427,16 +14427,16 @@ static inline Vec3 SupA(void* inner, const Vec3& v, const Vec3& dir) {
 
 // Returns support vertex difference between transformed shape A and shape B.
 // src: reasoned name
-Vec3* CombatMathUtilities_CalculateSupport_SweptShape_Cone_Box_6(Vec3* out, LocalA* a, void* b, const Vec3* dir) {
-    Vec3 sA = SupA(a->inner, a->ext, *dir);
-    Vec3 sB;
+Vec3* CombatMathUtilities_CalculateSupport_SweptShape_Cone_Box_6(Vec3* out, LocalA* arShape1, void* arShape2, const Vec3* arDirection) {
+    Vec3 sA = SupA(arShape1->inner, arShape1->ext, *arDirection);
+    Vec3 support2;
     {
-        Vec3 neg = { -dir->x, -dir->y, -dir->z };
-        CombatMathUtilities_CalculateSupport_Box(&sB, b, &neg);
+        Vec3 support1 = { -arDirection->x, -arDirection->y, -arDirection->z };
+        CombatMathUtilities_CalculateSupport_Box(&support2, arShape2, &support1);
     }
-    out->x = sA.x - sB.x;
-    out->y = sA.y - sB.y;
-    out->z = sA.z - sB.z;
+    out->x = sA.x - support2.x;
+    out->y = sA.y - support2.y;
+    out->z = sA.z - support2.z;
     return out;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Cone_Box_6
@@ -14471,16 +14471,16 @@ static inline Vec3 SupA(void* inner, const Vec3& v, const Vec3& dir) {
 
 // Returns support vertex difference between transformed shape A and shape B.
 // src: reasoned name
-Vec3* CombatMathUtilities_CalculateSupport_SweptShape_Cone_Capsule_6(Vec3* out, LocalA* a, void* b, const Vec3* dir) {
-    Vec3 sA = SupA(a->inner, a->ext, *dir);
-    Vec3 sB;
+Vec3* CombatMathUtilities_CalculateSupport_SweptShape_Cone_Capsule_6(Vec3* out, LocalA* arShape1, void* arShape2, const Vec3* arDirection) {
+    Vec3 sA = SupA(arShape1->inner, arShape1->ext, *arDirection);
+    Vec3 support2;
     {
-        Vec3 neg = { -dir->x, -dir->y, -dir->z };
-        CombatMathUtilities_CalculateSupport_Capsule(&sB, b, &neg);
+        Vec3 support1 = { -arDirection->x, -arDirection->y, -arDirection->z };
+        CombatMathUtilities_CalculateSupport_Capsule(&support2, arShape2, &support1);
     }
-    out->x = sA.x - sB.x;
-    out->y = sA.y - sB.y;
-    out->z = sA.z - sB.z;
+    out->x = sA.x - support2.x;
+    out->y = sA.y - support2.y;
+    out->z = sA.z - support2.z;
     return out;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Cone_Capsule_6
@@ -14515,16 +14515,16 @@ static inline Vec3 SupA(void* inner, const Vec3& v, const Vec3& dir) {
 
 // Returns support vertex difference between transformed shape A and shape B.
 // src: reasoned name
-Vec3* CombatMathUtilities_CalculateSupport_SweptShape_Cone_7(Vec3* out, LocalA* a, void* b, const Vec3* dir) {
-    Vec3 sA = SupA(a->inner, a->ext, *dir);
-    Vec3 sB;
+Vec3* CombatMathUtilities_CalculateSupport_SweptShape_Cone_7(Vec3* out, LocalA* arShape1, void* arShape2, const Vec3* arDirection) {
+    Vec3 sA = SupA(arShape1->inner, arShape1->ext, *arDirection);
+    Vec3 support2;
     {
-        Vec3 neg = { -dir->x, -dir->y, -dir->z };
-        CombatMathUtilities_CalculateSupport_Cone(&sB, b, &neg);
+        Vec3 support1 = { -arDirection->x, -arDirection->y, -arDirection->z };
+        CombatMathUtilities_CalculateSupport_Cone(&support2, arShape2, &support1);
     }
-    out->x = sA.x - sB.x;
-    out->y = sA.y - sB.y;
-    out->z = sA.z - sB.z;
+    out->x = sA.x - support2.x;
+    out->y = sA.y - support2.y;
+    out->z = sA.z - support2.z;
     return out;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Cone_7
@@ -14559,16 +14559,16 @@ static inline Vec3 SupA(void* inner, const Vec3& v, const Vec3& dir) {
 
 // Returns support vertex difference between transformed shape A and shape B.
 // src: reasoned name
-Vec3* CombatMathUtilities_CalculateSupport_SweptShape_Cone_HalfSpace_6(Vec3* out, LocalA* a, void* b, const Vec3* dir) {
-    Vec3 sA = SupA(a->inner, a->ext, *dir);
-    Vec3 sB;
+Vec3* CombatMathUtilities_CalculateSupport_SweptShape_Cone_HalfSpace_6(Vec3* out, LocalA* arShape1, void* arShape2, const Vec3* arDirection) {
+    Vec3 sA = SupA(arShape1->inner, arShape1->ext, *arDirection);
+    Vec3 support2;
     {
-        Vec3 neg = { -dir->x, -dir->y, -dir->z };
-        CombatMathUtilities_CalculateSupport_HalfSpace(&sB, b, &neg);
+        Vec3 support1 = { -arDirection->x, -arDirection->y, -arDirection->z };
+        CombatMathUtilities_CalculateSupport_HalfSpace(&support2, arShape2, &support1);
     }
-    out->x = sA.x - sB.x;
-    out->y = sA.y - sB.y;
-    out->z = sA.z - sB.z;
+    out->x = sA.x - support2.x;
+    out->y = sA.y - support2.y;
+    out->z = sA.z - support2.z;
     return out;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Cone_HalfSpace_6
@@ -14606,24 +14606,24 @@ struct B
 
 void CombatMathUtilities_CalculateSupport_Cone(Vec3* out, AInner* a, const Vec3* dir);
 
-Vec3* CombatMathUtilities_CalculateSupport_SweptShape_Cone_Point_6(Vec3* result, A* a, B* b, const Vec3* dir)
+Vec3* CombatMathUtilities_CalculateSupport_SweptShape_Cone_Point_6(Vec3* result, A* arShape1, B* arShape2, const Vec3* arDirection)
 {
-    Vec3 local;
-    CombatMathUtilities_CalculateSupport_Cone(&local, &a->inner, dir);
+    Vec3 support1;
+    CombatMathUtilities_CalculateSupport_Cone(&support1, &arShape1->inner, arDirection);
 
-    float dot = a->vy * dir->y + a->vx * dir->x + a->vz * dir->z;
+    float dot = arShape1->vy * arDirection->y + arShape1->vx * arDirection->x + arShape1->vz * arDirection->z;
 
     if (dot > 0.0f)
     {
-        local.x += a->vx;
-        local.y += a->vy;
-        local.z += a->vz;
+        support1.x += arShape1->vx;
+        support1.y += arShape1->vy;
+        support1.z += arShape1->vz;
     }
 
     Vec3 tmp;
-    tmp.x = local.x - b->x;
-    tmp.y = local.y - b->y;
-    tmp.z = local.z - b->z;
+    tmp.x = support1.x - arShape2->x;
+    tmp.y = support1.y - arShape2->y;
+    tmp.z = support1.z - arShape2->z;
     *result = tmp;
     return result;
 }
@@ -14650,11 +14650,11 @@ struct SweptShape
 NiPoint3 CombatMathUtilities_CalculateSupport_CombatMathUtilities_HalfSpace(const SweptCore& shape, const NiPoint3& direction);
 
 // Support point in a direction: the inner shape's, moved by the offset when it faces that direction.
-NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_4(const SweptShape& shape, const NiPoint3& direction)
+NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_4(const SweptShape& arSweptShape, const NiPoint3& arDirection)
 {
-    NiPoint3 support = CombatMathUtilities_CalculateSupport_CombatMathUtilities_HalfSpace(shape.inner, direction);
-    if (shape.offset.Dot(direction) > 0.0f)
-        support += shape.offset;
+    NiPoint3 support = CombatMathUtilities_CalculateSupport_CombatMathUtilities_HalfSpace(arSweptShape.inner, arDirection);
+    if (arSweptShape.offset.Dot(arDirection) > 0.0f)
+        support += arSweptShape.offset;
     return support;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_4
@@ -14707,12 +14707,12 @@ static inline Vec3 SupB(void* inner, const Vec3& v, float dx, float dy, float dz
 
 // Returns support vertex difference between two translated bounding volumes.
 // src: reasoned name
-Vec3* CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_5(Vec3* out, LocalA* a, LocalB* b, const Vec3* dir) {
-    Vec3 sA = SupA(a->inner, a->ext, *dir);
-    float nx = -dir->x;
-    float ny = -dir->y;
-    float nz = -dir->z;
-    Vec3 sB = SupB(b->inner, b->ext, nx, ny, nz);
+Vec3* CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_5(Vec3* out, LocalA* arShape1, LocalB* arShape2, const Vec3* arDirection) {
+    Vec3 sA = SupA(arShape1->inner, arShape1->ext, *arDirection);
+    float nx = -arDirection->x;
+    float ny = -arDirection->y;
+    float nz = -arDirection->z;
+    Vec3 sB = SupB(arShape2->inner, arShape2->ext, nx, ny, nz);
     out->x = sA.x - sB.x;
     out->y = sA.y - sB.y;
     out->z = sA.z - sB.z;
@@ -14760,26 +14760,26 @@ struct SweptBounds {
   NiPoint3 normal, minimum, maximum, edge[2];
 };
 
-NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_AABB_4(const SweptPlane &swept,
-                            const SweptBounds &bounds,
-                            const NiPoint3 &direction) {
-  NiPoint3 left = CombatMathUtilities_CalculateSupport_HalfSpace(swept.plane, direction);
-  if (swept.sweep.dot(direction) > 0.0f)
-    left += swept.sweep;
+NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_AABB_4(const SweptPlane &arShape1,
+                            const SweptBounds &arShape2,
+                            const NiPoint3 &arDirection) {
+  NiPoint3 support1 = CombatMathUtilities_CalculateSupport_HalfSpace(arShape1.plane, arDirection);
+  if (arShape1.sweep.dot(arDirection) > 0.0f)
+    support1 += arShape1.sweep;
 
-  const NiPoint3 opposite = -direction;
-  NiPoint3 right(opposite.x > 0.0f ? bounds.maximum.x : bounds.minimum.x,
-                      opposite.y > 0.0f ? bounds.maximum.y : bounds.minimum.y,
-                      opposite.z > 0.0f ? bounds.maximum.z : bounds.minimum.z);
+  const NiPoint3 opposite = -arDirection;
+  NiPoint3 right(opposite.x > 0.0f ? arShape2.maximum.x : arShape2.minimum.x,
+                      opposite.y > 0.0f ? arShape2.maximum.y : arShape2.minimum.y,
+                      opposite.z > 0.0f ? arShape2.maximum.z : arShape2.minimum.z);
 
   for (unsigned i = 0; i < 2; ++i) {
-    const NiPoint3 &edge = bounds.edge[i];
+    const NiPoint3 &edge = arShape2.edge[i];
     const float projectedY = opposite.y * edge.y;
     if (opposite.x * edge.x + projectedY + opposite.z * edge.z > 0.0f)
       right += edge;
   }
 
-  return left - right;
+  return support1 - right;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_AABB_4
 
@@ -14842,22 +14842,22 @@ struct SweptOrientedBox {
 extern NiPoint3 CombatMathUtilities_CalculateSupport_Box(const Box &box, const NiPoint3 &direction);
 
 // src: support routines for the two component shapes and their directed edges
-NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Box_4(const SweptPlane &swept,
-                                       const SweptOrientedBox &other,
-                                       const NiPoint3 &direction) {
+NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Box_4(const SweptPlane &arShape1,
+                                       const SweptOrientedBox &arShape2,
+                                       const NiPoint3 &arDirection) {
   NiPoint3 first;
   {
-    NiPoint3 supportPoint = CombatMathUtilities_CalculateSupport_HalfSpace(swept.plane, direction);
-    if (swept.sweep.dot(direction) > 0.0f)
-      supportPoint += swept.sweep;
+    NiPoint3 supportPoint = CombatMathUtilities_CalculateSupport_HalfSpace(arShape1.plane, arDirection);
+    if (arShape1.sweep.dot(arDirection) > 0.0f)
+      supportPoint += arShape1.sweep;
     first = supportPoint;
   }
-  NiPoint3 opposite(-direction.x, -direction.y, -direction.z);
+  NiPoint3 opposite(-arDirection.x, -arDirection.y, -arDirection.z);
   NiPoint3 second;
   {
-    NiPoint3 supportPoint = CombatMathUtilities_CalculateSupport_Box(other.box, NiPoint3(opposite));
+    NiPoint3 supportPoint = CombatMathUtilities_CalculateSupport_Box(arShape2.box, NiPoint3(opposite));
     for (unsigned i = 0; i < 2; ++i) {
-      const NiPoint3 &edge = other.edges[i].value;
+      const NiPoint3 &edge = arShape2.edges[i].value;
       if (edge.dot(opposite) > 0.0f)
         supportPoint += edge;
     }
@@ -14927,12 +14927,12 @@ static __forceinline Vec3 SupB(void* inner, const Vec3& v1, const Vec3& v2, floa
 
 // Returns support vertex difference between nested translated bounding volumes.
 // src: reasoned name
-Vec3* GetNestedSupportDiff(Vec3* out, LocalA* a, LocalB* b, const Vec3* dir) {
-    Vec3 sA = SupA(a->inner, a->v1, *dir);
-    float nx = -dir->x;
-    float ny = -dir->y;
-    float nz = -dir->z;
-    Vec3 sB = SupB(b->inner, b->v1, b->v2, nx, ny, nz);
+Vec3* GetNestedSupportDiff(Vec3* out, LocalA* arShape1, LocalB* arShape2, const Vec3* arDirection) {
+    Vec3 sA = SupA(arShape1->inner, arShape1->v1, *arDirection);
+    float nx = -arDirection->x;
+    float ny = -arDirection->y;
+    float nz = -arDirection->z;
+    Vec3 sB = SupB(arShape2->inner, arShape2->v1, arShape2->v2, nx, ny, nz);
     out->x = sA.x - sB.x;
     out->y = sA.y - sB.y;
     out->z = sA.z - sB.z;
@@ -15000,12 +15000,12 @@ static __forceinline Vec3 SupB(void* inner, const Vec3& v1, const Vec3& v2, floa
 
 // Returns support vertex difference between nested translated bounding volumes.
 // src: reasoned name
-Vec3* GetNestedSupportDiff(Vec3* out, LocalA* a, LocalB* b, const Vec3* dir) {
-    Vec3 sA = SupA(a->inner, a->v1, *dir);
-    float nx = -dir->x;
-    float ny = -dir->y;
-    float nz = -dir->z;
-    Vec3 sB = SupB(b->inner, b->v1, b->v2, nx, ny, nz);
+Vec3* GetNestedSupportDiff(Vec3* out, LocalA* arShape1, LocalB* arShape2, const Vec3* arDirection) {
+    Vec3 sA = SupA(arShape1->inner, arShape1->v1, *arDirection);
+    float nx = -arDirection->x;
+    float ny = -arDirection->y;
+    float nz = -arDirection->z;
+    Vec3 sB = SupB(arShape2->inner, arShape2->v1, arShape2->v2, nx, ny, nz);
     out->x = sA.x - sB.x;
     out->y = sA.y - sB.y;
     out->z = sA.z - sB.z;
@@ -15072,12 +15072,12 @@ static __forceinline Vec3 SupB(void* inner, const Vec3& v1, const Vec3& v2, floa
 
 // Returns support vertex difference between nested translated bounding volumes.
 // src: reasoned name
-Vec3* GetNestedSupportDiff(Vec3* out, LocalA* a, LocalB* b, const Vec3* dir) {
-    Vec3 sA = SupA(a->inner, a->v1, *dir);
-    float nx = -dir->x;
-    float ny = -dir->y;
-    float nz = -dir->z;
-    Vec3 sB = SupB(b->inner, b->v1, b->v2, nx, ny, nz);
+Vec3* GetNestedSupportDiff(Vec3* out, LocalA* arShape1, LocalB* arShape2, const Vec3* arDirection) {
+    Vec3 sA = SupA(arShape1->inner, arShape1->v1, *arDirection);
+    float nx = -arDirection->x;
+    float ny = -arDirection->y;
+    float nz = -arDirection->z;
+    Vec3 sB = SupB(arShape2->inner, arShape2->v1, arShape2->v2, nx, ny, nz);
     out->x = sA.x - sB.x;
     out->y = sA.y - sB.y;
     out->z = sA.z - sB.z;
@@ -15143,12 +15143,12 @@ static __forceinline Vec3 SupB(const LocalB* b, float dx, float dy, float dz) {
 
 // Returns support vertex difference between translated shape A and two-extent box B.
 // src: reasoned name
-Vec3* SupportDiff(Vec3* out, LocalA* a, const LocalB* b, const Vec3* dir) {
-    Vec3 sA = SupA(a->inner, a->v1, *dir);
-    float nx = -dir->x;
-    float ny = -dir->y;
-    float nz = -dir->z;
-    Vec3 sB = SupB(b, nx, ny, nz);
+Vec3* SupportDiff(Vec3* out, LocalA* arShape1, const LocalB* arShape2, const Vec3* arDirection) {
+    Vec3 sA = SupA(arShape1->inner, arShape1->v1, *arDirection);
+    float nx = -arDirection->x;
+    float ny = -arDirection->y;
+    float nz = -arDirection->z;
+    Vec3 sB = SupB(arShape2, nx, ny, nz);
     out->x = sA.x - sB.x;
     out->y = sA.y - sB.y;
     out->z = sA.z - sB.z;
@@ -15211,12 +15211,12 @@ struct ShapeB {
 };
 
 // src: reasoned name (compute Minkowski support difference for ext(s1) vs aabb(s1))
-Vec3 ComputeSupportDiff(const ShapeA& a, const ShapeB& b, const Vec3& dir) {
-    Vec3 supA = CombatMathUtilities_CalculateSupport_HalfSpace(a.baseShape, dir);
-    if (a.sweep1.Dot(dir) > 0.0f) supA += a.sweep1;
-    Vec3 negDir = -dir;
-    Vec3 supB = b.Support(negDir);
-    return supA - supB;
+Vec3 ComputeSupportDiff(const ShapeA& arShape1, const ShapeB& arShape2, const Vec3& arDirection) {
+    Vec3 support1 = CombatMathUtilities_CalculateSupport_HalfSpace(arShape1.baseShape, arDirection);
+    if (arShape1.sweep1.Dot(arDirection) > 0.0f) support1 += arShape1.sweep1;
+    Vec3 negDir = -arDirection;
+    Vec3 supB = arShape2.Support(negDir);
+    return support1 - supB;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_AABB_5
 
@@ -15268,12 +15268,12 @@ static inline Vec3 SupB(void* inner, const Vec3& v, float dx, float dy, float dz
 
 // Returns support vertex difference between two translated bounding volumes.
 // src: reasoned name
-Vec3* CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Box_5(Vec3* out, LocalA* a, LocalB* b, const Vec3* dir) {
-    Vec3 sA = SupA(a->inner, a->ext, *dir);
-    float nx = -dir->x;
-    float ny = -dir->y;
-    float nz = -dir->z;
-    Vec3 sB = SupB(b->inner, b->ext, nx, ny, nz);
+Vec3* CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Box_5(Vec3* out, LocalA* arShape1, LocalB* arShape2, const Vec3* arDirection) {
+    Vec3 sA = SupA(arShape1->inner, arShape1->ext, *arDirection);
+    float nx = -arDirection->x;
+    float ny = -arDirection->y;
+    float nz = -arDirection->z;
+    Vec3 sB = SupB(arShape2->inner, arShape2->ext, nx, ny, nz);
     out->x = sA.x - sB.x;
     out->y = sA.y - sB.y;
     out->z = sA.z - sB.z;
@@ -15329,12 +15329,12 @@ static inline Vec3 SupB(void* inner, const Vec3& v, float dx, float dy, float dz
 
 // Returns support vertex difference between two translated bounding volumes.
 // src: reasoned name
-Vec3* CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Capsule_5(Vec3* out, LocalA* a, LocalB* b, const Vec3* dir) {
-    Vec3 sA = SupA(a->inner, a->ext, *dir);
-    float nx = -dir->x;
-    float ny = -dir->y;
-    float nz = -dir->z;
-    Vec3 sB = SupB(b->inner, b->ext, nx, ny, nz);
+Vec3* CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Capsule_5(Vec3* out, LocalA* arShape1, LocalB* arShape2, const Vec3* arDirection) {
+    Vec3 sA = SupA(arShape1->inner, arShape1->ext, *arDirection);
+    float nx = -arDirection->x;
+    float ny = -arDirection->y;
+    float nz = -arDirection->z;
+    Vec3 sB = SupB(arShape2->inner, arShape2->ext, nx, ny, nz);
     out->x = sA.x - sB.x;
     out->y = sA.y - sB.y;
     out->z = sA.z - sB.z;
@@ -15390,12 +15390,12 @@ static inline Vec3 SupB(void* inner, const Vec3& v, float dx, float dy, float dz
 
 // Returns support vertex difference between two translated bounding volumes.
 // src: reasoned name
-Vec3* CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Cone_5(Vec3* out, LocalA* a, LocalB* b, const Vec3* dir) {
-    Vec3 sA = SupA(a->inner, a->ext, *dir);
-    float nx = -dir->x;
-    float ny = -dir->y;
-    float nz = -dir->z;
-    Vec3 sB = SupB(b->inner, b->ext, nx, ny, nz);
+Vec3* CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Cone_5(Vec3* out, LocalA* arShape1, LocalB* arShape2, const Vec3* arDirection) {
+    Vec3 sA = SupA(arShape1->inner, arShape1->ext, *arDirection);
+    float nx = -arDirection->x;
+    float ny = -arDirection->y;
+    float nz = -arDirection->z;
+    Vec3 sB = SupB(arShape2->inner, arShape2->ext, nx, ny, nz);
     out->x = sA.x - sB.x;
     out->y = sA.y - sB.y;
     out->z = sA.z - sB.z;
@@ -15458,12 +15458,12 @@ struct ShapeB {
 };
 
 // src: reasoned name (compute Minkowski support difference for ext(s1) vs point(s1))
-Vec3 ComputeSupportDiff(const ShapeA& a, const ShapeB& b, const Vec3& dir) {
-    Vec3 supA = CombatMathUtilities_CalculateSupport_HalfSpace(a.baseShape, dir);
-    if (a.sweep1.Dot(dir) > 0.0f) supA += a.sweep1;
-    Vec3 negDir = -dir;
-    Vec3 supB = b.Support(negDir);
-    return supA - supB;
+Vec3 ComputeSupportDiff(const ShapeA& arShape1, const ShapeB& arShape2, const Vec3& arDirection) {
+    Vec3 support1 = CombatMathUtilities_CalculateSupport_HalfSpace(arShape1.baseShape, arDirection);
+    if (arShape1.sweep1.Dot(arDirection) > 0.0f) support1 += arShape1.sweep1;
+    Vec3 negDir = -arDirection;
+    Vec3 supB = arShape2.Support(negDir);
+    return support1 - supB;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Point_5
 
@@ -15520,12 +15520,12 @@ struct ShapeB {
 };
 
 // src: reasoned name (compute Minkowski support difference for ext(s1) vs aabb(s0))
-Vec3 ComputeSupportDiff(const ShapeA& a, const ShapeB& b, const Vec3& dir) {
-    Vec3 supA = CombatMathUtilities_CalculateSupport_HalfSpace(a.baseShape, dir);
-    if (a.sweep1.Dot(dir) > 0.0f) supA += a.sweep1;
-    Vec3 negDir = -dir;
-    Vec3 supB = b.Support(negDir);
-    return supA - supB;
+Vec3 ComputeSupportDiff(const ShapeA& arShape1, const ShapeB& arShape2, const Vec3& arDirection) {
+    Vec3 support1 = CombatMathUtilities_CalculateSupport_HalfSpace(arShape1.baseShape, arDirection);
+    if (arShape1.sweep1.Dot(arDirection) > 0.0f) support1 += arShape1.sweep1;
+    Vec3 negDir = -arDirection;
+    Vec3 supB = arShape2.Support(negDir);
+    return support1 - supB;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_AABB_6
 
@@ -15559,16 +15559,16 @@ static inline Vec3 SupA(void* inner, const Vec3& v, const Vec3& dir) {
 
 // Returns support vertex difference between transformed shape A and shape B.
 // src: reasoned name
-Vec3* CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Box_6(Vec3* out, LocalA* a, void* b, const Vec3* dir) {
-    Vec3 sA = SupA(a->inner, a->ext, *dir);
-    Vec3 sB;
+Vec3* CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Box_6(Vec3* out, LocalA* arShape1, void* arShape2, const Vec3* arDirection) {
+    Vec3 sA = SupA(arShape1->inner, arShape1->ext, *arDirection);
+    Vec3 support2;
     {
-        Vec3 neg = { -dir->x, -dir->y, -dir->z };
-        CombatMathUtilities_CalculateSupport_Box(&sB, b, &neg);
+        Vec3 support1 = { -arDirection->x, -arDirection->y, -arDirection->z };
+        CombatMathUtilities_CalculateSupport_Box(&support2, arShape2, &support1);
     }
-    out->x = sA.x - sB.x;
-    out->y = sA.y - sB.y;
-    out->z = sA.z - sB.z;
+    out->x = sA.x - support2.x;
+    out->y = sA.y - support2.y;
+    out->z = sA.z - support2.z;
     return out;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Box_6
@@ -15603,16 +15603,16 @@ static inline Vec3 SupA(void* inner, const Vec3& v, const Vec3& dir) {
 
 // Returns support vertex difference between transformed shape A and shape B.
 // src: reasoned name
-Vec3* CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Capsule_6(Vec3* out, LocalA* a, void* b, const Vec3* dir) {
-    Vec3 sA = SupA(a->inner, a->ext, *dir);
-    Vec3 sB;
+Vec3* CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Capsule_6(Vec3* out, LocalA* arShape1, void* arShape2, const Vec3* arDirection) {
+    Vec3 sA = SupA(arShape1->inner, arShape1->ext, *arDirection);
+    Vec3 support2;
     {
-        Vec3 neg = { -dir->x, -dir->y, -dir->z };
-        CombatMathUtilities_CalculateSupport_Capsule(&sB, b, &neg);
+        Vec3 support1 = { -arDirection->x, -arDirection->y, -arDirection->z };
+        CombatMathUtilities_CalculateSupport_Capsule(&support2, arShape2, &support1);
     }
-    out->x = sA.x - sB.x;
-    out->y = sA.y - sB.y;
-    out->z = sA.z - sB.z;
+    out->x = sA.x - support2.x;
+    out->y = sA.y - support2.y;
+    out->z = sA.z - support2.z;
     return out;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Capsule_6
@@ -15647,16 +15647,16 @@ static inline Vec3 SupA(void* inner, const Vec3& v, const Vec3& dir) {
 
 // Returns support vertex difference between transformed shape A and shape B.
 // src: reasoned name
-Vec3* CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Cone_6(Vec3* out, LocalA* a, void* b, const Vec3* dir) {
-    Vec3 sA = SupA(a->inner, a->ext, *dir);
-    Vec3 sB;
+Vec3* CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Cone_6(Vec3* out, LocalA* arShape1, void* arShape2, const Vec3* arDirection) {
+    Vec3 sA = SupA(arShape1->inner, arShape1->ext, *arDirection);
+    Vec3 support2;
     {
-        Vec3 neg = { -dir->x, -dir->y, -dir->z };
-        CombatMathUtilities_CalculateSupport_Cone(&sB, b, &neg);
+        Vec3 support1 = { -arDirection->x, -arDirection->y, -arDirection->z };
+        CombatMathUtilities_CalculateSupport_Cone(&support2, arShape2, &support1);
     }
-    out->x = sA.x - sB.x;
-    out->y = sA.y - sB.y;
-    out->z = sA.z - sB.z;
+    out->x = sA.x - support2.x;
+    out->y = sA.y - support2.y;
+    out->z = sA.z - support2.z;
     return out;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Cone_6
@@ -15691,16 +15691,16 @@ static inline Vec3 SupA(void* inner, const Vec3& v, const Vec3& dir) {
 
 // Returns support vertex difference between transformed shape A and shape B.
 // src: reasoned name
-Vec3* CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_7(Vec3* out, LocalA* a, void* b, const Vec3* dir) {
-    Vec3 sA = SupA(a->inner, a->ext, *dir);
-    Vec3 sB;
+Vec3* CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_7(Vec3* out, LocalA* arShape1, void* arShape2, const Vec3* arDirection) {
+    Vec3 sA = SupA(arShape1->inner, arShape1->ext, *arDirection);
+    Vec3 support2;
     {
-        Vec3 neg = { -dir->x, -dir->y, -dir->z };
-        CombatMathUtilities_CalculateSupport_HalfSpace(&sB, b, &neg);
+        Vec3 support1 = { -arDirection->x, -arDirection->y, -arDirection->z };
+        CombatMathUtilities_CalculateSupport_HalfSpace(&support2, arShape2, &support1);
     }
-    out->x = sA.x - sB.x;
-    out->y = sA.y - sB.y;
-    out->z = sA.z - sB.z;
+    out->x = sA.x - support2.x;
+    out->y = sA.y - support2.y;
+    out->z = sA.z - support2.z;
     return out;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_7
@@ -15794,11 +15794,11 @@ Float3* CombatMathUtilities_CalculateSupport_CombatMathUtilities_Point(Float3* r
 
 // src: reasoned name (one instance of a template). The shape's extreme point along the vector: the part's own, moved
 // by the direction when the direction points along the vector.
-Float3* CombatMathUtilities_CalculateSupport_SweptShape_Point_3(Float3* result, void* object, const Float3* along)
+Float3* CombatMathUtilities_CalculateSupport_SweptShape_Point_3(Float3* result, void* arSweptShape, const Float3* arDirection)
 {
-    DirectedShape24* shape = static_cast<DirectedShape24*>(object);
-    CombatMathUtilities_CalculateSupport_CombatMathUtilities_Point(result, shape->part, along);
-    if (shape->direction.x * along->x + shape->direction.y * along->y + shape->direction.z * along->z > 0.0f) {
+    DirectedShape24* shape = static_cast<DirectedShape24*>(arSweptShape);
+    CombatMathUtilities_CalculateSupport_CombatMathUtilities_Point(result, shape->part, arDirection);
+    if (shape->direction.x * arDirection->x + shape->direction.y * arDirection->y + shape->direction.z * arDirection->z > 0.0f) {
         result->x += shape->direction.x;
         result->y += shape->direction.y;
         result->z += shape->direction.z;
@@ -15861,11 +15861,11 @@ struct ShapeB {
 };
 
 // src: reasoned name (compute Minkowski support difference for point(s1) vs point(s1))
-Vec3 ComputeSupportDiff(const ShapeA& a, const ShapeB& b, const Vec3& dir) {
-    Vec3 supA = a.pt;
-    if (a.sweep1.Dot(dir) > 0.0f) supA += a.sweep1;
-    Vec3 negDir = -dir;
-    Vec3 supB = b.Support(negDir);
+Vec3 ComputeSupportDiff(const ShapeA& arShape1, const ShapeB& arShape2, const Vec3& arDirection) {
+    Vec3 supA = arShape1.pt;
+    if (arShape1.sweep1.Dot(arDirection) > 0.0f) supA += arShape1.sweep1;
+    Vec3 negDir = -arDirection;
+    Vec3 supB = arShape2.Support(negDir);
     return supA - supB;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Point_5
@@ -16050,12 +16050,12 @@ static __forceinline Vec3 SupB(void* inner, const Vec3& v1, const Vec3& v2, floa
 
 // Returns support vertex difference between box A and nested two-extent shape B.
 // src: reasoned name
-Vec3* SupportDiff(Vec3* out, const LocalA* a, LocalB* b, const Vec3* dir) {
-    Vec3 sA = SupA(a->c08, a->v1, *dir);
-    float nx = -dir->x;
-    float ny = -dir->y;
-    float nz = -dir->z;
-    Vec3 sB = SupB(b->inner, b->v1, b->v2, nx, ny, nz);
+Vec3* SupportDiff(Vec3* out, const LocalA* arShape1, LocalB* arShape2, const Vec3* arDirection) {
+    Vec3 sA = SupA(arShape1->c08, arShape1->v1, *arDirection);
+    float nx = -arDirection->x;
+    float ny = -arDirection->y;
+    float nz = -arDirection->z;
+    Vec3 sB = SupB(arShape2->inner, arShape2->v1, arShape2->v2, nx, ny, nz);
     out->x = sA.x - sB.x;
     out->y = sA.y - sB.y;
     out->z = sA.z - sB.z;
@@ -16119,12 +16119,12 @@ static __forceinline Vec3 SupB(void* inner, const Vec3& v1, const Vec3& v2, floa
 
 // Returns support vertex difference between box A and nested two-extent shape B.
 // src: reasoned name
-Vec3* SupportDiff(Vec3* out, const LocalA* a, LocalB* b, const Vec3* dir) {
-    Vec3 sA = SupA(a->c08, a->v1, *dir);
-    float nx = -dir->x;
-    float ny = -dir->y;
-    float nz = -dir->z;
-    Vec3 sB = SupB(b->inner, b->v1, b->v2, nx, ny, nz);
+Vec3* SupportDiff(Vec3* out, const LocalA* arShape1, LocalB* arShape2, const Vec3* arDirection) {
+    Vec3 sA = SupA(arShape1->c08, arShape1->v1, *arDirection);
+    float nx = -arDirection->x;
+    float ny = -arDirection->y;
+    float nz = -arDirection->z;
+    Vec3 sB = SupB(arShape2->inner, arShape2->v1, arShape2->v2, nx, ny, nz);
     out->x = sA.x - sB.x;
     out->y = sA.y - sB.y;
     out->z = sA.z - sB.z;
@@ -16188,12 +16188,12 @@ static __forceinline Vec3 SupB(void* inner, const Vec3& v1, const Vec3& v2, floa
 
 // Returns support vertex difference between box A and nested two-extent shape B.
 // src: reasoned name
-Vec3* SupportDiff(Vec3* out, const LocalA* a, LocalB* b, const Vec3* dir) {
-    Vec3 sA = SupA(a->c08, a->v1, *dir);
-    float nx = -dir->x;
-    float ny = -dir->y;
-    float nz = -dir->z;
-    Vec3 sB = SupB(b->inner, b->v1, b->v2, nx, ny, nz);
+Vec3* SupportDiff(Vec3* out, const LocalA* arShape1, LocalB* arShape2, const Vec3* arDirection) {
+    Vec3 sA = SupA(arShape1->c08, arShape1->v1, *arDirection);
+    float nx = -arDirection->x;
+    float ny = -arDirection->y;
+    float nz = -arDirection->z;
+    Vec3 sB = SupB(arShape2->inner, arShape2->v1, arShape2->v2, nx, ny, nz);
     out->x = sA.x - sB.x;
     out->y = sA.y - sB.y;
     out->z = sA.z - sB.z;
@@ -16257,12 +16257,12 @@ static __forceinline Vec3 SupB(void* inner, const Vec3& v1, const Vec3& v2, floa
 
 // Returns support vertex difference between box A and nested two-extent shape B.
 // src: reasoned name
-Vec3* SupportDiff(Vec3* out, const LocalA* a, LocalB* b, const Vec3* dir) {
-    Vec3 sA = SupA(a->c08, a->v1, *dir);
-    float nx = -dir->x;
-    float ny = -dir->y;
-    float nz = -dir->z;
-    Vec3 sB = SupB(b->inner, b->v1, b->v2, nx, ny, nz);
+Vec3* SupportDiff(Vec3* out, const LocalA* arShape1, LocalB* arShape2, const Vec3* arDirection) {
+    Vec3 sA = SupA(arShape1->c08, arShape1->v1, *arDirection);
+    float nx = -arDirection->x;
+    float ny = -arDirection->y;
+    float nz = -arDirection->z;
+    Vec3 sB = SupB(arShape2->inner, arShape2->v1, arShape2->v2, nx, ny, nz);
     out->x = sA.x - sB.x;
     out->y = sA.y - sB.y;
     out->z = sA.z - sB.z;
@@ -16320,13 +16320,13 @@ struct ShapeB {
 };
 
 // src: reasoned name (compute Minkowski support difference for point(s1) vs point(s2))
-Vec3 ComputeSupportDiff(const ShapeA& a, const ShapeB& b, const Vec3& dir) {
-    Vec3 supA = a.pt;
-    if (a.sweep1.Dot(dir) > 0.0f) supA += a.sweep1;
-    Vec3 negDir = -dir;
-    Vec3 supB = b.pt;
-    if (b.sweep1.DotYXZ(negDir) > 0.0f) supB += b.sweep1;
-    if (b.sweep2.DotYXZ(negDir) > 0.0f) supB += b.sweep2;
+Vec3 ComputeSupportDiff(const ShapeA& arShape1, const ShapeB& arShape2, const Vec3& arDirection) {
+    Vec3 supA = arShape1.pt;
+    if (arShape1.sweep1.Dot(arDirection) > 0.0f) supA += arShape1.sweep1;
+    Vec3 negDir = -arDirection;
+    Vec3 supB = arShape2.pt;
+    if (arShape2.sweep1.DotYXZ(negDir) > 0.0f) supB += arShape2.sweep1;
+    if (arShape2.sweep2.DotYXZ(negDir) > 0.0f) supB += arShape2.sweep2;
     return supA - supB;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Point_6
@@ -16385,11 +16385,11 @@ struct ShapeB {
 };
 
 // src: reasoned name (compute Minkowski support difference for point(s1) vs aabb(s1))
-Vec3 ComputeSupportDiff(const ShapeA& a, const ShapeB& b, const Vec3& dir) {
-    Vec3 supA = a.pt;
-    if (a.sweep1.Dot(dir) > 0.0f) supA += a.sweep1;
-    Vec3 negDir = -dir;
-    Vec3 supB = b.Support(negDir);
+Vec3 ComputeSupportDiff(const ShapeA& arShape1, const ShapeB& arShape2, const Vec3& arDirection) {
+    Vec3 supA = arShape1.pt;
+    if (arShape1.sweep1.Dot(arDirection) > 0.0f) supA += arShape1.sweep1;
+    Vec3 negDir = -arDirection;
+    Vec3 supB = arShape2.Support(negDir);
     return supA - supB;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Point_AABB_5
@@ -16444,13 +16444,13 @@ struct ShapeB {
 };
 
 // src: reasoned name (compute Minkowski support difference for point(s1) vs ext(s1))
-Vec3 ComputeSupportDiff(const ShapeA& a, const ShapeB& b, const Vec3& dir) {
-    Vec3 supA = a.pt;
-    if (a.sweep1.Dot(dir) > 0.0f) supA += a.sweep1;
-    Vec3 negDir = -dir;
-    Vec3 supB = CombatMathUtilities_CalculateSupport_Box(b.baseShape, Vec3(negDir));
-    if (b.sweep1.Dot(negDir) > 0.0f) supB += b.sweep1;
-    return supA - supB;
+Vec3 ComputeSupportDiff(const ShapeA& arShape1, const ShapeB& arShape2, const Vec3& arDirection) {
+    Vec3 supA = arShape1.pt;
+    if (arShape1.sweep1.Dot(arDirection) > 0.0f) supA += arShape1.sweep1;
+    Vec3 negDir = -arDirection;
+    Vec3 support2 = CombatMathUtilities_CalculateSupport_Box(arShape2.baseShape, Vec3(negDir));
+    if (arShape2.sweep1.Dot(negDir) > 0.0f) support2 += arShape2.sweep1;
+    return supA - support2;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Point_Box_5
 
@@ -16504,13 +16504,13 @@ struct ShapeB {
 };
 
 // src: reasoned name (compute Minkowski support difference for point(s1) vs ext(s1))
-Vec3 ComputeSupportDiff(const ShapeA& a, const ShapeB& b, const Vec3& dir) {
-    Vec3 supA = a.pt;
-    if (a.sweep1.Dot(dir) > 0.0f) supA += a.sweep1;
-    Vec3 negDir = -dir;
-    Vec3 supB = CombatMathUtilities_CalculateSupport_Capsule(b.baseShape, Vec3(negDir));
-    if (b.sweep1.Dot(negDir) > 0.0f) supB += b.sweep1;
-    return supA - supB;
+Vec3 ComputeSupportDiff(const ShapeA& arShape1, const ShapeB& arShape2, const Vec3& arDirection) {
+    Vec3 supA = arShape1.pt;
+    if (arShape1.sweep1.Dot(arDirection) > 0.0f) supA += arShape1.sweep1;
+    Vec3 negDir = -arDirection;
+    Vec3 support2 = CombatMathUtilities_CalculateSupport_Capsule(arShape2.baseShape, Vec3(negDir));
+    if (arShape2.sweep1.Dot(negDir) > 0.0f) support2 += arShape2.sweep1;
+    return supA - support2;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Point_Capsule_5
 
@@ -16564,11 +16564,11 @@ struct SweptShape
 };
 
 // Support point of the Minkowski difference of a swept point and a swept disc.
-NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_Point_Cone_5(const SweptShape<PointShape>& first, const SweptShape<DiscShape>& second, const NiPoint3& direction)
+NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_Point_Cone_5(const SweptShape<PointShape>& arShape1, const SweptShape<DiscShape>& arShape2, const NiPoint3& arDirection)
 {
-    NiPoint3 a = first.GetSupport(direction);
-    NiPoint3 b = second.GetSupport(-direction);
-    return a - b;
+    NiPoint3 a = arShape1.GetSupport(arDirection);
+    NiPoint3 support2 = arShape2.GetSupport(-arDirection);
+    return a - support2;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Point_Cone_5
 
@@ -16622,13 +16622,13 @@ struct ShapeB {
 };
 
 // src: reasoned name (compute Minkowski support difference for point(s1) vs ext(s1))
-Vec3 ComputeSupportDiff(const ShapeA& a, const ShapeB& b, const Vec3& dir) {
-    Vec3 supA = a.pt;
-    if (a.sweep1.Dot(dir) > 0.0f) supA += a.sweep1;
-    Vec3 negDir = -dir;
-    Vec3 supB = CombatMathUtilities_CalculateSupport_HalfSpace(b.baseShape, Vec3(negDir));
-    if (b.sweep1.Dot(negDir) > 0.0f) supB += b.sweep1;
-    return supA - supB;
+Vec3 ComputeSupportDiff(const ShapeA& arShape1, const ShapeB& arShape2, const Vec3& arDirection) {
+    Vec3 supA = arShape1.pt;
+    if (arShape1.sweep1.Dot(arDirection) > 0.0f) supA += arShape1.sweep1;
+    Vec3 negDir = -arDirection;
+    Vec3 support2 = CombatMathUtilities_CalculateSupport_HalfSpace(arShape2.baseShape, Vec3(negDir));
+    if (arShape2.sweep1.Dot(negDir) > 0.0f) support2 += arShape2.sweep1;
+    return supA - support2;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Point_HalfSpace_5
 
@@ -16684,11 +16684,11 @@ struct ShapeB {
 };
 
 // src: reasoned name (compute Minkowski support difference for point(s1) vs aabb(s0))
-Vec3 ComputeSupportDiff(const ShapeA& a, const ShapeB& b, const Vec3& dir) {
-    Vec3 supA = a.pt;
-    if (a.sweep1.Dot(dir) > 0.0f) supA += a.sweep1;
-    Vec3 negDir = -dir;
-    Vec3 supB = b.Support(negDir);
+Vec3 ComputeSupportDiff(const ShapeA& arShape1, const ShapeB& arShape2, const Vec3& arDirection) {
+    Vec3 supA = arShape1.pt;
+    if (arShape1.sweep1.Dot(arDirection) > 0.0f) supA += arShape1.sweep1;
+    Vec3 negDir = -arDirection;
+    Vec3 supB = arShape2.Support(negDir);
     return supA - supB;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Point_AABB_6
@@ -16707,14 +16707,14 @@ struct Transform;
 NiPoint3 CombatMathUtilities_CalculateSupport_Box(const Transform* transform, const NiPoint3& vector);
 
 // Returns the origin (advanced by the extent when the direction points along it) minus the transformed, negated direction.
-NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_Point_Box_6(const PlaneObject* plane, const Transform* transform, const NiPoint3& direction)
+NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_Point_Box_6(const PlaneObject* arShape1, const Transform* arShape2, const NiPoint3& arDirection)
 {
-    NiPoint3 corner = plane->origin;
-    if (plane->extent.Dot(direction) > 0.0f) {
-        corner += plane->extent;
+    NiPoint3 corner = arShape1->origin;
+    if (arShape1->extent.Dot(arDirection) > 0.0f) {
+        corner += arShape1->extent;
     }
-    NiPoint3 rotated = CombatMathUtilities_CalculateSupport_Box(transform, -direction);
-    return corner - rotated;
+    NiPoint3 support2 = CombatMathUtilities_CalculateSupport_Box(arShape2, -arDirection);
+    return corner - support2;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Point_Box_6
 
@@ -16732,14 +16732,14 @@ struct Transform;
 NiPoint3 CombatMathUtilities_CalculateSupport_Capsule(const Transform* transform, const NiPoint3& vector);
 
 // Returns the origin (advanced by the extent when the direction points along it) minus the transformed, negated direction.
-NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_Point_Capsule_6(const PlaneObject* plane, const Transform* transform, const NiPoint3& direction)
+NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_Point_Capsule_6(const PlaneObject* arShape1, const Transform* arShape2, const NiPoint3& arDirection)
 {
-    NiPoint3 corner = plane->origin;
-    if (plane->extent.Dot(direction) > 0.0f) {
-        corner += plane->extent;
+    NiPoint3 corner = arShape1->origin;
+    if (arShape1->extent.Dot(arDirection) > 0.0f) {
+        corner += arShape1->extent;
     }
-    NiPoint3 rotated = CombatMathUtilities_CalculateSupport_Capsule(transform, -direction);
-    return corner - rotated;
+    NiPoint3 support2 = CombatMathUtilities_CalculateSupport_Capsule(arShape2, -arDirection);
+    return corner - support2;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Point_Capsule_6
 
@@ -16758,14 +16758,14 @@ NiPoint3 CombatMathUtilities_CalculateSupport_Cone(const Transform* transform, c
 
 // Returns the plane's origin (advanced by its extent when the direction points along it) minus the transformed,
 // negated direction.
-NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_Point_Cone_6(const BoundsPlane* plane, const Transform* transform, const NiPoint3& direction)
+NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_Point_Cone_6(const BoundsPlane* arShape1, const Transform* arShape2, const NiPoint3& arDirection)
 {
-    NiPoint3 corner = plane->origin;
-    if (plane->extent.Dot(direction) > 0.0f) {
-        corner += plane->extent;
+    NiPoint3 corner = arShape1->origin;
+    if (arShape1->extent.Dot(arDirection) > 0.0f) {
+        corner += arShape1->extent;
     }
-    NiPoint3 rotated = CombatMathUtilities_CalculateSupport_Cone(transform, -direction);
-    return corner - rotated;
+    NiPoint3 support2 = CombatMathUtilities_CalculateSupport_Cone(arShape2, -arDirection);
+    return corner - support2;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Point_Cone_6
 
@@ -16783,14 +16783,14 @@ struct Transform;
 NiPoint3 CombatMathUtilities_CalculateSupport_HalfSpace(const Transform* transform, const NiPoint3& vector);
 
 // Returns the origin (advanced by the extent when the direction points along it) minus the transformed, negated direction.
-NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_Point_HalfSpace_6(const PlaneObject* plane, const Transform* transform, const NiPoint3& direction)
+NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_Point_HalfSpace_6(const PlaneObject* arShape1, const Transform* arShape2, const NiPoint3& arDirection)
 {
-    NiPoint3 corner = plane->origin;
-    if (plane->extent.Dot(direction) > 0.0f) {
-        corner += plane->extent;
+    NiPoint3 corner = arShape1->origin;
+    if (arShape1->extent.Dot(arDirection) > 0.0f) {
+        corner += arShape1->extent;
     }
-    NiPoint3 rotated = CombatMathUtilities_CalculateSupport_HalfSpace(transform, -direction);
-    return corner - rotated;
+    NiPoint3 support2 = CombatMathUtilities_CalculateSupport_HalfSpace(arShape2, -arDirection);
+    return corner - support2;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Point_HalfSpace_6
 
@@ -16814,11 +16814,11 @@ Float3* CombatMathUtilities_CalculateSupport_CombatMathUtilities_Sphere(Float3* 
 
 // src: reasoned name (one instance of a template). The shape's extreme point along the vector: the part's own, moved
 // by the direction when the direction points along the vector.
-Float3* CombatMathUtilities_CalculateSupport_SweptShape_Sphere_2(Float3* result, void* object, const Float3* along)
+Float3* CombatMathUtilities_CalculateSupport_SweptShape_Sphere_2(Float3* result, void* arSweptShape, const Float3* arDirection)
 {
-    DirectedShape28* shape = static_cast<DirectedShape28*>(object);
-    CombatMathUtilities_CalculateSupport_CombatMathUtilities_Sphere(result, shape->part, along);
-    if (shape->direction.x * along->x + shape->direction.y * along->y + shape->direction.z * along->z > 0.0f) {
+    DirectedShape28* shape = static_cast<DirectedShape28*>(arSweptShape);
+    CombatMathUtilities_CalculateSupport_CombatMathUtilities_Sphere(result, shape->part, arDirection);
+    if (shape->direction.x * arDirection->x + shape->direction.y * arDirection->y + shape->direction.z * arDirection->z > 0.0f) {
         result->x += shape->direction.x;
         result->y += shape->direction.y;
         result->z += shape->direction.z;
@@ -16861,23 +16861,23 @@ struct SweptShape
 // the box for every axis that the move advances along, plus the translation when
 // the move carries the shape forward.  // src: PDB 1.10.155
 CombatMathUtilities::NiPoint3* CombatMathUtilities_CalculateSupport_CombatMathUtilities_AABB(CombatMathUtilities::NiPoint3* apResult,
-                                             const CombatMathUtilities::SweptShape<CombatMathUtilities::AABB>* apSweptShape,
-                                             const CombatMathUtilities::NiPoint3* apDirection)
+                                             const CombatMathUtilities::SweptShape<CombatMathUtilities::AABB>* arSweptShape,
+                                             const CombatMathUtilities::NiPoint3* arDirection)
 {
-    const CombatMathUtilities::AABB& rShape = apSweptShape->mShape;
+    const CombatMathUtilities::AABB& rShape = arSweptShape->mShape;
 
-    float fDirectionZ = apDirection->z;
+    float fDirectionZ = arDirection->z;
     float fBoundZ = fDirectionZ > 0.0f ? rShape.Max.z : rShape.Min.z;
 
-    float fDirectionY = apDirection->y;
+    float fDirectionY = arDirection->y;
     float fBoundY = fDirectionY > 0.0f ? rShape.Max.y : rShape.Min.y;
 
-    float fDirectionX = apDirection->x;
+    float fDirectionX = arDirection->x;
     float fBoundX = fDirectionX > 0.0f ? rShape.Max.x : rShape.Min.x;
 
-    float fTranslationX = apSweptShape->Translation.x;
-    float fTranslationY = apSweptShape->Translation.y;
-    float fTranslationZ = apSweptShape->Translation.z;
+    float fTranslationX = arSweptShape->Translation.x;
+    float fTranslationY = arSweptShape->Translation.y;
+    float fTranslationZ = arSweptShape->Translation.z;
 
     apResult->x = fBoundX;
     apResult->y = fBoundY;
@@ -16929,10 +16929,10 @@ struct SweptShape
 };
 
 // Support point of the Minkowski difference box - twice-swept box along dir.
-NiPoint3 CombatMathUtilities_CalculateSupport_AABB_SweptShape(const AABB& a, const SweptShape<SweptShape<AABB> >& b, const NiPoint3& dir)
+NiPoint3 CombatMathUtilities_CalculateSupport_AABB_SweptShape(const AABB& arShape1, const SweptShape<SweptShape<AABB> >& arShape2, const NiPoint3& arDirection)
 {
-    NiPoint3 supportA = a.GetSupport(dir);
-    NiPoint3 supportB = b.GetSupport(-dir);
+    NiPoint3 supportA = arShape1.GetSupport(arDirection);
+    NiPoint3 supportB = arShape2.GetSupport(-arDirection);
     return supportA - supportB;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_AABB_SweptShape
@@ -17112,13 +17112,13 @@ struct ShapeB {
 };
 
 // src: reasoned name (compute Minkowski support difference for aabb(s0) vs ext(s2))
-Vec3 ComputeSupportDiff(const ShapeA& a, const ShapeB& b, const Vec3& dir) {
-    Vec3 supA = a.box.Support(dir);
-    Vec3 negDir = -dir;
-    Vec3 supB = CombatMathUtilities_CalculateSupport_Capsule(b.baseShape, Vec3(negDir));
-    if (b.sweep1.DotYXZ(negDir) > 0.0f) supB += b.sweep1;
-    if (b.sweep2.DotYXZ(negDir) > 0.0f) supB += b.sweep2;
-    return supA - supB;
+Vec3 ComputeSupportDiff(const ShapeA& arShape1, const ShapeB& arShape2, const Vec3& arDirection) {
+    Vec3 supA = arShape1.box.Support(arDirection);
+    Vec3 negDir = -arDirection;
+    Vec3 support2 = CombatMathUtilities_CalculateSupport_Capsule(arShape2.baseShape, Vec3(negDir));
+    if (arShape2.sweep1.DotYXZ(negDir) > 0.0f) support2 += arShape2.sweep1;
+    if (arShape2.sweep2.DotYXZ(negDir) > 0.0f) support2 += arShape2.sweep2;
+    return supA - support2;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_AABB_SweptShape_Capsule
 
@@ -17162,18 +17162,18 @@ NiPoint3 CombatMathUtilities_CalculateSupport_Cone(const Cone& shape, NiPoint3 d
 // Support point of the box minus the swept shape (their Minkowski difference) in the given direction:
 // the box corner facing the direction less the shape's support point in the opposite direction, each sweep
 // offset added when it points that way.
-NiPoint3 CombatMathUtilities_CalculateSupport_AABB_SweptShape_Cone(const AABB& box, const SweptShape& shape, const NiPoint3& direction)
+NiPoint3 CombatMathUtilities_CalculateSupport_AABB_SweptShape_Cone(const AABB& arShape1, const SweptShape& arShape2, const NiPoint3& arDirection)
 {
-    NiPoint3 boxPoint = box.GetSupport(direction);
-    NiPoint3 back = -direction;
-    NiPoint3 shapePoint = CombatMathUtilities_CalculateSupport_Cone(shape.inner, back);
-    const NiPoint3& sweepA = shape.sweepA;
+    NiPoint3 boxPoint = arShape1.GetSupport(arDirection);
+    NiPoint3 back = -arDirection;
+    NiPoint3 support2 = CombatMathUtilities_CalculateSupport_Cone(arShape2.inner, back);
+    const NiPoint3& sweepA = arShape2.sweepA;
     if (sweepA.Dot(back) > 0.0f)
-        shapePoint += sweepA;
-    const NiPoint3& sweepB = shape.sweepB;
+        support2 += sweepA;
+    const NiPoint3& sweepB = arShape2.sweepB;
     if (sweepB.Dot(back) > 0.0f)
-        shapePoint += sweepB;
-    return boxPoint - shapePoint;
+        support2 += sweepB;
+    return boxPoint - support2;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_AABB_SweptShape_Cone
 
@@ -17227,13 +17227,13 @@ struct ShapeB {
 };
 
 // src: reasoned name (compute Minkowski support difference for aabb(s0) vs ext(s2))
-Vec3 ComputeSupportDiff(const ShapeA& a, const ShapeB& b, const Vec3& dir) {
-    Vec3 supA = a.box.Support(dir);
-    Vec3 negDir = -dir;
-    Vec3 supB = CombatMathUtilities_CalculateSupport_HalfSpace(b.baseShape, Vec3(negDir));
-    if (b.sweep1.DotYXZ(negDir) > 0.0f) supB += b.sweep1;
-    if (b.sweep2.DotYXZ(negDir) > 0.0f) supB += b.sweep2;
-    return supA - supB;
+Vec3 ComputeSupportDiff(const ShapeA& arShape1, const ShapeB& arShape2, const Vec3& arDirection) {
+    Vec3 supA = arShape1.box.Support(arDirection);
+    Vec3 negDir = -arDirection;
+    Vec3 support2 = CombatMathUtilities_CalculateSupport_HalfSpace(arShape2.baseShape, Vec3(negDir));
+    if (arShape2.sweep1.DotYXZ(negDir) > 0.0f) support2 += arShape2.sweep1;
+    if (arShape2.sweep2.DotYXZ(negDir) > 0.0f) support2 += arShape2.sweep2;
+    return supA - support2;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_AABB_SweptShape_HalfSpace
 
@@ -17286,12 +17286,12 @@ struct ShapeB {
 };
 
 // src: reasoned name (compute Minkowski support difference for aabb(s0) vs point(s2))
-Vec3 ComputeSupportDiff(const ShapeA& a, const ShapeB& b, const Vec3& dir) {
-    Vec3 supA = a.box.Support(dir);
-    Vec3 negDir = -dir;
-    Vec3 supB = b.pt;
-    if (b.sweep1.DotYXZ(negDir) > 0.0f) supB += b.sweep1;
-    if (b.sweep2.DotYXZ(negDir) > 0.0f) supB += b.sweep2;
+Vec3 ComputeSupportDiff(const ShapeA& arShape1, const ShapeB& arShape2, const Vec3& arDirection) {
+    Vec3 supA = arShape1.box.Support(arDirection);
+    Vec3 negDir = -arDirection;
+    Vec3 supB = arShape2.pt;
+    if (arShape2.sweep1.DotYXZ(negDir) > 0.0f) supB += arShape2.sweep1;
+    if (arShape2.sweep2.DotYXZ(negDir) > 0.0f) supB += arShape2.sweep2;
     return supA - supB;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_AABB_SweptShape_Point
@@ -17328,10 +17328,10 @@ struct SweptBoxShape {
 };
 
 // Support point of the Minkowski difference of a box and a swept box.
-NiPoint3 CombatMathUtilities_CalculateSupport_AABB_SweptShape_2(const AABB& box, const SweptBoxShape& swept, const NiPoint3& direction)
+NiPoint3 CombatMathUtilities_CalculateSupport_AABB_SweptShape_2(const AABB& arShape1, const SweptBoxShape& arShape2, const NiPoint3& arDirection)
 {
-    NiPoint3 first = box.GetSupport(direction);
-    NiPoint3 second = swept.GetSupport(-direction);
+    NiPoint3 first = arShape1.GetSupport(arDirection);
+    NiPoint3 second = arShape2.GetSupport(-arDirection);
     return NiPoint3(first.x - second.x, first.y - second.y, first.z - second.z);
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_AABB_SweptShape_2
@@ -17385,12 +17385,12 @@ struct ShapeB {
 };
 
 // src: reasoned name (compute Minkowski support difference for aabb(s0) vs ext(s1))
-Vec3 ComputeSupportDiff(const ShapeA& a, const ShapeB& b, const Vec3& dir) {
-    Vec3 supA = a.box.Support(dir);
-    Vec3 negDir = -dir;
-    Vec3 supB = CombatMathUtilities_CalculateSupport_Box(b.baseShape, Vec3(negDir));
-    if (b.sweep1.Dot(negDir) > 0.0f) supB += b.sweep1;
-    return supA - supB;
+Vec3 ComputeSupportDiff(const ShapeA& arShape1, const ShapeB& arShape2, const Vec3& arDirection) {
+    Vec3 supA = arShape1.box.Support(arDirection);
+    Vec3 negDir = -arDirection;
+    Vec3 support2 = CombatMathUtilities_CalculateSupport_Box(arShape2.baseShape, Vec3(negDir));
+    if (arShape2.sweep1.Dot(negDir) > 0.0f) support2 += arShape2.sweep1;
+    return supA - support2;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_AABB_SweptShape_Box_2
 
@@ -17443,12 +17443,12 @@ struct ShapeB {
 };
 
 // src: reasoned name (compute Minkowski support difference for aabb(s0) vs ext(s1))
-Vec3 ComputeSupportDiff(const ShapeA& a, const ShapeB& b, const Vec3& dir) {
-    Vec3 supA = a.box.Support(dir);
-    Vec3 negDir = -dir;
-    Vec3 supB = CombatMathUtilities_CalculateSupport_Capsule(b.baseShape, Vec3(negDir));
-    if (b.sweep1.Dot(negDir) > 0.0f) supB += b.sweep1;
-    return supA - supB;
+Vec3 ComputeSupportDiff(const ShapeA& arShape1, const ShapeB& arShape2, const Vec3& arDirection) {
+    Vec3 supA = arShape1.box.Support(arDirection);
+    Vec3 negDir = -arDirection;
+    Vec3 support2 = CombatMathUtilities_CalculateSupport_Capsule(arShape2.baseShape, Vec3(negDir));
+    if (arShape2.sweep1.Dot(negDir) > 0.0f) support2 += arShape2.sweep1;
+    return supA - support2;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_AABB_SweptShape_Capsule_2
 
@@ -17501,12 +17501,12 @@ struct ShapeB {
 };
 
 // src: reasoned name (compute Minkowski support difference for aabb(s0) vs ext(s1))
-Vec3 ComputeSupportDiff(const ShapeA& a, const ShapeB& b, const Vec3& dir) {
-    Vec3 supA = a.box.Support(dir);
-    Vec3 negDir = -dir;
-    Vec3 supB = CombatMathUtilities_CalculateSupport_Cone(b.baseShape, Vec3(negDir));
-    if (b.sweep1.Dot(negDir) > 0.0f) supB += b.sweep1;
-    return supA - supB;
+Vec3 ComputeSupportDiff(const ShapeA& arShape1, const ShapeB& arShape2, const Vec3& arDirection) {
+    Vec3 supA = arShape1.box.Support(arDirection);
+    Vec3 negDir = -arDirection;
+    Vec3 support2 = CombatMathUtilities_CalculateSupport_Cone(arShape2.baseShape, Vec3(negDir));
+    if (arShape2.sweep1.Dot(negDir) > 0.0f) support2 += arShape2.sweep1;
+    return supA - support2;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_AABB_SweptShape_Cone_2
 
@@ -17559,12 +17559,12 @@ struct ShapeB {
 };
 
 // src: reasoned name (compute Minkowski support difference for aabb(s0) vs ext(s1))
-Vec3 ComputeSupportDiff(const ShapeA& a, const ShapeB& b, const Vec3& dir) {
-    Vec3 supA = a.box.Support(dir);
-    Vec3 negDir = -dir;
-    Vec3 supB = CombatMathUtilities_CalculateSupport_HalfSpace(b.baseShape, Vec3(negDir));
-    if (b.sweep1.Dot(negDir) > 0.0f) supB += b.sweep1;
-    return supA - supB;
+Vec3 ComputeSupportDiff(const ShapeA& arShape1, const ShapeB& arShape2, const Vec3& arDirection) {
+    Vec3 supA = arShape1.box.Support(arDirection);
+    Vec3 negDir = -arDirection;
+    Vec3 support2 = CombatMathUtilities_CalculateSupport_HalfSpace(arShape2.baseShape, Vec3(negDir));
+    if (arShape2.sweep1.Dot(negDir) > 0.0f) support2 += arShape2.sweep1;
+    return supA - support2;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_AABB_SweptShape_HalfSpace_2
 
@@ -17621,10 +17621,10 @@ struct ShapeB {
 };
 
 // src: reasoned name (compute Minkowski support difference for aabb(s0) vs point(s1))
-Vec3 ComputeSupportDiff(const ShapeA& a, const ShapeB& b, const Vec3& dir) {
-    Vec3 supA = a.box.Support(dir);
-    Vec3 negDir = -dir;
-    Vec3 supB = b.Support(negDir);
+Vec3 ComputeSupportDiff(const ShapeA& arShape1, const ShapeB& arShape2, const Vec3& arDirection) {
+    Vec3 supA = arShape1.box.Support(arDirection);
+    Vec3 negDir = -arDirection;
+    Vec3 supB = arShape2.Support(negDir);
     return supA - supB;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_AABB_SweptShape_Point_2
@@ -17673,11 +17673,11 @@ struct ShapeA {
 };
 
 // src: reasoned name (compute Minkowski support difference for aabb(s0) vs ext(s0))
-Vec3 ComputeSupportDiff(const ShapeA& a, const void* b, const Vec3& dir) {
-    Vec3 supA = a.box.Support(dir);
-    Vec3 negDir = -dir;
-    Vec3 supB = CombatMathUtilities_CalculateSupport_Box(b, negDir);
-    return supA - supB;
+Vec3 ComputeSupportDiff(const ShapeA& arShape1, const void* arShape2, const Vec3& arDirection) {
+    Vec3 supA = arShape1.box.Support(arDirection);
+    Vec3 negDir = -arDirection;
+    Vec3 support2 = CombatMathUtilities_CalculateSupport_Box(arShape2, negDir);
+    return supA - support2;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_AABB_Box
 
@@ -17725,11 +17725,11 @@ struct ShapeA {
 };
 
 // src: reasoned name (compute Minkowski support difference for aabb(s0) vs ext(s0))
-Vec3 ComputeSupportDiff(const ShapeA& a, const void* b, const Vec3& dir) {
-    Vec3 supA = a.box.Support(dir);
-    Vec3 negDir = -dir;
-    Vec3 supB = CombatMathUtilities_CalculateSupport_Capsule(b, negDir);
-    return supA - supB;
+Vec3 ComputeSupportDiff(const ShapeA& arShape1, const void* arShape2, const Vec3& arDirection) {
+    Vec3 supA = arShape1.box.Support(arDirection);
+    Vec3 negDir = -arDirection;
+    Vec3 support2 = CombatMathUtilities_CalculateSupport_Capsule(arShape2, negDir);
+    return supA - support2;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_AABB_Capsule
 
@@ -17777,11 +17777,11 @@ struct ShapeA {
 };
 
 // src: reasoned name (compute Minkowski support difference for aabb(s0) vs ext(s0))
-Vec3 ComputeSupportDiff(const ShapeA& a, const void* b, const Vec3& dir) {
-    Vec3 supA = a.box.Support(dir);
-    Vec3 negDir = -dir;
-    Vec3 supB = CombatMathUtilities_CalculateSupport_Cone(b, negDir);
-    return supA - supB;
+Vec3 ComputeSupportDiff(const ShapeA& arShape1, const void* arShape2, const Vec3& arDirection) {
+    Vec3 supA = arShape1.box.Support(arDirection);
+    Vec3 negDir = -arDirection;
+    Vec3 support2 = CombatMathUtilities_CalculateSupport_Cone(arShape2, negDir);
+    return supA - support2;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_AABB_Cone
 
@@ -17829,11 +17829,11 @@ struct ShapeA {
 };
 
 // src: reasoned name (compute Minkowski support difference for aabb(s0) vs ext(s0))
-Vec3 ComputeSupportDiff(const ShapeA& a, const void* b, const Vec3& dir) {
-    Vec3 supA = a.box.Support(dir);
-    Vec3 negDir = -dir;
-    Vec3 supB = CombatMathUtilities_CalculateSupport_HalfSpace(b, negDir);
-    return supA - supB;
+Vec3 ComputeSupportDiff(const ShapeA& arShape1, const void* arShape2, const Vec3& arDirection) {
+    Vec3 supA = arShape1.box.Support(arDirection);
+    Vec3 negDir = -arDirection;
+    Vec3 support2 = CombatMathUtilities_CalculateSupport_HalfSpace(arShape2, negDir);
+    return supA - support2;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_AABB_HalfSpace
 
@@ -17849,14 +17849,14 @@ struct Object
 
 NiPoint3 CombatMathUtilities_CalculateSupport_Box(const void* sub);
 
-NiPoint3 CombatMathUtilities_CalculateSupport_CombatMathUtilities_Box(const Object* self, const NiPoint3* direction)
+NiPoint3 CombatMathUtilities_CalculateSupport_CombatMathUtilities_Box(const Object* arSweptShape, const NiPoint3* arDirection)
 {
-    NiPoint3 result = CombatMathUtilities_CalculateSupport_Box(self->sub);
-    if (self->nx * direction->x + self->ny * direction->y + self->nz * direction->z > 0.0f)
+    NiPoint3 result = CombatMathUtilities_CalculateSupport_Box(arSweptShape->sub);
+    if (arSweptShape->nx * arDirection->x + arSweptShape->ny * arDirection->y + arSweptShape->nz * arDirection->z > 0.0f)
     {
-        result.x = self->nx + result.x;
-        result.y = result.y + self->ny;
-        result.z = self->nz + result.z;
+        result.x = arSweptShape->nx + result.x;
+        result.y = result.y + arSweptShape->ny;
+        result.z = arSweptShape->nz + result.z;
     }
     return result;
 }
@@ -17870,14 +17870,14 @@ void CombatMathUtilities_CalculateSupport_Box(Vector3* result, Object* object, c
 void CombatMathUtilities_CalculateSupport_Box(Vector3* result, Object* object, const Vector3* vector);
 
 // Difference of two transformed copies of one vector, the second taken for the opposite vector.
-Vector3 CombatMathUtilities_CalculateSupport_Box_2(Object* first, Object* second, const Vector3& vector)
+Vector3 CombatMathUtilities_CalculateSupport_Box_2(Object* arShape1, Object* arShape2, const Vector3& arDirection)
 {
-    Vector3 base;
-    CombatMathUtilities_CalculateSupport_Box(&base, first, &vector);
-    Vector3 negated = { -vector.x, -vector.y, -vector.z };
-    Vector3 offset;
-    CombatMathUtilities_CalculateSupport_Box(&offset, second, &negated);
-    Vector3 result = { base.x - offset.x, base.y - offset.y, base.z - offset.z };
+    Vector3 support1;
+    CombatMathUtilities_CalculateSupport_Box(&support1, arShape1, &arDirection);
+    Vector3 negated = { -arDirection.x, -arDirection.y, -arDirection.z };
+    Vector3 support2;
+    CombatMathUtilities_CalculateSupport_Box(&support2, arShape2, &negated);
+    Vector3 result = { support1.x - support2.x, support1.y - support2.y, support1.z - support2.z };
     return result;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_Box_2
@@ -17928,13 +17928,13 @@ struct ShapeB {
 };
 
 // src: reasoned name (compute Minkowski support difference for ext(s0) vs aabb(s2))
-Vec3 ComputeSupportDiff(const void* a, const ShapeB& b, const Vec3& dir) {
-    Vec3 supA = CombatMathUtilities_CalculateSupport_Box(a, dir);
-    Vec3 negDir = -dir;
-    Vec3 supB = b.box.Support(negDir);
-    if (b.sweep1.Dot(negDir) > 0.0f) supB += b.sweep1;
-    if (b.sweep2.Dot(negDir) > 0.0f) supB += b.sweep2;
-    return supA - supB;
+Vec3 ComputeSupportDiff(const void* arShape1, const ShapeB& arShape2, const Vec3& arDirection) {
+    Vec3 support1 = CombatMathUtilities_CalculateSupport_Box(arShape1, arDirection);
+    Vec3 negDir = -arDirection;
+    Vec3 supB = arShape2.box.Support(negDir);
+    if (arShape2.sweep1.Dot(negDir) > 0.0f) supB += arShape2.sweep1;
+    if (arShape2.sweep2.Dot(negDir) > 0.0f) supB += arShape2.sweep2;
+    return support1 - supB;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_Box_SweptShape_AABB
 
@@ -17954,32 +17954,32 @@ NiPoint3 CombatMathUtilities_CalculateSupport_Box(void* owner, const NiPoint3* d
 void CombatMathUtilities_CalculateSupport_Box(NiPoint3* result, const NiPoint3* first, const NiPoint3* second);
 
 // Offsets a point against a direction relative to a placement.
-NiPoint3 CombatMathUtilities_CalculateSupport_Box_SweptShape(void* owner, const Placement* placement, const NiPoint3* direction)
+NiPoint3 CombatMathUtilities_CalculateSupport_Box_SweptShape(void* arShape1, const Placement* arShape2, const NiPoint3* arDirection)
 {
-    NiPoint3 base = CombatMathUtilities_CalculateSupport_Box(owner, direction);
-    float reversedX = -direction->x;
-    float reversedY = -direction->y;
-    float reversedZ = -direction->z;
+    NiPoint3 support1 = CombatMathUtilities_CalculateSupport_Box(arShape1, arDirection);
+    float reversedX = -arDirection->x;
+    float reversedY = -arDirection->y;
+    float reversedZ = -arDirection->z;
     NiPoint3 reversed;
     reversed.x = reversedX;
     reversed.y = reversedY;
     reversed.z = reversedZ;
-    NiPoint3 offset;
-    CombatMathUtilities_CalculateSupport_Box(&offset, &placement->anchor, &reversed);
-    if (placement->axisA.x * reversedX + placement->axisA.y * reversedY + placement->axisA.z * reversedZ > 0) {
-        offset.x += placement->axisA.x;
-        offset.y += placement->axisA.y;
-        offset.z += placement->axisA.z;
+    NiPoint3 support2;
+    CombatMathUtilities_CalculateSupport_Box(&support2, &arShape2->anchor, &reversed);
+    if (arShape2->axisA.x * reversedX + arShape2->axisA.y * reversedY + arShape2->axisA.z * reversedZ > 0) {
+        support2.x += arShape2->axisA.x;
+        support2.y += arShape2->axisA.y;
+        support2.z += arShape2->axisA.z;
     }
-    if (placement->axisB.x * reversedX + placement->axisB.y * reversedY + placement->axisB.z * reversedZ > 0) {
-        offset.x += placement->axisB.x;
-        offset.y += placement->axisB.y;
-        offset.z += placement->axisB.z;
+    if (arShape2->axisB.x * reversedX + arShape2->axisB.y * reversedY + arShape2->axisB.z * reversedZ > 0) {
+        support2.x += arShape2->axisB.x;
+        support2.y += arShape2->axisB.y;
+        support2.z += arShape2->axisB.z;
     }
     NiPoint3 result;
-    result.x = base.x - offset.x;
-    result.y = base.y - offset.y;
-    result.z = base.z - offset.z;
+    result.x = support1.x - support2.x;
+    result.y = support1.y - support2.y;
+    result.z = support1.z - support2.z;
     return result;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_Box_SweptShape
@@ -18009,24 +18009,24 @@ extern "C" void CombatMathUtilities_CalculateSupport_Capsule(NiPoint3* outSuppor
 
 // ComputeScaledConvexNormalizedDualSweptMinkowskiSupport  // src: reasoned
 NiPoint3 ComputeScaledConvexNormalizedDualSweptMinkowskiSupport(
-    const ScaledConvexShape* shapeA,
-    const DualSweptNormalizedShape* shapeB,
-    const NiPoint3& direction) {
-    NiPoint3 supportA;
-    CombatMathUtilities_CalculateSupport_Box(&supportA, shapeA, direction);
+    const ScaledConvexShape* arShape1,
+    const DualSweptNormalizedShape* arShape2,
+    const NiPoint3& arDirection) {
+    NiPoint3 support1;
+    CombatMathUtilities_CalculateSupport_Box(&support1, arShape1, arDirection);
 
-    NiPoint3 negDir = -direction;
-    NiPoint3 supportB;
-    CombatMathUtilities_CalculateSupport_Capsule(&supportB, &shapeB->baseShape, negDir);
+    NiPoint3 negDir = -arDirection;
+    NiPoint3 support2;
+    CombatMathUtilities_CalculateSupport_Capsule(&support2, &arShape2->baseShape, negDir);
 
-    if (shapeB->sweepAxis1.Dot(negDir) > 0.0f) {
-        supportB += shapeB->sweepAxis1;
+    if (arShape2->sweepAxis1.Dot(negDir) > 0.0f) {
+        support2 += arShape2->sweepAxis1;
     }
-    if (shapeB->sweepAxis2.Dot(negDir) > 0.0f) {
-        supportB += shapeB->sweepAxis2;
+    if (arShape2->sweepAxis2.Dot(negDir) > 0.0f) {
+        support2 += arShape2->sweepAxis2;
     }
 
-    return supportA - supportB;
+    return support1 - support2;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_Box_SweptShape_Capsule
 
@@ -18055,24 +18055,24 @@ extern "C" void CombatMathUtilities_CalculateSupport_Cone(NiPoint3* outSupport, 
 
 // ComputeScaledConvexVsConvexDualSweptMinkowskiSupport  // src: reasoned
 NiPoint3 ComputeScaledConvexVsConvexDualSweptMinkowskiSupport(
-    const ScaledConvexShape* shapeA,
-    const DualSweptConvexShape* shapeB,
-    const NiPoint3& direction) {
-    NiPoint3 supportA;
-    CombatMathUtilities_CalculateSupport_Box(&supportA, shapeA, direction);
+    const ScaledConvexShape* arShape1,
+    const DualSweptConvexShape* arShape2,
+    const NiPoint3& arDirection) {
+    NiPoint3 support1;
+    CombatMathUtilities_CalculateSupport_Box(&support1, arShape1, arDirection);
 
-    NiPoint3 negDir = -direction;
-    NiPoint3 supportB;
-    CombatMathUtilities_CalculateSupport_Cone(&supportB, &shapeB->baseShape, negDir);
+    NiPoint3 negDir = -arDirection;
+    NiPoint3 support2;
+    CombatMathUtilities_CalculateSupport_Cone(&support2, &arShape2->baseShape, negDir);
 
-    if (shapeB->sweepAxis1.Dot(negDir) > 0.0f) {
-        supportB += shapeB->sweepAxis1;
+    if (arShape2->sweepAxis1.Dot(negDir) > 0.0f) {
+        support2 += arShape2->sweepAxis1;
     }
-    if (shapeB->sweepAxis2.Dot(negDir) > 0.0f) {
-        supportB += shapeB->sweepAxis2;
+    if (arShape2->sweepAxis2.Dot(negDir) > 0.0f) {
+        support2 += arShape2->sweepAxis2;
     }
 
-    return supportA - supportB;
+    return support1 - support2;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_Box_SweptShape_Cone
 
@@ -18101,24 +18101,24 @@ extern "C" void CombatMathUtilities_CalculateSupport_HalfSpace(NiPoint3* outSupp
 
 // ComputeScaledConvexDualSweptMinkowskiSupport  // src: reasoned
 NiPoint3 ComputeScaledConvexDualSweptMinkowskiSupport(
-    const ScaledConvexShape* shapeA,
-    const DualSweptShape* shapeB,
-    const NiPoint3& direction) {
-    NiPoint3 supportA;
-    CombatMathUtilities_CalculateSupport_Box(&supportA, shapeA, direction);
+    const ScaledConvexShape* arShape1,
+    const DualSweptShape* arShape2,
+    const NiPoint3& arDirection) {
+    NiPoint3 support1;
+    CombatMathUtilities_CalculateSupport_Box(&support1, arShape1, arDirection);
 
-    NiPoint3 negDir = -direction;
-    NiPoint3 supportB;
-    CombatMathUtilities_CalculateSupport_HalfSpace(&supportB, &shapeB->baseShape, negDir);
+    NiPoint3 negDir = -arDirection;
+    NiPoint3 support2;
+    CombatMathUtilities_CalculateSupport_HalfSpace(&support2, &arShape2->baseShape, negDir);
 
-    if (shapeB->sweepAxis1.Dot(negDir) > 0.0f) {
-        supportB += shapeB->sweepAxis1;
+    if (arShape2->sweepAxis1.Dot(negDir) > 0.0f) {
+        support2 += arShape2->sweepAxis1;
     }
-    if (shapeB->sweepAxis2.Dot(negDir) > 0.0f) {
-        supportB += shapeB->sweepAxis2;
+    if (arShape2->sweepAxis2.Dot(negDir) > 0.0f) {
+        support2 += arShape2->sweepAxis2;
     }
 
-    return supportA - supportB;
+    return support1 - support2;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_Box_SweptShape_HalfSpace
 
@@ -18137,29 +18137,29 @@ struct Frame {
 NiPoint3 CombatMathUtilities_CalculateSupport_Box(const void* source, const NiPoint3* direction);
 
 // Offsets a point by each frame axis that faces against the direction, and subtracts it from a derived point.
-NiPoint3 CombatMathUtilities_CalculateSupport_Box_SweptShape_Point(const void* source, const Frame* frame, const NiPoint3* direction)
+NiPoint3 CombatMathUtilities_CalculateSupport_Box_SweptShape_Point(const void* arShape1, const Frame* arShape2, const NiPoint3* arDirection)
 {
-    NiPoint3 base = CombatMathUtilities_CalculateSupport_Box(source, direction);
-    float dx = -direction->x;
-    float dy = -direction->y;
-    float dz = -direction->z;
-    float px = frame->origin.x;
-    float py = frame->origin.y;
-    float pz = frame->origin.z;
-    if (frame->axis0.x * dx + frame->axis0.y * dy + frame->axis0.z * dz > 0.0f) {
-        px += frame->axis0.x;
-        py += frame->axis0.y;
-        pz += frame->axis0.z;
+    NiPoint3 support1 = CombatMathUtilities_CalculateSupport_Box(arShape1, arDirection);
+    float dx = -arDirection->x;
+    float dy = -arDirection->y;
+    float dz = -arDirection->z;
+    float px = arShape2->origin.x;
+    float py = arShape2->origin.y;
+    float pz = arShape2->origin.z;
+    if (arShape2->axis0.x * dx + arShape2->axis0.y * dy + arShape2->axis0.z * dz > 0.0f) {
+        px += arShape2->axis0.x;
+        py += arShape2->axis0.y;
+        pz += arShape2->axis0.z;
     }
-    if (frame->axis1.x * dx + frame->axis1.y * dy + frame->axis1.z * dz > 0.0f) {
-        px += frame->axis1.x;
-        py += frame->axis1.y;
-        pz += frame->axis1.z;
+    if (arShape2->axis1.x * dx + arShape2->axis1.y * dy + arShape2->axis1.z * dz > 0.0f) {
+        px += arShape2->axis1.x;
+        py += arShape2->axis1.y;
+        pz += arShape2->axis1.z;
     }
     NiPoint3 result;
-    result.x = base.x - px;
-    result.y = base.y - py;
-    result.z = base.z - pz;
+    result.x = support1.x - px;
+    result.y = support1.y - py;
+    result.z = support1.z - pz;
     return result;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_Box_SweptShape_Point
@@ -18214,11 +18214,11 @@ struct ShapeB {
 };
 
 // src: reasoned name (compute Minkowski support difference for ext(s0) vs aabb(s1))
-Vec3 ComputeSupportDiff(const void* a, const ShapeB& b, const Vec3& dir) {
-    Vec3 supA = CombatMathUtilities_CalculateSupport_Box(a, dir);
-    Vec3 negDir = -dir;
-    Vec3 supB = b.Support(negDir);
-    return supA - supB;
+Vec3 ComputeSupportDiff(const void* arShape1, const ShapeB& arShape2, const Vec3& arDirection) {
+    Vec3 support1 = CombatMathUtilities_CalculateSupport_Box(arShape1, arDirection);
+    Vec3 negDir = -arDirection;
+    Vec3 supB = arShape2.Support(negDir);
+    return support1 - supB;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_Box_SweptShape_AABB_2
 
@@ -18306,23 +18306,23 @@ extern "C" Vec3* CombatMathUtilities_CalculateSupport_Capsule(Vec3* out, const v
 
 // Computes offset vector from transformed support point and negated direction against triangle normal.
 // src: reasoned name
-Vec3* CombatMathUtilities_CalculateSupport_Box_SweptShape_Capsule_2(Vec3* out, void* a2, const Tri* tri, const Vec3* dir) {
-    Vec3 a;
-    CombatMathUtilities_CalculateSupport_Box(&a, a2, dir);
-    Vec3 b;
-    float nx = -dir->x;
-    float ny = -dir->y;
-    float nz = -dir->z;
+Vec3* CombatMathUtilities_CalculateSupport_Box_SweptShape_Capsule_2(Vec3* out, void* arShape1, const Tri* arShape2, const Vec3* arDirection) {
+    Vec3 support1;
+    CombatMathUtilities_CalculateSupport_Box(&support1, arShape1, arDirection);
+    Vec3 support2;
+    float nx = -arDirection->x;
+    float ny = -arDirection->y;
+    float nz = -arDirection->z;
     Vec3 negDir(nx, ny, nz);
-    CombatMathUtilities_CalculateSupport_Capsule(&b, &tri->m00, &negDir);
-    if (tri->normal.x * nx + tri->normal.y * ny + tri->normal.z * nz > 0.0f) {
-        b.x += tri->normal.x;
-        b.y += tri->normal.y;
-        b.z += tri->normal.z;
+    CombatMathUtilities_CalculateSupport_Capsule(&support2, &arShape2->m00, &negDir);
+    if (arShape2->normal.x * nx + arShape2->normal.y * ny + arShape2->normal.z * nz > 0.0f) {
+        support2.x += arShape2->normal.x;
+        support2.y += arShape2->normal.y;
+        support2.z += arShape2->normal.z;
     }
-    out->x = a.x - b.x;
-    out->y = a.y - b.y;
-    out->z = a.z - b.z;
+    out->x = support1.x - support2.x;
+    out->y = support1.y - support2.y;
+    out->z = support1.z - support2.z;
     return out;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_Box_SweptShape_Capsule_2
@@ -18358,23 +18358,23 @@ extern "C" Vec3* CombatMathUtilities_CalculateSupport_Cone(Vec3* out, const void
 
 // Computes offset vector from transformed support point and negated direction against triangle normal.
 // src: reasoned name
-Vec3* CombatMathUtilities_CalculateSupport_Box_SweptShape_Cone_2(Vec3* out, void* a2, const Tri* tri, const Vec3* dir) {
-    Vec3 a;
-    CombatMathUtilities_CalculateSupport_Box(&a, a2, dir);
-    Vec3 b;
-    float nx = -dir->x;
-    float ny = -dir->y;
-    float nz = -dir->z;
+Vec3* CombatMathUtilities_CalculateSupport_Box_SweptShape_Cone_2(Vec3* out, void* arShape1, const Tri* arShape2, const Vec3* arDirection) {
+    Vec3 support1;
+    CombatMathUtilities_CalculateSupport_Box(&support1, arShape1, arDirection);
+    Vec3 support2;
+    float nx = -arDirection->x;
+    float ny = -arDirection->y;
+    float nz = -arDirection->z;
     Vec3 negDir(nx, ny, nz);
-    CombatMathUtilities_CalculateSupport_Cone(&b, &tri->m00, &negDir);
-    if (tri->normal.x * nx + tri->normal.y * ny + tri->normal.z * nz > 0.0f) {
-        b.x += tri->normal.x;
-        b.y += tri->normal.y;
-        b.z += tri->normal.z;
+    CombatMathUtilities_CalculateSupport_Cone(&support2, &arShape2->m00, &negDir);
+    if (arShape2->normal.x * nx + arShape2->normal.y * ny + arShape2->normal.z * nz > 0.0f) {
+        support2.x += arShape2->normal.x;
+        support2.y += arShape2->normal.y;
+        support2.z += arShape2->normal.z;
     }
-    out->x = a.x - b.x;
-    out->y = a.y - b.y;
-    out->z = a.z - b.z;
+    out->x = support1.x - support2.x;
+    out->y = support1.y - support2.y;
+    out->z = support1.z - support2.z;
     return out;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_Box_SweptShape_Cone_2
@@ -18408,23 +18408,23 @@ extern "C" Vec3* CombatMathUtilities_CalculateSupport_HalfSpace(Vec3* out, const
 
 // Computes offset vector from transformed support point and negated direction against triangle normal.
 // src: reasoned name
-Vec3* CombatMathUtilities_CalculateSupport_Box_SweptShape_HalfSpace_2(Vec3* out, void* a2, const Tri* tri, const Vec3* dir) {
-    Vec3 a;
-    CombatMathUtilities_CalculateSupport_Box(&a, a2, dir);
-    Vec3 b;
-    float nx = -dir->x;
-    float ny = -dir->y;
-    float nz = -dir->z;
+Vec3* CombatMathUtilities_CalculateSupport_Box_SweptShape_HalfSpace_2(Vec3* out, void* arShape1, const Tri* arShape2, const Vec3* arDirection) {
+    Vec3 support1;
+    CombatMathUtilities_CalculateSupport_Box(&support1, arShape1, arDirection);
+    Vec3 support2;
+    float nx = -arDirection->x;
+    float ny = -arDirection->y;
+    float nz = -arDirection->z;
     Vec3 negDir(nx, ny, nz);
-    CombatMathUtilities_CalculateSupport_HalfSpace(&b, &tri->m00, &negDir);
-    if (tri->normal.x * nx + tri->normal.y * ny + tri->normal.z * nz > 0.0f) {
-        b.x += tri->normal.x;
-        b.y += tri->normal.y;
-        b.z += tri->normal.z;
+    CombatMathUtilities_CalculateSupport_HalfSpace(&support2, &arShape2->m00, &negDir);
+    if (arShape2->normal.x * nx + arShape2->normal.y * ny + arShape2->normal.z * nz > 0.0f) {
+        support2.x += arShape2->normal.x;
+        support2.y += arShape2->normal.y;
+        support2.z += arShape2->normal.z;
     }
-    out->x = a.x - b.x;
-    out->y = a.y - b.y;
-    out->z = a.z - b.z;
+    out->x = support1.x - support2.x;
+    out->y = support1.y - support2.y;
+    out->z = support1.z - support2.z;
     return out;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_Box_SweptShape_HalfSpace_2
@@ -18479,11 +18479,11 @@ struct ShapeB {
 };
 
 // src: reasoned name (compute Minkowski support difference for ext(s0) vs point(s1))
-Vec3 ComputeSupportDiff(const void* a, const ShapeB& b, const Vec3& dir) {
-    Vec3 supA = CombatMathUtilities_CalculateSupport_Box(a, dir);
-    Vec3 negDir = -dir;
-    Vec3 supB = b.Support(negDir);
-    return supA - supB;
+Vec3 ComputeSupportDiff(const void* arShape1, const ShapeB& arShape2, const Vec3& arDirection) {
+    Vec3 support1 = CombatMathUtilities_CalculateSupport_Box(arShape1, arDirection);
+    Vec3 negDir = -arDirection;
+    Vec3 supB = arShape2.Support(negDir);
+    return support1 - supB;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_Box_SweptShape_Point_2
 
@@ -18505,10 +18505,10 @@ struct AABB {
 
 extern NiPoint3 CombatMathUtilities_CalculateSupport_Box(const void* shapeA, const NiPoint3& dir);
 
-NiPoint3 CombatMathUtilities_CalculateSupport_Box_AABB(const void* shapeA, const AABB* box, const NiPoint3& dir) {
-    NiPoint3 pointA = CombatMathUtilities_CalculateSupport_Box(shapeA, dir);
-    NiPoint3 pointB = box->Support(-dir);
-    return pointA - pointB;
+NiPoint3 CombatMathUtilities_CalculateSupport_Box_AABB(const void* arShape1, const AABB* arShape2, const NiPoint3& arDirection) {
+    NiPoint3 support1 = CombatMathUtilities_CalculateSupport_Box(arShape1, arDirection);
+    NiPoint3 pointB = arShape2->Support(-arDirection);
+    return support1 - pointB;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_Box_AABB
 
@@ -18538,14 +18538,14 @@ void CombatMathUtilities_CalculateSupport_Box(Vector3* result, Object* object, c
 void CombatMathUtilities_CalculateSupport_Cone(Vector3* result, Object* object, const Vector3* vector);
 
 // Difference of two transformed copies of one vector, the second taken for the opposite vector.
-Vector3 CombatMathUtilities_CalculateSupport_Box_Cone(Object* first, Object* second, const Vector3& vector)
+Vector3 CombatMathUtilities_CalculateSupport_Box_Cone(Object* arShape1, Object* arShape2, const Vector3& arDirection)
 {
-    Vector3 base;
-    CombatMathUtilities_CalculateSupport_Box(&base, first, &vector);
-    Vector3 negated = { -vector.x, -vector.y, -vector.z };
-    Vector3 offset;
-    CombatMathUtilities_CalculateSupport_Cone(&offset, second, &negated);
-    Vector3 result = { base.x - offset.x, base.y - offset.y, base.z - offset.z };
+    Vector3 support1;
+    CombatMathUtilities_CalculateSupport_Box(&support1, arShape1, &arDirection);
+    Vector3 negated = { -arDirection.x, -arDirection.y, -arDirection.z };
+    Vector3 support2;
+    CombatMathUtilities_CalculateSupport_Cone(&support2, arShape2, &negated);
+    Vector3 result = { support1.x - support2.x, support1.y - support2.y, support1.z - support2.z };
     return result;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_Box_Cone
@@ -18558,14 +18558,14 @@ void CombatMathUtilities_CalculateSupport_Box(Vector3* result, Object* object, c
 void CombatMathUtilities_CalculateSupport_HalfSpace(Vector3* result, Object* object, const Vector3* vector);
 
 // Difference of two transformed copies of one vector, the second taken for the opposite vector.
-Vector3 CombatMathUtilities_CalculateSupport_Box_HalfSpace(Object* first, Object* second, const Vector3& vector)
+Vector3 CombatMathUtilities_CalculateSupport_Box_HalfSpace(Object* arShape1, Object* arShape2, const Vector3& arDirection)
 {
-    Vector3 base;
-    CombatMathUtilities_CalculateSupport_Box(&base, first, &vector);
-    Vector3 negated = { -vector.x, -vector.y, -vector.z };
-    Vector3 offset;
-    CombatMathUtilities_CalculateSupport_HalfSpace(&offset, second, &negated);
-    Vector3 result = { base.x - offset.x, base.y - offset.y, base.z - offset.z };
+    Vector3 support1;
+    CombatMathUtilities_CalculateSupport_Box(&support1, arShape1, &arDirection);
+    Vector3 negated = { -arDirection.x, -arDirection.y, -arDirection.z };
+    Vector3 support2;
+    CombatMathUtilities_CalculateSupport_HalfSpace(&support2, arShape2, &negated);
+    Vector3 result = { support1.x - support2.x, support1.y - support2.y, support1.z - support2.z };
     return result;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_Box_HalfSpace
@@ -18590,11 +18590,11 @@ Float3* CombatMathUtilities_CalculateSupport_Capsule(Float3* result, void* part,
 
 // src: reasoned name (one instance of a template). The shape's extreme point along the vector: the part's own, moved
 // by the direction when the direction points along the vector.
-Float3* CombatMathUtilities_CalculateSupport_CombatMathUtilities_Capsule(Float3* result, void* object, const Float3* along)
+Float3* CombatMathUtilities_CalculateSupport_CombatMathUtilities_Capsule(Float3* result, void* arSweptShape, const Float3* arDirection)
 {
-    DirectedShape28* shape = static_cast<DirectedShape28*>(object);
-    CombatMathUtilities_CalculateSupport_Capsule(result, shape->part, along);
-    if (shape->direction.x * along->x + shape->direction.y * along->y + shape->direction.z * along->z > 0.0f) {
+    DirectedShape28* shape = static_cast<DirectedShape28*>(arSweptShape);
+    CombatMathUtilities_CalculateSupport_Capsule(result, shape->part, arDirection);
+    if (shape->direction.x * arDirection->x + shape->direction.y * arDirection->y + shape->direction.z * arDirection->z > 0.0f) {
         result->x += shape->direction.x;
         result->y += shape->direction.y;
         result->z += shape->direction.z;
@@ -18610,19 +18610,19 @@ struct Transform;
 Point3* CombatMathUtilities_CalculateSupport_Capsule(Point3* result, const Transform* transform, const Point3* vector);
 
 // Difference between a vector transformed by one transform and its negation transformed by another.
-Point3* CombatMathUtilities_CalculateSupport_Capsule_2(Point3* result, const Transform* first, const Transform* second, const Point3* vector)
+Point3* CombatMathUtilities_CalculateSupport_Capsule_2(Point3* result, const Transform* arShape1, const Transform* arShape2, const Point3* arDirection)
 {
-    Point3 firstResult;
-    CombatMathUtilities_CalculateSupport_Capsule(&firstResult, first, vector);
+    Point3 support1;
+    CombatMathUtilities_CalculateSupport_Capsule(&support1, arShape1, arDirection);
     Point3 negated;
-    negated.x = -vector->x;
-    negated.y = -vector->y;
-    negated.z = -vector->z;
-    Point3 secondResult;
-    CombatMathUtilities_CalculateSupport_Capsule(&secondResult, second, &negated);
-    result->x = firstResult.x - secondResult.x;
-    result->y = firstResult.y - secondResult.y;
-    result->z = firstResult.z - secondResult.z;
+    negated.x = -arDirection->x;
+    negated.y = -arDirection->y;
+    negated.z = -arDirection->z;
+    Point3 support2;
+    CombatMathUtilities_CalculateSupport_Capsule(&support2, arShape2, &negated);
+    result->x = support1.x - support2.x;
+    result->y = support1.y - support2.y;
+    result->z = support1.z - support2.z;
     return result;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_Capsule_2
@@ -18673,13 +18673,13 @@ struct ShapeB {
 };
 
 // src: reasoned name (compute Minkowski support difference for ext(s0) vs aabb(s2))
-Vec3 ComputeSupportDiff(const void* a, const ShapeB& b, const Vec3& dir) {
-    Vec3 supA = CombatMathUtilities_CalculateSupport_Capsule(a, dir);
-    Vec3 negDir = -dir;
-    Vec3 supB = b.box.Support(negDir);
-    if (b.sweep1.Dot(negDir) > 0.0f) supB += b.sweep1;
-    if (b.sweep2.Dot(negDir) > 0.0f) supB += b.sweep2;
-    return supA - supB;
+Vec3 ComputeSupportDiff(const void* arShape1, const ShapeB& arShape2, const Vec3& arDirection) {
+    Vec3 support1 = CombatMathUtilities_CalculateSupport_Capsule(arShape1, arDirection);
+    Vec3 negDir = -arDirection;
+    Vec3 supB = arShape2.box.Support(negDir);
+    if (arShape2.sweep1.Dot(negDir) > 0.0f) supB += arShape2.sweep1;
+    if (arShape2.sweep2.Dot(negDir) > 0.0f) supB += arShape2.sweep2;
+    return support1 - supB;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_Capsule_SweptShape_AABB
 
@@ -18699,32 +18699,32 @@ NiPoint3 CombatMathUtilities_CalculateSupport_Capsule(void* owner, const NiPoint
 void CombatMathUtilities_CalculateSupport_Box(NiPoint3* result, const NiPoint3* first, const NiPoint3* second);
 
 // Offsets a point against a direction relative to a placement.
-NiPoint3 CombatMathUtilities_CalculateSupport_Capsule_SweptShape_Box(void* owner, const Placement* placement, const NiPoint3* direction)
+NiPoint3 CombatMathUtilities_CalculateSupport_Capsule_SweptShape_Box(void* arShape1, const Placement* arShape2, const NiPoint3* arDirection)
 {
-    NiPoint3 base = CombatMathUtilities_CalculateSupport_Capsule(owner, direction);
-    float reversedX = -direction->x;
-    float reversedY = -direction->y;
-    float reversedZ = -direction->z;
+    NiPoint3 support1 = CombatMathUtilities_CalculateSupport_Capsule(arShape1, arDirection);
+    float reversedX = -arDirection->x;
+    float reversedY = -arDirection->y;
+    float reversedZ = -arDirection->z;
     NiPoint3 reversed;
     reversed.x = reversedX;
     reversed.y = reversedY;
     reversed.z = reversedZ;
-    NiPoint3 offset;
-    CombatMathUtilities_CalculateSupport_Box(&offset, &placement->anchor, &reversed);
-    if (placement->axisA.x * reversedX + placement->axisA.y * reversedY + placement->axisA.z * reversedZ > 0) {
-        offset.x += placement->axisA.x;
-        offset.y += placement->axisA.y;
-        offset.z += placement->axisA.z;
+    NiPoint3 support2;
+    CombatMathUtilities_CalculateSupport_Box(&support2, &arShape2->anchor, &reversed);
+    if (arShape2->axisA.x * reversedX + arShape2->axisA.y * reversedY + arShape2->axisA.z * reversedZ > 0) {
+        support2.x += arShape2->axisA.x;
+        support2.y += arShape2->axisA.y;
+        support2.z += arShape2->axisA.z;
     }
-    if (placement->axisB.x * reversedX + placement->axisB.y * reversedY + placement->axisB.z * reversedZ > 0) {
-        offset.x += placement->axisB.x;
-        offset.y += placement->axisB.y;
-        offset.z += placement->axisB.z;
+    if (arShape2->axisB.x * reversedX + arShape2->axisB.y * reversedY + arShape2->axisB.z * reversedZ > 0) {
+        support2.x += arShape2->axisB.x;
+        support2.y += arShape2->axisB.y;
+        support2.z += arShape2->axisB.z;
     }
     NiPoint3 result;
-    result.x = base.x - offset.x;
-    result.y = base.y - offset.y;
-    result.z = base.z - offset.z;
+    result.x = support1.x - support2.x;
+    result.y = support1.y - support2.y;
+    result.z = support1.z - support2.z;
     return result;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_Capsule_SweptShape_Box
@@ -18750,24 +18750,24 @@ extern "C" void CombatMathUtilities_CalculateSupport_Capsule(NiPoint3* outSuppor
 
 // ComputeNormalizedVsNormalizedDualSweptMinkowskiSupport  // src: reasoned
 NiPoint3 ComputeNormalizedVsNormalizedDualSweptMinkowskiSupport(
-    const NormalizedBaseShape* shapeA,
-    const DualSweptNormalizedShape* shapeB,
-    const NiPoint3& direction) {
-    NiPoint3 supportA;
-    CombatMathUtilities_CalculateSupport_Capsule(&supportA, shapeA, direction);
+    const NormalizedBaseShape* arShape1,
+    const DualSweptNormalizedShape* arShape2,
+    const NiPoint3& arDirection) {
+    NiPoint3 support1;
+    CombatMathUtilities_CalculateSupport_Capsule(&support1, arShape1, arDirection);
 
-    NiPoint3 negDir = -direction;
-    NiPoint3 supportB;
-    CombatMathUtilities_CalculateSupport_Capsule(&supportB, &shapeB->baseShape, -direction);
+    NiPoint3 negDir = -arDirection;
+    NiPoint3 support2;
+    CombatMathUtilities_CalculateSupport_Capsule(&support2, &arShape2->baseShape, -arDirection);
 
-    if (shapeB->sweepAxis1.Dot(negDir) > 0.0f) {
-        supportB += shapeB->sweepAxis1;
+    if (arShape2->sweepAxis1.Dot(negDir) > 0.0f) {
+        support2 += arShape2->sweepAxis1;
     }
-    if (shapeB->sweepAxis2.Dot(negDir) > 0.0f) {
-        supportB += shapeB->sweepAxis2;
+    if (arShape2->sweepAxis2.Dot(negDir) > 0.0f) {
+        support2 += arShape2->sweepAxis2;
     }
 
-    return supportA - supportB;
+    return support1 - support2;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_Capsule_SweptShape
 
@@ -18796,24 +18796,24 @@ extern "C" void CombatMathUtilities_CalculateSupport_Cone(NiPoint3* outSupport, 
 
 // ComputeNormalizedConvexVsConvexDualSweptMinkowskiSupport  // src: reasoned
 NiPoint3 ComputeNormalizedConvexVsConvexDualSweptMinkowskiSupport(
-    const NormalizedShapeA* shapeA,
-    const DualSweptConvexShape* shapeB,
-    const NiPoint3& direction) {
-    NiPoint3 supportA;
-    CombatMathUtilities_CalculateSupport_Capsule(&supportA, shapeA, direction);
+    const NormalizedShapeA* arShape1,
+    const DualSweptConvexShape* arShape2,
+    const NiPoint3& arDirection) {
+    NiPoint3 support1;
+    CombatMathUtilities_CalculateSupport_Capsule(&support1, arShape1, arDirection);
 
-    NiPoint3 negDir = -direction;
-    NiPoint3 supportB;
-    CombatMathUtilities_CalculateSupport_Cone(&supportB, &shapeB->baseShape, negDir);
+    NiPoint3 negDir = -arDirection;
+    NiPoint3 support2;
+    CombatMathUtilities_CalculateSupport_Cone(&support2, &arShape2->baseShape, negDir);
 
-    if (shapeB->sweepAxis1.Dot(negDir) > 0.0f) {
-        supportB += shapeB->sweepAxis1;
+    if (arShape2->sweepAxis1.Dot(negDir) > 0.0f) {
+        support2 += arShape2->sweepAxis1;
     }
-    if (shapeB->sweepAxis2.Dot(negDir) > 0.0f) {
-        supportB += shapeB->sweepAxis2;
+    if (arShape2->sweepAxis2.Dot(negDir) > 0.0f) {
+        support2 += arShape2->sweepAxis2;
     }
 
-    return supportA - supportB;
+    return support1 - support2;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_Capsule_SweptShape_Cone
 
@@ -18842,24 +18842,24 @@ extern "C" void CombatMathUtilities_CalculateSupport_HalfSpace(NiPoint3* outSupp
 
 // ComputeNormalizedShapeDualSweptMinkowskiSupport  // src: reasoned
 NiPoint3 ComputeNormalizedShapeDualSweptMinkowskiSupport(
-    const NormalizedShapeA* shapeA,
-    const DualSweptShape* shapeB,
-    const NiPoint3& direction) {
-    NiPoint3 supportA;
-    CombatMathUtilities_CalculateSupport_Capsule(&supportA, shapeA, direction);
+    const NormalizedShapeA* arShape1,
+    const DualSweptShape* arShape2,
+    const NiPoint3& arDirection) {
+    NiPoint3 support1;
+    CombatMathUtilities_CalculateSupport_Capsule(&support1, arShape1, arDirection);
 
-    NiPoint3 negDir = -direction;
-    NiPoint3 supportB;
-    CombatMathUtilities_CalculateSupport_HalfSpace(&supportB, &shapeB->baseShape, negDir);
+    NiPoint3 negDir = -arDirection;
+    NiPoint3 support2;
+    CombatMathUtilities_CalculateSupport_HalfSpace(&support2, &arShape2->baseShape, negDir);
 
-    if (shapeB->sweepAxis1.Dot(negDir) > 0.0f) {
-        supportB += shapeB->sweepAxis1;
+    if (arShape2->sweepAxis1.Dot(negDir) > 0.0f) {
+        support2 += arShape2->sweepAxis1;
     }
-    if (shapeB->sweepAxis2.Dot(negDir) > 0.0f) {
-        supportB += shapeB->sweepAxis2;
+    if (arShape2->sweepAxis2.Dot(negDir) > 0.0f) {
+        support2 += arShape2->sweepAxis2;
     }
 
-    return supportA - supportB;
+    return support1 - support2;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_Capsule_SweptShape_HalfSpace
 
@@ -18878,29 +18878,29 @@ struct Frame {
 NiPoint3 CombatMathUtilities_CalculateSupport_Capsule(const void* source, const NiPoint3* direction);
 
 // Offsets a point by each frame axis that faces against the direction, and subtracts it from a derived point.
-NiPoint3 CombatMathUtilities_CalculateSupport_Capsule_SweptShape_Point(const void* source, const Frame* frame, const NiPoint3* direction)
+NiPoint3 CombatMathUtilities_CalculateSupport_Capsule_SweptShape_Point(const void* arShape1, const Frame* arShape2, const NiPoint3* arDirection)
 {
-    NiPoint3 base = CombatMathUtilities_CalculateSupport_Capsule(source, direction);
-    float dx = -direction->x;
-    float dy = -direction->y;
-    float dz = -direction->z;
-    float px = frame->origin.x;
-    float py = frame->origin.y;
-    float pz = frame->origin.z;
-    if (frame->axis0.x * dx + frame->axis0.y * dy + frame->axis0.z * dz > 0.0f) {
-        px += frame->axis0.x;
-        py += frame->axis0.y;
-        pz += frame->axis0.z;
+    NiPoint3 support1 = CombatMathUtilities_CalculateSupport_Capsule(arShape1, arDirection);
+    float dx = -arDirection->x;
+    float dy = -arDirection->y;
+    float dz = -arDirection->z;
+    float px = arShape2->origin.x;
+    float py = arShape2->origin.y;
+    float pz = arShape2->origin.z;
+    if (arShape2->axis0.x * dx + arShape2->axis0.y * dy + arShape2->axis0.z * dz > 0.0f) {
+        px += arShape2->axis0.x;
+        py += arShape2->axis0.y;
+        pz += arShape2->axis0.z;
     }
-    if (frame->axis1.x * dx + frame->axis1.y * dy + frame->axis1.z * dz > 0.0f) {
-        px += frame->axis1.x;
-        py += frame->axis1.y;
-        pz += frame->axis1.z;
+    if (arShape2->axis1.x * dx + arShape2->axis1.y * dy + arShape2->axis1.z * dz > 0.0f) {
+        px += arShape2->axis1.x;
+        py += arShape2->axis1.y;
+        pz += arShape2->axis1.z;
     }
     NiPoint3 result;
-    result.x = base.x - px;
-    result.y = base.y - py;
-    result.z = base.z - pz;
+    result.x = support1.x - px;
+    result.y = support1.y - py;
+    result.z = support1.z - pz;
     return result;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_Capsule_SweptShape_Point
@@ -18955,11 +18955,11 @@ struct ShapeB {
 };
 
 // src: reasoned name (compute Minkowski support difference for ext(s0) vs aabb(s1))
-Vec3 ComputeSupportDiff(const void* a, const ShapeB& b, const Vec3& dir) {
-    Vec3 supA = CombatMathUtilities_CalculateSupport_Capsule(a, dir);
-    Vec3 negDir = -dir;
-    Vec3 supB = b.Support(negDir);
-    return supA - supB;
+Vec3 ComputeSupportDiff(const void* arShape1, const ShapeB& arShape2, const Vec3& arDirection) {
+    Vec3 support1 = CombatMathUtilities_CalculateSupport_Capsule(arShape1, arDirection);
+    Vec3 negDir = -arDirection;
+    Vec3 supB = arShape2.Support(negDir);
+    return support1 - supB;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_Capsule_SweptShape_AABB_2
 
@@ -18997,23 +18997,23 @@ extern "C" Vec3* CombatMathUtilities_CalculateSupport_Box(Vec3* out, const void*
 
 // Computes offset vector from transformed support point and negated direction against triangle normal.
 // src: reasoned name
-Vec3* CombatMathUtilities_CalculateSupport_Capsule_SweptShape_Box_2(Vec3* out, void* a2, const Tri* tri, const Vec3* dir) {
-    Vec3 a;
-    CombatMathUtilities_CalculateSupport_Capsule(&a, a2, dir);
-    Vec3 b;
-    float nx = -dir->x;
-    float ny = -dir->y;
-    float nz = -dir->z;
+Vec3* CombatMathUtilities_CalculateSupport_Capsule_SweptShape_Box_2(Vec3* out, void* arShape1, const Tri* arShape2, const Vec3* arDirection) {
+    Vec3 support1;
+    CombatMathUtilities_CalculateSupport_Capsule(&support1, arShape1, arDirection);
+    Vec3 support2;
+    float nx = -arDirection->x;
+    float ny = -arDirection->y;
+    float nz = -arDirection->z;
     Vec3 negDir(nx, ny, nz);
-    CombatMathUtilities_CalculateSupport_Box(&b, &tri->m00, &negDir);
-    if (tri->normal.x * nx + tri->normal.y * ny + tri->normal.z * nz > 0.0f) {
-        b.x += tri->normal.x;
-        b.y += tri->normal.y;
-        b.z += tri->normal.z;
+    CombatMathUtilities_CalculateSupport_Box(&support2, &arShape2->m00, &negDir);
+    if (arShape2->normal.x * nx + arShape2->normal.y * ny + arShape2->normal.z * nz > 0.0f) {
+        support2.x += arShape2->normal.x;
+        support2.y += arShape2->normal.y;
+        support2.z += arShape2->normal.z;
     }
-    out->x = a.x - b.x;
-    out->y = a.y - b.y;
-    out->z = a.z - b.z;
+    out->x = support1.x - support2.x;
+    out->y = support1.y - support2.y;
+    out->z = support1.z - support2.z;
     return out;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_Capsule_SweptShape_Box_2
@@ -19049,23 +19049,23 @@ extern "C" Vec3* CombatMathUtilities_CalculateSupport_Cone(Vec3* out, const void
 
 // Computes offset vector from transformed support point and negated direction against triangle normal.
 // src: reasoned name
-Vec3* CombatMathUtilities_CalculateSupport_Capsule_SweptShape_Cone_2(Vec3* out, void* a2, const Tri* tri, const Vec3* dir) {
-    Vec3 a;
-    CombatMathUtilities_CalculateSupport_Capsule(&a, a2, dir);
-    Vec3 b;
-    float nx = -dir->x;
-    float ny = -dir->y;
-    float nz = -dir->z;
+Vec3* CombatMathUtilities_CalculateSupport_Capsule_SweptShape_Cone_2(Vec3* out, void* arShape1, const Tri* arShape2, const Vec3* arDirection) {
+    Vec3 support1;
+    CombatMathUtilities_CalculateSupport_Capsule(&support1, arShape1, arDirection);
+    Vec3 support2;
+    float nx = -arDirection->x;
+    float ny = -arDirection->y;
+    float nz = -arDirection->z;
     Vec3 negDir(nx, ny, nz);
-    CombatMathUtilities_CalculateSupport_Cone(&b, &tri->m00, &negDir);
-    if (tri->normal.x * nx + tri->normal.y * ny + tri->normal.z * nz > 0.0f) {
-        b.x += tri->normal.x;
-        b.y += tri->normal.y;
-        b.z += tri->normal.z;
+    CombatMathUtilities_CalculateSupport_Cone(&support2, &arShape2->m00, &negDir);
+    if (arShape2->normal.x * nx + arShape2->normal.y * ny + arShape2->normal.z * nz > 0.0f) {
+        support2.x += arShape2->normal.x;
+        support2.y += arShape2->normal.y;
+        support2.z += arShape2->normal.z;
     }
-    out->x = a.x - b.x;
-    out->y = a.y - b.y;
-    out->z = a.z - b.z;
+    out->x = support1.x - support2.x;
+    out->y = support1.y - support2.y;
+    out->z = support1.z - support2.z;
     return out;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_Capsule_SweptShape_Cone_2
@@ -19099,23 +19099,23 @@ extern "C" Vec3* CombatMathUtilities_CalculateSupport_HalfSpace(Vec3* out, const
 
 // Computes offset vector from transformed support point and negated direction against triangle normal.
 // src: reasoned name
-Vec3* CombatMathUtilities_CalculateSupport_Capsule_SweptShape_HalfSpace_2(Vec3* out, void* a2, const Tri* tri, const Vec3* dir) {
-    Vec3 a;
-    CombatMathUtilities_CalculateSupport_Capsule(&a, a2, dir);
-    Vec3 b;
-    float nx = -dir->x;
-    float ny = -dir->y;
-    float nz = -dir->z;
+Vec3* CombatMathUtilities_CalculateSupport_Capsule_SweptShape_HalfSpace_2(Vec3* out, void* arShape1, const Tri* arShape2, const Vec3* arDirection) {
+    Vec3 support1;
+    CombatMathUtilities_CalculateSupport_Capsule(&support1, arShape1, arDirection);
+    Vec3 support2;
+    float nx = -arDirection->x;
+    float ny = -arDirection->y;
+    float nz = -arDirection->z;
     Vec3 negDir(nx, ny, nz);
-    CombatMathUtilities_CalculateSupport_HalfSpace(&b, &tri->m00, &negDir);
-    if (tri->normal.x * nx + tri->normal.y * ny + tri->normal.z * nz > 0.0f) {
-        b.x += tri->normal.x;
-        b.y += tri->normal.y;
-        b.z += tri->normal.z;
+    CombatMathUtilities_CalculateSupport_HalfSpace(&support2, &arShape2->m00, &negDir);
+    if (arShape2->normal.x * nx + arShape2->normal.y * ny + arShape2->normal.z * nz > 0.0f) {
+        support2.x += arShape2->normal.x;
+        support2.y += arShape2->normal.y;
+        support2.z += arShape2->normal.z;
     }
-    out->x = a.x - b.x;
-    out->y = a.y - b.y;
-    out->z = a.z - b.z;
+    out->x = support1.x - support2.x;
+    out->y = support1.y - support2.y;
+    out->z = support1.z - support2.z;
     return out;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_Capsule_SweptShape_HalfSpace_2
@@ -19170,11 +19170,11 @@ struct ShapeB {
 };
 
 // src: reasoned name (compute Minkowski support difference for ext(s0) vs point(s1))
-Vec3 ComputeSupportDiff(const void* a, const ShapeB& b, const Vec3& dir) {
-    Vec3 supA = CombatMathUtilities_CalculateSupport_Capsule(a, dir);
-    Vec3 negDir = -dir;
-    Vec3 supB = b.Support(negDir);
-    return supA - supB;
+Vec3 ComputeSupportDiff(const void* arShape1, const ShapeB& arShape2, const Vec3& arDirection) {
+    Vec3 support1 = CombatMathUtilities_CalculateSupport_Capsule(arShape1, arDirection);
+    Vec3 negDir = -arDirection;
+    Vec3 supB = arShape2.Support(negDir);
+    return support1 - supB;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_Capsule_SweptShape_Point_2
 
@@ -19196,10 +19196,10 @@ struct AABB {
 
 extern NiPoint3 CombatMathUtilities_CalculateSupport_Capsule(const void* shapeA, const NiPoint3& dir);
 
-NiPoint3 CombatMathUtilities_CalculateSupport_Capsule_AABB(const void* shapeA, const AABB* box, const NiPoint3& dir) {
-    NiPoint3 pointA = CombatMathUtilities_CalculateSupport_Capsule(shapeA, dir);
-    NiPoint3 pointB = box->Support(-dir);
-    return pointA - pointB;
+NiPoint3 CombatMathUtilities_CalculateSupport_Capsule_AABB(const void* arShape1, const AABB* arShape2, const NiPoint3& arDirection) {
+    NiPoint3 support1 = CombatMathUtilities_CalculateSupport_Capsule(arShape1, arDirection);
+    NiPoint3 pointB = arShape2->Support(-arDirection);
+    return support1 - pointB;
 }
 
 }   // namespace ns_CombatMathUtilities_CalculateSupport_Capsule_AABB
@@ -19228,20 +19228,20 @@ namespace ns_CombatMathUtilities_CalculateSupport_Capsule_Cone {
 extern void CombatMathUtilities_CalculateSupport_Capsule(void*, void*, void*);
 extern void CombatMathUtilities_CalculateSupport_Cone(void*, void*, void*);
 
-NiPoint3 CombatMathUtilities_CalculateSupport_Capsule_Cone(void* arShape1, void* arShape2, NiPoint3* v)
+NiPoint3 CombatMathUtilities_CalculateSupport_Capsule_Cone(void* arShape1, void* arShape2, NiPoint3* arDirection)
 {
-    NiPoint3 o1;
-    CombatMathUtilities_CalculateSupport_Capsule(&o1, arShape1, v);
+    NiPoint3 support1;
+    CombatMathUtilities_CalculateSupport_Capsule(&support1, arShape1, arDirection);
     NiPoint3 o2;
-    o2.x = -v->x;
-    o2.y = -v->y;
-    o2.z = -v->z;
-    NiPoint3 o3;
-    CombatMathUtilities_CalculateSupport_Cone(&o3, arShape2, &o2);
+    o2.x = -arDirection->x;
+    o2.y = -arDirection->y;
+    o2.z = -arDirection->z;
+    NiPoint3 support2;
+    CombatMathUtilities_CalculateSupport_Cone(&support2, arShape2, &o2);
     NiPoint3 r;
-    r.x = o1.x - o3.x;
-    r.y = o1.y - o3.y;
-    r.z = o1.z - o3.z;
+    r.x = support1.x - support2.x;
+    r.y = support1.y - support2.y;
+    r.z = support1.z - support2.z;
     return r;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_Capsule_Cone
@@ -19254,14 +19254,14 @@ void CombatMathUtilities_CalculateSupport_Capsule(Vector3* result, Object* objec
 void CombatMathUtilities_CalculateSupport_HalfSpace(Vector3* result, Object* object, const Vector3* vector);
 
 // Difference of two transformed copies of one vector, the second taken for the opposite vector.
-Vector3 CombatMathUtilities_CalculateSupport_Capsule_HalfSpace(Object* first, Object* second, const Vector3& vector)
+Vector3 CombatMathUtilities_CalculateSupport_Capsule_HalfSpace(Object* arShape1, Object* arShape2, const Vector3& arDirection)
 {
-    Vector3 base;
-    CombatMathUtilities_CalculateSupport_Capsule(&base, first, &vector);
-    Vector3 negated = { -vector.x, -vector.y, -vector.z };
-    Vector3 offset;
-    CombatMathUtilities_CalculateSupport_HalfSpace(&offset, second, &negated);
-    Vector3 result = { base.x - offset.x, base.y - offset.y, base.z - offset.z };
+    Vector3 support1;
+    CombatMathUtilities_CalculateSupport_Capsule(&support1, arShape1, &arDirection);
+    Vector3 negated = { -arDirection.x, -arDirection.y, -arDirection.z };
+    Vector3 support2;
+    CombatMathUtilities_CalculateSupport_HalfSpace(&support2, arShape2, &negated);
+    Vector3 result = { support1.x - support2.x, support1.y - support2.y, support1.z - support2.z };
     return result;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_Capsule_HalfSpace
@@ -19286,11 +19286,11 @@ Float3* CombatMathUtilities_CalculateSupport_Cone(Float3* result, void* part, co
 
 // src: reasoned name (one instance of a template). The shape's extreme point along the vector: the part's own, moved
 // by the direction when the direction points along the vector.
-Float3* CombatMathUtilities_CalculateSupport_CombatMathUtilities_Cone(Float3* result, void* object, const Float3* along)
+Float3* CombatMathUtilities_CalculateSupport_CombatMathUtilities_Cone(Float3* result, void* arSweptShape, const Float3* arDirection)
 {
-    DirectedShape2c* shape = static_cast<DirectedShape2c*>(object);
-    CombatMathUtilities_CalculateSupport_Cone(result, shape->part, along);
-    if (shape->direction.x * along->x + shape->direction.y * along->y + shape->direction.z * along->z > 0.0f) {
+    DirectedShape2c* shape = static_cast<DirectedShape2c*>(arSweptShape);
+    CombatMathUtilities_CalculateSupport_Cone(result, shape->part, arDirection);
+    if (shape->direction.x * arDirection->x + shape->direction.y * arDirection->y + shape->direction.z * arDirection->z > 0.0f) {
         result->x += shape->direction.x;
         result->y += shape->direction.y;
         result->z += shape->direction.z;
@@ -19307,14 +19307,14 @@ void CombatMathUtilities_CalculateSupport_Cone(Vector3* result, Object* object, 
 void CombatMathUtilities_CalculateSupport_Cone(Vector3* result, Object* object, const Vector3* vector);
 
 // Difference of two transformed copies of one vector, the second taken for the opposite vector.
-Vector3 CombatMathUtilities_CalculateSupport_Cone_2(Object* first, Object* second, const Vector3& vector)
+Vector3 CombatMathUtilities_CalculateSupport_Cone_2(Object* arShape1, Object* arShape2, const Vector3& arDirection)
 {
-    Vector3 base;
-    CombatMathUtilities_CalculateSupport_Cone(&base, first, &vector);
-    Vector3 negated = { -vector.x, -vector.y, -vector.z };
-    Vector3 offset;
-    CombatMathUtilities_CalculateSupport_Cone(&offset, second, &negated);
-    Vector3 result = { base.x - offset.x, base.y - offset.y, base.z - offset.z };
+    Vector3 support1;
+    CombatMathUtilities_CalculateSupport_Cone(&support1, arShape1, &arDirection);
+    Vector3 negated = { -arDirection.x, -arDirection.y, -arDirection.z };
+    Vector3 support2;
+    CombatMathUtilities_CalculateSupport_Cone(&support2, arShape2, &negated);
+    Vector3 result = { support1.x - support2.x, support1.y - support2.y, support1.z - support2.z };
     return result;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_Cone_2
@@ -19365,13 +19365,13 @@ struct ShapeB {
 };
 
 // src: reasoned name (compute Minkowski support difference for ext(s0) vs aabb(s2))
-Vec3 ComputeSupportDiff(const void* a, const ShapeB& b, const Vec3& dir) {
-    Vec3 supA = CombatMathUtilities_CalculateSupport_Cone(a, dir);
-    Vec3 negDir = -dir;
-    Vec3 supB = b.box.Support(negDir);
-    if (b.sweep1.Dot(negDir) > 0.0f) supB += b.sweep1;
-    if (b.sweep2.Dot(negDir) > 0.0f) supB += b.sweep2;
-    return supA - supB;
+Vec3 ComputeSupportDiff(const void* arShape1, const ShapeB& arShape2, const Vec3& arDirection) {
+    Vec3 support1 = CombatMathUtilities_CalculateSupport_Cone(arShape1, arDirection);
+    Vec3 negDir = -arDirection;
+    Vec3 supB = arShape2.box.Support(negDir);
+    if (arShape2.sweep1.Dot(negDir) > 0.0f) supB += arShape2.sweep1;
+    if (arShape2.sweep2.Dot(negDir) > 0.0f) supB += arShape2.sweep2;
+    return support1 - supB;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_Cone_SweptShape_AABB
 
@@ -19391,32 +19391,32 @@ NiPoint3 CombatMathUtilities_CalculateSupport_Cone(void* owner, const NiPoint3* 
 void CombatMathUtilities_CalculateSupport_Box(NiPoint3* result, const NiPoint3* first, const NiPoint3* second);
 
 // Offsets a point against a direction relative to a placement.
-NiPoint3 CombatMathUtilities_CalculateSupport_Cone_SweptShape_Box(void* owner, const Placement* placement, const NiPoint3* direction)
+NiPoint3 CombatMathUtilities_CalculateSupport_Cone_SweptShape_Box(void* arShape1, const Placement* arShape2, const NiPoint3* arDirection)
 {
-    NiPoint3 base = CombatMathUtilities_CalculateSupport_Cone(owner, direction);
-    float reversedX = -direction->x;
-    float reversedY = -direction->y;
-    float reversedZ = -direction->z;
+    NiPoint3 support1 = CombatMathUtilities_CalculateSupport_Cone(arShape1, arDirection);
+    float reversedX = -arDirection->x;
+    float reversedY = -arDirection->y;
+    float reversedZ = -arDirection->z;
     NiPoint3 reversed;
     reversed.x = reversedX;
     reversed.y = reversedY;
     reversed.z = reversedZ;
-    NiPoint3 offset;
-    CombatMathUtilities_CalculateSupport_Box(&offset, &placement->anchor, &reversed);
-    if (placement->axisA.x * reversedX + placement->axisA.y * reversedY + placement->axisA.z * reversedZ > 0) {
-        offset.x += placement->axisA.x;
-        offset.y += placement->axisA.y;
-        offset.z += placement->axisA.z;
+    NiPoint3 support2;
+    CombatMathUtilities_CalculateSupport_Box(&support2, &arShape2->anchor, &reversed);
+    if (arShape2->axisA.x * reversedX + arShape2->axisA.y * reversedY + arShape2->axisA.z * reversedZ > 0) {
+        support2.x += arShape2->axisA.x;
+        support2.y += arShape2->axisA.y;
+        support2.z += arShape2->axisA.z;
     }
-    if (placement->axisB.x * reversedX + placement->axisB.y * reversedY + placement->axisB.z * reversedZ > 0) {
-        offset.x += placement->axisB.x;
-        offset.y += placement->axisB.y;
-        offset.z += placement->axisB.z;
+    if (arShape2->axisB.x * reversedX + arShape2->axisB.y * reversedY + arShape2->axisB.z * reversedZ > 0) {
+        support2.x += arShape2->axisB.x;
+        support2.y += arShape2->axisB.y;
+        support2.z += arShape2->axisB.z;
     }
     NiPoint3 result;
-    result.x = base.x - offset.x;
-    result.y = base.y - offset.y;
-    result.z = base.z - offset.z;
+    result.x = support1.x - support2.x;
+    result.y = support1.y - support2.y;
+    result.z = support1.z - support2.z;
     return result;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_Cone_SweptShape_Box
@@ -19446,24 +19446,24 @@ extern "C" void CombatMathUtilities_CalculateSupport_Capsule(NiPoint3* outSuppor
 
 // ComputeConvexVsNormalizedDualSweptMinkowskiSupport  // src: reasoned
 NiPoint3 ComputeConvexVsNormalizedDualSweptMinkowskiSupport(
-    const ConvexShapeA* shapeA,
-    const DualSweptNormalizedShape* shapeB,
-    const NiPoint3& direction) {
-    NiPoint3 supportA;
-    CombatMathUtilities_CalculateSupport_Cone(&supportA, shapeA, direction);
+    const ConvexShapeA* arShape1,
+    const DualSweptNormalizedShape* arShape2,
+    const NiPoint3& arDirection) {
+    NiPoint3 support1;
+    CombatMathUtilities_CalculateSupport_Cone(&support1, arShape1, arDirection);
 
-    NiPoint3 negDir = -direction;
-    NiPoint3 supportB;
-    CombatMathUtilities_CalculateSupport_Capsule(&supportB, &shapeB->baseShape, negDir);
+    NiPoint3 negDir = -arDirection;
+    NiPoint3 support2;
+    CombatMathUtilities_CalculateSupport_Capsule(&support2, &arShape2->baseShape, negDir);
 
-    if (shapeB->sweepAxis1.Dot(negDir) > 0.0f) {
-        supportB += shapeB->sweepAxis1;
+    if (arShape2->sweepAxis1.Dot(negDir) > 0.0f) {
+        support2 += arShape2->sweepAxis1;
     }
-    if (shapeB->sweepAxis2.Dot(negDir) > 0.0f) {
-        supportB += shapeB->sweepAxis2;
+    if (arShape2->sweepAxis2.Dot(negDir) > 0.0f) {
+        support2 += arShape2->sweepAxis2;
     }
 
-    return supportA - supportB;
+    return support1 - support2;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_Cone_SweptShape_Capsule
 
@@ -19488,24 +19488,24 @@ extern "C" void CombatMathUtilities_CalculateSupport_Cone(NiPoint3* outSupport, 
 
 // ComputeConvexVsConvexDualSweptMinkowskiSupport  // src: reasoned
 NiPoint3 ComputeConvexVsConvexDualSweptMinkowskiSupport(
-    const ConvexBaseShape* shapeA,
-    const DualSweptConvexShape* shapeB,
-    const NiPoint3& direction) {
-    NiPoint3 supportA;
-    CombatMathUtilities_CalculateSupport_Cone(&supportA, shapeA, direction);
+    const ConvexBaseShape* arShape1,
+    const DualSweptConvexShape* arShape2,
+    const NiPoint3& arDirection) {
+    NiPoint3 support1;
+    CombatMathUtilities_CalculateSupport_Cone(&support1, arShape1, arDirection);
 
-    NiPoint3 negDir = -direction;
-    NiPoint3 supportB;
-    CombatMathUtilities_CalculateSupport_Cone(&supportB, &shapeB->baseShape, -direction);
+    NiPoint3 negDir = -arDirection;
+    NiPoint3 support2;
+    CombatMathUtilities_CalculateSupport_Cone(&support2, &arShape2->baseShape, -arDirection);
 
-    if (shapeB->sweepAxis1.Dot(negDir) > 0.0f) {
-        supportB += shapeB->sweepAxis1;
+    if (arShape2->sweepAxis1.Dot(negDir) > 0.0f) {
+        support2 += arShape2->sweepAxis1;
     }
-    if (shapeB->sweepAxis2.Dot(negDir) > 0.0f) {
-        supportB += shapeB->sweepAxis2;
+    if (arShape2->sweepAxis2.Dot(negDir) > 0.0f) {
+        support2 += arShape2->sweepAxis2;
     }
 
-    return supportA - supportB;
+    return support1 - support2;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_Cone_SweptShape
 
@@ -19529,24 +19529,24 @@ extern "C" void CombatMathUtilities_CalculateSupport_HalfSpace(NiPoint3* outSupp
 
 // ComputeMinkowskiSupport  // src: reasoned
 NiPoint3 ComputeMinkowskiSupport(
-    const ConvexShapeA* shapeA,
-    const ExtrudedShapeB* shapeB,
-    const NiPoint3& direction) {
-    NiPoint3 supportA;
-    CombatMathUtilities_CalculateSupport_Cone(&supportA, shapeA, direction);
+    const ConvexShapeA* arShape1,
+    const ExtrudedShapeB* arShape2,
+    const NiPoint3& arDirection) {
+    NiPoint3 support1;
+    CombatMathUtilities_CalculateSupport_Cone(&support1, arShape1, arDirection);
 
-    NiPoint3 negDir = -direction;
-    NiPoint3 supportB;
-    CombatMathUtilities_CalculateSupport_HalfSpace(&supportB, &shapeB->baseShape, negDir);
+    NiPoint3 negDir = -arDirection;
+    NiPoint3 support2;
+    CombatMathUtilities_CalculateSupport_HalfSpace(&support2, &arShape2->baseShape, negDir);
 
-    if (shapeB->sweepAxis1.Dot(negDir) > 0.0f) {
-        supportB += shapeB->sweepAxis1;
+    if (arShape2->sweepAxis1.Dot(negDir) > 0.0f) {
+        support2 += arShape2->sweepAxis1;
     }
-    if (shapeB->sweepAxis2.Dot(negDir) > 0.0f) {
-        supportB += shapeB->sweepAxis2;
+    if (arShape2->sweepAxis2.Dot(negDir) > 0.0f) {
+        support2 += arShape2->sweepAxis2;
     }
 
-    return supportA - supportB;
+    return support1 - support2;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_Cone_SweptShape_HalfSpace
 
@@ -19565,29 +19565,29 @@ struct Frame {
 NiPoint3 CombatMathUtilities_CalculateSupport_Cone(const void* source, const NiPoint3* direction);
 
 // Offsets a point by each frame axis that faces against the direction, and subtracts it from a derived point.
-NiPoint3 CombatMathUtilities_CalculateSupport_Cone_SweptShape_Point(const void* source, const Frame* frame, const NiPoint3* direction)
+NiPoint3 CombatMathUtilities_CalculateSupport_Cone_SweptShape_Point(const void* arShape1, const Frame* arShape2, const NiPoint3* arDirection)
 {
-    NiPoint3 base = CombatMathUtilities_CalculateSupport_Cone(source, direction);
-    float dx = -direction->x;
-    float dy = -direction->y;
-    float dz = -direction->z;
-    float px = frame->origin.x;
-    float py = frame->origin.y;
-    float pz = frame->origin.z;
-    if (frame->axis0.x * dx + frame->axis0.y * dy + frame->axis0.z * dz > 0.0f) {
-        px += frame->axis0.x;
-        py += frame->axis0.y;
-        pz += frame->axis0.z;
+    NiPoint3 support1 = CombatMathUtilities_CalculateSupport_Cone(arShape1, arDirection);
+    float dx = -arDirection->x;
+    float dy = -arDirection->y;
+    float dz = -arDirection->z;
+    float px = arShape2->origin.x;
+    float py = arShape2->origin.y;
+    float pz = arShape2->origin.z;
+    if (arShape2->axis0.x * dx + arShape2->axis0.y * dy + arShape2->axis0.z * dz > 0.0f) {
+        px += arShape2->axis0.x;
+        py += arShape2->axis0.y;
+        pz += arShape2->axis0.z;
     }
-    if (frame->axis1.x * dx + frame->axis1.y * dy + frame->axis1.z * dz > 0.0f) {
-        px += frame->axis1.x;
-        py += frame->axis1.y;
-        pz += frame->axis1.z;
+    if (arShape2->axis1.x * dx + arShape2->axis1.y * dy + arShape2->axis1.z * dz > 0.0f) {
+        px += arShape2->axis1.x;
+        py += arShape2->axis1.y;
+        pz += arShape2->axis1.z;
     }
     NiPoint3 result;
-    result.x = base.x - px;
-    result.y = base.y - py;
-    result.z = base.z - pz;
+    result.x = support1.x - px;
+    result.y = support1.y - py;
+    result.z = support1.z - pz;
     return result;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_Cone_SweptShape_Point
@@ -19642,11 +19642,11 @@ struct ShapeB {
 };
 
 // src: reasoned name (compute Minkowski support difference for ext(s0) vs aabb(s1))
-Vec3 ComputeSupportDiff(const void* a, const ShapeB& b, const Vec3& dir) {
-    Vec3 supA = CombatMathUtilities_CalculateSupport_Cone(a, dir);
-    Vec3 negDir = -dir;
-    Vec3 supB = b.Support(negDir);
-    return supA - supB;
+Vec3 ComputeSupportDiff(const void* arShape1, const ShapeB& arShape2, const Vec3& arDirection) {
+    Vec3 support1 = CombatMathUtilities_CalculateSupport_Cone(arShape1, arDirection);
+    Vec3 negDir = -arDirection;
+    Vec3 supB = arShape2.Support(negDir);
+    return support1 - supB;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_Cone_SweptShape_AABB_2
 
@@ -19684,23 +19684,23 @@ extern "C" Vec3* CombatMathUtilities_CalculateSupport_Box(Vec3* out, const void*
 
 // Computes offset vector from transformed support point and negated direction against triangle normal.
 // src: reasoned name
-Vec3* CombatMathUtilities_CalculateSupport_Cone_SweptShape_Box_2(Vec3* out, void* a2, const Tri* tri, const Vec3* dir) {
-    Vec3 a;
-    CombatMathUtilities_CalculateSupport_Cone(&a, a2, dir);
-    Vec3 b;
-    float nx = -dir->x;
-    float ny = -dir->y;
-    float nz = -dir->z;
+Vec3* CombatMathUtilities_CalculateSupport_Cone_SweptShape_Box_2(Vec3* out, void* arShape1, const Tri* arShape2, const Vec3* arDirection) {
+    Vec3 support1;
+    CombatMathUtilities_CalculateSupport_Cone(&support1, arShape1, arDirection);
+    Vec3 support2;
+    float nx = -arDirection->x;
+    float ny = -arDirection->y;
+    float nz = -arDirection->z;
     Vec3 negDir(nx, ny, nz);
-    CombatMathUtilities_CalculateSupport_Box(&b, &tri->m00, &negDir);
-    if (tri->normal.x * nx + tri->normal.y * ny + tri->normal.z * nz > 0.0f) {
-        b.x += tri->normal.x;
-        b.y += tri->normal.y;
-        b.z += tri->normal.z;
+    CombatMathUtilities_CalculateSupport_Box(&support2, &arShape2->m00, &negDir);
+    if (arShape2->normal.x * nx + arShape2->normal.y * ny + arShape2->normal.z * nz > 0.0f) {
+        support2.x += arShape2->normal.x;
+        support2.y += arShape2->normal.y;
+        support2.z += arShape2->normal.z;
     }
-    out->x = a.x - b.x;
-    out->y = a.y - b.y;
-    out->z = a.z - b.z;
+    out->x = support1.x - support2.x;
+    out->y = support1.y - support2.y;
+    out->z = support1.z - support2.z;
     return out;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_Cone_SweptShape_Box_2
@@ -19735,23 +19735,23 @@ extern "C" Vec3* CombatMathUtilities_CalculateSupport_Capsule(Vec3* out, const v
 
 // Computes offset vector from transformed support point and negated direction against triangle normal.
 // src: reasoned name
-Vec3* CombatMathUtilities_CalculateSupport_Cone_SweptShape_Capsule_2(Vec3* out, void* a2, const Tri* tri, const Vec3* dir) {
-    Vec3 a;
-    CombatMathUtilities_CalculateSupport_Cone(&a, a2, dir);
-    Vec3 b;
-    float nx = -dir->x;
-    float ny = -dir->y;
-    float nz = -dir->z;
+Vec3* CombatMathUtilities_CalculateSupport_Cone_SweptShape_Capsule_2(Vec3* out, void* arShape1, const Tri* arShape2, const Vec3* arDirection) {
+    Vec3 support1;
+    CombatMathUtilities_CalculateSupport_Cone(&support1, arShape1, arDirection);
+    Vec3 support2;
+    float nx = -arDirection->x;
+    float ny = -arDirection->y;
+    float nz = -arDirection->z;
     Vec3 negDir(nx, ny, nz);
-    CombatMathUtilities_CalculateSupport_Capsule(&b, &tri->m00, &negDir);
-    if (tri->normal.x * nx + tri->normal.y * ny + tri->normal.z * nz > 0.0f) {
-        b.x += tri->normal.x;
-        b.y += tri->normal.y;
-        b.z += tri->normal.z;
+    CombatMathUtilities_CalculateSupport_Capsule(&support2, &arShape2->m00, &negDir);
+    if (arShape2->normal.x * nx + arShape2->normal.y * ny + arShape2->normal.z * nz > 0.0f) {
+        support2.x += arShape2->normal.x;
+        support2.y += arShape2->normal.y;
+        support2.z += arShape2->normal.z;
     }
-    out->x = a.x - b.x;
-    out->y = a.y - b.y;
-    out->z = a.z - b.z;
+    out->x = support1.x - support2.x;
+    out->y = support1.y - support2.y;
+    out->z = support1.z - support2.z;
     return out;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_Cone_SweptShape_Capsule_2
@@ -19779,19 +19779,19 @@ void CombatMathUtilities_CalculateSupport_Cone(Vector3* result, const void* cont
 void CombatMathUtilities_CalculateSupport_Cone(Vector3* result, const void* block, const Vector3* direction);
 
 // Subtracts a projected vector from a callee-built vector, adding a normal when it faces the direction.
-Vector3 CombatMathUtilities_CalculateSupport_Cone_SweptShape_2(const void* context, const Planes* planes, const Vector3* direction) {
-    Vector3 start;
-    CombatMathUtilities_CalculateSupport_Cone(&start, context, direction);
-    float nx = -direction->x;
-    float ny = -direction->y;
-    float nz = -direction->z;
+Vector3 CombatMathUtilities_CalculateSupport_Cone_SweptShape_2(const void* arShape1, const Planes* arShape2, const Vector3* arDirection) {
+    Vector3 support1;
+    CombatMathUtilities_CalculateSupport_Cone(&support1, arShape1, arDirection);
+    float nx = -arDirection->x;
+    float ny = -arDirection->y;
+    float nz = -arDirection->z;
     Vector3 negated = { nx, ny, nz };
-    Vector3 vector;
-    CombatMathUtilities_CalculateSupport_Cone(&vector, planes->block, &negated);
-    if (Dot(planes->normal, nx, ny, nz) > 0.0f) {
-        vector += planes->normal;
+    Vector3 support2;
+    CombatMathUtilities_CalculateSupport_Cone(&support2, arShape2->block, &negated);
+    if (Dot(arShape2->normal, nx, ny, nz) > 0.0f) {
+        support2 += arShape2->normal;
     }
-    Vector3 result = { start.x - vector.x, start.y - vector.y, start.z - vector.z };
+    Vector3 result = { support1.x - support2.x, support1.y - support2.y, support1.z - support2.z };
     return result;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_Cone_SweptShape_2
@@ -19825,23 +19825,23 @@ extern "C" Vec3* CombatMathUtilities_CalculateSupport_HalfSpace(Vec3* out, const
 
 // Computes offset vector from transformed support point and negated direction against triangle normal.
 // src: reasoned name
-Vec3* CombatMathUtilities_CalculateSupport_Cone_SweptShape_HalfSpace_2(Vec3* out, void* a2, const Tri* tri, const Vec3* dir) {
-    Vec3 a;
-    CombatMathUtilities_CalculateSupport_Cone(&a, a2, dir);
-    Vec3 b;
-    float nx = -dir->x;
-    float ny = -dir->y;
-    float nz = -dir->z;
+Vec3* CombatMathUtilities_CalculateSupport_Cone_SweptShape_HalfSpace_2(Vec3* out, void* arShape1, const Tri* arShape2, const Vec3* arDirection) {
+    Vec3 support1;
+    CombatMathUtilities_CalculateSupport_Cone(&support1, arShape1, arDirection);
+    Vec3 support2;
+    float nx = -arDirection->x;
+    float ny = -arDirection->y;
+    float nz = -arDirection->z;
     Vec3 negDir(nx, ny, nz);
-    CombatMathUtilities_CalculateSupport_HalfSpace(&b, &tri->m00, &negDir);
-    if (tri->normal.x * nx + tri->normal.y * ny + tri->normal.z * nz > 0.0f) {
-        b.x += tri->normal.x;
-        b.y += tri->normal.y;
-        b.z += tri->normal.z;
+    CombatMathUtilities_CalculateSupport_HalfSpace(&support2, &arShape2->m00, &negDir);
+    if (arShape2->normal.x * nx + arShape2->normal.y * ny + arShape2->normal.z * nz > 0.0f) {
+        support2.x += arShape2->normal.x;
+        support2.y += arShape2->normal.y;
+        support2.z += arShape2->normal.z;
     }
-    out->x = a.x - b.x;
-    out->y = a.y - b.y;
-    out->z = a.z - b.z;
+    out->x = support1.x - support2.x;
+    out->y = support1.y - support2.y;
+    out->z = support1.z - support2.z;
     return out;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_Cone_SweptShape_HalfSpace_2
@@ -19896,11 +19896,11 @@ struct ShapeB {
 };
 
 // src: reasoned name (compute Minkowski support difference for ext(s0) vs point(s1))
-Vec3 ComputeSupportDiff(const void* a, const ShapeB& b, const Vec3& dir) {
-    Vec3 supA = CombatMathUtilities_CalculateSupport_Cone(a, dir);
-    Vec3 negDir = -dir;
-    Vec3 supB = b.Support(negDir);
-    return supA - supB;
+Vec3 ComputeSupportDiff(const void* arShape1, const ShapeB& arShape2, const Vec3& arDirection) {
+    Vec3 support1 = CombatMathUtilities_CalculateSupport_Cone(arShape1, arDirection);
+    Vec3 negDir = -arDirection;
+    Vec3 supB = arShape2.Support(negDir);
+    return support1 - supB;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_Cone_SweptShape_Point_2
 
@@ -19922,10 +19922,10 @@ struct AABB {
 
 extern NiPoint3 CombatMathUtilities_CalculateSupport_Cone(const void* shapeA, const NiPoint3& dir);
 
-NiPoint3 CombatMathUtilities_CalculateSupport_Cone_AABB(const void* shapeA, const AABB* box, const NiPoint3& dir) {
-    NiPoint3 pointA = CombatMathUtilities_CalculateSupport_Cone(shapeA, dir);
-    NiPoint3 pointB = box->Support(-dir);
-    return pointA - pointB;
+NiPoint3 CombatMathUtilities_CalculateSupport_Cone_AABB(const void* arShape1, const AABB* arShape2, const NiPoint3& arDirection) {
+    NiPoint3 support1 = CombatMathUtilities_CalculateSupport_Cone(arShape1, arDirection);
+    NiPoint3 pointB = arShape2->Support(-arDirection);
+    return support1 - pointB;
 }
 
 }   // namespace ns_CombatMathUtilities_CalculateSupport_Cone_AABB
@@ -19938,14 +19938,14 @@ void CombatMathUtilities_CalculateSupport_Cone(Vector3* result, Object* object, 
 void CombatMathUtilities_CalculateSupport_Box(Vector3* result, Object* object, const Vector3* vector);
 
 // Difference of two transformed copies of one vector, the second taken for the opposite vector.
-Vector3 CombatMathUtilities_CalculateSupport_Cone_Box(Object* first, Object* second, const Vector3& vector)
+Vector3 CombatMathUtilities_CalculateSupport_Cone_Box(Object* arShape1, Object* arShape2, const Vector3& arDirection)
 {
-    Vector3 base;
-    CombatMathUtilities_CalculateSupport_Cone(&base, first, &vector);
-    Vector3 negated = { -vector.x, -vector.y, -vector.z };
-    Vector3 offset;
-    CombatMathUtilities_CalculateSupport_Box(&offset, second, &negated);
-    Vector3 result = { base.x - offset.x, base.y - offset.y, base.z - offset.z };
+    Vector3 support1;
+    CombatMathUtilities_CalculateSupport_Cone(&support1, arShape1, &arDirection);
+    Vector3 negated = { -arDirection.x, -arDirection.y, -arDirection.z };
+    Vector3 support2;
+    CombatMathUtilities_CalculateSupport_Box(&support2, arShape2, &negated);
+    Vector3 result = { support1.x - support2.x, support1.y - support2.y, support1.z - support2.z };
     return result;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_Cone_Box
@@ -19960,16 +19960,16 @@ struct Vec3
 Vec3* CombatMathUtilities_CalculateSupport_Cone(Vec3* result, void* a, const Vec3* v);
 Vec3* CombatMathUtilities_CalculateSupport_Capsule(Vec3* result, void* b, const Vec3* v);
 
-Vec3* CombatMathUtilities_CalculateSupport_Cone_Capsule(Vec3* result, void* a, void* b, const Vec3* v)
+Vec3* CombatMathUtilities_CalculateSupport_Cone_Capsule(Vec3* result, void* arShape1, void* arShape2, const Vec3* arDirection)
 {
-    Vec3 first;
-    CombatMathUtilities_CalculateSupport_Cone(&first, a, v);
-    Vec3 negated = { -v->x, -v->y, -v->z };
-    Vec3 second;
-    CombatMathUtilities_CalculateSupport_Capsule(&second, b, &negated);
-    result->x = first.x - second.x;
-    result->y = first.y - second.y;
-    result->z = first.z - second.z;
+    Vec3 support1;
+    CombatMathUtilities_CalculateSupport_Cone(&support1, arShape1, arDirection);
+    Vec3 negated = { -arDirection->x, -arDirection->y, -arDirection->z };
+    Vec3 support2;
+    CombatMathUtilities_CalculateSupport_Capsule(&support2, arShape2, &negated);
+    result->x = support1.x - support2.x;
+    result->y = support1.y - support2.y;
+    result->z = support1.z - support2.z;
     return result;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_Cone_Capsule
@@ -20002,16 +20002,16 @@ struct Arg2 {
 };
 void CombatMathUtilities_CalculateSupport_HalfSpace(Vec3* out, float* a, Vec3* dir);
 
-Vec3* CombatMathUtilities_CalculateSupport_CombatMathUtilities_HalfSpace(Vec3* out, Arg2* a, Vec3* dir)
+Vec3* CombatMathUtilities_CalculateSupport_CombatMathUtilities_HalfSpace(Vec3* out, Arg2* arSweptShape, Vec3* arDirection)
 {
-    CombatMathUtilities_CalculateSupport_HalfSpace(out, &a->f04, dir);
-    float dot = a->f24 * dir->x + a->f28 * dir->y + a->f2c * dir->z;
+    CombatMathUtilities_CalculateSupport_HalfSpace(out, &arSweptShape->f04, arDirection);
+    float dot = arSweptShape->f24 * arDirection->x + arSweptShape->f28 * arDirection->y + arSweptShape->f2c * arDirection->z;
     if (dot > 0.0f) {
         float& yr = out->y;
         float yv = yr;
-        out->x += a->f24;
-        yr = a->f28 + yv;
-        __m128 vz = _mm_load_ss(&a->f2c);
+        out->x += arSweptShape->f24;
+        yr = arSweptShape->f28 + yv;
+        __m128 vz = _mm_load_ss(&arSweptShape->f2c);
         vz = _mm_add_ss(vz, _mm_load_ss(&out->z));
         _mm_store_ss(&out->z, vz);
     }
@@ -20028,11 +20028,11 @@ NiPoint3 CombatMathUtilities_CalculateSupport_HalfSpace(const Shape& shape, cons
 
 // The furthest point of the first shape along the direction minus the furthest point of the second shape against
 // it.
-NiPoint3 CombatMathUtilities_CalculateSupport_HalfSpace_2(const Shape& first, const Shape& second, const NiPoint3& direction)
+NiPoint3 CombatMathUtilities_CalculateSupport_HalfSpace_2(const Shape& arShape1, const Shape& arShape2, const NiPoint3& arDirection)
 {
-    NiPoint3 firstPoint = CombatMathUtilities_CalculateSupport_HalfSpace(first, direction);
-    NiPoint3 secondPoint = CombatMathUtilities_CalculateSupport_HalfSpace(second, -direction);
-    return firstPoint - secondPoint;
+    NiPoint3 support1 = CombatMathUtilities_CalculateSupport_HalfSpace(arShape1, arDirection);
+    NiPoint3 support2 = CombatMathUtilities_CalculateSupport_HalfSpace(arShape2, -arDirection);
+    return support1 - support2;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_HalfSpace_2
 
@@ -20082,13 +20082,13 @@ struct ShapeB {
 };
 
 // src: reasoned name (compute Minkowski support difference for ext(s0) vs aabb(s2))
-Vec3 ComputeSupportDiff(const void* a, const ShapeB& b, const Vec3& dir) {
-    Vec3 supA = CombatMathUtilities_CalculateSupport_HalfSpace(a, dir);
-    Vec3 negDir = -dir;
-    Vec3 supB = b.box.Support(negDir);
-    if (b.sweep1.Dot(negDir) > 0.0f) supB += b.sweep1;
-    if (b.sweep2.Dot(negDir) > 0.0f) supB += b.sweep2;
-    return supA - supB;
+Vec3 ComputeSupportDiff(const void* arShape1, const ShapeB& arShape2, const Vec3& arDirection) {
+    Vec3 support1 = CombatMathUtilities_CalculateSupport_HalfSpace(arShape1, arDirection);
+    Vec3 negDir = -arDirection;
+    Vec3 supB = arShape2.box.Support(negDir);
+    if (arShape2.sweep1.Dot(negDir) > 0.0f) supB += arShape2.sweep1;
+    if (arShape2.sweep2.Dot(negDir) > 0.0f) supB += arShape2.sweep2;
+    return support1 - supB;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_HalfSpace_SweptShape_AABB
 
@@ -20108,32 +20108,32 @@ NiPoint3 CombatMathUtilities_CalculateSupport_HalfSpace(void* owner, const NiPoi
 void CombatMathUtilities_CalculateSupport_Box(NiPoint3* result, const NiPoint3* first, const NiPoint3* second);
 
 // Offsets a point against a direction relative to a placement.
-NiPoint3 CombatMathUtilities_CalculateSupport_HalfSpace_SweptShape_Box(void* owner, const Placement* placement, const NiPoint3* direction)
+NiPoint3 CombatMathUtilities_CalculateSupport_HalfSpace_SweptShape_Box(void* arShape1, const Placement* arShape2, const NiPoint3* arDirection)
 {
-    NiPoint3 base = CombatMathUtilities_CalculateSupport_HalfSpace(owner, direction);
-    float reversedX = -direction->x;
-    float reversedY = -direction->y;
-    float reversedZ = -direction->z;
+    NiPoint3 support1 = CombatMathUtilities_CalculateSupport_HalfSpace(arShape1, arDirection);
+    float reversedX = -arDirection->x;
+    float reversedY = -arDirection->y;
+    float reversedZ = -arDirection->z;
     NiPoint3 reversed;
     reversed.x = reversedX;
     reversed.y = reversedY;
     reversed.z = reversedZ;
-    NiPoint3 offset;
-    CombatMathUtilities_CalculateSupport_Box(&offset, &placement->anchor, &reversed);
-    if (placement->axisA.x * reversedX + placement->axisA.y * reversedY + placement->axisA.z * reversedZ > 0) {
-        offset.x += placement->axisA.x;
-        offset.y += placement->axisA.y;
-        offset.z += placement->axisA.z;
+    NiPoint3 support2;
+    CombatMathUtilities_CalculateSupport_Box(&support2, &arShape2->anchor, &reversed);
+    if (arShape2->axisA.x * reversedX + arShape2->axisA.y * reversedY + arShape2->axisA.z * reversedZ > 0) {
+        support2.x += arShape2->axisA.x;
+        support2.y += arShape2->axisA.y;
+        support2.z += arShape2->axisA.z;
     }
-    if (placement->axisB.x * reversedX + placement->axisB.y * reversedY + placement->axisB.z * reversedZ > 0) {
-        offset.x += placement->axisB.x;
-        offset.y += placement->axisB.y;
-        offset.z += placement->axisB.z;
+    if (arShape2->axisB.x * reversedX + arShape2->axisB.y * reversedY + arShape2->axisB.z * reversedZ > 0) {
+        support2.x += arShape2->axisB.x;
+        support2.y += arShape2->axisB.y;
+        support2.z += arShape2->axisB.z;
     }
     NiPoint3 result;
-    result.x = base.x - offset.x;
-    result.y = base.y - offset.y;
-    result.z = base.z - offset.z;
+    result.x = support1.x - support2.x;
+    result.y = support1.y - support2.y;
+    result.z = support1.z - support2.z;
     return result;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_HalfSpace_SweptShape_Box
@@ -20163,24 +20163,24 @@ extern "C" void CombatMathUtilities_CalculateSupport_Capsule(NiPoint3* outSuppor
 
 // ComputeSweptBaseVsNormalizedDualSweptMinkowskiSupport  // src: reasoned
 NiPoint3 ComputeSweptBaseVsNormalizedDualSweptMinkowskiSupport(
-    const SweptBaseShapeA* shapeA,
-    const DualSweptNormalizedShape* shapeB,
-    const NiPoint3& direction) {
-    NiPoint3 supportA;
-    CombatMathUtilities_CalculateSupport_HalfSpace(&supportA, shapeA, direction);
+    const SweptBaseShapeA* arShape1,
+    const DualSweptNormalizedShape* arShape2,
+    const NiPoint3& arDirection) {
+    NiPoint3 support1;
+    CombatMathUtilities_CalculateSupport_HalfSpace(&support1, arShape1, arDirection);
 
-    NiPoint3 negDir = -direction;
-    NiPoint3 supportB;
-    CombatMathUtilities_CalculateSupport_Capsule(&supportB, &shapeB->baseShape, negDir);
+    NiPoint3 negDir = -arDirection;
+    NiPoint3 support2;
+    CombatMathUtilities_CalculateSupport_Capsule(&support2, &arShape2->baseShape, negDir);
 
-    if (shapeB->sweepAxis1.Dot(negDir) > 0.0f) {
-        supportB += shapeB->sweepAxis1;
+    if (arShape2->sweepAxis1.Dot(negDir) > 0.0f) {
+        support2 += arShape2->sweepAxis1;
     }
-    if (shapeB->sweepAxis2.Dot(negDir) > 0.0f) {
-        supportB += shapeB->sweepAxis2;
+    if (arShape2->sweepAxis2.Dot(negDir) > 0.0f) {
+        support2 += arShape2->sweepAxis2;
     }
 
-    return supportA - supportB;
+    return support1 - support2;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_HalfSpace_SweptShape_Capsule
 
@@ -20209,24 +20209,24 @@ extern "C" void CombatMathUtilities_CalculateSupport_Cone(NiPoint3* outSupport, 
 
 // ComputeSweptBaseVsConvexDualSweptMinkowskiSupport  // src: reasoned
 NiPoint3 ComputeSweptBaseVsConvexDualSweptMinkowskiSupport(
-    const SweptBaseShapeA* shapeA,
-    const DualSweptConvexShape* shapeB,
-    const NiPoint3& direction) {
-    NiPoint3 supportA;
-    CombatMathUtilities_CalculateSupport_HalfSpace(&supportA, shapeA, direction);
+    const SweptBaseShapeA* arShape1,
+    const DualSweptConvexShape* arShape2,
+    const NiPoint3& arDirection) {
+    NiPoint3 support1;
+    CombatMathUtilities_CalculateSupport_HalfSpace(&support1, arShape1, arDirection);
 
-    NiPoint3 negDir = -direction;
-    NiPoint3 supportB;
-    CombatMathUtilities_CalculateSupport_Cone(&supportB, &shapeB->baseShape, negDir);
+    NiPoint3 negDir = -arDirection;
+    NiPoint3 support2;
+    CombatMathUtilities_CalculateSupport_Cone(&support2, &arShape2->baseShape, negDir);
 
-    if (shapeB->sweepAxis1.Dot(negDir) > 0.0f) {
-        supportB += shapeB->sweepAxis1;
+    if (arShape2->sweepAxis1.Dot(negDir) > 0.0f) {
+        support2 += arShape2->sweepAxis1;
     }
-    if (shapeB->sweepAxis2.Dot(negDir) > 0.0f) {
-        supportB += shapeB->sweepAxis2;
+    if (arShape2->sweepAxis2.Dot(negDir) > 0.0f) {
+        support2 += arShape2->sweepAxis2;
     }
 
-    return supportA - supportB;
+    return support1 - support2;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_HalfSpace_SweptShape_Cone
 
@@ -20251,24 +20251,24 @@ extern "C" void CombatMathUtilities_CalculateSupport_HalfSpace(NiPoint3* outSupp
 
 // ComputeSweptBaseVsDualSweptMinkowskiSupport  // src: reasoned
 NiPoint3 ComputeSweptBaseVsDualSweptMinkowskiSupport(
-    const SweptBaseShape* shapeA,
-    const DualSweptShape* shapeB,
-    const NiPoint3& direction) {
-    NiPoint3 supportA;
-    CombatMathUtilities_CalculateSupport_HalfSpace(&supportA, shapeA, direction);
+    const SweptBaseShape* arShape1,
+    const DualSweptShape* arShape2,
+    const NiPoint3& arDirection) {
+    NiPoint3 support1;
+    CombatMathUtilities_CalculateSupport_HalfSpace(&support1, arShape1, arDirection);
 
-    NiPoint3 negDir = -direction;
-    NiPoint3 supportB;
-    CombatMathUtilities_CalculateSupport_HalfSpace(&supportB, &shapeB->baseShape, -direction);
+    NiPoint3 negDir = -arDirection;
+    NiPoint3 support2;
+    CombatMathUtilities_CalculateSupport_HalfSpace(&support2, &arShape2->baseShape, -arDirection);
 
-    if (shapeB->sweepAxis1.Dot(negDir) > 0.0f) {
-        supportB += shapeB->sweepAxis1;
+    if (arShape2->sweepAxis1.Dot(negDir) > 0.0f) {
+        support2 += arShape2->sweepAxis1;
     }
-    if (shapeB->sweepAxis2.Dot(negDir) > 0.0f) {
-        supportB += shapeB->sweepAxis2;
+    if (arShape2->sweepAxis2.Dot(negDir) > 0.0f) {
+        support2 += arShape2->sweepAxis2;
     }
 
-    return supportA - supportB;
+    return support1 - support2;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_HalfSpace_SweptShape
 
@@ -20287,29 +20287,29 @@ struct Frame {
 NiPoint3 CombatMathUtilities_CalculateSupport_HalfSpace(const void* source, const NiPoint3* direction);
 
 // Offsets a point by each frame axis that faces against the direction, and subtracts it from a derived point.
-NiPoint3 CombatMathUtilities_CalculateSupport_HalfSpace_SweptShape_Point(const void* source, const Frame* frame, const NiPoint3* direction)
+NiPoint3 CombatMathUtilities_CalculateSupport_HalfSpace_SweptShape_Point(const void* arShape1, const Frame* arShape2, const NiPoint3* arDirection)
 {
-    NiPoint3 base = CombatMathUtilities_CalculateSupport_HalfSpace(source, direction);
-    float dx = -direction->x;
-    float dy = -direction->y;
-    float dz = -direction->z;
-    float px = frame->origin.x;
-    float py = frame->origin.y;
-    float pz = frame->origin.z;
-    if (frame->axis0.x * dx + frame->axis0.y * dy + frame->axis0.z * dz > 0.0f) {
-        px += frame->axis0.x;
-        py += frame->axis0.y;
-        pz += frame->axis0.z;
+    NiPoint3 support1 = CombatMathUtilities_CalculateSupport_HalfSpace(arShape1, arDirection);
+    float dx = -arDirection->x;
+    float dy = -arDirection->y;
+    float dz = -arDirection->z;
+    float px = arShape2->origin.x;
+    float py = arShape2->origin.y;
+    float pz = arShape2->origin.z;
+    if (arShape2->axis0.x * dx + arShape2->axis0.y * dy + arShape2->axis0.z * dz > 0.0f) {
+        px += arShape2->axis0.x;
+        py += arShape2->axis0.y;
+        pz += arShape2->axis0.z;
     }
-    if (frame->axis1.x * dx + frame->axis1.y * dy + frame->axis1.z * dz > 0.0f) {
-        px += frame->axis1.x;
-        py += frame->axis1.y;
-        pz += frame->axis1.z;
+    if (arShape2->axis1.x * dx + arShape2->axis1.y * dy + arShape2->axis1.z * dz > 0.0f) {
+        px += arShape2->axis1.x;
+        py += arShape2->axis1.y;
+        pz += arShape2->axis1.z;
     }
     NiPoint3 result;
-    result.x = base.x - px;
-    result.y = base.y - py;
-    result.z = base.z - pz;
+    result.x = support1.x - px;
+    result.y = support1.y - py;
+    result.z = support1.z - pz;
     return result;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_HalfSpace_SweptShape_Point
@@ -20364,11 +20364,11 @@ struct ShapeB {
 };
 
 // src: reasoned name (compute Minkowski support difference for ext(s0) vs aabb(s1))
-Vec3 ComputeSupportDiff(const void* a, const ShapeB& b, const Vec3& dir) {
-    Vec3 supA = CombatMathUtilities_CalculateSupport_HalfSpace(a, dir);
-    Vec3 negDir = -dir;
-    Vec3 supB = b.Support(negDir);
-    return supA - supB;
+Vec3 ComputeSupportDiff(const void* arShape1, const ShapeB& arShape2, const Vec3& arDirection) {
+    Vec3 support1 = CombatMathUtilities_CalculateSupport_HalfSpace(arShape1, arDirection);
+    Vec3 negDir = -arDirection;
+    Vec3 supB = arShape2.Support(negDir);
+    return support1 - supB;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_HalfSpace_SweptShape_AABB_2
 
@@ -20406,23 +20406,23 @@ extern "C" Vec3* CombatMathUtilities_CalculateSupport_Box(Vec3* out, const void*
 
 // Computes offset vector from transformed support point and negated direction against triangle normal.
 // src: reasoned name
-Vec3* CombatMathUtilities_CalculateSupport_HalfSpace_SweptShape_Box_2(Vec3* out, void* a2, const Tri* tri, const Vec3* dir) {
-    Vec3 a;
-    CombatMathUtilities_CalculateSupport_HalfSpace(&a, a2, dir);
-    Vec3 b;
-    float nx = -dir->x;
-    float ny = -dir->y;
-    float nz = -dir->z;
+Vec3* CombatMathUtilities_CalculateSupport_HalfSpace_SweptShape_Box_2(Vec3* out, void* arShape1, const Tri* arShape2, const Vec3* arDirection) {
+    Vec3 support1;
+    CombatMathUtilities_CalculateSupport_HalfSpace(&support1, arShape1, arDirection);
+    Vec3 support2;
+    float nx = -arDirection->x;
+    float ny = -arDirection->y;
+    float nz = -arDirection->z;
     Vec3 negDir(nx, ny, nz);
-    CombatMathUtilities_CalculateSupport_Box(&b, &tri->m00, &negDir);
-    if (tri->normal.x * nx + tri->normal.y * ny + tri->normal.z * nz > 0.0f) {
-        b.x += tri->normal.x;
-        b.y += tri->normal.y;
-        b.z += tri->normal.z;
+    CombatMathUtilities_CalculateSupport_Box(&support2, &arShape2->m00, &negDir);
+    if (arShape2->normal.x * nx + arShape2->normal.y * ny + arShape2->normal.z * nz > 0.0f) {
+        support2.x += arShape2->normal.x;
+        support2.y += arShape2->normal.y;
+        support2.z += arShape2->normal.z;
     }
-    out->x = a.x - b.x;
-    out->y = a.y - b.y;
-    out->z = a.z - b.z;
+    out->x = support1.x - support2.x;
+    out->y = support1.y - support2.y;
+    out->z = support1.z - support2.z;
     return out;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_HalfSpace_SweptShape_Box_2

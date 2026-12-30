@@ -1578,19 +1578,19 @@ public:
 // src: PC_PDB_2019 0x140e0f050
 bool Actor::PutActorOnMountQuick()
 {
-    NiPointer<Actor> spMount;
+    NiPointer<Actor> spmountActor;
     if (IsOnMount())
     {
-        BSTSmartPointer<RefrInteraction> spInteraction;
-        if (GetInteraction(spInteraction) && spInteraction->GetTargetAsActor(spMount))
+        BSTSmartPointer<RefrInteraction> spinteraction;
+        if (GetInteraction(spinteraction) && spinteraction->GetTargetAsActor(spmountActor))
         {
             AIProcess* pProcess = pCurrentProcess;
-            pProcess->SetFurniture(*this, spMount->GetHandle());
+            pProcess->SetFurniture(*this, spmountActor->GetHandle());
         }
     }
     bool bMounted = false;
-    if (spMount)
-        bMounted = Mount(spMount, true);
+    if (spmountActor)
+        bMounted = Mount(spmountActor, true);
     return bMounted;
 }
 }   // namespace ns_Actor_PutActorOnMountQuick
@@ -1777,7 +1777,7 @@ struct Actor {
 ObjectRefHandle Actor::Actor_GetRiderHandle()
 {
     ObjectRefHandle result(BSUntypedPointerHandle_21_5_hNull);
-    NiPointer<HandleSource> source;
+    NiPointer<HandleSource> spinteraction;
     if (IsLinked()) {
         bool hasLink;
         {
@@ -1785,8 +1785,8 @@ ObjectRefHandle Actor::Actor_GetRiderHandle()
             ReadLockScope scope(&extra->lock);
             hasLink = extra->list.BaseExtraList_HasExtra(0xa9);
         }
-        if (hasLink && TESObjectREFR_GetInteraction(source)) {
-            result.handle = source.object->handle;
+        if (hasLink && TESObjectREFR_GetInteraction(spinteraction)) {
+            result.handle = spinteraction.object->handle;
         }
     }
     return result;
@@ -2144,25 +2144,25 @@ private:
 };
 
 // src: PC_PDB_2019 0x140e0f4a0
-bool Actor::Mount(Actor* mount, bool instant)
+bool Actor::Mount(Actor* mount, bool abQuick)
 {
     bool success = false;
     bool seatUnavailable = false;
     if (mount) {
         BSTSmartPointer<RefrInteraction> interaction;
-        if (!instant && !SeatAvailableOnMount(mount)) {
+        if (!abQuick && !SeatAvailableOnMount(mount)) {
             success = true;
             seatUnavailable = true;
         } else {
             AutoMemContext context(kInteractionMemory);
             if (pCurrentProcess)
                 pCurrentProcess->SetSitSleepState(this, kWantToSit);
-            if (!instant)
+            if (!abQuick)
                 CreateAndAssignInteraction(*mount, interaction);
             else
                 GetInteraction(interaction);
-            success = RefrInteraction::BeginInteraction(this, interaction, instant);
-            if (instant && mount->HasFlyingState()) {
+            success = RefrInteraction::BeginInteraction(this, interaction, abQuick);
+            if (abQuick && mount->HasFlyingState()) {
                 TESWorldSpace* world = GetWorldspace();
                 if (world)
                     world->AddToSky(this);

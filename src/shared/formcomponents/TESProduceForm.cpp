@@ -27,10 +27,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool TESProduceForm_lambda_3917b636_operator_call(const uint32_t& key, void* const& item)
+bool TESProduceForm_lambda_3917b636_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -43,10 +43,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool TESProduceForm_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool TESProduceForm_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -101,10 +101,10 @@ struct CheckAll {
 };
 
 // Folds the checker's answer for the item into the result; always continues.
-int TESProduceForm_lambda_8070c6ed_operator_call(CheckAll* state, Unused* unused, Item* item)
+int TESProduceForm_lambda_8070c6ed_operator_call(CheckAll* state, Unused* unused, Item* apSetting)
 {
-    if (item)
-        *state->result &= state->checker->Check(item);
+    if (apSetting)
+        *state->result &= state->checker->Check(apSetting);
     return 1;
 }
 }   // namespace ns_TESProduceForm_lambda_8070c6ed_operator_call
@@ -117,9 +117,9 @@ Owner* TESHarvestEvent_QEventSource(Object* object);
 void BSTEventSource_TESHarvestEvent_ItemHarvested_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESHarvestEvent_RegisterSink(Object* object)
+void TESHarvestEvent_RegisterSink(Object* apSink)
 {
-    BSTEventSource_TESHarvestEvent_ItemHarvested_RegisterSink(TESHarvestEvent_QEventSource(object), object);
+    BSTEventSource_TESHarvestEvent_ItemHarvested_RegisterSink(TESHarvestEvent_QEventSource(apSink), apSink);
 }
 }   // namespace ns_TESHarvestEvent_RegisterSink
 
@@ -131,9 +131,9 @@ Owner* TESHarvestEvent_QEventSource(Object* object);
 void BSTEventSource_TESHarvestEvent_ItemHarvested_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESHarvestEvent_UnregisterSink(Object* object)
+void TESHarvestEvent_UnregisterSink(Object* apSink)
 {
-    BSTEventSource_TESHarvestEvent_ItemHarvested_UnregisterSink(TESHarvestEvent_QEventSource(object), object);
+    BSTEventSource_TESHarvestEvent_ItemHarvested_UnregisterSink(TESHarvestEvent_QEventSource(apSink), apSink);
 }
 }   // namespace ns_TESHarvestEvent_UnregisterSink
 
@@ -256,22 +256,22 @@ public:
     void InitComponent(TESForm* owner);
 };
 
-void TESProduceForm::InitComponent(TESForm* owner)
+void TESProduceForm::InitComponent(TESForm* apOwner)
 {
     uint32_t first = harvest.id;
     if (first) {
-        uint32_t id = first;
-        if (owner) {
-            TESForm::AddCompileIndex(id, owner->GetFile(-1));
-            harvest.form = BGSAudio_GetSoundDescriptor_uint(id);
+        uint32_t uiid = first;
+        if (apOwner) {
+            TESForm::AddCompileIndex(uiid, apOwner->GetFile(-1));
+            harvest.form = BGSAudio_GetSoundDescriptor_uint(uiid);
         }
     }
     uint32_t second = bound.id;
     if (second) {
-        uint32_t id = second;
-        if (owner) {
-            TESForm::AddCompileIndex(id, owner->GetFile(-1));
-            bound.form = dynamic_cast<TESBoundObject*>(TESForm_GetFormByNumericID(id));
+        uint32_t uiid = second;
+        if (apOwner) {
+            TESForm::AddCompileIndex(uiid, apOwner->GetFile(-1));
+            bound.form = dynamic_cast<TESBoundObject*>(TESForm_GetFormByNumericID(uiid));
         }
     }
 }
@@ -679,9 +679,9 @@ namespace ns_TESHarvestEvent_NotifyOfHarvest {
 uint64_t TESHarvestEvent_QEventSource();
 void BSTEventSource_TESHarvestEvent_ItemHarvested_Notify(uint64_t object, uint64_t* values);
 
-void TESHarvestEvent_NotifyOfHarvest(uint64_t first, uint64_t second, uint64_t third)
+void TESHarvestEvent_NotifyOfHarvest(uint64_t apItem, uint64_t apReference, uint64_t apBy)
 {
-    uint64_t values[3] = { first, second, third };
+    uint64_t values[3] = { apItem, apReference, apBy };
     uint64_t object = TESHarvestEvent_QEventSource();
     BSTEventSource_TESHarvestEvent_ItemHarvested_Notify(object, values);
 }
@@ -773,10 +773,10 @@ public:
     virtual void SetAppCulled(void* context);
 };
 
-int TESProduceForm_lambda_71105d9a_helper_func_cdecl(NiAVObject* object)
+int TESProduceForm_lambda_71105d9a_helper_func_cdecl(NiAVObject* apObj)
 {
-    if (object->IsLight())
-        object->SetAppCulled(0);
+    if (apObj->IsLight())
+        apObj->SetAppCulled(0);
     return 0;
 }
 }   // namespace ns_TESProduceForm_lambda_71105d9a_helper_func_cdecl
@@ -788,10 +788,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool TESProduceForm_lambda_e25c1e7b_operator_call(const uint32_t& key, void* const& item)
+bool TESProduceForm_lambda_e25c1e7b_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -804,10 +804,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool TESProduceForm_lambda_5663f41e_operator_call(const uint32_t& key, void* const& item)
+bool TESProduceForm_lambda_5663f41e_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -820,10 +820,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool TESProduceForm_lambda_e7f54d15_operator_call(void* context, ManagedObject* const& object)
+bool TESProduceForm_lambda_e7f54d15_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -840,10 +840,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool TESProduceForm_lambda_e7f54d15_helper_func_cdecl(ManagedObject* const& object)
+bool TESProduceForm_lambda_e7f54d15_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -858,9 +858,9 @@ namespace ns_TESProduceForm_lambda_24aa363e_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool TESProduceForm_lambda_24aa363e_operator_call(void*, void* entry)
+bool TESProduceForm_lambda_24aa363e_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_TESProduceForm_lambda_24aa363e_operator_call
@@ -871,9 +871,9 @@ namespace ns_TESProduceForm_lambda_24aa363e_helper_func_cdecl {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool TESProduceForm_lambda_24aa363e_helper_func_cdecl(void** handle)
+bool TESProduceForm_lambda_24aa363e_helper_func_cdecl(void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_TESProduceForm_lambda_24aa363e_helper_func_cdecl
@@ -904,11 +904,11 @@ struct BSTEventSinkTESHarvestEvent_ItemHarvestedPtrArray : BSTArrayHeapAllocator
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find_BSTEventSink_TESHarvestEvent_ItemHarvested(BSTEventSinkTESHarvestEvent_ItemHarvestedPtrArray& array, BSTEventSinkTESHarvestEvent_ItemHarvested*& key)
+uint32_t Find_BSTEventSink_TESHarvestEvent_ItemHarvested(BSTEventSinkTESHarvestEvent_ItemHarvestedPtrArray& arArray, BSTEventSinkTESHarvestEvent_ItemHarvested*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESHarvestEvent_ItemHarvested**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESHarvestEvent_ItemHarvested**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -931,11 +931,11 @@ struct BSTEventSinkPickRefStateChangedEventEqualFunctor {
 
 // Find<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item from start on that equal() matches with key, or -1.
-uint32_t Find_PickRefStateChangedEvent_ArrayEqualFunctor(BSTEventSinkPickRefStateChangedEventPtrArray& array, BSTEventSinkPickRefStateChangedEvent*& key, uint32_t start, BSTEventSinkPickRefStateChangedEventEqualFunctor& equal)
+uint32_t Find_PickRefStateChangedEvent_ArrayEqualFunctor(BSTEventSinkPickRefStateChangedEventPtrArray& arArray, BSTEventSinkPickRefStateChangedEvent*& arValue, uint32_t aiStartIndex, BSTEventSinkPickRefStateChangedEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = start; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkPickRefStateChangedEvent**>(array.data)[i], key)) {
+    for (uint32_t i = aiStartIndex; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkPickRefStateChangedEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -953,11 +953,11 @@ struct BSTEventSinkPickRefStateChangedEventPtrArray : BSTArrayHeapAllocator, BST
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find_BSTEventSink_PickRefStateChangedEvent(BSTEventSinkPickRefStateChangedEventPtrArray& array, BSTEventSinkPickRefStateChangedEvent*& key)
+uint32_t Find_BSTEventSink_PickRefStateChangedEvent(BSTEventSinkPickRefStateChangedEventPtrArray& arArray, BSTEventSinkPickRefStateChangedEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkPickRefStateChangedEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkPickRefStateChangedEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -988,15 +988,15 @@ extern TESFile* TESForm_GetFile(TESForm* owner, int index);
 extern void TESForm_AddCompileIndex(uint32_t& id, TESFile* file);
 extern TESForm* TESForm_GetFormByNumericID(uint32_t id);
 
-bool TESForm_InitItemTT_TESBoundObject(FormReference<TESBoundObject>& reference, uint32_t& id, TESForm* owner)
+bool TESForm_InitItemTT_TESBoundObject(FormReference<TESBoundObject>& apData, uint32_t& auiID, TESForm* apOwner)
 {
     bool resolved = true;
-    id = reference.id;
-    if (id && owner) {
-        TESForm_AddCompileIndex(id, TESForm_GetFile(owner, -1));
-        TESForm* form = TESForm_GetFormByNumericID(id);
-        reference.form = dynamic_cast<TESBoundObject*>(form);
-        resolved = reference.form != 0;
+    auiID = apData.id;
+    if (auiID && apOwner) {
+        TESForm_AddCompileIndex(auiID, TESForm_GetFile(apOwner, -1));
+        TESForm* form = TESForm_GetFormByNumericID(auiID);
+        apData.form = dynamic_cast<TESBoundObject*>(form);
+        resolved = apData.form != 0;
     }
     return resolved;
 }
@@ -1010,11 +1010,11 @@ extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PickRe
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_PickRefStateChangedEvent;
 void* BSTGlobalEvent_EventSource_PickRefStateChangedEvent_ctor(void*, void*);
 
-void BSTSingletonSDM_InitSDM_BSTGlobalEvent_PickRefStateChangedEvent(void* apArg1)
+void BSTSingletonSDM_InitSDM_BSTGlobalEvent_PickRefStateChangedEvent(void* aArg1)
 {
     if (BSTSingletonSDMBase_pinstanceS_EventSource_PickRefStateChangedEvent == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_EventSource_PickRefStateChangedEvent = BSTGlobalEvent_EventSource_PickRefStateChangedEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PickRefStateChangedEvent, apArg1);
+        BSTSingletonSDMBase_pinstanceS_EventSource_PickRefStateChangedEvent = BSTGlobalEvent_EventSource_PickRefStateChangedEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PickRefStateChangedEvent, aArg1);
     }
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_PickRefStateChangedEvent
@@ -1025,11 +1025,11 @@ extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PickRe
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_PickRefStateChangedEvent;
 void* BSTGlobalEvent_EventSource_PickRefStateChangedEvent_ctor(void*, void*);
 
-void BSTSingletonSDMBase_InitSDM_EventSource_PickRefStateChangedEvent(void* apArg1)
+void BSTSingletonSDMBase_InitSDM_EventSource_PickRefStateChangedEvent(void* aArg1)
 {
     if (BSTSingletonSDMBase_pinstanceS_EventSource_PickRefStateChangedEvent == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_EventSource_PickRefStateChangedEvent = BSTGlobalEvent_EventSource_PickRefStateChangedEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PickRefStateChangedEvent, apArg1);
+        BSTSingletonSDMBase_pinstanceS_EventSource_PickRefStateChangedEvent = BSTGlobalEvent_EventSource_PickRefStateChangedEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PickRefStateChangedEvent, aArg1);
     }
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_PickRefStateChangedEvent
@@ -1049,11 +1049,11 @@ struct BSTEventSinkTESHarvestEvent_ItemHarvestedEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESHarvestEvent_ItemHarvested_ArrayEqualFunctor(BSTEventSinkTESHarvestEvent_ItemHarvestedPtrArray& array, BSTEventSinkTESHarvestEvent_ItemHarvested*& key, BSTEventSinkTESHarvestEvent_ItemHarvestedEqualFunctor& equal)
+bool IsInArray_TESHarvestEvent_ItemHarvested_ArrayEqualFunctor(BSTEventSinkTESHarvestEvent_ItemHarvestedPtrArray& arArray, BSTEventSinkTESHarvestEvent_ItemHarvested*& arValue, BSTEventSinkTESHarvestEvent_ItemHarvestedEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkTESHarvestEvent_ItemHarvested**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkTESHarvestEvent_ItemHarvested**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -1071,11 +1071,11 @@ struct BSTEventSinkTESHarvestEvent_ItemHarvestedPtrArray : BSTArrayHeapAllocator
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_BSTEventSink_TESHarvestEvent_ItemHarvested(BSTEventSinkTESHarvestEvent_ItemHarvestedPtrArray& array, BSTEventSinkTESHarvestEvent_ItemHarvested*& key)
+bool IsInArray_BSTEventSink_TESHarvestEvent_ItemHarvested(BSTEventSinkTESHarvestEvent_ItemHarvestedPtrArray& arArray, BSTEventSinkTESHarvestEvent_ItemHarvested*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkTESHarvestEvent_ItemHarvested**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkTESHarvestEvent_ItemHarvested**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -1098,11 +1098,11 @@ struct BSTEventSinkPickRefStateChangedEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_PickRefStateChangedEvent_ArrayEqualFunctor(BSTEventSinkPickRefStateChangedEventPtrArray& array, BSTEventSinkPickRefStateChangedEvent*& key, BSTEventSinkPickRefStateChangedEventEqualFunctor& equal)
+bool IsInArray_PickRefStateChangedEvent_ArrayEqualFunctor(BSTEventSinkPickRefStateChangedEventPtrArray& arArray, BSTEventSinkPickRefStateChangedEvent*& arValue, BSTEventSinkPickRefStateChangedEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkPickRefStateChangedEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkPickRefStateChangedEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -1120,11 +1120,11 @@ struct BSTEventSinkPickRefStateChangedEventPtrArray : BSTArrayHeapAllocator, BST
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_BSTEventSink_PickRefStateChangedEvent(BSTEventSinkPickRefStateChangedEventPtrArray& array, BSTEventSinkPickRefStateChangedEvent*& key)
+bool IsInArray_BSTEventSink_PickRefStateChangedEvent(BSTEventSinkPickRefStateChangedEventPtrArray& arArray, BSTEventSinkPickRefStateChangedEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkPickRefStateChangedEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkPickRefStateChangedEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -1150,11 +1150,11 @@ Owner* BSTGlobalEvent_EventSource_PickRefStateChangedEvent_ctor(Pool* pool, Part
 void BSTEventSource_PickRefStateChangedEvent_Notify(Part* part, Item* item);
 
 // Creates the global on first use, then hands it the item.
-void BSTGlobalEvent_Notify_PickRefStateChangedEvent(Item* item)
+void BSTGlobalEvent_Notify_PickRefStateChangedEvent(Item* arEvent)
 {
     if (!BSTSingletonSDMBase_pinstanceS_EventSource_PickRefStateChangedEvent)
         BSTSingletonSDMBase_pinstanceS_EventSource_PickRefStateChangedEvent = BSTGlobalEvent_EventSource_PickRefStateChangedEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PickRefStateChangedEvent, &BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->part);
-    BSTEventSource_PickRefStateChangedEvent_Notify(&BSTSingletonSDMBase_pinstanceS_EventSource_PickRefStateChangedEvent->part, item);
+    BSTEventSource_PickRefStateChangedEvent_Notify(&BSTSingletonSDMBase_pinstanceS_EventSource_PickRefStateChangedEvent->part, arEvent);
 }
 }   // namespace ns_BSTGlobalEvent_Notify_PickRefStateChangedEvent
 
@@ -1267,21 +1267,21 @@ public:
     NiTObjectArray children;
 };
 
-int BSVisit_TraverseScenegraphAVObjects_lambda_1649b116(NiAVObject* a_object, void* a_arg)
+int BSVisit_TraverseScenegraphAVObjects_lambda_1649b116(NiAVObject* apAVObject, void* visitor)
 {
     int result = 0;
-    if (a_object) {
-        if (a_object->IsLight()) {
-            a_object->SetAppCulled(true);
+    if (apAVObject) {
+        if (apAVObject->IsLight()) {
+            apAVObject->SetAppCulled(true);
         }
-        NiNode* node = a_object->GetAsNiNode();
+        NiNode* node = apAVObject->GetAsNiNode();
         if (node) {
             uint32_t count = node->children.GetSize();
             for (uint32_t i = 0; i < count; ++i) {
                 if (result == 1) {
                     break;
                 }
-                result = BSVisit_TraverseScenegraphAVObjects_lambda_1649b116(node->children.GetAt(i), a_arg);
+                result = BSVisit_TraverseScenegraphAVObjects_lambda_1649b116(node->children.GetAt(i), visitor);
             }
         }
     }
@@ -1359,18 +1359,18 @@ struct NiAVObject {
     virtual void SetAppCulled(void* arg);
 };
 
-int BSVisit_TraverseScenegraphAVObjects_lambda_71105d9a(NiAVObject* obj, void* arg)
+int BSVisit_TraverseScenegraphAVObjects_lambda_71105d9a(NiAVObject* apAVObject, void* visitor)
 {
     int result = 0;
-    if (obj) {
-        if (obj->IsLight()) {
-            obj->SetAppCulled(nullptr);
+    if (apAVObject) {
+        if (apAVObject->IsLight()) {
+            apAVObject->SetAppCulled(nullptr);
         }
-        Node* node = obj->v4();
+        Node* node = apAVObject->v4();
         if (node) {
             uint32_t count = node->children.esize;
             for (uint32_t i = 0; i < count && result != 1; ++i) {
-                result = BSVisit_TraverseScenegraphAVObjects_lambda_71105d9a(node->children.data[i], arg);
+                result = BSVisit_TraverseScenegraphAVObjects_lambda_71105d9a(node->children.data[i], visitor);
             }
         }
     }
@@ -1833,9 +1833,9 @@ struct Context;
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 
 // Looks the form id up and returns it only if it is a TESBoundObject.
-TESBoundObject* TESForm_DefaultFormIDResolver_TESBoundObject_operator_call(Context* context, const uint32_t* formID)
+TESBoundObject* TESForm_DefaultFormIDResolver_TESBoundObject_operator_call(Context* context, const uint32_t* auiID)
 {
-    return dynamic_cast<TESBoundObject*>(TESForm_GetFormByNumericID(*formID));
+    return dynamic_cast<TESBoundObject*>(TESForm_GetFormByNumericID(*auiID));
 }
 }   // namespace ns_TESForm_DefaultFormIDResolver_TESBoundObject_operator_call
 
@@ -1924,12 +1924,12 @@ struct BSTEventSinkPickRefStateChangedEventPtrArray : BSTArrayHeapAllocator, BST
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkPickRefStateChangedEventPtrArray::BSTArray_BSTEventSink_PickRefStateChangedEvent_BSTArrayHeapAllocator_Add(BSTEventSinkPickRefStateChangedEvent* const& item)
+uint32_t BSTEventSinkPickRefStateChangedEventPtrArray::BSTArray_BSTEventSink_PickRefStateChangedEvent_BSTArrayHeapAllocator_Add(BSTEventSinkPickRefStateChangedEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkPickRefStateChangedEvent*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkPickRefStateChangedEvent**>(data)[index]) BSTEventSinkPickRefStateChangedEvent*(item);
+        new (&static_cast<BSTEventSinkPickRefStateChangedEvent**>(data)[index]) BSTEventSinkPickRefStateChangedEvent*(aValue);
     }
     return index;
 }
@@ -1981,10 +1981,10 @@ struct BSTEventSinkTESHarvestEvent_ItemHarvestedPtrArray : BSTArrayHeapAllocator
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkTESHarvestEvent_ItemHarvestedPtrArray::Clear(bool freeMemory)
+void BSTEventSinkTESHarvestEvent_ItemHarvestedPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -2002,10 +2002,10 @@ struct BSTEventSinkPickRefStateChangedEventPtrArray : BSTArrayHeapAllocator, BST
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkPickRefStateChangedEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkPickRefStateChangedEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -2099,9 +2099,9 @@ struct BSTEventSinkTESHarvestEvent_ItemHarvestedPtrArray : BSTArrayHeapAllocator
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkTESHarvestEvent_ItemHarvestedPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkTESHarvestEvent_ItemHarvestedPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkTESHarvestEvent_ItemHarvested*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkTESHarvestEvent_ItemHarvested*));
 }
 }   // namespace ns_BSTArray_MoveItems_TESHarvestEvent
 
@@ -2115,9 +2115,9 @@ struct BSTEventSinkPickRefStateChangedEventPtrArray : BSTArrayHeapAllocator, BST
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkPickRefStateChangedEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkPickRefStateChangedEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkPickRefStateChangedEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkPickRefStateChangedEvent*));
 }
 }   // namespace ns_BSTArray_MoveItems_BSTEventSink_PickRefStateChangedEvent
 
@@ -2231,7 +2231,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_TESHarvestEvent_ItemHarvested_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_TESHarvestEvent_ItemHarvested_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -2245,7 +2245,7 @@ void Unknown::BSTEventSource_TESHarvestEvent_ItemHarvested_Notify(const UnknownE
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -2373,7 +2373,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_PickRefStateChangedEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_PickRefStateChangedEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -2387,7 +2387,7 @@ void Unknown::BSTEventSource_PickRefStateChangedEvent_Notify(const UnknownEvent*
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -2443,10 +2443,10 @@ extern BSTGlobalEvent::EventSource<PickRefStateChangedEvent >* BSTSingletonSDMBa
 
 // src: modding community (Buffout 4 PDB)
 template <>
-BSEventNotifyControl BSTGlobalEvent::EventSource<PickRefStateChangedEvent >::ProcessEvent(KillSDMEvent& event,
-                                                                     BSTEventSource<KillSDMEvent>* source)
+BSEventNotifyControl BSTGlobalEvent::EventSource<PickRefStateChangedEvent >::ProcessEvent(KillSDMEvent& arEvent,
+                                                                     BSTEventSource<KillSDMEvent>* apEventSource)
 {
-    source->UnregisterSink(this);
+    apEventSource->UnregisterSink(this);
     if (BSTSingletonSDMBase_pinstanceS_EventSource_PickRefStateChangedEvent) {
         BSTSingletonSDMBase_pinstanceS_EventSource_PickRefStateChangedEvent->~EventSource();
         BSTSingletonSDMBase_pinstanceS_EventSource_PickRefStateChangedEvent = nullptr;
@@ -2493,15 +2493,15 @@ struct EventSinkLists
 };
 
 // Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_TESHarvestEvent_ItemHarvested_RegisterSink(EventSinkLists* source, void* sink)
+void BSTEventSource_TESHarvestEvent_ItemHarvested_RegisterSink(EventSinkLists* source, void* pSink)
 {
-    if (!sink)
+    if (!pSink)
         return;
     BSSpinLock_Lock(&source->lock, 0);
     if (source->notifying > 0)
     {
         SinkArray* list = &source->pendingRegisters;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -2509,14 +2509,14 @@ void BSTEventSource_TESHarvestEvent_ItemHarvested_RegisterSink(EventSinkLists* s
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
     else
     {
         SinkArray* list = &source->sinks;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -2524,11 +2524,11 @@ void BSTEventSource_TESHarvestEvent_ItemHarvested_RegisterSink(EventSinkLists* s
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
-    uint32_t index = source->pendingUnregisters.Find(sink);
+    uint32_t index = source->pendingUnregisters.Find(pSink);
     if (index != 0xFFFFFFFF)
         source->pendingUnregisters.RemoveAt(index);
     source->lock.Unlock();
@@ -2545,12 +2545,12 @@ struct BSTEventSinkTESHarvestEvent_ItemHarvestedPtrArray : BSTArrayHeapAllocator
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkTESHarvestEvent_ItemHarvestedPtrArray::BSTArray_RemoveFast_TESHarvestEvent(uint32_t index, uint32_t count)
+void BSTEventSinkTESHarvestEvent_ItemHarvestedPtrArray::BSTArray_RemoveFast_TESHarvestEvent(uint32_t aiIndex, uint32_t aiHowMany)
 {
-    uint32_t remaining = size - index - count;
-    uint32_t moveCount = remaining < count ? remaining : count;
-    MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkTESHarvestEvent_ItemHarvested*));
-    size -= count;
+    uint32_t remaining = size - aiIndex - aiHowMany;
+    uint32_t moveCount = remaining < aiHowMany ? remaining : aiHowMany;
+    MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(BSTEventSinkTESHarvestEvent_ItemHarvested*));
+    size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_RemoveFast_TESHarvestEvent
 
@@ -2564,12 +2564,12 @@ struct BSTEventSinkPickRefStateChangedEventPtrArray : BSTArrayHeapAllocator, BST
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkPickRefStateChangedEventPtrArray::BSTArray_RemoveFast_BSTEventSink_PickRefStateChangedEvent(uint32_t index, uint32_t count)
+void BSTEventSinkPickRefStateChangedEventPtrArray::BSTArray_RemoveFast_BSTEventSink_PickRefStateChangedEvent(uint32_t aiIndex, uint32_t aiHowMany)
 {
-    uint32_t remaining = size - index - count;
-    uint32_t moveCount = remaining < count ? remaining : count;
-    MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkPickRefStateChangedEvent*));
-    size -= count;
+    uint32_t remaining = size - aiIndex - aiHowMany;
+    uint32_t moveCount = remaining < aiHowMany ? remaining : aiHowMany;
+    MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(BSTEventSinkPickRefStateChangedEvent*));
+    size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_RemoveFast_BSTEventSink_PickRefStateChangedEvent
 
@@ -2584,15 +2584,15 @@ struct NiAVObject {
     int32_t lastScenegraphChange;
 };
 
-extern "C" void NiSwitchNode_SetIndex(NiAVObject* self, int32_t value)
+extern "C" void NiSwitchNode_SetIndex(NiAVObject* self, int32_t aIndex)
 {
-    if (value >= -1) {
+    if (aIndex >= -1) {
         uint16_t scenegraphChange = self->scenegraphChange;
-        if (value < (int32_t)scenegraphChange) {
-            if (self->lastScenegraphChange != value) {
+        if (aIndex < (int32_t)scenegraphChange) {
+            if (self->lastScenegraphChange != aIndex) {
                 NiAVObject_SetScenegraphChange(self);
             }
-            self->lastScenegraphChange = value;
+            self->lastScenegraphChange = aIndex;
         }
     }
 }
@@ -2676,25 +2676,25 @@ public:
     void UnregisterSink(BSTEventSink* sink);
 };
 
-void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
-    if (!sink) {
+void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
+    if (!pSink) {
         return;
     }
 
     LockSpinLock(lock);
 
     if (notifying > 0) {
-        if (pendingUnregisters.Find(sink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingUnregisters.Push(sink);
+        if (pendingUnregisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pendingUnregisters.Push(pSink);
         }
     } else {
-        uint32_t sinkIdx = sinks.Find(sink);
+        uint32_t sinkIdx = sinks.Find(pSink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
             BSTArray_RemoveFast_TESHarvestEvent(&sinks, sinkIdx, 1);
         }
     }
 
-    uint32_t regIdx = pendingRegisters.Find(sink);
+    uint32_t regIdx = pendingRegisters.Find(pSink);
     if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
         pendingRegisters.RemoveFast(regIdx);
     }

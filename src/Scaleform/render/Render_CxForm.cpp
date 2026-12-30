@@ -100,12 +100,12 @@ public:
 }
 }
 
-void Scaleform_Render_Cxform_Append(Scaleform::Render::Cxform* const object, const Scaleform::Render::Cxform& source)
+void Scaleform_Render_Cxform_Append(Scaleform::Render::Cxform* const object, const Scaleform::Render::Cxform& c)
 {
     __m128 row0 = _mm_load_ps(object->M[0]);
     __m128 row1 = _mm_load_ps(object->M[1]);
-    __m128 cScale = _mm_load_ps(source.M[0]);
-    __m128 cAdd = _mm_load_ps(source.M[1]);
+    __m128 cScale = _mm_load_ps(c.M[0]);
+    __m128 cAdd = _mm_load_ps(c.M[1]);
 
     row1 = _mm_mul_ps(row1, cScale);
     row0 = _mm_mul_ps(row0, cScale);
@@ -185,16 +185,16 @@ struct Object2
 };
 
 
-int Cxform::GetAsFloat2x4(Object2* __restrict apArg2)
+int Cxform::GetAsFloat2x4(Object2* __restrict rows)
 {
-    apArg2->m0 = m0;
-    apArg2->m4 = m4;
-    apArg2->m8 = m8;
-    apArg2->mc = mc;
-    apArg2->m10 = m10;
-    apArg2->m14 = m14;
-    apArg2->m18 = m18;
-    apArg2->m1c = m1c;
+    rows->m0 = m0;
+    rows->m4 = m4;
+    rows->m8 = m8;
+    rows->mc = mc;
+    rows->m10 = m10;
+    rows->m14 = m14;
+    rows->m18 = m18;
+    rows->m1c = m1c;
     return (m1c);
 }
 }   // namespace ns_Scaleform_Render_Cxform_GetAsFloat2x4
@@ -256,16 +256,16 @@ struct Object2
 };
 
 
-int Cxform::GetAsFloat2x4Aligned_NonOpt(Object2* __restrict apArg2)
+int Cxform::GetAsFloat2x4Aligned_NonOpt(Object2* __restrict rows)
 {
-    apArg2->m0 = m0;
-    apArg2->m4 = m4;
-    apArg2->m8 = m8;
-    apArg2->mc = mc;
-    apArg2->m10 = m10;
-    apArg2->m14 = m14;
-    apArg2->m18 = m18;
-    apArg2->m1c = m1c;
+    rows->m0 = m0;
+    rows->m4 = m4;
+    rows->m8 = m8;
+    rows->mc = mc;
+    rows->m10 = m10;
+    rows->m14 = m14;
+    rows->m18 = m18;
+    rows->m1c = m1c;
     return (m1c);
 }
 }   // namespace ns_Scaleform_Render_Cxform_GetAsFloat2x4Aligned_NonOpt
@@ -362,12 +362,12 @@ struct Cxform
     void Prepend(const Cxform* other);
 };
 
-void Cxform::Prepend(const Cxform* other)
+void Cxform::Prepend(const Cxform* c)
 {
     using namespace SIMD;
-    Vector4f c0 = LoadAligned(other->M[0]);
+    Vector4f c0 = LoadAligned(c->M[0]);
     Vector4f m0 = LoadAligned(M[0]);
-    Vector4f c1 = LoadAligned(other->M[1]);
+    Vector4f c1 = LoadAligned(c->M[1]);
     Vector4f m1 = LoadAligned(M[1]);
 
     Vector4f m0result = Multiply(m0, c0);

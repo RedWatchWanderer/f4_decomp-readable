@@ -79,23 +79,23 @@ struct hkbBindable
 
 void hkbVariableBindingSetUtils_copyVariablesToMembersInternal(void*, void*, unsigned char, void*, unsigned char);
 
-unsigned char hkbVariableBindingSet::hkbVariableBindingSet_copyVariableToEnable(void* apArg2, hkbBindable* apArg3, hkbBehaviorGraph* apArg4)
+unsigned char hkbVariableBindingSet::hkbVariableBindingSet_copyVariableToEnable(void* syncVariableSetup, hkbBindable* bindable, hkbBehaviorGraph* rootBehavior)
 {
     auto t1 = (uint8_t*)this->m_bindings_m_data;
-    hkbVariableBindingSetUtils_copyVariablesToMembersInternal(apArg2, t1 + (__int64)this->m_indexOfBindingToEnable * 40, 1, apArg3, 0);
+    hkbVariableBindingSetUtils_copyVariablesToMembersInternal(syncVariableSetup, t1 + (__int64)this->m_indexOfBindingToEnable * 40, 1, bindable, 0);
     unsigned char value;
-    if (apArg4->m_updateActiveNodesForEnable == 0 && apArg3->m_hasEnableChanged == 0) {
+    if (rootBehavior->m_updateActiveNodesForEnable == 0 && bindable->m_hasEnableChanged == 0) {
         value = 0;
     } else {
         value = 1;
     }
-    (&apArg4->m_updateActiveNodesForEnable)[0] = value;
-    if ((&apArg4->m_updateActiveNodes)[0] == 0 && !value)
+    (&rootBehavior->m_updateActiveNodesForEnable)[0] = value;
+    if ((&rootBehavior->m_updateActiveNodes)[0] == 0 && !value)
     {
-        (&apArg4->m_updateActiveNodes)[0] = value;
+        (&rootBehavior->m_updateActiveNodes)[0] = value;
         return value;
     }
-    (&apArg4->m_updateActiveNodes)[0] = 1;
+    (&rootBehavior->m_updateActiveNodes)[0] = 1;
     return value;
 }
 }   // namespace ns_hkbVariableBindingSet_copyVariableToEnable
@@ -470,10 +470,10 @@ struct Elem
 };
 
 // src: PC_PDB_2019 0x1419b6730
-void Copy(Elem* pDst, int n, const Elem* pSrc)
+void Copy(Elem* t, int n, const Elem* tcopy)
 {
 	for (int i = 0; i < n; ++i)
-		new (&pDst[i]) Elem(*pSrc);
+		new (&t[i]) Elem(*tcopy);
 }
 }   // namespace ns_hkArrayUtil_constructWithCopy_hkbVariableBindingSet_Binding
 
@@ -728,13 +728,13 @@ struct ThreadData
     void* heapAllocator;
 };
 
-void hkbVariableBindingSet_Binding_operator_delete(void* object)
+void hkbVariableBindingSet_Binding_operator_delete(void* p)
 {
-    if (object != 0)
+    if (p != 0)
     {
         ThreadData* threadData = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         void* allocator = threadData->heapAllocator;
-        ((AllocatorVtable*)*(void**)allocator)->deallocate(allocator, object, 0x28);
+        ((AllocatorVtable*)*(void**)allocator)->deallocate(allocator, p, 0x28);
     }
 }
 }   // namespace ns_hkbVariableBindingSet_Binding_operator_delete
@@ -909,27 +909,27 @@ struct Object3
 void hkStringPtr_ctor_2(void*, void*);
 void hkArrayUtil_reserveMore(void*, Object*, int);
 
-void hkArrayBase_hkbVariableBindingSet_Binding_pushBack(Object* apArg1, void* apArg2, Binding* apArg3)
+void hkArrayBase_hkbVariableBindingSet_Binding_pushBack(Object* apArg1, void* alloc, Binding* t)
 {
     if (apArg1->m8 == (apArg1->mc & 0x3fffffff))
     {
-        hkArrayUtil_reserveMore(apArg2, apArg1, 0x28);
+        hkArrayUtil_reserveMore(alloc, apArg1, 0x28);
     }
     void* value4 = (uint8_t*)apArg1->m0 + (__int64)apArg1->m8 * 40;
     if (((uint8_t*)apArg1->m0 + (__int64)apArg1->m8 * 40) != 0)
     {
         Object3* value2 = (Object3*)((uint8_t*)apArg1->m0 + (__int64)apArg1->m8 * 40);
-        hkStringPtr_ctor_2((uint8_t*)apArg1->m0 + (__int64)apArg1->m8 * 40, apArg3);
-        value2->m8 = apArg3->m8;
-        value2->m10 = apArg3->m10;
-        value2->m14 = apArg3->m14;
-        value2->m18 = apArg3->m18;
-        value2->m1c = apArg3->m1c;
-        value2->m20 = apArg3->m20;
-        value2->m21 = apArg3->m21;
-        value2->m22 = apArg3->m22;
-        value2->m23 = apArg3->m23;
-        value2->m24 = apArg3->m24;
+        hkStringPtr_ctor_2((uint8_t*)apArg1->m0 + (__int64)apArg1->m8 * 40, t);
+        value2->m8 = t->m8;
+        value2->m10 = t->m10;
+        value2->m14 = t->m14;
+        value2->m18 = t->m18;
+        value2->m1c = t->m1c;
+        value2->m20 = t->m20;
+        value2->m21 = t->m21;
+        value2->m22 = t->m22;
+        value2->m23 = t->m23;
+        value2->m24 = t->m24;
         value4 = value2;
     }
     ++apArg1->m8;

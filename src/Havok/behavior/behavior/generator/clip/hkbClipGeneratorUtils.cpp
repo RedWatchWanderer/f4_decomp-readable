@@ -108,11 +108,11 @@ public:
 };
 
 // src: PC_PDB_2019 0x1419ac9f0
-void hkbClipGeneratorUtils::convertTrackPoseToBonePose(int numTracks, hkQsTransformf* trackPose,
-    hkbGeneratorOutput& output, const hkArray<hkInt16>& trackToBoneIndices, const hkInt16* partitionIndices,
-    hkInt16 numPartitions, const hkaDefaultAnimationControlMapperData*, const hkQsTransformf*, bool additive,
+void hkbClipGeneratorUtils::convertTrackPoseToBonePose(int numTransformTracks, hkQsTransformf* transformTracks,
+    hkbGeneratorOutput& output, const hkArray<hkInt16>& transformTrackToBoneIndices, const hkInt16* partitionIndices,
+    hkInt16 numPartitionsIndices, const hkaDefaultAnimationControlMapperData*, const hkQsTransformf*, bool isAdditive,
     const hkaSkeleton* skeleton, const hkaMirroredSkeleton* mirroredSkeleton,
-    const hkbGeneratorPartitionInfo& partitionInfo, bool mirrorTransforms)
+    const hkbGeneratorPartitionInfo& mirroredPartitionInfo, bool mirrorBoneTransforms)
 {
     hkbGeneratorOutput::Tracks* tracks = output.m_tracks;
     const hkbGeneratorOutput::TrackHeader& poseHeader = tracks->m_trackHeaders[hkbGeneratorOutput::TRACK_POSE];
@@ -127,13 +127,13 @@ void hkbClipGeneratorUtils::convertTrackPoseToBonePose(int numTracks, hkQsTransf
         reinterpret_cast<char*>(tracks) + (poseOffset + static_cast<hkLong>(poseHeader.m_numData) * sizeof(hkQsTransformf)));
     const int numPoseBones = poseHeader.m_numData;
     const bool mirror = mirroredSkeleton != 0;
-    const bool identityMapping = trackToBoneIndices.isEmpty();
+    const bool identityMapping = transformTrackToBoneIndices.isEmpty();
     int bonesWritten = 0;
 
-    if (numPartitions > 0) {
+    if (numPartitionsIndices > 0) {
         hkInt16 firstTrack = 0;
         hkInt16 partitionTrack = 0;
-        for (int partitionIndex = 0; partitionIndex < numPartitions; ++partitionIndex) {
+        for (int partitionIndex = 0; partitionIndex < numPartitionsIndices; ++partitionIndex) {
             if (bonesWritten >= numPoseBones) {
                 break;
             }
@@ -143,20 +143,20 @@ void hkbClipGeneratorUtils::convertTrackPoseToBonePose(int numTracks, hkQsTransf
                 const hkInt16 trackOffset = static_cast<hkInt16>(-firstTrack);
                 do {
                     hkInt16 poseIndex;
-                    if (bonesWritten >= numPoseBones || (poseIndex = trackIndex) >= numTracks) {
+                    if (bonesWritten >= numPoseBones || (poseIndex = trackIndex) >= numTransformTracks) {
                         break;
                     }
-                    hkQsTransformf& transform = trackPose[trackIndex];
+                    hkQsTransformf& transform = transformTracks[trackIndex];
                     if (mirror) {
                         const hkInt16 boneIndex = mirroredSkeleton->getBonePair(
                             static_cast<hkInt16>(partition.m_startBoneIndex + trackOffset + trackIndex));
-                        poseIndex = partitionInfo.getTrackIndexFromBoneIndex(boneIndex);
+                        poseIndex = mirroredPartitionInfo.getTrackIndexFromBoneIndex(boneIndex);
                         if (poseIndex >= numPoseBones ||
-                            (partitionInfo.m_numPartitions > 0 && !partitionInfo.hasMaskedBone(boneIndex))) {
+                            (mirroredPartitionInfo.m_numPartitions > 0 && !mirroredPartitionInfo.hasMaskedBone(boneIndex))) {
                             continue;
                         }
-                        if (mirrorTransforms) {
-                            mirroredSkeleton->mirrorPairedBone(transform, boneIndex, additive);
+                        if (mirrorBoneTransforms) {
+                            mirroredSkeleton->mirrorPairedBone(transform, boneIndex, isAdditive);
                         }
                     }
                     if (poseIndex < numPoseBones) {
@@ -170,9 +170,9 @@ void hkbClipGeneratorUtils::convertTrackPoseToBonePose(int numTracks, hkQsTransf
             firstTrack += partition.m_numBones;
         }
     } else {
-        for (hkInt16 trackIndex = 0; trackIndex < static_cast<hkInt16>(numTracks); ++trackIndex) {
-            hkInt16 boneIndex = identityMapping ? trackIndex : trackToBoneIndices[trackIndex];
-            hkQsTransformf& transform = trackPose[trackIndex];
+        for (hkInt16 trackIndex = 0; trackIndex < static_cast<hkInt16>(numTransformTracks); ++trackIndex) {
+            hkInt16 boneIndex = identityMapping ? trackIndex : transformTrackToBoneIndices[trackIndex];
+            hkQsTransformf& transform = transformTracks[trackIndex];
             if (boneIndex == -1) {
                 continue;
             }
@@ -181,8 +181,8 @@ void hkbClipGeneratorUtils::convertTrackPoseToBonePose(int numTracks, hkQsTransf
                 if (boneIndex >= numPoseBones) {
                     continue;
                 }
-                if (mirrorTransforms) {
-                    mirroredSkeleton->mirrorPairedBone(transform, boneIndex, additive);
+                if (mirrorBoneTransforms) {
+                    mirroredSkeleton->mirrorPairedBone(transform, boneIndex, isAdditive);
                 }
             }
             if (boneIndex < numPoseBones) {
@@ -221,12 +221,12 @@ public:
     static void generateWeightedFloatSlots(int numFloatSlots, float* floatSlotValues, int numCharacterFloatSlots, const hkaAnimationBinding& binding, float weight, float* characterFloatSlotValues);
 };
 
-void hkbClipGeneratorUtils::generateWeightedFloatSlots(int numFloatSlots, float* floatSlotValues, int numCharacterFloatSlots, const hkaAnimationBinding& binding, float weight, float* characterFloatSlotValues) {
+void hkbClipGeneratorUtils::generateWeightedFloatSlots(int numFloatTracks, float* floatTracks, int numFloatSlots, const hkaAnimationBinding& binding, float weight, float* floatSlotsOut) {
     bool useIdentity = (binding.m_floatTrackToFloatSlotIndices.m_size == 0);
-    for (int i = 0; i < numFloatSlots; ++i) {
+    for (int i = 0; i < numFloatTracks; ++i) {
         int slotIdx = useIdentity ? i : binding.m_floatTrackToFloatSlotIndices.m_data[i];
-        if (slotIdx < numCharacterFloatSlots) {
-            characterFloatSlotValues[slotIdx] = weight * floatSlotValues[i];
+        if (slotIdx < numFloatSlots) {
+            floatSlotsOut[slotIdx] = weight * floatTracks[i];
         }
     }
 }

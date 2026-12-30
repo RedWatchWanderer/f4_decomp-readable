@@ -702,33 +702,33 @@ HRESULT CreateTexture(ID3D11Device* d3dDevice, const Image* image, uint64_t flag
                       ID3D11Resource** texture);
 
 // src: PDB 1.10.155
-HRESULT CreateShaderResourceView(ID3D11Device* d3dDevice, const Image* image, uint64_t flags,
-                                 const TexMetadata& metadata, ID3D11ShaderResourceView** textureView)
+HRESULT CreateShaderResourceView(ID3D11Device* pDevice, const Image* srcImages, uint64_t nimages,
+                                 const TexMetadata& metadata, ID3D11ShaderResourceView** ppSRV)
 {
-    if (!textureView)
+    if (!ppSRV)
         return E_INVALIDARG;
 
-    ScopedObject<ID3D11Resource> res;
-    HRESULT hr = CreateTexture(d3dDevice, image, flags, metadata, res.GetAddressOf());
+    ScopedObject<ID3D11Resource> resource;
+    HRESULT hr = CreateTexture(pDevice, srcImages, nimages, metadata, resource.GetAddressOf());
     if (FAILED(hr))
         return hr;
 
-    D3D11_SHADER_RESOURCE_VIEW_DESC desc = {};
-    desc.Format = metadata.format;
+    D3D11_SHADER_RESOURCE_VIEW_DESC SRVDesc = {};
+    SRVDesc.Format = metadata.format;
 
     switch (metadata.dimension)
     {
     case TEX_DIMENSION_TEXTURE1D:
         if (metadata.arraySize > 1)
         {
-            desc.ViewDimension = D3D11_SRV_DIMENSION_TEXTURE1DARRAY;
-            desc.Texture1DArray.MipLevels = static_cast<UINT>(metadata.mipLevels);
-            desc.Texture1DArray.ArraySize = static_cast<UINT>(metadata.arraySize);
+            SRVDesc.ViewDimension = D3D11_SRV_DIMENSION_TEXTURE1DARRAY;
+            SRVDesc.Texture1DArray.MipLevels = static_cast<UINT>(metadata.mipLevels);
+            SRVDesc.Texture1DArray.ArraySize = static_cast<UINT>(metadata.arraySize);
         }
         else
         {
-            desc.ViewDimension = D3D11_SRV_DIMENSION_TEXTURE1D;
-            desc.Texture1D.MipLevels = static_cast<UINT>(metadata.mipLevels);
+            SRVDesc.ViewDimension = D3D11_SRV_DIMENSION_TEXTURE1D;
+            SRVDesc.Texture1D.MipLevels = static_cast<UINT>(metadata.mipLevels);
         }
         break;
 
@@ -737,39 +737,39 @@ HRESULT CreateShaderResourceView(ID3D11Device* d3dDevice, const Image* image, ui
         {
             if (metadata.arraySize > 6)
             {
-                desc.ViewDimension = D3D11_SRV_DIMENSION_TEXTURECUBEARRAY;
-                desc.TextureCubeArray.MipLevels = static_cast<UINT>(metadata.mipLevels);
-                desc.TextureCubeArray.NumCubes = static_cast<UINT>(metadata.arraySize / 6);
+                SRVDesc.ViewDimension = D3D11_SRV_DIMENSION_TEXTURECUBEARRAY;
+                SRVDesc.TextureCubeArray.MipLevels = static_cast<UINT>(metadata.mipLevels);
+                SRVDesc.TextureCubeArray.NumCubes = static_cast<UINT>(metadata.arraySize / 6);
             }
             else
             {
-                desc.ViewDimension = D3D11_SRV_DIMENSION_TEXTURECUBE;
-                desc.TextureCube.MipLevels = static_cast<UINT>(metadata.mipLevels);
+                SRVDesc.ViewDimension = D3D11_SRV_DIMENSION_TEXTURECUBE;
+                SRVDesc.TextureCube.MipLevels = static_cast<UINT>(metadata.mipLevels);
             }
         }
         else if (metadata.arraySize > 1)
         {
-            desc.ViewDimension = D3D11_SRV_DIMENSION_TEXTURE2DARRAY;
-            desc.Texture2DArray.MipLevels = static_cast<UINT>(metadata.mipLevels);
-            desc.Texture2DArray.ArraySize = static_cast<UINT>(metadata.arraySize);
+            SRVDesc.ViewDimension = D3D11_SRV_DIMENSION_TEXTURE2DARRAY;
+            SRVDesc.Texture2DArray.MipLevels = static_cast<UINT>(metadata.mipLevels);
+            SRVDesc.Texture2DArray.ArraySize = static_cast<UINT>(metadata.arraySize);
         }
         else
         {
-            desc.ViewDimension = D3D11_SRV_DIMENSION_TEXTURE2D;
-            desc.Texture2D.MipLevels = static_cast<UINT>(metadata.mipLevels);
+            SRVDesc.ViewDimension = D3D11_SRV_DIMENSION_TEXTURE2D;
+            SRVDesc.Texture2D.MipLevels = static_cast<UINT>(metadata.mipLevels);
         }
         break;
 
     case TEX_DIMENSION_TEXTURE3D:
-        desc.ViewDimension = D3D11_SRV_DIMENSION_TEXTURE3D;
-        desc.Texture3D.MipLevels = static_cast<UINT>(metadata.mipLevels);
+        SRVDesc.ViewDimension = D3D11_SRV_DIMENSION_TEXTURE3D;
+        SRVDesc.Texture3D.MipLevels = static_cast<UINT>(metadata.mipLevels);
         break;
 
     default:
         return E_FAIL;
     }
 
-    hr = d3dDevice->CreateShaderResourceView(res.Get(), &desc, textureView);
+    hr = pDevice->CreateShaderResourceView(resource.Get(), &SRVDesc, ppSRV);
     if (FAILED(hr))
         return hr;
     return S_OK;

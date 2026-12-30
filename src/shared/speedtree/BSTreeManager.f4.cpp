@@ -344,17 +344,17 @@ public:
 };
 
 // src: PC_PDB_2019 0x1406957c0
-void BSTreeManager::RemoveTree(NiAVObject* tree)
+void BSTreeManager::RemoveTree(NiAVObject* apObj)
 {
-    if (tree && tree->GetRTTI() == &BSTreeNode_ms_RTTI)
+    if (apObj && apObj->GetRTTI() == &BSTreeNode_ms_RTTI)
     {
         BSAutoLock<BSSpinLock> locker(treeLock);
         for (uint32_t i = 0; i < trees.size; ++i)
         {
-            if (static_cast<NiPointer<BSTreeNode>*>(trees.data)[i].m_pObject == tree)
+            if (static_cast<NiPointer<BSTreeNode>*>(trees.data)[i].m_pObject == apObj)
             {
                 trees.Remove(i, 1);
-                BSTreeNode* node = static_cast<BSTreeNode*>(tree);
+                BSTreeNode* node = static_cast<BSTreeNode*>(apObj);
                 Unknown_Model* model = node->instance ? static_cast<Unknown_Model*>(node->instance->model) : 0;
                 if (model)
                 {
@@ -372,11 +372,11 @@ void BSTreeManager::RemoveTree(NiAVObject* tree)
     else
     {
         BSAutoLock<BSSpinLock> locker(leafLock);
-        if (tree)
+        if (apObj)
         {
             for (uint32_t i = 0; i < leaves.size; ++i)
             {
-                if (static_cast<NiPointer<BSLeafAnimNode>*>(leaves.data)[i].m_pObject == tree)
+                if (static_cast<NiPointer<BSLeafAnimNode>*>(leaves.data)[i].m_pObject == apObj)
                 {
                     leaves.Remove(i, 1);
                     break;

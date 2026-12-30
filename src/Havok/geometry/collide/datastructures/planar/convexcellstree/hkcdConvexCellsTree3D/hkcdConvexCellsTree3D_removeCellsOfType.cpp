@@ -331,13 +331,13 @@ class hkcdConvexCellsTree3D : public hkcdConvexCellsTree<hkcdConvexCellsCollecti
 void hkcdConvexCellsTree3D::removeCellsOfType(CellLabel cellLabel)
 {
 	hkArray<PolygonId> polysToKeep;
-	hkArray<PolygonId> polysToRemove;
+	hkArray<PolygonId> polysToDelete;
 
 	// Collect the boundary polygons of the cells, split by label
 	for (CellId cellId = m_cells->getFirstCellId(); cellId.isValid(); cellId = m_cells->getNextCellId(cellId))
 	{
 		const Cell& cell = getCell(cellId);
-		hkArray<PolygonId>& polyIds = (cell.getLabel() == cellLabel) ? polysToRemove : polysToKeep;
+		hkArray<PolygonId>& polyIds = (cell.getLabel() == cellLabel) ? polysToDelete : polysToKeep;
 
 		const int numPolys = m_cells->getNumBoundaryPolygons(cellId);
 		PolygonId* dst = polyIds.expandBy(numPolys);
@@ -350,25 +350,25 @@ void hkcdConvexCellsTree3D::removeCellsOfType(CellLabel cellLabel)
 	// Sort and remove duplicates
 	const int numKeep = polysToKeep.getSize();
 	hkAlgorithm::quickSort(polysToKeep.begin(), numKeep);
-	const int numRemove = polysToRemove.getSize();
-	hkAlgorithm::quickSort(polysToRemove.begin(), numRemove);
+	const int numRemove = polysToDelete.getSize();
+	hkAlgorithm::quickSort(polysToDelete.begin(), numRemove);
 	const int numUniqueKeep = hkAlgorithm::removeDuplicatesFromSortedList(polysToKeep.begin(), numKeep);
 	polysToKeep.setSize(numUniqueKeep);
-	const int numUniqueRemove = hkAlgorithm::removeDuplicatesFromSortedList(polysToRemove.begin(), numRemove);
-	polysToRemove.setSize(numUniqueRemove);
+	const int numUniqueRemove = hkAlgorithm::removeDuplicatesFromSortedList(polysToDelete.begin(), numRemove);
+	polysToDelete.setSize(numUniqueRemove);
 
 	// Do not remove polygons still used by the cells we keep
 	for (int i = numUniqueKeep - 1, j = numUniqueRemove - 1; (i >= 0) && (j >= 0); )
 	{
 		const PolygonId keepId = polysToKeep[i];
-		const PolygonId removeId = polysToRemove[j];
+		const PolygonId removeId = polysToDelete[j];
 		if ( keepId > removeId )
 		{
 			i--;
 		}
 		else if ( keepId == removeId )
 		{
-			polysToRemove.removeAt(j);
+			polysToDelete.removeAt(j);
 			i--;
 			j--;
 		}
@@ -378,7 +378,7 @@ void hkcdConvexCellsTree3D::removeCellsOfType(CellLabel cellLabel)
 		}
 	}
 
-	m_mesh->removePolygons(polysToRemove);
+	m_mesh->removePolygons(polysToDelete);
 
 	// Free the cells
 	for (CellId cellId = m_cells->getLastCellId(); cellId.isValid(); )

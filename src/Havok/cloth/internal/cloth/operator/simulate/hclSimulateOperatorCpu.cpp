@@ -134,7 +134,7 @@ struct hclSimulateOperator {
     int32_t m_constraintExecution_m_size;
 };
 
-BoolResult hclSimulateOperator::hclSimulateOperator_spuSupported(const hclClothInstance* cloth) const
+BoolResult hclSimulateOperator::hclSimulateOperator_spuSupported(const hclClothInstance* clothInstance) const
 {
     BoolResult result;
 
@@ -148,7 +148,7 @@ BoolResult hclSimulateOperator::hclSimulateOperator_spuSupported(const hclClothI
         }
     }
 
-    hclSimClothInstance* item = cloth->m_simClothInstances_m_data[m_simClothIndex];
+    hclSimClothInstance* item = clothInstance->m_simClothInstances_m_data[m_simClothIndex];
     if (item->m_particlePositions_m_size > 0x400)
     {
         result.value = 0;
@@ -262,19 +262,19 @@ public:
 	hkArray<int32_t> m_operatorIndices;   // 30
 };
 
-void hclSimulateOperator::hclSimulateOperator_getBufferUsage(hclBufferUsageTracker& a_tracker)
+void hclSimulateOperator::hclSimulateOperator_getBufferUsage(hclBufferUsageTracker& tracker)
 {
 	int32_t simIndex = m_simClothIndex;
-	const hclSimClothData* simCloth = a_tracker.getClothData()->m_simClothDatas.m_data[simIndex];
+	const hclSimClothData* simCloth = tracker.getClothData()->m_simClothDatas.m_data[simIndex];
 	if (m_operatorIndices.m_size > 0) {
 		for (int32_t i = 0; i < m_operatorIndices.m_size; ++i) {
 			int32_t index = m_operatorIndices.m_data[i];
 			if (index >= 0)
-				simCloth->m_operators.m_data[index]->updateBufferUsage(a_tracker);
+				simCloth->m_operators.m_data[index]->updateBufferUsage(tracker);
 		}
 	} else {
 		for (int32_t i = 0; i < simCloth->m_operators.m_size; ++i)
-			simCloth->m_operators.m_data[i]->updateBufferUsage(a_tracker);
+			simCloth->m_operators.m_data[i]->updateBufferUsage(tracker);
 	}
 }
 }   // namespace ns_hclSimulateOperator_getBufferUsage
@@ -373,10 +373,10 @@ struct hclSimulateOperator
 hclClothData* hclTransformSetUsageTracker_getClothData(void* target);
 void hclTransformSetUsageTracker_flagTransformRead(void* target, int32_t key, int32_t value, int32_t flags);
 
-void hclSimulateOperator_getTransformSetUsage(const hclSimulateOperator* self, void* target)
+void hclSimulateOperator_getTransformSetUsage(const hclSimulateOperator* self, void* tracker)
 {
     int32_t entryIndex = self->m_simClothIndex;
-    hclSimClothData* entry = hclTransformSetUsageTracker_getClothData(target)->m_simClothDatas_m_data[entryIndex];
+    hclSimClothData* entry = hclTransformSetUsageTracker_getClothData(tracker)->m_simClothDatas_m_data[entryIndex];
     int32_t i;
     if (self->m_constraintExecution_m_size > 0)
     {
@@ -384,23 +384,23 @@ void hclSimulateOperator_getTransformSetUsage(const hclSimulateOperator* self, v
         {
             int32_t index = self->m_constraintExecution_m_data[i];
             if (index >= 0)
-                entry->m_staticConstraintSets_m_data[index]->Apply(target);
+                entry->m_staticConstraintSets_m_data[index]->Apply(tracker);
         }
     }
     else
     {
         for (i = 0; i < entry->m_staticConstraintSets_m_size; ++i)
-            entry->m_staticConstraintSets_m_data[i]->Apply(target);
+            entry->m_staticConstraintSets_m_data[i]->Apply(tracker);
     }
 
     if (entry->m_collidableTransformMap_m_transformSetIndex > -1)
     {
         for (i = 0; i < entry->m_collidableTransformMap_m_transformIndices_m_size; ++i)
-            hclTransformSetUsageTracker_flagTransformRead(target, entry->m_collidableTransformMap_m_transformSetIndex, entry->m_collidableTransformMap_m_transformIndices_m_data[i], 0);
+            hclTransformSetUsageTracker_flagTransformRead(tracker, entry->m_collidableTransformMap_m_transformSetIndex, entry->m_collidableTransformMap_m_transformIndices_m_data[i], 0);
     }
 
     if (entry->m_simulationInfo_m_transferMotionEnabled)
-        hclTransformSetUsageTracker_flagTransformRead(target, entry->m_transferMotionData_m_transformSetIndex, entry->m_transferMotionData_m_transformIndex, 0);
+        hclTransformSetUsageTracker_flagTransformRead(tracker, entry->m_transferMotionData_m_transformSetIndex, entry->m_transferMotionData_m_transformIndex, 0);
 }
 }   // namespace ns_hclSimulateOperator_getTransformSetUsage
 
@@ -456,9 +456,9 @@ struct Dims {
 OverridableSimulationInfo* hclSimClothInstance_getSimulationInfo(hclSimClothInstance* node);
 bool hclSimClothInstance_isPinchDetectionRequired(hclSimClothInstance* node);
 
-uint32_t hclSimulateOperator_getOperatorTempMemorySize(const hclSimulateOperator* owner, const hclClothInstance* container)
+uint32_t hclSimulateOperator_getOperatorTempMemorySize(const hclSimulateOperator* owner, const hclClothInstance* clothInstance)
 {
-    hclSimClothInstance* node = container->m_simClothInstances_m_data[owner->m_simClothIndex];
+    hclSimClothInstance* node = clothInstance->m_simClothInstances_m_data[owner->m_simClothIndex];
     Dims* dims = (Dims*)node->m_simClothData;
 
     if (hclSimClothInstance_getSimulationInfo(node)->flag != 0 && hclSimClothInstance_isPinchDetectionRequired(node))
@@ -1179,9 +1179,9 @@ struct hkMemoryRouter {
 
 struct ParticleInterpolation { uint64_t d[4]; };
 
-ParticleInterpolation* hkAllocateStack_hclSimulateOperator_ParticleInterpolation(int numElems) {
+ParticleInterpolation* hkAllocateStack_hclSimulateOperator_ParticleInterpolation(int n) {
     hkMemoryRouter* r = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    int bytes = ((numElems * (int)sizeof(ParticleInterpolation)) + 0x7f) & ~0x7f;
+    int bytes = ((n * (int)sizeof(ParticleInterpolation)) + 0x7f) & ~0x7f;
     uint8_t* cur = r->m_stack.m_cur;
     uint8_t* next = cur + bytes;
     if (bytes <= r->m_stack.m_maxAllocSize && next <= r->m_stack.m_end) {
@@ -1217,15 +1217,15 @@ struct ParticleInterpolation {
 };
 
 // Frees a block of count entries: pops it off the scrap heap when it is the last block, else hands it back.
-void hkDeallocateStack_hclSimulateOperator_ParticleInterpolation(ParticleInterpolation* block, int count)
+void hkDeallocateStack_hclSimulateOperator_ParticleInterpolation(ParticleInterpolation* ptr, int n)
 {
-    int size = (count * (int)sizeof(ParticleInterpolation) + 0x7f) & ~0x7f;
+    int size = (n * (int)sizeof(ParticleInterpolation) + 0x7f) & ~0x7f;
     ScrapHeap* heap = (ScrapHeap*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     int aligned = (size + 0xf) & ~0xf;
-    if (size <= heap->limit && (char*)block + aligned == heap->top && heap->base != (char*)block)
-        heap->top = (char*)block;
+    if (size <= heap->limit && (char*)ptr + aligned == heap->top && heap->base != (char*)ptr)
+        heap->top = (char*)ptr;
     else
-        hkLifoAllocator_slowBlockFree(heap, block, aligned);
+        hkLifoAllocator_slowBlockFree(heap, ptr, aligned);
 }
 }   // namespace ns_hkDeallocateStack_hclSimulateOperator_ParticleInterpolation
 

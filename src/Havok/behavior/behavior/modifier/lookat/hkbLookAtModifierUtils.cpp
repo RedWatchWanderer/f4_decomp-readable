@@ -191,32 +191,32 @@ void hkbLookAtModifierUtils::modifyInternal(hkbLookAtModifier &mod, const hkaSke
 
   hkInt16 boneIndex = mod.m_headIndex;
   const hkInt16 headTrack = partitionInfo.getTrackIndexFromBoneIndex(boneIndex);
-  hkQsTransformf headModel = poseLocal[headTrack];
-  const hkQsTransformf headLocal = headModel;
+  hkQsTransformf headMS = poseLocal[headTrack];
+  const hkQsTransformf headLocal = headMS;
   hkQsTransformf &neckLocal = poseLocal[partitionInfo.getTrackIndexFromBoneIndex(mod.m_neckIndex)];
-  hkQsTransformf neckModel = neckLocal;
+  hkQsTransformf neckMS = neckLocal;
   {
-    hkQsTransformf neckFromHead = headLocal;
+    hkQsTransformf headInNeckChildSpace = headLocal;
 
     boneIndex = animationSkeleton->m_parentIndices[boneIndex];
     while (boneIndex >= 0) {
       hkbGeneratorOutputUtils::fillInMissingBone(inOut, boneIndex, referencePose);
-      headModel.setMul(poseLocal[partitionInfo.getTrackIndexFromBoneIndex(boneIndex)], headModel);
+      headMS.setMul(poseLocal[partitionInfo.getTrackIndexFromBoneIndex(boneIndex)], headMS);
       boneIndex = animationSkeleton->m_parentIndices[boneIndex];
       if (boneIndex == mod.m_neckIndex) {
-        neckFromHead = headModel;
+        headInNeckChildSpace = headMS;
       }
   }
 
-    neckModel.setMulMulInverse(headModel, neckFromHead);
+    neckMS.setMulMulInverse(headMS, headInNeckChildSpace);
   }
-  neckModel.m_rotation.normalize();
+  neckMS.m_rotation.normalize();
 
-  hkQsTransformf headParentModel;
-  headParentModel.setMulMulInverse(headModel, poseLocal[headTrack]);
+  hkQsTransformf headParentMS;
+  headParentMS.setMulMulInverse(headMS, poseLocal[headTrack]);
 
-  hkVector4f headForwardMS;
-  headForwardMS.setRotatedDir(headModel.m_rotation, mod.m_headForwardLS);
+  hkVector4f forwardDirMS;
+  forwardDirMS.setRotatedDir(headMS.m_rotation, mod.m_headForwardLS);
 
   hkVector4f targetWS = mod.m_targetWS;
 
@@ -224,8 +224,8 @@ void hkbLookAtModifierUtils::modifyInternal(hkbLookAtModifier &mod, const hkaSke
     hkVector4f targetMS;
     targetMS.setTransformedInversePos(inOut.getWorldFromModel(), targetWS);
     hkVector4f headToTarget;
-    headToTarget.setSub(targetMS, headModel.m_translation);
-    if (headToTarget.dot<3>(headForwardMS).getReal() < 0.0f) {
+    headToTarget.setSub(targetMS, headMS.m_translation);
+    if (headToTarget.dot<3>(forwardDirMS).getReal() < 0.0f) {
       isOn = false;
     }
   }
@@ -253,7 +253,7 @@ void hkbLookAtModifierUtils::modifyInternal(hkbLookAtModifier &mod, const hkaSke
     hkaLookAtIkSolver::Setup setup;
     setup.m_fwdLS = mod.m_headForwardLS;
     setup.m_eyePositionLS = mod.m_eyePositionHS;
-    setup.m_limitAxisMS.setRotatedDir(neckModel.m_rotation, mod.m_neckForwardLS);
+    setup.m_limitAxisMS.setRotatedDir(neckMS.m_rotation, mod.m_neckForwardLS);
     setup.m_limitAxisMS.normalize<3>();
     setup.m_limitAngle = mod.m_limitAngleDegrees * 0.017453292f;
 
@@ -261,7 +261,7 @@ void hkbLookAtModifierUtils::modifyInternal(hkbLookAtModifier &mod, const hkaSke
     targetMS.setTransformedInversePos(inOut.getWorldFromModel(), lookAtLastTargetWS);
 
     hkVector4f neckRightMS;
-    neckRightMS.setRotatedDir(neckModel.m_rotation, mod.m_neckRightLS);
+    neckRightMS.setRotatedDir(neckMS.m_rotation, mod.m_neckRightLS);
 
     hkaLookAtIkSolver::RangeLimits range;
     range.m_upAxisMS.setCross(neckRightMS, setup.m_limitAxisMS);
@@ -271,9 +271,9 @@ void hkbLookAtModifierUtils::modifyInternal(hkbLookAtModifier &mod, const hkaSke
     range.m_limitAngleRight = mod.m_limitAngleRight * 0.017453292f;
 
     isTargetInsideLimitCone =
-        hkaLookAtIkSolver::solve(setup, targetMS, lookAtWeight, headModel, mod.m_individualLimitsOn ? &range : 0);
+        hkaLookAtIkSolver::solve(setup, targetMS, lookAtWeight, headMS, mod.m_individualLimitsOn ? &range : 0);
 
-    poseLocal[headTrack].setMulInverseMul(headParentModel, headModel);
+    poseLocal[headTrack].setMulInverseMul(headParentMS, headMS);
   }
 
   if (timeOffset == 0.0f) {

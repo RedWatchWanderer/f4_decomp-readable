@@ -15,13 +15,13 @@ struct VertexPath {
     void** unk20;
 };
 
-extern "C" void Scaleform_Render_VertexPath_AddVertex(VertexPath* self, float a, float b)
+extern "C" void Scaleform_Render_VertexPath_AddVertex(VertexPath* self, float x, float y)
 {
     uint64_t rdi = self->unk10 >> 4;
     VertexPath* rbx = reinterpret_cast<VertexPath*>(reinterpret_cast<uint8_t*>(self) + 8);
     float pair[2];
-    pair[0] = a;
-    pair[1] = b;
+    pair[0] = x;
+    pair[1] = y;
     if (rdi >= rbx->unk10) {
         Scaleform_Render_ArrayPaged_Scaleform_Render_VertexBasic_4_16_allocPage(rbx, rdi);
     }
@@ -349,13 +349,13 @@ struct Object
 
 void Scaleform_Render_ArrayPaged_Scaleform_Render_PathBasic_2_4_allocPage(Object* object, uint64_t blockIndex);
 
-void Scaleform_Render_ArrayPaged_Scaleform_Render_PathBasic_2_4_PushBack(Object* object, uint64_t* value)
+void Scaleform_Render_ArrayPaged_Scaleform_Render_PathBasic_2_4_PushBack(Object* object, uint64_t* val)
 {
     uint64_t blockIndex = object->count >> 2;
     if (blockIndex >= object->capacity)
         Scaleform_Render_ArrayPaged_Scaleform_Render_PathBasic_2_4_allocPage(object, blockIndex);
     uint32_t slot = (uint32_t)object->count & 3;
-    object->blocks[blockIndex][slot] = *value;
+    object->blocks[blockIndex][slot] = *val;
     ++object->count;
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_Scaleform_Render_PathBasic_2_4_PushBack
@@ -376,14 +376,14 @@ struct BlockList {
 void Scaleform_Render_ArrayPaged_Scaleform_Render_VertexBasic_4_16_allocPage(BlockList* list, uint64_t block);
 
 // Append `item`, adding a block when the last one is full.
-void BlockList::Scaleform_Render_ArrayPaged_Scaleform_Render_VertexBasic_4_16_PushBack(void* const& item)
+void BlockList::Scaleform_Render_ArrayPaged_Scaleform_Render_VertexBasic_4_16_PushBack(void* const& val)
 {
     uint64_t block = count >> 4;
     if (block >= blockCount)
     {
         Scaleform_Render_ArrayPaged_Scaleform_Render_VertexBasic_4_16_allocPage(this, block);
     }
-    blocks[block][count & 0xf] = item;
+    blocks[block][count & 0xf] = val;
     ++count;
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_Scaleform_Render_VertexBasic_4_16_PushBack

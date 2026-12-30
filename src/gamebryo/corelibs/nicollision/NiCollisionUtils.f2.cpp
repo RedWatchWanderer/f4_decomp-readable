@@ -36,59 +36,59 @@ struct NiPoint3
     }
 };
 
-bool NiCollisionUtils_IntersectTriangle(const NiPoint3& origin, const NiPoint3& direction,
+bool NiCollisionUtils_IntersectTriangle(const NiPoint3& kOrigin, const NiPoint3& kDir,
                    const NiPoint3& kV1, const NiPoint3& kV2, const NiPoint3& kV3,
-                   bool frontOnly, NiPoint3& hit, float& distance, float& u, float& v)
+                   bool bCull, NiPoint3& kIntersect, float& r, float& s, float& t)
 {
     NiPoint3 edge1, edge2, p, offset, q;
     edge1 = kV2;
     edge1 -= kV1;
     edge2 = kV3;
     edge2 -= kV1;
-    p.SetCross(direction, edge2);
+    p.SetCross(kDir, edge2);
     const float det = edge1.Dot(p);
 
     if (det >= 1.0e-5f) {
-        offset = origin;
+        offset = kOrigin;
         offset -= kV1;
-        u = offset.Dot(p);
-        if (u < 0.0f || u > det)
+        s = offset.Dot(p);
+        if (s < 0.0f || s > det)
             return false;
         q.SetCross(offset, edge1);
-        v = direction.Dot(q);
-        if (v < 0.0f || u + v > det)
+        t = kDir.Dot(q);
+        if (t < 0.0f || s + t > det)
             return false;
-        distance = edge2.Dot(q);
-        if (distance < 0.0f)
+        r = edge2.Dot(q);
+        if (r < 0.0f)
             return false;
-    } else if (det <= -1.0e-5f && !frontOnly) {
-        offset = origin;
+    } else if (det <= -1.0e-5f && !bCull) {
+        offset = kOrigin;
         offset -= kV1;
-        u = offset.Dot(p);
-        if (u > 0.0f || u < det)
+        s = offset.Dot(p);
+        if (s > 0.0f || s < det)
             return false;
         q.SetCross(offset, edge1);
-        v = direction.Dot(q);
-        if (v > 0.0f || u + v < det)
+        t = kDir.Dot(q);
+        if (t > 0.0f || s + t < det)
             return false;
-        distance = edge2.Dot(q);
-        if (distance > 0.0f)
+        r = edge2.Dot(q);
+        if (r > 0.0f)
             return false;
     } else {
         return false;
     }
 
     const float invDet = 1.0f / det;
-    u *= invDet;
-    v *= invDet;
-    distance *= invDet;
-    hit = direction;
-    const float scale = distance;
-    hit.x *= scale;
-    hit.y *= scale;
-    hit.z *= scale;
-    hit.x += origin.x;
-    hit.y += origin.y;
-    hit.z += origin.z;
+    s *= invDet;
+    t *= invDet;
+    r *= invDet;
+    kIntersect = kDir;
+    const float scale = r;
+    kIntersect.x *= scale;
+    kIntersect.y *= scale;
+    kIntersect.z *= scale;
+    kIntersect.x += kOrigin.x;
+    kIntersect.y += kOrigin.y;
+    kIntersect.z += kOrigin.z;
     return true;
 }

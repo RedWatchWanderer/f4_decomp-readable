@@ -27,9 +27,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbEvaluateHandleModifier(Object* apArg1)
+void cleanupLoadedObjecthkbEvaluateHandleModifier(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkbEvaluateHandleModifier
 
@@ -39,9 +39,9 @@ void hkbEvaluateHandleModifier_ctor_hkFinishLoadedObjectFlag(void* buffer, uint3
 
 void* getVtablehkbEvaluateHandleModifier()
 {
-    uint8_t buffer[0xF0];
-    hkbEvaluateHandleModifier_ctor_hkFinishLoadedObjectFlag(buffer, 0);
-    return *(void**)buffer;
+    uint8_t u[0xF0];
+    hkbEvaluateHandleModifier_ctor_hkFinishLoadedObjectFlag(u, 0);
+    return *(void**)u;
 }
 }   // namespace ns_getVtablehkbEvaluateHandleModifier
 

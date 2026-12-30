@@ -28,10 +28,10 @@ namespace ns_PipboyMenu_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool PipboyMenu_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
+bool PipboyMenu_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_PipboyMenu_lambda_3917b636_operator_call
@@ -43,10 +43,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool PipboyMenu_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool PipboyMenu_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -257,8 +257,8 @@ void* BSScaleformManager_LoadMovie(void*, void*, void*, const char*, const char*
 
 void* PipboyMenu_ctor(PipboyMenu* apThis, void* unusedArg2)
 {
-    StackObj50 tmp3;
-    StackObj50 tmp2;
+    StackObj50 PipboyRenderArea;
+    StackObj50 PipboyRenderAreaPowerArmor;
     void* tmp5;
     GameMenuBase_ctor(apThis);
     apThis->m0 = PipboyMenu_vftable_SWFToCodeFunctionHandler;
@@ -311,15 +311,15 @@ void* PipboyMenu_ctor(PipboyMenu* apThis, void* unusedArg2)
     BSTEventSource_MenuOpenCloseEvent_RegisterSink(&BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->m18, &apThis->me0);
     BSTEventSource_IdleInputEvent_RegisterSink(&BSTSingletonSDMBase_pinstanceS_BSIdleInputWatcher->m20, &apThis->me8);
     BSTSingletonSDMBase_pinstanceS_MenuCursor->m4c = fGamepadCursorSpeedPipboy_G_uValue_str;
-    tmp3.m0 = 0.0375f;
-    tmp3.m4 = 0.9625f;
-    tmp3.m8 = 0.0f;
-    tmp3.mc = 1.0f;
-    tmp2.m0 = 0.0f;
-    tmp2.m4 = 1.0f;
-    tmp2.m8 = 0.15f;
-    tmp2.mc = 0.85f;
-    PipboyManager_AddMenuToPipboy(BSTSingletonSDMBase_pinstanceS_PipboyManager, apThis, &tmp3, &tmp2);
+    PipboyRenderArea.m0 = 0.0375f;
+    PipboyRenderArea.m4 = 0.9625f;
+    PipboyRenderArea.m8 = 0.0f;
+    PipboyRenderArea.mc = 1.0f;
+    PipboyRenderAreaPowerArmor.m0 = 0.0f;
+    PipboyRenderAreaPowerArmor.m4 = 1.0f;
+    PipboyRenderAreaPowerArmor.m8 = 0.15f;
+    PipboyRenderAreaPowerArmor.mc = 0.85f;
+    PipboyManager_AddMenuToPipboy(BSTSingletonSDMBase_pinstanceS_PipboyManager, apThis, &PipboyRenderArea, &PipboyRenderAreaPowerArmor);
     PipboyDataManager_RegisterSink(BSTSingletonSDMBase_pinstanceS_PipboyDataManager, &apThis->m240, 9);
     apThis->PerformFastTravelCheck = !TESObjectREFR_GetInterior(pPlayer_2) && PlayerCharacter_GetDifficultyLevel(pPlayer_2) != 6;
     uint32_t tmp4;
@@ -595,8 +595,8 @@ public:
 // src: PC_PDB_2019 0x140b93c80
 void PipboyMenu::AdvanceMovie(float afTimeDelta, unsigned __int64 auiTime)
 {
-    NiPoint2 rotation(fPipboyItemRotateSpeed.uValue.f * appTimer_fDelta, 0.0f);
-    BSTSingletonSDMBase_pinstanceS_PipboyManager->inv3DModelManager.RotateModel(rotation);
+    NiPoint2 point(fPipboyItemRotateSpeed.uValue.f * appTimer_fDelta, 0.0f);
+    BSTSingletonSDMBase_pinstanceS_PipboyManager->inv3DModelManager.RotateModel(point);
     MapMenuObj.CheckForMapTexturesLoaded();
     IMenu::AdvanceMovie(afTimeDelta, auiTime);
 }
@@ -1156,7 +1156,7 @@ struct Vtbl {
     void (*fn30)(void*, void*);
 };
 
-extern "C" void PipboyMenu_HandleEvent(PipboyMenu* self, void* arg)
+extern "C" void PipboyMenu_HandleEvent(PipboyMenu* self, void* apEvent)
 {
     uint8_t* obj = reinterpret_cast<uint8_t*>(BSTSingletonSDMBase_pinstanceS_PipboyManager);
     Vtbl* vtbl = *reinterpret_cast<Vtbl**>(obj + 8);
@@ -1165,7 +1165,7 @@ extern "C" void PipboyMenu_HandleEvent(PipboyMenu* self, void* arg)
     }
     uint8_t* obj2 = reinterpret_cast<uint8_t*>(BSTSingletonSDMBase_pinstanceS_PipboyManager);
     Vtbl* vtbl2 = *reinterpret_cast<Vtbl**>(obj2 + 8);
-    vtbl2->fn30(obj2 + 8, arg);
+    vtbl2->fn30(obj2 + 8, apEvent);
 }
 }   // namespace ns_PipboyMenu_HandleEvent_MouseMoveEvent
 
@@ -1229,9 +1229,9 @@ public:
     int ProcessEvent(const bool& state);
 };
 
-int PipboyMenu::ProcessEvent(const bool& state)
+int PipboyMenu::ProcessEvent(const bool& arEvent)
 {
-    if (state) {
+    if (arEvent) {
         PlayerControls_DoAction(BSTSingletonSDMBase_pinstanceS_PlayerControls, 53, 2);
     } else {
         PlayerControls_DoAction(BSTSingletonSDMBase_pinstanceS_PlayerControls, 70, 2);
@@ -1738,10 +1738,10 @@ public:
 };
 
 // src: PC_PDB_2019 0x140b95b10
-void PipboyMenu::OnLeavePage(uint32_t page)
+void PipboyMenu::OnLeavePage(uint32_t aPage)
 {
-    ProcessTutorialEvent(page);
-    switch (page) {
+    ProcessTutorialEvent(aPage);
+    switch (aPage) {
     case 0:
         PipboyDataManager_UnregisterSink(BSTSingletonSDMBase_pinstanceS_PipboyDataManager, &statsMenu, 0);
         PipboyDataManager_UnregisterSink(BSTSingletonSDMBase_pinstanceS_PipboyDataManager, &specialMenu, 1);
@@ -2242,7 +2242,7 @@ extern void BSFixedString_ctor_2(EventString*, const EventString*);
 extern void BSFixedString_dtor(EventString*);
 extern void BSTEventSource_TutorialEvent_Notify(PageEventSource*, const PageEvent*);
 
-void ProcessTutorialEvent(unsigned tab)
+void ProcessTutorialEvent(unsigned auiPageLeft)
 {
     if (!PipboyTutorialEventMap_at_8.size()) {
         PipboyTutorialEventMap_at_8.insert(0x000, "OnEnterPipBoyStatusPage");
@@ -2263,9 +2263,9 @@ void ProcessTutorialEvent(unsigned tab)
         EventString name;
         PageEvent event;
         EventString* acquired;
-        if (tab < 5) {
+        if (auiPageLeft < 5) {
             if (!PipboyTutorialEventMap_at_8.find(
-                    static_cast<unsigned short>((static_cast<unsigned char>(tab) << 8) | 0xff),
+                    static_cast<unsigned short>((static_cast<unsigned char>(auiPageLeft) << 8) | 0xff),
                     eventName))
                 return;
             acquired = BSFixedString_ctor_char(&name, eventName);
@@ -2298,10 +2298,10 @@ extern "C" void PipboyDataManager_Clear(void* self);
 extern "C" void PipboyDataManager_Populate(void* self, uint8_t flag);
 extern "C" void PipboyInventoryMenu_ClearStoredSelections();
 
-extern "C" void nsPipboyMenu_ResetPipboyState(bool flag)
+extern "C" void nsPipboyMenu_ResetPipboyState(bool abNewGame)
 {
     PipboyDataManager_Clear(BSTSingletonSDMBase_pinstanceS_PipboyDataManager);
-    PipboyDataManager_Populate(BSTSingletonSDMBase_pinstanceS_PipboyDataManager, flag);
+    PipboyDataManager_Populate(BSTSingletonSDMBase_pinstanceS_PipboyDataManager, abNewGame);
     CurrPage = 0;
     StoredTabs = 0;
     StoredTabs_2 = 0;
@@ -2345,19 +2345,19 @@ void* BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitiv
 void* TESObjectREFR_GetMapMarkerData(void*);
 void* TravelMarkerStateChange_NotifyOfChange(void*, void*, int, int);
 
-int PipboyMenu_lambda_08aa2a5f_operator_call(Object* apArg1, void* apArg2)
+int PipboyMenu_lambda_08aa2a5f_operator_call(Object* apArg1, void* aMapMarker)
 {
-    void* tmp;
-    tmp = 0;
-    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(apArg2, &tmp);
-    void* value8 = tmp;
-    if (tmp != 0)
+    void* spref;
+    spref = 0;
+    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(aMapMarker, &spref);
+    void* value8 = spref;
+    if (spref != 0)
     {
-        Object3* value2 = (Object3*)tmp;
-        void* result2 = TESObjectREFR_GetMapMarkerData(tmp);
+        Object3* value2 = (Object3*)spref;
+        void* result2 = TESObjectREFR_GetMapMarkerData(spref);
         if (result2 != 0)
         {
-            TravelMarkerStateChange_NotifyOfChange(apArg2, result2, apArg1->m0->m0, 0);
+            TravelMarkerStateChange_NotifyOfChange(aMapMarker, result2, apArg1->m0->m0, 0);
         }
         Object4* sub = (Object4*)&value2->m20;
         long result4 = _InterlockedExchangeAdd((long*)&sub->m8, -1);
@@ -2376,10 +2376,10 @@ namespace ns_PipboyMenu_lambda_dc7ed4b8_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool PipboyMenu_lambda_dc7ed4b8_operator_call(unsigned int* apValue, void** appObject)
+bool PipboyMenu_lambda_dc7ed4b8_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_PipboyMenu_lambda_dc7ed4b8_operator_call
@@ -2389,10 +2389,10 @@ namespace ns_PipboyMenu_lambda_fc69a33e_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool PipboyMenu_lambda_fc69a33e_operator_call(unsigned int* apValue, void** appObject)
+bool PipboyMenu_lambda_fc69a33e_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_PipboyMenu_lambda_fc69a33e_operator_call
@@ -2402,10 +2402,10 @@ namespace ns_PipboyMenu_lambda_84c130cc_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool PipboyMenu_lambda_84c130cc_operator_call(unsigned int* apValue, void** appObject)
+bool PipboyMenu_lambda_84c130cc_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_PipboyMenu_lambda_84c130cc_operator_call
@@ -2415,10 +2415,10 @@ namespace ns_PipboyMenu_lambda_00bb7fc2_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
-bool PipboyMenu_lambda_00bb7fc2_operator_call(unsigned int* apValue, void** appObject)
+bool PipboyMenu_lambda_00bb7fc2_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_PipboyMenu_lambda_00bb7fc2_operator_call
@@ -2441,10 +2441,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool PipboyMenu_lambda_adf36b61_operator_call(void* context, ManagedObject* const& object)
+bool PipboyMenu_lambda_adf36b61_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -2461,10 +2461,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool PipboyMenu_lambda_adf36b61_helper_func_cdecl(ManagedObject* const& object)
+bool PipboyMenu_lambda_adf36b61_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -2480,9 +2480,9 @@ namespace ns_PipboyMenu_lambda_ee9bf4be_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool PipboyMenu_lambda_ee9bf4be_operator_call(void*, void** handle)
+bool PipboyMenu_lambda_ee9bf4be_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_PipboyMenu_lambda_ee9bf4be_operator_call
@@ -2508,10 +2508,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool PipboyMenu_lambda_75c29e4f_operator_call(void* context, ManagedObject* const& object)
+bool PipboyMenu_lambda_75c29e4f_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -2528,10 +2528,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool PipboyMenu_lambda_75c29e4f_helper_func_cdecl(ManagedObject* const& object)
+bool PipboyMenu_lambda_75c29e4f_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -2547,9 +2547,9 @@ namespace ns_PipboyMenu_lambda_11da5daa_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool PipboyMenu_lambda_11da5daa_operator_call(void*, void** handle)
+bool PipboyMenu_lambda_11da5daa_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
     return true;
 }
 }   // namespace ns_PipboyMenu_lambda_11da5daa_operator_call

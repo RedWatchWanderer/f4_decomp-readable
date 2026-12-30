@@ -88,11 +88,11 @@ struct Arg1
 
 void NiObject_CopyMembers();
 
-void BSMultiBoundShape::CopyMembers(Arg1* apArg1)
+void BSMultiBoundShape::CopyMembers(Arg1* pDest)
 {
 	NiObject_CopyMembers();
 	unsigned int u102 = kCullResult;
-	apArg1->u10 = u102;
+	pDest->u10 = u102;
 }
 }   // namespace ns_BSMultiBoundShape_CopyMembers
 

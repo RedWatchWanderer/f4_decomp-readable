@@ -65,10 +65,10 @@ public:
     };
 };
 
-void BShkbHkxDB::hkxDBData::Load(const void* data, int size)
+void BShkbHkxDB::hkxDBData::Load(const void* apPackfileData, int aiDataSize)
 {
     const hkTypeInfoRegistry* typeRegistry = hkBuiltinTypeRegistry::getInstance().getTypeInfoRegistry();
-    hkResource* resource = hkNativePackfileUtils::load(data, size, typeRegistry);
+    hkResource* resource = hkNativePackfileUtils::load(apPackfileData, aiDataSize, typeRegistry);
     if (resource) {
         hkRootLevelContainer* root = resource->getContents<hkRootLevelContainer>();
         if (root) {

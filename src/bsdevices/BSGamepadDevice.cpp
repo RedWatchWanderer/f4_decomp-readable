@@ -40,17 +40,17 @@ struct BSGamepadDevice
     void BSGamepadDevice_SetDirectionRepeatRates(float lower, float upper, bool primary);
 };
 
-void BSGamepadDevice::BSGamepadDevice_SetDirectionRepeatRates(float lower, float upper, bool primary)
+void BSGamepadDevice::BSGamepadDevice_SetDirectionRepeatRates(float afRepeatShort, float afRepeatLong, bool abLeft)
 {
-    if (primary)
+    if (abLeft)
     {
-        LTDirectionHandler_fShortRepeatRate = lower;
-        LTDirectionHandler_fLongRepeatRate = upper;
+        LTDirectionHandler_fShortRepeatRate = afRepeatShort;
+        LTDirectionHandler_fLongRepeatRate = afRepeatLong;
     }
     else
     {
-        RTDirectionHandler_fShortRepeatRate = lower;
-        RTDirectionHandler_fLongRepeatRate = upper;
+        RTDirectionHandler_fShortRepeatRate = afRepeatShort;
+        RTDirectionHandler_fLongRepeatRate = afRepeatLong;
     }
 }
 }   // namespace ns_BSGamepadDevice_SetDirectionRepeatRates
@@ -82,20 +82,20 @@ namespace ns_BSGamepadDevice_NormalizeThumbstickValue {
 struct GamepadDevice;
 
 // src: reasoned name (converts the raw thumbstick axes to normalized floats)
-void NormalizeThumbstick(GamepadDevice* device, int rawX, int rawY, float* x, float* y)
+void NormalizeThumbstick(GamepadDevice* device, int aiXHardware, int aiYHardware, float* arfXOut, float* arfYOut)
 {
-    float axis = rawX * (1.0f / 32767.0f);
+    float axis = aiXHardware * (1.0f / 32767.0f);
     if (axis > 1.0f)
         axis = 1.0f;
     else if (!(axis >= -1.0f))
         axis = -1.0f;
-    *x = axis;
-    axis = rawY * (1.0f / 32767.0f);
+    *arfXOut = axis;
+    axis = aiYHardware * (1.0f / 32767.0f);
     if (axis > 1.0f)
         axis = 1.0f;
     else if (!(axis >= -1.0f))
         axis = -1.0f;
-    *y = axis;
+    *arfYOut = axis;
 }
 }   // namespace ns_BSGamepadDevice_NormalizeThumbstickValue
 
@@ -110,9 +110,9 @@ float RemapRange(float outMin, float outMax, float inMin, float inMax, float val
 namespace ns_BSGamepadDevice_FLerp01 {
 extern float real_3f800000;
 
-float BSGamepadDevice_FLerp01(float start, float end, float value)
+float BSGamepadDevice_FLerp01(float y1, float y2, float value)
 {
-    float ratio = (value - start) / (end - start);
+    float ratio = (value - y1) / (y2 - y1);
     if (ratio > 0.0f)
     {
         if (ratio >= real_3f800000)
@@ -136,7 +136,7 @@ extern PoolAllocator MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(PoolAllocator* allocator, int* state);
 void MemoryManager_Deallocate(PoolAllocator* allocator, void* block, int flags);
 
-void BSTScatterTableBase_KillTable_BSInputDevice_InputButton(PoolOwner* owner, void (*release)(PoolEntry*, void*), bool freeEntries)
+void BSTScatterTableBase_KillTable_BSInputDevice_InputButton(PoolOwner* owner, void (*aFunctor)(PoolEntry*, void*), bool abFreeMemory)
 {
     PoolEntry* entry = owner->entries;
     if (entry != 0) {
@@ -144,12 +144,12 @@ void BSTScatterTableBase_KillTable_BSInputDevice_InputButton(PoolOwner* owner, v
         while (remaining != 0) {
             remaining--;
             if (entry->handle != 0) {
-                release(entry, entry->payload);
+                aFunctor(entry, entry->payload);
                 entry->handle = 0;
             }
             entry++;
         }
-        if (freeEntries) {
+        if (abFreeMemory) {
             PoolEntry* block = owner->entries;
             if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -191,7 +191,7 @@ void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 
 // Runs a callback over each occupied slot, optionally frees the storage, then syncs the counters.
-void BSTScatterTableBase_KillTable_BSFixedStringCS_uint(Container* container, void (*callback)(Slot*, void**), bool release)
+void BSTScatterTableBase_KillTable_BSFixedStringCS_uint(Container* container, void (*aFunctor)(Slot*, void**), bool abFreeMemory)
 {
     Slot* slot = container->data;
     if (slot) {
@@ -200,14 +200,14 @@ void BSTScatterTableBase_KillTable_BSFixedStringCS_uint(Container* container, vo
             do {
                 --remaining;
                 if (slot->field_10) {
-                    callback(slot, &slot->field_08);
+                    aFunctor(slot, &slot->field_08);
                     slot->field_10 = 0;
                     BSFixedStringCS_dtor(slot);
                 }
                 ++slot;
             } while (remaining != 0);
         }
-        if (release) {
+        if (abFreeMemory) {
             void* memory = container->data;
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -542,12 +542,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_BSFixedStringCS_uint(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_BSFixedStringCS_uint(void*, void* apBlock)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSFixedStringCS_uint
 

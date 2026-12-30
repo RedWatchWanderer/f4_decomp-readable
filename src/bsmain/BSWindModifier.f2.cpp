@@ -12,10 +12,10 @@
 
 
 
-bool BSWindModifier::IsEqual(NiObject* pkObject)
+bool BSWindModifier::IsEqual(NiObject* apObject)
 {
-    bool bResult = NiPSysModifier::IsEqual(pkObject);
+    bool bResult = NiPSysModifier::IsEqual(apObject);
     if (bResult)
-        bResult = fStrength == static_cast<BSWindModifier*>(pkObject)->fStrength;
+        bResult = fStrength == static_cast<BSWindModifier*>(apObject)->fStrength;
     return bResult;
 }

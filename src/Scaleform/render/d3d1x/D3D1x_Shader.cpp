@@ -93,7 +93,7 @@ struct KeyData;
 int64_t Scaleform_HashSetBase_findIndexCore_SourceFormatHash_ResultFormat_NodeRef(void** containerPtr, KeyData** keyPtr, uint64_t index);
 extern void Scaleform_HashSetBase_add_HashNode_Render_SourceFormatHash_D3D1x_Shader_2(Map* map, void* context, Source* source, uint64_t hash);
 
-void Scaleform_HashSetBase_Set_SourceFormatHash(Map* map, void* context, Source* source, Tag)
+void Scaleform_HashSetBase_Set_SourceFormatHash(Map* map, void* pmemAddr, Source* source, Tag)
 {
     uint64_t index = 16;
     SourceFormatHash* key = (&source->key)[0];
@@ -115,7 +115,7 @@ void Scaleform_HashSetBase_Set_SourceFormatHash(Map* map, void* context, Source*
             return;
         }
     }
-    Scaleform_HashSetBase_add_HashNode_Render_SourceFormatHash_D3D1x_Shader_2(map, context, source, hash);
+    Scaleform_HashSetBase_add_HashNode_Render_SourceFormatHash_D3D1x_Shader_2(map, pmemAddr, source, hash);
 }
 }   // namespace ns_Scaleform_HashSetBase_Set_SourceFormatHash
 
@@ -155,40 +155,40 @@ struct HashTable {
 
 void Scaleform_HashSetBase_CheckExpand_SourceFormatHash(HashTable* table);
 
-void Scaleform_HashSetBase_add_HashNode_Render_SourceFormatHash_D3D1x_Shader(HashTable* table, void* unused, const HashValue* value, uint64_t index)
+void Scaleform_HashSetBase_add_HashNode_Render_SourceFormatHash_D3D1x_Shader(HashTable* table, void* pmemAddr, const HashValue* value, uint64_t hashValue)
 {
     Scaleform_HashSetBase_CheckExpand_SourceFormatHash(table);
-    index &= table->storage->mask;
+    hashValue &= table->storage->mask;
     table->storage->count++;
     HashStorage* storage = table->storage;
-    int64_t next = storage->entries[index].next;
-    HashEntry* entry = &storage->entries[index];
+    int64_t next = storage->entries[hashValue].next;
+    HashEntry* entry = &storage->entries[hashValue];
     if (next == -2) {
         entry->next = -1;
         entry->value = *value;
-        entry->key = index;
+        entry->key = hashValue;
     } else {
         uint64_t mask = storage->mask;
-        uint64_t freeIndex = index;
+        uint64_t freeIndex = hashValue;
         do {
             freeIndex = (freeIndex + 1) & mask;
         } while (storage->entries[freeIndex].next != -2);
         HashEntry* freeEntry = &storage->entries[freeIndex];
-        if (entry->key == index) {
+        if (entry->key == hashValue) {
             new (freeEntry) HashEntry(next, *entry);
             entry->value = *value;
             entry->next = freeIndex;
-            entry->key = index;
+            entry->key = hashValue;
         } else {
             HashEntry* previous = &storage->entries[entry->key];
-            while (previous->next != index) {
+            while (previous->next != hashValue) {
                 previous = &storage->entries[previous->next];
             }
             new (freeEntry) HashEntry(next, *entry);
             previous->next = freeIndex;
             entry->value = *value;
             entry->next = -1;
-            entry->key = index;
+            entry->key = hashValue;
         }
     }
 }
@@ -252,42 +252,42 @@ struct ChainTable
 
 void Scaleform_HashSetBase_setRawCapacity_SourceFormatHash(ChainTable* map, void* context, uint64_t size);
 
-void Scaleform_HashSetBase_add_HashNode_Render_SourceFormatHash_D3D1x_Shader_2(ChainTable* map, void* context, const InsertArgs* args, uint64_t hash)
+void Scaleform_HashSetBase_add_HashNode_Render_SourceFormatHash_D3D1x_Shader_2(ChainTable* map, void* pmemAddr, const InsertArgs* key, uint64_t hashValue)
 {
     SlotTable* t = map->table;
     if (!t)
-        Scaleform_HashSetBase_setRawCapacity_SourceFormatHash(map, context, 8);
+        Scaleform_HashSetBase_setRawCapacity_SourceFormatHash(map, pmemAddr, 8);
     else if (t->count * 5 > t->mask * 4 + 4)
-        Scaleform_HashSetBase_setRawCapacity_SourceFormatHash(map, context, t->mask * 2 + 2);
+        Scaleform_HashSetBase_setRawCapacity_SourceFormatHash(map, pmemAddr, t->mask * 2 + 2);
 
-    hash &= map->table->mask;
+    hashValue &= map->table->mask;
     map->table->count++;
     t = map->table;
-    Slot* s = &t->slots[hash];
+    Slot* s = &t->slots[hashValue];
     int64_t next = s->next;
     if (next == -2) {
         s->next = -1;
-        s->data.Set(args);
+        s->data.Set(key);
 
     } else {
-        uint64_t free = hash;
+        uint64_t free = hashValue;
         do
             free = (free + 1) & t->mask;
         while (t->slots[free].next != -2);
         Slot* target = &t->slots[free];
-        if (s->home == hash) {
+        if (s->home == hashValue) {
             if (target) {
                 target->next = next;
                 target->home = s->home;
                 target->data = s->data;
 
             }
-            s->data.Set(args);
+            s->data.Set(key);
 
             s->next = free;
         } else {
             Slot* prev = &t->slots[s->home];
-            while (prev->next != (int64_t)hash)
+            while (prev->next != (int64_t)hashValue)
                 prev = &t->slots[prev->next];
             if (target) {
                 target->next = next;
@@ -296,12 +296,12 @@ void Scaleform_HashSetBase_add_HashNode_Render_SourceFormatHash_D3D1x_Shader_2(C
 
             }
             prev->next = free;
-            s->data.Set(args);
+            s->data.Set(key);
 
             s->next = -1;
         }
     }
-    s->home = hash;
+    s->home = hashValue;
 }
 }   // namespace ns_Scaleform_HashSetBase_add_HashNode_Render_SourceFormatHash_D3D1x_Shader_2
 
@@ -420,17 +420,17 @@ struct Node {
     uint64_t unk30;
 };
 
-int64_t Scaleform_HashSetBase_findIndexCore_SourceFormatHash_ResultFormat_NodeRef(void** containerPtr, KeyData** keyPtr, uint64_t index)
+int64_t Scaleform_HashSetBase_findIndexCore_SourceFormatHash_ResultFormat_NodeRef(void** containerPtr, KeyData** keyPtr, uint64_t hashValue)
 {
     Node* nodes = (Node*)*containerPtr;
-    int64_t result = index;
+    int64_t result = hashValue;
 
     Node* node = (Node*)((uint8_t*)nodes + result * 0x38 + 0x10);
-    if (node->next != -2 && node->key == index)
+    if (node->next != -2 && node->key == hashValue)
     {
         for (;;)
         {
-            if (node->key == index)
+            if (node->key == hashValue)
             {
                 KeyData* key = *keyPtr;
                 if (key->unk00 == node->unk10 &&
@@ -565,14 +565,14 @@ struct Arg1
 	unsigned __int64 u20;
 };
 
-Object* Scaleform_HashsetCachedNodeEntry_ctor_Render_SourceFormatHash_ResultFormat_int64(Object* apThis, Arg1* apArg1, unsigned __int64 auiArg2)
+Object* Scaleform_HashsetCachedNodeEntry_ctor_Render_SourceFormatHash_ResultFormat_int64(Object* apThis, Arg1* key, unsigned __int64 next)
 {
-	apThis->u0 = auiArg2;
-	apThis->u10 = apArg1->u0;
-	apThis->u18 = apArg1->u8;
-	apThis->u20 = apArg1->u10;
-	apThis->u28 = apArg1->u18;
-	apThis->u30 = apArg1->u20;
+	apThis->u0 = next;
+	apThis->u10 = key->u0;
+	apThis->u18 = key->u8;
+	apThis->u20 = key->u10;
+	apThis->u28 = key->u18;
+	apThis->u30 = key->u20;
 	return apThis;
 }
 }   // namespace ns_Scaleform_HashsetCachedNodeEntry_ctor_HashNode_Render_SourceFormatHash_ResultFormat_FixedSizeHash_int64
@@ -639,15 +639,15 @@ struct Object
 	unsigned __int64 u30;
 };
 
-Object* Scaleform_HashsetCachedNodeEntry_ctor_Render_SourceFormatHash_ResultFormat_FixedSizeHash(Object* apThis, Arg1* apArg1)
+Object* Scaleform_HashsetCachedNodeEntry_ctor_Render_SourceFormatHash_ResultFormat_FixedSizeHash(Object* apThis, Arg1* e)
 {
-	apThis->u0 = apArg1->u0;
-	apThis->u8 = apArg1->u8;
-	apThis->u10 = apArg1->u10;
-	apThis->u18 = apArg1->u18;
-	apThis->u20 = apArg1->u20;
-	apThis->u28 = apArg1->u28;
-	apThis->u30 = apArg1->u30;
+	apThis->u0 = e->u0;
+	apThis->u8 = e->u8;
+	apThis->u10 = e->u10;
+	apThis->u18 = e->u18;
+	apThis->u20 = e->u20;
+	apThis->u28 = e->u28;
+	apThis->u30 = e->u30;
 	return apThis;
 }
 }   // namespace ns_Scaleform_HashsetCachedNodeEntry_ctor_D3D1x_Shader
@@ -696,11 +696,11 @@ struct ID3D11InputLayout
 };
 
 
-ObjectSlot* Scaleform_Ptr_ID3D11InputLayout_ctor(ObjectSlot* slot, ID3D11InputLayout* object)
+ObjectSlot* Scaleform_Ptr_ID3D11InputLayout_ctor(ObjectSlot* slot, ID3D11InputLayout* pobj)
 {
-    if (object)
-        object->AddRef();
-    slot->object = object;
+    if (pobj)
+        pobj->AddRef();
+    slot->object = pobj;
     return slot;
 }
 }   // namespace ns_Scaleform_Ptr_ID3D11InputLayout_ctor
@@ -714,11 +714,11 @@ struct ID3D11VertexShader
 };
 
 
-ObjectSlot* Scaleform_Ptr_ID3D11VertexShader_ctor(ObjectSlot* slot, ID3D11VertexShader* object)
+ObjectSlot* Scaleform_Ptr_ID3D11VertexShader_ctor(ObjectSlot* slot, ID3D11VertexShader* pobj)
 {
-    if (object)
-        object->AddRef();
-    slot->object = object;
+    if (pobj)
+        pobj->AddRef();
+    slot->object = pobj;
     return slot;
 }
 }   // namespace ns_Scaleform_Ptr_ID3D11VertexShader_ctor
@@ -753,14 +753,14 @@ struct ObjectSlot
     ManagedObject* object;
 };
 
-ObjectSlot* Scaleform_Ptr_ID3D11InputLayout_operator_assign(ObjectSlot* slot, ManagedObject* object)
+ObjectSlot* Scaleform_Ptr_ID3D11InputLayout_operator_assign(ObjectSlot* slot, ManagedObject* psrc)
 {
-    if (object)
-        object->unknown008();
+    if (psrc)
+        psrc->unknown008();
     ManagedObject* previous = slot->object;
     if (previous)
         previous->unknown010();
-    slot->object = object;
+    slot->object = psrc;
     return slot;
 }
 }   // namespace ns_Scaleform_Ptr_ID3D11InputLayout_operator_assign
@@ -779,14 +779,14 @@ struct ObjectSlot
     ManagedObject* object;
 };
 
-ObjectSlot* Scaleform_Ptr_ID3D11PixelShader_operator_assign(ObjectSlot* slot, ManagedObject* object)
+ObjectSlot* Scaleform_Ptr_ID3D11PixelShader_operator_assign(ObjectSlot* slot, ManagedObject* psrc)
 {
-    if (object)
-        object->unknown008();
+    if (psrc)
+        psrc->unknown008();
     ManagedObject* previous = slot->object;
     if (previous)
         previous->unknown010();
-    slot->object = object;
+    slot->object = psrc;
     return slot;
 }
 }   // namespace ns_Scaleform_Ptr_ID3D11PixelShader_operator_assign
@@ -805,14 +805,14 @@ struct ObjectSlot
     ManagedObject* object;
 };
 
-ObjectSlot* Scaleform_Ptr_ID3D11VertexShader_operator_assign(ObjectSlot* slot, ManagedObject* object)
+ObjectSlot* Scaleform_Ptr_ID3D11VertexShader_operator_assign(ObjectSlot* slot, ManagedObject* psrc)
 {
-    if (object)
-        object->unknown008();
+    if (psrc)
+        psrc->unknown008();
     ManagedObject* previous = slot->object;
     if (previous)
         previous->unknown010();
-    slot->object = object;
+    slot->object = psrc;
     return slot;
 }
 }   // namespace ns_Scaleform_Ptr_ID3D11VertexShader_operator_assign
@@ -830,11 +830,11 @@ struct ObjectPtr {
 };
 
 // Releases the current object and takes the new one.
-ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_SystemVertexFormat_operator_assign_D3D1x_Shader(Object* other)
+ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_SystemVertexFormat_operator_assign_D3D1x_Shader(Object* src)
 {
     if (object)
         Scaleform_RefCountImpl_Release(object);
-    object = other;
+    object = src;
     return this;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_SystemVertexFormat_operator_assign_D3D1x_Shader
@@ -1206,19 +1206,19 @@ struct Container
 
 void Scaleform_HashSetBase_setRawCapacity_SourceFormatHash(Container* object, void* context, uint64_t size);
 
-void Scaleform_HashSetBase_CheckExpand_SourceFormatHash(Container* object, void* context)
+void Scaleform_HashSetBase_CheckExpand_SourceFormatHash(Container* object, void* pmemAddr)
 {
     Data* data = object->data;
     if (data == NULL)
     {
-        Scaleform_HashSetBase_setRawCapacity_SourceFormatHash(object, context, 8);
+        Scaleform_HashSetBase_setRawCapacity_SourceFormatHash(object, pmemAddr, 8);
         return;
     }
     uint64_t capacity = data->capacity;
     uint64_t count = data->count;
     if (count * 5 <= capacity * 4 + 4)
         return;
-    Scaleform_HashSetBase_setRawCapacity_SourceFormatHash(object, context, capacity * 2 + 2);
+    Scaleform_HashSetBase_setRawCapacity_SourceFormatHash(object, pmemAddr, capacity * 2 + 2);
 }
 }   // namespace ns_Scaleform_HashSetBase_CheckExpand_SourceFormatHash
 
@@ -1474,13 +1474,13 @@ struct ShaderConstantRange
     void Finish(bool release);
 };
 
-void ShaderConstantRange::Finish(bool release)
+void ShaderConstantRange::Finish(bool bfragment)
 {
     void* entry = unknown018;
     if (entry != NULL)
     {
         unknown020->unknown38690->Unmap(entry, 0);
-        if (release)
+        if (bfragment)
             unknown020->unknown38690->PSSetConstantBuffers(0, 1, &unknown018);
         else
             unknown020->unknown38690->VSSetConstantBuffers(0, 1, &unknown018);
@@ -1727,19 +1727,19 @@ struct Table
     bool Scaleform_Hash_Get_SourceFormatHash(void* key, ResultFormat* out);
 };
 
-bool Table::Scaleform_Hash_Get_SourceFormatHash(void* key, ResultFormat* out)
+bool Table::Scaleform_Hash_Get_SourceFormatHash(void* key, ResultFormat* pvalue)
 {
-    int64_t index = Scaleform_HashSetBase_findIndexAlt_SourceFormatHash(key, out);
+    int64_t index = Scaleform_HashSetBase_findIndexAlt_SourceFormatHash(key, pvalue);
     if (index >= 0)
     {
         Entry* entry = (Entry*)(data + 0x20 + index * sizeof(Entry));
         if (entry)
         {
-            if (out)
+            if (pvalue)
             {
-                out->single = entry->first;
-                out->batch = entry->second;
-                out->instanced = entry->third;
+                pvalue->single = entry->first;
+                pvalue->batch = entry->second;
+                pvalue->instanced = entry->third;
             }
             return true;
         }
@@ -1834,7 +1834,7 @@ namespace Scaleform
 
         // src: PC_PDB_2019 0x14233b8f0
         template <class ShaderDesc, class VShaderDesc, class Uniform, class ShaderInterface, class NativeTexture>
-        const VertexFormat* StaticShaderManager<ShaderDesc, VShaderDesc, Uniform, ShaderInterface, NativeTexture>::GetVertexFormat(VertexElement* pelements, unsigned count, unsigned size, unsigned align)
+        const VertexFormat* StaticShaderManager<ShaderDesc, VShaderDesc, Uniform, ShaderInterface, NativeTexture>::GetVertexFormat(VertexElement* pelements, unsigned count, unsigned size, unsigned alignment)
         {
             VertexElement* pkeys = pelements;
             VertexFormat* pformat = VFormats.Find(pkeys, count);
@@ -1844,7 +1844,7 @@ namespace Scaleform
             if (!pformat)
                 return 0;
             VertexFormat* __restrict pf = pformat;
-            pf->Size = (size + align - 1) & ~(align - 1);
+            pf->Size = (size + alignment - 1) & ~(alignment - 1);
             pf->pElements = pelements;
             return pformat;
         }
@@ -2135,9 +2135,9 @@ bool Scaleform_Render_D3D1x_ShaderDesc_IsShaderVersionSupported(uint32_t level);
 bool Scaleform_Render_D3D1x_VertexShader_Init(VertexShader* shader, ID3D11Device* device, const ShaderDesc* desc);
 bool Scaleform_Render_D3D1x_FragShader_Init(FragShader* shader, ID3D11Device* device, const ShaderDesc* desc);
 
-bool ShaderManager::Initialize(HAL* hal)
+bool ShaderManager::Initialize(HAL* phal)
 {
-    ID3D11Device* device = hal->device;
+    ID3D11Device* device = phal->device;
     if (device)
         device->AddRef();
 
@@ -2504,22 +2504,22 @@ extern "C" int Scaleform_Render_D3D1x_FragShaderDesc_GetShaderIndex(uint32_t ind
 extern "C" void* Scaleform_Render_D3D1x_SysVertexFormat_ctor(void* allocator, void* source, VertexFormat* thing, void* value);
 extern "C" void Scaleform_RefCountImpl_Release(void* ptr);
 
-bool ShaderInterface::SetStaticShader(uint32_t index, VertexFormat* thing)
+bool ShaderInterface::SetStaticShader(uint32_t shader, VertexFormat* pformat)
 {
     HAL* state = pHal;
-    CurShaders_pVFormat = thing;
+    CurShaders_pVFormat = pformat;
 
-    int first = Scaleform_Render_D3D1x_VertexShaderDesc_GetShaderIndex(index, state->SManager_ShaderModel);
+    int first = Scaleform_Render_D3D1x_VertexShaderDesc_GetShaderIndex(shader, state->SManager_ShaderModel);
     VertexShader* elem1 = &state->arr28710[first];
     CurShaders_pVS = elem1;
     CurShaders_pVDesc = elem1->pDesc;
 
-    int second = Scaleform_Render_D3D1x_FragShaderDesc_GetShaderIndex(index, state->SManager_ShaderModel);
+    int second = Scaleform_Render_D3D1x_FragShaderDesc_GetShaderIndex(shader, state->SManager_ShaderModel);
     FragShader* elem2 = &pHal->arr390[second];
     CurShaders_pFS = elem2;
     CurShaders_pFDesc = elem2->pDesc;
 
-    if (thing != 0 && thing->pSysFormat == 0)
+    if (pformat != 0 && pformat->pSysFormat == 0)
     {
         Allocator* allocator = Scaleform_Memory_pGlobalHeap;
         void* block = allocator->unk50(0x120, 0);
@@ -2528,16 +2528,16 @@ bool ShaderInterface::SetStaticShader(uint32_t index, VertexFormat* thing)
         {
             HAL* currentState = pHal;
             void* src = currentState->pDevice;
-            newValue = Scaleform_Render_D3D1x_SysVertexFormat_ctor(block, src, thing, CurShaders_pVS->pDesc);
+            newValue = Scaleform_Render_D3D1x_SysVertexFormat_ctor(block, src, pformat, CurShaders_pVS->pDesc);
         }
         else
         {
             newValue = 0;
         }
-        void* oldValue = thing->pSysFormat;
+        void* oldValue = pformat->pSysFormat;
         if (oldValue != 0)
             Scaleform_RefCountImpl_Release(oldValue);
-        thing->pSysFormat = newValue;
+        pformat->pSysFormat = newValue;
     }
 
     struct E1R { VertexShader* p; } e1 = { CurShaders_pVS };
@@ -2592,9 +2592,9 @@ struct Type3_20
 	short a0[1];
 };
 
-void Scaleform_Render_D3D1x_ShaderInterface_SetTexture(Object* apThis, void*, unsigned int auiArg2, Arg3* apArg3, unsigned __int64 auiArg4, unsigned int auiArg5)
+void Scaleform_Render_D3D1x_ShaderInterface_SetTexture(Object* apThis, void*, unsigned int var, Arg3* ptexture, unsigned __int64 fm, unsigned int index)
 {
-	apArg3->V12(apThis->p1168->p20->a0[(unsigned __int64)((unsigned int)auiArg2) * 5] + (unsigned int)auiArg5, auiArg4);
+	ptexture->V12(apThis->p1168->p20->a0[(unsigned __int64)((unsigned int)var) * 5] + (unsigned int)index, fm);
 }
 }   // namespace ns_Scaleform_Render_D3D1x_ShaderInterface_SetTexture
 
@@ -2890,7 +2890,7 @@ extern void Scaleform_HashSetBase_Clear_SourceFormatHash(HashSetBase* self);
 extern void Scaleform_HashSetBase_add_HashNode_Render_SourceFormatHash_D3D1x_Shader(HashSetBase* self, void* pmemAddr, const Val& key, uintptr_t hashValue);
 
 // src: PC_PDB_2019 0x14233ca40
-void HashSetBase::setRawCapacity(void* pmemAddr, uintptr_t newSize) {
+void HashSetBase::setRawCapacity(void* pheapAddr, uintptr_t newSize) {
     if (newSize == 0) {
         Scaleform_HashSetBase_Clear_SourceFormatHash(this);
         return;
@@ -2905,7 +2905,7 @@ void HashSetBase::setRawCapacity(void* pmemAddr, uintptr_t newSize) {
     newHash.pTable = 0;
     AllocInfo info;
     info.StatId = 2u;
-    newHash.pTable = (TableType*)Scaleform_Memory_pGlobalHeap->AllocAutoHeap(pmemAddr, sizeof(TableType) + sizeof(Entry) * newSize, &info);
+    newHash.pTable = (TableType*)Scaleform_Memory_pGlobalHeap->AllocAutoHeap(pheapAddr, sizeof(TableType) + sizeof(Entry) * newSize, &info);
     newHash.pTable->EntryCount = 0;
     newHash.pTable->SizeMask = newSize - 1;
     for (uintptr_t i = 0; i < newSize; ++i) {
@@ -2917,7 +2917,7 @@ void HashSetBase::setRawCapacity(void* pmemAddr, uintptr_t newSize) {
             Entry* e = &E(i);
             if (!e->IsEmpty()) {
                 uintptr_t hashValue = SdbmHash(e->Value.First);
-                Scaleform_HashSetBase_add_HashNode_Render_SourceFormatHash_D3D1x_Shader(&newHash, pmemAddr, e->Value, hashValue);
+                Scaleform_HashSetBase_add_HashNode_Render_SourceFormatHash_D3D1x_Shader(&newHash, pheapAddr, e->Value, hashValue);
                 e->Clear();
             }
         }

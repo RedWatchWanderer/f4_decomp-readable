@@ -24,14 +24,14 @@ public:
 };
 
 // Constructs an empty array and reserves room for count items.
-HkRefPtrHkbBehaviorGraphScrapArray* HkRefPtrHkbBehaviorGraphScrapArray::BSScrapArray(uint32_t count)
+HkRefPtrHkbBehaviorGraphScrapArray* HkRefPtrHkbBehaviorGraphScrapArray::BSScrapArray(uint32_t auiReserveSize)
 {
     heap = nullptr;
     data = nullptr;
     capacity = 0;
     BSTArrayBase_ctor(this);
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_InitialReserve(this, functor, count, 8  /* sizeof(hkRefPtr<hkbBehaviorGraph>) */);
+    BSTArrayBase_InitialReserve(this, functor, auiReserveSize, 8  /* sizeof(hkRefPtr<hkbBehaviorGraph>) */);
     return this;
 }
 }   // namespace ns_BSScrapArray_hkRefPtr_hkbBehaviorGraph_ctor
@@ -53,14 +53,14 @@ public:
 };
 
 // Constructs an empty array and reserves room for count items.
-HkRefPtrHkbBehaviorGraphScrapBSTArray* HkRefPtrHkbBehaviorGraphScrapBSTArray::BSTArray(uint32_t count)
+HkRefPtrHkbBehaviorGraphScrapBSTArray* HkRefPtrHkbBehaviorGraphScrapBSTArray::BSTArray(uint32_t aiReserveSize)
 {
     heap = nullptr;
     data = nullptr;
     capacity = 0;
     BSTArrayBase_ctor(this);
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_InitialReserve(this, functor, count, 8  /* sizeof(hkRefPtr<hkbBehaviorGraph>) */);
+    BSTArrayBase_InitialReserve(this, functor, aiReserveSize, 8  /* sizeof(hkRefPtr<hkbBehaviorGraph>) */);
     return this;
 }
 }   // namespace ns_BSTArray_hkRefPtr_hkbBehaviorGraph_BSScrapArrayAllocator_ctor

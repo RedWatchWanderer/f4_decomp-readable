@@ -1499,13 +1499,13 @@ public:
 };
 
 // src: PC_PDB_2019 0x14050fe60
-bool Script::IsImageSpaceActiveFunction(const SCRIPT_PARAMETER* parameters, const char* compiled, TESObjectREFR* ref, TESObjectREFR* container, Script* script, ScriptLocals* locals, float& output, unsigned& offset)
+bool Script::IsImageSpaceActiveFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned& auiOffset)
 {
     float fstrength = 1.0f;
     void* pmod = 0;
-    output = 0.0f;
+    afReturnValue = 0.0f;
 
-    if (!ParseParameters(parameters, compiled, offset, ref, container, script, locals, &pmod, &fstrength))
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pmod, &fstrength))
         return false;
 
     Registry* registry = tes_2;
@@ -1516,7 +1516,7 @@ bool Script::IsImageSpaceActiveFunction(const SCRIPT_PARAMETER* parameters, cons
             if (current.item) {
                 MatchResult* result = current.item->getKey();
                 if (result && result->key == pmod) {
-                    output = 1.0f;
+                    afReturnValue = 1.0f;
                     break;
                 }
             }
@@ -1524,7 +1524,7 @@ bool Script::IsImageSpaceActiveFunction(const SCRIPT_PARAMETER* parameters, cons
         } while (node);
     }
 
-    if (output != 0.0f) BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("ImageSpace is active ");
+    if (afReturnValue != 0.0f) BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("ImageSpace is active ");
     else BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("ImageSpace is not active ");
     return true;
 }

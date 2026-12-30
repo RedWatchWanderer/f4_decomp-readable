@@ -243,14 +243,14 @@ struct hkbBlendingTransitionEffect
 
 extern uint8_t hkbBlendingTransitionEffect_vftable[];
 void hkbTransitionEffect_ctor_hkbNodeType(void*, unsigned int, uint16_t, int) throw();
-void* hkbBlendingTransitionEffect_ctor_float(hkbBlendingTransitionEffect* __restrict apArg1, float apArg2, unsigned short apArg3, int apArg4)
+void* hkbBlendingTransitionEffect_ctor_float(hkbBlendingTransitionEffect* __restrict apArg1, float duration, unsigned short flags, int endMode)
 {
-    hkbTransitionEffect_ctor_hkbNodeType(apArg1, 0x30, apArg3, apArg4);
-    apArg1->m_duration = apArg2;
+    hkbTransitionEffect_ctor_hkbNodeType(apArg1, 0x30, flags, endMode);
+    apArg1->m_duration = duration;
     apArg1->m0 = hkbBlendingTransitionEffect_vftable;
     (&apArg1->m_toGeneratorStartTimeFraction)[0] = 0;
-    apArg1->m_flags = apArg3;
-    (&apArg1->m_endMode)[0] = apArg4;
+    apArg1->m_flags = flags;
+    (&apArg1->m_endMode)[0] = endMode;
     apArg1->m_blendCurve = 0;
     (&apArg1->m_alignmentBone)[0] = 0xffffu;
     apArg1->m_characterPoseAtBeginningOfTransition_m_data = 0;
@@ -306,7 +306,7 @@ struct hkbProjectData
 
 unsigned char hkbTransitionEffect_computeSelfTransitionMode(float, void*, void*);
 
-void hkbBlendingTransitionEffect_activate(hkbBlendingTransitionEffect* apArg1, hkbContext* apArg2)
+void hkbBlendingTransitionEffect_activate(hkbBlendingTransitionEffect* apArg1, hkbContext* context)
 {
     apArg1->m_alignThisFrame = 0x1; apArg1->m_alignmentFinished = 0x0;
     if (1.1920929e-07f > (&apArg1->m_timeRemaining)[0])
@@ -315,9 +315,9 @@ void hkbBlendingTransitionEffect_activate(hkbBlendingTransitionEffect* apArg1, h
         void* value2 = apArg1->m_toGenerator;
         apArg1->m_timeInTransition = 0;
         (*(int*)&apArg1->m_timeRemaining) = value;
-        apArg1->m_toGeneratorSelfTranstitionMode = hkbTransitionEffect_computeSelfTransitionMode(1.1920929e-07f, apArg2, value2);
+        apArg1->m_toGeneratorSelfTranstitionMode = hkbTransitionEffect_computeSelfTransitionMode(1.1920929e-07f, context, value2);
     }
-    apArg1->m_defaultEventMode = apArg2->m_character->m_projectData->m_defaultEventMode;
+    apArg1->m_defaultEventMode = context->m_character->m_projectData->m_defaultEventMode;
 }
 }   // namespace ns_hkbBlendingTransitionEffect_activate
 
@@ -407,22 +407,22 @@ struct hkChildArray : public hkArray<hkbNodeChildInfo> {
     }
 };
 
-void hkbTransitionEffect::getChildren(int flags, hkArray<hkbNodeChildInfo>** outPtr) {
+void hkbTransitionEffect::getChildren(int flags, hkArray<hkbNodeChildInfo>** childrenInfo) {
     if ((flags & 1) == 0) {
         return;
     }
 
-    static_cast<hkChildArray*>(*outPtr)->setSizeExact(1);
-    (**outPtr)[0].m_node = m_toGenerator;
-    (**outPtr)[0].m_isSync = (m_selfTransitionMode == 2);
+    static_cast<hkChildArray*>(*childrenInfo)->setSizeExact(1);
+    (**childrenInfo)[0].m_node = m_toGenerator;
+    (**childrenInfo)[0].m_isSync = (m_selfTransitionMode == 2);
 
     if (m_fromGenerator != m_toGenerator) {
-        static_cast<hkChildArray*>(*outPtr)->setSizeExact(2);
-        (**outPtr)[1].m_node = m_fromGenerator;
-        (**outPtr)[1].m_isSync = false;
+        static_cast<hkChildArray*>(*childrenInfo)->setSizeExact(2);
+        (**childrenInfo)[1].m_node = m_fromGenerator;
+        (**childrenInfo)[1].m_isSync = false;
         if (m_flags & 2) {
-            (**outPtr)[0].m_isEcho = true;
-            (**outPtr)[1].m_isEcho = true;
+            (**childrenInfo)[0].m_isEcho = true;
+            (**childrenInfo)[1].m_isEcho = true;
         }
     }
 
@@ -431,10 +431,10 @@ void hkbTransitionEffect::getChildren(int flags, hkArray<hkbNodeChildInfo>** out
     bool ignoreTo = (eventMode == 3);
     if (ignoreFrom || ignoreTo) {
         if (m_fromGenerator != m_toGenerator) {
-            (**outPtr)[0].m_ignoreEvents = ignoreTo;
-            (**outPtr)[1].m_ignoreEvents = ignoreFrom;
+            (**childrenInfo)[0].m_ignoreEvents = ignoreTo;
+            (**childrenInfo)[1].m_ignoreEvents = ignoreFrom;
         } else {
-            (**outPtr)[0].m_ignoreEvents = false;
+            (**childrenInfo)[0].m_ignoreEvents = false;
         }
     }
 }
@@ -679,10 +679,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkbBlendingTransitionEffect_operator_new(unsigned long long value)
+void hkbBlendingTransitionEffect_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkbBlendingTransitionEffect_operator_new
 

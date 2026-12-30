@@ -433,8 +433,8 @@ public:
     bool bUnknown268;
 };
 
-HUDObjectiveUpdates::HUDObjectiveUpdates(const Scaleform::GFx::Value& aParent, const char* apPath)
-    : HUDComponentBase(aParent, apPath, nsHUDModes_QQuestUpdateModesA())
+HUDObjectiveUpdates::HUDObjectiveUpdates(const Scaleform::GFx::Value& arFlashObject, const char* apMemberName)
+    : HUDComponentBase(arFlashObject, apMemberName, nsHUDModes_QQuestUpdateModesA())
     , ObjectiveDataV(GetMember("ObjectiveDataV"))
     , ShownObjectivesV(GetMember("ShownObjectivesV"))
     , ObjectiveItemPoolV(GetMember("ObjectiveItemPoolV"))
@@ -448,8 +448,8 @@ HUDObjectiveUpdates::HUDObjectiveUpdates(const Scaleform::GFx::Value& aParent, c
     fDuration = fQuestFadePerSecond_uValue_str;
     uint32_t uiCount = ObjectiveItemPoolV.GetArraySize();
     for (uint32_t i = 0; i < uiCount; ++i) {
-        Scaleform::GFx::Value elem = ObjectiveItemPoolV.GetElement(i);
-        BSGFxShaderFXTarget* pTarget = new BSGFxShaderFXTarget(elem);
+        Scaleform::GFx::Value gfxClip = ObjectiveItemPoolV.GetElement(i);
+        BSGFxShaderFXTarget* pTarget = new BSGFxShaderFXTarget(gfxClip);
         PoolTargets.push_back(pTarget);
         BSGFxShaderFXTarget* pObj = PoolTargets.back();
         ShaderFXObjects.push_back(pObj);
@@ -1086,13 +1086,13 @@ class HUDQuestUpdates : public HUDComponentBase {
 
 // src: PC_PDB_2019 0x140a84960
 void HUDQuestUpdates::UpdateDisplayObject() {
-    const auto copyEvent = notification.CopyEventData();
-    if (copyEvent.eventReceived) {
-        const bool hasNotification = copyEvent.value.HasValue();
+    const auto eventCopy = notification.CopyEventData();
+    if (eventCopy.eventReceived) {
+        const bool hasNotification = eventCopy.value.HasValue();
         SetWidgetDisplayEnabled(hasNotification);
         if (hasNotification) {
-            titleText.SetText(copyEvent.value.Get().title.QString());
-            UIUtils::SetText(descriptionText, copyEvent.value.Get().description.QString(), false, true);
+            titleText.SetText(eventCopy.value.Get().title.QString());
+            UIUtils::SetText(descriptionText, eventCopy.value.Get().description.QString(), false, true);
         }
     }
     HUDComponentBase::UpdateDisplayObject();
@@ -1514,13 +1514,13 @@ inline bool Matches(const LockedValue* object, uint8_t hasValue, uint8_t newValu
 }
 
 // Sets a cached byte under its lock; returns whether the value changed.
-bool BSTValueEventSource_CanDisplayNextHUDObjective_SetValueIfDifferent(LockedValue* object, const uint8_t* newValue)
+bool BSTValueEventSource_CanDisplayNextHUDObjective_SetValueIfDifferent(LockedValue* object, const uint8_t* arValue)
 {
     SpinLockGuard guard(&object->lock);
     uint8_t hadValue = object->hasValue;
-    bool changed = !Matches(object, hadValue, *newValue);
+    bool changed = !Matches(object, hadValue, *arValue);
     if (changed) {
-        object->value = *newValue;
+        object->value = *arValue;
         if (!hadValue)
             object->hasValue = 1;
         BSTValueEventSource_CanDisplayNextHUDObjective_BroadcastEvent(object);
@@ -1565,13 +1565,13 @@ inline bool Matches(const LockedValue* object, uint8_t hasValue, uint8_t newValu
 }
 
 // Sets a cached byte under its lock; returns whether the value changed.
-bool BSTValueEventSource_ObjectivesInWayOfXP_SetValueIfDifferent(LockedValue* object, const uint8_t* newValue)
+bool BSTValueEventSource_ObjectivesInWayOfXP_SetValueIfDifferent(LockedValue* object, const uint8_t* arValue)
 {
     SpinLockGuard guard(&object->lock);
     uint8_t hadValue = object->hasValue;
-    bool changed = !Matches(object, hadValue, *newValue);
+    bool changed = !Matches(object, hadValue, *arValue);
     if (changed) {
-        object->value = *newValue;
+        object->value = *arValue;
         if (!hadValue)
             object->hasValue = 1;
         BSTValueEventSource_ObjectivesInWayOfXP_BroadcastEvent(object);

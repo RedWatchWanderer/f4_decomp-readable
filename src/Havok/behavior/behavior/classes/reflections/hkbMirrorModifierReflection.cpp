@@ -27,9 +27,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbMirrorModifier(Object* apArg1)
+void cleanupLoadedObjecthkbMirrorModifier(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkbMirrorModifier
 
@@ -51,8 +51,8 @@ public:
 void *getVtablehkbMirrorModifier()
 {
     hkFinishLoadedObjectFlag flag = { 0 };
-    hkbMirrorModifier tmp(flag);
-    return tmp.m_first;
+    hkbMirrorModifier u(flag);
+    return u.m_first;
 }
 }   // namespace ns_getVtablehkbMirrorModifier
 

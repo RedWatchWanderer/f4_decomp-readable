@@ -171,11 +171,11 @@ struct ElementList {
 int BSGameDataSystemUtility_Win32_lambda_c2bc3470_operator_call(void* context, void** element);
 
 // Applies a check to every element of a list; stops at the first result that is not 1.
-int BSTArray_BSFixedString_BSTArrayHeapAllocator_ForEach_lambda_c2bc3470(ElementList* list, void* context)
+int BSTArray_BSFixedString_BSTArrayHeapAllocator_ForEach_lambda_c2bc3470(ElementList* list, void* functor)
 {
     int result = 1;
     for (void*& element : *list) {
-        result = BSGameDataSystemUtility_Win32_lambda_c2bc3470_operator_call(context, &element);
+        result = BSGameDataSystemUtility_Win32_lambda_c2bc3470_operator_call(functor, &element);
         if (result != 1)
             break;
     }

@@ -41,9 +41,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthknpDefaultExternMeshShapeGeometry(Object* apArg1)
+void cleanupLoadedObjecthknpDefaultExternMeshShapeGeometry(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthknpDefaultExternMeshShapeGeometry
 

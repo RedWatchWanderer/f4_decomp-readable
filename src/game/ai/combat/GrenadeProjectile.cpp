@@ -34,10 +34,10 @@ namespace ns_GrenadeProjectile_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool GrenadeProjectile_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
+bool GrenadeProjectile_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_GrenadeProjectile_lambda_3917b636_operator_call
@@ -49,10 +49,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool GrenadeProjectile_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool GrenadeProjectile_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -1235,9 +1235,9 @@ public:
     bool GrenadeProjectile_TurnOff(Actor* actionActor, bool silent);   // GrenadeProjectile's TurnOff (src: CommonLibF4 Projectiles.h, slot D7)
 };
 
-bool GrenadeProjectile::GrenadeProjectile_TurnOff(Actor* actionActor, bool silent)
+bool GrenadeProjectile::GrenadeProjectile_TurnOff(Actor* apActionActor, bool abSilent)
 {
-    bool result = Projectile::Projectile_TurnOff(actionActor, silent);
+    bool result = Projectile::Projectile_TurnOff(apActionActor, abSilent);
     Process3D();
     return result;
 }
@@ -1838,10 +1838,10 @@ public:
     BGSDecalGroup* decalGroup;
 };
 
-void GrenadeProjectile::GrenadeProjectile_SaveGame(BGSSaveFormBuffer* buffer)
+void GrenadeProjectile::GrenadeProjectile_SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 {
-    Projectile::Projectile_SaveGame(buffer);
-    decalGroup->BGSDecalGroup_SaveDecalGroup(buffer);
+    Projectile::Projectile_SaveGame(apSaveGameBuffer);
+    decalGroup->BGSDecalGroup_SaveDecalGroup(apSaveGameBuffer);
 }
 }   // namespace ns_GrenadeProjectile_SaveGame
 
@@ -1909,9 +1909,9 @@ public:
     void GrenadeProjectile_Track();
 };
 
-void GrenadeProjectile::GrenadeProjectile_FinishLoadGame(BGSLoadGameBuffer* buffer)
+void GrenadeProjectile::GrenadeProjectile_FinishLoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
 {
-    Projectile::Projectile_FinishLoadGame(buffer);
+    Projectile::Projectile_FinishLoadGame(apLoadGameBuffer);
     if (IsFlagSet(8))
         GrenadeProjectile_Track();
 }
@@ -1945,9 +1945,9 @@ public:
     bool collisionGroupReset;
 };
 
-void GrenadeProjectile::GrenadeProjectile_Revert(BGSLoadFormBuffer* buffer)
+void GrenadeProjectile::GrenadeProjectile_Revert(BGSLoadFormBuffer* apLoadGameBuffer)
 {
-    Projectile::Projectile_Revert(buffer);
+    Projectile::Projectile_Revert(apLoadGameBuffer);
     collisionGroupReset = false;
 }
 }   // namespace ns_GrenadeProjectile_Revert
@@ -2075,10 +2075,10 @@ namespace ns_GrenadeProjectile_lambda_e486b28e_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool GrenadeProjectile_lambda_e486b28e_operator_call(unsigned int* apValue, void** appObject)
+bool GrenadeProjectile_lambda_e486b28e_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_GrenadeProjectile_lambda_e486b28e_operator_call
@@ -2090,10 +2090,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool GrenadeProjectile_lambda_e536666a_operator_call(void* context, ManagedObject* const& object)
+bool GrenadeProjectile_lambda_e536666a_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -2110,10 +2110,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool GrenadeProjectile_lambda_e536666a_helper_func_cdecl(ManagedObject* const& object)
+bool GrenadeProjectile_lambda_e536666a_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -2139,9 +2139,9 @@ namespace ns_GrenadeProjectile_lambda_d1590af9_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
-bool GrenadeProjectile_lambda_d1590af9_helper_func_cdecl(void* entry)
+bool GrenadeProjectile_lambda_d1590af9_helper_func_cdecl(void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_GrenadeProjectile_lambda_d1590af9_helper_func_cdecl

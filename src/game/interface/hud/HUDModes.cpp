@@ -45,9 +45,9 @@ struct Cls {
     uint32_t size;
 };
 
-extern "C" void* GetTopMode(Cls* self)
+extern "C" void* GetTopMode(Cls* arModesA)
 {
-    uint32_t count = self->size;
+    uint32_t count = arModesA->size;
     if (count == 0) {
         uint32_t flags = S3_HUDModes;
         if ((flags & 1) == 0) {
@@ -57,7 +57,7 @@ extern "C" void* GetTopMode(Cls* self)
         }
         return &AllMode;
     }
-    void** data = static_cast<void**>(self->data);
+    void** data = static_cast<void**>(arModesA->data);
     return &data[count - 1];
 }
 }   // namespace ns_GetTopMode
@@ -1452,12 +1452,12 @@ bool BSTArrayBase_InitialReserve(BSTArrayBase* count, BSTArrayBase::IAllocatorFu
                    uint32_t capacity, uint32_t elementSize);
 
 // Builds an empty array of pointers with room for capacity elements.
-PointerEntryArray* BSTArray_HUDModeType_BSTArrayHeapAllocator_ctor_uint(PointerEntryArray* array, uint32_t capacity)
+PointerEntryArray* BSTArray_HUDModeType_BSTArrayHeapAllocator_ctor_uint(PointerEntryArray* array, uint32_t aiReserveSize)
 {
     BSTArrayHeapAllocator_ctor(array);
     BSTArrayBase_ctor(&array->count);
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> reserve(array);
-    BSTArrayBase_InitialReserve(&array->count, &reserve, capacity, sizeof(PointerEntry));
+    BSTArrayBase_InitialReserve(&array->count, &reserve, aiReserveSize, sizeof(PointerEntry));
     return array;
 }
 }   // namespace ns_BSTArray_HUDModeType_BSTArrayHeapAllocator_ctor_uint
@@ -1529,9 +1529,9 @@ void BSTArrayBase_InitialReserve(BSTArrayBase* base, const BSTArrayBase::IAlloca
 
 // src: reasoned name (BSTArray<T>::reserve, one instance of the template). Makes room for count items of 0x8 bytes
 // through a temporary heap-allocator functor.
-void BSTArray_HUDModeType_BSTArrayHeapAllocator_InitialReserve(HeapArrayParts* array, uint32_t count)
+void BSTArray_HUDModeType_BSTArrayHeapAllocator_InitialReserve(HeapArrayParts* array, uint32_t aiReserveSize)
 {
-    BSTArrayBase_InitialReserve(&array->base, BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>(&array->allocator), count, 0x8);
+    BSTArrayBase_InitialReserve(&array->base, BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>(&array->allocator), aiReserveSize, 0x8);
 }
 }   // namespace ns_BSTArray_HUDModeType_BSTArrayHeapAllocator_InitialReserve
 
@@ -1546,11 +1546,11 @@ void BSTArrayBase_SetAllocSize(BSTArrayBase* base, const BSTArrayBase::IAllocato
 
 // src: reasoned name (one instance of a BSTArray template). Passes the current capacity and the wanted count of
 // 0x8-byte items to 0x141b10f40 with a heap-allocator functor.
-void BSTArray_HUDModeType_BSTArrayHeapAllocator_SetAllocSize(HeapArrayForResize* array, uint32_t count)
+void BSTArray_HUDModeType_BSTArrayHeapAllocator_SetAllocSize(HeapArrayForResize* array, uint32_t aiAllocSize)
 {
     uint32_t capacity = array->capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
-    BSTArrayBase_SetAllocSize(&(*array), allocator, capacity, count, 0x8);
+    BSTArrayBase_SetAllocSize(&(*array), allocator, capacity, aiAllocSize, 0x8);
 }
 }   // namespace ns_BSTArray_HUDModeType_BSTArrayHeapAllocator_SetAllocSize
 

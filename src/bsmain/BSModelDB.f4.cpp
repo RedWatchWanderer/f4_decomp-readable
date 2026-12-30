@@ -1133,23 +1133,23 @@ struct Streamer {
 
 // Pops the highest-priority stream request from the streamer queue.
 // src: PC_PDB_2019 0x141c91120
-Entry* Streamer::PopBestRequest(CArgs* apArgs) {
+Entry* Streamer::PopBestRequest(CArgs* arArgsResult) {
     Entry* pResult = 0;
-    StreamRequest* pDeadHead = 0;
+    StreamRequest* pdead = 0;
 
-    BSResource_Streamer_ConsumeToSchedule_NiNode(this, &pDeadHead);
+    BSResource_Streamer_ConsumeToSchedule_NiNode(this, &pdead);
     do {
         {
             AutoLightLock guard(kLock);
-            StreamRequest* pReq = BSResource_Streamer_PruneHeadProcessed_NiNode(this, &pDeadHead);
+            StreamRequest* pReq = BSResource_Streamer_PruneHeadProcessed_NiNode(this, &pdead);
             if (pReq) {
                 pResult = pReq->pEntry;
                 const CArgs& src = aArgs[(uint32_t)(pReq - aRequests)];
-                apArgs->f0 = src.f0;
-                apArgs->f4 = src.f4;
-                apArgs->b0 = src.b0; apArgs->b1 = src.b1; apArgs->b2 = src.b2;
-                apArgs->b3 = src.b3; apArgs->b4 = src.b4; apArgs->b5 = src.b5;
-                apArgs->str = src.str;
+                arArgsResult->f0 = src.f0;
+                arArgsResult->f4 = src.f4;
+                arArgsResult->b0 = src.b0; arArgsResult->b1 = src.b1; arArgsResult->b2 = src.b2;
+                arArgsResult->b3 = src.b3; arArgsResult->b4 = src.b4; arArgsResult->b5 = src.b5;
+                arArgsResult->str = src.str;
                 pReq->pEntry = 0;
                 if (pReq == pBestNode) {
                     StreamRequest* right = pReq->pRight;
@@ -1176,16 +1176,16 @@ Entry* Streamer::PopBestRequest(CArgs* apArgs) {
                 BSTIntrusiveRBTree_Remove_NiNode(pReq);
                 StreamRequest** ppSlot = pReq->ppSlot;
                 *ppSlot = pSentinel;
-                StreamRequest* oldHead = pDeadHead;
+                StreamRequest* oldHead = pdead;
                 pReq->ppSlot = 0;
                 --uiActiveCount;
-                pDeadHead = pReq;
+                pdead = pReq;
                 pReq->pRight = oldHead;
             }
         }
-    } while (!pResult && BSResource_Streamer_ConsumeToSchedule_NiNode(this, &pDeadHead));
+    } while (!pResult && BSResource_Streamer_ConsumeToSchedule_NiNode(this, &pdead));
 
-    BSResource_Streamer_ReleaseRequestList_NiNode(this, pDeadHead);
+    BSResource_Streamer_ReleaseRequestList_NiNode(this, pdead);
     return pResult;
 }
 

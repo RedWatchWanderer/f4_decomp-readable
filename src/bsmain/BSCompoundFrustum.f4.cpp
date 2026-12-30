@@ -91,9 +91,9 @@ void BSCompoundFrustum::BSCompoundFrustum_PrethreadOpList()
         tokens[tokenCount + 2].op = 3;
 
         int32_t halfCount = tokenCount / 2;
-        ScratchBuffer scratch(static_cast<size_t>(3 * halfCount) * sizeof(int32_t), 8);
+        ScratchBuffer buffer(static_cast<size_t>(3 * halfCount) * sizeof(int32_t), 8);
 
-        int32_t* groupStack = static_cast<int32_t*>(scratch.data);
+        int32_t* groupStack = static_cast<int32_t*>(buffer.data);
         int32_t* groupEnds = groupStack + halfCount;
         int32_t* groupIds = groupEnds + halfCount;
 

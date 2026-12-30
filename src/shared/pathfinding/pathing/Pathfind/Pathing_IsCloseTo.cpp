@@ -23,18 +23,18 @@ public:
 // Two points are close when both have a cell, the cells share the worldspace and the interior cell, and the points lie
 // within the given distance of each other.
 // src: PC_PDB_2019 0x14076b920
-bool Pathing::IsCloseTo(const NiPoint3& arPointA, const PathingCellPointer& arCellA, const NiPoint3& arPointB, const PathingCellPointer& arCellB, float afDistance)
+bool Pathing::IsCloseTo(const NiPoint3& arLoc1, const PathingCellPointer& aspCell1, const NiPoint3& arLoc2, const PathingCellPointer& aspCell2, float afTolerance)
 {
-    if (arCellA.pPtr && arCellB.pPtr)
+    if (aspCell1.pPtr && aspCell2.pPtr)
     {
-        const PathingCell* pCellA = static_cast<const PathingCell*>(arCellA.pPtr);
-        const PathingCell* pCellB = static_cast<const PathingCell*>(arCellB.pPtr);
+        const PathingCell* pCellA = static_cast<const PathingCell*>(aspCell1.pPtr);
+        const PathingCell* pCellB = static_cast<const PathingCell*>(aspCell2.pPtr);
         if (pCellA->GetWorldSpace() != pCellB->GetWorldSpace())
             return false;
         if (pCellA->GetInteriorCell() != pCellB->GetInteriorCell())
             return false;
-        const NiPoint3 kOffset = arPointB - arPointA;
-        if (kOffset.x * kOffset.x + kOffset.y * kOffset.y + kOffset.z * kOffset.z <= afDistance * afDistance)
+        const NiPoint3 kOffset = arLoc2 - arLoc1;
+        if (kOffset.x * kOffset.x + kOffset.y * kOffset.y + kOffset.z * kOffset.z <= afTolerance * afTolerance)
             return true;
         return false;
     }

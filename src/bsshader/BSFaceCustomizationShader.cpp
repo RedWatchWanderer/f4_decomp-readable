@@ -118,12 +118,12 @@ struct BSFaceCustomizationShader {
                      unsigned flags);
 };
 // src: RTTI and BSShader virtual slot 2
-bool BSFaceCustomizationShader::SetupTechnique(unsigned technique) {
-  unsigned vertex = BSFaceCustomizationShaderMacros_GetVertexShaderID(technique);
-  unsigned flags = BSFaceCustomizationShaderMacros_GetPixelShaderID(technique);
+bool BSFaceCustomizationShader::SetupTechnique(unsigned auiCurrentPass) {
+  unsigned vertex = BSFaceCustomizationShaderMacros_GetVertexShaderID(auiCurrentPass);
+  unsigned flags = BSFaceCustomizationShaderMacros_GetPixelShaderID(auiCurrentPass);
   bool success = BSShader_BeginTechnique(vertex, 0, 0, flags);
   if (success) {
-    currentTechnique = technique;
+    currentTechnique = auiCurrentPass;
     currentDecl = 0;
     {
       TextureResource *texture = BSFaceCustomizationShader_pmaskTexA[0];
@@ -225,7 +225,7 @@ struct BSFaceCustomizationShader {
 
 void BSShader_EndTechnique(BSFaceCustomizationShader* shader);
 
-void BSFaceCustomizationShader::RestoreTechnique(uint32_t technique)
+void BSFaceCustomizationShader::RestoreTechnique(uint32_t auiCurrentPass)
 {
     {
         RenderStateBlock& state = StateOf(BSGraphics_pCurContext);
@@ -258,7 +258,7 @@ public:
 };
 
 // src: RTTI identifies the owner. The modding community documents this BSShader slot.
-void BSFaceCustomizationShader::SetupMaterial(const BSShaderMaterial* material)
+void BSFaceCustomizationShader::SetupMaterial(const BSShaderMaterial* apMaterial)
 {
 }
 }   // namespace ns_BSFaceCustomizationShader_SetupMaterial

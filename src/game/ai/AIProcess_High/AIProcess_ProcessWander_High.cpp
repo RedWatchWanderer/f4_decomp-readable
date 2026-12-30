@@ -354,8 +354,8 @@ void ProcessWander_High(AIProcess *self, Actor *apActor, const NiPoint3 *apCente
     TESObjectREFR *pTarget = 0;
     NiPoint3 pPackPoint = pPackage->GetLocationCoord(apActor);
     PackageLocation *pLocation = pPackage->pPackLoc;
-    NiPointer<TESObjectREFR> spcurrentFurniture;
-    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(self->hGenericLocation, spcurrentFurniture);
+    NiPointer<TESObjectREFR> spgeneric;
+    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(self->hGenericLocation, spgeneric);
     if (pLocation) {
         pTarget = PackageLocation_GetLocReference(pLocation);
         if (!pTarget) {
@@ -363,10 +363,10 @@ void ProcessWander_High(AIProcess *self, Actor *apActor, const NiPoint3 *apCente
                 bInteriorCell = true;
                 pPackPoint = apActor->data.Location;
             }
-            pTarget = spcurrentFurniture;
+            pTarget = spgeneric;
         }
     }
-    TESObjectREFR *pFurniture = spcurrentFurniture;
+    TESObjectREFR *pFurniture = spgeneric;
     if (pFurniture) {
         if (!AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(self))
             pTarget = pFurniture;
@@ -463,9 +463,9 @@ void ProcessWander_High(AIProcess *self, Actor *apActor, const NiPoint3 *apCente
     }
 
     if (!Actor_IsPathingComplete(apActor)) {
-        NiPointer<TESObjectREFR> spgeneric;
-        BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(self->pMiddleHigh->hCurrentFurniture, spgeneric);
-        if (spgeneric && TESObjectREFR_GetMarkerUsed(spgeneric, self->pMiddleHigh->iCurrentFurnitureMarkerId, true)) {
+        NiPointer<TESObjectREFR> spcurrentFurniture;
+        BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(self->pMiddleHigh->hCurrentFurniture, spcurrentFurniture);
+        if (spcurrentFurniture && TESObjectREFR_GetMarkerUsed(spcurrentFurniture, self->pMiddleHigh->iCurrentFurnitureMarkerId, true)) {
             self->pHigh->fDelayTimer = 0.0f;
             AIProcess_ClearFurniture(self, *apActor, SIT_SLEEP_COUNT);
         } else {

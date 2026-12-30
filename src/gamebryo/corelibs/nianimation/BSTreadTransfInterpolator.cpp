@@ -47,15 +47,15 @@ bool NiKeyBasedInterpolator_RegisterStreamables(BSTreadTransfInterpolator* inter
 
 // src: modding community (NiObject::RegisterStreamables, slot 29, overridden by BSTreadTransfInterpolator) and RTTI.
 // Registers the base part, every tread's name, and the data.
-bool RegisterStreamables(BSTreadTransfInterpolator* interpolator, NiStream& stream)
+bool RegisterStreamables(BSTreadTransfInterpolator* interpolator, NiStream& arStream)
 {
-    bool result = NiKeyBasedInterpolator_RegisterStreamables(interpolator, stream);
+    bool result = NiKeyBasedInterpolator_RegisterStreamables(interpolator, arStream);
     if (result) {
         for (unsigned int i = 0; i < interpolator->uiNumLinks; ++i) {
-            stream.RegisterFixedString(*reinterpret_cast<BSFixedString*>(interpolator->Links[i].nameStorage));
+            arStream.RegisterFixedString(*reinterpret_cast<BSFixedString*>(interpolator->Links[i].nameStorage));
         }
         if (interpolator->spLerpData) {
-            interpolator->spLerpData->RegisterStreamables(stream);
+            interpolator->spLerpData->RegisterStreamables(arStream);
         }
     }
     return result;
@@ -156,16 +156,16 @@ public:
     void SaveBinary(NiStream& stream);
 };
 
-void BSTreadTransfInterpolator::SaveBinary(NiStream& stream)
+void BSTreadTransfInterpolator::SaveBinary(NiStream& arStream)
 {
-    NiKeyBasedInterpolator_SaveBinary(this, &stream);
-    WriteBytes(&stream, &itemCount, 4);
+    NiKeyBasedInterpolator_SaveBinary(this, &arStream);
+    WriteBytes(&arStream, &itemCount, 4);
     for (uint32_t i = 0; i < itemCount; i++) {
-        NiStream_SaveFixedString(&stream, &items[i].third);
-        NiQuatTransform_SaveBinary(&items[i].first, &stream);
-        NiQuatTransform_SaveBinary(&items[i].second, &stream);
+        NiStream_SaveFixedString(&arStream, &items[i].third);
+        NiQuatTransform_SaveBinary(&items[i].first, &arStream);
+        NiQuatTransform_SaveBinary(&items[i].second, &arStream);
     }
-    stream.SaveRef(target);
+    arStream.SaveRef(target);
 }
 }   // namespace ns_BSTreadTransfInterpolator_SaveBinary
 
@@ -351,9 +351,9 @@ struct BSTreadTransfInterpolator {
     uint32_t BSTreadTransfInterpolator_GetKeyCount(uint16_t index);
 };
 
-uint32_t BSTreadTransfInterpolator::BSTreadTransfInterpolator_GetKeyCount(uint16_t index)
+uint32_t BSTreadTransfInterpolator::BSTreadTransfInterpolator_GetKeyCount(uint16_t usChannel)
 {
-    if (index == 0 && spLerpData)
+    if (usChannel == 0 && spLerpData)
         return spLerpData->count;
     return 0;
 }
@@ -394,9 +394,9 @@ public:
     NiFloatData* data;   // 030
 };
 
-uint32_t BSTreadTransfInterpolator::GetKeyType(uint16_t channel) const
+uint32_t BSTreadTransfInterpolator::GetKeyType(uint16_t usChannel) const
 {
-    if (channel == 0 && data)
+    if (usChannel == 0 && data)
         return data->data.interpolation;
     return 0;
 }
@@ -417,9 +417,9 @@ public:
 
 };
 
-uint32_t BSTreadTransfInterpolator::GetKeyContent(uint16_t channel) const
+uint32_t BSTreadTransfInterpolator::GetKeyContent(uint16_t usChannel) const
 {
-    return channel == 0 ? 0 : 6;
+    return usChannel == 0 ? 0 : 6;
 }
 }   // namespace ns_BSTreadTransfInterpolator_GetKeyContent
 
@@ -459,9 +459,9 @@ public:
     NiFloatData* data;   // 030
 };
 
-void* BSTreadTransfInterpolator::GetKeyArray(uint16_t channel) const
+void* BSTreadTransfInterpolator::GetKeyArray(uint16_t usChannel) const
 {
-    if (channel == 0 && data)
+    if (usChannel == 0 && data)
         return data->data.keys;
     return NULL;
 }
@@ -502,9 +502,9 @@ public:
     NiFloatData* data;   // 030
 };
 
-uint8_t BSTreadTransfInterpolator::GetKeyStride(uint16_t channel) const
+uint8_t BSTreadTransfInterpolator::GetKeyStride(uint16_t usChannel) const
 {
-    if (channel == 0 && data)
+    if (usChannel == 0 && data)
         return data->data.keySize;
     return 0;
 }

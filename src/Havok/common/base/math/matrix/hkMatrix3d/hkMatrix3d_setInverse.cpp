@@ -9,7 +9,7 @@
 void hkMatrix3d::setInverse(const hkMatrix3d&)
 {
     // This implementation inverts the receiver, not the argument.
-    hkMatrix3d inverse;
-    inverse.setInverseSymmetric(*this);
-    setTranspose(inverse);
+    hkMatrix3d i;
+    i.setInverseSymmetric(*this);
+    setTranspose(i);
 }

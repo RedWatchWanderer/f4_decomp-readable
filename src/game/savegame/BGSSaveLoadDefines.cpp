@@ -73,20 +73,20 @@ struct ByteWriter;
 void BGSSaveLoadFile_Write(ByteWriter* writer, const void* data, uint32_t size);
 
 // Writes value as 1, 2 or 4 bytes for size codes 0, 1 and 2.
-void SaveGameSizeToFile(ByteWriter* writer, uint32_t value, uint32_t sizeCode) {
+void SaveGameSizeToFile(ByteWriter* apFile, uint32_t aiSize, uint32_t sizeCode) {
     switch (sizeCode) {
     case 0: {
-        uint8_t byteValue = static_cast<uint8_t>(value);
-        BGSSaveLoadFile_Write(writer, &byteValue, 1);
+        uint8_t byteValue = static_cast<uint8_t>(aiSize);
+        BGSSaveLoadFile_Write(apFile, &byteValue, 1);
         break;
     }
     case 1: {
-        uint16_t wordValue = static_cast<uint16_t>(value);
-        BGSSaveLoadFile_Write(writer, &wordValue, 2);
+        uint16_t wordValue = static_cast<uint16_t>(aiSize);
+        BGSSaveLoadFile_Write(apFile, &wordValue, 2);
         break;
     }
     case 2:
-        BGSSaveLoadFile_Write(writer, &value, 4);
+        BGSSaveLoadFile_Write(apFile, &aiSize, 4);
         break;
     }
 }
@@ -241,11 +241,11 @@ class BGSSaveLoadFile;
 extern void BGSSaveLoadFile_Write(void* obj, const void* data, uint32_t len);
 
 // src: reasoned from disassembly
-void SaveGameStringToFile(BGSSaveLoadFile* obj, const char* str) {
+void SaveGameStringToFile(BGSSaveLoadFile* apFile, const char* str) {
     uint16_t len = (uint16_t)(str ? strlen(str) : 0);
-    BGSSaveLoadFile_Write(obj, &len, 2);
+    BGSSaveLoadFile_Write(apFile, &len, 2);
     if (str) {
-        BGSSaveLoadFile_Write(obj, str, len);
+        BGSSaveLoadFile_Write(apFile, str, len);
     }
 }
 }   // namespace ns_SaveGameStringToFile
@@ -301,10 +301,10 @@ namespace ns_BGSSaveLoadDefines_lambda_25cde21e_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSSaveLoadDefines_lambda_25cde21e_operator_call(unsigned int* apValue, void** appObject)
+bool BGSSaveLoadDefines_lambda_25cde21e_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_BGSSaveLoadDefines_lambda_25cde21e_operator_call
@@ -315,9 +315,9 @@ namespace ns_BGSSaveLoadDefines_lambda_4888e1e8_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool BGSSaveLoadDefines_lambda_4888e1e8_operator_call(void*, void** handle)
+bool BGSSaveLoadDefines_lambda_4888e1e8_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSSaveLoadDefines_lambda_4888e1e8_operator_call

@@ -106,9 +106,9 @@ extern void BSIStateManagerModifier_ctor_hkFinishLoadedObjectFlag(StateManagerMo
 // Builds a zero-flagged modifier on the stack and yields its first slot.
 void* getVtableBSIStateManagerModifier()
 {
-    StateManagerModifier modifier;
-    BSIStateManagerModifier_ctor_hkFinishLoadedObjectFlag(&modifier, 0);
-    return modifier.field00;
+    StateManagerModifier u;
+    BSIStateManagerModifier_ctor_hkFinishLoadedObjectFlag(&u, 0);
+    return u.field00;
 }
 }   // namespace ns_getVtableBSIStateManagerModifier
 

@@ -351,22 +351,22 @@ void atexit_atonexit(void*);
 void BSScript_NF_util_NativeFunctionBase_InitParamNames(NativeFunctionBase* object, uint32_t value);
 
 NativeFunctionBase* BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction(NativeFunctionBase* function,
-                                              const char* nameText,
-                                              const char* displayText,
-                                              const char* descriptionText,
-                                              bool flagValue,
-                                              uint32_t value)
+                                              const char* asName,
+                                              const char* asObjName,
+                                              const char* asStateName,
+                                              bool abStatic,
+                                              uint32_t auiParamCount)
 {
     function->flags = 0;
     (&function->vtable)[0] = BSScript_NF_util_NativeFunctionBase_vftable;
-    BSFixedString_ctor_char(&function->sName, nameText);
-    BSFixedString_ctor_char(&function->sDocString, displayText);
-    BSFixedString_ctor_char(&function->description, descriptionText);
-    uint32_t storedValue = value;
+    BSFixedString_ctor_char(&function->sName, asName);
+    BSFixedString_ctor_char(&function->sDocString, asObjName);
+    BSFixedString_ctor_char(&function->description, asStateName);
+    uint32_t storedValue = auiParamCount;
     function->pointer28 = 0;
     function->dword28 = 0;
     BSScript_Internal_VDescTable_ctor_uint(&function->unk30, storedValue, 0);
-    function->flag40 = flagValue;
+    function->flag40 = abStatic;
     *(uint16_t*)&function->bCallableFromTasklet = 0;
     function->dword44 = 0;
     if ((BSFixedString_QEmptyString_local_static_guard & 1u) == 0) {
@@ -427,20 +427,20 @@ void BSScript_NF_util_NativeFunctionBase_InitParamNames(NativeFunctionBase* stat
 // src: PC_PDB_2019 0x14270da50 - BSScript::NF_util::NativeFunctionBase::NativeFunctionBase
 NativeFunctionBase* BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(
     NativeFunctionBase* state,
-    const char* name,
-    const char* typeName,
-    bool flag,
+    const char* asName,
+    const char* asObjName,
+    bool abStatic,
     uint32_t auiParamCount)
 {
     state->index = 0;
     (&state->vtable)[0] = BSScript_NF_util_NativeFunctionBase_vftable;
-    BSFixedString_ctor_char(&state->sName, name);
-    BSFixedString_ctor_char(&state->typeName, typeName);
+    BSFixedString_ctor_char(&state->sName, asName);
+    BSFixedString_ctor_char(&state->typeName, asObjName);
     BSFixedString_ctor_2(&state->defaultName, sEmptyStateNameC_BSScriptNativeFunction);
     state->unk28 = 0;
     state->unk28Low = 0;
     BSScript_Internal_VDescTable_ctor_uint(&state->aux, auiParamCount, 0);
-    state->flag = flag;
+    state->flag = abStatic;
     state->unk41[0] = 0;
     state->unk41[1] = 0;
     state->uiUserFlags = 0;
@@ -680,12 +680,12 @@ void BSFixedString_ctor(Element* element);
 void BSFixedString_operator_assign(void* context, Element* element);
 void atexit_atonexit(void* data);
 
-uint64_t VDescTable::GetParam(uint32_t index, void* context, uint64_t* out)
+uint64_t VDescTable::GetParam(uint32_t auiParam, void* arsParamName, uint64_t* arkParamType)
 {
     Element* element;
-    if (index < usParamCount)
+    if (auiParam < usParamCount)
     {
-        element = &pEntries[index];
+        element = &pEntries[auiParam];
     }
     else
     {
@@ -699,9 +699,9 @@ uint64_t VDescTable::GetParam(uint32_t index, void* context, uint64_t* out)
             atexit_atonexit(&atexit_BSScript_Internal_VDescTable_QEmpty_instance);
         }
     }
-    BSFixedString_operator_assign(context, element);
+    BSFixedString_operator_assign(arsParamName, element);
     uint64_t result = element->value;
-    *out = result;
+    *arkParamType = result;
     return result;
 }
 }   // namespace ns_BSScript_Internal_VDescTable_GetParam

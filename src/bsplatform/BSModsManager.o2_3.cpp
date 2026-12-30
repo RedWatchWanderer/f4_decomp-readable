@@ -28,8 +28,8 @@ struct DynFixedString {
 
 extern void std_vector_char_bnet_impl_StdAllocator_char_resize(DynFixedString* self, size_t needed);
 
-void DynFixedString::Append(const char* src, size_t count) {
-    if (src) {
+void DynFixedString::Append(const char* pSrc, size_t count) {
+    if (pSrc) {
         if (count == 0) {
             return;
         }
@@ -41,12 +41,12 @@ void DynFixedString::Append(const char* src, size_t count) {
                 memcpy(m_heapStart, m_inlineBuf, m_length + 1);
                 m_inlineBuf[0] = '\0';
             }
-            memcpy(m_heapStart + m_length, src, count);
+            memcpy(m_heapStart + m_length, pSrc, count);
             m_heapStart[newLen] = '\0';
             m_length = newLen;
         } else {
             size_t copyLen = std::min(Capacity() - m_length, count);
-            memcpy(m_inlineBuf + m_length, src, copyLen);
+            memcpy(m_inlineBuf + m_length, pSrc, copyLen);
             m_length += copyLen;
             m_inlineBuf[m_length] = '\0';
         }

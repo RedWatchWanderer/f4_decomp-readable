@@ -192,14 +192,14 @@ private:
 };
 
 // src: PC_PDB_2019 0x1418c1f20
-void hkbWorld::removeCharacter(hkbCharacter* character, bool deactivate, bool deactivateBehavior)
+void hkbWorld::removeCharacter(hkbCharacter* character, bool deactivateCharacter, bool cleanupCharacterOutput)
 {
     const int characterIndex = m_characters.indexOf(character);
     if (m_attachmentManager)
         m_attachmentManager->detachCharacter(character);
     m_characters.removeAt(characterIndex);
-    if (deactivate)
-        character->deactivate(deactivateBehavior);
+    if (deactivateCharacter)
+        character->deactivate(cleanupCharacterOutput);
     for (int i = 0; i < m_listeners.getSize(); ++i)
         m_listeners[i]->characterRemoved(character);
     character->setWorld(nullptr);
@@ -266,14 +266,14 @@ extern uint32_t hkContainerHeapAllocator_s_alloc;
 
 void hkArrayUtil_reserveMore(void* lockBase, PtrArray* array, uint32_t allocatorTag);
 
-void hkbWorld::addListener(hkbWorldListener* value)
+void hkbWorld::addListener(hkbWorldListener* listener)
 {
     PtrArray* array = &this->array;
 
     if (array->size == (array->capacity & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, 8);
 
-    array->data[(int64_t)(int32_t)array->size] = value;
+    array->data[(int64_t)(int32_t)array->size] = listener;
     array->size++;
 }
 }   // namespace ns_hkbWorld_addListener
@@ -533,14 +533,14 @@ void hkbWorld_beginStepMultithreaded(hkbWorld*, float);
 unsigned char hkbWorld_getMoreJobsMultithreaded(hkbWorld*, void*);
 void hkJobQueue_processAllJobs(void*, unsigned char);
 
-void hkbWorld::stepMultithreaded(float apArg2, void* apArg3, hkThreadPool& apArg4)
+void hkbWorld::stepMultithreaded(float deltaTime, void* jobQueue, hkThreadPool& threadPool)
 {
     Object2* tls;
     Object3* entry;
     uint64_t stamp;
     unsigned char more;
 
-    m_previousTimestep = apArg2;
+    m_previousTimestep = deltaTime;
 
     tls = (Object2*)((void* (*)(int))imp_TlsGetValue[0])(hkMonitorStream_m_instance);
     if (tls->m8 < tls->m18)
@@ -553,7 +553,7 @@ void hkbWorld::stepMultithreaded(float apArg2, void* apArg3, hkThreadPool& apArg
         tls->m8 = (Object3*)((uint8_t*)entry + 0x18);
     }
 
-    hkbWorld_beginStepMultithreaded(this, apArg2);
+    hkbWorld_beginStepMultithreaded(this, deltaTime);
 
     tls = (Object2*)((void* (*)(int))imp_TlsGetValue[0])(hkMonitorStream_m_instance);
     if (tls->m8 < tls->m18)
@@ -566,16 +566,16 @@ void hkbWorld::stepMultithreaded(float apArg2, void* apArg3, hkThreadPool& apArg
     }
 
     int count = 0;
-    more = hkbWorld_getMoreJobsMultithreaded(this, apArg3);
+    more = hkbWorld_getMoreJobsMultithreaded(this, jobQueue);
     if (more != 0)
     {
         void* stage2 = str_Ststage2;
         void* stage3 = str_Ststage3;
         do
         {
-            apArg4.processJobQueue(apArg3, 15);
-            hkJobQueue_processAllJobs(apArg3, 1);
-            apArg4.waitForCompletion();
+            threadPool.processJobQueue(jobQueue, 15);
+            hkJobQueue_processAllJobs(jobQueue, 1);
+            threadPool.waitForCompletion();
             count = count + 1;
             if (count == 1)
             {
@@ -601,7 +601,7 @@ void hkbWorld::stepMultithreaded(float apArg2, void* apArg3, hkThreadPool& apArg
                     tls->m8 = (Object3*)((uint8_t*)entry + 0x10);
                 }
             }
-            more = hkbWorld_getMoreJobsMultithreaded(this, apArg3);
+            more = hkbWorld_getMoreJobsMultithreaded(this, jobQueue);
         } while (more != 0);
     }
 
@@ -632,7 +632,7 @@ struct hkbWorld
 void hkbWorld_allocateWorkingData(void*);
 void hkbWorld_updateAllCharacters(void*, float);
 
-void hkbWorld::beginStepMultithreaded(float apArg2)
+void hkbWorld::beginStepMultithreaded(float deltaTime)
 {
     hkbWorld_allocateWorkingData(this);
     if (m_enableMultithreadedUpdate != 0)
@@ -640,7 +640,7 @@ void hkbWorld::beginStepMultithreaded(float apArg2)
         m_multithreadingStage = 1;
         return;
     }
-    hkbWorld_updateAllCharacters(this, apArg2);
+    hkbWorld_updateAllCharacters(this, deltaTime);
     m_multithreadingStage = 2;
 }
 }   // namespace ns_hkbWorld_beginStepMultithreaded
@@ -976,9 +976,9 @@ struct hkbWorld
 
 void hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(void*, void*, __int64);
 
-void hkbWorld::getEventId(void* apArg2)
+void hkbWorld::getEventId(void* name)
 {
-    hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(&m50, apArg2, -1);
+    hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(&m50, name, -1);
 }
 }   // namespace ns_hkbWorld_getEventId
 
@@ -999,11 +999,11 @@ struct hkbWorld
     uint64_t getEventName(int32_t index) const;
 };
 
-uint64_t hkbWorld::getEventName(int32_t index) const
+uint64_t hkbWorld::getEventName(int32_t id) const
 {
-    if (index < 0 || index >= m_eventLinker_m_idToNameMap_m_size)
+    if (id < 0 || id >= m_eventLinker_m_idToNameMap_m_size)
         return 0;
-    return m_eventLinker_m_idToNameMap_m_data[index] & 0xfffffffffffffffe;
+    return m_eventLinker_m_idToNameMap_m_data[id] & 0xfffffffffffffffe;
 }
 }   // namespace ns_hkbWorld_getEventName
 
@@ -1067,11 +1067,11 @@ struct hkbWorld
     uint64_t getVariableName(int32_t index);
 };
 
-uint64_t hkbWorld::getVariableName(int32_t index)
+uint64_t hkbWorld::getVariableName(int32_t id)
 {
-    if (index < 0 || index >= m_variableLinker_m_idToNameMap_m_size)
+    if (id < 0 || id >= m_variableLinker_m_idToNameMap_m_size)
         return 0;
-    return m_variableLinker_m_idToNameMap_m_data[index] & 0xfffffffffffffffe;
+    return m_variableLinker_m_idToNameMap_m_data[id] & 0xfffffffffffffffe;
 }
 }   // namespace ns_hkbWorld_getVariableName
 
@@ -1218,7 +1218,7 @@ void* hkbBehaviorGraph_handleEvents(void*, void*, void*);
 void* hkbWorld_notifyListenersOfEvents(void*, void*, void*, unsigned char);
 extern "C" __declspec(dllimport) Object* __stdcall TlsGetValue(int);
 
-void hkbWorld_updateCharacter(float apArg1, void* apArg2, hkbCharacter& apArg3, hkbWorld* apArg4)
+void hkbWorld_updateCharacter(float deltaTime, void* context, hkbCharacter& character, hkbWorld* world)
 {
     Object* result = TlsGetValue(hkMonitorStream_m_instance);
     if (result->m8 < result->m18)
@@ -1228,26 +1228,26 @@ void hkbWorld_updateCharacter(float apArg1, void* apArg2, hkbCharacter& apArg3, 
         value2->m8 = (int)__rdtsc();
         result->m8 = (Object2*)&value2->m10;
     }
-    hkbBehaviorGraph* value6 = apArg3.m_behaviorGraph;
-    void* value7 = apArg3.m_eventQueue;
-    if (apArg4 != 0)
+    hkbBehaviorGraph* value6 = character.m_behaviorGraph;
+    void* value7 = character.m_eventQueue;
+    if (world != 0)
     {
         void* value3 = value6;
         void* value4 = value7;
-        hkbWorld_notifyListenersOfEvents(apArg4, &apArg3, value7, 0);
+        hkbWorld_notifyListenersOfEvents(world, &character, value7, 0);
         value6 = (hkbBehaviorGraph*)value3;
         value7 = value4;
     }
-    hkbBehaviorGraph_handleEvents(value6, apArg2, value7);
-    value6->update(apArg2, apArg1);
-    if (apArg4 != 0)
+    hkbBehaviorGraph_handleEvents(value6, context, value7);
+    value6->update(context, deltaTime);
+    if (world != 0)
     {
-        hkbWorld_notifyListenersOfEvents(apArg4, &apArg3, value7, 1);
+        hkbWorld_notifyListenersOfEvents(world, &character, value7, 1);
     }
-    hkbBehaviorGraph_handleEvents(value6, apArg2, value7);
-    if (apArg3.m_ragdollDriver != 0)
+    hkbBehaviorGraph_handleEvents(value6, context, value7);
+    if (character.m_ragdollDriver != 0)
     {
-        hkbRagdollDriver_preGenerate(apArg3.m_ragdollDriver, apArg2, 0.0f);
+        hkbRagdollDriver_preGenerate(character.m_ragdollDriver, context, 0.0f);
     }
     Object* result8 = TlsGetValue(hkMonitorStream_m_instance);
     if (result8->m8 < result8->m18)
@@ -1323,7 +1323,7 @@ struct StepWorkingData
 }  // namespace hkbWorld
 
 template <typename T>
-T* hkAllocateChunk(int numberOfObjects, int chunkLimit)
+T* hkAllocateChunk(int numberOfObjects, int cl)
 {
     hkThreadLocalAllocator* tls = (hkThreadLocalAllocator*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     return (T*)tls->m_allocator->AllocateChunk(numberOfObjects * (int)sizeof(T));
@@ -1425,7 +1425,7 @@ struct GeneratorOutput
 }  // namespace hkbWorld
 
 template <typename T>
-T* hkAllocateChunk(int numberOfObjects, int chunkLimit)
+T* hkAllocateChunk(int numberOfObjects, int cl)
 {
     hkThreadLocalAllocator* tls = (hkThreadLocalAllocator*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     return (T*)tls->m_allocator->AllocateChunk(numberOfObjects * (int)sizeof(T));
@@ -1524,10 +1524,10 @@ struct hkLifoAllocator {
 
 extern DWORD hkMemoryRouter_s_memoryRouter;  // TLS slot of the memory router  src: reasoned
 
-void* hkAllocateStack_hkbSceneCharacters_SceneCharacterInfo(int count)
+void* hkAllocateStack_hkbSceneCharacters_SceneCharacterInfo(int n)
 {
     hkLifoAllocator* stack = (hkLifoAllocator*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    return stack->fastBlockAlloc(count * 24);
+    return stack->fastBlockAlloc(n * 24);
 }
 }   // namespace ns_hkAllocateStack_hkbSceneCharacters_SceneCharacterInfo
 
@@ -1558,10 +1558,10 @@ struct ThreadData
     DispatchObject* dispatcher;
 };
 
-void hkDeallocateChunk_hkbWorld_StepWorkingData(void* arg, uint32_t index)
+void hkDeallocateChunk_hkbWorld_StepWorkingData(void* ptr, uint32_t numberOfObjects)
 {
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    data->dispatcher->unk10(arg, index << 5);
+    data->dispatcher->unk10(ptr, numberOfObjects << 5);
 }
 }   // namespace ns_hkDeallocateChunk_hkbWorld_StepWorkingData
 
@@ -1592,10 +1592,10 @@ struct TlsBlock
     Target* target;
 };
 
-void hkDeallocateChunk_hkbBehaviorGraph_GenerateWorkingData(void* arg, uint32_t count)
+void hkDeallocateChunk_hkbBehaviorGraph_GenerateWorkingData(void* ptr, uint32_t numberOfObjects)
 {
     TlsBlock* tlsBlock = (TlsBlock*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    tlsBlock->target->unk10(arg, count * 96);
+    tlsBlock->target->unk10(ptr, numberOfObjects * 96);
 }
 }   // namespace ns_hkDeallocateChunk_hkbBehaviorGraph_GenerateWorkingData
 
@@ -1626,10 +1626,10 @@ struct TlsBlock
     Target* target;
 };
 
-void hkDeallocateChunk_hkbContext(void* arg, uint32_t count)
+void hkDeallocateChunk_hkbContext(void* ptr, uint32_t numberOfObjects)
 {
     TlsBlock* tlsBlock = (TlsBlock*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    tlsBlock->target->invoke(arg, count * 96);
+    tlsBlock->target->invoke(ptr, numberOfObjects * 96);
 }
 }   // namespace ns_hkDeallocateChunk_hkbContext
 
@@ -1660,10 +1660,10 @@ struct ThreadContext
     DispatchInterface* dispatcher;
 };
 
-void hkDeallocateChunk_hkbGeneratorOutput(void* arg, uint32_t index)
+void hkDeallocateChunk_hkbGeneratorOutput(void* ptr, uint32_t numberOfObjects)
 {
     ThreadContext* context = (ThreadContext*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    context->dispatcher->unk10(arg, index << 4);
+    context->dispatcher->unk10(ptr, numberOfObjects << 4);
 }
 }   // namespace ns_hkDeallocateChunk_hkbGeneratorOutput
 
@@ -2557,10 +2557,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkbAttachmentFixupSceneModifier_operator_new(unsigned long long value)
+void hkbAttachmentFixupSceneModifier_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkbAttachmentFixupSceneModifier_operator_new
 
@@ -2603,10 +2603,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkbAttachmentSceneModifier_operator_new(unsigned long long value)
+void hkbAttachmentSceneModifier_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkbAttachmentSceneModifier_operator_new
 
@@ -2633,10 +2633,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkbCharacterControllerSceneModifier_operator_new(unsigned long long value)
+void hkbCharacterControllerSceneModifier_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkbCharacterControllerSceneModifier_operator_new
 
@@ -2663,10 +2663,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkbDockingSceneModifier_operator_new(unsigned long long value)
+void hkbDockingSceneModifier_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkbDockingSceneModifier_operator_new
 
@@ -2693,10 +2693,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkbFootIkSceneModifier_operator_new(unsigned long long value)
+void hkbFootIkSceneModifier_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkbFootIkSceneModifier_operator_new
 
@@ -2723,10 +2723,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkbHandIkFixupSceneModifier_operator_new(unsigned long long value)
+void hkbHandIkFixupSceneModifier_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkbHandIkFixupSceneModifier_operator_new
 
@@ -2753,10 +2753,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkbHandIkSceneModifier_operator_new(unsigned long long value)
+void hkbHandIkSceneModifier_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkbHandIkSceneModifier_operator_new
 
@@ -2783,10 +2783,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkbRagdollSceneModifier_operator_new(unsigned long long value)
+void hkbRagdollSceneModifier_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkbRagdollSceneModifier_operator_new
 
@@ -2842,13 +2842,13 @@ typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
-void hkbAttachmentManager_operator_delete(int64_t argument1)
+void hkbAttachmentManager_operator_delete(int64_t p)
 {
   int64_t value1;
 
-  if (argument1 != 0) {
+  if (p != 0) {
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(argument1), (uint64_t)(0x20));
+    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(p), (uint64_t)(0x20));
   }
   return;
 }
@@ -2860,13 +2860,13 @@ typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
-void hkbContext_operator_delete(int64_t argument1)
+void hkbContext_operator_delete(int64_t p)
 {
   int64_t value1;
 
-  if (argument1 != 0) {
+  if (p != 0) {
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(argument1), (uint64_t)(0x60));
+    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(p), (uint64_t)(0x60));
   }
   return;
 }
@@ -2893,14 +2893,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkbFootIkSceneModifier_operator_delete(GameObject* object, uint64_t index)
+void hkbFootIkSceneModifier_operator_delete(GameObject* p, uint64_t nbytes)
 {
-    uint16_t stored = object->storedIndex;
+    uint16_t stored = p->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->unknown010(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkbFootIkSceneModifier_operator_delete
 
@@ -2925,14 +2925,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkbHandIkSceneModifier_operator_delete(GameObject* object, uint64_t index)
+void hkbHandIkSceneModifier_operator_delete(GameObject* p, uint64_t nbytes)
 {
-    uint16_t stored = object->storedIndex;
+    uint16_t stored = p->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->unknown010(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkbHandIkSceneModifier_operator_delete
 
@@ -2957,13 +2957,13 @@ typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
-void hkbSharedEventQueue_operator_delete(int64_t argument1)
+void hkbSharedEventQueue_operator_delete(int64_t p)
 {
   int64_t value1;
 
-  if (argument1 != 0) {
+  if (p != 0) {
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(argument1), (uint64_t)(0x38));
+    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(p), (uint64_t)(0x38));
   }
   return;
 }
@@ -2975,14 +2975,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkbWorld_operator_delete(GameObject* object, uint64_t index)
+void hkbWorld_operator_delete(GameObject* p, uint64_t nbytes)
 {
-    uint16_t stored = object->storedIndex;
+    uint16_t stored = p->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->unknown010(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkbWorld_operator_delete
 
@@ -3358,14 +3358,14 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_hkbSceneCharacters_SceneCharacterInfo_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* allocator)
+void hkArrayBase_hkbSceneCharacters_SceneCharacterInfo_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* alloc)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        allocator->Deallocate(buffer->data, bytes);
+        alloc->Deallocate(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
@@ -3386,14 +3386,14 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_hkbWorldListener_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* allocator)
+void hkArrayBase_hkbWorldListener_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* alloc)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        allocator->Deallocate(buffer->data, bytes);
+        alloc->Deallocate(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
@@ -3409,14 +3409,14 @@ struct Buffer {
     int32_t count;
 };
 
-void hkArrayBase_hkbSharedEventQueue_QueueEntry_clearAndDeallocate(Buffer* buffer, hkMemoryAllocator* allocator)
+void hkArrayBase_hkbSharedEventQueue_QueueEntry_clearAndDeallocate(Buffer* buffer, hkMemoryAllocator* alloc)
 {
     buffer->field08 = 0;
     int32_t count = buffer->count;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 40;
-        allocator->bufFree(buffer->data, bytes);
+        alloc->bufFree(buffer->data, bytes);
     }
     int32_t* countSlot = &buffer->count;
     void** dataSlot = &buffer->data;
@@ -3918,11 +3918,11 @@ public:
 void hkArrayUtil_reserveMore(hkMemoryAllocator& a, void* array, int sizeElem);   // hkArrayUtil::_reserveMore
 
 template <class T>
-void hkArray<T>::pushBack(const T& t)
+void hkArray<T>::pushBack(const T& e)
 {
     if (m_size == getCapacity())
         hkArrayUtil_reserveMore(ContainerAllocator(), this, sizeof(T));
-    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, t);
+    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, e);
     m_size++;
 }
 
@@ -3982,11 +3982,11 @@ public:
 void hkArrayUtil_reserveMore(hkMemoryAllocator& a, void* array, int sizeElem);   // hkArrayUtil::_reserveMore
 
 template <class T>
-void hkArray<T>::pushBack(const T& t)
+void hkArray<T>::pushBack(const T& e)
 {
     if (m_size == getCapacity())
         hkArrayUtil_reserveMore(ContainerAllocator(), this, sizeof(T));
-    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, t);
+    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, e);
     m_size++;
 }
 
@@ -4044,13 +4044,13 @@ public:
 
 // src: PC_PDB_2019 0x1418c66e0
 template <typename T, typename A>
-void hkArray<T, A>::pushBack(const T& t)
+void hkArray<T, A>::pushBack(const T& e)
 {
 	if (m_size == (m_capacityAndFlags & 0x3FFFFFFF))
 		hkArrayUtil::_reserveMore(hkContainerHeapAllocator_s_alloc, this, sizeof(T));
 	T* p = &m_data[m_size];
 	if (p)
-		*p = t;
+		*p = e;
 	++m_size;
 }
 

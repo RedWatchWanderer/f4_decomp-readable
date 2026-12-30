@@ -321,20 +321,20 @@ extern Type* pSaveLoadManager;
 unsigned char BGSSaveLoadFileEntry_IsCorrupt(unsigned __int64, unsigned __int64, Type*);
 unsigned char BGSSaveLoadFileEntry_GetNeedsSync(unsigned __int64);
 
-unsigned char UISaveLoadManager_IsSaveValid(void*, unsigned __int64 auiArg1)
+unsigned char UISaveLoadManager_IsSaveValid(void*, unsigned __int64 aiSaveIndex)
 {
-	if ((int)((unsigned int)auiArg1) >= 0)
+	if ((int)((unsigned int)aiSaveIndex) >= 0)
 	{
 	Type* v0 = pSaveLoadManager;
 	unsigned int u182 = v0->u18;
-	if ((int)((unsigned int)auiArg1) < (int)u182)
+	if ((int)((unsigned int)aiSaveIndex) < (int)u182)
 	{
-	unsigned __int64 v2 = v0->p8->a0[(unsigned __int64)((u182 - (unsigned int)auiArg1) - 1)];
+	unsigned __int64 v2 = v0->p8->a0[(unsigned __int64)((u182 - (unsigned int)aiSaveIndex) - 1)];
 	unsigned __int64 v4;
 	v4 = (unsigned __int64)v0->p8;
 	if (v2)
 	{
-	unsigned char corrupt = BGSSaveLoadFileEntry_IsCorrupt(v2, auiArg1, v0);
+	unsigned char corrupt = BGSSaveLoadFileEntry_IsCorrupt(v2, aiSaveIndex, v0);
 	unsigned __int64 v3;
 	v3 = corrupt;
 	if (!(unsigned char)corrupt)
@@ -701,15 +701,15 @@ struct UISaveLoadManager
 };
 
 // Activates the entry depth places below the top of the global stack, if there is one.
-void UISaveLoadManager::UISaveLoadManager_OverwriteSave(int depth)
+void UISaveLoadManager::UISaveLoadManager_OverwriteSave(int auiSaveIndex)
 {
-    if (depth >= 0)
+    if (auiSaveIndex >= 0)
     {
         EntryStack* stack = pSaveLoadManager;
         int size = (int)stack->size;
-        if (depth < size)
+        if (auiSaveIndex < size)
         {
-            StackEntry* entry = stack->data[stack->size - depth - 1];
+            StackEntry* entry = stack->data[stack->size - auiSaveIndex - 1];
             if (entry)
                 BGSSaveLoadFileEntry_SaveGame(entry);
         }
@@ -748,22 +748,22 @@ extern int LoadingMenu_uiLoadGameLevel;
 unsigned int BGSSaveLoadFileEntry_GetPlayerLevel(void*) throw();
 void BGSSaveLoadFileEntry_LoadData(void*, unsigned int, void*);
 
-void UISaveLoadManager_LoadSavedGame(void* __restrict apArg1, int apArg2)
+void UISaveLoadManager_LoadSavedGame(void* __restrict apArg1, int auiSaveIndex)
 {
-    if (0 <= apArg2 && apArg2 < pSaveLoadManager->m18)
+    if (0 <= auiSaveIndex && auiSaveIndex < pSaveLoadManager->m18)
     {
         auto t3 = (void**)pSaveLoadManager->m8;
         auto t7 = pSaveLoadManager->m18;
-        void* __restrict value4 = (t3)[(unsigned int)((t7 - apArg2) - 1)];
-        if (0 != (((void**)pSaveLoadManager->m8)[(unsigned int)((pSaveLoadManager->m18 - apArg2) - 1)]))
+        void* __restrict value4 = (t3)[(unsigned int)((t7 - auiSaveIndex) - 1)];
+        if (0 != (((void**)pSaveLoadManager->m8)[(unsigned int)((pSaveLoadManager->m18 - auiSaveIndex) - 1)]))
         {
             Object2* value;
             auto t5 = (&pSaveLoadManager->m18)[0];
             auto t2 = (void**)pSaveLoadManager->m8;
             auto t1 = pSaveLoadManager->m18;
-            value = (Object2*)(((t2))[(unsigned int)((((t5)) - apArg2) - 1)]);
+            value = (Object2*)(((t2))[(unsigned int)((((t5)) - auiSaveIndex) - 1)]);
             auto t6 = (void**)pSaveLoadManager->m8;
-            BGSSaveLoadFileEntry_LoadData((t6)[(unsigned int)((t1 - apArg2) - 1)], apArg2, pSaveLoadManager);
+            BGSSaveLoadFileEntry_LoadData((t6)[(unsigned int)((t1 - auiSaveIndex) - 1)], auiSaveIndex, pSaveLoadManager);
             float value2 = value->m40;
             float value3;
             value3 = value->m3c;
@@ -895,17 +895,17 @@ extern GlobalItemList* pSaveLoadManager;
 
 void BGSSaveLoadFileEntry_DeleteGame(void* item);
 
-void UISaveLoadManager::DeleteSave(int32_t index)
+void UISaveLoadManager::DeleteSave(int32_t aiSaveIndex)
 {
-    if (index < 0)
+    if (aiSaveIndex < 0)
         return;
 
     ItemListHolder* list = (ItemListHolder*)pSaveLoadManager;
     int32_t count = list->count;
-    if (index >= count)
+    if (aiSaveIndex >= count)
         return;
 
-    uint32_t slot = (uint32_t)(count - index - 1);
+    uint32_t slot = (uint32_t)(count - aiSaveIndex - 1);
     void* item = ((GlobalItemList*)list)->items[slot];
     if (item == 0)
         return;
@@ -941,16 +941,16 @@ public:
 
 // src: PC_PDB_2019 0x1412bd010 (UISaveLoadManager::ParseDateString)
 bool UISaveLoadManager::ParseDateString(BGSSaveLoadFileEntry* apSaveEntry, BSString& arOutString) const {
-    _FILETIME fileTime;
-    apSaveEntry->GetSaveCreationFileTime(fileTime);
-    if (fileTime.dwHighDateTime == 0 && fileTime.dwLowDateTime == 0) {
+    _FILETIME saveFileTime;
+    apSaveEntry->GetSaveCreationFileTime(saveFileTime);
+    if (saveFileTime.dwHighDateTime == 0 && saveFileTime.dwLowDateTime == 0) {
         return false;
     }
     _FILETIME localTime;
-    FileTimeToLocalFileTime(&fileTime, &localTime);
-    _SYSTEMTIME systemTime;
-    FileTimeToSystemTime(&localTime, &systemTime);
-    FormatBSString(&arOutString, "%u/%u/%d", systemTime.wMonth, systemTime.wDay, systemTime.wYear % 100);
+    FileTimeToLocalFileTime(&saveFileTime, &localTime);
+    _SYSTEMTIME LocalSysTime;
+    FileTimeToSystemTime(&localTime, &LocalSysTime);
+    FormatBSString(&arOutString, "%u/%u/%d", LocalSysTime.wMonth, LocalSysTime.wDay, LocalSysTime.wYear % 100);
     return true;
 }
 }   // namespace ns_UISaveLoadManager_ParseDateString
@@ -975,19 +975,19 @@ extern float LoadingMenu_fLoadGameLevelThreshold;
 void BGSSaveLoadFileEntry_LoadData(BGSSaveLoadFileEntry* event);
 uint32_t BGSSaveLoadFileEntry_GetPlayerLevel(BGSSaveLoadFileEntry* event);
 
-void UISaveLoadManager_QueueLoadGame(AudioEventVisitor* visitor, BGSSaveLoadFileEntry* event)
+void UISaveLoadManager_QueueLoadGame(AudioEventVisitor* visitor, BGSSaveLoadFileEntry* apSaveEntry)
 {
-    if (event)
+    if (apSaveEntry)
     {
-        BGSSaveLoadFileEntry_LoadData(event);
-        const float pitch = event->fLevelThreshold;
-        const float volume = event->fLevelProgress;
-        LoadingMenu_uiLoadGameLevel = BGSSaveLoadFileEntry_GetPlayerLevel(event);
+        BGSSaveLoadFileEntry_LoadData(apSaveEntry);
+        const float pitch = apSaveEntry->fLevelThreshold;
+        const float volume = apSaveEntry->fLevelProgress;
+        LoadingMenu_uiLoadGameLevel = BGSSaveLoadFileEntry_GetPlayerLevel(apSaveEntry);
         LoadingMenu_fLoadGameLevelProgress = volume;
         LoadingMenu_fLoadGameLevelThreshold = pitch;
         AudioManager* manager = pSaveLoadManager;
         manager->flags |= 0x40;
-        manager->activeEvent = event;
+        manager->activeEvent = apSaveEntry;
     }
 }
 }   // namespace ns_UISaveLoadManager_QueueLoadGame
@@ -1117,10 +1117,10 @@ void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, UISaveLo
 extern UISaveLoadManager_lambda_0bc98640_operator_call_Registry* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 // Registers the target under the given id when one is supplied; always reports false.
-bool UISaveLoadManager_lambda_0bc98640_operator_call(const uint32_t* id, UISaveLoadManager_lambda_0bc98640_operator_call_Target** target)
+bool UISaveLoadManager_lambda_0bc98640_operator_call(const uint32_t* id, UISaveLoadManager_lambda_0bc98640_operator_call_Target** aHandle)
 {
-    if (*target) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->table, *target, *id);
+    if (*aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->table, *aHandle, *id);
     }
     return false;
 }
@@ -1131,10 +1131,10 @@ namespace ns_UISaveLoadManager_lambda_e421da7c_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool UISaveLoadManager_lambda_e421da7c_operator_call(unsigned int* apValue, void** appObject)
+bool UISaveLoadManager_lambda_e421da7c_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_UISaveLoadManager_lambda_e421da7c_operator_call
@@ -1152,10 +1152,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool UISaveLoadManager_lambda_2899106d_operator_call(void* context, Entry** item)
+bool UISaveLoadManager_lambda_2899106d_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -1190,9 +1190,9 @@ namespace ns_UISaveLoadManager_lambda_3c50c1a0_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool UISaveLoadManager_lambda_3c50c1a0_operator_call(void*, void** handle)
+bool UISaveLoadManager_lambda_3c50c1a0_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_UISaveLoadManager_lambda_3c50c1a0_operator_call

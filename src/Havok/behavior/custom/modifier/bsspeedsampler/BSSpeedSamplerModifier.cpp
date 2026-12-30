@@ -232,16 +232,16 @@ extern void* hkbModifier_vftable[];
 extern void* BSSpeedSamplerModifier_vftable[];
 void hkbNode_ctor();
 
-BSSpeedSamplerModifier* BSSpeedSamplerModifier_ctor(BSSpeedSamplerModifier* apThis, Arg1* apArg1)
+BSSpeedSamplerModifier* BSSpeedSamplerModifier_ctor(BSSpeedSamplerModifier* apThis, Arg1* mod)
 {
 	hkbNode_ctor();
 	apThis->pVtable = hkbModifier_vftable;
-	apThis->m_enable = (unsigned char)apArg1->u50;
+	apThis->m_enable = (unsigned char)mod->u50;
 	apThis->pVtable = BSSpeedSamplerModifier_vftable;
-	apThis->m_state = apArg1->u58;
-	apThis->m_direction = apArg1->u5c;
-	apThis->m_goalSpeed = apArg1->u60;
-	unsigned int u642 = apArg1->u64;
+	apThis->m_state = mod->u58;
+	apThis->m_direction = mod->u5c;
+	apThis->m_goalSpeed = mod->u60;
+	unsigned int u642 = mod->u64;
 	apThis->m_userData = apThis->m_userData | 2;
 	apThis->m_speedOut = u642;
 	return apThis;
@@ -317,13 +317,13 @@ struct MemoryRouter
     MemoryAllocator* heap;
 };
 
-void BSSpeedSamplerModifier_operator_delete(AllocatedBlock* block, size_t fallbackSize)
+void BSSpeedSamplerModifier_operator_delete(AllocatedBlock* p, size_t nbytes)
 {
-    const uint16_t size = block->allocationSize;
+    const uint16_t size = p->allocationSize;
     if (size != 0xffffu)
-        fallbackSize = size;
+        nbytes = size;
     MemoryRouter* router = static_cast<MemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    return router->heap->BlockFree(block, static_cast<int32_t>(fallbackSize));
+    return router->heap->BlockFree(p, static_cast<int32_t>(nbytes));
 }
 }   // namespace ns_BSSpeedSamplerModifier_operator_delete
 
@@ -360,10 +360,10 @@ public:
 extern ValueProvider* BSISpeedSamplerDB_pInstanceS;
 
 // Asks the installed provider for the value, or returns the default when none is installed.
-float BSISpeedSamplerDB_QuerySpeed(void* object, int id, float value, float defaultValue)
+float BSISpeedSamplerDB_QuerySpeed(void* arContext, int aiState, float afDir, float afGoalSpeed)
 {
     if (BSISpeedSamplerDB_pInstanceS)
-        return BSISpeedSamplerDB_pInstanceS->GetValue(object, id, value, defaultValue);
-    return defaultValue;
+        return BSISpeedSamplerDB_pInstanceS->GetValue(arContext, aiState, afDir, afGoalSpeed);
+    return afGoalSpeed;
 }
 }   // namespace ns_BSISpeedSamplerDB_QuerySpeed

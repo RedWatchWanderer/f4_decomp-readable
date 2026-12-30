@@ -1479,7 +1479,7 @@ struct hknpPhysicsSceneData {
 
 int hkString_strCmp(uint64_t key, void* context);
 
-hknpPhysicsSystemData* hknpPhysicsSceneData::getSystemByName(void* context)
+hknpPhysicsSystemData* hknpPhysicsSceneData::getSystemByName(void* name)
 {
     for (int index = 0; index < m_systemDatas_m_size; ++index)
     {
@@ -1488,13 +1488,13 @@ hknpPhysicsSystemData* hknpPhysicsSceneData::getSystemByName(void* context)
         int result;
         if (flags != 0)
         {
-            if (context == 0)
+            if (name == 0)
                 continue;
-            result = hkString_strCmp(flags, context);
+            result = hkString_strCmp(flags, name);
         }
         else
         {
-            result = context ? -1 : 0;
+            result = name ? -1 : 0;
         }
         if (result == 0)
             return m_systemDatas_m_data[index];
@@ -1520,12 +1520,12 @@ struct hknpPhysicsSystemData
 
 hknpPhysicsSystemData* hknpPhysicsSceneData_getBodySystem(void* self, int* index);
 
-void* hknpPhysicsSceneData_getBodyCinfo(void* self, int index)
+void* hknpPhysicsSceneData_getBodyCinfo(void* self, int bodyId)
 {
-    hknpPhysicsSystemData* container = hknpPhysicsSceneData_getBodySystem(self, &index);
+    hknpPhysicsSystemData* container = hknpPhysicsSceneData_getBodySystem(self, &bodyId);
     if (container != 0)
     {
-        long long idx = index;
+        long long idx = bodyId;
         return (char*)container->m_bodyCinfos_m_data + (idx * 3) * 32;
     }
     return 0;
@@ -1868,10 +1868,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hknpRefWorldCinfo_operator_new(unsigned long long value)
+void hknpRefWorldCinfo_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hknpRefWorldCinfo_operator_new
 
@@ -2011,10 +2011,10 @@ struct Array
 
 void hkArrayUtil_reserveMore(void* allocator, void* array, int entrySize);
 
-Entry* hkArrayBase_hkRefPtr_hknpPhysicsSystemData_expandOne(Array* array, void* allocator)
+Entry* hkArrayBase_hkRefPtr_hknpPhysicsSystemData_expandOne(Array* array, void* alloc)
 {
     if (array->count == (array->capacityAndFlags & 0x3fffffff))
-        hkArrayUtil_reserveMore(allocator, array, sizeof(Entry));
+        hkArrayUtil_reserveMore(alloc, array, sizeof(Entry));
     Entry* entry = array->entries + array->count;
     if (entry != nullptr)
         entry->value = 0;

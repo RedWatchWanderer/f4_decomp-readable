@@ -29,18 +29,18 @@ FontHandle* FontManager::CreateFontHandle(const char* pfontName, unsigned int ma
     const char* pname = pfontName;
     const char* comma;
     do {
-        char nameBuf[128];
+        char buf[128];
         const char* name;
         comma = strchr(pname, ',');
         if (comma) {
             size_t len = comma - pname;
             if (len > 0x7f)
                 continue;
-            strncpy_s(nameBuf, 0x7f, pname, len);
+            strncpy_s(buf, 0x7f, pname, len);
             ++pname;
-            nameBuf[len] = 0;
+            buf[len] = 0;
             pname += len;
-            name = nameBuf;
+            name = buf;
         } else {
             name = pname;
         }

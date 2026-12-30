@@ -34,12 +34,12 @@ void* MemoryManager_UpdateInitState(void*, void*);
 void TES_PurgeBufferedCells(TES* apThis)
 {
     {
-        void* tmp;
+        void* clearAndUnload;
         char tmp2;
-        tmp = apThis;
+        clearAndUnload = apThis;
         void* result = BSTSingletonImplicit_MemoryLevelManager_QInstance(apThis);
         MemoryLevelManager_BeginMemoryFree(result, &tmp2, 0, 1);
-        TES_lambda_089a2d41_operator_call(&tmp);
+        TES_lambda_089a2d41_operator_call(&clearAndUnload);
         MemoryLevelManager_FreeReleasedObjects(result);
         MemoryLevelManager_EndMemoryFree(result, &tmp2);
     }
@@ -242,20 +242,20 @@ struct TES
     void MoveInteriorCellToBufferPosition(TESObjectCELL* value, uint32_t index);
 };
 
-void TES::MoveInteriorCellToBufferPosition(TESObjectCELL* value, uint32_t index)
+void TES::MoveInteriorCellToBufferPosition(TESObjectCELL* apCell, uint32_t auiIndex)
 {
     uint32_t count = iInteriorBufferSize_uValue_str;
-    if (index >= count)
+    if (auiIndex >= count)
         return;
 
-    if (pInteriorBuffer[index] == value)
+    if (pInteriorBuffer[auiIndex] == apCell)
         return;
 
     for (uint32_t i = 0; i < count; ++i) {
-        if (pInteriorBuffer[i] == value) {
-            if (i != index) {
-                pInteriorBuffer[i] = pInteriorBuffer[index];
-                pInteriorBuffer[index] = value;
+        if (pInteriorBuffer[i] == apCell) {
+            if (i != auiIndex) {
+                pInteriorBuffer[i] = pInteriorBuffer[auiIndex];
+                pInteriorBuffer[auiIndex] = apCell;
             }
             break;
         }
@@ -329,20 +329,20 @@ extern void* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 bool TES_LineVsRect(tagRECT* r, void* a, void* b, NiPoint3* pos);
 void* TESDataHandler_GetCellFromWorldCoord(void* world, float x, float y, void* extra, uint8_t flag);
 
-void* TES::LineIntersectsLoadedCells(void* a, void* b, NiPoint3& pos, float margin)
+void* TES::LineIntersectsLoadedCells(void* aStartPt, void* aEndPt, NiPoint3& aOutputIntersectPt, float afOffsetInside)
 {
     if (tes_2->active)
         return 0;
-    int m = (int)margin;
+    int m = (int)afOffsetInside;
     int half = (unsigned)uGridsToLoad_uValue_str >> 1;
-    tagRECT r;
-    r.a = ((cellX - half) << 12) + m;
-    r.d = ((cellY - half) << 12) + m;
-    r.c = ((half + 1 + cellX) << 12) - m;
-    r.b = ((half + 1 + cellY) << 12) - m;
+    tagRECT loadedRect;
+    loadedRect.a = ((cellX - half) << 12) + m;
+    loadedRect.d = ((cellY - half) << 12) + m;
+    loadedRect.c = ((half + 1 + cellX) << 12) - m;
+    loadedRect.b = ((half + 1 + cellY) << 12) - m;
     void* result = 0;
-    if (TES_LineVsRect(&r, a, b, &pos))
-        result = TESDataHandler_GetCellFromWorldCoord(BSTSingletonSDMBase_pinstanceS_TESDataHandler, pos.x, pos.y, extra, 0);
+    if (TES_LineVsRect(&loadedRect, aStartPt, aEndPt, &aOutputIntersectPt))
+        result = TESDataHandler_GetCellFromWorldCoord(BSTSingletonSDMBase_pinstanceS_TESDataHandler, aOutputIntersectPt.x, aOutputIntersectPt.y, extra, 0);
     return result;
 }
 }   // namespace ns_TES_LineIntersectsLoadedCells
@@ -1238,12 +1238,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
 extern void* MemoryManager_Allocate(void* manager, uint64_t size, uint32_t alignment, bool aligned);
 
-void* LoadedAreaBound_operator_new(uint64_t size)
+void* LoadedAreaBound_operator_new(uint64_t blocksize)
 {
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 16, true);
+    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, blocksize, 16, true);
 }
 }   // namespace ns_LoadedAreaBound_operator_new
 
@@ -1264,13 +1264,13 @@ struct RefPtr {
 };
 
 // Takes a reference to the new object and releases the old one.
-RefPtr* RefPtr::BSTSmartPointer_operator_assign_TESModelDB(RefObject* other)
+RefPtr* RefPtr::BSTSmartPointer_operator_assign_TESModelDB(RefObject* apRhs)
 {
     RefObject* old = object;
-    if (other != old) {
-        if (other)
-            _InterlockedIncrement(&other->refCount);
-        object = other;
+    if (apRhs != old) {
+        if (apRhs)
+            _InterlockedIncrement(&apRhs->refCount);
+        object = apRhs;
         if (old && _InterlockedDecrement(&old->refCount) == 0)
             delete old;
     }
@@ -1295,18 +1295,18 @@ struct RefCell42a {
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BSFadeNode_operator_assign_TES(RefCell42a* self, RefCounted42a* next)
+RefCell42a* NiPointer_BSFadeNode_operator_assign_TES(RefCell42a* self, RefCounted42a* apObject)
 {
     RefCounted42a* prev = self->held;
 
-    if (prev != next) {
-        if (next != NULL) {
-            _InterlockedIncrement(&next->count);
+    if (prev != apObject) {
+        if (apObject != NULL) {
+            _InterlockedIncrement(&apObject->count);
         }
-        self->held = next;
+        self->held = apObject;
         if (prev != NULL) {
             if (_InterlockedDecrement(&prev->count) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(next));
+                prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -1349,18 +1349,18 @@ struct RefCell42a {
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_LoadedAreaBound_operator_assign(RefCell42a* self, RefCounted42a* next)
+RefCell42a* NiPointer_LoadedAreaBound_operator_assign(RefCell42a* self, RefCounted42a* apObject)
 {
     RefCounted42a* prev = self->held;
 
-    if (prev != next) {
-        if (next != NULL) {
-            _InterlockedIncrement(&next->count);
+    if (prev != apObject) {
+        if (apObject != NULL) {
+            _InterlockedIncrement(&apObject->count);
         }
-        self->held = next;
+        self->held = apObject;
         if (prev != NULL) {
             if (_InterlockedDecrement(&prev->count) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(next));
+                prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -1403,18 +1403,18 @@ struct RefCell42a {
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_NiTexture_operator_assign_TES(RefCell42a* self, RefCounted42a* next)
+RefCell42a* NiPointer_NiTexture_operator_assign_TES(RefCell42a* self, RefCounted42a* apObject)
 {
     RefCounted42a* prev = self->held;
 
-    if (prev != next) {
-        if (next != NULL) {
-            _InterlockedIncrement(&next->count);
+    if (prev != apObject) {
+        if (apObject != NULL) {
+            _InterlockedIncrement(&apObject->count);
         }
-        self->held = next;
+        self->held = apObject;
         if (prev != NULL) {
             if (_InterlockedDecrement(&prev->count) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(next));
+                prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -1433,9 +1433,9 @@ struct Object
     uint32_t value;
 };
 
-Object* SettingT_INIPrefSettingCollection_operator_assign_uint(Object* object, uint32_t value)
+Object* SettingT_INIPrefSettingCollection_operator_assign_uint(Object* object, uint32_t aiValue)
 {
-    object->value = value;
+    object->value = aiValue;
     SettingHandlerMap_SettingUpdated(object);
     return object;
 }
@@ -1451,10 +1451,10 @@ struct FlaggedHolder {
     RefPtr ref;
 };
 
-FlaggedHolder* BSResource_EntryDBTraits_CArgs_operator_assign_BSMaterialDB(FlaggedHolder* self, const FlaggedHolder* rhs)
+FlaggedHolder* BSResource_EntryDBTraits_CArgs_operator_assign_BSMaterialDB(FlaggedHolder* self, const FlaggedHolder* arRhs)
 {
-    self->flag = rhs->flag;
-    BSFixedString_operator_assign(&self->ref, &rhs->ref);
+    self->flag = arRhs->flag;
+    BSFixedString_operator_assign(&self->ref, &arRhs->ref);
     return self;
 }
 }   // namespace ns_BSResource_EntryDBTraits_CArgs_operator_assign_BSMaterialDB

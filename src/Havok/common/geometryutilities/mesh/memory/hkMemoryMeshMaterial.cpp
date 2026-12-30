@@ -146,11 +146,11 @@ struct hkMeshVertexBuffer
 };
 
 // src: PC_PDB_2019 0x141f59ca0
-hkMeshVertexBuffer* hkMemoryMeshMaterial_createCompatibleVertexBuffer(hkMemoryMeshMaterial* self, hkMeshVertexBuffer* value)
+hkMeshVertexBuffer* hkMemoryMeshMaterial_createCompatibleVertexBuffer(hkMemoryMeshMaterial* self, hkMeshVertexBuffer* buffer)
 {
-    if (value->m_state != 0)
+    if (buffer->m_state != 0)
     {
-        long* counter = (long*)&value->m_low;
+        long* counter = (long*)&buffer->m_low;
         unsigned long expected;
         unsigned long desired;
         do
@@ -160,7 +160,7 @@ hkMeshVertexBuffer* hkMemoryMeshMaterial_createCompatibleVertexBuffer(hkMemoryMe
             desired = (mixed & 0xffff) ^ expected;
         } while (_InterlockedCompareExchange(counter, (long)desired, (long)expected) != (long)expected);
     }
-    return value;
+    return buffer;
 }
 }   // namespace ns_hkMemoryMeshMaterial_createCompatibleVertexBuffer
 
@@ -302,20 +302,20 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void hkMemoryMeshMaterial_setTexture(hkMemoryMeshMaterial* apArg1, int apArg2, hkMeshTexture* apArg3)
+void hkMemoryMeshMaterial_setTexture(hkMemoryMeshMaterial* apArg1, int i, hkMeshTexture* texture)
 {
-    Object2* value3 = (Object2*)((uint8_t*)apArg1->m18 + (__int64)apArg2 * 8);
-    if (apArg3 != 0)
+    Object2* value3 = (Object2*)((uint8_t*)apArg1->m18 + (__int64)i * 8);
+    if (texture != 0)
     {
-        void* value2 = (uint8_t*)apArg1->m18 + (__int64)apArg2 * 8;
-        HkAddReference(apArg3);
+        void* value2 = (uint8_t*)apArg1->m18 + (__int64)i * 8;
+        HkAddReference(texture);
         value3 = (Object2*)value2;
     }
     if (value3->m0 != 0)
     {
         HkRemoveReference(value3->m0);
     }
-    value3->m0 = apArg3;
+    value3->m0 = texture;
 }
 }   // namespace ns_hkMemoryMeshMaterial_setTexture
 
@@ -785,9 +785,9 @@ public:
 };
 
 template <class T>
-void hkArrayBase<T>::_insertAt(hkMemoryAllocator& alloc, int i, T const* t, int count)
+void hkArrayBase<T>::_insertAt(hkMemoryAllocator& alloc, int index, T const* p, int numtoinsert)
 {
-	_spliceInto(alloc, i, 0, t, count);
+	_spliceInto(alloc, index, 0, p, numtoinsert);
 }
 
 template void hkArrayBase<hkRefPtr<hkMeshTexture>>::_insertAt(hkMemoryAllocator& alloc, int i, hkRefPtr<hkMeshTexture> const* t, int count);
@@ -1388,18 +1388,18 @@ template <class T, class Allocator>
 class hkArray : public hkArrayBase<T>
 {
 public:
-    void setSize(int n)
+    void setSize(int size)
     {
         int cap = this->getCapacity();
-        if (cap < n)
+        if (cap < size)
         {
             int cap2 = 2 * cap;
-            int newCap = (n < cap2) ? cap2 : n;
+            int newCap = (size < cap2) ? cap2 : size;
             hkArrayUtil::_reserve(Allocator().get(), this, newCap, sizeof(T));
         }
-        hkArrayUtil::destruct<T>(this->m_data + n, this->m_size - n);
-        hkArrayUtil::construct<T>(this->m_data + this->m_size, n - this->m_size);
-        this->m_size = n;
+        hkArrayUtil::destruct<T>(this->m_data + size, this->m_size - size);
+        hkArrayUtil::construct<T>(this->m_data + this->m_size, size - this->m_size);
+        this->m_size = size;
     }
 };
 
@@ -1452,9 +1452,9 @@ public:
     virtual void setUserData(unsigned __int64);
 };
 
-void hkMemoryMeshMaterial::setUserData(unsigned __int64 value)
+void hkMemoryMeshMaterial::setUserData(unsigned __int64 userData)
 {
-    *reinterpret_cast<unsigned __int64*>(const_cast<char*>(reinterpret_cast<const char*>(this)) + 0x70) = value;
+    *reinterpret_cast<unsigned __int64*>(const_cast<char*>(reinterpret_cast<const char*>(this)) + 0x70) = userData;
 }
 }   // namespace ns_hkMemoryMeshMaterial_setUserData
 

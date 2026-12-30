@@ -23,9 +23,9 @@ struct BSTEventSinkDeferredDeleter_QueueStatusEventPtrArray : BSTArrayHeapAlloca
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkDeferredDeleter_QueueStatusEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkDeferredDeleter_QueueStatusEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkDeferredDeleter_QueueStatusEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkDeferredDeleter_QueueStatusEvent*));
 }
 }   // namespace ns_BSTArray_MoveItems_DeferredDeleter
 
@@ -749,7 +749,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_DeferredDeleter_QueueStatusEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_DeferredDeleter_QueueStatusEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -763,7 +763,7 @@ void Unknown::BSTEventSource_DeferredDeleter_QueueStatusEvent_Notify(const Unkno
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -794,12 +794,12 @@ struct KeyHandler
 bool QueueWithOverflow_Pop_BSPointerHandle_2048(void* table, uint32_t& key);
 
 // 2 when the table yields no key, otherwise 0 when the handler accepts it and 1 when it does not.
-int ProcessQueuePolicyBase_ReferenceQueuePolicy_PopProcessedItem(KeyHandler* handler, void* argument)
+int ProcessQueuePolicyBase_ReferenceQueuePolicy_PopProcessedItem(KeyHandler* handler, void* aItem)
 {
     uint32_t key = 0;
     int result = 2;
     if (QueueWithOverflow_Pop_BSPointerHandle_2048(&handler->table, key))
-        result = handler->Handle(key, argument) ? 0 : 1;
+        result = handler->Handle(key, aItem) ? 0 : 1;
     return result;
 }
 }   // namespace ns_ProcessQueuePolicyBase_ReferenceQueuePolicy_PopProcessedItem
@@ -967,7 +967,7 @@ public:
 // src: PC_PDB_2019 0x140d32e40
 bool CleanupQueue::ProcessNextItem()
 {
-    BSPointerHandle kOutHandle;
+    BSPointerHandle topItem;
     BSPointerHandle kInHandle;
     ProcessResult eResult = kEmpty;
     ReferenceHandleProcessPolicy& rProcess = kProcessPolicy;
@@ -975,10 +975,10 @@ bool CleanupQueue::ProcessNextItem()
 
     if (QueueWithOverflow_Pop_BSPointerHandle_2048(&kInputQueue, kInHandle))
     {
-        eResult = rProcess.Process(kInHandle, kOutHandle) ? kSuccess : kFailure;
+        eResult = rProcess.Process(kInHandle, topItem) ? kSuccess : kFailure;
         if (eResult == kSuccess)
         {
-            QueueWithOverflow_Push_BSPointerHandle_TESObjectREFR(&rPost, kOutHandle);
+            QueueWithOverflow_Push_BSPointerHandle_TESObjectREFR(&rPost, topItem);
         }
     }
 
@@ -1061,12 +1061,12 @@ struct Processor
 bool CleanupQueue_ProcessNextItem_TempEffectQueuePolicy(Processor* processor)
 {
     Filter* filter = &processor->filter;
-    TempEffect* output = 0;
+    TempEffect* topItem = 0;
     TempEffect* popped = 0;
     int status = 2;
 
     if (QueueWithOverflow_NiPointer_BSTempEffect_2048_Pop(&filter->overflow, &popped))
-        status = !filter->unk00(&popped, &output);
+        status = !filter->unk00(&popped, &topItem);
     DecRef(popped);
 
     if (status == 0)
@@ -1075,7 +1075,7 @@ bool CleanupQueue_ProcessNextItem_TempEffectQueuePolicy(Processor* processor)
         if (slot)
         {
             TempEffect* previous = (&slot[0])[0];
-            TempEffect* outgoing = (&output)[0];
+            TempEffect* outgoing = (&topItem)[0];
             if (previous != outgoing)
             {
                 IncRef(outgoing);
@@ -1091,8 +1091,8 @@ bool CleanupQueue_ProcessNextItem_TempEffectQueuePolicy(Processor* processor)
             TempEffect** freeSlot = BSTObjectArena_Reserve_BSTempEffect(&processor->arena);
             if (freeSlot)
             {
-                (&freeSlot[0])[0] = output;
-                TempEffect* held = output;
+                (&freeSlot[0])[0] = topItem;
+                TempEffect* held = topItem;
                 IncRef(held);
                 (&freeSlot[0])[0] = held;
             }
@@ -1102,7 +1102,7 @@ bool CleanupQueue_ProcessNextItem_TempEffectQueuePolicy(Processor* processor)
     }
 
     bool result = status != 2;
-    DecRef(output);
+    DecRef(topItem);
     return result;
 }
 }   // namespace ns_CleanupQueue_ProcessNextItem_TempEffectQueuePolicy
@@ -1155,9 +1155,9 @@ uint32_t DoNothingProcessPolicy_AnimationQueuePolicy_ProcessNow(char* self, char
 namespace ns_DoNothingProcessPolicy_BipedAnimQueuePolicy_ProcessNow {
 void BSTSmartPointer_operator_assign_BipedAnim_ExtraDataList(void*, void*, void*);
 
-int DoNothingProcessPolicy_BipedAnimQueuePolicy_ProcessNow(void* apArg1, void* apArg2, void* apArg3)
+int DoNothingProcessPolicy_BipedAnimQueuePolicy_ProcessNow(void* apArg1, void* aItem, void* arProcessedItem)
 {
-    BSTSmartPointer_operator_assign_BipedAnim_ExtraDataList(apArg3, apArg2, apArg3);
+    BSTSmartPointer_operator_assign_BipedAnim_ExtraDataList(arProcessedItem, aItem, arProcessedItem);
     return 0;
 }
 }   // namespace ns_DoNothingProcessPolicy_BipedAnimQueuePolicy_ProcessNow
@@ -1455,19 +1455,19 @@ struct Owner
     char overflow[8];           // 0xe08
 };
 
-void Owner::QueueWithOverflow_TESBoundObject_64_Push(void** value) throw()
+void Owner::QueueWithOverflow_TESBoundObject_64_Push(void** aItem) throw()
 {
     Node* node = BSTLocklessQueue_PtrMultiProdCons_TESBoundObject_128_0_Next(pool);
     if (node)
     {
-        node->value = *value;
+        node->value = *aItem;
         BSTLocklessQueue_PtrMultiProdCons_TESBoundObject_128_0_Add(list, node);
         return;
     }
     BSAutoLock guard(&lock);
     node = BSTObjectArena_TESBoundObject_BSTObjectArenaHeapAlloc_256_Reserve(overflow);
     if (node)
-        node->value = *value;
+        node->value = *aItem;
 }
 }   // namespace ns_QueueWithOverflow_TESBoundObject_64_Push
 
@@ -1526,12 +1526,12 @@ static __forceinline void Unlock(BSSpinLock* pLock)
 }
 
 // Pushes a value onto the queue, or stores it into a fresh pool slot.  src: reasoned name
-void QueueWithOverflow_Push_BSPointerHandle_TESObjectREFR(Owner* pOwner, const uint32_t* puiValue)
+void QueueWithOverflow_Push_BSPointerHandle_TESObjectREFR(Owner* pOwner, const uint32_t* aItem)
 {
     Slot* pSlot = BSTLocklessQueue_PtrMultiProdCons_Next_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_128(&pOwner->m_kPoolA);
     if (pSlot != NULL)
     {
-        pSlot->m_uiValue = *puiValue;
+        pSlot->m_uiValue = *aItem;
         BSTLocklessQueue_PtrMultiProdCons_Add_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_128(&pOwner->m_kQueue, pSlot);
         return;
     }
@@ -1540,7 +1540,7 @@ void QueueWithOverflow_Push_BSPointerHandle_TESObjectREFR(Owner* pOwner, const u
     BSSpinLock_Lock(pLock, 0);
     Slot* pOther = BSTObjectArena_Reserve_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSTObjectArenaHeapAlloc(&pOwner->m_kPoolB);
     if (pOther != NULL)
-        pOther->m_uiValue = *puiValue;
+        pOther->m_uiValue = *aItem;
     if (pLock != NULL)
         Unlock(pLock);
 }
@@ -1558,17 +1558,17 @@ struct Cls {
     uint8_t unk_e08[8];
 };
 
-extern "C" void QueueWithOverflow_Push_BSAnimationGraphManager(Cls* self, void** value)
+extern "C" void QueueWithOverflow_Push_BSAnimationGraphManager(Cls* self, void** aItem)
 {
-    if (BSTLocklessQueue_ObjQueueBase_AllocAndProduce_BSAnimationGraphManager(self, value)) {
+    if (BSTLocklessQueue_ObjQueueBase_AllocAndProduce_BSAnimationGraphManager(self, aItem)) {
         return;
     }
     BSSpinLock* lock = &self->lock;
     BSSpinLock_Lock(lock, 0);
     void* slot = BSTObjectArena_Reserve_BSAnimationGraphManager(&self->unk_e08);
     if (slot != nullptr) {
-        *static_cast<void**>(slot) = *value;
-        void* obj = *value;
+        *static_cast<void**>(slot) = *aItem;
+        void* obj = *aItem;
         if (obj != nullptr) {
             _InterlockedIncrement(&reinterpret_cast<RefCounted*>(obj)->refCount);
         }
@@ -1617,12 +1617,12 @@ extern "C" void BSTLocklessQueue_PtrMultiProdCons_Add_BipedAnim(void* apQueued, 
 extern "C" void BSSpinLock_Lock(BSSpinLock* apLock, const char* apId);  // BSSpinLock::Lock  // src: PDB 1.10.155
 extern "C" BipedAnimSmartPointer* BSTObjectArena_Reserve_BipedAnim(void* apArena);
 
-void QueueWithOverflow::Push(const BipedAnimSmartPointer* apItem)
+void QueueWithOverflow::Push(const BipedAnimSmartPointer* aItem)
 {
     BipedAnimSmartPointer* slot = BSTLocklessQueue_PtrMultiProdCons_Next_BipedAnim(&ItemQueue.Free);
     if (slot != nullptr)
     {
-        BSTSmartPointer_operator_assign_BipedAnim_ExtraDataList(slot, apItem);
+        BSTSmartPointer_operator_assign_BipedAnim_ExtraDataList(slot, aItem);
         BSTLocklessQueue_PtrMultiProdCons_Add_BipedAnim(&ItemQueue.Queued, slot);
         return;
     }
@@ -1633,9 +1633,9 @@ void QueueWithOverflow::Push(const BipedAnimSmartPointer* apItem)
     BipedAnimSmartPointer* overflow = BSTObjectArena_Reserve_BipedAnim(&OverflowA);
     if (overflow != nullptr)
     {
-        overflow->pPtr = apItem->pPtr;
-        if (apItem->pPtr != nullptr)
-            _InterlockedIncrement(apItem->pPtr);
+        overflow->pPtr = aItem->pPtr;
+        if (aItem->pPtr != nullptr)
+            _InterlockedIncrement(aItem->pPtr);
     }
 
     if (lock != nullptr)
@@ -1711,14 +1711,14 @@ bool BSTLocklessQueue_ObjQueueBase_AllocAndProduce_BSCloneReserver(PointerQueue*
 CountedPtr* BSTObjectArena_Reserve_BSCloneReserver(PointerPool* pool) throw();
 
 // Queues a copy of the pointer unless the queue is shut down.
-void QueueWithOverflow_NiPointer_BSCloneReserver_64_Push(PointerQueue* queue, const CountedPtr* item)
+void QueueWithOverflow_NiPointer_BSCloneReserver_64_Push(PointerQueue* queue, const CountedPtr* aItem)
 {
     if (BSTLocklessQueue_ObjQueueBase_AllocAndProduce_BSCloneReserver(queue))
         return;
     AutoLock guard(&queue->lock);
     CountedPtr* slot = BSTObjectArena_Reserve_BSCloneReserver(&queue->pool);
     if (slot)
-        new (slot) CountedPtr(*item);
+        new (slot) CountedPtr(*aItem);
 }
 }   // namespace ns_QueueWithOverflow_NiPointer_BSCloneReserver_64_Push
 
@@ -1755,9 +1755,9 @@ bool BSTLocklessQueue_ObjQueueBase_AllocAndProduce_BSTempEffect_16(ObserverRegis
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t spinCount);
 ObserverPointer* BSTObjectArena_Reserve_BSTempEffect(ObserverArray* array);
 
-void QueueWithOverflow_NiPointer_BSTempEffect_16_Push(ObserverRegistry* registry, const ObserverPointer& observer)
+void QueueWithOverflow_NiPointer_BSTempEffect_16_Push(ObserverRegistry* registry, const ObserverPointer& aItem)
 {
-    if (!BSTLocklessQueue_ObjQueueBase_AllocAndProduce_BSTempEffect_16(registry, observer))
+    if (!BSTLocklessQueue_ObjQueueBase_AllocAndProduce_BSTempEffect_16(registry, aItem))
     {
         BSSpinLock* lock = &registry->lock;
         BSSpinLock_Lock(lock, 0);
@@ -1765,7 +1765,7 @@ void QueueWithOverflow_NiPointer_BSTempEffect_16_Push(ObserverRegistry* registry
         ObserverPointer* added = BSTObjectArena_Reserve_BSTempEffect(array);
         if (added)
         {
-            added->ObserverPointer::ObserverPointer(observer);
+            added->ObserverPointer::ObserverPointer(aItem);
         }
 
         if (lock)
@@ -1843,14 +1843,14 @@ bool BSTLocklessQueue_ObjQueueBase_AllocAndProduce_BSTempEffect_4096(PointerQueu
 CountedPtr* BSTObjectArena_Reserve_BSTempEffect(PointerPool* pool) throw();
 
 // Queues a copy of the pointer unless the queue is shut down.
-void QueueWithOverflow_NiPointer_BSTempEffect_2048_Push(PointerQueue* queue, const CountedPtr* item)
+void QueueWithOverflow_NiPointer_BSTempEffect_2048_Push(PointerQueue* queue, const CountedPtr* aItem)
 {
     if (BSTLocklessQueue_ObjQueueBase_AllocAndProduce_BSTempEffect_4096(queue))
         return;
     AutoLock guard(&queue->lock);
     CountedPtr* slot = BSTObjectArena_Reserve_BSTempEffect(&queue->pool);
     if (slot)
-        new (slot) CountedPtr(*item);
+        new (slot) CountedPtr(*aItem);
 }
 }   // namespace ns_QueueWithOverflow_NiPointer_BSTempEffect_2048_Push
 
@@ -1909,14 +1909,14 @@ bool BSTLocklessQueue_ObjQueueBase_AllocAndProduce_NiAVObject(PointerQueue* queu
 CountedPtr* BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaHeapAlloc_256_Reserve(PointerPool* pool) throw();
 
 // Queues a copy of the pointer unless the queue is shut down.
-void QueueWithOverflow_NiPointer_NiAVObject_64_Push(PointerQueue* queue, const CountedPtr* item)
+void QueueWithOverflow_NiPointer_NiAVObject_64_Push(PointerQueue* queue, const CountedPtr* aItem)
 {
     if (BSTLocklessQueue_ObjQueueBase_AllocAndProduce_NiAVObject(queue))
         return;
     AutoLock guard(&queue->lock);
     CountedPtr* slot = BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaHeapAlloc_256_Reserve(&queue->pool);
     if (slot)
-        new (slot) CountedPtr(*item);
+        new (slot) CountedPtr(*aItem);
 }
 }   // namespace ns_QueueWithOverflow_NiPointer_NiAVObject_64_Push
 
@@ -1975,14 +1975,14 @@ bool BSTLocklessQueue_ObjQueueBase_AllocAndProduce_QueuedFile(PointerQueue* queu
 CountedPtr* BSTObjectArena_NiPointer_QueuedFile_BSTObjectArenaHeapAlloc_256_Reserve(PointerPool* pool) throw();
 
 // Queues a copy of the pointer unless the queue is shut down.
-void QueueWithOverflow_NiPointer_QueuedFile_64_Push(PointerQueue* queue, const CountedPtr* item)
+void QueueWithOverflow_NiPointer_QueuedFile_64_Push(PointerQueue* queue, const CountedPtr* aItem)
 {
     if (BSTLocklessQueue_ObjQueueBase_AllocAndProduce_QueuedFile(queue))
         return;
     AutoLock guard(&queue->lock);
     CountedPtr* slot = BSTObjectArena_NiPointer_QueuedFile_BSTObjectArenaHeapAlloc_256_Reserve(&queue->pool);
     if (slot)
-        new (slot) CountedPtr(*item);
+        new (slot) CountedPtr(*aItem);
 }
 }   // namespace ns_QueueWithOverflow_NiPointer_QueuedFile_64_Push
 
@@ -2140,15 +2140,15 @@ struct EventSinkLists
 };
 
 // Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_DeferredDeleter_QueueStatusEvent_RegisterSink(EventSinkLists* source, void* sink)
+void BSTEventSource_DeferredDeleter_QueueStatusEvent_RegisterSink(EventSinkLists* source, void* pSink)
 {
-    if (!sink)
+    if (!pSink)
         return;
     BSSpinLock_Lock(&source->lock, 0);
     if (source->notifying > 0)
     {
         SinkArray* list = &source->pendingRegisters;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -2156,14 +2156,14 @@ void BSTEventSource_DeferredDeleter_QueueStatusEvent_RegisterSink(EventSinkLists
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
     else
     {
         SinkArray* list = &source->sinks;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -2171,11 +2171,11 @@ void BSTEventSource_DeferredDeleter_QueueStatusEvent_RegisterSink(EventSinkLists
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
-    uint32_t index = source->pendingUnregisters.Find(sink);
+    uint32_t index = source->pendingUnregisters.Find(pSink);
     if (index != 0xFFFFFFFF)
         source->pendingUnregisters.RemoveAt(index);
     source->lock.Unlock();
@@ -2184,18 +2184,18 @@ void BSTEventSource_DeferredDeleter_QueueStatusEvent_RegisterSink(EventSinkLists
 
 // @f4 0x140d34940
 namespace ns_BSTArray_RemoveFast_DeferredDeleter {
-void BSTArray_RemoveFast_DeferredDeleter(void* storage, uint32_t first, uint32_t count)
+void BSTArray_RemoveFast_DeferredDeleter(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
         BSTArrayBase elements;
     };
     ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
+    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
+    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
+    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
                               moved, 8);
-    array->elements.size -= count;
+    array->elements.size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_RemoveFast_DeferredDeleter
 
@@ -2219,7 +2219,7 @@ struct Object
 
 void BSTObjectArenaHeapAlloc_Deallocate(Object* object, Node* node);
 
-void BSTObjectArena_TESBoundObject_BSTObjectArenaHeapAlloc_256_RemoveHeadPage(Object* object, bool flag)
+void BSTObjectArena_TESBoundObject_BSTObjectArenaHeapAlloc_256_RemoveHeadPage(Object* object, bool abFreeMemory)
 {
     Node* node = object->unknown000;
     Node* next = node->unknown800;
@@ -2234,7 +2234,7 @@ void BSTObjectArena_TESBoundObject_BSTObjectArenaHeapAlloc_256_RemoveHeadPage(Ob
     {
         object->unknown028 = next;
     }
-    if (flag)
+    if (abFreeMemory)
     {
         BSTObjectArenaHeapAlloc_Deallocate(object, node);
         object->unknown000 = next;
@@ -2269,7 +2269,7 @@ struct PagedPointerQueue2048 {
 void BSTObjectArenaHeapAlloc_Deallocate(PagedPointerQueue2048* queue, QueuePage2048* page);
 
 // src: reasoned name from unlinking the first page and freeing or recycling it.
-void DiscardFrontQueuePage2048(PagedPointerQueue2048* queue, bool releaseMemory)
+void DiscardFrontQueuePage2048(PagedPointerQueue2048* queue, bool abFreeMemory)
 {
     QueuePage2048* page = queue->first;
     QueuePage2048* next = page->next;
@@ -2282,7 +2282,7 @@ void DiscardFrontQueuePage2048(PagedPointerQueue2048* queue, bool releaseMemory)
         queue->readPage = next;
     }
 
-    if (releaseMemory) {
+    if (abFreeMemory) {
         BSTObjectArenaHeapAlloc_Deallocate(queue, page);
         queue->first = next;
     } else {
@@ -2309,7 +2309,7 @@ struct Queue {
     char* cur;
     char* first;
 };
-void BSTObjectArena_MovieResource_BSTObjectArenaHeapAlloc_256_RemoveHeadPage(Queue* q, bool freeBlk) {
+void BSTObjectArena_MovieResource_BSTObjectArenaHeapAlloc_256_RemoveHeadPage(Queue* q, bool abFreeMemory) {
     Block* h = q->head;
     Block* next = h->next;
     if (h == q->tail) {
@@ -2320,7 +2320,7 @@ void BSTObjectArena_MovieResource_BSTObjectArenaHeapAlloc_256_RemoveHeadPage(Que
     } else {
         q->first = (char*)next;
     }
-    if (freeBlk) {
+    if (abFreeMemory) {
         BSTObjectArenaHeapAlloc_Deallocate(q, h);
         q->head = next;
     } else {
@@ -2346,7 +2346,7 @@ struct Queue {
     char* cur;
     char* first;
 };
-void BSTObjectArena_RemoveHeadPage_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSTObjectArenaHeapAlloc(Queue* q, bool freeBlk) {
+void BSTObjectArena_RemoveHeadPage_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSTObjectArenaHeapAlloc(Queue* q, bool abFreeMemory) {
     Block* h = q->head;
     Block* next = h->next;
     if (h == q->tail) {
@@ -2357,7 +2357,7 @@ void BSTObjectArena_RemoveHeadPage_BSPointerHandle_TESObjectREFR_BSUntypedPointe
     } else {
         q->first = (char*)next;
     }
-    if (freeBlk) {
+    if (abFreeMemory) {
         BSTObjectArenaHeapAlloc_Deallocate(q, h);
         q->head = next;
     } else {
@@ -2387,7 +2387,7 @@ struct PagedPointerQueue2048 {
 void BSTObjectArenaHeapAlloc_Deallocate(PagedPointerQueue2048* queue, QueuePage2048* page);
 
 // src: reasoned name from unlinking the first page and freeing or recycling it.
-void DiscardFrontQueuePage2048(PagedPointerQueue2048* queue, bool releaseMemory)
+void DiscardFrontQueuePage2048(PagedPointerQueue2048* queue, bool abFreeMemory)
 {
     QueuePage2048* page = queue->first;
     QueuePage2048* next = page->next;
@@ -2400,7 +2400,7 @@ void DiscardFrontQueuePage2048(PagedPointerQueue2048* queue, bool releaseMemory)
         queue->readPage = next;
     }
 
-    if (releaseMemory) {
+    if (abFreeMemory) {
         BSTObjectArenaHeapAlloc_Deallocate(queue, page);
         queue->first = next;
     } else {
@@ -2431,7 +2431,7 @@ struct PagedPointerQueue2048 {
 void BSTObjectArenaHeapAlloc_Deallocate(PagedPointerQueue2048* queue, QueuePage2048* page);
 
 // src: reasoned name from unlinking the first page and freeing or recycling it.
-void DiscardFrontQueuePage2048(PagedPointerQueue2048* queue, bool releaseMemory)
+void DiscardFrontQueuePage2048(PagedPointerQueue2048* queue, bool abFreeMemory)
 {
     QueuePage2048* page = queue->first;
     QueuePage2048* next = page->next;
@@ -2444,7 +2444,7 @@ void DiscardFrontQueuePage2048(PagedPointerQueue2048* queue, bool releaseMemory)
         queue->readPage = next;
     }
 
-    if (releaseMemory) {
+    if (abFreeMemory) {
         BSTObjectArenaHeapAlloc_Deallocate(queue, page);
         queue->first = next;
     } else {
@@ -2536,7 +2536,7 @@ struct PagedPointerQueue2048 {
 void BSTObjectArenaHeapAlloc_Deallocate(PagedPointerQueue2048* queue, QueuePage2048* page);
 
 // src: reasoned name from unlinking the first page and freeing or recycling it.
-void DiscardFrontQueuePage2048(PagedPointerQueue2048* queue, bool releaseMemory)
+void DiscardFrontQueuePage2048(PagedPointerQueue2048* queue, bool abFreeMemory)
 {
     QueuePage2048* page = queue->first;
     QueuePage2048* next = page->next;
@@ -2549,7 +2549,7 @@ void DiscardFrontQueuePage2048(PagedPointerQueue2048* queue, bool releaseMemory)
         queue->readPage = next;
     }
 
-    if (releaseMemory) {
+    if (abFreeMemory) {
         BSTObjectArenaHeapAlloc_Deallocate(queue, page);
         queue->first = next;
     } else {
@@ -2580,7 +2580,7 @@ struct PagedPointerQueue2048 {
 void BSTObjectArenaHeapAlloc_Deallocate(PagedPointerQueue2048* queue, QueuePage2048* page);
 
 // src: reasoned name from unlinking the first page and freeing or recycling it.
-void DiscardFrontQueuePage2048(PagedPointerQueue2048* queue, bool releaseMemory)
+void DiscardFrontQueuePage2048(PagedPointerQueue2048* queue, bool abFreeMemory)
 {
     QueuePage2048* page = queue->first;
     QueuePage2048* next = page->next;
@@ -2593,7 +2593,7 @@ void DiscardFrontQueuePage2048(PagedPointerQueue2048* queue, bool releaseMemory)
         queue->readPage = next;
     }
 
-    if (releaseMemory) {
+    if (abFreeMemory) {
         BSTObjectArenaHeapAlloc_Deallocate(queue, page);
         queue->first = next;
     } else {
@@ -2624,7 +2624,7 @@ struct PagedPointerQueue2048 {
 void BSTObjectArenaHeapAlloc_Deallocate(PagedPointerQueue2048* queue, QueuePage2048* page);
 
 // src: reasoned name from unlinking the first page and freeing or recycling it.
-void DiscardFrontQueuePage2048(PagedPointerQueue2048* queue, bool releaseMemory)
+void DiscardFrontQueuePage2048(PagedPointerQueue2048* queue, bool abFreeMemory)
 {
     QueuePage2048* page = queue->first;
     QueuePage2048* next = page->next;
@@ -2637,7 +2637,7 @@ void DiscardFrontQueuePage2048(PagedPointerQueue2048* queue, bool releaseMemory)
         queue->readPage = next;
     }
 
-    if (releaseMemory) {
+    if (abFreeMemory) {
         BSTObjectArenaHeapAlloc_Deallocate(queue, page);
         queue->first = next;
     } else {
@@ -3103,13 +3103,13 @@ struct RefCounted {
     volatile long refCount;
 };
 
-extern "C" void QueueInternals_ClearItem_Run_BSTSmartPointer(RefCounted** self)
+extern "C" void QueueInternals_ClearItem_Run_BSTSmartPointer(RefCounted** arItem)
 {
-    RefCounted* obj = *self;
+    RefCounted* obj = *arItem;
     if (obj == nullptr) {
         return;
     }
-    *self = nullptr;
+    *arItem = nullptr;
     if (_InterlockedDecrement(&obj->refCount) != 0) {
         return;
     }
@@ -3196,25 +3196,25 @@ public:
     void UnregisterSink(BSTEventSink* sink);
 };
 
-void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
-    if (!sink) {
+void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
+    if (!pSink) {
         return;
     }
 
     LockSpinLock(lock);
 
     if (notifying > 0) {
-        if (pendingUnregisters.Find(sink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingUnregisters.Push(sink);
+        if (pendingUnregisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pendingUnregisters.Push(pSink);
         }
     } else {
-        uint32_t sinkIdx = sinks.Find(sink);
+        uint32_t sinkIdx = sinks.Find(pSink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
             BSTArray_RemoveFast_DeferredDeleter(&sinks, sinkIdx, 1);
         }
     }
 
-    uint32_t regIdx = pendingRegisters.Find(sink);
+    uint32_t regIdx = pendingRegisters.Find(pSink);
     if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
         pendingRegisters.RemoveFast(regIdx);
     }

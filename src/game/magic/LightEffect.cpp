@@ -27,10 +27,10 @@ namespace ns_LightEffect_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool LightEffect_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
+bool LightEffect_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_LightEffect_lambda_3917b636_operator_call
@@ -48,10 +48,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool LightEffect_lambda_4b841932_operator_call(void* context, Entry** item)
+bool LightEffect_lambda_4b841932_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -108,7 +108,7 @@ struct ContextGuard {
     ~ContextGuard() { etMemContextS = saved; }
 };
 
-LightEffect* LightEffect_Instantiate(Actor* apActor, MagicItem* apMagicItem, EffectItem* apEffectItem)
+LightEffect* LightEffect_Instantiate(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect)
 {
     ContextGuard guard(0x5c);
     if (MemoryManager_Instance_uiinitFence != 2)
@@ -118,7 +118,7 @@ LightEffect* LightEffect_Instantiate(Actor* apActor, MagicItem* apMagicItem, Eff
     LightEffect* obj = (LightEffect*)MemoryManager_Instance_cbuffer.Allocate(0xa0, 0, false);
     if (obj)
     {
-        ActiveEffect_ctor(obj, apActor, apMagicItem, apEffectItem);
+        ActiveEffect_ctor(obj, apCaster, apSpell, apEffect);
         obj->vtable = LightEffect_vftable;
         obj->m98 = 0;
         return obj;
@@ -221,13 +221,13 @@ public:
     void LightEffect_SwitchAttachedRoot(NiNode* unused, NiNode* arg3);
 };
 
-void ActiveEffect::LightEffect_SwitchAttachedRoot(NiNode* unused, NiNode* arg3)
+void ActiveEffect::LightEffect_SwitchAttachedRoot(NiNode* unused, NiNode* apToNode)
 {
     void* p58 = *(void**)(this + 0x58);
     if (p58 && MagicTarget_GetTargetAsActor(p58) && *(void**)(this + 0x98)) {
         HitEffect* result = nullptr;
         {
-            AttachLightHitEffectVisitor visitor(arg3);
+            AttachLightHitEffectVisitor visitor(apToNode);
             ActiveEffect_ForEachHitEffect(this, &visitor);
             if (visitor.unk18) {
                 result = visitor.unk10;
@@ -740,13 +740,13 @@ void LightEffect_AttachLight(LightEffect* effect);
 void LightEffect_DetachLight(LightEffect* effect);
 
 // src: reasoned name from the selection of the strongest light effect.
-void UpdateStrongestLightEffect(MagicTarget* target)
+void UpdateStrongestLightEffect(MagicTarget* apTarget)
 {
-    if (!target)
+    if (!apTarget)
         return;
 
     LightEffect* strongest = nullptr;
-    ActiveEffectList* list = target->GetActiveEffectList();
+    ActiveEffectList* list = apTarget->GetActiveEffectList();
     if (!list)
         return;
 
@@ -909,14 +909,14 @@ struct AttachLightHitEffectVisitor {
     uint8_t unk18;
 };
 
-extern "C" void* FindAttachNode(void* self, void* arg)
+extern "C" void* FindAttachNode(void* arEffect, void* apRoot)
 {
     AttachLightHitEffectVisitor visitor;
     visitor.vtable = &AttachLightHitEffectVisitor_vftable;
-    visitor.unk08 = reinterpret_cast<uint64_t>(arg);
+    visitor.unk08 = reinterpret_cast<uint64_t>(apRoot);
     visitor.unk18 = 1;
     visitor.unk10 = 0;
-    ActiveEffect_ForEachHitEffect(self, &visitor);
+    ActiveEffect_ForEachHitEffect(arEffect, &visitor);
     void* result = 0;
     if (visitor.unk18 != 0) {
         result = reinterpret_cast<void*>(visitor.unk10);
@@ -941,10 +941,10 @@ namespace ns_LightEffect_lambda_30441d57_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool LightEffect_lambda_30441d57_operator_call(unsigned int* apValue, void** appObject)
+bool LightEffect_lambda_30441d57_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_LightEffect_lambda_30441d57_operator_call
@@ -954,10 +954,10 @@ namespace ns_LightEffect_lambda_27896a19_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool LightEffect_lambda_27896a19_operator_call(unsigned int* apValue, void** appObject)
+bool LightEffect_lambda_27896a19_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_LightEffect_lambda_27896a19_operator_call
@@ -975,10 +975,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool LightEffect_lambda_c4bf84cf_operator_call(void* context, Entry** item)
+bool LightEffect_lambda_c4bf84cf_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -996,10 +996,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool LightEffect_lambda_c4bf84cf_helper_func_cdecl(ManagedObject* const& object)
+bool LightEffect_lambda_c4bf84cf_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1029,9 +1029,9 @@ extern EventSource* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(EventSource* source, EventSink* sink);
 
 // Hands the sink to the global source; always succeeds.
-bool LightEffect_lambda_9b38825c_helper_func_cdecl(EventSink* sink)
+bool LightEffect_lambda_9b38825c_helper_func_cdecl(EventSink* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, sink);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_LightEffect_lambda_9b38825c_helper_func_cdecl
@@ -1049,10 +1049,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool LightEffect_lambda_f66c6115_operator_call(void* context, Entry** item)
+bool LightEffect_lambda_f66c6115_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -1070,10 +1070,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool LightEffect_lambda_f66c6115_helper_func_cdecl(ManagedObject* const& object)
+bool LightEffect_lambda_f66c6115_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -1096,11 +1096,11 @@ struct ElementList {
 int LightEffect_AttachBestLightVisitor_operator_call(void* context, void** element);
 
 // Applies a check to every element of a list; stops at the first result that is not 1.
-int BSTArray_ForEach_LightEffect(ElementList* list, void* context)
+int BSTArray_ForEach_LightEffect(ElementList* list, void* functor)
 {
     int result = 1;
     for (void*& element : *list) {
-        result = LightEffect_AttachBestLightVisitor_operator_call(context, &element);
+        result = LightEffect_AttachBestLightVisitor_operator_call(functor, &element);
         if (result != 1)
             break;
     }
@@ -1155,11 +1155,11 @@ struct MagicTarget {
 void BSTArray_ForEach_LightEffect(Node* node, Arg* arg);
 
 // Visits the current node with its busy counter raised.
-void MagicTarget::ForEachActiveEffect(Arg* arg)
+void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 {
     if (Node* node = Get()) {
         ++node->busy;
-        BSTArray_ForEach_LightEffect(node, arg);
+        BSTArray_ForEach_LightEffect(node, arFunc);
         --node->busy;
     }
 }

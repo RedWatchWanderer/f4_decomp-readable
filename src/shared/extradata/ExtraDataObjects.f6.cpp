@@ -57,10 +57,10 @@ struct RemoveLinkedReference
 };
 
 // src: reasoned name unknown; kept as the placeholder.
-RemoveLinkedReference* RemoveLinkedReference::ExtraDataObjects_lambda_72dbd5e1_ctor(ExtraLinkedRef* apLinkedRef, TESForm** appOwner)
+RemoveLinkedReference* RemoveLinkedReference::ExtraDataObjects_lambda_72dbd5e1_ctor(ExtraLinkedRef* _This, TESForm** _ApOwner)
 {
-    pLinkedRef = apLinkedRef;
-    ppOwner = appOwner;
+    pLinkedRef = _This;
+    ppOwner = _ApOwner;
     return this;
 }
 }   // namespace ns_ExtraDataObjects_lambda_72dbd5e1_ctor
@@ -105,24 +105,24 @@ struct RemoveLinkedReference
 };
 
 // src: reasoned name unknown; kept as the placeholder.
-uint32_t RemoveLinkedReference::ExtraDataObjects_lambda_72dbd5e1_operator_call(ExtraLinkedRef::LinkedRef& arRef, bool& abRemove)
+uint32_t RemoveLinkedReference::ExtraDataObjects_lambda_72dbd5e1_operator_call(ExtraLinkedRef::LinkedRef& iter, bool& abRemove)
 {
-    uint32_t uiFormID = 0;
-    TESObjectREFR* pRef = arRef.pRef;
-    bool bLoad = !pLinkedRef->bTransientRefs && !arRef.IsTransient();
-    if (bLoad)
+    uint32_t uirefID = 0;
+    TESObjectREFR* pref = iter.pRef;
+    bool binit = !pLinkedRef->bTransientRefs && !iter.IsTransient();
+    if (binit)
     {
-        if (!TESForm::InitItemT<TESObjectREFR>(pRef, uiFormID, *ppOwner))
+        if (!TESForm::InitItemT<TESObjectREFR>(pref, uirefID, *ppOwner))
             noop();
     }
-    else if (pRef)
+    else if (pref)
     {
-        uiFormID = (uint32_t)(uintptr_t)pRef;
-        TESForm::AddCompileIndex(uiFormID, (*ppOwner)->GetFile(-1));
-        pRef = (TESObjectREFR*)(uintptr_t)uiFormID;
+        uirefID = (uint32_t)(uintptr_t)pref;
+        TESForm::AddCompileIndex(uirefID, (*ppOwner)->GetFile(-1));
+        pref = (TESObjectREFR*)(uintptr_t)uirefID;
     }
-    if (pRef)
-        arRef.pRef = pRef;
+    if (pref)
+        iter.pRef = pref;
     else
         abRemove = true;
     return 1;

@@ -292,8 +292,8 @@ void hkbPoseMatchingGenerator::activate(const hkbContext& context)
     hkbPhysicsInterface* physicsInterface = hkbContext_getPhysicsInterface(&context);
 
     if (m_poseMatchingUtility == 0 && ragdollInterface && physicsInterface) {
-        ContextCopy copy(context);
-        hkbContext& contextCopy = *copy.get();
+        ContextCopy context2(context);
+        hkbContext& contextCopy = *context2.get();
         contextCopy.m_nodeToIndexMap = 0;
         const hkbCharacterSetup* setup = getCharacter(context)->getSetup();
 

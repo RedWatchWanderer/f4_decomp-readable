@@ -60,15 +60,15 @@ void hclCollidable::implicitSet(const hkTransformf& goal, const hkVector4f& line
         hkVector4f axis;
         axis.setMul(angularVelocity, 1.0f / angularSpeed);
 
-        hkQuaternionf currentRot;
-        currentRot.set(goal.getRotation());
+        hkQuaternionf goalRot;
+        goalRot.set(goal.getRotation());
 
         hkQuaternionf backwardRot;
         backwardRot.setAxisAngle(axis, -(angularSpeed * timeStep));
 
-        hkQuaternionf goalRot;
-        goalRot.setMul(backwardRot, currentRot);
-        m_transform.getRotation().set(goalRot);
+        hkQuaternionf currentRot;
+        currentRot.setMul(backwardRot, goalRot);
+        m_transform.getRotation().set(currentRot);
     }
     else
     {
@@ -188,24 +188,24 @@ static inline void HkAddReference(void* p)
     }
 }
 
-void* hclCollidable_ctor(hclCollidable* apArg1, Object2* apArg2)
+void* hclCollidable_ctor(hclCollidable* apArg1, Object2* other)
 {
     apArg1->m_memSizeAndRefCount = 0xffff0001;
     apArg1->m0 = hclCollidable_vftable;
     hkStringPtr_ctor(&apArg1->m10);
-    void* handle = apArg2->m88;
+    void* handle = other->m88;
     apArg1->m_shape = handle;
     HkAddReference(handle);
-    apArg1->m20 = apArg2->m20;
-    apArg1->m30 = apArg2->m30;
-    apArg1->m40 = apArg2->m40;
-    apArg1->m50 = apArg2->m50;
-    apArg1->m60 = apArg2->m60;
-    apArg1->m70 = apArg2->m70;
-    hkStringPtr_operator_assign(&apArg1->m10, &apArg2->m10);
-    apArg1->m_pinchDetectionEnabled = apArg2->m80;
-    apArg1->m_pinchDetectionPriority = apArg2->m81;
-    apArg1->m_pinchDetectionRadius = apArg2->m84;
+    apArg1->m20 = other->m20;
+    apArg1->m30 = other->m30;
+    apArg1->m40 = other->m40;
+    apArg1->m50 = other->m50;
+    apArg1->m60 = other->m60;
+    apArg1->m70 = other->m70;
+    hkStringPtr_operator_assign(&apArg1->m10, &other->m10);
+    apArg1->m_pinchDetectionEnabled = other->m80;
+    apArg1->m_pinchDetectionPriority = other->m81;
+    apArg1->m_pinchDetectionRadius = other->m84;
     return apArg1;
 }
 }   // namespace ns_hclCollidable_ctor

@@ -295,7 +295,7 @@ void TESObjectREFR::LoadObjectArray(const BSTSmartPointer<BipedAnim, BSTSmartPoi
     if (p3D)
     {
         p3D->UpdateSelectedDownwardPass();
-        NiUpdateData kData = { 0.0f, 0, 0, 0 };
-        ProcessForwardableRequest(p3D, &kData);
+        NiUpdateData UpdateData = { 0.0f, 0, 0, 0 };
+        ProcessForwardableRequest(p3D, &UpdateData);
     }
 }

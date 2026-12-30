@@ -601,9 +601,9 @@ struct hkbManualSelectorTransitionEffect
 };
 
 
-void hkbManualSelectorTransitionEffect_setParentStateMachine(hkbManualSelectorTransitionEffect* apArg1, void* apArg2, void* apArg3)
+void hkbManualSelectorTransitionEffect_setParentStateMachine(hkbManualSelectorTransitionEffect* apArg1, void* context, void* parentStateMachine)
 {
-    apArg1->m_parentStateMachine = apArg3;
+    apArg1->m_parentStateMachine = parentStateMachine;
 }
 }   // namespace ns_hkbManualSelectorTransitionEffect_setParentStateMachine
 
@@ -666,10 +666,10 @@ struct hkbManualSelectorTransitionEffect
 
 void hkbTransitionEffect_computePatchedBindings(void*, void*, void*);
 
-void hkbManualSelectorTransitionEffect_computePatchedBindings(hkbManualSelectorTransitionEffect* apArg1, void* apArg2, void* apArg3)
+void hkbManualSelectorTransitionEffect_computePatchedBindings(hkbManualSelectorTransitionEffect* apArg1, void* context, void* referenceBehavior)
 {
-    hkbTransitionEffect_computePatchedBindings(apArg1, apArg2, apArg3);
-    apArg1->m_referenceBehavior = apArg3;
+    hkbTransitionEffect_computePatchedBindings(apArg1, context, referenceBehavior);
+    apArg1->m_referenceBehavior = referenceBehavior;
 }
 }   // namespace ns_hkbManualSelectorTransitionEffect_computePatchedBindings
 
@@ -682,11 +682,11 @@ struct hkMemoryAllocator {
     virtual void* allocate(uint32_t* size);
 };
 
-void* hkMemoryAllocator_bufAlloc_hkbTransitionEffect(hkMemoryAllocator* allocator, uint32_t* size)
+void* hkMemoryAllocator_bufAlloc_hkbTransitionEffect(hkMemoryAllocator* allocator, uint32_t* reqNumInOut)
 {
-    uint32_t bytes = *size << 3;
+    uint32_t bytes = *reqNumInOut << 3;
     void* result = allocator->allocate(&bytes);
-    *size = (int)bytes / 8;
+    *reqNumInOut = (int)bytes / 8;
     return result;
 }
 }   // namespace ns_hkMemoryAllocator_bufAlloc_hkbTransitionEffect
@@ -707,16 +707,16 @@ struct hkbCustomIdSelector
     virtual int selectCustomId(const hkbContext& context, const hkbNode& node, int value);
 };
 
-uint8_t hkbCustomIdSelector_computeId_unsigned_char(hkbCustomIdSelector* object, const hkbContext& context, const hkbNode& node, int index, uint8_t defaultId, int flags)
+uint8_t hkbCustomIdSelector_computeId_unsigned_char(hkbCustomIdSelector* customSelector, const hkbContext& context, const hkbNode& source, int propertyId, uint8_t currentIdx, int maxIdx)
 {
-    uint8_t result = defaultId;
-    if (object != NULL)
+    uint8_t result = currentIdx;
+    if (customSelector != NULL)
     {
-        int selected = object->selectCustomId(context, node, -1);
+        int selected = customSelector->selectCustomId(context, source, -1);
         if (selected >= 0)
             result = (uint8_t)selected;
     }
-    uint8_t limit = (uint8_t)flags;
+    uint8_t limit = (uint8_t)maxIdx;
     if (result > limit)
         result = limit;
     return result;
@@ -777,10 +777,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkbManualSelectorTransitionEffect_operator_new(unsigned long long value)
+void hkbManualSelectorTransitionEffect_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkbManualSelectorTransitionEffect_operator_new
 
@@ -906,14 +906,14 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_hkbTransitionEffect_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* allocator)
+void hkArrayBase_hkbTransitionEffect_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* alloc)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        allocator->Deallocate(buffer->data, bytes);
+        alloc->Deallocate(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
@@ -991,21 +991,21 @@ struct hkArrayBase {
     uint32_t m_capacityAndFlags;
 };
 
-hkArrayBase* target(hkArrayBase* self, hkMemoryAllocator& alloc, const hkArrayBase& other) {
+hkArrayBase* target(hkArrayBase* self, hkMemoryAllocator& alloc, const hkArrayBase& a) {
     uint32_t capFlags = self->m_capacityAndFlags;
     int32_t cap = static_cast<int32_t>(capFlags & 0x3FFFFFFFu);
-    if (cap < other.m_size) {
+    if (cap < a.m_size) {
         if (static_cast<int32_t>(capFlags) >= 0) {
             alloc.blockFree(self->m_data, cap * 8);
         }
-        int32_t req = other.m_size * 8;
+        int32_t req = a.m_size * 8;
         self->m_data = static_cast<void**>(alloc.bufAlloc(req));
         self->m_capacityAndFlags = static_cast<uint32_t>(req / 8);
     }
-    int32_t n = other.m_size;
+    int32_t n = a.m_size;
     self->m_size = n;
     void** dst = self->m_data;
-    void* const* src = other.m_data;
+    void* const* src = a.m_data;
     for (int32_t i = 0; i < n; ++i) {
         dst[i] = src[i];
     }

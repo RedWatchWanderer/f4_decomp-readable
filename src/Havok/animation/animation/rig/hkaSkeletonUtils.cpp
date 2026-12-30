@@ -509,10 +509,10 @@ struct Table {
 
 int32_t hkString_strCasecmp(void* context, uint64_t key);
 
-int32_t hkaSkeletonUtils_findBoneWithName(Table* table, void* context, int (*callback)(void*, uint64_t))
+int32_t hkaSkeletonUtils_findBoneWithName(Table* skeleton, void* name, int (*compare)(void*, uint64_t))
 {
-    int32_t count = table->count;
-    int (*handler)(void*, uint64_t) = callback;
+    int32_t count = skeleton->count;
+    int (*handler)(void*, uint64_t) = compare;
     if (handler == 0)
         handler = hkString_strCasecmp;
 
@@ -521,8 +521,8 @@ int32_t hkaSkeletonUtils_findBoneWithName(Table* table, void* context, int (*cal
     {
         do
         {
-            uint64_t key = table->entries[(int16_t)index * 2] & 0xfffffffffffffffe;
-            if (handler(context, key) == 0)
+            uint64_t key = skeleton->entries[(int16_t)index * 2] & 0xfffffffffffffffe;
+            if (handler(name, key) == 0)
                 return index;
             ++index;
         } while ((int32_t)(int16_t)index < count);
@@ -660,21 +660,21 @@ struct hkVector4f
     __m128 value;
 };
 
-void hkaSkeletonUtils_getModelSpaceScale(hkaSkeleton const& skeleton, hkQsTransformf const* transforms, int boneIndex, hkVector4f& result)
+void hkaSkeletonUtils_getModelSpaceScale(hkaSkeleton const& skeleton, hkQsTransformf const* poseLocal, int boneId, hkVector4f& scaleOut)
 {
     __m128 scale = g_vectorfConstants_3_m128_f32_0;
-    if (boneIndex != -1)
+    if (boneId != -1)
     {
         int16_t const* parents = skeleton.parentIndices;
-        int current = boneIndex;
+        int current = boneId;
         do
         {
             int parent = parents[current];
-            scale = _mm_mul_ps(scale, transforms[current].scale);
+            scale = _mm_mul_ps(scale, poseLocal[current].scale);
             current = parent;
         } while (current != -1);
     }
-    result.value = scale;
+    scaleOut.value = scale;
 }
 }   // namespace ns_hkaSkeletonUtils_getModelSpaceScale
 
@@ -1043,10 +1043,10 @@ struct hkLifoAllocator {
 
 extern DWORD hkMemoryRouter_s_memoryRouter;  // TLS slot of the memory router  src: reasoned
 
-void* hkAllocateStack_hkBool(int count)
+void* hkAllocateStack_hkBool(int n)
 {
     hkLifoAllocator* stack = (hkLifoAllocator*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    return stack->fastBlockAlloc(count);
+    return stack->fastBlockAlloc(n);
 }
 }   // namespace ns_hkAllocateStack_hkBool
 
@@ -1099,7 +1099,7 @@ struct Object
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 void hkArrayUtil_reserve(void*, void*, Object*, int, int);
 
-Object* hkBitFieldInplaceStorage_8_ctor(Object* apArg1, void* apArg2, int apArg3)
+Object* hkBitFieldInplaceStorage_8_ctor(Object* apArg1, void* startBit, int apArg3)
 {
     int tmp;
     apArg1->mc = 0x80000008;
@@ -1607,22 +1607,22 @@ static inline Allocator* GlobalAllocator()
     return reinterpret_cast<Allocator*>(reinterpret_cast<uint8_t*>(&hkContainerHeapAllocator_s_alloc));
 }
 
-LocalObject* hkInplaceArray_unsigned_int_8_hkContainerHeapAllocator_operator_assign(LocalObject* destination, const LocalObject* source)
+LocalObject* hkInplaceArray_unsigned_int_8_hkContainerHeapAllocator_operator_assign(LocalObject* destination, const LocalObject* a)
 {
     int32_t capacity = destination->capacity;
     int32_t decoded = capacity & 0x3fffffff;
-    if (decoded < source->size)
+    if (decoded < a->size)
     {
         if (capacity >= 0)
             GlobalAllocator()->unk20(destination->data, decoded * 4);
-        int32_t sizeInBytes = source->size * 4;
+        int32_t sizeInBytes = a->size * 4;
         destination->data = (uint32_t*)GlobalAllocator()->unk18(&sizeInBytes);
         destination->capacity = sizeInBytes / 4;
     }
-    int32_t count = source->size;
+    int32_t count = a->size;
     uint32_t* dst = destination->data;
     destination->size = count;
-    const uint32_t* src = source->data;
+    const uint32_t* src = a->data;
     for (int32_t index = 0; index < count; ++index)
         dst[index] = src[index];
     return destination;
@@ -2295,9 +2295,9 @@ class hkArray : public hkArrayBase<T>
 {
 public:
     // src: PC_PDB_2019 0x141888df0
-    void setSize(int n, const T& fill)
+    void setSize(int size, const T& fill)
     {
-        this->_setSize(Allocator::get(this), n, fill);
+        this->_setSize(Allocator::get(this), size, fill);
     }
 };
 
@@ -2325,13 +2325,13 @@ public:
 
 // src: PC_PDB_2019 0x141888e80
 template <>
-void hkArray<Elem, LocalAlloc>::setSize(int n) {
+void hkArray<Elem, LocalAlloc>::setSize(int size) {
     int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
+    if (cap < size) {
         int cap2 = 2 * cap;
-        int newCap = (n < cap2) ? cap2 : n;
+        int newCap = (size < cap2) ? cap2 : size;
         hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
     }
-    m_size = n;
+    m_size = size;
 }
 }   // namespace ns_hkArray_hkQsTransformf_hkContainerHeapAllocator_setSize_hkaSkeletonUtils

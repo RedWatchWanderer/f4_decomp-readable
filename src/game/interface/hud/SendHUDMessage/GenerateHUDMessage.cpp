@@ -36,7 +36,7 @@ void GenerateHUDMessage_uint(uint8_t *arType,uint8_t abFlag,char *apString,uint3
     uint64_t *v2;
     uint8_t *v3;
     bool v5;
-    uint64_t *s28 [2];
+    uint64_t *phudData [2];
 
     v5 = BSTSingletonSDMBase_pinstanceS_UIMessageQueue != (uint8_t *)0x0;
     MemoryContextScope ctx0(0x42);
@@ -51,16 +51,16 @@ void GenerateHUDMessage_uint(uint8_t *arType,uint8_t abFlag,char *apString,uint3
         else {
             v2 = (uint64_t *)0x0;
         }
-        s28[0] = v2;
+        phudData[0] = v2;
         BSFixedString_operator_assign((uint8_t *)(v2 + 3),arType);
         *(uint8_t *)((int64_t)v2 + 0x3c) = abFlag;
         ::AssignStringHandle((void **)((uint8_t **)(v2 + 5)), (char const *)(apString));
         *(uint32_t *)(v2 + 8) = auiValue;
         self = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
         v3 = ((uint8_t *)&(::InterfaceStrings::QHUDMenu()));
-        UIMessageQueue_AddMessage_HUDData(self,v3,0,(uint8_t *)s28) ;
-        if (s28[0] != (uint64_t *)0x0) {
-            (*(vfunc_t *)(*(vfunc_t **)*s28[0]))(s28[0],1);
+        UIMessageQueue_AddMessage_HUDData(self,v3,0,(uint8_t *)phudData) ;
+        if (phudData[0] != (uint64_t *)0x0) {
+            (*(vfunc_t *)(*(vfunc_t **)*phudData[0]))(phudData[0],1);
         }
     }
     return;

@@ -35,12 +35,12 @@ bool BSMultiBoundShape_IsEqual(BSMultiBoundAABB* bound, BSMultiBoundAABB* other)
 
 // src: modding community (NiObject::IsEqual, slot 31, overridden by BSMultiBoundAABB) and RTTI. Equal when the base part is
 // equal and the bound's geometry matches.
-bool IsEqual(BSMultiBoundAABB* bound, BSMultiBoundAABB* other)
+bool IsEqual(BSMultiBoundAABB* bound, BSMultiBoundAABB* apObject)
 {
-    bool equal = BSMultiBoundShape_IsEqual(bound, other);
+    bool equal = BSMultiBoundShape_IsEqual(bound, apObject);
     if (equal) {
-        equal = SamePoint(bound->center, other->center);
-        equal &= SamePoint(bound->halfExtent, other->halfExtent);
+        equal = SamePoint(bound->center, apObject->center);
+        equal &= SamePoint(bound->halfExtent, apObject->halfExtent);
     }
     return equal;
 }
@@ -101,22 +101,22 @@ struct BSMultiBoundAABB : BSMultiBoundShape {
   // src: RTTI, axis-aligned bound shape virtual method.
   int CheckBound(const BSMultiBound &bound) const;
 };
-int BSMultiBoundAABB::CheckBound(const BSMultiBound &bound) const {
-  unsigned type = bound.shape->methods->type(bound.shape);
+int BSMultiBoundAABB::CheckBound(const BSMultiBound &aTargetBound) const {
+  unsigned type = aTargetBound.shape->methods->type(aTargetBound.shape);
   if (type == 2) {
-    const BSMultiBoundShape *other = bound.shape;
+    const BSMultiBoundShape *other = aTargetBound.shape;
     NiPoint3 middle(other->center.x, other->center.y, other->center.z);
     if (!containsPoint(middle))
       return 0;
-    NiPoint3 corners[8];
-    other->BSMultiBoundOBB_GetVertices(corners);
+    NiPoint3 kobbpoints[8];
+    other->BSMultiBoundOBB_GetVertices(kobbpoints);
     for (int i = 0; i < 8; ++i)
-      if (!containsPoint(corners[i]))
+      if (!containsPoint(kobbpoints[i]))
         return 0;
     return 2;
   }
   if (type == 1) {
-    const BSMultiBoundShape *other = bound.shape;
+    const BSMultiBoundShape *other = aTargetBound.shape;
     __m128 delta = _mm_sub_ps(center.packed(), other->center.packed());
     float dx = fabsf(_mm_cvtss_f32(delta)) - extents.x;
     float dy =
@@ -131,10 +131,10 @@ int BSMultiBoundAABB::CheckBound(const BSMultiBound &bound) const {
     return 2;
   }
   if (type == 3) {
-    const BSMultiBoundShape *other = bound.shape;
-    NiBound sphere;
-    other->methods->getSphere(other, sphere);
-    return methods->classifySphere(this, sphere);
+    const BSMultiBoundShape *other = aTargetBound.shape;
+    NiBound kbound;
+    other->methods->getSphere(other, kbound);
+    return methods->classifySphere(this, kbound);
   }
   return 0;
 }

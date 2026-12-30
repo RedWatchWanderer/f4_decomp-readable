@@ -145,13 +145,13 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void ourFree_BGSProcedureRange(void* apArg1)
+void ourFree_BGSProcedureRange(void* apPtr)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apPtr, 0);
 }
 }   // namespace ns_ourFree
 
@@ -162,13 +162,13 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Allocate(void*, void*, int, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void ourMalloc(void* apArg1)
+void ourMalloc(void* aSize)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    MemoryManager_Allocate(MemoryManager_Instance_cbuffer, apArg1, 0, 0);
+    MemoryManager_Allocate(MemoryManager_Instance_cbuffer, aSize, 0, 0);
 }
 }   // namespace ns_ourMalloc
 

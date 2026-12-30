@@ -388,10 +388,10 @@ struct hkArrayBase {
     int m_size;
     int m_capacityAndFlags;
 
-    void _clearAndDeallocate(hkMemoryAllocator& a) {
+    void _clearAndDeallocate(hkMemoryAllocator& alloc) {
         m_size = 0;
         if ((m_capacityAndFlags & 0x80000000) == 0) {
-            a.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
+            alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
         }
         m_data = nullptr;
         m_capacityAndFlags = 0x80000000;
@@ -425,14 +425,14 @@ struct EntryArray
 };
 void hkArrayUtil_reserveMore(void*,IntArray*,uint32_t);
 
-void hkArrayBase_hknpEventMergeAndDispatcher_TriggerEventWithCount_pushBack(EntryArray* array, void* lock, const TriggerEventWithCount* entry)
+void hkArrayBase_hknpEventMergeAndDispatcher_TriggerEventWithCount_pushBack(EntryArray* array, void* alloc, const TriggerEventWithCount* t)
 {
     if (array->size == (int32_t)(array->capacityBits & 0x3fffffff))
-        hkArrayUtil_reserveMore(lock, (IntArray*)array, 0x20);
+        hkArrayUtil_reserveMore(alloc, (IntArray*)array, 0x20);
 
     TriggerEventWithCount* slot = array->data + array->size;
     if (slot != 0)
-        *slot = *entry;
+        *slot = *t;
 
     array->size++;
 }
@@ -502,14 +502,14 @@ struct EntryArray
 extern uint32_t hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserveMore(void*,IntArray*,uint32_t);
 
-void hkArray_pushBack_hknpEventMergeAndDispatcher(EntryArray* array, const TriggerEventWithCount* entry)
+void hkArray_pushBack_hknpEventMergeAndDispatcher(EntryArray* array, const TriggerEventWithCount* e)
 {
     if (array->size == (int32_t)(array->capacityBits & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, (IntArray*)array, 0x20);
 
     TriggerEventWithCount* slot = array->data + array->size;
     if (slot != 0)
-        *slot = *entry;
+        *slot = *e;
 
     array->size++;
 }

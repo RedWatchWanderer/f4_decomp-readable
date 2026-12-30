@@ -686,8 +686,8 @@ UI_MESSAGE_RESULTS PromptMenu::ProcessMessage(UIMessage& arMessage)
     case kMessage_Reshow:
         AcquireRequestObject(arMessage);
         if (spRequestObj) {
-            Scaleform::GFx::Value message(spRequestObj->message.QString());
-            menuObj.SetMember("message", message);
+            Scaleform::GFx::Value arg(spRequestObj->message.QString());
+            menuObj.SetMember("message", arg);
             // The timer counts whole milliseconds.
             float time = static_cast<float>(static_cast<unsigned int>(spRequestObj->duration * 1000.0f)) * 0.001f;
             DisplayTimer.running = true;
@@ -801,8 +801,8 @@ void PromptMenu_Call(PromptMenu* self, Scaleform::GFx::Params& params) {
             strtemp.capacity = 0;
             atexit(atexit_PromptMenu_Call_strtemp);
         }
-        BSFixedStringCS eventName(params.args[0].GetString());
-        UIUtils::GetButtonHTMLFromUserEvent(eventName, strtemp, 0);
+        BSFixedStringCS strinput(params.args[0].GetString());
+        UIUtils::GetButtonHTMLFromUserEvent(strinput, strtemp, 0);
         params.retVal->SetString(strtemp.c_str());
     }
 }
@@ -1176,12 +1176,12 @@ public:
 
 // Allocates and constructs a PromptMenu.  src: modding community (Buffout 4 PDB)
 template <>
-IMenu* TMenuFactory<PromptMenu, &g_pPromptMenuName>::CreateMenu(UIMessage& message)
+IMenu* TMenuFactory<PromptMenu, &g_pPromptMenuName>::CreateMenu(UIMessage& arMessage)
 {
     MemoryContextScope context(66);
     void* memory = Scaleform_Memory_pGlobalHeap->Alloc(0x148);  // sizeof(PromptMenu)
     if (memory) {
-        return static_cast<PromptMenu*>(memory)->PromptMenu_ctor(message);
+        return static_cast<PromptMenu*>(memory)->PromptMenu_ctor(arMessage);
     }
     return 0;
 }

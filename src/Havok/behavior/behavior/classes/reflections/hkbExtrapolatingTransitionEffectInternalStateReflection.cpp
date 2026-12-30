@@ -38,9 +38,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbExtrapolatingTransitionEffectInternalState(Object* apArg1)
+void cleanupLoadedObjecthkbExtrapolatingTransitionEffectInternalState(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkbExtrapolatingTransitionEffectInternalState
 
@@ -59,10 +59,10 @@ struct hkObj
 // src: PC_PDB_2019 0x141de3920
 void* getVtablehkbExtrapolatingTransitionEffectInternalState()
 {
-    hkObj obj;
-    obj.m_vtable = &hkbExtrapolatingTransitionEffectInternalState_vftable;
-    hkbGeneratorSyncInfo_ctor_hkFinishLoadedObjectFlag((char*)&obj + 0x10, 0);
-    return obj.m_vtable;
+    hkObj u;
+    u.m_vtable = &hkbExtrapolatingTransitionEffectInternalState_vftable;
+    hkbGeneratorSyncInfo_ctor_hkFinishLoadedObjectFlag((char*)&u + 0x10, 0);
+    return u.m_vtable;
 }
 }   // namespace ns_getVtablehkbExtrapolatingTransitionEffectInternalState
 

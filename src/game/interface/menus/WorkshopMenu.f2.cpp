@@ -170,11 +170,11 @@ public:
 // src: PC_PDB_2019 0x140bf18c0 (WorkshopMenu::HandleEvent(MouseMoveEvent const*))
 void WorkshopMenu::HandleEvent(const MouseMoveEvent* apEvent) {
     if (bInputAdjustMode) {
-        Workshop::ContextData kContext(*reinterpret_cast<const Actor*>(pPlayer_2));
+        Workshop::ContextData workshopContext(*reinterpret_cast<const Actor*>(pPlayer_2));
         float fX = static_cast<float>(apEvent->iMouseInputX);
-        Workshop::UpdateItemPanDistance(kContext, fX < 0.0f, fabsf(fX * 0.05f));
+        Workshop::UpdateItemPanDistance(workshopContext, fX < 0.0f, fabsf(fX * 0.05f));
         float fY = static_cast<float>(apEvent->iMouseInputY);
-        Workshop::UpdateItemHoldDistance(kContext, fY < 0.0f, fabsf(fY * 0.05f));
+        Workshop::UpdateItemHoldDistance(workshopContext, fY < 0.0f, fabsf(fY * 0.05f));
     }
 }
 }   // namespace ns_WorkshopMenu_HandleEvent_MouseMoveEvent
@@ -394,10 +394,10 @@ public:
 void WorkshopMenu::ConvertToPlacedRowColumn(unsigned short auiRow, unsigned short auiCurrentColum, unsigned short& auiPlacedRow, unsigned short& auiPlacedColumn)
 {
 	auiPlacedRow = (fabsf(UpDownGlassAnimationInterpolator.Current - 1.0f) <= 0.01f ? 2 : 1) - Workshop_uiCurrentRow + auiRow;
-	unsigned int uiIndex = 0;
-	Workshop::GetSelectedWorkshopMenuNode(auiRow, uiIndex);
+	unsigned int uiselectedIndexOffset = 0;
+	Workshop::GetSelectedWorkshopMenuNode(auiRow, uiselectedIndexOffset);
 	unsigned short uiColumns = (auiRow == Workshop_uiCurrentRow && LeftRightGlassAnimationInterpolator[auiPlacedRow].Duration != 0.0f && fabsf(LeftRightGlassAnimationInterpolator[auiPlacedRow].Current) > 0.01f) ? 6 : 5;
-	auiPlacedColumn = uiColumns - uiIndex + auiCurrentColum;
+	auiPlacedColumn = uiColumns - uiselectedIndexOffset + auiCurrentColum;
 }
 }   // namespace ns_WorkshopMenu_ConvertToPlacedRowColumn
 
@@ -547,59 +547,59 @@ extern void WorkshopMenu_SetPositionRotationAndStoredItemCount(ItemDisplay *, vo
                           unsigned, float);
 extern void BaseLoadedInventoryModel_dtor(DisplayItem *);
 extern float TWOPI_WorkshopMenu, fWorkshopRotateSpeed_uValue_str, appTimer_fDelta;
-int WorkshopMenu_lambda_1292e8de_operator_call(DisplayVisitor *visit, const DisplayItem &item) {
-  char name[260] = "\0";
-  BSsprintf_char_uint64(name, sizeof(name), "Row%u_%02u", (unsigned)item.row,
-                (unsigned)item.column);
+int WorkshopMenu_lambda_1292e8de_operator_call(DisplayVisitor *visit, const DisplayItem &aItem) {
+  char tmp[260] = "\0";
+  BSsprintf_char_uint64(tmp, sizeof(tmp), "Row%u_%02u", (unsigned)aItem.row,
+                (unsigned)aItem.column);
   bool shifted = fabsf(visit->display->scroll) > 0.01f;
-  unsigned row = item.row;
+  unsigned row = aItem.row;
   if (((shifted && row < 3) || (!shifted && row < 2)) &&
       ((shifted && row > 1) || (!shifted && row > 0))) {
     unsigned selected = *visit->selected;
-    if (selected != ~0u && visit->display->items[selected].id == item.id) {
-      DisplayItem current;
+    if (selected != ~0u && visit->display->items[selected].id == aItem.id) {
+      DisplayItem item;
       const DisplayItem &o = visit->display->items[selected];
 
-      current.form = o.form;
+      item.form = o.form;
       TESForm *sourceForm = o.form;
       if (sourceForm && TESForm_IsCreated(sourceForm) &&
           sourceForm->formType == 0x30)
         BGSCreatedObjectManager_IncrementRef(BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager, sourceForm);
-      current.model = o.model;
-      current.scene = o.scene;
+      item.model = o.model;
+      item.scene = o.scene;
       SceneObject *instance = o.scene;
       if (instance)
         _InterlockedIncrement(&instance->references);
-      current.scene = instance;
-      current.geometry = o.geometry;
-      current.controller = o.controller;
-      current.translation[0] = o.translation[0];
-      current.translation[1] = o.translation[1];
-      current.translation[2] = o.translation[2];
-      current.scale = o.scale;
-      current.tilt = o.tilt;
-      current.rotation = o.rotation;
-      current.id = o.id;
-      current.column = o.column;
-      current.index = o.index;
-      current.row = o.row;
+      item.scene = instance;
+      item.geometry = o.geometry;
+      item.controller = o.controller;
+      item.translation[0] = o.translation[0];
+      item.translation[1] = o.translation[1];
+      item.translation[2] = o.translation[2];
+      item.scale = o.scale;
+      item.tilt = o.tilt;
+      item.rotation = o.rotation;
+      item.id = o.id;
+      item.column = o.column;
+      item.index = o.index;
+      item.row = o.row;
 
       float period = TWOPI_WorkshopMenu;
       float &rotation = visit->display->items[*visit->selected].rotation;
       rotation += appTimer_fDelta * fWorkshopRotateSpeed_uValue_str;
-      current.rotation = rotation;
+      item.rotation = rotation;
       if (period >= 0) {
-        if (current.rotation > period)
-          current.rotation = fmodf(current.rotation, period);
-        else if (current.rotation < 0)
-          current.rotation = fmodf(current.rotation, period) + period;
+        if (item.rotation > period)
+          item.rotation = fmodf(item.rotation, period);
+        else if (item.rotation < 0)
+          item.rotation = fmodf(item.rotation, period) + period;
       }
-      WorkshopMenu_SetPositionRotationAndStoredItemCount(visit->display, current.model, current.scene, current.row,
-                    current.column, current.rotation);
-      BaseLoadedInventoryModel_dtor(&current);
-    } else
       WorkshopMenu_SetPositionRotationAndStoredItemCount(visit->display, item.model, item.scene, item.row,
                     item.column, item.rotation);
+      BaseLoadedInventoryModel_dtor(&item);
+    } else
+      WorkshopMenu_SetPositionRotationAndStoredItemCount(visit->display, aItem.model, aItem.scene, aItem.row,
+                    aItem.column, aItem.rotation);
   }
   return 1;
 }

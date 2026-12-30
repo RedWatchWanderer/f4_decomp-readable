@@ -58,13 +58,13 @@ public:
 extern void hkbFootIkControlsModifierUtils_setLegOutputProperties(class hkbFootIkControlsModifier &mod, void *internalLegData, int numInternalLegData);
 
 // src: PC_PDB_2019 0x141fcbca0
-void hkbFootIkControlsModifierUtils::modifyInternal(hkbFootIkControlsModifier &mod, hkbGeneratorOutput &inOut, const hkbFootIkDriver::InternalLegData *legData, int numLegData)
+void hkbFootIkControlsModifierUtils::modifyInternal(hkbFootIkControlsModifier &mod, hkbGeneratorOutput &inOut, const hkbFootIkDriver::InternalLegData *internalLegData, int numInternalLegData)
 {
   hkbGeneratorOutput::Tracks *tracks = inOut.m_tracks;
   if (tracks->m_numTracks > 20 && !(tracks->m_trackHeaders[20].m_flags & 16)) {
     float *data = reinterpret_cast<float *>(reinterpret_cast<char *>(tracks) + tracks->m_trackHeaders[20].m_dataOffset);
     if (tracks->m_trackHeaders[20].m_numData > 0) {
-      for (int i = mod.m_legs.getSize(); i < numLegData; ++i) {
+      for (int i = mod.m_legs.getSize(); i < numInternalLegData; ++i) {
         mod.m_controlData.legFlags[i] = 1.0f;
       }
       for (int i = 0; i < mod.m_legs.getSize() && i < 8; ++i) {
@@ -74,7 +74,7 @@ void hkbFootIkControlsModifierUtils::modifyInternal(hkbFootIkControlsModifier &m
       hkString::memCpy4(data, &mod.m_controlData, 20);
       tracks->m_trackHeaders[20].m_onFraction = 1.0f;
     }
-    hkbFootIkControlsModifierUtils_setLegOutputProperties(mod, (void *)legData, numLegData);
+    hkbFootIkControlsModifierUtils_setLegOutputProperties(mod, (void *)internalLegData, numInternalLegData);
   }
 }
 }   // namespace ns_hkbFootIkControlsModifierUtils_modifyInternal

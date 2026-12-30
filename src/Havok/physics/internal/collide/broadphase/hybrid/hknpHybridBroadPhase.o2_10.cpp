@@ -118,8 +118,8 @@ struct Record
 
 void hknpHybridBroadPhaseUtils_removeFromLeaf(uint32_t* index, int mode, Record* records, void* context, uint32_t value);
 
-void hknpHybridBroadPhaseUtils_removeBody(void* context, uint32_t index, Record* records)
+void hknpHybridBroadPhaseUtils_removeBody(void* tree, uint32_t idx, Record* bodies)
 {
-    uint32_t value = records[index].unk6c & 0x1fffffff;
-    hknpHybridBroadPhaseUtils_removeFromLeaf(&index, 1, records, context, value);
+    uint32_t leafIndex = bodies[idx].unk6c & 0x1fffffff;
+    hknpHybridBroadPhaseUtils_removeFromLeaf(&idx, 1, bodies, tree, leafIndex);
 }

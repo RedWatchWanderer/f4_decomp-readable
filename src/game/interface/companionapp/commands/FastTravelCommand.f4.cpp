@@ -172,16 +172,16 @@ public:
 
 FastTravelCommandResult* CheckHardcoreFastTravelCommand::DoExecute()
 {
-    BSStringT message;
+    BSStringT fastTravelFailureMessage;
     bool allowed = nsPipboyMenu_CheckHardcoreFastTravel(uiMarkerId);
     if (!allowed)
-        message.Set(sNoFastTravelSurvivalModeOfferToPlaceMarker_uValue_str, 0);
+        fastTravelFailureMessage.Set(sNoFastTravelSurvivalModeOfferToPlaceMarker_uValue_str, 0);
     FastTravelCommandResult* result = 0;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* memory = MemoryManager_Instance_cbuffer.Allocate(0x28, 0, false);
     if (memory)
-        result = static_cast<FastTravelCommandResult*>(memory)->FastTravelCommandResult_ctor(uiId, true, allowed, message);
+        result = static_cast<FastTravelCommandResult*>(memory)->FastTravelCommandResult_ctor(uiId, true, allowed, fastTravelFailureMessage);
     return result;
 }
 }   // namespace ns_CheckHardcoreFastTravelCommand_DoExecute

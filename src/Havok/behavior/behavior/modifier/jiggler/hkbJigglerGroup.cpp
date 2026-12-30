@@ -80,12 +80,12 @@ struct hkbBoneIndexArray
 };
 
 
-void hkbJigglerGroup_collectBindables(hkbJigglerGroup* apArg1, hkbBindableCollector& apArg2)
+void hkbJigglerGroup_collectBindables(hkbJigglerGroup* apArg1, hkbBindableCollector& collector)
 {
-    apArg2.collectBindable(apArg1);
+    collector.collectBindable(apArg1);
     if (apArg1->m_boneIndices != 0)
     {
-        apArg1->m_boneIndices->collectBindables(&apArg2);
+        apArg1->m_boneIndices->collectBindables(&collector);
     }
 }
 }   // namespace ns_hkbJigglerGroup_collectBindables
@@ -113,10 +113,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkbBoneIndexArray_operator_new(unsigned long long value)
+void hkbBoneIndexArray_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkbBoneIndexArray_operator_new
 

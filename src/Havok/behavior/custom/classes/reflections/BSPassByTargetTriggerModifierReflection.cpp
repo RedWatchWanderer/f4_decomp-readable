@@ -25,9 +25,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjectBSPassByTargetTriggerModifier(Object* apArg1)
+void cleanupLoadedObjectBSPassByTargetTriggerModifier(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjectBSPassByTargetTriggerModifier
 
@@ -48,8 +48,8 @@ private:
 void* getVtableBSPassByTargetTriggerModifier()
 {
     hkFinishLoadedObjectFlag flag = { 0 };
-    BSPassByTargetTriggerModifier shape(flag);
-    return *(void**)&shape;
+    BSPassByTargetTriggerModifier u(flag);
+    return *(void**)&u;
 }
 }   // namespace ns_getVtableBSPassByTargetTriggerModifier
 

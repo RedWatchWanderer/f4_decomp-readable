@@ -77,10 +77,10 @@ public:
 };
 
 // src: PC_PDB_2019 0x140097c70
-void ExtraDataList::SetUniqueID(uint16_t ausID, uint32_t auiOwnerFormID)
+void ExtraDataList::SetUniqueID(uint16_t ausUniqueID, uint32_t auiBaseID)
 {
     ScopedMemoryContext context(94);
-    if (ausID == 0 && auiOwnerFormID == 0) {
+    if (ausUniqueID == 0 && auiBaseID == 0) {
         RemoveExtra(kExtraData_UniqueID);
     } else {
         ExtraUniqueID* pExtra = static_cast<ExtraUniqueID*>(ExtraDataList_GetExtraData(this, kExtraData_UniqueID));
@@ -88,8 +88,8 @@ void ExtraDataList::SetUniqueID(uint16_t ausID, uint32_t auiOwnerFormID)
             pExtra = new ExtraUniqueID();
             AddExtra(pExtra);
         }
-        pExtra->usID = ausID;
-        pExtra->uiOwnerFormID = auiOwnerFormID;
+        pExtra->usID = ausUniqueID;
+        pExtra->uiOwnerFormID = auiBaseID;
     }
 }
 }   // namespace ns_ExtraDataList_SetUniqueID

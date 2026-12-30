@@ -56,7 +56,7 @@ struct Builder
     float f7e8;
 };
 
-Builder* Scaleform_Render_TextLayout_Builder_ctor(Builder* self, Allocator* allocator)
+Builder* Scaleform_Render_TextLayout_Builder_ctor(Builder* self, Allocator* heap)
 {
     self->h0.Init();
     self->h1.Init();
@@ -66,10 +66,10 @@ Builder* Scaleform_Render_TextLayout_Builder_ctor(Builder* self, Allocator* allo
     self->f48 = 0;
     self->f50 = 0;
     self->f58 = 0;
-    self->bytes.Init(allocator);
-    self->a.Init(allocator);
-    self->b.Init(allocator);
-    self->c.Init(allocator);
+    self->bytes.Init(heap);
+    self->a.Init(heap);
+    self->b.Init(heap);
+    self->c.Init(heap);
     self->f7e0 = 0;
     self->f7e8 = 1.0f;
     return self;
@@ -1659,28 +1659,28 @@ struct TextLayout {
     uint64_t size;
 };
 
-extern "C" uint64_t Scaleform_Render_TextLayout_ReadNext(TextLayout* self, uint64_t index, uint8_t* dest)
+extern "C" uint64_t Scaleform_Render_TextLayout_ReadNext(TextLayout* self, uint64_t pos, uint8_t* rec)
 {
-    if (index >= self->size) {
+    if (pos >= self->size) {
         return 0;
     }
     uint8_t* src = self->data;
-    uint8_t c = src[index];
-    *dest = c;
-    ++dest;
-    ++index;
+    uint8_t c = src[pos];
+    *rec = c;
+    ++rec;
+    ++pos;
     uint32_t count = TextLayout_RecordSizes[c] - 1;
     if (count != 0) {
         do {
             src = self->data;
-            c = src[index];
-            *dest = c;
-            ++index;
-            ++dest;
+            c = src[pos];
+            *rec = c;
+            ++pos;
+            ++rec;
             --count;
         } while (count != 0);
     }
-    return index;
+    return pos;
 }
 }   // namespace ns_Scaleform_Render_TextLayout_ReadNext
 
@@ -1706,9 +1706,9 @@ public:
 extern LocalMemoryHeap* Scaleform_Memory_pGlobalHeap; // Scaleform::Memory::pGlobalHeap
 
 // Reasoned: Scaleform::Memory::Realloc on the global heap.
-void* Scaleform_AllocatorBaseLH_74_Realloc(void* block, uint64_t newSize)
+void* Scaleform_AllocatorBaseLH_74_Realloc(void* p, uint64_t newSize)
 {
-    return Scaleform_Memory_pGlobalHeap->Realloc(block, newSize);
+    return Scaleform_Memory_pGlobalHeap->Realloc(p, newSize);
 }
 }   // namespace ns_Scaleform_AllocatorBaseLH_74_Realloc
 
@@ -1749,19 +1749,19 @@ struct GArr {
     size_t cap;
     void Scaleform_ArrayDataBase_ResizeNoConstruct_uchar_74(void* alloc, size_t newSize);
 };
-void GArr::Scaleform_ArrayDataBase_ResizeNoConstruct_uchar_74(void* alloc, size_t newSize) {
+void GArr::Scaleform_ArrayDataBase_ResizeNoConstruct_uchar_74(void* pheapAddr, size_t newSize) {
     if (newSize < size) {
         if (newSize >= (cap >> 1)) {
             size = newSize;
             return;
         }
-        Scaleform_ArrayDataBase_Reserve_uchar_74(this, alloc, newSize);
+        Scaleform_ArrayDataBase_Reserve_uchar_74(this, pheapAddr, newSize);
     } else {
         if (newSize <= cap) {
             size = newSize;
             return;
         }
-        Scaleform_ArrayDataBase_Reserve_uchar_74(this, alloc, newSize + (newSize >> 2));
+        Scaleform_ArrayDataBase_Reserve_uchar_74(this, pheapAddr, newSize + (newSize >> 2));
     }
     size = newSize;
 }

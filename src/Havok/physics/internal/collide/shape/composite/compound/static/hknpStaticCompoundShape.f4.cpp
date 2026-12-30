@@ -1375,15 +1375,15 @@ void hknpStaticCompoundShape::queryAabbImpl(
     const hknpShapeQueryInfo& queryShapeInfo,
     const hknpQueryFilterData& targetShapeFilterData,
     const hknpShapeQueryInfo& targetShapeInfo,
-    hkArray<unsigned int, hkContainerHeapAllocator>* collector,
+    hkArray<unsigned int, hkContainerHeapAllocator>* hits,
     hkAabb* nmpInOut) const
 {
     if (targetShapeInfo.m_shapeKeyMask) {
         hknpCompoundShapeInternals<hknpStaticCompoundShapeInternals>::queryAabbImplInline<1, hkArray<unsigned int, hkContainerHeapAllocator> >(
-            queryContext, query, queryShapeInfo, *this, targetShapeInfo, targetShapeFilterData, collector, nmpInOut);
+            queryContext, query, queryShapeInfo, *this, targetShapeInfo, targetShapeFilterData, hits, nmpInOut);
     } else {
         hknpCompoundShapeInternals<hknpStaticCompoundShapeInternals>::queryAabbImplInline<0, hkArray<unsigned int, hkContainerHeapAllocator> >(
-            queryContext, query, queryShapeInfo, *this, targetShapeInfo, targetShapeFilterData, collector, nmpInOut);
+            queryContext, query, queryShapeInfo, *this, targetShapeInfo, targetShapeFilterData, hits, nmpInOut);
     }
 }
 }   // namespace ns_hknpStaticCompoundShape_queryAabbImpl_hkArray
@@ -1862,15 +1862,15 @@ struct LocalArray {
 
 void hkcdTreeQueries_unary_hknpStaticCompoundShapeTree_hkcdStaticTree_Tree_hknpStaticCompoundShape(Owner* owner, LocalArray* array, Query* query);
 
-void hkcdTreeQueries_aabbOverlapsNearMiss_hknpStaticCompoundShapeTree(Owner* owner, const hkAabb* first, void* argument, hkAabb* second)
+void hkcdTreeQueries_aabbOverlapsNearMiss_hknpStaticCompoundShapeTree(Owner* tree, const hkAabb* aabb, void* query, hkAabb* nearMissAabb)
 {
-    Query query = { argument, *first, *second };
+    Query masterQuery = { query, *aabb, *nearMissAabb };
     {
         LocalArray array(64);
-        hkcdTreeQueries_unary_hknpStaticCompoundShapeTree_hkcdStaticTree_Tree_hknpStaticCompoundShape(owner, &array, &query);
+        hkcdTreeQueries_unary_hknpStaticCompoundShapeTree_hkcdStaticTree_Tree_hknpStaticCompoundShape(tree, &array, &masterQuery);
     }
-    second->lower = query.second.lower;
-    second->upper = query.second.upper;
+    nearMissAabb->lower = masterQuery.second.lower;
+    nearMissAabb->upper = masterQuery.second.upper;
 }
 
 }   // namespace ns_hkcdTreeQueries_aabbOverlapsNearMiss_hknpStaticCompoundShape
@@ -3580,34 +3580,34 @@ typedef hknpCompoundShapeInternals<hknpStaticCompoundShapeInternals>::AabbOverla
 typedef hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0> QueriesType;
 
 void hknpCompoundShapeInternals_queryAabbImpl_1_hkArray(
-    hknpCollisionQueryContext* a,
-    const hknpAabbQuery* b,
-    void* c,
-    hknpStaticCompoundShape* shape,
+    hknpCollisionQueryContext* queryContext,
+    const hknpAabbQuery* query,
+    void* queryShapeInfo,
+    hknpStaticCompoundShape* targetShape,
     hknpShapeQueryInfo* targetShapeInfo,
     void* targetShapeFilterData,
     void* collector,
-    hkAabb* nearMiss)
+    hkAabb* nearMissAabb)
 {
-    QueryType query;
-    query.m_shape = shape;
-    query.m_p4_28 = targetShapeInfo->m_shapeKeyMask;
-    query.m_aabb = b->m_aabb;
-    query.m_a = a;
-    query.m_b = (void*)b;
-    query.m_c = c;
-    query.m_p5 = targetShapeFilterData;
-    query.m_p4 = targetShapeInfo;
-    query.m_a_8 = a->m_shapeTagCodec;
-    query.m_p6 = collector;
+    QueryType cmpQuery;
+    cmpQuery.m_shape = targetShape;
+    cmpQuery.m_p4_28 = targetShapeInfo->m_shapeKeyMask;
+    cmpQuery.m_aabb = query->m_aabb;
+    cmpQuery.m_a = queryContext;
+    cmpQuery.m_b = (void*)query;
+    cmpQuery.m_c = queryShapeInfo;
+    cmpQuery.m_p5 = targetShapeFilterData;
+    cmpQuery.m_p4 = targetShapeInfo;
+    cmpQuery.m_a_8 = queryContext->m_shapeTagCodec;
+    cmpQuery.m_p6 = collector;
 
-    if (nearMiss) {
-        QueriesType::aabbOverlapsNearMiss(shape->m_boundingVolumeData->m_tree, query.m_aabb, query, *nearMiss);
+    if (nearMissAabb) {
+        QueriesType::aabbOverlapsNearMiss(targetShape->m_boundingVolumeData->m_tree, cmpQuery.m_aabb, cmpQuery, *nearMissAabb);
     } else {
-        const hknpStaticCompoundShapeTree& tree = shape->m_boundingVolumeData->m_tree;
+        const hknpStaticCompoundShapeTree& tree = targetShape->m_boundingVolumeData->m_tree;
         QueriesType::AabbOverlapsNoEarlyExitWrapper<QueryType> wrapper;
-        wrapper.m_aabb = query.m_aabb;
-        wrapper.m_query = &query;
+        wrapper.m_aabb = cmpQuery.m_aabb;
+        wrapper.m_query = &cmpQuery;
         hkcdTreeQueriesStacks::Dynamic<64, hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6>::Slot> stack;
         QueriesType::unary(tree, stack, wrapper);
     }
@@ -3729,34 +3729,34 @@ typedef hknpCompoundShapeInternals<hknpStaticCompoundShapeInternals>::AabbOverla
 typedef hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0> QueriesType;
 
 void hknpCompoundShapeInternals_queryAabbImpl_1_hknpCollisionQueryCollector(
-    hknpCollisionQueryContext* a,
-    const hknpAabbQuery* b,
-    void* c,
-    hknpStaticCompoundShape* shape,
+    hknpCollisionQueryContext* queryContext,
+    const hknpAabbQuery* query,
+    void* queryShapeInfo,
+    hknpStaticCompoundShape* targetShape,
     hknpShapeQueryInfo* targetShapeInfo,
     void* targetShapeFilterData,
     void* collector,
-    hkAabb* nearMiss)
+    hkAabb* nearMissAabb)
 {
-    QueryType query;
-    query.m_shape = shape;
-    query.m_p4_28 = targetShapeInfo->m_shapeKeyMask;
-    query.m_aabb = b->m_aabb;
-    query.m_a = a;
-    query.m_b = (void*)b;
-    query.m_c = c;
-    query.m_p5 = targetShapeFilterData;
-    query.m_p4 = targetShapeInfo;
-    query.m_a_8 = a->m_shapeTagCodec;
-    query.m_p6 = collector;
+    QueryType cmpQuery;
+    cmpQuery.m_shape = targetShape;
+    cmpQuery.m_p4_28 = targetShapeInfo->m_shapeKeyMask;
+    cmpQuery.m_aabb = query->m_aabb;
+    cmpQuery.m_a = queryContext;
+    cmpQuery.m_b = (void*)query;
+    cmpQuery.m_c = queryShapeInfo;
+    cmpQuery.m_p5 = targetShapeFilterData;
+    cmpQuery.m_p4 = targetShapeInfo;
+    cmpQuery.m_a_8 = queryContext->m_shapeTagCodec;
+    cmpQuery.m_p6 = collector;
 
-    if (nearMiss) {
-        QueriesType::aabbOverlapsNearMiss(shape->m_boundingVolumeData->m_tree, query.m_aabb, query, *nearMiss);
+    if (nearMissAabb) {
+        QueriesType::aabbOverlapsNearMiss(targetShape->m_boundingVolumeData->m_tree, cmpQuery.m_aabb, cmpQuery, *nearMissAabb);
     } else {
-        const hknpStaticCompoundShapeTree& tree = shape->m_boundingVolumeData->m_tree;
+        const hknpStaticCompoundShapeTree& tree = targetShape->m_boundingVolumeData->m_tree;
         QueriesType::AabbOverlapsNoEarlyExitWrapper<QueryType> wrapper;
-        wrapper.m_aabb = query.m_aabb;
-        wrapper.m_query = &query;
+        wrapper.m_aabb = cmpQuery.m_aabb;
+        wrapper.m_query = &cmpQuery;
         hkcdTreeQueriesStacks::Dynamic<64, hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6>::Slot> stack;
         QueriesType::unary(tree, stack, wrapper);
     }
@@ -3878,34 +3878,34 @@ typedef hknpCompoundShapeInternals<hknpStaticCompoundShapeInternals>::AabbOverla
 typedef hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0> QueriesType;
 
 void hknpCompoundShapeInternals_queryAabbImpl_0_hkArray(
-    hknpCollisionQueryContext* a,
-    const hknpAabbQuery* b,
-    void* c,
-    hknpStaticCompoundShape* shape,
+    hknpCollisionQueryContext* queryContext,
+    const hknpAabbQuery* query,
+    void* queryShapeInfo,
+    hknpStaticCompoundShape* targetShape,
     hknpShapeQueryInfo* targetShapeInfo,
     void* targetShapeFilterData,
     void* collector,
-    hkAabb* nearMiss)
+    hkAabb* nearMissAabb)
 {
-    QueryType query;
-    query.m_shape = shape;
-    query.m_p4_28 = targetShapeInfo->m_shapeKeyMask;
-    query.m_aabb = b->m_aabb;
-    query.m_a = a;
-    query.m_b = (void*)b;
-    query.m_c = c;
-    query.m_p5 = targetShapeFilterData;
-    query.m_p4 = targetShapeInfo;
-    query.m_a_8 = a->m_shapeTagCodec;
-    query.m_p6 = collector;
+    QueryType cmpQuery;
+    cmpQuery.m_shape = targetShape;
+    cmpQuery.m_p4_28 = targetShapeInfo->m_shapeKeyMask;
+    cmpQuery.m_aabb = query->m_aabb;
+    cmpQuery.m_a = queryContext;
+    cmpQuery.m_b = (void*)query;
+    cmpQuery.m_c = queryShapeInfo;
+    cmpQuery.m_p5 = targetShapeFilterData;
+    cmpQuery.m_p4 = targetShapeInfo;
+    cmpQuery.m_a_8 = queryContext->m_shapeTagCodec;
+    cmpQuery.m_p6 = collector;
 
-    if (nearMiss) {
-        QueriesType::aabbOverlapsNearMiss(shape->m_boundingVolumeData->m_tree, query.m_aabb, query, *nearMiss);
+    if (nearMissAabb) {
+        QueriesType::aabbOverlapsNearMiss(targetShape->m_boundingVolumeData->m_tree, cmpQuery.m_aabb, cmpQuery, *nearMissAabb);
     } else {
-        const hknpStaticCompoundShapeTree& tree = shape->m_boundingVolumeData->m_tree;
+        const hknpStaticCompoundShapeTree& tree = targetShape->m_boundingVolumeData->m_tree;
         QueriesType::AabbOverlapsNoEarlyExitWrapper<QueryType> wrapper;
-        wrapper.m_aabb = query.m_aabb;
-        wrapper.m_query = &query;
+        wrapper.m_aabb = cmpQuery.m_aabb;
+        wrapper.m_query = &cmpQuery;
         hkcdTreeQueriesStacks::Dynamic<64, hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6>::Slot> stack;
         QueriesType::unary(tree, stack, wrapper);
     }
@@ -4027,34 +4027,34 @@ typedef hknpCompoundShapeInternals<hknpStaticCompoundShapeInternals>::AabbOverla
 typedef hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0> QueriesType;
 
 void hknpCompoundShapeInternals_queryAabbImpl_0_hknpCollisionQueryCollector(
-    hknpCollisionQueryContext* a,
-    const hknpAabbQuery* b,
-    void* c,
-    hknpStaticCompoundShape* shape,
+    hknpCollisionQueryContext* queryContext,
+    const hknpAabbQuery* query,
+    void* queryShapeInfo,
+    hknpStaticCompoundShape* targetShape,
     hknpShapeQueryInfo* targetShapeInfo,
     void* targetShapeFilterData,
     void* collector,
-    hkAabb* nearMiss)
+    hkAabb* nearMissAabb)
 {
-    QueryType query;
-    query.m_shape = shape;
-    query.m_p4_28 = targetShapeInfo->m_shapeKeyMask;
-    query.m_aabb = b->m_aabb;
-    query.m_a = a;
-    query.m_b = (void*)b;
-    query.m_c = c;
-    query.m_p5 = targetShapeFilterData;
-    query.m_p4 = targetShapeInfo;
-    query.m_a_8 = a->m_shapeTagCodec;
-    query.m_p6 = collector;
+    QueryType cmpQuery;
+    cmpQuery.m_shape = targetShape;
+    cmpQuery.m_p4_28 = targetShapeInfo->m_shapeKeyMask;
+    cmpQuery.m_aabb = query->m_aabb;
+    cmpQuery.m_a = queryContext;
+    cmpQuery.m_b = (void*)query;
+    cmpQuery.m_c = queryShapeInfo;
+    cmpQuery.m_p5 = targetShapeFilterData;
+    cmpQuery.m_p4 = targetShapeInfo;
+    cmpQuery.m_a_8 = queryContext->m_shapeTagCodec;
+    cmpQuery.m_p6 = collector;
 
-    if (nearMiss) {
-        QueriesType::aabbOverlapsNearMiss(shape->m_boundingVolumeData->m_tree, query.m_aabb, query, *nearMiss);
+    if (nearMissAabb) {
+        QueriesType::aabbOverlapsNearMiss(targetShape->m_boundingVolumeData->m_tree, cmpQuery.m_aabb, cmpQuery, *nearMissAabb);
     } else {
-        const hknpStaticCompoundShapeTree& tree = shape->m_boundingVolumeData->m_tree;
+        const hknpStaticCompoundShapeTree& tree = targetShape->m_boundingVolumeData->m_tree;
         QueriesType::AabbOverlapsNoEarlyExitWrapper<QueryType> wrapper;
-        wrapper.m_aabb = query.m_aabb;
-        wrapper.m_query = &query;
+        wrapper.m_aabb = cmpQuery.m_aabb;
+        wrapper.m_query = &cmpQuery;
         hkcdTreeQueriesStacks::Dynamic<64, hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6>::Slot> stack;
         QueriesType::unary(tree, stack, wrapper);
     }
@@ -4165,10 +4165,10 @@ struct LocalArray {
 void hkcdTreeQueries_unary_AabbCastWrapperExternal_ShapeCast_1(void* object, LocalArray* array, void* argument);
 
 // Fills a stack-backed scratch array of 64 elements through a helper, then releases it.
-void hkcdTreeQueries_unary_hknpStaticCompoundShapeTree_AabbCastWrapperExternal_ShapeCast(void* object, void* argument)
+void hkcdTreeQueries_unary_hknpStaticCompoundShapeTree_AabbCastWrapperExternal_ShapeCast(void* tree, void* query)
 {
-    LocalArray array(64);
-    hkcdTreeQueries_unary_AabbCastWrapperExternal_ShapeCast_1(object, &array, argument);
+    LocalArray stack(64);
+    hkcdTreeQueries_unary_AabbCastWrapperExternal_ShapeCast_1(tree, &stack, query);
 }
 }   // namespace ns_hkcdTreeQueries_unary_hknpStaticCompoundShapeTree_AabbCastWrapperExternal_ShapeCast_1
 
@@ -4276,10 +4276,10 @@ struct LocalArray {
 void hkcdTreeQueries_unary_DynamicStorage6_AabbCastWrapperExternal_ShapeCast(void* object, LocalArray* array, void* argument);
 
 // Fills a stack-backed scratch array of 64 elements through a helper, then releases it.
-void hkcdTreeQueries_unary_hknpStaticCompoundShapeTree_AabbCastWrapperExternal_ShapeCast(void* object, void* argument)
+void hkcdTreeQueries_unary_hknpStaticCompoundShapeTree_AabbCastWrapperExternal_ShapeCast(void* tree, void* query)
 {
-    LocalArray array(64);
-    hkcdTreeQueries_unary_DynamicStorage6_AabbCastWrapperExternal_ShapeCast(object, &array, argument);
+    LocalArray stack(64);
+    hkcdTreeQueries_unary_DynamicStorage6_AabbCastWrapperExternal_ShapeCast(tree, &stack, query);
 }
 }   // namespace ns_hkcdTreeQueries_unary_hknpStaticCompoundShapeTree_AabbCastWrapperExternal_ShapeCast
 
@@ -4387,10 +4387,10 @@ struct LocalArray {
 void hkcdTreeQueries_unary_hknpStaticCompoundShapeTree_hkcdStaticTree_Tree_hknpStaticCompoundShape(void* object, LocalArray* array, void* argument);
 
 // Fills a stack-backed scratch array of 64 elements through a helper, then releases it.
-void hkcdTreeQueries_unary_hknpStaticCompoundShape(void* object, void* argument)
+void hkcdTreeQueries_unary_hknpStaticCompoundShape(void* tree, void* query)
 {
-    LocalArray array(64);
-    hkcdTreeQueries_unary_hknpStaticCompoundShapeTree_hkcdStaticTree_Tree_hknpStaticCompoundShape(object, &array, argument);
+    LocalArray stack(64);
+    hkcdTreeQueries_unary_hknpStaticCompoundShapeTree_hkcdStaticTree_Tree_hknpStaticCompoundShape(tree, &stack, query);
 }
 }   // namespace ns_hkcdTreeQueries_unary_hknpStaticCompoundShape
 
@@ -4498,10 +4498,10 @@ struct LocalArray {
 void hkcdTreeQueries_unary_DynamicStorage6_AabbOverlapsNearMissAabbWrapper_1_hknpCollisionQueryCollector(void* object, LocalArray* array, void* argument);
 
 // Fills a stack-backed scratch array of 64 elements through a helper, then releases it.
-void hkcdTreeQueries_unary_hknpStaticCompoundShape_2(void* object, void* argument)
+void hkcdTreeQueries_unary_hknpStaticCompoundShape_2(void* tree, void* query)
 {
-    LocalArray array(64);
-    hkcdTreeQueries_unary_DynamicStorage6_AabbOverlapsNearMissAabbWrapper_1_hknpCollisionQueryCollector(object, &array, argument);
+    LocalArray stack(64);
+    hkcdTreeQueries_unary_DynamicStorage6_AabbOverlapsNearMissAabbWrapper_1_hknpCollisionQueryCollector(tree, &stack, query);
 }
 }   // namespace ns_hkcdTreeQueries_unary_hknpStaticCompoundShape_2
 
@@ -4609,10 +4609,10 @@ struct LocalArray {
 void hkcdTreeQueries_unary_hknpStaticCompoundShapeTree_hkcdStaticTree_Tree_hknpStaticCompoundShape_2(void* object, LocalArray* array, void* argument);
 
 // Fills a stack-backed scratch array of 64 elements through a helper, then releases it.
-void hkcdTreeQueries_unary_hknpStaticCompoundShape_3(void* object, void* argument)
+void hkcdTreeQueries_unary_hknpStaticCompoundShape_3(void* tree, void* query)
 {
-    LocalArray array(64);
-    hkcdTreeQueries_unary_hknpStaticCompoundShapeTree_hkcdStaticTree_Tree_hknpStaticCompoundShape_2(object, &array, argument);
+    LocalArray stack(64);
+    hkcdTreeQueries_unary_hknpStaticCompoundShapeTree_hkcdStaticTree_Tree_hknpStaticCompoundShape_2(tree, &stack, query);
 }
 }   // namespace ns_hkcdTreeQueries_unary_hknpStaticCompoundShape_3
 
@@ -4720,10 +4720,10 @@ struct LocalArray {
 void hkcdTreeQueries_unary_DynamicStorage6_AabbOverlapsNearMissAabbWrapper_hknpCollisionQueryCollector(void* object, LocalArray* array, void* argument);
 
 // Fills a stack-backed scratch array of 64 elements through a helper, then releases it.
-void hkcdTreeQueries_unary_hknpStaticCompoundShape_4(void* object, void* argument)
+void hkcdTreeQueries_unary_hknpStaticCompoundShape_4(void* tree, void* query)
 {
-    LocalArray array(64);
-    hkcdTreeQueries_unary_DynamicStorage6_AabbOverlapsNearMissAabbWrapper_hknpCollisionQueryCollector(object, &array, argument);
+    LocalArray stack(64);
+    hkcdTreeQueries_unary_DynamicStorage6_AabbOverlapsNearMissAabbWrapper_hknpCollisionQueryCollector(tree, &stack, query);
 }
 }   // namespace ns_hkcdTreeQueries_unary_hknpStaticCompoundShape_4
 
@@ -4831,10 +4831,10 @@ struct LocalArray {
 void hkcdTreeQueries_unary_hknpStaticCompoundShapeTree_hkcdStaticTree_Tree_hknpStaticCompoundShape_3(void* object, LocalArray* array, void* argument);
 
 // Fills a stack-backed scratch array of 64 elements through a helper, then releases it.
-void hkcdTreeQueries_unary_hknpStaticCompoundShape_5(void* object, void* argument)
+void hkcdTreeQueries_unary_hknpStaticCompoundShape_5(void* tree, void* query)
 {
-    LocalArray array(64);
-    hkcdTreeQueries_unary_hknpStaticCompoundShapeTree_hkcdStaticTree_Tree_hknpStaticCompoundShape_3(object, &array, argument);
+    LocalArray stack(64);
+    hkcdTreeQueries_unary_hknpStaticCompoundShapeTree_hkcdStaticTree_Tree_hknpStaticCompoundShape_3(tree, &stack, query);
 }
 }   // namespace ns_hkcdTreeQueries_unary_hknpStaticCompoundShape_5
 
@@ -4942,10 +4942,10 @@ struct LocalArray {
 void hkcdTreeQueries_unary_DynamicStorage6_AabbOverlapsNoEarlyExitWrapper_1_hknpCollisionQueryCollector(void* object, LocalArray* array, void* argument);
 
 // Fills a stack-backed scratch array of 64 elements through a helper, then releases it.
-void hkcdTreeQueries_unary_hknpStaticCompoundShape_6(void* object, void* argument)
+void hkcdTreeQueries_unary_hknpStaticCompoundShape_6(void* tree, void* query)
 {
-    LocalArray array(64);
-    hkcdTreeQueries_unary_DynamicStorage6_AabbOverlapsNoEarlyExitWrapper_1_hknpCollisionQueryCollector(object, &array, argument);
+    LocalArray stack(64);
+    hkcdTreeQueries_unary_DynamicStorage6_AabbOverlapsNoEarlyExitWrapper_1_hknpCollisionQueryCollector(tree, &stack, query);
 }
 }   // namespace ns_hkcdTreeQueries_unary_hknpStaticCompoundShape_6
 
@@ -5053,10 +5053,10 @@ struct LocalArray {
 void hkcdTreeQueries_unary_hknpStaticCompoundShapeTree_hkcdStaticTree_Tree_hknpStaticCompoundShape_4(void* object, LocalArray* array, void* argument);
 
 // Fills a stack-backed scratch array of 64 elements through a helper, then releases it.
-void hkcdTreeQueries_unary_hknpStaticCompoundShape_7(void* object, void* argument)
+void hkcdTreeQueries_unary_hknpStaticCompoundShape_7(void* tree, void* query)
 {
-    LocalArray array(64);
-    hkcdTreeQueries_unary_hknpStaticCompoundShapeTree_hkcdStaticTree_Tree_hknpStaticCompoundShape_4(object, &array, argument);
+    LocalArray stack(64);
+    hkcdTreeQueries_unary_hknpStaticCompoundShapeTree_hkcdStaticTree_Tree_hknpStaticCompoundShape_4(tree, &stack, query);
 }
 }   // namespace ns_hkcdTreeQueries_unary_hknpStaticCompoundShape_7
 
@@ -5164,10 +5164,10 @@ struct LocalArray {
 void hkcdTreeQueries_unary_DynamicStorage6_AabbOverlapsNoEarlyExitWrapper_hknpCollisionQueryCollector(void* object, LocalArray* array, void* argument);
 
 // Fills a stack-backed scratch array of 64 elements through a helper, then releases it.
-void hkcdTreeQueries_unary_hknpStaticCompoundShape_8(void* object, void* argument)
+void hkcdTreeQueries_unary_hknpStaticCompoundShape_8(void* tree, void* query)
 {
-    LocalArray array(64);
-    hkcdTreeQueries_unary_DynamicStorage6_AabbOverlapsNoEarlyExitWrapper_hknpCollisionQueryCollector(object, &array, argument);
+    LocalArray stack(64);
+    hkcdTreeQueries_unary_DynamicStorage6_AabbOverlapsNoEarlyExitWrapper_hknpCollisionQueryCollector(tree, &stack, query);
 }
 }   // namespace ns_hkcdTreeQueries_unary_hknpStaticCompoundShape_8
 
@@ -5275,10 +5275,10 @@ struct LocalArray {
 void hkcdTreeQueries_unary_DynamicStorage6_ClosestFromAabbWrapper_ClosestPointsToConvexQuery_1(void* object, LocalArray* array, void* argument);
 
 // Fills a stack-backed scratch array of 64 elements through a helper, then releases it.
-void hkcdTreeQueries_unary_hknpStaticCompoundShapeTree_ClosestFromAabbWrapper(void* object, void* argument)
+void hkcdTreeQueries_unary_hknpStaticCompoundShapeTree_ClosestFromAabbWrapper(void* tree, void* query)
 {
-    LocalArray array(64);
-    hkcdTreeQueries_unary_DynamicStorage6_ClosestFromAabbWrapper_ClosestPointsToConvexQuery_1(object, &array, argument);
+    LocalArray stack(64);
+    hkcdTreeQueries_unary_DynamicStorage6_ClosestFromAabbWrapper_ClosestPointsToConvexQuery_1(tree, &stack, query);
 }
 }   // namespace ns_hkcdTreeQueries_unary_hknpStaticCompoundShapeTree_ClosestFromAabbWrapper
 
@@ -5386,10 +5386,10 @@ struct LocalArray {
 void hkcdTreeQueries_unary_DynamicStorage6_ClosestFromAabbWrapper_ClosestPointsToConvexQuery(void* object, LocalArray* array, void* argument);
 
 // Fills a stack-backed scratch array of 64 elements through a helper, then releases it.
-void hkcdTreeQueries_unary_hknpStaticCompoundShapeTree_ClosestFromAabbWrapper_ClosestPointsToConvexQuery(void* object, void* argument)
+void hkcdTreeQueries_unary_hknpStaticCompoundShapeTree_ClosestFromAabbWrapper_ClosestPointsToConvexQuery(void* tree, void* query)
 {
-    LocalArray array(64);
-    hkcdTreeQueries_unary_DynamicStorage6_ClosestFromAabbWrapper_ClosestPointsToConvexQuery(object, &array, argument);
+    LocalArray stack(64);
+    hkcdTreeQueries_unary_DynamicStorage6_ClosestFromAabbWrapper_ClosestPointsToConvexQuery(tree, &stack, query);
 }
 }   // namespace ns_hkcdTreeQueries_unary_hknpStaticCompoundShapeTree_ClosestFromAabbWrapper_ClosestPointsToConvexQuery
 
@@ -6432,10 +6432,10 @@ struct LocalArray {
 void hkcdTreeQueries_unary_DynamicStorage6_RayCastWrapperExternal_RayCast_1(void* object, LocalArray* array, void* argument);
 
 // Fills a stack-backed scratch array of 64 elements through a helper, then releases it.
-void hkcdTreeQueries_unary_hknpStaticCompoundShapeTree_RayCastWrapperExternal_RayCast_1(void* object, void* argument)
+void hkcdTreeQueries_unary_hknpStaticCompoundShapeTree_RayCastWrapperExternal_RayCast_1(void* tree, void* query)
 {
-    LocalArray array(64);
-    hkcdTreeQueries_unary_DynamicStorage6_RayCastWrapperExternal_RayCast_1(object, &array, argument);
+    LocalArray stack(64);
+    hkcdTreeQueries_unary_DynamicStorage6_RayCastWrapperExternal_RayCast_1(tree, &stack, query);
 }
 }   // namespace ns_hkcdTreeQueries_unary_hknpStaticCompoundShapeTree_RayCastWrapperExternal_RayCast_1
 
@@ -6543,10 +6543,10 @@ struct LocalArray {
 void hkcdTreeQueries_unary_DynamicStorage6_RayCastWrapperExternal_RayCast(void* object, LocalArray* array, void* argument);
 
 // Fills a stack-backed scratch array of 64 elements through a helper, then releases it.
-void hkcdTreeQueries_unary_hknpStaticCompoundShapeTree_RayCastWrapperExternal_RayCast(void* object, void* argument)
+void hkcdTreeQueries_unary_hknpStaticCompoundShapeTree_RayCastWrapperExternal_RayCast(void* tree, void* query)
 {
-    LocalArray array(64);
-    hkcdTreeQueries_unary_DynamicStorage6_RayCastWrapperExternal_RayCast(object, &array, argument);
+    LocalArray stack(64);
+    hkcdTreeQueries_unary_DynamicStorage6_RayCastWrapperExternal_RayCast(tree, &stack, query);
 }
 }   // namespace ns_hkcdTreeQueries_unary_hknpStaticCompoundShapeTree_RayCastWrapperExternal_RayCast
 
@@ -6654,10 +6654,10 @@ struct LocalArray {
 void hkcdTreeQueries_unary_DynamicStorage6_VisibilityWrapper_RayCast_1(void* object, LocalArray* array, void* argument);
 
 // Fills a stack-backed scratch array of 64 elements through a helper, then releases it.
-void hkcdTreeQueries_unary_hknpStaticCompoundShapeTree_VisibilityWrapper_RayCast_1(void* object, void* argument)
+void hkcdTreeQueries_unary_hknpStaticCompoundShapeTree_VisibilityWrapper_RayCast_1(void* tree, void* query)
 {
-    LocalArray array(64);
-    hkcdTreeQueries_unary_DynamicStorage6_VisibilityWrapper_RayCast_1(object, &array, argument);
+    LocalArray stack(64);
+    hkcdTreeQueries_unary_DynamicStorage6_VisibilityWrapper_RayCast_1(tree, &stack, query);
 }
 }   // namespace ns_hkcdTreeQueries_unary_hknpStaticCompoundShapeTree_VisibilityWrapper_RayCast_1
 
@@ -6765,10 +6765,10 @@ struct LocalArray {
 void hkcdTreeQueries_unary_DynamicStorage6_VisibilityWrapper_RayCast(void* object, LocalArray* array, void* argument);
 
 // Fills a stack-backed scratch array of 64 elements through a helper, then releases it.
-void hkcdTreeQueries_unary_hknpStaticCompoundShapeTree_VisibilityWrapper_RayCast(void* object, void* argument)
+void hkcdTreeQueries_unary_hknpStaticCompoundShapeTree_VisibilityWrapper_RayCast(void* tree, void* query)
 {
-    LocalArray array(64);
-    hkcdTreeQueries_unary_DynamicStorage6_VisibilityWrapper_RayCast(object, &array, argument);
+    LocalArray stack(64);
+    hkcdTreeQueries_unary_DynamicStorage6_VisibilityWrapper_RayCast(tree, &stack, query);
 }
 }   // namespace ns_hkcdTreeQueries_unary_hknpStaticCompoundShapeTree_VisibilityWrapper_RayCast
 

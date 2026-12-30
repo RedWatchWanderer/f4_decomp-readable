@@ -484,29 +484,29 @@ private:
 };
 
 // src: PC_PDB_2019 0x1404acf70
-void BGSImpactDataSet::QueueModelsImpl(BSAutoQueuedResourceCollection<AnimationSystemUtils::TESModelAndAnimationHandles>& arCollection,
-                                       IO_TASK_PRIORITY aePriority, QueuedFile* apQueuedFile, const TBO_InstanceData*)
+void BGSImpactDataSet::QueueModelsImpl(BSAutoQueuedResourceCollection<AnimationSystemUtils::TESModelAndAnimationHandles>& arQueued,
+                                       IO_TASK_PRIORITY aePriority, QueuedFile* apParent, const TBO_InstanceData*)
 {
     ScrapHeapContextScope scope(0x5C);
-    BSTScrapSet<BGSImpactData*>::Tree impactDataSet;
-    BSTScrapSet<BGSTextureSet*>::Tree textureSetSet;
+    BSTScrapSet<BGSImpactData*>::Tree addeddata;
+    BSTScrapSet<BGSTextureSet*>::Tree addedtexsets;
     uint32_t loadFlags = ModelLoader_uiTextureLoadLevel;
     BSTHashMap<BGSMaterialType*, BGSImpactData*>::iterator iter = impactMap.begin();
     BSTHashMap<BGSMaterialType*, BGSImpactData*>::iterator end = impactMap.end();
     while (iter != end) {
-        BGSImpactData* impactData = 0;
+        BGSImpactData* pdata = 0;
         if (iter.pEntry) {
-            impactData = iter.pEntry->value;
+            pdata = iter.pEntry->value;
         }
         ++iter;
-        if (impactData) {
-            if (impactData->strModel.QLength() != 0 && impactDataSet.SetAtIfNotPresentImpl(impactData, impactData)) {
-                impactData->QueueChildData(apQueuedFile, loadFlags);
-                arCollection->AddRequest(impactData, BSModelDB::DBTraits::ArgsType());
+        if (pdata) {
+            if (pdata->strModel.QLength() != 0 && addeddata.SetAtIfNotPresentImpl(pdata, pdata)) {
+                pdata->QueueChildData(apParent, loadFlags);
+                arQueued->AddRequest(pdata, BSModelDB::DBTraits::ArgsType());
             }
-            BGSTextureSet* textureSet = impactData->pDecalTextureSet;
-            if (textureSet && textureSetSet.SetAtIfNotPresentImpl(textureSet, textureSet)) {
-                textureSet->QueueTextureSet(aePriority, apQueuedFile, false);
+            BGSTextureSet* ptexset = pdata->pDecalTextureSet;
+            if (ptexset && addedtexsets.SetAtIfNotPresentImpl(ptexset, ptexset)) {
+                ptexset->QueueTextureSet(aePriority, apParent, false);
             }
         }
     }

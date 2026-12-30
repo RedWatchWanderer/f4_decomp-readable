@@ -41,8 +41,8 @@ public:
 };
 
 // src: PC_PDB_2019 0x141ac6260
-uint64_t hkTrackerFlagsLayoutHandler::getSize(const hkTrackerTypeTreeNode* node, hkTrackerLayoutCalculator* calc) const
+uint64_t hkTrackerFlagsLayoutHandler::getSize(const hkTrackerTypeTreeNode* curType, hkTrackerLayoutCalculator* layoutCalc) const
 {
-    const hkTrackerTypeTreeNode* const pType = node->m_pInfo->m_pType;
-    return calc->calcTypeSize(pType);
+    const hkTrackerTypeTreeNode* const pType = curType->m_pInfo->m_pType;
+    return layoutCalc->calcTypeSize(pType);
 }

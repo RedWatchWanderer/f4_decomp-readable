@@ -108,7 +108,7 @@ static inline void ResetVar(Variable* v, const VarType& t) {
 
 // Binds a script object of VM type 0x50 and stores it in the output variable.
 // src: reasoned name
-Variable* BindScriptObject(Variable* out, void* obj, LocalVM* vm) {
+Variable* BindScriptObject(Variable* out, void* obj, LocalVM* arVM) {
     InitType(&out->type);
     out->value = 0;
     if (obj) {
@@ -118,7 +118,7 @@ Variable* BindScriptObject(Variable* out, void* obj, LocalVM* vm) {
             VarType tmp;
             VarType def;
             VarType* p;
-            if (vm->ResolveType(0x50, &tp.ptr)) {
+            if (arVM->ResolveType(0x50, &tp.ptr)) {
                 p = BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&tmp, &tp, false);
             } else {
                 def.raw64 = 0;
@@ -129,11 +129,11 @@ Variable* BindScriptObject(Variable* out, void* obj, LocalVM* vm) {
         }
         uint8_t* info = BSScript_TypeInfo_GetObjectTypeInfo(&vt);
         ObjPtr objPtr;
-        void* handle = vm->GetPolicy()->GetHandle(0x50, obj);
+        void* handle = arVM->GetPolicy()->GetHandle(0x50, obj);
         const char* clsName = BSFixedString_QString(info + 0x10);
-        if (!vm->FindBoundObject(handle, clsName, 0, &objPtr.ptr, false)) {
-            if (vm->CreateObject(info + 0x10, &objPtr.ptr) && objPtr.ptr) {
-                BSScript_Internal_BindCObject_TESQuest_BGSTESPackageBindings(&objPtr.ptr, obj, vm->GetPolicy(), vm);
+        if (!arVM->FindBoundObject(handle, clsName, 0, &objPtr.ptr, false)) {
+            if (arVM->CreateObject(info + 0x10, &objPtr.ptr) && objPtr.ptr) {
+                BSScript_Internal_BindCObject_TESQuest_BGSTESPackageBindings(&objPtr.ptr, obj, arVM->GetPolicy(), arVM);
             }
         }
         if (objPtr.ptr) {
@@ -247,7 +247,7 @@ static inline void ResetVar(Variable* v, const VarType& t) {
 
 // Binds a script object of VM type 0x52 and stores it in the output variable.
 // src: reasoned name
-Variable* BindScriptObject(Variable* out, void* obj, LocalVM* vm) {
+Variable* BindScriptObject(Variable* out, void* obj, LocalVM* arVM) {
     InitType(&out->type);
     out->value = 0;
     if (obj) {
@@ -257,7 +257,7 @@ Variable* BindScriptObject(Variable* out, void* obj, LocalVM* vm) {
             VarType tmp;
             VarType def;
             VarType* p;
-            if (vm->ResolveType(0x52, &tp.ptr)) {
+            if (arVM->ResolveType(0x52, &tp.ptr)) {
                 p = BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&tmp, &tp, false);
             } else {
                 def.raw64 = 0;
@@ -268,11 +268,11 @@ Variable* BindScriptObject(Variable* out, void* obj, LocalVM* vm) {
         }
         uint8_t* info = BSScript_TypeInfo_GetObjectTypeInfo(&vt);
         ObjPtr objPtr;
-        void* handle = vm->GetPolicy()->GetHandle(0x52, obj);
+        void* handle = arVM->GetPolicy()->GetHandle(0x52, obj);
         const char* clsName = BSFixedString_QString(info + 0x10);
-        if (!vm->FindBoundObject(handle, clsName, 0, &objPtr.ptr, false)) {
-            if (vm->CreateObject(info + 0x10, &objPtr.ptr) && objPtr.ptr) {
-                BSScript_Internal_BindCObject_TESPackage_BGSTESPackageBindings(&objPtr.ptr, obj, vm->GetPolicy(), vm);
+        if (!arVM->FindBoundObject(handle, clsName, 0, &objPtr.ptr, false)) {
+            if (arVM->CreateObject(info + 0x10, &objPtr.ptr) && objPtr.ptr) {
+                BSScript_Internal_BindCObject_TESPackage_BGSTESPackageBindings(&objPtr.ptr, obj, arVM->GetPolicy(), arVM);
             }
         }
         if (objPtr.ptr) {
@@ -410,16 +410,16 @@ public:
     virtual ObjectBindPolicy& GetObjectBindPolicy();
 };
 
-void BSScript_Internal_BindCObject_TESQuest_BGSTESPackageBindings(const BSTSmartPointer<Object>& object, const void* source, IObjectHandlePolicy& policy,
-                   IVirtualMachine& vm)
+void BSScript_Internal_BindCObject_TESQuest_BGSTESPackageBindings(const BSTSmartPointer<Object>& object, const void* akCObj, IObjectHandlePolicy& akHandlePolicy,
+                   IVirtualMachine& arVM)
 {
     uint32_t typeID = 0;
     BSTSmartPointer<ObjectTypeInfo> typeInfo(object->type);
-    if (vm.GetTypeIDForScriptObject(typeInfo->name, typeID))
+    if (arVM.GetTypeIDForScriptObject(typeInfo->name, typeID))
     {
-        size_t handle = policy.GetHandleForObject(0x50, source);   // kQUST (CommonLibF4 TESForms.h)
-        if (policy.HandleIsType(typeID, handle) || handle == policy.EmptyHandle())
-            vm.GetObjectBindPolicy().BindObject(object, handle);
+        size_t handle = akHandlePolicy.GetHandleForObject(0x50, akCObj);   // kQUST (CommonLibF4 TESForms.h)
+        if (akHandlePolicy.HandleIsType(typeID, handle) || handle == akHandlePolicy.EmptyHandle())
+            arVM.GetObjectBindPolicy().BindObject(object, handle);
     }
 }
 }   // namespace ns_BSScript_Internal_BindCObject_TESQuest_BGSTESPackageBindings

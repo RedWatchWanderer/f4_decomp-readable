@@ -18,9 +18,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool ActionPoints_lambda_3917b636_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *value, *key);
+bool ActionPoints_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -42,8 +42,8 @@ extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record* record);
 
-bool ActionPoints_lambda_4b841932_operator_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
+bool ActionPoints_lambda_4b841932_operator_call(void* unused, Record** aHandle) {
+    Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
@@ -158,14 +158,14 @@ extern Entry* pActionPointsMap[];
 
 void ActionPoints_AdjustActionPoints(int32_t index, float scale, uint32_t a, uint32_t b);
 
-void ActionPoints_GetActionPoints(int32_t index, bool a, bool b)
+void ActionPoints_GetActionPoints(int32_t aeAction, bool abVATS, bool abSpecialAttack)
 {
     float scale = 0.0f;
-    if ((uint32_t)index <= 0xb)
+    if ((uint32_t)aeAction <= 0xb)
     {
-        scale = pActionPointsMap[index]->scale;
+        scale = pActionPointsMap[aeAction]->scale;
     }
-    ActionPoints_AdjustActionPoints(index, scale, a, b);
+    ActionPoints_AdjustActionPoints(aeAction, scale, abVATS, abSpecialAttack);
 }
 }   // namespace ns_ActionPoints_GetActionPoints
 
@@ -201,14 +201,14 @@ extern "C" float fActionPointsAttackUnarmed_uValue_str;
 extern "C" float ActionPoints_AdjustActionPoints(int mode, float value, int vats, int special);
 
 // Returns the action points for the selected weapon action and releases the instance data.  src: PDB 1.10.155
-float GetWeaponAttackActionPoints(Weapon* self, bool vats, bool special)
+float GetWeaponAttackActionPoints(Weapon* aWeapon, bool abVATS, bool abSpecialAttack)
 {
-    WeaponInstance* object = self->object;
+    WeaponInstance* object = aWeapon->object;
 
     float value;
     if (object != nullptr)
     {
-        InstanceData* data = self->instanceData;
+        InstanceData* data = aWeapon->instanceData;
         if (data != nullptr)
             value = data->actionPoints;
         else
@@ -217,7 +217,7 @@ float GetWeaponAttackActionPoints(Weapon* self, bool vats, bool special)
     else
         value = fActionPointsAttackUnarmed_uValue_str;
 
-    int32_t kind = self->object != nullptr ? self->object->action : 0;
+    int32_t kind = aWeapon->object != nullptr ? aWeapon->object->action : 0;
     int32_t mode = 12;
 
     if ((uint32_t)kind <= 11)
@@ -235,9 +235,9 @@ float GetWeaponAttackActionPoints(Weapon* self, bool vats, bool special)
             mode = 0;
     }
 
-    float result = ActionPoints_AdjustActionPoints(mode, value, vats, special);
+    float result = ActionPoints_AdjustActionPoints(mode, value, abVATS, abSpecialAttack);
 
-    InstanceData* data = self->instanceData;
+    InstanceData* data = aWeapon->instanceData;
     if (data != nullptr)
     {
         if (_InterlockedDecrement((long*)&data->refCount) == 0)
@@ -274,9 +274,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool ActionPoints_lambda_2d731dcd_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *value, *key);
+bool ActionPoints_lambda_2d731dcd_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -288,9 +288,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool ActionPoints_lambda_6826f20d_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
+bool ActionPoints_lambda_6826f20d_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -313,9 +313,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool ActionPoints_lambda_beb25cb6_helper_func_cdecl(void* const& item)
+bool ActionPoints_lambda_beb25cb6_helper_func_cdecl(void* const& aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_ActionPoints_lambda_beb25cb6_helper_func_cdecl
@@ -336,8 +336,8 @@ extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
 
-bool ActionPoints_lambda_f4dc0614_operator_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
+bool ActionPoints_lambda_f4dc0614_operator_call(void* unused, Record** aHandle) {
+    Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
@@ -355,10 +355,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool ActionPoints_lambda_f4dc0614_helper_func_cdecl(ManagedObject* const& object)
+bool ActionPoints_lambda_f4dc0614_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);

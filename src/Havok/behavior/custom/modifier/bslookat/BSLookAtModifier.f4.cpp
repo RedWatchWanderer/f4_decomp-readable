@@ -142,9 +142,9 @@ class BSLookAtModifier {public:
  bool m_targetOutsideLimitsPrev; unsigned char unknown2ff[0x308-0x2ff];
  float m_timeStep; unsigned char unknown30c[0x320-0x30c]; hkBool m_ballBonesValid;
 };
-void BSLookAtModifier::activate(const hkbContext&context){
+void BSLookAtModifier::activate(const hkbContext&arContext){
  m_timeStep=0; m_targetOutsideLimits=false;m_targetOutsideLimitsPrev=false;
- hkaSkeleton*skeleton=(context.m_character->m_setup?context.m_character->m_setup->m_skeleton:hkRefPtr<hkaSkeleton>()).p;
+ hkaSkeleton*skeleton=(arContext.m_character->m_setup?arContext.m_character->m_setup->m_skeleton:hkRefPtr<hkaSkeleton>()).p;
  int count=skeleton?skeleton->boneCount:0;
  m_ballBonesValid=true;
  for(int i=0;i<m_bones.size;++i){if(!m_ballBonesValid)break;m_ballBonesValid=m_bones.data[i].bone<count;}

@@ -39,11 +39,11 @@ struct StringPairArray
     FileInfo* entries;
 };
 
-void StringPairArray::BSTArray_ConstructItems_DynamicIdleDataSingletonHelper(uint32_t start, uint32_t count, const FileInfo& value)
+void StringPairArray::BSTArray_ConstructItems_DynamicIdleDataSingletonHelper(uint32_t aiStartIndex, uint32_t aiCount, const FileInfo& aP0)
 {
-    FileInfo* slot = entries + start;
-    for (uint32_t i = 0; i < count; ++i)
-        new (&slot[i]) FileInfo(value);
+    FileInfo* slot = entries + aiStartIndex;
+    for (uint32_t i = 0; i < aiCount; ++i)
+        new (&slot[i]) FileInfo(aP0);
 }
 }   // namespace ns_BSTArray_ConstructItems_DynamicIdleDataSingletonHelper
 
@@ -781,5 +781,5 @@ namespace ns_BSTArray_DestructItems_DynamicIdleDataSingletonHelper {
 struct BSFixedString { ~BSFixedString(); void* data; };
 struct StringPair { BSFixedString key; BSFixedString value; };
 struct StringPairArray { StringPair* data; void DestroyRange(uint32_t index, uint32_t count); };
-void StringPairArray::DestroyRange(uint32_t index, uint32_t count) { StringPair* p = data + index; for (uint32_t i = 0; i < count; i++) p[i].~StringPair(); }
+void StringPairArray::DestroyRange(uint32_t aiStartIndex, uint32_t aiCount) { StringPair* p = data + aiStartIndex; for (uint32_t i = 0; i < aiCount; i++) p[i].~StringPair(); }
 }   // namespace ns_BSTArray_DestructItems_DynamicIdleDataSingletonHelper

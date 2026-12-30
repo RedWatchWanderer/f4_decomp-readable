@@ -74,11 +74,11 @@ struct TESFile {
 void TESFile_GetChunkData_char(TESFile* source, void* data);
 
 // Allocates a size-prefixed copy buffer for the source and fills it.
-Data* BGSMod_Filter_Data_CreateAndLoad(TESFile* source) {
-    uint32_t size = source->m_actualChunkSize;
+Data* BGSMod_Filter_Data_CreateAndLoad(TESFile* apFile) {
+    uint32_t size = apFile->m_actualChunkSize;
     void* memory = GetMemoryManager().Allocate(static_cast<size_t>(size) + 4, 0, false);
     Data* buffer = memory ? new (memory) Data(size) : 0;
-    TESFile_GetChunkData_char(source, buffer->data);
+    TESFile_GetChunkData_char(apFile, buffer->data);
     return buffer;
 }
 }   // namespace ns_BGSMod_Filter_Data_CreateAndLoad
@@ -137,14 +137,14 @@ struct SizedBuffer {
 };
 
 // src: reasoned name (allocates a length-prefixed buffer and copies the source bytes into it)
-SizedBuffer* CreateSizedBuffer(uint32_t size, const void* source)
+SizedBuffer* CreateSizedBuffer(uint32_t auiSize, const void* apSource)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size + sizeof(uint32_t), 0, false);
-    SizedBuffer* buffer = new (memory) SizedBuffer(size);
-    if (source)
-        memcpy_s(buffer->data, buffer->size, source, buffer->size);
+    void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, auiSize + sizeof(uint32_t), 0, false);
+    SizedBuffer* buffer = new (memory) SizedBuffer(auiSize);
+    if (apSource)
+        memcpy_s(buffer->data, buffer->size, apSource, buffer->size);
     return buffer;
 }
 }   // namespace ns_BSTStaticPrimitiveArray_char_Create
@@ -355,16 +355,16 @@ struct F4Buffer420 {
     uint32_t pos;
 };
 
-bool BGSMod_Filter_Compiler_2048_Push_int(F4Buffer420* self, uint32_t value) {
+bool BGSMod_Filter_Compiler_2048_Push_int(F4Buffer420* self, uint32_t aiValue) {
     bool ok = true;
-    if ((uint32_t)(value + 0xffff) > 0x1fffe)
+    if ((uint32_t)(aiValue + 0xffff) > 0x1fffe)
         ok = false;
     if (self->pos < 0x800) {
         *(uint16_t*)(self->data + self->pos) = 1;
         self->pos += 2;
     }
     if (self->pos < 0x800) {
-        *(uint16_t*)(self->data + self->pos) = (uint16_t)value;
+        *(uint16_t*)(self->data + self->pos) = (uint16_t)aiValue;
         self->pos += 2;
     }
     return ok;
@@ -379,16 +379,16 @@ extern float real_42c80000;
 extern float real_477fff00;
 extern float real_c77fff00;
 struct Compiler { char buffer[2048]; uint32_t uiLength; };
-bool BGSMod_Filter_Compiler_2048_Push_float(Compiler* self, float value) {
-    value *= real_42c80000;
+bool BGSMod_Filter_Compiler_2048_Push_float(Compiler* self, float afValue) {
+    afValue *= real_42c80000;
     bool ok = true;
-    if (value > real_477fff00 || !(value >= real_c77fff00)) ok = false;
+    if (afValue > real_477fff00 || !(afValue >= real_c77fff00)) ok = false;
     if (self->uiLength < 0x800) {
         *(int16_t*)(self->buffer + self->uiLength) = 0;
         self->uiLength += 2;
     }
     if (self->uiLength < 0x800) {
-        *(int16_t*)(self->buffer + self->uiLength) = (int16_t)value;
+        *(int16_t*)(self->buffer + self->uiLength) = (int16_t)afValue;
         self->uiLength += 2;
     }
     return ok;
@@ -422,11 +422,11 @@ struct MessageBuffer
     }
 };
 
-bool BGSMod_Filter_Compiler_2048_Push_char(MessageBuffer* buffer, const char* text)
+bool BGSMod_Filter_Compiler_2048_Push_char(MessageBuffer* buffer, const char* apValue)
 {
     bool fitsLength = true;
     buffer->WriteWord(2);
-    const uint32_t length = (static_cast<uint32_t>(strlen(text)) + 2) & ~1u;
+    const uint32_t length = (static_cast<uint32_t>(strlen(apValue)) + 2) & ~1u;
     if (length > UINT16_MAX)
         fitsLength = false;
 
@@ -435,7 +435,7 @@ bool BGSMod_Filter_Compiler_2048_Push_char(MessageBuffer* buffer, const char* te
     if (!destination)
         return false;
 
-    strcpy_s(destination, length, text);
+    strcpy_s(destination, length, apValue);
     return fitsLength;
 }
 }   // namespace ns_BGSMod_Filter_Compiler_2048_Push_char

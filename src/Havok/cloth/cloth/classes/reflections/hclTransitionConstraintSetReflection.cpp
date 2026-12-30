@@ -24,9 +24,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthclTransitionConstraintSet(Object* apArg1)
+void cleanupLoadedObjecthclTransitionConstraintSet(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthclTransitionConstraintSet
 
@@ -203,11 +203,11 @@ struct hkVector4Array
 	int32_t capacityAndFlags;   // 0C
 };
 
-void hkVector4Array::hkArrayBase_hclTransitionConstraintSet_PerParticle_clearAndDeallocate(hkMemoryAllocator* a_allocator)
+void hkVector4Array::hkArrayBase_hclTransitionConstraintSet_PerParticle_clearAndDeallocate(hkMemoryAllocator* alloc)
 {
 	size = 0;
 	if (capacityAndFlags >= 0)
-		a_allocator->bufFree(data, (int32_t)((capacityAndFlags & 0x3FFFFFFF) * sizeof(PerParticle)));
+		alloc->bufFree(data, (int32_t)((capacityAndFlags & 0x3FFFFFFF) * sizeof(PerParticle)));
 	data = 0;
 	capacityAndFlags = 0x80000000;
 }

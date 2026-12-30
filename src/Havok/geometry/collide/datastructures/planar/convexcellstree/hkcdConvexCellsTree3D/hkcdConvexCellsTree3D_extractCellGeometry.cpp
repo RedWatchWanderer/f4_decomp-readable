@@ -145,14 +145,14 @@ extern "C" const __m128 g_vectorfConstants_3_m128_f32_0;
 
 // src: PC_PDB_2019 0x141fd6e90
 void hkcdConvexCellsTree3D::extractCellGeometry(hkcdConvexCellsCollection::CellId cellId,
-                                              hkGeometry& geometryOut) const
+                                              hkGeometry& cellGeomOut) const
 {
     using namespace hkcdPlanarGeometryPrimitives;
     typedef hkcdPlanarGeometryPolygonCollection Polygons;
 
-    hkArray<int> vertexIndices;
+    hkArray<int> polyIb;
     const hkUint32* cell = m_cells->getCell(cellId);
-    hkFindUniquePositionsUtil positions;
+    hkFindUniquePositionsUtil vtxWelder;
     const int numPolygons = m_cells->getNumPolygons(cellId);
     const hkcdPlanarGeometryPlanesCollection* planeCollection = m_mesh->m_planes;
 
@@ -162,7 +162,7 @@ void hkcdConvexCellsTree3D::extractCellGeometry(hkcdConvexCellsCollection::CellI
         const Polygons* polygons = m_mesh->m_polygons;
         const hkUint32* polygon = polygons->getPolygon(polygonId);
         const int numVertices = polygons->getNumBoundaryPlanes(polygonId);
-        vertexIndices.setSize(numVertices);
+        polyIb.setSize(numVertices);
 
         Plane planes[3];
         planeCollection->getPlane(PlaneId(polygon[Polygons::SUPPORT_PLANE] & PLANE_ID_MASK), planes[0]);
@@ -181,16 +181,16 @@ void hkcdConvexCellsTree3D::extractCellGeometry(hkcdConvexCellsCollection::CellI
             hkSimdFloat32 invScale;
             invScale.setDiv<HK_ACC_FULL, HK_DIV_IGNORE>(hkSimdFloat32::convert(g_vectorfConstants_3_m128_f32_0), offsetAndScale.getComponent<3>());
 
-            hkVector4f position;
-            fixedPoint.convertS32ToF32(position);
-            position.setAddMul(offsetAndScale, position, invScale);
-            vertexIndices[vertexIndex] = positions.addPosition(position);
+            hkVector4f fv;
+            fixedPoint.convertS32ToF32(fv);
+            fv.setAddMul(offsetAndScale, fv, invScale);
+            polyIb[vertexIndex] = vtxWelder.addPosition(fv);
             previous = vertexIndex;
         }
 
         int first = 0;
         for (int vertexIndex = 1; vertexIndex < numVertices; ++vertexIndex) {
-            if (vertexIndices[vertexIndex] < vertexIndices[first]) {
+            if (polyIb[vertexIndex] < polyIb[first]) {
                 first = vertexIndex;
             }
         }
@@ -209,10 +209,10 @@ void hkcdConvexCellsTree3D::extractCellGeometry(hkcdConvexCellsCollection::CellI
         const hkLong vertexCount = numVertices;
         for (int triangleIndex = 2; triangleIndex < numVertices; ++triangleIndex) {
             const int material = static_cast<int>(cellId.value());
-            const int& c = vertexIndices.begin()[third];
-            const int& b = vertexIndices.begin()[second];
-            const int& a = vertexIndices[first];
-            hkArray<hkGeometry::Triangle>& triangles = geometryOut.m_triangles;
+            const int& c = polyIb.begin()[third];
+            const int& b = polyIb.begin()[second];
+            const int& a = polyIb[first];
+            hkArray<hkGeometry::Triangle>& triangles = cellGeomOut.m_triangles;
             if (triangles.getSize() == triangles.getCapacity()) {
                 hkArrayUtil::_reserveMore(hkContainerHeapAllocator::s_alloc, &triangles, sizeof(hkGeometry::Triangle));
             }
@@ -231,5 +231,5 @@ void hkcdConvexCellsTree3D::extractCellGeometry(hkcdConvexCellsCollection::CellI
         }
     }
 
-    hkArray_hkVector4f_hkContainerHeapAllocator_swap(geometryOut.m_vertices, positions.m_positions);
+    hkArray_hkVector4f_hkContainerHeapAllocator_swap(cellGeomOut.m_vertices, vtxWelder.m_positions);
 }

@@ -192,10 +192,10 @@ void hkbLodUtils::initPoseFromPartialPoseLocal(const hkQsTransform* poseLocalIn,
                                                const hkaSkeleton* skeleton, const hkbGeneratorPartitionInfo& partitionInfo,
                                                hkQsTransform* poseLocalOut, int numPoseLocalOut)
 {
-    hkLocalArray<hkReal> boneWeightsOut(numPoseLocalOut + 1);
-    boneWeightsOut.setSize(numPoseLocalOut + 1);
+    hkLocalArray<hkReal> tempBoneWeights(numPoseLocalOut + 1);
+    tempBoneWeights.setSize(numPoseLocalOut + 1);
 
     initPoseFromPartialPoseLocal(poseLocalIn, numPoseLocal, boneWeightsIn, skeleton, partitionInfo, poseLocalOut,
-                                 numPoseLocalOut, boneWeightsOut.begin(), true);
+                                 numPoseLocalOut, tempBoneWeights.begin(), true);
 }
 }   // namespace ns_hkbLodUtils_initPoseFromPartialPoseLocal_hkQsTransformf_float

@@ -1063,16 +1063,16 @@ inline hkVector4f QuaternionVector(const Basis &basis)
 }
 
 // src: PC_PDB_2019 0x140277800
-void getConvexShape(CollisionGeometryCache *cache, VertexArray *suppliedVertices, TriangleArray *suppliedFaces,
-                    NiPoint3 *suppliedLower, NiPoint3 *suppliedUpper, const hknpConvexShape &s,
-                    const hkTransformf &trans, float scale, float particleRadius, bool update,
-                    CollisionObjectInfo &counts, FlexGeometryArray &geometry, FlexVectorArray &lower,
-                    FlexVectorArray &upper, FlexVectorArray &positions, FlexRotationArray &rotations,
-                    FlexVectorArray &oldPositions, FlexRotationArray &oldRotations, FlexIndexArray &indices,
-                    FlexIndexArray &flags, const hknpShape *cacheShape, unsigned cacheKey)
+void getConvexShape(CollisionGeometryCache *cache, VertexArray *vertices_p, TriangleArray *indices_p,
+                    NiPoint3 *lower_p, NiPoint3 *upper_p, const hknpConvexShape &s,
+                    const hkTransformf &trans, float scale, float flexRadius, bool bodyIsInCache,
+                    CollisionObjectInfo &objectInfo, FlexGeometryArray &geometries, FlexVectorArray &aabbMins,
+                    FlexVectorArray &aabbMaxs, FlexVectorArray &positions, FlexRotationArray &rotations,
+                    FlexVectorArray &prevPositions, FlexRotationArray &prevRotations, FlexIndexArray &offsets,
+                    FlexIndexArray &flags, const hknpShape *parent, unsigned key)
 {
     Timer<timer::CPU> t("NVFlex::getConvexShape");
-    Bounds bounds;
+    Bounds aabb;
     const hknpConvexShape *shape = &s;
     const hkTransformf *transform = &trans;
     const RelativeVertices &source = shape->vertices;
@@ -1099,14 +1099,14 @@ void getConvexShape(CollisionGeometryCache *cache, VertexArray *suppliedVertices
         const __m128 extent = _mm_sub_ps(hi, lo);
         float smallest = _mm_cvtss_f32(MinXYZ(extent).value);
         float largest = _mm_cvtss_f32(MaxXYZ(extent).value);
-        FlexTriangleMesh *mesh = cache ? cache->FindTriangleMesh(cacheShape ? cacheShape : shape, cacheKey) : 0;
-        VertexArray localVertices;
-        TriangleArray localFaces;
-        VertexArray &vertices = suppliedVertices ? *suppliedVertices : localVertices;
-        TriangleArray &faces = suppliedFaces ? *suppliedFaces : localFaces;
-        Point minPoint(FLT_MAX, FLT_MAX, FLT_MAX), maxPoint(-FLT_MAX, -FLT_MAX, -FLT_MAX);
-        Point &low = suppliedLower ? *suppliedLower : minPoint;
-        Point &high = suppliedUpper ? *suppliedUpper : maxPoint;
+        FlexTriangleMesh *mesh = cache ? cache->FindTriangleMesh(parent ? parent : shape, key) : 0;
+        VertexArray vertices_np;
+        TriangleArray indices_np;
+        VertexArray &vertices = vertices_p ? *vertices_p : vertices_np;
+        TriangleArray &faces = indices_p ? *indices_p : indices_np;
+        Point lower_np(FLT_MAX, FLT_MAX, FLT_MAX), upper_np(-FLT_MAX, -FLT_MAX, -FLT_MAX);
+        Point &low = lower_p ? *lower_p : lower_np;
+        Point &high = upper_p ? *upper_p : upper_np;
         if (shape->radius == 0 && smallest >= 1.0e-7f)
             goto simpleShape;
         if (largest < smallest * 42.0f)
@@ -1136,7 +1136,7 @@ void getConvexShape(CollisionGeometryCache *cache, VertexArray *suppliedVertices
                 goto finishArrays;
             // The countdown ends at zero. This can leave a zero projection edge and needs runtime review.
             float inverseLength;
-            Basis basis = ProjectedBasis(normal, _mm_sub_ps(source[candidate], source[0]), inverseLength);
+            Basis R = ProjectedBasis(normal, _mm_sub_ps(source[candidate], source[0]), inverseLength);
             float minHeight = 0, maxHeight = 0;
             // Q14: MSVC 2012 uses R15 for the index and R12 for the byte offset
             // when the entry guard and the pointer-sized end test are separate.
@@ -1144,10 +1144,10 @@ void getConvexShape(CollisionGeometryCache *cache, VertexArray *suppliedVertices
             const ptrdiff_t endIndex = count;
             while (i < count)
             {
-                hkVector4f offset;
-                offset.getQuad() = _mm_sub_ps(source[i], source[0]);
-                offset.setRotatedDir(basis, offset);
-                float z = offset(2);
+                hkVector4f outMe;
+                outMe.getQuad() = _mm_sub_ps(source[i], source[0]);
+                outMe.setRotatedDir(R, outMe);
+                float z = outMe(2);
                 if (z < minHeight)
                     minHeight = z;
                 if (z > maxHeight)
@@ -1163,23 +1163,23 @@ void getConvexShape(CollisionGeometryCache *cache, VertexArray *suppliedVertices
 
         {
             float radius = shape->radius * scale;
-            hkStridedVertices input;
+            hkStridedVertices vertData;
             hkArray<hkVector4f> planes;
-            input.m_vertices = s.vertices.Data();
-            input.m_numVertices = source.count;
-            input.m_striding = sizeof(hkVector4f);
-            hkGeometry hull;
-            hkGeometryUtility::createConvexGeometry(input, hull, planes);
-            const int triangleCount = hull.m_triangles.getSize();
-            hkArray<unsigned char> visited(hull.m_vertices.getSize(), 0);
-            hkArray<int> unique;
+            vertData.m_vertices = s.vertices.Data();
+            vertData.m_numVertices = source.count;
+            vertData.m_striding = sizeof(hkVector4f);
+            hkGeometry outGeom;
+            hkGeometryUtility::createConvexGeometry(vertData, outGeom, planes);
+            const int triangleCount = outGeom.m_triangles.getSize();
+            hkArray<unsigned char> visited(outGeom.m_vertices.getSize(), 0);
+            hkArray<int> usedVertIdx;
             __m128 faceNormal = _mm_set_ps(0.f, 0.f, 0.f, -2.f);
 
             for (int i = 0; i < triangleCount; ++i)
             {
                 __m128 corners[3];
                 for (int j = 0; j < 3; ++j)
-                    corners[j] = hull.m_vertices[hull.m_triangles[i].m_indices[j]].getQuad();
+                    corners[j] = outGeom.m_vertices[outGeom.m_triangles[i].m_indices[j]].getQuad();
                 // Q14: Pass the broadcast tolerance directly so MSVC prepares R9 before storing it.
                 if (hkcdTriangleUtil::isDegenerate(HavokVector(corners[0]), HavokVector(corners[1]),
                                                    HavokVector(corners[2]),
@@ -1195,10 +1195,10 @@ void getConvexShape(CollisionGeometryCache *cache, VertexArray *suppliedVertices
                 expansion.set(rounding, rounding, rounding, 0.0f);
                 // Scale the working normal in place, keeping the saved unit normal intact.
                 normal = _mm_mul_ps(normal, expansion.getQuad());
-                const hkGeometry::Triangle &faceIndices = hull.m_triangles[i];
-                Visit(faceIndices.m_indices[0], visited.begin(), unique);
-                Visit(faceIndices.m_indices[1], visited.begin(), unique);
-                Visit(faceIndices.m_indices[2], visited.begin(), unique);
+                const hkGeometry::Triangle &faceIndices = outGeom.m_triangles[i];
+                Visit(faceIndices.m_indices[0], visited.begin(), usedVertIdx);
+                Visit(faceIndices.m_indices[1], visited.begin(), usedVertIdx);
+                Visit(faceIndices.m_indices[2], visited.begin(), usedVertIdx);
                 if (!mesh)
                 {
                     unsigned base = vertices.size;
@@ -1241,67 +1241,67 @@ void getConvexShape(CollisionGeometryCache *cache, VertexArray *suppliedVertices
             }
             if (cache && faces.size)
             {
-                mesh = cache->CreateTriangleMesh(cacheShape ? cacheShape : shape, cacheKey);
+                mesh = cache->CreateTriangleMesh(parent ? parent : shape, key);
                 flexUpdateTriangleMesh(mesh, vertices.data, faces.data, vertices.size, faces.size, &low, &high, 0);
             }
             if (mesh)
-                getMeshShape(s, mesh, trans, scale, update, counts, geometry, lower, upper, positions, rotations,
-                             oldPositions, oldRotations, indices, flags);
-            if (radius > fBS2HkScaleSC_utility * particleRadius && unique.getSize() > 2)
+                getMeshShape(s, mesh, trans, scale, bodyIsInCache, objectInfo, geometries, aabbMins, aabbMaxs, positions, rotations,
+                             prevPositions, prevRotations, offsets, flags);
+            if (radius > fBS2HkScaleSC_utility * flexRadius && usedVertIdx.getSize() > 2)
             {
-                __m128 origin = hull.m_vertices[unique[0]].getQuad();
-                __m128 edge = _mm_sub_ps(hull.m_vertices[unique[1]].getQuad(), origin);
+                __m128 origin = outGeom.m_vertices[usedVertIdx[0]].getQuad();
+                __m128 edge = _mm_sub_ps(outGeom.m_vertices[usedVertIdx[1]].getQuad(), origin);
                 float invLength;
-                Basis basis = ProjectedBasis(faceNormal, edge, invLength);
-                VertexArray projectedVertices(unique.getSize(), unique.getSize());
-                projectedVertices[0] = NiPoint3_ZERO;
-                projectedVertices[0].z = static_cast<float>(unique[0]);
-                for (int i = 1; i < unique.getSize(); ++i)
+                Basis R = ProjectedBasis(faceNormal, edge, invLength);
+                VertexArray pts2d(usedVertIdx.getSize(), usedVertIdx.getSize());
+                pts2d[0] = NiPoint3_ZERO;
+                pts2d[0].z = static_cast<float>(usedVertIdx[0]);
+                for (int i = 1; i < usedVertIdx.getSize(); ++i)
                 {
-                    hkVector4f offset;
-                    offset.getQuad() =
-                        _mm_sub_ps(hull.m_vertices[unique[i]].getQuad(), hull.m_vertices[unique[0]].getQuad());
-                    offset.setRotatedDir(basis, offset);
-                    projectedVertices[i].x = offset(0);
+                    hkVector4f outMe;
+                    outMe.getQuad() =
+                        _mm_sub_ps(outGeom.m_vertices[usedVertIdx[i]].getQuad(), outGeom.m_vertices[usedVertIdx[0]].getQuad());
+                    outMe.setRotatedDir(R, outMe);
+                    pts2d[i].x = outMe(0);
                     float amount = invLength;
-                    projectedVertices[i].x *= invLength;
-                    float yCoord = _mm_cvtss_f32(_mm_set1_ps(offset(1)));
-                    projectedVertices[i].y = yCoord;
-                    projectedVertices[i].y *= amount;
-                    projectedVertices[i].z = static_cast<float>(unique[i]);
+                    pts2d[i].x *= invLength;
+                    float yCoord = _mm_cvtss_f32(_mm_set1_ps(outMe(1)));
+                    pts2d[i].y = yCoord;
+                    pts2d[i].y *= amount;
+                    pts2d[i].z = static_cast<float>(usedVertIdx[i]);
                 }
                 IndexArray perimeter;
-                getHullEdges2d(projectedVertices, perimeter);
+                getHullEdges2d(pts2d, perimeter);
                 // The position and rotation buffers are distinct and do not overlap the conversion constant.
                 const float *__restrict unitScale = &fHk2BSScaleSC_utility;
                 unsigned previous = perimeter.size - 1;
                 for (unsigned i = 0; static_cast<int>(i) < static_cast<int>(perimeter.size) && i != previous; ++i)
                 {
-                    unsigned index = counts.ns + counts.s0;
-                    unsigned capsule = counts.ng + counts.g0;
-                    if (!update)
+                    unsigned index = objectInfo.ns + objectInfo.s0;
+                    unsigned capsule = objectInfo.ng + objectInfo.g0;
+                    if (!bodyIsInCache)
                     {
-                        lower.Append();
-                        upper.Append();
-                        indices.Append();
+                        aabbMins.Append();
+                        aabbMaxs.Append();
+                        offsets.Append();
                         positions.Append();
                         rotations.AppendZeroQuaternion();
-                        oldPositions.Append();
-                        oldRotations.AppendZeroQuaternion();
-                        geometry.Append();
+                        prevPositions.Append();
+                        prevRotations.AppendZeroQuaternion();
+                        geometries.Append();
                         flags.Append();
-                        ++counts.ng;
+                        ++objectInfo.ng;
                     }
-                    ++counts.ns;
-                    hkVector4f transformedStart, transformedEnd;
-                    transformedStart.setTransformedPos(trans, hull.m_vertices[perimeter[i]]);
-                    transformedEnd.setTransformedPos(trans, hull.m_vertices[perimeter[previous]]);
+                    ++objectInfo.ns;
+                    hkVector4f m_a, transformedEnd;
+                    m_a.setTransformedPos(trans, outGeom.m_vertices[perimeter[i]]);
+                    transformedEnd.setTransformedPos(trans, outGeom.m_vertices[perimeter[previous]]);
 
                     hkVector4f middle;
-                    middle.setAdd(transformedStart, transformedEnd);
+                    middle.setAdd(m_a, transformedEnd);
                     middle.m_quad = _mm_mul_ps(middle.m_quad, _mm_set1_ps(0.5f));
                     __m128 center = middle.m_quad;
-                    __m128 axis = _mm_sub_ps(transformedStart.getQuad(), center);
+                    __m128 axis = _mm_sub_ps(m_a.getQuad(), center);
                     float halfLength = Length(axis);
                     axis = _mm_mul_ps(axis, _mm_set1_ps(1.f / halfLength));
                     __m128 axisYZX = _mm_shuffle_ps(axis, axis, 0xc9);
@@ -1319,8 +1319,8 @@ void getConvexShape(CollisionGeometryCache *cache, VertexArray *suppliedVertices
                         __m128 lhs = _mm_mul_ps(axis, _mm_shuffle_ps(tangent, tangent, 0xc9));
                         __m128 rhs = _mm_mul_ps(tangent, axisYZX);
                         __m128 normal = _mm_sub_ps(lhs, rhs);
-                        Basis oriented = MakeBasis(axis, tangent, _mm_shuffle_ps(normal, normal, 0xc9));
-                        axisBasis.mul(oriented);
+                        Basis R2 = MakeBasis(axis, tangent, _mm_shuffle_ps(normal, normal, 0xc9));
+                        axisBasis.mul(R2);
                     }
                     // Q14: Keep X by value to preserve the original capsule store addressing.
                     const float px = Component(center, hkVector4fComparison_maskToComparison_4_utility);
@@ -1329,12 +1329,12 @@ void getConvexShape(CollisionGeometryCache *cache, VertexArray *suppliedVertices
                     const hkVector4f orientation = QuaternionVector(axisBasis);
                     const float units = fHk2BSScaleSC_utility;
                     // Q14: Read W after acquiring the position buffer on each path.
-                    if (update)
+                    if (bodyIsInCache)
                     {
                         Quaternion q;
                         const NiPoint4::NiPoint4Struct &current = positions[index].v;
                         const float qw = orientation.m_quad.m128_f32[3];
-                        NiPoint4::NiPoint4Struct &prior = oldPositions[index].v;
+                        NiPoint4::NiPoint4Struct &prior = prevPositions[index].v;
                         // Q14: The three temporaries hold position Y, Z, W until the
                         // previous position is saved, then quaternion X, Y, Z.
                         float c2 = _mm_cvtss_f32(_mm_load_ss(&current.w));
@@ -1350,7 +1350,7 @@ void getConvexShape(CollisionGeometryCache *cache, VertexArray *suppliedVertices
                         c0 = orientation.m_quad.m128_f32[0];
                         c1 = orientation.m_quad.m128_f32[1];
                         c2 = orientation.m_quad.m128_f32[2];
-                        oldRotations[index] = rotations[index];
+                        prevRotations[index] = rotations[index];
                         positions[index].Set(px, py, pz, 1.f);
                         q.w = qw;
                         q.x = c0;
@@ -1370,15 +1370,15 @@ void getConvexShape(CollisionGeometryCache *cache, VertexArray *suppliedVertices
                         currentPositions[index].Set(px, py, pz, 1.0f);
                         // Q14: Read X between the current and previous position writes.
                         Quaternion q = {qx, qy, qz, qw};
-                        NiPoint4 *__restrict previousPosition = static_cast<NiPoint4 *>(oldPositions.data) + index;
+                        NiPoint4 *__restrict previousPosition = static_cast<NiPoint4 *>(prevPositions.data) + index;
                         previousPosition->Set(px, py, pz, 1.0f);
                         Quaternion *__restrict currentRotation = &rotations[index];
                         *currentRotation = q;
-                        Quaternion *__restrict previousRotations = static_cast<Quaternion *>(oldRotations.data);
+                        Quaternion *__restrict previousRotations = static_cast<Quaternion *>(prevRotations.data);
                         previousRotations[index] = q;
                         g.capsule.radius = radius * (*unitScale);
-                        indices[index] = static_cast<int>(capsule);
-                        geometry[capsule] = g;
+                        offsets[index] = static_cast<int>(capsule);
+                        geometries[capsule] = g;
                         flags[index] = 1;
                     }
                     // Q14: Keep the scale in the low lane for the last two upper-bound components.
@@ -1387,8 +1387,8 @@ void getConvexShape(CollisionGeometryCache *cache, VertexArray *suppliedVertices
                     boundsRadius.set(radius, radius, radius, 0.0f);
                     __m128 padding = boundsRadius.getQuad();
                     // Read both endpoints again after forming the orientation.
-                    __m128 lo = _mm_sub_ps(_mm_min_ps(transformedStart.getQuad(), transformedEnd.getQuad()), padding);
-                    __m128 hi = _mm_add_ps(_mm_max_ps(transformedStart.getQuad(), transformedEnd.getQuad()), padding);
+                    __m128 lo = _mm_sub_ps(_mm_min_ps(m_a.getQuad(), transformedEnd.getQuad()), padding);
+                    __m128 hi = _mm_add_ps(_mm_max_ps(m_a.getQuad(), transformedEnd.getQuad()), padding);
                     const float &lox = Component(lo, hkVector4fComparison_maskToComparison_4_utility, units);
                     const float &loy = BoundComponent(lo, hkVector4fComparison_maskToComparison_8_utility, units);
                     const float &loz = BoundComponent(lo, hkVector4fComparison_maskToComparison_16_utility, units);
@@ -1401,12 +1401,12 @@ void getConvexShape(CollisionGeometryCache *cache, VertexArray *suppliedVertices
                     upperZ = _mm_or_ps(_mm_shuffle_ps(upperZ, upperZ, 0x4e), upperZ);
                     const float &hiz = _mm_cvtss_f32(
                         _mm_mul_ss(_mm_or_ps(_mm_shuffle_ps(upperZ, upperZ, 0xb1), upperZ), unitLane));
-                    NiPoint4 &lo4 = lower[index];
+                    NiPoint4 &lo4 = aabbMins[index];
                     lo4.v.x = lox;
                     lo4.v.y = loy;
                     lo4.v.z = loz;
                     lo4.v.w = 0.0f;
-                    NiPoint4 &hi4 = upper[index];
+                    NiPoint4 &hi4 = aabbMaxs[index];
                     hi4.v.x = hix;
                     hi4.v.y = hiy;
                     hi4.v.z = hiz;
@@ -1417,39 +1417,39 @@ void getConvexShape(CollisionGeometryCache *cache, VertexArray *suppliedVertices
         }
         goto finishArrays;
     simpleShape: {
-        unsigned index = counts.s0 + counts.ns;
-        if (!update)
+        unsigned index = objectInfo.s0 + objectInfo.ns;
+        if (!bodyIsInCache)
         {
-            lower.Append();
-            upper.Append();
-            indices.Append();
+            aabbMins.Append();
+            aabbMaxs.Append();
+            offsets.Append();
             positions.Append();
             rotations.Add();
-            oldPositions.Append();
-            oldRotations.Add();
-            indices[index] = static_cast<int>(counts.g0 + counts.ng);
+            prevPositions.Append();
+            prevRotations.Add();
+            offsets[index] = static_cast<int>(objectInfo.g0 + objectInfo.ng);
         }
-        shape->ops->getBounds(shape, transform, &bounds);
+        shape->ops->getBounds(shape, transform, &aabb);
         __m128 padding = _mm_mul_ps(_mm_sub_ps(g_vectorfConstants[HK_QUADREAL_INV_2],
                                                _mm_mul_ps(_mm_set1_ps(scale), g_vectorfConstants[HK_QUADREAL_INV_2])),
-                                    _mm_sub_ps(bounds.lower, bounds.upper));
-        bounds.lower = _mm_sub_ps(bounds.lower, padding);
-        bounds.upper = _mm_add_ps(bounds.upper, padding);
+                                    _mm_sub_ps(aabb.lower, aabb.upper));
+        aabb.lower = _mm_sub_ps(aabb.lower, padding);
+        aabb.upper = _mm_add_ps(aabb.upper, padding);
         // src: PC_PDB_2019 0x1436de54c
         // Q14: Use utility.obj's constant for the six bounds components.
         const float fHk2BSScaleSC = 69.99125f;
-        const float &lox = Component(bounds.lower, hkVector4fComparison_maskToComparison_4_utility, fHk2BSScaleSC);
-        const float &loy = BoundComponent(bounds.lower, hkVector4fComparison_maskToComparison_8_utility, fHk2BSScaleSC);
-        const float &loz = BoundComponent(bounds.lower, hkVector4fComparison_maskToComparison_16_utility, fHk2BSScaleSC);
-        const float &hix = Component(bounds.upper, hkVector4fComparison_maskToComparison_4_utility, fHk2BSScaleSC);
-        const float &hiy = BoundComponent(bounds.upper, hkVector4fComparison_maskToComparison_8_utility, fHk2BSScaleSC);
-        const float &hiz = BoundComponent(bounds.upper, hkVector4fComparison_maskToComparison_16_utility, fHk2BSScaleSC);
-        NiPoint4 &lo4 = lower[index];
+        const float &lox = Component(aabb.lower, hkVector4fComparison_maskToComparison_4_utility, fHk2BSScaleSC);
+        const float &loy = BoundComponent(aabb.lower, hkVector4fComparison_maskToComparison_8_utility, fHk2BSScaleSC);
+        const float &loz = BoundComponent(aabb.lower, hkVector4fComparison_maskToComparison_16_utility, fHk2BSScaleSC);
+        const float &hix = Component(aabb.upper, hkVector4fComparison_maskToComparison_4_utility, fHk2BSScaleSC);
+        const float &hiy = BoundComponent(aabb.upper, hkVector4fComparison_maskToComparison_8_utility, fHk2BSScaleSC);
+        const float &hiz = BoundComponent(aabb.upper, hkVector4fComparison_maskToComparison_16_utility, fHk2BSScaleSC);
+        NiPoint4 &lo4 = aabbMins[index];
         lo4.v.x = lox;
         lo4.v.y = loy;
         lo4.v.z = loz;
         lo4.v.w = 0.0f;
-        NiPoint4 &hi4 = upper[index];
+        NiPoint4 &hi4 = aabbMaxs[index];
         hi4.v.x = hix;
         hi4.v.y = hiy;
         hi4.v.z = hiz;
@@ -1459,12 +1459,12 @@ void getConvexShape(CollisionGeometryCache *cache, VertexArray *suppliedVertices
         float px = Component(translation, hkVector4fComparison_maskToComparison_4_utility);
         float py = Component(translation, hkVector4fComparison_maskToComparison_8_utility);
         const float &pz = Component(translation, hkVector4fComparison_maskToComparison_16_utility);
-        if (update)
+        if (bodyIsInCache)
         {
             const NiPoint4::NiPoint4Struct &current = positions[index].v;
             // Q14: Reuse the three position temporaries as in the capsule update.
             float c2 = current.w, c1 = current.z, c0 = current.y, x0 = current.x;
-            NiPoint4::NiPoint4Struct &prior = oldPositions[index].v;
+            NiPoint4::NiPoint4Struct &prior = prevPositions[index].v;
             Quaternion q;
             prior.x = x0;
             prior.y = c0;
@@ -1473,7 +1473,7 @@ void getConvexShape(CollisionGeometryCache *cache, VertexArray *suppliedVertices
             c0 = orientation.m_quad.m128_f32[0];
             c1 = orientation.m_quad.m128_f32[1];
             c2 = orientation.m_quad.m128_f32[2];
-            oldRotations[index] = rotations[index];
+            prevRotations[index] = rotations[index];
             NiPoint4 &p = positions[index];
             p.v.w = 1.0f;
             p.v.z = pz;
@@ -1495,7 +1495,7 @@ void getConvexShape(CollisionGeometryCache *cache, VertexArray *suppliedVertices
             p.v.z = pz;
             p.v.w = 1.f;
             p.v.y = py;
-            NiPoint4 *__restrict previousSlot = &oldPositions[index];
+            NiPoint4 *__restrict previousSlot = &prevPositions[index];
             NiPoint4 &previousPositions = *previousSlot;
             previousPositions.v.x = px;
             float qw = orientation(3);
@@ -1505,9 +1505,9 @@ void getConvexShape(CollisionGeometryCache *cache, VertexArray *suppliedVertices
             previousPositions.v.y = py;
             Quaternion q = {qx, qy, qz, qw};
             rotations[index] = q;
-            oldRotations[index] = q;
+            prevRotations[index] = q;
         }
-        convertVerticesConvex(s, scale, update, counts, geometry, flags);
+        convertVerticesConvex(s, scale, bodyIsInCache, objectInfo, geometries, flags);
     }
     finishArrays:;
     }

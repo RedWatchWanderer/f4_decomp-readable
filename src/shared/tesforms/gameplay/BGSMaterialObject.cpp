@@ -290,10 +290,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSMaterialObject_lambda_4c2219ac_operator_call(const uint32_t& key, void* const& item)
+bool BGSMaterialObject_lambda_4c2219ac_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -304,9 +304,9 @@ namespace ns_BGSMaterialObject_lambda_eb6729d1_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool BGSMaterialObject_lambda_eb6729d1_operator_call(void*, void* entry)
+bool BGSMaterialObject_lambda_eb6729d1_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSMaterialObject_lambda_eb6729d1_operator_call
@@ -318,9 +318,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool BGSMaterialObject_lambda_eb6729d1_helper_func_cdecl(void* const& item)
+bool BGSMaterialObject_lambda_eb6729d1_helper_func_cdecl(void* const& aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSMaterialObject_lambda_eb6729d1_helper_func_cdecl
@@ -344,12 +344,12 @@ struct RefArray {
 };
 
 // Appends a reference-counted pointer to an array, taking a reference, and returns its index.
-unsigned int BSTArray_NiPointer_NiProperty_BSTArrayHeapAllocator_Add_NiAlphaProperty(RefArray* array, NiAlphaProperty* item)
+unsigned int BSTArray_NiPointer_NiProperty_BSTArrayHeapAllocator_Add_NiAlphaProperty(RefArray* array, NiAlphaProperty* aP0)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     unsigned int index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xFFFFFFFF) {
-        new (&static_cast<RefPointer*>(array->allocator.data)[index]) RefPointer(item);
+        new (&static_cast<RefPointer*>(array->allocator.data)[index]) RefPointer(aP0);
     }
     return index;
 }
@@ -374,12 +374,12 @@ struct RefArray {
 };
 
 // Appends a reference-counted pointer to an array, taking a reference, and returns its index.
-unsigned int BSTArray_NiPointer_NiProperty_BSTArrayHeapAllocator_Add_NiShadeProperty(RefArray* array, NiShadeProperty* item)
+unsigned int BSTArray_NiPointer_NiProperty_BSTArrayHeapAllocator_Add_NiShadeProperty(RefArray* array, NiShadeProperty* aP0)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     unsigned int index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xFFFFFFFF) {
-        new (&static_cast<RefPointer*>(array->allocator.data)[index]) RefPointer(item);
+        new (&static_cast<RefPointer*>(array->allocator.data)[index]) RefPointer(aP0);
     }
     return index;
 }
@@ -401,10 +401,10 @@ struct TESDataHandler {
 
 int BGSMaterialObject_PropertyFreeFunc_operator_call(void* context, void* item);
 
-void TESDataHandler::ForEachFormOfType(int index, void* context)
-{    PointerArray& list = lists[index];
+void TESDataHandler::ForEachFormOfType(int aeType, void* arFunc)
+{    PointerArray& list = lists[aeType];
     for (void* item : list) {
-        if (item != nullptr && BGSMaterialObject_PropertyFreeFunc_operator_call(context, item) == 0) {
+        if (item != nullptr && BGSMaterialObject_PropertyFreeFunc_operator_call(arFunc, item) == 0) {
             break;
         }
     }
@@ -934,12 +934,12 @@ struct PairEntryArray : BSTArrayHeapAllocator, BSTArrayBase
 };
 
 // Appends a copy of the element and hands back its index, or -1 when the array could not grow.
-uint32_t BSTArray_BGSMaterialObject_FILE_DATA_BSTArrayHeapAllocator_Add(PairEntryArray* array, const FILE_DATA& value)
+uint32_t BSTArray_BGSMaterialObject_FILE_DATA_BSTArrayHeapAllocator_Add(PairEntryArray* array, const FILE_DATA& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
-    const uint32_t index = array->AddUninitialized(allocator, array->capacity, sizeof(value));
+    const uint32_t index = array->AddUninitialized(allocator, array->capacity, sizeof(aValue));
     if (index != uint32_t(-1))
-        ::new (static_cast<FILE_DATA*>(array->data) + index) FILE_DATA(value);
+        ::new (static_cast<FILE_DATA*>(array->data) + index) FILE_DATA(aValue);
     return index;
 }
 }   // namespace ns_BSTArray_BGSMaterialObject_FILE_DATA_BSTArrayHeapAllocator_Add
@@ -980,7 +980,7 @@ extern const unsigned char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftabl
 uint32_t BSTArrayBase_AddUninitialized(BSTArrayBase* base, HeapAllocatorFunctor* functor, uint32_t allocSize, uint32_t itemSize);
 
 // BSTArray<NiPointer<NiProperty>,BSTArrayHeapAllocator>::Add  // src: PDB 1.10.155
-uint32_t __fastcall BSTArray_NiPointer_NiProperty_BSTArrayHeapAllocator_Add(PropArray* array, const NiPointer_NiProperty* value)
+uint32_t __fastcall BSTArray_NiPointer_NiProperty_BSTArrayHeapAllocator_Add(PropArray* array, const NiPointer_NiProperty* aValue)
 {
     HeapAllocatorFunctor functor;
     functor.vftable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
@@ -991,8 +991,8 @@ uint32_t __fastcall BSTArray_NiPointer_NiProperty_BSTArrayHeapAllocator_Add(Prop
         NiPointer_NiProperty* element = &array->pBuffer[index];
         if (element != nullptr)
         {
-            element->m_pObject = value->m_pObject;
-            NiProperty* obj = value->m_pObject;
+            element->m_pObject = aValue->m_pObject;
+            NiProperty* obj = aValue->m_pObject;
             if (obj != nullptr)
             {
                 _InterlockedIncrement(&obj->m_uiRefCount);
@@ -1087,7 +1087,7 @@ struct NiPointerNiPropertyArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array: releases every item; frees the block too when freeMemory is set.
-void NiPointerNiPropertyArray::Clear(bool freeMemory)
+void NiPointerNiPropertyArray::Clear(bool abFreeMemory)
 {
     if (data) {
         NiPointer<NiProperty>* items = (NiPointer<NiProperty>*)data;
@@ -1095,7 +1095,7 @@ void NiPointerNiPropertyArray::Clear(bool freeMemory)
         for (uint32_t i = 0; i < count; i++) {
             items[i].~NiPointer<NiProperty>();
         }
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -1143,10 +1143,10 @@ struct SlotArrayOwner
     Slot16* slots;
 };
 
-void BSTArray_BGSMaterialObject_FILE_DATA_BSTArrayHeapAllocator_DestructItems(SlotArrayOwner* owner, uint32_t index, uint32_t count)
+void BSTArray_BGSMaterialObject_FILE_DATA_BSTArrayHeapAllocator_DestructItems(SlotArrayOwner* owner, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    Slot16* slot = &owner->slots[index];
-    for (uint32_t i = 0; i < count; ++i)
+    Slot16* slot = &owner->slots[aiStartIndex];
+    for (uint32_t i = 0; i < aiCount; ++i)
     {
         void* block = slot->unk00;
 

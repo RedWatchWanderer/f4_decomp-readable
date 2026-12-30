@@ -160,14 +160,14 @@ struct hknpSphereShape {
 void hknpShapeUtil_buildSphereMassProperties(void* output, void* arg, void* end, float value, void* extra);
 void hknpShape_buildMassProperties(hknpSphereShape* self, void* arg, void* extra);
 
-void hknpSphereShape_buildMassProperties(hknpSphereShape* self, void* arg, void* extra)
+void hknpSphereShape_buildMassProperties(hknpSphereShape* self, void* massConfig, void* massPropertiesOut)
 {
     uint8_t* base = reinterpret_cast<uint8_t*>(self) + 0x30;
     uint16_t offset = *reinterpret_cast<uint16_t*>(base + 2);
     int result;
-    hknpShapeUtil_buildSphereMassProperties(&result, arg, base + offset, self->m_convexRadius, extra);
+    hknpShapeUtil_buildSphereMassProperties(&result, massConfig, base + offset, self->m_convexRadius, massPropertiesOut);
     if (result == 1)
-        hknpShape_buildMassProperties(self, arg, extra);
+        hknpShape_buildMassProperties(self, massConfig, massPropertiesOut);
 }
 }   // namespace ns_hknpSphereShape_buildMassProperties
 
@@ -328,9 +328,9 @@ class hkArray : public hkArrayBase<T>
 {
 public:
     // src: PC_PDB_2019 0x141578730
-    hkResult reserve(int n)
+    hkResult reserve(int size)
     {
-        return this->_reserve2(Allocator::get(this), n);
+        return this->_reserve2(Allocator::get(this), size);
     }
 };
 

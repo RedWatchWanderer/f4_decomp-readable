@@ -86,10 +86,10 @@ public:
 };
 
 // src: PC_PDB_2019 0x141cf37f0
-BSLog::BSLog(const char* apName, const char* apPath, bool abUnk, unsigned int auiUnk, unsigned int auiBufferSize) :
-    kName(apName),
-    bUnk10(abUnk),
-    uiUnk14(auiUnk ? auiUnk : 1),
+BSLog::BSLog(const char* asLogName, const char* asLogSubdir, bool abAddTimestamps, unsigned int auiLogsToKeep, unsigned int auiBufferSize) :
+    kName(asLogName),
+    bUnk10(abAddTimestamps),
+    uiUnk14(auiLogsToKeep ? auiLogsToKeep : 1),
     pBuffer(0),
     uiBufferSize(auiBufferSize),
     pBufferPos(0),
@@ -101,7 +101,7 @@ BSLog::BSLog(const char* apName, const char* apPath, bool abUnk, unsigned int au
         pBuffer = static_cast<char*>(GetMemoryManager().Allocate(auiBufferSize, 0, false));
         pBufferPos = pBuffer;
     }
-    MakeLogPath(apPath, kLogPath);
+    MakeLogPath(asLogSubdir, kLogPath);
     CycleLog();
     if (pBuffer)
         BSTSingletonImplicit_LogWriteThread_QInstance()->LogWriteThread_AddLog(this);
@@ -353,13 +353,13 @@ struct LogWriteThread {
     void AddLog(BSLog* item);
 };
 
-void LogWriteThread::AddLog(BSLog* item) {
+void LogWriteThread::AddLog(BSLog* apLog) {
     LockGuard guard(&lock);
     Arr* arr = &kLogs;
     uint32_t n = arr->base.size;
     int found = -1;
     for (uint32_t i = 0; i < n && found == -1; ++i) {
-        if (reinterpret_cast<void**>(arr->alloc.data)[i] == item) {
+        if (reinterpret_cast<void**>(arr->alloc.data)[i] == apLog) {
             found = static_cast<int>(i);
         }
     }
@@ -369,7 +369,7 @@ void LogWriteThread::AddLog(BSLog* item) {
         if (idx != static_cast<uint32_t>(-1)) {
             void** slot = &reinterpret_cast<void**>(arr->alloc.data)[idx];
             if (slot) {
-                *slot = item;
+                *slot = apLog;
             }
         }
     }

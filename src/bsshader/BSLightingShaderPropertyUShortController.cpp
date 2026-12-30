@@ -61,11 +61,11 @@ public: // members
 };
 
 // src: RTTI (vtable slot of BSLightingShaderPropertyUShortController, NiObject clone)
-BSLightingShaderPropertyUShortController* BSLightingShaderPropertyUShortController::CreateClone(void* cloning)
+BSLightingShaderPropertyUShortController* BSLightingShaderPropertyUShortController::CreateClone(void* kCloning)
 {
     ScopedMemoryContext context(0x3b);
     BSLightingShaderPropertyUShortController* clone = new BSLightingShaderPropertyUShortController;
-    NiFloatInterpController_CopyMembers(this, clone, cloning);
+    NiFloatInterpController_CopyMembers(this, clone, kCloning);
     clone->controlledVariable = controlledVariable;
     return clone;
 }
@@ -157,10 +157,10 @@ struct BSLightingShaderPropertyUShortController {
 void NiFloatInterpController_LoadBinary(BSLightingShaderPropertyUShortController* record, NiStream* file);
 
 // Reads the field from the file after the shared setup.
-void BSLightingShaderPropertyUShortController::BSLightingShaderPropertyUShortController_LoadBinary(NiStream& file)
+void BSLightingShaderPropertyUShortController::BSLightingShaderPropertyUShortController_LoadBinary(NiStream& kStream)
 {
-    NiFloatInterpController_LoadBinary(this, &file);
-    NiBinaryStream* s = file.m_pkIstr;
+    NiFloatInterpController_LoadBinary(this, &kStream);
+    NiBinaryStream* s = kStream.m_pkIstr;
     s->m_uiAbsoluteCurrentPos += s->Read(&uiType, 4);
 }
 }   // namespace ns_BSLightingShaderPropertyUShortController_LoadBinary
@@ -173,11 +173,11 @@ struct NiStream;
 extern __declspec(thread) unsigned int etMemContextS;
 void NiFloatInterpController_LinkObject(BSLightingShaderPropertyUShortController* controller, NiStream* stream) throw();
 
-void BSLightingShaderPropertyUShortController_LinkObject(BSLightingShaderPropertyUShortController* controller, NiStream& stream) {
+void BSLightingShaderPropertyUShortController_LinkObject(BSLightingShaderPropertyUShortController* controller, NiStream& kStream) {
     const unsigned int kShaderControllerContext = 0x1C;
     const unsigned int previousContext = etMemContextS;
     etMemContextS = kShaderControllerContext;
-    NiFloatInterpController_LinkObject(controller, &stream);
+    NiFloatInterpController_LinkObject(controller, &kStream);
     etMemContextS = previousContext;
 }
 }   // namespace ns_BSLightingShaderPropertyUShortController_LinkObject
@@ -222,10 +222,10 @@ struct BSLightingShaderPropertyUShortController {
 void NiFloatInterpController_SaveBinary(BSLightingShaderPropertyUShortController* record, NiStream* file);
 
 // Reads the field from the file after the shared setup.
-void BSLightingShaderPropertyUShortController::BSLightingShaderPropertyUShortController_SaveBinary(NiStream& file)
+void BSLightingShaderPropertyUShortController::BSLightingShaderPropertyUShortController_SaveBinary(NiStream& kStream)
 {
-    NiFloatInterpController_SaveBinary(this, &file);
-    NiBinaryStream* s = file.m_pkOstr;
+    NiFloatInterpController_SaveBinary(this, &kStream);
+    NiBinaryStream* s = kStream.m_pkOstr;
     s->m_uiAbsoluteCurrentPos += s->Read(&uiType, 4);
 }
 }   // namespace ns_BSLightingShaderPropertyUShortController_SaveBinary
@@ -358,9 +358,9 @@ extern TypeInfo BSLightingShaderProperty_ms_RTTI;
 struct NiObjectNET { virtual void slot0(); virtual void DeleteThis(); virtual TypeInfo* getType(); };
 struct BSLightingShaderPropertyUShortController { bool BSLightingShaderPropertyUShortController_InterpTargetIsCorrectType(NiObjectNET* object) const; };
 // Checks the object's runtime type and its ancestors.
-bool BSLightingShaderPropertyUShortController::BSLightingShaderPropertyUShortController_InterpTargetIsCorrectType(NiObjectNET* object) const {
- if(object) {
-  TypeInfo* type=object->getType();
+bool BSLightingShaderPropertyUShortController::BSLightingShaderPropertyUShortController_InterpTargetIsCorrectType(NiObjectNET* pkTarget) const {
+ if(pkTarget) {
+  TypeInfo* type=pkTarget->getType();
   if(type) { do { if(type==&BSLightingShaderProperty_ms_RTTI) return true; type=type->parent; } while(type); }
  }
  return false;
@@ -373,11 +373,11 @@ struct Inner { uint8_t unknown0[0x58]; uint16_t* f58; };
 struct BSLightingShaderPropertyUShortController { uint8_t unknown0[0x38]; Inner* f38; uint8_t unknown40[0x10]; uint32_t f50; };
 extern uint32_t BSLightingShaderPropertyUShortController_uiUShortOffsetTableA[];
 // Looks up the indexed word and writes it to out as a float.
-void BSLightingShaderPropertyUShortController_GetTargetFloatValue(BSLightingShaderPropertyUShortController* a, float* out)
+void BSLightingShaderPropertyUShortController_GetTargetFloatValue(BSLightingShaderPropertyUShortController* a, float* fValue)
 {
     uint32_t idx = BSLightingShaderPropertyUShortController_uiUShortOffsetTableA[a->f50];
     uint16_t v = a->f38->f58[idx];
-    *out = (float)v;
+    *fValue = (float)v;
 }
 }   // namespace ns_BSLightingShaderPropertyUShortController_GetTargetFloatValue
 
@@ -417,9 +417,9 @@ namespace ns_BSLightingShaderPropertyUShortController_lambda_60c118ec_operator_c
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool BSLightingShaderPropertyUShortController_lambda_60c118ec_operator_call(void*, void** handle)
+bool BSLightingShaderPropertyUShortController_lambda_60c118ec_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
     return true;
 }
 }   // namespace ns_BSLightingShaderPropertyUShortController_lambda_60c118ec_operator_call
@@ -429,9 +429,9 @@ namespace ns_BSLightingShaderPropertyUShortController_lambda_60c118ec_helper_fun
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool BSLightingShaderPropertyUShortController_lambda_60c118ec_helper_func_cdecl(void* apArg)
+bool BSLightingShaderPropertyUShortController_lambda_60c118ec_helper_func_cdecl(void* aHandle)
 {
-	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, apArg);
+	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
 	return true;
 }
 }   // namespace ns_BSLightingShaderPropertyUShortController_lambda_60c118ec_helper_func_cdecl
@@ -599,8 +599,8 @@ struct BSLightingShaderPropertyUShortController {
     void SetType(unsigned int value);
 };
 
-void BSLightingShaderPropertyUShortController::SetType(unsigned int value) {
-    uiType = value;
+void BSLightingShaderPropertyUShortController::SetType(unsigned int auiType) {
+    uiType = auiType;
 }
 }   // namespace ns_BSLightingShaderPropertyUShortController_SetType
 

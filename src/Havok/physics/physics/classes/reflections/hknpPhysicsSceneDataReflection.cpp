@@ -33,9 +33,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthknpPhysicsSceneData(Object* apArg1)
+void cleanupLoadedObjecthknpPhysicsSceneData(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthknpPhysicsSceneData
 
@@ -52,9 +52,9 @@ void hknpPhysicsSceneData_ctor(Geometry* self, hkFinishLoadedObjectFlag flag);
 void* getVtablehknpPhysicsSceneData()
 {
     hkFinishLoadedObjectFlag flag = {0};
-    Geometry obj;
-    hknpPhysicsSceneData_ctor(&obj, flag);
-    return obj.vtable;
+    Geometry u;
+    hknpPhysicsSceneData_ctor(&u, flag);
+    return u.vtable;
 }
 }   // namespace ns_getVtablehknpPhysicsSceneData
 
@@ -84,9 +84,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthknpRefWorldCinfo(Object* apArg1)
+void cleanupLoadedObjecthknpRefWorldCinfo(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthknpRefWorldCinfo
 

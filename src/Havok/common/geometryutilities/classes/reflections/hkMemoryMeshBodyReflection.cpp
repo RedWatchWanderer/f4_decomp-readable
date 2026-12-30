@@ -33,9 +33,9 @@ struct Object
 };
 
 
-void cleanupLoadedObjecthkMemoryMeshBody(Object* apArg1)
+void cleanupLoadedObjecthkMemoryMeshBody(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkMemoryMeshBody
 
@@ -65,8 +65,8 @@ void* getVtablehkMemoryMeshBody()
 {
 	hkFinishLoadedObjectFlag flag;
 	flag.m_flag = 0;
-	hkMemoryMeshBody obj(flag);
-	return *(void**)(&obj);
+	hkMemoryMeshBody u(flag);
+	return *(void**)(&u);
 }
 }   // namespace ns_getVtablehkMemoryMeshBody
 

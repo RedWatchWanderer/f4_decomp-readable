@@ -28,9 +28,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbComputeWorldFromModelModifier(Object* apArg1)
+void cleanupLoadedObjecthkbComputeWorldFromModelModifier(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkbComputeWorldFromModelModifier
 
@@ -51,8 +51,8 @@ private:
 void* getVtablehkbComputeWorldFromModelModifier()
 {
     hkFinishLoadedObjectFlag flag = { 0 };
-    hkbComputeWorldFromModelModifier shape(flag);
-    return *(void**)&shape;
+    hkbComputeWorldFromModelModifier u(flag);
+    return *(void**)&u;
 }
 }   // namespace ns_getVtablehkbComputeWorldFromModelModifier
 

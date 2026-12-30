@@ -1322,8 +1322,8 @@ public:
     void ProcessEvent(const CombatNonSupportContactEvent&);
 };
 void CombatBehaviorWithdraw::ProcessEvent(const CombatNonSupportContactEvent&) {
-    CombatHandlePtr<Actor> attacker(CombatBehaviorController_pCurrentThread->behavior->controller->GetAttacker());
-    if (attacker && path && ShouldStopForContactEvent(attacker)) {
+    CombatHandlePtr<Actor> spattacker(CombatBehaviorController_pCurrentThread->behavior->controller->GetAttacker());
+    if (spattacker && path && ShouldStopForContactEvent(spattacker)) {
         path->Stop();
         if (CombatBehaviorController_pCurrentThread->status != 1) CombatBehaviorAccessors::Fail();
     }
@@ -3399,11 +3399,11 @@ TreeNodeResult CombatBehaviorTree_AddNode(const char* a_name, TreeBuilder* a_bui
 
 // Creates a random node: a conditional node that passes with the given chance, named "RandomNode - <name>", hands
 // it to the builder and returns the builder's result for the name.
-TreeNodeResult CombatBehaviorTree_AddRandomNode_CombatBehaviorFunc(const char* a_name, const ChanceExpression* a_chance, TreeBuilder* a_builder)
+TreeNodeResult CombatBehaviorTree_AddRandomNode_CombatBehaviorFunc(const char* apName, const ChanceExpression* arChance, TreeBuilder* apNode)
 {
 	RandomCondition condition;
 	condition.m_function = RandomBoolChance;
-	condition.m_argument = *a_chance;
+	condition.m_argument = *arChance;
 
 	if (MemoryManager_Instance_uiinitFence != 2)
 		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -3420,11 +3420,11 @@ TreeNodeResult CombatBehaviorTree_AddRandomNode_CombatBehaviorFunc(const char* a
 		node = 0;
 	}
 
-	char buffer[260];
-	FormatTextBuffer(buffer, 260, "RandomNode - %s", a_name);
-	node->m_name.BSFixedString_operator_assign_2(BSFixedString(buffer));
-	CombatBehaviorTreeNode_AddChild(node, a_builder);
-	return CombatBehaviorTree_AddNode(a_name, a_builder);
+	char pname[260];
+	FormatTextBuffer(pname, 260, "RandomNode - %s", apName);
+	node->m_name.BSFixedString_operator_assign_2(BSFixedString(pname));
+	CombatBehaviorTreeNode_AddChild(node, apNode);
+	return CombatBehaviorTree_AddNode(apName, apNode);
 }
 }   // namespace ns_CombatBehaviorTree_AddRandomNode_CombatBehaviorFunc
 
@@ -3521,11 +3521,11 @@ TreeNodeResult CombatBehaviorTree_AddNode(const char* a_name, TreeBuilder* a_bui
 
 // Creates a random node: a conditional node that passes with the given chance, named "RandomNode - <name>", hands
 // it to the builder and returns the builder's result for the name.
-TreeNodeResult CombatBehaviorTree_AddRandomNode_CombatBehaviorMemberFunc1(const char* a_name, const ChargingMovementBoolConstChanceExpression* a_chance, TreeBuilder* a_builder)
+TreeNodeResult CombatBehaviorTree_AddRandomNode_CombatBehaviorMemberFunc1(const char* apName, const ChargingMovementBoolConstChanceExpression* arChance, TreeBuilder* apNode)
 {
 	ChargingMovementBoolConstRandomCondition condition;
 	condition.m_function = RandomBoolChance;
-	condition.m_argument = *a_chance;
+	condition.m_argument = *arChance;
 
 	if (MemoryManager_Instance_uiinitFence != 2)
 		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -3543,11 +3543,11 @@ TreeNodeResult CombatBehaviorTree_AddRandomNode_CombatBehaviorMemberFunc1(const 
 		node = 0;
 	}
 
-	char buffer[260];
-	FormatTextBuffer(buffer, 260, "RandomNode - %s", a_name);
-	node->m_name.BSFixedString_operator_assign_2(BSFixedString(buffer));
-	CombatBehaviorTreeNode_AddChild(node, a_builder);
-	return CombatBehaviorTree_AddNode(a_name, a_builder);
+	char pname[260];
+	FormatTextBuffer(pname, 260, "RandomNode - %s", apName);
+	node->m_name.BSFixedString_operator_assign_2(BSFixedString(pname));
+	CombatBehaviorTreeNode_AddChild(node, apNode);
+	return CombatBehaviorTree_AddNode(apName, apNode);
 }
 }   // namespace ns_CombatBehaviorTree_AddRandomNode_CombatBehaviorMemberFunc1
 
@@ -3642,11 +3642,11 @@ TreeNodeResult CombatBehaviorTree_AddNode(const char* a_name, TreeBuilder* a_bui
 
 // Creates a random node: a conditional node that passes with the chance the context gives, named
 // "RandomNode - <name>", hands it to the builder and returns the builder's result for the name.
-TreeNodeResult CombatBehaviorTree_AddRandomNode_CombatBehaviorChargingMovement(const char* a_name, const ChargingMovementChanceExpression* a_chance, TreeBuilder* a_builder)
+TreeNodeResult CombatBehaviorTree_AddRandomNode_CombatBehaviorChargingMovement(const char* apName, const ChargingMovementChanceExpression* arChance, TreeBuilder* apNode)
 {
 	ChargingMovementRandomCondition condition;
 	condition.m_function = RandomBoolChance;
-	condition.m_argument = *a_chance;
+	condition.m_argument = *arChance;
 
 	if (MemoryManager_Instance_uiinitFence != 2)
 		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -3664,11 +3664,11 @@ TreeNodeResult CombatBehaviorTree_AddRandomNode_CombatBehaviorChargingMovement(c
 		node = 0;
 	}
 
-	char buffer[260];
-	FormatTextBuffer(buffer, 260, "RandomNode - %s", a_name);
-	node->m_name.BSFixedString_operator_assign_2(BSFixedString(buffer));
-	CombatBehaviorTreeNode_AddChild(node, a_builder);
-	return CombatBehaviorTree_AddNode(a_name, a_builder);
+	char pname[260];
+	FormatTextBuffer(pname, 260, "RandomNode - %s", apName);
+	node->m_name.BSFixedString_operator_assign_2(BSFixedString(pname));
+	CombatBehaviorTreeNode_AddChild(node, apNode);
+	return CombatBehaviorTree_AddNode(apName, apNode);
 }
 }   // namespace ns_CombatBehaviorTree_AddRandomNode_CombatBehaviorChargingMovement
 
@@ -3763,11 +3763,11 @@ TreeNodeResult CombatBehaviorTree_AddNode(const char* a_name, TreeBuilder* a_bui
 
 // Creates a random node: a conditional node that passes with the given chance, named "RandomNode - <name>", hands
 // it to the builder and returns the builder's result for the name.
-TreeNodeResult CombatBehaviorTree_AddRandomNode_CombatBehaviorChargingMovement_2(const char* a_name, const ChargingMovementConstChanceExpression* a_chance, TreeBuilder* a_builder)
+TreeNodeResult CombatBehaviorTree_AddRandomNode_CombatBehaviorChargingMovement_2(const char* apName, const ChargingMovementConstChanceExpression* arChance, TreeBuilder* apNode)
 {
 	ChargingMovementConstRandomCondition condition;
 	condition.m_function = RandomBoolChance;
-	condition.m_argument = *a_chance;
+	condition.m_argument = *arChance;
 
 	if (MemoryManager_Instance_uiinitFence != 2)
 		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -3785,11 +3785,11 @@ TreeNodeResult CombatBehaviorTree_AddRandomNode_CombatBehaviorChargingMovement_2
 		node = 0;
 	}
 
-	char buffer[260];
-	FormatTextBuffer(buffer, 260, "RandomNode - %s", a_name);
-	node->m_name.BSFixedString_operator_assign_2(BSFixedString(buffer));
-	CombatBehaviorTreeNode_AddChild(node, a_builder);
-	return CombatBehaviorTree_AddNode(a_name, a_builder);
+	char pname[260];
+	FormatTextBuffer(pname, 260, "RandomNode - %s", apName);
+	node->m_name.BSFixedString_operator_assign_2(BSFixedString(pname));
+	CombatBehaviorTreeNode_AddChild(node, apNode);
+	return CombatBehaviorTree_AddNode(apName, apNode);
 }
 }   // namespace ns_CombatBehaviorTree_AddRandomNode_CombatBehaviorChargingMovement_2
 
@@ -3884,11 +3884,11 @@ TreeNodeResult CombatBehaviorTree_AddNode(const char* a_name, TreeBuilder* a_bui
 
 // Creates a random node: a conditional node that passes with the given chance, named "RandomNode - <name>", hands
 // it to the builder and returns the builder's result for the name.
-TreeNodeResult CombatBehaviorTree_AddRandomSequenceNode_CombatBehaviorMemberFunc(const char* a_name, const ChargingMovementConstChanceExpression* a_chance, TreeBuilder* a_builder)
+TreeNodeResult CombatBehaviorTree_AddRandomSequenceNode_CombatBehaviorMemberFunc(const char* apName, const ChargingMovementConstChanceExpression* arChance, TreeBuilder* apNode)
 {
 	ChargingMovementConstRandomCondition condition;
 	condition.m_function = RandomBoolChance;
-	condition.m_argument = *a_chance;
+	condition.m_argument = *arChance;
 
 	if (MemoryManager_Instance_uiinitFence != 2)
 		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -3906,11 +3906,11 @@ TreeNodeResult CombatBehaviorTree_AddRandomSequenceNode_CombatBehaviorMemberFunc
 		node = 0;
 	}
 
-	char buffer[260];
-	FormatTextBuffer(buffer, 260, "RandomNode - %s", a_name);
-	node->m_name.BSFixedString_operator_assign_2(BSFixedString(buffer));
-	CombatBehaviorTreeNode_AddChild(node, a_builder);
-	return CombatBehaviorTree_AddNode(a_name, a_builder);
+	char pname[260];
+	FormatTextBuffer(pname, 260, "RandomNode - %s", apName);
+	node->m_name.BSFixedString_operator_assign_2(BSFixedString(pname));
+	CombatBehaviorTreeNode_AddChild(node, apNode);
+	return CombatBehaviorTree_AddNode(apName, apNode);
 }
 }   // namespace ns_CombatBehaviorTree_AddRandomSequenceNode_CombatBehaviorMemberFunc
 
@@ -3987,16 +3987,16 @@ TreeNodeResult CombatBehaviorTree_AddNode(const char* a_name, CombatBehaviorTree
 
 // Creates a value node over a child: the child takes the given name, the value node is named "ValueNode - <name>",
 // and the result for the value node is returned.
-TreeNodeResult CombatBehaviorTree_AddValueNodeT_unsigned_int_int(const char* a_name, const ConstantIntExpression* a_expression, CombatBehaviorTreeNode* a_child)
+TreeNodeResult CombatBehaviorTree_AddValueNodeT_unsigned_int_int(const char* apName, const ConstantIntExpression* arValue, CombatBehaviorTreeNode* apNode)
 {
 	if (MemoryManager_Instance_uiinitFence != 2)
 		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	ConstantIntValueNode* node = new (MemoryManager_Instance_cbuffer.Allocate(sizeof(ConstantIntValueNode), 0, false)) ConstantIntValueNode(a_child, *a_expression);
+	ConstantIntValueNode* node = new (MemoryManager_Instance_cbuffer.Allocate(sizeof(ConstantIntValueNode), 0, false)) ConstantIntValueNode(apNode, *arValue);
 
-	a_child->m_name.BSFixedString_operator_assign_2(BSFixedString(a_name));
-	char buffer[260];
-	FormatTextBuffer(buffer, 260, "ValueNode - %s", a_name);
-	return CombatBehaviorTree_AddNode(buffer, node);
+	apNode->m_name.BSFixedString_operator_assign_2(BSFixedString(apName));
+	char pname[260];
+	FormatTextBuffer(pname, 260, "ValueNode - %s", apName);
+	return CombatBehaviorTree_AddNode(pname, node);
 }
 }   // namespace ns_CombatBehaviorTree_AddValueNodeT_unsigned_int_int
 
@@ -4090,16 +4090,16 @@ TreeNodeResult CombatBehaviorTree_AddNode(const char* a_name, CombatBehaviorTree
 
 // Creates a value node over a child: the child takes the given name, the value node is named "ValueNode - <name>",
 // and the result for the value node is returned.
-TreeNodeResult CombatBehaviorTree_AddValueNodeT_CombatBehaviorMemberFunc1_CombatBehaviorContextChargingMovement(const char* a_name, const ChargingMovementBoolFunctionExpression* a_expression, CombatBehaviorTreeNode* a_child)
+TreeNodeResult CombatBehaviorTree_AddValueNodeT_CombatBehaviorMemberFunc1_CombatBehaviorContextChargingMovement(const char* apName, const ChargingMovementBoolFunctionExpression* arValue, CombatBehaviorTreeNode* apNode)
 {
 	if (MemoryManager_Instance_uiinitFence != 2)
 		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	ChargingMovementBoolFunctionValueNode* node = new (MemoryManager_Instance_cbuffer.Allocate(sizeof(ChargingMovementBoolFunctionValueNode), 0, false)) ChargingMovementBoolFunctionValueNode(a_child, *a_expression);
+	ChargingMovementBoolFunctionValueNode* node = new (MemoryManager_Instance_cbuffer.Allocate(sizeof(ChargingMovementBoolFunctionValueNode), 0, false)) ChargingMovementBoolFunctionValueNode(apNode, *arValue);
 
-	a_child->m_name.BSFixedString_operator_assign_2(BSFixedString(a_name));
-	char buffer[260];
-	FormatTextBuffer(buffer, 260, "ValueNode - %s", a_name);
-	return CombatBehaviorTree_AddNode(buffer, node);
+	apNode->m_name.BSFixedString_operator_assign_2(BSFixedString(apName));
+	char pname[260];
+	FormatTextBuffer(pname, 260, "ValueNode - %s", apName);
+	return CombatBehaviorTree_AddNode(pname, node);
 }
 }   // namespace ns_CombatBehaviorTree_AddValueNodeT_CombatBehaviorMemberFunc1_CombatBehaviorContextChargingMovement
 
@@ -4137,7 +4137,7 @@ void* CombatBehaviorTree_AddNode(void* result, const char* label, NodeBase* node
 int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
 
 // Builds a node, registers its name with the owner and wraps it in a labelled result.
-void* CombatBehaviorTree_AddValueNodeT_CombatBehaviorContextChargingMovement_bool(void* result, const char* name, const NodeData* data, Owner* owner)
+void* CombatBehaviorTree_AddValueNodeT_CombatBehaviorContextChargingMovement_bool(void* result, const char* apName, const NodeData* arValue, Owner* apNode)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -4146,19 +4146,19 @@ void* CombatBehaviorTree_AddValueNodeT_CombatBehaviorContextChargingMovement_boo
     if (memory)
     {
         CombatBehaviorTreeNode_ctor(memory);
-        memory->owner = owner;
+        memory->owner = apNode;
         memory->vtable = &CombatBehaviorTreeValueNodeT_vftable_CombatBehaviorContextChargingMovement_bool;
-        memory->data = *data;
+        memory->data = *arValue;
         node = memory;
     }
     else
     {
         node = 0;
     }
-    BSFixedString_operator_assign_2(owner->registry, BSFixedString(name));
-    char label[0x104];
-    FormatTextBuffer(label, sizeof(label), "ValueNode - %s", name);
-    CombatBehaviorTree_AddNode(result, label, node);
+    BSFixedString_operator_assign_2(apNode->registry, BSFixedString(apName));
+    char pname[0x104];
+    FormatTextBuffer(pname, sizeof(pname), "ValueNode - %s", apName);
+    CombatBehaviorTree_AddNode(result, pname, node);
     return result;
 }
 }   // namespace ns_CombatBehaviorTree_AddValueNodeT_CombatBehaviorContextChargingMovement_bool
@@ -4788,9 +4788,9 @@ public:
     virtual ~CombatPathBuilderT();
 };
 // src: reasoned name (creates a CombatPathBuilderT for an actor)
-CombatPathBuilderT<CombatPathBuilderStandard, CombatPathingGoalPolicyCharge, CombatPathingSearchPolicyCharge>* CombatPathBuilderUtilities_CreateBuilder_CombatPathingGoalPolicyCharge(Actor* actor, void* data)
+CombatPathBuilderT<CombatPathBuilderStandard, CombatPathingGoalPolicyCharge, CombatPathingSearchPolicyCharge>* CombatPathBuilderUtilities_CreateBuilder_CombatPathingGoalPolicyCharge(Actor* apRequest, void* arspSolution)
 {
-    return new CombatPathBuilderT<CombatPathBuilderStandard, CombatPathingGoalPolicyCharge, CombatPathingSearchPolicyCharge>(NiPointer<Actor>(actor), data);
+    return new CombatPathBuilderT<CombatPathBuilderStandard, CombatPathingGoalPolicyCharge, CombatPathingSearchPolicyCharge>(NiPointer<Actor>(apRequest), arspSolution);
 }
 }   // namespace ns_CombatPathBuilderUtilities_CreateBuilder_CombatPathingGoalPolicyCharge
 
@@ -4825,9 +4825,9 @@ public:
     virtual ~CombatPathBuilderT();
 };
 // src: reasoned name (creates a CombatPathBuilderT for an actor)
-CombatPathBuilderT<CombatPathBuilderOpen, CombatPathingGoalPolicyWithdraw, CombatPathingSearchPolicyWithdraw>* CombatPathBuilderUtilities_CreateBuilder_CombatPathingGoalPolicyWithdraw(Actor* actor, void* data)
+CombatPathBuilderT<CombatPathBuilderOpen, CombatPathingGoalPolicyWithdraw, CombatPathingSearchPolicyWithdraw>* CombatPathBuilderUtilities_CreateBuilder_CombatPathingGoalPolicyWithdraw(Actor* apRequest, void* arspSolution)
 {
-    return new CombatPathBuilderT<CombatPathBuilderOpen, CombatPathingGoalPolicyWithdraw, CombatPathingSearchPolicyWithdraw>(NiPointer<Actor>(actor), data);
+    return new CombatPathBuilderT<CombatPathBuilderOpen, CombatPathingGoalPolicyWithdraw, CombatPathingSearchPolicyWithdraw>(NiPointer<Actor>(apRequest), arspSolution);
 }
 }   // namespace ns_CombatPathBuilderUtilities_CreateBuilder_CombatPathingGoalPolicyWithdraw
 
@@ -5908,14 +5908,14 @@ bool CombatPathManager_SetPath(Handler* handler, void* argument, const SharedRef
 
 // Builds a new request and passes it, with the source's target, to the queue and then to the handler; true when
 // both accept it.
-bool CombatPathRequest_Build_CombatPathingGoalPolicyCharge(Source* source, void* argument)
+bool CombatPathRequest_Build_CombatPathingGoalPolicyCharge(Source* source, void* apPath)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
     RequestRef request(memory ? BSPathingSolution_ctor(memory) : 0);
     bool queued = BSPathing_BuildPath(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, source->target, request);
-    return queued ? CombatPathManager_SetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, argument, source->target, request) : false;
+    return queued ? CombatPathManager_SetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, apPath, source->target, request) : false;
 }
 }   // namespace ns_CombatPathRequest_Build_CombatPathingGoalPolicyCharge
 
@@ -5979,14 +5979,14 @@ bool CombatPathManager_SetPath(void* map, void* k, const RefPtr& a, NodePtr* n);
 
 // Allocates a tracking node and registers it in both global tables.
 // src: reasoned name
-bool RegisterTrackingNode(Ref** self, void* arg2) {
+bool RegisterTrackingNode(Ref** self, void* apPath) {
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     void* mem = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0xb0, 0, false);
     NodePtr node(mem ? (Node*)BSPathingSolution_ctor(mem) : 0);
     bool ok = BSPathing_BuildPath(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, *self, &node);
-    return ok ? CombatPathManager_SetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, arg2, *self, &node) : false;
+    return ok ? CombatPathManager_SetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, apPath, *self, &node) : false;
 }
 }   // namespace ns_CombatPathRequest_Build_CombatPathingGoalPolicyWithdraw
 
@@ -6063,16 +6063,16 @@ struct Owner {
 int CombatPathingRequestGeneric_GetClassType_CombatPathingGoalPolicyCharge();
 bool CombatPathingRequestBuilder_BuildPath(void* member, const CountedPointer& pointer, SharedPointer& shared);
 
-bool AutoRegisterPathBuilderFactory_BuildPath_CombatPathingGoalPolicyWithdraw(Owner* owner, const CountedPointer& holder, SharedPointer& shared)
+bool AutoRegisterPathBuilderFactory_BuildPath_CombatPathingGoalPolicyWithdraw(Owner* owner, const CountedPointer& aspRequest, SharedPointer& aspRetSolution)
 {
     bool result;
-    if (holder.object && holder.object->GetType() == CombatPathingRequestGeneric_GetClassType_CombatPathingGoalPolicyCharge()) {
-        CountedPointer local(holder);
-        result = CombatPathingRequestBuilder_BuildPath(owner->member, CountedPointer(local), shared);
+    if (aspRequest.object && aspRequest.object->GetType() == CombatPathingRequestGeneric_GetClassType_CombatPathingGoalPolicyCharge()) {
+        CountedPointer local(aspRequest);
+        result = CombatPathingRequestBuilder_BuildPath(owner->member, CountedPointer(local), aspRetSolution);
     } else {
         result = false;
     }
-    shared.Release();
+    aspRetSolution.Release();
     return result;
 }
 }   // namespace ns_AutoRegisterPathBuilderFactory_BuildPath_CombatPathingGoalPolicyCharge
@@ -6150,16 +6150,16 @@ struct Owner {
 int CombatPathingRequestGeneric_GetClassType_CombatPathingGoalPolicyWithdraw();
 bool CombatPathingRequestBuilder_BuildPath(void* member, const CountedPointer& pointer, SharedPointer& shared);
 
-bool AutoRegisterPathBuilderFactory_BuildPath_CombatPathingGoalPolicyWithdraw(Owner* owner, const CountedPointer& holder, SharedPointer& shared)
+bool AutoRegisterPathBuilderFactory_BuildPath_CombatPathingGoalPolicyWithdraw(Owner* owner, const CountedPointer& aspRequest, SharedPointer& aspRetSolution)
 {
     bool result;
-    if (holder.object && holder.object->GetType() == CombatPathingRequestGeneric_GetClassType_CombatPathingGoalPolicyWithdraw()) {
-        CountedPointer local(holder);
-        result = CombatPathingRequestBuilder_BuildPath(owner->member, CountedPointer(local), shared);
+    if (aspRequest.object && aspRequest.object->GetType() == CombatPathingRequestGeneric_GetClassType_CombatPathingGoalPolicyWithdraw()) {
+        CountedPointer local(aspRequest);
+        result = CombatPathingRequestBuilder_BuildPath(owner->member, CountedPointer(local), aspRetSolution);
     } else {
         result = false;
     }
-    shared.Release();
+    aspRetSolution.Release();
     return result;
 }
 }   // namespace ns_AutoRegisterPathBuilderFactory_BuildPath_CombatPathingGoalPolicyWithdraw
@@ -6479,16 +6479,16 @@ struct CommandWriter {
 };
 
 // Appends a command node and processes the current command.
-void CommandWriter::CombatBehaviorTreeNodeObject1_CombatBehaviorChargePast_bool_Enter(CombatBehaviorThread* buffer) {
-    uint32_t newUsed = buffer->Stack_uiSize + 0x40;
-    buffer->CombatBehaviorStack_CheckBuffer(newUsed);
-    uint32_t offset = buffer->Stack_uiSize;
-    buffer->Stack_uiSize = newUsed;
-    void* memory = buffer->Stack_pBuffer + offset;
+void CommandWriter::CombatBehaviorTreeNodeObject1_CombatBehaviorChargePast_bool_Enter(CombatBehaviorThread* apThread) {
+    uint32_t newUsed = apThread->Stack_uiSize + 0x40;
+    apThread->CombatBehaviorStack_CheckBuffer(newUsed);
+    uint32_t offset = apThread->Stack_uiSize;
+    apThread->Stack_uiSize = newUsed;
+    void* memory = apThread->Stack_pBuffer + offset;
     if (memory) {
         new (memory) CommandNode(flags);
     }
-    CombatBehaviorChargePast_Enter(buffer->Stack_pBuffer + buffer->uiStackPosition);
+    CombatBehaviorChargePast_Enter(apThread->Stack_pBuffer + apThread->uiStackPosition);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObject1_CombatBehaviorChargePast_bool_Enter
 
@@ -6561,10 +6561,10 @@ struct Node14086f2c0
 };
 
 
-void CombatBehaviorTreeNodeObject3_Enter_CombatBehaviorWithdraw(Node14086f2c0* self, CombatBehaviorThread* thread)
+void CombatBehaviorTreeNodeObject3_Enter_CombatBehaviorWithdraw(Node14086f2c0* self, CombatBehaviorThread* apThread)
 {
-    new (thread->Stack.Allocate(sizeof(Withdraw14086f2c0))) Withdraw14086f2c0(self->arg1, self->arg2, self->arg3);
-    CombatBehaviorWithdraw_Enter((Withdraw14086f2c0*)(thread->Stack.pBuffer + thread->uiStackPosition));
+    new (apThread->Stack.Allocate(sizeof(Withdraw14086f2c0))) Withdraw14086f2c0(self->arg1, self->arg2, self->arg3);
+    CombatBehaviorWithdraw_Enter((Withdraw14086f2c0*)(apThread->Stack.pBuffer + apThread->uiStackPosition));
 }
 }   // namespace ns_CombatBehaviorTreeNodeObject3_Enter_CombatBehaviorWithdraw
 
@@ -7134,9 +7134,9 @@ public:
 
 // Leaves the current T and pops its data.  src: modding community (Buffout 4 PDB)
 template <>
-void CombatBehaviorTreeNodeObjectBase<CombatBehaviorAOEAttack>::Exit(CombatBehaviorThread* thread)
+void CombatBehaviorTreeNodeObjectBase<CombatBehaviorAOEAttack>::Exit(CombatBehaviorThread* apThread)
 {
-    CombatBehaviorStack& stack = thread->stack;
+    CombatBehaviorStack& stack = apThread->stack;
     const uint32_t popped = (sizeof(CombatBehaviorAOEAttack::Context) + 3) & ~3u;
     CombatBehaviorAOEAttack::Context* context = reinterpret_cast<CombatBehaviorAOEAttack::Context*>(stack.buffer + (stack.size - popped));
     context->~Context();
@@ -7346,7 +7346,7 @@ public:
 // src: PC_PDB_2019 0x140876fd0
 template <>
 void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextChargingMovement>::LoadGame(
-    CombatBehaviorThread* apThread, BGSLoadFormBuffer* apBuffer) const
+    CombatBehaviorThread* apThread, BGSLoadFormBuffer* apLoadGameBuffer) const
 {
     uint32_t uiBBSize = (BSTSingletonImplicit<CombatStaticBlackboardMemberArray<CombatBehaviorStaticBlackboardBase<CombatBehaviorContextCloseMovement, CombatBehaviorContextBase> > >::QInstance().uiDataSize + 3) & ~3U;
     uint32_t uiOldOff = apThread->Stack.uiSize;
@@ -7355,7 +7355,7 @@ void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextChargingMovement>:
     uint32_t uiOff = apThread->Stack.uiSize;
     apThread->Stack.uiSize = uiNewSize;
     new (apThread->Stack.pBuffer + uiOff) CombatBehaviorContextChargingMovement();
-    reinterpret_cast<CombatBehaviorContextChargingMovement*>(apThread->Stack.pBuffer + uiOff)->LoadGame(apBuffer);
+    reinterpret_cast<CombatBehaviorContextChargingMovement*>(apThread->Stack.pBuffer + uiOff)->LoadGame(apLoadGameBuffer);
     uint32_t uiFrameNew = apThread->Stack.uiSize + static_cast<uint32_t>(sizeof(CombatBehaviorThread::ObjectPtr));
     apThread->Stack.CheckBuffer(uiFrameNew);
     uint32_t uiFrameOff = apThread->Stack.uiSize;
@@ -8035,9 +8035,9 @@ struct SourceScope
 // Fetches a reference-counted object from a temporary source and stores it in a smart pointer.
 void CombatPathRequest_LoadGame_CombatPathingGoalPolicyCharge(RefPtr* destination)
 {
-    SourceScope scope;
+    SourceScope stream;
     RefPtr fetched;
-    scope.source.vtable->fetch(&scope.source, &fetched);
+    stream.source.vtable->fetch(&stream.source, &fetched);
     *destination = fetched;
 }
 }   // namespace ns_CombatPathRequest_LoadGame_CombatPathingGoalPolicyCharge
@@ -8116,9 +8116,9 @@ struct SourceScope
 // Fetches a reference-counted object from a temporary source and stores it in a smart pointer.
 void CombatPathRequest_LoadGame_CombatPathingGoalPolicyWithdraw(RefPtr* destination)
 {
-    SourceScope scope;
+    SourceScope stream;
     RefPtr fetched;
-    scope.source.vtable->fetch(&scope.source, &fetched);
+    stream.source.vtable->fetch(&stream.source, &fetched);
     *destination = fetched;
 }
 }   // namespace ns_CombatPathRequest_LoadGame_CombatPathingGoalPolicyWithdraw
@@ -8414,13 +8414,13 @@ public:
 };
 
 template <>
-void CombatPathRequestGeneric<CombatPathingGoalPolicyCharge, CombatPathingSearchPolicyCharge>::LocalSaveGame(BGSSaveGameBuffer* buf) const {
+void CombatPathRequestGeneric<CombatPathingGoalPolicyCharge, CombatPathingSearchPolicyCharge>::LocalSaveGame(BGSSaveGameBuffer* apSaveGameBuffer) const {
     {
-        SaveWrapper w(buf);
+        SaveWrapper w(apSaveGameBuffer);
         w.vtbl->SaveRequest(&w, BSTSmartPointer<BSPathingRequest>(pRequest));
     }
-    goalPolicy.SaveGame(buf);
-    searchPolicy.SaveGame(buf);
+    goalPolicy.SaveGame(apSaveGameBuffer);
+    searchPolicy.SaveGame(apSaveGameBuffer);
 }
 }   // namespace ns_CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyCharge
 
@@ -8517,13 +8517,13 @@ public:
 };
 
 template <>
-void CombatPathRequestGeneric<CombatPathingGoalPolicyWithdraw, CombatPathingSearchPolicyWithdraw>::LocalSaveGame(BGSSaveGameBuffer* buf) const {
+void CombatPathRequestGeneric<CombatPathingGoalPolicyWithdraw, CombatPathingSearchPolicyWithdraw>::LocalSaveGame(BGSSaveGameBuffer* apSaveGameBuffer) const {
     {
-        SaveWrapper w(buf);
+        SaveWrapper w(apSaveGameBuffer);
         w.vtbl->SaveRequest(&w, BSTSmartPointer<BSPathingRequest>(pRequest));
     }
-    goalPolicy.SaveGame(buf);
-    searchPolicy.SaveGame(buf);
+    goalPolicy.SaveGame(apSaveGameBuffer);
+    searchPolicy.SaveGame(apSaveGameBuffer);
 }
 }   // namespace ns_CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyWithdraw
 
@@ -8581,19 +8581,19 @@ struct Owner {
     void LoadVersionedStream(void* s);
 };
 
-void Owner::LoadVersionedStream(void* s) {
-    CombatSharedPathT_CombatCoveredPath_SaveGame(this, s);
-    CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyCharge(sub1, s);
-    CombatPathDestinationActor_SaveGame(sub2, s);
+void Owner::LoadVersionedStream(void* apSaveGameBuffer) {
+    CombatSharedPathT_CombatCoveredPath_SaveGame(this, apSaveGameBuffer);
+    CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyCharge(sub1, apSaveGameBuffer);
+    CombatPathDestinationActor_SaveGame(sub2, apSaveGameBuffer);
     if (version == 8) {
-        PathingStreamSaveGame buf;
-        PathingStreamSaveGame_ctor(&buf, s);
+        PathingStreamSaveGame stream;
+        PathingStreamSaveGame_ctor(&stream, apSaveGameBuffer);
         {
-            Ptr ptr;
-            CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &ptr.p);
-            buf.CallVfn(&ptr.p);
+            Ptr sppath;
+            CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &sppath.p);
+            stream.CallVfn(&sppath.p);
         }
-        PathingStreamSaveGame_dtor(&buf);
+        PathingStreamSaveGame_dtor(&stream);
     }
 }
 }   // namespace ns_CombatPathT_SaveGame_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge
@@ -8652,19 +8652,19 @@ struct Owner {
     void LoadVersionedStream(void* s);
 };
 
-void Owner::LoadVersionedStream(void* s) {
-    CombatSharedPathT_CombatCoveredPath_SaveGame(this, s);
-    CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyWithdraw(sub1, s);
-    CombatPathDestinationLocation_SaveGame(sub2, s);
+void Owner::LoadVersionedStream(void* apSaveGameBuffer) {
+    CombatSharedPathT_CombatCoveredPath_SaveGame(this, apSaveGameBuffer);
+    CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyWithdraw(sub1, apSaveGameBuffer);
+    CombatPathDestinationLocation_SaveGame(sub2, apSaveGameBuffer);
     if (version == 8) {
-        PathingStreamSaveGame buf;
-        PathingStreamSaveGame_ctor(&buf, s);
+        PathingStreamSaveGame stream;
+        PathingStreamSaveGame_ctor(&stream, apSaveGameBuffer);
         {
-            Ptr ptr;
-            CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &ptr.p);
-            buf.CallVfn(&ptr.p);
+            Ptr sppath;
+            CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &sppath.p);
+            stream.CallVfn(&sppath.p);
         }
-        PathingStreamSaveGame_dtor(&buf);
+        PathingStreamSaveGame_dtor(&stream);
     }
 }
 }   // namespace ns_CombatPathT_SaveGame_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw
@@ -8723,19 +8723,19 @@ struct Owner {
     void LoadVersionedStream(void* s);
 };
 
-void Owner::LoadVersionedStream(void* s) {
-    CombatSharedPathT_CombatPath_SaveGame(this, s);
-    CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyCharge(sub1, s);
-    CombatPathDestinationActor_SaveGame(sub2, s);
+void Owner::LoadVersionedStream(void* apSaveGameBuffer) {
+    CombatSharedPathT_CombatPath_SaveGame(this, apSaveGameBuffer);
+    CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyCharge(sub1, apSaveGameBuffer);
+    CombatPathDestinationActor_SaveGame(sub2, apSaveGameBuffer);
     if (version == 8) {
-        PathingStreamSaveGame buf;
-        PathingStreamSaveGame_ctor(&buf, s);
+        PathingStreamSaveGame stream;
+        PathingStreamSaveGame_ctor(&stream, apSaveGameBuffer);
         {
-            Ptr ptr;
-            CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &ptr.p);
-            buf.CallVfn(&ptr.p);
+            Ptr sppath;
+            CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &sppath.p);
+            stream.CallVfn(&sppath.p);
         }
-        PathingStreamSaveGame_dtor(&buf);
+        PathingStreamSaveGame_dtor(&stream);
     }
 }
 }   // namespace ns_CombatPathT_SaveGame_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge
@@ -8794,19 +8794,19 @@ struct Owner {
     void LoadVersionedStream(void* s);
 };
 
-void Owner::LoadVersionedStream(void* s) {
-    CombatSharedPathT_CombatPath_SaveGame(this, s);
-    CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyWithdraw(sub1, s);
-    CombatPathDestinationLocation_SaveGame(sub2, s);
+void Owner::LoadVersionedStream(void* apSaveGameBuffer) {
+    CombatSharedPathT_CombatPath_SaveGame(this, apSaveGameBuffer);
+    CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyWithdraw(sub1, apSaveGameBuffer);
+    CombatPathDestinationLocation_SaveGame(sub2, apSaveGameBuffer);
     if (version == 8) {
-        PathingStreamSaveGame buf;
-        PathingStreamSaveGame_ctor(&buf, s);
+        PathingStreamSaveGame stream;
+        PathingStreamSaveGame_ctor(&stream, apSaveGameBuffer);
         {
-            Ptr ptr;
-            CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &ptr.p);
-            buf.CallVfn(&ptr.p);
+            Ptr sppath;
+            CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &sppath.p);
+            stream.CallVfn(&sppath.p);
         }
-        PathingStreamSaveGame_dtor(&buf);
+        PathingStreamSaveGame_dtor(&stream);
     }
 }
 }   // namespace ns_CombatPathT_SaveGame_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw
@@ -8865,19 +8865,19 @@ struct Owner {
     void LoadVersionedStream(void* s);
 };
 
-void Owner::LoadVersionedStream(void* s) {
-    CombatCoveredPath_SaveGame(this, s);
-    CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyCharge(sub1, s);
-    CombatPathDestinationActor_SaveGame(sub2, s);
+void Owner::LoadVersionedStream(void* apSaveGameBuffer) {
+    CombatCoveredPath_SaveGame(this, apSaveGameBuffer);
+    CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyCharge(sub1, apSaveGameBuffer);
+    CombatPathDestinationActor_SaveGame(sub2, apSaveGameBuffer);
     if (version == 8) {
-        PathingStreamSaveGame buf;
-        PathingStreamSaveGame_ctor(&buf, s);
+        PathingStreamSaveGame stream;
+        PathingStreamSaveGame_ctor(&stream, apSaveGameBuffer);
         {
-            Ptr ptr;
-            CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &ptr.p);
-            buf.CallVfn(&ptr.p);
+            Ptr sppath;
+            CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &sppath.p);
+            stream.CallVfn(&sppath.p);
         }
-        PathingStreamSaveGame_dtor(&buf);
+        PathingStreamSaveGame_dtor(&stream);
     }
 }
 }   // namespace ns_CombatPathT_SaveGame_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge
@@ -8936,19 +8936,19 @@ struct Owner {
     void LoadVersionedStream(void* s);
 };
 
-void Owner::LoadVersionedStream(void* s) {
-    CombatCoveredPath_SaveGame(this, s);
-    CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyWithdraw(sub1, s);
-    CombatPathDestinationLocation_SaveGame(sub2, s);
+void Owner::LoadVersionedStream(void* apSaveGameBuffer) {
+    CombatCoveredPath_SaveGame(this, apSaveGameBuffer);
+    CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyWithdraw(sub1, apSaveGameBuffer);
+    CombatPathDestinationLocation_SaveGame(sub2, apSaveGameBuffer);
     if (version == 8) {
-        PathingStreamSaveGame buf;
-        PathingStreamSaveGame_ctor(&buf, s);
+        PathingStreamSaveGame stream;
+        PathingStreamSaveGame_ctor(&stream, apSaveGameBuffer);
         {
-            Ptr ptr;
-            CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &ptr.p);
-            buf.CallVfn(&ptr.p);
+            Ptr sppath;
+            CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &sppath.p);
+            stream.CallVfn(&sppath.p);
         }
-        PathingStreamSaveGame_dtor(&buf);
+        PathingStreamSaveGame_dtor(&stream);
     }
 }
 }   // namespace ns_CombatPathT_SaveGame_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw
@@ -9007,19 +9007,19 @@ struct Owner {
     void LoadVersionedStream(void* s);
 };
 
-void Owner::LoadVersionedStream(void* s) {
-    CombatPath_SaveGame(this, s);
-    CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyCharge(sub1, s);
-    CombatPathDestinationActor_SaveGame(sub2, s);
+void Owner::LoadVersionedStream(void* apSaveGameBuffer) {
+    CombatPath_SaveGame(this, apSaveGameBuffer);
+    CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyCharge(sub1, apSaveGameBuffer);
+    CombatPathDestinationActor_SaveGame(sub2, apSaveGameBuffer);
     if (version == 8) {
-        PathingStreamSaveGame buf;
-        PathingStreamSaveGame_ctor(&buf, s);
+        PathingStreamSaveGame stream;
+        PathingStreamSaveGame_ctor(&stream, apSaveGameBuffer);
         {
-            Ptr ptr;
-            CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &ptr.p);
-            buf.CallVfn(&ptr.p);
+            Ptr sppath;
+            CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &sppath.p);
+            stream.CallVfn(&sppath.p);
         }
-        PathingStreamSaveGame_dtor(&buf);
+        PathingStreamSaveGame_dtor(&stream);
     }
 }
 }   // namespace ns_CombatPathT_SaveGame_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge
@@ -9078,19 +9078,19 @@ struct Owner {
     void LoadVersionedStream(void* s);
 };
 
-void Owner::LoadVersionedStream(void* s) {
-    CombatPath_SaveGame(this, s);
-    CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyWithdraw(sub1, s);
-    CombatPathDestinationLocation_SaveGame(sub2, s);
+void Owner::LoadVersionedStream(void* apSaveGameBuffer) {
+    CombatPath_SaveGame(this, apSaveGameBuffer);
+    CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyWithdraw(sub1, apSaveGameBuffer);
+    CombatPathDestinationLocation_SaveGame(sub2, apSaveGameBuffer);
     if (version == 8) {
-        PathingStreamSaveGame buf;
-        PathingStreamSaveGame_ctor(&buf, s);
+        PathingStreamSaveGame stream;
+        PathingStreamSaveGame_ctor(&stream, apSaveGameBuffer);
         {
-            Ptr ptr;
-            CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &ptr.p);
-            buf.CallVfn(&ptr.p);
+            Ptr sppath;
+            CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &sppath.p);
+            stream.CallVfn(&sppath.p);
         }
-        PathingStreamSaveGame_dtor(&buf);
+        PathingStreamSaveGame_dtor(&stream);
     }
 }
 }   // namespace ns_CombatPathT_SaveGame_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw

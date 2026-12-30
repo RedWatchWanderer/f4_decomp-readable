@@ -376,17 +376,17 @@ public:
 };
 
 // src: PC_PDB_2019 0x140680260
-bool BSFaceGenModelMap::GetAt(const char* apName, NiPointer<BSFaceGenModel>& rspModel, BSTSmartPointer<BSFaceGenModelMeshData>& rspMeshData) const
+bool BSFaceGenModelMap::GetAt(const char* apcKey, NiPointer<BSFaceGenModel>& aspModel, BSTSmartPointer<BSFaceGenModelMeshData>& aspModelMeshData) const
 {
     bool bResult = false;
-    if (apName && *apName)
+    if (apcKey && *apcKey)
     {
         NiPointer<Entry> spEntry;
-        bool bFound = GetEntry(BSFixedString(apName), spEntry);
+        bool bFound = GetEntry(BSFixedString(apcKey), spEntry);
         if (bFound)
         {
-            rspModel = spEntry->spModel;
-            rspMeshData = rspModel->spMeshData;
+            aspModel = spEntry->spModel;
+            aspModelMeshData = aspModel->spMeshData;
             bResult = true;
         }
     }
@@ -816,13 +816,13 @@ struct BSFaceGenModelMap
     BSReadWriteLock Lock; // 0x30
 };
 
-bool BSFaceGenModelMap::BSFaceGenModelMap_GetAt(const uint64_t* key, RefPtr& out)
+bool BSFaceGenModelMap::BSFaceGenModelMap_GetAt(const uint64_t* arKey, RefPtr& arValue)
 {
     BSAutoWriteLock guard(&Lock);
     HashTable* t = &table;
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
-    return t->Get(t->entries, hash, key, out);
+    BSCRC32_GenerateCRC_uint64(&hash, *arKey, 0);
+    return t->Get(t->entries, hash, arKey, arValue);
 }
 }   // namespace ns_BSFaceGenModelMap_GetAt_BSFixedString
 
@@ -854,10 +854,10 @@ struct BSFaceGenModelMap {
     bool SetAt(void* key, void* value);
 };
 
-bool BSFaceGenModelMap::SetAt(void* key, void* value)
+bool BSFaceGenModelMap::SetAt(void* arKey, void* arValue)
 {
     ScopedWriteLock scope(lock);
-    return BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_NiPointer_BSFaceGenModelMap_2(table, key, value);
+    return BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_NiPointer_BSFaceGenModelMap_2(table, arKey, arValue);
 }
 }   // namespace ns_BSFaceGenModelMap_SetAt_BSFixedString
 
@@ -913,14 +913,14 @@ struct ScatterTable {
 };
 
 // src: PC_PDB_2019 0x140680c10
-bool ScatterTable::ConditionalRemoveAt(ScatterEntry* entries, uint32_t hash, const BSFixedString* key, AlwaysMatch* pred) {
+bool ScatterTable::ConditionalRemoveAt(ScatterEntry* apTable, uint32_t auiHashValue, const BSFixedString* arKey, AlwaysMatch* arFunctor) {
     bool removed = false;
-    if (entries) {
-        ScatterEntry* cur = &entries[hash & (capacity - 1)];
+    if (apTable) {
+        ScatterEntry* cur = &apTable[auiHashValue & (capacity - 1)];
         if (cur->next) {
             ScatterEntry* prev = 0;
             do {
-                if (cur->key.pData == key->pData) {
+                if (cur->key.pData == arKey->pData) {
                     ScatterEntry* next = cur->next;
                     removed = true;
                     if (next == sentinel) {
@@ -1036,7 +1036,7 @@ private:
 // src: PC_PDB_2019 0x140680de0
 template <class Traits>
 template <class Functor>
-void BSTScatterTableBase<Traits>::KillTable(Functor& functor, bool freeEntries)
+void BSTScatterTableBase<Traits>::KillTable(Functor& aFunctor, bool abFreeMemory)
 {
     if (entries) {
         entry_type* entry = entries;
@@ -1044,13 +1044,13 @@ void BSTScatterTableBase<Traits>::KillTable(Functor& functor, bool freeEntries)
         while (count) {
             --count;
             if (entry->next) {
-                functor(entry->key, entry->value);
+                aFunctor(entry->key, entry->value);
                 entry->next = 0;
                 entry->~entry_type();
             }
             ++entry;
         }
-        if (freeEntries) {
+        if (abFreeMemory) {
             allocator.Deallocate(entries);
             capacity = 0;
             entries = 0;

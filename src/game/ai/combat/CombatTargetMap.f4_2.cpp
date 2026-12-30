@@ -186,8 +186,8 @@ bool CombatTargetMap::FindTargetReservations(unsigned int auiTargetID, BSPointer
 	}
 	else
 	{
-		CombatTargetReservation kReservation(auiTargetID);
-		bResult = kReservation.FindTargetReservations(ahActor, auiCount, arAngleArray);
+		CombatTargetReservation reservation(auiTargetID);
+		bResult = reservation.FindTargetReservations(ahActor, auiCount, arAngleArray);
 	}
 	return bResult;
 }

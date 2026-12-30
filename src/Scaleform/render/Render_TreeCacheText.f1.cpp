@@ -241,12 +241,12 @@ private:
 TextMeshProvider* TreeCacheText::CreateMeshProvider() {
     const TextLayout* layout = GetTreeText()->GetDisplayData()->pLayout;
     if (layout && pRoot) {
-        Matrix4x4<float> matrix;
-        Viewport viewport;
+        Matrix4x4<float> m4;
+        Viewport vp;
         if (M.Has3D()) {
-            const Matrix4x4<float> viewProjection = GetViewProj();
-            getMatrix4F(&matrix, viewProjection);
-            viewport = pRoot->GetTreeRoot()->GetViewport();
+            const Matrix4x4<float> viewProj = GetViewProj();
+            getMatrix4F(&m4, viewProj);
+            vp = pRoot->GetTreeRoot()->GetViewport();
         }
 
         unsigned meshFlags = 0;
@@ -257,7 +257,7 @@ TextMeshProvider* TreeCacheText::CreateMeshProvider() {
         if (Flags & PartOfScale9)
             meshFlags |= MeshGenScale9;
 
-        MeshProvider.CreateMeshData(layout, pRenderer, M, matrix, viewport, meshFlags);
+        MeshProvider.CreateMeshData(layout, pRenderer, M, m4, vp, meshFlags);
     }
 
     if (MeshProvider.IsCreated())

@@ -95,10 +95,10 @@ template <class T, class C> inline void quickSort(T *items, int n, C cmp) {
 }
 } // namespace hkAlgorithm
 int hkGeometryUtils_weldVerticesVirtual(const hkGeometryUtils::IVertices *vertices,
-                  hkArray<int> &remap, float threshold) {
+                  hkArray<int> &remap, float thr) {
   using weldVerticesVirtualNs::VertexRef;
   hkSimdFloat32 tolerance;
-  tolerance.setFromFloat(threshold);
+  tolerance.setFromFloat(thr);
   hkSimdFloat32 squared = tolerance * tolerance;
   int count = vertices->getNumVertices();
   hkArray<VertexRef> refs(count);
@@ -126,9 +126,9 @@ int hkGeometryUtils_weldVerticesVirtual(const hkGeometryUtils::IVertices *vertic
         continue;
       if ((other.x - base.x).isGreater(tolerance))
         break;
-      hkVector4f q;
-      vertices->getVertex(other.index, q);
-      if (point.distanceToSquared(q).isLessEqual(squared) &&
+      hkVector4f xj;
+      vertices->getVertex(other.index, xj);
+      if (point.distanceToSquared(xj).isLessEqual(squared) &&
           vertices->isWeldingAllowed(other.index, base.index)) {
         remap[other.index] = base.index;
         other.index = -1;
@@ -217,20 +217,20 @@ public:
 }
 
 // src: PC_PDB_2019 0x141830140
-void hkGeometryUtils::weldVertices(hkGeometry& geometry, float threshold)
+void hkGeometryUtils::weldVertices(hkGeometry& meshGeometry, float threshold)
 {
     hkArray<int> vertexRemap;
     hkArray<int> triangleRemap;
-    hkArray<hkVector4f> weldedVertices;
+    hkArray<hkVector4f> uniqueVerts;
 
     // The sweep buffers include room for four sentinel entries.
     const int sentinelCount = 4;
-    WeldAabbScratch aabbs(geometry.m_vertices.getSize() + sentinelCount);
-    hkArray<hkRadixSort::SortData32> sortData(geometry.m_vertices.getSize() + sentinelCount);
-    hkArray<hk1AxisSweep::AabbInt> scratchAabbs(geometry.m_vertices.getSize() + sentinelCount);
+    WeldAabbScratch sweepAabbs(meshGeometry.m_vertices.getSize() + sentinelCount);
+    hkArray<hkRadixSort::SortData32> sortData(meshGeometry.m_vertices.getSize() + sentinelCount);
+    hkArray<hk1AxisSweep::AabbInt> sortedAabbs(meshGeometry.m_vertices.getSize() + sentinelCount);
 
-    _weldVertices(geometry, threshold, false, vertexRemap, triangleRemap, weldedVertices, aabbs, sortData,
-                  scratchAabbs);
+    _weldVertices(meshGeometry, threshold, false, vertexRemap, triangleRemap, uniqueVerts, sweepAabbs, sortData,
+                  sortedAabbs);
 }
 }   // namespace ns_hkGeometryUtils_weldVertices
 
@@ -310,22 +310,22 @@ public:
 }
 
 // src: decorated symbol in the shared registry
-void hkGeometryUtils::weldVertices(hkGeometry& geometry, float tolerance, hkBool keepVertexOrder,
-    hkArray<int>& vertexRemap, hkArray<int>& triangleRemap)
+void hkGeometryUtils::weldVertices(hkGeometry& meshGeometry, float threshold, hkBool keepVertexOrder,
+    hkArray<int>& vertexRemapOut, hkArray<int>& triangleRemapOut)
 {
     typedef hk1AxisSweep::AabbInt AabbInt;
-    hkArray<hkVector4f> weldedVertices;
+    hkArray<hkVector4f> uniqueVerts;
     {
         hkMemoryAllocator& allocator = hkContainerHeapAllocator::s_alloc;
-        int capacity = geometry.m_vertices.getSize() + 4;
+        int capacity = meshGeometry.m_vertices.getSize() + 4;
         const int size = capacity;
         AabbInt* data = capacity ? allocator._bufAlloc<AabbInt>(capacity) : nullptr;
-        WeldAabbScratch aabbs(data, size, capacity);
+        WeldAabbScratch sweepAabbs(data, size, capacity);
 
-        hkArray<hkRadixSort::SortData32> sortData(geometry.m_vertices.getSize() + 4);
-        hkArray<AabbInt> sortScratch(geometry.m_vertices.getSize() + 4);
-        _weldVertices(geometry, tolerance, keepVertexOrder, vertexRemap, triangleRemap, weldedVertices,
-            aabbs, sortData, sortScratch);
+        hkArray<hkRadixSort::SortData32> sortData(meshGeometry.m_vertices.getSize() + 4);
+        hkArray<AabbInt> sortedAabbs(meshGeometry.m_vertices.getSize() + 4);
+        _weldVertices(meshGeometry, threshold, keepVertexOrder, vertexRemapOut, triangleRemapOut, uniqueVerts,
+            sweepAabbs, sortData, sortedAabbs);
     }
 }
 }   // namespace ns_hkGeometryUtils_weldVertices_hkBool_hkArray

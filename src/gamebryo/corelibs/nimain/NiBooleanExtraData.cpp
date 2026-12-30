@@ -30,11 +30,11 @@ struct Arg1
 
 void NiExtraData_CopyMembers();
 
-void NiBooleanExtraData::CopyMembers(Arg1* apArg1)
+void NiBooleanExtraData::CopyMembers(Arg1* pDest)
 {
 	NiExtraData_CopyMembers();
 	unsigned char u182 = m_bValue;
-	apArg1->u18 = (unsigned char)u182;
+	pDest->u18 = (unsigned char)u182;
 }
 }   // namespace ns_NiBooleanExtraData_CopyMembers
 
@@ -89,12 +89,12 @@ public:
     bool booleanData;
 };
 
-void NiBooleanExtraData::NiBooleanExtraData_LoadBinary(NiStream& stream)
+void NiBooleanExtraData::NiBooleanExtraData_LoadBinary(NiStream& kStream)
 {
-    NiExtraData::LoadBinary(stream);
-    uint8_t stored;
-    stream.istr->Read(&stored, sizeof(stored));
-    booleanData = stored != 0;
+    NiExtraData::LoadBinary(kStream);
+    uint8_t bValue;
+    kStream.istr->Read(&bValue, sizeof(bValue));
+    booleanData = bValue != 0;
 }
 }   // namespace ns_NiBooleanExtraData_LoadBinary
 
@@ -167,11 +167,11 @@ public:
     bool booleanData;
 };
 
-void NiBooleanExtraData::NiBooleanExtraData_SaveBinary(NiStream& stream)
+void NiBooleanExtraData::NiBooleanExtraData_SaveBinary(NiStream& kStream)
 {
-    NiExtraData::SaveBinary(stream);
-    uint8_t stored = booleanData;
-    stream.ostr->Write(&stored, sizeof(stored));
+    NiExtraData::SaveBinary(kStream);
+    uint8_t bValue = booleanData;
+    kStream.ostr->Write(&bValue, sizeof(bValue));
 }
 }   // namespace ns_NiBooleanExtraData_SaveBinary
 
@@ -191,11 +191,11 @@ public:
     bool booleanData;   // 018
 };
 
-bool NiBooleanExtraData::NiBooleanExtraData_IsEqual(NiObject* object)
+bool NiBooleanExtraData::NiBooleanExtraData_IsEqual(NiObject* pObject)
 {
-    if (!object)
+    if (!pObject)
         return false;
-    if (booleanData != static_cast<NiBooleanExtraData*>(object)->booleanData)
+    if (booleanData != static_cast<NiBooleanExtraData*>(pObject)->booleanData)
         return false;
     return true;
 }

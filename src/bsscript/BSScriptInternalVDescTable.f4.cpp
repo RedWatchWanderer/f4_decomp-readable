@@ -46,12 +46,12 @@ struct EntryTable {
 };
 
 // src: reasoned name (sizes and call pattern)
-EntryTable::EntryTable(uint16_t a, uint16_t b)
+EntryTable::EntryTable(uint16_t auiParamCount, uint16_t auiLocalsCount)
 {
     entries = 0;
-    b += a;
-    total = b;
-    head = a;
-    if (b)
-        entries = new Entry[b];
+    auiLocalsCount += auiParamCount;
+    total = auiLocalsCount;
+    head = auiParamCount;
+    if (auiLocalsCount)
+        entries = new Entry[auiLocalsCount];
 }

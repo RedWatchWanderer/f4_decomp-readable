@@ -309,10 +309,10 @@ public:
 	virtual void Unk00();
 };
 
-DamageEffect* DamageEffect_Instantiate(Actor* a_caster, MagicItem* a_target, EffectItem* a_effect)
+DamageEffect* DamageEffect_Instantiate(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect)
 {
 	AllocContext context(0x5C);
-	DamageEffect* effect = new DamageEffect(a_caster, a_target, a_effect, BSTSingletonImplicit_ActorValue_QInstance()->unkD8);
+	DamageEffect* effect = new DamageEffect(apCaster, apSpell, apEffect, BSTSingletonImplicit_ActorValue_QInstance()->unkD8);
 	context.Restore();
 	return effect;
 }

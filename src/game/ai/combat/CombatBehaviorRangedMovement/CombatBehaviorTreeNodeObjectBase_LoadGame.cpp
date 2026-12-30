@@ -65,8 +65,8 @@ public:
 
 // Pushes a new CombatBehaviorChangeResourcePriority and loads its state.  src: modding community (Buffout 4 PDB)
 template <>
-void CombatBehaviorTreeNodeObjectBase<CombatBehaviorChangeResourcePriority>::LoadGame(CombatBehaviorThread* thread, BGSLoadFormBuffer* buffer)
+void CombatBehaviorTreeNodeObjectBase<CombatBehaviorChangeResourcePriority>::LoadGame(CombatBehaviorThread* apThread, BGSLoadFormBuffer* apLoadGameBuffer)
 {
-    thread->stack.Allocate<CombatBehaviorChangeResourcePriority>();
-    thread->GetObject<CombatBehaviorChangeResourcePriority>()->LoadGame(buffer);
+    apThread->stack.Allocate<CombatBehaviorChangeResourcePriority>();
+    apThread->GetObject<CombatBehaviorChangeResourcePriority>()->LoadGame(apLoadGameBuffer);
 }

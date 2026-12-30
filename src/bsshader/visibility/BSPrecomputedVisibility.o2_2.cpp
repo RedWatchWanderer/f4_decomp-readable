@@ -109,13 +109,13 @@ namespace BSPrecomputedVisibility
 
     // Drops the cell's visibility data, if it has some, and notes that the cells changed.
     // src: PC_PDB_2019 0x1427af250
-    void MultiCellVisibilityData::RemoveCellVisibilityData(unsigned int auiCellID)
+    void MultiCellVisibilityData::RemoveCellVisibilityData(unsigned int aCellID)
     {
         unsigned int uiIndex = static_cast<unsigned int>(-1);
         const unsigned int uiCount = kCells.size;
         for (unsigned int i = 0; i < uiCount; ++i)
         {
-            if (kCells[i].uiCellID == auiCellID)
+            if (kCells[i].uiCellID == aCellID)
             {
                 uiIndex = i;
                 break;

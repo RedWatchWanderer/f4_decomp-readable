@@ -230,13 +230,13 @@ struct Object2
 };
 
 
-int NiSkinData_BoneVertData_Compare(Object* apArg1, Object2* apArg2)
+int NiSkinData_BoneVertData_Compare(Object* pv0, Object2* pv1)
 {
-    if (apArg1->m0 < apArg2->m0)
+    if (pv0->m0 < pv1->m0)
     {
         return -1;
     }
-    return (apArg1->m0 > apArg2->m0);
+    return (pv0->m0 > pv1->m0);
 }
 }   // namespace ns_NiSkinData_BoneVertData_Compare
 
@@ -853,12 +853,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
-void* NiSkinData_operator_new(size_t bytes)
+void* NiSkinData_operator_new(size_t blocksize)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, bytes, 16, true);
+    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, blocksize, 16, true);
 }
 }   // namespace ns_NiSkinData_operator_new
 

@@ -656,35 +656,35 @@ namespace hkpConstraintDataUtils
 
 // Returns the pivot of the constraint in the space of body B.
 // src: PC_PDB_2019 0x1417c0990
-const hkVector4f& hkpConstraintDataUtils::getPivotB(const hkpConstraintData* constraintData)
+const hkVector4f& hkpConstraintDataUtils::getPivotB(const hkpConstraintData* data)
 {
-    switch (constraintData->getType())
+    switch (data->getType())
     {
     case hkpConstraintData::CONSTRAINT_TYPE_BALLANDSOCKET:
-        return static_cast<const hkpBallAndSocketConstraintData*>(constraintData)->m_atoms.m_pivots.m_translationB;
+        return static_cast<const hkpBallAndSocketConstraintData*>(data)->m_atoms.m_pivots.m_translationB;
     case hkpConstraintData::CONSTRAINT_TYPE_HINGE:
-        return static_cast<const hkpHingeConstraintData*>(constraintData)->m_atoms.m_transforms.m_transformB.getTranslation();
+        return static_cast<const hkpHingeConstraintData*>(data)->m_atoms.m_transforms.m_transformB.getTranslation();
     case hkpConstraintData::CONSTRAINT_TYPE_LIMITEDHINGE:
-        return static_cast<const hkpLimitedHingeConstraintData*>(constraintData)->m_atoms.m_transforms.m_transformB.getTranslation();
+        return static_cast<const hkpLimitedHingeConstraintData*>(data)->m_atoms.m_transforms.m_transformB.getTranslation();
     case hkpConstraintData::CONSTRAINT_TYPE_PRISMATIC:
-        return static_cast<const hkpPrismaticConstraintData*>(constraintData)->m_atoms.m_transforms.m_transformB.getTranslation();
+        return static_cast<const hkpPrismaticConstraintData*>(data)->m_atoms.m_transforms.m_transformB.getTranslation();
     case hkpConstraintData::CONSTRAINT_TYPE_RAGDOLL:
-        return static_cast<const hkpRagdollConstraintData*>(constraintData)->m_atoms.m_transforms.m_transformB.getTranslation();
+        return static_cast<const hkpRagdollConstraintData*>(data)->m_atoms.m_transforms.m_transformB.getTranslation();
     case hkpConstraintData::CONSTRAINT_TYPE_STIFFSPRING:
-        return static_cast<const hkpStiffSpringConstraintData*>(constraintData)->m_atoms.m_pivots.m_translationB;
+        return static_cast<const hkpStiffSpringConstraintData*>(data)->m_atoms.m_pivots.m_translationB;
     case hkpConstraintData::CONSTRAINT_TYPE_WHEEL:
-        return static_cast<const hkpWheelConstraintData*>(constraintData)->m_atoms.m_suspensionBase.m_transformB.getTranslation();
+        return static_cast<const hkpWheelConstraintData*>(data)->m_atoms.m_suspensionBase.m_transformB.getTranslation();
     case hkpConstraintData::CONSTRAINT_TYPE_BREAKABLE:
     case hkpConstraintData::CONSTRAINT_TYPE_MALLEABLE:
-        return getPivotB(static_cast<const hkpWrappedConstraintData*>(constraintData)->getWrappedConstraintData());
+        return getPivotB(static_cast<const hkpWrappedConstraintData*>(data)->getWrappedConstraintData());
     case hkpConstraintData::CONSTRAINT_TYPE_POINTTOPLANE:
-        return static_cast<const hkpPointToPlaneConstraintData*>(constraintData)->m_atoms.m_transforms.m_transformB.getTranslation();
+        return static_cast<const hkpPointToPlaneConstraintData*>(data)->m_atoms.m_transforms.m_transformB.getTranslation();
     case hkpConstraintData::CONSTRAINT_TYPE_PULLEY:
-        return static_cast<const hkpPulleyConstraintData*>(constraintData)->m_atoms.m_translations.m_translationB;
+        return static_cast<const hkpPulleyConstraintData*>(data)->m_atoms.m_translations.m_translationB;
     case hkpConstraintData::CONSTRAINT_TYPE_FIXED:
-        return static_cast<const hkpFixedConstraintData*>(constraintData)->m_atoms.m_transforms.m_transformB.getTranslation();
+        return static_cast<const hkpFixedConstraintData*>(data)->m_atoms.m_transforms.m_transformB.getTranslation();
     case hkpConstraintData::CONSTRAINT_TYPE_DEFORMABLE_FIXED:
-        return static_cast<const hkpDeformableFixedConstraintData*>(constraintData)->m_atoms.m_transforms.m_transformB.getTranslation();
+        return static_cast<const hkpDeformableFixedConstraintData*>(data)->m_atoms.m_transforms.m_transformB.getTranslation();
     default:
         return g_vectorfConstants_2_m128_f32_0;
     }
@@ -2048,7 +2048,7 @@ struct hkpBallAndSocketConstraintData {
     char data[0x50];
 };
 
-hkpBallAndSocketConstraintData* hkpConstraintDataUtils_copyAtoms_hkpBallAndSocketConstraintData(SourceObject* source)
+hkpBallAndSocketConstraintData* hkpConstraintDataUtils_copyAtoms_hkpBallAndSocketConstraintData(SourceObject* constraintIn)
 {
     TlsBlock* tls = (TlsBlock*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Allocator* allocator = (Allocator*)tls->allocatorVtable;
@@ -2060,7 +2060,7 @@ hkpBallAndSocketConstraintData* hkpConstraintDataUtils_copyAtoms_hkpBallAndSocke
     else
         result = 0;
 
-    hkString_memCpy(result->data, source->data, 0x50);
+    hkString_memCpy(result->data, constraintIn->data, 0x50);
     return result;
 }
 }   // namespace ns_hkpConstraintDataUtils_copyAtoms_hkpBallAndSocketConstraintData
@@ -2092,7 +2092,7 @@ struct hkpFixedConstraintData {
     char data[0xc0];
 };
 
-hkpFixedConstraintData* hkpConstraintDataUtils_copyAtoms_hkpFixedConstraintData(Source* source)
+hkpFixedConstraintData* hkpConstraintDataUtils_copyAtoms_hkpFixedConstraintData(Source* constraintIn)
 {
     TlsContext* context = (TlsContext*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     void* raw = context->allocator->unk08(0xe0);
@@ -2103,7 +2103,7 @@ hkpFixedConstraintData* hkpConstraintDataUtils_copyAtoms_hkpFixedConstraintData(
     else
         result = 0;
 
-    hkString_memCpy(result->data, source->data, 0xc0);
+    hkString_memCpy(result->data, constraintIn->data, 0xc0);
     return result;
 }
 }   // namespace ns_hkpConstraintDataUtils_copyAtoms_hkpFixedConstraintData
@@ -2135,7 +2135,7 @@ struct hkpDeformableFixedConstraintData {
     char data[0x150];
 };
 
-hkpDeformableFixedConstraintData* hkpConstraintDataUtils_copyAtoms_hkpDeformableFixedConstraintData(Source* source)
+hkpDeformableFixedConstraintData* hkpConstraintDataUtils_copyAtoms_hkpDeformableFixedConstraintData(Source* constraintIn)
 {
     TlsBlock* tls = (TlsBlock*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     void* allocated = tls->allocator->unk08(0x170);
@@ -2146,7 +2146,7 @@ hkpDeformableFixedConstraintData* hkpConstraintDataUtils_copyAtoms_hkpDeformable
     else
         result = 0;
 
-    hkString_memCpy(result->data, source->data, 0x150);
+    hkString_memCpy(result->data, constraintIn->data, 0x150);
     return result;
 }
 }   // namespace ns_hkpConstraintDataUtils_copyAtoms_hkpDeformableFixedConstraintData
@@ -2178,7 +2178,7 @@ struct hkpHingeConstraintData {
     char data[0xc0];
 };
 
-hkpHingeConstraintData* hkpConstraintDataUtils_copyAtoms_hkpHingeConstraintData(Source* source)
+hkpHingeConstraintData* hkpConstraintDataUtils_copyAtoms_hkpHingeConstraintData(Source* constraintIn)
 {
     TlsContext* context = (TlsContext*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     void* raw = context->allocator->Allocate(0xe0);
@@ -2189,7 +2189,7 @@ hkpHingeConstraintData* hkpConstraintDataUtils_copyAtoms_hkpHingeConstraintData(
     else
         result = 0;
 
-    hkString_memCpy(result->data, source->data, 0xc0);
+    hkString_memCpy(result->data, constraintIn->data, 0xc0);
     return result;
 }
 }   // namespace ns_hkpConstraintDataUtils_copyAtoms_hkpHingeConstraintData
@@ -2221,7 +2221,7 @@ struct hkpStiffSpringConstraintData {
     char data[0x4c];
 };
 
-hkpStiffSpringConstraintData* hkpConstraintDataUtils_copyAtoms_hkpStiffSpringConstraintData(Source* source)
+hkpStiffSpringConstraintData* hkpConstraintDataUtils_copyAtoms_hkpStiffSpringConstraintData(Source* constraintIn)
 {
     TlsBlock* tls = (TlsBlock*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     void* mem = tls->allocator->unk08(0x70);
@@ -2232,7 +2232,7 @@ hkpStiffSpringConstraintData* hkpConstraintDataUtils_copyAtoms_hkpStiffSpringCon
     else
         result = 0;
 
-    hkString_memCpy(result->data, source->data, 0x4c);
+    hkString_memCpy(result->data, constraintIn->data, 0x4c);
     return result;
 }
 }   // namespace ns_hkpConstraintDataUtils_copyAtoms_hkpStiffSpringConstraintData
@@ -2264,7 +2264,7 @@ struct hkpWheelConstraintData {
     char data[0x150];
 };
 
-hkpWheelConstraintData* hkpConstraintDataUtils_copyAtoms_hkpWheelConstraintData(Source* source)
+hkpWheelConstraintData* hkpConstraintDataUtils_copyAtoms_hkpWheelConstraintData(Source* constraintIn)
 {
     TlsData* tls = (TlsData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     void* allocated = tls->allocator->unk08(0x190);
@@ -2275,7 +2275,7 @@ hkpWheelConstraintData* hkpConstraintDataUtils_copyAtoms_hkpWheelConstraintData(
     else
         result = 0;
 
-    hkString_memCpy(result->data, source->data, 0x150);
+    hkString_memCpy(result->data, constraintIn->data, 0x150);
     return result;
 }
 }   // namespace ns_hkpConstraintDataUtils_copyAtoms_hkpWheelConstraintData
@@ -2306,14 +2306,14 @@ struct Allocator {
     virtual void* unk08(uint32_t size);
 };
 
-void* hkpConstraintDataUtils_copyAtoms_hkpPointToPlaneConstraintData(void* source)
+void* hkpConstraintDataUtils_copyAtoms_hkpPointToPlaneConstraintData(void* constraintIn)
 {
     void* tls = TlsGetValue(hkMemoryRouter_s_memoryRouter);
     TlsSlotContainer* container = (TlsSlotContainer*)tls;
     Allocator* allocator = (Allocator*)container->slot58;
     void* block = allocator->unk08(0xc0);
     void* result = block ? hkpPointToPlaneConstraintData_ctor(block) : 0;
-    hkString_memCpy((char*)result + 0x20, (const void*)((char*)source + 0x20), 0xa0);
+    hkString_memCpy((char*)result + 0x20, (const void*)((char*)constraintIn + 0x20), 0xa0);
     return result;
 }
 }   // namespace ns_hkpConstraintDataUtils_copyAtoms_hkpPointToPlaneConstraintData
@@ -2339,7 +2339,7 @@ struct hkpPulleyConstraintData {
     char payload[0x70];
 };
 
-hkpPulleyConstraintData* hkpConstraintDataUtils_copyAtoms_hkpPulleyConstraintData(char* source)
+hkpPulleyConstraintData* hkpConstraintDataUtils_copyAtoms_hkpPulleyConstraintData(char* constraintIn)
 {
     TlsSlot* tls = static_cast<TlsSlot*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     Allocator* allocator = static_cast<Allocator*>(tls->allocator);
@@ -2352,7 +2352,7 @@ hkpPulleyConstraintData* hkpConstraintDataUtils_copyAtoms_hkpPulleyConstraintDat
     else
         node = 0;
 
-    hkString_memCpy(node->payload, source + 0x20, 0x70);
+    hkString_memCpy(node->payload, constraintIn + 0x20, 0x70);
     return node;
 }
 }   // namespace ns_hkpConstraintDataUtils_copyAtoms_hkpPulleyConstraintData
@@ -2384,7 +2384,7 @@ struct hkpRagdollLimitsData {
     char payload[0xd0];
 };
 
-hkpRagdollLimitsData* hkpConstraintDataUtils_copyAtoms_hkpRagdollLimitsData(SourceObject* source)
+hkpRagdollLimitsData* hkpConstraintDataUtils_copyAtoms_hkpRagdollLimitsData(SourceObject* constraintIn)
 {
     TlsSlot* tls = (TlsSlot*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     AllocatorVtbl* vtbl = tls->vtbl;
@@ -2398,7 +2398,7 @@ hkpRagdollLimitsData* hkpConstraintDataUtils_copyAtoms_hkpRagdollLimitsData(Sour
     if (mem == 0)
         result = 0;
 
-    hkString_memCpy(result->payload, source->payload, 0xd0);
+    hkString_memCpy(result->payload, constraintIn->payload, 0xd0);
     return result;
 }
 }   // namespace ns_hkpConstraintDataUtils_copyAtoms_hkpRagdollLimitsData
@@ -2425,7 +2425,7 @@ struct hkpLimitedHingeConstraintData {
     char data[0x108];
 };
 
-hkpLimitedHingeConstraintData* hkpConstraintDataUtils_copyAtoms_hkpLimitedHingeConstraintData(void* source)
+hkpLimitedHingeConstraintData* hkpConstraintDataUtils_copyAtoms_hkpLimitedHingeConstraintData(void* constraintIn)
 {
     TlsBlock* tls = (TlsBlock*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Allocator* allocator = (Allocator*)tls->unk58;
@@ -2437,7 +2437,7 @@ hkpLimitedHingeConstraintData* hkpConstraintDataUtils_copyAtoms_hkpLimitedHingeC
     else
         result = 0;
 
-    hkString_memCpy(result->data, (char*)source + 0x20, 0x108);
+    hkString_memCpy(result->data, (char*)constraintIn + 0x20, 0x108);
     return result;
 }
 }   // namespace ns_hkpConstraintDataUtils_copyAtoms_hkpLimitedHingeConstraintData
@@ -2478,7 +2478,7 @@ void* hkString_memCpy(void*, void*, int);
 hkpPointToPathConstraintData* hkpPointToPathConstraintData_ctor(void*);
 extern "C" __declspec(dllimport) Object* __stdcall TlsGetValue(int);
 
-hkpPointToPathConstraintData* hkpConstraintDataUtils_copyAtoms_hkpPointToPathConstraintData(Object3* apArg1)
+hkpPointToPathConstraintData* hkpConstraintDataUtils_copyAtoms_hkpPointToPathConstraintData(Object3* constraintIn)
 {
     Object* result = TlsGetValue(hkMemoryRouter_s_memoryRouter);
     void* result2 = result->m58->vf1(0xd0);
@@ -2492,7 +2492,7 @@ hkpPointToPathConstraintData* hkpConstraintDataUtils_copyAtoms_hkpPointToPathCon
     {
         value5 = 0;
     }
-    hkString_memCpy(&value5->m20, &apArg1->m20, 0x20);
+    hkString_memCpy(&value5->m20, &constraintIn->m20, 0x20);
     return value5;
 }
 }   // namespace ns_hkpConstraintDataUtils_copyAtoms_hkpPointToPathConstraintData
@@ -2532,7 +2532,7 @@ struct ThreadData {
 Object* hkpPrismaticConstraintData_ctor(void* allocation);
 void hkString_memCpy(void*,const void*,size_t);
 
-Object* hkpConstraintDataUtils_copyAtoms_hkpPrismaticConstraintData(Object* arg)
+Object* hkpConstraintDataUtils_copyAtoms_hkpPrismaticConstraintData(Object* constraintIn)
 {
     ThreadData* threadData = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     void* allocation = threadData->provider->unk08(0x120);
@@ -2543,7 +2543,7 @@ Object* hkpConstraintDataUtils_copyAtoms_hkpPrismaticConstraintData(Object* arg)
     else
         result = 0;
 
-    hkString_memCpy(&result->data, (const void*)&arg->data, 0xf8);
+    hkString_memCpy(&result->data, (const void*)&constraintIn->data, 0xf8);
     return result;
 }
 }   // namespace ns_hkpConstraintDataUtils_copyAtoms_hkpPrismaticConstraintData
@@ -2565,7 +2565,7 @@ struct TlsBlock {
     Allocator* allocator;
 };
 
-void* hkpConstraintDataUtils_copyAtoms_hkpRagdollConstraintData(void* source)
+void* hkpConstraintDataUtils_copyAtoms_hkpRagdollConstraintData(void* constraintIn)
 {
     TlsBlock* tls = (TlsBlock*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     void* raw = tls->allocator->unk08(0x1a0);
@@ -2576,7 +2576,7 @@ void* hkpConstraintDataUtils_copyAtoms_hkpRagdollConstraintData(void* source)
     else
         result = 0;
 
-    hkString_memCpy((char*)result + 0x20, (const void*)((char*)source + 0x20), 0x180);
+    hkString_memCpy((char*)result + 0x20, (const void*)((char*)constraintIn + 0x20), 0x180);
     return result;
 }
 }   // namespace ns_hkpConstraintDataUtils_copyAtoms_hkpRagdollConstraintData
@@ -2604,10 +2604,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkpBallAndSocketConstraintData_operator_new(unsigned long long value)
+void hkpBallAndSocketConstraintData_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkpBallAndSocketConstraintData_operator_new
 
@@ -2634,10 +2634,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkpDeformableFixedConstraintData_operator_new(unsigned long long value)
+void hkpDeformableFixedConstraintData_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkpDeformableFixedConstraintData_operator_new
 
@@ -2664,10 +2664,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkpFixedConstraintData_operator_new(unsigned long long value)
+void hkpFixedConstraintData_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkpFixedConstraintData_operator_new
 
@@ -2694,10 +2694,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkpHingeConstraintData_operator_new(unsigned long long value)
+void hkpHingeConstraintData_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkpHingeConstraintData_operator_new
 
@@ -2724,10 +2724,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkpHingeLimitsData_operator_new(unsigned long long value)
+void hkpHingeLimitsData_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkpHingeLimitsData_operator_new
 
@@ -2754,10 +2754,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkpLimitedHingeConstraintData_operator_new(unsigned long long value)
+void hkpLimitedHingeConstraintData_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkpLimitedHingeConstraintData_operator_new
 
@@ -2784,10 +2784,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkpPointToPathConstraintData_operator_new(unsigned long long value)
+void hkpPointToPathConstraintData_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkpPointToPathConstraintData_operator_new
 
@@ -2814,10 +2814,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkpPointToPlaneConstraintData_operator_new(unsigned long long value)
+void hkpPointToPlaneConstraintData_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkpPointToPlaneConstraintData_operator_new
 
@@ -2844,10 +2844,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkpPrismaticConstraintData_operator_new(unsigned long long value)
+void hkpPrismaticConstraintData_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkpPrismaticConstraintData_operator_new
 
@@ -2898,10 +2898,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkpRagdollConstraintData_operator_new(unsigned long long value)
+void hkpRagdollConstraintData_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkpRagdollConstraintData_operator_new
 
@@ -2928,10 +2928,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkpRagdollLimitsData_operator_new(unsigned long long value)
+void hkpRagdollLimitsData_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkpRagdollLimitsData_operator_new
 
@@ -2958,10 +2958,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkpStiffSpringConstraintData_operator_new(unsigned long long value)
+void hkpStiffSpringConstraintData_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkpStiffSpringConstraintData_operator_new
 
@@ -2988,10 +2988,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkpWheelConstraintData_operator_new(unsigned long long value)
+void hkpWheelConstraintData_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkpWheelConstraintData_operator_new
 

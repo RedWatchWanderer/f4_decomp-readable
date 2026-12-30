@@ -99,9 +99,9 @@ void NiMorphData::LoadBinary(NiStream& stream)
     stream.Read(&targetCount, sizeof(targetCount));
     stream.Read(&vertexCount, sizeof(vertexCount));
 
-    uint8_t relative;
-    stream.Read(&relative, sizeof(relative));
-    relativeTargets = relative == 1;
+    uint8_t bRelativeTargets;
+    stream.Read(&bRelativeTargets, sizeof(bRelativeTargets));
+    relativeTargets = bRelativeTargets == 1;
 
     targets = new MorphTarget[targetCount];
     for (unsigned int i = 0; i < targetCount; ++i)

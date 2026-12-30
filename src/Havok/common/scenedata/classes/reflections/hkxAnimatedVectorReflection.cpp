@@ -39,9 +39,9 @@ struct Object
 };
 
 
-void cleanupLoadedObjecthkxAnimatedVector(Object* apArg1)
+void cleanupLoadedObjecthkxAnimatedVector(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkxAnimatedVector
 

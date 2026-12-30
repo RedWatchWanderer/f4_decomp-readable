@@ -471,17 +471,17 @@ void AIProcess::UpdateKnockState(Actor& arActor)
     if (!knockState)
         return;
 
-    bool hasRagdoll = false;
+    bool hasRagdollFunc = false;
     AnimationGraph* graph = 0;
     if (arActor.graph.GetGraph(&graph))
-        BSAnimationGraphManager_ForEachAnimationGraph_HasRagdollFunctor(graph, &hasRagdoll);
+        BSAnimationGraphManager_ForEachAnimationGraph_HasRagdollFunctor(graph, &hasRagdollFunc);
     if (graph)
         graph->Release();
 
     switch (knockState)
     {
     case 5:
-        if (!hasRagdoll)
+        if (!hasRagdollFunc)
         {
             void* root = TESObjectREFR_Get3D(&arActor);
             const uint32_t parentIndex = 0x12;
@@ -518,10 +518,10 @@ void AIProcess::UpdateKnockState(Actor& arActor)
                 }
             }
 
-            bool constraintsUpdated = false;
+            bool updateRagdollConstraintsFunc = false;
             AnimationGraph* currentGraph = 0;
             if (arActor.graph.GetGraph(&currentGraph))
-                BSAnimationGraphManager_ForEachAnimationGraph_UpdateRagdollConstraints(currentGraph, &constraintsUpdated);
+                BSAnimationGraphManager_ForEachAnimationGraph_UpdateRagdollConstraints(currentGraph, &updateRagdollConstraintsFunc);
             if (currentGraph)
                 currentGraph->Release();
 
@@ -554,7 +554,7 @@ void AIProcess::UpdateKnockState(Actor& arActor)
 
     case 2:
     case 4:
-        if (!hasRagdoll)
+        if (!hasRagdollFunc)
         {
             AnimationData* animation = Actor_GetBodyPartData(&arActor);
             if (animation)

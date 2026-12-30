@@ -37,9 +37,9 @@ struct Object
 };
 
 
-void cleanupLoadedObjecthkbKeyframeBonesModifier(Object* apArg1)
+void cleanupLoadedObjecthkbKeyframeBonesModifier(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkbKeyframeBonesModifier
 
@@ -60,8 +60,8 @@ private:
 void* getVtablehkbKeyframeBonesModifier()
 {
     hkFinishLoadedObjectFlag flag = { 0 };
-    hkbKeyframeBonesModifier shape(flag);
-    return *(void**)&shape;
+    hkbKeyframeBonesModifier u(flag);
+    return *(void**)&u;
 }
 }   // namespace ns_getVtablehkbKeyframeBonesModifier
 

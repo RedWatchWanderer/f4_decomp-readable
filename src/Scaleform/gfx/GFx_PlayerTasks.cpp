@@ -71,10 +71,10 @@ struct LoadQueueEntryMT
 
 extern unsigned char Scaleform_GFx_LoadQueueEntryMT_vftable[];
 
-LoadQueueEntryMT* Scaleform_GFx_LoadQueueEntryMT_ctor(LoadQueueEntryMT* apArg1, void* apArg2, void* apArg3)
+LoadQueueEntryMT* Scaleform_GFx_LoadQueueEntryMT_ctor(LoadQueueEntryMT* apArg1, void* pqueueEntry, void* pmovieRoot)
 {
-    apArg1->m18 = apArg3;
-    apArg1->pQueueEntry = apArg2;
+    apArg1->m18 = pmovieRoot;
+    apArg1->pQueueEntry = pqueueEntry;
     apArg1->m0 = Scaleform_GFx_LoadQueueEntryMT_vftable;
     apArg1->m8 = 0;
     apArg1->m10 = 0;
@@ -882,16 +882,16 @@ int Scaleform_String_CompareNoCase_SF_String(const char* text, const char* suffi
 void Scaleform_String_Clear(void* context);
 void Scaleform_String_AppendString_char(void* context, const char* data, uint64_t length);
 
-void* Scaleform_GFx_GetUrlStrGfx(void* context, Holder* holder)
+void* Scaleform_GFx_GetUrlStrGfx(void* context, Holder* url)
 {
     Scaleform_String_ctor_SF_String_2(context);
-    String* first = (String*)((uintptr_t)holder->string & ~3ULL);
+    String* first = (String*)((uintptr_t)url->string & ~3ULL);
     if (StringLength(first) > 4)
     {
         if (Scaleform_String_CompareNoCase_SF_String((const char*)first + 8 + StringLength(first), str_swf) == 0)
         {
             Scaleform_String_Clear(context);
-            String* second = (String*)((uintptr_t)holder->string & ~3ULL);
+            String* second = (String*)((uintptr_t)url->string & ~3ULL);
             Scaleform_String_AppendString_char(context, second->data, StringLength(second) - 4);
             Scaleform_String_AppendString_char(context, str_gfx, -1);
         }

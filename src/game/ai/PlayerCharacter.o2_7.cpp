@@ -60,13 +60,13 @@ void SetMapMarkerHelper(uint32_t *arLocation,uint8_t *apSpace, uint8_t *arRefHan
     bool v6;
     uint32_t home_8;
     uint64_t home_10;
-    uint8_t *s38 [2];
+    uint8_t *spMapMarker [2];
 
-    s38[0] = (uint8_t *)0x0;
-    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(arRefHandleToSet,(uint8_t *)s38);
-    this_00 = s38[0];
+    spMapMarker[0] = (uint8_t *)0x0;
+    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(arRefHandleToSet,(uint8_t *)spMapMarker);
+    this_00 = spMapMarker[0];
     v6 = false;
-    if (s38[0] == (uint8_t *)0x0) {
+    if (spMapMarker[0] == (uint8_t *)0x0) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
         }
@@ -76,7 +76,7 @@ void SetMapMarkerHelper(uint32_t *arLocation,uint8_t *apSpace, uint8_t *arRefHan
             if (v3 != (uint8_t *)0x0) {
                 _InterlockedIncrement((long *)&*(int *)(v3 + 0x28));
                 this_00 = v3;
-                s38[0] = v3;
+                spMapMarker[0] = v3;
             }
         }
         createHandle = BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle((uint8_t *)(&home_10),this_00);
@@ -129,12 +129,12 @@ extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_ActorEquipManager;
 unsigned char TESObjectREFR_CanUnequipObject(unsigned __int64, Arg1*, unsigned __int64);
 void ActorEquipManager_UnequipObject(unsigned __int64, unsigned __int64, Arg1*, unsigned int, unsigned __int64, unsigned int, unsigned char, unsigned char, unsigned char, unsigned char, unsigned __int64);
 
-unsigned int PlayerCharacter_lambda_81847629_operator_call(Object* apThis, Arg1* apArg1)
+unsigned int PlayerCharacter_lambda_81847629_operator_call(Object* apThis, Arg1* arEquippedItem)
 {
-	unsigned char u102 = TESObjectREFR_CanUnequipObject(apThis->u0, apArg1, apArg1->u10);
+	unsigned char u102 = TESObjectREFR_CanUnequipObject(apThis->u0, arEquippedItem, arEquippedItem->u10);
 	if ((unsigned char)u102)
 	{
-	ActorEquipManager_UnequipObject(BSTSingletonSDMBase_pinstanceS_ActorEquipManager, apThis->u0, apArg1, 1, apArg1->u10, 0xffffffff, 1, 0, 1, 0, 0);
+	ActorEquipManager_UnequipObject(BSTSingletonSDMBase_pinstanceS_ActorEquipManager, apThis->u0, arEquippedItem, 1, arEquippedItem->u10, 0xffffffff, 1, 0, 1, 0, 0);
 	}
 	return 1;
 }
@@ -245,8 +245,8 @@ struct BGSSaveGameBuffer {
 void BGSSaveGameBuffer_SaveFormID_TESForm(BGSSaveGameBuffer* buffer, const TESForm* form, int32_t a3); // BGSSaveGameBuffer::SaveFormID
 void BGSSaveGameBuffer_ExpandBuffer(BGSSaveGameBuffer* buffer, uint32_t newSize);                // BGSSaveGameBuffer::ExpandBuffer
 
-int64_t PlayerCharacter_lambda_5584a889_operator_call(BGSSaveGameBuffer*** buffer, const TESForm** ownerFactionData, int16_t* ownerfactionData) {
-    BGSSaveGameBuffer_SaveFormID_TESForm(**buffer, *ownerFactionData, 0);
+int64_t PlayerCharacter_lambda_5584a889_operator_call(BGSSaveGameBuffer*** buffer, const TESForm** pfaction, int16_t* ownerfactionData) {
+    BGSSaveGameBuffer_SaveFormID_TESForm(**buffer, *pfaction, 0);
     for (int64_t i = 4; i != 0; --i) {
         BGSSaveGameBuffer* saveBuffer = **buffer;
         int16_t val = *ownerfactionData;
@@ -278,14 +278,14 @@ struct Cls {
     Buf** unk00;
 };
 
-extern "C" int PlayerCharacter_lambda_093ec977_operator_call(Cls* self, uint32_t* a, uint32_t* b)
+extern "C" int PlayerCharacter_lambda_093ec977_operator_call(Cls* self, uint32_t* uiinfoID, uint32_t* sayoncetimestampData)
 {
-    uint32_t edx = *a;
+    uint32_t edx = *uiinfoID;
     Buf* buf = *self->unk00;
     BGSSaveGameBuffer_SaveFormID(buf, edx, 0);
 
     Buf* buf2 = *self->unk00;
-    uint32_t ebp = *b;
+    uint32_t ebp = *sayoncetimestampData;
     uint32_t edi = buf2->unk14 + 4;
     if (edi > buf2->unk10) {
         BGSSaveGameBuffer_ExpandBuffer(buf2, edi);
@@ -294,7 +294,7 @@ extern "C" int PlayerCharacter_lambda_093ec977_operator_call(Cls* self, uint32_t
     buf2->unk14 = edi;
 
     Buf* buf3 = *self->unk00;
-    float xmm6 = *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(b) + 4);
+    float xmm6 = *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(sayoncetimestampData) + 4);
     uint32_t edi2 = buf3->unk14 + 4;
     if (edi2 > buf3->unk10) {
         BGSSaveGameBuffer_ExpandBuffer(buf3, edi2);
@@ -331,12 +331,12 @@ struct Entry
 void BGSSaveGameBuffer_SaveFormID(ByteWriter* writer, uint32_t key, uint32_t flag);
 void BGSSaveGameBuffer_ExpandBuffer(ByteWriter* writer, uint32_t newCapacity);
 
-int PlayerCharacter_lambda_4ea82291_operator_call(Saver** self, const uint32_t* key, const Entry* entry)
+int PlayerCharacter_lambda_4ea82291_operator_call(Saver** self, const uint32_t* uiinfoID, const Entry* sayoncetimestampData)
 {
-    BGSSaveGameBuffer_SaveFormID((*self)->writer, *key, 0);
+    BGSSaveGameBuffer_SaveFormID((*self)->writer, *uiinfoID, 0);
 
     ByteWriter* writer = (*self)->writer;
-    uint32_t id = entry->id;
+    uint32_t id = sayoncetimestampData->id;
     uint32_t newSize = writer->size + 4;
     if (newSize > writer->capacity)
         BGSSaveGameBuffer_ExpandBuffer(writer, newSize);
@@ -344,7 +344,7 @@ int PlayerCharacter_lambda_4ea82291_operator_call(Saver** self, const uint32_t* 
     writer->size = newSize;
 
     writer = (*self)->writer;
-    float value = entry->value;
+    float value = sayoncetimestampData->value;
     newSize = writer->size + 4;
     if (newSize > writer->capacity)
         BGSSaveGameBuffer_ExpandBuffer(writer, newSize);
@@ -646,9 +646,9 @@ struct Object4
     float m8; // +0x8
 };
 
-int PlayerCharacter_lambda_e76a39da_operator_call(Object3* apArg1, Object* apArg2)
+int PlayerCharacter_lambda_e76a39da_operator_call(Object3* apArg1, Object* apMuzzleFlash)
 {
-    Object2* value = apArg2->m20;
+    Object2* value = apMuzzleFlash->m20;
     if (value)
     {
         _InterlockedIncrement((long*)&value->m8);

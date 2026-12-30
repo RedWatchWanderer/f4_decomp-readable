@@ -557,19 +557,19 @@ static __forceinline Variable MakeBoolVar(bool v) {
     return res;
 }
 
-void CodeTasklet::CompleteFunctionCall(BSBitReader& reader)
+void CodeTasklet::CompleteFunctionCall(BSBitReader& arCallInstruction)
 {
     uint32_t bitOffset = static_cast<uint32_t>(
-        (reinterpret_cast<uint8_t*>(reader.curWord) - reinterpret_cast<uint8_t*>(instructionData)) * 8 + reader.bitPos);
+        (reinterpret_cast<uint8_t*>(arCallInstruction.curWord) - reinterpret_cast<uint8_t*>(instructionData)) * 8 + arCallInstruction.bitPos);
     if (bitOffset >= numInstructionBits) {
-        char buf[1024];
-        FormatError(stack, "Instruction pointer went beyond the end of the function after returning from a function call.", ErrorLogger::kError, buf, sizeof(buf));
-        errorLogger->PostError(buf, ErrorLogger::kError);
+        char serrorText[1024];
+        FormatError(stack, "Instruction pointer went beyond the end of the function after returning from a function call.", ErrorLogger::kError, serrorText, sizeof(serrorText));
+        errorLogger->PostError(serrorText, ErrorLogger::kError);
         return;
     }
 
-    int32_t op = static_cast<int32_t>(reader.ReadBits(6));
-    ByteCode::Argument dest;
+    int32_t op = static_cast<int32_t>(arCallInstruction.ReadBits(6));
+    ByteCode::Argument returnArg;
     uint64_t skipArgs = 0;
 
     bool hasRet = true;
@@ -577,38 +577,38 @@ void CodeTasklet::CompleteFunctionCall(BSBitReader& reader)
     case 0x17:
     case 0x18:
     case 0x19:
-        skipArgs = reader.Read(9);
-        ByteCode::Argument::SkipBitStream(reader, majorVer, minorVer);
+        skipArgs = arCallInstruction.Read(9);
+        ByteCode::Argument::SkipBitStream(arCallInstruction, majorVer, minorVer);
         if (op == 0x17 || op == 0x19) {
-            ByteCode::Argument::SkipBitStream(reader, majorVer, minorVer);
+            ByteCode::Argument::SkipBitStream(arCallInstruction, majorVer, minorVer);
         }
-        ByteCode::Argument::ReadBitStream(dest, reader, majorVer, minorVer);
+        ByteCode::Argument::ReadBitStream(returnArg, arCallInstruction, majorVer, minorVer);
         break;
     case 0x1c:
     case 0x1d:
-        ByteCode::Argument::SkipBitStream(reader, majorVer, minorVer);
-        ByteCode::Argument::SkipBitStream(reader, majorVer, minorVer);
+        ByteCode::Argument::SkipBitStream(arCallInstruction, majorVer, minorVer);
+        ByteCode::Argument::SkipBitStream(arCallInstruction, majorVer, minorVer);
         if (op == 0x1c) {
-            ByteCode::Argument::ReadBitStream(dest, reader, majorVer, minorVer);
+            ByteCode::Argument::ReadBitStream(returnArg, arCallInstruction, majorVer, minorVer);
         } else {
             hasRet = false;
             skipArgs = 1;
         }
         break;
     default: {
-        char buf[1024];
-        FormatError(stack, "Instruction pointer is invalid after returning from a function call.", ErrorLogger::kError, buf, sizeof(buf));
-        errorLogger->PostError(buf, ErrorLogger::kError);
+        char serrorText[1024];
+        FormatError(stack, "Instruction pointer is invalid after returning from a function call.", ErrorLogger::kError, serrorText, sizeof(serrorText));
+        errorLogger->PostError(serrorText, ErrorLogger::kError);
         break;
     }
     }
 
     if (hasRet) {
-        SetVariable(dest, Variable(*reinterpret_cast<const Variable*>(stack->returnValRaw)));
+        SetVariable(returnArg, Variable(*reinterpret_cast<const Variable*>(stack->returnValRaw)));
     }
 
     for (uint32_t i = 0; i < skipArgs; ++i) {
-        ByteCode::Argument::SkipBitStream(reader, majorVer, minorVer);
+        ByteCode::Argument::SkipBitStream(arCallInstruction, majorVer, minorVer);
     }
 }
 
@@ -808,29 +808,29 @@ static __forceinline Variable MakeIntVar(int32_t v) {
     return res;
 }
 
-void CodeTasklet::HandleIAdd(BSBitReader& reader)
+void CodeTasklet::HandleIAdd(BSBitReader& akArgStream)
 {
-    ByteCode::Argument dest;
-    ByteCode::Argument arg1;
-    ByteCode::Argument arg2;
+    ByteCode::Argument destArg;
+    ByteCode::Argument srcArg1;
+    ByteCode::Argument srcArg2;
 
     bool ok = true;
-    ok = ByteCode::Argument::ReadBitStream(dest, reader, majorVer, minorVer) && ok;
-    ok = ByteCode::Argument::ReadBitStream(arg1, reader, majorVer, minorVer) && ok;
-    ok = ByteCode::Argument::ReadBitStream(arg2, reader, majorVer, minorVer) && ok;
+    ok = ByteCode::Argument::ReadBitStream(destArg, akArgStream, majorVer, minorVer) && ok;
+    ok = ByteCode::Argument::ReadBitStream(srcArg1, akArgStream, majorVer, minorVer) && ok;
+    ok = ByteCode::Argument::ReadBitStream(srcArg2, akArgStream, majorVer, minorVer) && ok;
 
-    Variable var1;
-    Variable var2;
+    Variable ksource1;
+    Variable ksource2;
 
-    if (ok && ConvertArgument(arg1, var1) && ConvertArgument(arg2, var2)) {
-        if (TypeInfo(TypeInfo::kInt) == var1.varType && TypeInfo(TypeInfo::kInt) == var2.varType) {
-            int32_t a = var1.GetInt();
-            int32_t b = var2.GetInt();
-            SetVariable(dest, MakeIntVar(a + b));
+    if (ok && ConvertArgument(srcArg1, ksource1) && ConvertArgument(srcArg2, ksource2)) {
+        if (TypeInfo(TypeInfo::kInt) == ksource1.varType && TypeInfo(TypeInfo::kInt) == ksource2.varType) {
+            int32_t a = ksource1.GetInt();
+            int32_t b = ksource2.GetInt();
+            SetVariable(destArg, MakeIntVar(a + b));
         } else {
-            char buf[1024];
-            FormatError(stack, "Cannot do integer addition on non-integers", ErrorLogger::kError, buf, sizeof(buf));
-            errorLogger->PostError(buf, ErrorLogger::kError);
+            char serrorText[1024];
+            FormatError(stack, "Cannot do integer addition on non-integers", ErrorLogger::kError, serrorText, sizeof(serrorText));
+            errorLogger->PostError(serrorText, ErrorLogger::kError);
         }
     }
 }
@@ -1039,29 +1039,29 @@ static __forceinline Variable MakeFloatVar(float v) {
     return res;
 }
 
-void CodeTasklet::HandleFAdd(BSBitReader& reader)
+void CodeTasklet::HandleFAdd(BSBitReader& akArgStream)
 {
-    ByteCode::Argument dest;
-    ByteCode::Argument arg1;
-    ByteCode::Argument arg2;
+    ByteCode::Argument destArg;
+    ByteCode::Argument srcArg1;
+    ByteCode::Argument srcArg2;
 
     bool ok = true;
-    ok = ByteCode::Argument::ReadBitStream(dest, reader, majorVer, minorVer) && ok;
-    ok = ByteCode::Argument::ReadBitStream(arg1, reader, majorVer, minorVer) && ok;
-    ok = ByteCode::Argument::ReadBitStream(arg2, reader, majorVer, minorVer) && ok;
+    ok = ByteCode::Argument::ReadBitStream(destArg, akArgStream, majorVer, minorVer) && ok;
+    ok = ByteCode::Argument::ReadBitStream(srcArg1, akArgStream, majorVer, minorVer) && ok;
+    ok = ByteCode::Argument::ReadBitStream(srcArg2, akArgStream, majorVer, minorVer) && ok;
 
-    Variable var1;
-    Variable var2;
+    Variable ksource1;
+    Variable ksource2;
 
-    if (ok && ConvertArgument(arg1, var1) && ConvertArgument(arg2, var2)) {
-        if (TypeInfo(TypeInfo::kFloat) == var1.varType && TypeInfo(TypeInfo::kFloat) == var2.varType) {
-            float a = var1.GetFloat();
-            float b = var2.GetFloat();
-            SetVariable(dest, MakeFloatVar(a + b));
+    if (ok && ConvertArgument(srcArg1, ksource1) && ConvertArgument(srcArg2, ksource2)) {
+        if (TypeInfo(TypeInfo::kFloat) == ksource1.varType && TypeInfo(TypeInfo::kFloat) == ksource2.varType) {
+            float a = ksource1.GetFloat();
+            float b = ksource2.GetFloat();
+            SetVariable(destArg, MakeFloatVar(a + b));
         } else {
-            char buf[1024];
-            FormatError(stack, "Cannot do float addition on non-floats", ErrorLogger::kError, buf, sizeof(buf));
-            errorLogger->PostError(buf, ErrorLogger::kError);
+            char serrorText[1024];
+            FormatError(stack, "Cannot do float addition on non-floats", ErrorLogger::kError, serrorText, sizeof(serrorText));
+            errorLogger->PostError(serrorText, ErrorLogger::kError);
         }
     }
 }
@@ -1313,31 +1313,31 @@ private:
 };
 
 // src: reasoned name from "Cannot do integer subtraction on non-integers"
-void CodeTasklet::HandleIntegerSubtract(ByteCode::PackedInstructionStream* instructions)
+void CodeTasklet::HandleIntegerSubtract(ByteCode::PackedInstructionStream* akArgStream)
 {
-    ByteCode::BinaryOperands operands;
-    bool decoded = BSScript_ByteCode_Argument_ReadBitStream(&operands.destination, instructions, operandWidth, stringWidth) != 0;
-    decoded = BSScript_ByteCode_Argument_ReadBitStream(&operands.left, instructions, operandWidth, stringWidth) && decoded;
-    decoded = BSScript_ByteCode_Argument_ReadBitStream(&operands.right, instructions, operandWidth, stringWidth) && decoded;
+    ByteCode::BinaryOperands srcArg1;
+    bool decoded = BSScript_ByteCode_Argument_ReadBitStream(&srcArg1.destination, akArgStream, operandWidth, stringWidth) != 0;
+    decoded = BSScript_ByteCode_Argument_ReadBitStream(&srcArg1.left, akArgStream, operandWidth, stringWidth) && decoded;
+    decoded = BSScript_ByteCode_Argument_ReadBitStream(&srcArg1.right, akArgStream, operandWidth, stringWidth) && decoded;
 
-    Variable left;
-    Variable right;
-    if (decoded && BSScript_Internal_CodeTasklet_ConvertArgument(this, &operands.left, &left) &&
-        BSScript_Internal_CodeTasklet_ConvertArgument(this, &operands.right, &right)) {
-        if (TypeInfo(TypeInfo::Integer).bits == left.type.bits &&
-            TypeInfo(TypeInfo::Integer).bits == right.type.bits) {
-            int minuend = left.GetInt();
-            int subtrahend = right.GetInt();
+    Variable ksource1;
+    Variable ksource2;
+    if (decoded && BSScript_Internal_CodeTasklet_ConvertArgument(this, &srcArg1.left, &ksource1) &&
+        BSScript_Internal_CodeTasklet_ConvertArgument(this, &srcArg1.right, &ksource2)) {
+        if (TypeInfo(TypeInfo::Integer).bits == ksource1.type.bits &&
+            TypeInfo(TypeInfo::Integer).bits == ksource2.type.bits) {
+            int minuend = ksource1.GetInt();
+            int subtrahend = ksource2.GetInt();
             AssignmentCallbacks callbacks;
             Variable result(TypeInfo::Integer);
             result.SetInt(minuend - subtrahend);
-            BSScript_Internal_CodeTasklet_SetVariable_BSScriptInternalCodeTasklet(this, &operands.destination, &result, false, callbacks.resolve, callbacks.update, callbacks.filter);
+            BSScript_Internal_CodeTasklet_SetVariable_BSScriptInternalCodeTasklet(this, &srcArg1.destination, &result, false, callbacks.resolve, callbacks.update, callbacks.filter);
         } else {
-            char message[1024];
-            BSScript_FormatError_Stack(vm, "Cannot do integer subtraction on non-integers", 2, message,
-                sizeof(message));
+            char serrorText[1024];
+            BSScript_FormatError_Stack(vm, "Cannot do integer subtraction on non-integers", 2, serrorText,
+                sizeof(serrorText));
             ErrorLogger* errorLogger = logger;
-            CachedErrorMessageImpl<char*> error(message);
+            CachedErrorMessageImpl<char*> error(serrorText);
             BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(errorLogger, &error, Error);
         }
     }
@@ -1544,29 +1544,29 @@ static __forceinline Variable MakeFloatVar(float v) {
     return res;
 }
 
-void CodeTasklet::HandleFSubtract(BSBitReader& reader)
+void CodeTasklet::HandleFSubtract(BSBitReader& akArgStream)
 {
-    ByteCode::Argument dest;
-    ByteCode::Argument arg1;
-    ByteCode::Argument arg2;
+    ByteCode::Argument destArg;
+    ByteCode::Argument srcArg1;
+    ByteCode::Argument srcArg2;
 
     bool ok = true;
-    ok = ByteCode::Argument::ReadBitStream(dest, reader, majorVer, minorVer) && ok;
-    ok = ByteCode::Argument::ReadBitStream(arg1, reader, majorVer, minorVer) && ok;
-    ok = ByteCode::Argument::ReadBitStream(arg2, reader, majorVer, minorVer) && ok;
+    ok = ByteCode::Argument::ReadBitStream(destArg, akArgStream, majorVer, minorVer) && ok;
+    ok = ByteCode::Argument::ReadBitStream(srcArg1, akArgStream, majorVer, minorVer) && ok;
+    ok = ByteCode::Argument::ReadBitStream(srcArg2, akArgStream, majorVer, minorVer) && ok;
 
-    Variable var1;
-    Variable var2;
+    Variable ksource1;
+    Variable ksource2;
 
-    if (ok && ConvertArgument(arg1, var1) && ConvertArgument(arg2, var2)) {
-        if (TypeInfo(TypeInfo::kFloat) == var1.varType && TypeInfo(TypeInfo::kFloat) == var2.varType) {
-            float a = var1.GetFloat();
-            float b = var2.GetFloat();
-            SetVariable(dest, MakeFloatVar(a - b));
+    if (ok && ConvertArgument(srcArg1, ksource1) && ConvertArgument(srcArg2, ksource2)) {
+        if (TypeInfo(TypeInfo::kFloat) == ksource1.varType && TypeInfo(TypeInfo::kFloat) == ksource2.varType) {
+            float a = ksource1.GetFloat();
+            float b = ksource2.GetFloat();
+            SetVariable(destArg, MakeFloatVar(a - b));
         } else {
-            char buf[1024];
-            FormatError(stack, "Cannot do float subtraction on non-floats", ErrorLogger::kError, buf, sizeof(buf));
-            errorLogger->PostError(buf, ErrorLogger::kError);
+            char serrorText[1024];
+            FormatError(stack, "Cannot do float subtraction on non-floats", ErrorLogger::kError, serrorText, sizeof(serrorText));
+            errorLogger->PostError(serrorText, ErrorLogger::kError);
         }
     }
 }
@@ -1775,29 +1775,29 @@ static __forceinline Variable MakeIntVar(int32_t v) {
     return res;
 }
 
-void CodeTasklet::HandleIMultiply(BSBitReader& reader)
+void CodeTasklet::HandleIMultiply(BSBitReader& akArgStream)
 {
-    ByteCode::Argument dest;
-    ByteCode::Argument arg1;
-    ByteCode::Argument arg2;
+    ByteCode::Argument destArg;
+    ByteCode::Argument srcArg1;
+    ByteCode::Argument srcArg2;
 
     bool ok = true;
-    ok = ByteCode::Argument::ReadBitStream(dest, reader, majorVer, minorVer) && ok;
-    ok = ByteCode::Argument::ReadBitStream(arg1, reader, majorVer, minorVer) && ok;
-    ok = ByteCode::Argument::ReadBitStream(arg2, reader, majorVer, minorVer) && ok;
+    ok = ByteCode::Argument::ReadBitStream(destArg, akArgStream, majorVer, minorVer) && ok;
+    ok = ByteCode::Argument::ReadBitStream(srcArg1, akArgStream, majorVer, minorVer) && ok;
+    ok = ByteCode::Argument::ReadBitStream(srcArg2, akArgStream, majorVer, minorVer) && ok;
 
-    Variable var1;
-    Variable var2;
+    Variable ksource1;
+    Variable ksource2;
 
-    if (ok && ConvertArgument(arg1, var1) && ConvertArgument(arg2, var2)) {
-        if (TypeInfo(TypeInfo::kInt) == var1.varType && TypeInfo(TypeInfo::kInt) == var2.varType) {
-            int32_t a = var1.GetInt();
-            int32_t b = var2.GetInt();
-            SetVariable(dest, MakeIntVar(a * b));
+    if (ok && ConvertArgument(srcArg1, ksource1) && ConvertArgument(srcArg2, ksource2)) {
+        if (TypeInfo(TypeInfo::kInt) == ksource1.varType && TypeInfo(TypeInfo::kInt) == ksource2.varType) {
+            int32_t a = ksource1.GetInt();
+            int32_t b = ksource2.GetInt();
+            SetVariable(destArg, MakeIntVar(a * b));
         } else {
-            char buf[1024];
-            FormatError(stack, "Cannot do integer multiplication on non-integers", ErrorLogger::kError, buf, sizeof(buf));
-            errorLogger->PostError(buf, ErrorLogger::kError);
+            char serrorText[1024];
+            FormatError(stack, "Cannot do integer multiplication on non-integers", ErrorLogger::kError, serrorText, sizeof(serrorText));
+            errorLogger->PostError(serrorText, ErrorLogger::kError);
         }
     }
 }
@@ -2006,29 +2006,29 @@ static __forceinline Variable MakeFloatVar(float v) {
     return res;
 }
 
-void CodeTasklet::HandleFMultiply(BSBitReader& reader)
+void CodeTasklet::HandleFMultiply(BSBitReader& akArgStream)
 {
-    ByteCode::Argument dest;
-    ByteCode::Argument arg1;
-    ByteCode::Argument arg2;
+    ByteCode::Argument destArg;
+    ByteCode::Argument srcArg1;
+    ByteCode::Argument srcArg2;
 
     bool ok = true;
-    ok = ByteCode::Argument::ReadBitStream(dest, reader, majorVer, minorVer) && ok;
-    ok = ByteCode::Argument::ReadBitStream(arg1, reader, majorVer, minorVer) && ok;
-    ok = ByteCode::Argument::ReadBitStream(arg2, reader, majorVer, minorVer) && ok;
+    ok = ByteCode::Argument::ReadBitStream(destArg, akArgStream, majorVer, minorVer) && ok;
+    ok = ByteCode::Argument::ReadBitStream(srcArg1, akArgStream, majorVer, minorVer) && ok;
+    ok = ByteCode::Argument::ReadBitStream(srcArg2, akArgStream, majorVer, minorVer) && ok;
 
-    Variable var1;
-    Variable var2;
+    Variable ksource1;
+    Variable ksource2;
 
-    if (ok && ConvertArgument(arg1, var1) && ConvertArgument(arg2, var2)) {
-        if (TypeInfo(TypeInfo::kFloat) == var1.varType && TypeInfo(TypeInfo::kFloat) == var2.varType) {
-            float a = var1.GetFloat();
-            float b = var2.GetFloat();
-            SetVariable(dest, MakeFloatVar(a * b));
+    if (ok && ConvertArgument(srcArg1, ksource1) && ConvertArgument(srcArg2, ksource2)) {
+        if (TypeInfo(TypeInfo::kFloat) == ksource1.varType && TypeInfo(TypeInfo::kFloat) == ksource2.varType) {
+            float a = ksource1.GetFloat();
+            float b = ksource2.GetFloat();
+            SetVariable(destArg, MakeFloatVar(a * b));
         } else {
-            char buf[1024];
-            FormatError(stack, "Cannot do float multiplication on non-floats", ErrorLogger::kError, buf, sizeof(buf));
-            errorLogger->PostError(buf, ErrorLogger::kError);
+            char serrorText[1024];
+            FormatError(stack, "Cannot do float multiplication on non-floats", ErrorLogger::kError, serrorText, sizeof(serrorText));
+            errorLogger->PostError(serrorText, ErrorLogger::kError);
         }
     }
 }
@@ -2433,35 +2433,35 @@ static __forceinline Variable MakeFloatVar(float v) {
     return res;
 }
 
-void CodeTasklet::HandleFDivide(BSBitReader& reader)
+void CodeTasklet::HandleFDivide(BSBitReader& akArgStream)
 {
-    ByteCode::Argument dest;
-    ByteCode::Argument arg1;
-    ByteCode::Argument arg2;
+    ByteCode::Argument destArg;
+    ByteCode::Argument srcArg1;
+    ByteCode::Argument srcArg2;
 
     bool ok = true;
-    ok = ByteCode::Argument::ReadBitStream(dest, reader, majorVer, minorVer) && ok;
-    ok = ByteCode::Argument::ReadBitStream(arg1, reader, majorVer, minorVer) && ok;
-    ok = ByteCode::Argument::ReadBitStream(arg2, reader, majorVer, minorVer) && ok;
+    ok = ByteCode::Argument::ReadBitStream(destArg, akArgStream, majorVer, minorVer) && ok;
+    ok = ByteCode::Argument::ReadBitStream(srcArg1, akArgStream, majorVer, minorVer) && ok;
+    ok = ByteCode::Argument::ReadBitStream(srcArg2, akArgStream, majorVer, minorVer) && ok;
 
-    Variable var1;
-    Variable var2;
+    Variable ksource1;
+    Variable ksource2;
 
-    if (ok && ConvertArgument(arg1, var1) && ConvertArgument(arg2, var2)) {
-        if (TypeInfo(TypeInfo::kFloat) == var1.varType && TypeInfo(TypeInfo::kFloat) == var2.varType) {
-            float a = var1.GetFloat();
-            float b = var2.GetFloat();
+    if (ok && ConvertArgument(srcArg1, ksource1) && ConvertArgument(srcArg2, ksource2)) {
+        if (TypeInfo(TypeInfo::kFloat) == ksource1.varType && TypeInfo(TypeInfo::kFloat) == ksource2.varType) {
+            float a = ksource1.GetFloat();
+            float b = ksource2.GetFloat();
             if (!(abs_f(b) >= 0.0001f)) {
-                char buf[1024];
-                FormatError(stack, "Cannot divide by zero", ErrorLogger::kError, buf, sizeof(buf));
-                errorLogger->PostError(buf, ErrorLogger::kError);
+                char serrorText[1024];
+                FormatError(stack, "Cannot divide by zero", ErrorLogger::kError, serrorText, sizeof(serrorText));
+                errorLogger->PostError(serrorText, ErrorLogger::kError);
             } else {
-                SetVariable(dest, MakeFloatVar(a / b));
+                SetVariable(destArg, MakeFloatVar(a / b));
             }
         } else {
-            char buf[1024];
-            FormatError(stack, "Cannot do float division on non-floats", ErrorLogger::kError, buf, sizeof(buf));
-            errorLogger->PostError(buf, ErrorLogger::kError);
+            char serrorText[1024];
+            FormatError(stack, "Cannot do float division on non-floats", ErrorLogger::kError, serrorText, sizeof(serrorText));
+            errorLogger->PostError(serrorText, ErrorLogger::kError);
         }
     }
 }
@@ -2864,19 +2864,19 @@ static __forceinline Variable MakeBoolVar(bool v) {
     return res;
 }
 
-void CodeTasklet::HandleNot(BSBitReader& reader)
+void CodeTasklet::HandleNot(BSBitReader& akArgStream)
 {
-    ByteCode::Argument dest;
-    ByteCode::Argument arg1;
+    ByteCode::Argument destArg;
+    ByteCode::Argument srcArg;
 
     bool ok = true;
-    ok = ByteCode::Argument::ReadBitStream(dest, reader, majorVer, minorVer) && ok;
-    ok = ByteCode::Argument::ReadBitStream(arg1, reader, majorVer, minorVer) && ok;
+    ok = ByteCode::Argument::ReadBitStream(destArg, akArgStream, majorVer, minorVer) && ok;
+    ok = ByteCode::Argument::ReadBitStream(srcArg, akArgStream, majorVer, minorVer) && ok;
 
-    Variable var1;
+    Variable ksource;
 
-    if (ok && ConvertArgument(arg1, var1)) {
-        SetVariable(dest, MakeBoolVar(!IsTrue(var1)));
+    if (ok && ConvertArgument(srcArg, ksource)) {
+        SetVariable(destArg, MakeBoolVar(!IsTrue(ksource)));
     }
 }
 
@@ -3087,25 +3087,25 @@ static __forceinline Variable MakeIntVar(int32_t v) {
     return res;
 }
 
-void CodeTasklet::HandleINegate(BSBitReader& reader)
+void CodeTasklet::HandleINegate(BSBitReader& akArgStream)
 {
-    ByteCode::Argument dest;
-    ByteCode::Argument arg1;
+    ByteCode::Argument destArg;
+    ByteCode::Argument srcArg;
 
     bool ok = true;
-    ok = ByteCode::Argument::ReadBitStream(dest, reader, majorVer, minorVer) && ok;
-    ok = ByteCode::Argument::ReadBitStream(arg1, reader, majorVer, minorVer) && ok;
+    ok = ByteCode::Argument::ReadBitStream(destArg, akArgStream, majorVer, minorVer) && ok;
+    ok = ByteCode::Argument::ReadBitStream(srcArg, akArgStream, majorVer, minorVer) && ok;
 
-    Variable var1;
+    Variable ksource;
 
-    if (ok && ConvertArgument(arg1, var1)) {
-        if (TypeInfo(TypeInfo::kInt) != var1.varType) {
-            char buf[1024];
-            FormatError(stack, "Cannot do integer negation on a non-integer", ErrorLogger::kError, buf, sizeof(buf));
-            errorLogger->PostError(buf, ErrorLogger::kError);
+    if (ok && ConvertArgument(srcArg, ksource)) {
+        if (TypeInfo(TypeInfo::kInt) != ksource.varType) {
+            char serrorText[1024];
+            FormatError(stack, "Cannot do integer negation on a non-integer", ErrorLogger::kError, serrorText, sizeof(serrorText));
+            errorLogger->PostError(serrorText, ErrorLogger::kError);
         } else {
-            int32_t a = var1.GetInt();
-            SetVariable(dest, MakeIntVar(-a));
+            int32_t a = ksource.GetInt();
+            SetVariable(destArg, MakeIntVar(-a));
         }
     }
 }
@@ -3317,25 +3317,25 @@ static __forceinline Variable MakeFloatVar(float v) {
     return res;
 }
 
-void CodeTasklet::HandleFNegate(BSBitReader& reader)
+void CodeTasklet::HandleFNegate(BSBitReader& akArgStream)
 {
-    ByteCode::Argument dest;
-    ByteCode::Argument arg1;
+    ByteCode::Argument destArg;
+    ByteCode::Argument srcArg;
 
     bool ok = true;
-    ok = ByteCode::Argument::ReadBitStream(dest, reader, majorVer, minorVer) && ok;
-    ok = ByteCode::Argument::ReadBitStream(arg1, reader, majorVer, minorVer) && ok;
+    ok = ByteCode::Argument::ReadBitStream(destArg, akArgStream, majorVer, minorVer) && ok;
+    ok = ByteCode::Argument::ReadBitStream(srcArg, akArgStream, majorVer, minorVer) && ok;
 
-    Variable var1;
+    Variable ksource;
 
-    if (ok && ConvertArgument(arg1, var1)) {
-        if (TypeInfo(TypeInfo::kFloat) != var1.varType) {
-            char buf[1024];
-            FormatError(stack, "Cannot do float negation on a non-float", ErrorLogger::kError, buf, sizeof(buf));
-            errorLogger->PostError(buf, ErrorLogger::kError);
+    if (ok && ConvertArgument(srcArg, ksource)) {
+        if (TypeInfo(TypeInfo::kFloat) != ksource.varType) {
+            char serrorText[1024];
+            FormatError(stack, "Cannot do float negation on a non-float", ErrorLogger::kError, serrorText, sizeof(serrorText));
+            errorLogger->PostError(serrorText, ErrorLogger::kError);
         } else {
-            float a = var1.GetFloat();
-            SetVariable(dest, MakeFloatVar(-a));
+            float a = ksource.GetFloat();
+            SetVariable(destArg, MakeFloatVar(-a));
         }
     }
 }
@@ -3731,33 +3731,33 @@ static __forceinline Variable MakeBoolVar(bool v) {
     return res;
 }
 
-void CodeTasklet::HandleIs(BSBitReader& reader)
+void CodeTasklet::HandleIs(BSBitReader& akArgStream)
 {
-    ByteCode::Argument dest;
-    ByteCode::Argument arg1;
-    ByteCode::Argument arg2;
+    ByteCode::Argument destArg;
+    ByteCode::Argument srcArg;
+    ByteCode::Argument typeArg;
 
     bool ok = true;
-    ok = ByteCode::Argument::ReadBitStream(dest, reader, majorVer, minorVer) && ok;
-    ok = ByteCode::Argument::ReadBitStream(arg1, reader, majorVer, minorVer) && ok;
-    ok = ByteCode::Argument::ReadBitStream(arg2, reader, majorVer, minorVer) && ok;
+    ok = ByteCode::Argument::ReadBitStream(destArg, akArgStream, majorVer, minorVer) && ok;
+    ok = ByteCode::Argument::ReadBitStream(srcArg, akArgStream, majorVer, minorVer) && ok;
+    ok = ByteCode::Argument::ReadBitStream(typeArg, akArgStream, majorVer, minorVer) && ok;
 
     if (ok) {
         bool result = false;
-        Variable var1;
-        if (ConvertArgument(arg1, var1)) {
-            BSFixedString typeName;
-            arg2.GetTypeName(typeName);
-            TypeInfo targetType;
-            if (StringAsType(typeName, *vm, targetType)) {
-                result = VarIsType(targetType, var1);
+        Variable ksource;
+        if (ConvertArgument(srcArg, ksource)) {
+            BSFixedString stypeName;
+            typeArg.GetTypeName(stypeName);
+            TypeInfo kdestType;
+            if (StringAsType(stypeName, *vm, kdestType)) {
+                result = VarIsType(kdestType, ksource);
             } else {
-                char buf[1024];
-                FormatError(stack, "Type %s unknown, cannot do an is-check, returning false", ErrorLogger::kError, buf, sizeof(buf));
-                errorLogger->PostError(buf, ErrorLogger::kError);
+                char serrorText[1024];
+                FormatError(stack, "Type %s unknown, cannot do an is-check, returning false", ErrorLogger::kError, serrorText, sizeof(serrorText));
+                errorLogger->PostError(serrorText, ErrorLogger::kError);
             }
         }
-        SetVariable(dest, MakeBoolVar(result));
+        SetVariable(destArg, MakeBoolVar(result));
     }
 }
 
@@ -4025,10 +4025,10 @@ static inline bool IsNullComparable(const BSScript::Variable& kVar)
 // src: PC_PDB_2019 0x142772050
 void BSScript::Internal::CodeTasklet::HandleCompareEQ(BSBitReader& akArgStream)
 {
-    ScrapDest dest;
+    ScrapDest destArg;
     ScrapFrame vars;
 
-    bool bRead = (ByteCode::Argument::ReadBitStream(dest.arg, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) != 0);
+    bool bRead = (ByteCode::Argument::ReadBitStream(destArg.arg, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) != 0);
     bRead = (ByteCode::Argument::ReadBitStream(vars.srcArg1, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) != 0) && bRead;
     bRead = (ByteCode::Argument::ReadBitStream(vars.srcArg2, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) != 0) && bRead;
 
@@ -4049,7 +4049,7 @@ void BSScript::Internal::CodeTasklet::HandleCompareEQ(BSBitReader& akArgStream)
                     Variable kResult((TypeInfo(TypeInfo::kBool)));
                     if (kResult.VarType.GetRawType() == TypeInfo::kBool)
                         kResult.uiValue = bEqual ? 1 : 0;
-                    SetVariable(dest.arg, kResult, false, sf.t1, sf.t3, sf.t2);
+                    SetVariable(destArg.arg, kResult, false, sf.t1, sf.t3, sf.t2);
                     kResult.Cleanup();
                 }
                 sf.t1.Destroy();
@@ -4078,7 +4078,7 @@ void BSScript::Internal::CodeTasklet::HandleCompareEQ(BSBitReader& akArgStream)
                 Variable kResult((TypeInfo(TypeInfo::kBool)));
                 if (kResult.VarType.GetRawType() == TypeInfo::kBool)
                     kResult.uiValue = (iCmp == 0);
-                SetVariable(dest.arg, kResult, false, sf.t2, sf.t3, sf.t1);
+                SetVariable(destArg.arg, kResult, false, sf.t2, sf.t3, sf.t1);
                 kResult.Cleanup();
             }
             sf.t2.Destroy();
@@ -5299,14 +5299,14 @@ static __forceinline Variable MakeBoolVar(bool v) {
     return res;
 }
 
-void CodeTasklet::HandleJumpT(BSBitReader& reader)
+void CodeTasklet::HandleJumpT(BSBitReader& akArgStream)
 {
-    ByteCode::Argument arg;
-    bool ok = ByteCode::Argument::ReadBitStream(arg, reader, majorVer, minorVer);
-    uint64_t target = reader.ReadBits(jumpBits);
-    Variable var;
-    if (ok && ConvertArgument(arg, var) && IsTrue(var)) {
-        reader = BSBitReader(instructionData, target);
+    ByteCode::Argument srcArg;
+    bool ok = ByteCode::Argument::ReadBitStream(srcArg, akArgStream, majorVer, minorVer);
+    uint64_t target = akArgStream.ReadBits(jumpBits);
+    Variable ksource;
+    if (ok && ConvertArgument(srcArg, ksource) && IsTrue(ksource)) {
+        akArgStream = BSBitReader(instructionData, target);
     }
 }
 
@@ -5539,14 +5539,14 @@ static __forceinline Variable MakeBoolVar(bool v) {
     return res;
 }
 
-void CodeTasklet::HandleJumpF(BSBitReader& reader)
+void CodeTasklet::HandleJumpF(BSBitReader& akArgStream)
 {
-    ByteCode::Argument arg;
-    bool ok = ByteCode::Argument::ReadBitStream(arg, reader, majorVer, minorVer);
-    uint64_t target = reader.ReadBits(jumpBits);
-    Variable var;
-    if (ok && ConvertArgument(arg, var) && !IsTrue(var)) {
-        reader = BSBitReader(instructionData, target);
+    ByteCode::Argument srcArg;
+    bool ok = ByteCode::Argument::ReadBitStream(srcArg, akArgStream, majorVer, minorVer);
+    uint64_t target = akArgStream.ReadBits(jumpBits);
+    Variable ksource;
+    if (ok && ConvertArgument(srcArg, ksource) && !IsTrue(ksource)) {
+        akArgStream = BSBitReader(instructionData, target);
     }
 }
 
@@ -6043,36 +6043,36 @@ static __forceinline Variable MakeStringVar(const BSFixedString& s) {
     return res;
 }
 
-void CodeTasklet::HandleStrCat(BSBitReader& reader)
+void CodeTasklet::HandleStrCat(BSBitReader& akArgStream)
 {
-    ByteCode::Argument dest;
-    ByteCode::Argument arg1;
-    ByteCode::Argument arg2;
+    ByteCode::Argument destArg;
+    ByteCode::Argument srcArg1;
+    ByteCode::Argument srcArg2;
 
     bool ok = true;
-    ok = ByteCode::Argument::ReadBitStream(dest, reader, majorVer, minorVer) && ok;
-    ok = ByteCode::Argument::ReadBitStream(arg1, reader, majorVer, minorVer) && ok;
-    ok = ByteCode::Argument::ReadBitStream(arg2, reader, majorVer, minorVer) && ok;
+    ok = ByteCode::Argument::ReadBitStream(destArg, akArgStream, majorVer, minorVer) && ok;
+    ok = ByteCode::Argument::ReadBitStream(srcArg1, akArgStream, majorVer, minorVer) && ok;
+    ok = ByteCode::Argument::ReadBitStream(srcArg2, akArgStream, majorVer, minorVer) && ok;
 
-    Variable var1;
-    Variable var2;
+    Variable ksource1;
+    Variable ksource2;
 
-    if (ok && ConvertArgument(arg1, var1) && ConvertArgument(arg2, var2)) {
-        if (TypeInfo(TypeInfo::kString) == var1.varType && TypeInfo(TypeInfo::kString) == var2.varType) {
-            const BSFixedString& s1 = var1.AsStringReference();
-            const BSFixedString& s2 = var2.AsStringReference();
+    if (ok && ConvertArgument(srcArg1, ksource1) && ConvertArgument(srcArg2, ksource2)) {
+        if (TypeInfo(TypeInfo::kString) == ksource1.varType && TypeInfo(TypeInfo::kString) == ksource2.varType) {
+            const BSFixedString& s1 = ksource1.AsStringReference();
+            const BSFixedString& s2 = ksource2.AsStringReference();
             uint32_t len1 = s1.QLength();
             uint32_t len2 = s2.QLength();
-            MemoryManager::AutoScrapBuffer scrap(len1 + len2 + 1, 8);
-            char* buf = static_cast<char*>(scrap.buf);
-            strcpy_s(buf, len1 + 1, s1.QString());
-            strcpy_s(buf + len1, len2 + 1, s2.QString());
-            BSFixedString combined(buf);
-            SetVariable(dest, MakeStringVar(combined));
+            MemoryManager::AutoScrapBuffer tempString(len1 + len2 + 1, 8);
+            char* serrorText = static_cast<char*>(tempString.buf);
+            strcpy_s(serrorText, len1 + 1, s1.QString());
+            strcpy_s(serrorText + len1, len2 + 1, s2.QString());
+            BSFixedString sresult(serrorText);
+            SetVariable(destArg, MakeStringVar(sresult));
         } else {
-            char buf[1024];
-            FormatError(stack, "Cannot concatenate non-strings", ErrorLogger::kError, buf, sizeof(buf));
-            errorLogger->PostError(buf, ErrorLogger::kError);
+            char serrorText[1024];
+            FormatError(stack, "Cannot concatenate non-strings", ErrorLogger::kError, serrorText, sizeof(serrorText));
+            errorLogger->PostError(serrorText, ErrorLogger::kError);
         }
     }
 }
@@ -6975,39 +6975,39 @@ struct TaskletClosure {
 // Sets a script variable on a CodeTasklet with pre/transform/post hooks, state handling, and type validation.
 // src: PC_PDB_2019 0x142777850
 bool BSScript::Internal::CodeTasklet::SetVariable(
-    const ByteCode::Argument& arArg,
-    const Variable& arValue,
-    bool abFlag,
-    const BSTThreadScrapFunction<Variable*(Variable&)>& arTransformFunc,
+    const ByteCode::Argument& aDestArgument,
+    const Variable& aNewValue,
+    bool aAssignNoneOnMismatch,
+    const BSTThreadScrapFunction<Variable*(Variable&)>& aGetDestVar,
     const BSTThreadScrapFunction<void(Variable&)>& arPreFunc,
-    const BSTThreadScrapFunction<void(Variable&)>& arPostFunc)
+    const BSTThreadScrapFunction<void(Variable&)>& aUnlockFunc)
 {
-    Variable* pRawVar = 0;
-    bool bIsSelf = false;
-    bool bIsState = false;
+    Variable* ptarget = 0;
+    bool isSelf = false;
+    bool isState = false;
 
-    bool bSuccess = GetVarForArgument(arArg, bIsSelf, bIsState, pRawVar);
-    Variable* pVar = pRawVar;
-    Variable* pOrigVar = pRawVar;
+    bool bSuccess = GetVarForArgument(aDestArgument, isSelf, isState, ptarget);
+    Variable* pVar = ptarget;
+    Variable* pOrigVar = ptarget;
 
     const BSTThreadScrapFunction<void(Variable&)>& rPreFunc = arPreFunc;
     if (pVar && rPreFunc.HasTarget()) {
         rPreFunc(*pVar);
     }
 
-    if (bSuccess && pVar && arTransformFunc.HasTarget()) {
-        pVar = arTransformFunc(*pVar);
+    if (bSuccess && pVar && aGetDestVar.HasTarget()) {
+        pVar = aGetDestVar(*pVar);
         bSuccess = (pVar != 0);
     }
 
-    if (bIsSelf) {
+    if (isSelf) {
         pErrorLogger->PostError(BSScript_Internal_CachedErrorMessageImpl_lambda_87f131a2_vftable, TaskletClosure(this), ErrorLogger::kError);
         bSuccess = false;
-    } else if (bIsState) {
+    } else if (isState) {
         const BSTSmartPointer<Object>& rObj = pTopFrame->kSelf.AsObjectReference();
         if (rObj.pPointer) {
-            if (arValue.varType.GetRawType() == TypeInfo::kString) {
-                rObj.pPointer->currentState = arValue.AsStringReference();
+            if (aNewValue.varType.GetRawType() == TypeInfo::kString) {
+                rObj.pPointer->currentState = aNewValue.AsStringReference();
             } else {
                 pErrorLogger->PostError(BSScript_Internal_CachedErrorMessageImpl_lambda_82350808_vftable, TaskletClosure(this), ErrorLogger::kError);
                 bSuccess = false;
@@ -7017,18 +7017,18 @@ bool BSScript::Internal::CodeTasklet::SetVariable(
 
     if (bSuccess && pVar) {
         bool bSetToNone = false;
-        bSuccess = ValidateType(arArg, pVar->varType, arValue.varType, abFlag, bSetToNone);
+        bSuccess = ValidateType(aDestArgument, pVar->varType, aNewValue.varType, aAssignNoneOnMismatch, bSetToNone);
         if (bSuccess) {
-            if (bSetToNone || arValue.IsNone()) {
+            if (bSetToNone || aNewValue.IsNone()) {
                 pVar->SetToNone();
             } else {
-                pVar->Assign(arValue);
+                pVar->Assign(aNewValue);
             }
         }
     }
 
-    if (pOrigVar && arPostFunc.HasTarget()) {
-        arPostFunc(*pOrigVar);
+    if (pOrigVar && aUnlockFunc.HasTarget()) {
+        aUnlockFunc(*pOrigVar);
     }
 
     return bSuccess;
@@ -7985,11 +7985,11 @@ private:
     bool IsTrue(const Variable& var) const;
 };
 
-bool CodeTasklet::IsTrue(const Variable& var) const
+bool CodeTasklet::IsTrue(const Variable& aVariable) const
 {
     bool result = false;
-    if (var.varType.IsArray()) {
-        BSTSmartPointer<Array> arr(var.AsArrayReference());
+    if (aVariable.varType.IsArray()) {
+        BSTSmartPointer<Array> arr(aVariable.AsArrayReference());
         result = (arr.ptr != 0);
         if (result) {
             arr.ptr->elementsLock.Lock();
@@ -7997,32 +7997,32 @@ bool CodeTasklet::IsTrue(const Variable& var) const
             arr.ptr->elementsLock.Unlock();
         }
     } else {
-    switch (var.varType.GetRawType()) {
+    switch (aVariable.varType.GetRawType()) {
     case TypeInfo::kObject:
-        result = (var.AsObjectReference().ptr != 0);
+        result = (aVariable.AsObjectReference().ptr != 0);
         break;
     case TypeInfo::kStruct:
-        result = (var.AsStructReference().ptr != 0);
+        result = (aVariable.AsStructReference().ptr != 0);
         break;
     case TypeInfo::kString: {
-        const BSFixedString& str = var.AsStringReference();
+        const BSFixedString& str = aVariable.AsStringReference();
         result = (str != BSFixedString::QEmptyString());
         break;
     }
     case TypeInfo::kInt:
-        result = (var.GetInt() != 0);
+        result = (aVariable.GetInt() != 0);
         break;
     case TypeInfo::kFloat: {
-        float f = var.GetFloat();
+        float f = aVariable.GetFloat();
         result = (abs_f(f) >= 0.0001f);
         break;
     }
     case TypeInfo::kBool:
-        result = var.GetBool();
+        result = aVariable.GetBool();
         break;
     case TypeInfo::kVar: {
-        Variable inner = var.AsVar();
-        result = IsTrue(inner);
+        Variable internalVar = aVariable.AsVar();
+        result = IsTrue(internalVar);
         break;
     }
     default:
@@ -8398,7 +8398,7 @@ struct BooleanComparisonError
 	void BSScript_Internal_CachedErrorMessageImpl_lambda_a13136b0_GetErrorMsg(void* a_result);
 };
 
-void BooleanComparisonError::BSScript_Internal_CachedErrorMessageImpl_lambda_a13136b0_GetErrorMsg(void* a_result)
+void BooleanComparisonError::BSScript_Internal_CachedErrorMessageImpl_lambda_a13136b0_GetErrorMsg(void* arMessage)
 {
 	if (!(BSFixedString_QEmptyString_local_static_guard & 1))
 	{
@@ -8413,7 +8413,7 @@ void BooleanComparisonError::BSScript_Internal_CachedErrorMessageImpl_lambda_a13
 		BSScript_FormatError_Stack(m_owner->m_context->pStack, "Boolean values cannot be greater than another", 2, buffer, 1024);
 		m_name = buffer;
 	}
-	BSFixedString_operator_assign(a_result, &m_name);
+	BSFixedString_operator_assign(arMessage, &m_name);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_a13136b0_GetErrorMsg
 
@@ -8480,7 +8480,7 @@ class Destination;
 void BSScript_FormatError_Stack(MessageTable* table, const char* key, int unknown, char* buffer, uint32_t size);
 void BSFixedString_operator_assign(Destination* destination, const BSFixedString* text);
 
-void BSScript_Internal_CachedErrorMessageImpl_lambda_ab282576_GetErrorMsg(ErrorValue* value, Destination* destination)
+void BSScript_Internal_CachedErrorMessageImpl_lambda_ab282576_GetErrorMsg(ErrorValue* value, Destination* arMessage)
 {
     if (value->text == EmptyString())
     {
@@ -8489,7 +8489,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_ab282576_GetErrorMsg(ErrorV
                       sizeof(buffer));
         value->text = buffer;
     }
-    BSFixedString_operator_assign(destination, &value->text);
+    BSFixedString_operator_assign(arMessage, &value->text);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_ab282576_GetErrorMsg
 
@@ -8556,7 +8556,7 @@ class Destination;
 void BSScript_FormatError_Stack(MessageTable* table, const char* key, int unknown, char* buffer, uint32_t size);
 void BSFixedString_operator_assign(Destination* destination, const BSFixedString* text);
 
-void BSScript_Internal_CachedErrorMessageImpl_lambda_b33dd30f_GetErrorMsg(ErrorValue* value, Destination* destination)
+void BSScript_Internal_CachedErrorMessageImpl_lambda_b33dd30f_GetErrorMsg(ErrorValue* value, Destination* arMessage)
 {
     if (value->text == EmptyString())
     {
@@ -8565,7 +8565,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_b33dd30f_GetErrorMsg(ErrorV
                       sizeof(buffer));
         value->text = buffer;
     }
-    BSFixedString_operator_assign(destination, &value->text);
+    BSFixedString_operator_assign(arMessage, &value->text);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_b33dd30f_GetErrorMsg
 
@@ -8632,7 +8632,7 @@ class Destination;
 void BSScript_FormatError_Stack(MessageTable* table, const char* key, int unknown, char* buffer, uint32_t size);
 void BSFixedString_operator_assign(Destination* destination, const BSFixedString* text);
 
-void BSScript_Internal_CachedErrorMessageImpl_lambda_bd382ebe_GetErrorMsg(ErrorValue* value, Destination* destination)
+void BSScript_Internal_CachedErrorMessageImpl_lambda_bd382ebe_GetErrorMsg(ErrorValue* value, Destination* arMessage)
 {
     if (value->text == EmptyString())
     {
@@ -8641,7 +8641,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_bd382ebe_GetErrorMsg(ErrorV
                       sizeof(buffer));
         value->text = buffer;
     }
-    BSFixedString_operator_assign(destination, &value->text);
+    BSFixedString_operator_assign(arMessage, &value->text);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_bd382ebe_GetErrorMsg
 
@@ -8708,7 +8708,7 @@ class Destination;
 void BSScript_FormatError_Stack(MessageTable* table, const char* key, int unknown, char* buffer, uint32_t size);
 void BSFixedString_operator_assign(Destination* destination, const BSFixedString* text);
 
-void BSScript_Internal_CachedErrorMessageImpl_lambda_cb6ba699_GetErrorMsg(ErrorValue* value, Destination* destination)
+void BSScript_Internal_CachedErrorMessageImpl_lambda_cb6ba699_GetErrorMsg(ErrorValue* value, Destination* arMessage)
 {
     if (value->text == EmptyString())
     {
@@ -8717,7 +8717,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_cb6ba699_GetErrorMsg(ErrorV
                       sizeof(buffer));
         value->text = buffer;
     }
-    BSFixedString_operator_assign(destination, &value->text);
+    BSFixedString_operator_assign(arMessage, &value->text);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_cb6ba699_GetErrorMsg
 
@@ -8784,7 +8784,7 @@ class Destination;
 void BSScript_FormatError_Stack(MessageTable* table, const char* key, int unknown, char* buffer, uint32_t size);
 void BSFixedString_operator_assign(Destination* destination, const BSFixedString* text);
 
-void BSScript_Internal_CachedErrorMessageImpl_lambda_d81cd7ed_GetErrorMsg(ErrorValue* value, Destination* destination)
+void BSScript_Internal_CachedErrorMessageImpl_lambda_d81cd7ed_GetErrorMsg(ErrorValue* value, Destination* arMessage)
 {
     if (value->text == EmptyString())
     {
@@ -8793,7 +8793,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_d81cd7ed_GetErrorMsg(ErrorV
                       sizeof(buffer));
         value->text = buffer;
     }
-    BSFixedString_operator_assign(destination, &value->text);
+    BSFixedString_operator_assign(arMessage, &value->text);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_d81cd7ed_GetErrorMsg
 
@@ -8860,7 +8860,7 @@ class Destination;
 void BSScript_FormatError_Stack(MessageTable* table, const char* key, int unknown, char* buffer, uint32_t size);
 void BSFixedString_operator_assign(Destination* destination, const BSFixedString* text);
 
-void BSScript_Internal_CachedErrorMessageImpl_lambda_db105bbc_GetErrorMsg(ErrorValue* value, Destination* destination)
+void BSScript_Internal_CachedErrorMessageImpl_lambda_db105bbc_GetErrorMsg(ErrorValue* value, Destination* arMessage)
 {
     if (value->text == EmptyString())
     {
@@ -8869,7 +8869,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_db105bbc_GetErrorMsg(ErrorV
                       sizeof(buffer));
         value->text = buffer;
     }
-    BSFixedString_operator_assign(destination, &value->text);
+    BSFixedString_operator_assign(arMessage, &value->text);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_db105bbc_GetErrorMsg
 
@@ -8936,7 +8936,7 @@ class Destination;
 void BSScript_FormatError_Stack(MessageTable* table, const char* key, int unknown, char* buffer, uint32_t size);
 void BSFixedString_operator_assign(Destination* destination, const BSFixedString* text);
 
-void BSScript_Internal_CachedErrorMessageImpl_lambda_e13128af_GetErrorMsg(ErrorValue* value, Destination* destination)
+void BSScript_Internal_CachedErrorMessageImpl_lambda_e13128af_GetErrorMsg(ErrorValue* value, Destination* arMessage)
 {
     if (value->text == EmptyString())
     {
@@ -8945,7 +8945,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_e13128af_GetErrorMsg(ErrorV
                       sizeof(buffer));
         value->text = buffer;
     }
-    BSFixedString_operator_assign(destination, &value->text);
+    BSFixedString_operator_assign(arMessage, &value->text);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_e13128af_GetErrorMsg
 
@@ -9012,7 +9012,7 @@ class Destination;
 void BSScript_FormatError_Stack(MessageTable* table, const char* key, int unknown, char* buffer, uint32_t size);
 void BSFixedString_operator_assign(Destination* destination, const BSFixedString* text);
 
-void BSScript_Internal_CachedErrorMessageImpl_lambda_e24d17b2_GetErrorMsg(ErrorValue* value, Destination* destination)
+void BSScript_Internal_CachedErrorMessageImpl_lambda_e24d17b2_GetErrorMsg(ErrorValue* value, Destination* arMessage)
 {
     if (value->text == EmptyString())
     {
@@ -9021,7 +9021,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_e24d17b2_GetErrorMsg(ErrorV
                       sizeof(buffer));
         value->text = buffer;
     }
-    BSFixedString_operator_assign(destination, &value->text);
+    BSFixedString_operator_assign(arMessage, &value->text);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_e24d17b2_GetErrorMsg
 
@@ -9088,7 +9088,7 @@ class Destination;
 void BSScript_FormatError_Stack(MessageTable* table, const char* key, int unknown, char* buffer, uint32_t size);
 void BSFixedString_operator_assign(Destination* destination, const BSFixedString* text);
 
-void BSScript_Internal_CachedErrorMessageImpl_lambda_ea75c84e_GetErrorMsg(ErrorValue* value, Destination* destination)
+void BSScript_Internal_CachedErrorMessageImpl_lambda_ea75c84e_GetErrorMsg(ErrorValue* value, Destination* arMessage)
 {
     if (value->text == EmptyString())
     {
@@ -9097,7 +9097,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_ea75c84e_GetErrorMsg(ErrorV
                       sizeof(buffer));
         value->text = buffer;
     }
-    BSFixedString_operator_assign(destination, &value->text);
+    BSFixedString_operator_assign(arMessage, &value->text);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_ea75c84e_GetErrorMsg
 
@@ -9164,7 +9164,7 @@ class Destination;
 void BSScript_FormatError_Stack(MessageTable* table, const char* key, int unknown, char* buffer, uint32_t size);
 void BSFixedString_operator_assign(Destination* destination, const BSFixedString* text);
 
-void BSScript_Internal_CachedErrorMessageImpl_lambda_eaaf9a1e_GetErrorMsg(ErrorValue* value, Destination* destination)
+void BSScript_Internal_CachedErrorMessageImpl_lambda_eaaf9a1e_GetErrorMsg(ErrorValue* value, Destination* arMessage)
 {
     if (value->text == EmptyString())
     {
@@ -9173,7 +9173,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_eaaf9a1e_GetErrorMsg(ErrorV
                       sizeof(buffer));
         value->text = buffer;
     }
-    BSFixedString_operator_assign(destination, &value->text);
+    BSFixedString_operator_assign(arMessage, &value->text);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_eaaf9a1e_GetErrorMsg
 
@@ -9240,7 +9240,7 @@ class Destination;
 void BSScript_FormatError_Stack(MessageTable* table, const char* key, int unknown, char* buffer, uint32_t size);
 void BSFixedString_operator_assign(Destination* destination, const BSFixedString* text);
 
-void BSScript_Internal_CachedErrorMessageImpl_lambda_f264e7f2_GetErrorMsg(ErrorValue* value, Destination* destination)
+void BSScript_Internal_CachedErrorMessageImpl_lambda_f264e7f2_GetErrorMsg(ErrorValue* value, Destination* arMessage)
 {
     if (value->text == EmptyString())
     {
@@ -9249,7 +9249,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_f264e7f2_GetErrorMsg(ErrorV
                       sizeof(buffer));
         value->text = buffer;
     }
-    BSFixedString_operator_assign(destination, &value->text);
+    BSFixedString_operator_assign(arMessage, &value->text);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_f264e7f2_GetErrorMsg
 
@@ -9316,7 +9316,7 @@ class Destination;
 void BSScript_FormatError_Stack(MessageTable* table, const char* key, int unknown, char* buffer, uint32_t size);
 void BSFixedString_operator_assign(Destination* destination, const BSFixedString* text);
 
-void BSScript_Internal_CachedErrorMessageImpl_lambda_f2db2796_GetErrorMsg(ErrorValue* value, Destination* destination)
+void BSScript_Internal_CachedErrorMessageImpl_lambda_f2db2796_GetErrorMsg(ErrorValue* value, Destination* arMessage)
 {
     if (value->text == EmptyString())
     {
@@ -9325,7 +9325,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_f2db2796_GetErrorMsg(ErrorV
                       sizeof(buffer));
         value->text = buffer;
     }
-    BSFixedString_operator_assign(destination, &value->text);
+    BSFixedString_operator_assign(arMessage, &value->text);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_f2db2796_GetErrorMsg
 

@@ -148,8 +148,8 @@ private:
 };
 
 // src: PC_PDB_2019 0x1403640e0
-LoadTask::LoadTask(GeometryHandle&& entry, unsigned int cellID, const ExtraCombinedRefs* refs, IO_TASK_PRIORITY priority)
-    : ModelCollection(priority), combinedRefIDs(refs->combinedRefIDs), geometry(static_cast<GeometryHandle&&>(entry)),
+LoadTask::LoadTask(GeometryHandle&& amHandle, unsigned int cellID, const ExtraCombinedRefs* apExtra, IO_TASK_PRIORITY aePriority)
+    : ModelCollection(aePriority), combinedRefIDs(apExtra->combinedRefIDs), geometry(static_cast<GeometryHandle&&>(amHandle)),
       visibility(nullptr), loadContext(nullptr), loadedCount(0), cellID(cellID), requestIndex(-1) {}
 }
 }   // namespace ns_BGSCombinedCellGeometryDB_LoadTask_ctor_ExtraCombinedRefs

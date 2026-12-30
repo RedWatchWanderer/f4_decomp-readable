@@ -34,11 +34,11 @@
 namespace ns_FindTexturePathOffset {
 extern "C" __declspec(dllimport) int __cdecl _strnicmp(const char* s1, const char* s2, size_t n);
 
-extern "C" int FindTexturePathOffset(const char* path, bool flag)
+extern "C" int FindTexturePathOffset(const char* apPath, bool abStripTexture)
 {
-    const char* rbx = path;
-    if (path[1] == ':') {
-        rbx = path + 3;
+    const char* rbx = apPath;
+    if (apPath[1] == ':') {
+        rbx = apPath + 3;
     }
     if (*rbx == '\\') {
         ++rbx;
@@ -46,12 +46,12 @@ extern "C" int FindTexturePathOffset(const char* path, bool flag)
     if (_strnicmp(rbx, "data\\", 5) == 0) {
         rbx += 5;
     }
-    if (flag != 0) {
+    if (abStripTexture != 0) {
         if (_strnicmp(rbx, "textures\\", 9) == 0) {
             rbx += 9;
         }
     }
-    return static_cast<int>(rbx - path);
+    return static_cast<int>(rbx - apPath);
 }
 }   // namespace ns_FindTexturePathOffset
 
@@ -119,20 +119,20 @@ extern char str_empty;
 extern int (*imp_strcpy_s)(char* strDestination, size_t numberOfElements, const char* strSource);
 
 // src: PC_PDB_2019 0x141b5a110
-void ArchiveManager_Init(bool abUseArchives, const char* masterFilePath, const char* archiveList, uint64_t fileBufferSize)
+void ArchiveManager_Init(bool abUseArchives, const char* apMasterFilePath, const char* apArchiveList, uint64_t auiFileBufferSize)
 {
-    uint64_t size = fileBufferSize;
+    uint64_t size = auiFileBufferSize;
 
     ArchiveManager_bUseArchives = abUseArchives;
 
-    if (archiveList != 0)
+    if (apArchiveList != 0)
     {
-        size_t length = strlen(archiveList);
+        size_t length = strlen(apArchiveList);
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         void* buffer = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, length + 1, 0, false);
         ArchiveManager_sMasterArchiveList = buffer;
-        imp_strcpy_s((char*)buffer, length + 1, archiveList);
+        imp_strcpy_s((char*)buffer, length + 1, apArchiveList);
     }
     else
     {
@@ -143,8 +143,8 @@ void ArchiveManager_Init(bool abUseArchives, const char* masterFilePath, const c
         *(char*)buffer = 0;
     }
 
-    if (masterFilePath != 0)
-        imp_strcpy_s(&ArchiveManager_sMasterFilePath, 0x104, masterFilePath);
+    if (apMasterFilePath != 0)
+        imp_strcpy_s(&ArchiveManager_sMasterFilePath, 0x104, apMasterFilePath);
     else
         imp_strcpy_s(&ArchiveManager_sMasterFilePath, 0x104, &str_empty);
     ArchiveManager_uiArchiveFileBufferSizeS = size;
@@ -175,13 +175,13 @@ protected:
 extern bool  ArchiveManager_bInvalidateOlderFiles;
 extern char* ArchiveManager_sArchiveInvalidationFile;
 
-void ArchiveManager_SetInvalidation(bool a_flag, const char* a_string)
+void ArchiveManager_SetInvalidation(bool abInvalidate, const char* apInvalidationFile)
 {
-	ArchiveManager_bInvalidateOlderFiles = a_flag;
-	if (a_string) {
-		size_t length = strlen(a_string);
+	ArchiveManager_bInvalidateOlderFiles = abInvalidate;
+	if (apInvalidationFile) {
+		size_t length = strlen(apInvalidationFile);
 		ArchiveManager_sArchiveInvalidationFile = static_cast<char*>(MemoryManager::GetSingleton().Allocate(length + 1, 0, false));
-		strcpy_s(ArchiveManager_sArchiveInvalidationFile, length + 1, a_string);
+		strcpy_s(ArchiveManager_sArchiveInvalidationFile, length + 1, apInvalidationFile);
 	}
 }
 }   // namespace ns_ArchiveManager_SetInvalidation
@@ -255,18 +255,18 @@ Archive * ArchiveManager::OpenArchive(char const * apArchiveName, unsigned short
     uint32_t FVar1;
     uint8_t *v2;
     uint8_t *self;
-    char s228 [272];
-    char s118 [272];
+    char pnewPath [272];
+    char pnewPath2 [272];
 
-    if (((ArchiveManager_bUseArchives == '\0') || (strcpy_s(s228,0x104,a1), FileFinder_pFinder == (uint8_t *)0x0)) || (FVar1 = ((uint32_t)(((FileFinder *)(FileFinder_pFinder))->Exist((char const *)(a1), s228, 1, 0xffffffff))), FVar1 == 0)) {
+    if (((ArchiveManager_bUseArchives == '\0') || (strcpy_s(pnewPath,0x104,a1), FileFinder_pFinder == (uint8_t *)0x0)) || (FVar1 = ((uint32_t)(((FileFinder *)(FileFinder_pFinder))->Exist((char const *)(a1), pnewPath, 1, 0xffffffff))), FVar1 == 0)) {
         return (Archive *)((uint8_t *)0x0);
     }
-    strcpy_s(s118,0x104,s228);
+    strcpy_s(pnewPath2,0x104,pnewPath);
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
     }
     v2 = ((uint8_t *)(((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(0x260, 0, false)));
-    v2 = v2 != 0 ? (uint8_t *)Archive_ctor(v2,s118,0x40000,false,abInvalidateOtherArchives) : 0;
+    v2 = v2 != 0 ? (uint8_t *)Archive_ctor(v2,pnewPath2,0x40000,false,abInvalidateOtherArchives) : 0;
     if (v2 != (uint8_t *)0x0) {
         if ((v2[0x4c] != (uint8_t)0x0) && (((uint8_t)v2[0x238] & 1) == 0)) {
             if (ArchiveManager_pArchiveList == (uint8_t *)0x0) {
@@ -310,19 +310,19 @@ unsigned int FileFinder_Exist(unsigned __int64, unsigned __int64, void*, unsigne
 unsigned __int64 ArchiveManager_GetArchive(void*);
 unsigned char ArchiveManager_RemoveArchive(unsigned __int64);
 
-unsigned char ArchiveManager_CloseArchive(unsigned __int64 auiArg0)
+unsigned char ArchiveManager_CloseArchive(unsigned __int64 apArchiveName)
 {
-	Localm118 kLocalm118;
+	Localm118 pnewPath;
 	if (ArchiveManager_pArchiveList)
 	{
-	strcpy_s((char*)&kLocalm118, 0x104, (const char*)auiArg0);
+	strcpy_s((char*)&pnewPath, 0x104, (const char*)apArchiveName);
 	unsigned __int64 v0 = FileFinder_pFinder;
 	if (v0)
 	{
-	unsigned int exist = FileFinder_Exist(v0, auiArg0, &kLocalm118, 1, 0xffffffff);
+	unsigned int exist = FileFinder_Exist(v0, apArchiveName, &pnewPath, 1, 0xffffffff);
 	if ((unsigned int)exist)
 	{
-	unsigned __int64 archive = ArchiveManager_GetArchive(&kLocalm118);
+	unsigned __int64 archive = ArchiveManager_GetArchive(&pnewPath);
 	unsigned char removeArchive = ArchiveManager_RemoveArchive(archive);
 	return (unsigned char)removeArchive;
 	}
@@ -550,9 +550,9 @@ extern Slot* ArchiveManager_spMasterArchives[];     // two tables of 9 slots; th
 
 void* Archive_GetFileEntryForFile(Slot* slot) throw();
 
-void* ArchiveManager_GetFileEntryForFile(int index)
+void* ArchiveManager_GetFileEntryForFile(int aeArchiveTypeIndex)
 {
-    int64_t i = index;
+    int64_t i = aeArchiveTypeIndex;
     Slot** table = ArchiveManager_spMasterArchives;
     Slot** entry = &table[i];
     if (*entry == 0)
@@ -651,11 +651,11 @@ class BSHash;
 extern "C" void BSHash_ctor(void* self, void* a, uint32_t b);
 extern "C" int BSHash_WildCardCompare(void* self, void* a);
 
-extern "C" bool ArchiveManager_WildCardMatch(void* a, BSHash* b)
+extern "C" bool ArchiveManager_WildCardMatch(void* apSearchName, BSHash* apHash)
 {
-    uint8_t local[8];
-    BSHash_ctor(local, a, 0);
-    return BSHash_WildCardCompare(b, local) == 0;
+    uint8_t hash[8];
+    BSHash_ctor(hash, apSearchName, 0);
+    return BSHash_WildCardCompare(apHash, hash) == 0;
 }
 }   // namespace ns_ArchiveManager_WildCardMatch
 
@@ -908,7 +908,7 @@ namespace ns_Archive_FindNewerAndInvalidate {
 struct Hash{unsigned __int64 value;int Compare(unsigned __int64 b)const{if(value<b)return -1;if(value>b)return 1;return 0;}};struct List{Hash** data;void* p8;unsigned count;bool Has(const unsigned __int64& h)const{for(unsigned i=0;i<count;++i)if(data[i]->Compare(h)==0)return true;return false;}};extern List* ArchiveManager_pInvalidateDirectoryHashes;extern List* ArchiveManager_pInvalidateFileNameHashes;extern char str_Data[],str_empty_3[],str_empty[];extern unsigned char ArchiveManager_sMasterFilePath;
 struct Sub{unsigned __int64 hash;unsigned f8,flags;void Clear(){flags&=0x80000000u;}};struct Entry{unsigned __int64 hash;unsigned count;Sub* subs;};struct Archive{
 void* p0;void* p8;void* p10;void* p18;void* p20;void* p28;void* p30;void* p38;void* p40;void* p48;void* p50;void* p58;void* p60;void* p68;void* p70;void* p78;void* p80;void* p88;void* p90;void* p98;void* pa0;void* pa8;void* pb0;void* pb8;void* pc0;void* pc8;void* pd0;void* pd8;void* pe0;void* pe8;void* pf0;void* pf8;void* p100;void* p108;void* p110;void* p118;void* p120;void* p128;void* p130;void* p138;void* p140;void* p148;void* p150;void* p158;void* p160;void* p168;void* p170;void* p178;void* p180;void* p188;void* p190;void* p198;void* p1a0;void* p1a8;void* p1b0;void* p1b8;void* p1c0;unsigned f1c8,flags,count,f1d4;void* p1d8;void* p1e0;Entry* entries;bool Flag1()const{return(flags&1)!=0;}bool Flag2()const{return(flags>>1)&1;}const char* Archive_GetDirectoryString(size_t);const char* Archive_GetFileString(size_t,size_t);void Archive_PlatformGetLastWriteTime(unsigned __int64*);unsigned Archive_InvalidateOlderFilesByPath(void*,const char*,unsigned __int64*);size_t Archive_FindNewerAndInvalidate();};
-size_t Archive::Archive_FindNewerAndInvalidate(){size_t result=0;if(Flag1()&&Flag2()){for(size_t i=0;i<count;++i){Entry* e=entries+i;if(ArchiveManager_pInvalidateDirectoryHashes&&ArchiveManager_pInvalidateDirectoryHashes->Has(e->hash)){for(unsigned k=0;k<e->count;++k)e->subs[k].Clear();result+=e->count;continue;}char path[260];strcpy_s(path,260,str_Data);strcat_s(path,260,Archive_GetDirectoryString(i));if(_access(path,0)!=-1){for(unsigned j=0;j<e->count;++j){Sub* sub=e->subs+j;if(ArchiveManager_pInvalidateFileNameHashes&&ArchiveManager_pInvalidateFileNameHashes->Has(sub->hash)){sub->Clear();++result;continue;}char full[260];strcpy_s(full,260,path);strcat_s(full,260,str_empty_3);strcat_s(full,260,Archive_GetFileString(i,j));if(_access(full,0)!=-1){sub->Clear();++result;}}}}}else{unsigned __int64 hash;Archive_PlatformGetLastWriteTime(&hash);result=Archive_InvalidateOlderFilesByPath(&ArchiveManager_sMasterFilePath,str_empty,&hash);}return result;}
+size_t Archive::Archive_FindNewerAndInvalidate(){size_t result=0;if(Flag1()&&Flag2()){for(size_t i=0;i<count;++i){Entry* e=entries+i;if(ArchiveManager_pInvalidateDirectoryHashes&&ArchiveManager_pInvalidateDirectoryHashes->Has(e->hash)){for(unsigned k=0;k<e->count;++k)e->subs[k].Clear();result+=e->count;continue;}char pdirectoryName[260];strcpy_s(pdirectoryName,260,str_Data);strcat_s(pdirectoryName,260,Archive_GetDirectoryString(i));if(_access(pdirectoryName,0)!=-1){for(unsigned j=0;j<e->count;++j){Sub* sub=e->subs+j;if(ArchiveManager_pInvalidateFileNameHashes&&ArchiveManager_pInvalidateFileNameHashes->Has(sub->hash)){sub->Clear();++result;continue;}char pfileName[260];strcpy_s(pfileName,260,pdirectoryName);strcat_s(pfileName,260,str_empty_3);strcat_s(pfileName,260,Archive_GetFileString(i,j));if(_access(pfileName,0)!=-1){sub->Clear();++result;}}}}}else{unsigned __int64 LastWriteTime;Archive_PlatformGetLastWriteTime(&LastWriteTime);result=Archive_InvalidateOlderFilesByPath(&ArchiveManager_sMasterFilePath,str_empty,&LastWriteTime);}return result;}
 }   // namespace ns_Archive_FindNewerAndInvalidate
 
 // @f4 0x141b5d680
@@ -923,14 +923,14 @@ struct Arg3
 unsigned char Archive_FindDirectory(unsigned __int64, unsigned __int64, Arg3*, unsigned __int64);
 unsigned char Archive_FindFileInDirectory(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned char);
 
-unsigned char Archive_FindFile(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, Arg3* apArg3, unsigned __int64 auiArg4, unsigned __int64 auiArg5)
+unsigned char Archive_FindFile(unsigned __int64 auiArg0, unsigned __int64 arDirectoryHash, unsigned __int64 arFileNameHash, Arg3* aruiDirectoryIndex, unsigned __int64 aruiFileIndex, unsigned __int64 apFileName)
 {
-	unsigned char directory = Archive_FindDirectory(auiArg0, auiArg1, apArg3, auiArg5);
+	unsigned char directory = Archive_FindDirectory(auiArg0, arDirectoryHash, aruiDirectoryIndex, apFileName);
 	unsigned __int64 v0;
 	v0 = directory;
 	if ((unsigned char)directory)
 	{
-	unsigned char fileInDirectory = Archive_FindFileInDirectory(auiArg0, apArg3->u0, auiArg2, auiArg4, auiArg5, 0);
+	unsigned char fileInDirectory = Archive_FindFileInDirectory(auiArg0, aruiDirectoryIndex->u0, arFileNameHash, aruiFileIndex, apFileName, 0);
 	if ((unsigned char)fileInDirectory)
 	{
 	return 1;
@@ -1076,14 +1076,14 @@ unsigned int field234;
 unsigned flags238;
  BSHash* GetHash(size_t i){return &entries[i].key;}const char* Archive_GetDirectoryString(size_t);bool Archive_FindDirectory(BSHash*,size_t*,const char*);
 };
-bool Archive::Archive_FindDirectory(BSHash* key,size_t* out,const char* path){
+bool Archive::Archive_FindDirectory(BSHash* arDirectoryHash,size_t* aruiDirectoryIndex,const char* apFileName){
  if(flags238&1)return false;
  bool result=false;
  size_t index=cached;
- if(index<count){if(key->Compare(GetHash(index))==0){*out=index;result=true;}}
+ if(index<count){if(arDirectoryHash->Compare(GetHash(index))==0){*aruiDirectoryIndex=index;result=true;}}
  if(!result){status=-1;if(count){size_t lower=0;size_t upper=count;size_t middle=0;size_t step=1;int comparison=0;
- while(step){step=(upper-lower)>>1;middle=lower+step;comparison=key->Compare(GetHash(middle));if(comparison>0)lower=middle;else if(comparison<0)upper=middle;else break;}
- if(comparison==0){*out=middle;cached=middle;result=true;if(path&&ArchiveManager_bCheckRuntimeCollisions&&(flags1cc&1)){char buffer[260];_splitpath_s(path,0,0,buffer,260,0,0,0,0);const char* name=Archive_GetDirectoryString(middle);if(_stricmp(name,buffer))result=false;}}
+ while(step){step=(upper-lower)>>1;middle=lower+step;comparison=arDirectoryHash->Compare(GetHash(middle));if(comparison>0)lower=middle;else if(comparison<0)upper=middle;else break;}
+ if(comparison==0){*aruiDirectoryIndex=middle;cached=middle;result=true;if(apFileName&&ArchiveManager_bCheckRuntimeCollisions&&(flags1cc&1)){char pdirectoryName[260];_splitpath_s(apFileName,0,0,pdirectoryName,260,0,0,0,0);const char* name=Archive_GetDirectoryString(middle);if(_stricmp(name,pdirectoryName))result=false;}}
  }}return result;
 }
 }   // namespace ns_Archive_FindDirectory
@@ -1131,20 +1131,20 @@ struct Archive {
   const char *Archive_GetFileString(ArchiveIndex, ArchiveIndex) const;
     bool FindFileInDirectory(ArchiveIndex folderIndex, const BSHash &name, ArchiveIndex &result, const char *path, bool includeBoth);
 };
-bool Archive::FindFileInDirectory(ArchiveIndex folderIndex,
-                   const BSHash &name, ArchiveIndex &result,
-                   const char *path, bool includeBoth) {
+bool Archive::FindFileInDirectory(ArchiveIndex auiDirectoryIndex,
+                   const BSHash &arFileNameHash, ArchiveIndex &aruiFileIndex,
+                   const char *apFileName, bool abSkipSecondaryArchiveCheck) {
   if (cArchiveFlags & 1)
     return false;
   bool found = false;
-  BSDirectoryEntry &folder = pDirectories[folderIndex];
+  BSDirectoryEntry &folder = pDirectories[auiDirectoryIndex];
   ArchiveIndex index = lastFile;
   if (index < folder.uiFiles) {
     const ArchiveFile &file = folder.pFiles[index];
-    if (file.available(cArchiveFlags, includeBoth) &&
-        name.compare(file.name) == 0) {
-      if (!Archive_CheckInvalidateFile(&file, path)) {
-        result = index;
+    if (file.available(cArchiveFlags, abSkipSecondaryArchiveCheck) &&
+        arFileNameHash.compare(file.name) == 0) {
+      if (!Archive_CheckInvalidateFile(&file, apFileName)) {
+        aruiFileIndex = index;
         found = true;
         goto done;
       }
@@ -1161,7 +1161,7 @@ bool Archive::FindFileInDirectory(ArchiveIndex folderIndex,
         half = (high - low) / 2;
         index = low + half;
         entry = &folder.pFiles[index];
-        order = name.compare(entry->name);
+        order = arFileNameHash.compare(entry->name);
         if (order < 0)
           high = index;
         else if (order > 0)
@@ -1170,15 +1170,15 @@ bool Archive::FindFileInDirectory(ArchiveIndex folderIndex,
           break;
       } while (half);
       const ArchiveFile &file = *entry;
-      if (!order && file.available(cArchiveFlags, includeBoth) &&
-          !Archive_CheckInvalidateFile(&file, path)) {
-        result = index;
+      if (!order && file.available(cArchiveFlags, abSkipSecondaryArchiveCheck) &&
+          !Archive_CheckInvalidateFile(&file, apFileName)) {
+        aruiFileIndex = index;
         found = true;
         lastFile = index;
-        if (path && ArchiveManager_bCheckRuntimeCollisions && hasNames()) {
-          char baseName[_MAX_PATH];
-          _splitpath_s(path, 0, 0, 0, 0, baseName, sizeof(baseName), 0, 0);
-          if (_stricmp(Archive_GetFileString(folderIndex, index), baseName))
+        if (apFileName && ArchiveManager_bCheckRuntimeCollisions && hasNames()) {
+          char pfileName[_MAX_PATH];
+          _splitpath_s(apFileName, 0, 0, 0, 0, pfileName, sizeof(pfileName), 0, 0);
+          if (_stricmp(Archive_GetFileString(auiDirectoryIndex, index), pfileName))
             found = false;
         }
       }
@@ -1257,17 +1257,17 @@ struct Archive {
 };
 
 ArchiveFile* Archive::CreateArchiveFile(
-    const ArchiveEntryInfo* entry,
-    void* extraContext,
-    void* pathOrName) {
-    if (entry && entry->IsAltStorage() == IsAltStorage() && entry->dataSize != 0) {
-        if (HasCompressedFlag() == entry->IsCompressed()) {
+    const ArchiveEntryInfo* apFileEntry,
+    void* auiBufferSize,
+    void* apFileName) {
+    if (apFileEntry && apFileEntry->IsAltStorage() == IsAltStorage() && apFileEntry->dataSize != 0) {
+        if (HasCompressedFlag() == apFileEntry->IsCompressed()) {
             if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
             void* mem = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x1C0, 0, false);
             if (mem) {
-                return ArchiveFile_ctor(mem, pathOrName, this, entry->dataSize, entry->packedSize, extraContext);
+                return ArchiveFile_ctor(mem, apFileName, this, apFileEntry->dataSize, apFileEntry->packedSize, auiBufferSize);
             }
         } else {
             if (MemoryManager_Instance_uiinitFence != 2) {
@@ -1275,7 +1275,7 @@ ArchiveFile* Archive::CreateArchiveFile(
             }
             void* mem = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x1F0, 0, false);
             if (mem) {
-                return CompressedArchiveFile_ctor(mem, pathOrName, this, entry->dataSize, entry->packedSize, extraContext);
+                return CompressedArchiveFile_ctor(mem, apFileName, this, apFileEntry->dataSize, apFileEntry->packedSize, auiBufferSize);
             }
         }
     }
@@ -1402,11 +1402,11 @@ bool Archive::FindDirectory(BSHash& arDirectoryHash, unsigned __int64& ariDirect
 
 BSFileEntry* Archive::GetFileEntryForFile(BSHash& arDirectoryHash, BSHash& arFileNameHash, const char* apFileName)
 {
-	unsigned __int64 idirectoryIndex = 0;
-	unsigned __int64 ifileIndex = 0;
-	if (FindDirectory(arDirectoryHash, idirectoryIndex, apFileName) &&
-		FindFileInDirectory(idirectoryIndex, arFileNameHash, ifileIndex, apFileName, true))
-		return &pDirectories[idirectoryIndex].m_pFiles[ifileIndex];
+	unsigned __int64 uidirectoryIndex = 0;
+	unsigned __int64 uifileIndex = 0;
+	if (FindDirectory(arDirectoryHash, uidirectoryIndex, apFileName) &&
+		FindFileInDirectory(uidirectoryIndex, arFileNameHash, uifileIndex, apFileName, true))
+		return &pDirectories[uidirectoryIndex].m_pFiles[uifileIndex];
 	return 0;
 }
 }   // namespace ns_Archive_GetFileEntryForFile
@@ -1458,7 +1458,7 @@ __declspec(noalias) bool Archive_FindFileInDirectory(__int64, __int64, __int64, 
 
 struct U_lframe { __int64 q[2]; U_lframe() {} }; bool Archive_InvalidateFile(__int64 self, __int64 arDirectoryHash, __int64 arFileNameHash, __int64 a3)
 {
-    U_lframe lframe;
+    U_lframe uidirectoryIndex;
     __int64 v1003;
     __int64 v1004;
     unsigned int v1005;
@@ -1479,20 +1479,20 @@ struct U_lframe { __int64 q[2]; U_lframe() {} }; bool Archive_InvalidateFile(__i
     unsigned char v1046;
     __int64 t13;
     v1003 = (__int64)((__int64)(arFileNameHash));
-    v1004 = (__int64)((__int64)&lframe);
+    v1004 = (__int64)((__int64)&uidirectoryIndex);
     v1005 = (unsigned int)((unsigned int)0);
     v1006 = (__int64)((__int64)(self));
     directory = (unsigned char)Archive_FindDirectory((__int64)((__int64)(self)), (__int64)((__int64)(arDirectoryHash)), (__int64)(v1004), (int)((int)(v1005)));
     if (directory != (unsigned char)0) {
         v1020 = (__int64)(v1003);
-        v1021 = (__int64)(*(__int64*)((char*)((__int64)&lframe)));
-        v1022 = (__int64)((__int64)&lframe + (__int64)8);
+        v1021 = (__int64)(*(__int64*)((char*)((__int64)&uidirectoryIndex)));
+        v1022 = (__int64)((__int64)&uidirectoryIndex + (__int64)8);
         v1023 = (__int64)(v1006);
         v1024 = (__int64)(v1021);
         fileInDirectory = (unsigned char)Archive_FindFileInDirectory((__int64)(v1023), (__int64)(v1024), (__int64)(v1020), (__int64)(v1022), (__int64)((__int64)0), (unsigned char)((unsigned char)0));
         if (fileInDirectory != (unsigned char)0) {
             v1038 = (__int64)(*(__int64*)((char*)(v1006) + 488));
-            v1039 = (__int64)(*(__int64*)((char*)((__int64)&lframe) + 8));
+            v1039 = (__int64)(*(__int64*)((char*)((__int64)&uidirectoryIndex) + 8));
             t13 = (__int64)(v1021 << (int)1);
             v1040 = (__int64)(v1021 + t13);
             v1041 = (__int64)(v1039 << (unsigned char)4);
@@ -1667,9 +1667,9 @@ struct Archive {
   char *GetFileString(size_t folder, size_t file);
 };
 // src: New Vegas Archive::GetFileString and archive lookup callers
-char *Archive::GetFileString(size_t folder, size_t file) {
+char *Archive::GetFileString(size_t aiDirectoryIndex, size_t aiFileIndex) {
   if (flags & 0x20)
-    return name + offsets[folder][file];
+    return name + offsets[aiDirectoryIndex][aiFileIndex];
   if (hasNames()) {
     if (name) {
       operator_delete_array(name);
@@ -1680,17 +1680,17 @@ char *Archive::GetFileString(size_t folder, size_t file) {
     unsigned index = 0;
     name = static_cast<char *>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 256, 0, false));
     if (checkRetain(archiveFlags.bits.indexed, ArchiveManager_iRetainFilenameOffsetTable)) {
-      methods->seek(this, fileNames + offsets[folder][file], NiFile_ms_iSeekSet);
+      methods->seek(this, fileNames + offsets[aiDirectoryIndex][aiFileIndex], NiFile_ms_iSeekSet);
       read(name[index]);
       while (name[index])
         read(name[++index]);
       return name;
     } else {
       methods->seek(this, fileNames, NiFile_ms_iSeekSet);
-      for (unsigned i = 0; i < folder; ++i)
+      for (unsigned i = 0; i < aiDirectoryIndex; ++i)
         for (unsigned j = 0; j < folders[i].uiFiles; ++j)
           skipName();
-      for (unsigned j = 0; j < file; ++j)
+      for (unsigned j = 0; j < aiFileIndex; ++j)
         skipName();
       read(name[index]);
       while (name[index])
@@ -1730,7 +1730,7 @@ public:
     char* GetFileNameForFileEntry(uint64_t entry);
 };
 
-char* Archive::GetFileNameForFileEntry(uint64_t entry)
+char* Archive::GetFileNameForFileEntry(uint64_t apFileEntry)
 {
     uint32_t count = chunkCount;
     uint64_t index;
@@ -1738,14 +1738,14 @@ char* Archive::GetFileNameForFileEntry(uint64_t entry)
     for (uint64_t i = 0; i < count; ++i) {
         BSDirectoryEntry& chunk = chunks[i];
         uint64_t b = chunk.pFiles;
-        if (entry >= b && entry < b + (uint64_t)chunk.uiFiles * 16) {
+        if (apFileEntry >= b && apFileEntry < b + (uint64_t)chunk.uiFiles * 16) {
             index = i;
             break;
         }
     }
     if (index != 0xFFFFFFFF) {
         BSDirectoryEntry& chunk = chunks[index];
-        return GetFileString(index, (uint32_t)((entry - chunk.pFiles) >> 4));
+        return GetFileString(index, (uint32_t)((apFileEntry - chunk.pFiles) >> 4));
     }
     return 0;
 }
@@ -1780,22 +1780,22 @@ struct Archive
     bool Archive_CheckInvalidateFile(BSFileEntry* entry, const char* name);
 };
 
-bool Archive::Archive_CheckInvalidateFile(BSFileEntry* entry, const char* name)
+bool Archive::Archive_CheckInvalidateFile(BSFileEntry* apFile, const char* apFileName)
 {
-    char path[0x104];
-    if (ArchiveManager_bInvalidateOlderFiles && !entry->IsChecked())
+    char pfilename[0x104];
+    if (ArchiveManager_bInvalidateOlderFiles && !apFile->IsChecked())
     {
-        if (name)
+        if (apFileName)
         {
-            strcpy_s(path, 0x104, "Data\\");
-            strcat_s(path, 0x104, name);
-            if (_access(path, 0) != -1)
+            strcpy_s(pfilename, 0x104, "Data\\");
+            strcat_s(pfilename, 0x104, apFileName);
+            if (_access(pfilename, 0) != -1)
             {
-                entry->SetOffset(0);
+                apFile->SetOffset(0);
                 return true;
             }
         }
-        entry->SetChecked(true);
+        apFile->SetChecked(true);
     }
     return false;
 }
@@ -1864,7 +1864,7 @@ void Archive_DeleteDirectoryStringArray(ResourceBufferOwner* owner)
 // @f4 0x141b5e690
 namespace ns_Archive_DeleteFilenameStringArray {
 extern int MemoryManager_Instance_uiinitFence;struct Allocator{void MemoryManager_UpdateInitState(int*);void MemoryManager_Deallocate(void*,bool);};extern Allocator MemoryManager_Instance_cbuffer;static void Free(void* p){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.MemoryManager_Deallocate(p,false);}struct Archive{void* p0;void* p8;void* p10;void* p18;void* p20;void* p28;void* p30;void* p38;void* p40;void* p48;void* p50;void* p58;void* p60;void* p68;void* p70;void* p78;void* p80;void* p88;void* p90;void* p98;void* pa0;void* pa8;void* pb0;void* pb8;void* pc0;void* pc8;void* pd0;void* pd8;void* pe0;void* pe8;void* pf0;void* pf8;void* p100;void* p108;void* p110;void* p118;void* p120;void* p128;void* p130;void* p138;void* p140;void* p148;void* p150;void* p158;void* p160;void* p168;void* p170;void* p178;void* p180;void* p188;void* p190;void* p198;void* p1a0;void* p1a8;void* p1b0;void* p1b8;void* p1c0;void* p1c8;unsigned count,f1d4;void* p1d8;void* p1e0;void* p1e8;void* p1f0;void* p1f8;void* p200;void* p208;void* p210;void* p218;void* p220;void* p228;void* p230;unsigned char flags;void* p240;void* p248;void* memory;void** entries;void DeleteFilenameStringArray(bool);};
-void Archive::DeleteFilenameStringArray(bool keep){if(!(flags&4)){if(memory)Free(memory);memory=0;if(entries&&!keep){for(unsigned i=0;i<count;++i)Free(entries[i]);Free(entries);entries=0;}}flags&=~32;}
+void Archive::DeleteFilenameStringArray(bool abPreserveOffsets){if(!(flags&4)){if(memory)Free(memory);memory=0;if(entries&&!abPreserveOffsets){for(unsigned i=0;i<count;++i)Free(entries[i]);Free(entries);entries=0;}}flags&=~32;}
 }   // namespace ns_Archive_DeleteFilenameStringArray
 
 // @f4 0x141b5e7e0
@@ -1987,9 +1987,9 @@ public:
 };
 
 // src: reasoned; vtable slot 7 with the value and a count of 1. Name unknown.
-void* ArchiveFile_Seek(ArchiveFile* stream, void* value)
+void* ArchiveFile_Seek(ArchiveFile* stream, void* aiOffset)
 {
-    return stream->Slot07(value, 1);
+    return stream->Slot07(aiOffset, 1);
 }
 }   // namespace ns_ArchiveFile_Seek
 
@@ -2056,30 +2056,30 @@ bool NiFile_Flush(ArchiveFile* file);  // refills the read buffer
 // src: RTTI (slot 7 of ArchiveFile's vtable) and a reasoned name (the file seek). Moves the position to offset from
 // the start (mode 0), the current position (1) or the end (2), clamped to the file, moves the buffer cursor by the
 // same distance and refills the buffer when the cursor leaves it.
-void Seek(ArchiveFile* file, int64_t offset, int mode)
+void Seek(ArchiveFile* file, int64_t aiOffset, int aiSeekFlags)
 {
     uint64_t oldPosition = file->position;
-    switch (mode) {
+    switch (aiSeekFlags) {
     case 1:
-        file->position = oldPosition + offset;
+        file->position = oldPosition + aiOffset;
         if (file->position > file->size) {
             file->position = file->size;
         }
         break;
     case 2:
-        if (offset < 0) {
-            offset = -offset;
+        if (aiOffset < 0) {
+            aiOffset = -aiOffset;
         }
-        if ((uint64_t)offset > file->size) {
-            offset = file->size;
+        if ((uint64_t)aiOffset > file->size) {
+            aiOffset = file->size;
         }
-        file->position = file->size - offset;
+        file->position = file->size - aiOffset;
         break;
     default:
-        if ((uint64_t)offset > file->size) {
-            offset = file->size;
+        if ((uint64_t)aiOffset > file->size) {
+            aiOffset = file->size;
         }
-        file->position = offset;
+        file->position = aiOffset;
         break;
     }
     file->bufferOffset += file->position - oldPosition;
@@ -2123,10 +2123,10 @@ extern "C" {
     };
 }
 
-void ArchiveFile_RdNoSwap(void* self) {
-    VTable* vtable = *(VTable**)self;
-    uint64_t result = vtable->func_0x28(self);
-    uint64_t* field_ptr = (uint64_t*)((uint8_t*)self + 8);
+void ArchiveFile_RdNoSwap(void* apThis) {
+    VTable* vtable = *(VTable**)apThis;
+    uint64_t result = vtable->func_0x28(apThis);
+    uint64_t* field_ptr = (uint64_t*)((uint8_t*)apThis + 8);
     *field_ptr += result;
 }
 }   // namespace ns_ArchiveFile_RdNoSwap
@@ -2271,10 +2271,10 @@ struct ArchiveFile {
 };
 
 // src: Fallout 3 and New Vegas ArchiveFile
-size_t ArchiveFile::ReadFromArchive(void *buffer, size_t count,
-                                    __int64 offset) {
+size_t ArchiveFile::ReadFromArchive(void *apReadBuffer, size_t auiByteCount,
+                                    __int64 aiOffset) {
   size_t additional = 0, bytesRead = 0;
-  size_t pos = entryStart + position + offset;
+  size_t pos = entryStart + position + aiOffset;
   if (archive)
     EnterCriticalSection(archive->lock);
   size_t current = archive->truePosition;
@@ -2282,17 +2282,17 @@ size_t ArchiveFile::ReadFromArchive(void *buffer, size_t count,
   if (start <= (__int64)pos && current > pos) {
     size_t index = pos - start;
     additional = archive->buffered - index;
-    if (additional > count)
-      additional = count;
+    if (additional > auiByteCount)
+      additional = auiByteCount;
     char *data = NiFile_GetBuffer(archive);
-    memcpy(buffer, data + index, additional);
-    buffer = (char *)buffer + additional;
-    if (count == additional) {
+    memcpy(apReadBuffer, data + index, additional);
+    apReadBuffer = (char *)apReadBuffer + additional;
+    if (auiByteCount == additional) {
       if (archive)
         LeaveCriticalSection(archive->lock);
-      return count;
+      return auiByteCount;
     }
-    count -= additional;
+    auiByteCount -= additional;
     pos += additional;
   }
   archive->cursor = 0;
@@ -2302,19 +2302,19 @@ size_t ArchiveFile::ReadFromArchive(void *buffer, size_t count,
     NiFile_Seek_int(archive, delta, NiFile_ms_iSeekCur);
     archive->position = pos;
   }
-  if (position + count + offset > length)
-    count = length - position - offset;
+  if (position + auiByteCount + aiOffset > length)
+    auiByteCount = length - position - aiOffset;
   Archive *input = archive;
   size_t actual;
   if (pos < input->length) {
-    if (count < input->capacity) {
+    if (auiByteCount < input->capacity) {
       actual = NiFile_DiskRead(input, NiFile_GetBuffer(input), input->capacity);
       archive->cursor = 0;
       archive->buffered = actual;
-      bytesRead = actual < count ? actual : count;
-      memcpy(buffer, NiFile_GetBuffer(archive), bytesRead);
+      bytesRead = actual < auiByteCount ? actual : auiByteCount;
+      memcpy(apReadBuffer, NiFile_GetBuffer(archive), bytesRead);
     } else {
-      bytesRead = actual = NiFile_DiskRead(input, buffer, count);
+      bytesRead = actual = NiFile_DiskRead(input, apReadBuffer, auiByteCount);
     }
   } else
     actual = 0;
@@ -2370,7 +2370,7 @@ inline int64_t ArchiveStreamPosition(const ArchiveStream* stream) throw()
 // src: RTTI (slot 13 of ArchiveFile's vtable); the function's name is not known. Under the archive's lock, seeks the
 // archive to this file's position when it is elsewhere, reads the file's read size into the buffer and advances the
 // position. Returns the bytes read.
-size_t ArchiveFile_ReadString_wchar_t(ArchiveStream* file, void* buffer)
+size_t ArchiveFile_ReadString_wchar_t(ArchiveStream* file, void* arString)
 {
     if (file->source) {
         EnterCriticalSection(file->source->lock);
@@ -2379,7 +2379,7 @@ size_t ArchiveFile_ReadString_wchar_t(ArchiveStream* file, void* buffer)
     if (ArchiveStreamPosition(file->source) != position) {
         file->source->v07(position, 0);
     }
-    size_t read = file->source->v13(buffer, file->readSize);
+    size_t read = file->source->v13(arString, file->readSize);
     file->position += read;
     if (file->source) {
         LeaveCriticalSection(file->source->lock);
@@ -2504,21 +2504,21 @@ struct ArchiveFile
 size_t ArchiveFile_ReadFromBuffer(ArchiveFile* file, void* buffer, size_t size);
 
 // Reads up to size bytes, clamped to the end of the file, and advances the position.
-size_t ArchiveFile::DoRead(void* buffer, size_t size)
+size_t ArchiveFile::DoRead(void* apReadBuffer, size_t auiByteCount)
 {
-    if (position + size > length)
+    if (position + auiByteCount > length)
     {
         if (position > length)
         {
             position = length;
-            size = 0;
+            auiByteCount = 0;
         }
         else
         {
-            size = length - position;
+            auiByteCount = length - position;
         }
     }
-    size_t read = ArchiveFile_ReadFromBuffer(this, buffer, size);
+    size_t read = ArchiveFile_ReadFromBuffer(this, apReadBuffer, auiByteCount);
     position += read;
     return read;
 }
@@ -2627,9 +2627,9 @@ public:
 };
 
 // src: reasoned; vtable slot 7 with the value and a count of 1 (a second stream type). Name unknown.
-void* CompressedArchiveFile_Seek(CompressedArchiveFile* stream, void* value)
+void* CompressedArchiveFile_Seek(CompressedArchiveFile* stream, void* aiOffset)
 {
-    return stream->Slot07(value, 1);
+    return stream->Slot07(aiOffset, 1);
 }
 }   // namespace ns_CompressedArchiveFile_Seek
 
@@ -2651,8 +2651,8 @@ public:
 };
 
 // Skips size bytes by reading them into nowhere.
-void CompressedArchiveFile::Seek(uint64_t size) {
-    position += Read(0, size);
+void CompressedArchiveFile::Seek(uint64_t aiOffset) {
+    position += Read(0, aiOffset);
 }
 }   // namespace ns_CompressedArchiveFile_Seek_int
 
@@ -3019,12 +3019,12 @@ public:
     BSTArrayBase base;
 };
 
-uint32_t Array::BSTArray_NiPointer_Archive_BSTArrayHeapAllocator_Add_Archive(Archive* value)
+uint32_t Array::BSTArray_NiPointer_Archive_BSTArrayHeapAllocator_Add_Archive(Archive* aP0)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
     uint32_t index = base.AddUninitialized(functor, capacity, sizeof(Elem));
     if (index != 0xffffffff)
-        new ((Elem*)data + index) Elem(value);
+        new ((Elem*)data + index) Elem(aP0);
     return index;
 }
 }   // namespace ns_BSTArray_NiPointer_Archive_BSTArrayHeapAllocator_Add_Archive
@@ -3057,11 +3057,11 @@ struct BSTEventSinkMovementMessageUpdateRequestImmediatePtrArray : BSTArrayHeapA
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find_NiPointer_Archive_BSTArrayHeapAllocator_Archive(BSTEventSinkMovementMessageUpdateRequestImmediatePtrArray& array, BSTEventSinkMovementMessageUpdateRequestImmediate*& key)
+uint32_t Find_NiPointer_Archive_BSTArrayHeapAllocator_Archive(BSTEventSinkMovementMessageUpdateRequestImmediatePtrArray& arArray, BSTEventSinkMovementMessageUpdateRequestImmediate*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkMovementMessageUpdateRequestImmediate**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkMovementMessageUpdateRequestImmediate**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -3271,10 +3271,10 @@ struct Pointer
     Object* ptr;
 };
 
-Pointer* Pointer::BSAnimationGraphManager_ResetChannelArray_BSScrapArrayAllocator(const Pointer& other)
+Pointer* Pointer::BSAnimationGraphManager_ResetChannelArray_BSScrapArrayAllocator(const Pointer& arPtr)
 {
     Object* old = ptr;
-    Object* p = other.ptr;
+    Object* p = arPtr.ptr;
     if (old != p)
     {
         if (p)
@@ -3320,13 +3320,13 @@ struct Handle
     Object* object;
 };
 
-Handle* Handle::NiPointer_Archive_operator_assign(Object* newObject)
+Handle* Handle::NiPointer_Archive_operator_assign(Object* apObject)
 {
     Object* old = object;
-    if (old != newObject) {
-        if (newObject)
-            _InterlockedIncrement(&newObject->block.refCount);
-        object = newObject;
+    if (old != apObject) {
+        if (apObject)
+            _InterlockedIncrement(&apObject->block.refCount);
+        object = apObject;
         if (old)
             old->block.Release();
     }
@@ -3533,12 +3533,12 @@ struct KeywordPointerArray
 };
 
 // Appends one keyword pointer, growing the array first when it is full, and returns its index.
-uint32_t BSTArray_BSHash_BSTArrayHeapAllocator_Add(KeywordPointerArray* array, Keyword* const& keyword)
+uint32_t BSTArray_BSHash_BSTArrayHeapAllocator_Add(KeywordPointerArray* array, Keyword* const& amValue)
 {
     const uint32_t capacity = array->storage.capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->storage);
     const uint32_t index = array->base.AddUninitialized(allocator, capacity, 8);
-    new (static_cast<Keyword**>(array->storage.data) + index) Keyword*(keyword);
+    new (static_cast<Keyword**>(array->storage.data) + index) Keyword*(amValue);
     return index;
 }
 }   // namespace ns_BSTArray_BSHash_BSTArrayHeapAllocator_Add
@@ -3589,10 +3589,10 @@ struct BSHashPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSHashPtrArray::Clear(bool freeMemory)
+void BSHashPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -3715,12 +3715,12 @@ public:
 void BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, void* data, uint32_t capacity, uint32_t count, uint32_t itemSize);
 
 // Changes the array to the count, growing through the allocator.
-void Array::BSTArray_NiPointer_Archive_BSTArrayHeapAllocator_InsertUninitialized(uint32_t count)
+void Array::BSTArray_NiPointer_Archive_BSTArrayHeapAllocator_InsertUninitialized(uint32_t aiIndex)
 {
     uint32_t oldCapacity = capacity;
     void* oldData = data;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_InsertUninitialized(this, functor, oldData, oldCapacity, count, 8);
+    BSTArrayBase_InsertUninitialized(this, functor, oldData, oldCapacity, aiIndex, 8);
 }
 }   // namespace ns_BSTArray_NiPointer_Archive_BSTArrayHeapAllocator_InsertUninitialized
 
@@ -3734,9 +3734,9 @@ struct NiPointerArchiveArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void NiPointerArchiveArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void NiPointerArchiveArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, 8  /* sizeof(NiPointer<Archive>) */);
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 8  /* sizeof(NiPointer<Archive>) */);
 }
 }   // namespace ns_BSTArray_NiPointer_Archive_BSTArrayHeapAllocator_MoveItems
 
@@ -3955,10 +3955,10 @@ struct Archive {
 };
 
 // src: reasoned; drops a reference from the object part and releases it at zero. Name unknown.
-void NiPointer_Archive_Release(void* unused, Archive* object)
+void NiPointer_Archive_Release(void* unused, Archive* apObject)
 {
-    if (object) {
-        Part* part = &object->part;
+    if (apObject) {
+        Part* part = &apObject->part;
         if (_InterlockedDecrement(&part->refCount) == 0) {
             part->Release();
         }
@@ -3999,9 +3999,9 @@ struct ObjectArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Releases count elements starting at index and closes the gap.
-void ObjectArray::BSTArray_NiPointer_Archive_BSTArrayHeapAllocator_Remove(uint32_t index, uint32_t count)
+void ObjectArray::BSTArray_NiPointer_Archive_BSTArrayHeapAllocator_Remove(uint32_t aiIndex, uint32_t aiHowMany)
 {
-    if (count == size) {
+    if (aiHowMany == size) {
         ObjectPointer* items = static_cast<ObjectPointer*>(data);
         if (items) {
             uint32_t total = size;
@@ -4012,13 +4012,13 @@ void ObjectArray::BSTArray_NiPointer_Archive_BSTArrayHeapAllocator_Remove(uint32
             size = 0;
         }
     } else {
-        ObjectPointer* item = static_cast<ObjectPointer*>(data) + index;
-        for (uint32_t i = 0; i < count; ++i) {
+        ObjectPointer* item = static_cast<ObjectPointer*>(data) + aiIndex;
+        for (uint32_t i = 0; i < aiHowMany; ++i) {
             item->Release();
             ++item;
         }
-        MoveItems(data, index, index + count, size - index - count, sizeof(ObjectPointer));
-        size -= count;
+        MoveItems(data, aiIndex, aiIndex + aiHowMany, size - aiIndex - aiHowMany, sizeof(ObjectPointer));
+        size -= aiHowMany;
     }
 }
 }   // namespace ns_BSTArray_NiPointer_Archive_BSTArrayHeapAllocator_Remove
@@ -4041,17 +4041,17 @@ struct BSHash
     int BSHash_WildCardCompare(const BSHash* other) const;
 };
 
-int BSHash::BSHash_WildCardCompare(const BSHash* other) const
+int BSHash::BSHash_WildCardCompare(const BSHash* arHash) const
 {
     if ((cFirst & 0x7f) == 0x2a)
-        return Priority() != other->Priority();
-    if (iCRC < other->iCRC)
+        return Priority() != arHash->Priority();
+    if (iCRC < arHash->iCRC)
         return -1;
-    if (iCRC > other->iCRC)
+    if (iCRC > arHash->iCRC)
         return 1;
-    if (cLength != other->cLength)
+    if (cLength != arHash->cLength)
         return 1;
-    return Priority() != other->Priority();
+    return Priority() != arHash->Priority();
 }
 }   // namespace ns_BSHash_WildCardCompare
 

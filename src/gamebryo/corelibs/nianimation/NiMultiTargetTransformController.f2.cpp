@@ -168,7 +168,7 @@ public:
 };
 
 // src: PC_PDB_2019 0x141c1c5f0
-void NiMultiTargetTransformController::Update(NiUpdateData& kUpdateData)
+void NiMultiTargetTransformController::Update(NiUpdateData& UpdateData)
 {
     if (!GetActive()) {
         return;
@@ -178,8 +178,8 @@ void NiMultiTargetTransformController::Update(NiUpdateData& kUpdateData)
     for (int us = 0; us < m_usNumInterps; us++) {
         NiAVObject* pkTarget = m_ppkTargets[us];
         if (pkTarget && pkTarget->GetSelectiveUpdate()) {
-            if (m_pkBlendInterps[us].Update(kUpdateData.fTime, reinterpret_cast<NiObjectNET*>(pkTarget), kTransform)) {
-                kUpdateData.Flags |= 0x100000;
+            if (m_pkBlendInterps[us].Update(UpdateData.fTime, reinterpret_cast<NiObjectNET*>(pkTarget), kTransform)) {
+                UpdateData.Flags |= 0x100000;
                 if (kTransform.IsTranslateValid()) {
                     m_ppkTargets[us]->SetTranslate(kTransform.m_kTranslate);
                 }

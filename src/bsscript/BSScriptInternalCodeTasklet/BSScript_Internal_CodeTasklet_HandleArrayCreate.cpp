@@ -376,10 +376,10 @@ void BSScript::Internal::CodeTasklet::HandleArrayCreate(BSBitReader& arArgStream
     }
 
     bot.ptargetVar = 0;
-    bool bisState;
     bool bisSelf;
+    bool bisState;
     TypeInfo arrayType;
-    bool bSet = GetVarForArgument(top.args.destArg, bisState, bisSelf, bot.ptargetVar);
+    bool bSet = GetVarForArgument(top.args.destArg, bisSelf, bisState, bot.ptargetVar);
     top.newArrayVar.InitZero();
     if (bSet) {
         if (bot.ptargetVar != 0) {

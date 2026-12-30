@@ -44,19 +44,19 @@ bool hkbCompiledExpressionSet::getNextToken(
     ++currIndex;
   if (currIndex > expression.getLength() - 1)
     return false;
-  char c[2] = {expression[currIndex], 0};
-  if (c[0] == '(') {
+  char firstCharacterOfToken[2] = {expression[currIndex], 0};
+  if (firstCharacterOfToken[0] == '(') {
     token.m_type = OPEN_PAREN;
     ++currIndex;
-  } else if (c[0] == ')') {
+  } else if (firstCharacterOfToken[0] == ')') {
     token.m_type = CLOSE_PAREN;
     ++currIndex;
-  } else if (hkString::strStr(OPERATORS_2, c))
+  } else if (hkString::strStr(OPERATORS_2, firstCharacterOfToken))
     return getNextOperatorToken(expression, token, currIndex, previousToken);
-  else if (c[0] == ',') {
+  else if (firstCharacterOfToken[0] == ',') {
     token.m_type = COMMA;
     ++currIndex;
-  } else if (hkString::strStr(NUMBERS_2, c))
+  } else if (hkString::strStr(NUMBERS_2, firstCharacterOfToken))
     return getNextNumberToken(expression, token, currIndex);
   else if (!getNextFunctionOperatorToken(expression, token, currIndex)) {
     int scanned = 1, length = scanned;
@@ -65,24 +65,24 @@ bool hkbCompiledExpressionSet::getNextToken(
         length = scanned + 1;
       ++scanned;
     }
-    hkStringBuf name(expression.cString() + currIndex, length);
+    hkStringBuf tokenStr(expression.cString() + currIndex, length);
     if (varNameToIdMap) {
-      int id = varNameToIdMap->getWithDefault(name.cString(), -1);
+      int id = varNameToIdMap->getWithDefault(tokenStr.cString(), -1);
       if (id != -1) {
         token.m_data = static_cast<float>(id);
         token.m_type = VARIABLE;
       } else {
-        id = characterPropertyNameToIdMap->getWithDefault(name.cString(), -1);
+        id = characterPropertyNameToIdMap->getWithDefault(tokenStr.cString(), -1);
         if (id != -1) {
           token.m_data = static_cast<float>(id);
           token.m_type = CHARACTER_PROPERTY;
         } else {
           token.m_data = -1.0f;
-          hkStringBuf message;
-          message.printf("Invalid token (%s) in expression %s", name.cString(),
+          hkStringBuf errStr;
+          errStr.printf("Invalid token (%s) in expression %s", tokenStr.cString(),
                          expression.cString());
           hkSingleton_hkError_s_instance->message(hkError::MESSAGE_WARNING, 0x6a4f2a8c,
-                                 message.cString(),
+                                 errStr.cString(),
                                  "Utils\\hkbCompiledExpressionSet.cpp", 939);
           return false;
         }
@@ -138,20 +138,20 @@ private:
 // src: PC_PDB_2019 0x141a655a0
 bool hkbCompiledExpressionSet::getNextNumberToken(const hkStringBuf &expression, Token &token, int &currIndex) {
   int numChars = 1;
-  char c[2];
-  c[0] = expression[currIndex + numChars];
-  c[1] = 0;
+  char nextCharacter[2];
+  nextCharacter[0] = expression[currIndex + numChars];
+  nextCharacter[1] = 0;
   while (currIndex + numChars <= expression.getLength() - 1) {
-    if (!hkString::strStr(NUMBERS_2, c)) {
+    if (!hkString::strStr(NUMBERS_2, nextCharacter)) {
       break;
     }
     numChars++;
-    c[0] = expression[currIndex + numChars];
+    nextCharacter[0] = expression[currIndex + numChars];
   }
-  if (c[0] == 32 || c[0] == 40 || c[0] == 41 || c[0] == 44 || hkString::strStr(OPERATORS_2, c)) {
-    NumberBuf numberString(expression.cString() + currIndex, numChars);
+  if (nextCharacter[0] == 32 || nextCharacter[0] == 40 || nextCharacter[0] == 41 || nextCharacter[0] == 44 || hkString::strStr(OPERATORS_2, nextCharacter)) {
+    NumberBuf tokenStr(expression.cString() + currIndex, numChars);
     token.m_type = TOKEN_TYPE_NUMBER;
-    token.m_data = hkString::atof(numberString.cString());
+    token.m_data = hkString::atof(tokenStr.cString());
     currIndex += numChars;
     return true;
   }

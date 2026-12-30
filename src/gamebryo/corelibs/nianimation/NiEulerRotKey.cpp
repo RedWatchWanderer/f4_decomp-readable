@@ -145,11 +145,11 @@ void NiEulerRotKey::LoadBinary(NiStream& stream)
     for (int i = 0; i < 3; ++i) {
         ReadBytes(&stream, &count[i], 4);
         if (count[i] > 0) {
-            int type;
-            ReadBytes(&stream, &type, 4);
-            this->type[i] = type;
-            kind[i] = lambda_1472f570_operator_call_helper[0x5c0b7e0 + type];
-            MakeFunc make = reinterpret_cast<MakeFunc*>(&lambda_1472f570_operator_call_helper[0x5c0aa60])[type];
+            int eType;
+            ReadBytes(&stream, &eType, 4);
+            this->type[i] = eType;
+            kind[i] = lambda_1472f570_operator_call_helper[0x5c0b7e0 + eType];
+            MakeFunc make = reinterpret_cast<MakeFunc*>(&lambda_1472f570_operator_call_helper[0x5c0aa60])[eType];
             data[i] = make(&stream, count[i]);
         }
     }
@@ -417,15 +417,15 @@ bool __fastcall NiEulerRotKey_Insert(float fTime, NiFloatKey** pkKeys, unsigned 
     InsertFn* inserts = (InsertFn*)NiAnimationKey_ms_inserts;
     for (int channel = 3; channel != 0; --channel)
     {
-        NiFloatKey* floatKeys = key->m_apkKeys[3 - channel];
-        unsigned int numKeys = key->m_uiNumKeys[3 - channel];
-        if (numKeys != 0)
+        NiFloatKey* pkFloatKeys = key->m_apkKeys[3 - channel];
+        unsigned int uiNumFloatKeys = key->m_uiNumKeys[3 - channel];
+        if (uiNumFloatKeys != 0)
         {
             InsertFn fn = inserts[key->m_eType[3 - channel]];
-            if (fn(fTime, &floatKeys, &numKeys))
+            if (fn(fTime, &pkFloatKeys, &uiNumFloatKeys))
                 anyInserted = true;
-            key->m_uiNumKeys[3 - channel] = numKeys;
-            key->m_apkKeys[3 - channel] = floatKeys;
+            key->m_uiNumKeys[3 - channel] = uiNumFloatKeys;
+            key->m_apkKeys[3 - channel] = pkFloatKeys;
             key->m_uiLastIdx[3 - channel] = 0;
         }
     }

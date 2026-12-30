@@ -35,9 +35,9 @@ struct Object
 };
 
 
-void cleanupLoadedObjecthkbBlenderGenerator(Object* apArg1)
+void cleanupLoadedObjecthkbBlenderGenerator(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkbBlenderGenerator
 
@@ -63,8 +63,8 @@ private:
 void* getVtablehkbBlenderGenerator()
 {
     hkFinishLoadedObjectFlag flag = { 0 };
-    hkbBlenderGenerator shape(flag);
-    return *(void**)&shape;
+    hkbBlenderGenerator u(flag);
+    return *(void**)&u;
 }
 }   // namespace ns_getVtablehkbBlenderGenerator
 

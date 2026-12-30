@@ -39,29 +39,29 @@ int png_sig_cmp(void*, int, int);
 void* strcpy_s_2(void*, int, void*);
 void* memset_2(void*, int, int);
 
-void* Scaleform_Render_PNG_LibPNGInput_ctor(LibPNGInput* apArg1, File* apArg2)
+void* Scaleform_Render_PNG_LibPNGInput_ctor(LibPNGInput* apArg1, File* pin)
 {
     // /GS: the game's function checks a stack cookie at [rsp + 0x28]: a local array sits below it
-    unsigned char tmp[8];
+    unsigned char pbSig[8];
     apArg1->m0 = Scaleform_Render_PNG_LibPNGInput_vftable;
-    if (apArg2 != 0)
+    if (pin != 0)
     {
-        Scaleform_RefCountImpl_AddRef(apArg2);
+        Scaleform_RefCountImpl_AddRef(pin);
     }
-    apArg1->pFile = apArg2;
+    apArg1->pFile = pin;
     apArg1->IsInitialized = 0;
-    if (apArg2 != 0)
+    if (pin != 0)
     {
-        unsigned char result2 = apArg2->vf2();
+        unsigned char result2 = pin->vf2();
         if (result2 != 0)
         {
             memset_2(&apArg1->m8, 0, 0x190);
-            void* result4 = apArg2->vf1();
+            void* result4 = pin->vf1();
             strcpy_s_2(&apArg1->m94, 0x100, result4);
-            int result6 = apArg2->vf10(tmp, 8);
+            int result6 = pin->vf10(pbSig, 8);
             if (result6 == 8)
             {
-                int result7 = png_sig_cmp(tmp, 0, result6);
+                int result7 = png_sig_cmp(pbSig, 0, result6);
                 if (result7 == 0)
                 {
                     Scaleform_Render_PNG_LibPNGInput_StartImage(apArg1);

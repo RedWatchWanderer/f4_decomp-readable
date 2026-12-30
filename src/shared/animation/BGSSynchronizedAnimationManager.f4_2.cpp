@@ -600,18 +600,18 @@ public:
 };
 
 // src: PC_PDB_2019 0x140811540
-bool BGSSynchronizedAnimationManager::IsSynchronizedEvent(TESObjectREFR* reference, const BSFixedString& event)
+bool BGSSynchronizedAnimationManager::IsSynchronizedEvent(TESObjectREFR* apRef, const BSFixedString& arEventName)
 {
     ScopedMemoryContext context(kSynchronizedAnimationContext);
     bool synchronized = false;
-    if (reference) {
-        BSScrapArray<BGSBehaviorRootData> roots;
-        roots.InitialReserve(5);
-        reference->GetBehaviorRootData(false, roots);
-        for (unsigned int i = 0; i < roots.GetSize() && !synchronized; ++i) {
-            const BGSBehaviorRootData* data = roots.GetData();
+    if (apRef) {
+        BSScrapArray<BGSBehaviorRootData> behaviorRootA;
+        behaviorRootA.InitialReserve(5);
+        apRef->GetBehaviorRootData(false, behaviorRootA);
+        for (unsigned int i = 0; i < behaviorRootA.GetSize() && !synchronized; ++i) {
+            const BGSBehaviorRootData* data = behaviorRootA.GetData();
             const SubgraphIdentifier BGSBehaviorRootData::* member = &BGSBehaviorRootData::identifier;
-            synchronized = IsSyncEvent(data[i].*member, event);
+            synchronized = IsSyncEvent(data[i].*member, arEventName);
         }
     }
     return synchronized;

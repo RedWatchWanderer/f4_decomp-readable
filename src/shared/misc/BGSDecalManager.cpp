@@ -53,10 +53,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSDecalManager_lambda_3917b636_operator_call(const uint32_t& key, void* const& item)
+bool BGSDecalManager_lambda_3917b636_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -69,10 +69,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSDecalManager_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool BGSDecalManager_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -96,10 +96,10 @@ struct FlagHolder14b5 {
     MaskResponder14b5* consulted;    // 0x08
 };
 
-int BGSDecalManager_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused, void* arg)
+int BGSDecalManager_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused, void* apSetting)
 {
-    if (arg != NULL) {
-        void* a = arg;
+    if (apSetting != NULL) {
+        void* a = apSetting;
         MaskResponder14b5* responder = self->consulted;
         unsigned char* flags = self->flags;
         unsigned char answer = responder->consult(a);
@@ -129,10 +129,10 @@ struct CheckAll {
 };
 
 // Folds the checker's answer for the item into the result; always continues.
-int BGSDecalManager_lambda_8070c6ed_operator_call(CheckAll* state, Unused* unused, Item* item)
+int BGSDecalManager_lambda_8070c6ed_operator_call(CheckAll* state, Unused* unused, Item* apSetting)
 {
-    if (item)
-        *state->result &= state->checker->Check(item);
+    if (apSetting)
+        *state->result &= state->checker->Check(apSetting);
     return 1;
 }
 }   // namespace ns_BGSDecalManager_lambda_8070c6ed_operator_call
@@ -791,9 +791,9 @@ struct HandlePair
 
 void BSTArray_ConditionalRemove_lambda_b048149b(void* component, HandlePair* pair, bool flag);
 
-void BGSDecalManager::RemoveStaticDecalsIntersecting(Holder* holder)
+void BGSDecalManager::RemoveStaticDecalsIntersecting(Holder* arspRef)
 {
-    TESObjectREFR* ref = holder->reference;
+    TESObjectREFR* ref = arspRef->reference;
     uint32_t handle;
     if (ref != 0 && (ref->m_uiRefCount & 0x3ff) == 0)
         handle = BSUntypedPointerHandle_21_5_hNull;
@@ -802,7 +802,7 @@ void BGSDecalManager::RemoveStaticDecalsIntersecting(Holder* holder)
 
     HandlePair pair;
     pair.first = TESObjectREFR_GetMultiBound(&handle);
-    pair.second = holder->reference->unk460();
+    pair.second = arspRef->reference->unk460();
 
     BSTArray_ConditionalRemove_lambda_b048149b(&kDecalA_pBuffer, &pair, true);
 }
@@ -1133,14 +1133,14 @@ void BSTArray_ConditionalRemove_lambda_c8617226(void*, void*, unsigned char);
 void BSTArray_ConditionalRemove_lambda_1a4c5243(void*, void*, unsigned char);
 void BSTArray_ConditionalRemove_lambda_5b5d2d1a(void*, void*, unsigned char);
 
-void BGSDecalManager::RemoveAllDecalsFromCell(unsigned __int64 auiArg1)
+void BGSDecalManager::RemoveAllDecalsFromCell(unsigned __int64 apCell)
 {
 	Local8 kLocal8;
-	kLocal8.p0 = &auiArg1;
+	kLocal8.p0 = &apCell;
 	BSTArray_ConditionalRemove_lambda_c8617226(&kDecalA, &kLocal8, 1);
-	kLocal8.p0 = &auiArg1;
+	kLocal8.p0 = &apCell;
 	BSTArray_ConditionalRemove_lambda_1a4c5243(&kPermanentDecalA, &kLocal8, 1);
-	kLocal8.p0 = &auiArg1;
+	kLocal8.p0 = &apCell;
 	BSTArray_ConditionalRemove_lambda_5b5d2d1a(&DecalEmitterA, &kLocal8, 1);
 }
 }   // namespace ns_BGSDecalManager_RemoveAllDecalsFromCell
@@ -1171,11 +1171,11 @@ void BGSDecalManager::FadeOldestSkinnedDecal() {
     Item** it = begin();
     Item** last = end();
     for (; it != last; ++it) {
-        uint32_t key = 0xffffffff;
-        int value = BGSDecalNode_GetOldestSkinnedDecalCreationFrameIndex(*it, &key);
-        if (key < bestKey) {
+        uint32_t creationFrame = 0xffffffff;
+        int value = BGSDecalNode_GetOldestSkinnedDecalCreationFrameIndex(*it, &creationFrame);
+        if (creationFrame < bestKey) {
             best = *it;
-            bestKey = key;
+            bestKey = creationFrame;
             bestValue = value;
         }
     }
@@ -1218,13 +1218,13 @@ struct TESObjectREFR {
     uint64_t data_pObjectReference;
 };
 
-extern "C" bool BGSDecalManager_IsValidDecalImpact(TESObjectREFR* self)
+extern "C" bool BGSDecalManager_IsValidDecalImpact(TESObjectREFR* apCollidee)
 {
     uint8_t result = reinterpret_cast<uint8_t (*)(TESObjectREFR*)>(
-        *reinterpret_cast<uint64_t*>(self->unk00 + 0x188))(self);
+        *reinterpret_cast<uint64_t*>(apCollidee->unk00 + 0x188))(apCollidee);
     bool flag = (result == 0);
     if (flag) {
-        uint8_t* ptr = reinterpret_cast<uint8_t*>(self->data_pObjectReference);
+        uint8_t* ptr = reinterpret_cast<uint8_t*>(apCollidee->data_pObjectReference);
         uint32_t value = ptr[0x1A];
         if (value == 0x2D || value == 0x33) {
             flag = false;
@@ -1237,9 +1237,9 @@ extern "C" bool BGSDecalManager_IsValidDecalImpact(TESObjectREFR* self)
 // @f4 0x140182560
 namespace ns_BGSDecalManager_GetDecal {
 class BGSDecalManager;
-void* BGSDecalManager_GetDecal(const BGSDecalManager* owner, void** list)
+void* BGSDecalManager_GetDecal(const BGSDecalManager* owner, void** apEffect)
 {
-    return list[7];
+    return apEffect[7];
 }
 }   // namespace ns_BGSDecalManager_GetDecal
 
@@ -1273,17 +1273,17 @@ static __forceinline void Help_2(Object*& tmp)
     tmp = 0;
 }
 
-void BGSDecalManager_DoRemoveDecal(void* __restrict apArg1, unsigned int apArg2, bool apArg3)
+void BGSDecalManager_DoRemoveDecal(void* __restrict apArg1, unsigned int uiDecalID, bool abPermanent)
 {
     union { Object* tmp; unsigned char pad_1[8]; };
     Help_2(tmp);
-    if ((uint8_t)apArg3 != 0)
+    if ((uint8_t)abPermanent != 0)
     {
-        BGSDecalManager_RemovePermanentDecal(apArg1, &tmp, apArg2);
+        BGSDecalManager_RemovePermanentDecal(apArg1, &tmp, uiDecalID);
     }
     else
     {
-        BGSDecalManager_RemoveDecal_NiPointer(apArg1, &tmp, apArg2);
+        BGSDecalManager_RemoveDecal_NiPointer(apArg1, &tmp, uiDecalID);
     }
     Help_1(tmp);
 }
@@ -2217,18 +2217,18 @@ struct BGSDecalEmitter {
     void* spParticleData;
 };
 
-extern "C" BGSDecalEmitter* BGSDecalEmitter_ctor(BGSDecalEmitter* self, BSTempEffectParticle* src_ptr, BGSImpactData* r8_ptr, int r9_val)
+extern "C" BGSDecalEmitter* BGSDecalEmitter_ctor(BGSDecalEmitter* self, BSTempEffectParticle* apParticleData, BGSImpactData* apImpactData, int aiNumDecals)
 {
     self->spParticleData = nullptr;
 
-    if (src_ptr != nullptr)
+    if (apParticleData != nullptr)
     {
-        _InterlockedIncrement((long*)((uint8_t*)src_ptr + 8));
-        self->spParticleData = src_ptr;
+        _InterlockedIncrement((long*)((uint8_t*)apParticleData + 8));
+        self->spParticleData = apParticleData;
     }
 
-    self->pDecalImpactData = r8_ptr;
-    self->iDecalsToEmit = r9_val;
+    self->pDecalImpactData = apImpactData;
+    self->iDecalsToEmit = aiNumDecals;
     self->bFinished = 0;
 
     return self;
@@ -2369,17 +2369,17 @@ struct UpdateEvent
 void BGSDecalEmitter_Update(UpdateEvent* event);
 void BGSDecalEmitter_scalar_deleting_dtor(UpdateEvent* event, uint32_t flags);
 
-int BGSDecalManager_lambda_71b4343a_operator_call(UpdateVisitor* visitor, UpdateEvent** event, bool* removed)
+int BGSDecalManager_lambda_71b4343a_operator_call(UpdateVisitor* visitor, UpdateEvent** pemitter, bool* abRemove)
 {
-    if (*event)
+    if (*pemitter)
     {
-        BGSDecalEmitter_Update(*event);
-        if ((*event)->completed)
+        BGSDecalEmitter_Update(*pemitter);
+        if ((*pemitter)->completed)
         {
-            (*event)->state->pendingEvent = 0;
-            if (*event)
-                BGSDecalEmitter_scalar_deleting_dtor(*event, 1);
-            *removed = true;
+            (*pemitter)->state->pendingEvent = 0;
+            if (*pemitter)
+                BGSDecalEmitter_scalar_deleting_dtor(*pemitter, 1);
+            *abRemove = true;
         }
     }
     return 1;
@@ -2395,20 +2395,20 @@ struct Cls {
     void* ptr;
 };
 
-extern "C" int BGSDecalManager_lambda_71b4343a_helper_func_cdecl(Cls* self, uint8_t* out)
+extern "C" int BGSDecalManager_lambda_71b4343a_helper_func_cdecl(Cls* pemitter, uint8_t* abRemove)
 {
-    void* p = self->ptr;
+    void* p = pemitter->ptr;
     if (p != nullptr) {
         BGSDecalEmitter_Update(p);
-        void* q = self->ptr;
+        void* q = pemitter->ptr;
         if (*(reinterpret_cast<uint8_t*>(q) + 4) != 0) {
             void* r = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(q) + 0x10);
             *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(r) + 0xe8) = 0;
-            void* s = self->ptr;
+            void* s = pemitter->ptr;
             if (s != nullptr) {
                 BGSDecalEmitter_scalar_deleting_dtor(s, 1);
             }
-            *out = 1;
+            *abRemove = 1;
         }
     }
     return 1;
@@ -2455,20 +2455,20 @@ struct Closure
 };
 
 static float Max_(float a, float b) { return a > b ? a : b; }
-int Closure::BGSDecalManager_lambda_021bdc3a_operator_call(LocalB* b)
+int Closure::BGSDecalManager_lambda_021bdc3a_operator_call(LocalB* apDecal)
 {
-    LocalC* c = b->target;
+    LocalC* c = apDecal->target;
     if (c)
     {
         LocalA* self = a;
         if ((c->count > 0) == self->flag)
         {
             float radiusB2 = Max_(c->radiusA, c->radiusB);
-            __m128 d = _mm_sub_ps(self->pos, c->pos);
-            d = _mm_mul_ps(d, d);
+            __m128 deltaSquared = _mm_sub_ps(self->pos, c->pos);
+            deltaSquared = _mm_mul_ps(deltaSquared, deltaSquared);
             float r2 = Max_(self->rA, self->rB);
             float lim = (r2 + radiusB2) * (r2 + radiusB2) / self->divisor;
-            float dist = d.m128_f32[0] + d.m128_f32[1] + d.m128_f32[2];
+            float dist = deltaSquared.m128_f32[0] + deltaSquared.m128_f32[1] + deltaSquared.m128_f32[2];
             if (!(dist > lim)) { *result = 0; return 0; }
         }
     }
@@ -2567,9 +2567,9 @@ struct SetPassIndexVisitor
     int BGSDecalManager_lambda_09e6c714_operator_call(VisitedObject* object);
 };
 
-int SetPassIndexVisitor::BGSDecalManager_lambda_09e6c714_operator_call(VisitedObject* object)
+int SetPassIndexVisitor::BGSDecalManager_lambda_09e6c714_operator_call(VisitedObject* apGeometry)
 {
-    BSLightingShaderProperty* target = object->target;
+    BSLightingShaderProperty* target = apGeometry->target;
     if (IsExactKindOf(BSLightingShaderProperty_ms_RTTI, target) && target->uiStencilRef != *passIndex)
     {
         target->uiStencilRef = *passIndex;
@@ -2594,17 +2594,17 @@ struct BGSDecalManager_lambda_c8617226_operator_call_Src {
     void** vtable;
 };
 
-extern "C" int32_t BGSDecalManager_lambda_c8617226_operator_call(BGSDecalManager_lambda_c8617226_operator_call_Src* self, BGSDecalManager_lambda_c8617226_operator_call_Obj* obj, uint8_t* out)
+extern "C" int32_t BGSDecalManager_lambda_c8617226_operator_call(BGSDecalManager_lambda_c8617226_operator_call_Src* self, BGSDecalManager_lambda_c8617226_operator_call_Obj* peffect, uint8_t* abRemove)
 {
-    if (obj != nullptr) {
-        void** vtable = obj->vtable;
+    if (peffect != nullptr) {
+        void** vtable = peffect->vtable;
         typedef void* (*GetTypeFn)(void*);
-        void* type = reinterpret_cast<GetTypeFn>(vtable[2])(obj);
+        void* type = reinterpret_cast<GetTypeFn>(vtable[2])(peffect);
         if (type == &BSTempEffectScreenSpaceDecal_ms_RTTI) {
             void** srcVtable = self->vtable;
             void* expected = srcVtable[0];
-            if (obj->unk18 == expected) {
-                *out = 1;
+            if (peffect->unk18 == expected) {
+                *abRemove = 1;
             }
         }
     }
@@ -2627,17 +2627,17 @@ struct BGSDecalManager_lambda_c8617226_operator_call_Src {
     void** vtable;
 };
 
-extern "C" int32_t BGSDecalManager_lambda_1a4c5243_operator_call(BGSDecalManager_lambda_c8617226_operator_call_Src* self, BGSDecalManager_lambda_c8617226_operator_call_Obj* obj, uint8_t* out)
+extern "C" int32_t BGSDecalManager_lambda_1a4c5243_operator_call(BGSDecalManager_lambda_c8617226_operator_call_Src* self, BGSDecalManager_lambda_c8617226_operator_call_Obj* peffect, uint8_t* abRemove)
 {
-    if (obj != nullptr) {
-        void** vtable = obj->vtable;
+    if (peffect != nullptr) {
+        void** vtable = peffect->vtable;
         typedef void* (*GetTypeFn)(void*);
-        void* type = reinterpret_cast<GetTypeFn>(vtable[2])(obj);
+        void* type = reinterpret_cast<GetTypeFn>(vtable[2])(peffect);
         if (type == &BSTempEffectScreenSpaceDecal_ms_RTTI) {
             void** srcVtable = self->vtable;
             void* expected = srcVtable[0];
-            if (obj->unk18 == expected) {
-                *out = 1;
+            if (peffect->unk18 == expected) {
+                *abRemove = 1;
             }
         }
     }
@@ -2683,10 +2683,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSDecalManager_lambda_144a85a2_operator_call(const uint32_t& key, void* const& item)
+bool BGSDecalManager_lambda_144a85a2_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -2699,10 +2699,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSDecalManager_lambda_e90f5a9a_operator_call(const uint32_t& key, void* const& item)
+bool BGSDecalManager_lambda_e90f5a9a_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -2715,10 +2715,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSDecalManager_lambda_87099b0d_operator_call(void* context, ManagedObject* const& object)
+bool BGSDecalManager_lambda_87099b0d_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -2735,10 +2735,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSDecalManager_lambda_87099b0d_helper_func_cdecl(ManagedObject* const& object)
+bool BGSDecalManager_lambda_87099b0d_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -2753,9 +2753,9 @@ namespace ns_BGSDecalManager_lambda_e22655ed_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool BGSDecalManager_lambda_e22655ed_operator_call(void*, void* entry)
+bool BGSDecalManager_lambda_e22655ed_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSDecalManager_lambda_e22655ed_operator_call
@@ -2767,9 +2767,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool BGSDecalManager_lambda_e22655ed_helper_func_cdecl(void* const& item)
+bool BGSDecalManager_lambda_e22655ed_helper_func_cdecl(void* const& aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSDecalManager_lambda_e22655ed_helper_func_cdecl
@@ -2797,12 +2797,12 @@ struct RefArray {
 };
 
 // Appends a reference-counted pointer to an array, taking a reference, and returns its index.
-unsigned int BSTArray_Add_BSTempEffect(RefArray* array, BSTempEffectScreenSpaceDecal* item)
+unsigned int BSTArray_Add_BSTempEffect(RefArray* array, BSTempEffectScreenSpaceDecal* aP0)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     unsigned int index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xFFFFFFFF) {
-        new (&static_cast<RefPointer*>(array->allocator.data)[index]) RefPointer(item);
+        new (&static_cast<RefPointer*>(array->allocator.data)[index]) RefPointer(aP0);
     }
     return index;
 }
@@ -2843,12 +2843,12 @@ struct RecordArray {
 
 void BSTArray_ForEach_BGSDecalEmitter(RecordArray* array, DestroyFunctor* functor);
 
-void ClearArray_BGSDecalEmitter_BSTArrayHeapAllocator(RecordArray* array, bool freeMemory)
+void ClearArray_BGSDecalEmitter_BSTArrayHeapAllocator(RecordArray* array, bool abFreeMemory)
 {
     DestroyFunctor functor;
     BSTArray_ForEach_BGSDecalEmitter(array, &functor);
     if (array->heap.data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             array->heap.Deallocate();
         }
         array->base.size = 0;
@@ -2956,9 +2956,9 @@ public:
 // BSTArray<NiPointer<BSTempEffect>,BSTArrayHeapAllocator>::ForEach<lambda> for the decal overlap lambda: the
 // array is the first parameter, then the lambda.
 // src: PC_PDB_2019 0x140184ea0
-BSContainer::ForEachResult BSTArray_ForEach_lambda_021bdc3a(const BSTArray<NiPointer<BSTempEffect> >& arArray, const DecalOverlapLambda& arFunctor)
+BSContainer::ForEachResult BSTArray_ForEach_lambda_021bdc3a(const BSTArray<NiPointer<BSTempEffect> >& arArray, const DecalOverlapLambda& functor)
 {
-    return arArray.ForEach(arFunctor);
+    return arArray.ForEach(functor);
 }
 
 // The lambda body: stops at the first existing decal that overlaps the query.
@@ -3138,16 +3138,16 @@ struct TraversalVisitor;
 int DoAddDecal_operator_call(TraversalVisitor* visitor, TraversalNode* node);
 
 // Visit a node, then its children in order, stopping early on a result of 1; a result of 2 skips the node.
-int BSVisit_TraverseScenegraphAVObjects_DoAddDecal(TraversalNode* node, TraversalVisitor* visitor)
+int BSVisit_TraverseScenegraphAVObjects_DoAddDecal(TraversalNode* apAVObject, TraversalVisitor* visitor)
 {
     unsigned int index = 0;
     int result = 0;
-    if (node) {
-        result = DoAddDecal_operator_call(visitor, node);
+    if (apAVObject) {
+        result = DoAddDecal_operator_call(visitor, apAVObject);
         if (result == 2) {
             result = 0;
         } else {
-            TraversalChildren* group = node->GetChildren();
+            TraversalChildren* group = apAVObject->GetChildren();
             if (group) {
                 unsigned int count = group->childCount;
                 for (; index < count && result != 1; ++index) {
@@ -3232,20 +3232,20 @@ public:
 int BGSDecalManager_lambda_09e6c714_operator_call(void* context, Unknown_Leaf* leaf);
 
 // Visits every leaf under object; stops as soon as a visit returns 1.
-int BSVisit_TraverseScenegraphGeometries_lambda_09e6c714(NiAVObject* object, void* context)
+int BSVisit_TraverseScenegraphGeometries_lambda_09e6c714(NiAVObject* apAVObject, void* visitor)
 {
     int result = 0;
-    if (object) {
-        Unknown_Leaf* leaf = object->AsLeaf();
+    if (apAVObject) {
+        Unknown_Leaf* leaf = apAVObject->AsLeaf();
         if (leaf) {
-            result = BGSDecalManager_lambda_09e6c714_operator_call(context, leaf);
+            result = BGSDecalManager_lambda_09e6c714_operator_call(visitor, leaf);
         } else {
-            Unknown_Node* node = object->AsNode();
+            Unknown_Node* node = apAVObject->AsNode();
             if (node) {
                 unsigned int count = node->unk132;
                 for (unsigned int i = 0; i < count && result != 1; ++i) {
                     NiAVObject* child = node->unk128[i];
-                    result = BSVisit_TraverseScenegraphGeometries_lambda_09e6c714(child, context);
+                    result = BSVisit_TraverseScenegraphGeometries_lambda_09e6c714(child, visitor);
                 }
             }
         }
@@ -3284,13 +3284,13 @@ struct Node {
 int BGSDecalManager_lambda_25264f67_operator_call(void* visitor, Leaf* leaf);
 
 // Walks the object and its children depth first, handing every leaf to the visitor until it answers 1.
-int BSVisit_TraverseScenegraphGeometries_lambda_25264f67(NiAVObject* object, void* visitor)
+int BSVisit_TraverseScenegraphGeometries_lambda_25264f67(NiAVObject* apAVObject, void* visitor)
 {
     int result = 0;
-    if (object) {
-        if (Leaf* leaf = object->AsLeaf()) {
+    if (apAVObject) {
+        if (Leaf* leaf = apAVObject->AsLeaf()) {
             result = BGSDecalManager_lambda_25264f67_operator_call(visitor, leaf);
-        } else if (Node* node = object->AsNode()) {
+        } else if (Node* node = apAVObject->AsNode()) {
             uint32_t count = node->count;
             for (uint32_t i = 0; i < count; ++i) {
                 if (result == 1)
@@ -3501,8 +3501,8 @@ struct Setting {
     Setting(void* a2, uint32_t a3);
 };
 
-Setting::Setting(void* a2, uint32_t a3)
-    : defVal(a2), name(a3), vtbl(SettingT_INIPrefSettingCollection_vftable)
+Setting::Setting(void* apID, uint32_t aiValue)
+    : defVal(apID), name(aiValue), vtbl(SettingT_INIPrefSettingCollection_vftable)
 {
     uint32_t saved = etMemContextS;
     etMemContextS = 0x63;
@@ -3537,8 +3537,8 @@ struct Setting {
     Setting(void* a2, uint32_t a3);
 };
 
-Setting::Setting(void* a2, uint32_t a3)
-    : defVal(a2), name(a3), vtbl(SettingT_INIPrefSettingCollection_vftable)
+Setting::Setting(void* apID, uint32_t aiValue)
+    : defVal(apID), name(aiValue), vtbl(SettingT_INIPrefSettingCollection_vftable)
 {
     uint32_t saved = etMemContextS;
     etMemContextS = 0x63;
@@ -3574,12 +3574,12 @@ struct BSMultiBoundAABB : MultiBoundShape
 extern const BoundsVTable BSMultiBoundAABB_vftable;
 void BSMultiBoundShape_ctor(MultiBoundShape* bounds);
 
-BSMultiBoundAABB* BSMultiBoundAABB_ctor_NiPoint3(BSMultiBoundAABB* box, const Point3& center, const Point3& extent)
+BSMultiBoundAABB* BSMultiBoundAABB_ctor_NiPoint3(BSMultiBoundAABB* box, const Point3& arCenter, const Point3& arHalfExtents)
 {
     BSMultiBoundShape_ctor(box);
     box->vtable = &BSMultiBoundAABB_vftable;
-    box->Center.position = center;
-    box->HalfExtents.position = extent;
+    box->Center.position = arCenter;
+    box->HalfExtents.position = arHalfExtents;
     return box;
 }
 }   // namespace ns_BSMultiBoundAABB_ctor_NiPoint3
@@ -3615,20 +3615,20 @@ struct BSMultiBoundOBB
 };
 
 // Builds the box: the shape base, then the axis-aligned part (center and size), then the rotation.
-BSMultiBoundOBB* BSMultiBoundOBB::BSMultiBoundOBB_ctor_NiPoint3(const NiPoint3& boxCenter, const NiPoint3& boxSize, const NiMatrix3& boxRotation)
+BSMultiBoundOBB* BSMultiBoundOBB::BSMultiBoundOBB_ctor_NiPoint3(const NiPoint3& arCenter, const NiPoint3& arHalfExtents, const NiMatrix3& arAxis)
 {
     BSMultiBoundShape_ctor(this);
     vtable = BSMultiBoundAABB_vftable;
-    center.x = boxCenter.x;
-    center.y = boxCenter.y;
-    center.z = boxCenter.z;
-    size.x = boxSize.x;
-    size.y = boxSize.y;
-    size.z = boxSize.z;
+    center.x = arCenter.x;
+    center.y = arCenter.y;
+    center.z = arCenter.z;
+    size.x = arHalfExtents.x;
+    size.y = arHalfExtents.y;
+    size.z = arHalfExtents.z;
     vtable = BSMultiBoundOBB_vftable;
-    _mm_store_ps(rotation.entry[0], _mm_load_ps(boxRotation.entry[0]));
-    _mm_store_ps(rotation.entry[1], _mm_load_ps(boxRotation.entry[1]));
-    _mm_store_ps(rotation.entry[2], _mm_load_ps(boxRotation.entry[2]));
+    _mm_store_ps(rotation.entry[0], _mm_load_ps(arAxis.entry[0]));
+    _mm_store_ps(rotation.entry[1], _mm_load_ps(arAxis.entry[1]));
+    _mm_store_ps(rotation.entry[2], _mm_load_ps(arAxis.entry[2]));
     return this;
 }
 }   // namespace ns_BSMultiBoundOBB_ctor_NiPoint3
@@ -3929,12 +3929,12 @@ struct Point3
 };
 
 // Makes a point of the three coordinates (returned by value).
-Point3 NiColor_ctor(float a_x, float a_y, float a_z)
+Point3 NiColor_ctor(float fR, float fG, float fB)
 {
 	Point3 result;
-	result.m_x = a_x;
-	result.m_y = a_y;
-	result.m_z = a_z;
+	result.m_x = fR;
+	result.m_y = fG;
+	result.m_z = fB;
 	return result;
 }
 }   // namespace ns_NiColor_ctor
@@ -3997,12 +3997,12 @@ struct XMMATRIX
     __m128 rows[4];
 };
 
-XMMATRIX* DirectX_XMMATRIX_ctor_m128(XMMATRIX* result, const __m128& source1, const __m128& source2, const __m128& source3, const __m128& source4)
+XMMATRIX* DirectX_XMMATRIX_ctor_m128(XMMATRIX* result, const __m128& R0, const __m128& R1, const __m128& R2, const __m128& R3)
 {
-    result->rows[0] = source1;
-    result->rows[1] = source2;
-    result->rows[2] = source3;
-    result->rows[3] = source4;
+    result->rows[0] = R0;
+    result->rows[1] = R1;
+    result->rows[2] = R2;
+    result->rows[3] = R3;
     return result;
 }
 }   // namespace ns_DirectX_XMMATRIX_ctor_m128
@@ -4261,12 +4261,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
 extern void* MemoryManager_Allocate(void* manager, uint64_t size, uint32_t alignment, bool aligned);
 
-void* BSDeferredDecal_BSDFDecal_operator_new(uint64_t size)
+void* BSDeferredDecal_BSDFDecal_operator_new(uint64_t blocksize)
 {
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 16, true);
+    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, blocksize, 16, true);
 }
 }   // namespace ns_BSDeferredDecal_BSDFDecal_operator_new
 
@@ -4280,12 +4280,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSMultiBoundAABB_operator_delete(void* block)
+void BSMultiBoundAABB_operator_delete(void* ptr)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, true);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ptr, true);
 }
 }   // namespace ns_BSMultiBoundAABB_operator_delete
 
@@ -4306,18 +4306,18 @@ struct RefCell42a {
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BSDeferredDecal_BSDFDecal_operator_assign(RefCell42a* self, RefCounted42a* next)
+RefCell42a* NiPointer_BSDeferredDecal_BSDFDecal_operator_assign(RefCell42a* self, RefCounted42a* apObject)
 {
     RefCounted42a* prev = self->held;
 
-    if (prev != next) {
-        if (next != NULL) {
-            _InterlockedIncrement(&next->count);
+    if (prev != apObject) {
+        if (apObject != NULL) {
+            _InterlockedIncrement(&apObject->count);
         }
-        self->held = next;
+        self->held = apObject;
         if (prev != NULL) {
             if (_InterlockedDecrement(&prev->count) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(next));
+                prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -4360,18 +4360,18 @@ struct RefCell42a {
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BSTempEffect_operator_assign_BGSDecalManager_2(RefCell42a* self, RefCounted42a* next)
+RefCell42a* NiPointer_BSTempEffect_operator_assign_BGSDecalManager_2(RefCell42a* self, RefCounted42a* apObject)
 {
     RefCounted42a* prev = self->held;
 
-    if (prev != next) {
-        if (next != NULL) {
-            _InterlockedIncrement(&next->count);
+    if (prev != apObject) {
+        if (apObject != NULL) {
+            _InterlockedIncrement(&apObject->count);
         }
-        self->held = next;
+        self->held = apObject;
         if (prev != NULL) {
             if (_InterlockedDecrement(&prev->count) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(next));
+                prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -4397,18 +4397,18 @@ struct RefCell42a {
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BSTempEffectParticle_operator_assign(RefCell42a* self, RefCounted42a* next)
+RefCell42a* NiPointer_BSTempEffectParticle_operator_assign(RefCell42a* self, RefCounted42a* apObject)
 {
     RefCounted42a* prev = self->held;
 
-    if (prev != next) {
-        if (next != NULL) {
-            _InterlockedIncrement(&next->count);
+    if (prev != apObject) {
+        if (apObject != NULL) {
+            _InterlockedIncrement(&apObject->count);
         }
-        self->held = next;
+        self->held = apObject;
         if (prev != NULL) {
             if (_InterlockedDecrement(&prev->count) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(next));
+                prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -4420,8 +4420,8 @@ RefCell42a* NiPointer_BSTempEffectParticle_operator_assign(RefCell42a* self, Ref
 // @f4 0x140186350
 namespace ns_NiPointer_BSTriShape_operator_assign_BGSDecalManager {
 // src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_BSTriShape_operator_assign_BGSDecalManager(OwnedRef** destination, OwnedRef* const* source) {
-    auto next = *source;
+OwnedRef** NiPointer_BSTriShape_operator_assign_BGSDecalManager(OwnedRef** destination, OwnedRef* const* arPtr) {
+    auto next = *arPtr;
     auto previous = *destination;
     if (previous != next) {
         if (next) {
@@ -4453,18 +4453,18 @@ struct RefCell42a {
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BSTriShape_operator_assign_BGSDecalManager_2(RefCell42a* self, RefCounted42a* next)
+RefCell42a* NiPointer_BSTriShape_operator_assign_BGSDecalManager_2(RefCell42a* self, RefCounted42a* apObject)
 {
     RefCounted42a* prev = self->held;
 
-    if (prev != next) {
-        if (next != NULL) {
-            _InterlockedIncrement(&next->count);
+    if (prev != apObject) {
+        if (apObject != NULL) {
+            _InterlockedIncrement(&apObject->count);
         }
-        self->held = next;
+        self->held = apObject;
         if (prev != NULL) {
             if (_InterlockedDecrement(&prev->count) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(next));
+                prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -4632,15 +4632,15 @@ struct Owner
     int BSContainer_ArrayElementDeleter_BGSDecalEmitter_operator_call(Entry* entry);
 };
 
-int Owner::BSContainer_ArrayElementDeleter_BGSDecalEmitter_operator_call(Entry* entry)
+int Owner::BSContainer_ArrayElementDeleter_BGSDecalEmitter_operator_call(Entry* apThing)
 {
-    if (entry)
+    if (apThing)
     {
-        entry->ref.Reset();
-        entry->~Entry();
+        apThing->ref.Reset();
+        apThing->~Entry();
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(entry, false);
+        MemoryManager_Instance_cbuffer.Deallocate(apThing, false);
     }
     return 1;
 }
@@ -4728,26 +4728,26 @@ struct DecalVisitor {
     bool matchIndex;
 };
 
-extern "C" unsigned int DoAddDecal_operator_call(DecalVisitor* self, NiAVObject* obj) {
+extern "C" unsigned int DoAddDecal_operator_call(DecalVisitor* self, NiAVObject* apAVObject) {
     unsigned int result = 0;
-    if (obj->GetAppCulled() || obj->GetFlag10() ||
-        obj->GetRTTI() == &BGSDecalNode_ms_RTTI || obj->GetRTTI() == &BSFaceGenNiNode_ms_RTTI) {
+    if (apAVObject->GetAppCulled() || apAVObject->GetFlag10() ||
+        apAVObject->GetRTTI() == &BGSDecalNode_ms_RTTI || apAVObject->GetRTTI() == &BSFaceGenNiNode_ms_RTTI) {
         result = 2;
-    } else if (obj->IsTriShape() && !obj->IsDynamicTriShape() &&
-               std::strncmp(obj->name.QString(), "MeatCuff_", 9) != 0 &&
-               std::strncmp(obj->name.QString(), "Stump_", 6) != 0) {
+    } else if (apAVObject->IsTriShape() && !apAVObject->IsDynamicTriShape() &&
+               std::strncmp(apAVObject->name.QString(), "MeatCuff_", 9) != 0 &&
+               std::strncmp(apAVObject->name.QString(), "Stump_", 6) != 0) {
         ++self->geomCount;
         if (self->matchIndex && self->geomCount != self->data->targetIndex) {
             return 0;
         }
-        ShaderProp* shader = obj->shaderProp;
-        AlphaProp* alpha = obj->alphaProp;
+        ShaderProp* shader = apAVObject->shaderProp;
+        AlphaProp* alpha = apAVObject->alphaProp;
         if (!shader || !(((shader->flags & 0xFFFFFFFFULL) & 0x4000000ULL) > 0)) {
             if (alpha && (alpha->GetAlphaTesting() || alpha->GetAlphaBlending()) && !BGSDecalManager_bAllowDecalsOnAlpha_uValue_str) {
                 return 0;
             }
-            self->data->target = obj;
-            if (obj->skinInstance) {
+            self->data->target = apAVObject;
+            if (apAVObject->skinInstance) {
                 if (self->decalCount < BGSDecalManager_iMaxSkinDecalsPerFrame_uValue_str || self->ignoreLimit) {
                     BSTSingletonSDMBase_pinstanceS_BGSDecalManager->InitializeSkinnedDecal(*self->data);
                     ++self->decalCount;
@@ -5269,14 +5269,14 @@ struct PointerArray {
 };
 
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_BGSDecalEmitter_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& item) {
+uint32_t BSTArray_BGSDecalEmitter_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
         void** slot = &elements[index];
         if (slot) {
-            *slot = item;
+            *slot = aValue;
         }
     }
     return index;
@@ -5313,7 +5313,7 @@ extern const unsigned char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftabl
 
 unsigned int BSTArrayBase_AddUninitialized(void* base, void* functor, unsigned int allocSize, unsigned int elemSize); // src: PDB 1.10.155
 
-unsigned int BSTArray_NiPointer_BGSDecalNode_BSTArrayHeapAllocator_Add(DecalNodeArray* array, NiPointerDecalNode* value) // src: PDB 1.10.155
+unsigned int BSTArray_NiPointer_BGSDecalNode_BSTArrayHeapAllocator_Add(DecalNodeArray* array, NiPointerDecalNode* amValue) // src: PDB 1.10.155
 {
     DecalArrayAllocatorFunctor functor;
     functor.vftable = &BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
@@ -5322,8 +5322,8 @@ unsigned int BSTArray_NiPointer_BGSDecalNode_BSTArrayHeapAllocator_Add(DecalNode
     goto checkSlot;
 checkSlot:
     if (NiPointerDecalNode* elem = &array->buffer[index]) {
-        elem->object = value->object;
-        BGSDecalNode* object = value->object;
+        elem->object = amValue->object;
+        BGSDecalNode* object = amValue->object;
         if (object)
             _InterlockedIncrement(&object->refCount);
         elem->object = object;
@@ -5348,7 +5348,7 @@ struct LockFreePointerRing {
 };
 
 // src: reasoned name (reserves a slot, stores the item, then advances the publish cursor over filled slots)
-void PushPointer(LockFreePointerRing* ring, void* item)
+void PushPointer(LockFreePointerRing* ring, void* apElement)
 {
     long reserved = ring->reserveIndex;
     for (;;) {
@@ -5362,7 +5362,7 @@ void PushPointer(LockFreePointerRing* ring, void* item)
         }
         reserved = ring->reserveIndex;
     }
-    ring->slots[reserved & 0xff] = item;
+    ring->slots[reserved & 0xff] = apElement;
     long published = ring->publishIndex;
     while (ring->slots[published & 0xff]) {
         if (ring->publishIndex == ring->reserveIndex) {
@@ -5389,7 +5389,7 @@ struct BGSDecalGroup {
     uint32_t kDecalGroupA_iSize;
 };
 
-extern "C" void BGSDecalGroup_AddDecalID(BGSDecalGroup* self, uint32_t value)
+extern "C" void BGSDecalGroup_AddDecalID(BGSDecalGroup* self, uint32_t auiDecalID)
 {
     uint32_t capacity = self->kDecalGroupA_iAllocSize;
     uint8_t* base = reinterpret_cast<uint8_t*>(self) + 8;
@@ -5407,7 +5407,7 @@ extern "C" void BGSDecalGroup_AddDecalID(BGSDecalGroup* self, uint32_t value)
         uint32_t* items = *reinterpret_cast<uint32_t**>(base);
         uint32_t* slot = items + index;
         if (slot != nullptr) {
-            *slot = value;
+            *slot = auiDecalID;
         }
     }
 }
@@ -5483,10 +5483,10 @@ struct BGSDecalEmitterPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BGSDecalEmitterPtrArray::Clear(bool freeMemory)
+void BGSDecalEmitterPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -5514,7 +5514,7 @@ struct ScrapArr {
 };
 
 // src: reasoned name (clear 24-byte refcounted scrap array, optionally freeing buffer)
-void ScrapArr::BSTArray_NiPointer_BGSDecalNode_BSTArrayHeapAllocator_Clear(bool freeMem) {
+void ScrapArr::BSTArray_NiPointer_BGSDecalNode_BSTArrayHeapAllocator_Clear(bool abFreeMemory) {
     Elem8* p = data;
     if (p) {
         if (size) {
@@ -5527,7 +5527,7 @@ void ScrapArr::BSTArray_NiPointer_BGSDecalNode_BSTArrayHeapAllocator_Clear(bool 
                 --i;
             } while (i);
         }
-        if (freeMem) {
+        if (abFreeMemory) {
             BSTArrayHeapAllocator_Deallocate();
         }
         size = 0;
@@ -5555,7 +5555,7 @@ struct ScrapArr {
 };
 
 // src: reasoned name (clear 24-byte refcounted scrap array, optionally freeing buffer)
-void ScrapArr::BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_Clear(bool freeMem) {
+void ScrapArr::BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_Clear(bool abFreeMemory) {
     Elem8* p = data;
     if (p) {
         if (size) {
@@ -5568,7 +5568,7 @@ void ScrapArr::BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_Clear(bool 
                 --i;
             } while (i);
         }
-        if (freeMem) {
+        if (abFreeMemory) {
             BSTArrayHeapAllocator_Deallocate();
         }
         size = 0;
@@ -5650,10 +5650,10 @@ struct RefCounted
 	long iRefCount;
 };
 
-void BSTArray_NiPointer_BGSDecalNode_BSTArrayHeapAllocator_DestructItems(RefCounted*** apThis, unsigned int auiStart, unsigned int auiCount)
+void BSTArray_NiPointer_BGSDecalNode_BSTArrayHeapAllocator_DestructItems(RefCounted*** apThis, unsigned int aiStartIndex, unsigned int aiCount)
 {
-	RefCounted** ppEntry = *apThis + auiStart;
-	for (unsigned int i = 0; i < auiCount; ++i)
+	RefCounted** ppEntry = *apThis + aiStartIndex;
+	for (unsigned int i = 0; i < aiCount; ++i)
 	{
 		RefCounted* pObject = ppEntry[i];
 		if (pObject && !_InterlockedDecrement(&pObject->iRefCount))
@@ -5671,10 +5671,10 @@ struct RefCounted
 	long iRefCount;
 };
 
-void BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_DestructItems(RefCounted*** apThis, unsigned int auiStart, unsigned int auiCount)
+void BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_DestructItems(RefCounted*** apThis, unsigned int aiStartIndex, unsigned int aiCount)
 {
-	RefCounted** ppEntry = *apThis + auiStart;
-	for (unsigned int i = 0; i < auiCount; ++i)
+	RefCounted** ppEntry = *apThis + aiStartIndex;
+	for (unsigned int i = 0; i < aiCount; ++i)
 	{
 		RefCounted* pObject = ppEntry[i];
 		if (pObject && !_InterlockedDecrement(&pObject->iRefCount))
@@ -5845,9 +5845,9 @@ struct Object
 };
 
 // The address of the item at the index.
-uint32_t* Object::BSTArray_unsigned_int_BSTArrayHeapAllocator_GetAt(uint32_t index) const
+uint32_t* Object::BSTArray_unsigned_int_BSTArrayHeapAllocator_GetAt(uint32_t aiIndex) const
 {
-    return &items[index];
+    return &items[aiIndex];
 }
 }   // namespace ns_BSTArray_unsigned_int_BSTArrayHeapAllocator_GetAt
 
@@ -5861,9 +5861,9 @@ struct Object {
     uint64_t* BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_GetAt(uint32_t a_index);
 };
 
-uint64_t* Object::BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_GetAt(uint32_t a_index)
+uint64_t* Object::BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_GetAt(uint32_t aiIndex)
 {
-    return &data[a_index];
+    return &data[aiIndex];
 }
 }   // namespace ns_BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_GetAt
 
@@ -5876,8 +5876,8 @@ bool NiTFlags_unsigned_short_NiProperty_GetBit(const unsigned short* flags, unsi
 // @f4 0x140187500
 namespace ns_NiAlphaProperty_GetBit {
 // src: REASONED tests whether any selected bits of the field are set.
-bool WordAt28HasMaskBits(const uint16_t* fields, uint16_t mask) {
-    return (fields[20] & mask) != 0;
+bool WordAt28HasMaskBits(const uint16_t* fields, uint16_t uMask) {
+    return (fields[20] & uMask) != 0;
 }
 }   // namespace ns_NiAlphaProperty_GetBit
 
@@ -5924,9 +5924,9 @@ struct NiMatrix3
     NiPoint3A items[1];
 };
 
-void NiMatrix3::NiMatrix3_GetCol(uint32_t index, NiPoint3A& out) const
+void NiMatrix3::NiMatrix3_GetCol(uint32_t uiCol, NiPoint3A& col) const
 {
-    out.quad = items[index].quad;
+    col.quad = items[uiCol].quad;
 }
 }   // namespace ns_NiMatrix3_GetCol
 
@@ -6409,9 +6409,9 @@ namespace ns_HK2NI_m128 {
 // A vector scale applied to a four-float value.  src: reasoned name
 extern "C" __m128 vHk2BSScaleSC_BGSDecalManager;
 
-extern "C" __m128 HK2NI_m128(const __m128* value)
+extern "C" __m128 HK2NI_m128(const __m128* avBS)
 {
-    return _mm_mul_ps(*value, vHk2BSScaleSC_BGSDecalManager);
+    return _mm_mul_ps(*avBS, vHk2BSScaleSC_BGSDecalManager);
 }
 }   // namespace ns_HK2NI_m128
 
@@ -6426,10 +6426,10 @@ struct NiPoint3A
 extern const __m128 vHk2BSScaleSC_BGSDecalManager; // a global scale vector
 
 // Reasoned: a vector scaled by the global scale.
-NiPoint3A HK2NI_NiPoint3A(const NiPoint3A& v)
+NiPoint3A HK2NI_NiPoint3A(const NiPoint3A& arhkV)
 {
     NiPoint3A result;
-    result.quad = _mm_mul_ps(v.quad, vHk2BSScaleSC_BGSDecalManager);
+    result.quad = _mm_mul_ps(arhkV.quad, vHk2BSScaleSC_BGSDecalManager);
     return result;
 }
 }   // namespace ns_HK2NI_NiPoint3A
@@ -6445,9 +6445,9 @@ struct hkVector4f
 };
 
 // Copies the other vector and returns this.
-hkVector4f* hkVector4f::HK2NINS_NiPoint3A(const hkVector4f& a_other)
+hkVector4f* hkVector4f::HK2NINS_NiPoint3A(const hkVector4f& arhkV)
 {
-	m_value = a_other.m_value;
+	m_value = arhkV.m_value;
 	return this;
 }
 }   // namespace ns_HK2NINS_NiPoint3A
@@ -6563,13 +6563,13 @@ int BSTempEffect_IsDynamicTriShape()
 // @f4 0x140187870
 namespace ns_BSTempEffect_IsExactKindOf_BGSDecalManager {
 struct TypeInfo; struct BSTempEffect { virtual void slot0(); virtual void slot1(); virtual const TypeInfo* GetType(); bool BSTempEffect_IsExactKindOf_BGSDecalManager(const TypeInfo* type); };
-bool BSTempEffect::BSTempEffect_IsExactKindOf_BGSDecalManager(const TypeInfo* type) { return GetType()==type; }
+bool BSTempEffect::BSTempEffect_IsExactKindOf_BGSDecalManager(const TypeInfo* pkRTTI) { return GetType()==pkRTTI; }
 }   // namespace ns_BSTempEffect_IsExactKindOf_BGSDecalManager
 
 // @f4 0x140187890
 namespace ns_BSTempEffect_IsExactKindOf_BGSDecalManager_2 {
 struct TypeInfo; struct BSTempEffect { virtual void slot0(); virtual void slot1(); virtual const TypeInfo* GetType() const; };
-bool BSTempEffect_IsExactKindOf_BGSDecalManager_2(const TypeInfo* type,const BSTempEffect* object) { if(!object) return false; return object->GetType()==type; }
+bool BSTempEffect_IsExactKindOf_BGSDecalManager_2(const TypeInfo* pkRTTI,const BSTempEffect* pkObject) { if(!pkObject) return false; return pkObject->GetType()==pkRTTI; }
 }   // namespace ns_BSTempEffect_IsExactKindOf_BGSDecalManager_2
 
 // @f4 0x1401878c0
@@ -6820,9 +6820,9 @@ struct BGSDecalEmitterPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BGSDecalEmitterPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BGSDecalEmitterPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BGSDecalEmitter*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BGSDecalEmitter*));
 }
 }   // namespace ns_BSTArray_BGSDecalEmitter_BSTArrayHeapAllocator_MoveItems
 
@@ -6836,9 +6836,9 @@ struct NiPointerBGSDecalNodeArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void NiPointerBGSDecalNodeArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void NiPointerBGSDecalNodeArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, 8  /* sizeof(NiPointer<BGSDecalNode>) */);
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 8  /* sizeof(NiPointer<BGSDecalNode>) */);
 }
 }   // namespace ns_BSTArray_NiPointer_BGSDecalNode_BSTArrayHeapAllocator_MoveItems
 
@@ -6852,9 +6852,9 @@ struct NiPointerBSTempEffectArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void NiPointerBSTempEffectArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void NiPointerBSTempEffectArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, 8  /* sizeof(NiPointer<BSTempEffect>) */);
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 8  /* sizeof(NiPointer<BSTempEffect>) */);
 }
 }   // namespace ns_BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_MoveItems
 
@@ -6899,7 +6899,7 @@ void* PopPointer(LockFreePointerRing* ring)
 namespace ns_BSTCommonStaticMessageQueue_BGSDecalManager_PendingSkinnedDecal_128_Pop {
 extern "C" bool BSTCommonStaticMessageQueue_TryPop_BGSDecalManager(void* self, void* message);
 // src: PC_PDB_2019 0x140188120
-bool BSTCommonStaticMessageQueue_BGSDecalManager_PendingSkinnedDecal_128_Pop(void* self, void* message) { return BSTCommonStaticMessageQueue_TryPop_BGSDecalManager(self, message); }
+bool BSTCommonStaticMessageQueue_BGSDecalManager_PendingSkinnedDecal_128_Pop(void* self, void* aMessage) { return BSTCommonStaticMessageQueue_TryPop_BGSDecalManager(self, aMessage); }
 }   // namespace ns_BSTCommonStaticMessageQueue_BGSDecalManager_PendingSkinnedDecal_128_Pop
 
 // @f4 0x140188130
@@ -7407,12 +7407,12 @@ public:
     long m_uiRefCount;
 };
 
-void NiPointer_BGSDecalNode_Release(void* context, BGSDecalNode* object)
+void NiPointer_BGSDecalNode_Release(void* context, BGSDecalNode* apObject)
 {
-    if (object != NULL)
+    if (apObject != NULL)
     {
-        if (_InterlockedDecrement(&object->m_uiRefCount) == 0)
-            object->unknown008();
+        if (_InterlockedDecrement(&apObject->m_uiRefCount) == 0)
+            apObject->unknown008();
     }
 }
 }   // namespace ns_NiPointer_BGSDecalNode_Release
@@ -7436,10 +7436,10 @@ struct Object {
     void NiPointer_BSDeferredDecal_BSDFDecal_Release(BSDFDecal* a_object);
 };
 
-void Object::NiPointer_BSDeferredDecal_BSDFDecal_Release(BSDFDecal* a_object)
+void Object::NiPointer_BSDeferredDecal_BSDFDecal_Release(BSDFDecal* apObject)
 {
-    if (a_object && _InterlockedDecrement(&a_object->refCount) == 0) {
-        a_object->Unk01();
+    if (apObject && _InterlockedDecrement(&apObject->refCount) == 0) {
+        apObject->Unk01();
     }
 }
 }   // namespace ns_NiPointer_BSDeferredDecal_BSDFDecal_Release
@@ -7463,10 +7463,10 @@ struct Object {
     void NiPointer_BSTempEffect_Release(BSTempEffect* a_object);
 };
 
-void Object::NiPointer_BSTempEffect_Release(BSTempEffect* a_object)
+void Object::NiPointer_BSTempEffect_Release(BSTempEffect* apObject)
 {
-    if (a_object && _InterlockedDecrement(&a_object->refCount) == 0) {
-        a_object->Unk01();
+    if (apObject && _InterlockedDecrement(&apObject->refCount) == 0) {
+        apObject->Unk01();
     }
 }
 }   // namespace ns_NiPointer_BSTempEffect_Release
@@ -7490,10 +7490,10 @@ struct Object {
     void NiPointer_BSTempEffectGeometryDecal_Release(BSTempEffectGeometryDecal* a_object);
 };
 
-void Object::NiPointer_BSTempEffectGeometryDecal_Release(BSTempEffectGeometryDecal* a_object)
+void Object::NiPointer_BSTempEffectGeometryDecal_Release(BSTempEffectGeometryDecal* apObject)
 {
-    if (a_object && _InterlockedDecrement(&a_object->refCount) == 0) {
-        a_object->Unk01();
+    if (apObject && _InterlockedDecrement(&apObject->refCount) == 0) {
+        apObject->Unk01();
     }
 }
 }   // namespace ns_NiPointer_BSTempEffectGeometryDecal_Release
@@ -7517,10 +7517,10 @@ struct Object {
     void NiPointer_BSTempEffectParticle_Release(BSTempEffectParticle* a_object);
 };
 
-void Object::NiPointer_BSTempEffectParticle_Release(BSTempEffectParticle* a_object)
+void Object::NiPointer_BSTempEffectParticle_Release(BSTempEffectParticle* apObject)
 {
-    if (a_object && _InterlockedDecrement(&a_object->refCount) == 0) {
-        a_object->Unk01();
+    if (apObject && _InterlockedDecrement(&apObject->refCount) == 0) {
+        apObject->Unk01();
     }
 }
 }   // namespace ns_NiPointer_BSTempEffectParticle_Release
@@ -7544,10 +7544,10 @@ struct Object {
     void NiPointer_BSTriShape_Release(BSTriShape* a_object);
 };
 
-void Object::NiPointer_BSTriShape_Release(BSTriShape* a_object)
+void Object::NiPointer_BSTriShape_Release(BSTriShape* apObject)
 {
-    if (a_object && _InterlockedDecrement(&a_object->refCount) == 0) {
-        a_object->Unk01();
+    if (apObject && _InterlockedDecrement(&apObject->refCount) == 0) {
+        apObject->Unk01();
     }
 }
 }   // namespace ns_NiPointer_BSTriShape_Release
@@ -7565,15 +7565,15 @@ public:
     void BSTArray_BGSDecalEmitter_BSTArrayHeapAllocator_Remove(uint32_t p2, uint32_t p3);
 };
 
-void Cls::BSTArray_BGSDecalEmitter_BSTArrayHeapAllocator_Remove(uint32_t self, uint32_t aiIndex)
+void Cls::BSTArray_BGSDecalEmitter_BSTArrayHeapAllocator_Remove(uint32_t aiIndex, uint32_t aiHowMany)
 {
-    if (aiIndex == f10.size) {
+    if (aiHowMany == f10.size) {
         if (data != 0) {
             f10.size = 0;
         }
     } else {
-        f10.MoveItems(data, self, self + aiIndex, f10.size - self - aiIndex, 8);
-        f10.size -= aiIndex;
+        f10.MoveItems(data, aiIndex, aiIndex + aiHowMany, f10.size - aiIndex - aiHowMany, 8);
+        f10.size -= aiHowMany;
     }
 }
 }   // namespace ns_BSTArray_BGSDecalEmitter_BSTArrayHeapAllocator_Remove
@@ -7593,9 +7593,9 @@ struct NiPointerBGSDecalNodeArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 // src: PC_PDB_2019 0x140188470
 // Removes count items from index: releases them and closes the gap (removing them all just empties the array).
-void NiPointerBGSDecalNodeArray::Remove(uint32_t index, uint32_t count)
+void NiPointerBGSDecalNodeArray::Remove(uint32_t aiIndex, uint32_t aiHowMany)
 {
-    if (count == size) {
+    if (aiHowMany == size) {
         if (data) {
             NiPointer<BGSDecalNode>* items = (NiPointer<BGSDecalNode>*)data;
             uint32_t total = size;
@@ -7605,12 +7605,12 @@ void NiPointerBGSDecalNodeArray::Remove(uint32_t index, uint32_t count)
             size = 0;
         }
     } else {
-        NiPointer<BGSDecalNode>* items = (NiPointer<BGSDecalNode>*)data + index;
-        for (uint32_t i = 0; i < count; i++) {
+        NiPointer<BGSDecalNode>* items = (NiPointer<BGSDecalNode>*)data + aiIndex;
+        for (uint32_t i = 0; i < aiHowMany; i++) {
             items[i].~NiPointer<BGSDecalNode>();
         }
-        MoveItems(data, index, index + count, size - index - count, sizeof(NiPointer<BGSDecalNode>));
-        size -= count;
+        MoveItems(data, aiIndex, aiIndex + aiHowMany, size - aiIndex - aiHowMany, sizeof(NiPointer<BGSDecalNode>));
+        size -= aiHowMany;
     }
 }
 }   // namespace ns_BSTArray_NiPointer_BGSDecalNode_BSTArrayHeapAllocator_Remove
@@ -7630,9 +7630,9 @@ struct NiPointerBSTempEffectArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 // src: PC_PDB_2019 0x140188550
 // Removes count items from index: releases them and closes the gap (removing them all just empties the array).
-void NiPointerBSTempEffectArray::Remove(uint32_t index, uint32_t count)
+void NiPointerBSTempEffectArray::Remove(uint32_t aiIndex, uint32_t aiHowMany)
 {
-    if (count == size) {
+    if (aiHowMany == size) {
         if (data) {
             NiPointer<BSTempEffect>* items = (NiPointer<BSTempEffect>*)data;
             uint32_t total = size;
@@ -7642,12 +7642,12 @@ void NiPointerBSTempEffectArray::Remove(uint32_t index, uint32_t count)
             size = 0;
         }
     } else {
-        NiPointer<BSTempEffect>* items = (NiPointer<BSTempEffect>*)data + index;
-        for (uint32_t i = 0; i < count; i++) {
+        NiPointer<BSTempEffect>* items = (NiPointer<BSTempEffect>*)data + aiIndex;
+        for (uint32_t i = 0; i < aiHowMany; i++) {
             items[i].~NiPointer<BSTempEffect>();
         }
-        MoveItems(data, index, index + count, size - index - count, sizeof(NiPointer<BSTempEffect>));
-        size -= count;
+        MoveItems(data, aiIndex, aiIndex + aiHowMany, size - aiIndex - aiHowMany, sizeof(NiPointer<BSTempEffect>));
+        size -= aiHowMany;
     }
 }
 }   // namespace ns_BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_Remove
@@ -7802,9 +7802,9 @@ struct PointerArray {
     BSTArrayBase base;
 };
 
-Iterator PointerArray::BSTArray_BGSDecalEmitter_BSTArrayHeapAllocator_RemoveAt(Iterator pos)
+Iterator PointerArray::BSTArray_BGSDecalEmitter_BSTArrayHeapAllocator_RemoveAt(Iterator aWhere)
 {
-    uint32_t index = IndexOf(pos);
+    uint32_t index = IndexOf(aWhere);
     RemoveAt(index);
     if (base.size == 0) {
         return Iterator(0);
@@ -7853,9 +7853,9 @@ public:
 // Removes the element the iterator points at; returns an iterator to the element now at that index.
 // src: PC_PDB_2019 0x1401887b0
 template <class T, class Allocator>
-BSTArrayIterator<T> BSTArray<T, Allocator>::RemoveAt(BSTArrayIterator<T> it)
+BSTArrayIterator<T> BSTArray<T, Allocator>::RemoveAt(BSTArrayIterator<T> aWhere)
 {
-    uint32_t index = IndexOf(it);
+    uint32_t index = IndexOf(aWhere);
     Remove(index, 1);
     return BSTArrayIterator<T>(size == 0 ? 0 : static_cast<T*>(this->data) + index);
 }
@@ -7903,9 +7903,9 @@ public:
 // Removes the element the iterator points at; returns an iterator to the element now at that index.
 // src: PC_PDB_2019 0x140188820
 template <class T, class Allocator>
-BSTArrayIterator<T> BSTArray<T, Allocator>::RemoveAt(BSTArrayIterator<T> it)
+BSTArrayIterator<T> BSTArray<T, Allocator>::RemoveAt(BSTArrayIterator<T> aWhere)
 {
-    uint32_t index = IndexOf(it);
+    uint32_t index = IndexOf(aWhere);
     Remove(index, 1);
     return BSTArrayIterator<T>(size == 0 ? 0 : static_cast<T*>(this->data) + index);
 }
@@ -7933,9 +7933,9 @@ struct PointerArray {
     BSTArrayBase base;
 };
 
-Iterator PointerArray::BSTArray_BGSDecalEmitter_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator(Iterator pos)
+Iterator PointerArray::BSTArray_BGSDecalEmitter_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator(Iterator aWhere)
 {
-    uint32_t index = IndexOf(pos);
+    uint32_t index = IndexOf(aWhere);
     uint32_t count = base.size - index - 1;
     uint32_t moved = 1;
     if (count < moved) {
@@ -7959,12 +7959,12 @@ struct BGSDecalEmitterPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BGSDecalEmitterPtrArray::BSTArray_BGSDecalEmitter_BSTArrayHeapAllocator_RemoveFast_uint(uint32_t index, uint32_t count)
+void BGSDecalEmitterPtrArray::BSTArray_BGSDecalEmitter_BSTArrayHeapAllocator_RemoveFast_uint(uint32_t aiIndex, uint32_t aiHowMany)
 {
-    uint32_t remaining = size - index - count;
-    uint32_t moveCount = remaining < count ? remaining : count;
-    MoveItems(data, index, size - moveCount, moveCount, sizeof(BGSDecalEmitter*));
-    size -= count;
+    uint32_t remaining = size - aiIndex - aiHowMany;
+    uint32_t moveCount = remaining < aiHowMany ? remaining : aiHowMany;
+    MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(BGSDecalEmitter*));
+    size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_BGSDecalEmitter_BSTArrayHeapAllocator_RemoveFast_uint
 
@@ -8008,9 +8008,9 @@ struct SmartPtrArray {
     BSTArrayBase base;
 };
 
-Iterator SmartPtrArray::EraseUnordered(Iterator pos)
+Iterator SmartPtrArray::EraseUnordered(Iterator aWhere)
 {
-    uint32_t index = IndexOf(pos);
+    uint32_t index = IndexOf(aWhere);
     uint32_t count = base.size - index - 1;
     uint32_t moved = 1;
     if (count < moved) {
@@ -8102,9 +8102,9 @@ struct SmartPtrArray {
     BSTArrayBase base;
 };
 
-Iterator SmartPtrArray::BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_RemoveFast(Iterator pos)
+Iterator SmartPtrArray::BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_RemoveFast(Iterator aWhere)
 {
-    uint32_t index = IndexOf(pos);
+    uint32_t index = IndexOf(aWhere);
     uint32_t count = base.size - index - 1;
     uint32_t moved = 1;
     if (count < moved) {
@@ -8250,10 +8250,10 @@ void BSTempEffectScreenSpaceDecal::SaveGame(BGSSaveGameBuffer *apSaveGameBuffer)
     if (isValidDecal) {
       DecalTexture *decal = info->textures[i];
       unsigned w0 = decal->width, h0 = decal->height, d0 = decal->depth;
-      unsigned depth = d0, width = w0, height = h0;
-      apSaveGameBuffer->SaveData(&depth, 4);
-      apSaveGameBuffer->SaveData(&width, 4);
-      apSaveGameBuffer->SaveData(&height, 4);
+      unsigned dir = d0, file = w0, ext = h0;
+      apSaveGameBuffer->SaveData(&dir, 4);
+      apSaveGameBuffer->SaveData(&file, 4);
+      apSaveGameBuffer->SaveData(&ext, 4);
       NiTexture *validTexture = info->textures[i]->texture;
       unsigned loadLevel = NiTexture_QLoadLevel();
       apSaveGameBuffer->SaveData(&loadLevel, 4);
@@ -8269,12 +8269,12 @@ void BSTempEffectScreenSpaceDecal::SaveGame(BGSSaveGameBuffer *apSaveGameBuffer)
     BGSSaveGameBuffer_SaveData_NiMatrix3(apSaveGameBuffer, (NiMatrix3 *)info->matrix, 0x30, 0);
     BGSSaveGameBuffer_SaveData_NiPoint3A(apSaveGameBuffer, (NiPoint3A *)info->point, 0x10, 0);
     BSSaveGameAVObject(apSaveGameBuffer, info->object, true, true, 0);
-    float f0 = info->f0;
+    float width = info->f0;
     float f1 = info->f1;
-    float f2 = info->f2;
-    apSaveGameBuffer->SaveData(&f0, 4);
+    float depth = info->f2;
+    apSaveGameBuffer->SaveData(&width, 4);
     apSaveGameBuffer->SaveData(&f1, 4);
-    apSaveGameBuffer->SaveData(&f2, 4);
+    apSaveGameBuffer->SaveData(&depth, 4);
     apSaveGameBuffer->SaveData(&info->bc6, 1);
     apSaveGameBuffer->SaveData(&info->wc4, 2);
     apSaveGameBuffer->SaveData(&info->fc0, 4);
@@ -8300,11 +8300,11 @@ public:
 void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
 
 // Resizes to the count, growing through the allocator.
-void Array::BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_SetAllocSize(uint32_t count)
+void Array::BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_SetAllocSize(uint32_t aiAllocSize)
 {
     uint32_t oldCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, count, 8);
+    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 8);
 }
 }   // namespace ns_BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_SetAllocSize
 
@@ -8323,8 +8323,8 @@ void BSLightingShaderProperty_SetStencilRef(void* self, uint16_t value)
 // @f4 0x140189260
 namespace ns_BSTempEffectScreenSpaceDecal_SetStencilRef {
 // src: REASONED writes the provided value through the stored pointer.
-void SetNestedWordAt38OffsetC4(uint16_t* const* fields, uint16_t value) {
-    fields[7][98] = value;
+void SetNestedWordAt38OffsetC4(uint16_t* const* fields, uint16_t aRef) {
+    fields[7][98] = aRef;
 }
 }   // namespace ns_BSTempEffectScreenSpaceDecal_SetStencilRef
 
@@ -8371,7 +8371,7 @@ void BSTLocklessQueue_PtrMultiProdCons_Add_BGSDecalManager(void* aContainer, voi
 
 // Registers the value with the found record and releases the record again.
 // src: reasoned name
-bool BSTCommonStaticMessageQueue_TryPop_BGSDecalManager(RealmOwner* self, void* aArg)
+bool BSTCommonStaticMessageQueue_TryPop_BGSDecalManager(RealmOwner* self, void* aMessage)
 {
     FoundRecord* found;
     if (self->m_pField2080 != NULL)
@@ -8382,7 +8382,7 @@ bool BSTCommonStaticMessageQueue_TryPop_BGSDecalManager(RealmOwner* self, void* 
     bool ok = found != NULL;
     if (ok)
     {
-        BGSDecalManager_PendingSkinnedDecal_operator_assign(aArg, found);
+        BGSDecalManager_PendingSkinnedDecal_operator_assign(aMessage, found);
 
         long delta = -1;
         RefObject* second = found->m_pSecond;
@@ -8719,13 +8719,13 @@ struct RotationMatrix
 
 void DirectX_XMScalarSinCos(float* sine, float* cosine, float angle);
 
-RotationMatrix* DirectX_XMMatrixRotationZ(RotationMatrix* matrix, float angle)
+RotationMatrix* DirectX_XMMatrixRotationZ(RotationMatrix* matrix, float Angle)
 {
-    float sine;
+    float SinAngle;
     float cosine;
-    DirectX_XMScalarSinCos(&sine, &cosine, angle);
+    DirectX_XMScalarSinCos(&SinAngle, &cosine, Angle);
 
-    const __m128 xAxis = _mm_unpacklo_ps(_mm_set_ss(cosine), _mm_set_ss(sine));
+    const __m128 xAxis = _mm_unpacklo_ps(_mm_set_ss(cosine), _mm_set_ss(SinAngle));
     const __m128 yAxis = _mm_mul_ps(_mm_shuffle_ps(xAxis, xAxis, _MM_SHUFFLE(3, 2, 0, 1)),
                                   _mm_setr_ps(-1.0f, 1.0f, 1.0f, 1.0f));
     matrix->xAxis = xAxis;
@@ -8856,9 +8856,9 @@ struct __declspec(align(16)) Value
     uint32_t elements[12];
 };
 
-void NiMatrix3_XMStore(Value* destination, const Value* source)
+void NiMatrix3_XMStore(Value* destination, const Value* arSource)
 {
-    *destination = *source;
+    *destination = *arSource;
 }
 }   // namespace ns_NiMatrix3_XMStore
 
@@ -8876,9 +8876,9 @@ float Dot(const __m128& a, const __m128& b)
 
 // @f4 0x14018a370
 namespace ns_DirectX_XMVector4Length {
-__m128 DirectX_XMVector4Length(__m128* object)
+__m128 DirectX_XMVector4Length(__m128* V)
 {
-    __m128 value = _mm_load_ps((float*)object);
+    __m128 value = _mm_load_ps((float*)V);
     value = _mm_mul_ps(value, value);
     __m128 swapped = _mm_shuffle_ps(value, value, 0xee);
     value = _mm_add_ps(value, swapped);
@@ -8914,9 +8914,9 @@ float DirectX_XMVectorGetY(C* self)
 // @f4 0x14018a3c0
 namespace ns_DirectX_XMVectorGetZ {
 // Returns the float stored at offset 0x08 of the object.
-float DirectX_XMVectorGetZ(float* self)
+float DirectX_XMVectorGetZ(float* V)
 {
-    return self[2];
+    return V[2];
 }
 }   // namespace ns_DirectX_XMVectorGetZ
 
@@ -8929,8 +8929,8 @@ __m128 DirectX_XMVectorMultiplyAdd(const __m128& a, const __m128& b, const __m12
 
 // @f4 0x14018a3e0
 namespace ns_DirectX_XMVectorNegate {
-__m128 DirectX_XMVectorNegate(const __m128* value) {
-    return _mm_sub_ps(_mm_setzero_ps(), *value);
+__m128 DirectX_XMVectorNegate(const __m128* V) {
+    return _mm_sub_ps(_mm_setzero_ps(), *V);
 }
 }   // namespace ns_DirectX_XMVectorNegate
 
@@ -8946,9 +8946,9 @@ namespace ns_DirectX_XMVectorOrInt {
 // Bitwise-ors two 128-bit values and returns the result.
 // src: reasoned name
 
-__m128i VectorOr(const __m128i* left, const __m128i* right)
+__m128i VectorOr(const __m128i* V1, const __m128i* V2)
 {
-    return _mm_or_si128(_mm_load_si128(left), _mm_load_si128(right));
+    return _mm_or_si128(_mm_load_si128(V1), _mm_load_si128(V2));
 }
 }   // namespace ns_DirectX_XMVectorOrInt
 
@@ -8961,9 +8961,9 @@ __m128 DirectX_XMVectorSelect(const __m128& a_first, const __m128& a_second, con
 
 // @f4 0x14018a430
 namespace ns_DirectX_XMVectorSplatW {
-__m128 DirectX_XMVectorSplatW(const __m128* value)
+__m128 DirectX_XMVectorSplatW(const __m128* V)
 {
-    __m128 components = *value;
+    __m128 components = *V;
     return _mm_shuffle_ps(components, components, _MM_SHUFFLE(3, 3, 3, 3));
 }
 }   // namespace ns_DirectX_XMVectorSplatW

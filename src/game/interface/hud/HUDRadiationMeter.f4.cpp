@@ -133,8 +133,8 @@ private:
     BSTValueEventSink<ShowingWideSubtitleEvent> subtitleEvents;
 };
 
-HUDRadiationMeter::HUDRadiationMeter(const GFxValue& parent, void* flags)
-    : HUDMeterBase(parent, flags),
+HUDRadiationMeter::HUDRadiationMeter(const GFxValue& arFlashObject, void* apMemberName)
+    : HUDMeterBase(arFlashObject, apMemberName),
       radiationValue(*BSGFxObject_GetMember(&value, GFxValue().Storage(), str_RadsNumber_tf)),
       radiationLabel(*BSGFxObject_GetMember(&value, GFxValue().Storage(), str_RADS_tf)),
       radiationIcon(*BSGFxObject_GetMember(&value, GFxValue().Storage(), str_RadsIcon_mc)),
@@ -219,13 +219,13 @@ private:
 };
 
 void HUDRadiationMeter::Update() {
-    RadState s = ReadAndClear();
-    if (s.flag) {
-        if (s.rad.m_hasValue) {
-            if (s.rad.m_value > 0.0f) {
+    RadState radsCountEvent = ReadAndClear();
+    if (radsCountEvent.flag) {
+        if (radsCountEvent.rad.m_hasValue) {
+            if (radsCountEvent.rad.m_value > 0.0f) {
                 m_unkE8 = real_47c35000 / static_cast<float>(uRadCounterFadeInDurationMS_uValue_str);
                 HUDComponentBase_EnableWidgetDisplay();
-                OnDamagedByRadiation(s.rad.m_value);
+                OnDamagedByRadiation(radsCountEvent.rad.m_value);
             }
         } else {
             m_unkE8 = real_47c35000 / static_cast<float>(uRadCounterFadeOutDurationMS_uValue_str);

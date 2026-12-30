@@ -132,24 +132,24 @@ public:
 };
 
 // Applies changed settings to every registered entry and remembers them.
-void bhkWorld::bhkWorld_UpdateGlobalWindValues(const WindUpdateData* settings)
+void bhkWorld::bhkWorld_UpdateGlobalWindValues(const WindUpdateData* arUpdateData)
 {
-    if (bhkWorld_CachedWindValues.fWindDirectionX == settings->fWindDirectionX && bhkWorld_CachedWindValues.fWindDirectionY == settings->fWindDirectionY && bhkWorld_CachedWindValues.fWindMinSpeed == settings->fWindMinSpeed &&
-        bhkWorld_CachedWindValues.fWindMaxSpeed == settings->fWindMaxSpeed && bhkWorld_CachedWindValues.fWindFrequency == settings->fWindFrequency) {
+    if (bhkWorld_CachedWindValues.fWindDirectionX == arUpdateData->fWindDirectionX && bhkWorld_CachedWindValues.fWindDirectionY == arUpdateData->fWindDirectionY && bhkWorld_CachedWindValues.fWindMinSpeed == arUpdateData->fWindMinSpeed &&
+        bhkWorld_CachedWindValues.fWindMaxSpeed == arUpdateData->fWindMaxSpeed && bhkWorld_CachedWindValues.fWindFrequency == arUpdateData->fWindFrequency) {
         return;
     }
     for (uint32_t i = 0; i < bhkWorld_uiactionPoolSize; ++i) {
         if (bhkWorld_WindActionPoolA[i]) {
-            bhkWorld_WindActionPoolA[i]->unk10.set(settings->fWindDirectionX, settings->fWindDirectionY, 0.0f, 0.0f);
-            bhkWorld_WindActionPoolA[i]->unk20 = fHavokWindMultiplier_uValue_str * settings->fWindMinSpeed;
-            bhkWorld_WindActionPoolA[i]->unk24 = fHavokWindMultiplier_uValue_str * settings->fWindMaxSpeed;
-            bhkWorld_WindActionPoolA[i]->unk28 = settings->fWindFrequency;
+            bhkWorld_WindActionPoolA[i]->unk10.set(arUpdateData->fWindDirectionX, arUpdateData->fWindDirectionY, 0.0f, 0.0f);
+            bhkWorld_WindActionPoolA[i]->unk20 = fHavokWindMultiplier_uValue_str * arUpdateData->fWindMinSpeed;
+            bhkWorld_WindActionPoolA[i]->unk24 = fHavokWindMultiplier_uValue_str * arUpdateData->fWindMaxSpeed;
+            bhkWorld_WindActionPoolA[i]->unk28 = arUpdateData->fWindFrequency;
         }
     }
-    bhkWorld_CachedWindValues.fWindDirectionX = settings->fWindDirectionX;
-    bhkWorld_CachedWindValues.fWindDirectionY = settings->fWindDirectionY;
-    bhkWorld_CachedWindValues.fWindMinSpeed = settings->fWindMinSpeed;
-    bhkWorld_CachedWindValues.fWindMaxSpeed = settings->fWindMaxSpeed;
-    bhkWorld_CachedWindValues.fWindFrequency = settings->fWindFrequency;
+    bhkWorld_CachedWindValues.fWindDirectionX = arUpdateData->fWindDirectionX;
+    bhkWorld_CachedWindValues.fWindDirectionY = arUpdateData->fWindDirectionY;
+    bhkWorld_CachedWindValues.fWindMinSpeed = arUpdateData->fWindMinSpeed;
+    bhkWorld_CachedWindValues.fWindMaxSpeed = arUpdateData->fWindMaxSpeed;
+    bhkWorld_CachedWindValues.fWindFrequency = arUpdateData->fWindFrequency;
 }
 }   // namespace ns_bhkWorld_UpdateGlobalWindValues

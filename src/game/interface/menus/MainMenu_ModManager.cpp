@@ -48,10 +48,10 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* MainMenu_ModManager_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
+PairB220* MainMenu_ModManager_lambda_3763db3e_ctor(PairB220* self, void* _ArHandle, void* _Pres)
 {
-    self->first = first;
-    self->second = second;
+    self->first = _ArHandle;
+    self->second = _Pres;
     return self;
 }
 }   // namespace ns_MainMenu_ModManager_lambda_3763db3e_ctor
@@ -83,9 +83,9 @@ bool HolderStub::MainMenu_ModManager_lambda_3763db3e_operator_call(void **item)
 // @f4 0x140b5f460
 namespace ns_MainMenu_ModManager_lambda_3917b636_ctor {
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* MainMenu_ModManager_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* MainMenu_ModManager_lambda_3917b636_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 }   // namespace ns_MainMenu_ModManager_lambda_3917b636_ctor
@@ -101,9 +101,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool MainMenu_ModManager_lambda_3917b636_operator_call(HandleOwner* owner, void** handle)
+bool MainMenu_ModManager_lambda_3917b636_operator_call(HandleOwner* owner, void** aHandle)
 {
-    void* entry = *handle;
+    void* entry = *aHandle;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_NiNode((char*)BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, entry, owner->key);
@@ -125,10 +125,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool MainMenu_ModManager_lambda_4b841932_operator_call(void* context, Entry** item)
+bool MainMenu_ModManager_lambda_4b841932_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -2053,25 +2053,25 @@ static inline void FreeMemory(void* memory)
 }
 
 // Interlaced image: decode seven passes and scatter each into the full-size buffer.
-int stbi_create_png_image_MainMenu_ModManager(Image* image, uint8_t* source, int remaining, int elementSize, int param5, int param6, int interlaced)
+int stbi_create_png_image_MainMenu_ModManager(Image* a, uint8_t* image_data, int image_data_len, int out_n, int depth, int color, int interlaced)
 {
     if (interlaced == 0)
-        return stbi_create_png_image_raw_MainMenu_ModManager(image, source, remaining, elementSize, image->header->width, image->header->height, param5, param6);
+        return stbi_create_png_image_raw_MainMenu_ModManager(a, image_data, image_data_len, out_n, a->header->width, a->header->height, depth, color);
 
-    size_t totalSize = image->header->height * image->header->width * elementSize;
+    size_t totalSize = a->header->height * a->header->width * out_n;
     uint8_t* buffer = static_cast<uint8_t*>(AllocMemory(totalSize));
 
     for (int pass = 0; pass < 7; ++pass) {
-        const int startColumn[7] = { 0, 4, 0, 2, 0, 1, 0 };
-        const int startRow[7] = { 0, 0, 4, 0, 2, 0, 1 };
-        const int columnStep[7] = { 8, 8, 4, 4, 2, 2, 1 };
-        const int rowStep[7] = { 8, 8, 8, 4, 4, 2, 2 };
+        const int xorig[7] = { 0, 4, 0, 2, 0, 1, 0 };
+        const int yorig[7] = { 0, 0, 4, 0, 2, 0, 1 };
+        const int xspc[7] = { 8, 8, 4, 4, 2, 2, 1 };
+        const int yspc[7] = { 8, 8, 8, 4, 4, 2, 2 };
 
-        int columns = (image->header->width - startColumn[pass] + columnStep[pass] - 1) / columnStep[pass];
-        int rows = (image->header->height - startRow[pass] + rowStep[pass] - 1) / rowStep[pass];
+        int columns = (a->header->width - xorig[pass] + xspc[pass] - 1) / xspc[pass];
+        int rows = (a->header->height - yorig[pass] + yspc[pass] - 1) / yspc[pass];
         if (columns && rows) {
-            unsigned int passSize = (((image->header->bitsPerPixel * columns * param5 + 7) >> 3) + 1) * rows;
-            if (!stbi_create_png_image_raw_MainMenu_ModManager(image, source, remaining, elementSize, columns, rows, param5, param6)) {
+            unsigned int passSize = (((a->header->bitsPerPixel * columns * depth + 7) >> 3) + 1) * rows;
+            if (!stbi_create_png_image_raw_MainMenu_ModManager(a, image_data, image_data_len, out_n, columns, rows, depth, color)) {
                 FreeMemory(buffer);
                 return 0;
             }
@@ -2079,18 +2079,18 @@ int stbi_create_png_image_MainMenu_ModManager(Image* image, uint8_t* source, int
             for (int row = 0; row < rows; ++row) {
                 for (int column = 0; column < columns; ++column) {
                     memcpy(
-                        buffer + (row * rowStep[pass] + startRow[pass]) * image->header->width * elementSize + (column * columnStep[pass] + startColumn[pass]) * elementSize,
-                        image->pixels + (row * columns + column) * elementSize,
-                        elementSize);
+                        buffer + (row * yspc[pass] + yorig[pass]) * a->header->width * out_n + (column * xspc[pass] + xorig[pass]) * out_n,
+                        a->pixels + (row * columns + column) * out_n,
+                        out_n);
                 }
             }
 
-            FreeMemory(image->pixels);
-            source += passSize;
-            remaining -= passSize;
+            FreeMemory(a->pixels);
+            image_data += passSize;
+            image_data_len -= passSize;
         }
     }
-    image->pixels = buffer;
+    a->pixels = buffer;
     return 1;
 }
 }   // namespace ns_stbi_create_png_image_MainMenu_ModManager
@@ -2905,32 +2905,32 @@ BSGameDataSystemUtility* BSGameDataSystemUtility_QInstance() throw();
 extern const char* sModsDownloadDirectory_uValue_str;
 
 // Builds the manifest path of a Creation Club entry from its contentId and version members.
-void ModManagerPluginUtility_GetManifestFilepath(const Value* entry, BSFixedString& manifestPath)
+void ModManagerPluginUtility_GetManifestFilepath(const Value* arModDataObj, BSFixedString& arManifestFile)
 {
-    ManifestPathString path;
-    ManifestMembers members;
+    ManifestPathString strmanifestFilename;
+    ManifestMembers contentIdVal;
     const char* id = 0;
     int32_t number = 0;
     bool found = false;
-    if (entry->GetMember("contentId", &members.contentId) && entry->GetMember("localVersion", &members.version) && members.version.GetType() == 3)
+    if (arModDataObj->GetMember("contentId", &contentIdVal.contentId) && arModDataObj->GetMember("localVersion", &contentIdVal.version) && contentIdVal.version.GetType() == 3)
     {
-        number = members.version.GetInt();
-        id = members.contentId.GetString();
+        number = contentIdVal.version.GetInt();
+        id = contentIdVal.contentId.GetString();
         found = true;
     }
-    else if (entry->GetMember("contentId", &members.contentId) && entry->GetMember("version", &members.version) && members.version.GetType() == 3)
+    else if (arModDataObj->GetMember("contentId", &contentIdVal.contentId) && arModDataObj->GetMember("version", &contentIdVal.version) && contentIdVal.version.GetType() == 3)
     {
-        number = members.version.GetInt();
-        id = members.contentId.GetString();
+        number = contentIdVal.version.GetInt();
+        id = contentIdVal.contentId.GetString();
         found = true;
     }
     if (found)
     {
         const char* prefix = sModsDownloadDirectory_uValue_str;
         const char* dataPath = BSGameDataSystemUtility_QInstance()->dataPath;
-        path.BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF("%s%s/%s-%d.manifest", dataPath, prefix, id, number);
+        strmanifestFilename.BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF("%s%s/%s-%d.manifest", dataPath, prefix, id, number);
     }
-    manifestPath.BSFixedString_operator_shl(path.c_str());
+    arManifestFile.BSFixedString_operator_shl(strmanifestFilename.c_str());
 }
 }   // namespace ns_ModManagerPluginUtility_GetManifestFilepath
 
@@ -3107,15 +3107,15 @@ extern uint32_t ModManager_QueuedActions;
 void ModManager_ShowSpinnerText(const char* text);
 
 // Stores the three values, clears the counter and starts with the initializing text.
-void ModManager_StartInitModManager(const Value& first, const Value& second, const Value& third)
+void ModManager_StartInitModManager(const Value& arManagerObj, const Value& arLoginObj, const Value& arPluginArray)
 {
     BSPlatform_BSBethesdaPlatform_SubmitBizIntClientTrackingEvent(BSTSingletonSDMBase_pinstanceS_BSPlatform, 2);
     if (!BSTSingletonSDMBase_pinstanceS_BSPlatform->unk0A) {
         BSPlatform_BSBethesdaPlatform_Initialize(BSTSingletonSDMBase_pinstanceS_BSPlatform, nullptr, nullptr);
     }
-    ModManager_ManagerObj = first;
-    ModManager_LoginObj = second;
-    ModManager_LibraryPluginArray = third;
+    ModManager_ManagerObj = arManagerObj;
+    ModManager_LoginObj = arLoginObj;
+    ModManager_LibraryPluginArray = arPluginArray;
     ModManager_ModDataInitState = 0;
     ModManager_ShowSpinnerText("$Initializing...");
     ModManager_QueuedActions |= 1;
@@ -3183,11 +3183,11 @@ extern BSString ModManager_strCKMDownloadFolder;
 void ModManager_InitModsStagingFolders()
 {
 	const char* prefix = sModsDownloadDirectory_uValue_str;
-	PathString path;
-	path.BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF("%s%s", BSGameDataSystemUtility_QInstance()->dataPath, prefix);
-	BSSystemDir_MakeDir(path.c_str());
-	path.BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF("%sdata", BSGameDataSystemUtility_QInstance()->dataPath);
-	BSSystemDir_MakeDir(path.c_str());
+	PathString strPath;
+	strPath.BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF("%s%s", BSGameDataSystemUtility_QInstance()->dataPath, prefix);
+	BSSystemDir_MakeDir(strPath.c_str());
+	strPath.BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF("%sdata", BSGameDataSystemUtility_QInstance()->dataPath);
+	BSSystemDir_MakeDir(strPath.c_str());
 	prefix = sModsDownloadDirectory_uValue_str;
 	BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(&ModManager_strCKMDownloadFolder, "%s%s/", BSGameDataSystemUtility_QInstance()->dataPath, prefix);
 }
@@ -3458,17 +3458,17 @@ struct EntryList {
     Entry* begin() { return size == 0 ? 0 : data; }
 };
 
-void ModManager_AddDataEntries(EntryList* list, Value* array)
+void ModManager_AddDataEntries(EntryList* arSearchResults, Value* arEntryArray)
 {
-    for (Entry* it = list->begin(); it != (list->size == 0 ? 0 : list->data + list->size); ++it) {
+    for (Entry* it = arSearchResults->begin(); it != (arSearchResults->size == 0 ? 0 : arSearchResults->data + arSearchResults->size); ++it) {
         ModManager_AddModInfoToMap(it);
-        Value member;
+        Value newObject;
         if (BSPlatform_BSUserContent_IsDownloadable(it)) {
             const char* name = it->name;
             if (!name)
                 name = "";
-            if (ModManager_ModsDataMap->GetMember(ModManager_ModsDataMap_mValue_IValue, name, &member, (ModManager_ModsDataMap_Type & 0x8f) == 10))
-                array->interface->PushBack(array->data.object, &member);
+            if (ModManager_ModsDataMap->GetMember(ModManager_ModsDataMap_mValue_IValue, name, &newObject, (ModManager_ModsDataMap_Type & 0x8f) == 10))
+                arEntryArray->interface->PushBack(arEntryArray->data.object, &newObject);
         }
     }
 }
@@ -3497,7 +3497,7 @@ void Scaleform_GFx_Value_ObjectInterface_SetMember(void* obj, void* data, const 
 void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* obj, Value* value, void* data);
 
 // Walks a generic array; for each element whose filename matches, stores the source value into its dataObj member.
-void ModManager_AddModDataToPluginArray(const char* name, Value* source)
+void ModManager_AddModDataToPluginArray(const char* astrPluginName, Value* arModDataObj)
 {
     unsigned int count;
     if ((ModManager_LibraryPluginArray.Type & 0x8f) == 9)
@@ -3506,36 +3506,36 @@ void ModManager_AddModDataToPluginArray(const char* name, Value* source)
         count = 0;
 
     for (unsigned int i = 0; i < count; ++i) {
-        Value elem;
-        Value field;
-        Value member;
-        elem.obj = nullptr; elem.Type = 0;
-        field.obj = nullptr; field.Type = 0;
-        member.obj = nullptr; member.Type = 0;
+        Value pluginObj;
+        Value currentText;
+        Value tempVal;
+        pluginObj.obj = nullptr; pluginObj.Type = 0;
+        currentText.obj = nullptr; currentText.Type = 0;
+        tempVal.obj = nullptr; tempVal.Type = 0;
 
-        Scaleform_GFx_Value_ObjectInterface_GetElement(ModManager_LibraryPluginArray.obj, ModManager_LibraryPluginArray.data, i, &elem);
-        Scaleform_GFx_Value_ObjectInterface_GetMember(elem.obj, elem.data, "filename", &field, IsObjectKind(elem.Type));
-        void* fieldData = IsRefcounted(field.Type) ? *static_cast<void**>(field.data) : field.data;
-        if (_stricmp(name, static_cast<const char*>(fieldData)) == 0) {
-            Scaleform_GFx_Value_ObjectInterface_GetMember(source->obj, source->data, "text", &member, IsObjectKind(source->Type));
-            Scaleform_GFx_Value_ObjectInterface_SetMember(elem.obj, elem.data, "text", &member, IsObjectKind(elem.Type));
-            Scaleform_GFx_Value_ObjectInterface_SetMember(elem.obj, elem.data, "dataObj", source, IsObjectKind(elem.Type));
+        Scaleform_GFx_Value_ObjectInterface_GetElement(ModManager_LibraryPluginArray.obj, ModManager_LibraryPluginArray.data, i, &pluginObj);
+        Scaleform_GFx_Value_ObjectInterface_GetMember(pluginObj.obj, pluginObj.data, "filename", &currentText, IsObjectKind(pluginObj.Type));
+        void* fieldData = IsRefcounted(currentText.Type) ? *static_cast<void**>(currentText.data) : currentText.data;
+        if (_stricmp(astrPluginName, static_cast<const char*>(fieldData)) == 0) {
+            Scaleform_GFx_Value_ObjectInterface_GetMember(arModDataObj->obj, arModDataObj->data, "text", &tempVal, IsObjectKind(arModDataObj->Type));
+            Scaleform_GFx_Value_ObjectInterface_SetMember(pluginObj.obj, pluginObj.data, "text", &tempVal, IsObjectKind(pluginObj.Type));
+            Scaleform_GFx_Value_ObjectInterface_SetMember(pluginObj.obj, pluginObj.data, "dataObj", arModDataObj, IsObjectKind(pluginObj.Type));
         }
-        if (IsRefcounted(member.Type)) {
-            Scaleform_GFx_Value_ObjectInterface_ObjectRelease(member.obj, &member, member.data);
-            member.obj = nullptr;
+        if (IsRefcounted(tempVal.Type)) {
+            Scaleform_GFx_Value_ObjectInterface_ObjectRelease(tempVal.obj, &tempVal, tempVal.data);
+            tempVal.obj = nullptr;
         }
-        bool fieldRef = IsRefcounted(field.Type);
-        member.Type = 0;
+        bool fieldRef = IsRefcounted(currentText.Type);
+        tempVal.Type = 0;
         if (fieldRef) {
-            Scaleform_GFx_Value_ObjectInterface_ObjectRelease(field.obj, &field, field.data);
-            field.obj = nullptr;
+            Scaleform_GFx_Value_ObjectInterface_ObjectRelease(currentText.obj, &currentText, currentText.data);
+            currentText.obj = nullptr;
         }
-        bool elemRef = IsRefcounted(elem.Type);
-        field.Type = 0;
+        bool elemRef = IsRefcounted(pluginObj.Type);
+        currentText.Type = 0;
         if (elemRef) {
-            Scaleform_GFx_Value_ObjectInterface_ObjectRelease(elem.obj, &elem, elem.data);
-            elem.obj = nullptr;
+            Scaleform_GFx_Value_ObjectInterface_ObjectRelease(pluginObj.obj, &pluginObj, pluginObj.data);
+            pluginObj.obj = nullptr;
         }
     }
 }
@@ -3553,10 +3553,10 @@ uint8_t ModManager_InstallMod_NoUpdate(void*);
 void ModManager_SetLoadedPlugins(bool);
 void Scaleform_GFx_Value_ObjectInterface_Invoke(void*, void*, int, const char*, void*, int64_t, bool);
 
-void ModManager_InstallMod(void* object)
+void ModManager_InstallMod(void* arModEntry)
 {
-    if (ModManager_InstallMod_NoUpdate(object) != 0) {
-        Scaleform_GFx_Value_ObjectInterface_Invoke(ModManager_ManagerObj, ModManager_ManagerObj_mValue_IValue, 0, "onDataObjectChange", object, 1, (ModManager_ManagerObj_Type & 143) == 10);
+    if (ModManager_InstallMod_NoUpdate(arModEntry) != 0) {
+        Scaleform_GFx_Value_ObjectInterface_Invoke(ModManager_ManagerObj, ModManager_ManagerObj_mValue_IValue, 0, "onDataObjectChange", arModEntry, 1, (ModManager_ManagerObj_Type & 143) == 10);
         ModManager_SetLoadedPlugins(true);
     }
 }
@@ -3572,10 +3572,10 @@ void ModManager_UninstallMod_NoUpdate(void*);
 void ModManager_SetLoadedPlugins(bool);
 void Scaleform_GFx_Value_ObjectInterface_Invoke(void*, void*, int, const char*, void*, uint64_t, bool);
 
-void ModManager_UninstallMod(void* object)
+void ModManager_UninstallMod(void* arModEntry)
 {
-    ModManager_UninstallMod_NoUpdate(object);
-    Scaleform_GFx_Value_ObjectInterface_Invoke(ModManager_ManagerObj, ModManager_ManagerObj_mValue_IValue, 0, "onDataObjectChange", object, 1, (ModManager_ManagerObj_Type & 143) == 10);
+    ModManager_UninstallMod_NoUpdate(arModEntry);
+    Scaleform_GFx_Value_ObjectInterface_Invoke(ModManager_ManagerObj, ModManager_ManagerObj_mValue_IValue, 0, "onDataObjectChange", arModEntry, 1, (ModManager_ManagerObj_Type & 143) == 10);
     ModManager_SetLoadedPlugins(true);
 }
 }   // namespace ns_ModManager_UninstallMod
@@ -3618,21 +3618,21 @@ extern "C" void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* object, 
 
 // Loads the named value for the holder, clears the matching table entry and
 // releases the temporary value.  src: reasoned name
-extern "C" void ModManager_UninstallMod_NonBNet(Value* self)
+extern "C" void ModManager_UninstallMod_NonBNet(Value* arModEntry)
 {
-    LoadedValue value;
-    value.object = NULL;
-    value.type = 0;
+    LoadedValue pluginNameVal;
+    pluginNameVal.object = NULL;
+    pluginNameVal.type = 0;
 
-    bool flag = (self->flags & 0x8f) == 0xa;
-    Scaleform_GFx_Value_ObjectInterface_GetMember(self->resource, self->argument, "filename", &value, flag);
+    bool flag = (arModEntry->flags & 0x8f) == 0xa;
+    Scaleform_GFx_Value_ObjectInterface_GetMember(arModEntry->resource, arModEntry->argument, "filename", &pluginNameVal, flag);
 
-    unsigned char indirect = (unsigned char)(value.type >> 6);
+    unsigned char indirect = (unsigned char)(pluginNameVal.type >> 6);
     const char* name;
     if ((indirect & 1) != 0)
-        name = *(const char**)value.payload;
+        name = *(const char**)pluginNameVal.payload;
     else
-        name = (const char*)value.payload;
+        name = (const char*)pluginNameVal.payload;
 
     void* entry = TESDataHandler_GetListFile(BSTSingletonSDMBase_pinstanceS_TESDataHandler, name);
     if (entry != NULL)
@@ -3640,9 +3640,9 @@ extern "C" void ModManager_UninstallMod_NonBNet(Value* self)
 
     ModManager_SetLoadedPlugins(true);
 
-    indirect = (unsigned char)(value.type >> 6);
+    indirect = (unsigned char)(pluginNameVal.type >> 6);
     if ((indirect & 1) != 0)
-        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(value.object, &value, value.payload);
+        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(pluginNameVal.object, &pluginNameVal, pluginNameVal.payload);
 }
 }   // namespace ns_ModManager_UninstallMod_NonBNet
 
@@ -3952,27 +3952,27 @@ void ModManager_SetLoadedPlugins(bool);
 
 void ModManager_DoDeleteModFromLibrary(Value* args) {
     ModManager_ChangedPluginOrder = true;
-    Value dataObj;
-    Value contentId;
-    Value entry;
-    if (args->Get("dataObj", dataObj) && dataObj.Get("contentId", contentId) &&
-        (ModManager_ModsDataMap.Get(contentId.String(), entry) || ModManager_BlacklistedMods.Get(contentId.String(), entry)) &&
+    Value dataObjVal;
+    Value contentIdVal;
+    Value modDataObj;
+    if (args->Get("dataObj", dataObjVal) && dataObjVal.Get("contentId", contentIdVal) &&
+        (ModManager_ModsDataMap.Get(contentIdVal.String(), modDataObj) || ModManager_BlacklistedMods.Get(contentIdVal.String(), modDataObj)) &&
         BSPlatform_BSBethesdaPlatform_IsLoggedIn(BSTSingletonSDMBase_pinstanceS_BSPlatform, true)) {
-        ModManager_DoDeleteMod(&entry);
+        ModManager_DoDeleteMod(&modDataObj);
     } else {
-        Value filename;
-        FixedStringBuffer260 folder;
-        bool found = false;
-        char pluginName[260];
-        memset(pluginName, 0, sizeof(pluginName));
-        args->Get("filename", filename);
+        Value filenameVal;
+        FixedStringBuffer260 strfoundManifest;
+        bool foundManifest = false;
+        char strcontentId[260];
+        memset(strcontentId, 0, sizeof(strcontentId));
+        args->Get("filename", filenameVal);
         const char* modsFolder = sModsDownloadDirectory_uValue_str;
-        FixedStringBuffer260 path;
-        FormatFixedString260(&path, "%s%s", BSGameDataSystemUtility_QInstance()->documents, modsFolder);
+        FixedStringBuffer260 strPath;
+        FormatFixedString260(&strPath, "%s%s", BSGameDataSystemUtility_QInstance()->documents, modsFolder);
 
         {
-        SearchContext context = { pluginName, &found, &filename, &folder };
-        const char* directory = path.Get();
+        SearchContext context = { strcontentId, &foundManifest, &filenameVal, &strfoundManifest };
+        const char* directory = strPath.Get();
         int result = 1;
         FileFinder finder;
         BSSystemDir_ctor(&finder, directory);
@@ -3989,23 +3989,23 @@ void ModManager_DoDeleteModFromLibrary(Value* args) {
         BSSystemDir_dtor(&finder);
         }
 
-        if (found) {
-            ModManagerPluginUtility_DeleteFilesUsingManifest(folder.Get());
-            BSSystemFile_DeleteFileA(folder.Get());
+        if (foundManifest) {
+            ModManagerPluginUtility_DeleteFilesUsingManifest(strfoundManifest.Get());
+            BSSystemFile_DeleteFileA(strfoundManifest.Get());
         } else {
-            ModFile* file = TESDataHandler_GetListFile(BSTSingletonSDMBase_pinstanceS_TESDataHandler, filename.String());
+            ModFile* file = TESDataHandler_GetListFile(BSTSingletonSDMBase_pinstanceS_TESDataHandler, filenameVal.String());
             if (file) {
                 TESFile_SetChecked(file, false);
                 TESFile_CloseTES(file, true);
                 TESDataHandler_RemoveListFile(BSTSingletonSDMBase_pinstanceS_TESDataHandler, file);
             }
             ModManager_FixModDependencies();
-            FormatFixedString260(&path, "%sdata/%s", BSGameDataSystemUtility_QInstance()->documents, filename.String());
-            BSSystemFile_DeleteFileA(path.Get());
+            FormatFixedString260(&strPath, "%sdata/%s", BSGameDataSystemUtility_QInstance()->documents, filenameVal.String());
+            BSSystemFile_DeleteFileA(strPath.Get());
 
             FixedStringBuffer260 baseName;
-            FixedStringBuffer260 extension;
-            FilePathUtilities_SplitExt(filename.String(), &baseName, &extension);
+            FixedStringBuffer260 fileExt;
+            FilePathUtilities_SplitExt(filenameVal.String(), &baseName, &fileExt);
             FixedStringBuffer260 archiveName;
             FormatFixedString260(&archiveName, "%s%s", baseName.Get(), TESDataHandler_pMainArchiveSuffixC[0]);
             BSFixedString archive;
@@ -4014,20 +4014,20 @@ void ModManager_DoDeleteModFromLibrary(Value* args) {
             FormatFixedString260(&archiveName, "%s%s", baseName.Get(), TESDataHandler_pMainArchiveSuffixC[1]);
             BSFixedString_operator_shl(&archive, archiveName.Get());
             TESDataHandler_CloseRegisteredArchive(BSTSingletonSDMBase_pinstanceS_TESDataHandler, &archive);
-            FormatFixedString260(&path, "%sdata/%s%s", Documents(), baseName.Get(), TESDataHandler_pMainArchiveSuffixC[0]);
-            BSSystemFile_DeleteFileA(path.Get());
-            FormatFixedString260(&path, "%sdata/%s%s", Documents(), baseName.Get(), TESDataHandler_pMainArchiveSuffixC[1]);
-            BSSystemFile_DeleteFileA(path.Get());
+            FormatFixedString260(&strPath, "%sdata/%s%s", Documents(), baseName.Get(), TESDataHandler_pMainArchiveSuffixC[0]);
+            BSSystemFile_DeleteFileA(strPath.Get());
+            FormatFixedString260(&strPath, "%sdata/%s%s", Documents(), baseName.Get(), TESDataHandler_pMainArchiveSuffixC[1]);
+            BSSystemFile_DeleteFileA(strPath.Get());
             BSFixedString_dtor(&archive);
         }
         ModManager_SetLoadedPlugins(true);
-        path.Release();
-        folder.Release();
-        filename.Clear();
+        strPath.Release();
+        strfoundManifest.Release();
+        filenameVal.Clear();
     }
-    entry.Clear();
-    contentId.Clear();
-    dataObj.Clear();
+    modDataObj.Clear();
+    contentIdVal.Clear();
+    dataObjVal.Clear();
 }
 }   // namespace ns_ModManager_DoDeleteModFromLibrary
 
@@ -4120,13 +4120,13 @@ struct Range {
     }
 };
 
-bool ModManager_IsPluginBlacklisted(const char* name)
+bool ModManager_IsPluginBlacklisted(const char* aPluginFileName)
 {
     Range r(ModManager_BlacklistedPluginFiles, ModManager_BlacklistedPluginFiles_iSize);
     void** it = r.first;
     bool found = false;
     for (; it != r.last; ++it) {
-        found = strcmp(BSFixedString_QString(it), name) == 0;
+        found = strcmp(BSFixedString_QString(it), aPluginFileName) == 0;
         if (found)
             break;
     }
@@ -4165,20 +4165,20 @@ void Scaleform_GFx_Value_ObjectInterface_GetMember(void* movie, void* root, cons
 void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* objectInterface, MovieValue* value, const char* data);
 DownloadedTextureData* ModManager_GetDownloadedTexture(const char* name);
 
-void ModManager_OnDisplayImage(Value* menu)
+void ModManager_OnDisplayImage(Value* arDataObj)
 {
-    MovieValue value;
-    value.objectInterface = 0;
-    value.type = 0;
-    Scaleform_GFx_Value_ObjectInterface_GetMember(menu->movie, menu->root, "imageTextureName", &value, (menu->flags & 0x8F) == 0xA);
+    MovieValue imageNameVal;
+    imageNameVal.objectInterface = 0;
+    imageNameVal.type = 0;
+    Scaleform_GFx_Value_ObjectInterface_GetMember(arDataObj->movie, arDataObj->root, "imageTextureName", &imageNameVal, (arDataObj->flags & 0x8F) == 0xA);
 
-    if ((value.type & 0x8F) == 6)
+    if ((imageNameVal.type & 0x8F) == 6)
     {
         const char* name;
-        if ((uint8_t)(value.type >> 6) & 1)
-            name = *(const char**)value.data.string;
+        if ((uint8_t)(imageNameVal.type >> 6) & 1)
+            name = *(const char**)imageNameVal.data.string;
         else
-            name = value.data.string;
+            name = imageNameVal.data.string;
 
         DownloadedTextureData* entry = ModManager_GetDownloadedTexture(name);
         if (entry != 0)
@@ -4189,8 +4189,8 @@ void ModManager_OnDisplayImage(Value* menu)
         }
     }
 
-    if ((uint8_t)(value.type >> 6) & 1)
-        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(value.objectInterface, &value, value.data.string);
+    if ((uint8_t)(imageNameVal.type >> 6) & 1)
+        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(imageNameVal.objectInterface, &imageNameVal, imageNameVal.data.string);
 }
 }   // namespace ns_ModManager_OnDisplayImage
 
@@ -4246,13 +4246,13 @@ static inline bool IsEmpty(const char* s)
     return !s || !*s;
 }
 
-DownloadedTextureData* ModManager_GetDownloadedTexture(const char* str)
+DownloadedTextureData* ModManager_GetDownloadedTexture(const char* astrTextureName)
 {
     DownloadedTextureData* result = nullptr;
     for (uint32_t i = 0; !result && i < 0x7d; ++i) {
         DownloadedTextureData* entry = &ModManager_DownloadedTexturesA[i];
-        if ((!IsEmpty(BSScaleformExternalTexture_GetTextureName(entry)) && _stricmp(BSScaleformExternalTexture_GetTextureName(entry), str) == 0) ||
-            (IsEmpty(BSScaleformExternalTexture_GetTextureName(entry)) && (!str || !*str)))
+        if ((!IsEmpty(BSScaleformExternalTexture_GetTextureName(entry)) && _stricmp(BSScaleformExternalTexture_GetTextureName(entry), astrTextureName) == 0) ||
+            (IsEmpty(BSScaleformExternalTexture_GetTextureName(entry)) && (!astrTextureName || !*astrTextureName)))
         {
             result = &ModManager_DownloadedTexturesA[i];
         }
@@ -4668,8 +4668,8 @@ struct DecodedImageInfo {
 };
 
 // src: reasoned name from decoding an in-memory PNG and passing the texture to the receiver.
-void LoadDownloadedPngTexture(ImageDownloadRequest* request, ImageReceiver* receiver) {
-    if (!request || !receiver) {
+void LoadDownloadedPngTexture(ImageDownloadRequest* request, ImageReceiver* apDestData) {
+    if (!request || !apDestData) {
         return;
     }
 
@@ -4739,9 +4739,9 @@ void LoadDownloadedPngTexture(ImageDownloadRequest* request, ImageReceiver* rece
     }
 
     const size_t size = components * height * width;
-    AlignedPixelBuffer buffer;
-    MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, size, 8);
-    memcpy_s(buffer, size, pixels, size);
+    AlignedPixelBuffer imageBuffer;
+    MemoryManager_AutoScrapBuffer_ctor_uint64(&imageBuffer, size, 8);
+    memcpy_s(imageBuffer, size, pixels, size);
 
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -4760,18 +4760,18 @@ void LoadDownloadedPngTexture(ImageDownloadRequest* request, ImageReceiver* rece
     const int rgba8UnormFormat = 28;
     if (components == rgbaComponents) {
         texture->pRendererTexture =
-            BSGraphics_Renderer_CreateTextureFromBuffer(&BSGraphics_gRenderer, width, height, buffer, false, false, 0, rgba8UnormFormat, false);
+            BSGraphics_Renderer_CreateTextureFromBuffer(&BSGraphics_gRenderer, width, height, imageBuffer, false, false, 0, rgba8UnormFormat, false);
     }
 
-    BSScaleformExternalTexture_SetTexture(receiver, texture);
-    BSScaleformExternalTexture_QGamebryoTexture(receiver);
+    BSScaleformExternalTexture_SetTexture(apDestData, texture);
+    BSScaleformExternalTexture_QGamebryoTexture(apDestData);
 
     void* encodedData = request->data;
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, encodedData, false);
-    MemoryManager_AutoScrapBuffer_dtor(&buffer);
+    MemoryManager_AutoScrapBuffer_dtor(&imageBuffer);
 }
 }   // namespace ns_ModManager_LoadPNGIntoScaleformTexture
 
@@ -5032,51 +5032,51 @@ struct Pending {
 Request* ModManager_SavedGFxValueRequest_ctor(void* memory, int kind, uint64_t id, Pending* pending, void* extra);
 void ModManager_AddAsyncRequest_NoCreate(Request* request);
 
-Request* ModManager_AddAsyncRequest(int kind, uint64_t id, void* callback)
+Request* ModManager_AddAsyncRequest(int aType, uint64_t aID, void* aAffectedContent)
 {
-    if (id == (uint64_t)-1)
+    if (aID == (uint64_t)-1)
         return 0;
     Request* request;
-    switch ((uint32_t)kind) {
+    switch ((uint32_t)aType) {
     case 11:
-        request = (Request*)new ModManager::DownloadModRequest(id, kind, callback);
+        request = (Request*)new ModManager::DownloadModRequest(aID, aType, aAffectedContent);
         break;
     case 15:
         {
             void* memory = operator_new(0x40);
-            request = memory ? ModManager_CategorySearchRequest_ctor(memory, kind, id, callback) : 0;
+            request = memory ? ModManager_CategorySearchRequest_ctor(memory, aType, aID, aAffectedContent) : 0;
         }
         break;
     case 16:
     case 17:
         {
             void* memory = operator_new(0x180);
-            request = memory ? ModManager_GetDetailsRequest_ctor(memory, kind, id, callback) : 0;
+            request = memory ? ModManager_GetDetailsRequest_ctor(memory, aType, aID, aAffectedContent) : 0;
         }
         break;
     case 14:
         {
             void* memory = operator_new(0x40);
             if (memory) {
-                Pending pending(callback);
-                request = ModManager_SavedGFxValueRequest_ctor(memory, kind, id, &pending, 0);
+                Pending pending(aAffectedContent);
+                request = ModManager_SavedGFxValueRequest_ctor(memory, aType, aID, &pending, 0);
             } else {
                 request = 0;
             }
         }
         break;
     case 22:
-        request = (Request*)new ModManager::GetIntRequest(id, kind, callback);
+        request = (Request*)new ModManager::GetIntRequest(aID, aType, aAffectedContent);
         break;
     case 24:
-        request = (Request*)new ModManager::StringStringRequest(id, kind, callback);
+        request = (Request*)new ModManager::StringStringRequest(aID, aType, aAffectedContent);
         break;
     default:
         {
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false);
-            request = (Request*)new (memory) ModManager::AsyncModRequest(id, kind, callback);
+            request = (Request*)new (memory) ModManager::AsyncModRequest(aID, aType, aAffectedContent);
         }
         break;
     }
@@ -5102,7 +5102,7 @@ extern unsigned char ModManager_AsyncLogLock[];
 void BSReadWriteLock_LockForRead(void* object);
 void BSReadWriteLock_UnlockRead(void* object);
 
-void ModManager_StandardBnetCallbackFn(uint32_t index, void* value)
+void ModManager_StandardBnetCallbackFn(uint32_t aeResult, void* aRequestID)
 {
     BSReadWriteLock_LockForRead(&ModManager_AsyncLogLock);
     uint32_t count = ModManager_AsyncRequestLog_iSize;
@@ -5117,7 +5117,7 @@ void ModManager_StandardBnetCallbackFn(uint32_t index, void* value)
             if (found != -1)
                 break;
             Entry* entry = *it;
-            if (entry->value == value)
+            if (entry->value == aRequestID)
                 found = i;
             ++i;
             ++it;
@@ -5125,7 +5125,7 @@ void ModManager_StandardBnetCallbackFn(uint32_t index, void* value)
         if (found != -1)
         {
             Entry* result = entries[found];
-            result->index = index;
+            result->index = aeResult;
         }
     }
     BSReadWriteLock_UnlockRead(&ModManager_AsyncLogLock);
@@ -5867,10 +5867,10 @@ namespace ns_MainMenu_ModManager_lambda_9e1d48c8_operator_call {
 // Deletes a Creation Kit module file when the given path ends in ".ckm".
 void BSSystemFile_DeleteFileA(const char* path);
 
-int MainMenu_ModManager_lambda_9e1d48c8_operator_call(void* owner, const char* path) {
-    const char* extension = strrchr(path, '.');
+int MainMenu_ModManager_lambda_9e1d48c8_operator_call(void* owner, const char* apFilePath) {
+    const char* extension = strrchr(apFilePath, '.');
     if (extension != nullptr && _stricmp(extension, ".ckm") == 0) {
-        BSSystemFile_DeleteFileA(path);
+        BSSystemFile_DeleteFileA(apFilePath);
     }
     return 1;
 }
@@ -5939,13 +5939,13 @@ struct ItemArray
     BSTArrayBase base;
 };
 
-void ItemArray::ClearArray_ModManager_AsyncModRequest_BSTArrayHeapAllocator(bool release)
+void ItemArray::ClearArray_ModManager_AsyncModRequest_BSTArrayHeapAllocator(bool abFreeMemory)
 {
     for (Item* item : *this)
         delete item;
     if (allocator.data)
     {
-        if (release)
+        if (abFreeMemory)
             allocator.Deallocate();
         base.size = 0;
     }
@@ -6000,17 +6000,17 @@ struct SearchArray
     uint32_t count;
 };
 
-int Find_lambda_e175790a(SearchArray* array, SearchValue* target, uint32_t startIndex)
+int Find_lambda_e175790a(SearchArray* arArray, SearchValue* arValue, uint32_t aiStartIndex)
 {
-    uint32_t count = array->count;
+    uint32_t count = arArray->count;
     int found = -1;
-    for (uint64_t index = startIndex; startIndex < count; ++startIndex, ++index)
+    for (uint64_t index = aiStartIndex; aiStartIndex < count; ++aiStartIndex, ++index)
     {
         if (found != -1)
             break;
-        Entry* entry = array->entries[index];
-        if (entry->value == target->value)
-            found = (int)startIndex;
+        Entry* entry = arArray->entries[index];
+        if (entry->value == arValue->value)
+            found = (int)aiStartIndex;
     }
     return found;
 }
@@ -6040,11 +6040,11 @@ struct PointerArray {
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_ModManager_DownloadImageRequest_BSTArray(PointerArray* array, void* const& item)
+int32_t Find_ModManager_DownloadImageRequest_BSTArray(PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (array->elements[i] == item) {
+    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
+        if (arArray->elements[i] == arValue) {
             index = i;
         }
     }
@@ -6200,11 +6200,11 @@ struct ElementList {
 int MainMenu_ModManager_lambda_62b8d407_operator_call(void* context, void** element);
 
 // Applies a check to every element of a list; stops at the first result that is not 1.
-int BSTArray_BSFixedString_BSTArrayHeapAllocator_ForEach_lambda_62b8d407(ElementList* list, void* context)
+int BSTArray_BSFixedString_BSTArrayHeapAllocator_ForEach_lambda_62b8d407(ElementList* list, void* functor)
 {
     int result = 1;
     for (void*& element : *list) {
-        result = MainMenu_ModManager_lambda_62b8d407_operator_call(context, &element);
+        result = MainMenu_ModManager_lambda_62b8d407_operator_call(functor, &element);
         if (result != 1)
             break;
     }
@@ -6242,33 +6242,33 @@ static inline bool TestFileAttrBit(uint32_t attrs, uint32_t bit) {
 }
 
 // src: reasoned name (recursive directory entry walker with per-file callback)
-int WalkDirectoryEntries(const char* dirPath, void* ctx, bool recurse) {
+int WalkDirectoryEntries(const char* apPath, void* arFunctor, bool abRecurse) {
     int result = 1;
-    DirEntryIter iter;
-    BSSystemDir_ctor(&iter, dirPath);
-    if (iter.errorCode == 0) {
-        bool done = false;
-        while (result == 1 && !done && iter.errorCode == 0) {
-            if (BSSystemDir_NextEntry(&iter, &done) == 0 && !done) {
-                uint32_t attrs = iter.fileAttributes;
-                if (TestFileAttrBit(attrs, 4) && recurse) {
-                    if (_stricmp(iter.entryName, ".") != 0 && _stricmp(iter.entryName, "..") != 0) {
+    DirEntryIter systemDir;
+    BSSystemDir_ctor(&systemDir, apPath);
+    if (systemDir.errorCode == 0) {
+        bool bcompleted = false;
+        while (result == 1 && !bcompleted && systemDir.errorCode == 0) {
+            if (BSSystemDir_NextEntry(&systemDir, &bcompleted) == 0 && !bcompleted) {
+                uint32_t attrs = systemDir.fileAttributes;
+                if (TestFileAttrBit(attrs, 4) && abRecurse) {
+                    if (_stricmp(systemDir.entryName, ".") != 0 && _stricmp(systemDir.entryName, "..") != 0) {
                         DirPathBuf subBuf;
                         subBuf.dataPtr = 0;
                         subBuf.length = 0;
-                        FilePathUtilities_Join(dirPath, iter.entryName, &subBuf);
+                        FilePathUtilities_Join(apPath, systemDir.entryName, &subBuf);
                         const char* subPath = subBuf.dataPtr ? subBuf.dataPtr : "";
-                        result = WalkDirectoryEntries(subPath, ctx, true);
+                        result = WalkDirectoryEntries(subPath, arFunctor, true);
                     }
                 } else if ((attrs & 0x2a0) != 0) {
                     char fullPath[0x104];
-                    FormatTextBuffer(fullPath, 0x104, "%s/%s", dirPath, iter.entryName);
-                    result = MainMenu_ModManager_lambda_9a1c741b_operator_call(ctx, fullPath);
+                    FormatTextBuffer(fullPath, 0x104, "%s/%s", apPath, systemDir.entryName);
+                    result = MainMenu_ModManager_lambda_9a1c741b_operator_call(arFunctor, fullPath);
                 }
             }
         }
     }
-    BSSystemDir_dtor(&iter);
+    BSSystemDir_dtor(&systemDir);
     return result;
 }
 }   // namespace ns_BSSystemDir_ForEachFile_lambda_9a1c741b
@@ -6303,33 +6303,33 @@ static inline bool TestFileAttrBit(uint32_t attrs, uint32_t bit) {
 }
 
 // src: reasoned name (recursive directory entry walker with per-file callback)
-int WalkDirectoryEntries(const char* dirPath, void* ctx, bool recurse) {
+int WalkDirectoryEntries(const char* apPath, void* arFunctor, bool abRecurse) {
     int result = 1;
-    DirEntryIter iter;
-    BSSystemDir_ctor(&iter, dirPath);
-    if (iter.errorCode == 0) {
-        bool done = false;
-        while (result == 1 && !done && iter.errorCode == 0) {
-            if (BSSystemDir_NextEntry(&iter, &done) == 0 && !done) {
-                uint32_t attrs = iter.fileAttributes;
-                if (TestFileAttrBit(attrs, 4) && recurse) {
-                    if (_stricmp(iter.entryName, ".") != 0 && _stricmp(iter.entryName, "..") != 0) {
+    DirEntryIter systemDir;
+    BSSystemDir_ctor(&systemDir, apPath);
+    if (systemDir.errorCode == 0) {
+        bool bcompleted = false;
+        while (result == 1 && !bcompleted && systemDir.errorCode == 0) {
+            if (BSSystemDir_NextEntry(&systemDir, &bcompleted) == 0 && !bcompleted) {
+                uint32_t attrs = systemDir.fileAttributes;
+                if (TestFileAttrBit(attrs, 4) && abRecurse) {
+                    if (_stricmp(systemDir.entryName, ".") != 0 && _stricmp(systemDir.entryName, "..") != 0) {
                         DirPathBuf subBuf;
                         subBuf.dataPtr = 0;
                         subBuf.length = 0;
-                        FilePathUtilities_Join(dirPath, iter.entryName, &subBuf);
+                        FilePathUtilities_Join(apPath, systemDir.entryName, &subBuf);
                         const char* subPath = subBuf.dataPtr ? subBuf.dataPtr : "";
-                        result = WalkDirectoryEntries(subPath, ctx, true);
+                        result = WalkDirectoryEntries(subPath, arFunctor, true);
                     }
                 } else if ((attrs & 0x2a0) != 0) {
                     char fullPath[0x104];
-                    FormatTextBuffer(fullPath, 0x104, "%s/%s", dirPath, iter.entryName);
-                    result = MainMenu_ModManager_lambda_9caea990_operator_call(ctx, fullPath);
+                    FormatTextBuffer(fullPath, 0x104, "%s/%s", apPath, systemDir.entryName);
+                    result = MainMenu_ModManager_lambda_9caea990_operator_call(arFunctor, fullPath);
                 }
             }
         }
     }
-    BSSystemDir_dtor(&iter);
+    BSSystemDir_dtor(&systemDir);
     return result;
 }
 }   // namespace ns_BSSystemDir_ForEachFile_lambda_9caea990
@@ -6375,36 +6375,36 @@ int BSSystemFile_DeleteFileA(const char* path);
 int FormatTextBuffer(char* buffer, uint64_t size, const char* format, ...);
 
 // src: PC_PDB_2019 0x140b75d80
-int BSSystemDir_ForEachFile_lambda_9e1d48c8(const char* path, Functor functor, bool recurse)
+int BSSystemDir_ForEachFile_lambda_9e1d48c8(const char* apPath, Functor arFunctor, bool abRecurse)
 {
     int result = 1;
-    Object dir;
-    BSSystemDir_ctor(&dir, path);
-    if (dir.lastError == 0)
+    Object systemDir;
+    BSSystemDir_ctor(&systemDir, apPath);
+    if (systemDir.lastError == 0)
     {
-        bool completed = false;
-        while (!completed && dir.lastError == 0)
+        bool bcompleted = false;
+        while (!bcompleted && systemDir.lastError == 0)
         {
             PathBuffer fullPath;
-            int error = BSSystemDir_NextEntry(&dir, completed);
-            if (error == 0 && !completed)
+            int error = BSSystemDir_NextEntry(&systemDir, bcompleted);
+            if (error == 0 && !bcompleted)
             {
-                uint32_t attributes = dir.attributes;
-                if (((uint8_t)(attributes >> 4) & 1) != 0 && recurse)
+                uint32_t attributes = systemDir.attributes;
+                if (((uint8_t)(attributes >> 4) & 1) != 0 && abRecurse)
                 {
-                    if (_stricmp(dir.fileName, &str_empty_2) != 0 &&
-                        _stricmp(dir.fileName, &str_empty_31) != 0)
+                    if (_stricmp(systemDir.fileName, &str_empty_2) != 0 &&
+                        _stricmp(systemDir.fileName, &str_empty_31) != 0)
                     {
                         fullPath.ptr = 0;
                         fullPath.length = 0;
-                        FilePathUtilities_Join(path, dir.fileName, fullPath);
+                        FilePathUtilities_Join(apPath, systemDir.fileName, fullPath);
                         const char* target = fullPath.ptr != 0 ? fullPath.ptr : &str_empty;
-                        result = BSSystemDir_ForEachFile_lambda_9e1d48c8(target, functor, true);
+                        result = BSSystemDir_ForEachFile_lambda_9e1d48c8(target, arFunctor, true);
                     }
                 }
                 else if ((attributes & 0x2a0) != 0)
                 {
-                    FormatTextBuffer(fullPath.data, 0x104, "%s/%s", path, dir.fileName);
+                    FormatTextBuffer(fullPath.data, 0x104, "%s/%s", apPath, systemDir.fileName);
                     char* dot = strrchr(fullPath.data, '.');
                     if (dot != 0 && _stricmp(dot, ".ckm") == 0)
                         BSSystemFile_DeleteFileA(fullPath.data);
@@ -6416,7 +6416,7 @@ int BSSystemDir_ForEachFile_lambda_9e1d48c8(const char* path, Functor functor, b
             break;
         }
     }
-    BSSystemDir_dtor(&dir);
+    BSSystemDir_dtor(&systemDir);
     return result;
 }
 }   // namespace ns_BSSystemDir_ForEachFile_lambda_9e1d48c8
@@ -6451,33 +6451,33 @@ static inline bool TestFileAttrBit(uint32_t attrs, uint32_t bit) {
 }
 
 // src: reasoned name (recursive directory entry walker with per-file callback)
-int WalkDirectoryEntries(const char* dirPath, void* ctx, bool recurse) {
+int WalkDirectoryEntries(const char* apPath, void* arFunctor, bool abRecurse) {
     int result = 1;
-    DirEntryIter iter;
-    BSSystemDir_ctor(&iter, dirPath);
-    if (iter.errorCode == 0) {
-        bool done = false;
-        while (result == 1 && !done && iter.errorCode == 0) {
-            if (BSSystemDir_NextEntry(&iter, &done) == 0 && !done) {
-                uint32_t attrs = iter.fileAttributes;
-                if (TestFileAttrBit(attrs, 4) && recurse) {
-                    if (_stricmp(iter.entryName, ".") != 0 && _stricmp(iter.entryName, "..") != 0) {
+    DirEntryIter systemDir;
+    BSSystemDir_ctor(&systemDir, apPath);
+    if (systemDir.errorCode == 0) {
+        bool bcompleted = false;
+        while (result == 1 && !bcompleted && systemDir.errorCode == 0) {
+            if (BSSystemDir_NextEntry(&systemDir, &bcompleted) == 0 && !bcompleted) {
+                uint32_t attrs = systemDir.fileAttributes;
+                if (TestFileAttrBit(attrs, 4) && abRecurse) {
+                    if (_stricmp(systemDir.entryName, ".") != 0 && _stricmp(systemDir.entryName, "..") != 0) {
                         DirPathBuf subBuf;
                         subBuf.dataPtr = 0;
                         subBuf.length = 0;
-                        FilePathUtilities_Join(dirPath, iter.entryName, &subBuf);
+                        FilePathUtilities_Join(apPath, systemDir.entryName, &subBuf);
                         const char* subPath = subBuf.dataPtr ? subBuf.dataPtr : "";
-                        result = WalkDirectoryEntries(subPath, ctx, true);
+                        result = WalkDirectoryEntries(subPath, arFunctor, true);
                     }
                 } else if ((attrs & 0x2a0) != 0) {
                     char fullPath[0x104];
-                    FormatTextBuffer(fullPath, 0x104, "%s/%s", dirPath, iter.entryName);
-                    result = MainMenu_ModManager_lambda_a4f87ba9_operator_call(ctx, fullPath);
+                    FormatTextBuffer(fullPath, 0x104, "%s/%s", apPath, systemDir.entryName);
+                    result = MainMenu_ModManager_lambda_a4f87ba9_operator_call(arFunctor, fullPath);
                 }
             }
         }
     }
-    BSSystemDir_dtor(&iter);
+    BSSystemDir_dtor(&systemDir);
     return result;
 }
 }   // namespace ns_BSSystemDir_ForEachFile_lambda_a4f87ba9
@@ -6512,33 +6512,33 @@ static inline bool TestFileAttrBit(uint32_t attrs, uint32_t bit) {
 }
 
 // src: reasoned name (recursive directory entry walker with per-file callback)
-int WalkDirectoryEntries(const char* dirPath, void* ctx, bool recurse) {
+int WalkDirectoryEntries(const char* apPath, void* arFunctor, bool abRecurse) {
     int result = 1;
-    DirEntryIter iter;
-    BSSystemDir_ctor(&iter, dirPath);
-    if (iter.errorCode == 0) {
-        bool done = false;
-        while (result == 1 && !done && iter.errorCode == 0) {
-            if (BSSystemDir_NextEntry(&iter, &done) == 0 && !done) {
-                uint32_t attrs = iter.fileAttributes;
-                if (TestFileAttrBit(attrs, 4) && recurse) {
-                    if (_stricmp(iter.entryName, ".") != 0 && _stricmp(iter.entryName, "..") != 0) {
+    DirEntryIter systemDir;
+    BSSystemDir_ctor(&systemDir, apPath);
+    if (systemDir.errorCode == 0) {
+        bool bcompleted = false;
+        while (result == 1 && !bcompleted && systemDir.errorCode == 0) {
+            if (BSSystemDir_NextEntry(&systemDir, &bcompleted) == 0 && !bcompleted) {
+                uint32_t attrs = systemDir.fileAttributes;
+                if (TestFileAttrBit(attrs, 4) && abRecurse) {
+                    if (_stricmp(systemDir.entryName, ".") != 0 && _stricmp(systemDir.entryName, "..") != 0) {
                         DirPathBuf subBuf;
                         subBuf.dataPtr = 0;
                         subBuf.length = 0;
-                        FilePathUtilities_Join(dirPath, iter.entryName, &subBuf);
+                        FilePathUtilities_Join(apPath, systemDir.entryName, &subBuf);
                         const char* subPath = subBuf.dataPtr ? subBuf.dataPtr : "";
-                        result = WalkDirectoryEntries(subPath, ctx, true);
+                        result = WalkDirectoryEntries(subPath, arFunctor, true);
                     }
                 } else if ((attrs & 0x2a0) != 0) {
                     char fullPath[0x104];
-                    FormatTextBuffer(fullPath, 0x104, "%s/%s", dirPath, iter.entryName);
-                    result = MainMenu_ModManager_lambda_aab07fd1_operator_call(ctx, fullPath);
+                    FormatTextBuffer(fullPath, 0x104, "%s/%s", apPath, systemDir.entryName);
+                    result = MainMenu_ModManager_lambda_aab07fd1_operator_call(arFunctor, fullPath);
                 }
             }
         }
     }
-    BSSystemDir_dtor(&iter);
+    BSSystemDir_dtor(&systemDir);
     return result;
 }
 }   // namespace ns_BSSystemDir_ForEachFile_lambda_aab07fd1
@@ -6573,33 +6573,33 @@ static inline bool TestFileAttrBit(uint32_t attrs, uint32_t bit) {
 }
 
 // src: reasoned name (recursive directory entry walker with per-file callback)
-int WalkDirectoryEntries(const char* dirPath, void* ctx, bool recurse) {
+int WalkDirectoryEntries(const char* apPath, void* arFunctor, bool abRecurse) {
     int result = 1;
-    DirEntryIter iter;
-    BSSystemDir_ctor(&iter, dirPath);
-    if (iter.errorCode == 0) {
-        bool done = false;
-        while (result == 1 && !done && iter.errorCode == 0) {
-            if (BSSystemDir_NextEntry(&iter, &done) == 0 && !done) {
-                uint32_t attrs = iter.fileAttributes;
-                if (TestFileAttrBit(attrs, 4) && recurse) {
-                    if (_stricmp(iter.entryName, ".") != 0 && _stricmp(iter.entryName, "..") != 0) {
+    DirEntryIter systemDir;
+    BSSystemDir_ctor(&systemDir, apPath);
+    if (systemDir.errorCode == 0) {
+        bool bcompleted = false;
+        while (result == 1 && !bcompleted && systemDir.errorCode == 0) {
+            if (BSSystemDir_NextEntry(&systemDir, &bcompleted) == 0 && !bcompleted) {
+                uint32_t attrs = systemDir.fileAttributes;
+                if (TestFileAttrBit(attrs, 4) && abRecurse) {
+                    if (_stricmp(systemDir.entryName, ".") != 0 && _stricmp(systemDir.entryName, "..") != 0) {
                         DirPathBuf subBuf;
                         subBuf.dataPtr = 0;
                         subBuf.length = 0;
-                        FilePathUtilities_Join(dirPath, iter.entryName, &subBuf);
+                        FilePathUtilities_Join(apPath, systemDir.entryName, &subBuf);
                         const char* subPath = subBuf.dataPtr ? subBuf.dataPtr : "";
-                        result = WalkDirectoryEntries(subPath, ctx, true);
+                        result = WalkDirectoryEntries(subPath, arFunctor, true);
                     }
                 } else if ((attrs & 0x2a0) != 0) {
                     char fullPath[0x104];
-                    FormatTextBuffer(fullPath, 0x104, "%s/%s", dirPath, iter.entryName);
-                    result = MainMenu_ModManager_lambda_e7ce949c_operator_call(ctx, fullPath);
+                    FormatTextBuffer(fullPath, 0x104, "%s/%s", apPath, systemDir.entryName);
+                    result = MainMenu_ModManager_lambda_e7ce949c_operator_call(arFunctor, fullPath);
                 }
             }
         }
     }
-    BSSystemDir_dtor(&iter);
+    BSSystemDir_dtor(&systemDir);
     return result;
 }
 }   // namespace ns_BSSystemDir_ForEachFile_lambda_e7ce949c
@@ -6629,12 +6629,12 @@ inline void* HeapAllocate(size_t a_size)
     return MemoryManager_Instance_cbuffer.Allocate(a_size, 0, false);
 }
 
-Item* std_Allocate_Callable_fun_BSTArray_BSUserContent(size_t a_count)
+Item* std_Allocate_Callable_fun_BSTArray_BSUserContent(size_t _Count)
 {
     void* block = 0;
-    if (a_count == 0) {
-    } else if (static_cast<size_t>(-1) / sizeof(Item) < a_count ||
-               (block = HeapAllocate(a_count * sizeof(Item))) == 0) {
+    if (_Count == 0) {
+    } else if (static_cast<size_t>(-1) / sizeof(Item) < _Count ||
+               (block = HeapAllocate(_Count * sizeof(Item))) == 0) {
         std::_Xbad_alloc();
     }
     return static_cast<Item*>(block);
@@ -6666,12 +6666,12 @@ inline void* HeapAllocate(size_t a_size)
     return MemoryManager_Instance_cbuffer.Allocate(a_size, 0, false);
 }
 
-Item* std_Allocate_Callable_fun_BNetResult_BSUserContent(size_t a_count)
+Item* std_Allocate_Callable_fun_BNetResult_BSUserContent(size_t _Count)
 {
     void* block = 0;
-    if (a_count == 0) {
-    } else if (static_cast<size_t>(-1) / sizeof(Item) < a_count ||
-               (block = HeapAllocate(a_count * sizeof(Item))) == 0) {
+    if (_Count == 0) {
+    } else if (static_cast<size_t>(-1) / sizeof(Item) < _Count ||
+               (block = HeapAllocate(_Count * sizeof(Item))) == 0) {
         std::_Xbad_alloc();
     }
     return static_cast<Item*>(block);
@@ -6713,13 +6713,13 @@ extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator*);
 extern bool BSTArrayBase_InitialReserve(BSTArrayBase*, BSTArrayBase::IAllocatorFunctor*, uint32_t, uint32_t);
 
 // src: REASONED initializes the array and reserves storage with the allocator identified by RTTI.
-uint8_t* InitializeHeapArrayFor10ByteEntries(uint8_t* fields, uint32_t count) {
+uint8_t* InitializeHeapArrayFor10ByteEntries(uint8_t* fields, uint32_t aiReserveSize) {
     BSTArrayHeapAllocator* heap = reinterpret_cast<BSTArrayHeapAllocator*>(fields);
     BSTArrayHeapAllocator_ctor(heap);
     BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x10);
     BSTArrayBase_ctor(entries);
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> callback(heap);
-    BSTArrayBase_InitialReserve(entries, &callback, count, 0x10);
+    BSTArrayBase_InitialReserve(entries, &callback, aiReserveSize, 0x10);
     return fields;
 }
 }   // namespace ns_BSTArray_ctor_BSStringT_char_1_DynamicMemoryManagementPol_uint
@@ -6933,12 +6933,12 @@ public:
 };
 
 // Copies another array: reserves its count, then adds its items one by one.
-Unknown::Unknown(const Unknown& other)
+Unknown::Unknown(const Unknown& aCopy)
 {
     BSTArrayHeapAllocator_ctor(this);
     BSTArrayBase_ctor(&base);
-    Reserve(other.base.size);
-    for (auto& item : other) {
+    Reserve(aCopy.base.size);
+    for (auto& item : aCopy) {
         Push(item);
     }
 }
@@ -7029,12 +7029,12 @@ public:
 };
 
 // Copies another array: reserves its count, then adds its items one by one.
-Unknown::Unknown(const Unknown& other)
+Unknown::Unknown(const Unknown& aCopy)
 {
     BSTArrayHeapAllocator_ctor(this);
     BSTArrayBase_ctor(&base);
-    Reserve(other.base.size);
-    for (auto& item : other) {
+    Reserve(aCopy.base.size);
+    for (auto& item : aCopy) {
         Push(item);
     }
 }
@@ -7056,7 +7056,7 @@ struct LocalBSTArray {
     void* allocator;
 };
 
-extern "C" LocalBSTArray* BSTArray_BSPlatform_BSUserContent_DLC_BSTArrayHeapAllocator_ctor_uint(LocalBSTArray* self, uint32_t count)
+extern "C" LocalBSTArray* BSTArray_BSPlatform_BSUserContent_DLC_BSTArrayHeapAllocator_ctor_uint(LocalBSTArray* self, uint32_t aiReserveSize)
 {
     BSTArrayHeapAllocator_ctor(self);
     BSTArrayBase_ctor(&self->size);
@@ -7066,7 +7066,7 @@ extern "C" LocalBSTArray* BSTArray_BSPlatform_BSUserContent_DLC_BSTArrayHeapAllo
     } functor;
     functor.vtable = &BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     functor.allocator = self;
-    BSTArrayBase_InitialReserve(&self->size, &functor, count, 4);
+    BSTArrayBase_InitialReserve(&self->size, &functor, aiReserveSize, 4);
     return self;
 }
 }   // namespace ns_BSTArray_BSPlatform_BSUserContent_DLC_BSTArrayHeapAllocator_ctor_uint
@@ -7234,8 +7234,8 @@ struct CategorySearchRequest : CategorySearchRequestHead {
     CategorySearchRequest(int category, Query* query, Callback* callback);
 };
 
-CategorySearchRequest::CategorySearchRequest(int category, Query* query, Callback* callback)
-    : CategorySearchRequestHead(category, query, callback), page(0)
+CategorySearchRequest::CategorySearchRequest(int aType, Query* aID, Callback* aAffectedContent)
+    : CategorySearchRequestHead(aType, aID, aAffectedContent), page(0)
 {
 }
 }   // namespace ns_ModManager_CategorySearchRequest_ctor
@@ -7263,18 +7263,18 @@ struct DeleteMod_ConfirmCallback
     Value handle;
 };
 
-DeleteMod_ConfirmCallback* ModManager_DeleteMod_ConfirmCallback_ctor(DeleteMod_ConfirmCallback* self, Value* source)
+DeleteMod_ConfirmCallback* ModManager_DeleteMod_ConfirmCallback_ctor(DeleteMod_ConfirmCallback* self, Value* aDeleteMod)
 {
     self->unk08 = 0;
     (&self->vptr)[0] = ModManager_DeleteMod_ConfirmCallback_vftable;
     Value* handle = &self->handle;
     handle->unk00 = 0;
-    handle->flags = source->flags;
-    (&handle->unk10)[0] = source->unk10;
-    handle->unk18 = source->unk18;
-    if ((uint8_t)(source->flags >> 6) & 1)
+    handle->flags = aDeleteMod->flags;
+    (&handle->unk10)[0] = aDeleteMod->unk10;
+    handle->unk18 = aDeleteMod->unk18;
+    if ((uint8_t)(aDeleteMod->flags >> 6) & 1)
     {
-        void* object = source->unk00;
+        void* object = aDeleteMod->unk00;
         handle->unk00 = object;
         Scaleform_GFx_Value_ObjectInterface_ObjectAddRef(object, handle, handle->unk10);
     }
@@ -7342,17 +7342,17 @@ void BSPlatform_BSUserContent_ctor(void*);
 void BSPlatform_BSUserContent_ctor_MainMenu_ModManager(void*, unsigned __int64);
 void BSPlatform_BSUserContent_dtor(unsigned __int64);
 
-GetDependencyRequest* ModManager_GetDependencyRequest_ctor(GetDependencyRequest* apThis, unsigned int auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4)
+GetDependencyRequest* ModManager_GetDependencyRequest_ctor(GetDependencyRequest* apThis, unsigned int aType, unsigned __int64 aID, unsigned __int64 dependentMod, unsigned __int64 aAffectedContent)
 {
-	apThis->_ID = auiArg2;
-	apThis->_AffectedContentID = auiArg4;
-	apThis->_Type = (unsigned int)auiArg1;
+	apThis->_ID = aID;
+	apThis->_AffectedContentID = aAffectedContent;
+	apThis->_Type = (unsigned int)aType;
 	apThis->_Result = 0x145;
 	apThis->pVtable = ModManager_GetDetailsRequest_vftable;
 	BSPlatform_BSUserContent_ctor(&apThis->_ContentUGC);
 	apThis->pVtable = ModManager_GetDependencyRequest_vftable;
-	BSPlatform_BSUserContent_ctor_MainMenu_ModManager(&apThis->_DependentMod, auiArg3);
-	BSPlatform_BSUserContent_dtor(auiArg3);
+	BSPlatform_BSUserContent_ctor_MainMenu_ModManager(&apThis->_DependentMod, dependentMod);
+	BSPlatform_BSUserContent_dtor(dependentMod);
 	return apThis;
 }
 }   // namespace ns_ModManager_GetDependencyRequest_ctor
@@ -7544,7 +7544,7 @@ struct ReportMod_ConfirmCallback : public MessageBoxCallback {
     Value value;   // 10
 };
 
-ReportMod_ConfirmCallback::ReportMod_ConfirmCallback(const Value& a_value) : value(a_value) {}
+ReportMod_ConfirmCallback::ReportMod_ConfirmCallback(const Value& aReportMod) : value(aReportMod) {}
 
 
 }
@@ -8434,11 +8434,11 @@ void ModManager_StringStringRequest_dtor(uint64_t *self)
 
 // @f4 0x140b78320
 namespace ns_BSContainer_ArrayElementDeleter_ModManager_AsyncModRequest_operator_call {
-int BSContainer_ArrayElementDeleter_ModManager_AsyncModRequest_operator_call(void* owner, Interface* object)
+int BSContainer_ArrayElementDeleter_ModManager_AsyncModRequest_operator_call(void* owner, Interface* apThing)
 {
-    if (object != NULL)
+    if (apThing != NULL)
     {
-        object->unknown000(1);
+        apThing->unknown000(1);
     }
     return 1;
 }
@@ -8485,9 +8485,9 @@ struct CloseModManagerConfirmCallback {
     void ModManager_CloseModManager_ConfirmCallback_operator_call(uint8_t choice);
 };
 
-void CloseModManagerConfirmCallback::ModManager_CloseModManager_ConfirmCallback_operator_call(uint8_t choice)
+void CloseModManagerConfirmCallback::ModManager_CloseModManager_ConfirmCallback_operator_call(uint8_t acButtonPressed)
 {
-    if (choice == 1)
+    if (acButtonPressed == 1)
     {
         const bool displayObject = (ModManager_ManagerObj.type & 0x8f) == 10;
         Scaleform_GFx_Value_ObjectInterface_Invoke(ModManager_ManagerObj.interface, ModManager_ManagerObj.object, 0,
@@ -8512,9 +8512,9 @@ extern "C" {
     extern void ModManager_DoDeleteModFromLibrary(void* rcx);
 }
 
-extern "C" void ModManager_DeleteLibraryMod_ConfirmCallback_operator_call(void* rcx, uint8_t dl)
+extern "C" void ModManager_DeleteLibraryMod_ConfirmCallback_operator_call(void* rcx, uint8_t acButtonPressed)
 {
-    if (dl == 1)
+    if (acButtonPressed == 1)
     {
         void* next_rcx = (reinterpret_cast<uint8_t*>(rcx) + 0x10);
         ModManager_DoDeleteModFromLibrary(next_rcx);
@@ -8554,9 +8554,9 @@ struct ModManager_ModsChanged_ConfirmResetCallback_operator_call_Object
     void ModManager_ModsChanged_ConfirmResetCallback_operator_call(bool skip);
 };
 
-void ModManager_ModsChanged_ConfirmResetCallback_operator_call_Object::ModManager_ModsChanged_ConfirmResetCallback_operator_call(bool skip)
+void ModManager_ModsChanged_ConfirmResetCallback_operator_call_Object::ModManager_ModsChanged_ConfirmResetCallback_operator_call(bool acButtonPressed)
 {
-    if (!skip)
+    if (!acButtonPressed)
     {
         LooksMenuUtils_ResetLooksMenuUtilsOnModGameReset();
         ModManager_ModsChanged_ConfirmResetCallback_operator_call_Settings* settings = appMain;
@@ -9579,14 +9579,14 @@ struct PointerArray {
 };
 
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_ModManager_AsyncModRequest_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& item) {
+uint32_t BSTArray_ModManager_AsyncModRequest_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
         void** slot = &elements[index];
         if (slot) {
-            *slot = item;
+            *slot = aValue;
         }
     }
     return index;
@@ -9602,14 +9602,14 @@ struct PointerArray {
 };
 
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_ModManager_DownloadImageRequest_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& item) {
+uint32_t BSTArray_ModManager_DownloadImageRequest_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
         void** slot = &elements[index];
         if (slot) {
-            *slot = item;
+            *slot = aValue;
         }
     }
     return index;
@@ -9636,13 +9636,13 @@ namespace ns_BSTArray_BSPlatform_BSUserContent_ReleaseNote_BSTArrayHeapAllocator
 extern void BSTArray_ConstructItems_ReleaseNote(uint8_t*, uint32_t, uint32_t, const void*);
 
 // src: REASONED adds a slot, copies one entry into it on success, and returns the index.
-uint32_t InsertHeapArrayValueOfSize58(uint8_t* fields, const void* value) {
+uint32_t InsertHeapArrayValueOfSize58(uint8_t* fields, const void* aValue) {
     BSTArrayHeapAllocator* heap = reinterpret_cast<BSTArrayHeapAllocator*>(fields);
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> callback(heap);
     BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x10);
     uint32_t index = entries->AddUninitialized(callback, heap->capacity, 0x58);
     if (index != UINT32_MAX) {
-        BSTArray_ConstructItems_ReleaseNote(fields, index, 1, value);
+        BSTArray_ConstructItems_ReleaseNote(fields, index, 1, aValue);
     }
     return index;
 }
@@ -9690,9 +9690,9 @@ struct UInt32ArraySecond
 };
 
 // Appends one value to the array, growing it through the heap allocator when it is full.
-uint32_t BSTArray_BSPlatform_BSUserContent_DLC_BSTArrayHeapAllocator_Add(UInt32ArraySecond* array, const uint32_t* value)
+uint32_t BSTArray_BSPlatform_BSUserContent_DLC_BSTArrayHeapAllocator_Add(UInt32ArraySecond* array, const uint32_t* aValue)
 {
-    return array->PushBack(*value);
+    return array->PushBack(*aValue);
 }
 }   // namespace ns_BSTArray_BSPlatform_BSUserContent_DLC_BSTArrayHeapAllocator_Add
 
@@ -9833,10 +9833,10 @@ struct ModManager_AsyncModRequestPtrArray : BSTArrayHeapAllocator, BSTArrayBase 
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void ModManager_AsyncModRequestPtrArray::Clear(bool freeMemory)
+void ModManager_AsyncModRequestPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -9854,10 +9854,10 @@ struct ModManager_DownloadImageRequestPtrArray : BSTArrayHeapAllocator, BSTArray
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void ModManager_DownloadImageRequestPtrArray::Clear(bool freeMemory)
+void ModManager_DownloadImageRequestPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -9881,7 +9881,7 @@ struct BSPlatform_BSUserContentArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array: destroys every item; frees the block too when freeMemory is set.
-void BSPlatform_BSUserContentArray::Clear(bool freeMemory)
+void BSPlatform_BSUserContentArray::Clear(bool abFreeMemory)
 {
     if (data) {
         BSPlatform_BSUserContent* items = static_cast<BSPlatform_BSUserContent*>(data);
@@ -9889,7 +9889,7 @@ void BSPlatform_BSUserContentArray::Clear(bool freeMemory)
         for (uint32_t i = 0; i < count; i++) {
             items[i].BSPlatform_BSUserContent_dtor();
         }
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -9920,7 +9920,7 @@ struct Arr {
     uint32_t unk14;
     uint32_t size;
 };
-void BSTArray_Clear_BSPlatform(Arr* arr, bool freeMem) {
+void BSTArray_Clear_BSPlatform(Arr* arr, bool abFreeMemory) {
     Elem* p = arr->data;
     if (p) {
         uint32_t n = arr->size;
@@ -9932,7 +9932,7 @@ void BSTArray_Clear_BSPlatform(Arr* arr, bool freeMem) {
                 --cnt;
             } while (cnt);
         }
-        if (freeMem) {
+        if (abFreeMemory) {
             BSTArrayHeapAllocator_Deallocate(arr);
         }
         arr->size = 0;
@@ -9950,10 +9950,10 @@ struct BSPlatform_BNetPlatformArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSPlatform_BNetPlatformArray::Clear(bool freeMemory)
+void BSPlatform_BNetPlatformArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -9971,10 +9971,10 @@ struct BSPlatform_BSUserContent_DLCArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSPlatform_BSUserContent_DLCArray::Clear(bool freeMemory)
+void BSPlatform_BSUserContent_DLCArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -9998,10 +9998,10 @@ struct BSPlatform_BSUserContentArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Default-constructs count items from start, in place (placement new: the address is tested for null first).
-void BSPlatform_BSUserContentArray::ConstructDefaultItems(uint32_t start, uint32_t count)
+void BSPlatform_BSUserContentArray::ConstructDefaultItems(uint32_t aiStartIndex, uint32_t aiCount)
 {
-    BSPlatform_BSUserContent* item = &static_cast<BSPlatform_BSUserContent*>(data)[start];
-    for (uint32_t i = 0; i < count; i++) {
+    BSPlatform_BSUserContent* item = &static_cast<BSPlatform_BSUserContent*>(data)[aiStartIndex];
+    for (uint32_t i = 0; i < aiCount; i++) {
         if (item) {
             item->BSPlatform_BSUserContent_ctor();
         }
@@ -10040,10 +10040,10 @@ struct ElementOwner
     Element* elements;
 };
 
-void BSTArray_BSPlatform_BSUserContent_BSTArrayHeapAllocator_DestructItems(ElementOwner* owner, uint32_t index, uint32_t count)
+void BSTArray_BSPlatform_BSUserContent_BSTArrayHeapAllocator_DestructItems(ElementOwner* owner, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    Element* element = &owner->elements[index];
-    for (uint32_t i = 0; i < count; ++i)
+    Element* element = &owner->elements[aiStartIndex];
+    for (uint32_t i = 0; i < aiCount; ++i)
     {
         BSPlatform_BSUserContent_dtor(element);
         ++element;
@@ -10067,10 +10067,10 @@ struct BSPlatform_BSUserContent_ReleaseNoteArray : BSTArrayHeapAllocator, BSTArr
 };
 
 // Runs the destructor of count items from start (the block stays).
-void BSPlatform_BSUserContent_ReleaseNoteArray::DestructItems(uint32_t start, uint32_t count)
+void BSPlatform_BSUserContent_ReleaseNoteArray::DestructItems(uint32_t aiStartIndex, uint32_t aiCount)
 {
-    BSPlatform_BSUserContent_ReleaseNote* item = &static_cast<BSPlatform_BSUserContent_ReleaseNote*>(data)[start];
-    for (uint32_t i = 0; i < count; i++) {
+    BSPlatform_BSUserContent_ReleaseNote* item = &static_cast<BSPlatform_BSUserContent_ReleaseNote*>(data)[aiStartIndex];
+    for (uint32_t i = 0; i < aiCount; i++) {
         item->BSPlatform_BSUserContent_ReleaseNote_dtor();
         ++item;
     }
@@ -10191,10 +10191,10 @@ struct Array : public BSTArrayHeapAllocator
 };
 
 // Reserves room for the given number of 0x58-byte items.
-void BSTArray_InitialReserve_ReleaseNote(Array* array, uint32_t capacity)
+void BSTArray_InitialReserve_ReleaseNote(Array* array, uint32_t aiReserveSize)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(array);
-    array->base.BSTArrayBase_InitialReserve(functor, capacity, 0x58);
+    array->base.BSTArrayBase_InitialReserve(functor, aiReserveSize, 0x58);
 }
 }   // namespace ns_BSTArray_InitialReserve_ReleaseNote
 
@@ -10211,10 +10211,10 @@ struct Array {
 void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
 
 // Reserves room for the count, growing through the allocator.
-void Array::BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_InitialReserve(uint32_t count)
+void Array::BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_InitialReserve(uint32_t aiReserveSize)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, count, 4);
+    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 4);
 }
 }   // namespace ns_BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_InitialReserve
 
@@ -10231,10 +10231,10 @@ struct Array {
 void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
 
 // Reserves room for the count, growing through the allocator.
-void Array::BSTArray_InitialReserve_DLC(uint32_t count)
+void Array::BSTArray_InitialReserve_DLC(uint32_t aiReserveSize)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, count, 4);
+    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 4);
 }
 }   // namespace ns_BSTArray_InitialReserve_DLC
 
@@ -10243,18 +10243,18 @@ namespace ns_ModManager_DownloadedTextureData_IsTextureNameMatch {
 extern "C" char* BSScaleformExternalTexture_GetTextureName(void* self);
 extern "C" __declspec(dllimport) int __cdecl _stricmp(const char* a, const char* b);
 
-extern "C" bool ModManager_DownloadedTextureData_IsTextureNameMatch(void* self, const char* other)
+extern "C" bool ModManager_DownloadedTextureData_IsTextureNameMatch(void* self, const char* astrTextureName)
 {
     char* a = BSScaleformExternalTexture_GetTextureName(self);
     if (a != nullptr && *a != '\0') {
         char* b = BSScaleformExternalTexture_GetTextureName(self);
-        if (_stricmp(b, other) == 0) {
+        if (_stricmp(b, astrTextureName) == 0) {
             return true;
         }
     }
     char* c = BSScaleformExternalTexture_GetTextureName(self);
     if (c == nullptr || *c == '\0') {
-        if (other == nullptr || *other == '\0') {
+        if (astrTextureName == nullptr || *astrTextureName == '\0') {
             return true;
         }
     }
@@ -10272,15 +10272,15 @@ struct ModManager_AsyncModRequestPtrArray : BSTArrayHeapAllocator, BSTArrayBase 
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void ModManager_AsyncModRequestPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void ModManager_AsyncModRequestPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(ModManager_AsyncModRequest*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(ModManager_AsyncModRequest*));
 }
 }   // namespace ns_BSTArray_ModManager_AsyncModRequest_BSTArrayHeapAllocator_MoveItems
 
 // @f4 0x140b79d30
 namespace ns_BSTArray_ModManager_AsyncModRequest_BSTArrayHeapAllocator_Remove {
-void BSTArray_ModManager_AsyncModRequest_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
+void BSTArray_ModManager_AsyncModRequest_BSTArrayHeapAllocator_Remove(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
@@ -10288,13 +10288,13 @@ void BSTArray_ModManager_AsyncModRequest_BSTArrayHeapAllocator_Remove(void* stor
     };
     ArrayStorage* array = static_cast<ArrayStorage*>(storage);
 
-    if (count == array->elements.size) {
+    if (aiHowMany == array->elements.size) {
         if (array->allocator.data)
             array->elements.size = 0;
     } else {
-        array->elements.MoveItems(array->allocator.data, first, first + count,
-                                  array->elements.size - first - count, 8);
-        array->elements.size -= count;
+        array->elements.MoveItems(array->allocator.data, aiIndex, aiIndex + aiHowMany,
+                                  array->elements.size - aiIndex - aiHowMany, 8);
+        array->elements.size -= aiHowMany;
     }
 }
 }   // namespace ns_BSTArray_ModManager_AsyncModRequest_BSTArrayHeapAllocator_Remove
@@ -10336,9 +10336,9 @@ struct PointerArray {
     BSTArrayBase base;
 };
 
-Iterator PointerArray::BSTArray_ModManager_AsyncModRequest_BSTArrayHeapAllocator_RemoveAt(Iterator pos)
+Iterator PointerArray::BSTArray_ModManager_AsyncModRequest_BSTArrayHeapAllocator_RemoveAt(Iterator aWhere)
 {
-    uint32_t index = IndexOf(pos);
+    uint32_t index = IndexOf(aWhere);
     RemoveAt(index);
     if (base.size == 0) {
         return Iterator(0);
@@ -10358,11 +10358,11 @@ public:
 void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
 
 // Resizes to the count, growing through the allocator.
-void Array::BSTArray_BSPlatform_BSUserContent_BSTArrayHeapAllocator_SetAllocSize(uint32_t count)
+void Array::BSTArray_BSPlatform_BSUserContent_BSTArrayHeapAllocator_SetAllocSize(uint32_t aiAllocSize)
 {
     uint32_t oldCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, count, 344);
+    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 344);
 }
 }   // namespace ns_BSTArray_BSPlatform_BSUserContent_BSTArrayHeapAllocator_SetAllocSize
 
@@ -10486,19 +10486,19 @@ __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_alloc();
 }
 
 // Copies the payload of the source into a block; allocates the block when none is supplied.
-CopyableBlock* std_Func_impl_Copy_Callable_fun_BSTArray_BSUserContent(CopyableBlock* source, CopyableBlock* where) {
-    if (where == nullptr) {
+CopyableBlock* std_Func_impl_Copy_Callable_fun_BSTArray_BSUserContent(CopyableBlock* source, CopyableBlock* _Where) {
+    if (_Where == nullptr) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        where = static_cast<CopyableBlock*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x18, 0, false));
-        if (where == nullptr) {
+        _Where = static_cast<CopyableBlock*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x18, 0, false));
+        if (_Where == nullptr) {
             std::_Xbad_alloc();
         }
     }
-    where->vtable = &std_Func_impl_vftable_Callable_fun_BSTArray_BSUserContent;
-    where->payload = source->payload;
-    return where;
+    _Where->vtable = &std_Func_impl_vftable_Callable_fun_BSTArray_BSUserContent;
+    _Where->payload = source->payload;
+    return _Where;
 }
 }   // namespace ns_std_Func_impl_Copy_Callable_fun_BSTArray_BSUserContent
 
@@ -10516,19 +10516,19 @@ __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_alloc();
 }
 
 // Copies the payload of the source into a block; allocates the block when none is supplied.
-CopyableBlock* std_Func_impl_Copy_Callable_fun_BSPlatform_BSUserContent(CopyableBlock* source, CopyableBlock* where) {
-    if (where == nullptr) {
+CopyableBlock* std_Func_impl_Copy_Callable_fun_BSPlatform_BSUserContent(CopyableBlock* source, CopyableBlock* _Where) {
+    if (_Where == nullptr) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        where = static_cast<CopyableBlock*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x18, 0, false));
-        if (where == nullptr) {
+        _Where = static_cast<CopyableBlock*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x18, 0, false));
+        if (_Where == nullptr) {
             std::_Xbad_alloc();
         }
     }
-    where->vtable = &std_Func_impl_vftable_Callable_fun_BSPlatform_BSUserContent;
-    where->payload = source->payload;
-    return where;
+    _Where->vtable = &std_Func_impl_vftable_Callable_fun_BSPlatform_BSUserContent;
+    _Where->payload = source->payload;
+    return _Where;
 }
 }   // namespace ns_std_Func_impl_Copy_Callable_fun_BSPlatform_BSUserContent
 
@@ -10567,11 +10567,11 @@ struct BNetUserContentArrayCallbackFuncImpl
     MemoryManagerAllocator allocator;
 };
 
-void BNetUserContentArrayCallbackFuncImpl::_Delete_this(bool deallocate)
+void BNetUserContentArrayCallbackFuncImpl::_Delete_this(bool _Deallocate)
 {
     MemoryManagerAllocator al = allocator;
     al.destroy(this);
-    if (deallocate)
+    if (_Deallocate)
         al.deallocate(this, 1);
 }
 }   // namespace ns_std_Func_impl_Delete_this_Callable_fun_BSTArray_BSUserContent
@@ -10595,10 +10595,10 @@ struct FuncImpl {
 	void std_Func_impl_Delete_this_Callable_fun(bool deallocate);
 };
 
-void FuncImpl::std_Func_impl_Delete_this_Callable_fun(bool deallocate)
+void FuncImpl::std_Func_impl_Delete_this_Callable_fun(bool _Deallocate)
 {
 	destroy(0);
-	if (deallocate)
+	if (_Deallocate)
 	{
 		if (MemoryManager_Instance_uiinitFence != 2)
 			MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -10615,9 +10615,9 @@ void std_Func_impl_Do_call_Callable_fun_BSTArray_BSUserContent(Thunk* apThis, in
 
 // @f4 0x140b7a180
 namespace ns_std_Func_impl_Do_call_Callable_fun_BSPlatform_BSUserContent {
-void std_Func_impl_Do_call_Callable_fun_BSPlatform_BSUserContent(Thunk* apThis, int* apA, void** apB, void* apC)
+void std_Func_impl_Do_call_Callable_fun_BSPlatform_BSUserContent(Thunk* apThis, int* _V0, void** _V1, void* _V2)
 {
-	apThis->pFunc(*apA, *apB, apC);
+	apThis->pFunc(*_V0, *_V1, _V2);
 }
 }   // namespace ns_std_Func_impl_Do_call_Callable_fun_BSPlatform_BSUserContent
 
@@ -10718,19 +10718,19 @@ __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_alloc();
 }
 
 // Copies the payload of the source into a block; allocates the block when none is supplied.
-CopyableBlock* std_Func_impl_Move_Callable_fun_BSTArray_BSUserContent(CopyableBlock* source, CopyableBlock* where) {
-    if (where == nullptr) {
+CopyableBlock* std_Func_impl_Move_Callable_fun_BSTArray_BSUserContent(CopyableBlock* source, CopyableBlock* _Where) {
+    if (_Where == nullptr) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        where = static_cast<CopyableBlock*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x18, 0, false));
-        if (where == nullptr) {
+        _Where = static_cast<CopyableBlock*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x18, 0, false));
+        if (_Where == nullptr) {
             std::_Xbad_alloc();
         }
     }
-    where->vtable = &std_Func_impl_vftable_Callable_fun_BSTArray_BSUserContent;
-    where->payload = source->payload;
-    return where;
+    _Where->vtable = &std_Func_impl_vftable_Callable_fun_BSTArray_BSUserContent;
+    _Where->payload = source->payload;
+    return _Where;
 }
 }   // namespace ns_std_Func_impl_Move_Callable_fun_BSTArray_BSUserContent
 
@@ -10748,19 +10748,19 @@ __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_alloc();
 }
 
 // Copies the payload of the source into a block; allocates the block when none is supplied.
-CopyableBlock* std_Func_impl_Move_Callable_fun_BSPlatform_BSUserContent(CopyableBlock* source, CopyableBlock* where) {
-    if (where == nullptr) {
+CopyableBlock* std_Func_impl_Move_Callable_fun_BSPlatform_BSUserContent(CopyableBlock* source, CopyableBlock* _Where) {
+    if (_Where == nullptr) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        where = static_cast<CopyableBlock*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x18, 0, false));
-        if (where == nullptr) {
+        _Where = static_cast<CopyableBlock*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x18, 0, false));
+        if (_Where == nullptr) {
             std::_Xbad_alloc();
         }
     }
-    where->vtable = &std_Func_impl_vftable_Callable_fun_BSPlatform_BSUserContent;
-    where->payload = source->payload;
-    return where;
+    _Where->vtable = &std_Func_impl_vftable_Callable_fun_BSPlatform_BSUserContent;
+    _Where->payload = source->payload;
+    return _Where;
 }
 }   // namespace ns_std_Func_impl_Move_Callable_fun_BSPlatform_BSUserContent
 
@@ -10874,16 +10874,16 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 
 // src: reasoned name from the element size and bad_alloc on overflow or allocation failure.
-void* Allocate24ByteElements(GameAllocator*, size_t count)
+void* Allocate24ByteElements(GameAllocator*, size_t _Count)
 {
     const size_t elementSize = 24;
     void* memory = nullptr;
-    if (count != 0) {
-        if (count <= SIZE_MAX / elementSize) {
+    if (_Count != 0) {
+        if (_Count <= SIZE_MAX / elementSize) {
             if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
-            memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
+            memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, _Count * elementSize, 0, false);
         }
         if (!memory) {
             std::_Xbad_alloc();
@@ -10905,16 +10905,16 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 
 // src: reasoned name from the element size and bad_alloc on overflow or allocation failure.
-void* Allocate24ByteElements(GameAllocator*, size_t count)
+void* Allocate24ByteElements(GameAllocator*, size_t _Count)
 {
     const size_t elementSize = 24;
     void* memory = nullptr;
-    if (count != 0) {
-        if (count <= SIZE_MAX / elementSize) {
+    if (_Count != 0) {
+        if (_Count <= SIZE_MAX / elementSize) {
             if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
-            memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
+            memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, _Count * elementSize, 0, false);
         }
         if (!memory) {
             std::_Xbad_alloc();
@@ -11074,12 +11074,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void std_allocator_deallocate_Callable_fun_BSTArray_BSUserContent(void*, void* block)
+void std_allocator_deallocate_Callable_fun_BSTArray_BSUserContent(void*, void* _Ptr)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, _Ptr, false);
 }
 }   // namespace ns_std_allocator_deallocate_Callable_fun_BSTArray_BSUserContent
 
@@ -11093,12 +11093,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void std_allocator_deallocate_Callable_fun_BNetResult_BSUserContent(void*, void* block)
+void std_allocator_deallocate_Callable_fun_BNetResult_BSUserContent(void*, void* _Ptr)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, _Ptr, false);
 }
 }   // namespace ns_std_allocator_deallocate_Callable_fun_BNetResult_BSUserContent
 

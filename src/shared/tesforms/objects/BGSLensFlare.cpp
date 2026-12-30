@@ -511,7 +511,7 @@ struct ScrapArr {
 };
 
 // src: reasoned name (clear 24-byte refcounted scrap array, optionally freeing buffer)
-void ScrapArr::BSTArray_Clear_BSLensFlareSpriteRenderData(bool freeMem) {
+void ScrapArr::BSTArray_Clear_BSLensFlareSpriteRenderData(bool abFreeMemory) {
     Elem8* p = data;
     if (p) {
         if (size) {
@@ -524,7 +524,7 @@ void ScrapArr::BSTArray_Clear_BSLensFlareSpriteRenderData(bool freeMem) {
                 --i;
             } while (i);
         }
-        if (freeMem) {
+        if (abFreeMemory) {
             BSTArrayHeapAllocator_Deallocate();
         }
         size = 0;

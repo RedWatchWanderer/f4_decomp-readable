@@ -16,9 +16,9 @@ struct NiParticleInfo {
     uint16_t m_usCode;
 };
 
-bool NiParticleInfo_IsEqual(const NiParticleInfo& lhs, const NiParticleInfo& rhs)
+bool NiParticleInfo_IsEqual(const NiParticleInfo& lhs, const NiParticleInfo& kData)
 {
-    return lhs.m_kVelocity_x == rhs.m_kVelocity_x && lhs.m_kVelocity_y == rhs.m_kVelocity_y && lhs.m_kVelocity_z == rhs.m_kVelocity_z &&
-           lhs.m_fAge == rhs.m_fAge && lhs.m_fLifeSpan == rhs.m_fLifeSpan && lhs.m_fLastUpdate == rhs.m_fLastUpdate &&
-           lhs.m_usGeneration == rhs.m_usGeneration && lhs.m_usCode == rhs.m_usCode;
+    return lhs.m_kVelocity_x == kData.m_kVelocity_x && lhs.m_kVelocity_y == kData.m_kVelocity_y && lhs.m_kVelocity_z == kData.m_kVelocity_z &&
+           lhs.m_fAge == kData.m_fAge && lhs.m_fLifeSpan == kData.m_fLifeSpan && lhs.m_fLastUpdate == kData.m_fLastUpdate &&
+           lhs.m_usGeneration == kData.m_usGeneration && lhs.m_usCode == kData.m_usCode;
 }

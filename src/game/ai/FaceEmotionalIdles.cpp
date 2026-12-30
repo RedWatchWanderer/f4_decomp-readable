@@ -44,10 +44,10 @@ struct InstanceData {
 };
 
 // src: reasoned name. Takes the other's value and leaves -1 behind (a move constructor, written out).
-InstanceData* FaceEmotionalIdles_InstanceData_ctor_2(InstanceData* record, InstanceData* other)
+InstanceData* FaceEmotionalIdles_InstanceData_ctor_2(InstanceData* record, InstanceData* arData)
 {
-    record->value = other->value;
-    other->value = 0xFFFFFFFF;
+    record->value = arData->value;
+    arData->value = 0xFFFFFFFF;
     return record;
 }
 }   // namespace ns_FaceEmotionalIdles_InstanceData_ctor_2
@@ -63,11 +63,11 @@ struct HeldHandle {
 
 // src: reasoned name (a move assignment, written out). Releases the current handle, takes the other's and leaves
 // -1 behind; returns this one.
-HeldHandle* FaceEmotionalIdles_InstanceData_operator_assign(HeldHandle* held, HeldHandle* other)
+HeldHandle* FaceEmotionalIdles_InstanceData_operator_assign(HeldHandle* held, HeldHandle* arData)
 {
     ReleaseInternalHandle_uint(held->handle);
-    held->handle = other->handle;
-    other->handle = 0xFFFFFFFF;
+    held->handle = arData->handle;
+    arData->handle = 0xFFFFFFFF;
     return held;
 }
 }   // namespace ns_FaceEmotionalIdles_InstanceData_operator_assign
@@ -113,15 +113,15 @@ typedef void (*TransitionFn)(unsigned, const void *, GraphState *);
 extern TransitionFn pEnterStatesA[8];
 extern void MemoryManager_AutoScrapBuffer_ctor_uint64(Scratch *, size_t, size_t);
 extern void MemoryManager_AutoScrapBuffer_dtor(Scratch *);
-int FaceEmotionalIdles_TransitionToState(const BSFixedString &key, const unsigned &stateIndex,
-                  float duration) {
+int FaceEmotionalIdles_TransitionToState(const BSFixedString &arState, const unsigned &stateIndex,
+                  float afTransitionTime) {
   GraphTransitions &table = state_2;
   int result = -1;
   if (stateIndex != ~0u) {
     GraphState &state = pInternalDataA[stateIndex];
     result = -3;
     for (unsigned i = 0; i < table.count; ++i) {
-      if (table.names[i] == key.pData) {
+      if (table.names[i] == arState.pData) {
         unsigned target = i;
         i = table.count;
         unsigned active = state.active;
@@ -150,7 +150,7 @@ int FaceEmotionalIdles_TransitionToState(const BSFixedString &key, const unsigne
             Scratch scratch;
             MemoryManager_AutoScrapBuffer_ctor_uint64(&scratch, table.stride, 8);
             *static_cast<float *>(scratch.data) =
-                duration > 0.0f ? 1.0f / duration : 60.0f;
+                afTransitionTime > 0.0f ? 1.0f / afTransitionTime : 60.0f;
             pEnterStatesA[0](target, scratch.data, &state);
             result = 0;
             MemoryManager_AutoScrapBuffer_dtor(&scratch);
@@ -174,14 +174,14 @@ extern uint32_t state_uiNumStates;
 extern uint64_t* state_pStateNamesA;
 extern uint32_t* state_pStateDataA;
 
-bool FaceEmotionalIdles_GetValuesForState(uint64_t* key, Record* out)
+bool FaceEmotionalIdles_GetValuesForState(uint64_t* arState, Record* apInto)
 {
     bool found = false;
-    if (out) {
+    if (apInto) {
         for (uint32_t index = 0; index < state_uiNumStates; ++index) {
-            if (state_pStateNamesA[index] == *key) {
+            if (state_pStateNamesA[index] == *arState) {
                 found = true;
-                memcpy_s(out, sizeof(Record), state_pStateDataA + index * 0x36, sizeof(Record));
+                memcpy_s(apInto, sizeof(Record), state_pStateDataA + index * 0x36, sizeof(Record));
             }
         }
     }
@@ -413,10 +413,10 @@ int atexit_atonexit(void (*destructor)());
 BSFixedString* BSFixedString_QEmptyString();
 
 // Resolves a pool slot index to the name the slot currently holds.
-BSFixedString* FaceEmotionalIdles_GetCurrentExpression(uint32_t* slotIndex)
+BSFixedString* FaceEmotionalIdles_GetCurrentExpression(uint32_t* arData)
 {
-    if (*slotIndex != 0xFFFFFFFF) {
-        uint32_t nameIndex = pInternalDataA[*slotIndex].nameIndex;
+    if (*arData != 0xFFFFFFFF) {
+        uint32_t nameIndex = pInternalDataA[*arData].nameIndex;
         if (nameIndex < state_uiNumStates)
             return &state_pStateNamesA[nameIndex];
         return BSFixedString_QEmptyString();
@@ -490,13 +490,13 @@ struct TargetStruct
     uint32_t unk10;
 };
 
-extern "C" void StartBlendInState(uint32_t val, uint32_t* ptr, TargetStruct* self)
+extern "C" void StartBlendInState(uint32_t auiState, uint32_t* apSourceTransitionData, TargetStruct* arData)
 {
-    self->unk04 = 0;
+    arData->unk04 = 0;
     std::atomic_signal_fence(std::memory_order_seq_cst);
-    self->unk08 = val;
-    self->unk0c = 0;
-    self->unk10 = *ptr;
+    arData->unk08 = auiState;
+    arData->unk0c = 0;
+    arData->unk10 = *apSourceTransitionData;
 }
 }   // namespace ns_StartBlendInState
 
@@ -705,14 +705,14 @@ struct TargetStruct
     uint32_t unk10;
 };
 
-extern "C" void StartDialogueState(uint32_t val, uint32_t* ptr, TargetStruct* self)
+extern "C" void StartDialogueState(uint32_t auiState, uint32_t* apSourceTransitionData, TargetStruct* arData)
 {
-    self->unk04 = 0;
+    arData->unk04 = 0;
     std::atomic_signal_fence(std::memory_order_seq_cst);
-    self->unk08 = val;
-    self->unk0c = 0;
-    self->unk10 = *ptr;
-    self->unk04 = 3;
+    arData->unk08 = auiState;
+    arData->unk0c = 0;
+    arData->unk10 = *apSourceTransitionData;
+    arData->unk04 = 3;
 }
 }   // namespace ns_StartDialogueState
 
@@ -919,7 +919,7 @@ union ChannelValue {
 };
 extern float *state_pStateDataA;
 
-void CatmullRomInterpolate(ChannelValue *channel, unsigned end, float delta, float *result) {
+void CatmullRomInterpolate(ChannelValue *channel, unsigned end, float delta, float *apResult) {
     const ChannelValue &tension = *channel++;
     const float s = tension.scalar;
     ChannelValue &clock = *channel++;
@@ -937,7 +937,7 @@ void CatmullRomInterpolate(ChannelValue *channel, unsigned end, float delta, flo
     const float t3 = t2 * t;
     float w0 = negative * t3 + twice * t2 - tangent;
     float w1 = (2.0f - s) * t3 + (s - 3.0f) * t2 + 1.0f;
-    float w2 = (s - 2.0f) * t3 + (3.0f - twice) * t2 + tangent;
+    float i2 = (s - 2.0f) * t3 + (3.0f - twice) * t2 + tangent;
     float w3 = tension.scalar * t3 - tension.scalar * t2;
 
     if (previous == ~0u) {
@@ -954,7 +954,7 @@ void CatmullRomInterpolate(ChannelValue *channel, unsigned end, float delta, flo
     const float *c = frames + 54 * end;
     const float *d = frames + 54 * next;
     for (unsigned i = 0; i < 54; ++i)
-        *result++ = w0 * *a++ + w1 * *b++ + w2 * *c++ + w3 * *d++;
+        *apResult++ = w0 * *a++ + w1 * *b++ + i2 * *c++ + w3 * *d++;
     clock.scalar = time + delta;
 }
 }   // namespace ns_CatmullRomInterpolate
@@ -973,10 +973,10 @@ struct LimitedValue {
 void CatmullRomInterpolate(void* part, uint32_t id, float delta, void* owner);  // applies the change
 
 // src: reasoned name. Applies the delta when it stays within the limit (0); otherwise 1.
-uint32_t CatmullRomSplineEnd_float_InternalInstanceData(void* owner, LimitedValue* tracked, float delta)
+uint32_t CatmullRomSplineEnd_float_InternalInstanceData(void* apCurrentValues, LimitedValue* arData, float afUpdateTime)
 {
-    if (tracked->limit - (delta + tracked->value) >= 0.0f) {
-        CatmullRomInterpolate(tracked->part, tracked->id, delta, owner);
+    if (arData->limit - (afUpdateTime + arData->value) >= 0.0f) {
+        CatmullRomInterpolate(arData->part, arData->id, afUpdateTime, apCurrentValues);
         return 0;
     }
     return 1;
@@ -1114,13 +1114,13 @@ extern "C" {
     extern Slot pInternalDataA[];
 }
 
-void __fastcall ReleaseInternalHandle_uint(uint32_t idx) {
-    if (idx >= 0x30) {
+void __fastcall ReleaseInternalHandle_uint(uint32_t auiHandle) {
+    if (auiHandle >= 0x30) {
         return;
     }
     ProtectInternalDataLock.Lock();
-    pInternalDataA[idx].f[0] = uiNextAvailable;
-    uiNextAvailable = idx;
+    pInternalDataA[auiHandle].f[0] = uiNextAvailable;
+    uiNextAvailable = auiHandle;
     ProtectInternalDataLock.Unlock();
 }
 }   // namespace ns_ReleaseInternalHandle_uint

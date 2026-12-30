@@ -329,8 +329,8 @@ int hkObjectSerialize::writeObject(
     bool writePacketSize, bool recur, bool writeClass,
     hkVtableClassRegistry const *classRegistry,
     hkPlatformObjectWriter::Cache *cache, CopierFlags flags) {
-  hkStructureLayout layout(hkStructureLayout_MsvcWin32LayoutRules);
-  hkArray<GlobalFixup> fixups;
+  hkStructureLayout pcLayout(hkStructureLayout_MsvcWin32LayoutRules);
+  hkArray<GlobalFixup> refs;
   if (!classRegistry)
     classRegistry = hkSingleton_hkVtableClassRegistry_s_instance;
   const hkClass *actual = &klass;
@@ -349,9 +349,9 @@ int hkObjectSerialize::writeObject(
     return 0;
   writtenObjects.insert(data, actual);
   hkArray<char> buffer;
-  hkArrayStreamWriter stream(buffer);
-  int bytes = hkObjectSerialize_writeObject(&stream, layout, reinterpret_cast<hkUlong>(data),
-                            data, *actual, fixups, cache, flags.get());
+  hkArrayStreamWriter asw(buffer);
+  int bytes = hkObjectSerialize_writeObject(&asw, pcLayout, reinterpret_cast<hkUlong>(data),
+                            data, *actual, refs, cache, flags.get());
   if (bytes != buffer.getSize() || bytes < 1)
     return -1;
   int total = bytes + 1;
@@ -360,9 +360,9 @@ int hkObjectSerialize::writeObject(
   hkOArchive_write8u(outStream, preObjectToken);
   hkOArchive_writeRaw(outStream, buffer.begin(), buffer.getSize());
   if (recur) {
-    for (int i = 0; i < fixups.getSize(); ++i) {
-      const hkClass *childClass = fixups[i].klass;
-      const void *childObject = fixups[i].data;
+    for (int i = 0; i < refs.getSize(); ++i) {
+      const hkClass *childClass = refs[i].klass;
+      const void *childObject = refs[i].data;
       if (childClass)
         total += writeObject(outStream, preObjectToken, childObject,
                              *childClass, writtenObjects, writePacketSize, true,
@@ -798,8 +798,8 @@ void hkObjectSerialize::writeObject( hkDisplaySerializeOStream* stream, hkRefere
 
 	HK_TIMER_BEGIN("write obj", 0);
 
-	hkArray<char> buf;
-	hkOstream ostream(buf);
+	hkArray<char> objectAsTagfile;
+	hkOstream buffer(objectAsTagfile);
 
 	const hkClass* klass = hkSingleton_hkBuiltinTypeRegistry_s_instance->getVtableClassRegistry()->getClassFromVirtualInstance(object);
 	if (klass)
@@ -808,16 +808,16 @@ void hkObjectSerialize::writeObject( hkDisplaySerializeOStream* stream, hkRefere
 		{
 			hkDataWorldNative world;
 			world.setContents(object, *klass);
-			hkBinaryTagfileWriter().save(world.getContents(), ostream.getStreamWriter(), 0);
+			hkBinaryTagfileWriter().save(world.getContents(), buffer.getStreamWriter(), 0);
 		}
 		else
 		{
 			hkPackfileWriter::Options options;
 			options.m_layout = layout;
-			hkSerializeUtil::savePackfile(object, *klass, ostream.getStreamWriter(), options);
+			hkSerializeUtil::savePackfile(object, *klass, buffer.getStreamWriter(), options);
 		}
 
-		int packetSize = buf.getSize() + 5;
+		int packetSize = objectAsTagfile.getSize() + 5;
 		if (writePacketSize)
 		{
 			hkOArchive_write32u(stream, packetSize);
@@ -825,8 +825,8 @@ void hkObjectSerialize::writeObject( hkDisplaySerializeOStream* stream, hkRefere
 		HK_MONITOR_ADD_VALUE("bytes", float(packetSize), HK_MONITOR_TYPE_INT);
 
 		hkOArchive_write8u(stream, hkVisualDebuggerProtocol::HK_LIVE_OBJECT);
-		hkOArchive_write32(stream, buf.getSize());
-		stream->writeRaw(buf.begin(), buf.getSize());
+		hkOArchive_write32(stream, objectAsTagfile.getSize());
+		stream->writeRaw(objectAsTagfile.begin(), objectAsTagfile.getSize());
 
 		HK_TIMER_END();
 	}
@@ -1040,14 +1040,14 @@ hkReferencedObject* hkObjectSerialize::readObject( hkDisplaySerializeIStream* st
 {
 	HK_TIMER_BEGIN("read obj", 0);
 
-	hkArray<char> buf;
+	hkArray<char> objectAsTagfile;
 	int bufSize = stream->read32();
-	buf.setSize(bufSize);
-	stream->readRaw(buf.begin(), bufSize);
+	objectAsTagfile.setSize(bufSize);
+	stream->readRaw(objectAsTagfile.begin(), bufSize);
 
 	HK_MONITOR_ADD_VALUE("bytes", float(bufSize), HK_MONITOR_TYPE_INT);
 
-	hkObjectResource* res = hkSerializeUtil::loadOnHeap(buf.begin(), buf.getSize(), &errorDetails, hkSerializeUtil::LOAD_FAIL_IF_VERSIONING);
+	hkObjectResource* res = hkSerializeUtil::loadOnHeap(objectAsTagfile.begin(), objectAsTagfile.getSize(), &errorDetails, hkSerializeUtil::LOAD_FAIL_IF_VERSIONING);
 	hkReferencedObject* obj = 0;
 	if (res)
 	{
@@ -1134,56 +1134,56 @@ struct FixupData {
 };
 
 int writePacket(
-    hkStreamWriter* writer,
-    hkUint64 a,
-    hkUint64 b,
-    const void* payload,
-    hkUint32 payloadSize,
-    const FixupData* fixups,
-    int byteSwap)
+    hkStreamWriter* s,
+    hkUint64 dataID,
+    hkUint64 classID,
+    const void* data,
+    hkUint32 dataSize,
+    const FixupData* reloc,
+    int endianSwap)
 {
-    hkOArchive oa(writer, byteSwap != 0);
-    hkOArchive_write64u(&oa, a);
-    if (!writer->isOk()) {
+    hkOArchive a(s, endianSwap != 0);
+    hkOArchive_write64u(&a, dataID);
+    if (!s->isOk()) {
         return -1;
     }
-    hkOArchive_write64u(&oa, b);
-    if (!writer->isOk()) {
+    hkOArchive_write64u(&a, classID);
+    if (!s->isOk()) {
         return -1;
     }
-    hkUint32 numLocal = (hkUint32)fixups->m_localFixups.getSize();
-    hkOArchive_write32u(&oa, numLocal);
+    hkUint32 numLocal = (hkUint32)reloc->m_localFixups.getSize();
+    hkOArchive_write32u(&a, numLocal);
     int written = 0x14;
     for (hkUint32 i = 0; i < numLocal; ++i) {
-        hkOArchive_write32(&oa, fixups->m_localFixups[i].m_from);
-        hkOArchive_write32(&oa, fixups->m_localFixups[i].m_to);
-        if (!writer->isOk()) {
+        hkOArchive_write32(&a, reloc->m_localFixups[i].m_from);
+        hkOArchive_write32(&a, reloc->m_localFixups[i].m_to);
+        if (!s->isOk()) {
             return -1;
         }
         written += 8;
     }
-    hkUint32 numGlobal = (hkUint32)fixups->m_globalFixups.getSize();
-    hkOArchive_write32u(&oa, numGlobal);
+    hkUint32 numGlobal = (hkUint32)reloc->m_globalFixups.getSize();
+    hkOArchive_write32u(&a, numGlobal);
     written += 4;
     for (hkUint32 i = 0; i < numGlobal; ++i) {
-        hkOArchive_write32(&oa, fixups->m_globalFixups[i].m_from);
-        hkOArchive_write64u(&oa, fixups->m_globalFixups[i].m_to);
-        hkOArchive_write64u(&oa, fixups->m_globalFixups[i].m_class);
-        if (!writer->isOk()) {
+        hkOArchive_write32(&a, reloc->m_globalFixups[i].m_from);
+        hkOArchive_write64u(&a, reloc->m_globalFixups[i].m_to);
+        hkOArchive_write64u(&a, reloc->m_globalFixups[i].m_class);
+        if (!s->isOk()) {
             return -1;
         }
         written += 0x14;
     }
-    hkOArchive_write32u(&oa, payloadSize);
-    if (!writer->isOk()) {
+    hkOArchive_write32u(&a, dataSize);
+    if (!s->isOk()) {
         return -1;
     }
     written += 4;
-    writer->write(payload, (int)payloadSize);
-    if (!writer->isOk()) {
+    s->write(data, (int)dataSize);
+    if (!s->isOk()) {
         return -1;
     }
-    written += (int)payloadSize;
+    written += (int)dataSize;
     return written;
 }
 }   // namespace ns_writeData

@@ -29,9 +29,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkcdShape(Object* apArg1)
+void cleanupLoadedObjecthkcdShape(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkcdShape
 
@@ -57,8 +57,8 @@ private:
 void* getVtablehkcdShape()
 {
     hkFinishLoadedObjectFlag flag = { 0 };
-    hkcdShape shape(flag);
-    return *(void**)&shape;
+    hkcdShape u(flag);
+    return *(void**)&u;
 }
 }   // namespace ns_getVtablehkcdShape
 

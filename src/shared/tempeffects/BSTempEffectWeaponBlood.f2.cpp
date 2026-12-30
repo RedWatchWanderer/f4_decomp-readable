@@ -28,18 +28,18 @@ struct BSTempEffectWeaponBlood {
 };
 
 // Sets the fade amount (clamped to 0..1).
-void BSTempEffectWeaponBlood::BSTempEffectWeaponBlood_SetBlood(float value, bool force) {
-    if (value > real_3f800000) {
-        value = real_3f800000;
-    } else if (!(value >= 0.0f)) {
-        value = 0.0f;
+void BSTempEffectWeaponBlood::BSTempEffectWeaponBlood_SetBlood(float afStrength, bool abResetLifetime) {
+    if (afStrength > real_3f800000) {
+        afStrength = real_3f800000;
+    } else if (!(afStrength >= 0.0f)) {
+        afStrength = 0.0f;
     }
-    if (force || value < fBloodAmount) {
-        fBloodAmount = value;
-        BSShaderUtil_SetWeaponBloodAmount(spWeapon, value);
+    if (abResetLifetime || afStrength < fBloodAmount) {
+        fBloodAmount = afStrength;
+        BSShaderUtil_SetWeaponBloodAmount(spWeapon, afStrength);
     }
     BSEffectShader_SetBloodParams(fWeaponBloodFalloffThreshold_uValue_str, fWeaponBloodAlphaToRGBScale_uValue_str);
-    if (force) {
+    if (abResetLifetime) {
         fLifetime = fWeaponBloodLifetime_uValue_str + fAge;
     }
 }
@@ -55,9 +55,9 @@ extern "C" float fWeaponBloodFalloffThreshold_uValue_str;
 extern "C" float fWeaponBloodLifetime_uValue_str;
 
 
-extern "C" void BSTempEffectWeaponBlood_AddBlood(BSTempEffectWeaponBlood* self, float xmm1)
+extern "C" void BSTempEffectWeaponBlood_AddBlood(BSTempEffectWeaponBlood* self, float afAmount)
 {
-    float v = xmm1 + self->fBloodAmount;
+    float v = afAmount + self->fBloodAmount;
     float one = real_3f800000;
     if (v > one) {
         v = one;
@@ -105,9 +105,9 @@ struct BSTempEffect {
 
 
 // BSTempEffectWeaponBlood::Update  // src: PDB 1.10.155
-char BSTempEffectWeaponBlood_Update(BSTempEffectWeaponBlood* pThis, float fDelta)
+char BSTempEffectWeaponBlood_Update(BSTempEffectWeaponBlood* pThis, float afTimeDelta)
 {
-    char bResult = BSTempEffect_Update(pThis, fDelta);
+    char bResult = BSTempEffect_Update(pThis, afTimeDelta);
     BSEffectShader_SetBloodParams(fWeaponBloodFalloffThreshold_uValue_str, fWeaponBloodAlphaToRGBScale_uValue_str);
 
     if (!bResult) {

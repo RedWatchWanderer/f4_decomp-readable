@@ -54,14 +54,14 @@ extern unsigned char Scaleform_Render_TreeContainer_NodeData_vftable[];
 void Scaleform_Render_ContextImpl_Context_createEntryHelper(void*, Object4*);
 void* Scaleform_Render_TreeNode_NodeData_ctor_NonlocalCloneArg(Object4*, void*);
 
-void Context::CreateEntry(Object3* apArg2)
+void Context::CreateEntry(Object3* source)
 {
     Object4* result = (Object4*)(m0->vf10(0xa0, 0));
     {
         void* tmp;
         if (result != 0)
         {
-            tmp = apArg2->m0;
+            tmp = source->m0;
             Scaleform_Render_TreeNode_NodeData_ctor_NonlocalCloneArg(result, &tmp);
             result->m0 = Scaleform_Render_TreeContainer_NodeData_vftable;
             result->m98 = 0;
@@ -90,10 +90,10 @@ struct Object2
 extern unsigned char Scaleform_Render_ContextImpl_ContextData_ImplMixin_vftable_TreeContainer_TreeNode[];
 void Scaleform_Render_TreeNode_NodeData_ctor_NonlocalCloneArg(void*, void*);
 
-void* Scaleform_Render_ContextImpl_ContextData_ImplMixin_ctor_TreeContainer_NonlocalCloneArg(Object2* apArg1, Object* apArg2)
+void* Scaleform_Render_ContextImpl_ContextData_ImplMixin_ctor_TreeContainer_NonlocalCloneArg(Object2* apArg1, Object* src)
 {
     void* tmp;
-    tmp = apArg2->m0;
+    tmp = src->m0;
     Scaleform_Render_TreeNode_NodeData_ctor_NonlocalCloneArg(apArg1, &tmp);
     apArg1->m0 = Scaleform_Render_ContextImpl_ContextData_ImplMixin_vftable_TreeContainer_TreeNode;
     return apArg1;
@@ -215,10 +215,10 @@ struct NodeData
 extern unsigned char Scaleform_Render_TreeContainer_NodeData_vftable[];
 void Scaleform_Render_TreeNode_NodeData_ctor_NonlocalCloneArg(void*, void*);
 
-void* Scaleform_Render_TreeContainer_NodeData_ctor_NonlocalCloneArg(NodeData* apArg1, Object* apArg2)
+void* Scaleform_Render_TreeContainer_NodeData_ctor_NonlocalCloneArg(NodeData* apArg1, Object* src)
 {
     void* tmp;
-    tmp = apArg2->m0;
+    tmp = src->m0;
     Scaleform_Render_TreeNode_NodeData_ctor_NonlocalCloneArg(apArg1, &tmp);
     apArg1->m0 = Scaleform_Render_TreeContainer_NodeData_vftable;
     apArg1->m98 = 0;
@@ -743,11 +743,11 @@ struct Object
 
 extern Object* Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_NewOverrideBase_71_operator_new(void* apArg1, void* apArg2)
+void Scaleform_NewOverrideBase_71_operator_new(void* sz, void* adr)
 {
     int tmp;
     tmp = 0x47;
-    Scaleform_Memory_pGlobalHeap->vf14(apArg2, apArg1, &tmp);
+    Scaleform_Memory_pGlobalHeap->vf14(adr, sz, &tmp);
 }
 }   // namespace ns_Scaleform_NewOverrideBase_71_operator_new
 
@@ -776,11 +776,11 @@ struct Object
 
 extern Object* Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_RefCountBaseStatImpl_Scaleform_RefCountImpl_2_operator_new(void* apArg1, void* apArg2)
+void Scaleform_RefCountBaseStatImpl_Scaleform_RefCountImpl_2_operator_new(void* sz, void* adr)
 {
     int tmp;
     tmp = 2;
-    Scaleform_Memory_pGlobalHeap->vf14(apArg2, apArg1, &tmp);
+    Scaleform_Memory_pGlobalHeap->vf14(adr, sz, &tmp);
 }
 }   // namespace ns_Scaleform_RefCountBaseStatImpl_Scaleform_RefCountImpl_2_operator_new
 
@@ -809,11 +809,11 @@ struct Object
 
 extern Object* Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_RefCountBaseStatImpl_Scaleform_RefCountImpl_71_operator_new(void* apArg1, void* apArg2)
+void Scaleform_RefCountBaseStatImpl_Scaleform_RefCountImpl_71_operator_new(void* sz, void* adr)
 {
     int tmp;
     tmp = 0x47;
-    Scaleform_Memory_pGlobalHeap->vf14(apArg2, apArg1, &tmp);
+    Scaleform_Memory_pGlobalHeap->vf14(adr, sz, &tmp);
 }
 }   // namespace ns_Scaleform_RefCountBaseStatImpl_Scaleform_RefCountImpl_71_operator_new
 
@@ -859,17 +859,17 @@ struct Object
 void Scaleform_RefCountImpl_AddRef(void*, void*);
 void Scaleform_RefCountImpl_Release(void*);
 
-void* Scaleform_Ptr_Scaleform_Render_UserDataState_Data_operator_assign(Object* apArg1, void* apArg2)
+void* Scaleform_Ptr_Scaleform_Render_UserDataState_Data_operator_assign(Object* apArg1, void* psrc)
 {
-    if (apArg2 != 0)
+    if (psrc != 0)
     {
-        Scaleform_RefCountImpl_AddRef(apArg2, apArg2);
+        Scaleform_RefCountImpl_AddRef(psrc, psrc);
     }
     if (apArg1->m0 != 0)
     {
         Scaleform_RefCountImpl_Release(apArg1->m0);
     }
-    apArg1->m0 = apArg2;
+    apArg1->m0 = psrc;
     return apArg1;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_UserDataState_Data_operator_assign_Render_TreeNode_2
@@ -925,13 +925,13 @@ struct Object5
 
 extern Manager* Scaleform_Memory_pGlobalHeap;
 
-void* Scaleform_Render_TreeNodeArray_operator_assign(Object* apArg1, Object2* apArg2)
+void* Scaleform_Render_TreeNodeArray_operator_assign(Object* apArg1, Object2* src)
 {
     void* value6 = apArg1->m0;
-    void* value5 = apArg2->m8;
-    if ((apArg2->m0 & 1) != 0)
+    void* value5 = src->m8;
+    if ((src->m0 & 1) != 0)
     {
-        Object3* sub = (Object3*)(((unsigned __int64)(*(void**)&apArg2->m0)) & 0xfffffffffffffffe);
+        Object3* sub = (Object3*)(((unsigned __int64)(*(void**)&src->m0)) & 0xfffffffffffffffe);
         void* value2 = apArg1->m0;
         _InterlockedExchangeAdd((long*)&sub->m0, 1);
         value5 = 0;
@@ -945,7 +945,7 @@ void* Scaleform_Render_TreeNodeArray_operator_assign(Object* apArg1, Object2* ap
             (*reinterpret_cast<Object5**>(&Scaleform_Memory_pGlobalHeap))->unk60(sub2);
         }
     }
-    void* value8 = (*(void**)&apArg2->m0);
+    void* value8 = (*(void**)&src->m0);
     apArg1->m8 = value5;
     apArg1->m0 = value8;
     return value8;
@@ -2676,14 +2676,14 @@ void* Scaleform_Render_ContextImpl_Entry_getWritableData(TreeContainer* context,
 bool Scaleform_Render_TreeNodeArray_Insert(void* target, void* arg, TreeNode* state);
 void Scaleform_Render_ContextImpl_Entry_addToPropagateImpl(TreeContainer* context);
 
-bool Scaleform_Render_TreeContainer_Insert(TreeContainer* context, void* arg, TreeNode* state)
+bool Scaleform_Render_TreeContainer_Insert(TreeContainer* context, void* index, TreeNode* pnode)
 {
     void* object = Scaleform_Render_ContextImpl_Entry_getWritableData(context, 0x100);
-    bool result = Scaleform_Render_TreeNodeArray_Insert((uint8_t*)object + 0x90, arg, state);
+    bool result = Scaleform_Render_TreeNodeArray_Insert((uint8_t*)object + 0x90, index, pnode);
     if (result)
     {
-        ++state->counter;
-        state->owner = context;
+        ++pnode->counter;
+        pnode->owner = context;
         if (context->unk28 == 0)
             Scaleform_Render_ContextImpl_Entry_addToPropagateImpl(context);
     }
@@ -3749,17 +3749,17 @@ Object3* Scaleform_Render_StateBag_GetState(void*, int);
 void* Scaleform_Render_StateBag_RemoveState(void*, int);
 void* Scaleform_Render_StateBag_SetStateVoid(void*, void*, void*);
 
-void Scaleform_Render_TreeNode_SetMaskNode(Object5* apArg1, TreeNode* apArg2)
+void Scaleform_Render_TreeNode_SetMaskNode(Object5* apArg1, TreeNode* node)
 {
     Object2* result = (Object2*)(Scaleform_Render_ContextImpl_Entry_getWritableData(apArg1, 0x40000));
-    if (apArg2 != 0)
+    if (node != 0)
     {
-        Object2* result2 = (Object2*)(Scaleform_Render_ContextImpl_Entry_getWritableData(apArg2, 0x80));
-        apArg2->m20 = apArg1;
+        Object2* result2 = (Object2*)(Scaleform_Render_ContextImpl_Entry_getWritableData(node, 0x80));
+        node->m20 = apArg1;
         result2->ma |= 0x20;
         Scaleform_Render_StateBag_SetStateVoid(&result2->m40, Scaleform_Render_Internal_MaskOwnerState_InterfaceImpl, apArg1);
         result->ma |= 0x10;
-        Scaleform_Render_StateBag_SetStateVoid(&result->m40, Scaleform_Render_MaskNodeState_InterfaceImpl, apArg2);
+        Scaleform_Render_StateBag_SetStateVoid(&result->m40, Scaleform_Render_MaskNodeState_InterfaceImpl, node);
     }
     else
     {
@@ -4967,9 +4967,9 @@ uint64_t* Scaleform_Render_StateBag_GetState(uint64_t* context, uint32_t type);
 uint16_t* Scaleform_Render_ContextImpl_Entry_getWritableData(uint64_t table, uint32_t size);
 void Scaleform_Render_StateBag_RemoveState(uint64_t* flags, uint32_t mode);
 
-bool Scaleform_Render_TreeNode_removeThisAsMaskOwner(NodeData* self)
+bool Scaleform_Render_TreeNode_removeThisAsMaskOwner(NodeData* thisData)
 {
-    TableEntry* entry = (TableEntry*)Scaleform_Render_StateBag_GetState(&self->allocator, 4);
+    TableEntry* entry = (TableEntry*)Scaleform_Render_StateBag_GetState(&thisData->allocator, 4);
     bool result = false;
 
     if (entry != 0)

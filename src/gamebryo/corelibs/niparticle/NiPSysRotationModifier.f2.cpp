@@ -58,17 +58,17 @@ struct NiPSysRotationModifier
 
 bool NiPSysModifier_IsEqual(NiPSysRotationModifier* self, NiPSysRotationModifier* other);
 
-bool NiPSysRotationModifier_IsEqual(NiPSysRotationModifier* self, NiPSysRotationModifier* other)
+bool NiPSysRotationModifier_IsEqual(NiPSysRotationModifier* self, NiPSysRotationModifier* pkObject)
 {
-	return NiPSysModifier_IsEqual(self, other) && other->m_fInitialRotSpeed == self->m_fInitialRotSpeed
-		&& other->m_fInitialRotSpeedVar == self->m_fInitialRotSpeedVar
-		&& other->m_bRandomRotSpeedSign == self->m_bRandomRotSpeedSign
-		&& other->m_fInitialRotAngle == self->m_fInitialRotAngle
-		&& other->m_fInitialRotAngleVar == self->m_fInitialRotAngleVar
-		&& other->m_bRandomInitialAxis == self->m_bRandomInitialAxis
-		&& other->m_kInitialAxis_x == self->m_kInitialAxis_x
-		&& other->m_kInitialAxis_y == self->m_kInitialAxis_y
-		&& other->m_kInitialAxis_z == self->m_kInitialAxis_z;
+	return NiPSysModifier_IsEqual(self, pkObject) && pkObject->m_fInitialRotSpeed == self->m_fInitialRotSpeed
+		&& pkObject->m_fInitialRotSpeedVar == self->m_fInitialRotSpeedVar
+		&& pkObject->m_bRandomRotSpeedSign == self->m_bRandomRotSpeedSign
+		&& pkObject->m_fInitialRotAngle == self->m_fInitialRotAngle
+		&& pkObject->m_fInitialRotAngleVar == self->m_fInitialRotAngleVar
+		&& pkObject->m_bRandomInitialAxis == self->m_bRandomInitialAxis
+		&& pkObject->m_kInitialAxis_x == self->m_kInitialAxis_x
+		&& pkObject->m_kInitialAxis_y == self->m_kInitialAxis_y
+		&& pkObject->m_kInitialAxis_z == self->m_kInitialAxis_z;
 }
 }   // namespace ns_NiPSysRotationModifier_IsEqual
 

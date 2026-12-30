@@ -32,12 +32,12 @@ public:
 };
 
 // src: PC_PDB_2019 0x1428326d0
-void BSBloodSplatterShaderProperty::CopyMembers(BSBloodSplatterShaderProperty* apDest, NiCloningProcess& arProcess)
+void BSBloodSplatterShaderProperty::CopyMembers(BSBloodSplatterShaderProperty* pDest, NiCloningProcess& arCloneData)
 {
-    BSShaderProperty::CopyMembers(apDest, arProcess);
+    BSShaderProperty::CopyMembers(pDest, arCloneData);
     for (int i = 0; i < 3; ++i)
-        apDest->spBloodTextures[i] = spBloodTextures[i];
-    apDest->uiTextureType = uiTextureType;
+        pDest->spBloodTextures[i] = spBloodTextures[i];
+    pDest->uiTextureType = uiTextureType;
 }
 }   // namespace ns_BSBloodSplatterShaderProperty_CopyMembers
 
@@ -150,13 +150,13 @@ struct BSBloodSplatterShaderProperty {
     int ForEachTexture(ForEachVisitor* visitor);
 };
 
-int BSBloodSplatterShaderProperty::ForEachTexture(ForEachVisitor* visitor)
+int BSBloodSplatterShaderProperty::ForEachTexture(ForEachVisitor* arVisitor)
 {
     unsigned index = 0;
     BloodSplatterTexture* const* texture = textures;
     int result;
     do {
-        result = visitor->Visit(*texture);
+        result = arVisitor->Visit(*texture);
         if (result <= 0) {
             break;
         }
@@ -181,14 +181,14 @@ struct Type;extern Type BSBloodSplatterShaderProperty_ms_RTTI;struct Object;stru
 struct Property{virtual void slot0();virtual void slot1();virtual Type* GetType();unsigned long long unk008; unsigned long long unk010; unsigned long long unk018; unsigned long long unk020; unsigned long long unk028; unsigned long long unk030; unsigned long long unk038; unsigned long long unk040; unsigned long long unk048; unsigned long long unk050; unsigned long long unk058; unsigned long long unk060; unsigned long long unk068; unsigned long long unk070; unsigned long long unk078; unsigned long long unk080; unsigned long long unk088;void* value;};
 struct Object{virtual void slot0();virtual void slot1();virtual Type* GetType();virtual void slot3();virtual Node* AsNode();virtual void slot5();virtual void slot6();virtual void slot7();virtual Object* AsGeometry();unsigned long long unk008; unsigned long long unk010; unsigned long long unk018; unsigned long long unk020; unsigned long long unk028; unsigned long long unk030; unsigned long long unk038; unsigned long long unk040; unsigned long long unk048; unsigned long long unk050; unsigned long long unk058; unsigned long long unk060; unsigned long long unk068; unsigned long long unk070; unsigned long long unk078; unsigned long long unk080; unsigned long long unk088; unsigned long long unk090; unsigned long long unk098; unsigned long long unk0a0; unsigned long long unk0a8; unsigned long long unk0b0; unsigned long long unk0b8; unsigned long long unk0c0; unsigned long long unk0c8; unsigned long long unk0d0; unsigned long long unk0d8; unsigned long long unk0e0; unsigned long long unk0e8; unsigned long long unk0f0; unsigned long long unk0f8; unsigned long long unk100; unsigned long long unk108; unsigned long long unk110; unsigned long long unk118; unsigned long long unk120; unsigned long long unk128; unsigned long long unk130;Property* property;};
 struct Node{unsigned long long unk000; unsigned long long unk008; unsigned long long unk010; unsigned long long unk018; unsigned long long unk020; unsigned long long unk028; unsigned long long unk030; unsigned long long unk038; unsigned long long unk040; unsigned long long unk048; unsigned long long unk050; unsigned long long unk058; unsigned long long unk060; unsigned long long unk068; unsigned long long unk070; unsigned long long unk078; unsigned long long unk080; unsigned long long unk088; unsigned long long unk090; unsigned long long unk098; unsigned long long unk0a0; unsigned long long unk0a8; unsigned long long unk0b0; unsigned long long unk0b8; unsigned long long unk0c0; unsigned long long unk0c8; unsigned long long unk0d0; unsigned long long unk0d8; unsigned long long unk0e0; unsigned long long unk0e8; unsigned long long unk0f0; unsigned long long unk0f8; unsigned long long unk100; unsigned long long unk108; unsigned long long unk110; unsigned long long unk118; unsigned long long unk120;Object** children;unsigned short capacity,count;};
-void BSBloodSplatterShaderProperty_SetFadeSourceRecurse(Object* object,void* value){
- if(!object)return;
- if(object->AsGeometry()){
-  Property* property=object->property;
-  if(property&&property->GetType()==&BSBloodSplatterShaderProperty_ms_RTTI)property->value=value;
+void BSBloodSplatterShaderProperty_SetFadeSourceRecurse(Object* apObject,void* apfAlphaSource){
+ if(!apObject)return;
+ if(apObject->AsGeometry()){
+  Property* property=apObject->property;
+  if(property&&property->GetType()==&BSBloodSplatterShaderProperty_ms_RTTI)property->value=apfAlphaSource;
  }else{
-  Node* node=object->AsNode();
-  if(node){unsigned count=node->count;for(unsigned i=0;i<count;++i){Object* child=node->children[i];if(child)BSBloodSplatterShaderProperty_SetFadeSourceRecurse(child,value);}}
+  Node* node=apObject->AsNode();
+  if(node){unsigned count=node->count;for(unsigned i=0;i<count;++i){Object* child=node->children[i];if(child)BSBloodSplatterShaderProperty_SetFadeSourceRecurse(child,apfAlphaSource);}}
  }
 }
 }   // namespace ns_BSBloodSplatterShaderProperty_SetFadeSourceRecurse
@@ -266,9 +266,9 @@ struct BSBloodSplatterShaderProperty
 };
 
 // Returns the item at the index.
-void* BSBloodSplatterShaderProperty::BSBloodSplatterShaderProperty_QTexture(uint32_t index) const
+void* BSBloodSplatterShaderProperty::BSBloodSplatterShaderProperty_QTexture(uint32_t auiIndex) const
 {
-    return items[index];
+    return items[auiIndex];
 }
 }   // namespace ns_BSBloodSplatterShaderProperty_QTexture
 

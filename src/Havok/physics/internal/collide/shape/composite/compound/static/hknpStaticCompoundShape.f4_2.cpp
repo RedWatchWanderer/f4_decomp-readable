@@ -89,40 +89,40 @@ static_assert(sizeof(hkcdStaticTree::Codec3Axis6) == 6, "Packed tree node layout
 template <>
 template <>
 void hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6>::convertFromDynamicTree(
-    const hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStoragePtr>& source)
+    const hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStoragePtr>& dTree)
 {
     m_nodes.clear();
     m_domain.m_min = g_vectorfConstants_33_m128_f32_0;
     m_domain.m_max.setNeg<4>(m_domain.m_min);
-    if (source.m_numLeaves != 0) {
-        hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStoragePtr> ordered;
-        source.copyTo(ordered);
+    if (dTree.m_numLeaves != 0) {
+        hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStoragePtr> compactedTree;
+        dTree.copyTo(compactedTree);
 
-        const int numNodes = 2 * ordered.m_numLeaves - 1;
+        const int numNodes = 2 * compactedTree.m_numLeaves - 1;
         hkArray<hkAabb> decodedBounds(numNodes + 1);
-        decodedBounds[0] = ordered.m_nodes[1].m_aabb;
+        decodedBounds[0] = compactedTree.m_nodes[1].m_aabb;
         m_nodes.setSize(numNodes);
         m_domain = decodedBounds[0];
 
         // Each child is encoded against its parent's reconstructed bounds.
         hkAabb* const decoded = decodedBounds.begin();
-        Codec3Axis6* const nodes = m_nodes.begin();
-        const hkcdDynamicTree::DynamicStoragePtr::Node* const orderedNodes = ordered.m_nodes.begin();
-        for (int index = 0; index < numNodes; ++index) {
-            const hkcdDynamicTree::DynamicStoragePtr::Node& node = orderedNodes[index + 1];
-            const hkAabb bounds = node.m_aabb;
-            const hkAabb& parentBounds = decoded[static_cast<int>(node.m_parent)];
-            const hkUlong right = node.m_right;
-            Codec3Axis6& packed = nodes[index];
-            Codec3Axis::pack(parentBounds, bounds, packed);
-            const int nextIndex = index + 1;
-            Codec3Axis::unpack(parentBounds, packed, decoded[nextIndex]);
+        Codec3Axis6* const dstNodes = m_nodes.begin();
+        const hkcdDynamicTree::DynamicStoragePtr::Node* const orderedNodes = compactedTree.m_nodes.begin();
+        for (int dstIndex = 0; dstIndex < numNodes; ++dstIndex) {
+            const hkcdDynamicTree::DynamicStoragePtr::Node& node = orderedNodes[dstIndex + 1];
+            const hkAabb childAabb = node.m_aabb;
+            const hkAabb& parentAabb = decoded[static_cast<int>(node.m_parent)];
+            const hkUlong srcData = node.m_right;
+            Codec3Axis6& packed = dstNodes[dstIndex];
+            Codec3Axis::pack(parentAabb, childAabb, packed);
+            const int nextIndex = dstIndex + 1;
+            Codec3Axis::unpack(parentAabb, packed, decoded[nextIndex]);
 
-            int data = static_cast<int>(right);
-            Codec3Axis6& payload = nodes[index];
+            int data = static_cast<int>(srcData);
+            Codec3Axis6& payload = dstNodes[dstIndex];
             hkUint8 highData;
             if (static_cast<int>(node.m_left) != 0) {
-                data = (data - index - 1) >> 1;
+                data = (data - dstIndex - 1) >> 1;
                 highData = static_cast<hkUint8>((data >> 16) | 0x80);
                 payload.m_loData = static_cast<hkUint16>(data);
             } else {
@@ -204,61 +204,61 @@ struct Tree : Storage
 // src: shared decorated symbol
 template <>
 template <>
-void Tree<DynamicStoragePtr>::copyTo(Tree<DynamicStoragePtr>& destination) const
+void Tree<DynamicStoragePtr>::copyTo(Tree<DynamicStoragePtr>& output) const
 {
     typedef DynamicStoragePtr Storage;
     typedef Tree<Storage> Destination;
     typedef Storage::NodeIndex SourceIndex;
     typedef Destination::NodeIndex DestinationIndex;
 
-    destination.clear();
-    destination.reserveNodes(2 * this->m_numLeaves);
+    output.clear();
+    output.reserveNodes(2 * this->m_numLeaves);
     if (this->m_root)
     {
         hkArray<DestinationIndex> parents;
         parents.setSize(this->m_nodes.getSize(), 0);
-        hkInplaceArray<SourceIndex, 64> pending;
+        hkInplaceArray<SourceIndex, 64> stack;
         // A null pending node ends the depth-first traversal.
-        pending.pushBackUnchecked(0);
+        stack.pushBackUnchecked(0);
         hkUlong childSlot = 0;
-        SourceIndex current = this->m_root;
+        SourceIndex srcIndex = this->m_root;
         do
         {
-            const Storage::Node& source = this->m_nodes.begin()[current];
-            const DestinationIndex parent = parents[static_cast<int>(current)];
-            const hkAabb bounds = source.m_aabb;
+            const Storage::Node& srcPtr = this->m_nodes.begin()[srcIndex];
+            const DestinationIndex dstParent = parents[static_cast<int>(srcIndex)];
+            const hkAabb bounds = srcPtr.m_aabb;
 
-            const DestinationIndex index = destination.allocateNode();
-            Destination::Node& node = destination.m_nodes.begin()[index];
-            node.m_parent = parent;
-            node.m_aabb = bounds;
-            if (parent)
-                destination.m_nodes.begin()[parent].m_children[childSlot] = index;
+            const DestinationIndex index = output.allocateNode();
+            Destination::Node& dstNode = output.m_nodes.begin()[index];
+            dstNode.m_parent = dstParent;
+            dstNode.m_aabb = bounds;
+            if (dstParent)
+                output.m_nodes.begin()[dstParent].m_children[childSlot] = index;
             else
-                destination.m_root = index;
+                output.m_root = index;
 
-            const SourceIndex left = source.m_children[0];
-            const SourceIndex right = source.m_children[1];
-            if (source.isInternal())
+            const SourceIndex left = srcPtr.m_children[0];
+            const SourceIndex right = srcPtr.m_children[1];
+            if (srcPtr.isInternal())
             {
                 parents[static_cast<int>(left)] = index;
                 parents[static_cast<int>(right)] = index;
-                pending.pushBack(right);
-                current = left;
+                stack.pushBack(right);
+                srcIndex = left;
                 childSlot = 0;
             }
             else
             {
-                node.m_children[1] = right;
-                node.m_children[0] = left;
-                current = pending.back();
-                pending.popBack();
+                dstNode.m_children[1] = right;
+                dstNode.m_children[0] = left;
+                srcIndex = stack.back();
+                stack.popBack();
                 childSlot = 1;
             }
-        } while (current);
+        } while (srcIndex);
     }
-    destination.m_numLeaves = this->m_numLeaves;
-    destination.m_path = this->m_path;
+    output.m_numLeaves = this->m_numLeaves;
+    output.m_path = this->m_path;
 }
 
 } // namespace hkcdDynamicTree

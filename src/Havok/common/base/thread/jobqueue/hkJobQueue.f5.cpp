@@ -413,12 +413,12 @@ public:
 };
 
 // src: PC_PDB_2019 0x1418efa40
-void hkJobQueue::setQueueCapacityForJobType( hkJobType type, int queueCapacity )
+void hkJobQueue::setQueueCapacityForJobType( hkJobType jobType, int queueCapacity )
 {
 	__declspec(align(16)) char dynamicDataStorage[sizeof(DynamicData)];
 	DynamicData* data = lockQueue( dynamicDataStorage );
 
-	data->m_jobQueue[ m_cpuTypesQueuesBegin + type ].setCapacity( queueCapacity );
+	data->m_jobQueue[ m_cpuTypesQueuesBegin + jobType ].setCapacity( queueCapacity );
 
 	for (int i = 0; i < m_numCustomJobs; i++)
 	{

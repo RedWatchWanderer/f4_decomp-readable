@@ -66,29 +66,29 @@ extern const NiPoint3 NiPoint3_UNIT_Z;
 
 // src: RTTI class and corresponding box-sphere contact method
 void NiCapsuleCapsuleIntersector::ComputeContactInformation(
-    const NiPoint3 &velocity0, const NiPoint3 &velocity1) {
-  NiPoint3 first, second;
-  NiSegment_GetPoint(this->first->segment, first, firstParameter);
-  NiSegment_GetPoint(this->second->segment, second, secondParameter);
+    const NiPoint3 &kV0, const NiPoint3 &kV1) {
+  NiPoint3 kSeg0, kSeg1;
+  NiSegment_GetPoint(this->first->segment, kSeg0, firstParameter);
+  NiSegment_GetPoint(this->second->segment, kSeg1, secondParameter);
   if (type == 2) {
-    first += velocity0 * time;
-    second += velocity1 * time;
-    const NiPoint3 contactCenter = first;
-    normal = second;
-    normal -= first;
+    kSeg0 += kV0 * time;
+    kSeg1 += kV1 * time;
+    const NiPoint3 contactCenter = kSeg0;
+    normal = kSeg1;
+    normal -= kSeg0;
     NiPoint3_Unitize(normal);
     point = normal;
     point *= this->first->m_kCapsule_m_fRadius;
     point += contactCenter;
   } else {
-    point = second;
-    point += first;
+    point = kSeg1;
+    point += kSeg0;
     point *= 0.5f;
-    if (second == first)
+    if (kSeg1 == kSeg0)
       normal = NiPoint3_UNIT_Z;
     else {
-      normal = second;
-      normal -= first;
+      normal = kSeg1;
+      normal -= kSeg0;
       NiPoint3_Unitize(normal);
     }
   }

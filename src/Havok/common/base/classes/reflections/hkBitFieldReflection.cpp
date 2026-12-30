@@ -46,18 +46,18 @@ public:
 extern Allocator hkContainerHeapAllocator_s_alloc;
 
 // Frees the buffer's block and marks the buffer empty.
-void cleanupLoadedObjecthkBitField(ValueBuffer* buffer)
+void cleanupLoadedObjecthkBitField(ValueBuffer* p)
 {
-    int32_t count = buffer->count;
-    buffer->unk08 = 0;
+    int32_t count = p->count;
+    p->unk08 = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 4;
         Allocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->Deallocate(buffer->data, bytes);
+        allocator->Deallocate(p->data, bytes);
     }
-    buffer->data = 0;
-    buffer->count = static_cast<int32_t>(0x80000000u);
+    p->data = 0;
+    p->count = static_cast<int32_t>(0x80000000u);
 }
 }   // namespace ns_cleanupLoadedObjecthkBitField
 

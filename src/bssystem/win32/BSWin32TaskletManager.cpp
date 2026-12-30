@@ -14479,23 +14479,23 @@ struct Tasklet {
 struct BSWin32TaskletManager {
     char OpenTaskGroupData(Tasklet* task);
 };
-char BSWin32TaskletManager::OpenTaskGroupData(Tasklet* task)
+char BSWin32TaskletManager::OpenTaskGroupData(Tasklet* apGroupData)
 {
     unsigned char result;
-    EnterCriticalSection(&task->lock);
-    if (!task->active) {
-        WaitForSingleObject(task->event, 0);
+    EnterCriticalSection(&apGroupData->lock);
+    if (!apGroupData->active) {
+        WaitForSingleObject(apGroupData->event, 0);
         result = 1;
-        task->active = result;
-        task->unk08 = 0;
-        task->unk41 = 1;
-        task->unk42 = 0;
-        task->unk48 = 0;
-        task->unk4c = 0;
+        apGroupData->active = result;
+        apGroupData->unk08 = 0;
+        apGroupData->unk41 = 1;
+        apGroupData->unk42 = 0;
+        apGroupData->unk48 = 0;
+        apGroupData->unk4c = 0;
     } else {
         result = 0;
     }
-    LeaveCriticalSection(&task->lock);
+    LeaveCriticalSection(&apGroupData->lock);
     return (char)result;
 }
 }   // namespace ns_BSWin32TaskletManager_OpenTaskGroupData
@@ -14595,17 +14595,17 @@ struct BSWin32TaskletManager {
     bool CloseTaskGroupData(BSWin32TaskletManager* tasklet);
 };
 
-bool BSWin32TaskletManager::CloseTaskGroupData(BSWin32TaskletManager* tasklet)
+bool BSWin32TaskletManager::CloseTaskGroupData(BSWin32TaskletManager* apGroupData)
 {
-    EnterCriticalSection(&tasklet->lock);
+    EnterCriticalSection(&apGroupData->lock);
     bool consumed;
-    if (tasklet->pendingFlag) {
-        tasklet->activeFlag = false;
+    if (apGroupData->pendingFlag) {
+        apGroupData->activeFlag = false;
         consumed = true;
     } else {
         consumed = false;
     }
-    LeaveCriticalSection(&tasklet->lock);
+    LeaveCriticalSection(&apGroupData->lock);
     return consumed;
 }
 }   // namespace ns_BSWin32TaskletManager_CloseTaskGroupData
@@ -14628,7 +14628,7 @@ namespace ns_BSWin32TaskletManager_QueueTaskData {
 struct Inner{unsigned field0;unsigned field4;unsigned field8;unsigned fieldc;unsigned field10;unsigned field14;unsigned field18;unsigned field1c;unsigned field20;unsigned field24;unsigned field28;unsigned field2c;unsigned field30;unsigned field34;unsigned field38;unsigned field3c;unsigned field40;unsigned priority;};
 struct BSWin32TaskletData{void* field0;unsigned char state;Inner* inner;void* field18;BSWin32TaskletData* next;};
 struct BSWin32TaskletManager{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;CRITICAL_SECTION lock;BSWin32TaskletData* heads[64];BSWin32TaskletData** tails[64];HANDLE semaphore;bool BSWin32TaskletManager_QueueTaskData(BSWin32TaskletData*);};
-bool BSWin32TaskletManager::BSWin32TaskletManager_QueueTaskData(BSWin32TaskletData* item){Inner* initial=item->inner;bool result;if(initial){EnterCriticalSection(&lock);Inner* inner=item->inner;unsigned index=inner->priority;if(index>=64)index=63;if(!heads[index])tails[index]=&heads[index];*tails[index]=item;tails[index]=&item->next;item->next=0;item->state=0;LeaveCriticalSection(&lock);ReleaseSemaphore(semaphore,1,0);result=true;}else result=false;return result;}
+bool BSWin32TaskletManager::BSWin32TaskletManager_QueueTaskData(BSWin32TaskletData* arData){Inner* initial=arData->inner;bool result;if(initial){EnterCriticalSection(&lock);Inner* inner=arData->inner;unsigned index=inner->priority;if(index>=64)index=63;if(!heads[index])tails[index]=&heads[index];*tails[index]=arData;tails[index]=&arData->next;arData->next=0;arData->state=0;LeaveCriticalSection(&lock);ReleaseSemaphore(semaphore,1,0);result=true;}else result=false;return result;}
 }   // namespace ns_BSWin32TaskletManager_QueueTaskData
 
 // @f4 0x141b6c1d0
@@ -14794,12 +14794,12 @@ struct BSWin32TaskletManager {
     void* threads[1];           // 0x30
 };
 
-void BSWin32TaskletManager_ThreadInitProc(BSWin32TaskletManager* self)
+void BSWin32TaskletManager_ThreadInitProc(BSWin32TaskletManager* apThis)
 {
-    if (WaitForSingleObject(self->InstanceSema_hSemaphore, 0xffffffff) == 0)
-        _InterlockedDecrement(&self->pending);
-    for (uint32_t i = 0; i < self->uiNumThreadsCreated; ++i)
-        ResumeThread(self->threads[i]);
+    if (WaitForSingleObject(apThis->InstanceSema_hSemaphore, 0xffffffff) == 0)
+        _InterlockedDecrement(&apThis->pending);
+    for (uint32_t i = 0; i < apThis->uiNumThreadsCreated; ++i)
+        ResumeThread(apThis->threads[i]);
     ExitThread(0);
 }
 }   // namespace ns_BSWin32TaskletManager_ThreadInitProc

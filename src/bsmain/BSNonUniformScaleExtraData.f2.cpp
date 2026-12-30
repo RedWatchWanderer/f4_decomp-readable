@@ -38,12 +38,12 @@ bool NiExtraData_IsEqual(NonUniformScaleExtraDataView* data, NonUniformScaleExtr
 
 // src: modding community (NiObject::IsEqual, slot 31, overridden by BSNonUniformScaleExtraData) and RTTI. Equal when
 // the base part is, the other object is exactly this class, and the scales match.
-bool IsEqual(NonUniformScaleExtraDataView* data, NonUniformScaleExtraDataView* other)
+bool IsEqual(NonUniformScaleExtraDataView* data, NonUniformScaleExtraDataView* apObject)
 {
-    bool equal = NiExtraData_IsEqual(data, other);
+    bool equal = NiExtraData_IsEqual(data, apObject);
     NonUniformScaleExtraDataView* scaleData = 0;
-    if (other && other->GetRTTI() == &BSNonUniformScaleExtraData_ms_RTTI) {
-        scaleData = other;
+    if (apObject && apObject->GetRTTI() == &BSNonUniformScaleExtraData_ms_RTTI) {
+        scaleData = apObject;
     }
     return equal && scaleData && scaleData->scale == data->scale;
 }

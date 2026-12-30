@@ -194,15 +194,15 @@ public:
 } // namespace Scaleform
 
 Scaleform::Render::RenderTarget* Scaleform::Render::D3D1x::HAL::CreateRenderTarget(
-    ID3D11View* pRenderTarget, ID3D11View* pDepthStencil)
+    ID3D11View* pcolor, ID3D11View* pdepth)
 {
-    Ptr<ID3D11Resource> prtResource;
-    Ptr<ID3D11Resource> pdsResource;
+    Ptr<ID3D11Resource> prenderTarget;
+    Ptr<ID3D11Resource> pdepthStencilTarget;
     ImageSize rtSize;
 
-    pRenderTarget->GetResource(&prtResource.GetRawRef());
+    pcolor->GetResource(&prenderTarget.GetRawRef());
     D3D11_TEXTURE2D_DESC rtDesc;
-    static_cast<ID3D11Texture2D*>(prtResource.GetPtr())->GetDesc(&rtDesc);
+    static_cast<ID3D11Texture2D*>(prenderTarget.GetPtr())->GetDesc(&rtDesc);
     rtSize.Width = rtDesc.Width;
     rtSize.Height = rtDesc.Height;
 
@@ -210,16 +210,16 @@ Scaleform::Render::RenderTarget* Scaleform::Render::D3D1x::HAL::CreateRenderTarg
         rtSize, RBuffer_User, Image_R8G8B8A8, 0);
 
     Ptr<DepthStencilBuffer> pds;
-    if (pDepthStencil) {
-        pDepthStencil->GetResource(&pdsResource.GetRawRef());
+    if (pdepth) {
+        pdepth->GetResource(&pdepthStencilTarget.GetRawRef());
         D3D11_TEXTURE2D_DESC dsDesc;
-        static_cast<ID3D11Texture2D*>(pdsResource.GetPtr())->GetDesc(&dsDesc);
+        static_cast<ID3D11Texture2D*>(pdepthStencilTarget.GetPtr())->GetDesc(&dsDesc);
 
         ImageSize dsSize(dsDesc.Width, dsDesc.Height);
         pds.SetPtr(new (this) DepthStencilBuffer(0, dsSize));
     }
 
-    RenderTargetData::UpdateData(prt, pRenderTarget, pds, pDepthStencil);
+    RenderTargetData::UpdateData(prt, pcolor, pds, pdepth);
 
     return prt;
 }

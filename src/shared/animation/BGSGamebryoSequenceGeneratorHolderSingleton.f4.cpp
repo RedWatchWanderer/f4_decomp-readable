@@ -358,12 +358,12 @@ void BGSGamebryoSequenceGeneratorHolderSingleton::RetrieveEventsFromSequence(con
                 } else {
                     const char* pSplit = strchr(pKeys[i].m_kText.QString(), '.');
                     if (pSplit) {
-                        char splitToCompare[260];  // MAX_PATH: the game's frame reserves 0x110 bytes for it
+                        char eventName[260];  // MAX_PATH: the game's frame reserves 0x110 bytes for it
                         size_t uiLength = pSplit - pKeys[i].m_kText.QString();
-                        strncpy_s(splitToCompare, uiLength + 1, pKeys[i].m_kText.QString(), uiLength);
-                        splitToCompare[pSplit - pKeys[i].m_kText.QString()] = '\0';
-                        BSFixedString eventName(splitToCompare);
-                        if (pEventMap->GetAt(eventName, iEventID)) {
+                        strncpy_s(eventName, uiLength + 1, pKeys[i].m_kText.QString(), uiLength);
+                        eventName[pSplit - pKeys[i].m_kText.QString()] = '\0';
+                        BSFixedString splitToCompare(eventName);
+                        if (pEventMap->GetAt(splitToCompare, iEventID)) {
                             arEventA.pushBack(BGSGamebryoSequenceTrigger(pKeys[i].m_fTime, iEventID, pSplit + 1));
                         }
                     }

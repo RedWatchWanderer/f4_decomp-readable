@@ -36,7 +36,7 @@ struct NiPSysEmitterSpeedCtlr
 	char pad08[0x60 - 8];
 };
 
-NiObject* NiPSysEmitterSpeedCtlr_CreateClone(NiPSysEmitterSpeedCtlr* self, NiCloningProcess& cloning)
+NiObject* NiPSysEmitterSpeedCtlr_CreateClone(NiPSysEmitterSpeedCtlr* self, NiCloningProcess& kCloning)
 {
 	ContextSave_NiPSysEmitterSpeedCtlr_CreateClone save(0x3E);
 	if (MemoryManager_Instance_uiinitFence != 2)
@@ -49,7 +49,7 @@ NiObject* NiPSysEmitterSpeedCtlr_CreateClone(NiPSysEmitterSpeedCtlr* self, NiClo
 		clone->vtbl = &NiPSysEmitterSpeedCtlr_vftable;
 	} else
 		clone = 0;
-	NiPSysModifierFloatCtlr_CopyMembers(self, clone, &cloning);
+	NiPSysModifierFloatCtlr_CopyMembers(self, clone, &kCloning);
 	save.Restore();
 	return (NiObject*)clone;
 }
@@ -193,9 +193,9 @@ struct NiPSysEmitterSpeedCtlr
 };
 
 // Copies the inner object's value out.
-void NiPSysEmitterSpeedCtlr::NiPSysEmitterSpeedCtlr_GetTargetFloatValue(uint32_t* value) const
+void NiPSysEmitterSpeedCtlr::NiPSysEmitterSpeedCtlr_GetTargetFloatValue(uint32_t* fValue) const
 {
-    *value = inner->value;
+    *fValue = inner->value;
 }
 }   // namespace ns_NiPSysEmitterSpeedCtlr_GetTargetFloatValue
 
@@ -231,9 +231,9 @@ struct NiPSysEmitterSpeedCtlr {
     void NiPSysEmitterSpeedCtlr_SetTargetFloatValue(float a_value);
 };
 
-void NiPSysEmitterSpeedCtlr::NiPSysEmitterSpeedCtlr_SetTargetFloatValue(float a_value)
+void NiPSysEmitterSpeedCtlr::NiPSysEmitterSpeedCtlr_SetTargetFloatValue(float fValue)
 {
-    inner->value = a_value;
+    inner->value = fValue;
 }
 }   // namespace ns_NiPSysEmitterSpeedCtlr_SetTargetFloatValue
 

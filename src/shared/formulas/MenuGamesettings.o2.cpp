@@ -81,12 +81,12 @@ struct CompareStruct
     uint32_t unk14;
 };
 
-extern "C" bool MenuGameSettings_IsStimpak(TESForm* self, void* unused)
+extern "C" bool MenuGameSettings_IsStimpak(TESForm* arForm, void* unused)
 {
     CompareStruct* comp = (CompareStruct*)StimpakObject_pForm;
     if (comp != nullptr)
     {
-        if (comp->unk14 == self->iFormID)
+        if (comp->unk14 == arForm->iFormID)
         {
             return true;
         }
@@ -111,12 +111,12 @@ struct CompareStruct
     uint32_t unk14;
 };
 
-extern "C" bool MenuGameSettings_IsRepairKit(TESForm* self, void* unused)
+extern "C" bool MenuGameSettings_IsRepairKit(TESForm* arForm, void* unused)
 {
     CompareStruct* comp = (CompareStruct*)RepairKitObject_pForm;
     if (comp != nullptr)
     {
-        if (comp->unk14 == self->unk14)
+        if (comp->unk14 == arForm->unk14)
         {
             return true;
         }

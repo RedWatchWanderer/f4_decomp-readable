@@ -35,10 +35,10 @@ namespace ns_HolotapeMenu_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool HolotapeMenu_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
+bool HolotapeMenu_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_HolotapeMenu_lambda_3917b636_operator_call
@@ -50,10 +50,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool HolotapeMenu_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool HolotapeMenu_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -668,9 +668,9 @@ void BSFixedString_operator_assign(void*, void*);
 void* InterfaceStrings_QPipboyHolotapeMenu();
 void UIMessageQueue_AddMessage(void*, void*, int);
 
-void HolotapeMenu_ShowHolotapeInPipboy(void* object)
+void HolotapeMenu_ShowHolotapeInPipboy(void* astrHolotapePath)
 {
-    BSFixedString_operator_assign(HolotapeMenu_strHolotapePath, object);
+    BSFixedString_operator_assign(HolotapeMenu_strHolotapePath, astrHolotapePath);
     void* value = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
     UIMessageQueue_AddMessage(value, InterfaceStrings_QPipboyHolotapeMenu(), 1);
 }
@@ -685,9 +685,9 @@ void BSFixedString_operator_assign(void*, void*);
 void* InterfaceStrings_QTerminalHolotapeMenu();
 void UIMessageQueue_AddMessage(void*, void*, int);
 
-void HolotapeMenu_ShowHolotapeInTerminal(void* object)
+void HolotapeMenu_ShowHolotapeInTerminal(void* astrHolotapePath)
 {
-    BSFixedString_operator_assign(HolotapeMenu_strHolotapePath, object);
+    BSFixedString_operator_assign(HolotapeMenu_strHolotapePath, astrHolotapePath);
     void* value = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
     UIMessageQueue_AddMessage(value, InterfaceStrings_QTerminalHolotapeMenu(), 1);
 }
@@ -703,14 +703,14 @@ extern "C" uint32_t UserEvents_QJump_local_static_guard;
 extern "C" uint64_t UserEvents_QJump_JumpStr;
 extern "C" uint8_t atexit_UserEvents_QJump_JumpStr;
 
-extern "C" bool HolotapeMenu_CanHandleWhenDisabled(HolotapeMenu* unused, const ButtonEvent* obj)
+extern "C" bool HolotapeMenu_CanHandleWhenDisabled(HolotapeMenu* unused, const ButtonEvent* apEvent)
 {
     if ((UserEvents_QJump_local_static_guard & 1U) == 0) {
         UserEvents_QJump_local_static_guard |= 1U;
         BSFixedString_ctor_char(&UserEvents_QJump_JumpStr, "Jump");
         atexit_atonexit(&atexit_UserEvents_QJump_JumpStr);
     }
-    return reinterpret_cast<uint64_t>(obj->strUserEvent.pData) == UserEvents_QJump_JumpStr;
+    return reinterpret_cast<uint64_t>(apEvent->strUserEvent.pData) == UserEvents_QJump_JumpStr;
 }
 }   // namespace ns_HolotapeMenu_CanHandleWhenDisabled
 
@@ -795,9 +795,9 @@ void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* objects, Value* val
 TESForm* HolotapeMenu_GetTextReplaceForm(void* a, void* b);
 bool TESFile_GetSmallFile(TESFile* file);
 
-void HolotapeMenu_GetTextReplaceFormID(HolotapeMenu* a, void* b, Value* out)
+void HolotapeMenu_GetTextReplaceFormID(HolotapeMenu* a, void* apStringKey, Value* apReturnVal)
 {
-    TESForm* form = HolotapeMenu_GetTextReplaceForm(a, b);
+    TESForm* form = HolotapeMenu_GetTextReplaceForm(a, apStringKey);
     if (form) {
         TESFile* file = form->GetFile(0);
         uint32_t mask;
@@ -806,12 +806,12 @@ void HolotapeMenu_GetTextReplaceFormID(HolotapeMenu* a, void* b, Value* out)
         else
             mask = 0xffffff;
         uint32_t id = form->formID & mask;
-        if ((bool)((out->Type >> 6) & 1)) {
-            Scaleform_GFx_Value_ObjectInterface_ObjectRelease(out->pObjectInterface, out, out->value.data);
-            out->pObjectInterface = 0;
+        if ((bool)((apReturnVal->Type >> 6) & 1)) {
+            Scaleform_GFx_Value_ObjectInterface_ObjectRelease(apReturnVal->pObjectInterface, apReturnVal, apReturnVal->value.data);
+            apReturnVal->pObjectInterface = 0;
         }
-        out->Type = 4;
-        out->value.number = id;
+        apReturnVal->Type = 4;
+        apReturnVal->value.number = id;
     }
 }
 }   // namespace ns_HolotapeMenu_GetTextReplaceFormID
@@ -836,10 +836,10 @@ struct Visitor
 };
 
 // Visit callback: updates the object (if any) and continues (1).
-uint32_t Visitor::HolotapeMenu_lambda_1992e45b_operator_call(Object* object)
+uint32_t Visitor::HolotapeMenu_lambda_1992e45b_operator_call(Object* apAlias)
 {
-    if (object)
-        object->Update();
+    if (apAlias)
+        apAlias->Update();
     return 1;
 }
 }   // namespace ns_HolotapeMenu_lambda_1992e45b_operator_call
@@ -903,10 +903,10 @@ namespace ns_HolotapeMenu_lambda_c18c960f_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool HolotapeMenu_lambda_c18c960f_operator_call(unsigned int* apValue, void** appObject)
+bool HolotapeMenu_lambda_c18c960f_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_HolotapeMenu_lambda_c18c960f_operator_call
@@ -916,10 +916,10 @@ namespace ns_HolotapeMenu_lambda_024f705e_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool HolotapeMenu_lambda_024f705e_operator_call(unsigned int* apValue, void** appObject)
+bool HolotapeMenu_lambda_024f705e_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_HolotapeMenu_lambda_024f705e_operator_call
@@ -929,10 +929,10 @@ namespace ns_HolotapeMenu_lambda_0a2d529a_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool HolotapeMenu_lambda_0a2d529a_operator_call(unsigned int* apValue, void** appObject)
+bool HolotapeMenu_lambda_0a2d529a_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_HolotapeMenu_lambda_0a2d529a_operator_call
@@ -942,10 +942,10 @@ namespace ns_HolotapeMenu_lambda_b00bfedc_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
-bool HolotapeMenu_lambda_b00bfedc_operator_call(unsigned int* apValue, void** appObject)
+bool HolotapeMenu_lambda_b00bfedc_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_HolotapeMenu_lambda_b00bfedc_operator_call
@@ -955,10 +955,10 @@ namespace ns_HolotapeMenu_lambda_f4c58d94_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_Streamer_RescheduleEntry_BSShaderData(void* apList, void* apObject, unsigned int auiValue);
 
-bool HolotapeMenu_lambda_f4c58d94_operator_call(unsigned int* apValue, void** appObject)
+bool HolotapeMenu_lambda_f4c58d94_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSShaderData(BSTSingletonSDMBase_pinstanceS_BSMaterialDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSShaderData(BSTSingletonSDMBase_pinstanceS_BSMaterialDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_HolotapeMenu_lambda_f4c58d94_operator_call
@@ -970,10 +970,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool HolotapeMenu_lambda_ed6d6aa6_operator_call(void* context, ManagedObject* const& object)
+bool HolotapeMenu_lambda_ed6d6aa6_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -990,10 +990,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool HolotapeMenu_lambda_ed6d6aa6_helper_func_cdecl(ManagedObject* const& object)
+bool HolotapeMenu_lambda_ed6d6aa6_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1009,9 +1009,9 @@ namespace ns_HolotapeMenu_lambda_9145afbe_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool HolotapeMenu_lambda_9145afbe_operator_call(void*, void** handle)
+bool HolotapeMenu_lambda_9145afbe_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_HolotapeMenu_lambda_9145afbe_operator_call
@@ -1037,10 +1037,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool HolotapeMenu_lambda_a70a7345_operator_call(void* context, ManagedObject* const& object)
+bool HolotapeMenu_lambda_a70a7345_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -1057,10 +1057,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool HolotapeMenu_lambda_a70a7345_helper_func_cdecl(ManagedObject* const& object)
+bool HolotapeMenu_lambda_a70a7345_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -1076,9 +1076,9 @@ namespace ns_HolotapeMenu_lambda_5e11f943_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool HolotapeMenu_lambda_5e11f943_operator_call(void*, void** handle)
+bool HolotapeMenu_lambda_5e11f943_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
     return true;
 }
 }   // namespace ns_HolotapeMenu_lambda_5e11f943_operator_call
@@ -1092,9 +1092,9 @@ extern EventSource* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(EventSource* source, EventSink* sink);
 
 // Hands the sink to the global source; always succeeds.
-bool HolotapeMenu_lambda_5e11f943_helper_func_cdecl(EventSink* sink)
+bool HolotapeMenu_lambda_5e11f943_helper_func_cdecl(EventSink* aHandle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, sink);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
     return true;
 }
 }   // namespace ns_HolotapeMenu_lambda_5e11f943_helper_func_cdecl
@@ -1105,9 +1105,9 @@ namespace ns_HolotapeMenu_lambda_ba16328c_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 extern void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* database, void** handle);
 
-bool HolotapeMenu_lambda_ba16328c_operator_call(void*, void** handle)
+bool HolotapeMenu_lambda_ba16328c_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, handle);
+    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, aHandle);
     return true;
 }
 }   // namespace ns_HolotapeMenu_lambda_ba16328c_operator_call
@@ -1121,9 +1121,9 @@ extern EventSource* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(EventSource* source, EventSink* sink);
 
 // Hands the sink to the global source; always succeeds.
-bool HolotapeMenu_lambda_ba16328c_helper_func_cdecl(EventSink* sink)
+bool HolotapeMenu_lambda_ba16328c_helper_func_cdecl(EventSink* aHandle)
 {
-    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, sink);
+    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, aHandle);
     return true;
 }
 }   // namespace ns_HolotapeMenu_lambda_ba16328c_helper_func_cdecl
@@ -1275,10 +1275,10 @@ struct BGSInventoryList {
 void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_ea6bc415(void* items, void* argument) throw();
 
 // Run BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_ea6bc415 on the items under the read lock.
-void BGSInventoryList::BGSInventoryList_ForEach_lambda_ea6bc415(void* argument)
+void BGSInventoryList::BGSInventoryList_ForEach_lambda_ea6bc415(void* arFunctor)
 {
     ReadLockGuard guard(&lock);
-    BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_ea6bc415(items, argument);
+    BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_ea6bc415(items, arFunctor);
 }
 }   // namespace ns_BGSInventoryList_ForEach_lambda_ea6bc415
 
@@ -1537,11 +1537,11 @@ Menu* TMenuFactory_PipboyHolotapeMenu_g_pPipboyHolotapeMenuNameA_CreateMenu(Argu
 void UI_RegisterMenu(UI* ui, const char* name, Menu* (*create)(Argument*), Argument* argument);
 
 // Registers the PipboyHolotapeMenu creator with the UI, creating the UI on first use.  src: STRING "PipboyHolotapeMenu"
-Registration* TMenuFactory_PipboyHolotapeMenu_g_pPipboyHolotapeMenuNameA_ctor(Registration* registration, Argument* argument)
+Registration* TMenuFactory_PipboyHolotapeMenu_g_pPipboyHolotapeMenuNameA_ctor(Registration* registration, Argument* apfStaticUpdate)
 {
     if (!BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer)
         BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer = UI_ctor(&BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
-    UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "PipboyHolotapeMenu", TMenuFactory_PipboyHolotapeMenu_g_pPipboyHolotapeMenuNameA_CreateMenu, argument);
+    UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "PipboyHolotapeMenu", TMenuFactory_PipboyHolotapeMenu_g_pPipboyHolotapeMenuNameA_CreateMenu, apfStaticUpdate);
     return registration;
 }
 }   // namespace ns_TMenuFactory_PipboyHolotapeMenu_g_pPipboyHolotapeMenuNameA_ctor
@@ -1561,11 +1561,11 @@ Menu* TMenuFactory_CreateMenu_TerminalHolotapeMenu(Argument* argument);
 void UI_RegisterMenu(UI* ui, const char* name, Menu* (*create)(Argument*), Argument* argument);
 
 // Registers the TerminalHolotapeMenu creator with the UI, creating the UI on first use.  src: STRING "TerminalHolotapeMenu"
-Registration* TMenuFactory_TerminalHolotapeMenu_g_pTerminalHolotapeMenuNameA_ctor(Registration* registration, Argument* argument)
+Registration* TMenuFactory_TerminalHolotapeMenu_g_pTerminalHolotapeMenuNameA_ctor(Registration* registration, Argument* apfStaticUpdate)
 {
     if (!BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer)
         BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer = UI_ctor(&BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
-    UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "TerminalHolotapeMenu", TMenuFactory_CreateMenu_TerminalHolotapeMenu, argument);
+    UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "TerminalHolotapeMenu", TMenuFactory_CreateMenu_TerminalHolotapeMenu, apfStaticUpdate);
     return registration;
 }
 }   // namespace ns_TMenuFactory_TerminalHolotapeMenu_g_pTerminalHolotapeMenuNameA_ctor
@@ -2119,7 +2119,7 @@ public:
 };
 
 // Appends a copy of the item and returns its index, or -1 when the array could not grow.
-uint32_t Unknown_Array::Push(const Unknown_Item& item)
+uint32_t Unknown_Array::Push(const Unknown_Item& aValue)
 {
     Unknown_Functor functor;
     functor.vtable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
@@ -2127,7 +2127,7 @@ uint32_t Unknown_Array::Push(const Unknown_Item& item)
     uint32_t index = base.AddUninitialized(reinterpret_cast<BSTArrayBase::IAllocatorFunctor&>(functor), allocator.capacity, kUnknown_ItemSize);
     functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
     if (index != 0xffffffff) {
-        new (&Data()[index]) Unknown_Item(item);
+        new (&Data()[index]) Unknown_Item(aValue);
     }
     return index;
 }
@@ -2217,7 +2217,7 @@ struct AllocationContextScope
     void Leave() { etMemContextS = previous; }
 };
 
-Object* TMenuFactory_PipboyHolotapeMenu_g_pPipboyHolotapeMenuNameA_CreateMenu(const ObjectDefinition* definition)
+Object* TMenuFactory_PipboyHolotapeMenu_g_pPipboyHolotapeMenuNameA_CreateMenu(const ObjectDefinition* arMessage)
 {
     AllocationContextScope scope;
     scope.Enter(0x42);
@@ -2226,7 +2226,7 @@ Object* TMenuFactory_PipboyHolotapeMenu_g_pPipboyHolotapeMenuNameA_CreateMenu(co
     Object* object = allocator->dispatch->allocate(allocator, 0x110, 0);
     if (object)
     {
-        Object* initialized = PipboyHolotapeMenu_ctor(object, definition);
+        Object* initialized = PipboyHolotapeMenu_ctor(object, arMessage);
         scope.Leave();
         return initialized;
     }

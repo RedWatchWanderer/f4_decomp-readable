@@ -92,12 +92,12 @@ private:
 };
 
 // src: PC_PDB_2019 0x1416dfaf0
-int hknpScaledConvexShapeBase::getFaceVertices(int index, hkVector4f& planeOut, hkcdVertex* const vertices) const
+int hknpScaledConvexShapeBase::getFaceVertices(int faceIndex, hkVector4f& planeOut, hkcdVertex* const vertexBuffer) const
 {
-    const int numVertices = m_childShape->getFaceVertices(index, planeOut, vertices);
+    const int numVertices = m_childShape->getFaceVertices(faceIndex, planeOut, vertexBuffer);
     hkVector4f plane = planeOut;
     for (int i = 0; i < numVertices; ++i) {
-        hkcdVertex& vertex = vertices[i];
+        hkcdVertex& vertex = vertexBuffer[i];
         hkVector4f scaled;
         scaled.setAddMul(m_translation, m_scale, vertex);
         vertex.setXYZ_W(scaled, vertex);

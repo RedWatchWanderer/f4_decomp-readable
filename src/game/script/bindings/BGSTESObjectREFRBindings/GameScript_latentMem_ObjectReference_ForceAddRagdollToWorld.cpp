@@ -67,7 +67,7 @@ public:
 bool GameVM_QueuePostRenderCall(void *gameVM, GameScript::DelayFunctor **pending);
 
 // Papyrus native body: returns the result of queueing the functor.
-bool GameScript_latentMem_ObjectReference_ForceAddRagdollToWorld(RefCounted *virtualMachine, uint32_t stackId, void *object)
+bool GameScript_latentMem_ObjectReference_ForceAddRagdollToWorld(RefCounted *apVM, uint32_t auiStackID, void *apSelf)
 {
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -76,8 +76,8 @@ bool GameScript_latentMem_ObjectReference_ForceAddRagdollToWorld(RefCounted *vir
     GameScript::DelayFunctor *functor;
     if (raw != 0) {
         uint32_t handleStorage;
-        uint32_t *handle = TESObjectREFR_GetHandle(object, &handleStorage);
-        functor = new (raw) GameScript::ForceAddRemoveRagdollFunctor(stackId, handle, virtualMachine, 1);
+        uint32_t *handle = TESObjectREFR_GetHandle(apSelf, &handleStorage);
+        functor = new (raw) GameScript::ForceAddRemoveRagdollFunctor(auiStackID, handle, apVM, 1);
     } else {
         functor = 0;
     }

@@ -44,18 +44,18 @@ struct Arg1
 
 void NiPSysCollider_CopyMembers();
 
-void NiPSysPlanarCollider::CopyMembers(Arg1* apArg1)
+void NiPSysPlanarCollider::CopyMembers(Arg1* pkDest)
 {
 	NiPSysCollider_CopyMembers();
-	apArg1->u48 = u48;
-	apArg1->u4c = u4c;
-	apArg1->u50 = u50;
-	apArg1->u54 = u54;
-	apArg1->u58 = u58;
-	apArg1->u5c = u5c;
-	apArg1->u60 = u60;
+	pkDest->u48 = u48;
+	pkDest->u4c = u4c;
+	pkDest->u50 = u50;
+	pkDest->u54 = u54;
+	pkDest->u58 = u58;
+	pkDest->u5c = u5c;
+	pkDest->u60 = u60;
 	unsigned int u642 = m_kYAxis_z;
-	apArg1->u64 = u642;
+	pkDest->u64 = u642;
 }
 }   // namespace ns_NiPSysPlanarCollider_CopyMembers
 
@@ -102,14 +102,14 @@ struct NiPSysPlanarCollider
 
 void NiPSysCollider_LoadBinary(NiPSysPlanarCollider* self, NiStream* stream);
 
-void NiPSysPlanarCollider_LoadBinary(NiPSysPlanarCollider* self, NiStream& stream)
+void NiPSysPlanarCollider_LoadBinary(NiPSysPlanarCollider* self, NiStream& kStream)
 {
-	NiPSysCollider_LoadBinary(self, &stream);
-	NiStream_ReadLinkID(&stream);
-	StreamRead(&stream, &self->width, 4);
-	StreamRead(&stream, &self->height, 4);
-	NiPoint3_LoadBinary(&self->xAxis, &stream);
-	NiPoint3_LoadBinary(&self->yAxis, &stream);
+	NiPSysCollider_LoadBinary(self, &kStream);
+	NiStream_ReadLinkID(&kStream);
+	StreamRead(&kStream, &self->width, 4);
+	StreamRead(&kStream, &self->height, 4);
+	NiPoint3_LoadBinary(&self->xAxis, &kStream);
+	NiPoint3_LoadBinary(&self->yAxis, &kStream);
 }
 }   // namespace ns_NiPSysPlanarCollider_LoadBinary
 
@@ -250,19 +250,19 @@ void NiTransform_MakeIdentity(void*);
 void NiPlane_ctor_float(void*, void*, float);
 void NiPSysCollider_ctor(void*, void*, void*, void*, void*);
 
-void* NiPSysPlanarCollider_ctor(NiPSysPlanarCollider* apArg1, void* apArg2, void* apArg3, void* apArg4, NiPSysSpawnModifier* apArg5, NiAVObject* apArg6, float apArg7, float apArg8, Object2* apArg9, Object3* apArg10)
+void* NiPSysPlanarCollider_ctor(NiPSysPlanarCollider* apArg1, void* fBounce, void* bSpawnOnCollide, void* bDieOnCollide, NiPSysSpawnModifier* pkSpawnModifier, NiAVObject* pkColliderObj, float fWidth, float fHeight, Object2* kXAxis, Object3* kYAxis)
 {
-    NiPSysCollider_ctor(apArg1, apArg2, apArg3, apArg4, apArg5);
-    apArg1->m_fWidth = apArg7;
-    apArg1->m_fHeight = apArg8;
+    NiPSysCollider_ctor(apArg1, fBounce, bSpawnOnCollide, bDieOnCollide, pkSpawnModifier);
+    apArg1->m_fWidth = fWidth;
+    apArg1->m_fHeight = fHeight;
     apArg1->m0 = NiPSysPlanarCollider_vftable;
-    apArg1->m_pkColliderObj = apArg6;
-    apArg1->m_kXAxis_x = apArg9->m0;
-    apArg1->m_kXAxis_y = apArg9->m4;
-    apArg1->m_kXAxis_z = apArg9->m8;
-    apArg1->m_kYAxis_x = apArg10->m0;
-    apArg1->m_kYAxis_y = apArg10->m4;
-    (&apArg1->m_kYAxis_z)[0] = apArg10->m8;
+    apArg1->m_pkColliderObj = pkColliderObj;
+    apArg1->m_kXAxis_x = kXAxis->m0;
+    apArg1->m_kXAxis_y = kXAxis->m4;
+    apArg1->m_kXAxis_z = kXAxis->m8;
+    apArg1->m_kYAxis_x = kYAxis->m0;
+    apArg1->m_kYAxis_y = kYAxis->m4;
+    (&apArg1->m_kYAxis_z)[0] = kYAxis->m8;
     apArg1->m_fHalfSqScaledWidth = 0x3f000000;
     apArg1->m_fHalfSqScaledHeight = 0x3f000000;
     NiPlane_ctor_float(&apArg1->m70, &NiPoint3_ZERO, 0.0f);

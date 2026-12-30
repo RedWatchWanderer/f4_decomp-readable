@@ -14,7 +14,7 @@ extern ModuleInvoke nvapi_vtbl_511;
 
 int ValidateModuleHandle(int moduleId);
 
-int NvAPI_Stereo_GetDefaultProfile(unsigned long moduleId, void* argument, void* userData)
+int NvAPI_Stereo_GetDefaultProfile(unsigned long cbSizeIn, void* szProfileName, void* pcbSizeOut)
 {
     struct __declspec(align(16)) CallFrame
     {
@@ -48,7 +48,7 @@ int NvAPI_Stereo_GetDefaultProfile(unsigned long moduleId, void* argument, void*
     if (g_nvapi_callStart != 0)
         g_nvapi_callStart(0x624e21c2, &frame.callStart);
 
-    frame.retCode = frame.cast(moduleId, argument, userData);
+    frame.retCode = frame.cast(cbSizeIn, szProfileName, pcbSizeOut);
     if (g_nvapi_callReturn != 0)
         g_nvapi_callReturn(0x624e21c2, frame.callStart, frame.retCode);
 

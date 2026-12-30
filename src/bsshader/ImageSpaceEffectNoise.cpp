@@ -270,10 +270,10 @@ void ImageSpaceTexture_SetClampMode(ImageSpaceTexture*, int addressMode);
 static_assert(sizeof(ImageSpaceEffect) == 0xb0, "effect layout");
 
 // src: ImageSpaceEffectNoise RTTI, Render slot 1. The intermediate texture moves from slot 0 to slot 1 for the second pass.
-void ImageSpaceEffectNoise::Render(BSTriShape* geometry, ImageSpaceEffectParam* param)
+void ImageSpaceEffectNoise::Render(BSTriShape* apGeometry, ImageSpaceEffectParam* apParam)
 {
     if (paramsChanged)
-        paramsChanged = UpdateParams(param);
+        paramsChanged = UpdateParams(apParam);
 
     ImageSpaceEffect* pass = effectList.data[0];
     ImageSpaceEffectParam* constants = effectParamList.data[0];
@@ -287,7 +287,7 @@ void ImageSpaceEffectNoise::Render(BSTriShape* geometry, ImageSpaceEffectParam* 
     ImageSpaceEffect_SetTexture(pass, 1, textures.data[1], 1);
     ImageSpaceTexture_SetClampMode(textures.data[0], 3);
     ImageSpaceTexture_SetClampMode(textures.data[1], 3);
-    pass->Render(geometry, constants);
+    pass->Render(apGeometry, constants);
 
     pass = effectList.data[1];
     constants = effectParamList.data[1];
@@ -299,7 +299,7 @@ void ImageSpaceEffectNoise::Render(BSTriShape* geometry, ImageSpaceEffectParam* 
     ImageSpaceEffect_SetTexture(pass, 1, &intermediate, 0);
     ImageSpaceTexture_SetClampMode(textures.data[0], 3);
     ImageSpaceTexture_SetClampMode(textures.data[1], 3);
-    pass->Render(geometry, constants);
+    pass->Render(apGeometry, constants);
 }
 }   // namespace ns_ImageSpaceEffectNoise_Render
 
@@ -415,8 +415,8 @@ inline int nextCell(int cell, unsigned int period, bool repeat)
 
 // Interpolate gradients from the four corners of the noise cell.
 float ImageSpaceEffectNoise::ImprovedNoise2(float x, float y,
-                    unsigned int width, unsigned int height,
-                    bool repeatX, bool repeatY) const
+                    unsigned int frequencyX, unsigned int frequencyY,
+                    bool tileX, bool tileY) const
 {
     int ix = static_cast<int>(x - 0.5f);
     int iy = static_cast<int>(y - 0.5f);
@@ -425,8 +425,8 @@ float ImageSpaceEffectNoise::ImprovedNoise2(float x, float y,
     ix &= 255;
     iy &= 255;
     float u = fade(x), v = fade(y);
-    int nx = nextCell(ix, width, repeatX);
-    int ny = nextCell(iy, height, repeatY);
+    int nx = nextCell(ix, frequencyX, tileX);
+    int ny = nextCell(iy, frequencyY, tileY);
     int xy00 = permutation[ix] + iy, xy10 = permutation[nx] + iy;
     int xy01 = permutation[ix] + ny, xy11 = permutation[nx] + ny;
     const float farX = x - 1.0f, farY = y - 1.0f;
@@ -542,8 +542,8 @@ inline int nextCell(int cell, unsigned int period, bool repeat)
 
 // Interpolate gradients from the eight corners of the noise cell.
 float ImageSpaceEffectNoise::ImprovedNoise3(float x, float y, float z,
-                    unsigned int width, unsigned int height, unsigned int depth,
-                    bool repeatX, bool repeatY, bool repeatZ) const
+                    unsigned int frequencyX, unsigned int frequencyY, unsigned int frequencyZ,
+                    bool tileX, bool tileY, bool tileZ) const
 {
     int ix = static_cast<int>(x - 0.5f);
     int iy = static_cast<int>(y - 0.5f);
@@ -555,9 +555,9 @@ float ImageSpaceEffectNoise::ImprovedNoise3(float x, float y, float z,
     iy &= 255;
     iz &= 255;
     float u = fade(x), v = fade(y), w = fade(z);
-    int nx = nextCell(ix, width, repeatX);
-    int ny = nextCell(iy, height, repeatY);
-    int nz = nextCell(iz, depth, repeatZ);
+    int nx = nextCell(ix, frequencyX, tileX);
+    int ny = nextCell(iy, frequencyY, tileY);
+    int nz = nextCell(iz, frequencyZ, tileZ);
     int xy00 = permutation[ix] + iy, xy10 = permutation[nx] + iy;
     int xy01 = permutation[ix] + ny, xy11 = permutation[nx] + ny;
     int corner000 = permutation[xy00] + iz, corner100 = permutation[xy10] + iz;

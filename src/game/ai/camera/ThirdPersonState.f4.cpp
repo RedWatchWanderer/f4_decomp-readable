@@ -889,9 +889,9 @@ public:
 
 void ThirdPersonState::End()
 {
-    RefPointer target;
+    RefPointer sptarget;
     if (!keepC0) {
-        if (!camera->PlayerCamera_GetCameraTarget(target) || !target.object->Actor_UseScreenSpaceMovement()) {
+        if (!camera->PlayerCamera_GetCameraTarget(sptarget) || !sptarget.object->Actor_UseScreenSpaceMovement()) {
             savedC0 = NiPoint2_ZERO;
         }
     }

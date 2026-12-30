@@ -100,9 +100,9 @@ public:
 
 extern float CombatAIFormulas_CalcTimeUntilReload_BGSObjectInstanceT(void*, Other*, uint32_t);
 
-int Owner::CombatAIFormulas_Ranged_lambda_c794d273_operator_call(Other* o)
+int Owner::CombatAIFormulas_Ranged_lambda_c794d273_operator_call(Other* arEquippedWeapon)
 {
-    float r = CombatAIFormulas_CalcTimeUntilReload_BGSObjectInstanceT(root->f00, o, o->f18);
+    float r = CombatAIFormulas_CalcTimeUntilReload_BGSObjectInstanceT(root->f00, arEquippedWeapon, arEquippedWeapon->f18);
     float cur = *pval;
     *pval = (cur < r) ? cur : r;
     return 1;
@@ -133,10 +133,10 @@ struct Functor {
 
 float CombatAIFormulas_CalcTimeUntilReload_BGSObjectInstanceT(Actor* apActor, const WeaponEntry& arWeapon, uint32_t auiEquipIndex);
 
-int32_t CombatAIFormulas_Ranged_lambda_4a42bf54_operator_call(const Functor* apFunctor, const WeaponEntry& arWeapon)
+int32_t CombatAIFormulas_Ranged_lambda_4a42bf54_operator_call(const Functor* apFunctor, const WeaponEntry& arEquippedItem)
 {
     Context* pContext = apFunctor->pContext;
-    float fTime = CombatAIFormulas_CalcTimeUntilReload_BGSObjectInstanceT(pContext->pActorHolder->pActor, arWeapon, arWeapon.uiEquipIndex);
+    float fTime = CombatAIFormulas_CalcTimeUntilReload_BGSObjectInstanceT(pContext->pActorHolder->pActor, arEquippedItem, arEquippedItem.uiEquipIndex);
     float* pMinTime = pContext->pMinTime;
     *pMinTime = (*pMinTime < fTime) ? *pMinTime : fTime;
     return 1;

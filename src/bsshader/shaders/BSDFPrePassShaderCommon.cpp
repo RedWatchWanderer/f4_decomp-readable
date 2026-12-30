@@ -24,193 +24,193 @@ extern bool BSShaderManager_St_bDeferredRGBEmit;             // emissive output 
 int snprintf_s_20(char* buffer, size_t bufferSize, const char* format, ...);
 
 // Fills the define list for a lighting shader technique from its flag bits and returns the list.
-ShaderMacro* BSDFPrePassShaderMacros_Get(uint32_t technique, ShaderMacro* defines)
+ShaderMacro* BSDFPrePassShaderMacros_Get(uint32_t auiTechniqueID, ShaderMacro* apMacros)
 {
     uint32_t count = 0;
 
-    if (technique & 0x1)
+    if (auiTechniqueID & 0x1)
     {
         count = 1;
-        defines[0].Name = "VC";
-        defines[0].Definition = "";
+        apMacros[0].Name = "VC";
+        apMacros[0].Definition = "";
     }
-    if (technique & 0x2)
+    if (auiTechniqueID & 0x2)
     {
-        defines[count].Name = "TEXTURE";
-        defines[count].Definition = "";
+        apMacros[count].Name = "TEXTURE";
+        apMacros[count].Definition = "";
         ++count;
     }
-    if (technique & 0x4)
+    if (auiTechniqueID & 0x4)
     {
-        defines[count].Name = "SKINNED";
-        defines[count].Definition = "";
+        apMacros[count].Name = "SKINNED";
+        apMacros[count].Definition = "";
         ++count;
     }
-    if (technique & 0x8)
+    if (auiTechniqueID & 0x8)
     {
-        defines[count].Name = "NORMALS";
-        defines[count].Definition = "";
+        apMacros[count].Name = "NORMALS";
+        apMacros[count].Definition = "";
         ++count;
     }
-    if (technique & 0x10)
+    if (auiTechniqueID & 0x10)
     {
-        defines[count].Name = "BINORMAL_TANGENT";
-        defines[count].Definition = "";
+        apMacros[count].Name = "BINORMAL_TANGENT";
+        apMacros[count].Definition = "";
         ++count;
     }
-    if (technique & 0x20)
+    if (auiTechniqueID & 0x20)
     {
-        defines[count].Name = "LANDSCAPE";
-        defines[count].Definition = "";
+        apMacros[count].Name = "LANDSCAPE";
+        apMacros[count].Definition = "";
         ++count;
     }
-    if (technique & 0x40)
+    if (auiTechniqueID & 0x40)
     {
-        defines[count].Name = "EYE";
-        defines[count].Definition = "";
+        apMacros[count].Name = "EYE";
+        apMacros[count].Definition = "";
         ++count;
     }
-    if (technique & 0x80)
+    if (auiTechniqueID & 0x80)
     {
-        defines[count].Name = "GRASS";
-        defines[count].Definition = "";
+        apMacros[count].Name = "GRASS";
+        apMacros[count].Definition = "";
         ++count;
-        defines[count].Name = "MAX_ACTOR_VEGETATION_COLLISION";
-        defines[count].Definition = "4";
-        ++count;
-    }
-    if (technique & 0x100)
-    {
-        defines[count].Name = "ALPHA_TEST";
-        defines[count].Definition = "";
+        apMacros[count].Name = "MAX_ACTOR_VEGETATION_COLLISION";
+        apMacros[count].Definition = "4";
         ++count;
     }
-    if (technique & 0x200)
+    if (auiTechniqueID & 0x100)
     {
-        defines[count].Name = "LOD_LANDSCAPE";
-        defines[count].Definition = "";
+        apMacros[count].Name = "ALPHA_TEST";
+        apMacros[count].Definition = "";
         ++count;
     }
-    if (technique & 0x400)
+    if (auiTechniqueID & 0x200)
     {
-        if (technique & 0x800000)
+        apMacros[count].Name = "LOD_LANDSCAPE";
+        apMacros[count].Definition = "";
+        ++count;
+    }
+    if (auiTechniqueID & 0x400)
+    {
+        if (auiTechniqueID & 0x800000)
         {
-            defines[count].Definition = "";
-            defines[count].Name = "SPLINE";
+            apMacros[count].Definition = "";
+            apMacros[count].Name = "SPLINE";
             ++count;
         }
         else
         {
-            defines[count].Definition = "";
-            defines[count].Name = "TREE_ANIM";
+            apMacros[count].Definition = "";
+            apMacros[count].Name = "TREE_ANIM";
             ++count;
         }
     }
-    if (technique & 0x1000)
+    if (auiTechniqueID & 0x1000)
     {
-        defines[count].Name = "CHARACTER_LIGHT_MASK";
-        defines[count].Definition = "";
+        apMacros[count].Name = "CHARACTER_LIGHT_MASK";
+        apMacros[count].Definition = "";
         ++count;
     }
-    if (technique & 0x2000)
+    if (auiTechniqueID & 0x2000)
     {
-        defines[count].Name = "MODELSPACENORMALS";
-        defines[count].Definition = "";
+        apMacros[count].Name = "MODELSPACENORMALS";
+        apMacros[count].Definition = "";
         ++count;
     }
-    if (technique & 0x4000)
+    if (auiTechniqueID & 0x4000)
     {
-        defines[count].Name = "GLOWMAP";
-        defines[count].Definition = "";
+        apMacros[count].Name = "GLOWMAP";
+        apMacros[count].Definition = "";
         ++count;
     }
-    if (technique & 0x8000)
+    if (auiTechniqueID & 0x8000)
     {
-        defines[count].Name = "BLEND";
-        defines[count].Definition = "";
+        apMacros[count].Name = "BLEND";
+        apMacros[count].Definition = "";
         ++count;
     }
-    if (technique & 0x800)
+    if (auiTechniqueID & 0x800)
     {
-        if (technique & 0x10000)
+        if (auiTechniqueID & 0x10000)
         {
-            defines[count].Definition = "";
-            defines[count].Name = "SKEW_SPECULAR_ALPHA";
-            ++count;
-        }
-        else
-        {
-            defines[count].Definition = "";
-            defines[count].Name = "LOD_OBJECT_INSTANCED";
-            ++count;
-        }
-    }
-    if ((technique & 0x10000) && !(technique & 0x800))
-    {
-        defines[count].Name = "MENU_SCREEN";
-        defines[count].Definition = "";
-        ++count;
-    }
-    if ((technique & 0x800000) && !(technique & 0x400))
-    {
-        defines[count].Name = "PIPBOY_SCREEN";
-        defines[count].Definition = "";
-        ++count;
-    }
-    if (technique & 0x40000)
-    {
-        defines[count].Name = "SKIN_TINT";
-        defines[count].Definition = "";
-        ++count;
-    }
-    if (technique & 0x80000)
-    {
-        defines[count].Name = "TESSELLATE_DISP_HEIGHT";
-        defines[count].Definition = "";
-        ++count;
-    }
-    if (technique & 0x100000)
-    {
-        defines[count].Name = "TESSELLATE_DISP_NORMALS";
-        defines[count].Definition = "";
-        ++count;
-    }
-    if (technique & 0x200000)
-    {
-        defines[count].Name = "DISMEMBERMENT";
-        defines[count].Definition = "";
-        ++count;
-    }
-    if (technique & 0x400000)
-    {
-        defines[count].Name = "DISMEMBERMENT_MEATCUFF";
-        defines[count].Definition = "";
-        ++count;
-    }
-    if (technique & 0x1000000)
-    {
-        defines[count].Name = "ADDITIONAL_ALPHA_MASK";
-        defines[count].Definition = "";
-        ++count;
-    }
-    if (technique & 0x2000000)
-    {
-        defines[count].Name = "LAND_LOD_BLEND";
-        defines[count].Definition = "";
-        ++count;
-    }
-    if (technique & 0x8000000)
-    {
-        if (technique & 0x10000000)
-        {
-            defines[count].Name = "MERGE_INSTANCED";
-            defines[count].Definition = "";
+            apMacros[count].Definition = "";
+            apMacros[count].Name = "SKEW_SPECULAR_ALPHA";
             ++count;
         }
         else
         {
-            defines[count].Name = "INSTANCED";
-            defines[count].Definition = "";
+            apMacros[count].Definition = "";
+            apMacros[count].Name = "LOD_OBJECT_INSTANCED";
+            ++count;
+        }
+    }
+    if ((auiTechniqueID & 0x10000) && !(auiTechniqueID & 0x800))
+    {
+        apMacros[count].Name = "MENU_SCREEN";
+        apMacros[count].Definition = "";
+        ++count;
+    }
+    if ((auiTechniqueID & 0x800000) && !(auiTechniqueID & 0x400))
+    {
+        apMacros[count].Name = "PIPBOY_SCREEN";
+        apMacros[count].Definition = "";
+        ++count;
+    }
+    if (auiTechniqueID & 0x40000)
+    {
+        apMacros[count].Name = "SKIN_TINT";
+        apMacros[count].Definition = "";
+        ++count;
+    }
+    if (auiTechniqueID & 0x80000)
+    {
+        apMacros[count].Name = "TESSELLATE_DISP_HEIGHT";
+        apMacros[count].Definition = "";
+        ++count;
+    }
+    if (auiTechniqueID & 0x100000)
+    {
+        apMacros[count].Name = "TESSELLATE_DISP_NORMALS";
+        apMacros[count].Definition = "";
+        ++count;
+    }
+    if (auiTechniqueID & 0x200000)
+    {
+        apMacros[count].Name = "DISMEMBERMENT";
+        apMacros[count].Definition = "";
+        ++count;
+    }
+    if (auiTechniqueID & 0x400000)
+    {
+        apMacros[count].Name = "DISMEMBERMENT_MEATCUFF";
+        apMacros[count].Definition = "";
+        ++count;
+    }
+    if (auiTechniqueID & 0x1000000)
+    {
+        apMacros[count].Name = "ADDITIONAL_ALPHA_MASK";
+        apMacros[count].Definition = "";
+        ++count;
+    }
+    if (auiTechniqueID & 0x2000000)
+    {
+        apMacros[count].Name = "LAND_LOD_BLEND";
+        apMacros[count].Definition = "";
+        ++count;
+    }
+    if (auiTechniqueID & 0x8000000)
+    {
+        if (auiTechniqueID & 0x10000000)
+        {
+            apMacros[count].Name = "MERGE_INSTANCED";
+            apMacros[count].Definition = "";
+            ++count;
+        }
+        else
+        {
+            apMacros[count].Name = "INSTANCED";
+            apMacros[count].Definition = "";
             ++count;
             if (!(S4_BSDFPrePassShaderCommon & 1))
             {
@@ -218,59 +218,59 @@ ShaderMacro* BSDFPrePassShaderMacros_Get(uint32_t technique, ShaderMacro* define
                 snprintf_s_20(buffer_BSDFPrePassShaderCommon, sizeof(buffer_BSDFPrePassShaderCommon), "%u", 455);
                 maxInstances_BSDFPrePassShaderCommon = buffer_BSDFPrePassShaderCommon;
             }
-            defines[count].Definition = maxInstances_BSDFPrePassShaderCommon;
-            defines[count].Name = "WIN32_MAX_BATCH_INSTANCES";
+            apMacros[count].Definition = maxInstances_BSDFPrePassShaderCommon;
+            apMacros[count].Name = "WIN32_MAX_BATCH_INSTANCES";
             ++count;
         }
     }
-    else if (technique & 0x10000000)
+    else if (auiTechniqueID & 0x10000000)
     {
-        defines[count].Definition = "";
-        defines[count].Name = "COMBINED";
+        apMacros[count].Definition = "";
+        apMacros[count].Name = "COMBINED";
         ++count;
     }
-    if (technique & 0x4000000)
+    if (auiTechniqueID & 0x4000000)
     {
-        defines[count].Name = "GRADIENT_REMAP";
-        defines[count].Definition = "";
+        apMacros[count].Name = "GRADIENT_REMAP";
+        apMacros[count].Definition = "";
         ++count;
     }
-    if (technique & 0x20000000)
+    if (auiTechniqueID & 0x20000000)
     {
-        defines[count].Name = "CLIP_VOLUME";
-        defines[count].Definition = "";
+        apMacros[count].Name = "CLIP_VOLUME";
+        apMacros[count].Definition = "";
         ++count;
     }
-    if (technique & 0x40000000)
+    if (auiTechniqueID & 0x40000000)
     {
-        defines[count].Name = "BONE_TINTING";
-        defines[count].Definition = "";
+        apMacros[count].Name = "BONE_TINTING";
+        apMacros[count].Definition = "";
         ++count;
     }
-    if (technique & 0x80000000)
+    if (auiTechniqueID & 0x80000000)
     {
-        defines[count].Name = "FACE";
-        defines[count].Definition = "";
+        apMacros[count].Name = "FACE";
+        apMacros[count].Definition = "";
         ++count;
     }
-    if (technique & 0x20000)
+    if (auiTechniqueID & 0x20000)
     {
-        defines[count].Name = "HAIR";
-        defines[count].Definition = "";
+        apMacros[count].Name = "HAIR";
+        apMacros[count].Definition = "";
         ++count;
     }
     if (BSShaderManager_St_bDeferredRGBEmit)
     {
-        defines[count].Name = "RGBEMIT";
-        defines[count].Definition = "";
+        apMacros[count].Name = "RGBEMIT";
+        apMacros[count].Definition = "";
         ++count;
     }
-    defines[count].Name = "MOTION_VECTORS";
-    defines[count].Definition = "";
+    apMacros[count].Name = "MOTION_VECTORS";
+    apMacros[count].Definition = "";
     const uint32_t end = count + 1;
-    defines[end].Name = NULL;
-    defines[end].Definition = NULL;
-    return defines;
+    apMacros[end].Name = NULL;
+    apMacros[end].Definition = NULL;
+    return apMacros;
 }
 }   // namespace ns_BSDFPrePassShaderMacros_Get
 

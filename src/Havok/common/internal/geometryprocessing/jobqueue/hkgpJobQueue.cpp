@@ -362,19 +362,19 @@ void* hkBaseSystem_quitThread(void*);
 void* hkgpJobQueue_threadMain(void*);
 Object* hkMemorySystem_getInstance();
 
-int hkgpJobQueue_threadStart(void* apArg1)
+int hkgpJobQueue_threadStart(void* arg)
 {
-    unsigned char tmp[128];
+    unsigned char memoryRouter[128];
     int tmp2;
-    hkMemoryRouter_ctor(tmp);
+    hkMemoryRouter_ctor(memoryRouter);
     Object* result2 = hkMemorySystem_getInstance();
-    result2->vf3(tmp, "hkgpJobsQueue", 3);
-    hkBaseSystem_initThread(&tmp2, tmp);
-    hkgpJobQueue_threadMain(apArg1);
+    result2->vf3(memoryRouter, "hkgpJobsQueue", 3);
+    hkBaseSystem_initThread(&tmp2, memoryRouter);
+    hkgpJobQueue_threadMain(arg);
     hkBaseSystem_quitThread(&tmp2);
     Object* result7 = hkMemorySystem_getInstance();
-    result7->vf4(tmp, 3);
-    hkMemoryAllocator_dtor(tmp);
+    result7->vf4(memoryRouter, 3);
+    hkMemoryAllocator_dtor(memoryRouter);
     return 0;
 }
 }   // namespace ns_hkgpJobQueue_threadStart
@@ -567,14 +567,14 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_hkgpJobQueue_IJob_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* allocator)
+void hkArrayBase_hkgpJobQueue_IJob_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* alloc)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        allocator->Deallocate(buffer->data, bytes);
+        alloc->Deallocate(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
@@ -595,14 +595,14 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_hkThread_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* allocator)
+void hkArrayBase_hkThread_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* alloc)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        allocator->Deallocate(buffer->data, bytes);
+        alloc->Deallocate(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
@@ -675,15 +675,15 @@ struct LocalHashTable
 };
 void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
 
-LocalHashSlot* hkArrayBase_hkThread_reserve(LocalHashTable* table, LocalHashSlot* slot, void* key, int capacity)
+LocalHashSlot* hkArrayBase_hkThread_reserve(LocalHashTable* table, LocalHashSlot* slot, void* alloc, int n)
 {
     const int count = table->count & 0x3FFFFFFF;
-    if (count < capacity)
+    if (count < n)
     {
         const int doubled = count * 2;
-        if (capacity < doubled)
-            capacity = doubled;
-        hkArrayUtil_reserve((HashSlot*)slot, key, (HashTable*)table, capacity, 8);
+        if (n < doubled)
+            n = doubled;
+        hkArrayUtil_reserve((HashSlot*)slot, alloc, (HashTable*)table, n, 8);
     }
     else
     {
@@ -836,11 +836,11 @@ public:
 void hkArrayUtil_reserveMore(hkMemoryAllocator& a, void* array, int sizeElem);   // hkArrayUtil::_reserveMore
 
 template <class T>
-void hkArray<T>::pushBack(const T& t)
+void hkArray<T>::pushBack(const T& e)
 {
     if (m_size == getCapacity())
         hkArrayUtil_reserveMore(ContainerAllocator(), this, sizeof(T));
-    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, t);
+    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, e);
     m_size++;
 }
 

@@ -58,19 +58,19 @@ struct hclTransformSetDefinition
     int32_t numTransforms;              // 0x1c
 };
 
-hkBool hclTransformSetDefinition::checkTransformSetValidity(const hclTransformSet* input)
+hkBool hclTransformSetDefinition::checkTransformSetValidity(const hclTransformSet* transformSet)
 {
-    int32_t actual = input->m_transforms_m_size;
+    int32_t actual = transformSet->m_transforms_m_size;
     hkBool result = true;
     if (actual != numTransforms)
     {
-        char buffer[0x200];
-        hkOstream stream;
-        hkErrStream_ctor(&stream, buffer, 0x200);
-        hkOstream_operator_shl_char_2(hkOstream_operator_shl_uint(hkOstream_operator_shl_char_2(hkOstream_operator_shl_uint(hkOstream_operator_shl_char_2(&stream, "Invalid number of transforms ("), actual),
+        char assertBuf[0x200];
+        hkOstream ostr;
+        hkErrStream_ctor(&ostr, assertBuf, 0x200);
+        hkOstream_operator_shl_char_2(hkOstream_operator_shl_uint(hkOstream_operator_shl_char_2(hkOstream_operator_shl_uint(hkOstream_operator_shl_char_2(&ostr, "Invalid number of transforms ("), actual),
                                     "). Expected "), numTransforms), " transforms.");
-        hkError_messageWarning(0xc1014116, buffer, "TransformSet\\hclTransformSetDefinition.cpp", 0x1e);
-        hkErrStream_dtor(&stream);
+        hkError_messageWarning(0xc1014116, assertBuf, "TransformSet\\hclTransformSetDefinition.cpp", 0x1e);
+        hkErrStream_dtor(&ostr);
         result = false;
     }
     return result;

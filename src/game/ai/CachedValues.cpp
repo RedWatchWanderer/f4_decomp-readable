@@ -62,10 +62,10 @@ struct CachedValueData
 };
 
 // Writes the count and the flag byte to the stream.
-void CachedValueData::CachedValueData_LoadGame(SaveStream* stream)
+void CachedValueData::CachedValueData_LoadGame(SaveStream* apLoadGameBuffer)
 {
-    BGSLoadGameBuffer_LoadDataEndian(stream, &fValue, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(stream, &bDirty, 1, 1);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &fValue, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &bDirty, 1, 1);
 }
 }   // namespace ns_CachedValueData_LoadGame
 
@@ -288,29 +288,29 @@ static_assert(sizeof(CachedValues) == 0x60, "actor cache layout");
 
 // src: CommonLibF4 Actor::currentProcess, AIProcess::cachedValues and CachedValues.h.
 // The two callbacks resolve the actor value associated with each cache entry.
-void CachedValues::SaveGame(BGSSaveGameBuffer& buffer) const
+void CachedValues::SaveGame(BGSSaveGameBuffer& apSaveGameBuffer) const
 {
-    buffer.Write(flags);
-    buffer.Write(booleanValues);
-    buffer.Write(radius);
-    buffer.Write(width);
-    buffer.Write(length);
-    buffer.Write(forwardLength);
-    buffer.Write(damagePerSecond);
-    buffer.Write(eyeLevel);
-    buffer.Write(walkSpeed);
-    buffer.Write(runSpeed);
-    buffer.Write(jogSpeed);
-    buffer.Write(fastWalkSpeed);
-    SaveCachedActorValues_ActorValueInfo_cdecl_unsigned_int(&buffer, &actorValueCache, ActorValue_FromFullCacheIndex);
-    SaveCachedActorValues_ActorValueInfo_cdecl_unsigned_int(&buffer, &permanentActorValueCache, ActorValue_FromPermanentCacheIndex);
+    apSaveGameBuffer.Write(flags);
+    apSaveGameBuffer.Write(booleanValues);
+    apSaveGameBuffer.Write(radius);
+    apSaveGameBuffer.Write(width);
+    apSaveGameBuffer.Write(length);
+    apSaveGameBuffer.Write(forwardLength);
+    apSaveGameBuffer.Write(damagePerSecond);
+    apSaveGameBuffer.Write(eyeLevel);
+    apSaveGameBuffer.Write(walkSpeed);
+    apSaveGameBuffer.Write(runSpeed);
+    apSaveGameBuffer.Write(jogSpeed);
+    apSaveGameBuffer.Write(fastWalkSpeed);
+    SaveCachedActorValues_ActorValueInfo_cdecl_unsigned_int(&apSaveGameBuffer, &actorValueCache, ActorValue_FromFullCacheIndex);
+    SaveCachedActorValues_ActorValueInfo_cdecl_unsigned_int(&apSaveGameBuffer, &permanentActorValueCache, ActorValue_FromPermanentCacheIndex);
 }
 }   // namespace ns_CachedValues_SaveGame
 
 // @f4 0x140e92220
 namespace ns_CachedValues_LoadGame {
 struct BGSLoadFormBuffer{void BGSLoadGameBuffer_LoadDataEndian(void*,unsigned,unsigned);void LoadCachedActorValues_BGSLoadFormBuffer_BSTArray(void*,bool);};struct Part{void* p0;void*p8;void*p10;};struct CachedValues{unsigned f0;unsigned f4;unsigned f8;unsigned fc;unsigned f10;unsigned f14;unsigned f18;unsigned f1c;unsigned f20;unsigned f24;unsigned f28;unsigned f2c;Part p30,p48;void CachedValues_LoadGame(BGSLoadFormBuffer*);};
-void CachedValues::CachedValues_LoadGame(BGSLoadFormBuffer*b){b->BGSLoadGameBuffer_LoadDataEndian(&f2c,4,4);b->BGSLoadGameBuffer_LoadDataEndian(&f28,4,4);b->BGSLoadGameBuffer_LoadDataEndian(&f0,4,4);b->BGSLoadGameBuffer_LoadDataEndian(&f4,4,4);b->BGSLoadGameBuffer_LoadDataEndian(&f8,4,4);b->BGSLoadGameBuffer_LoadDataEndian(&fc,4,4);b->BGSLoadGameBuffer_LoadDataEndian(&f10,4,4);b->BGSLoadGameBuffer_LoadDataEndian(&f14,4,4);b->BGSLoadGameBuffer_LoadDataEndian(&f18,4,4);b->BGSLoadGameBuffer_LoadDataEndian(&f1c,4,4);b->BGSLoadGameBuffer_LoadDataEndian(&f20,4,4);b->BGSLoadGameBuffer_LoadDataEndian(&f24,4,4);b->LoadCachedActorValues_BGSLoadFormBuffer_BSTArray(&p30,true);b->LoadCachedActorValues_BGSLoadFormBuffer_BSTArray(&p48,false);}
+void CachedValues::CachedValues_LoadGame(BGSLoadFormBuffer*apLoadGameBuffer){apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&f2c,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&f28,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&f0,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&f4,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&f8,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&fc,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&f10,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&f14,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&f18,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&f1c,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&f20,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&f24,4,4);apLoadGameBuffer->LoadCachedActorValues_BGSLoadFormBuffer_BSTArray(&p30,true);apLoadGameBuffer->LoadCachedActorValues_BGSLoadFormBuffer_BSTArray(&p48,false);}
 }   // namespace ns_CachedValues_LoadGame
 
 // @f4 0x140e92380
@@ -458,10 +458,10 @@ public:
 };
 
 // Gives the cached value; true when it is still good.  src: modding community (Buffout 4 PDB)
-bool CachedValues::GetCachedActorValue(ActorValueInfo& info, float& value)
+bool CachedValues::GetCachedActorValue(ActorValueInfo& arInfo, float& arfValue)
 {
-    CachedValue& cached = values[info.cacheIndex];
-    value = cached.value;
+    CachedValue& cached = values[arInfo.cacheIndex];
+    arfValue = cached.value;
     return !cached.dirty;
 }
 }   // namespace ns_CachedValues_GetCachedActorValue_float
@@ -530,10 +530,10 @@ public:
 };
 
 // Gives the cached value; true when it is still good.  src: modding community (Buffout 4 PDB)
-bool CachedValues::GetCachedPermanentActorValue(ActorValueInfo& info, float& value)
+bool CachedValues::GetCachedPermanentActorValue(ActorValueInfo& arInfo, float& arfValue)
 {
-    CachedValue& cached = values[info.cacheIndex];
-    value = cached.value;
+    CachedValue& cached = values[arInfo.cacheIndex];
+    arfValue = cached.value;
     return !cached.dirty;
 }
 }   // namespace ns_CachedValues_GetCachedPermanentActorValue_float
@@ -646,10 +646,10 @@ namespace ns_CachedValues_lambda_0862fbf3_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool CachedValues_lambda_0862fbf3_operator_call(unsigned int* apValue, void** appObject)
+bool CachedValues_lambda_0862fbf3_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_CachedValues_lambda_0862fbf3_operator_call
@@ -659,9 +659,9 @@ namespace ns_CachedValues_lambda_4275883e_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool CachedValues_lambda_4275883e_operator_call(void*, void* entry)
+bool CachedValues_lambda_4275883e_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_CachedValues_lambda_4275883e_operator_call
@@ -830,10 +830,10 @@ struct CachedValueDataArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void CachedValueDataArray::Clear(bool freeMemory)
+void CachedValueDataArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;

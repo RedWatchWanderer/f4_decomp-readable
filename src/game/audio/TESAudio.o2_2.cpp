@@ -21,11 +21,11 @@ struct BGSSoundKeywordMapping
 };
 
 // Picks the near model within its range, otherwise the far one; true when one was found.
-bool BGSSoundKeywordMapping::TESAudio_GetAttackDescriptor(float distance, void** model, bool* near)
+bool BGSSoundKeywordMapping::TESAudio_GetAttackDescriptor(float aTimeMult, void** arpDescriptor, bool* near)
 {
     void* m;
     bool n;
-    if (pVATSDescriptor && !(distance > fVATSDescThreshold))
+    if (pVATSDescriptor && !(aTimeMult > fVATSDescThreshold))
     {
         m = pVATSDescriptor;
         n = true;
@@ -35,7 +35,7 @@ bool BGSSoundKeywordMapping::TESAudio_GetAttackDescriptor(float distance, void**
         m = pDescriptor;
         n = false;
     }
-    *model = m;
+    *arpDescriptor = m;
     *near = n;
-    return *model != NULL;
+    return *arpDescriptor != NULL;
 }

@@ -389,15 +389,15 @@ struct TESNPC {
     void CopyHeadData(TESNPC* other, bool setSource);
 };
 
-void TESNPC::CopyHeadData(TESNPC* other, bool setSource)
+void TESNPC::CopyHeadData(TESNPC* apNPC, bool abSetFaceNPC)
 {
     TESNPC_ClearHeadParts(this);
 
-    HeadRelatedData* src = other->pHeadRelatedData;
+    HeadRelatedData* src = apNPC->pHeadRelatedData;
     if (src && (src->a || src->b || src->c)) {
         if (!pHeadRelatedData)
             pHeadRelatedData = new HeadRelatedData;
-        *pHeadRelatedData = *other->pHeadRelatedData;
+        *pHeadRelatedData = *apNPC->pHeadRelatedData;
     } else {
         HeadRelatedData* block = pHeadRelatedData;
         if (block) {
@@ -406,21 +406,21 @@ void TESNPC::CopyHeadData(TESNPC* other, bool setSource)
         }
     }
 
-    uiBodyTintColorR = other->uiBodyTintColorR;
-    uiBodyTintColorG = other->uiBodyTintColorG;
-    uiBodyTintColorB = other->uiBodyTintColorB;
-    uiBodyTintColorA = other->uiBodyTintColorA;
-    uiNumHeadParts = other->uiNumHeadParts;
+    uiBodyTintColorR = apNPC->uiBodyTintColorR;
+    uiBodyTintColorG = apNPC->uiBodyTintColorG;
+    uiBodyTintColorB = apNPC->uiBodyTintColorB;
+    uiBodyTintColorA = apNPC->uiBodyTintColorA;
+    uiNumHeadParts = apNPC->uiNumHeadParts;
     if (uiNumHeadParts) {
         pHeadPartsA = new Pointer8[uiNumHeadParts];
         for (uint32_t i = 0; i < uiNumHeadParts; ++i)
-            pHeadPartsA[i] = other->pHeadPartsA[i];
+            pHeadPartsA[i] = apNPC->pHeadPartsA[i];
     }
 
-    if (other->pMorphSliderValues) {
+    if (apNPC->pMorphSliderValues) {
         if (!pMorphSliderValues)
             pMorphSliderValues = new Block1;
-        BSTHashMapBase_CopyTo_float(other->pMorphSliderValues, pMorphSliderValues);
+        BSTHashMapBase_CopyTo_float(apNPC->pMorphSliderValues, pMorphSliderValues);
     } else {
         Block1* block = pMorphSliderValues;
         if (block) {
@@ -429,16 +429,16 @@ void TESNPC::CopyHeadData(TESNPC* other, bool setSource)
         }
     }
 
-    if (other->pTintingData) {
+    if (apNPC->pTintingData) {
         if (!pTintingData)
             pTintingData = new BSTArray<BGSCharacterTint::Entry*>;
-        CopyCharacterTints(pTintingData, other->pTintingData);
+        CopyCharacterTints(pTintingData, apNPC->pTintingData);
     } else {
         delete pTintingData;
         pTintingData = 0;
     }
 
-    if (other->pFacialBoneRegionSliderValues) {
+    if (apNPC->pFacialBoneRegionSliderValues) {
         Block2* block = pFacialBoneRegionSliderValues;
         if (!block)
             pFacialBoneRegionSliderValues = new Block2;
@@ -460,16 +460,16 @@ void TESNPC::CopyHeadData(TESNPC* other, bool setSource)
             block->free = block->capacity;
             block->good = block->capacity;
         }
-        BSTHashMapBase_CopyTo_BGSCharacterMorph(other->pFacialBoneRegionSliderValues, pFacialBoneRegionSliderValues);
+        BSTHashMapBase_CopyTo_BGSCharacterMorph(apNPC->pFacialBoneRegionSliderValues, pFacialBoneRegionSliderValues);
     } else {
         delete pFacialBoneRegionSliderValues;
         pFacialBoneRegionSliderValues = 0;
     }
 
-    if (setSource) {
+    if (abSetFaceNPC) {
         char* player = pPlayer_2;
         if (!player || this != *(TESNPC**)(player + 0xe0))
-            pFaceNPC = other;
+            pFaceNPC = apNPC;
     }
 }
 }   // namespace ns_TESNPC_CopyHeadData

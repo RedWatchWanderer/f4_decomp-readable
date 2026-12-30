@@ -105,7 +105,7 @@ extern void* s_stackTreeMemory_2;
 void* hkCriticalSection_ctor(void*, int);
 extern "C" __declspec(dllimport) Object* __stdcall TlsGetValue(int);
 
-void* hkMultiThreadCheck_staticInit(hkMemoryAllocator* apArg1)
+void* hkMultiThreadCheck_staticInit(hkMemoryAllocator* memoryAllocator)
 {
     Object* result = TlsGetValue(hkMemoryRouter_s_memoryRouter);
     void* result2 = result->m58->vf1(0x28);
@@ -122,7 +122,7 @@ void* hkMultiThreadCheck_staticInit(hkMemoryAllocator* apArg1)
     s_stackTreeMemory_1 = 0;
     s_stackTreeMemory_at_c = 0x80000000;
     s_stackTreeMemory_3 = -1;
-    s_stackTreeMemory_2 = apArg1;
+    s_stackTreeMemory_2 = memoryAllocator;
     hkMultiThreadCheck_s_stackTree = &s_stackTreeMemory;
     return &s_stackTreeMemory;
 }
@@ -532,13 +532,13 @@ struct ThreadData
     void* heapAllocator;
 };
 
-void hkCriticalSection_operator_delete(void* object)
+void hkCriticalSection_operator_delete(void* p)
 {
-    if (object != 0)
+    if (p != 0)
     {
         ThreadData* threadData = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         void* allocator = threadData->heapAllocator;
-        ((AllocatorVtable*)*(void**)allocator)->deallocate(allocator, object, 0x28);
+        ((AllocatorVtable*)*(void**)allocator)->deallocate(allocator, p, 0x28);
     }
 }
 }   // namespace ns_hkCriticalSection_operator_delete

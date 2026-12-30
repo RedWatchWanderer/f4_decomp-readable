@@ -899,11 +899,11 @@ extern void (Classes::fl_system::Capabilities::*Scaleform_GFx_AS3_ThunkFunc0_Met
 
 // src: PC_PDB_2019 0x1422a7410
 template <>
-void ThunkFunc0<Classes::fl_system::Capabilities, 0, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& _this, Value& result,
+void ThunkFunc0<Classes::fl_system::Capabilities, 0, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& obj, Value& result,
                                     unsigned argc, const Value* argv)
 {
     UnboxArgV0Bool args(vm, result);
-    (static_cast<Classes::fl_system::Capabilities*>(_this.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_Classes_fl_system_Capabilities)(args.r);
+    (static_cast<Classes::fl_system::Capabilities*>(obj.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_Classes_fl_system_Capabilities)(args.r);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Classes_fl_system_Capabilities
 
@@ -1018,11 +1018,11 @@ extern void (Classes::fl_system::Capabilities::*Scaleform_GFx_AS3_ThunkFunc0_Met
 
 // src: PC_PDB_2019 0x1422a74a0
 template <>
-void ThunkFunc0<Classes::fl_system::Capabilities, 1, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& _this, Value& result,
+void ThunkFunc0<Classes::fl_system::Capabilities, 1, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& obj, Value& result,
                                     unsigned argc, const Value* argv)
 {
     UnboxArgV0Bool args(vm, result);
-    (static_cast<Classes::fl_system::Capabilities*>(_this.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_1)(args.r);
+    (static_cast<Classes::fl_system::Capabilities*>(obj.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_1)(args.r);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Capabilities_1
 
@@ -1260,11 +1260,11 @@ extern void (Classes::fl_system::Capabilities::*Scaleform_GFx_AS3_ThunkFunc0_Met
 
 // src: PC_PDB_2019 0x1422a7700
 template <>
-void ThunkFunc0<Classes::fl_system::Capabilities, 2, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& _this, Value& result,
+void ThunkFunc0<Classes::fl_system::Capabilities, 2, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& obj, Value& result,
                                     unsigned argc, const Value* argv)
 {
     UnboxArgV0Bool args(vm, result);
-    (static_cast<Classes::fl_system::Capabilities*>(_this.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_system_Capabilities_2)(args.r);
+    (static_cast<Classes::fl_system::Capabilities*>(obj.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_system_Capabilities_2)(args.r);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_system_Capabilities_2
 
@@ -1379,11 +1379,11 @@ extern void (Classes::fl_system::Capabilities::*Scaleform_GFx_AS3_ThunkFunc0_Met
 
 // src: PC_PDB_2019 0x1422a7770
 template <>
-void ThunkFunc0<Classes::fl_system::Capabilities, 3, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& _this, Value& result,
+void ThunkFunc0<Classes::fl_system::Capabilities, 3, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& obj, Value& result,
                                     unsigned argc, const Value* argv)
 {
     UnboxArgV0Bool args(vm, result);
-    (static_cast<Classes::fl_system::Capabilities*>(_this.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_system_Capabilities_3)(args.r);
+    (static_cast<Classes::fl_system::Capabilities*>(obj.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_system_Capabilities_3)(args.r);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_system_Capabilities_3
 
@@ -1498,11 +1498,11 @@ extern void (Classes::fl_system::Capabilities::*Scaleform_GFx_AS3_ThunkFunc0_Met
 
 // src: PC_PDB_2019 0x1422a78d0
 template <>
-void ThunkFunc0<Classes::fl_system::Capabilities, 4, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& _this, Value& result,
+void ThunkFunc0<Classes::fl_system::Capabilities, 4, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& obj, Value& result,
                                     unsigned argc, const Value* argv)
 {
     UnboxArgV0Bool args(vm, result);
-    (static_cast<Classes::fl_system::Capabilities*>(_this.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_system_Capabilities_4)(args.r);
+    (static_cast<Classes::fl_system::Capabilities*>(obj.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_system_Capabilities_4)(args.r);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_system_Capabilities_4
 
@@ -1795,11 +1795,11 @@ extern void (Classes::fl_system::Capabilities::*Scaleform_GFx_AS3_ThunkFunc0_Met
 
 // src: PC_PDB_2019 0x1422a7a20
 template <>
-void ThunkFunc0<Classes::fl_system::Capabilities, 5, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& _this, Value& result,
+void ThunkFunc0<Classes::fl_system::Capabilities, 5, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& obj, Value& result,
                                     unsigned argc, const Value* argv)
 {
     UnboxArgV0Bool args(vm, result);
-    (static_cast<Classes::fl_system::Capabilities*>(_this.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_5)(args.r);
+    (static_cast<Classes::fl_system::Capabilities*>(obj.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_5)(args.r);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Capabilities_5
 
@@ -1914,11 +1914,11 @@ extern void (Classes::fl_system::Capabilities::*Scaleform_GFx_AS3_ThunkFunc0_Met
 
 // src: PC_PDB_2019 0x1422a7a90
 template <>
-void ThunkFunc0<Classes::fl_system::Capabilities, 6, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& _this, Value& result,
+void ThunkFunc0<Classes::fl_system::Capabilities, 6, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& obj, Value& result,
                                     unsigned argc, const Value* argv)
 {
     UnboxArgV0Bool args(vm, result);
-    (static_cast<Classes::fl_system::Capabilities*>(_this.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_6)(args.r);
+    (static_cast<Classes::fl_system::Capabilities*>(obj.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_6)(args.r);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Capabilities_6
 
@@ -2033,11 +2033,11 @@ extern void (Classes::fl_system::Capabilities::*Scaleform_GFx_AS3_ThunkFunc0_Met
 
 // src: PC_PDB_2019 0x1422a7b00
 template <>
-void ThunkFunc0<Classes::fl_system::Capabilities, 7, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& _this, Value& result,
+void ThunkFunc0<Classes::fl_system::Capabilities, 7, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& obj, Value& result,
                                     unsigned argc, const Value* argv)
 {
     UnboxArgV0Bool args(vm, result);
-    (static_cast<Classes::fl_system::Capabilities*>(_this.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_7)(args.r);
+    (static_cast<Classes::fl_system::Capabilities*>(obj.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_7)(args.r);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Capabilities_7
 
@@ -2152,11 +2152,11 @@ extern void (Classes::fl_system::Capabilities::*Scaleform_GFx_AS3_ThunkFunc0_Met
 
 // src: PC_PDB_2019 0x1422a7b70
 template <>
-void ThunkFunc0<Classes::fl_system::Capabilities, 8, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& _this, Value& result,
+void ThunkFunc0<Classes::fl_system::Capabilities, 8, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& obj, Value& result,
                                     unsigned argc, const Value* argv)
 {
     UnboxArgV0Bool args(vm, result);
-    (static_cast<Classes::fl_system::Capabilities*>(_this.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_8)(args.r);
+    (static_cast<Classes::fl_system::Capabilities*>(obj.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_8)(args.r);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Capabilities_8
 
@@ -2271,11 +2271,11 @@ extern void (Classes::fl_system::Capabilities::*Scaleform_GFx_AS3_ThunkFunc0_Met
 
 // src: PC_PDB_2019 0x1422a7be0
 template <>
-void ThunkFunc0<Classes::fl_system::Capabilities, 9, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& _this, Value& result,
+void ThunkFunc0<Classes::fl_system::Capabilities, 9, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& obj, Value& result,
                                     unsigned argc, const Value* argv)
 {
     UnboxArgV0Bool args(vm, result);
-    (static_cast<Classes::fl_system::Capabilities*>(_this.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_9)(args.r);
+    (static_cast<Classes::fl_system::Capabilities*>(obj.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_9)(args.r);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Capabilities_9
 
@@ -2390,11 +2390,11 @@ extern void (Classes::fl_system::Capabilities::*Scaleform_GFx_AS3_ThunkFunc0_Met
 
 // src: PC_PDB_2019 0x1422a7c50
 template <>
-void ThunkFunc0<Classes::fl_system::Capabilities, 10, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& _this, Value& result,
+void ThunkFunc0<Classes::fl_system::Capabilities, 10, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& obj, Value& result,
                                     unsigned argc, const Value* argv)
 {
     UnboxArgV0Bool args(vm, result);
-    (static_cast<Classes::fl_system::Capabilities*>(_this.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_10)(args.r);
+    (static_cast<Classes::fl_system::Capabilities*>(obj.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_10)(args.r);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Capabilities_10
 
@@ -2509,11 +2509,11 @@ extern void (Classes::fl_system::Capabilities::*Scaleform_GFx_AS3_ThunkFunc0_Met
 
 // src: PC_PDB_2019 0x1422a7cc0
 template <>
-void ThunkFunc0<Classes::fl_system::Capabilities, 11, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& _this, Value& result,
+void ThunkFunc0<Classes::fl_system::Capabilities, 11, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& obj, Value& result,
                                     unsigned argc, const Value* argv)
 {
     UnboxArgV0Bool args(vm, result);
-    (static_cast<Classes::fl_system::Capabilities*>(_this.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_11)(args.r);
+    (static_cast<Classes::fl_system::Capabilities*>(obj.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_11)(args.r);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Capabilities_11
 
@@ -2628,11 +2628,11 @@ extern void (Classes::fl_system::Capabilities::*Scaleform_GFx_AS3_ThunkFunc0_Met
 
 // src: PC_PDB_2019 0x1422a7d30
 template <>
-void ThunkFunc0<Classes::fl_system::Capabilities, 12, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& _this, Value& result,
+void ThunkFunc0<Classes::fl_system::Capabilities, 12, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& obj, Value& result,
                                     unsigned argc, const Value* argv)
 {
     UnboxArgV0Bool args(vm, result);
-    (static_cast<Classes::fl_system::Capabilities*>(_this.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_12)(args.r);
+    (static_cast<Classes::fl_system::Capabilities*>(obj.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_12)(args.r);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Capabilities_12
 
@@ -2747,11 +2747,11 @@ extern void (Classes::fl_system::Capabilities::*Scaleform_GFx_AS3_ThunkFunc0_Met
 
 // src: PC_PDB_2019 0x1422a7dc0
 template <>
-void ThunkFunc0<Classes::fl_system::Capabilities, 13, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& _this, Value& result,
+void ThunkFunc0<Classes::fl_system::Capabilities, 13, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& obj, Value& result,
                                     unsigned argc, const Value* argv)
 {
     UnboxArgV0Bool args(vm, result);
-    (static_cast<Classes::fl_system::Capabilities*>(_this.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_13)(args.r);
+    (static_cast<Classes::fl_system::Capabilities*>(obj.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_13)(args.r);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Capabilities_13
 
@@ -2804,9 +2804,9 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_system_System_1(
     const ThunkInfo& ti,
     Value& result
 ) {
-    UnboxResult ur(vm, result);
+    UnboxResult args(vm, result);
     uint8_t* self = static_cast<uint8_t*>(ti.obj) + Scaleform_GFx_AS3_ThunkFunc0_Method_System_1.adj;
-    Scaleform_GFx_AS3_ThunkFunc0_Method_System_1.fn(self, ur.val);
+    Scaleform_GFx_AS3_ThunkFunc0_Method_System_1.fn(self, args.val);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_System_1
 
@@ -3156,11 +3156,11 @@ extern void (Classes::fl_system::Capabilities::*Scaleform_GFx_AS3_ThunkFunc0_Met
 
 // src: PC_PDB_2019 0x1422a8100
 template <>
-void ThunkFunc0<Classes::fl_system::Capabilities, 16, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& _this, Value& result,
+void ThunkFunc0<Classes::fl_system::Capabilities, 16, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& obj, Value& result,
                                     unsigned argc, const Value* argv)
 {
     UnboxArgV0Bool args(vm, result);
-    (static_cast<Classes::fl_system::Capabilities*>(_this.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_16)(args.r);
+    (static_cast<Classes::fl_system::Capabilities*>(obj.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_16)(args.r);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Capabilities_16
 
@@ -6985,9 +6985,9 @@ public:
 void Capabilities::manufacturerGet(ASString& result)
 {
     result = "Scaleform ";
-    ASString os = GetVM().GetStringManager().CreateEmptyString();
-    os = "Windows";
-    result.Append(os);
+    ASString osName = GetVM().GetStringManager().CreateEmptyString();
+    osName = "Windows";
+    result.Append(osName);
 }
 
 } // namespace fl_system

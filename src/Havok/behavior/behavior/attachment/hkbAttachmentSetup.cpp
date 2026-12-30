@@ -61,11 +61,11 @@ struct Arg1
 extern void* hkbAttachmentSetup_vftable[];
 void hkString_memCpy(void*, void*, unsigned int);
 
-hkbAttachmentSetup* hkbAttachmentSetup_ctor_2(hkbAttachmentSetup* apThis, Arg1* apArg1)
+hkbAttachmentSetup* hkbAttachmentSetup_ctor_2(hkbAttachmentSetup* apThis, Arg1* setup)
 {
 	apThis->m_memSizeAndRefCount = 0xffff0001;
 	apThis->pVtable = hkbAttachmentSetup_vftable;
-	hkString_memCpy(&apThis->k10, &apArg1->k10, 0x1d);
+	hkString_memCpy(&apThis->k10, &setup->k10, 0x1d);
 	return apThis;
 }
 }   // namespace ns_hkbAttachmentSetup_ctor_2

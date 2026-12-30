@@ -121,24 +121,24 @@ struct TESContainer {
     ContainerObject* TESContainer_AddObject_TESObject(TESObject* key, int amount, ContainerItemExtra* extra);
 };
 
-ContainerObject* TESContainer::TESContainer_AddObject_TESObject(TESObject* key, int amount, ContainerItemExtra* extra)
+ContainerObject* TESContainer::TESContainer_AddObject_TESObject(TESObject* apObj, int aiCount, ContainerItemExtra* apExtra)
 {
     MemoryContextScope scope(0x62);
-    if (!key || !amount)
+    if (!apObj || !aiCount)
         return 0;
-    if (extra && extra->ContainerItemExtra_IsEmpty())
-        extra = 0;
+    if (apExtra && apExtra->ContainerItemExtra_IsEmpty())
+        apExtra = 0;
     ContainerObject* entry = 0;
     bool found = false;
     for (uint32_t i = 0; i < uiNumContainerObjects; ++i) {
         entry = pContainerObjectsA[i];
-        if (entry && entry->key == key) {
+        if (entry && entry->key == apObj) {
             if (entry->extra) {
-                if (extra && !entry->extra->ContainerItemExtra_Compare(extra)) {
+                if (apExtra && !entry->extra->ContainerItemExtra_Compare(apExtra)) {
                     found = true;
                     break;
                 }
-            } else if (!extra) {
+            } else if (!apExtra) {
                 found = true;
                 break;
             }
@@ -147,17 +147,17 @@ ContainerObject* TESContainer::TESContainer_AddObject_TESObject(TESObject* key, 
     if (!found) {
         void* memory = AllocateFromHeap(sizeof(ContainerObject));
         entry = memory ? new (memory) ContainerObject() : 0;
-        entry->count = amount;
-        entry->key = key;
-        if (extra) {
+        entry->count = aiCount;
+        entry->key = apObj;
+        if (apExtra) {
             void* data = AllocateFromHeap(sizeof(ContainerItemExtra));
             ContainerItemExtra* copy = data ? static_cast<ContainerItemExtra*>(data)->ContainerItemExtra_ctor() : 0;
             entry->extra = copy;
-            copy->ContainerItemExtra_Copy(extra);
+            copy->ContainerItemExtra_Copy(apExtra);
         }
         TESContainer_AddToHead(entry);
     } else {
-        entry->count += amount;
+        entry->count += aiCount;
     }
     return entry;
 }

@@ -163,19 +163,19 @@ public:
 };
 
 // src: PC_PDB_2019 0x141788830
-void hknpCachedVertexReader::consumeRemaining(const hknpSimulationThreadContext& tl, const hknpModifierSharedData& sharedData, hknpCdBody* __restrict cdBodyA, hknpCdBody* __restrict cdBodyB, uint16_t shapeTag)
+void hknpCachedVertexReader::consumeRemaining(const hknpSimulationThreadContext& tl, const hknpModifierSharedData& sharedData, hknpCdBody* __restrict cdBodyA, hknpCdBody* __restrict cdBodyB, uint16_t shapeTagB)
 {
     while (m_cache) {
         if (!m_consumed) {
             const hknpBody* body = cdBodyB->m_body;
             const hknpShape* leafShape = cdBodyB->m_leafShape;
-            ShapeTagContext context;
-            context.materialId = body->m_materialId;
-            context.collisionFilterInfo = body->m_collisionFilterInfo;
-            context.userData = body->m_userData;
-            tl.m_shapeTagCodec->overrideInitialFilterData(5, body, leafShape, &context);
-            tl.m_shapeTagCodec->decode(shapeTag, 5, cdBodyB->m_body, cdBodyB->m_leafShape, leafShape, cdBodyB->m_shapeKey, 0, &context);
-            cdBodyB->m_material = &tl.m_materials[context.materialId];
+            ShapeTagContext decodedShapeTagDataB;
+            decodedShapeTagDataB.materialId = body->m_materialId;
+            decodedShapeTagDataB.collisionFilterInfo = body->m_collisionFilterInfo;
+            decodedShapeTagDataB.userData = body->m_userData;
+            tl.m_shapeTagCodec->overrideInitialFilterData(5, body, leafShape, &decodedShapeTagDataB);
+            tl.m_shapeTagCodec->decode(shapeTagB, 5, cdBodyB->m_body, cdBodyB->m_leafShape, leafShape, cdBodyB->m_shapeKey, 0, &decodedShapeTagDataB);
+            cdBodyB->m_material = &tl.m_materials[decodedShapeTagDataB.materialId];
             m_cache->fireManifoldDestroyed(tl, sharedData, *cdBodyA, *cdBodyB, hknpCollisionCacheDestructReason::REASON_CONSUMED);
         }
         m_consumed = false;

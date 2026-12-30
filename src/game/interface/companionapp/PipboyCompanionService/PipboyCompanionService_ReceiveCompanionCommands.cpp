@@ -76,11 +76,11 @@ void PipboyCompanionService::ReceiveCompanionCommands() {
                     const PipboyCommandResult* result = command->Validate();
                     if (result->bSuccess) result = command->Execute();
                     if (result->bRefresh) {
-                        Json::Value json;
-                        result->Serialize(json);
-                        std::string resultMessage = Json::FastWriter().write(json);
-                        pConnection->QueueMessage(reinterpret_cast<const unsigned char*>(resultMessage.c_str()),
-                                                  resultMessage.size(), BSCompanionConnection::commandResult);
+                        Json::Value resultMessage;
+                        result->Serialize(resultMessage);
+                        std::string json = Json::FastWriter().write(resultMessage);
+                        pConnection->QueueMessage(reinterpret_cast<const unsigned char*>(json.c_str()),
+                                                  json.size(), BSCompanionConnection::commandResult);
                     }
                     delete command;
                 }

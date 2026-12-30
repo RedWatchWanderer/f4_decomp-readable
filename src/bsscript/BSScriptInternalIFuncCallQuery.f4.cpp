@@ -212,20 +212,20 @@ public:
 // src: PC_PDB_2019 0x142794710
 void IFuncCallQuery::PreSave(IVMSaveLoadInterface& saveLoad) const
 {
-    CallType callType = kMember;
-    BSTSmartPointer<ObjectTypeInfo> objectType;
+    CallType ecallType = kMember;
+    BSTSmartPointer<ObjectTypeInfo> pobjType;
     BSFixedString name;
-    Variable self;
-    BSScrapArray<Variable> args;
+    Variable kself;
+    BSScrapArray<Variable> kargs;
     WritableStringTable* table = saveLoad.GetWritableStringTable();
-    bool ok = GetFunctionCallInfo(callType, objectType, name, self, args);
-    if (objectType.object) {
-        table->AddToStringTable(objectType.object->name);
+    bool ok = GetFunctionCallInfo(ecallType, pobjType, name, kself, kargs);
+    if (pobjType.object) {
+        table->AddToStringTable(pobjType.object->name);
     }
     table->AddToStringTable(name);
-    self.PreSave(saveLoad);
-    for (uint32_t i = 0; i < args.size && ok; ++i) {
-        args[i].PreSave(saveLoad);
+    kself.PreSave(saveLoad);
+    for (uint32_t i = 0; i < kargs.size && ok; ++i) {
+        kargs[i].PreSave(saveLoad);
     }
 }
 

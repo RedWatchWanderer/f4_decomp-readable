@@ -36,10 +36,10 @@ namespace ns_BGSSaveLoadInitialData_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSSaveLoadInitialData_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
+bool BGSSaveLoadInitialData_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_BGSSaveLoadInitialData_lambda_3917b636_operator_call
@@ -86,12 +86,12 @@ extern Mgr* pSaveLoadGame;
 
 int BGSSaveLoadFormIDMap_GetFormID(void* table, uint32_t id);
 
-void CellInitialData::Initialize(ExteriorCellInitialDataChar* src)
+void CellInitialData::Initialize(ExteriorCellInitialDataChar* apExteriorCellInitialDataChar)
 {
-    a = src->a;
-    b = src->b;
-    iDetachTime = src->iDetachTime;
-    iWorldSpaceID = BGSSaveLoadFormIDMap_GetFormID(pSaveLoadGame->table, src->sWorldSpaceIDIndex);
+    a = apExteriorCellInitialDataChar->a;
+    b = apExteriorCellInitialDataChar->b;
+    iDetachTime = apExteriorCellInitialDataChar->iDetachTime;
+    iWorldSpaceID = BGSSaveLoadFormIDMap_GetFormID(pSaveLoadGame->table, apExteriorCellInitialDataChar->sWorldSpaceIDIndex);
 }
 }   // namespace ns_CellInitialData_Initialize_ExteriorCellInitialDataChar
 
@@ -399,10 +399,10 @@ public:
 };
 
 // The kind of initial data a changed form saves.  src: modding community (Buffout 4 PDB)
-uint32_t BGSSaveLoadInitialData::GetInitialDataType(TESForm* form, BGSChangeFlags flags)
+uint32_t BGSSaveLoadInitialData::GetInitialDataType(TESForm* apForm, BGSChangeFlags aiChangeFlags)
 {
-    ENUM_FORM_ID formType = static_cast<ENUM_FORM_ID>(form->formType);
-    return GetInitialDataType(form->formID, formType, flags);
+    ENUM_FORM_ID formType = static_cast<ENUM_FORM_ID>(apForm->formType);
+    return GetInitialDataType(apForm->formID, formType, aiChangeFlags);
 }
 }   // namespace ns_BGSSaveLoadInitialData_GetInitialDataType_TESForm
 
@@ -620,13 +620,13 @@ uint64_t BGSSaveLoadInitialData_LoadInitialDataStruct_BGSLoadFormBuffer(uint64_t
 
 {
   uint64_t value1;
-  uint8_t value2 [128];
+  uint8_t pbuffer [128];
 
   if (aeType == 0) {
     return 0;
   }
-  BGSLoadGameBuffer_LoadDataEndian((uint64_t)(apLoadGameBuffer),(uint64_t)(value2),(uint64_t)(*(uint8_t *)((int64_t)aeType * 3 + reinterpret_cast<uintptr_t>(BGSSaveLoadInitialData_iInitialDataTypeData))),(uint64_t)(1));
-  value1 = BGSSaveLoadInitialData_LoadInitialDataStruct_char((uint64_t)(value2),(uint32_t)(aeType),(uint64_t)(apInitialDataBuffer));
+  BGSLoadGameBuffer_LoadDataEndian((uint64_t)(apLoadGameBuffer),(uint64_t)(pbuffer),(uint64_t)(*(uint8_t *)((int64_t)aeType * 3 + reinterpret_cast<uintptr_t>(BGSSaveLoadInitialData_iInitialDataTypeData))),(uint64_t)(1));
+  value1 = BGSSaveLoadInitialData_LoadInitialDataStruct_char((uint64_t)(pbuffer),(uint32_t)(aeType),(uint64_t)(apInitialDataBuffer));
   return value1;
 }
 }   // namespace ns_BGSSaveLoadInitialData_LoadInitialDataStruct_BGSLoadFormBuffer
@@ -721,14 +721,14 @@ struct DecodedRecord {
   unsigned char flags;
 };
 
-unsigned BGSSaveLoadInitialData_LoadInitialDataStruct_char(const void *data, int type, void *destination) {
+unsigned BGSSaveLoadInitialData_LoadInitialDataStruct_char(const void *apBuffer, int type, void *apInitialDataBuffer) {
 
   const unsigned size = BGSSaveLoadInitialData_iInitialDataTypeData[type].size;
   switch (type) {
   case 1: {
-    DecodedCell *out = static_cast<DecodedCell *>(destination);
+    DecodedCell *out = static_cast<DecodedCell *>(apInitialDataBuffer);
     ShortRecord r;
-    memcpy(&r, data, size);
+    memcpy(&r, apBuffer, size);
     out->gridX = r.x;
     out->gridY = r.y;
     out->value = r.value;
@@ -737,9 +737,9 @@ unsigned BGSSaveLoadInitialData_LoadInitialDataStruct_char(const void *data, int
     break;
   }
   case 2: {
-    DecodedCell *out = static_cast<DecodedCell *>(destination);
+    DecodedCell *out = static_cast<DecodedCell *>(apInitialDataBuffer);
     WideRecord r;
-    memcpy(&r, data, size);
+    memcpy(&r, apBuffer, size);
     out->gridX = r.x;
     out->gridY = r.y;
     out->value = r.value;
@@ -748,9 +748,9 @@ unsigned BGSSaveLoadInitialData_LoadInitialDataStruct_char(const void *data, int
     break;
   }
   case 3: {
-    DecodedCell *out = static_cast<DecodedCell *>(destination);
+    DecodedCell *out = static_cast<DecodedCell *>(apInitialDataBuffer);
     int value;
-    memcpy(&value, data, size);
+    memcpy(&value, apBuffer, size);
     out->gridX = 0;
     out->value = value;
     out->gridY = 0;
@@ -758,9 +758,9 @@ unsigned BGSSaveLoadInitialData_LoadInitialDataStruct_char(const void *data, int
     break;
   }
   case 4: {
-    DecodedRecord *out = static_cast<DecodedRecord *>(destination);
+    DecodedRecord *out = static_cast<DecodedRecord *>(apInitialDataBuffer);
     TransformRecord r;
-    memcpy(&r, data, size);
+    memcpy(&r, apBuffer, size);
     out->reference = BGSNumericIDIndex_GetNumericID(&r.reference);
     out->parent = 0;
     out->grid = 0;
@@ -772,9 +772,9 @@ unsigned BGSSaveLoadInitialData_LoadInitialDataStruct_char(const void *data, int
     break;
   }
   case 5: {
-    DecodedRecord *out = static_cast<DecodedRecord *>(destination);
+    DecodedRecord *out = static_cast<DecodedRecord *>(apInitialDataBuffer);
     AttachedRecord r;
-    memcpy(&r, data, size);
+    memcpy(&r, apBuffer, size);
     out->reference = BGSNumericIDIndex_GetNumericID(&r.transform.reference);
     out->parent = BGSNumericIDIndex_GetNumericID(&r.parent);
     out->grid = 0;
@@ -786,9 +786,9 @@ unsigned BGSSaveLoadInitialData_LoadInitialDataStruct_char(const void *data, int
     break;
   }
   case 6: {
-    DecodedRecord *out = static_cast<DecodedRecord *>(destination);
+    DecodedRecord *out = static_cast<DecodedRecord *>(apInitialDataBuffer);
     GridRecord r;
-    memcpy(&r, data, size);
+    memcpy(&r, apBuffer, size);
     out->reference = BGSNumericIDIndex_GetNumericID(&r.transform.reference);
     out->parent = 0;
     out->grid = BGSNumericIDIndex_GetNumericID(&r.grid);
@@ -1300,9 +1300,9 @@ extern ResourceManager* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeD
 
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(ResourceCache* cache, Resource* resource, uint32_t priority);
 
-bool BGSSaveLoadInitialData_lambda_1ca5882a_operator_call(const RequestPriority& priority, Resource* const& reference)
+bool BGSSaveLoadInitialData_lambda_1ca5882a_operator_call(const RequestPriority& priority, Resource* const& aHandle)
 {
-    Resource* resource = reference;
+    Resource* resource = aHandle;
     if (resource)
         BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->Cache(), resource, priority.value);
     return false;
@@ -1314,10 +1314,10 @@ namespace ns_BGSSaveLoadInitialData_lambda_23f73547_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSSaveLoadInitialData_lambda_23f73547_operator_call(unsigned int* apValue, void** appObject)
+bool BGSSaveLoadInitialData_lambda_23f73547_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_BGSSaveLoadInitialData_lambda_23f73547_operator_call
@@ -1338,9 +1338,9 @@ namespace ns_BGSSaveLoadInitialData_lambda_f7ef9679_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool BGSSaveLoadInitialData_lambda_f7ef9679_helper_func_cdecl(void* apArg)
+bool BGSSaveLoadInitialData_lambda_f7ef9679_helper_func_cdecl(void* aHandle)
 {
-	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, apArg);
+	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
 	return true;
 }
 }   // namespace ns_BGSSaveLoadInitialData_lambda_f7ef9679_helper_func_cdecl
@@ -1358,10 +1358,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool BGSSaveLoadInitialData_lambda_73d13b16_operator_call(void* context, Entry** item)
+bool BGSSaveLoadInitialData_lambda_73d13b16_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {

@@ -475,7 +475,7 @@ struct ObjectConverter
 
 extern unsigned char ObjectConverter_vftable[];
 
-ObjectConverter* ObjectConverter_ctor(ObjectConverter* apArg1, void* apArg2)
+ObjectConverter* ObjectConverter_ctor(ObjectConverter* apArg1, void* vTableClassRegistry)
 {
     apArg1->m8 = 0xffff0001;
     apArg1->m0 = ObjectConverter_vftable;
@@ -485,7 +485,7 @@ ObjectConverter* ObjectConverter_ctor(ObjectConverter* apArg1, void* apArg2)
     apArg1->m_objects_m_data = 0;
     apArg1->m_objects_m_size = 0;
     (&apArg1->m_objects_m_capacityAndFlags)[0] = 0x80000000;
-    apArg1->m30 = apArg2;
+    apArg1->m30 = vTableClassRegistry;
     return apArg1;
 }
 }   // namespace ns_ObjectConverter_ctor
@@ -503,10 +503,10 @@ struct ReplacedGeometry
 };
 
 
-ReplacedGeometry* ObjectConverter_ReplacedGeometry_ctor(ReplacedGeometry* apArg1, void* apArg2, void* apArg3)
+ReplacedGeometry* ObjectConverter_ReplacedGeometry_ctor(ReplacedGeometry* apArg1, void* original, void* replacement)
 {
-    apArg1->m0 = apArg2;
-    apArg1->m8 = apArg3;
+    apArg1->m0 = original;
+    apArg1->m8 = replacement;
     return apArg1;
 }
 }   // namespace ns_ObjectConverter_ReplacedGeometry_ctor
@@ -616,10 +616,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hknpDefaultExternMeshShapeGeometry_operator_new(unsigned long long value)
+void hknpDefaultExternMeshShapeGeometry_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hknpDefaultExternMeshShapeGeometry_operator_new
 
@@ -646,10 +646,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hknpExternMeshShape_operator_new(unsigned long long value)
+void hknpExternMeshShape_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hknpExternMeshShape_operator_new
 
@@ -850,11 +850,11 @@ struct Array
     void hkArrayBase_ObjectConverter_ReplacedGeometry_clearAndDeallocate(hkMemoryAllocator& allocator);
 };
 // src: New Vegas Havok array clear and deallocate reference.
-void Array::hkArrayBase_ObjectConverter_ReplacedGeometry_clearAndDeallocate(hkMemoryAllocator& allocator)
+void Array::hkArrayBase_ObjectConverter_ReplacedGeometry_clearAndDeallocate(hkMemoryAllocator& alloc)
 {
     count = 0;
     if ((capacity & 0x80000000) == 0)
-        allocator.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(ReplacedGeometry));
+        alloc.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(ReplacedGeometry));
     data = 0;
     capacity = 0x80000000;
 }
@@ -924,14 +924,14 @@ struct hkArray {
 
 void hkArrayUtil_reserveMore(void* allocator, void* array, int elemSize);
 
-void hkArray::hkArrayBase_hknpBody_pushBack(void* allocator, const hknpBody* value) {
+void hkArray::hkArrayBase_hknpBody_pushBack(void* alloc, const hknpBody* t) {
     if (size == (capacityAndFlags & 0x3fffffff))
-        hkArrayUtil_reserveMore(allocator, this, 0x90);
+        hkArrayUtil_reserveMore(alloc, this, 0x90);
     char* dst = (char*)data + (int64_t)size * sizeof(hknpBody);
-    const __m128* src = value->q;
+    const __m128* src = t->q;
     int n = 9;
     do {
-        *(__m128*)(dst + ((char*)src - (char*)value)) = *src;
+        *(__m128*)(dst + ((char*)src - (char*)t)) = *src;
         ++src;
         --n;
     } while (n > 0);
@@ -1130,13 +1130,13 @@ private:
     uint32_t capacity;  // +0x0c
 };
 
-void EntryArray::push_back(const Entry* entry) {
+void EntryArray::push_back(const Entry* e) {
     if (size == (capacity & 0x3fffffffu)) {
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, this, sizeof(Entry));
     }
     Entry* dst = entries + size;
-    dst->first = entry->first;
-    dst->second = entry->second;
+    dst->first = e->first;
+    dst->second = e->second;
     ++size;
 }
 }   // namespace ns_hkArray_pushBack_ObjectConverter
@@ -1185,11 +1185,11 @@ namespace ns_hkArray_hknpConstraintCinfo_hkContainerHeapAllocator_reserve {
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 extern "C" void hkArrayUtil_reserve(int32_t* res, const void** alloc, void* arr, int numElem, int elemSize);
 struct hkArray32 { void* m_data; int32_t m_size; int32_t m_capacityAndFlags; };
-int32_t* hkArray_hknpConstraintCinfo_hkContainerHeapAllocator_reserve(hkArray32* self, int32_t* res, int numElem) {
+int32_t* hkArray_hknpConstraintCinfo_hkContainerHeapAllocator_reserve(hkArray32* self, int32_t* res, int size) {
     int cap = self->m_capacityAndFlags & 0x3fffffff;
-    if (cap < numElem) {
+    if (cap < size) {
         int cap2 = cap + cap;
-        hkArrayUtil_reserve(res, hkContainerHeapAllocator_s_alloc, self, (numElem < cap2) ? cap2 : numElem, 0x18);
+        hkArrayUtil_reserve(res, hkContainerHeapAllocator_s_alloc, self, (size < cap2) ? cap2 : size, 0x18);
         return res;
     }
     *res = 0;

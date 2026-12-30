@@ -96,8 +96,8 @@ void FlameProjectile::Process3D() {
         if (GetFireNode()) {
             NiMatrix3 rotate;
             GetRotation(rotate, 0);
-            NiUpdateData update;
-            node->methods->UpdateWorldData(node, &update);
+            NiUpdateData UpdateData;
+            node->methods->UpdateWorldData(node, &UpdateData);
             NiMatrix3 relative;
             rotate.Transpose(relative);
             NiMatrix3 world = methods->Get3D(this)->m_kWorld.m_Rotate;

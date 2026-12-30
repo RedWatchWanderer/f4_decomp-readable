@@ -35,19 +35,19 @@ struct NiAVObject
 	void* BSUtilities_GetObjectByName(const BSFixedString& a_name, bool a_recursive, bool a_exact);
 };
 
-void* ActorUtils_GetBodyPart3D_BGSBodyPartData(BGSBodyPartData* a_table, NiAVObject& a_root, const int32_t* a_index, bool a_short)
+void* ActorUtils_GetBodyPart3D_BGSBodyPartData(BGSBodyPartData* apPartData, NiAVObject& arRoot, const int32_t* a_index, bool abTarget)
 {
 	void* result = 0;
 	if (*a_index < 0x1A) {
 		BSFixedString name;
 		name.BSFixedString_ctor();
-		if (a_table) {
-			NameEntry* entry = a_table->BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(*a_index);
+		if (apPartData) {
+			NameEntry* entry = apPartData->BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(*a_index);
 			if (entry)
-				name.BSFixedString_operator_assign(a_short ? entry->shortName : entry->name);
+				name.BSFixedString_operator_assign(abTarget ? entry->shortName : entry->name);
 		}
 		if (name.QLength())
-			result = a_root.BSUtilities_GetObjectByName(name, true, true);
+			result = arRoot.BSUtilities_GetObjectByName(name, true, true);
 	}
 	return result;
 }
@@ -100,9 +100,9 @@ extern const char str_empty[];
 extern "C" void atexit_BSFixedString_QEmptyString_empty();
 
 // src: PC_PDB_2019 0x1401e6f70
-const BSFixedString& TESRace::GetEquipSlotNode(BGSEquipIndex equipIndex) const
+const BSFixedString& TESRace::GetEquipSlotNode(BGSEquipIndex aEquipIndex) const
 {
-    const unsigned int index = equipIndex.GetIndex();
+    const unsigned int index = aEquipIndex.GetIndex();
     if (index < equipSlots.size)
         return static_cast<const EquipSlotData*>(equipSlots.data)[index].node;
 

@@ -201,9 +201,9 @@ extern const float real_3f800000;  // the upper limit
 extern const float real_41f00000;  // a scale factor
 
 // Returns the product of the two values and the scale real_41f00000, clamped to [0, real_3f800000].
-float MovementUtils_CalcTimeDeltaAdjustedGain(float first, float second)
+float MovementUtils_CalcTimeDeltaAdjustedGain(float afGain, float afTimeStep)
 {
-    float value = first * second * real_41f00000;
+    float value = afGain * afTimeStep * real_41f00000;
     if (value > real_3f800000) {
         return real_3f800000;
     }

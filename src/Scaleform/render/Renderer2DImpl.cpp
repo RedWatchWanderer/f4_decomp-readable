@@ -155,11 +155,11 @@ struct ObjectPtr {
 };
 
 // Takes a reference to the new object.
-ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_HAL_ctor(Object* other)
+ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_HAL_ctor(Object* pobj)
 {
-    if (other)
-        Scaleform_RefCountImpl_AddRef(other);
-    object = other;
+    if (pobj)
+        Scaleform_RefCountImpl_AddRef(pobj);
+    object = pobj;
     return this;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_HAL_ctor
@@ -267,7 +267,7 @@ extern unsigned char Scaleform_RefCountImplCore_vftable[];
 extern unsigned char Scaleform_Render_MeshKeyManager_vftable[];
 void Scaleform_Lock_ctor(__int64, int);
 
-__int64 Scaleform_Render_MeshKeyManager_ctor(__int64 selfAddr, __int64 heap)
+__int64 Scaleform_Render_MeshKeyManager_ctor(__int64 selfAddr, __int64 renderHeap)
 {
     Object* self = (Object*)selfAddr;
     (&self->vtable)[0] = Scaleform_RefCountImplCore_vftable;
@@ -287,7 +287,7 @@ __int64 Scaleform_Render_MeshKeyManager_ctor(__int64 selfAddr, __int64 heap)
     __int64 resultNode = (__int64)((nextNode != (__int64)0) ? prevNode : nullNode);
     *(__int64*)((char*)(nextNode)) = (__int64)(resultNode);
     *(__int64*)((char*)(node) + 24) = (__int64)(resultNode);
-    *(__int64*)((char*)(selfAddr) + 88) = (__int64)(heap);
+    *(__int64*)((char*)(selfAddr) + 88) = (__int64)(renderHeap);
     return (__int64)(selfAddr);
 }
 }   // namespace ns_Scaleform_Render_MeshKeyManager_ctor
@@ -329,14 +329,14 @@ extern uint8_t Scaleform_Render_VertexPath_vftable[];
 void Scaleform_Render_StrokeSorter_ctor(void*, void*);
 void Scaleform_Render_Stroker_ctor(void*, StrokeGenerator*);
 
-StrokeGenerator* Scaleform_Render_StrokeGenerator_ctor(StrokeGenerator* apArg1, void* __restrict apArg2)
+StrokeGenerator* Scaleform_Render_StrokeGenerator_ctor(StrokeGenerator* apArg1, void* __restrict h)
 {
     apArg1->Heap1_Granularity = 0x2000;
-    apArg1->Heap1_pHeap = apArg2;
+    apArg1->Heap1_pHeap = h;
     (&apArg1->Heap1_pPagePool)[0] = 0;
     apArg1->Heap1_pLastPage = 0;
     apArg1->Heap1_MaxPages = 0;
-    (&apArg1->Heap2_pHeap)[0] = apArg2;
+    (&apArg1->Heap2_pHeap)[0] = h;
     (&apArg1->Heap2_Granularity)[0] = 0x2000;
     (&apArg1->Heap2_pPagePool)[0] = 0;
     (&apArg1->Heap2_pLastPage)[0] = 0;
@@ -1003,11 +1003,11 @@ struct ObjectPtr {
 };
 
 // Releases the current object and takes the new one.
-ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_GlyphCache_operator_assign(Object* other)
+ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_GlyphCache_operator_assign(Object* src)
 {
     if (object)
         Scaleform_RefCountImpl_Release(object);
-    object = other;
+    object = src;
     return this;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_GlyphCache_operator_assign
@@ -1025,11 +1025,11 @@ struct ObjectPtr {
 };
 
 // Releases the current object and takes the new one.
-ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_MeshKeyManager_operator_assign(Object* other)
+ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_MeshKeyManager_operator_assign(Object* src)
 {
     if (object)
         Scaleform_RefCountImpl_Release(object);
-    object = other;
+    object = src;
     return this;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_MeshKeyManager_operator_assign
@@ -1375,10 +1375,10 @@ struct Renderer2DImpl
 void Scaleform_Render_HAL_BeginDisplay(void* registry, Handle handle);
 
 // Registers the handle and stores the settings block.
-void Renderer2DImpl::BeginDisplay(const Handle* handle, const Viewport* settings)
+void Renderer2DImpl::BeginDisplay(const Handle* backgroundColor, const Viewport* viewport)
 {
-    Scaleform_Render_HAL_BeginDisplay(registry, *handle);
-    this->settings = *settings;
+    Scaleform_Render_HAL_BeginDisplay(registry, *backgroundColor);
+    this->settings = *viewport;
 }
 }   // namespace ns_Scaleform_Render_Renderer2DImpl_BeginDisplay
 
@@ -1631,11 +1631,11 @@ struct Renderer2DImpl {
 void Scaleform_Render_Renderer2DImpl_UpdateComplexMeshes(Renderer2DImpl* owner, void* match);
 
 // Shuts down every listed object whose source resolves to match (every object when match is null).
-void Renderer2DImpl::Scaleform_Render_Renderer2DImpl_ForceUpdateImages(void* match) {
-    Scaleform_Render_Renderer2DImpl_UpdateComplexMeshes(this, match);
+void Renderer2DImpl::Scaleform_Render_Renderer2DImpl_ForceUpdateImages(void* pcontext) {
+    Scaleform_Render_Renderer2DImpl_UpdateComplexMeshes(this, pcontext);
     for (TreeCacheRoot* object = Objects().next; object != static_cast<TreeCacheRoot*>(&Objects());
          object = object->next) {
-        if (!match || match == Scaleform_Render_ContextImpl_Entry_GetContext(object->pNode)) {
+        if (!pcontext || pcontext == Scaleform_Render_ContextImpl_Entry_GetContext(object->pNode)) {
             object->Function12();
             Scaleform_Render_TreeCacheRoot_ChainUpdatesByDepth(object);
             Scaleform_Render_TreeCacheRoot_UpdateTreeData(object);
@@ -1701,12 +1701,12 @@ public:
 // src: PC_PDB_2019 0x142324f90
 bool Viewport::GetCullRectF(Rect<float>* prect, bool orient) const
 {
-    Rect<int> r;
-    if (!GetClippedRect(&r, orient))
+    Rect<int> clipRect;
+    if (!GetClippedRect(&clipRect, orient))
     {
         return false;
     }
-    prect->SetRect((float)(r.x1 - Left), (float)(r.y1 - Top), (float)(r.x2 - Left), (float)(r.y2 - Top));
+    prect->SetRect((float)(clipRect.x1 - Left), (float)(clipRect.y1 - Top), (float)(clipRect.x2 - Left), (float)(clipRect.y2 - Top));
     return true;
 }
 
@@ -2016,15 +2016,15 @@ struct Object
 	unsigned int uc;
 };
 
-unsigned char Scaleform_Render_Rect_int_Intersects(Object* apThis, Arg1* apArg1)
+unsigned char Scaleform_Render_Rect_int_Intersects(Object* apThis, Arg1* r)
 {
-	if ((int)apThis->uc >= (int)apArg1->u4)
+	if ((int)apThis->uc >= (int)r->u4)
 	{
-	if ((int)apArg1->uc >= (int)apThis->u4)
+	if ((int)r->uc >= (int)apThis->u4)
 	{
-	if ((int)apArg1->u8 >= (int)apThis->u0)
+	if ((int)r->u8 >= (int)apThis->u0)
 	{
-	unsigned int v0 = apArg1->u0;
+	unsigned int v0 = r->u0;
 	if ((int)apThis->u8 >= (int)v0)
 	{
 	return 1;
@@ -2103,8 +2103,8 @@ extern void Scaleform_Render_GlyphCache_Destroy(void*);
 extern void Scaleform_Render_ContextImpl_RenderNotify_ReleaseAllContextData(void*);
 extern void Scaleform_Render_MeshKeyManager_DestroyAllKeys(void*);
 
-void Scaleform_Render_Renderer2DImpl_OnHALEvent(Renderer2DImpl* self, int mode) {
-    switch (mode) {
+void Scaleform_Render_Renderer2DImpl_OnHALEvent(Renderer2DImpl* self, int type) {
+    switch (type) {
     case 0:
     case 3:
         Scaleform_Render_GlyphCache_Initialize(self->MPool_HandleTable_PartiallyFreePages_Root_pNext, self->pRTCommandQueue, self->block);

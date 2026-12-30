@@ -259,7 +259,7 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void hkbClosestLocalFrameCollector::setRigidBody(void* __restrict apArg2)
+void hkbClosestLocalFrameCollector::setRigidBody(void* __restrict rigidBody)
 {
     m_defaultHandle_m_frame = 0;
     if ((&m_defaultHandle_m_rigidBody)[0])
@@ -269,15 +269,15 @@ void hkbClosestLocalFrameCollector::setRigidBody(void* __restrict apArg2)
     m_defaultHandle_m_rigidBody = 0;
     m_defaultHandle_m_character = 0;
     m_defaultHandle_m_animationBoneIndex = 0xffffu;
-    if (apArg2 != nullptr)
+    if (rigidBody != nullptr)
     {
-        HkAddReference(apArg2);
+        HkAddReference(rigidBody);
     }
     if ((&m_defaultHandle_m_rigidBody)[0] != 0)
     {
         HkRemoveReference(((&m_defaultHandle_m_rigidBody)[0]));
     }
-    m_defaultHandle_m_rigidBody = apArg2;
+    m_defaultHandle_m_rigidBody = rigidBody;
 }
 }   // namespace ns_hkbClosestLocalFrameCollector_setRigidBody
 
@@ -320,7 +320,7 @@ static inline void HkRemoveReference(void* __restrict p)
     }
 }
 
-void hkbClosestLocalFrameCollector::setCharacterAndBone(hkbCharacter* apArg2, short apArg3)
+void hkbClosestLocalFrameCollector::setCharacterAndBone(hkbCharacter* character, short animationBoneIndex)
 {
     m_defaultHandle_m_frame = 0;
     if ((&m_defaultHandle_m_rigidBody)[0] != 0)
@@ -329,8 +329,8 @@ void hkbClosestLocalFrameCollector::setCharacterAndBone(hkbCharacter* apArg2, sh
     }
     (&m_defaultHandle_m_rigidBody)[0] = 0;
     (&m_defaultHandle_m_character)[0] = 0;
-    m_defaultHandle_m_animationBoneIndex = apArg3;
-    m_defaultHandle_m_character = apArg2;
+    m_defaultHandle_m_animationBoneIndex = animationBoneIndex;
+    m_defaultHandle_m_character = character;
 }
 }   // namespace ns_hkbClosestLocalFrameCollector_setCharacterAndBone
 
@@ -363,9 +363,9 @@ struct hkbClosestLocalFrameCollector
 };
 
 
-void hkbClosestLocalFrameCollector::setGroup(void* apArg2)
+void hkbClosestLocalFrameCollector::setGroup(void* group)
 {
-    m_group = apArg2;
+    m_group = group;
 }
 }   // namespace ns_hkbClosestLocalFrameCollector_setGroup
 

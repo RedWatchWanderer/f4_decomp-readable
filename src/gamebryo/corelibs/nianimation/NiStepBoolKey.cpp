@@ -91,10 +91,10 @@ void ProcessElements(void* self, void** p, uint32_t count) { for (uint32_t i = 0
 namespace ns_NiStepBoolKey_Copy {
 struct Record { unsigned id; unsigned char flag; };
 
-void NiStepBoolKey_Copy(Record* dest, const Record* source)
+void NiStepBoolKey_Copy(Record* pkNewKey, const Record* pkOrigKey)
 {
-    dest->id = source->id;
-    dest->flag = source->flag;
+    pkNewKey->id = pkOrigKey->id;
+    pkNewKey->flag = pkOrigKey->flag;
 }
 }   // namespace ns_NiStepBoolKey_Copy
 
@@ -122,12 +122,12 @@ namespace ns_NiStepBoolKey_Interpolate {
 struct Entry { unsigned unknown; unsigned char value; };
 extern const float real_3f800000;
 
-void NiStepBoolKey_Interpolate(float weight, const Entry* left, const Entry* right, unsigned char* result)
+void NiStepBoolKey_Interpolate(float fTime, const Entry* pKey0, const Entry* pKey1, unsigned char* pResult)
 {
-    if (!(weight >= real_3f800000))
-        *result = left->value;
+    if (!(fTime >= real_3f800000))
+        *pResult = pKey0->value;
     else
-        *result = right->value;
+        *pResult = pKey1->value;
 }
 }   // namespace ns_NiStepBoolKey_Interpolate
 

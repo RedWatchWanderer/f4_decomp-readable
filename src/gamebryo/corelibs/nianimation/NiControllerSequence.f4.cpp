@@ -1525,11 +1525,11 @@ inline unsigned short AddTarget(NiMultiTargetTransformController* a_ctrl, NiAVOb
     return NiInterpController_INVALID_INDEX;
 }
 
-bool NiControllerSequence::ResolveTransformInterpolators(NiObjectNET* a_target, NiAVObjectPalette* a_palette, unsigned int a_count)
+bool NiControllerSequence::ResolveTransformInterpolators(NiObjectNET* pkRoot, NiAVObjectPalette* pkObjectPalette, unsigned int a_count)
 {
     bool bAdded = false;
-    NiPtr<NiMultiTargetTransformController> spCtlr((NiMultiTargetTransformController*)a_target->GetController(&NiMultiTargetTransformController_ms_RTTI));
-    NiPtr<BSMultiTargetTreadTransfController> spTread((BSMultiTargetTreadTransfController*)a_target->GetController(&BSMultiTargetTreadTransfController_ms_RTTI));
+    NiPtr<NiMultiTargetTransformController> spCtlr((NiMultiTargetTransformController*)pkRoot->GetController(&NiMultiTargetTransformController_ms_RTTI));
+    NiPtr<BSMultiTargetTreadTransfController> spTread((BSMultiTargetTreadTransfController*)pkRoot->GetController(&BSMultiTargetTreadTransfController_ms_RTTI));
 
     unsigned short treadEntries = 0;
     unsigned short treadTargets = 0;
@@ -1543,8 +1543,8 @@ bool NiControllerSequence::ResolveTransformInterpolators(NiObjectNET* a_target, 
     if (!spCtlr || (!spTread && treadEntries)) {
         unsigned short xformCount = 0;
         NiDefaultAVObjectPalette* pal = 0;
-        if (a_palette)
-            pal = IsPaletteKind(a_palette) ? (NiDefaultAVObjectPalette*)a_palette : 0;
+        if (pkObjectPalette)
+            pal = IsPaletteKind(pkObjectPalette) ? (NiDefaultAVObjectPalette*)pkObjectPalette : 0;
         if (pal) {
             xformCount = (unsigned short)(pal->GetObjectCount() - treadTargets);
         } else {
@@ -1562,11 +1562,11 @@ bool NiControllerSequence::ResolveTransformInterpolators(NiObjectNET* a_target, 
                 NiMultiTargetTransformController* p = new (mem) NiMultiTargetTransformController(xformCount);
                 spCtlr = p;
             }
-            spCtlr->SetTarget(a_target);
+            spCtlr->SetTarget(pkRoot);
             spCtlr->m_usFlags |= 0x20;
             bAdded = true;
-            if (a_target == manager->m_pkTarget) {
-                a_target->RemoveController(spCtlr);
+            if (pkRoot == manager->m_pkTarget) {
+                pkRoot->RemoveController(spCtlr);
                 spCtlr->m_spNext = manager->controller;
                 manager->controller = spCtlr;
             }
@@ -1579,11 +1579,11 @@ bool NiControllerSequence::ResolveTransformInterpolators(NiObjectNET* a_target, 
             if (p) {
                 spTread = p;
             }
-            spTread->SetTarget(a_target);
+            spTread->SetTarget(pkRoot);
             spTread->m_usFlags |= 0x20;
             bAdded = true;
-            if (a_target == manager->m_pkTarget) {
-                a_target->RemoveController(spTread);
+            if (pkRoot == manager->m_pkTarget) {
+                pkRoot->RemoveController(spTread);
                 spTread->m_spNext = manager->controller;
                 manager->controller = spTread;
             }
@@ -1595,7 +1595,7 @@ bool NiControllerSequence::ResolveTransformInterpolators(NiObjectNET* a_target, 
         InterpArrayItem& entry = entries[i];
         IDTag& tag = tags[i];
         if (IsTransformTag(tag.name)) {
-            NiAVObject* obj = a_palette->FindObject(&tag);
+            NiAVObject* obj = pkObjectPalette->FindObject(&tag);
             if (!obj || (accumRoot == obj && manager->m_bCumulative))
                 continue;
             NiTimeController* z = obj->GetController(&NiTransformController_ms_RTTI);
@@ -1616,7 +1616,7 @@ bool NiControllerSequence::ResolveTransformInterpolators(NiObjectNET* a_target, 
             InterpData* interp = entry.m_spInterpolator;
             for (unsigned int j = 0; j < interp->itemCount; j++) {
                 InterpItem* item = &interp->items[j];
-                NiAVObject* obj = a_palette->FindObject((IDTag*)item->name);
+                NiAVObject* obj = pkObjectPalette->FindObject((IDTag*)item->name);
                 unsigned short slot = spTread->GetInterpolatorTargetIndex(obj);
                 if (slot == NiInterpController_INVALID_INDEX)
                     spTread->AddInterpolatorTarget(obj, idx, (LinkInfo*)item);

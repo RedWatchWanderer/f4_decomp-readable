@@ -175,8 +175,8 @@ void hclObjectSpaceMeshMeshDeformOperator_executeCpu_LocalBlockUnpackedP_Unpacke
 
 void __fastcall hclObjectSpaceMeshMeshDeformPOperator_executeCpu(
     hclObjectSpaceMeshMeshDeformPOperator* pOperator,
-    const hclBuffer* pInputMesh,
-    const hclBuffer* pBufferOut)  // src: PDB 1.10.155 (hclObjectSpaceMeshMeshDeformPOperator::executeCpu)
+    const hclBuffer* inputMesh,
+    const hclBuffer* bufferOut)  // src: PDB 1.10.155 (hclObjectSpaceMeshMeshDeformPOperator::executeCpu)
 {
     unsigned long slotID = hkMonitorStream_m_instance;
     unsigned __int64* pValue = (unsigned __int64*)TlsGetValue(slotID);
@@ -191,17 +191,17 @@ void __fastcall hclObjectSpaceMeshMeshDeformPOperator_executeCpu(
 
     if (pOperator->m_localPs_size > 0) {
         void* pData = pOperator->m_localPs_data;
-        if (pBufferOut->m_flags & 1) {
-            hclObjectSpaceMeshMeshDeformOperator_executeCpu_LocalBlockP_PackedBlockData_SIMDComponent(pOperator, pData, pInputMesh, pBufferOut);
+        if (bufferOut->m_flags & 1) {
+            hclObjectSpaceMeshMeshDeformOperator_executeCpu_LocalBlockP_PackedBlockData_SIMDComponent(pOperator, pData, inputMesh, bufferOut);
         } else {
-            hclObjectSpaceMeshMeshDeformOperator_executeCpu_LocalBlockP_PackedBlockData_FloatComponent(pOperator, pData, pInputMesh, pBufferOut);
+            hclObjectSpaceMeshMeshDeformOperator_executeCpu_LocalBlockP_PackedBlockData_FloatComponent(pOperator, pData, inputMesh, bufferOut);
         }
     } else {
         void* pData = pOperator->m_localUnpackedPs_data;
-        if (pBufferOut->m_flags & 1) {
-            hclObjectSpaceMeshMeshDeformOperator_executeCpu_LocalBlockUnpackedP_UnpackedBlockData_SIMDComponent(pOperator, pData, pInputMesh, pBufferOut);
+        if (bufferOut->m_flags & 1) {
+            hclObjectSpaceMeshMeshDeformOperator_executeCpu_LocalBlockUnpackedP_UnpackedBlockData_SIMDComponent(pOperator, pData, inputMesh, bufferOut);
         } else {
-            hclObjectSpaceMeshMeshDeformOperator_executeCpu_LocalBlockUnpackedP_UnpackedBlockData_FloatComponent(pOperator, pData, pInputMesh, pBufferOut);
+            hclObjectSpaceMeshMeshDeformOperator_executeCpu_LocalBlockUnpackedP_UnpackedBlockData_FloatComponent(pOperator, pData, inputMesh, bufferOut);
         }
     }
 

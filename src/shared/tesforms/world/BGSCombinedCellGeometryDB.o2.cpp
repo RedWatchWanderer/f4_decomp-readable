@@ -37,13 +37,13 @@ extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_NiPointer_NiNode(ScatterT
 extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_NiPointer_NiNode_BSTScatterTableHeapAllocator(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
+bool BSTScatterTableKernel_SetAt_NiPointer_NiNode_BSTScatterTableHeapAllocator(ScatterTable* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
+        ScatterEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
         if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), source, sizeof(*source));
+            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
             bucket->next = table->chainEnd;
             --table->freeCount;
             inserted = true;
@@ -53,7 +53,7 @@ bool BSTScatterTableKernel_SetAt_NiPointer_NiNode_BSTScatterTableHeapAllocator(S
             BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
             ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), source, sizeof(*source));
+                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
                 freeEntry->next = bucket->next;
                 bucket->next = freeEntry;
             } else {
@@ -62,7 +62,7 @@ bool BSTScatterTableKernel_SetAt_NiPointer_NiNode_BSTScatterTableHeapAllocator(S
                 }
                 memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
                 home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), source, sizeof(*source));
+                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
                 bucket->next = table->chainEnd;
             }
             inserted = true;
@@ -77,13 +77,13 @@ namespace ns_BSTScatterTableKernel_SetAt_BSGeometry_NiPointer_BSFadeNode_BSTScat
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_BSFadeNode(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
-bool BSTScatterTableKernel_SetAt_BSGeometry_NiPointer_BSFadeNode_BSTScatterTableHeapAllocator(HashTable* table, HashEntry* entries, uint32_t hash, const HashEntry* entry)
+bool BSTScatterTableKernel_SetAt_BSGeometry_NiPointer_BSFadeNode_BSTScatterTableHeapAllocator(HashTable* table, HashEntry* entries, uint32_t auiHashValue, const HashEntry* apEntry)
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
+        HashEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
         if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), entry, sizeof(*entry));
+            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
             bucket->next = table->chainEnd;
             --table->freeCount;
         } else {
@@ -92,7 +92,7 @@ bool BSTScatterTableKernel_SetAt_BSGeometry_NiPointer_BSFadeNode_BSTScatterTable
             BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
             HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), entry, sizeof(*entry));
+                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
                 freeEntry->next = bucket->next;
                 bucket->next = freeEntry;
             } else {
@@ -100,7 +100,7 @@ bool BSTScatterTableKernel_SetAt_BSGeometry_NiPointer_BSFadeNode_BSTScatterTable
                     home = home->next;
                 memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
                 home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), entry, sizeof(*entry));
+                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
                 bucket->next = table->chainEnd;
             }
         }
@@ -207,13 +207,13 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSGeometry_NiPointer_BSFadeNode_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_BSFadeNode(HashMap* map);
 
-void BSTScatterTableBase_SetAtImpl_BSGeometry_NiPointer_BSFadeNode_BSTScatterTableHeapAllocator(HashMap* map, void** key, void** value)
+void BSTScatterTableBase_SetAtImpl_BSGeometry_NiPointer_BSFadeNode_BSTScatterTableHeapAllocator(HashMap* map, void** aKey, void** aValue)
 {
     bool result;
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_BSGeometry_NiPointer_BSFadeNode_NoOpPreviousValueFunctor(map, map->entries, keyHash, key, value, &result))
+    while (!BSTScatterTableKernel_SetAt_BSGeometry_NiPointer_BSFadeNode_NoOpPreviousValueFunctor(map, map->entries, keyHash, aKey, aValue, &result))
         BSTScatterTableBase_Rehash_BSFadeNode(map);
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSGeometry_NiPointer_BSFadeNode_BSTScatterTableHeapAllocator
@@ -229,16 +229,16 @@ struct EntrySlots
     EntryMetadata* metadata[7];
 };
 
-void BSTBTreePolicy_ShiftRight_TESBoundObject(EntrySlots* slots, uint32_t first, uint32_t end)
+void BSTBTreePolicy_ShiftRight_TESBoundObject(EntrySlots* apNode, uint32_t auiStart, uint32_t auiEnd)
 {
-    const uint32_t count = end - first;
+    const uint32_t count = auiEnd - auiStart;
     if (count)
     {
-        const size_t bytes = static_cast<size_t>(count) * sizeof(slots->entries[0]);
-        Entry** entries = slots->entries + first;
+        const size_t bytes = static_cast<size_t>(count) * sizeof(apNode->entries[0]);
+        Entry** entries = apNode->entries + auiStart;
         memmove_s(entries + 1, bytes, entries, bytes);
-        const size_t firstSlot = first;
-        memmove_s(&slots->metadata[firstSlot + 1], bytes, &slots->metadata[firstSlot], bytes);
+        const size_t firstSlot = auiStart;
+        memmove_s(&apNode->metadata[firstSlot + 1], bytes, &apNode->metadata[firstSlot], bytes);
     }
 }
 }   // namespace ns_BSTBTreePolicy_ShiftRight_TESBoundObject
@@ -506,7 +506,7 @@ struct SpinLockState {
 
 // Tries to take the lock by swapping 1 for the busy bit, and backs off with a
 // yielding or sleeping wait when the lock is already held.  src: reasoned name
-bool SpinLockState::TryLock(uint32_t* spins)
+bool SpinLockState::TryLock(uint32_t* arSleeper)
 {
     SpinWaitValue desired;
     SpinWaitValue expected;
@@ -516,8 +516,8 @@ bool SpinLockState::TryLock(uint32_t* spins)
     bool ok = _InterlockedCompareExchange(&owner, desired.value, expected.value) == 1;
     if (!ok) {
         _InterlockedDecrement(&owner);
-        if (*spins < 10000) {
-            *spins += 1;
+        if (*arSleeper < 10000) {
+            *arSleeper += 1;
             Sleep(0);
         } else {
             Sleep(1);
@@ -537,7 +537,7 @@ union LockVal {
     volatile long raw;
 };
 
-bool BSResource_REntryCache_TryAcquireWriteOrResetCtrl_BGSCombinedCellGeometryDB(LockVal* lockVal, uint32_t* spinCount) {
+bool BSResource_REntryCache_TryAcquireWriteOrResetCtrl_BGSCombinedCellGeometryDB(LockVal* lockVal, uint32_t* arSleeper) {
     LockVal desired;
     desired.raw = static_cast<long>(0x80000000u);
     LockVal expected;
@@ -545,8 +545,8 @@ bool BSResource_REntryCache_TryAcquireWriteOrResetCtrl_BGSCombinedCellGeometryDB
     bool ok = (_InterlockedCompareExchange(&lockVal->raw, desired.raw, expected.raw) == 1);
     if (!ok) {
         _InterlockedDecrement(&lockVal->raw);
-        if (*spinCount < 10000) {
-            ++(*spinCount);
+        if (*arSleeper < 10000) {
+            ++(*arSleeper);
             Sleep(0);
         } else {
             Sleep(1);
@@ -736,24 +736,24 @@ struct Cls {
     uint32_t unk_ffc;
 };
 
-extern "C" bool BSBTreeFile_PGFSEDL_TryInsertAt_BGSCombinedCellGeometryDB(Cls* self, const void* item, uint32_t index)
+extern "C" bool BSBTreeFile_PGFSEDL_TryInsertAt_BGSCombinedCellGeometryDB(Cls* apNode, const void* arEntry, uint32_t auiPos)
 {
-    uint32_t ebx = self->unk_ffc;
+    uint32_t ebx = apNode->unk_ffc;
     ebx &= 0x7FFFFFFFU;
     if (ebx < 0xfeU) {
-        uint32_t eax = ebx - index;
+        uint32_t eax = ebx - auiPos;
         if (eax != 0) {
             uint32_t edx = eax << 4;
-            uint64_t r8 = static_cast<uint64_t>(index) << 4;
-            uint8_t* base = reinterpret_cast<uint8_t*>(self) + r8;
+            uint64_t r8 = static_cast<uint64_t>(auiPos) << 4;
+            uint8_t* base = reinterpret_cast<uint8_t*>(apNode) + r8;
             reinterpret_cast<int(*)(void*, size_t, const void*, size_t)>(imp_memmove_s)(base + 0x10, static_cast<size_t>(edx), base, static_cast<size_t>(edx));
         }
-        uint8_t* dest = reinterpret_cast<uint8_t*>(self) + (static_cast<uint64_t>(index) << 4);
+        uint8_t* dest = reinterpret_cast<uint8_t*>(apNode) + (static_cast<uint64_t>(auiPos) << 4);
         if (dest != nullptr) {
-            *reinterpret_cast<uint64_t*>(dest) = *reinterpret_cast<const uint64_t*>(item);
-            *reinterpret_cast<uint64_t*>(dest + 8) = *reinterpret_cast<const uint64_t*>(static_cast<const uint8_t*>(item) + 8);
+            *reinterpret_cast<uint64_t*>(dest) = *reinterpret_cast<const uint64_t*>(arEntry);
+            *reinterpret_cast<uint64_t*>(dest + 8) = *reinterpret_cast<const uint64_t*>(static_cast<const uint8_t*>(arEntry) + 8);
         }
-        self->unk_ffc = (ebx + 1) | 0x80000000U;
+        apNode->unk_ffc = (ebx + 1) | 0x80000000U;
         return true;
     }
     return false;
@@ -779,14 +779,14 @@ struct Node {
     bool Insert(const Key* key, uint64_t value, uint32_t index);
 };
 
-bool Node::Insert(const Key* key, uint64_t value, uint32_t index)
+bool Node::Insert(const Key* arKey, uint64_t auiPageIndex, uint32_t auiPos)
 {
     uint32_t n = count;
     bool ok = n < 0xaa;
     if (ok) {
-        BSBTreeFile_PageBasics_ShiftRight(this, index, n);
-        new ((void*)&keys[index]) Key(*key);
-        values[index + 1] = value;
+        BSBTreeFile_PageBasics_ShiftRight(this, auiPos, n);
+        new ((void*)&keys[auiPos]) Key(*arKey);
+        values[auiPos + 1] = auiPageIndex;
         count = n + 1;
     }
     return ok;
@@ -809,53 +809,53 @@ struct InteriorPage {
 void BSBTreeFile_PageBasics_MoveToNode(InteriorPage *, unsigned, InteriorPage *, unsigned,
                    unsigned);
 void BSBTreeFile_PageBasics_MoveLeft(InteriorPage *, unsigned, unsigned, unsigned);
-bool BSBTreeFile_PageBasics_TryOverflowLeft(InteriorPage *left, InteriorPage *full,
-                   const CDXInfoKey &entry, InteriorPage *child, unsigned index,
-                   InteriorPage *parent, unsigned parentIndex) {
-  unsigned leftSize = left->count;
+bool BSBTreeFile_PageBasics_TryOverflowLeft(InteriorPage *apLeft, InteriorPage *apNode,
+                   const CDXInfoKey &arKey, InteriorPage *auiPageIndex, unsigned auiPos,
+                   InteriorPage *apParent, unsigned auiParentPos) {
+  unsigned leftSize = apLeft->count;
   unsigned capacity = InteriorPage::capacity;
   bool success = leftSize < capacity;
   if (success) {
     unsigned middle = (leftSize + capacity) / 2;
     unsigned transfer = capacity - middle;
     unsigned pivot = transfer - 1;
-    CDXInfoKey *separator = parent->keys + parentIndex - 1;
-    memcpy_s(left->keys + leftSize, sizeof(CDXInfoKey), separator,
+    CDXInfoKey *separator = apParent->keys + auiParentPos - 1;
+    memcpy_s(apLeft->keys + leftSize, sizeof(CDXInfoKey), separator,
              sizeof(CDXInfoKey));
-    left->children[leftSize + 1] = full->children[0];
-    if (pivot < index) {
-      BSBTreeFile_PageBasics_MoveToNode(left, leftSize + 1, full, 0, pivot);
-      memcpy_s(separator, sizeof(CDXInfoKey), full->keys + pivot,
+    apLeft->children[leftSize + 1] = apNode->children[0];
+    if (pivot < auiPos) {
+      BSBTreeFile_PageBasics_MoveToNode(apLeft, leftSize + 1, apNode, 0, pivot);
+      memcpy_s(separator, sizeof(CDXInfoKey), apNode->keys + pivot,
                sizeof(CDXInfoKey));
-      full->children[0] = full->children[pivot + 1];
-      size_t dest = index - transfer;
-      BSBTreeFile_PageBasics_MoveLeft(full, 0, transfer, static_cast<unsigned>(dest));
-      new (full->keys + dest) CDXInfoKey(entry);
-      full->children[static_cast<unsigned>(dest) + 1] = child;
-      BSBTreeFile_PageBasics_MoveLeft(full, static_cast<unsigned>(dest) + 1, index,
-                    capacity - index);
-      full->count = middle + 1;
-      left->count = leftSize + transfer;
-    } else if (pivot == index) {
-      new (separator) CDXInfoKey(entry);
-      full->children[0] = child;
-      BSBTreeFile_PageBasics_MoveToNode(left, leftSize + 1, full, 0, pivot);
-      BSBTreeFile_PageBasics_MoveLeft(full, 0, pivot, capacity - pivot);
-      full->count = middle + 1;
-      left->count = leftSize + transfer;
+      apNode->children[0] = apNode->children[pivot + 1];
+      size_t dest = auiPos - transfer;
+      BSBTreeFile_PageBasics_MoveLeft(apNode, 0, transfer, static_cast<unsigned>(dest));
+      new (apNode->keys + dest) CDXInfoKey(arKey);
+      apNode->children[static_cast<unsigned>(dest) + 1] = auiPageIndex;
+      BSBTreeFile_PageBasics_MoveLeft(apNode, static_cast<unsigned>(dest) + 1, auiPos,
+                    capacity - auiPos);
+      apNode->count = middle + 1;
+      apLeft->count = leftSize + transfer;
+    } else if (pivot == auiPos) {
+      new (separator) CDXInfoKey(arKey);
+      apNode->children[0] = auiPageIndex;
+      BSBTreeFile_PageBasics_MoveToNode(apLeft, leftSize + 1, apNode, 0, pivot);
+      BSBTreeFile_PageBasics_MoveLeft(apNode, 0, pivot, capacity - pivot);
+      apNode->count = middle + 1;
+      apLeft->count = leftSize + transfer;
     } else {
-      memcpy_s(separator, sizeof(CDXInfoKey), full->keys + pivot,
+      memcpy_s(separator, sizeof(CDXInfoKey), apNode->keys + pivot,
                sizeof(CDXInfoKey));
-      full->children[0] = full->children[pivot + 1];
+      apNode->children[0] = apNode->children[pivot + 1];
       unsigned dest = leftSize + 1;
-      BSBTreeFile_PageBasics_MoveToNode(left, dest, full, 0, index);
-      dest += index;
-      new (left->keys + dest) CDXInfoKey(entry);
-      left->children[dest + 1] = child;
-      BSBTreeFile_PageBasics_MoveToNode(left, dest + 1, full, index, pivot - index);
-      BSBTreeFile_PageBasics_MoveLeft(full, 0, transfer, middle);
-      full->count = middle;
-      left->count = leftSize + (transfer + 1);
+      BSBTreeFile_PageBasics_MoveToNode(apLeft, dest, apNode, 0, auiPos);
+      dest += auiPos;
+      new (apLeft->keys + dest) CDXInfoKey(arKey);
+      apLeft->children[dest + 1] = auiPageIndex;
+      BSBTreeFile_PageBasics_MoveToNode(apLeft, dest + 1, apNode, auiPos, pivot - auiPos);
+      BSBTreeFile_PageBasics_MoveLeft(apNode, 0, transfer, middle);
+      apNode->count = middle;
+      apLeft->count = leftSize + (transfer + 1);
     }
   }
   return success;
@@ -983,7 +983,7 @@ struct PreloadRequest {
     void* spLoadTask;
 };
 
-extern "C" bool BSTCommonStaticMessageQueue_TryPop_PreloadTask(Cls* self, PreloadRequest* dst)
+extern "C" bool BSTCommonStaticMessageQueue_TryPop_PreloadTask(Cls* self, PreloadRequest* aMessage)
 {
     void* rbx;
     void* queue = self->unk_e480;
@@ -997,15 +997,15 @@ extern "C" bool BSTCommonStaticMessageQueue_TryPop_PreloadTask(Cls* self, Preloa
         Item* item = reinterpret_cast<Item*>(rbx);
         void* v0 = item->unk00;
         long dec = -1;
-        dst->CellKey_HighBits = v0;
-        dst->CellKey_LowBits = item->unk08;
-        void* old = (&dst->spLoadTask)[0];
+        aMessage->CellKey_HighBits = v0;
+        aMessage->CellKey_LowBits = item->unk08;
+        void* old = (&aMessage->spLoadTask)[0];
         void* nw = item->unk10;
         if (old != nw) {
             if (nw != nullptr) {
                 _InterlockedIncrement(&reinterpret_cast<RefCounted*>(nw)->refCount);
             }
-            (&dst->spLoadTask)[0] = nw;
+            (&aMessage->spLoadTask)[0] = nw;
             if (old != nullptr) {
                 long val = _InterlockedExchangeAdd(&reinterpret_cast<RefCounted*>(old)->refCount, dec) + dec;
                 if (val == 0) {
@@ -1049,7 +1049,7 @@ struct RefCounted2 {
     volatile long refCount;
 };
 
-extern "C" bool BSTCommonStaticMessageQueue_TryPop_ModelDB(Cls* self, void* arg)
+extern "C" bool BSTCommonStaticMessageQueue_TryPop_ModelDB(Cls* self, void* aMessage)
 {
     void* rbx;
     void* rcx = self->unk_60480;
@@ -1060,7 +1060,7 @@ extern "C" bool BSTCommonStaticMessageQueue_TryPop_ModelDB(Cls* self, void* arg)
     }
     bool sil = rbx != nullptr;
     if (sil) {
-        BGSCombinedCellGeometryDB_ModelDB_DBTraits_StorageType_operator_assign(arg, rbx);
+        BGSCombinedCellGeometryDB_ModelDB_DBTraits_StorageType_operator_assign(aMessage, rbx);
         RefCounted* rc = *reinterpret_cast<RefCounted**>(reinterpret_cast<uint8_t*>(rbx) + 8);
         if (rc != nullptr) {
             long old = _InterlockedExchangeAdd(&rc->refCount, -1);
@@ -1106,7 +1106,7 @@ struct RefCounted {
     volatile long refCount;
 };
 
-extern "C" bool BSTCommonStaticMessageQueue_TryPush_PreloadTask(Cls* self, PreloadRequest* src)
+extern "C" bool BSTCommonStaticMessageQueue_TryPush_PreloadTask(Cls* self, PreloadRequest* aMessage)
 {
     void* ptr = BSTLocklessQueue_PtrMultiProdCons_Next_PreloadTask(self->unk_e480 + 0xa200);
     bool result = ptr != nullptr;
@@ -1114,10 +1114,10 @@ extern "C" bool BSTCommonStaticMessageQueue_TryPush_PreloadTask(Cls* self, Prelo
         void* dst = ptr;
         if (ptr != nullptr) {
             PreloadRequest* d = static_cast<PreloadRequest*>(dst);
-            d->CellKey_HighBits = src->CellKey_HighBits;
-            d->CellKey_LowBits = src->CellKey_LowBits;
-            d->spLoadTask = src->spLoadTask;
-            void* ref = src->spLoadTask;
+            d->CellKey_HighBits = aMessage->CellKey_HighBits;
+            d->CellKey_LowBits = aMessage->CellKey_LowBits;
+            d->spLoadTask = aMessage->spLoadTask;
+            void* ref = aMessage->spLoadTask;
             if (ref != nullptr) {
                 _InterlockedIncrement(&reinterpret_cast<RefCounted*>(ref)->refCount);
             }
@@ -1151,23 +1151,23 @@ struct StorageType {
     void* spOwner;
 };
 
-extern "C" bool BSTCommonStaticMessageQueue_TryPush_ModelDB(Cls* self, StorageType* src)
+extern "C" bool BSTCommonStaticMessageQueue_TryPush_ModelDB(Cls* self, StorageType* aMessage)
 {
     void* rax = BSTLocklessQueue_PtrMultiProdCons_Next_BGSCombinedCellGeometryDB_ModelDB_StorageType_16384(reinterpret_cast<uint8_t*>(self->unk60480) + 0x40200);
     void* rdx = rax;
     bool dil = (rax != nullptr);
     if (dil) {
         if (rax != nullptr) {
-            void* a = src->spNode;
+            void* a = aMessage->spNode;
             *reinterpret_cast<void**>(rdx) = a;
-            void* b = src->spNode;
+            void* b = aMessage->spNode;
             if (b != nullptr) {
                 _InterlockedIncrement(&reinterpret_cast<RefCounted*>(b)->refCount);
             }
             *reinterpret_cast<void**>(rdx) = b;
-            void* c = src->spOwner;
+            void* c = aMessage->spOwner;
             *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rdx) + 8) = c;
-            void* d = src->spOwner;
+            void* d = aMessage->spOwner;
             if (d != nullptr) {
                 _InterlockedIncrement(&reinterpret_cast<RefCounted2*>(d)->refCount);
             }
@@ -1284,14 +1284,14 @@ struct Object
 unsigned __int64 BSTIntrusiveRBTree_Iterate_Data(unsigned __int64);
 void BSTIntrusiveRBTree_Remove_Data(unsigned __int64);
 
-void BSResource_Streamer_UnscheduleRequest_Data(Object* apThis, unsigned __int64 auiArg1)
+void BSResource_Streamer_UnscheduleRequest_Data(Object* apThis, unsigned __int64 apReq)
 {
-	if (auiArg1 == apThis->u710)
+	if (apReq == apThis->u710)
 	{
-	unsigned __int64 data = BSTIntrusiveRBTree_Iterate_Data(auiArg1);
+	unsigned __int64 data = BSTIntrusiveRBTree_Iterate_Data(apReq);
 	apThis->u710 = data;
 	}
-	BSTIntrusiveRBTree_Remove_Data(auiArg1);
+	BSTIntrusiveRBTree_Remove_Data(apReq);
 }
 }   // namespace ns_BSResource_Streamer_UnscheduleRequest_Data
 

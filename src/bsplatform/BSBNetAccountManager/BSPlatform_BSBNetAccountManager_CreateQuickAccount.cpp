@@ -61,16 +61,16 @@ public:
 
 // Dispatches CreateQuickAccount synchronously and flushes the platform request.
 // src: PC_PDB_2019 0x1425b3660
-BNetResult BSBNetAccountManager::CreateQuickAccount(const BSBNetAccountInfo& arInfo) {
-    BNetResult eRes = static_cast<BNetResult>(4);
+BNetResult BSBNetAccountManager::CreateQuickAccount(const BSBNetAccountInfo& arAccountInfo) {
+    BNetResult eresult = static_cast<BNetResult>(4);
     if (pfnSessionCleanup) {
         pfnSessionCleanup(pSession);
     }
     pSession = 0;
     if (pPlatform && pPlatform->bInitialized) {
-        uint64_t reqId = CreateQuickAccountAsync(arInfo, std::bind(&BSBNetAccountManager::CreateQuickAccountSyncCallback, this, std::placeholders::_1, std::placeholders::_2, &eRes));
+        uint64_t reqId = CreateQuickAccountAsync(arAccountInfo, std::bind(&BSBNetAccountManager::CreateQuickAccountSyncCallback, this, std::placeholders::_1, std::placeholders::_2, &eresult));
         pPlatform->FlushRequest(reqId);
-        return eRes;
+        return eresult;
     }
     return static_cast<BNetResult>(6);
 }

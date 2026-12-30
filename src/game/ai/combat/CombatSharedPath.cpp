@@ -27,9 +27,9 @@ void BSResource_Streamer_RescheduleEntry_NiNode(void* table, RegistryItem* item,
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool CombatSharedPath_lambda_3917b636_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool CombatSharedPath_lambda_3917b636_operator_call(const RegistryKey* key, RegistryItem* const& aHandle)
 {
-    RegistryItem* entry = item;
+    RegistryItem* entry = aHandle;
     if (entry) {
         BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB->table, entry, key->id);
     }
@@ -44,10 +44,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool CombatSharedPath_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool CombatSharedPath_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -303,10 +303,10 @@ struct NodeRef
     Node* node;
 };
 
-uint32_t CombatSharedPath_lambda_dedc3329_operator_call(NodeRef* a_this, Node* a_node)
+uint32_t CombatSharedPath_lambda_dedc3329_operator_call(NodeRef* a_this, Node* arShape)
 {
-    if ((a_node->flags & 0x80) ||
-        CombatMathUtilities_pCheckIntersectionFunctionArray[a_node->type][a_this->node->type](a_node, a_this->node) != (bool)(a_node->flags & 1))
+    if ((arShape->flags & 0x80) ||
+        CombatMathUtilities_pCheckIntersectionFunctionArray[arShape->type][a_this->node->type](arShape, a_this->node) != (bool)(arShape->flags & 1))
     {
         return 1;
     }
@@ -331,17 +331,17 @@ struct CombatConditionInput
 typedef bool (*CompareCondition)(const CombatCondition* actual, const CombatCondition* expected);
 extern CompareCondition** CombatMathUtilities_pCheckIntersectionFunctionArray;
 
-int CombatSharedPath_lambda_39ded4a7_operator_call(const CombatConditionInput* input, const CombatCondition* condition)
+int CombatSharedPath_lambda_39ded4a7_operator_call(const CombatConditionInput* input, const CombatCondition* arShape)
 {
     const uint8_t unconditional = 0x80;
     const uint8_t expectedResult = 1;
-    if (!(condition->flags & unconditional))
+    if (!(arShape->flags & unconditional))
     {
         const CombatCondition* expected = input->condition;
         const size_t expectedType = expected->type;
-        const size_t type = condition->type;
+        const size_t type = arShape->type;
         CompareCondition* comparisons = CombatMathUtilities_pCheckIntersectionFunctionArray[type];
-        if (comparisons[expectedType](condition, expected) == (condition->flags & expectedResult))
+        if (comparisons[expectedType](arShape, expected) == (arShape->flags & expectedResult))
             return 0;
     }
 
@@ -376,10 +376,10 @@ inline bool Handle(CollisionShapeHeader* shape, CollisionShapeHeader* other)
 }
 
 // src: reasoned name (one instance of a collision filter template). 1 unless the shape takes part (flag 0x80) and the pair handler disagrees with its expected answer (flag bit 0).
-uint32_t CombatSharedPath_lambda_b55866cf_operator_call(CollisionPairQuery* query, CollisionShapeHeader* shape)
+uint32_t CombatSharedPath_lambda_b55866cf_operator_call(CollisionPairQuery* query, CollisionShapeHeader* arShape)
 {
-    if (shape->flags & 0x80) {
-        if (Handle(shape, query->other) != (shape->flags & 1)) {
+    if (arShape->flags & 0x80) {
+        if (Handle(arShape, query->other) != (arShape->flags & 1)) {
             return 0;
         }
     }
@@ -397,9 +397,9 @@ void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, Registr
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool CombatSharedPath_lambda_64e8f245_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool CombatSharedPath_lambda_64e8f245_operator_call(const RegistryKey* key, RegistryItem* const& aHandle)
 {
-    RegistryItem* entry = item;
+    RegistryItem* entry = aHandle;
     if (entry) {
         BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->table, entry, key->id);
     }
@@ -417,9 +417,9 @@ void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, Registry
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool CombatSharedPath_lambda_a4bf5501_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool CombatSharedPath_lambda_a4bf5501_operator_call(const RegistryKey* key, RegistryItem* const& aHandle)
 {
-    RegistryItem* entry = item;
+    RegistryItem* entry = aHandle;
     if (entry) {
         BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->table, entry, key->id);
     }
@@ -432,9 +432,9 @@ namespace ns_CombatSharedPath_lambda_16a96f1c_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool CombatSharedPath_lambda_16a96f1c_operator_call(void*, void* entry)
+bool CombatSharedPath_lambda_16a96f1c_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_CombatSharedPath_lambda_16a96f1c_operator_call
@@ -445,8 +445,8 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* object);
 
 // Hands the object to the global manager and reports success.
-bool CombatSharedPath_lambda_16a96f1c_helper_func_cdecl(void* object) {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, object);
+bool CombatSharedPath_lambda_16a96f1c_helper_func_cdecl(void* aHandle) {
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_CombatSharedPath_lambda_16a96f1c_helper_func_cdecl
@@ -458,10 +458,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool CombatSharedPath_lambda_41e2b80d_operator_call(void* context, ManagedObject* const& object)
+bool CombatSharedPath_lambda_41e2b80d_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);

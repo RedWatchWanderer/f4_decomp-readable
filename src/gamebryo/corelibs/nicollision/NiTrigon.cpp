@@ -45,21 +45,21 @@ TrianglePoint Triangle::GetNormal() const
 // @f4 0x141bfeee0
 extern "C" void NiPoint3_LoadBinary(void* self, void* src);
 
-extern "C" void NiTrigon_LoadBinary(void* self, void* src)
+extern "C" void NiTrigon_LoadBinary(void* self, void* kStream)
 {
     uint8_t* p = static_cast<uint8_t*>(self);
-    NiPoint3_LoadBinary(p, src);
-    NiPoint3_LoadBinary(p + 0xC, src);
-    NiPoint3_LoadBinary(p + 0x18, src);
+    NiPoint3_LoadBinary(p, kStream);
+    NiPoint3_LoadBinary(p + 0xC, kStream);
+    NiPoint3_LoadBinary(p + 0x18, kStream);
 }
 
 // @f4 0x141bfef20
 extern "C" void NiPoint3_SaveBinary(void* self, void* src);
 
-extern "C" void NiTrigon_SaveBinary(void* self, void* src)
+extern "C" void NiTrigon_SaveBinary(void* self, void* kStream)
 {
     uint8_t* p = static_cast<uint8_t*>(self);
-    NiPoint3_SaveBinary(p, src);
-    NiPoint3_SaveBinary(p + 0xC, src);
-    NiPoint3_SaveBinary(p + 0x18, src);
+    NiPoint3_SaveBinary(p, kStream);
+    NiPoint3_SaveBinary(p + 0xC, kStream);
+    NiPoint3_SaveBinary(p + 0x18, kStream);
 }

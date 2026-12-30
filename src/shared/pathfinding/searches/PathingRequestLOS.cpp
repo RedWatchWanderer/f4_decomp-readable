@@ -175,35 +175,35 @@ struct State
 void BSPathingRequest_CopyTo(State* source, State* destination);
 void BSTArray_CopyTo_NiPoint3(SubObject* source, SubObject* destination);
 
-void PathingRequestLOS_CopyTo(State* source, State* destination)
+void PathingRequestLOS_CopyTo(State* source, State* apDest)
 {
-    BSPathingRequest_CopyTo(source, destination);
+    BSPathingRequest_CopyTo(source, apDest);
 
     RefTarget* incoming = source->refObject;
-    RefTarget* previous = destination->refObject;
+    RefTarget* previous = apDest->refObject;
     if (incoming != previous)
     {
         if (incoming != 0)
             _InterlockedIncrement(&incoming->refCount);
 
-        destination->refObject = incoming;
+        apDest->refObject = incoming;
 
         if (previous != 0 && _InterlockedDecrement(&previous->refCount) == 0)
             previous->unk00(1);
     }
 
-    BSTArray_CopyTo_NiPoint3(&source->subObject, &destination->subObject);
+    BSTArray_CopyTo_NiPoint3(&source->subObject, &apDest->subObject);
 
-    destination->unk160 = source->unk160;
+    apDest->unk160 = source->unk160;
 
     __m128 f0 = _mm_load_ss(&source->floatGroup.x);
     __m128 f1 = _mm_load_ss(&source->floatGroup.y);
     __m128 f2 = _mm_load_ss(&source->floatGroup.z);
     __m128 f3 = _mm_load_ss(&source->floatGroup.w);
-    _mm_store_ss(&destination->floatGroup.x, f0);
-    _mm_store_ss(&destination->floatGroup.y, f1);
-    _mm_store_ss(&destination->floatGroup.z, f2);
-    _mm_store_ss(&destination->floatGroup.w, f3);
+    _mm_store_ss(&apDest->floatGroup.x, f0);
+    _mm_store_ss(&apDest->floatGroup.y, f1);
+    _mm_store_ss(&apDest->floatGroup.z, f2);
+    _mm_store_ss(&apDest->floatGroup.w, f3);
 }
 }   // namespace ns_PathingRequestLOS_CopyTo
 
@@ -487,19 +487,19 @@ bool BSTScatterTableKernel_SetAt_QuestPathingRequest(FactoryManager* manager, vo
 void BSTScatterTableBase_Rehash_BSPathingRequest_64(FactoryManager* manager);
 
 // Registers the factory with the factory manager, retrying until the registration is accepted.
-Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestLOS(Factory* factory, uint32_t id)
+Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestLOS(Factory* factory, uint32_t aiIdentifier)
 {
     bool inserted;
     uint32_t hash;
     Factory* owner;
 
     owner = factory;
-    uint32_t key = id;
+    uint32_t key = aiIdentifier;
     factory->vtable = &AutoRegisterFactory_vftable_PathingRequestLOS;
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_BSPathingRequest()->manager;
     BSCRC32_GenerateCRC_2(&hash, key, 0);
     uint32_t bucket = hash;
-    while (!BSTScatterTableKernel_SetAt_QuestPathingRequest(manager, manager->registry, bucket, &id, &owner, &inserted)) {
+    while (!BSTScatterTableKernel_SetAt_QuestPathingRequest(manager, manager->registry, bucket, &aiIdentifier, &owner, &inserted)) {
         BSTScatterTableBase_Rehash_BSPathingRequest_64(manager);
     }
     factory->vtable = &AutoRegisterSmartPtrDerivedPathingType_vftable_PathingRequestLOS;
@@ -901,11 +901,11 @@ public:
 void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
 
 // Resizes to the count, growing through the allocator.
-void Array::BSTArray_NiPoint3_BSTArrayHeapAllocator_SetAllocSize(uint32_t count)
+void Array::BSTArray_NiPoint3_BSTArrayHeapAllocator_SetAllocSize(uint32_t aiAllocSize)
 {
     uint32_t oldCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, count, 12);
+    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 12);
 }
 }   // namespace ns_BSTArray_NiPoint3_BSTArrayHeapAllocator_SetAllocSize
 
@@ -937,16 +937,16 @@ public:
     virtual void reserve(uint32_t count) = 0;
 };
 
-bool BSPathingStream_Trait_BSTArray_NiPoint3_BSTArrayHeapAllocator_Write(BSPathingStreamWrite* sink, const SourceArray* src) {
-    uint32_t count = src->count;
-    sink->reserve(count);
+bool BSPathingStream_Trait_BSTArray_NiPoint3_BSTArrayHeapAllocator_Write(BSPathingStreamWrite* arStream, const SourceArray* arVal) {
+    uint32_t count = arVal->count;
+    arStream->reserve(count);
     if (count == 0)
         return true;
     for (uint32_t i = 0; i < count; ++i) {
-        const Vector3Data& v = src->data[i];
-        sink->add(v.x);
-        sink->add(v.y);
-        sink->add(v.z);
+        const Vector3Data& v = arVal->data[i];
+        arStream->add(v.x);
+        arStream->add(v.y);
+        arStream->add(v.z);
     }
     return true;
 }

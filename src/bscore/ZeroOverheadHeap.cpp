@@ -210,23 +210,23 @@ struct ZeroOverheadHeap
     void ZeroOverheadHeap_GetHeapStats(HeapStats* statistics);
 };
 
-void ZeroOverheadHeap::ZeroOverheadHeap_GetHeapStats(HeapStats* statistics)
+void ZeroOverheadHeap::ZeroOverheadHeap_GetHeapStats(HeapStats* apStats)
 {
-    if (statistics)
+    if (apStats)
     {
-        statistics->pHeapName = reinterpret_cast<GetBaseMethod>(methods[7])(this);
-        statistics->MemHeapSize = capacity;
-        statistics->MemHeapCommitted = capacity;
-        statistics->iMemAllocatedToBlocks = regionEnd - regionStart;
-        statistics->iNumBlocks = allocationCount;
-        statistics->iNumFreeBlocks = 0;
-        statistics->iMemFreeInBlocks = 0;
-        statistics->iMemUsedInBlocks = regionEnd - regionStart;
-        statistics->iSmallestFreeBlock = 0;
-        statistics->iLargestFreeBlock = 0;
-        statistics->iHeapOverhead = sizeof(ZeroOverheadHeap);
-        statistics->iFreeListOverhead = 0;
-        statistics->iBlockOverhead = int64_t(allocationCount) * sizeof(uint32_t);
+        apStats->pHeapName = reinterpret_cast<GetBaseMethod>(methods[7])(this);
+        apStats->MemHeapSize = capacity;
+        apStats->MemHeapCommitted = capacity;
+        apStats->iMemAllocatedToBlocks = regionEnd - regionStart;
+        apStats->iNumBlocks = allocationCount;
+        apStats->iNumFreeBlocks = 0;
+        apStats->iMemFreeInBlocks = 0;
+        apStats->iMemUsedInBlocks = regionEnd - regionStart;
+        apStats->iSmallestFreeBlock = 0;
+        apStats->iLargestFreeBlock = 0;
+        apStats->iHeapOverhead = sizeof(ZeroOverheadHeap);
+        apStats->iFreeListOverhead = 0;
+        apStats->iBlockOverhead = int64_t(allocationCount) * sizeof(uint32_t);
     }
 }
 }   // namespace ns_ZeroOverheadHeap_GetHeapStats
@@ -291,11 +291,11 @@ private:
     BSSpinLock lock;
 };
 
-void* ZeroOverheadHeap::Allocate(uint64_t size, uint32_t alignment) {
+void* ZeroOverheadHeap::Allocate(uint64_t auiSize, uint32_t auiAlignment) {
     void* result = nullptr;
     if (extent != 0) {
-        if (alignment == 0)
-            alignment = 8;
+        if (auiAlignment == 0)
+            auiAlignment = 8;
 
         BSSpinLock* spin = &lock;
         BSSpinLock_Lock(spin, 0);
@@ -303,8 +303,8 @@ void* ZeroOverheadHeap::Allocate(uint64_t size, uint32_t alignment) {
         uintptr_t curPtr = (uintptr_t)cur;
         uintptr_t endPtr = (uintptr_t)base + extent;
         uintptr_t header = (curPtr + 7) & ~(uintptr_t)7;
-        uintptr_t start = (header + 8 + (uintptr_t)(alignment - 1)) & ~(uintptr_t)(alignment - 1);
-        uintptr_t next = start + size;
+        uintptr_t start = (header + 8 + (uintptr_t)(auiAlignment - 1)) & ~(uintptr_t)(auiAlignment - 1);
+        uintptr_t next = start + auiSize;
         if (next <= endPtr) {
             *(uintptr_t*)(start - 8) = next;
             result = (void*)start;

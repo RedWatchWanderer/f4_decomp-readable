@@ -162,9 +162,9 @@ bool PathBuilderClosePointPath::BuildPath(const RequestPointer& aspRequest, Solu
                 BSScrapArray<BSFastNavmeshEdgeHandle> links(32);
                 if (NavMeshSearchClosePoint_BuildNodePath(&closePointSearch, aspRequest, startNode, nodes, links)) {
                     if (!aspRequest.pPtr->bStochastic) {
-                        BSFastNavmeshTriLocation goalTriLoc(nodes.back());
-                        BSNavmesh* mesh = goalTriLoc.navmesh;
-                        unsigned short triangle = goalTriLoc.triangle;
+                        BSFastNavmeshTriLocation endNode(nodes.back());
+                        BSNavmesh* mesh = endNode.navmesh;
+                        unsigned short triangle = endNode.triangle;
                         const BSNavmeshTriangle& tri = static_cast<BSNavmeshTriangle*>(mesh->Triangles.data)[triangle];
                         NiPoint3 verts[3];
                         verts[0] = static_cast<NiPoint3*>(mesh->Vertices.data)[tri.Vertices[0]];
@@ -173,10 +173,10 @@ bool PathBuilderClosePointPath::BuildPath(const RequestPointer& aspRequest, Solu
                         NiPoint3 goalPt;
                         BSNavmeshMath_RandomPointOnTriangle(verts[0], verts[1], verts[2], goalPt);
                         goalPt.z += aspRequest.pPtr->actorHeight < tri.fHeight ? aspRequest.pPtr->actorHeight : tri.fHeight;
-                        BSFastNavmeshTriLocation endNode(mesh, triangle);
-                        endNode.point = goalPt;
+                        BSFastNavmeshTriLocation goalTriLoc(mesh, triangle);
+                        goalTriLoc.point = goalPt;
                         BSPathingLocation goal;
-                        BSPathingLocation_ctor_BSFastNavmeshTriLocation(&goal, endNode);
+                        BSPathingLocation_ctor_BSFastNavmeshTriLocation(&goal, goalTriLoc);
                         BSPathingLocation& target = aspRequest.pPtr->Goal.Location;
                         unsigned char clientData = target.uiClientData;
                         BSPathingLocation_operator_assign(&target, goal);

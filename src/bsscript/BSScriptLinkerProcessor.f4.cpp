@@ -1300,16 +1300,16 @@ bool BSScript_LinkerProcessor_FunctionSignaturesMatch(void* unused, IFunction* f
 
     for (uint32_t index = 0; same && index < first->unk28(); ++index)
     {
-        BSFixedString key;
-        BSFixedString_ctor(reinterpret_cast<String*>(&key));
+        BSFixedString sname;
+        BSFixedString_ctor(reinterpret_cast<String*>(&sname));
 
         slotFirst.all = 0;
         slotSecond.all = 0;
         slotFirst.low = 0;
         slotSecond.low = 0;
 
-        first->unk30(index, &key, &slotFirst.low);
-        second->unk30(index, &key, &slotSecond.low);
+        first->unk30(index, &sname, &slotFirst.low);
+        second->unk30(index, &sname, &slotSecond.low);
 
         same = (slotSecond.all == slotFirst.all);
     }
@@ -1488,14 +1488,14 @@ struct ConvertFunctionClosure {
 }
 
 // src: PC_PDB_2019 0x14279d610
-BSScript::ForEachResult BSScript::ConvertFunctionClosure::BSScriptLinkerProcessor_lambda_61338f74_operator_call(const BSFixedString& arFunctionName, UnlinkedTypes::Function& arFunction) const {
-    BSTSmartPointer<IFunction> spFunction;
-    if (!pThis->ConvertFunction(arObject, arFunction, arFunctionName, sEmptyStateNameC_BSScriptLinkerProcessor, 0, spFunction)) {
-        pThis->rErrorHandler.PostError(ConvertFunctionErrorClosure(arFunctionName, arObject), ErrorLogger::kError);
+BSScript::ForEachResult BSScript::ConvertFunctionClosure::BSScriptLinkerProcessor_lambda_61338f74_operator_call(const BSFixedString& asName, UnlinkedTypes::Function& apUnlinkedFunc) const {
+    BSTSmartPointer<IFunction> pfunc;
+    if (!pThis->ConvertFunction(arObject, apUnlinkedFunc, asName, sEmptyStateNameC_BSScriptLinkerProcessor, 0, pfunc)) {
+        pThis->rErrorHandler.PostError(ConvertFunctionErrorClosure(asName, arObject), ErrorLogger::kError);
         bResult = false;
     }
-    if (bResult && spFunction)
-        arTypeInfo.FunctionMap.Insert(arFunctionName, spFunction);
+    if (bResult && pfunc)
+        arTypeInfo.FunctionMap.Insert(asName, pfunc);
     return kContinue;
 }
 }   // namespace ns_BSScriptLinkerProcessor_lambda_61338f74_operator_call

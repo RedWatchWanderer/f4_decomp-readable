@@ -69,12 +69,12 @@ struct Vector4 {
 };
 
 // operator-=: component-wise subtraction.
-Vector4& Vector4::hkaNURBS_Point_operator_sub_assign(const Vector4& other)
+Vector4& Vector4::hkaNURBS_Point_operator_sub_assign(const Vector4& a)
 {
-    x -= other.x;
-    y -= other.y;
-    z -= other.z;
-    w -= other.w;
+    x -= a.x;
+    y -= a.y;
+    z -= a.z;
+    w -= a.w;
     return *this;
 }
 }   // namespace ns_hkaNURBS_Point_operator_sub_assign
@@ -91,12 +91,12 @@ struct Vector4
     Vector4& hkaNURBS_Point_operator_mul_assign(float factor);
 };
 
-Vector4& Vector4::hkaNURBS_Point_operator_mul_assign(float factor)
+Vector4& Vector4::hkaNURBS_Point_operator_mul_assign(float d)
 {
-    x *= factor;
-    y *= factor;
-    z *= factor;
-    w *= factor;
+    x *= d;
+    y *= d;
+    z *= d;
+    w *= d;
     return *this;
 }
 }   // namespace ns_hkaNURBS_Point_operator_mul_assign
@@ -114,9 +114,9 @@ struct Vector4
 	float w;  // 0C
 };
 
-Vector4& Vector4::hkaNURBS_Point_operator_div_assign(float a_scalar)
+Vector4& Vector4::hkaNURBS_Point_operator_div_assign(float d)
 {
-	float inv = 1.0f / a_scalar;
+	float inv = 1.0f / d;
 	x *= inv;
 	y *= inv;
 	z *= inv;
@@ -207,10 +207,10 @@ struct Vec4f {
     Vec4f hkaNURBS_Point_operator_div(float f) const;
 };
 
-Vec4f Vec4f::hkaNURBS_Point_operator_div(float f) const
+Vec4f Vec4f::hkaNURBS_Point_operator_div(float d) const
 {
-    Vec4f result = *this;
-    return result.hkaNURBS_Point_operator_div_assign(f);
+    Vec4f b = *this;
+    return b.hkaNURBS_Point_operator_div_assign(d);
 }
 }   // namespace ns_hkaNURBS_Point_operator_div
 
@@ -423,10 +423,10 @@ __m128* hkaNURBS_Point_operator_sub(void* object, __m128* out, const void* other
 float hkaNURBS_Point_mag(const void* vector);
 
 // Returns the length (hkaNURBS_Point_mag) of the vector hkaNURBS_Point_operator_sub builds from the two arguments.
-float hkaNURBS_Point_Dist(void* object, const void* other)
+float hkaNURBS_Point_Dist(void* P, const void* Q)
 {
     __m128 difference;
-    return hkaNURBS_Point_mag(hkaNURBS_Point_operator_sub(object, &difference, other));
+    return hkaNURBS_Point_mag(hkaNURBS_Point_operator_sub(P, &difference, Q));
 }
 }   // namespace ns_hkaNURBS_Point_Dist
 
@@ -482,16 +482,16 @@ namespace hkaNURBS {
     };
 }
 
-hkaNURBS::Point hkaNURBS::Point::Max(const hkaNURBS::Point& a, const hkaNURBS::Point& b) {
+hkaNURBS::Point hkaNURBS::Point::Max(const hkaNURBS::Point& P, const hkaNURBS::Point& Q) {
     Point res(0.0f, 0.0f, 0.0f, 0.0f);
     *hkaNURBS_Point_operator_index_2(res.m_data, 0) =
-        (hkaNURBS_Point_operator_index(a.m_data, 0) > hkaNURBS_Point_operator_index(b.m_data, 0)) ? hkaNURBS_Point_operator_index(a.m_data, 0) : hkaNURBS_Point_operator_index(b.m_data, 0);
+        (hkaNURBS_Point_operator_index(P.m_data, 0) > hkaNURBS_Point_operator_index(Q.m_data, 0)) ? hkaNURBS_Point_operator_index(P.m_data, 0) : hkaNURBS_Point_operator_index(Q.m_data, 0);
     *hkaNURBS_Point_operator_index_2(res.m_data, 1) =
-        (hkaNURBS_Point_operator_index(a.m_data, 1) > hkaNURBS_Point_operator_index(b.m_data, 1)) ? hkaNURBS_Point_operator_index(a.m_data, 1) : hkaNURBS_Point_operator_index(b.m_data, 1);
+        (hkaNURBS_Point_operator_index(P.m_data, 1) > hkaNURBS_Point_operator_index(Q.m_data, 1)) ? hkaNURBS_Point_operator_index(P.m_data, 1) : hkaNURBS_Point_operator_index(Q.m_data, 1);
     *hkaNURBS_Point_operator_index_2(res.m_data, 2) =
-        (hkaNURBS_Point_operator_index(a.m_data, 2) > hkaNURBS_Point_operator_index(b.m_data, 2)) ? hkaNURBS_Point_operator_index(a.m_data, 2) : hkaNURBS_Point_operator_index(b.m_data, 2);
+        (hkaNURBS_Point_operator_index(P.m_data, 2) > hkaNURBS_Point_operator_index(Q.m_data, 2)) ? hkaNURBS_Point_operator_index(P.m_data, 2) : hkaNURBS_Point_operator_index(Q.m_data, 2);
     *hkaNURBS_Point_operator_index_2(res.m_data, 3) =
-        (hkaNURBS_Point_operator_index(a.m_data, 3) > hkaNURBS_Point_operator_index(b.m_data, 3)) ? hkaNURBS_Point_operator_index(a.m_data, 3) : hkaNURBS_Point_operator_index(b.m_data, 3);
+        (hkaNURBS_Point_operator_index(P.m_data, 3) > hkaNURBS_Point_operator_index(Q.m_data, 3)) ? hkaNURBS_Point_operator_index(P.m_data, 3) : hkaNURBS_Point_operator_index(Q.m_data, 3);
     return res;
 }
 }   // namespace ns_hkaNURBS_Point_Max
@@ -562,20 +562,20 @@ struct SplineTimeArray
 Point* hkaNURBS_CurvePoint(Point* result, int degree, int lastControlPoint, const SplineTimeArray* knots, const SplineValueArray* controlPoints, float time);
 Point* hkaNURBS_Point_operator_assign(Point* destination, const Point* source);
 
-void hkaNURBS_CurvePoint_2(int degree, int lastControlPoint, const SplineTimeArray* knots,
-                  const SplineValueArray* controlPoints, int lastSample,
-                  const SplineTimeArray* sampleTimes, SplineValueArray* samples)
+void hkaNURBS_CurvePoint_2(int n, int p, const SplineTimeArray* U,
+                  const SplineValueArray* P, int mb,
+                  const SplineTimeArray* ub, SplineValueArray* Cb)
 {
-    if (lastSample >= 0)
+    if (mb >= 0)
     {
-        size_t remaining = static_cast<unsigned int>(lastSample) + 1;
+        size_t remaining = static_cast<unsigned int>(mb) + 1;
         size_t timeOffset = 0;
         size_t sampleIndex = 0;
         do
         {
             Point value;
-            hkaNURBS_Point_operator_assign(&samples->values[sampleIndex],
-                hkaNURBS_CurvePoint(&value, degree, lastControlPoint, knots, controlPoints, *reinterpret_cast<const float*>(reinterpret_cast<const char*>(sampleTimes->times) + timeOffset)));
+            hkaNURBS_Point_operator_assign(&Cb->values[sampleIndex],
+                hkaNURBS_CurvePoint(&value, n, p, U, P, *reinterpret_cast<const float*>(reinterpret_cast<const char*>(ub->times) + timeOffset)));
             ++sampleIndex;
             timeOffset += sizeof(float);
         } while (--remaining);
@@ -659,10 +659,10 @@ __m128* hkaNURBS_Point_operator_sub(void* object, __m128* out, const void* other
 float hkaNURBS_Point_mag(const void* vector);
 
 // Returns the length (hkaNURBS_Point_mag) of the vector hkaNURBS_Point_operator_sub builds from the second and the first argument.
-float hkaNURBS_Distance3D(const void* first, void* second)
+float hkaNURBS_Distance3D(const void* a, void* b)
 {
     __m128 difference;
-    return hkaNURBS_Point_mag(hkaNURBS_Point_operator_sub(second, &difference, first));
+    return hkaNURBS_Point_mag(hkaNURBS_Point_operator_sub(b, &difference, a));
 }
 }   // namespace ns_hkaNURBS_Distance3D
 
@@ -691,20 +691,20 @@ int hkaNURBS_Multiplicity(int index, int limit, const FloatArray& costs);
 float hkaNURBS_GetRemovalBoundCurve(int start, int count, const FloatArray& costs, CostTable* table, float cost, int index, int next);
 
 // Resets the results in [first, last] to the largest cost, then recomputes each index the cost array marks.
-void hkaNURBS_ComputeBounds(int start, int count, const FloatArray& costs, CostTable* table, FloatArray& results, int first,
-                   int last)
+void hkaNURBS_ComputeBounds(int n, int p, const FloatArray& U, CostTable* P, FloatArray& B, int lo,
+                   int hi)
 {
-    int limit = start + count;
-    for (int i = first; i <= last; ++i)
-        results.data[i] = 3.40282e38f;
-    for (int i = first; i <= last; ++i)
+    int limit = n + p;
+    for (int i = lo; i <= hi; ++i)
+        B.data[i] = 3.40282e38f;
+    for (int i = lo; i <= hi; ++i)
     {
-        if (hkaNURBS_IsUnique(i, costs, limit + 1).value)
+        if (hkaNURBS_IsUnique(i, U, limit + 1).value)
         {
-            float* costData = costs.data;
-            float* resultData = results.data;
-            int next = hkaNURBS_Multiplicity(i, limit + 1, costs);
-            resultData[i] = hkaNURBS_GetRemovalBoundCurve(start, count, costs, table, costData[i], i, next);
+            float* costData = U.data;
+            float* resultData = B.data;
+            int next = hkaNURBS_Multiplicity(i, limit + 1, U);
+            resultData[i] = hkaNURBS_GetRemovalBoundCurve(n, p, U, P, costData[i], i, next);
         }
     }
 }
@@ -924,9 +924,9 @@ private:
 };
 
 // src: PC_PDB_2019 0x141fc6760
-void hkaNURBS::Remove(int index, hkArray<float, hkContainerHeapAllocator>& knots, int)
+void hkaNURBS::Remove(int i, hkArray<float, hkContainerHeapAllocator>& U, int)
 {
-    knots.removeAtAndCopy(index);
+    U.removeAtAndCopy(i);
 }
 }   // namespace ns_hkaNURBS_Remove
 
@@ -1095,12 +1095,12 @@ struct hkMemoryAllocator
 };
 
 // src: New Vegas Havok buffer allocation reference.
-Element* hkMemoryAllocator::hkMemoryAllocator_bufAlloc_hkaNURBS_Point(int& count)
+Element* hkMemoryAllocator::hkMemoryAllocator_bufAlloc_hkaNURBS_Point(int& reqNumInOut)
 {
     const int stride = sizeof(Element);
-    int bytes = count * stride;
-    void* buffer = AllocateBufferWithSize(bytes);
-    count = bytes / stride;
+    int n = reqNumInOut * stride;
+    void* buffer = AllocateBufferWithSize(n);
+    reqNumInOut = n / stride;
     return static_cast<Element*>(buffer);
 }
 }   // namespace ns_hkMemoryAllocator_bufAlloc_hkaNURBS_Point
@@ -1142,18 +1142,18 @@ struct ItemArray {
 };
 
 // Builds an array of count items in a block from the heap and returns it.
-ItemArray* hkArray_int_hkContainerHeapAllocator_ctor(ItemArray* array, int count)
+ItemArray* hkArray_int_hkContainerHeapAllocator_ctor(ItemArray* array, int n)
 {
     array->data = 0;
     array->size = 0;
     array->capacityAndFlags = static_cast<int>(ItemArray::kNotOwned);
-    int size = count;
-    uint32_t* block = count != 0
-        ? ItemArray::Allocate(*reinterpret_cast<BufferHeap*>(&hkContainerHeapAllocator_s_alloc), count)
+    int size = n;
+    uint32_t* block = n != 0
+        ? ItemArray::Allocate(*reinterpret_cast<BufferHeap*>(&hkContainerHeapAllocator_s_alloc), n)
         : 0;
     array->size = size;
     array->data = block;
-    array->capacityAndFlags = count != 0 ? count : static_cast<int>(ItemArray::kNotOwned);
+    array->capacityAndFlags = n != 0 ? n : static_cast<int>(ItemArray::kNotOwned);
     return array;
 }
 }   // namespace ns_hkArray_int_hkContainerHeapAllocator_ctor_hkaNURBS
@@ -1208,7 +1208,7 @@ public:
 // Builds an array of n elements, each initialized from the value the caller
 // supplies, out of the heap allocator; the allocator may hand back fewer
 // elements than asked for, and that number becomes the capacity.
-hkArray* hkArray_hkBool_hkContainerHeapAllocator_ctor_int(hkArray* array, int n, const hkBool* value)
+hkArray* hkArray_hkBool_hkContainerHeapAllocator_ctor_int(hkArray* array, int n, const hkBool* t)
 {
 	array->m_data = NULL;
 	array->m_size = 0;
@@ -1223,7 +1223,7 @@ hkArray* hkArray_hkBool_hkContainerHeapAllocator_ctor_int(hkArray* array, int n,
 
 	for (int i = 0; i < size; ++i)
 	{
-		data[i] = *value;
+		data[i] = *t;
 	}
 	return array;
 }
@@ -1281,11 +1281,11 @@ public:
     int m_columns;
 };
 
-FloatMatrix::FloatMatrix(const FloatMatrix& other) : m_rows(other.m_rows), m_columns(other.m_columns)
+FloatMatrix::FloatMatrix(const FloatMatrix& A) : m_rows(A.m_rows), m_columns(A.m_columns)
 {
     m_elements.setSize(hkaMatrix_float_Size());
     for (int i = 0; i < m_rows * m_columns; ++i) {
-        m_elements[i] = other.m_elements[i];
+        m_elements[i] = A.m_elements[i];
     }
 }
 }   // namespace ns_hkaMatrix_float_ctor_hkaNURBS
@@ -1336,9 +1336,9 @@ public:
     int m_height;                       // 14
 };
 
-Grid::Grid(int width, int height) : m_width(width), m_height(height)
+Grid::Grid(int m, int n) : m_width(m), m_height(n)
 {
-    m_values.setSize(width * height);
+    m_values.setSize(m * n);
 }
 }   // namespace ns_hkaMatrix_float_ctor_int_hkaNURBS
 
@@ -1445,7 +1445,7 @@ struct Holder
     int y;
 };
 
-Holder::Holder(int a, int b) throw() : x(a), y(b) {}
+Holder::Holder(int i, int j) throw() : x(i), y(j) {}
 }   // namespace ns_hkaSparseLSQMatrix_float_ctor
 
 // @f4 0x141fc7650
@@ -1532,14 +1532,14 @@ struct MatrixSolver
     FloatMatrix* hkaSparseLSQMatrix_float_operator_mul(FloatMatrix* solution, const FloatMatrix* values);
 };
 
-FloatMatrix* MatrixSolver::hkaSparseLSQMatrix_float_operator_mul(FloatMatrix* solution, const FloatMatrix* values)
+FloatMatrix* MatrixSolver::hkaSparseLSQMatrix_float_operator_mul(FloatMatrix* solution, const FloatMatrix* x)
 {
-    solution->hkaMatrix_float_ctor_int(values->hkaMatrix_float_Height(), values->hkaMatrix_float_Width(), 0.0f);
+    solution->hkaMatrix_float_ctor_int(x->hkaMatrix_float_Height(), x->hkaMatrix_float_Width(), 0.0f);
 
-    FloatMatrix scratch;
-    scratch.hkaMatrix_float_ctor_int(hkaSparseLSQMatrix_float_Height(), values->hkaMatrix_float_Width(), 0.0f);
-    hkaSparseLSQMatrix_float_MultiplyAdd(solution, values, &scratch);
-    scratch.hkaMatrix_float_dtor();
+    FloatMatrix s;
+    s.hkaMatrix_float_ctor_int(hkaSparseLSQMatrix_float_Height(), x->hkaMatrix_float_Width(), 0.0f);
+    hkaSparseLSQMatrix_float_MultiplyAdd(solution, x, &s);
+    s.hkaMatrix_float_dtor();
     return solution;
 }
 }   // namespace ns_hkaSparseLSQMatrix_float_operator_mul
@@ -1565,9 +1565,9 @@ struct Object
 };
 
 // The address of the item at the index.
-uint32_t* Object::hkaMatrix_float_operator_call_hkaNURBS(int32_t index) const
+uint32_t* Object::hkaMatrix_float_operator_call_hkaNURBS(int32_t i) const
 {
-    return &items[index];
+    return &items[i];
 }
 }   // namespace ns_hkaMatrix_float_operator_call_hkaNURBS
 
@@ -1580,9 +1580,9 @@ struct Matrix {
 };
 
 // Returns the address of element (row, column) of the matrix's float storage.
-float* hkaMatrix_float_operator_call_hkaNURBS_2(const Matrix* matrix, int row, int column)
+float* hkaMatrix_float_operator_call_hkaNURBS_2(const Matrix* matrix, int i, int j)
 {
-    return matrix->data + (matrix->stride * row + column);
+    return matrix->data + (matrix->stride * i + j);
 }
 }   // namespace ns_hkaMatrix_float_operator_call_hkaNURBS_2
 
@@ -1602,9 +1602,9 @@ struct Matrix {
 };
 
 // Returns element (row, column) of the matrix's float storage (64-bit index arithmetic).
-float hkaMatrix_float_operator_call_hkaNURBS_4(const Matrix* matrix, int row, int column)
+float hkaMatrix_float_operator_call_hkaNURBS_4(const Matrix* matrix, int i, int j)
 {
-    return matrix->data[static_cast<int64_t>(matrix->stride) * row + column];
+    return matrix->data[static_cast<int64_t>(matrix->stride) * i + j];
 }
 }   // namespace ns_hkaMatrix_float_operator_call_hkaNURBS_4
 
@@ -1620,9 +1620,9 @@ struct FloatMatrix {
 };
 
 // Subtracts the other matrix element by element.
-FloatMatrix& FloatMatrix::hkaMatrix_float_operator_sub_assign(FloatMatrix other) {
+FloatMatrix& FloatMatrix::hkaMatrix_float_operator_sub_assign(FloatMatrix A) {
     for (int32_t i = 0; i < rows * columns; ++i) {
-        data[i] -= other.data[i];
+        data[i] -= A.data[i];
     }
     return *this;
 }
@@ -1831,13 +1831,13 @@ unsigned int MultiplyDwordFieldsAt14And10(const unsigned int* fields);
 
 float* hkaMatrix_float_operator_call_hkaNURBS(void* self, uint32_t index);
 
-void hkaCGSolver_float_Negate(void* self)
+void hkaCGSolver_float_Negate(void* a)
 {
-    int count = (int)MultiplyDwordFieldsAt14And10((const unsigned int*)self);
+    int count = (int)MultiplyDwordFieldsAt14And10((const unsigned int*)a);
     for (int i = 0; i < count; ++i)
     {
-        float* src = hkaMatrix_float_operator_call_hkaNURBS(self, i);
-        float* dst = hkaMatrix_float_operator_call_hkaNURBS(self, i);
+        float* src = hkaMatrix_float_operator_call_hkaNURBS(a, i);
+        float* dst = hkaMatrix_float_operator_call_hkaNURBS(a, i);
         *dst = -*src;
     }
 }
@@ -1860,13 +1860,13 @@ struct FloatMatrix
 };
 
 // Adds other * scale to every element.
-void FloatMatrix::hkaCGSolver_float_ScaleAdd_hkaNURBS(const float& scale, const FloatMatrix& other)
+void FloatMatrix::hkaCGSolver_float_ScaleAdd_hkaNURBS(const float& u, const FloatMatrix& b)
 {
     int32_t count = hkaMatrix_float_Size();
     for (int32_t i = 0; i < count; ++i)
     {
         float& element = hkaMatrix_float_operator_call_hkaNURBS(i);
-        element += other.hkaMatrix_float_operator_call_hkaNURBS_3(i) * scale;
+        element += b.hkaMatrix_float_operator_call_hkaNURBS_3(i) * u;
     }
 }
 }   // namespace ns_hkaCGSolver_float_ScaleAdd_hkaNURBS
@@ -2218,22 +2218,22 @@ struct DataBlockSwap
     uint32_t field0c;
 };
 
-extern "C" void hkArray_float_hkContainerHeapAllocator_swap(DataBlockSwap* dest, DataBlockSwap* src)
+extern "C" void hkArray_float_hkContainerHeapAllocator_swap(DataBlockSwap* dest, DataBlockSwap* a)
 {
-    uint64_t src_f00 = src->field00;
+    uint64_t src_f00 = a->field00;
     uint64_t dest_f00 = dest->field00;
     dest->field00 = src_f00;
-    src->field00 = dest_f00;
+    a->field00 = dest_f00;
 
-    uint32_t src_f08 = src->field08;
+    uint32_t src_f08 = a->field08;
     uint32_t dest_f08 = dest->field08;
     dest->field08 = src_f08;
-    src->field08 = dest_f08;
+    a->field08 = dest_f08;
 
-    uint32_t src_f0c = src->field0c;
+    uint32_t src_f0c = a->field0c;
     uint32_t dest_f0c = dest->field0c;
     dest->field0c = src_f0c;
-    src->field0c = dest_f0c;
+    a->field0c = dest_f0c;
 }
 }   // namespace ns_hkArray_float_hkContainerHeapAllocator_swap
 
@@ -2246,21 +2246,21 @@ struct DataBlockSwap
     uint32_t field0c;
 };
 
-extern "C" void hkArray_hkaNURBS_Point_hkContainerHeapAllocator_swap(DataBlockSwap* dest, DataBlockSwap* src)
+extern "C" void hkArray_hkaNURBS_Point_hkContainerHeapAllocator_swap(DataBlockSwap* dest, DataBlockSwap* a)
 {
-    uint64_t src_f00 = src->field00;
+    uint64_t src_f00 = a->field00;
     uint64_t dest_f00 = dest->field00;
     dest->field00 = src_f00;
-    src->field00 = dest_f00;
+    a->field00 = dest_f00;
 
-    uint32_t src_f08 = src->field08;
+    uint32_t src_f08 = a->field08;
     uint32_t dest_f08 = dest->field08;
     dest->field08 = src_f08;
-    src->field08 = dest_f08;
+    a->field08 = dest_f08;
 
-    uint32_t src_f0c = src->field0c;
+    uint32_t src_f0c = a->field0c;
     uint32_t dest_f0c = dest->field0c;
     dest->field0c = src_f0c;
-    src->field0c = dest_f0c;
+    a->field0c = dest_f0c;
 }
 }   // namespace ns_hkArray_hkaNURBS_Point_hkContainerHeapAllocator_swap

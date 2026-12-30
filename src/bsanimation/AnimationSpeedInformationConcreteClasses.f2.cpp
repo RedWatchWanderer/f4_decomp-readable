@@ -307,8 +307,8 @@ struct SpeedValue {
 extern SpeedValue *AnimationSpeedInformationTypes_GraphSpeedInput_ctor_float(SpeedValue *, float);
 
 int SpeedSampledAnimationSpeedContour_GetGraphSpeedForRequestedSpeedAndDirectionImpl(const SpeedSampledAnimationSpeedContour *contour,
-                  const float &speed, float inputAngle, void *,
-                  SpeedValue &out) {
+                  const float &arRequestedSpeed, float inputAngle, void *,
+                  SpeedValue &arGraphSpeedInput) {
   float angle = inputAngle;
   if (!contour->linear) {
     float period = TWOPI_AnimationSpeedInformationConcreteClasses;
@@ -327,7 +327,7 @@ int SpeedSampledAnimationSpeedContour_GetGraphSpeedForRequestedSpeedAndDirection
     const ContourSamples<SpeedPoint> &points =
         contour->curves.at(curveIndex).points;
     unsigned pointIndex;
-    points.find(speed, pointIndex);
+    points.find(arRequestedSpeed, pointIndex);
     if (pointIndex != unsigned(-1) && pointIndex < points.size) {
       const SpeedPoint &next = points.at(pointIndex);
       const SpeedPoint &previous =
@@ -335,15 +335,15 @@ int SpeedSampledAnimationSpeedContour_GetGraphSpeedForRequestedSpeedAndDirection
       float span = next.key - previous.key;
       float weight = 1.0f;
       if (fabsf(span) > FLT_EPSILON)
-        weight = (next.key - speed) / span;
+        weight = (next.key - arRequestedSpeed) / span;
       SpeedValue result;
-      out = *AnimationSpeedInformationTypes_GraphSpeedInput_ctor_float(&result, previous.value * weight +
+      arGraphSpeedInput = *AnimationSpeedInformationTypes_GraphSpeedInput_ctor_float(&result, previous.value * weight +
                                         next.value * (1.0f - weight));
       return 1;
     }
     if (pointIndex == points.size) {
       SpeedValue result;
-      out = *AnimationSpeedInformationTypes_GraphSpeedInput_ctor_float(&result, points.at(points.size - 1).value);
+      arGraphSpeedInput = *AnimationSpeedInformationTypes_GraphSpeedInput_ctor_float(&result, points.at(points.size - 1).value);
       return 2;
     }
   }

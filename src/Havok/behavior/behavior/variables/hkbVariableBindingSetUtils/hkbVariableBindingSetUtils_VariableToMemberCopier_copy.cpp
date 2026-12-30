@@ -27,15 +27,15 @@ struct hkbVariableBindingSetUtils::VariableToMemberCopier<signed char, hkBool>
 
 // src: PC_PDB_2019 0x1418d2780
 bool hkbVariableBindingSetUtils::VariableToMemberCopier<signed char, hkBool>::copy(
-    hkbVariableValue& variable, int, hkBool* member, bool reverse)
+    hkbVariableValue& value, int, hkBool* memberDataPtr, bool reverse)
 {
     if (reverse)
     {
-        variable.m_value = static_cast<bool>(*member);
+        value.m_value = static_cast<bool>(*memberDataPtr);
         return false;
     }
 
-    const hkBool previous = *member;
-    *member = variable.get<signed char>() != 0;
-    return previous != *member;
+    const hkBool previous = *memberDataPtr;
+    *memberDataPtr = value.get<signed char>() != 0;
+    return previous != *memberDataPtr;
 }

@@ -460,10 +460,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool MovementHandlerAgentAnimationDriven_lambda_f683f703_operator_call(const uint32_t& key, void* const& item)
+bool MovementHandlerAgentAnimationDriven_lambda_f683f703_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -476,10 +476,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool MovementHandlerAgentAnimationDriven_lambda_029f7e6b_operator_call(const uint32_t& key, void* const& item)
+bool MovementHandlerAgentAnimationDriven_lambda_029f7e6b_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -492,10 +492,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool MovementHandlerAgentAnimationDriven_lambda_cc6e57e2_operator_call(void* context, ManagedObject* const& object)
+bool MovementHandlerAgentAnimationDriven_lambda_cc6e57e2_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -512,10 +512,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool MovementHandlerAgentAnimationDriven_lambda_cc6e57e2_helper_func_cdecl(ManagedObject* const& object)
+bool MovementHandlerAgentAnimationDriven_lambda_cc6e57e2_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -530,9 +530,9 @@ namespace ns_MovementHandlerAgentAnimationDriven_lambda_81038996_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool MovementHandlerAgentAnimationDriven_lambda_81038996_operator_call(void*, void* entry)
+bool MovementHandlerAgentAnimationDriven_lambda_81038996_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_MovementHandlerAgentAnimationDriven_lambda_81038996_operator_call
@@ -543,9 +543,9 @@ namespace ns_MovementHandlerAgentAnimationDriven_lambda_81038996_helper_func_cde
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool MovementHandlerAgentAnimationDriven_lambda_81038996_helper_func_cdecl(void** handle)
+bool MovementHandlerAgentAnimationDriven_lambda_81038996_helper_func_cdecl(void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_MovementHandlerAgentAnimationDriven_lambda_81038996_helper_func_cdecl
@@ -563,7 +563,7 @@ struct Table {
     uint8_t pad1[0x608];
     Entry* table;
 };
-void BSTScatterTableBase_KillTable_MovementAgent(Table* self, void(__cdecl* cb)(BSFixedString const&, void* const&), bool freeMem) {
+void BSTScatterTableBase_KillTable_MovementAgent(Table* self, void(__cdecl* aFunctor)(BSFixedString const&, void* const&), bool abFreeMemory) {
     Table* s = self;
     Entry* p = s->table;
     if (p) {
@@ -571,11 +571,11 @@ void BSTScatterTableBase_KillTable_MovementAgent(Table* self, void(__cdecl* cb)(
         if (n) {
             do {
                 --n;
-                if (p->extra) { cb(p->key, p->value); p->extra = nullptr; p->key.~BSFixedString(); }
+                if (p->extra) { aFunctor(p->key, p->value); p->extra = nullptr; p->key.~BSFixedString(); }
                 p = (Entry*)((uint8_t*)p + 0x18);
             } while (n);
         }
-        if (freeMem) { s->count = 0; s->table = nullptr; }
+        if (abFreeMemory) { s->count = 0; s->table = nullptr; }
     } else { s->count = 0; }
     uint32_t c = s->count; s->f8 = c; s->fc = c;
 }
@@ -592,11 +592,11 @@ struct BSPathingStreamRead {
     VTable* vtable;
 };
 
-extern "C" bool BSPathingStreamRead_Read_NiPoint3(BSPathingStreamRead* self, uint8_t* out)
+extern "C" bool BSPathingStreamRead_Read_NiPoint3(BSPathingStreamRead* self, uint8_t* arRetVal)
 {
-    self->vtable->func08(self, out);
-    self->vtable->func08(self, out + 4);
-    self->vtable->func08(self, out + 8);
+    self->vtable->func08(self, arRetVal);
+    self->vtable->func08(self, arRetVal + 4);
+    self->vtable->func08(self, arRetVal + 8);
     return true;
 }
 }   // namespace ns_BSPathingStreamRead_Read_NiPoint3
@@ -614,11 +614,11 @@ struct BSPathingStreamRead {
 };
 
 // Read the source's value into `*value` (through a local) and pass its status back.
-void* BSPathingStreamRead::ReadEnum(uint32_t* value)
+void* BSPathingStreamRead::ReadEnum(uint32_t* areRetValue)
 {
-    uint32_t result;
-    void* status = GetValue(&result);
-    *value = result;
+    uint32_t ivalue;
+    void* status = GetValue(&ivalue);
+    *areRetValue = ivalue;
     return status;
 }
 }   // namespace ns_BSPathingStreamRead_ReadEnum_MovementHandlerAgentAnimationDriven
@@ -680,19 +680,19 @@ struct ScatterTable
 };
 
 // Inserts or overwrites the value for a key whose hash is given; moves an entry that sits outside its own chain.
-bool ScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_MovementHandlerAgentAnimationDrive(ScatterEntry* a_entries, unsigned int a_hash, const BSFixedString& a_key, void* const& a_value)
+bool ScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_MovementHandlerAgentAnimationDrive(ScatterEntry* a_entries, unsigned int auiHashValue, const BSFixedString& aKey, void* const& aValue)
 {
 	bool inserted = false;
 	if (a_entries) {
-		ScatterEntry* entry = &a_entries[a_hash & (m_size - 1)];
+		ScatterEntry* entry = &a_entries[auiHashValue & (m_size - 1)];
 		if (!entry->m_next) {
-			new (entry) ScatterEntry(a_key, a_value, m_eolPtr);
+			new (entry) ScatterEntry(aKey, aValue, m_eolPtr);
 			--m_free;
 			inserted = true;
 		} else {
-			ScatterEntry* found = Find(entry, a_key);
+			ScatterEntry* found = Find(entry, aKey);
 			if (found) {
-				found->m_value = a_value;
+				found->m_value = aValue;
 				inserted = true;
 			} else {
 				ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_MovementAgent(a_entries);
@@ -701,7 +701,7 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedStri
 					BSCRC32_GenerateCRC_uint64(&hash, (unsigned long long)entry->m_key.m_data, 0);
 					ScatterEntry* home = &a_entries[hash & (m_size - 1)];
 					if (entry == home) {
-						BSTScatterTableKernel_ConstructEntry_MovementAgent(freeEntry, entry->m_next, a_key, a_value);
+						BSTScatterTableKernel_ConstructEntry_MovementAgent(freeEntry, entry->m_next, aKey, aValue);
 						entry->m_next = freeEntry;
 					} else {
 						ScatterEntry* prev = home;
@@ -710,7 +710,7 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedStri
 						}
 						memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
 						prev->m_next = freeEntry;
-						BSTScatterTableKernel_ConstructEntry_MovementAgent(entry, m_eolPtr, a_key, a_value);
+						BSTScatterTableKernel_ConstructEntry_MovementAgent(entry, m_eolPtr, aKey, aValue);
 					}
 					inserted = true;
 				}
@@ -786,11 +786,11 @@ void BSTScatterTableBase_SetAtImpl_MovementAgent(void* creators, const BSFixedSt
 // src: RTTI AutoRegisterCreator<MovementHandlerAgentAnimationDriven, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>
 // (constructor): the AutoRegisterFactory base registers the creator under its key with the MovementAgent
 // factory manager, then the derived vtable is installed.
-const void** AutoRegisterCreator_MovementHandlerAgentAnimationDriven(const void** creator, const BSFixedString& key)
+const void** AutoRegisterCreator_MovementHandlerAgentAnimationDriven(const void** creator, const BSFixedString& arIdentifier)
 {
     *creator = &AutoRegisterFactory_vftable_MovementHandlerAgentAnimationDriven;
     const void* self = creator;
-    BSTScatterTableBase_SetAtImpl_MovementAgent(static_cast<char*>(BSTSingletonImplicit_QInstance_MovementAgent()) + 8, key, &self);
+    BSTScatterTableBase_SetAtImpl_MovementAgent(static_cast<char*>(BSTSingletonImplicit_QInstance_MovementAgent()) + 8, arIdentifier, &self);
     *creator = &AutoRegisterCreator_vftable_MovementHandlerAgentAnimationDriven;
     return creator;
 }
@@ -808,11 +808,11 @@ void BSTScatterTableBase_SetAtImpl_MovementAgent(void* creators, const BSFixedSt
 
 // src: RTTI AutoRegisterFactory<BSTDerivedCreator<MovementHandlerAgentAnimationDriven, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>
 // (constructor): registers the creator under its key with the MovementAgent factory manager.
-const void** AutoRegisterFactory_MovementHandlerAgentAnimationDriven(const void** creator, const BSFixedString& key)
+const void** AutoRegisterFactory_MovementHandlerAgentAnimationDriven(const void** creator, const BSFixedString& aIdentifier)
 {
     *creator = &AutoRegisterFactory_vftable_MovementHandlerAgentAnimationDriven;
     const void* self = creator;
-    BSTScatterTableBase_SetAtImpl_MovementAgent(static_cast<char*>(BSTSingletonImplicit_QInstance_MovementAgent()) + 8, key, &self);
+    BSTScatterTableBase_SetAtImpl_MovementAgent(static_cast<char*>(BSTSingletonImplicit_QInstance_MovementAgent()) + 8, aIdentifier, &self);
     return creator;
 }
 }   // namespace ns_AutoRegisterFactory_ctor_MovementHandlerAgentAnimationDriven
@@ -829,14 +829,14 @@ void MovementAgent_RegisterSaveType(bool flag, void* manager);
 
 // Constructs the creator: registers it with the factory manager
 // under the factory vtable, then switches to the creator's own vtable and finishes the registration.
-CreatorObject* AutoRegisterMovementAgentCreator_ctor_MovementHandlerAgentAnimationDriven(CreatorObject* object, void* manager, bool flag)
+CreatorObject* AutoRegisterMovementAgentCreator_ctor_MovementHandlerAgentAnimationDriven(CreatorObject* object, void* arIdentifier, bool aucSaveType)
 {
     object->vtable = &AutoRegisterFactory_vftable_MovementHandlerAgentAnimationDriven;
     CreatorObject* self = object;
     FactoryBase* base = BSTSingletonImplicit_QInstance_MovementAgent(object);
-    BSTScatterTableBase_SetAtImpl_MovementAgent(&base->field_08, manager, &self);
+    BSTScatterTableBase_SetAtImpl_MovementAgent(&base->field_08, arIdentifier, &self);
     object->vtable = &AutoRegisterMovementAgentCreator_vftable_MovementHandlerAgentAnimationDriven;
-    MovementAgent_RegisterSaveType(flag, manager);
+    MovementAgent_RegisterSaveType(aucSaveType, arIdentifier);
     return object;
 }
 }   // namespace ns_AutoRegisterMovementAgentCreator_ctor_MovementHandlerAgentAnimationDriven
@@ -845,10 +845,10 @@ CreatorObject* AutoRegisterMovementAgentCreator_ctor_MovementHandlerAgentAnimati
 namespace ns_BSTScatterTableDefaultKVStorage_ctor_MovementAgent {
 void BSFixedString_ctor_2(void*, void*, void*);
 
-void* BSTScatterTableDefaultKVStorage_ctor_MovementAgent(void* apArg1, void* apArg2, void* apArg3)
+void* BSTScatterTableDefaultKVStorage_ctor_MovementAgent(void* apArg1, void* aKey, void* aValue)
 {
-    BSFixedString_ctor_2(apArg1, apArg2, apArg3);
-    *(void**)((uint8_t*)apArg1 + 8) = *(void**)(apArg3);
+    BSFixedString_ctor_2(apArg1, aKey, aValue);
+    *(void**)((uint8_t*)apArg1 + 8) = *(void**)(aValue);
     return apArg1;
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_ctor_MovementAgent
@@ -1414,13 +1414,13 @@ namespace ns_BSTScatterTableKernel_ConstructEntry_MovementAgent {
 void BSFixedString_ctor_2(ChainTarget* target, void* key);
 
 // Stores the key, links the target and copies the value the caller points at.
-void BSTScatterTableKernel_ConstructEntry_MovementAgent(ChainTarget* target, void* payload, void* key, void** link)
+void BSTScatterTableKernel_ConstructEntry_MovementAgent(ChainTarget* apEntry, void* apNext, void* aKey, void** aValue)
 {
-    if (target == 0)
+    if (apEntry == 0)
         return;
-    BSFixedString_ctor_2(target, key);
-    target->unk08 = *link;
-    target->unk10 = payload;
+    BSFixedString_ctor_2(apEntry, aKey);
+    apEntry->unk08 = *aValue;
+    apEntry->unk10 = apNext;
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_MovementAgent
 
@@ -1486,15 +1486,15 @@ struct BSFixedStringIBSTCreatorMovementAgentEntryKernel {
 };
 
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-BSFixedStringIBSTCreatorMovementAgentEntry* BSFixedStringIBSTCreatorMovementAgentEntryKernel::BSTScatterTableKernel_GetNewEntry_MovementAgent(BSFixedStringIBSTCreatorMovementAgentEntry* entries)
+BSFixedStringIBSTCreatorMovementAgentEntry* BSFixedStringIBSTCreatorMovementAgentEntryKernel::BSTScatterTableKernel_GetNewEntry_MovementAgent(BSFixedStringIBSTCreatorMovementAgentEntry* apTable)
 {
     BSFixedStringIBSTCreatorMovementAgentEntry* entry = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
-            if (!entries[freeIndex].next) {
-                entry = &entries[freeIndex];
+            if (!apTable[freeIndex].next) {
+                entry = &apTable[freeIndex];
             }
         } while (!entry);
         --freeCount;
@@ -1517,21 +1517,21 @@ struct MovementVector {
     void MakeVector(Vector3* vector);
 };
 
-void MovementVector::MakeVector(Vector3* vector)
+void MovementVector::MakeVector(Vector3* arRetVector)
 {
     if (!(0.0f >= fSpeed))
     {
         MovementUtils_ComputeDirectionFromEulerAngles();
         float s = fSpeed;
-        vector->x *= s;
-        vector->y *= s;
-        vector->z *= s;
+        arRetVector->x *= s;
+        arRetVector->y *= s;
+        arRetVector->z *= s;
     }
     else
     {
-        vector->x = NiPoint3_ZERO;
-        vector->y = NiPoint3_ZERO_y;
-        vector->z = NiPoint3_ZERO_z;
+        arRetVector->x = NiPoint3_ZERO;
+        arRetVector->y = NiPoint3_ZERO_y;
+        arRetVector->z = NiPoint3_ZERO_z;
     }
 }
 }   // namespace ns_MovementVector_MakeVector
@@ -1651,11 +1651,11 @@ struct BSPathingStreamRead {
     VTable* vtable;
 };
 
-extern "C" bool BSPathingStream_Trait_NiPoint3_Read(BSPathingStreamRead* self, uint8_t* out)
+extern "C" bool BSPathingStream_Trait_NiPoint3_Read(BSPathingStreamRead* arStream, uint8_t* arRetVal)
 {
-    self->vtable->func08(self, out);
-    self->vtable->func08(self, out + 4);
-    self->vtable->func08(self, out + 8);
+    arStream->vtable->func08(arStream, arRetVal);
+    arStream->vtable->func08(arStream, arRetVal + 4);
+    arStream->vtable->func08(arStream, arRetVal + 8);
     return true;
 }
 }   // namespace ns_BSPathingStream_Trait_NiPoint3_Read
@@ -1679,9 +1679,9 @@ struct Holder {
 void BSTScatterTableBase_SetAtImpl_MovementAgent(Member* member, Arg* first, Arg** second);
 
 // Hands both arguments to the member; always succeeds.
-bool Holder::BSTFactoryManager_RegisterFactory_MovementAgent(Arg* first, Arg* second)
+bool Holder::BSTFactoryManager_RegisterFactory_MovementAgent(Arg* arName, Arg* apFactory)
 {
-    BSTScatterTableBase_SetAtImpl_MovementAgent(&member, first, &second);
+    BSTScatterTableBase_SetAtImpl_MovementAgent(&member, arName, &apFactory);
     return true;
 }
 }   // namespace ns_BSTFactoryManager_RegisterFactory_MovementAgent
@@ -1731,13 +1731,13 @@ namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBS
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_MovementAgent(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_MovementHandlerAgentAnimationDrive_2(HashTable* table, HashEntry* entries, uint32_t hash, const HashEntry* entry)
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_MovementHandlerAgentAnimationDrive_2(HashTable* table, HashEntry* entries, uint32_t auiHashValue, const HashEntry* apEntry)
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
+        HashEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
         if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), entry, sizeof(*entry));
+            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
             bucket->next = table->chainEnd;
             --table->freeCount;
         } else {
@@ -1746,7 +1746,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator
             BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
             HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), entry, sizeof(*entry));
+                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
                 freeEntry->next = bucket->next;
                 bucket->next = freeEntry;
             } else {
@@ -1754,7 +1754,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator
                     home = home->next;
                 memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
                 home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), entry, sizeof(*entry));
+                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
                 bucket->next = table->chainEnd;
             }
         }
@@ -1780,17 +1780,17 @@ extern "C" bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_
 extern "C" void BSTScatterTableBase_Rehash_MovementAgent(void* table);
 
 // src: PC_PDB_2019 0x140282840
-void BSTScatterTableBase_282840_SetAtImpl(BSTScatterTableBase_282840* table, const BSFixedString* key,
-                                          IBSTCreator const* const* value)
+void BSTScatterTableBase_282840_SetAtImpl(BSTScatterTableBase_282840* table, const BSFixedString* aKey,
+                                          IBSTCreator const* const* aValue)
 {
     unsigned int hashOut;
-    BSCRC32_GenerateCRC_uint64(&hashOut, *(const void**)key, 0);
+    BSCRC32_GenerateCRC_uint64(&hashOut, *(const void**)aKey, 0);
     unsigned int hash = hashOut;
     NoOpPreviousValueFunctor functor;
-    if (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_MovementHandlerAgentAnimationDrive(table, table->entries, hash, key, value, &functor)) {
+    if (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_MovementHandlerAgentAnimationDrive(table, table->entries, hash, aKey, aValue, &functor)) {
         do {
             BSTScatterTableBase_Rehash_MovementAgent(table);
-        } while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_MovementHandlerAgentAnimationDrive(table, table->entries, hash, key, value, &functor));
+        } while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_MovementHandlerAgentAnimationDrive(table, table->entries, hash, aKey, aValue, &functor));
     }
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_MovementHandlerAgentAnimationDri_2

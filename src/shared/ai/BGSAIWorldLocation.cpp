@@ -134,20 +134,20 @@ public:
 
 // src: RTTI, BGSAIWorldLocation virtual function slot 3 (comparison of two
 // world locations through their world references).
-bool BGSAIWorldLocation::IsInSameSpaceAs(BGSAIWorldLocation* other)
+bool BGSAIWorldLocation::IsInSameSpaceAs(BGSAIWorldLocation* apThatRef)
 {
     WorldRef* mine = GetWorldRef();
     if (mine != nullptr && (mine->flags40 & 1) == 0)
         mine = nullptr;
 
-    WorldRef* theirs = other->worldRefB8;
+    WorldRef* theirs = apThatRef->worldRefB8;
     if (theirs != nullptr && (theirs->flags40 & 1) == 0)
         theirs = nullptr;
 
     if (theirs != nullptr || mine != nullptr)
         return theirs == mine ? true : false;
 
-    return TESObjectREFR_GetWorldSpace(other) == GetWorldArea() ? true : false;
+    return TESObjectREFR_GetWorldSpace(apThatRef) == GetWorldArea() ? true : false;
 }
 }   // namespace ns_BGSAIWorldLocation_IsInSameSpaceAs
 
@@ -503,9 +503,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool BGSAIWorldLocation_lambda_b3cfaebd_operator_call(HandleOwner* owner, void** handle)
+bool BGSAIWorldLocation_lambda_b3cfaebd_operator_call(HandleOwner* owner, void** aHandle)
 {
-    void* entry = *handle;
+    void* entry = *aHandle;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_BSAnimationDBData((char*)BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, entry, owner->key);
@@ -528,9 +528,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, void* entry, uint32_t key);
 
 // Drops the handle the pointer to pointer holds, when it is set.
-bool BGSAIWorldLocation_lambda_3d36114f_operator_call(HandleHolder* owner, void** handle)
+bool BGSAIWorldLocation_lambda_3d36114f_operator_call(HandleHolder* owner, void** aHandle)
 {
-    void* entry = *handle;
+    void* entry = *aHandle;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB((char*)BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, entry, owner->key);
@@ -546,10 +546,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSAIWorldLocation_lambda_bf49f881_operator_call(void* context, ManagedObject* const& object)
+bool BGSAIWorldLocation_lambda_bf49f881_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -566,10 +566,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSAIWorldLocation_lambda_bf49f881_helper_func_cdecl(ManagedObject* const& object)
+bool BGSAIWorldLocation_lambda_bf49f881_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -584,9 +584,9 @@ namespace ns_BGSAIWorldLocation_lambda_04fd3e36_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool BGSAIWorldLocation_lambda_04fd3e36_operator_call(void*, void* entry)
+bool BGSAIWorldLocation_lambda_04fd3e36_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSAIWorldLocation_lambda_04fd3e36_operator_call
@@ -622,11 +622,11 @@ namespace ns_BSCRC32_CRC_BSFixedString_BSIntToType {
 void BSCRC32_GenerateCRC_uint64(uint32_t*, uint64_t, uint32_t);
 
 // Scales the value the source points at and returns the result.
-uint32_t BSCRC32_CRC_BSFixedString_BSIntToType(uint64_t* source, uint32_t scale, uint32_t count)
+uint32_t BSCRC32_CRC_BSFixedString_BSIntToType(uint64_t* aData, uint32_t aInitialValue, uint32_t count)
 {
-    uint32_t value;
-    BSCRC32_GenerateCRC_uint64(&value, *source, scale);
-    return value;
+    uint32_t uiCRC;
+    BSCRC32_GenerateCRC_uint64(&uiCRC, *aData, aInitialValue);
+    return uiCRC;
 }
 }   // namespace ns_BSCRC32_CRC_BSFixedString_BSIntToType
 
@@ -648,18 +648,18 @@ struct HashTable
     HashEntry* chainEnd;
 };
 
-bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSAIWorldLocation(const HashTable* table, HashEntry* entries, uint32_t hash,
-                   const void* const* key, void** value)
+bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSAIWorldLocation(const HashTable* table, HashEntry* apTable, uint32_t auiHashValue,
+                   const void* const* aKey, void** aValue)
 {
     HashEntry* match = 0;
-    if (entries)
+    if (apTable)
     {
-        HashEntry* entry = entries + ((table->capacity - 1) & hash);
+        HashEntry* entry = apTable + ((table->capacity - 1) & auiHashValue);
         if (entry && entry->next)
         {
             do
             {
-                if (entry->key == *key)
+                if (entry->key == *aKey)
                 {
                     match = entry;
                     break;
@@ -671,7 +671,7 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator
 
     bool found = match != 0;
     if (found)
-        *value = match->value;
+        *aValue = match->value;
     return found;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSAIWorldLocation
@@ -687,10 +687,10 @@ struct TNode {
     uintptr_t parent;
 };
 
-TNode* BSTIntrusiveRBTree_Iterate_BSStaticTriShapeDB(TNode* self) {
+TNode* BSTIntrusiveRBTree_Iterate_BSStaticTriShapeDB(TNode* apNode) {
     TNode* result = nullptr;
-    if (self) {
-        TNode* node = self->right;
+    if (apNode) {
+        TNode* node = apNode->right;
         if (node) {
             TNode* child = node->left;
             if (child) {
@@ -704,17 +704,17 @@ TNode* BSTIntrusiveRBTree_Iterate_BSStaticTriShapeDB(TNode* self) {
             }
             return node;
         }
-        uintptr_t link = self->parent & ~(uintptr_t)1;
+        uintptr_t link = apNode->parent & ~(uintptr_t)1;
         if (link) {
             node = (TNode*)link;
             do {
                 if (result) {
                     break;
                 }
-                if (node->left == self) {
+                if (node->left == apNode) {
                     result = node;
                 } else {
-                    self = node;
+                    apNode = node;
                     node = (TNode*)(node->parent & ~(uintptr_t)1);
                 }
             } while (node);
@@ -735,10 +735,10 @@ struct TNode {
     uintptr_t parent;
 };
 
-TNode* BSTIntrusiveRBTree_Iterate_BSAnimationDBData(TNode* self) {
+TNode* BSTIntrusiveRBTree_Iterate_BSAnimationDBData(TNode* apNode) {
     TNode* result = nullptr;
-    if (self) {
-        TNode* node = self->right;
+    if (apNode) {
+        TNode* node = apNode->right;
         if (node) {
             TNode* child = node->left;
             if (child) {
@@ -752,17 +752,17 @@ TNode* BSTIntrusiveRBTree_Iterate_BSAnimationDBData(TNode* self) {
             }
             return node;
         }
-        uintptr_t link = self->parent & ~(uintptr_t)1;
+        uintptr_t link = apNode->parent & ~(uintptr_t)1;
         if (link) {
             node = (TNode*)link;
             do {
                 if (result) {
                     break;
                 }
-                if (node->left == self) {
+                if (node->left == apNode) {
                     result = node;
                 } else {
-                    self = node;
+                    apNode = node;
                     node = (TNode*)(node->parent & ~(uintptr_t)1);
                 }
             } while (node);
@@ -778,7 +778,7 @@ extern "C" void BSFixedString_dtor(void* entry);
 
 typedef void (*EntryCallback)(void* entry, void* value);
 
-void BSTScatterTableBase_KillTable_IAIWorldLocation(void* self, EntryCallback callback, bool reset)
+void BSTScatterTableBase_KillTable_IAIWorldLocation(void* self, EntryCallback aFunctor, bool abFreeMemory)
 {
     uint8_t* object = static_cast<uint8_t*>(self);
     uint8_t*& storage = *reinterpret_cast<uint8_t**>(object + 0x198);
@@ -790,14 +790,14 @@ void BSTScatterTableBase_KillTable_IAIWorldLocation(void* self, EntryCallback ca
             --remaining;
             uint64_t& occupied = *reinterpret_cast<uint64_t*>(entry + 0x10);
             if (occupied != 0) {
-                callback(entry, entry + 0x08);
+                aFunctor(entry, entry + 0x08);
                 occupied = 0;
                 BSFixedString_dtor(entry);
             }
             entry += 0x18;
         }
 
-        if (reset) {
+        if (abFreeMemory) {
             count = 0;
             storage = 0;
         }
@@ -836,34 +836,34 @@ inline void RotateLeft(TreeNode** root, TreeNode* node)
 }
 
 // Rebalances a red-black tree after an erase when the doubly-black node is a left child.
-bool BSTIntrusiveRBTree_RebalanceAfterRemove_BSStaticTriShapeDB_CpuBuffer_16384_LeftRight(TreeNode** root, TreeNode** node, TreeNode** parent)
+bool BSTIntrusiveRBTree_RebalanceAfterRemove_BSStaticTriShapeDB_CpuBuffer_16384_LeftRight(TreeNode** arpTreeRoot, TreeNode** arpChild, TreeNode** arpParent)
 {
     bool done = false;
-    TreeNode* sibling = (*parent)->right;
+    TreeNode* sibling = (*arpParent)->right;
     if (sibling->IsRed()) {
         sibling->SetBlack();
-        (*parent)->SetRed();
-        RotateLeft(root, *parent);
-        sibling = (*parent)->right;
+        (*arpParent)->SetRed();
+        RotateLeft(arpTreeRoot, *arpParent);
+        sibling = (*arpParent)->right;
     }
     TreeNode* outer = sibling->right;
     TreeNode* inner = sibling->left;
     if ((!inner || inner->IsBlack()) && (!outer || outer->IsBlack())) {
         sibling->SetRed();
-        *node = *parent;
-        *parent = (*parent)->GetParent();
+        *arpChild = *arpParent;
+        *arpParent = (*arpParent)->GetParent();
     } else {
         if (!outer || outer->IsBlack()) {
             inner->SetBlack();
             sibling->SetRed();
-            BSTIntrusiveRBTree_Rotate_BSStaticTriShapeDB_CpuBuffer_16384_RightLeft(root, sibling);
-            sibling = (*parent)->right;
+            BSTIntrusiveRBTree_Rotate_BSStaticTriShapeDB_CpuBuffer_16384_RightLeft(arpTreeRoot, sibling);
+            sibling = (*arpParent)->right;
         }
-        sibling->SetColor((*parent)->IsBlack());
-        (*parent)->SetBlack();
+        sibling->SetColor((*arpParent)->IsBlack());
+        (*arpParent)->SetBlack();
         if (sibling->right)
             sibling->right->SetBlack();
-        BSTIntrusiveRBTree_Rotate_BSStaticTriShapeDB_CpuBuffer_16384_LeftRight(root, *parent);
+        BSTIntrusiveRBTree_Rotate_BSStaticTriShapeDB_CpuBuffer_16384_LeftRight(arpTreeRoot, *arpParent);
         done = true;
     }
     return done;
@@ -895,34 +895,34 @@ inline void RotateLeft(TreeNode** root, TreeNode* node)
 }
 
 // Rebalances a red-black tree after an erase when the doubly-black node is a left child.
-bool BSTIntrusiveRBTree_RebalanceAfterRemove_BSAnimationDBData_BShkbHkxDB_1024_LeftRight(TreeNode** root, TreeNode** node, TreeNode** parent)
+bool BSTIntrusiveRBTree_RebalanceAfterRemove_BSAnimationDBData_BShkbHkxDB_1024_LeftRight(TreeNode** arpTreeRoot, TreeNode** arpChild, TreeNode** arpParent)
 {
     bool done = false;
-    TreeNode* sibling = (*parent)->right;
+    TreeNode* sibling = (*arpParent)->right;
     if (sibling->IsRed()) {
         sibling->SetBlack();
-        (*parent)->SetRed();
-        RotateLeft(root, *parent);
-        sibling = (*parent)->right;
+        (*arpParent)->SetRed();
+        RotateLeft(arpTreeRoot, *arpParent);
+        sibling = (*arpParent)->right;
     }
     TreeNode* outer = sibling->right;
     TreeNode* inner = sibling->left;
     if ((!inner || inner->IsBlack()) && (!outer || outer->IsBlack())) {
         sibling->SetRed();
-        *node = *parent;
-        *parent = (*parent)->GetParent();
+        *arpChild = *arpParent;
+        *arpParent = (*arpParent)->GetParent();
     } else {
         if (!outer || outer->IsBlack()) {
             inner->SetBlack();
             sibling->SetRed();
-            BSTIntrusiveRBTree_Rotate_BSAnimationDBData_BShkbHkxDB_1024_RightLeft(root, sibling);
-            sibling = (*parent)->right;
+            BSTIntrusiveRBTree_Rotate_BSAnimationDBData_BShkbHkxDB_1024_RightLeft(arpTreeRoot, sibling);
+            sibling = (*arpParent)->right;
         }
-        sibling->SetColor((*parent)->IsBlack());
-        (*parent)->SetBlack();
+        sibling->SetColor((*arpParent)->IsBlack());
+        (*arpParent)->SetBlack();
         if (sibling->right)
             sibling->right->SetBlack();
-        BSTIntrusiveRBTree_Rotate_BSAnimationDBData_BShkbHkxDB_1024_LeftRight(root, *parent);
+        BSTIntrusiveRBTree_Rotate_BSAnimationDBData_BShkbHkxDB_1024_LeftRight(arpTreeRoot, *arpParent);
         done = true;
     }
     return done;
@@ -954,34 +954,34 @@ inline void RotateRight(TreeNode** root, TreeNode* node)
 }
 
 // Rebalances a red-black tree after an erase when the doubly-black node is a right child.
-bool BSTIntrusiveRBTree_RebalanceAfterRemove_BSStaticTriShapeDB_CpuBuffer_16384_RightLeft(TreeNode** root, TreeNode** node, TreeNode** parent)
+bool BSTIntrusiveRBTree_RebalanceAfterRemove_BSStaticTriShapeDB_CpuBuffer_16384_RightLeft(TreeNode** arpTreeRoot, TreeNode** arpChild, TreeNode** arpParent)
 {
     bool done = false;
-    TreeNode* sibling = (*parent)->left;
+    TreeNode* sibling = (*arpParent)->left;
     if (sibling->IsRed()) {
         sibling->SetBlack();
-        (*parent)->SetRed();
-        RotateRight(root, *parent);
-        sibling = (*parent)->left;
+        (*arpParent)->SetRed();
+        RotateRight(arpTreeRoot, *arpParent);
+        sibling = (*arpParent)->left;
     }
     TreeNode* outer = sibling->left;
     TreeNode* inner = sibling->right;
     if ((!inner || inner->IsBlack()) && (!outer || outer->IsBlack())) {
         sibling->SetRed();
-        *node = *parent;
-        *parent = (*parent)->GetParent();
+        *arpChild = *arpParent;
+        *arpParent = (*arpParent)->GetParent();
     } else {
         if (!outer || outer->IsBlack()) {
             inner->SetBlack();
             sibling->SetRed();
-            BSTIntrusiveRBTree_Rotate_BSStaticTriShapeDB_CpuBuffer_16384_LeftRight(root, sibling);
-            sibling = (*parent)->left;
+            BSTIntrusiveRBTree_Rotate_BSStaticTriShapeDB_CpuBuffer_16384_LeftRight(arpTreeRoot, sibling);
+            sibling = (*arpParent)->left;
         }
-        sibling->SetColor((*parent)->IsBlack());
-        (*parent)->SetBlack();
+        sibling->SetColor((*arpParent)->IsBlack());
+        (*arpParent)->SetBlack();
         if (sibling->left)
             sibling->left->SetBlack();
-        BSTIntrusiveRBTree_Rotate_BSStaticTriShapeDB_CpuBuffer_16384_RightLeft(root, *parent);
+        BSTIntrusiveRBTree_Rotate_BSStaticTriShapeDB_CpuBuffer_16384_RightLeft(arpTreeRoot, *arpParent);
         done = true;
     }
     return done;
@@ -1013,34 +1013,34 @@ inline void RotateRight(TreeNode** root, TreeNode* node)
 }
 
 // Rebalances a red-black tree after an erase when the doubly-black node is a right child.
-bool BSTIntrusiveRBTree_RebalanceAfterRemove_BSAnimationDBData_BShkbHkxDB_1024_RightLeft(TreeNode** root, TreeNode** node, TreeNode** parent)
+bool BSTIntrusiveRBTree_RebalanceAfterRemove_BSAnimationDBData_BShkbHkxDB_1024_RightLeft(TreeNode** arpTreeRoot, TreeNode** arpChild, TreeNode** arpParent)
 {
     bool done = false;
-    TreeNode* sibling = (*parent)->left;
+    TreeNode* sibling = (*arpParent)->left;
     if (sibling->IsRed()) {
         sibling->SetBlack();
-        (*parent)->SetRed();
-        RotateRight(root, *parent);
-        sibling = (*parent)->left;
+        (*arpParent)->SetRed();
+        RotateRight(arpTreeRoot, *arpParent);
+        sibling = (*arpParent)->left;
     }
     TreeNode* outer = sibling->left;
     TreeNode* inner = sibling->right;
     if ((!inner || inner->IsBlack()) && (!outer || outer->IsBlack())) {
         sibling->SetRed();
-        *node = *parent;
-        *parent = (*parent)->GetParent();
+        *arpChild = *arpParent;
+        *arpParent = (*arpParent)->GetParent();
     } else {
         if (!outer || outer->IsBlack()) {
             inner->SetBlack();
             sibling->SetRed();
-            BSTIntrusiveRBTree_Rotate_BSAnimationDBData_BShkbHkxDB_1024_LeftRight(root, sibling);
-            sibling = (*parent)->left;
+            BSTIntrusiveRBTree_Rotate_BSAnimationDBData_BShkbHkxDB_1024_LeftRight(arpTreeRoot, sibling);
+            sibling = (*arpParent)->left;
         }
-        sibling->SetColor((*parent)->IsBlack());
-        (*parent)->SetBlack();
+        sibling->SetColor((*arpParent)->IsBlack());
+        (*arpParent)->SetBlack();
         if (sibling->left)
             sibling->left->SetBlack();
-        BSTIntrusiveRBTree_Rotate_BSAnimationDBData_BShkbHkxDB_1024_RightLeft(root, *parent);
+        BSTIntrusiveRBTree_Rotate_BSAnimationDBData_BShkbHkxDB_1024_RightLeft(arpTreeRoot, *arpParent);
         done = true;
     }
     return done;
@@ -1355,21 +1355,21 @@ struct Tree
     TreeNode* root;
 };
 
-void BSTIntrusiveRBTree_Rotate_BSStaticTriShapeDB_CpuBuffer_16384_LeftRight(Tree* tree, TreeNode* pivot)
+void BSTIntrusiveRBTree_Rotate_BSStaticTriShapeDB_CpuBuffer_16384_LeftRight(Tree* arpTreeRoot, TreeNode* apNode)
 {
-    TreeNode* replacement = pivot->right;
-    TreeNode* parent = pivot->Parent();
+    TreeNode* replacement = apNode->right;
+    TreeNode* parent = apNode->Parent();
     TreeNode* transferred = replacement->left;
 
-    replacement->left = pivot;
-    pivot->SetParent(replacement);
-    pivot->right = transferred;
+    replacement->left = apNode;
+    apNode->SetParent(replacement);
+    apNode->right = transferred;
     if (transferred)
-        transferred->SetParent(pivot);
+        transferred->SetParent(apNode);
 
     if (!parent)
-        tree->root = replacement;
-    else if (parent->left == pivot)
+        arpTreeRoot->root = replacement;
+    else if (parent->left == apNode)
         parent->left = replacement;
     else
         parent->right = replacement;
@@ -1420,28 +1420,28 @@ void RotateTaggedTreeLeft(TaggedTreeNode*& root, TaggedTreeNode* node)
 // @f4 0x140002330
 namespace ns_BSTIntrusiveRBTree_Rotate_BSStaticTriShapeDB_CpuBuffer_16384_RightLeft {
 
-void RotateRight(TreeNode** root, TreeNode* node) // src: right rotation with a tagged parent pointer
+void RotateRight(TreeNode** arpTreeRoot, TreeNode* apNode) // src: right rotation with a tagged parent pointer
 {
-    TreeNode* pivot = node->left;
-    uintptr_t parent = node->parentAndColor;
+    TreeNode* pivot = apNode->left;
+    uintptr_t parent = apNode->parentAndColor;
     TreeNode* middle = pivot->right;
 
-    pivot->right = node;
-    node->parentAndColor &= 1;
-    node->parentAndColor |= reinterpret_cast<uintptr_t>(pivot);
+    pivot->right = apNode;
+    apNode->parentAndColor &= 1;
+    apNode->parentAndColor |= reinterpret_cast<uintptr_t>(pivot);
     parent &= ~uintptr_t(1);
-    node->left = middle;
+    apNode->left = middle;
 
     if (middle) {
         middle->parentAndColor &= 1;
-        middle->parentAndColor |= reinterpret_cast<uintptr_t>(node);
+        middle->parentAndColor |= reinterpret_cast<uintptr_t>(apNode);
     }
 
     if (!parent) {
-        *root = pivot;
+        *arpTreeRoot = pivot;
     } else {
         TreeNode* parentNode = reinterpret_cast<TreeNode*>(parent);
-        if (parentNode->right == node) {
+        if (parentNode->right == apNode) {
             parentNode->right = pivot;
         } else {
             parentNode->left = pivot;
@@ -1457,27 +1457,27 @@ void RotateRight(TreeNode** root, TreeNode* node) // src: right rotation with a 
 namespace ns_BSTIntrusiveRBTree_Rotate_BSAnimationDBData_BShkbHkxDB_1024_RightLeft {
 
 // src: supplied Fallout 4 1.10.163 executable disassembly
-void BSTIntrusiveRBTree_Rotate_BSAnimationDBData_BShkbHkxDB_1024_RightLeft(TreeNode** root, TreeNode* node)
+void BSTIntrusiveRBTree_Rotate_BSAnimationDBData_BShkbHkxDB_1024_RightLeft(TreeNode** arpTreeRoot, TreeNode* apNode)
 {
-    TreeNode* pivot = node->left;
-    uintptr_t parentAndColor = node->parentAndColor;
+    TreeNode* pivot = apNode->left;
+    uintptr_t parentAndColor = apNode->parentAndColor;
     TreeNode* transferred = pivot->right;
 
-    pivot->right = node;
-    node->parentAndColor &= 1;
-    node->parentAndColor |= reinterpret_cast<uintptr_t>(pivot);
+    pivot->right = apNode;
+    apNode->parentAndColor &= 1;
+    apNode->parentAndColor |= reinterpret_cast<uintptr_t>(pivot);
 
     uintptr_t parentBits = parentAndColor & ~uintptr_t(1);
-    node->left = transferred;
+    apNode->left = transferred;
     if (transferred) {
         transferred->parentAndColor &= 1;
-        transferred->parentAndColor |= reinterpret_cast<uintptr_t>(node);
+        transferred->parentAndColor |= reinterpret_cast<uintptr_t>(apNode);
     }
 
     TreeNode* parent = reinterpret_cast<TreeNode*>(parentBits);
     if (!parent) {
-        *root = pivot;
-    } else if (parent->right == node) {
+        *arpTreeRoot = pivot;
+    } else if (parent->right == apNode) {
         parent->right = pivot;
     } else {
         parent->left = pivot;
@@ -1504,12 +1504,12 @@ public:
 void BGSSaveGameBuffer_ExpandBuffer(BGSSaveGameBuffer* writer, uint32_t newCapacity);
 
 // Appends one byte, growing the buffer when it is full.
-void BGSSaveGameBuffer::BGSSaveGameBuffer_SaveSimpleData_bool(uint8_t value)
+void BGSSaveGameBuffer::BGSSaveGameBuffer_SaveSimpleData_bool(uint8_t aData)
 {
     uint32_t newSize = iBufferPosition + 1;
     if (newSize > iBufferSize)
         BGSSaveGameBuffer_ExpandBuffer(this, newSize);
-    Buffer[iBufferPosition] = value;
+    Buffer[iBufferPosition] = aData;
     iBufferPosition = newSize;
 }
 }   // namespace ns_BGSSaveGameBuffer_SaveSimpleData_bool
@@ -1519,12 +1519,12 @@ namespace ns_BSAutoLock_BSNonReentrantSpinLock_BSAutoLockDefaultPolicy_ctor {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
 
 // src: supplied disassembly
-long** AcquireSleepLock(long** guard, long* lock)
+long** AcquireSleepLock(long** guard, long* arLock)
 {
     unsigned int attempts = 0;
-    *guard = lock;
+    *guard = arLock;
 
-    while (_InterlockedCompareExchange(lock, 1, 0) != 0) {
+    while (_InterlockedCompareExchange(arLock, 1, 0) != 0) {
         unsigned long delay;
         if (attempts < 10000) {
             ++attempts;
@@ -1948,11 +1948,11 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool alignmentRequired);
 
 // src: initializes the memory manager and passes the requested byte count to its allocator.
-void* AllocateDefaultAlignedBytes(size_t size)
+void* AllocateDefaultAlignedBytes(size_t aSize)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, aSize, 0, false);
 }
 }   // namespace ns_operator_new
 
@@ -1966,11 +1966,11 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool aligned);
 
 // src: uses the global memory manager's deallocator with the aligned flag clear.
-void FreeDefaultAlignedAllocation(void* allocation)
+void FreeDefaultAlignedAllocation(void* apPtr)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, allocation, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apPtr, false);
 }
 }   // namespace ns_operator_delete_BGSAIWorldLocation
 
@@ -1986,10 +1986,10 @@ struct RefCountedHolder {
 };
 
 // Copy assignment: copies the first member and assigns the counted pointer.
-RefCountedHolder* BShkbHkxDB_DBTraits_ArgsType_operator_assign(RefCountedHolder* self, const RefCountedHolder* rhs)
+RefCountedHolder* BShkbHkxDB_DBTraits_ArgsType_operator_assign(RefCountedHolder* self, const RefCountedHolder* aRhs)
 {
-    self->unk00 = rhs->unk00;
-    BSFixedString_operator_assign(&self->unk08, &rhs->unk08);
+    self->unk00 = aRhs->unk00;
+    BSFixedString_operator_assign(&self->unk08, &aRhs->unk08);
     return self;
 }
 }   // namespace ns_BShkbHkxDB_DBTraits_ArgsType_operator_assign
@@ -2016,14 +2016,14 @@ struct SharedRecord {
 
 // Copy assignment: the POD head is copied field by field and the counted
 // pointer at 0x18 is assigned.
-SharedRecord* BSResource_EntryDBTraits_CArgs_operator_assign_BSStaticTriShapeDB(SharedRecord* self, const SharedRecord* rhs)
+SharedRecord* BSResource_EntryDBTraits_CArgs_operator_assign_BSStaticTriShapeDB(SharedRecord* self, const SharedRecord* arRhs)
 {
-    self->unk00 = rhs->unk00;
-    self->unk08 = rhs->unk08;
-    self->unk0c = rhs->unk0c;
-    self->unk10 = rhs->unk10;
-    self->unk14 = rhs->unk14;
-    BSFixedString_operator_assign((RefPtr*)&self->unk18, (const RefPtr*)&rhs->unk18);
+    self->unk00 = arRhs->unk00;
+    self->unk08 = arRhs->unk08;
+    self->unk0c = arRhs->unk0c;
+    self->unk10 = arRhs->unk10;
+    self->unk14 = arRhs->unk14;
+    BSFixedString_operator_assign((RefPtr*)&self->unk18, (const RefPtr*)&arRhs->unk18);
     return self;
 }
 }   // namespace ns_BSResource_EntryDBTraits_CArgs_operator_assign_BSStaticTriShapeDB
@@ -2046,11 +2046,11 @@ struct RefPair {
 
 // Copy assignment: the leading word is copied and both counted pointers are
 // assigned one after the other.
-RefPair* BSResource_EntryDBTraits_CArgs_operator_assign_BShkbHkxDB(RefPair* self, const RefPair* rhs)
+RefPair* BSResource_EntryDBTraits_CArgs_operator_assign_BShkbHkxDB(RefPair* self, const RefPair* arRhs)
 {
-    self->unk00 = rhs->unk00;
-    BSFixedString_operator_assign((RefPtr*)&self->unk08, (const RefPtr*)&rhs->unk08);
-    BSFixedString_operator_assign((RefPtr*)&self->unk10, (const RefPtr*)&rhs->unk10);
+    self->unk00 = arRhs->unk00;
+    BSFixedString_operator_assign((RefPtr*)&self->unk08, (const RefPtr*)&arRhs->unk08);
+    BSFixedString_operator_assign((RefPtr*)&self->unk10, (const RefPtr*)&arRhs->unk10);
     return self;
 }
 }   // namespace ns_BSResource_EntryDBTraits_CArgs_operator_assign_BShkbHkxDB
@@ -2095,9 +2095,9 @@ struct Range
     const void* second;
 };
 
-bool BSResource_StreamerTraits_StreamRequestKey_operator_lt_BSAnimationDBData(Range** a, Range** b)
+bool BSResource_StreamerTraits_StreamRequestKey_operator_lt_BSAnimationDBData(Range** a, Range** arRhs)
 {
-    Range* y = *b;
+    Range* y = *arRhs;
     Range* x = *a;
     return ((x->second < y->second) & (x->first == y->first)) | (x->first < y->first);
 }
@@ -2111,9 +2111,9 @@ struct Range
     const void* second;
 };
 
-bool BSResource_StreamerTraits_StreamRequestKey_operator_gt_BSStaticTriShapeDB(Range** a, Range** b)
+bool BSResource_StreamerTraits_StreamRequestKey_operator_gt_BSStaticTriShapeDB(Range** a, Range** arRhs)
 {
-    Range* y = *b;
+    Range* y = *arRhs;
     Range* x = *a;
     return ((x->second > y->second) & (x->first == y->first)) | (x->first > y->first);
 }
@@ -2127,9 +2127,9 @@ struct Range
     const void* second;
 };
 
-bool BSResource_StreamerTraits_StreamRequestKey_operator_gt_BSAnimationDBData(Range** a, Range** b)
+bool BSResource_StreamerTraits_StreamRequestKey_operator_gt_BSAnimationDBData(Range** a, Range** arRhs)
 {
-    Range* y = *b;
+    Range* y = *arRhs;
     Range* x = *a;
     return ((x->second > y->second) & (x->first == y->first)) | (x->first > y->first);
 }
@@ -2410,25 +2410,25 @@ void vector_destructor_iterator(void* elements, size_t elementSize, int32_t coun
 namespace ns_BSResource_Streamer_AcquireEntry_BSStaticTriShapeDB {
 extern "C" void BSFixedString_operator_assign(void* destination, const void* source);
 
-void* BSResource_Streamer_AcquireEntry_BSStaticTriShapeDB(uint8_t* base, uint8_t* entry, uint8_t* destination)
+void* BSResource_Streamer_AcquireEntry_BSStaticTriShapeDB(uint8_t* base, uint8_t* apReq, uint8_t* arArgs)
 {
-    void** slot = reinterpret_cast<void**>(entry + 0x38);
+    void** slot = reinterpret_cast<void**>(apReq + 0x38);
     void* value = *slot;
 
-    const uint32_t index = static_cast<uint32_t>(((entry - base) - 0x40000) >> 6);
+    const uint32_t index = static_cast<uint32_t>(((apReq - base) - 0x40000) >> 6);
     const size_t offset = (static_cast<size_t>(index) + 0xe020) << 5;
 
-    *reinterpret_cast<uint64_t*>(destination) =
+    *reinterpret_cast<uint64_t*>(arArgs) =
         *reinterpret_cast<const uint64_t*>(base + offset);
-    *reinterpret_cast<uint32_t*>(destination + 0x08) =
+    *reinterpret_cast<uint32_t*>(arArgs + 0x08) =
         *reinterpret_cast<const uint32_t*>(base + offset + 0x08);
-    *reinterpret_cast<uint32_t*>(destination + 0x0c) =
+    *reinterpret_cast<uint32_t*>(arArgs + 0x0c) =
         *reinterpret_cast<const uint32_t*>(base + offset + 0x0c);
-    *reinterpret_cast<uint32_t*>(destination + 0x10) =
+    *reinterpret_cast<uint32_t*>(arArgs + 0x10) =
         *reinterpret_cast<const uint32_t*>(base + offset + 0x10);
-    destination[0x14] = base[offset + 0x14];
+    arArgs[0x14] = base[offset + 0x14];
 
-    BSFixedString_operator_assign(destination + 0x18, base + 0x18 + offset);
+    BSFixedString_operator_assign(arArgs + 0x18, base + 0x18 + offset);
     *slot = 0;
     return value;
 }
@@ -2438,14 +2438,14 @@ void* BSResource_Streamer_AcquireEntry_BSStaticTriShapeDB(uint8_t* base, uint8_t
 namespace ns_BSResource_Streamer_AcquireEntry_BSAnimationDBData {
 void BSFixedString_operator_assign(void* dst, const void* src);
 
-unsigned __int64 BSResource_Streamer_AcquireEntry_BSAnimationDBData(char* base, char* elem, char* out) {
-    unsigned __int64 old = *(unsigned __int64*)(elem + 0x38);
-    unsigned __int64 idx = (unsigned int)(((elem - base - 0x4000) >> 6));
+unsigned __int64 BSResource_Streamer_AcquireEntry_BSAnimationDBData(char* base, char* apReq, char* arArgs) {
+    unsigned __int64 old = *(unsigned __int64*)(apReq + 0x38);
+    unsigned __int64 idx = (unsigned int)(((apReq - base - 0x4000) >> 6));
     char* rec = base + idx * 24;
-    *(unsigned __int64*)out = *(unsigned __int64*)(rec + 0x1c400);
-    BSFixedString_operator_assign(out + 8, rec + 0x1c408);
-    BSFixedString_operator_assign(out + 0x10, rec + 0x1c410);
-    *(unsigned __int64*)(elem + 0x38) = 0;
+    *(unsigned __int64*)arArgs = *(unsigned __int64*)(rec + 0x1c400);
+    BSFixedString_operator_assign(arArgs + 8, rec + 0x1c408);
+    BSFixedString_operator_assign(arArgs + 0x10, rec + 0x1c410);
+    *(unsigned __int64*)(apReq + 0x38) = 0;
     return old;
 }
 }   // namespace ns_BSResource_Streamer_AcquireEntry_BSAnimationDBData
@@ -2470,7 +2470,7 @@ public:
 struct RingItem;
 
 template <>
-void LockFreeRing<RingItem, 0x8000>::BSTLocklessQueue_PtrMultiProdCons_Add_BSStaticTriShapeDB(RingItem* a_item)
+void LockFreeRing<RingItem, 0x8000>::BSTLocklessQueue_PtrMultiProdCons_Add_BSStaticTriShapeDB(RingItem* apElement)
 {
 	long index = writeIndex;
 	for (;;) {
@@ -2484,7 +2484,7 @@ void LockFreeRing<RingItem, 0x8000>::BSTLocklessQueue_PtrMultiProdCons_Add_BSSta
 			break;
 		index = writeIndex;
 	}
-	slots[index & 0x7FFF] = a_item;
+	slots[index & 0x7FFF] = apElement;
 	long commit = commitIndex;
 	while (slots[commit & 0x7FFF]) {
 		if (commitIndex == writeIndex)
@@ -2591,10 +2591,10 @@ FactoryManager* BSTSingletonImplicit_QInstance_IAIWorldLocation();
 FactoryCreator* BSTFactoryManager_GetFactory_IAIWorldLocation(FactoryManager* manager, const BSFixedString& name);
 
 // src: reasoned name (singleton creator table lookup by name, then the creator's Create slot)
-void* CreateByName(const BSFixedString& name)
+void* CreateByName(const BSFixedString& arIdentifier)
 {
     void* result = 0;
-    FactoryCreator* creator = BSTFactoryManager_GetFactory_IAIWorldLocation(BSTSingletonImplicit_QInstance_IAIWorldLocation(), name);
+    FactoryCreator* creator = BSTFactoryManager_GetFactory_IAIWorldLocation(BSTSingletonImplicit_QInstance_IAIWorldLocation(), arIdentifier);
     if (creator)
         result = creator->Create();
     return result;
@@ -2608,9 +2608,9 @@ class MemoryManager;
 void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool aligned);
 
 // src: Reasoned from MemoryManager::Deallocate and its callers.
-void FreeUnalignedMemory(MemoryManager* manager, void* allocation)
+void FreeUnalignedMemory(MemoryManager* manager, void* apMem)
 {
-    MemoryManager_Deallocate(manager, allocation, false);
+    MemoryManager_Deallocate(manager, apMem, false);
 }
 }   // namespace ns_MemoryManager_Deallocate_BGSAIWorldLocation
 
@@ -2656,17 +2656,17 @@ void MemoryManager_UpdateInitState(void* allocator, int* lockState);
 void MemoryManager_Deallocate(void* allocator, void* object, bool aligned);
 
 // Runs the finaliser and hands the block to the default allocator.
-void BSResource_REntryCache_Destroy_BSStaticTriShapeDB(void* unused, void* object)
+void BSResource_REntryCache_Destroy_BSStaticTriShapeDB(void* unused, void* apEntry)
 {
-    if (object == nullptr)
+    if (apEntry == nullptr)
         return;
 
-    BSResource_EntryBase_dtor(object);
+    BSResource_EntryBase_dtor(apEntry);
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apEntry, false);
 }
 }   // namespace ns_BSResource_REntryCache_Destroy_BSStaticTriShapeDB
 
@@ -2683,14 +2683,14 @@ void BSResource_EntryBase_dtor(OwnedEntry* entry);
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
-void BSResource_REntryCache_Destroy_BGSTerrainVisibilityData(EntryOwner* owner, OwnedEntry* entry)
+void BSResource_REntryCache_Destroy_BGSTerrainVisibilityData(EntryOwner* owner, OwnedEntry* apEntry)
 {
-    if (entry)
+    if (apEntry)
     {
-        BSResource_EntryBase_dtor(entry);
+        BSResource_EntryBase_dtor(apEntry);
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, entry, false);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apEntry, false);
     }
 }
 }   // namespace ns_BSResource_REntryCache_Destroy_BGSTerrainVisibilityData
@@ -2706,17 +2706,17 @@ void MemoryManager_UpdateInitState(void* allocator, int* lockState);
 void MemoryManager_Deallocate(void* allocator, void* object, bool aligned);
 
 // Runs the finaliser and hands the block to the default allocator.
-void BSResource_REntryCache_Destroy_BSAnimationDBData(void* unused, void* object)
+void BSResource_REntryCache_Destroy_BSAnimationDBData(void* unused, void* apEntry)
 {
-    if (object == nullptr)
+    if (apEntry == nullptr)
         return;
 
-    BSResource_EntryBase_dtor(object);
+    BSResource_EntryBase_dtor(apEntry);
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apEntry, false);
 }
 }   // namespace ns_BSResource_REntryCache_Destroy_BSAnimationDBData
 
@@ -2767,9 +2767,9 @@ void* BSResource_Streamer_PopMatchingEntry_BSStaticTriShapeDB(uint8_t* arena, Pe
 void BSResource_EntryDBBase_LoadEntryFromQueue_BSStaticTriShapeDB(uint8_t* arena, PendingHandleWord* object, LookupFound* found, bool flag);
 
 // Moves the handle out of its pending state; non-zero when it ends up free.
-uint32_t BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(uint8_t* arena, PendingHandleWord** slot)
+uint32_t BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(uint8_t* arena, PendingHandleWord** arHandle)
 {
-    PendingHandleWord* object = *slot;
+    PendingHandleWord* object = *arHandle;
     uint32_t result = 0;
 
     uint32_t state = object->state0c & 0x70000000;
@@ -2778,7 +2778,7 @@ uint32_t BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(uint8_t* arena, Pe
         uint8_t* handleArena = arena + 0x100;
 
         LookupScratch scratch;
-        BSFixedString_ctor((LookupText*)&scratch.text, (const char*)slot);
+        BSFixedString_ctor((LookupText*)&scratch.text, (const char*)arHandle);
 
         if (BSResource_Streamer_PopMatchingEntry_BSStaticTriShapeDB(handleArena + 0x100, object, &scratch.found) != nullptr)
             BSResource_EntryDBBase_LoadEntryFromQueue_BSStaticTriShapeDB(handleArena, object, &scratch.found, false);
@@ -2808,9 +2808,9 @@ struct HandleStateWord
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* arena, HandleStateWord* object);
 
 // Moves the handle out of its pending state; non-zero when it ends up free.
-uint32_t BSResource_EntryDB_BShkbHkxDB_DBTraits_Force(uint8_t* arena, HandleStateWord** slot)
+uint32_t BSResource_EntryDB_BShkbHkxDB_DBTraits_Force(uint8_t* arena, HandleStateWord** arHandle)
 {
-    HandleStateWord* object = *slot;
+    HandleStateWord* object = *arHandle;
     uint32_t result = 0;
 
     uint32_t state = object->state0c & 0x70000000;
@@ -2838,24 +2838,24 @@ void BSResource_EntryDBBase_LoadEntryFromQueue_BShkbHkxDB(void* self, const void
 void BSFixedString_dtor(uint64_t* state);
 }
 
-void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* self, const void* key)
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* self, const void* apEntry)
 {
     struct {
         void* result;
         uint64_t contextState;
         uint64_t state;
-    } locals;
+    } cargs;
 
-    locals.result = 0;
-    BSFixedString_ctor_2(&locals.contextState, BShkbHkxDBUtils_QhkxDBDataName());
-    BSFixedString_ctor(&locals.state);
+    cargs.result = 0;
+    BSFixedString_ctor_2(&cargs.contextState, BShkbHkxDBUtils_QhkxDBDataName());
+    BSFixedString_ctor(&cargs.state);
 
-    if (BSResource_Streamer_PopMatchingEntry_BSAnimationDBData(static_cast<uint8_t*>(self) + 0x100, key, &locals.result)) {
-        BSResource_EntryDBBase_LoadEntryFromQueue_BShkbHkxDB(self, key, &locals.result, 0);
+    if (BSResource_Streamer_PopMatchingEntry_BSAnimationDBData(static_cast<uint8_t*>(self) + 0x100, apEntry, &cargs.result)) {
+        BSResource_EntryDBBase_LoadEntryFromQueue_BShkbHkxDB(self, apEntry, &cargs.result, 0);
     }
 
-    BSFixedString_dtor(&locals.state);
-    BSFixedString_dtor(&locals.contextState);
+    BSFixedString_dtor(&cargs.state);
+    BSFixedString_dtor(&cargs.contextState);
 }
 }   // namespace ns_BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB
 
@@ -2870,15 +2870,15 @@ struct HashTable {
 };
 
 // Walks the bucket chain selected by the hash and returns the entry whose key matches.
-HashEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSAIWorldLocation_2(HashTable* table, HashEntry* buckets, uint32_t hash, uint64_t* key)
+HashEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSAIWorldLocation_2(HashTable* table, HashEntry* apTable, uint32_t aHashValue, uint64_t* aKey)
 {
     HashEntry* found = 0;
-    if (buckets != 0) {
-        HashEntry* entry = &buckets[(table->bucketCount - 1) & hash];
+    if (apTable != 0) {
+        HashEntry* entry = &apTable[(table->bucketCount - 1) & aHashValue];
         if (entry != 0 && entry->next != 0) {
             HashEntry* node = entry;
             do {
-                if (node->key == *key) {
+                if (node->key == *aKey) {
                     found = node;
                     break;
                 }
@@ -2909,17 +2909,17 @@ struct HashTable140 {
     HashEntry140* buckets;
 };
 
-bool FUN_140(HashTable140* table, const uint64_t* key, uint64_t* value)
+bool FUN_140(HashTable140* table, const uint64_t* aKey, uint64_t* aValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
 
     HashEntry140* buckets = table->buckets;
     HashEntry140* match = 0;
     if (buckets) {
         HashEntry140* entry = buckets + ((table->capacity - 1) & hash);
         if (entry && entry->next) {
-            const uint64_t searchKey = *key;
+            const uint64_t searchKey = *aKey;
             do {
                 if (entry->key == searchKey) {
                     match = entry;
@@ -2932,7 +2932,7 @@ bool FUN_140(HashTable140* table, const uint64_t* key, uint64_t* value)
 
     const bool found = match != 0;
     if (found)
-        *value = match->value;
+        *aValue = match->value;
     return found;
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_IAIWorldLocation
@@ -2975,10 +2975,10 @@ struct Owner {
 };
 
 // src: reasoned name (hash-table find returning the mapped value, or 0)
-void* ScatterTableFindValue(Owner* table, const uint64_t& key)
+void* ScatterTableFindValue(Owner* table, const uint64_t& arName)
 {
     void* value = 0;
-    Entry* e = table->table.find(key);
+    Entry* e = table->table.find(arName);
     if (e)
         value = e->value;
     return value;
@@ -2991,10 +2991,10 @@ namespace ns_BSTScatterTableDefaultHashPolicy_BSFixedString_Hash_BGSAIWorldLocat
 void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t value, uint32_t seed);
 
 // Hashes the value the caller points at, starting from a zero seed.
-uint32_t BSTScatterTableDefaultHashPolicy_BSFixedString_Hash_BGSAIWorldLocation(void* unused, const uint64_t* value)
+uint32_t BSTScatterTableDefaultHashPolicy_BSFixedString_Hash_BGSAIWorldLocation(void* unused, const uint64_t* aKey)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *value, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
     return hash;
 }
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_BSFixedString_Hash_BGSAIWorldLocation
@@ -3492,7 +3492,7 @@ void BSResource_Streamer_ReleaseRequestList_BSStaticTriShapeDB(Store* store, Sto
 // Flushes the pending entries into the buckets, then retires the one entry that
 // belongs to the given handle and hands it, with everything the flush could not
 // place, to the release pass.
-uint64_t BSResource_Streamer_PopMatchingEntry_BSStaticTriShapeDB(Store* store, uint64_t handle, void* out)
+uint64_t BSResource_Streamer_PopMatchingEntry_BSStaticTriShapeDB(Store* store, uint64_t apEntry, void* arArgsResult)
 {
     uint64_t key = 0;
     StoreEntry* released = 0;
@@ -3514,10 +3514,10 @@ uint64_t BSResource_Streamer_PopMatchingEntry_BSStaticTriShapeDB(Store* store, u
     }
     _mm_mfence();
 
-    StoreEntry* entry = BSResource_Streamer_TableFind_BSStaticTriShapeDB(store, handle);
+    StoreEntry* entry = BSResource_Streamer_TableFind_BSStaticTriShapeDB(store, apEntry);
     if (entry)
     {
-        key = BSResource_Streamer_AcquireEntry_BSStaticTriShapeDB(store, entry, out);
+        key = BSResource_Streamer_AcquireEntry_BSStaticTriShapeDB(store, entry, arArgsResult);
         if (entry == store->reserved)
             store->reserved = BSTIntrusiveRBTree_Iterate_BSStaticTriShapeDB(entry);
         BSTIntrusiveRBTree_Remove_BSStaticTriShapeDB(entry);
@@ -3582,11 +3582,11 @@ private:
     uint32_t count;        // 0x224a0
 };
 
-uint64_t PoolMap::Remove(uint64_t key, PoolValue* value)
+uint64_t PoolMap::Remove(uint64_t apEntry, PoolValue* arArgsResult)
 {
     uint64_t result = 0;
-    PoolNode* removed = NULL;
-    BSResource_Streamer_ConsumeToSchedule_BSAnimationDBData(this, &removed);
+    PoolNode* pdead = NULL;
+    BSResource_Streamer_ConsumeToSchedule_BSAnimationDBData(this, &pdead);
 
     BSSpinLock* lock = &this->lock;
     uint32_t spin = 0;
@@ -3602,9 +3602,9 @@ uint64_t PoolMap::Remove(uint64_t key, PoolValue* value)
     }
     _mm_mfence();
 
-    PoolNode* node = BSResource_Streamer_TableFind_BSAnimationDBData(this, key);
+    PoolNode* node = BSResource_Streamer_TableFind_BSAnimationDBData(this, apEntry);
     if (node) {
-        result = BSResource_Streamer_AcquireEntry_BSAnimationDBData(this, node, value);
+        result = BSResource_Streamer_AcquireEntry_BSAnimationDBData(this, node, arArgsResult);
         if (node == root)
             root = BSTIntrusiveRBTree_Iterate_BSAnimationDBData(node);
         BSTIntrusiveRBTree_Remove_BSAnimationDBData(node);
@@ -3612,10 +3612,10 @@ uint64_t PoolMap::Remove(uint64_t key, PoolValue* value)
         // The index leaves a tombstone behind, the entry goes back through the pending list.
         PoolNode*& tombstone = sentinel;
         *node->bucket = tombstone;
-        PoolNode* old = removed;
+        PoolNode* old = pdead;
         node->bucket = NULL;
         --count;
-        removed = node;
+        pdead = node;
         node->right = old;
     }
 
@@ -3625,7 +3625,7 @@ uint64_t PoolMap::Remove(uint64_t key, PoolValue* value)
         _InterlockedExchange((long*)&lock->owningThread, 0);
     }
 
-    BSResource_Streamer_ReleaseRequestList_BSAnimationDBData(this, &removed);
+    BSResource_Streamer_ReleaseRequestList_BSAnimationDBData(this, &pdead);
     return result;
 }
 }   // namespace ns_BSResource_Streamer_PopMatchingEntry_BSAnimationDBData
@@ -3649,9 +3649,9 @@ struct LinkQueue {
     LinkNode** tail;        // +0x10 slot the next node is linked into
 };
 
-void BSResource_EntryQueue_Push_BSStaticTriShapeDB(LinkQueue* queue, LinkNode* node)
+void BSResource_EntryQueue_Push_BSStaticTriShapeDB(LinkQueue* queue, LinkNode* apEntry)
 {
-    if (!node) return;
+    if (!apEntry) return;
 
     unsigned long count = 0;
     while (_InterlockedCompareExchange((long*)&queue->lock.owningThread, 1, 0) != 0) {
@@ -3664,8 +3664,8 @@ void BSResource_EntryQueue_Push_BSStaticTriShapeDB(LinkQueue* queue, LinkNode* n
     }
 
     _mm_mfence();
-    *queue->tail = node;
-    queue->tail = &node->next;
+    *queue->tail = apEntry;
+    queue->tail = &apEntry->next;
     _mm_mfence();
 
     _InterlockedExchange((long*)&queue->lock.owningThread, 0);
@@ -3691,9 +3691,9 @@ struct LinkQueue {
     LinkNode** tail;        // +0x10 slot the next node is linked into
 };
 
-void BSResource_EntryQueue_Push_BGSTerrainVisibilityData(LinkQueue* queue, LinkNode* node)
+void BSResource_EntryQueue_Push_BGSTerrainVisibilityData(LinkQueue* queue, LinkNode* apEntry)
 {
-    if (!node) return;
+    if (!apEntry) return;
 
     unsigned long count = 0;
     while (_InterlockedCompareExchange((long*)&queue->lock.owningThread, 1, 0) != 0) {
@@ -3706,8 +3706,8 @@ void BSResource_EntryQueue_Push_BGSTerrainVisibilityData(LinkQueue* queue, LinkN
     }
 
     _mm_mfence();
-    *queue->tail = node;
-    queue->tail = &node->next;
+    *queue->tail = apEntry;
+    queue->tail = &apEntry->next;
     _mm_mfence();
 
     _InterlockedExchange((long*)&queue->lock.owningThread, 0);
@@ -3733,9 +3733,9 @@ struct LinkQueue {
     LinkNode** tail;        // +0x10 slot the next node is linked into
 };
 
-void BSResource_EntryQueue_Push_BSAnimationDBData(LinkQueue* queue, LinkNode* node)
+void BSResource_EntryQueue_Push_BSAnimationDBData(LinkQueue* queue, LinkNode* apEntry)
 {
-    if (!node) return;
+    if (!apEntry) return;
 
     unsigned long count = 0;
     while (_InterlockedCompareExchange((long*)&queue->lock.owningThread, 1, 0) != 0) {
@@ -3748,8 +3748,8 @@ void BSResource_EntryQueue_Push_BSAnimationDBData(LinkQueue* queue, LinkNode* no
     }
 
     _mm_mfence();
-    *queue->tail = node;
-    queue->tail = &node->next;
+    *queue->tail = apEntry;
+    queue->tail = &apEntry->next;
     _mm_mfence();
 
     _InterlockedExchange((long*)&queue->lock.owningThread, 0);
@@ -3775,9 +3775,9 @@ struct LinkQueue {
     LinkNode** tail;        // +0x10 slot the next node is linked into
 };
 
-void BSResource_EntryQueue_Push_BSPrecomputedVisibility(LinkQueue* queue, LinkNode* node)
+void BSResource_EntryQueue_Push_BSPrecomputedVisibility(LinkQueue* queue, LinkNode* apEntry)
 {
-    if (!node) return;
+    if (!apEntry) return;
 
     unsigned long count = 0;
     while (_InterlockedCompareExchange((long*)&queue->lock.owningThread, 1, 0) != 0) {
@@ -3790,8 +3790,8 @@ void BSResource_EntryQueue_Push_BSPrecomputedVisibility(LinkQueue* queue, LinkNo
     }
 
     _mm_mfence();
-    *queue->tail = node;
-    queue->tail = &node->next;
+    *queue->tail = apEntry;
+    queue->tail = &apEntry->next;
     _mm_mfence();
 
     _InterlockedExchange((long*)&queue->lock.owningThread, 0);
@@ -3886,14 +3886,14 @@ void BSPrecomputedVisibility_CellVisibilityData_dtor();
 void MemoryManager_UpdateInitState(void* a, void* b);
 void MemoryManager_Deallocate(void* a, void* b, uint64_t c);
 
-void BSTSmartPointerIntrusiveRefCount_Release_BSPrecomputedVisibility(uint32_t* self)
+void BSTSmartPointerIntrusiveRefCount_Release_BSPrecomputedVisibility(uint32_t* apPtr)
 {
-    if (!self) return;
-    if (_InterlockedDecrement(self) != 0) return;
+    if (!apPtr) return;
+    if (_InterlockedDecrement(apPtr) != 0) return;
     BSPrecomputedVisibility_CellVisibilityData_dtor();
     if (MemoryManager_Instance_uiinitFence_address != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer_address, &MemoryManager_Instance_uiinitFence_address);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer_address, self, 0);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer_address, apPtr, 0);
 }
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_Release_CellVisibilityData
 
@@ -4003,11 +4003,11 @@ struct IdxBits {
 
 // addr: 0x140005a20
 // src: reasoned update of the previous occupied slot in a pointer ring.
-void BSResource_RHandleType_Release_BSStaticTriShapeDB(const void *value) {
-  if (!value) return;
+void BSResource_RHandleType_Release_BSStaticTriShapeDB(const void *apEntry) {
+  if (!apEntry) return;
   uint8_t *data;
   data = BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
-  if (!BSResource_EntryDBBaseUtil_ReleaseEntryAction(value)) return;
+  if (!BSResource_EntryDBBaseUtil_ReleaseEntryAction(apEntry)) return;
   unsigned int cur;
   cur = *(const uint32_t*)(0x243700 + data);
   uint64_t t = cur + 0x1ff;
@@ -4015,7 +4015,7 @@ void BSResource_RHandleType_Release_BSStaticTriShapeDB(const void *value) {
   IdxBits *b = (IdxBits*)&t;
   idx = b->idx;
   RingSlot *slot = (RingSlot*)(((uint64_t*)(0x240700 + data)) + idx*3);
-  slot->BSResource_EntryQueue_Push_BSStaticTriShapeDB(value);
+  slot->BSResource_EntryQueue_Push_BSStaticTriShapeDB(apEntry);
 }
 }   // namespace ns_BSResource_RHandleType_Release_BSStaticTriShapeDB
 
@@ -4111,7 +4111,7 @@ struct EntryDBBase {
 
 // Releases a resource cache entry or defers it to a release queue if locked.
 // src: PC_PDB_2019 0x140005ae0
-void EntryDBBase::ReleaseEntry(Entry* apEntry, uint32_t auiSlot) {
+void EntryDBBase::ReleaseEntry(Entry* apEntry, uint32_t auiStep) {
     VolInt desired((long)0x80000000);
     VolInt expected(0);
     uint32_t res = 1;
@@ -4160,7 +4160,7 @@ void EntryDBBase::ReleaseEntry(Entry* apEntry, uint32_t auiSlot) {
             MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apEntry, false);
         }
     } else {
-        BSResource_EntryQueue_Push_BGSTerrainVisibilityData(&aQueues[(auiSlot - 1) & 0x7f], apEntry);
+        BSResource_EntryQueue_Push_BGSTerrainVisibilityData(&aQueues[(auiStep - 1) & 0x7f], apEntry);
     }
 }
 
@@ -4216,7 +4216,7 @@ struct EntryDBBase {
 
 // Releases a resource cache entry or defers it to a release queue if locked.
 // src: PC_PDB_2019 0x140005c60
-void EntryDBBase::ReleaseEntry(Entry* apEntry, uint32_t auiSlot) {
+void EntryDBBase::ReleaseEntry(Entry* apEntry, uint32_t auiStep) {
     VolInt desired((long)0x80000000);
     VolInt expected(0);
     uint32_t res = 1;
@@ -4265,7 +4265,7 @@ void EntryDBBase::ReleaseEntry(Entry* apEntry, uint32_t auiSlot) {
             MemoryManager_Deallocate(MemoryManager_Instance_cbuffer_address, apEntry, false);
         }
     } else {
-        BSResource_EntryQueue_Push_BSStaticTriShapeDB(&aQueues[(auiSlot - 1) & 0x1ffu], apEntry);
+        BSResource_EntryQueue_Push_BSStaticTriShapeDB(&aQueues[(auiStep - 1) & 0x1ffu], apEntry);
     }
 }
 
@@ -4317,7 +4317,7 @@ struct EntryDBBase {
 
 // Releases a resource cache entry or defers it to a release queue if locked.
 // src: PC_PDB_2019 0x140005de0
-void EntryDBBase::ReleaseEntry(Entry* apEntry, uint32_t auiSlot) {
+void EntryDBBase::ReleaseEntry(Entry* apEntry, uint32_t auiStep) {
     VolInt desired((long)0x80000000);
     VolInt expected(0);
     uint32_t res = 1;
@@ -4362,7 +4362,7 @@ void EntryDBBase::ReleaseEntry(Entry* apEntry, uint32_t auiSlot) {
             BSResource_Entry_scalar_deleting_dtor_BSPrecomputedVisibility(apEntry, 1);
         }
     } else {
-        BSResource_EntryQueue_Push_BSPrecomputedVisibility(&aQueues[(auiSlot - 1) & 0x1f], apEntry);
+        BSResource_EntryQueue_Push_BSPrecomputedVisibility(&aQueues[(auiStep - 1) & 0x1f], apEntry);
     }
 }
 
@@ -4418,7 +4418,7 @@ struct EntryDBBase {
 
 // Releases a resource cache entry or pushes it onto a release queue when locked.
 // src: PC_PDB_2019 0x140005f30
-void EntryDBBase::ReleaseEntry(Entry* apEntry, uint32_t auiSlot) {
+void EntryDBBase::ReleaseEntry(Entry* apEntry, uint32_t auiStep) {
     VolInt desired((long)0x80000000);
     VolInt expected(0);
     uint32_t res = 1;
@@ -4467,7 +4467,7 @@ void EntryDBBase::ReleaseEntry(Entry* apEntry, uint32_t auiSlot) {
             MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apEntry, false);
         }
     } else {
-        BSResource_EntryQueue_Push_BSAnimationDBData(&aQueues[(auiSlot - 1) & 0x1f], apEntry);
+        BSResource_EntryQueue_Push_BSAnimationDBData(&aQueues[(auiStep - 1) & 0x1f], apEntry);
     }
 }
 
@@ -4616,7 +4616,7 @@ void UnlinkRBNode(Node* z) {
     Node* leftNode = z->left;
     Node* y = z;
     Node* fixNode;
-    Node* fixParent;
+    Node* pparent;
     Node* fn;
     Node* fp;
     Node* nRight;
@@ -4641,7 +4641,7 @@ void UnlinkRBNode(Node* z) {
 
     if (y == z) {
         fp = (Node*)(z->parentColor & ~(uintptr_t)1);
-        fixParent = fp;
+        pparent = fp;
         if (fn) {
             fn->parentColor &= 1;
             fn->parentColor |= (uintptr_t)fp;
@@ -4661,10 +4661,10 @@ void UnlinkRBNode(Node* z) {
         y->left = leftNode;
         if (nRight == y) {
             fp = y;
-            fixParent = fp;
+            pparent = fp;
         } else {
             fp = (Node*)(y->parentColor & ~(uintptr_t)1);
-            fixParent = fp;
+            pparent = fp;
             if (fn) {
                 fn->parentColor &= 1;
                 fn->parentColor |= (uintptr_t)fp;
@@ -4698,13 +4698,13 @@ void UnlinkRBNode(Node* z) {
             if (fn == *rootPtr) break;
             if (fn && (fn->parentColor & 1) == 0) break;
             if ((fn == fp->left)
-                ? BSTIntrusiveRBTree_RebalanceAfterRemove_BSStaticTriShapeDB_CpuBuffer_16384_LeftRight(rootPtr, &fixNode, &fixParent)
-                : BSTIntrusiveRBTree_RebalanceAfterRemove_BSStaticTriShapeDB_CpuBuffer_16384_RightLeft(rootPtr, &fixNode, &fixParent)) {
+                ? BSTIntrusiveRBTree_RebalanceAfterRemove_BSStaticTriShapeDB_CpuBuffer_16384_LeftRight(rootPtr, &fixNode, &pparent)
+                : BSTIntrusiveRBTree_RebalanceAfterRemove_BSStaticTriShapeDB_CpuBuffer_16384_RightLeft(rootPtr, &fixNode, &pparent)) {
                 fn = fixNode;
                 break;
             }
             fn = fixNode;
-            fp = fixParent;
+            fp = pparent;
         }
         if (fn) {
             fn->parentColor |= 1;
@@ -4735,7 +4735,7 @@ void UnlinkRBNode(Node* z) {
     Node* leftNode = z->left;
     Node* y = z;
     Node* fixNode;
-    Node* fixParent;
+    Node* pparent;
     Node* fn;
     Node* fp;
     Node* nRight;
@@ -4760,7 +4760,7 @@ void UnlinkRBNode(Node* z) {
 
     if (y == z) {
         fp = (Node*)(z->parentColor & ~(uintptr_t)1);
-        fixParent = fp;
+        pparent = fp;
         if (fn) {
             fn->parentColor &= 1;
             fn->parentColor |= (uintptr_t)fp;
@@ -4780,10 +4780,10 @@ void UnlinkRBNode(Node* z) {
         y->left = leftNode;
         if (nRight == y) {
             fp = y;
-            fixParent = fp;
+            pparent = fp;
         } else {
             fp = (Node*)(y->parentColor & ~(uintptr_t)1);
-            fixParent = fp;
+            pparent = fp;
             if (fn) {
                 fn->parentColor &= 1;
                 fn->parentColor |= (uintptr_t)fp;
@@ -4817,13 +4817,13 @@ void UnlinkRBNode(Node* z) {
             if (fn == *rootPtr) break;
             if (fn && (fn->parentColor & 1) == 0) break;
             if ((fn == fp->left)
-                ? BSTIntrusiveRBTree_RebalanceAfterRemove_BSAnimationDBData_BShkbHkxDB_1024_LeftRight(rootPtr, &fixNode, &fixParent)
-                : BSTIntrusiveRBTree_RebalanceAfterRemove_BSAnimationDBData_BShkbHkxDB_1024_RightLeft(rootPtr, &fixNode, &fixParent)) {
+                ? BSTIntrusiveRBTree_RebalanceAfterRemove_BSAnimationDBData_BShkbHkxDB_1024_LeftRight(rootPtr, &fixNode, &pparent)
+                : BSTIntrusiveRBTree_RebalanceAfterRemove_BSAnimationDBData_BShkbHkxDB_1024_RightLeft(rootPtr, &fixNode, &pparent)) {
                 fn = fixNode;
                 break;
             }
             fn = fixNode;
-            fp = fixParent;
+            fp = pparent;
         }
         if (fn) {
             fn->parentColor |= 1;
@@ -4919,7 +4919,7 @@ struct Streamer {
 
 // Reschedules a queued or active stream request to a higher priority.
 // src: PC_PDB_2019 0x140006840
-void Streamer::RescheduleEntry(Entry* apEntry, uint32_t auiPriority) {
+void Streamer::RescheduleEntry(Entry* apEntry, uint32_t aNew) {
     if (!apEntry) {
         return;
     }
@@ -4928,17 +4928,17 @@ void Streamer::RescheduleEntry(Entry* apEntry, uint32_t auiPriority) {
         return;
     }
 
-    StreamRequest* pDeadHead = 0;
+    StreamRequest* pdead = 0;
     {
         AutoLightLock guard(kLock);
         StreamRequest* pReq = BSResource_Streamer_TableFind_BSStaticTriShapeDB(this, apEntry);
         if (pReq) {
-            if (static_cast<uint32_t>(pReq->uiKey >> 32) > auiPriority) {
+            if (static_cast<uint32_t>(pReq->uiKey >> 32) > aNew) {
                 if (pReq == pCurrent) {
                     pCurrent = BSTIntrusiveRBTree_Iterate_BSStaticTriShapeDB(pReq);
                 }
                 BSTIntrusiveRBTree_Remove_BSStaticTriShapeDB(pReq);
-                pReq->uiKey = (static_cast<uint64_t>(auiPriority) << 32) | static_cast<uint32_t>(pReq->uiKey);
+                pReq->uiKey = (static_cast<uint64_t>(aNew) << 32) | static_cast<uint32_t>(pReq->uiKey);
                 BSResource_Streamer_ScheduleRequest_BSStaticTriShapeDB(this, pReq);
             }
         } else {
@@ -4946,19 +4946,19 @@ void Streamer::RescheduleEntry(Entry* apEntry, uint32_t auiPriority) {
                 _mm_mfence();
                 if (IsPending(pQReq->pEntry)) {
                     if (pQReq->pEntry == apEntry) {
-                        pQReq->uiKey = (pQReq->uiKey & 0xFFFFFFFFULL) | (static_cast<uint64_t>(auiPriority) << 32);
+                        pQReq->uiKey = (pQReq->uiKey & 0xFFFFFFFFULL) | (static_cast<uint64_t>(aNew) << 32);
                     }
                     BSResource_Streamer_ScheduleRequest_BSStaticTriShapeDB(this, pQReq);
                     BSResource_Streamer_TableInsert_BSStaticTriShapeDB(this, pQReq);
                     continue;
                 }
-                StreamRequest* pOld = pDeadHead;
-                pDeadHead = pQReq;
+                StreamRequest* pOld = pdead;
+                pdead = pQReq;
                 pQReq->pNextDead = pOld;
             }
         }
     }
-    BSResource_Streamer_ReleaseRequestList_BSStaticTriShapeDB(this, pDeadHead);
+    BSResource_Streamer_ReleaseRequestList_BSStaticTriShapeDB(this, pdead);
 }
 
 } // namespace BSResource
@@ -5051,7 +5051,7 @@ struct Streamer {
 
 // Reschedules a queued or active stream request to a higher priority.
 // src: PC_PDB_2019 0x140006a20
-void Streamer::RescheduleEntry(Entry* apEntry, uint32_t auiPriority) {
+void Streamer::RescheduleEntry(Entry* apEntry, uint32_t aNew) {
     if (!apEntry) {
         return;
     }
@@ -5060,17 +5060,17 @@ void Streamer::RescheduleEntry(Entry* apEntry, uint32_t auiPriority) {
         return;
     }
 
-    StreamRequest* pDeadHead = 0;
+    StreamRequest* pdead = 0;
     {
         AutoLightLock guard(kLock);
         StreamRequest* pReq = BSResource_Streamer_TableFind_BSAnimationDBData(this, apEntry);
         if (pReq) {
-            if (static_cast<uint32_t>(pReq->uiKey >> 32) > auiPriority) {
+            if (static_cast<uint32_t>(pReq->uiKey >> 32) > aNew) {
                 if (pReq == pCurrent) {
                     pCurrent = BSTIntrusiveRBTree_Iterate_BSAnimationDBData(pReq);
                 }
                 BSTIntrusiveRBTree_Remove_BSAnimationDBData(pReq);
-                pReq->uiKey = (static_cast<uint64_t>(auiPriority) << 32) | static_cast<uint32_t>(pReq->uiKey);
+                pReq->uiKey = (static_cast<uint64_t>(aNew) << 32) | static_cast<uint32_t>(pReq->uiKey);
                 BSResource_Streamer_ScheduleRequest_BSAnimationDBData(this, pReq);
             }
         } else {
@@ -5078,19 +5078,19 @@ void Streamer::RescheduleEntry(Entry* apEntry, uint32_t auiPriority) {
                 _mm_mfence();
                 if (IsPending(pQReq->pEntry)) {
                     if (pQReq->pEntry == apEntry) {
-                        pQReq->uiKey = (pQReq->uiKey & 0xFFFFFFFFULL) | (static_cast<uint64_t>(auiPriority) << 32);
+                        pQReq->uiKey = (pQReq->uiKey & 0xFFFFFFFFULL) | (static_cast<uint64_t>(aNew) << 32);
                     }
                     BSResource_Streamer_ScheduleRequest_BSAnimationDBData(this, pQReq);
                     BSResource_Streamer_TableInsert_BSAnimationDBData(this, pQReq);
                     continue;
                 }
-                StreamRequest* pOld = pDeadHead;
-                pDeadHead = pQReq;
+                StreamRequest* pOld = pdead;
+                pdead = pQReq;
                 pQReq->pNextDead = pOld;
             }
         }
     }
-    BSResource_Streamer_ReleaseRequestList_BSAnimationDBData(this, pDeadHead);
+    BSResource_Streamer_ReleaseRequestList_BSAnimationDBData(this, pdead);
 }
 
 } // namespace BSResource
@@ -5417,20 +5417,20 @@ void BSTLocklessQueue_PtrMultiProdCons_Sync_BSAnimationDBData()
 
 // @f4 0x140006f70
 namespace ns_BSResource_Streamer_TableFind_BSStaticTriShapeDB {
-void* BSResource_Streamer_TableFind_BSStaticTriShapeDB(const void* self, uintptr_t key)
+void* BSResource_Streamer_TableFind_BSStaticTriShapeDB(const void* self, uintptr_t apEntry)
 {
     const uint8_t* const base = static_cast<const uint8_t*>(self);
     uint32_t remaining = *reinterpret_cast<const uint32_t*>(base + 0x2404a0);
     void* result = 0;
     uint32_t probes = 0x8000;
-    uint32_t index = static_cast<uint32_t>(key >> 4) & 0x7fff;
+    uint32_t index = static_cast<uint32_t>(apEntry >> 4) & 0x7fff;
 
     while (remaining != 0 && probes != 0) {
         void* entry = reinterpret_cast<void* const*>(base)[index];
         if (entry == 0) {
             remaining = 0;
         } else if (entry != *reinterpret_cast<void* const*>(base + 0x240498)) {
-            if (*reinterpret_cast<const uintptr_t*>(static_cast<const uint8_t*>(entry) + 0x38) == key) {
+            if (*reinterpret_cast<const uintptr_t*>(static_cast<const uint8_t*>(entry) + 0x38) == apEntry) {
                 result = entry;
                 remaining = 0;
             } else {
@@ -5448,11 +5448,11 @@ void* BSResource_Streamer_TableFind_BSStaticTriShapeDB(const void* self, uintptr
 
 // @f4 0x140006ff0
 namespace ns_BSResource_Streamer_TableFind_BSAnimationDBData {
-void* BSResource_Streamer_TableFind_BSAnimationDBData(void* self, uintptr_t key)
+void* BSResource_Streamer_TableFind_BSAnimationDBData(void* self, uintptr_t apEntry)
 {
     unsigned char* table = static_cast<unsigned char*>(self);
     uint32_t remaining = *reinterpret_cast<const uint32_t*>(table + 0x224a0);
-    uint32_t index = static_cast<uint32_t>(key >> 4) & 0x7ff;
+    uint32_t index = static_cast<uint32_t>(apEntry >> 4) & 0x7ff;
     void* result = 0;
     uint32_t probes = 0x800;
 
@@ -5465,7 +5465,7 @@ void* BSResource_Streamer_TableFind_BSAnimationDBData(void* self, uintptr_t key)
             remaining = 0;
         } else if (entry != *reinterpret_cast<void* const*>(table + 0x22498)) {
             if (*reinterpret_cast<const uintptr_t*>(
-                    static_cast<const unsigned char*>(entry) + 0x38) == key) {
+                    static_cast<const unsigned char*>(entry) + 0x38) == apEntry) {
                 result = entry;
                 remaining = 0;
             } else {
@@ -5498,9 +5498,9 @@ struct BigTable {
     int count;
 };
 
-void BSResource_Streamer_TableInsert_BSStaticTriShapeDB(BigTable* table, BigItem* item)
+void BSResource_Streamer_TableInsert_BSStaticTriShapeDB(BigTable* table, BigItem* apReq)
 {
-    uint32_t index = (uint32_t)((item->key >> 4) & 0x7fff);
+    uint32_t index = (uint32_t)((apReq->key >> 4) & 0x7fff);
     uint32_t found = 0x8000;
     uint32_t tries = 0x8000;
     while (found == 0x8000 && tries) {
@@ -5511,8 +5511,8 @@ void BSResource_Streamer_TableInsert_BSStaticTriShapeDB(BigTable* table, BigItem
         --tries;
     }
     void** slot = &table->slots[found];
-    item->link = slot;
-    *slot = item;
+    apReq->link = slot;
+    *slot = apReq;
     ++table->count;
 }
 }   // namespace ns_BSResource_Streamer_TableInsert_BSStaticTriShapeDB
@@ -5532,9 +5532,9 @@ struct SmallTable {
     int count;
 };
 
-void BSResource_Streamer_TableInsert_BSAnimationDBData(SmallTable* table, SmallItem* item)
+void BSResource_Streamer_TableInsert_BSAnimationDBData(SmallTable* table, SmallItem* apReq)
 {
-    uint32_t index = (uint32_t)((item->key >> 4) & 0x7ff);
+    uint32_t index = (uint32_t)((apReq->key >> 4) & 0x7ff);
     uint32_t found = 0x800;
     uint32_t tries = 0x800;
     while (found == 0x800 && tries) {
@@ -5545,8 +5545,8 @@ void BSResource_Streamer_TableInsert_BSAnimationDBData(SmallTable* table, SmallI
         --tries;
     }
     void** slot = &table->slots[found];
-    item->link = slot;
-    *slot = item;
+    apReq->link = slot;
+    *slot = apReq;
     ++table->count;
 }
 }   // namespace ns_BSResource_Streamer_TableInsert_BSAnimationDBData
@@ -5575,10 +5575,10 @@ struct QueueSlot
 
 // Hands the store's pending value to the entry's slot, clears the slot and drops
 // the store's queued count.
-void BSResource_Streamer_TableRemove_BSStaticTriShapeDB(PendingStore* store, QueueSlot* entry)
+void BSResource_Streamer_TableRemove_BSStaticTriShapeDB(PendingStore* store, QueueSlot* apReq)
 {
-    *entry->slot = store->pending;
-    entry->slot = 0;
+    *apReq->slot = store->pending;
+    apReq->slot = 0;
     --store->queued;
 }
 }   // namespace ns_BSResource_Streamer_TableRemove_BSStaticTriShapeDB

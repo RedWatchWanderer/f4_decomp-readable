@@ -1533,9 +1533,9 @@ public:
 bool IMEManager::IsCandidateListLoaded()
 {
     if (movie) {
-        Value state;
-        if (!movie->GetVariable(&state, str_global_gfx_ime_candidate_list_state)) {
-            state.SetNumber(0.0);
+        Value v;
+        if (!movie->GetVariable(&v, str_global_gfx_ime_candidate_list_state)) {
+            v.SetNumber(0.0);
         }
         return true;
     }
@@ -1690,10 +1690,10 @@ public:
     bool IsTextFieldFocused(InteractiveObject* ptf) const;
 };
 
-bool IMEManager::IsTextFieldFocused(InteractiveObject* ptf) const {
+bool IMEManager::IsTextFieldFocused(InteractiveObject* ptextfield) const {
     if (pMovie) {
         Ptr<InteractiveObject> pfocused = pMovie->FocusGroups[pMovie->ActiveFocusGroup].FocusedElem.GetPtr();
-        if (pfocused && pfocused.GetPtr()->GetType() == 4 && static_cast<TextField*>(pfocused.GetPtr())->IsIMEEnabled() && pfocused.GetPtr() == ptf)
+        if (pfocused && pfocused.GetPtr()->GetType() == 4 && static_cast<TextField*>(pfocused.GetPtr())->IsIMEEnabled() && pfocused.GetPtr() == ptextfield)
             return true;
         return false;
     }

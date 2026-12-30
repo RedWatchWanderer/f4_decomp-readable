@@ -163,9 +163,9 @@ void ImageSpaceEffectBokehDepthOfField::Render(BSTriShape* apGeometry, ImageSpac
     float fDepthRange = fFar - fNear;
     float fPixelXSkew = fPixelX * 0.57357645f;
 
-    ImageSpaceTexture pdst;
     ImageSpaceTexture psrc;
     ImageSpaceTexture psrc2;
+    ImageSpaceTexture pdst;
     ImageSpaceTexture depthtex;
     auto &textures = pTextures;
     ImageSpaceTexture_SetTextureDepthBuffer(&depthtex, 1);
@@ -181,30 +181,30 @@ void ImageSpaceEffectBokehDepthOfField::Render(BSTriShape* apGeometry, ImageSpac
     ImageSpaceShaderParam_SetVertexConstant(pparam, 0, fWidth, fHeight, fHalfWidth, fHalfHeight);
     if (BSGraphics_gRenderTargetManager_bIsDynamicResolutionCurrentlyActivated)
         pparam->bClear = true;
-    ImageSpaceTexture_SetTextureRenderTarget(&pdst, ImageSpaceTexture_GetRenderTarget(textures.m_pBase[1]));
-    ImageSpaceTexture_SetTextureRenderTarget(&psrc2, 0x54);
+    ImageSpaceTexture_SetTextureRenderTarget(&psrc, ImageSpaceTexture_GetRenderTarget(textures.m_pBase[1]));
+    ImageSpaceTexture_SetTextureRenderTarget(&pdst, 0x54);
     ImageSpaceEffect* peffect = pEffectList.m_pBase[0];
-    ImageSpaceEffect_SetTexture(peffect, 0, &psrc2, 0);
-    ImageSpaceEffect_SetTexture(peffect, 1, &pdst, 0);
+    ImageSpaceEffect_SetTexture(peffect, 0, &pdst, 0);
+    ImageSpaceEffect_SetTexture(peffect, 1, &psrc, 0);
     ImageSpaceEffect_SetTexture(peffect, 3, &depthtex, 0);
     peffect->Render(apGeometry, pparam);
 
     pparam = static_cast<ImageSpaceShaderParam*>(pEffectParamList.m_pBase[1]);
     ImageSpaceShaderParam_SetPixelConstant_2(pparam, 1, fPixelX, fPixelXSkew, fPixelY, fSamples);
-    ImageSpaceTexture_SetTextureRenderTarget(&pdst, 0x54);
-    ImageSpaceTexture_SetTextureRenderTarget(&psrc2, 0x55);
+    ImageSpaceTexture_SetTextureRenderTarget(&psrc, 0x54);
+    ImageSpaceTexture_SetTextureRenderTarget(&pdst, 0x55);
     peffect = pEffectList.m_pBase[1];
-    ImageSpaceEffect_SetTexture(peffect, 0, &psrc2, 0);
-    ImageSpaceEffect_SetTexture(peffect, 1, &pdst, 0);
+    ImageSpaceEffect_SetTexture(peffect, 0, &pdst, 0);
+    ImageSpaceEffect_SetTexture(peffect, 1, &psrc, 0);
     peffect->Render(apGeometry, pparam);
 
     pparam = static_cast<ImageSpaceShaderParam*>(pEffectParamList.m_pBase[2]);
     ImageSpaceShaderParam_SetPixelConstant_2(pparam, 1, fPixelX, fPixelXSkew, fPixelY, fSamples);
-    ImageSpaceTexture_SetTextureRenderTarget(&pdst, 0x55);
-    ImageSpaceTexture_SetTextureRenderTarget(&psrc2, 0x54);
+    ImageSpaceTexture_SetTextureRenderTarget(&psrc, 0x55);
+    ImageSpaceTexture_SetTextureRenderTarget(&pdst, 0x54);
     peffect = pEffectList.m_pBase[2];
-    ImageSpaceEffect_SetTexture(peffect, 0, &psrc2, 0);
-    ImageSpaceEffect_SetTexture(peffect, 1, &pdst, 0);
+    ImageSpaceEffect_SetTexture(peffect, 0, &pdst, 0);
+    ImageSpaceEffect_SetTexture(peffect, 1, &psrc, 0);
     peffect->Render(apGeometry, pparam);
 
     pparam = static_cast<ImageSpaceShaderParam*>(bOverride ? pEffectParamList.m_pBase[4] : pEffectParamList.m_pBase[3]);
@@ -218,22 +218,22 @@ void ImageSpaceEffectBokehDepthOfField::Render(BSTriShape* apGeometry, ImageSpac
         ImageSpaceShaderParam_SetPixelConstant_2(pparam, 5, BSWaterShader_kUnderwaterFogParams.r, BSWaterShader_kUnderwaterFogParams.g, BSWaterShader_kUnderwaterFogParams.b, 0.0f);
     }
     ImageSpaceShaderParam_SetVertexConstant(pparam, 0, fWidth, fHeight, fHalfWidth, fHalfHeight);
-    ImageSpaceTexture_SetTextureRenderTarget(&pdst, ImageSpaceTexture_GetRenderTarget(textures.m_pBase[1]));
-    ImageSpaceTexture_SetTextureRenderTarget(&psrc, 0x54);
-    ImageSpaceTexture_SetTextureRenderTarget(&psrc2, ImageSpaceTexture_GetRenderTarget(textures.m_pBase[0]));
+    ImageSpaceTexture_SetTextureRenderTarget(&psrc, ImageSpaceTexture_GetRenderTarget(textures.m_pBase[1]));
+    ImageSpaceTexture_SetTextureRenderTarget(&psrc2, 0x54);
+    ImageSpaceTexture_SetTextureRenderTarget(&pdst, ImageSpaceTexture_GetRenderTarget(textures.m_pBase[0]));
     peffect = bOverride ? pEffectList.m_pBase[4] : pEffectList.m_pBase[3];
-    ImageSpaceEffect_SetTexture(peffect, 0, &psrc2, 0);
-    ImageSpaceEffect_SetTexture(peffect, 1, &pdst, 0);
-    ImageSpaceEffect_SetTexture(peffect, 2, &psrc, 0);
+    ImageSpaceEffect_SetTexture(peffect, 0, &pdst, 0);
+    ImageSpaceEffect_SetTexture(peffect, 1, &psrc, 0);
+    ImageSpaceEffect_SetTexture(peffect, 2, &psrc2, 0);
     ImageSpaceEffect_SetTexture(peffect, 3, &depthtex, 0);
     peffect->Render(apGeometry, pparam);
     ImageSpaceTexture_ClearTexture(&depthtex);
     textures.SetAt(3, 0);
 
     ImageSpaceTexture_dtor(&depthtex);
+    ImageSpaceTexture_dtor(&pdst);
     ImageSpaceTexture_dtor(&psrc2);
     ImageSpaceTexture_dtor(&psrc);
-    ImageSpaceTexture_dtor(&pdst);
 }
 }   // namespace ns_ImageSpaceEffectBokehDepthOfField_Render
 

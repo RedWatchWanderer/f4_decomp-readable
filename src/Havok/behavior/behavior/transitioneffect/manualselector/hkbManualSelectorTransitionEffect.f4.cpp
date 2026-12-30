@@ -434,8 +434,8 @@ public:
 // src: PC_PDB_2019 0x141eeeca0
 void hkbManualSelectorTransitionEffect::selectCurrentTransitionEffect(const hkbContext& context)
 {
-    hkStringPtr errorString;
-    if (!context.getRootBehavior()->m_isLinked || isValid(0, errorString)) {
+    hkStringPtr error;
+    if (!context.getRootBehavior()->m_isLinked || isValid(0, error)) {
         if (m_currentTransitionEffect == 0) {
             m_currentTransitionEffectIndex = hkbCustomIdSelector::computeId<unsigned char>(m_indexSelector, context, *this, -1, m_selectedIndex, m_transitionEffects.getSize() - 1);
             m_currentTransitionEffect = static_cast<hkbTransitionEffect*>(m_transitionEffects[m_currentTransitionEffectIndex]->cloneNode(*context.getRootBehavior()));

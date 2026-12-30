@@ -287,7 +287,7 @@ extern unsigned char hkFixedBlockStreamAllocator_vftable[];
 void hkCriticalSection_ctor(void*, int);
 void hkFixedBlockStreamAllocator_init(void*, int);
 
-void* hkFixedBlockStreamAllocator_ctor(hkFixedBlockStreamAllocator* apArg1, int apArg2)
+void* hkFixedBlockStreamAllocator_ctor(hkFixedBlockStreamAllocator* apArg1, int allocSize)
 {
     apArg1->m_memSizeAndRefCount = 0xffff0001;
     apArg1->m0 = hkFixedBlockStreamAllocator_vftable;
@@ -298,9 +298,9 @@ void* hkFixedBlockStreamAllocator_ctor(hkFixedBlockStreamAllocator* apArg1, int 
     apArg1->m_capacity = 0;
     apArg1->m60 = 0;
     apArg1->m_blocks = 0;
-    if (apArg2 != 0)
+    if (allocSize != 0)
     {
-        hkFixedBlockStreamAllocator_init(apArg1, apArg2);
+        hkFixedBlockStreamAllocator_init(apArg1, allocSize);
     }
     return apArg1;
 }
@@ -482,11 +482,11 @@ namespace ns_hkAlignedAllocate_hkBlockStreamBase_Block {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 void hkMemoryRouter_alignedAlloc(void* base, uint32_t offset, uint32_t value);
 
-void hkAlignedAllocate_hkBlockStreamBase_Block(uint32_t value, uint32_t index)
+void hkAlignedAllocate_hkBlockStreamBase_Block(uint32_t alignment, uint32_t numberOfObjects)
 {
     void* tls = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    uint32_t offset = index << 12;
-    hkMemoryRouter_alignedAlloc(*(void**)((char*)tls + 0x58), offset, value);
+    uint32_t offset = numberOfObjects << 12;
+    hkMemoryRouter_alignedAlloc(*(void**)((char*)tls + 0x58), offset, alignment);
 }
 }   // namespace ns_hkAlignedAllocate_hkBlockStreamBase_Block
 
@@ -527,14 +527,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkFixedBlockStreamAllocator_operator_delete(GameObject* object, uint64_t index)
+void hkFixedBlockStreamAllocator_operator_delete(GameObject* p, uint64_t nbytes)
 {
-    uint16_t stored = object->storedIndex;
+    uint16_t stored = p->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->unknown010(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkFixedBlockStreamAllocator_operator_delete
 
@@ -644,13 +644,13 @@ public:
 
 // src: PC_PDB_2019 0x1419bf860
 template <>
-void hkArray<Elem, LocalAlloc>::setSize(int n) {
+void hkArray<Elem, LocalAlloc>::setSize(int size) {
     int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
+    if (cap < size) {
         int cap2 = 2 * cap;
-        int newCap = (n < cap2) ? cap2 : n;
+        int newCap = (size < cap2) ? cap2 : size;
         hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
     }
-    m_size = n;
+    m_size = size;
 }
 }   // namespace ns_hkArray_hkBlockStreamBase_Block_hkContainerHeapAllocator_setSize

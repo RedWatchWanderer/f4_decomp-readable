@@ -223,8 +223,8 @@ static __forceinline bool Equal4(const Vector4& a, const Vector4& b)
 {
     return a.x == b.x && a.y == b.y && a.z == b.z && a.w == b.w;
 }
-bool NiColorA_operator_ne(const Vector4* a, const Vector4* b)
+bool NiColorA_operator_ne(const Vector4* a, const Vector4* c)
 {
-    return !Equal4(*a, *b);
+    return !Equal4(*a, *c);
 }
 }   // namespace ns_NiColorA_operator_ne

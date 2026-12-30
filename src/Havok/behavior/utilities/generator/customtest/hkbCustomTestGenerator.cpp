@@ -83,14 +83,14 @@ void hkStringPtr_operator_assign(void*, void*);
 void hkString_memCpy(void*, void*, int);
 void hkbCustomTestGeneratorHiddenTypes_ctor(void*, void*);
 
-void* hkbCustomTestGeneratorSimpleTypes_ctor(hkbCustomTestGeneratorSimpleTypes* apArg1, Object2* apArg2)
+void* hkbCustomTestGeneratorSimpleTypes_ctor(hkbCustomTestGeneratorSimpleTypes* apArg1, Object2* gen)
 {
-    hkbCustomTestGeneratorHiddenTypes_ctor(apArg1, apArg2);
+    hkbCustomTestGeneratorHiddenTypes_ctor(apArg1, gen);
     apArg1->m0 = hkbCustomTestGeneratorSimpleTypes_vftable;
     hkStringPtr_ctor(&apArg1->mb8);
-    hkString_memCpy(&apArg1->m_simpleHiddenTypeCopyStart, &apArg2->ma8, 0x55);
-    apArg1->m_simpleTypeCString = apArg2->mb0;
-    hkStringPtr_operator_assign(&apArg1->mb8, &apArg2->mb8);
+    hkString_memCpy(&apArg1->m_simpleHiddenTypeCopyStart, &gen->ma8, 0x55);
+    apArg1->m_simpleTypeCString = gen->mb0;
+    hkStringPtr_operator_assign(&apArg1->mb8, &gen->mb8);
     return apArg1;
 }
 }   // namespace ns_hkbCustomTestGeneratorSimpleTypes_ctor
@@ -135,16 +135,16 @@ static inline void HkAddReference(void* p)
     }
 }
 
-void* hkbCustomTestGeneratorComplexTypes_ctor(hkbCustomTestGeneratorComplexTypes* apArg1, Object2* apArg2)
+void* hkbCustomTestGeneratorComplexTypes_ctor(hkbCustomTestGeneratorComplexTypes* apArg1, Object2* gen)
 {
-    hkbCustomTestGeneratorSimpleTypes_ctor(apArg1, apArg2);
+    hkbCustomTestGeneratorSimpleTypes_ctor(apArg1, gen);
     apArg1->m0 = hkbCustomTestGeneratorComplexTypes_vftable;
-    if (apArg2->m100 != 0)
+    if (gen->m100 != 0)
     {
-        HkAddReference(apArg2->m100);
+        HkAddReference(gen->m100);
     }
-    apArg1->m_complexTypeHkObjectPtr = apArg2->m100;
-    hkString_memCpy(&apArg1->m_complexHiddenTypeCopyStart, &apArg2->m108, 0x69);
+    apArg1->m_complexTypeHkObjectPtr = gen->m100;
+    hkString_memCpy(&apArg1->m_complexHiddenTypeCopyStart, &gen->m108, 0x69);
     return apArg1;
 }
 }   // namespace ns_hkbCustomTestGeneratorComplexTypes_ctor
@@ -312,16 +312,16 @@ struct hkbBoneWeightArray
 };
 
 
-void hkbCustomTestGenerator_collectBindables(hkbCustomTestGenerator* apArg1, hkbBindableCollector& apArg2)
+void hkbCustomTestGenerator_collectBindables(hkbCustomTestGenerator* apArg1, hkbBindableCollector& collector)
 {
-    apArg2.collectBindable(apArg1);
+    collector.collectBindable(apArg1);
     if (apArg1->m_boneIndexArray != 0)
     {
-        apArg1->m_boneIndexArray->collectBindables(&apArg2);
+        apArg1->m_boneIndexArray->collectBindables(&collector);
     }
     if (apArg1->m_boneWeightArray != 0)
     {
-        apArg1->m_boneWeightArray->collectBindables(&apArg2);
+        apArg1->m_boneWeightArray->collectBindables(&collector);
     }
 }
 }   // namespace ns_hkbCustomTestGenerator_collectBindables
@@ -356,11 +356,11 @@ struct hkMemoryAllocator {
     virtual void* allocate(uint32_t* size);
 };
 
-void* hkMemoryAllocator_bufAlloc_hkbBindable(hkMemoryAllocator* allocator, uint32_t* size)
+void* hkMemoryAllocator_bufAlloc_hkbBindable(hkMemoryAllocator* allocator, uint32_t* reqNumInOut)
 {
-    uint32_t bytes = *size << 3;
+    uint32_t bytes = *reqNumInOut << 3;
     void* result = allocator->allocate(&bytes);
-    *size = (int)bytes / 8;
+    *reqNumInOut = (int)bytes / 8;
     return result;
 }
 }   // namespace ns_hkMemoryAllocator_bufAlloc_hkbBindable
@@ -374,11 +374,11 @@ struct hkMemoryAllocator {
     virtual void* allocate(uint32_t* size);
 };
 
-void* hkMemoryAllocator_bufAlloc_hkbCustomIdSelector(hkMemoryAllocator* allocator, uint32_t* size)
+void* hkMemoryAllocator_bufAlloc_hkbCustomIdSelector(hkMemoryAllocator* allocator, uint32_t* reqNumInOut)
 {
-    uint32_t bytes = *size << 3;
+    uint32_t bytes = *reqNumInOut << 3;
     void* result = allocator->allocate(&bytes);
-    *size = (int)bytes / 8;
+    *reqNumInOut = (int)bytes / 8;
     return result;
 }
 }   // namespace ns_hkMemoryAllocator_bufAlloc_hkbCustomIdSelector
@@ -394,11 +394,11 @@ struct hkMemoryAllocator {
     virtual signed char* bufAlloc(int& count);
 };
 
-signed char* hkMemoryAllocator_bufAlloc_bool(hkMemoryAllocator* object, int& size)
+signed char* hkMemoryAllocator_bufAlloc_bool(hkMemoryAllocator* object, int& reqNumInOut)
 {
-    int count = size;
+    int count = reqNumInOut;
     signed char* result = object->bufAlloc(count);
-    size = count;
+    reqNumInOut = count;
     return result;
 }
 }   // namespace ns_hkMemoryAllocator_bufAlloc_bool
@@ -1427,10 +1427,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkbCustomTestGenerator_operator_new(unsigned long long value)
+void hkbCustomTestGenerator_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkbCustomTestGenerator_operator_new
 
@@ -1568,19 +1568,19 @@ struct hkArrayStub {
     char *data; int size; int capacityAndFlags;
     hkArrayStub &hkArray_signed_char_hkContainerHeapAllocator_operator_assign(const hkArrayStub &other);
 };
-hkArrayStub &hkArrayStub::hkArray_signed_char_hkContainerHeapAllocator_operator_assign(const hkArrayStub &other)
+hkArrayStub &hkArrayStub::hkArray_signed_char_hkContainerHeapAllocator_operator_assign(const hkArrayStub &a)
 {
-    if ((capacityAndFlags & 0x3fffffff) < other.size) {
+    if ((capacityAndFlags & 0x3fffffff) < a.size) {
         if (capacityAndFlags >= 0)
             static_cast<hkMemoryAllocatorStub &>(hkContainerHeapAllocator_s_alloc).bufFree(data, capacityAndFlags & 0x3fffffff);
-        int bytes = other.size;
+        int bytes = a.size;
         data = (char *)static_cast<hkMemoryAllocatorStub &>(hkContainerHeapAllocator_s_alloc).bufAlloc(bytes);
         capacityAndFlags = bytes;
     }
-    int n = other.size;
+    int n = a.size;
     size = n;
     char *dst = data;
-    const char *src = other.data;
+    const char *src = a.data;
     for (int i = 0; i < n; i++)
         dst[i] = src[i];
     return *this;
@@ -2035,19 +2035,19 @@ struct hkArrayStub {
     char *data; int size; int capacityAndFlags;
     hkArrayStub &hkArray_hkBool_hkContainerHeapAllocator_operator_assign(const hkArrayStub &other);
 };
-hkArrayStub &hkArrayStub::hkArray_hkBool_hkContainerHeapAllocator_operator_assign(const hkArrayStub &other)
+hkArrayStub &hkArrayStub::hkArray_hkBool_hkContainerHeapAllocator_operator_assign(const hkArrayStub &a)
 {
-    if ((capacityAndFlags & 0x3fffffff) < other.size) {
+    if ((capacityAndFlags & 0x3fffffff) < a.size) {
         if (capacityAndFlags >= 0)
             static_cast<hkMemoryAllocatorStub &>(hkContainerHeapAllocator_s_alloc).bufFree(data, capacityAndFlags & 0x3fffffff);
-        int bytes = other.size;
+        int bytes = a.size;
         data = (char *)static_cast<hkMemoryAllocatorStub &>(hkContainerHeapAllocator_s_alloc).bufAlloc(bytes);
         capacityAndFlags = bytes;
     }
-    int n = other.size;
+    int n = a.size;
     size = n;
     char *dst = data;
-    const char *src = other.data;
+    const char *src = a.data;
     for (int i = 0; i < n; i++)
         dst[i] = src[i];
     return *this;
@@ -2068,19 +2068,19 @@ struct hkArrayStub {
     char *data; int size; int capacityAndFlags;
     hkArrayStub &hkArray_bool_hkContainerHeapAllocator_operator_assign(const hkArrayStub &other);
 };
-hkArrayStub &hkArrayStub::hkArray_bool_hkContainerHeapAllocator_operator_assign(const hkArrayStub &other)
+hkArrayStub &hkArrayStub::hkArray_bool_hkContainerHeapAllocator_operator_assign(const hkArrayStub &a)
 {
-    if ((capacityAndFlags & 0x3fffffff) < other.size) {
+    if ((capacityAndFlags & 0x3fffffff) < a.size) {
         if (capacityAndFlags >= 0)
             static_cast<hkMemoryAllocatorStub &>(hkContainerHeapAllocator_s_alloc).bufFree(data, capacityAndFlags & 0x3fffffff);
-        int bytes = other.size;
+        int bytes = a.size;
         data = (char *)static_cast<hkMemoryAllocatorStub &>(hkContainerHeapAllocator_s_alloc).bufAlloc(bytes);
         capacityAndFlags = bytes;
     }
-    int n = other.size;
+    int n = a.size;
     size = n;
     char *dst = data;
-    const char *src = other.data;
+    const char *src = a.data;
     for (int i = 0; i < n; i++)
         dst[i] = src[i];
     return *this;
@@ -2776,14 +2776,14 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_hkbCustomIdSelector_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* allocator)
+void hkArrayBase_hkbCustomIdSelector_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* alloc)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        allocator->Deallocate(buffer->data, bytes);
+        alloc->Deallocate(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
@@ -2988,15 +2988,15 @@ struct LocalHashTable
 };
 void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
 
-LocalHashSlot* hkArrayBase_hkbCustomTestGeneratorNestedTypesBase_reserve(LocalHashTable* table, LocalHashSlot* slot, void* key, int capacity)
+LocalHashSlot* hkArrayBase_hkbCustomTestGeneratorNestedTypesBase_reserve(LocalHashTable* table, LocalHashSlot* slot, void* alloc, int n)
 {
     const int count = table->count & 0x3FFFFFFF;
-    if (count < capacity)
+    if (count < n)
     {
         const int doubled = count * 2;
-        if (capacity < doubled)
-            capacity = doubled;
-        hkArrayUtil_reserve((HashSlot*)slot, key, (HashTable*)table, capacity, 0x2C0);
+        if (n < doubled)
+            n = doubled;
+        hkArrayUtil_reserve((HashSlot*)slot, alloc, (HashTable*)table, n, 0x2C0);
     }
     else
     {
@@ -3025,15 +3025,15 @@ struct LocalHashTable
 };
 void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
 
-LocalHashSlot* hkArrayBase_hkRefPtr_hkbCustomIdSelector_reserve(LocalHashTable* table, LocalHashSlot* slot, void* key, int capacity)
+LocalHashSlot* hkArrayBase_hkRefPtr_hkbCustomIdSelector_reserve(LocalHashTable* table, LocalHashSlot* slot, void* alloc, int n)
 {
     const int count = table->count & 0x3FFFFFFF;
-    if (count < capacity)
+    if (count < n)
     {
         const int doubled = count * 2;
-        if (capacity < doubled)
-            capacity = doubled;
-        hkArrayUtil_reserve((HashSlot*)slot, key, (HashTable*)table, capacity, 8);
+        if (n < doubled)
+            n = doubled;
+        hkArrayUtil_reserve((HashSlot*)slot, alloc, (HashTable*)table, n, 8);
     }
     else
     {
@@ -3062,15 +3062,15 @@ struct LocalHashTable
 };
 void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
 
-LocalHashSlot* hkArrayBase_hkRefPtr_hkbModifier_reserve(LocalHashTable* table, LocalHashSlot* slot, void* key, int capacity)
+LocalHashSlot* hkArrayBase_hkRefPtr_hkbModifier_reserve(LocalHashTable* table, LocalHashSlot* slot, void* alloc, int n)
 {
     const int count = table->count & 0x3FFFFFFF;
-    if (count < capacity)
+    if (count < n)
     {
         const int doubled = count * 2;
-        if (capacity < doubled)
-            capacity = doubled;
-        hkArrayUtil_reserve((HashSlot*)slot, key, (HashTable*)table, capacity, 8);
+        if (n < doubled)
+            n = doubled;
+        hkArrayUtil_reserve((HashSlot*)slot, alloc, (HashTable*)table, n, 8);
     }
     else
     {
@@ -3537,8 +3537,8 @@ struct hkRefPtr {
     }
 };
 
-void target(hkRefPtr* dst, const hkRefPtr* src, int32_t num) {
-    for (int32_t i = 0; i < num; ++i) {
+void target(hkRefPtr* dst, const hkRefPtr* src, int32_t n) {
+    for (int32_t i = 0; i < n; ++i) {
         dst[i] = src[i];
     }
 }
@@ -3602,8 +3602,8 @@ struct hkRefPtr {
     }
 };
 
-void target(hkRefPtr* dst, const hkRefPtr* src, int32_t num) {
-    for (int32_t i = 0; i < num; ++i) {
+void target(hkRefPtr* dst, const hkRefPtr* src, int32_t n) {
+    for (int32_t i = 0; i < n; ++i) {
         dst[i] = src[i];
     }
 }
@@ -3677,21 +3677,21 @@ struct hkArrayBase {
     uint32_t m_capacityAndFlags;
 };
 
-hkArrayBase* target(hkArrayBase* self, hkMemoryAllocator& alloc, const hkArrayBase& other) {
+hkArrayBase* target(hkArrayBase* self, hkMemoryAllocator& alloc, const hkArrayBase& a) {
     uint32_t capFlags = self->m_capacityAndFlags;
     int32_t cap = static_cast<int32_t>(capFlags & 0x3FFFFFFFu);
-    if (cap < other.m_size) {
+    if (cap < a.m_size) {
         if (static_cast<int32_t>(capFlags) >= 0) {
             alloc.blockFree(self->m_data, cap * 8);
         }
-        int32_t req = other.m_size * 8;
+        int32_t req = a.m_size * 8;
         self->m_data = static_cast<void**>(alloc.bufAlloc(req));
         self->m_capacityAndFlags = static_cast<uint32_t>(req / 8);
     }
-    int32_t n = other.m_size;
+    int32_t n = a.m_size;
     self->m_size = n;
     void** dst = self->m_data;
-    void* const* src = other.m_data;
+    void* const* src = a.m_data;
     for (int32_t i = 0; i < n; ++i) {
         dst[i] = src[i];
     }
@@ -3717,21 +3717,21 @@ struct hkArrayBase {
     uint32_t m_capacityAndFlags;
 };
 
-hkArrayBase* target(hkArrayBase* self, hkMemoryAllocator& alloc, const hkArrayBase& other) {
+hkArrayBase* target(hkArrayBase* self, hkMemoryAllocator& alloc, const hkArrayBase& a) {
     uint32_t capFlags = self->m_capacityAndFlags;
     int32_t cap = static_cast<int32_t>(capFlags & 0x3FFFFFFFu);
-    if (cap < other.m_size) {
+    if (cap < a.m_size) {
         if (static_cast<int32_t>(capFlags) >= 0) {
             alloc.blockFree(self->m_data, cap * 8);
         }
-        int32_t req = other.m_size * 8;
+        int32_t req = a.m_size * 8;
         self->m_data = static_cast<void**>(alloc.bufAlloc(req));
         self->m_capacityAndFlags = static_cast<uint32_t>(req / 8);
     }
-    int32_t n = other.m_size;
+    int32_t n = a.m_size;
     self->m_size = n;
     void** dst = self->m_data;
-    void* const* src = other.m_data;
+    void* const* src = a.m_data;
     for (int32_t i = 0; i < n; ++i) {
         dst[i] = src[i];
     }
@@ -3829,9 +3829,9 @@ struct hkArrayBase {
 };
 
 // src: PC_PDB_2019 0x141f50550
-hkArrayBase& hkArrayBase::copyFromArray(hkMemoryAllocator& alloc, const hkArrayBase& other) {
+hkArrayBase& hkArrayBase::copyFromArray(hkMemoryAllocator& alloc, const hkArrayBase& a) {
     int32_t oldSize = m_size;
-    int32_t newSize = other.m_size;
+    int32_t newSize = a.m_size;
     int32_t minSize = (newSize > oldSize) ? oldSize : newSize;
     int32_t cap = m_capacityAndFlags & 0x3fffffff;
     if (cap < newSize) {
@@ -3844,12 +3844,12 @@ hkArrayBase& hkArrayBase::copyFromArray(hkMemoryAllocator& alloc, const hkArrayB
     for (int32_t i = oldSize - newSize - 1; i >= 0; --i) {
         destroyBase[i].~hkRefPtr();
     }
-    const hkRefPtr* srcAssign = other.m_data;
+    const hkRefPtr* srcAssign = a.m_data;
     hkRefPtr* dstAssign = m_data;
     for (int32_t i = 0; i < minSize; ++i) {
         dstAssign[i] = srcAssign[i];
     }
-    const hkRefPtr* src = other.m_data + minSize;
+    const hkRefPtr* src = a.m_data + minSize;
     hkRefPtr* dst = m_data + minSize;
     int32_t extra = newSize - minSize;
     for (int32_t i = 0; i < extra; ++i) {
@@ -3950,9 +3950,9 @@ struct hkArrayBase {
 };
 
 // src: PC_PDB_2019 0x141f50750
-hkArrayBase& hkArrayBase::copyFromArray(hkMemoryAllocator& alloc, const hkArrayBase& other) {
+hkArrayBase& hkArrayBase::copyFromArray(hkMemoryAllocator& alloc, const hkArrayBase& a) {
     int32_t oldSize = m_size;
-    int32_t newSize = other.m_size;
+    int32_t newSize = a.m_size;
     int32_t minSize = (newSize > oldSize) ? oldSize : newSize;
     int32_t cap = m_capacityAndFlags & 0x3fffffff;
     if (cap < newSize) {
@@ -3965,12 +3965,12 @@ hkArrayBase& hkArrayBase::copyFromArray(hkMemoryAllocator& alloc, const hkArrayB
     for (int32_t i = oldSize - newSize - 1; i >= 0; --i) {
         destroyBase[i].~hkRefPtr();
     }
-    const hkRefPtr* srcAssign = other.m_data;
+    const hkRefPtr* srcAssign = a.m_data;
     hkRefPtr* dstAssign = m_data;
     for (int32_t i = 0; i < minSize; ++i) {
         dstAssign[i] = srcAssign[i];
     }
-    const hkRefPtr* src = other.m_data + minSize;
+    const hkRefPtr* src = a.m_data + minSize;
     hkRefPtr* dst = m_data + minSize;
     int32_t extra = newSize - minSize;
     for (int32_t i = 0; i < extra; ++i) {

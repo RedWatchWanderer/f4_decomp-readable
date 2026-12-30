@@ -1541,11 +1541,11 @@ void hknpShapeManager_MutableShapeInfo_onShapeDestroyed();
 void hkSignal1_subscribe_uchar(Object3*, MutableShapeInfo*, void (*)(), const char*);
 void hkSignal0_subscribe(void*, MutableShapeInfo*, void (*)(), const char*);
 
-void MutableShapeInfo::init(hknpShape* apArg2)
+void MutableShapeInfo::init(hknpShape* shape)
 {
-    m8 = apArg2;
+    m8 = shape;
     m20 = 0;
-    Object3* result = apArg2->getMutationSignals(apArg2);
+    Object3* result = shape->getMutationSignals(shape);
     hkSignal1_subscribe_uchar(result, this, hknpShapeManager_MutableShapeInfo_onShapeMutated, "hknpShapeManager");
     hkSignal0_subscribe(&result->m8, this, hknpShapeManager_MutableShapeInfo_onShapeDestroyed, "hknpShapeManager");
 }
@@ -1609,9 +1609,9 @@ public:
 };
 
 // Subscribed to the change signal of the shape by init: collects the changes and tells the manager.
-void hknpShapeManager::MutableShapeInfo::hknpShapeManager_MutableShapeInfo_onShapeMutated(unsigned char changedFlags)
+void hknpShapeManager::MutableShapeInfo::hknpShapeManager_MutableShapeInfo_onShapeMutated(unsigned char mutationFlags)
 {
-    m_changedFlags.orWith(changedFlags);
+    m_changedFlags.orWith(mutationFlags);
     m_manager->m_shapesChanged = true;
 }
 }   // namespace ns_hknpShapeManager_MutableShapeInfo_onShapeMutated
@@ -1670,7 +1670,7 @@ struct hkMemberSlotStub {
     hkUptr m_event;             // +0x18
 };
 
-void* hkSignal1_subscribe_uchar(void* owner, hkUptr member, hkUptr event)
+void* hkSignal1_subscribe_uchar(void* owner, hkUptr object, hkUptr method)
 {
     hkMemoryAllocator* heap = *reinterpret_cast<hkMemoryAllocator**>(
         static_cast<char*>(TlsGetValue(hkMemoryRouter_s_memoryRouter)) + 0x58);     // router.m_heap
@@ -1680,9 +1680,9 @@ void* hkSignal1_subscribe_uchar(void* owner, hkUptr member, hkUptr event)
         p->m_vft = reinterpret_cast<void**>(hkSlot_vftable);             // base ctor vft
         hkUptr objRef = *tag & ~static_cast<hkUptr>(3);                 // masked copy in own reg
         p->m_objRef = objRef;
-        p->m_member = member;
+        p->m_member = object;
         *tag = (static_cast<hkUint32>(*tag) & 3u) | reinterpret_cast<hkUptr>(p);
-        p->m_event = event;
+        p->m_event = method;
         p->m_vft = reinterpret_cast<void**>(hkSignal1_MemberSlot_vftable_uchar);             // derived vft
         return p;
     }
@@ -1716,7 +1716,7 @@ struct hkMemberSlotStub {
     hkUptr m_event;             // +0x18
 };
 
-void* hkSignal0_subscribe(void* owner, hkUptr member, hkUptr event)
+void* hkSignal0_subscribe(void* owner, hkUptr object, hkUptr method)
 {
     hkMemoryAllocator* heap = *reinterpret_cast<hkMemoryAllocator**>(
         static_cast<char*>(TlsGetValue(hkMemoryRouter_s_memoryRouter)) + 0x58);     // router.m_heap
@@ -1726,9 +1726,9 @@ void* hkSignal0_subscribe(void* owner, hkUptr member, hkUptr event)
         p->m_vft = reinterpret_cast<void**>(hkSlot_vftable);             // base ctor vft
         hkUptr objRef = *tag & ~static_cast<hkUptr>(3);                 // masked copy in own reg
         p->m_objRef = objRef;
-        p->m_member = member;
+        p->m_member = object;
         *tag = (static_cast<hkUint32>(*tag) & 3u) | reinterpret_cast<hkUptr>(p);
-        p->m_event = event;
+        p->m_event = method;
         p->m_vft = reinterpret_cast<void**>(hkSignal0_MemberSlot_vftable);             // derived vft
         return p;
     }
@@ -1909,13 +1909,13 @@ struct ThreadData
     void* heapAllocator;
 };
 
-void hknpShapeManager_MutableShapeInfo_operator_delete(void* object)
+void hknpShapeManager_MutableShapeInfo_operator_delete(void* p)
 {
-    if (object != 0)
+    if (p != 0)
     {
         ThreadData* threadData = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         void* allocator = threadData->heapAllocator;
-        ((AllocatorVtable*)*(void**)allocator)->deallocate(allocator, object, 0x28);
+        ((AllocatorVtable*)*(void**)allocator)->deallocate(allocator, p, 0x28);
     }
 }
 }   // namespace ns_hknpShapeManager_MutableShapeInfo_operator_delete
@@ -2072,14 +2072,14 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_hknpShapeManager_MutableShapeInfo_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* allocator)
+void hkArrayBase_hknpShapeManager_MutableShapeInfo_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* alloc)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        allocator->Deallocate(buffer->data, bytes);
+        alloc->Deallocate(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
@@ -2288,11 +2288,11 @@ struct Object2
 };
 
 
-int hkSignal1_MemberSlot_matchMethod_uchar(Object* apArg1, Object2* apArg2, int apArg3)
+int hkSignal1_MemberSlot_matchMethod_uchar(Object* apArg1, Object2* methodData, int methodLength)
 {
-    if (apArg3 == 8)
+    if (methodLength == 8)
     {
-        if (apArg2->m0 == apArg1->m18)
+        if (methodData->m0 == apArg1->m18)
         {
             return 1;
         }
@@ -2318,11 +2318,11 @@ struct Object2
 };
 
 
-int hkSignal0_MemberSlot_matchMethod(Object* apArg1, Object2* apArg2, int apArg3)
+int hkSignal0_MemberSlot_matchMethod(Object* apArg1, Object2* methodData, int methodLength)
 {
-    if (apArg3 == 8)
+    if (methodLength == 8)
     {
-        if (apArg2->m0 == apArg1->m18)
+        if (methodData->m0 == apArg1->m18)
         {
             return 1;
         }
@@ -2400,11 +2400,11 @@ public:
 void hkArrayUtil_reserveMore(hkMemoryAllocator& a, void* array, int sizeElem);   // hkArrayUtil::_reserveMore
 
 template <class T>
-void hkArray<T>::pushBack(const T& t)
+void hkArray<T>::pushBack(const T& e)
 {
     if (m_size == getCapacity())
         hkArrayUtil_reserveMore(ContainerAllocator(), this, sizeof(T));
-    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, t);
+    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, e);
     m_size++;
 }
 

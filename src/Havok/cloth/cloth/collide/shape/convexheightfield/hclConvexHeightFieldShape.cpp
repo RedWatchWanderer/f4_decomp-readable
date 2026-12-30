@@ -102,18 +102,18 @@ struct hclShapeBufferStorage {
     uint8_t unk60[0x40];
 };
 
-extern "C" hclShapeBufferStorage* hclConvexHeightFieldShape_createTransformedShape(void* src, void* arg, hclShapeBufferStorage* self)
+extern "C" hclShapeBufferStorage* hclConvexHeightFieldShape_createTransformedShape(void* src, void* transform, hclShapeBufferStorage* buffer)
 {
-    hkString_memCpy(self, src, 0xb0);
-    uint8_t tmp[0x40];
-    __m128* s = reinterpret_cast<__m128*>(self->unk60);
-    __m128* d = reinterpret_cast<__m128*>(tmp);
+    hkString_memCpy(buffer, src, 0xb0);
+    uint8_t localToMap[0x40];
+    __m128* s = reinterpret_cast<__m128*>(buffer->unk60);
+    __m128* d = reinterpret_cast<__m128*>(localToMap);
     d[0] = s[0];
     d[1] = s[1];
     d[2] = s[2];
     d[3] = s[3];
-    hkTransformf_setMulMulInverse(self->unk60, tmp, arg);
-    return self;
+    hkTransformf_setMulMulInverse(buffer->unk60, localToMap, transform);
+    return buffer;
 }
 }   // namespace ns_hclConvexHeightFieldShape_createTransformedShape
 

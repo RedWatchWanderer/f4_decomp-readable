@@ -262,10 +262,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkbBlenderGeneratorInternalState_operator_new(unsigned long long value)
+void hkbBlenderGeneratorInternalState_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkbBlenderGeneratorInternalState_operator_new
 

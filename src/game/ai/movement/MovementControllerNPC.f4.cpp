@@ -221,8 +221,8 @@ bool MovementControllerNPC::StopIdle(float afIdleStopTime) const
     if (actor) {
         IAnimationGraphManagerHolder* holder = (IAnimationGraphManagerHolder*)((char*)actor + 0x48);
         holder->SetGraphVariable(FixedStrings_strIdleStopTime, afIdleStopTime);
-        TESActionData action(actor, BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance().pObjectArray[70], ActionInput::Data(0.0f));
-        return action.DoIt();
+        TESActionData actionData(actor, BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance().pObjectArray[70], ActionInput::Data(0.0f));
+        return actionData.DoIt();
     }
     return false;
 }
@@ -1253,28 +1253,28 @@ public:
 
 // Reads a flag from the argument and builds a name from it, then looks the object up by that name, first through the
 // owner and then through the manager's table, and lets the object found read the argument.
-int Unknown::LoadArbiter_operator_call(Unknown_Arg* arg)
+int Unknown::LoadArbiter_operator_call(Unknown_Arg* arReadBuffer)
 {
     int result = 1;
-    BSFixedString name;
-    BSFixedString_ctor(&name);
-    bool flag;
-    arg->Unk40(&flag);
-    MovementArbiter_GetTypeFromSaveType(flag, &name);
-    Unknown_Ptr object;
-    if (!MovementControllerAI_GetMovementArbiter(unk00, &name, &object)) {
+    BSFixedString arbiterType;
+    BSFixedString_ctor(&arbiterType);
+    bool ucarbiterType;
+    arReadBuffer->Unk40(&ucarbiterType);
+    MovementArbiter_GetTypeFromSaveType(ucarbiterType, &arbiterType);
+    Unknown_Ptr sparbiter;
+    if (!MovementControllerAI_GetMovementArbiter(unk00, &arbiterType, &sparbiter)) {
         MovementArbiter* found = nullptr;
-        Unknown_Entry* entry = BSTSingletonImplicit_QInstance_MovementArbiter()->Find(name);
+        Unknown_Entry* entry = BSTSingletonImplicit_QInstance_MovementArbiter()->Find(arbiterType);
         if (entry) {
             Unknown_Value* value = entry->value;
             if (value) {
                 found = value->Unk08();
             }
         }
-        object = found;
+        sparbiter = found;
     }
-    if (object.object) {
-        object.object->LoadGame(arg);
+    if (sparbiter.object) {
+        sparbiter.object->LoadGame(arReadBuffer);
     } else {
         result = 0;
     }

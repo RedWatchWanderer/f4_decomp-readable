@@ -161,30 +161,30 @@ public:
 // src: PC_PDB_2019 0x14161cd70 (BShkbAnimationGraph.cpp is built with /fp:fast and without EH)
 void BShkbAnimationGraph::MoveCharacter(const hkQsTransformf& arWorldFromModel)
 {
-    hkQsTransformf kOld = AccessTrackTransform(*CharacterInstance.m_generatorOutput, TRACK_WORLD_FROM_MODEL);
+    hkQsTransformf prevHkTransf = AccessTrackTransform(*CharacterInstance.m_generatorOutput, TRACK_WORLD_FROM_MODEL);
     AccessTrackTransform(*CharacterInstance.m_generatorOutput, TRACK_WORLD_FROM_MODEL) = arWorldFromModel;
     if (bIsInLoad)
         return;
 
-    hkQsTransformf kDelta;
-    if (kOld.isOk() && AccessTrackTransform(*CharacterInstance.m_generatorOutput, TRACK_WORLD_FROM_MODEL).isOk())
+    hkQsTransformf deltaTransf;
+    if (prevHkTransf.isOk() && AccessTrackTransform(*CharacterInstance.m_generatorOutput, TRACK_WORLD_FROM_MODEL).isOk())
     {
-        SetMulInverseMul(kDelta, kOld, AccessTrackTransform(*CharacterInstance.m_generatorOutput, TRACK_WORLD_FROM_MODEL));
+        SetMulInverseMul(deltaTransf, prevHkTransf, AccessTrackTransform(*CharacterInstance.m_generatorOutput, TRACK_WORLD_FROM_MODEL));
     }
     else
     {
-        AccessTrackTransform(*CharacterInstance.m_generatorOutput, TRACK_WORLD_FROM_MODEL) = kOld;
-        kDelta.setIdentity();
+        AccessTrackTransform(*CharacterInstance.m_generatorOutput, TRACK_WORLD_FROM_MODEL) = prevHkTransf;
+        deltaTransf.setIdentity();
     }
 
-    NiTransform kTransform;
-    HkToNi(kDelta.m_rotation, kTransform.m_Rotate);
-    BSTransformDeltaEvent kEvent;
-    kEvent.kDelta.m_Rotate = kTransform.m_Rotate;
-    DirectX::XMVECTOR vTranslate = DirectX::XMVectorAndInt(kDelta.m_translation.m_quad, DirectX::g_XMMask3);
-    DirectX::XMVECTOR vScale = DirectX::XMVectorAndInt(DirectX::XMVectorSplatX(kDelta.m_scale.m_quad), DirectX::g_XMMaskW);
-    _mm_store_ps(&kEvent.kDelta.m_Translate.x, DirectX::XMVectorOrInt(vTranslate, vScale));
-    kEvent.kPrevious = kOld;
-    kEvent.kCurrent = arWorldFromModel;
-    TransformDeltaEventSource.Notify(kEvent);
+    NiTransform deltaNiTransform;
+    HkToNi(deltaTransf.m_rotation, deltaNiTransform.m_Rotate);
+    BSTransformDeltaEvent aEvent;
+    aEvent.kDelta.m_Rotate = deltaNiTransform.m_Rotate;
+    DirectX::XMVECTOR vTranslate = DirectX::XMVectorAndInt(deltaTransf.m_translation.m_quad, DirectX::g_XMMask3);
+    DirectX::XMVECTOR vScale = DirectX::XMVectorAndInt(DirectX::XMVectorSplatX(deltaTransf.m_scale.m_quad), DirectX::g_XMMaskW);
+    _mm_store_ps(&aEvent.kDelta.m_Translate.x, DirectX::XMVectorOrInt(vTranslate, vScale));
+    aEvent.kPrevious = prevHkTransf;
+    aEvent.kCurrent = arWorldFromModel;
+    TransformDeltaEventSource.Notify(aEvent);
 }

@@ -449,9 +449,9 @@ public:
     BSStringT<char> formEditorID;
 };
 
-bool BGSVoiceType::SetFormEditorID(const char* editorID)
+bool BGSVoiceType::SetFormEditorID(const char* apEditorID)
 {
-    formEditorID.Set(editorID, 0);
+    formEditorID.Set(apEditorID, 0);
     return true;
 }
 }   // namespace ns_BGSVoiceType_SetFormEditorID

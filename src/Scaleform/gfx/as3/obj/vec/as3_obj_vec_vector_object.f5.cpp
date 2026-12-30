@@ -44,25 +44,25 @@ static inline void DestructArray(Elem* p, uint64_t count)
         (p++)->~Elem();
 }
 
-void Scaleform_GFx_AS3_VectorBase_DeleteMultipleAt_long(Object* apArg1, uint64_t apArg2, uint64_t apArg3, Vector_uint* apArg4)
+void Scaleform_GFx_AS3_VectorBase_DeleteMultipleAt_long(Object* apArg1, uint64_t pos, uint64_t count, Vector_uint* deleted)
 {
     uint64_t i = 0;
-    if (apArg3 != 0)
+    if (count != 0)
     {
-        uint64_t byteOffset = apArg2 * 4;
+        uint64_t byteOffset = pos * 4;
         do
         {
-            if (i + apArg2 >= (&apArg1->m20)[0])
+            if (i + pos >= (&apArg1->m20)[0])
                 break;
             uint32_t* data = (&apArg1->m18)[0];
-            Scaleform_GFx_AS3_Instances_fl_vec_Vector_int_PushBack(apArg4, *(uint32_t*)((uint8_t*)data + byteOffset));
+            Scaleform_GFx_AS3_Instances_fl_vec_Vector_int_PushBack(deleted, *(uint32_t*)((uint8_t*)data + byteOffset));
             i++;
             byteOffset += 4;
-        } while (i < apArg3);
+        } while (i < count);
     }
 
     const uint64_t& size = (&apArg1->m20)[0];
-    if (size == apArg3)
+    if (size == count)
     {
         if (size != 0 && ((&apArg1->m28)[0] & ~1ULL) > 0)
         {
@@ -75,7 +75,7 @@ void Scaleform_GFx_AS3_VectorBase_DeleteMultipleAt_long(Object* apArg1, uint64_t
             (&apArg1->m28)[0] = 0;
         }
         DestructArray((Elem*)0, size);
-        uint64_t n = apArg3;
+        uint64_t n = count;
         do
         {
             (&apArg1->m20)[0] = 0;
@@ -84,11 +84,11 @@ void Scaleform_GFx_AS3_VectorBase_DeleteMultipleAt_long(Object* apArg1, uint64_t
         return;
     }
 
-    uint64_t tail = size - apArg2;
+    uint64_t tail = size - pos;
     uint32_t* data = (&apArg1->m18)[0];
-    tail = tail - apArg3;
-    memmove(data + apArg2, data + (apArg2 + apArg3), tail * 4);
-    (&apArg1->m20)[0] = size - apArg3;
+    tail = tail - count;
+    memmove(data + pos, data + (pos + count), tail * 4);
+    (&apArg1->m20)[0] = size - count;
 }
 }   // namespace ns_Scaleform_GFx_AS3_VectorBase_DeleteMultipleAt_long
 
@@ -133,25 +133,25 @@ static inline void DestructArray(Elem* p, uint64_t count)
         (p++)->~Elem();
 }
 
-void Scaleform_GFx_AS3_VectorBase_DeleteMultipleAt_ulong(Object* apArg1, uint64_t apArg2, uint64_t apArg3, Vector_uint* apArg4)
+void Scaleform_GFx_AS3_VectorBase_DeleteMultipleAt_ulong(Object* apArg1, uint64_t pos, uint64_t count, Vector_uint* deleted)
 {
     uint64_t i = 0;
-    if (apArg3 != 0)
+    if (count != 0)
     {
-        uint64_t byteOffset = apArg2 * 4;
+        uint64_t byteOffset = pos * 4;
         do
         {
-            if (i + apArg2 >= (&apArg1->m20)[0])
+            if (i + pos >= (&apArg1->m20)[0])
                 break;
             uint32_t* data = (&apArg1->m18)[0];
-            Scaleform_GFx_AS3_Instances_fl_vec_Vector_uint_PushBack(apArg4, *(uint32_t*)((uint8_t*)data + byteOffset));
+            Scaleform_GFx_AS3_Instances_fl_vec_Vector_uint_PushBack(deleted, *(uint32_t*)((uint8_t*)data + byteOffset));
             i++;
             byteOffset += 4;
-        } while (i < apArg3);
+        } while (i < count);
     }
 
     const uint64_t& size = (&apArg1->m20)[0];
-    if (size == apArg3)
+    if (size == count)
     {
         if (size != 0 && ((&apArg1->m28)[0] & ~1ULL) > 0)
         {
@@ -164,7 +164,7 @@ void Scaleform_GFx_AS3_VectorBase_DeleteMultipleAt_ulong(Object* apArg1, uint64_
             (&apArg1->m28)[0] = 0;
         }
         DestructArray((Elem*)0, size);
-        uint64_t n = apArg3;
+        uint64_t n = count;
         do
         {
             (&apArg1->m20)[0] = 0;
@@ -173,11 +173,11 @@ void Scaleform_GFx_AS3_VectorBase_DeleteMultipleAt_ulong(Object* apArg1, uint64_
         return;
     }
 
-    uint64_t tail = size - apArg2;
+    uint64_t tail = size - pos;
     uint32_t* data = (&apArg1->m18)[0];
-    tail = tail - apArg3;
-    memmove(data + apArg2, data + (apArg2 + apArg3), tail * 4);
-    (&apArg1->m20)[0] = size - apArg3;
+    tail = tail - count;
+    memmove(data + pos, data + (pos + count), tail * 4);
+    (&apArg1->m20)[0] = size - count;
 }
 }   // namespace ns_Scaleform_GFx_AS3_VectorBase_DeleteMultipleAt_ulong
 

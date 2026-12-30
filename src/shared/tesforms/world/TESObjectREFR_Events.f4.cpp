@@ -482,10 +482,10 @@ BSTEventSource<TESCellAttachDetachEvent>* QSource_TESCellAttachDetachEvent();
 namespace TESObjectREFR_Events {
 
 // Adds a sink to the event source.  src: modding community (Buffout 4 PDB)
-void RegisterForCellAttachDetach(BSTEventSink<TESCellAttachDetachEvent>* sink)
+void RegisterForCellAttachDetach(BSTEventSink<TESCellAttachDetachEvent>* apSink)
 {
     MemoryContextScope context(103);
-    QSource_TESCellAttachDetachEvent()->RegisterSink(sink);
+    QSource_TESCellAttachDetachEvent()->RegisterSink(apSink);
 }
 
 }
@@ -528,10 +528,10 @@ BSTEventSource<TESCellFullyLoadedEvent>* QSource_TESCellFullyLoadedEvent();
 namespace TESObjectREFR_Events {
 
 // Adds a sink to the event source.  src: modding community (Buffout 4 PDB)
-void RegisterForCellFullyLoaded(BSTEventSink<TESCellFullyLoadedEvent>* sink)
+void RegisterForCellFullyLoaded(BSTEventSink<TESCellFullyLoadedEvent>* apSink)
 {
     MemoryContextScope context(103);
-    QSource_TESCellFullyLoadedEvent()->RegisterSink(sink);
+    QSource_TESCellFullyLoadedEvent()->RegisterSink(apSink);
 }
 
 }
@@ -574,10 +574,10 @@ BSTEventSource<TESCellReadyToApplyDecalsEvent>* QSource_TESCellReadyToApplyDecal
 namespace TESObjectREFR_Events {
 
 // Adds a sink to the event source.  src: modding community (Buffout 4 PDB)
-void RegisterForCellReadyToApplyDecals(BSTEventSink<TESCellReadyToApplyDecalsEvent>* sink)
+void RegisterForCellReadyToApplyDecals(BSTEventSink<TESCellReadyToApplyDecalsEvent>* apSink)
 {
     MemoryContextScope context(103);
-    QSource_TESCellReadyToApplyDecalsEvent()->RegisterSink(sink);
+    QSource_TESCellReadyToApplyDecalsEvent()->RegisterSink(apSink);
 }
 
 }

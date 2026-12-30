@@ -8,11 +8,11 @@
 extern "C" void* NiMalloc_uint64(uint32_t size);
 
 
-extern "C" NiObjectGroup* NiObjectGroup_ctor(NiObjectGroup* self, uint32_t size)
+extern "C" NiObjectGroup* NiObjectGroup_ctor(NiObjectGroup* self, uint32_t uiBytes)
 {
-    self->m_uiSize = size;
-    if (size != 0) {
-        self->m_pvBuffer = NiMalloc_uint64(size);
+    self->m_uiSize = uiBytes;
+    if (uiBytes != 0) {
+        self->m_pvBuffer = NiMalloc_uint64(uiBytes);
     } else {
         self->m_pvBuffer = nullptr;
     }

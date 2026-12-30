@@ -67,16 +67,16 @@ public:
 
 // src: PC_PDB_2019 0x141c1ed20 (function name)
 // src: PDB 1.10.155 (parameter names, class names, member names, member types, base classes)
-void NiColorInterpolator::CopyMembers(NiColorInterpolator* dest, NiCloningProcess& cloning)
+void NiColorInterpolator::CopyMembers(NiColorInterpolator* pkDest, NiCloningProcess& kCloning)
 {
     // 0x141c2c970 is NiKeyBasedInterpolator::CopyMembers (PDB 1.10.155); the shared map names this address NiKeyBasedInterpolator::LinkObject
-    NiKeyBasedInterpolator::NiKeyBasedInterpolator_CopyMembers(dest, cloning);
-    dest->m_kColorValue_r = this->m_kColorValue_r;
-    dest->m_kColorValue_g = this->m_kColorValue_g;
-    dest->m_kColorValue_b = this->m_kColorValue_b;
-    dest->m_kColorValue_a = this->m_kColorValue_a;
-    dest->m_spColorData = this->m_spColorData;
-    dest->m_uiLastIdx = this->m_uiLastIdx;
+    NiKeyBasedInterpolator::NiKeyBasedInterpolator_CopyMembers(pkDest, kCloning);
+    pkDest->m_kColorValue_r = this->m_kColorValue_r;
+    pkDest->m_kColorValue_g = this->m_kColorValue_g;
+    pkDest->m_kColorValue_b = this->m_kColorValue_b;
+    pkDest->m_kColorValue_a = this->m_kColorValue_a;
+    pkDest->m_spColorData = this->m_spColorData;
+    pkDest->m_uiLastIdx = this->m_uiLastIdx;
 }
 }   // namespace ns_NiColorInterpolator_CopyMembers
 
@@ -134,11 +134,11 @@ public:
     NiPointer<NiColorData> data;
 };
 
-void NiColorInterpolator::NiColorInterpolator_LoadBinary(NiStream& stream)
+void NiColorInterpolator::NiColorInterpolator_LoadBinary(NiStream& kStream)
 {
-    NiKeyBasedInterpolator::NiKeyBasedInterpolator_LoadBinary(stream);
-    value.NiColorA_LoadBinary(stream);
-    data = static_cast<NiColorData*>(stream.NiStream_ResolveLinkID());
+    NiKeyBasedInterpolator::NiKeyBasedInterpolator_LoadBinary(kStream);
+    value.NiColorA_LoadBinary(kStream);
+    data = static_cast<NiColorData*>(kStream.NiStream_ResolveLinkID());
 }
 }   // namespace ns_NiColorInterpolator_LoadBinary
 
@@ -183,12 +183,12 @@ public:
     NiColorData* data;
 };
 
-bool NiColorInterpolator::NiColorInterpolator_RegisterStreamables(NiStream& stream)
+bool NiColorInterpolator::NiColorInterpolator_RegisterStreamables(NiStream& kStream)
 {
-    if (!NiKeyBasedInterpolator::NiKeyBasedInterpolator_RegisterStreamables(stream))
+    if (!NiKeyBasedInterpolator::NiKeyBasedInterpolator_RegisterStreamables(kStream))
         return false;
     if (data)
-        data->RegisterStreamables(stream);
+        data->RegisterStreamables(kStream);
     return true;
 }
 }   // namespace ns_NiColorInterpolator_RegisterStreamables
@@ -242,11 +242,11 @@ public:
     NiColorData* data;
 };
 
-void NiColorInterpolator::NiColorInterpolator_SaveBinary(NiStream& stream)
+void NiColorInterpolator::NiColorInterpolator_SaveBinary(NiStream& kStream)
 {
-    NiKeyBasedInterpolator::NiKeyBasedInterpolator_SaveBinary(stream);
-    value.NiColorA_SaveBinary(stream);
-    stream.SaveLinkID(data);
+    NiKeyBasedInterpolator::NiKeyBasedInterpolator_SaveBinary(kStream);
+    value.NiColorA_SaveBinary(kStream);
+    kStream.SaveLinkID(data);
 }
 }   // namespace ns_NiColorInterpolator_SaveBinary
 
@@ -399,15 +399,15 @@ struct NiColorInterpolator {
 };
 
 // Constructs a color interpolator from a source descriptor.  src: RTTI
-void* NiColorInterpolatorCtor(NiColorInterpolator* self, NiColorSource* src)
+void* NiColorInterpolatorCtor(NiColorInterpolator* self, NiColorSource* kPoseValue)
 {
     NiColorInterpolator* obj = self;
-    NiKeyBasedInterpolator_ctor(self, src);
+    NiKeyBasedInterpolator_ctor(self, kPoseValue);
     obj->vtable = &NiColorInterpolator_vftable;
-    obj->keys[0] = src->keys[0];
-    obj->keys[1] = src->keys[1];
-    obj->keys[2] = src->keys[2];
-    obj->keys[3] = src->keys[3];
+    obj->keys[0] = kPoseValue->keys[0];
+    obj->keys[1] = kPoseValue->keys[1];
+    obj->keys[2] = kPoseValue->keys[2];
+    obj->keys[3] = kPoseValue->keys[3];
     obj->z28 = 0;
     obj->z30 = 0;
     return self;
@@ -498,7 +498,7 @@ public:
     NiColorData* data;
 };
 
-uint32_t NiColorInterpolator::NiColorInterpolator_GetKeyCount(uint16_t channel) const
+uint32_t NiColorInterpolator::NiColorInterpolator_GetKeyCount(uint16_t usChannel) const
 {
     if (data == NULL)
         return 0;
@@ -535,7 +535,7 @@ public:
     NiColorData* data;
 };
 
-uint32_t NiColorInterpolator::NiColorInterpolator_GetKeyType(uint16_t channel) const
+uint32_t NiColorInterpolator::NiColorInterpolator_GetKeyType(uint16_t usChannel) const
 {
     if (data == NULL)
         return 0;
@@ -578,7 +578,7 @@ public:
     NiColorData* data;
 };
 
-void* NiColorInterpolator::NiColorInterpolator_GetKeyArray(uint16_t channel) const
+void* NiColorInterpolator::NiColorInterpolator_GetKeyArray(uint16_t usChannel) const
 {
     if (data == NULL)
         return NULL;
@@ -615,7 +615,7 @@ public:
     NiColorData* data;
 };
 
-uint8_t NiColorInterpolator::NiColorInterpolator_GetKeyStride(uint16_t channel) const
+uint8_t NiColorInterpolator::NiColorInterpolator_GetKeyStride(uint16_t usChannel) const
 {
     if (data == NULL)
         return 0;
@@ -646,10 +646,10 @@ public:
     NiColorData* data;
 };
 
-void NiColorInterpolator::NiColorInterpolator_GuaranteeTimeRange(float start, float end)
+void NiColorInterpolator::NiColorInterpolator_GuaranteeTimeRange(float fStartTime, float fEndTime)
 {
     if (data)
-        NiColorData_GuaranteeKeysAtStartAndEnd(data, start, end);
+        NiColorData_GuaranteeKeysAtStartAndEnd(data, fStartTime, fEndTime);
 }
 }   // namespace ns_NiColorInterpolator_GuaranteeTimeRange
 

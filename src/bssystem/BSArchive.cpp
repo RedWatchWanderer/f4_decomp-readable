@@ -2842,37 +2842,37 @@ public:
 BSHash::BSHash(const char* apString, HASHPROCESS aeProcess)
 {
 	const char* pExtension = 0;
-	char drive[16];
-	char dir[260];
-	char path[260];
-	char ext[16];
+	char pdrive[16];
+	char pdir[260];
+	char pfile[260];
+	char pext[16];
 	if (aeProcess != HASH_NONE)
 	{
-		drive[0] = 0;
-		dir[0] = 0;
-		path[0] = 0;
-		ext[0] = 0;
-		_splitpath_s(apString, drive, 16, dir, 260, path, 260, ext, 16);
+		pdrive[0] = 0;
+		pdir[0] = 0;
+		pfile[0] = 0;
+		pext[0] = 0;
+		_splitpath_s(apString, pdrive, 16, pdir, 260, pfile, 260, pext, 16);
 		if (aeProcess == HASH_FILE)
 		{
-			pExtension = ext;
+			pExtension = pext;
 		}
 		else
 		{
-			strcpy_s(path, 260, drive);
-			strcat_s(path, 260, dir);
-			if (path[0] == 0)
+			strcpy_s(pfile, 260, pdrive);
+			strcat_s(pfile, 260, pdir);
+			if (pfile[0] == 0)
 			{
-				path[0] = '.';
-				path[1] = 0;
+				pfile[0] = '.';
+				pfile[1] = 0;
 			}
-			size_t len = strlen(path);
-			if (path[len - 1] == '\\')
+			size_t len = strlen(pfile);
+			if (pfile[len - 1] == '\\')
 			{
-				path[len - 1] = 0;
+				pfile[len - 1] = 0;
 			}
 		}
-		apString = path;
+		apString = pfile;
 	}
 	Create(apString, pExtension, *this);
 }
@@ -2883,22 +2883,22 @@ namespace ns_BSHash_Create {
 struct BSHash { unsigned char unk00,unk01,unk02,unk03; unsigned int unk04; };
 extern "C" __declspec(dllimport) int __cdecl tolower(int);
 extern char HashFileExtensionStrings[6][10];
-void __cdecl BSHash_Create(const unsigned char* name, const unsigned char* extension, BSHash& out)
+void __cdecl BSHash_Create(const unsigned char* apString, const unsigned char* apExtension, BSHash& arHash)
 {
     const unsigned char* p;
     unsigned int hash4;
     int c3;
-    out.unk03 = (unsigned char)tolower(name[0]);
-    out.unk04 = 0;
+    arHash.unk03 = (unsigned char)tolower(apString[0]);
+    arHash.unk04 = 0;
     hash4 = 0;
-    if (!out.unk03)
+    if (!arHash.unk03)
     {
-        out.unk02 = 0;
-        out.unk01 = 0;
-        out.unk00 = 0;
+        arHash.unk02 = 0;
+        arHash.unk01 = 0;
+        arHash.unk00 = 0;
         return;
     }
-    p = name + 1;
+    p = apString + 1;
     if (p[0] && p[1])
     {
         unsigned int count4 = 3;
@@ -2911,30 +2911,30 @@ void __cdecl BSHash_Create(const unsigned char* name, const unsigned char* exten
             ++p;
             ++aEnd2;
         }
-        out.unk02 = (unsigned char)count4;
-        out.unk04 = hash4;
-        out.unk01 = (unsigned char)tolower(p[0]);
-        out.unk00 = (unsigned char)tolower(p[1]);
+        arHash.unk02 = (unsigned char)count4;
+        arHash.unk04 = hash4;
+        arHash.unk01 = (unsigned char)tolower(p[0]);
+        arHash.unk00 = (unsigned char)tolower(p[1]);
     }
     else
     {
         if (p[0])
         {
-            out.unk00 = (unsigned char)tolower(p[0]);
-            out.unk02 = 2;
+            arHash.unk00 = (unsigned char)tolower(p[0]);
+            arHash.unk02 = 2;
         }
         else
         {
-            out.unk02 = 1;
-            out.unk00 = out.unk03;
+            arHash.unk02 = 1;
+            arHash.unk00 = arHash.unk03;
         }
-        out.unk01 = 0;
+        arHash.unk01 = 0;
     }
-    if (extension)
+    if (apExtension)
     {
-        char ext[16];
-        char* dest6 = ext;
-        p = extension;
+        char extA[16];
+        char* dest6 = extA;
+        p = apExtension;
         hash4 = 0;
         while (*p)
         {
@@ -2945,16 +2945,16 @@ void __cdecl BSHash_Create(const unsigned char* name, const unsigned char* exten
             ++p;
         }
         *dest6 = 0;
-        out.unk04 += hash4;
-        unsigned int code7 = *(unsigned int*)ext;
+        arHash.unk04 += hash4;
+        unsigned int code7 = *(unsigned int*)extA;
         for (unsigned int i4 = 0; i4 < 6; ++i4)
         {
             unsigned int test3 = *(unsigned int*)HashFileExtensionStrings[i4];
             if (test3 == code7)
             {
-                out.unk03 = out.unk03 + (unsigned char)((i4 << 5) & 0x80);
-                out.unk00 = out.unk00 + (unsigned char)((i4 << 6) & 0x80);
-                out.unk01 = out.unk01 + (unsigned char)((i4 << 7) & 0x80);
+                arHash.unk03 = arHash.unk03 + (unsigned char)((i4 << 5) & 0x80);
+                arHash.unk00 = arHash.unk00 + (unsigned char)((i4 << 6) & 0x80);
+                arHash.unk01 = arHash.unk01 + (unsigned char)((i4 << 7) & 0x80);
                 break;
             }
         }

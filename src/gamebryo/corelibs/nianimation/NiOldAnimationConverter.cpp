@@ -236,7 +236,7 @@ void* MemoryManager_UpdateInitState(void*, void*, int, int);
 void* NiObject_ctor(Object2*);
 void* NiFloatData_SetAnim(void*, void*, int, int);
 
-void NiFloatInterpolator::SetKeys(NiFloatKey* apArg2, unsigned int apArg3, int apArg4)
+void NiFloatInterpolator::SetKeys(NiFloatKey* pkKeys, unsigned int apArg3, int eType)
 {
     if (apArg3 != 0)
     {
@@ -244,7 +244,7 @@ void NiFloatInterpolator::SetKeys(NiFloatKey* apArg2, unsigned int apArg3, int a
         {
             if (MemoryManager_Instance_uiinitFence != 2)
             {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence, apArg3, apArg4);
+                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence, apArg3, eType);
             }
             Object2* result2 = (Object2*)(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x28, 0, 0));
             Object2* value5;
@@ -282,7 +282,7 @@ void NiFloatInterpolator::SetKeys(NiFloatKey* apArg2, unsigned int apArg3, int a
                 }
             }
         }
-        NiFloatData_SetAnim(m_spFloatData, apArg2, apArg3, apArg4);
+        NiFloatData_SetAnim(m_spFloatData, pkKeys, apArg3, eType);
         m_uiLastIdx = 0;
         return;
     }
@@ -335,7 +335,7 @@ void* MemoryManager_UpdateInitState(void*, void*, int, int);
 void* NiObject_ctor(Object2*);
 void* NiPosData_SetAnim(void*, void*, int, int);
 
-void NiPoint3Interpolator::SetKeys(NiPosKey* apArg2, unsigned int apArg3, int apArg4)
+void NiPoint3Interpolator::SetKeys(NiPosKey* pkKeys, unsigned int apArg3, int eType)
 {
     if (apArg3 != 0)
     {
@@ -343,7 +343,7 @@ void NiPoint3Interpolator::SetKeys(NiPosKey* apArg2, unsigned int apArg3, int ap
         {
             if (MemoryManager_Instance_uiinitFence != 2)
             {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence, apArg3, apArg4);
+                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence, apArg3, eType);
             }
             Object2* result2 = (Object2*)(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x28, 0, 0));
             Object2* value5;
@@ -381,7 +381,7 @@ void NiPoint3Interpolator::SetKeys(NiPosKey* apArg2, unsigned int apArg3, int ap
                 }
             }
         }
-        NiPosData_SetAnim(m_spPoint3Data, apArg2, apArg3, apArg4);
+        NiPosData_SetAnim(m_spPoint3Data, pkKeys, apArg3, eType);
         m_uiLastIdx = 0;
         return;
     }

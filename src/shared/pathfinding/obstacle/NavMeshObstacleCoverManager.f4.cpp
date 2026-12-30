@@ -355,9 +355,9 @@ struct NamedBinding {
 };
 
 // Constructs a binding in place.
-void BSTScatterTableKernel_ConstructEntry_BSNavmeshObstacleCoverDataArray(NamedBinding* where, void* value, const BSFixedString& name, const CountedPtr& target) {
-    if (where) {
-        new (where) NamedBinding(name, target, value);
+void BSTScatterTableKernel_ConstructEntry_BSNavmeshObstacleCoverDataArray(NamedBinding* apEntry, void* apNext, const BSFixedString& aKey, const CountedPtr& aValue) {
+    if (apEntry) {
+        new (apEntry) NamedBinding(aKey, aValue, apNext);
     }
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_BSNavmeshObstacleCoverDataArray

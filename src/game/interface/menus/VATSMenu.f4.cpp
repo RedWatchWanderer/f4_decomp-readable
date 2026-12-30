@@ -543,12 +543,12 @@ UI_MESSAGE_RESULTS VATSMenu::ProcessMessage(UIMessage& arMessage)
         } else {
             VATSMenuPrivate_PotentialTargets.Clear(true);
             pPlayer_2->PerformAction(0x6f, 0);
-            BGSObjectInstanceT<TESObjectWEAP> weapon = pPlayer_2->GetCurrentWeapon(BGSEquipIndex_DEFAULT);
+            BGSObjectInstanceT<TESObjectWEAP> playerWeap = pPlayer_2->GetCurrentWeapon(BGSEquipIndex_DEFAULT);
             if (pPlayer_2->GetCurrentAmmo(BGSEquipIndex_DEFAULT) && pPlayer_2->GetCurrentAmmoCount(BGSEquipIndex_DEFAULT) == 0
-                && weapon.object
-                && !(weapon.instanceData.pointer
-                        ? static_cast<bool>((static_cast<TESObjectWEAP::InstanceData*>(weapon.instanceData.pointer)->flags >> 3) & 1)
-                        : static_cast<bool>((weapon.object->flags >> 3) & 1))
+                && playerWeap.object
+                && !(playerWeap.instanceData.pointer
+                        ? static_cast<bool>((static_cast<TESObjectWEAP::InstanceData*>(playerWeap.instanceData.pointer)->flags >> 3) & 1)
+                        : static_cast<bool>((playerWeap.object->flags >> 3) & 1))
                 && !TESAmmo::GetReloadsWithAmmoRef(pPlayer_2->GetCurrentAmmo(BGSEquipIndex_DEFAULT))) {
                 BSTSingletonSDMBase_pinstanceS_PlayerControls->DoAction(kDefaultObject_ActionReload, ActionInput::kPriority_Queue);
             }
@@ -1554,9 +1554,9 @@ inline int WrapIndex(int aiIndex, int aiCount)
 unsigned int VatsMenuObj::FindNewPartSelection(ArrayIterDirection aeIterDir)
 {
     unsigned int uiNewPart = 0xffffffff;
-    NiPointer<TESObjectREFR> spTarget;
-    GetCurrentTarget(spTarget);
-    if (spTarget && uiPartCount) {
+    NiPointer<TESObjectREFR> sptarget;
+    GetCurrentTarget(sptarget);
+    if (sptarget && uiPartCount) {
         int iStep = aeIterDir == kForward ? 1 : -1;
         for (unsigned int i = 1; i < uiPartCount && uiNewPart == 0xffffffff; ++i)
             uiNewPart = WrapIndex(iSelectedPart + iStep * (int)i, (int)uiPartCount);
@@ -1889,12 +1889,12 @@ struct SpinLockGuard {
 };
 
 // Hands an object to a helper, then appends it to the container's array under the lock.
-void UIMessageQueue_AddMessage_HUDActionPointData(UIMessageQueue* self, void* source, int count, UIMessage** objectSlot)
+void UIMessageQueue_AddMessage_HUDActionPointData(UIMessageQueue* self, void* arMenu, int aeType, UIMessage** aspMessage)
 {
     SpinLockGuard guard(&self->lock);
-    UIMessage_SetMenuAndType(*objectSlot, source, count);
-    UIMessage* object = *objectSlot;
-    *objectSlot = 0;
+    UIMessage_SetMenuAndType(*aspMessage, arMenu, aeType);
+    UIMessage* object = *aspMessage;
+    *aspMessage = 0;
     SmallArray* array = &self->MessagesA;
     BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<512> > functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity & 0x7fffffff, 8);
@@ -1954,18 +1954,18 @@ struct ElementArray
     uint32_t size;                      // 0xB88
 };
 
-void ElementArray::BSTArray_ConditionalRemove_BSTSmallArray(Visitor* visitor, bool keepOrder)
+void ElementArray::BSTArray_ConditionalRemove_BSTSmallArray(Visitor* aFunctor, bool abRemoveFast)
 {
     Iterator it = begin();
     int result = 1;
     while (it != end() && result == 1)
     {
-        bool remove = false;
-        result = VATSMenu_lambda_4f0f5ded_operator_call(visitor, it.ptr, &remove);
-        if (remove)
+        bool bshouldDelete = false;
+        result = VATSMenu_lambda_4f0f5ded_operator_call(aFunctor, it.ptr, &bshouldDelete);
+        if (bshouldDelete)
         {
             int64_t offset;
-            if (keepOrder)
+            if (abRemoveFast)
             {
                 offset = it.ptr - ((capacityAndFlags & 0x80000000) ? storage.local : storage.heap);
                 BSTArray_RemoveFast_BSTSmallArray((uint32_t)offset, 1);
@@ -2071,19 +2071,19 @@ struct LockGuard {
     }
 };
 
-void Manager::ForEachProjectile(void* item, bool flag1, bool flag2, bool flag3) {
+void Manager::ForEachProjectile(void* arFunctor, bool abIncludeUnlimited, bool abIncludeLimited, bool abIncludePending) {
     LockGuard guard(&lock);
 
-    void* value = item;
+    void* attachedProjectileFilter = arFunctor;
 
-    if (flag1) {
-        BSTArray_ForEach_lambda_95bba1a9(&UnlimitedA, &value);
+    if (abIncludeUnlimited) {
+        BSTArray_ForEach_lambda_95bba1a9(&UnlimitedA, &attachedProjectileFilter);
     }
-    if (flag2) {
-        BSTArray_ForEach_lambda_95bba1a9(&LimitedA, &value);
+    if (abIncludeLimited) {
+        BSTArray_ForEach_lambda_95bba1a9(&LimitedA, &attachedProjectileFilter);
     }
-    if (flag3) {
-        BSTArray_ForEach_lambda_95bba1a9(&PendingA, &value);
+    if (abIncludePending) {
+        BSTArray_ForEach_lambda_95bba1a9(&PendingA, &attachedProjectileFilter);
     }
 }
 }   // namespace ns_Projectile_Manager_ForEachProjectile_lambda_0e8115cd
@@ -2123,19 +2123,19 @@ struct LockGuard {
     }
 };
 
-void Manager::ForEachProjectile(void* item, bool flag1, bool flag2, bool flag3) {
+void Manager::ForEachProjectile(void* arFunctor, bool abIncludeUnlimited, bool abIncludeLimited, bool abIncludePending) {
     LockGuard guard(&lock);
 
-    void* value = item;
+    void* attachedProjectileFilter = arFunctor;
 
-    if (flag1) {
-        BSTArray_ForEach_lambda_2022b34b(&list1, &value);
+    if (abIncludeUnlimited) {
+        BSTArray_ForEach_lambda_2022b34b(&list1, &attachedProjectileFilter);
     }
-    if (flag2) {
-        BSTArray_ForEach_lambda_2022b34b(&list2, &value);
+    if (abIncludeLimited) {
+        BSTArray_ForEach_lambda_2022b34b(&list2, &attachedProjectileFilter);
     }
-    if (flag3) {
-        BSTArray_ForEach_lambda_2022b34b(&list3, &value);
+    if (abIncludePending) {
+        BSTArray_ForEach_lambda_2022b34b(&list3, &attachedProjectileFilter);
     }
 }
 }   // namespace ns_Projectile_Manager_ForEachProjectile_lambda_e70009a0
@@ -2830,17 +2830,17 @@ VATSMenuPrivate::VatsMenuObj::FXPartInfo::FXPartInfo(BSGFxDisplayObject& arParen
     shaderFXObjects.Add(&TintedContainer);
     shaderFXObjects.Add(&TargetBracketsInstance);
 
-    Scaleform::GFx::Value nameValue;
+    Scaleform::GFx::Value gfxpartName;
     Scaleform::GFx::Movie& movie = GetParentMovie();
-    movie.CreateString(&nameValue, arPartInfoInit.pName.QString());
-    Invoke("SetName", 0, &nameValue, 1);
-    Scaleform::GFx::Value healthValue(arPartInfoInit.fHealth);
-    Invoke("SetHealthPercent", 0, &healthValue, 1);
-    Scaleform::GFx::Value offsetValue(arPartInfoInit.bOffsetPosition);
-    Invoke("SetOffsetPosition", 0, &offsetValue, 1);
+    movie.CreateString(&gfxpartName, arPartInfoInit.pName.QString());
+    Invoke("SetName", 0, &gfxpartName, 1);
+    Scaleform::GFx::Value gfxhealthPercent(arPartInfoInit.fHealth);
+    Invoke("SetHealthPercent", 0, &gfxhealthPercent, 1);
+    Scaleform::GFx::Value gfxoffsetPosition(arPartInfoInit.bOffsetPosition);
+    Invoke("SetOffsetPosition", 0, &gfxoffsetPosition, 1);
 
-    BSGFxDisplayObjectScopedUpdate update(*this);
-    update.SetVisible(false);
+    BSGFxDisplayObjectScopedUpdate displayInfo(*this);
+    displayInfo.SetVisible(false);
     TintedContainer.EnableShadedBackground(kBackgroundColorStandard, fVATSBackgroundRectScale_uValue_str);
 }
 }   // namespace ns_VATSMenuPrivate_VatsMenuObj_FXPartInfo_ctor
@@ -3163,12 +3163,12 @@ public:
 
 // Allocates and constructs a VATSMenu.  src: modding community (Buffout 4 PDB)
 template <>
-IMenu* TMenuFactory<VATSMenu, &VATSMenuPrivate::VATSMenuName>::CreateMenu(UIMessage& message)
+IMenu* TMenuFactory<VATSMenu, &VATSMenuPrivate::VATSMenuName>::CreateMenu(UIMessage& arMessage)
 {
     MemoryContextScope context(66);
     void* memory = Scaleform_Memory_pGlobalHeap->Alloc(0xF0);  // sizeof(VATSMenu)
     if (memory) {
-        return static_cast<VATSMenu*>(memory)->VATSMenu_ctor(message);
+        return static_cast<VATSMenu*>(memory)->VATSMenu_ctor(arMessage);
     }
     return 0;
 }
@@ -3291,10 +3291,10 @@ struct LockScope {
 };
 
 // Sends the source's current value (or an empty event when it has none) to one sink under the source's lock.
-int BSTValueEventSource_ShowingVATSCritAnim_ProcessEvent(ValueSource* self, ValueSink** sink)
+int BSTValueEventSource_ShowingVATSCritAnim_ProcessEvent(ValueSource* self, ValueSink** arEvent)
 {
     LockScope guard(&self->lock);
-    ValueSink* target = *sink;
+    ValueSink* target = *arEvent;
     if (self->hasValue) {
         target->ProcessEvent(ValueEvent(self->value), 0);
     } else {
@@ -3428,12 +3428,12 @@ struct VatsMenuObj {
 }
 
 // Selects or deselects the part, and tells its movie clip.  src: modding community (Buffout 4 PDB)
-void VATSMenuPrivate::VatsMenuObj::FXPartInfo::SetSelected(bool select)
+void VATSMenuPrivate::VatsMenuObj::FXPartInfo::SetSelected(bool abSelected)
 {
-    if (selected != select) {
-        selected = select;
-        Scaleform::GFx::Value arg(select);
-        object.Invoke("SetSelected", 0, &arg, 1);
+    if (selected != abSelected) {
+        selected = abSelected;
+        Scaleform::GFx::Value gfxselected(abSelected);
+        object.Invoke("SetSelected", 0, &gfxselected, 1);
     }
 }
 }   // namespace ns_VATSMenuPrivate_VatsMenuObj_FXPartInfo_SetSelected
@@ -3474,13 +3474,13 @@ inline bool Matches(const LockedValue* object, uint8_t hasValue, uint8_t newValu
 }
 
 // Sets a cached byte under its lock; returns whether the value changed.
-bool BSTValueEventSource_ShowingVATSCritAnim_SetValueIfDifferent(LockedValue* object, const uint8_t* newValue)
+bool BSTValueEventSource_ShowingVATSCritAnim_SetValueIfDifferent(LockedValue* object, const uint8_t* arValue)
 {
     SpinLockGuard guard(&object->lock);
     uint8_t hadValue = object->hasValue;
-    bool changed = !Matches(object, hadValue, *newValue);
+    bool changed = !Matches(object, hadValue, *arValue);
     if (changed) {
-        object->value = *newValue;
+        object->value = *arValue;
         if (!hadValue)
             object->hasValue = 1;
         BSTValueEventSource_ShowingVATSCritAnim_BroadcastEvent(object);

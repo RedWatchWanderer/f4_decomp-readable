@@ -17,10 +17,10 @@ public:
 };
 
 // src: PC_PDB_2019 0x1402933e0
-float TESRegionNoiseFunction::SmoothedNoise(int aiX, int aiY, float (*apNoise)(int, int)) {
-    float fCorners = (apNoise(aiX - 1, aiY - 1) + apNoise(aiX + 1, aiY - 1) + apNoise(aiX - 1, aiY + 1) + apNoise(aiX + 1, aiY + 1)) / 16.0f;
-    float fSides = (apNoise(aiX - 1, aiY) + apNoise(aiX + 1, aiY) + apNoise(aiX, aiY - 1) + apNoise(aiX, aiY + 1)) / 8.0f;
-    float fCenter = apNoise(aiX, aiY) / 4.0f;
+float TESRegionNoiseFunction::SmoothedNoise(int aiX, int aiY, float (*NoiseFunc)(int, int)) {
+    float fCorners = (NoiseFunc(aiX - 1, aiY - 1) + NoiseFunc(aiX + 1, aiY - 1) + NoiseFunc(aiX - 1, aiY + 1) + NoiseFunc(aiX + 1, aiY + 1)) / 16.0f;
+    float fSides = (NoiseFunc(aiX - 1, aiY) + NoiseFunc(aiX + 1, aiY) + NoiseFunc(aiX, aiY - 1) + NoiseFunc(aiX, aiY + 1)) / 8.0f;
+    float fCenter = NoiseFunc(aiX, aiY) / 4.0f;
     return fCorners + fSides + fCenter;
 }
 }   // namespace ns_TESRegionNoiseFunction_SmoothedNoise
@@ -104,9 +104,9 @@ struct TESRegionNoiseFunction
     void TESRegionNoiseFunction_GetValue_NiPoint2(const NiPoint2& point, bool a, bool b);
 };
 
-void TESRegionNoiseFunction::TESRegionNoiseFunction_GetValue_NiPoint2(const NiPoint2& point, bool a, bool b)
+void TESRegionNoiseFunction::TESRegionNoiseFunction_GetValue_NiPoint2(const NiPoint2& arCheck, bool abInterp, bool abSmooth)
 {
-    TESRegionNoiseFunction_GetValue_float(this, point.x, point.y, a, b);
+    TESRegionNoiseFunction_GetValue_float(this, arCheck.x, arCheck.y, abInterp, abSmooth);
 }
 }   // namespace ns_TESRegionNoiseFunction_GetValue_NiPoint2
 

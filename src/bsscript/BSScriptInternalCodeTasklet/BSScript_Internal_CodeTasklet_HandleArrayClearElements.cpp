@@ -226,10 +226,10 @@ void BSScript::Internal::CodeTasklet::HandleArrayClearElements(BSBitReader& arAr
     if (!ByteCode::Argument::ReadBitStream(f.top.arrayArg, arArgStream, ubLocalVarBitCount, ubMemberVarBitCount))
         return;
 
-    bool bisState;
     bool bisSelf;
+    bool bisState;
     Variable* parrayVar = 0;
-    if (!GetVarForArgument(f.top.arrayArg, bisState, bisSelf, parrayVar))
+    if (!GetVarForArgument(f.top.arrayArg, bisSelf, bisState, parrayVar))
         return;
 
     if (parrayVar != 0 && parrayVar->VarType.IsArray()) {

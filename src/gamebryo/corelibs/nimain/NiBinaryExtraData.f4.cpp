@@ -14,7 +14,7 @@ extern void* NiBinaryExtraData_vftable[];
 struct Base_NiExtraData_ctor {void** vtable;char fields[0x10];Base_NiExtraData_ctor();};
 extern void* NiMalloc_uint64(size_t);extern int (*imp_memcpy_s)(void*,size_t,const void*,size_t);
 struct NiBinaryExtraData:Base_NiExtraData_ctor {void* data;unsigned count;NiBinaryExtraData(){count=0;vtable=NiBinaryExtraData_vftable;data=0;}static void* operator new(size_t n){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);return MemoryManager_Instance_cbuffer.MemoryManager_Allocate(n,0,false);}void NiExtraData_CopyMembers(NiBinaryExtraData*,void*);NiBinaryExtraData* NiBinaryExtraData_CreateClone(void*);};
-NiBinaryExtraData* NiBinaryExtraData::NiBinaryExtraData_CreateClone(void* args){Context context(0x3c);NiBinaryExtraData* result=new NiBinaryExtraData;NiExtraData_CopyMembers(result,args);if(count){result->data=NiMalloc_uint64(count);imp_memcpy_s(result->data,count,data,count);result->count=count;}else{result->count=0;result->data=0;}return result;}
+NiBinaryExtraData* NiBinaryExtraData::NiBinaryExtraData_CreateClone(void* kCloning){Context context(0x3c);NiBinaryExtraData* result=new NiBinaryExtraData;NiExtraData_CopyMembers(result,kCloning);if(count){result->data=NiMalloc_uint64(count);imp_memcpy_s(result->data,count,data,count);result->count=count;}else{result->count=0;result->data=0;}return result;}
 }   // namespace ns_NiBinaryExtraData_CreateClone
 
 // @f4 0x141bd0080

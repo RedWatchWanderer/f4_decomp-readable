@@ -67,14 +67,14 @@ namespace hkbInternal
 }
 
 template<int N>
-hkbInternal::HksObject* hkbInternal::hks::CallStack::cFunctionReturn(lua_State* L, int nresults)
+hkbInternal::HksObject* hkbInternal::hks::CallStack::cFunctionReturn(lua_State* s, int numReturnValues)
 {
     ActivationRecord* rec = m_current;
     const unsigned int wanted = rec->m_numExpectedReturns;
-    const unsigned int numResults = nresults;
+    const unsigned int numResults = numReturnValues;
     const unsigned int n = (numResults < wanted) ? numResults : wanted;
-    const HksObject* src = L->m_apistack.top - numResults;
-    HksObject* dst = L->m_apistack.base - 1;
+    const HksObject* src = s->m_apistack.top - numResults;
+    HksObject* dst = s->m_apistack.base - 1;
     for (unsigned int i = 0; i < n; ++i)
     {
         dst[i] = src[i];
@@ -94,8 +94,8 @@ hkbInternal::HksObject* hkbInternal::hks::CallStack::cFunctionReturn(lua_State* 
     {
         top = dst + n;
     }
-    L->m_apistack.top = top;
-    L->m_apistack.base = base;
+    s->m_apistack.top = top;
+    s->m_apistack.base = base;
     m_current = rec - 1;
     return base;
 }

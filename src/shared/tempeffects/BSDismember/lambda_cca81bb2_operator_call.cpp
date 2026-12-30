@@ -43,9 +43,9 @@ struct CloneNodesVisitor
 };
 
 // src: reasoned from the code (a visitor of BSDismember::CloneBoneFunctor)
-BSContainer::ForEachResult CloneNodesVisitor::BSDismember_lambda_cca81bb2_operator_call(NiAVObject* apObject)
+BSContainer::ForEachResult CloneNodesVisitor::BSDismember_lambda_cca81bb2_operator_call(NiAVObject* apChild)
 {
-    NiNode* pNode = apObject->IsNode();
+    NiNode* pNode = apChild->IsNode();
     if (pNode)
     {
         NiNode* pClone = pFunctor->DoClone(pNode, *pbFirst | *pbSecond, *pbThird);

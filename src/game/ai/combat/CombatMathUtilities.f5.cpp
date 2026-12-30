@@ -215,16 +215,16 @@ template <>
 bool CheckIntersection(const SweptShape<AABB> &arShape1, const Capsule &arShape2) {
   BSTSmallArray<NiPoint3, 4> simplex;
   simplex.push_back(Support(arShape1, arShape2, NiPoint3_UNIT_X));
-  NiPoint3 direction = -simplex.back();
+  NiPoint3 dir = -simplex.back();
   char result = -1;
   unsigned iteration = 0;
   do {
     if (iteration >= 20)
       break;
-    simplex.push_back(SupportLoop(arShape1, arShape2, direction));
-    if (!(Dot(simplex.back(), direction) >= 0.0f))
+    simplex.push_back(SupportLoop(arShape1, arShape2, dir));
+    if (!(Dot(simplex.back(), dir) >= 0.0f))
       result = 0;
-    else if (UpdateSimplex(simplex, direction))
+    else if (UpdateSimplex(simplex, dir))
       result = 1;
     ++iteration;
   } while (result == -1);

@@ -144,17 +144,17 @@ private:
 };
 
 // src: PC_PDB_2019 0x141bd6740
-void NiTriStripsData::SaveBinary(NiStream& stream)
+void NiTriStripsData::SaveBinary(NiStream& kStream)
 {
-    NiTriBasedGeomData::SaveBinary(stream);
-    stream.Save(&stripCount);
+    NiTriBasedGeomData::SaveBinary(kStream);
+    kStream.Save(&stripCount);
     if (stripCount) {
-        stream.Save(stripLengths, stripCount);
-        bool hasIndices = stripIndices != nullptr;
-        stream.Save(&hasIndices);
-        if (hasIndices) {
+        kStream.Save(stripLengths, stripCount);
+        bool bHasList = stripIndices != nullptr;
+        kStream.Save(&bHasList);
+        if (bHasList) {
             unsigned short indexCount = static_cast<unsigned short>(triangleCount + 2 * stripCount);
-            stream.Save(stripIndices, indexCount);
+            kStream.Save(stripIndices, indexCount);
         }
     }
 }
@@ -181,20 +181,20 @@ public:
     bool IsEqual(NiTriStripsData* other);
 };
 
-bool NiTriStripsData::IsEqual(NiTriStripsData* other)
+bool NiTriStripsData::IsEqual(NiTriStripsData* pkObject)
 {
-    if (!NiTriBasedGeomData_IsEqual(this, other))
+    if (!NiTriBasedGeomData_IsEqual(this, pkObject))
         return false;
-    if (stripCount != other->stripCount)
+    if (stripCount != pkObject->stripCount)
         return false;
     for (uint32_t i = 0; i < stripCount; ++i) {
-        if (stripLengths[i] != other->stripLengths[i])
+        if (stripLengths[i] != pkObject->stripLengths[i])
             return false;
     }
     uint16_t total = stripCount + stripCount + m_usTriangles;
     uint32_t pointCount = total;
     for (uint32_t i = 0; i < pointCount; ++i) {
-        if (points[i] != other->points[i])
+        if (points[i] != pkObject->points[i])
             return false;
     }
     return true;
@@ -775,23 +775,23 @@ public:
 // src: modding community (NiTriBasedGeomData::GetTriangleIndices, overridden by NiTriStripsData) and RTTI. Finds the
 // strip that holds triangle index and returns its three vertex indices, swapping the first two on odd triangles so
 // every triangle keeps the same winding.
-void GetTriangleIndices(const NiTriStripsData* data, uint16_t index, uint16_t& i0, uint16_t& i1, uint16_t& i2)
+void GetTriangleIndices(const NiTriStripsData* data, uint16_t i, uint16_t& i0, uint16_t& i1, uint16_t& i2)
 {
     uint16_t* strip = data->stripLists;
     uint16_t triangles;
     uint16_t j = 0;
-    while (index >= (triangles = data->stripLengths[j] - 2)) {
-        index -= triangles;
+    while (i >= (triangles = data->stripLengths[j] - 2)) {
+        i -= triangles;
         strip += data->stripLengths[j++];
     }
-    if (index & 1) {
-        i0 = strip[index + 1];
-        i1 = strip[index];
+    if (i & 1) {
+        i0 = strip[i + 1];
+        i1 = strip[i];
     } else {
-        i0 = strip[index];
-        i1 = strip[index + 1];
+        i0 = strip[i];
+        i1 = strip[i + 1];
     }
-    i2 = strip[index + 2];
+    i2 = strip[i + 2];
 }
 }   // namespace ns_NiTriStripsData_GetTriangleIndices
 

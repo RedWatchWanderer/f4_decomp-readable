@@ -14,12 +14,12 @@ inline void* operator new[](size_t n)
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, n, 0, 0);
 }
 
-void BSBitFieldHeapAllocator_Allocate(void** self, unsigned int count)
+void BSBitFieldHeapAllocator_Allocate(void** self, unsigned int auiNewSize)
 {
     void* old = *self;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, old, 0);
     *self = 0;
-    *self = new int[count];
+    *self = new int[auiNewSize];
 }

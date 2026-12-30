@@ -99,39 +99,39 @@ public:
 void NiParticlesData::SaveBinary(NiStream& stream)
 {
     NiObject_SaveBinary(this, stream);
-    uint32_t groupID = 0;
-    stream.output->Write(groupID);
+    uint32_t uiIgnoredGroupID = 0;
+    stream.output->Write(uiIgnoredGroupID);
     stream.output->Write(maxParticles);
-    uint8_t geometryFlags = 0;
-    stream.output->Write(geometryFlags);
-    stream.output->Write(geometryFlags);
+    uint8_t ucunused = 0;
+    stream.output->Write(ucunused);
+    stream.output->Write(ucunused);
     bool hasVertices = true;
     stream.output->Write(hasVertices);
-    uint16_t dataFlags = 0;
-    stream.output->Write(dataFlags);
-    uint32_t materialCRC = 0;
-    stream.output->Write(materialCRC);
-    bool hasNormals = false;
-    stream.output->Write(hasNormals);
+    uint16_t usunused = 0;
+    stream.output->Write(usunused);
+    uint32_t uiunused = 0;
+    stream.output->Write(uiunused);
+    bool bHasNormal = false;
+    stream.output->Write(bHasNormal);
     NiBound_SaveBinary(&bound, stream);
-    bool hasColors = colors != 0;
-    stream.output->Write(hasColors);
-    stream.output->Write(dataFlags);
+    bool bHasColor = colors != 0;
+    stream.output->Write(bHasColor);
+    stream.output->Write(usunused);
     stream.SaveLink(0);
 
-    bool hasRadii = radii != 0;
-    stream.output->Write(hasRadii);
+    bool bRadii = radii != 0;
+    stream.output->Write(bRadii);
     stream.output->Write(activeParticles);
-    bool hasSizes = sizes != 0;
-    stream.output->Write(hasSizes);
-    bool hasRotations = rotations != 0;
-    stream.output->Write(hasRotations);
-    bool hasRotationAngles = rotationAngles != 0;
-    stream.output->Write(hasRotationAngles);
-    bool hasRotationAxes = rotationAxes != 0;
-    stream.output->Write(hasRotationAxes);
-    bool hasTextureIndices = textureIndices != 0;
-    stream.output->Write(hasTextureIndices);
+    bool bSize = sizes != 0;
+    stream.output->Write(bSize);
+    bool bHasRotation = rotations != 0;
+    stream.output->Write(bHasRotation);
+    bool bHasRotationAngles = rotationAngles != 0;
+    stream.output->Write(bHasRotationAngles);
+    bool bHasRotationAxes = rotationAxes != 0;
+    stream.output->Write(bHasRotationAxes);
+    bool bHasTextureIndices = textureIndices != 0;
+    stream.output->Write(bHasTextureIndices);
     stream.output->Write(numSubtextureOffsets);
     for (uint32_t i = 0; i < numSubtextureOffsets; ++i)
         NiColorA_SaveBinary(&subtextureOffsets[i], stream);
@@ -434,11 +434,11 @@ struct FunctorHolder {
     void* allocator;
 };
 
-extern "C" SortData* NiParticlesData_SortData_ctor(SortData* self, uint32_t count, const uint32_t* src)
+extern "C" SortData* NiParticlesData_SortData_ctor(SortData* self, uint32_t auiVerts, const uint32_t* arDir)
 {
-    self->unk00 = src[0];
-    self->unk04 = src[1];
-    self->unk08 = src[2];
+    self->unk00 = arDir[0];
+    self->unk04 = arDir[1];
+    self->unk08 = arDir[2];
 
     uint8_t* a = self->unk10;
     *reinterpret_cast<void**>(a) = nullptr;
@@ -450,7 +450,7 @@ extern "C" SortData* NiParticlesData_SortData_ctor(SortData* self, uint32_t coun
     FunctorHolder f1;
     f1.vtbl = vtbl;
     f1.allocator = a;
-    BSTArrayBase_InitialReserve(a + 0x18, &f1, count, 2);
+    BSTArrayBase_InitialReserve(a + 0x18, &f1, auiVerts, 2);
 
     uint8_t* b = self->unk30;
     *reinterpret_cast<void**>(b) = nullptr;
@@ -460,7 +460,7 @@ extern "C" SortData* NiParticlesData_SortData_ctor(SortData* self, uint32_t coun
 
     f1.vtbl = vtbl;
     f1.allocator = b;
-    BSTArrayBase_InitialReserve(b + 0x18, &f1, count, 4);
+    BSTArrayBase_InitialReserve(b + 0x18, &f1, auiVerts, 4);
 
     return self;
 }
@@ -532,10 +532,10 @@ struct NiParticlesData {
 };
 
 // src: reasoned; frees the old +0x48 buffer (NiFree) and takes the new one. Name unknown.
-void NiParticlesData::ReplaceRadii(void* buffer)
+void NiParticlesData::ReplaceRadii(void* pfRadii)
 {
     NiFree_NiMemoryDefines(m_pfRadii);
-    m_pfRadii = buffer;
+    m_pfRadii = pfRadii;
 }
 }   // namespace ns_NiParticlesData_ReplaceRadii
 
@@ -550,10 +550,10 @@ struct NiParticlesData {
 };
 
 // src: reasoned; frees the old +0x50 buffer (NiFree) and takes the new one. Name unknown.
-void NiParticlesData::ReplaceSizes(void* buffer)
+void NiParticlesData::ReplaceSizes(void* pfSizes)
 {
     NiFree_NiMemoryDefines(m_pfSizes);
-    m_pfSizes = buffer;
+    m_pfSizes = pfSizes;
 }
 }   // namespace ns_NiParticlesData_ReplaceSizes
 
@@ -570,14 +570,14 @@ struct NiParticlesData {
     void* m_pkRotations;
 };
 
-extern "C" void NiParticlesData_ReplaceRotations(NiParticlesData* self, NiQuaternion* value)
+extern "C" void NiParticlesData_ReplaceRotations(NiParticlesData* self, NiQuaternion* pkRotations)
 {
     void* old = self->m_pkRotations;
     if (MemoryManager_Instance_uiinitFence != 2U) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, old, false);
-    self->m_pkRotations = value;
+    self->m_pkRotations = pkRotations;
 }
 }   // namespace ns_NiParticlesData_ReplaceRotations
 
@@ -592,10 +592,10 @@ struct NiParticlesData {
 };
 
 // src: reasoned; frees the old +0x58 buffer (NiFree) and takes the new one. Name unknown.
-void NiParticlesData::ReplaceRotationAngles(void* buffer)
+void NiParticlesData::ReplaceRotationAngles(void* pfRotationAngles)
 {
     NiFree_NiMemoryDefines(m_pfRotationAngles);
-    m_pfRotationAngles = buffer;
+    m_pfRotationAngles = pfRotationAngles;
 }
 }   // namespace ns_NiParticlesData_ReplaceRotationAngles
 
@@ -614,7 +614,7 @@ extern unsigned int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void*, void*);
 
-void NiParticlesData::ReplaceRotationAxes(unsigned __int64 auiArg1)
+void NiParticlesData::ReplaceRotationAxes(unsigned __int64 pkRotationAxes)
 {
 	unsigned __int64 u602 = m_pkRotationAxes;
 	if (MemoryManager_Instance_uiinitFence != 2)
@@ -622,7 +622,7 @@ void NiParticlesData::ReplaceRotationAxes(unsigned __int64 auiArg1)
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
 	MemoryManager_Instance_cbuffer.Deallocate((void*)u602, false);
-	m_pkRotationAxes = auiArg1;
+	m_pkRotationAxes = pkRotationAxes;
 }
 }   // namespace ns_NiParticlesData_ReplaceRotationAxes
 
@@ -637,10 +637,10 @@ struct NiParticlesData {
 };
 
 // src: reasoned; frees the old +0x70 buffer (NiFree) and takes the new one. Name unknown.
-void NiParticlesData::ReplaceTextureIndices(void* buffer)
+void NiParticlesData::ReplaceTextureIndices(void* pucTextureIndices)
 {
     NiFree_NiMemoryDefines(m_pucTextureIndices);
-    m_pucTextureIndices = buffer;
+    m_pucTextureIndices = pucTextureIndices;
 }
 }   // namespace ns_NiParticlesData_ReplaceTextureIndices
 
@@ -658,11 +658,11 @@ struct NiParticlesData
     void ReplaceSubTextureOffsets(NiColorA* replacement, uint32_t count);
 };
 
-void NiParticlesData::ReplaceSubTextureOffsets(NiColorA* replacement, uint32_t count)
+void NiParticlesData::ReplaceSubTextureOffsets(NiColorA* pkSubTextureOffsets, uint32_t auiSubTextureOffsetCount)
 {
     NiFree(m_pkSubTextureOffsets);
-    m_pkSubTextureOffsets = replacement;
-    m_uiSubTextureOffsetCount = count < 0x100 ? count : 0x100;
+    m_pkSubTextureOffsets = pkSubTextureOffsets;
+    m_uiSubTextureOffsetCount = auiSubTextureOffsetCount < 0x100 ? auiSubTextureOffsetCount : 0x100;
 }
 }   // namespace ns_NiParticlesData_ReplaceSubTextureOffsets
 
@@ -855,9 +855,9 @@ struct NiParticlesData {
 };
 
 // src: reasoned; sets the current value, capped at the limit. Name unknown.
-void NiParticlesData_SetActiveVertexCount(NiParticlesData* object, unsigned short value)
+void NiParticlesData_SetActiveVertexCount(NiParticlesData* object, unsigned short usActive)
 {
-    object->m_usActive = value <= object->m_usVertices ? value : object->m_usVertices;
+    object->m_usActive = usActive <= object->m_usVertices ? usActive : object->m_usVertices;
 }
 }   // namespace ns_NiParticlesData_SetActiveVertexCount
 
@@ -878,24 +878,24 @@ struct UshortArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
 
 // Sets the item count, growing the block when needed (the items need no constructor or destructor); false when
 // the block could not grow.
-bool UshortArrayScrap::SetSize(uint32_t newSize)
+bool UshortArrayScrap::SetSize(uint32_t aiNewSize)
 {
     bool result = true;
-    if (newSize == 0) {
+    if (aiNewSize == 0) {
         if (data) {
             size = 0;
         }
-    } else if (newSize == size) {
+    } else if (aiNewSize == size) {
         result = true;
-    } else if (newSize > capacity) {
+    } else if (aiNewSize > capacity) {
         if (capacity == 0) {
-            result = BSScrapArrayAllocator_Allocate(this, newSize, 2  /* sizeof(ushort) */);
+            result = BSScrapArrayAllocator_Allocate(this, aiNewSize, 2  /* sizeof(ushort) */);
         } else {
-            result = BSScrapArrayAllocator_Reallocate(this, newSize, size, 0, 0, 2  /* sizeof(ushort) */);
+            result = BSScrapArrayAllocator_Reallocate(this, aiNewSize, size, 0, 0, 2  /* sizeof(ushort) */);
         }
     }
     if (result) {
-        size = newSize;
+        size = aiNewSize;
     }
     return result;
 }

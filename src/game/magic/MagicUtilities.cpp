@@ -37,9 +37,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool MagicUtilities_lambda_3917b636_operator_call(HandleOwner* owner, void** handle)
+bool MagicUtilities_lambda_3917b636_operator_call(HandleOwner* owner, void** aHandle)
 {
-    void* entry = *handle;
+    void* entry = *aHandle;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_NiNode((char*)BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, entry, owner->key);
@@ -201,11 +201,11 @@ struct Global {
 
 Global* BSTSingletonImplicit_ActorValue_QInstance();
 
-void* MagicUtilities_GetAssociatedResource(MagicItem* object, int index)
+void* MagicUtilities_GetAssociatedResource(MagicItem* apSpell, int aeSource)
 {
-    if (object != 0)
+    if (apSpell != 0)
     {
-        int type = object->GetSpellType();
+        int type = apSpell->GetSpellType();
         if (type != 0)
         {
             type -= 3;
@@ -217,10 +217,10 @@ void* MagicUtilities_GetAssociatedResource(MagicItem* object, int index)
                     type -= 1;
                     if (type == 0 || type == 6)
                     {
-                        if (object->GetCastingType() != 0)
+                        if (apSpell->GetCastingType() != 0)
                         {
                             Global* global = BSTSingletonImplicit_ActorValue_QInstance();
-                            if (index == 0)
+                            if (aeSource == 0)
                                 return global->unk120;
                             return global->unk200;
                         }
@@ -679,13 +679,13 @@ void Actor::MagicUtilities_SendSwitchRaceComplete()
     if (flags488 & 1) {
         uint32_t scratch;
         const uint32_t* handle = TESObjectREFR_GetHandle(&scratch);
-        SmartPtr target;
-        target.ptr = 0;
-        ResolveHandle(handle, target);
-        TESObjectREFR_Events_SendSwitchRaceCompleteEvent(&target);
+        SmartPtr spthis;
+        spthis.ptr = 0;
+        ResolveHandle(handle, spthis);
+        TESObjectREFR_Events_SendSwitchRaceCompleteEvent(&spthis);
         flags488 &= 0xfe;
-        if (target.ptr) {
-            Part* part = &target.ptr->part;
+        if (spthis.ptr) {
+            Part* part = &spthis.ptr->part;
             uint32_t n = (uint32_t)_InterlockedExchangeAdd((long*)&part->refCount, -1) - 1;
             if ((n & 0x3ff) == 0)
                 part->Destroy();
@@ -811,11 +811,11 @@ public:
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_Calendar;
 float Calendar_GetTimeScale(unsigned __int64);
 
-float MagicUtilities_GetCooldownTimer(MagicItem* apThis)
+float MagicUtilities_GetCooldownTimer(MagicItem* apSpell)
 {
-	if (apThis)
+	if (apSpell)
 	{
-	unsigned int r0 = apThis->GetSpellType();
+	unsigned int r0 = apSpell->GetSpellType();
 	unsigned int v0 = (unsigned int)r0 - 2;
 	if ((v0))
 	{
@@ -844,11 +844,11 @@ float MagicUtilities_GetImmunityThreshold()
 namespace ns_MagicUtilities_GetSpellResistance {
 extern "C" void* BSTSingletonImplicit_ActorValue_QInstance();
 
-extern "C" void* MagicUtilities_GetSpellResistance(void* self)
+extern "C" void* MagicUtilities_GetSpellResistance(void* arSpell)
 {
-    void** vtable = *reinterpret_cast<void***>(self);
+    void** vtable = *reinterpret_cast<void***>(arSpell);
     typedef bool (*Fn)(void*);
-    if (reinterpret_cast<Fn>(vtable[0x3a8 / 8])(self)) {
+    if (reinterpret_cast<Fn>(vtable[0x3a8 / 8])(arSpell)) {
         uint8_t* p = static_cast<uint8_t*>(BSTSingletonImplicit_ActorValue_QInstance());
         return *reinterpret_cast<void**>(p + 0x188);
     }
@@ -884,9 +884,9 @@ public:
     virtual bool Visit(EffectItem* effect);
 };
 // src: PC_PDB_2019 0x140c73c90
-MagicItemDataCollector::MagicItemDataCollector(MagicItem& spell)
+MagicItemDataCollector::MagicItemDataCollector(MagicItem& arSpell)
     :pCostliestEffect(0),iHighestCost(-1),pLargestAreaEffect(0),fHighestArea(0),uiFlags(0),bSummonsExtraLargeCreature(false) {
-    uiFlags=spell.cFormType==0x21?8:0;
+    uiFlags=arSpell.cFormType==0x21?8:0;
 }
 }   // namespace ns_MagicItemDataCollector_ctor
 
@@ -1255,11 +1255,11 @@ struct Source {
 
 Source* BSTSingletonImplicit_ActorValue_QInstance();
 
-void* GetAssociatedResourceHelper(Object* object, int mode, bool flag)
+void* GetAssociatedResourceHelper(Object* apSpell, int aeSource, bool abForConsumption)
 {
-    if (!object)
+    if (!apSpell)
         return 0;
-    switch (object->GetKind()) {
+    switch (apSpell->GetKind()) {
     case 0:
     case 3:
     case 5:
@@ -1270,12 +1270,12 @@ void* GetAssociatedResourceHelper(Object* object, int mode, bool flag)
     default:
         return 0;
     }
-    if (!object->GetCount())
+    if (!apSpell->GetCount())
         return 0;
-    if (flag && mode == 3)
+    if (abForConsumption && aeSource == 3)
         return 0;
     Source* source = BSTSingletonImplicit_ActorValue_QInstance();
-    if (mode == 0)
+    if (aeSource == 0)
         return source->slot120;
     return source->slot200;
 }
@@ -1286,10 +1286,10 @@ namespace ns_MagicUtilities_lambda_d4b9eb25_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool MagicUtilities_lambda_d4b9eb25_operator_call(unsigned int* apValue, void** appObject)
+bool MagicUtilities_lambda_d4b9eb25_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_MagicUtilities_lambda_d4b9eb25_operator_call
@@ -1299,10 +1299,10 @@ namespace ns_MagicUtilities_lambda_7050159d_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool MagicUtilities_lambda_7050159d_operator_call(unsigned int* apValue, void** appObject)
+bool MagicUtilities_lambda_7050159d_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_MagicUtilities_lambda_7050159d_operator_call
@@ -1312,10 +1312,10 @@ namespace ns_MagicUtilities_lambda_727841d7_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool MagicUtilities_lambda_727841d7_operator_call(unsigned int* apValue, void** appObject)
+bool MagicUtilities_lambda_727841d7_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_MagicUtilities_lambda_727841d7_operator_call
@@ -1327,10 +1327,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool MagicUtilities_lambda_c8e41c59_operator_call(void* context, ManagedObject* const& object)
+bool MagicUtilities_lambda_c8e41c59_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1364,9 +1364,9 @@ namespace ns_MagicUtilities_lambda_1ff44199_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool MagicUtilities_lambda_1ff44199_operator_call(void*, void** handle)
+bool MagicUtilities_lambda_1ff44199_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_MagicUtilities_lambda_1ff44199_operator_call
@@ -1380,9 +1380,9 @@ extern EventSource* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(EventSource* source, EventSink* sink);
 
 // Hands the sink to the global source; always succeeds.
-bool MagicUtilities_lambda_1ff44199_helper_func_cdecl(EventSink* sink)
+bool MagicUtilities_lambda_1ff44199_helper_func_cdecl(EventSink* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, sink);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_MagicUtilities_lambda_1ff44199_helper_func_cdecl
@@ -1400,10 +1400,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool MagicUtilities_lambda_fea62d0c_operator_call(void* context, Entry** item)
+bool MagicUtilities_lambda_fea62d0c_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -1421,10 +1421,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool MagicUtilities_lambda_fea62d0c_helper_func_cdecl(ManagedObject* const& object)
+bool MagicUtilities_lambda_fea62d0c_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -1577,10 +1577,10 @@ struct ActiveEffectList {
     int ActiveEffectList_ForEach_CountActorValueEffects(CountActorValueEffects& search);
 };
 
-int ActiveEffectList::ActiveEffectList_ForEach_CountActorValueEffects(CountActorValueEffects& search)
+int ActiveEffectList::ActiveEffectList_ForEach_CountActorValueEffects(CountActorValueEffects& arFunctor)
 {
     ++ucIterating;
-    int result = BSTArray_ForEach_CountActorValueEffects(search);
+    int result = BSTArray_ForEach_CountActorValueEffects(arFunctor);
     --ucIterating;
     return result;
 }
@@ -1611,11 +1611,11 @@ struct MagicTarget {
 void BSTArray_ForEach_CountActorValueEffects(Node* node, Arg* arg);
 
 // Visits the current node with its busy counter raised.
-void MagicTarget::ForEachActiveEffect(Arg* arg)
+void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 {
     if (Node* node = Get()) {
         ++node->busy;
-        BSTArray_ForEach_CountActorValueEffects(node, arg);
+        BSTArray_ForEach_CountActorValueEffects(node, arFunc);
         --node->busy;
     }
 }
@@ -1746,14 +1746,14 @@ struct Query {
 int MagicUtilities_lambda_676bdbe2_operator_call(void* target, Item* item);
 
 // Walks one list and stops at the first matching item the target rejects.
-void TESDataHandler_ForEachFormOfType_lambda_7994efec(TESDataHandler* owner, int index, Query* query) {
-    for (Item* item : owner->lists[index]) {
+void TESDataHandler_ForEachFormOfType_lambda_7994efec(TESDataHandler* owner, int aeType, Query* arFunc) {
+    for (Item* item : owner->lists[aeType]) {
         if (item) {
-            int kind = *query->wanted;
+            int kind = *arFunc->wanted;
             if (kind == 10 || item->kind == kind) {
                 bool disabled = ((item->flags >> 1) & 1) != 0;
                 if (!disabled) {
-                    if (MagicUtilities_lambda_676bdbe2_operator_call(query->target, item) == 0)
+                    if (MagicUtilities_lambda_676bdbe2_operator_call(arFunc->target, item) == 0)
                         break;
                 }
             }

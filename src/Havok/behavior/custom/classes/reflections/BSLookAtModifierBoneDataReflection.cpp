@@ -4,10 +4,10 @@
 // @f4 0x141df3310
 void BSLookAtModifierBoneData_ctor_hkFinishLoadedObjectFlag(void* object);
 
-void finishLoadedObjectBSLookAtModifierBoneData(void* object)
+void finishLoadedObjectBSLookAtModifierBoneData(void* p)
 {
-    if (object != 0)
-        BSLookAtModifierBoneData_ctor_hkFinishLoadedObjectFlag(object);
+    if (p != 0)
+        BSLookAtModifierBoneData_ctor_hkFinishLoadedObjectFlag(p);
 }
 
 // @f4 0x141df3330

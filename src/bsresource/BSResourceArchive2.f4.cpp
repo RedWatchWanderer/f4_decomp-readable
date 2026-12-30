@@ -719,15 +719,15 @@ public:
 struct WriterHandlePolicy;
 
 // src: PC_PDB_2019 0x141b719d0
-void ReplicateTo(const BSTSmartPointer<Cursor, WriterHandlePolicy>& writer, const ID& id)
+void ReplicateTo(const BSTSmartPointer<Cursor, WriterHandlePolicy>& arWriter, const ID& arNameID)
 {
-    Archive2::Index::Entry entry(writer.get()->entry);
-    entry.SetID(id);
-    Cursor* const cursor = writer.get();
+    Archive2::Index::Entry e(arWriter.get()->entry);
+    e.SetID(arNameID);
+    Cursor* const cursor = arWriter.get();
     DirectoryIndex* const directory = cursor->directory;
-    const bool found = directory->tree.CursorGoto(*cursor, entry.id);
-    directory->tree.CursorInsertAt(*cursor, entry, cursor->entry, found);
-    writer.get()->entry = entry;
+    const bool found = directory->tree.CursorGoto(*cursor, e.id);
+    directory->tree.CursorInsertAt(*cursor, e, cursor->entry, found);
+    arWriter.get()->entry = e;
 }
 }
 }
@@ -1491,9 +1491,9 @@ struct NameRegistrar {
 };
 
 // Registers the name with itself.
-void NameRegistrar::BSResourceArchive2_lambda_427b6610_operator_call(const char* name) {
+void NameRegistrar::BSResourceArchive2_lambda_427b6610_operator_call(const char* apPath) {
     RegistryOwner* owner = BSTSingletonSDMBase_pinstanceS_Archive2;
-    Register(owner->registry, BSFixedString(name));
+    Register(owner->registry, BSFixedString(apPath));
 }
 }   // namespace ns_BSResourceArchive2_lambda_427b6610_operator_call
 
@@ -1634,13 +1634,13 @@ void ClearArray(BSTArray<T*, Allocator>& array, bool releaseStorage);
 
 // src: PC_PDB_2019 0x141b72b60
 template <>
-void ClearArray(BSTArray<BSResource::SDirectory2::Cursor*, BSTArrayHeapAllocator>& array, bool releaseStorage)
+void ClearArray(BSTArray<BSResource::SDirectory2::Cursor*, BSTArrayHeapAllocator>& arArray, bool abFreeMemory)
 {
-    auto it = array.begin();
-    const auto end = array.end();
+    auto it = arArray.begin();
+    const auto end = arArray.end();
     for (; it != end; ++it)
         delete *it;
-    array.Clear(releaseStorage);
+    arArray.Clear(abFreeMemory);
 }
 }   // namespace ns_ClearArray_BSResource_SDirectory2_Cursor_BSTArrayHeapAllocator
 
@@ -2954,8 +2954,8 @@ namespace BSResource {
         };
 
         // Constructs the stream in place.
-        AsyncReaderStream* AsyncReaderStream::BSResource_Archive2_AsyncReaderStream_ctor_BSTSmartPointer(const ArchivePointer<ArchiveFile>& file, void* reader, uint32_t flags, const BSFixedString& name) {
-            this->AsyncReaderStream::AsyncReaderStream(file, reader, flags, name);
+        AsyncReaderStream* AsyncReaderStream::BSResource_Archive2_AsyncReaderStream_ctor_BSTSmartPointer(const ArchivePointer<ArchiveFile>& arspSource, void* aStartOffset, uint32_t aSizeInArchive, const BSFixedString& arNameText) {
+            this->AsyncReaderStream::AsyncReaderStream(arspSource, aStartOffset, aSizeInArchive, arNameText);
             return this;
         }
     }
@@ -3786,33 +3786,33 @@ struct PGFSEDL {
 typedef BSResource::Archive2::Index::Entry ArchiveEntry;
 // src: PC_PDB_2019 0x141b78e80
 template<>
-void PGFSEDL<ArchiveEntry, BSResource::ID, 4096>::InsertSplit(LeafNode* __restrict dest, LeafNode* __restrict src, const ArchiveEntry& entry, unsigned pos, BSResource::ID& split)
+void PGFSEDL<ArchiveEntry, BSResource::ID, 4096>::InsertSplit(LeafNode* __restrict apDest, LeafNode* __restrict apSrc, const ArchiveEntry& arEntry, unsigned auiPos, BSResource::ID& arKeySplit)
 {
-    if (pos < Half) {
-        CopyEntries(dest->EntryA, src->EntryA + Half, Half);
-        const unsigned count = Half - pos;
+    if (auiPos < Half) {
+        CopyEntries(apDest->EntryA, apSrc->EntryA + Half, Half);
+        const unsigned count = Half - auiPos;
         if (count) {
             size_t bytes = count * unsigned(sizeof(ArchiveEntry));
-            ArchiveEntry* first = src->EntryA + pos;
+            ArchiveEntry* first = apSrc->EntryA + auiPos;
             memmove_s(first + 1, bytes, first, bytes);
         }
-        new (src->EntryA + pos) ArchiveEntry(entry);
-        src->SetCount(Half + 1);
-        dest->SetCount(Half);
-        split.Set(src->EntryA[Half].id);
+        new (apSrc->EntryA + auiPos) ArchiveEntry(arEntry);
+        apSrc->SetCount(Half + 1);
+        apDest->SetCount(Half);
+        arKeySplit.Set(apSrc->EntryA[Half].id);
     } else {
-        pos -= Half;
-        CopyEntries(dest->EntryA, src->EntryA + Half, pos);
-        new (dest->EntryA + pos) ArchiveEntry(entry);
-        const unsigned count = Half - pos;
+        auiPos -= Half;
+        CopyEntries(apDest->EntryA, apSrc->EntryA + Half, auiPos);
+        new (apDest->EntryA + auiPos) ArchiveEntry(arEntry);
+        const unsigned count = Half - auiPos;
         if (count) {
             size_t bytes = count * unsigned(sizeof(ArchiveEntry));
-            const ArchiveEntry* first = src->EntryA + (pos + Half);
-            memcpy_s(dest->EntryA + (pos + 1), bytes, first, bytes);
+            const ArchiveEntry* first = apSrc->EntryA + (auiPos + Half);
+            memcpy_s(apDest->EntryA + (auiPos + 1), bytes, first, bytes);
         }
-        src->SetCount(Half);
-        dest->SetCount(Half + 1);
-        split.Set(src->EntryA[Half - 1].id);
+        apSrc->SetCount(Half);
+        apDest->SetCount(Half + 1);
+        arKeySplit.Set(apSrc->EntryA[Half - 1].id);
     }
 }
 }

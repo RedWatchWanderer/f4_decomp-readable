@@ -403,17 +403,17 @@ private:
 // src: PC_PDB_2019 0x140ab1820
 void HUDRollover::UpdateDisplayObject()
 {
-    const auto rollover = rolloverEvent.CopyEventData(kClearPending);
-    if (rollover.pending) {
-        if (rollover.value.HasValue())
-            ShowRollover(rollover.value.Get());
+    const auto currentRollover = rolloverEvent.CopyEventData(kClearPending);
+    if (currentRollover.pending) {
+        if (currentRollover.value.HasValue())
+            ShowRollover(currentRollover.value.Get());
         else
             HideRollover();
     }
 
-    const auto warning = crimeEvent.CopyEventData(kClearPending);
-    if (warning.pending && warning.value.HasValue())
-        SetDisplayWarningColor(warning.value.Get());
+    const auto currentCrime = crimeEvent.CopyEventData(kClearPending);
+    if (currentCrime.pending && currentCrime.value.HasValue())
+        SetDisplayWarningColor(currentCrime.value.Get());
 
     const auto remap = remapEvent.CopyEventData(kClearPending);
     if (remap.pending)

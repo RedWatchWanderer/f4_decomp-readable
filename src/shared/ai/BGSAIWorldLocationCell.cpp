@@ -25,10 +25,10 @@ struct PointerPair
 };
 
 // Fills both slots of the pair and hands the pair back.
-PointerPair *BGSAIWorldLocationCell_lambda_3763db3e_ctor(PointerPair *pPair, void *pFirst, void *pSecond)
+PointerPair *BGSAIWorldLocationCell_lambda_3763db3e_ctor(PointerPair *pPair, void *_ArHandle, void *_Pres)
 {
-    pPair->first = pFirst;
-    pPair->second = pSecond;
+    pPair->first = _ArHandle;
+    pPair->second = _Pres;
     return pPair;
 }
 }   // namespace ns_BGSAIWorldLocationCell_lambda_3763db3e_ctor
@@ -140,9 +140,9 @@ struct BGSAIWorldLocationInteriorCell {
 };
 
 
-float BGSAIWorldLocationInteriorCell_GetRefDistanceSqFrom(const BGSAIWorldLocationInteriorCell* self, TESObjectREFR* other)
+float BGSAIWorldLocationInteriorCell_GetRefDistanceSqFrom(const BGSAIWorldLocationInteriorCell* self, TESObjectREFR* apThatRef)
 {
-    if (other->pParentCell == self->ptr8)
+    if (apThatRef->pParentCell == self->ptr8)
         return 0.0f;
     return real_7f7fffff;
 }
@@ -226,22 +226,22 @@ void BGSSaveGameBuffer_SaveFormID_TESForm(void* buffer, const void* value, uint3
 void BGSSaveGameBuffer_ExpandBuffer(void* buffer, uint32_t capacity);
 }
 
-void BGSAIWorldLocationInteriorCell_SaveGame(const void* self, BGSSaveFormBuffer* buffer)
+void BGSAIWorldLocationInteriorCell_SaveGame(const void* self, BGSSaveFormBuffer* apSaveGameBuffer)
 {
     const unsigned char* source = static_cast<const unsigned char*>(self);
 
-    BGSSaveGameBuffer_SaveFormID_TESForm(buffer, *reinterpret_cast<const void* const*>(source + 0x08), 0);
+    BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, *reinterpret_cast<const void* const*>(source + 0x08), 0);
 
     const float x = *reinterpret_cast<const float*>(source + 0x10);
     const float y = *reinterpret_cast<const float*>(source + 0x14);
     const float z = *reinterpret_cast<const float*>(source + 0x18);
 
-    uint32_t& size = buffer->iBufferPosition;
+    uint32_t& size = apSaveGameBuffer->iBufferPosition;
     const uint32_t newSize = size + 12;
-    if (newSize > buffer->iBufferSize)
-        BGSSaveGameBuffer_ExpandBuffer(buffer, newSize);
+    if (newSize > apSaveGameBuffer->iBufferSize)
+        BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, newSize);
 
-    unsigned char* data = *reinterpret_cast<unsigned char**>(reinterpret_cast<char*>(buffer) + 0x08);
+    unsigned char* data = *reinterpret_cast<unsigned char**>(reinterpret_cast<char*>(apSaveGameBuffer) + 0x08);
     float* destination = reinterpret_cast<float*>(data + size);
     destination[0] = x;
     destination[1] = y;
@@ -306,13 +306,13 @@ extern Provider* BGSAIWorldLocationInteriorCell_LocFactory;
 
 void TESObjectCELL_DetermineCOCPlacement(void* self, NiPoint3* pos, NiPoint3* rot);
 
-void* BGSAIWorldLocationInteriorCell_Allocate(TESObjectCELL* self)
+void* BGSAIWorldLocationInteriorCell_Allocate(TESObjectCELL* apCell)
 {
     Node* node = BGSAIWorldLocationInteriorCell_LocFactory->GetNode();
-    node->owner = self;
+    node->owner = apCell;
 
-    NiPoint3 rot;
-    TESObjectCELL_DetermineCOCPlacement(self, &node->pos, &rot);
+    NiPoint3 unusedRotationInfo;
+    TESObjectCELL_DetermineCOCPlacement(apCell, &node->pos, &unusedRotationInfo);
     return node;
 }
 }   // namespace ns_BGSAIWorldLocationInteriorCell_Allocate
@@ -324,10 +324,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSAIWorldLocationCell_lambda_0c25a8c2_operator_call(const uint32_t& key, void* const& item)
+bool BGSAIWorldLocationCell_lambda_0c25a8c2_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -340,10 +340,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSAIWorldLocationCell_lambda_3d75a571_operator_call(const uint32_t& key, void* const& item)
+bool BGSAIWorldLocationCell_lambda_3d75a571_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -356,10 +356,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSAIWorldLocationCell_lambda_63166a71_operator_call(void* context, ManagedObject* const& object)
+bool BGSAIWorldLocationCell_lambda_63166a71_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -392,9 +392,9 @@ namespace ns_BGSAIWorldLocationCell_lambda_99506523_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool BGSAIWorldLocationCell_lambda_99506523_operator_call(void*, void* entry)
+bool BGSAIWorldLocationCell_lambda_99506523_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSAIWorldLocationCell_lambda_99506523_operator_call
@@ -405,9 +405,9 @@ namespace ns_BGSAIWorldLocationCell_lambda_99506523_helper_func_cdecl {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool BGSAIWorldLocationCell_lambda_99506523_helper_func_cdecl(void** handle)
+bool BGSAIWorldLocationCell_lambda_99506523_helper_func_cdecl(void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSAIWorldLocationCell_lambda_99506523_helper_func_cdecl
@@ -450,16 +450,16 @@ struct BGSSaveGameBuffer {
 extern "C" void BGSSaveGameBuffer_ExpandBuffer(BGSSaveGameBuffer* buffer, uint32_t requiredCapacity);
 
 // src: Fallout 4 1.10.163
-void AppendThreeWords(BGSSaveGameBuffer* buffer, const uint32_t* words)
+void AppendThreeWords(BGSSaveGameBuffer* buffer, const uint32_t* aData)
 {
     const uint32_t newSize = buffer->iBufferPosition + 12;
     if (newSize > buffer->iBufferSize)
         BGSSaveGameBuffer_ExpandBuffer(buffer, newSize);
 
     uint32_t* destination = reinterpret_cast<uint32_t*>(buffer->Buffer + buffer->iBufferPosition);
-    destination[0] = words[0];
-    destination[1] = words[1];
-    destination[2] = words[2];
+    destination[0] = aData[0];
+    destination[1] = aData[1];
+    destination[2] = aData[2];
     buffer->iBufferPosition = newSize;
 }
 }   // namespace ns_BGSSaveGameBuffer_SaveSimpleData_NiPoint3
@@ -475,10 +475,10 @@ struct ScopedThreadValue {
     uint32_t previous;
 };
 
-ScopedThreadValue::ScopedThreadValue(uint32_t value)
+ScopedThreadValue::ScopedThreadValue(uint32_t memContext)
 {
     previous = etMemContextS;
-    etMemContextS = value;
+    etMemContextS = memContext;
 }
 }   // namespace ns_AutoMemContext_ctor
 
@@ -785,9 +785,9 @@ class BGSLoadGameBuffer;
 class NiPoint3;
 void BGSLoadGameBuffer_LoadDataEndian(void*, void*, void*, int);
 
-void BGSLoadGameBuffer_LoadData_NiPoint3(BGSLoadGameBuffer* apArg1, NiPoint3* apArg2, void* apArg3)
+void BGSLoadGameBuffer_LoadData_NiPoint3(BGSLoadGameBuffer* apArg1, NiPoint3* apData, void* auiSize)
 {
-    BGSLoadGameBuffer_LoadDataEndian(apArg1, apArg2, apArg3, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apArg1, apData, auiSize, 4);
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadData_NiPoint3
 

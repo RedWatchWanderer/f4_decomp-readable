@@ -20,11 +20,11 @@ class hkTypeManager
 // src: PC_PDB_2019 0x141935bd0
 hkStringPtr hkTypeManager::Type::asString() const
 {
-	hkArray<char> buf;
-	hkOstream stream(buf);
+	hkArray<char> buffer;
+	hkOstream stream(buffer);
 	asText(stream);
-	buf.pushBack(0);
-	return buf.begin();
+	buffer.pushBack(0);
+	return buffer.begin();
 }
 }   // namespace ns_hkTypeManager_Type_asString
 

@@ -31,7 +31,7 @@ public:
 };
 
 // src: PC_PDB_2019 0x14174ed00
-void hknpMotion::getPointVelocity(const hkVector4f& position, hkVector4f& velocity) const
+void hknpMotion::getPointVelocity(const hkVector4f& position, hkVector4f& velOut) const
 {
     hkVector4f offset;
     offset.setSub(position, m_centerOfMassAndMassFactor);
@@ -39,5 +39,5 @@ void hknpMotion::getPointVelocity(const hkVector4f& position, hkVector4f& veloci
     angularVelocity._setRotatedDir(m_orientation, m_angularVelocity);
     hkVector4f tangentialVelocity;
     tangentialVelocity.setCross(angularVelocity, offset);
-    velocity.setAdd(tangentialVelocity, m_linearVelocity);
+    velOut.setAdd(tangentialVelocity, m_linearVelocity);
 }

@@ -91,20 +91,20 @@ struct Cls {
     void* data;
 };
 
-extern "C" void BSTArray_ConstructItems_BSPathingNode_BSPathingLocation(Cls* self, uint32_t index, uint32_t count, void* a, void* b)
+extern "C" void BSTArray_ConstructItems_BSPathingNode_BSPathingLocation(Cls* self, uint32_t aiStartIndex, uint32_t aiCount, void* aP0, void* aP1)
 {
-    uint8_t* rbx = static_cast<uint8_t*>(self->data) + static_cast<uint64_t>(index) * 0x48;
-    if (count != 0) {
-        uint64_t edi = count;
+    uint8_t* rbx = static_cast<uint8_t*>(self->data) + static_cast<uint64_t>(aiStartIndex) * 0x48;
+    if (aiCount != 0) {
+        uint64_t edi = aiCount;
         do {
             if (rbx != nullptr) {
-                BSPathingNode_ctor_BSPathingLocation_NiPoint3(rbx, a, b);
+                BSPathingNode_ctor_BSPathingLocation_NiPoint3(rbx, aP0, aP1);
             }
             rbx += 0x48;
             --edi;
         } while (edi != 0);
     }
-    BSPathingLocation_dtor(a);
+    BSPathingLocation_dtor(aP0);
 }
 }   // namespace ns_BSTArray_ConstructItems_BSPathingNode_BSPathingLocation
 
@@ -121,17 +121,17 @@ void BSTScatterTableBase_Rehash_IPathBuilderFactoryBase(char* registry);
 extern const void* AutoRegisterPathBuilderFactory_vftable_PathingRequestClosePoint[];   // vtable of the close-point path builder factory
 
 // Registers a close-point path builder factory under its type id, growing the registry until the insert succeeds.
-void** AutoRegisterPathBuilderFactory_ctor_PathingRequestClosePoint(void** self, unsigned int typeId)
+void** AutoRegisterPathBuilderFactory_ctor_PathingRequestClosePoint(void** self, unsigned int aIdentifier)
 {
     *self = AutoRegisterPathBuilderFactory_vftable_PathingRequestClosePoint;
-    const unsigned int key = typeId;
+    const unsigned int key = aIdentifier;
     void* factory = self;
     char* registry = BSTSingletonImplicit_QInstance_IPathBuilderFactoryBase() + 8;
     unsigned int hashOut;
     BSCRC32_GenerateCRC_2(&hashOut, key, 0);
     const unsigned int hash = hashOut;
     bool inserted;
-    while (!BSTScatterTableKernel_SetAt_QuestPathingRequest_2(registry, *(void**)(registry + 0x618), hash, &typeId, &factory, &inserted))
+    while (!BSTScatterTableKernel_SetAt_QuestPathingRequest_2(registry, *(void**)(registry + 0x618), hash, &aIdentifier, &factory, &inserted))
     {
         BSTScatterTableBase_Rehash_IPathBuilderFactoryBase(registry);
     }
@@ -200,16 +200,16 @@ PositionedEntryValue* BSPathingLocation_ctor_2(PositionedEntryValue* destination
 uint32_t BSTArray_Add_BSPathingNode(PositionedEntryArray* entries, PositionedEntryValue* value, const PositionVector* position);
 
 // src: reasoned name from copying the value and appending it with its position.
-uint32_t AddPositionedEntry(PositionedEntryOwner* owner, const PositionedEntryValue* value,
-                            const PositionVector& position)
+uint32_t AddPositionedEntry(PositionedEntryOwner* owner, const PositionedEntryValue* arLocation,
+                            const PositionVector& arTangent)
 {
     PositionVector coordinates;
-    coordinates.x = position.x;
-    coordinates.y = position.y;
-    coordinates.z = position.z;
+    coordinates.x = arTangent.x;
+    coordinates.y = arTangent.y;
+    coordinates.z = arTangent.z;
 
     PositionedEntryValue storage;
-    PositionedEntryValue* copy = BSPathingLocation_ctor_2(&storage, value);
+    PositionedEntryValue* copy = BSPathingLocation_ctor_2(&storage, arLocation);
     PositionedEntryArray* entries = reinterpret_cast<PositionedEntryArray*>(
         reinterpret_cast<unsigned char*>(owner) + 0x90);
     return BSTArray_Add_BSPathingNode(entries, copy, &coordinates);
@@ -307,11 +307,11 @@ struct ClosePointPathBuilderFactory
 };
 
 // src: reasoned name; owner RTTI AutoRegisterPathBuilderFactory<PathingRequestClosePoint, PathBuilderClosePointPath>, slot 1
-bool ClosePointPathBuilderFactory::BuildPath(const PathingRequestPtr& request, ClosePointPathPtr path) throw()
+bool ClosePointPathBuilderFactory::BuildPath(const PathingRequestPtr& request, ClosePointPathPtr aspRetSolution) throw()
 {
     bool result;
     if (request.ptr && request.ptr->GetTypeID() == PathingRequestClosePoint_GetClassType())
-        result = PathBuilderClosePointPath_BuildPath(&builders, ClosePointRequestPtr(static_cast<PathingRequestClosePoint*>(request.ptr)), path);
+        result = PathBuilderClosePointPath_BuildPath(&builders, ClosePointRequestPtr(static_cast<PathingRequestClosePoint*>(request.ptr)), aspRetSolution);
     else
         result = false;
     return result;

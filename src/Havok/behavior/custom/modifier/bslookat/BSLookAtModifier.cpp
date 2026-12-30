@@ -247,17 +247,17 @@ struct BSLookAtModifier
 extern char hkContainerHeapAllocator_s_alloc[];
 void hkMapBase_insert_uint64(unsigned __int64, void*, unsigned __int64, unsigned int);
 
-void BSLookAtModifier_getActiveEvents(const BSLookAtModifier* apThis, unsigned __int64 auiArg1)
+void BSLookAtModifier_getActiveEvents(const BSLookAtModifier* apThis, unsigned __int64 activeEvents)
 {
 	int u2b42 = apThis->m_restoreDefaultRefPosEventId;
 	if ((int)((unsigned int)u2b42) >= 0)
 	{
-	hkMapBase_insert_uint64(auiArg1, hkContainerHeapAllocator_s_alloc, u2b42, 1);
+	hkMapBase_insert_uint64(activeEvents, hkContainerHeapAllocator_s_alloc, u2b42, 1);
 	}
 	int u2e82 = apThis->m_snapToTargetEventId;
 	if ((int)((unsigned int)u2e82) >= 0)
 	{
-	hkMapBase_insert_uint64(auiArg1, hkContainerHeapAllocator_s_alloc, u2e82, 1);
+	hkMapBase_insert_uint64(activeEvents, hkContainerHeapAllocator_s_alloc, u2e82, 1);
 	}
 }
 }   // namespace ns_BSLookAtModifier_getActiveEvents
@@ -884,9 +884,9 @@ public:
     int m_capacityAndFlags;     // 0x0C
 };
 
-void hkArrayBase_BSLookAtModifierBoneData_clearAndDeallocate(hkArray<Element>* array, hkMemoryAllocator* allocator)
+void hkArrayBase_BSLookAtModifierBoneData_clearAndDeallocate(hkArray<Element>* array, hkMemoryAllocator* alloc)
 {
-    array->clearAndDeallocate(*allocator);
+    array->clearAndDeallocate(*alloc);
 }
 }   // namespace ns_hkArrayBase_BSLookAtModifierBoneData_clearAndDeallocate
 
@@ -920,13 +920,13 @@ public:
 
 // Grows the block to room for at least n items (doubling).  src: modding community (Buffout 4 PDB)
 template <>
-hkResult hkArrayBase<BSLookAtModifierBoneData>::_reserve(hkMemoryAllocator& allocator, int n)
+hkResult hkArrayBase<BSLookAtModifierBoneData>::_reserve(hkMemoryAllocator& alloc, int n)
 {
     int capacity = getCapacity();
     if (capacity < n) {
         int doubled = capacity * 2;
         int newCapacity = n < doubled ? doubled : n;
-        return hkArrayUtil::_reserve(allocator, this, newCapacity, sizeof(BSLookAtModifierBoneData));
+        return hkArrayUtil::_reserve(alloc, this, newCapacity, sizeof(BSLookAtModifierBoneData));
     }
     return HK_SUCCESS;
 }

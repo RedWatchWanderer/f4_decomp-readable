@@ -43,17 +43,17 @@ struct hkbStateMachine {
 };
 
 void hkbStateMachine::updateTransitionIntervalsForTime(
-    float afTimestep,
-    const TransitionInfoArray* apTransitions,
-    ByteArray& arFlags) {
-    if (apTransitions && apTransitions->bHasTimeBounded) {
-        int32_t iCount = apTransitions->iSize;
+    float timestep,
+    const TransitionInfoArray* transitions,
+    ByteArray& flags) {
+    if (transitions && transitions->bHasTimeBounded) {
+        int32_t iCount = transitions->iSize;
         for (int32_t i = 0; i < iCount; ++i) {
-            const TransitionInfo& rkInfo = apTransitions->pData[i];
-            uint8_t& rucFlag = arFlags.pData[i];
+            const TransitionInfo& rkInfo = transitions->pData[i];
+            uint8_t& rucFlag = flags.pData[i];
 
             if ((rkInfo.ucFlags & 2) && rkInfo.iToEventId == -1 && rkInfo.iToEventId2 == -1) {
-                if (fTimeInState + afTimestep >= rkInfo.fToTimeMin &&
+                if (fTimeInState + timestep >= rkInfo.fToTimeMin &&
                     (rkInfo.fToTimeMax <= 0.0f || fTimeInState <= rkInfo.fToTimeMax)) {
                     rucFlag |= 2;
                 } else {
@@ -62,7 +62,7 @@ void hkbStateMachine::updateTransitionIntervalsForTime(
             }
 
             if ((rkInfo.ucFlags & 1) && rkInfo.iFromEventId == -1 && rkInfo.iFromEventId2 == -1) {
-                if (fTimeInState + afTimestep >= rkInfo.fFromTimeMin &&
+                if (fTimeInState + timestep >= rkInfo.fFromTimeMin &&
                     (rkInfo.fFromTimeMax <= 0.0f || fTimeInState <= rkInfo.fFromTimeMax)) {
                     rucFlag |= 1;
                 } else {
@@ -262,13 +262,13 @@ class hkbStateMachine
 };
 
 // src: PC_PDB_2019 0x1418a0100
-bool hkbStateMachine::isTransitionInAbutmentRange(const hkbGeneratorSyncInfo& syncInfo,
-                                                  hkbTransitionEffect* transition) const
+bool hkbStateMachine::isTransitionInAbutmentRange(const hkbGeneratorSyncInfo& mySyncInfo,
+                                                  hkbTransitionEffect* transitionEffect) const
 {
-    if (syncInfo.m_duration != 0.0f)
+    if (mySyncInfo.m_duration != 0.0f)
     {
-        const float blendInDuration = transition ? transition->getBlendInDuration() : 0.0f;
-        return syncInfo.m_duration - blendInDuration <= syncInfo.m_localTime;
+        const float blendInDuration = transitionEffect ? transitionEffect->getBlendInDuration() : 0.0f;
+        return mySyncInfo.m_duration - blendInDuration <= mySyncInfo.m_localTime;
     }
     return true;
 }

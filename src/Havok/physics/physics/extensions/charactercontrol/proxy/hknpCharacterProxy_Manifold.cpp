@@ -886,29 +886,29 @@ void hkArrayUtil_reserve(void*, void*, void*, int, int);
 void hknpCharacterProxyInternals_createSurfaceConstraint(hknpCharacterProxyInternals*, void*, float, void*);
 void hknpCharacterProxyInternals_addMaxSlopePlane(void*, float, void*, int, Object2*);
 
-void hknpCharacterProxyInternals::createConstraintsFromManifold(float apArg2, Object2* apArg3)
+void hknpCharacterProxyInternals::createConstraintsFromManifold(float timeTravelled, Object2* constraints)
 {
     StackObj60 tmp;
     int value = m_manifold_m_size;
     int count = 0;
     __int64 offset = 0;
-    (&apArg3->m8)[0] = value;
-    (&apArg3->m8)[0] = value;
+    (&constraints->m8)[0] = value;
+    (&constraints->m8)[0] = value;
     if (value > 0)
     {
         __int64 r14v = 0;
         do
         {
-            hknpCharacterProxyInternals_createSurfaceConstraint(this, (uint8_t*)m_manifold_m_data + r14v, apArg2, (uint8_t*)apArg3->m0 + r14v);
-            hknpCharacterProxyInternals_addMaxSlopePlane(&tmp, m_maxSlopeCosine, &md0, count, apArg3);
+            hknpCharacterProxyInternals_createSurfaceConstraint(this, (uint8_t*)m_manifold_m_data + r14v, timeTravelled, (uint8_t*)constraints->m0 + r14v);
+            hknpCharacterProxyInternals_addMaxSlopePlane(&tmp, m_maxSlopeCosine, &md0, count, constraints);
             count = count + 1;
             r14v = r14v + 0x40;
         } while (count < value);
         offset = r14v;
     }
-    if (((int)((apArg3->mc & 0x3fffffff) - apArg3->m8)) < m_userPlanes && ((int)(apArg3->mc & 0x3fffffff)) < ((int)(m_userPlanes + apArg3->m8)))
+    if (((int)((constraints->mc & 0x3fffffff) - constraints->m8)) < m_userPlanes && ((int)(constraints->mc & 0x3fffffff)) < ((int)(m_userPlanes + constraints->m8)))
     {
-        hkArrayUtil_reserve(&tmp, hkContainerHeapAllocator_s_alloc, apArg3, (((int)(m_userPlanes + apArg3->m8)) < ((int)((apArg3->mc & 0x3fffffff) + (apArg3->mc & 0x3fffffff))) ? (apArg3->mc & 0x3fffffff) + (apArg3->mc & 0x3fffffff) : m_userPlanes + apArg3->m8), 0x40);
+        hkArrayUtil_reserve(&tmp, hkContainerHeapAllocator_s_alloc, constraints, (((int)(m_userPlanes + constraints->m8)) < ((int)((constraints->mc & 0x3fffffff) + (constraints->mc & 0x3fffffff))) ? (constraints->mc & 0x3fffffff) + (constraints->mc & 0x3fffffff) : m_userPlanes + constraints->m8), 0x40);
     }
 }
 }   // namespace ns_hknpCharacterProxyInternals_createConstraintsFromManifold
@@ -1409,11 +1409,11 @@ public:
 
 // src: PC_PDB_2019 0x141a8bcc0
 template <>
-hkResult hkArray<Elem, LocalAlloc>::reserve(int n) {
+hkResult hkArray<Elem, LocalAlloc>::reserve(int size) {
     int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
+    if (cap < size) {
         int cap2 = 2 * cap;
-        int newCap = (n < cap2) ? cap2 : n;
+        int newCap = (size < cap2) ? cap2 : size;
         return hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
     }
     return hkResult(0);
@@ -1441,13 +1441,13 @@ public:
 
 // src: PC_PDB_2019 0x141a8bd60
 template <>
-void hkArray<Elem, LocalAlloc>::setSize(int n) {
+void hkArray<Elem, LocalAlloc>::setSize(int size) {
     int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
+    if (cap < size) {
         int cap2 = 2 * cap;
-        int newCap = (n < cap2) ? cap2 : n;
+        int newCap = (size < cap2) ? cap2 : size;
         hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
     }
-    m_size = n;
+    m_size = size;
 }
 }   // namespace ns_hkArray_hknpCharacterProxy_Contact_hkContainerHeapAllocator_setSize

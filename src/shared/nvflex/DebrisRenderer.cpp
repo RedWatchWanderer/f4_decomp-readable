@@ -87,7 +87,7 @@ struct DebrisRenderer {
 #pragma pack(pop)
 
 // Constructs the debris renderer.  src: RTTI (DebrisRenderer@NVFlex)
-DebrisRenderer* NVFlex_DebrisRenderer_ctor(DebrisRenderer* self, void* pArg)
+DebrisRenderer* NVFlex_DebrisRenderer_ctor(DebrisRenderer* self, void* sim)
 {
     void** pVTable = &self->m_pVTable;
     *pVTable = NiRefObject_vftable;
@@ -102,7 +102,7 @@ DebrisRenderer* NVFlex_DebrisRenderer_ctor(DebrisRenderer* self, void* pArg)
 
     self->m_uField24 = 0;
     self->m_uField38 = 0;
-    self->m_pField40 = pArg;
+    self->m_pField40 = sim;
     return self;
 }
 }   // namespace ns_NVFlex_DebrisRenderer_ctor
@@ -284,14 +284,14 @@ extern unsigned __int64 TaskQueueInterface_pInstance;
 void BSPrecomputedVisibility_MultiCellVisibilityData_UnregisterDynamicObject(unsigned __int64, unsigned __int64);
 void TaskQueueInterface_QueueNodeDetach(unsigned __int64, unsigned __int64);
 
-void DebrisRenderer_lambda_3633d308_operator_call(void*, void*, Arg2* apArg2)
+void DebrisRenderer_lambda_3633d308_operator_call(void*, void*, Arg2* debrisNode)
 {
 	unsigned __int64 v0 = BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData;
 	if (v0)
 	{
-	BSPrecomputedVisibility_MultiCellVisibilityData_UnregisterDynamicObject(v0, apArg2->u0);
+	BSPrecomputedVisibility_MultiCellVisibilityData_UnregisterDynamicObject(v0, debrisNode->u0);
 	}
-	TaskQueueInterface_QueueNodeDetach(TaskQueueInterface_pInstance, apArg2->u0);
+	TaskQueueInterface_QueueNodeDetach(TaskQueueInterface_pInstance, debrisNode->u0);
 }
 }   // namespace ns_DebrisRenderer_lambda_3633d308_operator_call
 
@@ -309,14 +309,14 @@ extern unsigned __int64 TaskQueueInterface_pInstance;
 void BSPrecomputedVisibility_MultiCellVisibilityData_UnregisterDynamicObject(unsigned __int64, unsigned __int64);
 void TaskQueueInterface_QueueNodeDetach(unsigned __int64, unsigned __int64);
 
-void DebrisRenderer_lambda_3633d308_helper_func_cdecl(void*, Arg1* apArg1)
+void DebrisRenderer_lambda_3633d308_helper_func_cdecl(void*, Arg1* debrisNode)
 {
 	unsigned __int64 v0 = BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData;
 	if (v0)
 	{
-	BSPrecomputedVisibility_MultiCellVisibilityData_UnregisterDynamicObject(v0, apArg1->u0);
+	BSPrecomputedVisibility_MultiCellVisibilityData_UnregisterDynamicObject(v0, debrisNode->u0);
 	}
-	TaskQueueInterface_QueueNodeDetach(TaskQueueInterface_pInstance, apArg1->u0);
+	TaskQueueInterface_QueueNodeDetach(TaskQueueInterface_pInstance, debrisNode->u0);
 }
 }   // namespace ns_DebrisRenderer_lambda_3633d308_helper_func_cdecl
 
@@ -327,10 +327,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool DebrisRenderer_lambda_ecd9c526_operator_call(const uint32_t& key, void* const& item)
+bool DebrisRenderer_lambda_ecd9c526_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -343,10 +343,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool DebrisRenderer_lambda_94c1c25f_operator_call(const uint32_t& key, void* const& item)
+bool DebrisRenderer_lambda_94c1c25f_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -359,10 +359,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool DebrisRenderer_lambda_39a0dd81_operator_call(void* context, ManagedObject* const& object)
+bool DebrisRenderer_lambda_39a0dd81_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -379,10 +379,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool DebrisRenderer_lambda_39a0dd81_helper_func_cdecl(ManagedObject* const& object)
+bool DebrisRenderer_lambda_39a0dd81_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -397,9 +397,9 @@ namespace ns_DebrisRenderer_lambda_ce260b4f_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool DebrisRenderer_lambda_ce260b4f_operator_call(void*, void* entry)
+bool DebrisRenderer_lambda_ce260b4f_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_DebrisRenderer_lambda_ce260b4f_operator_call
@@ -432,11 +432,11 @@ uint32_t BSCRC32_CRC_TESObjectCELL_DebrisRenderer(uint64_t* value, uint32_t seed
 namespace ns_BSCRC32_CRC_TESObjectCELL_BSIntToType_DebrisRenderer {
 void BSCRC32_GenerateCRC_uint64(uint32_t*, uint64_t, uint32_t);
 
-uint32_t BSCRC32_CRC_TESObjectCELL_BSIntToType_DebrisRenderer(uint64_t* source, uint32_t scale, uint32_t count)
+uint32_t BSCRC32_CRC_TESObjectCELL_BSIntToType_DebrisRenderer(uint64_t* aData, uint32_t aInitialValue, uint32_t count)
 {
-    uint32_t value;
-    BSCRC32_GenerateCRC_uint64(&value, *source, scale);
-    return value;
+    uint32_t uiCRC;
+    BSCRC32_GenerateCRC_uint64(&uiCRC, *aData, aInitialValue);
+    return uiCRC;
 }
 }   // namespace ns_BSCRC32_CRC_TESObjectCELL_BSIntToType_DebrisRenderer
 
@@ -486,17 +486,17 @@ struct HashTable
     bool Get(HashEntry* entries, unsigned int hash, const unsigned __int64* key, RefPtr& out);
 };
 
-bool HashTable::Get(HashEntry* entries, unsigned int hash, const unsigned __int64* key, RefPtr& out)
+bool HashTable::Get(HashEntry* apTable, unsigned int auiHashValue, const unsigned __int64* aKey, RefPtr& aValue)
 {
     HashEntry* found = 0;
-    if (entries)
+    if (apTable)
     {
-        HashEntry* entry = &entries[hash & (capacity - 1)];
+        HashEntry* entry = &apTable[auiHashValue & (capacity - 1)];
         if (entry && entry->next)
         {
             do
             {
-                if (entry->key == *key)
+                if (entry->key == *aKey)
                 {
                     found = entry;
                     break;
@@ -507,7 +507,7 @@ bool HashTable::Get(HashEntry* entries, unsigned int hash, const unsigned __int6
     }
     bool result = found != 0;
     if (result)
-        out = found->value;
+        aValue = found->value;
     return result;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESObjectCELL_NiPointer_DebrisRenderer
@@ -547,7 +547,7 @@ public:
     Entry* entries;
 };
 
-void EntryTable::BSTScatterTableBase_KillTable_TESObjectCELL_DebrisNode(EntryCallback callback, bool freeMemory)
+void EntryTable::BSTScatterTableBase_KillTable_TESObjectCELL_DebrisNode(EntryCallback aFunctor, bool abFreeMemory)
 {
     Entry* e = entries;
     if (e) {
@@ -556,7 +556,7 @@ void EntryTable::BSTScatterTableBase_KillTable_TESObjectCELL_DebrisNode(EntryCal
             do {
                 --i;
                 if (e->data != 0) {
-                    callback(e, &e->shared);
+                    aFunctor(e, &e->shared);
                     DebrisNode* s = e->shared;
                     e->data = 0;
                     if (s && AtomicDecrement(&s->refCount) == 0)
@@ -565,7 +565,7 @@ void EntryTable::BSTScatterTableBase_KillTable_TESObjectCELL_DebrisNode(EntryCal
                 ++e;
             } while (i != 0);
         }
-        if (freeMemory) {
+        if (abFreeMemory) {
             Entry* block = entries;
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -720,19 +720,19 @@ struct ScatterTable {
 };
 
 // src: PC_PDB_2019 0x1402645c0
-bool ScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESObjectCELL_NiPointer_DebrisRenderer(ScatterEntry* entries, uint32_t hash, const uint64_t* key, const NiPtr* value) {
+bool ScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESObjectCELL_NiPointer_DebrisRenderer(ScatterEntry* entries, uint32_t auiHashValue, const uint64_t* aKey, const NiPtr* aValue) {
     bool result = false;
     if (entries) {
-        ScatterEntry* entry = &entries[hash & (capacity - 1)];
+        ScatterEntry* entry = &entries[auiHashValue & (capacity - 1)];
         if (!entry->next) {
-            new (entry) ScatterEntry(*key, *value, sentinel);
+            new (entry) ScatterEntry(*aKey, *aValue, sentinel);
             --freeCount;
             result = true;
         } else {
             ScatterEntry* cur = entry;
             do {
-                if (cur->key == *key) {
-                    cur->value = *value;
+                if (cur->key == *aKey) {
+                    cur->value = *aValue;
                     result = true;
                     break;
                 }
@@ -746,7 +746,7 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESObjectCE
                     BSCRC32_GenerateCRC_uint64(&existingHash, entry->key, 0);
                     ScatterEntry* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
-                        new (freeEntry) ScatterEntry(*key, *value, entry->next);
+                        new (freeEntry) ScatterEntry(*aKey, *aValue, entry->next);
                         entry->next = freeEntry;
                     } else {
                         while (home->next != entry) {
@@ -754,7 +754,7 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESObjectCE
                         }
                         memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
                         home->next = freeEntry;
-                        new (entry) ScatterEntry(*key, *value, sentinel);
+                        new (entry) ScatterEntry(*aKey, *aValue, sentinel);
                     }
                     result = true;
                 }
@@ -772,12 +772,12 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESObjectCELL_NiPointer_DebrisRenderer(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
 
 // Inserts a key and value into the table, growing it until the insert succeeds.
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_TESObjectCELL_NiPointer_DebrisRenderer(ScatterTable* table, const uint64_t* key, uint64_t value, uint64_t extra)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_TESObjectCELL_NiPointer_DebrisRenderer(ScatterTable* table, const uint64_t* aKey, uint64_t aValue, uint64_t arPreviousValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESObjectCELL_NiPointer_DebrisRenderer(table, table->entries, keyHash, key, value, extra)) {
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESObjectCELL_NiPointer_DebrisRenderer(table, table->entries, keyHash, aKey, aValue, arPreviousValue)) {
         BSTScatterTableBase_Rehash_DebrisNode(table);
     }
 }
@@ -1070,9 +1070,9 @@ struct TESObjectCELLNiPointerNVFlex_DebrisNodeEntryAllocator {
 };
 
 // Allocates the entry block for count entries.
-void* TESObjectCELLNiPointerNVFlex_DebrisNodeEntryAllocator::BSTScatterTableHeapAllocator_Allocate_DebrisNode(uint32_t count)
+void* TESObjectCELLNiPointerNVFlex_DebrisNodeEntryAllocator::BSTScatterTableHeapAllocator_Allocate_DebrisNode(uint32_t auiCount)
 {
-    return GetMemoryManager().MemoryManager_Allocate(count * sizeof(TESObjectCELLNiPointerNVFlex_DebrisNodeEntry), 0, false);
+    return GetMemoryManager().MemoryManager_Allocate(auiCount * sizeof(TESObjectCELLNiPointerNVFlex_DebrisNodeEntry), 0, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_DebrisNode
 
@@ -1086,12 +1086,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_DebrisNode(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_DebrisNode(void*, void* apBlock)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_DebrisNode
 
@@ -1140,9 +1140,9 @@ struct TableOwner
 };
 
 // Looks a key up in the owner's table and returns whether it was found.
-bool BSTHashMapBase_GetAt_TESObjectCELL(TableOwner* owner, void* const& key, void*& value)
+bool BSTHashMapBase_GetAt_TESObjectCELL(TableOwner* owner, void* const& aKey, void*& aValue)
 {
-    return owner->table.Lookup(key, value);
+    return owner->table.Lookup(aKey, aValue);
 }
 }   // namespace ns_BSTHashMapBase_GetAt_TESObjectCELL
 
@@ -1164,17 +1164,17 @@ struct Table
 };
 
 // Finds the entry for the key in the hashed bucket chain, or null.
-Entry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESObjectCELL_NiPointer_DebrisRenderer_2(Table* table, Entry* entries, uint32_t hash, const uint64_t* key)
+Entry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESObjectCELL_NiPointer_DebrisRenderer_2(Table* table, Entry* apTable, uint32_t aHashValue, const uint64_t* aKey)
 {
     Entry* result = 0;
-    if (entries)
+    if (apTable)
     {
-        Entry* entry = &entries[hash & (table->capacity - 1)];
+        Entry* entry = &apTable[aHashValue & (table->capacity - 1)];
         if (entry && entry->next)
         {
             do
             {
-                if (entry->key == *key)
+                if (entry->key == *aKey)
                 {
                     result = entry;
                     break;
@@ -1211,11 +1211,11 @@ struct KeyedMap
 };
 
 // Inserts or replaces the value stored under key.
-bool KeyedMap::BSTScatterTableBase_GetAtImpl_DebrisNode(const uint64_t& key, MapValue* value)
+bool KeyedMap::BSTScatterTableBase_GetAtImpl_DebrisNode(const uint64_t& aKey, MapValue* aValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, key, 0);
-    return BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESObjectCELL_NiPointer_DebrisRenderer(entries, hash, key, value);
+    BSCRC32_GenerateCRC_uint64(&hash, aKey, 0);
+    return BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESObjectCELL_NiPointer_DebrisRenderer(entries, hash, aKey, aValue);
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_DebrisNode
 
@@ -1240,15 +1240,15 @@ struct TESObjectCELLNiPointerNVFlex_DebrisNodeEntryKernel {
 };
 
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-TESObjectCELLNiPointerNVFlex_DebrisNodeEntry* TESObjectCELLNiPointerNVFlex_DebrisNodeEntryKernel::BSTScatterTableKernel_GetNewEntry_DebrisNode(TESObjectCELLNiPointerNVFlex_DebrisNodeEntry* entries)
+TESObjectCELLNiPointerNVFlex_DebrisNodeEntry* TESObjectCELLNiPointerNVFlex_DebrisNodeEntryKernel::BSTScatterTableKernel_GetNewEntry_DebrisNode(TESObjectCELLNiPointerNVFlex_DebrisNodeEntry* apTable)
 {
     TESObjectCELLNiPointerNVFlex_DebrisNodeEntry* entry = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
-            if (!entries[freeIndex].next) {
-                entry = &entries[freeIndex];
+            if (!apTable[freeIndex].next) {
+                entry = &apTable[freeIndex];
             }
         } while (!entry);
         --freeCount;
@@ -1388,13 +1388,13 @@ namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESObjectCELL_NiP
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_DebrisNode(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESObjectCELL_NiPointer_DebrisRenderer_2(HashTable* table, HashEntry* entries, uint32_t hash, const HashEntry* entry)
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESObjectCELL_NiPointer_DebrisRenderer_2(HashTable* table, HashEntry* entries, uint32_t auiHashValue, const HashEntry* apEntry)
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
+        HashEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
         if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), entry, sizeof(*entry));
+            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
             bucket->next = table->chainEnd;
             --table->freeCount;
         } else {
@@ -1403,7 +1403,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESObjectCELL_NiPointer_D
             BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
             HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), entry, sizeof(*entry));
+                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
                 freeEntry->next = bucket->next;
                 bucket->next = freeEntry;
             } else {
@@ -1411,7 +1411,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESObjectCELL_NiPointer_D
                     home = home->next;
                 memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
                 home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), entry, sizeof(*entry));
+                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
                 bucket->next = table->chainEnd;
             }
         }
@@ -1427,13 +1427,13 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESObjectCELL_NiPointer_DebrisRenderer(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_DebrisNode(HashMap* map);
 
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_TESObjectCELL_NiPointer_DebrisRenderer_2(HashMap* map, void** key, void** value)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_TESObjectCELL_NiPointer_DebrisRenderer_2(HashMap* map, void** aKey, void** aValue)
 {
     bool result;
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESObjectCELL_NiPointer_DebrisRenderer(map, map->entries, keyHash, key, value, &result))
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESObjectCELL_NiPointer_DebrisRenderer(map, map->entries, keyHash, aKey, aValue, &result))
         BSTScatterTableBase_Rehash_DebrisNode(map);
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_TESObjectCELL_NiPointer_DebrisRenderer_2

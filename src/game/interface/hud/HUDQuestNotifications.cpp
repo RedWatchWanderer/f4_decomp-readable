@@ -195,9 +195,9 @@ struct SetResourcePriority
     bool HUDQuestNotifications_lambda_4fa3d27f_operator_call(Resource* const& entry) const;
 };
 
-bool SetResourcePriority::HUDQuestNotifications_lambda_4fa3d27f_operator_call(Resource* const& entry) const
+bool SetResourcePriority::HUDQuestNotifications_lambda_4fa3d27f_operator_call(Resource* const& aHandle) const
 {
-    Resource* resource = entry;
+    Resource* resource = aHandle;
     if (resource)
         BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->GetPriorityQueue(), resource, priority);
     return false;
@@ -210,9 +210,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool HUDQuestNotifications_lambda_7516fdc5_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *value, *key);
+bool HUDQuestNotifications_lambda_7516fdc5_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -225,10 +225,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool HUDQuestNotifications_lambda_acd249b4_operator_call(void* context, ManagedObject* const& object)
+bool HUDQuestNotifications_lambda_acd249b4_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -245,10 +245,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool HUDQuestNotifications_lambda_acd249b4_helper_func_cdecl(ManagedObject* const& object)
+bool HUDQuestNotifications_lambda_acd249b4_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -264,9 +264,9 @@ namespace ns_HUDQuestNotifications_lambda_d04a5026_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool HUDQuestNotifications_lambda_d04a5026_operator_call(void*, void** handle)
+bool HUDQuestNotifications_lambda_d04a5026_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_HUDQuestNotifications_lambda_d04a5026_operator_call
@@ -277,8 +277,8 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* object);
 
 // Hands the object to the global manager and reports success.
-bool HUDQuestNotifications_lambda_d04a5026_helper_func_cdecl(void* object) {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, object);
+bool HUDQuestNotifications_lambda_d04a5026_helper_func_cdecl(void* aHandle) {
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_HUDQuestNotifications_lambda_d04a5026_helper_func_cdecl
@@ -307,7 +307,7 @@ struct SmallPointerArray : public BSTSmallArrayHeapAllocator<64>, public BSTArra
 
 // src: reasoned name (BSTSmallArray<T*>::push_back, one instance of the template). Appends the item and returns its
 // index, or -1 when the array could not grow.
-uint32_t BSTArray_Add_BSGFxShaderFXTarget_64(SmallPointerArray* array, PushedItem* item)
+uint32_t BSTArray_Add_BSGFxShaderFXTarget_64(SmallPointerArray* array, PushedItem* aP0)
 {
     BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<64> > functor(array);
     uint32_t index = array->AddUninitialized(functor, array->capacityAndFlag & 0x7fffffff, sizeof(PushedItem*));
@@ -315,7 +315,7 @@ uint32_t BSTArray_Add_BSGFxShaderFXTarget_64(SmallPointerArray* array, PushedIte
         PushedItem** items = (array->capacityAndFlag & 0x80000000)
                                  ? reinterpret_cast<PushedItem**>(array->inlineData)
                                  : static_cast<PushedItem**>(array->heapData);
-        new (&items[index]) PushedItem*(item);
+        new (&items[index]) PushedItem*(aP0);
     }
     return index;
 }
@@ -328,10 +328,10 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_BSTValueRequestEvent_ObjectivesInWayOfXP_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_BSTValueRequestEvent_ObjectivesInWayOfXP_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
     int32_t index = -1;
-    for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -347,11 +347,11 @@ struct PointerArray {
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_BSTEventSink_BSTValueRequestEvent_ObjectivesInWayOfXP(PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_BSTValueRequestEvent_ObjectivesInWayOfXP(PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (array->elements[i] == item) {
+    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
+        if (arArray->elements[i] == arValue) {
             index = i;
         }
     }
@@ -366,10 +366,10 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_ObjectivesInWayOfXP_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_ObjectivesInWayOfXP_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
     int32_t index = -1;
-    for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -385,11 +385,11 @@ struct PointerArray {
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_BSTEventSink_ObjectivesInWayOfXP(PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_ObjectivesInWayOfXP(PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (array->elements[i] == item) {
+    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
+        if (arArray->elements[i] == arValue) {
             index = i;
         }
     }
@@ -403,11 +403,11 @@ extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_
 extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ObjectivesInWayOfXP;
 void* BSTGlobalEvent_EventSource_BSTValueRequestEvent_ObjectivesInWayOfXP_ctor(void*, void*);
 
-void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_ObjectivesInWayOfXP(void* apArg1)
+void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_ObjectivesInWayOfXP(void* aArg1)
 {
     if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ObjectivesInWayOfXP == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ObjectivesInWayOfXP = BSTGlobalEvent_EventSource_BSTValueRequestEvent_ObjectivesInWayOfXP_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ObjectivesInWayOfXP, apArg1);
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ObjectivesInWayOfXP = BSTGlobalEvent_EventSource_BSTValueRequestEvent_ObjectivesInWayOfXP_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ObjectivesInWayOfXP, aArg1);
     }
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_ObjectivesInWayOfXP
@@ -431,11 +431,11 @@ extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_
 extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ObjectivesInWayOfXP;
 void* BSTGlobalEvent_EventSource_BSTValueRequestEvent_ObjectivesInWayOfXP_ctor(void*, void*);
 
-void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_ObjectivesInWayOfXP(void* apArg1)
+void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_ObjectivesInWayOfXP(void* aArg1)
 {
     if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ObjectivesInWayOfXP == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ObjectivesInWayOfXP = BSTGlobalEvent_EventSource_BSTValueRequestEvent_ObjectivesInWayOfXP_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ObjectivesInWayOfXP, apArg1);
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ObjectivesInWayOfXP = BSTGlobalEvent_EventSource_BSTValueRequestEvent_ObjectivesInWayOfXP_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ObjectivesInWayOfXP, aArg1);
     }
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_ObjectivesInWayOfXP
@@ -446,11 +446,11 @@ extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_Object
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_ObjectivesInWayOfXP;
 void* BSTGlobalEvent_EventSource_ObjectivesInWayOfXP_ctor(void*, void*);
 
-void BSTSingletonSDMBase_InitSDM_EventSource_ObjectivesInWayOfXP(void* apArg1)
+void BSTSingletonSDMBase_InitSDM_EventSource_ObjectivesInWayOfXP(void* aArg1)
 {
     if (BSTSingletonSDMBase_pinstanceS_EventSource_ObjectivesInWayOfXP == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_EventSource_ObjectivesInWayOfXP = BSTGlobalEvent_EventSource_ObjectivesInWayOfXP_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ObjectivesInWayOfXP, apArg1);
+        BSTSingletonSDMBase_pinstanceS_EventSource_ObjectivesInWayOfXP = BSTGlobalEvent_EventSource_ObjectivesInWayOfXP_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ObjectivesInWayOfXP, aArg1);
     }
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_ObjectivesInWayOfXP
@@ -470,11 +470,11 @@ struct BSTEventSinkBSTValueRequestEventObjectivesInWayOfXPEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray(BSTEventSinkBSTValueRequestEventObjectivesInWayOfXPPtrArray& array, BSTEventSinkBSTValueRequestEventObjectivesInWayOfXP*& key, BSTEventSinkBSTValueRequestEventObjectivesInWayOfXPEqualFunctor& equal)
+bool IsInArray(BSTEventSinkBSTValueRequestEventObjectivesInWayOfXPPtrArray& arArray, BSTEventSinkBSTValueRequestEventObjectivesInWayOfXP*& arValue, BSTEventSinkBSTValueRequestEventObjectivesInWayOfXPEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkBSTValueRequestEventObjectivesInWayOfXP**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkBSTValueRequestEventObjectivesInWayOfXP**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -492,11 +492,11 @@ struct BSTEventSinkBSTValueRequestEventObjectivesInWayOfXPPtrArray : BSTArrayHea
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray(BSTEventSinkBSTValueRequestEventObjectivesInWayOfXPPtrArray& array, BSTEventSinkBSTValueRequestEventObjectivesInWayOfXP*& key)
+bool IsInArray(BSTEventSinkBSTValueRequestEventObjectivesInWayOfXPPtrArray& arArray, BSTEventSinkBSTValueRequestEventObjectivesInWayOfXP*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkBSTValueRequestEventObjectivesInWayOfXP**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkBSTValueRequestEventObjectivesInWayOfXP**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -519,11 +519,11 @@ struct BSTEventSinkObjectivesInWayOfXPEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray(BSTEventSinkObjectivesInWayOfXPPtrArray& array, BSTEventSinkObjectivesInWayOfXP*& key, BSTEventSinkObjectivesInWayOfXPEqualFunctor& equal)
+bool IsInArray(BSTEventSinkObjectivesInWayOfXPPtrArray& arArray, BSTEventSinkObjectivesInWayOfXP*& arValue, BSTEventSinkObjectivesInWayOfXPEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkObjectivesInWayOfXP**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkObjectivesInWayOfXP**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -541,11 +541,11 @@ struct BSTEventSinkObjectivesInWayOfXPPtrArray : BSTArrayHeapAllocator, BSTArray
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray(BSTEventSinkObjectivesInWayOfXPPtrArray& array, BSTEventSinkObjectivesInWayOfXP*& key)
+bool IsInArray(BSTEventSinkObjectivesInWayOfXPPtrArray& arArray, BSTEventSinkObjectivesInWayOfXP*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkObjectivesInWayOfXP**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkObjectivesInWayOfXP**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -571,11 +571,11 @@ Owner* BSTGlobalEvent_EventSource_ctor_HUDNotificationDisplayEvent(Pool* pool, P
 void BSTEventSource_BSTValueRequestEvent_HUDNotificationDisplayEvent_Notify(Part* part, Item* item);
 
 // Creates the global on first use, then hands it the item.
-void BSTGlobalEvent_Notify_BSTValueRequestEvent_HUDNotificationDisplayEvent(Item* item)
+void BSTGlobalEvent_Notify_BSTValueRequestEvent_HUDNotificationDisplayEvent(Item* arEvent)
 {
     if (!BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDNotificationDisplayEvent)
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDNotificationDisplayEvent = BSTGlobalEvent_EventSource_ctor_HUDNotificationDisplayEvent(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_HUDNotificationDisplayEvent, &BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->part);
-    BSTEventSource_BSTValueRequestEvent_HUDNotificationDisplayEvent_Notify(&BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDNotificationDisplayEvent->part, item);
+    BSTEventSource_BSTValueRequestEvent_HUDNotificationDisplayEvent_Notify(&BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDNotificationDisplayEvent->part, arEvent);
 }
 }   // namespace ns_BSTGlobalEvent_Notify_BSTValueRequestEvent_HUDNotificationDisplayEvent
 
@@ -597,11 +597,11 @@ Owner* BSTGlobalEvent_EventSource_ctor_HUDObjectiveDisplayEvent(Pool* pool, Part
 void BSTEventSource_BSTValueRequestEvent_HUDObjectiveDisplayEvent_Notify(Part* part, Item* item);
 
 // Creates the global on first use, then hands it the item.
-void BSTGlobalEvent_Notify_BSTValueRequestEvent_HUDObjectiveDisplayEvent(Item* item)
+void BSTGlobalEvent_Notify_BSTValueRequestEvent_HUDObjectiveDisplayEvent(Item* arEvent)
 {
     if (!BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDObjectiveDisplayEvent)
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDObjectiveDisplayEvent = BSTGlobalEvent_EventSource_ctor_HUDObjectiveDisplayEvent(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_HUDObjectiveDisplayEvent, &BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->part);
-    BSTEventSource_BSTValueRequestEvent_HUDObjectiveDisplayEvent_Notify(&BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDObjectiveDisplayEvent->part, item);
+    BSTEventSource_BSTValueRequestEvent_HUDObjectiveDisplayEvent_Notify(&BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDObjectiveDisplayEvent->part, arEvent);
 }
 }   // namespace ns_BSTGlobalEvent_Notify_BSTValueRequestEvent_HUDObjectiveDisplayEvent
 
@@ -625,7 +625,7 @@ Manager* BSTGlobalEvent_EventSource_ctor_ShowingExperienceEvent(void* storage, v
 void BSTEventSource_BSTValueRequestEvent_ShowingExperienceEvent_Notify(void* items, void* item);
 
 // Add `item` to the manager, creating the manager on first use.
-void BSTGlobalEvent_Notify_BSTValueRequestEvent_ShowingExperienceEvent(void* item)
+void BSTGlobalEvent_Notify_BSTValueRequestEvent_ShowingExperienceEvent(void* arEvent)
 {
     Manager* manager = BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingExperienceEvent;
     if (manager == NULL)
@@ -633,7 +633,7 @@ void BSTGlobalEvent_Notify_BSTValueRequestEvent_ShowingExperienceEvent(void* ite
         manager = BSTGlobalEvent_EventSource_ctor_ShowingExperienceEvent(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ShowingExperienceEvent, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->data);
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingExperienceEvent = manager;
     }
-    BSTEventSource_BSTValueRequestEvent_ShowingExperienceEvent_Notify(manager->items, item);
+    BSTEventSource_BSTValueRequestEvent_ShowingExperienceEvent_Notify(manager->items, arEvent);
 }
 }   // namespace ns_BSTGlobalEvent_Notify_BSTValueRequestEvent_ShowingExperienceEvent
 
@@ -657,7 +657,7 @@ Manager* BSTGlobalEvent_EventSource_CanDisplayNextHUDObjective_ctor(void* storag
 void BSTEventSource_CanDisplayNextHUDObjective_Notify(void* items, void* item);
 
 // Add `item` to the manager, creating the manager on first use.
-void BSTGlobalEvent_Notify_CanDisplayNextHUDObjective(void* item)
+void BSTGlobalEvent_Notify_CanDisplayNextHUDObjective(void* arEvent)
 {
     Manager* manager = BSTSingletonSDMBase_pinstanceS_EventSource_CanDisplayNextHUDObjective;
     if (manager == NULL)
@@ -665,7 +665,7 @@ void BSTGlobalEvent_Notify_CanDisplayNextHUDObjective(void* item)
         manager = BSTGlobalEvent_EventSource_CanDisplayNextHUDObjective_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_CanDisplayNextHUDObjective, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->data);
         BSTSingletonSDMBase_pinstanceS_EventSource_CanDisplayNextHUDObjective = manager;
     }
-    BSTEventSource_CanDisplayNextHUDObjective_Notify(manager->items, item);
+    BSTEventSource_CanDisplayNextHUDObjective_Notify(manager->items, arEvent);
 }
 }   // namespace ns_BSTGlobalEvent_Notify_CanDisplayNextHUDObjective
 
@@ -687,11 +687,11 @@ Owner* BSTGlobalEvent_EventSource_ObjectivesInWayOfXP_ctor(Pool* pool, Part* par
 void BSTEventSource_ObjectivesInWayOfXP_Notify(Part* part, Item* item);
 
 // Creates the global on first use, then hands it the item.
-void BSTGlobalEvent_Notify_ObjectivesInWayOfXP(Item* item)
+void BSTGlobalEvent_Notify_ObjectivesInWayOfXP(Item* arEvent)
 {
     if (!BSTSingletonSDMBase_pinstanceS_EventSource_ObjectivesInWayOfXP)
         BSTSingletonSDMBase_pinstanceS_EventSource_ObjectivesInWayOfXP = BSTGlobalEvent_EventSource_ObjectivesInWayOfXP_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ObjectivesInWayOfXP, &BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->part);
-    BSTEventSource_ObjectivesInWayOfXP_Notify(&BSTSingletonSDMBase_pinstanceS_EventSource_ObjectivesInWayOfXP->part, item);
+    BSTEventSource_ObjectivesInWayOfXP_Notify(&BSTSingletonSDMBase_pinstanceS_EventSource_ObjectivesInWayOfXP->part, arEvent);
 }
 }   // namespace ns_BSTGlobalEvent_Notify_ObjectivesInWayOfXP
 
@@ -834,12 +834,12 @@ void BSFixedStringCS_ctor_2(void* string, const void* other);  // copies one str
 
 // src: reasoned name (one instance of an optional's copy constructor, written out as a free function). Copies both
 // strings when the other has a value; returns the copy.
-OptionalStringPairCopy* BSTOptional_HUDNotificationDisplayData_ctor_HUDQuestNotifications(OptionalStringPairCopy* optional, const OptionalStringPairCopy* other)
+OptionalStringPairCopy* BSTOptional_HUDNotificationDisplayData_ctor_HUDQuestNotifications(OptionalStringPairCopy* optional, const OptionalStringPairCopy* arRHS)
 {
     optional->present = false;
-    if (other->present) {
-        BSFixedStringCS_ctor_2(&optional->first, &other->first);
-        BSFixedStringCS_ctor_2(&optional->second, &other->second);
+    if (arRHS->present) {
+        BSFixedStringCS_ctor_2(&optional->first, &arRHS->first);
+        BSFixedStringCS_ctor_2(&optional->second, &arRHS->second);
         optional->present = true;
     }
     return optional;
@@ -874,12 +874,12 @@ struct Optional
     bool    engaged; // 0x10
 };
 
-Optional* Optional::BSTOptional_nsHUDTypes_ObjectiveData_ctor_HUDQuestNotifications(const Optional* other)
+Optional* Optional::BSTOptional_nsHUDTypes_ObjectiveData_ctor_HUDQuestNotifications(const Optional* arRHS)
 {
     engaged = false;
-    if (other->engaged)
+    if (arRHS->engaged)
     {
-        value.CopyFrom(other->value);
+        value.CopyFrom(arRHS->value);
         engaged = true;
     }
     return this;
@@ -1831,16 +1831,16 @@ struct OptionalStringPair {
 // src: reasoned name (the copy assignment of an optional two-string event value, one instance of the template).
 // Copies or constructs both strings from the other value, or destroys them (second first) when the other is
 // empty; returns this.
-OptionalStringPair* BSTOptional_HUDNotificationDisplayData_operator_assign(OptionalStringPair* self, const OptionalStringPair* other)
+OptionalStringPair* BSTOptional_HUDNotificationDisplayData_operator_assign(OptionalStringPair* self, const OptionalStringPair* arRHS)
 {
-    if (other != self) {
-        if (other->present) {
+    if (arRHS != self) {
+        if (arRHS->present) {
             if (self->present) {
-                BSFixedStringCS_operator_assign(&self->value.first, &other->value.first);
-                BSFixedStringCS_operator_assign(&self->value.second, &other->value.second);
+                BSFixedStringCS_operator_assign(&self->value.first, &arRHS->value.first);
+                BSFixedStringCS_operator_assign(&self->value.second, &arRHS->value.second);
             } else {
-                BSFixedStringCS_ctor_2(&self->value.first, &other->value.first);
-                BSFixedStringCS_ctor_2(&self->value.second, &other->value.second);
+                BSFixedStringCS_ctor_2(&self->value.first, &arRHS->value.first);
+                BSFixedStringCS_ctor_2(&self->value.second, &arRHS->value.second);
                 self->present = true;
             }
         } else if (self->present) {
@@ -1866,11 +1866,11 @@ void BSFixedStringCS_dtor(AssignedOptional10* optional);  // destroys the value
 
 // src: reasoned name (one instance of an optional assignment template, written out). Takes the other's value when it
 // has one; otherwise destroys ours and marks the optional empty. Returns it.
-AssignedOptional10* BSTOptional_nsHUDTypes_ObjectiveData_operator_assign(AssignedOptional10* optional, const AssignedOptional10* other)
+AssignedOptional10* BSTOptional_nsHUDTypes_ObjectiveData_operator_assign(AssignedOptional10* optional, const AssignedOptional10* arRHS)
 {
-    if (other != optional) {
-        if (other->present) {
-            BSTOptional_nsHUDTypes_ObjectiveData_SetValue(optional, other);
+    if (arRHS != optional) {
+        if (arRHS->present) {
+            BSTOptional_nsHUDTypes_ObjectiveData_SetValue(optional, arRHS);
         } else if (optional->present) {
             BSFixedStringCS_dtor(optional);
             optional->present = false;
@@ -2261,14 +2261,14 @@ struct PointerArray {
 };
 
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_Add_ObjectivesInWayOfXP(PointerArray* array, void* const& item) {
+uint32_t BSTArray_Add_ObjectivesInWayOfXP(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
         void** slot = &elements[index];
         if (slot) {
-            *slot = item;
+            *slot = aValue;
         }
     }
     return index;
@@ -2284,14 +2284,14 @@ struct PointerArray {
 };
 
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_BSTEventSink_ObjectivesInWayOfXP_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& item) {
+uint32_t BSTArray_BSTEventSink_ObjectivesInWayOfXP_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
         void** slot = &elements[index];
         if (slot) {
-            *slot = item;
+            *slot = aValue;
         }
     }
     return index;
@@ -2498,10 +2498,10 @@ struct BSTEventSinkBSTValueRequestEventObjectivesInWayOfXPPtrArray : BSTArrayHea
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkBSTValueRequestEventObjectivesInWayOfXPPtrArray::Clear(bool freeMemory)
+void BSTEventSinkBSTValueRequestEventObjectivesInWayOfXPPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -2519,10 +2519,10 @@ struct BSTEventSinkObjectivesInWayOfXPPtrArray : BSTArrayHeapAllocator, BSTArray
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkObjectivesInWayOfXPPtrArray::Clear(bool freeMemory)
+void BSTEventSinkObjectivesInWayOfXPPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -2773,15 +2773,15 @@ public:
     Object* items[1];     // 0x08 inline, or the pointer to heap storage
 };
 
-void Array::BSTArray_DestructItems_BSGFxShaderFXTarget_64(uint32_t start, uint32_t count)
+void Array::BSTArray_DestructItems_BSGFxShaderFXTarget_64(uint32_t aiStartIndex, uint32_t aiCount)
 {
     Object** base;
     if (flags & 0x80000000)
         base = items;
     else
         base = *(Object***)items;
-    Object** it = base + start;
-    for (uint32_t i = 0; i < count; ++i)
+    Object** it = base + aiStartIndex;
+    for (uint32_t i = 0; i < aiCount; ++i)
     {
         if (*it)
             (*it)->Destroy(1);
@@ -2904,9 +2904,9 @@ struct BSTEventSinkBSTValueRequestEventObjectivesInWayOfXPPtrArray : BSTArrayHea
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkBSTValueRequestEventObjectivesInWayOfXPPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkBSTValueRequestEventObjectivesInWayOfXPPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkBSTValueRequestEventObjectivesInWayOfXP*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkBSTValueRequestEventObjectivesInWayOfXP*));
 }
 }   // namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_ObjectivesInWayOfXP
 
@@ -2920,9 +2920,9 @@ struct BSTEventSinkObjectivesInWayOfXPPtrArray : BSTArrayHeapAllocator, BSTArray
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkObjectivesInWayOfXPPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkObjectivesInWayOfXPPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkObjectivesInWayOfXP*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkObjectivesInWayOfXP*));
 }
 }   // namespace ns_BSTArray_MoveItems_BSTEventSink_ObjectivesInWayOfXP
 
@@ -3036,7 +3036,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_BSTValueRequestEvent_HUDNotificationDisplayEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_BSTValueRequestEvent_HUDNotificationDisplayEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -3050,7 +3050,7 @@ void Unknown::BSTEventSource_BSTValueRequestEvent_HUDNotificationDisplayEvent_No
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -3178,7 +3178,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_BSTValueRequestEvent_HUDObjectiveDisplayEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_BSTValueRequestEvent_HUDObjectiveDisplayEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -3192,7 +3192,7 @@ void Unknown::BSTEventSource_BSTValueRequestEvent_HUDObjectiveDisplayEvent_Notif
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -3320,7 +3320,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_BSTValueRequestEvent_ShowingExperienceEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_BSTValueRequestEvent_ShowingExperienceEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -3334,7 +3334,7 @@ void Unknown::BSTEventSource_BSTValueRequestEvent_ShowingExperienceEvent_Notify(
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -3462,7 +3462,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_CanDisplayNextHUDObjective_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_CanDisplayNextHUDObjective_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -3476,7 +3476,7 @@ void Unknown::BSTEventSource_CanDisplayNextHUDObjective_Notify(const UnknownEven
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -3604,7 +3604,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_ObjectivesInWayOfXP_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_ObjectivesInWayOfXP_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -3618,7 +3618,7 @@ void Unknown::BSTEventSource_ObjectivesInWayOfXP_Notify(const UnknownEvent* even
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -3676,10 +3676,10 @@ void BSTOptional_HUDNotificationDisplayData_operator_assign(void* value, const v
 
 // src: reasoned name (one instance of the BSTValueEventSink<Event> template; which event is not recorded where it
 // can be read). Under the lock, stores the value sent and marks it changed.
-void BSTValueEventSink_HUDNotificationDisplayEvent_OnEventReceived(LockedValueFields18* sink, const void* event)
+void BSTValueEventSink_HUDNotificationDisplayEvent_OnEventReceived(LockedValueFields18* sink, const void* arRHS)
 {
     BSAutoSpinLock locker(&sink->lock);
-    BSTOptional_HUDNotificationDisplayData_operator_assign(sink->value, event);
+    BSTOptional_HUDNotificationDisplayData_operator_assign(sink->value, arRHS);
     sink->changed = true;
 }
 }   // namespace ns_BSTValueEventSink_HUDNotificationDisplayEvent_OnEventReceived
@@ -3762,10 +3762,10 @@ struct ValueEventSinkFields {
 
 // src: reasoned name (BSTValueEventSink<ShowingExperienceEvent>, called from its ProcessEvent at 0x140a887c0). Stores the value
 // sent and marks it changed, under the sink's lock.
-void BSTValueEventSink_ShowingExperienceEvent_OnEventReceived(ValueEventSinkFields<ShowingExperienceEvent>* sink, const OptionalEventValue<ShowingExperienceEvent>* value)
+void BSTValueEventSink_ShowingExperienceEvent_OnEventReceived(ValueEventSinkFields<ShowingExperienceEvent>* sink, const OptionalEventValue<ShowingExperienceEvent>* arRHS)
 {
     BSAutoSpinLock locker(&sink->lock);
-    sink->value = *value;
+    sink->value = *arRHS;
     sink->changed = true;
 }
 }   // namespace ns_BSTValueEventSink_ShowingExperienceEvent_OnEventReceived
@@ -3804,9 +3804,9 @@ public:
 // Takes the event's value and lets the event continue (0).
 // src: modding community (BSTEventSink virtual function 1, ProcessEvent)
 template <class Event>
-uint32_t BSTValueEventSink<Event>::ProcessEvent(const Event& event, void* source)
+uint32_t BSTValueEventSink<Event>::ProcessEvent(const Event& arEvt, void* source)
 {
-    BSTValueEventSink_ShowingExperienceEvent_OnEventReceived(event);
+    BSTValueEventSink_ShowingExperienceEvent_OnEventReceived(arEvt);
     return 0;
 }
 
@@ -3873,10 +3873,10 @@ public:
 // src: RTTI (slot 1 of BSTValueEventSource<CanDisplayNextHUDObjective>'s vtable, its ProcessEvent for value requests, written out as a
 // free function). Under the lock, sends the current value (or "none") straight to the sink that asked; returns
 // 0 (continue).
-uint32_t BSTValueEventSource_CanDisplayNextHUDObjective_ProcessEvent(BSTValueEventSource<CanDisplayNextHUDObjective>* source, const BSTValueRequestEvent<CanDisplayNextHUDObjective>* request)
+uint32_t BSTValueEventSource_CanDisplayNextHUDObjective_ProcessEvent(BSTValueEventSource<CanDisplayNextHUDObjective>* source, const BSTValueRequestEvent<CanDisplayNextHUDObjective>* arEvent)
 {
     BSAutoSpinLock locker(&source->lock);
-    ValueEventReceiver<CanDisplayNextHUDObjective>* requester = static_cast<ValueEventReceiver<CanDisplayNextHUDObjective>*>(request->requester);
+    ValueEventReceiver<CanDisplayNextHUDObjective>* requester = static_cast<ValueEventReceiver<CanDisplayNextHUDObjective>*>(arEvent->requester);
     if (source->value.present) {
         ValueEventReceiver<CanDisplayNextHUDObjective>::Send(requester, BSTValueEvent<CanDisplayNextHUDObjective>(source->value.value), 0);
     } else {
@@ -3951,10 +3951,10 @@ public:
 // src: RTTI (slot 1 of BSTValueEventSource<ObjectivesInWayOfXP>'s vtable, its ProcessEvent for value requests, written out as a
 // free function). Under the lock, sends the current value (or "none") straight to the sink that asked; returns
 // 0 (continue).
-uint32_t BSTValueEventSource_ObjectivesInWayOfXP_ProcessEvent(BSTValueEventSource<ObjectivesInWayOfXP>* source, const BSTValueRequestEvent<ObjectivesInWayOfXP>* request)
+uint32_t BSTValueEventSource_ObjectivesInWayOfXP_ProcessEvent(BSTValueEventSource<ObjectivesInWayOfXP>* source, const BSTValueRequestEvent<ObjectivesInWayOfXP>* arEvent)
 {
     BSAutoSpinLock locker(&source->lock);
-    ValueEventReceiver<ObjectivesInWayOfXP>* requester = static_cast<ValueEventReceiver<ObjectivesInWayOfXP>*>(request->requester);
+    ValueEventReceiver<ObjectivesInWayOfXP>* requester = static_cast<ValueEventReceiver<ObjectivesInWayOfXP>*>(arEvent->requester);
     if (source->value.present) {
         ValueEventReceiver<ObjectivesInWayOfXP>::Send(requester, BSTValueEvent<ObjectivesInWayOfXP>(source->value.value), 0);
     } else {
@@ -4010,10 +4010,10 @@ extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<ObjectivesInWayOfXP > >*
 
 // src: modding community (Buffout 4 PDB)
 template <>
-BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<ObjectivesInWayOfXP > >::ProcessEvent(KillSDMEvent& event,
-                                                                     BSTEventSource<KillSDMEvent>* source)
+BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<ObjectivesInWayOfXP > >::ProcessEvent(KillSDMEvent& arEvent,
+                                                                     BSTEventSource<KillSDMEvent>* apEventSource)
 {
-    source->UnregisterSink(this);
+    apEventSource->UnregisterSink(this);
     if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ObjectivesInWayOfXP) {
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ObjectivesInWayOfXP->~EventSource();
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ObjectivesInWayOfXP = nullptr;
@@ -4070,10 +4070,10 @@ extern BSTGlobalEvent::EventSource<ObjectivesInWayOfXP >* BSTSingletonSDMBase_pi
 
 // src: modding community (Buffout 4 PDB)
 template <>
-BSEventNotifyControl BSTGlobalEvent::EventSource<ObjectivesInWayOfXP >::ProcessEvent(KillSDMEvent& event,
-                                                                     BSTEventSource<KillSDMEvent>* source)
+BSEventNotifyControl BSTGlobalEvent::EventSource<ObjectivesInWayOfXP >::ProcessEvent(KillSDMEvent& arEvent,
+                                                                     BSTEventSource<KillSDMEvent>* apEventSource)
 {
-    source->UnregisterSink(this);
+    apEventSource->UnregisterSink(this);
     if (BSTSingletonSDMBase_pinstanceS_EventSource_ObjectivesInWayOfXP) {
         BSTSingletonSDMBase_pinstanceS_EventSource_ObjectivesInWayOfXP->~EventSource();
         BSTSingletonSDMBase_pinstanceS_EventSource_ObjectivesInWayOfXP = nullptr;
@@ -4120,15 +4120,15 @@ struct EventSinkLists
 };
 
 // Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_RegisterSink_CanDisplayNextHUDObjective(EventSinkLists* source, void* sink)
+void BSTEventSource_RegisterSink_CanDisplayNextHUDObjective(EventSinkLists* source, void* pSink)
 {
-    if (!sink)
+    if (!pSink)
         return;
     BSSpinLock_Lock(&source->lock, 0);
     if (source->notifying > 0)
     {
         SinkArray* list = &source->pendingRegisters;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -4136,14 +4136,14 @@ void BSTEventSource_RegisterSink_CanDisplayNextHUDObjective(EventSinkLists* sour
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
     else
     {
         SinkArray* list = &source->sinks;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -4151,11 +4151,11 @@ void BSTEventSource_RegisterSink_CanDisplayNextHUDObjective(EventSinkLists* sour
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
-    uint32_t index = source->pendingUnregisters.Find(sink);
+    uint32_t index = source->pendingUnregisters.Find(pSink);
     if (index != 0xFFFFFFFF)
         source->pendingUnregisters.RemoveAt(index);
     uint32_t count = source->lock.lockCount;
@@ -4210,15 +4210,15 @@ struct EventSinkLists
 };
 
 // Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_BSTValueRequestEvent_ObjectivesInWayOfXP_RegisterSink(EventSinkLists* source, void* sink)
+void BSTEventSource_BSTValueRequestEvent_ObjectivesInWayOfXP_RegisterSink(EventSinkLists* source, void* pSink)
 {
-    if (!sink)
+    if (!pSink)
         return;
     BSSpinLock_Lock(&source->lock, 0);
     if (source->notifying > 0)
     {
         SinkArray* list = &source->pendingRegisters;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -4226,14 +4226,14 @@ void BSTEventSource_BSTValueRequestEvent_ObjectivesInWayOfXP_RegisterSink(EventS
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
     else
     {
         SinkArray* list = &source->sinks;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -4241,11 +4241,11 @@ void BSTEventSource_BSTValueRequestEvent_ObjectivesInWayOfXP_RegisterSink(EventS
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
-    uint32_t index = source->pendingUnregisters.Find(sink);
+    uint32_t index = source->pendingUnregisters.Find(pSink);
     if (index != 0xFFFFFFFF)
         source->pendingUnregisters.RemoveAt(index);
     uint32_t count = source->lock.lockCount;
@@ -4300,15 +4300,15 @@ struct EventSinkLists
 };
 
 // Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_HUDNotificationDisplayEvent_RegisterSink(EventSinkLists* source, void* sink)
+void BSTEventSource_HUDNotificationDisplayEvent_RegisterSink(EventSinkLists* source, void* pSink)
 {
-    if (!sink)
+    if (!pSink)
         return;
     BSSpinLock_Lock(&source->lock, 0);
     if (source->notifying > 0)
     {
         SinkArray* list = &source->pendingRegisters;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -4316,14 +4316,14 @@ void BSTEventSource_HUDNotificationDisplayEvent_RegisterSink(EventSinkLists* sou
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
     else
     {
         SinkArray* list = &source->sinks;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -4331,11 +4331,11 @@ void BSTEventSource_HUDNotificationDisplayEvent_RegisterSink(EventSinkLists* sou
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
-    uint32_t index = source->pendingUnregisters.Find(sink);
+    uint32_t index = source->pendingUnregisters.Find(pSink);
     if (index != 0xFFFFFFFF)
         source->pendingUnregisters.RemoveAt(index);
     uint32_t count = source->lock.lockCount;
@@ -4390,15 +4390,15 @@ struct EventSinkLists
 };
 
 // Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_HUDObjectiveDisplayEvent_RegisterSink(EventSinkLists* source, void* sink)
+void BSTEventSource_HUDObjectiveDisplayEvent_RegisterSink(EventSinkLists* source, void* pSink)
 {
-    if (!sink)
+    if (!pSink)
         return;
     BSSpinLock_Lock(&source->lock, 0);
     if (source->notifying > 0)
     {
         SinkArray* list = &source->pendingRegisters;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -4406,14 +4406,14 @@ void BSTEventSource_HUDObjectiveDisplayEvent_RegisterSink(EventSinkLists* source
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
     else
     {
         SinkArray* list = &source->sinks;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -4421,11 +4421,11 @@ void BSTEventSource_HUDObjectiveDisplayEvent_RegisterSink(EventSinkLists* source
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
-    uint32_t index = source->pendingUnregisters.Find(sink);
+    uint32_t index = source->pendingUnregisters.Find(pSink);
     if (index != 0xFFFFFFFF)
         source->pendingUnregisters.RemoveAt(index);
     source->lock.Unlock();
@@ -4470,15 +4470,15 @@ struct EventSinkLists
 };
 
 // Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_ShowingExperienceEvent_RegisterSink(EventSinkLists* source, void* sink)
+void BSTEventSource_ShowingExperienceEvent_RegisterSink(EventSinkLists* source, void* pSink)
 {
-    if (!sink)
+    if (!pSink)
         return;
     BSSpinLock_Lock(&source->lock, 0);
     if (source->notifying > 0)
     {
         SinkArray* list = &source->pendingRegisters;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -4486,14 +4486,14 @@ void BSTEventSource_ShowingExperienceEvent_RegisterSink(EventSinkLists* source, 
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
     else
     {
         SinkArray* list = &source->sinks;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -4501,11 +4501,11 @@ void BSTEventSource_ShowingExperienceEvent_RegisterSink(EventSinkLists* source, 
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
-    uint32_t index = source->pendingUnregisters.Find(sink);
+    uint32_t index = source->pendingUnregisters.Find(pSink);
     if (index != 0xFFFFFFFF)
         source->pendingUnregisters.RemoveAt(index);
     source->lock.Unlock();
@@ -4514,18 +4514,18 @@ void BSTEventSource_ShowingExperienceEvent_RegisterSink(EventSinkLists* source, 
 
 // @f4 0x140a893b0
 namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_ObjectivesInWayOfXP {
-void BSTArray_RemoveFast_BSTValueRequestEvent_ObjectivesInWayOfXP(void* storage, uint32_t first, uint32_t count)
+void BSTArray_RemoveFast_BSTValueRequestEvent_ObjectivesInWayOfXP(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
         BSTArrayBase elements;
     };
     ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
+    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
+    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
+    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
                               moved, 8);
-    array->elements.size -= count;
+    array->elements.size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_ObjectivesInWayOfXP
 
@@ -4619,25 +4619,25 @@ public:
     void UnregisterSink(BSTEventSink* sink);
 };
 
-void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
-    if (!sink) {
+void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
+    if (!pSink) {
         return;
     }
 
     LockSpinLock(lock);
 
     if (notifying > 0) {
-        if (pendingUnregisters.Find(sink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingUnregisters.Push(sink);
+        if (pendingUnregisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pendingUnregisters.Push(pSink);
         }
     } else {
-        uint32_t sinkIdx = sinks.Find(sink);
+        uint32_t sinkIdx = sinks.Find(pSink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
             BSTArray_RemoveFast_BSTValueRequestEvent_CanDisplayNextHUDObjective(&sinks, sinkIdx, 1);
         }
     }
 
-    uint32_t regIdx = pendingRegisters.Find(sink);
+    uint32_t regIdx = pendingRegisters.Find(pSink);
     if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
         pendingRegisters.RemoveFast(regIdx);
     }
@@ -4720,25 +4720,25 @@ public:
     void UnregisterSink(BSTEventSink* sink);
 };
 
-void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
-    if (!sink) {
+void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
+    if (!pSink) {
         return;
     }
 
     LockSpinLock(lock);
 
     if (notifying > 0) {
-        if (pendingUnregisters.Find(sink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingUnregisters.Push(sink);
+        if (pendingUnregisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pendingUnregisters.Push(pSink);
         }
     } else {
-        uint32_t sinkIdx = sinks.Find(sink);
+        uint32_t sinkIdx = sinks.Find(pSink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
             BSTArray_RemoveFast_BSTValueRequestEvent_ObjectivesInWayOfXP(&sinks, sinkIdx, 1);
         }
     }
 
-    uint32_t regIdx = pendingRegisters.Find(sink);
+    uint32_t regIdx = pendingRegisters.Find(pSink);
     if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
         pendingRegisters.RemoveFast(regIdx);
     }
@@ -4821,25 +4821,25 @@ public:
     void UnregisterSink(BSTEventSink* sink);
 };
 
-void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
-    if (!sink) {
+void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
+    if (!pSink) {
         return;
     }
 
     LockSpinLock(lock);
 
     if (notifying > 0) {
-        if (pendingUnregisters.Find(sink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingUnregisters.Push(sink);
+        if (pendingUnregisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pendingUnregisters.Push(pSink);
         }
     } else {
-        uint32_t sinkIdx = sinks.Find(sink);
+        uint32_t sinkIdx = sinks.Find(pSink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
             BSTArray_RemoveFast_BSTEventSink_HUDNotificationDisplayEvent(&sinks, sinkIdx, 1);
         }
     }
 
-    uint32_t regIdx = pendingRegisters.Find(sink);
+    uint32_t regIdx = pendingRegisters.Find(pSink);
     if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
         pendingRegisters.RemoveFast(regIdx);
     }
@@ -4922,25 +4922,25 @@ public:
     void UnregisterSink(BSTEventSink* sink);
 };
 
-void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
-    if (!sink) {
+void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
+    if (!pSink) {
         return;
     }
 
     LockSpinLock(lock);
 
     if (notifying > 0) {
-        if (pendingUnregisters.Find(sink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingUnregisters.Push(sink);
+        if (pendingUnregisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pendingUnregisters.Push(pSink);
         }
     } else {
-        uint32_t sinkIdx = sinks.Find(sink);
+        uint32_t sinkIdx = sinks.Find(pSink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
             BSTArray_RemoveFast_BSTEventSink_HUDObjectiveDisplayEvent(&sinks, sinkIdx, 1);
         }
     }
 
-    uint32_t regIdx = pendingRegisters.Find(sink);
+    uint32_t regIdx = pendingRegisters.Find(pSink);
     if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
         pendingRegisters.RemoveFast(regIdx);
     }
@@ -5023,25 +5023,25 @@ public:
     void UnregisterSink(BSTEventSink* sink);
 };
 
-void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
-    if (!sink) {
+void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
+    if (!pSink) {
         return;
     }
 
     LockSpinLock(lock);
 
     if (notifying > 0) {
-        if (pendingUnregisters.Find(sink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingUnregisters.Push(sink);
+        if (pendingUnregisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pendingUnregisters.Push(pSink);
         }
     } else {
-        uint32_t sinkIdx = sinks.Find(sink);
+        uint32_t sinkIdx = sinks.Find(pSink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
             BSTArray_RemoveFast_BSTEventSink_ShowingExperienceEvent(&sinks, sinkIdx, 1);
         }
     }
 
-    uint32_t regIdx = pendingRegisters.Find(sink);
+    uint32_t regIdx = pendingRegisters.Find(pSink);
     if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
         pendingRegisters.RemoveFast(regIdx);
     }

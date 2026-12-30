@@ -118,69 +118,69 @@ static inline void reusePosition(MeatCapData &mesh, VertexIndex i, VertexData &r
     }
 }
 
-void BSDismember_DoFacePlaneCut(const __m128 &origin, const __m128 &normal, VertexData &a, VertexData &b,
-                   VertexData &c, MeatCapData &mesh) {
-    __m128 point = origin, direction = normal;
-    SplittingPlane plane;
-    NiPlane_ctor_NiPoint3(&plane, *reinterpret_cast<const NiPoint3 *>(&direction),
-                  *reinterpret_cast<const NiPoint3 *>(&point));
-    VertexData ab, bc, ca;
-    ab.sourceIndex = bc.sourceIndex = ca.sourceIndex = 0xffff;
-    ab.meshIndex = bc.meshIndex = ca.meshIndex = 0xffff;
-    const FaceKey face = faceOf(a, b, c);
-    for (unsigned i = 0; i < mesh.edgeCount; ++i) {
-        reuseEdge(mesh, i, a, b, ab, face);
-        reuseEdge(mesh, i, b, c, bc, face);
-        reuseEdge(mesh, i, c, a, ca, face);
+void BSDismember_DoFacePlaneCut(const __m128 &arCutPos, const __m128 &arCutNormal, VertexData &arV0, VertexData &arV1,
+                   VertexData &arV2, MeatCapData &apMeatCapData) {
+    __m128 p = arCutPos, n = arCutNormal;
+    SplittingPlane cutplane;
+    NiPlane_ctor_NiPoint3(&cutplane, *reinterpret_cast<const NiPoint3 *>(&n),
+                  *reinterpret_cast<const NiPoint3 *>(&p));
+    VertexData eV0, eV1, eV2;
+    eV0.sourceIndex = eV1.sourceIndex = eV2.sourceIndex = 0xffff;
+    eV0.meshIndex = eV1.meshIndex = eV2.meshIndex = 0xffff;
+    const FaceKey face = faceOf(arV0, arV1, arV2);
+    for (unsigned i = 0; i < apMeatCapData.edgeCount; ++i) {
+        reuseEdge(apMeatCapData, i, arV0, arV1, eV0, face);
+        reuseEdge(apMeatCapData, i, arV1, arV2, eV1, face);
+        reuseEdge(apMeatCapData, i, arV2, arV0, eV2, face);
     }
     float u = FLT_MAX, v = FLT_MAX, w = FLT_MAX;
-    if (ab.meshIndex == 0xffff)
-        u = BSDismember_EdgePlaneIntersect(plane, a, b, ab);
-    if (bc.meshIndex == 0xffff)
-        v = BSDismember_EdgePlaneIntersect(plane, b, c, bc);
-    if (ca.meshIndex == 0xffff)
-        w = BSDismember_EdgePlaneIntersect(plane, c, a, ca);
-    for (VertexIndex i = 0; i < mesh.edgeCount; ++i) {
+    if (eV0.meshIndex == 0xffff)
+        u = BSDismember_EdgePlaneIntersect(cutplane, arV0, arV1, eV0);
+    if (eV1.meshIndex == 0xffff)
+        v = BSDismember_EdgePlaneIntersect(cutplane, arV1, arV2, eV1);
+    if (eV2.meshIndex == 0xffff)
+        w = BSDismember_EdgePlaneIntersect(cutplane, arV2, arV0, eV2);
+    for (VertexIndex i = 0; i < apMeatCapData.edgeCount; ++i) {
         const float epsilon = 0.01f;
-        reusePosition(mesh, i, ab, u, epsilon, a, b, c);
-        reusePosition(mesh, i, bc, v, epsilon, a, b, c);
-        reusePosition(mesh, i, ca, w, epsilon, a, b, c);
+        reusePosition(apMeatCapData, i, eV0, u, epsilon, arV0, arV1, arV2);
+        reusePosition(apMeatCapData, i, eV1, v, epsilon, arV0, arV1, arV2);
+        reusePosition(apMeatCapData, i, eV2, w, epsilon, arV0, arV1, arV2);
     }
-    BSDismember_StoreTriData(a, ab, ca, mesh, 4);
-    BSDismember_StoreTriData(ab, b, bc, mesh, 4);
-    BSDismember_StoreTriData(ca, bc, c, mesh, 4);
-    BSDismember_StoreTriData(ab, bc, ca, mesh, 4);
+    BSDismember_StoreTriData(arV0, eV0, eV2, apMeatCapData, 4);
+    BSDismember_StoreTriData(eV0, arV1, eV1, apMeatCapData, 4);
+    BSDismember_StoreTriData(eV2, eV1, arV2, apMeatCapData, 4);
+    BSDismember_StoreTriData(eV0, eV1, eV2, apMeatCapData, 4);
     if (u != FLT_MAX) {
-        mesh.edges[mesh.edgeCount].low = lower(a.sourceIndex, b.sourceIndex);
-        mesh.edges[mesh.edgeCount].high = higher(a.sourceIndex, b.sourceIndex);
-        mesh.edges[mesh.edgeCount].vertex = ab.meshIndex;
+        apMeatCapData.edges[apMeatCapData.edgeCount].low = lower(arV0.sourceIndex, arV1.sourceIndex);
+        apMeatCapData.edges[apMeatCapData.edgeCount].high = higher(arV0.sourceIndex, arV1.sourceIndex);
+        apMeatCapData.edges[apMeatCapData.edgeCount].vertex = eV0.meshIndex;
         if (u >= 0 && u <= 1) {
-            mesh.edges[mesh.edgeCount].faces[mesh.edges[mesh.edgeCount].count] = faceOf(a, b, c);
-            ++mesh.edges[mesh.edgeCount].count;
+            apMeatCapData.edges[apMeatCapData.edgeCount].faces[apMeatCapData.edges[apMeatCapData.edgeCount].count] = faceOf(arV0, arV1, arV2);
+            ++apMeatCapData.edges[apMeatCapData.edgeCount].count;
         }
-        ++mesh.edgeCount;
+        ++apMeatCapData.edgeCount;
     }
     if (v != FLT_MAX) {
-        mesh.edges[mesh.edgeCount].low = lower(b.sourceIndex, c.sourceIndex);
-        mesh.edges[mesh.edgeCount].high = higher(b.sourceIndex, c.sourceIndex);
-        mesh.edges[mesh.edgeCount].vertex = bc.meshIndex;
+        apMeatCapData.edges[apMeatCapData.edgeCount].low = lower(arV1.sourceIndex, arV2.sourceIndex);
+        apMeatCapData.edges[apMeatCapData.edgeCount].high = higher(arV1.sourceIndex, arV2.sourceIndex);
+        apMeatCapData.edges[apMeatCapData.edgeCount].vertex = eV1.meshIndex;
         if (v >= 0 && v <= 1) {
-            mesh.edges[mesh.edgeCount].faces[mesh.edges[mesh.edgeCount].count] = faceOf(a, b, c);
-            ++mesh.edges[mesh.edgeCount].count;
+            apMeatCapData.edges[apMeatCapData.edgeCount].faces[apMeatCapData.edges[apMeatCapData.edgeCount].count] = faceOf(arV0, arV1, arV2);
+            ++apMeatCapData.edges[apMeatCapData.edgeCount].count;
         }
-        ++mesh.edgeCount;
+        ++apMeatCapData.edgeCount;
     }
     if (w != FLT_MAX) {
-        mesh.edges[mesh.edgeCount].low = lower(c.sourceIndex, a.sourceIndex);
-        mesh.edges[mesh.edgeCount].high = higher(c.sourceIndex, a.sourceIndex);
-        mesh.edges[mesh.edgeCount].vertex = ca.meshIndex;
+        apMeatCapData.edges[apMeatCapData.edgeCount].low = lower(arV2.sourceIndex, arV0.sourceIndex);
+        apMeatCapData.edges[apMeatCapData.edgeCount].high = higher(arV2.sourceIndex, arV0.sourceIndex);
+        apMeatCapData.edges[apMeatCapData.edgeCount].vertex = eV2.meshIndex;
         if (w >= 0 && w <= 1) {
-            mesh.edges[mesh.edgeCount].faces[mesh.edges[mesh.edgeCount].count] = faceOf(a, b, c);
-            ++mesh.edges[mesh.edgeCount].count;
+            apMeatCapData.edges[apMeatCapData.edgeCount].faces[apMeatCapData.edges[apMeatCapData.edgeCount].count] = faceOf(arV0, arV1, arV2);
+            ++apMeatCapData.edges[apMeatCapData.edgeCount].count;
         }
-        ++mesh.edgeCount;
+        ++apMeatCapData.edgeCount;
     }
-    BSDismember_VertexData_dtor(&ca);
-    BSDismember_VertexData_dtor(&bc);
-    BSDismember_VertexData_dtor(&ab);
+    BSDismember_VertexData_dtor(&eV2);
+    BSDismember_VertexData_dtor(&eV1);
+    BSDismember_VertexData_dtor(&eV0);
 }

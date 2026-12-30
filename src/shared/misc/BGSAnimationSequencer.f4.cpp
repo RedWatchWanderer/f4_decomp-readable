@@ -427,15 +427,15 @@ const char* BSFixedString_QString(void* object);
 void BSFixedString_operator_assign_2(BSFixedString* out, const BSFixedString& name);
 
 // Gives the name without its "_End" suffix, when it has one.  src: reasoned
-bool BGSAnimationSequencer_AnimNameFromEndEvent(void* object, BSFixedString& out)
+bool BGSAnimationSequencer_AnimNameFromEndEvent(void* arEvent, BSFixedString& arAnimEvent)
 {
-    const char* name = BSFixedString_QString(object);
+    const char* name = BSFixedString_QString(arEvent);
     size_t length = strlen(name);
     if (length > 4 && _stricmp(name + length - 4, "_End") == 0) {
-        char buffer[260];
+        char animName[260];
         size_t count = length - 4;
-        strncpy_s(buffer, count + 1, name, count);
-        BSFixedString_operator_assign_2(&out, BSFixedString(buffer));
+        strncpy_s(animName, count + 1, name, count);
+        BSFixedString_operator_assign_2(&arAnimEvent, BSFixedString(animName));
         return true;
     }
     return false;

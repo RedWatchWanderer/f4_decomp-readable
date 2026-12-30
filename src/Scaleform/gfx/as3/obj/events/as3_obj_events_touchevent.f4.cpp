@@ -180,11 +180,11 @@ extern void (Instances::fl_events::TouchEvent::*Scaleform_GFx_AS3_ThunkFunc0_Met
 
 // src: PC_PDB_2019 0x14220b950
 template <>
-void ThunkFunc0<Instances::fl_events::TouchEvent, 20, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& _this, Value& result,
+void ThunkFunc0<Instances::fl_events::TouchEvent, 20, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& obj, Value& result,
                                     unsigned argc, const Value* argv)
 {
     UnboxArgV0Bool args(vm, result);
-    (static_cast<Instances::fl_events::TouchEvent*>(_this.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_TouchEvent_20)(args.r);
+    (static_cast<Instances::fl_events::TouchEvent*>(obj.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_TouchEvent_20)(args.r);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TouchEvent_20
 
@@ -720,11 +720,11 @@ extern void (Instances::fl_events::FocusEvent::*Scaleform_GFx_AS3_ThunkFunc0_Met
 
 // src: PC_PDB_2019 0x14220bb50
 template <>
-void ThunkFunc0<Instances::fl_events::FocusEvent, 6, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& _this, Value& result,
+void ThunkFunc0<Instances::fl_events::FocusEvent, 6, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& obj, Value& result,
                                     unsigned argc, const Value* argv)
 {
     UnboxArgV0Bool args(vm, result);
-    (static_cast<Instances::fl_events::FocusEvent*>(_this.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_FocusEvent_6)(args.r);
+    (static_cast<Instances::fl_events::FocusEvent*>(obj.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_FocusEvent_6)(args.r);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_FocusEvent_6
 
@@ -1175,11 +1175,11 @@ extern void (Instances::fl_events::Event::*Scaleform_GFx_AS3_ThunkFunc0_Method_E
 
 // src: PC_PDB_2019 0x14220bd20
 template <>
-void ThunkFunc0<Instances::fl_events::Event, 0, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& _this, Value& result,
+void ThunkFunc0<Instances::fl_events::Event, 0, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& obj, Value& result,
                                     unsigned argc, const Value* argv)
 {
     UnboxArgV0Bool args(vm, result);
-    (static_cast<Instances::fl_events::Event*>(_this.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_Event_0)(args.r);
+    (static_cast<Instances::fl_events::Event*>(obj.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_Event_0)(args.r);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Event_0
 
@@ -1428,11 +1428,11 @@ extern void (Instances::fl_events::MouseEvent::*Scaleform_GFx_AS3_ThunkFunc0_Met
 
 // src: PC_PDB_2019 0x14220be70
 template <>
-void ThunkFunc0<Instances::fl_events::MouseEvent, 19, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& _this, Value& result,
+void ThunkFunc0<Instances::fl_events::MouseEvent, 19, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& obj, Value& result,
                                     unsigned argc, const Value* argv)
 {
     UnboxArgV0Bool args(vm, result);
-    (static_cast<Instances::fl_events::MouseEvent*>(_this.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_MouseEvent_19)(args.r);
+    (static_cast<Instances::fl_events::MouseEvent*>(obj.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_MouseEvent_19)(args.r);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_MouseEvent_19
 
@@ -1835,11 +1835,11 @@ extern void (Instances::fl_events::Event::*Scaleform_GFx_AS3_ThunkFunc0_Method_E
 
 // src: PC_PDB_2019 0x14220c130
 template <>
-void ThunkFunc0<Instances::fl_events::Event, 1, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& _this, Value& result,
+void ThunkFunc0<Instances::fl_events::Event, 1, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& obj, Value& result,
                                     unsigned argc, const Value* argv)
 {
     UnboxArgV0Bool args(vm, result);
-    (static_cast<Instances::fl_events::Event*>(_this.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_Event_1)(args.r);
+    (static_cast<Instances::fl_events::Event*>(obj.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_Event_1)(args.r);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Event_1
 
@@ -2054,9 +2054,9 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_KeyboardEvent_12(
     const ThunkInfo& ti,
     Value& result
 ) {
-    UnboxResult ur(vm, result);
+    UnboxResult args(vm, result);
     uint8_t* self = static_cast<uint8_t*>(ti.obj) + Scaleform_GFx_AS3_ThunkFunc0_Method_KeyboardEvent_12.adj;
-    Scaleform_GFx_AS3_ThunkFunc0_Method_KeyboardEvent_12.fn(self, ur.val);
+    Scaleform_GFx_AS3_ThunkFunc0_Method_KeyboardEvent_12.fn(self, args.val);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_KeyboardEvent_12
 
@@ -2987,8 +2987,8 @@ struct ThunkInfo {
 void ThunkInfo::Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
     Target* obj = (Target*)_this.value.vptr.p1;
     StringMgrHolder& sm = *vm.strHolder;
-    DefArgs defs(ASString(&sm.stringMgr->emptyNode, 0), Value(Scaleform_GFx_AS3_Value_GetUndefined()), false, 0, false);
-    UnboxArgV5 args(vm, result, argc, argv, defs);
+    DefArgs def_ags(ASString(&sm.stringMgr->emptyNode, 0), Value(Scaleform_GFx_AS3_Value_GetUndefined()), false, 0, false);
+    UnboxArgV5 args(vm, result, argc, argv, def_ags);
     if (!vm.handleException) {
         (obj->*Scaleform_GFx_AS3_ThunkFunc5_Method_fl_events)(*args.result, args.a1, *args.a2, args.a3, args.a4, args.a5);
     }
@@ -3456,9 +3456,9 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_events_Event(
     const ThunkInfo& ti,
     Value& result
 ) {
-    UnboxResult ur(vm, result);
+    UnboxResult args(vm, result);
     uint8_t* self = static_cast<uint8_t*>(ti.obj) + Scaleform_GFx_AS3_ThunkFunc0_Method_Event_3.adj;
-    Scaleform_GFx_AS3_ThunkFunc0_Method_Event_3.fn(self, ur.val);
+    Scaleform_GFx_AS3_ThunkFunc0_Method_Event_3.fn(self, args.val);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Event_3
 
@@ -4184,11 +4184,11 @@ extern void (Instances::fl_events::KeyboardEvent::*Scaleform_GFx_AS3_ThunkFunc0_
 
 // src: PC_PDB_2019 0x14220d030
 template <>
-void ThunkFunc0<Instances::fl_events::KeyboardEvent, 14, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& _this, Value& result,
+void ThunkFunc0<Instances::fl_events::KeyboardEvent, 14, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& obj, Value& result,
                                     unsigned argc, const Value* argv)
 {
     UnboxArgV0Bool args(vm, result);
-    (static_cast<Instances::fl_events::KeyboardEvent*>(_this.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_KeyboardEvent_14)(args.r);
+    (static_cast<Instances::fl_events::KeyboardEvent*>(obj.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_KeyboardEvent_14)(args.r);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_KeyboardEvent_14
 
@@ -4567,9 +4567,9 @@ extern "C" int Scaleform_GFx_AS3_ThunkFunc0_Method_AccelerometerEvent_Event_at_8
 
 // src: PC_PDB_2019 0x14220d180
 template <>
-void ThunkFunc0<Instances::fl_events::AccelerometerEvent, 8, DOPtr>::Func(const ThunkInfo&, VM& vm, const Value& _this, Value& result, unsigned, const Value*) {
+void ThunkFunc0<Instances::fl_events::AccelerometerEvent, 8, DOPtr>::Func(const ThunkInfo&, VM& vm, const Value& obj, Value& result, unsigned, const Value*) {
     UnboxArgV0<DOPtr> args(vm, result);
-    Scaleform_GFx_AS3_ThunkFunc0_Method_AccelerometerEvent_Event(reinterpret_cast<char*>(_this.GetObject()) + Scaleform_GFx_AS3_ThunkFunc0_Method_AccelerometerEvent_Event_at_8, args.r);
+    Scaleform_GFx_AS3_ThunkFunc0_Method_AccelerometerEvent_Event(reinterpret_cast<char*>(obj.GetObject()) + Scaleform_GFx_AS3_ThunkFunc0_Method_AccelerometerEvent_Event_at_8, args.r);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AccelerometerEvent_Event
 
@@ -6123,8 +6123,8 @@ struct ThunkInfo {
 void ThunkInfo::Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
     Target* obj = (Target*)_this.value.vptr.p1;
     StringMgrHolder& sm = *vm.strHolder;
-    DefArgs defs(ASString(&sm.stringMgr->emptyNode, 0), Value(Scaleform_GFx_AS3_Value_GetUndefined()), false);
-    UnboxArgV3 args(vm, result, argc, argv, defs);
+    DefArgs def_ags(ASString(&sm.stringMgr->emptyNode, 0), Value(Scaleform_GFx_AS3_Value_GetUndefined()), false);
+    UnboxArgV3 args(vm, result, argc, argv, def_ags);
     if (!vm.handleException) {
         (obj->*Scaleform_GFx_AS3_ThunkFunc3_Method_fl_events)(*args.result, args.a1, *args.a2, args.a3);
     }
@@ -7065,9 +7065,9 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_TouchEvent_28(
     const ThunkInfo& ti,
     Value& result
 ) {
-    UnboxResult ur(vm, result);
+    UnboxResult args(vm, result);
     uint8_t* self = static_cast<uint8_t*>(ti.obj) + Scaleform_GFx_AS3_ThunkFunc0_Method_TouchEvent_28.adj;
-    Scaleform_GFx_AS3_ThunkFunc0_Method_TouchEvent_28.fn(self, ur.val);
+    Scaleform_GFx_AS3_ThunkFunc0_Method_TouchEvent_28.fn(self, args.val);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TouchEvent_28
 
@@ -7182,11 +7182,11 @@ extern void (Instances::fl_events::Event::*Scaleform_GFx_AS3_ThunkFunc0_Method_E
 
 // src: PC_PDB_2019 0x14220e1f0
 template <>
-void ThunkFunc0<Instances::fl_events::Event, 8, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& _this, Value& result,
+void ThunkFunc0<Instances::fl_events::Event, 8, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& obj, Value& result,
                                     unsigned argc, const Value* argv)
 {
     UnboxArgV0Bool args(vm, result);
-    (static_cast<Instances::fl_events::Event*>(_this.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_Event_8)(args.r);
+    (static_cast<Instances::fl_events::Event*>(obj.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_Event_8)(args.r);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Event_8
 
@@ -7354,13 +7354,13 @@ struct TraitsPointer
 };
 
 // Builds the class traits, attaches its instance traits and creates the class object.
-TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_events_TimerEvent_MakeClassTraits(VM* machine)
+TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_events_TimerEvent_MakeClassTraits(VM* vm)
 {
-    MemoryHeap* heap = machine->heap;
+    MemoryHeap* heap = vm->heap;
 
-    TraitsPointer classTraits(new (heap) Traits(machine));
+    TraitsPointer classTraits(new (heap) Traits(vm));
 
-    InstanceTraits* instanceTraits = new (heap) InstanceTraits(machine);
+    InstanceTraits* instanceTraits = new (heap) InstanceTraits(vm);
     Scaleform_GFx_AS3_ClassTraits_Traits_SetInstanceTraits(classTraits.pointer, instanceTraits);
 
     new (heap) LocalClass(classTraits.pointer);
@@ -10131,11 +10131,11 @@ extern void (Instances::fl_events::TouchEvent::*Scaleform_GFx_AS3_ThunkFunc0_Met
 
 // src: PC_PDB_2019 0x14220fa70
 template <>
-void ThunkFunc0<Instances::fl_events::TouchEvent, 0, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& _this, Value& result,
+void ThunkFunc0<Instances::fl_events::TouchEvent, 0, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& obj, Value& result,
                                     unsigned argc, const Value* argv)
 {
     UnboxArgV0Bool args(vm, result);
-    (static_cast<Instances::fl_events::TouchEvent*>(_this.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_TouchEvent_0)(args.r);
+    (static_cast<Instances::fl_events::TouchEvent*>(obj.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_TouchEvent_0)(args.r);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TouchEvent_0
 
@@ -10672,11 +10672,11 @@ extern void (Instances::fl_events::GestureEvent::*Scaleform_GFx_AS3_ThunkFunc0_M
 
 // src: PC_PDB_2019 0x14220fe80
 template <>
-void ThunkFunc0<Instances::fl_events::GestureEvent, 0, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& _this, Value& result,
+void ThunkFunc0<Instances::fl_events::GestureEvent, 0, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& obj, Value& result,
                                     unsigned argc, const Value* argv)
 {
     UnboxArgV0Bool args(vm, result);
-    (static_cast<Instances::fl_events::GestureEvent*>(_this.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_GestureEvent_0)(args.r);
+    (static_cast<Instances::fl_events::GestureEvent*>(obj.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_GestureEvent_0)(args.r);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_GestureEvent_0
 
@@ -10791,11 +10791,11 @@ extern void (Instances::fl_events::TouchEvent::*Scaleform_GFx_AS3_ThunkFunc0_Met
 
 // src: PC_PDB_2019 0x14220ff80
 template <>
-void ThunkFunc0<Instances::fl_events::TouchEvent, 2, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& _this, Value& result,
+void ThunkFunc0<Instances::fl_events::TouchEvent, 2, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& obj, Value& result,
                                     unsigned argc, const Value* argv)
 {
     UnboxArgV0Bool args(vm, result);
-    (static_cast<Instances::fl_events::TouchEvent*>(_this.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_TouchEvent_2)(args.r);
+    (static_cast<Instances::fl_events::TouchEvent*>(obj.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_TouchEvent_2)(args.r);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TouchEvent_2
 
@@ -10910,11 +10910,11 @@ extern void (Instances::fl_events::MouseEvent::*Scaleform_GFx_AS3_ThunkFunc0_Met
 
 // src: PC_PDB_2019 0x14220fff0
 template <>
-void ThunkFunc0<Instances::fl_events::MouseEvent, 0, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& _this, Value& result,
+void ThunkFunc0<Instances::fl_events::MouseEvent, 0, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& obj, Value& result,
                                     unsigned argc, const Value* argv)
 {
     UnboxArgV0Bool args(vm, result);
-    (static_cast<Instances::fl_events::MouseEvent*>(_this.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_MouseEvent_0)(args.r);
+    (static_cast<Instances::fl_events::MouseEvent*>(obj.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_MouseEvent_0)(args.r);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_MouseEvent_0
 
@@ -11475,11 +11475,11 @@ extern void (Instances::fl_events::GestureEvent::*Scaleform_GFx_AS3_ThunkFunc0_M
 
 // src: PC_PDB_2019 0x142210310
 template <>
-void ThunkFunc0<Instances::fl_events::GestureEvent, 2, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& _this, Value& result,
+void ThunkFunc0<Instances::fl_events::GestureEvent, 2, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& obj, Value& result,
                                     unsigned argc, const Value* argv)
 {
     UnboxArgV0Bool args(vm, result);
-    (static_cast<Instances::fl_events::GestureEvent*>(_this.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_GestureEvent_2)(args.r);
+    (static_cast<Instances::fl_events::GestureEvent*>(obj.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_GestureEvent_2)(args.r);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_GestureEvent_2
 
@@ -11594,11 +11594,11 @@ extern void (Instances::fl_events::TouchEvent::*Scaleform_GFx_AS3_ThunkFunc0_Met
 
 // src: PC_PDB_2019 0x142210410
 template <>
-void ThunkFunc0<Instances::fl_events::TouchEvent, 4, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& _this, Value& result,
+void ThunkFunc0<Instances::fl_events::TouchEvent, 4, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& obj, Value& result,
                                     unsigned argc, const Value* argv)
 {
     UnboxArgV0Bool args(vm, result);
-    (static_cast<Instances::fl_events::TouchEvent*>(_this.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_TouchEvent_4)(args.r);
+    (static_cast<Instances::fl_events::TouchEvent*>(obj.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_TouchEvent_4)(args.r);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TouchEvent_4
 
@@ -11713,11 +11713,11 @@ extern void (Instances::fl_events::MouseEvent::*Scaleform_GFx_AS3_ThunkFunc0_Met
 
 // src: PC_PDB_2019 0x142210480
 template <>
-void ThunkFunc0<Instances::fl_events::MouseEvent, 2, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& _this, Value& result,
+void ThunkFunc0<Instances::fl_events::MouseEvent, 2, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& obj, Value& result,
                                     unsigned argc, const Value* argv)
 {
     UnboxArgV0Bool args(vm, result);
-    (static_cast<Instances::fl_events::MouseEvent*>(_this.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_MouseEvent_2)(args.r);
+    (static_cast<Instances::fl_events::MouseEvent*>(obj.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_MouseEvent_2)(args.r);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_MouseEvent_2
 
@@ -12234,8 +12234,8 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_NetStatusEvent(
     const AS3Value* argv
 ) {
     void* obj = ti.obj;
-    AS3Value defVal(PassRef(GetDef()));
-    UnboxArgV1 args(vm, result, argc, argv, defVal);
+    AS3Value def_ags(PassRef(GetDef()));
+    UnboxArgV1 args(vm, result, argc, argv, def_ags);
     if (!vm.ExceptionThrown) {
         uint8_t* self = static_cast<uint8_t*>(obj) + Scaleform_GFx_AS3_ThunkFunc1_Method_NetStatusEvent.adj;
         Scaleform_GFx_AS3_ThunkFunc1_Method_NetStatusEvent.fn(self, *args.result, *args.v1);
@@ -12354,11 +12354,11 @@ extern void (Instances::fl_events::GestureEvent::*Scaleform_GFx_AS3_ThunkFunc0_M
 
 // src: PC_PDB_2019 0x142210a20
 template <>
-void ThunkFunc0<Instances::fl_events::GestureEvent, 4, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& _this, Value& result,
+void ThunkFunc0<Instances::fl_events::GestureEvent, 4, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& obj, Value& result,
                                     unsigned argc, const Value* argv)
 {
     UnboxArgV0Bool args(vm, result);
-    (static_cast<Instances::fl_events::GestureEvent*>(_this.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_GestureEvent_4)(args.r);
+    (static_cast<Instances::fl_events::GestureEvent*>(obj.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_GestureEvent_4)(args.r);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_GestureEvent_4
 
@@ -12617,11 +12617,11 @@ extern void (Instances::fl_events::TouchEvent::*Scaleform_GFx_AS3_ThunkFunc0_Met
 
 // src: PC_PDB_2019 0x142210d80
 template <>
-void ThunkFunc0<Instances::fl_events::TouchEvent, 6, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& _this, Value& result,
+void ThunkFunc0<Instances::fl_events::TouchEvent, 6, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& obj, Value& result,
                                     unsigned argc, const Value* argv)
 {
     UnboxArgV0Bool args(vm, result);
-    (static_cast<Instances::fl_events::TouchEvent*>(_this.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_TouchEvent_6)(args.r);
+    (static_cast<Instances::fl_events::TouchEvent*>(obj.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_TouchEvent_6)(args.r);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TouchEvent_6
 
@@ -12674,9 +12674,9 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_MouseEvent_4(
     const ThunkInfo& ti,
     Value& result
 ) {
-    UnboxResult ur(vm, result);
+    UnboxResult args(vm, result);
     uint8_t* self = static_cast<uint8_t*>(ti.obj) + Scaleform_GFx_AS3_ThunkFunc0_Method_MouseEvent_4.adj;
-    Scaleform_GFx_AS3_ThunkFunc0_Method_MouseEvent_4.fn(self, ur.val);
+    Scaleform_GFx_AS3_ThunkFunc0_Method_MouseEvent_4.fn(self, args.val);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_MouseEvent_4
 
@@ -13044,11 +13044,11 @@ extern void (Instances::fl_events::MouseEvent::*Scaleform_GFx_AS3_ThunkFunc0_Met
 
 // src: PC_PDB_2019 0x1422111d0
 template <>
-void ThunkFunc0<Instances::fl_events::MouseEvent, 5, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& _this, Value& result,
+void ThunkFunc0<Instances::fl_events::MouseEvent, 5, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& obj, Value& result,
                                     unsigned argc, const Value* argv)
 {
     UnboxArgV0Bool args(vm, result);
-    (static_cast<Instances::fl_events::MouseEvent*>(_this.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_MouseEvent_5)(args.r);
+    (static_cast<Instances::fl_events::MouseEvent*>(obj.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_MouseEvent_5)(args.r);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_MouseEvent_5
 
@@ -13398,11 +13398,11 @@ extern void (Instances::fl_events::TouchEvent::*Scaleform_GFx_AS3_ThunkFunc0_Met
 
 // src: PC_PDB_2019 0x142211600
 template <>
-void ThunkFunc0<Instances::fl_events::TouchEvent, 8, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& _this, Value& result,
+void ThunkFunc0<Instances::fl_events::TouchEvent, 8, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& obj, Value& result,
                                     unsigned argc, const Value* argv)
 {
     UnboxArgV0Bool args(vm, result);
-    (static_cast<Instances::fl_events::TouchEvent*>(_this.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_TouchEvent_8)(args.r);
+    (static_cast<Instances::fl_events::TouchEvent*>(obj.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_TouchEvent_8)(args.r);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TouchEvent_8
 
@@ -13601,11 +13601,11 @@ extern void (Instances::fl_events::MouseEvent::*Scaleform_GFx_AS3_ThunkFunc0_Met
 
 // src: PC_PDB_2019 0x1422118a0
 template <>
-void ThunkFunc0<Instances::fl_events::MouseEvent, 7, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& _this, Value& result,
+void ThunkFunc0<Instances::fl_events::MouseEvent, 7, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& obj, Value& result,
                                     unsigned argc, const Value* argv)
 {
     UnboxArgV0Bool args(vm, result);
-    (static_cast<Instances::fl_events::MouseEvent*>(_this.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_MouseEvent_7)(args.r);
+    (static_cast<Instances::fl_events::MouseEvent*>(obj.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_MouseEvent_7)(args.r);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_MouseEvent_7
 
@@ -13878,9 +13878,9 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_ErrorEvent(
     const ThunkInfo& ti,
     Value& result
 ) {
-    UnboxResult ur(vm, result);
+    UnboxResult args(vm, result);
     uint8_t* self = static_cast<uint8_t*>(ti.obj) + Scaleform_GFx_AS3_ThunkFunc0_Method_ErrorEvent_long.adj;
-    Scaleform_GFx_AS3_ThunkFunc0_Method_ErrorEvent_long.fn(self, ur.val);
+    Scaleform_GFx_AS3_ThunkFunc0_Method_ErrorEvent_long.fn(self, args.val);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_ErrorEvent_long
 
@@ -13995,11 +13995,11 @@ extern void (Instances::fl_events::TouchEvent::*Scaleform_GFx_AS3_ThunkFunc0_Met
 
 // src: PC_PDB_2019 0x142211b50
 template <>
-void ThunkFunc0<Instances::fl_events::TouchEvent, 10, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& _this, Value& result,
+void ThunkFunc0<Instances::fl_events::TouchEvent, 10, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& obj, Value& result,
                                     unsigned argc, const Value* argv)
 {
     UnboxArgV0Bool args(vm, result);
-    (static_cast<Instances::fl_events::TouchEvent*>(_this.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_TouchEvent_10)(args.r);
+    (static_cast<Instances::fl_events::TouchEvent*>(obj.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_TouchEvent_10)(args.r);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TouchEvent_10
 
@@ -14416,11 +14416,11 @@ extern void (Instances::fl_events::MouseEvent::*Scaleform_GFx_AS3_ThunkFunc0_Met
 
 // src: PC_PDB_2019 0x142211f50
 template <>
-void ThunkFunc0<Instances::fl_events::MouseEvent, 9, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& _this, Value& result,
+void ThunkFunc0<Instances::fl_events::MouseEvent, 9, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& obj, Value& result,
                                     unsigned argc, const Value* argv)
 {
     UnboxArgV0Bool args(vm, result);
-    (static_cast<Instances::fl_events::MouseEvent*>(_this.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_MouseEvent_9)(args.r);
+    (static_cast<Instances::fl_events::MouseEvent*>(obj.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_MouseEvent_9)(args.r);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_MouseEvent_9
 
@@ -14751,9 +14751,9 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_events_KeyboardEvent(
     const ThunkInfo& ti,
     Value& result
 ) {
-    UnboxResult ur(vm, result);
+    UnboxResult args(vm, result);
     uint8_t* self = static_cast<uint8_t*>(ti.obj) + Scaleform_GFx_AS3_ThunkFunc0_Method_KeyboardEvent_ulong.adj;
-    Scaleform_GFx_AS3_ThunkFunc0_Method_KeyboardEvent_ulong.fn(self, ur.val);
+    Scaleform_GFx_AS3_ThunkFunc0_Method_KeyboardEvent_ulong.fn(self, args.val);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_KeyboardEvent_ulong
 
@@ -15341,9 +15341,9 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_MouseEvent_11(
     const ThunkInfo& ti,
     Value& result
 ) {
-    UnboxResult ur(vm, result);
+    UnboxResult args(vm, result);
     uint8_t* self = static_cast<uint8_t*>(ti.obj) + Scaleform_GFx_AS3_ThunkFunc0_Method_MouseEvent_11.adj;
-    Scaleform_GFx_AS3_ThunkFunc0_Method_MouseEvent_11.fn(self, ur.val);
+    Scaleform_GFx_AS3_ThunkFunc0_Method_MouseEvent_11.fn(self, args.val);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_MouseEvent_11
 
@@ -15721,11 +15721,11 @@ extern void (Instances::fl_events::KeyboardEvent::*Scaleform_GFx_AS3_ThunkFunc0_
 
 // src: PC_PDB_2019 0x142212970
 template <>
-void ThunkFunc0<Instances::fl_events::KeyboardEvent, 4, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& _this, Value& result,
+void ThunkFunc0<Instances::fl_events::KeyboardEvent, 4, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& obj, Value& result,
                                     unsigned argc, const Value* argv)
 {
     UnboxArgV0Bool args(vm, result);
-    (static_cast<Instances::fl_events::KeyboardEvent*>(_this.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_KeyboardEvent_4)(args.r);
+    (static_cast<Instances::fl_events::KeyboardEvent*>(obj.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_KeyboardEvent_4)(args.r);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_KeyboardEvent_4
 
@@ -16787,11 +16787,11 @@ extern void (Instances::fl_events::GestureEvent::*Scaleform_GFx_AS3_ThunkFunc0_M
 
 // src: PC_PDB_2019 0x142212fd0
 template <>
-void ThunkFunc0<Instances::fl_events::GestureEvent, 14, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& _this, Value& result,
+void ThunkFunc0<Instances::fl_events::GestureEvent, 14, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& obj, Value& result,
                                     unsigned argc, const Value* argv)
 {
     UnboxArgV0Bool args(vm, result);
-    (static_cast<Instances::fl_events::GestureEvent*>(_this.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_GestureEvent_14)(args.r);
+    (static_cast<Instances::fl_events::GestureEvent*>(obj.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_GestureEvent_14)(args.r);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_GestureEvent_14
 
@@ -17029,11 +17029,11 @@ extern void (Instances::fl_events::KeyboardEvent::*Scaleform_GFx_AS3_ThunkFunc0_
 
 // src: PC_PDB_2019 0x1422131d0
 template <>
-void ThunkFunc0<Instances::fl_events::KeyboardEvent, 6, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& _this, Value& result,
+void ThunkFunc0<Instances::fl_events::KeyboardEvent, 6, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& obj, Value& result,
                                     unsigned argc, const Value* argv)
 {
     UnboxArgV0Bool args(vm, result);
-    (static_cast<Instances::fl_events::KeyboardEvent*>(_this.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_KeyboardEvent_6)(args.r);
+    (static_cast<Instances::fl_events::KeyboardEvent*>(obj.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_KeyboardEvent_6)(args.r);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_KeyboardEvent_6
 
@@ -17220,9 +17220,9 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_FocusEvent(
     const ThunkInfo& ti,
     Value& result
 ) {
-    UnboxResult ur(vm, result);
+    UnboxResult args(vm, result);
     uint8_t* self = static_cast<uint8_t*>(ti.obj) + Scaleform_GFx_AS3_ThunkFunc0_Method_FocusEvent_ulong.adj;
-    Scaleform_GFx_AS3_ThunkFunc0_Method_FocusEvent_ulong.fn(self, ur.val);
+    Scaleform_GFx_AS3_ThunkFunc0_Method_FocusEvent_ulong.fn(self, args.val);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_FocusEvent_ulong
 
@@ -18044,11 +18044,11 @@ extern void (Instances::fl_events::KeyboardEvent::*Scaleform_GFx_AS3_ThunkFunc0_
 
 // src: PC_PDB_2019 0x1422139f0
 template <>
-void ThunkFunc0<Instances::fl_events::KeyboardEvent, 8, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& _this, Value& result,
+void ThunkFunc0<Instances::fl_events::KeyboardEvent, 8, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& obj, Value& result,
                                     unsigned argc, const Value* argv)
 {
     UnboxArgV0Bool args(vm, result);
-    (static_cast<Instances::fl_events::KeyboardEvent*>(_this.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_KeyboardEvent_8)(args.r);
+    (static_cast<Instances::fl_events::KeyboardEvent*>(obj.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_KeyboardEvent_8)(args.r);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_KeyboardEvent_8
 

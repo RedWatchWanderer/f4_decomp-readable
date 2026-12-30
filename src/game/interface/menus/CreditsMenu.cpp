@@ -143,15 +143,15 @@ void* InterfaceStrings_QCreditsMenu(void* object, Params* config);
 void UIMessageQueue_AddMessage(void* target, void* result, uint32_t value);
 void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* handle, Value* holder, uint64_t bits);
 
-void CreditsMenu_Call(CreditsMenu* object, Params* config)
+void CreditsMenu_Call(CreditsMenu* object, Params* params)
 {
-    switch (config->kind)
+    switch (params->kind)
     {
     case 0:
         return CreditsMenu_SendCreditsText(object, sCreditsFile_uValue_str);
     case 1:
         {
-            Value* holder = config->pRetVal;
+            Value* holder = params->pRetVal;
             double unit = fCreditsScrollSpeed_uValue_str;
             if (((uint8_t)(holder->Type >> 6) & 1) != 0)
             {
@@ -165,7 +165,7 @@ void CreditsMenu_Call(CreditsMenu* object, Params* config)
     case 2:
         {
             void* target = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
-            void* result = InterfaceStrings_QCreditsMenu(object, config);
+            void* result = InterfaceStrings_QCreditsMenu(object, params);
             UIMessageQueue_AddMessage(target, result, 3);
         }
         return;
@@ -241,43 +241,43 @@ static inline void ReleaseAndClear(Value& state)
     }
 }
 
-void CreditsMenu::SendCreditsText(void* source)
+void CreditsMenu::SendCreditsText(void* strCreditsFile)
 {
-    Value state;
-    uint64_t readerStorage[6];
-    char line[0x104];
+    Value lineText;
+    uint64_t stream[6];
+    char pbufferA[0x104];
 
-    BSResourceNiBinaryStream_ctor_char(ReaderPtr(readerStorage), source, 0, 0, false);
+    BSResourceNiBinaryStream_ctor_char(ReaderPtr(stream), strCreditsFile, 0, 0, false);
 
-    if (ReaderPtr(readerStorage)->IsReady())
+    if (ReaderPtr(stream)->IsReady())
     {
-        line[0] = 0;
-        memset(line + 1, 0, sizeof(line) - 1);
+        pbufferA[0] = 0;
+        memset(pbufferA + 1, 0, sizeof(pbufferA) - 1);
 
-        state.pObjectInterface = 0;
-        state.Type = 0;
+        lineText.pObjectInterface = 0;
+        lineText.Type = 0;
 
-        if (BSResourceNiBinaryStream_GetLine(ReaderPtr(readerStorage), line, sizeof(line), 10) != 0)
+        if (BSResourceNiBinaryStream_GetLine(ReaderPtr(stream), pbufferA, sizeof(pbufferA), 10) != 0)
         {
             do
             {
-                ReleaseAndClear(state);
+                ReleaseAndClear(lineText);
 
                 void* arg1 = MenuObj_pObjectInterface;
                 void* arg2 = MenuObj_mValue;
-                state.mValue = line;
+                lineText.mValue = pbufferA;
                 uint32_t raw = MenuObj_Type;
                 uint32_t masked = raw & 0x8f;
-                state.Type = 6;
+                lineText.Type = 6;
                 bool flag = (masked == 0xa);
-                Scaleform_GFx_Value_ObjectInterface_Invoke(arg1, arg2, 0, "appendCredits", &state, 1, flag);
-            } while (BSResourceNiBinaryStream_GetLine(ReaderPtr(readerStorage), line, sizeof(line), 10) != 0);
+                Scaleform_GFx_Value_ObjectInterface_Invoke(arg1, arg2, 0, "appendCredits", &lineText, 1, flag);
+            } while (BSResourceNiBinaryStream_GetLine(ReaderPtr(stream), pbufferA, sizeof(pbufferA), 10) != 0);
         }
 
-        ReleaseResult(state);
+        ReleaseResult(lineText);
     }
 
-    BSResourceNiBinaryStream_dtor(ReaderPtr(readerStorage));
+    BSResourceNiBinaryStream_dtor(ReaderPtr(stream));
 }
 }   // namespace ns_CreditsMenu_SendCreditsText
 
@@ -298,11 +298,11 @@ struct LocalVisitor {
     bool CreditsMenu_lambda_32b8b680_operator_call(void* const* object);
 };
 
-bool LocalVisitor::CreditsMenu_lambda_32b8b680_operator_call(void* const* object)
+bool LocalVisitor::CreditsMenu_lambda_32b8b680_operator_call(void* const* aHandle)
 {
-    if (*object != NULL)
+    if (*aHandle != NULL)
     {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->handles, *object, id);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->handles, *aHandle, id);
     }
     return false;
 }
@@ -313,10 +313,10 @@ namespace ns_CreditsMenu_lambda_953bc5b7_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool CreditsMenu_lambda_953bc5b7_operator_call(unsigned int* apValue, void** appObject)
+bool CreditsMenu_lambda_953bc5b7_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_CreditsMenu_lambda_953bc5b7_operator_call
@@ -328,10 +328,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool CreditsMenu_lambda_0cb85053_operator_call(void* context, ManagedObject* const& object)
+bool CreditsMenu_lambda_0cb85053_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -348,10 +348,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool CreditsMenu_lambda_0cb85053_helper_func_cdecl(ManagedObject* const& object)
+bool CreditsMenu_lambda_0cb85053_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -367,9 +367,9 @@ namespace ns_CreditsMenu_lambda_9ca78ead_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool CreditsMenu_lambda_9ca78ead_operator_call(void*, void** handle)
+bool CreditsMenu_lambda_9ca78ead_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_CreditsMenu_lambda_9ca78ead_operator_call
@@ -382,9 +382,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* registry, void* item);
 
 // Registers the caller's object with the engine-wide registry and reports success.
-bool CreditsMenu_lambda_9ca78ead_helper_func_cdecl(void* item)
+bool CreditsMenu_lambda_9ca78ead_helper_func_cdecl(void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_CreditsMenu_lambda_9ca78ead_helper_func_cdecl

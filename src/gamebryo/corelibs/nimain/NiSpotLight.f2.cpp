@@ -73,14 +73,14 @@ bool NiPointLight_IsEqual(NiSpotLight* light, NiSpotLight* other);  // NiPointLi
 
 // src: modding community (NiObject::IsEqual, overridden by NiSpotLight) and RTTI. Equal when the point light part is
 // equal and the spot angles and exponent are the same.
-bool IsEqual(NiSpotLight* light, NiSpotLight* other)
+bool IsEqual(NiSpotLight* light, NiSpotLight* pObject)
 {
-    if (!NiPointLight_IsEqual(light, other)) {
+    if (!NiPointLight_IsEqual(light, pObject)) {
         return false;
     }
-    if (light->outerSpotAngle != other->outerSpotAngle ||
-        light->spotExponent != other->spotExponent ||
-        light->innerSpotAngle != other->innerSpotAngle) {
+    if (light->outerSpotAngle != pObject->outerSpotAngle ||
+        light->spotExponent != pObject->spotExponent ||
+        light->innerSpotAngle != pObject->innerSpotAngle) {
         return false;
     }
     return true;

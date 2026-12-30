@@ -32,9 +32,9 @@ float GameScript_st_Math_DegreesToRadians(void*, void*, void*, float value)
 namespace ns_GameScript_st_Math_RadiansToDegrees {
 extern const float RAD_TO_DEG_BGSMathBindings;
 
-float GameScript_st_Math_RadiansToDegrees(void*, void*, void*, float value)
+float GameScript_st_Math_RadiansToDegrees(void*, void*, void*, float arg1)
 {
-    return RAD_TO_DEG_BGSMathBindings * value;
+    return RAD_TO_DEG_BGSMathBindings * arg1;
 }
 }   // namespace ns_GameScript_st_Math_RadiansToDegrees
 
@@ -231,50 +231,50 @@ inline NativeFunction* NewFunction2(const char* name, const char* scriptClass, N
 }
 
 // Registers the native Math functions and enables each for tasklets.
-void GameScript_BindMathToScript(VirtualMachine*& machine)
+void GameScript_BindMathToScript(VirtualMachine*& apVM)
 {
     AllocationContext context;
     context.Enter(0x12);
 
-    machine->BindNativeMethod(NewFunction1("abs", "Math", GameScript_BindMathToScript_st_Math_abs_Math_abs, BSScript_NativeFunction1_BSScript_StaticFunctionTag_float_float_vftable,
+    apVM->BindNativeMethod(NewFunction1("abs", "Math", GameScript_BindMathToScript_st_Math_abs_Math_abs, BSScript_NativeFunction1_BSScript_StaticFunctionTag_float_float_vftable,
                                            ScriptType::kFloat, ScriptType::kFloat));
-    machine->SetCallableFromTasklets("Math", "abs", true);
-    machine->BindNativeMethod(NewFunction1("acos", "Math", GameScript_st_Math_acos, BSScript_NativeFunction1_BSScript_StaticFunctionTag_float_float_vftable,
+    apVM->SetCallableFromTasklets("Math", "abs", true);
+    apVM->BindNativeMethod(NewFunction1("acos", "Math", GameScript_st_Math_acos, BSScript_NativeFunction1_BSScript_StaticFunctionTag_float_float_vftable,
                                            ScriptType::kFloat, ScriptType::kFloat));
-    machine->SetCallableFromTasklets("Math", "acos", true);
-    machine->BindNativeMethod(NewFunction1("asin", "Math", GameScript_st_Math_asin, BSScript_NativeFunction1_BSScript_StaticFunctionTag_float_float_vftable,
+    apVM->SetCallableFromTasklets("Math", "acos", true);
+    apVM->BindNativeMethod(NewFunction1("asin", "Math", GameScript_st_Math_asin, BSScript_NativeFunction1_BSScript_StaticFunctionTag_float_float_vftable,
                                            ScriptType::kFloat, ScriptType::kFloat));
-    machine->SetCallableFromTasklets("Math", "asin", true);
-    machine->BindNativeMethod(NewFunction1("atan", "Math", GameScript_st_Math_atan, BSScript_NativeFunction1_BSScript_StaticFunctionTag_float_float_vftable,
+    apVM->SetCallableFromTasklets("Math", "asin", true);
+    apVM->BindNativeMethod(NewFunction1("atan", "Math", GameScript_st_Math_atan, BSScript_NativeFunction1_BSScript_StaticFunctionTag_float_float_vftable,
                                            ScriptType::kFloat, ScriptType::kFloat));
-    machine->SetCallableFromTasklets("Math", "atan", true);
-    machine->BindNativeMethod(NewFunction1("Ceiling", "Math", GameScript_st_Math_Ceiling, BSScript_NativeFunction1_BSScript_StaticFunctionTag_int_float_vftable,
+    apVM->SetCallableFromTasklets("Math", "atan", true);
+    apVM->BindNativeMethod(NewFunction1("Ceiling", "Math", GameScript_st_Math_Ceiling, BSScript_NativeFunction1_BSScript_StaticFunctionTag_int_float_vftable,
                                            ScriptType::kInteger, ScriptType::kFloat));
-    machine->SetCallableFromTasklets("Math", "Ceiling", true);
-    machine->BindNativeMethod(NewFunction1("cos", "Math", GameScript_st_Math_cos, BSScript_NativeFunction1_BSScript_StaticFunctionTag_float_float_vftable,
+    apVM->SetCallableFromTasklets("Math", "Ceiling", true);
+    apVM->BindNativeMethod(NewFunction1("cos", "Math", GameScript_st_Math_cos, BSScript_NativeFunction1_BSScript_StaticFunctionTag_float_float_vftable,
                                            ScriptType::kFloat, ScriptType::kFloat));
-    machine->SetCallableFromTasklets("Math", "cos", true);
-    machine->BindNativeMethod(NewFunction1("DegreesToRadians", "Math", GameScript_st_Math_DegreesToRadians_address, BSScript_NativeFunction1_BSScript_StaticFunctionTag_float_float_vftable,
+    apVM->SetCallableFromTasklets("Math", "cos", true);
+    apVM->BindNativeMethod(NewFunction1("DegreesToRadians", "Math", GameScript_st_Math_DegreesToRadians_address, BSScript_NativeFunction1_BSScript_StaticFunctionTag_float_float_vftable,
                                            ScriptType::kFloat, ScriptType::kFloat));
-    machine->SetCallableFromTasklets("Math", "DegreesToRadians", true);
-    machine->BindNativeMethod(NewFunction1("Floor", "Math", GameScript_st_Math_Floor, BSScript_NativeFunction1_BSScript_StaticFunctionTag_int_float_vftable,
+    apVM->SetCallableFromTasklets("Math", "DegreesToRadians", true);
+    apVM->BindNativeMethod(NewFunction1("Floor", "Math", GameScript_st_Math_Floor, BSScript_NativeFunction1_BSScript_StaticFunctionTag_int_float_vftable,
                                            ScriptType::kInteger, ScriptType::kFloat));
-    machine->SetCallableFromTasklets("Math", "Floor", true);
-    machine->BindNativeMethod(NewFunction2("pow", "Math", GameScript_st_Math_pow, BSScript_NativeFunction2_vftable_StaticFunctionTag_float,
+    apVM->SetCallableFromTasklets("Math", "Floor", true);
+    apVM->BindNativeMethod(NewFunction2("pow", "Math", GameScript_st_Math_pow, BSScript_NativeFunction2_vftable_StaticFunctionTag_float,
                                            ScriptType::kFloat, ScriptType::kFloat, ScriptType::kFloat));
-    machine->SetCallableFromTasklets("Math", "pow", true);
-    machine->BindNativeMethod(NewFunction1("RadiansToDegrees", "Math", GameScript_st_Math_RadiansToDegrees_address, BSScript_NativeFunction1_BSScript_StaticFunctionTag_float_float_vftable,
+    apVM->SetCallableFromTasklets("Math", "pow", true);
+    apVM->BindNativeMethod(NewFunction1("RadiansToDegrees", "Math", GameScript_st_Math_RadiansToDegrees_address, BSScript_NativeFunction1_BSScript_StaticFunctionTag_float_float_vftable,
                                            ScriptType::kFloat, ScriptType::kFloat));
-    machine->SetCallableFromTasklets("Math", "RadiansToDegrees", true);
-    machine->BindNativeMethod(NewFunction1("sin", "Math", GameScript_st_Math_sin, BSScript_NativeFunction1_BSScript_StaticFunctionTag_float_float_vftable,
+    apVM->SetCallableFromTasklets("Math", "RadiansToDegrees", true);
+    apVM->BindNativeMethod(NewFunction1("sin", "Math", GameScript_st_Math_sin, BSScript_NativeFunction1_BSScript_StaticFunctionTag_float_float_vftable,
                                            ScriptType::kFloat, ScriptType::kFloat));
-    machine->SetCallableFromTasklets("Math", "sin", true);
-    machine->BindNativeMethod(NewFunction1("sqrt", "Math", GameScript_BindMathToScript_st_Math_sqrt_Math_sqrt, BSScript_NativeFunction1_BSScript_StaticFunctionTag_float_float_vftable,
+    apVM->SetCallableFromTasklets("Math", "sin", true);
+    apVM->BindNativeMethod(NewFunction1("sqrt", "Math", GameScript_BindMathToScript_st_Math_sqrt_Math_sqrt, BSScript_NativeFunction1_BSScript_StaticFunctionTag_float_float_vftable,
                                            ScriptType::kFloat, ScriptType::kFloat));
-    machine->SetCallableFromTasklets("Math", "sqrt", true);
-    machine->BindNativeMethod(NewFunction1("tan", "Math", GameScript_st_Math_tan, BSScript_NativeFunction1_BSScript_StaticFunctionTag_float_float_vftable,
+    apVM->SetCallableFromTasklets("Math", "sqrt", true);
+    apVM->BindNativeMethod(NewFunction1("tan", "Math", GameScript_st_Math_tan, BSScript_NativeFunction1_BSScript_StaticFunctionTag_float_float_vftable,
                                            ScriptType::kFloat, ScriptType::kFloat));
-    machine->SetCallableFromTasklets("Math", "tan", true);
+    apVM->SetCallableFromTasklets("Math", "tan", true);
     context.Leave();
 }
 }   // namespace ns_GameScript_BindMathToScript
@@ -360,11 +360,11 @@ struct NativeFloatFunction
     NativeFloatFunction* BSScript_NativeFunction1_BSScript_StaticFunctionTag_int_float_ctor(const char* name, const char* scriptClass, StaticFloatCallback function);
 };
 
-NativeFloatFunction* NativeFloatFunction::BSScript_NativeFunction1_BSScript_StaticFunctionTag_int_float_ctor(const char* name, const char* scriptClass,
-                                                            StaticFloatCallback function)
+NativeFloatFunction* NativeFloatFunction::BSScript_NativeFunction1_BSScript_StaticFunctionTag_int_float_ctor(const char* asName, const char* asObjName,
+                                                            StaticFloatCallback apStub)
 {
-    BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(this, name, scriptClass, true, 1);
-    callback = function;
+    BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(this, asName, asObjName, true, 1);
+    callback = apStub;
     dispatch = &BSScript_NativeFunction1_BSScript_StaticFunctionTag_int_float_vftable;
 
     AllocationContextScope scope;
@@ -412,10 +412,10 @@ struct NativeFunction
 	void* pCallback;
 };
 
-NativeFunction* BSScript_NativeFunction1_BSScript_StaticFunctionTag_float_float_ctor(NativeFunction* apThis, const char* apName, const char* apObject, void* apCallback)
+NativeFunction* BSScript_NativeFunction1_BSScript_StaticFunctionTag_float_float_ctor(NativeFunction* apThis, const char* asName, const char* asObjName, void* apStub)
 {
-	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(apThis, apName, apObject, true, 1);
-	apThis->pCallback = apCallback;
+	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(apThis, asName, asObjName, true, 1);
+	apThis->pCallback = apStub;
 	apThis->vptr = BSScript_NativeFunction1_BSScript_StaticFunctionTag_float_float_vftable;
 	{
 		ContextScope kScope(0x12);
@@ -463,10 +463,10 @@ struct NativeFunction
 	void* pCallback;
 };
 
-NativeFunction* BSScript_NativeFunction2_ctor_BGSMathBindings(NativeFunction* apThis, const char* apName, const char* apObject, void* apCallback)
+NativeFunction* BSScript_NativeFunction2_ctor_BGSMathBindings(NativeFunction* apThis, const char* asName, const char* asObjName, void* apStub)
 {
-	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(apThis, apName, apObject, true, 2);
-	apThis->pCallback = apCallback;
+	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(apThis, asName, asObjName, true, 2);
+	apThis->pCallback = apStub;
 	apThis->vptr = BSScript_NativeFunction2_vftable_StaticFunctionTag_float;
 	{
 		ContextScope kScope(0x12);
@@ -585,11 +585,11 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_int_float(
     void* formal,
     StubProc stub,
     float p1,
-    void* vm,
-    uint32_t stackId,
-    Variable* retValue)
+    void* apVM,
+    uint32_t auiStackID,
+    Variable* arRetValue)
 {
-    int result = stub(vm, stackId, 0, p1);
+    int result = stub(apVM, auiStackID, 0, p1);
 
     TypeInfo info = {};
     info.fields.rawType = 3;
@@ -603,12 +603,12 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_int_float(
     else
         packed = local.value;
 
-    uint64_t oldType = retValue->type.bits;
-    retValue->type.bits = local.type.bits;
-    uint64_t oldValue = retValue->value;
+    uint64_t oldType = arRetValue->type.bits;
+    arRetValue->type.bits = local.type.bits;
+    uint64_t oldValue = arRetValue->value;
     local.type.bits = oldType;
     local.value = oldValue;
-    retValue->value = packed;
+    arRetValue->value = packed;
     BSScript_Variable_Cleanup((Variable*)&local);
 
     return true;
@@ -735,12 +735,12 @@ namespace BSScript {
 
 // Reads the arguments from the caller's stack frame and calls the native function with them.  src: modding community
 template <class Base, class R, class A1>
-bool NativeFunction1<Base, R, A1>::MarshallAndDispatch(Variable& baseValue, IVirtualMachine& vm, uint32_t stackID,
-                                                       Variable& result, const StackFrame& frame) const
+bool NativeFunction1<Base, R, A1>::MarshallAndDispatch(Variable& arSelf, IVirtualMachine& arVM, uint32_t auiStackID,
+                                                       Variable& arRetVal, const StackFrame& arStackFrame) const
 {
-    uint32_t page = BSScript_Stack_GetPageForFrame(frame.parent, &frame);
-    A1 arg1 = 0 < frame.size ? UnpackFloat(BSScript_Stack_GetStackFrameVariable(frame.parent, &frame, 0, page)) : A1();
-    return BSScript_NativeFunction1_StubHandler_CallStub_int_float(baseValue, callback, arg1, vm, stackID, result);
+    uint32_t page = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
+    A1 arg1 = 0 < arStackFrame.size ? UnpackFloat(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 0, page)) : A1();
+    return BSScript_NativeFunction1_StubHandler_CallStub_int_float(arSelf, callback, arg1, arVM, auiStackID, arRetVal);
 }
 
 template bool NativeFunction1<BSScript::StaticFunctionTag, int, float>::MarshallAndDispatch(
@@ -824,12 +824,12 @@ namespace BSScript {
 
 // Reads the arguments from the caller's stack frame and calls the native function with them.  src: modding community
 template <class Base, class R, class A1>
-bool NativeFunction1<Base, R, A1>::MarshallAndDispatch(Variable& baseValue, IVirtualMachine& vm, uint32_t stackID,
-                                                       Variable& result, const StackFrame& frame) const
+bool NativeFunction1<Base, R, A1>::MarshallAndDispatch(Variable& arSelf, IVirtualMachine& arVM, uint32_t auiStackID,
+                                                       Variable& arRetVal, const StackFrame& arStackFrame) const
 {
-    uint32_t page = BSScript_Stack_GetPageForFrame(frame.parent, &frame);
-    A1 arg1 = 0 < frame.size ? UnpackFloat(BSScript_Stack_GetStackFrameVariable(frame.parent, &frame, 0, page)) : A1();
-    return BSScript_NativeFunction1_StubHandler_CallStub_BGSMathBindings(baseValue, callback, arg1, vm, stackID, result);
+    uint32_t page = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
+    A1 arg1 = 0 < arStackFrame.size ? UnpackFloat(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 0, page)) : A1();
+    return BSScript_NativeFunction1_StubHandler_CallStub_BGSMathBindings(arSelf, callback, arg1, arVM, auiStackID, arRetVal);
 }
 
 template bool NativeFunction1<BSScript::StaticFunctionTag, float, float>::MarshallAndDispatch(

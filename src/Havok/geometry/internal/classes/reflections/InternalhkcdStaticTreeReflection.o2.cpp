@@ -29,14 +29,14 @@ struct Allocator
     virtual void unk10(void* object, uint32_t size);
 };
 
-void hkcdStaticTree_DefaultTreeStorage4_operator_delete(void* object)
+void hkcdStaticTree_DefaultTreeStorage4_operator_delete(void* p)
 {
-    if (object != nullptr)
+    if (p != nullptr)
     {
         void* tls = TlsGetValue(hkMemoryRouter_s_memoryRouter);
         ThreadData* threadData = (ThreadData*)tls;
         Allocator* allocator = (Allocator*)threadData->unk58;
-        allocator->unk10(object, 0x30);
+        allocator->unk10(p, 0x30);
     }
 }
 }   // namespace ns_hkcdStaticTree_DefaultTreeStorage4_operator_delete
@@ -62,14 +62,14 @@ struct Allocator
     virtual void unk10(void* object, uint32_t size);
 };
 
-void hkcdStaticTree_DefaultTreeStorage5_operator_delete(void* object)
+void hkcdStaticTree_DefaultTreeStorage5_operator_delete(void* p)
 {
-    if (object != nullptr)
+    if (p != nullptr)
     {
         void* tls = TlsGetValue(hkMemoryRouter_s_memoryRouter);
         ThreadData* threadData = (ThreadData*)tls;
         Allocator* allocator = (Allocator*)threadData->unk58;
-        allocator->unk10(object, 0x30);
+        allocator->unk10(p, 0x30);
     }
 }
 }   // namespace ns_hkcdStaticTree_DefaultTreeStorage5_operator_delete
@@ -95,14 +95,14 @@ struct Allocator
     virtual void unk10(void* object, uint32_t size);
 };
 
-void hkcdStaticTree_DefaultTreeStorage6_operator_delete(void* object)
+void hkcdStaticTree_DefaultTreeStorage6_operator_delete(void* p)
 {
-    if (object != nullptr)
+    if (p != nullptr)
     {
         void* tls = TlsGetValue(hkMemoryRouter_s_memoryRouter);
         ThreadData* threadData = (ThreadData*)tls;
         Allocator* allocator = (Allocator*)threadData->unk58;
-        allocator->unk10(object, 0x30);
+        allocator->unk10(p, 0x30);
     }
 }
 }   // namespace ns_hkcdStaticTree_DefaultTreeStorage6_operator_delete
@@ -560,10 +560,10 @@ struct hkArrayBase {
     int m_size;
     int m_capacityAndFlags;
 
-    void _clearAndDeallocate(hkMemoryAllocator& a) {
+    void _clearAndDeallocate(hkMemoryAllocator& alloc) {
         m_size = 0;
         if ((m_capacityAndFlags & 0x80000000) == 0) {
-            a.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
+            alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
         }
         m_data = nullptr;
         m_capacityAndFlags = 0x80000000;

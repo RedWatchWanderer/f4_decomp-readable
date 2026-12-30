@@ -171,33 +171,33 @@ extern "C" void BSTriShape_CopyMembers(void* record, BSMergeInstancedTriShape* s
 extern "C" void BSTScatterTableBase_dtor_NiObject_bool_256(Local2* data);
 extern "C" void BSTScatterTableBase_dtor_NiObject_BSTScatterTableHeapAllocator_256(Local1* data);
 
-BSMergeInstancedTriShape* BSMergeInstancedTriShape_ctor_BSTriShape(BSMergeInstancedTriShape* shape, BSTriShape* record)
+BSMergeInstancedTriShape* BSMergeInstancedTriShape_ctor_BSTriShape(BSMergeInstancedTriShape* shape, BSTriShape* apTriShapeToCopy)
 {
-    BSTriShape_ctor(shape, record);
+    BSTriShape_ctor(shape, apTriShapeToCopy);
     shape->vtable = &BSMergeInstancedTriShape_vftable;
     shape->pShapeDataBuffer = 0;
     shape->pLookupTableBuffer = 0;
 
-    StackData data;
-    data.local1.unk04 = 0;
-    data.local1.unk08 = 0;
-    data.local1.unk0c = 0;
-    data.local2.unk30 = NiPoint3_UNIT_ALL;
-    data.local2.unk34 = NiPoint3_UNIT_ALL_y;
-    data.local2.unk38 = NiPoint3_UNIT_ALL_z;
-    data.local1.unk10 = &BSTScatterTableKernel_deadbeef_NiObject_BSTScatterTableHeapAllocator_256;
-    data.local1.unk20 = 0;
-    data.local2.unk10 = &BSTScatterTableKernel_deadbeef_NiObject_bool_256;
-    data.local2.unk04 = 0;
-    data.local2.unk08 = 0;
-    data.local2.unk28 = NiObjectNET_ms_eCopyType;
-    data.local2.unk0c = 0;
-    data.local2.unk20 = 0;
-    data.local2.unk2c = NiObjectNET_ms_cAppendCharacter;
+    StackData dummyProcess;
+    dummyProcess.local1.unk04 = 0;
+    dummyProcess.local1.unk08 = 0;
+    dummyProcess.local1.unk0c = 0;
+    dummyProcess.local2.unk30 = NiPoint3_UNIT_ALL;
+    dummyProcess.local2.unk34 = NiPoint3_UNIT_ALL_y;
+    dummyProcess.local2.unk38 = NiPoint3_UNIT_ALL_z;
+    dummyProcess.local1.unk10 = &BSTScatterTableKernel_deadbeef_NiObject_BSTScatterTableHeapAllocator_256;
+    dummyProcess.local1.unk20 = 0;
+    dummyProcess.local2.unk10 = &BSTScatterTableKernel_deadbeef_NiObject_bool_256;
+    dummyProcess.local2.unk04 = 0;
+    dummyProcess.local2.unk08 = 0;
+    dummyProcess.local2.unk28 = NiObjectNET_ms_eCopyType;
+    dummyProcess.local2.unk0c = 0;
+    dummyProcess.local2.unk20 = 0;
+    dummyProcess.local2.unk2c = NiObjectNET_ms_cAppendCharacter;
 
-    BSTriShape_CopyMembers(record, shape, &data.scratch);
-    BSTScatterTableBase_dtor_NiObject_bool_256(&data.local2);
-    BSTScatterTableBase_dtor_NiObject_BSTScatterTableHeapAllocator_256(&data.local1);
+    BSTriShape_CopyMembers(apTriShapeToCopy, shape, &dummyProcess.scratch);
+    BSTScatterTableBase_dtor_NiObject_bool_256(&dummyProcess.local2);
+    BSTScatterTableBase_dtor_NiObject_BSTScatterTableHeapAllocator_256(&dummyProcess.local1);
     return shape;
 }
 }   // namespace ns_BSMergeInstancedTriShape_ctor_BSTriShape
@@ -361,9 +361,9 @@ struct BSMergeInstancedTriShape
 extern char BSGraphics_gRenderer[];
 unsigned __int64 BSGraphics_Renderer_CreateByteBuffer(void*, unsigned int, unsigned __int64);
 
-void BSMergeInstancedTriShape::SetupShapeIdLookupTable(unsigned __int64 auiArg1, unsigned int auiArg2)
+void BSMergeInstancedTriShape::SetupShapeIdLookupTable(unsigned __int64 apLookupTableData, unsigned int aDataSize)
 {
-	unsigned __int64 createByteBuffer = BSGraphics_Renderer_CreateByteBuffer(BSGraphics_gRenderer, (unsigned int)auiArg2, auiArg1);
+	unsigned __int64 createByteBuffer = BSGraphics_Renderer_CreateByteBuffer(BSGraphics_gRenderer, (unsigned int)aDataSize, apLookupTableData);
 	unsigned __int64 v0 = createByteBuffer;
 	pLookupTableBuffer = v0;
 }
@@ -400,7 +400,7 @@ public:
     void BSMergeInstancedTriShape_OnVisible(void* arg);
 };
 
-void BSMergeInstancedTriShape::BSMergeInstancedTriShape_OnVisible(void* arg)
+void BSMergeInstancedTriShape::BSMergeInstancedTriShape_OnVisible(void* kCuller)
 {
     ContextGuard guard(0x3f);
     Settings* s = inner->settings;
@@ -411,7 +411,7 @@ void BSMergeInstancedTriShape::BSMergeInstancedTriShape_OnVisible(void* arg)
         other = BSMergeInstancedTriShape_GetNumPrimitivesAtLodMode(this, value | 0x80) != 0;
     }
     if (first || other) {
-        BSGeometry_OnVisible(this, arg);
+        BSGeometry_OnVisible(this, kCuller);
     }
 }
 }   // namespace ns_BSMergeInstancedTriShape_OnVisible

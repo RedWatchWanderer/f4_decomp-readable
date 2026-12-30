@@ -217,10 +217,10 @@ hknpWorldSnapshot::hknpWorldSnapshot(const hknpWorld &world) {
         m_worldCinfo.m_motionPropertiesLibrary->addReference();
     if (m_worldCinfo.m_qualityLibrary)
         m_worldCinfo.m_qualityLibrary->addReference();
-    hkArray<hknpMotionId> motionMap;
-    motionMap.setSize(world.m_motionManager.m_motions.getCapacity());
-    for (int i = 0; i < motionMap.getSize(); ++i)
-        motionMap[i] = hknpMotionId::staticMotion();
+    hkArray<hknpMotionId> newMotionIds;
+    newMotionIds.setSize(world.m_motionManager.m_motions.getCapacity());
+    for (int i = 0; i < newMotionIds.getSize(); ++i)
+        newMotionIds[i] = hknpMotionId::staticMotion();
     for (hknpBodyManager::BodyIterator it = world.getBodyIterator(); it.m_bodyIndex != -1; it.next()) {
         const hknpBody &body = world.getBody(it.getBodyId());
         if (!(body.m_broadPhaseId + 1u))
@@ -232,11 +232,11 @@ hknpWorldSnapshot::hknpWorldSnapshot(const hknpWorld &world) {
         m_bodyNames.pushBack(hkStringPtr(name));
         unsigned motionId = body.getMotionId().value();
         if (!body.getMotionId().isStatic()) {
-            if (motionMap[motionId].isStatic()) {
-                motionMap[motionId] = hknpMotionId(m_motions.getSize() + 1);
+            if (newMotionIds[motionId].isStatic()) {
+                newMotionIds[motionId] = hknpMotionId(m_motions.getSize() + 1);
                 m_motions.pushBack(world.getMotion(hknpMotionId(motionId)));
             }
-            m_bodies.back().setMotionId(motionMap[motionId]);
+            m_bodies.back().setMotionId(newMotionIds[motionId]);
         }
         if (body.m_shape)
             body.m_shape->addReference();

@@ -533,9 +533,9 @@ namespace BSScript
             arbDataMissing = !(bSuccess && usSaveVersion != 0xFFFF);
             if (!arbDataMissing) {
                 if (usSaveVersion > 3) {
-                    char cBuffer[1024];
-                    BSsprintf(cBuffer, sizeof(cBuffer), str_VM_Save_file_version_number_is_too_new_E, 3, static_cast<unsigned int>(usSaveVersion));
-                    pErrorLogger->PostError<char*>(cBuffer, ErrorLogger::ERR_ERROR);
+                    char serrorString[1024];
+                    BSsprintf(serrorString, sizeof(serrorString), str_VM_Save_file_version_number_is_too_new_E, 3, static_cast<unsigned int>(usSaveVersion));
+                    pErrorLogger->PostError<char*>(serrorString, ErrorLogger::ERR_ERROR);
                     bSuccess = false;
                 } else if (bSuccess) {
                     bSuccess = kStringTable.Init(arBuffer, (usSaveVersion >= 3) ? kLarge : kSmall);
@@ -546,8 +546,8 @@ namespace BSScript
                         pErrorLogger->PostError(str_Failed_to_load_type_table_for_internal_V, ErrorLogger::ERR_ERROR);
                     }
 
-                    BSTScrapSet<unsigned __int64> kRemovedObjects;
-                    BSTScrapSet<unsigned int> kDeadlockedStacks;
+                    BSTScrapSet<unsigned __int64> kobjectsToLoadBaseDataOn;
+                    BSTScrapSet<unsigned int> kpossiblyDeadlockedStacks;
 
                     {
                         BSAutoLock<BSSpinLock> kObjectLock(kObjectTableLock);
@@ -555,24 +555,24 @@ namespace BSScript
                         BSAutoLock<BSSpinLock> kArrayLock(kArrayTableLock);
                         BSAutoLock<BSSpinLock> kStackLock(kStackTableLock);
 
-                        unsigned int uiNumObjects = 0;
-                        unsigned int uiNumStructs = 0;
-                        unsigned int uiNumArrays = 0;
-                        unsigned int uiNumStacks = 0;
+                        unsigned int uiobjectCount = 0;
+                        unsigned int uistructCount = 0;
+                        unsigned int uiarrayCount = 0;
+                        unsigned int uistackCount = 0;
 
                         bSuccess = bSuccess
-                            && LoadObjectTable(arBuffer, akHandleReaderWriter, uiNumObjects, kRemovedObjects, arbDataValid)
-                            && LoadStructTable(arBuffer, uiNumStructs, arbDataValid)
-                            && LoadArrayTable(arBuffer, uiNumArrays, arbDataValid)
-                            && LoadStackTable(arBuffer, uiNumStacks, arbDataValid)
-                            && LoadObjects(arBuffer, uiNumObjects, arbDataValid, kDeadlockedStacks)
-                            && LoadStructs(arBuffer, uiNumStructs, arbDataValid)
-                            && LoadArrays(arBuffer, uiNumArrays, arbDataValid)
-                            && LoadStacks(arBuffer, uiNumStacks, arbDataValid);
+                            && LoadObjectTable(arBuffer, akHandleReaderWriter, uiobjectCount, kobjectsToLoadBaseDataOn, arbDataValid)
+                            && LoadStructTable(arBuffer, uistructCount, arbDataValid)
+                            && LoadArrayTable(arBuffer, uiarrayCount, arbDataValid)
+                            && LoadStackTable(arBuffer, uistackCount, arbDataValid)
+                            && LoadObjects(arBuffer, uiobjectCount, arbDataValid, kpossiblyDeadlockedStacks)
+                            && LoadStructs(arBuffer, uistructCount, arbDataValid)
+                            && LoadArrays(arBuffer, uiarrayCount, arbDataValid)
+                            && LoadStacks(arBuffer, uistackCount, arbDataValid);
                     }
 
                     PersistFunctor kPersist = { this };
-                    kRemovedObjects.ForEach(kPersist);
+                    kobjectsToLoadBaseDataOn.ForEach(kPersist);
 
                     {
                         BSAutoLock<BSSpinLock> kLock(kFuncMsgQueueLock);
@@ -610,10 +610,10 @@ namespace BSScript
                             uint64_t hObject;
                             bSuccess = bSuccess && (arBuffer.ReadValue(hObject) == 0);
                             if (bSuccess) {
-                                BSTSmartPointer<Object> spObject;
-                                arbDataValid = GetObjectByHandle(hObject, spObject) && arbDataValid;
-                                if (spObject.pPointer) {
-                                    aQueuedObjects.push_back(spObject);
+                                BSTSmartPointer<Object> pobj;
+                                arbDataValid = GetObjectByHandle(hObject, pobj) && arbDataValid;
+                                if (pobj.pPointer) {
+                                    aQueuedObjects.push_back(pobj);
                                 }
                             }
                         }
@@ -631,31 +631,31 @@ namespace BSScript
                         kEventRelayLock.Unlock();
                     }
 
-                    if (kDeadlockedStacks.size() > 0) {
+                    if (kpossiblyDeadlockedStacks.size() > 0) {
                         BSAutoLock<BSSpinLock> kLock(kSuspendLock);
-                        DeadlockedStacksCollectionFunctor kFunctor(kDeadlockedStacks);
-                        pSuspendArray2->ConditionalRemove(kFunctor, true);
-                        pSuspendArray1->ConditionalRemove(kFunctor, true);
+                        DeadlockedStacksCollectionFunctor kfunctor(kpossiblyDeadlockedStacks);
+                        pSuspendArray2->ConditionalRemove(kfunctor, true);
+                        pSuspendArray1->ConditionalRemove(kfunctor, true);
 
-                        uint32_t uiDrainCount = (kFunctor.aCollectedStacks.size / 2) + 1;
+                        uint32_t uiDrainCount = (kfunctor.aCollectedStacks.size / 2) + 1;
                         bool bQueue2Empty = false;
                         bool bQueue1Empty = false;
                         for (uint32_t i = 0; i < uiDrainCount && (!bQueue2Empty || !bQueue1Empty); ++i) {
-                            SuspendedStack kTemp;
-                            if (!bQueue1Empty && pSuspendQueue1->Pop(kTemp)) {
-                                pSuspendArray1->push_back(kTemp);
+                            SuspendedStack kstack;
+                            if (!bQueue1Empty && pSuspendQueue1->Pop(kstack)) {
+                                pSuspendArray1->push_back(kstack);
                             } else {
                                 bQueue1Empty = true;
                             }
-                            if (!bQueue2Empty && pSuspendQueue2->Pop(kTemp)) {
-                                pSuspendArray2->push_back(kTemp);
+                            if (!bQueue2Empty && pSuspendQueue2->Pop(kstack)) {
+                                pSuspendArray2->push_back(kstack);
                             } else {
                                 bQueue2Empty = true;
                             }
                         }
 
-                        for (uint32_t i = 0; i < kFunctor.aCollectedStacks.size; ++i) {
-                            SuspendedStack& kEntry = kFunctor.aCollectedStacks[i];
+                        for (uint32_t i = 0; i < kfunctor.aCollectedStacks.size; ++i) {
+                            SuspendedStack& kEntry = kfunctor.aCollectedStacks[i];
                             if (kLock.pLock) SuspendStack(kEntry.spStack.pPointer, kEntry.spFuncQuery); else SuspendStack(kEntry.spStack.pPointer, kEntry.spFuncQuery);
 
                             SwapVal(pSuspendQueue2, pSuspendQueue1);

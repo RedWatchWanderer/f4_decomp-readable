@@ -100,17 +100,17 @@ struct NiPSysSpawnModifier
 
 void NiPSysModifier_LoadBinary(NiPSysSpawnModifier* self, NiStream* stream);
 
-void NiPSysSpawnModifier_LoadBinary(NiPSysSpawnModifier* self, NiStream& stream)
+void NiPSysSpawnModifier_LoadBinary(NiPSysSpawnModifier* self, NiStream& kStream)
 {
-	NiPSysModifier_LoadBinary(self, &stream);
-	StreamRead(&stream, &self->numSpawnGenerations, 2);
-	StreamRead(&stream, &self->percentageSpawned, 4);
-	StreamRead(&stream, &self->minNumToSpawn, 2);
-	StreamRead(&stream, &self->maxNumToSpawn, 2);
-	StreamRead(&stream, &self->spawnSpeedChaos, 4);
-	StreamRead(&stream, &self->spawnDirChaos, 4);
-	StreamRead(&stream, &self->lifeSpan, 4);
-	StreamRead(&stream, &self->lifeSpanVar, 4);
+	NiPSysModifier_LoadBinary(self, &kStream);
+	StreamRead(&kStream, &self->numSpawnGenerations, 2);
+	StreamRead(&kStream, &self->percentageSpawned, 4);
+	StreamRead(&kStream, &self->minNumToSpawn, 2);
+	StreamRead(&kStream, &self->maxNumToSpawn, 2);
+	StreamRead(&kStream, &self->spawnSpeedChaos, 4);
+	StreamRead(&kStream, &self->spawnDirChaos, 4);
+	StreamRead(&kStream, &self->lifeSpan, 4);
+	StreamRead(&kStream, &self->lifeSpanVar, 4);
 }
 }   // namespace ns_NiPSysSpawnModifier_LoadBinary
 

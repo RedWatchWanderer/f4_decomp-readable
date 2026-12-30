@@ -70,7 +70,7 @@ struct Buffer
 extern "C" void Scaleform_ArrayData_Resize_BundleEntry(Buffer* object, uint64_t count);
 extern "C" void memmove_2(void* destination, const void* source, uint64_t size);
 
-void Scaleform_ArrayBase_InsertAt_BundleEntry(Buffer* object, uint64_t index, void* const& source)
+void Scaleform_ArrayBase_InsertAt_BundleEntry(Buffer* object, uint64_t index, void* const& val)
 {
     Scaleform_ArrayData_Resize_BundleEntry(object, object->count + 1);
     uint64_t count = object->count;
@@ -81,7 +81,7 @@ void Scaleform_ArrayBase_InsertAt_BundleEntry(Buffer* object, uint64_t index, vo
     }
     void** slot = &object->items[index];
     if (slot != NULL)
-        *slot = source;
+        *slot = val;
 }
 }   // namespace ns_Scaleform_ArrayBase_InsertAt_BundleEntry
 
@@ -108,7 +108,7 @@ struct Bundle
     void Scaleform_Render_Bundle_InsertEntry(size_t index, DisplayEntry* entry);
 };
 
-void Bundle::Scaleform_Render_Bundle_InsertEntry(size_t index, DisplayEntry* entry)
+void Bundle::Scaleform_Render_Bundle_InsertEntry(size_t index, DisplayEntry* shape)
 {
     DisplayArray& array = children;
     Scaleform_ArrayData_Resize_BundleEntry(&array, array.count + 1);
@@ -118,7 +118,7 @@ void Bundle::Scaleform_Render_Bundle_InsertEntry(size_t index, DisplayEntry* ent
         DisplayEntry** first = array.entries + index;
         memmove_2(first + 1, first, (count - index - 1) * sizeof(*first));
     }
-    new (array.entries + index) DisplayEntry*(entry);
+    new (array.entries + index) DisplayEntry*(shape);
 }
 }   // namespace ns_Scaleform_Render_Bundle_InsertEntry
 
@@ -975,16 +975,16 @@ struct UnkArray
 
 void Scaleform_ArrayDataBase_Reserve_BundleEntry(UnkArray* a_this, UnkArray* a_array, unsigned __int64 a_capacity);
 
-void Scaleform_ArrayData_Resize_BundleEntry(UnkArray* a_this, unsigned __int64 a_size)
+void Scaleform_ArrayData_Resize_BundleEntry(UnkArray* a_this, unsigned __int64 newSize)
 {
-    if (a_size < a_this->size) {
-        if (a_size < a_this->capacity / 2) {
-            Scaleform_ArrayDataBase_Reserve_BundleEntry(a_this, a_this, a_size);
+    if (newSize < a_this->size) {
+        if (newSize < a_this->capacity / 2) {
+            Scaleform_ArrayDataBase_Reserve_BundleEntry(a_this, a_this, newSize);
         }
-    } else if (a_size > a_this->capacity) {
-        Scaleform_ArrayDataBase_Reserve_BundleEntry(a_this, a_this, a_size + a_size / 4);
+    } else if (newSize > a_this->capacity) {
+        Scaleform_ArrayDataBase_Reserve_BundleEntry(a_this, a_this, newSize + newSize / 4);
     }
-    a_this->size = a_size;
+    a_this->size = newSize;
 }
 }   // namespace ns_Scaleform_ArrayData_Resize_BundleEntry
 
@@ -1000,16 +1000,16 @@ struct GrowBuffer
 
 void Scaleform_ArrayDataBase_Reserve_BundleEntry(GrowBuffer* buffer, void* context, unsigned long long newCapacity);
 
-void Scaleform_ArrayDataBase_ResizeNoConstruct_BundleEntry(GrowBuffer* buffer, void* context, unsigned long long count)
+void Scaleform_ArrayDataBase_ResizeNoConstruct_BundleEntry(GrowBuffer* buffer, void* pheapAddr, unsigned long long newSize)
 {
-    if (count < buffer->size) {
-        if (count < (buffer->capacity >> 1)) {
-            Scaleform_ArrayDataBase_Reserve_BundleEntry(buffer, context, count);
+    if (newSize < buffer->size) {
+        if (newSize < (buffer->capacity >> 1)) {
+            Scaleform_ArrayDataBase_Reserve_BundleEntry(buffer, pheapAddr, newSize);
         }
-    } else if (count > buffer->capacity) {
-        Scaleform_ArrayDataBase_Reserve_BundleEntry(buffer, context, count + (count >> 2));
+    } else if (newSize > buffer->capacity) {
+        Scaleform_ArrayDataBase_Reserve_BundleEntry(buffer, pheapAddr, newSize + (newSize >> 2));
     }
-    buffer->size = count;
+    buffer->size = newSize;
 }
 }   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_BundleEntry
 
@@ -1118,9 +1118,9 @@ public:
 	virtual void V4(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64);
 };
 
-void SortKey::UpdateBundleEntry(unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4)
+void SortKey::UpdateBundleEntry(unsigned __int64 e, unsigned __int64 tr, unsigned __int64 r, unsigned __int64 ibundles)
 {
-	pImpl->V4(Data, auiArg1, auiArg2, auiArg3, auiArg4);
+	pImpl->V4(Data, e, tr, r, ibundles);
 }
 }   // namespace ns_Scaleform_Render_SortKey_UpdateBundleEntry
 
@@ -1169,12 +1169,12 @@ private:
     bool mChainChanged;             // 0x30
 };
 
-void Bundle::UpdateChain(BundleEntry* pnewTop)
+void Bundle::UpdateChain(BundleEntry* newTop)
 {
     mChainChanged = false;
 
     uint64_t index = 0;
-    for (BundleEntry* pentry = pnewTop; pentry != 0; pentry = pentry->pNext, ++index)
+    for (BundleEntry* pentry = newTop; pentry != 0; pentry = pentry->pNext, ++index)
     {
         if (index < mEntryCount && pentry == mEntries[index])
             continue;
@@ -1199,7 +1199,7 @@ void Bundle::UpdateChain(BundleEntry* pnewTop)
     if (index < mEntryCount)
         RemoveEntries(index, mEntryCount - index);
 
-    mTop = pnewTop;
+    mTop = newTop;
 }
 
 }

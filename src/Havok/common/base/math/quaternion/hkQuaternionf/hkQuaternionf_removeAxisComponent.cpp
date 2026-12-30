@@ -97,10 +97,10 @@ void hkQuaternionf::removeAxisComponent(hkVector4fParameter axis)
         return;
     }
 
-    const hkSimdFloat32 angle = swingAcos(axisDot);
+    const hkSimdFloat32 rotationAngle = swingAcos(axisDot);
 
-    hkVector4f swingAxis;
-    swingAxis.setCross(axis, rotatedAxis);
-    swingAxis.normalize<3>();
-    setAxisAngle(swingAxis, angle);
+    hkVector4f rotationAxis;
+    rotationAxis.setCross(axis, rotatedAxis);
+    rotationAxis.normalize<3>();
+    setAxisAngle(rotationAxis, rotationAngle);
 }

@@ -142,11 +142,11 @@ void hkbHandle::getExtrapolatedWorldFromHandle(hkbPhysicsInterface *physicsInter
         worldFromHandle.setIdentity();
         return;
     }
-    hkTransformf frameFromRoot;
+    hkTransformf localFromFrame;
     if (!m_frame) {
-        frameFromRoot.setIdentity();
+        localFromFrame.setIdentity();
     } else {
-        m_frame->getTransformToRoot(frameFromRoot);
+        m_frame->getTransformToRoot(localFromFrame);
     }
     if (!m_rigidBody) {
         return;
@@ -163,7 +163,7 @@ void hkbHandle::getExtrapolatedWorldFromHandle(hkbPhysicsInterface *physicsInter
         physicsInterface->getRigidBodyTransformImpl(m_rigidBody, rigidBodyTransform);
     }
     physicsInterface->unlock();
-    worldFromHandle.setMul(rigidBodyTransform, frameFromRoot);
+    worldFromHandle.setMul(rigidBodyTransform, localFromFrame);
 }
 }   // namespace ns_hkbHandle_getExtrapolatedWorldFromHandle
 #pragma pop_macro("g_vectorfConstants")

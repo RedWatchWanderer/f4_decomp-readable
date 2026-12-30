@@ -41,7 +41,7 @@ struct Query
 
 void hknpAllHitsCollector_addHit(hknpUniqueBodyIdHitCollector* container);
 
-void hknpUniqueBodyIdHitCollector_addHit(hknpUniqueBodyIdHitCollector* container, Query* query)
+void hknpUniqueBodyIdHitCollector_addHit(hknpUniqueBodyIdHitCollector* container, Query* arHit)
 {
     int64_t count = container->count;
     bool found = false;
@@ -52,7 +52,7 @@ void hknpUniqueBodyIdHitCollector_addHit(hknpUniqueBodyIdHitCollector* container
         {
             if (found)
                 return;
-            found = container->entries[i].m_hitBodyInfo_m_bodyId == query->key;
+            found = container->entries[i].m_hitBodyInfo_m_bodyId == arHit->key;
             ++i;
         } while (i < count);
     }
@@ -124,22 +124,22 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void hknpUniqueBodyIdHitCollector::registerAsLatentCollector(Object3* apArg2)
+void hknpUniqueBodyIdHitCollector::registerAsLatentCollector(Object3* arWorld)
 {
     if (m3f0 != 0)
     {
         hkSignal_unsubscribeAll(&m3f0->m4e8, this);
     }
-    if (apArg2 != 0)
+    if (arWorld != 0)
     {
-        HkAddReference(apArg2);
+        HkAddReference(arWorld);
     }
     if (m3f0 != 0)
     {
         HkRemoveReference(m3f0);
     }
-    m3f0 = (hknpBSWorld*)apArg2;
-    hkSignal2_subscribe_hknpUniqueBodyIdHitCollector(&apArg2->m4e8, this, hknpUniqueBodyIdHitCollector_onBodyDestroyedSignal, 0);
+    m3f0 = (hknpBSWorld*)arWorld;
+    hkSignal2_subscribe_hknpUniqueBodyIdHitCollector(&arWorld->m4e8, this, hknpUniqueBodyIdHitCollector_onBodyDestroyedSignal, 0);
 }
 }   // namespace ns_hknpUniqueBodyIdHitCollector_registerAsLatentCollector
 
@@ -163,13 +163,13 @@ public:
 };
 
 // Subscribed to the signal that a body is destroyed: removes the hit of that body from the collected hits.
-void hknpUniqueBodyIdHitCollector::hknpUniqueBodyIdHitCollector_onBodyDestroyedSignal(hknpWorld*, hknpBodyId removedId)
+void hknpUniqueBodyIdHitCollector::hknpUniqueBodyIdHitCollector_onBodyDestroyedSignal(hknpWorld*, hknpBodyId aBodyID)
 {
     const int notFound = 0x7fffffff;
     int found = notFound;
     for (int i = 0; i < m_hits.getSize() && found == notFound; ++i)
     {
-        if (m_hits[i].m_bodyId == removedId.m_value)
+        if (m_hits[i].m_bodyId == aBodyID.m_value)
             found = i;
     }
     if (found != notFound)
@@ -251,14 +251,14 @@ struct Object
 extern unsigned char hkSlot_vftable[];
 extern unsigned char hkSignal2_Slot_vftable_hknpBodyId[];
 
-Object* hkSignal2_Slot_ctor_hknpUniqueBodyIdHitCollector(Object* apArg1, void* apArg2, void* apArg3)
+Object* hkSignal2_Slot_ctor_hknpUniqueBodyIdHitCollector(Object* apArg1, void* _slots, void* object)
 {
     apArg1->m0 = hkSlot_vftable;
-    uintptr_t value = *(uintptr_t*)apArg2;
+    uintptr_t value = *(uintptr_t*)_slots;
     (&apArg1->m8)[0] = (void*)(value & 0xfffffffffffffffc);
-    apArg1->m10 = apArg3;
-    uintptr_t low = *(uint32_t*)apArg2 & 3;
-    *(uintptr_t*)apArg2 = low | (uintptr_t)apArg1;
+    apArg1->m10 = object;
+    uintptr_t low = *(uint32_t*)_slots & 3;
+    *(uintptr_t*)_slots = low | (uintptr_t)apArg1;
     apArg1->m0 = hkSignal2_Slot_vftable_hknpBodyId;
     return apArg1;
 }

@@ -51,11 +51,11 @@ public:
 
 extern Allocator* Scaleform_Memory_pGlobalHeap;
 
-Scaleform::File* Scaleform_GFx_ZlibSupport_CreateZlibFile(Scaleform::GFx::ZlibSupport* object, Scaleform::File* file)
+Scaleform::File* Scaleform_GFx_ZlibSupport_CreateZlibFile(Scaleform::GFx::ZlibSupport* object, Scaleform::File* in)
 {
     uint32_t flags = 2;
     void* memory = Scaleform_Memory_pGlobalHeap->unknown070(object, 0x18, &flags);
     if (memory != nullptr)
-        return new (memory) Scaleform::GFx::ZLibFile(file);
+        return new (memory) Scaleform::GFx::ZLibFile(in);
     return nullptr;
 }

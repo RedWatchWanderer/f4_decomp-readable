@@ -91,14 +91,14 @@ struct NiPSysGrowFadeModifier
 
 void NiPSysModifier_LoadBinary(NiPSysGrowFadeModifier* self, NiStream* stream);
 
-void NiPSysGrowFadeModifier_LoadBinary(NiPSysGrowFadeModifier* self, NiStream& stream)
+void NiPSysGrowFadeModifier_LoadBinary(NiPSysGrowFadeModifier* self, NiStream& kStream)
 {
-	NiPSysModifier_LoadBinary(self, &stream);
-	StreamRead(&stream, &self->growTime, 4);
-	StreamRead(&stream, &self->growGeneration, 2);
-	StreamRead(&stream, &self->fadeTime, 4);
-	StreamRead(&stream, &self->fadeGeneration, 2);
-	StreamRead(&stream, &self->baseScale, 4);
+	NiPSysModifier_LoadBinary(self, &kStream);
+	StreamRead(&kStream, &self->growTime, 4);
+	StreamRead(&kStream, &self->growGeneration, 2);
+	StreamRead(&kStream, &self->fadeTime, 4);
+	StreamRead(&kStream, &self->fadeGeneration, 2);
+	StreamRead(&kStream, &self->baseScale, 4);
 }
 }   // namespace ns_NiPSysGrowFadeModifier_LoadBinary
 
@@ -201,14 +201,14 @@ struct NiPSysGrowFadeModifier : NiPSysModifier
 
 void NiPSysModifier_SaveBinary(const NiPSysModifier* modifier, NiStream* stream);
 
-void NiPSysGrowFadeModifier_SaveBinary(NiPSysGrowFadeModifier* modifier, NiStream& stream)
+void NiPSysGrowFadeModifier_SaveBinary(NiPSysGrowFadeModifier* modifier, NiStream& kStream)
 {
-    NiPSysModifier_SaveBinary(modifier, &stream);
-    stream.Write(modifier->m_fGrowTime);
-    stream.Write(modifier->m_usGrowGeneration);
-    stream.Write(modifier->m_fFadeTime);
-    stream.Write(modifier->m_usFadeGeneration);
-    stream.Write(modifier->m_fBaseScale);
+    NiPSysModifier_SaveBinary(modifier, &kStream);
+    kStream.Write(modifier->m_fGrowTime);
+    kStream.Write(modifier->m_usGrowGeneration);
+    kStream.Write(modifier->m_fFadeTime);
+    kStream.Write(modifier->m_usFadeGeneration);
+    kStream.Write(modifier->m_fBaseScale);
 }
 }   // namespace ns_NiPSysGrowFadeModifier_SaveBinary
 

@@ -105,10 +105,10 @@ public:
 };
 
 // Adds this object's color effects and its background effects to the two lists.  src: modding community (F4SE 0.6.23)
-void BSGFxShaderFXTarget::AppendShaderFXInfos(BSTArray<UIShaderFXInfo>* colorFX, BSTArray<UIShaderFXInfo>* backgroundFX)
+void BSGFxShaderFXTarget::AppendShaderFXInfos(BSTArray<UIShaderFXInfo>* arColorFXInfosA, BSTArray<UIShaderFXInfo>* arBackgroundFXInfosA)
 {
-    BSGFxShaderFXTarget_GetColorQuads(this, colorFX);
-    BSGFxShaderFXTarget_GetBackgroundQuads(this, backgroundFX);
+    BSGFxShaderFXTarget_GetColorQuads(this, arColorFXInfosA);
+    BSGFxShaderFXTarget_GetBackgroundQuads(this, arBackgroundFXInfosA);
 }
 }   // namespace ns_BSGFxShaderFXTarget_AppendShaderFXInfos
 
@@ -139,12 +139,12 @@ struct BSGFxShaderFXTarget
     void BSGFxShaderFXTarget_EnableShadedBackground_BackgroundColorTypes(int mode, float f);
 };
 
-void BSGFxShaderFXTarget::BSGFxShaderFXTarget_EnableShadedBackground_BackgroundColorTypes(int m, float f)
+void BSGFxShaderFXTarget::BSGFxShaderFXTarget_EnableShadedBackground_BackgroundColorTypes(int aeColorType, float aBackgroundRectScale)
 {
-    eBackgroundColorType = m;
+    eBackgroundColorType = aeColorType;
     BSGFxShaderFXTarget_ApplyBackgroundColorFromType(this);
     float one = real_3f800000;
-    float t = (one - f) * real_3f000000;
+    float t = (one - aBackgroundRectScale) * real_3f000000;
     p1.Set(t, one);
     p2.Set(t, one);
     ShaderFX_EnabledStates |= 1;
@@ -182,18 +182,18 @@ struct NiColor
 };
 
 
-int BSGFxShaderFXTarget::EnableShadedBackground(const NiColor& apArg2, float apArg3)
+int BSGFxShaderFXTarget::EnableShadedBackground(const NiColor& arBackgroundColor, float aBackgroundRectScale)
 {
     eBackgroundColorType = 4;
-    ShaderFX_BackgroundColor_r = apArg2.r;
-    ShaderFX_BackgroundColor_g = apArg2.g;
-    int value = apArg2.b;
+    ShaderFX_BackgroundColor_r = arBackgroundColor.r;
+    ShaderFX_BackgroundColor_g = arBackgroundColor.g;
+    int value = arBackgroundColor.b;
     ShaderFX_BackgroundColor_a = 0;
     ShaderFX_BackgroundColor_b = value;
-    (&ShaderFX_BackgroundQuad_m_left)[0] = (1.0f - apArg3) * 0.5f;
-    ShaderFX_BackgroundQuad_m_right = 1.0f - ((1.0f - apArg3) * 0.5f);
-    ShaderFX_BackgroundQuad_m_top = (1.0f - apArg3) * 0.5f;
-    (&ShaderFX_BackgroundQuad_m_bottom)[0] = 1.0f - ((1.0f - apArg3) * 0.5f);
+    (&ShaderFX_BackgroundQuad_m_left)[0] = (1.0f - aBackgroundRectScale) * 0.5f;
+    ShaderFX_BackgroundQuad_m_right = 1.0f - ((1.0f - aBackgroundRectScale) * 0.5f);
+    ShaderFX_BackgroundQuad_m_top = (1.0f - aBackgroundRectScale) * 0.5f;
+    (&ShaderFX_BackgroundQuad_m_bottom)[0] = 1.0f - ((1.0f - aBackgroundRectScale) * 0.5f);
     ShaderFX_EnabledStates |= 1;
     return value;
 }
@@ -258,9 +258,9 @@ struct BSGFxShaderFXTarget
 };
 
 // Switches between the active (5) and idle (2) modes, then re-applies the current target.
-void BSGFxShaderFXTarget::BSGFxShaderFXTarget_SetToHUDColor(bool active)
+void BSGFxShaderFXTarget::BSGFxShaderFXTarget_SetToHUDColor(bool aUseWarningColor)
 {
-    eHUDColorType = active ? 5 : 2;
+    eHUDColorType = aUseWarningColor ? 5 : 2;
     Vector3 target;
     BSGFxShaderFXTarget_GetColorMultipliersFromType(this, &target);
     BSGFxShaderFXTarget_EnableColorMultipliers(this, &target, real_3f800000);
@@ -287,12 +287,12 @@ struct Localm28
 void BSGFxShaderFXTarget_GetColorMultipliersFromType(BSGFxShaderFXTarget*, void*);
 void BSGFxShaderFXTarget_EnableColorMultipliers(BSGFxShaderFXTarget*, void*, float);
 
-void BSGFxShaderFXTarget::CreateAndSetFiltersToHUD(unsigned int auiArg1, float afArg2)
+void BSGFxShaderFXTarget::CreateAndSetFiltersToHUD(unsigned int aeColorType, float aBrightness)
 {
-	Localm28 kLocalm28;
-	eHUDColorType = (unsigned int)auiArg1;
-	BSGFxShaderFXTarget_GetColorMultipliersFromType(this, &kLocalm28);
-	BSGFxShaderFXTarget_EnableColorMultipliers(this, &kLocalm28, afArg2);
+	Localm28 clipColor;
+	eHUDColorType = (unsigned int)aeColorType;
+	BSGFxShaderFXTarget_GetColorMultipliersFromType(this, &clipColor);
+	BSGFxShaderFXTarget_EnableColorMultipliers(this, &clipColor, aBrightness);
 }
 }   // namespace ns_BSGFxShaderFXTarget_CreateAndSetFiltersToHUD
 
@@ -732,13 +732,13 @@ struct Arena
 extern "C" ArenaEntry* BSTObjectArena_Reserve_BSGFxShaderFXTarget(Arena* pArena);
 
 // Appends one entry and returns its index.  src: reasoned name
-int32_t BSTObjectArena_Add_BSGFxShaderFXTarget(Arena* pArena, const ArenaEntry* pEntry, float fValue)
+int32_t BSTObjectArena_Add_BSGFxShaderFXTarget(Arena* pArena, const ArenaEntry* aP0, float aP1)
 {
     ArenaEntry* pNew = BSTObjectArena_Reserve_BSGFxShaderFXTarget(pArena);
     if (pNew != NULL)
     {
-        pNew->m_kData = pEntry->m_kData;
-        pNew->m_fValue = fValue;
+        pNew->m_kData = aP0->m_kData;
+        pNew->m_fValue = aP1;
     }
     return pArena->m_iCount - 1;
 }
@@ -821,11 +821,11 @@ struct BSTEventSinkApplyColorUpdateEventPtrArray : BSTArrayHeapAllocator, BSTArr
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find(BSTEventSinkApplyColorUpdateEventPtrArray& array, BSTEventSinkApplyColorUpdateEvent*& key)
+uint32_t Find(BSTEventSinkApplyColorUpdateEventPtrArray& arArray, BSTEventSinkApplyColorUpdateEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkApplyColorUpdateEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkApplyColorUpdateEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -839,11 +839,11 @@ extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_ApplyColorUpdateEvent
 extern void* BSTSingletonSDMBase_pinstanceS_ApplyColorUpdateEvent;
 void* BSTGlobalEvent_EventSource_ApplyColorUpdateEvent_ctor(void*, void*);
 
-void BSTSingletonSDM_InitSDM_ApplyColorUpdateEvent(void* apArg1)
+void BSTSingletonSDM_InitSDM_ApplyColorUpdateEvent(void* aArg1)
 {
     if (BSTSingletonSDMBase_pinstanceS_ApplyColorUpdateEvent == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_ApplyColorUpdateEvent = BSTGlobalEvent_EventSource_ApplyColorUpdateEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_ApplyColorUpdateEvent, apArg1);
+        BSTSingletonSDMBase_pinstanceS_ApplyColorUpdateEvent = BSTGlobalEvent_EventSource_ApplyColorUpdateEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_ApplyColorUpdateEvent, aArg1);
     }
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_ApplyColorUpdateEvent
@@ -872,15 +872,15 @@ struct PointerArray {
 
 // True when one of the array's entries equals the referenced candidate;
 // reports the first index in found.
-bool IsInArray_ApplyColorUpdateEvent_ArrayEqualFunctor(PointerArray* self, void* const* candidate)
+bool IsInArray_ApplyColorUpdateEvent_ArrayEqualFunctor(PointerArray* arArray, void* const* arValue)
 {
     int found = -1;
 
-    for (unsigned int i = 0; i < self->count; ++i) {
+    for (unsigned int i = 0; i < arArray->count; ++i) {
         if (found != -1) {
             break;
         }
-        if (self->items[i] == *candidate) {
+        if (arArray->items[i] == *arValue) {
             found = i;
         }
     }
@@ -898,12 +898,12 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase
 };
 
 // Returns whether the array holds the given pointer.
-bool PointerArray::IsInArray_BSTEventSink_ApplyColorUpdateEvent(void* const& item) const
+bool PointerArray::IsInArray_BSTEventSink_ApplyColorUpdateEvent(void* const& arValue) const
 {
     int index = -1;
     for (uint32_t i = 0; i < size && index == -1; ++i)
     {
-        if (static_cast<void**>(data)[i] == item)
+        if (static_cast<void**>(data)[i] == arValue)
         {
             index = static_cast<int>(i);
         }
@@ -930,11 +930,11 @@ Owner* BSTGlobalEvent_EventSource_ApplyColorUpdateEvent_ctor(Pool* pool, Part* p
 void BSTEventSource_ApplyColorUpdateEvent_Notify(Part* part, Item* item);
 
 // Creates the global on first use, then hands it the item.
-void BSTGlobalEvent_Notify_ApplyColorUpdateEvent(Item* item)
+void BSTGlobalEvent_Notify_ApplyColorUpdateEvent(Item* arEvent)
 {
     if (!BSTSingletonSDMBase_pinstanceS_ApplyColorUpdateEvent)
         BSTSingletonSDMBase_pinstanceS_ApplyColorUpdateEvent = BSTGlobalEvent_EventSource_ApplyColorUpdateEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_ApplyColorUpdateEvent, &BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->part);
-    BSTEventSource_ApplyColorUpdateEvent_Notify(&BSTSingletonSDMBase_pinstanceS_ApplyColorUpdateEvent->part, item);
+    BSTEventSource_ApplyColorUpdateEvent_Notify(&BSTSingletonSDMBase_pinstanceS_ApplyColorUpdateEvent->part, arEvent);
 }
 }   // namespace ns_BSTGlobalEvent_Notify_ApplyColorUpdateEvent
 
@@ -1324,12 +1324,12 @@ struct BSTEventSinkApplyColorUpdateEventPtrArray : BSTArrayHeapAllocator, BSTArr
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkApplyColorUpdateEventPtrArray::Add(BSTEventSinkApplyColorUpdateEvent* const& item)
+uint32_t BSTEventSinkApplyColorUpdateEventPtrArray::Add(BSTEventSinkApplyColorUpdateEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkApplyColorUpdateEvent*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkApplyColorUpdateEvent**>(data)[index]) BSTEventSinkApplyColorUpdateEvent*(item);
+        new (&static_cast<BSTEventSinkApplyColorUpdateEvent**>(data)[index]) BSTEventSinkApplyColorUpdateEvent*(aValue);
     }
     return index;
 }
@@ -1396,11 +1396,11 @@ struct Array
 
 void BSTArrayHeapAllocator_Deallocate(ArrayStorage* storage);
 
-void BSTArray_BSTEventSink_ApplyColorUpdateEvent_BSTArrayHeapAllocator_Clear(Array* array, bool releaseStorage)
+void BSTArray_BSTEventSink_ApplyColorUpdateEvent_BSTArrayHeapAllocator_Clear(Array* array, bool abFreeMemory)
 {
     if (array->storage.entries)
     {
-        if (releaseStorage)
+        if (abFreeMemory)
             BSTArrayHeapAllocator_Deallocate(&array->storage);
         array->count = 0;
     }
@@ -1435,7 +1435,7 @@ public:
     void Clear(bool freePages);
 };
 
-void BSTObjectArena::Clear(bool freePages) {
+void BSTObjectArena::Clear(bool abFreeMemory) {
     while (count != 0) {
         ++end;
         Page* h = head;
@@ -1449,7 +1449,7 @@ void BSTObjectArena::Clear(bool freePages) {
             } else {
                 end = nextPage->items;
             }
-            if (freePages) {
+            if (abFreeMemory) {
                 BSTObjectArenaScrapAlloc_Deallocate(this, h);
             } else {
                 h->next = freeList;
@@ -1470,7 +1470,7 @@ void BSTObjectArena::Clear(bool freePages) {
         } else {
             end = nextPage->items;
         }
-        if (freePages) {
+        if (abFreeMemory) {
             BSTObjectArenaScrapAlloc_Deallocate(this, head);
         } else {
             head->next = freeList;
@@ -1484,7 +1484,7 @@ void BSTObjectArena::Clear(bool freePages) {
     end = nullptr;
     tailNext = &head;
 
-    if (freePages) {
+    if (abFreeMemory) {
         while (freeList != nullptr) {
             Page* nextFree = freeList->next;
             BSTObjectArenaScrapAlloc_Deallocate(this, freeList);
@@ -1537,7 +1537,7 @@ public:
 // Drops the front item (it needs no destructor); past the end of the first page, removes that page (RemoveHeadPage,
 // with the page's link address kept).  src: modding community (Buffout 4 PDB)
 template <>
-void BSTObjectArena<BSGFxShaderFXTarget_ShaderFXBoundsItem, BSTObjectArenaScrapAlloc, 32>::ClearFront(bool freePage)
+void BSTObjectArena<BSGFxShaderFXTarget_ShaderFXBoundsItem, BSTObjectArenaScrapAlloc, 32>::ClearFront(bool abFreeMemory)
 {
     ++front;
     Page* page = head;
@@ -1552,7 +1552,7 @@ void BSTObjectArena<BSGFxShaderFXTarget_ShaderFXBoundsItem, BSTObjectArenaScrapA
         } else {
             front = next->items;
         }
-        if (freePage) {
+        if (abFreeMemory) {
             BSTObjectArenaScrapAlloc_Deallocate(page);
             head = next;
         } else {
@@ -1627,9 +1627,9 @@ struct BSTEventSinkApplyColorUpdateEventPtrArray : BSTArrayHeapAllocator, BSTArr
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkApplyColorUpdateEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkApplyColorUpdateEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkApplyColorUpdateEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkApplyColorUpdateEvent*));
 }
 }   // namespace ns_BSTArray_MoveItems_ApplyColorUpdateEvent
 
@@ -1743,7 +1743,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_ApplyColorUpdateEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_ApplyColorUpdateEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -1757,7 +1757,7 @@ void Unknown::BSTEventSource_ApplyColorUpdateEvent_Notify(const UnknownEvent* ev
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -1813,10 +1813,10 @@ extern BSTGlobalEvent::EventSource<ApplyColorUpdateEvent >* BSTSingletonSDMBase_
 
 // src: modding community (Buffout 4 PDB)
 template <>
-BSEventNotifyControl BSTGlobalEvent::EventSource<ApplyColorUpdateEvent >::ProcessEvent(KillSDMEvent& event,
-                                                                     BSTEventSource<KillSDMEvent>* source)
+BSEventNotifyControl BSTGlobalEvent::EventSource<ApplyColorUpdateEvent >::ProcessEvent(KillSDMEvent& arEvent,
+                                                                     BSTEventSource<KillSDMEvent>* apEventSource)
 {
-    source->UnregisterSink(this);
+    apEventSource->UnregisterSink(this);
     if (BSTSingletonSDMBase_pinstanceS_ApplyColorUpdateEvent) {
         BSTSingletonSDMBase_pinstanceS_ApplyColorUpdateEvent->~EventSource();
         BSTSingletonSDMBase_pinstanceS_ApplyColorUpdateEvent = nullptr;
@@ -1879,16 +1879,16 @@ struct RegistrationLists
 };
 
 // Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_ApplyColorUpdateEvent_RegisterSink(RegistrationLists* lists, void* item)
+void BSTEventSource_ApplyColorUpdateEvent_RegisterSink(RegistrationLists* lists, void* pSink)
 {
-	if (!item)
+	if (!pSink)
 		return;
 	BSSpinLock_Lock(&lists->lock, 0);
 	if (lists->useActive > 0)
-		lists->active.AddUnique(item);
+		lists->active.AddUnique(pSink);
 	else
-		lists->inactive.AddUnique(item);
-	uint32_t index = lists->pending.Find(item);
+		lists->inactive.AddUnique(pSink);
+	uint32_t index = lists->pending.Find(pSink);
 	if (index != 0xFFFFFFFF)
 		lists->pending.RemoveAt(index);
 	lists->lock.Unlock();
@@ -1897,18 +1897,18 @@ void BSTEventSource_ApplyColorUpdateEvent_RegisterSink(RegistrationLists* lists,
 
 // @f4 0x1420f43c0
 namespace ns_BSTArray_RemoveFast_ApplyColorUpdateEvent {
-void BSTArray_RemoveFast_ApplyColorUpdateEvent(void* storage, uint32_t first, uint32_t count)
+void BSTArray_RemoveFast_ApplyColorUpdateEvent(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
         BSTArrayBase elements;
     };
     ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
+    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
+    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
+    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
                               moved, 8);
-    array->elements.size -= count;
+    array->elements.size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_RemoveFast_ApplyColorUpdateEvent
 
@@ -1933,7 +1933,7 @@ struct BlockQueue {
 };
 
 // src: reasoned name (pop head block from queue and free or recycle)
-void BlockQueue::BSTObjectArena_RemoveHeadPage_BSGFxShaderFXTarget(bool freeBlock) {
+void BlockQueue::BSTObjectArena_RemoveHeadPage_BSGFxShaderFXTarget(bool abFreeMemory) {
     Block* blk = head;
     Block* next = blk->next;
     if (blk == tail) {
@@ -1944,7 +1944,7 @@ void BlockQueue::BSTObjectArena_RemoveHeadPage_BSGFxShaderFXTarget(bool freeBloc
     } else {
         cur = next;
     }
-    if (freeBlock) {
+    if (abFreeMemory) {
         BSTObjectArenaScrapAlloc_Deallocate(blk);
         head = next;
         return;
@@ -2039,15 +2039,15 @@ struct EventSinkLists
 void BSTArray_RemoveFast_ApplyColorUpdateEvent(SinkArray* list, uint32_t index, uint32_t count);
 
 // Removes a sink (or queues the removal while an event is being sent) and drops it from the pending additions.
-void BSTEventSource_ApplyColorUpdateEvent_UnregisterSink(EventSinkLists* source, void* sink)
+void BSTEventSource_ApplyColorUpdateEvent_UnregisterSink(EventSinkLists* source, void* pSink)
 {
-    if (!sink)
+    if (!pSink)
         return;
     BSSpinLock_Lock(&source->lock, 0);
     if (source->notifying > 0)
     {
         SinkArray* list = &source->pendingUnregisters;
-        if (source->pendingUnregisters.Find(sink) == 0xFFFFFFFF)
+        if (source->pendingUnregisters.Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -2055,18 +2055,18 @@ void BSTEventSource_ApplyColorUpdateEvent_UnregisterSink(EventSinkLists* source,
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
     else
     {
         SinkArray* list = &source->sinks;
-        uint32_t found = list->Find(sink);
+        uint32_t found = list->Find(pSink);
         if (found != 0xFFFFFFFF)
             BSTArray_RemoveFast_ApplyColorUpdateEvent(list, found, 1);
     }
-    uint32_t index = source->pendingRegisters.Find(sink);
+    uint32_t index = source->pendingRegisters.Find(pSink);
     if (index != 0xFFFFFFFF)
         source->pendingRegisters.RemoveAt(index);
     source->lock.Unlock();

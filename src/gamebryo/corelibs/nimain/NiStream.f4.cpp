@@ -415,17 +415,17 @@ public:
     void LoadFixedString(BSFixedString& out);
 };
 
-void NiStream::LoadFixedString(BSFixedString& out)
+void NiStream::LoadFixedString(BSFixedString& kString)
 {
-    uint32_t index;
+    uint32_t uiStringID;
     NiBinaryStream* stream = GetStream();
-    size_t bytesRead = stream->Read(&index, 4);
+    size_t bytesRead = stream->Read(&uiStringID, 4);
     stream->position += bytesRead;
-    if (index == (uint32_t)-1) {
-        out = BSFixedString(nullptr);
+    if (uiStringID == (uint32_t)-1) {
+        kString = BSFixedString(nullptr);
         return;
     }
-    out = GetStrings()[index];
+    kString = GetStrings()[uiStringID];
 }
 }   // namespace ns_NiStream_LoadFixedString
 
@@ -1894,9 +1894,9 @@ public:
     const char* data;
 };
 
-BSFixedString* NiTNewInterface_BSFixedString_Allocate(uint32_t count)
+BSFixedString* NiTNewInterface_BSFixedString_Allocate(uint32_t uiNumElements)
 {
-    return new BSFixedString[count];
+    return new BSFixedString[uiNumElements];
 }
 }   // namespace ns_NiTNewInterface_BSFixedString_Allocate
 

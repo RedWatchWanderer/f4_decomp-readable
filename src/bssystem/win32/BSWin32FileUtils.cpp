@@ -8,9 +8,9 @@
 #include <stdlib.h>
 
 // @f4 0x141b67c00
-uint32_t BSTranslateFileError_ulong(unsigned long value)
+uint32_t BSTranslateFileError_ulong(unsigned long adwError)
 {
-    switch (value)
+    switch (adwError)
     {
     case 0:
         return 0;
@@ -28,19 +28,19 @@ uint32_t BSTranslateFileError_ulong(unsigned long value)
 }
 
 // @f4 0x141b67c50
-void BSAddTrailingSlash(char* text)
+void BSAddTrailingSlash(char* apPath)
 {
-    int current = *text;
+    int current = *apPath;
     if (current != 0) {
         int last;
         do {
-            ++text;
+            ++apPath;
             last = current;
-            current = *text;
+            current = *apPath;
         } while (current != 0);
         if (last == '\\')
             return;
     }
-    text[0] = '\\';
-    text[1] = 0;
+    apPath[0] = '\\';
+    apPath[1] = 0;
 }

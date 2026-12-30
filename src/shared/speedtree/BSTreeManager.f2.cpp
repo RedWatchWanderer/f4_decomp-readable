@@ -52,9 +52,9 @@ void BSTreeManager_UpdateTreeAnimations(BSTreeManager* updater, float frameTime)
 // src: reasoned name (a time-budgeted update; the real name is not known yet).
 // Unless skipped or disabled: gives the update what is left of a 35 ms frame (clamped to the maximum, none when
 // updates get no time), runs it and records how long it took.
-void BSTreeManager::Update(BSCullingProcess* source, bool skip)
+void BSTreeManager::Update(BSCullingProcess* apCullingProcess, bool abMenuMode)
 {
-    if (skip || !bTreesEnabled || !bTreeAnimationsEnabled) {
+    if (abMenuMode || !bTreesEnabled || !bTreeAnimationsEnabled) {
         return;
     }
     const float frameTime = appTimer_fDelta;
@@ -71,8 +71,8 @@ void BSTreeManager::Update(BSCullingProcess* source, bool skip)
     BSTreeNodeUtils_kTreeAnimationTimer = BSPrecisionTimer_GetTimer();
     BSTreeNodeUtils_kTreeAnimationTimer_iTargetTime = static_cast<int64_t>(BSPrecisionTimer_fFrequencyMS * budget);
     BSLeafAnimNode_fWindNoise = GetWindNoise(BSShaderManager_St_fTimerValues_5 * fWindStrength, 3);
-    if (source) {
-        BSTreeManager_UpdateTreeVisibility(this, source);
+    if (apCullingProcess) {
+        BSTreeManager_UpdateTreeVisibility(this, apCullingProcess);
     }
     BSTreeManager_UpdateTreeAnimations(this, frameTime);
     if (kSortedVisibleTreeA_pBuffer) {

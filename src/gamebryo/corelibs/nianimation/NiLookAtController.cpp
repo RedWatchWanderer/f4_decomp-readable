@@ -121,10 +121,10 @@ public:
 };
 
 // Loads the time controller part, the 16-bit flags, then the link to the look-at target.  src: modding community (NiObject::LoadBinary)
-void NiLookAtController::LoadBinary(NiStream& stream) {
-    NiTimeController_LoadBinary(this, &stream);
-    GetInput(&stream)->Read(this + 0x48, 2);
-    NiStream_ReadLinkID(&stream);
+void NiLookAtController::LoadBinary(NiStream& kStream) {
+    NiTimeController_LoadBinary(this, &kStream);
+    GetInput(&kStream)->Read(this + 0x48, 2);
+    NiStream_ReadLinkID(&kStream);
 }
 }   // namespace ns_NiLookAtController_LoadBinary
 
@@ -206,10 +206,10 @@ public:
     NiAVObject* lookAt;
 };
 
-void NiLookAtController::NiLookAtController_LinkObject(NiStream& stream)
+void NiLookAtController::NiLookAtController_LinkObject(NiStream& kStream)
 {
-    NiTimeController::NiTimeController_LinkObject(stream);
-    lookAt = static_cast<NiAVObject*>(stream.NiStream_GetObjectFromLinkID());
+    NiTimeController::NiTimeController_LinkObject(kStream);
+    lookAt = static_cast<NiAVObject*>(kStream.NiStream_GetObjectFromLinkID());
 }
 }   // namespace ns_NiLookAtController_LinkObject
 
@@ -248,12 +248,12 @@ public:
     NiAVObject* lookAt;
 };
 
-bool NiLookAtController::NiLookAtController_RegisterStreamables(NiStream& stream)
+bool NiLookAtController::NiLookAtController_RegisterStreamables(NiStream& kStream)
 {
-    if (!NiTimeController::NiTimeController_RegisterStreamables(stream))
+    if (!NiTimeController::NiTimeController_RegisterStreamables(kStream))
         return false;
     if (lookAt)
-        lookAt->RegisterStreamables(stream);
+        lookAt->RegisterStreamables(kStream);
     return true;
 }
 }   // namespace ns_NiLookAtController_RegisterStreamables
@@ -309,15 +309,15 @@ bool NiTimeController_IsEqual(NiLookAtController* controller, NiLookAtController
 
 // src: modding community (NiObject::IsEqual, slot 31, overridden by NiLookAtController) and RTTI. Equal when the base is equal and
 // both hold an equal look-at target, or neither holds one.
-bool IsEqual(NiLookAtController* controller, NiLookAtController* other)
+bool IsEqual(NiLookAtController* controller, NiLookAtController* pkObject)
 {
-    if (!NiTimeController_IsEqual(controller, other)) {
+    if (!NiTimeController_IsEqual(controller, pkObject)) {
         return false;
     }
-    if ((controller->lookAtTarget && !other->lookAtTarget) || (!controller->lookAtTarget && other->lookAtTarget)) {
+    if ((controller->lookAtTarget && !pkObject->lookAtTarget) || (!controller->lookAtTarget && pkObject->lookAtTarget)) {
         return false;
     }
-    if (controller->lookAtTarget && !controller->lookAtTarget->IsEqual(other->lookAtTarget)) {
+    if (controller->lookAtTarget && !controller->lookAtTarget->IsEqual(pkObject->lookAtTarget)) {
         return false;
     }
     return true;
@@ -491,15 +491,15 @@ struct NiLookAtController {
     NiObject* lookAt;   // +0x50
 };
 
-void NiLookAtController_ProcessClone(NiLookAtController* self, NiCloningProcess& cloning)
+void NiLookAtController_ProcessClone(NiLookAtController* self, NiCloningProcess& kCloning)
 {
-    NiTimeController_ProcessClone((NiObject*)self, &cloning);
+    NiTimeController_ProcessClone((NiObject*)self, &kCloning);
     NiObject* clone = 0;
-    cloning.cloneMap.Lookup((NiObject*)self, clone);
+    kCloning.cloneMap.Lookup((NiObject*)self, clone);
     NiLookAtController* dest = (NiLookAtController*)clone;
     if (self->lookAt) {
         NiObject* lookAtClone;
-        bool cloned = cloning.cloneMap.Lookup(self->lookAt, lookAtClone);
+        bool cloned = kCloning.cloneMap.Lookup(self->lookAt, lookAtClone);
         dest->lookAt = cloned ? lookAtClone : self->lookAt;
     }
 }
@@ -528,9 +528,9 @@ struct NiBinaryStream
 struct NiTFlags_NiLookAtController;
 
 // NiBinaryStreamLoad<NiTFlags<unsigned short,NiLookAtController> > // src: PDB 1.10.155
-void __fastcall NiBinaryStreamLoad_NiTFlags_unsigned_short_NiLookAtController(NiBinaryStream *stream, NiTFlags_NiLookAtController *apValue, uint32_t auiNumEls)
+void __fastcall NiBinaryStreamLoad_NiTFlags_unsigned_short_NiLookAtController(NiBinaryStream *is, NiTFlags_NiLookAtController *apValue, uint32_t auiNumEls)
 {
-    stream->m_uiAbsoluteCurrentPos += ((uint64_t (*)(NiBinaryStream *, const void *, uint64_t))((void **)stream->vtbl)[0x28 / 8])(stream, apValue, (uint64_t)auiNumEls * 2);
+    is->m_uiAbsoluteCurrentPos += ((uint64_t (*)(NiBinaryStream *, const void *, uint64_t))((void **)is->vtbl)[0x28 / 8])(is, apValue, (uint64_t)auiNumEls * 2);
 }
 }   // namespace ns_NiBinaryStreamLoad_NiTFlags_unsigned_short_NiLookAtController
 
@@ -578,10 +578,10 @@ struct Reader {
 };
 
 // Reads 2 bytes and moves the stream on by what was read.
-void Reader::NiStreamLoadBinary_NiTFlags_unsigned_short_NiLookAtController(void* buffer)
+void Reader::NiStreamLoadBinary_NiTFlags_unsigned_short_NiLookAtController(void* value)
 {
     Stream* s = stream;
-    s->position += s->Read(buffer, 2);
+    s->position += s->Read(value, 2);
 }
 }   // namespace ns_NiStreamLoadBinary_NiTFlags_unsigned_short_NiLookAtController
 
@@ -608,10 +608,10 @@ struct Reader {
 };
 
 // Reads 2 bytes and moves the stream on by what was read.
-void Reader::NiStreamSaveBinary_NiTFlags_unsigned_short_NiLookAtController(void* buffer)
+void Reader::NiStreamSaveBinary_NiTFlags_unsigned_short_NiLookAtController(void* value)
 {
     Stream* s = stream;
-    s->position += s->Read(buffer, 2);
+    s->position += s->Read(value, 2);
 }
 }   // namespace ns_NiStreamSaveBinary_NiTFlags_unsigned_short_NiLookAtController
 
@@ -687,10 +687,10 @@ struct NiLookAtController
     void SetAxis(unsigned short axis);
 };
 
-void NiLookAtController::SetAxis(unsigned short axis)
+void NiLookAtController::SetAxis(unsigned short eAxis)
 {
     flags &= 0xfff9u;
-    flags |= (unsigned short)(axis * 2u);
+    flags |= (unsigned short)(eAxis * 2u);
 }
 }   // namespace ns_NiLookAtController_SetAxis
 

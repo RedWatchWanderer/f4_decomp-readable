@@ -134,13 +134,13 @@ void ExtraDataList::SetDisplayNameFromInstanceData(
         return;
     }
 
-    BSString kName;
-    if (pinstextra->GenerateName(*apObject, spdata.get(), kName)) {
+    BSString strgeneratedName;
+    if (pinstextra->GenerateName(*apObject, spdata.get(), strgeneratedName)) {
         if (!pExtra) {
             pExtra = new ExtraTextDisplayData();
             AddExtra(pExtra);
         }
-        ExtraTextDisplayData_SetCustomName_char(pExtra, kName.c_str());
+        ExtraTextDisplayData_SetCustomName_char(pExtra, strgeneratedName.c_str());
     } else {
         RemoveExtra(kExtraData_TextDisplayData);
     }

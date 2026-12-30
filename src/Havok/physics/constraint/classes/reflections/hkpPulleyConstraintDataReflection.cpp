@@ -36,9 +36,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkpPulleyConstraintData(Object* apArg1)
+void cleanupLoadedObjecthkpPulleyConstraintData(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkpPulleyConstraintData
 
@@ -64,8 +64,8 @@ public:
 void* getVtablehkpPulleyConstraintData()
 {
     hkFinishLoadedObjectFlag flag = { 0 };
-    hkpPulleyConstraintData temp(flag);
-    return *(void**)&temp;
+    hkpPulleyConstraintData u(flag);
+    return *(void**)&u;
 }
 }   // namespace ns_getVtablehkpPulleyConstraintData
 

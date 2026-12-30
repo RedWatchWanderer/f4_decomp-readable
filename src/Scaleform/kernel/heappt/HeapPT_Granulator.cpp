@@ -77,19 +77,19 @@ struct Granulator
     void* Scaleform_HeapPT_Granulator_Alloc(void* a, void* b);
 };
 
-void* Granulator::Scaleform_HeapPT_Granulator_Alloc(void* a, void* b)
+void* Granulator::Scaleform_HeapPT_Granulator_Alloc(void* size, void* alignSize)
 {
-    void* result = Acquire(a, b);
+    void* result = Acquire(size, alignSize);
     if (result)
         return result;
-    if (!Scaleform_HeapPT_Granulator_allocSegment(a, b))
+    if (!Scaleform_HeapPT_Granulator_allocSegment(size, alignSize))
         return 0;
-    result = Acquire(a, b);
+    result = Acquire(size, alignSize);
     if (result)
         return result;
-    if (!Scaleform_HeapPT_Granulator_allocSegment(a, b))
+    if (!Scaleform_HeapPT_Granulator_allocSegment(size, alignSize))
         return 0;
-    return Acquire(a, b);
+    return Acquire(size, alignSize);
 }
 }   // namespace ns_Scaleform_HeapPT_Granulator_Alloc
 
@@ -258,10 +258,10 @@ TreeSeg* Scaleform_RadixTree_FindLeEq_HeapPT(void* self);
 void Scaleform_HeapPT_AllocLite_Free(void* self, TreeSeg* node, void* a, void* b, void* c);
 bool Scaleform_HeapPT_Granulator_freeSegment(Granulator* self, TreeSeg* node);
 
-bool Granulator::Scaleform_HeapPT_Granulator_Free(void* a, void* b, void* c)
+bool Granulator::Scaleform_HeapPT_Granulator_Free(void* ptr, void* size, void* alignSize)
 {
     TreeSeg* node = Scaleform_RadixTree_FindLeEq_HeapPT(first);
-    Scaleform_HeapPT_AllocLite_Free(second, node, a, b, c);
+    Scaleform_HeapPT_AllocLite_Free(second, node, ptr, size, alignSize);
     if (--node->refCount == 0)
         return Scaleform_HeapPT_Granulator_freeSegment(this, node);
     return true;
@@ -1134,29 +1134,29 @@ struct Granulator
 };
 
 // src: PDB 1.10.155
-void Granulator::visitSegments(Segment* psegment, MemVisitor* pvisitor, unsigned int type)
+void Granulator::visitSegments(Segment* node, MemVisitor* visitor, unsigned int cat)
 {
-    if (!psegment)
+    if (!node)
         return;
 
     do
     {
-        visitSegments(psegment->pChildren, pvisitor, type);
+        visitSegments(node->pChildren, visitor, cat);
 
-        uintptr_t limit = psegment->Limit;
-        uintptr_t start = psegment->Offset + BaseAddress;
+        uintptr_t limit = node->Limit;
+        uintptr_t start = node->Offset + BaseAddress;
         uintptr_t adjust = 0;
 
         if (start == limit)
             adjust = BaseAddress;
 
         size_t size = (limit - adjust + 0xFFF) & ~(uintptr_t)0xFFF;
-        uintptr_t address = (psegment->Address + adjust) & ~(uintptr_t)0xFFF;
+        uintptr_t address = (node->Address + adjust) & ~(uintptr_t)0xFFF;
 
-        pvisitor->Visit(type, 0, size, address);
+        visitor->Visit(cat, 0, size, address);
 
-        psegment = psegment->pNext;
-    } while (psegment);
+        node = node->pNext;
+    } while (node);
 }
 
 }  // namespace HeapPT

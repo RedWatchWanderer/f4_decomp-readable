@@ -67,8 +67,8 @@ struct FloatCmp {
     }
 };
 
-bool ExtraTimeLeft_CompareImpl(FloatCmp* self, FloatCmp* other) {
-    return self->compare(other);
+bool ExtraTimeLeft_CompareImpl(FloatCmp* self, FloatCmp* arCompare) {
+    return self->compare(arCompare);
 }
 }   // namespace ns_ExtraTimeLeft_CompareImpl
 
@@ -87,8 +87,8 @@ struct FloatCmp {
     }
 };
 
-bool ExtraCharge_CompareImpl(FloatCmp* self, FloatCmp* other) {
-    return self->compare(other);
+bool ExtraCharge_CompareImpl(FloatCmp* self, FloatCmp* arCompare) {
+    return self->compare(arCompare);
 }
 }   // namespace ns_ExtraCharge_CompareImpl
 
@@ -107,8 +107,8 @@ struct FloatCmp {
     }
 };
 
-bool ExtraScale_CompareImpl(FloatCmp* self, FloatCmp* other) {
-    return self->compare(other);
+bool ExtraScale_CompareImpl(FloatCmp* self, FloatCmp* arCompare) {
+    return self->compare(arCompare);
 }
 }   // namespace ns_ExtraScale_CompareImpl
 
@@ -213,11 +213,11 @@ struct ExtraAttachedArrows3D {
     void Update(bool checkFade);
 };
 
-void ExtraAttachedArrows3D::Update(bool checkFade) {
+void ExtraAttachedArrows3D::Update(bool abFade) {
   unsigned short index = head;
   const unsigned short start = index;
   while (expired(index)) {
-    if (!checkFade || DataArray_pBuffer[index].complete()) {
+    if (!abFade || DataArray_pBuffer[index].complete()) {
       ExtraAttachedArrows3D_DataItem_ReplaceWithNULL(&DataArray_pBuffer[index]);
       if (++head == DataArray_iSize)
         head = 0;
@@ -489,25 +489,25 @@ static __forceinline void WrapAngles(NiPoint3& angles)
 
 // src: ExtraRefrPath RTTI and the moving-reference setup caller.
 // The rotation difference is wrapped before adding it to the starting angles.
-void ExtraRefrPath::SetTranslation(const NiPoint3& from, const NiPoint3& rotation,
-                                   const NiPoint3& to, const NiPoint3& targetRotation,
-                                   float linearSpeed, float angularSpeed)
+void ExtraRefrPath::SetTranslation(const NiPoint3& arStartPos, const NiPoint3& arStartEuler,
+                                   const NiPoint3& arGoalPos, const NiPoint3& arGoalEuler,
+                                   float afSpeed, float afMaxRotSpeed)
 {
-    startPosition = from;
+    startPosition = arStartPos;
     startTangent = NiPoint3_ZERO;
-    startRotation = rotation;
-    endPosition = to;
+    startRotation = arStartEuler;
+    endPosition = arGoalPos;
     endTangent = NiPoint3_ZERO;
 
-    NiPoint3 delta = {targetRotation.x - rotation.x, targetRotation.y - rotation.y,
-                      targetRotation.z - rotation.z};
+    NiPoint3 delta = {arGoalEuler.x - arStartEuler.x, arGoalEuler.y - arStartEuler.y,
+                      arGoalEuler.z - arStartEuler.z};
     WrapAngles(delta);
     endRotation = startRotation;
     endRotation += delta;
     WrapAngles(startRotation);
     WrapAngles(endRotation);
-    speed = linearSpeed;
-    maxRotationSpeed = angularSpeed == 0 ? real_7f7fffff : angularSpeed;
+    speed = afSpeed;
+    maxRotationSpeed = afMaxRotSpeed == 0 ? real_7f7fffff : afMaxRotSpeed;
     distanceTraveled = 0;
     elapsed = 0;
 }
@@ -544,13 +544,13 @@ struct ExtraRefrPath {
     void SetupSpline(const NiPoint3& startPosition, const NiPoint3& startAngles, const NiPoint3& endPosition, const NiPoint3& endAngles, float scale, float duration, float limit);
 };
 
-void ExtraRefrPath::SetupSpline(const NiPoint3& startPosition,
-                   const NiPoint3& startAngles, const NiPoint3& endPosition,
-                   const NiPoint3& endAngles, float scale, float duration, float limit) {
-    this->start.position = startPosition;
-    this->end.position = endPosition;
-    this->start.angles = startAngles;
-    this->end.angles = endAngles;
+void ExtraRefrPath::SetupSpline(const NiPoint3& arStartPos,
+                   const NiPoint3& arStartEuler, const NiPoint3& arGoalPos,
+                   const NiPoint3& arGoalEuler, float afTangentMagnitude, float afSpeed, float afMaxRotSpeed) {
+    this->start.position = arStartPos;
+    this->end.position = arGoalPos;
+    this->start.angles = arStartEuler;
+    this->end.angles = arGoalEuler;
 
     const float pi = 3.14159265358979323846f;
     const float lower = -pi;
@@ -585,13 +585,13 @@ void ExtraRefrPath::SetupSpline(const NiPoint3& startPosition,
     else if (endZ < lower)
         endZ = fmodf(endZ - lower, 2.0f * pi) + pi;
 
-    NiMatrix3 start, end;
-    NiMatrix3_FromEulerAnglesXYZ(&start, this->start.angles.axis[0], this->start.angles.axis[1], this->start.angles.axis[2]);
-    this->start.tangent.SetScaled(start.rows[1], scale);
-    NiMatrix3_FromEulerAnglesXYZ(&end, this->end.angles.axis[0], this->end.angles.axis[1], this->end.angles.axis[2]);
-    this->end.tangent.SetScaled(end.rows[1], scale);
-    this->duration = duration;
-    this->limit = limit == 0.0f ? FLT_MAX : limit;
+    NiMatrix3 startRot, goalRot;
+    NiMatrix3_FromEulerAnglesXYZ(&startRot, this->start.angles.axis[0], this->start.angles.axis[1], this->start.angles.axis[2]);
+    this->start.tangent.SetScaled(startRot.rows[1], afTangentMagnitude);
+    NiMatrix3_FromEulerAnglesXYZ(&goalRot, this->end.angles.axis[0], this->end.angles.axis[1], this->end.angles.axis[2]);
+    this->end.tangent.SetScaled(goalRot.rows[1], afTangentMagnitude);
+    this->duration = afSpeed;
+    this->limit = afMaxRotSpeed == 0.0f ? FLT_MAX : afMaxRotSpeed;
     elapsed = 0.0f;
     eType = 1;
 }

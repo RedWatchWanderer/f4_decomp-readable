@@ -20,10 +20,10 @@ namespace ns_finishLoadedObjecthkaFootstepAnalysisInfo {
 
 void hkaFootstepAnalysisInfo_ctor(void* apThis);
 
-void finishLoadedObjecthkaFootstepAnalysisInfo(void* apThis)
+void finishLoadedObjecthkaFootstepAnalysisInfo(void* p)
 {
-	if (apThis)
-		hkaFootstepAnalysisInfo_ctor(apThis);
+	if (p)
+		hkaFootstepAnalysisInfo_ctor(p);
 }
 }   // namespace ns_finishLoadedObjecthkaFootstepAnalysisInfo
 
@@ -38,9 +38,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkaFootstepAnalysisInfo(Object* apArg1)
+void cleanupLoadedObjecthkaFootstepAnalysisInfo(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkaFootstepAnalysisInfo
 
@@ -89,9 +89,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkaFootstepAnalysisInfoContainer(Object* apArg1)
+void cleanupLoadedObjecthkaFootstepAnalysisInfoContainer(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkaFootstepAnalysisInfoContainer
 

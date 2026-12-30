@@ -137,14 +137,14 @@ public:
 };
 
 template <>
-uint32_t BSTArray<HUDInventoryChangeMessageEvent, BSTSmallArrayHeapAllocator<96>>::Add(const HUDInventoryChangeMessageEvent& item) {
+uint32_t BSTArray<HUDInventoryChangeMessageEvent, BSTSmallArrayHeapAllocator<96>>::Add(const HUDInventoryChangeMessageEvent& aValue) {
     uint32_t idx;
     {
         LocalFunctor func(this);
         idx = AddUninitialized(*reinterpret_cast<BSTArrayBase::IAllocatorFunctor*>(&func), GetCapacity(), sizeof(HUDInventoryChangeMessageEvent));
     }
     if (idx != 0xffffffffu) {
-        ::new (static_cast<HUDInventoryChangeMessageEvent*>(GetData()) + idx) HUDInventoryChangeMessageEvent(item);
+        ::new (static_cast<HUDInventoryChangeMessageEvent*>(GetData()) + idx) HUDInventoryChangeMessageEvent(aValue);
     }
     return idx;
 }

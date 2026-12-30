@@ -8,10 +8,10 @@
 void hkpBridgeConstraintAtom_init(void* atom, void* data);
 
 // When there is an atom and the count is non-zero, hands the atom and its data (+0x10) to hkpBridgeConstraintAtom_init.
-void finishLoadedObjecthkpBridgeAtoms(char* atom, int count)
+void finishLoadedObjecthkpBridgeAtoms(char* p, int finishing)
 {
-    if (atom && count) {
-        hkpBridgeConstraintAtom_init(atom, *reinterpret_cast<void**>(atom + 0x10));
+    if (p && finishing) {
+        hkpBridgeConstraintAtom_init(p, *reinterpret_cast<void**>(p + 0x10));
     }
 }
 
@@ -25,10 +25,10 @@ void cleanupLoadedObjecthkpBridgeAtoms()
 void hkpBridgeConstraintAtom_init(void* atom, void* data);
 
 // When there is an atom and the count is not zero, passes the atom and its data pointer (+0x10) to hkpBridgeConstraintAtom_init.
-void finishLoadedObjecthkpBridgeConstraintAtom(char* atom, int count)
+void finishLoadedObjecthkpBridgeConstraintAtom(char* p, int finishing)
 {
-    if (atom && count) {
-        hkpBridgeConstraintAtom_init(atom, *reinterpret_cast<void**>(atom + 0x10));
+    if (p && finishing) {
+        hkpBridgeConstraintAtom_init(p, *reinterpret_cast<void**>(p + 0x10));
     }
 }
 
@@ -39,15 +39,15 @@ void cleanupLoadedObjecthkpBridgeConstraintAtom()
 }
 
 // @f4 0x141df4380
-void* hkpBridgeAtoms_operator_new(const void* context, void* value)
+void* hkpBridgeAtoms_operator_new(const void* context, void* p)
 {
-    return value;
+    return p;
 }
 
 // @f4 0x141df4390
-void* hkpBridgeConstraintAtom_operator_new(const void* context, void* value)
+void* hkpBridgeConstraintAtom_operator_new(const void* context, void* p)
 {
-    return value;
+    return p;
 }
 
 // @f4 0x142b0ab20

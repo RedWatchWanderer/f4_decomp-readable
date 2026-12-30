@@ -980,12 +980,12 @@ public:
 };
 
 // Shows or hides the loading state of the menu movie.
-void MainMenu::ShowLoading(bool loading)
+void MainMenu::ShowLoading(bool aShowBlack)
 {
     nsMainMenu_MenuReadyForInput = false;
     ScopedMemoryContext context(0x44);
-    Scaleform::GFx::Value arg(loading);
-    menuObj.Invoke(str_SetToLoading, 0, &arg, 1);
+    Scaleform::GFx::Value showBlack(aShowBlack);
+    menuObj.Invoke(str_SetToLoading, 0, &showBlack, 1);
 }
 }   // namespace ns_MainMenu_ShowLoading
 
@@ -1100,12 +1100,12 @@ protected:
 void MainMenu::NotifyMenuOfNewGame()
 {
     if (StartMenuBase_DLC_DataVersion >= 1) {
-        Scaleform::GFx::Value message(GetMenuDifficultyLevel() == kDifficulty_TrueSurvival ? "$ConfirmNew_HC"
+        Scaleform::GFx::Value newGamePrompt(GetMenuDifficultyLevel() == kDifficulty_TrueSurvival ? "$ConfirmNew_HC"
                                                                                            : "$ConfirmNew");
         if (BSTSingletonSDMBase_pinstanceS_TESDataHandler && BSTSingletonSDMBase_pinstanceS_TESDataHandler->CheckModsLoaded(false)) {
-            message = GetMenuDifficultyLevel() == kDifficulty_TrueSurvival ? "$ConfirmNew_HC_Mods" : "$ConfirmNew_Mods";
+            newGamePrompt = GetMenuDifficultyLevel() == kDifficulty_TrueSurvival ? "$ConfirmNew_HC_Mods" : "$ConfirmNew_Mods";
         }
-        menuObj.Invoke("ConfirmNewGame", 0, &message, 1);
+        menuObj.Invoke("ConfirmNewGame", 0, &newGamePrompt, 1);
     } else {
         menuObj.Invoke("ConfirmNewGame", 0, 0, 0);
     }
@@ -1210,13 +1210,13 @@ void MainMenu::InitMainList()
 {
     AutoMemContext context(kMenuMemory);
     typedef Scaleform::GFx::Value Value;
-    Value args[4];
-    args[0].SetBoolean(true);
-    args[1].SetBoolean(StartMenuBase_DLC_DataVersion >= 2);
-    args[2].SetBoolean(true);
-    args[3].SetBoolean(false);
+    Value propsList[4];
+    propsList[0].SetBoolean(true);
+    propsList[1].SetBoolean(StartMenuBase_DLC_DataVersion >= 2);
+    propsList[2].SetBoolean(true);
+    propsList[3].SetBoolean(false);
     if (!menuObj.IsUndefined())
-        menuObj.Invoke("InitList", nullptr, args, sizeof(args) / sizeof(args[0]));
+        menuObj.Invoke("InitList", nullptr, propsList, sizeof(propsList) / sizeof(propsList[0]));
 }
 }   // namespace ns_MainMenu_InitMainList
 
@@ -1588,11 +1588,11 @@ namespace LoginFunctions {
 // for the message of the day and the server status.  src: PC_PDB_2019 0x1412a3140
 void LoginFunctions::SteamAuthLoginCallback(int result)
 {
-    unsigned char* ticket;
-    uint64_t ticketSize;
-    BSSystemUtility::QInstance().GetEncryptedAppTicket(ticket, ticketSize);
-    if (ticket && *ticket) {
-        if (BSTSingletonSDMBase_pinstanceS_BSPlatform->LoginSteamAsync(ticket, ticketSize, LinkedLoginCallback) == (uint64_t)-1) {
+    unsigned char* strAuthID;
+    uint64_t AuthIDSize;
+    BSSystemUtility::QInstance().GetEncryptedAppTicket(strAuthID, AuthIDSize);
+    if (strAuthID && *strAuthID) {
+        if (BSTSingletonSDMBase_pinstanceS_BSPlatform->LoginSteamAsync(strAuthID, AuthIDSize, LinkedLoginCallback) == (uint64_t)-1) {
             LoginFunctions_ManagerObj.Invoke("OnLoginSuccess", 0, 0, 0);
         }
     } else {
@@ -1859,20 +1859,20 @@ void LoginFunctions::PopulateEULA()
 {
     LoginFunctions_fEULATimeStamp = 0.0f;
     LoginFunctions_bIsDownloadingEULA = false;
-    Scaleform::GFx::Value pages;
-    LoginFunctions_LoginObj.GetMember("EULAPagesA", &pages);
-    pages.RemoveElements(0);
+    Scaleform::GFx::Value EULAArray;
+    LoginFunctions_LoginObj.GetMember("EULAPagesA", &EULAArray);
+    EULAArray.RemoveElements(0);
     for (BSTArray<BSPlatform::BSLegalDocument>::iterator it = LoginFunctions_LegalDocsA.begin(), end = LoginFunctions_LegalDocsA.end();
          it != end; ++it) {
-        Scaleform::GFx::Value page;
-        Scaleform::GFx::Value text;
-        LoginFunctions_LoginObj.pObjectInterface->pMovieRoot->CreateObject(&page, 0, 0, 0);
-        UIUtils::CreateManagedString(*LoginFunctions_LoginObj.pObjectInterface->pMovieRoot, &text, it->text ? it->text : "");
-        page.SetMember("text", text);
-        UIUtils::CreateManagedString(*LoginFunctions_LoginObj.pObjectInterface->pMovieRoot, &text, it->title.GetString());
-        page.SetMember("title", text);
-        page.SetMember("id", Scaleform::GFx::Value(it->id));
-        pages.PushBack(page);
+        Scaleform::GFx::Value newEULAPage;
+        Scaleform::GFx::Value tempVal;
+        LoginFunctions_LoginObj.pObjectInterface->pMovieRoot->CreateObject(&newEULAPage, 0, 0, 0);
+        UIUtils::CreateManagedString(*LoginFunctions_LoginObj.pObjectInterface->pMovieRoot, &tempVal, it->text ? it->text : "");
+        newEULAPage.SetMember("text", tempVal);
+        UIUtils::CreateManagedString(*LoginFunctions_LoginObj.pObjectInterface->pMovieRoot, &tempVal, it->title.GetString());
+        newEULAPage.SetMember("title", tempVal);
+        newEULAPage.SetMember("id", Scaleform::GFx::Value(it->id));
+        EULAArray.PushBack(newEULAPage);
     }
     if (LoginFunctions_bAutoAcceptEula) {
         LoginFunctions_LoginObj.Invoke("ShowNewAccountPage", 0, 0, 0);
@@ -2114,12 +2114,12 @@ namespace Scaleform
 
 extern Scaleform::GFx::Value LoginFunctions_LoginObj;   // the interface object
 
-void LoginFunctions_ShowSpinnerText(const char* text)
+void LoginFunctions_ShowSpinnerText(const char* astrText)
 {
     if (!LoginFunctions_LoginObj.IsUndefined() && !LoginFunctions_LoginObj.IsNull())
     {
-        Scaleform::GFx::Value argument(text);
-        LoginFunctions_LoginObj.Invoke("ShowSpinner", 0, &argument, 1);
+        Scaleform::GFx::Value spinnerTextVal(astrText);
+        LoginFunctions_LoginObj.Invoke("ShowSpinner", 0, &spinnerTextVal, 1);
     }
 }
 }   // namespace ns_LoginFunctions_ShowSpinnerText
@@ -2922,12 +2922,12 @@ public:
 
 // Allocates and constructs a MainMenu.  src: reasoned (the TMenuFactory shape; it constructs a MainMenu)
 template <>
-IMenu* TMenuFactory<MainMenu, &g_pMainMenuName>::CreateMenu(UIMessage& message)
+IMenu* TMenuFactory<MainMenu, &g_pMainMenuName>::CreateMenu(UIMessage& arMessage)
 {
     MemoryContextScope context(66);
     void* memory = Scaleform_Memory_pGlobalHeap->Alloc(0x3E8);  // sizeof(MainMenu)
     if (memory) {
-        return static_cast<MainMenu*>(memory)->MainMenu_ctor(message);
+        return static_cast<MainMenu*>(memory)->MainMenu_ctor(arMessage);
     }
     return 0;
 }

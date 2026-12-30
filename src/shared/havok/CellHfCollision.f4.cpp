@@ -904,14 +904,14 @@ struct Lambda
 
 // src: PC_PDB_2019 0x14005d190
 // BSTArray<NiPointer<bhkNPCollisionObject>,BSTArrayHeapAllocator>::ForEach<<lambda_99ec5571844cefe39206f0680e2ecd46> >
-BSContainer::ForEachResult BSTArray_ForEach_lambda_99ec5571(CollisionArray& arArray, const Lambda& arFunctor)
+BSContainer::ForEachResult BSTArray_ForEach_lambda_99ec5571(CollisionArray& arArray, const Lambda& functor)
 {
     BSContainer::ForEachResult eResult = BSContainer::kContinue;
     CollisionArray::iterator itBegin = arArray.begin();
     CollisionArray::iterator& it = itBegin;
     for (CollisionArray::iterator itEnd = arArray.end(); it != itEnd; ++it)
     {
-        eResult = arFunctor(*it);
+        eResult = functor(*it);
         if (eResult != BSContainer::kContinue)
             break;
     }
@@ -943,10 +943,10 @@ public:
 
 // src: PC_PDB_2019 0x14005d5b0
 template <typename T>
-void hkArrayUtil::destruct(T* p, int n, hkTrait::TraitBool<0>)
+void hkArrayUtil::destruct(T* t, int n, hkTrait::TraitBool<0>)
 {
 	for (int i = n - 1; i >= 0; --i)
-		p[i].~T();
+		t[i].~T();
 }
 
 class RefHolder

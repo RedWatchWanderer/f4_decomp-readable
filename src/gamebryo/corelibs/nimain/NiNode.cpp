@@ -160,7 +160,7 @@ void* m_uFlags;
 void* uiUserData;
 void* field118;
 Array children;void NiAVObject_CopyMembers(NiNode*,Clone*);void NiNode_CopyMembers(NiNode*,Clone*);};
-void NiNode::NiNode_CopyMembers(NiNode* destination,Clone* clone){NiAVObject_CopyMembers(destination,clone);destination->children.NiTArray_SetSize_NiAVObject_NiTNewInterface(children.size);for(unsigned i=0;i<children.size;++i){Child* child=children.data[i];if(child){Child* result=child->CreateClone(clone);destination->SetChild(i,result);}}}
+void NiNode::NiNode_CopyMembers(NiNode* pkDest,Clone* kCloning){NiAVObject_CopyMembers(pkDest,kCloning);pkDest->children.NiTArray_SetSize_NiAVObject_NiTNewInterface(children.size);for(unsigned i=0;i<children.size;++i){Child* child=children.data[i];if(child){Child* result=child->CreateClone(kCloning);pkDest->SetChild(i,result);}}}
 }   // namespace ns_NiNode_CopyMembers
 
 // @f4 0x141b98560
@@ -205,12 +205,12 @@ public:
     void NiNode_LoadBinary(NiStream& stream);   // LoadBinary
 };
 
-void NiNode::NiNode_LoadBinary(NiStream& stream)
+void NiNode::NiNode_LoadBinary(NiStream& kStream)
 {
-    NiAVObject::NiAVObject_LoadBinary(stream);
-    stream.NiStream_ReadMultipleLinkIDs();
-    if (stream.bsStreamHeader.version < 0x6B)
-        stream.NiStream_ReadMultipleLinkIDs();
+    NiAVObject::NiAVObject_LoadBinary(kStream);
+    kStream.NiStream_ReadMultipleLinkIDs();
+    if (kStream.bsStreamHeader.version < 0x6B)
+        kStream.NiStream_ReadMultipleLinkIDs();
     flags &= ~(1ull << 44);
 }
 }   // namespace ns_NiNode_LoadBinary
@@ -312,23 +312,23 @@ public:
     NiTObjectArray<NiPointer<NiAVObject> > children;   // 120
 };
 
-void NiNode::LinkObject(NiStream& stream)
+void NiNode::LinkObject(NiStream& kStream)
 {
-    NiAVObject_LinkObject(stream);
-    uint32_t count = stream.NiStream_GetNumberOfLinkIDs();
+    NiAVObject_LinkObject(kStream);
+    uint32_t count = kStream.NiStream_GetNumberOfLinkIDs();
     if (count)
     {
         children.NiTArray_SetSize_NiAVObject_NiTNewInterface(count);
         for (uint32_t i = 0; i < count; ++i)
         {
-            NiAVObject* child = static_cast<NiAVObject*>(stream.NiStream_GetObjectFromLinkID());
+            NiAVObject* child = static_cast<NiAVObject*>(kStream.NiStream_GetObjectFromLinkID());
             SetAt(i, child);
         }
     }
-    if (stream.bsStreamHeader.version < 0x6B)
+    if (kStream.bsStreamHeader.version < 0x6B)
     {
-        for (uint32_t skipped = stream.NiStream_GetNumberOfLinkIDs(); skipped; --skipped)
-            stream.NiStream_GetObjectFromLinkID();
+        for (uint32_t skipped = kStream.NiStream_GetNumberOfLinkIDs(); skipped; --skipped)
+            kStream.NiStream_GetObjectFromLinkID();
     }
 }
 }   // namespace ns_NiNode_LinkObject
@@ -418,15 +418,15 @@ public:
     NiTArray<NiAVObject*> m_children;
 };
 
-bool NiNode::NiNode_RegisterStreamables(NiStream& stream)
+bool NiNode::NiNode_RegisterStreamables(NiStream& kStream)
 {
-    if (!NiAVObject::NiAVObject_RegisterStreamables(stream))
+    if (!NiAVObject::NiAVObject_RegisterStreamables(kStream))
         return false;
     for (uint32_t i = 0; i < m_children.m_emptyRunStart; ++i)
     {
         NiAVObject* child = m_children.m_data[i];
         if (child)
-            child->RegisterStreamables(stream);
+            child->RegisterStreamables(kStream);
     }
     return true;
 }
@@ -502,13 +502,13 @@ public:
     NiTArray<NiAVObject*> m_children;
 };
 
-void NiNode::NiNode_SaveBinary(NiStream& stream)
+void NiNode::NiNode_SaveBinary(NiStream& kStream)
 {
-    NiAVObject::NiAVObject_SaveBinary(stream);
-    uint32_t count = m_children.m_emptyRunStart;
-    stream.ostr->Write(&count, sizeof(count));
-    for (uint32_t i = 0; i < count; ++i)
-        stream.SaveLinkID(m_children.m_data[i]);
+    NiAVObject::NiAVObject_SaveBinary(kStream);
+    uint32_t uiChildrenSize = m_children.m_emptyRunStart;
+    kStream.ostr->Write(&uiChildrenSize, sizeof(uiChildrenSize));
+    for (uint32_t i = 0; i < uiChildrenSize; ++i)
+        kStream.SaveLinkID(m_children.m_data[i]);
 }
 }   // namespace ns_NiNode_SaveBinary
 
@@ -588,7 +588,7 @@ void* field110;
 void* field118;
 void* field120;
 Item** children;unsigned short capacity,size;bool NiAVObject_IsEqual(Node*);bool NiNode_IsEqual(Node*);};
-bool Node::NiNode_IsEqual(Node* other){if(!NiAVObject_IsEqual(other))return false;unsigned int otherCount=other->size;unsigned int count=size;if(count!=otherCount)return false;for(unsigned int i=0;i<count;++i){Item* a=children[i];Item* b=other->children[i];if(a&& !b)return false;if(!a&&b)return false;if(a&&!a->Compare(b))return false;}return true;}
+bool Node::NiNode_IsEqual(Node* pkObject){if(!NiAVObject_IsEqual(pkObject))return false;unsigned int otherCount=pkObject->size;unsigned int count=size;if(count!=otherCount)return false;for(unsigned int i=0;i<count;++i){Item* a=children[i];Item* b=pkObject->children[i];if(a&& !b)return false;if(!a&&b)return false;if(a&&!a->Compare(b))return false;}return true;}
 }   // namespace ns_NiNode_IsEqual
 
 // @f4 0x141b98920
@@ -600,7 +600,7 @@ template<class T,class Allocator>class NiTArray{public:virtual ~NiTArray();T* da
 template<class T>class NiTObjectArray:public NiTArray<T,NiTNewInterface<T>>{public:NiTObjectArray(unsigned cap,unsigned grow):NiTArray<T,NiTNewInterface<T>>(cap,grow){}virtual ~NiTObjectArray();};
 struct __declspec(novtable) Base_NiAVObject_ctor{virtual void slot0();void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* fieldf8;void* field100;void* field108;void* field110;void* field118;Base_NiAVObject_ctor();};
 struct NiNode:Base_NiAVObject_ctor{NiTObjectArray<NiPointer<NiAVObject>> children;void* field138;NiNode(unsigned cap);};
-NiNode::NiNode(unsigned cap):children(cap,1),field138(0){}
+NiNode::NiNode(unsigned uiNumChildren):children(uiNumChildren,1),field138(0){}
 }   // namespace ns_NiNode_ctor
 
 // @f4 0x141b989c0
@@ -689,11 +689,11 @@ public:
 
 uint64_t NiNode_DetachChild(uint64_t self, uint64_t pkChild)
 {
-    uint64_t outputValue1;
+    uint64_t spobject;
     const uint64_t value41 = *reinterpret_cast<const uint64_t*>(self);
-    outputValue1 = 0;
-    const uint64_t callResult211 = (*reinterpret_cast<const MemberCallback141b98b60_15*>(value41 + 0x1e0))(self, pkChild, reinterpret_cast<uintptr_t>(&outputValue1));
-    const uint64_t value271 = outputValue1;
+    spobject = 0;
+    const uint64_t callResult211 = (*reinterpret_cast<const MemberCallback141b98b60_15*>(value41 + 0x1e0))(self, pkChild, reinterpret_cast<uintptr_t>(&spobject));
+    const uint64_t value271 = spobject;
     if (value271 == 0) {
         return callResult211;
     } else {
@@ -772,7 +772,7 @@ extern "C" void NiTArray_RemoveAt_NiAVObject_NiTNewInterface(void* context, NiAV
 extern "C" void NiAVObject_SetScenegraphChange(NiNode* self);
 
 // src: PC_PDB_2019 0x141b98ba0
-void DetachChild_141b98ba0(NiNode* self, NiAVObject* target, NiAVObject** out)
+void DetachChild_141b98ba0(NiNode* self, NiAVObject* pkChild, NiAVObject** aspAVObject)
 {
     for (uint32_t index = 0; index < self->m_kChildren_m_usSize; ++index)
     {
@@ -781,7 +781,7 @@ void DetachChild_141b98ba0(NiNode* self, NiAVObject* target, NiAVObject** out)
             continue;
 
         _InterlockedIncrement(&child->m_uiRefCount);
-        if (child == target)
+        if (child == pkChild)
         {
             NiAVObject_DetachParent(child);
 
@@ -790,11 +790,11 @@ void DetachChild_141b98ba0(NiNode* self, NiAVObject* target, NiAVObject** out)
             if (removed && _InterlockedDecrement(&removed->m_uiRefCount) == 0)
                 removed->DeleteThis();
 
-            NiAVObject* previous = *out;
+            NiAVObject* previous = *aspAVObject;
             if (previous != child)
             {
                 _InterlockedIncrement(&child->m_uiRefCount);
-                *out = child;
+                *aspAVObject = child;
                 if (previous != nullptr && _InterlockedDecrement(&previous->m_uiRefCount) == 0)
                     previous->DeleteThis();
             }
@@ -811,10 +811,10 @@ void DetachChild_141b98ba0(NiNode* self, NiAVObject* target, NiAVObject** out)
             child->DeleteThis();
     }
 
-    NiAVObject* old = *out;
+    NiAVObject* old = *aspAVObject;
     if (old != nullptr)
     {
-        *out = nullptr;
+        *aspAVObject = nullptr;
         if (_InterlockedDecrement(&old->m_uiRefCount) == 0)
             old->DeleteThis();
     }
@@ -836,11 +836,11 @@ public:
 
 uint64_t NiNode_DetachChildAt(uint64_t self, uint64_t i)
 {
-    uint64_t outputValue1;
+    uint64_t spobject;
     const uint64_t value41 = *reinterpret_cast<const uint64_t*>(self);
-    outputValue1 = 0;
-    const uint64_t callResult211 = (*reinterpret_cast<const MemberCallback141b98cb0_15*>(value41 + 0x1f0))(self, i, reinterpret_cast<uintptr_t>(&outputValue1));
-    const uint64_t value271 = outputValue1;
+    spobject = 0;
+    const uint64_t callResult211 = (*reinterpret_cast<const MemberCallback141b98cb0_15*>(value41 + 0x1f0))(self, i, reinterpret_cast<uintptr_t>(&spobject));
+    const uint64_t value271 = spobject;
     if (value271 == 0) {
         return callResult211;
     } else {
@@ -972,11 +972,11 @@ public:
 
 uint64_t NiNode_SetAt(uint64_t self, uint64_t i, uint64_t pkChild)
 {
-    uint64_t outputValue1;
+    uint64_t spobject;
     const uint64_t value41 = *reinterpret_cast<const uint64_t*>(self);
-    outputValue1 = 0;
-    const uint64_t callResult211 = (*reinterpret_cast<const MemberCallback141b98ea0_15*>(value41 + 0x200))(self, i, pkChild, reinterpret_cast<uintptr_t>(&outputValue1));
-    const uint64_t value271 = outputValue1;
+    spobject = 0;
+    const uint64_t callResult211 = (*reinterpret_cast<const MemberCallback141b98ea0_15*>(value41 + 0x200))(self, i, pkChild, reinterpret_cast<uintptr_t>(&spobject));
+    const uint64_t value271 = spobject;
     if (value271 == 0) {
         return callResult211;
     } else {
@@ -1153,9 +1153,9 @@ struct NiNode {
     uint16_t m_kChildren_m_usSize;
 };
 
-void NiNode_PerformOp(NiNode* table, PerformOpFunc& visitor)
+void NiNode_PerformOp(NiNode* table, PerformOpFunc& arOperation)
 {
-    if (!visitor.unk08(table))
+    if (!arOperation.unk08(table))
         return;
 
     uint16_t count = table->m_kChildren_m_usSize;
@@ -1163,7 +1163,7 @@ void NiNode_PerformOp(NiNode* table, PerformOpFunc& visitor)
     {
         Entry* entry = table->m_kChildren_m_pBase[i];
         if (entry != 0)
-            entry->unk148(&visitor);
+            entry->unk148(&arOperation);
     }
 }
 }   // namespace ns_NiNode_PerformOp
@@ -1314,19 +1314,19 @@ struct NiNode
     uint16_t m_kChildren_m_usSize;               // 0x132
 };
 
-void NiNode_UpdateControllers(NiNode* self, NiUpdateData& visitor)
+void NiNode_UpdateControllers(NiNode* self, NiUpdateData& arData)
 {
-    if (visitor.flags & 1)
+    if (arData.flags & 1)
     {
         for (NiTimeController* child = self->m_spControllers; child; child = child->m_spNext)
-            child->Accept(&visitor);
+            child->Accept(&arData);
     }
     uint32_t count = self->m_kChildren_m_usSize;
     for (uint32_t i = 0; i < count; ++i)
     {
         Item* item = self->m_kChildren_m_pBase[i];
         if (item)
-            item->Accept(&visitor);
+            item->Accept(&arData);
     }
 }
 }   // namespace ns_NiNode_UpdateControllers
@@ -2000,26 +2000,26 @@ private:
 };
 
 // src: PC_PDB_2019 0x141b997a0
-void NiNode::UpdateRigidDownwardPass(NiUpdateData& data, unsigned int flags)
+void NiNode::UpdateRigidDownwardPass(NiUpdateData& arData, unsigned int uFlags)
 {
-    const bool updateControllers = data.GetUpdateControllers();
-    data.SetUpdateControllers(m_selectiveUpdateControllers);
-    if (data.GetUpdateControllers()) {
+    const bool updateControllers = arData.GetUpdateControllers();
+    arData.SetUpdateControllers(m_selectiveUpdateControllers);
+    if (arData.GetUpdateControllers()) {
         for (NiTimeController* controller = m_controllers; controller; controller = controller->GetNext())
-            controller->Update(data);
+            controller->Update(arData);
     }
-    data.SetUpdateControllers(updateControllers);
+    arData.SetUpdateControllers(updateControllers);
 
     if (GetSelectiveUpdateTransforms())
-        UpdateWorldData(&data);
+        UpdateWorldData(&arData);
     if (m_applicationCulled)
-        flags |= 1;
+        uFlags |= 1;
 
     const unsigned int childCount = m_children.GetSize();
     for (unsigned int index = 0; index < childCount; ++index) {
         NiAVObject* child = m_children.GetAt(index);
         if (child && child->GetSelectiveUpdate())
-            child->UpdateRigidDownwardPass(data, flags);
+            child->UpdateRigidDownwardPass(arData, uFlags);
     }
 }
 }   // namespace ns_NiNode_UpdateRigidDownwardPass
@@ -2216,7 +2216,7 @@ struct NiNode {
     uint16_t m_kChildren_m_usSize;
 };
 
-void NiNode_UpdateTransforms(NiNode* table, void* arg)
+void NiNode_UpdateTransforms(NiNode* table, void* arData)
 {
     NiAVObject_UpdateTransforms(table);
 
@@ -2224,7 +2224,7 @@ void NiNode_UpdateTransforms(NiNode* table, void* arg)
     while (i < table->m_kChildren_m_usSize) {
         Item* item = table->m_kChildren_m_pBase[i];
         if (item != 0)
-            item->unk1b0(arg);
+            item->unk1b0(arData);
         i++;
     }
 }
@@ -2287,7 +2287,7 @@ public:
     NiTArray<NiAVObject*> m_children;
 };
 
-void NiNode::OnVisible(NiCullingProcess& process)
+void NiNode::OnVisible(NiCullingProcess& kCuller)
 {
     if (worldBound.iRadius != 0 || TestFlag(11))
     {
@@ -2296,7 +2296,7 @@ void NiNode::OnVisible(NiCullingProcess& process)
         {
             NiAVObject* child = m_children.m_data[i];
             if (child)
-                child->Cull(process);
+                child->Cull(kCuller);
         }
     }
 }
@@ -2327,12 +2327,12 @@ struct SceneNode
     bool NiNode_SameTopology(const SceneNode* other) const;
 };
 
-bool SceneNode::NiNode_SameTopology(const SceneNode* other) const
+bool SceneNode::NiNode_SameTopology(const SceneNode* pkObj1) const
 {
-    if (this == other)
+    if (this == pkObj1)
         return true;
 
-    const SceneType* otherType = other->dispatch->getType(other);
+    const SceneType* otherType = pkObj1->dispatch->getType(pkObj1);
     if (dispatch->getType(this) != otherType)
         return false;
 
@@ -2340,13 +2340,13 @@ bool SceneNode::NiNode_SameTopology(const SceneNode* other) const
     if (node)
     {
         const uint32_t count = node->childCount;
-        if (count != other->childCount)
+        if (count != pkObj1->childCount)
             return false;
 
         for (uint32_t index = 0; index < count; ++index)
         {
             const SceneNode* child = node->children[index];
-            const SceneNode* otherChild = other->children[index];
+            const SceneNode* otherChild = pkObj1->children[index];
             if (child)
             {
                 if (!otherChild || !child->NiNode_SameTopology(otherChild))
@@ -2496,11 +2496,11 @@ void NiNode::SetSelectiveUpdateFlags(bool& bSelectiveUpdate, bool bSelectiveUpda
     for (unsigned int i = 0; i < m_kChildren.GetSize(); i++) {
         NiAVObject* pkChild = m_kChildren.GetAt(i);
         if (pkChild) {
-            bool bChildSelUpdate = false;
-            bool bChildRigid = true;
-            pkChild->SetSelectiveUpdateFlags(bChildSelUpdate, bSelectiveUpdateTransforms, bChildRigid);
-            bSelUpdate |= bChildSelUpdate;
-            bRigidChildren &= bChildRigid;
+            bool bSelectiveUpdateTemp = false;
+            bool bRigidTemp = true;
+            pkChild->SetSelectiveUpdateFlags(bSelectiveUpdateTemp, bSelectiveUpdateTransforms, bRigidTemp);
+            bSelUpdate |= bSelectiveUpdateTemp;
+            bRigidChildren &= bRigidTemp;
         }
     }
 
@@ -2555,17 +2555,17 @@ struct NiNode
 void NiAVObject_ProcessClone(NiNode* parent, NiCloningProcess* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t*,const void*,uint32_t);
 
-void NiNode_ProcessClone(NiNode* parent, NiCloningProcess* table)
+void NiNode_ProcessClone(NiNode* parent, NiCloningProcess* kCloning)
 {
-    NiAVObject_ProcessClone(parent, table);
+    NiAVObject_ProcessClone(parent, kCloning);
 
     uint32_t hash;
     BSCRC32_GenerateCRC_uint64(&hash, (const void*)((uint64_t)parent), 0);
 
     TableBucket* found = nullptr;
-    if (table->m_kCloneMap_pTable != nullptr)
+    if (kCloning->m_kCloneMap_pTable != nullptr)
     {
-        TableBucket* bucket = &table->m_kCloneMap_pTable[hash & (table->m_kCloneMap_uiSize - 1)];
+        TableBucket* bucket = &kCloning->m_kCloneMap_pTable[hash & (kCloning->m_kCloneMap_uiSize - 1)];
         if (bucket != nullptr && bucket->next != nullptr)
         {
             do
@@ -2576,7 +2576,7 @@ void NiNode_ProcessClone(NiNode* parent, NiCloningProcess* table)
                     break;
                 }
                 bucket = bucket->next;
-            } while (bucket != nullptr && bucket != table->m_kCloneMap_pTerminator);
+            } while (bucket != nullptr && bucket != kCloning->m_kCloneMap_pTerminator);
         }
     }
 
@@ -2584,7 +2584,7 @@ void NiNode_ProcessClone(NiNode* parent, NiCloningProcess* table)
     {
         Child* child = parent->m_kChildren_m_pBase[i];
         if (child)
-            ((void (*)(Child*, NiCloningProcess*))(*(void***)child)[0x100 / 8])(child, table);
+            ((void (*)(Child*, NiCloningProcess*))(*(void***)child)[0x100 / 8])(child, kCloning);
     }
 }
 }   // namespace ns_NiNode_ProcessClone
@@ -2613,7 +2613,7 @@ struct BGSDecalNode
     uint16_t childSlots;
 };
 
-void NiNode_AttachProperty(BGSDecalNode* node, SceneVisitContext* context)
+void NiNode_AttachProperty(BGSDecalNode* node, SceneVisitContext* apProp)
 {
     const uint32_t childSlots = node->childSlots;
     if (childSlots)
@@ -2625,7 +2625,7 @@ void NiNode_AttachProperty(BGSDecalNode* node, SceneVisitContext* context)
             SceneObject* child = node->children[index];
             if (child)
             {
-                child->dispatch->visit(child, context);
+                child->dispatch->visit(child, apProp);
             }
             ++index;
         } while (--remaining);
@@ -2678,9 +2678,9 @@ struct ObjectArray {
  void* vtable; void** data; unsigned short capacity, size, count, growth;
  ObjectArray* NiTObjectArray_NiPointer_NiAVObject_ctor(unsigned int maxSize, unsigned int growBy);
 };
-ObjectArray* ObjectArray::NiTObjectArray_NiPointer_NiAVObject_ctor(unsigned int maxSize, unsigned int growBy) {
+ObjectArray* ObjectArray::NiTObjectArray_NiPointer_NiAVObject_ctor(unsigned int uiMaxSize, unsigned int uiGrowBy) {
  vtable=NiTArray_vftable_NiAVObject_NiTNewInterface;
- capacity=(unsigned short)maxSize; growth=(unsigned short)growBy; size=0; count=0;
+ capacity=(unsigned short)uiMaxSize; growth=(unsigned short)uiGrowBy; size=0; count=0;
  if(capacity>0) data=NiTNewInterface_NiPointer_NiAVObject_Allocate(capacity); else data=0;
  vtable=NiTObjectArray_NiPointer_NiAVObject_vftable;
  return this;
@@ -3104,18 +3104,18 @@ public:
     uint16_t growBy;     // 0x16
 };
 
-NiPointer NiTArrayAV::NiTArray_RemoveAt_NiAVObject_NiTNewInterface(uint32_t index) throw()
+NiPointer NiTArrayAV::NiTArray_RemoveAt_NiAVObject_NiTNewInterface(uint32_t uiIndex) throw()
 {
-    if (index >= size)
+    if (uiIndex >= size)
         return NiPointer();
 
-    NiPointer element = base[index];
-    base[index].Reset();
+    NiPointer element = base[uiIndex];
+    base[uiIndex].Reset();
     if (element.object)
         --usedSize;
 
     uint32_t last = (uint16_t)(size - 1);
-    if (index == last)
+    if (uiIndex == last)
         size = (uint16_t)last;
 
     return element;
@@ -3206,12 +3206,12 @@ struct StringArray
 };
 
 // src: New Vegas growable array reference.
-unsigned int StringArray::NiTArray_SetAtGrow_NiAVObject_NiTNewInterface(unsigned int index, char* const& element)
+unsigned int StringArray::NiTArray_SetAtGrow_NiAVObject_NiTNewInterface(unsigned int uiIndex, char* const& element)
 {
-    if (index >= capacity)
-        NiTArray_SetSize_NiAVObject_NiTNewInterface(index + growth);
-    NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_SetAt(index, element);
-    return index;
+    if (uiIndex >= capacity)
+        NiTArray_SetSize_NiAVObject_NiTNewInterface(uiIndex + growth);
+    NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_SetAt(uiIndex, element);
+    return uiIndex;
 }
 }   // namespace ns_NiTArray_SetAtGrow_NiAVObject_NiTNewInterface
 

@@ -21,12 +21,12 @@ struct NiPointLight {
     uint32_t m_fAtten2;
 };
 
-extern "C" void NiPointLight_CopyMembers(NiPointLight* self, NiPointLight* other)
+extern "C" void NiPointLight_CopyMembers(NiPointLight* self, NiPointLight* pDest)
 {
-    NiLight_CopyMembers(self, other);
-    other->m_fAtten0 = self->m_fAtten0;
-    other->m_fAtten1 = self->m_fAtten1;
-    other->m_fAtten2 = self->m_fAtten2;
+    NiLight_CopyMembers(self, pDest);
+    pDest->m_fAtten0 = self->m_fAtten0;
+    pDest->m_fAtten1 = self->m_fAtten1;
+    pDest->m_fAtten2 = self->m_fAtten2;
 }
 }   // namespace ns_NiPointLight_CopyMembers
 
@@ -223,19 +223,19 @@ struct NiStream
 extern "C" void NiLight_LoadBinary(NiPointLight* light, NiStream* context);
 
 // Appends the point light's parameters to the scene accumulator.  src: reasoned name (NiPointLight vtable slot 27)
-void NiPointLight_AppendParameters(NiPointLight* self, NiStream* context)
+void NiPointLight_AppendParameters(NiPointLight* self, NiStream* stream)
 {
-    NiLight_LoadBinary(self, context);
+    NiLight_LoadBinary(self, stream);
     {
-        NiBinaryStream* collector = context->m_pkIstr;
+        NiBinaryStream* collector = stream->m_pkIstr;
         collector->m_uiAbsoluteCurrentPos += collector->Add(&self->m_fAtten0, 4);
     }
     {
-        NiBinaryStream* collector = context->m_pkIstr;
+        NiBinaryStream* collector = stream->m_pkIstr;
         collector->m_uiAbsoluteCurrentPos += collector->Add(&self->m_fAtten1, 4);
     }
     {
-        NiBinaryStream* collector = context->m_pkIstr;
+        NiBinaryStream* collector = stream->m_pkIstr;
         collector->m_uiAbsoluteCurrentPos += collector->Add(&self->m_fAtten2, 4);
     }
 }

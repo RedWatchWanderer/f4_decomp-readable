@@ -76,15 +76,15 @@ public:
 
 // Dispatches UploadBinaryData synchronously via UploadBinaryDataAsync and flushes the platform request.
 // src: PC_PDB_2019 0x14257e5b0
-BNetResult BSModsManager::UploadBinaryData(const char* apId, std::unique_ptr<BSStorage> aStorage) {
-    BNetResult eRes = static_cast<BNetResult>(4);
+BNetResult BSModsManager::UploadBinaryData(const char* apContentId, std::unique_ptr<BSStorage> aupSource) {
+    BNetResult eresult = static_cast<BNetResult>(4);
     if (IsReady()) {
-        uint64_t reqId = UploadBinaryDataAsync(apId, std::move(aStorage), std::bind(&BSModsManager::UploadBinaryDataSyncCallback, this, std::placeholders::_1, std::placeholders::_2, &eRes));
+        uint64_t reqId = UploadBinaryDataAsync(apContentId, std::move(aupSource), std::bind(&BSModsManager::UploadBinaryDataSyncCallback, this, std::placeholders::_1, std::placeholders::_2, &eresult));
         pPlatform->FlushRequest(reqId);
     } else {
-        eRes = static_cast<BNetResult>(7);
+        eresult = static_cast<BNetResult>(7);
     }
-    return eRes;
+    return eresult;
 }
 
 } // namespace BSPlatform

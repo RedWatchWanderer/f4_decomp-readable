@@ -25,9 +25,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbDockingGenerator(Object* apArg1)
+void cleanupLoadedObjecthkbDockingGenerator(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkbDockingGenerator
 
@@ -48,8 +48,8 @@ private:
 void* getVtablehkbDockingGenerator()
 {
     hkFinishLoadedObjectFlag flag = { 0 };
-    hkbDockingGenerator shape(flag);
-    return *(void**)&shape;
+    hkbDockingGenerator u(flag);
+    return *(void**)&u;
 }
 }   // namespace ns_getVtablehkbDockingGenerator
 

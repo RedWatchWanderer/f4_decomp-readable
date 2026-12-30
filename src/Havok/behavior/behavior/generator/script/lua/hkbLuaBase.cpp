@@ -82,12 +82,12 @@ void hkbLuaBase_hkVector4_open(void*);
 void hkbLuaBase_hkQuaternion_open(void*);
 void hkbLuaBase_hkQsTransform_open(void*);
 
-void hkbLuaBase_openLuaBase(void* apArg1)
+void hkbLuaBase_openLuaBase(void* L)
 {
-    hkbLuaBase_hkVector4_open(apArg1);
-    hkbLuaBase_hkQuaternion_open(apArg1);
-    hkbLuaBase_hkQsTransform_open(apArg1);
-    hkbLuaBase_registerFunction(apArg1, "dofile", hkbLuaBase_hklua_dofile);
+    hkbLuaBase_hkVector4_open(L);
+    hkbLuaBase_hkQuaternion_open(L);
+    hkbLuaBase_hkQsTransform_open(L);
+    hkbLuaBase_registerFunction(L, "dofile", hkbLuaBase_hklua_dofile);
 }
 }   // namespace ns_hkbLuaBase_openLuaBase
 
@@ -278,17 +278,17 @@ struct hkbProjectStringData
 
 void* hkbCharacter_getSpatialQueryInterface(hkbCharacter*, hkbCharacter*, void*, void*);
 
-LuaOptions* hkbLuaBase_LuaOptions_ctor_hkbCharacter(LuaOptions* apArg1, hkbCharacter* apArg2, void* apArg3)
+LuaOptions* hkbLuaBase_LuaOptions_ctor_hkbCharacter(LuaOptions* apArg1, hkbCharacter* character, void* context)
 {
     apArg1->m30 = -1082130432;
     apArg1->m18 = 0;
     apArg1->m20 = 0;
     apArg1->m38 = 0;
-    void* value = apArg2->m_projectData_m_pntr->m_stringData;
-    apArg1->m8 = ((unsigned __int64)apArg2->m_projectData_m_pntr->m_stringData->m_scriptsPath_m_stringAndFlag) & 0xfffffffffffffffe;
-    void* result = hkbCharacter_getSpatialQueryInterface(apArg2, apArg2, apArg3, value);
+    void* value = character->m_projectData_m_pntr->m_stringData;
+    apArg1->m8 = ((unsigned __int64)character->m_projectData_m_pntr->m_stringData->m_scriptsPath_m_stringAndFlag) & 0xfffffffffffffffe;
+    void* result = hkbCharacter_getSpatialQueryInterface(character, character, context, value);
     apArg1->m28 = result;
-    apArg1->m10 = apArg3;
+    apArg1->m10 = context;
     return apArg1;
 }
 }   // namespace ns_hkbLuaBase_LuaOptions_ctor_hkbCharacter
@@ -374,9 +374,9 @@ void LuaOptions::getLuaState()
 
 // @f4 0x1419f8390
 namespace ns_hkbLuaBase_LuaBufferWriter_ctor {
-unsigned __int64* hkbLuaBase_LuaBufferWriter_ctor(unsigned __int64* destination, unsigned __int64 value)
+unsigned __int64* hkbLuaBase_LuaBufferWriter_ctor(unsigned __int64* destination, unsigned __int64 buffer)
 {
-    *destination = value;
+    *destination = buffer;
     return destination;
 }
 }   // namespace ns_hkbLuaBase_LuaBufferWriter_ctor
@@ -398,13 +398,13 @@ public:
     };
 };
 
-int hkbLuaBase::LuaBufferWriter::write(lua_State* L, const void* p, size_t sz, void* ud)
+int hkbLuaBase::LuaBufferWriter::write(lua_State* state, const void* buffer, size_t bufferSize, void* userdata)
 {
-    LuaBufferWriter* writer = static_cast<LuaBufferWriter*>(ud);
-    if (sz != 0) {
+    LuaBufferWriter* writer = static_cast<LuaBufferWriter*>(userdata);
+    if (bufferSize != 0) {
         int size = writer->m_buffer->getSize();
-        writer->m_buffer->expandBy(int(sz));
-        hkString_memCpy(writer->m_buffer->begin() + size, p, int(sz));
+        writer->m_buffer->expandBy(int(bufferSize));
+        hkString_memCpy(writer->m_buffer->begin() + size, buffer, int(bufferSize));
     }
     return 0;
 }
@@ -423,12 +423,12 @@ bool hkbLuaBase_LuaOptions_isValid(ChainHead*);
 void* hkbLuaBase_LuaOptions_getLuaState(LuaOptions* object);
 void hkbInternal_luaL_unref(void* target, int32_t value, int32_t id);
 
-int32_t hkbLuaBase_unloadScript(LuaOptions* object)
+int32_t hkbLuaBase_unloadScript(LuaOptions* options)
 {
-    if (object != 0 && object->unk34 != -1 && hkbLuaBase_LuaOptions_isValid(reinterpret_cast<ChainHead*>(object)))
+    if (options != 0 && options->unk34 != -1 && hkbLuaBase_LuaOptions_isValid(reinterpret_cast<ChainHead*>(options)))
     {
-        void* target = hkbLuaBase_LuaOptions_getLuaState(object);
-        hkbInternal_luaL_unref(target, -10000, object->unk34);
+        void* target = hkbLuaBase_LuaOptions_getLuaState(options);
+        hkbInternal_luaL_unref(target, -10000, options->unk34);
     }
     return -1;
 }
@@ -463,10 +463,10 @@ namespace ns_hkbLuaBase_registerFunction {
 void hkbInternal_hks_pushnamedcclosure(void* self, void* arg, uint32_t zero, void* r9, uint32_t stackZero);
 void hkbLuaBase_hklua_setglobal(void* self, void* arg);
 
-void hkbLuaBase_registerFunction(void* self, void* arg, void* func)
+void hkbLuaBase_registerFunction(void* L, void* functionName, void* func)
 {
-    hkbInternal_hks_pushnamedcclosure(self, func, 0, arg, 0);
-    hkbLuaBase_hklua_setglobal(self, arg);
+    hkbInternal_hks_pushnamedcclosure(L, func, 0, functionName, 0);
+    hkbLuaBase_hklua_setglobal(L, functionName);
 }
 }   // namespace ns_hkbLuaBase_registerFunction
 
@@ -474,9 +474,9 @@ void hkbLuaBase_registerFunction(void* self, void* arg, void* func)
 namespace ns_hkbLuaBase_hklua_setglobal {
 void hkbInternal_lua_setfield(void*, unsigned int, void*);
 
-void hkbLuaBase_hklua_setglobal(void* apArg1, void* apArg2)
+void hkbLuaBase_hklua_setglobal(void* L, void* k)
 {
-    hkbInternal_lua_setfield(apArg1, 0xffffd8ee, apArg2);
+    hkbInternal_lua_setfield(L, 0xffffd8ee, k);
 }
 }   // namespace ns_hkbLuaBase_hklua_setglobal
 
@@ -703,17 +703,17 @@ extern "C" void* hkbLuaBase_accessCharacter_LuaOptions(void* context, void* resu
 extern "C" bool hkbCharacterControllerDriver_isSupported(void* ptr);
 extern "C" void hkbLuaBase_hkBool_push(void* context, uint32_t value);
 
-int hkbLuaBase_hklua_hkbGetCharacterControllerIsSupported(void* context)
+int hkbLuaBase_hklua_hkbGetCharacterControllerIsSupported(void* L)
 {
     void* initial = hkbLuaBase_getOptions();
-    void* object = hkbLuaBase_accessCharacter_LuaOptions(context, initial);
+    void* object = hkbLuaBase_accessCharacter_LuaOptions(L, initial);
     void* subObject = ((Context*)object)->subObject;
 
     if (subObject != 0) {
         bool result = hkbCharacterControllerDriver_isSupported(subObject);
-        hkbLuaBase_hkBool_push(context, (uint32_t)result);
+        hkbLuaBase_hkBool_push(L, (uint32_t)result);
     } else {
-        hkbLuaBase_hkBool_push(context, 1);
+        hkbLuaBase_hkBool_push(L, 1);
     }
 
     return 1;
@@ -1537,9 +1537,9 @@ int hkbLuaBase::hklua_hkbGetOldBoneModelSpace(hkbInternal::lua_State* L)
         int boneIndex = checkBoneIndexInternal(L, 1, skeleton, true, 0);
         const hkQsTransformf* poseLocal = character->m_generatorOutput->getPoseLocal();
         hklua_error(L, poseLocal != 0, "Local pose is not available.");
-        hkQsTransformf boneModelSpace;
-        getBoneModelSpaceInternal(boneIndex, skeleton, poseLocal, boneModelSpace);
-        hkQsTransform_push(L, boneModelSpace);
+        hkQsTransformf boneMS;
+        getBoneModelSpaceInternal(boneIndex, skeleton, poseLocal, boneMS);
+        hkQsTransform_push(L, boneMS);
     }
     else
     {
@@ -2230,16 +2230,16 @@ uint64_t hkbInternal_lua_error(uint64_t a1);
 int64_t hkbInternal_lua_pushvfstring(uint64_t a1, uint64_t a2, uint64_t a3);
 void hkbInternal_luaL_where(uint64_t a1, int a2);
 
-int hkbLuaBase_hklua_error(uint64_t a1, bool a2, uint64_t a3, ...)
+int hkbLuaBase_hklua_error(uint64_t L, bool condition, uint64_t fmt, ...)
 {
-    if (a2 != '\0')
+    if (condition != '\0')
         return 0;
     va_list args;
-    va_start(args, a3);
-    hkbInternal_luaL_where(a1, 1);
-    hkbInternal_lua_pushvfstring(a1, a3, (uint64_t)args);
-    hkbInternal_lua_concat(a1, 2);
-    return (int)hkbInternal_lua_error(a1);
+    va_start(args, fmt);
+    hkbInternal_luaL_where(L, 1);
+    hkbInternal_lua_pushvfstring(L, fmt, (uint64_t)args);
+    hkbInternal_lua_concat(L, 2);
+    return (int)hkbInternal_lua_error(L);
 }
 }   // namespace ns_hkbLuaBase_hklua_error
 
@@ -2248,12 +2248,12 @@ namespace ns_hkbLuaBase_checkNumArgs {
 int hkbInternal_lua_gettop(void*);
 int hkbInternal_luaL_error(void*, const char*, ...);
 
-void hkbLuaBase_checkNumArgs(void* apArg1, int apArg2, const char* apArg3)
+void hkbLuaBase_checkNumArgs(void* L, int numArgsExpected, const char* name)
 {
-    int result = hkbInternal_lua_gettop(apArg1);
-    if (result != apArg2)
+    int result = hkbInternal_lua_gettop(L);
+    if (result != numArgsExpected)
     {
-        hkbInternal_luaL_error(apArg1, "Error: %s expected %d arguments, found %d.", apArg3, apArg2, result);
+        hkbInternal_luaL_error(L, "Error: %s expected %d arguments, found %d.", name, numArgsExpected, result);
     }
 }
 }   // namespace ns_hkbLuaBase_checkNumArgs
@@ -2265,12 +2265,12 @@ void hkbInternal_luaL_error(void* self, const char* format, void* arg, int min, 
 
 extern char str_Error_s_expected_between_d_to_d_argument;
 
-int hkbLuaBase_checkNumArgs_2(void* self, int min, int max, void* arg)
+int hkbLuaBase_checkNumArgs_2(void* L, int minNumArgsExpected, int maxNumArgsExpected, void* name)
 {
-    int value = hkbInternal_lua_gettop(self);
-    if (value < min || value > max)
+    int value = hkbInternal_lua_gettop(L);
+    if (value < minNumArgsExpected || value > maxNumArgsExpected)
     {
-        hkbInternal_luaL_error(self, &str_Error_s_expected_between_d_to_d_argument, arg, min, max, value);
+        hkbInternal_luaL_error(L, &str_Error_s_expected_between_d_to_d_argument, name, minNumArgsExpected, maxNumArgsExpected, value);
         return -1;
     }
     return value;
@@ -2408,9 +2408,9 @@ class hkbLuaBase
 };
 
 // src: PC_PDB_2019 0x1419fb1b0
-const hkbBehaviorGraph* hkbLuaBase::accessBehavior(hkbInternal::lua_State* L, const hkbContext* context)
+const hkbBehaviorGraph* hkbLuaBase::accessBehavior(hkbInternal::lua_State* L, const hkbContext* options)
 {
-    const hkbBehaviorGraph* behavior = *reinterpret_cast<const hkbBehaviorGraph* const*>(reinterpret_cast<const char*>(context) + 0x10);
+    const hkbBehaviorGraph* behavior = *reinterpret_cast<const hkbBehaviorGraph* const*>(reinterpret_cast<const char*>(options) + 0x10);
     hklua_error(L, behavior != 0, str_The_Behavior_Context_is_not_available_fr);
     return behavior;
 }
@@ -2560,10 +2560,10 @@ struct LuaOptions
 
 void hkbLuaBase_hklua_error(void*, bool, const char*, ...);
 
-void* hkbLuaBase_accessQueryInterface(void* apArg1, LuaOptions* apArg2)
+void* hkbLuaBase_accessQueryInterface(void* L, LuaOptions* options)
 {
-    void* value = apArg2->m28;
-    hkbLuaBase_hklua_error(apArg1, value != 0, "The Spatial Query Interface is not available from this callback.");
+    void* value = options->m28;
+    hkbLuaBase_hklua_error(L, value != 0, "The Spatial Query Interface is not available from this callback.");
     return value;
 }
 }   // namespace ns_hkbLuaBase_accessQueryInterface
@@ -2626,10 +2626,10 @@ struct LuaOptions
 void hkbLuaBase_hklua_error(void*, int, const char*);
 unsigned char hkbLuaBase_isGenerating(void*, void*);
 
-void* hkbLuaBase_accessGeneratorOutput(void* apArg1, LuaOptions* apArg2)
+void* hkbLuaBase_accessGeneratorOutput(void* L, LuaOptions* options)
 {
-    hkbLuaBase_hklua_error(apArg1, hkbLuaBase_isGenerating(apArg2, apArg2), "The Generator Output is not available from this callback.");
-    return apArg2->m_output;
+    hkbLuaBase_hklua_error(L, hkbLuaBase_isGenerating(options, options), "The Generator Output is not available from this callback.");
+    return options->m_output;
 }
 }   // namespace ns_hkbLuaBase_accessGeneratorOutput
 
@@ -2708,9 +2708,9 @@ struct LuaOptions
 };
 
 
-bool hkbLuaBase_isGenerating(LuaOptions* apArg1)
+bool hkbLuaBase_isGenerating(LuaOptions* options)
 {
-    return (apArg1->m_output != 0);
+    return (options->m_output != 0);
 }
 }   // namespace ns_hkbLuaBase_isGenerating
 
@@ -3104,7 +3104,7 @@ static __forceinline int findBoneWithName(const hkaSkeleton* skeleton, const cha
     return -1;
 }
 
-int hkbLuaBase::getBoneIndexFromNameInternal(const hkaSkeleton* skeleton, const char* boneName)
+int hkbLuaBase::getBoneIndexFromNameInternal(const hkaSkeleton* skeleton, const char* name)
 {
     hkMonitorStream& stream = hkMonitorStream::getInstance();
     if (stream.memoryAvailable()) {
@@ -3113,7 +3113,7 @@ int hkbLuaBase::getBoneIndexFromNameInternal(const hkaSkeleton* skeleton, const 
         h->setTime();
         stream.setEnd(h + 1);
     }
-    int boneIndex = findBoneWithName(skeleton, boneName);
+    int boneIndex = findBoneWithName(skeleton, name);
     if (stream.memoryAvailable()) {
         hkMonitorStream::TimerCommand* h = static_cast<hkMonitorStream::TimerCommand*>(stream.getEnd());
         h->m_commandAndMonitor = str_Et;
@@ -3287,9 +3287,9 @@ bool hkbLuaBase_bool_check()
 namespace ns_hkbLuaBase_bool_push {
 void hkbInternal_lua_pushboolean(void*, int);
 
-void hkbLuaBase_bool_push(void* apArg1, bool apArg2)
+void hkbLuaBase_bool_push(void* L, bool b)
 {
-    hkbInternal_lua_pushboolean(apArg1, apArg2);
+    hkbInternal_lua_pushboolean(L, b);
 }
 }   // namespace ns_hkbLuaBase_bool_push
 
@@ -3297,11 +3297,11 @@ void hkbLuaBase_bool_push(void* apArg1, bool apArg2)
 namespace ns_hkbLuaBase_hkBool_check {
 extern uint64_t hkbInternal_lua_toboolean(uint64_t, uint64_t);
 
-uint64_t hkbLuaBase_hkBool_check(uint64_t argument1,uint64_t argument2,uint32_t argument3)
+uint64_t hkbLuaBase_hkBool_check(uint64_t argument1,uint64_t L,uint32_t i)
 {
   int toboolean;
 
-  toboolean = (int)hkbInternal_lua_toboolean((uint64_t)(argument2), (uint64_t)(argument3));
+  toboolean = (int)hkbInternal_lua_toboolean((uint64_t)(L), (uint64_t)(i));
   *(bool *)argument1 = toboolean != 0;
   return argument1;
 }
@@ -3322,9 +3322,9 @@ namespace ns_hkbLuaBase_hkBool32_check {
 int hkbInternal_lua_toboolean(void* apState, int aiIndex);
 
 // src: PC_PDB_2019 0x1419fbe40
-unsigned int hkbLuaBase_hkBool32_check(void* apState, int aiIndex)
+unsigned int hkbLuaBase_hkBool32_check(void* L, int i)
 {
-    return hkbInternal_lua_toboolean(apState, aiIndex) != 0;
+    return hkbInternal_lua_toboolean(L, i) != 0;
 }
 }   // namespace ns_hkbLuaBase_hkBool32_check
 
@@ -3427,17 +3427,17 @@ void* hkbLuaBase_checkNumArgs(void*,int,const char*);
 float hkbLuaBase_hkReal_check(Quaternion*,int);
 void* hkbLuaBase_hkVector4_check(void* context, int index);
 
-int hkbLuaBase_hkVector4_set(void* context)
+int hkbLuaBase_hkVector4_set(void* L)
 {
-    hkbLuaBase_checkNumArgs(context, 5, &str_hkVector4_set);
+    hkbLuaBase_checkNumArgs(L, 5, &str_hkVector4_set);
 
-    float fifth = hkbLuaBase_hkReal_check((Quaternion*)context, 5);
-    float fourth = hkbLuaBase_hkReal_check((Quaternion*)context, 4);
-    float third = hkbLuaBase_hkReal_check((Quaternion*)context, 3);
-    float second = hkbLuaBase_hkReal_check((Quaternion*)context, 2);
+    float fifth = hkbLuaBase_hkReal_check((Quaternion*)L, 5);
+    float fourth = hkbLuaBase_hkReal_check((Quaternion*)L, 4);
+    float third = hkbLuaBase_hkReal_check((Quaternion*)L, 3);
+    float second = hkbLuaBase_hkReal_check((Quaternion*)L, 2);
 
     __m128 packed = _mm_set_ps(fifth, fourth, third, second);
-    float* target = (float*)hkbLuaBase_hkVector4_check(context, 1);
+    float* target = (float*)hkbLuaBase_hkVector4_check(L, 1);
     _mm_store_ps(target, packed);
 
     return 0;
@@ -3511,10 +3511,10 @@ struct VectorResult {
     float w;
 };
 
-int hkbLuaBase_hkVector4_setZero4(void* self)
+int hkbLuaBase_hkVector4_setZero4(void* L)
 {
-    void* saved = self;
-    hkbLuaBase_checkNumArgs(self, 1, str_hkVector4_setZero4);
+    void* saved = L;
+    hkbLuaBase_checkNumArgs(L, 1, str_hkVector4_setZero4);
     VectorResult* result = (VectorResult*)hkbLuaBase_hkVector4_check(saved, 1);
     __m128 zero = _mm_setzero_ps();
     *(__m128*)result = zero;
@@ -3530,11 +3530,11 @@ hkVector4f& hkbLuaBase_hkVector4_check(hkbInternal::lua_State*, int);
 extern const char str_hkVector4_add4[];
 
 // src: PC_PDB_2019 0x1419fc100
-int hkVector4_add4(hkbInternal::lua_State* state)
+int hkVector4_add4(hkbInternal::lua_State* L)
 {
-    hkbLuaBase_checkNumArgs(state, 2, str_hkVector4_add4);
-    const hkVector4f& increment = hkbLuaBase_hkVector4_check(state, 2);
-    hkVector4f& vector = hkbLuaBase_hkVector4_check(state, 1);
+    hkbLuaBase_checkNumArgs(L, 2, str_hkVector4_add4);
+    const hkVector4f& increment = hkbLuaBase_hkVector4_check(L, 2);
+    hkVector4f& vector = hkbLuaBase_hkVector4_check(L, 1);
     vector.m_quad = _mm_add_ps(_mm_load_ps(&increment(0)), vector.m_quad);
     return 0;
 }
@@ -3548,11 +3548,11 @@ hkVector4f& hkbLuaBase_hkVector4_check(hkbInternal::lua_State*, int);
 extern const char str_hkVector4_add3clobberW[];
 
 // src: PC_PDB_2019 0x1419fc160
-int hkVector4_add3clobberW(hkbInternal::lua_State* state)
+int hkVector4_add3clobberW(hkbInternal::lua_State* L)
 {
-    hkbLuaBase_checkNumArgs(state, 2, str_hkVector4_add3clobberW);
-    const hkVector4f& increment = hkbLuaBase_hkVector4_check(state, 2);
-    hkVector4f& vector = hkbLuaBase_hkVector4_check(state, 1);
+    hkbLuaBase_checkNumArgs(L, 2, str_hkVector4_add3clobberW);
+    const hkVector4f& increment = hkbLuaBase_hkVector4_check(L, 2);
+    hkVector4f& vector = hkbLuaBase_hkVector4_check(L, 1);
     vector.m_quad = _mm_add_ps(_mm_load_ps(&increment(0)), vector.m_quad);
     return 0;
 }
@@ -3710,12 +3710,12 @@ extern const char str_hkVector4_setMul4[];
 void* hkbLuaBase_checkNumArgs(void*, int, const char*);
 void* hkbLuaBase_hkVector4_check(void*, int);
 
-int hkbLuaBase_hkVector4_setMul4(void* self)
+int hkbLuaBase_hkVector4_setMul4(void* L)
 {
-    hkbLuaBase_checkNumArgs(self, 3, str_hkVector4_setMul4);
-    Vec4* a = reinterpret_cast<Vec4*>(hkbLuaBase_hkVector4_check(self, 3));
-    Vec4* b = reinterpret_cast<Vec4*>(hkbLuaBase_hkVector4_check(self, 2));
-    Vec4* dst = reinterpret_cast<Vec4*>(hkbLuaBase_hkVector4_check(self, 1));
+    hkbLuaBase_checkNumArgs(L, 3, str_hkVector4_setMul4);
+    Vec4* a = reinterpret_cast<Vec4*>(hkbLuaBase_hkVector4_check(L, 3));
+    Vec4* b = reinterpret_cast<Vec4*>(hkbLuaBase_hkVector4_check(L, 2));
+    Vec4* dst = reinterpret_cast<Vec4*>(hkbLuaBase_hkVector4_check(L, 1));
     __m128 va = *(__m128*)a;
     __m128 vb = *(__m128*)b;
     *(__m128*)dst = _mm_mul_ps(vb, va);
@@ -3786,14 +3786,14 @@ struct Vector4
 void* hkbLuaBase_checkNumArgs(void*, int, const char*);
 void* hkbLuaBase_hkVector4_check(void*, int);
 
-int hkbLuaBase_hkVector4_setAddMul4(void* context)
+int hkbLuaBase_hkVector4_setAddMul4(void* L)
 {
-    hkbLuaBase_checkNumArgs(context, 4, "hkVector4:setAddMul4");
+    hkbLuaBase_checkNumArgs(L, 4, "hkVector4:setAddMul4");
 
-    Vector4* c = reinterpret_cast<Vector4*>(hkbLuaBase_hkVector4_check(context, 4));
-    Vector4* b = reinterpret_cast<Vector4*>(hkbLuaBase_hkVector4_check(context, 3));
-    Vector4* a = reinterpret_cast<Vector4*>(hkbLuaBase_hkVector4_check(context, 2));
-    Vector4* result = reinterpret_cast<Vector4*>(hkbLuaBase_hkVector4_check(context, 1));
+    Vector4* c = reinterpret_cast<Vector4*>(hkbLuaBase_hkVector4_check(L, 4));
+    Vector4* b = reinterpret_cast<Vector4*>(hkbLuaBase_hkVector4_check(L, 3));
+    Vector4* a = reinterpret_cast<Vector4*>(hkbLuaBase_hkVector4_check(L, 2));
+    Vector4* result = reinterpret_cast<Vector4*>(hkbLuaBase_hkVector4_check(L, 1));
 
     result->data = _mm_add_ps(_mm_mul_ps(b->data, c->data), a->data);
 
@@ -3814,14 +3814,14 @@ extern const char str_hkVector4_setCross[];
 void* hkbLuaBase_checkNumArgs(void*, int, const char*);
 void* hkbLuaBase_hkVector4_check(void*, int);
 
-int hkbLuaBase_hkVector4_setCross(void* context)
+int hkbLuaBase_hkVector4_setCross(void* L)
 {
-    hkbLuaBase_checkNumArgs(context, 3, str_hkVector4_setCross);
+    hkbLuaBase_checkNumArgs(L, 3, str_hkVector4_setCross);
 
     Vector4* operandB;
-    Vector4* operandA = reinterpret_cast<Vector4*>(hkbLuaBase_hkVector4_check(context, 3));
-    operandB = reinterpret_cast<Vector4*>(hkbLuaBase_hkVector4_check(context, 2));
-    Vector4* result = reinterpret_cast<Vector4*>(hkbLuaBase_hkVector4_check(context, 1));
+    Vector4* operandA = reinterpret_cast<Vector4*>(hkbLuaBase_hkVector4_check(L, 3));
+    operandB = reinterpret_cast<Vector4*>(hkbLuaBase_hkVector4_check(L, 2));
+    Vector4* result = reinterpret_cast<Vector4*>(hkbLuaBase_hkVector4_check(L, 1));
 
     __m128 b = _mm_load_ps(&operandB->x);
     __m128 a = _mm_load_ps(&operandA->x);
@@ -3875,12 +3875,12 @@ float hkbLuaBase_hkReal_check(Quaternion*, int);
 void* hkbLuaBase_hkVector4_check(void*, int);
 void hkbLuaBase_hkBool32_push(void*, int);
 
-int hkbLuaBase_hkVector4_equals3(void* context)
+int hkbLuaBase_hkVector4_equals3(void* L)
 {
-    hkbLuaBase_checkNumArgs(context, 3, str_hkVector4_equals3);
-    float tolerance = hkbLuaBase_hkReal_check(reinterpret_cast<Quaternion*>(context), 3);
-    Vector4* rhs = reinterpret_cast<Vector4*>(hkbLuaBase_hkVector4_check(context, 2));
-    Vector4* lhs = reinterpret_cast<Vector4*>(hkbLuaBase_hkVector4_check(context, 1));
+    hkbLuaBase_checkNumArgs(L, 3, str_hkVector4_equals3);
+    float tolerance = hkbLuaBase_hkReal_check(reinterpret_cast<Quaternion*>(L), 3);
+    Vector4* rhs = reinterpret_cast<Vector4*>(hkbLuaBase_hkVector4_check(L, 2));
+    Vector4* lhs = reinterpret_cast<Vector4*>(hkbLuaBase_hkVector4_check(L, 1));
 
     __m128 toleranceVector = _mm_set1_ps(tolerance);
     __m128 difference = _mm_sub_ps(_mm_load_ps((const float*)lhs), _mm_load_ps((const float*)rhs));
@@ -3891,7 +3891,7 @@ int hkbLuaBase_hkVector4_equals3(void* context)
     __m128 within = _mm_cmple_ps(difference, toleranceVector);
     bool allWithin = (_mm_movemask_ps(within) & 7) == 7;
 
-    hkbLuaBase_hkBool32_push(context, allWithin);
+    hkbLuaBase_hkBool32_push(L, allWithin);
     return 1;
 }
 }   // namespace ns_hkbLuaBase_hkVector4_equals3
@@ -3908,19 +3908,19 @@ float hkbLuaBase_hkReal_check(Quaternion*, int);
 void* hkbLuaBase_hkVector4_check(void*, int);
 void hkbLuaBase_hkBool32_push(void*, int);
 
-int hkbLuaBase_hkVector4_equals4(CallFrame* frame)
+int hkbLuaBase_hkVector4_equals4(CallFrame* L)
 {
-    hkbLuaBase_checkNumArgs(frame, 3, str_hkVector4_equals4);
+    hkbLuaBase_checkNumArgs(L, 3, str_hkVector4_equals4);
 
-    float tolerance = hkbLuaBase_hkReal_check(reinterpret_cast<Quaternion*>(frame), 3);
-    const float* reference = reinterpret_cast<const float*>(hkbLuaBase_hkVector4_check(frame, 2));
-    const float* candidate = reinterpret_cast<const float*>(hkbLuaBase_hkVector4_check(frame, 1));
+    float tolerance = hkbLuaBase_hkReal_check(reinterpret_cast<Quaternion*>(L), 3);
+    const float* reference = reinterpret_cast<const float*>(hkbLuaBase_hkVector4_check(L, 2));
+    const float* candidate = reinterpret_cast<const float*>(hkbLuaBase_hkVector4_check(L, 1));
 
     __m128 difference = _mm_sub_ps(_mm_load_ps(candidate), _mm_load_ps(reference));
     __m128 absolute = _mm_castsi128_ps(_mm_srli_epi32(_mm_slli_epi32(_mm_castps_si128(difference), 1), 1));
     __m128 within = _mm_cmple_ps(absolute, _mm_set1_ps(tolerance));
 
-    hkbLuaBase_hkBool32_push(frame, _mm_movemask_ps(within) == 0xF);
+    hkbLuaBase_hkBool32_push(L, _mm_movemask_ps(within) == 0xF);
 
     return 1;
 }
@@ -3940,16 +3940,16 @@ void* hkbLuaBase_checkNumArgs(void*, int, const char*);
 void* hkbLuaBase_hkVector4_check(void*, int);
 void hkbLuaBase_hkBool32_push(void* self, int result);
 
-int hkbLuaBase_hkVector4_allLessThan3(void* self)
+int hkbLuaBase_hkVector4_allLessThan3(void* L)
 {
-    hkbLuaBase_checkNumArgs(self, 2, str_hkVector4_allLessThan3);
-    Vector4* b = reinterpret_cast<Vector4*>(hkbLuaBase_hkVector4_check(self, 2));
-    Vector4* a = reinterpret_cast<Vector4*>(hkbLuaBase_hkVector4_check(self, 1));
+    hkbLuaBase_checkNumArgs(L, 2, str_hkVector4_allLessThan3);
+    Vector4* b = reinterpret_cast<Vector4*>(hkbLuaBase_hkVector4_check(L, 2));
+    Vector4* a = reinterpret_cast<Vector4*>(hkbLuaBase_hkVector4_check(L, 1));
     __m128 va = _mm_load_ps(&a->x);
     __m128 vb = _mm_load_ps(&b->x);
     __m128 cmp = _mm_cmplt_ps(va, vb);
     int mask = _mm_movemask_ps(cmp) & 7;
-    hkbLuaBase_hkBool32_push(self, mask == 7);
+    hkbLuaBase_hkBool32_push(L, mask == 7);
     return 1;
 }
 }   // namespace ns_hkbLuaBase_hkVector4_allLessThan3
@@ -3960,16 +3960,16 @@ void* hkbLuaBase_checkNumArgs(void*,int,const char*);
 void* hkbLuaBase_hkVector4_check(void* self, int index);
 void hkbLuaBase_hkBool32_push(void* self, int result);
 
-int hkbLuaBase_hkVector4_allLessThan4(void* self)
+int hkbLuaBase_hkVector4_allLessThan4(void* L)
 {
-    hkbLuaBase_checkNumArgs(self, 2, "hkVector4:allLessThan4");
-    void* a = hkbLuaBase_hkVector4_check(self, 2);
-    void* b = hkbLuaBase_hkVector4_check(self, 1);
+    hkbLuaBase_checkNumArgs(L, 2, "hkVector4:allLessThan4");
+    void* a = hkbLuaBase_hkVector4_check(L, 2);
+    void* b = hkbLuaBase_hkVector4_check(L, 1);
     __m128 vb = _mm_load_ps((const float*)b);
     __m128 va = _mm_load_ps((const float*)a);
     __m128 cmp = _mm_cmplt_ps(vb, va);
     int mask = _mm_movemask_ps(cmp);
-    hkbLuaBase_hkBool32_push(self, mask == 0xf);
+    hkbLuaBase_hkBool32_push(L, mask == 0xf);
     return 1;
 }
 }   // namespace ns_hkbLuaBase_hkVector4_allLessThan4
@@ -3981,11 +3981,11 @@ extern char str_hkVector4_setNeg3;
 void* hkbLuaBase_checkNumArgs(void*, int, const char*);
 void* hkbLuaBase_hkVector4_check(void*, int);
 
-int hkbLuaBase_hkVector4_setNeg3(void* context)
+int hkbLuaBase_hkVector4_setNeg3(void* L)
 {
-    hkbLuaBase_checkNumArgs(context, 2, &str_hkVector4_setNeg3);
-    Vector4* src = reinterpret_cast<Vector4*>(hkbLuaBase_hkVector4_check(context, 2));
-    Vector4* dst = reinterpret_cast<Vector4*>(hkbLuaBase_hkVector4_check(context, 1));
+    hkbLuaBase_checkNumArgs(L, 2, &str_hkVector4_setNeg3);
+    Vector4* src = reinterpret_cast<Vector4*>(hkbLuaBase_hkVector4_check(L, 2));
+    Vector4* dst = reinterpret_cast<Vector4*>(hkbLuaBase_hkVector4_check(L, 1));
 
     __m128i sign = _mm_setzero_si128();
     sign = _mm_insert_epi16(sign, 0x8000, 1);
@@ -4034,12 +4034,12 @@ namespace ns_hkbLuaBase_hkVector4_setAbs4 {
 void* hkbLuaBase_checkNumArgs(void*,int,const char*);
 void* hkbLuaBase_hkVector4_check(void* self, int index);
 
-int hkbLuaBase_hkVector4_setAbs4(void* self)
+int hkbLuaBase_hkVector4_setAbs4(void* L)
 {
-    hkbLuaBase_checkNumArgs(self, 2, "hkVector4:setAbs4");
+    hkbLuaBase_checkNumArgs(L, 2, "hkVector4:setAbs4");
 
-    Vector4* source = (Vector4*)hkbLuaBase_hkVector4_check(self, 2);
-    Vector4* dest = (Vector4*)hkbLuaBase_hkVector4_check(self, 1);
+    Vector4* source = (Vector4*)hkbLuaBase_hkVector4_check(L, 2);
+    Vector4* dest = (Vector4*)hkbLuaBase_hkVector4_check(L, 1);
 
     __m128i v = _mm_castps_si128(source->value);
     v = _mm_slli_epi32(v, 1);
@@ -4064,12 +4064,12 @@ extern const char str_hkVector4_setMin4[];
 void* hkbLuaBase_checkNumArgs(void*, int, const char*);
 void* hkbLuaBase_hkVector4_check(void*, int);
 
-int hkbLuaBase_hkVector4_setMin4(void* self)
+int hkbLuaBase_hkVector4_setMin4(void* L)
 {
-    hkbLuaBase_checkNumArgs(self, 3, str_hkVector4_setMin4);
-    Vector4* a = reinterpret_cast<Vector4*>(hkbLuaBase_hkVector4_check(self, 3));
-    Vector4* b = reinterpret_cast<Vector4*>(hkbLuaBase_hkVector4_check(self, 2));
-    Vector4* c = reinterpret_cast<Vector4*>(hkbLuaBase_hkVector4_check(self, 1));
+    hkbLuaBase_checkNumArgs(L, 3, str_hkVector4_setMin4);
+    Vector4* a = reinterpret_cast<Vector4*>(hkbLuaBase_hkVector4_check(L, 3));
+    Vector4* b = reinterpret_cast<Vector4*>(hkbLuaBase_hkVector4_check(L, 2));
+    Vector4* c = reinterpret_cast<Vector4*>(hkbLuaBase_hkVector4_check(L, 1));
     __m128 va = _mm_load_ps(&a->x);
     __m128 vb = _mm_load_ps(&b->x);
     __m128 result = _mm_min_ps(vb, va);
@@ -4092,12 +4092,12 @@ extern const char str_hkVector4_setMax4[];
 void* hkbLuaBase_checkNumArgs(void*, int, const char*);
 void* hkbLuaBase_hkVector4_check(void*, int);
 
-int hkbLuaBase_hkVector4_setMax4(void* self)
+int hkbLuaBase_hkVector4_setMax4(void* L)
 {
-    hkbLuaBase_checkNumArgs(self, 3, str_hkVector4_setMax4);
-    Vector4* a = reinterpret_cast<Vector4*>(hkbLuaBase_hkVector4_check(self, 3));
-    Vector4* b = reinterpret_cast<Vector4*>(hkbLuaBase_hkVector4_check(self, 2));
-    Vector4* c = reinterpret_cast<Vector4*>(hkbLuaBase_hkVector4_check(self, 1));
+    hkbLuaBase_checkNumArgs(L, 3, str_hkVector4_setMax4);
+    Vector4* a = reinterpret_cast<Vector4*>(hkbLuaBase_hkVector4_check(L, 3));
+    Vector4* b = reinterpret_cast<Vector4*>(hkbLuaBase_hkVector4_check(L, 2));
+    Vector4* c = reinterpret_cast<Vector4*>(hkbLuaBase_hkVector4_check(L, 1));
 
     __m128 va = _mm_load_ps(&b->x);
     va = _mm_max_ps(va, _mm_load_ps(&a->x));
@@ -4114,12 +4114,12 @@ void hkbLuaBase_checkNumArgs(void*, int, const char*);
 void* hkbLuaBase_hkVector4_check(void*, int);
 void* hkbLuaBase_hkQuaternion_check(void*, int);
 
-int hkbLuaBase_hkVector4_setRotatedDir(void* apArg1)
+int hkbLuaBase_hkVector4_setRotatedDir(void* L)
 {
-    hkbLuaBase_checkNumArgs(apArg1, 3, "hkVector4:setRotatedDir");
-    void* result2 = hkbLuaBase_hkVector4_check(apArg1, 3);
-    void* result3 = hkbLuaBase_hkQuaternion_check(apArg1, 2);
-    void* result4 = hkbLuaBase_hkVector4_check(apArg1, 1);
+    hkbLuaBase_checkNumArgs(L, 3, "hkVector4:setRotatedDir");
+    void* result2 = hkbLuaBase_hkVector4_check(L, 3);
+    void* result3 = hkbLuaBase_hkQuaternion_check(L, 2);
+    void* result4 = hkbLuaBase_hkVector4_check(L, 1);
     hkVector4f_setRotatedDir_hkQuaternionf(result4, result3, result2);
     return 0;
 }
@@ -4132,12 +4132,12 @@ void hkbLuaBase_checkNumArgs(void*, int, const char*);
 void* hkbLuaBase_hkVector4_check(void*, int);
 void* hkbLuaBase_hkQuaternion_check(void*, int);
 
-int hkbLuaBase_hkVector4_setRotatedInverseDir(void* apArg1)
+int hkbLuaBase_hkVector4_setRotatedInverseDir(void* L)
 {
-    hkbLuaBase_checkNumArgs(apArg1, 3, "hkVector4:setRotatedInverseDir");
-    void* result2 = hkbLuaBase_hkVector4_check(apArg1, 3);
-    void* result3 = hkbLuaBase_hkQuaternion_check(apArg1, 2);
-    void* result4 = hkbLuaBase_hkVector4_check(apArg1, 1);
+    hkbLuaBase_checkNumArgs(L, 3, "hkVector4:setRotatedInverseDir");
+    void* result2 = hkbLuaBase_hkVector4_check(L, 3);
+    void* result3 = hkbLuaBase_hkQuaternion_check(L, 2);
+    void* result4 = hkbLuaBase_hkVector4_check(L, 1);
     hkVector4f_setRotatedInverseDir_hkQuaternionf(result4, result3, result2);
     return 0;
 }
@@ -4150,12 +4150,12 @@ void hkbLuaBase_checkNumArgs(void*, int, const char*);
 void* hkbLuaBase_hkVector4_check(void*, int);
 void* hkbLuaBase_hkQsTransform_check(void*, int);
 
-int hkbLuaBase_hkVector4_setTransformedPos(void* apArg1)
+int hkbLuaBase_hkVector4_setTransformedPos(void* L)
 {
-    hkbLuaBase_checkNumArgs(apArg1, 3, "hkVector4:setTransformedPos");
-    void* result2 = hkbLuaBase_hkVector4_check(apArg1, 3);
-    void* result3 = hkbLuaBase_hkQsTransform_check(apArg1, 2);
-    void* result4 = hkbLuaBase_hkVector4_check(apArg1, 1);
+    hkbLuaBase_checkNumArgs(L, 3, "hkVector4:setTransformedPos");
+    void* result2 = hkbLuaBase_hkVector4_check(L, 3);
+    void* result3 = hkbLuaBase_hkQsTransform_check(L, 2);
+    void* result4 = hkbLuaBase_hkVector4_check(L, 1);
     hkVector4f_setTransformedPos_hkQsTransformf(result4, result3, result2);
     return 0;
 }
@@ -4168,12 +4168,12 @@ void hkbLuaBase_checkNumArgs(void*, int, const char*);
 void* hkbLuaBase_hkVector4_check(void*, int);
 void* hkbLuaBase_hkQsTransform_check(void*, int);
 
-int hkbLuaBase_hkVector4_setTransformedInversePos(void* apArg1)
+int hkbLuaBase_hkVector4_setTransformedInversePos(void* L)
 {
-    hkbLuaBase_checkNumArgs(apArg1, 3, "hkVector4:setTransformedInversePos");
-    void* result2 = hkbLuaBase_hkVector4_check(apArg1, 3);
-    void* result3 = hkbLuaBase_hkQsTransform_check(apArg1, 2);
-    void* result4 = hkbLuaBase_hkVector4_check(apArg1, 1);
+    hkbLuaBase_checkNumArgs(L, 3, "hkVector4:setTransformedInversePos");
+    void* result2 = hkbLuaBase_hkVector4_check(L, 3);
+    void* result3 = hkbLuaBase_hkQsTransform_check(L, 2);
+    void* result4 = hkbLuaBase_hkVector4_check(L, 1);
     hkVector4f_setTransformedInversePos_hkQsTransformf(result4, result3, result2);
     return 0;
 }
@@ -4228,12 +4228,12 @@ extern const char str_hkVector4_setDot3[];
 void* hkbLuaBase_checkNumArgs(void*, int, const char*);
 void* hkbLuaBase_hkVector4_check(void*, int);
 
-int hkbLuaBase_hkVector4_setDot3(lua_State* context)
+int hkbLuaBase_hkVector4_setDot3(lua_State* L)
 {
-    hkbLuaBase_checkNumArgs(context, 3, str_hkVector4_setDot3);
-    Vector4* first = reinterpret_cast<Vector4*>(hkbLuaBase_hkVector4_check(context, 3));
-    Vector4* second = reinterpret_cast<Vector4*>(hkbLuaBase_hkVector4_check(context, 2));
-    Vector4* result = reinterpret_cast<Vector4*>(hkbLuaBase_hkVector4_check(context, 1));
+    hkbLuaBase_checkNumArgs(L, 3, str_hkVector4_setDot3);
+    Vector4* first = reinterpret_cast<Vector4*>(hkbLuaBase_hkVector4_check(L, 3));
+    Vector4* second = reinterpret_cast<Vector4*>(hkbLuaBase_hkVector4_check(L, 2));
+    Vector4* result = reinterpret_cast<Vector4*>(hkbLuaBase_hkVector4_check(L, 1));
 
     __m128 product = _mm_mul_ps(_mm_load_ps((const float*)second),
                                 _mm_load_ps((const float*)first));
@@ -4258,16 +4258,16 @@ void* hkbLuaBase_checkNumArgs(void*, int, const char*);
 void* hkbLuaBase_hkVector4_check(void*, int);
 void hkbLuaBase_hkReal_push(void* context, float value);
 
-int hkbLuaBase_hkVector4_dot3fpu(void* context)
+int hkbLuaBase_hkVector4_dot3fpu(void* L)
 {
-    hkbLuaBase_checkNumArgs(context, 2, "hkVector4:dot3fpu");
+    hkbLuaBase_checkNumArgs(L, 2, "hkVector4:dot3fpu");
 
-    Vec4* a = reinterpret_cast<Vec4*>(hkbLuaBase_hkVector4_check(context, 2));
-    Vec4* b = reinterpret_cast<Vec4*>(hkbLuaBase_hkVector4_check(context, 1));
+    Vec4* a = reinterpret_cast<Vec4*>(hkbLuaBase_hkVector4_check(L, 2));
+    Vec4* b = reinterpret_cast<Vec4*>(hkbLuaBase_hkVector4_check(L, 1));
 
     float dot = a->x * b->x + a->y * b->y + a->z * b->z;
 
-    hkbLuaBase_hkReal_push(context, dot);
+    hkbLuaBase_hkReal_push(L, dot);
     return 1;
 }
 }   // namespace ns_hkbLuaBase_hkVector4_dot3fpu
@@ -4504,11 +4504,11 @@ class hkbLuaBase
 };
 
 // src: PC_PDB_2019 0x1419fd280
-int hkbLuaBase::hkVector4_length4(hkbInternal::lua_State* state)
+int hkbLuaBase::hkVector4_length4(hkbInternal::lua_State* L)
 {
-    checkNumArgs(state, 1, "hkVector4:length4");
-    const hkVector4f& vector = hkVector4_check(state, 1);
-    hkbLuaBase_hkReal_push(state, vector.length<4>().getReal());
+    checkNumArgs(L, 1, "hkVector4:length4");
+    const hkVector4f& vector = hkVector4_check(L, 1);
+    hkbLuaBase_hkReal_push(L, vector.length<4>().getReal());
     return 1;
 }
 }   // namespace ns_hkbLuaBase_hkVector4_length4
@@ -4597,10 +4597,10 @@ class hkbLuaBase
 };
 
 // src: PC_PDB_2019 0x1419fd400
-int hkbLuaBase::hkVector4_normalize3(hkbInternal::lua_State* state)
+int hkbLuaBase::hkVector4_normalize3(hkbInternal::lua_State* L)
 {
-    checkNumArgs(state, 1, "hkVector4:normalize3");
-    hkVector4_check(state, 1).normalize<3>();
+    checkNumArgs(L, 1, "hkVector4:normalize3");
+    hkVector4_check(L, 1).normalize<3>();
     return 0;
 }
 }   // namespace ns_hkbLuaBase_hkVector4_normalize3
@@ -4701,12 +4701,12 @@ class hkbLuaBase
 };
 
 // src: PC_PDB_2019 0x1419fd5c0
-int hkbLuaBase::hkVector4_normalizeWithLength4(hkbInternal::lua_State* state)
+int hkbLuaBase::hkVector4_normalizeWithLength4(hkbInternal::lua_State* L)
 {
-    checkNumArgs(state, 1, "hkVector4:normalizeWithLength4");
-    hkVector4f& vector = hkVector4_check(state, 1);
+    checkNumArgs(L, 1, "hkVector4:normalizeWithLength4");
+    hkVector4f& vector = hkVector4_check(L, 1);
     const hkSimdFloat32 length = vector.normalizeWithLength<4>();
-    hkbLuaBase_hkReal_push(state, length.getReal());
+    hkbLuaBase_hkReal_push(L, length.getReal());
     return 1;
 }
 }   // namespace ns_hkbLuaBase_hkVector4_normalizeWithLength4
@@ -4772,10 +4772,10 @@ namespace ns_hkbLuaBase_hkVector4_fastNormalize3NonZero {
 void* hkbLuaBase_checkNumArgs(void*, int, const char*);
 void* hkbLuaBase_hkVector4_check(void*, int);
 
-int hkbLuaBase_hkVector4_fastNormalize3NonZero(void* object)
+int hkbLuaBase_hkVector4_fastNormalize3NonZero(void* L)
 {
-    hkbLuaBase_checkNumArgs(object, 1, "hkVector4:fastNormalize3NonZero");
-    float* data = reinterpret_cast<float*>(hkbLuaBase_hkVector4_check(object, 1));
+    hkbLuaBase_checkNumArgs(L, 1, "hkVector4:fastNormalize3NonZero");
+    float* data = reinterpret_cast<float*>(hkbLuaBase_hkVector4_check(L, 1));
 
     __m128 regs[4];
     regs[3] = _mm_load_ps(data);
@@ -4831,11 +4831,11 @@ extern char str_hkVector4_setW[];
 void* hkbLuaBase_checkNumArgs(void*, int, const char*);
 void* hkbLuaBase_hkVector4_check(void*, int);
 
-int hkbLuaBase_hkVector4_setW(void* context)
+int hkbLuaBase_hkVector4_setW(void* L)
 {
-    hkbLuaBase_checkNumArgs(context, 2, str_hkVector4_setW);
-    Object* wSource = reinterpret_cast<Object*>(hkbLuaBase_hkVector4_check(context, 2));
-    Object* target = reinterpret_cast<Object*>(hkbLuaBase_hkVector4_check(context, 1));
+    hkbLuaBase_checkNumArgs(L, 2, str_hkVector4_setW);
+    Object* wSource = reinterpret_cast<Object*>(hkbLuaBase_hkVector4_check(L, 2));
+    Object* target = reinterpret_cast<Object*>(hkbLuaBase_hkVector4_check(L, 1));
 
     __m128 targetVec = target->values;
     __m128 combined = _mm_unpackhi_ps(targetVec, wSource->values);
@@ -4850,12 +4850,12 @@ namespace ns_hkbLuaBase_hkVector4_setXYZ {
 void* hkbLuaBase_checkNumArgs(void*,int,const char*);
 void* hkbLuaBase_hkVector4_check(void* self, int index);
 
-int hkbLuaBase_hkVector4_setXYZ(void* self)
+int hkbLuaBase_hkVector4_setXYZ(void* L)
 {
-    hkbLuaBase_checkNumArgs(self, 2, "hkVector4:setXYZ");
+    hkbLuaBase_checkNumArgs(L, 2, "hkVector4:setXYZ");
 
-    void* a = hkbLuaBase_hkVector4_check(self, 2);
-    void* b = hkbLuaBase_hkVector4_check(self, 1);
+    void* a = hkbLuaBase_hkVector4_check(L, 2);
+    void* b = hkbLuaBase_hkVector4_check(L, 1);
 
     __m128 va = *(__m128*)a;
     __m128 vb = *(__m128*)b;
@@ -5004,18 +5004,18 @@ void* hkbLuaBase_checkNumArgs(void*, int, const char*);
 void* hkbLuaBase_hkVector4_check(void*, int);
 void hkbLuaBase_bool_push(void* self, bool ok);
 
-int hkbLuaBase_hkVector4_isOk3(void* self)
+int hkbLuaBase_hkVector4_isOk3(void* L)
 {
-    hkbLuaBase_checkNumArgs(self, 1, str_hkVector4_isOk3);
+    hkbLuaBase_checkNumArgs(L, 1, str_hkVector4_isOk3);
 
-    Vector4* v = reinterpret_cast<Vector4*>(hkbLuaBase_hkVector4_check(self, 1));
+    Vector4* v = reinterpret_cast<Vector4*>(hkbLuaBase_hkVector4_check(L, 1));
 
     __m128 vec = _mm_load_ps(&v->x);
     __m128 cmp = _mm_cmpord_ps(vec, vec);
     int mask = _mm_movemask_ps(cmp) & 7;
     bool ok = (mask == 7);
 
-    hkbLuaBase_bool_push(self, ok);
+    hkbLuaBase_bool_push(L, ok);
 
     return 1;
 }
@@ -5032,11 +5032,11 @@ extern "C" void hkbLuaBase_checkNumArgs(Object* self, int a2, const char* name);
 extern "C" Vector4* hkbLuaBase_hkVector4_check(Object* self, int a2);
 extern "C" void hkbLuaBase_bool_push(Object* self, bool ok);
 
-int hkbLuaBase_hkVector4_isOk4(Object* self)
+int hkbLuaBase_hkVector4_isOk4(Object* L)
 {
-    Object* saved = self;
-    hkbLuaBase_checkNumArgs(self, 1, str_hkVector4_isOk4);
-    Vector4* value = hkbLuaBase_hkVector4_check(self, 1);
+    Object* saved = L;
+    hkbLuaBase_checkNumArgs(L, 1, str_hkVector4_isOk4);
+    Vector4* value = hkbLuaBase_hkVector4_check(L, 1);
     __m128 v = _mm_load_ps(reinterpret_cast<const float*>(value));
     int mask = _mm_movemask_ps(_mm_cmpord_ps(v, v));
     bool ok = (mask == 0xf);
@@ -5238,8 +5238,8 @@ int hkbLuaBase::hkVector4_new(hkbInternal::lua_State* L)
             float a = hkbInternal::luaL_checknumber(L, 1);
             float b = hkbInternal::luaL_checknumber(L, 2);
             float c = hkbInternal::luaL_checknumber(L, 3);
-            hkVector4f value(a, b, c);
-            hkVector4_push(L, value);
+            hkVector4f tmp(a, b, c);
+            hkVector4_push(L, tmp);
             return 1;
         }
     case 4:
@@ -5248,8 +5248,8 @@ int hkbLuaBase::hkVector4_new(hkbInternal::lua_State* L)
             float b = hkbInternal::luaL_checknumber(L, 2);
             float c = hkbInternal::luaL_checknumber(L, 3);
             float d = hkbInternal::luaL_checknumber(L, 4);
-            hkVector4f value(a, b, c, d);
-            hkVector4_push(L, value);
+            hkVector4f tmp(a, b, c, d);
+            hkVector4_push(L, tmp);
             return 1;
         }
     default:
@@ -5278,22 +5278,22 @@ void* hkbLuaBase_hkVector4_push(void* object, FloatQuad* value);
 void hkbInternal_lua_replace(void* object, uint32_t type);
 void hkbInternal_luaL_argcheck(void* object, int code, uint32_t type, const char* message);
 
-void* hkbLuaBase_hkVector4_check(void* object, int type)
+void* hkbLuaBase_hkVector4_check(void* L, int i)
 {
-    if (hkbLuaBase_hkVector4_isType(object, type))
-        return *hkbInternal_lua_touserdata(object, type);
+    if (hkbLuaBase_hkVector4_isType(L, i))
+        return *hkbInternal_lua_touserdata(L, i);
 
-    if (hkbInternal_lua_isnumber(object, type))
+    if (hkbInternal_lua_isnumber(L, i))
     {
-        float value = hkbInternal_lua_tonumber(object, type);
-        FloatQuad quad;
-        quad.data = _mm_set_ps(value, value, value, value);
-        void* result = hkbLuaBase_hkVector4_push(object, &quad);
-        hkbInternal_lua_replace(object, type);
+        float value = hkbInternal_lua_tonumber(L, i);
+        FloatQuad tmp;
+        tmp.data = _mm_set_ps(value, value, value, value);
+        void* result = hkbLuaBase_hkVector4_push(L, &tmp);
+        hkbInternal_lua_replace(L, i);
         return result;
     }
 
-    hkbInternal_luaL_argcheck(object, 0, type, "Unexpected type found");
+    hkbInternal_luaL_argcheck(L, 0, i, "Unexpected type found");
     if ((S1_hkbLuaBase & 1) == 0)
         S1_hkbLuaBase |= 1;
     return &unreachableCode;
@@ -5315,12 +5315,12 @@ extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 extern uint64_t hkbLuaBase_hkVector4_check(uint64_t, uint64_t);
 
-uint64_t hkbLuaBase_hkVector4_gc(uint64_t argument1)
+uint64_t hkbLuaBase_hkVector4_gc(uint64_t L)
 {
   int64_t check;
   int64_t value2;
 
-  check = hkbLuaBase_hkVector4_check((uint64_t)(argument1), (uint64_t)(1));
+  check = hkbLuaBase_hkVector4_check((uint64_t)(L), (uint64_t)(1));
   if (check != 0) {
     value2 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
     ((Callback3V)(*(uint64_t *)(**(int64_t **)(value2 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value2 + 0x58)), (uint64_t)(check), (uint64_t)(0x10));
@@ -5457,9 +5457,9 @@ int hkbLuaBase::hkVector4___unm(hkbInternal::lua_State* L)
 {
     hkVector4f* v = hkbLuaBase_hkVector4_check(L, 1);
     __m128 signs = _mm_castsi128_ps(_mm_shuffle_epi32(_mm_insert_epi16(_mm_setzero_si128(), 0x8000, 1), 0));
-    hkVector4f result;
-    result.m_quad = _mm_xor_ps(v->m_quad, signs);
-    hkbLuaBase_hkVector4_push(L, result);
+    hkVector4f tmp;
+    tmp.m_quad = _mm_xor_ps(v->m_quad, signs);
+    hkbLuaBase_hkVector4_push(L, tmp);
     return 1;
 }
 }   // namespace ns_hkbLuaBase_hkVector4_unm
@@ -5472,12 +5472,12 @@ struct Context;
 void* hkbLuaBase_hkVector4_check(void*, int);
 void hkbLuaBase_hkVector4_push(void*, Vector4*);
 
-int hkbLuaBase_hkVector4_add(Context* context)
+int hkbLuaBase_hkVector4_add(Context* L)
 {
-    __m128* first = reinterpret_cast<__m128*>(hkbLuaBase_hkVector4_check(context, 2));
-    __m128* second = reinterpret_cast<__m128*>(hkbLuaBase_hkVector4_check(context, 1));
-    __m128 sum = _mm_add_ps(*second, *first);
-    hkbLuaBase_hkVector4_push(context, reinterpret_cast<Vector4*>(&sum));
+    __m128* first = reinterpret_cast<__m128*>(hkbLuaBase_hkVector4_check(L, 2));
+    __m128* second = reinterpret_cast<__m128*>(hkbLuaBase_hkVector4_check(L, 1));
+    __m128 tmp = _mm_add_ps(*second, *first);
+    hkbLuaBase_hkVector4_push(L, reinterpret_cast<Vector4*>(&tmp));
     return 1;
 }
 }   // namespace ns_hkbLuaBase_hkVector4_add
@@ -5494,15 +5494,15 @@ struct Vector4
 void* hkbLuaBase_hkVector4_check(void*, int);
 void hkbLuaBase_hkVector4_push(void* context, Vector4* value);
 
-int hkbLuaBase_hkVector4_sub(void* context)
+int hkbLuaBase_hkVector4_sub(void* L)
 {
-    Vector4* second = reinterpret_cast<Vector4*>(hkbLuaBase_hkVector4_check(context, 2));
-    Vector4* first = reinterpret_cast<Vector4*>(hkbLuaBase_hkVector4_check(context, 1));
+    Vector4* second = reinterpret_cast<Vector4*>(hkbLuaBase_hkVector4_check(L, 2));
+    Vector4* first = reinterpret_cast<Vector4*>(hkbLuaBase_hkVector4_check(L, 1));
 
     __m128 a = _mm_load_ps(&first->x);
     __m128 b = _mm_load_ps(&second->x);
-    __m128 result = _mm_sub_ps(a, b);
-    hkbLuaBase_hkVector4_push(context, reinterpret_cast<Vector4*>(&result));
+    __m128 tmp = _mm_sub_ps(a, b);
+    hkbLuaBase_hkVector4_push(L, reinterpret_cast<Vector4*>(&tmp));
     return 1;
 }
 }   // namespace ns_hkbLuaBase_hkVector4_sub
@@ -5615,10 +5615,10 @@ struct Quaternion {
 void* hkbLuaBase_checkNumArgs(void*,int,const char*);
 Quaternion* hkbLuaBase_hkQuaternion_check(void* self, int count);
 
-int hkbLuaBase_hkQuaternion_setIdentity(void* self)
+int hkbLuaBase_hkQuaternion_setIdentity(void* L)
 {
-    hkbLuaBase_checkNumArgs(self, 1, str_hkQuaternion_setIdentity);
-    Quaternion* result = hkbLuaBase_hkQuaternion_check(self, 1);
+    hkbLuaBase_checkNumArgs(L, 1, str_hkQuaternion_setIdentity);
+    Quaternion* result = hkbLuaBase_hkQuaternion_check(L, 1);
     result->data = g_vectorfConstants_32_m128_f32_0;
     return 0;
 }
@@ -5633,11 +5633,11 @@ extern char str_hkQuaternion_setInverse;
 void* hkbLuaBase_checkNumArgs(void*, int, const char*);
 Quaternion* hkbLuaBase_hkQuaternion_check(void*, int);
 
-int hkbLuaBase_hkQuaternion_setInverse(void* context)
+int hkbLuaBase_hkQuaternion_setInverse(void* L)
 {
-    hkbLuaBase_checkNumArgs(context, 2, &str_hkQuaternion_setInverse);
-    Vector4* src = reinterpret_cast<Vector4*>(reinterpret_cast<void*>(hkbLuaBase_hkQuaternion_check(context, 2)));
-    Vector4* dst = reinterpret_cast<Vector4*>(reinterpret_cast<void*>(hkbLuaBase_hkQuaternion_check(context, 1)));
+    hkbLuaBase_checkNumArgs(L, 2, &str_hkQuaternion_setInverse);
+    Vector4* src = reinterpret_cast<Vector4*>(reinterpret_cast<void*>(hkbLuaBase_hkQuaternion_check(L, 2)));
+    Vector4* dst = reinterpret_cast<Vector4*>(reinterpret_cast<void*>(hkbLuaBase_hkQuaternion_check(L, 1)));
 
     __m128i sign = _mm_setzero_si128();
     sign = _mm_insert_epi16(sign, 0x8000, 1);
@@ -5669,10 +5669,10 @@ class hkbLuaBase
 };
 
 // src: PC_PDB_2019 0x1419fe680
-int hkbLuaBase::hkQuaternion_normalize(hkbInternal::lua_State* state)
+int hkbLuaBase::hkQuaternion_normalize(hkbInternal::lua_State* L)
 {
-    checkNumArgs(state, 1, "hkQuaternion:normalize");
-    hkQuaternion_check(state, 1).normalize();
+    checkNumArgs(L, 1, "hkQuaternion:normalize");
+    hkQuaternion_check(L, 1).normalize();
     return 0;
 }
 }   // namespace ns_hkbLuaBase_hkQuaternion_normalize
@@ -5728,12 +5728,12 @@ class hkbLuaBase
 };
 
 // src: PC_PDB_2019 0x1419fe780
-int hkbLuaBase::hkQuaternion_setMul(hkbInternal::lua_State* state)
+int hkbLuaBase::hkQuaternion_setMul(hkbInternal::lua_State* L)
 {
-    checkNumArgs(state, 3, "hkQuaternion:setMul");
-    const hkQuaternionf& right = hkQuaternion_check(state, 3);
-    const hkQuaternionf& left = hkQuaternion_check(state, 2);
-    hkQuaternionf& output = hkQuaternion_check(state, 1);
+    checkNumArgs(L, 3, "hkQuaternion:setMul");
+    const hkQuaternionf& right = hkQuaternion_check(L, 3);
+    const hkQuaternionf& left = hkQuaternion_check(L, 2);
+    hkQuaternionf& output = hkQuaternion_check(L, 1);
     output.setMul(left, right);
     return 0;
 }
@@ -6040,12 +6040,12 @@ struct Quaternion;
 void* hkbLuaBase_checkNumArgs(void*, int, const char*);
 Quaternion* hkbLuaBase_hkQuaternion_check(void*, int);
 
-int hkbLuaBase_hkQuaternion_setInverseMul(void* context)
+int hkbLuaBase_hkQuaternion_setInverseMul(void* L)
 {
-    hkbLuaBase_checkNumArgs(context, 3, "hkQuaternion:setInverseMul");
-    float* a = reinterpret_cast<float*>(hkbLuaBase_hkQuaternion_check(context, 3));
-    float* b = reinterpret_cast<float*>(hkbLuaBase_hkQuaternion_check(context, 2));
-    float* out = reinterpret_cast<float*>(hkbLuaBase_hkQuaternion_check(context, 1));
+    hkbLuaBase_checkNumArgs(L, 3, "hkQuaternion:setInverseMul");
+    float* a = reinterpret_cast<float*>(hkbLuaBase_hkQuaternion_check(L, 3));
+    float* b = reinterpret_cast<float*>(hkbLuaBase_hkQuaternion_check(L, 2));
+    float* out = reinterpret_cast<float*>(hkbLuaBase_hkQuaternion_check(L, 1));
 
     __m128 t0, t1, va, t2, vb;
     vb = _mm_load_ps(b);
@@ -6094,12 +6094,12 @@ void* hkbLuaBase_hkVector4_check(void*,int);
 Quaternion* hkbLuaBase_hkQuaternion_check(void*,int);
 void hkQuaternionf_setAxisAngle_float(void* a, void* b, float angle);
 
-int hkbLuaBase_hkQuaternion_setAxisAngle(LocalQuaternion* self)
+int hkbLuaBase_hkQuaternion_setAxisAngle(LocalQuaternion* L)
 {
-    hkbLuaBase_checkNumArgs(self, 3, "hkQuaternion:setAxisAngle");
-    float angle = hkbLuaBase_hkReal_check(self, 3);
-    void* axis = hkbLuaBase_hkVector4_check(self, 2);
-    void* out = hkbLuaBase_hkQuaternion_check(self, 1);
+    hkbLuaBase_checkNumArgs(L, 3, "hkQuaternion:setAxisAngle");
+    float angle = hkbLuaBase_hkReal_check(L, 3);
+    void* axis = hkbLuaBase_hkVector4_check(L, 2);
+    void* out = hkbLuaBase_hkQuaternion_check(L, 1);
     hkQuaternionf_setAxisAngle_float(out, axis, angle);
     return 0;
 }
@@ -6112,11 +6112,11 @@ void hkbLuaBase_checkNumArgs(void*, int, const char*);
 void* hkbLuaBase_hkVector4_check(void*, int);
 void* hkbLuaBase_hkQuaternion_check(void*, int);
 
-int hkbLuaBase_hkQuaternion_removeAxisComponent(void* apArg1)
+int hkbLuaBase_hkQuaternion_removeAxisComponent(void* L)
 {
-    hkbLuaBase_checkNumArgs(apArg1, 2, "hkQuaternion:removeAxisComponent");
-    void* result2 = hkbLuaBase_hkVector4_check(apArg1, 2);
-    void* result3 = hkbLuaBase_hkQuaternion_check(apArg1, 1);
+    hkbLuaBase_checkNumArgs(L, 2, "hkQuaternion:removeAxisComponent");
+    void* result2 = hkbLuaBase_hkVector4_check(L, 2);
+    void* result3 = hkbLuaBase_hkQuaternion_check(L, 1);
     hkQuaternionf_removeAxisComponent(result3, result2);
     return 0;
 }
@@ -6133,14 +6133,14 @@ float hkbLuaBase_hkReal_check(LocalQuaternion*,int);
 Quaternion* hkbLuaBase_hkQuaternion_check(void*,int);
 void hkQuaternionf_setSlerp(void* first, void* second, void* third, const __m128* values);
 
-int hkbLuaBase_hkQuaternion_setSlerp(ScriptRegistrar* registrar)
+int hkbLuaBase_hkQuaternion_setSlerp(ScriptRegistrar* L)
 {
-    hkbLuaBase_checkNumArgs(registrar, 4, "hkQuaternion:setSlerp");
-    float scalar = hkbLuaBase_hkReal_check((LocalQuaternion*)registrar, 4);
+    hkbLuaBase_checkNumArgs(L, 4, "hkQuaternion:setSlerp");
+    float scalar = hkbLuaBase_hkReal_check((LocalQuaternion*)L, 4);
     __m128 broadcast = _mm_set1_ps(scalar);
-    void* third = hkbLuaBase_hkQuaternion_check(registrar, 3);
-    void* second = hkbLuaBase_hkQuaternion_check(registrar, 2);
-    void* first = hkbLuaBase_hkQuaternion_check(registrar, 1);
+    void* third = hkbLuaBase_hkQuaternion_check(L, 3);
+    void* second = hkbLuaBase_hkQuaternion_check(L, 2);
+    void* first = hkbLuaBase_hkQuaternion_check(L, 1);
     hkQuaternionf_setSlerp(first, second, third, &broadcast);
     return 0;
 }
@@ -6162,11 +6162,11 @@ void* hkbLuaBase_checkNumArgs(void*, int, const char*);
 float hkbLuaBase_hkReal_check(LocalQuaternion*, int);
 Quaternion* hkbLuaBase_hkQuaternion_check(void*, int);
 
-int hkbLuaBase_hkQuaternion_setReal(void* self)
+int hkbLuaBase_hkQuaternion_setReal(void* L)
 {
-    hkbLuaBase_checkNumArgs(self, 2, "hkQuaternion:setReal");
-    float real = hkbLuaBase_hkReal_check(reinterpret_cast<LocalQuaternion*>(self), 2);
-    QuaternionCopy* quat = reinterpret_cast<QuaternionCopy*>(hkbLuaBase_hkQuaternion_check(self, 1));
+    hkbLuaBase_checkNumArgs(L, 2, "hkQuaternion:setReal");
+    float real = hkbLuaBase_hkReal_check(reinterpret_cast<LocalQuaternion*>(L), 2);
+    QuaternionCopy* quat = reinterpret_cast<QuaternionCopy*>(hkbLuaBase_hkQuaternion_check(L, 1));
     quat->w = real;
     return 0;
 }
@@ -6186,10 +6186,10 @@ void hkbLuaBase_checkNumArgs(void*, int, const char*);
 void hkbLuaBase_hkReal_push(void*, float);
 Object* hkbLuaBase_hkQuaternion_check(void*, int);
 
-int hkbLuaBase_hkQuaternion_getReal(void* apArg1)
+int hkbLuaBase_hkQuaternion_getReal(void* L)
 {
-    hkbLuaBase_checkNumArgs(apArg1, 1, "hkQuaternion:getReal");
-    hkbLuaBase_hkReal_push(apArg1, (hkbLuaBase_hkQuaternion_check(apArg1, 1))->mc);
+    hkbLuaBase_checkNumArgs(L, 1, "hkQuaternion:getReal");
+    hkbLuaBase_hkReal_push(L, (hkbLuaBase_hkQuaternion_check(L, 1))->mc);
     return 1;
 }
 }   // namespace ns_hkbLuaBase_hkQuaternion_getReal
@@ -6314,12 +6314,12 @@ Quaternion* hkbLuaBase_hkQuaternion_check(void*,int);
 int hkQuaternionf_isOk(void* quaternion, float tolerance);
 void hkbLuaBase_bool_push(void* context, bool valid);
 
-int hkbLuaBase_hkQuaternion_isOk(void* context)
+int hkbLuaBase_hkQuaternion_isOk(void* L)
 {
-    hkbLuaBase_checkNumArgs(context, 1, str_hkQuaternion_isOk);
-    void* quaternion = hkbLuaBase_hkQuaternion_check(context, 1);
+    hkbLuaBase_checkNumArgs(L, 1, str_hkQuaternion_isOk);
+    void* quaternion = hkbLuaBase_hkQuaternion_check(L, 1);
     int valid = hkQuaternionf_isOk(quaternion, real_3a83126f);
-    hkbLuaBase_bool_push(context, valid != 0);
+    hkbLuaBase_bool_push(L, valid != 0);
     return 1;
 }
 }   // namespace ns_hkbLuaBase_hkQuaternion_isOk
@@ -6366,18 +6366,18 @@ void* hkbInternal_luaL_getmetatable(void*, const char*);
 void* hkbInternal_lua_setmetatable(void*, unsigned int);
 extern "C" __declspec(dllimport) Object* __stdcall TlsGetValue(int);
 
-void* hkbLuaBase_hkQuaternion_push(void* apArg1, const hkQuaternionf& apArg2)
+void* hkbLuaBase_hkQuaternion_push(void* L, const hkQuaternionf& vv)
 {
-    Object5* result = (Object5*)(hkbInternal_lua_newuserdata(apArg1, 8));
+    Object5* result = (Object5*)(hkbInternal_lua_newuserdata(L, 8));
     Object* result2 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Object4* result3 = result2->m58->vf1(0x10);
     if (result3 != 0)
     {
-        result3->m0 = apArg2.m0;
+        result3->m0 = vv.m0;
     }
     result->m0 = result3;
-    hkbInternal_luaL_getmetatable(apArg1, "Havok.hkQuaternion");
-    hkbInternal_lua_setmetatable(apArg1, 0xfffffffe);
+    hkbInternal_luaL_getmetatable(L, "Havok.hkQuaternion");
+    hkbInternal_lua_setmetatable(L, 0xfffffffe);
     return result->m0;
 }
 }   // namespace ns_hkbLuaBase_hkQuaternion_push
@@ -6459,10 +6459,10 @@ void** hkbInternal_luaL_checkudata(void* object, int typeIndex, const char* type
 void hkbInternal_luaL_argcheck(void* object, uint32_t found, int typeIndex, const char* expectedName);
 
 struct Quaternion;
-Quaternion* hkbLuaBase_hkQuaternion_check(void* object, int typeIndex)
+Quaternion* hkbLuaBase_hkQuaternion_check(void* L, int i)
 {
-    void** slot = hkbInternal_luaL_checkudata(object, typeIndex, str_Havok_hkQuaternion);
-    hkbInternal_luaL_argcheck(object, slot != 0, typeIndex, str_hkQuaternion_expected);
+    void** slot = hkbInternal_luaL_checkudata(L, i, str_Havok_hkQuaternion);
+    hkbInternal_luaL_argcheck(L, slot != 0, i, str_hkQuaternion_expected);
     return *reinterpret_cast<Quaternion**>(slot);
 }
 }   // namespace ns_hkbLuaBase_hkQuaternion_check
@@ -6471,9 +6471,9 @@ Quaternion* hkbLuaBase_hkQuaternion_check(void* object, int typeIndex)
 namespace ns_hkbLuaBase_hkQuaternion_isType {
 void hkbLuaBase_isUserData(void*, void*, const char*);
 
-void hkbLuaBase_hkQuaternion_isType(void* apArg1, void* apArg2)
+void hkbLuaBase_hkQuaternion_isType(void* L, void* i)
 {
-    hkbLuaBase_isUserData(apArg1, apArg2, "Havok.hkQuaternion");
+    hkbLuaBase_isUserData(L, i, "Havok.hkQuaternion");
 }
 }   // namespace ns_hkbLuaBase_hkQuaternion_isType
 
@@ -6484,12 +6484,12 @@ extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 extern uint64_t hkbLuaBase_hkQuaternion_check(uint64_t, uint64_t);
 
-uint64_t hkbLuaBase_hkQuaternion_gc(uint64_t argument1)
+uint64_t hkbLuaBase_hkQuaternion_gc(uint64_t L)
 {
   int64_t check;
   int64_t value2;
 
-  check = hkbLuaBase_hkQuaternion_check((uint64_t)(argument1), (uint64_t)(1));
+  check = hkbLuaBase_hkQuaternion_check((uint64_t)(L), (uint64_t)(1));
   if (check != 0) {
     value2 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
     ((Callback3V)(*(uint64_t *)(**(int64_t **)(value2 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value2 + 0x58)), (uint64_t)(check), (uint64_t)(0x10));
@@ -6799,13 +6799,13 @@ Object* hkbLuaBase_hkVector4_check(void*, int);
 Object3* hkbLuaBase_hkQuaternion_check(void*, int);
 Object2* hkbLuaBase_hkQsTransform_check(void*, int);
 
-int hkbLuaBase_hkQsTransform_set(void* apArg1)
+int hkbLuaBase_hkQsTransform_set(void* L)
 {
-    hkbLuaBase_checkNumArgs(apArg1, 4, "hkQsTransform:set");
-    Object* result2 = (Object*)(hkbLuaBase_hkVector4_check(apArg1, 4));
-    Object3* result3 = (Object3*)(hkbLuaBase_hkQuaternion_check(apArg1, 3));
-    Object* result4 = (Object*)(hkbLuaBase_hkVector4_check(apArg1, 2));
-    Object2* result5 = (Object2*)(hkbLuaBase_hkQsTransform_check(apArg1, 1));
+    hkbLuaBase_checkNumArgs(L, 4, "hkQsTransform:set");
+    Object* result2 = (Object*)(hkbLuaBase_hkVector4_check(L, 4));
+    Object3* result3 = (Object3*)(hkbLuaBase_hkQuaternion_check(L, 3));
+    Object* result4 = (Object*)(hkbLuaBase_hkVector4_check(L, 2));
+    Object2* result5 = (Object2*)(hkbLuaBase_hkQsTransform_check(L, 1));
     result5->m0 = result4->m0;
     result5->m10 = result3->m0;
     result5->m20 = result2->m0;
@@ -6895,10 +6895,10 @@ void hkbLuaBase_checkNumArgs(void*, int, const char*);
 void hkbLuaBase_hkVector4_push(void*, void*);
 Object* hkbLuaBase_hkQsTransform_check(void*, int);
 
-int hkbLuaBase_hkQsTransform_getScale(void* apArg1)
+int hkbLuaBase_hkQsTransform_getScale(void* L)
 {
-    hkbLuaBase_checkNumArgs(apArg1, 1, "hkQsTransform:getScale");
-    hkbLuaBase_hkVector4_push(apArg1, &(hkbLuaBase_hkQsTransform_check(apArg1, 1))->m20);
+    hkbLuaBase_checkNumArgs(L, 1, "hkQsTransform:getScale");
+    hkbLuaBase_hkVector4_push(L, &(hkbLuaBase_hkQsTransform_check(L, 1))->m20);
     return 1;
 }
 }   // namespace ns_hkbLuaBase_hkQsTransform_getScale
@@ -6915,11 +6915,11 @@ void* hkbLuaBase_checkNumArgs(void*, int, const char*);
 void* hkbLuaBase_hkVector4_check(void*, int);
 void* hkbLuaBase_hkQsTransform_check(void* self, int index);
 
-int hkbLuaBase_hkQsTransform_setScale(void* self)
+int hkbLuaBase_hkQsTransform_setScale(void* L)
 {
-    hkbLuaBase_checkNumArgs(self, 2, str_hkQsTransform_setScale);
-    Transform* transform = reinterpret_cast<Transform*>(hkbLuaBase_hkVector4_check(self, 2));
-    void* target = hkbLuaBase_hkQsTransform_check(self, 1);
+    hkbLuaBase_checkNumArgs(L, 2, str_hkQsTransform_setScale);
+    Transform* transform = reinterpret_cast<Transform*>(hkbLuaBase_hkVector4_check(L, 2));
+    void* target = hkbLuaBase_hkQsTransform_check(L, 1);
 
     *reinterpret_cast<__m128*>(reinterpret_cast<char*>(target) + 0x20) =
         *reinterpret_cast<const __m128*>(transform->scale);
@@ -6942,10 +6942,10 @@ void hkbLuaBase_checkNumArgs(void*, int, const char*);
 void hkbLuaBase_hkQuaternion_push(void*, void*);
 Object* hkbLuaBase_hkQsTransform_check(void*, int);
 
-int hkbLuaBase_hkQsTransform_getRotation(void* apArg1)
+int hkbLuaBase_hkQsTransform_getRotation(void* L)
 {
-    hkbLuaBase_checkNumArgs(apArg1, 1, "hkQsTransform:getRotation");
-    hkbLuaBase_hkQuaternion_push(apArg1, &(hkbLuaBase_hkQsTransform_check(apArg1, 1))->m10);
+    hkbLuaBase_checkNumArgs(L, 1, "hkQsTransform:getRotation");
+    hkbLuaBase_hkQuaternion_push(L, &(hkbLuaBase_hkQsTransform_check(L, 1))->m10);
     return 1;
 }
 }   // namespace ns_hkbLuaBase_hkQsTransform_getRotation
@@ -6959,11 +6959,11 @@ void* hkbLuaBase_checkNumArgs(void*,int,const char*);
 Quaternion* hkbLuaBase_hkQuaternion_check(void*,int);
 void* hkbLuaBase_hkQsTransform_check(void* self, int type);
 
-int hkbLuaBase_hkQsTransform_setRotation(void* self)
+int hkbLuaBase_hkQsTransform_setRotation(void* L)
 {
-    hkbLuaBase_checkNumArgs(self, 2, str_hkQsTransform_setRotation);
-    void* rotation = hkbLuaBase_hkQuaternion_check(self, 2);
-    void* target = hkbLuaBase_hkQsTransform_check(self, 1);
+    hkbLuaBase_checkNumArgs(L, 2, str_hkQsTransform_setRotation);
+    void* rotation = hkbLuaBase_hkQuaternion_check(L, 2);
+    void* target = hkbLuaBase_hkQsTransform_check(L, 1);
     __m128 value = *(__m128*)rotation;
     *(__m128*)((char*)target + 0x10) = value;
     return 0;
@@ -6992,13 +6992,13 @@ class hkbLuaBase
 };
 
 // src: PC_PDB_2019 0x1419ffe00
-int hkbLuaBase::hkQsTransform_setInterpolate4(hkbInternal::lua_State* state)
+int hkbLuaBase::hkQsTransform_setInterpolate4(hkbInternal::lua_State* L)
 {
-    checkNumArgs(state, 4, "hkQsTransform:setInterpolate4");
-    const hkSimdFloat32 weight = hkSimdFloat32::convert(_mm_set1_ps(hkbLuaBase_hkReal_check(state, 4)));
-    const hkQsTransformf& end = hkQsTransform_check(state, 3);
-    const hkQsTransformf& start = hkQsTransform_check(state, 2);
-    hkQsTransformf& output = hkQsTransform_check(state, 1);
+    checkNumArgs(L, 4, "hkQsTransform:setInterpolate4");
+    const hkSimdFloat32 weight = hkSimdFloat32::convert(_mm_set1_ps(hkbLuaBase_hkReal_check(L, 4)));
+    const hkQsTransformf& end = hkQsTransform_check(L, 3);
+    const hkQsTransformf& start = hkQsTransform_check(L, 2);
+    hkQsTransformf& output = hkQsTransform_check(L, 1);
     output.setInterpolate4(start, end, weight);
     return 0;
 }
@@ -7433,10 +7433,10 @@ struct Transform {
 void* hkbLuaBase_checkNumArgs(void* self, uint32_t type, const char* name);
 void* hkbLuaBase_hkQsTransform_check(void* self, uint32_t type);
 
-int hkbLuaBase_hkQsTransform_setZero(void* self)
+int hkbLuaBase_hkQsTransform_setZero(void* L)
 {
-    hkbLuaBase_checkNumArgs(self, 1, str_hkQsTransform_setZero);
-    Transform* transform = (Transform*)hkbLuaBase_hkQsTransform_check(self, 1);
+    hkbLuaBase_checkNumArgs(L, 1, str_hkQsTransform_setZero);
+    Transform* transform = (Transform*)hkbLuaBase_hkQsTransform_check(L, 1);
     __m128 zero = _mm_setzero_ps();
     transform->unk00 = zero;
     transform->unk10 = zero;
@@ -7589,10 +7589,10 @@ void** hkbInternal_luaL_checkudata(void* object, int typeIndex, const char* type
 void hkbInternal_luaL_argcheck(void* object, uint32_t found, int typeIndex, const char* expectedName);
 
 struct QsTransform;
-QsTransform* hkbLuaBase_hkQsTransform_check(void* object, int typeIndex)
+QsTransform* hkbLuaBase_hkQsTransform_check(void* L, int i)
 {
-    void** slot = hkbInternal_luaL_checkudata(object, typeIndex, str_Havok_hkQsTransform);
-    hkbInternal_luaL_argcheck(object, slot != 0, typeIndex, str_hkQsTransform_expected);
+    void** slot = hkbInternal_luaL_checkudata(L, i, str_Havok_hkQsTransform);
+    hkbInternal_luaL_argcheck(L, slot != 0, i, str_hkQsTransform_expected);
     return *reinterpret_cast<QsTransform**>(slot);
 }
 }   // namespace ns_hkbLuaBase_hkQsTransform_check
@@ -7601,9 +7601,9 @@ QsTransform* hkbLuaBase_hkQsTransform_check(void* object, int typeIndex)
 namespace ns_hkbLuaBase_hkQsTransform_isType {
 void hkbLuaBase_isUserData(void*, void*, const char*);
 
-void hkbLuaBase_hkQsTransform_isType(void* apArg1, void* apArg2)
+void hkbLuaBase_hkQsTransform_isType(void* L, void* i)
 {
-    hkbLuaBase_isUserData(apArg1, apArg2, "Havok.hkQsTransform");
+    hkbLuaBase_isUserData(L, i, "Havok.hkQsTransform");
 }
 }   // namespace ns_hkbLuaBase_hkQsTransform_isType
 
@@ -7614,12 +7614,12 @@ extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 extern uint64_t hkbLuaBase_hkQsTransform_check(uint64_t, uint64_t);
 
-uint64_t hkbLuaBase_hkQsTransform_gc(uint64_t argument1)
+uint64_t hkbLuaBase_hkQsTransform_gc(uint64_t L)
 {
   int64_t check;
   int64_t value2;
 
-  check = hkbLuaBase_hkQsTransform_check((uint64_t)(argument1), (uint64_t)(1));
+  check = hkbLuaBase_hkQsTransform_check((uint64_t)(L), (uint64_t)(1));
   if (check != 0) {
     value2 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
     ((Callback3V)(*(uint64_t *)(**(int64_t **)(value2 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value2 + 0x58)), (uint64_t)(check), (uint64_t)(0x30));
@@ -7830,13 +7830,13 @@ extern int hkDebugDisplayProcess_m_tag;                    // debug display tag
 int hkbLuaBase::hkDebugDisplay_showPoint(lua_State* L)
 {
     unsigned int color = hkColor_BLACK;
-    __m128 point;
+    __m128 pos;
 
     switch (hkbInternal::lua_gettop(L)) {
     case 2:
         color = (unsigned int)hkbInternal::luaL_checknumber(L, 2);
     case 1:
-        point = reinterpret_cast<const __m128&>(hkVector4_check(L, 1));
+        pos = reinterpret_cast<const __m128&>(hkVector4_check(L, 1));
         break;
     case 4:
         color = (unsigned int)hkbInternal::luaL_checknumber(L, 4);
@@ -7845,7 +7845,7 @@ int hkbLuaBase::hkDebugDisplay_showPoint(lua_State* L)
             float x = hkbInternal::luaL_checknumber(L, 1);
             float y = hkbInternal::luaL_checknumber(L, 2);
             float z = hkbInternal::luaL_checknumber(L, 3);
-            point = _mm_setr_ps(x, y, z, 0.0f);
+            pos = _mm_setr_ps(x, y, z, 0.0f);
         }
         break;
     default:
@@ -7853,7 +7853,7 @@ int hkbLuaBase::hkDebugDisplay_showPoint(lua_State* L)
         break;
     }
 
-    hkSingleton_hkDebugDisplay_s_instance->displayStar(reinterpret_cast<const hkVector4f&>(point), real_40000000, color | 0xff000000, 0, hkDebugDisplayProcess_m_tag);
+    hkSingleton_hkDebugDisplay_s_instance->displayStar(reinterpret_cast<const hkVector4f&>(pos), real_40000000, color | 0xff000000, 0, hkDebugDisplayProcess_m_tag);
     return 1;
 }
 }   // namespace ns_hkbLuaBase_hkDebugDisplay_showPoint
@@ -8362,10 +8362,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkbLineDockingTarget_operator_new(unsigned long long value)
+void hkbLineDockingTarget_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkbLineDockingTarget_operator_new
 
@@ -8392,10 +8392,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkbPlaneDockingTarget_operator_new(unsigned long long value)
+void hkbPlaneDockingTarget_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkbPlaneDockingTarget_operator_new
 
@@ -8420,14 +8420,14 @@ struct Allocator
     virtual void unk10(void* object, uint32_t size);
 };
 
-void hkQsTransformf_operator_delete(void* object)
+void hkQsTransformf_operator_delete(void* p)
 {
-    if (object != nullptr)
+    if (p != nullptr)
     {
         void* tls = TlsGetValue(hkMemoryRouter_s_memoryRouter);
         ThreadData* threadData = (ThreadData*)tls;
         Allocator* allocator = (Allocator*)threadData->unk58;
-        allocator->unk10(object, 0x30);
+        allocator->unk10(p, 0x30);
     }
 }
 }   // namespace ns_hkQsTransformf_operator_delete

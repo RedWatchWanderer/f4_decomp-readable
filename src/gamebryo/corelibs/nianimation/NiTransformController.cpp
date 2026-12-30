@@ -42,7 +42,7 @@ struct Obj {
 
 // Allocates a property under guarded TLS mode and attaches it to the target object.
 // src: RTTI
-void* CreateGuardedProperty(void* self, void* arg) {
+void* CreateGuardedProperty(void* self, void* kCloning) {
     Tls guard(0x74);
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -54,7 +54,7 @@ void* CreateGuardedProperty(void* self, void* arg) {
     } else {
         obj = 0;
     }
-    NiSingleInterpController_CopyMembers(self, obj, arg);
+    NiSingleInterpController_CopyMembers(self, obj, kCloning);
     return obj;
 }
 }   // namespace ns_NiTransformController_CreateClone
@@ -353,9 +353,9 @@ void MemoryManager_UpdateInitState(void*, void*);
 unsigned int NiBlendAccumTransformInterpolator_ctor_bool(unsigned __int64, unsigned int, float, unsigned int);
 unsigned int NiBlendTransformInterpolator_ctor_bool(unsigned __int64, unsigned int, float, unsigned int);
 
-unsigned int NiTransformController_CreateBlendInterpolator(void*, void*, bool auiArg2, bool auiArg3, float afArg4, unsigned char auiArg5)
+unsigned int NiTransformController_CreateBlendInterpolator(void*, void*, bool bManagerControlled, bool bAccumulateAnimations, float fWeightThreshold, unsigned char ucArraySize)
 {
-	if ((unsigned char)auiArg3)
+	if ((unsigned char)bAccumulateAnimations)
 	{
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
@@ -366,7 +366,7 @@ unsigned int NiTransformController_CreateBlendInterpolator(void*, void*, bool au
 	{
 	return 0;
 	}
-	return NiBlendAccumTransformInterpolator_ctor_bool(r1, (unsigned char)((unsigned char)auiArg2), afArg4, (unsigned char)auiArg5);
+	return NiBlendAccumTransformInterpolator_ctor_bool(r1, (unsigned char)((unsigned char)bManagerControlled), fWeightThreshold, (unsigned char)ucArraySize);
 
 	}
 	if (MemoryManager_Instance_uiinitFence != 2)
@@ -376,7 +376,7 @@ unsigned int NiTransformController_CreateBlendInterpolator(void*, void*, bool au
 	unsigned __int64 r4 = (unsigned __int64)MemoryManager_Instance_cbuffer.Allocate(0x48, 0, false);
 	if (r4)
 	{
-	return NiBlendTransformInterpolator_ctor_bool(r4, (unsigned char)((unsigned char)auiArg2), afArg4, (unsigned char)auiArg5);
+	return NiBlendTransformInterpolator_ctor_bool(r4, (unsigned char)((unsigned char)bManagerControlled), fWeightThreshold, (unsigned char)ucArraySize);
 
 	}
 	return 0;
@@ -415,11 +415,11 @@ public:
     bool InterpTargetIsCorrectType(NiObjectNET* target) const;
 };
 
-bool NiTransformController::InterpTargetIsCorrectType(NiObjectNET* target) const
+bool NiTransformController::InterpTargetIsCorrectType(NiObjectNET* pkTarget) const
 {
-    if (target)
+    if (pkTarget)
     {
-        for (const NiRTTI* rtti = target->GetRTTI(); rtti; rtti = rtti->baseRTTI)
+        for (const NiRTTI* rtti = pkTarget->GetRTTI(); rtti; rtti = rtti->baseRTTI)
         {
             if (rtti == &NiAVObject_ms_RTTI)
                 return true;
@@ -438,9 +438,9 @@ struct NiTransformController {
     void NiTransformController_InterpolatorIsCorrectType(NiInterpolator* a_object);
 };
 
-void NiTransformController::NiTransformController_InterpolatorIsCorrectType(NiInterpolator* a_object)
+void NiTransformController::NiTransformController_InterpolatorIsCorrectType(NiInterpolator* pkInterpolator)
 {
-    a_object->IsTransformValueSupported();
+    pkInterpolator->IsTransformValueSupported();
 }
 }   // namespace ns_NiTransformController_InterpolatorIsCorrectType
 

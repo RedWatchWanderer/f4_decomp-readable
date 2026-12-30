@@ -55,17 +55,17 @@ struct ObstacleList {
     }
 };
 extern float fMinMoveSpeedSqrS_MovementPlannerArbiter;
-bool MovementPlannerArbiter_CheckVelocityAgainstMovingSpheres(const ObstacleList& obstacles, const NiPoint3& position,
-                   const NiPoint3& velocity, bool movingOnly, float& time) {
+bool MovementPlannerArbiter_CheckVelocityAgainstMovingSpheres(const ObstacleList& obstacles, const NiPoint3& arLocation,
+                   const NiPoint3& arVelocity, bool abMovingOnly, float& arfInOutMinTOI) {
     float earliest = FLT_MAX;
     bool clear = true;
     for (ObstacleIterator it = obstacles.begin(), end = obstacles.end(); it.item != end.item; it.advance()) {
-        MovingObstacle obstacle = *it.item;
-        float entry = FLT_MAX, exit = FLT_MAX;
-        if ((!movingOnly || obstacle.velocity.squaredLength() >= fMinMoveSpeedSqrS_MovementPlannerArbiter) &&
-            !obstacle.VelocityObstacle_ObstacleMovingSphere_CheckVelocity(position, velocity, entry, exit)) {
+        MovingObstacle robstacleMovingSphereIteratorC = *it.item;
+        float entry = FLT_MAX, ftoe = FLT_MAX;
+        if ((!abMovingOnly || robstacleMovingSphereIteratorC.velocity.squaredLength() >= fMinMoveSpeedSqrS_MovementPlannerArbiter) &&
+            !robstacleMovingSphereIteratorC.VelocityObstacle_ObstacleMovingSphere_CheckVelocity(arLocation, arVelocity, entry, ftoe)) {
             if (entry <= 0.0f) {
-                if ((obstacle.velocity + velocity).dot(obstacle.position - position) > 0.0f) {
+                if ((robstacleMovingSphereIteratorC.velocity + arVelocity).dot(robstacleMovingSphereIteratorC.position - arLocation) > 0.0f) {
                     clear = false;
                     earliest = 0.0f;
                 }
@@ -75,11 +75,11 @@ bool MovementPlannerArbiter_CheckVelocityAgainstMovingSpheres(const ObstacleList
             }
         }
         if (earliest <= 0.0f) {
-            obstacle.VelocityObstacle_ObstacleMovingSphere_dtor();
+            robstacleMovingSphereIteratorC.VelocityObstacle_ObstacleMovingSphere_dtor();
             break;
         }
-        obstacle.VelocityObstacle_ObstacleMovingSphere_dtor();
+        robstacleMovingSphereIteratorC.VelocityObstacle_ObstacleMovingSphere_dtor();
     }
-    if (!clear) time = earliest;
+    if (!clear) arfInOutMinTOI = earliest;
     return clear;
 }

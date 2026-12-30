@@ -176,17 +176,17 @@ public:
 };
 
 // src: PC_PDB_2019 0x1409ce860
-void PowerArmor::SwitchFromPowerArmorFurnitureLoaded(Actor& actor, PROCESS_TYPE processType) {
+void PowerArmor::SwitchFromPowerArmorFurnitureLoaded(Actor& actor, PROCESS_TYPE aProcessTypeOverride) {
     ObjectRefHandle furnitureHandle;
     if (actor.extraList->GetPowerArmorHandle(furnitureHandle)) {
         ScopedThreadContext context(0x65);
-        PROCESS_TYPE type = processType;
+        PROCESS_TYPE type = aProcessTypeOverride;
         if (type == 4) {
             type = Actor_GetProcessLevel(actor);
         }
-        NiPointer<TESObjectREFR> furniturePtr;
-        BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(furnitureHandle, furniturePtr);
-        TESObjectREFR* furniture = furniturePtr;
+        NiPointer<TESObjectREFR> sparmorFurniture;
+        BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(furnitureHandle, sparmorFurniture);
+        TESObjectREFR* furniture = sparmorFurniture;
         if (furniture) {
             ExtraAnimGraphPreload* preload = static_cast<ExtraAnimGraphPreload*>(actor.extraList->GetByType(0xce));
             if (preload && !preload->IsFinishedLoading()) {
@@ -208,9 +208,9 @@ void PowerArmor::SwitchFromPowerArmorFurnitureLoaded(Actor& actor, PROCESS_TYPE 
                 }
             }
             if (&actor == TESObjectREFR_pPlayerRefr) {
-                NiPointer<Actor> cameraTarget;
-                PlayerCamera::GetSingleton()->GetCameraTarget(cameraTarget);
-                if (cameraTarget == &actor) {
+                NiPointer<Actor> spcameraTarget;
+                PlayerCamera::GetSingleton()->GetCameraTarget(spcameraTarget);
+                if (spcameraTarget == &actor) {
                     actor.extraList->SetPowerArmorCollisionGroup(PlayerCamera::SetReferenceCollisionGroupToCamera(*furniture));
                     PlayerCamera::GetSingleton()->StartFurnitureMode(furniture);
                     ExitPowerArmor::NotifyOfExitPowerArmor();

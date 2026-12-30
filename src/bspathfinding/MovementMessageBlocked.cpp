@@ -105,11 +105,11 @@ extern void* AutoRegisterFactory_vftable_MovementMessageBlocked[];
 extern void* AutoRegisterCreator_vftable_MovementMessageBlocked[];
 
 // Constructor: registers this creator with the factory manager under the given id, then installs the final vtable.
-AutoRegisterCreator_ctor_MovementMessageBlocked_Registrar* AutoRegisterCreator_ctor_MovementMessageBlocked(AutoRegisterCreator_ctor_MovementMessageBlocked_Registrar* self, uint64_t id)
+AutoRegisterCreator_ctor_MovementMessageBlocked_Registrar* AutoRegisterCreator_ctor_MovementMessageBlocked(AutoRegisterCreator_ctor_MovementMessageBlocked_Registrar* self, uint64_t arIdentifier)
 {
     AutoRegisterCreator_ctor_MovementMessageBlocked_Registrar* creator = self;
     self->vtable = AutoRegisterFactory_vftable_MovementMessageBlocked;
-    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_MovementMessageActorCollision_2(BSTSingletonImplicit_QInstance_MovementMessage()->factories, id, &creator);
+    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_MovementMessageActorCollision_2(BSTSingletonImplicit_QInstance_MovementMessage()->factories, arIdentifier, &creator);
     self->vtable = AutoRegisterCreator_vftable_MovementMessageBlocked;
     return self;
 }
@@ -188,19 +188,19 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_MovementMessa
 void BSTScatterTableBase_Rehash_MovementMessage(FactoryManager* manager);
 
 // Registers the factory with the factory manager, retrying until the registration is accepted.
-Factory* AutoRegisterPathing_ctor_MovementMessageBlocked(Factory* factory, uint32_t id)
+Factory* AutoRegisterPathing_ctor_MovementMessageBlocked(Factory* factory, uint32_t aiIdentifier)
 {
     bool inserted;
     uint32_t hash;
     Factory* owner;
 
     owner = factory;
-    uint32_t key = id;
+    uint32_t key = aiIdentifier;
     factory->vtable = &AutoRegisterFactory_vftable_MovementMessageBlocked;
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_MovementMessage()->manager;
     BSCRC32_GenerateCRC_2(&hash, key, 0);
     uint32_t bucket = hash;
-    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_MovementMessage_MovementMessageActorCollision(manager, manager->registry, bucket, &id, &owner, &inserted)) {
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_MovementMessage_MovementMessageActorCollision(manager, manager->registry, bucket, &aiIdentifier, &owner, &inserted)) {
         BSTScatterTableBase_Rehash_MovementMessage(manager);
     }
     factory->vtable = &AutoRegisterPathing_vftable_MovementMessageBlocked;

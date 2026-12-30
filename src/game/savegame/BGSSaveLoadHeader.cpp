@@ -17,10 +17,10 @@ namespace ns_BGSSaveLoadHeader_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSSaveLoadHeader_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
+bool BGSSaveLoadHeader_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_BGSSaveLoadHeader_lambda_3917b636_operator_call
@@ -32,10 +32,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSSaveLoadHeader_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool BGSSaveLoadHeader_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -149,63 +149,63 @@ struct BGSSaveLoadFileEntry {
     bool bCorrupt;       // 0x65
 };
 
-void BGSSaveLoadHeader_LoadHeaderData(SaveLoader* loader, BGSSaveLoadFileEntry& record)
+void BGSSaveLoadHeader_LoadHeaderData(SaveLoader* apFile, BGSSaveLoadFileEntry& arFileEntry)
 {
     AllocationContextScope scope;
     scope.Enter(0x58);
-    BGSSaveLoadFile_SeekSet(loader, 0);
-    char header[260] = "";
-    BGSSaveLoadFile_Read(loader, header, static_cast<uint32_t>(strlen(pSaveGameHeaderString)));
-    if (strcmp(header, pSaveGameHeaderString) != 0) {
-        record.bCorrupt = true;
+    BGSSaveLoadFile_SeekSet(apFile, 0);
+    char ptempString[260] = "";
+    BGSSaveLoadFile_Read(apFile, ptempString, static_cast<uint32_t>(strlen(pSaveGameHeaderString)));
+    if (strcmp(ptempString, pSaveGameHeaderString) != 0) {
+        arFileEntry.bCorrupt = true;
     } else {
-        RecordReader reader;
-        BGSLoadGameBuffer_ctor(&reader);
-        BGSLoadGameBuffer_Load(&reader, loader);
-        int32_t version;
-        reader.Read(version);
-        record.iVersion = version;
-        if (version >= 11) {
-            int32_t unk34 = 0;
-            reader.Read(unk34);
-            record.uiSaveGameNumber = unk34;
-            BGSSaveLoadFileEntry_SetPlayerName(&record, BGSLoadGameBuffer_LoadStringA_char(&reader, 0));
-            int32_t unk38 = 0;
-            reader.Read(unk38);
-            record.iPlayerLevel = unk38;
-            BGSSaveLoadFileEntry_SetLocation(&record, BGSLoadGameBuffer_LoadStringA_char(&reader, 0));
-            BGSSaveLoadFileEntry_SetPlayTime(&record, BGSLoadGameBuffer_LoadStringA_char(&reader, 0));
-            NamedForm* form = static_cast<NamedForm*>(TESForm_GetFormByEditorID_char(BGSLoadGameBuffer_LoadStringA_char(&reader, header)));
+        RecordReader loadBuffer;
+        BGSLoadGameBuffer_ctor(&loadBuffer);
+        BGSLoadGameBuffer_Load(&loadBuffer, apFile);
+        int32_t iversion;
+        loadBuffer.Read(iversion);
+        arFileEntry.iVersion = iversion;
+        if (iversion >= 11) {
+            int32_t isaveGameNumber = 0;
+            loadBuffer.Read(isaveGameNumber);
+            arFileEntry.uiSaveGameNumber = isaveGameNumber;
+            BGSSaveLoadFileEntry_SetPlayerName(&arFileEntry, BGSLoadGameBuffer_LoadStringA_char(&loadBuffer, 0));
+            int32_t iplayerLevel = 0;
+            loadBuffer.Read(iplayerLevel);
+            arFileEntry.iPlayerLevel = iplayerLevel;
+            BGSSaveLoadFileEntry_SetLocation(&arFileEntry, BGSLoadGameBuffer_LoadStringA_char(&loadBuffer, 0));
+            BGSSaveLoadFileEntry_SetPlayTime(&arFileEntry, BGSLoadGameBuffer_LoadStringA_char(&loadBuffer, 0));
+            NamedForm* form = static_cast<NamedForm*>(TESForm_GetFormByEditorID_char(BGSLoadGameBuffer_LoadStringA_char(&loadBuffer, ptempString)));
             if (form) {
                 const char* name = form->name.GetName();
                 size_t length = strlen(name);
                 char* copy = operator_new_array(length + 1);
                 strcpy_s(copy, length + 1, name);
-                BGSSaveLoadFileEntry_SetRaceName(&record, copy);
+                BGSSaveLoadFileEntry_SetRaceName(&arFileEntry, copy);
             }
-            int16_t unused = 0;
-            reader.Read(unused);
-            float offsetX = 0.0f;
-            float offsetY = 0.0f;
-            reader.Read(offsetX);
-            reader.Read(offsetY);
-            record.offset.x = offsetX;
-            record.offset.y = offsetY;
-            int32_t first;
-            reader.Read(first);
-            int32_t second;
-            reader.Read(second);
-            BGSSaveLoadFileEntry_SetSaveTime(&record, first, second);
-            StoredPair pair;
-            pair.first = BSTPoint2_unsigned_int_BSTPointDefaultOps_unsigned_int_ZERO.first;
-            pair.second = BSTPoint2_unsigned_int_BSTPointDefaultOps_unsigned_int_ZERO.second;
-            reader.Read(pair.first);
-            reader.Read(pair.second);
-            record.iScreenshotWidth = pair.first;
-            record.iScreenshotHeight = pair.second;
-            record.iScreenshotOffset = BGSSaveLoadFile_GetFilePosition(loader);
+            int16_t isex = 0;
+            loadBuffer.Read(isex);
+            float fprogress = 0.0f;
+            float fthreshold = 0.0f;
+            loadBuffer.Read(fprogress);
+            loadBuffer.Read(fthreshold);
+            arFileEntry.offset.x = fprogress;
+            arFileEntry.offset.y = fthreshold;
+            int32_t uilowTime;
+            loadBuffer.Read(uilowTime);
+            int32_t uihighTime;
+            loadBuffer.Read(uihighTime);
+            BGSSaveLoadFileEntry_SetSaveTime(&arFileEntry, uilowTime, uihighTime);
+            StoredPair screenShotDims;
+            screenShotDims.first = BSTPoint2_unsigned_int_BSTPointDefaultOps_unsigned_int_ZERO.first;
+            screenShotDims.second = BSTPoint2_unsigned_int_BSTPointDefaultOps_unsigned_int_ZERO.second;
+            loadBuffer.Read(screenShotDims.first);
+            loadBuffer.Read(screenShotDims.second);
+            arFileEntry.iScreenshotWidth = screenShotDims.first;
+            arFileEntry.iScreenshotHeight = screenShotDims.second;
+            arFileEntry.iScreenshotOffset = BGSSaveLoadFile_GetFilePosition(apFile);
         }
-        BGSLoadGameBuffer_dtor(&reader);
+        BGSLoadGameBuffer_dtor(&loadBuffer);
     }
     scope.Leave();
 }
@@ -268,22 +268,22 @@ NiTexture* NiTexture_CreateEmpty(const FixedString* name, uint32_t flags, uint32
 void* BSGraphics_Renderer_CreateTextureFromBuffer(RendererTextures* textures, uint32_t width, uint32_t height, const void* pixels, bool a, bool b, uint32_t format, uint32_t usage, bool c);
 
 // Reads one level of an image into scrap memory and wraps it in a new renderer texture.
-void BGSSaveLoadHeader_LoadScreenshot(TexturePointer* out, ImageReader* reader, uint32_t level, uint32_t width, uint32_t height, int alternate, uint32_t format)
+void BGSSaveLoadHeader_LoadScreenshot(TexturePointer* out, ImageReader* apFile, uint32_t aiOffset, uint32_t aiWidth, uint32_t aiHeight, int type, uint32_t aeUsage)
 {
-    BGSSaveLoadFile_SeekSet(reader, level);
+    BGSSaveLoadFile_SeekSet(apFile, aiOffset);
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    uint32_t size = width * height * 4;
+    uint32_t size = aiWidth * aiHeight * 4;
     void* pixels = ScrapHeap_Allocate(MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer), size, 8);
-    BGSSaveLoadFile_Read(reader, pixels, size);
+    BGSSaveLoadFile_Read(apFile, pixels, size);
     NiTexture* texture;
     {
         // The texture's name string only lives for the create call.
         FixedString name;
-        texture = NiTexture_CreateEmpty(BSFixedString_ctor_char(&name, alternate == 0 ? sSaveGameScreenshotName_uValue_str : sSaveGameFaceScreenshotName_uValue_str), 0, 0);
+        texture = NiTexture_CreateEmpty(BSFixedString_ctor_char(&name, type == 0 ? sSaveGameScreenshotName_uValue_str : sSaveGameFaceScreenshotName_uValue_str), 0, 0);
         BSFixedString_dtor(&name);
     }
-    texture->pRendererTexture = BSGraphics_Renderer_CreateTextureFromBuffer(&BSGraphics_gRenderer, width, height, pixels, false, false, format, 0x1c, false);
+    texture->pRendererTexture = BSGraphics_Renderer_CreateTextureFromBuffer(&BSGraphics_gRenderer, aiWidth, aiHeight, pixels, false, false, aeUsage, 0x1c, false);
     *out = texture;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -310,10 +310,10 @@ namespace ns_BGSSaveLoadHeader_lambda_3c80042a_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSSaveLoadHeader_lambda_3c80042a_operator_call(unsigned int* apValue, void** appObject)
+bool BGSSaveLoadHeader_lambda_3c80042a_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_BGSSaveLoadHeader_lambda_3c80042a_operator_call
@@ -323,10 +323,10 @@ namespace ns_BGSSaveLoadHeader_lambda_656f2fe7_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSSaveLoadHeader_lambda_656f2fe7_operator_call(unsigned int* apValue, void** appObject)
+bool BGSSaveLoadHeader_lambda_656f2fe7_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_BGSSaveLoadHeader_lambda_656f2fe7_operator_call
@@ -337,9 +337,9 @@ namespace ns_BGSSaveLoadHeader_lambda_c8fe3bdd_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool BGSSaveLoadHeader_lambda_c8fe3bdd_operator_call(void*, void** handle)
+bool BGSSaveLoadHeader_lambda_c8fe3bdd_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSSaveLoadHeader_lambda_c8fe3bdd_operator_call
@@ -349,9 +349,9 @@ namespace ns_BGSSaveLoadHeader_lambda_c8fe3bdd_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool BGSSaveLoadHeader_lambda_c8fe3bdd_helper_func_cdecl(void* apArg)
+bool BGSSaveLoadHeader_lambda_c8fe3bdd_helper_func_cdecl(void* aHandle)
 {
-	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, apArg);
+	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
 	return true;
 }
 }   // namespace ns_BGSSaveLoadHeader_lambda_c8fe3bdd_helper_func_cdecl
@@ -363,10 +363,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSSaveLoadHeader_lambda_bd60cc0f_operator_call(void* context, ManagedObject* const& object)
+bool BGSSaveLoadHeader_lambda_bd60cc0f_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -383,10 +383,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSSaveLoadHeader_lambda_bd60cc0f_helper_func_cdecl(ManagedObject* const& object)
+bool BGSSaveLoadHeader_lambda_bd60cc0f_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);

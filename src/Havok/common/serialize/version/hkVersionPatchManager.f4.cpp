@@ -236,20 +236,20 @@ class hkDefaultClassWrapper : public hkVersionPatchManager::ClassWrapper
 hkResult applyPatchesFinally(hkDataWorld& world, hkArray<const hkVersionPatchManager::PatchInfo*>& patchInfos);
 
 // src: PC_PDB_2019 0x1417f5030
-hkResult hkVersionPatchManager::applyPatches(hkDataWorld& world, ClassWrapper* wrapper) const
+hkResult hkVersionPatchManager::applyPatches(hkDataWorld& worldToUpdate, ClassWrapper* classWrapper) const
 {
-	hkDefaultClassWrapper defaultWrapper;
-	if( wrapper == 0 )
+	hkDefaultClassWrapper defWrapper;
+	if( classWrapper == 0 )
 	{
-		wrapper = &defaultWrapper;
+		classWrapper = &defWrapper;
 	}
 	hkArray<const PatchInfo*> patchInfos;
 	hkResult res;
 	hkCriticalSectionLock lock(&m_section);
-	res = preparePatches(world, wrapper, patchInfos);
+	res = preparePatches(worldToUpdate, classWrapper, patchInfos);
 	if( res == HK_SUCCESS )
 	{
-		res = applyPatchesFinally(world, patchInfos);
+		res = applyPatchesFinally(worldToUpdate, patchInfos);
 	}
 	return res;
 }

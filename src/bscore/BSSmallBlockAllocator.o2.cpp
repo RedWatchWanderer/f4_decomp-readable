@@ -66,11 +66,11 @@ static size_t pageBytes(unsigned size) {
                    ~(sizeof(MegaBlockPage) - 1);
 }
 // src: RTTI identifies the allocator initialized here.
-BSSmallBlockAllocator::BSSmallBlockAllocator(unsigned capacityBytes,
-                                             unsigned initial) {
+BSSmallBlockAllocator::BSSmallBlockAllocator(unsigned auiReserve,
+                                             unsigned auiPrecommit) {
 
   InitializeCriticalSection(&lock);
-  capacity = capacityBytes;
+  capacity = auiReserve;
   base = 0;
   nextPage = 0;
   committedEnd = 0;
@@ -78,7 +78,7 @@ BSSmallBlockAllocator::BSSmallBlockAllocator(unsigned capacityBytes,
   current = 0;
   freeCount = 0;
   enabled = true;
-  size_t reserve = pageBytes(capacityBytes), commit = pageBytes(initial);
+  size_t reserve = pageBytes(auiReserve), commit = pageBytes(auiPrecommit);
   base = static_cast<MegaBlockPage *>(
       VirtualAlloc(0, reserve, MEM_RESERVE, PAGE_READWRITE));
   if (base && VirtualAlloc(base, commit, MEM_COMMIT, PAGE_READWRITE)) {

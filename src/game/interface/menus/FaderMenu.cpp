@@ -388,13 +388,13 @@ struct RefCounted {
     volatile long refCount;
 };
 
-extern "C" void FaderMenu_FadeCallbackAccessor_Set(RefCounted** self, RefCounted** other)
+extern "C" void FaderMenu_FadeCallbackAccessor_Set(RefCounted** self, RefCounted** arCallback)
 {
     RefCounted* old = *self;
     if (old != nullptr) {
         old->FUN_0008();
     }
-    RefCounted* src = *other;
+    RefCounted* src = *arCallback;
     RefCounted* cur = *self;
     if (src != cur) {
         if (src != nullptr) {
@@ -415,10 +415,10 @@ namespace ns_FaderMenu_lambda_15a60b39_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool FaderMenu_lambda_15a60b39_operator_call(unsigned int* apValue, void** appObject)
+bool FaderMenu_lambda_15a60b39_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_FaderMenu_lambda_15a60b39_operator_call
@@ -428,10 +428,10 @@ namespace ns_FaderMenu_lambda_a305c010_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool FaderMenu_lambda_a305c010_operator_call(unsigned int* apValue, void** appObject)
+bool FaderMenu_lambda_a305c010_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_FaderMenu_lambda_a305c010_operator_call
@@ -449,10 +449,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool FaderMenu_lambda_9b56ccc8_operator_call(void* context, Entry** item)
+bool FaderMenu_lambda_9b56ccc8_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -487,9 +487,9 @@ namespace ns_FaderMenu_lambda_1f88eee2_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool FaderMenu_lambda_1f88eee2_operator_call(void*, void** handle)
+bool FaderMenu_lambda_1f88eee2_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_FaderMenu_lambda_1f88eee2_operator_call
@@ -502,9 +502,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* registry, void* item);
 
 // Registers the caller's object with the engine-wide registry and reports success.
-bool FaderMenu_lambda_1f88eee2_helper_func_cdecl(void* item)
+bool FaderMenu_lambda_1f88eee2_helper_func_cdecl(void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_FaderMenu_lambda_1f88eee2_helper_func_cdecl
@@ -529,7 +529,7 @@ Manager* BSTGlobalEvent_EventSource_FaderMenuDisplayState_ctor(void* storage, vo
 void BSTEventSource_FaderMenuDisplayState_Notify(void* items, void* item);
 
 // Add `item` to the manager, creating the manager on first use.
-void BSTGlobalEvent_Notify_FaderMenuDisplayState(void* item)
+void BSTGlobalEvent_Notify_FaderMenuDisplayState(void* arEvent)
 {
     Manager* manager = BSTSingletonSDMBase_pinstanceS_EventSource_FaderMenuDisplayState;
     if (manager == NULL)
@@ -537,7 +537,7 @@ void BSTGlobalEvent_Notify_FaderMenuDisplayState(void* item)
         manager = BSTGlobalEvent_EventSource_FaderMenuDisplayState_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_FaderMenuDisplayState, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->data);
         BSTSingletonSDMBase_pinstanceS_EventSource_FaderMenuDisplayState = manager;
     }
-    BSTEventSource_FaderMenuDisplayState_Notify(manager->items, item);
+    BSTEventSource_FaderMenuDisplayState_Notify(manager->items, arEvent);
 }
 }   // namespace ns_BSTGlobalEvent_Notify_FaderMenuDisplayState
 
@@ -590,12 +590,12 @@ void TMenuFactory_FaderMenu_g_pFaderMenuNameA_CreateMenu();
 void* UI_ctor(void*);
 void UI_RegisterMenu(void*, void*, void (*)(), void*);
 
-void* TMenuFactory_FaderMenu_g_pFaderMenuNameA_ctor(void* object, void* object2)
+void* TMenuFactory_FaderMenu_g_pFaderMenuNameA_ctor(void* object, void* apfStaticUpdate)
 {
     if (BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer == 0) {
         BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer = UI_ctor(BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
     }
-    UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, g_pFaderMenuNameA, TMenuFactory_FaderMenu_g_pFaderMenuNameA_CreateMenu, object2);
+    UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, g_pFaderMenuNameA, TMenuFactory_FaderMenu_g_pFaderMenuNameA_CreateMenu, apfStaticUpdate);
     return object;
 }
 }   // namespace ns_TMenuFactory_FaderMenu_g_pFaderMenuNameA_ctor
@@ -684,9 +684,9 @@ struct SmartPointer {
 };
 
 // operator=: take a reference to the other pointer's object and release the old one.
-SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_FaderMenu(const SmartPointer& other)
+SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_FaderMenu(const SmartPointer& aRhs)
 {
-    RefCounted* newObject = other.object;
+    RefCounted* newObject = aRhs.object;
     RefCounted* oldObject = object;
     if (newObject != oldObject)
     {
@@ -712,14 +712,14 @@ struct RefCounted
 	long iRefCount;
 };
 
-RefCounted** BSTSmartPointer_operator_assign_FaderMenu_2(RefCounted** apThis, RefCounted* apObject)
+RefCounted** BSTSmartPointer_operator_assign_FaderMenu_2(RefCounted** apThis, RefCounted* apRhs)
 {
 	RefCounted* pOld = *apThis;
-	if (apObject != pOld)
+	if (apRhs != pOld)
 	{
-		if (apObject)
-			_InterlockedIncrement(&apObject->iRefCount);
-		*apThis = apObject;
+		if (apRhs)
+			_InterlockedIncrement(&apRhs->iRefCount);
+		*apThis = apRhs;
 		if (pOld && !_InterlockedDecrement(&pOld->iRefCount))
 			pOld->Dtor(1);
 	}
@@ -988,7 +988,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_FaderMenuDisplayState_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_FaderMenuDisplayState_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -1002,7 +1002,7 @@ void Unknown::BSTEventSource_FaderMenuDisplayState_Notify(const UnknownEvent* ev
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -1074,16 +1074,16 @@ struct RegistrationLists
 };
 
 // Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_BSTValueRequestEvent_FaderMenuDisplayState_RegisterSink(RegistrationLists* lists, void* item)
+void BSTEventSource_BSTValueRequestEvent_FaderMenuDisplayState_RegisterSink(RegistrationLists* lists, void* pSink)
 {
-	if (!item)
+	if (!pSink)
 		return;
 	BSSpinLock_Lock(&lists->lock, 0);
 	if (lists->useActive > 0)
-		lists->active.AddUnique(item);
+		lists->active.AddUnique(pSink);
 	else
-		lists->inactive.AddUnique(item);
-	uint32_t index = lists->pending.Find(item);
+		lists->inactive.AddUnique(pSink);
+	uint32_t index = lists->pending.Find(pSink);
 	if (index != 0xFFFFFFFF)
 		lists->pending.RemoveAt(index);
 	uint32_t count = lists->lock.lockCount;
@@ -1162,12 +1162,12 @@ struct Viewport
 bool BSTOptional_NiColorA_SetValueIfDifferent(OptionalRectangle* current, const NiColorA& bounds);
 void BSTValueEventSource_FaderMenuDisplayState_BroadcastEvent(Viewport* viewport);
 
-bool Viewport::BSTValueEventSource_FaderMenuDisplayState_SetValueIfDifferent(const NiColorA& bounds)
+bool Viewport::BSTValueEventSource_FaderMenuDisplayState_SetValueIfDifferent(const NiColorA& arValue)
 {
     UpdateAccess access;
     access.Enter(lock);
 
-    const bool changed = BSTOptional_NiColorA_SetValueIfDifferent(&rectangle, bounds);
+    const bool changed = BSTOptional_NiColorA_SetValueIfDifferent(&rectangle, arValue);
     if (changed)
         BSTValueEventSource_FaderMenuDisplayState_BroadcastEvent(this);
 
@@ -1198,9 +1198,9 @@ struct ObjectLists {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 void BSTArray_RemoveFast_BSTValueRequestEvent_FaderMenuDisplayState(ListedObjectArray* array, uint32_t index, uint32_t count);
 
-void BSTEventSource_BSTValueRequestEvent_FaderMenuDisplayState_UnregisterSink(ObjectLists* lists, ListedObject* object)
+void BSTEventSource_BSTValueRequestEvent_FaderMenuDisplayState_UnregisterSink(ObjectLists* lists, ListedObject* pSink)
 {
-    if (!object) {
+    if (!pSink) {
         return;
     }
     BSSpinLock_Lock(&lists->lock, NULL);
@@ -1209,7 +1209,7 @@ void BSTEventSource_BSTValueRequestEvent_FaderMenuDisplayState_UnregisterSink(Ob
     if (lists->deferring > 0) {
         ListedObjectArray& deferred = lists->deferredObjects;
         for (uint32_t i = 0; i < deferred.base.size && index == 0xFFFFFFFF; ++i) {
-            if (static_cast<ListedObject**>(deferred.allocator.data)[i] == object) {
+            if (static_cast<ListedObject**>(deferred.allocator.data)[i] == pSink) {
                 index = i;
             }
         }
@@ -1219,14 +1219,14 @@ void BSTEventSource_BSTValueRequestEvent_FaderMenuDisplayState_UnregisterSink(Ob
             if (slot != 0xFFFFFFFF) {
                 ListedObject** entry = &static_cast<ListedObject**>(deferred.allocator.data)[slot];
                 if (entry) {
-                    *entry = object;
+                    *entry = pSink;
                 }
             }
         }
     } else {
         ListedObjectArray& active = lists->activeObjects;
         for (uint32_t i = 0; i < active.base.size && index == 0xFFFFFFFF; ++i) {
-            if (static_cast<ListedObject**>(active.allocator.data)[i] == object) {
+            if (static_cast<ListedObject**>(active.allocator.data)[i] == pSink) {
                 index = i;
             }
         }
@@ -1238,7 +1238,7 @@ void BSTEventSource_BSTValueRequestEvent_FaderMenuDisplayState_UnregisterSink(Ob
     ListedObjectArray& pending = lists->pendingObjects;
     uint32_t pendingIndex = 0xFFFFFFFF;
     for (int j = 0; static_cast<uint32_t>(j) < pending.base.size && pendingIndex == 0xFFFFFFFF; ++j) {
-        if (static_cast<ListedObject**>(pending.allocator.data)[j] == object) {
+        if (static_cast<ListedObject**>(pending.allocator.data)[j] == pSink) {
             pendingIndex = j;
         }
     }

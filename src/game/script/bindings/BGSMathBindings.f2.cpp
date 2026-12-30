@@ -85,9 +85,9 @@ namespace BSScript { class IVirtualMachine; }
 namespace GameScript {
 
 // src: STRING "Ceiling" (native function of the script class Math)
-int st_Math_Ceiling(BSScript::IVirtualMachine*, unsigned int, void*, float afValue)
+int st_Math_Ceiling(BSScript::IVirtualMachine*, unsigned int, void*, float arg1)
 {
-    return static_cast<int>(ceilf(afValue));
+    return static_cast<int>(ceilf(arg1));
 }
 
 }
@@ -110,26 +110,26 @@ struct CachedErrorMessageImpl {
     void* cachedMessage;
 };
 
-float GameScript_st_Math_cos(void* vm, uint32_t stackId, void* base, float afValue)
+float GameScript_st_Math_cos(void* apVM, uint32_t auiStackID, void* base, float arg1)
 {
-    afValue *= DEG_TO_RAD_BGSMathBindings;
-    if (fabsf(afValue) >= real_43838000) {
+    arg1 *= DEG_TO_RAD_BGSMathBindings;
+    if (fabsf(arg1) >= real_43838000) {
         CachedErrorMessageImpl message;
         BSScript_ICachedErrorMessage_ctor(&message);
         message.vtable = &BSScript_Internal_CachedErrorMessageImpl_char_vftable;
         message.lambda = "Argument for cos out of range";
         BSFixedString_ctor(&message.cachedMessage);
 
-        void** vmVtable = *(void***)vm;
+        void** vmVtable = *(void***)apVM;
         typedef void (*ReportFn)(void*, void*, uint32_t, uint32_t);
         ReportFn report = (ReportFn)vmVtable[0x1e0 / 8];
-        report(vm, &message, stackId, 2);
+        report(apVM, &message, auiStackID, 2);
 
         BSFixedString_dtor(&message.cachedMessage);
         BSScript_ICachedErrorMessage_dtor(&message);
         return 0.0f;
     }
-    return cosf(afValue);
+    return cosf(arg1);
 }
 }   // namespace ns_GameScript_st_Math_cos
 
@@ -140,9 +140,9 @@ namespace BSScript { class IVirtualMachine; }
 namespace GameScript {
 
 // src: STRING "Floor" (native function of the script class Math)
-int st_Math_Floor(BSScript::IVirtualMachine*, unsigned int, void*, float afValue)
+int st_Math_Floor(BSScript::IVirtualMachine*, unsigned int, void*, float arg1)
 {
-    return static_cast<int>(floorf(afValue));
+    return static_cast<int>(floorf(arg1));
 }
 
 }
@@ -186,26 +186,26 @@ struct CachedErrorMessageImpl {
     void* cachedMessage;
 };
 
-float GameScript_st_Math_sin(void* vm, uint32_t stackId, void* base, float afValue)
+float GameScript_st_Math_sin(void* apVM, uint32_t auiStackID, void* base, float arg1)
 {
-    afValue *= DEG_TO_RAD_BGSMathBindings;
-    if (fabsf(afValue) >= real_43838000) {
+    arg1 *= DEG_TO_RAD_BGSMathBindings;
+    if (fabsf(arg1) >= real_43838000) {
         CachedErrorMessageImpl message;
         BSScript_ICachedErrorMessage_ctor(&message);
         message.vtable = &BSScript_Internal_CachedErrorMessageImpl_char_vftable;
         message.lambda = "Argument for cos out of range";
         BSFixedString_ctor(&message.cachedMessage);
 
-        void** vmVtable = *(void***)vm;
+        void** vmVtable = *(void***)apVM;
         typedef void (*ReportFn)(void*, void*, uint32_t, uint32_t);
         ReportFn report = (ReportFn)vmVtable[0x1e0 / 8];
-        report(vm, &message, stackId, 2);
+        report(apVM, &message, auiStackID, 2);
 
         BSFixedString_dtor(&message.cachedMessage);
         BSScript_ICachedErrorMessage_dtor(&message);
         return 0.0f;
     }
-    return sinf(afValue);
+    return sinf(arg1);
 }
 }   // namespace ns_GameScript_st_Math_sin
 
@@ -226,26 +226,26 @@ struct CachedErrorMessageImpl {
     void* cachedMessage;
 };
 
-float GameScript_st_Math_tan(void* vm, uint32_t stackId, void* base, float afValue)
+float GameScript_st_Math_tan(void* apVM, uint32_t auiStackID, void* base, float arg1)
 {
-    afValue *= DEG_TO_RAD_BGSMathBindings;
-    if (fabsf(afValue) >= real_43838000) {
+    arg1 *= DEG_TO_RAD_BGSMathBindings;
+    if (fabsf(arg1) >= real_43838000) {
         CachedErrorMessageImpl message;
         BSScript_ICachedErrorMessage_ctor(&message);
         message.vtable = &BSScript_Internal_CachedErrorMessageImpl_char_vftable;
         message.lambda = "Argument for cos out of range";
         BSFixedString_ctor(&message.cachedMessage);
 
-        void** vmVtable = *(void***)vm;
+        void** vmVtable = *(void***)apVM;
         typedef void (*ReportFn)(void*, void*, uint32_t, uint32_t);
         ReportFn report = (ReportFn)vmVtable[0x1e0 / 8];
-        report(vm, &message, stackId, 2);
+        report(apVM, &message, auiStackID, 2);
 
         BSFixedString_dtor(&message.cachedMessage);
         BSScript_ICachedErrorMessage_dtor(&message);
         return 0.0f;
     }
-    return tanf(afValue);
+    return tanf(arg1);
 }
 }   // namespace ns_GameScript_st_Math_tan
 

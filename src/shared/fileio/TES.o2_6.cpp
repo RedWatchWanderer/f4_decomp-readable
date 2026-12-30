@@ -57,23 +57,23 @@ static inline float floorFloat_1400fa0a0(float value)
     return whole;
 }
 
-bool TES_GetLandNormal(TES* context, Position_1400fa0a0* position, NiPoint3& point, void* tag)
+bool TES_GetLandNormal(TES* context, Position_1400fa0a0* aCoord, NiPoint3& aNormal, void* aFaceNormal)
 {
-    int gridX = (int)floorFloat_1400fa0a0(position->x) >> 12;
-    int gridY = (int)floorFloat_1400fa0a0(position->y) >> 12;
+    int gridX = (int)floorFloat_1400fa0a0(aCoord->x) >> 12;
+    int gridY = (int)floorFloat_1400fa0a0(aCoord->y) >> 12;
 
-    point.x = NiPoint3_ZERO;
-    point.y = NiPoint3_ZERO_y;
-    point.z = 1.0f;
+    aNormal.x = NiPoint3_ZERO;
+    aNormal.y = NiPoint3_ZERO_y;
+    aNormal.z = 1.0f;
 
-    TESObjectCELL* cell = TES_GetGridCellCell(context, gridX, gridY, tag);
+    TESObjectCELL* cell = TES_GetGridCellCell(context, gridX, gridY, aFaceNormal);
     if (cell != 0)
     {
         uint32_t kind = cell->cCellState;
         if (kind >= 3 && kind <= 8)
         {
             void* object = TESObjectCELL_GetLand(cell);
-            return TESObjectLAND_GetLandNormal_TESLand(object, position, &point, tag);
+            return TESObjectLAND_GetLandNormal_TESLand(object, aCoord, &aNormal, aFaceNormal);
         }
     }
     return false;
@@ -136,15 +136,15 @@ extern "C" BSGeometry* TESObjectLAND_GetGeometry_NiPoint3(TESObjectLAND* self, c
     BSGeometry* GetLandGeometry(const NiPoint3& coord);
 };
 
-BSGeometry* TES::GetLandGeometry(const NiPoint3& coord)
+BSGeometry* TES::GetLandGeometry(const NiPoint3& acoord)
 {
-    float fx = coord.x;
+    float fx = acoord.x;
     float tx = (float)(int)fx;
     float fracx = fx - tx;
     int ix;
     if (fracx >= 0.0f) ix = (int)tx; else ix = (int)(tx - real_3f800000);
     int cx = ix >> 12;
-    float fy = coord.y;
+    float fy = acoord.y;
     float ty = (float)(int)fy;
     float fracy = fy - ty;
     int iy;
@@ -155,7 +155,7 @@ BSGeometry* TES::GetLandGeometry(const NiPoint3& coord)
     uint32_t k = cell->kind;
     if (k < 3 || k > 8) goto done;
     TESObjectLAND* land = TESObjectCELL_GetLand(cell);
-    return TESObjectLAND_GetGeometry_NiPoint3(land, coord);
+    return TESObjectLAND_GetGeometry_NiPoint3(land, acoord);
 done:
     return nullptr;
 }
@@ -296,23 +296,23 @@ public:
     unsigned int GetMaterialType(const NiPoint3& arCoord);
 };
 
-unsigned int TES::GetMaterialType(const NiPoint3& center)
+unsigned int TES::GetMaterialType(const NiPoint3& arCoord)
 {
     uint32_t result = 0;
     NiPoint3 corners[2];
-    bhkPickData query;
+    bhkPickData pickData;
 
-    corners[1].x = center.x;
-    corners[1].y = center.y;
-    corners[1].z = center.z - fGetMaterialPickHeightOffset_uValue_str;
-    corners[0].x = center.x;
-    corners[0].y = center.y;
-    corners[0].z = center.z + fGetMaterialPickHeightOffset_uValue_str;
+    corners[1].x = arCoord.x;
+    corners[1].y = arCoord.y;
+    corners[1].z = arCoord.z - fGetMaterialPickHeightOffset_uValue_str;
+    corners[0].x = arCoord.x;
+    corners[0].y = arCoord.y;
+    corners[0].z = arCoord.z + fGetMaterialPickHeightOffset_uValue_str;
 
-    bhkPickData_ctor_NiPoint3(&query, 0x60000, &corners[0], &corners[1]);
+    bhkPickData_ctor_NiPoint3(&pickData, 0x60000, &corners[0], &corners[1]);
 
     GlobalManager_1400fa880* manager = tes_2;
-    query.CustomCollideLayers = 0x20006;
+    pickData.CustomCollideLayers = 0x20006;
 
     TESObjectCELL* database = manager->database;
     if (!database)
@@ -323,14 +323,14 @@ unsigned int TES::GetMaterialType(const NiPoint3& center)
     }
     if (database)
     {
-        if (TESObjectCELL_Pick(database, &query))
+        if (TESObjectCELL_Pick(database, &pickData))
         {
-            hknpBody* lookup = bhkPickData_GetBody(&query);
-            result = bhkUtilFunctions_GetMaterialForShape(lookup->m_shape, query.npResult_m_hitBodyInfo_m_shapeKey);
+            hknpBody* lookup = bhkPickData_GetBody(&pickData);
+            result = bhkUtilFunctions_GetMaterialForShape(lookup->m_shape, pickData.npResult_m_hitBodyInfo_m_shapeKey);
         }
     }
 
-    hkReferencedObject* target = query.spCastWorld;
+    hkReferencedObject* target = pickData.spCastWorld;
     if (target)
         target->removeReference();
 
@@ -1029,16 +1029,16 @@ bool TESObjectREFR_GetVisibleDistant(TESObjectREFR* ref);
 void TESObjectREFR_Set3DSimple(TESObjectREFR* ref, int a, bool b);
 void TESObjectREFR_SetHasTemp3D(TESObjectREFR* ref, int a);
 
-void TES_CleanTemp3D(TES* self, TESObjectREFR* ref)
+void TES_CleanTemp3D(TES* self, TESObjectREFR* apRef)
 {
-    if (TESObjectREFR_GetVisibleDistant(ref) && ref->GetLoadedData() && ref->HasTemp3D()) {
-        Loaded3D* data = ref->GetLoadedData();
+    if (TESObjectREFR_GetVisibleDistant(apRef) && apRef->GetLoadedData() && apRef->HasTemp3D()) {
+        Loaded3D* data = apRef->GetLoadedData();
         Node3D* node = data->node;
         if (node) {
-            node->Notify((Node3D*)ref->GetLoadedData());
+            node->Notify((Node3D*)apRef->GetLoadedData());
         }
-        TESObjectREFR_Set3DSimple(ref, 0, true);
-        TESObjectREFR_SetHasTemp3D(ref, 0);
+        TESObjectREFR_Set3DSimple(apRef, 0, true);
+        TESObjectREFR_SetHasTemp3D(apRef, 0);
     }
 }
 }   // namespace ns_TES_CleanTemp3D
@@ -1162,14 +1162,14 @@ public:
 // src: PC_PDB_2019 0x1400fae30
 float TES::GetWaterHeight(const NiPoint3& arPos)
 {
-    float fwaterHeight;
+    float fheight;
     float fexteriorHeight = -FLT_MAX;
     if (pWorldSpace)
     {
         if (pInteriorCell)
         {
-            pInteriorCell->GetWaterHeight(arPos, fwaterHeight, 0);
-            return fwaterHeight;
+            pInteriorCell->GetWaterHeight(arPos, fheight, 0);
+            return fheight;
         }
         TESObjectCELL* pCell = pWorldSpace->GetCellFromWorldCoord(arPos);
         if (pCell)
@@ -1185,14 +1185,14 @@ float TES::GetWaterHeight(const NiPoint3& arPos)
                 sY = (short)y;
             }
             // look for water in the 3x3 block of cells around this one
-            float fheight = 0.0f;
+            float fwaterHeight = 0.0f;
             for (short i = sX - 1; i < sX + 2; ++i)
             {
                 for (short j = sY - 1; j < sY + 2; ++j)
                 {
                     TESObjectCELL* pNeighbor = pWorldSpace->GetCellFromKey((i << 16) | (unsigned short)j);
-                    if (pNeighbor && pNeighbor != pCell && pNeighbor->GetWaterHeight(arPos, fheight, 0))
-                        return fheight;
+                    if (pNeighbor && pNeighbor != pCell && pNeighbor->GetWaterHeight(arPos, fwaterHeight, 0))
+                        return fwaterHeight;
                 }
             }
         }

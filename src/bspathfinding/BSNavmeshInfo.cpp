@@ -208,15 +208,15 @@ struct BSNavmeshInfo
     void FixupNumericIDs(BSPathingNumericIDVisitor& visitor);
 };
 
-void BSNavmeshInfo::FixupNumericIDs(BSPathingNumericIDVisitor& visitor)
+void BSNavmeshInfo::FixupNumericIDs(BSPathingNumericIDVisitor& arVisitor)
 {
-    visitor.FixupNumericID(this);
+    arVisitor.FixupNumericID(this);
 
     uint32_t valueCount = usAdjacentMeshCount;
     uint32_t* value = pAdjacentMeshesA;
     for (uint32_t i = 0; i < valueCount; ++i)
     {
-        visitor.FixupNumericID(value);
+        arVisitor.FixupNumericID(value);
         ++value;
     }
 
@@ -224,11 +224,11 @@ void BSNavmeshInfo::FixupNumericIDs(BSPathingNumericIDVisitor& visitor)
     Item** item = pConnectedDoorsA;
     for (uint32_t i = 0; i < itemCount; ++i)
     {
-        (*item)->unk28(&visitor);
+        (*item)->unk28(&arVisitor);
         ++item;
     }
 
-    spCell->unk20(&visitor);
+    spCell->unk20(&arVisitor);
 }
 }   // namespace ns_BSNavmeshInfo_FixupNumericIDs
 
@@ -521,17 +521,17 @@ struct TableHeader
 };
 
 // Finds the entry for key in the bucket chain and copies its value out.
-bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_IBSTCreator_BSPathingDoor_BSNavmeshInfo(TableHeader* table, TableEntry* entries, uint32_t hash, const uint32_t* key, void** value)
+bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_IBSTCreator_BSPathingDoor_BSNavmeshInfo(TableHeader* table, TableEntry* apTable, uint32_t auiHashValue, const uint32_t* aKey, void** aValue)
 {
 	TableEntry* found = NULL;
-	if (entries)
+	if (apTable)
 	{
-		TableEntry* entry = &entries[hash & (table->capacity - 1)];
+		TableEntry* entry = &apTable[auiHashValue & (table->capacity - 1)];
 		if (entry && entry->next)
 		{
 			do
 			{
-				if (entry->key == *key)
+				if (entry->key == *aKey)
 				{
 					found = entry;
 					break;
@@ -542,7 +542,7 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_IBSTCreator_BSPathingDoor
 	}
 	bool ok = found != NULL;
 	if (ok)
-		*value = found->value;
+		*aValue = found->value;
 	return ok;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_IBSTCreator_BSPathingDoor_BSNavmeshInfo
@@ -571,15 +571,15 @@ extern "C" void BSTArray_SetSize_BSPathingDoor(Destination* dest, uint32_t count
 extern "C" void BSTPathingFactoryManager_Read_BSPathingDoor(BSPathingStreamRead* self, void** item);
 
 // Copies every entry of the source into the destination list.  src: reasoned name
-bool BSPathingStreamRead::Read(Destination* dest)
+bool BSPathingStreamRead::Read(Destination* arRetVal)
 {
     uint32_t count;
     getCount(&count);
 
-    BSTArray_SetSize_BSPathingDoor(dest, count);
+    BSTArray_SetSize_BSPathingDoor(arRetVal, count);
 
     for (uint32_t i = 0; i < count; ++i)
-        BSTPathingFactoryManager_Read_BSPathingDoor(this, &dest->items[i]);
+        BSTPathingFactoryManager_Read_BSPathingDoor(this, &arRetVal->items[i]);
 
     return true;
 }
@@ -598,15 +598,15 @@ struct Cls_arg {
     uint32_t* data;
 };
 
-extern "C" bool BSPathingStreamRead_ReadNumericIDArray_BSScrapArrayAllocator(BSPathingStreamRead* self, Cls_arg* arg)
+extern "C" bool BSPathingStreamRead_ReadNumericIDArray_BSScrapArrayAllocator(BSPathingStreamRead* self, Cls_arg* arRetArray)
 {
     uint32_t count;
     reinterpret_cast<void(*)(BSPathingStreamRead*, uint32_t*)>(self->vtable[4])(self, &count);
-    BSTArray_unsigned_int_BSScrapArrayAllocator_SetSize(arg, count);
+    BSTArray_unsigned_int_BSScrapArrayAllocator_SetSize(arRetArray, count);
     uint32_t i = 0;
     if (count > 0) {
         do {
-            uint32_t* elem = arg->data + i;
+            uint32_t* elem = arRetArray->data + i;
             void** vtbl = self->vtable;
             reinterpret_cast<void(*)(BSPathingStreamRead*, uint32_t*)>(vtbl[12])(self, elem);
             ++i;
@@ -678,14 +678,14 @@ struct Object
 void BSTArrayBase_ctor(void* field);
 void BSTArray_InitialSetup_BSPathingDoor(Object* object, uint32_t count, uint32_t flags);
 
-Object* BSTArray_ctor_BSTSmartPointer_BSPathingDoor_BSTSmartPointerIntrusiveRefCount_uint(Object* object, uint32_t count, uint32_t flags)
+Object* BSTArray_ctor_BSTSmartPointer_BSPathingDoor_BSTSmartPointerIntrusiveRefCount_uint(Object* object, uint32_t aiReserveSize, uint32_t aiInitialSize)
 {
     void* field = &object->unknown018;
     object->unknown000 = 0;
     object->unknown008 = 0;
     object->unknown010 = 0;
     BSTArrayBase_ctor(field);
-    BSTArray_InitialSetup_BSPathingDoor(object, count, flags);
+    BSTArray_InitialSetup_BSPathingDoor(object, aiReserveSize, aiInitialSize);
     return object;
 }
 }   // namespace ns_BSTArray_ctor_BSTSmartPointer_BSPathingDoor_BSTSmartPointerIntrusiveRefCount_BSScrapArrayAllocator_uint
@@ -704,7 +704,7 @@ void* BSTSmallArray_ctor_BSNavmesh(void* apArg1)
 
 // @f4 0x14250f4d0
 namespace ns_BSTArray_ConstructDefaultItems_BSTSmartPointer_256 {
-extern "C" void BSTArray_ConstructDefaultItems_BSTSmartPointer_256(void* self, uint32_t index, uint32_t count)
+extern "C" void BSTArray_ConstructDefaultItems_BSTSmartPointer_256(void* self, uint32_t aiStartIndex, uint32_t aiCount)
 {
     uint8_t* base;
     if ((*reinterpret_cast<uint32_t*>(self) & 0x80000000U) != 0) {
@@ -712,9 +712,9 @@ extern "C" void BSTArray_ConstructDefaultItems_BSTSmartPointer_256(void* self, u
     } else {
         base = *reinterpret_cast<uint8_t**>(reinterpret_cast<uint8_t*>(self) + 8);
     }
-    uint64_t* elem = reinterpret_cast<uint64_t*>(base + static_cast<uint64_t>(index) * 8);
-    if (count != 0) {
-        uint64_t n = count;
+    uint64_t* elem = reinterpret_cast<uint64_t*>(base + static_cast<uint64_t>(aiStartIndex) * 8);
+    if (aiCount != 0) {
+        uint64_t n = aiCount;
         do {
             if (elem != nullptr) {
                 *elem = 0;
@@ -734,10 +734,10 @@ FactoryManager* BSTSingletonImplicit_QInstance_BSPathingDoor();
 FactoryCreator* BSTFactoryManager_GetFactory_BSPathingDoor(FactoryManager* manager, const BSFixedString& name);
 
 // src: reasoned name (singleton creator table lookup by name, then the creator's Create slot)
-void* CreateByName(const BSFixedString& name)
+void* CreateByName(const BSFixedString& arIdentifier)
 {
     void* result = 0;
-    FactoryCreator* creator = BSTFactoryManager_GetFactory_BSPathingDoor(BSTSingletonImplicit_QInstance_BSPathingDoor(), name);
+    FactoryCreator* creator = BSTFactoryManager_GetFactory_BSPathingDoor(BSTSingletonImplicit_QInstance_BSPathingDoor(), arIdentifier);
     if (creator)
         result = creator->Create();
     return result;
@@ -762,12 +762,12 @@ struct HashTable {
     TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_IBSTCreator_BSPathingDoor_BSNavmeshInfo_2(TableEntry* table, uint32_t hash, const uint32_t& key) const; // src: reasoned name (BSTScatterTable find)
 };
 
-TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_IBSTCreator_BSPathingDoor_BSNavmeshInfo_2(TableEntry* table, uint32_t hash, const uint32_t& key) const {
+TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_IBSTCreator_BSPathingDoor_BSNavmeshInfo_2(TableEntry* apTable, uint32_t aHashValue, const uint32_t& aKey) const {
     TableEntry* res = 0;
-    if (table) {
-        TableEntry* entry = &table[hash & (capacity - 1)];
+    if (apTable) {
+        TableEntry* entry = &apTable[aHashValue & (capacity - 1)];
         if (entry && entry->next) {
-            uint32_t k = key;
+            uint32_t k = aKey;
             do {
                 if (entry->key == k) {
                     res = entry;
@@ -785,10 +785,10 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_IBSTCre
 namespace ns_BSTScatterTableBase_GetAtImpl_BSPathingDoor {
 extern void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
 
-bool BSTScatterTableBase_GetAtImpl_BSPathingDoor(const void* table, const uint32_t* key, uint64_t* outValue)
+bool BSTScatterTableBase_GetAtImpl_BSPathingDoor(const void* table, const uint32_t* aKey, uint64_t* aValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_2(&hash, *key, 0);
+    BSCRC32_GenerateCRC_2(&hash, *aKey, 0);
 
     const uint8_t* base = static_cast<const uint8_t*>(table);
     const uint8_t* entries = *reinterpret_cast<const uint8_t* const*>(base + 0x618);
@@ -799,7 +799,7 @@ bool BSTScatterTableBase_GetAtImpl_BSPathingDoor(const void* table, const uint32
         const uint8_t* entry = entries + static_cast<size_t>(hash & (capacity - 1)) * 0x18;
         if (entry != nullptr && *reinterpret_cast<const uint8_t* const*>(entry + 0x10) != nullptr) {
             do {
-                if (*reinterpret_cast<const uint32_t*>(entry) == *key) {
+                if (*reinterpret_cast<const uint32_t*>(entry) == *aKey) {
                     found = entry;
                     break;
                 }
@@ -810,7 +810,7 @@ bool BSTScatterTableBase_GetAtImpl_BSPathingDoor(const void* table, const uint32
 
     bool ok = (found != nullptr);
     if (ok) {
-        *outValue = *reinterpret_cast<const uint64_t*>(found + 0x8);
+        *aValue = *reinterpret_cast<const uint64_t*>(found + 0x8);
     }
     return ok;
 }
@@ -854,10 +854,10 @@ struct Owner {
 };
 
 // src: reasoned name (hash-table find returning the mapped value, or 0)
-void* ScatterTableFindValue(Owner* self, const uint32_t& key)
+void* ScatterTableFindValue(Owner* self, const uint32_t& arName)
 {
     void* value = 0;
-    ScatterEntry* e = self->table.find(key);
+    ScatterEntry* e = self->table.find(arName);
     if (e)
         value = e->value;
     return value;
@@ -878,10 +878,10 @@ struct ScrapPointerArray {
 };
 
 // Reserve room for `capacity` pointers.
-bool ScrapPointerArray::BSTArray_InitialReserve_BSPathingDoor(uint32_t capacity)
+bool ScrapPointerArray::BSTArray_InitialReserve_BSPathingDoor(uint32_t aiReserveSize)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    return BSTArrayBase_InitialReserve(&base, functor, capacity, sizeof(void*));
+    return BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, sizeof(void*));
 }
 }   // namespace ns_BSTArray_InitialReserve_BSPathingDoor
 
@@ -1019,7 +1019,7 @@ void BSCRC32_GenerateCRC_2(uint32_t& outCrc, uint32_t val, uint32_t seed);
 }
 
 // src: PC_PDB_2019 0x14250f7f0
-bool LocalRead(BSStream* stream, SmartPtr& outPtr) {
+bool LocalRead(BSStream* stream, SmartPtr& aspRetObject) {
     uint32_t typeId;
     stream->ReadU32(typeId);
     if (typeId != 0) {
@@ -1031,10 +1031,10 @@ bool LocalRead(BSStream* stream, SmartPtr& outPtr) {
         if (e != 0 && e->creator != 0) {
             created = e->creator->Create();
         }
-        outPtr.Assign(created);
-        outPtr.ptr->Read(stream);
+        aspRetObject.Assign(created);
+        aspRetObject.ptr->Read(stream);
     } else {
-        outPtr.Clear();
+        aspRetObject.Clear();
     }
     return true;
 }
@@ -1051,16 +1051,16 @@ struct Cls_arg {
     void** data;
 };
 
-extern "C" bool BSPathingStream_Trait_Read_BSPathingDoor(BSPathingStreamRead* self, Cls_arg* arg)
+extern "C" bool BSPathingStream_Trait_Read_BSPathingDoor(BSPathingStreamRead* self, Cls_arg* arRetVal)
 {
     uint32_t count;
     void** vtbl = *reinterpret_cast<void***>(self);
     reinterpret_cast<void(*)(void*, uint32_t*)>(vtbl[4])(self, &count);
-    BSTArray_SetSize_BSPathingDoor(arg, count);
+    BSTArray_SetSize_BSPathingDoor(arRetVal, count);
     uint32_t i = 0;
     if (count > 0) {
         do {
-            void** data = arg->data;
+            void** data = arRetVal->data;
             BSTPathingFactoryManager_Read_BSPathingDoor(self, &data[i]);
             ++i;
         } while (i < count);
@@ -1137,9 +1137,9 @@ public:
 };
 
 // src: PC_PDB_2019 0x14250f990
-bool BSTArraySetSize::SetSize(uint32_t newSize) {
+bool BSTArraySetSize::SetSize(uint32_t aiNewSize) {
     bool ok = true;
-    if (newSize == 0) {
+    if (aiNewSize == 0) {
         if (GetData()) {
             uint32_t count = size;
             Elem* p = static_cast<Elem*>(GetData());
@@ -1149,24 +1149,24 @@ bool BSTArraySetSize::SetSize(uint32_t newSize) {
             }
             size = 0;
         }
-    } else if (newSize == size) {
+    } else if (aiNewSize == size) {
         ok = true;
-    } else if (newSize > GetCapacity()) {
+    } else if (aiNewSize > GetCapacity()) {
         if (GetCapacity() == 0) {
-            ok = Allocate(newSize, sizeof(Elem));
+            ok = Allocate(aiNewSize, sizeof(Elem));
         } else {
-            ok = Reallocate(newSize, size, 0, 0, sizeof(Elem));
+            ok = Reallocate(aiNewSize, size, 0, 0, sizeof(Elem));
         }
         if (ok) {
-            BSTArray_ConstructDefaultItems_BSTSmartPointer_256(this, size, newSize - size);
+            BSTArray_ConstructDefaultItems_BSTSmartPointer_256(this, size, aiNewSize - size);
         }
-    } else if (newSize < size) {
-        BSTArray_DestructItems_BSNavmesh_256(this, newSize, size - newSize);
+    } else if (aiNewSize < size) {
+        BSTArray_DestructItems_BSNavmesh_256(this, aiNewSize, size - aiNewSize);
     } else {
-        BSTArray_ConstructDefaultItems_BSTSmartPointer_256(this, size, newSize - size);
+        BSTArray_ConstructDefaultItems_BSTSmartPointer_256(this, size, aiNewSize - size);
     }
     if (ok) {
-        size = newSize;
+        size = aiNewSize;
     }
     return ok;
 }

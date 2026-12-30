@@ -39,10 +39,10 @@ namespace ns_ActorEquipManager_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool ActorEquipManager_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
+bool ActorEquipManager_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_ActorEquipManager_lambda_3917b636_operator_call
@@ -60,10 +60,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool ActorEquipManager_lambda_4b841932_operator_call(void* context, Entry** item)
+bool ActorEquipManager_lambda_4b841932_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -114,16 +114,16 @@ inline void WriterByte(Writer* writer, uint8_t value)
     writer->used = end;
 }
 
-void ObjectEquipParams::SaveGame(Writer* writer)
+void ObjectEquipParams::SaveGame(Writer* apSaveGameBuffer)
 {
-    WriterU32(writer, uiNumber);
-    BGSSaveGameBuffer_SaveFormID_TESForm(writer, pEquipSlot, false);
-    BGSSaveGameBuffer_SaveFormID_TESForm(writer, pSlotBeingReplaced, false);
-    WriterByte(writer, bQueueEquip);
-    WriterByte(writer, bForceEquip);
-    WriterByte(writer, bPlayEquipSounds);
-    WriterByte(writer, bApplyNow);
-    WriterByte(writer, bExtraWasDeleted);
+    WriterU32(apSaveGameBuffer, uiNumber);
+    BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, pEquipSlot, false);
+    BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, pSlotBeingReplaced, false);
+    WriterByte(apSaveGameBuffer, bQueueEquip);
+    WriterByte(apSaveGameBuffer, bForceEquip);
+    WriterByte(apSaveGameBuffer, bPlayEquipSounds);
+    WriterByte(apSaveGameBuffer, bApplyNow);
+    WriterByte(apSaveGameBuffer, bExtraWasDeleted);
 }
 }   // namespace ns_ObjectEquipParams_SaveGame
 
@@ -131,7 +131,7 @@ void ObjectEquipParams::SaveGame(Writer* writer)
 namespace ns_ObjectEquipParams_LoadGame {
 TESForm* TESForm_GetFormByNumericID(unsigned);struct BGSLoadFormBuffer{void BGSLoadGameBuffer_LoadDataEndian(void*,unsigned,unsigned);void BGSLoadGameBuffer_LoadFormID(unsigned*);};struct ObjectEquipParams{unsigned f0,f4;BGSEquipSlot* p8;BGSEquipSlot* p10;unsigned char f18,f19,f1a,f1b,f1c,f1d;void ObjectEquipParams_LoadGame(BGSLoadFormBuffer*);};
 BGSEquipSlot* ReadSlot(BGSLoadFormBuffer*b){unsigned id=0;b->BGSLoadGameBuffer_LoadFormID(&id);return dynamic_cast<BGSEquipSlot*>(TESForm_GetFormByNumericID(id));}
-void ObjectEquipParams::ObjectEquipParams_LoadGame(BGSLoadFormBuffer*b){b->BGSLoadGameBuffer_LoadDataEndian(&f4,4,4);p8=ReadSlot(b);p10=ReadSlot(b);b->BGSLoadGameBuffer_LoadDataEndian(&f18,1,1);b->BGSLoadGameBuffer_LoadDataEndian(&f19,1,1);b->BGSLoadGameBuffer_LoadDataEndian(&f1a,1,1);b->BGSLoadGameBuffer_LoadDataEndian(&f1b,1,1);b->BGSLoadGameBuffer_LoadDataEndian(&f1d,1,1);}
+void ObjectEquipParams::ObjectEquipParams_LoadGame(BGSLoadFormBuffer*apLoadGameBuffer){apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&f4,4,4);p8=ReadSlot(apLoadGameBuffer);p10=ReadSlot(apLoadGameBuffer);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&f18,1,1);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&f19,1,1);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&f1a,1,1);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&f1b,1,1);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&f1d,1,1);}
 }   // namespace ns_ObjectEquipParams_LoadGame
 
 // @f4 0x140e1bf80
@@ -200,13 +200,13 @@ class SpellItem;
 extern "C" void* Actor_GetMagicEquipSlot(void* self, uint32_t arg);
 extern "C" bool ActorEquipManager_EquipSpell_BGSEquipSlot(void* self, void* a, void* b, void* c);
 
-extern "C" bool ActorEquipManager_EquipSpell_MagicSystem(ActorEquipManager* self, Actor* a, SpellItem* b, uint32_t arg)
+extern "C" bool ActorEquipManager_EquipSpell_MagicSystem(ActorEquipManager* self, Actor* apActor, SpellItem* apSpell, uint32_t aeSource)
 {
-    if (a == nullptr || b == nullptr) {
+    if (apActor == nullptr || apSpell == nullptr) {
         return true;
     }
-    void* r = Actor_GetMagicEquipSlot(a, arg);
-    return ActorEquipManager_EquipSpell_BGSEquipSlot(self, a, b, r);
+    void* r = Actor_GetMagicEquipSlot(apActor, aeSource);
+    return ActorEquipManager_EquipSpell_BGSEquipSlot(self, apActor, apSpell, r);
 }
 }   // namespace ns_ActorEquipManager_EquipSpell_MagicSystem
 
@@ -218,14 +218,14 @@ class SpellItem;
 extern "C" void* Actor_GetMagicEquipSlot(void* self, uint32_t index);
 extern "C" void ActorEquipManager_UnequipSpell_BGSEquipSlot(void* self, void* a, void* b, void* c);
 
-extern "C" void ActorEquipManager_UnequipSpell_MagicSystem(ActorEquipManager* self, Actor* rdx, SpellItem* r8, uint32_t r9d)
+extern "C" void ActorEquipManager_UnequipSpell_MagicSystem(ActorEquipManager* self, Actor* apActor, SpellItem* apSpell, uint32_t aeSource)
 {
-    if (rdx == nullptr) {
+    if (apActor == nullptr) {
         return;
     }
-    if (r8 != nullptr) {
-        void* rax = Actor_GetMagicEquipSlot(rdx, r9d);
-        ActorEquipManager_UnequipSpell_BGSEquipSlot(self, rdx, r8, rax);
+    if (apSpell != nullptr) {
+        void* rax = Actor_GetMagicEquipSlot(apActor, aeSource);
+        ActorEquipManager_UnequipSpell_BGSEquipSlot(self, apActor, apSpell, rax);
     }
 }
 }   // namespace ns_ActorEquipManager_UnequipSpell_MagicSystem
@@ -251,19 +251,19 @@ struct TESForm
 void ActorEquipManager_UnequipSpell_BGSEquipSlot(unsigned __int64, unsigned __int64, TESForm*, unsigned __int64);
 void ActorEquipManager_UnequipObject(unsigned __int64, unsigned __int64, EquippedItem*, unsigned int, unsigned __int64, unsigned int, unsigned char, unsigned char, unsigned char, unsigned char, unsigned __int64);
 
-void ActorEquipManager_UnequipItem(unsigned __int64 auiArg0, unsigned __int64 auiArg1, EquippedItem* apArg2, unsigned int auiArg3)
+void ActorEquipManager_UnequipItem(unsigned __int64 auiArg0, unsigned __int64 apActor, EquippedItem* arEquippedItem, unsigned int abQueueEquip)
 {
-	if (auiArg1)
+	if (apActor)
 	{
-	TESForm* v0 = apArg2->Item_pObject;
-	if (apArg2->Item_pObject->cFormType == 0x19)
+	TESForm* v0 = arEquippedItem->Item_pObject;
+	if (arEquippedItem->Item_pObject->cFormType == 0x19)
 	{
-	unsigned __int64 u102 = apArg2->pEquipSlot;
-	ActorEquipManager_UnequipSpell_BGSEquipSlot(auiArg0, auiArg1, v0, apArg2->pEquipSlot);
+	unsigned __int64 u102 = arEquippedItem->pEquipSlot;
+	ActorEquipManager_UnequipSpell_BGSEquipSlot(auiArg0, apActor, v0, arEquippedItem->pEquipSlot);
 	return;
 	}
-	unsigned __int64 u103 = apArg2->pEquipSlot;
-	ActorEquipManager_UnequipObject(auiArg0, auiArg1, apArg2, (unsigned int)auiArg3 | 0xffffffff, apArg2->pEquipSlot, 0xffffffff, (unsigned char)auiArg3, 1, 0, 0, 0);
+	unsigned __int64 u103 = arEquippedItem->pEquipSlot;
+	ActorEquipManager_UnequipObject(auiArg0, apActor, arEquippedItem, (unsigned int)abQueueEquip | 0xffffffff, arEquippedItem->pEquipSlot, 0xffffffff, (unsigned char)abQueueEquip, 1, 0, 0, 0);
 	}
 }
 }   // namespace ns_ActorEquipManager_UnequipItem
@@ -313,15 +313,15 @@ unsigned __int64 Actor_GetSelectedSpellPower(Actor*);
 void ActorEquipManager_EquipSpell_BGSEquipSlot(unsigned __int64, Actor*, unsigned __int64, unsigned __int64);
 void ActorEquipManager_UnequipSpell_BGSEquipSlot(unsigned __int64, Actor*, unsigned __int64, unsigned __int64);
 
-void ActorEquipManager_ToggleEquipSpell(unsigned __int64 auiArg0, Actor* apArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3)
+void ActorEquipManager_ToggleEquipSpell(unsigned __int64 auiArg0, Actor* apActor, unsigned __int64 apSpell, unsigned __int64 apSlot)
 {
 	Localm18 kLocalm18;
 	unsigned __int64 v1;
-	v1 = auiArg3;
-	if (!auiArg3)
+	v1 = apSlot;
+	if (!apSlot)
 	{
-	BGSObjectInstance_ctor_TESForm(&kLocalm18, auiArg2, 0);
-	unsigned __int64 desiredEquipSlot = ActorEquipManager_GetDesiredEquipSlot(auiArg0, apArg1, &kLocalm18);
+	BGSObjectInstance_ctor_TESForm(&kLocalm18, apSpell, 0);
+	unsigned __int64 desiredEquipSlot = ActorEquipManager_GetDesiredEquipSlot(auiArg0, apActor, &kLocalm18);
 	Type2_8* v0 = kLocalm18.p8;
 	if (v0)
 	{
@@ -332,17 +332,17 @@ void ActorEquipManager_ToggleEquipSpell(unsigned __int64 auiArg0, Actor* apArg1,
 	}
 	v1 = desiredEquipSlot;
 	}
-	unsigned int bGSEquipSlot = Actor_GetMagicCastingSource_BGSEquipSlot(apArg1, v1);
-	if (apArg1->a3e8[(int)((unsigned int)bGSEquipSlot)] != auiArg2)
+	unsigned int bGSEquipSlot = Actor_GetMagicCastingSource_BGSEquipSlot(apActor, v1);
+	if (apActor->a3e8[(int)((unsigned int)bGSEquipSlot)] != apSpell)
 	{
-	unsigned __int64 selectedSpellPower = Actor_GetSelectedSpellPower(apArg1);
-	if (selectedSpellPower != auiArg2)
+	unsigned __int64 selectedSpellPower = Actor_GetSelectedSpellPower(apActor);
+	if (selectedSpellPower != apSpell)
 	{
-	ActorEquipManager_EquipSpell_BGSEquipSlot(auiArg0, apArg1, auiArg2, v1);
+	ActorEquipManager_EquipSpell_BGSEquipSlot(auiArg0, apActor, apSpell, v1);
 	return;
 	}
 	}
-	ActorEquipManager_UnequipSpell_BGSEquipSlot(auiArg0, apArg1, auiArg2, v1);
+	ActorEquipManager_UnequipSpell_BGSEquipSlot(auiArg0, apActor, apSpell, v1);
 }
 }   // namespace ns_ActorEquipManager_ToggleEquipSpell
 
@@ -907,8 +907,8 @@ uint64_t ActorEquipManager_GetDesiredUnequipSlot(uint64_t self, uint64_t apEquip
         uint64_t value2;
     };
     LocalHelperState1 localState1;
-    uint64_t localState2;
-    localState2 = 0;
+    uint64_t pslot;
+    pslot = 0;
     if (!(apEquipper == 0)) {
         const uint64_t value2 = *reinterpret_cast<const uint64_t*>(apEquipper + 0x300);
         if (!(value2 == 0)) {
@@ -919,10 +919,10 @@ uint64_t ActorEquipManager_GetDesiredUnequipSlot(uint64_t self, uint64_t apEquip
                 return callResult2;
             }
             const uint64_t value5 = *reinterpret_cast<const uint64_t*>(apEquipper + 0x300);
-            localState1.value2 = reinterpret_cast<uintptr_t>(&localState2);
+            localState1.value2 = reinterpret_cast<uintptr_t>(&pslot);
             localState1.value1 = arItem;
             const uint64_t callResult2 = AIProcess_ForEachEquippedItem_lambda_3891cba9(value5, reinterpret_cast<uintptr_t>(&localState1));
-            const uint64_t value9 = localState2;
+            const uint64_t value9 = pslot;
             return value9;
         }
         return static_cast<uint64_t>(0);
@@ -1230,9 +1230,9 @@ struct ActorEquipManager_lambda_bcb6ee27_operator_call_Item
 bool TESObjectREFR_CanUnequipObject(ActorEquipManager_lambda_bcb6ee27_operator_call_A* a, ActorEquipManager_lambda_bcb6ee27_operator_call_Item* item, void* value);
 
 // Reasoned: predicate; whether the item (with its value at 0x10) matches.
-int32_t ActorEquipManager_lambda_bcb6ee27_operator_call(ActorEquipManager_lambda_bcb6ee27_operator_call_A*** a, ActorEquipManager_lambda_bcb6ee27_operator_call_Item* item)
+int32_t ActorEquipManager_lambda_bcb6ee27_operator_call(ActorEquipManager_lambda_bcb6ee27_operator_call_A*** a, ActorEquipManager_lambda_bcb6ee27_operator_call_Item* arEquippedItem)
 {
-    return TESObjectREFR_CanUnequipObject(**a, item, item->value) != 0;
+    return TESObjectREFR_CanUnequipObject(**a, arEquippedItem, arEquippedItem->value) != 0;
 }
 }   // namespace ns_ActorEquipManager_lambda_bcb6ee27_operator_call
 
@@ -1414,33 +1414,33 @@ void Actor_SetSelectedSpell(unsigned __int64, unsigned int, Type2_0*);
 unsigned __int64 TESObjectREFR_GetHandle(unsigned __int64, void*);
 void SendUIMessage_SendInventoryUpdateMessage(unsigned __int64, Type2_0*);
 
-void ActorEquipManager_DoEquip(void*, unsigned __int64 auiArg1, Arg2* apArg2, Arg3* apArg3)
+void ActorEquipManager_DoEquip(void*, unsigned __int64 auiArg1, Arg2* aObject, Arg3* arParams)
 {
 	Local10 kLocal10;
 	if (auiArg1)
 	{
-	if (apArg3->u18)
+	if (arParams->u18)
 	{
-	Actor_QueueEquipObject(auiArg1, apArg2->p0, apArg3);
+	Actor_QueueEquipObject(auiArg1, aObject->p0, arParams);
 	}
 	else
 	{
-	Actor_EquipObject(auiArg1, apArg2, apArg3);
+	Actor_EquipObject(auiArg1, aObject, arParams);
 	}
-	if (apArg2->p0->u1a == 0x1a)
+	if (aObject->p0->u1a == 0x1a)
 	{
-	unsigned __int64 v0 = apArg3->u8;
+	unsigned __int64 v0 = arParams->u8;
 	if (v0)
 	{
 	unsigned int bGSEquipSlot = Actor_GetMagicCastingSource_BGSEquipSlot(auiArg1, v0);
-	Actor_SetSelectedSpell(auiArg1, (unsigned int)bGSEquipSlot, apArg2->p0);
+	Actor_SetSelectedSpell(auiArg1, (unsigned int)bGSEquipSlot, aObject->p0);
 	}
 	}
-	Type2_0* v1 = apArg2->p0;
+	Type2_0* v1 = aObject->p0;
 	unsigned __int64 handle = TESObjectREFR_GetHandle(auiArg1, &kLocal10);
 	SendUIMessage_SendInventoryUpdateMessage(handle, v1);
 	}
-	Type4_8* v2 = apArg2->p8;
+	Type4_8* v2 = aObject->p8;
 	if (v2)
 	{
 	if (!_InterlockedDecrement(&v2->u8))
@@ -1493,11 +1493,11 @@ uint32_t Actor_GetMagicCastingSource_BGSEquipSlot(Actor* actor, MagicItem* item)
 void Actor_SetSelectedSpell(Actor* actor, uint32_t slot, bool flag);
 void UIUtils_PlayMenuSound_char(const char* soundName);
 
-void UnequipMagicItemCallback(void* context, Actor* actor, void* unused, MagicItem** item)
+void UnequipMagicItemCallback(void* context, Actor* apEquipper, void* unused, MagicItem** arParams)
 {
-    if (actor && *item) {
-        Actor_SetSelectedSpell(actor, Actor_GetMagicCastingSource_BGSEquipSlot(actor, *item), false);
-        if (!pSlotCurrentlyBeingReplaced && actor == TESObjectREFR_pPlayerRefr)
+    if (apEquipper && *arParams) {
+        Actor_SetSelectedSpell(apEquipper, Actor_GetMagicCastingSource_BGSEquipSlot(apEquipper, *arParams), false);
+        if (!pSlotCurrentlyBeingReplaced && apEquipper == TESObjectREFR_pPlayerRefr)
             UIUtils_PlayMenuSound_char("UIMagicUnselect");
     }
 }
@@ -1508,10 +1508,10 @@ namespace ns_ActorEquipManager_lambda_6bb8fcea_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool ActorEquipManager_lambda_6bb8fcea_operator_call(unsigned int* apValue, void** appObject)
+bool ActorEquipManager_lambda_6bb8fcea_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_ActorEquipManager_lambda_6bb8fcea_operator_call
@@ -1543,9 +1543,9 @@ extern ItemManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* registry, Item* item, uint32_t id);
 
 // Visitor: registers each present item under the visitor's id; never stops the walk.
-bool ActorEquipManager_lambda_84eab142_operator_call(const uint32_t* id, Item* const* itemSlot)
+bool ActorEquipManager_lambda_84eab142_operator_call(const uint32_t* id, Item* const* aHandle)
 {
-    Item* item = *itemSlot;
+    Item* item = *aHandle;
     if (item)
         BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB->registry, item, *id);
     return false;
@@ -1557,10 +1557,10 @@ namespace ns_ActorEquipManager_lambda_3d32b4e4_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
-bool ActorEquipManager_lambda_3d32b4e4_operator_call(unsigned int* apValue, void** appObject)
+bool ActorEquipManager_lambda_3d32b4e4_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_ActorEquipManager_lambda_3d32b4e4_operator_call
@@ -1570,10 +1570,10 @@ namespace ns_ActorEquipManager_lambda_4ef7885c_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_Streamer_RescheduleEntry_BSShaderData(void* apList, void* apObject, unsigned int auiValue);
 
-bool ActorEquipManager_lambda_4ef7885c_operator_call(unsigned int* apValue, void** appObject)
+bool ActorEquipManager_lambda_4ef7885c_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSShaderData(BSTSingletonSDMBase_pinstanceS_BSMaterialDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSShaderData(BSTSingletonSDMBase_pinstanceS_BSMaterialDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_ActorEquipManager_lambda_4ef7885c_operator_call
@@ -1584,9 +1584,9 @@ namespace ns_ActorEquipManager_lambda_0d679f4f_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool ActorEquipManager_lambda_0d679f4f_operator_call(void*, void** handle)
+bool ActorEquipManager_lambda_0d679f4f_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_ActorEquipManager_lambda_0d679f4f_operator_call
@@ -1608,10 +1608,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool ActorEquipManager_lambda_3fd66d13_operator_call(void* context, ManagedObject* const& object)
+bool ActorEquipManager_lambda_3fd66d13_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1628,10 +1628,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool ActorEquipManager_lambda_3fd66d13_helper_func_cdecl(ManagedObject* const& object)
+bool ActorEquipManager_lambda_3fd66d13_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1648,10 +1648,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool ActorEquipManager_lambda_90722ac7_operator_call(void* context, ManagedObject* const& object)
+bool ActorEquipManager_lambda_90722ac7_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -1685,9 +1685,9 @@ namespace ns_ActorEquipManager_lambda_b258a645_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool ActorEquipManager_lambda_b258a645_operator_call(void*, void** handle)
+bool ActorEquipManager_lambda_b258a645_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
     return true;
 }
 }   // namespace ns_ActorEquipManager_lambda_b258a645_operator_call
@@ -1697,9 +1697,9 @@ namespace ns_ActorEquipManager_lambda_b258a645_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool ActorEquipManager_lambda_b258a645_helper_func_cdecl(void* apArg)
+bool ActorEquipManager_lambda_b258a645_helper_func_cdecl(void* aHandle)
 {
-	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, apArg);
+	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
 	return true;
 }
 }   // namespace ns_ActorEquipManager_lambda_b258a645_helper_func_cdecl
@@ -1710,9 +1710,9 @@ namespace ns_ActorEquipManager_lambda_2c431e29_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 extern void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* database, void** handle);
 
-bool ActorEquipManager_lambda_2c431e29_operator_call(void*, void** handle)
+bool ActorEquipManager_lambda_2c431e29_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, handle);
+    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, aHandle);
     return true;
 }
 }   // namespace ns_ActorEquipManager_lambda_2c431e29_operator_call
@@ -1740,10 +1740,10 @@ struct TypeMatcher {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int ActorEquipManager_lambda_b97f6098_operator_call(TypeMatcher* matcher, Form** slot)
+int ActorEquipManager_lambda_b97f6098_operator_call(TypeMatcher* matcher, Form** arEquippedItem)
 {
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, slot);
+    if ((*arEquippedItem)->formType == *matcher->type)
+        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
     return 1;
 }
 }   // namespace ns_ActorEquipManager_lambda_b97f6098_operator_call
@@ -1779,8 +1779,8 @@ struct PackageCheckFunctor {
 };
 
 // Records whether the item's package applies; stops on the first match.
-uint32_t PackageCheckFunctor::ActorEquipManager_lambda_0dd7b510_operator_call(PackageItem* item) {
-    void* package = item->package;
+uint32_t PackageCheckFunctor::ActorEquipManager_lambda_0dd7b510_operator_call(PackageItem* apEquipSlot) {
+    void* package = apEquipSlot->package;
     *result = package && Actor_IsCrippled(*owner, package) && !ActorUtils_InCanUseForCombatFurniture(*owner);
     return *result == false;
 }
@@ -1816,9 +1816,9 @@ struct AllItemsPassFunctor
 };
 
 // Checks one item; keeps visiting while every item so far has passed.
-VisitResult AllItemsPassFunctor::ActorEquipManager_lambda_7324d07e_operator_call(VisitedItem* item)
+VisitResult AllItemsPassFunctor::ActorEquipManager_lambda_7324d07e_operator_call(VisitedItem* arEquippedItem)
 {
-    *allPass = *allPass && TESObjectREFR_CanUnequipObject(*target, item, item->parameter);
+    *allPass = *allPass && TESObjectREFR_CanUnequipObject(*target, arEquippedItem, arEquippedItem->parameter);
     return *allPass ? kContinue : kStop;
 }
 }   // namespace ns_ActorEquipManager_lambda_7324d07e_operator_call
@@ -1840,9 +1840,9 @@ namespace ns_ActorEquipManager_lambda_1b1d7206_helper_func_cdecl {
 extern void* pPlayer_2;
 void PlayerCharacter_AddLastOneHandItem(void*, void*);
 
-int ActorEquipManager_lambda_1b1d7206_helper_func_cdecl(void* apArg1)
+int ActorEquipManager_lambda_1b1d7206_helper_func_cdecl(void* arEquippedItem)
 {
-    PlayerCharacter_AddLastOneHandItem(pPlayer_2, apArg1);
+    PlayerCharacter_AddLastOneHandItem(pPlayer_2, arEquippedItem);
     return 1;
 }
 }   // namespace ns_ActorEquipManager_lambda_1b1d7206_helper_func_cdecl
@@ -2047,8 +2047,8 @@ struct PackageCheckFunctor {
 };
 
 // Records whether the item's package applies; stops on the first match.
-uint32_t PackageCheckFunctor::ActorEquipManager_lambda_5a997000_operator_call(PackageItem* item) {
-    void* package = item->package;
+uint32_t PackageCheckFunctor::ActorEquipManager_lambda_5a997000_operator_call(PackageItem* apEquipSlot) {
+    void* package = apEquipSlot->package;
     *result = package && Actor_IsCrippled(*owner, package) && !ActorUtils_InCanUseForCombatFurniture(*owner);
     return *result == false;
 }
@@ -2076,9 +2076,9 @@ struct Closure
     Target** target;
     int ActorEquipManager_lambda_910ab8cb_operator_call(Event* event);
 };
-int Closure::ActorEquipManager_lambda_910ab8cb_operator_call(Event* event)
+int Closure::ActorEquipManager_lambda_910ab8cb_operator_call(Event* arEquippedItem)
 {
-    *ok = *ok && TESObjectREFR_CanUnequipObject(*target, event, event->key);
+    *ok = *ok && TESObjectREFR_CanUnequipObject(*target, arEquippedItem, arEquippedItem->key);
     return *ok != 0;
 }
 }   // namespace ns_ActorEquipManager_lambda_910ab8cb_operator_call
@@ -2098,9 +2098,9 @@ namespace ns_ActorEquipManager_lambda_59e4fc32_helper_func_cdecl {
 extern void* pPlayer_2;
 void PlayerCharacter_AddLastOneHandItem(void*, void*);
 
-int ActorEquipManager_lambda_59e4fc32_helper_func_cdecl(void* apArg1)
+int ActorEquipManager_lambda_59e4fc32_helper_func_cdecl(void* arEquippedItem)
 {
-    PlayerCharacter_AddLastOneHandItem(pPlayer_2, apArg1);
+    PlayerCharacter_AddLastOneHandItem(pPlayer_2, arEquippedItem);
     return 1;
 }
 }   // namespace ns_ActorEquipManager_lambda_59e4fc32_helper_func_cdecl
@@ -2135,9 +2135,9 @@ struct Functor
     }
 };
 
-uint32_t ActorEquipManager_lambda_9d242117_operator_call(Functor* self, Form** form)
+uint32_t ActorEquipManager_lambda_9d242117_operator_call(Functor* self, Form** arEquippedItem)
 {
-    return (*self)(form);
+    return (*self)(arEquippedItem);
 }
 }   // namespace ns_ActorEquipManager_lambda_9d242117_operator_call
 
@@ -2147,10 +2147,10 @@ namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_0ca8c5cb
 int BGSEquipSlot_ForEachBaseSlot_lambda_2bab6d5d_lambda_e19f0b35(void* element, void* first, void* second);
 
 // Returns the failing test result, or 1 when every entry passed.
-int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_0ca8c5cb(PointerList* list, MatchContext* context) {
+int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_0ca8c5cb(PointerList* list, MatchContext* functor) {
     int result = 1;
     for (void* element : *list) {
-        result = BGSEquipSlot_ForEachBaseSlot_lambda_2bab6d5d_lambda_e19f0b35(element, context->first, context->second);
+        result = BGSEquipSlot_ForEachBaseSlot_lambda_2bab6d5d_lambda_e19f0b35(element, functor->first, functor->second);
         if (result != 1)
             break;
     }
@@ -2246,14 +2246,14 @@ private:
     unsigned int uiSize;                          // +0x10
 };
 
-ForEachResult LocalBSTArray::BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_3891cba9(SlotFinder& arFunctor)
+ForEachResult LocalBSTArray::BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_3891cba9(SlotFinder& functor)
 {
     EquippedItem* pIter;
     EquippedItem* pEnd;
     if (uiSize == 0) pIter = 0; else pIter = pData;
     if (uiSize == 0) pEnd = 0; else pEnd = pData + uiSize;
     for (; pIter != pEnd; ++pIter)
-        arFunctor(*pIter);
+        functor(*pIter);
     return kContinue;
 }
 }   // namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_3891cba9
@@ -2386,10 +2386,10 @@ namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_6453dabd
 int BGSEquipSlot_ForEachBaseSlot_lambda_4e09f749_lambda_0dd7b510(void* element, void* first, void* second);
 
 // Returns the failing test result, or 1 when every entry passed.
-int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_6453dabd(PointerList* list, MatchContext* context) {
+int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_6453dabd(PointerList* list, MatchContext* functor) {
     int result = 1;
     for (void* element : *list) {
-        result = BGSEquipSlot_ForEachBaseSlot_lambda_4e09f749_lambda_0dd7b510(element, context->first, context->second);
+        result = BGSEquipSlot_ForEachBaseSlot_lambda_4e09f749_lambda_0dd7b510(element, functor->first, functor->second);
         if (result != 1)
             break;
     }
@@ -2423,10 +2423,10 @@ inline int Visit(Element* element, void** context) {
 }
 
 // Visits each element; stops at the first result other than 1.
-int BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_66e60d31(ElementList* list, void** context) {
+int BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_66e60d31(ElementList* list, void** functor) {
     int result = 1;
     for (Element& element : *list) {
-        result = Visit(&element, context);
+        result = Visit(&element, functor);
         if (result != 1) {
             break;
         }
@@ -2458,10 +2458,10 @@ struct BGSInventoryList {
 void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_66e60d31(void* items, void* argument) throw();
 
 // Run BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_66e60d31 on the items under the read lock.
-void BGSInventoryList::BGSInventoryList_ForEach_lambda_66e60d31(void* argument)
+void BGSInventoryList::BGSInventoryList_ForEach_lambda_66e60d31(void* arFunctor)
 {
     ReadLockGuard guard(&lock);
-    BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_66e60d31(items, argument);
+    BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_66e60d31(items, arFunctor);
 }
 }   // namespace ns_BGSInventoryList_ForEach_lambda_66e60d31
 
@@ -2505,7 +2505,7 @@ struct Object5
 
 extern "C" unsigned char TESObjectREFR_CanUnequipObject(void*, void*, void*);
 
-int BSTArray_EquippedItem_BSScrapArrayAllocator_ForEach_lambda_7324d07e(Object* apArg1, Object2* apArg2)
+int BSTArray_EquippedItem_BSScrapArrayAllocator_ForEach_lambda_7324d07e(Object* apArg1, Object2* functor)
 {
     void* value;
     if (apArg1->m18 == 0)
@@ -2532,7 +2532,7 @@ int BSTArray_EquippedItem_BSScrapArrayAllocator_ForEach_lambda_7324d07e(Object* 
         do
         {
             int value5;
-            if (apArg2->m0->m0 != 0 && (TESObjectREFR_CanUnequipObject(apArg2->m8->m0, cur, cur->m10)) != 0)
+            if (functor->m0->m0 != 0 && (TESObjectREFR_CanUnequipObject(functor->m8->m0, cur, cur->m10)) != 0)
             {
                 value5 = 1;
             }
@@ -2540,8 +2540,8 @@ int BSTArray_EquippedItem_BSScrapArrayAllocator_ForEach_lambda_7324d07e(Object* 
             {
                 value5 = 0;
             }
-            apArg2->m0->m0 = (unsigned char)value5;
-            result = (apArg2->m0->m0 != 0);
+            functor->m0->m0 = (unsigned char)value5;
+            result = (functor->m0->m0 != 0);
             if (result != 1)
             {
                 break;
@@ -2592,14 +2592,14 @@ struct ElementArray
 
 // ForEach for the all-of visitor (the result flag stays true while TESObjectREFR_CanUnequipObject accepts every element):
 // stops at the first visitor result other than 1 and returns it.
-int ElementArray::BSTArray_EquippedItem_BSScrapArrayAllocator_ForEach_lambda_910ab8cb(AllVisitor& visit)
+int ElementArray::BSTArray_EquippedItem_BSScrapArrayAllocator_ForEach_lambda_910ab8cb(AllVisitor& functor)
 {
     Element* it = begin();
     Element* last = end();
     int result = 1;
     for (; it != last; ++it)
     {
-        result = visit(*it);
+        result = functor(*it);
         if (result != 1)
             break;
     }
@@ -2615,14 +2615,14 @@ struct EquipArray { void* pad; EquippedItem* data; char pad2[8]; unsigned int si
 struct Holder { TESObjectREFR* ref; };
 struct Lambda { Holder* h; };
 bool TESObjectREFR_CanUnequipObject(TESObjectREFR* self, const void* inst, const void* slot);
-int BSTArray_EquippedItem_BSScrapArrayAllocator_ForEach_lambda_bcb6ee27(EquipArray* arr, const Lambda* f) {
+int BSTArray_EquippedItem_BSScrapArrayAllocator_ForEach_lambda_bcb6ee27(EquipArray* arr, const Lambda* functor) {
     EquippedItem* it;
     EquippedItem* end;
     if (arr->size == 0) it = 0; else it = arr->data;
     if (arr->size == 0) end = 0; else end = arr->data + arr->size;
     int r = 1;
     for (; it != end; ++it) {
-        r = TESObjectREFR_CanUnequipObject(f->h->ref, it, it->slot) ? 1 : 0;
+        r = TESObjectREFR_CanUnequipObject(functor->h->ref, it, it->slot) ? 1 : 0;
         if (r != 1) break;
     }
     return r;
@@ -2774,15 +2774,15 @@ struct Array {
     int BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_cc268e97(Ctx* ctx);
 };
 
-int Array::BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_cc268e97(Ctx* ctx)
+int Array::BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_cc268e97(Ctx* functor)
 {
     Elem* it = begin();
     Elem* last = end();
     int result = 1;
     for (; it != last; ++it) {
         int r = 1;
-        if (it->key == *ctx->match && HasIndexedStackActivity(it, 0)) {
-            (*ctx->target)->Notify(*ctx->match, *ctx->flag);
+        if (it->key == *functor->match && HasIndexedStackActivity(it, 0)) {
+            (*functor->target)->Notify(*functor->match, *functor->flag);
             r = 0;
         }
         result = r;
@@ -2817,10 +2817,10 @@ struct BGSInventoryList {
     BSSpinLock lock;            // 0x78
 };
 
-void BGSInventoryList::BGSInventoryList_ForEach_lambda_cc268e97(void* arg)
+void BGSInventoryList::BGSInventoryList_ForEach_lambda_cc268e97(void* arFunctor)
 {
     AutoLock guard(&lock);
-    inner.BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_cc268e97(arg);
+    inner.BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_cc268e97(arFunctor);
 }
 }   // namespace ns_BGSInventoryList_ForEach_lambda_cc268e97
 
@@ -2849,13 +2849,13 @@ struct BGSEquipSlot {
 };
 
 // Checks each child recursively until one returns something other than 1.
-uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_2bab6d5d_lambda_e19f0b35(BGSEquipSlot* list, void* arg, Key** keyRef)
+uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_2bab6d5d_lambda_e19f0b35(BGSEquipSlot* list, void* arCheckSlotFunctor, Key** arFunctor)
 {
     if (list->ParentSlotA.base.size != 0) {
         if (list->IsNotFlagged()) {
             uint32_t result = 1;
             for (BGSEquipSlot* item : list->ParentSlotA) {
-                result = BGSEquipSlot_ForEachBaseSlot_lambda_2bab6d5d_lambda_e19f0b35(item, arg, keyRef);
+                result = BGSEquipSlot_ForEachBaseSlot_lambda_2bab6d5d_lambda_e19f0b35(item, arCheckSlotFunctor, arFunctor);
                 if (result != 1)
                     break;
             }
@@ -2863,7 +2863,7 @@ uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_2bab6d5d_lambda_e19f0b35(BGSEquipSl
         }
         return 1;
     }
-    return list->pConditionActorValue != *reinterpret_cast<Key**>(*keyRef);
+    return list->pConditionActorValue != *reinterpret_cast<Key**>(*arFunctor);
 }
 }   // namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_2bab6d5d_lambda_e19f0b35
 
@@ -3308,12 +3308,12 @@ struct Context_BGSInventoryEquipSlots_ForEachEquipSlotIndex_lambda_919b325d {
 void* BGSEquipSlot_GetBaseSlot(BGSEquipSlot* source, uint32_t index);
 void ActorEquipManager_UnequipObject(void* target, void* second, void* third, uint32_t count, void* item, int32_t slot, uint8_t mode, uint8_t flagA, uint8_t flagB, uint8_t flagC, void* extra);
 
-int BGSInventoryEquipSlots_ForEachEquipSlotIndex_lambda_919b325d(uint32_t* flags, Context_BGSInventoryEquipSlots_ForEachEquipSlotIndex_lambda_919b325d* ctx) {
+int BGSInventoryEquipSlots_ForEachEquipSlotIndex_lambda_919b325d(uint32_t* flags, Context_BGSInventoryEquipSlots_ForEachEquipSlotIndex_lambda_919b325d* arFunctor) {
     for (uint32_t i = 0; i < 3; ++i) {
         if (*flags & (1 << i)) {
-            uint8_t* mode = ctx->mode;
-            void* item = BGSEquipSlot_GetBaseSlot(*ctx->source, i);
-            ActorEquipManager_UnequipObject(ctx->target, *ctx->second, ctx->third, *ctx->count, item, -1, *mode, 0, 1, 0, 0);
+            uint8_t* mode = arFunctor->mode;
+            void* item = BGSEquipSlot_GetBaseSlot(*arFunctor->source, i);
+            ActorEquipManager_UnequipObject(arFunctor->target, *arFunctor->second, arFunctor->third, *arFunctor->count, item, -1, *mode, 0, 1, 0, 0);
         }
     }
     return 1;
@@ -3371,7 +3371,7 @@ bool BGSInventoryItem_IsEquipped_uint(LocalEntry* entry, void* filter) throw();
 uint32_t UnequipFormTypeFunctor_operator_call(EntryVisitor* visitor, LocalEntry* entry) throw();
 
 // src: reasoned name (under the list's read lock, passes every accepted entry to the visitor until it stops)
-void EntryOwner_VisitEntries(EntryOwner* owner, EntryVisitor* visitor)
+void EntryOwner_VisitEntries(EntryOwner* owner, EntryVisitor* arFunctor)
 {
     EntryList* list = owner->list;
     if (!list)
@@ -3382,7 +3382,7 @@ void EntryOwner_VisitEntries(EntryOwner* owner, EntryVisitor* visitor)
     LocalEntry* end = list->End();
     for (; it.p != end; ++it.p) {
         if (BGSInventoryItem_IsEquipped_uint(it.p, 0)) {
-            if (UnequipFormTypeFunctor_operator_call(visitor, it.p) != 1)
+            if (UnequipFormTypeFunctor_operator_call(arFunctor, it.p) != 1)
                 break;
         }
     }
@@ -3396,9 +3396,9 @@ struct Tag {
 };
 void BGSEquipSlot_ForEachBaseSlot_lambda_4e09f749_lambda_0dd7b510(void* a, const Tag& tag, void* b);
 
-void BGSEquipSlot_ForEachRequiredBaseSlot_lambda_0dd7b510(void* a, void* b)
+void BGSEquipSlot_ForEachRequiredBaseSlot_lambda_0dd7b510(void* a, void* arFunctor)
 {
-    BGSEquipSlot_ForEachBaseSlot_lambda_4e09f749_lambda_0dd7b510(a, Tag(), b);
+    BGSEquipSlot_ForEachBaseSlot_lambda_4e09f749_lambda_0dd7b510(a, Tag(), arFunctor);
 }
 }   // namespace ns_BGSEquipSlot_ForEachRequiredBaseSlot_lambda_0dd7b510
 
@@ -3409,9 +3409,9 @@ struct Tag {
 };
 void BGSEquipSlot_ForEachBaseSlot_lambda_b46c7991_lambda_5a997000(void* a, const Tag& tag, void* b);
 
-void BGSEquipSlot_ForEachRequiredBaseSlot_lambda_5a997000(void* a, void* b)
+void BGSEquipSlot_ForEachRequiredBaseSlot_lambda_5a997000(void* a, void* arFunctor)
 {
-    BGSEquipSlot_ForEachBaseSlot_lambda_b46c7991_lambda_5a997000(a, Tag(), b);
+    BGSEquipSlot_ForEachBaseSlot_lambda_b46c7991_lambda_5a997000(a, Tag(), arFunctor);
 }
 }   // namespace ns_BGSEquipSlot_ForEachRequiredBaseSlot_lambda_5a997000
 
@@ -3440,17 +3440,17 @@ struct BGSInventoryItem
 
 extern bool BGSInventoryItem_Stack_operator_eq(Stack* node, void* value);
 
-int BGSInventoryItem::ForEachStack(SearchData* search)
+int BGSInventoryItem::ForEachStack(SearchData* arFunctor)
 {
     Stack* node = spStackData;
     int missing = 1;
     while (missing == 1 && node)
     {
-        void* value = *search->value;
+        void* value = *arFunctor->value;
         bool found = BGSInventoryItem_Stack_operator_eq(node, value);
         if (!found)
         {
-            ++*search->count;
+            ++*arFunctor->count;
         }
         node = node->spNextStack;
         missing = !found;
@@ -3621,7 +3621,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_ActorEquipManagerEvent_Event_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_ActorEquipManagerEvent_Event_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -3635,7 +3635,7 @@ void Unknown::BSTEventSource_ActorEquipManagerEvent_Event_Notify(const UnknownEv
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }

@@ -30,9 +30,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool PackageDataUseWeapon_lambda_3917b636_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *value, *key);
+bool PackageDataUseWeapon_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -61,9 +61,9 @@ struct AssetManager
 extern AssetManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(AssetRegistry* registry, Asset* asset);
 
-bool PackageDataUseWeapon_lambda_4b841932_operator_call(const void*, Asset* const& entry)
+bool PackageDataUseWeapon_lambda_4b841932_operator_call(const void*, Asset* const& aHandle)
 {
-    Asset* asset = entry;
+    Asset* asset = aHandle;
     AssetManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     const uint32_t kind = asset->referenceState & 0x70000000u;
     if (kind == 0x10000000u || kind == 0x20000000u)
@@ -150,23 +150,23 @@ struct Arg1
 
 extern void* TESUseWeaponPackageData_vftable[];
 
-TESUseWeaponPackageData* TESUseWeaponPackageData_ctor_PACK_USE_WEAPON_DATA_PKW3(TESUseWeaponPackageData* apThis, Arg1* apArg1)
+TESUseWeaponPackageData* TESUseWeaponPackageData_ctor_PACK_USE_WEAPON_DATA_PKW3(TESUseWeaponPackageData* apThis, Arg1* eDialData)
 {
 	apThis->pVtable = TESUseWeaponPackageData_vftable;
 	apThis->pAttackTarget = 0;
 	apThis->pTargetLocation = 0;
-	apThis->pWeapon = (unsigned __int64)apArg1->u14;
-	apThis->bAlwaysHit = (unsigned char)apArg1->u0;
-	apThis->bDoNoDamage = (unsigned char)apArg1->u1;
-	apThis->bCrouch = (unsigned char)apArg1->u2;
-	apThis->bHoldFire = (unsigned char)apArg1->u3;
-	apThis->bVolleyFire = (unsigned char)apArg1->u4;
-	apThis->bRepeatFire = (unsigned char)apArg1->u5;
-	apThis->sBurstCount = (unsigned short)apArg1->u6;
-	apThis->sVolleyShotsMin = (unsigned short)apArg1->u8;
-	apThis->sVolleyShotsMax = (unsigned short)apArg1->ua;
-	apThis->fVolleyWaitMin = apArg1->uc;
-	apThis->fVolleyWaitMax = apArg1->u10;
+	apThis->pWeapon = (unsigned __int64)eDialData->u14;
+	apThis->bAlwaysHit = (unsigned char)eDialData->u0;
+	apThis->bDoNoDamage = (unsigned char)eDialData->u1;
+	apThis->bCrouch = (unsigned char)eDialData->u2;
+	apThis->bHoldFire = (unsigned char)eDialData->u3;
+	apThis->bVolleyFire = (unsigned char)eDialData->u4;
+	apThis->bRepeatFire = (unsigned char)eDialData->u5;
+	apThis->sBurstCount = (unsigned short)eDialData->u6;
+	apThis->sVolleyShotsMin = (unsigned short)eDialData->u8;
+	apThis->sVolleyShotsMax = (unsigned short)eDialData->ua;
+	apThis->fVolleyWaitMin = eDialData->uc;
+	apThis->fVolleyWaitMax = eDialData->u10;
 	return apThis;
 }
 }   // namespace ns_TESUseWeaponPackageData_ctor_PACK_USE_WEAPON_DATA_PKW3
@@ -209,7 +209,7 @@ uint64_t TESUseWeaponPackageData_ctor_PACK_USE_WEAPON_DATA_PKW2(uint64_t self, u
 
 // @f4 0x140724250
 namespace ns_TESUseWeaponPackageData_Copy {
-extern int MemoryManager_Instance_uiinitFence;struct Allocator{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);void MemoryManager_Deallocate(void*,bool);};extern Allocator MemoryManager_Instance_cbuffer;void* Allocate(size_t n){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);return MemoryManager_Instance_cbuffer.MemoryManager_Allocate(n,0,false);}void Free(void* p){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.MemoryManager_Deallocate(p,false);}struct Target{void* field0;void* field8;void* field10;void PackageTarget_dtor();Target* PackageTarget_ctor();void PackageTarget_Copy(const Target*);};struct Location{virtual ~Location();void* field8;void* field10;void* field18;Location* PackageLocation_ctor();void PackageLocation_Copy(const Location*,bool);};class TESUseWeaponPackageData:public TESPackageData{public:Target* target;Location* location;unsigned char b18,b19,b1a,b1b,b1c,b1d;unsigned short s1e,s20,s22;float f24,f28;void* p30;void Copy(TESPackageData*);};void TESUseWeaponPackageData::Copy(TESPackageData* value){TESUseWeaponPackageData* other=dynamic_cast<TESUseWeaponPackageData*>(value);if(!other)return;{Target* old=target;if(old){old->PackageTarget_dtor();Free(old);}}target=0;if(other->target){Target* p=(Target*)Allocate(sizeof(Target));target=p?p->PackageTarget_ctor():0;target->PackageTarget_Copy(other->target);}p30=other->p30;delete location;location=0;if(other->location){Location* p=(Location*)Allocate(sizeof(Location));location=p?p->PackageLocation_ctor():0;location->PackageLocation_Copy(other->location,false);}b18=other->b18;b19=other->b19;b1a=other->b1a;b1b=other->b1b;b1c=other->b1c;b1d=other->b1d;s1e=other->s1e;s20=other->s20;s22=other->s22;f24=other->f24;f28=other->f28;}
+extern int MemoryManager_Instance_uiinitFence;struct Allocator{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);void MemoryManager_Deallocate(void*,bool);};extern Allocator MemoryManager_Instance_cbuffer;void* Allocate(size_t n){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);return MemoryManager_Instance_cbuffer.MemoryManager_Allocate(n,0,false);}void Free(void* p){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.MemoryManager_Deallocate(p,false);}struct Target{void* field0;void* field8;void* field10;void PackageTarget_dtor();Target* PackageTarget_ctor();void PackageTarget_Copy(const Target*);};struct Location{virtual ~Location();void* field8;void* field10;void* field18;Location* PackageLocation_ctor();void PackageLocation_Copy(const Location*,bool);};class TESUseWeaponPackageData:public TESPackageData{public:Target* target;Location* location;unsigned char b18,b19,b1a,b1b,b1c,b1d;unsigned short s1e,s20,s22;float f24,f28;void* p30;void Copy(TESPackageData*);};void TESUseWeaponPackageData::Copy(TESPackageData* apCopy){TESUseWeaponPackageData* other=dynamic_cast<TESUseWeaponPackageData*>(apCopy);if(!other)return;{Target* old=target;if(old){old->PackageTarget_dtor();Free(old);}}target=0;if(other->target){Target* p=(Target*)Allocate(sizeof(Target));target=p?p->PackageTarget_ctor():0;target->PackageTarget_Copy(other->target);}p30=other->p30;delete location;location=0;if(other->location){Location* p=(Location*)Allocate(sizeof(Location));location=p?p->PackageLocation_ctor():0;location->PackageLocation_Copy(other->location,false);}b18=other->b18;b19=other->b19;b1a=other->b1a;b1b=other->b1b;b1c=other->b1c;b1d=other->b1d;s1e=other->s1e;s20=other->s20;s22=other->s22;f24=other->f24;f28=other->f28;}
 }   // namespace ns_TESUseWeaponPackageData_Copy
 
 // @f4 0x140724570
@@ -329,27 +329,27 @@ struct TESUseWeaponPackageData {
 };
 
 // src: RTTI, save virtual and New Vegas use-weapon package counterpart
-void TESUseWeaponPackageData::SaveGame(BGSSaveFormBuffer* output) {
-    output->SaveData(&flags[0], sizeof(flags[0]));
-    output->SaveData(&flags[1], sizeof(flags[1]));
-    output->SaveData(&flags[2], sizeof(flags[2]));
-    output->SaveData(&flags[3], sizeof(flags[3]));
-    output->SaveData(&flags[4], sizeof(flags[4]));
-    output->SaveData(&flags[5], sizeof(flags[5]));
-    output->SaveData(&burstCount, sizeof(burstCount));
-    output->SaveData(&volleyMin, sizeof(volleyMin));
-    output->SaveData(&volleyMax, sizeof(volleyMax));
-    output->SaveData(&waitMin, sizeof(waitMin));
-    output->SaveData(&waitMax, sizeof(waitMax));
-    BGSSaveGameBuffer_SaveFormID_TESForm(output, weapon, false);
-    bool hasTarget = target != 0;
-    output->SaveData(&hasTarget, sizeof(hasTarget));
-    if (hasTarget)
-        PackageTarget_SaveGame(target, output);
-    bool hasLocation = location != 0;
-    output->SaveData(&hasLocation, sizeof(hasLocation));
-    if (hasLocation)
-        PackageLocation_SaveGame(location, output);
+void TESUseWeaponPackageData::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) {
+    apSaveGameBuffer->SaveData(&flags[0], sizeof(flags[0]));
+    apSaveGameBuffer->SaveData(&flags[1], sizeof(flags[1]));
+    apSaveGameBuffer->SaveData(&flags[2], sizeof(flags[2]));
+    apSaveGameBuffer->SaveData(&flags[3], sizeof(flags[3]));
+    apSaveGameBuffer->SaveData(&flags[4], sizeof(flags[4]));
+    apSaveGameBuffer->SaveData(&flags[5], sizeof(flags[5]));
+    apSaveGameBuffer->SaveData(&burstCount, sizeof(burstCount));
+    apSaveGameBuffer->SaveData(&volleyMin, sizeof(volleyMin));
+    apSaveGameBuffer->SaveData(&volleyMax, sizeof(volleyMax));
+    apSaveGameBuffer->SaveData(&waitMin, sizeof(waitMin));
+    apSaveGameBuffer->SaveData(&waitMax, sizeof(waitMax));
+    BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, weapon, false);
+    bool bhasTarget = target != 0;
+    apSaveGameBuffer->SaveData(&bhasTarget, sizeof(bhasTarget));
+    if (bhasTarget)
+        PackageTarget_SaveGame(target, apSaveGameBuffer);
+    bool bhasLocation = location != 0;
+    apSaveGameBuffer->SaveData(&bhasLocation, sizeof(bhasLocation));
+    if (bhasLocation)
+        PackageLocation_SaveGame(location, apSaveGameBuffer);
 }
 }   // namespace ns_TESUseWeaponPackageData_SaveGame
 
@@ -414,37 +414,37 @@ struct TESUseWeaponPackageData
     TESObjectWEAP* pWeapon;  // 30
 };
 
-void TESUseWeaponPackageData_LoadGame(TESUseWeaponPackageData* record, Reader* reader)
+void TESUseWeaponPackageData_LoadGame(TESUseWeaponPackageData* record, Reader* apLoadGameBuffer)
 {
-    BGSLoadGameBuffer_LoadDataEndian(reader, &record->bAlwaysHit, 1, 1);
-    BGSLoadGameBuffer_LoadDataEndian(reader, &record->bDoNoDamage, 1, 1);
-    BGSLoadGameBuffer_LoadDataEndian(reader, &record->bCrouch, 1, 1);
-    BGSLoadGameBuffer_LoadDataEndian(reader, &record->bHoldFire, 1, 1);
-    BGSLoadGameBuffer_LoadDataEndian(reader, &record->bVolleyFire, 1, 1);
-    BGSLoadGameBuffer_LoadDataEndian(reader, &record->bRepeatFire, 1, 1);
-    BGSLoadGameBuffer_LoadDataEndian(reader, &record->sBurstCount, 2, 2);
-    BGSLoadGameBuffer_LoadDataEndian(reader, &record->sVolleyShotsMin, 2, 2);
-    BGSLoadGameBuffer_LoadDataEndian(reader, &record->sVolleyShotsMax, 2, 2);
-    BGSLoadGameBuffer_LoadDataEndian(reader, &record->fVolleyWaitMin, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(reader, &record->fVolleyWaitMax, 4, 4);
-    record->pWeapon = dynamic_cast<TESObjectWEAP*>(ReadForm(reader));
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &record->bAlwaysHit, 1, 1);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &record->bDoNoDamage, 1, 1);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &record->bCrouch, 1, 1);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &record->bHoldFire, 1, 1);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &record->bVolleyFire, 1, 1);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &record->bRepeatFire, 1, 1);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &record->sBurstCount, 2, 2);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &record->sVolleyShotsMin, 2, 2);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &record->sVolleyShotsMax, 2, 2);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &record->fVolleyWaitMin, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &record->fVolleyWaitMax, 4, 4);
+    record->pWeapon = dynamic_cast<TESObjectWEAP*>(ReadForm(apLoadGameBuffer));
 
     bool hasPartA = false;
-    BGSLoadGameBuffer_LoadDataEndian(reader, &hasPartA, 1, 1);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &hasPartA, 1, 1);
     if (hasPartA) {
         void* memory = HeapAllocate(0x18);
         PartA* part = memory ? PackageTarget_ctor(memory) : 0;
         record->pAttackTarget = part;
-        PackageTarget_LoadGame(part, reader);
+        PackageTarget_LoadGame(part, apLoadGameBuffer);
     }
 
-    bool hasPartB = false;
-    BGSLoadGameBuffer_LoadDataEndian(reader, &hasPartB, 1, 1);
-    if (hasPartB) {
+    bool bhasLocation = false;
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &bhasLocation, 1, 1);
+    if (bhasLocation) {
         void* memory = HeapAllocate(0x20);
         PartB* part = memory ? PackageLocation_ctor(memory) : 0;
         record->pTargetLocation = part;
-        PackageLocation_LoadGame(part, reader);
+        PackageLocation_LoadGame(part, apLoadGameBuffer);
     }
 }
 }   // namespace ns_TESUseWeaponPackageData_LoadGame
@@ -594,9 +594,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool PackageDataUseWeapon_lambda_dccd8acd_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
+bool PackageDataUseWeapon_lambda_dccd8acd_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -627,10 +627,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool PackageDataUseWeapon_lambda_8dac12c0_operator_call(void* context, Entry** item)
+bool PackageDataUseWeapon_lambda_8dac12c0_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -648,10 +648,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool PackageDataUseWeapon_lambda_8dac12c0_helper_func_cdecl(ManagedObject* const& object)
+bool PackageDataUseWeapon_lambda_8dac12c0_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -667,9 +667,9 @@ namespace ns_PackageDataUseWeapon_lambda_ffe042d3_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool PackageDataUseWeapon_lambda_ffe042d3_operator_call(void*, void** handle)
+bool PackageDataUseWeapon_lambda_ffe042d3_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_PackageDataUseWeapon_lambda_ffe042d3_operator_call
@@ -681,9 +681,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool PackageDataUseWeapon_lambda_ffe042d3_helper_func_cdecl(void* const& item)
+bool PackageDataUseWeapon_lambda_ffe042d3_helper_func_cdecl(void* const& aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_PackageDataUseWeapon_lambda_ffe042d3_helper_func_cdecl
@@ -701,10 +701,10 @@ struct TypeMatcher {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int PackageDataUseWeapon_lambda_f5cd2171_operator_call(TypeMatcher* matcher, Form** slot)
+int PackageDataUseWeapon_lambda_f5cd2171_operator_call(TypeMatcher* matcher, Form** arEquippedItem)
 {
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, slot);
+    if ((*arEquippedItem)->formType == *matcher->type)
+        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
     return 1;
 }
 }   // namespace ns_PackageDataUseWeapon_lambda_f5cd2171_operator_call
@@ -732,10 +732,10 @@ struct TypeMatcher {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int PackageDataUseWeapon_lambda_4a7745f2_operator_call(TypeMatcher* matcher, Form** slot)
+int PackageDataUseWeapon_lambda_4a7745f2_operator_call(TypeMatcher* matcher, Form** arEquippedItem)
 {
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, slot);
+    if ((*arEquippedItem)->formType == *matcher->type)
+        BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
     return 1;
 }
 }   // namespace ns_PackageDataUseWeapon_lambda_4a7745f2_operator_call

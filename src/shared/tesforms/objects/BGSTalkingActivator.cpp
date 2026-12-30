@@ -20,10 +20,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSTalkingActivator_lambda_3917b636_operator_call(const uint32_t& key, void* const& item)
+bool BGSTalkingActivator_lambda_3917b636_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -36,10 +36,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSTalkingActivator_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool BGSTalkingActivator_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -240,23 +240,23 @@ void TESFile_GetChunkData_uint(TESFile* file, void* buffer, uint32_t size);  // 
 void TESObjectACTI_LoadActivatorData(BGSTalkingActivator* form, TESFile* file);    // activator chunk handler
 
 // src: RTTI (BGSTalkingActivator vtable slot 9, TESForm::Load)
-bool BGSTalkingActivator_Load(BGSTalkingActivator* form, TESFile* file)
+bool BGSTalkingActivator_Load(BGSTalkingActivator* form, TESFile* apFile)
 {
-    TESForm_LoadForm(form, file);
+    TESForm_LoadForm(form, apFile);
     TESForm_SetInitialized(form, 0);
-    for (uint32_t chunk = TESFile_GetTESChunk(file); chunk != 0; chunk = TESFile_GetTESChunk(file)) {
+    for (uint32_t chunk = TESFile_GetTESChunk(apFile); chunk != 0; chunk = TESFile_GetTESChunk(apFile)) {
         switch (chunk) {
         case 0x4D414E56: {   // 'VNAM'
-            uint32_t voiceTypeID = 0;
-            TESFile_GetChunkData_uint(file, &voiceTypeID, 4);
-            form->voiceType = (BGSVoiceType*)(uintptr_t)voiceTypeID;
+            uint32_t itempint = 0;
+            TESFile_GetChunkData_uint(apFile, &itempint, 4);
+            form->voiceType = (BGSVoiceType*)(uintptr_t)itempint;
             break;
         }
         default:
-            TESObjectACTI_LoadActivatorData(form, file);
+            TESObjectACTI_LoadActivatorData(form, apFile);
             break;
         }
-        if (!TESFile_NextChunk(file)) {
+        if (!TESFile_NextChunk(apFile)) {
             break;
         }
     }
@@ -408,10 +408,10 @@ struct BGSLoadFormBuffer {
     uint32_t iOldChangeFlags;
 };
 
-extern "C" void BGSTalkingActivator_Revert(BGSTalkingActivator* self, BGSLoadFormBuffer* param)
+extern "C" void BGSTalkingActivator_Revert(BGSTalkingActivator* self, BGSLoadFormBuffer* apLoadGameBuffer)
 {
     TESForm_Revert(self);
-    uint32_t v = param->iOldChangeFlags;
+    uint32_t v = apLoadGameBuffer->iOldChangeFlags;
     v = v >> 0x17;
     if ((uint8_t)v & 1) {
         self->pTempRef = 0;
@@ -508,10 +508,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSTalkingActivator_lambda_d0f9c740_operator_call(const uint32_t& key, void* const& item)
+bool BGSTalkingActivator_lambda_d0f9c740_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -522,9 +522,9 @@ namespace ns_BGSTalkingActivator_lambda_8d73318d_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool BGSTalkingActivator_lambda_8d73318d_operator_call(void*, void* entry)
+bool BGSTalkingActivator_lambda_8d73318d_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSTalkingActivator_lambda_8d73318d_operator_call
@@ -535,9 +535,9 @@ namespace ns_BGSTalkingActivator_lambda_8d73318d_helper_func_cdecl {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool BGSTalkingActivator_lambda_8d73318d_helper_func_cdecl(void** handle)
+bool BGSTalkingActivator_lambda_8d73318d_helper_func_cdecl(void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSTalkingActivator_lambda_8d73318d_helper_func_cdecl
@@ -549,10 +549,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSTalkingActivator_lambda_23243045_operator_call(void* context, ManagedObject* const& object)
+bool BGSTalkingActivator_lambda_23243045_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -569,10 +569,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSTalkingActivator_lambda_23243045_helper_func_cdecl(ManagedObject* const& object)
+bool BGSTalkingActivator_lambda_23243045_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -587,12 +587,12 @@ namespace ns_BGSTalkingActivator_lambda_4adb17b1_operator_call {
 uint32_t BSTArray_EquippedItem_BSScrapArrayAllocator_Add(FormEntryArray* output, const FormEntry* entry);
 
 // src: reasoned name from comparing the form type before appending its entry.
-int CollectMatchingFormType(FormTypeCollector* collector, const FormEntry& entry)
+int CollectMatchingFormType(FormTypeCollector* collector, const FormEntry& arEquippedItem)
 {
     const uint8_t wantedType = *collector->formType;
-    const uint8_t entryType = reinterpret_cast<const uint8_t*>(entry.form)[0x1a];
+    const uint8_t entryType = reinterpret_cast<const uint8_t*>(arEquippedItem.form)[0x1a];
     if (entryType == wantedType) {
-        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*collector->output, &entry);
+        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*collector->output, &arEquippedItem);
     }
     return 1;
 }
@@ -623,10 +623,10 @@ struct TypeMatcher {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int BGSTalkingActivator_lambda_a16b0356_operator_call(TypeMatcher* matcher, Form** slot)
+int BGSTalkingActivator_lambda_a16b0356_operator_call(TypeMatcher* matcher, Form** arEquippedItem)
 {
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, slot);
+    if ((*arEquippedItem)->formType == *matcher->type)
+        BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
     return 1;
 }
 }   // namespace ns_BGSTalkingActivator_lambda_a16b0356_operator_call
@@ -1049,12 +1049,12 @@ public:
     void SetObjectVoiceType(BGSVoiceType* voiceType);
 };
 
-void BGSTalkingActivator::SetObjectVoiceType(BGSVoiceType* voiceType)
+void BGSTalkingActivator::SetObjectVoiceType(BGSVoiceType* apVoiceType)
 {
     // The voice type follows the inherited activator data.
     BGSVoiceType*& objectVoiceType =
         *reinterpret_cast<BGSVoiceType**>(reinterpret_cast<char*>(this) + 0x150);
-    objectVoiceType = voiceType;
+    objectVoiceType = apVoiceType;
 }
 }   // namespace ns_BGSTalkingActivator_SetObjectVoiceType
 
@@ -1089,12 +1089,12 @@ public:
     void SetVoiceType(BGSVoiceType* voiceType);
 };
 
-void BGSTalkingActivator::SetVoiceType(BGSVoiceType* voiceType)
+void BGSTalkingActivator::SetVoiceType(BGSVoiceType* apVoiceType)
 {
     // The voice type follows the inherited activator data.
     BGSVoiceType*& objectVoiceType =
         *reinterpret_cast<BGSVoiceType**>(reinterpret_cast<char*>(this) + 0x150);
-    objectVoiceType = voiceType;
+    objectVoiceType = apVoiceType;
 }
 }   // namespace ns_BGSTalkingActivator_SetVoiceType
 

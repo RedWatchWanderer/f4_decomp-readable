@@ -262,10 +262,10 @@ extern void BSResource_EntryDBBase_LoadEntryFromQueue_BSStaticTriShapeDB(void *o
                            const CachedRecordInfo *record, uint32_t flags);
 
 // src: reasoned transfer of a cached record including its fixed-string name.
-void TransferCachedRecord(void *owner, const void *key) {
-  CachedRecordInfo record;
-  if (BSResource_Streamer_PopMatchingEntry_BSStaticTriShapeDB(static_cast<uint8_t *>(owner) + 0x100, key, &record))
-    BSResource_EntryDBBase_LoadEntryFromQueue_BSStaticTriShapeDB(owner, key, &record, 0);
+void TransferCachedRecord(void *owner, const void *apEntry) {
+  CachedRecordInfo cargs;
+  if (BSResource_Streamer_PopMatchingEntry_BSStaticTriShapeDB(static_cast<uint8_t *>(owner) + 0x100, apEntry, &cargs))
+    BSResource_EntryDBBase_LoadEntryFromQueue_BSStaticTriShapeDB(owner, apEntry, &cargs, 0);
 }
 }   // namespace ns_BSResource_EntryDBBase_ForceLoadEntry_BSStaticTriShapeDB
 

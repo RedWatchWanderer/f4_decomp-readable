@@ -18,7 +18,7 @@ extern int MemoryManager_Instance_uiinitFence;struct Heap{void MemoryManager_Upd
 struct CacheDrive;struct Request;struct Task{virtual void v0();virtual void Complete(unsigned,void*);};extern const char str_BSResource_CacheDrive_thread[];
 struct Ctor_BSResource_CacheDrive_Impl_ctor{virtual void DeleteThis(unsigned);void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;long count;unsigned field54;void* field58;HANDLE handle;Task* task;unsigned field70,token;void* field78;void* field80;void* field88;void* field90;Ctor_BSResource_CacheDrive_Impl_ctor(CacheDrive*,Request*,unsigned);void BSThread_Initialize(unsigned,const char*);};
 struct CacheDrive{void* field0;void* field8;Ctor_BSResource_CacheDrive_Impl_ctor* worker;void* field18;void* field20;unsigned field28;unsigned char field2c;bool enabled;bool BSResource_CacheDrive_RegisterTask(Request*,unsigned);};
-bool CacheDrive::BSResource_CacheDrive_RegisterTask(Request* request,unsigned mode){if(worker)WaitForSingleObject(worker->handle,INFINITE);if(enabled){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);void* memory=MemoryManager_Instance_cbuffer.MemoryManager_Allocate(sizeof(Ctor_BSResource_CacheDrive_Impl_ctor),0,false);Ctor_BSResource_CacheDrive_Impl_ctor* result=memory?new(memory)Ctor_BSResource_CacheDrive_Impl_ctor(this,request,mode):0;Ctor_BSResource_CacheDrive_Impl_ctor* old=worker;if(result!=old){if(result)_InterlockedIncrement(&result->count);worker=result;if(old&&_InterlockedExchangeAdd(&old->count,-1)-1==0)old->DeleteThis(1);}Ctor_BSResource_CacheDrive_Impl_ctor* p=worker;p->BSThread_Initialize(0x4000,str_BSResource_CacheDrive_thread);if(p->token!=0xffffffffu)p->task->Complete(p->token,&p->field78);}return enabled;}
+bool CacheDrive::BSResource_CacheDrive_RegisterTask(Request* arspTask,unsigned auiPriority){if(worker)WaitForSingleObject(worker->handle,INFINITE);if(enabled){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);void* memory=MemoryManager_Instance_cbuffer.MemoryManager_Allocate(sizeof(Ctor_BSResource_CacheDrive_Impl_ctor),0,false);Ctor_BSResource_CacheDrive_Impl_ctor* result=memory?new(memory)Ctor_BSResource_CacheDrive_Impl_ctor(this,arspTask,auiPriority):0;Ctor_BSResource_CacheDrive_Impl_ctor* old=worker;if(result!=old){if(result)_InterlockedIncrement(&result->count);worker=result;if(old&&_InterlockedExchangeAdd(&old->count,-1)-1==0)old->DeleteThis(1);}Ctor_BSResource_CacheDrive_Impl_ctor* p=worker;p->BSThread_Initialize(0x4000,str_BSResource_CacheDrive_thread);if(p->token!=0xffffffffu)p->task->Complete(p->token,&p->field78);}return enabled;}
 }   // namespace ns_BSResource_CacheDrive_RegisterTask
 
 // @f4 0x141b88d20
@@ -616,8 +616,8 @@ extern void BSResource_CacheDrive_Task_OnValid(const OpPtr &, CacheDrive &);
 
 // src: PC_PDB_2019 0x141b89290
 void CacheDrive::Task::Cache(CacheContext &arCtx) {
-  BSTSmartPointer<AsyncStream> spAsyncDest;
-  BSTSmartPointer<Stream> spDest;
+  BSTSmartPointer<AsyncStream> spdestAsync;
+  BSTSmartPointer<Stream> spdest;
   ErrorCode result = CopyFailed;
   if (!bInitialCachingCompleted)
     BeginInitialCaching();
@@ -631,48 +631,48 @@ void CacheDrive::Task::Cache(CacheContext &arCtx) {
     BSResource_CacheDrive_CacheContext_TestProgress(&arCtx);
     BSResource_MakeDirectoryTree(op->pDestLocation->prefix, op->Path);
     const char *name = op->Path.QString();
-    if (op->pDestLocation->CreateAsyncStream(name, spAsyncDest)) {
+    if (op->pDestLocation->CreateAsyncStream(name, spdestAsync)) {
       if (op->spAsyncSource) {
-        spAsyncDest->Open();
+        spdestAsync->Open();
         VMessage(str_Begin_AsyncCopy_s, op->Path.QString());
         result =
-            BSResource_CacheDrive_Task_CopyStreamASync(this, arCtx, spAsyncDest, AsyncFunctor(op->spAsyncSource, op->uiFileSize), op);
+            BSResource_CacheDrive_Task_CopyStreamASync(this, arCtx, spdestAsync, AsyncFunctor(op->spAsyncSource, op->uiFileSize), op);
       } else if (op->spSource) {
         name = op->Path.QString();
-        if (op->pDestLocation->CreateStream(name, spDest)) {
-          result = BSResource_CacheDrive_Task_SetDestStreamSize(spDest, op->uiFileSize);
+        if (op->pDestLocation->CreateStream(name, spdest)) {
+          result = BSResource_CacheDrive_Task_SetDestStreamSize(spdest, op->uiFileSize);
           if (result == Success) {
             VMessage(str_Begin_StandardCopy_s, op->Path.QString());
             result =
-                BSResource_CacheDrive_Task_CopyStream_BSResource_StandardFunctor(this, arCtx, spDest, StandardFunctor(op->spSource, op->uiFileSize), op);
+                BSResource_CacheDrive_Task_CopyStream_BSResource_StandardFunctor(this, arCtx, spdest, StandardFunctor(op->spSource, op->uiFileSize), op);
           }
         }
       }
     } else {
       name = op->Path.QString();
-      if (op->pDestLocation->CreateStream(name, spDest)) {
-        result = BSResource_CacheDrive_Task_SetDestStreamSize(spDest, op->uiFileSize);
+      if (op->pDestLocation->CreateStream(name, spdest)) {
+        result = BSResource_CacheDrive_Task_SetDestStreamSize(spdest, op->uiFileSize);
         if (op->spAsyncSource && result == Success) {
           VMessage(str_Begin_StandardCopy_s, op->Path.QString());
           result =
-              BSResource_CacheDrive_Task_CopyStream_BSResource_AsyncFunctor(this, arCtx, spDest, AsyncFunctor(op->spAsyncSource, op->uiFileSize), op);
+              BSResource_CacheDrive_Task_CopyStream_BSResource_AsyncFunctor(this, arCtx, spdest, AsyncFunctor(op->spAsyncSource, op->uiFileSize), op);
         }
         if (op->spSource && result == Success) {
           VMessage(str_Begin_StandardCopy_s, op->Path.QString());
-          result = BSResource_CacheDrive_Task_CopyStream_BSResource_StandardFunctor(this, arCtx, spDest, StandardFunctor(op->spSource, op->uiFileSize), op);
+          result = BSResource_CacheDrive_Task_CopyStream_BSResource_StandardFunctor(this, arCtx, spdest, StandardFunctor(op->spSource, op->uiFileSize), op);
         }
       }
     }
     if (result == Success) {
-      Info info;
+      Info sourceInfo;
       StreamBase *src = op->spAsyncSource;
       if (!src)
         src = op->spSource;
-      if (src && src->DoGetInfo(info) == Success) {
+      if (src && src->DoGetInfo(sourceInfo) == Success) {
         char path[260];
         strcpy_s(path, sizeof path, op->pDestLocation->prefix.QString());
         strcat_s(path, sizeof path, op->Path.QString());
-        BSSystemFile_SetTime(path, &info.createTime, &info.modifyTime, &info.modifyTime);
+        BSSystemFile_SetTime(path, &sourceInfo.createTime, &sourceInfo.modifyTime, &sourceInfo.modifyTime);
       }
       BSResource_CacheDrive_Task_OnValid(op, arCtx.rCacheDrive);
     } else {

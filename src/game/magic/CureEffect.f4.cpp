@@ -146,10 +146,10 @@ public:
 };
 
 // src: PC_PDB_2019 0x140c59160
-ActiveEffect* CureEffect::InstantiateCureParalysis(Actor* target, MagicItem* item, EffectItem* effect)
+ActiveEffect* CureEffect::InstantiateCureParalysis(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect)
 {
     ScopedMemoryContext context(0x5C);
-    return new (MemoryManager::Instance().Allocate(sizeof(CureEffect), 0, false)) CureEffect(target, item, effect, 0x15);
+    return new (MemoryManager::Instance().Allocate(sizeof(CureEffect), 0, false)) CureEffect(apCaster, apSpell, apEffect, 0x15);
 }
 }   // namespace ns_CureEffect_InstantiateCureParalysis
 
@@ -240,9 +240,9 @@ public:
 };
 
 // src: PC_PDB_2019 0x140c59320
-ActiveEffect* CureEffect::InstantiateCurePoison(Actor* target, MagicItem* item, EffectItem* effect)
+ActiveEffect* CureEffect::InstantiateCurePoison(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect)
 {
     ScopedMemoryContext context(0x5C);
-    return new (MemoryManager::Instance().Allocate(sizeof(CureEffect), 0, false)) CureEffect(target, item, effect, 5, 0xFFFFFFFF);
+    return new (MemoryManager::Instance().Allocate(sizeof(CureEffect), 0, false)) CureEffect(apCaster, apSpell, apEffect, 5, 0xFFFFFFFF);
 }
 }   // namespace ns_CureEffect_InstantiateCurePoison

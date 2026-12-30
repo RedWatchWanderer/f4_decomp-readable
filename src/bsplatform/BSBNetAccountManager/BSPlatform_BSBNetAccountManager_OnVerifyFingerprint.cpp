@@ -52,30 +52,30 @@ struct BSBNetAccountManager
     void BSPlatform_BSBNetAccountManager_OnVerifyFingerprint(unsigned __int64 operationId, bool result, BNetError errorCode, const void* httpResponse);
 };
 
-void BSBNetAccountManager::BSPlatform_BSBNetAccountManager_OnVerifyFingerprint(unsigned __int64 operationId, bool result, BNetError errorCode, const void* httpResponse)
+void BSBNetAccountManager::BSPlatform_BSBNetAccountManager_OnVerifyFingerprint(unsigned __int64 aOperationId, bool abResult, BNetError aeErrorCode, const void* arHttpResponseInfo)
 {
-    BSPlatform_BSBNetLogger_SubmitResponseForLogging_HttpResponseInfo(operationId, errorCode, httpResponse);
+    BSPlatform_BSBNetLogger_SubmitResponseForLogging_HttpResponseInfo(aOperationId, aeErrorCode, arHttpResponseInfo);
 
-    void* request = BSPlatform_BSBethesdaPlatform_GetRequest(this->pParent, operationId);
+    void* request = BSPlatform_BSBethesdaPlatform_GetRequest(this->pParent, aOperationId);
     if (request != nullptr)
     {
         int bnetResult = 0;  // BNET_SUCCESS
         VerifyRequest* verifyRequest = (VerifyRequest*)RTDynamicCast(request, 0, BSPlatform_BSAsyncRequestBase_RTTI_Type_Descriptor, BSPlatform_BSAsyncRequest, bnetResult);
         if (verifyRequest != nullptr)
         {
-            if (!result || errorCode != 0)
-                bnetResult = BSPlatform_GetBNetResult(errorCode);
+            if (!abResult || aeErrorCode != 0)
+                bnetResult = BSPlatform_GetBNetResult(aeErrorCode);
 
             if (verifyRequest->callback)
             {
                 __int64 ids[1];
                 std::atomic_signal_fence(std::memory_order_seq_cst);
-                __int64 t2 = operationId;
+                __int64 t2 = aOperationId;
                 ids[0] = t2;
                 int resultSlot = bnetResult;
                 verifyRequest->callback(&resultSlot, ids);
             }
         }
-        BSPlatform_BSBethesdaPlatform_DeleteRequest(this->pParent, operationId);
+        BSPlatform_BSBethesdaPlatform_DeleteRequest(this->pParent, aOperationId);
     }
 }

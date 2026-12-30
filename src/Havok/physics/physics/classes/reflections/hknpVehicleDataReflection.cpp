@@ -38,9 +38,9 @@ struct Object
 };
 
 
-void cleanupLoadedObjecthknpVehicleData(Object* apArg1)
+void cleanupLoadedObjecthknpVehicleData(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthknpVehicleData
 

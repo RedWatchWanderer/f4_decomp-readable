@@ -31,7 +31,7 @@ public:
 void hknpSimulation::checkConsistencyOfCacheStream(hknpWorld* world, int checkFlags,
                                                    hkBlockStream<hknpCollisionCache>& cacheStream,
                                                    hknpCollisionCacheStream& childCacheStream,
-                                                   bool allowUnusedData)
+                                                   bool grid)
 {
 }
 

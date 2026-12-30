@@ -28,7 +28,7 @@ extern char NiPoint3_UNIT_Y[];
 void MemoryManager_UpdateInitState(void*, void*);
 NiBoundingVolume* NiHalfSpaceBV_ctor_NiPoint3(unsigned __int64, void*, void*);
 
-NiBoundingVolume* NiHalfSpaceBV_CreateFromStream(unsigned __int64 auiArg0)
+NiBoundingVolume* NiHalfSpaceBV_CreateFromStream(unsigned __int64 kStream)
 {
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
@@ -45,7 +45,7 @@ NiBoundingVolume* NiHalfSpaceBV_CreateFromStream(unsigned __int64 auiArg0)
 	{
 	v0 = 0;
 	}
-	v0->LoadBinary(auiArg0);
+	v0->LoadBinary(kStream);
 	return v0;
 }
 }   // namespace ns_NiHalfSpaceBV_CreateFromStream
@@ -68,11 +68,11 @@ void NiBoundingVolume_LoadBinary(BoundingVolume*, Stream&);
 void NiPlane_LoadBinary(NiPlane*, Stream&);
 void NiPoint3_LoadBinary(Point3*, Stream&);
 
-void NiHalfSpaceBV::NiHalfSpaceBV_LoadBinary(Stream& stream)
+void NiHalfSpaceBV::NiHalfSpaceBV_LoadBinary(Stream& kStream)
 {
-    NiBoundingVolume_LoadBinary(&base, stream);
-    NiPlane_LoadBinary(&m_kPlane, stream);
-    return NiPoint3_LoadBinary(&center, stream);
+    NiBoundingVolume_LoadBinary(&base, kStream);
+    NiPlane_LoadBinary(&m_kPlane, kStream);
+    return NiPoint3_LoadBinary(&center, kStream);
 }
 }   // namespace ns_NiHalfSpaceBV_LoadBinary
 
@@ -81,7 +81,7 @@ namespace ns_NiHalfSpaceBV_SaveBinary {
 // Reference: saved FNV NiHalfSpaceBV stream method; target base and two member bindings independently verified. Reference name is not assumed as target identity.
 struct Stream;struct Member16 {float x,y,z,w;void NiPlane_SaveBinary(Stream&);};struct Member12 {float x,y,z;void NiPoint3_SaveBinary(Stream&);};
 struct NiHalfSpaceBV {void* field0;Member16 first;Member12 second;void NiBoundingVolume_SaveBinary(Stream&);void NiHalfSpaceBV_SaveBinary(Stream&);};
-void NiHalfSpaceBV::NiHalfSpaceBV_SaveBinary(Stream& stream){NiBoundingVolume_SaveBinary(stream);first.NiPlane_SaveBinary(stream);second.NiPoint3_SaveBinary(stream);}
+void NiHalfSpaceBV::NiHalfSpaceBV_SaveBinary(Stream& kStream){NiBoundingVolume_SaveBinary(kStream);first.NiPlane_SaveBinary(kStream);second.NiPoint3_SaveBinary(kStream);}
 }   // namespace ns_NiHalfSpaceBV_SaveBinary
 
 // @f4 0x141bee660
@@ -112,9 +112,9 @@ public:
     NiPlane plane;   // 008
 };
 
-bool NiHalfSpaceBV::Copy(const NiHalfSpaceBV& other) const
+bool NiHalfSpaceBV::Copy(const NiHalfSpaceBV& kABV) const
 {
-    return SetPlane(other.plane);
+    return SetPlane(kABV.plane);
 }
 }   // namespace ns_NiHalfSpaceBV_Copy
 
@@ -163,11 +163,11 @@ struct NiHalfSpaceBV
 
 // Tests two moving half spaces for contact within the time step: they always meet unless their
 // normals are opposite, and opposite half spaces meet when the gap closes in time.
-bool NiHalfSpaceBV_HalfSpaceHalfSpaceTestIntersect(float fTime, const NiHalfSpaceBV& kBV0, const NiPoint3& kV0, const NiHalfSpaceBV& kBV1,
+bool NiHalfSpaceBV_HalfSpaceHalfSpaceTestIntersect(float fTime, const NiHalfSpaceBV& kABV0, const NiPoint3& kV0, const NiHalfSpaceBV& kABV1,
     const NiPoint3& kV1)
 {
-    const NiPlane& kP0 = kBV0.GetPlane();
-    const NiPlane& kP1 = kBV1.GetPlane();
+    const NiPlane& kP0 = kABV0.GetPlane();
+    const NiPlane& kP1 = kABV1.GetPlane();
     if (kP0.GetNormal() * kP1.GetNormal() > -0.999999f)
         return true;
 
@@ -387,14 +387,14 @@ extern void* NiHalfSpaceBV_vftable[];
 void NiPlane_ctor(void*);
 void NiHalfSpaceBV_SetPlane(NiHalfSpaceBV*, void*);
 
-NiHalfSpaceBV* NiHalfSpaceBV_ctor(NiHalfSpaceBV* apThis, Arg1* apArg1)
+NiHalfSpaceBV* NiHalfSpaceBV_ctor(NiHalfSpaceBV* apThis, Arg1* kABV)
 {
 	apThis->pVtable = NiHalfSpaceBV_vftable;
 	NiPlane_ctor(&apThis->m_kPlane);
-	NiHalfSpaceBV_SetPlane(apThis, &apArg1->k8);
-	apThis->m_kCenter_x = apArg1->u18;
-	apThis->m_kCenter_y = apArg1->u1c;
-	apThis->m_kCenter_z = apArg1->u20;
+	NiHalfSpaceBV_SetPlane(apThis, &kABV->k8);
+	apThis->m_kCenter_x = kABV->u18;
+	apThis->m_kCenter_y = kABV->u1c;
+	apThis->m_kCenter_z = kABV->u20;
 	return apThis;
 }
 }   // namespace ns_NiHalfSpaceBV_ctor

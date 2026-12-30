@@ -233,9 +233,9 @@ void hknpConstraintAtomSolver::exportImpl(const hknpSimulationThreadContext* tl,
             schemas = com + sizeof(ConstraintHeader);
             break;
         }
-        unsigned char* runtimeBase = runtime;
-        const int stride = header->m_resultStride;
-        const ImmediateId immediateId = header->m_immediateId;
+        unsigned char* solverExport = runtime;
+        const int srStride = header->m_resultStride;
+        const ImmediateId immId = header->m_immediateId;
         const unsigned char constraintAtomFlags = header->m_flags;
         const ConstraintId constraintId = header->m_constraintId;
         unsigned int schemaIndex = 0;
@@ -246,41 +246,41 @@ void hknpConstraintAtomSolver::exportImpl(const hknpSimulationThreadContext* tl,
             case 0:
                 break;
             case 3:
-                runtime += short(stride) * reinterpret_cast<const SkipSchema*>(schemas)->m_resultCount;
+                runtime += short(srStride) * reinterpret_cast<const SkipSchema*>(schemas)->m_resultCount;
                 schemas += 16;
                 break;
             case 17:
                 schemas += 128;
-                writeThree(runtime, stride, rhs);
+                writeThree(runtime, srStride, rhs);
                 break;
             case 19:
                 schemas += 112;
-                writeZero(runtime, stride, rhs);
+                writeZero(runtime, srStride, rhs);
                 break;
             case 33:
                 schemas += 112;
-                writeThree(runtime, stride, rhs);
+                writeThree(runtime, srStride, rhs);
                 break;
             case 36:
                 schemas += 192;
-                writeThree(runtime, stride, rhs);
+                writeThree(runtime, srStride, rhs);
                 break;
             case 37:
                 schemas += 192;
-                writeThree(runtime, stride, rhs);
+                writeThree(runtime, srStride, rhs);
                 break;
             case 12:
                 schemas += 32;
-                writeZero(runtime, stride, rhs);
+                writeZero(runtime, srStride, rhs);
                 break;
             case 13:
             {
-                const AngularSchema& s = *reinterpret_cast<const AngularSchema*>(schemas);
+                const AngularSchema& sc = *reinterpret_cast<const AngularSchema*>(schemas);
                 schemas += 48;
                 ExportAccumulators_use(&accums, &npInfo, &lastIntegFactor);
-                const hkVector4f axisB = s.m_axisB;
+                const hkVector4f axisB = sc.m_axisB;
                 const hkVector4f angularB = accums.m_angularB;
-                const hkVector4f& axisA = s.m_axisA;
+                const hkVector4f& axisA = sc.m_axisA;
                 const hkSimdFloat32& deltaTime = npInfo.m_deltaTime;
                 const hkSimdFloat32& stepTime = npInfo.m_subStepDeltaTime;
                 hkVector4f v; v.setMul(axisA, accums.m_angularA); v.addMul(angularB, axisB);
@@ -288,37 +288,37 @@ void hknpConstraintAtomSolver::exportImpl(const hknpSimulationThreadContext* tl,
                 SolverResult* result = reinterpret_cast<SolverResult*>(runtime);
                 hkSimdFloat32 impulse; impulse.load<1>(rhs); impulse.store<1>(&result->m_impulseApplied);
                 internal.store<1>(&result->m_internalSolverData);
-                runtime += stride;
+                runtime += srStride;
                 rhs++;
                 break;
             }
             case 5:
                 schemas += 48;
-                writeZero(runtime, stride, rhs);
+                writeZero(runtime, srStride, rhs);
                 break;
             case 6:
                 schemas += 48;
-                writeZero(runtime, stride, rhs);
+                writeZero(runtime, srStride, rhs);
                 break;
             case 7:
                 schemas += 64;
-                writeZero(runtime, stride, rhs);
+                writeZero(runtime, srStride, rhs);
                 break;
             case 8:
                 schemas += 64;
-                writeZero(runtime, stride, rhs);
+                writeZero(runtime, srStride, rhs);
                 break;
             case 11:
                 schemas += 64;
-                writeZero(runtime, stride, rhs);
+                writeZero(runtime, srStride, rhs);
                 break;
             case 15:
             {
-                const AngularSchema& s = *reinterpret_cast<const AngularSchema*>(schemas);
+                const AngularSchema& sc = *reinterpret_cast<const AngularSchema*>(schemas);
                 schemas += 64;
                 ExportAccumulators_use(&accums, &npInfo, &lastIntegFactor);
-                hkSimdFloat32 drive = hkSimdFloat32::fromFloat(float(npInfo.m_numSteps) * s.m_parameters(2) + s.m_axisB(3)) * npInfo.m_subStepDeltaTime;
-                hkVector4f v; v.setMul(s.m_axisB, accums.m_angularB); v.addMul(accums.m_angularA, s.m_axisA);
+                hkSimdFloat32 drive = hkSimdFloat32::fromFloat(float(npInfo.m_numSteps) * sc.m_parameters(2) + sc.m_axisB(3)) * npInfo.m_subStepDeltaTime;
+                hkVector4f v; v.setMul(sc.m_axisB, accums.m_angularB); v.addMul(accums.m_angularA, sc.m_axisA);
                 hkSimdFloat32 rhsFactor = hkSimdFloat32::fromFloat(rhs[1]);
                 hkSimdFloat32 internal = (drive - v.horizontalAdd<3>() * npInfo.m_deltaTime) * rhsFactor;
                 SolverResult* result = reinterpret_cast<SolverResult*>(runtime);
@@ -334,18 +334,18 @@ void hknpConstraintAtomSolver::exportImpl(const hknpSimulationThreadContext* tl,
                         command->m_constraintId = constraintId; command->m_schemaIndex = schemaIndex;
                     }
                 }
-                runtime += 2 * stride;
+                runtime += 2 * srStride;
                 rhs += 2;
                 break;
             }
             case 14:
             {
-                const AngularSchema& s = *reinterpret_cast<const AngularSchema*>(schemas);
+                const AngularSchema& sc = *reinterpret_cast<const AngularSchema*>(schemas);
                 schemas += 48;
                 ExportAccumulators_use(&accums, &npInfo, &lastIntegFactor);
-                const float lastAngle = s.m_axisB(3);
+                const float lastAngle = sc.m_axisB(3);
                 hkSimdFloat32 drive = hkSimdFloat32::fromFloat(npInfo.m_dampDivTau) * npInfo.m_subStepDeltaTime * hkSimdFloat32::fromFloat(lastAngle);
-                hkVector4f v; v.setMul(s.m_axisB, accums.m_angularB); v.addMul(s.m_axisA, accums.m_angularA);
+                hkVector4f v; v.setMul(sc.m_axisB, accums.m_angularB); v.addMul(sc.m_axisA, accums.m_angularA);
                 hkSimdFloat32 internal = (drive - v.horizontalAdd<3>() * npInfo.m_deltaTime) * hkSimdFloat32::fromFloat(rhs[1]);
                 SolverResult* result = reinterpret_cast<SolverResult*>(runtime);
                 hkSimdFloat32 impulse; impulse.load<1>(rhs); impulse.store<1>(&result->m_impulseApplied);
@@ -360,18 +360,18 @@ void hknpConstraintAtomSolver::exportImpl(const hknpSimulationThreadContext* tl,
                         command->m_constraintId = constraintId; command->m_schemaIndex = schemaIndex;
                     }
                 }
-                runtime += 2 * stride;
+                runtime += 2 * srStride;
                 rhs += 2;
                 break;
             }
             case 9:
             {
-                const LinearSchema& s = *reinterpret_cast<const LinearSchema*>(schemas);
+                const LinearSchema& sc = *reinterpret_cast<const LinearSchema*>(schemas);
                 schemas += 64;
                 ExportAccumulators_use(&accums, &npInfo, &lastIntegFactor);
-                hkSimdFloat32 drive = hkSimdFloat32::fromFloat(npInfo.m_dampDivTau) * npInfo.m_subStepDeltaTime * hkSimdFloat32::fromFloat(s.m_axisLinear(3));
+                hkSimdFloat32 drive = hkSimdFloat32::fromFloat(npInfo.m_dampDivTau) * npInfo.m_subStepDeltaTime * hkSimdFloat32::fromFloat(sc.m_axisLinear(3));
                 hkVector4f relative; relative.setSub(accums.m_linearA, accums.m_linearB);
-                hkVector4f v; v.setMul(s.m_axisB, accums.m_angularB); v.addMul(s.m_axisA, accums.m_angularA); v.addMul(relative, s.m_axisLinear);
+                hkVector4f v; v.setMul(sc.m_axisB, accums.m_angularB); v.addMul(sc.m_axisA, accums.m_angularA); v.addMul(relative, sc.m_axisLinear);
                 hkSimdFloat32 internal = (drive - v.horizontalAdd<3>() * npInfo.m_deltaTime) * hkSimdFloat32::fromFloat(rhs[1]);
                 SolverResult* result = reinterpret_cast<SolverResult*>(runtime);
                 hkSimdFloat32 impulse; impulse.load<1>(rhs); impulse.store<1>(&result->m_impulseApplied);
@@ -386,18 +386,18 @@ void hknpConstraintAtomSolver::exportImpl(const hknpSimulationThreadContext* tl,
                         command->m_constraintId = constraintId; command->m_schemaIndex = schemaIndex;
                     }
                 }
-                runtime += 2 * stride;
+                runtime += 2 * srStride;
                 rhs += 2;
                 break;
             }
             case 10:
             {
-                const LinearSchema& s = *reinterpret_cast<const LinearSchema*>(schemas);
+                const LinearSchema& sc = *reinterpret_cast<const LinearSchema*>(schemas);
                 schemas += 80;
                 ExportAccumulators_use(&accums, &npInfo, &lastIntegFactor);
                 hkVector4f relative; relative.setSub(accums.m_linearA, accums.m_linearB);
-                hkSimdFloat32 drive = hkSimdFloat32::fromFloat(float(npInfo.m_numSteps) * s.m_parameters(2) + s.m_axisLinear(3)) * npInfo.m_subStepDeltaTime;
-                hkVector4f v; v.setMul(s.m_axisB, accums.m_angularB); v.addMul(s.m_axisA, accums.m_angularA); v.addMul(relative, s.m_axisLinear);
+                hkSimdFloat32 drive = hkSimdFloat32::fromFloat(float(npInfo.m_numSteps) * sc.m_parameters(2) + sc.m_axisLinear(3)) * npInfo.m_subStepDeltaTime;
+                hkVector4f v; v.setMul(sc.m_axisB, accums.m_angularB); v.addMul(sc.m_axisA, accums.m_angularA); v.addMul(relative, sc.m_axisLinear);
                 hkSimdFloat32 rhsFactor = hkSimdFloat32::fromFloat(rhs[1]);
                 hkSimdFloat32 internal = (drive - v.horizontalAdd<3>() * npInfo.m_deltaTime) * rhsFactor;
                 SolverResult* result = reinterpret_cast<SolverResult*>(runtime);
@@ -413,7 +413,7 @@ void hknpConstraintAtomSolver::exportImpl(const hknpSimulationThreadContext* tl,
                         command->m_constraintId = constraintId; command->m_schemaIndex = schemaIndex;
                     }
                 }
-                runtime += 2 * stride;
+                runtime += 2 * srStride;
                 rhs += 2;
                 break;
             }
@@ -426,9 +426,9 @@ void hknpConstraintAtomSolver::exportImpl(const hknpSimulationThreadContext* tl,
             }
             schemaIndex++;
         }
-        if (runtimeBase)
+        if (solverExport)
         {
-            fireConstraintExport(tl, constraintAtomFlags, constraintId, immediateId, runtimeBase);
+            fireConstraintExport(tl, constraintAtomFlags, constraintId, immId, solverExport);
         }
         tempsReader.advance(tempsCount * 4);
         com = schemaReader.advance(int(schemasEnd - com));

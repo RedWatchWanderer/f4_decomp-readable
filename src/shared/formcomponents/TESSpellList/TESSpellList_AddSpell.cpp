@@ -34,12 +34,12 @@ struct TESSpellList {
     SpellData* data;
     bool AddSpell(SpellItem* spell);
 };
-bool TESSpellList::AddSpell(SpellItem* spell) {
-    if (spell) {
+bool TESSpellList::AddSpell(SpellItem* apSpellIn) {
+    if (apSpellIn) {
         bool found = false;
         if (data) {
             for (unsigned i = 0; i < data->count; ++i) {
-                if (data->spells[i] == spell) {
+                if (data->spells[i] == apSpellIn) {
                     found = true;
                     i = data->count;
                 }
@@ -53,7 +53,7 @@ bool TESSpellList::AddSpell(SpellItem* spell) {
         else if (data->spells) {
             for (unsigned i = 0; i < data->count; ++i) {
                 if (!data->spells[i]) {
-                    data->spells[i] = spell;
+                    data->spells[i] = apSpellIn;
                     i = data->count;
                     append = false;
                 }
@@ -65,7 +65,7 @@ bool TESSpellList::AddSpell(SpellItem* spell) {
                 for (unsigned i = 0; i < data->count; ++i)
                     slots[i] = data->spells[i];
             }
-            slots[data->count] = spell;
+            slots[data->count] = apSpellIn;
             SpellItem** old = data->spells;
             spellMemory().MemoryManager_Deallocate(old, false);
             data->spells = slots;

@@ -187,13 +187,13 @@ class ShapeMeshProvider {
 
 // src: PC_PDB_2019 0x1421dcd70
 void ShapeMeshProvider::countComplexFills(const ArrayStaticBuffPOD<TmpPathInfoType, 32, 2>& paths,
-                                          size_t start, size_t end, DrawLayerType* layer) {
-    BitSet usedFills;
+                                          size_t i1, size_t i2, DrawLayerType* dl) {
+    BitSet fills;
     const unsigned fillOffset = static_cast<unsigned>(FillToStyle.GetSize());
-    layer->FillCount = 0;
-    layer->FillOffset = fillOffset;
+    dl->FillCount = 0;
+    dl->FillOffset = fillOffset;
 
-    for (size_t i = start; i < end; ++i) {
+    for (size_t i = i1; i < i2; ++i) {
         unsigned style = paths[i].Styles[0];
         if (style == paths[i].Styles[1])
             continue;
@@ -202,10 +202,10 @@ void ShapeMeshProvider::countComplexFills(const ArrayStaticBuffPOD<TmpPathInfoTy
         if (style) {
             pShapeData->GetFillStyle(style, &fill);
             const unsigned fillIndex = fill.pFill.GetPtr() ? style : 0;
-            if (!usedFills.Get(fillIndex)) {
+            if (!fills.Get(fillIndex)) {
                 FillToStyle.PushBack(fillIndex);
-                ++layer->FillCount;
-                usedFills.Set(fillIndex);
+                ++dl->FillCount;
+                fills.Set(fillIndex);
             }
         }
 
@@ -213,10 +213,10 @@ void ShapeMeshProvider::countComplexFills(const ArrayStaticBuffPOD<TmpPathInfoTy
         if (style) {
             pShapeData->GetFillStyle(style, &fill);
             const unsigned fillIndex = fill.pFill.GetPtr() ? style : 0;
-            if (!usedFills.Get(fillIndex)) {
+            if (!fills.Get(fillIndex)) {
                 FillToStyle.PushBack(fillIndex);
-                ++layer->FillCount;
-                usedFills.Set(fillIndex);
+                ++dl->FillCount;
+                fills.Set(fillIndex);
             }
         }
     }

@@ -82,23 +82,23 @@ struct Tree : public Storage {
 
 // src: PC_PDB_2019 0x141f3c350
 template <>
-void hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage32>::update(hkUint32 handle, const hkAabb& aabb)
+void hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage32>::update(hkUint32 leaf, const hkAabb& aabb)
 {
     Tree* tree = this;
     hkcdDynamicTree::CodecRawUint* nodes = tree->m_nodes.begin();
     int rootHandle = static_cast<int>(tree->m_root);
-    hkAabb oldAabb = nodes[handle].m_aabb;
+    hkAabb oldAabb = nodes[leaf].m_aabb;
 
-    if (handle != static_cast<unsigned int>(rootHandle)) {
-        hkcdDynamicTree::CodecRawUint* parent = nodes + nodes[handle].m_parent;
-        hkUint32 siblingHandle = parent->m_children[1 - (parent->m_children[1] == handle)];
+    if (leaf != static_cast<unsigned int>(rootHandle)) {
+        hkcdDynamicTree::CodecRawUint* parent = nodes + nodes[leaf].m_parent;
+        hkUint32 siblingHandle = parent->m_children[1 - (parent->m_children[1] == leaf)];
         hkcdDynamicTree::CodecRawUint* sibling = nodes + siblingHandle;
         if (parent->m_parent) {
             sibling->m_parent = parent->m_parent;
             hkUint32 gpHandle = parent->m_parent;
             hkUint32 sibIdx = tree->getHandle(sibling);
-            tree->m_nodes.begin()[gpHandle].m_children[tree->m_nodes.begin()[gpHandle].m_children[1] == nodes[handle].m_parent] = sibIdx;
-            tree->freeNode(static_cast<int>(nodes[handle].m_parent));
+            tree->m_nodes.begin()[gpHandle].m_children[tree->m_nodes.begin()[gpHandle].m_children[1] == nodes[leaf].m_parent] = sibIdx;
+            tree->freeNode(static_cast<int>(nodes[leaf].m_parent));
 
             hkcdDynamicTree::CodecRawUint* p = tree->getNode(sibling->m_parent);
             do {
@@ -126,8 +126,8 @@ void hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage32>::update(hkUint32 h
         tree->m_root = 0;
     }
 
-    tree->m_nodes.begin()[handle].m_aabb = aabb;
-    hkAabb leafAabb = tree->m_nodes.begin()[handle].m_aabb;
+    tree->m_nodes.begin()[leaf].m_aabb = aabb;
+    hkAabb leafAabb = tree->m_nodes.begin()[leaf].m_aabb;
 
     hkUint32 curRoot = tree->m_root;
     if (curRoot) {
@@ -161,14 +161,14 @@ void hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage32>::update(hkUint32 h
         }
         newParent->m_parent = node->m_parent;
         newParent->m_children[0] = tree->getHandle(node);
-        newParent->m_children[1] = handle;
+        newParent->m_children[1] = leaf;
         node->m_parent = npHandle;
-        tree->m_nodes.begin()[handle].m_parent = npHandle;
+        tree->m_nodes.begin()[leaf].m_parent = npHandle;
         hkAabb newAabb = node->m_aabb;
         newAabb.includeAabb(leafAabb);
         newParent->m_aabb = newAabb;
     } else {
-        tree->m_root = handle;
-        tree->m_nodes.begin()[handle].m_parent = 0;
+        tree->m_root = leaf;
+        tree->m_nodes.begin()[leaf].m_parent = 0;
     }
 }

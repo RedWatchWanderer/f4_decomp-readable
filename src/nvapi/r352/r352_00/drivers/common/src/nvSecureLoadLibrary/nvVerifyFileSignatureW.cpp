@@ -87,24 +87,24 @@ extern void* pfnCertGetNameStringA;   // CertGetNameStringA
 extern void* pfnCryptDecodeObject;   // CryptDecodeObject
 
 // src: PC_PDB_2019 0x14296d3e0 (verifies the Authenticode signature of a file and its timestamp signer)
-extern "C" int __cdecl nvVerifyFileSignatureW(const wchar_t* pszFileName, unsigned long* pdwSignerResult)
+extern "C" int __cdecl nvVerifyFileSignatureW(const wchar_t* fileName, unsigned long* pSignedByNvidia)
 {
     void* hFile = 0;
     void* hStore = 0;
-    void* hCryptMsg = 0;
-    _CMSG_SIGNER_INFO* pInfo = 0;
+    void* hMsg = 0;
+    _CMSG_SIGNER_INFO* pSignerInfo = 0;
     const CERT_CONTEXT* pCertContext = 0;
-    _CMSG_SIGNER_INFO* pCountersignerInfo = 0;
+    _CMSG_SIGNER_INFO* pCounterSignerInfo = 0;
     int bResult = 0;
-    unsigned long dwCertEncoding;
+    unsigned long dwEncoding;
     unsigned long dwContentType;
     unsigned long dwFormatType;
     unsigned long dwSignerInfo;
-    CERT_INFO CertificateInfo;
+    CERT_INFO CertInfo;
 
     SetLastError(0);
 
-    if (!FileExists(pszFileName))
+    if (!FileExists(fileName))
     {
         SetLastError(0x7e);
     }
@@ -133,28 +133,28 @@ extern "C" int __cdecl nvVerifyFileSignatureW(const wchar_t* pszFileName, unsign
         }
 
         // The signed message embedded in the file
-        bResult = pfnCryptQueryObject(1, pszFileName, 0x400, 2, 0, &dwCertEncoding, &dwContentType, &dwFormatType, &hStore, &hCryptMsg, 0);
+        bResult = pfnCryptQueryObject(1, fileName, 0x400, 2, 0, &dwEncoding, &dwContentType, &dwFormatType, &hStore, &hMsg, 0);
         if (!bResult)
         {
             unsigned long dwLastError = GetLastError();
         }
         else
         {
-            bResult = pfnCryptMsgGetParam(hCryptMsg, 6, 0, 0, &dwSignerInfo);
+            bResult = pfnCryptMsgGetParam(hMsg, 6, 0, 0, &dwSignerInfo);
             if (!bResult)
             {
                 unsigned long dwLastError = GetLastError();
             }
             else
             {
-                pInfo = (_CMSG_SIGNER_INFO*)LocalAlloc(0x40, dwSignerInfo);
-                if (!pInfo)
+                pSignerInfo = (_CMSG_SIGNER_INFO*)LocalAlloc(0x40, dwSignerInfo);
+                if (!pSignerInfo)
                 {
                     unsigned long dwLastError = GetLastError();
                 }
                 else
                 {
-                    bResult = pfnCryptMsgGetParam(hCryptMsg, 6, 0, pInfo, &dwSignerInfo);
+                    bResult = pfnCryptMsgGetParam(hMsg, 6, 0, pSignerInfo, &dwSignerInfo);
                     if (!bResult)
                     {
                         unsigned long dwLastError = GetLastError();
@@ -162,9 +162,9 @@ extern "C" int __cdecl nvVerifyFileSignatureW(const wchar_t* pszFileName, unsign
                     else
                     {
                         // The signer's certificate
-                        CertificateInfo.Issuer = pInfo->Issuer;
-                        CertificateInfo.SerialNumber = pInfo->SerialNumber;
-                        pCertContext = pfnCertFindCertificateInStore(hStore, 0x10001, 0, 0xb0000, &CertificateInfo, 0);
+                        CertInfo.Issuer = pSignerInfo->Issuer;
+                        CertInfo.SerialNumber = pSignerInfo->SerialNumber;
+                        pCertContext = pfnCertFindCertificateInStore(hStore, 0x10001, 0, 0xb0000, &CertInfo, 0);
                         if (!pCertContext)
                         {
                             unsigned long dwLastError = GetLastError();
@@ -172,20 +172,20 @@ extern "C" int __cdecl nvVerifyFileSignatureW(const wchar_t* pszFileName, unsign
                         else
                         {
                             unsigned long dwSignerError;
-                            if (pdwSignerResult && (*pdwSignerResult = IsPeNvidiaSigned(pCertContext), (dwSignerError = GetLastError()) != 0))
+                            if (pSignedByNvidia && (*pSignedByNvidia = IsPeNvidiaSigned(pCertContext), (dwSignerError = GetLastError()) != 0))
                             {
                                 // the signer check failed
                             }
-                            else if (!GetTimeStampSignerInfo(pInfo, &pCountersignerInfo))
+                            else if (!GetTimeStampSignerInfo(pSignerInfo, &pCounterSignerInfo))
                             {
                                 // no timestamp signer
                             }
                             else
                             {
                                 // The timestamp signer's certificate
-                                CertificateInfo.Issuer = pCountersignerInfo->Issuer;
-                                CertificateInfo.SerialNumber = pCountersignerInfo->SerialNumber;
-                                pCertContext = pfnCertFindCertificateInStore(hStore, 0x10001, 0, 0xb0000, &CertificateInfo, 0);
+                                CertInfo.Issuer = pCounterSignerInfo->Issuer;
+                                CertInfo.SerialNumber = pCounterSignerInfo->SerialNumber;
+                                pCertContext = pfnCertFindCertificateInStore(hStore, 0x10001, 0, 0xb0000, &CertInfo, 0);
                                 if (!pCertContext)
                                 {
                                     unsigned long dwLastError = GetLastError();
@@ -202,8 +202,8 @@ extern "C" int __cdecl nvVerifyFileSignatureW(const wchar_t* pszFileName, unsign
         }
     }
 
-    LocalFree(pInfo);
-    LocalFree(pCountersignerInfo);
+    LocalFree(pSignerInfo);
+    LocalFree(pCounterSignerInfo);
 
     if (pCertContext)
     {
@@ -215,9 +215,9 @@ extern "C" int __cdecl nvVerifyFileSignatureW(const wchar_t* pszFileName, unsign
         pfnCertCloseStore(hStore, 0);
     }
 
-    if (hCryptMsg)
+    if (hMsg)
     {
-        pfnCryptMsgClose(hCryptMsg);
+        pfnCryptMsgClose(hMsg);
     }
 
     return bResult;

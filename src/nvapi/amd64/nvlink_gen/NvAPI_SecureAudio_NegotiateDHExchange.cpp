@@ -14,7 +14,7 @@ extern void (*g_nvapi_callReturn)(unsigned int id, unsigned __int64 start, int s
 
 _NvAPI_Status ValidateModuleHandle(_NVAPI_MODULE_ID moduleId);
 
-_NvAPI_Status NvAPI_SecureAudio_NegotiateDHExchange(unsigned long* pExpertDetailLevel, unsigned long* pExpertReportMask, unsigned long* pExpertOutputMask)
+_NvAPI_Status NvAPI_SecureAudio_NegotiateDHExchange(unsigned long* endpointID, unsigned long* challengeToken, unsigned long* responseToken)
 {
     _NVAPI_MODULE_ID nvapiModuleId = NVAPI_MODULE_ID_0;
     _NvAPI_Status retCode;
@@ -37,7 +37,7 @@ _NvAPI_Status NvAPI_SecureAudio_NegotiateDHExchange(unsigned long* pExpertDetail
     callStart = 0;
     if (g_nvapi_callStart != 0)
         g_nvapi_callStart(0x2AFD7DC7, &callStart);
-    retCode = cast(pExpertDetailLevel, pExpertReportMask, pExpertOutputMask);
+    retCode = cast(endpointID, challengeToken, responseToken);
     if (g_nvapi_callReturn != 0)
         g_nvapi_callReturn(0x2AFD7DC7, callStart, retCode);
     g_module_numApiInUse[nvapiModuleId] = g_module_numApiInUse[nvapiModuleId] - 1;

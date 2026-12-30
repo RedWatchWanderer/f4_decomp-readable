@@ -26,9 +26,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthclStandardLinkConstraintSetMx(Object* apArg1)
+void cleanupLoadedObjecthclStandardLinkConstraintSetMx(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthclStandardLinkConstraintSetMx
 
@@ -51,9 +51,9 @@ struct ConstraintSet {
 // The vftable of hclAntiPinchConstraintSet, found by finish-constructing a temporary (Havok vtable registry helper).
 const void* const* getVtablehclStandardLinkConstraintSetMx()
 {
-    ConstraintSet object;
-    object.vftable = hclConstraintSet_vftable;
-    hkStringPtr_ctor_hkFinishLoadedObjectFlag(object.name, 0);
+    ConstraintSet u;
+    u.vftable = hclConstraintSet_vftable;
+    hkStringPtr_ctor_hkFinishLoadedObjectFlag(u.name, 0);
     return hclStandardLinkConstraintSetMx_vftable;
 }
 }   // namespace ns_getVtablehclStandardLinkConstraintSetMx
@@ -234,10 +234,10 @@ struct Array {
     void hkArrayBase_hclStandardLinkConstraintSetMx_Single_clearAndDeallocate(hkMemoryAllocator& allocator);
 };
 // src: New Vegas Havok array clear/deallocate reference; concrete original type unknown.
-void Array::hkArrayBase_hclStandardLinkConstraintSetMx_Single_clearAndDeallocate(hkMemoryAllocator& allocator) {
+void Array::hkArrayBase_hclStandardLinkConstraintSetMx_Single_clearAndDeallocate(hkMemoryAllocator& alloc) {
     count = 0;
     if ((capacity & 0x80000000) == 0)
-        allocator.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(Single));
+        alloc.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(Single));
     data = 0;
     capacity = 0x80000000;
 }

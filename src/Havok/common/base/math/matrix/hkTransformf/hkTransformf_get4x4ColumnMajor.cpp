@@ -6,7 +6,7 @@ static_assert(sizeof(hkTransformf) == 4 * sizeof(hkVector4f), "Four transform co
 static_assert(__alignof(hkTransformf) == 16, "SIMD column alignment");
 
 // src: PC_PDB_2019 0x141507d30
-void hkTransformf::get4x4ColumnMajor(hkFloat32* __restrict matrix) const
+void hkTransformf::get4x4ColumnMajor(hkFloat32* __restrict d) const
 {
     hkVector4f columns[4];
     columns[0].load<4, HK_IO_SIMD_ALIGNED>(getColumn<0>().m_quad.m128_f32);
@@ -20,8 +20,8 @@ void hkTransformf::get4x4ColumnMajor(hkFloat32* __restrict matrix) const
     columns[1].zeroComponent<3>();
     columns[2].zeroComponent<3>();
     columns[3].setW(one);
-    columns[0].store<4, HK_IO_SIMD_ALIGNED>(matrix);
-    columns[1].store<4, HK_IO_SIMD_ALIGNED>(matrix + 4);
-    columns[2].store<4, HK_IO_SIMD_ALIGNED>(matrix + 8);
-    columns[3].store<4, HK_IO_SIMD_ALIGNED>(matrix + 12);
+    columns[0].store<4, HK_IO_SIMD_ALIGNED>(d);
+    columns[1].store<4, HK_IO_SIMD_ALIGNED>(d + 4);
+    columns[2].store<4, HK_IO_SIMD_ALIGNED>(d + 8);
+    columns[3].store<4, HK_IO_SIMD_ALIGNED>(d + 12);
 }

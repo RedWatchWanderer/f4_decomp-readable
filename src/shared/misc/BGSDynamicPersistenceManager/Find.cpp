@@ -10,11 +10,11 @@ public:
 
 // Index of the first element equal to item at or after startIndex, or -1.  src: reasoned name
 template <class T, class Allocator>
-int32_t BSTArray<T, Allocator>::GetItemIndex(const T& item, uint32_t startIndex) const
+int32_t BSTArray<T, Allocator>::GetItemIndex(const T& arValue, uint32_t aiStartIndex) const
 {
     int32_t index = -1;
-    for (uint32_t i = startIndex; i < size && index == -1; ++i) {
-        if (static_cast<T*>(data)[i] == item) {
+    for (uint32_t i = aiStartIndex; i < size && index == -1; ++i) {
+        if (static_cast<T*>(data)[i] == arValue) {
             index = i;
         }
     }

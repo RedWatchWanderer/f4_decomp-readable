@@ -72,17 +72,17 @@ struct Cls {
     float z;
 };
 
-extern "C" float ActorUtils_GetActorAimHeading(Cls* self, Cls* other)
+extern "C" float ActorUtils_GetActorAimHeading(Cls* arActorRotation, Cls* arAimAngles)
 {
-    if (self->x == 0.0f && self->y == 0.0f) {
-        return self->z + other->x;
+    if (arActorRotation->x == 0.0f && arActorRotation->y == 0.0f) {
+        return arActorRotation->z + arAimAngles->x;
     }
-    if (other->x == NiPoint2_ZERO && NiPoint2_ZERO_y == other->y) {
-        return self->z;
+    if (arAimAngles->x == NiPoint2_ZERO && NiPoint2_ZERO_y == arAimAngles->y) {
+        return arActorRotation->z;
     }
-    float tmp[4];
-    CombatUtilities_CalculateHeadingVector_3(other->x, other->y, self, tmp);
-    return NiPoint3_GetZAngleFromVector(tmp);
+    float aimVector[4];
+    CombatUtilities_CalculateHeadingVector_3(arAimAngles->x, arAimAngles->y, arActorRotation, aimVector);
+    return NiPoint3_GetZAngleFromVector(aimVector);
 }
 }   // namespace ns_ActorUtils_GetActorAimHeading
 
@@ -106,17 +106,17 @@ extern float real_3f800000;
 extern float NI_HALF_PI_ActorUtils;
 extern void CombatUtilities_CalculateHeadingVector_3(float x, float y, Vec2* v, AngleScratch* out);
 
-float ActorUtils_GetActorAimLooking(Vec2* a, Vec2* b)
+float ActorUtils_GetActorAimLooking(Vec2* arActorRotation, Vec2* arAimAngles)
 {
-    if (a->x == 0.0f && a->y == 0.0f)
-        return a->x + b->y;
+    if (arActorRotation->x == 0.0f && arActorRotation->y == 0.0f)
+        return arActorRotation->x + arAimAngles->y;
 
-    if (b->x == NiPoint2_ZERO && NiPoint2_ZERO_y == b->y)
-        return a->x;
+    if (arAimAngles->x == NiPoint2_ZERO && NiPoint2_ZERO_y == arAimAngles->y)
+        return arActorRotation->x;
 
-    AngleScratch scratch;
-    CombatUtilities_CalculateHeadingVector_3(b->x, b->y, a, &scratch);
-    float t = scratch.c;
+    AngleScratch aimVector;
+    CombatUtilities_CalculateHeadingVector_3(arAimAngles->x, arAimAngles->y, arActorRotation, &aimVector);
+    float t = aimVector.c;
 
     float result;
     if (t > real_bf800000) {
@@ -222,14 +222,14 @@ public:
 };
 }
 
-ActorUtils::ArmorRatingVisitorBase::ArmorRatingVisitorBase(Actor* a, bool c)
+ActorUtils::ArmorRatingVisitorBase::ArmorRatingVisitorBase(Actor* arActor, bool abCheckEquipped)
 {
-    actor = a;
+    actor = arActor;
     count = 0;
     rating = 0.0f;
-    check = c;
+    check = abCheckEquipped;
     ActorValue& av = BSTSingletonImplicit<ActorValue>::QInstance();
-    float r = ((FloatFn)a->b58.vtable[1])(&a->b58, av.pARMOR_PERKS);
+    float r = ((FloatFn)arActor->b58.vtable[1])(&arActor->b58, av.pARMOR_PERKS);
     rating = r;
     if (r == 0.0f)
         rating = 1.0f;

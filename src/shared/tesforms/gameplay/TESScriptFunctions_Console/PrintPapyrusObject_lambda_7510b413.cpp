@@ -369,14 +369,14 @@ bool PrintPapyrusObject(BSScript::Object* apObj, const VMPtr& apVM,
                 BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(str_No_auto_properties);
         }
         bool bprintedVarHeader = false;
-        VariableHeader variables = { bprintedVarHeader };
+        VariableHeader printVarHeader = { bprintedVarHeader };
         if (!bfilteringForVariables) {
             bprintedVarHeader = true;
             BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(str_Variables);
         }
         bool bprintedVars = false;
         VariablePrinter printer = { bfilteringForVariables, asVarMatchPattern, printLocalHeader,
-                                    variables, bprintedVars, spobj, ptype, apVM };
+                                    printVarHeader, bprintedVars, spobj, ptype, apVM };
         for (BSFixedString& name : svarNamesA)
             if (TESScriptFunctions_Console_lambda_b549ae88_operator_call(printer, name) != 1)
                 break;

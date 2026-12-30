@@ -592,10 +592,10 @@ int hknpShape::getShapeKeys(
     (void)shapeKeysOut;
     (void)previousKey;
     (void)config;
-    char buf[512];
-    hkErrStream stream(buf, sizeof(buf));
-    stream << "Not implemented";
-    if (hkError_messageError(static_cast<int>(0xafb26dedu), buf, "Collide\\Shape\\hknpShape.cpp", 0x7a)) {
+    char assertBuf[512];
+    hkErrStream ostr(assertBuf, sizeof(assertBuf));
+    ostr << "Not implemented";
+    if (hkError_messageError(static_cast<int>(0xafb26dedu), assertBuf, "Collide\\Shape\\hknpShape.cpp", 0x7a)) {
         __debugbreak();
     }
     return capacity;
@@ -1090,19 +1090,19 @@ int hknpShapeUtil::_getSignedDistanceContactsImpl(const hknpShape* sdfShape, con
 	}
 	else if (queryShape->m_dispatchType == hknpCollisionDispatchType::COMPOSITE)
 	{
-		hknpShape::GetShapeKeysConfig config;
+		hknpShape::GetShapeKeysConfig getShapeKeysConfig;
 		hknpShapeCollectorWithInplaceTriangle leafShapeCollector;
-		hknpCdBody leafBody = queryBody;
+		hknpCdBody leafCdBody = queryBody;
 		int vertexId = vertexIdOffset;
-		for (hknpShapeKeyIterator<256> it(*queryShape, config); it.isValid(); it.next())
+		for (hknpShapeKeyIterator<256> it(*queryShape, getShapeKeysConfig); it.isValid(); it.next())
 		{
 			leafShapeCollector.reset(*queryBody.m_transform);
 			queryShape->getLeafShapes(&it.getKey(), 1, &leafShapeCollector);
 			leafShapeCollector.prepareShape(0);
-			leafBody.m_leafShape = leafShapeCollector.m_shapeOut;
-			leafBody.m_shapeKey = it.getKey();
-			leafBody.m_transform = &leafShapeCollector.m_transformOut;
-			vertexId += sdfShape->getSignedDistanceContacts(leafBody, maxDistance, vertexId, contactPointsOut);
+			leafCdBody.m_leafShape = leafShapeCollector.m_shapeOut;
+			leafCdBody.m_shapeKey = it.getKey();
+			leafCdBody.m_transform = &leafShapeCollector.m_transformOut;
+			vertexId += sdfShape->getSignedDistanceContacts(leafCdBody, maxDistance, vertexId, contactPointsOut);
 		}
 		return vertexId - vertexIdOffset;
 	}

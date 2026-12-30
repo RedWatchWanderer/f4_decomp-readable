@@ -311,10 +311,10 @@ struct LocalArray {
 void hkcdTreeQueries_unary_hkcdStaticTree_DefaultTreeStorage6_Tree_DynamicStorage6_Slot_ClosestFromAabbWrapper(void* object, LocalArray* array, void* argument);
 
 // Fills a stack-backed scratch array of 64 elements through a helper, then releases it.
-void hkcdTreeQueries_unary_hkcdStaticTree_DefaultTreeStorage6_ClosestFromAabbWrapper(void* object, void* argument)
+void hkcdTreeQueries_unary_hkcdStaticTree_DefaultTreeStorage6_ClosestFromAabbWrapper(void* tree, void* query)
 {
-    LocalArray array(64);
-    hkcdTreeQueries_unary_hkcdStaticTree_DefaultTreeStorage6_Tree_DynamicStorage6_Slot_ClosestFromAabbWrapper(object, &array, argument);
+    LocalArray stack(64);
+    hkcdTreeQueries_unary_hkcdStaticTree_DefaultTreeStorage6_Tree_DynamicStorage6_Slot_ClosestFromAabbWrapper(tree, &stack, query);
 }
 }   // namespace ns_hkcdTreeQueries_unary_hkcdStaticTree_DefaultTreeStorage6_ClosestFromAabbWrapper
 
@@ -422,9 +422,9 @@ struct LocalArray {
 void hkcdTreeQueries_unary_hkcdStaticTree_DefaultTreeStorage6_Tree_DynamicStorage6_Slot_hknpExternMeshShapeInternals(void* object, LocalArray* array, void* argument);
 
 // Fills a stack-backed scratch array of 64 elements through a helper, then releases it.
-void hkcdTreeQueries_unary_hkcdStaticTree_DefaultTreeStorage6_hknpExternMeshShapeInternals(void* object, void* argument)
+void hkcdTreeQueries_unary_hkcdStaticTree_DefaultTreeStorage6_hknpExternMeshShapeInternals(void* tree, void* query)
 {
-    LocalArray array(64);
-    hkcdTreeQueries_unary_hkcdStaticTree_DefaultTreeStorage6_Tree_DynamicStorage6_Slot_hknpExternMeshShapeInternals(object, &array, argument);
+    LocalArray stack(64);
+    hkcdTreeQueries_unary_hkcdStaticTree_DefaultTreeStorage6_Tree_DynamicStorage6_Slot_hknpExternMeshShapeInternals(tree, &stack, query);
 }
 }   // namespace ns_hkcdTreeQueries_unary_hkcdStaticTree_DefaultTreeStorage6_hknpExternMeshShapeInternals_hknpExternMeshShapeUtil

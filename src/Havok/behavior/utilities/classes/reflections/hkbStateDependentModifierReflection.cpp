@@ -27,9 +27,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbStateDependentModifier(Object* apArg1)
+void cleanupLoadedObjecthkbStateDependentModifier(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkbStateDependentModifier
 
@@ -50,8 +50,8 @@ private:
 void* getVtablehkbStateDependentModifier()
 {
     hkFinishLoadedObjectFlag flag = { 0 };
-    hkbStateDependentModifier shape(flag);
-    return *(void**)&shape;
+    hkbStateDependentModifier u(flag);
+    return *(void**)&u;
 }
 }   // namespace ns_getVtablehkbStateDependentModifier
 

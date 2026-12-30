@@ -214,50 +214,50 @@ void hknpStepConstraintJacobianProcess(const hknpSimulationThreadContext &tl, in
                                        int threadIdx, unsigned char gridIndex, unsigned char gridEntryIndex,
                                        unsigned char cellA, unsigned char cellB,
                                        hknpSolverStepInfo *solverStepInfo) {
-    hkMonitorStream &stream = hkMonitorStream::getInstance();
-    char *limit = stream.timer("TtSolveConstraints");
+    hkMonitorStream &monitorStream = hkMonitorStream::getInstance();
+    char *limit = monitorStream.timer("TtSolveConstraints");
     switch (iStep) {
     case 0:
-        stream.timer("TtSolveJacobians0", limit);
+        monitorStream.timer("TtSolveJacobians0", limit);
         break;
     case 1:
-        stream.timer("TtSolveJacobians1", limit);
+        monitorStream.timer("TtSolveJacobians1", limit);
         break;
     case 2:
-        stream.timer("TtSolveJacobians2", limit);
+        monitorStream.timer("TtSolveJacobians2", limit);
         break;
     default:
-        stream.timer("TtSolveJacobians3+", limit);
+        monitorStream.timer("TtSolveJacobians3+", limit);
         break;
     }
     int linkIndex = hknpSpaceSplitter_s_cellPairToLinkIdlookup[hkUint8(cellB + 1)][hkUint8(cellA + 1)];
     tl.beginCommands();
-    const hknpCsJacRange *range = solverStepInfo->m_jacGrids[gridIndex]->getEntry(gridEntryIndex);
+    const hknpCsJacRange *jacRange = solverStepInfo->m_jacGrids[gridIndex]->getEntry(gridEntryIndex);
     const hknpIdxRange &motionEntryA = solverStepInfo->m_motionGridEntriesStart[cellA];
     const hknpIdxRange &motionEntryB = solverStepInfo->m_motionGridEntriesStart[cellB];
-    hknpConstraintSolver *const *solvers = tl.m_modifierManager->m_constraintSolvers;
-    hknpSolverStep step;
-    step.init(*solverStepInfo->m_solverInfo, iStep, iMicroStep);
-    const bool emptyA = motionEntryA.m_numElements == 0;
-    if (range->m_numElements) {
+    hknpConstraintSolver *const *constraintSolvers = tl.m_modifierManager->m_constraintSolvers;
+    hknpSolverStep solverStep;
+    solverStep.init(*solverStepInfo->m_solverInfo, iStep, iMicroStep);
+    const bool constrainToFixed = motionEntryA.m_numElements == 0;
+    if (jacRange->m_numElements) {
         do {
-            hknpConstraintSolver *solver = solvers[range->m_solverId];
-            if (emptyA) {
-                range = solver->solveJacobians(tl, *solverStepInfo, step, range,
+            hknpConstraintSolver *solver = constraintSolvers[jacRange->m_solverId];
+            if (constrainToFixed) {
+                jacRange = solver->solveJacobians(tl, *solverStepInfo, solverStep, jacRange,
                                                solverStepInfo->m_solverVelocities + motionEntryB.m_start,
                                                solverStepInfo->m_solverVelocities + motionEntryB.m_start,
                                                motionEntryB, motionEntryB);
             } else {
-                range = solver->solveJacobians(tl, *solverStepInfo, step, range,
+                jacRange = solver->solveJacobians(tl, *solverStepInfo, solverStep, jacRange,
                                                solverStepInfo->m_solverVelocities + motionEntryA.m_start,
                                                solverStepInfo->m_solverVelocities + motionEntryB.m_start,
                                                motionEntryA, motionEntryB);
             }
-        } while (range);
+        } while (jacRange);
     }
     tl.endCommands(linkIndex);
-    limit = stream.timer(str_Et);
-    stream.timer(str_Et, limit);
+    limit = monitorStream.timer(str_Et);
+    monitorStream.timer(str_Et, limit);
 }
 }   // namespace ns_hknpStepConstraintJacobianProcess
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")

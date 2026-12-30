@@ -60,10 +60,10 @@ struct BSTArrayBase {
     uint64_t unk08;
 };
 
-void BGSCraftingUseSound_CopyComponent(BSTArrayBase* dest, BSTArrayBase* src)
+void BGSCraftingUseSound_CopyComponent(BSTArrayBase* dest, BSTArrayBase* apCopyFC)
 {
-    if (src != 0)
-        dest->unk08 = src->unk08;
+    if (apCopyFC != 0)
+        dest->unk08 = apCopyFC->unk08;
 }
 }   // namespace ns_BGSCraftingUseSound_CopyComponent
 
@@ -131,15 +131,15 @@ PluginFile* TESForm_GetFile(const FileList* files, int32_t index);
 void TESForm_AddCompileIndex(uint32_t* formId, const PluginFile* file);
 FormData* BGSAudio_GetSoundDescriptor_uint(uint32_t formId);
 
-bool TESForm_InitItemTT_BGSSoundDescriptorForm_BGSAudio_SoundResolver(SavedFormReference* reference, uint32_t& formId, const FileList* files)
+bool TESForm_InitItemTT_BGSSoundDescriptorForm_BGSAudio_SoundResolver(SavedFormReference* apData, uint32_t& auiID, const FileList* apOwner)
 {
-    formId = reference->formId;
-    if (formId && files)
+    auiID = apData->formId;
+    if (auiID && apOwner)
     {
-        const PluginFile* file = TESForm_GetFile(files, -1);
-        TESForm_AddCompileIndex(&formId, file);
-        reference->data = BGSAudio_GetSoundDescriptor_uint(formId);
-        return reference->data != 0;
+        const PluginFile* file = TESForm_GetFile(apOwner, -1);
+        TESForm_AddCompileIndex(&auiID, file);
+        apData->data = BGSAudio_GetSoundDescriptor_uint(auiID);
+        return apData->data != 0;
     }
     return true;
 }

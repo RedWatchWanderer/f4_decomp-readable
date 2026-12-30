@@ -237,9 +237,9 @@ void hkbPoseMatchingGenerator::updateInternal(const hkbContext& context, float t
                     hkbRigidBody* rigidBody = ragdollInterface->getRigidBodyOfBone(m_pelvisIndex);
                     if (rigidBody)
                     {
-                        hkVector4f velocity;
-                        physicsInterface->getRigidBodyLinearVelocity(rigidBody, velocity);
-                        speed = velocity.length<3>().getReal();
+                        hkVector4f linearVelocity;
+                        physicsInterface->getRigidBodyLinearVelocity(rigidBody, linearVelocity);
+                        speed = linearVelocity.length<3>().getReal();
                     }
                 }
                 if (speed >= m_minSpeedToSwitch && canSwitch)

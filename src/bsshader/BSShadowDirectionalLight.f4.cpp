@@ -374,7 +374,7 @@ struct BSShadowDirectionalLight {
     void BSShadowDirectionalLight_AccumulateFromLists(BSShaderAccumulator* accumulator);
 };
 
-void BSShadowDirectionalLight::BSShadowDirectionalLight_AccumulateFromLists(BSShaderAccumulator* accumulator)
+void BSShadowDirectionalLight::BSShadowDirectionalLight_AccumulateFromLists(BSShaderAccumulator* aFullCuller)
 {
     BSGeometryListCullingProcess_ClearCollectedGeometry(renderer);
     renderer->mode = bPortalStrict ? 4 : 3;
@@ -383,57 +383,57 @@ void BSShadowDirectionalLight::BSShadowDirectionalLight_AccumulateFromLists(BSSh
     renderer->pCompoundFrustum = entries->data->pCompoundFrustum;
     renderer->camera = camera;
     if (BSPreCulledObjects_QEnabled()) {
-        BSShaderAccumulator local;
-        local.BSCullingGroup_StartAdding(camera);
-        BSCullingGroup_SetCompoundFrustum(&local, renderer->pCompoundFrustum);
+        BSShaderAccumulator kcullgroup;
+        kcullgroup.BSCullingGroup_StartAdding(camera);
+        BSCullingGroup_SetCompoundFrustum(&kcullgroup, renderer->pCompoundFrustum);
         BSGeometryListCullingProcess* state = renderer;
         if (state->hasClipPlanes)
-            local.BSCullingGroup_SetClipPlanes(state->clipPlanes);
+            kcullgroup.BSCullingGroup_SetClipPlanes(state->clipPlanes);
         BSPreCulledObjects_SetTempDisabled(true, false);
-        BSPreCulledObjects_AddToShadowCullingGroup(&local);
+        BSPreCulledObjects_AddToShadowCullingGroup(&kcullgroup);
         for (uint32_t i = 0; i < uiShadowMapCount; ++i) {
             BSShaderAccumulator_ClearDebugStats(entries[i].state);
             NiCamera* entryCamera = entries[i].camera;
-            local.camera = entryCamera;
+            kcullgroup.camera = entryCamera;
             NiFrustumPlanes planes;
             planes.Set(NiCameraField(entryCamera, 0x160), NiCameraField(entryCamera, 0x70));
-            local.BSCullingGroup_SetClipPlanes(&planes);
+            kcullgroup.BSCullingGroup_SetClipPlanes(&planes);
             BSGeometryListCullingProcess* data = entries[i].data;
             if (data->hasClipPlanes)
-                local.BSCullingGroup_SetClipPlanes(data->clipPlanes);
-            local.BSCullingGroup_Process(false);
-            local.BSCullingGroup_AccumulatePasses(entries[i].state);
+                kcullgroup.BSCullingGroup_SetClipPlanes(data->clipPlanes);
+            kcullgroup.BSCullingGroup_Process(false);
+            kcullgroup.BSCullingGroup_AccumulatePasses(entries[i].state);
         }
         BSPreCulledObjects_SetTempDisabled(false, false);
     } else {
-        accumulator->BSCullingGroup_SetCamera(camera);
-        BSCullingGroup_SetCompoundFrustum(accumulator, renderer->pCompoundFrustum);
+        aFullCuller->BSCullingGroup_SetCamera(camera);
+        BSCullingGroup_SetCompoundFrustum(aFullCuller, renderer->pCompoundFrustum);
         BSGeometryListCullingProcess* state = renderer;
         if (state->hasClipPlanes)
-            accumulator->BSCullingGroup_SetClipPlanes(state->clipPlanes);
+            aFullCuller->BSCullingGroup_SetClipPlanes(state->clipPlanes);
         if (CullingJob_QBatchEnabled()) {
             CullingJob_BeginBatch();
-            accumulator->CullingJob_AddGroupToBatch(true, false, 0, 0, 0);
+            aFullCuller->CullingJob_AddGroupToBatch(true, false, 0, 0, 0);
             for (uint32_t i = 0; i < uiShadowMapCount; ++i) {
                 BSShaderAccumulator_ClearDebugStats(entries[i].state);
                 BSGeometryListCullingProcess* data = entries[i].data;
-                accumulator->CullingJob_AddGroupToBatch(false, true, entries[i].state, entries[i].camera, data->hasClipPlanes ? data->clipPlanes : 0);
+                aFullCuller->CullingJob_AddGroupToBatch(false, true, entries[i].state, entries[i].camera, data->hasClipPlanes ? data->clipPlanes : 0);
             }
             CullingJob_EndBatch();
         } else {
-            accumulator->BSCullingGroup_Process(true);
-            accumulator->renderingShadows = true;
+            aFullCuller->BSCullingGroup_Process(true);
+            aFullCuller->renderingShadows = true;
             for (uint32_t i = 0; i < uiShadowMapCount; ++i) {
                 BSShaderAccumulator_ClearDebugStats(entries[i].state);
-                accumulator->BSCullingGroup_SetCamera(entries[i].camera);
+                aFullCuller->BSCullingGroup_SetCamera(entries[i].camera);
                 entries[i].state->camera = entries[i].camera;
                 BSGeometryListCullingProcess* data = entries[i].data;
                 if (data->hasClipPlanes)
-                    accumulator->BSCullingGroup_SetClipPlanes(data->clipPlanes);
-                accumulator->BSCullingGroup_Process(false);
-                accumulator->BSCullingGroup_AccumulatePasses(entries[i].state);
+                    aFullCuller->BSCullingGroup_SetClipPlanes(data->clipPlanes);
+                aFullCuller->BSCullingGroup_Process(false);
+                aFullCuller->BSCullingGroup_AccumulatePasses(entries[i].state);
             }
-            accumulator->renderingShadows = false;
+            aFullCuller->renderingShadows = false;
         }
     }
 }

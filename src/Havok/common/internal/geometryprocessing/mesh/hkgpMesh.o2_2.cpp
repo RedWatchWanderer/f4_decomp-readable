@@ -265,22 +265,22 @@ void hkgpMesh::rebuildTrianglesTree(float margin)
 
     const hkSimdFloat32 padding = hkSimdFloat32::fromFloat(margin);
     for (hkgpMeshBase::Triangle* triangle = m_triangles.m_first; triangle; triangle = triangle->m_next) {
-        const hkVector4f* vertices[3] = {
+        const hkVector4f* v[3] = {
             &triangle->m_vertices[0]->m_position, &triangle->m_vertices[1]->m_position,
             &triangle->m_vertices[2]->m_position
         };
         if (triangle->m_plane.isNormalized<3>()) {
-            hkAabb aabb;
-            hkAabbUtil::calcAabb(vertices, 3, aabb);
+            hkAabb volume;
+            hkAabbUtil::calcAabb(v, 3, volume);
             if (padding.isGreaterZero()) {
-                aabb.expandBy(padding);
+                volume.expandBy(padding);
             } else {
                 const hkSimdFloat32 relativePadding = hkSimdFloat32::fromFloat(0.01f);
-                const hkSimdFloat32 diagonal = aabb.m_min.distanceToSquared(aabb.m_max).sqrt();
+                const hkSimdFloat32 diagonal = volume.m_min.distanceToSquared(volume.m_max).sqrt();
                 const hkSimdFloat32 half = hkSimdFloat32::getConstant<HK_QUADREAL_INV_2>();
-                aabb.expandBy(diagonal * half * relativePadding);
+                volume.expandBy(diagonal * half * relativePadding);
             }
-            triangle->m_treeIndex = tree.insert(aabb, reinterpret_cast<hkUlong>(triangle));
+            triangle->m_treeIndex = tree.insert(volume, reinterpret_cast<hkUlong>(triangle));
         } else {
             triangle->m_treeIndex = 0;
         }

@@ -79,10 +79,10 @@ struct Date
 	unsigned short sYear;
 };
 
-Date* Date_ctor_2(Date* apThis, Arg1* apArg1)
+Date* Date_ctor_2(Date* apThis, Arg1* aDate)
 {
-	apThis->sDate = (unsigned short)apArg1->u0;
-	apThis->sYear = (unsigned short)apArg1->u2;
+	apThis->sDate = (unsigned short)aDate->u0;
+	apThis->sYear = (unsigned short)aDate->u2;
 	return apThis;
 }
 }   // namespace ns_Date_ctor_2
@@ -250,10 +250,10 @@ struct Object
 	unsigned short u2;
 };
 
-Object* Date_operator_assign(Object* apThis, Arg1* apArg1)
+Object* Date_operator_assign(Object* apThis, Arg1* aDate)
 {
-	apThis->u0 = (unsigned short)apArg1->u0;
-	apThis->u2 = (unsigned short)apArg1->u2;
+	apThis->u0 = (unsigned short)aDate->u0;
+	apThis->u2 = (unsigned short)aDate->u2;
 	return apThis;
 }
 }   // namespace ns_Date_operator_assign
@@ -268,9 +268,9 @@ struct TimeValue
     uint16_t whole;
 };
 
-TimeValue* Date_operator_add_assign(TimeValue* time, uint16_t delta)
+TimeValue* Date_operator_add_assign(TimeValue* time, uint16_t asDays)
 {
-    time->fraction = (uint16_t)(time->fraction + delta);
+    time->fraction = (uint16_t)(time->fraction + asDays);
     uint16_t limit = Date_sDaysInYear;
     while (time->fraction > limit)
     {
@@ -291,10 +291,10 @@ struct Date_operator_sub_assign_Struct {
     uint16_t unk02;
 };
 
-extern "C" Date_operator_sub_assign_Struct* Date_operator_sub_assign(Date_operator_sub_assign_Struct* self, uint16_t amount)
+extern "C" Date_operator_sub_assign_Struct* Date_operator_sub_assign(Date_operator_sub_assign_Struct* self, uint16_t asDays)
 {
     uint16_t value = self->unk00;
-    uint16_t diff = static_cast<uint16_t>(value - amount);
+    uint16_t diff = static_cast<uint16_t>(value - asDays);
     if (static_cast<int16_t>(diff) < 0) {
         do {
             uint16_t count = self->unk02;
@@ -319,11 +319,11 @@ struct TargetStruct
     uint16_t unk02;
 };
 
-extern "C" bool Date_operator_eq(TargetStruct* self, TargetStruct* val)
+extern "C" bool Date_operator_eq(TargetStruct* self, TargetStruct* aDate)
 {
-    if (self->unk00 == val->unk00)
+    if (self->unk00 == aDate->unk00)
     {
-        if (self->unk02 == val->unk02)
+        if (self->unk02 == aDate->unk02)
         {
             return true;
         }
@@ -409,19 +409,19 @@ struct TargetStruct
     uint16_t unk02;
 };
 
-extern "C" bool Date_operator_ge(TargetStruct* self, TargetStruct* val)
+extern "C" bool Date_operator_ge(TargetStruct* self, TargetStruct* aDate)
 {
-    if (self->unk02 < val->unk02)
+    if (self->unk02 < aDate->unk02)
     {
         return false;
     }
 
-    if (self->unk02 > val->unk02)
+    if (self->unk02 > aDate->unk02)
     {
         return true;
     }
 
-    if (self->unk00 >= val->unk00)
+    if (self->unk00 >= aDate->unk00)
     {
         return true;
     }
@@ -435,11 +435,11 @@ namespace ns_Date_GetDaysInMonth {
 extern const uint16_t Date_DaysInMonth[13];
 
 // The table value for 1..12; any other index gets entry 0.
-uint16_t Date_GetDaysInMonth(int index)
+uint16_t Date_GetDaysInMonth(int aIndex)
 {
-    if (index < 1 || index > 12)
+    if (aIndex < 1 || aIndex > 12)
         return Date_DaysInMonth[0];
-    return Date_DaysInMonth[index];
+    return Date_DaysInMonth[aIndex];
 }
 }   // namespace ns_Date_GetDaysInMonth
 
@@ -463,15 +463,15 @@ struct SmallStatePacket {
 extern const SmallStatePacket Date_Holidays[];
 
 // src: reasoned lookup of the compact state for one of fifteen indexed types.
-SmallStatePacket GetIndexedSmallState(int32_t index) {
-  SmallStatePacket state;
-  state.value = 0;
-  state.flags = 0;
-  if (index < 15) {
-    state.value = Date_Holidays[index].value;
-    state.flags = Date_Holidays[index].flags;
+SmallStatePacket GetIndexedSmallState(int32_t aIndex) {
+  SmallStatePacket retVal;
+  retVal.value = 0;
+  retVal.flags = 0;
+  if (aIndex < 15) {
+    retVal.value = Date_Holidays[aIndex].value;
+    retVal.flags = Date_Holidays[aIndex].flags;
   }
-  return state;
+  return retVal;
 }
 }   // namespace ns_Date_GetHolidayDate
 
@@ -491,9 +491,9 @@ extern const uint16_t Date_DaysInMonth[];
 extern const uint16_t Date_DaysBeforeMonth[];
 
 // Day of the year (0-based) for a day and month, clamping both.
-uint32_t Date_CalculateDate_ushort(uint16_t day, uint16_t month) {
-    int32_t dayIndex = day - 1;
-    uint16_t clamped = month;
+uint32_t Date_CalculateDate_ushort(uint16_t aDay, uint16_t aMonth) {
+    int32_t dayIndex = aDay - 1;
+    uint16_t clamped = aMonth;
     if (clamped > 12) {
         clamped = 12;
     } else if (clamped < 1) {
@@ -515,10 +515,10 @@ struct CategoryTables
 
 extern CategoryTables lambda_1472f570_operator_call_helper;
 
-int Date_CalculateDate_FullDate(uint64_t packedValue)
+int Date_CalculateDate_FullDate(uint64_t aFullDate)
 {
-    int position = (int)(uint16_t)(packedValue >> 32) - 1;
-    uint16_t category = (uint16_t)packedValue;
+    int position = (int)(uint16_t)(aFullDate >> 32) - 1;
+    uint16_t category = (uint16_t)aFullDate;
     if (category > 12)
         category = 12;
     else if (category < 1)
@@ -549,22 +549,22 @@ public:
 };
 
 // src: PC_PDB_2019 0x1401ce920
-FullDate Date::CalculateFullDate(uint16_t dayOfYear)
+FullDate Date::CalculateFullDate(uint16_t aDate)
 {
     uint32_t month = 1;
     uint16_t day = Date_sDaysInYear - 1;
-    if (dayOfYear < day)
-        day = dayOfYear;
+    if (aDate < day)
+        day = aDate;
 
     for (; month < 13; ++month) {
         if (day < Date_DaysBeforeMonth[month + 1])
             break;
     }
 
-    FullDate result;
-    result.month = month;
-    result.day = day - Date_DaysBeforeMonth[month];
-    return result;
+    FullDate fulldateReturn;
+    fulldateReturn.month = month;
+    fulldateReturn.day = day - Date_DaysBeforeMonth[month];
+    return fulldateReturn;
 }
 }   // namespace ns_Date_CalculateFullDate
 

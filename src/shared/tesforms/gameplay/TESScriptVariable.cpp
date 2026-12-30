@@ -55,17 +55,17 @@ void BSStringT_char_1_DynamicMemoryManagementPol_Set(DestString* str, const char
 extern const char str_empty;
 
 // Initializes a destination record from a source record and its text.
-Dest* ScriptVariable_ctor_TESScriptVariable_2(Dest* dest, const Src* src) {
+Dest* ScriptVariable_ctor_TESScriptVariable_2(Dest* dest, const Src* apCopy) {
     dest->a = 0;
     dest->b = 0;
     dest->c = 0;
     DestString& text = dest->text;
     text.data = 0;
     text.length = 0;
-    dest->a = src->a;
-    dest->b = src->b;
-    dest->c = src->c;
-    const char* name = src->text ? src->text : &str_empty;
+    dest->a = apCopy->a;
+    dest->b = apCopy->b;
+    dest->c = apCopy->c;
+    const char* name = apCopy->text ? apCopy->text : &str_empty;
     BSStringT_char_1_DynamicMemoryManagementPol_Set(&dest->text, name, 0);
     return dest;
 }
@@ -74,11 +74,11 @@ Dest* ScriptVariable_ctor_TESScriptVariable_2(Dest* dest, const Src* src) {
 uint32_t TESFile_GetTESChunk(void*);
 void TESFile_GetChunkData_uint(void*, void*, uint32_t);
 
-void ScriptVariable::Load(TESFile* object2)
+void ScriptVariable::Load(TESFile* apFile)
 {
-    if (object2 != 0) {
-        if (TESFile_GetTESChunk(object2) == 0x44534c53) {
-            TESFile_GetChunkData_uint(object2, this, 12);
+    if (apFile != 0) {
+        if (TESFile_GetTESChunk(apFile) == 0x44534c53) {
+            TESFile_GetChunkData_uint(apFile, this, 12);
         }
     }
 }
@@ -96,9 +96,9 @@ inline int CompareNullableText(const char* const* lhs, const char* rhs)
     return *lhs != 0;
 }
 
-bool CompareNullableTextEqual(const char* const* lhs, const char* const* rhs)
+bool CompareNullableTextEqual(const char* const* lhs, const char* const* arString)
 {
-    return CompareNullableText(lhs, *rhs ? *rhs : "") == 0;
+    return CompareNullableText(lhs, *arString ? *arString : "") == 0;
 }
 
 // @f4 0x1405582e0
@@ -109,9 +109,9 @@ struct FixedString {
 };
 
 // Whether two fixed strings differ, ignoring case.
-bool BSStringT_char_1_DynamicMemoryManagementPol_operator_ne_TESScriptVariable(const FixedString* left, const FixedString* right)
+bool BSStringT_char_1_DynamicMemoryManagementPol_operator_ne_TESScriptVariable(const FixedString* left, const FixedString* arString)
 {
-    const char* rightText = right->c_str();
+    const char* rightText = arString->c_str();
     const char* leftText = left->c_str();
     int result;
     if (rightText)

@@ -190,11 +190,11 @@ struct PackageEventAction
 
 void BGSTopicSubtypeUnion_Copy(void*, void*);
 
-void PackageEventAction::Copy(Arg1* apArg1)
+void PackageEventAction::Copy(Arg1* apCopy)
 {
-	pIdle = apArg1->u0;
-	BGSTopicSubtypeUnion_Copy(&TopicSubtypeUnion, &apArg1->kc);
-	unsigned int v0 = apArg1->u8;
+	pIdle = apCopy->u0;
+	BGSTopicSubtypeUnion_Copy(&TopicSubtypeUnion, &apCopy->kc);
+	unsigned int v0 = apCopy->u8;
 	eType = v0;
 }
 }   // namespace ns_PackageEventAction_Copy

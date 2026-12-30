@@ -159,15 +159,15 @@ struct SimpleAnimationGraphManagerHolder {
     uint32_t unk0c;
 };
 
-extern "C" bool SimpleAnimationGraphManagerHolder_GetAnimationGraphManagerImpl(const SimpleAnimationGraphManagerHolder* self, SimpleAnimationGraphManagerHolder** other)
+extern "C" bool SimpleAnimationGraphManagerHolder_GetAnimationGraphManagerImpl(const SimpleAnimationGraphManagerHolder* self, SimpleAnimationGraphManagerHolder** arspAnimGraphMgr)
 {
     SimpleAnimationGraphManagerHolder* incoming = *(SimpleAnimationGraphManagerHolder* *)&((fields::SimpleAnimationGraphManagerHolder *)self)->spAnimationGraphManager_pPtr;
-    SimpleAnimationGraphManagerHolder* cur = *other;
+    SimpleAnimationGraphManagerHolder* cur = *arspAnimGraphMgr;
     if (incoming != cur) {
         if (incoming != nullptr) {
             _InterlockedIncrement(&incoming->refCount);
         }
-        *other = incoming;
+        *arspAnimGraphMgr = incoming;
         if (cur != nullptr) {
             if (_InterlockedDecrement(&cur->refCount) == 0) {
                 typedef void (*Dtor)(SimpleAnimationGraphManagerHolder*, int);
@@ -176,7 +176,7 @@ extern "C" bool SimpleAnimationGraphManagerHolder_GetAnimationGraphManagerImpl(c
             }
         }
     }
-    return *other != nullptr;
+    return *arspAnimGraphMgr != nullptr;
 }
 }   // namespace ns_SimpleAnimationGraphManagerHolder_GetAnimationGraphManagerImpl
 
@@ -224,9 +224,9 @@ public:
 
 void SimpleAnimationGraphManagerHolder_ClearLoadingTask(ExtraAnimGraphPreload* self);
 
-bool ExtraAnimGraphPreload::SimpleAnimationGraphManagerHolder_SetAnimationGraphManagerImpl(NiPointer<NiRefObject>* graph)
+bool ExtraAnimGraphPreload::SimpleAnimationGraphManagerHolder_SetAnimationGraphManagerImpl(NiPointer<NiRefObject>* arspAnimGraphMgr)
 {
-    m_spGraph = graph->m_pObject;
+    m_spGraph = arspAnimGraphMgr->m_pObject;
     if (!m_spGraph.m_pObject)
         SimpleAnimationGraphManagerHolder_ClearLoadingTask(this);
     return true;
@@ -264,22 +264,22 @@ public:
     virtual bool SimpleAnimationGraphManagerHolder_ConstructAnimationGraph(Graph** out);
 };
 
-bool SimpleAnimationGraphManagerHolder::SimpleAnimationGraphManagerHolder_ConstructAnimationGraph(Graph** out)
+bool SimpleAnimationGraphManagerHolder::SimpleAnimationGraphManagerHolder_ConstructAnimationGraph(Graph** aspAnimGraph)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     Graph* graph = (Graph*)((MemoryManager*)&MemoryManager_Instance_cbuffer)->Allocate(0x3d0, 0x10, true);
     Graph* created = graph ? BShkbAnimationGraph_ctor(graph, 0, 0) : 0;
-    Graph* old = *out;
+    Graph* old = *aspAnimGraph;
     if (created != old)
     {
         if (created)
             _InterlockedIncrement((long*)&created->pad08);
-        *out = created;
+        *aspAnimGraph = created;
         if (old && _InterlockedDecrement((long*)&old->pad08) == 0)
             old->Delete(1);
     }
-    return *out != 0;
+    return *aspAnimGraph != 0;
 }
 }   // namespace ns_SimpleAnimationGraphManagerHolder_ConstructAnimationGraph
 
@@ -368,9 +368,9 @@ void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, Registry
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool SimpleAnimationGraphManagerHolder_lambda_add39a4f_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool SimpleAnimationGraphManagerHolder_lambda_add39a4f_operator_call(const RegistryKey* key, RegistryItem* const& aHandle)
 {
-    RegistryItem* entry = item;
+    RegistryItem* entry = aHandle;
     if (entry) {
         BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->table, entry, key->id);
     }
@@ -385,10 +385,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool SimpleAnimationGraphManagerHolder_lambda_16bc7d47_operator_call(void* context, ManagedObject* const& object)
+bool SimpleAnimationGraphManagerHolder_lambda_16bc7d47_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -405,10 +405,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool SimpleAnimationGraphManagerHolder_lambda_16bc7d47_helper_func_cdecl(ManagedObject* const& object)
+bool SimpleAnimationGraphManagerHolder_lambda_16bc7d47_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -508,7 +508,7 @@ struct Item {
     uint32_t state;
 };
 
-uint32_t BSQueuedResourceCollection_ProcessBusyHandles_lambda_add39a4f(Group* self, uint32_t* value)
+uint32_t BSQueuedResourceCollection_ProcessBusyHandles_lambda_add39a4f(Group* self, uint32_t* aFunctor)
 {
     uint32_t* link = &self->index;
     uint32_t idx = *link;
@@ -524,7 +524,7 @@ uint32_t BSQueuedResourceCollection_ProcessBusyHandles_lambda_add39a4f(Group* se
                 Element* d2 = (self->flags & 0x80000000u) ? (Element*)&self->array : (Element*)self->array;
                 void* item2 = d2[idx].item;
                 if (item2) {
-                    BSResource_Streamer_RescheduleEntry_BSAnimationDBData((char*)BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, item2, *value);
+                    BSResource_Streamer_RescheduleEntry_BSAnimationDBData((char*)BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, item2, *aFunctor);
                 }
                 std::atomic_thread_fence(std::memory_order_acquire);
                 Element* d3 = (self->flags & 0x80000000u) ? (Element*)&self->array : (Element*)self->array;
@@ -561,10 +561,10 @@ extern void* SimpleAnimationGraphManagerLoadingTask_vftable_QueuedFile[];
 extern void* SimpleAnimationGraphManagerLoadingTask_vftable_BSResource[];
 void IAnimationGraphManagerLoadingTask_ctor_BSScrapArray(SimpleAnimationGraphManagerLoadingTask*, unsigned __int64, unsigned int);
 
-SimpleAnimationGraphManagerLoadingTask* SimpleAnimationGraphManagerLoadingTask_ctor(SimpleAnimationGraphManagerLoadingTask* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned int auiArg3)
+SimpleAnimationGraphManagerLoadingTask* SimpleAnimationGraphManagerLoadingTask_ctor(SimpleAnimationGraphManagerLoadingTask* apThis, unsigned __int64 arSimpleAnimGraphHolder, unsigned __int64 arProjectFilenameA, unsigned int aePriority)
 {
-	IAnimationGraphManagerLoadingTask_ctor_BSScrapArray(apThis, auiArg2, (unsigned int)auiArg3);
-	apThis->rSimpleAnimGraphHolder = auiArg1;
+	IAnimationGraphManagerLoadingTask_ctor_BSScrapArray(apThis, arProjectFilenameA, (unsigned int)aePriority);
+	apThis->rSimpleAnimGraphHolder = arSimpleAnimGraphHolder;
 	apThis->pVtable = SimpleAnimationGraphManagerLoadingTask_vftable_QueuedFile;
 	apThis->pVtable60 = SimpleAnimationGraphManagerLoadingTask_vftable_BSResource;
 	return apThis;

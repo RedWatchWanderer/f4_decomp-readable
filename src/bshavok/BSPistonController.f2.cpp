@@ -72,24 +72,24 @@ struct BSPistonController : NiCollisionObject {
                      PistonContext *context);
 };
 
-BSPistonController::BSPistonController(NiAVObject *object, PistonTarget *target,
-                                       PistonContext *context) {
-  NiCollisionObject_ctor_NiAVObject(object);
+BSPistonController::BSPistonController(NiAVObject *apPiston, PistonTarget *apTargetAV,
+                                       PistonContext *arTargetCP) {
+  NiCollisionObject_ctor_NiAVObject(apPiston);
   dispatch = &BSPistonController_vftable;
-  this->target = target;
-  this->context = context;
+  this->target = apTargetAV;
+  this->context = arTargetCP;
   firstLength = secondLength = 0.0f;
   hasLengths = false;
-  if (!object)
+  if (!apPiston)
     return;
-  NiNode *node = object->IsNode();
+  NiNode *node = apPiston->IsNode();
   if (!node)
     return;
-  if (NiNode *parent = object->parent) {
-    parent->local.rotate = object->local.rotate;
-    parent->local.translate = object->local.translate;
-    parent->local.scale = object->local.scale;
-    object->local = NiTransform_IDENTITY;
+  if (NiNode *parent = apPiston->parent) {
+    parent->local.rotate = apPiston->local.rotate;
+    parent->local.translate = apPiston->local.translate;
+    parent->local.scale = apPiston->local.scale;
+    apPiston->local = NiTransform_IDENTITY;
   }
   NiAVObject *first = node->children[0];
   if (!first)

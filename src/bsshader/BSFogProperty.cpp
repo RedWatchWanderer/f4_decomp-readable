@@ -28,10 +28,10 @@ struct BSFogProperty {
 
 void NiFogProperty_CopyMembers(BSFogProperty* self, NiObject* node, void* arg);
 
-NiObject* BSFogProperty::BSFogProperty_CreateClone(void* arg) {
+NiObject* BSFogProperty::BSFogProperty_CreateClone(void* arCloneData) {
     NiObject* mem = (NiObject*)Allocate(0x88);
     NiObject* node = mem ? BSFogProperty_ctor(mem) : 0;
-    NiFogProperty_CopyMembers(this, node, arg);
+    NiFogProperty_CopyMembers(this, node, arCloneData);
     return node;
 }
 }   // namespace ns_BSFogProperty_CreateClone
@@ -94,10 +94,10 @@ struct BSFogProperty
     void SetDepth(float afArg1);
 };
 
-void BSFogProperty::SetDepth(float afArg1)
+void BSFogProperty::SetDepth(float afDepth)
 {
 	fEndDistance = 0x48200000;
-	fStartDistance = (1.0f - (afArg1 * 0.83f)) * 163840.0f;
+	fStartDistance = (1.0f - (afDepth * 0.83f)) * 163840.0f;
 }
 }   // namespace ns_BSFogProperty_SetDepth
 

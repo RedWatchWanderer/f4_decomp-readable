@@ -93,9 +93,9 @@ namespace BSScript
 }
 
 // src: PC_PDB_2019 0x1426fcec0
-bool BSScript::ZeroFunctionArguments(BSScrapArray<Variable>& args)
+bool BSScript::ZeroFunctionArguments(BSScrapArray<Variable>& arArgs)
 {
-    return args.SetSize(0);
+    return arArgs.SetSize(0);
 }
 }   // namespace ns_BSScript_ZeroFunctionArguments
 

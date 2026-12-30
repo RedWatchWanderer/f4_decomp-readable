@@ -14,13 +14,13 @@ struct hkAabb {
     __m128 unk10;
 };
 
-void hknpQueryAabbNmpUtil_resetNmp(hkAabb* self) {
+void hknpQueryAabbNmpUtil_resetNmp(hkAabb* nmp) {
     __m128 a = g_vectorfConstants_33_m128_f32_0;
     __m128i mask = _mm_setzero_si128();
-    self->unk10 = a;
+    nmp->unk10 = a;
     mask = _mm_insert_epi16(mask, 0x8000, 1);
     __m128 b = _mm_castsi128_ps(_mm_shuffle_epi32(mask, 0));
-    self->unk00 = _mm_xor_ps(b, self->unk10);
+    nmp->unk00 = _mm_xor_ps(b, nmp->unk10);
 }
 }   // namespace ns_hknpQueryAabbNmpUtil_resetNmp
 
@@ -82,13 +82,13 @@ struct Vec
     __m128 second;
 };
 
-__m128* hknpQueryAabbNmpUtil_calcTIMWithNmp(__m128* result, const Vec* a, const Vec* b)
+__m128* hknpQueryAabbNmpUtil_calcTIMWithNmp(__m128* result, const Vec* innerAabb, const Vec* nmpOuterAabb)
 {
     __m128* out = result;
-    __m128 xmm0 = b->second;
-    __m128 xmm2 = a->first;
-    xmm0 = _mm_sub_ps(xmm0, a->second);
-    xmm2 = _mm_sub_ps(xmm2, b->first);
+    __m128 xmm0 = nmpOuterAabb->second;
+    __m128 xmm2 = innerAabb->first;
+    xmm0 = _mm_sub_ps(xmm0, innerAabb->second);
+    xmm2 = _mm_sub_ps(xmm2, nmpOuterAabb->first);
     xmm2 = _mm_min_ps(xmm2, xmm0);
     __m128 xmm1 = xmm2;
     __m128 xmm0copy = xmm2;
@@ -110,14 +110,14 @@ struct Vec
     __m128 second;
 };
 
-__m128* hkAabbUtil_calcMinGap(__m128* result, const Vec* a, const Vec* b)
+__m128* hkAabbUtil_calcMinGap(__m128* result, const Vec* innerAabb, const Vec* outerAabb)
 {
     __m128* out = result;
-    __m128 xmm0 = b->second;
-    __m128 xmm2 = a->first;
-    xmm0 = _mm_sub_ps(xmm0, a->second);
-    xmm2 = _mm_sub_ps(xmm2, b->first);
-    xmm2 = _mm_min_ps(xmm2, xmm0);
+    __m128 ma = outerAabb->second;
+    __m128 xmm2 = innerAabb->first;
+    ma = _mm_sub_ps(ma, innerAabb->second);
+    xmm2 = _mm_sub_ps(xmm2, outerAabb->first);
+    xmm2 = _mm_min_ps(xmm2, ma);
     __m128 xmm1 = xmm2;
     __m128 xmm0copy = xmm2;
     xmm1 = _mm_shuffle_ps(xmm1, xmm2, 0x55);

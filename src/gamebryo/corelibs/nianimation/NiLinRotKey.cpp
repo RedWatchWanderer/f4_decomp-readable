@@ -127,9 +127,9 @@ void NiLinRotKey_DeleteArray(void* apArg1)
 namespace ns_NiLinRotKey_Interpolate {
 struct RotationKey { float time; NiQuaternion value; };
 
-void NiLinRotKey_Interpolate(float weight, const RotationKey* left, const RotationKey* right, NiQuaternion* result)
+void NiLinRotKey_Interpolate(float fTime, const RotationKey* pKey0, const RotationKey* pKey1, NiQuaternion* pResult)
 {
-    result->Slerp(weight, left->value, right->value);
+    pResult->Slerp(fTime, pKey0->value, pKey1->value);
 }
 }   // namespace ns_NiLinRotKey_Interpolate
 

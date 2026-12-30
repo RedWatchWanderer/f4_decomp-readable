@@ -256,60 +256,60 @@ public:
 };
 
 // src: symbol map (BGSBendableSpline::Load)
-bool BGSBendableSpline::Load(TESFile* file)
+bool BGSBendableSpline::Load(TESFile* apFile)
 {
-    LoadForm(file);
+    LoadForm(apFile);
     SetInitialized(false);
-    ChunkID chunk = file->GetTESChunk();
+    ChunkID chunk = apFile->GetTESChunk();
     while (chunk) {
         switch (chunk) {
         case CHUNK_OBND:
-            LoadBoundData(file);
+            LoadBoundData(apFile);
             break;
         case CHUNK_EDID: {
             FormTypeScope scope(0x62);
             ScrapBuffer buffer;
-            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(file->m_chunkSize, 8);
+            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_chunkSize, 8);
             char* editorID = buffer.m_data;
-            file->GetChunkData(editorID, file->m_chunkSize);
+            apFile->GetChunkData(editorID, apFile->m_chunkSize);
             SetFormEditorID(editorID);
             buffer.MemoryManager_AutoScrapBuffer_dtor();
             scope.Restore();
             break;
         }
         case CHUNK_VMAD:
-            LoadVMData(file);
+            LoadVMData(apFile);
             break;
         case CHUNK_OBTE:
         case CHUNK_OBLT:
         case CHUNK_OBML: {
             BGSObjectTemplate* objectTemplate = GetObjectTemplate();
             if (objectTemplate)
-                objectTemplate->BGSMod_Template_Items_Load(file);
+                objectTemplate->BGSMod_Template_Items_Load(apFile);
             break;
         }
         case CHUNK_DNAM:
-            if (file->m_formVersion < 0x83)
-                file->GetChunkData(&m_data, 0x14);
+            if (apFile->m_formVersion < 0x83)
+                apFile->GetChunkData(&m_data, 0x14);
             else
-                file->GetChunkData(&m_data, sizeof(m_data));
+                apFile->GetChunkData(&m_data, sizeof(m_data));
             break;
         case CHUNK_TNAM: {
-            uint32_t formID = 0;
-            file->GetChunkData(&formID, sizeof(formID));
-            m_textureSet = (BGSTextureSet*)(uintptr_t)formID;
+            uint32_t uiid = 0;
+            apFile->GetChunkData(&uiid, sizeof(uiid));
+            m_textureSet = (BGSTextureSet*)(uintptr_t)uiid;
             break;
         }
         case CHUNK_STCP:
-            LoadSoundTagComponent(file);
+            LoadSoundTagComponent(apFile);
             break;
         case CHUNK_PTRN:
-            LoadPreviewTransform(file);
+            LoadPreviewTransform(apFile);
             break;
         }
-        if (!file->NextChunk())
+        if (!apFile->NextChunk())
             break;
-        chunk = file->GetTESChunk();
+        chunk = apFile->GetTESChunk();
     }
     return true;
 }
@@ -354,11 +354,11 @@ void BGSBendableSpline::InitItemImpl()
 {
     if (textureSet)
     {
-        uint32_t id = textureSetId;
-        if (id)
+        uint32_t uitempint = textureSetId;
+        if (uitempint)
         {
-            AddCompileIndex(id, GetFile(-1));
-            textureSet = dynamic_cast<BGSTextureSet*>(TESForm_GetFormByNumericID(id));
+            AddCompileIndex(uitempint, GetFile(-1));
+            textureSet = dynamic_cast<BGSTextureSet*>(TESForm_GetFormByNumericID(uitempint));
         }
     }
     SetDwordBitAt10Mask8((uint32_t*)this, true);
@@ -458,9 +458,9 @@ struct Context;
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 
 // Looks the form id up and returns it only if it is a BGSTextureSet.
-BGSTextureSet* TESForm_DefaultFormIDResolver_BGSTextureSet_operator_call(Context* context, const uint32_t* formID)
+BGSTextureSet* TESForm_DefaultFormIDResolver_BGSTextureSet_operator_call(Context* context, const uint32_t* auiID)
 {
-    return dynamic_cast<BGSTextureSet*>(TESForm_GetFormByNumericID(*formID));
+    return dynamic_cast<BGSTextureSet*>(TESForm_GetFormByNumericID(*auiID));
 }
 }   // namespace ns_TESForm_DefaultFormIDResolver_BGSTextureSet_operator_call
 

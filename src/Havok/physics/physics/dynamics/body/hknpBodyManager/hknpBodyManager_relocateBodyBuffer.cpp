@@ -92,7 +92,7 @@ static_assert(sizeof(hknpBody) == 144, "Unexpected body stride");
 static_assert(sizeof(hkAabb16) == 16, "Unexpected AABB stride");
 
 // src: reasoned name; body-manager symbols
-hkBool hknpBodyManager::relocateBodyBuffer(hknpBody* bodyBuffer, unsigned int capacity)
+hkBool hknpBodyManager::relocateBodyBuffer(hknpBody* buffer, unsigned int capacity)
 {
     freeDestroyedBodyIds();
     const unsigned int oldCapacity = m_bodies.getCapacity();
@@ -110,10 +110,10 @@ hkBool hknpBodyManager::relocateBodyBuffer(hknpBody* bodyBuffer, unsigned int ca
     }
 
     hknpBody* oldBodyBuffer = m_bodies.begin();
-    const hknpBody* userBodyBuffer = bodyBuffer;
-    if (!bodyBuffer)
+    const hknpBody* userBodyBuffer = buffer;
+    if (!buffer)
     {
-        bodyBuffer = hkAlignedAllocate<hknpBody>(128, static_cast<int>(capacity), 0);
+        buffer = hkAlignedAllocate<hknpBody>(128, static_cast<int>(capacity), 0);
     }
 
     if (oldBodyBuffer)
@@ -121,16 +121,16 @@ hkBool hknpBodyManager::relocateBodyBuffer(hknpBody* bodyBuffer, unsigned int ca
         const unsigned int copyCapacity = hkMath::min2(oldCapacity, capacity);
         if (!m_isUserBodyBuffer)
         {
-            hkString_memCpy(bodyBuffer, oldBodyBuffer, copyCapacity * sizeof(hknpBody));
+            hkString_memCpy(buffer, oldBodyBuffer, copyCapacity * sizeof(hknpBody));
             hkAlignedDeallocate(oldBodyBuffer);
         }
-        else if (bodyBuffer != oldBodyBuffer)
+        else if (buffer != oldBodyBuffer)
         {
-            hkString::memMove(bodyBuffer, oldBodyBuffer, static_cast<int>(copyCapacity * sizeof(hknpBody)));
+            hkString::memMove(buffer, oldBodyBuffer, static_cast<int>(copyCapacity * sizeof(hknpBody)));
         }
     }
 
-    m_bodies.setDataUserFree(bodyBuffer, static_cast<int>(capacity), static_cast<int>(capacity));
+    m_bodies.setDataUserFree(buffer, static_cast<int>(capacity), static_cast<int>(capacity));
     m_isUserBodyBuffer = userBodyBuffer != 0;
     m_previousAabbs.setSize(static_cast<int>(capacity));
     m_bodyIdToCellIndex.setSize(static_cast<int>(capacity));

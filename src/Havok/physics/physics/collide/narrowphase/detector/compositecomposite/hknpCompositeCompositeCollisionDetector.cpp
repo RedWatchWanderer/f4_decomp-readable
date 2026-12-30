@@ -39,10 +39,10 @@ protected:
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
-hknpManifold* hkAllocateStack_hknpManifold(int count, char const* name)
+hknpManifold* hkAllocateStack_hknpManifold(int n, char const* what)
 {
     hkLifoAllocator* allocator = (hkLifoAllocator*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    int size = count * 0x100;
+    int size = n * 0x100;
     size = (size + 0x7f) & 0xffffff80;
     uint64_t oldPointer = allocator->m_cur;
     uint64_t newPointer = oldPointer + size;

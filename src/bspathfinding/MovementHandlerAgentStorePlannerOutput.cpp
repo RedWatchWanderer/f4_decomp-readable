@@ -129,11 +129,11 @@ struct IMovementControllerRegisterInterface {
 
 // src: RTTI (slot 4 of MovementHandlerAgentStorePlannerOutput's vtable); the function's name is not known. Keeps the registry it is given at +0x60 and
 // asks it (its second virtual function) for the interface IMovementQueryDesiredDeltas_TypeString, stored at +0x20.
-void MovementHandlerAgentStorePlannerOutput_RegisterWithController(MovementHandlerAgentStorePlannerOutput* object, IMovementControllerRegisterInterface& registry)
+void MovementHandlerAgentStorePlannerOutput_RegisterWithController(MovementHandlerAgentStorePlannerOutput* object, IMovementControllerRegisterInterface& arRegisterInterface)
 {
     char* bytes = reinterpret_cast<char*>(object);
-    *reinterpret_cast<IMovementControllerRegisterInterface**>(bytes + 0x60) = &registry;
-    registry.Find(&IMovementQueryDesiredDeltas_TypeString, bytes + 0x20);
+    *reinterpret_cast<IMovementControllerRegisterInterface**>(bytes + 0x60) = &arRegisterInterface;
+    arRegisterInterface.Find(&IMovementQueryDesiredDeltas_TypeString, bytes + 0x20);
 }
 }   // namespace ns_MovementHandlerAgentStorePlannerOutput_RegisterWithController
 
@@ -348,7 +348,7 @@ struct NiPoint3 {
     float z;
 };
 
-extern "C" void MovementHandlerAgentStorePlannerOutput_GetDesiredMovementAngle(void* self, NiPoint3* out)
+extern "C" void MovementHandlerAgentStorePlannerOutput_GetDesiredMovementAngle(void* self, NiPoint3* arOutEuler)
 {
     uint8_t* base = reinterpret_cast<uint8_t*>(self);
     MovementHandlerAgentStorePlannerOutput_GetDesiredMovementAngle_Sub* sub = *reinterpret_cast<MovementHandlerAgentStorePlannerOutput_GetDesiredMovementAngle_Sub**>(base - 0x10);
@@ -356,11 +356,11 @@ extern "C" void MovementHandlerAgentStorePlannerOutput_GetDesiredMovementAngle(v
     typedef void (*VFunc)(MovementHandlerAgentStorePlannerOutput_GetDesiredMovementAngle_Sub*, void*);
     VFunc func = reinterpret_cast<VFunc>(vtable[4]);
     // Slot 4 writes all three angles, including the heading at +8.
-    __declspec(align(16)) float local[3];
-    func(sub, local);
-    out->x = *reinterpret_cast<uint32_t*>(base + 0x10);
-    out->y = *reinterpret_cast<uint32_t*>(base + 0x14);
-    out->z = *reinterpret_cast<float*>(base + 0x18) - local[2];
+    __declspec(align(16)) float actorEuler[3];
+    func(sub, actorEuler);
+    arOutEuler->x = *reinterpret_cast<uint32_t*>(base + 0x10);
+    arOutEuler->y = *reinterpret_cast<uint32_t*>(base + 0x14);
+    arOutEuler->z = *reinterpret_cast<float*>(base + 0x18) - actorEuler[2];
 }
 }   // namespace ns_MovementHandlerAgentStorePlannerOutput_GetDesiredMovementAngle
 
@@ -413,15 +413,15 @@ struct MovementHandlerAgentStorePlannerOutput {
     float State_Angle_z;
 };
 
-void MovementHandlerAgentStorePlannerOutput_SaveGame(const MovementHandlerAgentStorePlannerOutput* self, BSPathingStreamWrite& writer)
+void MovementHandlerAgentStorePlannerOutput_SaveGame(const MovementHandlerAgentStorePlannerOutput* self, BSPathingStreamWrite& arStream)
 {
-    writer.WriteFloat(self->State_Translation_EulerAngles_x);
-    writer.WriteFloat(self->State_Translation_EulerAngles_y);
-    writer.WriteFloat(self->State_Translation_EulerAngles_z);
-    writer.WriteFloat(self->State_Translation_fSpeed);
-    writer.WriteFloat(self->State_Angle_x);
-    writer.WriteFloat(self->State_Angle_y);
-    writer.WriteFloat(self->State_Angle_z);
+    arStream.WriteFloat(self->State_Translation_EulerAngles_x);
+    arStream.WriteFloat(self->State_Translation_EulerAngles_y);
+    arStream.WriteFloat(self->State_Translation_EulerAngles_z);
+    arStream.WriteFloat(self->State_Translation_fSpeed);
+    arStream.WriteFloat(self->State_Angle_x);
+    arStream.WriteFloat(self->State_Angle_y);
+    arStream.WriteFloat(self->State_Angle_z);
 }
 }   // namespace ns_MovementHandlerAgentStorePlannerOutput_SaveGame
 
@@ -571,9 +571,9 @@ typedef AutoRegisterFactory<BSTDerivedCreator<MovementHandlerAgentStorePlannerOu
     BSTCreateFactoryManager<BSFixedString, MovementAgent, 64> > StorePlannerOutputFactory;
 
 template <>
-StorePlannerOutputFactory* StorePlannerOutputFactory::AutoRegisterFactory_ctor_MovementHandlerAgentStorePlannerOutput(const BSFixedString& key)
+StorePlannerOutputFactory* StorePlannerOutputFactory::AutoRegisterFactory_ctor_MovementHandlerAgentStorePlannerOutput(const BSFixedString& aIdentifier)
 {
-    this->AutoRegisterFactory::AutoRegisterFactory(key);
+    this->AutoRegisterFactory::AutoRegisterFactory(aIdentifier);
     return this;
 }
 }   // namespace ns_AutoRegisterFactory_ctor_MovementHandlerAgentStorePlannerOutput

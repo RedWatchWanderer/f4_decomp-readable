@@ -20,10 +20,10 @@ struct Source {
 
 extern float real_43340000;
 
-Result* HasHeadingLimits(Result* result, Source* source)
+Result* HasHeadingLimits(Result* result, Source* arMod)
 {
     float limit = real_43340000;
-    if (limit > source->angleA || limit > source->angleB)
+    if (limit > arMod->angleA || limit > arMod->angleB)
         result->value = true;
     else
         result->value = false;
@@ -154,27 +154,27 @@ struct Object {
     uint8_t data140[0x10];
 };
 
-void ApplySourceWSCounterAct(Object* self, bool enabled, void* arg, float delta, float delta2)
+void ApplySourceWSCounterAct(Object* arMod, bool aDirectAt, void* arSourceDirWS, float aYawTargetOffset, float aPitchTargetOffset)
 {
-    if (!enabled)
+    if (!aDirectAt)
         return;
-    if (!self->flag9c)
+    if (!arMod->flag9c)
         return;
-    if (self->flagC0)
+    if (arMod->flagC0)
         return;
 
-    float a = BSCustomUtils_ComputeYawOffsetBetweenVectors(self->data140, arg);
+    float a = BSCustomUtils_ComputeYawOffsetBetweenVectors(arMod->data140, arSourceDirWS);
     float negA = a;
     negA = -negA;
-    float b = BSCustomUtils_ComputePitchOffsetBetweenVectors(self->data140, arg);
+    float b = BSCustomUtils_ComputePitchOffsetBetweenVectors(arMod->data140, arSourceDirWS);
 
-    float valueC42 = self->valueC4;
-    float r1 = GetClampedSourceWSCounterActAngle(negA, valueC42 - delta);
-    self->valueC4 = valueC42 - r1;
+    float valueC42 = arMod->valueC4;
+    float r1 = GetClampedSourceWSCounterActAngle(negA, valueC42 - aYawTargetOffset);
+    arMod->valueC4 = valueC42 - r1;
 
-    float valueC82 = self->valueC8;
-    float r2 = GetClampedSourceWSCounterActAngle(b, valueC82 - delta2);
-    self->valueC8 = valueC82 - r2;
+    float valueC82 = arMod->valueC8;
+    float r2 = GetClampedSourceWSCounterActAngle(b, valueC82 - aPitchTargetOffset);
+    arMod->valueC8 = valueC82 - r2;
 }
 }   // namespace ns_ApplySourceWSCounterAct
 
@@ -336,18 +336,18 @@ struct State
     float srcY;
 };
 
-void SetOutputVariables(void* a, void* b, State* state)
+void SetOutputVariables(void* arCharacterDir, void* arSourceDir, State* arMod)
 {
-    state->x = state->srcX;
-    state->y = state->srcY;
+    arMod->x = arMod->srcX;
+    arMod->y = arMod->srcY;
 
-    if (state->flag)
+    if (arMod->flag)
     {
-        float dx = BSCustomUtils_ComputeYawOffsetBetweenVectors(b, a);
+        float dx = BSCustomUtils_ComputeYawOffsetBetweenVectors(arSourceDir, arCharacterDir);
         dx = -dx;
-        float dy = BSCustomUtils_ComputePitchOffsetBetweenVectors(b, a);
-        state->x = state->x - dx;
-        state->y = state->y - dy;
+        float dy = BSCustomUtils_ComputePitchOffsetBetweenVectors(arSourceDir, arCharacterDir);
+        arMod->x = arMod->x - dx;
+        arMod->y = arMod->y - dy;
     }
 }
 }   // namespace ns_SetOutputVariables

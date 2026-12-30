@@ -41,7 +41,7 @@ struct Context {
 };
 
 // Builds the display text of the object.  src: reasoned name
-void Context_BuildText(Context* self, BSFixedString* out)
+void Context_BuildText(Context* self, BSFixedString* arsError)
 {
     BSFixedString temp;
     BSFixedString_ctor(&temp);
@@ -49,8 +49,8 @@ void Context_BuildText(Context* self, BSFixedString* out)
     self->source->vtable->GetText(self->source, &temp);
 
     const char* text = BSFixedString_QString(&temp);
-    char buffer[0x400];
-    BSScript_FormatError_BSScriptErrorLogger(text, *self->index, buffer, 0x400);
+    char serrorText[0x400];
+    BSScript_FormatError_BSScriptErrorLogger(text, *self->index, serrorText, 0x400);
 
-    *out = buffer;
+    *arsError = serrorText;
 }

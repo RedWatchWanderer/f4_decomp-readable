@@ -92,7 +92,7 @@ struct hkTrackerSnapshot {
     hkResult hkTrackerSnapshot_init(hkMemorySystem* memSys, hkDefaultMemoryTracker* tracker);
 };
 
-hkResult hkTrackerSnapshot::hkTrackerSnapshot_init(hkMemorySystem* memSys, hkDefaultMemoryTracker* tracker) {
+hkResult hkTrackerSnapshot::hkTrackerSnapshot_init(hkMemorySystem* memorySystem, hkDefaultMemoryTracker* tracker) {
     m_classAllocs._clearAndDeallocate(*m_mem);
 
     if (!tracker) {
@@ -102,18 +102,18 @@ hkResult hkTrackerSnapshot::hkTrackerSnapshot_init(hkMemorySystem* memSys, hkDef
         }
     }
 
-    if (!memSys) {
-        memSys = &hkMemorySystem::getInstance();
+    if (!memorySystem) {
+        memorySystem = &hkMemorySystem::getInstance();
     }
 
     m_snapshot.setAllocator(m_mem);
-    memSys->getMemorySnapshot(m_snapshot);
+    memorySystem->getMemorySnapshot(m_snapshot);
     m_snapshot.sort();
 
     {
-        hkArrayStreamWriter sw(&m_memStats, m_mem, 1);
-        hkOstream os(&sw);
-        memSys->printStatistics(os);
+        hkArrayStreamWriter writer(&m_memStats, m_mem, 1);
+        hkOstream memoryOstream(&writer);
+        memorySystem->printStatistics(memoryOstream);
     }
 
     m_classAllocs._reserve(*m_mem, tracker->m_classMap.getSize());

@@ -105,15 +105,15 @@ void Scaleform_UTF8Util_DecodeString(void*, void*, __int64);
 void* Scaleform_UTF8Util_GetLength(void*, __int64);
 unsigned char Scaleform_WStringBuffer_Resize(void*, void*);
 
-void* Scaleform_WStringBuffer_operator_assign_char(Object* apArg1, void* apArg2)
+void* Scaleform_WStringBuffer_operator_assign_char(Object* apArg1, void* putf8str)
 {
-    void* result = Scaleform_UTF8Util_GetLength(apArg2, -1);
+    void* result = Scaleform_UTF8Util_GetLength(putf8str, -1);
     unsigned char result2 = Scaleform_WStringBuffer_Resize(apArg1, result);
     if (result2 != 0)
     {
         if (result != 0)
         {
-            Scaleform_UTF8Util_DecodeString(apArg1->m0, apArg2, -1);
+            Scaleform_UTF8Util_DecodeString(apArg1->m0, putf8str, -1);
         }
     }
     return apArg1;
@@ -141,15 +141,15 @@ static inline uint64_t CountChars(const uint16_t* str)
     return length;
 }
 
-String* Scaleform_WStringBuffer_operator_assign_wchar_t(String* string, const uint16_t* source)
+String* Scaleform_WStringBuffer_operator_assign_wchar_t(String* string, const uint16_t* pstr)
 {
-    uint64_t length = CountChars(source);
+    uint64_t length = CountChars(pstr);
 
     if (length == 0xFFFFFFFFFFFFFFFFULL)
-        length = Scaleform_SFwcslen(source);
+        length = Scaleform_SFwcslen(pstr);
 
     if (Scaleform_WStringBuffer_Resize(string, length) && length != 0)
-        memcpy(string->data, source, length * 2 + 2);
+        memcpy(string->data, pstr, length * 2 + 2);
 
     return string;
 }

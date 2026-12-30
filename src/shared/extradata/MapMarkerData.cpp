@@ -124,11 +124,11 @@ struct Arg1
 	unsigned short u12;
 };
 
-void MapMarkerData::Copy(Arg1* apArg1)
+void MapMarkerData::Copy(Arg1* apCopy)
 {
 	V6();
-	u10 = (unsigned char)apArg1->u10;
-	unsigned short u122 = apArg1->u12;
+	u10 = (unsigned char)apCopy->u10;
+	unsigned short u122 = apCopy->u12;
 	u12 = (unsigned short)u122;
 }
 }   // namespace ns_MapMarkerData_Copy
@@ -208,9 +208,9 @@ public:
 };
 
 // Sets or clears flag 0x1.  src: modding community (Buffout 4 PDB)
-void MapMarkerData::SetVisible(bool set)
+void MapMarkerData::SetVisible(bool abVal)
 {
-    if (set) {
+    if (abVal) {
         flags |= 0x1;
     } else {
         flags &= ~0x1;
@@ -246,9 +246,9 @@ public:
 };
 
 // Sets or clears flag 0x2.  src: modding community (Buffout 4 PDB)
-void MapMarkerData::SetTravelLoc(bool set)
+void MapMarkerData::SetTravelLoc(bool abVal)
 {
-    if (set) {
+    if (abVal) {
         flags |= 0x2;
     } else {
         flags &= ~0x2;
@@ -333,10 +333,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool MapMarkerData_lambda_566d2136_operator_call(const uint32_t& key, void* const& item)
+bool MapMarkerData_lambda_566d2136_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -349,10 +349,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool MapMarkerData_lambda_ff77bec2_operator_call(const uint32_t& key, void* const& item)
+bool MapMarkerData_lambda_ff77bec2_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -365,10 +365,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool MapMarkerData_lambda_2f484340_operator_call(void* context, ManagedObject* const& object)
+bool MapMarkerData_lambda_2f484340_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -385,10 +385,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool MapMarkerData_lambda_2f484340_helper_func_cdecl(ManagedObject* const& object)
+bool MapMarkerData_lambda_2f484340_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -403,9 +403,9 @@ namespace ns_MapMarkerData_lambda_1ccec8d0_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool MapMarkerData_lambda_1ccec8d0_operator_call(void*, void* entry)
+bool MapMarkerData_lambda_1ccec8d0_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_MapMarkerData_lambda_1ccec8d0_operator_call

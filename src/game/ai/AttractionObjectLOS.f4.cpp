@@ -587,11 +587,11 @@ void AttractionObjectLOSManager::ProcessAttractionObjectLOSQueue() {
             BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(pentry->hTarget, sptarget);
             NiAVObject *p3d = sptarget ? sptarget->Get3D() : 0;
             if (spowner && p3d) {
-                CFilter fltr(spowner->GetCollisionFilter());
-                CFilter icolFilter(fltr);
-                icolFilter.SetCollisionLayerOnly(0x29);
-                SpecificItemCollector collector(icolFilter);
-                pickRes.SetFilter(icolFilter);
+                CFilter icolFilter(spowner->GetCollisionFilter());
+                CFilter fltr(icolFilter);
+                fltr.SetCollisionLayerOnly(0x29);
+                SpecificItemCollector collector(fltr);
+                pickRes.SetFilter(fltr);
                 pickRes.SetCollector(&collector);
                 NiPoint3 origin = spowner->CalculateLOSLocation(ACTOR_LOS_LOCATION_EYE);
                 NiPoint3 destination = p3d->worldBound.GetCenter();

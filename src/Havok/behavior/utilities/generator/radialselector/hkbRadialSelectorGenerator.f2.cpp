@@ -6,19 +6,19 @@
 extern float real_bf800000;
 extern float real_40c90fdb;
 
-float hkbRadialSelectorGenerator::computeFractionOfInterval(float value, float start, float end)
+float hkbRadialSelectorGenerator::computeFractionOfInterval(float angle, float minAngle, float maxAngle)
 {
-    if (start == end)
+    if (minAngle == maxAngle)
     {
-        if (value == start)
+        if (angle == minAngle)
             return 0.0f;
         return real_bf800000;
     }
-    if (start > end)
+    if (minAngle > maxAngle)
     {
-        end += real_40c90fdb;
-        if (value < start)
-            value += real_40c90fdb;
+        maxAngle += real_40c90fdb;
+        if (angle < minAngle)
+            angle += real_40c90fdb;
     }
-    return (value - start) / (end - start);
+    return (angle - minAngle) / (maxAngle - minAngle);
 }

@@ -122,9 +122,9 @@ struct hkpBallAndSocketConstraintData
 
 void hkpConstraintData_getConstraintInfoUtil(void*, int, void*);
 
-void hkpBallAndSocketConstraintData_getConstraintInfo(hkpBallAndSocketConstraintData* apArg1, void* apArg2)
+void hkpBallAndSocketConstraintData_getConstraintInfo(hkpBallAndSocketConstraintData* apArg1, void* infoOut)
 {
-    hkpConstraintData_getConstraintInfoUtil(&apArg1->m20, 0x50, apArg2);
+    hkpConstraintData_getConstraintInfoUtil(&apArg1->m20, 0x50, infoOut);
 }
 }   // namespace ns_hkpBallAndSocketConstraintData_getConstraintInfo
 
@@ -137,9 +137,9 @@ struct hkpBallAndSocketConstraintData
     void hkpBallAndSocketConstraintData_setBreachImpulse(float v);
 };
 
-void hkpBallAndSocketConstraintData::hkpBallAndSocketConstraintData_setBreachImpulse(float v)
+void hkpBallAndSocketConstraintData::hkpBallAndSocketConstraintData_setBreachImpulse(float breachImpulse)
 {
-    m_atoms_m_ballSocket_m_breachImpulse = v;
+    m_atoms_m_ballSocket_m_breachImpulse = breachImpulse;
 }
 }   // namespace ns_hkpBallAndSocketConstraintData_setBreachImpulse
 
@@ -247,11 +247,11 @@ struct Object3
 };
 
 
-Object2* hkpBallAndSocketConstraintData_getInertiaStabilizationFactor(Object* apArg1, Object2* apArg2, Object3* apArg3)
+Object2* hkpBallAndSocketConstraintData_getInertiaStabilizationFactor(Object* apArg1, Object2* apArg2, Object3* inertiaStabilizationFactorOut)
 {
     int value = apArg1->m6c;
     apArg2->m0 = 0;
-    apArg3->m0 = value;
+    inertiaStabilizationFactorOut->m0 = value;
     return apArg2;
 }
 }   // namespace ns_hkpBallAndSocketConstraintData_getInertiaStabilizationFactor

@@ -1207,11 +1207,11 @@ struct Object2
 
 void Scaleform_String_ctor_SF_String(void*, void*);
 
-void* Scaleform_GFx_FontMap_MapEntry_ctor(Object2* apArg1, MapEntry* apArg2)
+void* Scaleform_GFx_FontMap_MapEntry_ctor(Object2* apArg1, MapEntry* src)
 {
-    Scaleform_String_ctor_SF_String(apArg1, apArg2);
-    apArg1->m8 = apArg2->m8;
-    apArg1->mc = apArg2->mc;
+    Scaleform_String_ctor_SF_String(apArg1, src);
+    apArg1->m8 = src->m8;
+    apArg1->mc = src->mc;
     return apArg1;
 }
 }   // namespace ns_Scaleform_GFx_FontMap_MapEntry_ctor
@@ -1494,11 +1494,11 @@ struct Object2
 
 void Scaleform_String_operator_assign_SF_String(void*, void*);
 
-void* Scaleform_GFx_FontMap_MapEntry_operator_assign(Object2* apArg1, Object* apArg2)
+void* Scaleform_GFx_FontMap_MapEntry_operator_assign(Object2* apArg1, Object* src)
 {
-    Scaleform_String_operator_assign_SF_String(apArg1, apArg2);
-    apArg1->m8 = apArg2->m8;
-    apArg1->mc = apArg2->mc;
+    Scaleform_String_operator_assign_SF_String(apArg1, src);
+    apArg1->m8 = src->m8;
+    apArg1->mc = src->mc;
     return apArg1;
 }
 }   // namespace ns_Scaleform_GFx_FontMap_MapEntry_operator_assign
@@ -1747,19 +1747,19 @@ struct Container
 
 void Scaleform_HashSetBase_setRawCapacity_FontMap(Container* object, void* context, uint64_t size);
 
-void Scaleform_HashSetBase_CheckExpand_FontMap(Container* object, void* context)
+void Scaleform_HashSetBase_CheckExpand_FontMap(Container* object, void* pmemAddr)
 {
     Data* data = object->data;
     if (data == NULL)
     {
-        Scaleform_HashSetBase_setRawCapacity_FontMap(object, context, 8);
+        Scaleform_HashSetBase_setRawCapacity_FontMap(object, pmemAddr, 8);
         return;
     }
     uint64_t capacity = data->capacity;
     uint64_t count = data->count;
     if (count * 5 <= capacity * 4 + 4)
         return;
-    Scaleform_HashSetBase_setRawCapacity_FontMap(object, context, capacity * 2 + 2);
+    Scaleform_HashSetBase_setRawCapacity_FontMap(object, pmemAddr, capacity * 2 + 2);
 }
 }   // namespace ns_Scaleform_HashSetBase_CheckExpand_FontMap
 

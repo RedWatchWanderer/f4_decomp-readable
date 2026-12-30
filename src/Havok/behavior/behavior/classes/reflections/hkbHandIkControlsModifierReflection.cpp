@@ -35,9 +35,9 @@ struct Object
 };
 
 
-void cleanupLoadedObjecthkbHandIkControlsModifier(Object* apArg1)
+void cleanupLoadedObjecthkbHandIkControlsModifier(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkbHandIkControlsModifier
 
@@ -65,8 +65,8 @@ public:
 // src: PC_PDB_2019 0x141de45c0
 void* getVtablehkbHandIkControlsModifier()
 {
-    hkbHandIkControlsModifier obj((hkFinishLoadedObjectFlag()));
-    return obj.m_first;
+    hkbHandIkControlsModifier u((hkFinishLoadedObjectFlag()));
+    return u.m_first;
 }
 }   // namespace ns_getVtablehkbHandIkControlsModifier
 

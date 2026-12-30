@@ -103,13 +103,13 @@ extern "C" int hknpProcessFlyingColors(hkBool& flyingColors) {
     int expiryVal = static_cast<int>((static_cast<uint32_t>(rawVal) ^ 0xe57db6cau) & 0x7fffffffu);
 
     if (isEval) {
-        int64_t currentTime = hkGetSystemTime() >> 8;
-        int64_t timeRemaining = static_cast<int64_t>(expiryVal) - currentTime;
-        if (currentTime < 0x50e0d5) {
+        int64_t ltime = hkGetSystemTime() >> 8;
+        int64_t timeRemaining = static_cast<int64_t>(expiryVal) - ltime;
+        if (ltime < 0x50e0d5) {
             hkErrorMessage(str_Product_hknp_Key_Code_has_expired_or_is);
             return 2;
         }
-        if (static_cast<int64_t>(expiryVal) < currentTime) {
+        if (static_cast<int64_t>(expiryVal) < ltime) {
             hkErrorMessage(str_Product_hknp_Key_Code_has_expired_or_is);
             return 2;
         }

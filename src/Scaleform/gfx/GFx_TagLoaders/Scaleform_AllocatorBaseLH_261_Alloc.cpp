@@ -32,10 +32,10 @@ template <int Alignment>
 class AllocatorBaseLH
 {
 public:
-    static void* Alloc(const void* p, unsigned __int64 size, const char* file, int line)
+    static void* Alloc(const void* pheapAddr, unsigned __int64 size, const char* file, int line)
     {
         int alignment = Alignment;
-        return Scaleform_Memory_pGlobalHeap->Alloc(p, size, &alignment);
+        return Scaleform_Memory_pGlobalHeap->Alloc(pheapAddr, size, &alignment);
     }
 };
 

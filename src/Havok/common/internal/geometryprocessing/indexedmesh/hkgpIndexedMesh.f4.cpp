@@ -23,10 +23,10 @@ public:
     void collapseEdge(hkgpIndexedMeshDefinitions::Edge edge, hkgpIndexedMeshDefinitions::Edge* outEdge, IEdgeCollapse* cb);
 };
 
-void hkgpIndexedMesh::collapseEdge(hkgpIndexedMeshDefinitions::Edge edge, hkgpIndexedMeshDefinitions::Edge* outEdge, IEdgeCollapse* cb) {
-    hkInplaceArray<hkgpIndexedMeshDefinitions::Triangle*, 64> rings;
-    getBothRings(edge, rings);
-    collapseEdge(rings, edge, outEdge, cb);
+void hkgpIndexedMesh::collapseEdge(hkgpIndexedMeshDefinitions::Edge edge, hkgpIndexedMeshDefinitions::Edge* edgeOut, IEdgeCollapse* itrf) {
+    hkInplaceArray<hkgpIndexedMeshDefinitions::Triangle*, 64> ring;
+    getBothRings(edge, ring);
+    collapseEdge(ring, edge, edgeOut, itrf);
 }
 }   // namespace ns_hkgpIndexedMesh_collapseEdge
 

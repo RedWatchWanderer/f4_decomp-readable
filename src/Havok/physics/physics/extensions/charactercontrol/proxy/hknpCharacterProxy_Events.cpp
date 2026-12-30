@@ -150,7 +150,7 @@ struct hknpCharacterProxyInternals
     void fireContactAdded(void* arg);
 };
 
-void hknpCharacterProxyInternals::fireContactAdded(void* arg)
+void hknpCharacterProxyInternals::fireContactAdded(void* contact)
 {
     uint32_t count = m_listeners_m_size;
     if (count == 0)
@@ -159,7 +159,7 @@ void hknpCharacterProxyInternals::fireContactAdded(void* arg)
     for (int i = (int)(count - 1); i >= 0; --i)
     {
         hknpCharacterProxyListener* listener = m_listeners_m_data[i];
-        listener->contactAddedCallback(this, arg);
+        listener->contactAddedCallback(this, contact);
     }
 }
 }   // namespace ns_hknpCharacterProxyInternals_fireContactAdded
@@ -386,14 +386,14 @@ struct hknpCharacterProxyListener
     virtual void triggerVolumeInteractionCallback(const hknpCharacterProxyInternals* object, hknpBodyId bodyId, uint32_t index, hknpTriggerEvent::Status status);
 };
 
-void hknpCharacterProxyInternals::fireTriggerVolumeInteraction(hknpBodyId bodyId, uint32_t index, hknpTriggerEvent::Status status) const
+void hknpCharacterProxyInternals::fireTriggerVolumeInteraction(hknpBodyId triggerBodyId, uint32_t triggerShapeKey, hknpTriggerEvent::Status status) const
 {
     int count = triggerCount;
     if (count != 0)
     {
         for (int i = count - 1; i >= 0; --i)
         {
-            entries[i]->triggerVolumeInteractionCallback(this, bodyId, index, status);
+            entries[i]->triggerVolumeInteractionCallback(this, triggerBodyId, triggerShapeKey, status);
         }
     }
 }
@@ -499,11 +499,11 @@ public:
 void hkArrayUtil_reserveMore(hkMemoryAllocator& a, void* array, int sizeElem);   // hkArrayUtil::_reserveMore
 
 template <class T>
-void hkArray<T>::pushBack(const T& t)
+void hkArray<T>::pushBack(const T& e)
 {
     if (m_size == getCapacity())
         hkArrayUtil_reserveMore(ContainerAllocator(), this, sizeof(T));
-    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, t);
+    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, e);
     m_size++;
 }
 

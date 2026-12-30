@@ -17,9 +17,9 @@ public:
     virtual ~hclUpdateSomeVertexFramesOperator();
 };
 
-void finishLoadedObjecthclUpdateSomeVertexFramesOperator(void* a_object, int a_flag)
+void finishLoadedObjecthclUpdateSomeVertexFramesOperator(void* p, int finishing)
 {
-    ::new (a_object) hclUpdateSomeVertexFramesOperator(a_flag);
+    ::new (p) hclUpdateSomeVertexFramesOperator(finishing);
 }
 }   // namespace ns_finishLoadedObjecthclUpdateSomeVertexFramesOperator
 
@@ -37,8 +37,8 @@ public:
 
 const void* getVtablehclUpdateSomeVertexFramesOperator()
 {
-    uint64_t buffer[24];
-    hclUpdateSomeVertexFramesOperator* object = ::new (buffer) hclUpdateSomeVertexFramesOperator(0);
+    uint64_t u[24];
+    hclUpdateSomeVertexFramesOperator* object = ::new (u) hclUpdateSomeVertexFramesOperator(0);
     return *reinterpret_cast<const void* const*>(object);
 }
 }   // namespace ns_getVtablehclUpdateSomeVertexFramesOperator

@@ -119,22 +119,22 @@ extern "C" void* __cdecl memcpy(void*, const void*, size_t);
 
 // Reallocates an hkArrayVoid buffer to requestedCapacity, reusing inplaceMem when provided, otherwise calling BufRealloc on the allocator.
 // src: New Vegas hkArrayUtil reallocation reference.
-void __cdecl hkArrayUtil_reduce(hkMemoryAllocator& alloc, void* array, int aiElementSize, void* apInPlaceMemory,
+void __cdecl hkArrayUtil_reduce(hkMemoryAllocator& mem, void* array, int sizeElem, void* inplaceMem,
                           int requestedCapacity)
 {
     hkArrayVoid& arr = *static_cast<hkArrayVoid*>(array);
-    if (apInPlaceMemory && arr.m_iElementCount < requestedCapacity)
+    if (inplaceMem && arr.m_iElementCount < requestedCapacity)
     {
-        memcpy(apInPlaceMemory, arr.m_data, arr.m_iElementCount * aiElementSize);
-        alloc.ReturnMemory(arr.m_data, (arr.m_iCapacityState & 0x3fffffff) * aiElementSize);
+        memcpy(inplaceMem, arr.m_data, arr.m_iElementCount * sizeElem);
+        mem.ReturnMemory(arr.m_data, (arr.m_iCapacityState & 0x3fffffff) * sizeElem);
         arr.m_iCapacityState = requestedCapacity | 0x80000000;
-        arr.m_data = apInPlaceMemory;
+        arr.m_data = inplaceMem;
     }
     else
     {
-        int iRequestedBytes = requestedCapacity * aiElementSize;
-        arr.m_data = alloc.BufRealloc(arr.m_data, arr.m_iCapacityState * aiElementSize, iRequestedBytes);
-        arr.m_iCapacityState = iRequestedBytes / aiElementSize;
+        int reqNumBytes = requestedCapacity * sizeElem;
+        arr.m_data = mem.BufRealloc(arr.m_data, arr.m_iCapacityState * sizeElem, reqNumBytes);
+        arr.m_iCapacityState = reqNumBytes / sizeElem;
     }
 }
 }   // namespace ns_hkArrayUtil_reduce

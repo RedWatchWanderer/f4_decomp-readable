@@ -27,12 +27,12 @@ struct Object
 
 extern unsigned char hkaDefaultAnimatedReferenceFrame_vftable[];
 
-void finishLoadedObjecthkaDefaultAnimatedReferenceFrame(Object* apArg1)
+void finishLoadedObjecthkaDefaultAnimatedReferenceFrame(Object* p)
 {
-    if (apArg1 != 0)
+    if (p != 0)
     {
-        apArg1->m10 = 1;
-        apArg1->m0 = hkaDefaultAnimatedReferenceFrame_vftable;
+        p->m10 = 1;
+        p->m0 = hkaDefaultAnimatedReferenceFrame_vftable;
     }
 }
 }   // namespace ns_finishLoadedObjecthkaDefaultAnimatedReferenceFrame
@@ -48,9 +48,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkaDefaultAnimatedReferenceFrame(Object* apArg1)
+void cleanupLoadedObjecthkaDefaultAnimatedReferenceFrame(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkaDefaultAnimatedReferenceFrame
 
@@ -112,9 +112,9 @@ struct hkaDefaultAnimatedReferenceFrame
 
 extern unsigned char hkaDefaultAnimatedReferenceFrame_vftable[];
 
-hkaDefaultAnimatedReferenceFrame* hkaDefaultAnimatedReferenceFrame_ctor_hkFinishLoadedObjectFlag(hkaDefaultAnimatedReferenceFrame* apArg1, void* apArg2, unsigned char apArg3)
+hkaDefaultAnimatedReferenceFrame* hkaDefaultAnimatedReferenceFrame_ctor_hkFinishLoadedObjectFlag(hkaDefaultAnimatedReferenceFrame* apArg1, void* flag, unsigned char frameType)
 {
-    apArg1->m_frameType = apArg3;
+    apArg1->m_frameType = frameType;
     apArg1->m0 = hkaDefaultAnimatedReferenceFrame_vftable;
     return apArg1;
 }

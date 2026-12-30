@@ -279,9 +279,9 @@ class hkcdConvexCellsTree3D : public hkcdConvexCellsTree<hkcdConvexCellsCollecti
 void hkcdConvexCellsTree3D::updateConnectivity(hkcdPlanarSolid* solid, CellId cellId, PolygonId splitPolygonId, PolygonId insidePolyId, PolygonId outsidePolyId, PlaneId splitPlaneId)
 {
 	Polygon& splitPoly = m_mesh->accessPolygon(splitPolygonId);
-	const CellId negCellId(splitPoly.getNegCellId());
-	const CellId posCellId(splitPoly.getPosCellId());
-	CellId otherCellId = (negCellId == cellId) ? posCellId : negCellId;
+	const CellId n1Id(splitPoly.getNegCellId());
+	const CellId n2Id(splitPoly.getPosCellId());
+	CellId otherCellId = (n1Id == cellId) ? n2Id : n1Id;
 
 	if ( otherCellId.isValid() )
 	{
@@ -333,7 +333,7 @@ void hkcdConvexCellsTree3D::updateConnectivity(hkcdPlanarSolid* solid, CellId ce
 
 	Polygon& insidePoly		= m_mesh->accessPolygon(insidePolyId);
 	Polygon& outsidePoly	= m_mesh->accessPolygon(outsidePolyId);
-	const bool splitPolyNeg	= (negCellId == cellId);
+	const bool splitPolyNeg	= (n1Id == cellId);
 	insidePoly.setNegCellId(splitPolyNeg ? cellId.value() : otherCellId.value());
 	insidePoly.setPosCellId(splitPolyNeg ? otherCellId.value() : cellId.value());
 	outsidePoly.setNegCellId(splitPolyNeg ? cellId.value() : otherCellId.value());

@@ -32,11 +32,11 @@ struct Arg1
 
 void NiPoint3InterpController_CopyMembers();
 
-void NiLightColorController::CopyMembers(Arg1* apArg1)
+void NiLightColorController::CopyMembers(Arg1* pkDest)
 {
 	NiPoint3InterpController_CopyMembers();
 	unsigned short u502 = m_uFlags;
-	apArg1->u50 = (unsigned short)u502;
+	pkDest->u50 = (unsigned short)u502;
 }
 }   // namespace ns_NiLightColorController_CopyMembers
 
@@ -70,10 +70,10 @@ struct NiLightColorController {
 void NiPoint3InterpController_LoadBinary(NiLightColorController* record, NiStream* file);
 
 // Reads the field from the file after the shared setup.
-void NiLightColorController::NiLightColorController_LoadBinary(NiStream& file)
+void NiLightColorController::NiLightColorController_LoadBinary(NiStream& kStream)
 {
-    NiPoint3InterpController_LoadBinary(this, &file);
-    NiBinaryStream* s = file.m_pkIstr;
+    NiPoint3InterpController_LoadBinary(this, &kStream);
+    NiBinaryStream* s = kStream.m_pkIstr;
     s->m_uiAbsoluteCurrentPos += s->Read(&m_uFlags, 2);
 }
 }   // namespace ns_NiLightColorController_LoadBinary
@@ -127,10 +127,10 @@ struct NiLightColorController {
 void NiPoint3InterpController_SaveBinary(NiLightColorController* record, NiStream* file);
 
 // Reads the field from the file after the shared setup.
-void NiLightColorController::NiLightColorController_SaveBinary(NiStream& file)
+void NiLightColorController::NiLightColorController_SaveBinary(NiStream& kStream)
 {
-    NiPoint3InterpController_SaveBinary(this, &file);
-    NiBinaryStream* s = file.m_pkOstr;
+    NiPoint3InterpController_SaveBinary(this, &kStream);
+    NiBinaryStream* s = kStream.m_pkOstr;
     s->m_uiAbsoluteCurrentPos += s->Read(&m_uFlags, 2);
 }
 }   // namespace ns_NiLightColorController_SaveBinary
@@ -182,11 +182,11 @@ public:
     uint8_t flags;   // 0x50
 };
 
-bool NiLightColorController::IsEqual(NiLightColorController* other)
+bool NiLightColorController::IsEqual(NiLightColorController* pkObject)
 {
-    if (!NiPoint3InterpController_IsEqual(this, other))
+    if (!NiPoint3InterpController_IsEqual(this, pkObject))
         return false;
-    if (GetAmbient() != other->GetAmbient())
+    if (GetAmbient() != pkObject->GetAmbient())
         return false;
     return true;
 }
@@ -352,9 +352,9 @@ extern TypeInfo NiLight_ms_RTTI;
 struct NiObjectNET { virtual void slot0(); virtual void DeleteThis(); virtual TypeInfo* getType(); };
 struct NiLightColorController { bool NiLightColorController_InterpTargetIsCorrectType(NiObjectNET* object) const; };
 // Checks the object's runtime type and its ancestors.
-bool NiLightColorController::NiLightColorController_InterpTargetIsCorrectType(NiObjectNET* object) const {
- if(object) {
-  TypeInfo* type=object->getType();
+bool NiLightColorController::NiLightColorController_InterpTargetIsCorrectType(NiObjectNET* pkTarget) const {
+ if(pkTarget) {
+  TypeInfo* type=pkTarget->getType();
   if(type) { do { if(type==&NiLight_ms_RTTI) return true; type=type->parent; } while(type); }
  }
  return false;
@@ -431,9 +431,9 @@ struct NiBinaryStream
 	__int64 m_uiAbsoluteCurrentPos;
 };
 
-void NiBinaryStreamLoad_NiTFlags_unsigned_short_NiLightColorController(NiBinaryStream* apThis, void* apValue, unsigned int auiCount)
+void NiBinaryStreamLoad_NiTFlags_unsigned_short_NiLightColorController(NiBinaryStream* is, void* apValue, unsigned int auiNumEls)
 {
-	apThis->m_uiAbsoluteCurrentPos += apThis->Op(apValue, static_cast<unsigned __int64>(auiCount) * 2);
+	is->m_uiAbsoluteCurrentPos += is->Op(apValue, static_cast<unsigned __int64>(auiNumEls) * 2);
 }
 }   // namespace ns_NiBinaryStreamLoad_NiTFlags_unsigned_short_NiLightColorController
 
@@ -510,10 +510,10 @@ struct Reader {
 };
 
 // Reads 2 bytes and moves the stream on by what was read.
-void Reader::NiStreamLoadBinary_NiTFlags_unsigned_short_NiLightColorController(void* buffer)
+void Reader::NiStreamLoadBinary_NiTFlags_unsigned_short_NiLightColorController(void* value)
 {
     Stream* s = stream;
-    s->position += s->Read(buffer, 2);
+    s->position += s->Read(value, 2);
 }
 }   // namespace ns_NiStreamLoadBinary_NiTFlags_unsigned_short_NiLightColorController
 
@@ -540,10 +540,10 @@ struct Reader {
 };
 
 // Reads 2 bytes and moves the stream on by what was read.
-void Reader::NiStreamSaveBinary_NiTFlags_unsigned_short_NiLightColorController(void* buffer)
+void Reader::NiStreamSaveBinary_NiTFlags_unsigned_short_NiLightColorController(void* value)
 {
     Stream* s = stream;
-    s->position += s->Read(buffer, 2);
+    s->position += s->Read(value, 2);
 }
 }   // namespace ns_NiStreamSaveBinary_NiTFlags_unsigned_short_NiLightColorController
 

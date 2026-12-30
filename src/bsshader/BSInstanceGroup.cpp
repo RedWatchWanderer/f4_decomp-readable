@@ -366,7 +366,7 @@ struct BSInstanceGroup {
     uint32_t kGeomArray_iSize;
 };
 
-extern "C" void BSInstanceGroup_Remove(BSInstanceGroup* self, BSGeometry* item)
+extern "C" void BSInstanceGroup_Remove(BSInstanceGroup* self, BSGeometry* apGeom)
 {
     uint32_t* pSize = &self->kGeomArray_iSize;
     uint32_t idx = 0xFFFFFFFF;
@@ -380,7 +380,7 @@ extern "C" void BSInstanceGroup_Remove(BSInstanceGroup* self, BSGeometry* item)
         if (idx != 0xFFFFFFFF) {
             break;
         }
-        if (*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self->kGeomArray_pBuffer) + off) == item) {
+        if (*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self->kGeomArray_pBuffer) + off) == apGeom) {
             idx = i;
         }
         ++i;
@@ -398,7 +398,7 @@ extern "C" void BSInstanceGroup_Remove(BSInstanceGroup* self, BSGeometry* item)
     uint32_t srcIndex = count - n;
     BSTArrayBase_MoveItems(pSize, data, idx, srcIndex, n, 8);
     --*pSize;
-    *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(item) + 0x108) &= 0xfffffff7ffffffffULL;
+    *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(apGeom) + 0x108) &= 0xfffffff7ffffffffULL;
 }
 }   // namespace ns_BSInstanceGroup_Remove
 
@@ -530,8 +530,8 @@ struct BSInstanceGroup {
     RenderPassArray * GetRenderPasses(unsigned technique, BSShaderAccumulator* context);
 };
 // src: instance transform copy and shader pass selection.
-RenderPassArray *BSInstanceGroup::GetRenderPasses(unsigned technique,
-                        BSShaderAccumulator* context) {
+RenderPassArray *BSInstanceGroup::GetRenderPasses(unsigned auiRenderMode,
+                        BSShaderAccumulator* apAccumulator) {
   MemoryContext memory(30);
   RenderPassArray *result = 0;
   if (count > 0) {
@@ -541,12 +541,12 @@ RenderPassArray *BSInstanceGroup::GetRenderPasses(unsigned technique,
         geometries[1] = geometries[i++];
     }
     BSGeometry *selected = geometries[0];
-    if (technique >= 13 && technique <= 17)
+    if (auiRenderMode >= 13 && auiRenderMode <= 17)
       result = property->methods->special(property, selected,
-                                                 technique, context);
+                                                 auiRenderMode, apAccumulator);
     else
       result = property->methods->normal(property, selected,
-                                                technique, context);
+                                                auiRenderMode, apAccumulator);
     if (result) {
       for (BSRenderPass *p = result->head; p; p = p->next) {
         int type = p->shader->type;
@@ -666,10 +666,10 @@ namespace ns_BSInstanceGroup_lambda_ebe87d63_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
-bool BSInstanceGroup_lambda_ebe87d63_operator_call(unsigned int* apValue, void** appObject)
+bool BSInstanceGroup_lambda_ebe87d63_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_BSInstanceGroup_lambda_ebe87d63_operator_call
@@ -690,9 +690,9 @@ namespace ns_BSInstanceGroup_lambda_acb57a91_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool BSInstanceGroup_lambda_acb57a91_helper_func_cdecl(void* apArg)
+bool BSInstanceGroup_lambda_acb57a91_helper_func_cdecl(void* aHandle)
 {
-	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, apArg);
+	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
 	return true;
 }
 }   // namespace ns_BSInstanceGroup_lambda_acb57a91_helper_func_cdecl
@@ -712,11 +712,11 @@ struct BSGeometryEqualFunctor {
 
 // Find<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item from start on that equal() matches with key, or -1.
-uint32_t Find(BSGeometryPtrArray& array, BSGeometry*& key, uint32_t start, BSGeometryEqualFunctor& equal)
+uint32_t Find(BSGeometryPtrArray& arArray, BSGeometry*& arValue, uint32_t aiStartIndex, BSGeometryEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = start; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSGeometry**>(array.data)[i], key)) {
+    for (uint32_t i = aiStartIndex; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSGeometry**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -734,11 +734,11 @@ struct BSGeometryPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find(BSGeometryPtrArray& array, BSGeometry*& key)
+uint32_t Find(BSGeometryPtrArray& arArray, BSGeometry*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSGeometry**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSGeometry**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -857,9 +857,9 @@ struct BSGeometryPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSGeometryPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSGeometryPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSGeometry*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSGeometry*));
 }
 }   // namespace ns_BSTArray_BSGeometry_BSTArrayHeapAllocator_MoveItems
 

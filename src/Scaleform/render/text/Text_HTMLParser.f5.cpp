@@ -6,7 +6,7 @@
 // Scaleform::Render::Text::SGMLParser<wchar_t>::ParseFloat
 // src: PDB 1.10.155
 
-bool Scaleform_Render_Text_SGMLParser_wchar_t_ParseFloat(float* pvalue, const wchar_t* pstr, size_t len)
+bool Scaleform_Render_Text_SGMLParser_wchar_t_ParseFloat(float* pdestVal, const wchar_t* pstr, size_t len)
 {
     if (!len)
         return false;
@@ -55,6 +55,6 @@ bool Scaleform_Render_Text_SGMLParser_wchar_t_ParseFloat(float* pvalue, const wc
         value += frac;
     }
 
-    *pvalue = (float)(value * sign);
+    *pdestVal = (float)(value * sign);
     return true;
 }

@@ -183,8 +183,8 @@ void ActorEquipManager::UnequipSpell(Actor* apActor, SpellItem* apSpell, const B
     if (apActor && apSpell) {
         const BGSEquipSlot* pSlot =
             apSlot ? apSlot : GetDesiredUnequipSlot(apActor, apSpell);
-        MagicEquipParams kParams(pSlot);
-        Unequip<SpellItem*, MagicEquipParams>(apActor, apSpell, kParams);
+        MagicEquipParams params(pSlot);
+        Unequip<SpellItem*, MagicEquipParams>(apActor, apSpell, params);
     }
 }
 }   // namespace ns_ActorEquipManager_UnequipSpell_BGSEquipSlot
@@ -417,7 +417,7 @@ public:
 // src: PC_PDB_2019 0x140e1c690
 void ActorEquipManager::UnequipFormType(Actor& arActor, ENUM_FORM_ID aeFormType, bool abMultiple)
 {
-    UnequipFormTypeFunctor kFunctor(arActor, aeFormType, abMultiple);
+    UnequipFormTypeFunctor unequipFormTypes(arActor, aeFormType, abMultiple);
     BGSInventoryList* pList = arActor.inventoryList;
     if (pList)
     {
@@ -425,7 +425,7 @@ void ActorEquipManager::UnequipFormType(Actor& arActor, ENUM_FORM_ID aeFormType,
         for (BSTArray<BGSInventoryItem>::const_iterator it = pList->data.begin(), itEnd = pList->data.end(); it != itEnd; ++it)
         {
             const BGSInventoryItem* pItem = &*it;
-            if (HasIndexedStackActivity(pItem, 0) && kFunctor(*pItem) != BSContainer::Continue)
+            if (HasIndexedStackActivity(pItem, 0) && unequipFormTypes(*pItem) != BSContainer::Continue)
                 break;
         }
     }
@@ -646,19 +646,19 @@ public:
 };
 
 // Unequips an object instance from the actor (the DoUnequip step for BGSObjectInstanceT<TESBoundObject>).
-void ActorEquipManager::DoUnequip(Actor* equipper, BGSObjectInstance object, ObjectEquipParams& params) const
+void ActorEquipManager::DoUnequip(Actor* apEquipper, BGSObjectInstance aObject, ObjectEquipParams& arParams) const
 {
-    if (params.queueEquip)
+    if (arParams.queueEquip)
     {
-        params.source = pSlotCurrentlyBeingReplaced;
-        Actor_QueueUnequipObject(equipper, object.object, params);
+        arParams.source = pSlotCurrentlyBeingReplaced;
+        Actor_QueueUnequipObject(apEquipper, aObject.object, arParams);
     }
     else
-        Actor_UnequipObject(equipper, object.object, params);
-    if (object.object->formType == 0x1a && params.ammo)
-        Actor_SetSelectedSpell(equipper, Actor_GetMagicCastingSource_BGSEquipSlot(equipper, params.ammo), 0);
-    TESBoundObject* item = object.object;
-    equipper->TESObjectREFR_GetHandle().SendUIMessage_SendInventoryUpdateMessage(item);
+        Actor_UnequipObject(apEquipper, aObject.object, arParams);
+    if (aObject.object->formType == 0x1a && arParams.ammo)
+        Actor_SetSelectedSpell(apEquipper, Actor_GetMagicCastingSource_BGSEquipSlot(apEquipper, arParams.ammo), 0);
+    TESBoundObject* item = aObject.object;
+    apEquipper->TESObjectREFR_GetHandle().SendUIMessage_SendInventoryUpdateMessage(item);
 }
 }   // namespace ns_ActorEquipManager_DoUnequip
 
@@ -711,14 +711,14 @@ BSSpinLock* AIProcess_GetEquippedItemArrayLock(Owner* owner);
 Container* AIProcess_GetEquippedItemArray(Owner* owner);
 uint32_t BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_3891cba9(Container* container, Visitor& visitor);
 
-uint32_t AIProcess_ForEachEquippedItem_lambda_3891cba9(Owner* owner, Visitor& visitor)
+uint32_t AIProcess_ForEachEquippedItem_lambda_3891cba9(Owner* owner, Visitor& arFunctor)
 {
     AutoLock guard(AIProcess_GetEquippedItemArrayLock(owner));
     Container* container = AIProcess_GetEquippedItemArray(owner);
     uint32_t result;
     if (container)
     {
-        result = BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_3891cba9(container, visitor);
+        result = BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_3891cba9(container, arFunctor);
     }
     else
     {
@@ -769,17 +769,17 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR::ForEachInventoryItem(void* value, bool skip) {
+void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalContainer) {
     BGSInventoryList* owner = pInventoryList;
     if (owner) {
         LockHold hold(&owner->RWLock);
-        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_cc268e97(&owner->DataA, value);
-    } else if (!skip) {
+        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_cc268e97(&owner->DataA, arFunctor);
+    } else if (!abSkipIfOriginalContainer) {
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
             Pair pair;
             pair.first = BGSInventoryItem_GetScratchItem();
-            pair.second = value;
+            pair.second = arFunctor;
             TESContainer_ForEachContainerObject_lambda_49ed00ed(manager, &pair);
         }
     }

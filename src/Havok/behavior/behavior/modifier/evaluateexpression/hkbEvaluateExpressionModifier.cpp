@@ -453,14 +453,14 @@ void hkbEvaluateExpressionModifier::precompute(const hkbContext &context) throw(
   if (m_compiledExpressionSet == 0) {
     m_compiledExpressionSet.setAndDontIncrementRefCount(new hkbCompiledExpressionSet());
     if (m_expressions && !m_expressions->m_expressionsData.isEmpty()) {
-      hkStringMap<int, hkContainerHeapAllocator> variableNameToIdMap;
+      hkStringMap<int, hkContainerHeapAllocator> varNameToIdMap;
       hkStringMap<int, hkContainerHeapAllocator> characterPropertyNameToIdMap;
       const hkbBehaviorGraphData *data = context.m_behavior->m_data;
       if (data) {
         const hkbBehaviorGraphStringData *stringData = data->m_stringData;
         const int numVariables = stringData->m_variableNames.getSize();
         for (int i = 0; i < numVariables; i++)
-          variableNameToIdMap.insert(stringData->m_variableNames[i].cString(), i);
+          varNameToIdMap.insert(stringData->m_variableNames[i].cString(), i);
         const int numProperties = stringData->m_characterPropertyNames.getSize();
         for (int i = 0; i < numProperties; i++)
           characterPropertyNameToIdMap.insert(stringData->m_characterPropertyNames[i].cString(), i);
@@ -469,8 +469,8 @@ void hkbEvaluateExpressionModifier::precompute(const hkbContext &context) throw(
       for (int i = 0; i < m_expressions->m_expressionsData.getSize(); i++) {
         StrBuf expression(m_expressions->m_expressionsData[i].m_expression);
         hkbEvaluateExpressionModifier_parseLHS(expression, errorStr, m_expressions->m_expressionsData[i].m_assignmentEventIndex,
-                      m_expressions->m_expressionsData[i].m_assignmentVariableIndex, &context, &variableNameToIdMap);
-        m_compiledExpressionSet->addExpression(expression.cString(), &variableNameToIdMap,
+                      m_expressions->m_expressionsData[i].m_assignmentVariableIndex, &context, &varNameToIdMap);
+        m_compiledExpressionSet->addExpression(expression.cString(), &varNameToIdMap,
                                                &characterPropertyNameToIdMap, errorStr);
       }
     }
@@ -571,11 +571,11 @@ public:
 };
 
 // src: PC_PDB_2019 0x141ed1690
-void hkbEvaluateExpressionModifier::getInternalStateUser(const hkbBehaviorGraph& rootBehavior, hkReferencedObject& internalState) const
+void hkbEvaluateExpressionModifier::getInternalStateUser(const hkbBehaviorGraph& rootBehavior, hkReferencedObject& _internalState) const
 {
     if (m_expressions) {
         int n = m_expressions->m_expressionsData.getSize();
-        hkArray<InternalExpressionData, hkContainerHeapAllocator>& dst = static_cast<hkbEvaluateExpressionModifierInternalState&>(internalState).m_internalExpressionsData;
+        hkArray<InternalExpressionData, hkContainerHeapAllocator>& dst = static_cast<hkbEvaluateExpressionModifierInternalState&>(_internalState).m_internalExpressionsData;
         dst.setSize(n);
         for (int i = 0; i < n; ++i) {
             const hkbExpressionData& e = m_expressions->m_expressionsData[i];
@@ -959,10 +959,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkbEvaluateExpressionModifier_operator_new(unsigned long long value)
+void hkbEvaluateExpressionModifier_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkbEvaluateExpressionModifier_operator_new
 
@@ -989,10 +989,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkbExpressionDataArray_operator_new(unsigned long long value)
+void hkbExpressionDataArray_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkbExpressionDataArray_operator_new
 
@@ -1096,15 +1096,15 @@ struct LocalHashTable
 
 void hkArrayUtil_reserve(LocalHashSlot* slot, void* key, LocalHashTable* table, int capacity, int mode);
 
-LocalHashSlot* hkArrayBase_hkbEvaluateExpressionModifier_InternalExpressionData_reserve(LocalHashTable* table, LocalHashSlot* slot, void* key, int capacity)
+LocalHashSlot* hkArrayBase_hkbEvaluateExpressionModifier_InternalExpressionData_reserve(LocalHashTable* table, LocalHashSlot* slot, void* alloc, int n)
 {
     const int count = table->count & 0x3FFFFFFF;
-    if (count < capacity)
+    if (count < n)
     {
         const int doubled = count * 2;
-        if (capacity < doubled)
-            capacity = doubled;
-        hkArrayUtil_reserve(slot, key, table, capacity, 2);
+        if (n < doubled)
+            n = doubled;
+        hkArrayUtil_reserve(slot, alloc, table, n, 2);
     }
     else
     {
@@ -1128,15 +1128,15 @@ struct HashTable
 };
 void hkArrayUtil_reserve(LocalHashSlot*,void*,LocalHashTable*,int,int);
 
-HashSlot* hkArrayBase_hkbExpressionData_reserve(HashTable* table, HashSlot* slot, void* key, int capacity)
+HashSlot* hkArrayBase_hkbExpressionData_reserve(HashTable* table, HashSlot* slot, void* alloc, int n)
 {
     const int count = table->count & 0x3FFFFFFF;
-    if (count < capacity)
+    if (count < n)
     {
         const int doubled = count * 2;
-        if (capacity < doubled)
-            capacity = doubled;
-        hkArrayUtil_reserve((LocalHashSlot*)slot, key, (LocalHashTable*)table, capacity, 0x18);
+        if (n < doubled)
+            n = doubled;
+        hkArrayUtil_reserve((LocalHashSlot*)slot, alloc, (LocalHashTable*)table, n, 0x18);
     }
     else
     {
@@ -1264,13 +1264,13 @@ public:
 
 // src: PC_PDB_2019 0x141ed29d0
 template <>
-void hkArray<Elem, LocalAlloc>::setSize(int n) {
+void hkArray<Elem, LocalAlloc>::setSize(int size) {
     int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
+    if (cap < size) {
         int cap2 = 2 * cap;
-        int newCap = (n < cap2) ? cap2 : n;
+        int newCap = (size < cap2) ? cap2 : size;
         hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
     }
-    m_size = n;
+    m_size = size;
 }
 }   // namespace ns_hkArray_setSize_hkbEvaluateExpressionModifier

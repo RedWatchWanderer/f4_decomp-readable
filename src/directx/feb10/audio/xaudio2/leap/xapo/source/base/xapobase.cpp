@@ -680,25 +680,25 @@ namespace XAPOBaseWaveHlpNameSpace
 // src: XMA stream masks and the WAVEFORMATEXTENSIBLE speaker layout.
 namespace XAPOBaseWaveHlpNameSpace
 {
-unsigned long ChannelMaskFromWaveFormat(const tWAVEFORMATEX* format, int useDefaultMask)
+unsigned long ChannelMaskFromWaveFormat(const tWAVEFORMATEX* pFormat, int bGenerateIfNecessary)
 {
     uint32_t mask = 0;
-    if (format->wFormatTag == 0x165) {
-        const XmaWaveFormat* xma = reinterpret_cast<const XmaWaveFormat*>(format);
+    if (pFormat->wFormatTag == 0x165) {
+        const XmaWaveFormat* xma = reinterpret_cast<const XmaWaveFormat*>(pFormat);
         for (int i = 0; i < xma->numStreams; ++i) {
             uint16_t bits = xma->streams[i].channelMask;
             mask |= (bits & 0xff) | (bits >> 8);
         }
-    } else if (format->wFormatTag == 0x166) {
-        mask = reinterpret_cast<const Xma2WaveFormat*>(format)->channelMask;
-    } else if (format->wFormatTag == 0xfffe) {
-        mask = reinterpret_cast<const WaveFormatExtensible*>(format)->channelMask;
-    } else if (format->nChannels == 1) {
+    } else if (pFormat->wFormatTag == 0x166) {
+        mask = reinterpret_cast<const Xma2WaveFormat*>(pFormat)->channelMask;
+    } else if (pFormat->wFormatTag == 0xfffe) {
+        mask = reinterpret_cast<const WaveFormatExtensible*>(pFormat)->channelMask;
+    } else if (pFormat->nChannels == 1) {
         mask = 4;
-    } else if (format->nChannels == 2) {
+    } else if (pFormat->nChannels == 2) {
         mask = 3;
-    } else if (useDefaultMask) {
-        mask = XAPOBaseWaveHlpNameSpace::GetPseudoChannelMask(format->nChannels);
+    } else if (bGenerateIfNecessary) {
+        mask = XAPOBaseWaveHlpNameSpace::GetPseudoChannelMask(pFormat->nChannels);
     }
     return mask;
 }
@@ -733,15 +733,15 @@ struct PcmWaveFormat {
 // Size in bytes of a wave format: XMA2 formats take 0x20 bytes, a PCM format takes the size of the extended header
 // when bFlag is set and of the plain PCM header otherwise, and every other format the header plus its extra bytes.
 // src: PC_PDB_2019 0x141b014dc
-size_t XAPOBaseWaveHlpNameSpace_GetWaveFormatSize(const tWAVEFORMATEX* pWaveFormat, BOOL bFlag)
+size_t XAPOBaseWaveHlpNameSpace_GetWaveFormatSize(const tWAVEFORMATEX* pFormatSource, BOOL nAccess)
 {
-    if (pWaveFormat->wFormatTag == WAVE_FORMAT_XMA2) {
+    if (pFormatSource->wFormatTag == WAVE_FORMAT_XMA2) {
         return 0x20;
     }
-    if (pWaveFormat->wFormatTag == WAVE_FORMAT_PCM) {
-        return bFlag ? sizeof(tWAVEFORMATEX) : sizeof(PcmWaveFormat);
+    if (pFormatSource->wFormatTag == WAVE_FORMAT_PCM) {
+        return nAccess ? sizeof(tWAVEFORMATEX) : sizeof(PcmWaveFormat);
     }
-    return sizeof(tWAVEFORMATEX) + pWaveFormat->cbSize;
+    return sizeof(tWAVEFORMATEX) + pFormatSource->cbSize;
 }
 }   // namespace ns_XAPOBaseWaveHlpNameSpace_GetWaveFormatSize
 
@@ -1149,7 +1149,7 @@ namespace XAPOBaseWaveHlpNameSpace
         return guid;
     }
 
-    void WaveFormatInitialize(WAVEFORMATEX* pFormat, size_t uFormatSize, WORD wFormatTag, WORD nChannels,
+    void WaveFormatInitialize(WAVEFORMATEX* pOutputFormat, size_t nFormatSize, WORD wFormatTag, WORD nChannels,
                               DWORD nSamplesPerSec, WORD wBitsPerSample, WORD wValidBitsPerSample,
                               DWORD dwChannelMask, WORD wSamplesPerAdpcmBlock)
     {
@@ -1157,21 +1157,21 @@ namespace XAPOBaseWaveHlpNameSpace
         if (wBitsPerSample != 0)
             wBits = wBitsPerSample;
 
-        pFormat->cbSize = (WORD)(uFormatSize - sizeof(WAVEFORMATEX));
-        pFormat->wBitsPerSample = wBits;
-        pFormat->nChannels = nChannels;
-        pFormat->nSamplesPerSec = nSamplesPerSec;
+        pOutputFormat->cbSize = (WORD)(nFormatSize - sizeof(WAVEFORMATEX));
+        pOutputFormat->wBitsPerSample = wBits;
+        pOutputFormat->nChannels = nChannels;
+        pOutputFormat->nSamplesPerSec = nSamplesPerSec;
 
         if (wFormatTag != 2)
         {
-            pFormat->nBlockAlign = (WORD)(wBits * nChannels / 8);
-            pFormat->nAvgBytesPerSec = pFormat->nBlockAlign * nSamplesPerSec;
+            pOutputFormat->nBlockAlign = (WORD)(wBits * nChannels / 8);
+            pOutputFormat->nAvgBytesPerSec = pOutputFormat->nBlockAlign * nSamplesPerSec;
         }
         else
         {
-            ADPCMWAVEFORMAT* pAdpcm = (ADPCMWAVEFORMAT*)pFormat;
-            pFormat->nBlockAlign = (WORD)(nChannels * 7 + (wSamplesPerAdpcmBlock - 2) * nChannels * 4 / 8);
-            pFormat->nAvgBytesPerSec = pFormat->nBlockAlign * nSamplesPerSec / wSamplesPerAdpcmBlock;
+            ADPCMWAVEFORMAT* pAdpcm = (ADPCMWAVEFORMAT*)pOutputFormat;
+            pOutputFormat->nBlockAlign = (WORD)(nChannels * 7 + (wSamplesPerAdpcmBlock - 2) * nChannels * 4 / 8);
+            pOutputFormat->nAvgBytesPerSec = pOutputFormat->nBlockAlign * nSamplesPerSec / wSamplesPerAdpcmBlock;
             pAdpcm->wNumCoef = 7;
             pAdpcm->wSamplesPerBlock = wSamplesPerAdpcmBlock;
             for (int i = 0; i < 7; i++)
@@ -1181,14 +1181,14 @@ namespace XAPOBaseWaveHlpNameSpace
             }
         }
 
-        if (uFormatSize != sizeof(WAVEFORMATEXTENSIBLE))
+        if (nFormatSize != sizeof(WAVEFORMATEXTENSIBLE))
         {
-            pFormat->wFormatTag = wFormatTag;
+            pOutputFormat->wFormatTag = wFormatTag;
         }
         else
         {
-            WAVEFORMATEXTENSIBLE* pFormatEx = (WAVEFORMATEXTENSIBLE*)pFormat;
-            pFormat->wFormatTag = 0xfffe;
+            WAVEFORMATEXTENSIBLE* pFormatEx = (WAVEFORMATEXTENSIBLE*)pOutputFormat;
+            pOutputFormat->wFormatTag = 0xfffe;
             if (wValidBitsPerSample != 0)
                 wBits = wValidBitsPerSample;
             pFormatEx->SubFormat = GuidFromTag(wFormatTag);
@@ -1544,7 +1544,7 @@ void PrintWaveFormatDetails(const tWAVEFORMATEX* pFormat, char* pBuffer, size_t 
 int IsValidWaveFormat(const tWAVEFORMATEX* pFormat)
 {
     int result = 1;
-    char szDetails[0x40];
+    char szFormat[0x40];
     if (pFormat->wFormatTag != 0x165) {
         if (pFormat->nChannels == 0) result = 0;
         if (pFormat->nSamplesPerSec == 0) result = 0;
@@ -1573,7 +1573,7 @@ int IsValidWaveFormat(const tWAVEFORMATEX* pFormat)
     if (pFormat->wFormatTag == 0xfffe)
         if (!XAPOBaseWaveHlpNameSpace_IsValidExtensibleWaveFormat(pFormat)) result = 0;
     if (!result && pFormat->wFormatTag != 0x165)
-        PrintWaveFormatDetails(pFormat, szDetails, sizeof(szDetails));
+        PrintWaveFormatDetails(pFormat, szFormat, sizeof(szFormat));
     return result;
 }
 }

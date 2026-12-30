@@ -2066,15 +2066,15 @@ struct Buffer
     void* data;
 };
 
-void Buffer::std_unique_ptr_unsigned_int_0_std_default_delete_unsigned_int_0_reset(void* newData)
+void Buffer::std_unique_ptr_unsigned_int_0_std_default_delete_unsigned_int_0_reset(void* _Ptr)
 {
     void* old = data;
-    if (newData != old)
+    if (_Ptr != old)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, old, false);
-        data = newData;
+        data = _Ptr;
     }
 }
 }   // namespace ns_std_unique_ptr_unsigned_int_0_std_default_delete_unsigned_int_0_reset

@@ -114,22 +114,22 @@ void BGSSaveLoadThread::ExecuteTask()
 {
     busy = true;
 
-    Task task;
+    Task request;
 
-    while (queue.GetTask(&task)) {
-        uint32_t op = task.op;
+    while (queue.GetTask(&request)) {
+        uint32_t op = request.op;
         bool closed = false;
         bool deleteFile = false;
 
         if (op & 1) {
-            if (task.file != pSaveLoadManager->currentFile) {
-                pSaveLoadManager->CloseSaveFile(task.file, true);
+            if (request.file != pSaveLoadManager->currentFile) {
+                pSaveLoadManager->CloseSaveFile(request.file, true);
             }
             closed = true;
             deleteFile = closed;
         } else if (op & 2) {
-            if (task.file != pSaveLoadManager->currentFile) {
-                pSaveLoadManager->CloseSaveFile(task.file, true);
+            if (request.file != pSaveLoadManager->currentFile) {
+                pSaveLoadManager->CloseSaveFile(request.file, true);
             }
             closed = true;
             deleteFile = closed;
@@ -141,13 +141,13 @@ void BGSSaveLoadThread::ExecuteTask()
         }
 
         if (closed) {
-            if (task.name.QLength() != 0) {
-                pSaveLoadManager->DeleteSaveFile(task.name.QString(), -1, deleteFile);
+            if (request.name.QLength() != 0) {
+                pSaveLoadManager->DeleteSaveFile(request.name.QString(), -1, deleteFile);
             }
         }
 
-        if (task.callback) {
-            task.callback(closed);
+        if (request.callback) {
+            request.callback(closed);
         }
     }
 

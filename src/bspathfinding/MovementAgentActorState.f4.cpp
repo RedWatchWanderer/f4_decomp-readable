@@ -317,14 +317,14 @@ private:
 };
 
 // src: PC_PDB_2019 0x142502b90
-void MovementAgentActorState::SetFaceTarget(const BSPathingFaceTarget& target, float speed, float tolerance)
+void MovementAgentActorState::SetFaceTarget(const BSPathingFaceTarget& arNewFaceTargetC, float afMaxRotationSpeedMultC, float afNormalizedRotationAccelerationC)
 {
     BSAutoLock<BSReadWriteLock, BSAutoLockWritePolicy> guard(stateLock);
-    faceTarget = target;
-    stateData->rotationSpeed.x = speed;
-    stateData->rotationSpeed.y = speed;
-    stateData->rotationSpeed.z = speed;
-    stateData->rotationTolerance = tolerance;
+    faceTarget = arNewFaceTargetC;
+    stateData->rotationSpeed.x = afMaxRotationSpeedMultC;
+    stateData->rotationSpeed.y = afMaxRotationSpeedMultC;
+    stateData->rotationSpeed.z = afMaxRotationSpeedMultC;
+    stateData->rotationTolerance = afNormalizedRotationAccelerationC;
     if (faceTargetState != kIgnoreClearTarget && !faceTarget.HasFaceTarget())
         faceTargetState = kClearTarget;
 }

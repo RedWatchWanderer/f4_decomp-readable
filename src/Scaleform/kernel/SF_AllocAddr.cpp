@@ -688,9 +688,9 @@ static inline void Scaleform_calcTreeSize(const Scaleform::FreeNode* node, size_
 }
 // src: PC_PDB_2019 0x14243ea60
 size_t Scaleform::AllocAddr::GetFreeSize() const {
-    size_t total = 0;
-    Scaleform_calcTreeSize(root, total);
-    return total;
+    size_t size = 0;
+    Scaleform_calcTreeSize(root, size);
+    return size;
 }
 }   // namespace ns_Scaleform_AllocAddr_GetFreeSize
 
@@ -1016,13 +1016,13 @@ void Scaleform_RadixTreeMulti_Remove_AllocAddrNode(void*, unsigned __int64);
 void Scaleform_RadixTree_Remove_AllocAddrNode_AllocAddr_AddrAccessor(void*, unsigned __int64);
 void Scaleform_AllocAddr_splitNode(AllocAddr*, unsigned __int64, unsigned __int64, unsigned __int64);
 
-void AllocAddr::RemoveSegment(unsigned __int64 auiArg1, unsigned __int64 auiArg2)
+void AllocAddr::RemoveSegment(unsigned __int64 addr, unsigned __int64 size)
 {
 	unsigned __int64 k102 = Scaleform_RadixTree_FindLeEq_AllocAddrNode(&k10);
 	unsigned __int64 v0 = k102;
 	Scaleform_RadixTreeMulti_Remove_AllocAddrNode(&k8, v0);
 	Scaleform_RadixTree_Remove_AllocAddrNode_AllocAddr_AddrAccessor(&k10, v0);
-	Scaleform_AllocAddr_splitNode(this, v0, auiArg1, auiArg2);
+	Scaleform_AllocAddr_splitNode(this, v0, addr, size);
 }
 }   // namespace ns_Scaleform_AllocAddr_RemoveSegment
 
@@ -1043,15 +1043,15 @@ struct Node {
     uint64_t unk48;
 };
 
-extern "C" void Scaleform_calcTreeSize(void* self, uint64_t* out)
+extern "C" void Scaleform_calcTreeSize(void* self, uint64_t* size)
 {
     Node* node = static_cast<Node*>(self);
     if (node == nullptr) {
         return;
     }
     do {
-        *out += node->unk48;
-        Scaleform_calcTreeSize(node->unk18, out);
+        *size += node->unk48;
+        Scaleform_calcTreeSize(node->unk18, size);
         node = reinterpret_cast<Node*>(node->unk20);
     } while (node != nullptr);
 }
@@ -1223,21 +1223,21 @@ struct NodeList {
 
 // Flattens the tree into the list, children before their parent.
 // src: reasoned name
-extern "C" void Scaleform_linearizeTree(AllocAddrNode* pNode, NodeList* pList)
+extern "C" void Scaleform_linearizeTree(AllocAddrNode* root, NodeList* nodes)
 {
-    if (pNode == NULL)
+    if (root == NULL)
         return;
 
     do
     {
-        Scaleform_linearizeTree(pNode->m_pChild18, pList);
+        Scaleform_linearizeTree(root->m_pChild18, nodes);
 
-        pNode->m_pNext0 = pList->m_pHead;
-        pNode->m_pPrev8 = pList;
-        pList->m_pHead->m_pPrev8 = pNode;
-        pList->m_pHead = pNode;
-        pNode = pNode->m_pSibling20;
-    } while (pNode != NULL);
+        root->m_pNext0 = nodes->m_pHead;
+        root->m_pPrev8 = nodes;
+        nodes->m_pHead->m_pPrev8 = root;
+        nodes->m_pHead = root;
+        root = root->m_pSibling20;
+    } while (root != NULL);
 }
 }   // namespace ns_Scaleform_linearizeTree
 
@@ -1416,10 +1416,10 @@ struct AllocAddr
 void Scaleform_RadixTreeMulti_Remove_AllocAddrNode(void*);
 void Scaleform_RadixTree_Remove_AllocAddrNode_AllocAddr_AddrAccessor(void*, unsigned __int64);
 
-void AllocAddr::pullNode(unsigned __int64 auiArg1)
+void AllocAddr::pullNode(unsigned __int64 node)
 {
 	Scaleform_RadixTreeMulti_Remove_AllocAddrNode(&k8);
-	Scaleform_RadixTree_Remove_AllocAddrNode_AllocAddr_AddrAccessor(&k10, auiArg1);
+	Scaleform_RadixTree_Remove_AllocAddrNode_AllocAddr_AddrAccessor(&k10, node);
 }
 }   // namespace ns_Scaleform_AllocAddr_pullNode
 

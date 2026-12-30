@@ -199,9 +199,9 @@ extern uint8_t atexit_MovementStateFollowPath_QClassAgentType_typeString_address
 void BSFixedString_ctor_char(Object* self, const char* text);
 void atexit_atonexit(void* target);
 
-void MovementStateFollowPath_RegisterWithController(MovementStateFollowPath* __restrict event, IMovementControllerRegisterInterface& state)
+void MovementStateFollowPath_RegisterWithController(MovementStateFollowPath* __restrict event, IMovementControllerRegisterInterface& arRegisterInterface)
 {
-    event->pRegisterInterface = &state;
+    event->pRegisterInterface = &arRegisterInterface;
     void* outParam = &event->outParam;
     uint32_t flags = S4_MovementStateFollowPath;
     if ((flags & 1) == 0)
@@ -210,7 +210,7 @@ void MovementStateFollowPath_RegisterWithController(MovementStateFollowPath* __r
         BSFixedString_ctor_char(&typeString_MovementStateFollowPath, str_Path_Following_Movement_State);
         atexit_atonexit(&atexit_MovementStateFollowPath_QClassAgentType_typeString_address);
     }
-    state.RegisterInterface(&typeString_MovementStateFollowPath, outParam);
+    arRegisterInterface.RegisterInterface(&typeString_MovementStateFollowPath, outParam);
 }
 }   // namespace ns_MovementStateFollowPath_RegisterWithController
 
@@ -610,14 +610,14 @@ void MovementStateFollowPath::DoGetRotationSpeed(NiPoint3& arOutRotationSpeed) c
         IMovementQueryHeadingDelta* pQuery = (IMovementQueryHeadingDelta*)pRegisterInterface->QueryInterface(IMovementQueryTweener_TypeString);
         if (pQuery)
         {
-            NiPoint3 kTranslation = NiPoint3_ZERO;
-            float fHeading = 0.0f;
-            pQuery->GetDelta(kTranslation, fHeading);
-            NiPoint3 kRotationSpeed;
-            pBaseTransform->DoGetRotationSpeed(kRotationSpeed);
-            arOutRotationSpeed.x = kRotationSpeed.x;
-            arOutRotationSpeed.y = kRotationSpeed.y;
-            arOutRotationSpeed.z = kRotationSpeed.z - fHeading;
+            NiPoint3 dummy = NiPoint3_ZERO;
+            float ftweenRotSpeed = 0.0f;
+            pQuery->GetDelta(dummy, ftweenRotSpeed);
+            NiPoint3 rotationSpeed;
+            pBaseTransform->DoGetRotationSpeed(rotationSpeed);
+            arOutRotationSpeed.x = rotationSpeed.x;
+            arOutRotationSpeed.y = rotationSpeed.y;
+            arOutRotationSpeed.z = rotationSpeed.z - ftweenRotSpeed;
             return;
         }
     }
@@ -722,14 +722,14 @@ void MovementStateFollowPath::DoGetMovementRotation(NiPoint3 &arRetMovementRotat
   if (pRegisterInterface) {
     IMovementTransformInterface *pTweener = pRegisterInterface->QueryInterface(&IMovementQueryTweener_TypeString);
     if (pTweener) {
-      NiMatrix3 actorMovementRot;
       NiMatrix3 untweenedMovementRot;
-      IMovementState_GetRotation(pMovementState, untweenedMovementRot);
+      NiMatrix3 actorMovementRot;
+      IMovementState_GetRotation(pMovementState, actorMovementRot);
       NiTransform tweenerXForm;
       tweenerXForm.m_fScale = real_3f800000;
       pTweener->GetTransform(tweenerXForm);
-      actorMovementRot = multiply(untweenedMovementRot, tweenerXForm.m_Rotate);
-      actorMovementRot.ToEulerAnglesZXY(arRetMovementRotation.z, arRetMovementRotation.x, arRetMovementRotation.y);
+      untweenedMovementRot = multiply(actorMovementRot, tweenerXForm.m_Rotate);
+      untweenedMovementRot.ToEulerAnglesZXY(arRetMovementRotation.z, arRetMovementRotation.x, arRetMovementRotation.y);
       return;
     }
   }
@@ -762,11 +762,11 @@ struct LocalAutoRegisterCreator {
 };
 
 // src: RTTI - AutoRegisterCreator<ZeroPitchHandler, ...> constructor: register this creator under `name`.
-LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_MovementStateFollowPath(const FixedString& name)
+LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_MovementStateFollowPath(const FixedString& arIdentifier)
 {
     vftable = AutoRegisterFactory_vftable_MovementStateFollowPath;
     void* self = this;
-    BSTScatterTableBase_SetAtImpl_MovementAgent(BSTSingletonImplicit_QInstance_MovementAgent()->factories, name, self);
+    BSTScatterTableBase_SetAtImpl_MovementAgent(BSTSingletonImplicit_QInstance_MovementAgent()->factories, arIdentifier, self);
     vftable = AutoRegisterCreator_vftable_MovementStateFollowPath;
     return this;
 }
@@ -847,14 +847,14 @@ public:
     Cls* AutoRegisterMovementAgentCreator_MovementStateFollowPath_ctor(void* p2, uint8_t flag);
 };
 
-Cls* Cls::AutoRegisterMovementAgentCreator_MovementStateFollowPath_ctor(void* self, uint8_t flag)
+Cls* Cls::AutoRegisterMovementAgentCreator_MovementStateFollowPath_ctor(void* arIdentifier, uint8_t aucSaveType)
 {
     Cls* v = this;
     vtbl = &AutoRegisterFactory_vftable_MovementStateFollowPath;
-    R161* r = (R161*)BSTSingletonImplicit_QInstance_MovementAgent(this, self);
-    BSTScatterTableBase_SetAtImpl_MovementAgent(&r->f08, self, &v);
+    R161* r = (R161*)BSTSingletonImplicit_QInstance_MovementAgent(this, arIdentifier);
+    BSTScatterTableBase_SetAtImpl_MovementAgent(&r->f08, arIdentifier, &v);
     vtbl = &AutoRegisterMovementAgentCreator_MovementStateFollowPath_vftable;
-    MovementAgent_RegisterSaveType(flag, self);
+    MovementAgent_RegisterSaveType(aucSaveType, arIdentifier);
     return this;
 }
 }   // namespace ns_AutoRegisterMovementAgentCreator_MovementStateFollowPath_ctor

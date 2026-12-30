@@ -653,7 +653,7 @@ uint32_t PathingRequestFly_GetClassType();
 bool PathBuilderFlight_BuildFlightPath(CountedRef* target, SharedBlockRef* source);
 
 // Runs a handler on the request object when its type matches the expected one.
-bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestFly(Handler* handler, const CountedRef& request, SharedBlockRef source)
+bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestFly(Handler* handler, const CountedRef& request, SharedBlockRef aspRetSolution)
 {
     bool handled;
     if (request.object != 0 && request.object->GetTypeId() == PathingRequestFly_GetClassType()) {
@@ -661,7 +661,7 @@ bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestFly(Handler* handler
         CountedRef copy = { object };
         if (object != 0)
             _InterlockedIncrement(reinterpret_cast<long*>(&object->uiRefCount));
-        handled = PathBuilderFlight_BuildFlightPath(&copy, &source);
+        handled = PathBuilderFlight_BuildFlightPath(&copy, &aspRetSolution);
         if (object != 0 && _InterlockedDecrement(reinterpret_cast<long*>(&object->uiRefCount)) == 0)
             delete object;
     } else {
@@ -724,7 +724,7 @@ uint32_t PathingRequestFlyAction_GetClassType();
 bool PathBuilderFlight_BuildFlightActionPath(CountedRef* target, SharedBlockRef* source);
 
 // Runs a handler on the request object when its type matches the expected one.
-bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestFlyAction(Handler* handler, const CountedRef& request, SharedBlockRef source)
+bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestFlyAction(Handler* handler, const CountedRef& request, SharedBlockRef aspRetSolution)
 {
     bool handled;
     if (request.object != 0 && request.object->GetTypeId() == PathingRequestFlyAction_GetClassType()) {
@@ -732,7 +732,7 @@ bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestFlyAction(Handler* h
         CountedRef copy = { object };
         if (object != 0)
             _InterlockedIncrement(reinterpret_cast<long*>(&object->uiRefCount));
-        handled = PathBuilderFlight_BuildFlightActionPath(&copy, &source);
+        handled = PathBuilderFlight_BuildFlightActionPath(&copy, &aspRetSolution);
         if (object != 0 && _InterlockedDecrement(reinterpret_cast<long*>(&object->uiRefCount)) == 0)
             delete object;
     } else {
@@ -795,7 +795,7 @@ uint32_t PathingRequestFlyHover_GetClassType();
 bool PathBuilderFlight_BuildFlightHoverPath(CountedRef* target, SharedBlockRef* source);
 
 // Runs a handler on the request object when its type matches the expected one.
-bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestFlyHover(Handler* handler, const CountedRef& request, SharedBlockRef source)
+bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestFlyHover(Handler* handler, const CountedRef& request, SharedBlockRef aspRetSolution)
 {
     bool handled;
     if (request.object != 0 && request.object->GetTypeId() == PathingRequestFlyHover_GetClassType()) {
@@ -803,7 +803,7 @@ bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestFlyHover(Handler* ha
         CountedRef copy = { object };
         if (object != 0)
             _InterlockedIncrement(reinterpret_cast<long*>(&object->uiRefCount));
-        handled = PathBuilderFlight_BuildFlightHoverPath(&copy, &source);
+        handled = PathBuilderFlight_BuildFlightHoverPath(&copy, &aspRetSolution);
         if (object != 0 && _InterlockedDecrement(reinterpret_cast<long*>(&object->uiRefCount)) == 0)
             delete object;
     } else {
@@ -866,7 +866,7 @@ uint32_t PathingRequestFlyLand_GetClassType();
 bool PathBuilderFlight_BuildFlightLandPath(CountedRef* target, SharedBlockRef* source);
 
 // Runs a handler on the request object when its type matches the expected one.
-bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestFlyLand(Handler* handler, const CountedRef& request, SharedBlockRef source)
+bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestFlyLand(Handler* handler, const CountedRef& request, SharedBlockRef aspRetSolution)
 {
     bool handled;
     if (request.object != 0 && request.object->GetTypeId() == PathingRequestFlyLand_GetClassType()) {
@@ -874,7 +874,7 @@ bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestFlyLand(Handler* han
         CountedRef copy = { object };
         if (object != 0)
             _InterlockedIncrement(reinterpret_cast<long*>(&object->uiRefCount));
-        handled = PathBuilderFlight_BuildFlightLandPath(&copy, &source);
+        handled = PathBuilderFlight_BuildFlightLandPath(&copy, &aspRetSolution);
         if (object != 0 && _InterlockedDecrement(reinterpret_cast<long*>(&object->uiRefCount)) == 0)
             delete object;
     } else {
@@ -937,7 +937,7 @@ uint32_t PathingRequestFlyOrbit_GetClassType();
 bool PathBuilderFlight_BuildFlightOrbitPath(CountedRef* target, SharedBlockRef* source);
 
 // Runs a handler on the request object when its type matches the expected one.
-bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestFlyOrbit(Handler* handler, const CountedRef& request, SharedBlockRef source)
+bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestFlyOrbit(Handler* handler, const CountedRef& request, SharedBlockRef aspRetSolution)
 {
     bool handled;
     if (request.object != 0 && request.object->GetTypeId() == PathingRequestFlyOrbit_GetClassType()) {
@@ -945,7 +945,7 @@ bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestFlyOrbit(Handler* ha
         CountedRef copy = { object };
         if (object != 0)
             _InterlockedIncrement(reinterpret_cast<long*>(&object->uiRefCount));
-        handled = PathBuilderFlight_BuildFlightOrbitPath(&copy, &source);
+        handled = PathBuilderFlight_BuildFlightOrbitPath(&copy, &aspRetSolution);
         if (object != 0 && _InterlockedDecrement(reinterpret_cast<long*>(&object->uiRefCount)) == 0)
             delete object;
     } else {
@@ -1008,7 +1008,7 @@ uint32_t PathingRequestFlyTakeOff_GetClassType();
 bool PathBuilderFlight_BuildFlightTakeOffPath(CountedRef* target, SharedBlockRef* source);
 
 // Runs a handler on the request object when its type matches the expected one.
-bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestFlyTakeOff(Handler* handler, const CountedRef& request, SharedBlockRef source)
+bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestFlyTakeOff(Handler* handler, const CountedRef& request, SharedBlockRef aspRetSolution)
 {
     bool handled;
     if (request.object != 0 && request.object->GetTypeId() == PathingRequestFlyTakeOff_GetClassType()) {
@@ -1016,7 +1016,7 @@ bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestFlyTakeOff(Handler* 
         CountedRef copy = { object };
         if (object != 0)
             _InterlockedIncrement(reinterpret_cast<long*>(&object->uiRefCount));
-        handled = PathBuilderFlight_BuildFlightTakeOffPath(&copy, &source);
+        handled = PathBuilderFlight_BuildFlightTakeOffPath(&copy, &aspRetSolution);
         if (object != 0 && _InterlockedDecrement(reinterpret_cast<long*>(&object->uiRefCount)) == 0)
             delete object;
     } else {

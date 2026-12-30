@@ -68,12 +68,12 @@ public:
 
 // Allocates and constructs a CursorMenu.  src: modding community (Buffout 4 PDB)
 template <>
-IMenu* TMenuFactory<CursorMenu, &g_pCursorMenuName>::CreateMenu(UIMessage& message)
+IMenu* TMenuFactory<CursorMenu, &g_pCursorMenuName>::CreateMenu(UIMessage& arMessage)
 {
     MemoryContextScope context(66);
     void* memory = Scaleform_Memory_pGlobalHeap->Alloc(0xE8);  // sizeof(CursorMenu)
     if (memory) {
-        return static_cast<CursorMenu*>(memory)->CursorMenu_ctor(message);
+        return static_cast<CursorMenu*>(memory)->CursorMenu_ctor(arMessage);
     }
     return 0;
 }

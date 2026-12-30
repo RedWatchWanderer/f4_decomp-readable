@@ -85,10 +85,10 @@ namespace ns_SpectatorPackage_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool SpectatorPackage_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
+bool SpectatorPackage_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_SpectatorPackage_lambda_3917b636_operator_call
@@ -100,10 +100,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool SpectatorPackage_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool SpectatorPackage_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -292,8 +292,8 @@ void* SpectatorThreatInfo_Update(void*);
 void SpectatorThreatInfo::SetupThreatFromActorToCombatTarget(Actor* aSource)
 {
     int tmp;
-    void* tmp2;
-    void* tmp3;
+    void* spsource;
+    void* sptarget;
     int value2;
     if (aSource != 0 && (aSource->m_uiRefCount & 0x3ff) == 0)
     {
@@ -307,19 +307,19 @@ void SpectatorThreatInfo::SetupThreatFromActorToCombatTarget(Actor* aSource)
     }
     hSource_iBits = value2;
     hTarget_iBits = aSource->hCurrentCombatTarget;
-    tmp2 = 0;
-    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(this, &tmp2);
-    tmp3 = 0;
-    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(&hTarget_iBits, &tmp3);
-    bHasSource = (tmp2 != 0);
-    bHasTarget = (tmp3 != 0);
-    Object3* value9 = (Object3*)tmp3;
-    void* value10 = tmp2;
-    if (tmp2 != 0)
+    spsource = 0;
+    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(this, &spsource);
+    sptarget = 0;
+    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(&hTarget_iBits, &sptarget);
+    bHasSource = (spsource != 0);
+    bHasTarget = (sptarget != 0);
+    Object3* value9 = (Object3*)sptarget;
+    void* value10 = spsource;
+    if (spsource != 0)
     {
-        void* value6 = tmp3;
-        void* value7 = tmp2;
-        TESObjectREFR_SetTargeted(tmp2, 1);
+        void* value6 = sptarget;
+        void* value7 = spsource;
+        TESObjectREFR_SetTargeted(spsource, 1);
         value9 = (Object3*)value6;
         value10 = value7;
     }
@@ -337,7 +337,7 @@ void SpectatorThreatInfo::SetupThreatFromActorToCombatTarget(Actor* aSource)
         {
             sub->vf1();
         }
-        value16 = (Object5*)tmp2;
+        value16 = (Object5*)spsource;
     }
     int value20 = -1;
     if (value16 != 0)
@@ -600,8 +600,8 @@ public:
 void SpectatorThreatInfo::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const
 {
     apSaveGameBuffer->SaveDataEndian(&eThreatLevel, 4, 4, 0);
-    const uint64_t elapsed = GetTickCount64() - iLastPerceivedTime;
-    apSaveGameBuffer->Write(elapsed);
+    const uint64_t imodifiedPerceivedTime = GetTickCount64() - iLastPerceivedTime;
+    apSaveGameBuffer->Write(imodifiedPerceivedTime);
     apSaveGameBuffer->Write(fRadius);
     apSaveGameBuffer->Write(LastKnownPosSource);
     apSaveGameBuffer->Write(LastKnownPosTarget);
@@ -670,21 +670,21 @@ void BGSLoadGameBuffer_LoadDataEndian(unsigned __int64, void*, unsigned int, uns
 extern "C" __declspec(dllimport) unsigned __int64 __stdcall GetTickCount64();
 void BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(unsigned __int64, void*);
 
-void SpectatorThreatInfo::LoadGame(unsigned __int64 auiArg1)
+void SpectatorThreatInfo::LoadGame(unsigned __int64 apLoadGameBuffer)
 {
-	Local8 kLocal8;
-	BGSLoadGameBuffer_LoadDataEndian(auiArg1, &k8, 4, 4);
-	kLocal8.u0 = 0;
-	BGSLoadGameBuffer_LoadDataEndian(auiArg1, &kLocal8, 8, 8);
+	Local8 imodifiedPerceivedTime;
+	BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &k8, 4, 4);
+	imodifiedPerceivedTime.u0 = 0;
+	BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &imodifiedPerceivedTime, 8, 8);
 	unsigned __int64 r2 = GetTickCount64();
-	iLastPerceivedTime = r2 - kLocal8.u0;
-	BGSLoadGameBuffer_LoadDataEndian(auiArg1, &k18, 4, 4);
-	BGSLoadGameBuffer_LoadDataEndian(auiArg1, &LastKnownPosSource, 0xc, 4);
-	BGSLoadGameBuffer_LoadDataEndian(auiArg1, &LastKnownPosTarget, 0xc, 4);
-	BGSLoadGameBuffer_LoadDataEndian(auiArg1, &k34, 1, 1);
-	BGSLoadGameBuffer_LoadDataEndian(auiArg1, &k35, 1, 1);
-	BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(auiArg1, this);
-	BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(auiArg1, &hTarget);
+	iLastPerceivedTime = r2 - imodifiedPerceivedTime.u0;
+	BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &k18, 4, 4);
+	BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &LastKnownPosSource, 0xc, 4);
+	BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &LastKnownPosTarget, 0xc, 4);
+	BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &k34, 1, 1);
+	BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &k35, 1, 1);
+	BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(apLoadGameBuffer, this);
+	BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(apLoadGameBuffer, &hTarget);
 }
 }   // namespace ns_SpectatorThreatInfo_LoadGame
 
@@ -1158,7 +1158,7 @@ void SpectatorPackage_ComputeCenterPoint(SpectatorPackage*);
 void BSTArray_SpectatorThreatInfo_BSTArrayHeapAllocator_SetSize(void*, int);
 extern "C" __declspec(dllimport) void* __stdcall GetTickCount64();
 
-void SpectatorPackage::AddThreatFromObject(TESObjectREFR& apArg2)
+void SpectatorPackage::AddThreatFromObject(TESObjectREFR& obj)
 {
     int value = ThreatInfoList_iSize;
     BSTArray_SpectatorThreatInfo_BSTArrayHeapAllocator_SetSize(&ThreatInfoList_pBuffer, ThreatInfoList_iSize + 1);
@@ -1167,12 +1167,12 @@ void SpectatorPackage::AddThreatFromObject(TESObjectREFR& apArg2)
     (&sub->m4)[0] = BSUntypedPointerHandle_21_5_hNull;
     sub->m34 = 0x0; sub->m34_hi = 0x1;
     (&sub->m10)[0] = GetTickCount64();
-    sub->m28 = apArg2.data_Location_x;
-    sub->m2c = apArg2.data_Location_y;
-    sub->m30 = apArg2.data_Location_z;
-    sub->m1c = apArg2.data_Location_x;
-    sub->m20 = apArg2.data_Location_y;
-    sub->m24 = apArg2.data_Location_z;
+    sub->m28 = obj.data_Location_x;
+    sub->m2c = obj.data_Location_y;
+    sub->m30 = obj.data_Location_z;
+    sub->m1c = obj.data_Location_x;
+    sub->m20 = obj.data_Location_y;
+    sub->m24 = obj.data_Location_z;
     (&sub->m8)[0] = 3;
     sub->m18 = fAISpectatorThreatDistExplosion_uValue_str;
     SpectatorPackage_ComputeCenterPoint(this);
@@ -1589,8 +1589,8 @@ extern uint64_t appTimer_uiLastTime;
 void SpectatorPackage::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 {
     TESPackage::SaveGame(apSaveGameBuffer);
-    uint64_t elapsed = appTimer_uiLastTime - iLastPathRequestTime;
-    apSaveGameBuffer->Write(elapsed);
+    uint64_t ipathTimeDelta = appTimer_uiLastTime - iLastPathRequestTime;
+    apSaveGameBuffer->Write(ipathTimeDelta);
     apSaveGameBuffer->Write(fTimer);
     apSaveGameBuffer->Write(fConversationTimer);
     apSaveGameBuffer->Write(fEventRadius);
@@ -1715,10 +1715,10 @@ struct ReferenceVisitor
     bool SpectatorPackage_lambda_8d400b93_operator_call(ObjectReference* const& entry) const;
 };
 
-bool ReferenceVisitor::SpectatorPackage_lambda_8d400b93_operator_call(ObjectReference* const& entry) const
+bool ReferenceVisitor::SpectatorPackage_lambda_8d400b93_operator_call(ObjectReference* const& aHandle) const
 {
-    if (entry)
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->registry, entry, group);
+    if (aHandle)
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->registry, aHandle, group);
     return false;
 }
 }   // namespace ns_SpectatorPackage_lambda_8d400b93_operator_call
@@ -1728,10 +1728,10 @@ namespace ns_SpectatorPackage_lambda_614ed734_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool SpectatorPackage_lambda_614ed734_operator_call(unsigned int* apValue, void** appObject)
+bool SpectatorPackage_lambda_614ed734_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_SpectatorPackage_lambda_614ed734_operator_call
@@ -1752,9 +1752,9 @@ namespace ns_SpectatorPackage_lambda_77a797ea_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
-bool SpectatorPackage_lambda_77a797ea_helper_func_cdecl(void* entry)
+bool SpectatorPackage_lambda_77a797ea_helper_func_cdecl(void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_SpectatorPackage_lambda_77a797ea_helper_func_cdecl
@@ -1772,10 +1772,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool SpectatorPackage_lambda_a10e5c3e_operator_call(void* context, Entry** item)
+bool SpectatorPackage_lambda_a10e5c3e_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -1793,10 +1793,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool SpectatorPackage_lambda_a10e5c3e_helper_func_cdecl(ManagedObject* const& object)
+bool SpectatorPackage_lambda_a10e5c3e_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1819,10 +1819,10 @@ struct TypeMatcher {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int SpectatorPackage_lambda_fc80deaa_operator_call(TypeMatcher* matcher, Form** slot)
+int SpectatorPackage_lambda_fc80deaa_operator_call(TypeMatcher* matcher, Form** arEquippedItem)
 {
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, slot);
+    if ((*arEquippedItem)->formType == *matcher->type)
+        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
     return 1;
 }
 }   // namespace ns_SpectatorPackage_lambda_fc80deaa_operator_call
@@ -1857,9 +1857,9 @@ struct Functor
     }
 };
 
-uint32_t SpectatorPackage_lambda_2397d674_operator_call(Functor* self, Form** form)
+uint32_t SpectatorPackage_lambda_2397d674_operator_call(Functor* self, Form** arEquippedItem)
 {
-    return (*self)(form);
+    return (*self)(arEquippedItem);
 }
 }   // namespace ns_SpectatorPackage_lambda_2397d674_operator_call
 
@@ -1869,11 +1869,11 @@ void BSTArray_SpectatorThreatInfo_BSTArrayHeapAllocator_InitialSetup(void*, int,
 void BSTArrayBase_ctor(void*);
 void BSTArrayHeapAllocator_ctor(void*);
 
-void* BSTArray_SpectatorThreatInfo_BSTArrayHeapAllocator_ctor(void* apArg1, int apArg2, int apArg3)
+void* BSTArray_SpectatorThreatInfo_BSTArrayHeapAllocator_ctor(void* apArg1, int aiReserveSize, int aiInitialSize)
 {
     BSTArrayHeapAllocator_ctor(apArg1);
     BSTArrayBase_ctor((uint8_t*)apArg1 + 0x10);
-    BSTArray_SpectatorThreatInfo_BSTArrayHeapAllocator_InitialSetup(apArg1, apArg2, apArg3);
+    BSTArray_SpectatorThreatInfo_BSTArrayHeapAllocator_InitialSetup(apArg1, aiReserveSize, aiInitialSize);
     return apArg1;
 }
 }   // namespace ns_BSTArray_SpectatorThreatInfo_BSTArrayHeapAllocator_ctor
@@ -2130,10 +2130,10 @@ struct Array {
 void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
 
 // Reserves room for the count, growing through the allocator.
-void Array::BSTArray_SpectatorThreatInfo_BSTArrayHeapAllocator_InitialReserve(uint32_t count)
+void Array::BSTArray_SpectatorThreatInfo_BSTArrayHeapAllocator_InitialReserve(uint32_t aiReserveSize)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, count, 64);
+    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 64);
 }
 }   // namespace ns_BSTArray_SpectatorThreatInfo_BSTArrayHeapAllocator_InitialReserve
 
@@ -2149,16 +2149,16 @@ struct Array {
     uint32_t size;
 };
 
-extern "C" bool BSTArray_SpectatorThreatInfo_BSTArrayHeapAllocator_InitialSetup(Array* self, uint32_t newSize, uint32_t fillCount)
+extern "C" bool BSTArray_SpectatorThreatInfo_BSTArrayHeapAllocator_InitialSetup(Array* self, uint32_t aiReserveSize, uint32_t aiInitialSize)
 {
-    uint32_t maxCount = (newSize > fillCount) ? newSize : fillCount;
+    uint32_t maxCount = (aiReserveSize > aiInitialSize) ? aiReserveSize : aiInitialSize;
     self->size = 0;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(reinterpret_cast<BSTArrayHeapAllocator*>(self));
     functor.allocator = reinterpret_cast<BSTArrayHeapAllocator*>(self);
     bool ok = BSTArrayBase_InitialReserve(&self->size, &functor, maxCount, 0x40);
-    if (ok && fillCount != 0) {
-        BSTArray_SpectatorThreatInfo_BSTArrayHeapAllocator_ConstructDefaultItems(self, 0, fillCount);
-        self->size = fillCount;
+    if (ok && aiInitialSize != 0) {
+        BSTArray_SpectatorThreatInfo_BSTArrayHeapAllocator_ConstructDefaultItems(self, 0, aiInitialSize);
+        self->size = aiInitialSize;
     }
     return ok;
 }
@@ -2174,9 +2174,9 @@ struct SpectatorThreatInfoArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void SpectatorThreatInfoArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void SpectatorThreatInfoArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, 64  /* sizeof(SpectatorThreatInfo) */);
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 64  /* sizeof(SpectatorThreatInfo) */);
 }
 }   // namespace ns_BSTArray_SpectatorThreatInfo_BSTArrayHeapAllocator_MoveItems
 
@@ -2206,11 +2206,11 @@ public:
 void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
 
 // Resizes to the count, growing through the allocator.
-void Array::BSTArray_Actor_BSScrapArrayAllocator_SetAllocSize(uint32_t count)
+void Array::BSTArray_Actor_BSScrapArrayAllocator_SetAllocSize(uint32_t aiAllocSize)
 {
     uint32_t oldCapacity = capacity;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, count, 8);
+    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 8);
 }
 }   // namespace ns_BSTArray_Actor_BSScrapArrayAllocator_SetAllocSize
 
@@ -2378,10 +2378,10 @@ public:
     uint32_t size;                  // 0x10
 };
 
-bool SlotArray::BSTArray_SpectatorThreatInfo_BSTArrayHeapAllocator_SetSize(uint32_t newSize)
+bool SlotArray::BSTArray_SpectatorThreatInfo_BSTArrayHeapAllocator_SetSize(uint32_t aiNewSize)
 {
     bool ok = true;
-    if (newSize == 0)
+    if (aiNewSize == 0)
     {
         if (data)
         {
@@ -2402,30 +2402,30 @@ bool SlotArray::BSTArray_SpectatorThreatInfo_BSTArrayHeapAllocator_SetSize(uint3
     else
     {
         uint32_t cur = size;
-        if (newSize == cur)
+        if (aiNewSize == cur)
         {
             ok = true;
         }
-        else if (newSize > capacity)
+        else if (aiNewSize > capacity)
         {
             if (capacity == 0)
-                ok = BSTArrayHeapAllocator_Allocate(this, newSize, sizeof(Slot));
+                ok = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(Slot));
             else
-                ok = BSTArrayHeapAllocator_Reallocate(this, newSize, cur, 0, 0, sizeof(Slot));
+                ok = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, cur, 0, 0, sizeof(Slot));
             if (ok)
-                BSTArray_SpectatorThreatInfo_BSTArrayHeapAllocator_ConstructDefaultItems(size, newSize - size);
+                BSTArray_SpectatorThreatInfo_BSTArrayHeapAllocator_ConstructDefaultItems(size, aiNewSize - size);
         }
-        else if (newSize < cur)
+        else if (aiNewSize < cur)
         {
-            BSTArray_SpectatorThreatInfo_BSTArrayHeapAllocator_DestructItems(newSize, cur - newSize);
+            BSTArray_SpectatorThreatInfo_BSTArrayHeapAllocator_DestructItems(aiNewSize, cur - aiNewSize);
         }
         else
         {
-            BSTArray_SpectatorThreatInfo_BSTArrayHeapAllocator_ConstructDefaultItems(cur, newSize - cur);
+            BSTArray_SpectatorThreatInfo_BSTArrayHeapAllocator_ConstructDefaultItems(cur, aiNewSize - cur);
         }
     }
     if (ok)
-        size = newSize;
+        size = aiNewSize;
     return ok;
 }
 }   // namespace ns_BSTArray_SpectatorThreatInfo_BSTArrayHeapAllocator_SetSize

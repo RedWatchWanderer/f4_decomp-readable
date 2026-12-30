@@ -31,34 +31,34 @@ struct BGSKillActorEvent
     uint32_t iRelationshipRanktoKillerBeforeDeath;
 };
 
-BGSKillActorEvent* BGSKillActorEvent_ctor(BGSKillActorEvent* out, TESObjectREFR* first,
-                                    TESObjectREFR* second, BGSLocation* context,
-                                    uint32_t value1, int value2)
+BGSKillActorEvent* BGSKillActorEvent_ctor(BGSKillActorEvent* out, TESObjectREFR* apVictim,
+                                    TESObjectREFR* apKiller, BGSLocation* apLocation,
+                                    uint32_t aiCrimeStatus, int aiRelationshipRank)
 {
     out->hVictim = 0;
     out->hKiller = 0;
     uint32_t handle;
-    if (first && (first->m_uiRefCount & 0x3ff) == 0)
+    if (apVictim && (apVictim->m_uiRefCount & 0x3ff) == 0)
         handle = BSUntypedPointerHandle_21_5_hNull;
     else
     {
         uint32_t resolved;
-        BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&resolved, (LocalReference*)first);
+        BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&resolved, (LocalReference*)apVictim);
         handle = resolved;
     }
     out->hVictim = handle;
-    if (second && (second->m_uiRefCount & 0x3ff) == 0)
+    if (apKiller && (apKiller->m_uiRefCount & 0x3ff) == 0)
         handle = BSUntypedPointerHandle_21_5_hNull;
     else
     {
         uint32_t resolved;
-        BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&resolved, (LocalReference*)second);
+        BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&resolved, (LocalReference*)apKiller);
         handle = resolved;
     }
     out->hKiller = handle;
-    out->pLocation = context;
-    out->iCrimeStatus = value1;
-    out->iRelationshipRanktoKillerBeforeDeath = value2;
+    out->pLocation = apLocation;
+    out->iCrimeStatus = aiCrimeStatus;
+    out->iRelationshipRanktoKillerBeforeDeath = aiRelationshipRank;
     return out;
 }
 }   // namespace ns_BGSKillActorEvent_ctor
@@ -79,32 +79,32 @@ struct BGSAssualtActorEvent
     uint8_t bCrime;         // 0x10
 };
 
-BGSAssualtActorEvent* BGSAssualtActorEvent_ctor(BGSAssualtActorEvent* out, TESObjectREFR* first,
-                                    TESObjectREFR* second, BGSLocation* context, bool flag)
+BGSAssualtActorEvent* BGSAssualtActorEvent_ctor(BGSAssualtActorEvent* out, TESObjectREFR* apVictim,
+                                    TESObjectREFR* apAttacker, BGSLocation* apLocation, bool abCrime)
 {
     out->hVictim = 0;
     out->hAttacker = 0;
     uint32_t handle;
-    if (first && (first->m_uiRefCount & 0x3ff) == 0)
+    if (apVictim && (apVictim->m_uiRefCount & 0x3ff) == 0)
         handle = BSUntypedPointerHandle_21_5_hNull;
     else
     {
         uint32_t resolved;
-        BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&resolved, first);
+        BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&resolved, apVictim);
         handle = resolved;
     }
     out->hVictim = handle;
-    if (second && (second->m_uiRefCount & 0x3ff) == 0)
+    if (apAttacker && (apAttacker->m_uiRefCount & 0x3ff) == 0)
         handle = BSUntypedPointerHandle_21_5_hNull;
     else
     {
         uint32_t resolved;
-        BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&resolved, second);
+        BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&resolved, apAttacker);
         handle = resolved;
     }
     out->hAttacker = handle;
-    out->pLocation = context;
-    out->bCrime = flag;
+    out->pLocation = apLocation;
+    out->bCrime = abCrime;
     return out;
 }
 }   // namespace ns_BGSAssualtActorEvent_ctor
@@ -124,27 +124,27 @@ struct BGSTriggerMineExplosionEvent
     uint32_t hMine;
 };
 
-BGSTriggerMineExplosionEvent* BGSTriggerMineExplosionEvent_ctor(BGSTriggerMineExplosionEvent* out, TESObjectREFR* first,
-                                    TESObjectREFR* second)
+BGSTriggerMineExplosionEvent* BGSTriggerMineExplosionEvent_ctor(BGSTriggerMineExplosionEvent* out, TESObjectREFR* apActor,
+                                    TESObjectREFR* apMine)
 {
     out->hVictim = 0;
     out->hMine = 0;
     uint32_t handle;
-    if (first && (first->m_uiRefCount & 0x3ff) == 0)
+    if (apActor && (apActor->m_uiRefCount & 0x3ff) == 0)
         handle = BSUntypedPointerHandle_21_5_hNull;
     else
     {
         uint32_t resolved;
-        BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&resolved, (LocalReference*)first);
+        BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&resolved, (LocalReference*)apActor);
         handle = resolved;
     }
     out->hVictim = handle;
-    if (second && (second->m_uiRefCount & 0x3ff) == 0)
+    if (apMine && (apMine->m_uiRefCount & 0x3ff) == 0)
         out->hMine = BSUntypedPointerHandle_21_5_hNull;
     else
     {
         uint32_t resolved;
-        BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&resolved, (LocalReference*)second);
+        BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&resolved, (LocalReference*)apMine);
         out->hMine = resolved;
     }
     return out;
@@ -157,9 +157,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSCombatEvents_lambda_5ee54a06_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
+bool BGSCombatEvents_lambda_5ee54a06_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -171,9 +171,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSCombatEvents_lambda_7af5899f_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *value, *key);
+bool BGSCombatEvents_lambda_7af5899f_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -186,10 +186,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSCombatEvents_lambda_8c45fc2a_operator_call(void* context, ManagedObject* const& object)
+bool BGSCombatEvents_lambda_8c45fc2a_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -206,10 +206,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSCombatEvents_lambda_8c45fc2a_helper_func_cdecl(ManagedObject* const& object)
+bool BGSCombatEvents_lambda_8c45fc2a_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -225,9 +225,9 @@ namespace ns_BGSCombatEvents_lambda_8e8cd4c2_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool BGSCombatEvents_lambda_8e8cd4c2_operator_call(void*, void** handle)
+bool BGSCombatEvents_lambda_8e8cd4c2_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSCombatEvents_lambda_8e8cd4c2_operator_call
@@ -239,9 +239,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool BGSCombatEvents_lambda_8e8cd4c2_helper_func_cdecl(void* const& item)
+bool BGSCombatEvents_lambda_8e8cd4c2_helper_func_cdecl(void* const& aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSCombatEvents_lambda_8e8cd4c2_helper_func_cdecl
@@ -332,12 +332,12 @@ void* BSTSingletonImplicit_BGSStoryEventManager_QInstance();
 int BGSStoryEventManager_RegisterEvent(void* manager, void* first, void* second, void* descriptor, bool flag);
 
 // src: reasoned name (registers an entry with the manager under thread context 0x6c and keeps its handle)
-void* RegisterManagedEntry(void* result, void* first, void* second, bool flag)
+void* RegisterManagedEntry(void* result, void* apName, void* apID, bool abImmediate)
 {
     uint32_t savedContext = etMemContextS;
     etMemContextS = 0x6c;
     BGSAssualtActorEvent_CreateMembers();
-    BGSAssualtActorEvent_uiIndex = BGSStoryEventManager_RegisterEvent(BSTSingletonImplicit_BGSStoryEventManager_QInstance(), first, second, BGSAssualtActorEvent_MemberArray, flag);
+    BGSAssualtActorEvent_uiIndex = BGSStoryEventManager_RegisterEvent(BSTSingletonImplicit_BGSStoryEventManager_QInstance(), apName, apID, BGSAssualtActorEvent_MemberArray, abImmediate);
     etMemContextS = savedContext;
     return result;
 }
@@ -374,12 +374,12 @@ void* BSTSingletonImplicit_BGSStoryEventManager_QInstance();
 int BGSStoryEventManager_RegisterEvent(void* context, void* first, void* second, char* table, bool flag);
 
 // Runs a registration step with the thread-local setting temporarily changed and stores its result.
-void* BGSStoryEventAutoRegister_BGSTriggerMineExplosionEvent_ctor(void* result, void* first, void* second, bool flag)
+void* BGSStoryEventAutoRegister_BGSTriggerMineExplosionEvent_ctor(void* result, void* apName, void* apID, bool abImmediate)
 {
     int previous = etMemContextS;
     etMemContextS = 0x6c;
     BGSTriggerMineExplosionEvent_CreateMembers();
-    BGSTriggerMineExplosionEvent_uiIndex = BGSStoryEventManager_RegisterEvent(BSTSingletonImplicit_BGSStoryEventManager_QInstance(), first, second, &BGSTriggerMineExplosionEvent_MemberArray, flag);
+    BGSTriggerMineExplosionEvent_uiIndex = BGSStoryEventManager_RegisterEvent(BSTSingletonImplicit_BGSStoryEventManager_QInstance(), apName, apID, &BGSTriggerMineExplosionEvent_MemberArray, abImmediate);
     etMemContextS = previous;
     return result;
 }
@@ -632,12 +632,12 @@ struct BufferArray
     void BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_DestructItems(uint32_t first, uint32_t count);
 };
 
-void BufferArray::BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_DestructItems(uint32_t first, uint32_t count)
+void BufferArray::BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_DestructItems(uint32_t aiStartIndex, uint32_t aiCount)
 {
-    BufferEntry* entry = entries + first;
-    if (count)
+    BufferEntry* entry = entries + aiStartIndex;
+    if (aiCount)
     {
-        size_t remaining = count;
+        size_t remaining = aiCount;
         do
         {
             entry->Clear();

@@ -122,10 +122,10 @@ public:
     int32_t iCenterY;   // 00C
 };
 
-bool GridArray::GridArray_SetCenter(int32_t x, int32_t y)
+bool GridArray::GridArray_SetCenter(int32_t aiX, int32_t aiY)
 {
-    int32_t dx = x - iCenterX;
-    int32_t dy = y - iCenterY;
+    int32_t dx = aiX - iCenterX;
+    int32_t dy = aiY - iCenterY;
     Shift(dx, dy);
     return dx || dy;
 }
@@ -159,7 +159,7 @@ class GridArray
     unsigned int uiDimension;
 };
 
-void GridArray::GridArray_Shift(int aiShiftX, int aiShiftY)
+void GridArray::GridArray_Shift(int aiCols, int aiRows)
 
 {
 
@@ -167,11 +167,11 @@ void GridArray::GridArray_Shift(int aiShiftX, int aiShiftY)
 
     unsigned int i = 0;
 
-    iHorizontalPixelCenterObj += aiShiftX;
+    iHorizontalPixelCenterObj += aiCols;
 
-    iCenterPixelY += aiShiftY;
+    iCenterPixelY += aiRows;
 
-    if ((unsigned int)abs(aiShiftX) >= uiDimension || (unsigned int)abs(aiShiftY) >= uiDimension)
+    if ((unsigned int)abs(aiCols) >= uiDimension || (unsigned int)abs(aiRows) >= uiDimension)
 
     {
 
@@ -181,11 +181,11 @@ void GridArray::GridArray_Shift(int aiShiftX, int aiShiftY)
 
     }
 
-    while (aiShiftX != 0)
+    while (aiCols != 0)
 
     {
 
-        if (aiShiftX < 0)
+        if (aiCols < 0)
 
         {
 
@@ -205,7 +205,7 @@ void GridArray::GridArray_Shift(int aiShiftX, int aiShiftY)
 
             }
 
-            ++aiShiftX;
+            ++aiCols;
 
         }
 
@@ -229,17 +229,17 @@ void GridArray::GridArray_Shift(int aiShiftX, int aiShiftY)
 
             }
 
-            --aiShiftX;
+            --aiCols;
 
         }
 
     }
 
-    while (aiShiftY != 0)
+    while (aiRows != 0)
 
     {
 
-        if (aiShiftY < 0)
+        if (aiRows < 0)
 
         {
 
@@ -259,7 +259,7 @@ void GridArray::GridArray_Shift(int aiShiftX, int aiShiftY)
 
             }
 
-            ++aiShiftY;
+            ++aiRows;
 
         }
 
@@ -283,7 +283,7 @@ void GridArray::GridArray_Shift(int aiShiftX, int aiShiftY)
 
             }
 
-            --aiShiftY;
+            --aiRows;
 
         }
 

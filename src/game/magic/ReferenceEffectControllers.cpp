@@ -80,10 +80,10 @@ namespace ns_ReferenceEffectControllers_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool ReferenceEffectControllers_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
+bool ReferenceEffectControllers_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_ReferenceEffectControllers_lambda_3917b636_operator_call
@@ -95,10 +95,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool ReferenceEffectControllers_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool ReferenceEffectControllers_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -810,14 +810,14 @@ struct OwnedController
     uint32_t         hFacingTarget;
 };
 
-void OwnedController_LoadGame(OwnedController* data, Reader* reader)
+void OwnedController_LoadGame(OwnedController* data, Reader* apLoadGameBuffer)
 {
-    BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(reader, &data->hTarget);
+    BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(apLoadGameBuffer, &data->hTarget);
 
-    data->pShader = dynamic_cast<TESEffectShader*>(ReadForm(reader));
-    data->pArt = dynamic_cast<BGSArtObject*>(ReadForm(reader));
+    data->pShader = dynamic_cast<TESEffectShader*>(ReadForm(apLoadGameBuffer));
+    data->pArt = dynamic_cast<BGSArtObject*>(ReadForm(apLoadGameBuffer));
 
-    return BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(reader, &data->hFacingTarget);
+    return BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(apLoadGameBuffer, &data->hFacingTarget);
 }
 }   // namespace ns_OwnedController_LoadGame
 
@@ -835,10 +835,10 @@ extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 
 void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(uint32_t* result);
 
-void OwnedController::SetTargetReference(TESObjectREFR* source)
+void OwnedController::SetTargetReference(TESObjectREFR* apTarget)
 {
     uint32_t field;
-    if (source && (source->m_uiRefCount & 0x3ff) == 0)
+    if (apTarget && (apTarget->m_uiRefCount & 0x3ff) == 0)
         field = BSUntypedPointerHandle_21_5_hNull;
     else
         BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&field);
@@ -1047,14 +1047,14 @@ struct ActiveEffectReferenceEffectController {
 };
 
 // Stores the target's handle, or the null handle for a target with none of flag bits 0x3ff.
-void ActiveEffectReferenceEffectController::ActiveEffectReferenceEffectController_SetTarget(TESObjectREFR* target)
+void ActiveEffectReferenceEffectController::ActiveEffectReferenceEffectController_SetTarget(TESObjectREFR* apTarget)
 {
     ActiveEffectReferenceEffectController* self = this;
-    if (target && !(target->m_uiRefCount & 0x3ff)) {
+    if (apTarget && !(apTarget->m_uiRefCount & 0x3ff)) {
         self->hTarget = BSUntypedPointerHandle_21_5_hNull;
     } else {
         Handle made;
-        BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&made, target);
+        BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&made, apTarget);
         self->hTarget = made;
     }
 }
@@ -1712,11 +1712,11 @@ bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProc
 TESObjectREFR* ActiveEffectReferenceEffectController_GetFacingTarget(const ActiveEffectReferenceEffectController* controller)
 {
     EffectRefHandle handle = controller->pEffect ? EffectRefHandle(controller->pEffect->hCaster) : EffectRefHandle(BSUntypedPointerHandle_21_5_hNull);
-    EffectTargetPointer reference;
-    reference.object = 0;
-    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(handle, reference);
-    reference.Release();
-    return reference.object;
+    EffectTargetPointer sptarget;
+    sptarget.object = 0;
+    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(handle, sptarget);
+    sptarget.Release();
+    return sptarget.object;
 }
 }   // namespace ns_ActiveEffectReferenceEffectController_GetFacingTarget
 
@@ -1859,9 +1859,9 @@ struct ActiveEffectReferenceEffectController {
 };
 
 // Passes the argument and this controller's reference handle on to the shared handler.
-void ActiveEffectReferenceEffectController::LoadGame(BGSLoadGameBuffer* arg)
+void ActiveEffectReferenceEffectController::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
 {
-    BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(arg, &targetHandle);
+    BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(apLoadGameBuffer, &targetHandle);
 }
 }   // namespace ns_ActiveEffectReferenceEffectController_LoadGame
 
@@ -2051,13 +2051,13 @@ public:
     bool flag38;            // 0x38
 };
 
-WeaponEnchantmentController::WeaponEnchantmentController(void* ownerArg, Actor* actorArg, void* handle)
-    : owner(ownerArg), actor(actorArg), value28(0), value30(0)
+WeaponEnchantmentController::WeaponEnchantmentController(void* apCaster, Actor* apTarget, void* arSpell)
+    : owner(apCaster), actor(apTarget), value28(0), value30(0)
 {
-    Object* object = MagicItem_GetAVEffect(handle);
+    Object* object = MagicItem_GetAVEffect(arSpell);
     value18 = object ? (object->inner ? object->inner->field28 : object->fieldB0) : 0;
     value20 = object ? (object->inner ? object->inner->field20 : object->field130) : 0;
-    flag38 = actorArg && actorArg == TESObjectREFR_pPlayerRefr && actorArg->IsPlayer();
+    flag38 = apTarget && apTarget == TESObjectREFR_pPlayerRefr && apTarget->IsPlayer();
 }
 }   // namespace ns_WeaponEnchantmentController_ctor
 
@@ -2514,10 +2514,10 @@ namespace ns_ReferenceEffectControllers_lambda_1f6f58d3_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool ReferenceEffectControllers_lambda_1f6f58d3_operator_call(unsigned int* apValue, void** appObject)
+bool ReferenceEffectControllers_lambda_1f6f58d3_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_ReferenceEffectControllers_lambda_1f6f58d3_operator_call
@@ -2527,10 +2527,10 @@ namespace ns_ReferenceEffectControllers_lambda_97fe5ed8_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool ReferenceEffectControllers_lambda_97fe5ed8_operator_call(unsigned int* apValue, void** appObject)
+bool ReferenceEffectControllers_lambda_97fe5ed8_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_ReferenceEffectControllers_lambda_97fe5ed8_operator_call
@@ -2540,10 +2540,10 @@ namespace ns_ReferenceEffectControllers_lambda_185ae8eb_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool ReferenceEffectControllers_lambda_185ae8eb_operator_call(unsigned int* apValue, void** appObject)
+bool ReferenceEffectControllers_lambda_185ae8eb_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_ReferenceEffectControllers_lambda_185ae8eb_operator_call
@@ -2555,10 +2555,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool ReferenceEffectControllers_lambda_ce1d5d8c_operator_call(void* context, ManagedObject* const& object)
+bool ReferenceEffectControllers_lambda_ce1d5d8c_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -2592,9 +2592,9 @@ namespace ns_ReferenceEffectControllers_lambda_8960c764_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool ReferenceEffectControllers_lambda_8960c764_operator_call(void*, void** handle)
+bool ReferenceEffectControllers_lambda_8960c764_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_ReferenceEffectControllers_lambda_8960c764_operator_call
@@ -2608,9 +2608,9 @@ extern EventSource* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(EventSource* source, EventSink* sink);
 
 // Hands the sink to the global source; always succeeds.
-bool ReferenceEffectControllers_lambda_8960c764_helper_func_cdecl(EventSink* sink)
+bool ReferenceEffectControllers_lambda_8960c764_helper_func_cdecl(EventSink* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, sink);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_ReferenceEffectControllers_lambda_8960c764_helper_func_cdecl
@@ -2628,10 +2628,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool ReferenceEffectControllers_lambda_6c8ebaaf_operator_call(void* context, Entry** item)
+bool ReferenceEffectControllers_lambda_6c8ebaaf_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -2649,10 +2649,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool ReferenceEffectControllers_lambda_6c8ebaaf_helper_func_cdecl(ManagedObject* const& object)
+bool ReferenceEffectControllers_lambda_6c8ebaaf_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -2675,10 +2675,10 @@ struct TypeMatcher {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int ReferenceEffectControllers_lambda_292abc07_operator_call(TypeMatcher* matcher, Form** slot)
+int ReferenceEffectControllers_lambda_292abc07_operator_call(TypeMatcher* matcher, Form** arEquippedItem)
 {
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, slot);
+    if ((*arEquippedItem)->formType == *matcher->type)
+        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
     return 1;
 }
 }   // namespace ns_ReferenceEffectControllers_lambda_292abc07_operator_call
@@ -2713,9 +2713,9 @@ struct Functor
     }
 };
 
-uint32_t ReferenceEffectControllers_lambda_5c2f1f68_operator_call(Functor* self, Form** form)
+uint32_t ReferenceEffectControllers_lambda_5c2f1f68_operator_call(Functor* self, Form** arEquippedItem)
 {
-    return (*self)(form);
+    return (*self)(arEquippedItem);
 }
 }   // namespace ns_ReferenceEffectControllers_lambda_5c2f1f68_operator_call
 
@@ -2786,7 +2786,7 @@ extern int MemoryManager_Instance_uiinitFence;
 typedef void (*NodeCallback)(ListNode* node, void* context);
 
 // Removes the first node holding the given item from a singly linked list whose head node is embedded.
-void BSSimpleList_ReferenceEffect_Remove(ListNode* list, void** itemPointer, NodeCallback callback, void* context)
+void BSSimpleList_ReferenceEffect_Remove(ListNode* list, void** itemPointer, NodeCallback apDeallocateFn, void* apArg)
 {
     void* item = *itemPointer;
     if (item == 0)
@@ -2809,8 +2809,8 @@ void BSSimpleList_ReferenceEffect_Remove(ListNode* list, void** itemPointer, Nod
             list->next = second->next;
             list->item = second->item;
             second->next = 0;
-            if (callback) {
-                callback(second, context);
+            if (apDeallocateFn) {
+                apDeallocateFn(second, apArg);
                 return;
             }
             BSSimpleList_ReferenceEffect_dtor(second);
@@ -2822,8 +2822,8 @@ void BSSimpleList_ReferenceEffect_Remove(ListNode* list, void** itemPointer, Nod
         }    } else {
         previous->next = node->next;
         node->next = 0;
-        if (callback) {
-            callback(node, context);
+        if (apDeallocateFn) {
+            apDeallocateFn(node, apArg);
             return;
         }
         BSSimpleList_ReferenceEffect_dtor(node);

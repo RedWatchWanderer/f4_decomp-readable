@@ -216,19 +216,19 @@ public:
 
 // src: modding community (hkbNode::handleEvent, slot 9) and RTTI. With more than one limb, the previous, next and
 // reset events step the current limb back, forward (both wrapping round) or to the first one.
-void handleEvent(BSLimbCycleModifier* modifier, hkbContext& context, const hkbEvent& event)
+void handleEvent(BSLimbCycleModifier* modifier, hkbContext& arContext, const hkbEvent& aEvent)
 {
     if (modifier->limbs && modifier->limbs->m_boneIndices_m_size > 1) {
-        int32_t id = event.id;
+        int32_t id = aEvent.id;
         if (id == modifier->previousEvent.id) {
-            context.flags |= hkbContextConstants_cEventChangedNodeStateFlagC;
+            arContext.flags |= hkbContextConstants_cEventChangedNodeStateFlagC;
             int32_t limb = modifier->currentLimb - 1;
             if (limb < 0) {
                 limb = (int16_t)modifier->limbs->m_boneIndices_m_size - 1;
             }
             modifier->currentLimb = (int16_t)limb;
         } else if (id == modifier->nextEvent.id) {
-            context.flags |= hkbContextConstants_cEventChangedNodeStateFlagC;
+            arContext.flags |= hkbContextConstants_cEventChangedNodeStateFlagC;
             int32_t limb = modifier->currentLimb + 1;
             int32_t next = 0;
             if (limb < modifier->limbs->m_boneIndices_m_size) {
@@ -236,7 +236,7 @@ void handleEvent(BSLimbCycleModifier* modifier, hkbContext& context, const hkbEv
             }
             modifier->currentLimb = (int16_t)next;
         } else if (id == modifier->resetEvent.id) {
-            context.flags |= hkbContextConstants_cEventChangedNodeStateFlagC;
+            arContext.flags |= hkbContextConstants_cEventChangedNodeStateFlagC;
             modifier->currentLimb = 0;
         }
     }
@@ -301,10 +301,10 @@ static inline void hkArray16_release(hkArray16* array)
 
 // Releases count inner arrays, from the last one back to the first.
 // src: reasoned name (hkArray<hkArray<short>> element cleanup)
-void hkArrayArray_destroyElements(hkArray16* elements, int32_t count)
+void hkArrayArray_destroyElements(hkArray16* t, int32_t n)
 {
-    for (int32_t i = count - 1; i >= 0; --i)
-        hkArray16_release(&elements[i]);
+    for (int32_t i = n - 1; i >= 0; --i)
+        hkArray16_release(&t[i]);
 }
 }   // namespace ns_hkArrayUtil_destruct_hkArray_short_hkContainerHeapAllocator
 
@@ -723,14 +723,14 @@ struct Int16ArrayArray
 };
 
 // Destroys every element (last first), then returns the buffer to allocator unless it is not owned.
-void Int16ArrayArray::hkArrayBase_hkArray_short_hkContainerHeapAllocator_clearAndDeallocate(hkMemoryAllocator& allocator)
+void Int16ArrayArray::hkArrayBase_hkArray_short_hkContainerHeapAllocator_clearAndDeallocate(hkMemoryAllocator& alloc)
 {
     Int16Array* items = m_data;
     for (int i = m_size - 1; i >= 0; --i)
         items[i].~Int16Array();
     m_size = 0;
     if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
-        allocator.bufFree(m_data, (m_capacityAndFlags & CAPACITY_MASK) * sizeof(Int16Array));
+        alloc.bufFree(m_data, (m_capacityAndFlags & CAPACITY_MASK) * sizeof(Int16Array));
     m_data = 0;
     m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
 }
@@ -746,11 +746,11 @@ struct hkArray16 {
     int32_t m_capacityAndFlags;
 };
 
-int32_t* hkArrayBase_hkArray_short_hkContainerHeapAllocator_reserve(hkArray16* self, int32_t* res, void* alloc, int numElem) {
+int32_t* hkArrayBase_hkArray_short_hkContainerHeapAllocator_reserve(hkArray16* self, int32_t* res, void* alloc, int n) {
     int cap = self->m_capacityAndFlags & 0x3fffffff;
-    if (cap < numElem) {
+    if (cap < n) {
         int cap2 = cap + cap;
-        hkArrayUtil_reserve(res, alloc, self, (numElem < cap2) ? cap2 : numElem, 0x10);
+        hkArrayUtil_reserve(res, alloc, self, (n < cap2) ? cap2 : n, 0x10);
         return res;
     }
     *res = 0;

@@ -201,12 +201,12 @@ static __forceinline void Help_5(void* apArg2, int apArg1, bool& ret_p2)
     Help_4(apArg2, apArg1);
 }
 
-bool GetSuffixForLanguage(int apArg1, void* apArg2)
+bool GetSuffixForLanguage(int aLanguage, void* aSuffix)
 {
     bool ret_p2;
-    if (Cond_2(apArg1))
+    if (Cond_2(aLanguage))
     {
-        Help_5(apArg2, apArg1, ret_p2); goto exit_p2;
+        Help_5(aSuffix, aLanguage, ret_p2); goto exit_p2;
     }
     ret_p2 = false;
     exit_p2:
@@ -228,10 +228,10 @@ namespace ns_PlayBinkMenu_lambda_fb5c2ee6_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool PlayBinkMenu_lambda_fb5c2ee6_operator_call(unsigned int* apValue, void** appObject)
+bool PlayBinkMenu_lambda_fb5c2ee6_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_PlayBinkMenu_lambda_fb5c2ee6_operator_call
@@ -241,10 +241,10 @@ namespace ns_PlayBinkMenu_lambda_b85ec746_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool PlayBinkMenu_lambda_b85ec746_operator_call(unsigned int* apValue, void** appObject)
+bool PlayBinkMenu_lambda_b85ec746_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_PlayBinkMenu_lambda_b85ec746_operator_call
@@ -256,10 +256,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool PlayBinkMenu_lambda_23a33e4c_operator_call(void* context, ManagedObject* const& object)
+bool PlayBinkMenu_lambda_23a33e4c_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -293,9 +293,9 @@ namespace ns_PlayBinkMenu_lambda_c3dba1ed_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool PlayBinkMenu_lambda_c3dba1ed_operator_call(void*, void** handle)
+bool PlayBinkMenu_lambda_c3dba1ed_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_PlayBinkMenu_lambda_c3dba1ed_operator_call
@@ -309,9 +309,9 @@ extern EventSource* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(EventSource* source, EventSink* sink);
 
 // Hands the sink to the global source; always succeeds.
-bool PlayBinkMenu_lambda_c3dba1ed_helper_func_cdecl(EventSink* sink)
+bool PlayBinkMenu_lambda_c3dba1ed_helper_func_cdecl(EventSink* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, sink);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_PlayBinkMenu_lambda_c3dba1ed_helper_func_cdecl
@@ -340,11 +340,11 @@ struct PointerArray {
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_BSTEventSink_BinkMovieStoppedPlayingEvent(PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_BinkMovieStoppedPlayingEvent(PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (array->elements[i] == item) {
+    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
+        if (arArray->elements[i] == arValue) {
             index = i;
         }
     }
@@ -358,11 +358,11 @@ extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BinkMovieStoppedPlayi
 extern void* BSTSingletonSDMBase_pinstanceS_BinkMovieStoppedPlayingEvent;
 void* BSTGlobalEvent_EventSource_BinkMovieStoppedPlayingEvent_ctor(void*, void*);
 
-void BSTSingletonSDM_InitSDM_BinkMovieStoppedPlayingEvent(void* apArg1)
+void BSTSingletonSDM_InitSDM_BinkMovieStoppedPlayingEvent(void* aArg1)
 {
     if (BSTSingletonSDMBase_pinstanceS_BinkMovieStoppedPlayingEvent == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_BinkMovieStoppedPlayingEvent = BSTGlobalEvent_EventSource_BinkMovieStoppedPlayingEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BinkMovieStoppedPlayingEvent, apArg1);
+        BSTSingletonSDMBase_pinstanceS_BinkMovieStoppedPlayingEvent = BSTGlobalEvent_EventSource_BinkMovieStoppedPlayingEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BinkMovieStoppedPlayingEvent, aArg1);
     }
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_BinkMovieStoppedPlayingEvent
@@ -395,11 +395,11 @@ struct BSTEventSinkBinkMovieStoppedPlayingEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray(BSTEventSinkBinkMovieStoppedPlayingEventPtrArray& array, BSTEventSinkBinkMovieStoppedPlayingEvent*& key, BSTEventSinkBinkMovieStoppedPlayingEventEqualFunctor& equal)
+bool IsInArray(BSTEventSinkBinkMovieStoppedPlayingEventPtrArray& arArray, BSTEventSinkBinkMovieStoppedPlayingEvent*& arValue, BSTEventSinkBinkMovieStoppedPlayingEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkBinkMovieStoppedPlayingEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkBinkMovieStoppedPlayingEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -417,11 +417,11 @@ struct BSTEventSinkBinkMovieStoppedPlayingEventPtrArray : BSTArrayHeapAllocator,
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray(BSTEventSinkBinkMovieStoppedPlayingEventPtrArray& array, BSTEventSinkBinkMovieStoppedPlayingEvent*& key)
+bool IsInArray(BSTEventSinkBinkMovieStoppedPlayingEventPtrArray& arArray, BSTEventSinkBinkMovieStoppedPlayingEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkBinkMovieStoppedPlayingEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkBinkMovieStoppedPlayingEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -449,7 +449,7 @@ Manager* BSTGlobalEvent_EventSource_BinkMovieStoppedPlayingEvent_ctor(void* stor
 void BSTEventSource_BinkMovieStoppedPlayingEvent_RegisterSink(void* items, void* item);
 
 // Add `item` to the manager, creating the manager on first use.
-void BSTGlobalEvent_RegisterSink_BinkMovieStoppedPlayingEvent(void* item)
+void BSTGlobalEvent_RegisterSink_BinkMovieStoppedPlayingEvent(void* apSink)
 {
     Manager* manager = BSTSingletonSDMBase_pinstanceS_BinkMovieStoppedPlayingEvent;
     if (manager == NULL)
@@ -457,7 +457,7 @@ void BSTGlobalEvent_RegisterSink_BinkMovieStoppedPlayingEvent(void* item)
         manager = BSTGlobalEvent_EventSource_BinkMovieStoppedPlayingEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BinkMovieStoppedPlayingEvent, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->data);
         BSTSingletonSDMBase_pinstanceS_BinkMovieStoppedPlayingEvent = manager;
     }
-    BSTEventSource_BinkMovieStoppedPlayingEvent_RegisterSink(manager->items, item);
+    BSTEventSource_BinkMovieStoppedPlayingEvent_RegisterSink(manager->items, apSink);
 }
 }   // namespace ns_BSTGlobalEvent_RegisterSink_BinkMovieStoppedPlayingEvent
 
@@ -533,11 +533,11 @@ Menu* TMenuFactory_PlayBinkMenu_g_pPlayBinkMenuNameA_CreateMenu(Argument* argume
 void UI_RegisterMenu(UI* ui, const char* name, Menu* (*create)(Argument*), Argument* argument);
 
 // Registers the PlayBinkMenu creator with the UI, creating the UI on first use.  src: STRING "PlayBinkMenu"
-Registration* TMenuFactory_PlayBinkMenu_g_pPlayBinkMenuNameA_ctor(Registration* registration, Argument* argument)
+Registration* TMenuFactory_PlayBinkMenu_g_pPlayBinkMenuNameA_ctor(Registration* registration, Argument* apfStaticUpdate)
 {
     if (!BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer)
         BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer = UI_ctor(&BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
-    UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "PlayBinkMenu", TMenuFactory_PlayBinkMenu_g_pPlayBinkMenuNameA_CreateMenu, argument);
+    UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "PlayBinkMenu", TMenuFactory_PlayBinkMenu_g_pPlayBinkMenuNameA_CreateMenu, apfStaticUpdate);
     return registration;
 }
 }   // namespace ns_TMenuFactory_PlayBinkMenu_g_pPlayBinkMenuNameA_ctor
@@ -598,7 +598,7 @@ public:
     InitData data;    // 18
 };
 
-InitDataMessage::InitDataMessage(const InitData& initData) : data(initData)
+InitDataMessage::InitDataMessage(const InitData& arInitData) : data(arInitData)
 {
 }
 
@@ -875,14 +875,14 @@ struct PointerArray {
 };
 
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_Add_BinkMovieStoppedPlayingEvent(PointerArray* array, void* const& item) {
+uint32_t BSTArray_Add_BinkMovieStoppedPlayingEvent(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
         void** slot = &elements[index];
         if (slot) {
-            *slot = item;
+            *slot = aValue;
         }
     }
     return index;
@@ -917,10 +917,10 @@ struct BSTEventSinkBinkMovieStoppedPlayingEventPtrArray : BSTArrayHeapAllocator,
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkBinkMovieStoppedPlayingEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkBinkMovieStoppedPlayingEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -990,9 +990,9 @@ struct BSTEventSinkBinkMovieStoppedPlayingEventPtrArray : BSTArrayHeapAllocator,
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkBinkMovieStoppedPlayingEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkBinkMovieStoppedPlayingEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkBinkMovieStoppedPlayingEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkBinkMovieStoppedPlayingEvent*));
 }
 }   // namespace ns_BSTArray_MoveItems_BinkMovieStoppedPlayingEvent
 
@@ -1035,10 +1035,10 @@ extern BSTGlobalEvent::EventSource<BinkMovieStoppedPlayingEvent >* BSTSingletonS
 
 // src: modding community (Buffout 4 PDB)
 template <>
-BSEventNotifyControl BSTGlobalEvent::EventSource<BinkMovieStoppedPlayingEvent >::ProcessEvent(KillSDMEvent& event,
-                                                                     BSTEventSource<KillSDMEvent>* source)
+BSEventNotifyControl BSTGlobalEvent::EventSource<BinkMovieStoppedPlayingEvent >::ProcessEvent(KillSDMEvent& arEvent,
+                                                                     BSTEventSource<KillSDMEvent>* apEventSource)
 {
-    source->UnregisterSink(this);
+    apEventSource->UnregisterSink(this);
     if (BSTSingletonSDMBase_pinstanceS_BinkMovieStoppedPlayingEvent_global) {
         BSTSingletonSDMBase_pinstanceS_BinkMovieStoppedPlayingEvent_global->~EventSource();
         BSTSingletonSDMBase_pinstanceS_BinkMovieStoppedPlayingEvent_global = nullptr;
@@ -1116,24 +1116,24 @@ public:
     void RegisterSink(BSTEventSink* sink);
 };
 
-void BSTEventSource::RegisterSink(BSTEventSink* sink) {
-    if (!sink) {
+void BSTEventSource::RegisterSink(BSTEventSink* pSink) {
+    if (!pSink) {
         return;
     }
 
     LockSpinLock(lock);
 
     if (notifying > 0) {
-        if (pendingRegisters.Find(sink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingRegisters.Push(sink);
+        if (pendingRegisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pendingRegisters.Push(pSink);
         }
     } else {
-        if (sinks.Find(sink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            sinks.Push(sink);
+        if (sinks.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            sinks.Push(pSink);
         }
     }
 
-    uint32_t unregIdx = pendingUnregisters.Find(sink);
+    uint32_t unregIdx = pendingUnregisters.Find(pSink);
     if (unregIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
         pendingUnregisters.RemoveFast(unregIdx);
     }
@@ -1144,18 +1144,18 @@ void BSTEventSource::RegisterSink(BSTEventSink* sink) {
 
 // @f4 0x140ba2ab0
 namespace ns_BSTArray_RemoveFast_BinkMovieStoppedPlayingEvent {
-void BSTArray_RemoveFast_BinkMovieStoppedPlayingEvent(void* storage, uint32_t first, uint32_t count)
+void BSTArray_RemoveFast_BinkMovieStoppedPlayingEvent(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
         BSTArrayBase elements;
     };
     ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
+    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
+    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
+    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
                               moved, 8);
-    array->elements.size -= count;
+    array->elements.size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_RemoveFast_BinkMovieStoppedPlayingEvent
 
@@ -1234,25 +1234,25 @@ public:
     void UnregisterSink(BSTEventSink* sink);
 };
 
-void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
-    if (!sink) {
+void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
+    if (!pSink) {
         return;
     }
 
     LockSpinLock(lock);
 
     if (notifying > 0) {
-        if (pendingUnregisters.Find(sink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingUnregisters.Push(sink);
+        if (pendingUnregisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pendingUnregisters.Push(pSink);
         }
     } else {
-        uint32_t sinkIdx = sinks.Find(sink);
+        uint32_t sinkIdx = sinks.Find(pSink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
             BSTArray_RemoveFast_BinkMovieStoppedPlayingEvent(&sinks, sinkIdx, 1);
         }
     }
 
-    uint32_t regIdx = pendingRegisters.Find(sink);
+    uint32_t regIdx = pendingRegisters.Find(pSink);
     if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
         pendingRegisters.RemoveFast(regIdx);
     }

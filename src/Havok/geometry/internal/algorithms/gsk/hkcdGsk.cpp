@@ -43,14 +43,14 @@ void hkcdGskImpl_hkcdGsk_Vector4ShapeInterface_linearCast_hkcdGsk_Cache(Result* 
                    void* cache, LinearCastOutput* output, void* normal);
 
 // Runs GSK between two vertex lists.  src: reasoned name
-void hkcdGsk_linearCast(const hkcdVertex* verticesA, int32_t countA, const hkcdVertex* verticesB, int32_t countB,
-                   void* transform, void* cache, LinearCastOutput* output)
+void hkcdGsk_linearCast(const hkcdVertex* vertsShape, int32_t numVertsShape, const hkcdVertex* vertsCast, int32_t numVertsCast,
+                   void* input, void* cache, LinearCastOutput* output)
 {
     ShapeInterface shape;
-    Shape a = { verticesA, countA };
-    Shape b = { verticesB, countB };
-    Result result;
-    hkcdGskImpl_hkcdGsk_Vector4ShapeInterface_linearCast_hkcdGsk_Cache(&result, &shape, &a, &b, transform, cache, output, output->normal);
+    Shape shapeA = { vertsShape, numVertsShape };
+    Shape shapeB = { vertsCast, numVertsCast };
+    Result gsk;
+    hkcdGskImpl_hkcdGsk_Vector4ShapeInterface_linearCast_hkcdGsk_Cache(&gsk, &shape, &shapeA, &shapeB, input, cache, output, output->normal);
 }
 }   // namespace ns_hkcdGsk_linearCast
 
@@ -73,12 +73,12 @@ struct RayCastOutput
 
 void hkcdGskBase_castRay_hkcdGsk_Vector4Shape(void*, void*, void*, RayCastOutput*);
 
-void hkcdGsk_rayCast(void* apArg1, int apArg2, void* apArg3, RayCastOutput* apArg4)
+void hkcdGsk_rayCast(void* verts, int numVerts, void* input, RayCastOutput* output)
 {
-    StackObj20 tmp;
-    tmp.m0 = apArg1;
-    tmp.m8 = apArg2;
-    hkcdGskBase_castRay_hkcdGsk_Vector4Shape(&tmp, apArg3, &apArg4->m10, apArg4);
+    StackObj20 shape;
+    shape.m0 = verts;
+    shape.m8 = numVerts;
+    hkcdGskBase_castRay_hkcdGsk_Vector4Shape(&shape, input, &output->m10, output);
 }
 }   // namespace ns_hkcdGsk_rayCast_hkcdVertex
 
@@ -205,11 +205,11 @@ bool hkcdGskBase::castRay(const SHAPE* shape, const hkcdGsk::RayCastInput& input
 {
     typedef RayCastShapeInterface<SHAPE> Interface;
     hkcdGskImpl<Interface> gsk;
-    Interface iface;
-    iface.m_x = 0;
-    iface.m_y = 0x41;
+    Interface shapeInterface;
+    shapeInterface.m_x = 0;
+    shapeInterface.m_y = 0x41;
 
-    bool hit = gsk.linearCast<Interface>(&iface, shape, 0, input, &iface, fractionInOut, normalOut);
+    bool hit = gsk.linearCast<Interface>(&shapeInterface, shape, 0, input, &shapeInterface, fractionInOut, normalOut);
     return hit && (_mm_ucomineq_ss(fractionInOut.m_real, _mm_setzero_ps()) != 0);
 }
 
@@ -405,13 +405,13 @@ typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
-void hkcdGskBase_ShapeInterface_operator_delete(int64_t argument1)
+void hkcdGskBase_ShapeInterface_operator_delete(int64_t p)
 {
   int64_t value1;
 
-  if (argument1 != 0) {
+  if (p != 0) {
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(argument1), (uint64_t)(8));
+    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(p), (uint64_t)(8));
   }
   return;
 }
@@ -492,10 +492,10 @@ struct hkArrayBase {
     int m_size;
     int m_capacityAndFlags;
 
-    void _clearAndDeallocate(hkMemoryAllocator& a) {
+    void _clearAndDeallocate(hkMemoryAllocator& alloc) {
         m_size = 0;
         if ((m_capacityAndFlags & 0x80000000) == 0) {
-            a.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
+            alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
         }
         m_data = nullptr;
         m_capacityAndFlags = 0x80000000;
@@ -603,11 +603,11 @@ protected:
 };
 
 // src: PC_PDB_2019 0x1415178b0
-int hkcdGskBase::findClosestTriangleBackup(const hkVector4f& point, const hkVector4f* vertices,
-                                          const hkVector4f& edgeTests, const hkSimdFloat32&)
+int hkcdGskBase::findClosestTriangleBackup(const hkVector4f& a0, const hkVector4f* tetra,
+                                          const hkVector4f& oldDots, const hkSimdFloat32&)
 {
     const hkLong vertexStride = sizeof(hkVector4f);
-    int mask = edgeTests.greaterEqualZero().getMask();
+    int mask = oldDots.greaterEqualZero().getMask();
     unsigned secondBit = 2;
     hkLong thirdOffset = 2 * vertexStride;
     unsigned firstBit = 1;
@@ -619,21 +619,21 @@ int hkcdGskBase::findClosestTriangleBackup(const hkVector4f& point, const hkVect
     {
         if ((mask & firstBit) && (mask & secondBit))
         {
-            const hkVector4f& origin = *hkAddByteOffsetConst(vertices, thirdOffset);
-            hkVector4f firstEdge;
-            firstEdge.setSub(*hkAddByteOffsetConst(vertices, firstOffset), origin);
-            hkVector4f secondEdge;
-            secondEdge.setSub(*hkAddByteOffsetConst(vertices, secondOffset), origin);
-            hkVector4f toPoint;
-            toPoint.setSub(point, origin);
-            hkVector4f toOpposite;
-            toOpposite.setSub(vertices[3], origin);
+            const hkVector4f& origin = *hkAddByteOffsetConst(tetra, thirdOffset);
+            hkVector4f edge0;
+            edge0.setSub(*hkAddByteOffsetConst(tetra, firstOffset), origin);
+            hkVector4f edge1;
+            edge1.setSub(*hkAddByteOffsetConst(tetra, secondOffset), origin);
+            hkVector4f diffA0;
+            diffA0.setSub(a0, origin);
+            hkVector4f diffT3;
+            diffT3.setSub(tetra[3], origin);
 
             // Compare the projected directions without dividing by either projection.
-            const hkSimdFloat32 firstPoint = toPoint.dot<3>(firstEdge);
-            const hkSimdFloat32 secondPoint = toPoint.dot<3>(secondEdge);
-            const hkSimdFloat32 firstOpposite = toOpposite.dot<3>(firstEdge);
-            const hkSimdFloat32 secondOpposite = toOpposite.dot<3>(secondEdge);
+            const hkSimdFloat32 firstPoint = diffA0.dot<3>(edge0);
+            const hkSimdFloat32 secondPoint = diffA0.dot<3>(edge1);
+            const hkSimdFloat32 firstOpposite = diffT3.dot<3>(edge0);
+            const hkSimdFloat32 secondOpposite = diffT3.dot<3>(edge1);
             hkSimdFloat32 firstProduct;
             firstProduct.setMul(firstPoint, secondOpposite);
             hkSimdFloat32 secondProduct;

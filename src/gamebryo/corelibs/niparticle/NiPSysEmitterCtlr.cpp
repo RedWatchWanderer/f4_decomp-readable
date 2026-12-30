@@ -101,7 +101,7 @@ public:
 
 unsigned char NiPSysModifierCtlr_RegisterStreamables();
 
-unsigned char NiPSysEmitterCtlr_RegisterStreamables(NiPSysEmitterCtlr* apThis, unsigned __int64 auiArg1)
+unsigned char NiPSysEmitterCtlr_RegisterStreamables(NiPSysEmitterCtlr* apThis, unsigned __int64 kStream)
 {
 	unsigned char registerStreamables = NiPSysModifierCtlr_RegisterStreamables();
 	if (!(unsigned char)registerStreamables)
@@ -111,7 +111,7 @@ unsigned char NiPSysEmitterCtlr_RegisterStreamables(NiPSysEmitterCtlr* apThis, u
 	NiInterpolator* p602 = apThis->m_spEmitterActiveInterpolator;
 	if (p602)
 	{
-	p602->RegisterStreamables(auiArg1);
+	p602->RegisterStreamables(kStream);
 	}
 	return 1;
 }
@@ -173,10 +173,10 @@ public:
     NiInterpolator* visibilityInterpolator;
 };
 
-void NiPSysEmitterCtlr::SaveBinary(NiStream& stream)
+void NiPSysEmitterCtlr::SaveBinary(NiStream& kStream)
 {
-    NiPSysModifierCtlr::SaveBinary(stream);
-    stream.SaveLinkID(visibilityInterpolator);
+    NiPSysModifierCtlr::SaveBinary(kStream);
+    kStream.SaveLinkID(visibilityInterpolator);
 }
 }   // namespace ns_NiPSysEmitterCtlr_SaveBinary
 
@@ -193,13 +193,13 @@ struct NiPSysEmitterCtlr
 
 bool NiPSysModifierCtlr_IsEqual(NiPSysEmitterCtlr* self, NiPSysEmitterCtlr* other);
 
-bool NiPSysEmitterCtlr_IsEqual(NiPSysEmitterCtlr* self, NiPSysEmitterCtlr* other)
+bool NiPSysEmitterCtlr_IsEqual(NiPSysEmitterCtlr* self, NiPSysEmitterCtlr* pkObject)
 {
-	if (!NiPSysModifierCtlr_IsEqual(self, other))
+	if (!NiPSysModifierCtlr_IsEqual(self, pkObject))
 		return false;
-	if (!other->visibilityInterp && self->visibilityInterp || other->visibilityInterp && !self->visibilityInterp)
+	if (!pkObject->visibilityInterp && self->visibilityInterp || pkObject->visibilityInterp && !self->visibilityInterp)
 		return false;
-	if (other->visibilityInterp && !other->visibilityInterp->IsEqual(self->visibilityInterp))
+	if (pkObject->visibilityInterp && !pkObject->visibilityInterp->IsEqual(self->visibilityInterp))
 		return false;
 	return true;
 }
@@ -334,13 +334,13 @@ struct NiPSysEmitterCtlr
 
 void NiSingleInterpController_GuaranteeTimeRange();
 
-void NiPSysEmitterCtlr_GuaranteeTimeRange(NiPSysEmitterCtlr* apThis, float afArg1, float afArg2)
+void NiPSysEmitterCtlr_GuaranteeTimeRange(NiPSysEmitterCtlr* apThis, float fStartTime, float fEndTime)
 {
 	NiSingleInterpController_GuaranteeTimeRange();
 	NiInterpolator* p602 = apThis->m_spEmitterActiveInterpolator;
 	if (p602)
 	{
-	p602->GuaranteeTimeRange(afArg1, afArg2);
+	p602->GuaranteeTimeRange(fStartTime, fEndTime);
 	}
 }
 }   // namespace ns_NiPSysEmitterCtlr_GuaranteeTimeRange
@@ -416,11 +416,11 @@ public:
     const char* GetInterpolatorID(uint16_t index);
 };
 
-const char* NiPSysEmitterCtlr::GetInterpolatorID(uint16_t index)
+const char* NiPSysEmitterCtlr::GetInterpolatorID(uint16_t usIndex)
 {
-    if (index == 0)
+    if (usIndex == 0)
         return NiPSysEmitterCtlr_ms_pcBirthRate;
-    if (index == 1)
+    if (usIndex == 1)
         return NiPSysEmitterCtlr_ms_pcEmitterActive;
     return NULL;
 }
@@ -473,24 +473,24 @@ struct NiPSysEmitterCtlr {
     NiInterpolator* m_spEmitterActiveInterpolator;
 };
 
-void NiPSysEmitterCtlr_SetInterpolator(NiPSysEmitterCtlr* self, NiInterpolator* value, uint16_t which)
+void NiPSysEmitterCtlr_SetInterpolator(NiPSysEmitterCtlr* self, NiInterpolator* pkInterpolator, uint16_t usIndex)
 {
-    if (which == 0) {
+    if (usIndex == 0) {
         NiInterpolator* prev = self->m_spInterpolator;
-        if (prev == value)
+        if (prev == pkInterpolator)
             return;
-        if (value != 0)
-            _InterlockedIncrement(&value->m_uiRefCount);
-        self->m_spInterpolator = value;
+        if (pkInterpolator != 0)
+            _InterlockedIncrement(&pkInterpolator->m_uiRefCount);
+        self->m_spInterpolator = pkInterpolator;
         if (prev != 0 && _InterlockedDecrement(&prev->m_uiRefCount) == 0)
             prev->release();
-    } else if (which == 1) {
+    } else if (usIndex == 1) {
         NiInterpolator* prev = self->m_spEmitterActiveInterpolator;
-        if (prev == value)
+        if (prev == pkInterpolator)
             return;
-        if (value != 0)
-            _InterlockedIncrement(&value->m_uiRefCount);
-        self->m_spEmitterActiveInterpolator = value;
+        if (pkInterpolator != 0)
+            _InterlockedIncrement(&pkInterpolator->m_uiRefCount);
+        self->m_spEmitterActiveInterpolator = pkInterpolator;
         if (prev != 0 && _InterlockedDecrement(&prev->m_uiRefCount) == 0)
             prev->release();
     }
@@ -685,23 +685,23 @@ static bool HasRTTI(NiInterpolator* object, NiInterpolator* target)
     return false;
 }
 
-bool NiPSysEmitterCtlr_InterpolatorIsCorrectType(const NiPSysEmitterCtlr* unused, NiInterpolator* object, uint16_t kind)
+bool NiPSysEmitterCtlr_InterpolatorIsCorrectType(const NiPSysEmitterCtlr* unused, NiInterpolator* pkInterp, uint16_t usIndex)
 {
-    if (kind == 0) {
-        if (object == 0)
+    if (usIndex == 0) {
+        if (pkInterp == 0)
             return false;
-        if (HasRTTI(object, &NiFloatInterpolator_ms_RTTI))
+        if (HasRTTI(pkInterp, &NiFloatInterpolator_ms_RTTI))
             return true;
-        if (HasRTTI(object, &NiBlendFloatInterpolator_ms_RTTI))
+        if (HasRTTI(pkInterp, &NiBlendFloatInterpolator_ms_RTTI))
             return true;
         return false;
     }
-    if (kind == 1) {
-        if (object == 0)
+    if (usIndex == 1) {
+        if (pkInterp == 0)
             return false;
-        if (HasRTTI(object, &NiBoolInterpolator_ms_RTTI))
+        if (HasRTTI(pkInterp, &NiBoolInterpolator_ms_RTTI))
             return true;
-        if (HasRTTI(object, &NiBlendBoolInterpolator_ms_RTTI))
+        if (HasRTTI(pkInterp, &NiBlendBoolInterpolator_ms_RTTI))
             return true;
         return false;
     }
@@ -770,12 +770,12 @@ inline bool IsKindOfEmitter(const PSysModifier* a_object)
     return false;
 }
 
-bool NiPSysEmitterCtlr::InterpTargetIsCorrectType(ParticleSystemTarget* a_target)
+bool NiPSysEmitterCtlr::InterpTargetIsCorrectType(ParticleSystemTarget* pkTarget)
 {
-    if (!NiPSysModifierCtlr_InterpTargetIsCorrectType(a_target)) {
+    if (!NiPSysModifierCtlr_InterpTargetIsCorrectType(pkTarget)) {
         return false;
     }
-    for (ModifierListNode* node = a_target->modifiersHead; node; ) {
+    for (ModifierListNode* node = pkTarget->modifiersHead; node; ) {
         PSysModifier* const* element = &node->element;
         node = node->next;
         PSysModifier* modifier = *element;
@@ -1605,15 +1605,15 @@ void* MemoryManager_UpdateInitState(void*, void*, int, int);
 void* NiObject_ctor(Object2*);
 void* NiBoolData_ReplaceAnim(void*, void*, int, int);
 
-void NiBoolInterpolator::ReplaceKeys(NiBoolKey* apArg2, int apArg3, unsigned int apArg4)
+void NiBoolInterpolator::ReplaceKeys(NiBoolKey* pkKeys, int eType, unsigned int uiNumKeys)
 {
-    if (apArg4 != 0)
+    if (uiNumKeys != 0)
     {
         if (m_spBoolData == 0)
         {
             if (MemoryManager_Instance_uiinitFence != 2)
             {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence, apArg3, apArg4);
+                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence, eType, uiNumKeys);
             }
             Object2* result2 = (Object2*)(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x28, 0, 0));
             Object2* value5;
@@ -1650,7 +1650,7 @@ void NiBoolInterpolator::ReplaceKeys(NiBoolKey* apArg2, int apArg3, unsigned int
                 }
             }
         }
-        NiBoolData_ReplaceAnim(m_spBoolData, apArg2, apArg4, apArg3);
+        NiBoolData_ReplaceAnim(m_spBoolData, pkKeys, uiNumKeys, eType);
         m_uiLastIdx = 0;
         return;
     }
@@ -1703,7 +1703,7 @@ void* MemoryManager_UpdateInitState(void*, void*, int, int);
 void* NiObject_ctor(Object2*);
 void* NiFloatData_ReplaceAnim(void*, void*, int, int);
 
-void NiFloatInterpolator::ReplaceKeys(NiFloatKey* apArg2, unsigned int apArg3, int apArg4)
+void NiFloatInterpolator::ReplaceKeys(NiFloatKey* pkKeys, unsigned int apArg3, int eType)
 {
     if (apArg3 != 0)
     {
@@ -1711,7 +1711,7 @@ void NiFloatInterpolator::ReplaceKeys(NiFloatKey* apArg2, unsigned int apArg3, i
         {
             if (MemoryManager_Instance_uiinitFence != 2)
             {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence, apArg3, apArg4);
+                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence, apArg3, eType);
             }
             Object2* result2 = (Object2*)(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x28, 0, 0));
             Object2* value5;
@@ -1749,7 +1749,7 @@ void NiFloatInterpolator::ReplaceKeys(NiFloatKey* apArg2, unsigned int apArg3, i
                 }
             }
         }
-        NiFloatData_ReplaceAnim(m_spFloatData, apArg2, apArg3, apArg4);
+        NiFloatData_ReplaceAnim(m_spFloatData, pkKeys, apArg3, eType);
         m_uiLastIdx = 0;
         return;
     }

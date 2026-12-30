@@ -99,12 +99,12 @@ struct Arg1
 
 void NiParticleSystem_CopyMembers();
 
-void NiMeshParticleSystem::CopyMembers(Arg1* apArg1)
+void NiMeshParticleSystem::CopyMembers(Arg1* pkDest)
 {
 	NiParticleSystem_CopyMembers();
-	apArg1->u1a0 = u1a0;
+	pkDest->u1a0 = u1a0;
 	unsigned char u1a42 = m_bUpdateControllers;
-	apArg1->u1a4 = (unsigned char)u1a42;
+	pkDest->u1a4 = (unsigned char)u1a42;
 }
 }   // namespace ns_NiMeshParticleSystem_CopyMembers
 
@@ -174,14 +174,14 @@ extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 
 // Constructor: builds the particle data block from the arguments, attaches it and installs the mesh particle system vtable.
-NiMeshParticleSystem* NiMeshParticleSystem_ctor_ushort(NiMeshParticleSystem* system, uint16_t first, bool second, bool third, bool flag, uint32_t fourth, uint32_t fifth, bool sixth)
+NiMeshParticleSystem* NiMeshParticleSystem_ctor_ushort(NiMeshParticleSystem* system, uint16_t usMaxNumParticles, bool bHasColors, bool bHasRotations, bool bWorldSpace, uint32_t uiPoolSize, uint32_t uiNumGenerations, bool bFillPoolsOnLoad)
 {
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xe0, 0, 0);
-    NiMeshParticleSystem_ctor_ushort_Data* data = memory ? NiMeshPSysData_ctor_ushort(memory, first, second, third, fourth, fifth, sixth) : 0;
-    NiParticleSystem_ctor_NiPSysData(system, data, flag);
+    NiMeshParticleSystem_ctor_ushort_Data* data = memory ? NiMeshPSysData_ctor_ushort(memory, usMaxNumParticles, bHasColors, bHasRotations, uiPoolSize, uiNumGenerations, bFillPoolsOnLoad) : 0;
+    NiParticleSystem_ctor_NiPSysData(system, data, bWorldSpace);
     system->m_fTime = 0;
     system->m_bUpdateControllers = 1;
     system->vtable = NiMeshParticleSystem_vftable;
@@ -274,20 +274,20 @@ public:
 };
 
 // src: PC_PDB_2019 0x141c61560
-void NiMeshParticleSystem::UpdateDownwardPass(NiUpdateData& data, unsigned int)
+void NiMeshParticleSystem::UpdateDownwardPass(NiUpdateData& UpdateData, unsigned int)
 {
-    const unsigned int flags = data.m_flags;
+    const unsigned int flags = UpdateData.m_flags;
     if (static_cast<unsigned char>(flags >> 1) & 1) {
-        data.m_flags = flags | (1u << 16);
+        UpdateData.m_flags = flags | (1u << 16);
         return;
     }
 
     NiTimeController* deferred = nullptr;
-    if ((*reinterpret_cast<const unsigned char*>(&data.m_flags) & 1) != 0) {
+    if ((*reinterpret_cast<const unsigned char*>(&UpdateData.m_flags) & 1) != 0) {
         if (m_shaderProperty && m_shaderProperty->m_controllers)
-            m_shaderProperty->UpdateControllers(data);
+            m_shaderProperty->UpdateControllers(UpdateData);
         if (m_alphaProperty && m_alphaProperty->m_controllers)
-            m_alphaProperty->UpdateControllers(data);
+            m_alphaProperty->UpdateControllers(UpdateData);
 
         for (NiTimeController* controller = m_controllers; controller; controller = controller->m_next) {
             const NiRTTI* type = controller->GetRTTI();
@@ -302,19 +302,19 @@ void NiMeshParticleSystem::UpdateDownwardPass(NiUpdateData& data, unsigned int)
                 if (type)
                     continue;
             }
-            controller->Update(data);
+            controller->Update(UpdateData);
         }
 
-        UpdateWorldData(&data);
+        UpdateWorldData(&UpdateData);
         if (deferred)
-            deferred->Update(data);
+            deferred->Update(UpdateData);
     } else {
-        UpdateWorldData(&data);
+        UpdateWorldData(&UpdateData);
     }
 
     UpdateWorldBound();
-    m_lastUpdateTime = data.m_time;
-    m_lastUpdateControllers = data.m_updateControllers;
+    m_lastUpdateTime = UpdateData.m_time;
+    m_lastUpdateControllers = UpdateData.m_updateControllers;
 }
 }   // namespace ns_NiMeshParticleSystem_UpdateDownwardPass
 

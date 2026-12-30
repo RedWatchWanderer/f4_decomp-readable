@@ -83,24 +83,24 @@ private:
 };
 
 // src: PC_PDB_2019 0x141cf1450
-void BSCompoundFrustum::AddPortal(BSPortal* portal, bool)
+void BSCompoundFrustum::AddPortal(BSPortal* apPortal, bool)
 {
     if (operationCount + 2 >= static_cast<int>(operations.size))
         operations.SetSize(operations.size + 10);
     if (planeSetCount + 1 >= static_cast<int>(planeSets.size))
         planeSets.SetSize(planeSets.size + 4);
 
-    NiPoint3 vertices[4];
-    portal->GetVertices(vertices);
-    const NiPlane plane(vertices[0], vertices[1], vertices[2]);
+    NiPoint3 kpoints[4];
+    apPortal->GetVertices(kpoints);
+    const NiPlane kplane(kpoints[0], kpoints[1], kpoints[2]);
 
     operations[operationCount].code = BSCompoundFrustum_FunctionOp::Portal;
     ++operationCount;
     operations[operationCount].code = planeSetCount;
     ++operationCount;
 
-    portal->GetFrustumPlanes(cameraPosition, planeSets[planeSetCount]);
-    if (std::fabs(plane.Distance(cameraPosition)) > 5.0f)
+    apPortal->GetFrustumPlanes(cameraPosition, planeSets[planeSetCount]);
+    if (std::fabs(kplane.Distance(cameraPosition)) > 5.0f)
         planeSets[planeSetCount].SetActivePlanes(NiFrustumPlanes::AllPlanes);
     else
         planeSets[planeSetCount].SetActivePlanes(0);
@@ -120,25 +120,25 @@ struct BSOcclusionPlane{unsigned long long field0;unsigned long long field8;unsi
 struct CommandRecords{Record* data;void* field8;int capacity,field14;void BSTArray_NiFrustumPlanes_BSTArrayHeapAllocator_SetSize(int);__forceinline int GetCapacity()const{return capacity;}__forceinline Record& operator[](unsigned i){return data[i];}};
 struct CommandArray{Elem0C* data;void* field8;int capacity,field14;void BSTArray_BSCompoundFrustum_FunctionOp_BSTArrayHeapAllocator_SetSize(int);__forceinline int GetCapacity()const{return capacity;}__forceinline Elem0C& operator[](unsigned i){return data[i];}};
 struct BSCompoundFrustum{CommandRecords records;CommandArray commands;unsigned long long field30;unsigned long long field38;unsigned long long field40;unsigned long long field48;unsigned long long field50;unsigned long long field58;unsigned long long field60;unsigned long long field68;unsigned long long field70;unsigned long long field78;unsigned long long field80;unsigned long long field88;unsigned long long field90;unsigned long long field98;GeometryPoint origin;unsigned fieldac;void* fieldb0;void* fieldb8;int recordCount,commandCount;void BSCompoundFrustum_AddOcclusionPlane(BSOcclusionPlane*);};
-void BSCompoundFrustum::BSCompoundFrustum_AddOcclusionPlane(BSOcclusionPlane* polygon)
+void BSCompoundFrustum::BSCompoundFrustum_AddOcclusionPlane(BSOcclusionPlane* apPlane)
 {
-    int type = polygon->BSOcclusionPlane_GetJoinedPlaneType();
+    int type = apPlane->BSOcclusionPlane_GetJoinedPlaneType();
     BSOcclusionPlane* neighborTriangleA =
-        type == 1 ? polygon->NeighborAt(polygon->SideIndex()) : polygon->NeighborAt(polygon->EndIndex());
+        type == 1 ? apPlane->NeighborAt(apPlane->SideIndex()) : apPlane->NeighborAt(apPlane->EndIndex());
     bool kA1_1 = false;
     int side = 0;
     if (neighborTriangleA)
     {
-        GeometryPoint verticesCheck2[4];
-        Record record2_2;
-        polygon->BSOcclusionPlane_GetFrustumPlanes_NiFrustumPlanes(origin, &record2_2);
-        polygon->BSOcclusionPlane_GetVertices(verticesCheck2);
-        Ctor_NiPlane_ctor_NiPoint3_2 plane4(&verticesCheck2[0], &verticesCheck2[1], &verticesCheck2[2]);
-        side = plane4.ClassifyPoint(&origin);
-        neighborTriangleA->BSOcclusionPlane_GetFrustumPlanes_NiFrustumPlanes(origin, &record2_2);
-        neighborTriangleA->BSOcclusionPlane_GetVertices(verticesCheck2);
-        plane4 = Ctor_NiPlane_ctor_NiPoint3_2(&verticesCheck2[0], &verticesCheck2[1], &verticesCheck2[2]);
-        kA1_1 = side == plane4.ClassifyPoint(&origin);
+        GeometryPoint kPoints[4];
+        Record ktempplanes;
+        apPlane->BSOcclusionPlane_GetFrustumPlanes_NiFrustumPlanes(origin, &ktempplanes);
+        apPlane->BSOcclusionPlane_GetVertices(kPoints);
+        Ctor_NiPlane_ctor_NiPoint3_2 koccplane(&kPoints[0], &kPoints[1], &kPoints[2]);
+        side = koccplane.ClassifyPoint(&origin);
+        neighborTriangleA->BSOcclusionPlane_GetFrustumPlanes_NiFrustumPlanes(origin, &ktempplanes);
+        neighborTriangleA->BSOcclusionPlane_GetVertices(kPoints);
+        koccplane = Ctor_NiPlane_ctor_NiPoint3_2(&kPoints[0], &kPoints[1], &kPoints[2]);
+        kA1_1 = side == koccplane.ClassifyPoint(&origin);
     }
     if ((neighborTriangleA && neighborTriangleA->GetType() != 1) || !kA1_1)
     {
@@ -152,7 +152,7 @@ void BSCompoundFrustum::BSCompoundFrustum_AddOcclusionPlane(BSOcclusionPlane* po
         ++commandCount;
         commands[commandCount].a = recordCount;
         ++commandCount;
-        polygon->BSOcclusionPlane_GetFrustumPlanes_NiFrustumPlanes(origin, &records[recordCount]);
+        apPlane->BSOcclusionPlane_GetFrustumPlanes_NiFrustumPlanes(origin, &records[recordCount]);
         ++recordCount;
         return;
     }
@@ -169,7 +169,7 @@ void BSCompoundFrustum::BSCompoundFrustum_AddOcclusionPlane(BSOcclusionPlane* po
         ++commandCount;
         commands[commandCount].a = recordCount;
         ++commandCount;
-        polygon->BSOcclusionPlane_GetFrustumPlanes_NiFrustumPlanes(origin, &records[recordCount]);
+        apPlane->BSOcclusionPlane_GetFrustumPlanes_NiFrustumPlanes(origin, &records[recordCount]);
         ++recordCount;
         return;
         break;
@@ -193,9 +193,9 @@ void BSCompoundFrustum::BSCompoundFrustum_AddOcclusionPlane(BSOcclusionPlane* po
         commands[commandCount++].a = recordCount + 3;
         commands[commandCount++].a = 6;
         commands[commandCount++].a = 6;
-        polygon->BSOcclusionPlane_GetFrustumPlanes_NiFrustumPlanes(origin, &records[recordCount]);
-        polygon->BSOcclusionPlane_GetFrustumPlanes_NiFrustumPlanes(origin, &records[recordCount + 2]);
-        int index1 = polygon->neighbors[1] ? 1 : 3;
+        apPlane->BSOcclusionPlane_GetFrustumPlanes_NiFrustumPlanes(origin, &records[recordCount]);
+        apPlane->BSOcclusionPlane_GetFrustumPlanes_NiFrustumPlanes(origin, &records[recordCount + 2]);
+        int index1 = apPlane->neighbors[1] ? 1 : 3;
         int kA114_2 = 0;
         side = 1;
         if (index1 == 1)
@@ -203,7 +203,7 @@ void BSCompoundFrustum::BSCompoundFrustum_AddOcclusionPlane(BSOcclusionPlane* po
         else
             kA114_2 = side == 1 ? 3 : 5;
         records[recordCount + 2].ClearPlane(kA114_2);
-        BSOcclusionPlane* adjacent3 = polygon->neighbors[index1];
+        BSOcclusionPlane* adjacent3 = apPlane->neighbors[index1];
         adjacent3->BSOcclusionPlane_GetFrustumPlanes_NiFrustumPlanes(origin, &records[recordCount + 1]);
         adjacent3->BSOcclusionPlane_GetFrustumPlanes_NiFrustumPlanes(origin, &records[recordCount + 3]);
         if (index1 == 1)

@@ -706,9 +706,9 @@ extern "C" {
 
 int checkVersionedClasses(
     const hkDataWorld* world,
-    hkTagfileError* err,
-    const hkVersionPatchManager* patchMgr,
-    const hkClassNameRegistry* reg)
+    hkTagfileError* errorOut,
+    const hkVersionPatchManager* versionManager,
+    const hkClassNameRegistry* classReg)
 {
     hkArray<const hkDataClass*, hkContainerTempAllocator> classes;
     world->findAllClasses(classes);
@@ -716,19 +716,19 @@ int checkVersionedClasses(
     for (int i = 0; i < classes.getSize(); ++i) {
         const char* name = classes[i]->getName();
         int version = classes[i]->getVersion();
-        const hkClass* klass = reg->getClassByName(name);
+        const hkClass* klass = classReg->getClassByName(name);
         if (!klass || klass->getDescribedVersion() != version) {
-            hkUint64 key = hkVersionPatchManager_getUid(patchMgr, name, version);
-            if ((int)patchMgr->m_map.getWithDefault(key, ~0ULL) == -1) {
-                hkStringBuf buf;
+            hkUint64 key = hkVersionPatchManager_getUid(versionManager, name, version);
+            if ((int)versionManager->m_map.getWithDefault(key, ~0ULL) == -1) {
+                hkStringBuf sb;
                 if (version == 0) {
-                    buf.printf(str_Unable_to_load_class_s_version_0x0_s, name, loadVersion0FailedBoilerPlate);
+                    sb.printf(str_Unable_to_load_class_s_version_0x0_s, name, loadVersion0FailedBoilerPlate);
                 } else {
-                    buf.printf(str_Unable_to_version_data_of_class_s_versio, name, (hkInt64)version, versioningFailedBoilerPlate);
+                    sb.printf(str_Unable_to_version_data_of_class_s_versio, name, (hkInt64)version, versioningFailedBoilerPlate);
                 }
-                if (err->m_code == 0) {
-                    err->m_code = 4;
-                    err->m_message = buf.cString();
+                if (errorOut->m_code == 0) {
+                    errorOut->m_code = 4;
+                    errorOut->m_message = sb.cString();
                 }
                 return 0;
             }
@@ -797,27 +797,27 @@ extern const char versioningFailedBoilerPlate[];
 extern const hkVersionPatchManager* hkSingleton_hkVersionPatchManager_s_instance;
 extern int checkTagfileWorld(hkDataWorld* world, hkSerializeErrorDetails* err, const hkVersionPatchManager* vpm, const hkClassNameRegistry* reg);
 
-hkResult loadBinaryTagfile(hkStreamReader* sr, hkDataWorld& world, hkSerializeErrorDetails* err, const hkClassNameRegistry* reg) {
+hkResult loadBinaryTagfile(hkStreamReader* streamIn, hkDataWorld& world, hkSerializeErrorDetails* errorOut, const hkClassNameRegistry* classReg) {
     hkBinaryTagfileReader reader;
-    hkDataObject obj = reader.load(sr, world);
+    hkDataObject obj = reader.load(streamIn, world);
     if (!obj.m_impl) {
-        if (err && err->m_id == 0) {
-            err->m_id = 4;
-            err->m_defaultMessage = versioningFailedBoilerPlate;
+        if (errorOut && errorOut->m_id == 0) {
+            errorOut->m_id = 4;
+            errorOut->m_defaultMessage = versioningFailedBoilerPlate;
         }
         return HK_FAILURE;
     }
 
-    if (err && !checkTagfileWorld(&world, err, hkSingleton_hkVersionPatchManager_s_instance, reg)) {
+    if (errorOut && !checkTagfileWorld(&world, errorOut, hkSingleton_hkVersionPatchManager_s_instance, classReg)) {
         return HK_FAILURE;
     }
 
-    hkDefaultClassWrapper wrapper(reg);
+    hkDefaultClassWrapper wrapper(classReg);
     hkResult res = hkSingleton_hkVersionPatchManager_s_instance->applyPatches(world, &wrapper);
     if (res != HK_SUCCESS) {
-        if (err && err->m_id == 0) {
-            err->m_id = 4;
-            err->m_defaultMessage = versioningFailedBoilerPlate;
+        if (errorOut && errorOut->m_id == 0) {
+            errorOut->m_id = 4;
+            errorOut->m_defaultMessage = versioningFailedBoilerPlate;
         }
         return HK_FAILURE;
     }
@@ -885,26 +885,26 @@ extern const char versioningFailedBoilerPlate[];
 extern const hkVersionPatchManager* hkSingleton_hkVersionPatchManager_s_instance;
 extern int checkTagfileWorld(hkDataWorld* world, hkSerializeErrorDetails* err, const hkVersionPatchManager* vpm, const hkClassNameRegistry* reg);
 
-hkResult loadXmlTagfile(hkStreamReader* sr, hkDataWorld& world, hkSerializeErrorDetails* err, const hkClassNameRegistry* reg) {
+hkResult loadXmlTagfile(hkStreamReader* streamIn, hkDataWorld& world, hkSerializeErrorDetails* errorOut, const hkClassNameRegistry* classReg) {
     hkXmlTagfileReader reader;
-    hkDataObject obj = reader.load(sr, world);
+    hkDataObject obj = reader.load(streamIn, world);
     if (!obj.m_impl) {
-        if (err && err->m_id == 0) {
-            err->m_id = 4;
-            err->m_defaultMessage = versioningFailedBoilerPlate;
+        if (errorOut && errorOut->m_id == 0) {
+            errorOut->m_id = 4;
+            errorOut->m_defaultMessage = versioningFailedBoilerPlate;
         }
         return HK_FAILURE;
     }
 
-    if (err && !checkTagfileWorld(&world, err, hkSingleton_hkVersionPatchManager_s_instance, reg)) {
+    if (errorOut && !checkTagfileWorld(&world, errorOut, hkSingleton_hkVersionPatchManager_s_instance, classReg)) {
         return HK_FAILURE;
     }
 
-    hkDefaultClassWrapper wrapper(reg);
+    hkDefaultClassWrapper wrapper(classReg);
     if (hkSingleton_hkVersionPatchManager_s_instance->applyPatches(world, &wrapper) != HK_SUCCESS) {
-        if (err && err->m_id == 0) {
-            err->m_id = 4;
-            err->m_defaultMessage = versioningFailedBoilerPlate;
+        if (errorOut && errorOut->m_id == 0) {
+            errorOut->m_id = 4;
+            errorOut->m_defaultMessage = versioningFailedBoilerPlate;
         }
         return HK_FAILURE;
     }

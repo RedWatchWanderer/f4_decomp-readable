@@ -305,9 +305,9 @@ bool BGSListForm::Load(TESFile* apFile)
     for (CHUNK_ID eChunk = apFile->GetTESChunk(); eChunk; eChunk = apFile->GetTESChunk()) {
         switch (eChunk) {
         case CHUNK_FULL: {
-            BGSLocalizedString name;
-            name.LoadChunk(*apFile);
-            TESFullName::SetSparseFullName(this, name);
+            BGSLocalizedString temp;
+            temp.LoadChunk(*apFile);
+            TESFullName::SetSparseFullName(this, temp);
             break;
         }
         case CHUNK_OBND:
@@ -340,9 +340,9 @@ bool BGSListForm::Load(TESFile* apFile)
             Unk168(apFile);
             break;
         case CHUNK_LNAM: {
-            uint32_t uiFormID = 0;
-            apFile->GetChunkData(&uiFormID, 4);
-            ArrayOfForms.Add(reinterpret_cast<TESForm*>(static_cast<uintptr_t>(uiFormID)));
+            uint32_t itempint = 0;
+            apFile->GetChunkData(&itempint, 4);
+            ArrayOfForms.Add(reinterpret_cast<TESForm*>(static_cast<uintptr_t>(itempint)));
             break;
         }
         }

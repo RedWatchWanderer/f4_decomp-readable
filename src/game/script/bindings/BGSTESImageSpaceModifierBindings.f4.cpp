@@ -47,14 +47,14 @@ struct ScriptNativeFunction2 : ScriptNativeFunctionBase
 	ScriptNativeFunction2* BSScript_NativeFunction2_ctor_TESImageSpaceModifier(const char* a_name, const char* a_objectName, void* a_callback, ScriptVirtualMachine** a_vm);
 };
 
-ScriptNativeFunction2* ScriptNativeFunction2::BSScript_NativeFunction2_ctor_TESImageSpaceModifier(const char* a_name, const char* a_objectName, void* a_callback, ScriptVirtualMachine** a_vm)
+ScriptNativeFunction2* ScriptNativeFunction2::BSScript_NativeFunction2_ctor_TESImageSpaceModifier(const char* asName, const char* asObjName, void* apStub, ScriptVirtualMachine** apVM)
 {
-	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(a_name, a_objectName, false, 2);
-	m_callback = a_callback;
+	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(asName, asObjName, false, 2);
+	m_callback = apStub;
 	m_vtable = &BSScript_NativeFunction2_vftable_TESImageSpaceModifier;
 	ScriptStateScope stateScope;
 	m_returnType = RawParameterType(0, false);
-	m_parameters[0].m_type = ObjectParameterType(*a_vm, 0x5d);
+	m_parameters[0].m_type = ObjectParameterType(*apVM, 0x5d);
 	m_parameters[1].m_type = RawParameterType(4, false);
 	stateScope.Restore();
 	return this;

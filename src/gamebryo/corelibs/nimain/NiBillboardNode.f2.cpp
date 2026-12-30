@@ -154,28 +154,28 @@ struct NiBillboardNode {
                      NiPoint3 &direction, NiPoint3 &up, NiPoint3 &right) const;
 };
 
-bool NiBillboardNode::RotateToCenter(const NiCamera &camera,
-                                    const NiPoint3 &position,
-                                    NiPoint3 &direction, NiPoint3 &up,
-                                    NiPoint3 &right) const {
-  NiPoint3 line = camera.m_kWorld_m_Translate - position;
-  if (line.squaredLength() < 0.001f)
+bool NiBillboardNode::RotateToCenter(const NiCamera &pkCamera,
+                                    const NiPoint3 &kWorldTranslate,
+                                    NiPoint3 &kCamD, NiPoint3 &kCamU,
+                                    NiPoint3 &kCamR) const {
+  NiPoint3 kAt = pkCamera.m_kWorld_m_Translate - kWorldTranslate;
+  if (kAt.squaredLength() < 0.001f)
     return false;
-  line.normalize();
-  const NiPoint3 facing = line;
-  direction = camera.getAxis(0) * -1.0f;
-  up = camera.getAxis(1);
-  right = camera.getAxis(2);
-  float cosine = line.dot(direction);
+  kAt.normalize();
+  const NiPoint3 facing = kAt;
+  kCamD = pkCamera.getAxis(0) * -1.0f;
+  kCamU = pkCamera.getAxis(1);
+  kCamR = pkCamera.getAxis(2);
+  float cosine = kAt.dot(kCamD);
   if (cosine < 0.999999f) {
     float angle =
         cosine > -1.0f ? (cosine < 1.0f ? acosf(cosine) : 0.0f) : 3.14159265f;
-    NiPoint3 axis = line.UnitCross(direction);
-    NiMatrix3 rotation;
-    rotation.MakeRotation(angle, axis.x, axis.y, axis.z);
-    direction = facing;
-    up = rotation.transform(up);
-    right = rotation.transform(right);
+    NiPoint3 kAxis = kAt.UnitCross(kCamD);
+    NiMatrix3 kRot;
+    kRot.MakeRotation(angle, kAxis.x, kAxis.y, kAxis.z);
+    kCamD = facing;
+    kCamU = kRot.transform(kCamU);
+    kCamR = kRot.transform(kCamR);
   }
   return true;
 }

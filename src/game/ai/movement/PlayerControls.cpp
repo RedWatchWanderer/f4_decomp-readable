@@ -59,9 +59,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool PlayerControls_lambda_3917b636_operator_call(HandleOwner* owner, void** handle)
+bool PlayerControls_lambda_3917b636_operator_call(HandleOwner* owner, void** aHandle)
 {
-    void* entry = *handle;
+    void* entry = *aHandle;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_NiNode((char*)BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, entry, owner->key);
@@ -77,10 +77,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool PlayerControls_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool PlayerControls_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -124,9 +124,9 @@ Owner* SpellAttack_QEventSource(Object* object);
 void BSTEventSource_SpellAttack_Event_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void SpellAttack_RegisterSink(Object* object)
+void SpellAttack_RegisterSink(Object* apSink)
 {
-    BSTEventSource_SpellAttack_Event_RegisterSink(SpellAttack_QEventSource(object), object);
+    BSTEventSource_SpellAttack_Event_RegisterSink(SpellAttack_QEventSource(apSink), apSink);
 }
 }   // namespace ns_SpellAttack_RegisterSink
 
@@ -138,9 +138,9 @@ Owner* SpellAttack_QEventSource(Object* object);
 void BSTEventSource_SpellAttack_Event_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void SpellAttack_UnregisterSink(Object* object)
+void SpellAttack_UnregisterSink(Object* apSink)
 {
-    BSTEventSource_SpellAttack_Event_UnregisterSink(SpellAttack_QEventSource(object), object);
+    BSTEventSource_SpellAttack_Event_UnregisterSink(SpellAttack_QEventSource(apSink), apSink);
 }
 }   // namespace ns_SpellAttack_UnregisterSink
 
@@ -440,9 +440,9 @@ uint32_t PlayerControls_ProcessEvent_TESFurnitureEvent(uint64_t self, uint64_t a
 namespace ns_PlayerControls_ProcessEvent_UserEventEnabledEvent {
 extern "C" void PlayerControls_DoAction(void* self, int a, int b);
 
-extern "C" int PlayerControls_ProcessEvent_UserEventEnabledEvent(void* self, uint8_t* flags)
+extern "C" int PlayerControls_ProcessEvent_UserEventEnabledEvent(void* self, uint8_t* arEvent)
 {
-    if ((flags[4] & 1) != 0 && (flags[0] & 1) == 0) {
+    if ((arEvent[4] & 1) != 0 && (arEvent[0] & 1) == 0) {
         PlayerControls_DoAction(reinterpret_cast<uint8_t*>(self) - 0x28, 0x37, 2);
         *(reinterpret_cast<uint8_t*>(self) + 0x60) = 0;
     }
@@ -504,9 +504,9 @@ struct PlayerControls {
 
 // src: modding community (BSTEventSink::ProcessEvent, slot 1) and RTTI (PlayerControls). Under the handlers' read
 // lock, sets every input handler's flag at +0x18 from the event; continues the event (0).
-int ProcessEvent(PlayerControls* controls, const QuickContainerStateEvent& event, void* source)
+int ProcessEvent(PlayerControls* controls, const QuickContainerStateEvent& arEvent, void* source)
 {
-    bool enable = event.OptionalValue_hasValue;
+    bool enable = arEvent.OptionalValue_hasValue;
     BSAutoReadLock locker(&nsPlayerControls_HeldStateHandlerArrayLock);
     ControlsInputHandlerView** it = controls->Data_PrevLookVec_y == 0 ? 0 : controls->handlers;
     ControlsInputHandlerView** end = controls->Data_PrevLookVec_y == 0 ? 0 : controls->handlers + controls->Data_PrevLookVec_y;
@@ -571,19 +571,19 @@ public:
     void ClearLerpGraph(LERP_GRAPH aGraph);
 };
 
-void PlayerControls::ClearLerpGraph(LERP_GRAPH aGraph) {
-    if ((uint32_t)aGraph > 2) {
-        aGraph = LERP_GRAPH_0;
+void PlayerControls::ClearLerpGraph(LERP_GRAPH aeGraphID) {
+    if ((uint32_t)aeGraphID > 2) {
+        aeGraphID = LERP_GRAPH_0;
     }
 
-    m_graphCounts[aGraph] = 1;
-    Point* pts = m_graphs[aGraph].m_points;
+    m_graphCounts[aeGraphID] = 1;
+    Point* pts = m_graphs[aeGraphID].m_points;
     for (int i = 1; i < 10; ++i) {
         pts[i].raw = 0x7f7fffff7f7fffffULL;
     }
     pts[0].raw = 0;
-    pts[m_graphCounts[aGraph]].x = 1.0f;
-    pts[m_graphCounts[aGraph]].y = 1.0f;
+    pts[m_graphCounts[aeGraphID]].x = 1.0f;
+    pts[m_graphCounts[aeGraphID]].y = 1.0f;
 }
 }   // namespace ns_PlayerControls_ClearLerpGraph
 
@@ -825,10 +825,10 @@ struct PlayerControls
     void SetCameraAutoRotation(float afArg1, float afArg2);
 };
 
-void PlayerControls::SetCameraAutoRotation(float afArg1, float afArg2)
+void PlayerControls::SetCameraAutoRotation(float aDirectionX, float aDirectionY)
 {
-	CameraAutoRotationX = afArg1;
-	CameraAutoRotationY = afArg2;
+	CameraAutoRotationX = aDirectionX;
+	CameraAutoRotationY = aDirectionY;
 }
 }   // namespace ns_PlayerControls_SetCameraAutoRotation
 
@@ -998,11 +998,11 @@ public:
     }
 };
 
-void PlayerControls::RegisterActor(uint32_t const& id)
+void PlayerControls::RegisterActor(uint32_t const& arHandle)
 {
     LockScope scope;
     scope.Enter(lock);
-    ActionInterestedActorA.Append(id);
+    ActionInterestedActorA.Append(arHandle);
     scope.Leave();
 }
 }   // namespace ns_PlayerControls_RegisterActor
@@ -1340,22 +1340,22 @@ struct PlayerControls {
 };
 
 // src: reasoned from PlayerControls graph layout and control setting names
-void PlayerControls::LoadControlGraph(int which) {
-    if (static_cast<unsigned>(which) > 2) which = 0;
-    ResetControlGraph(which);
-    ControlGraph& points = graphPoints[which];
-    FormatTextBuffer(pcsettingNameA, 512, "iNum%sGraphSettings:Controls", LerpGraphConfigNameA[which]);
+void PlayerControls::LoadControlGraph(int aeGraphID) {
+    if (static_cast<unsigned>(aeGraphID) > 2) aeGraphID = 0;
+    ResetControlGraph(aeGraphID);
+    ControlGraph& points = graphPoints[aeGraphID];
+    FormatTextBuffer(pcsettingNameA, 512, "iNum%sGraphSettings:Controls", LerpGraphConfigNameA[aeGraphID]);
     SettingT_INISettingCollection_InitCollection();
     Setting* count = SettingT_INISettingCollection_pCollection->settings.find(pcsettingNameA);
-    if (count) topGraphPoint[which] = count->value.i + 1;
+    if (count) topGraphPoint[aeGraphID] = count->value.i + 1;
     points.x(0) = points.y(0) = 0.0f;
-    points.x(topGraphPoint[which]) = 1.0f;
-    points.y(topGraphPoint[which]) = 1.0f;
-    for (unsigned i = 1; i < topGraphPoint[which]; ++i) {
-        FormatTextBuffer(pcsettingNameA, 512, "f%sGraphX%u:Controls", LerpGraphConfigNameA[which], i);
+    points.x(topGraphPoint[aeGraphID]) = 1.0f;
+    points.y(topGraphPoint[aeGraphID]) = 1.0f;
+    for (unsigned i = 1; i < topGraphPoint[aeGraphID]; ++i) {
+        FormatTextBuffer(pcsettingNameA, 512, "f%sGraphX%u:Controls", LerpGraphConfigNameA[aeGraphID], i);
         Setting* x = INISettingCollection::GetSingleton()->settings.find(pcsettingNameA);
         if (x) points.x(i) = x->value.f;
-        FormatTextBuffer(pcsettingNameA, 512, "f%sGraphY%u:Controls", LerpGraphConfigNameA[which], i);
+        FormatTextBuffer(pcsettingNameA, 512, "f%sGraphY%u:Controls", LerpGraphConfigNameA[aeGraphID], i);
         Setting* y = INISettingCollection::GetSingleton()->settings.find(pcsettingNameA);
         if (y) points.y(i) = y->value.f;
     }
@@ -1690,13 +1690,13 @@ struct PlayerControls_lambda_165fdcca_operator_call_Struct {
     uint32_t unk18;
 };
 
-extern "C" int PlayerControls_lambda_165fdcca_operator_call(void* self, PlayerControls_lambda_165fdcca_operator_call_Struct* param)
+extern "C" int PlayerControls_lambda_165fdcca_operator_call(void* self, PlayerControls_lambda_165fdcca_operator_call_Struct* arWeapon)
 {
-    void* ptr = reinterpret_cast<void*>(param->unk00);
+    void* ptr = reinterpret_cast<void*>(arWeapon->unk00);
     if (ptr != nullptr) {
         uint8_t v = *(reinterpret_cast<uint8_t*>(ptr) + 0x2CF);
         if (static_cast<uint8_t>(v - 0xA) <= 1) {
-            if (Actor_IsAttacking(pPlayer_2, param->unk18)) {
+            if (Actor_IsAttacking(pPlayer_2, arWeapon->unk18)) {
                 return 0;
             }
         }
@@ -1716,13 +1716,13 @@ struct EquippedWeapon {
     uint32_t EquipIndex;
 };
 
-extern "C" int PlayerControls_lambda_165fdcca_helper_func_cdecl(EquippedWeapon* self)
+extern "C" int PlayerControls_lambda_165fdcca_helper_func_cdecl(EquippedWeapon* arWeapon)
 {
-    void* p = self->Item_pObject;
+    void* p = arWeapon->Item_pObject;
     if (p != nullptr) {
         uint8_t v = *(static_cast<uint8_t*>(p) + 0x2cf);
         if (v == 0xa || v == 0xb) {
-            if (Actor_IsAttacking(pPlayer_2, self->EquipIndex)) {
+            if (Actor_IsAttacking(pPlayer_2, arWeapon->EquipIndex)) {
                 return 0;
             }
         }
@@ -1736,10 +1736,10 @@ namespace ns_PlayerControls_lambda_18a6df62_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool PlayerControls_lambda_18a6df62_operator_call(unsigned int* apValue, void** appObject)
+bool PlayerControls_lambda_18a6df62_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_PlayerControls_lambda_18a6df62_operator_call
@@ -1749,10 +1749,10 @@ namespace ns_PlayerControls_lambda_97775867_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool PlayerControls_lambda_97775867_operator_call(unsigned int* apValue, void** appObject)
+bool PlayerControls_lambda_97775867_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_PlayerControls_lambda_97775867_operator_call
@@ -1773,10 +1773,10 @@ namespace ns_PlayerControls_lambda_1880f90e_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
-bool PlayerControls_lambda_1880f90e_operator_call(unsigned int* apValue, void** appObject)
+bool PlayerControls_lambda_1880f90e_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_PlayerControls_lambda_1880f90e_operator_call
@@ -1786,10 +1786,10 @@ namespace ns_PlayerControls_lambda_402ffcb5_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_Streamer_RescheduleEntry_BSShaderData(void* apList, void* apObject, unsigned int auiValue);
 
-bool PlayerControls_lambda_402ffcb5_operator_call(unsigned int* apValue, void** appObject)
+bool PlayerControls_lambda_402ffcb5_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSShaderData(BSTSingletonSDMBase_pinstanceS_BSMaterialDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSShaderData(BSTSingletonSDMBase_pinstanceS_BSMaterialDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_PlayerControls_lambda_402ffcb5_operator_call
@@ -1800,9 +1800,9 @@ namespace ns_PlayerControls_lambda_ec10ff87_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool PlayerControls_lambda_ec10ff87_operator_call(void*, void** handle)
+bool PlayerControls_lambda_ec10ff87_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_PlayerControls_lambda_ec10ff87_operator_call
@@ -1812,9 +1812,9 @@ namespace ns_PlayerControls_lambda_ec10ff87_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
-bool PlayerControls_lambda_ec10ff87_helper_func_cdecl(void* entry)
+bool PlayerControls_lambda_ec10ff87_helper_func_cdecl(void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_PlayerControls_lambda_ec10ff87_helper_func_cdecl
@@ -1832,10 +1832,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool PlayerControls_lambda_397c4bca_operator_call(void* context, Entry** item)
+bool PlayerControls_lambda_397c4bca_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -1853,10 +1853,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool PlayerControls_lambda_397c4bca_helper_func_cdecl(ManagedObject* const& object)
+bool PlayerControls_lambda_397c4bca_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -1873,10 +1873,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool PlayerControls_lambda_9e891d3c_operator_call(void* context, ManagedObject* const& object)
+bool PlayerControls_lambda_9e891d3c_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1893,10 +1893,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool PlayerControls_lambda_9e891d3c_helper_func_cdecl(ManagedObject* const& object)
+bool PlayerControls_lambda_9e891d3c_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1912,9 +1912,9 @@ namespace ns_PlayerControls_lambda_03ef0bf6_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool PlayerControls_lambda_03ef0bf6_operator_call(void*, void** handle)
+bool PlayerControls_lambda_03ef0bf6_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
     return true;
 }
 }   // namespace ns_PlayerControls_lambda_03ef0bf6_operator_call
@@ -1924,9 +1924,9 @@ namespace ns_PlayerControls_lambda_03ef0bf6_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* owner, void* entry);
 
-bool PlayerControls_lambda_03ef0bf6_helper_func_cdecl(void* entry)
+bool PlayerControls_lambda_03ef0bf6_helper_func_cdecl(void* aHandle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, entry);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
     return true;
 }
 }   // namespace ns_PlayerControls_lambda_03ef0bf6_helper_func_cdecl
@@ -1937,9 +1937,9 @@ namespace ns_PlayerControls_lambda_30167f07_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 extern void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* database, void** handle);
 
-bool PlayerControls_lambda_30167f07_operator_call(void*, void** handle)
+bool PlayerControls_lambda_30167f07_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, handle);
+    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, aHandle);
     return true;
 }
 }   // namespace ns_PlayerControls_lambda_30167f07_operator_call
@@ -1949,9 +1949,9 @@ namespace ns_PlayerControls_lambda_30167f07_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* owner, void* entry);
 
-bool PlayerControls_lambda_30167f07_helper_func_cdecl(void* entry)
+bool PlayerControls_lambda_30167f07_helper_func_cdecl(void* aHandle)
 {
-    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, entry);
+    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, aHandle);
     return true;
 }
 }   // namespace ns_PlayerControls_lambda_30167f07_helper_func_cdecl
@@ -1969,10 +1969,10 @@ struct TypeMatcher {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int PlayerControls_lambda_bc01fd13_operator_call(TypeMatcher* matcher, Form** slot)
+int PlayerControls_lambda_bc01fd13_operator_call(TypeMatcher* matcher, Form** arEquippedItem)
 {
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, slot);
+    if ((*arEquippedItem)->formType == *matcher->type)
+        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
     return 1;
 }
 }   // namespace ns_PlayerControls_lambda_bc01fd13_operator_call
@@ -2038,9 +2038,9 @@ struct Functor
     }
 };
 
-uint32_t PlayerControls_lambda_bb56411c_operator_call(Functor* self, Form** form)
+uint32_t PlayerControls_lambda_bb56411c_operator_call(Functor* self, Form** arEquippedItem)
 {
-    return (*self)(form);
+    return (*self)(arEquippedItem);
 }
 }   // namespace ns_PlayerControls_lambda_bb56411c_operator_call
 
@@ -2228,11 +2228,11 @@ public:
 };
 
 // Deletes the owned object, if any, and clears the owning pointer.
-void DeleteAndClear_MeleeThrowHandler(OwnedObject** owner)
+void DeleteAndClear_MeleeThrowHandler(OwnedObject** arpThing)
 {
-    if (*owner)
-        delete *owner;
-    *owner = 0;
+    if (*arpThing)
+        delete *arpThing;
+    *arpThing = 0;
 }
 }   // namespace ns_DeleteAndClear_MeleeThrowHandler
 
@@ -2412,11 +2412,11 @@ struct PointerArray {
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_BSTEventSink_SpellAttack_Event(PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_SpellAttack_Event(PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (array->elements[i] == item) {
+    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
+        if (arArray->elements[i] == arValue) {
             index = i;
         }
     }
@@ -2490,11 +2490,11 @@ struct PointerArray {
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_PlayerInputHandler_BSTArrayHeapAllocator_PlayerInputHandler(PointerArray* array, void* const& item)
+int32_t Find_PlayerInputHandler_BSTArrayHeapAllocator_PlayerInputHandler(PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (array->elements[i] == item) {
+    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
+        if (arArray->elements[i] == arValue) {
             index = i;
         }
     }
@@ -2631,12 +2631,12 @@ struct ItemArray
     BSTArrayBase base;
 };
 
-uint32_t ItemArray::BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_ba930967(TypeFilter& filter)
+uint32_t ItemArray::BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_ba930967(TypeFilter& functor)
 {
     uint32_t result = 1;
     for (Item& item : *this)
     {
-        result = filter(item);
+        result = functor(item);
         if (result != 1)
             break;
     }
@@ -2743,7 +2743,7 @@ void* AIProcess_GetEquippedItemArray(void* object);
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 uint32_t BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_1e2adfbd(void* object, PointerPair* pair);
 
-uint32_t AIProcess_ForEachEquippedItem_lambda_e75f3b23(void* object, FlagValue flag, void* input)
+uint32_t AIProcess_ForEachEquippedItem_lambda_e75f3b23(void* object, FlagValue aeFormType, void* arFunctor)
 {
     BSSpinLock* lock = AIProcess_GetEquippedItemArrayLock(object);
     if (lock) {
@@ -2752,7 +2752,7 @@ uint32_t AIProcess_ForEachEquippedItem_lambda_e75f3b23(void* object, FlagValue f
     uint32_t result;
     void* target = AIProcess_GetEquippedItemArray(object);
     if (target) {
-        PointerPair pair = { &flag, input };
+        PointerPair pair = { &aeFormType, arFunctor };
         result = BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_1e2adfbd(target, &pair);
     } else {
         result = 1;
@@ -2846,11 +2846,11 @@ struct BSTEventSinkSpellAttack_EventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray(BSTEventSinkSpellAttack_EventPtrArray& array, BSTEventSinkSpellAttack_Event*& key, BSTEventSinkSpellAttack_EventEqualFunctor& equal)
+bool IsInArray(BSTEventSinkSpellAttack_EventPtrArray& arArray, BSTEventSinkSpellAttack_Event*& arValue, BSTEventSinkSpellAttack_EventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkSpellAttack_Event**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkSpellAttack_Event**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -2868,11 +2868,11 @@ struct BSTEventSinkSpellAttack_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBa
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray(BSTEventSinkSpellAttack_EventPtrArray& array, BSTEventSinkSpellAttack_Event*& key)
+bool IsInArray(BSTEventSinkSpellAttack_EventPtrArray& arArray, BSTEventSinkSpellAttack_Event*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkSpellAttack_Event**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkSpellAttack_Event**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -2898,11 +2898,11 @@ Owner* BSTGlobalEvent_EventSource_MeleeAttackJustReleasedEvent_ctor(Pool* pool, 
 void BSTEventSource_MeleeAttackJustReleasedEvent_Notify(Part* part, Item* item);
 
 // Creates the global on first use, then hands it the item.
-void BSTGlobalEvent_Notify_MeleeAttackJustReleasedEvent(Item* item)
+void BSTGlobalEvent_Notify_MeleeAttackJustReleasedEvent(Item* arEvent)
 {
     if (!BSTSingletonSDMBase_pinstanceS_MeleeAttackJustReleasedEvent)
         BSTSingletonSDMBase_pinstanceS_MeleeAttackJustReleasedEvent = BSTGlobalEvent_EventSource_MeleeAttackJustReleasedEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_MeleeAttackJustReleasedEvent, &BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->part);
-    BSTEventSource_MeleeAttackJustReleasedEvent_Notify(&BSTSingletonSDMBase_pinstanceS_MeleeAttackJustReleasedEvent->part, item);
+    BSTEventSource_MeleeAttackJustReleasedEvent_Notify(&BSTSingletonSDMBase_pinstanceS_MeleeAttackJustReleasedEvent->part, arEvent);
 }
 }   // namespace ns_BSTGlobalEvent_Notify_MeleeAttackJustReleasedEvent
 
@@ -3028,8 +3028,8 @@ public:
     bool b78;
 };
 
-AttackBlockHandler::AttackBlockHandler(void* o)
-    : enabled(true), owner(o), flag18(false), b20(false), b21(false), ptr28(0), name(o),
+AttackBlockHandler::AttackBlockHandler(void* arData)
+    : enabled(true), owner(arData), flag18(false), b20(false), b21(false), ptr28(0), name(arData),
       ptr38(0), ptr40(0), ptr48(0), i50(0), ptr58(0), i60(0), fRightAttackLastHeldSeconds(-1.0f), ptr68(0), ptr70(0), b78(false)
 {
 }
@@ -3102,10 +3102,10 @@ struct PlayerInputHandler
 
 extern void* PlayerInputHandler_vftable[];
 
-PlayerInputHandler* PlayerInputHandler_ctor(PlayerInputHandler* apThis, unsigned __int64 auiArg1)
+PlayerInputHandler* PlayerInputHandler_ctor(PlayerInputHandler* apThis, unsigned __int64 arData)
 {
 	apThis->InputEventHandlingEnabled = 1;
-	apThis->rData = auiArg1;
+	apThis->rData = arData;
 	apThis->pVtable = PlayerInputHandler_vftable;
 	apThis->InQuickContainer = 0;
 	return apThis;
@@ -3129,10 +3129,10 @@ struct ReadyWeaponHandler
 
 extern void* ReadyWeaponHandler_vftable[];
 
-ReadyWeaponHandler* ReadyWeaponHandler_ctor(ReadyWeaponHandler* apThis, unsigned __int64 auiArg1)
+ReadyWeaponHandler* ReadyWeaponHandler_ctor(ReadyWeaponHandler* apThis, unsigned __int64 arData)
 {
 	apThis->InputEventHandlingEnabled = 1;
-	apThis->rData = auiArg1;
+	apThis->rData = arData;
 	apThis->pVtable = ReadyWeaponHandler_vftable;
 	apThis->InQuickContainer = 0;
 	apThis->bActionTaken = 0;
@@ -3169,7 +3169,7 @@ public:
     bool     extra;     // 0x28
 };
 
-RunHandler::RunHandler(PlayerControlsData* d) : PlayerInputHandler(d), active(false), countLow(0), countHigh(0), extra(false)
+RunHandler::RunHandler(PlayerControlsData* arData) : PlayerInputHandler(arData), active(false), countLow(0), countHigh(0), extra(false)
 {
 }
 }   // namespace ns_RunHandler_ctor
@@ -3189,10 +3189,10 @@ struct SneakHandler
 
 extern void* SneakHandler_vftable[];
 
-SneakHandler* SneakHandler_ctor(SneakHandler* apThis, unsigned __int64 auiArg1)
+SneakHandler* SneakHandler_ctor(SneakHandler* apThis, unsigned __int64 arData)
 {
 	apThis->InputEventHandlingEnabled = 1;
-	apThis->rData = auiArg1;
+	apThis->rData = arData;
 	apThis->pVtable = SneakHandler_vftable;
 	apThis->InQuickContainer = 0;
 	return apThis;
@@ -3226,7 +3226,7 @@ public:
     uint8_t  countHigh; // 0x21
 };
 
-SprintHandler::SprintHandler(PlayerControlsData* d) : PlayerInputHandler(d), active(false), countLow(0), countHigh(0)
+SprintHandler::SprintHandler(PlayerControlsData* arData) : PlayerInputHandler(arData), active(false), countLow(0), countHigh(0)
 {
 }
 }   // namespace ns_SprintHandler_ctor
@@ -3270,7 +3270,7 @@ struct TogglePOVHandler : public PlayerInputHandler
     bool a30; bool b31;                   // 0x30
 };
 
-TogglePOVHandler::TogglePOVHandler(PlayerControlsData& data) : PlayerInputHandler(data), a20(false), b21(false), a30(false), b31(false)
+TogglePOVHandler::TogglePOVHandler(PlayerControlsData& arData) : PlayerInputHandler(arData), a20(false), b21(false), a30(false), b31(false)
 {
 }
 }   // namespace ns_TogglePOVHandler_ctor
@@ -3290,10 +3290,10 @@ struct ToggleRunHandler
 
 extern void* ToggleRunHandler_vftable[];
 
-ToggleRunHandler* ToggleRunHandler_ctor(ToggleRunHandler* apThis, unsigned __int64 auiArg1)
+ToggleRunHandler* ToggleRunHandler_ctor(ToggleRunHandler* apThis, unsigned __int64 arData)
 {
 	apThis->InputEventHandlingEnabled = 1;
-	apThis->rData = auiArg1;
+	apThis->rData = arData;
 	apThis->pVtable = ToggleRunHandler_vftable;
 	apThis->InQuickContainer = 0;
 	return apThis;
@@ -4229,12 +4229,12 @@ struct BSTEventSinkAnimationDataCleanupEventPtrArray : BSTArrayHeapAllocator, BS
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkAnimationDataCleanupEventPtrArray::BSTArray_BSTEventSink_SpellAttack_Event_BSTArrayHeapAllocator_Add(BSTEventSinkAnimationDataCleanupEvent* const& item)
+uint32_t BSTEventSinkAnimationDataCleanupEventPtrArray::BSTArray_BSTEventSink_SpellAttack_Event_BSTArrayHeapAllocator_Add(BSTEventSinkAnimationDataCleanupEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkAnimationDataCleanupEvent*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkAnimationDataCleanupEvent**>(data)[index]) BSTEventSinkAnimationDataCleanupEvent*(item);
+        new (&static_cast<BSTEventSinkAnimationDataCleanupEvent**>(data)[index]) BSTEventSinkAnimationDataCleanupEvent*(aValue);
     }
     return index;
 }
@@ -4271,12 +4271,12 @@ struct PlayerInputHandlerPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t PlayerInputHandlerPtrArray::Add(PlayerInputHandler* const& item)
+uint32_t PlayerInputHandlerPtrArray::Add(PlayerInputHandler* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(PlayerInputHandler*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<PlayerInputHandler**>(data)[index]) PlayerInputHandler*(item);
+        new (&static_cast<PlayerInputHandler**>(data)[index]) PlayerInputHandler*(aValue);
     }
     return index;
 }
@@ -4471,10 +4471,10 @@ struct BSTEventSinkSpellAttack_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBa
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkSpellAttack_EventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkSpellAttack_EventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -4492,10 +4492,10 @@ struct HeldStateHandlerPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void HeldStateHandlerPtrArray::Clear(bool freeMemory)
+void HeldStateHandlerPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -4513,10 +4513,10 @@ struct PlayerInputHandlerPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void PlayerInputHandlerPtrArray::Clear(bool freeMemory)
+void PlayerInputHandlerPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -4618,19 +4618,19 @@ void SendHUDMessage_ShowHUDMessage(void* sound, void* arg1, bool arg2, bool arg3
 
 // Runs one of two handlers depending on the looked-up reference's state; when the check fails,
 // plays a notification instead if the setting asks for it.
-void ActivateHandler_HandleEvent(ActivateHandler* menu, void* arg)
+void ActivateHandler_HandleEvent(ActivateHandler* menu, void* apEvent)
 {
     if (BSInputEnableManager_OtherEventEnabled(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, 2)) {
         uint32_t handle;
         uint32_t* playerHandle = ViewCasterBase_QActivatePickRef(BSTSingletonSDMBase_pinstanceS_ViewCaster, &handle);
-        TESObjectREFR* found = 0;
-        BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(playerHandle, &found);
-        TESObjectREFR* ref = found;
+        TESObjectREFR* sppickRef = 0;
+        BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(playerHandle, &sppickRef);
+        TESObjectREFR* ref = sppickRef;
         bool useAlternate = ref && ref->vtbl->Check188(ref) && !TESObjectREFR_IsFurniture(ref);
         if (!menu->bProcessingLoopingActivate && !useAlternate)
-            ActivateHandler_HandleNormalActivate(menu, arg);
+            ActivateHandler_HandleNormalActivate(menu, apEvent);
         else
-            ActivateHandler_HandleLoopingActivate(menu, arg);
+            ActivateHandler_HandleLoopingActivate(menu, apEvent);
         if (ref)
             ref->handleRef.DecRefHandle();
     } else if (pPlayer_2->flagsCF2 & 4) {
@@ -4703,17 +4703,17 @@ public:
     PlayerControlsData* data;   // 10
 };
 
-void LookHandler::HandleEvent(MouseMoveEvent* a_event)
+void LookHandler::HandleEvent(MouseMoveEvent* apEvent)
 {
-    if (BSTSingletonSDMBase_pinstanceS_MenuTopicManager->active && (static_cast<float>(a_event->iMouseInputX) > 0.05f || static_cast<float>(a_event->iMouseInputY) > 0.05f) && pPlayer_2->PlayerCharacter_QUpdatingDialogueRotation() &&
+    if (BSTSingletonSDMBase_pinstanceS_MenuTopicManager->active && (static_cast<float>(apEvent->iMouseInputX) > 0.05f || static_cast<float>(apEvent->iMouseInputY) > 0.05f) && pPlayer_2->PlayerCharacter_QUpdatingDialogueRotation() &&
         BSTSingletonSDMBase_pinstanceS_MenuTopicManager->MenuTopicManager_StopRotation()) {
         pPlayer_2->PlayerCharacter_StopRotation();
     }
     if (!pPlayer_2->PlayerCharacter_QUpdatingDialogueRotation()) {
-        data->LookInputVec_x = static_cast<float>(a_event->iMouseInputX);
-        data->LookInputVec_y = -static_cast<float>(a_event->iMouseInputY);
+        data->LookInputVec_x = static_cast<float>(apEvent->iMouseInputX);
+        data->LookInputVec_y = -static_cast<float>(apEvent->iMouseInputY);
     }
-    a_event->eHandled = 1;
+    apEvent->eHandled = 1;
 }
 }   // namespace ns_LookHandler_HandleEvent_MouseMoveEvent
 
@@ -4924,9 +4924,9 @@ struct BSTEventSinkSpellAttack_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBa
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkSpellAttack_EventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkSpellAttack_EventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkSpellAttack_Event*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkSpellAttack_Event*));
 }
 }   // namespace ns_BSTArray_BSTEventSink_SpellAttack_Event_BSTArrayHeapAllocator_MoveItems
 
@@ -4940,9 +4940,9 @@ struct HeldStateHandlerPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void HeldStateHandlerPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void HeldStateHandlerPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(HeldStateHandler*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(HeldStateHandler*));
 }
 }   // namespace ns_BSTArray_HeldStateHandler_BSTArrayHeapAllocator_MoveItems
 
@@ -4956,9 +4956,9 @@ struct PlayerInputHandlerPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void PlayerInputHandlerPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void PlayerInputHandlerPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(PlayerInputHandler*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(PlayerInputHandler*));
 }
 }   // namespace ns_BSTArray_PlayerInputHandler_BSTArrayHeapAllocator_MoveItems
 
@@ -5072,7 +5072,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_SpellAttack_Event_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_SpellAttack_Event_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -5086,7 +5086,7 @@ void Unknown::BSTEventSource_SpellAttack_Event_Notify(const UnknownEvent* event)
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -5214,7 +5214,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_MeleeAttackJustReleasedEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_MeleeAttackJustReleasedEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -5228,7 +5228,7 @@ void Unknown::BSTEventSource_MeleeAttackJustReleasedEvent_Notify(const UnknownEv
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -5545,16 +5545,16 @@ struct RegistrationLists
 };
 
 // Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_SpellAttack_Event_RegisterSink(RegistrationLists* lists, void* item)
+void BSTEventSource_SpellAttack_Event_RegisterSink(RegistrationLists* lists, void* pSink)
 {
-	if (!item)
+	if (!pSink)
 		return;
 	BSSpinLock_Lock(&lists->lock, 0);
 	if (lists->useActive > 0)
-		lists->active.AddUnique(item);
+		lists->active.AddUnique(pSink);
 	else
-		lists->inactive.AddUnique(item);
-	uint32_t index = lists->pending.Find(item);
+		lists->inactive.AddUnique(pSink);
+	uint32_t index = lists->pending.Find(pSink);
 	if (index != 0xFFFFFFFF)
 		lists->pending.RemoveAt(index);
 	uint32_t count = lists->lock.lockCount;
@@ -5573,18 +5573,18 @@ void BSTEventSource_SpellAttack_Event_RegisterSink(RegistrationLists* lists, voi
 
 // @f4 0x140f4c440
 namespace ns_BSTArray_BSTEventSink_SpellAttack_Event_BSTArrayHeapAllocator_RemoveFast {
-void BSTArray_BSTEventSink_SpellAttack_Event_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t first, uint32_t count)
+void BSTArray_BSTEventSink_SpellAttack_Event_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
         BSTArrayBase elements;
     };
     ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
+    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
+    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
+    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
                               moved, 8);
-    array->elements.size -= count;
+    array->elements.size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_BSTEventSink_SpellAttack_Event_BSTArrayHeapAllocator_RemoveFast
 
@@ -5655,9 +5655,9 @@ struct HeldStateHandler
     int unk1c;
     unsigned char bHeldStateActive;
 };
-void HeldStateHandler_SetHeldStateActive(HeldStateHandler* record, bool value)
+void HeldStateHandler_SetHeldStateActive(HeldStateHandler* record, bool abFlag)
 {
-    record->bHeldStateActive = value;
+    record->bHeldStateActive = abFlag;
 }
 }   // namespace ns_HeldStateHandler_SetHeldStateActive
 
@@ -5674,9 +5674,9 @@ struct PlayerInputHandler
     unsigned char InQuickContainer;
     void SetInQuickContainer(bool value);
 };
-void PlayerInputHandler::SetInQuickContainer(bool value)
+void PlayerInputHandler::SetInQuickContainer(bool aInQuickContainer)
 {
-    InQuickContainer = value;
+    InQuickContainer = aInQuickContainer;
 }
 }   // namespace ns_PlayerInputHandler_SetInQuickContainer
 
@@ -5716,9 +5716,9 @@ struct HeldStateHandler
     unsigned char bTriggerReleaseEvent;
     void SetTriggerForceRelease(bool value);
 };
-void HeldStateHandler::SetTriggerForceRelease(bool value)
+void HeldStateHandler::SetTriggerForceRelease(bool abProcRelease)
 {
-    bTriggerReleaseEvent = value;
+    bTriggerReleaseEvent = abProcRelease;
 }
 }   // namespace ns_HeldStateHandler_SetTriggerForceRelease
 
@@ -5768,14 +5768,14 @@ public:
     bool     altEvent;  // 18 (reasoned)
 };
 
-bool ActivateHandler::ShouldHandleEvent(const InputEvent* a_event)
+bool ActivateHandler::ShouldHandleEvent(const InputEvent* apEvent)
 {
     if (!(UserEvents_QActivate_local_static_guard & 1)) {
         UserEvents_QActivate_local_static_guard |= 1;
         UserEvents_QActivate_ActivateStr.BSFixedString::BSFixedString("Activate");
         atexit_atonexit(atexit_UserEvents_QActivate_ActivateStr);
     }
-    return a_event->QUserEvent() == UserEvents_QActivate_ActivateStr || (altEvent && a_event->QUserEvent() == UserEvents_QQCTakeItem());
+    return apEvent->QUserEvent() == UserEvents_QActivate_ActivateStr || (altEvent && apEvent->QUserEvent() == UserEvents_QQCTakeItem());
 }
 }   // namespace ns_ActivateHandler_ShouldHandleEvent
 
@@ -5826,7 +5826,7 @@ public:
     virtual bool ShouldHandleEvent(const InputEvent* a_event);
 };
 
-bool AttackBlockHandler::ShouldHandleEvent(const InputEvent* a_event)
+bool AttackBlockHandler::ShouldHandleEvent(const InputEvent* apEvent)
 {
     if (BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->BSInputEnableManager_UserEventEnabled(0x40)) {
         if (!(UserEvents_QSecondaryAttack_local_static_guard & 1)) {
@@ -5834,7 +5834,7 @@ bool AttackBlockHandler::ShouldHandleEvent(const InputEvent* a_event)
             UserEvents_QSecondaryAttack_SecondaryAttackStr.BSFixedString::BSFixedString("SecondaryAttack");
             atexit_atonexit(atexit_UserEvents_QSecondaryAttack_SecondaryAttackStr);
         }
-        if (a_event->QUserEvent() == UserEvents_QSecondaryAttack_SecondaryAttackStr || a_event->QUserEvent() == UserEvents_QPrimaryAttack()) {
+        if (apEvent->QUserEvent() == UserEvents_QSecondaryAttack_SecondaryAttackStr || apEvent->QUserEvent() == UserEvents_QPrimaryAttack()) {
             return true;
         }
     }
@@ -5859,14 +5859,14 @@ struct InputEvent {
     virtual uint64_t* QUserEvent();
 };
 
-extern "C" bool AutoMoveHandler_ShouldHandleEvent(AutoMoveHandler* param_rcx, InputEvent* self)
+extern "C" bool AutoMoveHandler_ShouldHandleEvent(AutoMoveHandler* param_rcx, InputEvent* apEvent)
 {
     if ((UserEvents_QAutoMove_local_static_guard & 1) == 0) {
         UserEvents_QAutoMove_local_static_guard |= 1;
         BSFixedString_ctor_char(&UserEvents_QAutoMove_AutoMoveStr, str_AutoMove);
         atexit_atonexit(&atexit_UserEvents_QAutoMove_AutoMoveStr);
     }
-    uint64_t* result = self->QUserEvent();
+    uint64_t* result = apEvent->QUserEvent();
     return *result == UserEvents_QAutoMove_AutoMoveStr;
 }
 }   // namespace ns_AutoMoveHandler_ShouldHandleEvent
@@ -6334,7 +6334,7 @@ public:
     virtual bool ShouldHandleEvent(const InputEvent* a_event);
 };
 
-bool GrabRotationHandler::ShouldHandleEvent(const InputEvent* a_event)
+bool GrabRotationHandler::ShouldHandleEvent(const InputEvent* apEvent)
 {
     if (pPlayer_2->grabbedHandle) {
         if (!(UserEvents_QSecondaryAttack_local_static_guard & 1)) {
@@ -6342,8 +6342,8 @@ bool GrabRotationHandler::ShouldHandleEvent(const InputEvent* a_event)
             UserEvents_QSecondaryAttack_SecondaryAttackStr.BSFixedString::BSFixedString("SecondaryAttack");
             atexit_atonexit(atexit_UserEvents_QSecondaryAttack_SecondaryAttackStr);
         }
-        if (a_event->QUserEvent() == UserEvents_QSecondaryAttack_SecondaryAttackStr || a_event->QUserEvent() == UserEvents_QPrimaryAttack() ||
-            a_event->QUserEvent() == UserEvents_QSprint()) {
+        if (apEvent->QUserEvent() == UserEvents_QSecondaryAttack_SecondaryAttackStr || apEvent->QUserEvent() == UserEvents_QPrimaryAttack() ||
+            apEvent->QUserEvent() == UserEvents_QSprint()) {
             return true;
         }
     }
@@ -6390,14 +6390,14 @@ public:
     virtual bool ShouldHandleEvent(const InputEvent* a_event);
 };
 
-bool JumpHandler::ShouldHandleEvent(const InputEvent* a_event)
+bool JumpHandler::ShouldHandleEvent(const InputEvent* apEvent)
 {
     if (!(UserEvents_QJump_local_static_guard & 1)) {
         UserEvents_QJump_local_static_guard |= 1;
         UserEvents_QJump_JumpStr.BSFixedString::BSFixedString("Jump");
         atexit_atonexit(atexit_UserEvents_QJump_JumpStr);
     }
-    return a_event->QUserEvent() == UserEvents_QJump_JumpStr;
+    return apEvent->QUserEvent() == UserEvents_QJump_JumpStr;
 }
 }   // namespace ns_JumpHandler_ShouldHandleEvent
 
@@ -6440,14 +6440,14 @@ public:
     virtual bool ShouldHandleEvent(const InputEvent* a_event);
 };
 
-bool LookHandler::ShouldHandleEvent(const InputEvent* a_event)
+bool LookHandler::ShouldHandleEvent(const InputEvent* apEvent)
 {
     if (!(UserEvents_QLook_local_static_guard & 1)) {
         UserEvents_QLook_local_static_guard |= 1;
         UserEvents_QLook_LookStr.BSFixedString::BSFixedString("Look");
         atexit_atonexit(atexit_UserEvents_QLook_LookStr);
     }
-    return a_event->QUserEvent() == UserEvents_QLook_LookStr;
+    return apEvent->QUserEvent() == UserEvents_QLook_LookStr;
 }
 }   // namespace ns_LookHandler_ShouldHandleEvent
 
@@ -6490,14 +6490,14 @@ public:
     virtual bool ShouldHandleEvent(const InputEvent* a_event);
 };
 
-bool MeleeThrowHandler::ShouldHandleEvent(const InputEvent* a_event)
+bool MeleeThrowHandler::ShouldHandleEvent(const InputEvent* apEvent)
 {
     if (!(UserEvents_QMelee_local_static_guard & 1)) {
         UserEvents_QMelee_local_static_guard |= 1;
         UserEvents_QMelee_MeleeStr.BSFixedString::BSFixedString("Melee");
         atexit_atonexit(atexit_UserEvents_QMelee_MeleeStr);
     }
-    return a_event->QUserEvent() == UserEvents_QMelee_MeleeStr;
+    return apEvent->QUserEvent() == UserEvents_QMelee_MeleeStr;
 }
 }   // namespace ns_MeleeThrowHandler_ShouldHandleEvent
 
@@ -6549,7 +6549,7 @@ void* atexit_atonexit(void (*)());
 void atexit_UserEvents_QBack_BackStr();
 void atexit_UserEvents_QForward_ForwardStr();
 
-bool MovementHandler_ShouldHandleEvent(MovementHandler* apArg1, InputEvent* apArg2)
+bool MovementHandler_ShouldHandleEvent(MovementHandler* apArg1, InputEvent* apEvent)
 {
     if ((UserEvents_QForward_local_static_guard & 1) == 0)
     {
@@ -6557,7 +6557,7 @@ bool MovementHandler_ShouldHandleEvent(MovementHandler* apArg1, InputEvent* apAr
         BSFixedString_ctor_char(&UserEvents_QForward_ForwardStr, "Forward");
         atexit_atonexit(atexit_UserEvents_QForward_ForwardStr);
     }
-    Object2* result3 = apArg2->QUserEvent();
+    Object2* result3 = apEvent->QUserEvent();
     if (result3->m0 != UserEvents_QForward_ForwardStr)
     {
         if ((UserEvents_QBack_local_static_guard & 1) == 0)
@@ -6566,21 +6566,21 @@ bool MovementHandler_ShouldHandleEvent(MovementHandler* apArg1, InputEvent* apAr
             BSFixedString_ctor_char(&UserEvents_QBack_BackStr, "Back");
             atexit_atonexit(atexit_UserEvents_QBack_BackStr);
         }
-        Object2* result6 = apArg2->QUserEvent();
+        Object2* result6 = apEvent->QUserEvent();
         if (result6->m0 != UserEvents_QBack_BackStr)
         {
             Object3* result7 = UserEvents_QStrafeLeft(UserEvents_QBack_BackStr);
-            Object2* result8 = apArg2->QUserEvent();
+            Object2* result8 = apEvent->QUserEvent();
             Object5* value14 = (Object5*)result7;
             if (result8->m0 != result7->m0)
             {
                 Object4* result9 = UserEvents_QStrafeRight(result7->m0);
-                Object2* result10 = apArg2->QUserEvent();
+                Object2* result10 = apEvent->QUserEvent();
                 Object5* value13 = (Object5*)result9;
                 if (result10->m0 != result9->m0)
                 {
                     Object5* result11 = UserEvents_QMove(result9->m0);
-                    Object2* result12 = apArg2->QUserEvent();
+                    Object2* result12 = apEvent->QUserEvent();
                     if (result12->m0 != result11->m0)
                     {
                         return false;
@@ -6634,14 +6634,14 @@ public:
     virtual bool ShouldHandleEvent(const InputEvent* a_event);
 };
 
-bool ReadyWeaponHandler::ShouldHandleEvent(const InputEvent* a_event)
+bool ReadyWeaponHandler::ShouldHandleEvent(const InputEvent* apEvent)
 {
     if (!(UserEvents_QReadyWeapon_local_static_guard & 1)) {
         UserEvents_QReadyWeapon_local_static_guard |= 1;
         UserEvents_QReadyWeapon_ReadyWeaponStr.BSFixedString::BSFixedString("ReadyWeapon");
         atexit_atonexit(atexit_UserEvents_QReadyWeapon_ReadyWeaponStr);
     }
-    return a_event->QUserEvent() == UserEvents_QReadyWeapon_ReadyWeaponStr;
+    return apEvent->QUserEvent() == UserEvents_QReadyWeapon_ReadyWeaponStr;
 }
 }   // namespace ns_ReadyWeaponHandler_ShouldHandleEvent
 
@@ -6684,14 +6684,14 @@ public:
     virtual bool ShouldHandleEvent(const InputEvent* a_event);
 };
 
-bool RunHandler::ShouldHandleEvent(const InputEvent* a_event)
+bool RunHandler::ShouldHandleEvent(const InputEvent* apEvent)
 {
     if (!(UserEvents_QRun_local_static_guard & 1)) {
         UserEvents_QRun_local_static_guard |= 1;
         UserEvents_QRun_RunStr.BSFixedString::BSFixedString("Run");
         atexit_atonexit(atexit_UserEvents_QRun_RunStr);
     }
-    return a_event->QUserEvent() == UserEvents_QRun_RunStr;
+    return apEvent->QUserEvent() == UserEvents_QRun_RunStr;
 }
 }   // namespace ns_RunHandler_ShouldHandleEvent
 
@@ -6814,14 +6814,14 @@ public:
     virtual bool ShouldHandleEvent(const InputEvent* a_event);
 };
 
-bool ToggleRunHandler::ShouldHandleEvent(const InputEvent* a_event)
+bool ToggleRunHandler::ShouldHandleEvent(const InputEvent* apEvent)
 {
     if (!(UserEvents_QToggleAlwaysRun_local_static_guard & 1)) {
         UserEvents_QToggleAlwaysRun_local_static_guard |= 1;
         UserEvents_QToggleAlwaysRun_ToggleAlwaysRunStr.BSFixedString::BSFixedString("ToggleAlwaysRun");
         atexit_atonexit(atexit_UserEvents_QToggleAlwaysRun_ToggleAlwaysRunStr);
     }
-    return a_event->QUserEvent() == UserEvents_QToggleAlwaysRun_ToggleAlwaysRunStr;
+    return apEvent->QUserEvent() == UserEvents_QToggleAlwaysRun_ToggleAlwaysRunStr;
 }
 }   // namespace ns_ToggleRunHandler_ShouldHandleEvent
 
@@ -6847,9 +6847,9 @@ struct ObjectLists {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 void BSTArray_BSTEventSink_SpellAttack_Event_BSTArrayHeapAllocator_RemoveFast(ListedObjectArray* array, uint32_t index, uint32_t count);
 
-void BSTEventSource_SpellAttack_Event_UnregisterSink(ObjectLists* lists, ListedObject* object)
+void BSTEventSource_SpellAttack_Event_UnregisterSink(ObjectLists* lists, ListedObject* pSink)
 {
-    if (!object) {
+    if (!pSink) {
         return;
     }
     BSSpinLock_Lock(&lists->lock, NULL);
@@ -6858,7 +6858,7 @@ void BSTEventSource_SpellAttack_Event_UnregisterSink(ObjectLists* lists, ListedO
     if (lists->deferring > 0) {
         ListedObjectArray& deferred = lists->deferredObjects;
         for (uint32_t i = 0; i < deferred.base.size && index == 0xFFFFFFFF; ++i) {
-            if (static_cast<ListedObject**>(deferred.allocator.data)[i] == object) {
+            if (static_cast<ListedObject**>(deferred.allocator.data)[i] == pSink) {
                 index = i;
             }
         }
@@ -6868,14 +6868,14 @@ void BSTEventSource_SpellAttack_Event_UnregisterSink(ObjectLists* lists, ListedO
             if (slot != 0xFFFFFFFF) {
                 ListedObject** entry = &static_cast<ListedObject**>(deferred.allocator.data)[slot];
                 if (entry) {
-                    *entry = object;
+                    *entry = pSink;
                 }
             }
         }
     } else {
         ListedObjectArray& active = lists->activeObjects;
         for (uint32_t i = 0; i < active.base.size && index == 0xFFFFFFFF; ++i) {
-            if (static_cast<ListedObject**>(active.allocator.data)[i] == object) {
+            if (static_cast<ListedObject**>(active.allocator.data)[i] == pSink) {
                 index = i;
             }
         }
@@ -6887,7 +6887,7 @@ void BSTEventSource_SpellAttack_Event_UnregisterSink(ObjectLists* lists, ListedO
     ListedObjectArray& pending = lists->pendingObjects;
     uint32_t pendingIndex = 0xFFFFFFFF;
     for (int j = 0; static_cast<uint32_t>(j) < pending.base.size && pendingIndex == 0xFFFFFFFF; ++j) {
-        if (static_cast<ListedObject**>(pending.allocator.data)[j] == object) {
+        if (static_cast<ListedObject**>(pending.allocator.data)[j] == pSink) {
             pendingIndex = j;
         }
     }

@@ -64,9 +64,9 @@ struct Object
 };
 
 
-void cleanupLoadedObjecthkLocalFrameGroup(Object* apArg1)
+void cleanupLoadedObjecthkLocalFrameGroup(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkLocalFrameGroup
 
@@ -107,8 +107,8 @@ void* getVtablehkLocalFrameGroup()
 {
 	hkFinishLoadedObjectFlag flag;
 	flag.m_flag = 0;
-	hkLocalFrameGroup obj(flag);
-	return *(void**)(&obj);
+	hkLocalFrameGroup u(flag);
+	return *(void**)(&u);
 }
 }   // namespace ns_getVtablehkLocalFrameGroup
 
@@ -128,12 +128,12 @@ struct Object
 extern unsigned char hkSimpleLocalFrame_vftable[];
 void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void*);
 
-void finishLoadedObjecthkSimpleLocalFrame(Object* apArg1)
+void finishLoadedObjecthkSimpleLocalFrame(Object* p)
 {
-    if (apArg1 != 0)
+    if (p != 0)
     {
-        apArg1->m0 = hkSimpleLocalFrame_vftable;
-        hkStringPtr_ctor_hkFinishLoadedObjectFlag(&apArg1->m70);
+        p->m0 = hkSimpleLocalFrame_vftable;
+        hkStringPtr_ctor_hkFinishLoadedObjectFlag(&p->m70);
         return;
     }
 }
@@ -150,9 +150,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkSimpleLocalFrame(Object* apArg1)
+void cleanupLoadedObjecthkSimpleLocalFrame(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkSimpleLocalFrame
 
@@ -171,10 +171,10 @@ struct hkObj
 // src: PC_PDB_2019 0x1419bed80
 void* getVtablehkSimpleLocalFrame()
 {
-    hkObj obj;
-    obj.m_vtable = &hkSimpleLocalFrame_vftable;
-    hkStringPtr_ctor_hkFinishLoadedObjectFlag((char*)&obj + 0x70, 0);
-    return obj.m_vtable;
+    hkObj u;
+    u.m_vtable = &hkSimpleLocalFrame_vftable;
+    hkStringPtr_ctor_hkFinishLoadedObjectFlag((char*)&u + 0x70, 0);
+    return u.m_vtable;
 }
 }   // namespace ns_getVtablehkSimpleLocalFrame
 
@@ -256,14 +256,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkLocalFrame_operator_delete(GameObject* object, uint64_t index)
+void hkLocalFrame_operator_delete(GameObject* p, uint64_t nbytes)
 {
-    uint16_t stored = object->storedIndex;
+    uint16_t stored = p->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->unknown010(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkLocalFrame_operator_delete
 
@@ -273,14 +273,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkLocalFrameGroup_operator_delete(GameObject* object, uint64_t index)
+void hkLocalFrameGroup_operator_delete(GameObject* p, uint64_t nbytes)
 {
-    uint16_t stored = object->storedIndex;
+    uint16_t stored = p->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->unknown010(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkLocalFrameGroup_operator_delete
 

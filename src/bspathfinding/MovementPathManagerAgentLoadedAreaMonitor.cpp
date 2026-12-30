@@ -180,9 +180,9 @@ struct MovementPathManagerAgentLoadedAreaMonitor {
     uint8_t unk18[0x8];
 };
 
-extern "C" void MovementPathManagerAgentLoadedAreaMonitor_SetNewPath(MovementPathManagerAgentLoadedAreaMonitor* self, RefCounted** src, void* arg)
+extern "C" void MovementPathManagerAgentLoadedAreaMonitor_SetNewPath(MovementPathManagerAgentLoadedAreaMonitor* self, RefCounted** aspRequest, void* aspSolution)
 {
-    RefCounted* incoming = *src;
+    RefCounted* incoming = *aspRequest;
     RefCounted* current = self->pMovementState;
     if (incoming != current) {
         if (incoming != nullptr) {
@@ -195,7 +195,7 @@ extern "C" void MovementPathManagerAgentLoadedAreaMonitor_SetNewPath(MovementPat
             }
         }
     }
-    BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper(&self->unk18, arg);
+    BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper(&self->unk18, aspSolution);
 }
 }   // namespace ns_MovementPathManagerAgentLoadedAreaMonitor_SetNewPath
 
@@ -295,10 +295,10 @@ public:
 	uint64_t spPath_pPtr;  // 30
 };
 
-void MovementPathManagerAgentLoadedAreaMonitor::SaveGame(BSPathingStreamWrite& a_stream)
+void MovementPathManagerAgentLoadedAreaMonitor::SaveGame(BSPathingStreamWrite& arStream)
 {
-	a_stream.Serialize12(&spRequest_pPtr);
-	a_stream.Serialize13(&spPath_pPtr);
+	arStream.Serialize12(&spRequest_pPtr);
+	arStream.Serialize13(&spPath_pPtr);
 }
 }   // namespace ns_MovementPathManagerAgentLoadedAreaMonitor_SaveGame
 
@@ -340,13 +340,13 @@ struct MovementPathManagerAgentLoadedAreaMonitor {
 
 // src: RTTI - MovementPathManagerAgentLoadedAreaMonitor, virtual function slot 12: load (the radius exists from
 // stream version 11).
-void MovementPathManagerAgentLoadedAreaMonitor::MovementPathManagerAgentLoadedAreaMonitor_LoadGame(BSPathingStreamRead& stream)
+void MovementPathManagerAgentLoadedAreaMonitor::MovementPathManagerAgentLoadedAreaMonitor_LoadGame(BSPathingStreamRead& arStream)
 {
-    if (stream.GetVersion() >= 11)
+    if (arStream.GetVersion() >= 11)
     {
-        stream.ReadFloat(&radius);
+        arStream.ReadFloat(&radius);
     }
-    stream.ReadValue(area);
+    arStream.ReadValue(area);
 }
 }   // namespace ns_MovementPathManagerAgentLoadedAreaMonitor_LoadGame
 
@@ -483,14 +483,14 @@ void MovementAgent_RegisterSaveType(bool flag, void* manager);
 
 // Constructs the creator: registers it with the factory manager
 // under the factory vtable, then switches to the creator's own vtable and finishes the registration.
-CreatorObject* AutoRegisterMovementAgentCreator_ctor_MovementPathManagerAgentLoadedAreaMonitor(CreatorObject* object, void* manager, bool flag)
+CreatorObject* AutoRegisterMovementAgentCreator_ctor_MovementPathManagerAgentLoadedAreaMonitor(CreatorObject* object, void* arIdentifier, bool aucSaveType)
 {
     object->vtable = &AutoRegisterFactory_vftable_MovementPathManagerAgentLoadedAreaMonitor;
     CreatorObject* self = object;
     FactoryBase* base = BSTSingletonImplicit_QInstance_MovementAgent(object);
-    BSTScatterTableBase_SetAtImpl_MovementAgent(&base->field_08, manager, &self);
+    BSTScatterTableBase_SetAtImpl_MovementAgent(&base->field_08, arIdentifier, &self);
     object->vtable = &AutoRegisterMovementAgentCreator_vftable_MovementPathManagerAgentLoadedAreaMonitor;
-    MovementAgent_RegisterSaveType(flag, manager);
+    MovementAgent_RegisterSaveType(aucSaveType, arIdentifier);
     return object;
 }
 }   // namespace ns_AutoRegisterMovementAgentCreator_ctor_MovementPathManagerAgentLoadedAreaMonitor

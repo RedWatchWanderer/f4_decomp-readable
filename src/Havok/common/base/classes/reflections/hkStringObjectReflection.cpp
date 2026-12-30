@@ -34,9 +34,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkStringObject(Object* apArg1)
+void cleanupLoadedObjecthkStringObject(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkStringObject
 
@@ -77,8 +77,8 @@ void* getVtablehkStringObject()
 {
 	hkFinishLoadedObjectFlag flag;
 	flag.m_flag = 0;
-	hkStringObject obj(flag);
-	return *(void**)(&obj);
+	hkStringObject u(flag);
+	return *(void**)(&u);
 }
 }   // namespace ns_getVtablehkStringObject
 

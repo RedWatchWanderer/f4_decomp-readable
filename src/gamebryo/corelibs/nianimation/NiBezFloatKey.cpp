@@ -78,15 +78,15 @@ extern void* NiAnimationKey_ms_fillderived[][6];
 extern void* NiAnimationKey_ms_interpd2s[][6];
 extern SlotCallback NiAnimationKey_ms_inserts[][6];
 
-void NiBezFloatKey_RegisterSupportedFunctions(int category, int slot)
+void NiBezFloatKey_RegisterSupportedFunctions(int eContent, int eType)
 {
-    NiAnimationKey_ms_interps[category][slot] = NiBezFloatKey_Interpolate;
-    NiAnimationKey_ms_curves[category][slot] = 0;
-    NiAnimationKey_ms_equals[category][slot] = NiBezFloatKey_Equal;
-    NiAnimationKey_ms_interpd1s[category][slot] = 0;
-    NiAnimationKey_ms_fillderived[category][slot] = NiBezFloatKey_FillDerivedVals;
-    NiAnimationKey_ms_interpd2s[category][slot] = 0;
-    NiAnimationKey_ms_inserts[category][slot] = NiBezFloatKey_Insert;
+    NiAnimationKey_ms_interps[eContent][eType] = NiBezFloatKey_Interpolate;
+    NiAnimationKey_ms_curves[eContent][eType] = 0;
+    NiAnimationKey_ms_equals[eContent][eType] = NiBezFloatKey_Equal;
+    NiAnimationKey_ms_interpd1s[eContent][eType] = 0;
+    NiAnimationKey_ms_fillderived[eContent][eType] = NiBezFloatKey_FillDerivedVals;
+    NiAnimationKey_ms_interpd2s[eContent][eType] = 0;
+    NiAnimationKey_ms_inserts[eContent][eType] = NiBezFloatKey_Insert;
 }
 }   // namespace ns_NiBezFloatKey_RegisterSupportedFunctions
 
@@ -153,11 +153,11 @@ struct Record {
 
 void NiFloatKey_SaveBinary(NiStream* loader, Record* record);
 
-void NiBezFloatKey_SaveToStream(NiStream& loader, Record* records, uint32_t count)
+void NiBezFloatKey_SaveToStream(NiStream& loader, Record* pkKeys, uint32_t uiNumKeys)
 {
-    for (uint32_t i = 0; i < count; i++)
+    for (uint32_t i = 0; i < uiNumKeys; i++)
     {
-        Record* record = &records[i];
+        Record* record = &pkKeys[i];
         NiFloatKey_SaveBinary(&loader, record);
         NiBinaryStream* stream = loader.m_pkOstr;
         stream->m_uiAbsoluteCurrentPos += stream->DoWrite(&record->first, 4);
@@ -229,11 +229,11 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void NiBezFloatKey_DeleteArray(NiAnimationKey* apArg1)
+void NiBezFloatKey_DeleteArray(NiAnimationKey* pkKeyArray)
 {
-    if (apArg1 != 0)
+    if (pkKeyArray != 0)
     {
-        void* rbx = reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(apArg1) - 4);
+        void* rbx = reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(pkKeyArray) - 4);
         if (MemoryManager_Instance_uiinitFence != 2)
         {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -257,13 +257,13 @@ struct Float4 {
 
 float NiInterpScalar_Bezier(float scale, float a, float b, float c, float d);
 
-float NiBezFloatKey_Interpolate(float scale, const Float4 *a, const Float4 *b, float *out)
+float NiBezFloatKey_Interpolate(float fTime, const Float4 *pKey0, const Float4 *pKey1, float *pResult)
 {
-    float y = a->y;
-    float w = a->w;
-    float v = b->y;
-    float z = b->z;
-    return *out = NiInterpScalar_Bezier(scale, y, w, v, z);
+    float y = pKey0->y;
+    float w = pKey0->w;
+    float v = pKey1->y;
+    float z = pKey1->z;
+    return *pResult = NiInterpScalar_Bezier(fTime, y, w, v, z);
 }
 }   // namespace ns_NiBezFloatKey_Interpolate
 

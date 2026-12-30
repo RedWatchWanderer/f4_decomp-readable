@@ -141,8 +141,8 @@ struct DICommand_Compare : public DICommand_DerivedBase {
         : DICommand_DerivedBase(o), pSource1(o.pSource1) {}
 };
 
-void DrawableImage::Compare(DrawableImage* src0, DrawableImage* src1) {
-    addCommand(DICommand_Compare(this, src0, src1, Rect(GetSize()), Point(0, 0)));
+void DrawableImage::Compare(DrawableImage* image0, DrawableImage* image1) {
+    addCommand(DICommand_Compare(this, image0, image1, Rect(GetSize()), Point(0, 0)));
 }
 }   // namespace ns_Scaleform_Render_DrawableImage_Compare
 
@@ -283,9 +283,9 @@ struct DICommand_CopyChannel : public DICommand_DerivedBase {
         : DICommand_DerivedBase(o), SourceChannel(o.SourceChannel), DestChannel(o.DestChannel) {}
 };
 
-void DrawableImage::CopyChannel(DrawableImage* src, const Rect& srcRect, const Point& dstPt,
-                                    uint32_t srcCh, uint32_t dstCh) {
-    addCommand(DICommand_CopyChannel(this, src, srcRect, dstPt, srcCh, dstCh));
+void DrawableImage::CopyChannel(DrawableImage* source, const Rect& sourceRect, const Point& destPoint,
+                                    uint32_t sourceChannel, uint32_t destChannel) {
+    addCommand(DICommand_CopyChannel(this, source, sourceRect, destPoint, sourceChannel, destChannel));
 }
 }   // namespace ns_Scaleform_Render_DrawableImage_CopyChannel
 
@@ -4508,9 +4508,9 @@ struct DICommand_HitTest : public DICommand_HitTestBase {
 
 // Queues or executes a HitTest drawable image command against a rectangle and alpha threshold.
 // src: PC_PDB_2019 0x1422da850
-bool LocalHitTest(DrawableImage* self, const Point& firstPt, Rect& secondRect, uint32_t firstAlpha) {
+bool LocalHitTest(DrawableImage* self, const Point& firstPoint, Rect& secondImage, uint32_t alphaThreshold) {
     bool result;
-    DICommand_HitTest cmd(self, firstPt, secondRect, firstAlpha, &result);
+    DICommand_HitTest cmd(self, firstPoint, secondImage, alphaThreshold, &result);
     if (self->pContext && self->pContext->notify) {
         self->pContext->notify->flag93 = 1;
     }
@@ -4645,11 +4645,11 @@ struct DICommand_HitTest : public DICommand_HitTestBase {
 
 // Queues or executes a HitTest drawable image command against another image and returns the hit result.
 // src: PC_PDB_2019 0x1422da9b0
-bool LocalHitTest(DrawableImage* self, ImageBase* secondImg,
-                 const Point& firstPt, const Point& secondPt,
-                 uint32_t firstAlpha, uint32_t secondAlpha) {
+bool LocalHitTest(DrawableImage* self, ImageBase* secondImage,
+                 const Point& firstPoint, const Point& secondPoint,
+                 uint32_t firstThreshold, uint32_t secondThreshold) {
     bool result;
-    DICommand_HitTest cmd(self, secondImg, firstPt, secondPt, firstAlpha, secondAlpha, &result);
+    DICommand_HitTest cmd(self, secondImage, firstPoint, secondPoint, firstThreshold, secondThreshold, &result);
     if (self->pContext && self->pContext->notify) {
         self->pContext->notify->flag93 = 1;
     }
@@ -4809,9 +4809,9 @@ struct DICommand_Merge : public DICommand_DerivedBase {
           BlueMultiplier(o.BlueMultiplier), AlphaMultiplier(o.AlphaMultiplier) {}
 };
 
-void DrawableImage::Merge(DrawableImage* src, const Rect& srcRect, const Point& dstPt,
-                              uint32_t rmul, uint32_t gmul, uint32_t bmul, uint32_t amul) {
-    addCommand(DICommand_Merge(this, src, srcRect, dstPt, rmul, gmul, bmul, amul));
+void DrawableImage::Merge(DrawableImage* source, const Rect& sourceRect, const Point& destPoint,
+                              uint32_t redMult, uint32_t greenMult, uint32_t blueMult, uint32_t alphaMult) {
+    addCommand(DICommand_Merge(this, source, sourceRect, destPoint, redMult, greenMult, blueMult, alphaMult));
 }
 }   // namespace ns_Scaleform_Render_DrawableImage_Merge
 

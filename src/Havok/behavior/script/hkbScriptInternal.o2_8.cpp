@@ -332,18 +332,18 @@ struct HashTable
 }
 }
 
-hkbInternal::hks::HksObject hkbInternal::hks::HashTable::getValueFromArrayPart(int index)
+hkbInternal::hks::HksObject hkbInternal::hks::HashTable::getValueFromArrayPart(int luaArrayIndex)
 {
-    uint32_t slot = (uint32_t)--index;
+    uint32_t slot = (uint32_t)--luaArrayIndex;
     if (slot < count)
     {
         return array[slot];
     }
     else
     {
-        HksObject empty;
-        empty.unknown000 = 0;
-        return empty;
+        HksObject nilObject;
+        nilObject.unknown000 = 0;
+        return nilObject;
     }
 }
 }   // namespace ns_hkbInternal_hks_HashTable_getValueFromArrayPart
@@ -444,13 +444,13 @@ void hkbInternal_hksi_luaL_error(void*, const char*);
 void hkbInternal_hks_BytecodeWriter_dumpHeader(void*, void*);
 void hkbInternal_hks_BytecodeWriter_dumpMethod(void*, void*, int);
 
-int BytecodeWriter::dumpFunction(Method* apArg2)
+int BytecodeWriter::dumpFunction(Method* fun)
 {
-    hkbInternal_hks_BytecodeWriter_dumpHeader(this, apArg2);
-    hkbInternal_hks_BytecodeWriter_dumpMethod(this, apArg2, 0);
+    hkbInternal_hks_BytecodeWriter_dumpHeader(this, fun);
+    hkbInternal_hks_BytecodeWriter_dumpMethod(this, fun, 0);
     if (m30 != 0)
     {
-        if (apArg2->m10 > 0)
+        if (fun->m10 > 0)
         {
             hkbInternal_hksi_luaL_error(m0, "Attempt to dump a function that uses structures, and references upvalues outside its scope is not supported.");
         }
@@ -927,11 +927,11 @@ struct Method {
 void hkbInternal_hks_BytecodeWriter_dumpInt(void* self, uint32_t count);
 void hkbInternal_hks_BytecodeWriter_dumpMethod(void* self, void* item, void* arg);
 
-void hkbInternal_hks_BytecodeWriter_dumpChildren(void* self, Method* entry, void* arg)
+void hkbInternal_hks_BytecodeWriter_dumpChildren(void* self, Method* fun, void* sourceName)
 {
-    hkbInternal_hks_BytecodeWriter_dumpInt(self, entry->count);
-    for (uint32_t i = 0; i < entry->count; ++i)
-        hkbInternal_hks_BytecodeWriter_dumpMethod(self, entry->items[i], arg);
+    hkbInternal_hks_BytecodeWriter_dumpInt(self, fun->count);
+    for (uint32_t i = 0; i < fun->count; ++i)
+        hkbInternal_hks_BytecodeWriter_dumpMethod(self, fun->items[i], sourceName);
 }
 }   // namespace ns_hkbInternal_hks_BytecodeWriter_dumpChildren
 

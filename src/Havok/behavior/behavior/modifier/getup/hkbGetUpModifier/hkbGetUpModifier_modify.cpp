@@ -253,12 +253,12 @@ void hkbGetUpModifier::modify(const hkbContext& context, hkbGeneratorOutput& inO
             hkaPoseMatchingUtility poseMatchingUtility(m_rootBoneIndex, m_otherBoneIndex, m_anotherBoneIndex,
                                                        setup->m_data->m_modelUpMS);
 
-            hkQsTransformf animWorldFromModel;
-            hkQsTransformf ragdollWorldFromModel;
+            hkQsTransformf animFrame;
+            hkQsTransformf ragdollFrame;
             poseMatchingUtility.computeReferenceFrame(animPoseRagdollSpace.begin(), scaledRagdollPose.begin(),
-                                                      animWorldFromModel, ragdollWorldFromModel);
+                                                      animFrame, ragdollFrame);
 
-            inOut.accessWorldFromModel() = ragdollWorldFromModel;
+            inOut.accessWorldFromModel() = ragdollFrame;
         }
 
         m_initNextModify = false;
@@ -266,15 +266,15 @@ void hkbGetUpModifier::modify(const hkbContext& context, hkbGeneratorOutput& inO
 
     if (!m_initNextModify) {
         hkFloat32 duration;
-        hkVector4f up;
+        hkVector4f alignTargetAxis;
 
         if (!m_groundNormal.allEqual<4>(hkVector4f::getZero(), hkSimdFloat32::convert(_mm_set1_ps(1.0e-3f))) &&
             (m_alignWithGroundDuration >= m_timeSinceBegin)) {
             duration = m_alignWithGroundDuration;
-            up = m_groundNormal;
+            alignTargetAxis = m_groundNormal;
         } else {
             duration = m_duration;
-            up = context.getWorldUpWS();
+            alignTargetAxis = context.getWorldUpWS();
         }
 
         hkFloat32 fraction = 1.0f;
@@ -285,16 +285,16 @@ void hkbGetUpModifier::modify(const hkbContext& context, hkbGeneratorOutput& inO
             }
         }
 
-        hkQuaternionf identity;
-        identity.setIdentity();
+        hkQuaternionf alignTarget;
+        alignTarget.setIdentity();
 
-        const hkQuaternionf rotation = inOut.accessWorldFromModel().m_rotation;
+        const hkQuaternionf alignFrom = inOut.accessWorldFromModel().m_rotation;
 
-        hkQuaternionf alignedRotation;
-        hkbUtils::alignLocalAxis(identity, rotation, up, context.getCharacter()->getSetup()->m_data->m_modelUpMS,
-                                 alignedRotation, fraction, 0.0043633231f);
+        hkQuaternionf alignTo;
+        hkbUtils::alignLocalAxis(alignTarget, alignFrom, alignTargetAxis, context.getCharacter()->getSetup()->m_data->m_modelUpMS,
+                                 alignTo, fraction, 0.0043633231f);
 
-        inOut.accessWorldFromModel().m_rotation = alignedRotation;
+        inOut.accessWorldFromModel().m_rotation = alignTo;
 
         m_timeStep = 0.0f;
     }

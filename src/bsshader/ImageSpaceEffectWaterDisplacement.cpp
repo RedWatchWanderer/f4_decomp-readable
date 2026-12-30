@@ -145,13 +145,13 @@ static inline ShaderPass* NewShaderPass() {
     return storage ? ImageSpaceShaderParam_ctor(storage) : 0;
 }
 
-void ImageSpaceEffectWaterDisplacement_Setup(ImageSpaceEffectWaterDisplacement* effect, ImageSpaceManager* manager)
+void ImageSpaceEffectWaterDisplacement_Setup(ImageSpaceEffectWaterDisplacement* effect, ImageSpaceManager* apManager)
 {
     ImageSpaceEffect_SetEffectCount(effect, 9);
     NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpaceTexture_SetSize(&effect->pTextures, 2);
     {
         ShaderPass* pass = NewShaderPass();
-        ImageShader* shader = static_cast<ImageShader*>(manager->pEffectList_m_pBase[141]);
+        ImageShader* shader = static_cast<ImageShader*>(apManager->pEffectList_m_pBase[141]);
         shader->enabled = false;
         ImageSpaceShaderParam_ResizeConstantGroup(pass, shader->textureCount - 1, shader->targetCount);
         pass->useRenderTarget = false;
@@ -160,7 +160,7 @@ void ImageSpaceEffectWaterDisplacement_Setup(ImageSpaceEffectWaterDisplacement* 
     }
     {
         ShaderPass* pass = NewShaderPass();
-        ImageShader* shader = static_cast<ImageShader*>(manager->pEffectList_m_pBase[142]);
+        ImageShader* shader = static_cast<ImageShader*>(apManager->pEffectList_m_pBase[142]);
         shader->enabled = false;
         ImageSpaceShaderParam_ResizeConstantGroup(pass, shader->textureCount - 1, shader->targetCount);
         pass->useRenderTarget = false;
@@ -169,7 +169,7 @@ void ImageSpaceEffectWaterDisplacement_Setup(ImageSpaceEffectWaterDisplacement* 
     }
     {
         ShaderPass* pass = NewShaderPass();
-        ImageShader* shader = static_cast<ImageShader*>(manager->pEffectList_m_pBase[143]);
+        ImageShader* shader = static_cast<ImageShader*>(apManager->pEffectList_m_pBase[143]);
         shader->enabled = false;
         ImageSpaceShaderParam_ResizeConstantGroup(pass, shader->textureCount - 1, shader->targetCount);
         effect->passes.SetAt(2, pass);
@@ -177,7 +177,7 @@ void ImageSpaceEffectWaterDisplacement_Setup(ImageSpaceEffectWaterDisplacement* 
     }
     {
         ShaderPass* pass = NewShaderPass();
-        ImageShader* shader = static_cast<ImageShader*>(manager->pEffectList_m_pBase[144]);
+        ImageShader* shader = static_cast<ImageShader*>(apManager->pEffectList_m_pBase[144]);
         shader->enabled = false;
         ImageSpaceShaderParam_ResizeConstantGroup(pass, shader->textureCount - 1, shader->targetCount);
         effect->passes.SetAt(3, pass);
@@ -185,7 +185,7 @@ void ImageSpaceEffectWaterDisplacement_Setup(ImageSpaceEffectWaterDisplacement* 
     }
     {
         ShaderPass* pass = NewShaderPass();
-        ImageShader* shader = static_cast<ImageShader*>(manager->pEffectList_m_pBase[145]);
+        ImageShader* shader = static_cast<ImageShader*>(apManager->pEffectList_m_pBase[145]);
         shader->enabled = false;
         ImageSpaceShaderParam_ResizeConstantGroup(pass, shader->textureCount - 1, shader->targetCount);
         effect->passes.SetAt(4, pass);
@@ -193,7 +193,7 @@ void ImageSpaceEffectWaterDisplacement_Setup(ImageSpaceEffectWaterDisplacement* 
     }
     {
         ShaderPass* pass = NewShaderPass();
-        ImageShader* shader = static_cast<ImageShader*>(manager->pEffectList_m_pBase[146]);
+        ImageShader* shader = static_cast<ImageShader*>(apManager->pEffectList_m_pBase[146]);
         shader->enabled = false;
         ImageSpaceShaderParam_ResizeConstantGroup(pass, shader->textureCount - 1, shader->targetCount);
         effect->passes.SetAt(5, pass);
@@ -201,7 +201,7 @@ void ImageSpaceEffectWaterDisplacement_Setup(ImageSpaceEffectWaterDisplacement* 
     }
     {
         ShaderPass* pass = NewShaderPass();
-        ImageShader* shader = static_cast<ImageShader*>(manager->pEffectList_m_pBase[147]);
+        ImageShader* shader = static_cast<ImageShader*>(apManager->pEffectList_m_pBase[147]);
         shader->enabled = false;
         ImageSpaceShaderParam_ResizeConstantGroup(pass, shader->textureCount - 1, shader->targetCount);
         pass->useRenderTarget = false;
@@ -210,7 +210,7 @@ void ImageSpaceEffectWaterDisplacement_Setup(ImageSpaceEffectWaterDisplacement* 
     }
     {
         ShaderPass* pass = NewShaderPass();
-        ImageShader* shader = static_cast<ImageShader*>(manager->pEffectList_m_pBase[148]);
+        ImageShader* shader = static_cast<ImageShader*>(apManager->pEffectList_m_pBase[148]);
         shader->enabled = false;
         ImageSpaceShaderParam_ResizeConstantGroup(pass, shader->textureCount - 1, shader->targetCount);
         pass->useRenderTarget = false;
@@ -219,7 +219,7 @@ void ImageSpaceEffectWaterDisplacement_Setup(ImageSpaceEffectWaterDisplacement* 
     }
     {
         ShaderPass* pass = NewShaderPass();
-        ImageShader* shader = static_cast<ImageShader*>(manager->pEffectList_m_pBase[149]);
+        ImageShader* shader = static_cast<ImageShader*>(apManager->pEffectList_m_pBase[149]);
         shader->enabled = false;
         ImageSpaceShaderParam_ResizeConstantGroup(pass, shader->textureCount - 1, shader->targetCount);
         pass->useRenderTarget = false;
@@ -302,10 +302,10 @@ struct Array {
 void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
 
 // Reserves room for the count, growing through the allocator.
-void Array::BSTArray_NiPoint2_BSTArrayHeapAllocator_InitialReserve(uint32_t count)
+void Array::BSTArray_NiPoint2_BSTArrayHeapAllocator_InitialReserve(uint32_t aiReserveSize)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, count, 8);
+    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 8);
 }
 }   // namespace ns_BSTArray_NiPoint2_BSTArrayHeapAllocator_InitialReserve
 

@@ -313,62 +313,62 @@ struct QuadTreeWalker
 extern void QuadTreeWalker_0_1_ctor(QuadTreeWalker*, const hknpHeightFieldShape*, const hkVector4f&, const hkVector4f&);
 
 // Append both triangle keys only when the filter accepts the entire quad.
-void hknpHeightFieldShape_queryAabb_1(hknpCollisionQueryContext* context, const hknpAabbQuery& query,
-                   const hknpShapeQueryInfo& queryInfo, const hkAabb& intAabb,
-                   const hknpHeightFieldShape* shape, const hknpShapeQueryInfo& target,
-                   const hknpQueryFilterData& targetData, hkArray<unsigned>* hits, hkAabb* nmp)
+void hknpHeightFieldShape_queryAabb_1(hknpCollisionQueryContext* queryContext, const hknpAabbQuery& query,
+                   const hknpShapeQueryInfo& queryShapeInfo, const hkAabb& intAabb,
+                   const hknpHeightFieldShape* targetShape, const hknpShapeQueryInfo& targetShapeInfo,
+                   const hknpQueryFilterData& targetShapeFilterData, hkArray<unsigned>* collector, hkAabb* nmp)
 {
-    QuadTreeWalker walker;
-    QuadTreeWalker_0_1_ctor(&walker, shape, intAabb.m_min, intAabb.m_max);
-    const hkAabb& root = walker.m_stack[hkLong(walker.m_stackSize) - 1].m_aabb;
+    QuadTreeWalker quadTreeWalker;
+    QuadTreeWalker_0_1_ctor(&quadTreeWalker, targetShape, intAabb.m_min, intAabb.m_max);
+    const hkAabb& root = quadTreeWalker.m_stack[hkLong(quadTreeWalker.m_stackSize) - 1].m_aabb;
     nmp->m_max.setMin(nmp->m_max, root.m_max);
     nmp->m_min.setMax(nmp->m_min, root.m_min);
-    while (const QuadTreeWalkerStackElement* quad = walker.next(intAabb, nmp))
+    while (const QuadTreeWalkerStackElement* leaf = quadTreeWalker.next(intAabb, nmp))
     {
-        unsigned subKey = (quad->m_z << (shape->m_numBitsX + 1)) + 2 * quad->m_x;
-        unsigned first = target.m_shapeKeyPath.getKey(subKey, shape->m_numShapeKeyBits);
-        unsigned second = target.m_shapeKeyPath.getKey(subKey + 1, shape->m_numShapeKeyBits);
-        if (context->m_shapeTagCodec)
+        unsigned primitiveKey0 = (leaf->m_z << (targetShape->m_numBitsX + 1)) + 2 * leaf->m_x;
+        unsigned targetShapeKey0 = targetShapeInfo.m_shapeKeyPath.getKey(primitiveKey0, targetShape->m_numShapeKeyBits);
+        unsigned targetShapeKey1 = targetShapeInfo.m_shapeKeyPath.getKey(primitiveKey0 + 1, targetShape->m_numShapeKeyBits);
+        if (queryContext->m_shapeTagCodec)
         {
-            const hknpShapeTagCodec* codec = context->m_shapeTagCodec;
-            hknpQueryFilterData dataA = targetData;
-            hknpQueryFilterData dataB = targetData;
-            codec->decode(walker.m_quad.m_shapeTag, hknpCollisionQueryType::AABB, target.m_body,
-                          target.m_rootShape, shape, first, 0, &dataA);
-            codec->decode(walker.m_quad.m_shapeTag, hknpCollisionQueryType::AABB, target.m_body,
-                          target.m_rootShape, shape, second, 0, &dataB);
+            const hknpShapeTagCodec* shapeTagCodec = queryContext->m_shapeTagCodec;
+            hknpQueryFilterData targetChildShapeFilterData0 = targetShapeFilterData;
+            hknpQueryFilterData targetChildShapeFilterData1 = targetShapeFilterData;
+            shapeTagCodec->decode(quadTreeWalker.m_quad.m_shapeTag, hknpCollisionQueryType::AABB, targetShapeInfo.m_body,
+                          targetShapeInfo.m_rootShape, targetShape, targetShapeKey0, 0, &targetChildShapeFilterData0);
+            shapeTagCodec->decode(quadTreeWalker.m_quad.m_shapeTag, hknpCollisionQueryType::AABB, targetShapeInfo.m_body,
+                          targetShapeInfo.m_rootShape, targetShape, targetShapeKey1, 0, &targetChildShapeFilterData1);
             if (query.m_filter)
             {
-                hknpCollisionFilter::FilterInput a;
-                a.m_filterData.m_materialId = query.m_filterData.m_materialId;
-                a.m_filterData.m_collisionFilterInfo = query.m_filterData.m_collisionFilterInfo;
-                a.m_filterData.m_userData = query.m_filterData.m_userData;
-                a.m_body = queryInfo.m_body;
-                a.m_rootShape = queryInfo.m_rootShape;
-                a.m_parentShape = queryInfo.m_parentShape;
-                a.m_shapeKey = queryInfo.m_shapeKeyPath.m_key;
-                a.m_shape = 0;
-                hknpCollisionFilter::FilterInput b;
-                b.m_body = target.m_body;
-                b.m_rootShape = target.m_rootShape;
-                b.m_parentShape = shape;
-                b.m_shape = 0;
-                b.m_filterData.m_materialId = dataA.m_materialId;
-                b.m_filterData.m_collisionFilterInfo = dataA.m_collisionFilterInfo;
-                b.m_filterData.m_userData = dataA.m_userData;
-                b.m_shapeKey = first;
-                if (!query.m_filter->isCollisionEnabled(hknpCollisionQueryType::AABB, true, a, b))
+                hknpCollisionFilter::FilterInput shapeFilterInputA;
+                shapeFilterInputA.m_filterData.m_materialId = query.m_filterData.m_materialId;
+                shapeFilterInputA.m_filterData.m_collisionFilterInfo = query.m_filterData.m_collisionFilterInfo;
+                shapeFilterInputA.m_filterData.m_userData = query.m_filterData.m_userData;
+                shapeFilterInputA.m_body = queryShapeInfo.m_body;
+                shapeFilterInputA.m_rootShape = queryShapeInfo.m_rootShape;
+                shapeFilterInputA.m_parentShape = queryShapeInfo.m_parentShape;
+                shapeFilterInputA.m_shapeKey = queryShapeInfo.m_shapeKeyPath.m_key;
+                shapeFilterInputA.m_shape = 0;
+                hknpCollisionFilter::FilterInput shapeFilterInputB;
+                shapeFilterInputB.m_body = targetShapeInfo.m_body;
+                shapeFilterInputB.m_rootShape = targetShapeInfo.m_rootShape;
+                shapeFilterInputB.m_parentShape = targetShape;
+                shapeFilterInputB.m_shape = 0;
+                shapeFilterInputB.m_filterData.m_materialId = targetChildShapeFilterData0.m_materialId;
+                shapeFilterInputB.m_filterData.m_collisionFilterInfo = targetChildShapeFilterData0.m_collisionFilterInfo;
+                shapeFilterInputB.m_filterData.m_userData = targetChildShapeFilterData0.m_userData;
+                shapeFilterInputB.m_shapeKey = targetShapeKey0;
+                if (!query.m_filter->isCollisionEnabled(hknpCollisionQueryType::AABB, true, shapeFilterInputA, shapeFilterInputB))
                     continue;
-                b.m_filterData.m_materialId = dataB.m_materialId;
-                b.m_filterData.m_collisionFilterInfo = dataB.m_collisionFilterInfo;
-                b.m_filterData.m_userData = dataB.m_userData;
-                b.m_shapeKey = second;
-                if (!query.m_filter->isCollisionEnabled(hknpCollisionQueryType::AABB, true, a, b))
+                shapeFilterInputB.m_filterData.m_materialId = targetChildShapeFilterData1.m_materialId;
+                shapeFilterInputB.m_filterData.m_collisionFilterInfo = targetChildShapeFilterData1.m_collisionFilterInfo;
+                shapeFilterInputB.m_filterData.m_userData = targetChildShapeFilterData1.m_userData;
+                shapeFilterInputB.m_shapeKey = targetShapeKey1;
+                if (!query.m_filter->isCollisionEnabled(hknpCollisionQueryType::AABB, true, shapeFilterInputA, shapeFilterInputB))
                     continue;
             }
         }
-        hits->pushBack(first);
-        hits->pushBack(second);
+        collector->pushBack(targetShapeKey0);
+        collector->pushBack(targetShapeKey1);
     }
 }
 }   // namespace ns_hknpHeightFieldShape_queryAabb_1

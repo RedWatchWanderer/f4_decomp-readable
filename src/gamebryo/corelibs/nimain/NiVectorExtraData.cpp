@@ -32,14 +32,14 @@ struct Arg1
 
 void NiExtraData_CopyMembers();
 
-void NiVectorExtraData::CopyMembers(Arg1* apArg1)
+void NiVectorExtraData::CopyMembers(Arg1* pDest)
 {
 	NiExtraData_CopyMembers();
-	apArg1->u18 = u18;
-	apArg1->u1c = u1c;
-	apArg1->u20 = u20;
+	pDest->u18 = u18;
+	pDest->u1c = u1c;
+	pDest->u20 = u20;
 	unsigned int u242 = u24;
-	apArg1->u24 = u242;
+	pDest->u24 = u242;
 }
 }   // namespace ns_NiVectorExtraData_CopyMembers
 
@@ -87,13 +87,13 @@ struct NiVectorExtraData
 void NiExtraData_LoadBinary(NiVectorExtraData* object, NiStream* stream); // base class load
 
 // Loads the base, then four 32-bit values.
-void NiVectorExtraData::NiVectorExtraData_LoadBinary(NiStream& stream)
+void NiVectorExtraData::NiVectorExtraData_LoadBinary(NiStream& kStream)
 {
-    NiExtraData_LoadBinary(this, &stream);
-    stream.ReadBytes(&unk18, 4);
-    stream.ReadBytes(&unk1C, 4);
-    stream.ReadBytes(&unk20, 4);
-    stream.ReadBytes(&unk24, 4);
+    NiExtraData_LoadBinary(this, &kStream);
+    kStream.ReadBytes(&unk18, 4);
+    kStream.ReadBytes(&unk1C, 4);
+    kStream.ReadBytes(&unk20, 4);
+    kStream.ReadBytes(&unk24, 4);
 }
 }   // namespace ns_NiVectorExtraData_LoadBinary
 
@@ -191,14 +191,14 @@ struct NiVectorExtraData {
     uint32_t unk24;
 };
 
-extern "C" NiVectorExtraData* NiVectorExtraData_ctor_float(NiVectorExtraData* self, const uint32_t* src)
+extern "C" NiVectorExtraData* NiVectorExtraData_ctor_float(NiVectorExtraData* self, const uint32_t* pfVector4)
 {
     NiExtraData_ctor(self);
     self->vtable = &NiVectorExtraData_vftable;
-    self->unk18 = src[0];
-    self->unk1c = src[1];
-    self->unk20 = src[2];
-    self->unk24 = src[3];
+    self->unk18 = pfVector4[0];
+    self->unk1c = pfVector4[1];
+    self->unk20 = pfVector4[2];
+    self->unk24 = pfVector4[3];
     return self;
 }
 }   // namespace ns_NiVectorExtraData_ctor_float
@@ -228,13 +228,13 @@ struct Arg1
 extern void* NiVectorExtraData_vftable[];
 void NiExtraData_ctor();
 
-NiVectorExtraData* NiVectorExtraData_ctor_NiPoint3(NiVectorExtraData* apThis, Arg1* apArg1)
+NiVectorExtraData* NiVectorExtraData_ctor_NiPoint3(NiVectorExtraData* apThis, Arg1* kVector)
 {
 	NiExtraData_ctor();
 	apThis->pVtable = NiVectorExtraData_vftable;
-	float v0 = apArg1->f0;
-	float v1 = apArg1->f4;
-	float v2 = apArg1->f8;
+	float v0 = kVector->f0;
+	float v1 = kVector->f4;
+	float v2 = kVector->f8;
 	apThis->u24 = 0;
 	apThis->f18 = v0;
 	apThis->f1c = v1;

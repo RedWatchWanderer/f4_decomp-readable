@@ -312,13 +312,13 @@ private:
 extern "C" void UpdateActorSpeed(Actor* actor);
 
 // src: PC_PDB_2019 0x1406e5650
-void BGSProcedureHover::ProcessHigh(BGSProcessContext& context) const {
-    Actor* actor = context.processData->rProcessingActor;
-    BGSProcedureHoverExecState* state = context.execState;
+void BGSProcedureHover::ProcessHigh(BGSProcessContext& arContext) const {
+    Actor* actor = arContext.processData->rProcessingActor;
+    BGSProcedureHoverExecState* state = arContext.execState;
     if (!actor->currentProcess) {
         return;
     }
-    vtable->UpdateExecState(this, context);
+    vtable->UpdateExecState(this, arContext);
     if (!actor->CanFly()) {
         return;
     }
@@ -330,16 +330,16 @@ void BGSProcedureHover::ProcessHigh(BGSProcessContext& context) const {
     }
 
     const IAIWorldLocation* location = state->location;
-    NiPoint3 position = location->GetPosition();
+    NiPoint3 centerPos = location->GetPosition();
     bool hasPosition = location->HasPosition();
-    const BGSPackageDataFloat* height = params.GetFloat(1, context.GetCustomData());
+    const BGSPackageDataFloat* height = params.GetFloat(1, arContext.GetCustomData());
     const float altitude = hasPosition && height ? height->value : 0.0f;
     const ActorStateVTable* stateMethods = actorState.vtable;
-    position.z += altitude;
+    centerPos.z += altitude;
 
     bool atGoal;
     if (stateMethods->IsHovering(&actorState) &&
-        (hasPosition ? (actor->position - NiPoint3A(position)).Length() <= location->GetRadius()
+        (hasPosition ? (actor->position - NiPoint3A(centerPos)).Length() <= location->GetRadius()
                      : location->IsRefAt(actor))) {
         atGoal = true;
     } else {
@@ -355,16 +355,16 @@ void BGSProcedureHover::ProcessHigh(BGSProcessContext& context) const {
         IMovementQueryPathingState* query =
             static_cast<IMovementQueryPathingState*>(controller->GetInterface(IMovementQueryPathingState_TypeString));
         if (query) {
-            BSTSmartPointer<BSPathingRequest> currentRequest;
-            query->GetCurrentRequest(currentRequest);
-            if (currentRequest.get() && state->activeRequest.get() == currentRequest.get()) {
-                if (query->IsRequestComplete(currentRequest) == IMovementQueryPathingState::kYes) {
+            BSTSmartPointer<BSPathingRequest> sprequest;
+            query->GetCurrentRequest(sprequest);
+            if (sprequest.get() && state->activeRequest.get() == sprequest.get()) {
+                if (query->IsRequestComplete(sprequest) == IMovementQueryPathingState::kYes) {
                     checkGoal = false;
                     if (atGoal) {
-                        context.SetNodeSucceeded();
+                        arContext.SetNodeSucceeded();
                     }
                 } else {
-                    checkGoal = query->CanRetryRequest(currentRequest) == IMovementQueryPathingState::kYes;
+                    checkGoal = query->CanRetryRequest(sprequest) == IMovementQueryPathingState::kYes;
                 }
             }
         }
@@ -375,7 +375,7 @@ checkHoverGoal:
         return;
     }
     if (atGoal) {
-        context.SetNodeSucceeded();
+        arContext.SetNodeSucceeded();
         return;
     }
 
@@ -387,7 +387,7 @@ checkHoverGoal:
     }
 
     BSTSmartPointer<PathingRequestFlyHover> request = new PathingRequestFlyHover;
-    actor->BuildRequest(request.get(), position, location->GetCell(), location->GetWorldSpace(),
+    actor->BuildRequest(request.get(), centerPos, location->GetCell(), location->GetWorldSpace(),
                         location->GetRadius(), nullptr, false);
     request->actorHandle = actor->GetHandle();
     BSPathingFaceTarget faceTarget(location->GetAngleZ());
@@ -704,29 +704,29 @@ private:
 extern "C" void UpdateActorSpeed(Actor* actor);
 
 // src: shared symbol map, BGSProcedureHover::ProcessLow
-void BGSProcedureHover::ProcessLow(BGSProcessContext& context) const {
-    Actor* actor = context.processData->rProcessingActor;
-    BGSProcedureHoverExecState* state = context.execState;
+void BGSProcedureHover::ProcessLow(BGSProcessContext& arContext) const {
+    Actor* actor = arContext.processData->rProcessingActor;
+    BGSProcedureHoverExecState* state = arContext.execState;
     if (!actor->currentProcess) {
         return;
     }
-    UpdateExecState(context);
+    UpdateExecState(arContext);
     if (!actor->CanFly()) {
         return;
     }
 
     const IAIWorldLocation* location = state->location;
-    NiPoint3 position = location->GetPosition();
+    NiPoint3 centerPos = location->GetPosition();
     const bool hasPosition = location->HasPosition();
-    const BGSPackageDataFloat* height = params.GetFloat(1, context.processData->PackageData);
+    const BGSPackageDataFloat* height = params.GetFloat(1, arContext.processData->PackageData);
     const float altitude = hasPosition && height ? height->value : 0.0f;
-    const float baseZ = position.z;
+    const float baseZ = centerPos.z;
     const uint32_t stateBits = actor->actorState.stateBits;
-    position.z = baseZ + altitude;
+    centerPos.z = baseZ + altitude;
     const bool hovering = (stateBits & ActorState::kFlyStateMask) == (kHovering << ActorState::kFlyStateShift);
 
     const bool atGoal = hovering &&
-        (hasPosition ? (actor->position - NiPoint3A(position)).Length() <= location->GetRadius()
+        (hasPosition ? (actor->position - NiPoint3A(centerPos)).Length() <= location->GetRadius()
                      : location->IsRefAt(actor));
 
     bool needsRequest = true;
@@ -736,16 +736,16 @@ void BGSProcedureHover::ProcessLow(BGSProcessContext& context) const {
             const IMovementQueryPathingState* query =
                 static_cast<IMovementQueryPathingState*>(controller->GetInterface(IMovementQueryPathingState_TypeString));
             if (query) {
-                BSTSmartPointer<BSPathingRequest> currentRequest;
-                query->GetCurrentRequest(currentRequest);
-                if (currentRequest.get() && state->activeRequest.get() == currentRequest.get()) {
-                    if (query->IsRequestComplete(currentRequest) == IMovementQueryPathingState::kYes) {
+                BSTSmartPointer<BSPathingRequest> sprequest;
+                query->GetCurrentRequest(sprequest);
+                if (sprequest.get() && state->activeRequest.get() == sprequest.get()) {
+                    if (query->IsRequestComplete(sprequest) == IMovementQueryPathingState::kYes) {
                         needsRequest = false;
                         if (atGoal) {
-                            context.SetNodeSucceeded();
+                            arContext.SetNodeSucceeded();
                         }
                     } else {
-                        needsRequest = query->IsRequestFailed(currentRequest) == IMovementQueryPathingState::kYes;
+                        needsRequest = query->IsRequestFailed(sprequest) == IMovementQueryPathingState::kYes;
                     }
                 }
             }
@@ -755,14 +755,14 @@ void BGSProcedureHover::ProcessLow(BGSProcessContext& context) const {
         return;
     }
     if (atGoal) {
-        context.SetNodeSucceeded();
+        arContext.SetNodeSucceeded();
         return;
     }
 
     ScopedPathingCategory category(kPackagePathing);
     actor->SetFlyState(kCruising);
     const BSTSmartPointer<PathingRequestFlyHover> request = new PathingRequestFlyHover;
-    actor->BuildRequest(request.get(), position, location->GetCell(), location->GetWorldSpace(),
+    actor->BuildRequest(request.get(), centerPos, location->GetCell(), location->GetWorldSpace(),
         location->GetRadius(), nullptr, false);
     request->actorHandle = actor->GetHandle();
     const BSPathingFaceTarget faceTarget(location->GetAngleZ());

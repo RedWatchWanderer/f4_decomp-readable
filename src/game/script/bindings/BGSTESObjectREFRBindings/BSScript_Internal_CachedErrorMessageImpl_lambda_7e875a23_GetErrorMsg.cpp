@@ -45,7 +45,7 @@ struct CachedErrorMessageImpl_lambda7e875a23 {
     BSFixedString& GetErrorMessage(BSFixedString& result);
 };
 
-BSFixedString& CachedErrorMessageImpl_lambda7e875a23::GetErrorMessage(BSFixedString& result)
+BSFixedString& CachedErrorMessageImpl_lambda7e875a23::GetErrorMessage(BSFixedString& arMessage)
 {
     const int guard = BSFixedString_QEmptyString_local_static_guard;
     if ((guard & 1) == 0) {
@@ -62,7 +62,7 @@ BSFixedString& CachedErrorMessageImpl_lambda7e875a23::GetErrorMessage(BSFixedStr
         cachedMessage = formatted;
     }
 
-    return BSFixedString_operator_assign(result, cachedMessage);
+    return BSFixedString_operator_assign(arMessage, cachedMessage);
 }
 
 } // namespace Internal

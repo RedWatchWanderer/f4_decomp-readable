@@ -195,33 +195,33 @@ void Workshop::PlacementItemData::Set(TESObjectREFR &arPlacementItem) {
     NiAVObject *root = ReferenceMethods(arPlacementItem).Get3D(&arPlacementItem);
     if (!root)
         return;
-    NiPoint3 ground, sink;
-    ground.z = arPlacementItem.data.Location.z;
-    GetSpecialCoordinate(arPlacementItem, FixedStrings_strOriginPointString, ground, 0);
-    float groundZ = ground.z;
+    NiPoint3 korigin, maxPoint;
+    korigin.z = arPlacementItem.data.Location.z;
+    GetSpecialCoordinate(arPlacementItem, FixedStrings_strOriginPointString, korigin, 0);
+    float groundZ = korigin.z;
     ZOffset = arPlacementItem.data.Location.z - groundZ;
-    if (GetSpecialCoordinate(arPlacementItem, FixedStrings_strSinkMaxPointString, sink, 0))
-        SinkDepth = fabsf(sink.z - groundZ);
+    if (GetSpecialCoordinate(arPlacementItem, FixedStrings_strSinkMaxPointString, maxPoint, 0))
+        SinkDepth = fabsf(maxPoint.z - groundZ);
     if (!ClampUp) {
-        SnapPoint forward = {0};
-        ForwardCast = GetSpecialSnapPoint(arPlacementItem, FixedStrings_strForwardCastPointString, forward);
-        BSConnectPoint::Parent *point = forward.pPtr;
+        SnapPoint ppoint = {0};
+        ForwardCast = GetSpecialSnapPoint(arPlacementItem, FixedStrings_strForwardCastPointString, ppoint);
+        BSConnectPoint::Parent *point = ppoint.pPtr;
         if (ForwardCast && point) {
-            NiMatrix3 rotation;
-            point->Rotation.ToRotation(rotation);
-            float xAngle, yAngle;
-            rotation.ToEulerAnglesZXY(ForwardCastZRot, xAngle, yAngle);
+            NiMatrix3 rot;
+            point->Rotation.ToRotation(rot);
+            float rx, ry;
+            rot.ToEulerAnglesZXY(ForwardCastZRot, rx, ry);
         }
         if (point && _InterlockedDecrement(reinterpret_cast<long *>(&point->uiRefCount)) == 0) {
-            BSConnectPoint::Parent *released = forward.pPtr;
+            BSConnectPoint::Parent *released = ppoint.pPtr;
             released->~Parent();
             BSConnectPoint::Parent::operator delete(released);
         }
     }
 
-    BodyArena bodies;
-    bhkUtilFunctions_GatherNPCollisionObjects(root, bodies);
-    CreateDropProxy(bodies, ClampUp, ZOffset, DropProxyA);
+    BodyArena scrapBodyA;
+    bhkUtilFunctions_GatherNPCollisionObjects(root, scrapBodyA);
+    CreateDropProxy(scrapBodyA, ClampUp, ZOffset, DropProxyA);
     DropProxyExtents.setEmpty();
     for (hknpShape **it = First(DropProxyA), **end = Last(DropProxyA); it != end; ++it) {
         if (*it) {
@@ -230,7 +230,7 @@ void Workshop::PlacementItemData::Set(TESObjectREFR &arPlacementItem) {
             DropProxyExtents.includeAabb(box);
         }
     }
-    BSTObjectArena_CopyTo_bhkNPCollisionObject(&bodies, BodyA);
+    BSTObjectArena_CopyTo_bhkNPCollisionObject(&scrapBodyA, BodyA);
     DropProxyIndex = 0;
     if (BodyA.size > 1) {
         float lowest = FLT_MAX;

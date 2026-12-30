@@ -127,11 +127,11 @@ void* BSGraphics_RenderTargetManager_AcquireRenderTarget(void*, int, int, int);
 void BSGraphics_RenderTargetManager_ReleaseRenderTarget(void*, int);
 void* ImageSpaceManager_Gamma(int, int, unsigned char);
 
-void ScreenShot_BufferScreenShot(Object* apArg1, unsigned int apArg2, unsigned int apArg3, int apArg4)
+void ScreenShot_BufferScreenShot(Object* apArg1, unsigned int auiSourceRenderTarget, unsigned int auiDestinationRenderTarget, int aeUsage)
 {
-    BSGraphics_RenderTargetManager_AcquireRenderTarget(BSGraphics_gRenderTargetManager, apArg3, apArg3, apArg4);
+    BSGraphics_RenderTargetManager_AcquireRenderTarget(BSGraphics_gRenderTargetManager, auiDestinationRenderTarget, auiDestinationRenderTarget, aeUsage);
     BSGraphics_Renderer_Lock(BSGraphics_gRenderer);
-    ImageSpaceManager_Gamma(apArg2, apArg3, 1);
+    ImageSpaceManager_Gamma(auiSourceRenderTarget, auiDestinationRenderTarget, 1);
     {
         unsigned char tmp[16];
         void* result4 = BSFixedString_ctor_char(tmp, "BufferedScreenshot");
@@ -158,10 +158,10 @@ void ScreenShot_BufferScreenShot(Object* apArg1, unsigned int apArg2, unsigned i
         BSFixedString_dtor(tmp);
     }
     NiTexture* value10 = apArg1->m0;
-    void* result8 = BSGraphics_RenderTargetManager_SaveRenderTargetToTexture(BSGraphics_gRenderTargetManager, apArg3, 0, 0, apArg4);
+    void* result8 = BSGraphics_RenderTargetManager_SaveRenderTargetToTexture(BSGraphics_gRenderTargetManager, auiDestinationRenderTarget, 0, 0, aeUsage);
     value10->pRendererTexture = result8;
     BSGraphics_Renderer_Unlock(BSGraphics_gRenderer);
-    BSGraphics_RenderTargetManager_ReleaseRenderTarget(BSGraphics_gRenderTargetManager, apArg3);
+    BSGraphics_RenderTargetManager_ReleaseRenderTarget(BSGraphics_gRenderTargetManager, auiDestinationRenderTarget);
 }
 }   // namespace ns_ScreenShot_BufferScreenShot
 
@@ -182,13 +182,13 @@ void ScreenShot_SaveScreenShot(char* apSaveFile, char* aspScreenshot)
         uint32_t unused8;
         uint32_t fC;
     };
-    Local20 out1;
+    Local20 textureAccess;
     BSGraphics_Renderer_Lock(BSGraphics_gRenderer);
     char* value2 = *reinterpret_cast<char**>(aspScreenshot);
     char* value3 = *reinterpret_cast<char**>((value2 + 0x38));
-    BSGraphics_Renderer_MapTexture(BSGraphics_gRenderer, value3, 1, &out1);
-    uint32_t value5 = out1.fC;
-    char* value6 = out1.f0;
+    BSGraphics_Renderer_MapTexture(BSGraphics_gRenderer, value3, 1, &textureAccess);
+    uint32_t value5 = textureAccess.fC;
+    char* value6 = textureAccess.f0;
     BGSSaveLoadFile_Write(apSaveFile, value6, value5);
     char* value8 = *reinterpret_cast<char**>(aspScreenshot);
     char* value9 = *reinterpret_cast<char**>((value8 + 0x38));

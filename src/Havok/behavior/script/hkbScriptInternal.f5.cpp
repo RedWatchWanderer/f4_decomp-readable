@@ -4038,13 +4038,13 @@ static inline bool followedBy(const char *p, const char *end, char ch) {
 }
 
 // src: PC_PDB_2019 0x141a3f1d0
-rg_state *parse_pattern(lua_State *s, const char *p, size_t len, int plain,
+rg_state *parse_pattern(lua_State *s, const char *unsafePattern, size_t len, int plain,
                         char *buffer) {
   State *captures[10];
-  PendingLinks links;
-  links.second = 0;
+  PendingLinks outlist;
+  outlist.second = 0;
   int count = 0, open = 0;
-  const char *end = p + len;
+  const char *end = unsafePattern + len;
   size_t bytes = len * sizeof(State) + 168;
   char *storage = buffer;
   if (!storage || bytes > 2088)
@@ -4054,59 +4054,59 @@ rg_state *parse_pattern(lua_State *s, const char *p, size_t len, int plain,
   State **cursor = reinterpret_cast<State **>(&buffer);
   rg_state *start =
       static_cast<rg_state *>(hkbInternal_hks_rg_new_state(s, cursor, Start, 0, limit));
-  if (!plain && current(p, end) == '^') {
+  if (!plain && current(unsafePattern, end) == '^') {
     start->value = 1;
-    ++p;
+    ++unsafePattern;
   }
   State *last = start;
-  links.first = &start->out0;
+  outlist.first = &start->out0;
   size_t depth = 0;
   int repeatable = 0;
-  while (p < end) {
-    unsigned char ch = plain ? 'x' : current(p, end);
+  while (unsafePattern < end) {
+    unsigned char ch = plain ? 'x' : current(unsafePattern, end);
     switch (ch) {
     case '%': {
-      if (++p >= end)
+      if (++unsafePattern >= end)
         return 0;
-      if (isdigit(*p)) {
-        int capture = *p - '0';
+      if (isdigit(*unsafePattern)) {
+        int capture = *unsafePattern - '0';
         if (!hkbInternal_hks_check_capture(start, capture))
           return 0;
         last = hkbInternal_hks_rg_new_state(s, cursor, BackReference, capture, limit);
       } else {
-        int code = hkbInternal_hks_parse_predefined_character_set(*p);
+        int code = hkbInternal_hks_parse_predefined_character_set(*unsafePattern);
         if (code > Any) {
           last = hkbInternal_hks_rg_new_state(s, cursor, CharClass, 0, limit);
           last->bitmap = predefined_sets[code - 257];
         } else if (code == 'b') {
-          if (++p == end)
+          if (++unsafePattern == end)
             return 0;
           last = hkbInternal_hks_rg_new_state(s, cursor, Balanced, 0, limit);
           int *pair = reinterpret_cast<int *>(buffer);
           buffer += sizeof(int) * 2;
           last->delimiters = pair;
-          last->delimiters[0] = current(p, end);
-          ++p;
-          last->delimiters[1] = current(p, end);
+          last->delimiters[0] = current(unsafePattern, end);
+          ++unsafePattern;
+          last->delimiters[1] = current(unsafePattern, end);
         } else {
           // An escaped ordinary character uses the literal transition.
           goto literal;
         }
       }
-      hkbInternal_hks_patchout_handling(&links, last, &last->out0, 0);
-      ++p;
+      hkbInternal_hks_patchout_handling(&outlist, last, &last->out0, 0);
+      ++unsafePattern;
       repeatable = 1;
       break;
     }
     case '(':
       last = hkbInternal_hks_rg_new_state(s, cursor, OpenCapture, ++count, limit);
-      hkbInternal_hks_patchout_handling(&links, last, &last->out0, 0);
-      if (followedBy(p, end, ')')) {
-        p += 2;
+      hkbInternal_hks_patchout_handling(&outlist, last, &last->out0, 0);
+      if (followedBy(unsafePattern, end, ')')) {
+        unsafePattern += 2;
       } else {
         ++open;
         captures[depth++] = last;
-        ++p;
+        ++unsafePattern;
       }
       repeatable = 0;
       break;
@@ -4116,32 +4116,32 @@ rg_state *parse_pattern(lua_State *s, const char *p, size_t len, int plain,
       --open;
       last = hkbInternal_hks_rg_new_state(s, cursor, CloseCapture, captures[--depth]->value,
                            limit);
-      hkbInternal_hks_patchout_handling(&links, last, &last->out0, 0);
-      ++p;
+      hkbInternal_hks_patchout_handling(&outlist, last, &last->out0, 0);
+      ++unsafePattern;
       repeatable = 0;
       break;
     case '.':
       last = hkbInternal_hks_rg_new_state(s, cursor, Any, 0, limit);
-      hkbInternal_hks_patchout_handling(&links, last, &last->out0, 0);
-      ++p;
+      hkbInternal_hks_patchout_handling(&outlist, last, &last->out0, 0);
+      ++unsafePattern;
       repeatable = 1;
       break;
     case '[': {
       int first = -1;
       int range = 0;
       last = hkbInternal_hks_rg_new_state(s, cursor, CharClass, 0, limit);
-      hkbInternal_hks_patchout_handling(&links, last, &last->out0, 0);
+      hkbInternal_hks_patchout_handling(&outlist, last, &last->out0, 0);
       Bitmap256 *set = reinterpret_cast<Bitmap256 *>(buffer);
       buffer += sizeof(Bitmap256);
       last->bitmap = set;
       hkbInternal_hks_bitmap_clear(set);
-      ++p;
-      if (current(p, end) == '^') {
+      ++unsafePattern;
+      if (current(unsafePattern, end) == '^') {
         last->value = 1;
-        ++p;
+        ++unsafePattern;
       }
       do {
-        switch (current(p, end)) {
+        switch (current(unsafePattern, end)) {
         case '-':
           if (first != -1) {
             range = 1;
@@ -4150,15 +4150,15 @@ rg_state *parse_pattern(lua_State *s, const char *p, size_t len, int plain,
           // A leading hyphen is a literal in the class.
           goto member;
         case '%': {
-          if (++p >= end)
+          if (++unsafePattern >= end)
             return 0;
-          int code = hkbInternal_hks_parse_predefined_character_set(*p++);
+          int code = hkbInternal_hks_parse_predefined_character_set(*unsafePattern++);
           if (code < Any) {
             if (range == 1) {
               bitmap_set_range(set, first, code);
               range = 0;
               first = -1;
-            } else if (current(p, end) == '-') {
+            } else if (current(unsafePattern, end) == '-') {
               first = code;
             } else {
               hkbInternal_hks_bitmap_set(set, code);
@@ -4176,27 +4176,27 @@ rg_state *parse_pattern(lua_State *s, const char *p, size_t len, int plain,
         default:
         member:
           if (range == 1) {
-            bitmap_set_range(set, first, current(p, end));
+            bitmap_set_range(set, first, current(unsafePattern, end));
             range = 0;
             first = -1;
-          } else if (followedBy(p, end, '-')) {
-            first = *p;
+          } else if (followedBy(unsafePattern, end, '-')) {
+            first = *unsafePattern;
           } else {
-            hkbInternal_hks_bitmap_set(set, current(p, end));
+            hkbInternal_hks_bitmap_set(set, current(unsafePattern, end));
           }
           break;
         }
-        ++p;
-      } while (p < end && *p != ']');
+        ++unsafePattern;
+      } while (unsafePattern < end && *unsafePattern != ']');
       if (range == 1) {
         hkbInternal_hks_bitmap_set(set, first);
         hkbInternal_hks_bitmap_set(set, '-');
       }
-      if (p >= end)
+      if (unsafePattern >= end)
         return 0;
       if (last->value)
         bitmap_negate(set, set);
-      ++p;
+      ++unsafePattern;
       repeatable = 1;
       break;
     }
@@ -4207,13 +4207,13 @@ rg_state *parse_pattern(lua_State *s, const char *p, size_t len, int plain,
         goto literal;
       State *repeat = create_repeat(s, cursor, start, last,
                                     ch == '*' ? Greedy : Minimal, limit);
-      links.first = &repeat->out0;
-      links.second = 0;
+      outlist.first = &repeat->out0;
+      outlist.second = 0;
       repeat->out1 = last;
       last->out0 = repeat;
       last = repeat;
       int count = 0, open = 0;
-      ++p;
+      ++unsafePattern;
       repeatable = 0;
       break;
     }
@@ -4223,9 +4223,9 @@ rg_state *parse_pattern(lua_State *s, const char *p, size_t len, int plain,
         goto literal;
       State *repeat = hkbInternal_hks_rg_new_state(s, cursor, GreedyPlus, 0, limit);
       repeat->out1 = last;
-      hkbInternal_hks_patchout_handling(&links, repeat, &repeat->out0, 0);
+      hkbInternal_hks_patchout_handling(&outlist, repeat, &repeat->out0, 0);
       last = repeat;
-      ++p;
+      ++unsafePattern;
       repeatable = 0;
       break;
     }
@@ -4234,34 +4234,34 @@ rg_state *parse_pattern(lua_State *s, const char *p, size_t len, int plain,
       if (!repeatable)
         goto literal;
       State *repeat = create_repeat(s, cursor, start, last, Optional, limit);
-      links.first = &last->out0;
-      links.second = &repeat->out1;
+      outlist.first = &last->out0;
+      outlist.second = &repeat->out1;
       repeat->out0 = last;
       last = repeat;
-      ++p;
+      ++unsafePattern;
       repeatable = 0;
       break;
     }
     case '$':
-      if (p + 1 == end) {
+      if (unsafePattern + 1 == end) {
         start->value |= 2;
-        ++p;
+        ++unsafePattern;
         repeatable = 0;
         break;
       }
       // Only a trailing dollar sign anchors the pattern.
     default:
     literal:
-      last = hkbInternal_hks_rg_new_state(s, cursor, static_cast<unsigned char>(*p), 0, limit);
-      hkbInternal_hks_patchout_handling(&links, last, &last->out0, 0);
-      ++p;
+      last = hkbInternal_hks_rg_new_state(s, cursor, static_cast<unsigned char>(*unsafePattern), 0, limit);
+      hkbInternal_hks_patchout_handling(&outlist, last, &last->out0, 0);
+      ++unsafePattern;
       repeatable = 1;
       break;
     }
   }
   if (open)
     return 0;
-  hkbInternal_hks_patchout_handling(&links, hkbInternal_hks_rg_new_state(s, cursor, End, 0, limit), 0, 0);
+  hkbInternal_hks_patchout_handling(&outlist, hkbInternal_hks_rg_new_state(s, cursor, End, 0, limit), 0, 0);
   start->num_captures = count;
   return start;
 }

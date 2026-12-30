@@ -24,10 +24,10 @@ struct hkStringPtr
 
 void assign_hkStringPtr(hkStringPtr*, unsigned __int64, unsigned int);
 
-hkStringPtr* hkStringPtr_ctor_char(hkStringPtr* apThis, unsigned __int64 auiArg1, unsigned int auiArg2)
+hkStringPtr* hkStringPtr_ctor_char(hkStringPtr* apThis, unsigned __int64 string, unsigned int auiArg2)
 {
 	apThis->m_stringAndFlag = 0;
-	assign_hkStringPtr(apThis, auiArg1, (unsigned int)auiArg2 | 0xffffffff);
+	assign_hkStringPtr(apThis, string, (unsigned int)auiArg2 | 0xffffffff);
 	return apThis;
 }
 }   // namespace ns_hkStringPtr_ctor_char
@@ -42,10 +42,10 @@ struct hkStringPtr {
 void assign_hkStringPtr(void* object, void* a, int count);
 
 // src: reasoned; clears the pointer, calls assign_hkStringPtr with the other arguments, returns the object. Name unknown.
-hkStringPtr* hkStringPtr_ctor_int(hkStringPtr* object, void* a, int count)
+hkStringPtr* hkStringPtr_ctor_int(hkStringPtr* object, void* s, int len)
 {
     object->m_stringAndFlag = 0;
-    assign_hkStringPtr(object, a, count);
+    assign_hkStringPtr(object, s, len);
     return object;
 }
 }   // namespace ns_hkStringPtr_ctor_int
@@ -100,9 +100,9 @@ struct Arg1
 
 void assign_hkStringPtr(unsigned __int64, unsigned __int64, unsigned int);
 
-unsigned __int64 hkStringPtr_operator_assign(unsigned __int64 auiArg0, Arg1* apArg1, unsigned int auiArg2)
+unsigned __int64 hkStringPtr_operator_assign(unsigned __int64 auiArg0, Arg1* string, unsigned int auiArg2)
 {
-	assign_hkStringPtr(auiArg0, apArg1->u0 & 0xfffffffffffffffe, (unsigned int)auiArg2 | 0xffffffff);
+	assign_hkStringPtr(auiArg0, string->u0 & 0xfffffffffffffffe, (unsigned int)auiArg2 | 0xffffffff);
 	return auiArg0;
 }
 }   // namespace ns_hkStringPtr_operator_assign
@@ -149,12 +149,12 @@ struct hkStringPtr {
 void assign_hkStringPtr(hkStringPtr* slot, void* value, int delta);
 
 // Assigns a new reference to the slot, dropping the previous one.
-void hkStringPtr::setPointerAligned(uintptr_t value)
+void hkStringPtr::setPointerAligned(uintptr_t s)
 {
-    if ((this->value & ~(uintptr_t)1) == value)
+    if ((this->value & ~(uintptr_t)1) == s)
         return;
     assign_hkStringPtr(this, 0, -1);
-    this->value = value;
+    this->value = s;
 }
 }   // namespace ns_hkStringPtr_setPointerAligned
 
@@ -199,17 +199,17 @@ struct ThreadContext
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
-char* strNdup_hkStringPtr(void* source, int maxLength)
+char* strNdup_hkStringPtr(void* src, int maxlen)
 {
-    int length = hkString_strLen(source);
+    int length = hkString_strLen(src);
     int copyLength = length;
-    if (length > maxLength)
-        copyLength = maxLength;
+    if (length > maxlen)
+        copyLength = maxlen;
 
     ThreadContext* threadContext = (ThreadContext*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     char* buffer = (char*)hkMemoryRouter_easyAlloc(threadContext->unk58, copyLength + 1);
 
-    hkString_strNcpy(buffer, source, copyLength);
+    hkString_strNcpy(buffer, src, copyLength);
     buffer[copyLength] = 0;
     return buffer;
 }
@@ -262,10 +262,10 @@ struct ThreadContext {
 void hkMemoryRouter_easyAlloc(void* allocator, unsigned int value);
 
 // src: Windows import (TlsGetValue); hkMemoryRouter_easyAlloc on this thread context +0x58 allocator with the value. Name unknown.
-void hkAllocate_char(unsigned int value)
+void hkAllocate_char(unsigned int numberOfObjects)
 {
     ThreadContext* context = static_cast<ThreadContext*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    hkMemoryRouter_easyAlloc(context->allocator, value);
+    hkMemoryRouter_easyAlloc(context->allocator, numberOfObjects);
 }
 }   // namespace ns_hkAllocate_char
 
@@ -358,11 +358,11 @@ struct hkArray16 {
     int32_t m_capacityAndFlags;
 };
 
-int32_t* hkArrayBase_char_reserve_hkStringPtr(hkArray16* self, int32_t* res, void* alloc, int numElem) {
+int32_t* hkArrayBase_char_reserve_hkStringPtr(hkArray16* self, int32_t* res, void* alloc, int n) {
     int cap = self->m_capacityAndFlags & 0x3fffffff;
-    if (cap < numElem) {
+    if (cap < n) {
         int cap2 = cap + cap;
-        hkArrayUtil_reserve(res, alloc, self, (numElem < cap2) ? cap2 : numElem, 1);
+        hkArrayUtil_reserve(res, alloc, self, (n < cap2) ? cap2 : n, 1);
         return res;
     }
     *res = 0;
@@ -407,16 +407,16 @@ extern void* hkContainerHeapAllocator_s_alloc;
 // Grows the buffer's storage to at least `capacity` elements.
 void hkArrayUtil_reserve(uint32_t* result, void* allocator, GrowableBuffer* buffer, int capacity, uint32_t itemSize);
 
-uint32_t* hkArray_char_hkContainerHeapAllocator_reserve(GrowableBuffer* buffer, uint32_t* result, int count)
+uint32_t* hkArray_char_hkContainerHeapAllocator_reserve(GrowableBuffer* buffer, uint32_t* result, int size)
 {
     int capacity = (int)(buffer->capacityFlags & 0x3fffffff);
-    if (capacity < count)
+    if (capacity < size)
     {
         capacity += capacity;
-        if (count < capacity)
-            count = capacity;
+        if (size < capacity)
+            size = capacity;
 
-        hkArrayUtil_reserve(result, &hkContainerHeapAllocator_s_alloc, buffer, count, 1);
+        hkArrayUtil_reserve(result, &hkContainerHeapAllocator_s_alloc, buffer, size, 1);
         return result;
     }
 

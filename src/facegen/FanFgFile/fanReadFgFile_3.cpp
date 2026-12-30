@@ -45,9 +45,9 @@ bool fanReadFgFile(FutBinaryFileC& ff, FanFgFileDataS& fgData);
 // src: PC_PDB_2019 0x14292f990
 bool fanReadFgFile(const std::string& fname, FanFgFileDataS& fgData)
 {
-    FutBinaryFileC ff(std::string("FRFG0001"));
-    const bool bOpened = ff.openForRead(fname);
+    FutBinaryFileC file(std::string("FRFG0001"));
+    const bool bOpened = file.openForRead(fname);
     if (bOpened)
-        fanReadFgFile(ff, fgData);
+        fanReadFgFile(file, fgData);
     return bOpened;
 }

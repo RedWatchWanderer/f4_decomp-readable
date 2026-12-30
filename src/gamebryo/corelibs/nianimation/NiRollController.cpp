@@ -113,11 +113,11 @@ public:
     NiRollController* CreateClone(NiCloningProcess& cloning);   // CreateClone
 };
 
-NiRollController* NiRollController::CreateClone(NiCloningProcess& cloning)
+NiRollController* NiRollController::CreateClone(NiCloningProcess& kCloning)
 {
     ScopedMemoryContext context(0x74);
     NiRollController* clone = new NiRollController;
-    NiFloatController_CopyMembers(clone, cloning);
+    NiFloatController_CopyMembers(clone, kCloning);
     return clone;
 }
 }   // namespace ns_NiRollController_CreateClone
@@ -397,11 +397,11 @@ extern const void* const NiRollController_vftable; // NiRollController vtable
 void NiTimeController_ctor(NiRollController* controller); // NiTimeController::NiTimeController
 
 // src: RTTI NiRollController; constructor taking the float data
-NiRollController* NiRollController_ctor(NiRollController* controller, NiFloatData* data)
+NiRollController* NiRollController_ctor(NiRollController* controller, NiFloatData* pData)
 {
     NiTimeController_ctor(controller);
     controller->vtable = &NiFloatController_vftable;
-    controller->floatData.Init(data);
+    controller->floatData.Init(pData);
     controller->lastValue = 0.0f;
     controller->vtable = &NiRollController_vftable;
     return controller;

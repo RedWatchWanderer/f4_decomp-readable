@@ -268,10 +268,10 @@ struct PostFlushNotify
 void BSResource_EntryQueue_BSResource_IEntryDB_PostFlushNotify_Push(Slot* slot) throw();
 extern void (*BSResource_IEntryDB_QRequestQueuedCB_instance)();
 
-void BSResource_IEntryDB_RegisterPostFlushNotify(IEntryDB* table, PostFlushNotify* item, uint32_t index)
+void BSResource_IEntryDB_RegisterPostFlushNotify(IEntryDB* table, PostFlushNotify* apNotify, uint32_t aPriority)
 {
-    item->field08 = 0;
-    BSResource_EntryQueue_BSResource_IEntryDB_PostFlushNotify_Push(&table->slots[index & 7]);
+    apNotify->field08 = 0;
+    BSResource_EntryQueue_BSResource_IEntryDB_PostFlushNotify_Push(&table->slots[aPriority & 7]);
     BSResource_IEntryDB_QRequestQueuedCB_instance();
 }
 }   // namespace ns_BSResource_IEntryDB_RegisterPostFlushNotify
@@ -295,10 +295,10 @@ struct IEntryDB
     bool BSResource_IEntryDB_ExistsIn(void* key);
 };
 
-bool IEntryDB::BSResource_IEntryDB_ExistsIn(void* key)
+bool IEntryDB::BSResource_IEntryDB_ExistsIn(void* arID)
 {
     Tables tables;
-    bool result = BSResource_SDirectory2_Exists(BSResource_SDirectory2_GetReader(&tables)->owner, key);
+    bool result = BSResource_SDirectory2_Exists(BSResource_SDirectory2_GetReader(&tables)->owner, arID);
     ClearTables(tables.owner);
     return result;
 }
@@ -324,10 +324,10 @@ public:
 
 void BSResource_EntryBucketQueue_MergeBucketsFromToAbsolute(void*, unsigned int, unsigned int);
 
-void IEntryDB::MergePrioritiesFromTo(unsigned int auiArg1, unsigned int auiArg2)
+void IEntryDB::MergePrioritiesFromTo(unsigned int auiFrom, unsigned int auiTo)
 {
 	V4();
-	BSResource_EntryBucketQueue_MergeBucketsFromToAbsolute(&k8, (unsigned int)auiArg1, (unsigned int)auiArg2);
+	BSResource_EntryBucketQueue_MergeBucketsFromToAbsolute(&k8, (unsigned int)auiFrom, (unsigned int)auiTo);
 }
 }   // namespace ns_BSResource_IEntryDB_MergePrioritiesFromTo
 
@@ -882,29 +882,29 @@ bool BSResource_SDirectory2_HandlePolicy_ReleaseReader(void* callContext);
 bool BSResource_SDirectory2_Retrieve_ID_Stream(void* target, EntryBase* context, void* state);
 LookupResult* BSResource_SDirectory2_GetReader(void** callContext);
 
-int BSResource_EntryDBBaseUtil_GetOrCreateEntryStream(EntryBase* context, void* value, Location* handler, void* state)
+int BSResource_EntryDBBaseUtil_GetOrCreateEntryStream(EntryBase* context, void* apNameText, Location* apSearchLocation, void* arspResult)
 {
     int result = 1;
     void* callContext;
 
     LookupResult* lookup = BSResource_SDirectory2_GetReader(&callContext);
-    bool found = BSResource_SDirectory2_Retrieve_ID_Stream(lookup->unk00, context, state);
+    bool found = BSResource_SDirectory2_Retrieve_ID_Stream(lookup->unk00, context, arspResult);
     BSResource_SDirectory2_HandlePolicy_ReleaseReader(callContext);
 
     if (found)
     {
         result = 0;
     }
-    else if (BSResource_AllowRuntimeStreamCreation != 0 && handler != 0)
+    else if (BSResource_AllowRuntimeStreamCreation != 0 && apSearchLocation != 0)
     {
         callContext = 0;
-        if (value != 0)
-            result = handler->unk18(value, state, &callContext, false, 0);
+        if (apNameText != 0)
+            result = apSearchLocation->unk18(apNameText, arspResult, &callContext, false, 0);
         else
             result = 2;
     }
 
-    BSTSmartPointer_operator_assign_BSResource_TESDataHandler(&context->unk10, state);
+    BSTSmartPointer_operator_assign_BSResource_TESDataHandler(&context->unk10, arspResult);
     return result;
 }
 }   // namespace ns_BSResource_EntryDBBaseUtil_GetOrCreateEntryStream
@@ -1699,29 +1699,29 @@ struct Collector
     void BSResourceEntryDB_lambda_11bd7638_operator_call(Item* item);
 };
 
-void Collector::BSResourceEntryDB_lambda_11bd7638_operator_call(Item* item)
+void Collector::BSResourceEntryDB_lambda_11bd7638_operator_call(Item* apNotify)
 {
-    long previous = _InterlockedCompareExchange(&item->state, 1, 0);
+    long previous = _InterlockedCompareExchange(&apNotify->state, 1, 0);
     if (previous == 0)
     {
         _mm_mfence();
-        if (item->Accept())
+        if (apNotify->Accept())
         {
-            *list->tail = item;
-            list->tail = &item->next;
+            *list->tail = apNotify;
+            list->tail = &apNotify->next;
             ++*count;
             _mm_mfence();
-            item->state = 0;
+            apNotify->state = 0;
         }
         else
         {
-            item->state = 0;
-            item->Release();
+            apNotify->state = 0;
+            apNotify->Release();
         }
     }
     else if (previous == 2)
     {
-        item->Release();
+        apNotify->Release();
     }
 }
 }   // namespace ns_BSResourceEntryDB_lambda_11bd7638_operator_call
@@ -1795,15 +1795,15 @@ struct TaskQueue
 struct TaskDispatcher;
 void BSResourceEntryDB_lambda_11bd7638_operator_call(TaskDispatcher* dispatcher, QueuedTask* task);
 
-void BSResource_EntryBucketQueue_LooseProcessAbsolute(TaskQueue* queues, uint32_t queueIndex, TaskDispatcher* dispatcher)
+void BSResource_EntryBucketQueue_LooseProcessAbsolute(TaskQueue* queues, uint32_t auiBucket, TaskDispatcher* aFunctor)
 {
-    TaskQueue& queue = queues[queueIndex];
+    TaskQueue& queue = queues[auiBucket];
     if (queue.head)
     {
         QueuedTask* task = 0;
         while (queue.TryPop(task))
         {
-            BSResourceEntryDB_lambda_11bd7638_operator_call(dispatcher, task);
+            BSResourceEntryDB_lambda_11bd7638_operator_call(aFunctor, task);
         }
     }
 }
@@ -1932,12 +1932,12 @@ struct LockedList {
 };
 
 // Appends a chain of nodes: first is its first node and lastLink the link field of its last one.
-void LockedList::BSResource_EntryQueue_BSResource_IEntryDB_PostFlushNotify_Join(ListNode* first, ListNode** lastLink)
+void LockedList::BSResource_EntryQueue_BSResource_IEntryDB_PostFlushNotify_Join(ListNode* apHead, ListNode** appTail)
 {
-    if (first) {
+    if (apHead) {
         lock.Lock();
-        *tailLink = first;
-        tailLink = lastLink;
+        *tailLink = apHead;
+        tailLink = appTail;
         lock.Unlock();
     }
 }
@@ -2073,7 +2073,7 @@ struct Queue
     PostFlushNotify** tail;      // 0x10
 };
 
-bool Queue::BSResource_EntryQueue_BSResource_IEntryDB_PostFlushNotify_Pop(PostFlushNotify** out)
+bool Queue::BSResource_EntryQueue_BSResource_IEntryDB_PostFlushNotify_Pop(PostFlushNotify** arpEntry)
 {
     uint32_t spins = 0;
     while (_InterlockedCompareExchange(&lock, 1, 0) != 0)
@@ -2093,7 +2093,7 @@ bool Queue::BSResource_EntryQueue_BSResource_IEntryDB_PostFlushNotify_Pop(PostFl
     PostFlushNotify* node = head;
     if (node)
     {
-        *out = node;
+        *arpEntry = node;
         head = node->pNext;
         node->pNext = 0;
         result = true;
@@ -2173,9 +2173,9 @@ struct FreeList {
     void** tail;
 };
 
-void BSResource_EntryQueue_BSResource_IEntryDB_PostFlushNotify_Push(FreeList* list, void* item)
+void BSResource_EntryQueue_BSResource_IEntryDB_PostFlushNotify_Push(FreeList* list, void* apEntry)
 {
-    if (item == 0)
+    if (apEntry == 0)
         return;
 
     uint32_t spinCount = 0;
@@ -2189,8 +2189,8 @@ void BSResource_EntryQueue_BSResource_IEntryDB_PostFlushNotify_Push(FreeList* li
     }
     _mm_mfence();
 
-    *list->tail = item;
-    list->tail = (void**)((char*)item + 0x10);
+    *list->tail = apEntry;
+    list->tail = (void**)((char*)apEntry + 0x10);
 
     _mm_mfence();
     _InterlockedExchange((long*)&list->lock.owningThread, 0);

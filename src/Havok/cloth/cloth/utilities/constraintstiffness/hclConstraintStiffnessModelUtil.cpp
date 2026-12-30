@@ -35,9 +35,9 @@ struct hclClothInstance
     void hclConstraintStiffnessModelUtil_setStiffnessModel_hclClothInstance(int a, float b, float c);
 };
 
-void hclClothInstance::hclConstraintStiffnessModelUtil_setStiffnessModel_hclClothInstance(int a, float b, float c)
+void hclClothInstance::hclConstraintStiffnessModelUtil_setStiffnessModel_hclClothInstance(int stiffnessModel, float slowMotionFactor, float worldSteppingFactor)
 {
     for (int i = 0; i < m_simClothInstances_m_size; ++i)
-        hclConstraintStiffnessModelUtil_setStiffnessModel_hclSimClothInstance(m_simClothInstances_m_data[i], a, b, c);
+        hclConstraintStiffnessModelUtil_setStiffnessModel_hclSimClothInstance(m_simClothInstances_m_data[i], stiffnessModel, slowMotionFactor, worldSteppingFactor);
 }
 }   // namespace ns_hclConstraintStiffnessModelUtil_setStiffnessModel_hclClothInstance

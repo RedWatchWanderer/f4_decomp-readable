@@ -53,14 +53,14 @@ struct ObjectStream;
 void NiTriBasedGeom_CopyMembers(ObjectStream* stream, NiTriShape* object, void* arg) throw();
 
 // Creates a NiTriShape with the thread context set to 0x3b and loads it from the stream.
-NiTriShape* NiTriShape_CreateClone(ObjectStream* stream, void* arg)
+NiTriShape* NiTriShape_CreateClone(ObjectStream* stream, void* kCloning)
 {
     ContextScope scope(0x3b);
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(NiTriShape), 0x10, true);
     NiTriShape* object = memory ? new (memory) NiTriShape() : nullptr;
-    NiTriBasedGeom_CopyMembers(stream, object, arg);
+    NiTriBasedGeom_CopyMembers(stream, object, kCloning);
     return object;
 }
 }   // namespace ns_NiTriShape_CreateClone
@@ -204,7 +204,7 @@ void* NiTriShapeData_ctor_NiPoint2_DataFlags(void*, uint16_t, Ptr, Ptr, void*, u
 void NiTriBasedGeom_ctor_NiTriBasedGeomData(void*, void*) throw();
 void MemoryManager_UpdateInitState(void*, void*) throw();
 
-void* NiTriShape_ctor_NiPoint2_DataFlags(NiTriShape* self, uint16_t count, Ptr a, Ptr b, void* c, uint32_t d, uint16_t e, void* f)
+void* NiTriShape_ctor_NiPoint2_DataFlags(NiTriShape* self, uint16_t usVertices, Ptr pkVertex, Ptr pkNormal, void* pkTexture, uint32_t eNBTMethod, uint16_t usTriangles, void* pusTriList)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
     {
@@ -213,7 +213,7 @@ void* NiTriShape_ctor_NiPoint2_DataFlags(NiTriShape* self, uint16_t count, Ptr a
     void* data = MemoryManager_Instance_cbuffer.Allocate(0x90, 0, false);
     if (data)
     {
-        data = NiTriShapeData_ctor_NiPoint2_DataFlags(data, count, a, b, c, d, e, f);
+        data = NiTriShapeData_ctor_NiPoint2_DataFlags(data, usVertices, pkVertex, pkNormal, pkTexture, eNBTMethod, usTriangles, pusTriList);
     }
     NiTriBasedGeom_ctor_NiTriBasedGeomData(self, data);
     ((void**)self)[0] = NiTriShape_vftable;

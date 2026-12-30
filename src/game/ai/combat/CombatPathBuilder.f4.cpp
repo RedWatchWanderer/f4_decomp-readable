@@ -403,8 +403,8 @@ bool CombatRayCastPath::GetResult(BSPathingLocation& arLocation)
 {
     if (eResult == RAYCASTPATH_RESULT_NONE)
     {
-        BSScrapArray<BSNavmeshEdgeLocation> kEdges;
-        BSScrapArray<BSPathingNode> kNodes;
+        BSScrapArray<BSNavmeshEdgeLocation> edgeArray;
+        BSScrapArray<BSPathingNode> nodeArray;
 
         const BSPathingLocation* pStart = &StartLocation;
         if ((pStart->uiFlags & 2u) > 0)
@@ -414,10 +414,10 @@ bool CombatRayCastPath::GetResult(BSPathingLocation& arLocation)
             BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> spPathRequest(spRequest);
             bool bAwayFromStart = (StartLocation.uiFlags & 2u) > 0;
 
-            eResult = GetPathManager().GetRayCastPathToNavMesh(spPathRequest, kEdges, *pStart, kNodes, !bAwayFromStart);
+            eResult = GetPathManager().GetRayCastPathToNavMesh(spPathRequest, edgeArray, *pStart, nodeArray, !bAwayFromStart);
         }
 
-        kNodes.CopyTo(PathNodeArray);
+        nodeArray.CopyTo(PathNodeArray);
 
         if (eResult == RAYCASTPATH_RESULT_SUCCESS)
             BSPathingLocation_operator_assign(arLocation, PathNodeArray[PathNodeArray.size - 1].kLocation);
@@ -666,17 +666,17 @@ struct Array : public BSScrapArrayAllocator, public BSTArrayBase {
 
 // Iterates navmesh smart pointers and removes entries absent from the sorted target array.
 // src: PC_PDB_2019 0x1411e8b80
-void Array::BSTArray_ConditionalRemove_BSNavmesh(Ctx* ctx, bool fastRemove) {
-    Iter it = Begin();
+void Array::BSTArray_ConditionalRemove_BSNavmesh(Ctx* aFunctor, bool abRemoveFast) {
+    Iter curr = Begin();
     int result = 1;
     uint32_t curSize;
-    while (it.ptr != End(curSize = size).ptr && result == 1) {
-        Iter& ref = it;
-        if (SortedFind_BSTSmartPointer_BSNavmesh_BSTSmartPointerIntrusiveRefCount_BSScrapArrayAllocator(ctx->other, ref.ptr) == 0xFFFFFFFFu) {
-            if (fastRemove) {
-                it = RemoveFastAt(ref, curSize);
+    while (curr.ptr != End(curSize = size).ptr && result == 1) {
+        Iter& ref = curr;
+        if (SortedFind_BSTSmartPointer_BSNavmesh_BSTSmartPointerIntrusiveRefCount_BSScrapArrayAllocator(aFunctor->other, ref.ptr) == 0xFFFFFFFFu) {
+            if (abRemoveFast) {
+                curr = RemoveFastAt(ref, curSize);
             } else {
-                it = RemoveOrderedAt(ref);
+                curr = RemoveOrderedAt(ref);
             }
         } else {
             ++ref.ptr;

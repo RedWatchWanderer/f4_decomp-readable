@@ -832,9 +832,9 @@ struct BSDistantObjectInstanceDataBlock {
 void BSGraphics_Renderer_CreateStructuredBuffer(void* table, uint32_t kind, uint32_t size, bool a, bool b, void* data, bool c, bool d);
 
 // Registers the item's data (kind 0x20) with the table at 0x1461e0900.
-void BSDistantObjectInstanceRenderer_CreateTransformBuffer(BSDistantObjectInstanceRenderer* self, BSDistantObjectInstanceDataBlock* item)
+void BSDistantObjectInstanceRenderer_CreateTransformBuffer(BSDistantObjectInstanceRenderer* self, BSDistantObjectInstanceDataBlock* apInstanceData)
 {
-    BSGraphics_Renderer_CreateStructuredBuffer(BSGraphics_gRenderer, 0x20, item->uiInstanceCount, true, false, item->pData, false, false);
+    BSGraphics_Renderer_CreateStructuredBuffer(BSGraphics_gRenderer, 0x20, apInstanceData->uiInstanceCount, true, false, apInstanceData->pData, false, false);
 }
 }   // namespace ns_BSDistantObjectInstanceRenderer_CreateTransformBuffer
 
@@ -881,16 +881,16 @@ class BSDistantObjectInstanceRenderer {
 
 // src: PC_PDB_2019 0x142830980
 BSGraphics::StructuredBuffer* BSDistantObjectInstanceRenderer::CreateVisibilityBuffer(
-    BSDistantObjectInstanceDataBlock* block) {
-    const unsigned count = block->instanceCount;
+    BSDistantObjectInstanceDataBlock* apInstanceData) {
+    const unsigned count = apInstanceData->instanceCount;
     MemoryManager* memory = MemoryManager::GetSingleton();
     const size_t bytes = static_cast<size_t>(count) * sizeof(unsigned);
     unsigned* indices = static_cast<unsigned*>(memory->GetThreadScrapHeap()->Allocate(bytes, 8));
-    for (unsigned index = 0; index < block->instanceCount; ++index)
+    for (unsigned index = 0; index < apInstanceData->instanceCount; ++index)
         indices[index] = index;
 
     BSGraphics::StructuredBuffer* buffer = BSGraphics_gRenderer.CreateStructuredBuffer(
-        sizeof(unsigned), block->instanceCount, true, true, indices, false, false);
+        sizeof(unsigned), apInstanceData->instanceCount, true, true, indices, false, false);
     MemoryManager::GetSingleton()->GetThreadScrapHeap()->Deallocate(indices);
     return buffer;
 }
@@ -939,9 +939,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool BSDistantObjectInstanceRenderer_lambda_e44a435a_operator_call(HandleOwner* owner, void** handle)
+bool BSDistantObjectInstanceRenderer_lambda_e44a435a_operator_call(HandleOwner* owner, void** aHandle)
 {
-    void* entry = *handle;
+    void* entry = *aHandle;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_NiTexture((char*)BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, entry, owner->key);
@@ -966,9 +966,9 @@ namespace ns_BSDistantObjectInstanceRenderer_lambda_f9b34460_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool BSDistantObjectInstanceRenderer_lambda_f9b34460_helper_func_cdecl(void* apArg)
+bool BSDistantObjectInstanceRenderer_lambda_f9b34460_helper_func_cdecl(void* aHandle)
 {
-	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, apArg);
+	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
 	return true;
 }
 }   // namespace ns_BSDistantObjectInstanceRenderer_lambda_f9b34460_helper_func_cdecl
@@ -1380,13 +1380,13 @@ struct BSDistantObjectInstanceRenderer_InstanceBlockArray : BSTArrayHeapAllocato
 };
 
 // Adds a copy of item at the end; returns its index, or -1 when the block could not grow.
-uint32_t BSDistantObjectInstanceRenderer_InstanceBlockArray::Add(const InstanceBlock& item)
+uint32_t BSDistantObjectInstanceRenderer_InstanceBlockArray::Add(const InstanceBlock& aValue)
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(InstanceBlock));
     if (index != (uint32_t)-1) {
-        new (&static_cast<InstanceBlock*>(data)[index]) InstanceBlock(item);
+        new (&static_cast<InstanceBlock*>(data)[index]) InstanceBlock(aValue);
     }
     return index;
 }
@@ -1437,10 +1437,10 @@ struct BSDistantObjectInstanceRenderer_InstanceBlockArray : BSTArrayHeapAllocato
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSDistantObjectInstanceRenderer_InstanceBlockArray::Clear(bool freeMemory)
+void BSDistantObjectInstanceRenderer_InstanceBlockArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -1548,10 +1548,10 @@ struct Array {
 void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
 
 // Reserves room for the count, growing through the allocator.
-void Array::BSTArray_InitialReserve_BSDistantObjectInstanceRenderer(uint32_t count)
+void Array::BSTArray_InitialReserve_BSDistantObjectInstanceRenderer(uint32_t aiReserveSize)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, count, 48);
+    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 48);
 }
 }   // namespace ns_BSTArray_InitialReserve_BSDistantObjectInstanceRenderer
 
@@ -1565,9 +1565,9 @@ struct BSDistantObjectInstanceRenderer_InstanceBlockArray : BSTArrayHeapAllocato
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSDistantObjectInstanceRenderer_InstanceBlockArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSDistantObjectInstanceRenderer_InstanceBlockArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, 48  /* sizeof(BSDistantObjectInstanceRenderer::InstanceBlock) */);
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 48  /* sizeof(BSDistantObjectInstanceRenderer::InstanceBlock) */);
 }
 }   // namespace ns_BSTArray_MoveItems_BSDistantObjectInstanceRenderer
 

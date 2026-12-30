@@ -273,7 +273,7 @@ private:
 };
 
 // src: PC_PDB_2019 0x141244940
-void FirstPersonState::CalculatePitchOffsetMult(float target) {
+void FirstPersonState::CalculatePitchOffsetMult(float afTarget) {
     const float frameTime = appTimer_fDelta;
     const float updateMult = BSTSingletonSDMBase_pinstanceS_VATS->GetPlayerUpdateMult();
     const float deltaTime = updateMult * frameTime;
@@ -286,15 +286,15 @@ void FirstPersonState::CalculatePitchOffsetMult(float target) {
 
     float acceleration;
     float maxSpeed;
-    if (target == 1.0f) {
+    if (afTarget == 1.0f) {
         acceleration = f1stPitchOffsetMultOffAccel_G.uValue.f;
         maxSpeed = f1stPitchOffsetMultOffMaxSpeed_G.uValue.f;
     } else {
         acceleration = f1stPitchOffsetMultOnAccel_G.uValue.f;
         maxSpeed = f1stPitchOffsetMultOnMaxSpeed_G.uValue.f;
     }
-    fPitchOffsetMult = MovementUtils::QuadraticSmoothing(current, velocity, target, 0.0f, deltaTime, acceleration,
-                                                        maxSpeed, target * 0.01f, maxSpeed * 0.01f);
+    fPitchOffsetMult = MovementUtils::QuadraticSmoothing(current, velocity, afTarget, 0.0f, deltaTime, acceleration,
+                                                        maxSpeed, afTarget * 0.01f, maxSpeed * 0.01f);
     const float minimum = f1stPitchOffsetTarget_G.uValue.f * 0.99f;
     if (fPitchOffsetMult > 1.01f)
         fPitchOffsetMult = 1.01f;
@@ -339,9 +339,9 @@ void UpdateHeading(FirstPersonState* tracker)
 {
     if (tracker->p1stPersonCameraObj && tracker->fSittingPitch == 0.0f) {
         float y = 0.0f;
-        float z = 0.0f;
-        float x = 0.0f;
-        NiMatrix3_ToEulerAnglesZXY(tracker->p1stPersonCameraObj->localRotate, &x, &y, &z);
+        float funused = 0.0f;
+        float funused2 = 0.0f;
+        NiMatrix3_ToEulerAnglesZXY(tracker->p1stPersonCameraObj->localRotate, &funused2, &y, &funused);
         y += Actor_GetLooking(pPlayer_2);
         tracker->fTargetPitchOffset = -(y * tracker->fCurrPitchOffsetMult * RAD_TO_DEG_FirstPersonState);
         FirstPersonState_CalculatePitchOffsetChaseValue(tracker);

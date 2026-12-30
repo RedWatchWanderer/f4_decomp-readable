@@ -39,9 +39,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkpDeformableFixedConstraintData(Object* apArg1)
+void cleanupLoadedObjecthkpDeformableFixedConstraintData(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkpDeformableFixedConstraintData
 
@@ -58,9 +58,9 @@ extern char hkpDeformableFixedConstraintData_vftable;
 
 void* getVtablehkpDeformableFixedConstraintData()
 {
-    unsigned char storage[0x170];
+    unsigned char u[0x170];
     hkFinishLoadedObjectFlag flag = { 0 };
-    hkpConstraintData_ctor(storage, flag);
+    hkpConstraintData_ctor(u, flag);
     return &hkpDeformableFixedConstraintData_vftable;
 }
 }   // namespace ns_getVtablehkpDeformableFixedConstraintData

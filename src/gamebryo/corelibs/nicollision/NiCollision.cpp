@@ -21,12 +21,12 @@ extern float NiCollisionConvert_ms_kSphereABV_m_kSphere_m_kCenter_y;
 extern float NiCollisionConvert_ms_kSphereABV_m_kSphere_m_kCenter_z;
 extern uint8_t NiCollisionConvert_ms_kSphereABV;
 
-void* NiCollisionConvert_ConvertToSphereBV_Fast(float scale, const NiPoint3& vec)
+void* NiCollisionConvert_ConvertToSphereBV_Fast(float fRadius, const NiPoint3& kCenter)
 {
-    NiCollisionConvert_ms_kSphereABV_m_kSphere_m_fRadius = scale;
-    NiCollisionConvert_ms_kSphereABV_m_kSphere_m_kCenter_x = vec.x;
-    NiCollisionConvert_ms_kSphereABV_m_kSphere_m_kCenter_y = vec.y;
-    NiCollisionConvert_ms_kSphereABV_m_kSphere_m_kCenter_z = vec.z;
+    NiCollisionConvert_ms_kSphereABV_m_kSphere_m_fRadius = fRadius;
+    NiCollisionConvert_ms_kSphereABV_m_kSphere_m_kCenter_x = kCenter.x;
+    NiCollisionConvert_ms_kSphereABV_m_kSphere_m_kCenter_y = kCenter.y;
+    NiCollisionConvert_ms_kSphereABV_m_kSphere_m_kCenter_z = kCenter.z;
     return &NiCollisionConvert_ms_kSphereABV;
 }
 }   // namespace ns_NiCollisionConvert_ConvertToSphereBV_Fast
@@ -39,7 +39,7 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager*,int*);
 extern const Point NiPoint3_ZERO;
-Record* NiCollisionConvert_ConvertToSphereBV_Safe(float value,const int* coordinates)
+Record* NiCollisionConvert_ConvertToSphereBV_Safe(float fRadius,const int* kCenter)
 {
     if(MemoryManager_Instance_uiinitFence!=2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer,&MemoryManager_Instance_uiinitFence);
@@ -48,8 +48,8 @@ Record* NiCollisionConvert_ConvertToSphereBV_Safe(float value,const int* coordin
     if(memory)
         record=static_cast<Record*>(memory)->NiSphereBV_ctor(1.0f,&NiPoint3_ZERO);
     else record=0;
-    record->value=value;
-    record->x=coordinates[0];record->y=coordinates[1];record->z=coordinates[2];
+    record->value=fRadius;
+    record->x=kCenter[0];record->y=kCenter[1];record->z=kCenter[2];
     return record;
 }
 }   // namespace ns_NiCollisionConvert_ConvertToSphereBV_Safe

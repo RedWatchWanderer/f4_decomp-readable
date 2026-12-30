@@ -327,10 +327,10 @@ public:
 
 // src: PC_PDB_2019 0x141ee41a0
 template <typename T>
-void hkArrayUtil::destruct(T* p, int n, hkTrait::TraitBool<0>)
+void hkArrayUtil::destruct(T* t, int n, hkTrait::TraitBool<0>)
 {
 	for (int i = n - 1; i >= 0; --i)
-		p[i].~T();
+		t[i].~T();
 }
 
 template void hkArrayUtil::destruct<Elem>(Elem* p, int n, hkTrait::TraitBool<0> aTrait);
@@ -801,22 +801,22 @@ public:
 template <>
 hkArrayBase<hkbHandIkModifier::Hand>&
 hkArrayBase<hkbHandIkModifier::Hand>::copyFromArray(
-    hkMemoryAllocator& a,
-    const hkArrayBase<hkbHandIkModifier::Hand>& other,
+    hkMemoryAllocator& alloc,
+    const hkArrayBase<hkbHandIkModifier::Hand>& a,
     hkTrait::TraitBool<false>)
 {
     int32_t oldSize = m_size;
-    int32_t newSize = other.m_size;
+    int32_t newSize = a.m_size;
     int32_t common = (newSize > oldSize) ? oldSize : newSize;
     int32_t cap = m_capacityAndFlags & 0x3fffffff;
     if (cap < newSize) {
         int32_t cap2 = 2 * cap;
         int32_t nextCap = (newSize < cap2) ? cap2 : newSize;
-        hkArrayUtil::_reserve(a, this, nextCap, sizeof(hkbHandIkModifier::Hand));
+        hkArrayUtil::_reserve(alloc, this, nextCap, sizeof(hkbHandIkModifier::Hand));
     }
     destruct(m_data + newSize, oldSize - newSize);
-    copy(m_data, other.m_data, common);
-    construct(m_data + common, other.m_data + common, newSize - common);
+    copy(m_data, a.m_data, common);
+    construct(m_data + common, a.m_data + common, newSize - common);
     m_size = newSize;
     return *this;
 }

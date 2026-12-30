@@ -30,18 +30,18 @@ struct hknpPrepare2ndRoundNarrowPhaseTask
 
 extern unsigned char hknpPrepare2ndRoundNarrowPhaseTask_vftable[];
 
-hknpPrepare2ndRoundNarrowPhaseTask* hknpPrepare2ndRoundNarrowPhaseTask_ctor(hknpPrepare2ndRoundNarrowPhaseTask* apArg1, void* apArg2, void* apArg3, void* apArg4, void* apArg5)
+hknpPrepare2ndRoundNarrowPhaseTask* hknpPrepare2ndRoundNarrowPhaseTask_ctor(hknpPrepare2ndRoundNarrowPhaseTask* apArg1, void* simulationContext, void* newPairsStream, void* constraintStates, void* reactivatedConstraintGroups)
 {
     apArg1->m_memSizeAndRefCount = 0xffff0001;
-    apArg1->m_simulationContext = apArg2;
+    apArg1->m_simulationContext = simulationContext;
     apArg1->m0 = hknpPrepare2ndRoundNarrowPhaseTask_vftable;
-    apArg1->m_newBodyPairsStream = apArg3;
+    apArg1->m_newBodyPairsStream = newPairsStream;
     apArg1->m_2ndRoundNarrowPhaseTask = 0;
-    (&apArg1->m_constraintStates)[0] = apArg4;
+    (&apArg1->m_constraintStates)[0] = constraintStates;
     apArg1->m_commandRange_m_numElements = 0;
     apArg1->m_commandRange_m_next = 0;
     apArg1->m_runningInParallelWithFirstRound = 1;
-    apArg1->m_reactivatedConstraintGroups = apArg5;
+    apArg1->m_reactivatedConstraintGroups = reactivatedConstraintGroups;
     return apArg1;
 }
 }   // namespace ns_hknpPrepare2ndRoundNarrowPhaseTask_ctor
@@ -55,9 +55,9 @@ public:
     void setOutputTasks(class hknpNarrowPhaseTask *, class hknpNarrowPhaseTask *);
 };
 
-void hknpPrepare2ndRoundNarrowPhaseTask::setOutputTasks(class hknpNarrowPhaseTask * arg0, class hknpNarrowPhaseTask *)
+void hknpPrepare2ndRoundNarrowPhaseTask::setOutputTasks(class hknpNarrowPhaseTask * secondRoundNarrowPhaseTask, class hknpNarrowPhaseTask *)
 {
-    *reinterpret_cast<class hknpNarrowPhaseTask **>(const_cast<char*>(reinterpret_cast<const char*>(this)) + 0x28) = arg0;
+    *reinterpret_cast<class hknpNarrowPhaseTask **>(const_cast<char*>(reinterpret_cast<const char*>(this)) + 0x28) = secondRoundNarrowPhaseTask;
 }
 }   // namespace ns_hknpPrepare2ndRoundNarrowPhaseTask_setOutputTasks
 
@@ -112,13 +112,13 @@ struct NewPairSubTask
     Inner inner;
 };
 
-void hkArrayUtil_construct_hknpNarrowPhaseTask_NewPairSubTask(NewPairSubTask* entries, int count)
+void hkArrayUtil_construct_hknpNarrowPhaseTask_NewPairSubTask(NewPairSubTask* t, int n)
 {
-    int64_t remaining = count;
-    if (count <= 0)
+    int64_t remaining = n;
+    if (n <= 0)
         return;
 
-    NewPairSubTask* entry = entries;
+    NewPairSubTask* entry = t;
     do {
         if (entry) {
             entry->unk0c = 0;
@@ -385,11 +385,11 @@ public:
 
 // src: PC_PDB_2019 0x1418fd380
 template <>
-hkResult hkArray<Elem, LocalAlloc>::reserve(int n) {
+hkResult hkArray<Elem, LocalAlloc>::reserve(int size) {
     int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
+    if (cap < size) {
         int cap2 = 2 * cap;
-        int newCap = (n < cap2) ? cap2 : n;
+        int newCap = (size < cap2) ? cap2 : size;
         return hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
     }
     return hkResult(0);
@@ -421,11 +421,11 @@ public:
 
 // src: PC_PDB_2019 0x1418fd3e0
 template <>
-hkResult hkArray<Elem, LocalAlloc>::reserve(int n) {
+hkResult hkArray<Elem, LocalAlloc>::reserve(int size) {
     int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
+    if (cap < size) {
         int cap2 = 2 * cap;
-        int newCap = (n < cap2) ? cap2 : n;
+        int newCap = (size < cap2) ? cap2 : size;
         return hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
     }
     return hkResult(0);

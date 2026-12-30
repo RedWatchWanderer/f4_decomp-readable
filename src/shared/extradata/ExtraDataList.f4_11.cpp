@@ -81,19 +81,19 @@ public:
 };
 
 // src: PC_PDB_2019 0x140092010
-void ExtraDataList::SetCollisionData(CollisionData* apData)
+void ExtraDataList::SetCollisionData(CollisionData* apCollisionData)
 {
     ScopedMemoryContext context(94);
-    if (apData) {
+    if (apCollisionData) {
         ExtraCollisionData* pExtra = static_cast<ExtraCollisionData*>(ExtraDataList_GetExtraData(this, kExtraData_CollisionData));
         if (pExtra) {
             CollisionData* pOld = pExtra->pCollisionData;
-            if (pOld != apData) {
-                pExtra->pCollisionData = apData;
+            if (pOld != apCollisionData) {
+                pExtra->pCollisionData = apCollisionData;
                 FreeDefaultAlignedAllocation(pOld);
             }
         } else {
-            AddExtra(new ExtraCollisionData(apData));
+            AddExtra(new ExtraCollisionData(apCollisionData));
         }
     } else {
         RemoveExtra(kExtraData_CollisionData);

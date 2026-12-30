@@ -228,13 +228,13 @@ void atexit_BSFixedString_QEmptyString_empty();
 
 // Reads the scene link, a count-prefixed name/object table, and registers every valid pair.
 // src: PC_PDB_2019 0x141bbfc90
-void NiDefaultAVObjectPalette::LoadBinary(NiStream& arStream)
+void NiDefaultAVObjectPalette::LoadBinary(NiStream& stream)
 {
-    NiAVObjectPalette::LoadBinary(arStream);
-    m_pkScene = reinterpret_cast<NiAVObject*>(arStream.ResolveLinkID());
+    NiAVObjectPalette::LoadBinary(stream);
+    m_pkScene = reinterpret_cast<NiAVObject*>(stream.ResolveLinkID());
 
     unsigned int uiCount = 0;
-    NiBinaryStream* pReader = arStream.GetReader();
+    NiBinaryStream* pReader = stream.GetReader();
     size_t uiRead = pReader->Read(&uiCount, sizeof(uiCount));
     *reinterpret_cast<size_t*>(reinterpret_cast<unsigned char*>(pReader) + sizeof(void*)) += uiRead;
 
@@ -243,8 +243,8 @@ void NiDefaultAVObjectPalette::LoadBinary(NiStream& arStream)
         --uiCount;
 
         BSFixedString fixed;
-        arStream.LoadCStringAsFixedString(fixed);
-        NiAVObject* pObject = reinterpret_cast<NiAVObject*>(arStream.ResolveLinkID());
+        stream.LoadCStringAsFixedString(fixed);
+        NiAVObject* pObject = reinterpret_cast<NiAVObject*>(stream.ResolveLinkID());
 
         unsigned int uiInit = BSFixedString_QEmptyString_local_static_guard;
         if ((uiInit & 1) == 0)

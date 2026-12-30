@@ -29,17 +29,17 @@ inline bool IsPathSeparator(char character)
     return character == '/' || character == '\\';
 }
 
-const char* BSResource_PrepareName(char* buffer, uint32_t bufferSize,
-                        const char* path, const char* prefix)
+const char* BSResource_PrepareName(char* apBuffer, uint32_t auiBufferSize,
+                        const char* apName, const char* apPrefix)
 {
     const char* relative = 0;
-    const char* cursor = path;
-    const size_t prefixLength = strlen(prefix);
+    const char* cursor = apName;
+    const size_t prefixLength = strlen(apPrefix);
 
-    if (tolower(path[0]) == towlower(prefix[0]))
+    if (tolower(apName[0]) == towlower(apPrefix[0]))
     {
-        if (_strnicmp(path, prefix, prefixLength) == 0)
-            relative = path;
+        if (_strnicmp(apName, apPrefix, prefixLength) == 0)
+            relative = apName;
     }
     else
     {
@@ -50,7 +50,7 @@ const char* BSResource_PrepareName(char* buffer, uint32_t bufferSize,
             if (relative)
                 return relative;
             if ((character == '/' || character == '\\') && prefixLength
-                && _strnicmp(cursor, prefix, prefixLength - 1) == 0
+                && _strnicmp(cursor, apPrefix, prefixLength - 1) == 0
                 && IsPathSeparator(cursor[prefixLength - 1]))
             {
                 relative = cursor;
@@ -62,9 +62,9 @@ const char* BSResource_PrepareName(char* buffer, uint32_t bufferSize,
     if (relative)
         return relative;
 
-    strcpy_s(buffer, bufferSize, prefix);
-    strcat_s(buffer, bufferSize, path);
-    return buffer;
+    strcpy_s(apBuffer, auiBufferSize, apPrefix);
+    strcat_s(apBuffer, auiBufferSize, apName);
+    return apBuffer;
 }
 }   // namespace ns_BSResource_PrepareName
 
@@ -73,9 +73,9 @@ namespace ns_BSResource_SkipPrefix {
 void* BSTSingletonImplicit_BSResource_RemapTable_QInstance(void*);
 void BSResource_SkipPrefix_RemapTable(void*, void*, void*);
 
-void BSResource_SkipPrefix(void* object, void* object2)
+void BSResource_SkipPrefix(void* apNameText, void* apPrefix)
 {
-    BSResource_SkipPrefix_RemapTable(object, object2, BSTSingletonImplicit_BSResource_RemapTable_QInstance(object));
+    BSResource_SkipPrefix_RemapTable(apNameText, apPrefix, BSTSingletonImplicit_BSResource_RemapTable_QInstance(apNameText));
 }
 }   // namespace ns_BSResource_SkipPrefix
 
@@ -93,10 +93,10 @@ struct ArchiveRegisteredEvent
     void* pNameText;
 };
 
-ArchiveRegisteredEvent* BSResource_ArchiveRegisteredEvent_ctor(ArchiveRegisteredEvent* result, void* value, Stream** source)
+ArchiveRegisteredEvent* BSResource_ArchiveRegisteredEvent_ctor(ArchiveRegisteredEvent* result, void* apNameText, Stream** aspSource)
 {
-    result->spSource = *source;
-    Stream* node = *source;
+    result->spSource = *aspSource;
+    Stream* node = *aspSource;
     if (node != NULL)
     {
         long count = node->refCount;
@@ -110,10 +110,10 @@ ArchiveRegisteredEvent* BSResource_ArchiveRegisteredEvent_ctor(ArchiveRegistered
             previous = _InterlockedCompareExchange(&node->refCount, newRef, expected);
             count = previous;
         } while (previous != expected);
-        result->pNameText = value;
+        result->pNameText = apNameText;
         return result;
     }
-    result->pNameText = value;
+    result->pNameText = apNameText;
     return result;
 }
 }   // namespace ns_BSResource_ArchiveRegisteredEvent_ctor
@@ -234,11 +234,11 @@ void BSResource_GlobalLocations_Insert(BSResource::GlobalLocations* locations, B
 namespace BSResource {
 
 // Adds a resource location (a folder or archive set) to the global search list at a priority.  src: modding community (CommonLibF4 + Address Library)
-void RegisterLocation(Location* location, uint32_t priority)
+void RegisterLocation(Location* apLocation, uint32_t auiPriority)
 {
     GlobalLocations* locations = BSTSingletonSDMBase_pinstanceS_GlobalLocations;
     BSResource_GlobalLocations_FlushPendingMounts(locations);
-    BSResource_GlobalLocations_Insert(locations, location, priority);
+    BSResource_GlobalLocations_Insert(locations, apLocation, auiPriority);
 }
 
 }
@@ -288,9 +288,9 @@ namespace ns_BSResource_UnregisterLocation {
 extern void* BSTSingletonSDMBase_pinstanceS_GlobalLocations;
 void BSResource_GlobalLocations_Unregister(void*, void*);
 
-void BSResource_UnregisterLocation(void* apArg1)
+void BSResource_UnregisterLocation(void* apLocation)
 {
-    BSResource_GlobalLocations_Unregister(BSTSingletonSDMBase_pinstanceS_GlobalLocations, apArg1);
+    BSResource_GlobalLocations_Unregister(BSTSingletonSDMBase_pinstanceS_GlobalLocations, apLocation);
 }
 }   // namespace ns_BSResource_UnregisterLocation
 
@@ -352,14 +352,14 @@ void BSResource_GlobalPaths_MakeName(NameRegistry* registry, BSFixedString* name
 bool IsInSortedArray_BSFixedString_BSTArrayHeapAllocator(NameTable* table, BSFixedString* name);
 void SortedInsert_BSFixedString_BSTArrayHeapAllocator(NameTable* table, BSFixedString* name);
 
-void BSResource_RegisterGlobalPath(void* arg)
+void BSResource_RegisterGlobalPath(void* apPath)
 {
     ContextSave save(9);
     NameRegistry* registry = BSTSingletonSDMBase_pinstanceS_GlobalPaths;
     void* storage[1];
     BSFixedString* name = (BSFixedString*)storage;
     BSFixedString_ctor(name);
-    BSResource_GlobalPaths_MakeName(registry, name, arg);
+    BSResource_GlobalPaths_MakeName(registry, name, apPath);
     if (!IsInSortedArray_BSFixedString_BSTArrayHeapAllocator(&registry->table, name))
         SortedInsert_BSFixedString_BSTArrayHeapAllocator(&registry->table, name);
     name->~BSFixedString();
@@ -380,12 +380,12 @@ struct Cls {
     uint8_t unk00[0x18];
 };
 
-extern "C" void BSResource_UnregisterGlobalPath(Cls* self)
+extern "C" void BSResource_UnregisterGlobalPath(Cls* apPath)
 {
     void* rdi = BSTSingletonSDMBase_pinstanceS_GlobalPaths;
     uint8_t buf[8];
     BSFixedString_ctor(buf);
-    BSResource_GlobalPaths_MakeName(rdi, buf, self);
+    BSResource_GlobalPaths_MakeName(rdi, buf, apPath);
     int idx = SortedFind_BSFixedString_BSTArrayHeapAllocator(reinterpret_cast<uint8_t*>(rdi) + 0x18, buf);
     if (idx != -1) {
         BSTArray_BSFixedString_BSTArrayHeapAllocator_Remove(reinterpret_cast<uint8_t*>(rdi) + 0x18, static_cast<uint32_t>(idx), 1);
@@ -399,9 +399,9 @@ namespace ns_BSResource_UnregisterDBExtension {
 extern void* BSTSingletonSDMBase_pinstanceS_ExtensionToDB;
 void BSResource_ExtensionToDB_Unregister(void*, int, void*);
 
-void BSResource_UnregisterDBExtension(unsigned int apArg1, void* apArg2)
+void BSResource_UnregisterDBExtension(unsigned int auiExt, void* arpDB)
 {
-    BSResource_ExtensionToDB_Unregister(BSTSingletonSDMBase_pinstanceS_ExtensionToDB, apArg1, apArg2);
+    BSResource_ExtensionToDB_Unregister(BSTSingletonSDMBase_pinstanceS_ExtensionToDB, auiExt, arpDB);
 }
 }   // namespace ns_BSResource_UnregisterDBExtension
 
@@ -549,13 +549,13 @@ RegistryLock* BSResource_SDirectory2_GetWriter(RegistryLock* lock);
 void BSResource_SDirectory2_Register(RegistryLock* lock, const ResourceId* id, const char* path, ResourceProvider* provider);
 void BSResource_SDirectory2_HandlePolicy_ReleaseWriter(RegistryContext* context);
 
-void BSResource_RegisterStreamAt(const char* path, ResourceProvider* provider)
+void BSResource_RegisterStreamAt(const char* apNameText, ResourceProvider* apLocation)
 {
     ResourceId id;
-    ResourceId* key = BSResource_ID_ctor_char_BSResourceID(&id, path);
+    ResourceId* key = BSResource_ID_ctor_char_BSResourceID(&id, apNameText);
     RegistryLock lock;
     RegistryLock* acquired = BSResource_SDirectory2_GetWriter(&lock);
-    BSResource_SDirectory2_Register(acquired, key, path, provider);
+    BSResource_SDirectory2_Register(acquired, key, apNameText, apLocation);
     BSResource_SDirectory2_HandlePolicy_ReleaseWriter(lock.context);
 }
 }   // namespace ns_BSResource_RegisterStreamAt
@@ -582,15 +582,15 @@ struct LocationNode {
 void BSResource_RegisterArchive(char* apNameText, void* apOptionalStart)
 {
     if (apNameText && *apNameText) {
-        LocationNode node;
-        node.arg2 = apOptionalStart;
-        node.vtable = BSResource_LocationTree_vftable;
-        node.flag = false;
-        node.global = BSTSingletonSDMBase_pinstanceS_GlobalPaths;
-        BSResource_Archive2_Register(apNameText, &node);
-        node.vtable = BSResource_Location_vftable;
-        if (node.flag)
-            lambda_b53adc36_operator_call_data(&node);
+        LocationNode locs;
+        locs.arg2 = apOptionalStart;
+        locs.vtable = BSResource_LocationTree_vftable;
+        locs.flag = false;
+        locs.global = BSTSingletonSDMBase_pinstanceS_GlobalPaths;
+        BSResource_Archive2_Register(apNameText, &locs);
+        locs.vtable = BSResource_Location_vftable;
+        if (locs.flag)
+            lambda_b53adc36_operator_call_data(&locs);
     }
 }
 }   // namespace ns_BSResource_RegisterArchive
@@ -612,19 +612,19 @@ uint64_t BSResource_RegisterArchive2(uint64_t apNameText, uint64_t apOptionalSta
         uint64_t value3;
         uint64_t value4;
     };
-    LocalHelperState1 localState1;
-    localState1.value3 = apOptionalStart;
-    localState1.value1 = reinterpret_cast<uintptr_t>(BSResource_LocationTree_vftable);
+    LocalHelperState1 locs;
+    locs.value3 = apOptionalStart;
+    locs.value1 = reinterpret_cast<uintptr_t>(BSResource_LocationTree_vftable);
     const uint64_t value3 = BSTSingletonSDMBase_pinstanceS_GlobalPaths;
-    localState1.value2 = 0;
-    localState1.value4 = value3;
-    BSResource_Archive2_Register(apNameText, reinterpret_cast<uintptr_t>(&localState1));
-    const uint8_t value22 = localState1.value2;
-    localState1.value1 = reinterpret_cast<uintptr_t>(BSResource_Location_vftable);
+    locs.value2 = 0;
+    locs.value4 = value3;
+    BSResource_Archive2_Register(apNameText, reinterpret_cast<uintptr_t>(&locs));
+    const uint8_t value22 = locs.value2;
+    locs.value1 = reinterpret_cast<uintptr_t>(BSResource_Location_vftable);
     if (value22 == 0) {
         return reinterpret_cast<uintptr_t>(BSResource_Location_vftable);
     }
-    const uint64_t callResult2 = lambda_b53adc36_operator_call_data(reinterpret_cast<uintptr_t>(&localState1));
+    const uint64_t callResult2 = lambda_b53adc36_operator_call_data(reinterpret_cast<uintptr_t>(&locs));
     return callResult2;
 }
 }   // namespace ns_BSResource_RegisterArchive2
@@ -641,9 +641,9 @@ struct Pair {
 void* BSResource_TraverseNameTextList_lambda_b84b2d7c(void* object, const Pair& pair);
 
 // src: reasoned; BSResource_TraverseNameTextList_lambda_b84b2d7c with the two values packed into a pair. Name unknown.
-void* BSResource_RegisterArchiveList(void* object, void* first, void* second)
+void* BSResource_RegisterArchiveList(void* apNameTextList, void* apOptionalStart, void* apCB)
 {
-    return BSResource_TraverseNameTextList_lambda_b84b2d7c(object, Pair(first, second));
+    return BSResource_TraverseNameTextList_lambda_b84b2d7c(apNameTextList, Pair(apOptionalStart, apCB));
 }
 }   // namespace ns_BSResource_RegisterArchiveList
 
@@ -659,9 +659,9 @@ struct Pair {
 void* BSResource_TraverseNameTextList_lambda_b53adc36(void* object, const Pair& pair);
 
 // src: reasoned; BSResource_TraverseNameTextList_lambda_b53adc36 with the two values packed into a pair. Name unknown.
-void* BSResource_RegisterArchive2List(void* object, void* first, void* second)
+void* BSResource_RegisterArchive2List(void* apNameTextList, void* apOptionalStart, void* apCB)
 {
-    return BSResource_TraverseNameTextList_lambda_b53adc36(object, Pair(first, second));
+    return BSResource_TraverseNameTextList_lambda_b53adc36(apNameTextList, Pair(apOptionalStart, apCB));
 }
 }   // namespace ns_BSResource_RegisterArchive2List
 
@@ -677,9 +677,9 @@ extern Object* BSTSingletonSDMBase_pinstanceS_EventSources;
 
 void BSTEventSource_BSResource_NameFoundEvent_RegisterSink(uint8_t* field, void* object);
 
-void BSResource_RegisterNameFoundEventSink(void* object)
+void BSResource_RegisterNameFoundEventSink(void* apSink)
 {
-    BSTEventSource_BSResource_NameFoundEvent_RegisterSink(&BSTSingletonSDMBase_pinstanceS_EventSources->unknown010, object);
+    BSTEventSource_BSResource_NameFoundEvent_RegisterSink(&BSTSingletonSDMBase_pinstanceS_EventSources->unknown010, apSink);
 }
 }   // namespace ns_BSResource_RegisterNameFoundEventSink
 
@@ -688,9 +688,9 @@ namespace ns_BSResource_UnregisterNameFoundEventSink {
 extern void *BSTSingletonSDMBase_pinstanceS_EventSources;
 void BSTEventSource_BSResource_NameFoundEvent_UnregisterSink(void *adjusted, void *object);
 
-void BSResource_UnregisterNameFoundEventSink(void *object) {
+void BSResource_UnregisterNameFoundEventSink(void *apSink) {
   char *adjusted = static_cast<char *>(BSTSingletonSDMBase_pinstanceS_EventSources) + 0x10;
-  BSTEventSource_BSResource_NameFoundEvent_UnregisterSink(adjusted, object);
+  BSTEventSource_BSResource_NameFoundEvent_UnregisterSink(adjusted, apSink);
 }
 }   // namespace ns_BSResource_UnregisterNameFoundEventSink
 
@@ -729,24 +729,24 @@ struct VisitorView {
     virtual void visit(void* value, void* out);
 };
 
-void BSResource_RegisterPrefix(void* value, void* apPrefixSkip, void* apOptionalStart)
+void BSResource_RegisterPrefix(void* apPrefixText, void* apPrefixSkip, void* apOptionalStart)
 {
-    Context context;
-    context.flag = false;
-    context.vptr = &BSResource_LocationTree_vftable;
-    context.unk10 = apOptionalStart;
-    context.unk18 = BSTSingletonSDMBase_pinstanceS_GlobalPaths;
-    context.unk20 = &BSResource_RegisterPrefix_Traverser_vftable;
-    BSResource_SDirectory2_GetWriter(&context.child);
-    context.unk30 = apPrefixSkip;
-    context.unk38 = BSTSingletonImplicit_BSResource_RemapTable_QInstance();
-    ((VisitorView*)&context)->visit(value, &context.unk20);
-    context.unk20 = &BSResource_RegisterPrefix_Traverser_vftable;
-    BSResource_SDirectory2_HandlePolicy_ReleaseWriter(context.child);
-    context.unk20 = &BSResource_LocationTraverser_vftable;
-    context.vptr = &BSResource_Location_vftable;
-    if (context.flag)
-        lambda_b53adc36_operator_call_data(&context);
+    Context locs;
+    locs.flag = false;
+    locs.vptr = &BSResource_LocationTree_vftable;
+    locs.unk10 = apOptionalStart;
+    locs.unk18 = BSTSingletonSDMBase_pinstanceS_GlobalPaths;
+    locs.unk20 = &BSResource_RegisterPrefix_Traverser_vftable;
+    BSResource_SDirectory2_GetWriter(&locs.child);
+    locs.unk30 = apPrefixSkip;
+    locs.unk38 = BSTSingletonImplicit_BSResource_RemapTable_QInstance();
+    ((VisitorView*)&locs)->visit(apPrefixText, &locs.unk20);
+    locs.unk20 = &BSResource_RegisterPrefix_Traverser_vftable;
+    BSResource_SDirectory2_HandlePolicy_ReleaseWriter(locs.child);
+    locs.unk20 = &BSResource_LocationTraverser_vftable;
+    locs.vptr = &BSResource_Location_vftable;
+    if (locs.flag)
+        lambda_b53adc36_operator_call_data(&locs);
 }
 }   // namespace ns_BSResource_RegisterPrefix
 
@@ -762,9 +762,9 @@ struct Pair {
 void* BSResource_TraverseNameTextList_lambda_6be0af57(void* object, const Pair& pair);
 
 // src: reasoned; BSResource_TraverseNameTextList_lambda_6be0af57 with the two values packed into a pair. Name unknown.
-void* BSResource_RegisterPrefixList(void* object, void* first, void* second)
+void* BSResource_RegisterPrefixList(void* apPrefixTextList, void* apPrefixDirSkip, void* apOptionalStart)
 {
-    return BSResource_TraverseNameTextList_lambda_6be0af57(object, Pair(first, second));
+    return BSResource_TraverseNameTextList_lambda_6be0af57(apPrefixTextList, Pair(apPrefixDirSkip, apOptionalStart));
 }
 }   // namespace ns_BSResource_RegisterPrefixList
 
@@ -795,12 +795,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
-void* BSResource_DAP_Allocate(uint32_t bytes)
+void* BSResource_DAP_Allocate(uint32_t auiSize)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, bytes, 0, false);
+    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiSize, 0, false);
 }
 }   // namespace ns_BSResource_DAP_Allocate
 
@@ -814,12 +814,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSResource_DAP_Deallocate(void* block)
+void BSResource_DAP_Deallocate(void* apPtr)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apPtr, false);
 }
 }   // namespace ns_BSResource_DAP_Deallocate
 
@@ -892,9 +892,9 @@ struct ReplicateFoundFunctor
 void BSResource_SDirectory2_Register(void*, unsigned __int64, unsigned __int64, unsigned __int64);
 void BSResource_SDirectory2_ReplicateTo(void*, unsigned __int64);
 
-void ReplicateFoundFunctor::ProcessName(unsigned __int64 auiArg1, unsigned __int64 auiArg2)
+void ReplicateFoundFunctor::ProcessName(unsigned __int64 apNameText, unsigned __int64 arSource)
 {
-	BSResource_SDirectory2_Register(&k18, rID, auiArg1, auiArg2);
+	BSResource_SDirectory2_Register(&k18, rID, apNameText, arSource);
 	BSResource_SDirectory2_ReplicateTo(&k18, rTargetID);
 }
 }   // namespace ns_BSResource_ReplicateAt_ReplicateFoundFunctor_ProcessName
@@ -1067,11 +1067,11 @@ struct Traverser
 };
 
 // Constructor.
-Traverser* Traverser::BSResource_RegisterPrefix_Traverser_ctor(void* o)
+Traverser* Traverser::BSResource_RegisterPrefix_Traverser_ctor(void* apPrefixSkip)
 {
     vtable = BSResource_RegisterPrefix_Traverser_vftable;
     member.BSResource_SDirectory2_GetWriter();
-    pPrefixSkip = o;
+    pPrefixSkip = apPrefixSkip;
     rTable = BSTSingletonImplicit_BSResource_RemapTable_QInstance();
     return this;
 }
@@ -1136,17 +1136,17 @@ struct LocalID {
     uint8_t unk00[0x10];
 };
 
-extern "C" void BSResource_RegisterPrefix_Traverser_ProcessName(Traverser* self, void* a, void* b)
+extern "C" void BSResource_RegisterPrefix_Traverser_ProcessName(Traverser* self, void* apNameText, void* arSource)
 {
-    void* r = BSResource_SkipPrefix_RemapTable(a, self->pPrefixSkip, self->rTable);
+    void* r = BSResource_SkipPrefix_RemapTable(apNameText, self->pPrefixSkip, self->rTable);
     LocalID id;
     BSResource_ID_ctor_char_BSResourceID(&id, static_cast<const char*>(r));
-    BSResource_SDirectory2_Register(self->unk08, &id, a, b);
+    BSResource_SDirectory2_Register(self->unk08, &id, apNameText, arSource);
     void* base = BSTSingletonSDMBase_pinstanceS_EventSources;
     void* args[3];
-    args[0] = a;
+    args[0] = apNameText;
     args[1] = &id;
-    args[2] = b;
+    args[2] = arSource;
     BSTEventSource_BSResource_NameFoundEvent_Notify(static_cast<uint8_t*>(base) + 0x10, args);
 }
 }   // namespace ns_BSResource_RegisterPrefix_Traverser_ProcessName
@@ -1170,17 +1170,17 @@ struct ScatterTable
 };
 
 // src: reasoned name (BSTScatterTable remove: finds the key in its bucket chain, hands the value out, unlinks it)
-bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* entries, uint32_t hash, const uint32_t* key, uint64_t** value)
+bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* apTable, uint32_t auiHashValue, const uint32_t* arKey, uint64_t** arFunctor)
 {
     bool removed = false;
-    if (entries) {
-        ScatterTableEntry* entry = &entries[hash & (table->capacity - 1)];
+    if (apTable) {
+        ScatterTableEntry* entry = &apTable[auiHashValue & (table->capacity - 1)];
         if (entry->next) {
             ScatterTableEntry* previous = 0;
             do {
-                if (entry->key == *key) {
+                if (entry->key == *arKey) {
                     removed = true;
-                    **value = entry->value;
+                    **arFunctor = entry->value;
                     ScatterTableEntry* next = entry->next;
                     if (next == table->sentinel) {
                         if (previous)
@@ -1210,10 +1210,10 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_BSResource_NameFoundEvent_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_BSResource_NameFoundEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
     int32_t index = -1;
-    for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -1232,14 +1232,14 @@ struct EntryArray
     uint32_t count;
 };
 
-uint32_t Find_BSTEventSink_BSResource_NameFoundEvent(const EntryArray& array, Entry* const& entry)
+uint32_t Find_BSTEventSink_BSResource_NameFoundEvent(const EntryArray& arArray, Entry* const& arValue)
 {
-    const uint32_t count = array.count;
+    const uint32_t count = arArray.count;
     const uint32_t missing = uint32_t(-1);
     uint32_t found = missing;
     for (uint32_t index = 0; index < count && found == missing; ++index)
     {
-        if (array.entries[index] == entry)
+        if (arArray.entries[index] == arValue)
             found = index;
     }
     return found;
@@ -1250,10 +1250,10 @@ uint32_t Find_BSTEventSink_BSResource_NameFoundEvent(const EntryArray& array, En
 namespace ns_FindFirstGreaterEqualSorted_BSFixedString {
 void FindFirstGreaterEqualSorted_BSFixedString_bool(void* apA, void* apB, void* apC, void* apOut);
 
-void FindFirstGreaterEqualSorted_BSFixedString_ArrayQuickSortFunctor(void* apA, void* apB, void* apC)
+void FindFirstGreaterEqualSorted_BSFixedString_ArrayQuickSortFunctor(void* arArray, void* arValue, void* arFunctor)
 {
-	char acBuffer[8];
-	FindFirstGreaterEqualSorted_BSFixedString_bool(apA, apB, apC, acBuffer);
+	char bignore[8];
+	FindFirstGreaterEqualSorted_BSFixedString_bool(arArray, arValue, arFunctor, bignore);
 }
 }   // namespace ns_FindFirstGreaterEqualSorted_BSFixedString
 
@@ -1341,17 +1341,17 @@ struct TableHeader
 };
 
 // Finds the entry for key in the bucket chain and copies its value out.
-bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSResource_IEntryDB_BSResource(TableHeader* table, TableEntry* entries, uint32_t hash, const uint32_t* key, void** value)
+bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSResource_IEntryDB_BSResource(TableHeader* table, TableEntry* apTable, uint32_t auiHashValue, const uint32_t* aKey, void** aValue)
 {
 	TableEntry* found = NULL;
-	if (entries)
+	if (apTable)
 	{
-		TableEntry* entry = &entries[hash & (table->capacity - 1)];
+		TableEntry* entry = &apTable[auiHashValue & (table->capacity - 1)];
 		if (entry && entry->next)
 		{
 			do
 			{
-				if (entry->key == *key)
+				if (entry->key == *aKey)
 				{
 					found = entry;
 					break;
@@ -1362,7 +1362,7 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSResource_IEntryDB_BSRes
 	}
 	bool ok = found != NULL;
 	if (ok)
-		*value = found->value;
+		*aValue = found->value;
 	return ok;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSResource_IEntryDB_BSResource
@@ -1382,11 +1382,11 @@ struct BSTEventSinkBSResource_NameFoundEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray(BSTEventSinkBSResource_NameFoundEventPtrArray& array, BSTEventSinkBSResource_NameFoundEvent*& key, BSTEventSinkBSResource_NameFoundEventEqualFunctor& equal)
+bool IsInArray(BSTEventSinkBSResource_NameFoundEventPtrArray& arArray, BSTEventSinkBSResource_NameFoundEvent*& arValue, BSTEventSinkBSResource_NameFoundEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkBSResource_NameFoundEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkBSResource_NameFoundEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -1404,11 +1404,11 @@ struct BSTEventSinkBSResource_NameFoundEventPtrArray : BSTArrayHeapAllocator, BS
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray(BSTEventSinkBSResource_NameFoundEventPtrArray& array, BSTEventSinkBSResource_NameFoundEvent*& key)
+bool IsInArray(BSTEventSinkBSResource_NameFoundEventPtrArray& arArray, BSTEventSinkBSResource_NameFoundEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkBSResource_NameFoundEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkBSResource_NameFoundEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -1421,10 +1421,10 @@ namespace ns_IsInSortedArray_BSFixedString {
 int FindFirstGreaterEqualSorted_BSFixedString_bool(void* a, void* b, void* c, bool* found);
 
 // src: reasoned; true when FindFirstGreaterEqualSorted_BSFixedString_bool reports found with a valid index. Name unknown.
-bool IsInSortedArray_BSFixedString(void* a, void* b, void* c)
+bool IsInSortedArray_BSFixedString(void* arArray, void* arValue, void* arFunctor)
 {
     bool found = false;
-    int index = FindFirstGreaterEqualSorted_BSFixedString_bool(a, b, c, &found);
+    int index = FindFirstGreaterEqualSorted_BSFixedString_bool(arArray, arValue, arFunctor, &found);
     return (found ? index : -1) != -1;
 }
 }   // namespace ns_IsInSortedArray_BSFixedString
@@ -1558,30 +1558,30 @@ struct ScatterTable {
 };
 
 // src: reasoned name (BSTScatterTable::InsertEntry identity-hash 24B entry)
-bool ScatterTable::InsertEntry(ScatterEntry* entries, uint32_t hash, const uint32_t* key, const uint64_t* value) {
+bool ScatterTable::InsertEntry(ScatterEntry* apTable, uint32_t auiHashValue, const uint32_t* aKey, const uint64_t* aValue) {
     bool result = false;
-    if (entries) {
-        ScatterEntry* entry = &entries[hash & (capacity - 1)];
+    if (apTable) {
+        ScatterEntry* entry = &apTable[auiHashValue & (capacity - 1)];
         if (!entry->next) {
-            SetEntry(entry, key, value, sentinel);
+            SetEntry(entry, aKey, aValue, sentinel);
             --freeCount;
             result = true;
         } else {
             ScatterEntry* cur = entry;
             do {
-                if (cur->key == *key) {
-                    cur->value = *value;
+                if (cur->key == *aKey) {
+                    cur->value = *aValue;
                     result = true;
                     break;
                 }
                 cur = cur->next;
             } while (cur != sentinel);
             if (!result) {
-                ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_IEntryDB(this, entries);
+                ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_IEntryDB(this, apTable);
                 if (freeEntry) {
-                    ScatterEntry* home = &entries[entry->key & (capacity - 1)];
+                    ScatterEntry* home = &apTable[entry->key & (capacity - 1)];
                     if (entry == home) {
-                        SetEntry(freeEntry, key, value, entry->next);
+                        SetEntry(freeEntry, aKey, aValue, entry->next);
                         entry->next = freeEntry;
                     } else {
                         ScatterEntry* prev = home;
@@ -1590,7 +1590,7 @@ bool ScatterTable::InsertEntry(ScatterEntry* entries, uint32_t hash, const uint3
                         }
                         memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
                         prev->next = freeEntry;
-                        SetEntry(entry, key, value, sentinel);
+                        SetEntry(entry, aKey, aValue, sentinel);
                     }
                     result = true;
                 }
@@ -1624,10 +1624,10 @@ struct FixedScatterTable
 };
 
 // Inserts key/value, growing the table and retrying until the insert succeeds.
-void FixedScatterTable::BSTScatterTableBase_SetAtImpl_IEntryDB(const uint32_t& key, const uint64_t& value, void* hint)
+void FixedScatterTable::BSTScatterTableBase_SetAtImpl_IEntryDB(const uint32_t& aKey, const uint64_t& aValue, void* arPreviousValue)
 {
-    uint32_t hash = key;
-    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSResource_IEntryDB_BSResource(entries, hash, key, value, hint))
+    uint32_t hash = aKey;
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSResource_IEntryDB_BSResource(entries, hash, aKey, aValue, arPreviousValue))
     {
         // Doubles the capacity (128 when empty), clears the new slots and re-inserts the old entries.
         uint32_t oldCapacity = capacity;
@@ -1668,11 +1668,11 @@ namespace ns_SortedFind_BSFixedString_ArrayQuickSortFunctor {
 int FindFirstGreaterEqualSorted_BSFixedString_bool(void* a, void* b, void* c, bool* found);
 
 // src: reasoned; FindFirstGreaterEqualSorted_BSFixedString_bool's index when it reports found, else -1. Name unknown.
-int SortedFind_BSFixedString_ArrayQuickSortFunctor(void* a, void* b, void* c)
+int SortedFind_BSFixedString_ArrayQuickSortFunctor(void* arArray, void* arValue, void* arFunctor)
 {
-    bool found = false;
-    int index = FindFirstGreaterEqualSorted_BSFixedString_bool(a, b, c, &found);
-    return found ? index : -1;
+    bool bfoundExact = false;
+    int index = FindFirstGreaterEqualSorted_BSFixedString_bool(arArray, arValue, arFunctor, &bfoundExact);
+    return bfoundExact ? index : -1;
 }
 }   // namespace ns_SortedFind_BSFixedString_ArrayQuickSortFunctor
 
@@ -1739,12 +1739,12 @@ namespace ns_SortedInsert_BSFixedString {
 extern "C" int32_t FindFirstGreaterEqualSorted_BSFixedString_bool(void* self, void* param_rdx, void* param_r8, void** out);
 extern "C" void BSTArray_BSFixedString_BSTArrayHeapAllocator_Insert(void* self, uint32_t index, void* value);
 
-extern "C" int32_t SortedInsert_BSFixedString(void* self, void* arValue, void* arFunctor)
+extern "C" int32_t SortedInsert_BSFixedString(void* arArray, void* arValue, void* arFunctor)
 {
     void* local;
-    int32_t index = FindFirstGreaterEqualSorted_BSFixedString_bool(self, arValue, arFunctor, &local);
+    int32_t index = FindFirstGreaterEqualSorted_BSFixedString_bool(arArray, arValue, arFunctor, &local);
     if (index != -1) {
-        BSTArray_BSFixedString_BSTArrayHeapAllocator_Insert(self, (uint32_t)index, arValue);
+        BSTArray_BSFixedString_BSTArrayHeapAllocator_Insert(arArray, (uint32_t)index, arValue);
     }
     return index;
 }
@@ -1820,7 +1820,7 @@ unsigned char BSResource_SDirectory2_Retrieve_AsyncStream(__int64, __int64, __in
 
 int BSResource_TGetOrCreateStream_AsyncStream(__int64 apNameText, __int64 arResult, unsigned char abWriteable, __int64 apOptionalStart)
 {
-    struct { __int64 q[9]; } lframe;
+    struct { __int64 q[9]; } plocation;
     __int64 v1006;
     __int64 v1007;
     __int64 v1008;
@@ -1856,19 +1856,19 @@ int BSResource_TGetOrCreateStream_AsyncStream(__int64 apNameText, __int64 arResu
     v1006 = (__int64)((__int64)(arResult));
     v1007 = (__int64)((__int64)(apNameText));
     v1008 = (__int64)((__int64)(apNameText));
-    v1009 = (__int64)((__int64)&lframe + (__int64)8);
+    v1009 = (__int64)((__int64)&plocation + (__int64)8);
     v1010 = (__int64)((__int64)(apOptionalStart));
     v1011 = (unsigned int)((unsigned char)(abWriteable));
     BSResource_ID_ctor_char_BSResourceID((__int64)(v1009), (__int64)(v1008));
     v1025 = (unsigned int)((int)1);
     if ((unsigned char)(v1011) == (unsigned char)0) {
-        v1026 = (__int64)((__int64)&lframe);
+        v1026 = (__int64)((__int64)&plocation);
         reader = (__int64)BSResource_SDirectory2_GetReader((__int64)(v1026));
-        v1040 = (__int64)((__int64)&lframe + (__int64)8);
+        v1040 = (__int64)((__int64)&plocation + (__int64)8);
         v1041 = (__int64)(v1006);
         v1042 = (__int64)(*(__int64*)((char*)(reader)));
         asyncStream = (unsigned char)BSResource_SDirectory2_Retrieve_AsyncStream((__int64)(v1042), (__int64)(v1040), (__int64)(v1041));
-        v1056 = (__int64)(*(__int64*)((char*)((__int64)&lframe)));
+        v1056 = (__int64)(*(__int64*)((char*)((__int64)&plocation)));
         v1025 = (unsigned char)(asyncStream == (unsigned char)0);
         BSResource_SDirectory2_HandlePolicy_ReleaseReader((__int64)(v1056));
         if (v1025 == (unsigned int)0) goto LocalL;
@@ -1878,34 +1878,34 @@ int BSResource_TGetOrCreateStream_AsyncStream(__int64 apNameText, __int64 arResu
     }
     v1070 = (__int64)((__int64)BSResource_LocationTree_vftable);
     v1071 = (unsigned char)((unsigned char)0);
-    *(__int64*)((char*)((__int64)&lframe) + 56) = (__int64)(v1010);
-    *(__int64*)((char*)((__int64)&lframe) + 40) = (__int64)(v1070);
+    *(__int64*)((char*)((__int64)&plocation) + 56) = (__int64)(v1010);
+    *(__int64*)((char*)((__int64)&plocation) + 40) = (__int64)(v1070);
     v1072 = (__int64)((__int64)(*(__int64*)BSTSingletonSDMBase_pinstanceS_GlobalPaths));
-    *(__int64*)((char*)((__int64)&lframe)) = (__int64)((__int64)0);
-    *(__int64*)((char*)((__int64)&lframe) + 64) = (__int64)(v1072);
+    *(__int64*)((char*)((__int64)&plocation)) = (__int64)((__int64)0);
+    *(__int64*)((char*)((__int64)&plocation) + 64) = (__int64)(v1072);
     v1073 = (__int64)((__int64)BSResource_RegisterFoundStreamTraverser_vftable);
-    *(unsigned char*)((char*)((__int64)&lframe) + 48) = (unsigned char)((unsigned char)(v1071));
-    *(__int64*)((char*)((__int64)&lframe) + 24) = (__int64)(v1073);
-    v1074 = (__int64)((__int64)&lframe + (__int64)8);
-    *(__int64*)((char*)((__int64)&lframe) + 32) = (__int64)(v1074);
+    *(unsigned char*)((char*)((__int64)&plocation) + 48) = (unsigned char)((unsigned char)(v1071));
+    *(__int64*)((char*)((__int64)&plocation) + 24) = (__int64)(v1073);
+    v1074 = (__int64)((__int64)&plocation + (__int64)8);
+    *(__int64*)((char*)((__int64)&plocation) + 32) = (__int64)(v1074);
     if (v1007 != (__int64)0) {
-        v1075 = (__int64)((__int64)&lframe + (__int64)24);
-        v1076 = (__int64)((__int64)&lframe);
-        v1077 = (__int64)((__int64)&lframe + (__int64)40);
+        v1075 = (__int64)((__int64)&plocation + (__int64)24);
+        v1076 = (__int64)((__int64)&plocation);
+        v1077 = (__int64)((__int64)&plocation + (__int64)40);
         v1078 = (__int64)(v1006);
         v1079 = (__int64)(v1007);
         v1084 = (int)((int (*)(__int64, __int64, __int64, __int64, unsigned char, __int64))((__int64)(*(__int64*)BSResource_TGetOrCreateStream_data_2)))((__int64)(v1077), (__int64)(v1079), (__int64)(v1078), (__int64)(v1076), (unsigned char)((unsigned char)(v1011)), (__int64)(v1075));
-        v1071 = (unsigned int)(*(unsigned char*)((char*)((__int64)&lframe) + 48));
+        v1071 = (unsigned int)(*(unsigned char*)((char*)((__int64)&plocation) + 48));
         v1025 = (unsigned int)(v1084);
     } else {
         v1025 = (unsigned int)((int)2);
     }
     v1093 = (__int64)((__int64)BSResource_LocationTraverser_vftable);
-    *(__int64*)((char*)((__int64)&lframe) + 24) = (__int64)(v1093);
+    *(__int64*)((char*)((__int64)&plocation) + 24) = (__int64)(v1093);
     v1094 = (__int64)((__int64)BSResource_Location_vftable);
-    *(__int64*)((char*)((__int64)&lframe) + 40) = (__int64)(v1094);
+    *(__int64*)((char*)((__int64)&plocation) + 40) = (__int64)(v1094);
     if ((unsigned char)(v1071) != (unsigned char)0) {
-        v1095 = (__int64)((__int64)&lframe + (__int64)40);
+        v1095 = (__int64)((__int64)&plocation + (__int64)40);
         ((void (*)(__int64))((__int64)(*(__int64*)lambda_b53adc36_operator_call_data)))((__int64)(v1095));
     }
     LocalL:;
@@ -1937,7 +1937,7 @@ unsigned char BSResource_SDirectory2_Retrieve_ID_Stream(__int64, __int64, __int6
 
 int BSResource_TGetOrCreateStream_Stream(__int64 apNameText, __int64 arResult, unsigned char abWriteable, __int64 apOptionalStart)
 {
-    struct { __int64 q[9]; } lframe;
+    struct { __int64 q[9]; } plocation;
     __int64 v1006;
     __int64 v1007;
     __int64 v1008;
@@ -1973,19 +1973,19 @@ int BSResource_TGetOrCreateStream_Stream(__int64 apNameText, __int64 arResult, u
     v1006 = (__int64)((__int64)(arResult));
     v1007 = (__int64)((__int64)(apNameText));
     v1008 = (__int64)((__int64)(apNameText));
-    v1009 = (__int64)((__int64)&lframe + (__int64)8);
+    v1009 = (__int64)((__int64)&plocation + (__int64)8);
     v1010 = (__int64)((__int64)(apOptionalStart));
     v1011 = (unsigned int)((unsigned char)(abWriteable));
     BSResource_ID_ctor_char_BSResourceID((__int64)(v1009), (__int64)(v1008));
     v1025 = (unsigned int)((int)1);
     if ((unsigned char)(v1011) == (unsigned char)0) {
-        v1026 = (__int64)((__int64)&lframe);
+        v1026 = (__int64)((__int64)&plocation);
         reader = (__int64)BSResource_SDirectory2_GetReader((__int64)(v1026));
-        v1040 = (__int64)((__int64)&lframe + (__int64)8);
+        v1040 = (__int64)((__int64)&plocation + (__int64)8);
         v1041 = (__int64)(v1006);
         v1042 = (__int64)(*(__int64*)((char*)(reader)));
         stream = (unsigned char)BSResource_SDirectory2_Retrieve_ID_Stream((__int64)(v1042), (__int64)(v1040), (__int64)(v1041));
-        v1056 = (__int64)(*(__int64*)((char*)((__int64)&lframe)));
+        v1056 = (__int64)(*(__int64*)((char*)((__int64)&plocation)));
         v1025 = (unsigned char)(stream == (unsigned char)0);
         BSResource_SDirectory2_HandlePolicy_ReleaseReader((__int64)(v1056));
         if (v1025 == (unsigned int)0) goto LocalL;
@@ -1995,34 +1995,34 @@ int BSResource_TGetOrCreateStream_Stream(__int64 apNameText, __int64 arResult, u
     }
     v1070 = (__int64)((__int64)BSResource_LocationTree_vftable);
     v1071 = (unsigned char)((unsigned char)0);
-    *(__int64*)((char*)((__int64)&lframe) + 56) = (__int64)(v1010);
-    *(__int64*)((char*)((__int64)&lframe) + 40) = (__int64)(v1070);
+    *(__int64*)((char*)((__int64)&plocation) + 56) = (__int64)(v1010);
+    *(__int64*)((char*)((__int64)&plocation) + 40) = (__int64)(v1070);
     v1072 = (__int64)((__int64)(*(__int64*)BSTSingletonSDMBase_pinstanceS_GlobalPaths));
-    *(__int64*)((char*)((__int64)&lframe)) = (__int64)((__int64)0);
-    *(__int64*)((char*)((__int64)&lframe) + 64) = (__int64)(v1072);
+    *(__int64*)((char*)((__int64)&plocation)) = (__int64)((__int64)0);
+    *(__int64*)((char*)((__int64)&plocation) + 64) = (__int64)(v1072);
     v1073 = (__int64)((__int64)BSResource_RegisterFoundStreamTraverser_vftable);
-    *(unsigned char*)((char*)((__int64)&lframe) + 48) = (unsigned char)((unsigned char)(v1071));
-    *(__int64*)((char*)((__int64)&lframe) + 24) = (__int64)(v1073);
-    v1074 = (__int64)((__int64)&lframe + (__int64)8);
-    *(__int64*)((char*)((__int64)&lframe) + 32) = (__int64)(v1074);
+    *(unsigned char*)((char*)((__int64)&plocation) + 48) = (unsigned char)((unsigned char)(v1071));
+    *(__int64*)((char*)((__int64)&plocation) + 24) = (__int64)(v1073);
+    v1074 = (__int64)((__int64)&plocation + (__int64)8);
+    *(__int64*)((char*)((__int64)&plocation) + 32) = (__int64)(v1074);
     if (v1007 != (__int64)0) {
-        v1075 = (__int64)((__int64)&lframe + (__int64)24);
-        v1076 = (__int64)((__int64)&lframe);
-        v1077 = (__int64)((__int64)&lframe + (__int64)40);
+        v1075 = (__int64)((__int64)&plocation + (__int64)24);
+        v1076 = (__int64)((__int64)&plocation);
+        v1077 = (__int64)((__int64)&plocation + (__int64)40);
         v1078 = (__int64)(v1006);
         v1079 = (__int64)(v1007);
         v1084 = (int)((int (*)(__int64, __int64, __int64, __int64, unsigned char, __int64))((__int64)(*(__int64*)BSResource_TGetOrCreateStream_data)))((__int64)(v1077), (__int64)(v1079), (__int64)(v1078), (__int64)(v1076), (unsigned char)((unsigned char)(v1011)), (__int64)(v1075));
-        v1071 = (unsigned int)(*(unsigned char*)((char*)((__int64)&lframe) + 48));
+        v1071 = (unsigned int)(*(unsigned char*)((char*)((__int64)&plocation) + 48));
         v1025 = (unsigned int)(v1084);
     } else {
         v1025 = (unsigned int)((int)2);
     }
     v1093 = (__int64)((__int64)BSResource_LocationTraverser_vftable);
-    *(__int64*)((char*)((__int64)&lframe) + 24) = (__int64)(v1093);
+    *(__int64*)((char*)((__int64)&plocation) + 24) = (__int64)(v1093);
     v1094 = (__int64)((__int64)BSResource_Location_vftable);
-    *(__int64*)((char*)((__int64)&lframe) + 40) = (__int64)(v1094);
+    *(__int64*)((char*)((__int64)&plocation) + 40) = (__int64)(v1094);
     if ((unsigned char)(v1071) != (unsigned char)0) {
-        v1095 = (__int64)((__int64)&lframe + (__int64)40);
+        v1095 = (__int64)((__int64)&plocation + (__int64)40);
         ((void (*)(__int64))((__int64)(*(__int64*)lambda_b53adc36_operator_call_data)))((__int64)(v1095));
     }
     LocalL:;
@@ -2045,11 +2045,11 @@ void** BSResource_SDirectory2_GetReader(TableOwner** outOwner);
 bool BSResource_SDirectory2_Retrieve_AsyncStream(void* item, TableOwner* owner, void* arg);
 void ClearTables(TableOwner* owner);
 
-int BSResource_TGetStream_AsyncStream(TableOwner* owner, void* arg)
+int BSResource_TGetStream_AsyncStream(TableOwner* arID, void* arResult)
 {
     TableOwner* table;
     void** entry = BSResource_SDirectory2_GetReader(&table);
-    int found = !BSResource_SDirectory2_Retrieve_AsyncStream(*entry, owner, arg);
+    int found = !BSResource_SDirectory2_Retrieve_AsyncStream(*entry, arID, arResult);
     ClearTables(table);
     return found;
 }
@@ -2063,11 +2063,11 @@ void** BSResource_SDirectory2_GetReader(TableOwner** outOwner);
 bool BSResource_SDirectory2_Retrieve_ID_Stream(void* item, TableOwner* owner, void* arg);
 void ClearTables(TableOwner* owner);
 
-int BSResource_TGetStream_Stream(TableOwner* owner, void* arg)
+int BSResource_TGetStream_Stream(TableOwner* arID, void* arResult)
 {
     TableOwner* table;
     void** entry = BSResource_SDirectory2_GetReader(&table);
-    int found = !BSResource_SDirectory2_Retrieve_ID_Stream(*entry, owner, arg);
+    int found = !BSResource_SDirectory2_Retrieve_ID_Stream(*entry, arID, arResult);
     ClearTables(table);
     return found;
 }
@@ -2215,18 +2215,18 @@ struct LocationTree
     Location* fallback; // 0x18
 };
 
-int32_t LocationTree::BSResource_LocationTree_Traverse_AsyncStream(void* target, const BSResource_LocationTree_Traverse_AsyncStream_Args& args)
+int32_t LocationTree::BSResource_LocationTree_Traverse_AsyncStream(void* apPath, const BSResource_LocationTree_Traverse_AsyncStream_Args& arFunctor)
 {
     int32_t result = 0;
     if (primary)
     {
-        void* c = args.c;
-        bool  flag = args.flag;
-        void* b = args.b;
-        void* a = args.a;
-        if (target)
+        void* c = arFunctor.c;
+        bool  flag = arFunctor.flag;
+        void* b = arFunctor.b;
+        void* a = arFunctor.a;
+        if (apPath)
         {
-            result = primary->Handle(target, a, b, flag, c);
+            result = primary->Handle(apPath, a, b, flag, c);
             if (result == 0)
                 return 0;
         }
@@ -2235,12 +2235,12 @@ int32_t LocationTree::BSResource_LocationTree_Traverse_AsyncStream(void* target,
     }
     if (fallback)
     {
-        void* c = args.c;
-        bool  flag = args.flag;
-        void* b = args.b;
-        void* a = args.a;
-        if (target)
-            return fallback->Handle(target, a, b, flag, c);
+        void* c = arFunctor.c;
+        bool  flag = arFunctor.flag;
+        void* b = arFunctor.b;
+        void* a = arFunctor.a;
+        if (apPath)
+            return fallback->Handle(apPath, a, b, flag, c);
         return 2;
     }
     return result;
@@ -2344,18 +2344,18 @@ public:
     Location* secondary;    // 0x18
 };
 
-int LocationTree::BSResource_LocationTree_Traverse_Stream(void* item, Request* request)
+int LocationTree::BSResource_LocationTree_Traverse_Stream(void* apPath, Request* arFunctor)
 {
     int result = 0;
     if (primary)
     {
-        uint64_t c = request->third;
-        uint8_t flag = request->flag;
-        uint64_t b = request->second;
-        uint64_t a = request->first;
-        if (item)
+        uint64_t c = arFunctor->third;
+        uint8_t flag = arFunctor->flag;
+        uint64_t b = arFunctor->second;
+        uint64_t a = arFunctor->first;
+        if (apPath)
         {
-            result = primary->Handle(item, a, b, flag, c);
+            result = primary->Handle(apPath, a, b, flag, c);
             if (!result)
                 return result;
         }
@@ -2364,12 +2364,12 @@ int LocationTree::BSResource_LocationTree_Traverse_Stream(void* item, Request* r
     }
     if (secondary)
     {
-        uint64_t c = request->third;
-        uint8_t flag = request->flag;
-        uint64_t b = request->second;
-        uint64_t a = request->first;
-        if (item)
-            return secondary->Handle(item, a, b, flag, c);
+        uint64_t c = arFunctor->third;
+        uint8_t flag = arFunctor->flag;
+        uint64_t b = arFunctor->second;
+        uint64_t a = arFunctor->first;
+        if (apPath)
+            return secondary->Handle(apPath, a, b, flag, c);
         result = 2;
     }
     return result;
@@ -2437,7 +2437,7 @@ struct GlobalLocations
 
 // Runs every handler in the list under the lock until one reports failure.
 // src: reasoned name
-int32_t GlobalLocations::Traverse(void* arg)
+int32_t GlobalLocations::Traverse(void* apPath)
 {
     Guard guard;
     guard.lock = &lock;
@@ -2445,7 +2445,7 @@ int32_t GlobalLocations::Traverse(void* arg)
 
     int32_t result = 1;
     for (Entry* node = pHead; node != NULL && result != 0; node = node->pNext)
-        result = node->pLocation->Invoke(arg);
+        result = node->pLocation->Invoke(apPath);
 
     if (guard.lock != NULL)
         Unlock(guard.lock);
@@ -2548,15 +2548,15 @@ struct LocationTree
     int Traverse(void* target);
 };
 
-int LocationTree::Traverse(void* target)
+int LocationTree::Traverse(void* apPath)
 {
     Location* first = this->first;
     int result = 0;
-    if (!first || (result = first->unknown040(target)) != 0)
+    if (!first || (result = first->unknown040(apPath)) != 0)
     {
         Location* second = this->second;
         if (second)
-            result = second->unknown040(target);
+            result = second->unknown040(apPath);
     }
     return result;
 }
@@ -2596,20 +2596,20 @@ struct GetInfoFunctor {
 
 extern "C" const char* BSFixedString_QString(BSFixedString* element);
 
-void BSResource_GlobalPaths_Traverse_BSResource_GetInfoFunctor(GlobalPaths* source, const char* suffix, GetInfoFunctor* extra)
+void BSResource_GlobalPaths_Traverse_BSResource_GetInfoFunctor(GlobalPaths* source, const char* apPath, GetInfoFunctor* arFunctor)
 {
     int result = 1;
     for (uint32_t index = 0; index < source->NamesA_iSize; ++index) {
         if (!result)
             return;
-        char path[0x104];
+        char cbuffer[0x104];
         BSFixedString* arr = source->elements;
-        strcpy_s(path, 0x104, BSFixedString_QString(&arr[index]));
-        strcat_s(path, 0x104, suffix);
-        result = source->callback->unk38(path, extra->rResult, extra->pTraverser);
+        strcpy_s(cbuffer, 0x104, BSFixedString_QString(&arr[index]));
+        strcat_s(cbuffer, 0x104, apPath);
+        result = source->callback->unk38(cbuffer, arFunctor->rResult, arFunctor->pTraverser);
     }
     if (result)
-        source->callback->unk38(suffix, extra->rResult, extra->pTraverser);
+        source->callback->unk38(apPath, arFunctor->rResult, arFunctor->pTraverser);
 }
 }   // namespace ns_BSResource_GlobalPaths_Traverse_BSResource_GetInfoFunctor
 
@@ -2636,7 +2636,7 @@ struct VObject2 {
     virtual __int64 Unk_07(__int64, __int64, __int64);
 };
 
-__int64 BSResource_LocationTree_Traverse_BSResource_GetInfoFunctor(__int64 obj, __int64 value, __int64 obj2)
+__int64 BSResource_LocationTree_Traverse_BSResource_GetInfoFunctor(__int64 obj, __int64 apPath, __int64 arFunctor)
 {
     __int64 ptr;
     __int64 result;
@@ -2645,13 +2645,13 @@ __int64 BSResource_LocationTree_Traverse_BSResource_GetInfoFunctor(__int64 obj, 
     ptr = *(__int64*)(obj + 0x10);
     result = 0;
     if (ptr != 0) {
-        result = ((VObject*)ptr)->Unk_07(value, *(__int64*)obj2, *(__int64*)(obj2 + 8));
+        result = ((VObject*)ptr)->Unk_07(apPath, *(__int64*)arFunctor, *(__int64*)(arFunctor + 8));
         if ((unsigned int)result == 0) return result;
     }
     ptr2 = *(__int64*)(obj + 0x18);
     if (ptr2 != 0) {
-        value2 = *(__int64*)(obj2 + 8);
-        result = ((VObject2*)ptr2)->Unk_07(value, *(__int64*)obj2, value2);
+        value2 = *(__int64*)(arFunctor + 8);
+        result = ((VObject2*)ptr2)->Unk_07(apPath, *(__int64*)arFunctor, value2);
     }
     return result;
 }
@@ -2738,7 +2738,7 @@ struct VisitorLockScope
     }
 };
 
-uint32_t GlobalLocations::BSResource_GlobalLocations_Traverse_BSResource_GetInfoLocationFunctor(const VisitRequest* request, const GetInfoLocationFunctor& arguments)
+uint32_t GlobalLocations::BSResource_GlobalLocations_Traverse_BSResource_GetInfoLocationFunctor(const VisitRequest* apPath, const GetInfoLocationFunctor& arFunctor)
 {
     VisitorLockScope scope;
     scope.Enter(&Lock);
@@ -2748,7 +2748,7 @@ uint32_t GlobalLocations::BSResource_GlobalLocations_Traverse_BSResource_GetInfo
     {
         if (!result)
             break;
-        result = node->pLocation->Visit(request, arguments.rResult, arguments.rpLocation);
+        result = node->pLocation->Visit(apPath, arFunctor.rResult, arFunctor.rpLocation);
     }
     scope.Leave();
     return result;
@@ -2794,20 +2794,20 @@ struct GlobalPaths
 
 const char* BSFixedString_QString(Str* s);
 
-int BSResource_GlobalPaths_Traverse_BSResource_GetInfoLocationFunctor(GlobalPaths* self, const char* name, GetInfoLocationFunctor* args)
+int BSResource_GlobalPaths_Traverse_BSResource_GetInfoLocationFunctor(GlobalPaths* self, const char* apPath, GetInfoLocationFunctor* arFunctor)
 {
 	int result = 1;
 	uint32_t i = 0;
 	while (i < self->NamesA_iSize && result) {
-		char path[0x104];
+		char cbuffer[0x104];
 		Str* root = self->roots;
-		strcpy_s(path, sizeof(path), BSFixedString_QString(&root[i]));
-		strcat_s(path, sizeof(path), name);
-		result = self->handler->Handle(path, args->rResult, args->rpLocation);
+		strcpy_s(cbuffer, sizeof(cbuffer), BSFixedString_QString(&root[i]));
+		strcat_s(cbuffer, sizeof(cbuffer), apPath);
+		result = self->handler->Handle(cbuffer, arFunctor->rResult, arFunctor->rpLocation);
 		++i;
 	}
 	if (result)
-		result = self->handler->Handle(name, args->rResult, args->rpLocation);
+		result = self->handler->Handle(apPath, arFunctor->rResult, arFunctor->rpLocation);
 	return result;
 }
 }   // namespace ns_BSResource_GlobalPaths_Traverse_BSResource_GetInfoLocationFunctor
@@ -2833,7 +2833,7 @@ struct VObject2 {
     virtual __int64 Unk_06(__int64, __int64, __int64);
 };
 
-__int64 BSResource_LocationTree_Traverse_BSResource_GetInfoLocationFunctor(__int64 obj, __int64 value, __int64 obj2)
+__int64 BSResource_LocationTree_Traverse_BSResource_GetInfoLocationFunctor(__int64 obj, __int64 apPath, __int64 arFunctor)
 {
     __int64 ptr;
     __int64 result;
@@ -2842,13 +2842,13 @@ __int64 BSResource_LocationTree_Traverse_BSResource_GetInfoLocationFunctor(__int
     ptr = *(__int64*)(obj + 0x10);
     result = 0;
     if (ptr != 0) {
-        result = ((VObject*)ptr)->Unk_06(value, *(__int64*)obj2, *(__int64*)(obj2 + 8));
+        result = ((VObject*)ptr)->Unk_06(apPath, *(__int64*)arFunctor, *(__int64*)(arFunctor + 8));
         if ((unsigned int)result == 0) return result;
     }
     ptr2 = *(__int64*)(obj + 0x18);
     if (ptr2 != 0) {
-        value2 = *(__int64*)(obj2 + 8);
-        result = ((VObject2*)ptr2)->Unk_06(value, *(__int64*)obj2, value2);
+        value2 = *(__int64*)(arFunctor + 8);
+        result = ((VObject2*)ptr2)->Unk_06(apPath, *(__int64*)arFunctor, value2);
     }
     return result;
 }
@@ -2882,18 +2882,18 @@ struct GlobalPaths
     void BSResource_GlobalPaths_Traverse_BSResource_TraversePrefixFunctor(const char* path, void** arg);
 };
 
-void GlobalPaths::BSResource_GlobalPaths_Traverse_BSResource_TraversePrefixFunctor(const char* path, void** arg)
+void GlobalPaths::BSResource_GlobalPaths_Traverse_BSResource_TraversePrefixFunctor(const char* apPath, void** arFunctor)
 {
-    char buffer[0x104];
+    char cbuffer[0x104];
     int result = 1;
     for (uint32_t i = 0; i < count && result; ++i) {
         uint64_t* base = (uint64_t*)prefixes;
-        strcpy_s(buffer, 0x104, BSFixedString_QString(&base[i]));
-        strcat_s(buffer, 0x104, path);
-        result = sink->Handle(buffer, *arg);
+        strcpy_s(cbuffer, 0x104, BSFixedString_QString(&base[i]));
+        strcat_s(cbuffer, 0x104, apPath);
+        result = sink->Handle(cbuffer, *arFunctor);
     }
     if (result)
-        sink->Handle(path, *arg);
+        sink->Handle(apPath, *arFunctor);
 }
 }   // namespace ns_BSResource_GlobalPaths_Traverse_BSResource_TraversePrefixFunctor
 
@@ -3542,16 +3542,16 @@ void BSResource_ReplicateAt_ReplicateFoundFunctor_dtor(ReplicateFoundFunctor* ap
 namespace ns_ArrayQuickSortFunctor_BSFixedString_operator_call {
 extern "C" uint64_t BSFixedString_QString(void* self);
 
-extern "C" int ArrayQuickSortFunctor_BSFixedString_operator_call(void* self, void* a, void* b)
+extern "C" int ArrayQuickSortFunctor_BSFixedString_operator_call(void* self, void* arP0, void* arP1)
 {
     int edi = 0;
-    uint64_t rbx = BSFixedString_QString(a);
-    uint64_t rax = BSFixedString_QString(b);
+    uint64_t rbx = BSFixedString_QString(arP0);
+    uint64_t rax = BSFixedString_QString(arP1);
     if (rbx > rax) {
         return edi + 1;
     }
-    uint64_t rbx2 = BSFixedString_QString(b);
-    uint64_t rax2 = BSFixedString_QString(a);
+    uint64_t rbx2 = BSFixedString_QString(arP1);
+    uint64_t rax2 = BSFixedString_QString(arP0);
     if (rbx2 > rax2) {
         edi = -1;
     }
@@ -4077,12 +4077,12 @@ struct BSTEventSinkBSResource_NameFoundEventPtrArray : BSTArrayHeapAllocator, BS
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkBSResource_NameFoundEventPtrArray::Add(BSTEventSinkBSResource_NameFoundEvent* const& item)
+uint32_t BSTEventSinkBSResource_NameFoundEventPtrArray::Add(BSTEventSinkBSResource_NameFoundEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkBSResource_NameFoundEvent*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkBSResource_NameFoundEvent**>(data)[index]) BSTEventSinkBSResource_NameFoundEvent*(item);
+        new (&static_cast<BSTEventSinkBSResource_NameFoundEvent**>(data)[index]) BSTEventSinkBSResource_NameFoundEvent*(aValue);
     }
     return index;
 }
@@ -4141,10 +4141,10 @@ struct BSTEventSinkBSResource_NameFoundEventPtrArray : BSTArrayHeapAllocator, BS
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkBSResource_NameFoundEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkBSResource_NameFoundEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -4163,9 +4163,9 @@ struct Entry {
     Entry* pNext;
 };
 
-extern "C" void BSResource_GlobalLocations_ClearList(void* self, Entry** head)
+extern "C" void BSResource_GlobalLocations_ClearList(void* self, Entry** apList)
 {
-    Entry* node = *head;
+    Entry* node = *apList;
     if (node != nullptr) {
         do {
             Entry* cur = node;
@@ -4255,7 +4255,7 @@ extern void* BSResource_DevNull_NullStream_vftable[];
 void MemoryManager_UpdateInitState(void*, void*);
 void BSTSmartPointer_operator_assign_BGSLocalizedString(unsigned __int64, Result1*);
 
-void NullStream::DoClone(unsigned __int64 auiArg1)
+void NullStream::DoClone(unsigned __int64 arspResult)
 {
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
@@ -4269,7 +4269,7 @@ void NullStream::DoClone(unsigned __int64 auiArg1)
 	r1->uc = uc & 1;
 	r1->pVtable = BSResource_DevNull_NullStream_vftable;
 	}
-	BSTSmartPointer_operator_assign_BGSLocalizedString(auiArg1, r1);
+	BSTSmartPointer_operator_assign_BGSLocalizedString(arspResult, r1);
 }
 }   // namespace ns_BSResource_DevNull_NullStream_DoClone
 
@@ -4291,14 +4291,14 @@ struct ArgumentBlock
 
 void BSResource_GlobalLocations_Traverse_AsyncStream(uint64_t object, uint64_t source, ArgumentBlock* block);
 
-void BSResource_GlobalLocations_DoCreateAsyncStream(uint64_t object, uint64_t source, uint64_t primary, uint64_t secondary, bool flag, uint64_t value)
+void BSResource_GlobalLocations_DoCreateAsyncStream(uint64_t object, uint64_t apPath, uint64_t arpResult, uint64_t arpLocation, bool abWriteable, uint64_t apTraverser)
 {
-    ArgumentBlock block;
-    block.unknown000 = primary;
-    block.unknown008 = secondary;
-    block.unknown010 = value;
-    block.unknown018 = flag;
-    BSResource_GlobalLocations_Traverse_AsyncStream(object, source, &block);
+    ArgumentBlock functor;
+    functor.unknown000 = arpResult;
+    functor.unknown008 = arpLocation;
+    functor.unknown010 = apTraverser;
+    functor.unknown018 = abWriteable;
+    BSResource_GlobalLocations_Traverse_AsyncStream(object, apPath, &functor);
 }
 }   // namespace ns_BSResource_GlobalLocations_DoCreateAsyncStream
 
@@ -4320,10 +4320,10 @@ public:
     int Traverse(const char* path, const LocationStreamArgs& args);
 };
 
-int GlobalPaths::DoCreateAsyncStream(const char* path, void* stream, void* location, bool readOnly, void* unk10)
+int GlobalPaths::DoCreateAsyncStream(const char* apPath, void* arpResult, void* arpLocation, bool abWriteable, void* apTraverser)
 {
-    LocationStreamArgs args = { stream, location, unk10, readOnly };
-    return Traverse(path, args);
+    LocationStreamArgs functor = { arpResult, arpLocation, apTraverser, abWriteable };
+    return Traverse(apPath, functor);
 }
 }   // namespace ns_BSResource_GlobalPaths_DoCreateAsyncStream
 
@@ -4339,14 +4339,14 @@ struct ArgumentBlock
 
 void BSResource_LocationTree_Traverse_AsyncStream(uint64_t object, uint64_t source, ArgumentBlock* block);
 
-void BSResource_LocationTree_DoCreateAsyncStream(uint64_t object, uint64_t source, uint64_t primary, uint64_t secondary, bool flag, uint64_t value)
+void BSResource_LocationTree_DoCreateAsyncStream(uint64_t object, uint64_t apPath, uint64_t arpResult, uint64_t arpLocation, bool abWriteable, uint64_t apTraverser)
 {
-    ArgumentBlock block;
-    block.unknown000 = primary;
-    block.unknown008 = secondary;
-    block.unknown010 = value;
-    block.unknown018 = flag;
-    BSResource_LocationTree_Traverse_AsyncStream(object, source, &block);
+    ArgumentBlock functor;
+    functor.unknown000 = arpResult;
+    functor.unknown008 = arpLocation;
+    functor.unknown010 = apTraverser;
+    functor.unknown018 = abWriteable;
+    BSResource_LocationTree_Traverse_AsyncStream(object, apPath, &functor);
 }
 }   // namespace ns_BSResource_LocationTree_DoCreateAsyncStream
 
@@ -4364,11 +4364,11 @@ struct DevNull {
 void* BSTSmartPointer_operator_assign_BSResource_TESDataHandler(void* dst, const void* src);
 
 // Copies the selected stream pointer into the destination slot and reports the object.  src: reasoned name
-int DevNull::DoCreateStream(void* unused, SmartPtr* dst, DevNull** out, bool upper)
+int DevNull::DoCreateStream(void* unused, SmartPtr* arpResult, DevNull** arpLocation, bool abWriteable)
 {
-    SmartPtr* src = upper ? &stream20 : &stream18;
-    BSTSmartPointer_operator_assign_BSResource_TESDataHandler(dst, src);
-    *out = this;
+    SmartPtr* src = abWriteable ? &stream20 : &stream18;
+    BSTSmartPointer_operator_assign_BSResource_TESDataHandler(arpResult, src);
+    *arpLocation = this;
     return 0;
 }
 }   // namespace ns_BSResource_DevNull_DoCreateStream
@@ -4385,14 +4385,14 @@ struct ArgumentBlock
 
 void BSResource_GlobalLocations_Traverse_Stream(uint64_t object, uint64_t source, ArgumentBlock* block);
 
-void BSResource_GlobalLocations_DoCreateStream(uint64_t object, uint64_t source, uint64_t primary, uint64_t secondary, bool flag, uint64_t value)
+void BSResource_GlobalLocations_DoCreateStream(uint64_t object, uint64_t apPath, uint64_t arpResult, uint64_t arpLocation, bool abWriteable, uint64_t apTraverser)
 {
-    ArgumentBlock block;
-    block.unknown000 = primary;
-    block.unknown008 = secondary;
-    block.unknown010 = value;
-    block.unknown018 = flag;
-    BSResource_GlobalLocations_Traverse_Stream(object, source, &block);
+    ArgumentBlock functor;
+    functor.unknown000 = arpResult;
+    functor.unknown008 = arpLocation;
+    functor.unknown010 = apTraverser;
+    functor.unknown018 = abWriteable;
+    BSResource_GlobalLocations_Traverse_Stream(object, apPath, &functor);
 }
 }   // namespace ns_BSResource_GlobalLocations_DoCreateStream
 
@@ -4408,14 +4408,14 @@ struct ArgumentBlock
 
 void BSResource_GlobalPaths_Traverse_Stream(uint64_t object, uint64_t source, ArgumentBlock* block);
 
-void BSResource_GlobalPaths_DoCreateStream(uint64_t object, uint64_t source, uint64_t primary, uint64_t secondary, bool flag, uint64_t value)
+void BSResource_GlobalPaths_DoCreateStream(uint64_t object, uint64_t apPath, uint64_t arpResult, uint64_t arpLocation, bool abWriteable, uint64_t apTraverser)
 {
-    ArgumentBlock block;
-    block.unknown000 = primary;
-    block.unknown008 = secondary;
-    block.unknown010 = value;
-    block.unknown018 = flag;
-    BSResource_GlobalPaths_Traverse_Stream(object, source, &block);
+    ArgumentBlock functor;
+    functor.unknown000 = arpResult;
+    functor.unknown008 = arpLocation;
+    functor.unknown010 = apTraverser;
+    functor.unknown018 = abWriteable;
+    BSResource_GlobalPaths_Traverse_Stream(object, apPath, &functor);
 }
 }   // namespace ns_BSResource_GlobalPaths_DoCreateStream
 
@@ -4431,14 +4431,14 @@ struct ArgumentBlock
 
 void BSResource_LocationTree_Traverse_Stream(uint64_t object, uint64_t source, ArgumentBlock* block);
 
-void BSResource_LocationTree_DoCreateStream(uint64_t object, uint64_t source, uint64_t primary, uint64_t secondary, bool flag, uint64_t value)
+void BSResource_LocationTree_DoCreateStream(uint64_t object, uint64_t apPath, uint64_t arpResult, uint64_t arpLocation, bool abWriteable, uint64_t apTraverser)
 {
-    ArgumentBlock block;
-    block.unknown000 = primary;
-    block.unknown008 = secondary;
-    block.unknown010 = value;
-    block.unknown018 = flag;
-    BSResource_LocationTree_Traverse_Stream(object, source, &block);
+    ArgumentBlock functor;
+    functor.unknown000 = arpResult;
+    functor.unknown008 = arpLocation;
+    functor.unknown010 = apTraverser;
+    functor.unknown018 = abWriteable;
+    BSResource_LocationTree_Traverse_Stream(object, apPath, &functor);
 }
 }   // namespace ns_BSResource_LocationTree_DoCreateStream
 
@@ -4458,7 +4458,7 @@ struct FileSystem {
     virtual int Method(char* path);
 };
 
-void BSResource_GlobalPaths_DoDelete(void* self, char* suffix) {
+void BSResource_GlobalPaths_DoDelete(void* self, char* apPath) {
     char buffer[260];
     int ok = 1;
     uint32_t i = 0;
@@ -4466,12 +4466,12 @@ void BSResource_GlobalPaths_DoDelete(void* self, char* suffix) {
         void** entries = *reinterpret_cast<void***>(static_cast<char*>(self) + 0x18);
         char* path = BSFixedString_QString(entries + i);
         strcpy_s(buffer, 260, path);
-        strcat_s(buffer, 260, suffix);
+        strcat_s(buffer, 260, apPath);
         ok = reinterpret_cast<FileSystem*>(*reinterpret_cast<void**>(static_cast<char*>(self) + 0x30))->Method(buffer);
         ++i;
     }
     if (ok) {
-        reinterpret_cast<FileSystem*>(*reinterpret_cast<void**>(static_cast<char*>(self) + 0x30))->Method(suffix);
+        reinterpret_cast<FileSystem*>(*reinterpret_cast<void**>(static_cast<char*>(self) + 0x30))->Method(apPath);
     }
 }
 }   // namespace ns_BSResource_GlobalPaths_DoDelete
@@ -4500,15 +4500,15 @@ struct LocationTree
     int DoDelete(void* target);
 };
 
-int LocationTree::DoDelete(void* target)
+int LocationTree::DoDelete(void* apPath)
 {
     Location* first = this->first;
     int result = 0;
-    if (!first || (result = first->unknown040(target)) != 0)
+    if (!first || (result = first->unknown040(apPath)) != 0)
     {
         Location* second = this->second;
         if (second)
-            result = second->unknown040(target);
+            result = second->unknown040(apPath);
     }
     return result;
 }
@@ -4526,9 +4526,9 @@ struct Pair {
 void* BSResource_GlobalPaths_Traverse_BSResource_GetInfoLocationFunctor(void* object, void* key, const Pair& pair);
 
 // src: reasoned; BSResource_GlobalPaths_Traverse_BSResource_GetInfoLocationFunctor with the last two values packed into a pair. Name unknown.
-void* BSResource_GlobalPaths_DoGetInfo_Location(void* object, void* key, void* first, void* second)
+void* BSResource_GlobalPaths_DoGetInfo_Location(void* object, void* apPath, void* arResult, void* arpLocation)
 {
-    return BSResource_GlobalPaths_Traverse_BSResource_GetInfoLocationFunctor(object, key, Pair(first, second));
+    return BSResource_GlobalPaths_Traverse_BSResource_GetInfoLocationFunctor(object, apPath, Pair(arResult, arpLocation));
 }
 }   // namespace ns_BSResource_GlobalPaths_DoGetInfo_Location
 
@@ -4544,9 +4544,9 @@ struct Pair {
 void* BSResource_GlobalPaths_Traverse_BSResource_GetInfoFunctor(void* object, void* key, const Pair& pair);
 
 // src: reasoned; BSResource_GlobalPaths_Traverse_BSResource_GetInfoFunctor with the last two values packed into a pair. Name unknown.
-void* BSResource_GlobalPaths_DoGetInfo_LocationTraverser(void* object, void* key, void* first, void* second)
+void* BSResource_GlobalPaths_DoGetInfo_LocationTraverser(void* object, void* apPath, void* arResult, void* apTraverser)
 {
-    return BSResource_GlobalPaths_Traverse_BSResource_GetInfoFunctor(object, key, Pair(first, second));
+    return BSResource_GlobalPaths_Traverse_BSResource_GetInfoFunctor(object, apPath, Pair(arResult, apTraverser));
 }
 }   // namespace ns_BSResource_GlobalPaths_DoGetInfo_LocationTraverser
 
@@ -4675,9 +4675,9 @@ int BSResource_DevNull_NullStream_DoRead(void* a_unused1, void* a_unused2, void*
 namespace ns_BSResource_DevNull_NullStream_DoSeek {
 // A callback that has nothing to give: clears the pointer it is handed in its fourth argument and returns 0.
 // The first three arguments are not read.
-int BSResource_DevNull_NullStream_DoSeek(void* a_unused1, void* a_unused2, void* a_unused3, void** a_out)
+int BSResource_DevNull_NullStream_DoSeek(void* a_unused1, void* a_unused2, void* a_unused3, void** auiPos)
 {
-	*a_out = 0;
+	*auiPos = 0;
 	return 0;
 }
 }   // namespace ns_BSResource_DevNull_NullStream_DoSeek
@@ -4702,10 +4702,10 @@ namespace ns_BSResource_GlobalPaths_DoTraversePrefix {
 void* BSResource_GlobalPaths_Traverse_BSResource_TraversePrefixFunctor(void* object, void* key, void** value);
 
 // src: reasoned; BSResource_GlobalPaths_Traverse_BSResource_TraversePrefixFunctor with the address of the third argument. Name unknown.
-void* BSResource_GlobalPaths_DoTraversePrefix(void* object, void* key, void* value)
+void* BSResource_GlobalPaths_DoTraversePrefix(void* object, void* apPrefix, void* value)
 {
     void* local = value;
-    return BSResource_GlobalPaths_Traverse_BSResource_TraversePrefixFunctor(object, key, &local);
+    return BSResource_GlobalPaths_Traverse_BSResource_TraversePrefixFunctor(object, apPrefix, &local);
 }
 }   // namespace ns_BSResource_GlobalPaths_DoTraversePrefix
 
@@ -4778,12 +4778,12 @@ struct HashTable {
     TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSResource_IEntryDB_BSResource_2(TableEntry* table, uint32_t hash, const uint32_t& key) const; // src: reasoned name (BSTScatterTable find)
 };
 
-TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSResource_IEntryDB_BSResource_2(TableEntry* table, uint32_t hash, const uint32_t& key) const {
+TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSResource_IEntryDB_BSResource_2(TableEntry* apTable, uint32_t aHashValue, const uint32_t& aKey) const {
     TableEntry* res = 0;
-    if (table) {
-        TableEntry* entry = &table[hash & (capacity - 1)];
+    if (apTable) {
+        TableEntry* entry = &apTable[aHashValue & (capacity - 1)];
         if (entry && entry->next) {
-            uint32_t k = key;
+            uint32_t k = aKey;
             do {
                 if (entry->key == k) {
                     res = entry;
@@ -4840,18 +4840,18 @@ public:
 
 // Looks a key up under the table's lock and reports the stored value.
 // src: reasoned name
-bool ExtensionToDB::GetDB(unsigned int key, void** out)
+bool ExtensionToDB::GetDB(unsigned int auiExt, void** arpDB)
 {
     LockGuard guard(lock);
 
     HashNode* found = NULL;
     HashNode* buckets = this->buckets;
     if (buckets != NULL) {
-        HashNode* node = &buckets[key & (bucketCount - 1)];
+        HashNode* node = &buckets[auiExt & (bucketCount - 1)];
         if (node != NULL) {
             if (node->next != NULL) {
                 do {
-                    if (node->key == key) {
+                    if (node->key == auiExt) {
                         found = node;
                         break;
                     }
@@ -4863,7 +4863,7 @@ bool ExtensionToDB::GetDB(unsigned int key, void** out)
 
     bool ok = found != NULL;
     if (ok)
-        *out = found->value;
+        *arpDB = found->value;
     return ok;
 }
 }   // namespace ns_BSResource_ExtensionToDB_GetDB
@@ -5048,16 +5048,16 @@ extern "C" bool BSTArrayBase_InsertUninitialized(BSTArrayBase* apBase, BSTArrayB
 
 // Inserts a copy of the string at the given index.  src: reasoned name
 // (BSTArray<BSFixedString, BSTArrayHeapAllocator>::Insert)
-bool BSFixedStringArray_Insert(BSFixedStringArray* self, uint32_t index, const BSFixedString& value)
+bool BSFixedStringArray_Insert(BSFixedStringArray* self, uint32_t aiIndex, const BSFixedString& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&self->alloc);
     bool inserted = BSTArrayBase_InsertUninitialized(&self->base, &functor, self->alloc.data, self->alloc.capacity,
-                                  index, sizeof(BSFixedString));
+                                  aiIndex, sizeof(BSFixedString));
 
     if (inserted) {
-        BSFixedString* pElement = &((BSFixedString*)self->alloc.data)[index];
+        BSFixedString* pElement = &((BSFixedString*)self->alloc.data)[aiIndex];
         if (pElement)
-            new (pElement) BSFixedString(value);
+            new (pElement) BSFixedString(aValue);
     }
 
     return inserted;
@@ -5075,12 +5075,12 @@ public:
 void BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, void* data, uint32_t capacity, uint32_t count, uint32_t itemSize);
 
 // Changes the array to the count, growing through the allocator.
-void Array::BSTArray_BSFixedString_BSTArrayHeapAllocator_InsertUninitialized(uint32_t count)
+void Array::BSTArray_BSFixedString_BSTArrayHeapAllocator_InsertUninitialized(uint32_t aiIndex)
 {
     uint32_t oldCapacity = capacity;
     void* oldData = data;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_InsertUninitialized(this, functor, oldData, oldCapacity, count, 8);
+    BSTArrayBase_InsertUninitialized(this, functor, oldData, oldCapacity, aiIndex, 8);
 }
 }   // namespace ns_BSTArray_BSFixedString_BSTArrayHeapAllocator_InsertUninitialized
 
@@ -5341,9 +5341,9 @@ namespace BSResource
 
         void GlobalPaths::MakeName(BSFixedString& aResult, const char* apPath)
         {
-            char buffer[260];
+            char cbuffer[260];
             const char* pSrc = apPath;
-            char* pDest = buffer;
+            char* pDest = cbuffer;
             unsigned int uiLeft = 258;
             for (int c = *pSrc; c && uiLeft--; c = *++pSrc)
             {
@@ -5365,7 +5365,7 @@ namespace BSResource
                     *pDest = 0;
                 }
             }
-            aResult = buffer;
+            aResult = cbuffer;
         }
     }
 }
@@ -5402,9 +5402,9 @@ struct BSTEventSinkBSResource_NameFoundEventPtrArray : BSTArrayHeapAllocator, BS
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkBSResource_NameFoundEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkBSResource_NameFoundEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkBSResource_NameFoundEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkBSResource_NameFoundEvent*));
 }
 }   // namespace ns_BSTArray_MoveItems_NameFoundEvent
 
@@ -5418,9 +5418,9 @@ struct BSFixedStringArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSFixedStringArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSFixedStringArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, 8  /* sizeof(BSFixedString) */);
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 8  /* sizeof(BSFixedString) */);
 }
 }   // namespace ns_BSTArray_BSFixedString_BSTArrayHeapAllocator_MoveItems
 
@@ -5542,7 +5542,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_BSResource_NameFoundEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_BSResource_NameFoundEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -5556,7 +5556,7 @@ void Unknown::BSTEventSource_BSResource_NameFoundEvent_Notify(const UnknownEvent
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -5580,11 +5580,11 @@ extern "C" void* BSResource_SDirectory2_GetWriter(void* self);
 extern "C" void BSResource_SDirectory2_Register(void* self, void* a, void* b, void* c);
 extern "C" void BSResource_SDirectory2_HandlePolicy_ReleaseWriter(void* self);
 
-extern "C" void BSResource_RegisterFoundStreamTraverser_ProcessName(void* self, void* a, void* b)
+extern "C" void BSResource_RegisterFoundStreamTraverser_ProcessName(void* self, void* apNameText, void* arSource)
 {
     void* local;
     void* result = BSResource_SDirectory2_GetWriter(&local);
-    BSResource_SDirectory2_Register(result, *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 8), a, b);
+    BSResource_SDirectory2_Register(result, *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 8), apNameText, arSource);
     BSResource_SDirectory2_HandlePolicy_ReleaseWriter(local);
 }
 }   // namespace ns_BSResource_RegisterFoundStreamTraverser_ProcessName
@@ -5934,11 +5934,11 @@ struct ExtensionToDB
     bool BSResource_ExtensionToDB_Register(int key, void* value);
 };
 
-bool ExtensionToDB::BSResource_ExtensionToDB_Register(int key, void* value)
+bool ExtensionToDB::BSResource_ExtensionToDB_Register(int auiExt, void* apDB)
 {
     BSAutoWriteLock guard(&lock);
     void* extra;
-    bool result = BSTScatterTableBase_SetAtImpl_IEntryDB(&table, &key, &value, &extra);
+    bool result = BSTScatterTableBase_SetAtImpl_IEntryDB(&table, &auiExt, &apDB, &extra);
     return result;
 }
 }   // namespace ns_BSResource_ExtensionToDB_Register
@@ -5948,10 +5948,10 @@ namespace ns_BSResource_GlobalLocations_Register {
 void BSResource_GlobalLocations_FlushPendingMounts(void*, void*, int);
 void BSResource_GlobalLocations_Insert(void*, void*, int);
 
-void BSResource_GlobalLocations_Register(void* apArg1, void* apArg2, unsigned int apArg3)
+void BSResource_GlobalLocations_Register(void* apArg1, void* apLocation, unsigned int auiPriority)
 {
-    BSResource_GlobalLocations_FlushPendingMounts(apArg1, apArg2, apArg3);
-    BSResource_GlobalLocations_Insert(apArg1, apArg2, apArg3);
+    BSResource_GlobalLocations_FlushPendingMounts(apArg1, apLocation, auiPriority);
+    BSResource_GlobalLocations_Insert(apArg1, apLocation, auiPriority);
 }
 }   // namespace ns_BSResource_GlobalLocations_Register
 
@@ -6009,16 +6009,16 @@ struct RegistrationLists
 };
 
 // Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_BSResource_NameFoundEvent_RegisterSink(RegistrationLists* lists, void* item)
+void BSTEventSource_BSResource_NameFoundEvent_RegisterSink(RegistrationLists* lists, void* pSink)
 {
-	if (!item)
+	if (!pSink)
 		return;
 	BSSpinLock_Lock(&lists->lock, 0);
 	if (lists->useActive > 0)
-		lists->active.AddUnique(item);
+		lists->active.AddUnique(pSink);
 	else
-		lists->inactive.AddUnique(item);
-	uint32_t index = lists->pending.Find(item);
+		lists->inactive.AddUnique(pSink);
+	uint32_t index = lists->pending.Find(pSink);
 	if (index != 0xFFFFFFFF)
 		lists->pending.RemoveAt(index);
 	lists->lock.Unlock();
@@ -6102,10 +6102,10 @@ struct FixedStringArray
     BSTArrayBase base;
 };
 
-void FixedStringArray::BSTArray_BSFixedString_BSTArrayHeapAllocator_Remove(uint32_t index, uint32_t count)
+void FixedStringArray::BSTArray_BSFixedString_BSTArrayHeapAllocator_Remove(uint32_t aiIndex, uint32_t aiHowMany)
 {
     uint32_t size = base.size;
-    if (count == size)
+    if (aiHowMany == size)
     {
         BSFixedString* strings = data();
         if (strings)
@@ -6117,11 +6117,11 @@ void FixedStringArray::BSTArray_BSFixedString_BSTArrayHeapAllocator_Remove(uint3
     }
     else
     {
-        BSFixedString* strings = data() + index;
-        for (uint32_t i = 0; i < count; ++i)
+        BSFixedString* strings = data() + aiIndex;
+        for (uint32_t i = 0; i < aiHowMany; ++i)
             strings[i].~BSFixedString();
-        base.MoveItems(allocator.data, index, index + count, base.size - index - count, sizeof(BSFixedString));
-        base.size -= count;
+        base.MoveItems(allocator.data, aiIndex, aiIndex + aiHowMany, base.size - aiIndex - aiHowMany, sizeof(BSFixedString));
+        base.size -= aiHowMany;
     }
 }
 }   // namespace ns_BSTArray_BSFixedString_BSTArrayHeapAllocator_Remove
@@ -6151,11 +6151,11 @@ struct Object {
 void BSTScatterTableKernel_ConditionalRemoveAt_IEntryDB(Inner* inner, Table* table, uint32_t id, const Key* key, Arg** arg);
 
 // Forwards the key and argument to the inner table.
-void Object::BSTHashMapBase_RemoveAt_IEntryDB(const Key* key, Arg* arg)
+void Object::BSTHashMapBase_RemoveAt_IEntryDB(const Key* aKey, Arg* aValue)
 {
     Inner* target = &inner;
-    Arg* copy = arg;
-    BSTScatterTableKernel_ConditionalRemoveAt_IEntryDB(target, target->table, key->id, key, &copy);
+    Arg* copy = aValue;
+    BSTScatterTableKernel_ConditionalRemoveAt_IEntryDB(target, target->table, aKey->id, aKey, &copy);
 }
 }   // namespace ns_BSTHashMapBase_RemoveAt_IEntryDB
 
@@ -6171,11 +6171,11 @@ struct Value {
 void BSTScatterTableKernel_ConditionalRemoveAt_IEntryDB(Arg* a, Arg* b, Arg* c, Arg* d, Value* value);
 
 // Forwards the call, passing the fifth argument wrapped in a value by address.
-void BSTScatterTableKernel_RemoveAt_IEntryDB(Arg* a, Arg* b, Arg* c, Arg* d, void* data)
+void BSTScatterTableKernel_RemoveAt_IEntryDB(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* data)
 {
     Value value;
     value.data = data;
-    BSTScatterTableKernel_ConditionalRemoveAt_IEntryDB(a, b, c, d, &value);
+    BSTScatterTableKernel_ConditionalRemoveAt_IEntryDB(a, apTable, auiHashValue, aKey, &value);
 }
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_IEntryDB
 
@@ -6194,18 +6194,18 @@ uint64_t BSTScatterTableBase_RemoveAtImpl_IEntryDB(uint64_t self, uint64_t aKey,
 
 // @f4 0x141b834d0
 namespace ns_BSTArray_RemoveFast_NameFoundEvent {
-void BSTArray_RemoveFast_NameFoundEvent(void* storage, uint32_t first, uint32_t count)
+void BSTArray_RemoveFast_NameFoundEvent(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
         BSTArrayBase elements;
     };
     ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
+    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
+    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
+    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
                               moved, 8);
-    array->elements.size -= count;
+    array->elements.size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_RemoveFast_NameFoundEvent
 
@@ -6233,11 +6233,11 @@ struct GlobalPaths
     void BSResource_GlobalPaths_RemovePath(RegistryEntry* entry);
 };
 
-void GlobalPaths::BSResource_GlobalPaths_RemovePath(RegistryEntry* entry)
+void GlobalPaths::BSResource_GlobalPaths_RemovePath(RegistryEntry* apPath)
 {
     FixedString name;
     BSFixedString_ctor(&name);
-    BSResource_GlobalPaths_MakeName(this, &name, entry);
+    BSResource_GlobalPaths_MakeName(this, &name, apPath);
     const uint32_t index = SortedFind_BSFixedString_BSTArrayHeapAllocator(Names(), &name);
     if (index != static_cast<uint32_t>(-1))
         BSTArray_BSFixedString_BSTArrayHeapAllocator_Remove(Names(), index, 1);
@@ -6266,21 +6266,21 @@ struct HashTable
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_IEntryDB(HashTable* table);
 
 // Inserts an entry into a chained scatter table using the supplied hash.
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSResource_IEntryDB_BSResource_2(HashTable* table, HashEntry* entries, uint32_t hash, const HashEntry* entry)
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSResource_IEntryDB_BSResource_2(HashTable* table, HashEntry* apTable, uint32_t auiHashValue, const HashEntry* apEntry)
 {
     bool inserted = false;
-    if (entries) {
-        HashEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
+    if (apTable) {
+        HashEntry* bucket = &apTable[size_t(auiHashValue) & (table->capacity - 1)];
         if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), entry, sizeof(*entry));
+            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
             bucket->next = table->chainEnd;
             --table->freeCount;
             inserted = true;
         } else {
             HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_IEntryDB(table);
-            HashEntry* home = &entries[size_t(bucket->key) & (table->capacity - 1)];
+            HashEntry* home = &apTable[size_t(bucket->key) & (table->capacity - 1)];
             if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), entry, sizeof(*entry));
+                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
                 freeEntry->next = bucket->next;
                 bucket->next = freeEntry;
             } else {
@@ -6288,7 +6288,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSResource_IEntryDB_BSRes
                     home = home->next;
                 memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
                 home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), entry, sizeof(*entry));
+                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
                 bucket->next = table->chainEnd;
             }
             inserted = true;
@@ -6422,15 +6422,15 @@ struct EventSinkLists
 void BSTArray_RemoveFast_NameFoundEvent(SinkArray* list, uint32_t index, uint32_t count);
 
 // Removes a sink (or queues the removal while an event is being sent) and drops it from the pending additions.
-void BSTEventSource_BSResource_NameFoundEvent_UnregisterSink(EventSinkLists* source, void* sink)
+void BSTEventSource_BSResource_NameFoundEvent_UnregisterSink(EventSinkLists* source, void* pSink)
 {
-    if (!sink)
+    if (!pSink)
         return;
     BSSpinLock_Lock(&source->lock, 0);
     if (source->notifying > 0)
     {
         SinkArray* list = &source->pendingUnregisters;
-        if (source->pendingUnregisters.Find(sink) == 0xFFFFFFFF)
+        if (source->pendingUnregisters.Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -6438,18 +6438,18 @@ void BSTEventSource_BSResource_NameFoundEvent_UnregisterSink(EventSinkLists* sou
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
     else
     {
         SinkArray* list = &source->sinks;
-        uint32_t found = list->Find(sink);
+        uint32_t found = list->Find(pSink);
         if (found != 0xFFFFFFFF)
             BSTArray_RemoveFast_NameFoundEvent(list, found, 1);
     }
-    uint32_t index = source->pendingRegisters.Find(sink);
+    uint32_t index = source->pendingRegisters.Find(pSink);
     if (index != 0xFFFFFFFF)
         source->pendingRegisters.RemoveAt(index);
     source->lock.Unlock();

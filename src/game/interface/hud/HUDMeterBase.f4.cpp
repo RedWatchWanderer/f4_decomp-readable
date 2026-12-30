@@ -43,9 +43,9 @@ class HUDMeterBase {
 protected:
     void SetLabel(const char*,bool);
 };
-void HUDMeterBase::SetLabel(const char* label,bool upperCase) {
-    BSFixedStringCS nextLabel(label);
-    if (cached.Set(nextLabel)) UIUtils::SetText(text,cached.label.QString(),false,upperCase);
+void HUDMeterBase::SetLabel(const char* apLabel,bool aUpperCase) {
+    BSFixedStringCS nextLabel(apLabel);
+    if (cached.Set(nextLabel)) UIUtils::SetText(text,cached.label.QString(),false,aUpperCase);
 }
 }   // namespace ns_HUDMeterBase_SetLabel
 

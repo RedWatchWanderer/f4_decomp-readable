@@ -53,12 +53,12 @@ public:
 };
 
 // Clears the Steam achievement that belongs to the award number and, when that worked, stores the change.
-void BSSteamAwardsSystemUtility::DoClearAward(int award)
+void BSSteamAwardsSystemUtility::DoClearAward(int aiID)
 {
     if (SteamUserStats()) {
-        char name[32];
-        FormatTextBuffer(name, sizeof(name), "NEW_ACHIEVEMENT_%d_0", award);
-        if (SteamUserStats()->ClearAchievement(name)) {
+        char buf[32];
+        FormatTextBuffer(buf, sizeof(buf), "NEW_ACHIEVEMENT_%d_0", aiID);
+        if (SteamUserStats()->ClearAchievement(buf)) {
             SteamUserStats()->StoreStats();
         }
     }

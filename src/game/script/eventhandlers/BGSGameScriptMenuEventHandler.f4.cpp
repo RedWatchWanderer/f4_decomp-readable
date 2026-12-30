@@ -279,25 +279,25 @@ struct ListenerSaver {
 // src: PC_PDB_2019 0x141336a40
 bool GameScript::MenuEventHandler::SaveGame(const BSScript::IVMSaveLoadInterface& aSaveLoadInterface, const BSScript::IHandleReaderWriter& aHandleReaderWriter, BSStorage& arStorage) const {
     AutoMemContext kContext(kScriptContext);
-    ValueSaver kValueSaver = { arStorage };
-    bool bResult = true;
-    ListenerSaver kListenerSaver = { bResult, arStorage, aSaveLoadInterface };
-    KeySaver kKeySaver;
+    ValueSaver eventDataSave = { arStorage };
+    bool bretVal = true;
+    ListenerSaver listenerSaver = { bretVal, arStorage, aSaveLoadInterface };
+    KeySaver eventDataSort;
     {
         BSAutoLock<BSSpinLock> kLocker(MenuOpenCloseLock);
-        bResult = SaveMap(MenuOpenCloseEvents, kKeySaver, kValueSaver, aSaveLoadInterface, aHandleReaderWriter, arStorage);
+        bretVal = SaveMap(MenuOpenCloseEvents, eventDataSort, eventDataSave, aSaveLoadInterface, aHandleReaderWriter, arStorage);
     }
     {
         BSAutoLock<BSSpinLock> kLocker(LooksMenuEventLock);
-        bResult = bResult && arStorage.SaveData(LooksMenuEventListeners.size) == BSStorageDefs::kSuccess;
-        if (bResult)
-            BSContainer::ForEach(LooksMenuEventListeners, kListenerSaver);
+        bretVal = bretVal && arStorage.SaveData(LooksMenuEventListeners.size) == BSStorageDefs::kSuccess;
+        if (bretVal)
+            BSContainer::ForEach(LooksMenuEventListeners, listenerSaver);
     }
     {
         BSAutoLock<BSSpinLock> kLocker(TutorialEventLock);
-        bResult = SaveMap(TutorialEventListeners, kKeySaver, kValueSaver, aSaveLoadInterface, aHandleReaderWriter, arStorage);
+        bretVal = SaveMap(TutorialEventListeners, eventDataSort, eventDataSave, aSaveLoadInterface, aHandleReaderWriter, arStorage);
     }
-    return bResult;
+    return bretVal;
 }
 }   // namespace ns_GameScript_MenuEventHandler_SaveGame
 
@@ -447,28 +447,28 @@ public:
     Unknown_Table secondTable;
 };
 
-bool MenuEventHandler::GameScript_MenuEventHandler_LoadGame(Unknown_HandleSource* handles, Unknown_Argument* argument, Unknown_Storage* storage,
-                                          uint16_t version, Unknown_Extra* extra)
+bool MenuEventHandler::GameScript_MenuEventHandler_LoadGame(Unknown_HandleSource* aSaveLoadInterface, Unknown_Argument* aHandleReaderWriter, Unknown_Storage* storage,
+                                          uint16_t aLoadedVersion, Unknown_Extra* arDataValid)
 {
     Unknown_ContextScope context(18);
     Unknown_KeyReader reader = { storage };
     bool success;
     {
         Unknown_Locker lock(&firstLock);
-        success = GameScript_LoadMap_EventRegistrationObjectList(&firstTable, &reader, handles, argument, storage, extra);
+        success = GameScript_LoadMap_EventRegistrationObjectList(&firstTable, &reader, aSaveLoadInterface, aHandleReaderWriter, storage, arDataValid);
     }
     Unknown_Locker lock(&listLock);
     BSTArray_Clear_BSScript_Object(&list, true);
-    if (version >= 6) {
-        success = success && GameScript_LoadGameHelper_LoadListeners(handles, storage, &list, extra);
+    if (aLoadedVersion >= 6) {
+        success = success && GameScript_LoadGameHelper_LoadListeners(aSaveLoadInterface, storage, &list, arDataValid);
     }
-    if (version >= 8) {
-        if (version >= 10) {
+    if (aLoadedVersion >= 8) {
+        if (aLoadedVersion >= 10) {
             Unknown_Locker secondTableLock(&secondLock);
-            success = GameScript_LoadMap_EventRegistrationObjectList(&secondTable, &reader, handles, argument, storage, extra);
+            success = GameScript_LoadMap_EventRegistrationObjectList(&secondTable, &reader, aSaveLoadInterface, aHandleReaderWriter, storage, arDataValid);
         } else {
-            Unknown_RefArray discarded;
-            success = success && GameScript_LoadGameHelper_LoadListeners(handles, storage, &discarded, extra);
+            Unknown_RefArray throwAway;
+            success = success && GameScript_LoadGameHelper_LoadListeners(aSaveLoadInterface, storage, &throwAway, arDataValid);
         }
     }
     return success;
@@ -747,10 +747,10 @@ static_assert(sizeof(MenuEventHandler) == 184, "MenuEventHandler");
 BSEventNotifyControl MenuEventHandler::ProcessEvent(const MenuOpenCloseEvent& arEvt, BSTEventSource<MenuOpenCloseEvent>*)
 {
     Unknown_ContextScope scope(0x12);
-    bool bOpening = arEvt.bOpening;
-    Unknown_Captures captures = { this, &arEvt.MenuName, &bOpening };
+    bool bisOpening = arEvt.bOpening;
+    Unknown_Captures dispatchFunctor = { this, &arEvt.MenuName, &bisOpening };
     BSAutoLock<BSSpinLock> lock(MenuOpenCloseLock);
-    GetFromMapCallAndClear(MenuOpenCloseEvents, arEvt.MenuName, captures);
+    GetFromMapCallAndClear(MenuOpenCloseEvents, arEvt.MenuName, dispatchFunctor);
     return BSEventNotify_Continue;
 }
 
@@ -900,10 +900,10 @@ public:
     Unknown_RefArray objects;
 };
 
-int MenuEventHandler::GameScript_MenuEventHandler_ProcessEvent_LooksMenuEvent(Unknown_Arg* argument)
+int MenuEventHandler::GameScript_MenuEventHandler_ProcessEvent_LooksMenuEvent(Unknown_Arg* arEvent)
 {
     BSAutoLock guard(lock);
-    Unknown_Visitor visitor = { this, argument };
+    Unknown_Visitor visitor = { this, arEvent };
     VisitObjects(Unknown_Iterator(objects.begin()), objects, visitor);
     return 0;
 }
@@ -1201,10 +1201,10 @@ public:
     void HandleEvent(Unknown_Vm* vm, Unknown_Arg* argument, Unknown_Value* value);
 };
 
-void EventRegistrationObjectList::HandleEvent(Unknown_Vm* vm, Unknown_Arg* argument, Unknown_Value* value)
+void EventRegistrationObjectList::HandleEvent(Unknown_Vm* aVM, Unknown_Arg* arEventName, Unknown_Value* apAssocMessage)
 {
     ContextScope context(18);
-    Visitor visitor = { vm, argument, &value };
+    Visitor visitor = { aVM, arEventName, &apAssocMessage };
     Iterator it = begin();
     Entry* last = end();
     int result = 1;
@@ -1343,9 +1343,9 @@ struct Unknown_Visitor
     Unknown_HandleSource* handles;
 };
 
-int Unknown_Visitor::BGSGameScriptMenuEventHandler_lambda_dab78333_operator_call(Unknown_Ref object)
+int Unknown_Visitor::BGSGameScriptMenuEventHandler_lambda_dab78333_operator_call(Unknown_Ref apObj)
 {
-    *success = *success && storage->WriteValue(handles->GetHandle(object.object)) == 0;
+    *success = *success && storage->WriteValue(handles->GetHandle(apObj.object)) == 0;
     return *success ? 1 : 0;
 }
 }   // namespace ns_BGSGameScriptMenuEventHandler_lambda_dab78333_operator_call
@@ -2498,9 +2498,9 @@ static inline void RemoveObject(RegistrationSet& objects, const uint64_t& key, u
 
 // GameScript::GetFromMapCallAndClear, specialized for the menu event handler lambda.
 // src: PC_PDB_2019 0x14133b490
-void GameScript_GetFromMapCallAndClear_lambda_12aeae8b(Owner* owner, const uint64_t* arKeyToFind, const Lambda* aFunctor)
+void GameScript_GetFromMapCallAndClear_lambda_12aeae8b(Owner* arMap, const uint64_t* arKeyToFind, const Lambda* aFunctor)
 {
-    RegMap* map = &owner->map;
+    RegMap* map = &arMap->map;
     ListRef list;
     uint32_t h[3];
     if (GetFromMap(map, arKeyToFind, list, h[0])) {
@@ -2628,9 +2628,9 @@ static inline void RemoveObject(RegistrationSet& objects, const uint64_t& key, u
 
 // GameScript::GetFromMapCallAndClear, specialized for the menu event handler lambda.
 // src: PC_PDB_2019 0x14133b490
-void GameScript_GetFromMapCallAndClear_lambda_d1eaaa89(Owner* owner, const uint64_t* arKeyToFind, const Lambda* aFunctor)
+void GameScript_GetFromMapCallAndClear_lambda_d1eaaa89(Owner* arMap, const uint64_t* arKeyToFind, const Lambda* aFunctor)
 {
-    RegMap* map = &owner->map;
+    RegMap* map = &arMap->map;
     ListRef list;
     uint32_t h[3];
     if (GetFromMap(map, arKeyToFind, list, h[0])) {

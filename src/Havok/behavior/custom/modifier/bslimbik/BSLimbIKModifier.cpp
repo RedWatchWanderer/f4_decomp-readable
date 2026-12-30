@@ -21,10 +21,10 @@ extern __m128 coeff0_BSLimbIKModifier;
 
 // Four-lane arcsine: polynomial on |x| <= 0.5, half-angle identity above it.
 // src: Havok 2014.1.0 SDK (hkSseMathFuncs.inl, quadAsin)
-__m128 hkMath_quadAsin_BSLimbIKModifier(const __m128* input) {
-    __m128 a = _mm_andnot_ps(hkMath_hkSse_signMask, *input);
+__m128 hkMath_quadAsin_BSLimbIKModifier(const __m128* xx) {
+    __m128 a = _mm_andnot_ps(hkMath_hkSse_signMask, *xx);
     a = _mm_min_ps(hkMath_hkSse_floatOne, a);
-    __m128 sign = _mm_and_ps(hkMath_hkSse_signMask, *input);
+    __m128 sign = _mm_and_ps(hkMath_hkSse_signMask, *xx);
 
     __m128 lessLimit = _mm_cmplt_ps(a, linearLimit_BSLimbIKModifier);
 
@@ -280,15 +280,15 @@ void hkStringPtr_printf(void* report, const char* message);
 
 // src: RTTI (slot 13 of BSLimbIKModifier's vtable); the function's name is not known. Validates the modifier: reports
 // a start bone (+0x60) or end bone (+0x62) without a valid index and answers false; true when both are set.
-bool BSLimbIKModifier_isValid(const BSLimbIKModifier* object, const hkbCharacter* unused, void* report)
+bool BSLimbIKModifier_isValid(const BSLimbIKModifier* object, const hkbCharacter* unused, void* errorString)
 {
     const char* bytes = reinterpret_cast<const char*>(object);
     if (*reinterpret_cast<const int16_t*>(bytes + 0x60) == -1) {
-        hkStringPtr_printf(report, "The BSLimbIKModifier requires that the start bone has a valid index.");
+        hkStringPtr_printf(errorString, "The BSLimbIKModifier requires that the start bone has a valid index.");
         return false;
     }
     if (*reinterpret_cast<const int16_t*>(bytes + 0x62) == -1) {
-        hkStringPtr_printf(report, "The BSLimbIKModifier requires that the end bone has a valid index.");
+        hkStringPtr_printf(errorString, "The BSLimbIKModifier requires that the end bone has a valid index.");
         return false;
     }
     return true;
@@ -395,20 +395,20 @@ extern void* hkbModifier_vftable[];
 extern void* BSLimbIKModifier_vftable[];
 void hkbNode_ctor();
 
-BSLimbIKModifier* BSLimbIKModifier_ctor(BSLimbIKModifier* apThis, Arg1* apArg1)
+BSLimbIKModifier* BSLimbIKModifier_ctor(BSLimbIKModifier* apThis, Arg1* mod)
 {
 	hkbNode_ctor();
 	apThis->pVtable = hkbModifier_vftable;
-	apThis->m_enable = (unsigned char)apArg1->u50;
+	apThis->m_enable = (unsigned char)mod->u50;
 	apThis->pVtable = BSLimbIKModifier_vftable;
-	apThis->m_limitAngleDegrees = apArg1->u58;
-	apThis->m_currentAngle = apArg1->u5c;
-	apThis->m_startBoneIndex = (unsigned short)apArg1->u60;
-	apThis->m_endBoneIndex = (unsigned short)apArg1->u62;
-	apThis->m_gain = apArg1->u64;
-	apThis->m_boneRadius = apArg1->u68;
-	apThis->m_castOffset = apArg1->u6c;
-	apThis->m_timeStep = apArg1->u70;
+	apThis->m_limitAngleDegrees = mod->u58;
+	apThis->m_currentAngle = mod->u5c;
+	apThis->m_startBoneIndex = (unsigned short)mod->u60;
+	apThis->m_endBoneIndex = (unsigned short)mod->u62;
+	apThis->m_gain = mod->u64;
+	apThis->m_boneRadius = mod->u68;
+	apThis->m_castOffset = mod->u6c;
+	apThis->m_timeStep = mod->u70;
 	apThis->m_pSkeletonMemory = 0;
 	return apThis;
 }
@@ -545,13 +545,13 @@ struct LookupService {
 
 extern LookupService* BSILimbIKModifierSingleton_pInstanceS;
 
-bool* BSILimbIKModifierSingleton_ConstructPickCache(bool* result, uint64_t value2, uint64_t value3, uint64_t value4, uint64_t key)
+bool* BSILimbIKModifierSingleton_ConstructPickCache(bool* result, uint64_t aprCastInfo, uint64_t arContext, uint64_t arMinWS, uint64_t arMaxWS)
 {
     *result = false;
     LookupService* service = BSILimbIKModifierSingleton_pInstanceS;
     if (service != nullptr) {
         uint64_t scratch;
-        *result = *service->vtable->lookup(service, &scratch, value2, value3, value4, key);
+        *result = *service->vtable->lookup(service, &scratch, aprCastInfo, arContext, arMinWS, arMaxWS);
     }
     return result;
 }

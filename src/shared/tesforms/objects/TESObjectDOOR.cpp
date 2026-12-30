@@ -110,10 +110,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool TESObjectDOOR_lambda_3917b636_operator_call(const uint32_t& key, void* const& item)
+bool TESObjectDOOR_lambda_3917b636_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -135,8 +135,8 @@ extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record* record);
 
-bool TESObjectDOOR_lambda_4b841932_operator_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
+bool TESObjectDOOR_lambda_4b841932_operator_call(void* unused, Record** aHandle) {
+    Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
@@ -197,11 +197,11 @@ struct AllItemsPassVisitor
 };
 
 // Clears the result when an item fails; always continues the visit.
-int AllItemsPassVisitor::TESObjectDOOR_lambda_8070c6ed_operator_call(void* unused, Item* item)
+int AllItemsPassVisitor::TESObjectDOOR_lambda_8070c6ed_operator_call(void* unused, Item* apSetting)
 {
-    if (item)
+    if (apSetting)
     {
-        *result &= check->Passes(item);
+        *result &= check->Passes(apSetting);
     }
     return 1;
 }
@@ -215,9 +215,9 @@ Owner* DoorLockpick_QEventSource(Object* object);
 void BSTEventSource_DoorLockpick_Event_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void DoorLockpick_RegisterSink(Object* object)
+void DoorLockpick_RegisterSink(Object* apSink)
 {
-    BSTEventSource_DoorLockpick_Event_RegisterSink(DoorLockpick_QEventSource(object), object);
+    BSTEventSource_DoorLockpick_Event_RegisterSink(DoorLockpick_QEventSource(apSink), apSink);
 }
 }   // namespace ns_DoorLockpick_RegisterSink
 
@@ -229,9 +229,9 @@ Owner* DoorLockpick_QEventSource(Object* object);
 void BSTEventSource_DoorLockpick_Event_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void DoorLockpick_UnregisterSink(Object* object)
+void DoorLockpick_UnregisterSink(Object* apSink)
 {
-    BSTEventSource_DoorLockpick_Event_UnregisterSink(DoorLockpick_QEventSource(object), object);
+    BSTEventSource_DoorLockpick_Event_UnregisterSink(DoorLockpick_QEventSource(apSink), apSink);
 }
 }   // namespace ns_DoorLockpick_UnregisterSink
 
@@ -524,18 +524,18 @@ struct AllocationContext
     void Leave() { etMemContextS = previous; }
 };
 
-bool TESObjectDOOR::TESObjectDOOR_Load(TESFile* file)
+bool TESObjectDOOR::TESObjectDOOR_Load(TESFile* apFile)
 {
     AllocationContext allocation;
     allocation.Enter(98);
-    if (TESFile_GetTESForm(file) != 32) {
+    if (TESFile_GetTESForm(apFile) != 32) {
         allocation.Leave();
         return false;
     }
-    TESForm_LoadForm(this, file);
+    TESForm_LoadForm(this, apFile);
     TESForm_SetInitialized(this, false);
 
-    int32_t chunk = TESFile_GetTESChunk(file);
+    int32_t chunk = TESFile_GetTESChunk(apFile);
 
     typedef void (*ReadComponent)(TESObjectDOOR*, TESFile*);
     typedef void (*SetEditorID)(TESObjectDOOR*, const char*);
@@ -543,87 +543,87 @@ bool TESObjectDOOR::TESObjectDOOR_Load(TESFile* file)
     while (chunk) {
         switch (chunk) {
         case kVMAD:
-            TESForm_LoadVMData(this, file);
+            TESForm_LoadVMData(this, apFile);
             break;
         case kMODC: {
-            float colorRemap = 0.0f;
-            TESFile_GetChunkData_uint(file, &colorRemap, sizeof(colorRemap));
-            static_cast<ModelComponent*>(this)->colorRemapScale = colorRemap;
+            float fval = 0.0f;
+            TESFile_GetChunkData_uint(apFile, &fval, sizeof(fval));
+            static_cast<ModelComponent*>(this)->colorRemapScale = fval;
             break;
         }
         case kMODD:
         case kMODL:
         case kMODT:
         case kMOSD:
-            TESModel_LoadModelChunk(this, file);
+            TESModel_LoadModelChunk(this, apFile);
             break;
         case kOBND:
-            reinterpret_cast<ReadComponent>(ObjectForm::dispatch[43])(this, file);
+            reinterpret_cast<ReadComponent>(ObjectForm::dispatch[43])(this, apFile);
             break;
         case kEDID: {
             AllocationContext context;
             context.Enter(98);
-            ScratchChunk text;
-            MemoryManager_AutoScrapBuffer_ctor_uint64(&text, file->m_actualChunkSize, 8);
-            char* name = static_cast<char*>(text.data);
-            TESFile_GetChunkData_uint(file, name, file->m_actualChunkSize);
+            ScratchChunk buffer;
+            MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, apFile->m_actualChunkSize, 8);
+            char* name = static_cast<char*>(buffer.data);
+            TESFile_GetChunkData_uint(apFile, name, apFile->m_actualChunkSize);
             reinterpret_cast<SetEditorID>(ObjectForm::dispatch[59])(this, name);
-            MemoryManager_AutoScrapBuffer_dtor(&text);
+            MemoryManager_AutoScrapBuffer_dtor(&buffer);
             context.Leave();
             break;
         }
         case kFULL:
-            TESFullName_LoadFullNameChunk(this, file);
+            TESFullName_LoadFullNameChunk(this, apFile);
             break;
         case kOBTE:
         case kOBLT:
         case kOBML: {
             void* objectTemplate = reinterpret_cast<GetObjectTemplate>(ObjectForm::dispatch[68])(this);
             if (objectTemplate)
-                BGSMod_Template_Items_Load(objectTemplate, file);
+                BGSMod_Template_Items_Load(objectTemplate, apFile);
             break;
         }
         case kMODS: {
             uint32_t materialSwapID = 0;
-            TESFile_GetChunkData_uint(file, &materialSwapID, sizeof(materialSwapID));
+            TESFile_GetChunkData_uint(apFile, &materialSwapID, sizeof(materialSwapID));
             static_cast<ModelComponent*>(this)->colorRemapIndex = materialSwapID;
             break;
         }
         case kSTCP:
-            TESForm_LoadSoundTagComponent(this, file);
+            TESForm_LoadSoundTagComponent(this, apFile);
             break;
         case kPTRN:
-            reinterpret_cast<ReadComponent>(ObjectForm::dispatch[45])(this, file);
+            reinterpret_cast<ReadComponent>(ObjectForm::dispatch[45])(this, apFile);
             break;
 
         case kANAM: {
             uint32_t id = 0;
-            TESFile_GetChunkData_uint(file, &id, sizeof(id));
+            TESFile_GetChunkData_uint(apFile, &id, sizeof(id));
             closeSound = id;
             break;
         }
         case kBNAM: {
             uint32_t id = 0;
-            TESFile_GetChunkData_uint(file, &id, sizeof(id));
+            TESFile_GetChunkData_uint(apFile, &id, sizeof(id));
             loopSound = id;
             break;
         }
         case kSNAM: {
             uint32_t id = 0;
-            TESFile_GetChunkData_uint(file, &id, sizeof(id));
+            TESFile_GetChunkData_uint(apFile, &id, sizeof(id));
             openSound = id;
             break;
         }
         case kNTRM: {
             uint32_t id = 0;
-            TESFile_GetChunkData_uint(file, &id, sizeof(id));
+            TESFile_GetChunkData_uint(apFile, &id, sizeof(id));
             pTerminal = id;
             break;
         }
 
         case kTNAM: {
             uint32_t id = 0;
-            TESFile_GetChunkData_uint(file, &id, sizeof(id));
+            TESFile_GetChunkData_uint(apFile, &id, sizeof(id));
             uint64_t destination = id;
             DestinationArray& array = RandomTeleports;
             uint32_t slot;
@@ -637,26 +637,26 @@ bool TESObjectDOOR::TESObjectDOOR_Load(TESFile* file)
             break;
         }
         case kFNAM:
-            TESFile_GetChunkData_uint(file, &flags, sizeof(flags));
+            TESFile_GetChunkData_uint(apFile, &flags, sizeof(flags));
             break;
         case kONAM:
-            BGSLocalizedString_LoadChunk(&AltOpenText, file);
+            BGSLocalizedString_LoadChunk(&AltOpenText, apFile);
             break;
         case kCNAM:
-            BGSLocalizedString_LoadChunk(&AltCloseText, file);
+            BGSLocalizedString_LoadChunk(&AltCloseText, apFile);
             break;
         case kDAMC:
         case kDSTD:
         case kDEST:
-            BGSDestructibleObjectForm_LoadChunk(this, file);
+            BGSDestructibleObjectForm_LoadChunk(this, apFile);
             break;
         case kKSIZ:
-            BGSKeywordForm_Load(keywordData, file);
+            BGSKeywordForm_Load(keywordData, apFile);
             break;
         }
-        if (!TESFile_NextChunk(file))
+        if (!TESFile_NextChunk(apFile))
             break;
-        chunk = TESFile_GetTESChunk(file);
+        chunk = TESFile_GetTESChunk(apFile);
     }
 
     allocation.Leave();
@@ -746,9 +746,9 @@ uint32_t BGSOpenCloseForm_GetOpenState(TESObjectREFR* refr);
 const char* TESObjectREFR_GetDisplayFullName(TESObjectREFR* refr);
 int BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(BSString* out, const char* format, ...);
 
-bool TESObjectDOOR_GetActivateText(TESObjectDOOR* door, TESObjectREFR* refr, BSString* result)
+bool TESObjectDOOR_GetActivateText(TESObjectDOOR* door, TESObjectREFR* apItemActivated, BSString* arstrResultString)
 {
-    if (!TESObjectREFR_GetInaccessible(refr)) {
+    if (!TESObjectREFR_GetInaccessible(apItemActivated)) {
         const char* name1 = BGSLocalizedString_QEmpty(&door->name1)
             ? sOpen_uValue_str
             : BGSLocalizedString_QString(&door->name1);
@@ -756,67 +756,67 @@ bool TESObjectDOOR_GetActivateText(TESObjectDOOR* door, TESObjectREFR* refr, BSS
             ? sClose_uValue_str
             : BGSLocalizedString_QString(&door->name2);
 
-        DoorTeleport* teleport = TESObjectREFR_GetTeleport(refr);
-        ExtraLock* extraLock = TESObjectREFR_GetExtraLock_TESObjectREFR_ExtraData(refr);
+        DoorTeleport* teleport = TESObjectREFR_GetTeleport(apItemActivated);
+        ExtraLock* extraLock = TESObjectREFR_GetExtraLock_TESObjectREFR_ExtraData(apItemActivated);
         REFR_LOCK* lock;
         if (extraLock) {
-            extraLock = TESObjectREFR_GetExtraLock_TESObjectREFR_ExtraData(refr);
+            extraLock = TESObjectREFR_GetExtraLock_TESObjectREFR_ExtraData(apItemActivated);
             lock = extraLock->lock;
         } else {
-            lock = TESObjectREFR_GetLock(refr);
+            lock = TESObjectREFR_GetLock(apItemActivated);
         }
 
         bool showLock = lock != 0 && (lock->cFlags & 1) != 0
-            && !TESObjectDOOR_CanActorIgnoreLock(refr, pPlayer_2, true, true);
-        int lockLevel = lock ? REFR_LOCK_GetLockLevel(lock, refr) : 9;
+            && !TESObjectDOOR_CanActorIgnoreLock(apItemActivated, pPlayer_2, true, true);
+        int lockLevel = lock ? REFR_LOCK_GetLockLevel(lock, apItemActivated) : 9;
 
         if (teleport) {
             if ((door->cFlags & 0x40) == 0) {
-                BGSLocalizedString localizedName;
-                BSFixedStringCS_ctor_2(&localizedName, ExtraDataList_GetTeleportName(refr->spExtraList));
-                if (BGSLocalizedString_QLength(&localizedName) == 0)
-                    BSFixedStringCS_operator_assign(&localizedName, DoorTeleportData_GetTeleportCellMapName(teleport));
+                BGSLocalizedString teleName;
+                BSFixedStringCS_ctor_2(&teleName, ExtraDataList_GetTeleportName(apItemActivated->spExtraList));
+                if (BGSLocalizedString_QLength(&teleName) == 0)
+                    BSFixedStringCS_operator_assign(&teleName, DoorTeleportData_GetTeleportCellMapName(teleport));
 
                 if (showLock) {
                     if (REFR_LOCK_IsInaccessible(lockLevel)) {
                         const char* label = pLockLevelNames[lockLevel]->label;
-                        BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(result, &str_s_s_3,
-                            BGSLocalizedString_QString((const BSFixedString *)(&localizedName)), label);
+                        BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(arstrResultString, &str_s_s_3,
+                            BGSLocalizedString_QString((const BSFixedString *)(&teleName)), label);
                     } else {
                         const char* lockText;
                         if (lock->pKey && TESObjectREFR_HasObjectId(pPlayer_2, lock->pKey->iFormID, true))
                             lockText = BGSLocalizedString_QString(&lock->pKey->localized);
                         else
                             lockText = pLockLevelNames[lockLevel]->label;
-                        BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(result, &str_s_s_s_2,
-                            BGSLocalizedString_QString((const BSFixedString *)(&localizedName)), sUnlock_uValue_str, lockText);
+                        BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(arstrResultString, &str_s_s_s_2,
+                            BGSLocalizedString_QString((const BSFixedString *)(&teleName)), sUnlock_uValue_str, lockText);
                     }
                 } else {
-                    BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(result, &str_s_s_2,
-                        BGSLocalizedString_QString((const BSFixedString *)(&localizedName)), name1);
+                    BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(arstrResultString, &str_s_s_2,
+                        BGSLocalizedString_QString((const BSFixedString *)(&teleName)), name1);
                 }
-                BSFixedStringCS_dtor(&localizedName);
+                BSFixedStringCS_dtor(&teleName);
             }
         } else {
-            uint32_t kind = BGSOpenCloseForm_GetOpenState(refr);
+            uint32_t kind = BGSOpenCloseForm_GetOpenState(apItemActivated);
             if (showLock) {
                 if (REFR_LOCK_IsInaccessible(lockLevel)) {
                     const char* label = pLockLevelNames[lockLevel]->label;
-                    BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(result, &str_s_s_3, TESObjectREFR_GetDisplayFullName(refr), label);
+                    BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(arstrResultString, &str_s_s_3, TESObjectREFR_GetDisplayFullName(apItemActivated), label);
                 } else {
                     const char* lockText;
                     if (lock->pKey && TESObjectREFR_HasObjectId(pPlayer_2, lock->pKey->iFormID, true))
                         lockText = BGSLocalizedString_QString(&lock->pKey->localized);
                     else
                         lockText = pLockLevelNames[lockLevel]->label;
-                    BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(result, &str_s_s_s_2, TESObjectREFR_GetDisplayFullName(refr), sUnlock_uValue_str, lockText);
+                    BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(arstrResultString, &str_s_s_s_2, TESObjectREFR_GetDisplayFullName(apItemActivated), sUnlock_uValue_str, lockText);
                 }
             } else {
                 uint32_t adjustedKind = kind - 1;
                 if (adjustedKind > 1) {
-                    BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(result, &str_s_s_2, TESObjectREFR_GetDisplayFullName(refr), name1);
+                    BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(arstrResultString, &str_s_s_2, TESObjectREFR_GetDisplayFullName(apItemActivated), name1);
                 } else {
-                    BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(result, &str_s_s_2, TESObjectREFR_GetDisplayFullName(refr), name2);
+                    BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(arstrResultString, &str_s_s_2, TESObjectREFR_GetDisplayFullName(apItemActivated), name2);
                 }
             }
         }
@@ -1387,36 +1387,36 @@ unsigned char PlayerCharacter_IsSleepingorResting(unsigned __int64);
 void TESObjectREFR_PlayOneShotSoundAtRef(Arg1*, unsigned __int64);
 unsigned __int64 BSPrecomputedVisibility_DoorStateData_SetDoorIDOpen(unsigned int, unsigned char);
 
-void TESObjectDOOR_HandleOpenStart(Object* apThis, Arg1* apArg1, void*, bool auiArg3)
+void TESObjectDOOR_HandleOpenStart(Object* apThis, Arg1* apItemActivated, void*, bool abSnap)
 {
-	if (apArg1)
+	if (apItemActivated)
 	{
-	unsigned __int64 teleport = TESObjectREFR_GetTeleport(apArg1);
+	unsigned __int64 teleport = TESObjectREFR_GetTeleport(apItemActivated);
 	unsigned __int64 v2;
 	v2 = teleport;
 	if (!teleport)
 	{
-	if (!(unsigned char)((unsigned char)auiArg3))
+	if (!(unsigned char)((unsigned char)abSnap))
 	{
 	if (apThis->u50)
 	{
 	unsigned char sleepingorResting = PlayerCharacter_IsSleepingorResting(pPlayer_2);
 	if (!(unsigned char)sleepingorResting)
 	{
-	TESObjectREFR_PlayOneShotSoundAtRef(apArg1, apThis->u50);
+	TESObjectREFR_PlayOneShotSoundAtRef(apItemActivated, apThis->u50);
 	}
 	}
 	}
-	unsigned __int64 r3 = apArg1->V140();
+	unsigned __int64 r3 = apItemActivated->V140();
 	unsigned __int64 v1;
 	v1 = r3;
 	if (r3)
 	{
 	unsigned __int64 v0;
-	v0 = (unsigned __int64)apArg1->pe0;
-	if (!((unsigned char)(apArg1->pe0->u10 >> 4) & 1))
+	v0 = (unsigned __int64)apItemActivated->pe0;
+	if (!((unsigned char)(apItemActivated->pe0->u10 >> 4) & 1))
 	{
-	unsigned __int64 setDoorIDOpen = BSPrecomputedVisibility_DoorStateData_SetDoorIDOpen(apArg1->u14, 1);
+	unsigned __int64 setDoorIDOpen = BSPrecomputedVisibility_DoorStateData_SetDoorIDOpen(apItemActivated->u14, 1);
 	v0 = setDoorIDOpen;
 	}
 	v1 = v0;
@@ -1441,15 +1441,15 @@ struct TESObjectDOOR {
     BGSTransform* PreviewTransform_pTransform;
 };
 
-extern "C" void TESObjectDOOR_HandleCloseStart(TESObjectDOOR* self, TESObjectREFR* arg, uint8_t flag, bool flag2)
+extern "C" void TESObjectDOOR_HandleCloseStart(TESObjectDOOR* self, TESObjectREFR* apItemActivated, uint8_t flag, bool abSnap)
 {
-    if (flag2 != 0) {
+    if (abSnap != 0) {
         return;
     }
-    if (self->PreviewTransform_pTransform != nullptr && arg != nullptr) {
-        if (TESObjectREFR_GetTeleport(arg) == nullptr) {
+    if (self->PreviewTransform_pTransform != nullptr && apItemActivated != nullptr) {
+        if (TESObjectREFR_GetTeleport(apItemActivated) == nullptr) {
             if (!PlayerCharacter_IsSleepingorResting(pPlayer_2)) {
-                TESObjectREFR_PlayOneShotSoundAtRef(arg, self->PreviewTransform_pTransform);
+                TESObjectREFR_PlayOneShotSoundAtRef(apItemActivated, self->PreviewTransform_pTransform);
             }
         }
     }
@@ -1470,11 +1470,11 @@ struct TESObjectREFR {
     bool TESObjectDOOR_CanActorIgnoreLock(Actor* actor, bool allowInteraction, bool notify);
 };
 
-bool TESObjectREFR::TESObjectDOOR_CanActorIgnoreLock(Actor* actor, bool allowInteraction, bool notify)
+bool TESObjectREFR::TESObjectDOOR_CanActorIgnoreLock(Actor* apActor, bool abactivate, bool abmovement)
 {
-    InteractionContext context;
-    DoorLock_ctor_TESObjectREFR(&context, this);
-    return TESObjectDOOR_CanActorIgnoreLock_DoorLock(&context, actor, this, allowInteraction, notify);
+    InteractionContext theLock;
+    DoorLock_ctor_TESObjectREFR(&theLock, this);
+    return TESObjectDOOR_CanActorIgnoreLock_DoorLock(&theLock, apActor, this, abactivate, abmovement);
 }
 }   // namespace ns_TESObjectDOOR_CanActorIgnoreLock
 
@@ -1485,11 +1485,11 @@ class TESObjectREFR;
 extern "C" void DoorLock_ctor_TESObjectREFR(void* self, void* src);
 extern "C" void DoorLock_CanActorUnlockDoorLock_Actor(void* self, void* a, void* b, void* c);
 
-extern "C" void TESObjectDOOR_CanActorOpenDoor(TESObjectREFR* a, Actor* b, void* c)
+extern "C" void TESObjectDOOR_CanActorOpenDoor(TESObjectREFR* apDoorRef, Actor* apActor, void* abOutMustPick)
 {
-    uint8_t buf[0x40];
-    DoorLock_ctor_TESObjectREFR(buf, a);
-    DoorLock_CanActorUnlockDoorLock_Actor(buf, b, a, c);
+    uint8_t theLock[0x40];
+    DoorLock_ctor_TESObjectREFR(theLock, apDoorRef);
+    DoorLock_CanActorUnlockDoorLock_Actor(theLock, apActor, apDoorRef, abOutMustPick);
 }
 }   // namespace ns_TESObjectDOOR_CanActorOpenDoor
 
@@ -1499,11 +1499,11 @@ extern uint32_t ExtraDataList_IncTransCellCount(void *data);
 extern void TES_PreloadInterior(void *manager, void *object);
 extern void *tes_2;
 // src: reasoned — sends objects without a data count to the current manager.
-void DispatchObjectWithoutData(void *object) {
+void DispatchObjectWithoutData(void *arCell) {
   void *data =
-      *reinterpret_cast<void **>(static_cast<uint8_t *>(object) + 0x48);
+      *reinterpret_cast<void **>(static_cast<uint8_t *>(arCell) + 0x48);
   if (!ExtraDataList_IncTransCellCount(data))
-    TES_PreloadInterior(tes_2, object);
+    TES_PreloadInterior(tes_2, arCell);
 }
 }   // namespace ns_TESObjectDOOR_RequestTransitionCell
 
@@ -1956,7 +1956,7 @@ Object* TESObjectREFR_GetTeleport(void*);
 
 void TESObjectDOOR_BreakTeleportLink(TESObjectREFR* apDoor)
 {
-    void* tmp;
+    void* splinkDoor;
     int tmp2;
     if (apDoor != 0)
     {
@@ -1964,14 +1964,14 @@ void TESObjectDOOR_BreakTeleportLink(TESObjectREFR* apDoor)
         if (result != 0)
         {
             int value2 = result->m8;
-            tmp = 0;
+            splinkDoor = 0;
             tmp2 = value2;
-            BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&tmp2, &tmp);
-            Object2* value6 = (Object2*)tmp;
-            if (tmp != 0)
+            BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&tmp2, &splinkDoor);
+            Object2* value6 = (Object2*)splinkDoor;
+            if (splinkDoor != 0)
             {
-                void* value4 = tmp;
-                TESObjectREFR_RemoveTeleport(tmp);
+                void* value4 = splinkDoor;
+                TESObjectREFR_RemoveTeleport(splinkDoor);
                 value6 = (Object2*)value4;
             }
             TESObjectREFR_RemoveTeleport(apDoor);
@@ -2028,11 +2028,11 @@ struct Object
 };
 
 
-void* GetComponentsDOOR(Object* apArg1, int apArg2)
+void* GetComponentsDOOR(Object* apForm, int auiType)
 {
-    if (apArg2 == 0x52544e43 && apArg1 != 0)
+    if (auiType == 0x52544e43 && apForm != 0)
     {
-        return &apArg1->mf0;
+        return &apForm->mf0;
     }
     return 0;
 }
@@ -2112,9 +2112,9 @@ namespace ns_DoorLockpick_NotifyOfLockpick {
 uint64_t DoorLockpick_QEventSource();
 void BSTEventSource_DoorLockpick_Event_Notify(uint64_t object, uint64_t* values);
 
-void DoorLockpick_NotifyOfLockpick(uint64_t first, uint64_t second)
+void DoorLockpick_NotifyOfLockpick(uint64_t apLockpicker, uint64_t apDoor)
 {
-    uint64_t values[2] = { first, second };
+    uint64_t values[2] = { apLockpicker, apDoor };
     uint64_t object = DoorLockpick_QEventSource();
     BSTEventSource_DoorLockpick_Event_Notify(object, values);
 }
@@ -2266,11 +2266,11 @@ TESObjectREFR* FindTransitionCellDeltaTransform(NiTransform& arOutDelta,
         door = cell->GetFirstRefr(object, true);
         if (door) {
             arOutDelta.m_Translate = arLinkedDoor.data.Location - door->data.Location;
-            NiMatrix3 rotparent, rotinv, rot;
-            TESObjectREFR_GetOrientation(door, rotparent);
-            rotparent.Inverse(rotinv);
-            TESObjectREFR_GetOrientation(&arLinkedDoor, rot);
-            arOutDelta.m_Rotate = Multiply(rot, rotinv);
+            NiMatrix3 rot, rotinv, rotparent;
+            TESObjectREFR_GetOrientation(door, rot);
+            rot.Inverse(rotinv);
+            TESObjectREFR_GetOrientation(&arLinkedDoor, rotparent);
+            arOutDelta.m_Rotate = Multiply(rotparent, rotinv);
             arOutDelta.m_fScale = TESObjectREFR_GetScale(&arLinkedDoor) * (1.0f / TESObjectREFR_GetScale(door));
         }
     }
@@ -2672,14 +2672,14 @@ public:
 
 namespace {
 
-void DetachTransitionCell(TESObjectREFR* refr)
+void DetachTransitionCell(TESObjectREFR* arLinkedDoor)
 {
-    DoorTeleportData* teleport = refr->GetTeleport();
+    DoorTeleportData* teleport = arLinkedDoor->GetTeleport();
     TESObjectCELL* cell = teleport ? teleport->GetCell() : nullptr;
     if (!cell)
         return;
 
-    TESObject* first = TESObjectCELL_GetFirstRefr_TESObject(cell, refr->filter, true);
+    TESObject* first = TESObjectCELL_GetFirstRefr_TESObject(cell, arLinkedDoor->filter, true);
     if (!first)
         return;
 
@@ -2825,11 +2825,11 @@ struct Object
     virtual void unknown1a0(int value);
 };
 
-int TESObjectDOOR_lambda_fe9cd563_operator_call(void* context, Object* object)
+int TESObjectDOOR_lambda_fe9cd563_operator_call(void* context, Object* apGeom)
 {
-    if (object != NULL)
+    if (apGeom != NULL)
     {
-        object->unknown1a0(0);
+        apGeom->unknown1a0(0);
     }
     return 0;
 }
@@ -2903,11 +2903,11 @@ struct Object
     virtual void unknown1a0(int value);
 };
 
-int TESObjectDOOR_lambda_701ccec3_operator_call(void* context, Object* object)
+int TESObjectDOOR_lambda_701ccec3_operator_call(void* context, Object* apGeom)
 {
-    if (object != NULL)
+    if (apGeom != NULL)
     {
-        object->unknown1a0(0);
+        apGeom->unknown1a0(0);
     }
     return 0;
 }
@@ -2935,12 +2935,12 @@ struct Cls {
     void** unk10;
 };
 
-extern "C" int TESObjectDOOR_lambda_789b5c97_operator_call(Cls* self, void* arg)
+extern "C" int TESObjectDOOR_lambda_789b5c97_operator_call(Cls* self, void* apRef)
 {
-    if (arg != nullptr && arg != TESObjectREFR_pPlayerRefr) {
-        if (ShouldRefMoveWithTransCell(arg)) {
-            if (TESObjectDOOR_IsRefInTransitionCell(arg, *self->unk00)) {
-                MoveRefToLinkedCell(self->unk08, *self->unk00, *self->unk10, arg);
+    if (apRef != nullptr && apRef != TESObjectREFR_pPlayerRefr) {
+        if (ShouldRefMoveWithTransCell(apRef)) {
+            if (TESObjectDOOR_IsRefInTransitionCell(apRef, *self->unk00)) {
+                MoveRefToLinkedCell(self->unk08, *self->unk00, *self->unk10, apRef);
             }
         }
     }
@@ -2955,10 +2955,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool TESObjectDOOR_lambda_7f308c0e_operator_call(const uint32_t& key, void* const& item)
+bool TESObjectDOOR_lambda_7f308c0e_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -2985,10 +2985,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_ModelDB;
 void BSResource_Streamer_RescheduleEntry_BGSCombinedCellGeometryDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool TESObjectDOOR_lambda_a79332e9_operator_call(const uint32_t& key, void* const& item)
+bool TESObjectDOOR_lambda_a79332e9_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSCombinedCellGeometryDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_ModelDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BGSCombinedCellGeometryDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_ModelDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -2999,9 +2999,9 @@ namespace ns_TESObjectDOOR_lambda_f470645c_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool TESObjectDOOR_lambda_f470645c_operator_call(void*, void* entry)
+bool TESObjectDOOR_lambda_f470645c_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_TESObjectDOOR_lambda_f470645c_operator_call
@@ -3012,9 +3012,9 @@ namespace ns_TESObjectDOOR_lambda_f470645c_helper_func_cdecl {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool TESObjectDOOR_lambda_f470645c_helper_func_cdecl(void** handle)
+bool TESObjectDOOR_lambda_f470645c_helper_func_cdecl(void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_TESObjectDOOR_lambda_f470645c_helper_func_cdecl
@@ -3035,8 +3035,8 @@ extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
 
-bool TESObjectDOOR_lambda_52fcf17a_operator_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
+bool TESObjectDOOR_lambda_52fcf17a_operator_call(void* unused, Record** aHandle) {
+    Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
@@ -3054,10 +3054,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool TESObjectDOOR_lambda_52fcf17a_helper_func_cdecl(ManagedObject* const& object)
+bool TESObjectDOOR_lambda_52fcf17a_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -3083,8 +3083,8 @@ extern Dispatcher* BSTSingletonSDMBase_pinstanceS_ModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(DispatchSink* sink, Record* record);
 
-bool TESObjectDOOR_lambda_763898af_operator_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
+bool TESObjectDOOR_lambda_763898af_operator_call(void* unused, Record** aHandle) {
+    Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_ModelDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
@@ -3102,10 +3102,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_ModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool TESObjectDOOR_lambda_763898af_helper_func_cdecl(ManagedObject* const& object)
+bool TESObjectDOOR_lambda_763898af_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_ModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(manager + 0x100, item);
@@ -3120,12 +3120,12 @@ namespace ns_TESObjectDOOR_lambda_fb76ba1d_operator_call {
 uint32_t BSTArray_EquippedItem_BSScrapArrayAllocator_Add(FormEntryArray* output, const FormEntry* entry);
 
 // src: reasoned name from comparing the form type before appending its entry.
-int CollectMatchingFormType(FormTypeCollector* collector, const FormEntry& entry)
+int CollectMatchingFormType(FormTypeCollector* collector, const FormEntry& arEquippedItem)
 {
     const uint8_t wantedType = *collector->formType;
-    const uint8_t entryType = reinterpret_cast<const uint8_t*>(entry.form)[0x1a];
+    const uint8_t entryType = reinterpret_cast<const uint8_t*>(arEquippedItem.form)[0x1a];
     if (entryType == wantedType) {
-        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*collector->output, &entry);
+        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*collector->output, &arEquippedItem);
     }
     return 1;
 }
@@ -3212,10 +3212,10 @@ struct TypeMatcher {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int TESObjectDOOR_lambda_f36e3ac5_operator_call(TypeMatcher* matcher, Form** slot)
+int TESObjectDOOR_lambda_f36e3ac5_operator_call(TypeMatcher* matcher, Form** arEquippedItem)
 {
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, slot);
+    if ((*arEquippedItem)->formType == *matcher->type)
+        BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
     return 1;
 }
 }   // namespace ns_TESObjectDOOR_lambda_f36e3ac5_operator_call
@@ -3273,7 +3273,7 @@ struct EndIter {
 
 // Resolves stored handle entries and removes entries that fail to resolve.
 // src: PC_PDB_2019 0x1403409f0
-void Array::ForEachRemovable(Ctx* ctx, bool fastRemove) {
+void Array::ForEachRemovable(Ctx* aFunctor, bool abRemoveFast) {
     Elem* it;
     if (size == 0) {
         it = 0;
@@ -3283,8 +3283,8 @@ void Array::ForEachRemovable(Ctx* ctx, bool fastRemove) {
     int result = 1;
     while (it != EndIter(this).ptr && result == 1) {
         uint32_t val = it->id;
-        uint32_t* outId = ctx->outId;
-        void* obj = ctx->obj;
+        uint32_t* outId = aFunctor->outId;
+        void* obj = aFunctor->obj;
         *outId = val;
         bool removeItem = false;
         if (val != 0 && obj != 0) {
@@ -3298,7 +3298,7 @@ void Array::ForEachRemovable(Ctx* ctx, bool fastRemove) {
         }
         if (removeItem) {
             uint32_t idx = static_cast<uint32_t>(it - Data());
-            if (fastRemove) {
+            if (abRemoveFast) {
                 it = RemoveFastAt(idx);
             } else {
                 it = RemoveOrderedAt(idx);
@@ -3336,11 +3336,11 @@ struct BSTEventSinkAutoLoadDoorRolloverEventPtrArray : BSTArrayHeapAllocator, BS
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find_BSTEventSink_AutoLoadDoorRolloverEvent(BSTEventSinkAutoLoadDoorRolloverEventPtrArray& array, BSTEventSinkAutoLoadDoorRolloverEvent*& key)
+uint32_t Find_BSTEventSink_AutoLoadDoorRolloverEvent(BSTEventSinkAutoLoadDoorRolloverEventPtrArray& arArray, BSTEventSinkAutoLoadDoorRolloverEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkAutoLoadDoorRolloverEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkAutoLoadDoorRolloverEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -3363,11 +3363,11 @@ struct BSTEventSinkClearQuickContainerEventEqualFunctor {
 
 // Find<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item from start on that equal() matches with key, or -1.
-uint32_t Find_ClearQuickContainerEvent_ArrayEqualFunctor(BSTEventSinkClearQuickContainerEventPtrArray& array, BSTEventSinkClearQuickContainerEvent*& key, uint32_t start, BSTEventSinkClearQuickContainerEventEqualFunctor& equal)
+uint32_t Find_ClearQuickContainerEvent_ArrayEqualFunctor(BSTEventSinkClearQuickContainerEventPtrArray& arArray, BSTEventSinkClearQuickContainerEvent*& arValue, uint32_t aiStartIndex, BSTEventSinkClearQuickContainerEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = start; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkClearQuickContainerEvent**>(array.data)[i], key)) {
+    for (uint32_t i = aiStartIndex; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkClearQuickContainerEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -3385,11 +3385,11 @@ struct BSTEventSinkClearQuickContainerEventPtrArray : BSTArrayHeapAllocator, BST
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find_BSTEventSink_ClearQuickContainerEvent(BSTEventSinkClearQuickContainerEventPtrArray& array, BSTEventSinkClearQuickContainerEvent*& key)
+uint32_t Find_BSTEventSink_ClearQuickContainerEvent(BSTEventSinkClearQuickContainerEventPtrArray& arArray, BSTEventSinkClearQuickContainerEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkClearQuickContainerEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkClearQuickContainerEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -3412,11 +3412,11 @@ struct BSTEventSinkDoorLockpick_EventEqualFunctor {
 
 // Find<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item from start on that equal() matches with key, or -1.
-uint32_t Find_DoorLockpick_Event_ArrayEqualFunctor(BSTEventSinkDoorLockpick_EventPtrArray& array, BSTEventSinkDoorLockpick_Event*& key, uint32_t start, BSTEventSinkDoorLockpick_EventEqualFunctor& equal)
+uint32_t Find_DoorLockpick_Event_ArrayEqualFunctor(BSTEventSinkDoorLockpick_EventPtrArray& arArray, BSTEventSinkDoorLockpick_Event*& arValue, uint32_t aiStartIndex, BSTEventSinkDoorLockpick_EventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = start; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkDoorLockpick_Event**>(array.data)[i], key)) {
+    for (uint32_t i = aiStartIndex; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkDoorLockpick_Event**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -3434,11 +3434,11 @@ struct BSTEventSinkDoorLockpick_EventPtrArray : BSTArrayHeapAllocator, BSTArrayB
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find_BSTEventSink_DoorLockpick_Event(BSTEventSinkDoorLockpick_EventPtrArray& array, BSTEventSinkDoorLockpick_Event*& key)
+uint32_t Find_BSTEventSink_DoorLockpick_Event(BSTEventSinkDoorLockpick_EventPtrArray& arArray, BSTEventSinkDoorLockpick_Event*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkDoorLockpick_Event**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkDoorLockpick_Event**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -3500,14 +3500,14 @@ struct RefArray : BSTArrayHeapAllocator, BSTArrayBase
     int BSTArray_NiPointer_NiNode_BSTArrayHeapAllocator_ForEach_lambda_3b9fe944(RefVisitor& visitor);
 };
 
-int RefArray::BSTArray_NiPointer_NiNode_BSTArrayHeapAllocator_ForEach_lambda_3b9fe944(RefVisitor& visitor)
+int RefArray::BSTArray_NiPointer_NiNode_BSTArrayHeapAllocator_ForEach_lambda_3b9fe944(RefVisitor& functor)
 {
     int result = 1;
     RefPtr* it = begin();
     RefPtr* const& current = it;
     for (RefPtr* last = end(); it != last; ++it)
     {
-        result = visitor.TESObjectDOOR_lambda_3b9fe944_operator_call(*current);
+        result = functor.TESObjectDOOR_lambda_3b9fe944_operator_call(*current);
         if (result != 1)
             break;
     }
@@ -3546,12 +3546,12 @@ struct LockedItemArrayOwner {
 };
 
 // src: reasoned name (visits the items from last to first under the lock until the visitor stops)
-uint32_t LockedItemArrayOwner::VisitItemsReverse(LockedItemVisitor* visitor)
+uint32_t LockedItemArrayOwner::VisitItemsReverse(LockedItemVisitor* aFunc)
 {
     BSAutoLock guard(&lock);
     uint32_t result = 1;
     for (int i = base.size - 1; i >= 0 && result == 1; --i) {
-        result = TESObjectDOOR_lambda_967a3103_operator_call(visitor, GetItem(i));
+        result = TESObjectDOOR_lambda_967a3103_operator_call(aFunc, GetItem(i));
     }
     return result;
 }
@@ -3615,7 +3615,7 @@ struct Handler {
 
 // Lazily initializes the sub-map under a TLS memory tag and dispatches to it.
 // src: reasoned name
-void Handler::Dispatch(void* a2, void* a3) {
+void Handler::Dispatch(void* arKey, void* arFunc) {
     AutoTag tag(0x3c);
     if (!subMap) {
         void* mem = MemoryManager_Allocate(GetMemMgr(), sizeof(SubMap), 0, false);
@@ -3628,7 +3628,7 @@ void Handler::Dispatch(void* a2, void* a3) {
             MemoryManager_Deallocate(GetMemMgr(), created, false);
         }
     }
-    NiExtraDataContainer_GetOrCreate_lambda_8cce1953(subMap, a2, a3);
+    NiExtraDataContainer_GetOrCreate_lambda_8cce1953(subMap, arKey, arFunc);
 }
 }   // namespace ns_NiObjectNET_GetOrCreateExtraData_lambda_8cce1953
 
@@ -3638,11 +3638,11 @@ extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_AutoLo
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_AutoLoadDoorRolloverEvent;
 void* BSTGlobalEvent_EventSource_AutoLoadDoorRolloverEvent_ctor(void*, void*);
 
-void BSTSingletonSDM_InitSDM_BSTGlobalEvent_AutoLoadDoorRolloverEvent(void* apArg1)
+void BSTSingletonSDM_InitSDM_BSTGlobalEvent_AutoLoadDoorRolloverEvent(void* aArg1)
 {
     if (BSTSingletonSDMBase_pinstanceS_EventSource_AutoLoadDoorRolloverEvent == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_EventSource_AutoLoadDoorRolloverEvent = BSTGlobalEvent_EventSource_AutoLoadDoorRolloverEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_AutoLoadDoorRolloverEvent, apArg1);
+        BSTSingletonSDMBase_pinstanceS_EventSource_AutoLoadDoorRolloverEvent = BSTGlobalEvent_EventSource_AutoLoadDoorRolloverEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_AutoLoadDoorRolloverEvent, aArg1);
     }
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_AutoLoadDoorRolloverEvent
@@ -3653,11 +3653,11 @@ extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_ClearQuickContainerEv
 extern void* BSTSingletonSDMBase_pinstanceS_ClearQuickContainerEvent;
 void* BSTGlobalEvent_EventSource_ClearQuickContainerEvent_ctor(void*, void*);
 
-void BSTSingletonSDM_InitSDM_ClearQuickContainerEvent(void* apArg1)
+void BSTSingletonSDM_InitSDM_ClearQuickContainerEvent(void* aArg1)
 {
     if (BSTSingletonSDMBase_pinstanceS_ClearQuickContainerEvent == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_ClearQuickContainerEvent = BSTGlobalEvent_EventSource_ClearQuickContainerEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_ClearQuickContainerEvent, apArg1);
+        BSTSingletonSDMBase_pinstanceS_ClearQuickContainerEvent = BSTGlobalEvent_EventSource_ClearQuickContainerEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_ClearQuickContainerEvent, aArg1);
     }
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_ClearQuickContainerEvent
@@ -3668,11 +3668,11 @@ extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_AutoLo
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_AutoLoadDoorRolloverEvent;
 void* BSTGlobalEvent_EventSource_AutoLoadDoorRolloverEvent_ctor(void*, void*);
 
-void BSTSingletonSDMBase_InitSDM_EventSource_AutoLoadDoorRolloverEvent(void* apArg1)
+void BSTSingletonSDMBase_InitSDM_EventSource_AutoLoadDoorRolloverEvent(void* aArg1)
 {
     if (BSTSingletonSDMBase_pinstanceS_EventSource_AutoLoadDoorRolloverEvent == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_EventSource_AutoLoadDoorRolloverEvent = BSTGlobalEvent_EventSource_AutoLoadDoorRolloverEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_AutoLoadDoorRolloverEvent, apArg1);
+        BSTSingletonSDMBase_pinstanceS_EventSource_AutoLoadDoorRolloverEvent = BSTGlobalEvent_EventSource_AutoLoadDoorRolloverEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_AutoLoadDoorRolloverEvent, aArg1);
     }
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_AutoLoadDoorRolloverEvent
@@ -3683,11 +3683,11 @@ extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_ClearQuickContainerEv
 extern void* BSTSingletonSDMBase_pinstanceS_ClearQuickContainerEvent;
 void* BSTGlobalEvent_EventSource_ClearQuickContainerEvent_ctor(void*, void*);
 
-void BSTSingletonSDMBase_InitSDM_ClearQuickContainerEvent(void* apArg1)
+void BSTSingletonSDMBase_InitSDM_ClearQuickContainerEvent(void* aArg1)
 {
     if (BSTSingletonSDMBase_pinstanceS_ClearQuickContainerEvent == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_ClearQuickContainerEvent = BSTGlobalEvent_EventSource_ClearQuickContainerEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_ClearQuickContainerEvent, apArg1);
+        BSTSingletonSDMBase_pinstanceS_ClearQuickContainerEvent = BSTGlobalEvent_EventSource_ClearQuickContainerEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_ClearQuickContainerEvent, aArg1);
     }
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_ClearQuickContainerEvent
@@ -3707,11 +3707,11 @@ struct BSTEventSinkAutoLoadDoorRolloverEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_AutoLoadDoorRolloverEvent_ArrayEqualFunctor(BSTEventSinkAutoLoadDoorRolloverEventPtrArray& array, BSTEventSinkAutoLoadDoorRolloverEvent*& key, BSTEventSinkAutoLoadDoorRolloverEventEqualFunctor& equal)
+bool IsInArray_AutoLoadDoorRolloverEvent_ArrayEqualFunctor(BSTEventSinkAutoLoadDoorRolloverEventPtrArray& arArray, BSTEventSinkAutoLoadDoorRolloverEvent*& arValue, BSTEventSinkAutoLoadDoorRolloverEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkAutoLoadDoorRolloverEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkAutoLoadDoorRolloverEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -3729,11 +3729,11 @@ struct BSTEventSinkAutoLoadDoorRolloverEventPtrArray : BSTArrayHeapAllocator, BS
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_BSTEventSink_AutoLoadDoorRolloverEvent(BSTEventSinkAutoLoadDoorRolloverEventPtrArray& array, BSTEventSinkAutoLoadDoorRolloverEvent*& key)
+bool IsInArray_BSTEventSink_AutoLoadDoorRolloverEvent(BSTEventSinkAutoLoadDoorRolloverEventPtrArray& arArray, BSTEventSinkAutoLoadDoorRolloverEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkAutoLoadDoorRolloverEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkAutoLoadDoorRolloverEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -3756,11 +3756,11 @@ struct BSTEventSinkClearQuickContainerEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_ClearQuickContainerEvent_ArrayEqualFunctor(BSTEventSinkClearQuickContainerEventPtrArray& array, BSTEventSinkClearQuickContainerEvent*& key, BSTEventSinkClearQuickContainerEventEqualFunctor& equal)
+bool IsInArray_ClearQuickContainerEvent_ArrayEqualFunctor(BSTEventSinkClearQuickContainerEventPtrArray& arArray, BSTEventSinkClearQuickContainerEvent*& arValue, BSTEventSinkClearQuickContainerEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkClearQuickContainerEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkClearQuickContainerEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -3778,11 +3778,11 @@ struct BSTEventSinkClearQuickContainerEventPtrArray : BSTArrayHeapAllocator, BST
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_BSTEventSink_ClearQuickContainerEvent(BSTEventSinkClearQuickContainerEventPtrArray& array, BSTEventSinkClearQuickContainerEvent*& key)
+bool IsInArray_BSTEventSink_ClearQuickContainerEvent(BSTEventSinkClearQuickContainerEventPtrArray& arArray, BSTEventSinkClearQuickContainerEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkClearQuickContainerEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkClearQuickContainerEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -3805,11 +3805,11 @@ struct BSTEventSinkDoorLockpick_EventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_DoorLockpick_Event_ArrayEqualFunctor(BSTEventSinkDoorLockpick_EventPtrArray& array, BSTEventSinkDoorLockpick_Event*& key, BSTEventSinkDoorLockpick_EventEqualFunctor& equal)
+bool IsInArray_DoorLockpick_Event_ArrayEqualFunctor(BSTEventSinkDoorLockpick_EventPtrArray& arArray, BSTEventSinkDoorLockpick_Event*& arValue, BSTEventSinkDoorLockpick_EventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkDoorLockpick_Event**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkDoorLockpick_Event**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -3827,11 +3827,11 @@ struct BSTEventSinkDoorLockpick_EventPtrArray : BSTArrayHeapAllocator, BSTArrayB
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_BSTEventSink_DoorLockpick_Event(BSTEventSinkDoorLockpick_EventPtrArray& array, BSTEventSinkDoorLockpick_Event*& key)
+bool IsInArray_BSTEventSink_DoorLockpick_Event(BSTEventSinkDoorLockpick_EventPtrArray& arArray, BSTEventSinkDoorLockpick_Event*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkDoorLockpick_Event**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkDoorLockpick_Event**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -3854,7 +3854,7 @@ extern char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_AutoLoadDoorRol
 Cache* BSTGlobalEvent_EventSource_AutoLoadDoorRolloverEvent_ctor(void* storage, void* source);
 void BSTEventSource_AutoLoadDoorRolloverEvent_Notify(void* member, void* arg);
 
-void BSTGlobalEvent_Notify_AutoLoadDoorRolloverEvent(void* arg)
+void BSTGlobalEvent_Notify_AutoLoadDoorRolloverEvent(void* arEvent)
 {
     Cache* cache = BSTSingletonSDMBase_pinstanceS_EventSource_AutoLoadDoorRolloverEvent;
     if (!cache)
@@ -3862,7 +3862,7 @@ void BSTGlobalEvent_Notify_AutoLoadDoorRolloverEvent(void* arg)
         cache = BSTGlobalEvent_EventSource_AutoLoadDoorRolloverEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_AutoLoadDoorRolloverEvent, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);
         BSTSingletonSDMBase_pinstanceS_EventSource_AutoLoadDoorRolloverEvent = cache;
     }
-    BSTEventSource_AutoLoadDoorRolloverEvent_Notify(cache->member, arg);
+    BSTEventSource_AutoLoadDoorRolloverEvent_Notify(cache->member, arEvent);
 }
 }   // namespace ns_BSTGlobalEvent_Notify_AutoLoadDoorRolloverEvent
 
@@ -3886,7 +3886,7 @@ Manager* BSTGlobalEvent_EventSource_ClearQuickContainerEvent_ctor(void* storage,
 void BSTEventSource_ClearQuickContainerEvent_Notify(void* items, void* item);
 
 // Add `item` to the manager, creating the manager on first use.
-void BSTGlobalEvent_Notify_ClearQuickContainerEvent(void* item)
+void BSTGlobalEvent_Notify_ClearQuickContainerEvent(void* arEvent)
 {
     Manager* manager = BSTSingletonSDMBase_pinstanceS_ClearQuickContainerEvent;
     if (manager == NULL)
@@ -3894,7 +3894,7 @@ void BSTGlobalEvent_Notify_ClearQuickContainerEvent(void* item)
         manager = BSTGlobalEvent_EventSource_ClearQuickContainerEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_ClearQuickContainerEvent, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->data);
         BSTSingletonSDMBase_pinstanceS_ClearQuickContainerEvent = manager;
     }
-    BSTEventSource_ClearQuickContainerEvent_Notify(manager->items, item);
+    BSTEventSource_ClearQuickContainerEvent_Notify(manager->items, arEvent);
 }
 }   // namespace ns_BSTGlobalEvent_Notify_ClearQuickContainerEvent
 
@@ -4043,19 +4043,19 @@ struct Functor {
 
 // Recursively traverses scenegraph geometries and applies the visitor.
 // src: PC_PDB_2019 0x1403416b0
-uint32_t Traverse(NiAVObject* obj, Functor& fn) {
+uint32_t Traverse(NiAVObject* apAVObject, Functor& visitor) {
     uint32_t res = 0;
-    if (obj) {
-        BSGeom* geom = obj->IsGeometry();
+    if (apAVObject) {
+        BSGeom* geom = apAVObject->IsGeometry();
         if (geom) {
-            res = fn(geom);
+            res = visitor(geom);
         } else {
-            NiNode* node = obj->IsNode();
+            NiNode* node = apAVObject->IsNode();
             if (node) {
                 uint32_t count = node->childrenCount;
                 for (uint32_t i = 0; i < count && res != 1; ++i) {
                     NiAVObject* child = node->children[i];
-                    res = Traverse(child, fn);
+                    res = Traverse(child, visitor);
                 }
             }
         }
@@ -4089,24 +4089,24 @@ struct Node {
 int TESObjectDOOR_lambda_1c064025_operator_call(Context* context, Node* node);
 
 // Visits a node's child, then recurses through the items of its owner.
-int BSVisit_TraverseScenegraphNPCollision_lambda_1c064025(Node* node, Context* context)
+int BSVisit_TraverseScenegraphNPCollision_lambda_1c064025(Node* apAVObject, Context* visitor)
 {
     unsigned int index = 0;
     int result = 0;
-    if (node) {
-        Node* child = node->child;
+    if (apAVObject) {
+        Node* child = apAVObject->child;
         if (child && child->vtable->queryChild(child)) {
-            result = TESObjectDOOR_lambda_1c064025_operator_call(context, child);
+            result = TESObjectDOOR_lambda_1c064025_operator_call(visitor, child);
         }
         if (result == 2) {
             result = 0;
         } else {
-            Node* owner = node->vtable->getOwner(node);
+            Node* owner = apAVObject->vtable->getOwner(apAVObject);
             if (owner) {
                 unsigned int count = owner->itemCount;
                 for (; index < count && result != 1; ++index) {
                     Node* item = owner->items[index];
-                    result = BSVisit_TraverseScenegraphNPCollision_lambda_1c064025(item, context);
+                    result = BSVisit_TraverseScenegraphNPCollision_lambda_1c064025(item, visitor);
                 }
             }
         }
@@ -4354,13 +4354,13 @@ struct TargetObject {
     uint8_t unk_field_7;
 };
 
-TargetObject* BSTOptional_AutoLoadDoorRolloverData_ctor_TESObjectDOOR(TargetObject* self, uint32_t* unk_arg1) {
+TargetObject* BSTOptional_AutoLoadDoorRolloverData_ctor_TESObjectDOOR(TargetObject* self, uint32_t* arValue) {
     ((uint8_t*)self)[0x10] = 0;
 
-    uint32_t val = *unk_arg1;
+    uint32_t val = *arValue;
     self->unk_field_0 = val;
 
-    BSFixedStringCS_ctor_2((uint8_t*)self + 8, (uint8_t*)unk_arg1 + 8);
+    BSFixedStringCS_ctor_2((uint8_t*)self + 8, (uint8_t*)arValue + 8);
 
     ((uint8_t*)self)[0x10] = 1;
 
@@ -4385,13 +4385,13 @@ struct TargetObject {
     uint8_t unk_field_7;
 };
 
-TargetObject* BSTValueEvent_AutoLoadDoorRolloverData_ctor(TargetObject* self, uint32_t* unk_arg1) {
+TargetObject* BSTValueEvent_AutoLoadDoorRolloverData_ctor(TargetObject* self, uint32_t* arEventValue) {
     ((uint8_t*)self)[0x10] = 0;
 
-    uint32_t val = *unk_arg1;
+    uint32_t val = *arEventValue;
     self->unk_field_0 = val;
 
-    BSFixedStringCS_ctor_2((uint8_t*)self + 8, (uint8_t*)unk_arg1 + 8);
+    BSFixedStringCS_ctor_2((uint8_t*)self + 8, (uint8_t*)arEventValue + 8);
 
     ((uint8_t*)self)[0x10] = 1;
 
@@ -4450,10 +4450,10 @@ void BSFixedStringCS_ctor_2(void* container, void* other);
 
 // src: reasoned name (stores the incoming value, initialises the embedded
 // container and returns the record).
-AutoLoadDoorRolloverData* AutoLoadDoorRolloverData_ctor_BSPointerHandle(AutoLoadDoorRolloverData* self, const int* value, void* other)
+AutoLoadDoorRolloverData* AutoLoadDoorRolloverData_ctor_BSPointerHandle(AutoLoadDoorRolloverData* self, const int* ahAutoLoadDoor, void* arDoorRolloverText)
 {
-    self->hAutoLoadDoor = *value;
-    BSFixedStringCS_ctor_2((unsigned char*)self + 8, other);
+    self->hAutoLoadDoor = *ahAutoLoadDoor;
+    BSFixedStringCS_ctor_2((unsigned char*)self + 8, arDoorRolloverText);
     return self;
 }
 }   // namespace ns_AutoLoadDoorRolloverData_ctor_BSPointerHandle
@@ -4475,13 +4475,13 @@ struct AutoLoadDoorRolloverEvent {
     uint8_t unk_field_7;
 };
 
-AutoLoadDoorRolloverEvent* AutoLoadDoorRolloverEvent_ctor(AutoLoadDoorRolloverEvent* self, uint32_t* unk_arg1) {
+AutoLoadDoorRolloverEvent* AutoLoadDoorRolloverEvent_ctor(AutoLoadDoorRolloverEvent* self, uint32_t* arValue) {
     ((uint8_t*)self)[0x10] = 0;
 
-    uint32_t val = *unk_arg1;
+    uint32_t val = *arValue;
     self->unk_field_0 = val;
 
-    BSFixedStringCS_ctor_2((uint8_t*)self + 8, (uint8_t*)unk_arg1 + 8);
+    BSFixedStringCS_ctor_2((uint8_t*)self + 8, (uint8_t*)arValue + 8);
 
     ((uint8_t*)self)[0x10] = 1;
 
@@ -5194,12 +5194,12 @@ struct BSTEventSinkAutoLoadDoorRolloverEventPtrArray : BSTArrayHeapAllocator, BS
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkAutoLoadDoorRolloverEventPtrArray::BSTArray_Add_BSTEventSink_AutoLoadDoorRolloverEvent(BSTEventSinkAutoLoadDoorRolloverEvent* const& item)
+uint32_t BSTEventSinkAutoLoadDoorRolloverEventPtrArray::BSTArray_Add_BSTEventSink_AutoLoadDoorRolloverEvent(BSTEventSinkAutoLoadDoorRolloverEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkAutoLoadDoorRolloverEvent*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkAutoLoadDoorRolloverEvent**>(data)[index]) BSTEventSinkAutoLoadDoorRolloverEvent*(item);
+        new (&static_cast<BSTEventSinkAutoLoadDoorRolloverEvent**>(data)[index]) BSTEventSinkAutoLoadDoorRolloverEvent*(aValue);
     }
     return index;
 }
@@ -5215,12 +5215,12 @@ struct BSTEventSinkClearQuickContainerEventPtrArray : BSTArrayHeapAllocator, BST
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkClearQuickContainerEventPtrArray::BSTArray_BSTEventSink_ClearQuickContainerEvent_BSTArrayHeapAllocator_Add(BSTEventSinkClearQuickContainerEvent* const& item)
+uint32_t BSTEventSinkClearQuickContainerEventPtrArray::BSTArray_BSTEventSink_ClearQuickContainerEvent_BSTArrayHeapAllocator_Add(BSTEventSinkClearQuickContainerEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkClearQuickContainerEvent*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkClearQuickContainerEvent**>(data)[index]) BSTEventSinkClearQuickContainerEvent*(item);
+        new (&static_cast<BSTEventSinkClearQuickContainerEvent**>(data)[index]) BSTEventSinkClearQuickContainerEvent*(aValue);
     }
     return index;
 }
@@ -5236,12 +5236,12 @@ struct BSTEventSinkDoorLockpick_EventPtrArray : BSTArrayHeapAllocator, BSTArrayB
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkDoorLockpick_EventPtrArray::BSTArray_BSTEventSink_DoorLockpick_Event_BSTArrayHeapAllocator_Add(BSTEventSinkDoorLockpick_Event* const& item)
+uint32_t BSTEventSinkDoorLockpick_EventPtrArray::BSTArray_BSTEventSink_DoorLockpick_Event_BSTArrayHeapAllocator_Add(BSTEventSinkDoorLockpick_Event* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkDoorLockpick_Event*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkDoorLockpick_Event**>(data)[index]) BSTEventSinkDoorLockpick_Event*(item);
+        new (&static_cast<BSTEventSinkDoorLockpick_Event**>(data)[index]) BSTEventSinkDoorLockpick_Event*(aValue);
     }
     return index;
 }
@@ -5311,10 +5311,10 @@ struct BSTEventSinkAutoLoadDoorRolloverEventPtrArray : BSTArrayHeapAllocator, BS
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkAutoLoadDoorRolloverEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkAutoLoadDoorRolloverEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -5332,10 +5332,10 @@ struct BSTEventSinkClearQuickContainerEventPtrArray : BSTArrayHeapAllocator, BST
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkClearQuickContainerEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkClearQuickContainerEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -5353,10 +5353,10 @@ struct BSTEventSinkDoorLockpick_EventPtrArray : BSTArrayHeapAllocator, BSTArrayB
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkDoorLockpick_EventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkDoorLockpick_EventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -5691,9 +5691,9 @@ struct BSTEventSinkAutoLoadDoorRolloverEventPtrArray : BSTArrayHeapAllocator, BS
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkAutoLoadDoorRolloverEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkAutoLoadDoorRolloverEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkAutoLoadDoorRolloverEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkAutoLoadDoorRolloverEvent*));
 }
 }   // namespace ns_BSTArray_MoveItems_BSTEventSink_AutoLoadDoorRolloverEvent
 
@@ -5707,9 +5707,9 @@ struct BSTEventSinkClearQuickContainerEventPtrArray : BSTArrayHeapAllocator, BST
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkClearQuickContainerEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkClearQuickContainerEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkClearQuickContainerEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkClearQuickContainerEvent*));
 }
 }   // namespace ns_BSTArray_MoveItems_ClearQuickContainerEvent
 
@@ -5723,9 +5723,9 @@ struct BSTEventSinkDoorLockpick_EventPtrArray : BSTArrayHeapAllocator, BSTArrayB
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkDoorLockpick_EventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkDoorLockpick_EventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkDoorLockpick_Event*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkDoorLockpick_Event*));
 }
 }   // namespace ns_BSTArray_BSTEventSink_DoorLockpick_Event_BSTArrayHeapAllocator_MoveItems
 
@@ -5839,7 +5839,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_AutoLoadDoorRolloverEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_AutoLoadDoorRolloverEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -5853,7 +5853,7 @@ void Unknown::BSTEventSource_AutoLoadDoorRolloverEvent_Notify(const UnknownEvent
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -5981,7 +5981,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_ClearQuickContainerEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_ClearQuickContainerEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -5995,7 +5995,7 @@ void Unknown::BSTEventSource_ClearQuickContainerEvent_Notify(const UnknownEvent*
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -6123,7 +6123,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_DoorLockpick_Event_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_DoorLockpick_Event_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -6137,7 +6137,7 @@ void Unknown::BSTEventSource_DoorLockpick_Event_Notify(const UnknownEvent* event
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -6216,10 +6216,10 @@ extern BSTGlobalEvent::EventSource<AutoLoadDoorRolloverEvent >* BSTSingletonSDMB
 
 // src: modding community (Buffout 4 PDB)
 template <>
-BSEventNotifyControl BSTGlobalEvent::EventSource<AutoLoadDoorRolloverEvent >::ProcessEvent(KillSDMEvent& event,
-                                                                     BSTEventSource<KillSDMEvent>* source)
+BSEventNotifyControl BSTGlobalEvent::EventSource<AutoLoadDoorRolloverEvent >::ProcessEvent(KillSDMEvent& arEvent,
+                                                                     BSTEventSource<KillSDMEvent>* apEventSource)
 {
-    source->UnregisterSink(this);
+    apEventSource->UnregisterSink(this);
     if (BSTSingletonSDMBase_pinstanceS_EventSource_AutoLoadDoorRolloverEvent) {
         BSTSingletonSDMBase_pinstanceS_EventSource_AutoLoadDoorRolloverEvent->~EventSource();
         BSTSingletonSDMBase_pinstanceS_EventSource_AutoLoadDoorRolloverEvent = nullptr;
@@ -6276,10 +6276,10 @@ extern BSTGlobalEvent::EventSource<ClearQuickContainerEvent >* BSTSingletonSDMBa
 
 // src: modding community (Buffout 4 PDB)
 template <>
-BSEventNotifyControl BSTGlobalEvent::EventSource<ClearQuickContainerEvent >::ProcessEvent(KillSDMEvent& event,
-                                                                     BSTEventSource<KillSDMEvent>* source)
+BSEventNotifyControl BSTGlobalEvent::EventSource<ClearQuickContainerEvent >::ProcessEvent(KillSDMEvent& arEvent,
+                                                                     BSTEventSource<KillSDMEvent>* apEventSource)
 {
-    source->UnregisterSink(this);
+    apEventSource->UnregisterSink(this);
     if (BSTSingletonSDMBase_pinstanceS_ClearQuickContainerEvent) {
         BSTSingletonSDMBase_pinstanceS_ClearQuickContainerEvent->~EventSource();
         BSTSingletonSDMBase_pinstanceS_ClearQuickContainerEvent = nullptr;
@@ -6364,9 +6364,9 @@ struct EntryQueue
 // Waits for the lock and takes it.
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t spinCount);
 
-void BSTEventSource_DoorLockpick_Event_RegisterSink(EntryQueue* queue, void* item)
+void BSTEventSource_DoorLockpick_Event_RegisterSink(EntryQueue* queue, void* pSink)
 {
-    if (!item)
+    if (!pSink)
         return;
 
     BSSpinLock_Lock(&queue->lock, 0);
@@ -6376,7 +6376,7 @@ void BSTEventSource_DoorLockpick_Event_RegisterSink(EntryQueue* queue, void* ite
         uint32_t index = (uint32_t)-1;
         for (uint32_t i = 0; i < list->base.size && index == (uint32_t)-1; ++i)
         {
-            if (static_cast<void* const*>(list->storage.data)[i] == item)
+            if (static_cast<void* const*>(list->storage.data)[i] == pSink)
                 index = i;
         }
         if (index == (uint32_t)-1)
@@ -6387,7 +6387,7 @@ void BSTEventSource_DoorLockpick_Event_RegisterSink(EntryQueue* queue, void* ite
             {
                 void** slot = static_cast<void**>(list->storage.data) + index;
                 if (slot)
-                    *slot = item;
+                    *slot = pSink;
             }
         }
     }
@@ -6397,7 +6397,7 @@ void BSTEventSource_DoorLockpick_Event_RegisterSink(EntryQueue* queue, void* ite
         uint32_t index = (uint32_t)-1;
         for (uint32_t i = 0; i < list->base.size && index == (uint32_t)-1; ++i)
         {
-            if (static_cast<void* const*>(list->storage.data)[i] == item)
+            if (static_cast<void* const*>(list->storage.data)[i] == pSink)
                 index = i;
         }
         if (index == (uint32_t)-1)
@@ -6408,7 +6408,7 @@ void BSTEventSource_DoorLockpick_Event_RegisterSink(EntryQueue* queue, void* ite
             {
                 void** slot = static_cast<void**>(list->storage.data) + index;
                 if (slot)
-                    *slot = item;
+                    *slot = pSink;
             }
         }
     }
@@ -6418,7 +6418,7 @@ void BSTEventSource_DoorLockpick_Event_RegisterSink(EntryQueue* queue, void* ite
     uint32_t pendingIndex = (uint32_t)-1;
     for (uint32_t i = 0; i < pendingCount && pendingIndex == (uint32_t)-1; ++i)
     {
-        if (static_cast<void* const*>(pending.storage.data)[i] == item)
+        if (static_cast<void* const*>(pending.storage.data)[i] == pSink)
             pendingIndex = i;
     }
     if (pendingIndex != (uint32_t)-1)
@@ -6481,9 +6481,9 @@ struct PointerArray {
     BSTArrayBase base;
 };
 
-Iterator PointerArray::BSTArray_TESForm_BSTArrayHeapAllocator_RemoveAt(Iterator pos)
+Iterator PointerArray::BSTArray_TESForm_BSTArrayHeapAllocator_RemoveAt(Iterator aWhere)
 {
-    uint32_t index = IndexOf(pos);
+    uint32_t index = IndexOf(aWhere);
     RemoveAt(index);
     if (base.size == 0) {
         return Iterator(0);
@@ -6502,12 +6502,12 @@ struct BSTEventSinkAutoLoadDoorRolloverEventPtrArray : BSTArrayHeapAllocator, BS
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkAutoLoadDoorRolloverEventPtrArray::BSTArray_RemoveFast_BSTEventSink_AutoLoadDoorRolloverEvent(uint32_t index, uint32_t count)
+void BSTEventSinkAutoLoadDoorRolloverEventPtrArray::BSTArray_RemoveFast_BSTEventSink_AutoLoadDoorRolloverEvent(uint32_t aiIndex, uint32_t aiHowMany)
 {
-    uint32_t remaining = size - index - count;
-    uint32_t moveCount = remaining < count ? remaining : count;
-    MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkAutoLoadDoorRolloverEvent*));
-    size -= count;
+    uint32_t remaining = size - aiIndex - aiHowMany;
+    uint32_t moveCount = remaining < aiHowMany ? remaining : aiHowMany;
+    MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(BSTEventSinkAutoLoadDoorRolloverEvent*));
+    size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_RemoveFast_BSTEventSink_AutoLoadDoorRolloverEvent
 
@@ -6521,12 +6521,12 @@ struct BSTEventSinkClearQuickContainerEventPtrArray : BSTArrayHeapAllocator, BST
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkClearQuickContainerEventPtrArray::BSTArray_RemoveFast_ClearQuickContainerEvent(uint32_t index, uint32_t count)
+void BSTEventSinkClearQuickContainerEventPtrArray::BSTArray_RemoveFast_ClearQuickContainerEvent(uint32_t aiIndex, uint32_t aiHowMany)
 {
-    uint32_t remaining = size - index - count;
-    uint32_t moveCount = remaining < count ? remaining : count;
-    MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkClearQuickContainerEvent*));
-    size -= count;
+    uint32_t remaining = size - aiIndex - aiHowMany;
+    uint32_t moveCount = remaining < aiHowMany ? remaining : aiHowMany;
+    MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(BSTEventSinkClearQuickContainerEvent*));
+    size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_RemoveFast_ClearQuickContainerEvent
 
@@ -6540,12 +6540,12 @@ struct BSTEventSinkDoorLockpick_EventPtrArray : BSTArrayHeapAllocator, BSTArrayB
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkDoorLockpick_EventPtrArray::BSTArray_RemoveFast_DoorLockpick(uint32_t index, uint32_t count)
+void BSTEventSinkDoorLockpick_EventPtrArray::BSTArray_RemoveFast_DoorLockpick(uint32_t aiIndex, uint32_t aiHowMany)
 {
-    uint32_t remaining = size - index - count;
-    uint32_t moveCount = remaining < count ? remaining : count;
-    MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkDoorLockpick_Event*));
-    size -= count;
+    uint32_t remaining = size - aiIndex - aiHowMany;
+    uint32_t moveCount = remaining < aiHowMany ? remaining : aiHowMany;
+    MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(BSTEventSinkDoorLockpick_Event*));
+    size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_RemoveFast_DoorLockpick
 
@@ -6569,9 +6569,9 @@ struct PointerArray {
     BSTArrayBase base;
 };
 
-Iterator PointerArray::BSTArray_TESForm_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator(Iterator pos)
+Iterator PointerArray::BSTArray_TESForm_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator(Iterator aWhere)
 {
-    uint32_t index = IndexOf(pos);
+    uint32_t index = IndexOf(aWhere);
     uint32_t count = base.size - index - 1;
     uint32_t moved = 1;
     if (count < moved) {
@@ -6596,10 +6596,10 @@ struct PlayerCharacter {
 };
 
 
-extern "C" void PlayerCharacter_SetForceActivateRef(PlayerCharacter* self, TESObjectREFR* src)
+extern "C" void PlayerCharacter_SetForceActivateRef(PlayerCharacter* self, TESObjectREFR* apRef)
 {
     uint32_t value;
-    if (src != nullptr && (src->m_uiRefCount & 0x3ff) == 0) {
+    if (apRef != nullptr && (apRef->m_uiRefCount & 0x3ff) == 0) {
         value = BSUntypedPointerHandle_21_5_hNull;
     } else {
         BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&value);
@@ -6630,9 +6630,9 @@ struct ObjectLists {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 void BSTArray_RemoveFast_DoorLockpick(ListedObjectArray* array, uint32_t index, uint32_t count);
 
-void BSTEventSource_DoorLockpick_Event_UnregisterSink(ObjectLists* lists, ListedObject* object)
+void BSTEventSource_DoorLockpick_Event_UnregisterSink(ObjectLists* lists, ListedObject* pSink)
 {
-    if (!object) {
+    if (!pSink) {
         return;
     }
     BSSpinLock_Lock(&lists->lock, NULL);
@@ -6641,7 +6641,7 @@ void BSTEventSource_DoorLockpick_Event_UnregisterSink(ObjectLists* lists, Listed
     if (lists->deferring > 0) {
         ListedObjectArray& deferred = lists->deferredObjects;
         for (uint32_t i = 0; i < deferred.base.size && index == 0xFFFFFFFF; ++i) {
-            if (static_cast<ListedObject**>(deferred.allocator.data)[i] == object) {
+            if (static_cast<ListedObject**>(deferred.allocator.data)[i] == pSink) {
                 index = i;
             }
         }
@@ -6651,14 +6651,14 @@ void BSTEventSource_DoorLockpick_Event_UnregisterSink(ObjectLists* lists, Listed
             if (slot != 0xFFFFFFFF) {
                 ListedObject** entry = &static_cast<ListedObject**>(deferred.allocator.data)[slot];
                 if (entry) {
-                    *entry = object;
+                    *entry = pSink;
                 }
             }
         }
     } else {
         ListedObjectArray& active = lists->activeObjects;
         for (uint32_t i = 0; i < active.base.size && index == 0xFFFFFFFF; ++i) {
-            if (static_cast<ListedObject**>(active.allocator.data)[i] == object) {
+            if (static_cast<ListedObject**>(active.allocator.data)[i] == pSink) {
                 index = i;
             }
         }
@@ -6670,7 +6670,7 @@ void BSTEventSource_DoorLockpick_Event_UnregisterSink(ObjectLists* lists, Listed
     ListedObjectArray& pending = lists->pendingObjects;
     uint32_t pendingIndex = 0xFFFFFFFF;
     for (int j = 0; static_cast<uint32_t>(j) < pending.base.size && pendingIndex == 0xFFFFFFFF; ++j) {
-        if (static_cast<ListedObject**>(pending.allocator.data)[j] == object) {
+        if (static_cast<ListedObject**>(pending.allocator.data)[j] == pSink) {
             pendingIndex = j;
         }
     }

@@ -59,10 +59,10 @@ struct NiFloatsExtraDataController {
 void NiExtraDataController_LoadBinary(NiFloatsExtraDataController* record, NiStream* file);
 
 // Reads the field from the file after the shared setup.
-void NiFloatsExtraDataController::NiFloatsExtraDataController_LoadBinary(NiStream& file)
+void NiFloatsExtraDataController::NiFloatsExtraDataController_LoadBinary(NiStream& kStream)
 {
-    NiExtraDataController_LoadBinary(this, &file);
-    NiBinaryStream* s = file.m_pkIstr;
+    NiExtraDataController_LoadBinary(this, &kStream);
+    NiBinaryStream* s = kStream.m_pkIstr;
     s->m_uiAbsoluteCurrentPos += s->Read(&m_iFloatsExtraDataIndex, 4);
 }
 }   // namespace ns_NiFloatsExtraDataController_LoadBinary
@@ -116,10 +116,10 @@ struct NiFloatsExtraDataController {
 void NiExtraDataController_SaveBinary(NiFloatsExtraDataController* record, NiStream* file);
 
 // Reads the field from the file after the shared setup.
-void NiFloatsExtraDataController::NiFloatsExtraDataController_SaveBinary(NiStream& file)
+void NiFloatsExtraDataController::NiFloatsExtraDataController_SaveBinary(NiStream& kStream)
 {
-    NiExtraDataController_SaveBinary(this, &file);
-    NiBinaryStream* s = file.m_pkOstr;
+    NiExtraDataController_SaveBinary(this, &kStream);
+    NiBinaryStream* s = kStream.m_pkOstr;
     s->m_uiAbsoluteCurrentPos += s->Read(&m_iFloatsExtraDataIndex, 4);
 }
 }   // namespace ns_NiFloatsExtraDataController_SaveBinary
@@ -348,14 +348,14 @@ void NiFloatInterpolator_SetPoseValue(NiInterpolator* interpolator, float value)
 
 // src: modding community (NiInterpController slot 59, overridden by NiFloatsExtraDataController) and RTTI. Gives the
 // interpolator (when it is a NiFloatInterpolator) the controlled float of the extra data as its pose value.
-void NiFloatsExtraDataController_SynchronizePoseInterpolator(NiFloatsExtraDataController* controller, NiInterpolator* interpolator)
+void NiFloatsExtraDataController_SynchronizePoseInterpolator(NiFloatsExtraDataController* controller, NiInterpolator* pkInterp)
 {
     NiInterpolator* target;
-    if (!interpolator) {
+    if (!pkInterp) {
         target = 0;
     } else {
-        bool kind = IsKindOf(&NiFloatInterpolator_ms_RTTI, interpolator);
-        target = kind ? interpolator : 0;
+        bool kind = IsKindOf(&NiFloatInterpolator_ms_RTTI, pkInterp);
+        target = kind ? pkInterp : 0;
     }
     NiFloatInterpolator_SetPoseValue(target, NiFloatsExtraData_GetValue(controller->m_spExtraData, controller->m_iFloatsExtraDataIndex));
 }

@@ -23,13 +23,13 @@ struct MemoryManager
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 
-void* NiBSScrapAdapter_AllocateFromBSScrap(uint32_t a_size)
+void* NiBSScrapAdapter_AllocateFromBSScrap(uint32_t auiSize)
 {
 	if (MemoryManager_Instance_uiinitFence != 2)
 		MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);
 	ScrapHeap* heap = MemoryManager_Instance_cbuffer.MemoryManager_GetThreadScrapHeap();
 	if (heap)
-		return heap->Allocate(a_size, 8);
+		return heap->Allocate(auiSize, 8);
 	return 0;
 }
 }   // namespace ns_NiBSScrapAdapter_AllocateFromBSScrap

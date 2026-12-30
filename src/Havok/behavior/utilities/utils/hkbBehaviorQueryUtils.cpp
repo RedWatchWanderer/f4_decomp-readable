@@ -62,16 +62,16 @@ extern unsigned char hkContainerHeapAllocator_s_alloc[];
 void* hkArrayUtil_reserve(void*, void*, Object*, int, int);
 void* hkArrayUtil_reserveMore(void*, void*, int);
 
-int hkbBehaviorQueryUtils_getLoadedBundles(const hkbAnimationBindingSet* apArg1, Object* apArg2)
+int hkbBehaviorQueryUtils_getLoadedBundles(const hkbAnimationBindingSet* apArg1, Object* loadedBundlesOut)
 {
     __int64 tmp;
     int result = 0;
-    apArg2->m8 = 0;
+    loadedBundlesOut->m8 = 0;
     if (apArg1 != 0)
     {
-        if (((int)(apArg2->mc & 0x3fffffff)) < apArg1->m_assetBundles_m_size)
+        if (((int)(loadedBundlesOut->mc & 0x3fffffff)) < apArg1->m_assetBundles_m_size)
         {
-            hkArrayUtil_reserve(&tmp, hkContainerHeapAllocator_s_alloc, apArg2, apArg1->m_assetBundles_m_size, 8);
+            hkArrayUtil_reserve(&tmp, hkContainerHeapAllocator_s_alloc, loadedBundlesOut, apArg1->m_assetBundles_m_size, 8);
         }
         if (apArg1->m_assetBundles_m_size > 0)
         {
@@ -82,21 +82,21 @@ int hkbBehaviorQueryUtils_getLoadedBundles(const hkbAnimationBindingSet* apArg1,
                 void* value = (*(void**)((uint8_t*)apArg1->m_assetBundles_m_data + cur2));
                 if (value != 0)
                 {
-                    if (apArg2->m8 == (apArg2->mc & 0x3fffffff))
+                    if (loadedBundlesOut->m8 == (loadedBundlesOut->mc & 0x3fffffff))
                     {
-                        hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, apArg2, 8);
+                        hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, loadedBundlesOut, 8);
                     }
-                    ((void**)apArg2->m0)[(__int64)apArg2->m8] = value;
-                    ++apArg2->m8;
+                    ((void**)loadedBundlesOut->m0)[(__int64)loadedBundlesOut->m8] = value;
+                    ++loadedBundlesOut->m8;
                 }
                 cur = cur + 1;
                 cur2 = cur2 + 8;
             } while ((cur) < apArg1->m_assetBundles_m_size);
-            result = apArg2->m8;
+            result = loadedBundlesOut->m8;
         }
         else
         {
-            result = apArg2->m8;
+            result = loadedBundlesOut->m8;
         }
     }
     else
@@ -444,7 +444,7 @@ public:
     static bool isStateActive(const hkbBehaviorGraph* behavior, const char* stateName, bool checkTransitions);
 };
 
-bool hkbBehaviorQueryUtils::isStateActive(const hkbBehaviorGraph* behavior, const char* stateName, bool checkTransitions)
+bool hkbBehaviorQueryUtils::isStateActive(const hkbBehaviorGraph* behavior, const char* stateName, bool includeTransitioningStates)
 {
     if (behavior != 0 && behavior->m_isActive) {
         const hkArray<hkbNodeInfo*>& activeNodes = *behavior->m_activeNodes;
@@ -457,7 +457,7 @@ bool hkbBehaviorQueryUtils::isStateActive(const hkbBehaviorGraph* behavior, cons
                 if (index >= 0 && sm->m_states[index]->m_name == stateName) {
                     return true;
                 }
-                if (checkTransitions) {
+                if (includeTransitioningStates) {
                     int numTransitions = sm->m_activeTransitions.getSize();
                     hkbStateMachine::ActiveTransitionInfo* t = 0;
                     if (numTransitions > 0) {
@@ -576,9 +576,9 @@ struct LocalPointerMap : public hkPointerMap<int, bool> {
     }
 };
 
-extern "C" void hkbBehaviorQueryUtils_getActiveEventsAndVariables(const hkbBehaviorGraph* behavior, hkArray<hkInt16>* outEvents, hkArray<hkInt16>* outVars, bool useInternalIds) {
-    outEvents->clear();
-    outVars->clear();
+extern "C" void hkbBehaviorQueryUtils_getActiveEventsAndVariables(const hkbBehaviorGraph* behavior, hkArray<hkInt16>* activeEvents, hkArray<hkInt16>* activeVariables, bool returnGlobalVariableIds) {
+    activeEvents->clear();
+    activeVariables->clear();
     if (!behavior || !behavior->m_isActive) {
         return;
     }
@@ -593,12 +593,12 @@ extern "C" void hkbBehaviorQueryUtils_getActiveEventsAndVariables(const hkbBehav
         numVars = behavior->m_variableValueSet->m_variableInfos_m_size;
     }
 
-    hkPointerMap<int, bool> eventMap;
-    eventMap.reserve(numEvents);
-    outEvents->reserve(numEvents);
+    hkPointerMap<int, bool> activeEventsMap;
+    activeEventsMap.reserve(numEvents);
+    activeEvents->reserve(numEvents);
 
-    LocalPointerMap varMap(numVars);
-    outVars->reserveExactly(numVars);
+    LocalPointerMap activeVariablesMap(numVars);
+    activeVariables->reserveExactly(numVars);
 
     hkPointerMap<int, bool> tempMap;
     tempMap.reserve(numEvents > numVars ? numEvents : numVars);
@@ -612,20 +612,20 @@ extern "C" void hkbBehaviorQueryUtils_getActiveEventsAndVariables(const hkbBehav
         if (!behavior->m_isLinked || clone->isValid(0, err)) {
             tempMap.clear();
             clone->getActiveEvents(tempMap);
-            hkbUtils::applyIdMap(subBehavior->m_eventIdMap, tempMap, eventMap, false);
+            hkbUtils::applyIdMap(subBehavior->m_eventIdMap, tempMap, activeEventsMap, false);
             tempMap.clear();
             clone->getActiveVariables(tempMap);
-            hkbUtils::applyIdMap(subBehavior->m_variableIdMap, tempMap, varMap, false);
+            hkbUtils::applyIdMap(subBehavior->m_variableIdMap, tempMap, activeVariablesMap, false);
         }
     }
 
-    hkbUtils::copyMapToArray(eventMap, *outEvents);
-    if (!useInternalIds) {
+    hkbUtils::copyMapToArray(activeEventsMap, *activeEvents);
+    if (!returnGlobalVariableIds) {
         tempMap.clear();
-        hkbUtils::applyIdMap(behavior->m_variableIdMap, varMap, tempMap, true);
-        hkbUtils::copyMapToArray(tempMap, *outVars);
+        hkbUtils::applyIdMap(behavior->m_variableIdMap, activeVariablesMap, tempMap, true);
+        hkbUtils::copyMapToArray(tempMap, *activeVariables);
     } else {
-        hkbUtils::copyMapToArray(varMap, *outVars);
+        hkbUtils::copyMapToArray(activeVariablesMap, *activeVariables);
     }
 }
 }   // namespace ns_hkbBehaviorQueryUtils_getActiveEventsAndVariables
@@ -767,10 +767,10 @@ struct hkArrayBase {
     int m_capacityAndFlags;
 };
 
-hkVector4f& hkArrayBase_hkbUtils_NodeBehaviorPair_expandOne(hkArrayBase* array, hkMemoryAllocator& allocator)
+hkVector4f& hkArrayBase_hkbUtils_NodeBehaviorPair_expandOne(hkArrayBase* array, hkMemoryAllocator& alloc)
 {
     if (array->m_size == (array->m_capacityAndFlags & 0x3fffffff)) {
-        hkArrayUtil_reserveMore(allocator, array, sizeof(hkVector4f));
+        hkArrayUtil_reserveMore(alloc, array, sizeof(hkVector4f));
     }
     return array->m_data[array->m_size++];
 }
@@ -850,10 +850,10 @@ struct Object
 
 void hkArrayUtil_reserveMore(void* lock, Object* array, uint32_t itemSize);
 
-hkbHandIkTransforms* hkArrayBase_hkbHandIkTransforms_expandOne(Object* array, void* lock)
+hkbHandIkTransforms* hkArrayBase_hkbHandIkTransforms_expandOne(Object* array, void* alloc)
 {
     if (array->size == (int32_t)(array->flags & 0x3fffffff))
-        hkArrayUtil_reserveMore(lock, array, 0xf0);
+        hkArrayUtil_reserveMore(alloc, array, 0xf0);
 
     return &array->data[array->size++];
 }
@@ -964,15 +964,15 @@ struct HashTable
 
 void hkArrayUtil_reserve(HashSlot* slot, void* key, HashTable* table, int capacity, int mode);
 
-HashSlot* hkArrayBase_hkbAssetBundleStringData_reserve(HashTable* table, HashSlot* slot, void* key, int capacity)
+HashSlot* hkArrayBase_hkbAssetBundleStringData_reserve(HashTable* table, HashSlot* slot, void* alloc, int n)
 {
     const int count = table->count & 0x3FFFFFFF;
-    if (count < capacity)
+    if (count < n)
     {
         const int doubled = count * 2;
-        if (capacity < doubled)
-            capacity = doubled;
-        hkArrayUtil_reserve(slot, key, table, capacity, 0x18);
+        if (n < doubled)
+            n = doubled;
+        hkArrayUtil_reserve(slot, alloc, table, n, 0x18);
     }
     else
     {
@@ -1035,15 +1035,15 @@ struct LocalHashTable
 };
 void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
 
-LocalHashSlot* hkArrayBase_hkbHandIkTransforms_reserve(LocalHashTable* table, LocalHashSlot* slot, void* key, int capacity)
+LocalHashSlot* hkArrayBase_hkbHandIkTransforms_reserve(LocalHashTable* table, LocalHashSlot* slot, void* alloc, int n)
 {
     const int count = table->count & 0x3FFFFFFF;
-    if (count < capacity)
+    if (count < n)
     {
         const int doubled = count * 2;
-        if (capacity < doubled)
-            capacity = doubled;
-        hkArrayUtil_reserve((HashSlot*)slot, key, (HashTable*)table, capacity, 0xF0);
+        if (n < doubled)
+            n = doubled;
+        hkArrayUtil_reserve((HashSlot*)slot, alloc, (HashTable*)table, n, 0xF0);
     }
     else
     {
@@ -1096,10 +1096,10 @@ struct hkArrayStub {
     void *data; int size; int capacityAndFlags;
     hkResult hkArrayBase_hkbAssetBundle_reserveExactly(hkMemoryAllocator &allocator, int numElem);
 };
-hkResult hkArrayStub::hkArrayBase_hkbAssetBundle_reserveExactly(hkMemoryAllocator &allocator, int numElem)
+hkResult hkArrayStub::hkArrayBase_hkbAssetBundle_reserveExactly(hkMemoryAllocator &alloc, int n)
 {
-    if ((capacityAndFlags & 0x3fffffff) < numElem)
-        return hkArrayUtil::_reserve(allocator, this, numElem, 8);
+    if ((capacityAndFlags & 0x3fffffff) < n)
+        return hkArrayUtil::_reserve(alloc, this, n, 8);
     return hkResult(0);
 }
 }   // namespace ns_hkArrayBase_hkbAssetBundle_reserveExactly
@@ -1294,11 +1294,11 @@ public:
 void hkArrayUtil_reserveMore(hkMemoryAllocator& a, void* array, int sizeElem);   // hkArrayUtil::_reserveMore
 
 template <class T>
-void hkArray<T>::pushBack(const T& t)
+void hkArray<T>::pushBack(const T& e)
 {
     if (m_size == getCapacity())
         hkArrayUtil_reserveMore(ContainerAllocator(), this, sizeof(T));
-    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, t);
+    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, e);
     m_size++;
 }
 
@@ -1358,11 +1358,11 @@ public:
 void hkArrayUtil_reserveMore(hkMemoryAllocator& a, void* array, int sizeElem);   // hkArrayUtil::_reserveMore
 
 template <class T>
-void hkArray<T>::pushBack(const T& t)
+void hkArray<T>::pushBack(const T& e)
 {
     if (m_size == getCapacity())
         hkArrayUtil_reserveMore(ContainerAllocator(), this, sizeof(T));
-    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, t);
+    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, e);
     m_size++;
 }
 
@@ -1394,11 +1394,11 @@ public:
 
 // src: PC_PDB_2019 0x141a81f40
 template <>
-hkResult hkArray<Elem, LocalAlloc>::reserve(int n) {
+hkResult hkArray<Elem, LocalAlloc>::reserve(int size) {
     int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
+    if (cap < size) {
         int cap2 = 2 * cap;
-        int newCap = (n < cap2) ? cap2 : n;
+        int newCap = (size < cap2) ? cap2 : size;
         return hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
     }
     return hkResult(0);
@@ -1430,11 +1430,11 @@ public:
 
 // src: PC_PDB_2019 0x141a81fa0
 template <>
-hkResult hkArray<Elem, LocalAlloc>::reserve(int n) {
+hkResult hkArray<Elem, LocalAlloc>::reserve(int size) {
     int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
+    if (cap < size) {
         int cap2 = 2 * cap;
-        int newCap = (n < cap2) ? cap2 : n;
+        int newCap = (size < cap2) ? cap2 : size;
         return hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
     }
     return hkResult(0);
@@ -1466,11 +1466,11 @@ public:
 
 // src: PC_PDB_2019 0x141a82000
 template <>
-hkResult hkArray<Elem, LocalAlloc>::reserve(int n) {
+hkResult hkArray<Elem, LocalAlloc>::reserve(int size) {
     int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
+    if (cap < size) {
         int cap2 = 2 * cap;
-        int newCap = (n < cap2) ? cap2 : n;
+        int newCap = (size < cap2) ? cap2 : size;
         return hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
     }
     return hkResult(0);

@@ -116,9 +116,9 @@ struct LockingUserPool_141bb7540 : SmallBlockUserPoolBase
 };
 
 // The constructor: builds the base for 0x18-byte elements, installs this class's vtable and clears the lock.
-LockingUserPool_141bb7540* LockingUserPool_141bb7540::BSSmallBlockAllocatorUtil_TLockingUserPool_ctor_BSPointerAllocatorPageAllocator(void* a_owner, uint32_t a_flags)
+LockingUserPool_141bb7540* LockingUserPool_141bb7540::BSSmallBlockAllocatorUtil_TLockingUserPool_ctor_BSPointerAllocatorPageAllocator(void* apOwner, uint32_t aInitialReserve)
 {
-	BSSmallBlockAllocatorUtil_UserPoolBase_ctor(this, a_owner, 0x18, a_flags);
+	BSSmallBlockAllocatorUtil_UserPoolBase_ctor(this, apOwner, 0x18, aInitialReserve);
 	m_vtable = &BSSmallBlockAllocatorUtil_TLockingUserPool_vftable_BSPointerAllocatorPageAllocator;
 	m_lock = 0;
 	return this;
@@ -257,14 +257,14 @@ struct SpinGuard {
 };
 
 // src: reasoned name (adds the item under the queue's lock, to the active list when there is one)
-void AddQueuedItem(SpinGuardedQueue* queue, void* item)
+void AddQueuedItem(SpinGuardedQueue* queue, void* apPtr)
 {
     long* lock = &queue->lock;
     SpinGuard guard(lock);
     if (queue->activeList)
-        BSSmallBlockAllocatorUtil_UserPoolBase_BaseDeallocate(queue, item);
+        BSSmallBlockAllocatorUtil_UserPoolBase_BaseDeallocate(queue, apPtr);
     else
-        BSSmallBlockAllocatorUtil_ExternalAllocHelper_ExternalDealloc_BSPointerAllocatorPageAllocator(lock, item, queue->pending);
+        BSSmallBlockAllocatorUtil_ExternalAllocHelper_ExternalDealloc_BSPointerAllocatorPageAllocator(lock, apPtr, queue->pending);
 }
 }   // namespace ns_BSSmallBlockAllocatorUtil_TLockingUserPool_Deallocate_BSPointerAllocatorPageAllocator
 
@@ -293,23 +293,23 @@ Buffer* NiMalloc_uint64(uint32_t size);
 void* BSSmallBlockAllocatorUtil_Pool_AddPageExternal(void* object, void* buffer);
 int BSSmallBlockAllocatorUtil_Pool_AllocateFromPage(void* object, void* target);
 
-int BSSmallBlockAllocatorUtil_ExternalAllocHelper_ExternalAlloc_BSPointerAllocatorPageAllocator(Object* object, Object* source)
+int BSSmallBlockAllocatorUtil_ExternalAllocHelper_ExternalAlloc_BSPointerAllocatorPageAllocator(Object* object, Object* arPool)
 {
     Entry* target;
-    if (source->unknown010 != 0)
+    if (arPool->unknown010 != 0)
     {
-        target = source->unknown008;
+        target = arPool->unknown008;
         if (target == nullptr || target->unknown01a == 0)
-            target = source->unknown000;
+            target = arPool->unknown000;
     }
     else
     {
         Buffer* buffer = NiMalloc_uint64(0x2000);
         target = &buffer->unknown1fe0;
-        BSSmallBlockAllocatorUtil_Pool_AddPageExternal(source, target);
+        BSSmallBlockAllocatorUtil_Pool_AddPageExternal(arPool, target);
     }
     if (target)
-        return BSSmallBlockAllocatorUtil_Pool_AllocateFromPage(source, target);
+        return BSSmallBlockAllocatorUtil_Pool_AllocateFromPage(arPool, target);
     return 0;
 }
 }   // namespace ns_BSSmallBlockAllocatorUtil_ExternalAllocHelper_ExternalAlloc_BSPointerAllocatorPageAllocator

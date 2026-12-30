@@ -335,36 +335,36 @@ struct AllocationContext
     void Leave() { etMemContextS = previous; }
 };
 
-bool BGSImpactData::BGSImpactData_Load(TESFile* file) {
+bool BGSImpactData::BGSImpactData_Load(TESFile* apFile) {
     AllocationContext allocation;
-    uint32_t id = 0;
+    uint32_t uitempID = 0;
     allocation.Enter(98);
-    if (TESFile_GetTESForm(file) != 103) {
+    if (TESFile_GetTESForm(apFile) != 103) {
         allocation.Leave();
         return false;
     }
-    TESForm_LoadForm(this, file);
-    int32_t chunk = TESFile_GetTESChunk(file);
+    TESForm_LoadForm(this, apFile);
+    int32_t chunk = TESFile_GetTESChunk(apFile);
     typedef void (*ReadComponent)(BGSImpactData*, TESFile*);
     typedef void (*SetEditorID)(BGSImpactData*, const char*);
     typedef void* (*GetObjectTemplate)(BGSImpactData*);
     while (chunk) {
         switch (chunk) {
         case kVMAD:
-            TESForm_LoadVMData(this, file);
+            TESForm_LoadVMData(this, apFile);
             break;
         case kOBND:
-            reinterpret_cast<ReadComponent>(ObjectForm::dispatch[43])(this, file);
+            reinterpret_cast<ReadComponent>(ObjectForm::dispatch[43])(this, apFile);
             break;
         case kEDID: {
             AllocationContext context;
             context.Enter(98);
-            ScratchChunk text;
-            MemoryManager_AutoScrapBuffer_ctor_uint64(&text, file->chunkSize, 8);
-            char* name = static_cast<char*>(text.data);
-            TESFile_GetChunkData_uint(file, name, file->chunkSize);
+            ScratchChunk buffer;
+            MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, apFile->chunkSize, 8);
+            char* name = static_cast<char*>(buffer.data);
+            TESFile_GetChunkData_uint(apFile, name, apFile->chunkSize);
             reinterpret_cast<SetEditorID>(ObjectForm::dispatch[59])(this, name);
-            MemoryManager_AutoScrapBuffer_dtor(&text);
+            MemoryManager_AutoScrapBuffer_dtor(&buffer);
             context.Leave();
             break;
         }
@@ -373,81 +373,81 @@ bool BGSImpactData::BGSImpactData_Load(TESFile* file) {
         case kOBML: {
             void* objectTemplate = reinterpret_cast<GetObjectTemplate>(ObjectForm::dispatch[68])(this);
             if (objectTemplate)
-                BGSMod_Template_Items_Load(objectTemplate, file);
+                BGSMod_Template_Items_Load(objectTemplate, apFile);
             break;
         }
         case kSTCP:
-            TESForm_LoadSoundTagComponent(this, file);
+            TESForm_LoadSoundTagComponent(this, apFile);
             break;
         case kPTRN:
-            reinterpret_cast<ReadComponent>(ObjectForm::dispatch[45])(this, file);
+            reinterpret_cast<ReadComponent>(ObjectForm::dispatch[45])(this, apFile);
             break;
 
         case kDATA:
-            if (file->formVersion < 10) {
-                OldImpact old;
-                memset(&old, 0, offsetof(OldImpact, maxWidth));
-                memset(&old.maxWidth, 0, sizeof(old) - offsetof(OldImpact, maxWidth));
-                TESForm_LoadData(this, file, &old, sizeof(old));
+            if (apFile->formVersion < 10) {
+                OldImpact olddata;
+                memset(&olddata, 0, offsetof(OldImpact, maxWidth));
+                memset(&olddata.maxWidth, 0, sizeof(olddata) - offsetof(OldImpact, maxWidth));
+                TESForm_LoadData(this, apFile, &olddata, sizeof(olddata));
                 memset(&impact, 0, sizeof(impact));
-                impact.duration = old.duration;
-                impact.placementRadius = old.placementRadius;
-                impact.threshold = old.threshold;
-                impact.orientation = old.orientation;
-                impact.soundLevel = old.soundLevel;
-                decal.minWidth = old.minWidth;
-                decal.maxWidth = old.maxWidth;
-                decal.minHeight = old.minHeight;
-                decal.maxHeight = old.maxHeight;
-                decal.depth = old.depth;
-                decal.shininess = old.shininess;
-                decal.parallaxScale = old.parallaxScale;
-                decal.passes = old.passes;
-                decal.flags = old.flags;
-                decal.color = old.color;
+                impact.duration = olddata.duration;
+                impact.placementRadius = olddata.placementRadius;
+                impact.threshold = olddata.threshold;
+                impact.orientation = olddata.orientation;
+                impact.soundLevel = olddata.soundLevel;
+                decal.minWidth = olddata.minWidth;
+                decal.maxWidth = olddata.maxWidth;
+                decal.minHeight = olddata.minHeight;
+                decal.maxHeight = olddata.maxHeight;
+                decal.depth = olddata.depth;
+                decal.shininess = olddata.shininess;
+                decal.parallaxScale = olddata.parallaxScale;
+                decal.passes = olddata.passes;
+                decal.flags = olddata.flags;
+                decal.color = olddata.color;
             } else {
                 memset(&impact, 0, sizeof(impact));
-                TESForm_LoadData(this, file, &impact, sizeof(impact));
+                TESForm_LoadData(this, apFile, &impact, sizeof(impact));
             }
             break;
         case kMODL:
         case kMODT:
-            TESModel_LoadModelChunk(this, file);
+            TESModel_LoadModelChunk(this, apFile);
             break;
         case kDODT:
-            LoadDecalData(decal, file);
+            LoadDecalData(decal, apFile);
             break;
         case kFNAM:
-            TESFile_GetChunkData_uint(file, &MaxFootstepParticleDist, 4);
+            TESFile_GetChunkData_uint(apFile, &MaxFootstepParticleDist, 4);
             break;
         case kDNAM:
-            if (TESFile_GetChunkData_uint(file, &id, 4))
-                primaryTexture = id;
+            if (TESFile_GetChunkData_uint(apFile, &uitempID, 4))
+                primaryTexture = uitempID;
             break;
         case kENAM:
-            if (TESFile_GetChunkData_uint(file, &id, 4))
-                secondaryTexture = id;
+            if (TESFile_GetChunkData_uint(apFile, &uitempID, 4))
+                secondaryTexture = uitempID;
             break;
         case kSNAM:
-            if (TESFile_GetChunkData_uint(file, &id, 4))
-                sound = id;
+            if (TESFile_GetChunkData_uint(apFile, &uitempID, 4))
+                sound = uitempID;
             break;
         case kNAM1:
-            if (TESFile_GetChunkData_uint(file, &id, 4))
-                firstSound = id;
+            if (TESFile_GetChunkData_uint(apFile, &uitempID, 4))
+                firstSound = uitempID;
             break;
         case kNAM3:
-            if (TESFile_GetChunkData_uint(file, &id, 4))
-                weaponSound = id;
+            if (TESFile_GetChunkData_uint(apFile, &uitempID, 4))
+                weaponSound = uitempID;
             break;
         case kNAM2:
-            if (TESFile_GetChunkData_uint(file, &id, 4))
-                secondSound = id;
+            if (TESFile_GetChunkData_uint(apFile, &uitempID, 4))
+                secondSound = uitempID;
             break;
         }
-        if (!TESFile_NextChunk(file))
+        if (!TESFile_NextChunk(apFile))
             break;
-        chunk = TESFile_GetTESChunk(file);
+        chunk = TESFile_GetTESChunk(apFile);
     }
 
     allocation.Leave();
@@ -561,40 +561,40 @@ void BGSImpactData::InitItemImpl()
     if (IsInitialized())
         return;
 
-    uint32_t id = (uint32_t)(uintptr_t)textureSet;
-    if (id) {
-        TESForm_AddCompileIndex(&id, TESForm_GetFile(-1));
-        textureSet = dynamic_cast<BGSTextureSet*>(TESForm_GetFormByNumericID(id));
+    uint32_t uitemp = (uint32_t)(uintptr_t)textureSet;
+    if (uitemp) {
+        TESForm_AddCompileIndex(&uitemp, TESForm_GetFile(-1));
+        textureSet = dynamic_cast<BGSTextureSet*>(TESForm_GetFormByNumericID(uitemp));
     }
 
-    id = (uint32_t)(uintptr_t)secondaryTextureSet;
-    if (id) {
-        TESForm_AddCompileIndex(&id, TESForm_GetFile(-1));
-        secondaryTextureSet = dynamic_cast<BGSTextureSet*>(TESForm_GetFormByNumericID(id));
+    uitemp = (uint32_t)(uintptr_t)secondaryTextureSet;
+    if (uitemp) {
+        TESForm_AddCompileIndex(&uitemp, TESForm_GetFile(-1));
+        secondaryTextureSet = dynamic_cast<BGSTextureSet*>(TESForm_GetFormByNumericID(uitemp));
     }
 
-    id = (uint32_t)(uintptr_t)sound1;
-    if (id) {
-        TESForm_AddCompileIndex(&id, TESForm_GetFile(-1));
-        sound1 = BGSAudio_GetSoundDescriptor_uint(id);
+    uitemp = (uint32_t)(uintptr_t)sound1;
+    if (uitemp) {
+        TESForm_AddCompileIndex(&uitemp, TESForm_GetFile(-1));
+        sound1 = BGSAudio_GetSoundDescriptor_uint(uitemp);
     }
 
-    id = (uint32_t)(uintptr_t)sound2;
-    if (id) {
-        TESForm_AddCompileIndex(&id, TESForm_GetFile(-1));
-        sound2 = BGSAudio_GetSoundDescriptor_uint(id);
+    uitemp = (uint32_t)(uintptr_t)sound2;
+    if (uitemp) {
+        TESForm_AddCompileIndex(&uitemp, TESForm_GetFile(-1));
+        sound2 = BGSAudio_GetSoundDescriptor_uint(uitemp);
     }
 
-    id = (uint32_t)(uintptr_t)explosion;
-    if (id) {
-        TESForm_AddCompileIndex(&id, TESForm_GetFile(-1));
-        explosion = dynamic_cast<BGSExplosion*>(TESForm_GetFormByNumericID(id));
+    uitemp = (uint32_t)(uintptr_t)explosion;
+    if (uitemp) {
+        TESForm_AddCompileIndex(&uitemp, TESForm_GetFile(-1));
+        explosion = dynamic_cast<BGSExplosion*>(TESForm_GetFormByNumericID(uitemp));
     }
 
-    id = (uint32_t)(uintptr_t)hazard;
-    if (id) {
-        TESForm_AddCompileIndex(&id, TESForm_GetFile(-1));
-        hazard = dynamic_cast<BGSHazard*>(TESForm_GetFormByNumericID(id));
+    uitemp = (uint32_t)(uintptr_t)hazard;
+    if (uitemp) {
+        TESForm_AddCompileIndex(&uitemp, TESForm_GetFile(-1));
+        hazard = dynamic_cast<BGSHazard*>(TESForm_GetFormByNumericID(uitemp));
     }
 
     if (flags & 1) {
@@ -834,15 +834,15 @@ extern TESFile* TESForm_GetFile(TESForm* owner, int index);
 extern void TESForm_AddCompileIndex(uint32_t& id, TESFile* file);
 extern TESForm* TESForm_GetFormByNumericID(uint32_t id);
 
-bool TESForm_InitItemTT_BGSHazard_TESForm_DefaultFormIDResolver_BGSHazard(FormReference<BGSHazard>& reference, uint32_t& id, TESForm* owner)
+bool TESForm_InitItemTT_BGSHazard_TESForm_DefaultFormIDResolver_BGSHazard(FormReference<BGSHazard>& apData, uint32_t& auiID, TESForm* apOwner)
 {
     bool resolved = true;
-    id = reference.id;
-    if (id && owner) {
-        TESForm_AddCompileIndex(id, TESForm_GetFile(owner, -1));
-        TESForm* form = TESForm_GetFormByNumericID(id);
-        reference.form = dynamic_cast<BGSHazard*>(form);
-        resolved = reference.form != 0;
+    auiID = apData.id;
+    if (auiID && apOwner) {
+        TESForm_AddCompileIndex(auiID, TESForm_GetFile(apOwner, -1));
+        TESForm* form = TESForm_GetFormByNumericID(auiID);
+        apData.form = dynamic_cast<BGSHazard*>(form);
+        resolved = apData.form != 0;
     }
     return resolved;
 }
@@ -910,9 +910,9 @@ struct Context;
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 
 // Looks the form id up and returns it only if it is a BGSHazard.
-BGSHazard* TESForm_DefaultFormIDResolver_BGSHazard_operator_call(Context* context, const uint32_t* formID)
+BGSHazard* TESForm_DefaultFormIDResolver_BGSHazard_operator_call(Context* context, const uint32_t* auiID)
 {
-    return dynamic_cast<BGSHazard*>(TESForm_GetFormByNumericID(*formID));
+    return dynamic_cast<BGSHazard*>(TESForm_GetFormByNumericID(*auiID));
 }
 }   // namespace ns_TESForm_DefaultFormIDResolver_BGSHazard_operator_call
 
@@ -1261,8 +1261,8 @@ struct BGSImpactData {
     void SetDecalTextureSet(BGSTextureSet* value);
 };
 
-void BGSImpactData::SetDecalTextureSet(BGSTextureSet* value) {
-    pDecalTextureSet = value;
+void BGSImpactData::SetDecalTextureSet(BGSTextureSet* apSet) {
+    pDecalTextureSet = apSet;
 }
 }   // namespace ns_BGSImpactData_SetDecalTextureSet
 
@@ -1275,7 +1275,7 @@ struct BGSImpactData {
     void SetExplosion(BGSExplosion* v);
 };
 
-void BGSImpactData::SetExplosion(BGSExplosion* v) { pExplosion = v; }
+void BGSImpactData::SetExplosion(BGSExplosion* apExplosion) { pExplosion = apExplosion; }
 }   // namespace ns_BGSImpactData_SetExplosion
 
 // @f4 0x1404ac6c0
@@ -1287,7 +1287,7 @@ struct BGSImpactData {
     void SetHazard(BGSHazard* v);
 };
 
-void BGSImpactData::SetHazard(BGSHazard* v) { pHazard = v; }
+void BGSImpactData::SetHazard(BGSHazard* apHazard) { pHazard = apHazard; }
 }   // namespace ns_BGSImpactData_SetHazard
 
 // @f4 0x1404ac6d0
@@ -1312,8 +1312,8 @@ struct BGSImpactData {
     void SetSecondaryDecalTextureSet(BGSTextureSet* value);
 };
 
-void BGSImpactData::SetSecondaryDecalTextureSet(BGSTextureSet* value) {
-    pDecalTextureSet2 = value;
+void BGSImpactData::SetSecondaryDecalTextureSet(BGSTextureSet* apSet) {
+    pDecalTextureSet2 = apSet;
 }
 }   // namespace ns_BGSImpactData_SetSecondaryDecalTextureSet
 
@@ -1351,7 +1351,7 @@ struct BGSImpactData {
     void SetSound2(BGSSoundDescriptorForm* v);
 };
 
-void BGSImpactData::SetSound2(BGSSoundDescriptorForm* v) { pSound2 = v; }
+void BGSImpactData::SetSound2(BGSSoundDescriptorForm* apSound) { pSound2 = apSound; }
 }   // namespace ns_BGSImpactData_SetSound2
 
 // @f4 0x1429cfd70

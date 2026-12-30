@@ -119,9 +119,9 @@ public:
 
 uint64_t getVtablehclSimClothData()
 {
-    hclSimClothData data;
-    hkStringPtr_ctor_hkFinishLoadedObjectFlag(data.unknown030, 0);
-    return *(uint64_t*)&data;
+    hclSimClothData u;
+    hkStringPtr_ctor_hkFinishLoadedObjectFlag(u.unknown030, 0);
+    return *(uint64_t*)&u;
 }
 }   // namespace ns_getVtablehclSimClothData
 
@@ -435,10 +435,10 @@ struct Array {
     void hkArrayBase_hclConstraintSet_clearAndDeallocate(hkMemoryAllocator& allocator);
 };
 // src: New Vegas Havok array clear/deallocate reference; concrete original type unknown.
-void Array::hkArrayBase_hclConstraintSet_clearAndDeallocate(hkMemoryAllocator& allocator) {
+void Array::hkArrayBase_hclConstraintSet_clearAndDeallocate(hkMemoryAllocator& alloc) {
     count = 0;
     if ((capacity & 0x80000000) == 0)
-        allocator.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(Element));
+        alloc.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(Element));
     data = 0;
     capacity = 0x80000000;
 }
@@ -464,11 +464,11 @@ struct Array
     void hkArrayBase_hclSimClothPose_clearAndDeallocate(hkMemoryAllocator& allocator);
 };
 // src: New Vegas Havok array clear and deallocate reference.
-void Array::hkArrayBase_hclSimClothPose_clearAndDeallocate(hkMemoryAllocator& allocator)
+void Array::hkArrayBase_hclSimClothPose_clearAndDeallocate(hkMemoryAllocator& alloc)
 {
     count = 0;
     if ((capacity & 0x80000000) == 0)
-        allocator.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(Element));
+        alloc.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(Element));
     data = 0;
     capacity = 0x80000000;
 }
@@ -491,10 +491,10 @@ struct Array {
     void hkArrayBase_hclSimClothData_CollidablePinchingData_clearAndDeallocate(hkMemoryAllocator& allocator);
 };
 // src: New Vegas Havok array clear/deallocate reference; concrete original type unknown.
-void Array::hkArrayBase_hclSimClothData_CollidablePinchingData_clearAndDeallocate(hkMemoryAllocator& allocator) {
+void Array::hkArrayBase_hclSimClothData_CollidablePinchingData_clearAndDeallocate(hkMemoryAllocator& alloc) {
     count = 0;
     if ((capacity & 0x80000000) == 0)
-        allocator.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(Element));
+        alloc.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(Element));
     data = 0;
     capacity = 0x80000000;
 }

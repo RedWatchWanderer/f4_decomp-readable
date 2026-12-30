@@ -96,10 +96,10 @@ void __cdecl hkVersionUtil::recomputeClassMemberOffsets(hkClass*const* classes, 
 {
 	hkClass::updateMetadataInplace(const_cast<hkClass**>(classes), classVersion);
 	hkStructureLayout layout;
-	hkPointerMap<const hkClass*, int> done;
+	hkPointerMap<const hkClass*, int> classesDone;
 	for (int i = 0; classes[i] != 0; ++i)
 	{
-		layout.computeMemberOffsetsInplace(*classes[i], done);
+		layout.computeMemberOffsetsInplace(*classes[i], classesDone);
 	}
 }
 }   // namespace ns_hkVersionUtil_recomputeClassMemberOffsets

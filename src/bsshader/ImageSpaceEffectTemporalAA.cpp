@@ -150,8 +150,8 @@ void ImageSpaceEffectTemporalAA::Render(BSTriShape* apGeometry, ImageSpaceEffect
     ImageSpaceEffect* shader = kEffects.m_pBase[uiPass];
 
     // Under SLI, tell the driver the depth target is rendered this frame.
-    NVDX_ObjectHandle hDepth = nullptr;
-    ID3D11Resource* pDepthResource = nullptr;
+    NVDX_ObjectHandle nvHandle = nullptr;
+    ID3D11Resource* pTAATexture = nullptr;
     if (BSGraphics_gRenderer_Data_bNVAPIEnabled) {
         NV_GET_CURRENT_SLI_STATE sliState;
         sliState.version = 0x1001c;
@@ -159,17 +159,17 @@ void ImageSpaceEffectTemporalAA::Render(BSTriShape* apGeometry, ImageSpaceEffect
         if (sliState.numAFRGroups > 1) {
             const uint32_t uiTarget = ImageSpaceTexture_GetRenderTarget(kTextures.GetAt(*kEffectInputs.GetAt(uiPass)));
             const uint32_t uiPlatform = BSGraphics_RenderTargetManager_GetPlatformTargetFromRenderTarget(&BSGraphics_gRenderTargetManager, uiTarget);
-            BSGraphics_gRenderer_Data_pRenderTargetsA_0_pRTView[uiPlatform].pView->GetResource(&pDepthResource);
-            NvAPI_D3D_GetObjectHandleForResource(BSGraphics_gRenderer_Data_pDevice, pDepthResource, &hDepth);
-            NvAPI_D3D_BeginResourceRendering(BSGraphics_gRenderer_Data_pDevice, hDepth, 1);
+            BSGraphics_gRenderer_Data_pRenderTargetsA_0_pRTView[uiPlatform].pView->GetResource(&pTAATexture);
+            NvAPI_D3D_GetObjectHandleForResource(BSGraphics_gRenderer_Data_pDevice, pTAATexture, &nvHandle);
+            NvAPI_D3D_BeginResourceRendering(BSGraphics_gRenderer_Data_pDevice, nvHandle, 1);
         }
     }
 
     shader->Render(apGeometry, param);
 
-    if (hDepth) {
-        NvAPI_D3D_EndResourceRendering(BSGraphics_gRenderer_Data_pDevice, hDepth, 0);
-        pDepthResource->Release();
+    if (nvHandle) {
+        NvAPI_D3D_EndResourceRendering(BSGraphics_gRenderer_Data_pDevice, nvHandle, 0);
+        pTAATexture->Release();
     }
 
     RestoreShaderParam(param);

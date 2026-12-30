@@ -15,9 +15,9 @@ public: virtual void BlendInto(const TESRegionData*,unsigned);
 };
 extern float real_3ba3d70a;
 // src: PC_PDB_2019 0x14028e8a0
-void TESRegionDataMap::BlendInto(const TESRegionData* data,unsigned totalBlending) {
-    if (!data || data->GetType()!=4 || !totalBlending || data->bIgnore) return;
-    const TESRegionDataMap& src=*static_cast<const TESRegionDataMap*>(data);
+void TESRegionDataMap::BlendInto(const TESRegionData* apRegionData,unsigned aiTotalBlending) {
+    if (!apRegionData || apRegionData->GetType()!=4 || !aiTotalBlending || apRegionData->bIgnore) return;
+    const TESRegionDataMap& src=*static_cast<const TESRegionDataMap*>(apRegionData);
     if(bIgnore) { bOverride=src.bOverride; SetPriority(src.cPriority); MapName=src.MapName; return; }
     if(bOverride) {
         if(src.bOverride && src.cPriority>cPriority) { bOverride=src.bOverride; SetPriority(src.cPriority); MapName=src.MapName; }

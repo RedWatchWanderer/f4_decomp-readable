@@ -55,10 +55,10 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* TESContainer_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
+PairB220* TESContainer_lambda_3763db3e_ctor(PairB220* self, void* _ArHandle, void* _Pres)
 {
-    self->first = first;
-    self->second = second;
+    self->first = _ArHandle;
+    self->second = _Pres;
     return self;
 }
 }   // namespace ns_TESContainer_lambda_3763db3e_ctor
@@ -90,9 +90,9 @@ bool HolderStub::TESContainer_lambda_3763db3e_operator_call(void **item)
 // @f4 0x14014e200
 namespace ns_TESContainer_lambda_3917b636_ctor {
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* TESContainer_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* TESContainer_lambda_3917b636_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 }   // namespace ns_TESContainer_lambda_3917b636_ctor
@@ -104,10 +104,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool TESContainer_lambda_3917b636_operator_call(const uint32_t& key, void* const& item)
+bool TESContainer_lambda_3917b636_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -120,10 +120,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool TESContainer_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool TESContainer_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -227,17 +227,17 @@ struct ContainerObject
 unsigned char ContainerItemExtra_IsDefault(unsigned __int64);
 unsigned char ContainerItemExtra_Compare(unsigned __int64, unsigned __int64);
 
-unsigned char ContainerObject::Compare(Arg1* apArg1)
+unsigned char ContainerObject::Compare(Arg1* apCompare)
 {
-	if (!apArg1)
+	if (!apCompare)
 	{
 	return 1;
 	}
-	if (i_count != apArg1->u0)
+	if (i_count != apCompare->u0)
 	{
 	return 1;
 	}
-	if (pObj != apArg1->u8)
+	if (pObj != apCompare->u8)
 	{
 	return 1;
 	}
@@ -247,7 +247,7 @@ unsigned char ContainerObject::Compare(Arg1* apArg1)
 	unsigned char r0 = ContainerItemExtra_IsDefault(u102);
 	if (!(unsigned char)r0)
 	{
-	if (!apArg1->u10)
+	if (!apCompare->u10)
 	{
 	return 1;
 	}
@@ -255,7 +255,7 @@ unsigned char ContainerObject::Compare(Arg1* apArg1)
 	}
 	if (!pItemExtra)
 	{
-	unsigned __int64 u103 = apArg1->u10;
+	unsigned __int64 u103 = apCompare->u10;
 	if (u103)
 	{
 	unsigned char r1 = ContainerItemExtra_IsDefault(u103);
@@ -268,7 +268,7 @@ unsigned char ContainerObject::Compare(Arg1* apArg1)
 	unsigned __int64 u104 = pItemExtra;
 	if (u104)
 	{
-	unsigned __int64 u105 = apArg1->u10;
+	unsigned __int64 u105 = apCompare->u10;
 	if (u105)
 	{
 	unsigned char compare = ContainerItemExtra_Compare(u104, u105);
@@ -522,12 +522,12 @@ struct TESContainer
     bool HasObject(TESObject* target);
 };
 
-bool TESContainer::HasObject(TESObject* target)
+bool TESContainer::HasObject(TESObject* apObj)
 {
-    if (target != 0)
+    if (apObj != 0)
     {
         uint32_t count = uiNumContainerObjects;
-        uint32_t wanted = target->iFormID;
+        uint32_t wanted = apObj->iFormID;
         bool found = false;
         for (uint32_t index = 0; index < count; ++index)
         {
@@ -563,7 +563,7 @@ struct DataWithKey {
     uint32_t key;
 };
 
-bool TESContainer::HasObject(uint32_t key)
+bool TESContainer::HasObject(uint32_t aiFormID)
 {
     bool found = false;
     uint32_t i = 0;
@@ -571,7 +571,7 @@ bool TESContainer::HasObject(uint32_t key)
         do {
             KeyedEntry* entry = (KeyedEntry*)pContainerObjectsA[i];
             DataWithKey* data = (DataWithKey*)entry->data;
-            if (data->key == key) {
+            if (data->key == aiFormID) {
                 found = true;
                 i = uiNumContainerObjects;
             }
@@ -638,7 +638,7 @@ struct TESContainer
     int32_t TESContainer_GetObjectCount(const ItemForm* form) const;
 };
 
-int32_t TESContainer::TESContainer_GetObjectCount(const ItemForm* form) const
+int32_t TESContainer::TESContainer_GetObjectCount(const ItemForm* apObject) const
 {
     const uint32_t size = count;
     int32_t total = 0;
@@ -649,7 +649,7 @@ int32_t TESContainer::TESContainer_GetObjectCount(const ItemForm* form) const
         do
         {
             const ContainerObject* item = *entry;
-            if (item && item->pObj == form)
+            if (item && item->pObj == apObject)
             {
                 total += item->count;
             }
@@ -682,13 +682,13 @@ struct TESContainer
 };
 
 // Orders two inventory entries: armour, then weapons and ammunition, then the rest by form type.
-int8_t TESContainer::TESContainer_Compare(ContainerObject* a, ContainerObject* b) const
+int8_t TESContainer::TESContainer_Compare(ContainerObject* obj1, ContainerObject* obj2) const
 {
-    if (!a || !b)
+    if (!obj1 || !obj2)
         return 0;
     int8_t result = 1;
-    uint8_t firstType = a->pObj->formType;
-    uint8_t secondType = b->pObj->formType;
+    uint8_t firstType = obj1->pObj->formType;
+    uint8_t secondType = obj2->pObj->formType;
     switch (firstType)
     {
     default:
@@ -706,8 +706,8 @@ int8_t TESContainer::TESContainer_Compare(ContainerObject* a, ContainerObject* b
         {
         case 0x2b:
             {
-                int firstPriority = a->pObj->sortPriority;
-                int secondPriority = b->pObj->sortPriority;
+                int firstPriority = obj1->pObj->sortPriority;
+                int secondPriority = obj2->pObj->sortPriority;
                 if (secondPriority > firstPriority)
                     result = -1;
                 else if (secondPriority == firstPriority)
@@ -728,9 +728,9 @@ int8_t TESContainer::TESContainer_Compare(ContainerObject* a, ContainerObject* b
 namespace ns_TESContainer_ContainerCanHoldType {
 // True for the value kinds 26, 29, 30, 33, 34, 35, 43, 44, 47, 48, 50, 54, 56 and 143. Real name and enum unknown.
 
-bool TESContainer_ContainerCanHoldType(int32_t kind)
+bool TESContainer_ContainerCanHoldType(int32_t aType)
 {
-    switch (kind) {
+    switch (aType) {
     case 26:
     case 29:
     case 30:
@@ -856,18 +856,18 @@ public:
 };
 
 // src: PC_PDB_2019 0x14014f2a0
-bool TESContainer::ContainerCanHoldForm(const TESForm* form)
+bool TESContainer::ContainerCanHoldForm(const TESForm* apForm)
 {
     bool canHold = false;
-    if (form) {
-        if (const TESObjectREFR* reference = form->AsReference())
+    if (apForm) {
+        if (const TESObjectREFR* reference = apForm->AsReference())
             canHold = ContainerCanHoldForm(reference->data.objectReference);
-        else if (form->GetFormType() == kLIGH)
-            canHold = (static_cast<const TESObjectLIGH*>(form)->data.flags & OBJ_LIGH::kCanCarry) != 0;
-        else if (form->GetFormType() == kPROJ)
-            canHold = (static_cast<const BGSProjectile*>(form)->Data.flags & BGSProjectileData::kCanBePickedUp) != 0;
+        else if (apForm->GetFormType() == kLIGH)
+            canHold = (static_cast<const TESObjectLIGH*>(apForm)->data.flags & OBJ_LIGH::kCanCarry) != 0;
+        else if (apForm->GetFormType() == kPROJ)
+            canHold = (static_cast<const BGSProjectile*>(apForm)->Data.flags & BGSProjectileData::kCanBePickedUp) != 0;
         else
-            canHold = ContainerCanHoldType(form->GetFormType());
+            canHold = ContainerCanHoldType(apForm->GetFormType());
     }
     return canHold;
 }
@@ -947,10 +947,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool TESContainer_lambda_3be4ff46_operator_call(const uint32_t& key, void* const& item)
+bool TESContainer_lambda_3be4ff46_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -963,10 +963,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool TESContainer_lambda_de910118_operator_call(const uint32_t& key, void* const& item)
+bool TESContainer_lambda_de910118_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -979,9 +979,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager (the first argument is not used); always returns true.
-bool TESContainer_lambda_84d1e04d_operator_call(void* context, void* const& item)
+bool TESContainer_lambda_84d1e04d_operator_call(void* context, void* const& aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_TESContainer_lambda_84d1e04d_operator_call
@@ -993,9 +993,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool TESContainer_lambda_84d1e04d_helper_func_cdecl(void* const& item)
+bool TESContainer_lambda_84d1e04d_helper_func_cdecl(void* const& aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_TESContainer_lambda_84d1e04d_helper_func_cdecl
@@ -1007,10 +1007,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool TESContainer_lambda_dd1f5248_operator_call(void* context, ManagedObject* const& object)
+bool TESContainer_lambda_dd1f5248_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1027,10 +1027,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool TESContainer_lambda_dd1f5248_helper_func_cdecl(ManagedObject* const& object)
+bool TESContainer_lambda_dd1f5248_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1190,8 +1190,8 @@ unsigned int TESContainer_GetFormComponentType(const TESContainer*)
 // @f4 0x14014f9f0
 namespace ns_BGSProjectile_IsFlagSet {
 // src: REASONED tests whether any selected bits of the field are set.
-bool DwordAtC0HasMaskBits(const uint32_t* fields, uint32_t mask) {
-    return (fields[48] & mask) != 0;
+bool DwordAtC0HasMaskBits(const uint32_t* fields, uint32_t aeFlag) {
+    return (fields[48] & aeFlag) != 0;
 }
 }   // namespace ns_BGSProjectile_IsFlagSet
 

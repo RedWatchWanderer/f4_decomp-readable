@@ -352,24 +352,24 @@ void SetupMSTarget_NiAVObject_BSTArray(void*, BSTPointerArray2*, void*);
 void BSTArrayBase_dtor(BSTArrayBase*);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator*);
 
-void BSMagicShaderParticles::Update3D(void* target)
+void BSMagicShaderParticles::Update3D(void* arNode)
 {
-    BSTPointerArray2 arr;
-    BSTArrayHeapAllocator_ctor(&arr);
-    BSTArrayBase_ctor(&arr);
+    BSTPointerArray2 emitters;
+    BSTArrayHeapAllocator_ctor(&emitters);
+    BSTArrayBase_ctor(&emitters);
     Context ctx;
     ctx.owner = this;
-    ctx.arr = &arr;
-    ctx.target = target;
+    ctx.arr = &emitters;
+    ctx.target = arNode;
     BSVisit_TraverseScenegraphAVObjects_lambda_dd558914(spParticlesRoot, &ctx);
-    SetupMSTarget_NiAVObject_BSTArray(target, &arr, pFilter);
-    if (arr.data != 0)
+    SetupMSTarget_NiAVObject_BSTArray(arNode, &emitters, pFilter);
+    if (emitters.data != 0)
     {
-        arr.Deallocate();
-        arr.size = 0;
+        emitters.Deallocate();
+        emitters.size = 0;
     }
-    BSTArrayBase_dtor(&arr);
-    BSTArrayHeapAllocator_dtor(&arr);
+    BSTArrayBase_dtor(&emitters);
+    BSTArrayHeapAllocator_dtor(&emitters);
 }
 }   // namespace ns_BSMagicShaderParticles_Update3D
 
@@ -642,16 +642,16 @@ BuiltGeometry* TriShape::CreatePositionData()
         TriShapeDataAccess* lock = BSGraphics_Utility_GetTriShapeDataAccess(true);
         char* vertexData = lock->pData;
         char* indexData = lock->pQuery ? vertexData + lock->uiVBSize : lock->pIndices;
-        VertexDescInfo offsets;
-        offsets.VertexSize = (uint32_t)((vertexDesc << 2) & 0x3C);
-        offsets.PositionOffset = (uint32_t)((vertexDesc >> 2) & 0x3C);
-        offsets.NormalOffset = (uint32_t)((vertexDesc >> 14) & 0x3C);
+        VertexDescInfo vertexDescInfo;
+        vertexDescInfo.VertexSize = (uint32_t)((vertexDesc << 2) & 0x3C);
+        vertexDescInfo.PositionOffset = (uint32_t)((vertexDesc >> 2) & 0x3C);
+        vertexDescInfo.NormalOffset = (uint32_t)((vertexDesc >> 14) & 0x3C);
         bool skinned = skinInstance != 0;
         if (skinned)
         {
-            offsets.SkinDataOffset = (uint32_t)((vertexDesc >> 26) & 0x3C);
+            vertexDescInfo.SkinDataOffset = (uint32_t)((vertexDesc >> 26) & 0x3C);
         }
-        BuiltGeometry* geometry = BSPositionData_CreateFromVertexIndexData(vertexData, indexData, vertices, indexCount, &offsets, skinned);
+        BuiltGeometry* geometry = BSPositionData_CreateFromVertexIndexData(vertexData, indexData, vertices, indexCount, &vertexDescInfo, skinned);
         BSGraphics_Renderer_ReleaseTriShapeDataAccess(&BSGraphics_gRenderer, lock);
         return geometry;
     }
@@ -1268,9 +1268,9 @@ struct NiPSysMeshEmitter : NiPSysModifier {
 };
 
 // src: reasoned name (release mesh attachments used by particle emitters)
-int ReleaseParticleMeshAttachments(void*, NiObject* object)
+int ReleaseParticleMeshAttachments(void*, NiObject* apObj)
 {
-    NiParticleSystem* system = object->AsParticleSystem();
+    NiParticleSystem* system = apObj->AsParticleSystem();
     if (system) {
         ParticleModifierEntry* position = system->modifiers;
         while (position) {
@@ -1315,11 +1315,11 @@ struct Obj {
     uint32_t unk194;
 };
 
-extern "C" void* BSMagicShaderParticles_lambda_6d1d8229_operator_call(Obj* self, Obj* obj)
+extern "C" void* BSMagicShaderParticles_lambda_6d1d8229_operator_call(Obj* self, Obj* apObj)
 {
-    void* p = obj->vtable->GetSomething(obj);
+    void* p = apObj->vtable->GetSomething(apObj);
     if (p != nullptr) {
-        Obj* q = static_cast<Obj*>(obj->vtable->GetSomething(obj));
+        Obj* q = static_cast<Obj*>(apObj->vtable->GetSomething(apObj));
         q->unk194 = 0;
     }
     return nullptr;
@@ -1337,11 +1337,11 @@ struct NiAVObject {
     Vtbl* vtable;
 };
 
-extern "C" void* BSMagicShaderParticles_lambda_6d1d8229_helper_func_cdecl(NiAVObject* self)
+extern "C" void* BSMagicShaderParticles_lambda_6d1d8229_helper_func_cdecl(NiAVObject* apObj)
 {
-    void* p = self->vtable->fn90(self);
+    void* p = apObj->vtable->fn90(apObj);
     if (p != nullptr) {
-        void* q = self->vtable->fn90(self);
+        void* q = apObj->vtable->fn90(apObj);
         *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(q) + 0x194) = 0;
     }
     return nullptr;
@@ -1355,10 +1355,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BSMagicShaderParticles_lambda_4c62fc73_operator_call(const uint32_t& key, void* const& item)
+bool BSMagicShaderParticles_lambda_4c62fc73_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -1371,10 +1371,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BSMagicShaderParticles_lambda_58675fe6_operator_call(const uint32_t& key, void* const& item)
+bool BSMagicShaderParticles_lambda_58675fe6_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -1387,10 +1387,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BSMagicShaderParticles_lambda_4b51aa59_operator_call(void* context, ManagedObject* const& object)
+bool BSMagicShaderParticles_lambda_4b51aa59_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1407,10 +1407,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BSMagicShaderParticles_lambda_4b51aa59_helper_func_cdecl(ManagedObject* const& object)
+bool BSMagicShaderParticles_lambda_4b51aa59_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1425,9 +1425,9 @@ namespace ns_BSMagicShaderParticles_lambda_d5971bbc_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool BSMagicShaderParticles_lambda_d5971bbc_operator_call(void*, void* entry)
+bool BSMagicShaderParticles_lambda_d5971bbc_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BSMagicShaderParticles_lambda_d5971bbc_operator_call
@@ -1439,9 +1439,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool BSMagicShaderParticles_lambda_d5971bbc_helper_func_cdecl(void* const& item)
+bool BSMagicShaderParticles_lambda_d5971bbc_helper_func_cdecl(void* const& aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BSMagicShaderParticles_lambda_d5971bbc_helper_func_cdecl
@@ -1523,12 +1523,12 @@ struct RefArray {
 };
 
 // Appends a reference-counted pointer to an array, taking a reference, and returns its index.
-unsigned int BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_Add_NiExtraData(RefArray* array, NiExtraData* item)
+unsigned int BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_Add_NiExtraData(RefArray* array, NiExtraData* aP0)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     unsigned int index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xFFFFFFFF) {
-        new (&static_cast<RefPointer*>(array->allocator.data)[index]) RefPointer(item);
+        new (&static_cast<RefPointer*>(array->allocator.data)[index]) RefPointer(aP0);
     }
     return index;
 }
@@ -1588,7 +1588,7 @@ struct Handler {
 
 // Lazily initializes the sub-map under a TLS memory context and dispatches to it.
 // src: PC_PDB_2019 0x1401cd600
-void Handler::Dispatch(void* a2, void* a3) {
+void Handler::Dispatch(void* arKey, void* arFunc) {
     AutoTag tag(0x3c);
     if (!subMap) {
         void* mem = MemoryManager_Allocate(GetMemMgr(), sizeof(SubMap), 0, false);
@@ -1601,7 +1601,7 @@ void Handler::Dispatch(void* a2, void* a3) {
             MemoryManager_Deallocate(GetMemMgr(), created, false);
         }
     }
-    NiExtraDataContainer_GetOrCreate_lambda_13df97d2(subMap, a2, a3);
+    NiExtraDataContainer_GetOrCreate_lambda_13df97d2(subMap, arKey, arFunc);
 }
 }   // namespace ns_NiObjectNET_GetOrCreateExtraData_lambda_13df97d2
 
@@ -1612,16 +1612,16 @@ struct TraversalVisitor;
 int BSMagicShaderParticles_lambda_4d73cf71_operator_call(TraversalVisitor* visitor, TraversalNode* node);
 
 // Visit a node, then its children in order, stopping early on a result of 1; a result of 2 skips the node.
-int BSVisit_TraverseScenegraphAVObjects_lambda_4d73cf71(TraversalNode* node, TraversalVisitor* visitor)
+int BSVisit_TraverseScenegraphAVObjects_lambda_4d73cf71(TraversalNode* apAVObject, TraversalVisitor* visitor)
 {
     unsigned int index = 0;
     int result = 0;
-    if (node) {
-        result = BSMagicShaderParticles_lambda_4d73cf71_operator_call(visitor, node);
+    if (apAVObject) {
+        result = BSMagicShaderParticles_lambda_4d73cf71_operator_call(visitor, apAVObject);
         if (result == 2) {
             result = 0;
         } else {
-            TraversalChildren* group = node->GetChildren();
+            TraversalChildren* group = apAVObject->GetChildren();
             if (group) {
                 unsigned int count = group->childCount;
                 for (; index < count && result != 1; ++index) {
@@ -1689,15 +1689,15 @@ public:
 };
 
 // Resets the counter on every object under object; stops once a call returns 1.
-int BSVisit_TraverseScenegraphAVObjects_lambda_6d1d8229(NiAVObject* object, VisitContext* context)
+int BSVisit_TraverseScenegraphAVObjects_lambda_6d1d8229(NiAVObject* apAVObject, VisitContext* visitor)
 {
     int result = 0;
-    if (object)
+    if (apAVObject)
     {
-        if (object->GetExtra())
-            object->GetExtra()->counter = 0;
+        if (apAVObject->GetExtra())
+            apAVObject->GetExtra()->counter = 0;
 
-        NiNode* node = object->AsNode();
+        NiNode* node = apAVObject->AsNode();
         if (node)
         {
             unsigned int count = node->children.firstFree;
@@ -1706,7 +1706,7 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_6d1d8229(NiAVObject* object, Visi
                 if (result == 1)
                     break;
                 NiAVObject* child = node->children.entries[i];
-                result = BSVisit_TraverseScenegraphAVObjects_lambda_6d1d8229(child, context);
+                result = BSVisit_TraverseScenegraphAVObjects_lambda_6d1d8229(child, visitor);
             }
         }
     }
@@ -1721,16 +1721,16 @@ struct TraversalVisitor;
 int BSMagicShaderParticles_lambda_dd558914_operator_call(TraversalVisitor* visitor, TraversalNode* node);
 
 // Visit a node, then its children in order, stopping early on a result of 1; a result of 2 skips the node.
-int BSVisit_TraverseScenegraphAVObjects_lambda_dd558914(TraversalNode* node, TraversalVisitor* visitor)
+int BSVisit_TraverseScenegraphAVObjects_lambda_dd558914(TraversalNode* apAVObject, TraversalVisitor* visitor)
 {
     unsigned int index = 0;
     int result = 0;
-    if (node) {
-        result = BSMagicShaderParticles_lambda_dd558914_operator_call(visitor, node);
+    if (apAVObject) {
+        result = BSMagicShaderParticles_lambda_dd558914_operator_call(visitor, apAVObject);
         if (result == 2) {
             result = 0;
         } else {
-            TraversalChildren* group = node->GetChildren();
+            TraversalChildren* group = apAVObject->GetChildren();
             if (group) {
                 unsigned int count = group->childCount;
                 for (; index < count && result != 1; ++index) {
@@ -1772,12 +1772,12 @@ bool BSTArrayBase_InitialReserve(BSTArrayBase* count, BSTArrayBase::IAllocatorFu
                    uint32_t capacity, uint32_t elementSize);
 
 // Builds an empty array of pointers with room for capacity elements.
-PointerEntryArray* BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_ctor(PointerEntryArray* array, uint32_t capacity)
+PointerEntryArray* BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_ctor(PointerEntryArray* array, uint32_t aiReserveSize)
 {
     BSTArrayHeapAllocator_ctor(array);
     BSTArrayBase_ctor(&array->count);
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> reserve(array);
-    BSTArrayBase_InitialReserve(&array->count, &reserve, capacity, sizeof(PointerEntry));
+    BSTArrayBase_InitialReserve(&array->count, &reserve, aiReserveSize, sizeof(PointerEntry));
     return array;
 }
 }   // namespace ns_BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_ctor
@@ -1807,12 +1807,12 @@ public:
     BSSpinLock_BSReadWriteLock_ctor lock;        // 0x18
 };
 
-NiExtraDataContainer* NiExtraDataContainer::NiExtraDataContainer_ctor(uint32_t count)
+NiExtraDataContainer* NiExtraDataContainer::NiExtraDataContainer_ctor(uint32_t auiCount)
 {
     BSTArrayHeapAllocator_ctor(&allocator);
     BSTArrayBase_ctor(&base);
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, count, 8);
+    BSTArrayBase_InitialReserve(&base, functor, auiCount, 8);
     lock.BSSpinLock_BSReadWriteLock_ctor::BSSpinLock_BSReadWriteLock_ctor();
     return this;
 }
@@ -2005,10 +2005,10 @@ struct NiPSysMeshEmitterPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void NiPSysMeshEmitterPtrArray::Clear(bool freeMemory)
+void NiPSysMeshEmitterPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -2036,7 +2036,7 @@ struct ScrapArr {
 };
 
 // src: reasoned name (clear 24-byte refcounted scrap array, optionally freeing buffer)
-void ScrapArr::BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_Clear(bool freeMem) {
+void ScrapArr::BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_Clear(bool abFreeMemory) {
     Elem8* p = data;
     if (p) {
         if (size) {
@@ -2049,7 +2049,7 @@ void ScrapArr::BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_Clear(bool f
                 --i;
             } while (i);
         }
-        if (freeMem) {
+        if (abFreeMemory) {
             BSTArrayHeapAllocator_Deallocate();
         }
         size = 0;

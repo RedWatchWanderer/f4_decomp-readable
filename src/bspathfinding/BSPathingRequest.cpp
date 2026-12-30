@@ -665,28 +665,28 @@ private:
 };
 
 // src: PC_PDB_2019 0x1424c2480
-void BSPathingRequest::Write(BSPathingStreamWrite& stream) const
+void BSPathingRequest::Write(BSPathingStreamWrite& arStream) const
 {
-    start.Write(stream);
-    goal.Write(stream);
-    restrictions.Write(stream);
-    search.Write(stream);
-    actor.Write(stream);
+    start.Write(arStream);
+    goal.Write(arStream);
+    restrictions.Write(arStream);
+    search.Write(arStream);
+    actor.Write(arStream);
     if (movementParameters) {
         const unsigned int type = movementParameters->GetType();
-        stream.WriteUnsigned32(type);
-        movementParameters->Write(stream);
+        arStream.WriteUnsigned32(type);
+        movementParameters->Write(arStream);
     } else {
-        stream.WriteUnsigned32(0);
+        arStream.WriteUnsigned32(0);
     }
-    avoidance.Write(stream);
+    avoidance.Write(arStream);
     const unsigned int count = optionalStarts.size;
-    stream.WriteUnsigned32(count);
+    arStream.WriteUnsigned32(count);
     for (unsigned int index = 0; index < count; ++index)
-        optionalStarts[index].Write(stream);
-    stream.WriteBool(useStartIdleCorrection);
-    stream.WriteBool(straightLinePath);
-    stream.WriteBool(useEndSpeed);
+        optionalStarts[index].Write(arStream);
+    arStream.WriteBool(useStartIdleCorrection);
+    arStream.WriteBool(straightLinePath);
+    arStream.WriteBool(useEndSpeed);
 }
 }   // namespace ns_BSPathingRequest_Write
 
@@ -860,12 +860,12 @@ public:
     uint32_t ActorAttributes_uiData;                  // d8
 };
 
-void BSPathingRequest::BSPathingRequest_SetActorLockData(const NiPointer<NiRefObject>& object)
+void BSPathingRequest::BSPathingRequest_SetActorLockData(const NiPointer<NiRefObject>& aspLockData)
 {
-    if (object.m_pObject)
+    if (aspLockData.m_pObject)
     {
         ActorAttributes_uiData |= 0xC;
-        m_object = object;
+        m_object = aspLockData;
     }
     else
     {
@@ -1121,19 +1121,19 @@ static inline Elem& Last(BSPathingRequest* self)
 }
 
 // Appends a copy of a value and marks the new element.  src: reasoned name
-void BSPathingRequest::AddOptionalStart(const void* source, bool active, float value, bool flagged)
+void BSPathingRequest::AddOptionalStart(const void* aLocation, bool abUseInitialHeading, float afInitialPathHeading, bool aStartsMovingC)
 {
     BSTArray_BSPathingStart_BSTArrayHeapAllocator_Add_BSPathingRequest_2(&OptionalStartArray_pBuffer);
 
     Elem& entry = Last(this);
     uint8_t saved = entry.flags;
-    BSPathingLocation_operator_assign(&entry, source);
+    BSPathingLocation_operator_assign(&entry, aLocation);
     entry.flags = saved;
 
-    if (active) {
-        Last(this).value30 = value;
+    if (abUseInitialHeading) {
+        Last(this).value30 = afInitialPathHeading;
         Last(this).MarkUsed();
-        Last(this).MarkFlagged(flagged);
+        Last(this).MarkFlagged(aStartsMovingC);
     }
 }
 }   // namespace ns_BSPathingRequest_AddOptionalStart
@@ -1295,17 +1295,17 @@ struct TableHeader
 };
 
 // Finds the entry for key in the bucket chain and copies its value out.
-bool BSTScatterTableKernel_GetAt_BSPathingRequest(TableHeader* table, TableEntry* entries, uint32_t hash, const uint32_t* key, void** value)
+bool BSTScatterTableKernel_GetAt_BSPathingRequest(TableHeader* table, TableEntry* apTable, uint32_t auiHashValue, const uint32_t* aKey, void** aValue)
 {
 	TableEntry* found = NULL;
-	if (entries)
+	if (apTable)
 	{
-		TableEntry* entry = &entries[hash & (table->capacity - 1)];
+		TableEntry* entry = &apTable[auiHashValue & (table->capacity - 1)];
 		if (entry && entry->next)
 		{
 			do
 			{
-				if (entry->key == *key)
+				if (entry->key == *aKey)
 				{
 					found = entry;
 					break;
@@ -1316,7 +1316,7 @@ bool BSTScatterTableKernel_GetAt_BSPathingRequest(TableHeader* table, TableEntry
 	}
 	bool ok = found != NULL;
 	if (ok)
-		*value = found->value;
+		*aValue = found->value;
 	return ok;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSPathingRequest
@@ -1462,19 +1462,19 @@ bool BSTScatterTableKernel_SetAt_QuestPathingRequest(FactoryManager* manager, vo
 void BSTScatterTableBase_Rehash_BSPathingRequest_64(FactoryManager* manager);
 
 // Registers the factory with the factory manager, retrying until the registration is accepted.
-Factory* AutoRegisterPathing_ctor_BSPathingRequest(Factory* factory, uint32_t id)
+Factory* AutoRegisterPathing_ctor_BSPathingRequest(Factory* factory, uint32_t aiIdentifier)
 {
     bool inserted;
     uint32_t hash;
     Factory* owner;
 
     owner = factory;
-    uint32_t key = id;
+    uint32_t key = aiIdentifier;
     factory->vtable = &AutoRegisterFactory_vftable_BSPathingRequest_BSTSmartPointerPathingFactoryManager;
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_BSPathingRequest()->manager;
     BSCRC32_GenerateCRC_2(&hash, key, 0);
     uint32_t bucket = hash;
-    while (!BSTScatterTableKernel_SetAt_QuestPathingRequest(manager, manager->registry, bucket, &id, &owner, &inserted)) {
+    while (!BSTScatterTableKernel_SetAt_QuestPathingRequest(manager, manager->registry, bucket, &aiIdentifier, &owner, &inserted)) {
         BSTScatterTableBase_Rehash_BSPathingRequest_64(manager);
     }
     factory->vtable = &AutoRegisterPathing_vftable_BSPathingRequest;
@@ -1520,9 +1520,9 @@ struct BSPathingStart {
     uint32_t Tangent;
 };
 
-BSPathingStart* BSPathingStart_ctor_BSPathingRequest(BSPathingStart* self, const BSPathingStart& source) {
+BSPathingStart* BSPathingStart_ctor_BSPathingRequest(BSPathingStart* self, const BSPathingStart& arStart) {
     BSPathingLocation_ctor_2(self);
-    uint32_t val = source.Tangent;
+    uint32_t val = arStart.Tangent;
     self->Tangent = val;
     return self;
 }
@@ -1534,12 +1534,12 @@ void BSPathingLocation_ctor(void* object);
 
 // Sets up the common part (BSPathingLocation_ctor), stores the value at +0x30 and the two low flag bits of the byte at +0x2B;
 // returns the object.
-char* BSPathingStart_ctor_START_TANGENT_TYPE_float(char* object, uint32_t flags, float value)
+char* BSPathingStart_ctor_START_TANGENT_TYPE_float(char* object, uint32_t aeType, float aTangent)
 {
     BSPathingLocation_ctor(object);
-    *reinterpret_cast<float*>(object + 0x30) = value;
+    *reinterpret_cast<float*>(object + 0x30) = aTangent;
     object[0x2B] &= ~3;
-    object[0x2B] |= static_cast<char>(flags);
+    object[0x2B] |= static_cast<char>(aeType);
     return object;
 }
 }   // namespace ns_BSPathingStart_ctor_START_TANGENT_TYPE_float
@@ -1585,9 +1585,9 @@ struct SmartPointer {
 };
 
 // operator=: take a reference to the other pointer's object and release the old one.
-SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_BSPathingRequest(const SmartPointer& other)
+SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_BSPathingRequest(const SmartPointer& aRhs)
 {
-    RefCounted* newObject = other.object;
+    RefCounted* newObject = aRhs.object;
     RefCounted* oldObject = object;
     if (newObject != oldObject)
     {
@@ -1665,9 +1665,9 @@ struct Cls {
     uint32_t unk14;
 };
 
-extern "C" Cls* BSPathingRestrictions_operator_assign(Cls* self, Cls* other)
+extern "C" Cls* BSPathingRestrictions_operator_assign(Cls* self, Cls* arRestrictions)
 {
-    RefCounted* rax = static_cast<RefCounted*>(other->ptr);
+    RefCounted* rax = static_cast<RefCounted*>(arRestrictions->ptr);
     void* rcx = self->ptr;
     if (rcx != rax) {
         if (rax != nullptr) {
@@ -1678,10 +1678,10 @@ extern "C" Cls* BSPathingRestrictions_operator_assign(Cls* self, Cls* other)
             BSTArrayRefCounted_BSPathingAvoidNode_BSTArrayHeapAllocator_DecRefCount(rcx);
         }
     }
-    self->unk08 = other->unk08;
-    self->unk0c = other->unk0c;
-    self->unk10 = other->unk10;
-    self->unk14 = other->unk14;
+    self->unk08 = arRestrictions->unk08;
+    self->unk0c = arRestrictions->unk0c;
+    self->unk10 = arRestrictions->unk10;
+    self->unk14 = arRestrictions->unk14;
     return self;
 }
 }   // namespace ns_BSPathingRestrictions_operator_assign
@@ -1943,7 +1943,7 @@ struct Array {
     uint8_t m_o10[0x8];
 };
 
-uint32_t BSTArray_BSPathingStart_BSTArrayHeapAllocator_Add_BSPathingRequest(Array* pThis, const BSPathingStart* pSrc) {
+uint32_t BSTArray_BSPathingStart_BSTArrayHeapAllocator_Add_BSPathingRequest(Array* pThis, const BSPathingStart* aValue) {
     BSTArrayAllocatorFunctor functor;
     functor.vftable = &BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     functor.m_pArray = pThis;
@@ -1955,8 +1955,8 @@ uint32_t BSTArray_BSPathingStart_BSTArrayHeapAllocator_Add_BSPathingRequest(Arra
         BSPathingStart* pElem = reinterpret_cast<BSPathingStart*>(
             reinterpret_cast<uint8_t*>(pThis->m_o0) + static_cast<size_t>(idx) * 0x38);
         if (pElem != nullptr) {
-            BSPathingLocation_ctor_2(pElem, pSrc);
-            pElem->Tangent = pSrc->Tangent;
+            BSPathingLocation_ctor_2(pElem, aValue);
+            pElem->Tangent = aValue->Tangent;
         }
     }
 
@@ -2069,9 +2069,9 @@ struct PathArrayView {
     BSPathingStartStub* data;
 };
 
-void BSTArray_BSPathingStart_BSTArrayHeapAllocator_ConstructDefaultItems(PathArrayView* array, unsigned int start, unsigned int count) {
-    BSPathingStartStub* item = array->data + start;
-    for (unsigned int i = 0; i < count; ++i) {
+void BSTArray_BSPathingStart_BSTArrayHeapAllocator_ConstructDefaultItems(PathArrayView* array, unsigned int aiStartIndex, unsigned int aiCount) {
+    BSPathingStartStub* item = array->data + aiStartIndex;
+    for (unsigned int i = 0; i < aiCount; ++i) {
         if (item) {
             BSPathingLocation_ctor(item);
             float* distance = &item->distance;
@@ -2179,12 +2179,12 @@ struct HashTable {
     TableEntry* BSTScatterTableKernel_GetAt_BSPathingRequest_2(TableEntry* table, uint32_t hash, const uint32_t& key) const; // src: reasoned name (BSTScatterTable find)
 };
 
-TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSPathingRequest_2(TableEntry* table, uint32_t hash, const uint32_t& key) const {
+TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSPathingRequest_2(TableEntry* apTable, uint32_t aHashValue, const uint32_t& aKey) const {
     TableEntry* res = 0;
-    if (table) {
-        TableEntry* entry = &table[hash & (capacity - 1)];
+    if (apTable) {
+        TableEntry* entry = &apTable[aHashValue & (capacity - 1)];
         if (entry && entry->next) {
-            uint32_t k = key;
+            uint32_t k = aKey;
             do {
                 if (entry->key == k) {
                     res = entry;
@@ -2242,14 +2242,14 @@ static inline HashEntry* Find(HashTable* table, HashEntry* entries, uint32_t has
     return result;
 }
 
-bool BSTScatterTableBase_GetAtImpl_IMovementParameters(HashTable* table, const uint32_t* key, uint64_t* out)
+bool BSTScatterTableBase_GetAtImpl_IMovementParameters(HashTable* table, const uint32_t* aKey, uint64_t* aValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_2(&hash, *key, 0);
-    HashEntry* entry = Find(table, table->entries, hash, key);
+    BSCRC32_GenerateCRC_2(&hash, *aKey, 0);
+    HashEntry* entry = Find(table, table->entries, hash, aKey);
     bool found = entry ? true : false;
     if (found)
-        *out = entry->value;
+        *aValue = entry->value;
     return found;
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_IMovementParameters
@@ -2292,10 +2292,10 @@ struct Owner {
 };
 
 // src: reasoned name (hash-table find returning the mapped value, or 0)
-void* ScatterTableFindValue(Owner* self, const uint32_t& key)
+void* ScatterTableFindValue(Owner* self, const uint32_t& arName)
 {
     void* value = 0;
-    ScatterEntry* e = self->table.find(key);
+    ScatterEntry* e = self->table.find(arName);
     if (e)
         value = e->value;
     return value;
@@ -2312,9 +2312,9 @@ struct BSPathingAvoidNodeArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSPathingAvoidNodeArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSPathingAvoidNodeArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, 36  /* sizeof(BSPathingAvoidNode) */);
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 36  /* sizeof(BSPathingAvoidNode) */);
 }
 }   // namespace ns_BSTArray_BSPathingAvoidNode_BSTArrayHeapAllocator_MoveItems
 
@@ -2459,7 +2459,7 @@ void BSCRC32_GenerateCRC_2(uint32_t& outCrc, uint32_t val, uint32_t seed);
 }
 
 // src: PC_PDB_2019 0x1424c3e00
-bool LocalRead(BSStream* stream, SmartPtr& outPtr) {
+bool LocalRead(BSStream* stream, SmartPtr& aspRetObject) {
     uint32_t typeId;
     stream->ReadU32(typeId);
     if (typeId != 0) {
@@ -2471,10 +2471,10 @@ bool LocalRead(BSStream* stream, SmartPtr& outPtr) {
         if (e != 0 && e->creator != 0) {
             created = e->creator->Create();
         }
-        outPtr.Assign(created);
-        outPtr.ptr->Read(stream);
+        aspRetObject.Assign(created);
+        aspRetObject.ptr->Read(stream);
     } else {
-        outPtr.Clear();
+        aspRetObject.Clear();
     }
     return true;
 }
@@ -2527,9 +2527,9 @@ public:
     Iter BSTArray_BSPathingAvoidNode_BSTArrayHeapAllocator_RemoveAt(const VoltIter& it);
 };
 
-Iter NodeArray::BSTArray_BSPathingAvoidNode_BSTArrayHeapAllocator_RemoveAt(const VoltIter& it)
+Iter NodeArray::BSTArray_BSPathingAvoidNode_BSTArrayHeapAllocator_RemoveAt(const VoltIter& aWhere)
 {
-    uint32_t index = (uint32_t)(((__int64)it.ptr - (__int64)data) / (__int64)sizeof(Node));
+    uint32_t index = (uint32_t)(((__int64)aWhere.ptr - (__int64)data) / (__int64)sizeof(Node));
     if (size == 1) {
         if (data) size = 0;
     } else {
@@ -2583,13 +2583,13 @@ struct RecordArray
 int BSTArrayBase_MoveItems(uint32_t* count, Record* buffer, uint32_t destinationIndex,
                     uint32_t sourceIndex, uint32_t moveCount, uint32_t elementSize);
 
-void BSTArray_BSPathingAvoidNode_BSTArrayHeapAllocator_RemoveFast_uint(RecordArray* array, uint32_t first, uint32_t removeCount)
+void BSTArray_BSPathingAvoidNode_BSTArrayHeapAllocator_RemoveFast_uint(RecordArray* array, uint32_t aiIndex, uint32_t aiHowMany)
 {
     const uint32_t count = array->count;
-    const uint32_t trailing = count - first - removeCount;
-    const uint32_t moveCount = trailing < removeCount ? trailing : removeCount;
-    BSTArrayBase_MoveItems(&array->count, array->entries, first, count - moveCount, moveCount, 36);
-    array->count -= removeCount;
+    const uint32_t trailing = count - aiIndex - aiHowMany;
+    const uint32_t moveCount = trailing < aiHowMany ? trailing : aiHowMany;
+    BSTArrayBase_MoveItems(&array->count, array->entries, aiIndex, count - moveCount, moveCount, 36);
+    array->count -= aiHowMany;
 }
 }   // namespace ns_BSTArray_BSPathingAvoidNode_BSTArrayHeapAllocator_RemoveFast_uint
 
@@ -2604,11 +2604,11 @@ public:
 void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
 
 // Resizes to the count, growing through the allocator.
-void Array::BSTArray_BSPathingStart_BSTArrayHeapAllocator_SetAllocSize(uint32_t count)
+void Array::BSTArray_BSPathingStart_BSTArrayHeapAllocator_SetAllocSize(uint32_t aiAllocSize)
 {
     uint32_t oldCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, count, 56);
+    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 56);
 }
 }   // namespace ns_BSTArray_BSPathingStart_BSTArrayHeapAllocator_SetAllocSize
 

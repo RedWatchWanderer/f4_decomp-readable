@@ -498,10 +498,10 @@ public:
 };
 
 // src: PC_PDB_2019 0x140f03ba0
-void ProcessLists::ProcessActorsAnimationPose(TESObjectCELL* cell)
+void ProcessLists::ProcessActorsAnimationPose(TESObjectCELL* apCell)
 {
-    ActorAnimationPose_ProcessActorsAnimationPoseFunctor_operator_call functor;
-    cell->ForEachReference(functor);
+    ActorAnimationPose_ProcessActorsAnimationPoseFunctor_operator_call procActorAnimPoseFunct;
+    apCell->ForEachReference(procActorAnimPoseFunct);
     processingAnimationPose = false;
 }
 }   // namespace ns_ProcessLists_ProcessActorsAnimationPose
@@ -6821,7 +6821,7 @@ private:
 };
 
 // src: PC_PDB_2019 0x140f0b0d0
-Crime* ProcessLists::GetCrimeinGlobalCrimeList(Actor* criminal, TESObjectREFR* item, PackageNS::CRIME_TYPE type) {
+Crime* ProcessLists::GetCrimeinGlobalCrimeList(Actor* apCriminal, TESObjectREFR* apVictim, PackageNS::CRIME_TYPE type) {
     if (static_cast<unsigned>(type) <= PackageNS::kLastCrimeType) {
         Crime* result = nullptr;
         BSSimpleList<Crime*>* node = crimes[type];
@@ -6830,12 +6830,12 @@ Crime* ProcessLists::GetCrimeinGlobalCrimeList(Actor* criminal, TESObjectREFR* i
             node = node->m_pkNext;
             if (crime) {
                 const BSPointerHandle<Actor> criminalHandle = crime->criminal;
-                NiPointer<Actor> crimeCriminal;
-                BSPointerHandleManagerInterface<Actor>::GetSmartPointer(criminalHandle, crimeCriminal);
+                NiPointer<Actor> spcriminal;
+                BSPointerHandleManagerInterface<Actor>::GetSmartPointer(criminalHandle, spcriminal);
                 const BSPointerHandle<TESObjectREFR> itemHandle = crime->item;
-                NiPointer<TESObjectREFR> crimeItem;
-                BSPointerHandleManagerInterface<TESObjectREFR>::GetSmartPointer(itemHandle, crimeItem);
-                if (crimeCriminal.get() == criminal && crimeItem.get() == item)
+                NiPointer<TESObjectREFR> spcrimeRef;
+                BSPointerHandleManagerInterface<TESObjectREFR>::GetSmartPointer(itemHandle, spcrimeRef);
+                if (spcriminal.get() == apCriminal && spcrimeRef.get() == apVictim)
                     result = crime;
             }
         }
@@ -9387,17 +9387,17 @@ inline void TransferTempEffectsLock(BSAutoLock<BSSpinLock>& heldLock, BSAutoLock
 }
 
 // src: PC_PDB_2019 0x140f0d960
-void ProcessLists::RemoveTempEffectsForCell(const TESObjectCELL* cell)
+void ProcessLists::RemoveTempEffectsForCell(const TESObjectCELL* apCell)
 {
-    BSTSingletonSDMBase_pinstanceS_BGSDecalManager->RemoveAllDecalsFromCell(cell);
-    const TESObjectCELL* const targetCell = cell;
+    BSTSingletonSDMBase_pinstanceS_BGSDecalManager->RemoveAllDecalsFromCell(apCell);
+    const TESObjectCELL* const removeTest = apCell;
     BSAutoLock<BSSpinLock> lock(tempEffectsLock);
-    BSTArray_ConditionalRemove_lambda_d8d3e44b(&tempEffects, CellEffectPredicate(targetCell), true);
+    BSTArray_ConditionalRemove_lambda_d8d3e44b(&tempEffects, CellEffectPredicate(removeTest), true);
     ShrinkTempEffects(tempEffects);
 
     TransferTempEffectsLock(lock, BSAutoLock<BSSpinLock>(secondaryTempEffectsLock));
 
-    BSTArray_ConditionalRemove_lambda_d8d3e44b(&secondaryTempEffects, CellEffectPredicate(targetCell), true);
+    BSTArray_ConditionalRemove_lambda_d8d3e44b(&secondaryTempEffects, CellEffectPredicate(removeTest), true);
     ShrinkTempEffects(secondaryTempEffects);
 }
 }   // namespace ns_ProcessLists_RemoveTempEffectsForCell
@@ -9545,7 +9545,7 @@ private:
 };
 
 // src: PC_PDB_2019 0x140f0e060
-void ProcessLists::FinishShaderEffect(TESObjectREFR* target, TESEffectShader* shader) {
+void ProcessLists::FinishShaderEffect(TESObjectREFR* apEffectTarget, TESEffectShader* apShader) {
     BSAutoLock<BSSpinLock> lock(tempEffectsLock);
     auto&& entry = tempEffects.begin();
     const auto end = tempEffects.end();
@@ -9553,7 +9553,7 @@ void ProcessLists::FinishShaderEffect(TESObjectREFR* target, TESEffectShader* sh
         if ((*entry).get() && (*entry).get()->GetRTTI() == &ShaderReferenceEffect_ms_RTTI) {
             ShaderReferenceEffect* effect = static_cast<ShaderReferenceEffect*>((*entry).get());
             const auto effectTarget = effect->target.GetHandle();
-            if (effectTarget == target->GetHandle().GetHandle() && effect->effectShader == shader) {
+            if (effectTarget == apEffectTarget->GetHandle().GetHandle() && effect->effectShader == apShader) {
                 effect->finished = true;
             }
         }
@@ -9639,7 +9639,7 @@ private:
 };
 
 // src: PC_PDB_2019 0x140f0e180
-void ProcessLists::FinishModelEffect(TESObjectREFR* target, BGSArtObject* artObject) {
+void ProcessLists::FinishModelEffect(TESObjectREFR* apEffectTarget, BGSArtObject* apArt) {
     BSAutoLock<BSSpinLock> lock(MagicEffectsLock);
     auto&& entry = MagicEffectA.begin();
     const auto end = MagicEffectA.end();
@@ -9647,7 +9647,7 @@ void ProcessLists::FinishModelEffect(TESObjectREFR* target, BGSArtObject* artObj
         if ((*entry).get() && (*entry).get()->GetRTTI() == &ModelReferenceEffect_ms_RTTI) {
             ModelReferenceEffect* effect = static_cast<ModelReferenceEffect*>((*entry).get());
             const auto effectTarget = effect->target.GetHandle();
-            if (effectTarget == target->GetHandle().GetHandle() && effect->artObject == artObject) {
+            if (effectTarget == apEffectTarget->GetHandle().GetHandle() && effect->artObject == apArt) {
                 effect->finished = true;
             }
         }
@@ -12301,12 +12301,12 @@ private:
 };
 
 // src: PC_PDB_2019 0x140f10ef0
-void ProcessLists::AddActorToInitAnimPositionQueue(BSPointerHandle<Actor> actor)
+void ProcessLists::AddActorToInitAnimPositionQueue(BSPointerHandle<Actor> ahActor)
 {
     BSAutoLock<BSSpinLock> lock(initAnimPositionLock);
-    if (initAnimPositionQueue.Find(actor) == UINT32_MAX) {
+    if (initAnimPositionQueue.Find(ahActor) == UINT32_MAX) {
         MemoryContextScope context(kAnimationQueueMemory);
-        initAnimPositionQueue.PushBack(actor);
+        initAnimPositionQueue.PushBack(ahActor);
     }
 }
 }   // namespace ns_ProcessLists_AddActorToInitAnimPositionQueue
@@ -12364,16 +12364,16 @@ struct AllocationContext
 
 void BSTArray_Add_SyncQueueObj(ReferenceArray* array, const ReferenceHandle& handle);
 
-void ProcessLists::AddToSyncQueue(const ReferenceHandle& handle)
+void ProcessLists::AddToSyncQueue(const ReferenceHandle& arspQueueObj)
 {
     BSAutoLock<BSSpinLock> guard(lock);
 
     AllocationContext scope;
     scope.Enter(0x70);
 
-    uint32_t index = SyncPositionQueue.Find(handle);
+    uint32_t index = SyncPositionQueue.Find(arspQueueObj);
     if (index == UINT32_MAX)
-        BSTArray_Add_SyncQueueObj(&SyncPositionQueue, handle);
+        BSTArray_Add_SyncQueueObj(&SyncPositionQueue, arspQueueObj);
 
     scope.Leave();
 }
@@ -12429,16 +12429,16 @@ private:
 };
 
 // src: PC_PDB_2019 0x140f111f0
-BSTempEffect* ProcessLists::FindBipedAnimHitEffect(ObjectRefHandle subject, BGSArtObject* art)
+BSTempEffect* ProcessLists::FindBipedAnimHitEffect(ObjectRefHandle ahActor, BGSArtObject* apArtObj)
 {
-    FindBipedAnimHitEffectFunctor finder;
+    FindBipedAnimHitEffectFunctor functor;
     {
         BSAutoLock<BSSpinLock> guard(MagicEffectsLock);
-        finder.SetTarget(subject, art);
+        functor.SetTarget(ahActor, apArtObj);
         BSAutoLock<BSSpinLock> visitGuard(MagicEffectsLock);
-        BSTArray_ForEach_NiPointer_BSTempEffect_FindTempEffectFunctor_ProcessLists_2(MagicEffectA, finder);
+        BSTArray_ForEach_NiPointer_BSTempEffect_FindTempEffectFunctor_ProcessLists_2(MagicEffectA, functor);
     }
-    return finder.effect;
+    return functor.effect;
 }
 }   // namespace ns_ProcessLists_FindBipedAnimHitEffect
 
@@ -14788,10 +14788,10 @@ struct LockScope {
     }
 };
 
-void ProcessLists_ForEachMagicTempEffect_PopMatchingEffectsFunctor(char* self, void* arg)
+void ProcessLists_ForEachMagicTempEffect_PopMatchingEffectsFunctor(char* self, void* aVisitor)
 {
     LockScope guard((BSSpinLock*)(self + 0x130));
-    BSTArray_ForEach_PopMatchingEffectsFunctor(self + 0x118, arg);
+    BSTArray_ForEach_PopMatchingEffectsFunctor(self + 0x118, aVisitor);
 }
 }   // namespace ns_ProcessLists_ForEachMagicTempEffect_PopMatchingEffectsFunctor
 
@@ -14821,10 +14821,10 @@ struct LockScope {
     }
 };
 
-void ProcessLists_ForEachMagicTempEffect_PushMatchingEffectsFunctor(char* self, void* arg)
+void ProcessLists_ForEachMagicTempEffect_PushMatchingEffectsFunctor(char* self, void* aVisitor)
 {
     LockScope guard((BSSpinLock*)(self + 0x130));
-    BSTArray_ForEach_PushMatchingEffectsFunctor(self + 0x118, arg);
+    BSTArray_ForEach_PushMatchingEffectsFunctor(self + 0x118, aVisitor);
 }
 }   // namespace ns_ProcessLists_ForEachMagicTempEffect_PushMatchingEffectsFunctor
 
@@ -14854,10 +14854,10 @@ struct LockScope {
     }
 };
 
-void ProcessLists_ForEachMagicTempEffect_SuspendReferenceTempEffectFunctor(char* self, void* arg)
+void ProcessLists_ForEachMagicTempEffect_SuspendReferenceTempEffectFunctor(char* self, void* aVisitor)
 {
     LockScope guard((BSSpinLock*)(self + 0x130));
-    BSTArray_ForEach_SuspendReferenceTempEffectFunctor(self + 0x118, arg);
+    BSTArray_ForEach_SuspendReferenceTempEffectFunctor(self + 0x118, aVisitor);
 }
 }   // namespace ns_ProcessLists_ForEachMagicTempEffect_SuspendReferenceTempEffectFunctor
 

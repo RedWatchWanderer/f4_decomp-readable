@@ -29,10 +29,10 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* BGSMessage_lambda_b4f61d57_ctor(PairB220* self, void* first, void* second)
+PairB220* BGSMessage_lambda_b4f61d57_ctor(PairB220* self, void* _Bres, void* _This)
 {
-    self->first = first;
-    self->second = second;
+    self->first = _Bres;
+    self->second = _This;
     return self;
 }
 }   // namespace ns_BGSMessage_lambda_b4f61d57_ctor
@@ -274,12 +274,12 @@ void    TESForm_LoadSoundTagComponent(BGSMessage* form, TESFile* file);
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 
-bool BGSMessage::Load(TESFile* file)
+bool BGSMessage::Load(TESFile* apFile)
 {
-    TESForm_LoadForm(this, file);
+    TESForm_LoadForm(this, apFile);
     TESForm_SetInitialized(this, 0);
     MESSAGEBOX_BUTTON* button = 0;
-    int32_t chunk = TESFile_GetTESChunk(file);
+    int32_t chunk = TESFile_GetTESChunk(apFile);
     while (chunk) {
         {
             switch (chunk) {
@@ -287,62 +287,62 @@ bool BGSMessage::Load(TESFile* file)
                 {
                     ContextSave context(0x62);
                     ScrapBuffer buffer;
-                    MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, file->chunkSize, 8);
-                    char* text = buffer.data;
-                    TESFile_GetChunkData_uint(file, text, file->chunkSize);
-                    SetFormEditorID(text);
+                    MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, apFile->chunkSize, 8);
+                    char* cfile = buffer.data;
+                    TESFile_GetChunkData_uint(apFile, cfile, apFile->chunkSize);
+                    SetFormEditorID(cfile);
                     MemoryManager_AutoScrapBuffer_dtor(&buffer);
                     context.Restore();
                 }
                 break;
             case 'DAMV':
-                TESForm_LoadVMData(this, file);
+                TESForm_LoadVMData(this, apFile);
                 break;
             case 'CSED':
-                TESDescription_LoadDescriptionData(this, file);
+                TESDescription_LoadDescriptionData(this, apFile);
                 break;
             case 'ADTC':
                 if (button)
-                    TESCondition_Load(&button->Conditions, file);
+                    TESCondition_Load(&button->Conditions, apFile);
                 break;
             case 'DNBO':
-                LoadBounds(file);
+                LoadBounds(apFile);
                 break;
             case 'LLUF':
-                TESFullName_LoadFullNameChunk(this, file);
+                TESFullName_LoadFullNameChunk(this, apFile);
                 break;
             case 'MAND':
-                TESFile_GetChunkData_uint(file, &flags, 4);
+                TESFile_GetChunkData_uint(apFile, &flags, 4);
                 break;
             case 'MANI':
                 {
-                    uint32_t value = 0;
-                    TESFile_GetChunkData_uint(file, &value, 4);
-                    icon = value;
+                    uint32_t iid = 0;
+                    TESFile_GetChunkData_uint(apFile, &iid, 4);
+                    icon = iid;
                 }
                 break;
             case 'MANT':
-                TESFile_GetChunkData_uint(file, &displayTime, 4);
+                TESFile_GetChunkData_uint(apFile, &displayTime, 4);
                 break;
             case 'MANS':
                 {
-                    char text[0x104];
-                    TESFile_GetChunkData_uint(file, text, 0x104);
-                    BSFixedStringCS_operator_shl(&shortName, text);
+                    char cfile[0x104];
+                    TESFile_GetChunkData_uint(apFile, cfile, 0x104);
+                    BSFixedStringCS_operator_shl(&shortName, cfile);
                 }
                 break;
             case 'MANQ':
                 {
-                    uint32_t value = 0;
-                    TESFile_GetChunkData_uint(file, &value, 4);
-                    quest = value;
+                    uint32_t iid = 0;
+                    TESFile_GetChunkData_uint(apFile, &iid, 4);
+                    quest = iid;
                 }
                 break;
             case 'MANN':
-                BGSLocalizedString_LoadChunk(&swfFile, file);
+                BGSLocalizedString_LoadChunk(&swfFile, apFile);
                 break;
             case 'NRTP':
-                LoadPattern(file);
+                LoadPattern(apFile);
                 break;
             case 'TXTI':
                 {
@@ -357,7 +357,7 @@ bool BGSMessage::Load(TESFile* file)
                         created = 0;
                     }
                     button = created;
-                    BGSLocalizedString_LoadChunk(button, file);
+                    BGSLocalizedString_LoadChunk(button, apFile);
                     BGSMessage_AddButton(this, button);
                     context.Restore();
                 }
@@ -368,17 +368,17 @@ bool BGSMessage::Load(TESFile* file)
                 {
                     void* objectTemplate = GetObjectTemplate();
                     if (objectTemplate)
-                        BGSMod_Template_Items_Load(objectTemplate, file);
+                        BGSMod_Template_Items_Load(objectTemplate, apFile);
                 }
                 break;
             case 'PCTS':
-                TESForm_LoadSoundTagComponent(this, file);
+                TESForm_LoadSoundTagComponent(this, apFile);
                 break;
             }
         }
-        if (!TESFile_NextChunk(file))
+        if (!TESFile_NextChunk(apFile))
             break;
-        chunk = TESFile_GetTESChunk(file);
+        chunk = TESFile_GetTESChunk(apFile);
     }
     return true;
 }
@@ -390,7 +390,7 @@ namespace ns_BGSMessage_InitItemImpl {
 class TESForm{public:virtual ~TESForm();unsigned field8,fieldc,flags,field14;void* GetFile(int);void SetInitialized(bool);bool IsDeleted()const{return (flags>>3)&1;}};class TESQuest:public TESForm{};TESForm* TESForm_GetFormByNumericID(unsigned);void TESForm_AddCompileIndex(unsigned&,void*);
 struct Part{void* value;void TESCondition_InitItem(TESForm*);};struct Element{void* field0;Part component;};struct Node{Element* value;Node* next;};
 struct BGSMessage:TESForm{void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;BGSMenuIcon* icon;TESQuest* quest;Node list;void BGSMessage_InitItemImpl();};
-void BGSMessage::BGSMessage_InitItemImpl(){if(IsDeleted())return;unsigned id=(unsigned)(size_t)icon;if(id){TESForm_AddCompileIndex(id,GetFile(-1));icon=dynamic_cast<BGSMenuIcon*>(TESForm_GetFormByNumericID(id));}id=(unsigned)(size_t)quest;if(id){TESForm_AddCompileIndex(id,GetFile(-1));quest=dynamic_cast<TESQuest*>(TESForm_GetFormByNumericID(id));}Node* n=&list;while(n){if(!n->next&&!n->value)break;Element* value=n->value;n=n->next;value->component.TESCondition_InitItem(this);}SetInitialized(true);}
+void BGSMessage::BGSMessage_InitItemImpl(){if(IsDeleted())return;unsigned itempInt=(unsigned)(size_t)icon;if(itempInt){TESForm_AddCompileIndex(itempInt,GetFile(-1));icon=dynamic_cast<BGSMenuIcon*>(TESForm_GetFormByNumericID(itempInt));}itempInt=(unsigned)(size_t)quest;if(itempInt){TESForm_AddCompileIndex(itempInt,GetFile(-1));quest=dynamic_cast<TESQuest*>(TESForm_GetFormByNumericID(itempInt));}Node* n=&list;while(n){if(!n->next&&!n->value)break;Element* value=n->value;n=n->next;value->component.TESCondition_InitItem(this);}SetInitialized(true);}
 }   // namespace ns_BGSMessage_InitItemImpl
 
 // @f4 0x1404b5410
@@ -527,7 +527,7 @@ extern "C" void BGSMessage_ClearButtonList(BGSMessage* self)
 namespace ns_BGSMessage_AddButton {
 extern MemoryManager MemoryManager_Instance_cbuffer;extern int MemoryManager_Instance_uiinitFence;void MemoryManager_UpdateInitState(MemoryManager*,int*);
 struct List{void* item;List* next;List(void* value):item(value),next(0){}static void* operator new(size_t size) throw(){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer,&MemoryManager_Instance_uiinitFence);return MemoryManager_Instance_cbuffer.Allocate(size,0,false);}};
-struct BGSMessage{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;List head;void BGSMessage_AddButton(void*);};void BGSMessage::BGSMessage_AddButton(void* item){if(!item)return;List* node=&head;while(node->next)node=node->next;if(node->item)node->next=new List(item);else node->item=item;}
+struct BGSMessage{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;List head;void BGSMessage_AddButton(void*);};void BGSMessage::BGSMessage_AddButton(void* apItem){if(!apItem)return;List* node=&head;while(node->next)node=node->next;if(node->item)node->next=new List(apItem);else node->item=apItem;}
 }   // namespace ns_BGSMessage_AddButton
 
 // @f4 0x1404b5670
@@ -817,10 +817,10 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int BGSMessage_lambda_8117d819_operator_call(void* self, Closable21e* target)
+int BGSMessage_lambda_8117d819_operator_call(void* self, Closable21e* apAlias)
 {
-    if (target != NULL) {
-        target->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }
@@ -999,9 +999,9 @@ struct Context;
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 
 // Looks the form id up and returns it only if it is a BGSMenuIcon.
-BGSMenuIcon* TESForm_DefaultFormIDResolver_BGSMenuIcon_operator_call(Context* context, const uint32_t* formID)
+BGSMenuIcon* TESForm_DefaultFormIDResolver_BGSMenuIcon_operator_call(Context* context, const uint32_t* auiID)
 {
-    return dynamic_cast<BGSMenuIcon*>(TESForm_GetFormByNumericID(*formID));
+    return dynamic_cast<BGSMenuIcon*>(TESForm_GetFormByNumericID(*auiID));
 }
 }   // namespace ns_TESForm_DefaultFormIDResolver_BGSMenuIcon_operator_call
 
@@ -1145,10 +1145,10 @@ void* MemoryManager_Allocate(void* heap, size_t size, int alignment, bool zeroed
 void MemoryManager_UpdateInitState(void* heap, int* guard);
 
 // Pushes the current value of the head onto the chain when the head holds one, then stores the new value.
-void BSSimpleList_MESSAGEBOX_BUTTON_AddHead(ValueChainNode* head, void** source, ValueChainNode* (*makeNode)(void* value, void* context),
-                   void* context)
+void BSSimpleList_MESSAGEBOX_BUTTON_AddHead(ValueChainNode* head, void** item, ValueChainNode* (*apAllocateFn)(void* value, void* apArg),
+                   void* apArg)
 {
-    void* value = *source;
+    void* value = *item;
     if (value == 0) {
         return;
     }
@@ -1157,8 +1157,8 @@ void BSSimpleList_MESSAGEBOX_BUTTON_AddHead(ValueChainNode* head, void** source,
         return;
     }
     ValueChainNode* node;
-    if (makeNode != 0) {
-        node = makeNode(head->value, context);
+    if (apAllocateFn != 0) {
+        node = apAllocateFn(head->value, apArg);
     } else {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -1168,7 +1168,7 @@ void BSSimpleList_MESSAGEBOX_BUTTON_AddHead(ValueChainNode* head, void** source,
     }
     node->next = head->next;
     head->next = node;
-    head->value = *source;
+    head->value = *item;
 }
 }   // namespace ns_BSSimpleList_MESSAGEBOX_BUTTON_AddHead
 
@@ -1196,7 +1196,7 @@ struct ListNode {
 };
 
 // BSSimpleList::push_back: store `value` in the empty head, or append a node (from `createNode` when given).
-void ListNode::BSSimpleList_MESSAGEBOX_BUTTON_AddTail(void* const& value, ListNode* (*createNode)(void* value, void* context), void* context)
+void ListNode::BSSimpleList_MESSAGEBOX_BUTTON_AddTail(void* const& value, ListNode* (*apAllocateFn)(void* value, void* apArg), void* apArg)
 {
     if (value == NULL)
     {
@@ -1209,9 +1209,9 @@ void ListNode::BSSimpleList_MESSAGEBOX_BUTTON_AddTail(void* const& value, ListNo
     }
     if (node->item != NULL)
     {
-        if (createNode != NULL)
+        if (apAllocateFn != NULL)
         {
-            node->next = createNode(value, context);
+            node->next = apAllocateFn(value, apArg);
             return;
         }
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -1429,7 +1429,7 @@ typedef void (*NodeDeleter)(ListNode* node, void* context);
 void BSSimpleList_MESSAGEBOX_BUTTON_RemoveAll(ListNode* node, int flags);
 
 // Removes the first node holding *item; the removed node goes to deleter, or is freed when there is none.
-void BSSimpleList_MESSAGEBOX_BUTTON_Remove(ListNode* list, void* const* item, NodeDeleter deleter, void* context)
+void BSSimpleList_MESSAGEBOX_BUTTON_Remove(ListNode* list, void* const* item, NodeDeleter apDeallocateFn, void* apArg)
 {
     void* value = *item;
     if (!value)
@@ -1452,8 +1452,8 @@ void BSSimpleList_MESSAGEBOX_BUTTON_Remove(ListNode* list, void* const* item, No
             list->next = second->next;
             list->item = second->item;
             second->next = 0;
-            if (deleter)
-                deleter(second, context);
+            if (apDeallocateFn)
+                apDeallocateFn(second, apArg);
             else
             {
                 BSSimpleList_MESSAGEBOX_BUTTON_RemoveAll(second, 0);
@@ -1467,8 +1467,8 @@ void BSSimpleList_MESSAGEBOX_BUTTON_Remove(ListNode* list, void* const* item, No
     } else {
         prev->next = node->next;
         node->next = 0;
-        if (deleter)
-            deleter(node, context);
+        if (apDeallocateFn)
+            apDeallocateFn(node, apArg);
         else
         {
             BSSimpleList_MESSAGEBOX_BUTTON_RemoveAll(node, 0);
@@ -1496,15 +1496,15 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void BSSimpleList_MESSAGEBOX_BUTTON_RemoveAll(void** self, void (*fn)(void*, void*), void* ctx) {
+void BSSimpleList_MESSAGEBOX_BUTTON_RemoveAll(void** self, void (*apDeallocateFn)(void*, void*), void* apArg) {
     if (self[1] != nullptr) {
         void* next;
         do {
             void** node = static_cast<void**>(self[1]);
             next = node[1];
             node[1] = nullptr;
-            if (fn != nullptr) {
-                fn(self[1], ctx);
+            if (apDeallocateFn != nullptr) {
+                apDeallocateFn(self[1], apArg);
             } else {
                 void* p = self[1];
                 if (p != nullptr) {
@@ -1545,7 +1545,7 @@ void MemoryManager_Deallocate(NodePool* pool, void* memory, int flags);
 extern NodePool MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
-void BSSimpleList_MESSAGEBOX_BUTTON_RemoveHead(ItemList* list, NodeCallback callback, void* context)
+void BSSimpleList_MESSAGEBOX_BUTTON_RemoveHead(ItemList* list, NodeCallback apDeallocateFn, void* apArg)
 {
     ListNode* node = list->head;
     if (node != NULL)
@@ -1554,9 +1554,9 @@ void BSSimpleList_MESSAGEBOX_BUTTON_RemoveHead(ItemList* list, NodeCallback call
         list->current = node->item;
         node->next = NULL;
 
-        if (callback != NULL)
+        if (apDeallocateFn != NULL)
         {
-            callback(node, context);
+            apDeallocateFn(node, apArg);
         }
         else
         {

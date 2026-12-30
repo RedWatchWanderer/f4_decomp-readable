@@ -78,9 +78,9 @@ void Actor::InitiateStealWarning(::TESForm * apOwner)
     uint8_t *this_00;
     int64_t packageThatIsRunning;
     uint8_t *v7;
-    uint8_t s158[32];
-    uint8_t s138[32];
-    char s118 [272];
+    uint8_t loc[32];
+    uint8_t target[32];
+    char strTemp [272];
 
     this_00 = pPlayer_2;
     MemoryContextScope ctx0(0x6d);
@@ -98,8 +98,8 @@ void Actor::InitiateStealWarning(::TESForm * apOwner)
     }
     v2 = (char)((*(vfunc_t *)(*(vfunc_t **)(*(int64_t *)self + 0x7f0)))(self));
     if (v2 == '\0') {
-        ::BSsprintf(s118, 0x104, (char const *)("%s"), sStealTakeBack_uValue_str);
-        ::SendHUDMessage::ShowHUDMessage((char const *)(s118), (char const *)((char *)0x0), true, true);
+        ::BSsprintf(strTemp, 0x104, (char const *)("%s"), sStealTakeBack_uValue_str);
+        ::SendHUDMessage::ShowHUDMessage((char const *)(strTemp), (char const *)((char *)0x0), true, true);
         ((::AIProcess *)(*(uint8_t **)(self + 0x300)))->ClearRunOncePackage(*(::Actor *)(self));
         ((::AIProcess *)(*(uint8_t **)(self + 0x300)))->ClearActionHeadTrackTarget((::Actor *)(self), true);
         if (*(uint8_t **)(self + 0x300) != 0) {
@@ -118,11 +118,11 @@ void Actor::InitiateStealWarning(::TESForm * apOwner)
         v7 = ((uint8_t *)(::TESPackage::CreatePackage((::PTYPE)(0x22))));
         ((::TESPackage *)(v7))->SetPackType((::PTYPE)(0x22));
         *(uint32_t *)(v7 + 0x20) = *(uint32_t *)(v7 + 0x20) | 6;
-        PackageLocation_ctor(s158);
-        ((::PackageLocation *)(s158))->SetLocReference((::TESObjectREFR *)(this_00));
-        ((::TESPackage *)(v7))->SetPackageLocation((::PackageLocation const *)(s158));
-        ::InitializeFields0And8And10(s138);
-        ((::TESPackage *)(v7))->SetPackageTarget((::PackageTarget *)(s138));
+        PackageLocation_ctor(loc);
+        ((::PackageLocation *)(loc))->SetLocReference((::TESObjectREFR *)(this_00));
+        ((::TESPackage *)(v7))->SetPackageLocation((::PackageLocation const *)(loc));
+        ::InitializeFields0And8And10(target);
+        ((::TESPackage *)(v7))->SetPackageTarget((::PackageTarget *)(target));
         *(uint32_t *)(v7 + 0xc0) = 0x28;
         ((::PackageTarget *)(*(uint8_t **)(v7 + 0x40)))->SetTargType((::PACK_TARG_TYPE)(0));
         ((::PackageTarget *)(*(uint8_t **)(v7 + 0x40)))->SetTargReference((::TESObjectREFR *)(this_00));
@@ -133,8 +133,8 @@ void Actor::InitiateStealWarning(::TESForm * apOwner)
         (*(void (**)(uint8_t *, uint8_t *, bool, bool, bool))(*(int64_t *)self + 2000))(self,v7,false,true,false);
         (*(vfunc_t *)(*(vfunc_t **)(*(int64_t *)self + 0x648)))(self,0);
         PlayerCharacter_ModStealWarning(pPlayer_2);
-        PackageTarget_dtor(s138);
-        PackageLocation_dtor(s158);
+        PackageTarget_dtor(target);
+        PackageLocation_dtor(loc);
     }
     return;
 }

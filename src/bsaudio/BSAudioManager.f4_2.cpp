@@ -472,12 +472,12 @@ extern BSTArray<SoundEntry> PendingIOA;
 
 void OverrideCacheValues(BSGameSound* sound, SoundParams* params);
 
-void PendingIOComplete(SoundRequest* request, bool apply)
+void PendingIOComplete(SoundRequest* apSound, bool abSucceeded)
 {
     BSTArray<SoundEntry>& entries = PendingIOA;
-    uint32_t id = request->id;
-    uint32_t keyHigh = request->keyHigh;
-    uint32_t keyLow = request->keyLow;
+    uint32_t id = apSound->id;
+    uint32_t keyHigh = apSound->keyHigh;
+    uint32_t keyLow = apSound->keyLow;
     bool found = false;
     BSTArray<SoundEntry>::iterator it = entries.begin();
     while (!found && it != entries.end()) {
@@ -489,10 +489,10 @@ void PendingIOComplete(SoundRequest* request, bool apply)
     }
     if (found) {
         SoundEntry& entry = *it;
-        if (apply) {
+        if (abSucceeded) {
             for (BSGameSound* sound : entry.sounds) {
                 SoundParams* params = tPlatformInstanceS->Acquire(&NullID);
-                params->Apply(request, false);
+                params->Apply(apSound, false);
                 OverrideCacheValues(sound, params);
                 sound->Apply(params, false);
                 tPlatformInstanceS->Release(params);

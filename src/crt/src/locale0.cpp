@@ -12,10 +12,10 @@ public:
     void* pSecond;
 };
 
-StubPair* StubPair::std_Fac_node_ctor(void* apFirst, void* apSecond)
+StubPair* StubPair::std_Fac_node_ctor(void* _Nextarg, void* _Facptrarg)
 {
-    pFirst = apFirst;
-    pSecond = apSecond;
+    pFirst = _Nextarg;
+    pSecond = _Facptrarg;
     return this;
 }
 
@@ -83,12 +83,12 @@ extern Node* Fac_head;
 void* operator_new(size_t size);
 
 // Pushes value onto the list at 0x1467347a8 (the head becomes null when the allocation fails).
-void std_Facet_Register(void* value)
+void std_Facet_Register(void* _This)
 {
     Node* node = static_cast<Node*>(operator_new(0x10));
     if (node) {
         node->next = Fac_head;
-        node->value = value;
+        node->value = _This;
     }
     Fac_head = node;
 }

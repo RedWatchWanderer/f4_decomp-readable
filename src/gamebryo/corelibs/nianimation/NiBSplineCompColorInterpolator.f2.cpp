@@ -55,11 +55,11 @@ public:
     float compressionScalars[2];
 };
 
-bool NiBSplineCompColorInterpolator::NiBSplineCompColorInterpolator_IsEqual(NiObject* object)
+bool NiBSplineCompColorInterpolator::NiBSplineCompColorInterpolator_IsEqual(NiObject* pkObject)
 {
-    if (!NiBSplineColorInterpolator::NiBSplineColorInterpolator_IsEqual(object))
+    if (!NiBSplineColorInterpolator::NiBSplineColorInterpolator_IsEqual(pkObject))
         return false;
-    NiBSplineCompColorInterpolator* other = static_cast<NiBSplineCompColorInterpolator*>(object);
+    NiBSplineCompColorInterpolator* other = static_cast<NiBSplineCompColorInterpolator*>(pkObject);
     for (uint32_t i = 0; i < 2; ++i)
     {
         if (compressionScalars[i] != other->compressionScalars[i])
@@ -86,20 +86,20 @@ struct Interpolator {
     float bias,multiplier;
     bool NiBSplineCompColorInterpolator_Update_NiColorA(float time,void* object,NiColorA* output);
 };
-bool Interpolator::NiBSplineCompColorInterpolator_Update_NiColorA(float time,void*,NiColorA* output)
+bool Interpolator::NiBSplineCompColorInterpolator_Update_NiColorA(float fTime,void*,NiColorA* kValue)
 {
-    if(lastTime==time){*output=cached;return true;}
+    if(lastTime==fTime){*kValue=cached;return true;}
     if(startIndex!=0xffff) {
-        NiColorA values;
+        NiColorA afValues;
         NiColorA sampled;
-        spline->NiBSplineData_GetCompactedValueDegree3((time-startTime)/(endTime-startTime),&values,4,controlData,startIndex,bias,multiplier);
-        sampled.r=values.r;
-        sampled.g=values.g;
-        sampled.b=values.b;
-        sampled.a=values.a;
+        spline->NiBSplineData_GetCompactedValueDegree3((fTime-startTime)/(endTime-startTime),&afValues,4,controlData,startIndex,bias,multiplier);
+        sampled.r=afValues.r;
+        sampled.g=afValues.g;
+        sampled.b=afValues.b;
+        sampled.a=afValues.a;
         cached=sampled;
     }
-    *output=cached;
-    lastTime=time;
+    *kValue=cached;
+    lastTime=fTime;
     return true;
 }

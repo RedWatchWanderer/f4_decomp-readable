@@ -210,34 +210,34 @@ namespace hkcdSimdTreeUtils
 
 	template <typename COMPACT, bool B0, bool B1, bool HAS_FLUSH, typename QUERY>
 	__forceinline void aabbOverlaps_Internal(
-		const hkcdSimdTree::TransposedAabb& aabb,
+		const hkcdSimdTree::TransposedAabb& aabbT,
 		const hkcdSimdTree::Node* nodes,
 		QUERY& query,
-		const unsigned int* stack,
-		unsigned int* __restrict top)
+		const unsigned int* stackBase,
+		unsigned int* __restrict stack)
 	{
-		size_t count = (size_t)(top - stack);
-		if (count != 0)
+		size_t stackSize = (size_t)(stack - stackBase);
+		if (stackSize != 0)
 		{
 			do
 			{
-				if (B0 && count >= 2)
+				if (B0 && stackSize >= 2)
 				{
-					const hkcdSimdTree::Node* node0 = &nodes[top[-2]];
-					const hkcdSimdTree::Node* node1 = &nodes[top[-1]];
-					top -= 2;
-					processA_leaves<COMPACT>::process(aabb, nodes, node0, query, top);
-					processA_leaves<COMPACT>::process(aabb, nodes, node1, query, top);
+					const hkcdSimdTree::Node* node0 = &nodes[stack[-2]];
+					const hkcdSimdTree::Node* node1 = &nodes[stack[-1]];
+					stack -= 2;
+					processA_leaves<COMPACT>::process(aabbT, nodes, node0, query, stack);
+					processA_leaves<COMPACT>::process(aabbT, nodes, node1, query, stack);
 				}
 				else
 				{
-					--top;
-					processA_leaves<COMPACT>::process(aabb, nodes, &nodes[*top], query, top);
+					--stack;
+					processA_leaves<COMPACT>::process(aabbT, nodes, &nodes[*stack], query, stack);
 				}
-				count = (size_t)(top - stack);
+				stackSize = (size_t)(stack - stackBase);
 				QueryFlushPolicy<HAS_FLUSH>::flushIfNeeded(query);
 			}
-			while (count != 0);
+			while (stackSize != 0);
 		}
 	}
 
@@ -495,34 +495,34 @@ namespace hkcdSimdTreeUtils
 
 	template <typename COMPACT, bool B0, bool B1, bool HAS_FLUSH, typename QUERY>
 	__forceinline void aabbOverlaps_Internal(
-		const hkcdSimdTree::TransposedAabb& aabb,
+		const hkcdSimdTree::TransposedAabb& aabbT,
 		const hkcdSimdTree::Node* nodes,
 		QUERY& query,
-		const unsigned int* stack,
-		unsigned int* __restrict top)
+		const unsigned int* stackBase,
+		unsigned int* __restrict stack)
 	{
-		size_t count = (size_t)(top - stack);
-		if (count != 0)
+		size_t stackSize = (size_t)(stack - stackBase);
+		if (stackSize != 0)
 		{
 			do
 			{
-				if (B0 && count >= 2)
+				if (B0 && stackSize >= 2)
 				{
-					const hkcdSimdTree::Node* node0 = &nodes[top[-2]];
-					const hkcdSimdTree::Node* node1 = &nodes[top[-1]];
-					top -= 2;
-					processA_leaves<COMPACT>::process(aabb, nodes, node0, query, top);
-					processA_leaves<COMPACT>::process(aabb, nodes, node1, query, top);
+					const hkcdSimdTree::Node* node0 = &nodes[stack[-2]];
+					const hkcdSimdTree::Node* node1 = &nodes[stack[-1]];
+					stack -= 2;
+					processA_leaves<COMPACT>::process(aabbT, nodes, node0, query, stack);
+					processA_leaves<COMPACT>::process(aabbT, nodes, node1, query, stack);
 				}
 				else
 				{
-					--top;
-					processA_leaves<COMPACT>::process(aabb, nodes, &nodes[*top], query, top);
+					--stack;
+					processA_leaves<COMPACT>::process(aabbT, nodes, &nodes[*stack], query, stack);
 				}
-				count = (size_t)(top - stack);
+				stackSize = (size_t)(stack - stackBase);
 				QueryFlushPolicy<HAS_FLUSH>::flushIfNeeded(query);
 			}
-			while (count != 0);
+			while (stackSize != 0);
 		}
 	}
 
@@ -780,34 +780,34 @@ namespace hkcdSimdTreeUtils
 
 	template <typename COMPACT, bool B0, bool B1, bool HAS_FLUSH, typename QUERY>
 	__forceinline void aabbOverlaps_Internal(
-		const hkcdSimdTree::TransposedAabb& aabb,
+		const hkcdSimdTree::TransposedAabb& aabbT,
 		const hkcdSimdTree::Node* nodes,
 		QUERY& query,
-		const unsigned int* stack,
-		unsigned int* __restrict top)
+		const unsigned int* stackBase,
+		unsigned int* __restrict stack)
 	{
-		size_t count = (size_t)(top - stack);
-		if (count != 0)
+		size_t stackSize = (size_t)(stack - stackBase);
+		if (stackSize != 0)
 		{
 			do
 			{
-				if (B0 && count >= 2)
+				if (B0 && stackSize >= 2)
 				{
-					const hkcdSimdTree::Node* node0 = &nodes[top[-2]];
-					const hkcdSimdTree::Node* node1 = &nodes[top[-1]];
-					top -= 2;
-					processA_leaves<COMPACT>::process(aabb, nodes, node0, query, top);
-					processA_leaves<COMPACT>::process(aabb, nodes, node1, query, top);
+					const hkcdSimdTree::Node* node0 = &nodes[stack[-2]];
+					const hkcdSimdTree::Node* node1 = &nodes[stack[-1]];
+					stack -= 2;
+					processA_leaves<COMPACT>::process(aabbT, nodes, node0, query, stack);
+					processA_leaves<COMPACT>::process(aabbT, nodes, node1, query, stack);
 				}
 				else
 				{
-					--top;
-					processA_leaves<COMPACT>::process(aabb, nodes, &nodes[*top], query, top);
+					--stack;
+					processA_leaves<COMPACT>::process(aabbT, nodes, &nodes[*stack], query, stack);
 				}
-				count = (size_t)(top - stack);
+				stackSize = (size_t)(stack - stackBase);
 				QueryFlushPolicy<HAS_FLUSH>::flushIfNeeded(query);
 			}
-			while (count != 0);
+			while (stackSize != 0);
 		}
 	}
 
@@ -974,34 +974,34 @@ namespace hkcdSimdTreeUtils
 
 	template <typename COMPACT, bool B0, bool B1, bool HAS_FLUSH, typename QUERY>
 	__forceinline void aabbOverlaps_Internal(
-		const hkcdSimdTree::TransposedAabb& aabb,
+		const hkcdSimdTree::TransposedAabb& aabbT,
 		const hkcdSimdTree::Node* nodes,
 		QUERY& query,
-		const unsigned int* stack,
-		unsigned int* __restrict top)
+		const unsigned int* stackBase,
+		unsigned int* __restrict stack)
 	{
-		size_t count = (size_t)(top - stack);
-		if (count != 0)
+		size_t stackSize = (size_t)(stack - stackBase);
+		if (stackSize != 0)
 		{
 			do
 			{
-				if (B0 && count >= 2)
+				if (B0 && stackSize >= 2)
 				{
-					const hkcdSimdTree::Node* node0 = &nodes[top[-2]];
-					const hkcdSimdTree::Node* node1 = &nodes[top[-1]];
-					top -= 2;
-					processA_leaves<COMPACT>::process(aabb, nodes, node0, query, top);
-					processA_leaves<COMPACT>::process(aabb, nodes, node1, query, top);
+					const hkcdSimdTree::Node* node0 = &nodes[stack[-2]];
+					const hkcdSimdTree::Node* node1 = &nodes[stack[-1]];
+					stack -= 2;
+					processA_leaves<COMPACT>::process(aabbT, nodes, node0, query, stack);
+					processA_leaves<COMPACT>::process(aabbT, nodes, node1, query, stack);
 				}
 				else
 				{
-					--top;
-					processA_leaves<COMPACT>::process(aabb, nodes, &nodes[*top], query, top);
+					--stack;
+					processA_leaves<COMPACT>::process(aabbT, nodes, &nodes[*stack], query, stack);
 				}
-				count = (size_t)(top - stack);
+				stackSize = (size_t)(stack - stackBase);
 				QueryFlushPolicy<HAS_FLUSH>::flushIfNeeded(query);
 			}
-			while (count != 0);
+			while (stackSize != 0);
 		}
 	}
 

@@ -26,9 +26,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbReferencePoseGenerator(Object* apArg1)
+void cleanupLoadedObjecthkbReferencePoseGenerator(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkbReferencePoseGenerator
 
@@ -58,8 +58,8 @@ void* getVtablehkbReferencePoseGenerator()
 {
 	hkFinishLoadedObjectFlag flag;
 	flag.m_flag = 0;
-	hkbReferencePoseGenerator obj(flag);
-	return *(void**)(&obj);
+	hkbReferencePoseGenerator u(flag);
+	return *(void**)(&u);
 }
 }   // namespace ns_getVtablehkbReferencePoseGenerator
 

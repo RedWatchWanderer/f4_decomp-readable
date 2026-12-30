@@ -199,17 +199,17 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-hkOstream* hkOstream_ctor_hkArray(hkOstream* apArg1, void* apArg2)
+hkOstream* hkOstream_ctor_hkArray(hkOstream* apArg1, void* buf)
 {
     apArg1->m_memSizeAndRefCount = 0xffff0001;
     (&apArg1->m0)[0] = hkOstream_vftable;
     apArg1->m_writer = 0;
-    Object2* result = (Object2*)(TlsGetValue(hkMemoryRouter_s_memoryRouter, apArg2));
+    Object2* result = (Object2*)(TlsGetValue(hkMemoryRouter_s_memoryRouter, buf));
     void* result2 = result->m58->vf1(0 + 0x28);
     void* value4 = 0;
     if (result2 != 0)
     {
-        void* result3 = hkArrayStreamWriter_ctor(result2, apArg2, 0 + 1);
+        void* result3 = hkArrayStreamWriter_ctor(result2, buf, 0 + 1);
         value4 = result3;
     }
     if (apArg1->m_writer != 0 && apArg1->m_writer != value4)
@@ -331,12 +331,12 @@ struct Context
 void hkString_snprintf(void* buffer, unsigned int size, const char* format, void* arg);
 void writeString_hkOStream(void* owner, void* buffer);
 
-Context* hkOstream_operator_shl(Context* context, void* arg)
+Context* hkOstream_operator_shl(Context* context, void* p)
 {
-    char buffer[0x2750 - 0x28];
+    char buf[0x2750 - 0x28];
 
-    hkString_snprintf(buffer, sizeof(buffer), str_p, arg);
-    writeString_hkOStream(context->unk10, buffer);
+    hkString_snprintf(buf, sizeof(buf), str_p, p);
+    writeString_hkOStream(context->unk10, buf);
 
     return context;
 }
@@ -423,11 +423,11 @@ struct Owner {
 void hkString_snprintf(void* buffer, uint32_t size, const uint8_t* data, int32_t value);
 void writeString_hkOStream(void* target, const void* buffer);
 
-Owner* hkOstream_operator_shl_short(Owner* owner, int16_t value)
+Owner* hkOstream_operator_shl_short(Owner* owner, int16_t s)
 {
-    WorkBuffer buffer;
-    hkString_snprintf(&buffer, 0x2728, &str_i, value);
-    writeString_hkOStream(owner->unk10, &buffer);
+    WorkBuffer buf;
+    hkString_snprintf(&buf, 0x2728, &str_i, s);
+    writeString_hkOStream(owner->unk10, &buf);
     return owner;
 }
 }   // namespace ns_hkOstream_operator_shl_short
@@ -445,11 +445,11 @@ extern uint8_t str_u;
 void hkString_snprintf(void* buffer, uint32_t size, const void* data, uint16_t value);
 void writeString_hkOStream(void* target, const void* buffer);
 
-Self* hkOstream_operator_shl_ushort(Self* self, uint16_t value)
+Self* hkOstream_operator_shl_ushort(Self* self, uint16_t s)
 {
-    uint8_t buffer[0x2728];
-    hkString_snprintf(buffer, sizeof(buffer), &str_u, value);
-    writeString_hkOStream(self->unk10, buffer);
+    uint8_t buf[0x2728];
+    hkString_snprintf(buf, sizeof(buf), &str_u, s);
+    writeString_hkOStream(self->unk10, buf);
     return self;
 }
 }   // namespace ns_hkOstream_operator_shl_ushort
@@ -467,11 +467,11 @@ extern char str_i[];
 void hkString_snprintf(void*,unsigned int,const char*,void*);
 void writeString_hkOStream(void*,void*);
 
-ParserContext* hkOstream_operator_shl_int(ParserContext* context, uint32_t value)
+ParserContext* hkOstream_operator_shl_int(ParserContext* context, uint32_t i)
 {
-    char buffer[0x2728];
-    hkString_snprintf(buffer, sizeof(buffer), str_i, (void*)value);
-    writeString_hkOStream(context->destination, buffer);
+    char buf[0x2728];
+    hkString_snprintf(buf, sizeof(buf), str_i, (void*)i);
+    writeString_hkOStream(context->destination, buf);
     return context;
 }
 }   // namespace ns_hkOstream_operator_shl_int
@@ -489,11 +489,11 @@ extern char str_u[];
 void hkString_snprintf(void*,unsigned int,const char*,void*);
 void writeString_hkOStream(void*,void*);
 
-ParserContext* hkOstream_operator_shl_uint(ParserContext* context, uint32_t value)
+ParserContext* hkOstream_operator_shl_uint(ParserContext* context, uint32_t u)
 {
-    char buffer[0x2728];
-    hkString_snprintf(buffer, sizeof(buffer), str_u, (void*)value);
-    writeString_hkOStream(context->destination, buffer);
+    char buf[0x2728];
+    hkString_snprintf(buf, sizeof(buf), str_u, (void*)u);
+    writeString_hkOStream(context->destination, buf);
     return context;
 }
 }   // namespace ns_hkOstream_operator_shl_uint
@@ -551,9 +551,9 @@ struct hkVector4f
     float w;
 };
 
-hkOstream& hkOstream_operator_shl_hkVector4f(hkOstream* object, const hkVector4f& vector)
+hkOstream& hkOstream_operator_shl_hkVector4f(hkOstream* object, const hkVector4f& v)
 {
-    object->printf(str_g_g_g_g, (double)vector.x, (double)vector.y, (double)vector.z, (double)vector.w);
+    object->printf(str_g_g_g_g, (double)v.x, (double)v.y, (double)v.z, (double)v.w);
     return *object;
 }
 }   // namespace ns_hkOstream_operator_shl_hkVector4f
@@ -573,9 +573,9 @@ struct hkVector4f
     float w;
 };
 
-hkOstream& hkOstream_operator_shl_hkQuaternionf(hkOstream* object, const hkVector4f& vector)
+hkOstream& hkOstream_operator_shl_hkQuaternionf(hkOstream* object, const hkVector4f& q)
 {
-    object->printf(str_f_f_f_f, (double)vector.x, (double)vector.y, (double)vector.z, (double)vector.w);
+    object->printf(str_f_f_f_f, (double)q.x, (double)q.y, (double)q.z, (double)q.w);
     return *object;
 }
 }   // namespace ns_hkOstream_operator_shl_hkQuaternionf
@@ -687,9 +687,9 @@ public:
 };
 
 
-hkOstream& hkOstream_operator_shl_hkVector4d(hkOstream* object, hkVector4d const& vector)
+hkOstream& hkOstream_operator_shl_hkVector4d(hkOstream* object, hkVector4d const& v)
 {
-    object->printf("[%g,%g,%g,%g]", vector.x, vector.y, vector.z, vector.w);
+    object->printf("[%g,%g,%g,%g]", v.x, v.y, v.z, v.w);
     return *object;
 }
 }   // namespace ns_hkOstream_operator_shl_hkVector4d
@@ -761,12 +761,12 @@ struct Context
 void hkString_snprintf(void* buffer, unsigned int size, const char* format, void* arg);
 void writeString_hkOStream(void* owner, void* buffer);
 
-Context* hkOstream_operator_shl_int64(Context* context, void* arg)
+Context* hkOstream_operator_shl_int64(Context* context, void* i)
 {
-    char buffer[0x2750 - 0x28];
+    char buf[0x2750 - 0x28];
 
-    hkString_snprintf(buffer, sizeof(buffer), str_I64i, arg);
-    writeString_hkOStream(context->unk10, buffer);
+    hkString_snprintf(buf, sizeof(buf), str_I64i, i);
+    writeString_hkOStream(context->unk10, buf);
 
     return context;
 }
@@ -786,12 +786,12 @@ struct Context
 void hkString_snprintf(void* buffer, unsigned int size, const char* format, void* arg);
 void writeString_hkOStream(void* owner, void* buffer);
 
-Context* hkOstream_operator_shl_uint64(Context* context, void* arg)
+Context* hkOstream_operator_shl_uint64(Context* context, void* i)
 {
-    char buffer[0x2750 - 0x28];
+    char buf[0x2750 - 0x28];
 
-    hkString_snprintf(buffer, sizeof(buffer), str_I64u, arg);
-    writeString_hkOStream(context->unk10, buffer);
+    hkString_snprintf(buf, sizeof(buf), str_I64u, i);
+    writeString_hkOStream(context->unk10, buf);
 
     return context;
 }
@@ -1217,10 +1217,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkArrayStreamWriter_operator_new(unsigned long long value)
+void hkArrayStreamWriter_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkArrayStreamWriter_operator_new
 
@@ -1247,10 +1247,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkMemoryTrackStreamWriter_operator_new(unsigned long long value)
+void hkMemoryTrackStreamWriter_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkMemoryTrackStreamWriter_operator_new
 
@@ -1305,13 +1305,13 @@ typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
-void hkMemoryTrack_operator_delete(int64_t argument1)
+void hkMemoryTrack_operator_delete(int64_t p)
 {
   int64_t value1;
 
-  if (argument1 != 0) {
+  if (p != 0) {
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(argument1), (uint64_t)(0x20));
+    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(p), (uint64_t)(0x20));
   }
   return;
 }

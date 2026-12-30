@@ -72,14 +72,14 @@ struct hknpCompoundShapeCinfo
 };
 
 
-hknpCompoundShapeCinfo* hknpCompoundShapeCinfo_ctor_hknpShapeInstance(hknpCompoundShapeCinfo* apArg1, void* apArg2, int apArg3, void* apArg4)
+hknpCompoundShapeCinfo* hknpCompoundShapeCinfo_ctor_hknpShapeInstance(hknpCompoundShapeCinfo* apArg1, void* instances, int numInstances, void* massConfig)
 {
-    apArg1->m_instances = apArg2;
-    apArg1->m_numInstances = apArg3;
+    apArg1->m_instances = instances;
+    apArg1->m_numInstances = numInstances;
     apArg1->m_capacity = 0;
     apArg1->m_isMutable = 0;
     apArg1->m_instanceIdsOut = 0;
-    apArg1->m_massConfig = apArg4;
+    apArg1->m_massConfig = massConfig;
     return apArg1;
 }
 }   // namespace ns_hknpCompoundShapeCinfo_ctor_hknpShapeInstance
@@ -235,9 +235,9 @@ struct hknpCompoundShape
 
 void hkAabbUtil_calcAabb_hkTransformf(void*, void*);
 
-void hknpCompoundShape_calcAabb(hknpCompoundShape* apArg1, void* apArg2)
+void hknpCompoundShape_calcAabb(hknpCompoundShape* apArg1, void* transform)
 {
-    hkAabbUtil_calcAabb_hkTransformf(apArg2, &apArg1->m80);
+    hkAabbUtil_calcAabb_hkTransformf(transform, &apArg1->m80);
 }
 }   // namespace ns_hknpCompoundShape_calcAabb
 
@@ -663,9 +663,9 @@ public:
 };
 
 // src: 0x14165a6e0 compound shape virtual method symbol
-int hknpCompoundShape::getShapeKeys(unsigned *keys, int maxKeys, unsigned previousKey,
+int hknpCompoundShape::getShapeKeys(unsigned *shapeKeysOut, int capacity, unsigned previousKey,
                                     const GetShapeKeysConfig &config) const {
-    GetShapeKeysConfig child = config;
+    GetShapeKeysConfig childConfig = config;
     int numKeys = 0;
     int i;
     if (previousKey == ~0u) {
@@ -684,12 +684,12 @@ int hknpCompoundShape::getShapeKeys(unsigned *keys, int maxKeys, unsigned previo
             continue;
         if (config.m_mask && !static_cast<const hknpCompoundShapeKeyMask *>(config.m_mask)->isInstanceEnabled(id))
             continue;
-        child.m_parentShapeKeyPath = config.m_parentShapeKeyPath;
-        child.m_parentShapeKeyPath.append(i, m_numShapeKeyBits);
-        child.m_mask = 0;
-        numKeys += instance.m_shape->getShapeKeys(keys + numKeys, maxKeys - numKeys, previousKey, child);
-        if (numKeys == maxKeys)
-            return maxKeys;
+        childConfig.m_parentShapeKeyPath = config.m_parentShapeKeyPath;
+        childConfig.m_parentShapeKeyPath.append(i, m_numShapeKeyBits);
+        childConfig.m_mask = 0;
+        numKeys += instance.m_shape->getShapeKeys(shapeKeysOut + numKeys, capacity - numKeys, previousKey, childConfig);
+        if (numKeys == capacity)
+            return capacity;
     }
     return numKeys;
 }
@@ -1368,12 +1368,12 @@ struct HashTable
 
 void hkArrayUtil_reserve(HashSlot* slot, void* key, HashTable* table, int capacity, int mode);
 
-HashSlot* hkArrayBase_hkFreeListArrayElement_hknpShapeInstance_reserveExactly(HashTable* table, HashSlot* slot, void* key, int capacity)
+HashSlot* hkArrayBase_hkFreeListArrayElement_hknpShapeInstance_reserveExactly(HashTable* table, HashSlot* slot, void* alloc, int n)
 {
     const int count = table->count & 0x3FFFFFFF;
-    if (count < capacity)
+    if (count < n)
     {
-        hkArrayUtil_reserve(slot, key, table, capacity, 0x80);
+        hkArrayUtil_reserve(slot, alloc, table, n, 0x80);
     }
     else
     {
@@ -1642,10 +1642,10 @@ struct SourceStruct
 extern uint8_t hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
 
-uint32_t* hkArray_reserveExactly_hknpShapeInstance(SourceStruct* src, uint32_t* out, int value)
+uint32_t* hkArray_reserveExactly_hknpShapeInstance(SourceStruct* src, uint32_t* out, int size)
 {
-    if ((src->field & 0x3fffffff) < value)
-        hkArrayUtil_reserve((HashSlot*)out, (void*)&hkContainerHeapAllocator_s_alloc, (HashTable*)src, value, 0x80);
+    if ((src->field & 0x3fffffff) < size)
+        hkArrayUtil_reserve((HashSlot*)out, (void*)&hkContainerHeapAllocator_s_alloc, (HashTable*)src, size, 0x80);
     else
         *out = 0;
     return out;

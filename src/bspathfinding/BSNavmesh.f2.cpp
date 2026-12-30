@@ -101,14 +101,14 @@ struct BSNavmesh {
     bool GetBounds(NiPoint3& outPos, NiPoint3& outRot);
 };
 
-bool BSNavmesh::GetBounds(NiPoint3& outPos, NiPoint3& outRot)
+bool BSNavmesh::GetBounds(NiPoint3& aRetMin, NiPoint3& aRetMax)
 {
-    outPos.x = position.x;
-    outPos.y = position.y;
-    outPos.z = position.z;
-    outRot.x = rotation.x;
-    outRot.y = rotation.y;
-    outRot.z = rotation.z;
+    aRetMin.x = position.x;
+    aRetMin.y = position.y;
+    aRetMin.z = position.z;
+    aRetMax.x = rotation.x;
+    aRetMax.y = rotation.y;
+    aRetMax.z = rotation.z;
 
     if (flag == 0 && real_7f7fffff == position.x)
         return false;
@@ -289,37 +289,37 @@ private:
 };
 
 // src: reasoned name, confirmed by the registered symbol
-unsigned short BSNavmesh::FindTriangleForLocation(const NiPoint3& location, FindTriangleForLocationFilter& filter, float& distance) const
+unsigned short BSNavmesh::FindTriangleForLocation(const NiPoint3& arLocation, FindTriangleForLocationFilter& arFilter, float& arfOutZDiff) const
 {
     const unsigned short invalidTriangle = 0xffff;
     unsigned short closestTriangle = invalidTriangle;
     float closestDistance = FLT_MAX;
-    const BSTArray<unsigned short>* candidates = 0;
-    grid.GetTriangleData(location, candidates);
-    if (candidates) {
-        const unsigned candidateCount = candidates->size;
+    const BSTArray<unsigned short>* ptriArray = 0;
+    grid.GetTriangleData(arLocation, ptriArray);
+    if (ptriArray) {
+        const unsigned candidateCount = ptriArray->size;
         bool found = false;
         for (unsigned index = 0; index < candidateCount; ++index) {
             if (found) {
                 break;
             }
-            const unsigned short triangle = (*candidates)[index];
-            float triangleDistance;
+            const unsigned short triangle = (*ptriArray)[index];
+            float fzdiff;
             const BSNavmeshTriangle& candidate = triangles[triangle];
             if (candidate.IsDisabled()) {
                 continue;
             }
-            if (IsPointInsideTriangle(triangle, location, filter, triangleDistance)) {
-                triangleDistance = fabsf(triangleDistance);
-                if (triangleDistance < closestDistance) {
+            if (IsPointInsideTriangle(triangle, arLocation, arFilter, fzdiff)) {
+                fzdiff = fabsf(fzdiff);
+                if (fzdiff < closestDistance) {
                     closestTriangle = triangle;
-                    closestDistance = triangleDistance;
-                    found = triangleDistance < 1.0f;
+                    closestDistance = fzdiff;
+                    found = fzdiff < 1.0f;
                 }
             }
         }
         if (closestTriangle != invalidTriangle) {
-            distance = closestDistance;
+            arfOutZDiff = closestDistance;
         }
     }
     return closestTriangle;
@@ -412,35 +412,35 @@ private:
 };
 
 // src: reasoned name, confirmed by the registered symbol
-bool BSNavmesh::FindClosestTriangleForLocation(const NiPoint3& location, FindTriangleForLocationFilter& filter,
-                                               unsigned short& outTriangle, bool& outInside, float* outZDiff) const
+bool BSNavmesh::FindClosestTriangleForLocation(const NiPoint3& arLocation, FindTriangleForLocationFilter& arFilter,
+                                               unsigned short& arRetTriIndex, bool& arbRetOnTriangle, float* apfClosestZ) const
 {
     const unsigned short invalidTriangle = 0xffff;
     unsigned short closestTriangle = invalidTriangle;
     float closestDistance = FLT_MAX;
     float closestZDiff = FLT_MAX;
-    const BSTArray<unsigned short>* candidates = 0;
-    MeshGrid.GetTriangleData(location, candidates);
-    if (candidates && candidates->size) {
+    const BSTArray<unsigned short>* ptriArray = 0;
+    MeshGrid.GetTriangleData(arLocation, ptriArray);
+    if (ptriArray && ptriArray->size) {
         bool inside = false;
-        const unsigned short candidateCount = static_cast<unsigned short>(candidates->size);
+        const unsigned short candidateCount = static_cast<unsigned short>(ptriArray->size);
         bool closeEnough = false;
         for (unsigned short index = 0; index < candidateCount; ++index) {
             if (closeEnough) {
                 break;
             }
-            const unsigned short triangleIndex = (*candidates)[index];
+            const unsigned short triangleIndex = (*ptriArray)[index];
             if (Triangles[triangleIndex].IsDisabled()) {
                 continue;
             }
-            float zDiff;
-            if (IsPointInsideTriangle(triangleIndex, location, filter, zDiff)) {
+            float fzdiff;
+            if (IsPointInsideTriangle(triangleIndex, arLocation, arFilter, fzdiff)) {
                 inside = true;
-                zDiff = fabsf(zDiff);
-                if (zDiff < closestZDiff) {
+                fzdiff = fabsf(fzdiff);
+                if (fzdiff < closestZDiff) {
                     closestTriangle = triangleIndex;
-                    closestZDiff = zDiff;
-                    if (zDiff < 1.0f) {
+                    closestZDiff = fzdiff;
+                    if (fzdiff < 1.0f) {
                         closeEnough = true;
                     }
                 }
@@ -454,15 +454,15 @@ bool BSNavmesh::FindClosestTriangleForLocation(const NiPoint3& location, FindTri
             center += Vertices[triangle.vertices[1]];
             center += Vertices[triangle.vertices[2]];
             center *= 0.333333f;
-            const float distance = (center - location).SqrLength();
-            if (distance < closestDistance && filter(location, *this, triangleIndex, center)) {
+            const float distance = (center - arLocation).SqrLength();
+            if (distance < closestDistance && arFilter(arLocation, *this, triangleIndex, center)) {
                 closestTriangle = triangleIndex;
                 closestDistance = distance;
             }
         }
         if (closestTriangle != invalidTriangle) {
-            outTriangle = closestTriangle;
-            outInside = inside;
+            arRetTriIndex = closestTriangle;
+            arbRetOnTriangle = inside;
         }
     } else {
         const unsigned short triangleCount = static_cast<unsigned short>(Triangles.size);
@@ -472,19 +472,19 @@ bool BSNavmesh::FindClosestTriangleForLocation(const NiPoint3& location, FindTri
             center += Vertices[triangle.vertices[1]];
             center += Vertices[triangle.vertices[2]];
             center *= 0.333333f;
-            const float distance = (center - location).SqrLength();
-            if (distance < closestDistance && filter(location, *this, triangleIndex, center)) {
+            const float distance = (center - arLocation).SqrLength();
+            if (distance < closestDistance && arFilter(arLocation, *this, triangleIndex, center)) {
                 closestTriangle = triangleIndex;
                 closestDistance = distance;
             }
         }
         if (closestTriangle != invalidTriangle) {
-            outTriangle = closestTriangle;
-            outInside = false;
+            arRetTriIndex = closestTriangle;
+            arbRetOnTriangle = false;
         }
     }
-    if (outZDiff) {
-        *outZDiff = closestZDiff;
+    if (apfClosestZ) {
+        *apfClosestZ = closestZDiff;
     }
     return closestTriangle != invalidTriangle;
 }
@@ -729,22 +729,22 @@ public:
 };
 
 // src: PC_PDB_2019 0x1424b3900
-bool BSNavmesh::FindRandomPointWithinRadius(const NiPoint3& a_center, float a_radius, NiPoint3* a_result)
+bool BSNavmesh::FindRandomPointWithinRadius(const NiPoint3& aStartLocation, float aRadius, NiPoint3* apRet1)
 {
     bool found = false;
-    NiPoint3 offset = NiPoint3_ZERO;
+    NiPoint3 testpoint = NiPoint3_ZERO;
     for (unsigned int attempt = 0; attempt < 8 && !found; ++attempt) {
-        const float x = BSRandom::Float(-a_radius, a_radius);
-        const float maxY = sqrtf(a_radius * a_radius - x * x);
+        const float x = BSRandom::Float(-aRadius, aRadius);
+        const float maxY = sqrtf(aRadius * aRadius - x * x);
         const float y = BSRandom::Float(-maxY, maxY);
-        offset.x = x;
-        offset.y = y;
+        testpoint.x = x;
+        testpoint.y = y;
         float height;
-        found = FindTriangleForLocation(offset + a_center, BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS->defaultFilter, height) != 0xffff;
+        found = FindTriangleForLocation(testpoint + aStartLocation, BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS->defaultFilter, height) != 0xffff;
     }
     if (found) {
-        offset += a_center;
-        *a_result = MoveAwayFromEdge(offset, 64.0f);
+        testpoint += aStartLocation;
+        *apRet1 = MoveAwayFromEdge(testpoint, 64.0f);
         return true;
     }
     return found;
@@ -1073,22 +1073,22 @@ private:
 };
 
 // src: PC_PDB_2019 0x1424b4a60
-void BSNavmesh::FindInterectingEdge2(BSNavMeshInternal::FIEResult& result, uint16_t triangleIndex,
-                                    int ignoreEdge, const NiPoint3& start, NiPoint3& end) {
+void BSNavmesh::FindInterectingEdge2(BSNavMeshInternal::FIEResult& arResult, uint16_t ausTri,
+                                    int aIgnoreEdge, const NiPoint3& aStartPoint, NiPoint3& aEndPoint) {
     using BSNavMeshInternal::FIEResult;
-    result.edge = -1;
-    result.type = FIEResult::kNone;
+    arResult.edge = -1;
+    arResult.type = FIEResult::kNone;
 
-    NiPoint3 points[3];
+    NiPoint3 edgeVerts[3];
     for (int corner = 0; corner < 3; ++corner)
-        points[corner] = vertices[triangles[triangleIndex].vertices[corner]];
+        edgeVerts[corner] = vertices[triangles[ausTri].vertices[corner]];
 
-    for (int edge = 0; edge < 3 && result.type == FIEResult::kNone; ++edge) {
+    for (int edge = 0; edge < 3 && arResult.type == FIEResult::kNone; ++edge) {
         const int next = (edge + 1) % 3;
-        if (edge != ignoreEdge && points[edge] != points[next] &&
-            BSNavmeshMath::Find2DIntersectionStable(points[edge], points[next], start, end, &result.point)) {
-            result.type = FIEResult::kIntersection;
-            result.edge = edge;
+        if (edge != aIgnoreEdge && edgeVerts[edge] != edgeVerts[next] &&
+            BSNavmeshMath::Find2DIntersectionStable(edgeVerts[edge], edgeVerts[next], aStartPoint, aEndPoint, &arResult.point)) {
+            arResult.type = FIEResult::kIntersection;
+            arResult.edge = edge;
         }
     }
 }

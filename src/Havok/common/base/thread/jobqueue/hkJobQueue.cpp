@@ -500,23 +500,23 @@ struct hkJobQueue {
     int32_t getQueueIndexForJob(const uint8_t* key);
 };
 
-int32_t hkJobQueue::getQueueIndexForJob(const uint8_t* key)
+int32_t hkJobQueue::getQueueIndexForJob(const uint8_t* job)
 {
     int64_t count = m_numCustomJobs;
     int32_t index = 0;
     int64_t i = 0;
     if (count > 0) {
         uint8_t* entry = entries;
-        uint8_t key1 = key[1];
+        uint8_t key1 = job[1];
         do {
-            if (key1 == entry[-4] && key[0] == entry[0])
+            if (key1 == entry[-4] && job[0] == entry[0])
                 return entries[index * 8 + 1];
             ++i;
             ++index;
             entry += 8;
         } while (i < count);
     }
-    return key[1] + m_cpuTypesQueuesBegin;
+    return job[1] + m_cpuTypesQueuesBegin;
 }
 }   // namespace ns_hkJobQueue_getQueueIndexForJob
 
@@ -705,7 +705,7 @@ struct JobQueueEntry
 }  // namespace hkJobQueue
 
 template <typename T>
-T* hkAllocateChunk(int numberOfObjects, int chunkLimit)
+T* hkAllocateChunk(int numberOfObjects, int cl)
 {
     hkThreadLocalAllocator* tls = (hkThreadLocalAllocator*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     return (T*)tls->m_allocator->AllocateChunk(numberOfObjects * (int)sizeof(T));
@@ -1190,13 +1190,13 @@ typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
-void hkSemaphore_operator_delete(int64_t argument1)
+void hkSemaphore_operator_delete(int64_t p)
 {
   int64_t value1;
 
-  if (argument1 != 0) {
+  if (p != 0) {
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(argument1), (uint64_t)(8));
+    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(p), (uint64_t)(8));
   }
   return;
 }
@@ -1890,13 +1890,13 @@ extern char hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserveMore(void* allocator, Object2* array, uint32_t itemSize);
 void hkJobQueue_updateJobQueryRules(hkJobQueue* owner);
 
-void hkJobQueue::registerJobWithCpuThread(int32_t a, uint8_t b, int32_t c)
+void hkJobQueue::registerJobWithCpuThread(int32_t jobType, uint8_t subType, int32_t threadId)
 {
     int32_t count = m_customJobSetup.size;
     if (count >= 1) {
         for (int64_t i = 0; i < count; ++i) {
             CustomJobTypeSetup* entry = &m_customJobSetup.data[i];
-            if (entry->m_jobType == a && entry->m_jobSubType == b && entry->m_threadId == c)
+            if (entry->m_jobType == jobType && entry->m_jobSubType == subType && entry->m_threadId == threadId)
                 return;
         }
     }
@@ -1908,9 +1908,9 @@ void hkJobQueue::registerJobWithCpuThread(int32_t a, uint8_t b, int32_t c)
     int32_t index = array->size;
     CustomJobTypeSetup* slot = &array->data[index];
     array->size = index + 1;
-    slot->m_jobType = a;
-    slot->m_jobSubType = b;
-    slot->m_threadId = c;
+    slot->m_jobType = jobType;
+    slot->m_jobSubType = subType;
+    slot->m_threadId = threadId;
     hkJobQueue_updateJobQueryRules(this);
 }
 }   // namespace ns_hkJobQueue_registerJobWithCpuThread
@@ -2024,17 +2024,17 @@ void* hkJobQueue_releaseWaitingThreads(void*, void*, void*) throw();
 void* hkJobQueue_lockQueue(void*, void*);
 void hkJobQueue_unlockQueue(void*, void*);
 
-void hkJobQueue::setWaitPolicy(int apArg2)
+void hkJobQueue::setWaitPolicy(int waitPolicy)
 {
     void* __restrict result;
     {
-        unsigned char tmp[544];
-        result = hkJobQueue_lockQueue(this, tmp);
+        unsigned char dynamicDataStorage[544];
+        result = hkJobQueue_lockQueue(this, dynamicDataStorage);
     }
     void* __restrict value2;
     value2 = m_data;
-    m_data->m_waitPolicy = apArg2;
-    if (0 == apArg2)
+    m_data->m_waitPolicy = waitPolicy;
+    if (0 == waitPolicy)
     {
         hkJobQueue_releaseWaitingThreads(this, result, value2);
     }
@@ -2158,11 +2158,11 @@ struct JobQueueEntry
 void hkString_memCpy(JobQueueEntry* output, hkJob* source, uint16_t arg);
 void hkJobQueue_addJob_JobQueueEntry(void* target, JobQueueEntry* buffer, uint32_t value);
 
-void hkJobQueue_addJob_hkJob(hkJobQueue* target, hkJob& source, uint32_t value)
+void hkJobQueue_addJob_hkJob(hkJobQueue* target, hkJob& job, uint32_t priority)
 {
-    JobQueueEntry buffer;
-    hkString_memCpy(&buffer, &source, source.m_size);
-    hkJobQueue_addJob_JobQueueEntry(target, &buffer, value);
+    JobQueueEntry entry;
+    hkString_memCpy(&entry, &job, job.m_size);
+    hkJobQueue_addJob_JobQueueEntry(target, &entry, priority);
 }
 }   // namespace ns_hkJobQueue_addJob_hkJob
 
@@ -2277,17 +2277,17 @@ extern "C" void hkString_memCpy(void* destination, const void* source, int numBy
 
 // src: PC_PDB_2019 0x1418f2170
 template <>
-void hkQueue<hkJobQueue::JobQueueEntry>::setCapacity(int capacity)
+void hkQueue<hkJobQueue::JobQueueEntry>::setCapacity(int n)
 {
-    if (m_capacity >= capacity)
+    if (m_capacity >= n)
         return;
 
     const int doubledCapacity = m_capacity * 2;
-    capacity = doubledCapacity >= capacity ? doubledCapacity : capacity;
+    n = doubledCapacity >= n ? doubledCapacity : n;
 
     const int entryBytes = sizeof(hkJobQueue::JobQueueEntry);
     hkJobQueue::JobQueueEntry* data = static_cast<hkJobQueue::JobQueueEntry*>(
-        hkMemoryRouter::getInstance().heap().blockAlloc(capacity * entryBytes));
+        hkMemoryRouter::getInstance().heap().blockAlloc(n * entryBytes));
     if (data && m_data)
     {
         if (m_size)
@@ -2315,6 +2315,6 @@ void hkQueue<hkJobQueue::JobQueueEntry>::setCapacity(int capacity)
         hkMemoryRouter::getInstance().heap().blockFree(oldData, oldCapacity * entryBytes);
     }
     m_data = data;
-    m_capacity = capacity;
+    m_capacity = n;
 }
 }   // namespace ns_hkQueue_hkJobQueue_JobQueueEntry_setCapacity

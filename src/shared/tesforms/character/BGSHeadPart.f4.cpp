@@ -482,10 +482,10 @@ bool BGSHeadPart::Load(TESFile *apFile) {
       break;
     }
     case CHUNK_MODS: {
-      unsigned uitempint = 0;
-      apFile->GetChunkData(&uitempint, 4);
+      unsigned uitempInt = 0;
+      apFile->GetChunkData(&uitempInt, 4);
       static_cast<BGSModelMaterialSwap *>(this)->pMaterialSwap =
-          (void *)uitempint;
+          (void *)uitempInt;
       break;
     }
     case CHUNK_PTRN:

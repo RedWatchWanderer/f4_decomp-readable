@@ -55,12 +55,12 @@ void atexit_atonexit(void* arg);
 bool MenuControls_lambda_d145360e_operator_call(void* unused)
 {
     int32_t flags = S20_MenuControls;
-    bool found = false;
+    bool bblockPipboy = false;
     if (!(flags & 1))
     {
         S20_MenuControls = flags | 1;
         new (&blockPipboy) BSFixedString("bBlockPipboy");
         atexit_atonexit(&atexit_lambda_d145360e_operator_blockPipboy);
     }
-    return pPlayer_2->iface.unkA8(&blockPipboy, &found) && found;
+    return pPlayer_2->iface.unkA8(&blockPipboy, &bblockPipboy) && bblockPipboy;
 }

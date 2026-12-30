@@ -24,12 +24,12 @@
 namespace ns_Scaleform_Ptr_Scaleform_GFx_MovieDefImpl_BindTaskData_ctor {
 void Scaleform_RefCountImpl_AddRef(void* object);
 
-ObjectSlot* Scaleform_Ptr_Scaleform_GFx_MovieDefImpl_BindTaskData_ctor(ObjectSlot* destination, ObjectSlot* source)
+ObjectSlot* Scaleform_Ptr_Scaleform_GFx_MovieDefImpl_BindTaskData_ctor(ObjectSlot* destination, ObjectSlot* src)
 {
-    void* object = source->object;
+    void* object = src->object;
     if (object)
         Scaleform_RefCountImpl_AddRef(object);
-    destination->object = source->object;
+    destination->object = src->object;
     return destination;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_GFx_MovieDefImpl_BindTaskData_ctor
@@ -1021,9 +1021,9 @@ struct Object
 
 void* Scaleform_HashSetBase_findIndexAlt_bool_AllocatorGH(void*, void*, void*);
 
-void* Scaleform_Hash_FindAlt(void* apArg1, Object* apArg2, void* apArg3)
+void* Scaleform_Hash_FindAlt(void* apArg1, Object* apArg2, void* key)
 {
-    void* result = Scaleform_HashSetBase_findIndexAlt_bool_AllocatorGH(apArg1, apArg3, apArg3);
+    void* result = Scaleform_HashSetBase_findIndexAlt_bool_AllocatorGH(apArg1, key, key);
     if ((__int64)result >= 0)
     {
         apArg2->m8 = result;
@@ -1048,9 +1048,9 @@ struct Object
 
 void* Scaleform_HashSetBase_findIndexAlt_bool_AllocatorGH(void*, void*, void*);
 
-void* Scaleform_HashSetBase_FindAlt_bool(void* apArg1, Object* apArg2, void* apArg3)
+void* Scaleform_HashSetBase_FindAlt_bool(void* apArg1, Object* apArg2, void* key)
 {
-    void* result = Scaleform_HashSetBase_findIndexAlt_bool_AllocatorGH(apArg1, apArg3, apArg3);
+    void* result = Scaleform_HashSetBase_findIndexAlt_bool_AllocatorGH(apArg1, key, key);
     if ((__int64)result >= 0)
     {
         apArg2->m8 = result;
@@ -1075,9 +1075,9 @@ struct Object
 
 void* Scaleform_HashSetBase_findIndexAlt_uint_NoCaseKey(void*, void*, void*);
 
-void* Scaleform_HashSetBase_FindAlt_uint(void* apArg1, Object* apArg2, void* apArg3)
+void* Scaleform_HashSetBase_FindAlt_uint(void* apArg1, Object* apArg2, void* key)
 {
-    void* result = Scaleform_HashSetBase_findIndexAlt_uint_NoCaseKey(apArg1, apArg3, apArg3);
+    void* result = Scaleform_HashSetBase_findIndexAlt_uint_NoCaseKey(apArg1, key, key);
     if ((__int64)result >= 0)
     {
         apArg2->m8 = result;
@@ -1102,9 +1102,9 @@ struct Object
 
 void* Scaleform_HashSetBase_findIndexAlt_ResourceHandle(void*, void*, void*);
 
-void* Scaleform_HashSetBase_FindAlt_StringLH_HashNode_ResourceHandle(void* apArg1, Object* apArg2, void* apArg3)
+void* Scaleform_HashSetBase_FindAlt_StringLH_HashNode_ResourceHandle(void* apArg1, Object* apArg2, void* key)
 {
-    void* result = Scaleform_HashSetBase_findIndexAlt_ResourceHandle(apArg1, apArg3, apArg3);
+    void* result = Scaleform_HashSetBase_findIndexAlt_ResourceHandle(apArg1, key, key);
     if ((__int64)result >= 0)
     {
         apArg2->m8 = result;
@@ -1129,9 +1129,9 @@ struct Object
 
 void* Scaleform_HashSetBase_findIndexAlt_uint_NoCaseKey(void*, void*, void*);
 
-void* Scaleform_StringHashLH_FindAlt_uint(void* apArg1, Object* apArg2, void* apArg3)
+void* Scaleform_StringHashLH_FindAlt_uint(void* apArg1, Object* apArg2, void* key)
 {
-    void* result = Scaleform_HashSetBase_findIndexAlt_uint_NoCaseKey(apArg1, apArg3, apArg3);
+    void* result = Scaleform_HashSetBase_findIndexAlt_uint_NoCaseKey(apArg1, key, key);
     if ((__int64)result >= 0)
     {
         apArg2->m8 = result;
@@ -1156,9 +1156,9 @@ struct Object
 
 void* Scaleform_HashSetBase_findIndexAlt_ResourceHandle(void*, void*, void*);
 
-void* Scaleform_StringHashLH_FindAlt_GFx(void* apArg1, Object* apArg2, void* apArg3)
+void* Scaleform_StringHashLH_FindAlt_GFx(void* apArg1, Object* apArg2, void* key)
 {
-    void* result = Scaleform_HashSetBase_findIndexAlt_ResourceHandle(apArg1, apArg3, apArg3);
+    void* result = Scaleform_HashSetBase_findIndexAlt_ResourceHandle(apArg1, key, key);
     if ((__int64)result >= 0)
     {
         apArg2->m8 = result;
@@ -1375,14 +1375,14 @@ struct StringHash
 int64_t Scaleform_HashSetBase_findIndexAlt_uint_NoCaseKey(const void* a_set, const NoCaseKey& a_key);
 
 // src: PC_PDB_2019 0x1421edf70
-bool StringHash::Scaleform_StringHashLH_GetAlt_uint_NoCaseKey(const NoCaseKey& a_key, unsigned int* a_value) const
+bool StringHash::Scaleform_StringHashLH_GetAlt_uint_NoCaseKey(const NoCaseKey& key, unsigned int* pvalue) const
 {
-    int64_t index = Scaleform_HashSetBase_findIndexAlt_uint_NoCaseKey(this, a_key);
+    int64_t index = Scaleform_HashSetBase_findIndexAlt_uint_NoCaseKey(this, key);
     if (index >= 0) {
         HashNode* node = m_nodes + (index + 1);
         if (node != 0) {
-            if (a_value != 0) {
-                *a_value = node->m_value;
+            if (pvalue != 0) {
+                *pvalue = node->m_value;
             }
             return true;
         }
@@ -2651,17 +2651,17 @@ struct Node {
     uint32_t unk14;
 };
 
-int64_t Scaleform_HashSetBase_findIndexCore_uint_FixedSizeHash(void** containerPtr, uint32_t* keyPtr, uint64_t index)
+int64_t Scaleform_HashSetBase_findIndexCore_uint_FixedSizeHash(void** containerPtr, uint32_t* keyPtr, uint64_t hashValue)
 {
     uint64_t* entries = (uint64_t*)*containerPtr;
-    int64_t result = index;
+    int64_t result = hashValue;
 
-    Node* node = (Node*)&entries[(index + 1) * 3 - 1];
-    if (node->next != -2 && node->key == index)
+    Node* node = (Node*)&entries[(hashValue + 1) * 3 - 1];
+    if (node->next != -2 && node->key == hashValue)
     {
         for (;;)
         {
-            if (node->key == index && node->value == *keyPtr)
+            if (node->key == hashValue && node->value == *keyPtr)
                 return result;
 
             int64_t next = node->next;
@@ -2704,16 +2704,16 @@ public:
     HashTable* table;
 };
 
-int64_t HashSetBase::findIndexCore(ShapeMeshProvider* const& key, uintptr_t hash) const
+int64_t HashSetBase::findIndexCore(ShapeMeshProvider* const& key, uintptr_t hashValue) const
 {
     HashTable* table = this->table;
-    HashNode* entry = &table->entries[hash];
-    uintptr_t index = hash;
-    if (entry->next == -2 || entry->hash != hash)
+    HashNode* entry = &table->entries[hashValue];
+    uintptr_t index = hashValue;
+    if (entry->next == -2 || entry->hash != hashValue)
         return -1;
     while (true)
     {
-        if (entry->hash == hash && entry->value == key)
+        if (entry->hash == hashValue && entry->value == key)
             return index;
         index = entry->next;
         if (index == -1)
@@ -3452,13 +3452,13 @@ struct Object2
 
 void Scaleform_ArrayDataDH_Append_MovieDataDef(Object*, void*, void*);
 
-void* Scaleform_ArrayBase_ctor_MovieDataDef(Object* apArg1, Object2* apArg2)
+void* Scaleform_ArrayBase_ctor_MovieDataDef(Object* apArg1, Object2* a)
 {
     apArg1->m0 = 0;
     apArg1->m8 = 0;
     apArg1->m10 = 0;
-    apArg1->m18 = apArg2->m18;
-    Scaleform_ArrayDataDH_Append_MovieDataDef(apArg1, apArg2->m0, apArg2->m8);
+    apArg1->m18 = a->m18;
+    Scaleform_ArrayDataDH_Append_MovieDataDef(apArg1, a->m0, a->m8);
     return apArg1;
 }
 }   // namespace ns_Scaleform_ArrayBase_ctor_MovieDataDef
@@ -3486,13 +3486,13 @@ struct Object2
 
 void Scaleform_ArrayDataDH_Append_MovieDataDef(Object*, void*, void*);
 
-void* Scaleform_ArrayDH_ctor_MovieDataDef(Object* apArg1, Object2* apArg2)
+void* Scaleform_ArrayDH_ctor_MovieDataDef(Object* apArg1, Object2* a)
 {
     apArg1->m0 = 0;
     apArg1->m8 = 0;
     apArg1->m10 = 0;
-    apArg1->m18 = apArg2->m18;
-    Scaleform_ArrayDataDH_Append_MovieDataDef(apArg1, apArg2->m0, apArg2->m8);
+    apArg1->m18 = a->m18;
+    Scaleform_ArrayDataDH_Append_MovieDataDef(apArg1, a->m0, a->m8);
     return apArg1;
 }
 }   // namespace ns_Scaleform_ArrayDH_ctor_MovieDataDef
@@ -3520,13 +3520,13 @@ struct Object2
 
 void Scaleform_ArrayDataDH_Append_MovieDataDef(Object*, void*, void*);
 
-void* Scaleform_ArrayDataDH_ctor_MovieDataDef(Object* apArg1, Object2* apArg2)
+void* Scaleform_ArrayDataDH_ctor_MovieDataDef(Object* apArg1, Object2* a)
 {
     apArg1->m0 = 0;
     apArg1->m8 = 0;
     apArg1->m10 = 0;
-    apArg1->m18 = apArg2->m18;
-    Scaleform_ArrayDataDH_Append_MovieDataDef(apArg1, apArg2->m0, apArg2->m8);
+    apArg1->m18 = a->m18;
+    Scaleform_ArrayDataDH_Append_MovieDataDef(apArg1, a->m0, a->m8);
     return apArg1;
 }
 }   // namespace ns_Scaleform_ArrayDataDH_ctor_MovieDataDef
@@ -3630,10 +3630,10 @@ struct Object2
 
 void Scaleform_StringLH_CopyConstructHelper(void*, void*);
 
-void* Scaleform_HashNode_ctor_GFx_ResourceId_StringLH_FixedSizeHash(Object2* apArg1, Object* apArg2)
+void* Scaleform_HashNode_ctor_GFx_ResourceId_StringLH_FixedSizeHash(Object2* apArg1, Object* src)
 {
-    apArg1->m0 = apArg2->m0;
-    Scaleform_StringLH_CopyConstructHelper(&apArg1->m8, &apArg2->m8);
+    apArg1->m0 = src->m0;
+    Scaleform_StringLH_CopyConstructHelper(&apArg1->m8, &src->m8);
     return apArg1;
 }
 }   // namespace ns_Scaleform_HashNode_ctor_GFx_ResourceId_StringLH_FixedSizeHash
@@ -3669,10 +3669,10 @@ struct Object2
 
 void Scaleform_String_ctor_SF_String(void*, void*);
 
-void* Scaleform_HashNode_ctor_String_bool(Object2* apArg1, Object* apArg2)
+void* Scaleform_HashNode_ctor_String_bool(Object2* apArg1, Object* src)
 {
-    Scaleform_String_ctor_SF_String(apArg1, apArg2);
-    apArg1->m8 = apArg2->m8;
+    Scaleform_String_ctor_SF_String(apArg1, src);
+    apArg1->m8 = src->m8;
     return apArg1;
 }
 }   // namespace ns_Scaleform_HashNode_ctor_String_bool
@@ -3702,10 +3702,10 @@ struct Object3
 
 void Scaleform_String_ctor_SF_String(void*, void*);
 
-void* Scaleform_HashNode_ctor_String_bool_NoCaseHashFunctor_NodeRef(Object3* apArg1, Object* apArg2)
+void* Scaleform_HashNode_ctor_String_bool_NoCaseHashFunctor_NodeRef(Object3* apArg1, Object* src)
 {
-    Scaleform_String_ctor_SF_String(apArg1, apArg2->m0);
-    apArg1->m8 = apArg2->m8->m0;
+    Scaleform_String_ctor_SF_String(apArg1, src->m0);
+    apArg1->m8 = src->m8->m0;
     return apArg1;
 }
 }   // namespace ns_Scaleform_HashNode_ctor_String_bool_NoCaseHashFunctor_NodeRef
@@ -3744,10 +3744,10 @@ struct Object
 
 void Scaleform_String_ctor_SF_String(void*, void*, void*);
 
-void* Scaleform_HashsetCachedEntry_ctor_String_NoCaseHashFunctor_int64(Object* apArg1, void* apArg2, void* apArg3)
+void* Scaleform_HashsetCachedEntry_ctor_String_NoCaseHashFunctor_int64(Object* apArg1, void* key, void* next)
 {
-    apArg1->m0 = apArg3;
-    Scaleform_String_ctor_SF_String(&apArg1->m10, apArg2, apArg3);
+    apArg1->m0 = next;
+    Scaleform_String_ctor_SF_String(&apArg1->m10, key, next);
     return apArg1;
 }
 }   // namespace ns_Scaleform_HashsetCachedEntry_ctor_String_NoCaseHashFunctor_int64
@@ -3869,9 +3869,9 @@ struct Struct {
 };
 }
 
-extern "C" Scaleform::Struct* Scaleform_HashsetCachedNodeEntry_ctor_GFx_ResourceId_StringLH(Scaleform::Struct* self, const Scaleform::Struct* source)
+extern "C" Scaleform::Struct* Scaleform_HashsetCachedNodeEntry_ctor_GFx_ResourceId_StringLH(Scaleform::Struct* self, const Scaleform::Struct* e)
 {
-    self->Copy(*source);
+    self->Copy(*e);
     return self;
 }
 }   // namespace ns_Scaleform_HashsetCachedNodeEntry_ctor_HashNode_GFx_GFx_MovieDef
@@ -4627,11 +4627,11 @@ uint64_t * Scaleform_HashsetNodeEntry_ctor_GFx_ResourceId_ResourceHandle_HashOp(
 namespace ns_Scaleform_Ptr_Scaleform_GFx_LoadUpdateSync_ctor {
 void Scaleform_RefCountImpl_AddRef(void* object);
 
-ObjectSlot* Scaleform_Ptr_Scaleform_GFx_LoadUpdateSync_ctor(ObjectSlot* slot, void* replacement)
+ObjectSlot* Scaleform_Ptr_Scaleform_GFx_LoadUpdateSync_ctor(ObjectSlot* slot, void* pobj)
 {
-    if (replacement)
-        Scaleform_RefCountImpl_AddRef(replacement);
-    slot->object = replacement;
+    if (pobj)
+        Scaleform_RefCountImpl_AddRef(pobj);
+    slot->object = pobj;
     return slot;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_GFx_LoadUpdateSync_ctor
@@ -4640,11 +4640,11 @@ ObjectSlot* Scaleform_Ptr_Scaleform_GFx_LoadUpdateSync_ctor(ObjectSlot* slot, vo
 namespace ns_Scaleform_Ptr_Scaleform_GFx_MovieDefBindStates_ctor {
 void Scaleform_RefCountImpl_AddRef(void* object);
 
-ObjectSlot* Scaleform_Ptr_Scaleform_GFx_MovieDefBindStates_ctor(ObjectSlot* slot, void* replacement)
+ObjectSlot* Scaleform_Ptr_Scaleform_GFx_MovieDefBindStates_ctor(ObjectSlot* slot, void* pobj)
 {
-    if (replacement)
-        Scaleform_RefCountImpl_AddRef(replacement);
-    slot->object = replacement;
+    if (pobj)
+        Scaleform_RefCountImpl_AddRef(pobj);
+    slot->object = pobj;
     return slot;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_GFx_MovieDefBindStates_ctor
@@ -4699,10 +4699,10 @@ struct Object2
 
 void Scaleform_StringLH_CopyConstructHelper(void*, void*);
 
-void* Scaleform_StringLH_HashNode_ctor_uint(Object2* apArg1, Object* apArg2)
+void* Scaleform_StringLH_HashNode_ctor_uint(Object2* apArg1, Object* src)
 {
-    Scaleform_StringLH_CopyConstructHelper(apArg1, apArg2);
-    apArg1->m8 = apArg2->m8;
+    Scaleform_StringLH_CopyConstructHelper(apArg1, src);
+    apArg1->m8 = src->m8;
     return apArg1;
 }
 }   // namespace ns_Scaleform_StringLH_HashNode_ctor_uint
@@ -4732,10 +4732,10 @@ struct Object3
 
 void Scaleform_StringLH_CopyConstructHelper(void*, void*);
 
-void* Scaleform_StringLH_HashNode_ctor_uint_NodeRef(Object3* apArg1, Object* apArg2)
+void* Scaleform_StringLH_HashNode_ctor_uint_NodeRef(Object3* apArg1, Object* src)
 {
-    Scaleform_StringLH_CopyConstructHelper(apArg1, apArg2->m0);
-    apArg1->m8 = apArg2->m8->m0;
+    Scaleform_StringLH_CopyConstructHelper(apArg1, src->m0);
+    apArg1->m8 = src->m8->m0;
     return apArg1;
 }
 }   // namespace ns_Scaleform_StringLH_HashNode_ctor_uint_NodeRef
@@ -4940,17 +4940,17 @@ struct ImageCreateExportInfo
 
 void Scaleform_String_ctor_SF_String_2(void*, void*, int, int);
 
-void* Scaleform_GFx_ImageCreateExportInfo_ctor(ImageCreateExportInfo* apArg1, void* apArg2, unsigned int apArg3, int apArg4)
+void* Scaleform_GFx_ImageCreateExportInfo_ctor(ImageCreateExportInfo* apArg1, void* heap, unsigned int imageUse, int resourceUse)
 {
     apArg1->Type = 2;
-    apArg1->pHeap = apArg2;
-    apArg1->Use = apArg3;
-    apArg1->RUse = apArg4;
+    apArg1->pHeap = heap;
+    apArg1->Use = imageUse;
+    apArg1->RUse = resourceUse;
     apArg1->pLog = 0;
     apArg1->pFileOpener = 0;
     apArg1->pIFHRegistry = 0;
     apArg1->pMovie = 0;
-    Scaleform_String_ctor_SF_String_2(&apArg1->m48, apArg2, apArg3, apArg4);
+    Scaleform_String_ctor_SF_String_2(&apArg1->m48, heap, imageUse, resourceUse);
     return apArg1;
 }
 }   // namespace ns_Scaleform_GFx_ImageCreateExportInfo_ctor
@@ -5267,13 +5267,13 @@ struct ResourceHandle
 
 void Scaleform_GFx_Resource_AddRef(void*, void*);
 
-void* Scaleform_GFx_ResourceHandle_ctor_Resource(ResourceHandle* apArg1, void* apArg2)
+void* Scaleform_GFx_ResourceHandle_ctor_Resource(ResourceHandle* apArg1, void* presource)
 {
     apArg1->m0 = 0;
-    apArg1->m8 = apArg2;
-    if (apArg2 != 0)
+    apArg1->m8 = presource;
+    if (presource != 0)
     {
-        Scaleform_GFx_Resource_AddRef(apArg2, apArg2);
+        Scaleform_GFx_Resource_AddRef(presource, presource);
     }
     return apArg1;
 }
@@ -5365,15 +5365,15 @@ struct SceneInfo
 
 void Scaleform_StringDH_CopyConstructHelper(void*, void*, void*, int);
 
-void* Scaleform_GFx_MovieDataDef_SceneInfo_ctor_MemoryHeap(SceneInfo* apArg1, void* apArg2, void* apArg3, unsigned long apArg4)
+void* Scaleform_GFx_MovieDataDef_SceneInfo_ctor_MemoryHeap(SceneInfo* apArg1, void* heap, void* n, unsigned long off)
 {
-    Scaleform_StringDH_CopyConstructHelper(apArg1, apArg3, apArg2, apArg4);
-    apArg1->Offset = apArg4;
+    Scaleform_StringDH_CopyConstructHelper(apArg1, n, heap, off);
+    apArg1->Offset = off;
     (&apArg1->Offset)[1] = 0;
     (&apArg1->Labels_Data_Data)[0] = 0;
     (&apArg1->Labels_Data_Size)[0] = 0;
     (&apArg1->Labels_Data_Policy)[0] = 0;
-    apArg1->Labels_Data_pHeap = apArg2;
+    apArg1->Labels_Data_pHeap = heap;
     return apArg1;
 }
 }   // namespace ns_Scaleform_GFx_MovieDataDef_SceneInfo_ctor_MemoryHeap
@@ -7676,10 +7676,10 @@ struct Object3
 extern Object3* Scaleform_Memory_pGlobalHeap;
 void Scaleform_ConstructorMov_DestructArray_SceneInfo(void*, void*);
 
-Object* Scaleform_AutoPtr_operator_assign_MovieDataDef(Object* apArg1, void* apArg2)
+Object* Scaleform_AutoPtr_operator_assign_MovieDataDef(Object* apArg1, void* p)
 {
     void* value4 = apArg1->m0;
-    if (apArg1->m0 != apArg2)
+    if (apArg1->m0 != p)
     {
         void* value3 = apArg1->m0;
         if (apArg1->m0 != 0)
@@ -7696,10 +7696,10 @@ Object* Scaleform_AutoPtr_operator_assign_MovieDataDef(Object* apArg1, void* apA
             }
             value3 = value2;
         }
-        apArg1->m0 = (Object2*)apArg2;
+        apArg1->m0 = (Object2*)p;
         value4 = value3;
     }
-    apArg1->m8 = (apArg2 != 0);
+    apArg1->m8 = (p != 0);
     return apArg1;
 }
 }   // namespace ns_Scaleform_AutoPtr_operator_assign_MovieDataDef
@@ -7977,17 +7977,17 @@ struct Object
 void Scaleform_RefCountImpl_AddRef(void*, void*);
 void Scaleform_RefCountImpl_Release(void*);
 
-void* Scaleform_Ptr_Scaleform_GFx_MovieDefImpl_BindTaskData_operator_assign(Object* apArg1, void* apArg2)
+void* Scaleform_Ptr_Scaleform_GFx_MovieDefImpl_BindTaskData_operator_assign(Object* apArg1, void* psrc)
 {
-    if (apArg2 != 0)
+    if (psrc != 0)
     {
-        Scaleform_RefCountImpl_AddRef(apArg2, apArg2);
+        Scaleform_RefCountImpl_AddRef(psrc, psrc);
     }
     if (apArg1->m0 != 0)
     {
         Scaleform_RefCountImpl_Release(apArg1->m0);
     }
-    apArg1->m0 = apArg2;
+    apArg1->m0 = psrc;
     return apArg1;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_GFx_MovieDefImpl_BindTaskData_operator_assign_2
@@ -8004,17 +8004,17 @@ struct Object
 void Scaleform_RefCountImpl_AddRef(void*, void*);
 void Scaleform_RefCountImpl_Release(void*);
 
-void* Scaleform_Ptr_Scaleform_GFx_FileOpener_operator_assign_GFx_MovieDef(Object* apArg1, void* apArg2)
+void* Scaleform_Ptr_Scaleform_GFx_FileOpener_operator_assign_GFx_MovieDef(Object* apArg1, void* psrc)
 {
-    if (apArg2 != 0)
+    if (psrc != 0)
     {
-        Scaleform_RefCountImpl_AddRef(apArg2, apArg2);
+        Scaleform_RefCountImpl_AddRef(psrc, psrc);
     }
     if (apArg1->m0 != 0)
     {
         Scaleform_RefCountImpl_Release(apArg1->m0);
     }
-    apArg1->m0 = apArg2;
+    apArg1->m0 = psrc;
     return apArg1;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_GFx_FileOpener_operator_assign_GFx_MovieDef
@@ -8037,17 +8037,17 @@ struct Object2
 void Scaleform_RefCountImpl_AddRef(void*, Object*);
 void Scaleform_RefCountImpl_Release(void*);
 
-void* Scaleform_Ptr_Scaleform_Render_FilterSet_operator_assign_GFx_MovieDef(Object2* apArg1, Object* apArg2)
+void* Scaleform_Ptr_Scaleform_Render_FilterSet_operator_assign_GFx_MovieDef(Object2* apArg1, Object* src)
 {
-    if (apArg2->m0 != 0)
+    if (src->m0 != 0)
     {
-        Scaleform_RefCountImpl_AddRef(apArg2->m0, apArg2);
+        Scaleform_RefCountImpl_AddRef(src->m0, src);
     }
     if (apArg1->m0 != 0)
     {
         Scaleform_RefCountImpl_Release(apArg1->m0);
     }
-    apArg1->m0 = apArg2->m0;
+    apArg1->m0 = src->m0;
     return apArg1;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_FilterSet_operator_assign_GFx_MovieDef
@@ -8070,17 +8070,17 @@ struct Object2
 void Scaleform_RefCountImpl_AddRef(void*, Object*);
 void Scaleform_RefCountImpl_Release(void*);
 
-void* Scaleform_Ptr_Scaleform_GFx_FontLib_operator_assign_GFx_MovieDef(Object2* apArg1, Object* apArg2)
+void* Scaleform_Ptr_Scaleform_GFx_FontLib_operator_assign_GFx_MovieDef(Object2* apArg1, Object* src)
 {
-    if (apArg2->m0 != 0)
+    if (src->m0 != 0)
     {
-        Scaleform_RefCountImpl_AddRef(apArg2->m0, apArg2);
+        Scaleform_RefCountImpl_AddRef(src->m0, src);
     }
     if (apArg1->m0 != 0)
     {
         Scaleform_RefCountImpl_Release(apArg1->m0);
     }
-    apArg1->m0 = apArg2->m0;
+    apArg1->m0 = src->m0;
     return apArg1;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_GFx_FontLib_operator_assign_GFx_MovieDef
@@ -8097,17 +8097,17 @@ struct Object
 void Scaleform_RefCountImpl_AddRef(void*, void*);
 void Scaleform_RefCountImpl_Release(void*);
 
-void* Scaleform_Ptr_Scaleform_GFx_ImageCreator_operator_assign_GFx_MovieDef(Object* apArg1, void* apArg2)
+void* Scaleform_Ptr_Scaleform_GFx_ImageCreator_operator_assign_GFx_MovieDef(Object* apArg1, void* psrc)
 {
-    if (apArg2 != 0)
+    if (psrc != 0)
     {
-        Scaleform_RefCountImpl_AddRef(apArg2, apArg2);
+        Scaleform_RefCountImpl_AddRef(psrc, psrc);
     }
     if (apArg1->m0 != 0)
     {
         Scaleform_RefCountImpl_Release(apArg1->m0);
     }
-    apArg1->m0 = apArg2;
+    apArg1->m0 = psrc;
     return apArg1;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_GFx_ImageCreator_operator_assign_GFx_MovieDef
@@ -8155,16 +8155,16 @@ struct Holder
 
 void Scaleform_RefCountNTSImpl_Release(RefCounted* object);
 
-Holder* Scaleform_Ptr_Scaleform_GFx_ImagePacker_operator_assign(Holder* holder, RefCounted* replacement)
+Holder* Scaleform_Ptr_Scaleform_GFx_ImagePacker_operator_assign(Holder* holder, RefCounted* psrc)
 {
-    if (replacement != NULL)
-        ++replacement->refCount;
+    if (psrc != NULL)
+        ++psrc->refCount;
 
     RefCounted* previous = holder->object;
     if (previous != NULL)
         Scaleform_RefCountNTSImpl_Release(previous);
 
-    holder->object = replacement;
+    holder->object = psrc;
     return holder;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_GFx_ImagePacker_operator_assign_GFx_MovieDef_2
@@ -8241,17 +8241,17 @@ struct Object
 void Scaleform_RefCountImpl_AddRef(void*, void*);
 void Scaleform_RefCountImpl_Release(void*);
 
-void* Scaleform_Ptr_Scaleform_GFx_LoaderImpl_operator_assign_GFx_MovieDef(Object* apArg1, void* apArg2)
+void* Scaleform_Ptr_Scaleform_GFx_LoaderImpl_operator_assign_GFx_MovieDef(Object* apArg1, void* psrc)
 {
-    if (apArg2 != 0)
+    if (psrc != 0)
     {
-        Scaleform_RefCountImpl_AddRef(apArg2, apArg2);
+        Scaleform_RefCountImpl_AddRef(psrc, psrc);
     }
     if (apArg1->m0 != 0)
     {
         Scaleform_RefCountImpl_Release(apArg1->m0);
     }
-    apArg1->m0 = apArg2;
+    apArg1->m0 = psrc;
     return apArg1;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_GFx_LoaderImpl_operator_assign_GFx_MovieDef
@@ -8268,17 +8268,17 @@ struct Object
 void Scaleform_RefCountImpl_AddRef(void*, void*);
 void Scaleform_RefCountImpl_Release(void*);
 
-void* Scaleform_Ptr_Scaleform_GFx_MovieDefBindStates_operator_assign(Object* apArg1, void* apArg2)
+void* Scaleform_Ptr_Scaleform_GFx_MovieDefBindStates_operator_assign(Object* apArg1, void* psrc)
 {
-    if (apArg2 != 0)
+    if (psrc != 0)
     {
-        Scaleform_RefCountImpl_AddRef(apArg2, apArg2);
+        Scaleform_RefCountImpl_AddRef(psrc, psrc);
     }
     if (apArg1->m0 != 0)
     {
         Scaleform_RefCountImpl_Release(apArg1->m0);
     }
-    apArg1->m0 = apArg2;
+    apArg1->m0 = psrc;
     return apArg1;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_GFx_MovieDefBindStates_operator_assign
@@ -8295,17 +8295,17 @@ struct Object
 void Scaleform_GFx_Resource_AddRef(void*, void*);
 void Scaleform_GFx_Resource_Release(void*);
 
-void* Scaleform_Ptr_Scaleform_GFx_Resource_operator_assign_GFx_MovieDef(Object* apArg1, void* apArg2)
+void* Scaleform_Ptr_Scaleform_GFx_Resource_operator_assign_GFx_MovieDef(Object* apArg1, void* psrc)
 {
-    if (apArg2 != 0)
+    if (psrc != 0)
     {
-        Scaleform_GFx_Resource_AddRef(apArg2, apArg2);
+        Scaleform_GFx_Resource_AddRef(psrc, psrc);
     }
     if (apArg1->m0 != 0)
     {
         Scaleform_GFx_Resource_Release(apArg1->m0);
     }
-    apArg1->m0 = apArg2;
+    apArg1->m0 = psrc;
     return apArg1;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_GFx_Resource_operator_assign_GFx_MovieDef
@@ -8362,11 +8362,11 @@ struct Object3
 
 void Scaleform_String_operator_assign_SF_String(void*, void*);
 
-void* Scaleform_StringLH_HashNode_operator_assign_uint_NodeRef(Object3* apArg1, Object* apArg2)
+void* Scaleform_StringLH_HashNode_operator_assign_uint_NodeRef(Object3* apArg1, Object* src)
 {
-    Scaleform_String_operator_assign_SF_String(apArg1, apArg2->m0);
-    void* value = apArg2->m8;
-    apArg1->m8 = apArg2->m8->m0;
+    Scaleform_String_operator_assign_SF_String(apArg1, src->m0);
+    void* value = src->m8;
+    apArg1->m8 = src->m8->m0;
     return value;
 }
 }   // namespace ns_Scaleform_StringLH_HashNode_operator_assign_uint_NodeRef
@@ -8446,11 +8446,11 @@ void Scaleform_String_operator_assign_SF_String(Target* target, void* arg);
 void Scaleform_GFx_Resource_AddRef(void* arg);
 void Scaleform_GFx_Resource_Release(void* arg);
 
-void Scaleform_StringLH_HashNode_operator_assign_GFx_ResourceHandle_NodeRef(Target* target, Wrapper* wrapper)
+void Scaleform_StringLH_HashNode_operator_assign_GFx_ResourceHandle_NodeRef(Target* target, Wrapper* src)
 {
-    Scaleform_String_operator_assign_SF_String(target, wrapper->unk00);
+    Scaleform_String_operator_assign_SF_String(target, src->unk00);
 
-    Source* source = wrapper->source;
+    Source* source = src->source;
 
     if (source->unk00 == 0 && source->unk08 != 0)
         Scaleform_GFx_Resource_AddRef(source->unk08);
@@ -8843,9 +8843,9 @@ unsigned __int64 Scaleform::String::NoCaseHashFunctor::operator()(const NoCaseKe
 namespace ns_Scaleform_String_NoCaseHashFunctor_operator_call_GFx_MovieDef {
 void Scaleform_String_BernsteinHashFunctionCIS(void* data, uint64_t length, uint32_t seed);
 
-void Scaleform_String_NoCaseHashFunctor_operator_call(void* unused, void** source)
+void Scaleform_String_NoCaseHashFunctor_operator_call(void* unused, void** data)
 {
-    uint64_t value = (uint64_t)*source;
+    uint64_t value = (uint64_t)*data;
     uint64_t* block = (uint64_t*)((value & 0xfffffffffffffffcULL) + 0xc);
     uint64_t length = *(uint64_t*)((char*)block - 0xc) & 0x7fffffffffffffffULL;
     Scaleform_String_BernsteinHashFunctionCIS(block, length, 0x1505);
@@ -10409,14 +10409,14 @@ struct StackObj20
 void* Scaleform_String_BernsteinHashFunctionCIS(void*, unsigned __int64, int32_t) throw();
 void* Scaleform_HashSetBase_add_HashNode_String_bool_GFx_MovieDef_2(void*, void*, void*, void*);
 
-void Scaleform_Hash_Add_String(void* apArg1, String* __restrict apArg2, void* apArg3)
+void Scaleform_Hash_Add_String(void* apArg1, String* __restrict key, void* apArg3)
 {
-    void* __restrict value = apArg2->m0;
-    StackObj20 tmp;
-    tmp.m0 = apArg2;
-    (&tmp.m8)[0] = apArg3;
+    void* __restrict value = key->m0;
+    StackObj20 e;
+    e.m0 = key;
+    (&e.m8)[0] = apArg3;
     Object2* sub = (Object2*)(0xfffffffffffffffc & ((unsigned __int64)value));
-    Scaleform_HashSetBase_add_HashNode_String_bool_GFx_MovieDef_2(apArg1, apArg1, &tmp, (Scaleform_String_BernsteinHashFunctionCIS(&sub->mc, sub->m0 & 0x7fffffffffffffff, 0x1505)));
+    Scaleform_HashSetBase_add_HashNode_String_bool_GFx_MovieDef_2(apArg1, apArg1, &e, (Scaleform_String_BernsteinHashFunctionCIS(&sub->mc, sub->m0 & 0x7fffffffffffffff, 0x1505)));
 }
 }   // namespace ns_Scaleform_Hash_Add_String
 
@@ -10446,14 +10446,14 @@ struct StackObj20
 void* Scaleform_String_BernsteinHashFunctionCIS(void*, unsigned __int64, int32_t) throw();
 void* Scaleform_HashSetBase_add_StringLH_HashNode_uint_String_GFx_MovieDef_2(void*, void*, void*, void*);
 
-void Scaleform_StringHashLH_Add_uint(void* apArg1, String* __restrict apArg2, void* apArg3)
+void Scaleform_StringHashLH_Add_uint(void* apArg1, String* __restrict key, void* apArg3)
 {
-    void* __restrict value = apArg2->m0;
-    StackObj20 tmp;
-    tmp.m0 = apArg2;
-    (&tmp.m8)[0] = apArg3;
+    void* __restrict value = key->m0;
+    StackObj20 e;
+    e.m0 = key;
+    (&e.m8)[0] = apArg3;
     Object2* sub = (Object2*)(0xfffffffffffffffc & ((unsigned __int64)value));
-    Scaleform_HashSetBase_add_StringLH_HashNode_uint_String_GFx_MovieDef_2(apArg1, apArg1, &tmp, (Scaleform_String_BernsteinHashFunctionCIS(&sub->mc, sub->m0 & 0x7fffffffffffffff, 0x1505)));
+    Scaleform_HashSetBase_add_StringLH_HashNode_uint_String_GFx_MovieDef_2(apArg1, apArg1, &e, (Scaleform_String_BernsteinHashFunctionCIS(&sub->mc, sub->m0 & 0x7fffffffffffffff, 0x1505)));
 }
 }   // namespace ns_Scaleform_StringHashLH_Add_uint
 
@@ -10483,14 +10483,14 @@ struct StackObj20
 void* Scaleform_String_BernsteinHashFunctionCIS(void*, unsigned __int64, int32_t) throw();
 void* Scaleform_HashSetBase_add_StringLH_HashNode_GFx_ResourceHandle_GFx_MovieDef_2(void*, void*, void*, void*);
 
-void Scaleform_StringHashLH_Add_GFx(void* apArg1, String* __restrict apArg2, void* apArg3)
+void Scaleform_StringHashLH_Add_GFx(void* apArg1, String* __restrict key, void* apArg3)
 {
-    void* __restrict value = apArg2->m0;
-    StackObj20 tmp;
-    tmp.m0 = apArg2;
-    (&tmp.m8)[0] = apArg3;
+    void* __restrict value = key->m0;
+    StackObj20 e;
+    e.m0 = key;
+    (&e.m8)[0] = apArg3;
     Object2* sub = (Object2*)(0xfffffffffffffffc & ((unsigned __int64)value));
-    Scaleform_HashSetBase_add_StringLH_HashNode_GFx_ResourceHandle_GFx_MovieDef_2(apArg1, apArg1, &tmp, (Scaleform_String_BernsteinHashFunctionCIS(&sub->mc, sub->m0 & 0x7fffffffffffffff, 0x1505)));
+    Scaleform_HashSetBase_add_StringLH_HashNode_GFx_ResourceHandle_GFx_MovieDef_2(apArg1, apArg1, &e, (Scaleform_String_BernsteinHashFunctionCIS(&sub->mc, sub->m0 & 0x7fffffffffffffff, 0x1505)));
 }
 }   // namespace ns_Scaleform_StringHashLH_Add_GFx
 
@@ -10586,7 +10586,7 @@ public:
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(uint8_t *);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(uint8_t *);
 
-uint8_t * Scaleform_GFx_MovieDataDef_LoadTaskData_AddNewResourceHandle(uint8_t *self,uint8_t *a1,uint32_t *a3)
+uint8_t * Scaleform_GFx_MovieDataDef_LoadTaskData_AddNewResourceHandle(uint8_t *self,uint8_t *a1,uint32_t *rid)
 {
     uint32_t v1;
     struct { uint8_t *v; } w_v2;
@@ -10601,9 +10601,9 @@ uint8_t * Scaleform_GFx_MovieDataDef_LoadTaskData_AddNewResourceHandle(uint8_t *
         w_v2.v = self;
         EnterCriticalSection((uint8_t *)(self + 0x148));
     }
-    m_s18.f0 = a3;
+    m_s18.f0 = rid;
     m_s18.f1 = a1;
-    ((Scaleform::HashSetBase *)((uint8_t *)(self + 0x178)))->add((void *)((uint8_t *)(self + 0x178)), *(Scaleform::NodeRef const *)((uint8_t *)&m_s18.f0), (uint64_t)(*a3 >> 8 ^ *a3));
+    ((Scaleform::HashSetBase *)((uint8_t *)(self + 0x178)))->add((void *)((uint8_t *)(self + 0x178)), *(Scaleform::NodeRef const *)((uint8_t *)&m_s18.f0), (uint64_t)(*rid >> 8 ^ *rid));
     if (w_v2.v != (uint8_t *)0x0) {
         LeaveCriticalSection((uint8_t *)(w_v2.v + 0x148));
     }
@@ -10615,9 +10615,9 @@ uint8_t * Scaleform_GFx_MovieDataDef_LoadTaskData_AddNewResourceHandle(uint8_t *
 namespace ns_Scaleform_GFx_GFxMovieDataDefFileKeyInterface_AddRef {
 void Scaleform_RefCountImpl_AddRef(void*, void*);
 
-void Scaleform_GFx_GFxMovieDataDefFileKeyInterface_AddRef(void* apArg1, void* apArg2)
+void Scaleform_GFx_GFxMovieDataDefFileKeyInterface_AddRef(void* apArg1, void* hdata)
 {
-    Scaleform_RefCountImpl_AddRef(apArg2, apArg2);
+    Scaleform_RefCountImpl_AddRef(hdata, hdata);
 }
 }   // namespace ns_Scaleform_GFx_GFxMovieDataDefFileKeyInterface_AddRef
 
@@ -10625,9 +10625,9 @@ void Scaleform_GFx_GFxMovieDataDefFileKeyInterface_AddRef(void* apArg1, void* ap
 namespace ns_Scaleform_GFx_GFxMovieDefImplKeyInterface_AddRef {
 void Scaleform_RefCountImpl_AddRef(void*, void*);
 
-void Scaleform_GFx_GFxMovieDefImplKeyInterface_AddRef(void* apArg1, void* apArg2)
+void Scaleform_GFx_GFxMovieDefImplKeyInterface_AddRef(void* apArg1, void* hdata)
 {
-    Scaleform_RefCountImpl_AddRef(apArg2, apArg2);
+    Scaleform_RefCountImpl_AddRef(hdata, hdata);
 }
 }   // namespace ns_Scaleform_GFx_GFxMovieDefImplKeyInterface_AddRef
 
@@ -10822,17 +10822,17 @@ struct ExpandHashSet  // src: PDB 1.10.155
 };
 
 // Scaleform::HashSetBase<...>::CheckExpand  // src: PDB 1.10.155
-void Scaleform_HashSetBase_CheckExpand_ShapeMeshProvider(ExpandHashSet* aSet, void* aMem)
+void Scaleform_HashSetBase_CheckExpand_ShapeMeshProvider(ExpandHashSet* aSet, void* pmemAddr)
 {
     ExpandTable* pTable = aSet->pTable;
     if (pTable == nullptr)
     {
-        Scaleform_HashSetBase_setRawCapacity_ShapeMeshProvider(aSet, aMem, 8);
+        Scaleform_HashSetBase_setRawCapacity_ShapeMeshProvider(aSet, pmemAddr, 8);
         return;
     }
     unsigned __int64 sizeMask = pTable->SizeMask;
     if (5 * pTable->EntryCount > 4 * sizeMask + 4)
-        Scaleform_HashSetBase_setRawCapacity_ShapeMeshProvider(aSet, aMem, 2 * sizeMask + 2);
+        Scaleform_HashSetBase_setRawCapacity_ShapeMeshProvider(aSet, pmemAddr, 2 * sizeMask + 2);
 }
 }   // namespace ns_Scaleform_HashSetBase_CheckExpand_ShapeMeshProvider
 
@@ -10851,19 +10851,19 @@ struct Container
 
 void Scaleform_HashSetBase_setRawCapacity_HashOp(Container* object, void* context, uint64_t size);
 
-void Scaleform_HashSetBase_CheckExpand_HashOp(Container* object, void* context)
+void Scaleform_HashSetBase_CheckExpand_HashOp(Container* object, void* pmemAddr)
 {
     Data* data = object->data;
     if (data == NULL)
     {
-        Scaleform_HashSetBase_setRawCapacity_HashOp(object, context, 8);
+        Scaleform_HashSetBase_setRawCapacity_HashOp(object, pmemAddr, 8);
         return;
     }
     uint64_t capacity = data->capacity;
     uint64_t count = data->count;
     if (count * 5 <= capacity * 4 + 4)
         return;
-    Scaleform_HashSetBase_setRawCapacity_HashOp(object, context, capacity * 2 + 2);
+    Scaleform_HashSetBase_setRawCapacity_HashOp(object, pmemAddr, capacity * 2 + 2);
 }
 }   // namespace ns_Scaleform_HashSetBase_CheckExpand_HashOp
 
@@ -10882,19 +10882,19 @@ struct Container
 
 void Scaleform_HashSetBase_setRawCapacity_StringLH(Container* object, void* context, uint64_t size);
 
-void Scaleform_HashSetBase_CheckExpand_StringLH(Container* object, void* context)
+void Scaleform_HashSetBase_CheckExpand_StringLH(Container* object, void* pmemAddr)
 {
     Data* data = object->data;
     if (data == NULL)
     {
-        Scaleform_HashSetBase_setRawCapacity_StringLH(object, context, 8);
+        Scaleform_HashSetBase_setRawCapacity_StringLH(object, pmemAddr, 8);
         return;
     }
     uint64_t capacity = data->capacity;
     uint64_t count = data->count;
     if (count * 5 <= capacity * 4 + 4)
         return;
-    Scaleform_HashSetBase_setRawCapacity_StringLH(object, context, capacity * 2 + 2);
+    Scaleform_HashSetBase_setRawCapacity_StringLH(object, pmemAddr, capacity * 2 + 2);
 }
 }   // namespace ns_Scaleform_HashSetBase_CheckExpand_StringLH
 
@@ -10913,19 +10913,19 @@ struct Container
 
 void Scaleform_HashSetBase_setRawCapacity_String_bool(Container* object, void* context, uint64_t size);
 
-void Scaleform_HashSetBase_CheckExpand_String_bool(Container* object, void* context)
+void Scaleform_HashSetBase_CheckExpand_String_bool(Container* object, void* pmemAddr)
 {
     Data* data = object->data;
     if (data == NULL)
     {
-        Scaleform_HashSetBase_setRawCapacity_String_bool(object, context, 8);
+        Scaleform_HashSetBase_setRawCapacity_String_bool(object, pmemAddr, 8);
         return;
     }
     uint64_t capacity = data->capacity;
     uint64_t count = data->count;
     if (count * 5 <= capacity * 4 + 4)
         return;
-    Scaleform_HashSetBase_setRawCapacity_String_bool(object, context, capacity * 2 + 2);
+    Scaleform_HashSetBase_setRawCapacity_String_bool(object, pmemAddr, capacity * 2 + 2);
 }
 }   // namespace ns_Scaleform_HashSetBase_CheckExpand_String_bool
 
@@ -10944,19 +10944,19 @@ struct Container
 
 void Scaleform_HashSetBase_setRawCapacity_StringLH_HashNode_uint(Container* object, void* context, uint64_t size);
 
-void Scaleform_HashSetBase_CheckExpand_StringLH_HashNode_uint(Container* object, void* context)
+void Scaleform_HashSetBase_CheckExpand_StringLH_HashNode_uint(Container* object, void* pmemAddr)
 {
     Data* data = object->data;
     if (data == NULL)
     {
-        Scaleform_HashSetBase_setRawCapacity_StringLH_HashNode_uint(object, context, 8);
+        Scaleform_HashSetBase_setRawCapacity_StringLH_HashNode_uint(object, pmemAddr, 8);
         return;
     }
     uint64_t capacity = data->capacity;
     uint64_t count = data->count;
     if (count * 5 <= capacity * 4 + 4)
         return;
-    Scaleform_HashSetBase_setRawCapacity_StringLH_HashNode_uint(object, context, capacity * 2 + 2);
+    Scaleform_HashSetBase_setRawCapacity_StringLH_HashNode_uint(object, pmemAddr, capacity * 2 + 2);
 }
 }   // namespace ns_Scaleform_HashSetBase_CheckExpand_StringLH_HashNode_uint
 
@@ -10975,19 +10975,19 @@ struct Container
 
 void Scaleform_HashSetBase_setRawCapacity_StringLH_HashNode_ResourceHandle(Container* object, void* context, uint64_t size);
 
-void Scaleform_HashSetBase_CheckExpand_StringLH_HashNode_ResourceHandle(Container* object, void* context)
+void Scaleform_HashSetBase_CheckExpand_StringLH_HashNode_ResourceHandle(Container* object, void* pmemAddr)
 {
     Data* data = object->data;
     if (data == NULL)
     {
-        Scaleform_HashSetBase_setRawCapacity_StringLH_HashNode_ResourceHandle(object, context, 8);
+        Scaleform_HashSetBase_setRawCapacity_StringLH_HashNode_ResourceHandle(object, pmemAddr, 8);
         return;
     }
     uint64_t capacity = data->capacity;
     uint64_t count = data->count;
     if (count * 5 <= capacity * 4 + 4)
         return;
-    Scaleform_HashSetBase_setRawCapacity_StringLH_HashNode_ResourceHandle(object, context, capacity * 2 + 2);
+    Scaleform_HashSetBase_setRawCapacity_StringLH_HashNode_ResourceHandle(object, pmemAddr, capacity * 2 + 2);
 }
 }   // namespace ns_Scaleform_HashSetBase_CheckExpand_StringLH_HashNode_ResourceHandle
 
@@ -11006,19 +11006,19 @@ struct Container
 
 void Scaleform_HashSetBase_setRawCapacity_String_NoCaseHashFunctor_AllocatorGH_HashsetCachedEntry(Container* object, void* context, uint64_t size);
 
-void Scaleform_HashSetBase_CheckExpand_String_NoCaseHashFunctor_HashsetCachedEntry(Container* object, void* context)
+void Scaleform_HashSetBase_CheckExpand_String_NoCaseHashFunctor_HashsetCachedEntry(Container* object, void* pmemAddr)
 {
     Data* data = object->data;
     if (data == NULL)
     {
-        Scaleform_HashSetBase_setRawCapacity_String_NoCaseHashFunctor_AllocatorGH_HashsetCachedEntry(object, context, 8);
+        Scaleform_HashSetBase_setRawCapacity_String_NoCaseHashFunctor_AllocatorGH_HashsetCachedEntry(object, pmemAddr, 8);
         return;
     }
     uint64_t capacity = data->capacity;
     uint64_t count = data->count;
     if (count * 5 <= capacity * 4 + 4)
         return;
-    Scaleform_HashSetBase_setRawCapacity_String_NoCaseHashFunctor_AllocatorGH_HashsetCachedEntry(object, context, capacity * 2 + 2);
+    Scaleform_HashSetBase_setRawCapacity_String_NoCaseHashFunctor_AllocatorGH_HashsetCachedEntry(object, pmemAddr, capacity * 2 + 2);
 }
 }   // namespace ns_Scaleform_HashSetBase_CheckExpand_String_NoCaseHashFunctor_HashsetCachedEntry
 
@@ -12082,15 +12082,15 @@ struct Dest
 void Scaleform_StringDH_CopyConstructHelper(void*,void*,void*);
 void Scaleform_ArrayDataDH_Append_MovieDataDef(void* dest, void* src, void* count);
 
-void Scaleform_ConstructorMov_Scaleform_GFx_MovieDataDef_SceneInfo_Construct(Dest* dest, SceneInfo* source)
+void Scaleform_ConstructorMov_Scaleform_GFx_MovieDataDef_SceneInfo_Construct(Dest* p, SceneInfo* source)
 {
-    if (dest == 0)
+    if (p == 0)
         return;
 
-    Scaleform_StringDH_CopyConstructHelper(dest, source, source->Name_pHeap);
-    dest->unk10 = source->unk10;
-    dest->unk14 = source->unk14;
-    void** slot = &dest->unk18;
+    Scaleform_StringDH_CopyConstructHelper(p, source, source->Name_pHeap);
+    p->unk10 = source->unk10;
+    p->unk14 = source->unk14;
+    void** slot = &p->unk18;
     slot[0] = 0;
     slot[1] = 0;
     slot[2] = 0;
@@ -12108,14 +12108,14 @@ struct ReferenceHolder
     void* unknown000;
 };
 
-void Scaleform_ConstructorMov_Construct_MovieDefImpl(ReferenceHolder* object, ReferenceHolder* source)
+void Scaleform_ConstructorMov_Construct_MovieDefImpl(ReferenceHolder* p, ReferenceHolder* source)
 {
-    if (object == NULL)
+    if (p == NULL)
         return;
     void* value = source->unknown000;
     if (value != NULL)
         Scaleform_GFx_Resource_AddRef(value);
-    object->unknown000 = source->unknown000;
+    p->unknown000 = source->unknown000;
 }
 }   // namespace ns_Scaleform_ConstructorMov_Construct_MovieDefImpl
 
@@ -12131,17 +12131,17 @@ struct FrameLabelInfo
     uint32_t unk14;
 };
 
-void Scaleform_ConstructorMov_ConstructArray_MovieDataDef(FrameLabelInfo* dest, uint64_t count, FrameLabelInfo* src)
+void Scaleform_ConstructorMov_ConstructArray_MovieDataDef(FrameLabelInfo* p, uint64_t count, FrameLabelInfo* psource)
 {
     for (uint64_t i = 0; i < count; ++i)
     {
-        if (dest != 0)
+        if (p != 0)
         {
-            Scaleform_StringDH_CopyConstructHelper(dest, src, *(void**)((uint8_t*)src + 8));
-            dest->Number = src->Number;
+            Scaleform_StringDH_CopyConstructHelper(p, psource, *(void**)((uint8_t*)psource + 8));
+            p->Number = psource->Number;
         }
-        ++dest;
-        ++src;
+        ++p;
+        ++psource;
     }
 }
 }   // namespace ns_Scaleform_ConstructorMov_ConstructArray_MovieDataDef
@@ -12164,13 +12164,13 @@ void* Scaleform_GFx_GFxMovieDataDefFileKeyData_ctor(void* memory, Arg1* a1, Arg2
 void Scaleform_GFx_ResourceKey_ctor_KeyInterface(Result* result, const char* name, void* value);
 void Scaleform_RefCountImpl_Release(void* value);
 
-Result* Scaleform_GFx_MovieDataDef_CreateMovieFileKey(Result* result, Arg1* a1, Arg2* a2, Arg3* a3, Arg4* a4)
+Result* Scaleform_GFx_MovieDataDef_CreateMovieFileKey(Result* result, Arg1* pfilename, Arg2* modifyTime, Arg3* pfileOpener, Arg4* pimageCreator)
 {
     Allocator* allocator = (*reinterpret_cast<Allocator**>(&Scaleform_Memory_pGlobalHeap));
     void* memory = (*(void* (__fastcall**)(Allocator*, int, int))(*reinterpret_cast<void***>(allocator) + 10))(allocator, 0x30, 0);
     void* value;
     if (memory)
-        value = Scaleform_GFx_GFxMovieDataDefFileKeyData_ctor(memory, a1, a2, a3, a4);
+        value = Scaleform_GFx_GFxMovieDataDefFileKeyData_ctor(memory, pfilename, modifyTime, pfileOpener, pimageCreator);
     else
         value = 0;
 
@@ -12208,13 +12208,13 @@ void Scaleform_RefCountImpl_Release(void*);
 void Scaleform_GFx_ResourceKey_ctor_KeyInterface(void*, void*, void*);
 void* Scaleform_GFx_GFxMovieDefImplKey_ctor(void*, void*, void*);
 
-void* Scaleform_GFx_MovieDefImpl_CreateMovieKey(void* apArg1, void* apArg2, void* apArg3)
+void* Scaleform_GFx_MovieDefImpl_CreateMovieKey(void* apArg1, void* pdataDef, void* pbindStates)
 {
     void* result = Scaleform_Memory_pGlobalHeap->vf10(0 + 0x20, 0);
     void* value4;
     if (result != 0)
     {
-        void* result2 = Scaleform_GFx_GFxMovieDefImplKey_ctor(result, apArg2, apArg3);
+        void* result2 = Scaleform_GFx_GFxMovieDefImplKey_ctor(result, pdataDef, pbindStates);
         value4 = result2;
     }
     else
@@ -12289,10 +12289,10 @@ extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_ArrayDataBase_dtor_FrameLabelInfo(void* arr);
 struct StrData { __int64 Size; long RefCount; };
 struct SceneInfo { unsigned __int64 Name; unsigned __int64 Pad8; unsigned int Offset; unsigned int NumFrames; char Labels[16]; };
-void Scaleform_ConstructorMov_Scaleform_GFx_MovieDataDef_SceneInfo_Destruct(SceneInfo* self)
+void Scaleform_ConstructorMov_Scaleform_GFx_MovieDataDef_SceneInfo_Destruct(SceneInfo* p)
 {
-  Scaleform_ArrayDataBase_dtor_FrameLabelInfo(self->Labels);
-  StrData* d = (StrData*)(self->Name & ~3ULL);
+  Scaleform_ArrayDataBase_dtor_FrameLabelInfo(p->Labels);
+  StrData* d = (StrData*)(p->Name & ~3ULL);
   if (_InterlockedDecrement(&d->RefCount) == 0)
     Scaleform_Memory_pGlobalHeap->Free(d);
 }
@@ -12611,11 +12611,11 @@ struct GFxInitImportActions {
     void Execute(Movie* movie);
 };
 
-void GFxInitImportActions::Execute(Movie* movie) {
-    Root* root = movie->GetRoot();
+void GFxInitImportActions::Execute(Movie* m) {
+    Root* root = m->GetRoot();
     Target* t = root->pMgr->GetAt(ImportIndex);
     if (t && t->pMid1->pMid2->pLeaf->Count1E8 > 0) {
-        movie->OnTarget(t);
+        m->OnTarget(t);
     }
 }
 }   // namespace ns_Scaleform_GFx_GFxInitImportActions_Execute
@@ -12729,11 +12729,11 @@ struct Action {
     void Execute(Movie* movie, Root* root, bool skipRoot);
 };
 
-void Action::Execute(Movie* movie, Root* root, bool skipRoot) {
-    Target* t = root->pMgr->GetAt(Idx);
+void Action::Execute(Movie* m, Root* pbindDef, bool recursiveCheck) {
+    Target* t = pbindDef->pMgr->GetAt(Idx);
     if (t && t->pMid1->pMid2->pLeaf->Count1E8 > 0) {
-        if (!skipRoot || t != movie->GetRoot()) {
-            movie->OnTarget(t);
+        if (!recursiveCheck || t != m->GetRoot()) {
+            m->OnTarget(t);
         }
     }
 }
@@ -12859,14 +12859,14 @@ namespace ns_Scaleform_StringHash_FindCaseInsensitive {
 __int64 Scaleform_String_BernsteinHashFunctionCIS(__int64, __int64, int);
 __int64 Scaleform_HashSetBase_findIndexCore_bool_NoCaseKey(__int64, __int64, __int64);
 
-__int64 Scaleform_StringHash_FindCaseInsensitive(__int64 obj, __int64 obj2, __int64 obj3)
+__int64 Scaleform_StringHash_FindCaseInsensitive(__int64 obj, __int64 obj2, __int64 key)
 {
     __int64 ptr;
     __int64 bernsteinHashFunctionCIS;
     __int64 noCaseKey;
-    __int64 value = obj3;
+    __int64 value = key;
     if (*(__int64*)obj != 0) {
-        ptr = (*(__int64*)obj3 & -4) + 12;
+        ptr = (*(__int64*)key & -4) + 12;
         bernsteinHashFunctionCIS = Scaleform_String_BernsteinHashFunctionCIS(ptr, *(__int64*)(ptr - 0xc) & 9223372036854775807, 5381);
         noCaseKey = Scaleform_HashSetBase_findIndexCore_bool_NoCaseKey(obj, (__int64)&value, *(__int64*)((char*)*(__int64*)obj + 8) & bernsteinHashFunctionCIS);
         if (noCaseKey >= 0) {
@@ -12886,14 +12886,14 @@ namespace ns_Scaleform_StringHashLH_FindCaseInsensitive_uint {
 __int64 Scaleform_String_BernsteinHashFunctionCIS(__int64, __int64, int);
 __int64 Scaleform_HashSetBase_findIndexCore_uint_NoCaseKey(__int64, __int64, __int64);
 
-__int64 Scaleform_StringHashLH_FindCaseInsensitive(__int64 obj, __int64 obj2, __int64 obj3)
+__int64 Scaleform_StringHashLH_FindCaseInsensitive(__int64 obj, __int64 obj2, __int64 key)
 {
     __int64 ptr;
     __int64 bernsteinHashFunctionCIS;
     __int64 noCaseKey;
-    __int64 value = obj3;
+    __int64 value = key;
     if (*(__int64*)obj != 0) {
-        ptr = (*(__int64*)obj3 & -4) + 12;
+        ptr = (*(__int64*)key & -4) + 12;
         bernsteinHashFunctionCIS = Scaleform_String_BernsteinHashFunctionCIS(ptr, *(__int64*)(ptr - 0xc) & 9223372036854775807, 5381);
         noCaseKey = Scaleform_HashSetBase_findIndexCore_uint_NoCaseKey(obj, (__int64)&value, *(__int64*)((char*)*(__int64*)obj + 8) & bernsteinHashFunctionCIS);
         if (noCaseKey >= 0) {
@@ -16066,19 +16066,19 @@ struct HashSource
 
 uint64_t Scaleform_String_BernsteinHashFunction(const void* data, uint64_t length, uint32_t seed);
 
-uint64_t Scaleform_GFx_GFxMovieDataDefFileKeyInterface_GetHashCode(void* unused, HashSource* source)
+uint64_t Scaleform_GFx_GFxMovieDataDefFileKeyInterface_GetHashCode(void* unused, HashSource* hdata)
 {
-    uint64_t* block = (uint64_t*)(source->unk10 & 0xfffffffffffffffcULL);
+    uint64_t* block = (uint64_t*)(hdata->unk10 & 0xfffffffffffffffcULL);
     uint64_t length = *block & 0x7fffffffffffffffULL;
     const void* data = (const uint8_t*)block + 0xc;
 
     uint64_t hash = Scaleform_String_BernsteinHashFunction(data, length, 0x1505);
 
-    uint64_t result = source->unk18 ^ source->unk28;
+    uint64_t result = hdata->unk18 ^ hdata->unk28;
     result >>= 7;
-    result ^= source->unk20;
-    result ^= source->unk18;
-    result ^= source->unk28;
+    result ^= hdata->unk20;
+    result ^= hdata->unk18;
+    result ^= hdata->unk28;
     result ^= hash;
     return result;
 }
@@ -17390,14 +17390,14 @@ struct Object3
 };
 
 
-void* LoadTaskData::GetScenes(Object3* apArg2)
+void* LoadTaskData::GetScenes(Object3* count)
 {
     if (Scenes_pObject != 0)
     {
-        apArg2->m0 = Scenes_pObject->m8;
+        count->m0 = Scenes_pObject->m8;
         return Scenes_pObject->m0;
     }
-    apArg2->m0 = 0;
+    count->m0 = 0;
     return 0;
 }
 }   // namespace ns_Scaleform_GFx_MovieDataDef_LoadTaskData_GetScenes_GFx_MovieDef
@@ -17427,14 +17427,14 @@ struct Object3
 };
 
 
-void* LoadTaskData::GetScenes(Object3* apArg2)
+void* LoadTaskData::GetScenes(Object3* count)
 {
     if (Scenes_pObject != 0)
     {
-        apArg2->m0 = Scenes_pObject->m8;
+        count->m0 = Scenes_pObject->m8;
         return Scenes_pObject->m0;
     }
-    apArg2->m0 = 0;
+    count->m0 = 0;
     return 0;
 }
 }   // namespace ns_Scaleform_GFx_MovieDataDef_LoadTaskData_GetScenes_GFx_MovieDef_2
@@ -17803,15 +17803,15 @@ public:
     bool KeyEquals(const FileKey* pkey, const GFxResourceKey& key) const;
 };
 
-bool GFxMovieDataDefFileKeyInterface::KeyEquals(const FileKey* pkey, const GFxResourceKey& key) const
+bool GFxMovieDataDefFileKeyInterface::KeyEquals(const FileKey* hdata, const GFxResourceKey& other) const
 {
-    if (this != key.pKeyInterface)
+    if (this != other.pKeyInterface)
         return false;
-    const FileKey* pother = (const FileKey*)key.pKeyData;
-    return pkey->fileSize == pother->fileSize &&
-           pkey->modTime == pother->modTime &&
-           pkey->unk20 == pother->unk20 &&
-           strcmp(pkey->Filename.ToCStr(), pother->Filename.ToCStr()) == 0;
+    const FileKey* pother = (const FileKey*)other.pKeyData;
+    return hdata->fileSize == pother->fileSize &&
+           hdata->modTime == pother->modTime &&
+           hdata->unk20 == pother->unk20 &&
+           strcmp(hdata->Filename.ToCStr(), pother->Filename.ToCStr()) == 0;
 }
 
 }
@@ -17849,14 +17849,14 @@ static inline bool InnerEqual(const Node* a, const Node* b)
         && a->unk48 == b->unk48;
 }
 
-bool Scaleform_GFx_GFxMovieDefImplKeyInterface_KeyEquals(void* key, Node* other, ResourceKey* pair)
+bool Scaleform_GFx_GFxMovieDefImplKeyInterface_KeyEquals(void* key, Node* hdata, ResourceKey* other)
 {
-    if (key != pair->pKeyInterface)
+    if (key != other->pKeyInterface)
         return false;
 
-    Node* node = pair->hKeyData;
-    return other->unk10 == node->unk10
-        && InnerEqual((Node*)other->unk18, (Node*)node->unk18);
+    Node* node = other->hKeyData;
+    return hdata->unk10 == node->unk10
+        && InnerEqual((Node*)hdata->unk18, (Node*)node->unk18);
 }
 }   // namespace ns_Scaleform_GFx_GFxMovieDefImplKeyInterface_KeyEquals
 

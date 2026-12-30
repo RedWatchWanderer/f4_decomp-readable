@@ -112,9 +112,9 @@ struct RagdollKeyFrameHierarchyController
 extern void* RagdollKeyFrameHierarchyController_vftable[];
 void hknpRagdollKeyFrameHierarchyController_ctor_bool(RagdollKeyFrameHierarchyController*, unsigned __int64, unsigned __int64, unsigned int);
 
-RagdollKeyFrameHierarchyController* RagdollKeyFrameHierarchyController_ctor(RagdollKeyFrameHierarchyController* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2)
+RagdollKeyFrameHierarchyController* RagdollKeyFrameHierarchyController_ctor(RagdollKeyFrameHierarchyController* apThis, unsigned __int64 ragdoll, unsigned __int64 world)
 {
-	hknpRagdollKeyFrameHierarchyController_ctor_bool(apThis, auiArg1, auiArg2, 0);
+	hknpRagdollKeyFrameHierarchyController_ctor_bool(apThis, ragdoll, world, 0);
 	apThis->pVtable = RagdollKeyFrameHierarchyController_vftable;
 	return apThis;
 }
@@ -223,10 +223,10 @@ struct ThreadData
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
 // Passes the value to the handler held in this thread's data slot.
-void hknpRagdollKeyFrameHierarchyController_operator_new(uint64_t value)
+void hknpRagdollKeyFrameHierarchyController_operator_new(uint64_t nbytes)
 {
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    data->handler->Handle((uint32_t)value);
+    data->handler->Handle((uint32_t)nbytes);
 }
 }   // namespace ns_hknpRagdollKeyFrameHierarchyController_operator_new
 
@@ -413,10 +413,10 @@ struct hkArrayBase {
     int m_size;
     int m_capacityAndFlags;
 
-    void _clearAndDeallocate(hkMemoryAllocator& a) {
+    void _clearAndDeallocate(hkMemoryAllocator& alloc) {
         m_size = 0;
         if ((m_capacityAndFlags & 0x80000000) == 0) {
-            a.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
+            alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
         }
         m_data = nullptr;
         m_capacityAndFlags = 0x80000000;
@@ -441,10 +441,10 @@ struct hkArrayBase {
     int m_size;
     int m_capacityAndFlags;
 
-    void _clearAndDeallocate(hkMemoryAllocator& a) {
+    void _clearAndDeallocate(hkMemoryAllocator& alloc) {
         m_size = 0;
         if ((m_capacityAndFlags & 0x80000000) == 0) {
-            a.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
+            alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
         }
         m_data = nullptr;
         m_capacityAndFlags = 0x80000000;
@@ -762,13 +762,13 @@ public:
 
 // src: PC_PDB_2019 0x1419c2170
 template <>
-void hkArray<Elem, LocalAlloc>::setSize(int n) {
+void hkArray<Elem, LocalAlloc>::setSize(int size) {
     int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
+    if (cap < size) {
         int cap2 = 2 * cap;
-        int newCap = (n < cap2) ? cap2 : n;
+        int newCap = (size < cap2) ? cap2 : size;
         hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
     }
-    m_size = n;
+    m_size = size;
 }
 }   // namespace ns_hkArray_setSize_WorkElem

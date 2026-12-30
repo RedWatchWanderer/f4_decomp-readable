@@ -136,9 +136,9 @@ private:
 };
 
 // src: PC_PDB_2019 0x141ffc510
-int hkFindUniquePositionsUtil::addPosition(const hkVector4f& position)
+int hkFindUniquePositionsUtil::addPosition(const hkVector4f& pos)
 {
-    const __m128i bits = _mm_castps_si128(position.m_quad);
+    const __m128i bits = _mm_castps_si128(pos.m_quad);
     const hkUint32 y = _mm_cvtsi128_si32(_mm_shuffle_epi32(bits, 0x55));
     const hkUint32 z = _mm_cvtsi128_si32(_mm_shuffle_epi32(bits, 0xaa));
     const hkUint32 x = _mm_cvtsi128_si32(bits);
@@ -147,7 +147,7 @@ int hkFindUniquePositionsUtil::addPosition(const hkVector4f& position)
     const int positionIndex = m_positions.getSize();
 
     if (!m_hashToEntry.isValid(key)) {
-        m_positions.pushBack(position);
+        m_positions.pushBack(pos);
         const int entryIndex = m_entries.getSize();
         Entry& appended = m_entries.expandOne();
         appended.m_positionIndex = positionIndex;
@@ -157,10 +157,10 @@ int hkFindUniquePositionsUtil::addPosition(const hkVector4f& position)
         const int headIndex = m_hashToEntry.getValue(key);
         const Entry* entry = &m_entries[headIndex];
         do {
-            if (m_positions[entry->m_positionIndex].allExactlyEqual<3>(position))
+            if (m_positions[entry->m_positionIndex].allExactlyEqual<3>(pos))
                 return entry->m_positionIndex;
             if (entry->m_next < 0) {
-                m_positions.pushBack(position);
+                m_positions.pushBack(pos);
                 const int entryIndex = m_entries.getSize();
                 Entry& appended = m_entries.expandOne();
                 Entry& head = m_entries[headIndex];
@@ -417,11 +417,11 @@ public:
 
 // src: PC_PDB_2019 0x141ffcba0
 template <>
-hkResult hkArray<Elem, LocalAlloc>::reserve(int n) {
+hkResult hkArray<Elem, LocalAlloc>::reserve(int size) {
     int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
+    if (cap < size) {
         int cap2 = 2 * cap;
-        int newCap = (n < cap2) ? cap2 : n;
+        int newCap = (size < cap2) ? cap2 : size;
         return hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
     }
     return hkResult(0);

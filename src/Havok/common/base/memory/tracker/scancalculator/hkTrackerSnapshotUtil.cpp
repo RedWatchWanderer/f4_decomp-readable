@@ -120,10 +120,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkTrackerLayoutCalculator_operator_new(unsigned long long value)
+void hkTrackerLayoutCalculator_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkTrackerLayoutCalculator_operator_new
 
@@ -150,9 +150,9 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkTrackerTypeTreeCache_operator_new(unsigned long long value)
+void hkTrackerTypeTreeCache_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkTrackerTypeTreeCache_operator_new

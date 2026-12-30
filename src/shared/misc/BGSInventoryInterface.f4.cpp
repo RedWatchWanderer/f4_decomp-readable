@@ -167,11 +167,11 @@ namespace InventoryInterface {
 InventoryInterface::Handle::Handle(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahItemOwner, TESBoundObject* apObject)
     : uiID(0xffffffff)
 {
-    NiPointer<TESObjectREFR> spItemOwner;
-    BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(ahItemOwner, spItemOwner);
+    NiPointer<TESObjectREFR> spitemOwner;
+    BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(ahItemOwner, spitemOwner);
     unsigned int uiItemIndex = 0xffffffff;
-    if (spItemOwner) {
-        uiItemIndex = spItemOwner->FindInventoryItemIndex(apObject);
+    if (spitemOwner) {
+        uiItemIndex = spitemOwner->FindInventoryItemIndex(apObject);
     }
     ConstructHandle(ahItemOwner, uiItemIndex);
 }

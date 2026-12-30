@@ -173,17 +173,17 @@ private:
 };
 
 // src: PC_PDB_2019 0x142360430
-void TreeCacheNode::CalcViewMatrix(Matrix3x4<float>* const model, Matrix4x4<float>* const viewProjection) const
+void TreeCacheNode::CalcViewMatrix(Matrix3x4<float>* const pviewMatrix, Matrix4x4<float>* const pviewProj) const
 {
     const NodeData* data = Entry ? Entry->GetDisplayData() : 0;
     const State* view = data && data->HasViewMatrix3D() ? data->States.GetState(State_ViewMatrix3D) : 0;
     const State* projection = data && data->HasProjectionMatrix3D() ? data->States.GetState(State_ProjectionMatrix3D) : 0;
 
-    *model = data->Matrix;
+    *pviewMatrix = data->Matrix;
     const TreeCacheNode* node = this;
     while (node->Parent) {
         node = node->Parent;
-        model->Append(node->Entry->GetDisplayData()->Matrix);
+        pviewMatrix->Append(node->Entry->GetDisplayData()->Matrix);
         if (!view && node->Entry->GetDisplayData()->HasViewMatrix3D())
             view = node->Entry->GetDisplayData()->States.GetState(State_ViewMatrix3D);
         if (!projection && node->Entry->GetDisplayData()->HasProjectionMatrix3D())
@@ -191,9 +191,9 @@ void TreeCacheNode::CalcViewMatrix(Matrix3x4<float>* const model, Matrix4x4<floa
     }
 
     if (view && projection)
-        *viewProjection = projection->GetMatrix<Matrix4x4<float> >() * view->GetMatrix<Matrix3x4<float> >();
+        *pviewProj = projection->GetMatrix<Matrix4x4<float> >() * view->GetMatrix<Matrix3x4<float> >();
     else
-        *viewProjection = Scaleform_Render_Matrix4x4_float_Identity;
+        *pviewProj = Scaleform_Render_Matrix4x4_float_Identity;
 }
 
 }
@@ -880,12 +880,12 @@ private:
 };
 
 // src: shared symbol registry
-void TreeCacheContainer::UpdateTransform(const TreeNode::NodeData* data, const TransformArgs& args,
+void TreeCacheContainer::UpdateTransform(const TreeNode::NodeData* pbaseData, const TransformArgs& t,
                                          TransformFlags flags)
 {
-    TransformArgs childArgs(args);
-    flags = updateCulling(data, args, &childArgs.CullRect, flags);
-    const Rect<float>& bounds = data->ApproxParentBounds;
+    TransformArgs args(t);
+    flags = updateCulling(pbaseData, t, &args.CullRect, flags);
+    const Rect<float>& bounds = pbaseData->ApproxParentBounds;
     ParentBounds.SetRect(bounds.x1, bounds.y1, bounds.x2, bounds.y2);
     Flags &= static_cast<uint16_t>(~Cache_BoundsDirty);
 
@@ -897,32 +897,32 @@ void TreeCacheContainer::UpdateTransform(const TreeNode::NodeData* data, const T
 
         if (!childData->Is3D()) {
             if (flags & Transform_Has2D) {
-                childArgs.Matrix2D.SetToAppend(childData->Matrix2D, args.Matrix2D);
+                args.Matrix2D.SetToAppend(childData->Matrix2D, t.Matrix2D);
             } else {
-                childArgs.Matrix2D.Set(childData->Matrix2D);
+                args.Matrix2D.Set(childData->Matrix2D);
             }
             childFlags = static_cast<TransformFlags>(childFlags | Transform_Has2D);
             if (flags & Transform_Has3D) {
-                childArgs.Matrix3D.Set(args.Matrix3D);
+                args.Matrix3D.Set(t.Matrix3D);
             }
         } else {
             if (flags & Transform_Has2D) {
-                Matrix3x4<float> parentMatrix;
-                args.GetMatrix3D(flags, &parentMatrix);
-                childArgs.Matrix3D.MultiplyMatrix(parentMatrix, childData->Matrix3D);
+                Matrix3x4<float> m3;
+                t.GetMatrix3D(flags, &m3);
+                args.Matrix3D.MultiplyMatrix(m3, childData->Matrix3D);
                 childFlags = static_cast<TransformFlags>(childFlags & ~Transform_Has2D);
             } else if (flags & Transform_Has3D) {
-                Matrix3x4<float> parentMatrix;
-                args.GetMatrix3D(flags, &parentMatrix);
-                childArgs.Matrix3D.MultiplyMatrix(parentMatrix, childData->Matrix3D);
+                Matrix3x4<float> m3;
+                t.GetMatrix3D(flags, &m3);
+                args.Matrix3D.MultiplyMatrix(m3, childData->Matrix3D);
             }
             childFlags = static_cast<TransformFlags>(childFlags | Transform_Has3D);
         }
 
-        childArgs.SetViewProj(childData, &args);
+        args.SetViewProj(childData, &t);
         bool appendParentColor = true;
-        if (data->HasFilter()) {
-            const FilterState* filterState = data->GetFilterState();
+        if (pbaseData->HasFilter()) {
+            const FilterState* filterState = pbaseData->GetFilterState();
             const FilterSet* filters = filterState ? filterState->GetFilters() : 0;
             if (filters && filters->IsContributing()) {
                 appendParentColor = false;
@@ -931,11 +931,11 @@ void TreeCacheContainer::UpdateTransform(const TreeNode::NodeData* data, const T
         }
 
         if (appendParentColor) {
-            childArgs.Color.SetToAppend(childData->Color, args.Color);
+            args.Color.SetToAppend(childData->Color, t.Color);
         } else {
-            childArgs.Color = childData->Color;
+            args.Color = childData->Color;
         }
-        child->UpdateTransform(childData, childArgs, childFlags);
+        child->UpdateTransform(childData, args, childFlags);
     }
 }
 

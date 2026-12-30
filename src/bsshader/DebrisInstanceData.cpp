@@ -487,12 +487,12 @@ struct RefArray {
 };
 
 // Appends a reference-counted pointer to an array, taking a reference, and returns its index.
-unsigned int BSTArray_Add_DebrisInstanceData(RefArray* array, DebrisInstanceData* item)
+unsigned int BSTArray_Add_DebrisInstanceData(RefArray* array, DebrisInstanceData* aP0)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     unsigned int index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xFFFFFFFF) {
-        new (&static_cast<RefPointer*>(array->allocator.data)[index]) RefPointer(item);
+        new (&static_cast<RefPointer*>(array->allocator.data)[index]) RefPointer(aP0);
     }
     return index;
 }
@@ -540,9 +540,9 @@ struct AlignedArray
     AlignedArray* BSTArray_ctor_DebrisData(uint32_t capacity);
 };
 
-AlignedArray* AlignedArray::BSTArray_ctor_DebrisData(uint32_t capacity)
+AlignedArray* AlignedArray::BSTArray_ctor_DebrisData(uint32_t aiReserveSize)
 {
-    this->AlignedArray::AlignedArray(capacity);
+    this->AlignedArray::AlignedArray(aiReserveSize);
     return this;
 }
 }   // namespace ns_BSTArray_ctor_DebrisData
@@ -849,7 +849,7 @@ struct ScrapArr {
 };
 
 // src: reasoned name (clear 24-byte refcounted scrap array, optionally freeing buffer)
-void ScrapArr::BSTArray_NiPointer_NVFlex_DebrisInstanceData_BSTArrayHeapAllocator_Clear(bool freeMem) {
+void ScrapArr::BSTArray_NiPointer_NVFlex_DebrisInstanceData_BSTArrayHeapAllocator_Clear(bool abFreeMemory) {
     Elem8* p = data;
     if (p) {
         if (size) {
@@ -862,7 +862,7 @@ void ScrapArr::BSTArray_NiPointer_NVFlex_DebrisInstanceData_BSTArrayHeapAllocato
                 --i;
             } while (i);
         }
-        if (freeMem) {
+        if (abFreeMemory) {
             BSTArrayHeapAllocator_Deallocate();
         }
         size = 0;
@@ -879,10 +879,10 @@ struct RefCounted
 	long iRefCount;
 };
 
-void BSTArray_DestructItems_DebrisInstanceData(RefCounted*** apThis, unsigned int auiStart, unsigned int auiCount)
+void BSTArray_DestructItems_DebrisInstanceData(RefCounted*** apThis, unsigned int aiStartIndex, unsigned int aiCount)
 {
-	RefCounted** ppEntry = *apThis + auiStart;
-	for (unsigned int i = 0; i < auiCount; ++i)
+	RefCounted** ppEntry = *apThis + aiStartIndex;
+	for (unsigned int i = 0; i < aiCount; ++i)
 	{
 		RefCounted* pObject = ppEntry[i];
 		if (pObject && !_InterlockedDecrement(&pObject->iRefCount))
@@ -939,9 +939,9 @@ void BSTArrayBase_InitialReserve(BSTArrayBase* base, const BSTArrayBase::IAlloca
 
 // src: reasoned name (BSTArray<T, BSTAlignedHeapArrayAllocator<16>>::reserve, one instance of the template). Makes
 // room for count items of 0x90 bytes through a temporary allocator functor.
-void BSTArray_InitialReserve_DebrisData(AlignedHeapArrayParts* array, uint32_t count)
+void BSTArray_InitialReserve_DebrisData(AlignedHeapArrayParts* array, uint32_t aiReserveSize)
 {
-    BSTArrayBase_InitialReserve(&array->base, BSTAlignedHeapArrayAllocator<16>::AllocatorFunctor(&array->allocator), count, 0x90);
+    BSTArrayBase_InitialReserve(&array->base, BSTAlignedHeapArrayAllocator<16>::AllocatorFunctor(&array->allocator), aiReserveSize, 0x90);
 }
 }   // namespace ns_BSTArray_InitialReserve_DebrisData
 

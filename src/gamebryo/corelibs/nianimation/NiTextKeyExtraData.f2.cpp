@@ -21,23 +21,23 @@ public:
 };
 
 // IsEqual: the same number of keys, with the same times and texts.
-bool NiTextKeyExtraData::IsEqual(NiTextKeyExtraData* other)
+bool NiTextKeyExtraData::IsEqual(NiTextKeyExtraData* pObject)
 {
-    if (!other)
+    if (!pObject)
     {
         return false;
     }
-    if (!NiObject_IsEqual(other))
+    if (!NiObject_IsEqual(pObject))
     {
         return false;
     }
-    if (keyCount != other->keyCount)
+    if (keyCount != pObject->keyCount)
     {
         return false;
     }
     for (uint32_t i = 0; i < keyCount; ++i)
     {
-        if (keys[i].m_fTime != other->keys[i].m_fTime || keys[i].m_kText != other->keys[i].m_kText)
+        if (keys[i].m_fTime != pObject->keys[i].m_fTime || keys[i].m_kText != pObject->keys[i].m_kText)
         {
             return false;
         }

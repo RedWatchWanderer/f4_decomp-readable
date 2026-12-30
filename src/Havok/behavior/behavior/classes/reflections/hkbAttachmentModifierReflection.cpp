@@ -34,9 +34,9 @@ struct Object
 };
 
 
-void cleanupLoadedObjecthkbAttachmentModifier(Object* apArg1)
+void cleanupLoadedObjecthkbAttachmentModifier(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkbAttachmentModifier
 
@@ -57,8 +57,8 @@ private:
 void* getVtablehkbAttachmentModifier()
 {
     hkFinishLoadedObjectFlag flag = { 0 };
-    hkbAttachmentModifier shape(flag);
-    return *(void**)&shape;
+    hkbAttachmentModifier u(flag);
+    return *(void**)&u;
 }
 }   // namespace ns_getVtablehkbAttachmentModifier
 

@@ -20404,9 +20404,9 @@ struct IDDQueueCollection {
 
 void* RemoveFirstEqualFast_IGCQueue_BSTArrayHeapAllocator_IGCQueue(Table* table, void* const* key);
 
-void* IDDQueueCollection::UnregisterQueue(void* key)
+void* IDDQueueCollection::UnregisterQueue(void* arQueueToRemove)
 {
-    return RemoveFirstEqualFast_IGCQueue_BSTArrayHeapAllocator_IGCQueue(&QueuesToPumpA, &key);
+    return RemoveFirstEqualFast_IGCQueue_BSTArrayHeapAllocator_IGCQueue(&QueuesToPumpA, &arQueueToRemove);
 }
 }   // namespace ns_IDDQueueCollection_UnregisterQueue
 
@@ -20421,12 +20421,12 @@ struct ItemArray : BSTArrayHeapAllocator, BSTArrayBase
 };
 
 // Index of the first element equal to item at or after start, or -1.
-int Find_IGCQueue(const ItemArray* array, ArrayItem* const* item, uint32_t start)
+int Find_IGCQueue(const ItemArray* arArray, ArrayItem* const* arValue, uint32_t aiStartIndex)
 {
     int index = -1;
-    for (uint32_t i = start; i < array->size && index == -1; ++i)
+    for (uint32_t i = aiStartIndex; i < arArray->size && index == -1; ++i)
     {
-        if (array->items()[i] == *item)
+        if (arArray->items()[i] == *arValue)
             index = i;
     }
     return index;
@@ -20474,18 +20474,18 @@ struct PointerArray {
     BSTArrayBase base;
 };
 
-bool RemoveFirstEqualFast_IGCQueue_BSTArrayHeapAllocator_IGCQueue(PointerArray* array, void* const* key)
+bool RemoveFirstEqualFast_IGCQueue_BSTArrayHeapAllocator_IGCQueue(PointerArray* arArray, void* const* arValue)
 {
     int index = -1;
-    for (int i = 0; static_cast<uint32_t>(i) < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key)
+    for (int i = 0; static_cast<uint32_t>(i) < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue)
             index = i;
     }
     if (index != -1) {
-        uint32_t tail = array->base.size - index - 1;
+        uint32_t tail = arArray->base.size - index - 1;
         uint32_t moved = tail < 1 ? tail : 1;
-        array->base.MoveItems(array->allocator.data, index, array->base.size - moved, moved, sizeof(void*));
-        --array->base.size;
+        arArray->base.MoveItems(arArray->allocator.data, index, arArray->base.size - moved, moved, sizeof(void*));
+        --arArray->base.size;
     }
     return index != -1;
 }
@@ -20540,9 +20540,9 @@ struct IGCQueuePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void IGCQueuePtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void IGCQueuePtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(IGCQueue*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(IGCQueue*));
 }
 }   // namespace ns_BSTArray_IGCQueue_BSTArrayHeapAllocator_MoveItems
 

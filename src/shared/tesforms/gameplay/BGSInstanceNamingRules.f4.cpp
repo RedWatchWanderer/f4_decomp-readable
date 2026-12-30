@@ -1058,14 +1058,14 @@ public:
 };
 
 template <>
-uint32_t BSTArray<BGSInstanceNamingRules::RuleData, BSTArrayHeapAllocator>::Add(const BGSInstanceNamingRules::RuleData& item) {
+uint32_t BSTArray<BGSInstanceNamingRules::RuleData, BSTArrayHeapAllocator>::Add(const BGSInstanceNamingRules::RuleData& aValue) {
     uint32_t idx;
     {
         LocalFunctor func(this);
         idx = AddUninitialized(*reinterpret_cast<BSTArrayBase::IAllocatorFunctor*>(&func), capacity, sizeof(BGSInstanceNamingRules::RuleData));
     }
     if (idx != 0xffffffffu) {
-        ::new (static_cast<BGSInstanceNamingRules::RuleData*>(data) + idx) BGSInstanceNamingRules::RuleData(item);
+        ::new (static_cast<BGSInstanceNamingRules::RuleData*>(data) + idx) BGSInstanceNamingRules::RuleData(aValue);
     }
     return idx;
 }
@@ -1130,10 +1130,10 @@ private:
 // Sets the element count, growing the block and building or destroying elements as needed.
 // src: PC_PDB_2019 0x1402d6100
 template <class T, class Allocator>
-bool BSTArray<T, Allocator>::SetSize(uint32_t newSize)
+bool BSTArray<T, Allocator>::SetSize(uint32_t aiNewSize)
 {
     bool result = true;
-    if (newSize == 0) {
+    if (aiNewSize == 0) {
         T* items = static_cast<T*>(this->data);
         if (items) {
             uint32_t count = size;
@@ -1142,24 +1142,24 @@ bool BSTArray<T, Allocator>::SetSize(uint32_t newSize)
             }
             size = 0;
         }
-    } else if (newSize == size) {
+    } else if (aiNewSize == size) {
         result = true;
-    } else if (newSize > this->capacity) {
+    } else if (aiNewSize > this->capacity) {
         if (this->capacity == 0) {
-            result = BSTArrayHeapAllocator_Allocate(this, newSize, sizeof(T));
+            result = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(T));
         } else {
-            result = BSTArrayHeapAllocator_Reallocate(this, newSize, size, 0, 0, sizeof(T));
+            result = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(T));
         }
         if (result) {
-            ConstructDefaultItems(size, newSize - size);
+            ConstructDefaultItems(size, aiNewSize - size);
         }
-    } else if (newSize < size) {
-        DestructItems(newSize, size - newSize);
+    } else if (aiNewSize < size) {
+        DestructItems(aiNewSize, size - aiNewSize);
     } else {
-        ConstructDefaultItems(size, newSize - size);
+        ConstructDefaultItems(size, aiNewSize - size);
     }
     if (result) {
-        size = newSize;
+        size = aiNewSize;
     }
     return result;
 }

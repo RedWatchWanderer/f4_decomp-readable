@@ -2116,19 +2116,19 @@ private:
 };
 
 // src: PC_PDB_2019 0x1420fbca0
-void MovieImpl::AddMovieDefToKillList(MovieDefImpl* movieDef)
+void MovieImpl::AddMovieDefToKillList(MovieDefImpl* md)
 {
-    if (!movieDef)
+    if (!md)
         return;
 
     for (size_t index = 0; index < MovieDefKillList.Size; ++index) {
-        if (MovieDefKillList.Data[index].pMovieDef.GetPtr() == movieDef) {
+        if (MovieDefKillList.Data[index].pMovieDef.GetPtr() == md) {
             MovieDefKillList.Data[index].CaptureFrameId = CaptureFrameId;
             return;
         }
     }
 
-    MovieDefKillList.PushBack(MDKillListEntry(CaptureFrameId, movieDef));
+    MovieDefKillList.PushBack(MDKillListEntry(CaptureFrameId, md));
 }
 }
 }

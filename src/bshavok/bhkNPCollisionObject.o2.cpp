@@ -92,14 +92,14 @@ struct bhkWorld
 };
 
 // Returns the value of the entry the handle names, or null for a missing owner, table or invalid handle.
-void* bhkNPCollisionObject_Getbhk_bhkWorld(const bhkWorld* owner, const int* handle)
+void* bhkNPCollisionObject_Getbhk_bhkWorld(const bhkWorld* apWorld, const int* aBodyId)
 {
-    if (owner)
+    if (apWorld)
     {
-        hknpBSWorld* table = owner->spWorldNP;
+        hknpBSWorld* table = apWorld->spWorldNP;
         if (table)
         {
-            int index = *handle;
+            int index = *aBodyId;
             if (index != 0x7fffffff)
             {
                 hknpBody* entry;
@@ -175,25 +175,25 @@ public:
     void bhkNPCollisionObject_CreateInstance(void* arg);
 };
 
-void bhkNPCollisionObject::bhkNPCollisionObject_CreateInstance(void* arg)
+void bhkNPCollisionObject::bhkNPCollisionObject_CreateInstance(void* arWorld)
 {
     if (spSystem) {
         if (!bhkPhysicsSystem_HasInstanceInWorld(spSystem)) {
-            Transform t;
+            Transform initTransf;
             NiAVObject* b = m_pkSceneObject;
             if (b) {
-                t.r0 = _mm_and_ps(b->r0, DirectX_g_XMMask3);
-                t.r1 = _mm_and_ps(b->r1, DirectX_g_XMMask3);
-                t.r2 = _mm_and_ps(b->r2, DirectX_g_XMMask3);
-                t.r3i = _mm_or_si128(_mm_castps_si128(_mm_mul_ps(b->r3, vBS2HkScaleSC_bhkNPCollisionObject)), DirectX_g_XMIdentityR3);
-                hkRotationf_renormalize(&t);
+                initTransf.r0 = _mm_and_ps(b->r0, DirectX_g_XMMask3);
+                initTransf.r1 = _mm_and_ps(b->r1, DirectX_g_XMMask3);
+                initTransf.r2 = _mm_and_ps(b->r2, DirectX_g_XMMask3);
+                initTransf.r3i = _mm_or_si128(_mm_castps_si128(_mm_mul_ps(b->r3, vBS2HkScaleSC_bhkNPCollisionObject)), DirectX_g_XMIdentityR3);
+                hkRotationf_renormalize(&initTransf);
             } else {
-                t.r0 = g_vectorfConstants_29_m128_f32_0;
-                t.r1 = g_vectorfConstants_30_m128_f32_0;
-                t.r2 = g_vectorfConstants_31_m128_f32_0;
-                t.r3 = _mm_setzero_ps();
+                initTransf.r0 = g_vectorfConstants_29_m128_f32_0;
+                initTransf.r1 = g_vectorfConstants_30_m128_f32_0;
+                initTransf.r2 = g_vectorfConstants_31_m128_f32_0;
+                initTransf.r3 = _mm_setzero_ps();
             }
-            bhkPhysicsSystem_CreateInstance(spSystem, arg, &t);
+            bhkPhysicsSystem_CreateInstance(spSystem, arWorld, &initTransf);
         }
         bhkNPCollisionObject_AccessBody(this)->owner = this;
     }
@@ -674,7 +674,7 @@ Object3* hknpWorld_getBodyLinearVelocity(void*, int);
 Object2* bhkPhysicsSystem_GetBodyId(void*, void*, int);
 void* bhkPhysicsSystem_getWorld(void*);
 
-bool bhkNPCollisionObject::GetLinearVelocity(hkVector4f& apArg2)
+bool bhkNPCollisionObject::GetLinearVelocity(hkVector4f& arLinVel)
 {
     int tmp;
     void* result = bhkPhysicsSystem_getWorld(spSystem);
@@ -694,7 +694,7 @@ bool bhkNPCollisionObject::GetLinearVelocity(hkVector4f& apArg2)
         int value5 = value4->m0;
         void* result3 = bhkPhysicsSystem_getWorld(spSystem);
         Object3* result4 = (Object3*)(hknpWorld_getBodyLinearVelocity(result3, value5));
-        apArg2.m0 = result4->m0;
+        arLinVel.m0 = result4->m0;
         return true;
     }
     return false;
@@ -723,7 +723,7 @@ struct LookupContext {
 };
 
 // Applies the context's limit to its object when the context is available.  src: reasoned name
-bool ApplyContextLimit(LookupContext* self, void* callback)
+bool ApplyContextLimit(LookupContext* self, void* arLinVel)
 {
     if (bhkPhysicsSystem_getWorld(self->object) != NULL)
     {
@@ -741,7 +741,7 @@ bool ApplyContextLimit(LookupContext* self, void* callback)
 
         int limit = *valuePtr;
         void* object = bhkPhysicsSystem_accessWorld(self->object);
-        hknpBSWorld_setBodyLinearVelocity(object, limit, callback);
+        hknpBSWorld_setBodyLinearVelocity(object, limit, arLinVel);
         return true;
     }
 
@@ -807,7 +807,7 @@ struct bhkNPCollisionObject {
     bool SetAngularVelocity(const void* velocity);
 };
 
-bool bhkNPCollisionObject::SetAngularVelocity(const void* velocity)
+bool bhkNPCollisionObject::SetAngularVelocity(const void* arAngVel)
 {
     if (bhkPhysicsSystem_getWorld(spSystem))
     {
@@ -821,7 +821,7 @@ bool bhkNPCollisionObject::SetAngularVelocity(const void* velocity)
         }
         int bodyId = *id;
 
-        hknpBSWorld_setBodyAngularVelocity(bhkPhysicsSystem_accessWorld(spSystem), bodyId, velocity);
+        hknpBSWorld_setBodyAngularVelocity(bhkPhysicsSystem_accessWorld(spSystem), bodyId, arAngVel);
         return true;
     }
     return false;
@@ -863,11 +863,11 @@ struct bhkNPCollisionObject
     unsigned int index;
 };
 
-bool bhkNPCollisionObject::bhkNPCollisionObject_GetVelocity(void* a_arg1, void* a_arg2)
+bool bhkNPCollisionObject::bhkNPCollisionObject_GetVelocity(void* arLinVel, void* arAngVel)
 {
     if (bhkPhysicsSystem_getWorld(node)) {
         DispatchID id = node ? node->bhkPhysicsSystem_GetBodyId(index) : DispatchID(0x7fffffff);
-        bhkPhysicsSystem_getWorld(node)->hknpWorld_getBodyVelocity(id.value, a_arg1, a_arg2);
+        bhkPhysicsSystem_getWorld(node)->hknpWorld_getBodyVelocity(id.value, arLinVel, arAngVel);
         return true;
     }
     return false;
@@ -1180,7 +1180,7 @@ Object2* bhkPhysicsSystem_GetBodyId(void*, void*, int);
 void* bhkPhysicsSystem_accessWorld(void*);
 void* bhkPhysicsSystem_getWorld(void*);
 
-bool bhkNPCollisionObject::ApplyLinearImpulse(void* apArg2)
+bool bhkNPCollisionObject::ApplyLinearImpulse(void* arLinImpl)
 {
     int tmp;
     void* result = bhkPhysicsSystem_getWorld(spSystem);
@@ -1199,7 +1199,7 @@ bool bhkNPCollisionObject::ApplyLinearImpulse(void* apArg2)
         }
         int value5 = value4->m0;
         void* result3 = bhkPhysicsSystem_accessWorld(spSystem);
-        hknpBSWorld_applyBodyLinearImpulse(result3, value5, apArg2);
+        hknpBSWorld_applyBodyLinearImpulse(result3, value5, arLinImpl);
         return true;
     }
     return false;
@@ -1239,10 +1239,10 @@ private:
 };
 
 // src: PC_PDB_2019 0x141d7fe90
-bool bhkNPCollisionObject::ApplyAngularImpulse(const hkVector4f& impulse)
+bool bhkNPCollisionObject::ApplyAngularImpulse(const hkVector4f& arAngImpl)
 {
     if (system->getWorld()) {
-        system->accessWorld()->applyBodyAngularImpulse(GetBodyId(), impulse);
+        system->accessWorld()->applyBodyAngularImpulse(GetBodyId(), arAngImpl);
         return true;
     }
     return false;

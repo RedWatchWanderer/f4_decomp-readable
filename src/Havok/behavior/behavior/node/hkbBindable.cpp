@@ -308,13 +308,13 @@ typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
-void hkbBindableCollector_operator_delete(int64_t argument1)
+void hkbBindableCollector_operator_delete(int64_t p)
 {
   int64_t value1;
 
-  if (argument1 != 0) {
+  if (p != 0) {
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(argument1), (uint64_t)(8));
+    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(p), (uint64_t)(8));
   }
   return;
 }
@@ -611,16 +611,16 @@ struct HashTable
     uint32_t capacityBits;
 };
 
-void hkArray_hkbBindable_hkContainerHeapAllocator_optimizeCapacity(HashTable* table, uint32_t additional, uint32_t isExact)
+void hkArray_hkbBindable_hkContainerHeapAllocator_optimizeCapacity(HashTable* table, uint32_t numFreeElemsLeft, uint32_t shrinkExact)
 {
     uint32_t newCapacity;
-    if (isExact)
+    if (shrinkExact)
     {
-        newCapacity = additional + table->count;
+        newCapacity = numFreeElemsLeft + table->count;
     }
     else
     {
-        uint32_t v = additional - 1 + table->count;
+        uint32_t v = numFreeElemsLeft - 1 + table->count;
         v |= v >> 16;
         v |= v >> 8;
         v |= v >> 4;
@@ -689,11 +689,11 @@ public:
 void hkArrayUtil_reserveMore(hkMemoryAllocator& a, void* array, int sizeElem);   // hkArrayUtil::_reserveMore
 
 template <class T>
-void hkArray<T>::pushBack(const T& t)
+void hkArray<T>::pushBack(const T& e)
 {
     if (m_size == getCapacity())
         hkArrayUtil_reserveMore(ContainerAllocator(), this, sizeof(T));
-    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, t);
+    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, e);
     m_size++;
 }
 

@@ -178,43 +178,43 @@ extern const char* Macros_BSMeshCombinerComputeShader[5];
 
 // Fills the defines of a compute shader variant: GROUP_DIM_X with the group size, then one define per flag bit set
 // (bits 0 to 4), and ends the list with an empty name.
-void BSMeshCombinerComputeShader_PrepareMeshCombinerMacros(unsigned int a_flags, ShaderMacro* a_defines)
+void BSMeshCombinerComputeShader_PrepareMeshCombinerMacros(unsigned int aTechnique, ShaderMacro* apMacros)
 {
 	unsigned int count = 1;
-	a_defines[0].m_name = "GROUP_DIM_X";
+	apMacros[0].m_name = "GROUP_DIM_X";
 	FormatTextBuffer(BSMeshCombinerComputeShader_ThreadsPerGroupDefinitionS, 10, "%u", 1 << BSMeshCombinerComputeShader_Threads2ExponentS);
-	a_defines[0].m_definition = BSMeshCombinerComputeShader_ThreadsPerGroupDefinitionS;
-	if (a_flags & 1)
+	apMacros[0].m_definition = BSMeshCombinerComputeShader_ThreadsPerGroupDefinitionS;
+	if (aTechnique & 1)
 	{
-		a_defines[1].m_name = Macros_BSMeshCombinerComputeShader[0];
-		a_defines[1].m_definition = "";
+		apMacros[1].m_name = Macros_BSMeshCombinerComputeShader[0];
+		apMacros[1].m_definition = "";
 		count = 2;
 	}
-	if (a_flags & 2)
+	if (aTechnique & 2)
 	{
-		a_defines[count].m_name = Macros_BSMeshCombinerComputeShader[1];
-		a_defines[count].m_definition = "";
+		apMacros[count].m_name = Macros_BSMeshCombinerComputeShader[1];
+		apMacros[count].m_definition = "";
 		++count;
 	}
-	if (a_flags & 4)
+	if (aTechnique & 4)
 	{
-		a_defines[count].m_name = Macros_BSMeshCombinerComputeShader[2];
-		a_defines[count].m_definition = "";
+		apMacros[count].m_name = Macros_BSMeshCombinerComputeShader[2];
+		apMacros[count].m_definition = "";
 		++count;
 	}
-	if (a_flags & 8)
+	if (aTechnique & 8)
 	{
-		a_defines[count].m_name = Macros_BSMeshCombinerComputeShader[3];
-		a_defines[count].m_definition = "";
+		apMacros[count].m_name = Macros_BSMeshCombinerComputeShader[3];
+		apMacros[count].m_definition = "";
 		++count;
 	}
-	if (a_flags & 0x10)
+	if (aTechnique & 0x10)
 	{
-		a_defines[count].m_name = Macros_BSMeshCombinerComputeShader[4];
-		a_defines[count].m_definition = "";
+		apMacros[count].m_name = Macros_BSMeshCombinerComputeShader[4];
+		apMacros[count].m_definition = "";
 		++count;
 	}
-	a_defines[count].m_name = 0;
+	apMacros[count].m_name = 0;
 }
 }   // namespace ns_BSMeshCombinerComputeShader_PrepareMeshCombinerMacros
 
@@ -236,31 +236,31 @@ struct ShaderMacro
     const char* Definition;
 };
 
-void BSMeshCombinerComputeShader_PrepareIndexBufferCopyMacros(unsigned int flags, ShaderMacro* out)
+void BSMeshCombinerComputeShader_PrepareIndexBufferCopyMacros(unsigned int aTechnique, ShaderMacro* apMacros)
 {
     unsigned int idx = 1;
-    out[0].Name = "GROUP_DIM_X";
+    apMacros[0].Name = "GROUP_DIM_X";
     FormatTextBuffer(BSMeshCombinerComputeShader_ThreadsPerGroupDefinitionS, 10, str_u, 1u << BSMeshCombinerComputeShader_Threads2ExponentS);
-    out[0].Definition = BSMeshCombinerComputeShader_ThreadsPerGroupDefinitionS;
-    if (flags & 1u)
+    apMacros[0].Definition = BSMeshCombinerComputeShader_ThreadsPerGroupDefinitionS;
+    if (aTechnique & 1u)
     {
-        out[idx].Name = Macros_BSMeshCombinerComputeShader_2;
-        out[idx].Definition = str_empty;
+        apMacros[idx].Name = Macros_BSMeshCombinerComputeShader_2;
+        apMacros[idx].Definition = str_empty;
         ++idx;
     }
-    if (flags & 2u)
+    if (aTechnique & 2u)
     {
-        out[idx].Name = Macros_1;
-        out[idx].Definition = str_empty;
+        apMacros[idx].Name = Macros_1;
+        apMacros[idx].Definition = str_empty;
         ++idx;
     }
-    if (flags & 4u)
+    if (aTechnique & 4u)
     {
-        out[idx].Name = Macros_2;
-        out[idx].Definition = str_empty;
+        apMacros[idx].Name = Macros_2;
+        apMacros[idx].Definition = str_empty;
         ++idx;
     }
-    out[idx].Name = nullptr;
+    apMacros[idx].Name = nullptr;
 }
 }   // namespace ns_BSMeshCombinerComputeShader_PrepareIndexBufferCopyMacros
 
@@ -281,22 +281,22 @@ struct Cls {
     uint64_t unk28;
 };
 
-extern "C" void BSMeshCombinerComputeShader_PrepareMergeInstancedVertexBufferCopyMacros(uint32_t flag, Cls* self)
+extern "C" void BSMeshCombinerComputeShader_PrepareMergeInstancedVertexBufferCopyMacros(uint32_t aTechnique, Cls* apMacros)
 {
-    self->unk00 = "GROUP_DIM_X";
+    apMacros->unk00 = "GROUP_DIM_X";
     uint32_t shift = BSMeshCombinerComputeShader_Threads2ExponentS;
     uint32_t value = 1U << shift;
     char* buffer = BSMeshCombinerComputeShader_ThreadsPerGroupDefinitionS;
     BSsprintf_char_uint64(buffer, 0xa, str_u, value);
-    self->unk08 = buffer;
-    if (flag != 0) {
-        self->unk10 = nullptr;
-        self->unk18 = nullptr;
+    apMacros->unk08 = buffer;
+    if (aTechnique != 0) {
+        apMacros->unk10 = nullptr;
+        apMacros->unk18 = nullptr;
     } else {
-        self->unk10 = "ADD_COLOR_ATTRIBUTE";
-        self->unk18 = str_empty;
+        apMacros->unk10 = "ADD_COLOR_ATTRIBUTE";
+        apMacros->unk18 = str_empty;
     }
-    self->unk20 = 0;
-    self->unk28 = 0;
+    apMacros->unk20 = 0;
+    apMacros->unk28 = 0;
 }
 }   // namespace ns_BSMeshCombinerComputeShader_PrepareMergeInstancedVertexBufferCopyMacros

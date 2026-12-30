@@ -76,10 +76,10 @@ struct SeenData {
     bool IsSeenBitTrue(unsigned int index);
 };
 
-bool SeenData::IsSeenBitTrue(unsigned int index)
+bool SeenData::IsSeenBitTrue(unsigned int aiPos)
 {
-    int wordIndex = (int)((uint32_t)index >> 5);
-    int bitIndex = (int)(index - ((uint32_t)wordIndex << 5));
+    int wordIndex = (int)((uint32_t)aiPos >> 5);
+    int bitIndex = (int)(aiPos - ((uint32_t)wordIndex << 5));
 
     return (words[wordIndex] & (1 << bitIndex)) != 0;
 }
@@ -122,13 +122,13 @@ struct SeenData
     bool SeenData_SetSeenBit(uint32_t index, bool value);
 };
 
-bool SeenData::SeenData_SetSeenBit(uint32_t index, bool value)
+bool SeenData::SeenData_SetSeenBit(uint32_t aiPos, bool abVal)
 {
-    uint32_t word = index >> 5;
-    uint32_t bit = index - (word << 5);
+    uint32_t word = aiPos >> 5;
+    uint32_t bit = aiPos - (word << 5);
     uint32_t* p = &words[word];
     bool old = (*p & (1 << bit)) != 0;
-    if (value)
+    if (abVal)
         *p |= 1 << bit;
     else
         *p &= ~(1 << bit);
@@ -197,9 +197,9 @@ struct SeenData {
     uint32_t values[8]; // +0x08
 };
 
-void SeenData_SaveGame(SeenData* self, BGSSaveFormBuffer* dest)
+void SeenData_SaveGame(SeenData* self, BGSSaveFormBuffer* apSaveGameBuffer)
 {
-    BGSSaveGameBuffer_SaveDataEndian(dest, self->values, 0x20, 4, 0);
+    BGSSaveGameBuffer_SaveDataEndian(apSaveGameBuffer, self->values, 0x20, 4, 0);
 }
 }   // namespace ns_SeenData_SaveGame
 
@@ -218,9 +218,9 @@ struct SeenData
 
 extern void* BGSLoadGameBuffer_LoadDataEndian(void* source, void* dest, unsigned int size, unsigned int count);
 
-void* SeenData_LoadGame(SeenData* self, BGSLoadFormBuffer* source)
+void* SeenData_LoadGame(SeenData* self, BGSLoadFormBuffer* apLoadGameBuffer)
 {
-    return BGSLoadGameBuffer_LoadDataEndian(source, self->data, 32, 4);
+    return BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self->data, 32, 4);
 }
 }   // namespace ns_SeenData_LoadGame
 
@@ -314,28 +314,28 @@ public:
     IntSeenData* next;          // 0x30
 };
 
-void IntSeenData::SaveGame(BGSSaveFormBuffer* writer)
+void IntSeenData::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 {
     uint32_t count = 0;
-    int marker = BGSSaveGameBuffer_StartVariableSizedValue(writer);
+    int marker = BGSSaveGameBuffer_StartVariableSizedValue(apSaveGameBuffer);
     for (IntSeenData* node = this; node; node = node->next)
     {
         uint8_t value = node->flag28;
-        uint32_t newSize = writer->iBufferPosition + 1;
-        if (newSize > writer->iBufferSize)
-            BGSSaveGameBuffer_ExpandBuffer(writer, newSize);
-        writer->Buffer[writer->iBufferPosition] = value;
-        writer->iBufferPosition = newSize;
+        uint32_t newSize = apSaveGameBuffer->iBufferPosition + 1;
+        if (newSize > apSaveGameBuffer->iBufferSize)
+            BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, newSize);
+        apSaveGameBuffer->Buffer[apSaveGameBuffer->iBufferPosition] = value;
+        apSaveGameBuffer->iBufferPosition = newSize;
         value = node->flag29;
-        newSize = writer->iBufferPosition + 1;
-        if (newSize > writer->iBufferSize)
-            BGSSaveGameBuffer_ExpandBuffer(writer, newSize);
-        writer->Buffer[writer->iBufferPosition] = value;
-        writer->iBufferPosition = newSize;
-        BGSSaveGameBuffer_SaveDataEndian(writer, &node->pad08, 0x20, 4, 0);
+        newSize = apSaveGameBuffer->iBufferPosition + 1;
+        if (newSize > apSaveGameBuffer->iBufferSize)
+            BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, newSize);
+        apSaveGameBuffer->Buffer[apSaveGameBuffer->iBufferPosition] = value;
+        apSaveGameBuffer->iBufferPosition = newSize;
+        BGSSaveGameBuffer_SaveDataEndian(apSaveGameBuffer, &node->pad08, 0x20, 4, 0);
         ++count;
     }
-    BGSSaveGameBuffer_SaveVariableSizedValue_2(writer, count, marker);
+    BGSSaveGameBuffer_SaveVariableSizedValue_2(apSaveGameBuffer, count, marker);
 }
 }   // namespace ns_IntSeenData_SaveGame
 

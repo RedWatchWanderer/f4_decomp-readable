@@ -132,11 +132,11 @@ struct AllocationContextScope
     }
 };
 
-void TESTexture_CopyComponent(TESTexture* destination, const BaseFormComponent* source)
+void TESTexture_CopyComponent(TESTexture* destination, const BaseFormComponent* apCopyFC)
 {
     AllocationContextScope scope;
     scope.Enter(0x62);
-    if (const TESTexture* texture = dynamic_cast<const TESTexture*>(source))
+    if (const TESTexture* texture = dynamic_cast<const TESTexture*>(apCopyFC))
         BSFixedString_operator_assign(&destination->path, texture->path);
     scope.Leave();
 }
@@ -149,8 +149,8 @@ extern char TESTexture_RTTI_Type_Descriptor,BaseFormComponent_RTTI_Type_Descript
 void* RTDynamicCast(void*,int,const void*,const void*,int);
 struct String {unsigned BSFixedString_QLength();const char* BSFixedString_QString();};
 struct Component {void* vtable;String name;bool TESTexture_CompareComponent(Component*);};
-bool Component::TESTexture_CompareComponent(Component* other){
- Component* compared=(Component*)RTDynamicCast(other,0,&BaseFormComponent_RTTI_Type_Descriptor,&TESTexture_RTTI_Type_Descriptor,0);
+bool Component::TESTexture_CompareComponent(Component* apCompareFC){
+ Component* compared=(Component*)RTDynamicCast(apCompareFC,0,&BaseFormComponent_RTTI_Type_Descriptor,&TESTexture_RTTI_Type_Descriptor,0);
  if(!compared)return true;
  if(name.BSFixedString_QLength()||compared->name.BSFixedString_QLength()){
   unsigned length=name.BSFixedString_QLength();
@@ -166,10 +166,10 @@ namespace ns_TESTexture_GetAsNormalFile_BSStringT_1_DynamicMemoryManagementPol {
 unsigned __int64 BSFixedString_QString(unsigned __int64);
 void TESTexture_GetAsNormalFile_2(unsigned __int64, unsigned __int64);
 
-void TESTexture_GetAsNormalFile(unsigned __int64 auiArg0, unsigned __int64 auiArg1)
+void TESTexture_GetAsNormalFile(unsigned __int64 auiArg0, unsigned __int64 aOutFilename)
 {
 	unsigned __int64 string = BSFixedString_QString(auiArg0 + 8);
-	TESTexture_GetAsNormalFile_2(auiArg1, string);
+	TESTexture_GetAsNormalFile_2(aOutFilename, string);
 }
 }   // namespace ns_TESTexture_GetAsNormalFile_BSStringT_1_DynamicMemoryManagementPol
 
@@ -185,26 +185,26 @@ extern const char str_empty;
 
 void BSStringT_char_1_DynamicMemoryManagementPol_Set(StringHolder* holder, const char* text, int flags);
 
-const char* TESTexture_GetAsNormalFile_2(StringHolder* holder, const char* path)
+const char* TESTexture_GetAsNormalFile_2(StringHolder* aOutFilename, const char* apTextureName)
 {
-    if (!path)
+    if (!apTextureName)
         return 0;
 
-    char buffer[0x104];
-    strcpy_s(buffer, 0x104, path);
+    char porigFilename[0x104];
+    strcpy_s(porigFilename, 0x104, apTextureName);
 
-    char* dot = strrchr(buffer, '.');
+    char* dot = strrchr(porigFilename, '.');
     if (!dot)
         return 0;
 
     *dot = 0;
 
-    char formatted[0x104];
-    FormatTextBuffer(formatted, 0x104, "%s_n.dds", buffer);
+    char pfinalFilename[0x104];
+    FormatTextBuffer(pfinalFilename, 0x104, "%s_n.dds", porigFilename);
 
-    BSStringT_char_1_DynamicMemoryManagementPol_Set(holder, formatted, 0);
+    BSStringT_char_1_DynamicMemoryManagementPol_Set(aOutFilename, pfinalFilename, 0);
 
-    char* result = holder->data;
+    char* result = aOutFilename->data;
     const char* fallback = &str_empty;
     return result ? result : fallback;
 }
@@ -368,11 +368,11 @@ public:
 const char* TESBipedModelForm_GetIcon_TESForm(TESForm* form, void* owner);
 
 // Returns the form's texture path when it has a texture component, otherwise its model path or an empty string.
-const char* TESTexture_GetTextureName_TESForm(TESForm* form, TESObjectREFR* owner)
+const char* TESTexture_GetTextureName_TESForm(TESForm* apObj, TESObjectREFR* apRef)
 {
-    TESTexture* texture = dynamic_cast<TESTexture*>(form);
+    TESTexture* texture = dynamic_cast<TESTexture*>(apObj);
     if (!texture) {
-        const char* path = TESBipedModelForm_GetIcon_TESForm(form, owner);
+        const char* path = TESBipedModelForm_GetIcon_TESForm(apObj, apRef);
         return path ? path : "";
     }
     return texture->textureName.BSFixedString_QString();
@@ -412,9 +412,9 @@ const char* GetTextureDefaultPath(const TESTexture*)
 // @f4 0x140169780
 namespace ns_TESTexture_lambda_291d3e6e_ctor {
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* TESTexture_lambda_291d3e6e_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* TESTexture_lambda_291d3e6e_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 }   // namespace ns_TESTexture_lambda_291d3e6e_ctor
@@ -426,10 +426,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool TESTexture_lambda_291d3e6e_operator_call(const uint32_t& key, void* const& item)
+bool TESTexture_lambda_291d3e6e_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -442,10 +442,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool TESTexture_lambda_29740d57_operator_call(const uint32_t& key, void* const& item)
+bool TESTexture_lambda_29740d57_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -458,10 +458,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool TESTexture_lambda_e17b6d89_operator_call(void* context, ManagedObject* const& object)
+bool TESTexture_lambda_e17b6d89_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -478,10 +478,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool TESTexture_lambda_e17b6d89_helper_func_cdecl(ManagedObject* const& object)
+bool TESTexture_lambda_e17b6d89_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -496,9 +496,9 @@ namespace ns_TESTexture_lambda_13f0742c_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool TESTexture_lambda_13f0742c_operator_call(void*, void* entry)
+bool TESTexture_lambda_13f0742c_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_TESTexture_lambda_13f0742c_operator_call
@@ -509,9 +509,9 @@ namespace ns_TESTexture_lambda_13f0742c_helper_func_cdecl {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool TESTexture_lambda_13f0742c_helper_func_cdecl(void** handle)
+bool TESTexture_lambda_13f0742c_helper_func_cdecl(void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_TESTexture_lambda_13f0742c_helper_func_cdecl

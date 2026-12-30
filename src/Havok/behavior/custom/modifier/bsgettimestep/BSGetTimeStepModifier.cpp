@@ -74,12 +74,12 @@ struct BSGetTimeStepModifier : HavokModifierBase
 
 // The finish-loading constructor: builds the base, sets this class's flag bits, installs this class's vtable and, when
 // finishing, writes the node type.
-BSGetTimeStepModifier* BSGetTimeStepModifier::BSGetTimeStepModifier_ctor_hkFinishLoadedObjectFlag(hkFinishLoadedObjectFlag a_flag)
+BSGetTimeStepModifier* BSGetTimeStepModifier::BSGetTimeStepModifier_ctor_hkFinishLoadedObjectFlag(hkFinishLoadedObjectFlag flag)
 {
-	hkbNode_ctor_hkFinishLoadedObjectFlag(this, a_flag);
+	hkbNode_ctor_hkFinishLoadedObjectFlag(this, flag);
 	m_flags |= 2;
 	m_vtable = &BSGetTimeStepModifier_vftable;
-	if (a_flag.m_finishing)
+	if (flag.m_finishing)
 		m_type = 0x6f;
 	return this;
 }
@@ -172,13 +172,13 @@ extern void* hkbModifier_vftable[];
 extern void* BSGetTimeStepModifier_vftable[];
 void hkbNode_ctor();
 
-BSGetTimeStepModifier* BSGetTimeStepModifier_ctor_2(BSGetTimeStepModifier* apThis, Arg1* apArg1)
+BSGetTimeStepModifier* BSGetTimeStepModifier_ctor_2(BSGetTimeStepModifier* apThis, Arg1* mod)
 {
 	hkbNode_ctor();
 	apThis->pVtable = hkbModifier_vftable;
-	apThis->m_enable = (unsigned char)apArg1->u50;
+	apThis->m_enable = (unsigned char)mod->u50;
 	apThis->pVtable = BSGetTimeStepModifier_vftable;
-	unsigned int u582 = apArg1->u58;
+	unsigned int u582 = mod->u58;
 	apThis->m_userData = apThis->m_userData | 2;
 	apThis->m_timeStep = u582;
 	return apThis;

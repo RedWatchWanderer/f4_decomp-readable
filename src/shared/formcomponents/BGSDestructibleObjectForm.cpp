@@ -95,24 +95,24 @@ struct DestructibleObjectStage {
     void Copy(DestructibleObjectStage* src);
 };
 
-void DestructibleObjectStage::Copy(DestructibleObjectStage* src)
+void DestructibleObjectStage::Copy(DestructibleObjectStage* apCopy)
 {
-    if (!src) return;
+    if (!apCopy) return;
 
-    cHealthPercentage = src->cHealthPercentage;
-    iSelfDamagePerSecond = src->iSelfDamagePerSecond;
-    cModelDamageStage = src->cModelDamageStage;
-    cFlags = src->cFlags;
-    pExplosion = src->pExplosion;
-    pDebris = src->pDebris;
-    iDebrisCount = src->iDebrisCount;
+    cHealthPercentage = apCopy->cHealthPercentage;
+    iSelfDamagePerSecond = apCopy->iSelfDamagePerSecond;
+    cModelDamageStage = apCopy->cModelDamageStage;
+    cFlags = apCopy->cFlags;
+    pExplosion = apCopy->pExplosion;
+    pDebris = apCopy->pDebris;
+    iDebrisCount = apCopy->iDebrisCount;
 
     if (pReplacementModel) {
         pReplacementModel->Release(1);
         pReplacementModel = nullptr;
     }
 
-    if (src->pReplacementModel) {
+    if (apCopy->pReplacementModel) {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         void* block = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x40, 0, 0);
@@ -121,10 +121,10 @@ void DestructibleObjectStage::Copy(DestructibleObjectStage* src)
             clone = static_cast<BGSModelMaterialSwap*>(BGSModelMaterialSwap_ctor(block));
         pReplacementModel = clone;
         BGSModelMaterialSwap*& target = pReplacementModel;
-        target->CopyFrom(src->pReplacementModel);
+        target->CopyFrom(apCopy->pReplacementModel);
     }
 
-    BSFixedString_operator_assign(&cSequenceName, &src->cSequenceName);
+    BSFixedString_operator_assign(&cSequenceName, &apCopy->cSequenceName);
 }
 }   // namespace ns_DestructibleObjectStage_Copy
 
@@ -510,19 +510,19 @@ struct Cls_130 {
     Cls_vt* vt;
 };
 
-extern "C" void BGSDestructibleObjectForm_InitHealthFromOwner(BGSDestructibleObjectForm* self, TESForm* arg)
+extern "C" void BGSDestructibleObjectForm_InitHealthFromOwner(BGSDestructibleObjectForm* self, TESForm* apOwner)
 {
     if (self->pData == nullptr) {
         return;
     }
-    if (arg == nullptr) {
+    if (apOwner == nullptr) {
         return;
     }
-    if (arg->cFormType != 0x2d) {
+    if (apOwner->cFormType != 0x2d) {
         return;
     }
     void* rax = BSTSingletonImplicit_ActorValue_QInstance();
-    Cls_130* p130 = reinterpret_cast<Cls_130*>(reinterpret_cast<uint8_t*>(arg) + 0x130);
+    Cls_130* p130 = reinterpret_cast<Cls_130*>(reinterpret_cast<uint8_t*>(apOwner) + 0x130);
     Cls_vt* vt = p130->vt;
     void* rdx = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rax) + 0xd8);
     float result = vt->fn08(p130, rdx);
@@ -610,7 +610,7 @@ struct BGSDestructibleObjectForm
 };
 
 // Inserts entry ahead of the first item with a lower priority, reallocating the item array.
-void BGSDestructibleObjectForm::BGSDestructibleObjectForm_AddStage(DestructibleObjectStage* entry)
+void BGSDestructibleObjectForm::BGSDestructibleObjectForm_AddStage(DestructibleObjectStage* apNewStage)
 {
     uint8_t newCount = pData->count + 1;
     DestructibleObjectStage** newItems = BGSDestructibleObjectForm_AllocateStages(newCount);
@@ -618,14 +618,14 @@ void BGSDestructibleObjectForm::BGSDestructibleObjectForm_AddStage(DestructibleO
     uint32_t written = 0;
     bool inserted = false;
     for (uint32_t index = 0; index < pData->count; ++index) {
-        if (entry->priority > pData->items[index]->priority && !inserted) {
-            newItems[written++] = entry;
+        if (apNewStage->priority > pData->items[index]->priority && !inserted) {
+            newItems[written++] = apNewStage;
             inserted = true;
         }
         newItems[written++] = pData->items[index];
     }
     if (!inserted) {
-        newItems[written] = entry;
+        newItems[written] = apNewStage;
     }
 
     DestructibleObjectStage** oldItems = pData->items;
@@ -925,20 +925,20 @@ struct ItemHolder {
 
 ItemHolder* BGSDestructibleObjectForm_GetDestructionForm(void* owner);
 
-void* BGSDestructibleObjectForm_GetModelSwap(TESForm* owner, int index)
+void* BGSDestructibleObjectForm_GetModelSwap(TESForm* apForm, int aiModelSwapIndex)
 {
-    ItemHolder* holder = BGSDestructibleObjectForm_GetDestructionForm(owner);
-    if (holder == 0 || index == -1)
+    ItemHolder* holder = BGSDestructibleObjectForm_GetDestructionForm(apForm);
+    if (holder == 0 || aiModelSwapIndex == -1)
         return 0;
 
     ItemList* list = holder->list;
     if (list == 0)
         return 0;
 
-    if (index >= list->count)
+    if (aiModelSwapIndex >= list->count)
         return 0;
 
-    ItemEntry* entry = list->items[index];
+    ItemEntry* entry = list->items[aiModelSwapIndex];
     return entry->value;
 }
 }   // namespace ns_BGSDestructibleObjectForm_GetModelSwap
@@ -976,11 +976,11 @@ struct Manager
 
 Manager* BSTSingletonImplicit_ActorValue_QInstance();
 
-int64_t BGSDestructibleObjectForm_GetMaxHealth(BGSDestructibleObjectForm* context, TESObjectREFR* object)
+int64_t BGSDestructibleObjectForm_GetMaxHealth(BGSDestructibleObjectForm* context, TESObjectREFR* apRef)
 {
-    if (object != NULL)
+    if (apRef != NULL)
     {
-        TESObjectREFR* selected = (object->cFormType == 0x41) ? object : NULL;
+        TESObjectREFR* selected = (apRef->cFormType == 0x41) ? apRef : NULL;
         if (selected != NULL)
         {
             Manager* manager = BSTSingletonImplicit_ActorValue_QInstance();
@@ -1149,33 +1149,33 @@ struct ExplosionPlacement {
         target(0), effect(0), scale(1.0f) {}
 };
 extern void Explosion_SpawnExplosion(ExplosionPlacement *);
-unsigned BGSDestructibleObjectForm_SpawnExplosionsAtBlastNodes(BGSDestructibleObjectForm* visitor, NiAVObject *object, BGSExplosion* form,
-                       unsigned stage, TESObjectREFR *reference) {
-  if (!object)
+unsigned BGSDestructibleObjectForm_SpawnExplosionsAtBlastNodes(BGSDestructibleObjectForm* visitor, NiAVObject *apRoot, BGSExplosion* apExplosion,
+                       unsigned aiStageIndex, TESObjectREFR *apRef) {
+  if (!apRoot)
     return 0;
   unsigned total = 0;
-  const NiType *type = object->methods->type(object);
+  const NiType *type = apRoot->methods->type(apRoot);
   bool matched = false;
   for (; type; type = type->base)
     if (type == &BSBlastNode_ms_RTTI) {
       matched = true;
       break;
     }
-  if (matched && object->BSRangeNode_SetCurrent(static_cast<unsigned char>(stage))) {
-    ExplosionPlacement placement(form, reference);
-    placement.source = reference;
-    placement.world = reference->methods->getWorldSpace(reference);
-    placement.cell = reference->cell;
-    placement.owner = reference;
-    placement.position = object->worldPosition;
-    placement.rotation.assign(object->m_kWorld);
-    Explosion_SpawnExplosion(&placement);
+  if (matched && apRoot->BSRangeNode_SetCurrent(static_cast<unsigned char>(aiStageIndex))) {
+    ExplosionPlacement data(apExplosion, apRef);
+    data.source = apRef;
+    data.world = apRef->methods->getWorldSpace(apRef);
+    data.cell = apRef->cell;
+    data.owner = apRef;
+    data.position = apRoot->worldPosition;
+    data.rotation.assign(apRoot->m_kWorld);
+    Explosion_SpawnExplosion(&data);
     total = 1;
   }
-  SceneNode *node = object->methods->asNode(object);
+  SceneNode *node = apRoot->methods->asNode(apRoot);
   if (node && node->m_kName != FixedStrings_strRefAttachNode) {
     for (unsigned i = 0; i < node->count; ++i)
-      total += BGSDestructibleObjectForm_SpawnExplosionsAtBlastNodes(visitor, node->child(i), form, stage, reference);
+      total += BGSDestructibleObjectForm_SpawnExplosionsAtBlastNodes(visitor, node->child(i), apExplosion, aiStageIndex, apRef);
   }
   return total;
 }
@@ -1191,7 +1191,7 @@ struct NodeView{unsigned char base[0x10];void* name;unsigned char middle[0x110];
 struct Result{void BSTArray_NiNode_BSTArrayHeapAllocator_Add_BSBlastNode(Object*);};
 struct BGSDestructibleObjectForm{void BGSDestructibleObjectForm_FindBlastNodes(Object*,unsigned,Result*);};
 inline Object* AsRangeObject(Object* o){Type* type=o->GetType();while(type){if(type==&BSBlastNode_ms_RTTI)return o;type=type->parent;}return 0;}
-void BGSDestructibleObjectForm::BGSDestructibleObjectForm_FindBlastNodes(Object* object,unsigned level,Result* result){if(object){Object* ranged=AsRangeObject(object);if(ranged&&level>=ranged->low&&level<=ranged->high)result->BSTArray_NiNode_BSTArrayHeapAllocator_Add_BSBlastNode(ranged);NodeView* node=(NodeView*)object->AsNode();if(node&&node->name!=FixedStrings_strRefAttachNode){for(unsigned i=0;i<node->count;++i)BGSDestructibleObjectForm_FindBlastNodes(node->children[i],level,result);}}}
+void BGSDestructibleObjectForm::BGSDestructibleObjectForm_FindBlastNodes(Object* apRoot,unsigned aiStageIndex,Result* arNodeArray){if(apRoot){Object* ranged=AsRangeObject(apRoot);if(ranged&&aiStageIndex>=ranged->low&&aiStageIndex<=ranged->high)arNodeArray->BSTArray_NiNode_BSTArrayHeapAllocator_Add_BSBlastNode(ranged);NodeView* node=(NodeView*)apRoot->AsNode();if(node&&node->name!=FixedStrings_strRefAttachNode){for(unsigned i=0;i<node->count;++i)BGSDestructibleObjectForm_FindBlastNodes(node->children[i],aiStageIndex,arNodeArray);}}}
 }   // namespace ns_BGSDestructibleObjectForm_FindBlastNodes
 
 // @f4 0x14013bc50
@@ -1204,7 +1204,7 @@ void BGSDebris_SpawnDebris(__int64, __int64, __int64, int, float, __int64);
 float TESObjectREFR_GetScale(__int64);
 unsigned char BSRangeNode_SetCurrent(__int64, int);
 
-int BGSDestructibleObjectForm_SpawnDebrisAtDebrisNodes(__int64 value, __int64 obj, __int64 value2, int value3, __int64 obj2, int value4)
+int BGSDestructibleObjectForm_SpawnDebrisAtDebrisNodes(__int64 value, __int64 apRoot, __int64 apDebris, int aiStageIndex, __int64 apRef, int aiNumParticles)
 {
     __int64 ptr;
     __int64 value5;
@@ -1215,13 +1215,13 @@ int BGSDestructibleObjectForm_SpawnDebrisAtDebrisNodes(__int64 value, __int64 ob
     __int64 value7;
     unsigned int spawnDebrisAtDebrisNodes;
     unsigned int value9;
-    if (obj == 0) {
+    if (apRoot == 0) {
         return 0;
     }
-    ptr = *(__int64*)obj;
+    ptr = *(__int64*)apRoot;
     value5 = 0;
     result = (unsigned int)value5;
-    ptr2 = ((Callback)*(__int64*)(ptr + 0x10))(obj);
+    ptr2 = ((Callback)*(__int64*)(ptr + 0x10))(apRoot);
     if (ptr2 != 0) {
         again:
         if (ptr2 != (__int64)BSDebrisNode_ms_RTTI) {
@@ -1229,20 +1229,20 @@ int BGSDestructibleObjectForm_SpawnDebrisAtDebrisNodes(__int64 value, __int64 ob
             if (ptr2 != 0) goto again;
             goto done;
         }
-        if (BSRangeNode_SetCurrent(obj, (unsigned int)(unsigned char)(unsigned int)value3) != 0) {
-            pParentCell2 = *(__int64 *)&((fields::TESObjectREFR *)obj2)->pParentCell;
-            BGSDebris_SpawnDebris(value2, pParentCell2, obj + 160, (unsigned int)value4, TESObjectREFR_GetScale(obj2), value5);
+        if (BSRangeNode_SetCurrent(apRoot, (unsigned int)(unsigned char)(unsigned int)aiStageIndex) != 0) {
+            pParentCell2 = *(__int64 *)&((fields::TESObjectREFR *)apRef)->pParentCell;
+            BGSDebris_SpawnDebris(apDebris, pParentCell2, apRoot + 160, (unsigned int)aiNumParticles, TESObjectREFR_GetScale(apRef), value5);
             result = 1;
         }
     }
     done:
-    ptr3 = ((Callback)*(__int64*)((char*)*(__int64*)obj + 0x20))(obj);
+    ptr3 = ((Callback)*(__int64*)((char*)*(__int64*)apRoot + 0x20))(apRoot);
     if (ptr3 != 0) {
         if (*(__int64*)(ptr3 + 0x10) != *(__int64*)FixedStrings_strRefAttachNode) {
             if ((unsigned short)value5 < *(unsigned short*)(ptr3 + 0x132)) {
                 do {
                     value7 = *(__int64*)((char*)*(__int64*)(ptr3 + 0x128) + (__int64)(unsigned int)value5 * 8);
-                    spawnDebrisAtDebrisNodes = BGSDestructibleObjectForm_SpawnDebrisAtDebrisNodes(value, value7, value2, (unsigned int)value3, obj2, (unsigned int)value4);
+                    spawnDebrisAtDebrisNodes = BGSDestructibleObjectForm_SpawnDebrisAtDebrisNodes(value, value7, apDebris, (unsigned int)aiStageIndex, apRef, (unsigned int)aiNumParticles);
                     value9 = *(unsigned short*)(ptr3 + 0x132);
                     value5 = (unsigned int)value5 + 1;
                     result = result + spawnDebrisAtDebrisNodes;
@@ -1300,7 +1300,7 @@ void* field120;
 Node** children;unsigned short capacity,count;unsigned int field134;void* field138;unsigned short field140;unsigned char first,last;bool IsKindOf(const Type* wanted){const Type* type=GetType();while(type){if(type==wanted)return true;type=type->base;}return false;}};
 struct Context {void BSTArray_NiNode_BSTArrayHeapAllocator_Add_BSDebrisNode(Node*);};
 struct BGSDestructibleObjectForm {void BGSDestructibleObjectForm_FindDebrisNodes(Node*,unsigned int,Context*);};
-void BGSDestructibleObjectForm::BGSDestructibleObjectForm_FindDebrisNodes(Node* object,unsigned int range,Context* context){if(object){if(object->IsKindOf(&BSDebrisNode_ms_RTTI)&&range>=object->first&&range<=object->last)context->BSTArray_NiNode_BSTArrayHeapAllocator_Add_BSDebrisNode(object);Node* node=object->GetNode();if(node&&node->name!=FixedStrings_strRefAttachNode){for(unsigned int i=0;i<node->count;++i)BGSDestructibleObjectForm_FindDebrisNodes(node->children[i],range,context);}}}
+void BGSDestructibleObjectForm::BGSDestructibleObjectForm_FindDebrisNodes(Node* apRoot,unsigned int aiStageIndex,Context* arNodeArray){if(apRoot){if(apRoot->IsKindOf(&BSDebrisNode_ms_RTTI)&&aiStageIndex>=apRoot->first&&aiStageIndex<=apRoot->last)arNodeArray->BSTArray_NiNode_BSTArrayHeapAllocator_Add_BSDebrisNode(apRoot);Node* node=apRoot->GetNode();if(node&&node->name!=FixedStrings_strRefAttachNode){for(unsigned int i=0;i<node->count;++i)BGSDestructibleObjectForm_FindDebrisNodes(node->children[i],aiStageIndex,arNodeArray);}}}
 }   // namespace ns_BGSDestructibleObjectForm_FindDebrisNodes
 
 // @f4 0x14013be80
@@ -1309,7 +1309,7 @@ struct Type{const char* name;Type* parent;};extern Type BSDamageStage_ms_RTTI;ex
 struct Node;struct NiAVObject{virtual void slot0();virtual void DeleteThis();virtual Type* GetType();virtual void slot3();virtual Node* AsNode();void BSRangeNode_SetCurrent(unsigned char);};
 struct Node{unsigned long long unk00,unk08;void* name;unsigned long long unk018; unsigned long long unk020; unsigned long long unk028; unsigned long long unk030; unsigned long long unk038; unsigned long long unk040; unsigned long long unk048; unsigned long long unk050; unsigned long long unk058; unsigned long long unk060; unsigned long long unk068; unsigned long long unk070; unsigned long long unk078; unsigned long long unk080; unsigned long long unk088; unsigned long long unk090; unsigned long long unk098; unsigned long long unk0a0; unsigned long long unk0a8; unsigned long long unk0b0; unsigned long long unk0b8; unsigned long long unk0c0; unsigned long long unk0c8; unsigned long long unk0d0; unsigned long long unk0d8; unsigned long long unk0e0; unsigned long long unk0e8; unsigned long long unk0f0; unsigned long long unk0f8; unsigned long long unk100; unsigned long long unk108; unsigned long long unk110; unsigned long long unk118; unsigned long long unk120;NiAVObject** children;unsigned short capacity,count;};
 inline NiAVObject* AsTarget(NiAVObject* object){Type* type=object->GetType();while(type){if(type==&BSDamageStage_ms_RTTI)return object;type=type->parent;}return 0;}
-void BGSDestructibleObjectForm_UpdateDamageStageNodes(NiAVObject* object,unsigned value){if(object){NiAVObject* target=AsTarget(object);if(target)target->BSRangeNode_SetCurrent((unsigned char)value);Node* node=object->AsNode();if(node&&node->name!=FixedStrings_strRefAttachNode){for(unsigned i=0;i<node->count;++i)BGSDestructibleObjectForm_UpdateDamageStageNodes(node->children[i],value);}}}
+void BGSDestructibleObjectForm_UpdateDamageStageNodes(NiAVObject* apRoot,unsigned aiStageIndex){if(apRoot){NiAVObject* target=AsTarget(apRoot);if(target)target->BSRangeNode_SetCurrent((unsigned char)aiStageIndex);Node* node=apRoot->AsNode();if(node&&node->name!=FixedStrings_strRefAttachNode){for(unsigned i=0;i<node->count;++i)BGSDestructibleObjectForm_UpdateDamageStageNodes(node->children[i],aiStageIndex);}}}
 }   // namespace ns_BGSDestructibleObjectForm_UpdateDamageStageNodes
 
 // @f4 0x14013bf40
@@ -1322,7 +1322,7 @@ struct NodeView{unsigned char base[0x10];void* name;unsigned char middle[0x110];
 struct Result{void BSTArray_NiNode_BSTArrayHeapAllocator_Add_BSDamageStage(Object*);};
 struct BGSDestructibleObjectForm{void BGSDestructibleObjectForm_FindDamageStageNodes(Object*,unsigned,Result*);};
 inline Object* AsRangeObject(Object* o){Type* type=o->GetType();while(type){if(type==&BSDamageStage_ms_RTTI)return o;type=type->parent;}return 0;}
-void BGSDestructibleObjectForm::BGSDestructibleObjectForm_FindDamageStageNodes(Object* object,unsigned level,Result* result){if(object){Object* ranged=AsRangeObject(object);if(ranged&&level>=ranged->low&&level<=ranged->high)result->BSTArray_NiNode_BSTArrayHeapAllocator_Add_BSDamageStage(ranged);NodeView* node=(NodeView*)object->AsNode();if(node&&node->name!=FixedStrings_strRefAttachNode){for(unsigned i=0;i<node->count;++i)BGSDestructibleObjectForm_FindDamageStageNodes(node->children[i],level,result);}}}
+void BGSDestructibleObjectForm::BGSDestructibleObjectForm_FindDamageStageNodes(Object* apRoot,unsigned aiStageIndex,Result* arNodeArray){if(apRoot){Object* ranged=AsRangeObject(apRoot);if(ranged&&aiStageIndex>=ranged->low&&aiStageIndex<=ranged->high)arNodeArray->BSTArray_NiNode_BSTArrayHeapAllocator_Add_BSDamageStage(ranged);NodeView* node=(NodeView*)apRoot->AsNode();if(node&&node->name!=FixedStrings_strRefAttachNode){for(unsigned i=0;i<node->count;++i)BGSDestructibleObjectForm_FindDamageStageNodes(node->children[i],aiStageIndex,arNodeArray);}}}
 }   // namespace ns_BGSDestructibleObjectForm_FindDamageStageNodes
 
 // @f4 0x14013c2e0
@@ -1369,22 +1369,22 @@ struct BGSDestructibleObjectForm
 };
 
 // Collects every node under object named FixedStrings_strModelSwapNode, skipping subtrees named FixedStrings_strRefAttachNode.
-void BGSDestructibleObjectForm::BGSDestructibleObjectForm_FindModelSwapNodes(NiAVObject* object, NodeArray& nodes)
+void BGSDestructibleObjectForm::BGSDestructibleObjectForm_FindModelSwapNodes(NiAVObject* apRoot, NodeArray& arNodeArray)
 {
-    if (!object)
+    if (!apRoot)
         return;
-    NiNode* node = object->GetAsNiNode();
+    NiNode* node = apRoot->GetAsNiNode();
     if (node && node->name.pData != FixedStrings_strRefAttachNode.pData)
     {
         if (BSFixedString_QString(&node->name) && node->name.pData == FixedStrings_strModelSwapNode.pData)
         {
-            BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&nodes);
-            uint32_t index = nodes.AddUninitialized(allocator, nodes.capacity, sizeof(NiNode*));
+            BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&arNodeArray);
+            uint32_t index = arNodeArray.AddUninitialized(allocator, arNodeArray.capacity, sizeof(NiNode*));
             if (index != (uint32_t)-1)
-                new (&nodes.items()[index]) NiNode*(node);
+                new (&arNodeArray.items()[index]) NiNode*(node);
         }
         for (uint32_t i = 0; i < node->childCount; ++i)
-            BGSDestructibleObjectForm_FindModelSwapNodes(node->children[i], nodes);
+            BGSDestructibleObjectForm_FindModelSwapNodes(node->children[i], arNodeArray);
     }
 }
 }   // namespace ns_BGSDestructibleObjectForm_FindModelSwapNodes
@@ -1415,12 +1415,12 @@ namespace ns_BGSDestructibleObjectForm_HideSmallDebris {
 class NiAVObject;
 void BSVisit_TraverseScenegraphNPCollision_lambda_f9d1a160(void* apThis, bool** appResult);
 
-bool BGSDestructibleObjectForm_HideSmallDebris(NiAVObject* apThis)
+bool BGSDestructibleObjectForm_HideSmallDebris(NiAVObject* ap3D)
 {
-	bool bResult = false;
-	bool* pResult = &bResult;
-	BSVisit_TraverseScenegraphNPCollision_lambda_f9d1a160(apThis, &pResult);
-	return bResult;
+	bool bhidSomething = false;
+	bool* pResult = &bhidSomething;
+	BSVisit_TraverseScenegraphNPCollision_lambda_f9d1a160(ap3D, &pResult);
+	return bhidSomething;
 }
 }   // namespace ns_BGSDestructibleObjectForm_HideSmallDebris
 
@@ -1618,7 +1618,7 @@ struct BGSDestructibleObjectForm {
     float CalculateDangerousExplosionDamage(uint8_t level, float maxV, float minV, void** outItem);
 };
 
-float BGSDestructibleObjectForm::CalculateDangerousExplosionDamage(uint8_t level, float maxV, float minV, void** outItem)
+float BGSDestructibleObjectForm::CalculateDangerousExplosionDamage(uint8_t acCurrentHealthPercentage, float afRequiredRadius, float afRequiredDamage, void** apOutExplosion)
 {
     DestructibleObjectData* table = pData;
     float result = real_7f7fffff;
@@ -1628,12 +1628,12 @@ float BGSDestructibleObjectForm::CalculateDangerousExplosionDamage(uint8_t level
         DestructibleObjectStage** p = table->pStagesArray;
         do {
             DestructibleObjectStage* slot = *p;
-            if (slot->cHealthPercentage < level) {
+            if (slot->cHealthPercentage < acCurrentHealthPercentage) {
                 BGSExplosion* item = slot->pExplosion;
-                if (item && !(maxV > item->Data_fOuterRadius) && !(minV > item->Data_fDamage)) {
-                    result = (float)(int)(level - slot->cHealthPercentage) * real_3c23d70a * (float)table->iHealth;
-                    if (outItem)
-                        *outItem = slot->pExplosion;
+                if (item && !(afRequiredRadius > item->Data_fOuterRadius) && !(afRequiredDamage > item->Data_fDamage)) {
+                    result = (float)(int)(acCurrentHealthPercentage - slot->cHealthPercentage) * real_3c23d70a * (float)table->iHealth;
+                    if (apOutExplosion)
+                        *apOutExplosion = slot->pExplosion;
                     break;
                 }
             }
@@ -1695,10 +1695,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSDestructibleObjectForm_lambda_3917b636_operator_call(const uint32_t& key, void* const& item)
+bool BGSDestructibleObjectForm_lambda_3917b636_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -1711,10 +1711,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSDestructibleObjectForm_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool BGSDestructibleObjectForm_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -1858,15 +1858,15 @@ public:
 
 Result0* bhkNPCollisionObject_GetCollisionFilterInfo(Arg1*, void*);
 
-unsigned int BGSDestructibleObjectForm_lambda_f9d1a160_operator_call(Object* apThis, Arg1* apArg1)
+unsigned int BGSDestructibleObjectForm_lambda_f9d1a160_operator_call(Object* apThis, Arg1* apColObj)
 {
 	Local18 kLocal18;
-	Result0* collisionFilterInfo = bhkNPCollisionObject_GetCollisionFilterInfo(apArg1, &kLocal18);
+	Result0* collisionFilterInfo = bhkNPCollisionObject_GetCollisionFilterInfo(apColObj, &kLocal18);
 	unsigned int v0 = collisionFilterInfo->u0 & 0x7f;
 	if ((unsigned char)(v0) == 0x13)
 	{
 	apThis->p0->u0 = 1;
-	apArg1->p10->V45(1, v0);
+	apColObj->p10->V45(1, v0);
 	}
 	return 0;
 }
@@ -1893,10 +1893,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSDestructibleObjectForm_lambda_beba0da3_operator_call(const uint32_t& key, void* const& item)
+bool BGSDestructibleObjectForm_lambda_beba0da3_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -1909,10 +1909,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSDestructibleObjectForm_lambda_995df958_operator_call(const uint32_t& key, void* const& item)
+bool BGSDestructibleObjectForm_lambda_995df958_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -1925,10 +1925,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSDestructibleObjectForm_lambda_0e225c59_operator_call(void* context, ManagedObject* const& object)
+bool BGSDestructibleObjectForm_lambda_0e225c59_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1961,9 +1961,9 @@ namespace ns_BGSDestructibleObjectForm_lambda_36de2614_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool BGSDestructibleObjectForm_lambda_36de2614_operator_call(void*, void* entry)
+bool BGSDestructibleObjectForm_lambda_36de2614_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSDestructibleObjectForm_lambda_36de2614_operator_call
@@ -1974,9 +1974,9 @@ namespace ns_BGSDestructibleObjectForm_lambda_36de2614_helper_func_cdecl {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool BGSDestructibleObjectForm_lambda_36de2614_helper_func_cdecl(void** handle)
+bool BGSDestructibleObjectForm_lambda_36de2614_helper_func_cdecl(void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSDestructibleObjectForm_lambda_36de2614_helper_func_cdecl
@@ -1988,10 +1988,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSDestructibleObjectForm_lambda_671860a5_operator_call(void* context, ManagedObject* const& object)
+bool BGSDestructibleObjectForm_lambda_671860a5_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -2053,12 +2053,12 @@ struct WeightedEntryArray : BSScrapArrayAllocator {
 
 // Appends an entry built from a_object and a_weight (the array grows through the scrap allocator's functor) and
 // returns its index; nothing is built when the array could not grow (index -1).
-uint32_t WeightedEntryArray::BSTArray_Add_BGSExplosion(void* a_object, float a_weight)
+uint32_t WeightedEntryArray::BSTArray_Add_BGSExplosion(void* aP0, float aP1)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
     uint32_t index = base.AddUninitialized(functor, GetCapacity(), sizeof(WeightedEntry));
     if (index != 0xFFFFFFFF)
-        new (&static_cast<WeightedEntry*>(data)[index]) WeightedEntry(a_object, a_weight);
+        new (&static_cast<WeightedEntry*>(data)[index]) WeightedEntry(aP0, aP1);
     return index;
 }
 }   // namespace ns_BSTArray_Add_BGSExplosion
@@ -2073,13 +2073,13 @@ public:
 };
 
 // Appends the pointer, growing the block when it is full, and returns its index.
-uint32_t BSTArray_NiNode_BSTArrayHeapAllocator_Add_BSBlastNode(PointerArray* array, void* value)
+uint32_t BSTArray_NiNode_BSTArrayHeapAllocator_Add_BSBlastNode(PointerArray* array, void* aP0)
 {
     const uint32_t available = array->capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
     const uint32_t index = array->base.AddUninitialized(allocator, available, sizeof(void*));
     if (index != uint32_t(-1))
-        new (static_cast<void**>(array->data) + index) void*(value);
+        new (static_cast<void**>(array->data) + index) void*(aP0);
     return index;
 }
 }   // namespace ns_BSTArray_NiNode_BSTArrayHeapAllocator_Add_BSBlastNode
@@ -2094,13 +2094,13 @@ public:
 };
 
 // Appends the pointer, growing the block when it is full, and returns its index.
-uint32_t BSTArray_NiNode_BSTArrayHeapAllocator_Add_BSDamageStage(PointerArray* array, void* value)
+uint32_t BSTArray_NiNode_BSTArrayHeapAllocator_Add_BSDamageStage(PointerArray* array, void* aP0)
 {
     const uint32_t available = array->capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
     const uint32_t index = array->base.AddUninitialized(allocator, available, sizeof(void*));
     if (index != uint32_t(-1))
-        new (static_cast<void**>(array->data) + index) void*(value);
+        new (static_cast<void**>(array->data) + index) void*(aP0);
     return index;
 }
 }   // namespace ns_BSTArray_NiNode_BSTArrayHeapAllocator_Add_BSDamageStage
@@ -2115,13 +2115,13 @@ public:
 };
 
 // Appends the pointer, growing the block when it is full, and returns its index.
-uint32_t BSTArray_NiNode_BSTArrayHeapAllocator_Add_BSDebrisNode(PointerArray* array, void* value)
+uint32_t BSTArray_NiNode_BSTArrayHeapAllocator_Add_BSDebrisNode(PointerArray* array, void* aP0)
 {
     const uint32_t available = array->capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
     const uint32_t index = array->base.AddUninitialized(allocator, available, sizeof(void*));
     if (index != uint32_t(-1))
-        new (static_cast<void**>(array->data) + index) void*(value);
+        new (static_cast<void**>(array->data) + index) void*(aP0);
     return index;
 }
 }   // namespace ns_BSTArray_NiNode_BSTArrayHeapAllocator_Add_BSDebrisNode
@@ -2207,16 +2207,16 @@ void BGSTypedFormValuePair_ForEachPair_lambda_e2f88da3(const ApplyDamageResistan
 
 // @f4 0x14013def0
 namespace ns_BSTScatterTableKernel_GetAt_BGSDestructibleObjectForm {
-bool BSTScatterTableKernel_GetAt_BGSDestructibleObjectForm(HashMapCtl* map, BucketNode** table, unsigned int want,
-                   const unsigned long long* keyp, unsigned long long* outValue)
+bool BSTScatterTableKernel_GetAt_BGSDestructibleObjectForm(HashMapCtl* map, BucketNode** apTable, unsigned int auiHashValue,
+                   const unsigned long long* aKey, unsigned long long* aValue)
 {
     BucketNode* hit = NULL;
-    if (table != NULL) {
+    if (apTable != NULL) {
         unsigned int m = map->bucketCount - 1;
-        unsigned long long idx = (unsigned long long)(m & want);
-        BucketNode* nd = (BucketNode*)((unsigned char*)table + idx * 3ULL * 8ULL);
+        unsigned long long idx = (unsigned long long)(m & auiHashValue);
+        BucketNode* nd = (BucketNode*)((unsigned char*)apTable + idx * 3ULL * 8ULL);
         if (nd != NULL && nd->next != NULL) {
-            unsigned long long key = *keyp;
+            unsigned long long key = *aKey;
             do {
                 if (nd->key == key) {
                     hit = nd;
@@ -2228,7 +2228,7 @@ bool BSTScatterTableKernel_GetAt_BGSDestructibleObjectForm(HashMapCtl* map, Buck
     }
     bool found = (hit != NULL);
     if (found) {
-        *outValue = hit->value;
+        *aValue = hit->value;
     }
     return found;
 }
@@ -2259,24 +2259,24 @@ struct Node {
 int BGSDestructibleObjectForm_lambda_f9d1a160_operator_call(Context* context, Node* node);
 
 // Visits a node's child, then recurses through the items of its owner.
-int BSVisit_TraverseScenegraphNPCollision_lambda_f9d1a160(Node* node, Context* context)
+int BSVisit_TraverseScenegraphNPCollision_lambda_f9d1a160(Node* apAVObject, Context* visitor)
 {
     unsigned int index = 0;
     int result = 0;
-    if (node) {
-        Node* child = node->child;
+    if (apAVObject) {
+        Node* child = apAVObject->child;
         if (child && child->vtable->queryChild(child)) {
-            result = BGSDestructibleObjectForm_lambda_f9d1a160_operator_call(context, child);
+            result = BGSDestructibleObjectForm_lambda_f9d1a160_operator_call(visitor, child);
         }
         if (result == 2) {
             result = 0;
         } else {
-            Node* owner = node->vtable->getOwner(node);
+            Node* owner = apAVObject->vtable->getOwner(apAVObject);
             if (owner) {
                 unsigned int count = owner->itemCount;
                 for (; index < count && result != 1; ++index) {
                     Node* item = owner->items[index];
-                    result = BSVisit_TraverseScenegraphNPCollision_lambda_f9d1a160(item, context);
+                    result = BSVisit_TraverseScenegraphNPCollision_lambda_f9d1a160(item, visitor);
                 }
             }
         }
@@ -2287,7 +2287,7 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_f9d1a160(Node* node, Context* c
 
 // @f4 0x14013e040
 namespace ns_BSAutoLock_BSCriticalSection_BSAutoLockDefaultPolicy_ctor {
-struct Guard{CRITICAL_SECTION* section;Guard* BSAutoLock_BSCriticalSection_BSAutoLockDefaultPolicy_ctor(CRITICAL_SECTION*);};Guard* Guard::BSAutoLock_BSCriticalSection_BSAutoLockDefaultPolicy_ctor(CRITICAL_SECTION* value){section=value;EnterCriticalSection(section);return this;}
+struct Guard{CRITICAL_SECTION* section;Guard* BSAutoLock_BSCriticalSection_BSAutoLockDefaultPolicy_ctor(CRITICAL_SECTION*);};Guard* Guard::BSAutoLock_BSCriticalSection_BSAutoLockDefaultPolicy_ctor(CRITICAL_SECTION* arLock){section=arLock;EnterCriticalSection(section);return this;}
 }   // namespace ns_BSAutoLock_BSCriticalSection_BSAutoLockDefaultPolicy_ctor
 
 // @f4 0x14013e070
@@ -2346,9 +2346,9 @@ class NiTMap : public NiTMapBase<DFALL<NiTMapItem<Key, Value> >, Key, Value>
 public:
     NiTMap(uint32_t capacity) : NiTMapBase<DFALL<NiTMapItem<Key, Value> >, Key, Value>(capacity) {}
 
-    NiTMap* NiTMap_ctor(uint32_t capacity)
+    NiTMap* NiTMap_ctor(uint32_t uiHashSize)
     {
-        this->NiTMap::NiTMap(capacity);
+        this->NiTMap::NiTMap(uiHashSize);
         return this;
     }
 };
@@ -2371,13 +2371,13 @@ struct HandleMap
 extern const void* const NiTMapBase_vftable_DFALL_NiTMapItem_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint[];
 void* NiMalloc_uint64(uint32_t bytes);
 
-HandleMap* NiTMapBase_ctor_BGSDestructibleObjectForm(HandleMap* map, uint32_t bucketCount)
+HandleMap* NiTMapBase_ctor_BGSDestructibleObjectForm(HandleMap* map, uint32_t uiHashSize)
 {
     map->dispatch = NiTMapBase_vftable_DFALL_NiTMapItem_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint;
-    map->bucketCount = bucketCount;
+    map->bucketCount = uiHashSize;
     map->itemCount = 0;
     map->buckets = static_cast<HandleMapEntry**>(
-        NiMalloc_uint64(bucketCount * static_cast<uint32_t>(sizeof(*map->buckets))));
+        NiMalloc_uint64(uiHashSize * static_cast<uint32_t>(sizeof(*map->buckets))));
     std::memset(map->buckets, 0, static_cast<size_t>(map->bucketCount) * sizeof(*map->buckets));
     return map;
 }
@@ -2765,12 +2765,12 @@ struct NiNodePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t NiNodePtrArray::BSTArray_NiNode_BSTArrayHeapAllocator_Add(NiNode* const& item)
+uint32_t NiNodePtrArray::BSTArray_NiNode_BSTArrayHeapAllocator_Add(NiNode* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(NiNode*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<NiNode**>(data)[index]) NiNode*(item);
+        new (&static_cast<NiNode**>(data)[index]) NiNode*(aValue);
     }
     return index;
 }
@@ -2849,10 +2849,10 @@ struct NiNodePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void NiNodePtrArray::Clear(bool freeMemory)
+void NiNodePtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -2920,12 +2920,12 @@ extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* init
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
 
-void DFALL_Deallocate_uint(void*, void* block)
+void DFALL_Deallocate_uint(void*, void* p)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
 }
 }   // namespace ns_DFALL_Deallocate_uint
 
@@ -2947,12 +2947,12 @@ extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool aligned);
 
-void NiTMap_DeleteItem_uint(AllocationOwner*, AllocationBlock* block)
+void NiTMap_DeleteItem_uint(AllocationOwner*, AllocationBlock* pkItem)
 {
-    block->count = 0;
+    pkItem->count = 0;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    return MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pkItem, false);
 }
 }   // namespace ns_NiTMap_DeleteItem_uint
 
@@ -2966,9 +2966,9 @@ struct Object {
     uint64_t* BSTArray_NiNode_BSTArrayHeapAllocator_GetAt(uint32_t a_index);
 };
 
-uint64_t* Object::BSTArray_NiNode_BSTArrayHeapAllocator_GetAt(uint32_t a_index)
+uint64_t* Object::BSTArray_NiNode_BSTArrayHeapAllocator_GetAt(uint32_t aiIndex)
 {
-    return &data[a_index];
+    return &data[aiIndex];
 }
 }   // namespace ns_BSTArray_NiNode_BSTArrayHeapAllocator_GetAt
 
@@ -3001,12 +3001,12 @@ struct HashTable {
     TableEntry* BSTScatterTableKernel_GetAt_BGSDestructibleObjectForm_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
 };
 
-TableEntry* HashTable::BSTScatterTableKernel_GetAt_BGSDestructibleObjectForm_2(TableEntry* table, uint32_t hash, const uint64_t& key) const {
+TableEntry* HashTable::BSTScatterTableKernel_GetAt_BGSDestructibleObjectForm_2(TableEntry* apTable, uint32_t aHashValue, const uint64_t& aKey) const {
     TableEntry* res = 0;
-    if (table) {
-        TableEntry* entry = &table[hash & (capacity - 1)];
+    if (apTable) {
+        TableEntry* entry = &apTable[aHashValue & (capacity - 1)];
         if (entry && entry->next) {
-            uint64_t k = key;
+            uint64_t k = aKey;
             do {
                 if (entry->key == k) {
                     res = entry;
@@ -3042,10 +3042,10 @@ struct HashTable {
     HashEntry *buckets;   // +0x20
 };
 
-bool BSTScatterTableBase_GetAtImpl_BSFixedString_NiControllerSequence(HashTable *table, const void **key, uint64_t *out)
+bool BSTScatterTableBase_GetAtImpl_BSFixedString_NiControllerSequence(HashTable *table, const void **aKey, uint64_t *aValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
 
     HashEntry *found = 0;
     HashEntry *buckets = table->buckets;
@@ -3054,7 +3054,7 @@ bool BSTScatterTableBase_GetAtImpl_BSFixedString_NiControllerSequence(HashTable 
         HashEntry *entry = &buckets[index];
         if (entry && entry->next) {
             do {
-                if (entry->key == *key) {
+                if (entry->key == *aKey) {
                     found = entry;
                     break;
                 }
@@ -3067,7 +3067,7 @@ bool BSTScatterTableBase_GetAtImpl_BSFixedString_NiControllerSequence(HashTable 
 
     bool result = found != 0;
     if (result)
-        *out = found->value;
+        *aValue = found->value;
 
     return result;
 }
@@ -3078,7 +3078,7 @@ namespace ns_NiTMapBase_GetNext_TESObjectREFR {
 // Reference: saved FNV bscriticalsection_console.inl iterator-advance body; misleading lock names not adopted. Target hash callback takes a temporary key reference.
 struct Node {Node* next;unsigned key,value;unsigned GetKey()const{return key;}};
 struct Map {virtual void slot0();virtual unsigned Hash(const unsigned&);unsigned bucketCount,fieldc;Node** buckets;void NiTMapBase_GetNext_TESObjectREFR(Node**,unsigned*,unsigned*);};
-void Map::NiTMapBase_GetNext_TESObjectREFR(Node** entry,unsigned* key,unsigned* value){unsigned index;Node* current=*entry;*key=current->GetKey();*value=current->value;if(current->next){*entry=current->next;}else{index=Hash(current->GetKey());++index;for(;index<bucketCount;++index){current=buckets[index];if(current){*entry=current;return;}}*entry=0;}}
+void Map::NiTMapBase_GetNext_TESObjectREFR(Node** pos,unsigned* key,unsigned* val){unsigned index;Node* current=*pos;*key=current->GetKey();*val=current->value;if(current->next){*pos=current->next;}else{index=Hash(current->GetKey());++index;for(;index<bucketCount;++index){current=buckets[index];if(current){*pos=current;return;}}*pos=0;}}
 }   // namespace ns_NiTMapBase_GetNext_TESObjectREFR
 
 // @f4 0x14013ec10
@@ -3119,10 +3119,10 @@ struct Owner {
 };
 
 // src: reasoned name (hash-table find returning the mapped value, or 0)
-void* ScatterTableFindValue(Owner* table, const uint64_t& key)
+void* ScatterTableFindValue(Owner* table, const uint64_t& kName)
 {
     void* value = 0;
-    Entry* e = table->table.find(key);
+    Entry* e = table->table.find(kName);
     if (e)
         value = e->value;
     return value;
@@ -3136,9 +3136,9 @@ struct Self {
 };
 
 // src: reasoned — compare the dwords behind the two pointer arguments
-bool NiTMapBase_IsKeysEqual_TESObjectREFR(void* self, Self* a, Self* b)
+bool NiTMapBase_IsKeysEqual_TESObjectREFR(void* self, Self* key1, Self* key2)
 {
-    return a->value == b->value;
+    return key1->value == key2->value;
 }
 }   // namespace ns_NiTMapBase_IsKeysEqual_DFALL_NiTMapItem_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint
 
@@ -3408,19 +3408,19 @@ struct HashMapBase {
     uint32_t count;
 };
 
-void HashMapBase::Insert(const Key* key, uint32_t value)
+void HashMapBase::Insert(const Key* key, uint32_t val)
 {
     uint32_t hash = Hash(*key);
     Node* node = buckets[hash];
     while (node) {
         if (Equals(*key, node->key)) {
-            node->value = value;
+            node->value = val;
             return;
         }
         node = node->next;
     }
     Node* fresh = AllocateNode();
-    ConstructNode(fresh, *key, value);
+    ConstructNode(fresh, *key, val);
     fresh->next = buckets[hash];
     buckets[hash] = fresh;
     ++count;
@@ -3449,10 +3449,10 @@ struct NiTMapBase_SetValue_DFALL_BSPointerHandle_TESObjectREFR_BSUntypedPointerH
     void NiTMapBase_SetValue_DFALL_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint(NiTMapBase_SetValue_DFALL_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint_Pair* pair, const NiTMapBase_SetValue_DFALL_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint_Id& first, uint32_t second);
 };
 
-void NiTMapBase_SetValue_DFALL_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint_Writer::NiTMapBase_SetValue_DFALL_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint(NiTMapBase_SetValue_DFALL_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint_Pair* pair, const NiTMapBase_SetValue_DFALL_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint_Id& first, uint32_t second)
+void NiTMapBase_SetValue_DFALL_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint_Writer::NiTMapBase_SetValue_DFALL_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint(NiTMapBase_SetValue_DFALL_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint_Pair* pkItem, const NiTMapBase_SetValue_DFALL_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint_Id& key, uint32_t val)
 {
-    pair->first = first;
-    pair->second = second;
+    pkItem->first = key;
+    pkItem->second = val;
 }
 }   // namespace ns_NiTMapBase_SetValue_DFALL_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint
 

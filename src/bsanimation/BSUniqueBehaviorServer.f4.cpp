@@ -507,7 +507,7 @@ public:
 
 // src: PC_PDB_2019 0x141719740
 template <>
-uint32_t BSTArray<LoadedBehavior, BSScrapArrayAllocator>::Add(const LoadedBehavior& value)
+uint32_t BSTArray<LoadedBehavior, BSScrapArrayAllocator>::Add(const LoadedBehavior& aValue)
 {
     ArrayAllocatorFunctor functor;
     functor.vtable = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
@@ -515,7 +515,7 @@ uint32_t BSTArray<LoadedBehavior, BSScrapArrayAllocator>::Add(const LoadedBehavi
     uint32_t index = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(LoadedBehavior));
     functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
     if (index != 0xFFFFFFFF) {
-        new (static_cast<LoadedBehavior*>(data) + index) LoadedBehavior(value);
+        new (static_cast<LoadedBehavior*>(data) + index) LoadedBehavior(aValue);
     }
     return index;
 }

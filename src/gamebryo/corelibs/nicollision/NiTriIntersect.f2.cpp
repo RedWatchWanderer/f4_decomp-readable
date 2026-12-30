@@ -1756,30 +1756,30 @@ struct TriangleContactQuery {
 extern float NiTriIntersect_ms_fEpsilon;
 
 // src: reasoned from the swept triangle edge-contact calculation
-void FindSweptEdgeContact(TriangleContactQuery* q, const ContactVector& firstStart, const ContactVector& firstEnd,
-                          const ContactVector& secondStart, const ContactVector& secondEnd)
+void FindSweptEdgeContact(TriangleContactQuery* q, const ContactVector& rkP0, const ContactVector& rkP1,
+                          const ContactVector& rkQ0, const ContactVector& rkQ1)
 {
-    ContactVector edge = firstEnd - firstStart;
+    ContactVector edge = rkP1 - rkP0;
     ContactVector offset = q->relativeVelocity * q->time;
-    ContactVector delta = (secondStart + offset) - firstStart;
+    ContactVector delta = (rkQ0 + offset) - rkP0;
     float denominator = q->separatingAxis.dot(edge);
     if (fabsf(denominator) > NiTriIntersect_ms_fEpsilon) {
         float t = q->separatingAxis.dot(delta) / denominator;
-        q->point = (firstStart + *q->firstVelocity * q->time) + edge * t;
+        q->point = (rkP0 + *q->firstVelocity * q->time) + edge * t;
     } else {
-        ContactVector endDelta = (secondEnd + offset) - firstEnd;
+        ContactVector endDelta = (rkQ1 + offset) - rkP1;
         float first = edge.dot(delta);
         float second = edge.dot(endDelta);
         if (first <= second) {
             if (first >= 0.0f)
-                q->point = secondStart + *q->secondVelocity * q->time;
+                q->point = rkQ0 + *q->secondVelocity * q->time;
             else
-                q->point = firstStart + *q->firstVelocity * q->time;
+                q->point = rkP0 + *q->firstVelocity * q->time;
         } else {
             if (second >= 0.0f)
-                q->point = secondEnd + *q->secondVelocity * q->time;
+                q->point = rkQ1 + *q->secondVelocity * q->time;
             else
-                q->point = firstStart + *q->firstVelocity * q->time;
+                q->point = rkP0 + *q->firstVelocity * q->time;
         }
     }
 }
@@ -1847,23 +1847,23 @@ struct NiTriIntersect {
 
 extern float NiTriIntersect_ms_fEpsilon;
 
-void NiTriIntersect::PEdgeQFaceIntersect(const NiPoint3 &a, const NiPoint3 &b) {
+void NiTriIntersect::PEdgeQFaceIntersect(const NiPoint3 &rkP0, const NiPoint3 &rkP1) {
     NiPoint3 origin = *secondVertices[0] + relativeVelocity * m_fIntrTime;
-    NiPoint3 d = a - origin;
+    NiPoint3 d = rkP0 - origin;
     float u = -normal.dot(secondEdge.cross(d));
     if (u >= 0.0f) {
         float v = normal.dot(firstEdge.cross(d));
         if (v >= 0.0f && u + v <= m_fNdN) {
-            m_kIntrPt = a + *m_rkV0 * m_fIntrTime;
+            m_kIntrPt = rkP0 + *m_rkV0 * m_fIntrTime;
             return;
         }
     }
-    NiPoint3 e = b - origin;
+    NiPoint3 e = rkP1 - origin;
     u = -normal.dot(secondEdge.cross(e));
     if (u >= 0.0f) {
         float v = normal.dot(firstEdge.cross(e));
         if (v >= 0.0f && u + v <= m_fNdN) {
-            m_kIntrPt = b + *m_rkV0 * m_fIntrTime;
+            m_kIntrPt = rkP1 + *m_rkV0 * m_fIntrTime;
             return;
         }
     }
@@ -1961,23 +1961,23 @@ struct NiTriIntersect {
 
 extern float NiTriIntersect_ms_fEpsilon;
 
-void NiTriIntersect::PFaceQEdgeIntersect(const NiPoint3 &start, const NiPoint3 &end) {
+void NiTriIntersect::PFaceQEdgeIntersect(const NiPoint3 &rkQ0, const NiPoint3 &rkQ1) {
     NiPoint3 relativeOffset = relativeVelocity * time - *firstVertices[0];
-    NiPoint3 startOffset = start + relativeOffset;
+    NiPoint3 startOffset = rkQ0 + relativeOffset;
     float u = -normal.dot(secondEdge.cross(startOffset));
     if (u >= 0.0f) {
         float v = normal.dot(firstEdge.cross(startOffset));
         if (v >= 0.0f && u + v <= normalSquared) {
-            point = start + *secondVelocity * time;
+            point = rkQ0 + *secondVelocity * time;
             return;
         }
     }
-    NiPoint3 endOffset = end + relativeOffset;
+    NiPoint3 endOffset = rkQ1 + relativeOffset;
     u = -normal.dot(secondEdge.cross(endOffset));
     if (u >= 0.0f) {
         float v = normal.dot(firstEdge.cross(endOffset));
         if (v >= 0.0f && u + v <= normalSquared) {
-            point = end + *secondVelocity * time;
+            point = rkQ1 + *secondVelocity * time;
             return;
         }
     }

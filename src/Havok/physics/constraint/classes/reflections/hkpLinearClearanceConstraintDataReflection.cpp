@@ -46,9 +46,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkpLinearClearanceConstraintData(Object* apArg1)
+void cleanupLoadedObjecthkpLinearClearanceConstraintData(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkpLinearClearanceConstraintData
 
@@ -69,11 +69,11 @@ struct hkpLinearClearanceConstraintData {
     char atoms[1];
 };
 
-hkpLinearClearanceConstraintData* hkpLinearClearanceConstraintData_ctor_hkFinishLoadedObjectFlag(hkpLinearClearanceConstraintData* self, hkFinishLoadedObjectFlag flag)
+hkpLinearClearanceConstraintData* hkpLinearClearanceConstraintData_ctor_hkFinishLoadedObjectFlag(hkpLinearClearanceConstraintData* self, hkFinishLoadedObjectFlag f)
 {
-    hkpConstraintData_ctor(self, flag);
+    hkpConstraintData_ctor(self, f);
     *(void**)self = hkpLinearClearanceConstraintData_vftable;
-    hkpLinearClearanceConstraintData_Atoms_ctor_hkFinishLoadedObjectFlag(self->atoms, flag);
+    hkpLinearClearanceConstraintData_Atoms_ctor_hkFinishLoadedObjectFlag(self->atoms, f);
     return self;
 }
 }   // namespace ns_hkpLinearClearanceConstraintData_ctor_hkFinishLoadedObjectFlag

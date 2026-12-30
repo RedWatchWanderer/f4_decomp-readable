@@ -15,10 +15,10 @@ namespace ns_DisguiseEffect_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool DisguiseEffect_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
+bool DisguiseEffect_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_DisguiseEffect_lambda_3917b636_operator_call
@@ -30,10 +30,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool DisguiseEffect_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool DisguiseEffect_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -151,10 +151,10 @@ public:
     uint32_t eState;   // 098
 };
 
-void DisguiseEffect::SaveGame(BGSSaveFormBuffer* buffer) const
+void DisguiseEffect::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const
 {
-    ActiveEffect::SaveGame(buffer);
-    buffer->BGSSaveGameBuffer_SaveDataEndian(&eState, 4, 4, 0);
+    ActiveEffect::SaveGame(apSaveGameBuffer);
+    apSaveGameBuffer->BGSSaveGameBuffer_SaveDataEndian(&eState, 4, 4, 0);
 }
 }   // namespace ns_DisguiseEffect_SaveGame
 
@@ -176,10 +176,10 @@ struct DisguiseEffect
 void ActiveEffect_LoadGame();
 void BGSLoadGameBuffer_LoadDataEndian(unsigned __int64, void*, unsigned int, unsigned int);
 
-void DisguiseEffect_LoadGame(DisguiseEffect* apThis, unsigned __int64 auiArg1)
+void DisguiseEffect_LoadGame(DisguiseEffect* apThis, unsigned __int64 apLoadGameBuffer)
 {
 	ActiveEffect_LoadGame();
-	BGSLoadGameBuffer_LoadDataEndian(auiArg1, &apThis->k98, 4, 4);
+	BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &apThis->k98, 4, 4);
 }
 }   // namespace ns_DisguiseEffect_LoadGame
 
@@ -256,7 +256,7 @@ void MagicTarget_Dispel_EffectItem(void*, unsigned __int64, unsigned __int64, un
 
 void DisguiseEffect::InitiateDetectionCheck()
 {
-	Local8 kLocal8;
+	Local8 initiateDetection;
 	u98 = 0;
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
@@ -278,8 +278,8 @@ void DisguiseEffect::InitiateDetectionCheck()
 	v0 = 0;
 	}
 	unsigned __int64 v1 = BSTSingletonSDMBase_pinstanceS_ProcessLists;
-	kLocal8.u0 = (unsigned __int64)v0;
-	ProcessLists_ForHighProcessArray_DisguiseEffect(v1, &kLocal8);
+	initiateDetection.u0 = (unsigned __int64)v0;
+	ProcessLists_ForHighProcessArray_DisguiseEffect(v1, &initiateDetection);
 	DetectionCollector_Start(v0);
 	v0->u30 = 0;
 	Actor* assumedIdentity = PlayerCharacter_GetAssumedIdentity(pPlayer_2);
@@ -357,14 +357,14 @@ struct DetectionChecker {
     uint32_t hEffectTarget;
 };
 
-extern "C" DetectionChecker* DisguiseEffect_DetectionChecker_ctor(DetectionChecker* self, DisguiseEffect* arg)
+extern "C" DetectionChecker* DisguiseEffect_DetectionChecker_ctor(DetectionChecker* self, DisguiseEffect* apEffect)
 {
     DetectionCollector_ctor(self, 8);
-    self->pDisguiseEffect = arg;
+    self->pDisguiseEffect = apEffect;
     self->vftable = &DisguiseEffect_DetectionChecker_vftable;
     self->hEffectTarget = 0;
-    if (arg != nullptr) {
-        void* rcx = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(arg) + 0x58);
+    if (apEffect != nullptr) {
+        void* rcx = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(apEffect) + 0x58);
         if (rcx != nullptr) {
             void* rax = MagicTarget_GetTargetAsActor(rcx);
             if (rax != nullptr && (*(reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rax) + 0x28)) & 0x3ff) == 0) {
@@ -592,11 +592,11 @@ struct Cls {
     void* unk00;
 };
 
-extern "C" bool DisguiseEffect_InitiatePlayerDetectionFunctor_operator_call(Cls* self, void* obj)
+extern "C" bool DisguiseEffect_InitiatePlayerDetectionFunctor_operator_call(Cls* self, void* ahActor)
 {
-    void* result = nullptr;
-    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(obj, &result);
-    void* ptr = result;
+    void* spactor = nullptr;
+    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(ahActor, &spactor);
+    void* ptr = spactor;
     if (ptr != nullptr) {
         void** vtbl = *reinterpret_cast<void***>(ptr);
         bool r = reinterpret_cast<bool(*)(void*, int)>(vtbl[0xc0])(ptr, 0);
@@ -669,10 +669,10 @@ namespace ns_DisguiseEffect_lambda_fa607854_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool DisguiseEffect_lambda_fa607854_operator_call(unsigned int* apValue, void** appObject)
+bool DisguiseEffect_lambda_fa607854_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_DisguiseEffect_lambda_fa607854_operator_call
@@ -682,10 +682,10 @@ namespace ns_DisguiseEffect_lambda_ae603fb1_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool DisguiseEffect_lambda_ae603fb1_operator_call(unsigned int* apValue, void** appObject)
+bool DisguiseEffect_lambda_ae603fb1_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_DisguiseEffect_lambda_ae603fb1_operator_call
@@ -695,10 +695,10 @@ namespace ns_DisguiseEffect_lambda_9ef6b578_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool DisguiseEffect_lambda_9ef6b578_operator_call(unsigned int* apValue, void** appObject)
+bool DisguiseEffect_lambda_9ef6b578_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_DisguiseEffect_lambda_9ef6b578_operator_call
@@ -710,10 +710,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool DisguiseEffect_lambda_0cb161a9_operator_call(void* context, ManagedObject* const& object)
+bool DisguiseEffect_lambda_0cb161a9_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -730,10 +730,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool DisguiseEffect_lambda_0cb161a9_helper_func_cdecl(ManagedObject* const& object)
+bool DisguiseEffect_lambda_0cb161a9_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -749,9 +749,9 @@ namespace ns_DisguiseEffect_lambda_77bbf315_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool DisguiseEffect_lambda_77bbf315_operator_call(void*, void** handle)
+bool DisguiseEffect_lambda_77bbf315_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_DisguiseEffect_lambda_77bbf315_operator_call
@@ -761,9 +761,9 @@ namespace ns_DisguiseEffect_lambda_77bbf315_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool DisguiseEffect_lambda_77bbf315_helper_func_cdecl(void* apArg)
+bool DisguiseEffect_lambda_77bbf315_helper_func_cdecl(void* aHandle)
 {
-	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, apArg);
+	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
 	return true;
 }
 }   // namespace ns_DisguiseEffect_lambda_77bbf315_helper_func_cdecl
@@ -791,9 +791,9 @@ struct AssetManager
 extern AssetManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(AssetRegistry* registry, Asset* asset);
 
-bool DisguiseEffect_lambda_2b534564_operator_call(const void*, Asset* const& entry)
+bool DisguiseEffect_lambda_2b534564_operator_call(const void*, Asset* const& aHandle)
 {
-    Asset* asset = entry;
+    Asset* asset = aHandle;
     AssetManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     const uint32_t kindMask = 0x70000000u;
     const uint32_t kind = asset->referenceState & kindMask;
@@ -814,10 +814,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool DisguiseEffect_lambda_2b534564_helper_func_cdecl(ManagedObject* const& object)
+bool DisguiseEffect_lambda_2b534564_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -992,10 +992,10 @@ struct Object {
     void NiPointer_DisguiseEffect_DetectionChecker_Release(DetectionChecker* a_object);
 };
 
-void Object::NiPointer_DisguiseEffect_DetectionChecker_Release(DetectionChecker* a_object)
+void Object::NiPointer_DisguiseEffect_DetectionChecker_Release(DetectionChecker* apObject)
 {
-    if (a_object && _InterlockedDecrement(&a_object->refCount) == 0) {
-        a_object->Unk01();
+    if (apObject && _InterlockedDecrement(&apObject->refCount) == 0) {
+        apObject->Unk01();
     }
 }
 }   // namespace ns_NiPointer_DisguiseEffect_DetectionChecker_Release

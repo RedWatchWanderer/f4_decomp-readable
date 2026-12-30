@@ -204,16 +204,16 @@ public:
 };
 
 // src: PC_PDB_2019 0x1400909d0
-void ExtraDataList::SetMultiBound(BSMultiBound* apMultiBound)
+void ExtraDataList::SetMultiBound(BSMultiBound* apBound)
 {
     ScopedMemoryContext context(94);
-    if (apMultiBound) {
+    if (apBound) {
         ExtraMultiBound* pExtra = static_cast<ExtraMultiBound*>(ExtraDataList_GetExtraData(this, kExtraData_MultiBound));
         if (pExtra) {
-            pExtra->spMultiBound = apMultiBound;
+            pExtra->spMultiBound = apBound;
         } else {
             pExtra = new ExtraMultiBound();
-            pExtra->spMultiBound = apMultiBound;
+            pExtra->spMultiBound = apBound;
             AddExtra(pExtra);
         }
     } else {

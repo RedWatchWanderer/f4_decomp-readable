@@ -22,10 +22,10 @@ namespace ns_BGSTESFactionBindings_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSTESFactionBindings_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
+bool BGSTESFactionBindings_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_BGSTESFactionBindings_lambda_3917b636_operator_call
@@ -37,10 +37,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSTESFactionBindings_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool BGSTESFactionBindings_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -242,22 +242,22 @@ struct SendPlayerToJailFunctor
 bool GameScript_WriteFormIDToSave(BSStorage* target, uint32_t id);
 int BSStorage_PrepareStreamBuffer(BSStorage* target, int arg);
 
-bool SendPlayerToJailFunctor::SaveImpl(BSStorage& target)
+bool SendPlayerToJailFunctor::SaveImpl(BSStorage& arStorage)
 {
-    if (GameScript_WriteFormIDToSave(&target, id))
+    if (GameScript_WriteFormIDToSave(&arStorage, id))
     {
         uint8_t value = byteValue;
-        if (target.UseStreamBuffer && target.upStreamBuffer)
+        if (arStorage.UseStreamBuffer && arStorage.upStreamBuffer)
         {
-            if (BSStorage_PrepareStreamBuffer(&target, 1) != 0)
+            if (BSStorage_PrepareStreamBuffer(&arStorage, 1) != 0)
                 return false;
-            StreamBuffer* buffer = target.upStreamBuffer;
+            StreamBuffer* buffer = arStorage.upStreamBuffer;
             *buffer->pHead = value;
             ++buffer->pHead;
         }
         else
         {
-            if (target.Write(1, &value) != 0)
+            if (arStorage.Write(1, &value) != 0)
                 return false;
         }
         return true;
@@ -322,10 +322,10 @@ struct Operations
 struct Service { Operations* operations; };
 extern void* pPlayer_2;
 
-void GameScript_mem_Faction_GetCrimeGold(void*, void*, void* value)
+void GameScript_mem_Faction_GetCrimeGold(void*, void*, void* apSelf)
 {
     Service* service = static_cast<Service*>(pPlayer_2);
-    service->operations->invoke(service, value);
+    service->operations->invoke(service, apSelf);
 }
 }   // namespace ns_GameScript_mem_Faction_GetCrimeGold
 
@@ -340,10 +340,10 @@ struct Operations
 struct Service { Operations* operations; };
 extern void* pPlayer_2;
 
-void GameScript_mem_Faction_GetCrimeGoldNonViolent(void*, void*, void* value)
+void GameScript_mem_Faction_GetCrimeGoldNonViolent(void*, void*, void* apSelf)
 {
     Service* service = static_cast<Service*>(pPlayer_2);
-    service->operations->invoke(service, value);
+    service->operations->invoke(service, apSelf);
 }
 }   // namespace ns_GameScript_mem_Faction_GetCrimeGoldNonViolent
 
@@ -358,10 +358,10 @@ struct Operations
 struct Service { Operations* operations; };
 extern void* pPlayer_2;
 
-void GameScript_mem_Faction_GetCrimeGoldViolent(void*, void*, void* value)
+void GameScript_mem_Faction_GetCrimeGoldViolent(void*, void*, void* apSelf)
 {
     Service* service = static_cast<Service*>(pPlayer_2);
-    service->operations->invoke(service, value);
+    service->operations->invoke(service, apSelf);
 }
 }   // namespace ns_GameScript_mem_Faction_GetCrimeGoldViolent
 
@@ -372,9 +372,9 @@ namespace ns_GameScript_mem_Faction_GetInfamy {
 extern void* pPlayer_2;
 void PlayerCharacter_GetTotalAccumulatedCrimeGold(void*, void*, void*);
 
-void GameScript_mem_Faction_GetInfamy(void* apArg1, void* apArg2, void* apArg3)
+void GameScript_mem_Faction_GetInfamy(void* apVM, void* auiStackID, void* apSelf)
 {
-    PlayerCharacter_GetTotalAccumulatedCrimeGold(pPlayer_2, apArg3, apArg3);
+    PlayerCharacter_GetTotalAccumulatedCrimeGold(pPlayer_2, apSelf, apSelf);
 }
 }   // namespace ns_GameScript_mem_Faction_GetInfamy
 
@@ -385,9 +385,9 @@ namespace ns_GameScript_mem_Faction_GetInfamyNonViolent {
 extern void* pPlayer_2;
 void PlayerCharacter_GetNonViolentAccumulatedCrimeGoldValue(void*, void*, void*);
 
-void GameScript_mem_Faction_GetInfamyNonViolent(void* apArg1, void* apArg2, void* apArg3)
+void GameScript_mem_Faction_GetInfamyNonViolent(void* apVM, void* auiStackID, void* apSelf)
 {
-    PlayerCharacter_GetNonViolentAccumulatedCrimeGoldValue(pPlayer_2, apArg3, apArg3);
+    PlayerCharacter_GetNonViolentAccumulatedCrimeGoldValue(pPlayer_2, apSelf, apSelf);
 }
 }   // namespace ns_GameScript_mem_Faction_GetInfamyNonViolent
 
@@ -398,9 +398,9 @@ namespace ns_GameScript_mem_Faction_GetInfamyViolent {
 extern void* pPlayer_2;
 void PlayerCharacter_GetViolentAccumulatedCrimeGoldValue(void*, void*, void*);
 
-void GameScript_mem_Faction_GetInfamyViolent(void* apArg1, void* apArg2, void* apArg3)
+void GameScript_mem_Faction_GetInfamyViolent(void* apVM, void* auiStackID, void* apSelf)
 {
-    PlayerCharacter_GetViolentAccumulatedCrimeGoldValue(pPlayer_2, apArg3, apArg3);
+    PlayerCharacter_GetViolentAccumulatedCrimeGoldValue(pPlayer_2, apSelf, apSelf);
 }
 }   // namespace ns_GameScript_mem_Faction_GetInfamyViolent
 
@@ -495,18 +495,18 @@ void BSFixedString_ctor(void** text);
 void BSFixedString_dtor(void** text);
 uint32_t Actor_GetFactionFightReaction_TESFaction(Actor* actor, TESFaction* faction);
 
-uint32_t GameScript_mem_Faction_GetFactionReaction(VirtualMachine* vm, uint32_t stackID, TESFaction* faction, Actor* actor)
+uint32_t GameScript_mem_Faction_GetFactionReaction(VirtualMachine* apVM, uint32_t auiStackID, TESFaction* apSelf, Actor* arg1)
 {
     uint32_t result = 0;
-    if (actor) {
-        result = Actor_GetFactionFightReaction_TESFaction(actor, faction);
+    if (arg1) {
+        result = Actor_GetFactionFightReaction_TESFaction(arg1, apSelf);
     } else {
         CachedStringMessage error;
         BSScript_ICachedErrorMessage_ctor(&error);
         error.vtable = BSScript_Internal_CachedErrorMessageImpl_char_vftable;
         error.text = str_Cannot_get_faction_reaction_against_a_No;
         BSFixedString_ctor(&error.message);
-        vm->PostError(&error, stackID, 2);
+        apVM->PostError(&error, auiStackID, 2);
         BSFixedString_dtor(&error.message);
         BSScript_ICachedErrorMessage_dtor(&error);
     }
@@ -521,9 +521,9 @@ namespace ns_GameScript_mem_Faction_GetStolenItemValueCrime {
 extern void* pPlayer_2;
 void PlayerCharacter_GetStolenItemValueCrime(void*, void*, void*);
 
-void GameScript_mem_Faction_GetStolenItemValueCrime(void* apArg1, void* apArg2, void* apArg3)
+void GameScript_mem_Faction_GetStolenItemValueCrime(void* apVM, void* auiStackID, void* apSelf)
 {
-    PlayerCharacter_GetStolenItemValueCrime(pPlayer_2, apArg3, apArg3);
+    PlayerCharacter_GetStolenItemValueCrime(pPlayer_2, apSelf, apSelf);
 }
 }   // namespace ns_GameScript_mem_Faction_GetStolenItemValueCrime
 
@@ -534,9 +534,9 @@ namespace ns_GameScript_mem_Faction_GetStolenItemValueNoCrime {
 extern void* pPlayer_2;
 void PlayerCharacter_GetStolenItemValueNoCrime(void*, void*, void*);
 
-void GameScript_mem_Faction_GetStolenItemValueNoCrime(void* apArg1, void* apArg2, void* apArg3)
+void GameScript_mem_Faction_GetStolenItemValueNoCrime(void* apVM, void* auiStackID, void* apSelf)
 {
-    PlayerCharacter_GetStolenItemValueNoCrime(pPlayer_2, apArg3, apArg3);
+    PlayerCharacter_GetStolenItemValueNoCrime(pPlayer_2, apSelf, apSelf);
 }
 }   // namespace ns_GameScript_mem_Faction_GetStolenItemValueNoCrime
 
@@ -768,9 +768,9 @@ struct Object
 
 extern Object* pPlayer_2;
 
-void GameScript_mem_Faction_ModCrimeGold(void* apArg1, void* apArg2, void* apArg3, void* apArg4, unsigned char apArg5)
+void GameScript_mem_Faction_ModCrimeGold(void* apVM, void* auiStackID, void* apSelf, void* arg1, unsigned char arg2)
 {
-    pPlayer_2->vf215(apArg3, apArg5, apArg4);
+    pPlayer_2->vf215(apSelf, arg2, arg1);
 }
 }   // namespace ns_GameScript_mem_Faction_ModCrimeGold
 
@@ -1007,9 +1007,9 @@ struct Object
 
 extern Object* pPlayer_2;
 
-void GameScript_mem_Faction_PlayerPayCrimeGold(void* apArg1, void* apArg2, void* apArg3, void* apArg4, unsigned char apArg5)
+void GameScript_mem_Faction_PlayerPayCrimeGold(void* apVM, void* auiStackID, void* apSelf, void* arg1, unsigned char arg2)
 {
-    pPlayer_2->vf220(apArg3, apArg5, apArg4);
+    pPlayer_2->vf220(apSelf, arg2, arg1);
 }
 }   // namespace ns_GameScript_mem_Faction_PlayerPayCrimeGold
 
@@ -1020,10 +1020,10 @@ struct Operations { void* preceding[214]; void (*set)(Service*, void*, bool); };
 struct Service { Operations* operations; };
 extern void* pPlayer_2;
 
-void GameScript_mem_Faction_SetCrimeGold(void*, void*, void* value)
+void GameScript_mem_Faction_SetCrimeGold(void*, void*, void* apSelf)
 {
     Service* service = static_cast<Service*>(pPlayer_2);
-    service->operations->set(service, value, false);
+    service->operations->set(service, apSelf, false);
 }
 }   // namespace ns_GameScript_mem_Faction_SetCrimeGold
 
@@ -1034,10 +1034,10 @@ struct Operations { void* preceding[214]; void (*set)(Service*, void*, bool); };
 struct Service { Operations* operations; };
 extern void* pPlayer_2;
 
-void GameScript_mem_Faction_SetCrimeGoldViolent(void*, void*, void* value)
+void GameScript_mem_Faction_SetCrimeGoldViolent(void*, void*, void* apSelf)
 {
     Service* service = static_cast<Service*>(pPlayer_2);
-    service->operations->set(service, value, true);
+    service->operations->set(service, apSelf, true);
 }
 }   // namespace ns_GameScript_mem_Faction_SetCrimeGoldViolent
 
@@ -1076,18 +1076,18 @@ extern GameScript_mem_Faction_SetEnemy_ProcessLists* BSTSingletonSDMBase_pinstan
 
 typedef void (*GameScript_mem_Faction_SetEnemy_PostError)(GameScript_mem_Faction_SetEnemy_VM* vm, GameScript_mem_Faction_SetEnemy_ErrorMessage* message, uint32_t stackId, int severity);
 
-void GameScript_mem_Faction_SetEnemy(GameScript_mem_Faction_SetEnemy_VM* vm, uint32_t stackId, GameScript_mem_Faction_SetEnemy_Faction* self, GameScript_mem_Faction_SetEnemy_Faction* akOther, bool abSelfIsNeutralToOther, bool abOtherIsNeutralToSelf)
+void GameScript_mem_Faction_SetEnemy(GameScript_mem_Faction_SetEnemy_VM* apVM, uint32_t auiStackID, GameScript_mem_Faction_SetEnemy_Faction* apSelf, GameScript_mem_Faction_SetEnemy_Faction* arg1, bool arg2, bool arg3)
 {
-    if (akOther != 0) {
-        if (!abSelfIsNeutralToOther) {
-            TESFaction_SetFactionFightReaction(self, akOther, true);
+    if (arg1 != 0) {
+        if (!arg2) {
+            TESFaction_SetFactionFightReaction(apSelf, arg1, true);
         } else {
-            TESFaction_SetFactionFightReaction(self, akOther, false);
+            TESFaction_SetFactionFightReaction(apSelf, arg1, false);
         }
-        if (!abOtherIsNeutralToSelf) {
-            TESFaction_SetFactionFightReaction(akOther, self, true);
+        if (!arg3) {
+            TESFaction_SetFactionFightReaction(arg1, apSelf, true);
         } else {
-            TESFaction_SetFactionFightReaction(akOther, self, false);
+            TESFaction_SetFactionFightReaction(arg1, apSelf, false);
         }
         ProcessLists_ClearCachedFactionFightReactions(BSTSingletonSDMBase_pinstanceS_ProcessLists);
     } else {
@@ -1097,8 +1097,8 @@ void GameScript_mem_Faction_SetEnemy(GameScript_mem_Faction_SetEnemy_VM* vm, uin
         error.message.message = "Cannot be an ally of a None faction";
         BSFixedString_ctor(&error.text);
         GameScript_mem_Faction_SetEnemy_PostError post = *reinterpret_cast<GameScript_mem_Faction_SetEnemy_PostError*>(
-            reinterpret_cast<uint8_t*>(*reinterpret_cast<void**>(vm)) + 0x1e0);
-        post(vm, &error.message, stackId, 2);
+            reinterpret_cast<uint8_t*>(*reinterpret_cast<void**>(apVM)) + 0x1e0);
+        post(apVM, &error.message, auiStackID, 2);
         BSFixedString_dtor(&error.text);
         BSScript_ICachedErrorMessage_dtor(&error.message);
     }
@@ -1375,34 +1375,34 @@ inline NativeFunction* NewFunction1(const char* name, const char* scriptClass, b
     return function ? ConstructFunction1(function, name, scriptClass, isStatic, callback, dispatch, result, first) : 0;
 }
 
-void GameScript_BindTESFactionToScript(VirtualMachine*& machine)
+void GameScript_BindTESFactionToScript(VirtualMachine*& apVM)
 {
     AllocationContext context;
     context.Enter(0x17);
 
-    machine->BindNativeMethod(NewFunction0("CanPayCrimeGold", "Faction", false, GameScript_mem_Faction_CanPayCrimeGold, BSScript_NativeFunction0_TESFaction_bool_vftable, ScriptType::kBoolean));
-    machine->BindNativeMethod(NewFunction0("GetCrimeGold", "Faction", false, GameScript_mem_Faction_GetCrimeGold_address, BSScript_NativeFunction0_TESFaction_unsigned_int_vftable, ScriptType::kInteger));
-    machine->BindNativeMethod(NewFunction0("GetCrimeGoldNonViolent", "Faction", false, GameScript_mem_Faction_GetCrimeGoldNonViolent_address, BSScript_NativeFunction0_TESFaction_unsigned_int_vftable, ScriptType::kInteger));
-    machine->BindNativeMethod(NewFunction0("GetCrimeGoldViolent", "Faction", false, GameScript_mem_Faction_GetCrimeGoldViolent_address, BSScript_NativeFunction0_TESFaction_unsigned_int_vftable, ScriptType::kInteger));
-    machine->BindNativeMethod(NewFunction0("GetInfamy", "Faction", false, GameScript_mem_Faction_GetInfamy_address, BSScript_NativeFunction0_TESFaction_unsigned_int_vftable, ScriptType::kInteger));
-    machine->BindNativeMethod(NewFunction0("GetInfamyNonViolent", "Faction", false, GameScript_mem_Faction_GetInfamyNonViolent_address, BSScript_NativeFunction0_TESFaction_unsigned_int_vftable, ScriptType::kInteger));
-    machine->BindNativeMethod(NewFunction0("GetInfamyViolent", "Faction", false, GameScript_mem_Faction_GetInfamyViolent_address, BSScript_NativeFunction0_TESFaction_unsigned_int_vftable, ScriptType::kInteger));
-    machine->BindNativeMethod(NewObjectFunction(BSScript_NativeFunction1_TESFaction_unsigned_int_Actor_ctor, "GetFactionReaction", "Faction", GameScript_mem_Faction_GetFactionReaction, machine));
-    machine->BindNativeMethod(NewFunction0("GetStolenItemValueCrime", "Faction", false, GameScript_mem_Faction_GetStolenItemValueCrime_address, BSScript_NativeFunction0_TESFaction_unsigned_int_vftable, ScriptType::kInteger));
-    machine->BindNativeMethod(NewFunction0("GetStolenItemValueNoCrime", "Faction", false, GameScript_mem_Faction_GetStolenItemValueNoCrime_address, BSScript_NativeFunction0_TESFaction_unsigned_int_vftable, ScriptType::kInteger));
-    machine->BindNativeMethod(NewObjectFunction(BSScript_NativeFunction1_TESFaction_bool_TESFaction_ctor, "IsFactionInCrimeGroup", "Faction", GameScript_BindTESFactionToScript_mem_Faction_IsFactionInCrimeGroup_Faction_IsFactionInCrimeGroup, machine));
-    machine->BindNativeMethod(NewFunction0("IsPlayerEnemy", "Faction", false, GameScript_BindTESFactionToScript_mem_Faction_IsPlayerEnemy_Faction_IsPlayerEnemy, BSScript_NativeFunction0_TESFaction_bool_vftable, ScriptType::kBoolean));
-    machine->BindNativeMethod(NewFunction0("IsPlayerExpelled", "Faction", false, GameScript_BindTESFactionToScript_mem_Faction_IsPlayerExpelled_Faction_IsPlayerExpelled, BSScript_NativeFunction0_TESFaction_bool_vftable, ScriptType::kBoolean));
-    machine->BindNativeMethod(NewFunction2("ModCrimeGold", "Faction", false, GameScript_mem_Faction_ModCrimeGold_address, BSScript_NativeFunction2_TESFaction_void_int_bool_vftable, ScriptType::kNone, ScriptType::kInteger, ScriptType::kBoolean));
-    machine->BindNativeMethod(NewFunction2("PlayerPayCrimeGold", "Faction", false, GameScript_mem_Faction_PlayerPayCrimeGold_address, BSScript_NativeFunction2_TESFaction_void_bool_bool_vftable, ScriptType::kNone, ScriptType::kBoolean, ScriptType::kBoolean));
-    machine->BindNativeMethod(NewFunction0("SendAssaultAlarm", "Faction", false, GameScript_mem_Faction_SendAssaultAlarm, BSScript_NativeFunction0_TESFaction_void_vftable, ScriptType::kNone));
-    machine->BindNativeMethod(NewLatentFunction2("SendPlayerToJail", "Faction", false, GameScript_latentMem_Faction_SendPlayerToJail, BSScript_NativeFunction2_TESFaction_bool_bool_bool_vftable, BSScript_NativeLatentFunction2_TESFaction_void_bool_bool_vftable, ScriptType::kNone, ScriptType::kBoolean, ScriptType::kBoolean));
-    machine->BindNativeMethod(NewObjectFunction(BSScript_NativeFunction3_TESFaction_void_TESFaction_bool_bool_ctor, "SetAlly", "Faction", GameScript_mem_Faction_SetAlly, machine));
-    machine->BindNativeMethod(NewFunction1("SetCrimeGold", "Faction", false, GameScript_mem_Faction_SetCrimeGold_address, BSScript_NativeFunction1_TESFaction_void_unsigned_int_vftable, ScriptType::kNone, ScriptType::kInteger));
-    machine->BindNativeMethod(NewFunction1("SetCrimeGoldViolent", "Faction", false, GameScript_mem_Faction_SetCrimeGoldViolent_address, BSScript_NativeFunction1_TESFaction_void_unsigned_int_vftable, ScriptType::kNone, ScriptType::kInteger));
-    machine->BindNativeMethod(NewObjectFunction(BSScript_NativeFunction3_TESFaction_void_TESFaction_bool_bool_ctor, "SetEnemy", "Faction", GameScript_mem_Faction_SetEnemy, machine));
-    machine->BindNativeMethod(NewFunction1("SetPlayerEnemy", "Faction", false, GameScript_BindTESFactionToScript_mem_Faction_SetPlayerEnemy_Faction_SetPlayerEnemy, BSScript_NativeFunction1_TESFaction_void_bool_vftable, ScriptType::kNone, ScriptType::kBoolean));
-    machine->BindNativeMethod(NewFunction1("SetPlayerExpelled", "Faction", false, GameScript_BindTESFactionToScript_mem_Faction_SetPlayerExpelled_Faction_SetPlayerExpelled, BSScript_NativeFunction1_TESFaction_void_bool_vftable, ScriptType::kNone, ScriptType::kBoolean));
+    apVM->BindNativeMethod(NewFunction0("CanPayCrimeGold", "Faction", false, GameScript_mem_Faction_CanPayCrimeGold, BSScript_NativeFunction0_TESFaction_bool_vftable, ScriptType::kBoolean));
+    apVM->BindNativeMethod(NewFunction0("GetCrimeGold", "Faction", false, GameScript_mem_Faction_GetCrimeGold_address, BSScript_NativeFunction0_TESFaction_unsigned_int_vftable, ScriptType::kInteger));
+    apVM->BindNativeMethod(NewFunction0("GetCrimeGoldNonViolent", "Faction", false, GameScript_mem_Faction_GetCrimeGoldNonViolent_address, BSScript_NativeFunction0_TESFaction_unsigned_int_vftable, ScriptType::kInteger));
+    apVM->BindNativeMethod(NewFunction0("GetCrimeGoldViolent", "Faction", false, GameScript_mem_Faction_GetCrimeGoldViolent_address, BSScript_NativeFunction0_TESFaction_unsigned_int_vftable, ScriptType::kInteger));
+    apVM->BindNativeMethod(NewFunction0("GetInfamy", "Faction", false, GameScript_mem_Faction_GetInfamy_address, BSScript_NativeFunction0_TESFaction_unsigned_int_vftable, ScriptType::kInteger));
+    apVM->BindNativeMethod(NewFunction0("GetInfamyNonViolent", "Faction", false, GameScript_mem_Faction_GetInfamyNonViolent_address, BSScript_NativeFunction0_TESFaction_unsigned_int_vftable, ScriptType::kInteger));
+    apVM->BindNativeMethod(NewFunction0("GetInfamyViolent", "Faction", false, GameScript_mem_Faction_GetInfamyViolent_address, BSScript_NativeFunction0_TESFaction_unsigned_int_vftable, ScriptType::kInteger));
+    apVM->BindNativeMethod(NewObjectFunction(BSScript_NativeFunction1_TESFaction_unsigned_int_Actor_ctor, "GetFactionReaction", "Faction", GameScript_mem_Faction_GetFactionReaction, apVM));
+    apVM->BindNativeMethod(NewFunction0("GetStolenItemValueCrime", "Faction", false, GameScript_mem_Faction_GetStolenItemValueCrime_address, BSScript_NativeFunction0_TESFaction_unsigned_int_vftable, ScriptType::kInteger));
+    apVM->BindNativeMethod(NewFunction0("GetStolenItemValueNoCrime", "Faction", false, GameScript_mem_Faction_GetStolenItemValueNoCrime_address, BSScript_NativeFunction0_TESFaction_unsigned_int_vftable, ScriptType::kInteger));
+    apVM->BindNativeMethod(NewObjectFunction(BSScript_NativeFunction1_TESFaction_bool_TESFaction_ctor, "IsFactionInCrimeGroup", "Faction", GameScript_BindTESFactionToScript_mem_Faction_IsFactionInCrimeGroup_Faction_IsFactionInCrimeGroup, apVM));
+    apVM->BindNativeMethod(NewFunction0("IsPlayerEnemy", "Faction", false, GameScript_BindTESFactionToScript_mem_Faction_IsPlayerEnemy_Faction_IsPlayerEnemy, BSScript_NativeFunction0_TESFaction_bool_vftable, ScriptType::kBoolean));
+    apVM->BindNativeMethod(NewFunction0("IsPlayerExpelled", "Faction", false, GameScript_BindTESFactionToScript_mem_Faction_IsPlayerExpelled_Faction_IsPlayerExpelled, BSScript_NativeFunction0_TESFaction_bool_vftable, ScriptType::kBoolean));
+    apVM->BindNativeMethod(NewFunction2("ModCrimeGold", "Faction", false, GameScript_mem_Faction_ModCrimeGold_address, BSScript_NativeFunction2_TESFaction_void_int_bool_vftable, ScriptType::kNone, ScriptType::kInteger, ScriptType::kBoolean));
+    apVM->BindNativeMethod(NewFunction2("PlayerPayCrimeGold", "Faction", false, GameScript_mem_Faction_PlayerPayCrimeGold_address, BSScript_NativeFunction2_TESFaction_void_bool_bool_vftable, ScriptType::kNone, ScriptType::kBoolean, ScriptType::kBoolean));
+    apVM->BindNativeMethod(NewFunction0("SendAssaultAlarm", "Faction", false, GameScript_mem_Faction_SendAssaultAlarm, BSScript_NativeFunction0_TESFaction_void_vftable, ScriptType::kNone));
+    apVM->BindNativeMethod(NewLatentFunction2("SendPlayerToJail", "Faction", false, GameScript_latentMem_Faction_SendPlayerToJail, BSScript_NativeFunction2_TESFaction_bool_bool_bool_vftable, BSScript_NativeLatentFunction2_TESFaction_void_bool_bool_vftable, ScriptType::kNone, ScriptType::kBoolean, ScriptType::kBoolean));
+    apVM->BindNativeMethod(NewObjectFunction(BSScript_NativeFunction3_TESFaction_void_TESFaction_bool_bool_ctor, "SetAlly", "Faction", GameScript_mem_Faction_SetAlly, apVM));
+    apVM->BindNativeMethod(NewFunction1("SetCrimeGold", "Faction", false, GameScript_mem_Faction_SetCrimeGold_address, BSScript_NativeFunction1_TESFaction_void_unsigned_int_vftable, ScriptType::kNone, ScriptType::kInteger));
+    apVM->BindNativeMethod(NewFunction1("SetCrimeGoldViolent", "Faction", false, GameScript_mem_Faction_SetCrimeGoldViolent_address, BSScript_NativeFunction1_TESFaction_void_unsigned_int_vftable, ScriptType::kNone, ScriptType::kInteger));
+    apVM->BindNativeMethod(NewObjectFunction(BSScript_NativeFunction3_TESFaction_void_TESFaction_bool_bool_ctor, "SetEnemy", "Faction", GameScript_mem_Faction_SetEnemy, apVM));
+    apVM->BindNativeMethod(NewFunction1("SetPlayerEnemy", "Faction", false, GameScript_BindTESFactionToScript_mem_Faction_SetPlayerEnemy_Faction_SetPlayerEnemy, BSScript_NativeFunction1_TESFaction_void_bool_vftable, ScriptType::kNone, ScriptType::kBoolean));
+    apVM->BindNativeMethod(NewFunction1("SetPlayerExpelled", "Faction", false, GameScript_BindTESFactionToScript_mem_Faction_SetPlayerExpelled_Faction_SetPlayerExpelled, BSScript_NativeFunction1_TESFaction_void_bool_vftable, ScriptType::kNone, ScriptType::kBoolean));
 
     context.Leave();
 }
@@ -1411,9 +1411,9 @@ void GameScript_BindTESFactionToScript(VirtualMachine*& machine)
 // @f4 0x1413eb5f0
 namespace ns_GameScript_BindTESFactionToScript_mem_Faction_IsFactionInCrimeGroup_Faction_IsFactionInCrimeGroup {
 
-bool GameScript_BindTESFactionToScript_mem_Faction_IsFactionInCrimeGroup_Faction_IsFactionInCrimeGroup(void*, void*, const TESFaction* self, TESFaction* other)
+bool GameScript_BindTESFactionToScript_mem_Faction_IsFactionInCrimeGroup_Faction_IsFactionInCrimeGroup(void*, void*, const TESFaction* apSelf, TESFaction* arg1)
 {
-    return self->IsFactionInCrimeGroup(other);
+    return apSelf->IsFactionInCrimeGroup(arg1);
 }
 }   // namespace ns_GameScript_BindTESFactionToScript_mem_Faction_IsFactionInCrimeGroup_Faction_IsFactionInCrimeGroup
 
@@ -1424,9 +1424,9 @@ class TESFaction;
 
 void TESFaction_GetPCAnEnemy(void*, void*, void*);
 
-void GameScript_BindTESFactionToScript_mem_Faction_IsPlayerEnemy_Faction_IsPlayerEnemy(void* apArg1, void* apArg2, TESFaction* apArg3)
+void GameScript_BindTESFactionToScript_mem_Faction_IsPlayerEnemy_Faction_IsPlayerEnemy(void* apArg1, void* apArg2, TESFaction* apSelf)
 {
-    TESFaction_GetPCAnEnemy(apArg3, apArg2, apArg3);
+    TESFaction_GetPCAnEnemy(apSelf, apArg2, apSelf);
 }
 }   // namespace ns_GameScript_BindTESFactionToScript_mem_Faction_IsPlayerEnemy_Faction_IsPlayerEnemy
 
@@ -1438,18 +1438,18 @@ struct Record
     unsigned value;
 };
 
-unsigned char GameScript_BindTESFactionToScript_mem_Faction_IsPlayerExpelled_Faction_IsPlayerExpelled(void*, void*, const Record* self)
+unsigned char GameScript_BindTESFactionToScript_mem_Faction_IsPlayerExpelled_Faction_IsPlayerExpelled(void*, void*, const Record* apSelf)
 {
-    return (self->value & 0x4u) != 0;
+    return (apSelf->value & 0x4u) != 0;
 }
 }   // namespace ns_GameScript_BindTESFactionToScript_mem_Faction_IsPlayerExpelled_Faction_IsPlayerExpelled
 
 // @f4 0x1413eb630
 namespace ns_GameScript_BindTESFactionToScript_mem_Faction_SetPlayerEnemy_Faction_SetPlayerEnemy {
 
-void GameScript_BindTESFactionToScript_mem_Faction_SetPlayerEnemy_Faction_SetPlayerEnemy(void*, void*, TESFaction* faction, bool enabled)
+void GameScript_BindTESFactionToScript_mem_Faction_SetPlayerEnemy_Faction_SetPlayerEnemy(void*, void*, TESFaction* apSelf, bool arg1)
 {
-    faction->SetPCAnEnemy(enabled, true);
+    apSelf->SetPCAnEnemy(arg1, true);
 }
 }   // namespace ns_GameScript_BindTESFactionToScript_mem_Faction_SetPlayerEnemy_Faction_SetPlayerEnemy
 
@@ -1458,9 +1458,9 @@ namespace ns_GameScript_BindTESFactionToScript_mem_Faction_SetPlayerExpelled_Fac
 class TESFaction;
 void TESFaction_SetFlag(void*, unsigned, bool);
 
-void GameScript_BindTESFactionToScript_mem_Faction_SetPlayerExpelled_Faction_SetPlayerExpelled(void*, void*, TESFaction* faction, bool enabled)
+void GameScript_BindTESFactionToScript_mem_Faction_SetPlayerExpelled_Faction_SetPlayerExpelled(void*, void*, TESFaction* apSelf, bool arg1)
 {
-    TESFaction_SetFlag(faction, 4, enabled);
+    TESFaction_SetFlag(apSelf, 4, arg1);
 }
 }   // namespace ns_GameScript_BindTESFactionToScript_mem_Faction_SetPlayerExpelled_Faction_SetPlayerExpelled
 
@@ -1492,10 +1492,10 @@ namespace ns_BGSTESFactionBindings_lambda_24ae73b9_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSTESFactionBindings_lambda_24ae73b9_operator_call(unsigned int* apValue, void** appObject)
+bool BGSTESFactionBindings_lambda_24ae73b9_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_BGSTESFactionBindings_lambda_24ae73b9_operator_call
@@ -1506,9 +1506,9 @@ namespace ns_BGSTESFactionBindings_lambda_7335dc2d_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool BGSTESFactionBindings_lambda_7335dc2d_operator_call(void*, void** handle)
+bool BGSTESFactionBindings_lambda_7335dc2d_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSTESFactionBindings_lambda_7335dc2d_operator_call
@@ -1518,9 +1518,9 @@ namespace ns_BGSTESFactionBindings_lambda_7335dc2d_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
-bool BGSTESFactionBindings_lambda_7335dc2d_helper_func_cdecl(void* entry)
+bool BGSTESFactionBindings_lambda_7335dc2d_helper_func_cdecl(void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSTESFactionBindings_lambda_7335dc2d_helper_func_cdecl
@@ -1532,10 +1532,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSTESFactionBindings_lambda_9b229e82_operator_call(void* context, ManagedObject* const& object)
+bool BGSTESFactionBindings_lambda_9b229e82_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1552,10 +1552,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSTESFactionBindings_lambda_9b229e82_helper_func_cdecl(ManagedObject* const& object)
+bool BGSTESFactionBindings_lambda_9b229e82_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1569,13 +1569,13 @@ bool BGSTESFactionBindings_lambda_9b229e82_helper_func_cdecl(ManagedObject* cons
 namespace ns_BGSTESFactionBindings_lambda_0814f81a_operator_call {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(void* receiver, const void* const* entry);
 
-int BGSTESFactionBindings_lambda_0814f81a_operator_call(const EntryFilter* self, const void* const* entry)
+int BGSTESFactionBindings_lambda_0814f81a_operator_call(const EntryFilter* self, const void* const* arEquippedItem)
 {
-    const void* incoming = *entry;
+    const void* incoming = *arEquippedItem;
     uint8_t expected = *self->acceptedType;
     uint8_t actual = static_cast<const uint8_t*>(incoming)[0x1a];
     if (actual == expected) {
-        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*self->receiver, entry);
+        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*self->receiver, arEquippedItem);
     }
     return 1;
 }
@@ -1611,9 +1611,9 @@ struct Functor
     }
 };
 
-uint32_t BGSTESFactionBindings_lambda_84840066_operator_call(Functor* self, Form** form)
+uint32_t BGSTESFactionBindings_lambda_84840066_operator_call(Functor* self, Form** arEquippedItem)
 {
-    return (*self)(form);
+    return (*self)(arEquippedItem);
 }
 }   // namespace ns_BGSTESFactionBindings_lambda_84840066_operator_call
 
@@ -1674,10 +1674,10 @@ struct NativeFunction
 	void* pCallback;
 };
 
-NativeFunction* BSScript_NativeFunction0_TESFaction_unsigned_int_ctor(NativeFunction* apThis, const char* apName, const char* apObject, void* apCallback)
+NativeFunction* BSScript_NativeFunction0_TESFaction_unsigned_int_ctor(NativeFunction* apThis, const char* asName, const char* asObjName, void* apStub)
 {
-	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(apThis, apName, apObject, false, 0);
-	apThis->pCallback = apCallback;
+	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(apThis, asName, asObjName, false, 0);
+	apThis->pCallback = apStub;
 	apThis->vptr = BSScript_NativeFunction0_TESFaction_unsigned_int_vftable;
 	{
 		ContextScope kScope(0x12);
@@ -1749,11 +1749,11 @@ struct NativeFactionFunction
     NativeFactionFunction* BSScript_NativeFunction0_TESFaction_void_ctor(const char* name, const char* scriptClass, FactionCallback invoke);
 };
 
-NativeFactionFunction* NativeFactionFunction::BSScript_NativeFunction0_TESFaction_void_ctor(const char* name, const char* scriptClass,
-                                                           FactionCallback invoke)
+NativeFactionFunction* NativeFactionFunction::BSScript_NativeFunction0_TESFaction_void_ctor(const char* asName, const char* asObjName,
+                                                           FactionCallback apStub)
 {
-    BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(this, name, scriptClass, false, 0);
-    callback = invoke;
+    BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(this, asName, asObjName, false, 0);
+    callback = apStub;
     dispatch = &BSScript_NativeFunction0_TESFaction_void_vftable;
 
     AllocationContextScope scope;
@@ -1800,9 +1800,9 @@ struct Function {
 };
 
 // Constructs a function object: base setup, vtable, callback and return type.
-Function* BSScript_NativeFunction0_TESFaction_bool_ctor(Function* object, void* first, void* second, void* callback) {
-    BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(object, first, second, 0, 0);
-    object->callback = callback;
+Function* BSScript_NativeFunction0_TESFaction_bool_ctor(Function* object, void* asName, void* asObjName, void* apStub) {
+    BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(object, asName, asObjName, 0, 0);
+    object->callback = apStub;
     object->vtable = &BSScript_NativeFunction0_TESFaction_bool_vftable;
     TypeInfo code;
     code.fields.type = 5;
@@ -1893,11 +1893,11 @@ struct NativeFactionFunction
     NativeFactionFunction* BSScript_NativeFunction1_TESFaction_void_unsigned_int_ctor(const char* name, const char* scriptClass, FactionCallback function);
 };
 
-NativeFactionFunction* NativeFactionFunction::BSScript_NativeFunction1_TESFaction_void_unsigned_int_ctor(const char* name, const char* scriptClass,
-                                                            FactionCallback function)
+NativeFactionFunction* NativeFactionFunction::BSScript_NativeFunction1_TESFaction_void_unsigned_int_ctor(const char* asName, const char* asObjName,
+                                                            FactionCallback apStub)
 {
-    BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(this, name, scriptClass, false, 1);
-    callback = function;
+    BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(this, asName, asObjName, false, 1);
+    callback = apStub;
     dispatch = &BSScript_NativeFunction1_TESFaction_void_unsigned_int_vftable;
 
     AllocationContextScope scope;
@@ -1958,11 +1958,11 @@ struct AllocationTagScope {
 void BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(ScopeObject* object, void* first, void* second, void* third, int flag);
 
 // Constructs the object, then fills two type descriptors under a tag scope.
-ScopeObject* BSScript_NativeFunction1_TESFaction_void_bool_ctor(ScopeObject* object, void* first, void* second, void* extra)
+ScopeObject* BSScript_NativeFunction1_TESFaction_void_bool_ctor(ScopeObject* object, void* asName, void* asObjName, void* apStub)
 {
-    BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(object, first, second, 0, 1);
+    BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(object, asName, asObjName, 0, 1);
     object->vtable = &BSScript_NativeFunction1_TESFaction_void_bool_vftable;
-    object->field_50 = extra;
+    object->field_50 = apStub;
     AllocationTagScope scope(0x12);
     object->field_28 = TypeInfo(0);
     SlotOwner* owner = object->field_30;
@@ -2007,10 +2007,10 @@ struct NativeFunction
 	void* pCallback;
 };
 
-NativeFunction* BSScript_NativeFunction2_TESFaction_void_int_bool_ctor(NativeFunction* apThis, const char* apName, const char* apObject, void* apCallback)
+NativeFunction* BSScript_NativeFunction2_TESFaction_void_int_bool_ctor(NativeFunction* apThis, const char* asName, const char* asObjName, void* apStub)
 {
-	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(apThis, apName, apObject, false, 2);
-	apThis->pCallback = apCallback;
+	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(apThis, asName, asObjName, false, 2);
+	apThis->pCallback = apStub;
 	apThis->vptr = BSScript_NativeFunction2_TESFaction_void_int_bool_vftable;
 	{
 		ContextScope kScope(0x12);
@@ -2059,10 +2059,10 @@ struct NativeFunction
 	void* pCallback;
 };
 
-NativeFunction* BSScript_NativeFunction2_TESFaction_void_bool_bool_ctor(NativeFunction* apThis, const char* apName, const char* apObject, void* apCallback)
+NativeFunction* BSScript_NativeFunction2_TESFaction_void_bool_bool_ctor(NativeFunction* apThis, const char* asName, const char* asObjName, void* apStub)
 {
-	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(apThis, apName, apObject, false, 2);
-	apThis->pCallback = apCallback;
+	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(apThis, asName, asObjName, false, 2);
+	apThis->pCallback = apStub;
 	apThis->vptr = BSScript_NativeFunction2_TESFaction_void_bool_bool_vftable;
 	{
 		ContextScope kScope(0x12);
@@ -2111,10 +2111,10 @@ struct NativeFunction
 	void* pCallback;
 };
 
-NativeFunction* BSScript_NativeFunction2_TESFaction_bool_bool_bool_ctor(NativeFunction* apThis, const char* apName, const char* apObject, void* apCallback)
+NativeFunction* BSScript_NativeFunction2_TESFaction_bool_bool_bool_ctor(NativeFunction* apThis, const char* asName, const char* asObjName, void* apStub)
 {
-	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(apThis, apName, apObject, false, 2);
-	apThis->pCallback = apCallback;
+	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(apThis, asName, asObjName, false, 2);
+	apThis->pCallback = apStub;
 	apThis->vptr = BSScript_NativeFunction2_TESFaction_bool_bool_bool_vftable;
 	{
 		ContextScope kScope(0x12);
@@ -2174,12 +2174,12 @@ void BSScript_NativeFunction2_TESFaction_bool_bool_bool_ctor(BSScript::TESFactio
 namespace BSScript {
 
 // src: RTTI (BSScript::NativeLatentFunction2<TESFaction, void, ...> vtable); void is script type 0
-TESFactionLatentNativeFunction2::TESFactionLatentNativeFunction2(const char* name, const char* className, Callback callback, TypeInfo extra)
+TESFactionLatentNativeFunction2::TESFactionLatentNativeFunction2(const char* asName, const char* asObjName, Callback apStub, TypeInfo apVM)
 {
-    BSScript_NativeFunction2_TESFaction_bool_bool_bool_ctor(this, name, className, callback, extra);
+    BSScript_NativeFunction2_TESFaction_bool_bool_bool_ctor(this, asName, asObjName, apStub, apVM);
     vtable = &BSScript_NativeLatentFunction2_TESFaction_void_bool_bool_vftable;
-    extra = TypeInfo(0); // the forwarded argument is dead here and holds the latent return type
-    latentReturnType = extra;
+    apVM = TypeInfo(0); // the forwarded argument is dead here and holds the latent return type
+    latentReturnType = apVM;
     isLatent = true;
 }
 }
@@ -2623,13 +2623,13 @@ int atexit_atonexit(void (*cleanup)());
 void BSScript_Variable_Assign(Variable* destination, const Variable* source);
 void BSScript_Variable_Cleanup(Variable* value);
 
-bool BSScript_NativeFunction0_StubHandler_CallStub_TESFaction_0_BGSTESFactionBindings_2(const Variable* receiver, NativeCallback callback,
-    ScriptVm* vm, uint32_t stackId, Variable* result)
+bool BSScript_NativeFunction0_StubHandler_CallStub_TESFaction_0_BGSTESFactionBindings_2(const Variable* arSelf, NativeCallback apStub,
+    ScriptVm* apVM, uint32_t auiStackID, Variable* arRetValue)
 {
     bool invoked = true;
-    ScriptObject* target = BSScript_TypeTraits_TESFaction_ExtractFromVariable(receiver, vm);
+    ScriptObject* target = BSScript_TypeTraits_TESFaction_ExtractFromVariable(arSelf, apVM);
     if (target)
-        callback(vm, stackId, target);
+        apStub(apVM, auiStackID, target);
     else
         invoked = false;
 
@@ -2645,8 +2645,8 @@ bool BSScript_NativeFunction0_StubHandler_CallStub_TESFaction_0_BGSTESFactionBin
 
     Variable temporary;
     BSScript_Variable_Assign(&temporary, &BSScript_Variable_QNoneValue_noneVar);
-    std::swap(result->type.encoding, temporary.type.encoding);
-    std::swap(temporary.payload, result->payload);
+    std::swap(arRetValue->type.encoding, temporary.type.encoding);
+    std::swap(temporary.payload, arRetValue->payload);
     BSScript_Variable_Cleanup(&temporary);
     return invoked;
 }
@@ -2665,12 +2665,12 @@ extern "C" void BSScript_Variable_Cleanup(PapyrusVariable* variable);
 typedef void (*NativeFunction)(void* vm, uint32_t stackID, void* object, uint32_t first, bool second);
 
 // src: reasoned name (unpacks the object, calls the native function pointer with 2 more arguments, then resets the result to none)
-bool CallNativeFunction(void* stack, NativeFunction function, uint32_t first, bool second, void* vm, uint32_t stackID, PapyrusVariable* result)
+bool CallNativeFunction(void* arSelf, NativeFunction apStub, uint32_t p1, bool p2, void* apVM, uint32_t auiStackID, PapyrusVariable* arRetValue)
 {
     bool succeeded = true;
-    void* object = BSScript_TypeTraits_TESFaction_ExtractFromVariable(stack, vm);
+    void* object = BSScript_TypeTraits_TESFaction_ExtractFromVariable(arSelf, apVM);
     if (object)
-        function(vm, stackID, object, first, second);
+        apStub(apVM, auiStackID, object, p1, p2);
     else
         succeeded = false;
     if (!(BSScript_Variable_QNoneValue_local_static_guard & 1)) {
@@ -2682,12 +2682,12 @@ bool CallNativeFunction(void* stack, NativeFunction function, uint32_t first, bo
     }
     PapyrusVariable none;
     BSScript_Variable_Assign(&none, &BSScript_Variable_QNoneValue_noneVar);
-    uint64_t swapped = result->rawType;
-    result->rawType = none.rawType;
+    uint64_t swapped = arRetValue->rawType;
+    arRetValue->rawType = none.rawType;
     none.rawType = swapped;
     swapped = none.value;
-    none.value = result->value;
-    result->value = swapped;
+    none.value = arRetValue->value;
+    arRetValue->value = swapped;
     BSScript_Variable_Cleanup(&none);
     return succeeded;
 }
@@ -2749,13 +2749,13 @@ struct Variable
 	uint64_t unk00;  // 00
 };
 
-bool Variable::BSScript_NativeFunction1_StubHandler_CallStub_TESFaction_0(NativeCallback a_callback, uint32_t a_extra,
-	VirtualMachine* a_vm, uint32_t a_stackID, ScriptVariable& a_result)
+bool Variable::BSScript_NativeFunction1_StubHandler_CallStub_TESFaction_0(NativeCallback apStub, uint32_t p1,
+	VirtualMachine* apVM, uint32_t auiStackID, ScriptVariable& arRetValue)
 {
 	bool succeeded = true;
-	BoundObject* object = BSScript_TypeTraits_TESFaction_ExtractFromVariable(a_vm);
+	BoundObject* object = BSScript_TypeTraits_TESFaction_ExtractFromVariable(apVM);
 	if (object)
-		a_callback(a_vm, a_stackID, object, a_extra);
+		apStub(apVM, auiStackID, object, p1);
 	else
 		succeeded = false;
 
@@ -2766,7 +2766,7 @@ bool Variable::BSScript_NativeFunction1_StubHandler_CallStub_TESFaction_0(Native
 	}
 	ScriptVariable none;
 	none.BSScript_Variable_Assign(BSScript_Variable_QNoneValue_noneVar);
-	a_result.Swap(none);
+	arRetValue.Swap(none);
 	none.BSScript_Variable_Cleanup();
 	return succeeded;
 }
@@ -2845,17 +2845,17 @@ typedef void (*ItemCallback)(void* context, uint32_t argument, Item* item, void*
 
 Item* BSScript_TypeTraits_TESFaction_ExtractFromVariable(ItemSource* source, void* context);
 
-bool BSScript_NativeFunction3_StubHandler_CallStub_TESFaction(ItemSource* source, ItemCallback callback, void* extra, bool secondExtra, bool thirdExtra, void* context, uint32_t argument,
-                   Variable* result)
+bool BSScript_NativeFunction3_StubHandler_CallStub_TESFaction(ItemSource* arSelf, ItemCallback apStub, void* p1, bool p2, bool p3, void* apVM, uint32_t auiStackID,
+                   Variable* arRetValue)
 {
     bool found = true;
-    Item* item = BSScript_TypeTraits_TESFaction_ExtractFromVariable(source, context);
+    Item* item = BSScript_TypeTraits_TESFaction_ExtractFromVariable(arSelf, apVM);
     if (item)
-        callback(context, argument, item, extra, secondExtra, thirdExtra);
+        apStub(apVM, auiStackID, item, p1, p2, p3);
     else
         found = false;
     Variable empty(EmptyVariable());
-    empty.Swap(*result);
+    empty.Swap(*arRetValue);
     return found;
 }
 }   // namespace ns_BSScript_NativeFunction3_StubHandler_CallStub_TESFaction
@@ -2933,17 +2933,17 @@ typedef void (*ItemCallback)(void* context, uint32_t argument, Item* item, bool 
 
 Item* BSScript_TypeTraits_TESFaction_ExtractFromVariable(ItemSource* source, void* context);
 
-bool BSScript_NativeFunction1_StubHandler_CallStub_TESFaction_bool_0_BGSTESFactionBindings(ItemSource* source, ItemCallback callback, bool extra, void* context, uint32_t argument,
-                   Variable* result)
+bool BSScript_NativeFunction1_StubHandler_CallStub_TESFaction_bool_0_BGSTESFactionBindings(ItemSource* arSelf, ItemCallback apStub, bool p1, void* apVM, uint32_t auiStackID,
+                   Variable* arRetValue)
 {
     bool found = true;
-    Item* item = BSScript_TypeTraits_TESFaction_ExtractFromVariable(source, context);
+    Item* item = BSScript_TypeTraits_TESFaction_ExtractFromVariable(arSelf, apVM);
     if (item)
-        callback(context, argument, item, extra);
+        apStub(apVM, auiStackID, item, p1);
     else
         found = false;
     Variable empty(EmptyVariable());
-    empty.Swap(*result);
+    empty.Swap(*arRetValue);
     return found;
 }
 }   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_TESFaction_bool_0_BGSTESFactionBindings
@@ -3021,17 +3021,17 @@ typedef void (*ItemCallback)(void* context, uint32_t argument, Item* item, bool 
 
 Item* BSScript_TypeTraits_TESFaction_ExtractFromVariable(ItemSource* source, void* context);
 
-bool BSScript_NativeFunction2_StubHandler_CallStub_TESFaction_bool_0_BGSTESFactionBindings(ItemSource* source, ItemCallback callback, bool extra, bool secondExtra, void* context, uint32_t argument,
-                   Variable* result)
+bool BSScript_NativeFunction2_StubHandler_CallStub_TESFaction_bool_0_BGSTESFactionBindings(ItemSource* arSelf, ItemCallback apStub, bool p1, bool p2, void* apVM, uint32_t auiStackID,
+                   Variable* arRetValue)
 {
     bool found = true;
-    Item* item = BSScript_TypeTraits_TESFaction_ExtractFromVariable(source, context);
+    Item* item = BSScript_TypeTraits_TESFaction_ExtractFromVariable(arSelf, apVM);
     if (item)
-        callback(context, argument, item, extra, secondExtra);
+        apStub(apVM, auiStackID, item, p1, p2);
     else
         found = false;
     Variable empty(EmptyVariable());
-    empty.Swap(*result);
+    empty.Swap(*arRetValue);
     return found;
 }
 }   // namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_TESFaction_bool_0_BGSTESFactionBindings
@@ -3649,11 +3649,11 @@ namespace BSScript {
 
 // Calls the native function; it takes no arguments from the caller's stack frame.  src: modding community
 template <class Base, class R>
-bool NativeFunction0<Base, R>::MarshallAndDispatch(Variable& baseValue, IVirtualMachine& vm, uint32_t stackID,
-                                                   Variable& result, const StackFrame& frame) const
+bool NativeFunction0<Base, R>::MarshallAndDispatch(Variable& arSelf, IVirtualMachine& arVM, uint32_t auiStackID,
+                                                   Variable& arRetVal, const StackFrame& arStackFrame) const
 {
-    BSScript_Stack_GetPageForFrame(frame.parent, &frame);
-    return BSScript_NativeFunction0_StubHandler_CallStub_TESFaction_0_BGSTESFactionBindings(baseValue, callback, vm, stackID, result);
+    BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
+    return BSScript_NativeFunction0_StubHandler_CallStub_TESFaction_0_BGSTESFactionBindings(arSelf, callback, arVM, auiStackID, arRetVal);
 }
 
 template bool NativeFunction0<TESFaction, unsigned int>::MarshallAndDispatch(
@@ -3716,11 +3716,11 @@ namespace BSScript {
 
 // Calls the native function; it takes no arguments from the caller's stack frame.  src: modding community
 template <class Base, class R>
-bool NativeFunction0<Base, R>::MarshallAndDispatch(Variable& baseValue, IVirtualMachine& vm, uint32_t stackID,
-                                                   Variable& result, const StackFrame& frame) const
+bool NativeFunction0<Base, R>::MarshallAndDispatch(Variable& arSelf, IVirtualMachine& arVM, uint32_t auiStackID,
+                                                   Variable& arRetVal, const StackFrame& arStackFrame) const
 {
-    BSScript_Stack_GetPageForFrame(frame.parent, &frame);
-    return BSScript_NativeFunction0_StubHandler_CallStub_TESFaction_0_BGSTESFactionBindings_2(baseValue, callback, vm, stackID, result);
+    BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
+    return BSScript_NativeFunction0_StubHandler_CallStub_TESFaction_0_BGSTESFactionBindings_2(arSelf, callback, arVM, auiStackID, arRetVal);
 }
 
 template bool NativeFunction0<TESFaction, void>::MarshallAndDispatch(
@@ -3748,10 +3748,10 @@ void BSScript_Stack_GetPageForFrame(void* first, ScriptStackFrameArgs* args);
 bool BSScript_NativeFunction0_StubHandler_CallStub_TESFaction_bool(void* vm, void* callback, void* stack, uint32_t stackId, void* policy);
 
 // src: reasoned name (prepares the argument frame, then forwards to the callback dispatcher)
-bool ScriptNativeCall::Run(void* vm, void* stack, uint32_t stackId, void* policy, ScriptStackFrameArgs* args)
+bool ScriptNativeCall::Run(void* arSelf, void* arVM, uint32_t auiStackID, void* arRetVal, ScriptStackFrameArgs* arStackFrame)
 {
-    BSScript_Stack_GetPageForFrame(args->first, args);
-    return BSScript_NativeFunction0_StubHandler_CallStub_TESFaction_bool(vm, callback, stack, stackId, policy);
+    BSScript_Stack_GetPageForFrame(arStackFrame->first, arStackFrame);
+    return BSScript_NativeFunction0_StubHandler_CallStub_TESFaction_bool(arSelf, callback, arVM, auiStackID, arRetVal);
 }
 }   // namespace ns_BSScript_NativeFunction0_TESFaction_bool_MarshallAndDispatch
 
@@ -3812,12 +3812,12 @@ namespace BSScript {
 
 // Reads the argument from the caller's stack frame and calls the native function with it.  src: modding community
 template <class Base, class R, class A1>
-bool NativeFunction1<Base, R, A1>::MarshallAndDispatch(Variable& baseValue, IVirtualMachine& vm, uint32_t stackID,
-                                                       Variable& result, const StackFrame& frame) const
+bool NativeFunction1<Base, R, A1>::MarshallAndDispatch(Variable& arSelf, IVirtualMachine& arVM, uint32_t auiStackID,
+                                                       Variable& arRetVal, const StackFrame& arStackFrame) const
 {
-    uint32_t page = BSScript_Stack_GetPageForFrame(frame.parent, &frame);
-    A1 arg1 = 0 < frame.size ? BSScript_TypeTraits_Actor_ExtractFromVariable(BSScript_Stack_GetStackFrameVariable(frame.parent, &frame, 0, page), vm) : A1();
-    return BSScript_NativeFunction1_StubHandler_CallStub_TESFaction_Actor(baseValue, callback, arg1, vm, stackID, result);
+    uint32_t page = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
+    A1 arg1 = 0 < arStackFrame.size ? BSScript_TypeTraits_Actor_ExtractFromVariable(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 0, page), arVM) : A1();
+    return BSScript_NativeFunction1_StubHandler_CallStub_TESFaction_Actor(arSelf, callback, arg1, arVM, auiStackID, arRetVal);
 }
 
 template bool NativeFunction1<TESFaction, unsigned int, Actor*>::MarshallAndDispatch(
@@ -3890,15 +3890,15 @@ public:
 
 // src: RTTI
 bool BSScript::NativeFunction1<TESFaction, void, unsigned int>::MarshallAndDispatch(
-    BSScript::Variable& baseValue,
-    BSScript::IVirtualMachine& vm,
-    uint32_t stackID,
-    BSScript::Variable& result,
-    const BSScript::StackFrame& frame) const
+    BSScript::Variable& arSelf,
+    BSScript::IVirtualMachine& arVM,
+    uint32_t auiStackID,
+    BSScript::Variable& arRetVal,
+    const BSScript::StackFrame& arStackFrame) const
 {
-    uint32_t page = BSScript_Stack_GetPageForFrame(frame.parent, &frame);
-    uint32_t arg1 = 0 < frame.size ? UnpackUInt(BSScript_Stack_GetStackFrameVariable(frame.parent, &frame, 0, page)) : 0u;
-    return BSScript_NativeFunction1_StubHandler_CallStub_TESFaction_0(baseValue, callback, arg1, vm, stackID, result);
+    uint32_t page = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
+    uint32_t arg1 = 0 < arStackFrame.size ? UnpackUInt(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 0, page)) : 0u;
+    return BSScript_NativeFunction1_StubHandler_CallStub_TESFaction_0(arSelf, callback, arg1, arVM, auiStackID, arRetVal);
 }
 }   // namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_TESFaction
 
@@ -3975,12 +3975,12 @@ namespace BSScript {
 
 // Reads the arguments from the caller's stack frame and calls the native function with them.  src: modding community
 template <class Base, class R, class A1>
-bool NativeFunction1<Base, R, A1>::MarshallAndDispatch(Variable& baseValue, IVirtualMachine& vm, uint32_t stackID,
-                                                       Variable& result, const StackFrame& frame) const
+bool NativeFunction1<Base, R, A1>::MarshallAndDispatch(Variable& arSelf, IVirtualMachine& arVM, uint32_t auiStackID,
+                                                       Variable& arRetVal, const StackFrame& arStackFrame) const
 {
-    uint32_t page = BSScript_Stack_GetPageForFrame(frame.parent, &frame);
-    A1 arg1 = 0 < frame.size ? UnpackBool(BSScript_Stack_GetStackFrameVariable(frame.parent, &frame, 0, page)) : A1();
-    return BSScript_NativeFunction1_StubHandler_CallStub_TESFaction_bool_0_BGSTESFactionBindings(baseValue, callback, arg1, vm, stackID, result);
+    uint32_t page = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
+    A1 arg1 = 0 < arStackFrame.size ? UnpackBool(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 0, page)) : A1();
+    return BSScript_NativeFunction1_StubHandler_CallStub_TESFaction_bool_0_BGSTESFactionBindings(arSelf, callback, arg1, arVM, auiStackID, arRetVal);
 }
 
 template bool NativeFunction1<TESFaction, void, bool>::MarshallAndDispatch(
@@ -4045,12 +4045,12 @@ namespace BSScript {
 
 // Reads the argument from the caller's stack frame and calls the native function with it.  src: modding community
 template <class Base, class R, class A1>
-bool NativeFunction1<Base, R, A1>::MarshallAndDispatch(Variable& baseValue, IVirtualMachine& vm, uint32_t stackID,
-                                                       Variable& result, const StackFrame& frame) const
+bool NativeFunction1<Base, R, A1>::MarshallAndDispatch(Variable& arSelf, IVirtualMachine& arVM, uint32_t auiStackID,
+                                                       Variable& arRetVal, const StackFrame& arStackFrame) const
 {
-    uint32_t page = BSScript_Stack_GetPageForFrame(frame.parent, &frame);
-    A1 arg1 = 0 < frame.size ? BSScript_TypeTraits_TESFaction_ExtractFromVariable(BSScript_Stack_GetStackFrameVariable(frame.parent, &frame, 0, page), vm) : A1();
-    return BSScript_NativeFunction1_StubHandler_CallStub_TESFaction_bool_0_BGSTESFactionBindings_2(baseValue, callback, arg1, vm, stackID, result);
+    uint32_t page = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
+    A1 arg1 = 0 < arStackFrame.size ? BSScript_TypeTraits_TESFaction_ExtractFromVariable(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 0, page), arVM) : A1();
+    return BSScript_NativeFunction1_StubHandler_CallStub_TESFaction_bool_0_BGSTESFactionBindings_2(arSelf, callback, arg1, arVM, auiStackID, arRetVal);
 }
 
 template bool NativeFunction1<TESFaction, bool, TESFaction*>::MarshallAndDispatch(
@@ -4127,16 +4127,16 @@ public:
 
 // src: RTTI
 bool BSScript::NativeFunction2<TESFaction, void, int, bool>::MarshallAndDispatch(
-    BSScript::Variable& baseValue,
-    BSScript::IVirtualMachine& vm,
-    uint32_t stackID,
-    BSScript::Variable& result,
-    const BSScript::StackFrame& frame) const
+    BSScript::Variable& arSelf,
+    BSScript::IVirtualMachine& arVM,
+    uint32_t auiStackID,
+    BSScript::Variable& arRetVal,
+    const BSScript::StackFrame& arStackFrame) const
 {
-    uint32_t page = BSScript_Stack_GetPageForFrame(frame.parent, &frame);
-    int32_t arg1 = 0 < frame.size ? UnpackInt(BSScript_Stack_GetStackFrameVariable(frame.parent, &frame, 0, page)) : 0;
-    bool arg2 = 1 < frame.size ? UnpackBool(BSScript_Stack_GetStackFrameVariable(frame.parent, &frame, 1, page)) : false;
-    return BSScript_NativeFunction2_StubHandler_CallStub_TESFaction_int_bool(baseValue, callback, arg1, arg2, vm, stackID, result);
+    uint32_t page = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
+    int32_t arg1 = 0 < arStackFrame.size ? UnpackInt(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 0, page)) : 0;
+    bool arg2 = 1 < arStackFrame.size ? UnpackBool(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 1, page)) : false;
+    return BSScript_NativeFunction2_StubHandler_CallStub_TESFaction_int_bool(arSelf, callback, arg1, arg2, arVM, auiStackID, arRetVal);
 }
 }   // namespace ns_BSScript_NativeFunction2_TESFaction_void_int_bool_MarshallAndDispatch
 
@@ -4204,16 +4204,16 @@ public:
 
 // src: RTTI
 bool BSScript::NativeFunction2<TESFaction, void, bool, bool>::MarshallAndDispatch(
-    BSScript::Variable& baseValue,
-    BSScript::IVirtualMachine& vm,
-    uint32_t stackID,
-    BSScript::Variable& result,
-    const BSScript::StackFrame& frame) const
+    BSScript::Variable& arSelf,
+    BSScript::IVirtualMachine& arVM,
+    uint32_t auiStackID,
+    BSScript::Variable& arRetVal,
+    const BSScript::StackFrame& arStackFrame) const
 {
-    uint32_t page = BSScript_Stack_GetPageForFrame(frame.parent, &frame);
-    bool arg1 = 0 < frame.size ? UnpackBool(BSScript_Stack_GetStackFrameVariable(frame.parent, &frame, 0, page)) : false;
-    bool arg2 = 1 < frame.size ? UnpackBool(BSScript_Stack_GetStackFrameVariable(frame.parent, &frame, 1, page)) : false;
-    return BSScript_NativeFunction2_StubHandler_CallStub_TESFaction_bool_0_BGSTESFactionBindings(baseValue, callback, arg1, arg2, vm, stackID, result);
+    uint32_t page = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
+    bool arg1 = 0 < arStackFrame.size ? UnpackBool(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 0, page)) : false;
+    bool arg2 = 1 < arStackFrame.size ? UnpackBool(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 1, page)) : false;
+    return BSScript_NativeFunction2_StubHandler_CallStub_TESFaction_bool_0_BGSTESFactionBindings(arSelf, callback, arg1, arg2, arVM, auiStackID, arRetVal);
 }
 }   // namespace ns_BSScript_NativeFunction2_TESFaction_void_bool_bool_MarshallAndDispatch
 
@@ -4281,16 +4281,16 @@ public:
 
 // src: RTTI
 bool BSScript::NativeFunction2<TESFaction, bool, bool, bool>::MarshallAndDispatch(
-    BSScript::Variable& baseValue,
-    BSScript::IVirtualMachine& vm,
-    uint32_t stackID,
-    BSScript::Variable& result,
-    const BSScript::StackFrame& frame) const
+    BSScript::Variable& arSelf,
+    BSScript::IVirtualMachine& arVM,
+    uint32_t auiStackID,
+    BSScript::Variable& arRetVal,
+    const BSScript::StackFrame& arStackFrame) const
 {
-    uint32_t page = BSScript_Stack_GetPageForFrame(frame.parent, &frame);
-    bool arg1 = 0 < frame.size ? UnpackBool(BSScript_Stack_GetStackFrameVariable(frame.parent, &frame, 0, page)) : false;
-    bool arg2 = 1 < frame.size ? UnpackBool(BSScript_Stack_GetStackFrameVariable(frame.parent, &frame, 1, page)) : false;
-    return BSScript_NativeFunction2_StubHandler_CallStub_TESFaction_bool_0_BGSTESFactionBindings_2(baseValue, callback, arg1, arg2, vm, stackID, result);
+    uint32_t page = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
+    bool arg1 = 0 < arStackFrame.size ? UnpackBool(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 0, page)) : false;
+    bool arg2 = 1 < arStackFrame.size ? UnpackBool(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 1, page)) : false;
+    return BSScript_NativeFunction2_StubHandler_CallStub_TESFaction_bool_0_BGSTESFactionBindings_2(arSelf, callback, arg1, arg2, arVM, auiStackID, arRetVal);
 }
 }   // namespace ns_BSScript_NativeFunction2_TESFaction_bool_bool_bool_MarshallAndDispatch
 
@@ -4359,17 +4359,17 @@ public:
 
 // src: RTTI
 bool BSScript::NativeFunction3<TESFaction, void, TESFaction*, bool, bool>::MarshallAndDispatch(
-    BSScript::Variable& baseValue,
-    BSScript::IVirtualMachine& vm,
-    uint32_t stackID,
-    BSScript::Variable& result,
-    const BSScript::StackFrame& frame) const
+    BSScript::Variable& arSelf,
+    BSScript::IVirtualMachine& arVM,
+    uint32_t auiStackID,
+    BSScript::Variable& arRetVal,
+    const BSScript::StackFrame& arStackFrame) const
 {
-    uint32_t page = BSScript_Stack_GetPageForFrame(frame.parent, &frame);
-    TESFaction* arg1 = 0 < frame.size ? BSScript_TypeTraits_TESFaction_ExtractFromVariable(BSScript_Stack_GetStackFrameVariable(frame.parent, &frame, 0, page), vm) : nullptr;
-    bool arg2 = 1 < frame.size ? UnpackBool(BSScript_Stack_GetStackFrameVariable(frame.parent, &frame, 1, page)) : false;
-    bool arg3 = 2 < frame.size ? UnpackBool(BSScript_Stack_GetStackFrameVariable(frame.parent, &frame, 2, page)) : false;
-    return BSScript_NativeFunction3_StubHandler_CallStub_TESFaction(baseValue, callback, arg1, arg2, arg3, vm, stackID, result);
+    uint32_t page = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
+    TESFaction* arg1 = 0 < arStackFrame.size ? BSScript_TypeTraits_TESFaction_ExtractFromVariable(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 0, page), arVM) : nullptr;
+    bool arg2 = 1 < arStackFrame.size ? UnpackBool(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 1, page)) : false;
+    bool arg3 = 2 < arStackFrame.size ? UnpackBool(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 2, page)) : false;
+    return BSScript_NativeFunction3_StubHandler_CallStub_TESFaction(arSelf, callback, arg1, arg2, arg3, arVM, auiStackID, arRetVal);
 }
 }   // namespace ns_BSScript_NativeFunction3_MarshallAndDispatch_TESFaction
 

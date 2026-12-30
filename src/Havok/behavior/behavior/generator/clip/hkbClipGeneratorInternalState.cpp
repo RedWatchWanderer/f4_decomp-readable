@@ -139,11 +139,11 @@ public:
 
 // src: PC_PDB_2019 0x14193b610
 template <class T>
-T* hkMemoryAllocator::_bufAlloc(int& numElemsInOut)
+T* hkMemoryAllocator::_bufAlloc(int& reqNumInOut)
 {
-    int numBytes = numElemsInOut * (int)sizeof(T);
-    T* p = (T*)bufAlloc(numBytes);
-    numElemsInOut = numBytes / (int)sizeof(T);
+    int n = reqNumInOut * (int)sizeof(T);
+    T* p = (T*)bufAlloc(n);
+    reqNumInOut = n / (int)sizeof(T);
     return p;
 }
 
@@ -217,10 +217,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkbClipGeneratorInternalState_operator_new(unsigned long long value)
+void hkbClipGeneratorInternalState_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkbClipGeneratorInternalState_operator_new
 

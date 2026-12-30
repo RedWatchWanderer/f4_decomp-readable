@@ -143,12 +143,12 @@ private:
 };
 
 // src: PC_PDB_2019 0x1424ec720
-void MovementControllerAI::UpdateLargeDelta(float delta, MovementHandlerOutputDataLargeDelta& output)
+void MovementControllerAI::UpdateLargeDelta(float afTime, MovementHandlerOutputDataLargeDelta& aRetData)
 {
-    MovementUpdateDataLargeDelta update(delta);
+    MovementUpdateDataLargeDelta updateData(afTime);
     for (uint32_t index = 0; index < arbiters.GetSize(); ++index) {
         if (arbiters[index].IsActive())
-            arbiters[index]->UpdateLargeDelta(update);
+            arbiters[index]->UpdateLargeDelta(updateData);
     }
-    update.output.events.Swap(output.events);
+    updateData.output.events.Swap(aRetData.events);
 }

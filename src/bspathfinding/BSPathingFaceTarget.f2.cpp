@@ -129,12 +129,12 @@ struct BSPathingFaceTarget {
 
 void BSPathingFaceTarget_ComputeTargetAngle_IMovementState(BSPathingFaceTarget* self, IMovementState* target, Vec* out);
 
-bool BSPathingFaceTarget::BSPathingFaceTarget_IsWithinTolerance(IMovementState* target) {
-    Vec a;
-    Vec b;
-    BSPathingFaceTarget_ComputeTargetAngle_IMovementState(this, target, &a);
-    target->GetRotation(&b);
-    float d = a.z - b.z;
+bool BSPathingFaceTarget::BSPathingFaceTarget_IsWithinTolerance(IMovementState* arState) {
+    Vec targetAngle;
+    Vec euler;
+    BSPathingFaceTarget_ComputeTargetAngle_IMovementState(this, arState, &targetAngle);
+    arState->GetRotation(&euler);
+    float d = targetAngle.z - euler.z;
     if (d > real_40490fdb)
         d = fmodf(d - real_c0490fdb, real_40c90fdb) - real_40490fdb;
     else if (d < real_c0490fdb)

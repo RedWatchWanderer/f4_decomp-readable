@@ -123,9 +123,9 @@ struct Object
 };
 
 
-void cleanupLoadedObjecthkStorageSkinnedMeshShape(Object* apArg1)
+void cleanupLoadedObjecthkStorageSkinnedMeshShape(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkStorageSkinnedMeshShape
 
@@ -151,8 +151,8 @@ private:
 void* getVtablehkStorageSkinnedMeshShape()
 {
     hkFinishLoadedObjectFlag flag = { 0 };
-    hkStorageSkinnedMeshShape shape(flag);
-    return *(void**)&shape;
+    hkStorageSkinnedMeshShape u(flag);
+    return *(void**)&u;
 }
 }   // namespace ns_getVtablehkStorageSkinnedMeshShape
 

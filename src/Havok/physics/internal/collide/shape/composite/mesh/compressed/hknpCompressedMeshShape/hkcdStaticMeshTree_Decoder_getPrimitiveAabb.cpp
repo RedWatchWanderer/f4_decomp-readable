@@ -81,14 +81,14 @@ struct hkcdStaticMeshTree
 typedef hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<hkUint32, hkUint64, 11, 21>, hknpCompressedMeshShapeTreeDataRun> hkcdStaticMeshTreeCms;
 
 template <>
-void hkcdStaticMeshTreeCms::Decoder::getPrimitiveAabb(int primitiveIndex, hkAabb& aabbOut) const
+void hkcdStaticMeshTreeCms::Decoder::getPrimitiveAabb(int localIndex, hkAabb& aabbOut) const
 {
     int v[4];
-    m_primitives[primitiveIndex].getIndices(v);
+    m_primitives[localIndex].getIndices(v);
     if (v[3] == v[2] && v[2] == v[1])
     {
-        m_tree->getNodeAabb(m_primitives[primitiveIndex].m_indices[1], aabbOut);
+        m_tree->getNodeAabb(m_primitives[localIndex].m_indices[1], aabbOut);
         return;
     }
-    m_tree->getNodeAabb(m_tree->findLeafStandIn(primitiveIndex), aabbOut);
+    m_tree->getNodeAabb(m_tree->findLeafStandIn(localIndex), aabbOut);
 }

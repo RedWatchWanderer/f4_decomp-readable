@@ -182,9 +182,9 @@ void hknpRagdollMotorController::driveToPose() {
         hkpRagdollConstraintData *ragdoll =
             static_cast<hkpRagdollConstraintData *>(data);
         if (ragdoll->m_atoms.m_ragdollMotors.m_isEnabled) {
-          hkRotationf rotation;
-          rotation.set(pose.getRotation());
-          ragdoll->setTargetRelativeOrientationOfBodies(rotation);
+          hkRotationf desired;
+          desired.set(pose.getRotation());
+          ragdoll->setTargetRelativeOrientationOfBodies(desired);
         }
         break;
       }

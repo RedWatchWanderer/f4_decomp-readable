@@ -603,7 +603,7 @@ public:
 
 // src: PC_PDB_2019 0x140790460
 template <>
-uint32_t BSTArray<BSPathingLocation, BSTArrayHeapAllocator>::Add(const BSPathingLocation& value)
+uint32_t BSTArray<BSPathingLocation, BSTArrayHeapAllocator>::Add(const BSPathingLocation& aValue)
 {
     ArrayAllocatorFunctor functor;
     functor.vtable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
@@ -611,7 +611,7 @@ uint32_t BSTArray<BSPathingLocation, BSTArrayHeapAllocator>::Add(const BSPathing
     uint32_t index = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(BSPathingLocation));
     functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
     if (index != 0xFFFFFFFF) {
-        new (static_cast<BSPathingLocation*>(data) + index) BSPathingLocation(value);
+        new (static_cast<BSPathingLocation*>(data) + index) BSPathingLocation(aValue);
     }
     return index;
 }
@@ -735,22 +735,22 @@ template <class T, class A = BSScrapArrayAllocator>
 class BSTArray : public BSScrapArrayAllocator, public BSTArrayBase
 {
 public:
-	bool InitialSetup(unsigned int reserveSize, unsigned int initialSize)
+	bool InitialSetup(unsigned int aiReserveSize, unsigned int aiInitialSize)
 	{
 		BSTArrayBase* base = reinterpret_cast<BSTArrayBase*>(reinterpret_cast<char*>(this) + sizeof(A));
 		base->size = 0;
-		unsigned int requested = reserveSize > initialSize ? reserveSize : initialSize;
+		unsigned int requested = aiReserveSize > aiInitialSize ? aiReserveSize : aiInitialSize;
 		BSTArrayAllocatorFunctor<A> functor(this);
 		bool reserved;
 		reserved = BSTArrayBase_InitialReserve(base, functor, requested, sizeof(T));
-		if (reserved && initialSize != 0)
+		if (reserved && aiInitialSize != 0)
 		{
 			T* items = reinterpret_cast<T*>(data);
-			for (unsigned int i = 0; i < initialSize; ++i)
+			for (unsigned int i = 0; i < aiInitialSize; ++i)
 			{
 				new (items + i) T();
 			}
-			base->size = initialSize;
+			base->size = aiInitialSize;
 		}
 		return reserved;
 	}

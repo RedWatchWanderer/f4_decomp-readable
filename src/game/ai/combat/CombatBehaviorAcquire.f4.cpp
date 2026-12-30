@@ -3247,14 +3247,14 @@ Node* CombatBehaviorTree_CreateConditionalNode_AIProcess(Creator* creator, int u
 void CombatBehaviorTreeNode_AddChild(Node* node, Context* context);
 void CombatBehaviorTree_AddNode(Result* result, const char* name, Context* context);
 
-Result* CombatBehaviorTree_AddConditionalSequenceNode_AIProcess(Result* result, const char* name, Creator* creator, Context* context)
+Result* CombatBehaviorTree_AddConditionalSequenceNode_AIProcess(Result* result, const char* apName, Creator* arCondition, Context* apNode)
 {
-    Node* node = CombatBehaviorTree_CreateConditionalNode_AIProcess(creator, 0);
-    char text[0x104];
-    FormatTextBuffer(text, sizeof(text), str_ConditionalNode_s, name);
-    node->name.BSFixedString_operator_assign_2(BSFixedString(text));
-    CombatBehaviorTreeNode_AddChild(node, context);
-    CombatBehaviorTree_AddNode(result, name, context);
+    Node* node = CombatBehaviorTree_CreateConditionalNode_AIProcess(arCondition, 0);
+    char pname[0x104];
+    FormatTextBuffer(pname, sizeof(pname), str_ConditionalNode_s, apName);
+    node->name.BSFixedString_operator_assign_2(BSFixedString(pname));
+    CombatBehaviorTreeNode_AddChild(node, apNode);
+    CombatBehaviorTree_AddNode(result, apName, apNode);
     return result;
 }
 }   // namespace ns_CombatBehaviorTree_AddConditionalSequenceNode_AIProcess
@@ -3293,7 +3293,7 @@ void* CombatBehaviorTree_AddNode(void* result, const char* label, NodeBase* node
 int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
 
 // Builds a node, registers its name with the owner and wraps it in a labelled result.
-void* CombatBehaviorTree_AddValueNodeT_CombatBehaviorContextAcquireObject(void* result, const char* name, const NodeData* data, Owner* owner)
+void* CombatBehaviorTree_AddValueNodeT_CombatBehaviorContextAcquireObject(void* result, const char* apName, const NodeData* arValue, Owner* apNode)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -3302,19 +3302,19 @@ void* CombatBehaviorTree_AddValueNodeT_CombatBehaviorContextAcquireObject(void* 
     if (memory)
     {
         CombatBehaviorTreeNode_ctor(memory);
-        memory->owner = owner;
+        memory->owner = apNode;
         memory->vtable = &CombatBehaviorTreeValueNodeT_vftable_CombatBehaviorContextAcquireObject;
-        memory->data = *data;
+        memory->data = *arValue;
         node = memory;
     }
     else
     {
         node = 0;
     }
-    BSFixedString_operator_assign_2(owner->registry, BSFixedString(name));
-    char label[0x104];
-    FormatTextBuffer(label, sizeof(label), "ValueNode - %s", name);
-    CombatBehaviorTree_AddNode(result, label, node);
+    BSFixedString_operator_assign_2(apNode->registry, BSFixedString(apName));
+    char pname[0x104];
+    FormatTextBuffer(pname, sizeof(pname), "ValueNode - %s", apName);
+    CombatBehaviorTree_AddNode(result, pname, node);
     return result;
 }
 }   // namespace ns_CombatBehaviorTree_AddValueNodeT_CombatBehaviorContextAcquireObject
@@ -4383,17 +4383,17 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR::ForEachInventoryItem(void* value, bool skip) {
+void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalContainer) {
     BGSInventoryList* owner = pInventoryList;
     if (owner) {
         LockHold hold(&owner->RWLock);
-        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_8f0b60fd(&owner->DataA, value);
-    } else if (!skip) {
+        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_8f0b60fd(&owner->DataA, arFunctor);
+    } else if (!abSkipIfOriginalContainer) {
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
             Pair pair;
             pair.first = BGSInventoryItem_GetScratchItem();
-            pair.second = value;
+            pair.second = arFunctor;
             TESContainer_ForEachContainerObject_lambda_3305ca87(manager, &pair);
         }
     }
@@ -4441,17 +4441,17 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR::ForEachInventoryItem(void* value, bool skip) {
+void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalContainer) {
     BGSInventoryList* owner = pInventoryList;
     if (owner) {
         LockHold hold(&owner->RWLock);
-        BSTArray_ForEach_ActorUtils(&owner->DataA, value);
-    } else if (!skip) {
+        BSTArray_ForEach_ActorUtils(&owner->DataA, arFunctor);
+    } else if (!abSkipIfOriginalContainer) {
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
             Pair pair;
             pair.first = BGSInventoryItem_GetScratchItem();
-            pair.second = value;
+            pair.second = arFunctor;
             TESContainer_ForEachContainerObject_lambda_0fdc3fe5(manager, &pair);
         }
     }
@@ -4612,17 +4612,17 @@ Info* BSTSingletonImplicit_QInstance_CombatBehaviorContextAcquireObject(Owner* s
 void CombatBehaviorStack_CheckBuffer(CombatBehaviorThread* buf, uint32_t newSize) throw();
 void CombatBehaviorTreeCreateContextNode_EnterContext_CombatBehaviorContextAcquireObject(Owner* self, CombatBehaviorThread* buf, Handle handle) throw();
 
-void Owner::CombatBehaviorTreeCreateContextNode_Enter(CombatBehaviorThread* buf)
+void Owner::CombatBehaviorTreeCreateContextNode_Enter(CombatBehaviorThread* apThread)
 {
     uint32_t size = ((BSTSingletonImplicit_QInstance_CombatBehaviorContextAcquireObject(this)->size + 3) & 0xfffffffc) + 0x68;
-    uint32_t total = (size & 0xfffffffc) + buf->Stack_uiSize;
-    CombatBehaviorStack_CheckBuffer(buf, total);
-    Handle handle;
-    handle.buffer = buf;
-    handle.offset = buf->Stack_uiSize;
-    buf->Stack_uiSize = total;
-    new ((PlacementTag*)(buf->Stack_pBuffer + handle.offset)) Node_CombatBehaviorContextAcquireObject_ctor();
-    CombatBehaviorTreeCreateContextNode_EnterContext_CombatBehaviorContextAcquireObject(this, buf, handle);
+    uint32_t total = (size & 0xfffffffc) + apThread->Stack_uiSize;
+    CombatBehaviorStack_CheckBuffer(apThread, total);
+    Handle pcontextPtr;
+    pcontextPtr.buffer = apThread;
+    pcontextPtr.offset = apThread->Stack_uiSize;
+    apThread->Stack_uiSize = total;
+    new ((PlacementTag*)(apThread->Stack_pBuffer + pcontextPtr.offset)) Node_CombatBehaviorContextAcquireObject_ctor();
+    CombatBehaviorTreeCreateContextNode_EnterContext_CombatBehaviorContextAcquireObject(this, apThread, pcontextPtr);
 }
 }   // namespace ns_CombatBehaviorTreeCreateContextNode_Enter_CombatBehaviorContextAcquireObject
 
@@ -5272,9 +5272,9 @@ public:
 };
 
 // src: PC_PDB_2019 0x1410d9180
-bool BSTArraySetSize::SetSize(uint32_t newSize) {
+bool BSTArraySetSize::SetSize(uint32_t aiNewSize) {
     bool ok = true;
-    if (newSize == 0) {
+    if (aiNewSize == 0) {
         if (GetData()) {
             Elem* p = static_cast<Elem*>(GetData());
             uint32_t count = size;
@@ -5284,24 +5284,24 @@ bool BSTArraySetSize::SetSize(uint32_t newSize) {
             }
             size = 0;
         }
-    } else if (newSize == size) {
+    } else if (aiNewSize == size) {
         ok = true;
-    } else if (newSize > GetCapacity()) {
+    } else if (aiNewSize > GetCapacity()) {
         if (GetCapacity() == 0) {
-            ok = Allocate(newSize, sizeof(Elem));
+            ok = Allocate(aiNewSize, sizeof(Elem));
         } else {
-            ok = Reallocate(newSize, size, 0, 0, sizeof(Elem));
+            ok = Reallocate(aiNewSize, size, 0, 0, sizeof(Elem));
         }
         if (ok) {
-            BSTArray_ConstructDefaultItems_CombatAcquireSearchDebugData(this, size, newSize - size);
+            BSTArray_ConstructDefaultItems_CombatAcquireSearchDebugData(this, size, aiNewSize - size);
         }
-    } else if (newSize < size) {
-        BSTArray_DestructItems_CombatAcquireSearchDebugData(this, newSize, size - newSize);
+    } else if (aiNewSize < size) {
+        BSTArray_DestructItems_CombatAcquireSearchDebugData(this, aiNewSize, size - aiNewSize);
     } else {
-        BSTArray_ConstructDefaultItems_CombatAcquireSearchDebugData(this, size, newSize - size);
+        BSTArray_ConstructDefaultItems_CombatAcquireSearchDebugData(this, size, aiNewSize - size);
     }
     if (ok) {
-        size = newSize;
+        size = aiNewSize;
     }
     return ok;
 }
@@ -5367,9 +5367,9 @@ public:
 };
 
 // src: PC_PDB_2019 0x1410d92a0
-bool BSTArraySetSize::SetSize(uint32_t newSize) {
+bool BSTArraySetSize::SetSize(uint32_t aiNewSize) {
     bool ok = true;
-    if (newSize == 0) {
+    if (aiNewSize == 0) {
         if (GetData()) {
             Elem* p = static_cast<Elem*>(GetData());
             uint32_t count = size;
@@ -5379,24 +5379,24 @@ bool BSTArraySetSize::SetSize(uint32_t newSize) {
             }
             size = 0;
         }
-    } else if (newSize == size) {
+    } else if (aiNewSize == size) {
         ok = true;
-    } else if (newSize > GetCapacity()) {
+    } else if (aiNewSize > GetCapacity()) {
         if (GetCapacity() == 0) {
-            ok = Allocate(newSize, sizeof(Elem));
+            ok = Allocate(aiNewSize, sizeof(Elem));
         } else {
-            ok = Reallocate(newSize, size, 0, 0, sizeof(Elem));
+            ok = Reallocate(aiNewSize, size, 0, 0, sizeof(Elem));
         }
         if (ok) {
-            BSTArray_ConstructDefaultItems_CombatBehaviorFindObject(this, size, newSize - size);
+            BSTArray_ConstructDefaultItems_CombatBehaviorFindObject(this, size, aiNewSize - size);
         }
-    } else if (newSize < size) {
-        BSTArray_DestructItems_CombatBehaviorFindObject(this, newSize, size - newSize);
+    } else if (aiNewSize < size) {
+        BSTArray_DestructItems_CombatBehaviorFindObject(this, aiNewSize, size - aiNewSize);
     } else {
-        BSTArray_ConstructDefaultItems_CombatBehaviorFindObject(this, size, newSize - size);
+        BSTArray_ConstructDefaultItems_CombatBehaviorFindObject(this, size, aiNewSize - size);
     }
     if (ok) {
-        size = newSize;
+        size = aiNewSize;
     }
     return ok;
 }

@@ -143,32 +143,32 @@ extern bool NiBound_FindIntersect(float, const NiBound&, const NiPoint3&,
                           const NiBound&, const NiPoint3&, float&, NiPoint3&,
                           bool, NiPoint3&, NiPoint3&);
 
-bool NiCollisionUtils_BoundingVolumeFindIntersect(float maxTime, NiAVObject* first, NiAVObject* second,
-                   float& contactTime, NiPoint3& point, bool wantNormals,
-                   NiPoint3& firstNormal, NiPoint3& secondNormal) {
-    NiCollisionData* a = first->collision;
-    NiCollisionData* b = second->collision;
+bool NiCollisionUtils_BoundingVolumeFindIntersect(float fTime, NiAVObject* pkObj1, NiAVObject* pkObj2,
+                   float& fIntrTime, NiPoint3& kIntrPoint, bool bCalcNormals,
+                   NiPoint3& kNormal0, NiPoint3& kNormal1) {
+    NiCollisionData* a = pkObj1->collision;
+    NiCollisionData* b = pkObj2->collision;
     if (!a || !b)
         return false;
     if (a->modelVolume) {
         if (b->modelVolume) {
             const NiBoundingVolume* volumeA = a->worldVolume;
             const NiBoundingVolume* volumeB = b->worldVolume;
-            return NiBoundingVolume_FindIntersect(maxTime, *volumeA, a->worldVelocity, *volumeB, b->worldVelocity,
-                                contactTime, point, wantNormals, firstNormal, secondNormal);
+            return NiBoundingVolume_FindIntersect(fTime, *volumeA, a->worldVelocity, *volumeB, b->worldVelocity,
+                                fIntrTime, kIntrPoint, bCalcNormals, kNormal0, kNormal1);
         }
         const NiBoundingVolume* volumeA = a->worldVolume;
-        return NiBoundingVolume_FindIntersect(maxTime, *volumeA, a->worldVelocity, *NiBoundingVolume_ConvertToSphereBV_Fast(second->worldBound), b->worldVelocity,
-                                contactTime, point, wantNormals, firstNormal, secondNormal);
+        return NiBoundingVolume_FindIntersect(fTime, *volumeA, a->worldVelocity, *NiBoundingVolume_ConvertToSphereBV_Fast(pkObj2->worldBound), b->worldVelocity,
+                                fIntrTime, kIntrPoint, bCalcNormals, kNormal0, kNormal1);
     }
     if (b->modelVolume) {
         const NiBoundingVolume* volumeB = b->worldVolume;
-        return NiBoundingVolume_FindIntersect(maxTime, *NiBoundingVolume_ConvertToSphereBV_Fast(first->worldBound), a->worldVelocity, *volumeB, b->worldVelocity,
-                                contactTime, point, wantNormals, firstNormal, secondNormal);
+        return NiBoundingVolume_FindIntersect(fTime, *NiBoundingVolume_ConvertToSphereBV_Fast(pkObj1->worldBound), a->worldVelocity, *volumeB, b->worldVelocity,
+                                fIntrTime, kIntrPoint, bCalcNormals, kNormal0, kNormal1);
     }
-    return NiBound_FindIntersect(maxTime, first->worldBound, a->worldVelocity,
-                        second->worldBound, b->worldVelocity,
-                        contactTime, point, wantNormals, firstNormal, secondNormal);
+    return NiBound_FindIntersect(fTime, pkObj1->worldBound, a->worldVelocity,
+                        pkObj2->worldBound, b->worldVelocity,
+                        fIntrTime, kIntrPoint, bCalcNormals, kNormal0, kNormal1);
 }
 }   // namespace ns_NiCollisionUtils_BoundingVolumeFindIntersect
 
@@ -525,21 +525,21 @@ extern bool NiBoundingVolume_TestTriIntersect(float, CollisionVolume *, const Ni
                           const NiPoint3 *, const NiPoint3 &);
 extern int NiCollisionData_TestCollisionProcessing(CollisionData *, int, int);
 
-bool NiCollisionUtils_TriToBndVolTestIntersect(float step, NiAVObject *first, NiAVObject *second,
-                  bool &hit) {
-  CollisionData *firstData = first->m_spCollisionObject;
-  CollisionData *secondData = second->m_spCollisionObject;
+bool NiCollisionUtils_TriToBndVolTestIntersect(float fTime, NiAVObject *pkTBG, NiAVObject *pkOther,
+                  bool &bCollision) {
+  CollisionData *firstData = pkTBG->m_spCollisionObject;
+  CollisionData *secondData = pkOther->m_spCollisionObject;
   CollisionData *mesh;
   CollisionData *solid;
-  NiTransform world;
+  NiTransform kTrans;
   if (firstData->mode > 1) {
     mesh = secondData;
     solid = firstData;
-    world.set(first->m_kWorld);
+    kTrans.set(pkTBG->m_kWorld);
   } else {
     mesh = firstData;
     solid = secondData;
-    world.set(second->m_kWorld);
+    kTrans.set(pkOther->m_kWorld);
   }
   if (!solid->modelVolume)
     return false;
@@ -547,14 +547,14 @@ bool NiCollisionUtils_TriToBndVolTestIntersect(float step, NiAVObject *first, Ni
     NiCollisionData_CreateWorldVertices(mesh);
   NiCollisionData_UpdateWorldVertices(mesh);
   CollisionVolume *volume = solid->worldVolume;
-  volume->methods->update(volume, solid->modelVolume, world);
+  volume->methods->update(volume, solid->modelVolume, kTrans);
   int count = mesh->triangleCount;
   for (unsigned short index = 0; index < count; ++index) {
-    TriangleView triangle;
-    if (NiCollisionData_GetWorldTriangle(mesh, index, triangle.a, triangle.b, triangle.c) &&
-        NiBoundingVolume_TestTriIntersect(step, volume, solid->velocity, triangle.a, triangle.b,
-                      triangle.c, mesh->velocity)) {
-      hit = true;
+    TriangleView apkVerts;
+    if (NiCollisionData_GetWorldTriangle(mesh, index, apkVerts.a, apkVerts.b, apkVerts.c) &&
+        NiBoundingVolume_TestTriIntersect(fTime, volume, solid->velocity, apkVerts.a, apkVerts.b,
+                      apkVerts.c, mesh->velocity)) {
+      bCollision = true;
       int action =
           NiCollisionData_TestCollisionProcessing(mesh, mesh->propagation, solid->propagation);
       if (action == 1)
@@ -644,21 +644,21 @@ extern bool NiBoundingVolume_FindTriIntersect(float, CollisionVolume *, const Ni
                           NiPoint3 &);
 extern int NiCollisionData_FindCollisionProcessing(CollisionData *, Intersect &, int, int);
 
-int NiCollisionUtils_TriToBndVolFindIntersect(float step, NiAVObject *first, NiAVObject *second,
-                  bool normals, Intersect &result, bool &hit) {
-  CollisionData *firstData = first->m_spCollisionObject;
-  CollisionData *secondData = second->m_spCollisionObject;
+int NiCollisionUtils_TriToBndVolFindIntersect(float step, NiAVObject *pkTBG, NiAVObject *pkOther,
+                  bool bCalcNormals, Intersect &kIntr, bool &bCollision) {
+  CollisionData *firstData = pkTBG->m_spCollisionObject;
+  CollisionData *secondData = pkOther->m_spCollisionObject;
   CollisionData *mesh;
   CollisionData *solid;
-  NiTransform world;
+  NiTransform kTrans;
   if (firstData->mode > 1) {
     mesh = secondData;
     solid = firstData;
-    world.set(first->m_kWorld);
+    kTrans.set(pkTBG->m_kWorld);
   } else {
     mesh = firstData;
     solid = secondData;
-    world.set(second->m_kWorld);
+    kTrans.set(pkOther->m_kWorld);
   }
   if (!solid->modelVolume)
     return 0;
@@ -666,21 +666,21 @@ int NiCollisionUtils_TriToBndVolFindIntersect(float step, NiAVObject *first, NiA
     NiCollisionData_CreateWorldVertices(mesh);
   NiCollisionData_UpdateWorldVertices(mesh);
   CollisionVolume *volume = solid->worldVolume;
-  volume->methods->update(volume, solid->modelVolume, world);
+  volume->methods->update(volume, solid->modelVolume, kTrans);
   int count = mesh->triangleCount;
   for (unsigned short index = 0; index < count; ++index) {
-    TriangleView triangle;
-    if (NiCollisionData_GetWorldTriangle(mesh, index, triangle.a, triangle.b, triangle.c) &&
-        NiBoundingVolume_FindTriIntersect(step, volume, solid->velocity, triangle.a, triangle.b,
-                      triangle.c, mesh->velocity, result.fTime, result.point,
-                      normals, result.normalA, result.normalB)) {
+    TriangleView apkVerts;
+    if (NiCollisionData_GetWorldTriangle(mesh, index, apkVerts.a, apkVerts.b, apkVerts.c) &&
+        NiBoundingVolume_FindTriIntersect(step, volume, solid->velocity, apkVerts.a, apkVerts.b,
+                      apkVerts.c, mesh->velocity, kIntr.fTime, kIntr.point,
+                      bCalcNormals, kIntr.normalA, kIntr.normalB)) {
       if (mesh == firstData)
-        result.triangleA = &triangle;
+        kIntr.triangleA = &apkVerts;
       else
-        result.appkTri2 = &triangle;
-      hit = true;
+        kIntr.appkTri2 = &apkVerts;
+      bCollision = true;
       int action =
-          NiCollisionData_FindCollisionProcessing(mesh, result, mesh->propagation, solid->propagation);
+          NiCollisionData_FindCollisionProcessing(mesh, kIntr, mesh->propagation, solid->propagation);
       if (action == 1)
         return 1;
       if (action == 2)
@@ -730,18 +730,18 @@ namespace NiCollisionUtils {
 }
 
 // src: PC_PDB_2019 0x141be1f50
-bool NiCollisionUtils::FindBoundIntersect(NiAVObject* object, const NiPoint3& origin,
-                                          const NiPoint3& direction)
+bool NiCollisionUtils::FindBoundIntersect(NiAVObject* pkObj, const NiPoint3& kOrigin,
+                                          const NiPoint3& kDir)
 {
-    const NiBound& bound = object->GetWorldBound();
-    const NiPoint3 offset = origin - bound.m_kCenter;
+    const NiBound& bound = pkObj->GetWorldBound();
+    const NiPoint3 offset = kOrigin - bound.m_kCenter;
     const float distance = offset.SqrLength() - bound.m_fRadius * bound.m_fRadius;
     if (!(distance > 0.0f))
         return true;
 
-    const float projection = direction.Dot(offset);
+    const float projection = kDir.Dot(offset);
     if (projection >= 0.0f)
         return false;
-    return projection * projection >= direction.SqrLength() * distance;
+    return projection * projection >= kDir.SqrLength() * distance;
 }
 }   // namespace ns_NiCollisionUtils_FindBoundIntersect

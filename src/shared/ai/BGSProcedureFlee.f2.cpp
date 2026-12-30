@@ -339,13 +339,13 @@ struct BGSProcedureFleeExecState {
   bool bUseDynamicGoalLocation;
   NiPoint3 &BGSProcedureFleeExecState_CalculateFleePointExterior(NiPoint3 &, Reference *, Reference *, bool);
 };
-NiPoint3 &BGSProcedureFleeExecState::BGSProcedureFleeExecState_CalculateFleePointExterior(NiPoint3 &result, Reference *origin,
-                                       Reference *other, bool search) {
+NiPoint3 &BGSProcedureFleeExecState::BGSProcedureFleeExecState_CalculateFleePointExterior(NiPoint3 &result, Reference *apActor,
+                                       Reference *aptarget, bool abusedoor) {
   if (bUseDynamicGoalLocation) {
-    pcombatActor_BGSProcedureFlee = other;
-    if (search && origin->TESObjectREFR_GetRefPersists())
-      TESDataHandler_EnumReferencesCloseToPoint_TESObjectCELL(BSTSingletonSDMBase_pinstanceS_TESDataHandler, origin->cell, origin->position, 4000.0f,
-                    origin->position, 4000.0f, BGSProcedureFleeExecState_EvaluateReferenceforTeleportDoor, origin);
+    pcombatActor_BGSProcedureFlee = aptarget;
+    if (abusedoor && apActor->TESObjectREFR_GetRefPersists())
+      TESDataHandler_EnumReferencesCloseToPoint_TESObjectCELL(BSTSingletonSDMBase_pinstanceS_TESDataHandler, apActor->cell, apActor->position, 4000.0f,
+                    apActor->position, 4000.0f, BGSProcedureFleeExecState_EvaluateReferenceforTeleportDoor, apActor);
     pcombatActor_BGSProcedureFlee = 0;
     if (spstaticTeleportDoor_BGSProcedureFlee) {
       unsigned id;
@@ -360,26 +360,26 @@ NiPoint3 &BGSProcedureFleeExecState::BGSProcedureFleeExecState_CalculateFleePoin
         spstaticTeleportDoor_BGSProcedureFlee = 0;
         ref->handle.release();
       }
-    } else if (other) {
+    } else if (aptarget) {
       float weight = fFleeDistanceExterior_uValue_str;
-      NiPoint3 direction = origin->position - other->position;
+      NiPoint3 direction = apActor->position - aptarget->position;
       direction.unitize();
-      result = direction * weight + origin->position;
-      NiPoint3 probe = result;
-      void *cell = origin->cell;
+      result = direction * weight + apActor->position;
+      NiPoint3 fleepoint = result;
+      void *cell = apActor->cell;
       void *manager = BSTSingletonSDMBase_pinstanceS_Pathing;
-      void *world = origin->TESObjectREFR_GetWorldSpace();
-      Pathing_FindPointOnNavMesh(manager, world, cell, probe, 200.0f, result);
-      if (probe == result) {
+      void *world = apActor->TESObjectREFR_GetWorldSpace();
+      Pathing_FindPointOnNavMesh(manager, world, cell, fleepoint, 200.0f, result);
+      if (fleepoint == result) {
         float weight = fFleeDistanceExterior_uValue_str;
-        NiPoint3 reverse = other->position - origin->position;
+        NiPoint3 reverse = aptarget->position - apActor->position;
         reverse.unitize();
-        void *cell = origin->cell;
-        result = reverse * weight + origin->position;
+        void *cell = apActor->cell;
+        result = reverse * weight + apActor->position;
         void *manager = BSTSingletonSDMBase_pinstanceS_Pathing;
-        probe = result;
-        void *world = origin->TESObjectREFR_GetWorldSpace();
-        Pathing_FindPointOnNavMesh(manager, world, cell, probe, 200.0f, result);
+        fleepoint = result;
+        void *world = apActor->TESObjectREFR_GetWorldSpace();
+        Pathing_FindPointOnNavMesh(manager, world, cell, fleepoint, 200.0f, result);
       }
     }
   } else {

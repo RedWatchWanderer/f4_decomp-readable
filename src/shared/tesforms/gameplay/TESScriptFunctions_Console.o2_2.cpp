@@ -1318,9 +1318,9 @@ extern "C" void std_basic_istream_sentry_dtor(std_basic_istream_Sentry_base_dtor
 namespace ns_BSStaticStringT_1024_operator_assign {
 void BSStringT_char_1024_FixedLengthMemoryManagementPol_Set(void*, void*, int);
 
-void* BSStaticStringT_1024_operator_assign(void* apArg1, void* apArg2)
+void* BSStaticStringT_1024_operator_assign(void* apArg1, void* apString)
 {
-    BSStringT_char_1024_FixedLengthMemoryManagementPol_Set(apArg1, apArg2, 0);
+    BSStringT_char_1024_FixedLengthMemoryManagementPol_Set(apArg1, apString, 0);
     return apArg1;
 }
 }   // namespace ns_BSStaticStringT_1024_operator_assign
@@ -1380,9 +1380,9 @@ public:
 
 // Points at other's object: takes its reference, then drops the old one, destroying and freeing it when it was
 // the last.
-SharedBlockPtr& SharedBlockPtr::BSTSmartPointer_operator_assign_BSScript_PropertyGroupInfo_TESScriptFunctions_Console(const SharedBlockPtr& other)
+SharedBlockPtr& SharedBlockPtr::BSTSmartPointer_operator_assign_BSScript_PropertyGroupInfo_TESScriptFunctions_Console(const SharedBlockPtr& aRhs)
 {
-    SharedBlock* incoming = other.object;
+    SharedBlock* incoming = aRhs.object;
     SharedBlock* old = object;
     if (incoming != old) {
         if (incoming) {
@@ -1411,10 +1411,10 @@ struct Object
 
 void SettingHandlerMap_SettingUpdated(Object* self, uint32_t value) throw();
 
-Object* SettingT_INIPrefSettingCollection_operator_assign_int(Object* self, uint32_t value)
+Object* SettingT_INIPrefSettingCollection_operator_assign_int(Object* self, uint32_t aiValue)
 {
-    self->value = value;
-    SettingHandlerMap_SettingUpdated(self, value);
+    self->value = aiValue;
+    SettingHandlerMap_SettingUpdated(self, aiValue);
     return self;
 }
 }   // namespace ns_SettingT_INIPrefSettingCollection_operator_assign_int
@@ -1428,9 +1428,9 @@ struct FloatHolder {
 
 void SettingHandlerMap_SettingUpdated(FloatHolder* self);
 
-FloatHolder* SettingT_INIPrefSettingCollection_operator_assign_float(FloatHolder* self, float value)
+FloatHolder* SettingT_INIPrefSettingCollection_operator_assign_float(FloatHolder* self, float afValue)
 {
-    self->value = value;
+    self->value = afValue;
     SettingHandlerMap_SettingUpdated(self);
     return self;
 }
@@ -1446,9 +1446,9 @@ struct FlaggedObject {
 };
 void SettingHandlerMap_SettingUpdated(FloatHolder*);
 
-FlaggedObject* SettingT_INIPrefSettingCollection_operator_assign_bool(FlaggedObject* self, bool value)
+FlaggedObject* SettingT_INIPrefSettingCollection_operator_assign_bool(FlaggedObject* self, bool abValue)
 {
-    self->flag = (uint8_t)value;
+    self->flag = (uint8_t)abValue;
     SettingHandlerMap_SettingUpdated((FloatHolder*)self);
     return self;
 }
@@ -2072,12 +2072,12 @@ struct CountingVisitor
 extern ObjectRegistry* pPlayer_2;
 bool Actor_AddSpell(ObjectRegistry* registry, SpellItem* object);
 
-uint32_t AddSpellFunctor_operator_call(CountingVisitor* visitor, SpellItem* object)
+uint32_t AddSpellFunctor_operator_call(CountingVisitor* visitor, SpellItem* apForm)
 {
-    uint32_t kind = object->dispatch->GetKind()(object);
+    uint32_t kind = apForm->dispatch->GetKind()(apForm);
     if ((kind & ~3u) == 0 && kind != 1)
     {
-        if (Actor_AddSpell(pPlayer_2, object))
+        if (Actor_AddSpell(pPlayer_2, apForm))
         {
             ++visitor->count;
         }
@@ -2311,14 +2311,14 @@ extern Console* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 const char* BSstristr_BGSModelMaterialSwap(const char* name, const char* filter);
 void ConsoleLog_PrintLine(Console* console, const char* format, ...);
 
-uint32_t ShowGlobalHelp_operator_call(const SettingFilter* filter, Setting* setting)
+uint32_t ShowGlobalHelp_operator_call(const SettingFilter* filter, Setting* apForm)
 {
     const char* nameFilter = filter->name;
-    if (nameFilter && BSstristr_BGSModelMaterialSwap(setting->dispatch->GetName(setting), nameFilter))
+    if (nameFilter && BSstristr_BGSModelMaterialSwap(apForm->dispatch->GetName(apForm), nameFilter))
     {
         Console* console = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-        const double value = setting->value;
-        const char* name = setting->dispatch->GetName(setting);
+        const double value = apForm->value;
+        const char* name = apForm->dispatch->GetName(apForm);
         ConsoleLog_PrintLine(console, "%s = %0.2f", name, value);
     }
     return 1;
@@ -2488,10 +2488,10 @@ inline uint32_t BufferedLength(const BufferedString* string)
 // src: reasoned name (appends to a buffered string; the real name is not known yet).
 // Appends text: grows the string when the result does not fit (cutting it to the new capacity), copies the text in
 // (with an overlap-safe move when the text lies inside the string) and caches the new length. Returns the string.
-BufferedString* BSStringT_char_512_FixedLengthMemoryManagementPol_operator_add_assign(BufferedString* string, const char* text)
+BufferedString* BSStringT_char_512_FixedLengthMemoryManagementPol_operator_add_assign(BufferedString* string, const char* apString)
 {
-    if (text) {
-        size_t count = strlen(text);
+    if (apString) {
+        size_t count = strlen(apString);
         size_t total = BufferedLength(string) + count;
         size_t capacity = string->capacity;
         if (total >= capacity) {
@@ -2506,15 +2506,15 @@ BufferedString* BSStringT_char_512_FixedLengthMemoryManagementPol_operator_add_a
             char* end = string->text + length;
             const size_t room = capacity - length;
             const size_t copied = room < count ? room : count;
-            if (text + count > end && string->text + copied > text) {
-                memmove_s(end, copied, text, count);
+            if (apString + count > end && string->text + copied > apString) {
+                memmove_s(end, copied, apString, count);
             } else {
-                memcpy_s(end, copied, text, count);
+                memcpy_s(end, copied, apString, count);
             }
             string->text[total] = 0;
             string->length = static_cast<uint16_t>(total <= 0xFFFF ? total : 0xFFFF);
         } else {
-            BSStringT_char_512_FixedLengthMemoryManagementPol_Set(string, text, 0);
+            BSStringT_char_512_FixedLengthMemoryManagementPol_Set(string, apString, 0);
         }
     }
     return string;
@@ -2543,10 +2543,10 @@ inline uint32_t BufferedLength1024(const BufferedString1024* string)
 // src: reasoned name (appends to a 1024-byte buffered string; the real name is not known yet).
 // Appends text: grows the string when the result does not fit (cutting it to the new capacity), copies the text in
 // (with an overlap-safe move when the text lies inside the string) and caches the new length. Returns the string.
-BufferedString1024* BSStringT_char_1024_FixedLengthMemoryManagementPol_operator_add_assign(BufferedString1024* string, const char* text)
+BufferedString1024* BSStringT_char_1024_FixedLengthMemoryManagementPol_operator_add_assign(BufferedString1024* string, const char* apString)
 {
-    if (text) {
-        size_t count = strlen(text);
+    if (apString) {
+        size_t count = strlen(apString);
         size_t total = BufferedLength1024(string) + count;
         size_t capacity = string->capacity;
         if (total >= capacity) {
@@ -2561,15 +2561,15 @@ BufferedString1024* BSStringT_char_1024_FixedLengthMemoryManagementPol_operator_
             char* end = string->text + length;
             const size_t room = capacity - length;
             const size_t copied = room < count ? room : count;
-            if (text + count > end && string->text + copied > text) {
-                memmove_s(end, copied, text, count);
+            if (apString + count > end && string->text + copied > apString) {
+                memmove_s(end, copied, apString, count);
             } else {
-                memcpy_s(end, copied, text, count);
+                memcpy_s(end, copied, apString, count);
             }
             string->text[total] = 0;
             string->length = static_cast<uint16_t>(total <= 0xFFFF ? total : 0xFFFF);
         } else {
-            BSStringT_char_1024_FixedLengthMemoryManagementPol_Set(string, text, 0);
+            BSStringT_char_1024_FixedLengthMemoryManagementPol_Set(string, apString, 0);
         }
     }
     return string;
@@ -4207,7 +4207,7 @@ struct Elem2_8
 	unsigned __int64 u0;
 };
 
-unsigned int BSTArray_BSTriShape_BSScrapArrayAllocator_Add(Object* apThis, Arg1* apArg1)
+unsigned int BSTArray_BSTriShape_BSScrapArrayAllocator_Add(Object* apThis, Arg1* amValue)
 {
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kLocalm18(&apThis->k0);
@@ -4215,7 +4215,7 @@ unsigned int BSTArray_BSTriShape_BSScrapArrayAllocator_Add(Object* apThis, Arg1*
 	Elem2_8* v1 = (Elem2_8*)&((Elem2_8*)apThis->k0.data)[(unsigned __int64)((unsigned int)r0)];
 	if (v1)
 	{
-	v1->u0 = apArg1->u0;
+	v1->u0 = amValue->u0;
 	}
 	return r0;
 }
@@ -4240,14 +4240,14 @@ struct ScrapPointerArray : BSScrapArrayAllocator, BSTArrayBase
 };
 
 // Appends one element and hands back its index, or -1 when the array could not grow.
-uint32_t BSTArray_ForceReloadLoadingTask_BSScrapArrayAllocator_Add(ScrapPointerArray* array, void* const& value)
+uint32_t BSTArray_ForceReloadLoadingTask_BSScrapArrayAllocator_Add(ScrapPointerArray* array, void* const& aValue)
 {
     const uint32_t available = array->capacity;
     ScrapAllocatorFunctor allocator(array);
-    const uint32_t index = array->AddUninitialized(allocator, available, sizeof(value));
+    const uint32_t index = array->AddUninitialized(allocator, available, sizeof(aValue));
     if (index != uint32_t(-1))
     {
-        new (array->elements + index) void*(value);
+        new (array->elements + index) void*(aValue);
     }
     return index;
 }
@@ -4272,12 +4272,12 @@ struct BSPointerHandleActorBSUntypedPointerHandle215ArrayScrap : BSScrapArrayAll
 };
 
 // Moves item to the end of the array (growing the block when needed); returns its index.
-uint32_t BSPointerHandleActorBSUntypedPointerHandle215ArrayScrap::Add(BSPointerHandleActorBSUntypedPointerHandle215&& item)
+uint32_t BSPointerHandleActorBSUntypedPointerHandle215ArrayScrap::Add(BSPointerHandleActorBSUntypedPointerHandle215&& amValue)
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
     uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSPointerHandleActorBSUntypedPointerHandle215));
-    new (&static_cast<BSPointerHandleActorBSUntypedPointerHandle215*>(data)[index]) BSPointerHandleActorBSUntypedPointerHandle215(item);
+    new (&static_cast<BSPointerHandleActorBSUntypedPointerHandle215*>(data)[index]) BSPointerHandleActorBSUntypedPointerHandle215(amValue);
     return index;
 }
 }   // namespace ns_BSTArray_Add_BSPointerHandle_Actor_BSUntypedPointerHandle_TESScriptFunctions_Console
@@ -4301,13 +4301,13 @@ struct BSPointerHandleActorBSUntypedPointerHandle215ArrayScrap : BSScrapArrayAll
 };
 
 // Adds a copy of item at the end; returns its index, or -1 when the block could not grow.
-uint32_t BSPointerHandleActorBSUntypedPointerHandle215ArrayScrap::Add(const BSPointerHandleActorBSUntypedPointerHandle215& item)
+uint32_t BSPointerHandleActorBSUntypedPointerHandle215ArrayScrap::Add(const BSPointerHandleActorBSUntypedPointerHandle215& aValue)
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
     uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSPointerHandleActorBSUntypedPointerHandle215));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSPointerHandleActorBSUntypedPointerHandle215*>(data)[index]) BSPointerHandleActorBSUntypedPointerHandle215(item);
+        new (&static_cast<BSPointerHandleActorBSUntypedPointerHandle215*>(data)[index]) BSPointerHandleActorBSUntypedPointerHandle215(aValue);
     }
     return index;
 }
@@ -4365,7 +4365,7 @@ struct ObjectArray : BSScrapArrayAllocator
     uint32_t BSTArray_Add_BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_Actor_HandleManager(const ObjectPointer& source);
 };
 
-uint32_t ObjectArray::BSTArray_Add_BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_Actor_HandleManager(const ObjectPointer& source)
+uint32_t ObjectArray::BSTArray_Add_BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_Actor_HandleManager(const ObjectPointer& aValue)
 {
     ScrapAllocatorFunctor allocator = { &BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable, this };
     uint32_t index = BSTArrayBase_AddUninitialized(&size, &allocator, capacity, sizeof(ObjectPointer));
@@ -4373,7 +4373,7 @@ uint32_t ObjectArray::BSTArray_Add_BSPointerHandleSmartPointer_BSPointerHandleMa
     {
         ObjectPointer* slot = entries + index;
         if (slot)
-            new (slot) ObjectPointer(source);
+            new (slot) ObjectPointer(aValue);
     }
     return index;
 }
@@ -4413,12 +4413,12 @@ struct OwnedPointerSmallArray : BSTSmallArrayHeapAllocator<0x200>, BSTArrayBase 
 };
 
 // Appends an item, taking its object over, and returns the new item's index.
-uint32_t OwnedPointerSmallArray::BSTArray_Add_unique_ptr_TESScriptFunctions_Console(OwnedPointer& item)
+uint32_t OwnedPointerSmallArray::BSTArray_Add_unique_ptr_TESScriptFunctions_Console(OwnedPointer& amValue)
 {
     uint32_t currentCapacity = capacity & 0x7FFFFFFF;
     BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<0x200> > functor(this);
     uint32_t index = AddUninitialized(functor, currentCapacity, sizeof(OwnedPointer));
-    new (GetData() + index) OwnedPointer(item);
+    new (GetData() + index) OwnedPointer(amValue);
     return index;
 }
 }   // namespace ns_BSTArray_Add_unique_ptr_TESScriptFunctions_Console
@@ -4449,7 +4449,7 @@ struct Obj {
     uint8_t m_o18[1];
 };
 
-uint32_t BSTArray_BSScript_Variable_BSScrapArrayAllocator_Add(Obj* self, void* src) {
+uint32_t BSTArray_BSScript_Variable_BSScrapArrayAllocator_Add(Obj* self, void* aValue) {
     Functor functor;
     functor.vftable = &BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
     functor.allocator = self;
@@ -4461,7 +4461,7 @@ uint32_t BSTArray_BSScript_Variable_BSScrapArrayAllocator_Add(Obj* self, void* s
             elem->m_o0 = 0;
             *(uint32_t*)&elem->m_o0 = 0;
             elem->m_o8 = 0;
-            BSScript_Variable_Assign(elem, src);
+            BSScript_Variable_Assign(elem, aValue);
         }
     }
     return idx;
@@ -4620,13 +4620,13 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
-void* BSTScatterTableHeapAllocator_Allocate_BSFixedString_BSTSetKeyValuePolicy(ArrayAllocator*, uint32_t count)
+void* BSTScatterTableHeapAllocator_Allocate_BSFixedString_BSTSetKeyValuePolicy(ArrayAllocator*, uint32_t auiCount)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     const size_t elementSize = 16;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
+    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BSFixedString_BSTSetKeyValuePolicy
 
@@ -4645,10 +4645,10 @@ public:
     void BSTArray_BSTriShape_BSScrapArrayAllocator_Clear(bool enable);
 };
 
-void NiCamera::BSTArray_BSTriShape_BSScrapArrayAllocator_Clear(bool enable)
+void NiCamera::BSTArray_BSTriShape_BSScrapArrayAllocator_Clear(bool abFreeMemory)
 {
     if (unk08) {
-        if (enable) {
+        if (abFreeMemory) {
             BSScrapArrayAllocator_Deallocate(this);
         }
         *((uint32_t*)this + 6) = 0;
@@ -4671,10 +4671,10 @@ public:
     void BSTArray_ForceReloadLoadingTask_BSScrapArrayAllocator_Clear(bool enable);
 };
 
-void NiCamera::BSTArray_ForceReloadLoadingTask_BSScrapArrayAllocator_Clear(bool enable)
+void NiCamera::BSTArray_ForceReloadLoadingTask_BSScrapArrayAllocator_Clear(bool abFreeMemory)
 {
     if (unk08) {
-        if (enable) {
+        if (abFreeMemory) {
             BSScrapArrayAllocator_Deallocate(this);
         }
         *((uint32_t*)this + 6) = 0;
@@ -4697,10 +4697,10 @@ public:
     void BSTArray_Clear_BSTTuple_float(bool enable);
 };
 
-void NiCamera::BSTArray_Clear_BSTTuple_float(bool enable)
+void NiCamera::BSTArray_Clear_BSTTuple_float(bool abFreeMemory)
 {
     if (unk08) {
-        if (enable) {
+        if (abFreeMemory) {
             BSScrapArrayAllocator_Deallocate(this);
         }
         *((uint32_t*)this + 6) = 0;
@@ -4730,7 +4730,7 @@ struct ItemContainer {
 
 void BSScrapArrayAllocator_Deallocate(ItemContainer* container);
 
-void BSTArray_Clear_BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_Actor(ItemContainer* container, bool releaseContainer) {
+void BSTArray_Clear_BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_Actor(ItemContainer* container, bool abFreeMemory) {
     if (container->items != nullptr) {
         if (container->count != 0) {
             ContainedItem** item = container->items;
@@ -4745,7 +4745,7 @@ void BSTArray_Clear_BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_
                 }
             }
         }
-        if (releaseContainer) {
+        if (abFreeMemory) {
             BSScrapArrayAllocator_Deallocate(container);
         }
         container->count = 0;
@@ -4771,7 +4771,7 @@ extern void MemoryManager_Deallocate(unsigned char* heap, void* block, void* fla
 extern unsigned char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
-void BSTArray_Clear_TESScriptFunctions_Console(ElementArray* self, bool freeMemory)
+void BSTArray_Clear_TESScriptFunctions_Console(ElementArray* self, bool abFreeMemory)
 {
     RefCountedElement** items = static_cast<RefCountedElement**>(self->data);
     if (items != nullptr) {
@@ -4792,7 +4792,7 @@ void BSTArray_Clear_TESScriptFunctions_Console(ElementArray* self, bool freeMemo
                 ++items;
             } while (--i != 0);
         }
-        if (freeMemory) {
+        if (abFreeMemory) {
             self->Deallocate();
         }
         self->size = 0;
@@ -4815,7 +4815,7 @@ struct Arr {
     uint32_t unk14;
     uint32_t size;
 };
-void BSTArray_BSScript_Variable_BSScrapArrayAllocator_Clear(Arr* arr, bool freeMem) {
+void BSTArray_BSScript_Variable_BSScrapArrayAllocator_Clear(Arr* arr, bool abFreeMemory) {
     Elem* p = arr->data;
     if (p) {
         uint32_t n = arr->size;
@@ -4827,7 +4827,7 @@ void BSTArray_BSScript_Variable_BSScrapArrayAllocator_Clear(Arr* arr, bool freeM
                 --cnt;
             } while (cnt);
         }
-        if (freeMem) {
+        if (abFreeMemory) {
             BSScrapArrayAllocator_Deallocate(arr);
         }
         arr->size = 0;
@@ -4888,24 +4888,24 @@ struct ChunkQueue {
 
 // Destroys remaining items and clears or frees backing queue pages.
 // src: reasoned name
-void ChunkQueue::Clear(bool freePages) {
+void ChunkQueue::Clear(bool abFreeMemory) {
     while (count != 0) {
         curItem->~Item();
         Page* cur = head;
         ++curItem;
         if (curItem >= &cur->items[32]) {
-            PopFrontPage(cur, cur->next, freePages);
+            PopFrontPage(cur, cur->next, abFreeMemory);
         }
         --count;
     }
     while (head != NULL) {
-        PopFrontPage(head, head->next, freePages);
+        PopFrontPage(head, head->next, abFreeMemory);
     }
     tail = NULL;
     headPtr = NULL;
     curItem = NULL;
     tailNext = &head;
-    if (freePages) {
+    if (abFreeMemory) {
         while (freeList != NULL) {
             Page* next = freeList->next;
             BSTObjectArenaScrapAlloc_Deallocate(this, freeList);
@@ -4928,13 +4928,13 @@ struct Cls {
     int32_t f38;
 };
 
-extern "C" void BSTObjectArena_ClearFront_BSInputEnableManager(Cls* self, uint8_t flag)
+extern "C" void BSTObjectArena_ClearFront_BSInputEnableManager(Cls* self, uint8_t abFreeMemory)
 {
     BSFixedString_dtor(static_cast<uint8_t*>(self->f30) + 8);
     uint8_t* end = static_cast<uint8_t*>(self->f08) + 0x300;
     self->f30 = static_cast<uint8_t*>(self->f30) + 0x18;
     if (self->f30 >= end) {
-        BSTObjectArena_RemoveHeadPage_BSInputEnableManager(self, flag);
+        BSTObjectArena_RemoveHeadPage_BSInputEnableManager(self, abFreeMemory);
     }
     --self->f38;
 }
@@ -4957,10 +4957,10 @@ struct BSFixedStringArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
 };
 
 // Default-constructs count items from start, in place (placement new: the address is tested for null first).
-void BSFixedStringArrayScrap::ConstructDefaultItems(uint32_t start, uint32_t count)
+void BSFixedStringArrayScrap::ConstructDefaultItems(uint32_t aiStartIndex, uint32_t aiCount)
 {
-    BSFixedString* item = &static_cast<BSFixedString*>(data)[start];
-    for (uint32_t i = 0; i < count; i++) {
+    BSFixedString* item = &static_cast<BSFixedString*>(data)[aiStartIndex];
+    for (uint32_t i = 0; i < aiCount; i++) {
         if (item) {
             item->BSFixedString_ctor();
         }
@@ -4981,13 +4981,13 @@ struct Object {
 };
 
 // Initialises the object when it is present.  src: reasoned name
-void BSTScatterTableKernel_ConstructEntry_BSFixedString_BSTSetKeyValuePolicy(Object* self, void* pField08, const void* pName)
+void BSTScatterTableKernel_ConstructEntry_BSFixedString_BSTSetKeyValuePolicy(Object* apEntry, void* apNext, const void* aKey)
 {
-    if (self == NULL)
+    if (apEntry == NULL)
         return;
 
-    BSFixedString_ctor_2(self->m_kField00, pName);
-    self->m_pField08 = pField08;
+    BSFixedString_ctor_2(apEntry->m_kField00, aKey);
+    apEntry->m_pField08 = apNext;
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_BSFixedString_BSTSetKeyValuePolicy
 
@@ -5131,14 +5131,14 @@ struct TaggedValue {
 };
 
 // A kind-5 value whose data is flag when the current mode is 5, else 0.
-TaggedValue BSScript_TypeTraits_bool_CreateVarFromValue(bool flag) {
+TaggedValue BSScript_TypeTraits_bool_CreateVarFromValue(bool akValue) {
     ValueTag tag;
     tag.kind = 5;
     TaggedValue result;
     result.tag = tag;
     result.data = 0;
     if (BSScript_TypeInfo_GetRawType() == 5) {
-        result.data = flag != false;
+        result.data = akValue != false;
     }
     return result;
 }
@@ -5154,12 +5154,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_NiObjectNET(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_NiObjectNET(void*, void* apBlock)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_NiObjectNET
 
@@ -5173,12 +5173,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_BSFixedString_BSTSetKeyValuePolicy(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_BSFixedString_BSTSetKeyValuePolicy(void*, void* apBlock)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSFixedString_BSTSetKeyValuePolicy
 
@@ -5195,23 +5195,23 @@ struct Cls {
     RefCounted* unk20;
 };
 
-extern "C" void BSResource_REntryCache_Destroy_NiTexture(void* self, Cls* obj)
+extern "C" void BSResource_REntryCache_Destroy_NiTexture(void* self, Cls* apEntry)
 {
-    if (obj == nullptr) {
+    if (apEntry == nullptr) {
         return;
     }
-    RefCounted* rc = obj->unk20;
+    RefCounted* rc = apEntry->unk20;
     if (rc != nullptr) {
         if (_InterlockedDecrement(&rc->refCount) == 0) {
             void** vtbl = *reinterpret_cast<void***>(rc);
             reinterpret_cast<void(*)(void*)>(vtbl[1])(rc);
         }
     }
-    BSResource_EntryBase_dtor(obj);
+    BSResource_EntryBase_dtor(apEntry);
     if (MemoryManager_Instance_uiinitFence != 2U) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, obj, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apEntry, false);
 }
 }   // namespace ns_BSResource_REntryCache_Destroy_NiTexture
 
@@ -5337,9 +5337,9 @@ struct Container {
     void BSTArray_DestructItems_BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_Actor(uint32_t startIdx, uint32_t count);
 };
 
-void Container::BSTArray_DestructItems_BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_Actor(uint32_t startIdx, uint32_t count) {
-    Elem** p = items + startIdx;
-    for (uint32_t i = 0; i < count; ++i) {
+void Container::BSTArray_DestructItems_BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_Actor(uint32_t aiStartIndex, uint32_t aiCount) {
+    Elem** p = items + aiStartIndex;
+    for (uint32_t i = 0; i < aiCount; ++i) {
         Elem* obj = p[i];
         if (obj) {
             NiRef* r = &obj->ref;
@@ -5410,10 +5410,10 @@ struct SharedDataArray {
 };
 
 // Ends count elements starting at an index, dropping their references.
-void SharedDataArray::BSTArray_DestructItems_PropertyGroupInfo(uint32_t index, uint32_t count)
+void SharedDataArray::BSTArray_DestructItems_PropertyGroupInfo(uint32_t aiStartIndex, uint32_t aiCount)
 {
-    SharedDataPointer* item = &data[index];
-    for (uint32_t i = 0; i < count; ++i) {
+    SharedDataPointer* item = &data[aiStartIndex];
+    for (uint32_t i = 0; i < aiCount; ++i) {
         item->~SharedDataPointer();
         ++item;
     }
@@ -5437,10 +5437,10 @@ struct BSScript_VariableArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
 };
 
 // Runs the destructor of count items from start (the block stays).
-void BSScript_VariableArrayScrap::DestructItems(uint32_t start, uint32_t count)
+void BSScript_VariableArrayScrap::DestructItems(uint32_t aiStartIndex, uint32_t aiCount)
 {
-    BSScript_Variable* item = &static_cast<BSScript_Variable*>(data)[start];
-    for (uint32_t i = 0; i < count; i++) {
+    BSScript_Variable* item = &static_cast<BSScript_Variable*>(data)[aiStartIndex];
+    for (uint32_t i = 0; i < aiCount; i++) {
         item->BSScript_Variable_Cleanup();
         ++item;
     }
@@ -5624,19 +5624,19 @@ static inline void applyFlushResult(uint32_t* state, uint32_t* length, uint32_t 
     *length = 0;
 }
 
-uint64_t OutputInfoStream::DoWrite(const uint8_t* data, uint64_t count)
+uint64_t OutputInfoStream::DoWrite(const uint8_t* apvBuffer, uint64_t auiBytes)
 {
     uint64_t index = 0;
     uint8_t* dest = buffer + uiPos;
 
-    while (count != 0) {
-        --count;
+    while (auiBytes != 0) {
+        --auiBytes;
         if (uiPos == 0x200) {
             uint64_t out = 0;
             uint32_t result = BSSystemFile_DoWrite(&File_uiFlags, buffer, 0x200, &out);
             applyFlushResult(&File_uiFlags, &uiPos, result);
         }
-        *dest++ = data[index];
+        *dest++ = apvBuffer[index];
         ++index;
         ++uiPos;
     }
@@ -5689,9 +5689,9 @@ extern "C" void BSResource_EntryDBBase_FlushReleaseQueue_BSTextureDB(void* self)
 namespace ns_BSResource_EntryDB_BSTextureDB_DBTraits_FlushReleases_bool {
 extern "C" void BSResource_EntryBucketQueue_Process_lambda_f0b46634(void* self, void* ptr);
 
-extern "C" void BSResource_EntryDB_BSTextureDB_DBTraits_FlushReleases_bool(void* self, uint8_t flag)
+extern "C" void BSResource_EntryDB_BSTextureDB_DBTraits_FlushReleases_bool(void* self, uint8_t abFullQueue)
 {
-    if (flag) {
+    if (abFullQueue) {
         uint8_t* base = reinterpret_cast<uint8_t*>(self) + 0x100;
         uint8_t* p = base + 0x22600;
         uint64_t count = 0x40;
@@ -5727,11 +5727,11 @@ struct Variable {
     uint64_t unk08;
 };
 
-extern "C" void BSScript_Variable_FromBool(Variable* self, bool flag)
+extern "C" void BSScript_Variable_FromBool(Variable* self, bool abValue)
 {
     int result = BSScript_TypeInfo_GetRawType(self);
     if (result == 5) {
-        self->unk08 = (flag != 0) ? 1 : 0;
+        self->unk08 = (abValue != 0) ? 1 : 0;
     }
 }
 }   // namespace ns_BSScript_Variable_FromBool
@@ -5750,10 +5750,10 @@ struct Variable
     uint64_t VarType; // 0x08
 };
 
-void Variable::BSScript_Variable_FromFloat(float v)
+void Variable::BSScript_Variable_FromFloat(float afValue)
 {
     if (BSScript_TypeInfo_GetRawType(this) == 4)
-        VarType = *(uint32_t*)&v;
+        VarType = *(uint32_t*)&afValue;
 }
 }   // namespace ns_BSScript_Variable_FromFloat
 
@@ -5761,10 +5761,10 @@ void Variable::BSScript_Variable_FromFloat(float v)
 namespace ns_BSScript_Variable_FromInt {
 int BSScript_TypeInfo_GetRawType(void*);
 
-void BSScript_Variable_FromInt(void* apArg1, uint32_t aValue)
+void BSScript_Variable_FromInt(void* apArg1, uint32_t aiValue)
 {
     if (BSScript_TypeInfo_GetRawType(apArg1) == 3) {
-        *(uint64_t*)((uint8_t*)apArg1 + 8) = aValue;
+        *(uint64_t*)((uint8_t*)apArg1 + 8) = aiValue;
     }
 }
 }   // namespace ns_BSScript_Variable_FromInt
@@ -5784,12 +5784,12 @@ struct HandleData
     TargetData* target;
 };
 
-void BSTHashMapBase_GetAt_TESForm_BSTScatterTableHeapAllocator(void* object, HandleData* handle, void* source, void** result)
+void BSTHashMapBase_GetAt_TESForm_BSTScatterTableHeapAllocator(void* object, HandleData* aWhere, void* aKey, void** aValue)
 {
-    if (handle->target != NULL)
+    if (aWhere->target != NULL)
     {
-        BSFixedString_operator_assign(source, handle->target);
-        *result = handle->target->unknown008;
+        BSFixedString_operator_assign(aKey, aWhere->target);
+        *aValue = aWhere->target->unknown008;
     }
 }
 }   // namespace ns_BSTHashMapBase_GetAt_TESForm_BSTScatterTableHeapAllocator
@@ -5809,12 +5809,12 @@ struct HandleData
     TargetData* target;
 };
 
-void BSTScatterTableBase_GetAtImpl_TESForm_ConstIterator(void* object, HandleData* handle, void* source, void** result)
+void BSTScatterTableBase_GetAtImpl_TESForm_ConstIterator(void* object, HandleData* aWhere, void* aKey, void** aValue)
 {
-    if (handle->target != NULL)
+    if (aWhere->target != NULL)
     {
-        BSFixedString_operator_assign(source, handle->target);
-        *result = handle->target->unknown008;
+        BSFixedString_operator_assign(aKey, aWhere->target);
+        *aValue = aWhere->target->unknown008;
     }
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_TESForm_ConstIterator
@@ -6003,14 +6003,14 @@ struct Node {
     void* field10;
 };
 
-Node* BSTScatterTableKernel_GetOccupied_QuestTargetArray(Node* cur, Node* end)
+Node* BSTScatterTableKernel_GetOccupied_QuestTargetArray(Node* apStart, Node* apEnd)
 {
     auto keepGoing = [](Node* c, Node* e) {
         return c < e && c->field10 == nullptr;
     };
-    while (keepGoing(cur, end))
-        cur = (Node*)((char*)cur + 0x18);
-    return cur;
+    while (keepGoing(apStart, apEnd))
+        apStart = (Node*)((char*)apStart + 0x18);
+    return apStart;
 }
 }   // namespace ns_BSTScatterTableKernel_GetOccupied_QuestTargetArray
 
@@ -6024,14 +6024,14 @@ struct Node {
     void* field10;
 };
 
-Node* BSTScatterTableKernel_GetOccupied_BSFixedString_TESForm(Node* cur, Node* end)
+Node* BSTScatterTableKernel_GetOccupied_BSFixedString_TESForm(Node* apStart, Node* apEnd)
 {
     auto keepGoing = [](Node* c, Node* e) {
         return c < e && c->field10 == nullptr;
     };
-    while (keepGoing(cur, end))
-        cur = (Node*)((char*)cur + 0x18);
-    return cur;
+    while (keepGoing(apStart, apEnd))
+        apStart = (Node*)((char*)apStart + 0x18);
+    return apStart;
 }
 }   // namespace ns_BSTScatterTableKernel_GetOccupied_BSFixedString_TESForm
 
@@ -6045,14 +6045,14 @@ struct Node {
     void* field10;
 };
 
-Node* BSTScatterTableKernel_GetOccupied_BSFaceGenModelMap(Node* cur, Node* end)
+Node* BSTScatterTableKernel_GetOccupied_BSFaceGenModelMap(Node* apStart, Node* apEnd)
 {
     auto keepGoing = [](Node* c, Node* e) {
         return c < e && c->field10 == nullptr;
     };
-    while (keepGoing(cur, end))
-        cur = (Node*)((char*)cur + 0x18);
-    return cur;
+    while (keepGoing(apStart, apEnd))
+        apStart = (Node*)((char*)apStart + 0x18);
+    return apStart;
 }
 }   // namespace ns_BSTScatterTableKernel_GetOccupied_BSFaceGenModelMap
 
@@ -6066,14 +6066,14 @@ struct Node {
     void* field10;
 };
 
-Node* BSTScatterTableKernel_GetOccupied_uint64_BSFixedString(Node* cur, Node* end)
+Node* BSTScatterTableKernel_GetOccupied_uint64_BSFixedString(Node* apStart, Node* apEnd)
 {
     auto keepGoing = [](Node* c, Node* e) {
         return c < e && c->field10 == nullptr;
     };
-    while (keepGoing(cur, end))
-        cur = (Node*)((char*)cur + 0x18);
-    return cur;
+    while (keepGoing(apStart, apEnd))
+        apStart = (Node*)((char*)apStart + 0x18);
+    return apStart;
 }
 }   // namespace ns_BSTScatterTableKernel_GetOccupied_uint64_BSFixedString
 
@@ -6130,9 +6130,9 @@ struct TESQuestTarget {
     void* TESQuestTarget_GetRefData(uint32_t a_index);
 };
 
-void* TESQuestTarget::TESQuestTarget_GetRefData(uint32_t a_index)
+void* TESQuestTarget::TESQuestTarget_GetRefData(uint32_t auiIndex)
 {
-    return a_index < TargetA_iSize ? TargetA_pBuffer[a_index] : 0;
+    return auiIndex < TargetA_iSize ? TargetA_pBuffer[auiIndex] : 0;
 }
 }   // namespace ns_TESQuestTarget_GetRefData
 
@@ -6267,10 +6267,10 @@ struct ScrapPointerArray {
 };
 
 // Reserve room for `capacity` pointers.
-bool ScrapPointerArray::BSTArray_BSTriShape_BSScrapArrayAllocator_InitialReserve(uint32_t capacity)
+bool ScrapPointerArray::BSTArray_BSTriShape_BSScrapArrayAllocator_InitialReserve(uint32_t aiReserveSize)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    return BSTArrayBase_InitialReserve(&base, functor, capacity, sizeof(void*));
+    return BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, sizeof(void*));
 }
 }   // namespace ns_BSTArray_BSTriShape_BSScrapArrayAllocator_InitialReserve
 
@@ -6279,10 +6279,10 @@ namespace ns_BSTArray_ForceReloadLoadingTask_BSScrapArrayAllocator_InitialReserv
 extern const char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 void BSTArrayBase_InitialReserve(void* storage, const DispatchView* view, uint32_t index, uint32_t width);
 
-void BSTArray_ForceReloadLoadingTask_BSScrapArrayAllocator_InitialReserve(void* self, uint32_t index)
+void BSTArray_ForceReloadLoadingTask_BSScrapArrayAllocator_InitialReserve(void* self, uint32_t aiReserveSize)
 {
     DispatchView view = { BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable, self };
-    BSTArrayBase_InitialReserve(static_cast<unsigned char*>(self) + 0x18, &view, index, 8);
+    BSTArrayBase_InitialReserve(static_cast<unsigned char*>(self) + 0x18, &view, aiReserveSize, 8);
 }
 }   // namespace ns_BSTArray_ForceReloadLoadingTask_BSScrapArrayAllocator_InitialReserve
 
@@ -6300,10 +6300,10 @@ struct ScrapPointerArray {
 };
 
 // Reserve room for `capacity` pointers.
-bool ScrapPointerArray::BSTArray_InitialReserve_BSTTuple_float_BSPointerHandle(uint32_t capacity)
+bool ScrapPointerArray::BSTArray_InitialReserve_BSTTuple_float_BSPointerHandle(uint32_t aiReserveSize)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    return BSTArrayBase_InitialReserve(&base, functor, capacity, sizeof(void*));
+    return BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, sizeof(void*));
 }
 }   // namespace ns_BSTArray_InitialReserve_BSTTuple_float_BSPointerHandle
 
@@ -6321,10 +6321,10 @@ struct Array {
 void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
 
 // Reserves room for the count, growing through the allocator.
-void Array::BSTArray_InitialReserve_BSPointerHandle_Actor(uint32_t count)
+void Array::BSTArray_InitialReserve_BSPointerHandle_Actor(uint32_t aiReserveSize)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, count, 4);
+    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 4);
 }
 }   // namespace ns_BSTArray_InitialReserve_BSPointerHandle_Actor
 
@@ -6333,10 +6333,10 @@ namespace ns_BSTArray_InitialReserve_BSPointerHandleSmartPointer {
 extern const char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 void BSTArrayBase_InitialReserve(void* storage, const DispatchView* view, uint32_t index, uint32_t width);
 
-void BSTArray_InitialReserve_BSPointerHandleSmartPointer(void* self, uint32_t index)
+void BSTArray_InitialReserve_BSPointerHandleSmartPointer(void* self, uint32_t aiReserveSize)
 {
     DispatchView view = { BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable, self };
-    BSTArrayBase_InitialReserve(static_cast<unsigned char*>(self) + 0x18, &view, index, 8);
+    BSTArrayBase_InitialReserve(static_cast<unsigned char*>(self) + 0x18, &view, aiReserveSize, 8);
 }
 }   // namespace ns_BSTArray_InitialReserve_BSPointerHandleSmartPointer
 
@@ -6345,10 +6345,10 @@ namespace ns_BSTArray_BSScript_Variable_BSScrapArrayAllocator_InitialReserve {
 extern const char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 void BSTArrayBase_InitialReserve(void* storage, const DispatchView* view, uint32_t index, uint32_t width);
 
-void BSTArray_BSScript_Variable_BSScrapArrayAllocator_InitialReserve(void* self, uint32_t index)
+void BSTArray_BSScript_Variable_BSScrapArrayAllocator_InitialReserve(void* self, uint32_t aiReserveSize)
 {
     DispatchView view = { BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable, self };
-    BSTArrayBase_InitialReserve(static_cast<unsigned char*>(self) + 0x18, &view, index, 0x10);
+    BSTArrayBase_InitialReserve(static_cast<unsigned char*>(self) + 0x18, &view, aiReserveSize, 0x10);
 }
 }   // namespace ns_BSTArray_BSScript_Variable_BSScrapArrayAllocator_InitialReserve
 
@@ -6465,11 +6465,11 @@ struct Cls {
     char buf[0x104];
 };
 
-extern "C" void SettingCollection_Setting_Open_char(Cls* self, const char* src, uint8_t flag)
+extern "C" void SettingCollection_Setting_Open_char(Cls* self, const char* apFileName, uint8_t abWrite)
 {
-    if (src != nullptr) {
-        if (src != self->buf) {
-            strcpy_s(self->buf, 0x104, src);
+    if (apFileName != nullptr) {
+        if (apFileName != self->buf) {
+            strcpy_s(self->buf, 0x104, apFileName);
         }
     } else {
         self->buf[0] = 0;
@@ -6477,7 +6477,7 @@ extern "C" void SettingCollection_Setting_Open_char(Cls* self, const char* src, 
     void** vt = *reinterpret_cast<void***>(self);
     typedef void (*Fn)(Cls*, uint8_t);
     Fn fn = reinterpret_cast<Fn>(vt[5]);
-    fn(self, flag);
+    fn(self, abWrite);
 }
 }   // namespace ns_SettingCollection_Setting_Open_char
 
@@ -8079,14 +8079,14 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* storage, bool aligned);
 
 // src: reasoned name from destroying and freeing the resource after its last reference.
-void ReleaseReferencedResourceStorage(PropertyGroupInfo* resource)
+void ReleaseReferencedResourceStorage(PropertyGroupInfo* apPtr)
 {
-    if (resource && _InterlockedDecrement(&resource->referenceCount) == 0) {
-        BSScript_PropertyGroupInfo_dtor(resource);
+    if (apPtr && _InterlockedDecrement(&apPtr->referenceCount) == 0) {
+        BSScript_PropertyGroupInfo_dtor(apPtr);
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, resource, false);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apPtr, false);
     }
 }
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_BSScript_PropertyGroupInfo_Release
@@ -8306,14 +8306,14 @@ struct ListNode
     void BSSimpleList_TESQuestStageItem_RemoveAll(void (*a_func)(ListNode*, void*), void* a_context);
 };
 
-void ListNode::BSSimpleList_TESQuestStageItem_RemoveAll(void (*a_func)(ListNode*, void*), void* a_context)
+void ListNode::BSSimpleList_TESQuestStageItem_RemoveAll(void (*apDeallocateFn)(ListNode*, void*), void* apArg)
 {
     while (next) {
         ListNode* node = next;
         ListNode* following = node->next;
         node->next = 0;
-        if (a_func) {
-            a_func(next, a_context);
+        if (apDeallocateFn) {
+            apDeallocateFn(next, apArg);
         } else if (ListNode* doomed = next) {
             doomed->BSSimpleList_TESQuestStageItem_RemoveAll(0, 0);
             if (MemoryManager_Instance_uiinitFence != 2) {
@@ -8418,7 +8418,7 @@ struct Object
 
 void BSTObjectArenaScrapAlloc_Deallocate(Object* object, Node* node);
 
-void BSTObjectArena_RemoveHeadPage_BSInputEnableManager(Object* object, bool removeNow)
+void BSTObjectArena_RemoveHeadPage_BSInputEnableManager(Object* object, bool abFreeMemory)
 {
     Node* node = object->head;
     Node* next = node->unknown300;
@@ -8433,7 +8433,7 @@ void BSTObjectArena_RemoveHeadPage_BSInputEnableManager(Object* object, bool rem
     {
         object->unknown030 = next;
     }
-    if (removeNow)
+    if (abFreeMemory)
     {
         BSTObjectArenaScrapAlloc_Deallocate(object, node);
         object->head = next;
@@ -8587,10 +8587,10 @@ struct OutputInfoStream
 
 // Seeks and keeps the high flag bit.
 // src: reasoned name
-void OutputInfoStream::Seek(int64_t aOffset)
+void OutputInfoStream::Seek(int64_t aiNumBytes)
 {
-    int64_t newPosition;
-    int result = BSSystemFile_DoSeek(&File_uiFlags, aOffset, 1, &newPosition);
+    int64_t ulscratch;
+    int result = BSSystemFile_DoSeek(&File_uiFlags, aiNumBytes, 1, &ulscratch);
     File_uiFlags = (File_uiFlags & 0x80000000) | result;
 }
 }   // namespace ns_OutputInfoStream_Seek
@@ -8759,11 +8759,11 @@ struct BSScript_VariableArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
 };
 
 // Grows or shrinks the block to room for newSize items.
-void BSScript_VariableArrayScrap::SetAllocSize(uint32_t newSize)
+void BSScript_VariableArrayScrap::SetAllocSize(uint32_t aiAllocSize)
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    BSTArrayBase_SetAllocSize(*this, allocator, currentCapacity, newSize, 16  /* sizeof(BSScript::Variable) */);
+    BSTArrayBase_SetAllocSize(*this, allocator, currentCapacity, aiAllocSize, 16  /* sizeof(BSScript::Variable) */);
 }
 }   // namespace ns_BSTArray_BSScript_Variable_BSScrapArrayAllocator_SetAllocSize
 
@@ -8803,12 +8803,12 @@ inline SetEntry* GetFreeEntry(SetTable* table, SetEntry* entries)
 }
 
 // Inserts a copy of value at its hash slot; a slot held by another chain's entry is moved to a free slot first.
-bool BSTScatterTableKernel_SetAt_BSFixedString_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(SetTable* table, SetEntry* entries, uint32_t hash, const SetEntry* value)
+bool BSTScatterTableKernel_SetAt_BSFixedString_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(SetTable* table, SetEntry* entries, uint32_t auiHashValue, const SetEntry* apEntry)
 {
     if (entries) {
-    SetEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
+    SetEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
     if (!bucket->next) {
-        memcpy_s(bucket, sizeof(*bucket), value, sizeof(*value));
+        memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
         bucket->next = table->chainEnd;
         --table->freeCount;
         return true;
@@ -8818,7 +8818,7 @@ bool BSTScatterTableKernel_SetAt_BSFixedString_BSTSetKeyValuePolicy_BSTScatterTa
     BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
     SetEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
     if (bucket == home) {
-        memcpy_s(freeEntry, sizeof(*freeEntry), value, sizeof(*value));
+        memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
         freeEntry->next = bucket->next;
         bucket->next = freeEntry;
     } else {
@@ -8827,7 +8827,7 @@ bool BSTScatterTableKernel_SetAt_BSFixedString_BSTSetKeyValuePolicy_BSTScatterTa
         }
         memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
         home->next = freeEntry;
-        memcpy_s(bucket, sizeof(*bucket), value, sizeof(*value));
+        memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
         bucket->next = table->chainEnd;
     }
     return true;
@@ -8842,13 +8842,13 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSFixedString_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_BSFixedString_BSTSetKeyValuePolicy(HashMap* map);
 
-void BSTScatterTableBase_SetAtImpl_BSFixedString_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(HashMap* map, void** key, void** value)
+void BSTScatterTableBase_SetAtImpl_BSFixedString_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(HashMap* map, void** aKey, void** aValue)
 {
     bool result;
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_BSFixedString_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(map, map->entries, keyHash, key, value, &result))
+    while (!BSTScatterTableKernel_SetAt_BSFixedString_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(map, map->entries, keyHash, aKey, aValue, &result))
         BSTScatterTableBase_Rehash_BSFixedString_BSTSetKeyValuePolicy(map);
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator
@@ -8908,10 +8908,10 @@ public:
     uint32_t size;                  // 0x18
 };
 
-bool BSScript_VariableArrayScrap::BSTArray_BSScript_Variable_BSScrapArrayAllocator_SetSize(uint32_t newSize)
+bool BSScript_VariableArrayScrap::BSTArray_BSScript_Variable_BSScrapArrayAllocator_SetSize(uint32_t aiNewSize)
 {
     bool ok = true;
-    if (newSize == 0)
+    if (aiNewSize == 0)
     {
         if (data)
         {
@@ -8932,30 +8932,30 @@ bool BSScript_VariableArrayScrap::BSTArray_BSScript_Variable_BSScrapArrayAllocat
     else
     {
         uint32_t cur = size;
-        if (newSize == cur)
+        if (aiNewSize == cur)
         {
             ok = true;
         }
-        else if (newSize > capacity)
+        else if (aiNewSize > capacity)
         {
             if (capacity == 0)
-                ok = BSScrapArrayAllocator_Allocate(this, newSize, sizeof(BSScript::Variable));
+                ok = BSScrapArrayAllocator_Allocate(this, aiNewSize, sizeof(BSScript::Variable));
             else
-                ok = BSScrapArrayAllocator_Reallocate(this, newSize, cur, 0, 0, sizeof(BSScript::Variable));
+                ok = BSScrapArrayAllocator_Reallocate(this, aiNewSize, cur, 0, 0, sizeof(BSScript::Variable));
             if (ok)
-                ConstructItems(size, newSize - size);
+                ConstructItems(size, aiNewSize - size);
         }
-        else if (newSize < cur)
+        else if (aiNewSize < cur)
         {
-            DestructItems(newSize, cur - newSize);
+            DestructItems(aiNewSize, cur - aiNewSize);
         }
         else
         {
-            ConstructItems(cur, newSize - cur);
+            ConstructItems(cur, aiNewSize - cur);
         }
     }
     if (ok)
-        size = newSize;
+        size = aiNewSize;
     return ok;
 }
 }   // namespace ns_BSTArray_BSScript_Variable_BSScrapArrayAllocator_SetSize
@@ -8972,16 +8972,16 @@ struct NiAVObject
 
 extern NiAVObject* Console_spNonRefPick3D;
 
-void Console_SetTargetNonRef3D(NiAVObject* object)
+void Console_SetTargetNonRef3D(NiAVObject* ap3D)
 {
     NiAVObject* previous = Console_spNonRefPick3D;
-    if (previous == object)
+    if (previous == ap3D)
         return;
 
-    if (object != 0)
-        _InterlockedIncrement(&object->m_uiRefCount);
+    if (ap3D != 0)
+        _InterlockedIncrement(&ap3D->m_uiRefCount);
 
-    Console_spNonRefPick3D = object;
+    Console_spNonRefPick3D = ap3D;
 
     if (previous != 0 && _InterlockedDecrement(&previous->m_uiRefCount) == 0)
         previous->Release();
@@ -9012,7 +9012,7 @@ struct BSFaceGenManager {
     void SetUseEmotions(bool v);
 };
 
-void BSFaceGenManager::SetUseEmotions(bool v) { bEmotions = v; }
+void BSFaceGenManager::SetUseEmotions(bool abUseEmotions) { bEmotions = abUseEmotions; }
 }   // namespace ns_BSFaceGenManager_SetUseEmotions
 
 // @f4 0x140551620
@@ -9023,7 +9023,7 @@ struct BSFaceGenManager {
     void SetUseProceduralEyeBlinking(bool v);
 };
 
-void BSFaceGenManager::SetUseProceduralEyeBlinking(bool v) { bUseProceduralEyeBlinking = v; }
+void BSFaceGenManager::SetUseProceduralEyeBlinking(bool abUse) { bUseProceduralEyeBlinking = abUse; }
 }   // namespace ns_BSFaceGenManager_SetUseProceduralEyeBlinking
 
 // @f4 0x140551630
@@ -9074,9 +9074,9 @@ struct BSTreeManager
     void SetWindDirection(const unsigned __int64* source);
 };
 
-void BSTreeManager::SetWindDirection(const unsigned __int64* source)
+void BSTreeManager::SetWindDirection(const unsigned __int64* arWindDir)
 {
-    kWindDir = *source;
+    kWindDir = *arWindDir;
 }
 }   // namespace ns_BSTreeManager_SetWindDirection
 
@@ -9088,7 +9088,7 @@ struct ShadowSceneNode {
     void SetWireframe(bool v);
 };
 
-void ShadowSceneNode::SetWireframe(bool v) { bWireframe = v; }
+void ShadowSceneNode::SetWireframe(bool abTF) { bWireframe = abTF; }
 }   // namespace ns_ShadowSceneNode_SetWireframe
 
 // @f4 0x140551690
@@ -9110,12 +9110,12 @@ struct PointerArray {
     void** data;
 };
 
-void BSTArray_Swap_BSPointerHandle(PointerArray* array, uint32_t firstIndex, uint32_t secondIndex)
+void BSTArray_Swap_BSPointerHandle(PointerArray* array, uint32_t aiIndex1, uint32_t aiIndex2)
 {
     void** items = array->data;
 
-    void** firstSlot = &items[firstIndex];
-    void** secondSlot = &items[secondIndex];
+    void** firstSlot = &items[aiIndex1];
+    void** secondSlot = &items[aiIndex2];
 
     void* firstValue = *firstSlot;
     void* secondValue = *secondSlot;
@@ -9132,12 +9132,12 @@ struct PointerArray {
     void** data;
 };
 
-void BSTArray_BSFixedString_BSScrapArrayAllocator_Swap(PointerArray* array, uint32_t firstIndex, uint32_t secondIndex)
+void BSTArray_BSFixedString_BSScrapArrayAllocator_Swap(PointerArray* array, uint32_t aiIndex1, uint32_t aiIndex2)
 {
     void** items = array->data;
 
-    void** firstSlot = &items[firstIndex];
-    void** secondSlot = &items[secondIndex];
+    void** firstSlot = &items[aiIndex1];
+    void** secondSlot = &items[aiIndex2];
 
     void* firstValue = *firstSlot;
     void* secondValue = *secondSlot;

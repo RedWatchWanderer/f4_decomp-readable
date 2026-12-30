@@ -49,10 +49,10 @@ namespace ns_BeamProjectile_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool BeamProjectile_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
+bool BeamProjectile_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_BeamProjectile_lambda_3917b636_operator_call
@@ -64,10 +64,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BeamProjectile_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool BeamProjectile_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -183,10 +183,10 @@ public:
 };
 
 // src: reasoned name. Hides the given 3D model by app-culling it.
-void BeamProjectile::CullModel(NiAVObject* model)
+void BeamProjectile::CullModel(NiAVObject* ap3D)
 {
-    if (model)
-        model->SetAppCulled(true);
+    if (ap3D)
+        ap3D->SetAppCulled(true);
 }
 }   // namespace ns_BeamProjectile_PostLoad3D
 
@@ -435,11 +435,11 @@ extern "C" unsigned char Projectile_IsValidImpact(void*, int, void*, int);
 extern "C" int Projectile_AddImpact(void*, ImpactCreation*);
 extern "C" void Projectile_CheckExplosion(void*, float);
 
-unsigned int BeamProjectile_AddImpact(BeamProjectile* apArg1, ImpactCreation* apArg2)
+unsigned int BeamProjectile_AddImpact(BeamProjectile* apArg1, ImpactCreation* arCData)
 {
     StackObj20 tmp;
-    auto t1 = apArg2->CollisionFilter;
-    unsigned char result = Projectile_IsValidImpact(apArg2->pCollidee, t1, apArg1, apArg2->CollisionBodyId);
+    auto t1 = arCData->CollisionFilter;
+    unsigned char result = Projectile_IsValidImpact(arCData->pCollidee, t1, apArg1, arCData->CollisionBodyId);
     if (result != 0)
     {
         Object2* result2 = Projectile_GetProjectileBase(apArg1);
@@ -465,17 +465,17 @@ unsigned int BeamProjectile_AddImpact(BeamProjectile* apArg1, ImpactCreation* ap
             apArg1->ImpactsA_iSize = 0;
             value10 = value9;
         }
-        float value11 = apArg2->ContactPoint_x;
-        float value12 = apArg2->ContactPoint_y;
+        float value11 = arCData->ContactPoint_x;
+        float value12 = arCData->ContactPoint_y;
         tmp.m0 = apArg1;
         tmp.m8 = value11;
-        float value13 = apArg2->ContactPoint_z;
+        float value13 = arCData->ContactPoint_z;
         tmp.mc = value12;
         tmp.m10 = value13;
         BSTEventSource_BeamProjectileImpactEvent_Notify(&apArg1->m278, &tmp);
-        int rv = Projectile_AddImpact(apArg1, apArg2);
+        int rv = Projectile_AddImpact(apArg1, arCData);
         unsigned int result5 = (unsigned int)rv;
-        if (rv != -1 && apArg2->bBackface == 0)
+        if (rv != -1 && arCData->bBackface == 0)
         {
             Projectile_CheckExplosion(apArg1, 0.0f);
         }
@@ -575,9 +575,9 @@ bool BeamProjectile_ShouldUseDesiredTarget(BeamProjectile* projectile)
     if (!result && projectile->hDesiredTarget != BSUntypedPointerHandle_21_5_hNull) {
         BeamProjectileTracker* tracker = BSTSingletonSDMBase_pinstanceS_VATS;
         if (tracker->mode == 1 && (projectile == tracker->projectileA || projectile == tracker->projectileB)) {
-            BeamShooterPointer shooter;
-            BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(BeamRefHandle(projectile->hShooter), shooter);
-            result = shooter.object && shooter.object == TESObjectREFR_pPlayerRefr;
+            BeamShooterPointer spshooter;
+            BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(BeamRefHandle(projectile->hShooter), spshooter);
+            result = spshooter.object && spshooter.object == TESObjectREFR_pPlayerRefr;
         }
     }
     return result;
@@ -635,13 +635,13 @@ class NiAVObject;
 extern "C" float BeamProjectile_FindBeamLength(void* self);
 extern "C" void ScaleBeamUtil_ScaleYRotation(void* self, float value);
 
-extern "C" void BeamProjectile_ScaleBeam3D(BeamProjectile* self, NiAVObject* param)
+extern "C" void BeamProjectile_ScaleBeam3D(BeamProjectile* self, NiAVObject* ap3D)
 {
     float result = BeamProjectile_FindBeamLength(self);
-    if (result > 0.0f && param != nullptr) {
+    if (result > 0.0f && ap3D != nullptr) {
         float value = self->fRange;
         value /= result;
-        ScaleBeamUtil_ScaleYRotation(param, value);
+        ScaleBeamUtil_ScaleYRotation(ap3D, value);
     }
 }
 }   // namespace ns_BeamProjectile_ScaleBeam3D
@@ -940,10 +940,10 @@ namespace ns_BeamProjectile_lambda_f53c9304_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool BeamProjectile_lambda_f53c9304_operator_call(unsigned int* apValue, void** appObject)
+bool BeamProjectile_lambda_f53c9304_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_BeamProjectile_lambda_f53c9304_operator_call
@@ -953,10 +953,10 @@ namespace ns_BeamProjectile_lambda_7c6265b1_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool BeamProjectile_lambda_7c6265b1_operator_call(unsigned int* apValue, void** appObject)
+bool BeamProjectile_lambda_7c6265b1_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_BeamProjectile_lambda_7c6265b1_operator_call
@@ -967,9 +967,9 @@ namespace ns_BeamProjectile_lambda_6882efea_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool BeamProjectile_lambda_6882efea_operator_call(void*, void** handle)
+bool BeamProjectile_lambda_6882efea_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BeamProjectile_lambda_6882efea_operator_call
@@ -991,10 +991,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BeamProjectile_lambda_63f82da8_operator_call(void* context, ManagedObject* const& object)
+bool BeamProjectile_lambda_63f82da8_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1011,10 +1011,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BeamProjectile_lambda_63f82da8_helper_func_cdecl(ManagedObject* const& object)
+bool BeamProjectile_lambda_63f82da8_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1093,11 +1093,11 @@ struct BSTEventSinkBSProceduralGeomEventPtrArray : BSTArrayHeapAllocator, BSTArr
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray(BSTEventSinkBSProceduralGeomEventPtrArray& array, BSTEventSinkBSProceduralGeomEvent*& key)
+bool IsInArray(BSTEventSinkBSProceduralGeomEventPtrArray& arArray, BSTEventSinkBSProceduralGeomEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkBSProceduralGeomEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkBSProceduralGeomEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -1321,15 +1321,15 @@ int BSVisit_TraverseScenegraphNodes_RegisterProceduralGeomFunctor(Node* start, C
 struct Child {
 };
 
-int BSVisit_TraverseScenegraphNodes_RegisterProceduralGeomFunctor(Node* start, Context** ctx)
+int BSVisit_TraverseScenegraphNodes_RegisterProceduralGeomFunctor(Node* ap3D, Context** visitor)
 {
     int result = 0;
-    if (start) {
-        Node* root = start->GetRoot();
+    if (ap3D) {
+        Node* root = ap3D->GetRoot();
         if (root) {
             NodeTarget* target = (NodeTarget*)NiObjectNET_GetController(root, BSProceduralLightningController_ms_RTTI);
             if (target) {
-                Context* c = *ctx;
+                Context* c = *visitor;
                 BSTEventSource_BSProceduralGeomEvent_RegisterSink(target->slot, c ? c->state : 0);
             }
             uint16_t count = root->childCount;
@@ -1337,7 +1337,7 @@ int BSVisit_TraverseScenegraphNodes_RegisterProceduralGeomFunctor(Node* start, C
                 if (result == 1)
                     break;
                 if (root->children[i])
-                    result = BSVisit_TraverseScenegraphNodes_RegisterProceduralGeomFunctor((Node*)root->children[i], ctx);
+                    result = BSVisit_TraverseScenegraphNodes_RegisterProceduralGeomFunctor((Node*)root->children[i], visitor);
             }
         }
     }
@@ -1729,11 +1729,11 @@ struct Obj {
     Vtbl* vtable;
 };
 
-extern "C" uint32_t ScaleBeamUtil_UpdateGeometryBoundFunc_operator_call(float* self, Obj* obj)
+extern "C" uint32_t ScaleBeamUtil_UpdateGeometryBoundFunc_operator_call(float* self, Obj* apGeometry)
 {
-    void* result = obj->vtable->fn88(obj);
+    void* result = apGeometry->vtable->fn88(apGeometry);
     if (result == nullptr) {
-        ScaleBeamUtil_UpdateBound(obj, *self);
+        ScaleBeamUtil_UpdateBound(apGeometry, *self);
     }
     return 0;
 }
@@ -1899,12 +1899,12 @@ struct BSTEventSinkAnimationDataCleanupEventPtrArray : BSTArrayHeapAllocator, BS
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkAnimationDataCleanupEventPtrArray::BSTArray_BSTEventSink_BSProceduralGeomEvent_BSTArrayHeapAllocator_Add(BSTEventSinkAnimationDataCleanupEvent* const& item)
+uint32_t BSTEventSinkAnimationDataCleanupEventPtrArray::BSTArray_BSTEventSink_BSProceduralGeomEvent_BSTArrayHeapAllocator_Add(BSTEventSinkAnimationDataCleanupEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkAnimationDataCleanupEvent*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkAnimationDataCleanupEvent**>(data)[index]) BSTEventSinkAnimationDataCleanupEvent*(item);
+        new (&static_cast<BSTEventSinkAnimationDataCleanupEvent**>(data)[index]) BSTEventSinkAnimationDataCleanupEvent*(aValue);
     }
     return index;
 }
@@ -1938,10 +1938,10 @@ struct BSTEventSinkBeamProjectileImpactEventPtrArray : BSTArrayHeapAllocator, BS
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkBeamProjectileImpactEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkBeamProjectileImpactEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -1959,9 +1959,9 @@ struct BSTEventSinkBSProceduralGeomEventPtrArray : BSTArrayHeapAllocator, BSTArr
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkBSProceduralGeomEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkBSProceduralGeomEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkBSProceduralGeomEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkBSProceduralGeomEvent*));
 }
 }   // namespace ns_BSTArray_MoveItems_BSProceduralGeomEvent
 
@@ -2075,7 +2075,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_BeamProjectileImpactEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_BeamProjectileImpactEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -2089,7 +2089,7 @@ void Unknown::BSTEventSource_BeamProjectileImpactEvent_Notify(const UnknownEvent
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -2183,24 +2183,24 @@ public:
     void RegisterSink(BSTEventSink* sink);
 };
 
-void BSTEventSource::RegisterSink(BSTEventSink* sink) {
-    if (!sink) {
+void BSTEventSource::RegisterSink(BSTEventSink* pSink) {
+    if (!pSink) {
         return;
     }
 
     LockSpinLock(lock);
 
     if (notifying > 0) {
-        if (pendingRegisters.Find(sink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingRegisters.Push(sink);
+        if (pendingRegisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pendingRegisters.Push(pSink);
         }
     } else {
-        if (sinks.Find(sink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            sinks.Push(sink);
+        if (sinks.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            sinks.Push(pSink);
         }
     }
 
-    uint32_t unregIdx = pendingUnregisters.Find(sink);
+    uint32_t unregIdx = pendingUnregisters.Find(pSink);
     if (unregIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
         pendingUnregisters.RemoveFast(unregIdx);
     }
@@ -2211,18 +2211,18 @@ void BSTEventSource::RegisterSink(BSTEventSink* sink) {
 
 // @f4 0x140fa7320
 namespace ns_BSTArray_RemoveFast_BSProceduralGeomEvent {
-void BSTArray_RemoveFast_BSProceduralGeomEvent(void* storage, uint32_t first, uint32_t count)
+void BSTArray_RemoveFast_BSProceduralGeomEvent(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
         BSTArrayBase elements;
     };
     ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
+    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
+    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
+    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
                               moved, 8);
-    array->elements.size -= count;
+    array->elements.size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_RemoveFast_BSProceduralGeomEvent
 
@@ -2248,9 +2248,9 @@ struct ObjectLists {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 void BSTArray_RemoveFast_BSProceduralGeomEvent(ListedObjectArray* array, uint32_t index, uint32_t count);
 
-void BSTEventSource_BSProceduralGeomEvent_UnregisterSink(ObjectLists* lists, ListedObject* object)
+void BSTEventSource_BSProceduralGeomEvent_UnregisterSink(ObjectLists* lists, ListedObject* pSink)
 {
-    if (!object) {
+    if (!pSink) {
         return;
     }
     BSSpinLock_Lock(&lists->lock, NULL);
@@ -2259,7 +2259,7 @@ void BSTEventSource_BSProceduralGeomEvent_UnregisterSink(ObjectLists* lists, Lis
     if (lists->deferring > 0) {
         ListedObjectArray& deferred = lists->deferredObjects;
         for (uint32_t i = 0; i < deferred.base.size && index == 0xFFFFFFFF; ++i) {
-            if (static_cast<ListedObject**>(deferred.allocator.data)[i] == object) {
+            if (static_cast<ListedObject**>(deferred.allocator.data)[i] == pSink) {
                 index = i;
             }
         }
@@ -2269,14 +2269,14 @@ void BSTEventSource_BSProceduralGeomEvent_UnregisterSink(ObjectLists* lists, Lis
             if (slot != 0xFFFFFFFF) {
                 ListedObject** entry = &static_cast<ListedObject**>(deferred.allocator.data)[slot];
                 if (entry) {
-                    *entry = object;
+                    *entry = pSink;
                 }
             }
         }
     } else {
         ListedObjectArray& active = lists->activeObjects;
         for (uint32_t i = 0; i < active.base.size && index == 0xFFFFFFFF; ++i) {
-            if (static_cast<ListedObject**>(active.allocator.data)[i] == object) {
+            if (static_cast<ListedObject**>(active.allocator.data)[i] == pSink) {
                 index = i;
             }
         }
@@ -2288,7 +2288,7 @@ void BSTEventSource_BSProceduralGeomEvent_UnregisterSink(ObjectLists* lists, Lis
     ListedObjectArray& pending = lists->pendingObjects;
     uint32_t pendingIndex = 0xFFFFFFFF;
     for (int j = 0; static_cast<uint32_t>(j) < pending.base.size && pendingIndex == 0xFFFFFFFF; ++j) {
-        if (static_cast<ListedObject**>(pending.allocator.data)[j] == object) {
+        if (static_cast<ListedObject**>(pending.allocator.data)[j] == pSink) {
             pendingIndex = j;
         }
     }

@@ -1988,30 +1988,30 @@ class PipboyMapData {
 };
 
 // src: PC_PDB_2019 0x140c25cf0
-void PipboyMapData::PopulateDoors(PipboyArray& markers) {
+void PipboyMapData::PopulateDoors(PipboyArray& arDoorMarkers) {
     {
         BSAutoCriticalSection guard(&lock);
-        markers.Clear();
+        arDoorMarkers.Clear();
         doorMarkerIDs.Clear();
         doorRefIDs.Clear();
     }
 
-    DoorList doors;
+    DoorList doorList;
     TES* world = tes_2;
     if (TESObjectCELL* interior = world->interiorCell) {
-        interior->BuildLocalMapDoorList(doors);
+        interior->BuildLocalMapDoorList(doorList);
     } else if (GridCellArray* grid = world->gridCells) {
         for (unsigned int x = 0; x < grid->GetLength(); ++x) {
             for (unsigned int y = 0; y < grid->GetLength(); ++y) {
                 TESObjectCELL* cell = grid->Get(x, y)->cell;
                 if (cell && cell->IsAttached())
-                    cell->BuildLocalMapDoorList(doors);
+                    cell->BuildLocalMapDoorList(doorList);
             }
         }
     }
 
-    for (DoorList::Iterator door = doors.begin(); door != doors.end(); ++door)
-        AddDoorMarker((*door)->GetHandle(), markers);
+    for (DoorList::Iterator door = doorList.begin(); door != doorList.end(); ++door)
+        AddDoorMarker((*door)->GetHandle(), arDoorMarkers);
 }
 }   // namespace ns_PipboyMapData_PopulateDoors
 
@@ -4245,12 +4245,12 @@ private:
 };
 
 // src: PC_PDB_2019 0x140c278f0
-NiPoint3 PipboyMapData::GetPositionFromRef(BSPointerHandle<TESObjectREFR> ahRef, MapMarker::MARKER_SCOPE aeScope)
+NiPoint3 PipboyMapData::GetPositionFromRef(BSPointerHandle<TESObjectREFR> aObjectRefr, MapMarker::MARKER_SCOPE aeScope)
 {
-    NiPointer<TESObjectREFR> spRef;
-    BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(ahRef, spRef);
-    NiPoint3 kPosition = spRef->QLocation();
-    TESWorldSpace* pWorldSpace = spRef->GetWorldspace();
+    NiPointer<TESObjectREFR> spObjectRefr;
+    BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(aObjectRefr, spObjectRefr);
+    NiPoint3 kPosition = spObjectRefr->QLocation();
+    TESWorldSpace* pWorldSpace = spObjectRefr->GetWorldspace();
     if (pWorldSpace && (aeScope == MapMarker::MARKER_SCOPE_WORLD || !(pWorldSpace->QFlags() & 0x40)))
         pWorldSpace->AdjustMapMarkerCoord(kPosition, false);
     return kPosition;
@@ -4610,7 +4610,7 @@ extern MemoryManager MemoryManager_Instance_cbuffer;extern int MemoryManager_Ins
 struct PipboyObject;
 struct Object_PipboyPrimitiveThrottledValue_float_ctor{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;Object_PipboyPrimitiveThrottledValue_float_ctor(void*,float,PipboyObject*,void*);};
 struct PipboyObject{void PipboyObject_AddMember(void*,Object_PipboyPrimitiveThrottledValue_float_ctor*);Object_PipboyPrimitiveThrottledValue_float_ctor* PipboyObject_CreateMember_float_PipboyThrottleManager(void*,const float&,void*,void*);};
-Object_PipboyPrimitiveThrottledValue_float_ctor* PipboyObject::PipboyObject_CreateMember_float_PipboyThrottleManager(void* context,const float& value,void* argument,void* extra){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer,&MemoryManager_Instance_uiinitFence);void* memory=MemoryManager_Instance_cbuffer.Allocate(sizeof(Object_PipboyPrimitiveThrottledValue_float_ctor),0,false);Object_PipboyPrimitiveThrottledValue_float_ctor* object=memory?new(memory)Object_PipboyPrimitiveThrottledValue_float_ctor(argument,value,this,extra):0;PipboyObject_AddMember(context,object);return object;}
+Object_PipboyPrimitiveThrottledValue_float_ctor* PipboyObject::PipboyObject_CreateMember_float_PipboyThrottleManager(void* arName,const float& aValue,void* arThrottleManager,void* arThrottleSettings){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer,&MemoryManager_Instance_uiinitFence);void* memory=MemoryManager_Instance_cbuffer.Allocate(sizeof(Object_PipboyPrimitiveThrottledValue_float_ctor),0,false);Object_PipboyPrimitiveThrottledValue_float_ctor* object=memory?new(memory)Object_PipboyPrimitiveThrottledValue_float_ctor(arThrottleManager,aValue,this,arThrottleSettings):0;PipboyObject_AddMember(arName,object);return object;}
 }   // namespace ns_PipboyObject_CreateMember_float_PipboyThrottleManager
 
 // @f4 0x140c2bf30

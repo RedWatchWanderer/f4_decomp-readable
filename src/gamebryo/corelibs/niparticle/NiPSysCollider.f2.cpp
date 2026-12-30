@@ -22,14 +22,14 @@ struct NiPSysCollider
 
 bool NiObject_IsEqual(NiPSysCollider* self, NiPSysCollider* other);
 
-bool NiPSysCollider_IsEqual(NiPSysCollider* self, NiPSysCollider* other)
+bool NiPSysCollider_IsEqual(NiPSysCollider* self, NiPSysCollider* pkObject)
 {
-	return NiObject_IsEqual(self, other) && self->m_fBounce == other->m_fBounce
-		&& self->m_bSpawnOnCollide == other->m_bSpawnOnCollide
-		&& self->m_bDieOnCollide == other->m_bDieOnCollide
-		&& !(self->m_pkSpawnModifier && !other->m_pkSpawnModifier || !self->m_pkSpawnModifier && other->m_pkSpawnModifier) && (!self->m_pkSpawnModifier || !other->m_pkSpawnModifier || self->m_pkSpawnModifier->IsEqual(other->m_pkSpawnModifier))
-		&& !(self->m_pkManager && !other->m_pkManager || !self->m_pkManager && other->m_pkManager)
-		&& !(self->m_spNext_m_pObject && !other->m_spNext_m_pObject || !self->m_spNext_m_pObject && other->m_spNext_m_pObject) && (!self->m_spNext_m_pObject || !other->m_spNext_m_pObject || self->m_spNext_m_pObject->IsEqual(other->m_spNext_m_pObject));
+	return NiObject_IsEqual(self, pkObject) && self->m_fBounce == pkObject->m_fBounce
+		&& self->m_bSpawnOnCollide == pkObject->m_bSpawnOnCollide
+		&& self->m_bDieOnCollide == pkObject->m_bDieOnCollide
+		&& !(self->m_pkSpawnModifier && !pkObject->m_pkSpawnModifier || !self->m_pkSpawnModifier && pkObject->m_pkSpawnModifier) && (!self->m_pkSpawnModifier || !pkObject->m_pkSpawnModifier || self->m_pkSpawnModifier->IsEqual(pkObject->m_pkSpawnModifier))
+		&& !(self->m_pkManager && !pkObject->m_pkManager || !self->m_pkManager && pkObject->m_pkManager)
+		&& !(self->m_spNext_m_pObject && !pkObject->m_spNext_m_pObject || !self->m_spNext_m_pObject && pkObject->m_spNext_m_pObject) && (!self->m_spNext_m_pObject || !pkObject->m_spNext_m_pObject || self->m_spNext_m_pObject->IsEqual(pkObject->m_spNext_m_pObject));
 }
 
 // @f4 0x142af41e0

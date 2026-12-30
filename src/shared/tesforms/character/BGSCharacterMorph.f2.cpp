@@ -16,17 +16,17 @@ struct FloatCompareStruct
     float field_20;
 };
 
-extern "C" bool BGSCharacterMorph_Transform_operator_eq(const FloatCompareStruct* self, const FloatCompareStruct* other)
+extern "C" bool BGSCharacterMorph_Transform_operator_eq(const FloatCompareStruct* self, const FloatCompareStruct* arComp)
 {
-    if (self->field_00 == other->field_00 &&
-        self->field_04 == other->field_04 &&
-        self->field_08 == other->field_08 &&
-        self->field_0c == other->field_0c &&
-        self->field_10 == other->field_10 &&
-        self->field_14 == other->field_14 &&
-        self->field_18 == other->field_18 &&
-        self->field_1c == other->field_1c &&
-        self->field_20 == other->field_20)
+    if (self->field_00 == arComp->field_00 &&
+        self->field_04 == arComp->field_04 &&
+        self->field_08 == arComp->field_08 &&
+        self->field_0c == arComp->field_0c &&
+        self->field_10 == arComp->field_10 &&
+        self->field_14 == arComp->field_14 &&
+        self->field_18 == arComp->field_18 &&
+        self->field_1c == arComp->field_1c &&
+        self->field_20 == arComp->field_20)
     {
         return true;
     }
@@ -60,16 +60,16 @@ struct MorphReader {
 };
 
 // src: reasoned from the paired face-morph writer
-void ReadFaceMorphValues(FaceMorphValues &morph, MorphReader &reader) {
-  reader.read(morph.position.x);
-  reader.read(morph.position.y);
-  reader.read(morph.position.z);
-  reader.read(morph.rotation.x);
-  reader.read(morph.rotation.y);
-  reader.read(morph.rotation.z);
-  reader.read(morph.scale);
-  reader.read(morph.extra[0]);
-  reader.read(morph.extra[1]);
+void ReadFaceMorphValues(FaceMorphValues &morph, MorphReader &arStream) {
+  arStream.read(morph.position.x);
+  arStream.read(morph.position.y);
+  arStream.read(morph.position.z);
+  arStream.read(morph.rotation.x);
+  arStream.read(morph.rotation.y);
+  arStream.read(morph.rotation.z);
+  arStream.read(morph.scale);
+  arStream.read(morph.extra[0]);
+  arStream.read(morph.extra[1]);
 
   if (morph.position.x == FLT_MAX)
     morph.position.x = 0.0f;
@@ -128,79 +128,79 @@ struct Type2_0
 	unsigned int u0;
 };
 
-unsigned int BGSCharacterMorph_lambda_8bf1454f_operator_call(Object* apThis, void*, Arg2* apArg2)
+unsigned int BGSCharacterMorph_lambda_8bf1454f_operator_call(Object* apThis, void*, Arg2* apMinMax)
 {
-	if (apArg2)
+	if (apMinMax)
 	{
-	if (0.0f != apArg2->f0)
-	{
-	apThis->p0->u0 = apThis->p0->u0 | 1;
-	}
-	if (0.0f != apArg2->f24)
+	if (0.0f != apMinMax->f0)
 	{
 	apThis->p0->u0 = apThis->p0->u0 | 1;
 	}
-	if (0.0f != apArg2->f4)
+	if (0.0f != apMinMax->f24)
+	{
+	apThis->p0->u0 = apThis->p0->u0 | 1;
+	}
+	if (0.0f != apMinMax->f4)
 	{
 	apThis->p0->u0 = apThis->p0->u0 | 2;
 	}
-	if (0.0f != apArg2->f28)
+	if (0.0f != apMinMax->f28)
 	{
 	apThis->p0->u0 = apThis->p0->u0 | 2;
 	}
-	if (0.0f != apArg2->f8)
+	if (0.0f != apMinMax->f8)
 	{
 	apThis->p0->u0 = apThis->p0->u0 | 4;
 	}
-	if (0.0f != apArg2->f2c)
+	if (0.0f != apMinMax->f2c)
 	{
 	apThis->p0->u0 = apThis->p0->u0 | 4;
 	}
-	if (0.0f != apArg2->fc)
+	if (0.0f != apMinMax->fc)
 	{
 	apThis->p0->u0 = apThis->p0->u0 | 8;
 	}
-	if (0.0f != apArg2->f30)
+	if (0.0f != apMinMax->f30)
 	{
 	apThis->p0->u0 = apThis->p0->u0 | 8;
 	}
-	if (0.0f != apArg2->f10)
+	if (0.0f != apMinMax->f10)
 	{
 	apThis->p0->u0 = apThis->p0->u0 | 0x10;
 	}
-	if (0.0f != apArg2->f34)
+	if (0.0f != apMinMax->f34)
 	{
 	apThis->p0->u0 = apThis->p0->u0 | 0x10;
 	}
-	if (0.0f != apArg2->f14)
+	if (0.0f != apMinMax->f14)
 	{
 	apThis->p0->u0 = apThis->p0->u0 | 0x20;
 	}
-	if (0.0f != apArg2->f38)
+	if (0.0f != apMinMax->f38)
 	{
 	apThis->p0->u0 = apThis->p0->u0 | 0x20;
 	}
-	if (0.0f != apArg2->f18)
+	if (0.0f != apMinMax->f18)
 	{
 	apThis->p0->u0 = apThis->p0->u0 | 0x40;
 	}
-	if (0.0f != apArg2->f3c)
+	if (0.0f != apMinMax->f3c)
 	{
 	apThis->p0->u0 = apThis->p0->u0 | 0x40;
 	}
-	if (0.0f != apArg2->f1c)
+	if (0.0f != apMinMax->f1c)
 	{
 	apThis->p0->u0 = apThis->p0->u0 | 0x80;
 	}
-	if (0.0f != apArg2->f40)
+	if (0.0f != apMinMax->f40)
 	{
 	apThis->p0->u0 = apThis->p0->u0 | 0x80;
 	}
-	if (0.0f != apArg2->f20)
+	if (0.0f != apMinMax->f20)
 	{
 	apThis->p0->u0 = apThis->p0->u0 | 0x100;
 	}
-	if (0.0f != apArg2->f44)
+	if (0.0f != apMinMax->f44)
 	{
 	apThis->p0->u0 = apThis->p0->u0 | 0x100;
 	}

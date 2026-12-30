@@ -133,16 +133,16 @@ extern bool ConnectPointNamesMatch(void* instance, void* payload);
 extern int Workshop_lambda_e75324c6_operator_call(void* context, ObjectReference* reference);
 extern const void* anonymous_namespace_ForEachConnectPoint_lambda_e75324c6_parentNameStr;
 
-int Workshop_lambda_a0bd3c64_operator_call(EvaluationState* state, ObjectReference* reference)
+int Workshop_lambda_a0bd3c64_operator_call(EvaluationState* state, ObjectReference* it)
 {
     if (!(state->handle->instance != 0 &&
-          reference->object->signature == anonymous_namespace_ForEachConnectPoint_lambda_e75324c6_parentNameStr &&
-          ConnectPointNamesMatch(state->handle->instance, &reference->object->payload))) {
+          it->object->signature == anonymous_namespace_ForEachConnectPoint_lambda_e75324c6_parentNameStr &&
+          ConnectPointNamesMatch(state->handle->instance, &it->object->payload))) {
         if (state->handle->instance == 0)
-            return Workshop_lambda_e75324c6_operator_call(state->context, reference);
+            return Workshop_lambda_e75324c6_operator_call(state->context, it);
         return 1;
     }
-    return Workshop_lambda_e75324c6_operator_call(state->context, reference);
+    return Workshop_lambda_e75324c6_operator_call(state->context, it);
 }
 }   // namespace ns_Workshop_lambda_a0bd3c64_operator_call
 
@@ -198,18 +198,18 @@ void* Workshop_HandleUnsupportedItem(void*, void*);
 void* ExtraDataList_ForEachLinkedRefChild_lambda_e4fa9703(void*, void*, void*);
 unsigned char TESObjectREFR_IsSpline(void*);
 
-int Workshop_lambda_e4fa9703_operator_call(Object* apArg1, void* apArg2)
+int Workshop_lambda_e4fa9703_operator_call(Object* apArg1, void* arhItem)
 {
-    void* tmp;
+    void* spchild;
     int tmp2;
     StackObj20 tmp3;
-    tmp = 0;
-    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(apArg2, &tmp);
-    void* value11 = tmp;
-    if (tmp != 0)
+    spchild = 0;
+    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(arhItem, &spchild);
+    void* value11 = spchild;
+    if (spchild != 0)
     {
-        Object4* value2 = (Object4*)tmp;
-        unsigned char result2 = TESObjectREFR_IsSpline(tmp);
+        Object4* value2 = (Object4*)spchild;
+        unsigned char result2 = TESObjectREFR_IsSpline(spchild);
         if (result2 == 0)
         {
             Workshop_HandleUnsupportedItem(apArg1->m0->m0, value2);
@@ -331,11 +331,11 @@ bool TESObjectREFR_IsSpline(TESObjectREFR* reference);
 void Workshop_PrepareToMoveStackedItem(TESObjectREFR* reference, ReferenceFilter* filter, float threshold);
 void ExtraDataList_ForEachLinkedRefChild_lambda_1e128cbe(ExtraDataList* extraList, const VisitContext* context, VisitState* state);
 
-int Workshop_lambda_1e128cbe_operator_call(const VisitContext* context, const ReferenceHandle* handle)
+int Workshop_lambda_1e128cbe_operator_call(const VisitContext* context, const ReferenceHandle* arhItem)
 {
-    TESObjectREFR* resolved = 0;
-    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(handle, &resolved);
-    TESObjectREFR* reference = resolved;
+    TESObjectREFR* spchild = 0;
+    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(arhItem, &spchild);
+    TESObjectREFR* reference = spchild;
     if (reference)
     {
         if (!TESObjectREFR_IsSpline(reference))
@@ -392,11 +392,11 @@ bool TESObjectREFR_IsSpline(Object* a);
 void TESObjectREFR_Enable(Object* a, int b);
 void ExtraDataList_ForEachLinkedRefChild_lambda_19e96a0f(void* a, Pair* b, void* c);
 
-int32_t Workshop_lambda_19e96a0f_operator_call(Manager* manager, void* arg)
+int32_t Workshop_lambda_19e96a0f_operator_call(Manager* manager, void* arhItem)
 {
-    void* out = nullptr;
-    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(arg, &out);
-    Object* obj = (Object*)out;
+    void* spchild = nullptr;
+    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(arhItem, &spchild);
+    Object* obj = (Object*)spchild;
     if (obj != nullptr)
     {
         if (!TESObjectREFR_IsSpline(obj))
@@ -475,11 +475,11 @@ HandleTarget** BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_Reserve_
 void ExtraDataList_ForEachLinkedRefChild_lambda_3425b214(void* extraData, ExtraVisitArgs* args, void* manager);
 
 // Visits one handle: records flagged targets in the owner's slot and passes the next index to the extra data.
-uint32_t Workshop_lambda_3425b214_operator_call(HandleVisitContext* context, void* handle)
+uint32_t Workshop_lambda_3425b214_operator_call(HandleVisitContext* context, void* arhItem)
 {
-	HandleTarget* target = NULL;
-	BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(handle, &target);
-	HandleTarget* object = target;
+	HandleTarget* spchild = NULL;
+	BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(arhItem, &spchild);
+	HandleTarget* object = spchild;
 	if (!object)
 		return 1;
 	if (!TESObjectREFR_IsSpline(object))
@@ -541,11 +541,11 @@ void TESObjectREFR_Enable(Form* f, int arg);
 void ExtraDataList_ForEachLinkedRefChild_lambda_6cf27b34(void* component, Args* args, void* dat);
 extern void* WorkshopStackedItemParentObject_pForm;
 
-int Workshop_lambda_6cf27b34_operator_call(Owner* self, void* key)
+int Workshop_lambda_6cf27b34_operator_call(Owner* self, void* arhItem)
 {
-    Form* found = 0;
-    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(key, &found);
-    Form* form = found;
+    Form* spchild = 0;
+    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(arhItem, &spchild);
+    Form* form = spchild;
     if (form) {
         if (!TESObjectREFR_IsSpline(form)) {
             if (form->Bit11())
@@ -663,11 +663,11 @@ bool TESObjectREFR_IsSpline(TESObjectREFR* reference);
 void BSTBTreePolicy_SetAtImpl_TESObjectREFR_BSTScrapSet(ReferenceSet* visited, TESObjectREFR** key, TESObjectREFR** value);
 void ExtraDataList_ForEachLinkedRefChild_lambda_7ea01dca(ExtraDataList* extraList, const VisitContext* context, VisitState* state);
 
-int Workshop_lambda_7ea01dca_operator_call(const VisitContext* context, const ReferenceHandle* handle)
+int Workshop_lambda_7ea01dca_operator_call(const VisitContext* context, const ReferenceHandle* arhItem)
 {
-    TESObjectREFR* resolved = 0;
-    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(handle, &resolved);
-    TESObjectREFR* reference = resolved;
+    TESObjectREFR* spchild = 0;
+    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(arhItem, &spchild);
+    TESObjectREFR* reference = spchild;
     if (reference)
     {
         if (!TESObjectREFR_IsSpline(reference))
@@ -747,18 +747,18 @@ void* Workshop_PrepareToMoveStackedItem(void*, void*, float);
 void* ExtraDataList_ForEachLinkedRefChild_lambda_2babbac5(void*, void*, void*);
 unsigned char TESObjectREFR_IsSpline(void*);
 
-int Workshop_lambda_2babbac5_operator_call(Object* apArg1, void* apArg2)
+int Workshop_lambda_2babbac5_operator_call(Object* apArg1, void* arhItem)
 {
-    void* tmp;
+    void* spchild;
     int tmp2;
     StackObj20 tmp3;
-    tmp = 0;
-    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(apArg2, &tmp);
-    void* value11 = tmp;
-    if (tmp != 0)
+    spchild = 0;
+    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(arhItem, &spchild);
+    void* value11 = spchild;
+    if (spchild != 0)
     {
-        Object5* value2 = (Object5*)tmp;
-        unsigned char result2 = TESObjectREFR_IsSpline(tmp);
+        Object5* value2 = (Object5*)spchild;
+        unsigned char result2 = TESObjectREFR_IsSpline(spchild);
         if (result2 == 0)
         {
             Workshop_PrepareToMoveStackedItem(value2, apArg1->m0->m0, apArg1->m0->m8->m0);
@@ -832,10 +832,10 @@ struct HandleSearch
 
 // Records the entry and, when it belongs to the tracked owner, resolves its
 // reference handle; returns 0 to stop the walk, 1 to continue.
-int HandleSearch::Workshop_lambda_5f65c589_operator_call(const HandleEntry& entry)
+int HandleSearch::Workshop_lambda_5f65c589_operator_call(const HandleEntry& arNewData)
 {
-    current->owner = entry.owner;
-    current->formID = entry.formID;
+    current->owner = arNewData.owner;
+    current->formID = arNewData.formID;
     HandleEntry* item = current;
     ObjectRefHandle** out = handle;
     int value = 1;
@@ -894,10 +894,10 @@ struct TypeMatcher {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int Workshop_lambda_85e211b4_operator_call(TypeMatcher* matcher, Form** slot)
+int Workshop_lambda_85e211b4_operator_call(TypeMatcher* matcher, Form** arEquippedItem)
 {
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, slot);
+    if ((*arEquippedItem)->formType == *matcher->type)
+        BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
     return 1;
 }
 }   // namespace ns_Workshop_lambda_85e211b4_operator_call
@@ -1005,12 +1005,12 @@ struct Callback
     Captures* captures;
 };
 
-uint32_t Callback::Workshop_lambda_b40b585f_operator_call(const ModEntry& entry) const
+uint32_t Callback::Workshop_lambda_b40b585f_operator_call(const ModEntry& arData) const
 {
-    BGSMod::Attachment::Mod* mod = BGSObjectInstanceExtra::GetModFromID(entry.modID);
+    BGSMod::Attachment::Mod* mod = BGSObjectInstanceExtra::GetModFromID(arData.modID);
     if (mod) {
         const Captures* c = captures;
-        if (!entry.disabled && (!*c->skipFlagged || !mod->TestFormFlag(7))) {
+        if (!arData.disabled && (!*c->skipFlagged || !mod->TestFormFlag(7))) {
             RecipeList** recipes = c->recipes;
             BGSConstructibleObject* recipe = BGSConstructibleObject::FindRecipe(mod);
             if (recipe && !recipe->TestFormFlag(5)) {
@@ -1050,7 +1050,7 @@ struct Func {
 };
 
 // src: PC_PDB_2019 0x14021e1f0
-Func::Func(const Lambda& fn) {
+Func::Func(const Lambda& _Func) {
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
@@ -1059,8 +1059,8 @@ Func::Func(const Lambda& fn) {
         imp_Xbad_alloc_std_YAXXZ_address();
     }
     p->vftable = &std_Func_impl_vftable_lambda_054c0f92;
-    p->f0 = fn.f0;
-    p->f8 = fn.f8;
+    p->f0 = _Func.f0;
+    p->f8 = _Func.f8;
     impl = p;
 }
 }   // namespace ns_std_function_ctor_lambda_054c0f92
@@ -1097,7 +1097,7 @@ struct CallableHolder
     FuncImpl* callable;
 };
 
-CallableHolder* std_function_ctor_lambda_0fbe6c20(CallableHolder* holder, const SourcePair* source)
+CallableHolder* std_function_ctor_lambda_0fbe6c20(CallableHolder* holder, const SourcePair* _Func)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -1107,8 +1107,8 @@ CallableHolder* std_function_ctor_lambda_0fbe6c20(CallableHolder* holder, const 
         imp_Xbad_alloc_std_YAXXZ();
 
     impl->vtable = std_Func_impl_vftable_lambda_0fbe6c20;
-    impl->unk08 = source->first;
-    impl->unk10 = source->second;
+    impl->unk08 = _Func->first;
+    impl->unk10 = _Func->second;
     holder->callable = impl;
 
     return holder;
@@ -1148,7 +1148,7 @@ struct Container {
     FuncImpl* func;
 };
 
-Container* std_function_ctor_lambda_99b9e662(Container* target, const Source* source)
+Container* std_function_ctor_lambda_99b9e662(Container* target, const Source* _Func)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -1160,8 +1160,8 @@ Container* std_function_ctor_lambda_99b9e662(Container* target, const Source* so
     }
 
     impl->vtable = std_Func_impl_vftable_lambda_99b9e662;
-    impl->data0 = source->data0;
-    impl->data1 = source->data1;
+    impl->data0 = _Func->data0;
+    impl->data1 = _Func->data1;
     target->func = impl;
     return target;
 }
@@ -1201,7 +1201,7 @@ struct Holder {
     Impl* impl;
 };
 
-Holder* std_function_ctor_lambda_ad2bacf6(Holder* holder, const Source* source)
+Holder* std_function_ctor_lambda_ad2bacf6(Holder* holder, const Source* _Func)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -1211,10 +1211,10 @@ Holder* std_function_ctor_lambda_ad2bacf6(Holder* holder, const Source* source)
         std::_Xbad_alloc();
 
     impl->vtable = std_Func_impl_vftable_lambda_ad2bacf6;
-    impl->unk08 = source->unk00;
-    impl->unk10 = source->unk08;
-    impl->unk18 = source->unk10;
-    impl->unk20 = source->unk18;
+    impl->unk08 = _Func->unk00;
+    impl->unk10 = _Func->unk08;
+    impl->unk18 = _Func->unk10;
+    impl->unk20 = _Func->unk18;
     holder->impl = impl;
     return holder;
 }
@@ -1248,7 +1248,7 @@ struct Holder {
     void* callback;
 };
 
-Holder* std_function_ctor_lambda_c29ad068(Holder* self, Lambda* lambda)
+Holder* std_function_ctor_lambda_c29ad068(Holder* self, Lambda* _Func)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -1259,8 +1259,8 @@ Holder* std_function_ctor_lambda_c29ad068(Holder* self, Lambda* lambda)
         std::_Xbad_alloc();
 
     *(void**)block = (void*)&std_Func_impl_vftable_lambda_c29ad068;
-    ((void**)block)[1] = lambda->a;
-    ((void**)block)[2] = lambda->b;
+    ((void**)block)[1] = _Func->a;
+    ((void**)block)[2] = _Func->b;
     self->callback = block;
     return self;
 }
@@ -1296,12 +1296,12 @@ struct ScrapPairArray : BSScrapArrayAllocator {
 };
 
 // Appends an item built from the two values; returns its index, or 0xFFFFFFFF when the array could not grow.
-uint32_t ScrapPairArray::BSTArray_Add_BSTTuple_TESBoundObject_uint_BSScrapArrayAllocator(void* a_first, uint32_t a_second)
+uint32_t ScrapPairArray::BSTArray_Add_BSTTuple_TESBoundObject_uint_BSScrapArrayAllocator(void* aP0, uint32_t aP1)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
     uint32_t index = base.AddUninitialized(functor, GetCapacity(), sizeof(ScrapPairItem));
     if (index != 0xFFFFFFFF)
-        new (&static_cast<ScrapPairItem*>(data)[index]) ScrapPairItem(a_first, a_second);
+        new (&static_cast<ScrapPairItem*>(data)[index]) ScrapPairItem(aP0, aP1);
     return index;
 }
 }   // namespace ns_BSTArray_Add_BSTTuple_TESBoundObject_uint_BSScrapArrayAllocator
@@ -1336,12 +1336,12 @@ struct ScrapPairArray : BSScrapArrayAllocator {
 };
 
 // Appends an item built from the two values; returns its index, or 0xFFFFFFFF when the array could not grow.
-uint32_t ScrapPairArray::BSTArray_Add_TESForm_uint(void* a_first, uint32_t a_second)
+uint32_t ScrapPairArray::BSTArray_Add_TESForm_uint(void* aP0, uint32_t aP1)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
     uint32_t index = base.AddUninitialized(functor, GetCapacity(), sizeof(ScrapPairItem));
     if (index != 0xFFFFFFFF)
-        new (&static_cast<ScrapPairItem*>(data)[index]) ScrapPairItem(a_first, a_second);
+        new (&static_cast<ScrapPairItem*>(data)[index]) ScrapPairItem(aP0, aP1);
     return index;
 }
 }   // namespace ns_BSTArray_Add_TESForm_uint
@@ -1355,14 +1355,14 @@ struct Cls {
     uint32_t count;
 };
 
-extern "C" uint32_t BSTObjectArena_Add_BSPointerHandleSmartPointer(Cls* self, void** out)
+extern "C" uint32_t BSTObjectArena_Add_BSPointerHandleSmartPointer(Cls* self, void** aP0)
 {
     void* p = BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_Reserve_Workshop(self);
     if (p != nullptr) {
-        *static_cast<void**>(p) = *out;
+        *static_cast<void**>(p) = *aP0;
     }
     uint32_t result = self->count - 1;
-    void* obj = *out;
+    void* obj = *aP0;
     if (obj != nullptr) {
         RefCounted* rc = reinterpret_cast<RefCounted*>(static_cast<uint8_t*>(obj) + 0x20);
         long prev = _InterlockedExchangeAdd(&rc->refCount, -1);
@@ -1415,28 +1415,28 @@ public:
     uint32_t BSTArray_Add_BSTTuple3(RefPtr* item, float value, int flags);
 };
 
-uint32_t Array::BSTArray_Add_BSTTuple3(RefPtr* item, float value, int flags)
+uint32_t Array::BSTArray_Add_BSTTuple3(RefPtr* aP0, float aP1, int aP2)
 {
     uint32_t cap = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
     uint32_t index = base.AddUninitialized(functor, cap, sizeof(Item));
     if (index != 0xffffffff)
     {
-        Ref* p = item->p;
+        Ref* p = aP0->p;
         if (p)
             p->AddRef();
         Item* slot = &((Item*)data)[index];
         if (slot)
         {
-            slot->value = value;
+            slot->value = aP1;
             slot->ref = p;
-            slot->flags = flags;
+            slot->flags = aP2;
         }
         if (p)
             p->Release();
     }
-    if (item->p)
-        item->p->Release();
+    if (aP0->p)
+        aP0->p->Release();
     return index;
 }
 }   // namespace ns_BSTArray_Add_BSTTuple3_int
@@ -1484,12 +1484,12 @@ public:
 };
 
 // Stores the counted pointer in a new element and hands its reference over to the array.
-uint32_t TrackedArray::BSTArray_Add_NiPointer_TESObjectREFR_BSScrapArrayAllocator_PlayerCharacter(TrackedObject** value)
+uint32_t TrackedArray::BSTArray_Add_NiPointer_TESObjectREFR_BSScrapArrayAllocator_PlayerCharacter(TrackedObject** aP0)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
     uint32_t index = base.AddUninitialized(allocator, capacity, sizeof(TrackedObject*));
     if (index != (uint32_t)-1) {
-        TrackedObject* object = *value;
+        TrackedObject* object = *aP0;
         if (object)
             object->counted.IncRef();
         TrackedObject** slot = reinterpret_cast<TrackedObject**>(data) + index;
@@ -1501,8 +1501,8 @@ uint32_t TrackedArray::BSTArray_Add_NiPointer_TESObjectREFR_BSScrapArrayAllocato
         if (object)
             object->counted.DecRef();
     }
-    if (*value)
-        (*value)->counted.DecRef();
+    if (*aP0)
+        (*aP0)->counted.DecRef();
     return index;
 }
 }   // namespace ns_BSTArray_Add_NiPointer_TESObjectREFR_BSScrapArrayAllocator_PlayerCharacter
@@ -1531,15 +1531,15 @@ struct EntryLocation {
 uint32_t Find_Workshop(const PagedEntryList*, QueueEntry* const& entry, EntryLocation* location);
 QueueEntry** BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_Reserve_Workshop(PagedEntryList*);
 
-uint32_t AddUnique_TESObjectREFR_BSTObjectArenaScrapAlloc_32_Workshop(PagedEntryList* list, QueueEntry* const& entry)
+uint32_t AddUnique_TESObjectREFR_BSTObjectArenaScrapAlloc_32_Workshop(PagedEntryList* arObjectArena, QueueEntry* const& arValue)
 {
     EntryLocation location;
-    uint32_t index = Find_Workshop(list, entry, &location);
+    uint32_t index = Find_Workshop(arObjectArena, arValue, &location);
     if (index == UINT32_MAX) {
-        index = list->count;
-        QueueEntry** slot = BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_Reserve_Workshop(list);
+        index = arObjectArena->count;
+        QueueEntry** slot = BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_Reserve_Workshop(arObjectArena);
         if (slot)
-            *slot = entry;
+            *slot = arValue;
     }
     return index;
 }
@@ -1590,11 +1590,11 @@ public:
     }
 };
 
-uint32_t AddUnique_TESObjectREFR_BSScrapArrayAllocator(FunctorArray* array, ScriptFunctor* const& entry)
+uint32_t AddUnique_TESObjectREFR_BSScrapArrayAllocator(FunctorArray* arArray, ScriptFunctor* const& arValue)
 {
-    uint32_t found = array->Find(entry);
+    uint32_t found = arArray->Find(arValue);
     if (found == UINT32_MAX)
-        found = array->Append(entry);
+        found = arArray->Append(arValue);
     return found;
 }
 }   // namespace ns_AddUnique_TESObjectREFR_BSScrapArrayAllocator
@@ -1610,22 +1610,22 @@ struct ElementArray {
 };
 
 // Appends the element unless an equal pointer is already present; returns its index.
-uint32_t AddUnique_TESObjectREFR_BSTArrayHeapAllocator(ElementArray* array, Element* const& element)
+uint32_t AddUnique_TESObjectREFR_BSTArrayHeapAllocator(ElementArray* arArray, Element* const& arValue)
 {
     uint32_t index = 0xFFFFFFFF;
-    for (uint32_t i = 0; i < array->base.size && index == 0xFFFFFFFF; ++i) {
-        if (static_cast<Element**>(array->allocator.data)[i] == element) {
+    for (uint32_t i = 0; i < arArray->base.size && index == 0xFFFFFFFF; ++i) {
+        if (static_cast<Element**>(arArray->allocator.data)[i] == arValue) {
             index = i;
         }
     }
     uint32_t result = index;
     if (index == 0xFFFFFFFF) {
-        BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-        uint32_t slot = array->base.AddUninitialized(functor, array->allocator.capacity, sizeof(Element*));
+        BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&arArray->allocator);
+        uint32_t slot = arArray->base.AddUninitialized(functor, arArray->allocator.capacity, sizeof(Element*));
         if (slot != 0xFFFFFFFF) {
-            Element** entry = &static_cast<Element**>(array->allocator.data)[slot];
+            Element** entry = &static_cast<Element**>(arArray->allocator.data)[slot];
             if (entry) {
-                *entry = element;
+                *entry = arValue;
             }
         }
         result = slot;
@@ -1753,15 +1753,15 @@ public:
     void Workshop_AggregateItemAndCount_TESBoundObject(void* item, uint32_t count);
 };
 
-void ScrapArray::Workshop_AggregateItemAndCount_TESBoundObject(void* item, uint32_t count)
+void ScrapArray::Workshop_AggregateItemAndCount_TESBoundObject(void* apItem, uint32_t aCount)
 {
-    if (!item || !count) {
+    if (!apItem || !aCount) {
         return;
     }
 
     for (Entry& e : *this) {
-        if (e.item == item) {
-            e.count += count;
+        if (e.item == apItem) {
+            e.count += aCount;
             return;
         }
     }
@@ -1771,8 +1771,8 @@ void ScrapArray::Workshop_AggregateItemAndCount_TESBoundObject(void* item, uint3
     if (index != 0xffffffff) {
         Entry* slot = (Entry*)((uint8_t*)data + (uint64_t)index * sizeof(Entry));
         if (slot) {
-            slot->item = item;
-            slot->count = count;
+            slot->item = apItem;
+            slot->count = aCount;
         }
     }
 }
@@ -1849,11 +1849,11 @@ uint32_t BSCRC32_CRC_PowerUtils_GridConnection_Workshop(uint64_t* value, uint32_
 namespace ns_BSCRC32_CRC_PowerUtils_GridConnection_BSIntToType {
 void BSCRC32_GenerateCRC_uint64(uint32_t*, uint64_t, uint32_t);
 
-uint32_t BSCRC32_CRC_PowerUtils_GridConnection_BSIntToType(uint64_t* source, uint32_t scale, uint32_t count)
+uint32_t BSCRC32_CRC_PowerUtils_GridConnection_BSIntToType(uint64_t* aData, uint32_t aInitialValue, uint32_t count)
 {
-    uint32_t value;
-    BSCRC32_GenerateCRC_uint64(&value, *source, scale);
-    return value;
+    uint32_t uiCRC;
+    BSCRC32_GenerateCRC_uint64(&uiCRC, *aData, aInitialValue);
+    return uiCRC;
 }
 }   // namespace ns_BSCRC32_CRC_PowerUtils_GridConnection_BSIntToType
 
@@ -1896,11 +1896,11 @@ struct BlockArray
     BSTArrayBase base;
 };
 
-void BlockArray::ClearArray_Workshop_DeletedItemInfo_BSTArrayHeapAllocator(bool release)
+void BlockArray::ClearArray_Workshop_DeletedItemInfo_BSTArrayHeapAllocator(bool abFreeMemory)
 {
     for (void* block : *this)
         GetMemoryManager().Deallocate(block, false);
-    clear(release);
+    clear(abFreeMemory);
 }
 }   // namespace ns_ClearArray_Workshop_DeletedItemInfo_BSTArrayHeapAllocator
 
@@ -1924,9 +1924,9 @@ void MemoryManager_UpdateInitState(char* heap, int* state);
 void MemoryManager_Deallocate(char* heap, void* memory, bool aligned);
 
 // Destroys and frees every element, then optionally releases the array's storage.
-void ClearArray_PowerUtils_PowerGrid_BSTArrayHeapAllocator(ElementList* list, bool freeStorage)
+void ClearArray_PowerUtils_PowerGrid_BSTArrayHeapAllocator(ElementList* arArray, bool abFreeMemory)
 {
-    for (Element* element : *list) {
+    for (Element* element : *arArray) {
         if (element) {
             PowerUtils_PowerGrid_dtor(element);
             if (MemoryManager_Instance_uiinitFence != 2)
@@ -1934,10 +1934,10 @@ void ClearArray_PowerUtils_PowerGrid_BSTArrayHeapAllocator(ElementList* list, bo
             MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, element, false);
         }
     }
-    if (list->allocator.data) {
-        if (freeStorage)
-            list->allocator.Deallocate();
-        list->base.size = 0;
+    if (arArray->allocator.data) {
+        if (abFreeMemory)
+            arArray->allocator.Deallocate();
+        arArray->base.size = 0;
     }
 }
 }   // namespace ns_ClearArray_PowerUtils_PowerGrid_BSTArrayHeapAllocator
@@ -1960,10 +1960,10 @@ struct OwnedEntryArray {
     BSTArrayBase entries;
 };
 
-void ClearArray_Workshop_WorkshopMenuNode_BSTArrayHeapAllocator(OwnedEntryArray* self, bool freeBlock)
+void ClearArray_Workshop_WorkshopMenuNode_BSTArrayHeapAllocator(OwnedEntryArray* arArray, bool abFreeMemory)
 {
-    OwnedEntry** it = self->entries.size == 0 ? 0 : (OwnedEntry**)self->allocator.data;
-    OwnedEntry** last = self->entries.size == 0 ? 0 : (OwnedEntry**)self->allocator.data + self->entries.size;
+    OwnedEntry** it = arArray->entries.size == 0 ? 0 : (OwnedEntry**)arArray->allocator.data;
+    OwnedEntry** last = arArray->entries.size == 0 ? 0 : (OwnedEntry**)arArray->allocator.data + arArray->entries.size;
     for (; it != last; ++it) {
         OwnedEntry* entry = *it;
         if (entry) {
@@ -1974,10 +1974,10 @@ void ClearArray_Workshop_WorkshopMenuNode_BSTArrayHeapAllocator(OwnedEntryArray*
             MemoryManager_Instance_cbuffer.Deallocate(entry, false);
         }
     }
-    if (self->allocator.data) {
-        if (freeBlock)
-            self->allocator.Deallocate();
-        self->entries.size = 0;
+    if (arArray->allocator.data) {
+        if (abFreeMemory)
+            arArray->allocator.Deallocate();
+        arArray->entries.size = 0;
     }
 }
 }   // namespace ns_ClearArray_Workshop_WorkshopMenuNode_BSTArrayHeapAllocator
@@ -2001,15 +2001,15 @@ struct ScatterTable
 };
 
 // src: reasoned name (BSTScatterTable remove: finds the key in its bucket chain and unlinks it)
-bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* entries, uint32_t hash, const uint32_t* key)
+bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* apTable, uint32_t auiHashValue, const uint32_t* arKey)
 {
     bool removed = false;
-    if (entries) {
-        ScatterTableEntry* entry = &entries[hash & (table->capacity - 1)];
+    if (apTable) {
+        ScatterTableEntry* entry = &apTable[auiHashValue & (table->capacity - 1)];
         if (entry->next) {
             ScatterTableEntry* previous = 0;
             do {
-                if (entry->key == *key) {
+                if (entry->key == *arKey) {
                     removed = true;
                     ScatterTableEntry* next = entry->next;
                     if (next == table->sentinel) {
@@ -2059,15 +2059,15 @@ struct ScatterTable
 };
 
 // src: reasoned name (BSTScatterTable remove: finds the key in its bucket chain and unlinks it)
-bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* entries, uint32_t hash, const ScatterTableKey* key)
+bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* apTable, uint32_t auiHashValue, const ScatterTableKey* arKey)
 {
     bool removed = false;
-    if (entries) {
-        ScatterTableEntry* entry = &entries[hash & (table->capacity - 1)];
+    if (apTable) {
+        ScatterTableEntry* entry = &apTable[auiHashValue & (table->capacity - 1)];
         if (entry->next) {
             ScatterTableEntry* previous = 0;
             do {
-                if (entry->key == *key) {
+                if (entry->key == *arKey) {
                     removed = true;
                     ScatterTableEntry* next = entry->next;
                     if (next == table->sentinel) {
@@ -2228,24 +2228,24 @@ public:
 
 // Copies the items of source into target, reusing target's items first and adding the rest; false when target
 // cannot be grown.
-bool BSTArray_CopyTo_TESObjectREFR(const Unknown_Array* source, Unknown_Array* target)
+bool BSTArray_CopyTo_TESObjectREFR(const Unknown_Array* source, Unknown_Array* arDestArray)
 {
     bool result = true;
-    if (target->size >= source->size) {
+    if (arDestArray->size >= source->size) {
         uint32_t i = 0;
         for (auto& item : *source) {
-            target->Data()[i++] = item;
+            arDestArray->Data()[i++] = item;
         }
-        target->BSTArray_TESObjectREFR_BSTArrayHeapAllocator_SetSize(source->size);
-    } else if (target->capacity >= source->size || target->Reserve(source->size)) {
+        arDestArray->BSTArray_TESObjectREFR_BSTArrayHeapAllocator_SetSize(source->size);
+    } else if (arDestArray->capacity >= source->size || arDestArray->Reserve(source->size)) {
         uint32_t i = 0;
-        uint32_t count = target->size;
+        uint32_t count = arDestArray->size;
         for (auto& item : *source) {
             if (i < count) {
-                target->Data()[i] = item;
+                arDestArray->Data()[i] = item;
                 ++i;
             } else {
-                target->Add(item);
+                arDestArray->Add(item);
             }
         }
     } else {
@@ -2543,11 +2543,11 @@ struct BSTEventSinkWorkshop_BuildableAreaEventEqualFunctor {
 
 // Find<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item from start on that equal() matches with key, or -1.
-uint32_t Find_Workshop_BuildableAreaEvent_ArrayEqualFunctor(BSTEventSinkWorkshop_BuildableAreaEventPtrArray& array, BSTEventSinkWorkshop_BuildableAreaEvent*& key, uint32_t start, BSTEventSinkWorkshop_BuildableAreaEventEqualFunctor& equal)
+uint32_t Find_Workshop_BuildableAreaEvent_ArrayEqualFunctor(BSTEventSinkWorkshop_BuildableAreaEventPtrArray& arArray, BSTEventSinkWorkshop_BuildableAreaEvent*& arValue, uint32_t aiStartIndex, BSTEventSinkWorkshop_BuildableAreaEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = start; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkWorkshop_BuildableAreaEvent**>(array.data)[i], key)) {
+    for (uint32_t i = aiStartIndex; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkWorkshop_BuildableAreaEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -2565,11 +2565,11 @@ struct BSTEventSinkWorkshop_BuildableAreaEventPtrArray : BSTArrayHeapAllocator, 
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find_BSTEventSink_Workshop_BuildableAreaEvent(BSTEventSinkWorkshop_BuildableAreaEventPtrArray& array, BSTEventSinkWorkshop_BuildableAreaEvent*& key)
+uint32_t Find_BSTEventSink_Workshop_BuildableAreaEvent(BSTEventSinkWorkshop_BuildableAreaEventPtrArray& arArray, BSTEventSinkWorkshop_BuildableAreaEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkWorkshop_BuildableAreaEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkWorkshop_BuildableAreaEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -2592,11 +2592,11 @@ struct BSTEventSinkWorkshop_ItemDestroyedEventEqualFunctor {
 
 // Find<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item from start on that equal() matches with key, or -1.
-uint32_t Find_Workshop_ItemDestroyedEvent_ArrayEqualFunctor(BSTEventSinkWorkshop_ItemDestroyedEventPtrArray& array, BSTEventSinkWorkshop_ItemDestroyedEvent*& key, uint32_t start, BSTEventSinkWorkshop_ItemDestroyedEventEqualFunctor& equal)
+uint32_t Find_Workshop_ItemDestroyedEvent_ArrayEqualFunctor(BSTEventSinkWorkshop_ItemDestroyedEventPtrArray& arArray, BSTEventSinkWorkshop_ItemDestroyedEvent*& arValue, uint32_t aiStartIndex, BSTEventSinkWorkshop_ItemDestroyedEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = start; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkWorkshop_ItemDestroyedEvent**>(array.data)[i], key)) {
+    for (uint32_t i = aiStartIndex; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkWorkshop_ItemDestroyedEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -2614,11 +2614,11 @@ struct BSTEventSinkWorkshop_ItemDestroyedEventPtrArray : BSTArrayHeapAllocator, 
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find_BSTEventSink_Workshop_ItemDestroyedEvent(BSTEventSinkWorkshop_ItemDestroyedEventPtrArray& array, BSTEventSinkWorkshop_ItemDestroyedEvent*& key)
+uint32_t Find_BSTEventSink_Workshop_ItemDestroyedEvent(BSTEventSinkWorkshop_ItemDestroyedEventPtrArray& arArray, BSTEventSinkWorkshop_ItemDestroyedEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkWorkshop_ItemDestroyedEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkWorkshop_ItemDestroyedEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -2641,11 +2641,11 @@ struct BSTEventSinkWorkshop_ItemGrabbedEventEqualFunctor {
 
 // Find<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item from start on that equal() matches with key, or -1.
-uint32_t Find_Workshop_ItemGrabbedEvent_ArrayEqualFunctor(BSTEventSinkWorkshop_ItemGrabbedEventPtrArray& array, BSTEventSinkWorkshop_ItemGrabbedEvent*& key, uint32_t start, BSTEventSinkWorkshop_ItemGrabbedEventEqualFunctor& equal)
+uint32_t Find_Workshop_ItemGrabbedEvent_ArrayEqualFunctor(BSTEventSinkWorkshop_ItemGrabbedEventPtrArray& arArray, BSTEventSinkWorkshop_ItemGrabbedEvent*& arValue, uint32_t aiStartIndex, BSTEventSinkWorkshop_ItemGrabbedEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = start; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkWorkshop_ItemGrabbedEvent**>(array.data)[i], key)) {
+    for (uint32_t i = aiStartIndex; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkWorkshop_ItemGrabbedEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -2663,11 +2663,11 @@ struct BSTEventSinkWorkshop_ItemGrabbedEventPtrArray : BSTArrayHeapAllocator, BS
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find_BSTEventSink_Workshop_ItemGrabbedEvent(BSTEventSinkWorkshop_ItemGrabbedEventPtrArray& array, BSTEventSinkWorkshop_ItemGrabbedEvent*& key)
+uint32_t Find_BSTEventSink_Workshop_ItemGrabbedEvent(BSTEventSinkWorkshop_ItemGrabbedEventPtrArray& arArray, BSTEventSinkWorkshop_ItemGrabbedEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkWorkshop_ItemGrabbedEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkWorkshop_ItemGrabbedEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -2690,11 +2690,11 @@ struct BSTEventSinkWorkshop_ItemMovedEventEqualFunctor {
 
 // Find<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item from start on that equal() matches with key, or -1.
-uint32_t Find_Workshop_ItemMovedEvent_ArrayEqualFunctor(BSTEventSinkWorkshop_ItemMovedEventPtrArray& array, BSTEventSinkWorkshop_ItemMovedEvent*& key, uint32_t start, BSTEventSinkWorkshop_ItemMovedEventEqualFunctor& equal)
+uint32_t Find_Workshop_ItemMovedEvent_ArrayEqualFunctor(BSTEventSinkWorkshop_ItemMovedEventPtrArray& arArray, BSTEventSinkWorkshop_ItemMovedEvent*& arValue, uint32_t aiStartIndex, BSTEventSinkWorkshop_ItemMovedEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = start; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkWorkshop_ItemMovedEvent**>(array.data)[i], key)) {
+    for (uint32_t i = aiStartIndex; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkWorkshop_ItemMovedEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -2712,11 +2712,11 @@ struct BSTEventSinkWorkshop_ItemMovedEventPtrArray : BSTArrayHeapAllocator, BSTA
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find_BSTEventSink_Workshop_ItemMovedEvent(BSTEventSinkWorkshop_ItemMovedEventPtrArray& array, BSTEventSinkWorkshop_ItemMovedEvent*& key)
+uint32_t Find_BSTEventSink_Workshop_ItemMovedEvent(BSTEventSinkWorkshop_ItemMovedEventPtrArray& arArray, BSTEventSinkWorkshop_ItemMovedEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkWorkshop_ItemMovedEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkWorkshop_ItemMovedEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -2739,11 +2739,11 @@ struct BSTEventSinkWorkshop_ItemPlacedEventEqualFunctor {
 
 // Find<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item from start on that equal() matches with key, or -1.
-uint32_t Find_Workshop_ItemPlacedEvent_ArrayEqualFunctor(BSTEventSinkWorkshop_ItemPlacedEventPtrArray& array, BSTEventSinkWorkshop_ItemPlacedEvent*& key, uint32_t start, BSTEventSinkWorkshop_ItemPlacedEventEqualFunctor& equal)
+uint32_t Find_Workshop_ItemPlacedEvent_ArrayEqualFunctor(BSTEventSinkWorkshop_ItemPlacedEventPtrArray& arArray, BSTEventSinkWorkshop_ItemPlacedEvent*& arValue, uint32_t aiStartIndex, BSTEventSinkWorkshop_ItemPlacedEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = start; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkWorkshop_ItemPlacedEvent**>(array.data)[i], key)) {
+    for (uint32_t i = aiStartIndex; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkWorkshop_ItemPlacedEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -2761,11 +2761,11 @@ struct BSTEventSinkWorkshop_ItemPlacedEventPtrArray : BSTArrayHeapAllocator, BST
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find_BSTEventSink_Workshop_ItemPlacedEvent(BSTEventSinkWorkshop_ItemPlacedEventPtrArray& array, BSTEventSinkWorkshop_ItemPlacedEvent*& key)
+uint32_t Find_BSTEventSink_Workshop_ItemPlacedEvent(BSTEventSinkWorkshop_ItemPlacedEventPtrArray& arArray, BSTEventSinkWorkshop_ItemPlacedEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkWorkshop_ItemPlacedEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkWorkshop_ItemPlacedEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -2788,11 +2788,11 @@ struct BSTEventSinkWorkshop_ItemRepairedEventEqualFunctor {
 
 // Find<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item from start on that equal() matches with key, or -1.
-uint32_t Find_Workshop_ItemRepairedEvent_ArrayEqualFunctor(BSTEventSinkWorkshop_ItemRepairedEventPtrArray& array, BSTEventSinkWorkshop_ItemRepairedEvent*& key, uint32_t start, BSTEventSinkWorkshop_ItemRepairedEventEqualFunctor& equal)
+uint32_t Find_Workshop_ItemRepairedEvent_ArrayEqualFunctor(BSTEventSinkWorkshop_ItemRepairedEventPtrArray& arArray, BSTEventSinkWorkshop_ItemRepairedEvent*& arValue, uint32_t aiStartIndex, BSTEventSinkWorkshop_ItemRepairedEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = start; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkWorkshop_ItemRepairedEvent**>(array.data)[i], key)) {
+    for (uint32_t i = aiStartIndex; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkWorkshop_ItemRepairedEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -2810,11 +2810,11 @@ struct BSTEventSinkWorkshop_ItemRepairedEventPtrArray : BSTArrayHeapAllocator, B
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find_BSTEventSink_Workshop_ItemRepairedEvent(BSTEventSinkWorkshop_ItemRepairedEventPtrArray& array, BSTEventSinkWorkshop_ItemRepairedEvent*& key)
+uint32_t Find_BSTEventSink_Workshop_ItemRepairedEvent(BSTEventSinkWorkshop_ItemRepairedEventPtrArray& arArray, BSTEventSinkWorkshop_ItemRepairedEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkWorkshop_ItemRepairedEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkWorkshop_ItemRepairedEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -2837,11 +2837,11 @@ struct BSTEventSinkWorkshop_ItemScrappedEventEqualFunctor {
 
 // Find<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item from start on that equal() matches with key, or -1.
-uint32_t Find_Workshop_ItemScrappedEvent_ArrayEqualFunctor(BSTEventSinkWorkshop_ItemScrappedEventPtrArray& array, BSTEventSinkWorkshop_ItemScrappedEvent*& key, uint32_t start, BSTEventSinkWorkshop_ItemScrappedEventEqualFunctor& equal)
+uint32_t Find_Workshop_ItemScrappedEvent_ArrayEqualFunctor(BSTEventSinkWorkshop_ItemScrappedEventPtrArray& arArray, BSTEventSinkWorkshop_ItemScrappedEvent*& arValue, uint32_t aiStartIndex, BSTEventSinkWorkshop_ItemScrappedEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = start; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkWorkshop_ItemScrappedEvent**>(array.data)[i], key)) {
+    for (uint32_t i = aiStartIndex; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkWorkshop_ItemScrappedEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -2859,11 +2859,11 @@ struct BSTEventSinkWorkshop_ItemScrappedEventPtrArray : BSTArrayHeapAllocator, B
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find_BSTEventSink_Workshop_ItemScrappedEvent(BSTEventSinkWorkshop_ItemScrappedEventPtrArray& array, BSTEventSinkWorkshop_ItemScrappedEvent*& key)
+uint32_t Find_BSTEventSink_Workshop_ItemScrappedEvent(BSTEventSinkWorkshop_ItemScrappedEventPtrArray& arArray, BSTEventSinkWorkshop_ItemScrappedEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkWorkshop_ItemScrappedEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkWorkshop_ItemScrappedEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -2886,11 +2886,11 @@ struct BSTEventSinkPickRefUpdateEventEqualFunctor {
 
 // Find<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item from start on that equal() matches with key, or -1.
-uint32_t Find_PickRefUpdateEvent_ArrayEqualFunctor(BSTEventSinkPickRefUpdateEventPtrArray& array, BSTEventSinkPickRefUpdateEvent*& key, uint32_t start, BSTEventSinkPickRefUpdateEventEqualFunctor& equal)
+uint32_t Find_PickRefUpdateEvent_ArrayEqualFunctor(BSTEventSinkPickRefUpdateEventPtrArray& arArray, BSTEventSinkPickRefUpdateEvent*& arValue, uint32_t aiStartIndex, BSTEventSinkPickRefUpdateEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = start; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkPickRefUpdateEvent**>(array.data)[i], key)) {
+    for (uint32_t i = aiStartIndex; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkPickRefUpdateEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -2908,11 +2908,11 @@ struct BSTEventSinkPickRefUpdateEventPtrArray : BSTArrayHeapAllocator, BSTArrayB
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find_BSTEventSink_PickRefUpdateEvent(BSTEventSinkPickRefUpdateEventPtrArray& array, BSTEventSinkPickRefUpdateEvent*& key)
+uint32_t Find_BSTEventSink_PickRefUpdateEvent(BSTEventSinkPickRefUpdateEventPtrArray& arArray, BSTEventSinkPickRefUpdateEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkPickRefUpdateEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkPickRefUpdateEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -2935,11 +2935,11 @@ struct BSTEventSinkWorkshop_PlacementStatusEventEqualFunctor {
 
 // Find<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item from start on that equal() matches with key, or -1.
-uint32_t Find_Workshop_PlacementStatusEvent_ArrayEqualFunctor(BSTEventSinkWorkshop_PlacementStatusEventPtrArray& array, BSTEventSinkWorkshop_PlacementStatusEvent*& key, uint32_t start, BSTEventSinkWorkshop_PlacementStatusEventEqualFunctor& equal)
+uint32_t Find_Workshop_PlacementStatusEvent_ArrayEqualFunctor(BSTEventSinkWorkshop_PlacementStatusEventPtrArray& arArray, BSTEventSinkWorkshop_PlacementStatusEvent*& arValue, uint32_t aiStartIndex, BSTEventSinkWorkshop_PlacementStatusEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = start; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkWorkshop_PlacementStatusEvent**>(array.data)[i], key)) {
+    for (uint32_t i = aiStartIndex; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkWorkshop_PlacementStatusEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -2957,11 +2957,11 @@ struct BSTEventSinkWorkshop_PlacementStatusEventPtrArray : BSTArrayHeapAllocator
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find_BSTEventSink_Workshop_PlacementStatusEvent(BSTEventSinkWorkshop_PlacementStatusEventPtrArray& array, BSTEventSinkWorkshop_PlacementStatusEvent*& key)
+uint32_t Find_BSTEventSink_Workshop_PlacementStatusEvent(BSTEventSinkWorkshop_PlacementStatusEventPtrArray& arArray, BSTEventSinkWorkshop_PlacementStatusEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkWorkshop_PlacementStatusEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkWorkshop_PlacementStatusEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -2984,11 +2984,11 @@ struct BSTEventSinkWorkshop_PowerOffEventEqualFunctor {
 
 // Find<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item from start on that equal() matches with key, or -1.
-uint32_t Find_Workshop_PowerOffEvent_ArrayEqualFunctor(BSTEventSinkWorkshop_PowerOffEventPtrArray& array, BSTEventSinkWorkshop_PowerOffEvent*& key, uint32_t start, BSTEventSinkWorkshop_PowerOffEventEqualFunctor& equal)
+uint32_t Find_Workshop_PowerOffEvent_ArrayEqualFunctor(BSTEventSinkWorkshop_PowerOffEventPtrArray& arArray, BSTEventSinkWorkshop_PowerOffEvent*& arValue, uint32_t aiStartIndex, BSTEventSinkWorkshop_PowerOffEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = start; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkWorkshop_PowerOffEvent**>(array.data)[i], key)) {
+    for (uint32_t i = aiStartIndex; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkWorkshop_PowerOffEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -3006,11 +3006,11 @@ struct BSTEventSinkWorkshop_PowerOffEventPtrArray : BSTArrayHeapAllocator, BSTAr
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find_BSTEventSink_Workshop_PowerOffEvent(BSTEventSinkWorkshop_PowerOffEventPtrArray& array, BSTEventSinkWorkshop_PowerOffEvent*& key)
+uint32_t Find_BSTEventSink_Workshop_PowerOffEvent(BSTEventSinkWorkshop_PowerOffEventPtrArray& arArray, BSTEventSinkWorkshop_PowerOffEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkWorkshop_PowerOffEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkWorkshop_PowerOffEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -3033,11 +3033,11 @@ struct BSTEventSinkWorkshop_PowerOnEventEqualFunctor {
 
 // Find<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item from start on that equal() matches with key, or -1.
-uint32_t Find_Workshop_PowerOnEvent_ArrayEqualFunctor(BSTEventSinkWorkshop_PowerOnEventPtrArray& array, BSTEventSinkWorkshop_PowerOnEvent*& key, uint32_t start, BSTEventSinkWorkshop_PowerOnEventEqualFunctor& equal)
+uint32_t Find_Workshop_PowerOnEvent_ArrayEqualFunctor(BSTEventSinkWorkshop_PowerOnEventPtrArray& arArray, BSTEventSinkWorkshop_PowerOnEvent*& arValue, uint32_t aiStartIndex, BSTEventSinkWorkshop_PowerOnEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = start; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkWorkshop_PowerOnEvent**>(array.data)[i], key)) {
+    for (uint32_t i = aiStartIndex; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkWorkshop_PowerOnEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -3055,11 +3055,11 @@ struct BSTEventSinkWorkshop_PowerOnEventPtrArray : BSTArrayHeapAllocator, BSTArr
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find_BSTEventSink_Workshop_PowerOnEvent(BSTEventSinkWorkshop_PowerOnEventPtrArray& array, BSTEventSinkWorkshop_PowerOnEvent*& key)
+uint32_t Find_BSTEventSink_Workshop_PowerOnEvent(BSTEventSinkWorkshop_PowerOnEventPtrArray& arArray, BSTEventSinkWorkshop_PowerOnEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkWorkshop_PowerOnEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkWorkshop_PowerOnEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -3082,11 +3082,11 @@ struct BSTEventSinkWorkshop_WorkshopModeEventEqualFunctor {
 
 // Find<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item from start on that equal() matches with key, or -1.
-uint32_t Find_Workshop_WorkshopModeEvent_ArrayEqualFunctor(BSTEventSinkWorkshop_WorkshopModeEventPtrArray& array, BSTEventSinkWorkshop_WorkshopModeEvent*& key, uint32_t start, BSTEventSinkWorkshop_WorkshopModeEventEqualFunctor& equal)
+uint32_t Find_Workshop_WorkshopModeEvent_ArrayEqualFunctor(BSTEventSinkWorkshop_WorkshopModeEventPtrArray& arArray, BSTEventSinkWorkshop_WorkshopModeEvent*& arValue, uint32_t aiStartIndex, BSTEventSinkWorkshop_WorkshopModeEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = start; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkWorkshop_WorkshopModeEvent**>(array.data)[i], key)) {
+    for (uint32_t i = aiStartIndex; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkWorkshop_WorkshopModeEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -3104,11 +3104,11 @@ struct BSTEventSinkWorkshop_WorkshopModeEventPtrArray : BSTArrayHeapAllocator, B
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find_BSTEventSink_Workshop_WorkshopModeEvent(BSTEventSinkWorkshop_WorkshopModeEventPtrArray& array, BSTEventSinkWorkshop_WorkshopModeEvent*& key)
+uint32_t Find_BSTEventSink_Workshop_WorkshopModeEvent(BSTEventSinkWorkshop_WorkshopModeEventPtrArray& arArray, BSTEventSinkWorkshop_WorkshopModeEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkWorkshop_WorkshopModeEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkWorkshop_WorkshopModeEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -3168,11 +3168,11 @@ struct PowerUtils_PowerGridEqualFunctor {
 
 // Find<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item from start on that equal() matches with key, or -1.
-uint32_t Find_PowerGrid(PowerUtils_PowerGridPtrArray& array, PowerUtils_PowerGrid*& key, uint32_t start, PowerUtils_PowerGridEqualFunctor& equal)
+uint32_t Find_PowerGrid(PowerUtils_PowerGridPtrArray& arArray, PowerUtils_PowerGrid*& arValue, uint32_t aiStartIndex, PowerUtils_PowerGridEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = start; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<PowerUtils_PowerGrid**>(array.data)[i], key)) {
+    for (uint32_t i = aiStartIndex; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<PowerUtils_PowerGrid**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -3190,11 +3190,11 @@ struct PowerUtils_PowerGridPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find_PowerUtils_PowerGrid_BSTArrayHeapAllocator_PowerUtils_PowerGrid(PowerUtils_PowerGridPtrArray& array, PowerUtils_PowerGrid*& key)
+uint32_t Find_PowerUtils_PowerGrid_BSTArrayHeapAllocator_PowerUtils_PowerGrid(PowerUtils_PowerGridPtrArray& arArray, PowerUtils_PowerGrid*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<PowerUtils_PowerGrid**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<PowerUtils_PowerGrid**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -3246,15 +3246,15 @@ struct SegmentedPointerArray {
 };
 
 // src: reasoned name (index of the element equal to *value in read order, -1 when absent)
-int SegmentedPointerArray_IndexOf(SegmentedPointerArray* array, void* const* value)
+int SegmentedPointerArray_IndexOf(SegmentedPointerArray* arObjectArena, void* const* arValue)
 {
     int index = 0;
-    SegmentIterator it = array->Begin();
-    void** end = array->Normalize(array->writeCursor);
+    SegmentIterator it = arObjectArena->Begin();
+    void** end = arObjectArena->Normalize(arObjectArena->writeCursor);
     void** current = it.current;
     PointerBlock* block = it.block;
     while (current != end) {
-        if (*current == *value)
+        if (*current == *arValue)
             return index;
         ++current;
         ++index;
@@ -3298,11 +3298,11 @@ struct TESObjectREFREqualFunctor {
 
 // Find<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item from start on that equal() matches with key, or -1.
-uint32_t Find_TESObjectREFR_ArrayEqualFunctor(TESObjectREFRPtrArray& array, TESObjectREFR*& key, uint32_t start, TESObjectREFREqualFunctor& equal)
+uint32_t Find_TESObjectREFR_ArrayEqualFunctor(TESObjectREFRPtrArray& arArray, TESObjectREFR*& arValue, uint32_t aiStartIndex, TESObjectREFREqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = start; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<TESObjectREFR**>(array.data)[i], key)) {
+    for (uint32_t i = aiStartIndex; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<TESObjectREFR**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -3354,15 +3354,15 @@ struct SegmentedPointerArray {
 };
 
 // src: reasoned name (index of the element equal to *value in read order, -1 when absent)
-int SegmentedPointerArray_IndexOf(SegmentedPointerArray* array, void* const* value)
+int SegmentedPointerArray_IndexOf(SegmentedPointerArray* arObjectArena, void* const* arValue)
 {
     int index = 0;
-    SegmentIterator it = array->Begin();
-    void** end = array->Normalize(array->writeCursor);
+    SegmentIterator it = arObjectArena->Begin();
+    void** end = arObjectArena->Normalize(arObjectArena->writeCursor);
     void** current = it.current;
     PointerBlock* block = it.block;
     while (current != end) {
-        if (*current == *value)
+        if (*current == *arValue)
             return index;
         ++current;
         ++index;
@@ -3417,15 +3417,15 @@ struct PointerArray {
     uint32_t size;
 };
 
-int Find_TESObjectREFR_BSScrapArrayAllocator_BSPointerHandleSmartPointer(PointerArray* array, LookupKey* key)
+int Find_TESObjectREFR_BSScrapArrayAllocator_BSPointerHandleSmartPointer(PointerArray* arArray, LookupKey* arValue)
 {
     int found = -1;
-    for (unsigned int index = 0; index < array->size; ++index)
+    for (unsigned int index = 0; index < arArray->size; ++index)
     {
         if (found != -1)
             break;
-        const void** slot = array->items + index;
-        if (*slot == key->object)
+        const void** slot = arArray->items + index;
+        if (*slot == arValue->object)
             found = index;
     }
     return found;
@@ -3442,11 +3442,11 @@ struct TESObjectREFRPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find_TESObjectREFR_BSTArrayHeapAllocator_TESObjectREFR(TESObjectREFRPtrArray& array, TESObjectREFR*& key)
+uint32_t Find_TESObjectREFR_BSTArrayHeapAllocator_TESObjectREFR(TESObjectREFRPtrArray& arArray, TESObjectREFR*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<TESObjectREFR**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<TESObjectREFR**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -3476,17 +3476,17 @@ struct GridConnection
     uint32_t second;
 };
 
-int Find_PowerUtils_GridConnection_ArrayEqualFunctor_BSScrapArrayAllocator(SearchArray* object, GridConnection* target, uint32_t startIndex)
+int Find_PowerUtils_GridConnection_ArrayEqualFunctor_BSScrapArrayAllocator(SearchArray* arArray, GridConnection* arValue, uint32_t aiStartIndex)
 {
-    uint32_t count = object->count;
+    uint32_t count = arArray->count;
     int result = -1;
-    for (; startIndex < count; ++startIndex)
+    for (; aiStartIndex < count; ++aiStartIndex)
     {
         if (result != -1)
             break;
-        Entry* entry = object->entries + startIndex;
-        if (entry->first == target->first && entry->second == target->second)
-            result = startIndex;
+        Entry* entry = arArray->entries + aiStartIndex;
+        if (entry->first == arValue->first && entry->second == arValue->second)
+            result = aiStartIndex;
     }
     return result;
 }
@@ -3508,11 +3508,11 @@ struct GridConnection
     uint32_t second;
 };
 
-int Find_PowerUtils_GridConnection_BSScrapArrayAllocator_BSTArray(SearchArray* array, const GridConnection* target)
+int Find_PowerUtils_GridConnection_BSScrapArrayAllocator_BSTArray(SearchArray* arArray, const GridConnection* arValue)
 {
     int found = -1;
     uint32_t index = 0;
-    uint32_t count = array->count;
+    uint32_t count = arArray->count;
     if (count != 0)
     {
         uint64_t offset = 0;
@@ -3520,8 +3520,8 @@ int Find_PowerUtils_GridConnection_BSScrapArrayAllocator_BSTArray(SearchArray* a
         {
             if (found != -1)
                 break;
-            uint32_t* entry = array->entries;
-            if (entry[offset] == target->first && entry[offset + 1] == target->second)
+            uint32_t* entry = arArray->entries;
+            if (entry[offset] == arValue->first && entry[offset + 1] == arValue->second)
                 found = index;
             ++index;
             offset += 2;
@@ -3581,15 +3581,15 @@ struct SegmentedArray {
 };
 
 // src: reasoned name (index of the element matching *value in read order, -1 when absent)
-int SegmentedEdgeArray_IndexOf(SegmentedArray* array, const IdPair* value)
+int SegmentedEdgeArray_IndexOf(SegmentedArray* arObjectArena, const IdPair* arValue)
 {
     int index = 0;
-    SegmentIterator it = array->Begin();
-    IdPair* end = array->Normalize(array->writeCursor);
+    SegmentIterator it = arObjectArena->Begin();
+    IdPair* end = arObjectArena->Normalize(arObjectArena->writeCursor);
     IdPair* current = it.current;
     Block* block = it.block;
     while (current != end) {
-        if ((current->first == value->first && current->second == value->second) || (current->first == value->second && current->second == value->first))
+        if ((current->first == arValue->first && current->second == arValue->second) || (current->first == arValue->second && current->second == arValue->first))
             return index;
         ++current;
         ++index;
@@ -3661,15 +3661,15 @@ struct SegmentedDwordArray {
 };
 
 // src: reasoned name (index of the element equal to *value in read order, -1 when absent)
-int SegmentedDwordArray_IndexOf(SegmentedDwordArray* array, const uint32_t* value)
+int SegmentedDwordArray_IndexOf(SegmentedDwordArray* arObjectArena, const uint32_t* arValue)
 {
     int index = 0;
-    SegmentIterator it = array->Begin();
-    uint32_t* end = array->Normalize(array->writeCursor);
+    SegmentIterator it = arObjectArena->Begin();
+    uint32_t* end = arObjectArena->Normalize(arObjectArena->writeCursor);
     uint32_t* current = it.current;
     DwordBlock* block = it.block;
     while (current != end) {
-        if (*current == *value)
+        if (*current == *arValue)
             return index;
         ++current;
         ++index;
@@ -3786,25 +3786,25 @@ static int compareNodes(const WorkshopMenuNode &left,
   right.copyName(second);
   return strncmp(first, second, sizeof(first));
 }
-int FindFirstGreaterEqualSorted_Workshop_WorkshopMenuNode_lambda_2225447f_bool(const WorkshopChildren &list, const WorkshopNodePointer &key,
-                  void *, bool &found) {
-  found = false;
+int FindFirstGreaterEqualSorted_Workshop_WorkshopMenuNode_lambda_2225447f_bool(const WorkshopChildren &arArray, const WorkshopNodePointer &arValue,
+                  void *, bool &arbFoundExact) {
+  arbFoundExact = false;
   int result = -1;
-  if (!list.size) {
+  if (!arArray.size) {
     result = 0;
   } else {
     int low = 0;
-    int high = list.size - 1;
+    int high = arArray.size - 1;
     while (low <= high && result == -1) {
       int mid = low + ((high - low) >> 1);
-      int cmp = compareNodes(*key.node, *list.get(mid));
+      int cmp = compareNodes(*arValue.node, *arArray.get(mid));
       if (cmp > 0)
         low = mid + 1;
       else if (cmp < 0)
         high = mid - 1;
       else {
         result = mid;
-        found = true;
+        arbFoundExact = true;
       }
     }
     if (result == -1)
@@ -3904,7 +3904,7 @@ extern unsigned MemoryManager_Instance_uiinitFence;
 
 // BSTArray<PowerUtils::PowerGrid *,BSTArrayHeapAllocator>::ForEach<BSContainer::ArrayElementDeleter<PowerUtils::PowerGrid>>  // src: PDB 1.10.155
 __int64 BSTArray_ForEach_PowerUtils(BSTArray<PowerGrid*, BSTArrayHeapAllocator>* array,
-                      BSContainer::ArrayElementDeleter<PowerGrid>* deleter)
+                      BSContainer::ArrayElementDeleter<PowerGrid>* functor)
 {
     PowerGrid** it = array->begin();
     PowerGrid** itEnd = array->end();
@@ -3959,12 +3959,12 @@ struct ItemList
 };
 
 // Applies every item of the list to the context's target; always carries on.
-int ItemList::BSTArray_ForEach_lambda_02b4f902(ApplyContext& a_context)
+int ItemList::BSTArray_ForEach_lambda_02b4f902(ApplyContext& functor)
 {
 	for (Item* item : *this)
 	{
 		if (item)
-			TESObjectREFR_CopyInventoryList(item, a_context.target, 0, true);
+			TESObjectREFR_CopyInventoryList(item, functor.target, 0, true);
 	}
 	return 1;
 }
@@ -4164,12 +4164,12 @@ struct ItemArray
     BSTArrayBase base;
 };
 
-uint32_t ItemArray::BSTArray_ForEach_lambda_a0bd3c64(NameFilter& filter)
+uint32_t ItemArray::BSTArray_ForEach_lambda_a0bd3c64(NameFilter& functor)
 {
     uint32_t result = 1;
     for (Item*& item : *this)
     {
-        result = filter(item);
+        result = functor(item);
         if (result != 1)
             break;
     }
@@ -4300,14 +4300,14 @@ public:
     uint32_t size;
 };
 
-BSContainer::ForEachResult Unknown_Parents::BSTArray_ForEach_lambda_d7600ad0(const Unknown_Lambda& arFunc) const
+BSContainer::ForEachResult Unknown_Parents::BSTArray_ForEach_lambda_d7600ad0(const Unknown_Lambda& functor) const
 {
     const Unknown_Ptr* item = begin();
     const Unknown_Ptr* last = end();
     for (; item != last; ++item) {
         const Unknown_Ptr& arspParent = *item;
         if (arspParent.pObject->name == FixedStrings_strWorkshopSnapPointString) {
-            Unknown_Owner** ppOwner = arFunc.owner;
+            Unknown_Owner** ppOwner = functor.owner;
             if (IsValidSnapPoint(arspParent)) {
                 (*ppOwner)->snapPoints.Add(arspParent);
             }
@@ -4337,7 +4337,7 @@ struct List_BSTArray_ForEach_lambda_2823f0f8 {
 extern void* FixedStrings_strWorkshopSnapPointString;
 int Workshop_lambda_711f7a2c_operator_call(void* ctx, Item_BSTArray_ForEach_lambda_2823f0f8** item);
 
-int BSTArray_ForEach_lambda_2823f0f8(List_BSTArray_ForEach_lambda_2823f0f8* list, void** ctx)
+int BSTArray_ForEach_lambda_2823f0f8(List_BSTArray_ForEach_lambda_2823f0f8* list, void** functor)
 {
     Item_BSTArray_ForEach_lambda_2823f0f8** it = list->begin();
     Item_BSTArray_ForEach_lambda_2823f0f8** last = list->end();
@@ -4346,7 +4346,7 @@ int BSTArray_ForEach_lambda_2823f0f8(List_BSTArray_ForEach_lambda_2823f0f8* list
     {
         int r = 1;
         if ((*it)->tag == FixedStrings_strWorkshopSnapPointString)
-            r = Workshop_lambda_711f7a2c_operator_call(*ctx, it);
+            r = Workshop_lambda_711f7a2c_operator_call(*functor, it);
         result = r;
         if (r != 1)
             break;
@@ -4386,7 +4386,7 @@ struct LookupContext {
 };
 
 // Scans the table for the context's key and records a hit.  src: reasoned name
-void FindEntry(EntryTable* self, LookupContext* ctx)
+void FindEntry(EntryTable* self, LookupContext* arFunctor)
 {
     Entry* p = NULL;
     Entry* end = NULL;
@@ -4405,11 +4405,11 @@ void FindEntry(EntryTable* self, LookupContext* ctx)
 
     int keepGoing = 1;
     while (p != limit && keepGoing == 1) {
-        if (p->key == ctx->key->key) {
-            if (*ctx->override != 0 || p->value != 0)
-                *ctx->found = 1;
+        if (p->key == arFunctor->key->key) {
+            if (*arFunctor->override != 0 || p->value != 0)
+                *arFunctor->found = 1;
         }
-        keepGoing = (*ctx->found == 0);
+        keepGoing = (*arFunctor->found == 0);
 
         do {
             ++p;
@@ -4476,12 +4476,12 @@ struct ItemArray
     BSTArrayBase base;
 };
 
-uint32_t ItemArray::BSTArray_ForEach_lambda_09da1860(NameFilter& filter)
+uint32_t ItemArray::BSTArray_ForEach_lambda_09da1860(NameFilter& functor)
 {
     uint32_t result = 1;
     for (Item*& item : *this)
     {
-        result = filter(item);
+        result = functor(item);
         if (result != 1)
             break;
     }
@@ -4547,12 +4547,12 @@ struct ItemArray
     BSTArrayBase base;
 };
 
-uint32_t ItemArray::BSTArray_ForEach_lambda_303ce1ae(NameFilter& filter)
+uint32_t ItemArray::BSTArray_ForEach_lambda_303ce1ae(NameFilter& functor)
 {
     uint32_t result = 1;
     for (Item*& item : *this)
     {
-        result = filter(item);
+        result = functor(item);
         if (result != 1)
             break;
     }
@@ -4618,12 +4618,12 @@ struct ItemArray
     BSTArrayBase base;
 };
 
-uint32_t ItemArray::BSTArray_ForEach_lambda_aad38bcc(NameFilter& filter)
+uint32_t ItemArray::BSTArray_ForEach_lambda_aad38bcc(NameFilter& functor)
 {
     uint32_t result = 1;
     for (Item*& item : *this)
     {
-        result = filter(item);
+        result = functor(item);
         if (result != 1)
             break;
     }
@@ -4651,7 +4651,7 @@ struct Table {
 };
 
 extern int Workshop_lambda_5067e6c8_operator_call(void* context, Slot* slot);
-int BSTSetBase_ForEach_lambda_5067e6c8(Table* table, void* context) {
+int BSTSetBase_ForEach_lambda_5067e6c8(Table* table, void* arFunctor) {
     Slot* begin = table->slots;
     Slot* current = nullptr;
     Slot* end = nullptr;
@@ -4667,7 +4667,7 @@ int BSTSetBase_ForEach_lambda_5067e6c8(Table* table, void* context) {
     }
     int result = 1;
     while (current != last && result == 1) {
-        result = Workshop_lambda_5067e6c8_operator_call(context, current);
+        result = Workshop_lambda_5067e6c8_operator_call(arFunctor, current);
         do {
             ++current;
         } while (current < end && current->key == 0);
@@ -4718,18 +4718,18 @@ extern void* MapMarkerRefType_DO_pForm;
 Form* TESForm_GetFormByNumericID(int id);
 int* TESObjectREFR_GetHandle(Form* form, void* tmp);
 
-int BSTArray_ForEach_lambda_5f65c589(ElemArray* arr, Ctx* ctx)
+int BSTArray_ForEach_lambda_5f65c589(ElemArray* arr, Ctx* functor)
 {
     Elem* it = arr->begin();
     Elem* last = arr->end();
     int result = 1;
     for (; it != last; ++it)
     {
-        ctx->slot->pType = it->ptr;
-        ctx->slot->RefData_iRefID = it->value;
+        functor->slot->pType = it->ptr;
+        functor->slot->RefData_iRefID = it->value;
         int r = 1;
-        SpecialRefData* slot = ctx->slot;
-        int** out = ctx->out;
+        SpecialRefData* slot = functor->slot;
+        int** out = functor->out;
         if (MapMarkerRefType_DO_pForm && slot->pType == MapMarkerRefType_DO_pForm)
         {
             Form* form = TESForm_GetFormByNumericID(slot->RefData_iRefID);
@@ -4740,8 +4740,8 @@ int BSTArray_ForEach_lambda_5f65c589(ElemArray* arr, Ctx* ctx)
             }
             r = 0;
         }
-        *ctx->result = r;
-        result = *ctx->result;
+        *functor->result = r;
+        result = *functor->result;
         if (result != 1)
             break;
     }
@@ -4753,9 +4753,9 @@ int BSTArray_ForEach_lambda_5f65c589(ElemArray* arr, Ctx* ctx)
 namespace ns_BSTSetBase_ForEach_lambda_6c7925db {
 void BSTScatterTableBase_ForEachImpl_lambda_6c7925db(void* self, void** value);
 
-void BSTSetBase_ForEach_lambda_6c7925db(void* self, void* value)
+void BSTSetBase_ForEach_lambda_6c7925db(void* self, void* arFunctor)
 {
-    void* saved = value;
+    void* saved = arFunctor;
     BSTScatterTableBase_ForEachImpl_lambda_6c7925db((uint8_t*)self + 8, &saved);
 }
 }   // namespace ns_BSTSetBase_ForEach_lambda_6c7925db
@@ -4780,7 +4780,7 @@ struct List_BSTArray_ForEach_lambda_2823f0f8 {
 extern void* FixedStrings_strWorkshopSnapPointString;
 int Workshop_lambda_5a6045c1_operator_call(void* ctx, Item_BSTArray_ForEach_lambda_2823f0f8** item);
 
-int BSTArray_ForEach_lambda_8b289238(List_BSTArray_ForEach_lambda_2823f0f8* list, void** ctx)
+int BSTArray_ForEach_lambda_8b289238(List_BSTArray_ForEach_lambda_2823f0f8* list, void** functor)
 {
     Item_BSTArray_ForEach_lambda_2823f0f8** it = list->begin();
     Item_BSTArray_ForEach_lambda_2823f0f8** last = list->end();
@@ -4789,7 +4789,7 @@ int BSTArray_ForEach_lambda_8b289238(List_BSTArray_ForEach_lambda_2823f0f8* list
     {
         int r = 1;
         if ((*it)->tag == FixedStrings_strWorkshopSnapPointString)
-            r = Workshop_lambda_5a6045c1_operator_call(*ctx, it);
+            r = Workshop_lambda_5a6045c1_operator_call(*functor, it);
         result = r;
         if (r != 1)
             break;
@@ -4811,7 +4811,7 @@ struct Arena {
     uint32_t count;
 };
 
-uint32_t BSTObjectArena_ForEach_lambda_7181ea85(Arena* self, uint64_t*** functor)
+uint32_t BSTObjectArena_ForEach_lambda_7181ea85(Arena* self, uint64_t*** aFunctor)
 {
     uint32_t result = 1;
     uint8_t* page = self->page;
@@ -4822,8 +4822,8 @@ uint32_t BSTObjectArena_ForEach_lambda_7181ea85(Arena* self, uint64_t*** functor
         count--;
         if (result != 1)
             break;
-        **functor = *cur;
-        result = (**functor == 0);
+        **aFunctor = *cur;
+        result = (**aFunctor == 0);
         cur++;
         if (reinterpret_cast<uint8_t*>(cur) >= end) {
             page = *reinterpret_cast<uint8_t**>(page + 0x100);
@@ -4861,14 +4861,14 @@ public:
     uint32_t count;
 };
 
-uint32_t ElementArray::BSTArray_ForEach_lambda_74f91fcb(Visitor* visitor)
+uint32_t ElementArray::BSTArray_ForEach_lambda_74f91fcb(Visitor* functor)
 {
     uint32_t result = 1;
     Element* begin = count == 0 ? 0 : data;
     Element* end = count == 0 ? 0 : data + count;
     for (Element* element = begin; element != end; ++element)
     {
-        result = visitor->Workshop_lambda_74f91fcb_operator_call(element);
+        result = functor->Workshop_lambda_74f91fcb_operator_call(element);
         if (result != 1)
             break;
     }
@@ -4996,7 +4996,7 @@ bool ConnectPointNamesMatch(const InternedName* filter, const InternedName* name
 bool IsValidSnapPoint(SceneObject** entry);
 uint32_t BSTArrayBase_AddUninitialized(uint32_t* count, ArrayAllocation* allocator, uint32_t capacity, uint32_t elementSize);
 
-uint32_t BSTArray_ForEach_lambda_83bbf3b8(SceneObjectArray* source, CollectionContext* context)
+uint32_t BSTArray_ForEach_lambda_83bbf3b8(SceneObjectArray* source, CollectionContext* functor)
 {
     SceneObject** entry = 0;
     if (source->count)
@@ -5007,11 +5007,11 @@ uint32_t BSTArray_ForEach_lambda_83bbf3b8(SceneObjectArray* source, CollectionCo
 
     for (; entry != end; ++entry)
     {
-        const InternedName* name = context->filter->name;
+        const InternedName* name = functor->filter->name;
         if ((name && (*entry)->category == anonymous_namespace_ForEachConnectPoint_lambda_09033b36_parentNameStr && ConnectPointNamesMatch(name, &(*entry)->name)) ||
-            !context->filter->name)
+            !functor->filter->name)
         {
-            SceneCollector** output = context->output;
+            SceneCollector** output = functor->output;
             if (IsValidSnapPoint(entry))
             {
                 SceneObjectArray* destination = (*output)->Objects();
@@ -5066,7 +5066,7 @@ struct Arena {
     uint32_t count;
 };
 
-uint32_t BSTObjectArena_ForEach_lambda_93215e38(Arena* self, uint64_t*** functor)
+uint32_t BSTObjectArena_ForEach_lambda_93215e38(Arena* self, uint64_t*** aFunctor)
 {
     uint32_t result = 1;
     uint8_t* page = self->page;
@@ -5077,8 +5077,8 @@ uint32_t BSTObjectArena_ForEach_lambda_93215e38(Arena* self, uint64_t*** functor
         count--;
         if (result != 1)
             break;
-        **functor = *cur;
-        result = (**functor == 0);
+        **aFunctor = *cur;
+        result = (**aFunctor == 0);
         cur++;
         if (reinterpret_cast<uint8_t*>(cur) >= end) {
             page = *reinterpret_cast<uint8_t**>(page + 0x100);
@@ -5116,14 +5116,14 @@ public:
     uint32_t count;
 };
 
-uint32_t ElementArray::BSTArray_ForEach_lambda_9ba8b5ee(Visitor* visitor)
+uint32_t ElementArray::BSTArray_ForEach_lambda_9ba8b5ee(Visitor* functor)
 {
     uint32_t result = 1;
     Element* begin = count == 0 ? 0 : data;
     Element* end = count == 0 ? 0 : data + count;
     for (Element* element = begin; element != end; ++element)
     {
-        result = visitor->Workshop_lambda_9ba8b5ee_operator_call(element);
+        result = functor->Workshop_lambda_9ba8b5ee_operator_call(element);
         if (result != 1)
             break;
     }
@@ -5141,11 +5141,11 @@ struct Cls {
     uint8_t* unk10;
 };
 
-extern "C" void BSTScrapSet_TESObjectREFR_ForEach_lambda_9c9d2e4e(Cls* self, void* value)
+extern "C" void BSTScrapSet_TESObjectREFR_ForEach_lambda_9c9d2e4e(Cls* self, void* arFunctor)
 {
     uint8_t* rdi = self->unk10;
-    void* rax = value;
-    void* slot = value;
+    void* rax = arFunctor;
+    void* slot = arFunctor;
     if (rdi == nullptr) {
         return;
     }
@@ -5226,7 +5226,7 @@ struct List_BSTArray_ForEach_lambda_2823f0f8 {
 extern void* FixedStrings_strWorkshopSnapPointString;
 int Workshop_lambda_9dace970_operator_call(void* ctx, Item_BSTArray_ForEach_lambda_2823f0f8** item);
 
-int BSTArray_ForEach_lambda_047dffff(List_BSTArray_ForEach_lambda_2823f0f8* list, void** ctx)
+int BSTArray_ForEach_lambda_047dffff(List_BSTArray_ForEach_lambda_2823f0f8* list, void** functor)
 {
     Item_BSTArray_ForEach_lambda_2823f0f8** it = list->begin();
     Item_BSTArray_ForEach_lambda_2823f0f8** last = list->end();
@@ -5235,7 +5235,7 @@ int BSTArray_ForEach_lambda_047dffff(List_BSTArray_ForEach_lambda_2823f0f8* list
     {
         int r = 1;
         if ((*it)->tag == FixedStrings_strWorkshopSnapPointString)
-            r = Workshop_lambda_9dace970_operator_call(*ctx, it);
+            r = Workshop_lambda_9dace970_operator_call(*functor, it);
         result = r;
         if (r != 1)
             break;
@@ -5288,12 +5288,12 @@ struct SmallEntryArray
     BSTArrayBase base;
 };
 
-uint32_t SmallEntryArray::BSTArray_ForEach_lambda_a51ed7bf(EntryVisitor& visitor)
+uint32_t SmallEntryArray::BSTArray_ForEach_lambda_a51ed7bf(EntryVisitor& functor)
 {
     uint32_t result = 1;
     for (SmallEntry& entry : *this)
     {
-        result = Workshop_lambda_a51ed7bf_operator_call(visitor, entry);
+        result = Workshop_lambda_a51ed7bf_operator_call(functor, entry);
         if (result != 1)
             break;
     }
@@ -5346,14 +5346,14 @@ inline int Visit(Visitor* visitor, Item** it)
     return result;
 }
 
-int BSTArray_ForEach_lambda_2489579b(ItemList* list, Visitor* visitor)
+int BSTArray_ForEach_lambda_2489579b(ItemList* list, Visitor* functor)
 {
     Item** it = list->begin();
     Item** last = list->end();
     int result = 1;
     for (; it != last; ++it)
     {
-        result = Visit(visitor, it);
+        result = Visit(functor, it);
         if (result != 1)
             break;
     }
@@ -5419,12 +5419,12 @@ struct ItemArray
     BSTArrayBase base;
 };
 
-uint32_t ItemArray::BSTArray_ForEach_lambda_6406f82a(NameFilter& filter)
+uint32_t ItemArray::BSTArray_ForEach_lambda_6406f82a(NameFilter& functor)
 {
     uint32_t result = 1;
     for (Item*& item : *this)
     {
-        result = filter(item);
+        result = functor(item);
         if (result != 1)
             break;
     }
@@ -5436,9 +5436,9 @@ uint32_t ItemArray::BSTArray_ForEach_lambda_6406f82a(NameFilter& filter)
 namespace ns_BSTSetBase_ForEach_lambda_b5d9fab4 {
 void BSTScatterTableBase_ForEachImpl_lambda_b5d9fab4(void* self, void** value);
 
-void BSTSetBase_ForEach_lambda_b5d9fab4(void* self, void* value)
+void BSTSetBase_ForEach_lambda_b5d9fab4(void* self, void* arFunctor)
 {
-    void* saved = value;
+    void* saved = arFunctor;
     BSTScatterTableBase_ForEachImpl_lambda_b5d9fab4((uint8_t*)self + 8, &saved);
 }
 }   // namespace ns_BSTSetBase_ForEach_lambda_b5d9fab4
@@ -5613,10 +5613,10 @@ struct BGSInventoryList {
 void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_b936e10c(void* items, void* argument) throw();
 
 // Run BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_b936e10c on the items under the read lock.
-void BGSInventoryList::BGSInventoryList_ForEach_lambda_b936e10c(void* argument)
+void BGSInventoryList::BGSInventoryList_ForEach_lambda_b936e10c(void* arFunctor)
 {
     ReadLockGuard guard(&lock);
-    BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_b936e10c(items, argument);
+    BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_b936e10c(items, arFunctor);
 }
 }   // namespace ns_BGSInventoryList_ForEach_lambda_b936e10c
 
@@ -5646,7 +5646,7 @@ struct TargetContext {
 
 extern "C" int Workshop_lambda_7cb17451_operator_call(void* value, TargetEntry** entry);
 
-int BSTArray_ForEach_lambda_50e27358(TargetCollection* collection, TargetContext* context)
+int BSTArray_ForEach_lambda_50e27358(TargetCollection* collection, TargetContext* functor)
 {
     TargetEntry** begin = collection->begin();
     TargetEntry** end = collection->end();
@@ -5656,7 +5656,7 @@ int BSTArray_ForEach_lambda_50e27358(TargetCollection* collection, TargetContext
         TargetEntry* entry = *begin;
         int current = 1;
         if (entry->type == FixedStrings_strWorkshopSnapPointString)
-            current = Workshop_lambda_7cb17451_operator_call(context->value, begin);
+            current = Workshop_lambda_7cb17451_operator_call(functor->value, begin);
         result = current;
         if (result != 1)
             break;
@@ -5796,9 +5796,9 @@ struct SlotOwner {
 int BSTBTreePolicy_IterateNode_lambda_e48c2df3(void* object, void** value);
 int Workshop_lambda_e48c2df3_operator_call(void* value, void* object);
 
-void BSTScrapSet_TESObjectREFR_ForEach_lambda_e48c2df3(SlotOwner* owner, void* initialValue)
+void BSTScrapSet_TESObjectREFR_ForEach_lambda_e48c2df3(SlotOwner* owner, void* arFunctor)
 {
-    void* value = initialValue;
+    void* value = arFunctor;
     SlotNode* node = owner->node;
     if (node != nullptr) {
         unsigned int remaining = node->count;
@@ -5874,7 +5874,7 @@ struct LookupContext {
 };
 
 // Scans the table for the context's key and records a hit.  src: reasoned name
-void FindEntry(EntryTable* self, LookupContext* ctx)
+void FindEntry(EntryTable* self, LookupContext* arFunctor)
 {
     Entry* p = NULL;
     Entry* end = NULL;
@@ -5893,11 +5893,11 @@ void FindEntry(EntryTable* self, LookupContext* ctx)
 
     int keepGoing = 1;
     while (p != limit && keepGoing == 1) {
-        if (p->key == ctx->key->key) {
-            if (*ctx->override != 0 || p->value != 0)
-                *ctx->found = 1;
+        if (p->key == arFunctor->key->key) {
+            if (*arFunctor->override != 0 || p->value != 0)
+                *arFunctor->found = 1;
         }
-        keepGoing = (*ctx->found == 0);
+        keepGoing = (*arFunctor->found == 0);
 
         do {
             ++p;
@@ -5945,14 +5945,14 @@ struct ItemArray
 };
 
 // Visits the items of type FixedStrings_strWorkshopSnapPointString until the visitor returns something other than 1.
-int ItemArray::BSTArray_ForEach_lambda_ebfd69bd(TypeVisitor& visit)
+int ItemArray::BSTArray_ForEach_lambda_ebfd69bd(TypeVisitor& functor)
 {
     Item** it = begin();
     Item** last = end();
     int result = 1;
     for (; it != last; ++it)
     {
-        result = visit(it);
+        result = functor(it);
         if (result != 1)
             break;
     }
@@ -6004,12 +6004,12 @@ struct SmallEntryArray
     BSTArrayBase base;
 };
 
-uint32_t SmallEntryArray::BSTArray_ForEach_lambda_f87b9cb6(EntryVisitor& visitor)
+uint32_t SmallEntryArray::BSTArray_ForEach_lambda_f87b9cb6(EntryVisitor& functor)
 {
     uint32_t result = 1;
     for (SmallEntry& entry : *this)
     {
-        result = Workshop_lambda_f87b9cb6_operator_call(visitor, entry);
+        result = Workshop_lambda_f87b9cb6_operator_call(functor, entry);
         if (result != 1)
             break;
     }
@@ -6056,14 +6056,14 @@ struct ItemArray
 };
 
 // Visits the items of type FixedStrings_strWorkshopSnapPointString until the visitor returns something other than 1.
-int ItemArray::BSTArray_ForEach_lambda_f4a1570d(TypeVisitor& visit)
+int ItemArray::BSTArray_ForEach_lambda_f4a1570d(TypeVisitor& functor)
 {
     Item** it = begin();
     Item** last = end();
     int result = 1;
     for (; it != last; ++it)
     {
-        result = visit(it);
+        result = functor(it);
         if (result != 1)
             break;
     }
@@ -6265,9 +6265,9 @@ extern GlobalEntries* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 LocalEntries* BSTSingletonImplicit_ActorValue_QInstance();
 int32_t Workshop_lambda_73807de3_operator_call(EntryVisitor* visitor, VisitEntry* entry);
 
-void ActorValue_ForEachActorValue_lambda_73807de3(EntryVisitor* visitor, uint32_t category)
+void ActorValue_ForEachActorValue_lambda_73807de3(EntryVisitor* arFunctor, uint32_t aeType)
 {
-    if (category == 5)
+    if (aeType == 5)
     {
         const EntryRange& range = BSTSingletonImplicit_ActorValue_QInstance()->activeEntries;
         VisitEntry** current = range.Begin();
@@ -6275,7 +6275,7 @@ void ActorValue_ForEachActorValue_lambda_73807de3(EntryVisitor* visitor, uint32_
         for (; current != end; ++current)
         {
             VisitEntry* entry = *current;
-            if (entry && Workshop_lambda_73807de3_operator_call(visitor, entry) == 0)
+            if (entry && Workshop_lambda_73807de3_operator_call(arFunctor, entry) == 0)
                 break;
         }
     }
@@ -6287,8 +6287,8 @@ void ActorValue_ForEachActorValue_lambda_73807de3(EntryVisitor* visitor, uint32_
         for (; current != end; ++current)
         {
             VisitEntry* entry = *current;
-            if (entry && (category == 10 || entry->category == category) && !entry->IsHidden() &&
-                Workshop_lambda_73807de3_operator_call(visitor, entry) == 0)
+            if (entry && (aeType == 10 || entry->category == aeType) && !entry->IsHidden() &&
+                Workshop_lambda_73807de3_operator_call(arFunctor, entry) == 0)
                 break;
         }
     }
@@ -6347,9 +6347,9 @@ extern GlobalEntries* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 LocalEntries* BSTSingletonImplicit_ActorValue_QInstance();
 int32_t Workshop_lambda_b030d93a_operator_call(EntryVisitor* visitor, VisitEntry* entry);
 
-void ActorValue_ForEachActorValue_lambda_b030d93a(EntryVisitor* visitor, uint32_t category)
+void ActorValue_ForEachActorValue_lambda_b030d93a(EntryVisitor* arFunctor, uint32_t aeType)
 {
-    if (category == 5)
+    if (aeType == 5)
     {
         const EntryRange& range = BSTSingletonImplicit_ActorValue_QInstance()->activeEntries;
         VisitEntry** current = range.Begin();
@@ -6357,7 +6357,7 @@ void ActorValue_ForEachActorValue_lambda_b030d93a(EntryVisitor* visitor, uint32_
         for (; current != end; ++current)
         {
             VisitEntry* entry = *current;
-            if (entry && Workshop_lambda_b030d93a_operator_call(visitor, entry) == 0)
+            if (entry && Workshop_lambda_b030d93a_operator_call(arFunctor, entry) == 0)
                 break;
         }
     }
@@ -6369,8 +6369,8 @@ void ActorValue_ForEachActorValue_lambda_b030d93a(EntryVisitor* visitor, uint32_
         for (; current != end; ++current)
         {
             VisitEntry* entry = *current;
-            if (entry && (category == 10 || entry->category == category) && !entry->IsHidden() &&
-                Workshop_lambda_b030d93a_operator_call(visitor, entry) == 0)
+            if (entry && (aeType == 10 || entry->category == aeType) && !entry->IsHidden() &&
+                Workshop_lambda_b030d93a_operator_call(arFunctor, entry) == 0)
                 break;
         }
     }
@@ -6475,7 +6475,7 @@ struct GridCellArray
 TESObjectCELL** GridCellArray_Get(GridCellArray* grid, unsigned int x, unsigned int y);
 int TESObjectCELL_ForEachReference_lambda_0d86108d(TESObjectCELL* entry, void* target);
 
-int GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_0d86108d(GridCellArray* grid, void** target, TESObjectCELL* only)
+int GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_0d86108d(GridCellArray* grid, void** arFunctor, TESObjectCELL* apStartCell)
 {
     int ok = 1;
     for (unsigned int x = 0; x < grid->iDimension && ok == 1; ++x)
@@ -6485,13 +6485,13 @@ int GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_0d86108d(GridC
             TESObjectCELL* entry = *GridCellArray_Get(grid, x, y);
             if (entry && entry->cCellState == 8)
             {
-                if (only)
+                if (apStartCell)
                 {
-                    if (only != entry)
+                    if (apStartCell != entry)
                         continue;
-                    only = 0;
+                    apStartCell = 0;
                 }
-                ok = TESObjectCELL_ForEachReference_lambda_0d86108d(entry, *target);
+                ok = TESObjectCELL_ForEachReference_lambda_0d86108d(entry, *arFunctor);
             }
         }
     }
@@ -6513,7 +6513,7 @@ struct GridCellArray
 TESObjectCELL** GridCellArray_Get(GridCellArray* grid, unsigned int x, unsigned int y);
 int TESObjectCELL_ForEachReference_lambda_e6d372fb(TESObjectCELL* entry, void* target);
 
-int GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_e6d372fb(GridCellArray* grid, void** target, TESObjectCELL* only)
+int GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_e6d372fb(GridCellArray* grid, void** arFunctor, TESObjectCELL* apStartCell)
 {
     int ok = 1;
     for (unsigned int x = 0; x < grid->iDimension && ok == 1; ++x)
@@ -6523,13 +6523,13 @@ int GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_e6d372fb(GridC
             TESObjectCELL* entry = *GridCellArray_Get(grid, x, y);
             if (entry && entry->cCellState == 8)
             {
-                if (only)
+                if (apStartCell)
                 {
-                    if (only != entry)
+                    if (apStartCell != entry)
                         continue;
-                    only = 0;
+                    apStartCell = 0;
                 }
-                ok = TESObjectCELL_ForEachReference_lambda_e6d372fb(entry, *target);
+                ok = TESObjectCELL_ForEachReference_lambda_e6d372fb(entry, *arFunctor);
             }
         }
     }
@@ -6600,24 +6600,24 @@ public:
 
 void TESObjectCELL_ForEachReference_lambda_3f2169cc(TESObjectCELL* node, void* argument);
 
-int GridCellArray::GridCellArray_ForEachAttachedCell_lambda_1b331e43(Request* request, TESObjectCELL* filter)
+int GridCellArray::GridCellArray_ForEachAttachedCell_lambda_1b331e43(Request* arFunctor, TESObjectCELL* apStartCell)
 {
     for (uint32_t row = 0; row < iDimension; ++row) {
         for (uint32_t column = 0; column < iDimension; ++column) {
             TESObjectCELL* node = GridCellArray_Get(row, column)->node;
             if (!node || node->cCellState != 8)
                 continue;
-            if (filter) {
-                if (filter != node)
+            if (apStartCell) {
+                if (apStartCell != node)
                     continue;
-                filter = 0;
+                apStartCell = 0;
             }
             void* a = (node->flags & 1) ? 0 : node->pWorldSpace;
-            TESObjectCELL* other = *request->source;
+            TESObjectCELL* other = *arFunctor->source;
             void* b = (other->flags & 1) ? 0 : other->pWorldSpace;
             if (a != b)
                 continue;
-            TESObjectCELL_ForEachReference_lambda_3f2169cc(node, request->argument);
+            TESObjectCELL_ForEachReference_lambda_3f2169cc(node, arFunctor->argument);
         }
     }
     return 1;
@@ -6642,7 +6642,7 @@ struct GridCellArray
 extern TESObjectCELL** GridCellArray_Get(GridCellArray* cells, uint32_t row, uint32_t column);
 extern void TESObjectCELL_ForEachReference_lambda_d1f6400f(TESObjectCELL* cell, void* context);
 
-int GridCellArray::ForEachAttachedCell(void** context, TESObjectCELL* skip)
+int GridCellArray::ForEachAttachedCell(void** arFunctor, TESObjectCELL* apStartCell)
 {
     for (uint32_t i = 0; i < size; ++i)
     {
@@ -6653,13 +6653,13 @@ int GridCellArray::ForEachAttachedCell(void** context, TESObjectCELL* skip)
                 continue;
             if (cell->cCellState != 8)
                 continue;
-            if (skip)
+            if (apStartCell)
             {
-                if (skip != cell)
+                if (apStartCell != cell)
                     continue;
-                skip = 0;
+                apStartCell = 0;
             }
-            TESObjectCELL_ForEachReference_lambda_d1f6400f(cell, *context);
+            TESObjectCELL_ForEachReference_lambda_d1f6400f(cell, *arFunctor);
         }
     }
     return true;
@@ -6676,7 +6676,7 @@ struct GridCellArray {
     uint32_t iDimension;
 };
 
-extern "C" int GridCellArray_ForEachAttachedCell_lambda_d67039b4(GridCellArray* self, void** a, void* b)
+extern "C" int GridCellArray_ForEachAttachedCell_lambda_d67039b4(GridCellArray* self, void** arFunctor, void* apStartCell)
 {
     uint32_t eax = self->iDimension;
     uint32_t ebp = 0;
@@ -6688,13 +6688,13 @@ extern "C" int GridCellArray_ForEachAttachedCell_lambda_d67039b4(GridCellArray* 
                     void* rax = GridCellArray_Get(self, ebp, ebx);
                     void* rcx = *static_cast<void**>(rax);
                     if (rcx != nullptr && *(reinterpret_cast<uint8_t*>(rcx) + 0x44) == 8) {
-                        if (b != nullptr) {
-                            if (b != rcx) {
+                        if (apStartCell != nullptr) {
+                            if (apStartCell != rcx) {
                                 goto next;
                             }
-                            b = nullptr;
+                            apStartCell = nullptr;
                         }
-                        TESObjectCELL_ForEachReference_lambda_1ffa9604(rcx, *a);
+                        TESObjectCELL_ForEachReference_lambda_1ffa9604(rcx, *arFunctor);
                     }
                 next:
                     ++ebx;
@@ -6718,10 +6718,10 @@ struct Holder
 
 void BGSObjectInstanceExtra_ForEachModIndexData_lambda_b40b585f(void* object, Holder** holder);
 
-void BGSObjectInstanceExtra_ForEachAttachmentIndexAndRank_lambda_aabeb3da(void* object, void* value, uint8_t flag)
+void BGSObjectInstanceExtra_ForEachAttachmentIndexAndRank_lambda_aabeb3da(void* object, void* value, uint8_t abIgnoreCollections)
 {
     Holder holder;
-    holder.flagPtr = &flag;
+    holder.flagPtr = &abIgnoreCollections;
     holder.unknown008 = value;
     Holder* holderPtr = &holder;
     BGSObjectInstanceExtra_ForEachModIndexData_lambda_b40b585f(object, &holderPtr);
@@ -6994,18 +6994,18 @@ struct ParentArgs { const BSFixedString* const* filter; void* visitor; };
 void BSTArray_ForEach_lambda_d7600ad0(void* points, const ChildArgs* args);
 void BSTArray_ForEach_lambda_83bbf3b8(void* points, const ParentArgs* args);
 
-void ForEachConnectPoint_lambda_09033b36(const TESObjectREFR* ref, void* visitor, bool parents, const BSFixedString* filter)
+void ForEachConnectPoint_lambda_09033b36(const TESObjectREFR* ref, void* arVisitor, bool abParents, const BSFixedString* apParentNameFilter)
 {
     if (!ref)
         return;
     NiAVObject* node = ref->Get3D();
     if (!node)
         return;
-    if (!parents) {
+    if (!abParents) {
         NiExtraData* extra = node->GetExtraData(BSConnectPoint_Parents_TagS);
         if (!extra)
             return;
-        ChildArgs args = { visitor };
+        ChildArgs args = { arVisitor };
         BSTArray_ForEach_lambda_d7600ad0(&extra->points, &args);
         return;
     }
@@ -7017,7 +7017,7 @@ void ForEachConnectPoint_lambda_09033b36(const TESObjectREFR* ref, void* visitor
         new (&anonymous_namespace_ForEachConnectPoint_lambda_09033b36_parentNameStr) BSFixedString("WorkshopConnectPoints");
         atexit(atexit_anonymous_namespace_ForEachConnectPoint_parentNameStr_lambda_09033b36);
     }
-    ParentArgs args = { &filter, visitor };
+    ParentArgs args = { &apParentNameFilter, arVisitor };
     BSTArray_ForEach_lambda_83bbf3b8(&extra->points, &args);
 }
 }   // namespace ns_ForEachConnectPoint_lambda_09033b36
@@ -7193,18 +7193,18 @@ struct ParentArgs { const BSFixedString* const* filter; void* visitor; };
 void BSTArray_ForEach_lambda_2489579b(void* points, const ChildArgs* args);
 void BSTArray_ForEach_lambda_e2140722(void* points, const ParentArgs* args);
 
-void ForEachConnectPoint_lambda_4b299c8a(const TESObjectREFR* ref, void* visitor, bool parents, const BSFixedString* filter)
+void ForEachConnectPoint_lambda_4b299c8a(const TESObjectREFR* ref, void* arVisitor, bool abParents, const BSFixedString* apParentNameFilter)
 {
     if (!ref)
         return;
     NiAVObject* node = ref->Get3D();
     if (!node)
         return;
-    if (!parents) {
+    if (!abParents) {
         NiExtraData* extra = node->GetExtraData(BSConnectPoint_Parents_TagS);
         if (!extra)
             return;
-        ChildArgs args = { visitor };
+        ChildArgs args = { arVisitor };
         BSTArray_ForEach_lambda_2489579b(&extra->points, &args);
         return;
     }
@@ -7216,7 +7216,7 @@ void ForEachConnectPoint_lambda_4b299c8a(const TESObjectREFR* ref, void* visitor
         new (&anonymous_namespace_ForEachConnectPoint_lambda_4b299c8a_parentNameStr) BSFixedString("WorkshopConnectPoints");
         atexit(atexit_anonymous_namespace_ForEachConnectPoint_parentNameStr_lambda_4b299c8a);
     }
-    ParentArgs args = { &filter, visitor };
+    ParentArgs args = { &apParentNameFilter, arVisitor };
     BSTArray_ForEach_lambda_e2140722(&extra->points, &args);
 }
 }   // namespace ns_ForEachConnectPoint_lambda_4b299c8a
@@ -7277,10 +7277,10 @@ struct TESContainer {
 };
 
 // Visits entries until the functor stops.
-uint32_t TESContainer::TESContainer_ForEachContainerObject_lambda_36a0db9a(FindFunctor* functor) {
+uint32_t TESContainer::TESContainer_ForEachContainerObject_lambda_36a0db9a(FindFunctor* arFunc) {
     uint32_t result = 1;
     for (uint32_t i = 0; i < uiNumContainerObjects; ++i) {
-        result = (*functor)(pContainerObjectsA[i]);
+        result = (*arFunc)(pContainerObjectsA[i]);
         if (result != 1) {
             i = uiNumContainerObjects;
         }
@@ -7403,19 +7403,19 @@ struct ContainerFunctor {
 
 // Iterates container entries and accumulates keyword-matched stack counts.
 // src: PC_PDB_2019 0x140224820
-int TESContainer_ForEachContainerObject_lambda_8b423114(TESContainer* apContainer, ContainerFunctor* apFunc)
+int TESContainer_ForEachContainerObject_lambda_8b423114(TESContainer* apContainer, ContainerFunctor* arFunc)
 {
     int result = 1;
     for (uint32_t i = 0; i < apContainer->uiNumContainerObjects; ++i) {
         ContainerObject* pEntry = apContainer->pContainerObjectsA[i];
         if (pEntry != nullptr) {
             uint32_t i_count = pEntry->i_count;
-            BGSInventoryItem& rItem = *apFunc->ritem;
+            BGSInventoryItem& rItem = *arFunc->ritem;
             rItem.pObject = pEntry->pObj;
             if (rItem.spStackData.pPtr != nullptr) {
                 rItem.spStackData.pPtr->uiCount = i_count < 1 ? 1 : i_count;
             }
-            (*apFunc->arFunctor)(*apFunc->ritem);
+            (*arFunc->arFunctor)(*arFunc->ritem);
             result = 1;
             if (result == 0) {
                 break;
@@ -7448,9 +7448,9 @@ struct TESDataHandler
     void TESDataHandler_ForEachFormOfType_lambda_5fc654ea(int group, ChildVisitor* visitor);
 };
 
-void TESDataHandler::TESDataHandler_ForEachFormOfType_lambda_5fc654ea(int group, ChildVisitor* visitor)
+void TESDataHandler::TESDataHandler_ForEachFormOfType_lambda_5fc654ea(int aeType, ChildVisitor* arFunc)
 {
-    ChildArray& children = groups[group];
+    ChildArray& children = groups[aeType];
     ChildReference** current = 0;
     if (children.count)
         current = children.entries;
@@ -7460,7 +7460,7 @@ void TESDataHandler::TESDataHandler_ForEachFormOfType_lambda_5fc654ea(int group,
     for (; current != end; ++current)
     {
         ChildReference* child = *current;
-        if (child && !Workshop_lambda_5fc654ea_operator_call(visitor, child))
+        if (child && !Workshop_lambda_5fc654ea_operator_call(arFunc, child))
             break;
     }
 }
@@ -7528,9 +7528,9 @@ inline bool CandidateVisitor::Continue(Candidate* candidate)
     return true;
 }
 
-void TESDataHandler_ForEachFormOfType_lambda_65b5a74c(TESDataHandler* registry, int32_t groupIndex, CandidateVisitor* visitor)
+void TESDataHandler_ForEachFormOfType_lambda_65b5a74c(TESDataHandler* registry, int32_t aeType, CandidateVisitor* arFunc)
 {
-    CandidateGroup& group = registry->groups[groupIndex];
+    CandidateGroup& group = registry->groups[aeType];
     const uint32_t count = group.count;
     Candidate** current = group.Iterator(0, count);
     Candidate** end = group.Iterator(count, count);
@@ -7539,7 +7539,7 @@ void TESDataHandler_ForEachFormOfType_lambda_65b5a74c(TESDataHandler* registry, 
     {
         do
         {
-            if (!visitor->Continue(*current))
+            if (!arFunc->Continue(*current))
             {
                 break;
             }
@@ -7638,9 +7638,9 @@ struct TESDataHandler {
 };
 
 // Shows the visitor every item of one list that has the filter's type and is not skipped; stops when it says so.
-void TESDataHandler::TESDataHandler_ForEachFormOfType_lambda_7d41476b(int32_t listIndex, ItemFilter& filter)
+void TESDataHandler::TESDataHandler_ForEachFormOfType_lambda_7d41476b(int32_t aeType, ItemFilter& arFunc)
 {
-    ItemList& list = lists[listIndex];
+    ItemList& list = lists[aeType];
     ListedItem** it = NULL;
     if (list.size) {
         it = static_cast<ListedItem**>(list.data);
@@ -7652,10 +7652,10 @@ void TESDataHandler::TESDataHandler_ForEachFormOfType_lambda_7d41476b(int32_t li
     for (; it != end; ++it) {
         ListedItem* item = *it;
         if (item) {
-            int32_t type = *filter.type;
+            int32_t type = *arFunc.type;
             if (type == 10 || item->type == type) {
                 if (!item->IsSkipped()) {
-                    if (filter.visitor->Workshop_lambda_b030d93a_operator_call(item) == 0) {
+                    if (arFunc.visitor->Workshop_lambda_b030d93a_operator_call(item) == 0) {
                         return;
                     }
                 }
@@ -7706,14 +7706,14 @@ struct Query {
 int Workshop_lambda_4ff8b408_operator_call(void* target, Item* item);
 
 // Walks one list and stops at the first matching item the target rejects.
-void TESDataHandler_ForEachFormOfType_lambda_9f0e8aa7(TESDataHandler* owner, int index, Query* query) {
-    for (Item* item : owner->lists[index]) {
+void TESDataHandler_ForEachFormOfType_lambda_9f0e8aa7(TESDataHandler* owner, int aeType, Query* arFunc) {
+    for (Item* item : owner->lists[aeType]) {
         if (item) {
-            int kind = *query->wanted;
+            int kind = *arFunc->wanted;
             if (kind == 10 || item->kind == kind) {
                 bool disabled = ((item->flags >> 1) & 1) != 0;
                 if (!disabled) {
-                    if (Workshop_lambda_4ff8b408_operator_call(query->target, item) == 0)
+                    if (Workshop_lambda_4ff8b408_operator_call(arFunc->target, item) == 0)
                         break;
                 }
             }
@@ -7758,16 +7758,16 @@ struct TESDataHandler
 
 int32_t Workshop_lambda_9f4fa36a_operator_call(GroupVisitor* visitor, GroupEntry* entry);
 
-void TESDataHandler::TESDataHandler_ForEachFormOfType_lambda_9f4fa36a(int32_t groupIndex, GroupVisitor* visitor)
+void TESDataHandler::TESDataHandler_ForEachFormOfType_lambda_9f4fa36a(int32_t aeType, GroupVisitor* arFunc)
 {
-    const EntryArray& group = GetGroup(groupIndex);
+    const EntryArray& group = GetGroup(aeType);
     const uint32_t count = group.count;
     GroupEntry** entry = group.GetIterator(0, count);
     GroupEntry** end = group.GetIterator(count, count);
     for (; entry != end; ++entry)
     {
         GroupEntry* current = *entry;
-        if (current && Workshop_lambda_9f4fa36a_operator_call(visitor, current) == 0)
+        if (current && Workshop_lambda_9f4fa36a_operator_call(arFunc, current) == 0)
             break;
     }
 }
@@ -7789,10 +7789,10 @@ struct TESDataHandler {
 
 int Workshop_lambda_a75a944e_operator_call(void* context, void* item);
 
-void TESDataHandler::ForEachFormOfType(int index, void* context)
-{    PointerArray& list = lists[index];
+void TESDataHandler::ForEachFormOfType(int aeType, void* arFunc)
+{    PointerArray& list = lists[aeType];
     for (void* item : list) {
-        if (item != nullptr && Workshop_lambda_a75a944e_operator_call(context, item) == 0) {
+        if (item != nullptr && Workshop_lambda_a75a944e_operator_call(arFunc, item) == 0) {
             break;
         }
     }
@@ -7924,14 +7924,14 @@ struct Query {
 int Workshop_lambda_fda6ddcd_operator_call(void* target, Item* item);
 
 // Walks one list and stops at the first matching item the target rejects.
-void TESDataHandler_ForEachFormOfType_lambda_ef5863bb(TESDataHandler* owner, int index, Query* query) {
-    for (Item* item : owner->lists[index]) {
+void TESDataHandler_ForEachFormOfType_lambda_ef5863bb(TESDataHandler* owner, int aeType, Query* arFunc) {
+    for (Item* item : owner->lists[aeType]) {
         if (item) {
-            int kind = *query->wanted;
+            int kind = *arFunc->wanted;
             if (kind == 10 || item->kind == kind) {
                 bool disabled = ((item->flags >> 1) & 1) != 0;
                 if (!disabled) {
-                    if (Workshop_lambda_fda6ddcd_operator_call(query->target, item) == 0)
+                    if (Workshop_lambda_fda6ddcd_operator_call(arFunc->target, item) == 0)
                         break;
                 }
             }
@@ -8054,7 +8054,7 @@ static bool IsEmpty(const Entry* current, const Entry* end)
 }
 
 // Calls a function on every key and value of a hash table while the result stays 1.
-int BSTScatterTableBase_ForEachImpl_BSTTuple3(Table* table, Target* target)
+int BSTScatterTableBase_ForEachImpl_BSTTuple3(Table* table, Target* aFunctor)
 {
     Entry* begin = 0;
     Entry* end = 0;
@@ -8068,7 +8068,7 @@ int BSTScatterTableBase_ForEachImpl_BSTTuple3(Table* table, Target* target)
     Entry* last = table->entries ? table->entries + table->count : 0;
     int result = 1;
     while (begin != last && result == 1) {
-        result = Workshop_lambda_752d9629_operator_call(target, begin->key, begin->value);
+        result = Workshop_lambda_752d9629_operator_call(aFunctor, begin->key, begin->value);
         do {
             ++begin;
         } while (begin < end && begin->link == 0);
@@ -8235,7 +8235,7 @@ struct SlotIterator {
 extern int Workshop_lambda_5067e6c8_operator_call(void* context, Slot* slot);
 
 // Calls a function on each occupied slot of a table until one returns something other than 1.
-void BSTScatterTableBase_ForEachImpl_lambda_5067e6c8(SlotTable* table, void** context)
+void BSTScatterTableBase_ForEachImpl_lambda_5067e6c8(SlotTable* table, void** aFunctor)
 {
     SlotIterator iterator(table);
     Slot* end = 0;
@@ -8244,7 +8244,7 @@ void BSTScatterTableBase_ForEachImpl_lambda_5067e6c8(SlotTable* table, void** co
     }
     int result = 1;
     for (; iterator.current != end && result == 1; iterator.advance()) {
-        result = Workshop_lambda_5067e6c8_operator_call(*context, iterator.current);
+        result = Workshop_lambda_5067e6c8_operator_call(*aFunctor, iterator.current);
     }
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_5067e6c8
@@ -8440,12 +8440,12 @@ struct IterTable {
     void ForEach(Wrapper* w);
 };
 
-void IterTable::ForEach(Wrapper* w) {
+void IterTable::ForEach(Wrapper* aFunctor) {
     Iter it(entries, capacity);
     IterEntry* endPtr = entries ? entries + capacity : 0;
     int32_t cont = 1;
     while (it.cur != endPtr && cont == 1) {
-        Context* c = w->ctx;
+        Context* c = aFunctor->ctx;
         void* form = TESForm_GetFormByNumericID(it.cur->key);
         if (*c->f00 != *c->f08 || form != *c->f10) {
             *c->out18 = PowerUtils_PowerGrid_CollectNodesExcludingEdge(c->f20, form, c->f28, *c->f08, *c->f10, *c->f30);
@@ -8619,13 +8619,13 @@ struct BGSListForm
 };
 
 // Offers every element to the visitor (Workshop_lambda_251a9a04_operator_call) in order, stopping at the first one it declines.
-void BGSListForm::BGSListForm_ForEachInList_lambda_251a9a04(Visitor* a_visitor)
+void BGSListForm::BGSListForm_ForEachInList_lambda_251a9a04(Visitor* arFunc)
 {
 	ArrayElement** it = m_elements.begin();
 	ArrayElement** last = m_elements.end();
 	for (; it != last; ++it)
 	{
-		if (!Workshop_lambda_251a9a04_operator_call(a_visitor, *it))
+		if (!Workshop_lambda_251a9a04_operator_call(arFunc, *it))
 			break;
 	}
 }
@@ -8661,13 +8661,13 @@ struct BGSListForm
 };
 
 // Offers every element to the visitor (Workshop_lambda_2d05d3c4_operator_call) in order, stopping at the first one it declines.
-void BGSListForm::BGSListForm_ForEachInList_lambda_2d05d3c4(Visitor* a_visitor)
+void BGSListForm::BGSListForm_ForEachInList_lambda_2d05d3c4(Visitor* arFunc)
 {
 	ArrayElement** it = m_elements.begin();
 	ArrayElement** last = m_elements.end();
 	for (; it != last; ++it)
 	{
-		if (!Workshop_lambda_2d05d3c4_operator_call(a_visitor, *it))
+		if (!Workshop_lambda_2d05d3c4_operator_call(arFunc, *it))
 			break;
 	}
 }
@@ -8705,14 +8705,14 @@ public:
 
 void Workshop_lambda_4835b2d0_operator_call(void* a, void* b, void* c, void* d, void* e);
 
-void Holder::Run(Context* ctx)
+void Holder::Run(Context* arFunc)
 {
     for (Item* item : items) {
-        void* target = *ctx->second;
+        void* target = *arFunc->second;
         if (item->type == 4) {
-            Workshop_lambda_4835b2d0_operator_call(ctx->first, target, item, target, 0);
+            Workshop_lambda_4835b2d0_operator_call(arFunc->first, target, item, target, 0);
         } else {
-            Workshop_lambda_4835b2d0_operator_call(ctx->first, target, 0, target, item);
+            Workshop_lambda_4835b2d0_operator_call(arFunc->first, target, 0, target, item);
         }
     }
 }
@@ -8748,13 +8748,13 @@ struct BGSListForm
 };
 
 // Offers every element to the visitor (Workshop_lambda_73129c84_operator_call) in order, stopping at the first one it declines.
-void BGSListForm::BGSListForm_ForEachInList_lambda_73129c84(Visitor* a_visitor)
+void BGSListForm::BGSListForm_ForEachInList_lambda_73129c84(Visitor* arFunc)
 {
 	ArrayElement** it = m_elements.begin();
 	ArrayElement** last = m_elements.end();
 	for (; it != last; ++it)
 	{
-		if (!Workshop_lambda_73129c84_operator_call(a_visitor, *it))
+		if (!Workshop_lambda_73129c84_operator_call(arFunc, *it))
 			break;
 	}
 }
@@ -8793,7 +8793,7 @@ struct BGSListForm
     void BGSListForm_ForEachInList_lambda_eeac59fc(Closure* c);
 };
 
-void BGSListForm::BGSListForm_ForEachInList_lambda_eeac59fc(Closure* c)
+void BGSListForm::BGSListForm_ForEachInList_lambda_eeac59fc(Closure* arFunc)
 {
     Form** it = begin();
     Form** last = end();
@@ -8801,8 +8801,8 @@ void BGSListForm::BGSListForm_ForEachInList_lambda_eeac59fc(Closure* c)
     {
         Form* form = *it;
         Form* typed = form && form->type == 0x66 ? form : 0;
-        *c->result = (*c->target)->BGSMaterialType_IsDescendant(typed);
-        if (*c->result != 0)
+        *arFunc->result = (*arFunc->target)->BGSMaterialType_IsDescendant(typed);
+        if (*arFunc->result != 0)
             break;
     }
 }
@@ -8917,7 +8917,7 @@ struct ExtraDataOwner
 ExtraFormList* BaseExtraList_GetExtraData(ExtraDataList* list, uint8_t type);
 int Workshop_lambda_1066354e_operator_call(FormVisitor* visitor, const uint32_t* value);
 
-void ExtraDataList_ForEachLinkedRefChild_lambda_1066354e(ExtraDataOwner* owner, FormVisitor* visitor, Form* form)
+void ExtraDataList_ForEachLinkedRefChild_lambda_1066354e(ExtraDataOwner* owner, FormVisitor* arFunc, Form* apKeyword)
 {
     ReadAccess access(owner->lock);
     ExtraFormList* list = BaseExtraList_GetExtraData(&owner->extra, 0x51);
@@ -8929,10 +8929,10 @@ void ExtraDataList_ForEachLinkedRefChild_lambda_1066354e(ExtraDataOwner* owner, 
         FormEntry* end = list->GetIterator(list->count);
         for (; entry != end; ++entry)
         {
-            if (entry->form == form)
+            if (entry->form == apKeyword)
             {
                 const uint32_t value = entry->value;
-                if (Workshop_lambda_1066354e_operator_call(visitor, &value) != 1)
+                if (Workshop_lambda_1066354e_operator_call(arFunc, &value) != 1)
                     break;
             }
         }
@@ -9019,7 +9019,7 @@ struct ExtraDataOwner
 ExtraFormList* BaseExtraList_GetExtraData(ExtraDataList* list, uint8_t type);
 int Workshop_lambda_19e96a0f_operator_call(FormVisitor* visitor, const uint32_t* value);
 
-void ExtraDataList_ForEachLinkedRefChild_lambda_19e96a0f(ExtraDataOwner* owner, FormVisitor* visitor, Form* form)
+void ExtraDataList_ForEachLinkedRefChild_lambda_19e96a0f(ExtraDataOwner* owner, FormVisitor* arFunc, Form* apKeyword)
 {
     ReadAccess access(owner->lock);
     ExtraFormList* list = BaseExtraList_GetExtraData(&owner->extra, 0x51);
@@ -9031,10 +9031,10 @@ void ExtraDataList_ForEachLinkedRefChild_lambda_19e96a0f(ExtraDataOwner* owner, 
         FormEntry* end = list->GetIterator(list->count);
         for (; entry != end; ++entry)
         {
-            if (entry->form == form)
+            if (entry->form == apKeyword)
             {
                 const uint32_t value = entry->value;
-                if (Workshop_lambda_19e96a0f_operator_call(visitor, &value) != 1)
+                if (Workshop_lambda_19e96a0f_operator_call(arFunc, &value) != 1)
                     break;
             }
         }
@@ -9124,7 +9124,7 @@ struct ReadLockScope
     }
 };
 
-void ExtraDataList_ForEachLinkedRefChild_lambda_7ea01dca(ExtraDataList* extraList, const VisitContext* context, BGSKeyword* keyword)
+void ExtraDataList_ForEachLinkedRefChild_lambda_7ea01dca(ExtraDataList* extraList, const VisitContext* arFunc, BGSKeyword* apKeyword)
 {
     ReadLockScope scope;
     scope.Enter(&extraList->lock);
@@ -9137,10 +9137,10 @@ void ExtraDataList_ForEachLinkedRefChild_lambda_7ea01dca(ExtraDataList* extraLis
         const LinkedReference* end = linked->End();
         for (; entry != end; ++entry)
         {
-            if (entry->keyword == keyword)
+            if (entry->keyword == apKeyword)
             {
                 ReferenceHandle handle = entry->handle;
-                if (Workshop_lambda_7ea01dca_operator_call(context, &handle) != 1)
+                if (Workshop_lambda_7ea01dca_operator_call(arFunc, &handle) != 1)
                     break;
             }
         }
@@ -9205,7 +9205,7 @@ public:
     void ExtraDataList_ForEachLinkedRefChildPair_lambda_6a510735(void* visitor);
 };
 
-void ExtraDataList::ExtraDataList_ForEachLinkedRefChildPair_lambda_6a510735(void* visitor)
+void ExtraDataList::ExtraDataList_ForEachLinkedRefChildPair_lambda_6a510735(void* arFunc)
 {
     Found* found;
     {
@@ -9219,7 +9219,7 @@ void ExtraDataList::ExtraDataList_ForEachLinkedRefChildPair_lambda_6a510735(void
         for (; it != last; ++it)
         {
             uint32_t value = it->value;
-            if (Workshop_lambda_6a510735_operator_call(visitor, it->key, &value) != 1)
+            if (Workshop_lambda_6a510735_operator_call(arFunc, it->key, &value) != 1)
                 break;
         }
     }
@@ -9695,7 +9695,7 @@ struct BGSObjectInstanceExtra {
 };
 
 // Walks a packed table of records, resolves each id and notifies a listener.
-void BGSObjectInstanceExtra_ForEachModIndexData_lambda_b40b585f(BGSObjectInstanceExtra* owner, void** out)
+void BGSObjectInstanceExtra_ForEachModIndexData_lambda_b40b585f(BGSObjectInstanceExtra* owner, void** arFunctor)
 {
     SubBlock* sub = owner->pValues;
     if (!sub)
@@ -9743,7 +9743,7 @@ loop_check:
             void* resolved = BGSObjectInstanceExtra_GetModFromID(value);
             if (!resolved)
                 goto next_item;
-            void** node = (void**)*out;
+            void** node = (void**)*arFunctor;
             if (entry[6] != 0)
                 goto next_item;
             if (*(uint8_t*)node[0] != 0) {
@@ -9872,11 +9872,11 @@ public:
     void BGSTypedFormValuePair_ForEachPair_lambda_6ce5cb09(const PairArray* pairs);
 };
 
-void Receiver::BGSTypedFormValuePair_ForEachPair_lambda_6ce5cb09(const PairArray* pairs)
+void Receiver::BGSTypedFormValuePair_ForEachPair_lambda_6ce5cb09(const PairArray* apPairs)
 {
-    if (pairs)
+    if (apPairs)
     {
-        for (const Pair& pair : *pairs)
+        for (const Pair& pair : *apPairs)
         {
             if (!Workshop_lambda_6ce5cb09_operator_call(pair.object, pair.value))
                 break;
@@ -9919,10 +9919,10 @@ struct ItemAdder {
 };
 
 // Passes every item/count pair of the list on, stopping at the first one that fails.
-void ItemAdder::BGSTypedFormValuePair_ForEachPair_lambda_0c7c8bb8(const ItemCountArray* items)
+void ItemAdder::BGSTypedFormValuePair_ForEachPair_lambda_0c7c8bb8(const ItemCountArray* apPairs)
 {
-    if (items) {
-        for (const ItemCount& entry : *items) {
+    if (apPairs) {
+        for (const ItemCount& entry : *apPairs) {
             if (!Workshop_lambda_0c7c8bb8_operator_call(entry.item, entry.count))
                 break;
         }
@@ -9953,11 +9953,11 @@ struct Source {
 uint32_t Workshop_lambda_c8d4f21b_operator_call(Target* target, void* key, int32_t value);
 
 // Passes each entry of the source to the target until one is refused.
-void BGSTypedFormValuePair_ForEachPair_lambda_c8d4f21b(Target* target, Source* source)
+void BGSTypedFormValuePair_ForEachPair_lambda_c8d4f21b(Target* arFunc, Source* apPairs)
 {
-    if (source) {
-        for (Entry& entry : source->entries) {
-            if (!Workshop_lambda_c8d4f21b_operator_call(target, entry.key, entry.value))
+    if (apPairs) {
+        for (Entry& entry : apPairs->entries) {
+            if (!Workshop_lambda_c8d4f21b_operator_call(arFunc, entry.key, entry.value))
                 break;
         }
     }
@@ -10057,13 +10057,13 @@ struct ExtraData
 };
 
 // Offers every element to the visitor (Workshop_lambda_189f0dc7_operator_call) in order, stopping at the first one it declines.
-void ExtraData::Workshop_ExtraData_ForEachPowerGrid_lambda_189f0dc7(Visitor* a_visitor)
+void ExtraData::Workshop_ExtraData_ForEachPowerGrid_lambda_189f0dc7(Visitor* arVisitor)
 {
 	ArrayElement** it = m_elements.begin();
 	ArrayElement** last = m_elements.end();
 	for (; it != last; ++it)
 	{
-		if (!Workshop_lambda_189f0dc7_operator_call(a_visitor, *it))
+		if (!Workshop_lambda_189f0dc7_operator_call(arVisitor, *it))
 			break;
 	}
 }
@@ -10093,13 +10093,13 @@ struct ExtraData
     void Workshop_ExtraData_ForEachPowerGrid_lambda_94b78796(GridExporter* exporter) const;
 };
 
-void ExtraData::Workshop_ExtraData_ForEachPowerGrid_lambda_94b78796(GridExporter* exporter) const
+void ExtraData::Workshop_ExtraData_ForEachPowerGrid_lambda_94b78796(GridExporter* arVisitor) const
 {
     PowerGrid** current = Iterator(0);
     PowerGrid** end = Iterator(count);
     for (; current != end; ++current)
     {
-        if (!Workshop_lambda_94b78796_operator_call(exporter, *current))
+        if (!Workshop_lambda_94b78796_operator_call(arVisitor, *current))
             break;
     }
 }
@@ -10134,13 +10134,13 @@ struct ExtraData
 };
 
 // Offers every element to the visitor (Workshop_lambda_9dd53f43_operator_call) in order, stopping at the first one it declines.
-void ExtraData::Workshop_ExtraData_ForEachPowerGrid_lambda_9dd53f43(Visitor* a_visitor)
+void ExtraData::Workshop_ExtraData_ForEachPowerGrid_lambda_9dd53f43(Visitor* arVisitor)
 {
 	ArrayElement** it = m_elements.begin();
 	ArrayElement** last = m_elements.end();
 	for (; it != last; ++it)
 	{
-		if (!Workshop_lambda_9dd53f43_operator_call(a_visitor, *it))
+		if (!Workshop_lambda_9dd53f43_operator_call(arVisitor, *it))
 			break;
 	}
 }
@@ -10281,7 +10281,7 @@ public:
     uint32_t count;
 };
 
-void ExtraData::Workshop_ExtraData_ForEachPowerGrid_lambda_fe03292a(Visitor* const& visitor)
+void ExtraData::Workshop_ExtraData_ForEachPowerGrid_lambda_fe03292a(Visitor* const& arVisitor)
 {
     void** current = count == 0 ? 0 : items;
     void** end = count == 0 ? 0 : items + count;
@@ -10289,7 +10289,7 @@ void ExtraData::Workshop_ExtraData_ForEachPowerGrid_lambda_fe03292a(Visitor* con
     {
         void* item = *current;
         if (item)
-            PowerUtils_PowerGrid_GatherAndCachePowered(item, visitor);
+            PowerUtils_PowerGrid_GatherAndCachePowered(item, arVisitor);
     }
 }
 }   // namespace ns_Workshop_ExtraData_ForEachPowerGrid_lambda_fe03292a
@@ -10451,7 +10451,7 @@ int* TESObjectREFR_GetHandle(void* form, int* out);
 int SplineUtils_GatherDirectlyConnectedSplines_operator_call(void* out, int* value, int count);
 
 // Adds the form id of every entry in the owner's mod list to the output.
-void ExtraDataList::ForEachPowerLink(void* out)
+void ExtraDataList::ForEachPowerLink(void* arFunc)
 {
     ModEntryList* list;
     {
@@ -10470,7 +10470,7 @@ void ExtraDataList::ForEachPowerLink(void* out)
         int b;
         int* p = form ? &(a = *TESObjectREFR_GetHandle(form, &tmp)) : &(b = BSUntypedPointerHandle_21_5_hNull);
         int value = *p;
-        if (SplineUtils_GatherDirectlyConnectedSplines_operator_call(out, &value, it->count) != 1)
+        if (SplineUtils_GatherDirectlyConnectedSplines_operator_call(arFunc, &value, it->count) != 1)
             break;
     }
 }
@@ -10552,7 +10552,7 @@ ObjectReference* TESForm_GetFormByNumericID(uint32_t formId);
 ReferenceHandle* TESObjectREFR_GetHandle(ObjectReference* object, ReferenceHandle* handle);
 int Workshop_UpdateAllSplinesFunc_operator_call(ChangeVisitor* visitor, ReferenceHandle* handle, uint32_t flags);
 
-void ExtraDataList::ForEachPowerLink(ChangeVisitor* visitor)
+void ExtraDataList::ForEachPowerLink(ChangeVisitor* arFunc)
 {
     ReadAccess access(ExtraRWLock);
     ChangeList* list = BaseExtraList_GetExtraData(&extra, 0xd0);
@@ -10570,7 +10570,7 @@ void ExtraDataList::ForEachPowerLink(ChangeVisitor* visitor)
                 ? *TESObjectREFR_GetHandle(object, &temporary)
                 : ReferenceHandle(BSUntypedPointerHandle_21_5_hNull);
             ReferenceHandle handle = resolved;
-            if (Workshop_UpdateAllSplinesFunc_operator_call(visitor, &handle, entry->changeFlags) != 1)
+            if (Workshop_UpdateAllSplinesFunc_operator_call(arFunc, &handle, entry->changeFlags) != 1)
                 break;
         }
     }
@@ -10651,7 +10651,7 @@ struct ReadGuard
     }
 };
 
-void ExtraDataList_ForEachPowerLink_lambda_8ba356db(ReferenceInventory* inventory, InventoryVisitor* visitor)
+void ExtraDataList_ForEachPowerLink_lambda_8ba356db(ReferenceInventory* inventory, InventoryVisitor* arFunc)
 {
     ReadGuard guard;
     guard.Enter(&inventory->lock);
@@ -10668,7 +10668,7 @@ void ExtraDataList_ForEachPowerLink_lambda_8ba356db(ReferenceInventory* inventor
             FormHandle resolved;
             const FormHandle& handle = form ? FormHandle(*TESObjectREFR_GetHandle(form, &resolved)) : FormHandle(BSUntypedPointerHandle_21_5_hNull);
             FormHandle argument(handle);
-            if (Workshop_lambda_8ba356db_operator_call(visitor, &argument, item->count) != 1)
+            if (Workshop_lambda_8ba356db_operator_call(arFunc, &argument, item->count) != 1)
                 break;
         }
     }
@@ -10720,7 +10720,7 @@ struct TESObjectCELL
     BSSpinLock lock;            // 0xc0
 };
 
-int TESObjectCELL::TESObjectCELL_ForEachReference_lambda_0d86108d(Visitor* visitor) throw()
+int TESObjectCELL::TESObjectCELL_ForEachReference_lambda_0d86108d(Visitor* aFunc) throw()
 {
     BSAutoLock guard(&lock);
     int result = 1;
@@ -10729,7 +10729,7 @@ int TESObjectCELL::TESObjectCELL_ForEachReference_lambda_0d86108d(Visitor* visit
         if (result != 1)
             break;
         Item* item = ReferencesA_pBuffer[i];
-        result = Workshop_lambda_0d86108d_operator_call(visitor, item);
+        result = Workshop_lambda_0d86108d_operator_call(aFunc, item);
     }
     return result;
 }
@@ -10804,7 +10804,7 @@ struct ScopedLock
 };
 
 // Collects the elements whose filter accepts the global owner.  src: reasoned name
-int32_t TESObjectCELL_ForEachReference_lambda_1ffa9604(Object* self, Argument* argument) throw()
+int32_t TESObjectCELL_ForEachReference_lambda_1ffa9604(Object* self, Argument* aFunc) throw()
 {
     ScopedLock guard(&self->lock);
 
@@ -10816,7 +10816,7 @@ int32_t TESObjectCELL_ForEachReference_lambda_1ffa9604(Object* self, Argument* a
         {
             if (element->filter.slot1(Workshop_WorkshopKeyword_pForm, false))
             {
-                void** slot = (void**)BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_Reserve_Workshop(argument->container);
+                void** slot = (void**)BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_Reserve_Workshop(aFunc->container);
                 if (slot != NULL)
                     *slot = element;
             }
@@ -10883,11 +10883,11 @@ struct ComponentGatherer
     BSScrapArray<ComponentEntry>* items;
 };
 
-void BGSConstructibleObject_ForEachRequiredItem_lambda_ecc49ca6(BGSConstructibleObject* object, ComponentGatherer& gatherer)
+void BGSConstructibleObject_ForEachRequiredItem_lambda_ecc49ca6(BGSConstructibleObject* object, ComponentGatherer& arFunc)
 {
     if (object->requiredItems) {
         for (ComponentEntry& entry : *object->requiredItems) {
-            Workshop::AggregateItemAndCount(*gatherer.items, entry.first, entry.second);
+            Workshop::AggregateItemAndCount(*arFunc.items, entry.first, entry.second);
         }
     }
 }
@@ -11220,11 +11220,11 @@ struct LinkedChildVisit {
 extern BGSKeyword* WorkshopStackedItemParentObject_pForm;
 void ExtraDataList_ForEachLinkedRefChild_lambda_6cf27b34(ExtraDataList* list, const LinkedChildVisit& visit, BGSKeyword* keyword);
 
-extern "C" void Workshop_ForEachStackedItem_lambda_77b646b0(TESObjectREFR* reference, void* context, uint32_t depth)
+extern "C" void Workshop_ForEachStackedItem_lambda_77b646b0(TESObjectREFR* apParent, void* arFunc, uint32_t aLevel)
 {
-    if (reference && WorkshopStackedItemParentObject_pForm) {
-        LinkedChildVisit visit = { context, &depth };
-        ExtraDataList_ForEachLinkedRefChild_lambda_6cf27b34(reference->extraList, visit, WorkshopStackedItemParentObject_pForm);
+    if (apParent && WorkshopStackedItemParentObject_pForm) {
+        LinkedChildVisit visit = { arFunc, &aLevel };
+        ExtraDataList_ForEachLinkedRefChild_lambda_6cf27b34(apParent->extraList, visit, WorkshopStackedItemParentObject_pForm);
     }
 }
 }   // namespace ns_Workshop_ForEachStackedItem_lambda_77b646b0
@@ -11301,11 +11301,11 @@ struct LinkedChildVisit {
 extern BGSKeyword* WorkshopStackedItemParentObject_pForm;
 void ExtraDataList_ForEachLinkedRefChild_lambda_3425b214(ExtraDataList* list, const LinkedChildVisit& visit, BGSKeyword* keyword);
 
-extern "C" void Workshop_ForEachStackedItem_lambda_81d1e7e1(TESObjectREFR* reference, void* context, uint32_t depth)
+extern "C" void Workshop_ForEachStackedItem_lambda_81d1e7e1(TESObjectREFR* apParent, void* arFunc, uint32_t aLevel)
 {
-    if (reference && WorkshopStackedItemParentObject_pForm) {
-        LinkedChildVisit visit = { context, &depth };
-        ExtraDataList_ForEachLinkedRefChild_lambda_3425b214(reference->extraList, visit, WorkshopStackedItemParentObject_pForm);
+    if (apParent && WorkshopStackedItemParentObject_pForm) {
+        LinkedChildVisit visit = { arFunc, &aLevel };
+        ExtraDataList_ForEachLinkedRefChild_lambda_3425b214(apParent->extraList, visit, WorkshopStackedItemParentObject_pForm);
     }
 }
 }   // namespace ns_Workshop_ForEachStackedItem_lambda_81d1e7e1
@@ -11365,16 +11365,16 @@ struct QueryRequest
     const int* value;
 };
 
-void Workshop_ForEachStackedItem_lambda_842672ac(TESObjectREFR* object, const void* item, int value)
+void Workshop_ForEachStackedItem_lambda_842672ac(TESObjectREFR* apParent, const void* arFunc, int aLevel)
 {
-    if (!object)
+    if (!apParent)
         return;
     if (!WorkshopStackedItemParentObject_pForm)
         return;
     QueryRequest request;
-    request.item = item;
-    request.value = &value;
-    ExtraDataList_ForEachLinkedRefChild_lambda_2babbac5(object->spExtraList, &request, WorkshopStackedItemParentObject_pForm);
+    request.item = arFunc;
+    request.value = &aLevel;
+    ExtraDataList_ForEachLinkedRefChild_lambda_2babbac5(apParent->spExtraList, &request, WorkshopStackedItemParentObject_pForm);
 }
 }   // namespace ns_Workshop_ForEachStackedItem_lambda_842672ac
 
@@ -11426,16 +11426,16 @@ struct LocalQueryRequest
     const int* value;
 };
 
-void Workshop_ForEachStackedItem_lambda_c8f80208(TESObjectREFR* object, const void* item, int value)
+void Workshop_ForEachStackedItem_lambda_c8f80208(TESObjectREFR* apParent, const void* arFunc, int aLevel)
 {
-    if (object == nullptr)
+    if (apParent == nullptr)
         return;
     if (WorkshopStackedItemParentObject_pForm == nullptr)
         return;
     LocalQueryRequest request;
-    request.item = item;
-    request.value = &value;
-    ExtraDataList_ForEachLinkedRefChild_lambda_7ea01dca(object->spExtraList, &request, WorkshopStackedItemParentObject_pForm);
+    request.item = arFunc;
+    request.value = &aLevel;
+    ExtraDataList_ForEachLinkedRefChild_lambda_7ea01dca(apParent->spExtraList, &request, WorkshopStackedItemParentObject_pForm);
 }
 }   // namespace ns_Workshop_ForEachStackedItem_lambda_c8f80208
 
@@ -11491,16 +11491,16 @@ struct ForwardedArguments
 extern void* WorkshopStackedItemParentObject_pForm;
 void ExtraDataList_ForEachLinkedRefChild_lambda_e4fa9703(void* context, const ForwardedArguments& arguments, void* shared, void* fourth);
 
-void Workshop_ForEachStackedItem_lambda_e8f54d4d(TESObjectREFR* context, void* value, uint32_t count, void* fourth)
+void Workshop_ForEachStackedItem_lambda_e8f54d4d(TESObjectREFR* apParent, void* arFunc, uint32_t aLevel, void* fourth)
 {
-    if (context == 0)
+    if (apParent == 0)
         return;
 
     void* shared = WorkshopStackedItemParentObject_pForm;
     if (shared == 0)
         return;
 
-    ExtraDataList_ForEachLinkedRefChild_lambda_e4fa9703(context->spExtraList, ForwardedArguments(value, &count), shared, fourth);
+    ExtraDataList_ForEachLinkedRefChild_lambda_e4fa9703(apParent->spExtraList, ForwardedArguments(arFunc, &aLevel), shared, fourth);
 }
 }   // namespace ns_Workshop_ForEachStackedItem_lambda_e8f54d4d
 
@@ -11518,18 +11518,18 @@ void ExtraDataList_ForEachLinkedRefChild_lambda_1e128cbe(void* payload, void** a
 
 // Forwards to the current handler when one is installed, passing the holder's
 // subject and a two-slot argument pack.
-void Workshop_ForEachStackedItem_lambda_f78f5459(TESObjectREFR* self, void* subject, unsigned int mode)
+void Workshop_ForEachStackedItem_lambda_f78f5459(TESObjectREFR* apParent, void* arFunc, unsigned int aLevel)
 {
-    if (self == NULL) {
+    if (apParent == NULL) {
         return;
     }
 
     void* handler = WorkshopStackedItemParentObject_pForm;
     if (handler != NULL) {
         void* args[2];
-        args[0] = subject;
-        args[1] = &mode;
-        ExtraDataList_ForEachLinkedRefChild_lambda_1e128cbe(self->spExtraList, args, handler);
+        args[0] = arFunc;
+        args[1] = &aLevel;
+        ExtraDataList_ForEachLinkedRefChild_lambda_1e128cbe(apParent->spExtraList, args, handler);
     }
 }
 }   // namespace ns_Workshop_ForEachStackedItem_lambda_f78f5459
@@ -11548,18 +11548,18 @@ void ExtraDataList_ForEachLinkedRefChild_lambda_19e96a0f(void* payload, void** a
 
 // Forwards to the current handler when one is installed, passing the holder's
 // subject and a two-slot argument pack.
-void Workshop_ForEachStackedItem_lambda_fa8d5452(TESObjectREFR* self, void* subject, unsigned int mode)
+void Workshop_ForEachStackedItem_lambda_fa8d5452(TESObjectREFR* apParent, void* arFunc, unsigned int aLevel)
 {
-    if (self == NULL) {
+    if (apParent == NULL) {
         return;
     }
 
     void* handler = WorkshopStackedItemParentObject_pForm;
     if (handler != NULL) {
         void* args[2];
-        args[0] = subject;
-        args[1] = &mode;
-        ExtraDataList_ForEachLinkedRefChild_lambda_19e96a0f(self->spExtraList, args, handler);
+        args[0] = arFunc;
+        args[1] = &aLevel;
+        ExtraDataList_ForEachLinkedRefChild_lambda_19e96a0f(apParent->spExtraList, args, handler);
     }
 }
 }   // namespace ns_Workshop_ForEachStackedItem_lambda_fa8d5452
@@ -11584,13 +11584,13 @@ struct HashTable {
     HashEntry* end;       // 0x10
 };
 
-bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESObjectREFR_BSTArray_Workshop(HashTable* table, HashEntry* buckets, uint32_t hash, void** key, void** out)
+bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESObjectREFR_BSTArray_Workshop(HashTable* table, HashEntry* apTable, uint32_t auiHashValue, void** aKey, void** aValue)
 {
     HashEntry* found = 0;
-    if (buckets != 0) {
-        HashEntry* entry = &buckets[(table->bucketCount - 1) & hash];
+    if (apTable != 0) {
+        HashEntry* entry = &apTable[(table->bucketCount - 1) & auiHashValue];
         if (entry != 0 && entry->next != 0) {
-            void* wanted = *key;
+            void* wanted = *aKey;
             do {
                 if (entry->key == wanted) {
                     found = entry;
@@ -11602,7 +11602,7 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESObjectREFR_BSTArray_Wo
     }
     bool ok = found != 0;
     if (ok)
-        *out = found->value;
+        *aValue = found->value;
     return ok;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESObjectREFR_BSTArray_Workshop
@@ -11667,16 +11667,16 @@ struct ScatterTable
     HashEntry* sentinel;
 };
 
-bool BSTScatterTableKernel_GetAt_BSTSet_PowerUtils_GridConnection_NoOpPreviousValueFunctor(const ScatterTable* table, HashEntry* entries, uint32_t hash, const uint32_t& key)
+bool BSTScatterTableKernel_GetAt_BSTSet_PowerUtils_GridConnection_NoOpPreviousValueFunctor(const ScatterTable* table, HashEntry* apTable, uint32_t auiHashValue, const uint32_t& aKey)
 {
     HashEntry* found = 0;
-    if (entries)
+    if (apTable)
     {
-        const size_t bucket = size_t(table->capacity - 1) & hash;
-        HashEntry* entry = entries + bucket;
+        const size_t bucket = size_t(table->capacity - 1) & auiHashValue;
+        HashEntry* entry = apTable + bucket;
         if (entry && entry->next)
         {
-            const uint32_t searchKey = key;
+            const uint32_t searchKey = aKey;
             do
             {
                 if (entry->key == searchKey)
@@ -11707,11 +11707,11 @@ struct BSTEventSinkWorkshop_BuildableAreaEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_Workshop_BuildableAreaEvent_ArrayEqualFunctor(BSTEventSinkWorkshop_BuildableAreaEventPtrArray& array, BSTEventSinkWorkshop_BuildableAreaEvent*& key, BSTEventSinkWorkshop_BuildableAreaEventEqualFunctor& equal)
+bool IsInArray_Workshop_BuildableAreaEvent_ArrayEqualFunctor(BSTEventSinkWorkshop_BuildableAreaEventPtrArray& arArray, BSTEventSinkWorkshop_BuildableAreaEvent*& arValue, BSTEventSinkWorkshop_BuildableAreaEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkWorkshop_BuildableAreaEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkWorkshop_BuildableAreaEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -11729,11 +11729,11 @@ struct BSTEventSinkWorkshop_BuildableAreaEventPtrArray : BSTArrayHeapAllocator, 
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_BSTEventSink_Workshop_BuildableAreaEvent(BSTEventSinkWorkshop_BuildableAreaEventPtrArray& array, BSTEventSinkWorkshop_BuildableAreaEvent*& key)
+bool IsInArray_BSTEventSink_Workshop_BuildableAreaEvent(BSTEventSinkWorkshop_BuildableAreaEventPtrArray& arArray, BSTEventSinkWorkshop_BuildableAreaEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkWorkshop_BuildableAreaEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkWorkshop_BuildableAreaEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -11756,11 +11756,11 @@ struct BSTEventSinkWorkshop_ItemDestroyedEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_Workshop_ItemDestroyedEvent_ArrayEqualFunctor(BSTEventSinkWorkshop_ItemDestroyedEventPtrArray& array, BSTEventSinkWorkshop_ItemDestroyedEvent*& key, BSTEventSinkWorkshop_ItemDestroyedEventEqualFunctor& equal)
+bool IsInArray_Workshop_ItemDestroyedEvent_ArrayEqualFunctor(BSTEventSinkWorkshop_ItemDestroyedEventPtrArray& arArray, BSTEventSinkWorkshop_ItemDestroyedEvent*& arValue, BSTEventSinkWorkshop_ItemDestroyedEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkWorkshop_ItemDestroyedEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkWorkshop_ItemDestroyedEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -11778,11 +11778,11 @@ struct BSTEventSinkWorkshop_ItemDestroyedEventPtrArray : BSTArrayHeapAllocator, 
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_BSTEventSink_Workshop_ItemDestroyedEvent(BSTEventSinkWorkshop_ItemDestroyedEventPtrArray& array, BSTEventSinkWorkshop_ItemDestroyedEvent*& key)
+bool IsInArray_BSTEventSink_Workshop_ItemDestroyedEvent(BSTEventSinkWorkshop_ItemDestroyedEventPtrArray& arArray, BSTEventSinkWorkshop_ItemDestroyedEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkWorkshop_ItemDestroyedEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkWorkshop_ItemDestroyedEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -11805,11 +11805,11 @@ struct BSTEventSinkWorkshop_ItemGrabbedEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_Workshop_ItemGrabbedEvent_ArrayEqualFunctor(BSTEventSinkWorkshop_ItemGrabbedEventPtrArray& array, BSTEventSinkWorkshop_ItemGrabbedEvent*& key, BSTEventSinkWorkshop_ItemGrabbedEventEqualFunctor& equal)
+bool IsInArray_Workshop_ItemGrabbedEvent_ArrayEqualFunctor(BSTEventSinkWorkshop_ItemGrabbedEventPtrArray& arArray, BSTEventSinkWorkshop_ItemGrabbedEvent*& arValue, BSTEventSinkWorkshop_ItemGrabbedEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkWorkshop_ItemGrabbedEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkWorkshop_ItemGrabbedEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -11827,11 +11827,11 @@ struct BSTEventSinkWorkshop_ItemGrabbedEventPtrArray : BSTArrayHeapAllocator, BS
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_BSTEventSink_Workshop_ItemGrabbedEvent(BSTEventSinkWorkshop_ItemGrabbedEventPtrArray& array, BSTEventSinkWorkshop_ItemGrabbedEvent*& key)
+bool IsInArray_BSTEventSink_Workshop_ItemGrabbedEvent(BSTEventSinkWorkshop_ItemGrabbedEventPtrArray& arArray, BSTEventSinkWorkshop_ItemGrabbedEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkWorkshop_ItemGrabbedEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkWorkshop_ItemGrabbedEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -11854,11 +11854,11 @@ struct BSTEventSinkWorkshop_ItemMovedEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_Workshop_ItemMovedEvent_ArrayEqualFunctor(BSTEventSinkWorkshop_ItemMovedEventPtrArray& array, BSTEventSinkWorkshop_ItemMovedEvent*& key, BSTEventSinkWorkshop_ItemMovedEventEqualFunctor& equal)
+bool IsInArray_Workshop_ItemMovedEvent_ArrayEqualFunctor(BSTEventSinkWorkshop_ItemMovedEventPtrArray& arArray, BSTEventSinkWorkshop_ItemMovedEvent*& arValue, BSTEventSinkWorkshop_ItemMovedEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkWorkshop_ItemMovedEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkWorkshop_ItemMovedEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -11876,11 +11876,11 @@ struct BSTEventSinkWorkshop_ItemMovedEventPtrArray : BSTArrayHeapAllocator, BSTA
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_BSTEventSink_Workshop_ItemMovedEvent(BSTEventSinkWorkshop_ItemMovedEventPtrArray& array, BSTEventSinkWorkshop_ItemMovedEvent*& key)
+bool IsInArray_BSTEventSink_Workshop_ItemMovedEvent(BSTEventSinkWorkshop_ItemMovedEventPtrArray& arArray, BSTEventSinkWorkshop_ItemMovedEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkWorkshop_ItemMovedEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkWorkshop_ItemMovedEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -11903,11 +11903,11 @@ struct BSTEventSinkWorkshop_ItemPlacedEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_Workshop_ItemPlacedEvent_ArrayEqualFunctor(BSTEventSinkWorkshop_ItemPlacedEventPtrArray& array, BSTEventSinkWorkshop_ItemPlacedEvent*& key, BSTEventSinkWorkshop_ItemPlacedEventEqualFunctor& equal)
+bool IsInArray_Workshop_ItemPlacedEvent_ArrayEqualFunctor(BSTEventSinkWorkshop_ItemPlacedEventPtrArray& arArray, BSTEventSinkWorkshop_ItemPlacedEvent*& arValue, BSTEventSinkWorkshop_ItemPlacedEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkWorkshop_ItemPlacedEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkWorkshop_ItemPlacedEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -11925,11 +11925,11 @@ struct BSTEventSinkWorkshop_ItemPlacedEventPtrArray : BSTArrayHeapAllocator, BST
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_BSTEventSink_Workshop_ItemPlacedEvent(BSTEventSinkWorkshop_ItemPlacedEventPtrArray& array, BSTEventSinkWorkshop_ItemPlacedEvent*& key)
+bool IsInArray_BSTEventSink_Workshop_ItemPlacedEvent(BSTEventSinkWorkshop_ItemPlacedEventPtrArray& arArray, BSTEventSinkWorkshop_ItemPlacedEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkWorkshop_ItemPlacedEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkWorkshop_ItemPlacedEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -11952,11 +11952,11 @@ struct BSTEventSinkWorkshop_ItemRepairedEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_Workshop_ItemRepairedEvent_ArrayEqualFunctor(BSTEventSinkWorkshop_ItemRepairedEventPtrArray& array, BSTEventSinkWorkshop_ItemRepairedEvent*& key, BSTEventSinkWorkshop_ItemRepairedEventEqualFunctor& equal)
+bool IsInArray_Workshop_ItemRepairedEvent_ArrayEqualFunctor(BSTEventSinkWorkshop_ItemRepairedEventPtrArray& arArray, BSTEventSinkWorkshop_ItemRepairedEvent*& arValue, BSTEventSinkWorkshop_ItemRepairedEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkWorkshop_ItemRepairedEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkWorkshop_ItemRepairedEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -11974,11 +11974,11 @@ struct BSTEventSinkWorkshop_ItemRepairedEventPtrArray : BSTArrayHeapAllocator, B
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_BSTEventSink_Workshop_ItemRepairedEvent(BSTEventSinkWorkshop_ItemRepairedEventPtrArray& array, BSTEventSinkWorkshop_ItemRepairedEvent*& key)
+bool IsInArray_BSTEventSink_Workshop_ItemRepairedEvent(BSTEventSinkWorkshop_ItemRepairedEventPtrArray& arArray, BSTEventSinkWorkshop_ItemRepairedEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkWorkshop_ItemRepairedEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkWorkshop_ItemRepairedEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -12001,11 +12001,11 @@ struct BSTEventSinkWorkshop_ItemScrappedEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_Workshop_ItemScrappedEvent_ArrayEqualFunctor(BSTEventSinkWorkshop_ItemScrappedEventPtrArray& array, BSTEventSinkWorkshop_ItemScrappedEvent*& key, BSTEventSinkWorkshop_ItemScrappedEventEqualFunctor& equal)
+bool IsInArray_Workshop_ItemScrappedEvent_ArrayEqualFunctor(BSTEventSinkWorkshop_ItemScrappedEventPtrArray& arArray, BSTEventSinkWorkshop_ItemScrappedEvent*& arValue, BSTEventSinkWorkshop_ItemScrappedEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkWorkshop_ItemScrappedEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkWorkshop_ItemScrappedEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -12023,11 +12023,11 @@ struct BSTEventSinkWorkshop_ItemScrappedEventPtrArray : BSTArrayHeapAllocator, B
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_BSTEventSink_Workshop_ItemScrappedEvent(BSTEventSinkWorkshop_ItemScrappedEventPtrArray& array, BSTEventSinkWorkshop_ItemScrappedEvent*& key)
+bool IsInArray_BSTEventSink_Workshop_ItemScrappedEvent(BSTEventSinkWorkshop_ItemScrappedEventPtrArray& arArray, BSTEventSinkWorkshop_ItemScrappedEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkWorkshop_ItemScrappedEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkWorkshop_ItemScrappedEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -12050,11 +12050,11 @@ struct BSTEventSinkPickRefUpdateEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_PickRefUpdateEvent_ArrayEqualFunctor(BSTEventSinkPickRefUpdateEventPtrArray& array, BSTEventSinkPickRefUpdateEvent*& key, BSTEventSinkPickRefUpdateEventEqualFunctor& equal)
+bool IsInArray_PickRefUpdateEvent_ArrayEqualFunctor(BSTEventSinkPickRefUpdateEventPtrArray& arArray, BSTEventSinkPickRefUpdateEvent*& arValue, BSTEventSinkPickRefUpdateEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkPickRefUpdateEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkPickRefUpdateEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -12072,11 +12072,11 @@ struct BSTEventSinkPickRefUpdateEventPtrArray : BSTArrayHeapAllocator, BSTArrayB
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_BSTEventSink_PickRefUpdateEvent(BSTEventSinkPickRefUpdateEventPtrArray& array, BSTEventSinkPickRefUpdateEvent*& key)
+bool IsInArray_BSTEventSink_PickRefUpdateEvent(BSTEventSinkPickRefUpdateEventPtrArray& arArray, BSTEventSinkPickRefUpdateEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkPickRefUpdateEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkPickRefUpdateEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -12099,11 +12099,11 @@ struct BSTEventSinkWorkshop_PlacementStatusEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_Workshop_PlacementStatusEvent_ArrayEqualFunctor(BSTEventSinkWorkshop_PlacementStatusEventPtrArray& array, BSTEventSinkWorkshop_PlacementStatusEvent*& key, BSTEventSinkWorkshop_PlacementStatusEventEqualFunctor& equal)
+bool IsInArray_Workshop_PlacementStatusEvent_ArrayEqualFunctor(BSTEventSinkWorkshop_PlacementStatusEventPtrArray& arArray, BSTEventSinkWorkshop_PlacementStatusEvent*& arValue, BSTEventSinkWorkshop_PlacementStatusEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkWorkshop_PlacementStatusEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkWorkshop_PlacementStatusEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -12121,11 +12121,11 @@ struct BSTEventSinkWorkshop_PlacementStatusEventPtrArray : BSTArrayHeapAllocator
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_BSTEventSink_Workshop_PlacementStatusEvent(BSTEventSinkWorkshop_PlacementStatusEventPtrArray& array, BSTEventSinkWorkshop_PlacementStatusEvent*& key)
+bool IsInArray_BSTEventSink_Workshop_PlacementStatusEvent(BSTEventSinkWorkshop_PlacementStatusEventPtrArray& arArray, BSTEventSinkWorkshop_PlacementStatusEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkWorkshop_PlacementStatusEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkWorkshop_PlacementStatusEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -12148,11 +12148,11 @@ struct BSTEventSinkWorkshop_PowerOffEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_Workshop_PowerOffEvent_ArrayEqualFunctor(BSTEventSinkWorkshop_PowerOffEventPtrArray& array, BSTEventSinkWorkshop_PowerOffEvent*& key, BSTEventSinkWorkshop_PowerOffEventEqualFunctor& equal)
+bool IsInArray_Workshop_PowerOffEvent_ArrayEqualFunctor(BSTEventSinkWorkshop_PowerOffEventPtrArray& arArray, BSTEventSinkWorkshop_PowerOffEvent*& arValue, BSTEventSinkWorkshop_PowerOffEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkWorkshop_PowerOffEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkWorkshop_PowerOffEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -12170,11 +12170,11 @@ struct BSTEventSinkWorkshop_PowerOffEventPtrArray : BSTArrayHeapAllocator, BSTAr
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_BSTEventSink_Workshop_PowerOffEvent(BSTEventSinkWorkshop_PowerOffEventPtrArray& array, BSTEventSinkWorkshop_PowerOffEvent*& key)
+bool IsInArray_BSTEventSink_Workshop_PowerOffEvent(BSTEventSinkWorkshop_PowerOffEventPtrArray& arArray, BSTEventSinkWorkshop_PowerOffEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkWorkshop_PowerOffEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkWorkshop_PowerOffEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -12197,11 +12197,11 @@ struct BSTEventSinkWorkshop_PowerOnEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_Workshop_PowerOnEvent_ArrayEqualFunctor(BSTEventSinkWorkshop_PowerOnEventPtrArray& array, BSTEventSinkWorkshop_PowerOnEvent*& key, BSTEventSinkWorkshop_PowerOnEventEqualFunctor& equal)
+bool IsInArray_Workshop_PowerOnEvent_ArrayEqualFunctor(BSTEventSinkWorkshop_PowerOnEventPtrArray& arArray, BSTEventSinkWorkshop_PowerOnEvent*& arValue, BSTEventSinkWorkshop_PowerOnEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkWorkshop_PowerOnEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkWorkshop_PowerOnEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -12219,11 +12219,11 @@ struct BSTEventSinkWorkshop_PowerOnEventPtrArray : BSTArrayHeapAllocator, BSTArr
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_BSTEventSink_Workshop_PowerOnEvent(BSTEventSinkWorkshop_PowerOnEventPtrArray& array, BSTEventSinkWorkshop_PowerOnEvent*& key)
+bool IsInArray_BSTEventSink_Workshop_PowerOnEvent(BSTEventSinkWorkshop_PowerOnEventPtrArray& arArray, BSTEventSinkWorkshop_PowerOnEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkWorkshop_PowerOnEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkWorkshop_PowerOnEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -12246,11 +12246,11 @@ struct BSTEventSinkWorkshop_WorkshopModeEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_Workshop_WorkshopModeEvent_ArrayEqualFunctor(BSTEventSinkWorkshop_WorkshopModeEventPtrArray& array, BSTEventSinkWorkshop_WorkshopModeEvent*& key, BSTEventSinkWorkshop_WorkshopModeEventEqualFunctor& equal)
+bool IsInArray_Workshop_WorkshopModeEvent_ArrayEqualFunctor(BSTEventSinkWorkshop_WorkshopModeEventPtrArray& arArray, BSTEventSinkWorkshop_WorkshopModeEvent*& arValue, BSTEventSinkWorkshop_WorkshopModeEventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkWorkshop_WorkshopModeEvent**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkWorkshop_WorkshopModeEvent**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -12268,11 +12268,11 @@ struct BSTEventSinkWorkshop_WorkshopModeEventPtrArray : BSTArrayHeapAllocator, B
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_BSTEventSink_Workshop_WorkshopModeEvent(BSTEventSinkWorkshop_WorkshopModeEventPtrArray& array, BSTEventSinkWorkshop_WorkshopModeEvent*& key)
+bool IsInArray_BSTEventSink_Workshop_WorkshopModeEvent(BSTEventSinkWorkshop_WorkshopModeEventPtrArray& arArray, BSTEventSinkWorkshop_WorkshopModeEvent*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkWorkshop_WorkshopModeEvent**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkWorkshop_WorkshopModeEvent**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -12929,23 +12929,23 @@ struct Node {
     Node* kids[1];
 };
 
-int BSTBTreePolicy_IterateNode_lambda_e48c2df3(Node* node, void** arg)
+int BSTBTreePolicy_IterateNode_lambda_e48c2df3(Node* apNode, void** arFunctor)
 {
-    uint32_t count = *(uint32_t*)((uint8_t*)node + 0x68);
+    uint32_t count = *(uint32_t*)((uint8_t*)apNode + 0x68);
     int r = 1;
     if (count != 0)
     {
-        Node** kid = (Node**)((uint8_t*)node + 0x30);
-        void** item = (void**)node;
+        Node** kid = (Node**)((uint8_t*)apNode + 0x30);
+        void** item = (void**)apNode;
         do
         {
             if (*kid)
             {
-                r = BSTBTreePolicy_IterateNode_lambda_e48c2df3(*kid, arg);
+                r = BSTBTreePolicy_IterateNode_lambda_e48c2df3(*kid, arFunctor);
                 if (r != 1)
                     return r;
             }
-            r = Workshop_lambda_e48c2df3_operator_call(*arg, *item);
+            r = Workshop_lambda_e48c2df3_operator_call(*arFunctor, *item);
             if (r != 1)
                 return r;
             kid++;
@@ -12953,7 +12953,7 @@ int BSTBTreePolicy_IterateNode_lambda_e48c2df3(Node* node, void** arg)
             count--;
         } while (count != 0);
         if (*kid)
-            r = BSTBTreePolicy_IterateNode_lambda_e48c2df3(*kid, arg);
+            r = BSTBTreePolicy_IterateNode_lambda_e48c2df3(*kid, arFunctor);
         return r;
     }
     return 1;
@@ -12972,7 +12972,7 @@ extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 #define SCATTER_TABLE_COUNTS_DECLARED
 #endif
 
-void BSTScatterTableBase_KillTable_uint_BSTSet_PowerUtils_GridConnection(unsigned char* table, void (*destroy)(void* key, void* value), bool releaseStorage)
+void BSTScatterTableBase_KillTable_uint_BSTSet_PowerUtils_GridConnection(unsigned char* table, void (*aFunctor)(void* key, void* value), bool abFreeMemory)
 {
     ScatterTableCounts& counts = *reinterpret_cast<ScatterTableCounts*>(table + 4);
     unsigned char*& entries = *reinterpret_cast<unsigned char**>(table + 32);
@@ -12981,11 +12981,11 @@ void BSTScatterTableBase_KillTable_uint_BSTSet_PowerUtils_GridConnection(unsigne
         for (uint32_t remaining = counts.capacity; remaining--; entry += 24) {
             void*& next = *reinterpret_cast<void**>(entry + 16);
             if (next) {
-                destroy(entry, entry + 8);
+                aFunctor(entry, entry + 8);
                 next = nullptr;
             }
         }
-        if (releaseStorage) {
+        if (abFreeMemory) {
             unsigned char* storage = entries;
             if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -13015,7 +13015,7 @@ extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 #define SCATTER_TABLE_COUNTS_DECLARED
 #endif
 
-void BSTScatterTableBase_KillTable_BSTTuple3(unsigned char* table, void (*destroy)(void* key, void* value), bool releaseStorage)
+void BSTScatterTableBase_KillTable_BSTTuple3(unsigned char* table, void (*aFunctor)(void* key, void* value), bool abFreeMemory)
 {
     ScatterTableCounts& counts = *reinterpret_cast<ScatterTableCounts*>(table + 4);
     unsigned char*& entries = *reinterpret_cast<unsigned char**>(table + 32);
@@ -13024,11 +13024,11 @@ void BSTScatterTableBase_KillTable_BSTTuple3(unsigned char* table, void (*destro
         for (uint32_t remaining = counts.capacity; remaining--; entry += 24) {
             void*& next = *reinterpret_cast<void**>(entry + 16);
             if (next) {
-                destroy(entry, entry + 8);
+                aFunctor(entry, entry + 8);
                 next = nullptr;
             }
         }
-        if (releaseStorage) {
+        if (abFreeMemory) {
             unsigned char* storage = entries;
             if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -13080,7 +13080,7 @@ inline void FreeEntries(Entry* entries)
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, entries, false);
 }
 
-void BSTScatterTableBase_KillTable_PowerUtils_GridConnection(ScatterTable* table, void (*clear)(Entry* target, Entry* source), bool freeEntries)
+void BSTScatterTableBase_KillTable_PowerUtils_GridConnection(ScatterTable* table, void (*aFunctor)(Entry* target, Entry* source), bool abFreeMemory)
 {
     Entry* entry = table->entries;
     if (entry)
@@ -13091,13 +13091,13 @@ void BSTScatterTableBase_KillTable_PowerUtils_GridConnection(ScatterTable* table
             --remaining;
             if (entry->next)
             {
-                clear(entry, entry);
+                aFunctor(entry, entry);
                 entry->next = 0;
             }
             ++entry;
         }
 
-        if (freeEntries)
+        if (abFreeMemory)
         {
             FreeEntries(table->entries);
             table->capacity = 0;
@@ -13131,7 +13131,7 @@ struct Table {
     char pad[4]; unsigned int capacity; unsigned int free; unsigned int good; char pad2[0x10]; Entry* entries;
     void BSTScatterTableBase_KillTable_BSTSet_PowerUtils_GridConnection_BSContainer(void* unused, bool release);
 };
-void Table::BSTScatterTableBase_KillTable_BSTSet_PowerUtils_GridConnection_BSContainer(void* unused, bool release) {
+void Table::BSTScatterTableBase_KillTable_BSTSet_PowerUtils_GridConnection_BSContainer(void* aFunctor, bool abFreeMemory) {
     if (entries) {
         Entry* e = entries;
         unsigned int n = capacity;
@@ -13147,7 +13147,7 @@ void Table::BSTScatterTableBase_KillTable_BSTSet_PowerUtils_GridConnection_BSCon
             }
             ++e;
         }
-        if (release) {
+        if (abFreeMemory) {
             Free(entries);
             capacity = 0;
             entries = 0;
@@ -13988,16 +13988,16 @@ struct Pool {
 
 bool BSTBTreePolicy_RemoveEntry_TESObjectREFR_BSTScrapSet_BSTObjectArenaScrapAlloc_uint(Pool* self, Node* node, int* out, void* a, void* b);
 
-bool BSTBTreePolicy_RemoveEntry_TESObjectREFR(Pool* self, Node** pp, void* a, void* b)
+bool BSTBTreePolicy_RemoveEntry_TESObjectREFR(Pool* self, Node** arpNode, void* arKey, void* arFunctor)
 {
-    Node* n = *pp;
+    Node* n = *arpNode;
     int removed = 0;
-    bool r = BSTBTreePolicy_RemoveEntry_TESObjectREFR_BSTScrapSet_BSTObjectArenaScrapAlloc_uint(self, n, &removed, a, b);
+    bool r = BSTBTreePolicy_RemoveEntry_TESObjectREFR_BSTScrapSet_BSTObjectArenaScrapAlloc_uint(self, n, &removed, arKey, arFunctor);
     if (removed != 0) {
         if (n->state == 0) {
             Node* nx = n->next;
             if (nx) {
-                *pp = nx;
+                *arpNode = nx;
                 Node* head = self->freeList;
                 n->next = head;
                 (&n->state)[0] = 0;
@@ -14116,7 +14116,7 @@ struct BTreeNode
 };
 
 // Looks a key up in a B-tree, descending through the child at the lower bound.
-bool BTreeNode::BSTBTreePolicy_Search_uint_BSTScrapSet(const uint32_t* key)
+bool BTreeNode::BSTBTreePolicy_Search_uint_BSTScrapSet(const uint32_t* arKey)
 {
     BTreeNode* node = this;
     do
@@ -14126,7 +14126,7 @@ bool BTreeNode::BSTBTreePolicy_Search_uint_BSTScrapSet(const uint32_t* key)
         uint32_t index = node->count;
         if (count != 0)
         {
-            uint32_t target = *key;
+            uint32_t target = *arKey;
             while (low < index)
             {
                 uint32_t mid = (low + index) / 2;
@@ -14185,19 +14185,19 @@ inline HashEntry* Find(HashTable* table, HashEntry* start, const uint32_t* key)
 }
 
 // Inserts a key and value into a chained scatter table, or updates the value of an existing key.
-bool BSTScatterTableKernel_SetAt_BSTSet_PowerUtils_GridConnection_NoOpPreviousValueFunctor(HashTable* table, HashEntry* entries, uint32_t hash, const uint32_t* key, const uintptr_t* value)
+bool BSTScatterTableKernel_SetAt_BSTSet_PowerUtils_GridConnection_NoOpPreviousValueFunctor(HashTable* table, HashEntry* entries, uint32_t auiHashValue, const uint32_t* aKey, const uintptr_t* aValue)
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
+        HashEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
         if (!bucket->next) {
-            Fill(bucket, table->chainEnd, key, value);
+            Fill(bucket, table->chainEnd, aKey, aValue);
             --table->freeCount;
             inserted = true;
         } else {
-            HashEntry* found = Find(table, bucket, key);
+            HashEntry* found = Find(table, bucket, aKey);
             if (found) {
-                found->value = *value;
+                found->value = *aValue;
                 inserted = true;
             } else {
                 HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSTSet(table, entries);
@@ -14206,7 +14206,7 @@ bool BSTScatterTableKernel_SetAt_BSTSet_PowerUtils_GridConnection_NoOpPreviousVa
                     BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
                     HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
                     if (bucket == home) {
-                        Fill(freeEntry, bucket->next, key, value);
+                        Fill(freeEntry, bucket->next, aKey, aValue);
                         bucket->next = freeEntry;
                     } else {
                         while (home->next != bucket) {
@@ -14214,7 +14214,7 @@ bool BSTScatterTableKernel_SetAt_BSTSet_PowerUtils_GridConnection_NoOpPreviousVa
                         }
                         memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
                         home->next = freeEntry;
-                        Fill(bucket, table->chainEnd, key, value);
+                        Fill(bucket, table->chainEnd, aKey, aValue);
                     }
                     inserted = true;
                 }
@@ -14249,21 +14249,21 @@ struct BSTScatterTable {
 
 bool BSTScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESObjectREFR_BSTArray_Workshop(
     ScatterTableEntry* entries,
-    uint32_t           hash,
-    const uint64_t*    key,
-    const uint64_t*    value) {
+    uint32_t           auiHashValue,
+    const uint64_t*    aKey,
+    const uint64_t*    aValue) {
     bool result = false;
     if (entries) {
-        ScatterTableEntry* entry = &entries[hash & (capacity - 1)];
+        ScatterTableEntry* entry = &entries[auiHashValue & (capacity - 1)];
         if (!entry->next) {
-            entry->Set(*key, *value, sentinel);
+            entry->Set(*aKey, *aValue, sentinel);
             --freeCount;
             result = true;
         } else {
             ScatterTableEntry* cur = entry;
             do {
-                if (cur->key == *key) {
-                    cur->value = *value;
+                if (cur->key == *aKey) {
+                    cur->value = *aValue;
                     result     = true;
                     break;
                 }
@@ -14277,7 +14277,7 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESObjec
                     BSCRC32_GenerateCRC_uint64(&existingHash, entry->key, 0);
                     ScatterTableEntry* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
-                        freeEntry->Set(*key, *value, entry->next);
+                        freeEntry->Set(*aKey, *aValue, entry->next);
                         entry->next = freeEntry;
                     } else {
                         while (home->next != entry) {
@@ -14289,7 +14289,7 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESObjec
                             entry,
                             sizeof(ScatterTableEntry));
                         home->next = freeEntry;
-                        entry->Set(*key, *value, sentinel);
+                        entry->Set(*aKey, *aValue, sentinel);
                     }
                     result = true;
                 }
@@ -14325,18 +14325,18 @@ struct ScatterTable {
 };
 
 // src: PC_PDB_2019 0x14022aae0
-bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const GridConnection* key) {
+bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const GridConnection* aKey) {
     bool result = false;
     if (entries) {
-        ScatterEntry* entry = &entries[hash & (capacity - 1)];
+        ScatterEntry* entry = &entries[auiHashValue & (capacity - 1)];
         if (!entry->next) {
-            new (entry) ScatterEntry(*key, sentinel);
+            new (entry) ScatterEntry(*aKey, sentinel);
             --freeCount;
             result = true;
         } else {
             ScatterEntry* cur = entry;
             do {
-                if (cur->key.a == key->a && cur->key.b == key->b) {
+                if (cur->key.a == aKey->a && cur->key.b == aKey->b) {
                     result = true;
                     break;
                 }
@@ -14349,7 +14349,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const GridConnect
                     BSCRC32_GenerateCRC_uint64(&existingHash, entry->key, 0);
                     ScatterEntry* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
-                        new (freeEntry) ScatterEntry(*key, entry->next);
+                        new (freeEntry) ScatterEntry(*aKey, entry->next);
                         entry->next = freeEntry;
                     } else {
                         while (home->next != entry) {
@@ -14357,7 +14357,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const GridConnect
                         }
                         memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
                         home->next = freeEntry;
-                        new (entry) ScatterEntry(*key, sentinel);
+                        new (entry) ScatterEntry(*aKey, sentinel);
                     }
                     result = true;
                 }
@@ -14403,14 +14403,14 @@ void BSTScatterTableBase_Rehash_BSTSet(FormMap* map);
 bool BSTScatterTableKernel_SetAt_BSTSet_PowerUtils_GridConnection_NoOpPreviousValueFunctor(FormMap* map, FormMapEntry* entries, uint32_t hash,
                   const uint32_t* formId, void* const* value, void* insertionContext);
 
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSet_Workshop(FormMap* map, const uint32_t* formId, void* const* value,
-                   void* insertionContext)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSet_Workshop(FormMap* map, const uint32_t* aKey, void* const* aValue,
+                   void* arPreviousValue)
 {
     uint32_t computedHash;
-    BSCRC32_GenerateCRC_2(&computedHash, *formId, 0);
+    BSCRC32_GenerateCRC_2(&computedHash, *aKey, 0);
     const uint32_t hash = computedHash;
 
-    while (!BSTScatterTableKernel_SetAt_BSTSet_PowerUtils_GridConnection_NoOpPreviousValueFunctor(map, map->entries, hash, formId, value, insertionContext))
+    while (!BSTScatterTableKernel_SetAt_BSTSet_PowerUtils_GridConnection_NoOpPreviousValueFunctor(map, map->entries, hash, aKey, aValue, arPreviousValue))
         BSTScatterTableBase_Rehash_BSTSet(map);
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSet_Workshop
@@ -14458,12 +14458,12 @@ inline uint32_t HashKey(uint64_t key)
     return hash;
 }
 
-void BSTScatterTableBase_SetAtImpl_PowerUtils_GridConnection_BSTSetKeyValuePolicy_BSTScatterTableKernel(HashTable* table, const uint64_t* key,
-                   const InsertPolicy* policy, bool* inserted)
+void BSTScatterTableBase_SetAtImpl_PowerUtils_GridConnection_BSTSetKeyValuePolicy_BSTScatterTableKernel(HashTable* table, const uint64_t* aKey,
+                   const InsertPolicy* aValue, bool* arPreviousValue)
 {
-    const uint32_t hash = HashKey(*key);
+    const uint32_t hash = HashKey(*aKey);
 
-    while (!BSTScatterTableKernel_SetAt_PowerUtils_GridConnection_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(table, table->entries, hash, key, policy, inserted))
+    while (!BSTScatterTableKernel_SetAt_PowerUtils_GridConnection_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(table, table->entries, hash, aKey, aValue, arPreviousValue))
     {
         BSTScatterTableBase_Rehash_PowerUtils_GridConnection(table);
     }
@@ -14481,12 +14481,12 @@ int FindFirstGreaterEqualSorted_Workshop_WorkshopMenuNode_lambda_2225447f_bool(c
 void BSTArray_Workshop_WorkshopMenuNode_BSTArrayHeapAllocator_Insert(SortedEntries& entries, uint32_t index, SortedEntry* const& entry);
 
 // src: binary search followed by insertion of a pointer at the returned index.
-int InsertSortedEntry(SortedEntries& entries, SortedEntry* const& entry, void* context)
+int InsertSortedEntry(SortedEntries& arArray, SortedEntry* const& arValue, void* arFunctor)
 {
     bool found;
-    int index = FindFirstGreaterEqualSorted_Workshop_WorkshopMenuNode_lambda_2225447f_bool(entries, entry, context, found);
+    int index = FindFirstGreaterEqualSorted_Workshop_WorkshopMenuNode_lambda_2225447f_bool(arArray, arValue, arFunctor, found);
     if (index != -1)
-        BSTArray_Workshop_WorkshopMenuNode_BSTArrayHeapAllocator_Insert(entries, index, entry);
+        BSTArray_Workshop_WorkshopMenuNode_BSTArrayHeapAllocator_Insert(arArray, index, arValue);
     return index;
 }
 }   // namespace ns_SortedInsert_Workshop
@@ -14529,33 +14529,33 @@ void BSScrapArrayAllocator_Deallocate(BSScrapArrayAllocator* array);
 bool PowerUtils_PowerGrid_ContainsNode(Registry* registry, TESObjectREFR* entry);
 void PowerUtils_PowerGrid_TraverseConnectionsRecursive_lambda_7cd65340(Registry* registry, uint32_t id, const TraverseConnectionsOptions& handle, ScratchArray* handles, VisitContext* context);
 
-bool PowerUtils_PowerGrid_TraverseConnections_lambda_7cd65340(Registry* registry, TESObjectREFR* entry, const TraverseConnectionsOptions& handle, VisitContext* context)
+bool PowerUtils_PowerGrid_TraverseConnections_lambda_7cd65340(Registry* registry, TESObjectREFR* arNode, const TraverseConnectionsOptions& arOptions, VisitContext* arFunc)
 {
-    if (PowerUtils_PowerGrid_ContainsNode(registry, entry))
+    if (PowerUtils_PowerGrid_ContainsNode(registry, arNode))
     {
-        ScratchArray handles;
-        handles.pScrapHeap = 0;
-        handles.pBuffer = 0;
-        handles.uiAllocSize = 0;
-        BSTArrayBase_ctor(&handles.insertionState);
-        if (handle.IgnoreNode)
+        ScratchArray processedNodes;
+        processedNodes.pScrapHeap = 0;
+        processedNodes.pBuffer = 0;
+        processedNodes.uiAllocSize = 0;
+        BSTArrayBase_ctor(&processedNodes.insertionState);
+        if (arOptions.IgnoreNode)
         {
-            ScratchAllocator allocator = { BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable, &handles };
-            uint32_t index = BSTArrayBase_AddUninitialized(&handles.insertionState, &allocator, handles.uiAllocSize, sizeof(TraverseConnectionsOptions));
+            ScratchAllocator allocator = { BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable, &processedNodes };
+            uint32_t index = BSTArrayBase_AddUninitialized(&processedNodes.insertionState, &allocator, processedNodes.uiAllocSize, sizeof(TraverseConnectionsOptions));
             if (index != UINT32_MAX)
             {
-                TraverseConnectionsOptions* destination = handles.pBuffer + index;
+                TraverseConnectionsOptions* destination = processedNodes.pBuffer + index;
                 if (destination)
-                    *destination = handle;
+                    *destination = arOptions;
             }
         }
-        PowerUtils_PowerGrid_TraverseConnectionsRecursive_lambda_7cd65340(registry, entry->iFormID, handle, &handles, context);
-        if (handles.pBuffer)
+        PowerUtils_PowerGrid_TraverseConnectionsRecursive_lambda_7cd65340(registry, arNode->iFormID, arOptions, &processedNodes, arFunc);
+        if (processedNodes.pBuffer)
         {
-            BSScrapArrayAllocator_Deallocate(&handles);
-            handles.insertionState = 0;
+            BSScrapArrayAllocator_Deallocate(&processedNodes);
+            processedNodes.insertionState = 0;
         }
-        BSTArrayBase_dtor(&handles.insertionState);
+        BSTArrayBase_dtor(&processedNodes.insertionState);
         return true;
     }
     return false;
@@ -14592,13 +14592,13 @@ struct Node {
 int Workshop_lambda_0ea8e36a_operator_call(void* visitor, Leaf* leaf);
 
 // Walks the object and its children depth first, handing every leaf to the visitor until it answers 1.
-int BSVisit_TraverseScenegraphGeometries_lambda_0ea8e36a(NiAVObject* object, void* visitor)
+int BSVisit_TraverseScenegraphGeometries_lambda_0ea8e36a(NiAVObject* apAVObject, void* visitor)
 {
     int result = 0;
-    if (object) {
-        if (Leaf* leaf = object->AsLeaf()) {
+    if (apAVObject) {
+        if (Leaf* leaf = apAVObject->AsLeaf()) {
             result = Workshop_lambda_0ea8e36a_operator_call(visitor, leaf);
-        } else if (Node* node = object->AsNode()) {
+        } else if (Node* node = apAVObject->AsNode()) {
             uint32_t count = node->count;
             for (uint32_t i = 0; i < count; ++i) {
                 if (result == 1)
@@ -14637,24 +14637,24 @@ struct Node {
 int Workshop_lambda_a927b49a_operator_call(Context* context, Node* node);
 
 // Visits a node's child, then recurses through the items of its owner.
-int BSVisit_TraverseScenegraphNPCollision_lambda_a927b49a(Node* node, Context* context)
+int BSVisit_TraverseScenegraphNPCollision_lambda_a927b49a(Node* apAVObject, Context* visitor)
 {
     unsigned int index = 0;
     int result = 0;
-    if (node) {
-        Node* child = node->child;
+    if (apAVObject) {
+        Node* child = apAVObject->child;
         if (child && child->vtable->queryChild(child)) {
-            result = Workshop_lambda_a927b49a_operator_call(context, child);
+            result = Workshop_lambda_a927b49a_operator_call(visitor, child);
         }
         if (result == 2) {
             result = 0;
         } else {
-            Node* owner = node->vtable->getOwner(node);
+            Node* owner = apAVObject->vtable->getOwner(apAVObject);
             if (owner) {
                 unsigned int count = owner->itemCount;
                 for (; index < count && result != 1; ++index) {
                     Node* item = owner->items[index];
-                    result = BSVisit_TraverseScenegraphNPCollision_lambda_a927b49a(item, context);
+                    result = BSVisit_TraverseScenegraphNPCollision_lambda_a927b49a(item, visitor);
                 }
             }
         }
@@ -14778,24 +14778,24 @@ struct Node {
 int Workshop_lambda_4a399da0_operator_call(Context* context, Node* node);
 
 // Visits a node's child, then recurses through the items of its owner.
-int BSVisit_TraverseScenegraphNPCollision_lambda_4a399da0(Node* node, Context* context)
+int BSVisit_TraverseScenegraphNPCollision_lambda_4a399da0(Node* apAVObject, Context* visitor)
 {
     unsigned int index = 0;
     int result = 0;
-    if (node) {
-        Node* child = node->child;
+    if (apAVObject) {
+        Node* child = apAVObject->child;
         if (child && child->vtable->queryChild(child)) {
-            result = Workshop_lambda_4a399da0_operator_call(context, child);
+            result = Workshop_lambda_4a399da0_operator_call(visitor, child);
         }
         if (result == 2) {
             result = 0;
         } else {
-            Node* owner = node->vtable->getOwner(node);
+            Node* owner = apAVObject->vtable->getOwner(apAVObject);
             if (owner) {
                 unsigned int count = owner->itemCount;
                 for (; index < count && result != 1; ++index) {
                     Node* item = owner->items[index];
-                    result = BSVisit_TraverseScenegraphNPCollision_lambda_4a399da0(item, context);
+                    result = BSVisit_TraverseScenegraphNPCollision_lambda_4a399da0(item, visitor);
                 }
             }
         }
@@ -14829,24 +14829,24 @@ struct Node {
 int Workshop_lambda_c99006e5_operator_call(Context* context, Node* node);
 
 // Visits a node's child, then recurses through the items of its owner.
-int BSVisit_TraverseScenegraphNPCollision_lambda_c99006e5(Node* node, Context* context)
+int BSVisit_TraverseScenegraphNPCollision_lambda_c99006e5(Node* apAVObject, Context* visitor)
 {
     unsigned int index = 0;
     int result = 0;
-    if (node) {
-        Node* child = node->child;
+    if (apAVObject) {
+        Node* child = apAVObject->child;
         if (child && child->vtable->queryChild(child)) {
-            result = Workshop_lambda_c99006e5_operator_call(context, child);
+            result = Workshop_lambda_c99006e5_operator_call(visitor, child);
         }
         if (result == 2) {
             result = 0;
         } else {
-            Node* owner = node->vtable->getOwner(node);
+            Node* owner = apAVObject->vtable->getOwner(apAVObject);
             if (owner) {
                 unsigned int count = owner->itemCount;
                 for (; index < count && result != 1; ++index) {
                     Node* item = owner->items[index];
-                    result = BSVisit_TraverseScenegraphNPCollision_lambda_c99006e5(item, context);
+                    result = BSVisit_TraverseScenegraphNPCollision_lambda_c99006e5(item, visitor);
                 }
             }
         }
@@ -14963,25 +14963,25 @@ enum TraversalResult { Continue, Stop };
 
 void bhkNPCollisionObject_GetAabb(NiCollisionObject* collision, hkAabb* bounds);
 
-TraversalResult BSVisit_TraverseScenegraphNPCollision_lambda_d513ff40(NiAVObject* object, const BoundsAccumulator& accumulator)
+TraversalResult BSVisit_TraverseScenegraphNPCollision_lambda_d513ff40(NiAVObject* apAVObject, const BoundsAccumulator& visitor)
 {
     uint32_t index = 0;
     TraversalResult result = Continue;
-    if (object)
+    if (apAVObject)
     {
-        NiCollisionObject* collision = object->collisionObject;
+        NiCollisionObject* collision = apAVObject->collisionObject;
         if (collision && collision->IsBhkNPCollisionObject())
         {
             hkAabb bounds;
             bhkNPCollisionObject_GetAabb(collision, &bounds);
-            hkAabb* combined = accumulator.bounds;
+            hkAabb* combined = visitor.bounds;
             const __m128 minimum = combined->minimum;
             const __m128 maximum = combined->maximum;
             combined->minimum = _mm_min_ps(minimum, bounds.minimum);
             combined->maximum = _mm_max_ps(maximum, bounds.maximum);
         }
 
-        if (NiNode* node = object->IsNode())
+        if (NiNode* node = apAVObject->IsNode())
         {
             const uint32_t count = node->children.length;
             for (; index < count; ++index)
@@ -14991,7 +14991,7 @@ TraversalResult BSVisit_TraverseScenegraphNPCollision_lambda_d513ff40(NiAVObject
                     break;
                 }
                 NiAVObject* child = node->children.entries[index];
-                result = BSVisit_TraverseScenegraphNPCollision_lambda_d513ff40(child, accumulator);
+                result = BSVisit_TraverseScenegraphNPCollision_lambda_d513ff40(child, visitor);
             }
         }
     }
@@ -15083,24 +15083,24 @@ struct Node {
 int Workshop_lambda_e42b014b_operator_call(Context* context, Node* node);
 
 // Visits a node's child, then recurses through the items of its owner.
-int BSVisit_TraverseScenegraphNPCollision_lambda_e42b014b(Node* node, Context* context)
+int BSVisit_TraverseScenegraphNPCollision_lambda_e42b014b(Node* apAVObject, Context* visitor)
 {
     unsigned int index = 0;
     int result = 0;
-    if (node) {
-        Node* child = node->child;
+    if (apAVObject) {
+        Node* child = apAVObject->child;
         if (child && child->vtable->queryChild(child)) {
-            result = Workshop_lambda_e42b014b_operator_call(context, child);
+            result = Workshop_lambda_e42b014b_operator_call(visitor, child);
         }
         if (result == 2) {
             result = 0;
         } else {
-            Node* owner = node->vtable->getOwner(node);
+            Node* owner = apAVObject->vtable->getOwner(apAVObject);
             if (owner) {
                 unsigned int count = owner->itemCount;
                 for (; index < count && result != 1; ++index) {
                     Node* item = owner->items[index];
-                    result = BSVisit_TraverseScenegraphNPCollision_lambda_e42b014b(item, context);
+                    result = BSVisit_TraverseScenegraphNPCollision_lambda_e42b014b(item, visitor);
                 }
             }
         }
@@ -15134,24 +15134,24 @@ struct NiAVObject {
 int Workshop_lambda_f4853aa7_operator_call(Context* context, NiAVObject* node);
 
 // Visits a node's child, then recurses through the items of its owner.
-int BSVisit_TraverseScenegraphNPCollision_lambda_f4853aa7(NiAVObject* node, Context* context)
+int BSVisit_TraverseScenegraphNPCollision_lambda_f4853aa7(NiAVObject* apAVObject, Context* visitor)
 {
     unsigned int index = 0;
     int result = 0;
-    if (node) {
-        NiAVObject* child = node->m_spCollisionObject;
+    if (apAVObject) {
+        NiAVObject* child = apAVObject->m_spCollisionObject;
         if (child && child->vtable->queryChild(child)) {
-            result = Workshop_lambda_f4853aa7_operator_call(context, child);
+            result = Workshop_lambda_f4853aa7_operator_call(visitor, child);
         }
         if (result == 2) {
             result = 0;
         } else {
-            NiAVObject* owner = node->vtable->getOwner(node);
+            NiAVObject* owner = apAVObject->vtable->getOwner(apAVObject);
             if (owner) {
                 unsigned int count = owner->itemCount;
                 for (; index < count && result != 1; ++index) {
                     NiAVObject* item = owner->items[index];
-                    result = BSVisit_TraverseScenegraphNPCollision_lambda_f4853aa7(item, context);
+                    result = BSVisit_TraverseScenegraphNPCollision_lambda_f4853aa7(item, visitor);
                 }
             }
         }
@@ -15202,12 +15202,12 @@ public:
 
 uint32_t Workshop_lambda_c4c3ab25_operator_call(Visitor* visitor, NiNode* node);
 
-uint32_t BSVisit_TraverseScenegraphNodes_lambda_c4c3ab25(NiAVObject* object, Visitor* visitor)
+uint32_t BSVisit_TraverseScenegraphNodes_lambda_c4c3ab25(NiAVObject* ap3D, Visitor* visitor)
 {
     uint32_t result = 0;
-    if (object)
+    if (ap3D)
     {
-        NiNode* node = object->IsNode();
+        NiNode* node = ap3D->IsNode();
         if (node)
         {
             result = Workshop_lambda_c4c3ab25_operator_call(visitor, node);
@@ -15245,15 +15245,15 @@ extern "C" {
 }
 
 // src: reasoned name; allocates a block of 32-byte records from the engine global allocator.
-void* AllocateRecordBlock(size_t count)
+void* AllocateRecordBlock(size_t _Count)
 {
     void* block = nullptr;
-    if (count != 0) {
-        if (count <= 0x7ffffffffffffffull) {
+    if (_Count != 0) {
+        if (_Count <= 0x7ffffffffffffffull) {
             if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
-            block = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * 32, 0, 0);
+            block = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, _Count * 32, 0, 0);
         }
         if (block == nullptr) {
             std::_Xbad_alloc();
@@ -15289,12 +15289,12 @@ inline void* HeapAllocate(size_t a_size)
     return MemoryManager_Instance_cbuffer.Allocate(a_size, 0, false);
 }
 
-Item* std_Allocate_lambda_0fbe6c20(size_t a_count)
+Item* std_Allocate_lambda_0fbe6c20(size_t _Count)
 {
     void* block = 0;
-    if (a_count == 0) {
-    } else if (static_cast<size_t>(-1) / sizeof(Item) < a_count ||
-               (block = HeapAllocate(a_count * sizeof(Item))) == 0) {
+    if (_Count == 0) {
+    } else if (static_cast<size_t>(-1) / sizeof(Item) < _Count ||
+               (block = HeapAllocate(_Count * sizeof(Item))) == 0) {
         std::_Xbad_alloc();
     }
     return static_cast<Item*>(block);
@@ -15328,12 +15328,12 @@ inline void* HeapAllocate(size_t a_size)
     return MemoryManager_Instance_cbuffer.Allocate(a_size, 0, false);
 }
 
-Item* std_Allocate_lambda_1e2e2f32(size_t a_count)
+Item* std_Allocate_lambda_1e2e2f32(size_t _Count)
 {
     void* block = 0;
-    if (a_count == 0) {
-    } else if (static_cast<size_t>(-1) / sizeof(Item) < a_count ||
-               (block = HeapAllocate(a_count * sizeof(Item))) == 0) {
+    if (_Count == 0) {
+    } else if (static_cast<size_t>(-1) / sizeof(Item) < _Count ||
+               (block = HeapAllocate(_Count * sizeof(Item))) == 0) {
         std::_Xbad_alloc();
     }
     return static_cast<Item*>(block);
@@ -15368,12 +15368,12 @@ static void* GameAllocate(unsigned __int64 size)
     return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, false);
 }
 
-GridAdjacencyFunctionImpl* std_Allocate_lambda_8ecb0e8b(unsigned __int64 count, GridAdjacencyFunctionImpl*)
+GridAdjacencyFunctionImpl* std_Allocate_lambda_8ecb0e8b(unsigned __int64 _Count, GridAdjacencyFunctionImpl*)
 {
     void* block = 0;
-    if (count != 0) {
-        if (count > (unsigned __int64)-1 / sizeof(GridAdjacencyFunctionImpl)
-            || (block = GameAllocate(count * sizeof(GridAdjacencyFunctionImpl))) == 0)
+    if (_Count != 0) {
+        if (_Count > (unsigned __int64)-1 / sizeof(GridAdjacencyFunctionImpl)
+            || (block = GameAllocate(_Count * sizeof(GridAdjacencyFunctionImpl))) == 0)
             std::_Xbad_alloc();
     }
     return (GridAdjacencyFunctionImpl*)block;
@@ -15407,12 +15407,12 @@ inline void* HeapAllocate(size_t a_size)
     return MemoryManager_Instance_cbuffer.Allocate(a_size, 0, false);
 }
 
-Item* std_Allocate_lambda_929d9fe2(size_t a_count)
+Item* std_Allocate_lambda_929d9fe2(size_t _Count)
 {
     void* block = 0;
-    if (a_count == 0) {
-    } else if (static_cast<size_t>(-1) / sizeof(Item) < a_count ||
-               (block = HeapAllocate(a_count * sizeof(Item))) == 0) {
+    if (_Count == 0) {
+    } else if (static_cast<size_t>(-1) / sizeof(Item) < _Count ||
+               (block = HeapAllocate(_Count * sizeof(Item))) == 0) {
         std::_Xbad_alloc();
     }
     return static_cast<Item*>(block);
@@ -15446,13 +15446,13 @@ inline void* AllocateMemory(size_t size)
 }
 
 // Allocates raw storage for count elements; throws bad_alloc when the size overflows or allocation fails.
-ArrayElement* std_Allocate_lambda_9656ec23(size_t count)
+ArrayElement* std_Allocate_lambda_9656ec23(size_t _Count)
 {
     ArrayElement* storage = 0;
-    if (count != 0)
+    if (_Count != 0)
     {
-        if (count > static_cast<size_t>(-1) / sizeof(ArrayElement)
-            || !(storage = static_cast<ArrayElement*>(AllocateMemory(count * sizeof(ArrayElement)))))
+        if (_Count > static_cast<size_t>(-1) / sizeof(ArrayElement)
+            || !(storage = static_cast<ArrayElement*>(AllocateMemory(_Count * sizeof(ArrayElement)))))
         {
             std::_Xbad_alloc();
         }
@@ -15481,12 +15481,12 @@ inline void* AllocateEntries(size_t count)
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * entrySize, 0, false);
 }
 
-void* std_Allocate_lambda_99b9e662(size_t count)
+void* std_Allocate_lambda_99b9e662(size_t _Count)
 {
     void* entries = 0;
-    if (count)
+    if (_Count)
     {
-        if (count > static_cast<size_t>(-1) / entrySize || !(entries = AllocateEntries(count)))
+        if (_Count > static_cast<size_t>(-1) / entrySize || !(entries = AllocateEntries(_Count)))
             std::_Xbad_alloc();
     }
     return entries;
@@ -15521,12 +15521,12 @@ inline void* HeapAllocate(size_t a_size)
     return MemoryManager_Instance_cbuffer.Allocate(a_size, 0, false);
 }
 
-Item* std_Allocate_lambda_ad2bacf6(size_t a_count)
+Item* std_Allocate_lambda_ad2bacf6(size_t _Count)
 {
     void* block = 0;
-    if (a_count == 0) {
-    } else if (static_cast<size_t>(-1) / sizeof(Item) < a_count ||
-               (block = HeapAllocate(a_count * sizeof(Item))) == 0) {
+    if (_Count == 0) {
+    } else if (static_cast<size_t>(-1) / sizeof(Item) < _Count ||
+               (block = HeapAllocate(_Count * sizeof(Item))) == 0) {
         std::_Xbad_alloc();
     }
     return static_cast<Item*>(block);
@@ -15559,12 +15559,12 @@ inline void* HeapAllocate(size_t a_size)
     return MemoryManager_Instance_cbuffer.Allocate(a_size, 0, false);
 }
 
-Item* std_Allocate_lambda_c29ad068(size_t a_count)
+Item* std_Allocate_lambda_c29ad068(size_t _Count)
 {
     void* block = 0;
-    if (a_count == 0) {
-    } else if (static_cast<size_t>(-1) / sizeof(Item) < a_count ||
-               (block = HeapAllocate(a_count * sizeof(Item))) == 0) {
+    if (_Count == 0) {
+    } else if (static_cast<size_t>(-1) / sizeof(Item) < _Count ||
+               (block = HeapAllocate(_Count * sizeof(Item))) == 0) {
         std::_Xbad_alloc();
     }
     return static_cast<Item*>(block);
@@ -15589,16 +15589,16 @@ struct Element
     char data[16];
 };
 
-Element* std_Allocate_lambda_e0e04721(size_t count)
+Element* std_Allocate_lambda_e0e04721(size_t _Count)
 {
     Element* result = 0;
-    if (count != 0)
+    if (_Count != 0)
     {
-        if (count <= 0xfffffffffffffffULL)
+        if (_Count <= 0xfffffffffffffffULL)
         {
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            result = (Element*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * sizeof(Element), 0, false);
+            result = (Element*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, _Count * sizeof(Element), 0, false);
         }
         if (!result)
             std::_Xbad_alloc();
@@ -15632,12 +15632,12 @@ inline void* HeapAllocate(size_t a_size)
     return MemoryManager_Instance_cbuffer.Allocate(a_size, 0, false);
 }
 
-Item* std_Allocate_lambda_f84b8c60(size_t a_count)
+Item* std_Allocate_lambda_f84b8c60(size_t _Count)
 {
     void* block = 0;
-    if (a_count == 0) {
-    } else if (static_cast<size_t>(-1) / sizeof(Item) < a_count ||
-               (block = HeapAllocate(a_count * sizeof(Item))) == 0) {
+    if (_Count == 0) {
+    } else if (static_cast<size_t>(-1) / sizeof(Item) < _Count ||
+               (block = HeapAllocate(_Count * sizeof(Item))) == 0) {
         std::_Xbad_alloc();
     }
     return static_cast<Item*>(block);
@@ -15650,9 +15650,9 @@ extern "C" void* TESForm_GetFormByNumericID(uint32_t id);
 extern "C" void* BSTSingletonImplicit_ActorValue_QInstance();
 extern "C" float real_bf800000;
 
-extern "C" int32_t std_Callable_obj_ApplyX_GridAdjacencyMapNode(void* self, uint32_t* idPtr)
+extern "C" int32_t std_Callable_obj_ApplyX_GridAdjacencyMapNode(void* self, uint32_t* _V0)
 {
-    void* obj = TESForm_GetFormByNumericID(*idPtr);
+    void* obj = TESForm_GetFormByNumericID(*_V0);
     if (obj != nullptr) {
         void* mgr = BSTSingletonImplicit_ActorValue_QInstance();
         uint64_t* vtable = *reinterpret_cast<uint64_t**>(reinterpret_cast<uint8_t*>(obj) + 0x58);
@@ -15717,7 +15717,7 @@ void MemoryManager_UpdateInitState(void* heap, int* guard);
 void* MemoryManager_Allocate(void* heap, uint64_t size, unsigned int flags, bool zeroed);
 
 // Stores a new callback implementation holding a copy of the capture.
-void std_Func_class_Do_alloc_lambda_054c0f92(CallbackOwner* owner, const CallbackCapture* capture)
+void std_Func_class_Do_alloc_lambda_054c0f92(CallbackOwner* owner, const CallbackCapture* _Val)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -15725,8 +15725,8 @@ void std_Func_class_Do_alloc_lambda_054c0f92(CallbackOwner* owner, const Callbac
     if (!impl)
         std::_Xbad_alloc();
     impl->vtable = &std_Func_impl_vftable_lambda_054c0f92;
-    impl->field_08 = capture->field_00;
-    impl->field_10 = capture->field_08;
+    impl->field_08 = _Val->field_00;
+    impl->field_10 = _Val->field_08;
     owner->impl = impl;
 }
 }   // namespace ns_std_Func_class_Do_alloc_lambda_054c0f92
@@ -15767,7 +15767,7 @@ void MemoryManager_UpdateInitState(void* heap, int* guard);
 void* MemoryManager_Allocate(void* heap, uint64_t size, unsigned int flags, bool zeroed);
 
 // Stores a new callback implementation holding a copy of the capture.
-void std_Func_class_Do_alloc_lambda_99b9e662(CallbackOwner* owner, const CallbackCapture* capture)
+void std_Func_class_Do_alloc_lambda_99b9e662(CallbackOwner* owner, const CallbackCapture* _Val)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -15775,8 +15775,8 @@ void std_Func_class_Do_alloc_lambda_99b9e662(CallbackOwner* owner, const Callbac
     if (!impl)
         std::_Xbad_alloc();
     impl->vtable = &std_Func_impl_vftable_lambda_99b9e662;
-    impl->field_08 = capture->field_00;
-    impl->field_10 = capture->field_08;
+    impl->field_08 = _Val->field_00;
+    impl->field_10 = _Val->field_08;
     owner->impl = impl;
 }
 }   // namespace ns_std_Func_class_Do_alloc_lambda_99b9e662
@@ -15793,7 +15793,7 @@ void MemoryManager_UpdateInitState(void* heap, int* guard);
 void* MemoryManager_Allocate(void* heap, uint64_t size, unsigned int flags, bool zeroed);
 
 // Stores a new callback implementation holding a copy of the capture.
-void std_Func_class_Do_alloc_lambda_c29ad068(CallbackOwner* owner, const CallbackCapture* capture)
+void std_Func_class_Do_alloc_lambda_c29ad068(CallbackOwner* owner, const CallbackCapture* _Val)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -15801,8 +15801,8 @@ void std_Func_class_Do_alloc_lambda_c29ad068(CallbackOwner* owner, const Callbac
     if (!impl)
         std::_Xbad_alloc();
     impl->vtable = &std_Func_impl_vftable_lambda_c29ad068;
-    impl->field_08 = capture->field_00;
-    impl->field_10 = capture->field_08;
+    impl->field_08 = _Val->field_00;
+    impl->field_10 = _Val->field_08;
     owner->impl = impl;
 }
 }   // namespace ns_std_Func_class_Do_alloc_lambda_c29ad068
@@ -15819,7 +15819,7 @@ void MemoryManager_UpdateInitState(void* heap, int* guard);
 void* MemoryManager_Allocate(void* heap, uint64_t size, unsigned int flags, bool zeroed);
 
 // Stores a new callback implementation holding a copy of the capture.
-void std_Func_class_Reset_lambda_054c0f92(CallbackOwner* owner, const CallbackCapture* capture)
+void std_Func_class_Reset_lambda_054c0f92(CallbackOwner* owner, const CallbackCapture* _Val)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -15827,8 +15827,8 @@ void std_Func_class_Reset_lambda_054c0f92(CallbackOwner* owner, const CallbackCa
     if (!impl)
         std::_Xbad_alloc();
     impl->vtable = &std_Func_impl_vftable_lambda_054c0f92;
-    impl->field_08 = capture->field_00;
-    impl->field_10 = capture->field_08;
+    impl->field_08 = _Val->field_00;
+    impl->field_10 = _Val->field_08;
     owner->impl = impl;
 }
 }   // namespace ns_std_Func_class_Reset_lambda_054c0f92
@@ -15869,7 +15869,7 @@ void MemoryManager_UpdateInitState(void* heap, int* guard);
 void* MemoryManager_Allocate(void* heap, uint64_t size, unsigned int flags, bool zeroed);
 
 // Stores a new callback implementation holding a copy of the capture.
-void std_Func_class_Reset_lambda_99b9e662(CallbackOwner* owner, const CallbackCapture* capture)
+void std_Func_class_Reset_lambda_99b9e662(CallbackOwner* owner, const CallbackCapture* _Val)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -15877,8 +15877,8 @@ void std_Func_class_Reset_lambda_99b9e662(CallbackOwner* owner, const CallbackCa
     if (!impl)
         std::_Xbad_alloc();
     impl->vtable = &std_Func_impl_vftable_lambda_99b9e662;
-    impl->field_08 = capture->field_00;
-    impl->field_10 = capture->field_08;
+    impl->field_08 = _Val->field_00;
+    impl->field_10 = _Val->field_08;
     owner->impl = impl;
 }
 }   // namespace ns_std_Func_class_Reset_lambda_99b9e662
@@ -15895,7 +15895,7 @@ void MemoryManager_UpdateInitState(void* heap, int* guard);
 void* MemoryManager_Allocate(void* heap, uint64_t size, unsigned int flags, bool zeroed);
 
 // Stores a new callback implementation holding a copy of the capture.
-void std_Func_class_Reset_lambda_c29ad068(CallbackOwner* owner, const CallbackCapture* capture)
+void std_Func_class_Reset_lambda_c29ad068(CallbackOwner* owner, const CallbackCapture* _Val)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -15903,8 +15903,8 @@ void std_Func_class_Reset_lambda_c29ad068(CallbackOwner* owner, const CallbackCa
     if (!impl)
         std::_Xbad_alloc();
     impl->vtable = &std_Func_impl_vftable_lambda_c29ad068;
-    impl->field_08 = capture->field_00;
-    impl->field_10 = capture->field_08;
+    impl->field_08 = _Val->field_00;
+    impl->field_10 = _Val->field_08;
     owner->impl = impl;
 }
 }   // namespace ns_std_Func_class_Reset_lambda_c29ad068
@@ -15921,7 +15921,7 @@ void MemoryManager_UpdateInitState(void* heap, int* guard);
 void* MemoryManager_Allocate(void* heap, uint64_t size, unsigned int flags, bool zeroed);
 
 // Stores a new callback implementation holding a copy of the capture.
-void std_Func_class_Reset_alloc_lambda_054c0f92(CallbackOwner* owner, const CallbackCapture* capture)
+void std_Func_class_Reset_alloc_lambda_054c0f92(CallbackOwner* owner, const CallbackCapture* _Val)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -15929,8 +15929,8 @@ void std_Func_class_Reset_alloc_lambda_054c0f92(CallbackOwner* owner, const Call
     if (!impl)
         std::_Xbad_alloc();
     impl->vtable = &std_Func_impl_vftable_lambda_054c0f92;
-    impl->field_08 = capture->field_00;
-    impl->field_10 = capture->field_08;
+    impl->field_08 = _Val->field_00;
+    impl->field_10 = _Val->field_08;
     owner->impl = impl;
 }
 }   // namespace ns_std_Func_class_Reset_alloc_lambda_054c0f92
@@ -15947,7 +15947,7 @@ void MemoryManager_UpdateInitState(void* heap, int* guard);
 void* MemoryManager_Allocate(void* heap, uint64_t size, unsigned int flags, bool zeroed);
 
 // Stores a new callback implementation holding a copy of the capture.
-void std_Func_class_Reset_alloc_lambda_0fbe6c20(CallbackOwner* owner, const CallbackCapture* capture)
+void std_Func_class_Reset_alloc_lambda_0fbe6c20(CallbackOwner* owner, const CallbackCapture* _Val)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -15955,8 +15955,8 @@ void std_Func_class_Reset_alloc_lambda_0fbe6c20(CallbackOwner* owner, const Call
     if (!impl)
         std::_Xbad_alloc();
     impl->vtable = &std_Func_impl_vftable_lambda_0fbe6c20;
-    impl->field_08 = capture->field_00;
-    impl->field_10 = capture->field_08;
+    impl->field_08 = _Val->field_00;
+    impl->field_10 = _Val->field_08;
     owner->impl = impl;
 }
 }   // namespace ns_std_Func_class_Reset_alloc_lambda_0fbe6c20
@@ -15973,7 +15973,7 @@ void MemoryManager_UpdateInitState(void* heap, int* guard);
 void* MemoryManager_Allocate(void* heap, uint64_t size, unsigned int flags, bool zeroed);
 
 // Stores a new callback implementation holding a copy of the capture.
-void std_Func_class_Reset_alloc_lambda_99b9e662(CallbackOwner* owner, const CallbackCapture* capture)
+void std_Func_class_Reset_alloc_lambda_99b9e662(CallbackOwner* owner, const CallbackCapture* _Val)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -15981,8 +15981,8 @@ void std_Func_class_Reset_alloc_lambda_99b9e662(CallbackOwner* owner, const Call
     if (!impl)
         std::_Xbad_alloc();
     impl->vtable = &std_Func_impl_vftable_lambda_99b9e662;
-    impl->field_08 = capture->field_00;
-    impl->field_10 = capture->field_08;
+    impl->field_08 = _Val->field_00;
+    impl->field_10 = _Val->field_08;
     owner->impl = impl;
 }
 }   // namespace ns_std_Func_class_Reset_alloc_lambda_99b9e662
@@ -15999,7 +15999,7 @@ void MemoryManager_UpdateInitState(void* heap, int* guard);
 void* MemoryManager_Allocate(void* heap, uint64_t size, unsigned int flags, bool zeroed);
 
 // Stores a new callback implementation holding a copy of the capture.
-void std_Func_class_Reset_alloc_lambda_c29ad068(CallbackOwner* owner, const CallbackCapture* capture)
+void std_Func_class_Reset_alloc_lambda_c29ad068(CallbackOwner* owner, const CallbackCapture* _Val)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -16007,8 +16007,8 @@ void std_Func_class_Reset_alloc_lambda_c29ad068(CallbackOwner* owner, const Call
     if (!impl)
         std::_Xbad_alloc();
     impl->vtable = &std_Func_impl_vftable_lambda_c29ad068;
-    impl->field_08 = capture->field_00;
-    impl->field_10 = capture->field_08;
+    impl->field_08 = _Val->field_00;
+    impl->field_10 = _Val->field_08;
     owner->impl = impl;
 }
 }   // namespace ns_std_Func_class_Reset_alloc_lambda_c29ad068
@@ -16066,13 +16066,13 @@ struct Sender
     void* extra;
 };
 
-bool Sender::isCollisionEnabled_2_hknpShapeCastQuery_Workshop(const MessageData& data, void* otherExtra, const MessageKey& otherKey, const MessageData& otherData, bool flag)
+bool Sender::isCollisionEnabled_2_hknpShapeCastQuery_Workshop(const MessageData& queryShapeInfo, void* targetShape, const MessageKey& targetShapeFilterData, const MessageData& targetShapeInfo, bool queryAndTargetSwapped)
 {
     if (target)
     {
-        Message first(key, data, extra);
-        Message second(otherKey, otherData, otherExtra);
-        if (!target->unknown028(2, !flag, &first, &second))
+        Message shapeFilterInputA(key, queryShapeInfo, extra);
+        Message shapeFilterInputB(targetShapeFilterData, targetShapeInfo, targetShape);
+        if (!target->unknown028(2, !queryAndTargetSwapped, &shapeFilterInputA, &shapeFilterInputB))
             return false;
     }
     return true;
@@ -16159,29 +16159,29 @@ public:
 	virtual unsigned char V5(unsigned int, unsigned char, void*, void*);
 };
 
-unsigned char isCollisionEnabled_4_hknpClosestPointsQuery_Workshop(Object* apThis, Arg1* apArg1, unsigned __int64 auiArg2, Arg3* apArg3, Arg4* apArg4, unsigned char auiArg5)
+unsigned char isCollisionEnabled_4_hknpClosestPointsQuery_Workshop(Object* query, Arg1* queryShapeInfo, unsigned __int64 targetShape, Arg3* targetShapeFilterData, Arg4* targetShapeInfo, unsigned char queryAndTargetSwapped)
 {
-	Localm78 kLocalm78;
-	Type5_0* v0 = apThis->p0;
+	Localm78 shapeFilterInputB;
+	Type5_0* v0 = query->p0;
 	if (v0)
 	{
-	kLocalm78.u38 = (unsigned short)apThis->u8;
-	kLocalm78.u3c = apThis->uc;
-	kLocalm78.u40 = apThis->u10;
-	kLocalm78.u48 = apArg1->u0;
-	kLocalm78.u50 = apArg1->u8;
-	kLocalm78.u58 = apArg1->u10;
-	kLocalm78.u60 = apArg1->u18;
-	kLocalm78.u68 = apThis->u20;
-	kLocalm78.u0 = (unsigned short)apArg3->u0;
-	kLocalm78.u4 = apArg3->u4;
-	kLocalm78.u8 = apArg3->u8;
-	kLocalm78.u10 = apArg4->u0;
-	kLocalm78.u18 = apArg4->u8;
-	kLocalm78.u20 = apArg4->u10;
-	kLocalm78.u28 = apArg4->u18;
-	kLocalm78.u30 = auiArg2;
-	unsigned char r0 = v0->V5(4, !(unsigned char)auiArg5, &kLocalm78.u38, &kLocalm78);
+	shapeFilterInputB.u38 = (unsigned short)query->u8;
+	shapeFilterInputB.u3c = query->uc;
+	shapeFilterInputB.u40 = query->u10;
+	shapeFilterInputB.u48 = queryShapeInfo->u0;
+	shapeFilterInputB.u50 = queryShapeInfo->u8;
+	shapeFilterInputB.u58 = queryShapeInfo->u10;
+	shapeFilterInputB.u60 = queryShapeInfo->u18;
+	shapeFilterInputB.u68 = query->u20;
+	shapeFilterInputB.u0 = (unsigned short)targetShapeFilterData->u0;
+	shapeFilterInputB.u4 = targetShapeFilterData->u4;
+	shapeFilterInputB.u8 = targetShapeFilterData->u8;
+	shapeFilterInputB.u10 = targetShapeInfo->u0;
+	shapeFilterInputB.u18 = targetShapeInfo->u8;
+	shapeFilterInputB.u20 = targetShapeInfo->u10;
+	shapeFilterInputB.u28 = targetShapeInfo->u18;
+	shapeFilterInputB.u30 = targetShape;
+	unsigned char r0 = v0->V5(4, !(unsigned char)queryAndTargetSwapped, &shapeFilterInputB.u38, &shapeFilterInputB);
 	if (!(unsigned char)r0)
 	{
 	return (unsigned char)r0;
@@ -16358,9 +16358,9 @@ void hknpClosestPointFuncs_compoundVsShape_Workshop(CollisionDetector* detector,
                    const QueryFilterData* queryFilterData, void* targetShape, hkTransformf* queryToTarget, bool flipped,
                    hknpCollisionQueryCollector* collector);
 
-void hknpClosestPointFuncs_getClosestPointsFlipped_compoundVsShape_Workshop(CollisionDetector* detector, const CollisionQuery* query, void* queryShape, void* targetShapeInfo,
-                   const QueryFilterData* targetFilterData, void* queryInfo, const hkTransformf* queryToTarget,
-                   bool flipped, hknpCollisionQueryCollector* collector)
+void hknpClosestPointFuncs_getClosestPointsFlipped_compoundVsShape_Workshop(CollisionDetector* queryContext, const CollisionQuery* query, void* queryShapeInfo, void* targetShape,
+                   const QueryFilterData* targetShapeFilterData, void* targetShapeInfo, const hkTransformf* queryToTarget,
+                   bool queryAndTargetSwapped, hknpCollisionQueryCollector* collector)
 {
     hkTransformf targetToQuery;
     __m128 c0 = queryToTarget->m_rotation.m_quad;
@@ -16386,19 +16386,19 @@ void hknpClosestPointFuncs_getClosestPointsFlipped_compoundVsShape_Workshop(Coll
         _mm_add_ps(_mm_add_ps(_mm_mul_ps(x, c0), _mm_mul_ps(y, c1)), _mm_mul_ps(z, c2));
 
     CollisionQuery flippedQuery = *query;
-    flippedQuery.shapeInfo = targetShapeInfo;
-    flippedQuery.filterData.materialId = targetFilterData->materialId;
-    flippedQuery.filterData.collisionFilterInfo = targetFilterData->collisionFilterInfo;
-    flippedQuery.filterData.userData = targetFilterData->userData;
+    flippedQuery.shapeInfo = targetShape;
+    flippedQuery.filterData.materialId = targetShapeFilterData->materialId;
+    flippedQuery.filterData.collisionFilterInfo = targetShapeFilterData->collisionFilterInfo;
+    flippedQuery.filterData.userData = targetShapeFilterData->userData;
 
     hknpFlippedGetClosestPointsQueryCollector flippedCollector(collector);
 
-    std::swap(detector->shapeA, detector->shapeB);
+    std::swap(queryContext->shapeA, queryContext->shapeB);
 
-    hknpClosestPointFuncs_compoundVsShape_Workshop(detector, &flippedQuery, queryInfo, query->shapeInfo, &query->filterData,
-                  queryShape, &targetToQuery, !flipped, &flippedCollector);
+    hknpClosestPointFuncs_compoundVsShape_Workshop(queryContext, &flippedQuery, targetShapeInfo, query->shapeInfo, &query->filterData,
+                  queryShapeInfo, &targetToQuery, !queryAndTargetSwapped, &flippedCollector);
 
-    std::swap(detector->shapeA, detector->shapeB);
+    std::swap(queryContext->shapeA, queryContext->shapeB);
 }
 }   // namespace ns_hknpClosestPointFuncs_getClosestPointsFlipped_compoundVsShape_Workshop
 
@@ -16536,20 +16536,20 @@ struct hknpCollisionQueryContext {
 };
 
 void hknpCollisionQueryContext::hknpClosestPointFuncs_getClosestPointsFlipped_convexVsCompressedMesh_Workshop(
-    const hknpClosestPointsQuery* targetInfoA,
-    const hknpShapeQueryInfo* queryInfoA,
-    const hknpShape* shapeB,
-    const hknpQueryFilterData* keyInfoB,
-    const hknpShapeQueryInfo* queryInfoB,
-    const hkTransformf* aTb,
-    bool flipped,
+    const hknpClosestPointsQuery* query,
+    const hknpShapeQueryInfo* queryShapeInfo,
+    const hknpShape* targetShape,
+    const hknpQueryFilterData* targetShapeFilterData,
+    const hknpShapeQueryInfo* targetShapeInfo,
+    const hkTransformf* queryToTarget,
+    bool queryAndTargetSwapped,
     hknpCollisionQueryCollector* collector) {
-    hkTransformf bTa;
-    bTa.setInverse(*aTb);
+    hkTransformf targetToQuery;
+    targetToQuery.setInverse(*queryToTarget);
 
-    hknpClosestPointsQuery targetInfoB = *targetInfoA;
-    targetInfoB.m_shape = shapeB;
-    targetInfoB.m_filterData = *keyInfoB;
+    hknpClosestPointsQuery flippedQuery = *query;
+    flippedQuery.m_shape = targetShape;
+    flippedQuery.m_filterData = *targetShapeFilterData;
 
     hknpFlippedGetClosestPointsQueryCollector flippedCollector(collector);
 
@@ -16557,13 +16557,13 @@ void hknpCollisionQueryContext::hknpClosestPointFuncs_getClosestPointsFlipped_co
 
     hknpCompressedMeshShapeUtil_getClosestPointsToConvex(
         this,
-        &targetInfoB,
-        queryInfoB,
-        targetInfoA->m_shape,
-        &targetInfoA->m_filterData,
-        queryInfoA,
-        &bTa,
-        !flipped,
+        &flippedQuery,
+        targetShapeInfo,
+        query->m_shape,
+        &query->m_filterData,
+        queryShapeInfo,
+        &targetToQuery,
+        !queryAndTargetSwapped,
         &flippedCollector);
 
     hkAlgorithm::swap(targetDataA, targetDataB);
@@ -16704,20 +16704,20 @@ struct hknpCollisionQueryContext {
 };
 
 void hknpCollisionQueryContext::hknpClosestPointFuncs_getClosestPointsFlipped_convexVsDynamicCompound_Workshop(
-    const hknpClosestPointsQuery* targetInfoA,
-    const hknpShapeQueryInfo* queryInfoA,
-    const hknpShape* shapeB,
-    const hknpQueryFilterData* keyInfoB,
-    const hknpShapeQueryInfo* queryInfoB,
-    const hkTransformf* aTb,
-    bool flipped,
+    const hknpClosestPointsQuery* query,
+    const hknpShapeQueryInfo* queryShapeInfo,
+    const hknpShape* targetShape,
+    const hknpQueryFilterData* targetShapeFilterData,
+    const hknpShapeQueryInfo* targetShapeInfo,
+    const hkTransformf* queryToTarget,
+    bool queryAndTargetSwapped,
     hknpCollisionQueryCollector* collector) {
-    hkTransformf bTa;
-    bTa.setInverse(*aTb);
+    hkTransformf targetToQuery;
+    targetToQuery.setInverse(*queryToTarget);
 
-    hknpClosestPointsQuery targetInfoB = *targetInfoA;
-    targetInfoB.m_shape = shapeB;
-    targetInfoB.m_filterData = *keyInfoB;
+    hknpClosestPointsQuery flippedQuery = *query;
+    flippedQuery.m_shape = targetShape;
+    flippedQuery.m_filterData = *targetShapeFilterData;
 
     hknpFlippedGetClosestPointsQueryCollector flippedCollector(collector);
 
@@ -16725,13 +16725,13 @@ void hknpCollisionQueryContext::hknpClosestPointFuncs_getClosestPointsFlipped_co
 
     hknpDynamicCompoundShape_getClosestPointsImpl(
         this,
-        &targetInfoB,
-        queryInfoB,
-        targetInfoA->m_shape,
-        &targetInfoA->m_filterData,
-        queryInfoA,
-        &bTa,
-        !flipped,
+        &flippedQuery,
+        targetShapeInfo,
+        query->m_shape,
+        &query->m_filterData,
+        queryShapeInfo,
+        &targetToQuery,
+        !queryAndTargetSwapped,
         &flippedCollector);
 
     hkAlgorithm::swap(targetDataA, targetDataB);
@@ -16872,20 +16872,20 @@ struct hknpCollisionQueryContext {
 };
 
 void hknpCollisionQueryContext::hknpClosestPointFuncs_getClosestPointsFlipped_convexVsExternMesh_Workshop(
-    const hknpClosestPointsQuery* targetInfoA,
-    const hknpShapeQueryInfo* queryInfoA,
-    const hknpShape* shapeB,
-    const hknpQueryFilterData* keyInfoB,
-    const hknpShapeQueryInfo* queryInfoB,
-    const hkTransformf* aTb,
-    bool flipped,
+    const hknpClosestPointsQuery* query,
+    const hknpShapeQueryInfo* queryShapeInfo,
+    const hknpShape* targetShape,
+    const hknpQueryFilterData* targetShapeFilterData,
+    const hknpShapeQueryInfo* targetShapeInfo,
+    const hkTransformf* queryToTarget,
+    bool queryAndTargetSwapped,
     hknpCollisionQueryCollector* collector) {
-    hkTransformf bTa;
-    bTa.setInverse(*aTb);
+    hkTransformf targetToQuery;
+    targetToQuery.setInverse(*queryToTarget);
 
-    hknpClosestPointsQuery targetInfoB = *targetInfoA;
-    targetInfoB.m_shape = shapeB;
-    targetInfoB.m_filterData = *keyInfoB;
+    hknpClosestPointsQuery flippedQuery = *query;
+    flippedQuery.m_shape = targetShape;
+    flippedQuery.m_filterData = *targetShapeFilterData;
 
     hknpFlippedGetClosestPointsQueryCollector flippedCollector(collector);
 
@@ -16893,13 +16893,13 @@ void hknpCollisionQueryContext::hknpClosestPointFuncs_getClosestPointsFlipped_co
 
     hknpExternMeshShapeUtil_getClosestPointsToConvex(
         this,
-        &targetInfoB,
-        queryInfoB,
-        targetInfoA->m_shape,
-        &targetInfoA->m_filterData,
-        queryInfoA,
-        &bTa,
-        !flipped,
+        &flippedQuery,
+        targetShapeInfo,
+        query->m_shape,
+        &query->m_filterData,
+        queryShapeInfo,
+        &targetToQuery,
+        !queryAndTargetSwapped,
         &flippedCollector);
 
     hkAlgorithm::swap(targetDataA, targetDataB);
@@ -17052,21 +17052,21 @@ struct hknpCollisionQueryContext // src: reasoned
 };
 
 void hknpCollisionQueryContext::hknpClosestPointFuncs_getClosestPointsFlipped_convexVsHeightField_Workshop(
-    const hknpClosestPointsQuery* targetInfoA,
-    const hknpShapeQueryInfo* queryInfoA,
-    const hknpShape* shapeB,
-    const hknpQueryFilterData* keyInfoB,
-    const hknpShapeQueryInfo* queryInfoB,
-    const hkTransformf* aTb,
-    bool flipped,
+    const hknpClosestPointsQuery* query,
+    const hknpShapeQueryInfo* queryShapeInfo,
+    const hknpShape* targetShape,
+    const hknpQueryFilterData* targetShapeFilterData,
+    const hknpShapeQueryInfo* targetShapeInfo,
+    const hkTransformf* queryToTarget,
+    bool queryAndTargetSwapped,
     hknpCollisionQueryCollector* collector )
 {
-    hkTransformf bTa;
-    bTa.setInverse( *aTb );
+    hkTransformf targetToQuery;
+    targetToQuery.setInverse( *queryToTarget );
 
-    hknpClosestPointsQuery targetInfoB = *targetInfoA;
-    targetInfoB.m_shape = shapeB;
-    targetInfoB.m_filterData = *keyInfoB;
+    hknpClosestPointsQuery flippedQuery = *query;
+    flippedQuery.m_shape = targetShape;
+    flippedQuery.m_filterData = *targetShapeFilterData;
 
     hknpFlippedGetClosestPointsQueryCollector flippedCollector( collector );
 
@@ -17074,13 +17074,13 @@ void hknpCollisionQueryContext::hknpClosestPointFuncs_getClosestPointsFlipped_co
 
     hknpHeightFieldShape_getClosestPointsImpl(
         this,
-        &targetInfoB,
-        queryInfoB,
-        targetInfoA->m_shape,
-        &targetInfoA->m_filterData,
-        queryInfoA,
-        &bTa,
-        !flipped,
+        &flippedQuery,
+        targetShapeInfo,
+        query->m_shape,
+        &query->m_filterData,
+        queryShapeInfo,
+        &targetToQuery,
+        !queryAndTargetSwapped,
         &flippedCollector );
 
     hkAlgorithm::swap( targetDataA, targetDataB );
@@ -17234,21 +17234,21 @@ struct hknpCollisionQueryContext // src: reasoned
 };
 
 void hknpCollisionQueryContext::hknpClosestPointFuncs_getClosestPointsFlipped_convexVsStaticCompound_Workshop(
-    const hknpClosestPointsQuery* targetInfoA,
-    const hknpShapeQueryInfo* queryInfoA,
-    const hknpShape* shapeB,
-    const hknpQueryFilterData* keyInfoB,
-    const hknpShapeQueryInfo* queryInfoB,
-    const hkTransformf* aTb,
-    bool flipped,
+    const hknpClosestPointsQuery* query,
+    const hknpShapeQueryInfo* queryShapeInfo,
+    const hknpShape* targetShape,
+    const hknpQueryFilterData* targetShapeFilterData,
+    const hknpShapeQueryInfo* targetShapeInfo,
+    const hkTransformf* queryToTarget,
+    bool queryAndTargetSwapped,
     hknpCollisionQueryCollector* collector )
 {
-    hkTransformf bTa;
-    bTa.setInverse( *aTb );
+    hkTransformf targetToQuery;
+    targetToQuery.setInverse( *queryToTarget );
 
-    hknpClosestPointsQuery targetInfoB = *targetInfoA;
-    targetInfoB.m_shape = shapeB;
-    targetInfoB.m_filterData = *keyInfoB;
+    hknpClosestPointsQuery flippedQuery = *query;
+    flippedQuery.m_shape = targetShape;
+    flippedQuery.m_filterData = *targetShapeFilterData;
 
     hknpFlippedGetClosestPointsQueryCollector flippedCollector( collector );
 
@@ -17256,13 +17256,13 @@ void hknpCollisionQueryContext::hknpClosestPointFuncs_getClosestPointsFlipped_co
 
     hknpStaticCompoundShape_getClosestPointsImpl(
         this,
-        &targetInfoB,
-        queryInfoB,
-        targetInfoA->m_shape,
-        &targetInfoA->m_filterData,
-        queryInfoA,
-        &bTa,
-        !flipped,
+        &flippedQuery,
+        targetShapeInfo,
+        query->m_shape,
+        &query->m_filterData,
+        queryShapeInfo,
+        &targetToQuery,
+        !queryAndTargetSwapped,
         &flippedCollector );
 
     hkAlgorithm::swap( targetDataA, targetDataB );
@@ -17403,20 +17403,20 @@ struct hknpCollisionQueryContext {
 };
 
 void hknpCollisionQueryContext::hknpClosestPointFuncs_getClosestPointsFlipped_externMeshVsShape_Workshop(
-    const hknpClosestPointsQuery* targetInfoA,
-    const hknpShapeQueryInfo* queryInfoA,
-    const hknpShape* shapeB,
-    const hknpQueryFilterData* keyInfoB,
-    const hknpShapeQueryInfo* queryInfoB,
-    const hkTransformf* aTb,
-    bool flipped,
+    const hknpClosestPointsQuery* query,
+    const hknpShapeQueryInfo* queryShapeInfo,
+    const hknpShape* targetShape,
+    const hknpQueryFilterData* targetShapeFilterData,
+    const hknpShapeQueryInfo* targetShapeInfo,
+    const hkTransformf* queryToTarget,
+    bool queryAndTargetSwapped,
     hknpCollisionQueryCollector* collector) {
-    hkTransformf bTa;
-    bTa.setInverse(*aTb);
+    hkTransformf targetToQuery;
+    targetToQuery.setInverse(*queryToTarget);
 
-    hknpClosestPointsQuery targetInfoB = *targetInfoA;
-    targetInfoB.m_shape = shapeB;
-    targetInfoB.m_filterData = *keyInfoB;
+    hknpClosestPointsQuery flippedQuery = *query;
+    flippedQuery.m_shape = targetShape;
+    flippedQuery.m_filterData = *targetShapeFilterData;
 
     hknpFlippedGetClosestPointsQueryCollector flippedCollector(collector);
 
@@ -17424,13 +17424,13 @@ void hknpCollisionQueryContext::hknpClosestPointFuncs_getClosestPointsFlipped_ex
 
     hknpClosestPointFuncs_externMeshVsShape_Workshop(
         this,
-        &targetInfoB,
-        queryInfoB,
-        targetInfoA->m_shape,
-        &targetInfoA->m_filterData,
-        queryInfoA,
-        &bTa,
-        !flipped,
+        &flippedQuery,
+        targetShapeInfo,
+        query->m_shape,
+        &query->m_filterData,
+        queryShapeInfo,
+        &targetToQuery,
+        !queryAndTargetSwapped,
         &flippedCollector);
 
     hkAlgorithm::swap(targetDataA, targetDataB);
@@ -17583,21 +17583,21 @@ struct hknpCollisionQueryContext // src: reasoned
 };
 
 void hknpCollisionQueryContext::hknpClosestPointFuncs_getClosestPointsFlipped_heightFieldVsCompressedMesh_Workshop(
-    const hknpClosestPointsQuery* targetInfoA,
-    const hknpShapeQueryInfo* queryInfoA,
-    const hknpShape* shapeB,
-    const hknpQueryFilterData* keyInfoB,
-    const hknpShapeQueryInfo* queryInfoB,
-    const hkTransformf* aTb,
-    bool flipped,
+    const hknpClosestPointsQuery* query,
+    const hknpShapeQueryInfo* queryShapeInfo,
+    const hknpShape* targetShape,
+    const hknpQueryFilterData* targetShapeFilterData,
+    const hknpShapeQueryInfo* targetShapeInfo,
+    const hkTransformf* queryToTarget,
+    bool queryAndTargetSwapped,
     hknpCollisionQueryCollector* collector )
 {
-    hkTransformf bTa;
-    bTa.setInverse( *aTb );
+    hkTransformf targetToQuery;
+    targetToQuery.setInverse( *queryToTarget );
 
-    hknpClosestPointsQuery targetInfoB = *targetInfoA;
-    targetInfoB.m_shape = shapeB;
-    targetInfoB.m_filterData = *keyInfoB;
+    hknpClosestPointsQuery flippedQuery = *query;
+    flippedQuery.m_shape = targetShape;
+    flippedQuery.m_filterData = *targetShapeFilterData;
 
     hknpFlippedGetClosestPointsQueryCollector flippedCollector( collector );
 
@@ -17605,13 +17605,13 @@ void hknpCollisionQueryContext::hknpClosestPointFuncs_getClosestPointsFlipped_he
 
     hknpCompressedMeshShapeUtil_getClosestPointsToHeightfield(
         this,
-        &targetInfoB,
-        queryInfoB,
-        targetInfoA->m_shape,
-        &targetInfoA->m_filterData,
-        queryInfoA,
-        &bTa,
-        !flipped,
+        &flippedQuery,
+        targetShapeInfo,
+        query->m_shape,
+        &query->m_filterData,
+        queryShapeInfo,
+        &targetToQuery,
+        !queryAndTargetSwapped,
         &flippedCollector );
 
     hkAlgorithm::swap( targetDataA, targetDataB );
@@ -17636,11 +17636,11 @@ struct ThreadBlockAllocator
 extern void* hkLifoAllocator_allocateFromNewSlab(ThreadBlockAllocator* allocator, int bytes);
 
 // src: reasoned name; allocates 128-byte blocks from thread-local scratch storage.
-void* AllocateThreadScratchBlocks(int blockCount)
+void* AllocateThreadScratchBlocks(int n)
 {
     ThreadBlockAllocator* allocator = static_cast<ThreadBlockAllocator*>(
         TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    int bytes = (blockCount * 128 + 127) & ~127;
+    int bytes = (n * 128 + 127) & ~127;
     char* memory = allocator->top;
     char* next = memory + bytes;
     if (bytes <= allocator->smallAllocationLimit && next <= allocator->end) {
@@ -17673,9 +17673,9 @@ struct hkAabb {
     uint64_t d[4];
 };
 
-hkAabb* hkAllocateStack_hkAabb(int numElems) {
+hkAabb* hkAllocateStack_hkAabb(int n) {
     hkMemoryRouter* r = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    int bytes = ((numElems * (int)sizeof(hkAabb)) + 0x7f) & ~0x7f;
+    int bytes = ((n * (int)sizeof(hkAabb)) + 0x7f) & ~0x7f;
     uint8_t* cur = r->m_stack.m_cur;
     uint8_t* next = cur + bytes;
     if (bytes <= r->m_stack.m_maxAllocSize && next <= r->m_stack.m_end) {
@@ -17702,9 +17702,9 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned int dwTlsI
 
 void hkLifoAllocator_slowBlockFree(hkLifoAllocator* allocator, void* ptr, int size);
 
-void hkDeallocateStack_hknpShapeInstance(void* ptr, int count)
+void hkDeallocateStack_hknpShapeInstance(void* ptr, int n)
 {
-    int numBytes = count * 128;
+    int numBytes = n * 128;
     int rounded = (numBytes + 127) & ~127;
     hkLifoAllocator* alloc = (hkLifoAllocator*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     int size = (rounded + 15) & 0xfffffff0;
@@ -20934,14 +20934,14 @@ struct ArrayStorage {
 #endif
 
 // Initialize empty backing storage, then allocate space for the requested element count.
-ArrayStorage<BSScrapArrayAllocator>* BSScrapArray_TESObjectREFR_ctor_uint(ArrayStorage<BSScrapArrayAllocator>* storage, uint32_t count)
+ArrayStorage<BSScrapArrayAllocator>* BSScrapArray_TESObjectREFR_ctor_uint(ArrayStorage<BSScrapArrayAllocator>* storage, uint32_t auiReserveSize)
 {
     storage->allocator.heap = 0;
     storage->allocator.data = 0;
     storage->allocator.capacity = 0;
     BSTArrayBase_ctor(&storage->array);
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocate(&storage->allocator);
-    BSTArrayBase_InitialReserve(&storage->array, allocate, count, 8);
+    BSTArrayBase_InitialReserve(&storage->array, allocate, auiReserveSize, 8);
     return storage;
 }
 }   // namespace ns_BSScrapArray_TESObjectREFR_ctor_uint
@@ -21025,14 +21025,14 @@ struct ArrayStorage {
 #endif
 
 // Initialize empty backing storage, then allocate space for the requested element count.
-ArrayStorage<BSScrapArrayAllocator>* BSScrapArray_BSTTuple_TESForm_unsigned_int_ctor(ArrayStorage<BSScrapArrayAllocator>* storage, uint32_t count)
+ArrayStorage<BSScrapArrayAllocator>* BSScrapArray_BSTTuple_TESForm_unsigned_int_ctor(ArrayStorage<BSScrapArrayAllocator>* storage, uint32_t auiReserveSize)
 {
     storage->allocator.heap = 0;
     storage->allocator.data = 0;
     storage->allocator.capacity = 0;
     BSTArrayBase_ctor(&storage->array);
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocate(&storage->allocator);
-    BSTArrayBase_InitialReserve(&storage->array, allocate, count, 16);
+    BSTArrayBase_InitialReserve(&storage->array, allocate, auiReserveSize, 16);
     return storage;
 }
 }   // namespace ns_BSScrapArray_BSTTuple_TESForm_unsigned_int_ctor
@@ -21514,12 +21514,12 @@ void BSTArrayBase_ctor(BSTArrayCount* count);
 bool BSTArrayBase_InitialReserve(BSTArrayCount* count, BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>* reserve,
                    uint32_t capacity, uint32_t elementSize);
 
-EntryArray* EntryArray::BSTArray_BSTTuple_TESBoundObject_unsigned_int_BSTArrayHeapAllocator_ctor_Workshop(uint32_t capacity)
+EntryArray* EntryArray::BSTArray_BSTTuple_TESBoundObject_unsigned_int_BSTArrayHeapAllocator_ctor_Workshop(uint32_t aiReserveSize)
 {
     BSTArrayHeapAllocator_ctor(this);
     BSTArrayBase_ctor(&count);
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> reserve(this);
-    BSTArrayBase_InitialReserve(&count, &reserve, capacity, sizeof(ArrayEntry));
+    BSTArrayBase_InitialReserve(&count, &reserve, aiReserveSize, sizeof(ArrayEntry));
     return this;
 }
 }   // namespace ns_BSTArray_BSTTuple_TESBoundObject_unsigned_int_BSTArrayHeapAllocator_ctor_Workshop
@@ -21549,14 +21549,14 @@ struct ArrayStorage {
 #endif
 
 // Initialize empty backing storage, then allocate space for the requested element count.
-ArrayStorage<BSScrapArrayAllocator>* BSTArray_BSTTuple_TESForm_unsigned_int_BSScrapArrayAllocator_ctor(ArrayStorage<BSScrapArrayAllocator>* storage, uint32_t count)
+ArrayStorage<BSScrapArrayAllocator>* BSTArray_BSTTuple_TESForm_unsigned_int_BSScrapArrayAllocator_ctor(ArrayStorage<BSScrapArrayAllocator>* storage, uint32_t aiReserveSize)
 {
     storage->allocator.heap = 0;
     storage->allocator.data = 0;
     storage->allocator.capacity = 0;
     BSTArrayBase_ctor(&storage->array);
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocate(&storage->allocator);
-    BSTArrayBase_InitialReserve(&storage->array, allocate, count, 16);
+    BSTArrayBase_InitialReserve(&storage->array, allocate, aiReserveSize, 16);
     return storage;
 }
 }   // namespace ns_BSTArray_BSTTuple_TESForm_unsigned_int_BSScrapArrayAllocator_ctor
@@ -22823,7 +22823,7 @@ extern unsigned char hknpCollisionQueryCollector_vftable[];
 extern unsigned char hknpClosestHitCollector_vftable[];
 extern unsigned char Workshop_CheckBuildRadiusCollector_vftable[];
 
-CheckBuildRadiusCollector* Workshop_CheckBuildRadiusCollector_ctor(CheckBuildRadiusCollector* apArg1, void* apArg2, void* apArg3)
+CheckBuildRadiusCollector* Workshop_CheckBuildRadiusCollector_ctor(CheckBuildRadiusCollector* apArg1, void* arWorld, void* apIgnoreRef)
 {
     apArg1->m0 = hknpCollisionQueryCollector_vftable;
     apArg1->m_hints = 0;
@@ -22860,9 +22860,9 @@ CheckBuildRadiusCollector* Workshop_CheckBuildRadiusCollector_ctor(CheckBuildRad
     apArg1->m_hit_m_hitBodyInfo_m_shapeUserData = 0;
     apArg1->m_hasHit = 0;
     (&apArg1->m_hints)[0] |= 1;
-    apArg1->pIgnoreRef = apArg3;
+    apArg1->pIgnoreRef = apIgnoreRef;
     (&apArg1->m0)[0] = Workshop_CheckBuildRadiusCollector_vftable;
-    (&apArg1->pPhysicsWorld)[0] = apArg2;
+    (&apArg1->pPhysicsWorld)[0] = arWorld;
     return apArg1;
 }
 }   // namespace ns_Workshop_CheckBuildRadiusCollector_ctor

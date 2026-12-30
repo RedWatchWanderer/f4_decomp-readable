@@ -1568,22 +1568,22 @@ public:
     template <class F>
     void ConditionalRemove(F& aFunctor, bool abRemoveFast)
     {
-        iterator it = begin();
+        iterator curr = begin();
         BSContainer::ForEachResult eResult = BSContainer::kContinue;
-        while (it != end() && eResult == BSContainer::kContinue)
+        while (curr != end() && eResult == BSContainer::kContinue)
         {
             bool bshouldDelete = false;
-            eResult = aFunctor(*it, bshouldDelete);
+            eResult = aFunctor(*curr, bshouldDelete);
             if (bshouldDelete)
             {
                 if (abRemoveFast)
-                    it = RemoveFast(it);
+                    curr = RemoveFast(curr);
                 else
-                    it = RemoveAt(it);
+                    curr = RemoveAt(curr);
             }
             else
             {
-                ++it;
+                ++curr;
             }
         }
     }
@@ -2161,22 +2161,22 @@ template <class T, class Allocator>
 void BSTArray<T, Allocator>::ConditionalRemove(const DecalEmitterCellTest& aFunctor, bool abRemoveFast)
 {
     BSContainer::ForEachResult eResult = BSContainer::kContinue;
-    typename BSTArray<T, Allocator>::Cur kCur(QBegin());
+    typename BSTArray<T, Allocator>::Cur curr(QBegin());
     typename BSTArray<T, Allocator>::Next kNext;
     bool bRemove = false;
-    while (kCur.it != QEnd() && eResult == BSContainer::kContinue) {
+    while (curr.it != QEnd() && eResult == BSContainer::kContinue) {
         bRemove = false;
-        eResult = aFunctor(*kCur.it, bRemove);
+        eResult = aFunctor(*curr.it, bRemove);
         if (bRemove) {
             if (abRemoveFast) {
-                RemoveFast(kCur.it, 1, kNext.fast);
-                kCur.it = kNext.fast;
+                RemoveFast(curr.it, 1, kNext.fast);
+                curr.it = kNext.fast;
             } else {
-                Remove(kCur.it, 1, kNext.ordered);
-                kCur.it = kNext.ordered;
+                Remove(curr.it, 1, kNext.ordered);
+                curr.it = kNext.ordered;
             }
         } else {
-            ++kCur.it;
+            ++curr.it;
         }
     }
 }

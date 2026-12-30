@@ -460,11 +460,11 @@ BSScript::IFunction::CallResult BSScript::Internal::AutoPropGetFunction::Call(co
         }
         apStack->kReturnValue = BSScript_Variable_QNoneValue_noneVar;
 
-        char stemp[0x400];
-        FormatTextBuffer(stemp, 0x400, "Missing object for getting property");
         char serrorText[0x400];
-        FormatError(apStack.get(), stemp, ErrorLogger::kError, serrorText, 0x400);
-        arkErrorLogger.PostError(serrorText, ErrorLogger::kError);
+        FormatTextBuffer(serrorText, 0x400, "Missing object for getting property");
+        char stemp[0x400];
+        FormatError(apStack.get(), serrorText, ErrorLogger::kError, stemp, 0x400);
+        arkErrorLogger.PostError(stemp, ErrorLogger::kError);
     }
     return kCompleted;
 }
@@ -739,11 +739,11 @@ BSScript::IFunction::CallResult BSScript::Internal::AutoPropSetFunction::Call(co
     AutoMemContext kContext(0x12);
     if (!bsuccess)
     {
-        char stemp[0x400];
-        FormatTextBuffer(stemp, 0x400, "Missing object for setting property");
         char serrorText[0x400];
-        FormatError(apStack.get(), stemp, ErrorLogger::kError, serrorText, 0x400);
-        arkErrorLogger.PostError(serrorText, ErrorLogger::kError);
+        FormatTextBuffer(serrorText, 0x400, "Missing object for setting property");
+        char stemp[0x400];
+        FormatError(apStack.get(), serrorText, ErrorLogger::kError, stemp, 0x400);
+        arkErrorLogger.PostError(stemp, ErrorLogger::kError);
     }
     return kCompleted;
 }

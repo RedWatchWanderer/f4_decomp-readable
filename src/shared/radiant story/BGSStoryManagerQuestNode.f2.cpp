@@ -55,10 +55,10 @@ __forceinline KeyedValueEntry* KeyedValueFind(BGSStoryManagerQuestNode* owner, c
 
 // src: reasoned name (a keyed value with a default; the real name is not known yet).
 // The value filed under the key; when there is none (or it is zero), the value filed under no key, else zero.
-float BGSStoryManagerQuestNode::GetQuestHoursUntilReset(const void* key)
+float BGSStoryManagerQuestNode::GetQuestHoursUntilReset(const void* apQuest)
 {
     float value = 0.0f;
-    KeyedValueEntry* entry = KeyedValueFind(this, key);
+    KeyedValueEntry* entry = KeyedValueFind(this, apQuest);
     if (entry) {
         value = entry->value;
         if (value != 0.0f) {
@@ -442,10 +442,10 @@ float Calendar_GetDaysPassedExact(UnkTimer* timer);
 void BGSStoryManager_AddLogEntry(UnkEventQueue* queue, int32_t eventType, int32_t flags, UnkSlotEntry* entry,
                    BGSStoryManagerQuestNode* owner, bool immediate, float elapsed, float duration);
 
-bool BGSStoryManagerQuestNode::ShouldRunQuest(int32_t value, uint32_t slot)
+bool BGSStoryManagerQuestNode::ShouldRunQuest(int32_t auiQueryID, uint32_t auiIndex)
 {
-    UnkSlotEntry* entry = Children_pBuffer[slot];
-    if (entry->unk20 == value)
+    UnkSlotEntry* entry = Children_pBuffer[auiIndex];
+    if (entry->unk20 == auiQueryID)
     {
         return false;
     }
@@ -456,7 +456,7 @@ bool BGSStoryManagerQuestNode::ShouldRunQuest(int32_t value, uint32_t slot)
 
     if (BGSStoryManagerQuestNode_GetQuestHoursUntilReset(this, entry) * real_3d2aaaab > 0.0f)
     {
-        float startTime = ChildrenLastRunA_pBuffer[slot];
+        float startTime = ChildrenLastRunA_pBuffer[auiIndex];
         if (startTime != 0.0f)
         {
             UnkTimer* timer = BSTSingletonSDMBase_pinstanceS_Calendar;
@@ -471,7 +471,7 @@ bool BGSStoryManagerQuestNode::ShouldRunQuest(int32_t value, uint32_t slot)
             }
         }
     }
-    else if ((entry->unkF5 & 1) != 0 && ChildrenLastRunA_pBuffer[slot] > 0.0f)
+    else if ((entry->unkF5 & 1) != 0 && ChildrenLastRunA_pBuffer[auiIndex] > 0.0f)
     {
         BGSStoryManager_AddLogEntry(BSTSingletonSDMBase_pinstanceS_BGSStoryManager, 8, 0, entry, this, false, 0.0f, 0.0f);
         return false;
@@ -479,7 +479,7 @@ bool BGSStoryManagerQuestNode::ShouldRunQuest(int32_t value, uint32_t slot)
 
     if ((unk3E & 1) != 0)
     {
-        float startTime = ChildrenLastRunA_pBuffer[slot];
+        float startTime = ChildrenLastRunA_pBuffer[auiIndex];
         if (startTime > 0.0f)
         {
             UnkTimer* clock = BSTSingletonSDMBase_pinstanceS_Calendar;

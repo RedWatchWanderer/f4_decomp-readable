@@ -182,10 +182,10 @@ namespace ns_StartMenu_InputMapping_lambda_d2441e78_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool StartMenu_InputMapping_lambda_d2441e78_operator_call(unsigned int* apValue, void** appObject)
+bool StartMenu_InputMapping_lambda_d2441e78_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_StartMenu_InputMapping_lambda_d2441e78_operator_call
@@ -195,10 +195,10 @@ namespace ns_StartMenu_InputMapping_lambda_d6659c28_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool StartMenu_InputMapping_lambda_d6659c28_operator_call(unsigned int* apValue, void** appObject)
+bool StartMenu_InputMapping_lambda_d6659c28_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_StartMenu_InputMapping_lambda_d6659c28_operator_call
@@ -209,9 +209,9 @@ namespace ns_StartMenu_InputMapping_lambda_c6a2f001_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool StartMenu_InputMapping_lambda_c6a2f001_operator_call(void*, void** handle)
+bool StartMenu_InputMapping_lambda_c6a2f001_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_StartMenu_InputMapping_lambda_c6a2f001_operator_call
@@ -225,9 +225,9 @@ extern EventSource* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(EventSource* source, EventSink* sink);
 
 // Hands the sink to the global source; always succeeds.
-bool StartMenu_InputMapping_lambda_c6a2f001_helper_func_cdecl(EventSink* sink)
+bool StartMenu_InputMapping_lambda_c6a2f001_helper_func_cdecl(EventSink* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, sink);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_StartMenu_InputMapping_lambda_c6a2f001_helper_func_cdecl
@@ -239,10 +239,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool StartMenu_InputMapping_lambda_4b7e0253_operator_call(void* context, ManagedObject* const& object)
+bool StartMenu_InputMapping_lambda_4b7e0253_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -259,10 +259,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool StartMenu_InputMapping_lambda_4b7e0253_helper_func_cdecl(ManagedObject* const& object)
+bool StartMenu_InputMapping_lambda_4b7e0253_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -312,15 +312,15 @@ struct ControlMap
     void ControlMap_ForEachRemappableEntry(InputMappingCollector* request);
 };
 
-void ControlMap::ControlMap_ForEachRemappableEntry(InputMappingCollector* request)
+void ControlMap::ControlMap_ForEachRemappableEntry(InputMappingCollector* arFunc)
 {
-    InputContext& group = groups[request->eDevice];
+    InputContext& group = groups[arFunc->eDevice];
     Entry* it = group.begin();
     Entry* last = group.end();
     for (; it != last; ++it)
     {
         if (it->active)
-            nsStartMenu_InputMapping_InputMappingCollector_operator_call(request, it, it->value, it->flag);
+            nsStartMenu_InputMapping_InputMappingCollector_operator_call(arFunc, it, it->value, it->flag);
     }
 }
 }   // namespace ns_ControlMap_ForEachRemappableEntry
@@ -365,12 +365,12 @@ inline HashEntry* Find(HashTable* table, HashEntry* entries, uint32_t hash, cons
     return result;
 }
 
-bool BSTScatterTableKernel_GetAt_BSFixedString_BSTSetKeyValuePolicy(HashTable* table, HashEntry* entries, uint32_t hash, const uint64_t* key, void* out)
+bool BSTScatterTableKernel_GetAt_BSFixedString_BSTSetKeyValuePolicy(HashTable* table, HashEntry* apTable, uint32_t auiHashValue, const uint64_t* aKey, void* aValue)
 {
-    HashEntry* found = Find(table, entries, hash, key);
+    HashEntry* found = Find(table, apTable, auiHashValue, aKey);
     bool ok = found != 0;
     if (ok)
-        BSFixedString_operator_assign(out, &found->key);
+        BSFixedString_operator_assign(aValue, &found->key);
     return ok;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSFixedString_BSTSetKeyValuePolicy
@@ -395,7 +395,7 @@ Manager* BSTGlobalEvent_EventSource_ControlsRemappedEvent_ctor(void* storage, vo
 void BSTEventSource_ControlsRemappedEvent_Notify(void* items, void* item);
 
 // Add `item` to the manager, creating the manager on first use.
-void BSTGlobalEvent_Notify_ControlsRemappedEvent(void* item)
+void BSTGlobalEvent_Notify_ControlsRemappedEvent(void* arEvent)
 {
     Manager* manager = BSTSingletonSDMBase_pinstanceS_EventSource_ControlsRemappedEvent;
     if (manager == NULL)
@@ -403,7 +403,7 @@ void BSTGlobalEvent_Notify_ControlsRemappedEvent(void* item)
         manager = BSTGlobalEvent_EventSource_ControlsRemappedEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ControlsRemappedEvent, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->data);
         BSTSingletonSDMBase_pinstanceS_EventSource_ControlsRemappedEvent = manager;
     }
-    BSTEventSource_ControlsRemappedEvent_Notify(manager->items, item);
+    BSTEventSource_ControlsRemappedEvent_Notify(manager->items, arEvent);
 }
 }   // namespace ns_BSTGlobalEvent_Notify_ControlsRemappedEvent
 
@@ -436,19 +436,19 @@ struct ScatterTable {
     int SetAtIfNotPresent(ScatterEntry* entries, uint32_t hash, const BSFixedString& key, const BSFixedString& val, void* functor);
 };
 
-int ScatterTable::SetAtIfNotPresent(ScatterEntry* entries, uint32_t hash, const BSFixedString& key, const BSFixedString& val, void* functor) {
-    (void)val;
-    (void)functor;
+int ScatterTable::SetAtIfNotPresent(ScatterEntry* entries, uint32_t auiHashValue, const BSFixedString& aKey, const BSFixedString& aValue, void* arPreviousValueHandler) {
+    (void)aValue;
+    (void)arPreviousValueHandler;
     int result = 0;
     if (entries) {
-        ScatterEntry* slot = &entries[(capacity - 1) & hash];
+        ScatterEntry* slot = &entries[(capacity - 1) & auiHashValue];
         if (!slot->next) {
-            new (slot) ScatterEntry(key, sentinel);
+            new (slot) ScatterEntry(aKey, sentinel);
             --freeCount;
             result = 1;
         } else {
             ScatterEntry* cur = slot;
-            const char* k = key.pData;
+            const char* k = aKey.pData;
             bool found = false;
             do {
                 if (cur->key.pData == k) {
@@ -466,7 +466,7 @@ int ScatterTable::SetAtIfNotPresent(ScatterEntry* entries, uint32_t hash, const 
                     BSCRC32_GenerateCRC_uint64(&homeHash, reinterpret_cast<uint64_t>(slot->key.pData), 0);
                     ScatterEntry* home = &entries[(capacity - 1) & homeHash];
                     if (slot == home) {
-                        new (spare) ScatterEntry(key, slot->next);
+                        new (spare) ScatterEntry(aKey, slot->next);
                         slot->next = spare;
                     } else {
                         ScatterEntry* prev = home;
@@ -475,7 +475,7 @@ int ScatterTable::SetAtIfNotPresent(ScatterEntry* entries, uint32_t hash, const 
                         }
                         memcpy_s(spare, sizeof(ScatterEntry), slot, sizeof(ScatterEntry));
                         prev->next = spare;
-                        new (slot) ScatterEntry(key, sentinel);
+                        new (slot) ScatterEntry(aKey, sentinel);
                     }
                     result = 1;
                 }
@@ -521,11 +521,11 @@ public:
     Entry* entries;
 };
 
-bool ScatterTable::BSTScatterTableBase_SetAtIfNotPresentImpl_BSFixedString_BSTSetKeyValuePolicy_BSTScatterTableKernel(const uint64_t& key, const TableValue& value, bool& flag)
+bool ScatterTable::BSTScatterTableBase_SetAtIfNotPresentImpl_BSFixedString_BSTSetKeyValuePolicy_BSTScatterTableKernel(const uint64_t& aKey, const TableValue& aValue, bool& arPreviousValue)
 {
-    uint32_t hash = HashKey(key);
+    uint32_t hash = HashKey(aKey);
     uint32_t result;
-    while ((result = BSTScatterTableKernel_SetAtIfNotPresent_BSFixedString_BSTSetKeyValuePolicy(entries, hash, key, value, flag)) == 0)
+    while ((result = BSTScatterTableKernel_SetAtIfNotPresent_BSFixedString_BSTSetKeyValuePolicy(entries, hash, aKey, aValue, arPreviousValue)) == 0)
         BSTScatterTableBase_Rehash_BSFixedString_BSTSetKeyValuePolicy();
     return result == 1;
 }
@@ -560,12 +560,12 @@ struct InputMappingCollector
 	unsigned char bUsePCKey;
 };
 
-InputMappingCollector* nsStartMenu_InputMapping_InputMappingCollector_ctor(InputMappingCollector* apThis, unsigned __int64 auiArg1, unsigned int auiArg2, unsigned __int64 auiArg3, bool auiArg4)
+InputMappingCollector* nsStartMenu_InputMapping_InputMappingCollector_ctor(InputMappingCollector* apThis, unsigned __int64 arMovie, unsigned int aeDevice, unsigned __int64 arEntryList, bool abUsePCKey)
 {
-	apThis->rMovie = auiArg1;
-	apThis->eDevice = (unsigned int)auiArg2;
-	apThis->bUsePCKey = (unsigned char)((unsigned char)auiArg4);
-	apThis->rEntryList = auiArg3;
+	apThis->rMovie = arMovie;
+	apThis->eDevice = (unsigned int)aeDevice;
+	apThis->bUsePCKey = (unsigned char)((unsigned char)abUsePCKey);
+	apThis->rEntryList = arEntryList;
 	return apThis;
 }
 }   // namespace ns_nsStartMenu_InputMapping_InputMappingCollector_ctor
@@ -654,13 +654,13 @@ struct ObjectPtr {
 };
 
 // Takes a reference to the new object and drops the old one.
-ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_GFx_Movie_operator_assign_StartMenu_InputMapping(Object* other)
+ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_GFx_Movie_operator_assign_StartMenu_InputMapping(Object* psrc)
 {
-    if (other)
-        Scaleform_RefCountImpl_AddRef(other);
+    if (psrc)
+        Scaleform_RefCountImpl_AddRef(psrc);
     if (object)
         Scaleform_GFx_Movie_Release(object);
-    object = other;
+    object = psrc;
     return this;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_GFx_Movie_operator_assign_StartMenu_InputMapping
@@ -685,10 +685,10 @@ struct HashTable {
     HashEntry* buckets;
 };
 
-bool BSTScatterTableBase_GetAtImpl_BSFixedString_BSTSetKeyValuePolicy(HashTable* table, const void** key, void* out)
+bool BSTScatterTableBase_GetAtImpl_BSFixedString_BSTSetKeyValuePolicy(HashTable* table, const void** aKey, void* aValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
 
     HashEntry* found = 0;
     HashEntry* buckets = table->buckets;
@@ -696,7 +696,7 @@ bool BSTScatterTableBase_GetAtImpl_BSFixedString_BSTSetKeyValuePolicy(HashTable*
         HashEntry* entry = &buckets[(table->mask - 1) & (uint64_t)hash];
         if (entry && entry->next) {
             do {
-                if (entry->key == *key) {
+                if (entry->key == *aKey) {
                     found = entry;
                     break;
                 }
@@ -709,7 +709,7 @@ bool BSTScatterTableBase_GetAtImpl_BSFixedString_BSTSetKeyValuePolicy(HashTable*
 
     bool result = found != 0;
     if (result)
-        BSFixedString_operator_assign(out, found);
+        BSFixedString_operator_assign(aValue, found);
 
     return result;
 }
@@ -825,7 +825,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_ControlsRemappedEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_ControlsRemappedEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -839,7 +839,7 @@ void Unknown::BSTEventSource_ControlsRemappedEvent_Notify(const UnknownEvent* ev
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -892,12 +892,12 @@ inline unsigned int HashKey(const unsigned __int64& a_key)
 }
 
 // Inserts the key with its value, growing the table while it is full; true when the key was new.
-bool ScatterTable::BSTScatterTableBase_SetAtIfNotPresentImpl_BSFixedString_BSTSetKeyValuePolicy(const unsigned __int64& a_key, void* a_value)
+bool ScatterTable::BSTScatterTableBase_SetAtIfNotPresentImpl_BSFixedString_BSTSetKeyValuePolicy(const unsigned __int64& aKey, void* aValue)
 {
-	unsigned int hash = HashKey(a_key);
-	bool inserted;
+	unsigned int hash = HashKey(aKey);
+	bool functor;
 	int result;
-	while ((result = BSTScatterTableKernel_SetAtIfNotPresent_BSFixedString_BSTSetKeyValuePolicy(m_entries, hash, a_key, a_value, &inserted)) == 0)
+	while ((result = BSTScatterTableKernel_SetAtIfNotPresent_BSFixedString_BSTSetKeyValuePolicy(m_entries, hash, aKey, aValue, &functor)) == 0)
 		BSTScatterTableBase_Rehash_BSFixedString_BSTSetKeyValuePolicy();
 	return result == 1;
 }

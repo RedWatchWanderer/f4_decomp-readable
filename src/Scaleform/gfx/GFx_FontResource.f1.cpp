@@ -274,101 +274,101 @@ struct PathDataDecoder {
     uint32_t ReadEdge(uint32_t idx, int32_t* edge) const;
 };
 
-uint32_t PathDataDecoder::ReadEdge(uint32_t idx, int32_t* edge) const {
-    uint8_t buf[16];
-    uint32_t nb = ReadRawEdge(idx, buf);
-    switch (buf[0] & 0xf) {
+uint32_t PathDataDecoder::ReadEdge(uint32_t pos, int32_t* data) const {
+    uint8_t buff[16];
+    uint32_t nb = ReadRawEdge(pos, buff);
+    switch (buff[0] & 0xf) {
     case 0:
-        edge[0] = 0;
-        edge[1] = (buf[0] >> 4) | (static_cast<int8_t>(buf[1]) << 4);
+        data[0] = 0;
+        data[1] = (buff[0] >> 4) | (static_cast<int8_t>(buff[1]) << 4);
         break;
     case 1:
-        edge[0] = 0;
-        edge[1] = (buf[0] >> 4) | (buf[1] << 4) | (static_cast<int8_t>(buf[2]) << 12);
+        data[0] = 0;
+        data[1] = (buff[0] >> 4) | (buff[1] << 4) | (static_cast<int8_t>(buff[2]) << 12);
         break;
     case 2:
-        edge[0] = 1;
-        edge[1] = (buf[0] >> 4) | (static_cast<int8_t>(buf[1]) << 4);
+        data[0] = 1;
+        data[1] = (buff[0] >> 4) | (static_cast<int8_t>(buff[1]) << 4);
         break;
     case 3:
-        edge[0] = 1;
-        edge[1] = (buf[0] >> 4) | (buf[1] << 4) | (static_cast<int8_t>(buf[2]) << 12);
+        data[0] = 1;
+        data[1] = (buff[0] >> 4) | (buff[1] << 4) | (static_cast<int8_t>(buff[2]) << 12);
         break;
     case 4:
-        edge[0] = 2;
-        edge[1] = ((buf[0] >> 2) | (static_cast<int8_t>(buf[1] << 6))) >> 2;
-        edge[2] = static_cast<int8_t>(buf[1]) >> 2;
+        data[0] = 2;
+        data[1] = ((buff[0] >> 2) | (static_cast<int8_t>(buff[1] << 6))) >> 2;
+        data[2] = static_cast<int8_t>(buff[1]) >> 2;
         break;
     case 5:
-        edge[0] = 2;
-        edge[1] = (buf[0] >> 4) | (static_cast<int8_t>(buf[1] << 2) << 2);
-        edge[2] = (buf[1] >> 6) | (static_cast<int8_t>(buf[2]) << 2);
+        data[0] = 2;
+        data[1] = (buff[0] >> 4) | (static_cast<int8_t>(buff[1] << 2) << 2);
+        data[2] = (buff[1] >> 6) | (static_cast<int8_t>(buff[2]) << 2);
         break;
     case 6:
-        edge[0] = 2;
-        edge[1] = (buf[0] >> 4) | (buf[1] << 4) | (static_cast<int8_t>(buf[2] << 6) << 6);
-        edge[2] = (buf[2] >> 2) | (static_cast<int8_t>(buf[3]) << 6);
+        data[0] = 2;
+        data[1] = (buff[0] >> 4) | (buff[1] << 4) | (static_cast<int8_t>(buff[2] << 6) << 6);
+        data[2] = (buff[2] >> 2) | (static_cast<int8_t>(buff[3]) << 6);
         break;
     case 7:
-        edge[0] = 2;
-        edge[1] = (buf[0] >> 4) | (buf[1] << 4) | (static_cast<int8_t>(buf[2] << 2) << 10);
-        edge[2] = (buf[2] >> 6) | (buf[3] << 2) | (static_cast<int8_t>(buf[4]) << 10);
+        data[0] = 2;
+        data[1] = (buff[0] >> 4) | (buff[1] << 4) | (static_cast<int8_t>(buff[2] << 2) << 10);
+        data[2] = (buff[2] >> 6) | (buff[3] << 2) | (static_cast<int8_t>(buff[4]) << 10);
         break;
     case 8:
-        edge[0] = 3;
-        edge[1] = ((buf[0] >> 1) | (static_cast<int8_t>(buf[1] << 7))) >> 3;
-        edge[2] = static_cast<int8_t>(buf[1] << 2) >> 3;
-        edge[3] = ((buf[1] >> 3) | (static_cast<int8_t>(buf[2] << 5))) >> 3;
-        edge[4] = static_cast<int8_t>(buf[2]) >> 3;
+        data[0] = 3;
+        data[1] = ((buff[0] >> 1) | (static_cast<int8_t>(buff[1] << 7))) >> 3;
+        data[2] = static_cast<int8_t>(buff[1] << 2) >> 3;
+        data[3] = ((buff[1] >> 3) | (static_cast<int8_t>(buff[2] << 5))) >> 3;
+        data[4] = static_cast<int8_t>(buff[2]) >> 3;
         break;
     case 9:
-        edge[0] = 3;
-        edge[1] = ((buf[0] >> 3) | (static_cast<int8_t>(buf[1] << 5))) >> 1;
-        edge[2] = ((buf[1] >> 2) | (static_cast<int8_t>(buf[2] << 6))) >> 1;
-        edge[3] = ((buf[2] >> 1) | (static_cast<int8_t>(buf[3] << 7))) >> 1;
-        edge[4] = static_cast<int8_t>(buf[3]) >> 1;
+        data[0] = 3;
+        data[1] = ((buff[0] >> 3) | (static_cast<int8_t>(buff[1] << 5))) >> 1;
+        data[2] = ((buff[1] >> 2) | (static_cast<int8_t>(buff[2] << 6))) >> 1;
+        data[3] = ((buff[2] >> 1) | (static_cast<int8_t>(buff[3] << 7))) >> 1;
+        data[4] = static_cast<int8_t>(buff[3]) >> 1;
         break;
     case 10:
-        edge[0] = 3;
-        edge[1] = (buf[0] >> 4) | (static_cast<int8_t>(buf[1] << 3) << 1);
-        edge[2] = (buf[1] >> 5) | (static_cast<int8_t>(buf[2] << 2) << 1);
-        edge[3] = (buf[2] >> 6) | (static_cast<int8_t>(buf[3] << 1) << 1);
-        edge[4] = (buf[3] >> 7) | (static_cast<int8_t>(buf[4]) << 1);
+        data[0] = 3;
+        data[1] = (buff[0] >> 4) | (static_cast<int8_t>(buff[1] << 3) << 1);
+        data[2] = (buff[1] >> 5) | (static_cast<int8_t>(buff[2] << 2) << 1);
+        data[3] = (buff[2] >> 6) | (static_cast<int8_t>(buff[3] << 1) << 1);
+        data[4] = (buff[3] >> 7) | (static_cast<int8_t>(buff[4]) << 1);
         break;
     case 11:
-        edge[0] = 3;
-        edge[1] = (buf[0] >> 4) | (static_cast<int8_t>(buf[1] << 1) << 3);
-        edge[2] = (buf[1] >> 7) | (buf[2] << 1) | (static_cast<int8_t>(buf[3] << 6) << 3);
-        edge[3] = (buf[3] >> 2) | (static_cast<int8_t>(buf[4] << 3) << 3);
-        edge[4] = (buf[4] >> 5) | (static_cast<int8_t>(buf[5]) << 3);
+        data[0] = 3;
+        data[1] = (buff[0] >> 4) | (static_cast<int8_t>(buff[1] << 1) << 3);
+        data[2] = (buff[1] >> 7) | (buff[2] << 1) | (static_cast<int8_t>(buff[3] << 6) << 3);
+        data[3] = (buff[3] >> 2) | (static_cast<int8_t>(buff[4] << 3) << 3);
+        data[4] = (buff[4] >> 5) | (static_cast<int8_t>(buff[5]) << 3);
         break;
     case 12:
-        edge[0] = 3;
-        edge[1] = (buf[0] >> 4) | (buf[1] << 4) | (static_cast<int8_t>(buf[2] << 7) << 5);
-        edge[2] = (buf[2] >> 1) | (static_cast<int8_t>(buf[3] << 2) << 5);
-        edge[3] = (buf[3] >> 6) | (buf[4] << 2) | (static_cast<int8_t>(buf[5] << 5) << 5);
-        edge[4] = (buf[5] >> 3) | (static_cast<int8_t>(buf[6]) << 5);
+        data[0] = 3;
+        data[1] = (buff[0] >> 4) | (buff[1] << 4) | (static_cast<int8_t>(buff[2] << 7) << 5);
+        data[2] = (buff[2] >> 1) | (static_cast<int8_t>(buff[3] << 2) << 5);
+        data[3] = (buff[3] >> 6) | (buff[4] << 2) | (static_cast<int8_t>(buff[5] << 5) << 5);
+        data[4] = (buff[5] >> 3) | (static_cast<int8_t>(buff[6]) << 5);
         break;
     case 13:
-        edge[0] = 3;
-        edge[1] = (buf[0] >> 4) | (buf[1] << 4) | (static_cast<int8_t>(buf[2] << 5) << 7);
-        edge[2] = (buf[2] >> 3) | (buf[3] << 5) | (static_cast<int8_t>(buf[4] << 6) << 7);
-        edge[3] = (buf[4] >> 2) | (buf[5] << 6) | (static_cast<int8_t>(buf[6] << 7) << 7);
-        edge[4] = (buf[6] >> 1) | (static_cast<int8_t>(buf[7]) << 7);
+        data[0] = 3;
+        data[1] = (buff[0] >> 4) | (buff[1] << 4) | (static_cast<int8_t>(buff[2] << 5) << 7);
+        data[2] = (buff[2] >> 3) | (buff[3] << 5) | (static_cast<int8_t>(buff[4] << 6) << 7);
+        data[3] = (buff[4] >> 2) | (buff[5] << 6) | (static_cast<int8_t>(buff[6] << 7) << 7);
+        data[4] = (buff[6] >> 1) | (static_cast<int8_t>(buff[7]) << 7);
         break;
     case 14:
-        edge[0] = 3;
-        edge[1] = (buf[0] >> 4) | (buf[1] << 4) | (static_cast<int8_t>(buf[2] << 3) << 9);
-        edge[2] = (buf[2] >> 5) | (buf[3] << 3) | (static_cast<int8_t>(buf[4] << 2) << 9);
-        edge[3] = (buf[4] >> 6) | (buf[5] << 2) | (static_cast<int8_t>(buf[6] << 1) << 9);
-        edge[4] = (buf[6] >> 7) | (buf[7] << 1) | (static_cast<int8_t>(buf[8]) << 9);
+        data[0] = 3;
+        data[1] = (buff[0] >> 4) | (buff[1] << 4) | (static_cast<int8_t>(buff[2] << 3) << 9);
+        data[2] = (buff[2] >> 5) | (buff[3] << 3) | (static_cast<int8_t>(buff[4] << 2) << 9);
+        data[3] = (buff[4] >> 6) | (buff[5] << 2) | (static_cast<int8_t>(buff[6] << 1) << 9);
+        data[4] = (buff[6] >> 7) | (buff[7] << 1) | (static_cast<int8_t>(buff[8]) << 9);
         break;
     case 15:
-        edge[0] = 3;
-        edge[1] = (buf[0] >> 4) | (buf[1] << 4) | (static_cast<int8_t>(buf[2] << 1) << 11);
-        edge[2] = (buf[2] >> 7) | (buf[3] << 1) | (buf[4] << 9) | (static_cast<int8_t>(buf[5] << 6) << 11);
-        edge[3] = (buf[5] >> 2) | (buf[6] << 6) | (static_cast<int8_t>(buf[7] << 3) << 11);
-        edge[4] = (buf[7] >> 5) | (buf[8] << 3) | (static_cast<int8_t>(buf[9]) << 11);
+        data[0] = 3;
+        data[1] = (buff[0] >> 4) | (buff[1] << 4) | (static_cast<int8_t>(buff[2] << 1) << 11);
+        data[2] = (buff[2] >> 7) | (buff[3] << 1) | (buff[4] << 9) | (static_cast<int8_t>(buff[5] << 6) << 11);
+        data[3] = (buff[5] >> 2) | (buff[6] << 6) | (static_cast<int8_t>(buff[7] << 3) << 11);
+        data[4] = (buff[7] >> 5) | (buff[8] << 3) | (static_cast<int8_t>(buff[9]) << 11);
         break;
     }
     return nb;
@@ -403,101 +403,101 @@ struct PathDataDecoder {
     uint32_t ReadEdge(uint32_t idx, int32_t* edge) const;
 };
 
-uint32_t PathDataDecoder::ReadEdge(uint32_t idx, int32_t* edge) const {
-    uint8_t buf[16];
-    uint32_t nb = ReadRawEdge(idx, buf);
-    switch (buf[0] & 0xf) {
+uint32_t PathDataDecoder::ReadEdge(uint32_t pos, int32_t* data) const {
+    uint8_t buff[16];
+    uint32_t nb = ReadRawEdge(pos, buff);
+    switch (buff[0] & 0xf) {
     case 0:
-        edge[0] = 0;
-        edge[1] = (buf[0] >> 4) | (static_cast<int8_t>(buf[1]) << 4);
+        data[0] = 0;
+        data[1] = (buff[0] >> 4) | (static_cast<int8_t>(buff[1]) << 4);
         break;
     case 1:
-        edge[0] = 0;
-        edge[1] = (buf[0] >> 4) | (buf[1] << 4) | (static_cast<int8_t>(buf[2]) << 12);
+        data[0] = 0;
+        data[1] = (buff[0] >> 4) | (buff[1] << 4) | (static_cast<int8_t>(buff[2]) << 12);
         break;
     case 2:
-        edge[0] = 1;
-        edge[1] = (buf[0] >> 4) | (static_cast<int8_t>(buf[1]) << 4);
+        data[0] = 1;
+        data[1] = (buff[0] >> 4) | (static_cast<int8_t>(buff[1]) << 4);
         break;
     case 3:
-        edge[0] = 1;
-        edge[1] = (buf[0] >> 4) | (buf[1] << 4) | (static_cast<int8_t>(buf[2]) << 12);
+        data[0] = 1;
+        data[1] = (buff[0] >> 4) | (buff[1] << 4) | (static_cast<int8_t>(buff[2]) << 12);
         break;
     case 4:
-        edge[0] = 2;
-        edge[1] = ((buf[0] >> 2) | (static_cast<int8_t>(buf[1] << 6))) >> 2;
-        edge[2] = static_cast<int8_t>(buf[1]) >> 2;
+        data[0] = 2;
+        data[1] = ((buff[0] >> 2) | (static_cast<int8_t>(buff[1] << 6))) >> 2;
+        data[2] = static_cast<int8_t>(buff[1]) >> 2;
         break;
     case 5:
-        edge[0] = 2;
-        edge[1] = (buf[0] >> 4) | (static_cast<int8_t>(buf[1] << 2) << 2);
-        edge[2] = (buf[1] >> 6) | (static_cast<int8_t>(buf[2]) << 2);
+        data[0] = 2;
+        data[1] = (buff[0] >> 4) | (static_cast<int8_t>(buff[1] << 2) << 2);
+        data[2] = (buff[1] >> 6) | (static_cast<int8_t>(buff[2]) << 2);
         break;
     case 6:
-        edge[0] = 2;
-        edge[1] = (buf[0] >> 4) | (buf[1] << 4) | (static_cast<int8_t>(buf[2] << 6) << 6);
-        edge[2] = (buf[2] >> 2) | (static_cast<int8_t>(buf[3]) << 6);
+        data[0] = 2;
+        data[1] = (buff[0] >> 4) | (buff[1] << 4) | (static_cast<int8_t>(buff[2] << 6) << 6);
+        data[2] = (buff[2] >> 2) | (static_cast<int8_t>(buff[3]) << 6);
         break;
     case 7:
-        edge[0] = 2;
-        edge[1] = (buf[0] >> 4) | (buf[1] << 4) | (static_cast<int8_t>(buf[2] << 2) << 10);
-        edge[2] = (buf[2] >> 6) | (buf[3] << 2) | (static_cast<int8_t>(buf[4]) << 10);
+        data[0] = 2;
+        data[1] = (buff[0] >> 4) | (buff[1] << 4) | (static_cast<int8_t>(buff[2] << 2) << 10);
+        data[2] = (buff[2] >> 6) | (buff[3] << 2) | (static_cast<int8_t>(buff[4]) << 10);
         break;
     case 8:
-        edge[0] = 3;
-        edge[1] = ((buf[0] >> 1) | (static_cast<int8_t>(buf[1] << 7))) >> 3;
-        edge[2] = static_cast<int8_t>(buf[1] << 2) >> 3;
-        edge[3] = ((buf[1] >> 3) | (static_cast<int8_t>(buf[2] << 5))) >> 3;
-        edge[4] = static_cast<int8_t>(buf[2]) >> 3;
+        data[0] = 3;
+        data[1] = ((buff[0] >> 1) | (static_cast<int8_t>(buff[1] << 7))) >> 3;
+        data[2] = static_cast<int8_t>(buff[1] << 2) >> 3;
+        data[3] = ((buff[1] >> 3) | (static_cast<int8_t>(buff[2] << 5))) >> 3;
+        data[4] = static_cast<int8_t>(buff[2]) >> 3;
         break;
     case 9:
-        edge[0] = 3;
-        edge[1] = ((buf[0] >> 3) | (static_cast<int8_t>(buf[1] << 5))) >> 1;
-        edge[2] = ((buf[1] >> 2) | (static_cast<int8_t>(buf[2] << 6))) >> 1;
-        edge[3] = ((buf[2] >> 1) | (static_cast<int8_t>(buf[3] << 7))) >> 1;
-        edge[4] = static_cast<int8_t>(buf[3]) >> 1;
+        data[0] = 3;
+        data[1] = ((buff[0] >> 3) | (static_cast<int8_t>(buff[1] << 5))) >> 1;
+        data[2] = ((buff[1] >> 2) | (static_cast<int8_t>(buff[2] << 6))) >> 1;
+        data[3] = ((buff[2] >> 1) | (static_cast<int8_t>(buff[3] << 7))) >> 1;
+        data[4] = static_cast<int8_t>(buff[3]) >> 1;
         break;
     case 10:
-        edge[0] = 3;
-        edge[1] = (buf[0] >> 4) | (static_cast<int8_t>(buf[1] << 3) << 1);
-        edge[2] = (buf[1] >> 5) | (static_cast<int8_t>(buf[2] << 2) << 1);
-        edge[3] = (buf[2] >> 6) | (static_cast<int8_t>(buf[3] << 1) << 1);
-        edge[4] = (buf[3] >> 7) | (static_cast<int8_t>(buf[4]) << 1);
+        data[0] = 3;
+        data[1] = (buff[0] >> 4) | (static_cast<int8_t>(buff[1] << 3) << 1);
+        data[2] = (buff[1] >> 5) | (static_cast<int8_t>(buff[2] << 2) << 1);
+        data[3] = (buff[2] >> 6) | (static_cast<int8_t>(buff[3] << 1) << 1);
+        data[4] = (buff[3] >> 7) | (static_cast<int8_t>(buff[4]) << 1);
         break;
     case 11:
-        edge[0] = 3;
-        edge[1] = (buf[0] >> 4) | (static_cast<int8_t>(buf[1] << 1) << 3);
-        edge[2] = (buf[1] >> 7) | (buf[2] << 1) | (static_cast<int8_t>(buf[3] << 6) << 3);
-        edge[3] = (buf[3] >> 2) | (static_cast<int8_t>(buf[4] << 3) << 3);
-        edge[4] = (buf[4] >> 5) | (static_cast<int8_t>(buf[5]) << 3);
+        data[0] = 3;
+        data[1] = (buff[0] >> 4) | (static_cast<int8_t>(buff[1] << 1) << 3);
+        data[2] = (buff[1] >> 7) | (buff[2] << 1) | (static_cast<int8_t>(buff[3] << 6) << 3);
+        data[3] = (buff[3] >> 2) | (static_cast<int8_t>(buff[4] << 3) << 3);
+        data[4] = (buff[4] >> 5) | (static_cast<int8_t>(buff[5]) << 3);
         break;
     case 12:
-        edge[0] = 3;
-        edge[1] = (buf[0] >> 4) | (buf[1] << 4) | (static_cast<int8_t>(buf[2] << 7) << 5);
-        edge[2] = (buf[2] >> 1) | (static_cast<int8_t>(buf[3] << 2) << 5);
-        edge[3] = (buf[3] >> 6) | (buf[4] << 2) | (static_cast<int8_t>(buf[5] << 5) << 5);
-        edge[4] = (buf[5] >> 3) | (static_cast<int8_t>(buf[6]) << 5);
+        data[0] = 3;
+        data[1] = (buff[0] >> 4) | (buff[1] << 4) | (static_cast<int8_t>(buff[2] << 7) << 5);
+        data[2] = (buff[2] >> 1) | (static_cast<int8_t>(buff[3] << 2) << 5);
+        data[3] = (buff[3] >> 6) | (buff[4] << 2) | (static_cast<int8_t>(buff[5] << 5) << 5);
+        data[4] = (buff[5] >> 3) | (static_cast<int8_t>(buff[6]) << 5);
         break;
     case 13:
-        edge[0] = 3;
-        edge[1] = (buf[0] >> 4) | (buf[1] << 4) | (static_cast<int8_t>(buf[2] << 5) << 7);
-        edge[2] = (buf[2] >> 3) | (buf[3] << 5) | (static_cast<int8_t>(buf[4] << 6) << 7);
-        edge[3] = (buf[4] >> 2) | (buf[5] << 6) | (static_cast<int8_t>(buf[6] << 7) << 7);
-        edge[4] = (buf[6] >> 1) | (static_cast<int8_t>(buf[7]) << 7);
+        data[0] = 3;
+        data[1] = (buff[0] >> 4) | (buff[1] << 4) | (static_cast<int8_t>(buff[2] << 5) << 7);
+        data[2] = (buff[2] >> 3) | (buff[3] << 5) | (static_cast<int8_t>(buff[4] << 6) << 7);
+        data[3] = (buff[4] >> 2) | (buff[5] << 6) | (static_cast<int8_t>(buff[6] << 7) << 7);
+        data[4] = (buff[6] >> 1) | (static_cast<int8_t>(buff[7]) << 7);
         break;
     case 14:
-        edge[0] = 3;
-        edge[1] = (buf[0] >> 4) | (buf[1] << 4) | (static_cast<int8_t>(buf[2] << 3) << 9);
-        edge[2] = (buf[2] >> 5) | (buf[3] << 3) | (static_cast<int8_t>(buf[4] << 2) << 9);
-        edge[3] = (buf[4] >> 6) | (buf[5] << 2) | (static_cast<int8_t>(buf[6] << 1) << 9);
-        edge[4] = (buf[6] >> 7) | (buf[7] << 1) | (static_cast<int8_t>(buf[8]) << 9);
+        data[0] = 3;
+        data[1] = (buff[0] >> 4) | (buff[1] << 4) | (static_cast<int8_t>(buff[2] << 3) << 9);
+        data[2] = (buff[2] >> 5) | (buff[3] << 3) | (static_cast<int8_t>(buff[4] << 2) << 9);
+        data[3] = (buff[4] >> 6) | (buff[5] << 2) | (static_cast<int8_t>(buff[6] << 1) << 9);
+        data[4] = (buff[6] >> 7) | (buff[7] << 1) | (static_cast<int8_t>(buff[8]) << 9);
         break;
     case 15:
-        edge[0] = 3;
-        edge[1] = (buf[0] >> 4) | (buf[1] << 4) | (static_cast<int8_t>(buf[2] << 1) << 11);
-        edge[2] = (buf[2] >> 7) | (buf[3] << 1) | (buf[4] << 9) | (static_cast<int8_t>(buf[5] << 6) << 11);
-        edge[3] = (buf[5] >> 2) | (buf[6] << 6) | (static_cast<int8_t>(buf[7] << 3) << 11);
-        edge[4] = (buf[7] >> 5) | (buf[8] << 3) | (static_cast<int8_t>(buf[9]) << 11);
+        data[0] = 3;
+        data[1] = (buff[0] >> 4) | (buff[1] << 4) | (static_cast<int8_t>(buff[2] << 1) << 11);
+        data[2] = (buff[2] >> 7) | (buff[3] << 1) | (buff[4] << 9) | (static_cast<int8_t>(buff[5] << 6) << 11);
+        data[3] = (buff[5] >> 2) | (buff[6] << 6) | (static_cast<int8_t>(buff[7] << 3) << 11);
+        data[4] = (buff[7] >> 5) | (buff[8] << 3) | (static_cast<int8_t>(buff[9]) << 11);
         break;
     }
     return nb;

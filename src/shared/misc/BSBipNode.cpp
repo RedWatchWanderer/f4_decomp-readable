@@ -203,31 +203,31 @@ struct BSTransCon {
   unsigned short m_usNumInterps;
     void UpdateAllButTarget(float time, bool normalPass);
 };
-void BSTransCon::UpdateAllButTarget(float time,
-                   bool normalPass) {
+void BSTransCon::UpdateAllButTarget(float afTime,
+                   bool abSkipSelectiveUpdateTest) {
   if (!active() || !m_usNumInterps)
     return;
-  NiQuatTransform value;
+  NiQuatTransform kTransform;
   int last = m_usNumInterps - 1;
   int i = 0;
   for (; i < last; ++i) {
     NiAVObject *target = m_ppkTargets[i];
     if (!target)
       continue;
-    if (!normalPass) {
+    if (!abSkipSelectiveUpdateTest) {
       if (!target->selective())
         continue;
     } else if (target->selective())
       continue;
     if (m_pkBlendInterps[i].methods->update(
-            &m_pkBlendInterps[i], time, target, &value))
-      value.apply(*target);
+            &m_pkBlendInterps[i], afTime, target, &kTransform))
+      kTransform.apply(*target);
   }
   NiAVObject *target = m_ppkTargets[i];
-  if (target && (normalPass || target->selective())) {
+  if (target && (abSkipSelectiveUpdateTest || target->selective())) {
     if (m_pkBlendInterps[i].methods->update(
-            &m_pkBlendInterps[i], time, target, &value))
-      value.apply(*target);
+            &m_pkBlendInterps[i], afTime, target, &kTransform))
+      kTransform.apply(*target);
   }
 }
 }   // namespace ns_BSTransCon_UpdateAllButTarget

@@ -39,15 +39,15 @@ extern "C" void BSFixedString_ctor_2(BSFixedString* dest, const BSFixedString* s
 
 inline void* operator new(size_t, void* ptr) throw() { return ptr; }
 
-void ConvertFlagsToStrings_lambda_3abba1c1(uint32_t bits, bool invert, void* unused, void* output)
+void ConvertFlagsToStrings_lambda_3abba1c1(uint32_t auiFlags, bool abFlagsAreForceEnable, void* akConversionFunction, void* arsFlagsAsStrings)
 {
-    BSFixedStringStorage storage;
-    BSFixedString* name = (BSFixedString*)&storage;
+    BSFixedStringStorage sflagName;
+    BSFixedString* name = (BSFixedString*)&sflagName;
 
     for (uint8_t index = 0; index < 32; ++index)
     {
         uint32_t mask = 1u << index;
-        uint8_t cond = invert ? (bits & mask) != 0 : (bits & mask) == 0;
+        uint8_t cond = abFlagsAreForceEnable ? (auiFlags & mask) != 0 : (auiFlags & mask) == 0;
         if (cond)
         {
             BSFixedString_ctor(name);
@@ -76,7 +76,7 @@ void ConvertFlagsToStrings_lambda_3abba1c1(uint32_t bits, bool invert, void* unu
 
             if (found)
             {
-                void* slot = BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_Reserve(output);
+                void* slot = BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_Reserve(arsFlagsAsStrings);
                 if (slot != 0)
                     BSFixedString_ctor_2((BSFixedString*)slot, name);
             }

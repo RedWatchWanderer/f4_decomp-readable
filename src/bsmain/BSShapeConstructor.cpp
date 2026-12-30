@@ -94,63 +94,63 @@ class BSBoxConstructor
     NiPoint3 dimensions;
 };
 
-bool BSBoxConstructor::CreateTriangleData(ShapePoints &points, void *, ShapeIndices &indices) const
+bool BSBoxConstructor::CreateTriangleData(ShapePoints &arVertexArray, void *, ShapeIndices &arIndicesArray) const
 {
     const float x = dimensions.x * 0.5f;
     const float y = dimensions.y * 0.5f;
     const float z = dimensions.z * 0.5f;
-    points.setSize(8);
-    indices.setSize(36);
-    points[0] = NiPoint3(-x, y, z);
-    points[1] = NiPoint3(x, y, z);
-    points[2] = NiPoint3(x, -y, z);
-    points[3] = NiPoint3(-x, -y, z);
-    points[4] = NiPoint3(-x, y, -z);
-    points[5] = NiPoint3(x, y, -z);
-    points[6] = NiPoint3(x, -y, -z);
-    points[7] = NiPoint3(-x, -y, -z);
+    arVertexArray.setSize(8);
+    arIndicesArray.setSize(36);
+    arVertexArray[0] = NiPoint3(-x, y, z);
+    arVertexArray[1] = NiPoint3(x, y, z);
+    arVertexArray[2] = NiPoint3(x, -y, z);
+    arVertexArray[3] = NiPoint3(-x, -y, z);
+    arVertexArray[4] = NiPoint3(-x, y, -z);
+    arVertexArray[5] = NiPoint3(x, y, -z);
+    arVertexArray[6] = NiPoint3(x, -y, -z);
+    arVertexArray[7] = NiPoint3(-x, -y, -z);
 
-    indices[0] = 0;
-    indices[1] = 2;
-    indices[2] = 1;
-    indices[3] = 0;
-    indices[4] = 3;
-    indices[5] = 2;
+    arIndicesArray[0] = 0;
+    arIndicesArray[1] = 2;
+    arIndicesArray[2] = 1;
+    arIndicesArray[3] = 0;
+    arIndicesArray[4] = 3;
+    arIndicesArray[5] = 2;
 
-    indices[6] = 0;
-    indices[7] = 7;
-    indices[8] = 3;
-    indices[9] = 0;
-    indices[10] = 4;
-    indices[11] = 7;
+    arIndicesArray[6] = 0;
+    arIndicesArray[7] = 7;
+    arIndicesArray[8] = 3;
+    arIndicesArray[9] = 0;
+    arIndicesArray[10] = 4;
+    arIndicesArray[11] = 7;
 
-    indices[12] = 1;
-    indices[13] = 4;
-    indices[14] = 0;
-    indices[15] = 1;
-    indices[16] = 5;
-    indices[17] = 4;
+    arIndicesArray[12] = 1;
+    arIndicesArray[13] = 4;
+    arIndicesArray[14] = 0;
+    arIndicesArray[15] = 1;
+    arIndicesArray[16] = 5;
+    arIndicesArray[17] = 4;
 
-    indices[18] = 2;
-    indices[19] = 5;
-    indices[20] = 1;
-    indices[21] = 2;
-    indices[22] = 6;
-    indices[23] = 5;
+    arIndicesArray[18] = 2;
+    arIndicesArray[19] = 5;
+    arIndicesArray[20] = 1;
+    arIndicesArray[21] = 2;
+    arIndicesArray[22] = 6;
+    arIndicesArray[23] = 5;
 
-    indices[24] = 3;
-    indices[25] = 6;
-    indices[26] = 2;
-    indices[27] = 3;
-    indices[28] = 7;
-    indices[29] = 6;
+    arIndicesArray[24] = 3;
+    arIndicesArray[25] = 6;
+    arIndicesArray[26] = 2;
+    arIndicesArray[27] = 3;
+    arIndicesArray[28] = 7;
+    arIndicesArray[29] = 6;
 
-    indices[30] = 4;
-    indices[31] = 6;
-    indices[32] = 7;
-    indices[33] = 4;
-    indices[34] = 5;
-    indices[35] = 6;
+    arIndicesArray[30] = 4;
+    arIndicesArray[31] = 6;
+    arIndicesArray[32] = 7;
+    arIndicesArray[33] = 4;
+    arIndicesArray[34] = 5;
+    arIndicesArray[35] = 6;
     return true;
 }
 }   // namespace ns_BSBoxConstructor_CreateTriangleData
@@ -209,47 +209,47 @@ class BSBoxConstructor : public BSShapeConstructor
     NiPoint3 dimensions;
 };
 
-bool BSBoxConstructor::CreateWireData(ShapePoints &points, void *, ShapeEdges &edges) const
+bool BSBoxConstructor::CreateWireData(ShapePoints &arVertexArray, void *, ShapeEdges &arBoolArray) const
 {
     const float x = dimensions.x * 0.5f;
     const float y = dimensions.y * 0.5f;
     const float z = dimensions.z * 0.5f;
-    points.setSize(16);
-    edges.setSize(16);
+    arVertexArray.setSize(16);
+    arBoolArray.setSize(16);
 
-    points[0] = NiPoint3(-x, y, z);
-    points[1] = NiPoint3(x, y, z);
-    points[2] = NiPoint3(x, -y, z);
-    points[3] = NiPoint3(-x, -y, z);
-    points[4] = points[0];
-    points[5] = NiPoint3(-x, y, -z);
-    points[6] = NiPoint3(-x, -y, -z);
-    points[7] = NiPoint3(x, -y, -z);
-    points[8] = NiPoint3(x, y, -z);
-    points[9] = points[5];
-    points[10] = points[3];
-    points[11] = points[6];
-    points[12] = points[1];
-    points[13] = points[8];
-    points[14] = points[2];
-    points[15] = points[7];
+    arVertexArray[0] = NiPoint3(-x, y, z);
+    arVertexArray[1] = NiPoint3(x, y, z);
+    arVertexArray[2] = NiPoint3(x, -y, z);
+    arVertexArray[3] = NiPoint3(-x, -y, z);
+    arVertexArray[4] = arVertexArray[0];
+    arVertexArray[5] = NiPoint3(-x, y, -z);
+    arVertexArray[6] = NiPoint3(-x, -y, -z);
+    arVertexArray[7] = NiPoint3(x, -y, -z);
+    arVertexArray[8] = NiPoint3(x, y, -z);
+    arVertexArray[9] = arVertexArray[5];
+    arVertexArray[10] = arVertexArray[3];
+    arVertexArray[11] = arVertexArray[6];
+    arVertexArray[12] = arVertexArray[1];
+    arVertexArray[13] = arVertexArray[8];
+    arVertexArray[14] = arVertexArray[2];
+    arVertexArray[15] = arVertexArray[7];
 
-    edges[0] = true;
-    edges[1] = true;
-    edges[2] = true;
-    edges[3] = true;
-    edges[4] = true;
-    edges[5] = true;
-    edges[6] = true;
-    edges[7] = true;
-    edges[8] = true;
-    edges[9] = false;
-    edges[10] = true;
-    edges[11] = false;
-    edges[12] = true;
-    edges[13] = false;
-    edges[14] = true;
-    edges[15] = false;
+    arBoolArray[0] = true;
+    arBoolArray[1] = true;
+    arBoolArray[2] = true;
+    arBoolArray[3] = true;
+    arBoolArray[4] = true;
+    arBoolArray[5] = true;
+    arBoolArray[6] = true;
+    arBoolArray[7] = true;
+    arBoolArray[8] = true;
+    arBoolArray[9] = false;
+    arBoolArray[10] = true;
+    arBoolArray[11] = false;
+    arBoolArray[12] = true;
+    arBoolArray[13] = false;
+    arBoolArray[14] = true;
+    arBoolArray[15] = false;
     return true;
 }
 }   // namespace ns_BSBoxConstructor_CreateWireData
@@ -351,32 +351,32 @@ struct Arrow {
     float shoulderFraction;
 };
 
-bool BSFlatArrowConstructor_CreateTriangleData(Arrow* arrow, ScratchArray<Vertex>* vertices, void*, ScratchArray<uint16_t>* indices) {
-    vertices->Reserve(7);
-    indices->Reserve(15);
-    vertices->Append(Vertex(arrow->width * 0.5f, 0, 0));
-    vertices->Append(Vertex(arrow->width * 0.5f, arrow->height * arrow->shoulderFraction, 0));
-    vertices->Append(Vertex(arrow->width * 0.75f, arrow->height * arrow->shoulderFraction, 0));
-    vertices->Append(Vertex(0, arrow->height, 0));
-    vertices->Append(Vertex(arrow->width * -0.75f, arrow->height * arrow->shoulderFraction, 0));
-    vertices->Append(Vertex(arrow->width * -0.5f, arrow->height * arrow->shoulderFraction, 0));
-    vertices->Append(Vertex(arrow->width * -0.5f, 0, 0));
+bool BSFlatArrowConstructor_CreateTriangleData(Arrow* arrow, ScratchArray<Vertex>* arVertexArray, void*, ScratchArray<uint16_t>* arIndicesArray) {
+    arVertexArray->Reserve(7);
+    arIndicesArray->Reserve(15);
+    arVertexArray->Append(Vertex(arrow->width * 0.5f, 0, 0));
+    arVertexArray->Append(Vertex(arrow->width * 0.5f, arrow->height * arrow->shoulderFraction, 0));
+    arVertexArray->Append(Vertex(arrow->width * 0.75f, arrow->height * arrow->shoulderFraction, 0));
+    arVertexArray->Append(Vertex(0, arrow->height, 0));
+    arVertexArray->Append(Vertex(arrow->width * -0.75f, arrow->height * arrow->shoulderFraction, 0));
+    arVertexArray->Append(Vertex(arrow->width * -0.5f, arrow->height * arrow->shoulderFraction, 0));
+    arVertexArray->Append(Vertex(arrow->width * -0.5f, 0, 0));
 
-    indices->Append(1);
-    indices->Append(0);
-    indices->Append(6);
-    indices->Append(1);
-    indices->Append(6);
-    indices->Append(5);
-    indices->Append(1);
-    indices->Append(3);
-    indices->Append(2);
-    indices->Append(1);
-    indices->Append(5);
-    indices->Append(3);
-    indices->Append(5);
-    indices->Append(4);
-    indices->Append(3);
+    arIndicesArray->Append(1);
+    arIndicesArray->Append(0);
+    arIndicesArray->Append(6);
+    arIndicesArray->Append(1);
+    arIndicesArray->Append(6);
+    arIndicesArray->Append(5);
+    arIndicesArray->Append(1);
+    arIndicesArray->Append(3);
+    arIndicesArray->Append(2);
+    arIndicesArray->Append(1);
+    arIndicesArray->Append(5);
+    arIndicesArray->Append(3);
+    arIndicesArray->Append(5);
+    arIndicesArray->Append(4);
+    arIndicesArray->Append(3);
     return true;
 }
 }   // namespace ns_BSFlatArrowConstructor_CreateTriangleData
@@ -485,7 +485,7 @@ public:
 
 // Appends one byte and returns its index, or -1 when the array cannot grow.
 // src: reasoned name
-uint32_t ScrapByteArray_Add(ScrapByteArray* self, uint8_t aValue)
+uint32_t ScrapByteArray_Add(ScrapByteArray* self, uint8_t aP0)
 {
     uint32_t capacity = self->m_uiCapacity;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(self);
@@ -494,7 +494,7 @@ uint32_t ScrapByteArray_Add(ScrapByteArray* self, uint8_t aValue)
     {
         uint8_t* element = &self->m_pItems[slot];
         if (element)
-            *element = aValue;
+            *element = aP0;
     }
     return slot;
 }
@@ -514,12 +514,12 @@ struct UshortArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
 };
 
 // Grows the block so that count more items fit.  src: modding community (Buffout 4 PDB)
-void AllocateSufficient(UshortArrayScrap& array, uint32_t count)
+void AllocateSufficient(UshortArrayScrap& arArray, uint32_t auiNumToAdd)
 {
-    uint32_t needed = array.size + count;
-    if (needed > array.capacity) {
-        BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(&array);
-        BSTArrayBase_SetAllocSize(array, allocator, array.capacity, needed, 2  /* sizeof(ushort) */);
+    uint32_t needed = arArray.size + auiNumToAdd;
+    if (needed > arArray.capacity) {
+        BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(&arArray);
+        BSTArrayBase_SetAllocSize(arArray, allocator, arArray.capacity, needed, 2  /* sizeof(ushort) */);
     }
 }
 }   // namespace ns_AllocateSufficient_unsigned_short_BSScrapArrayAllocator
@@ -559,13 +559,13 @@ struct NiColorAArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
 };
 
 // Adds a copy of item at the end; returns its index, or -1 when the block could not grow.
-uint32_t NiColorAArrayScrap::Add(const NiColorA& item)
+uint32_t NiColorAArrayScrap::Add(const NiColorA& aValue)
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
     uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(NiColorA));
     if (index != (uint32_t)-1) {
-        new (&static_cast<NiColorA*>(data)[index]) NiColorA(item);
+        new (&static_cast<NiColorA*>(data)[index]) NiColorA(aValue);
     }
     return index;
 }
@@ -589,15 +589,15 @@ struct ScrapElementArray {
     BSTArrayBase base;                // +0x18
 };
 
-uint32_t BSTArray_NiPoint3_BSScrapArrayAllocator_Add(ScrapElementArray* self, const NiPoint3* source)
+uint32_t BSTArray_NiPoint3_BSScrapArrayAllocator_Add(ScrapElementArray* self, const NiPoint3* amValue)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&self->allocator);
     uint32_t index = self->base.AddUninitialized(functor, self->allocator.capacity, sizeof(NiPoint3));
     NiPoint3* entry = self->allocator.data + index;
     if (entry) {
-        entry->x = source->x;
-        entry->y = source->y;
-        entry->z = source->z;
+        entry->x = amValue->x;
+        entry->y = amValue->y;
+        entry->z = amValue->z;
     }
     return index;
 }
@@ -636,11 +636,11 @@ struct UcharArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
 };
 
 // Grows or shrinks the block to room for newSize items.
-void UcharArrayScrap::SetAllocSize(uint32_t newSize)
+void UcharArrayScrap::SetAllocSize(uint32_t aiAllocSize)
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    BSTArrayBase_SetAllocSize(*this, allocator, currentCapacity, newSize, 1  /* sizeof(uchar) */);
+    BSTArrayBase_SetAllocSize(*this, allocator, currentCapacity, aiAllocSize, 1  /* sizeof(uchar) */);
 }
 }   // namespace ns_BSTArray_unsigned_char_BSScrapArrayAllocator_SetAllocSize
 
@@ -661,24 +661,24 @@ struct UcharArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
 
 // Sets the item count, growing the block when needed (the items need no constructor or destructor); false when
 // the block could not grow.
-bool UcharArrayScrap::SetSize(uint32_t newSize)
+bool UcharArrayScrap::SetSize(uint32_t aiNewSize)
 {
     bool result = true;
-    if (newSize == 0) {
+    if (aiNewSize == 0) {
         if (data) {
             size = 0;
         }
-    } else if (newSize == size) {
+    } else if (aiNewSize == size) {
         result = true;
-    } else if (newSize > capacity) {
+    } else if (aiNewSize > capacity) {
         if (capacity == 0) {
-            result = BSScrapArrayAllocator_Allocate(this, newSize, 1  /* sizeof(uchar) */);
+            result = BSScrapArrayAllocator_Allocate(this, aiNewSize, 1  /* sizeof(uchar) */);
         } else {
-            result = BSScrapArrayAllocator_Reallocate(this, newSize, size, 0, 0, 1  /* sizeof(uchar) */);
+            result = BSScrapArrayAllocator_Reallocate(this, aiNewSize, size, 0, 0, 1  /* sizeof(uchar) */);
         }
     }
     if (result) {
-        size = newSize;
+        size = aiNewSize;
     }
     return result;
 }
@@ -700,24 +700,24 @@ struct NiPoint3ArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
 
 // Sets the item count, growing the block when needed (the items need no constructor or destructor); false when
 // the block could not grow.
-bool NiPoint3ArrayScrap::SetSize(uint32_t newSize)
+bool NiPoint3ArrayScrap::SetSize(uint32_t aiNewSize)
 {
     bool result = true;
-    if (newSize == 0) {
+    if (aiNewSize == 0) {
         if (data) {
             size = 0;
         }
-    } else if (newSize == size) {
+    } else if (aiNewSize == size) {
         result = true;
-    } else if (newSize > capacity) {
+    } else if (aiNewSize > capacity) {
         if (capacity == 0) {
-            result = BSScrapArrayAllocator_Allocate(this, newSize, 12  /* sizeof(NiPoint3) */);
+            result = BSScrapArrayAllocator_Allocate(this, aiNewSize, 12  /* sizeof(NiPoint3) */);
         } else {
-            result = BSScrapArrayAllocator_Reallocate(this, newSize, size, 0, 0, 12  /* sizeof(NiPoint3) */);
+            result = BSScrapArrayAllocator_Reallocate(this, aiNewSize, size, 0, 0, 12  /* sizeof(NiPoint3) */);
         }
     }
     if (result) {
-        size = newSize;
+        size = aiNewSize;
     }
     return result;
 }

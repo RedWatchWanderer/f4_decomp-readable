@@ -20,13 +20,13 @@ struct NiPSysFieldModifier
 
 bool NiPSysModifier_IsEqual(NiPSysFieldModifier* self, NiPSysFieldModifier* other);
 
-bool NiPSysFieldModifier_IsEqual(NiPSysFieldModifier* self, NiPSysFieldModifier* other)
+bool NiPSysFieldModifier_IsEqual(NiPSysFieldModifier* self, NiPSysFieldModifier* pkObject)
 {
-	return NiPSysModifier_IsEqual(self, other) && !(self->m_pkFieldObj && !other->m_pkFieldObj || !self->m_pkFieldObj && other->m_pkFieldObj) && (!self->m_pkFieldObj || !other->m_pkFieldObj || self->m_pkFieldObj->IsEqual(other->m_pkFieldObj))
-		&& other->m_fMagnitude == self->m_fMagnitude
-		&& other->m_fAttenuation == self->m_fAttenuation
-		&& other->m_bUseMaxDistance == self->m_bUseMaxDistance
-		&& other->m_fMaxDistance == self->m_fMaxDistance;
+	return NiPSysModifier_IsEqual(self, pkObject) && !(self->m_pkFieldObj && !pkObject->m_pkFieldObj || !self->m_pkFieldObj && pkObject->m_pkFieldObj) && (!self->m_pkFieldObj || !pkObject->m_pkFieldObj || self->m_pkFieldObj->IsEqual(pkObject->m_pkFieldObj))
+		&& pkObject->m_fMagnitude == self->m_fMagnitude
+		&& pkObject->m_fAttenuation == self->m_fAttenuation
+		&& pkObject->m_bUseMaxDistance == self->m_bUseMaxDistance
+		&& pkObject->m_fMaxDistance == self->m_fMaxDistance;
 }
 
 // @f4 0x142af4100

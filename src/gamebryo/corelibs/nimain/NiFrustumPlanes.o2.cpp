@@ -15,7 +15,7 @@ struct NiCamera {
 };
 
 // src: reasoned; NiFrustumPlanes_Set_NiFrustum with the object +0x160 and +0x70 parts. Name unknown.
-void* NiFrustumPlanes_Set_NiCamera(NiFrustumPlanes* a, NiCamera* object)
+void* NiFrustumPlanes_Set_NiCamera(NiFrustumPlanes* a, NiCamera* kCam)
 {
-    return NiFrustumPlanes_Set_NiFrustum(a, object->first, object->second);
+    return NiFrustumPlanes_Set_NiFrustum(a, kCam->first, kCam->second);
 }

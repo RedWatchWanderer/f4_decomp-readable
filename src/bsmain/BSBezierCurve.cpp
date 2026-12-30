@@ -64,9 +64,9 @@ struct BSBezierCurve
 
 void GenerateCurveHelper_BSTArrayHeapAllocator(unsigned __int64, unsigned int, BSBezierCurve*, void*, BSBezierCurve*);
 
-void BSBezierCurve::GenerateCurve(unsigned __int64 auiArg1, unsigned int auiArg2)
+void BSBezierCurve::GenerateCurve(unsigned __int64 aPointsA, unsigned int auiNumSamples)
 {
-	GenerateCurveHelper_BSTArrayHeapAllocator(auiArg1, (unsigned int)auiArg2, this, &k18, this);
+	GenerateCurveHelper_BSTArrayHeapAllocator(aPointsA, (unsigned int)auiNumSamples, this, &k18, this);
 }
 }   // namespace ns_BSBezierCurve_GenerateCurve_BSTArray
 
@@ -83,9 +83,9 @@ struct BSBezierCurve
 
 void GenerateCurveHelper_BSScrapArrayAllocator(unsigned __int64, unsigned int, BSBezierCurve*, void*, BSBezierCurve*);
 
-void BSBezierCurve::GenerateCurve(unsigned __int64 auiArg1, unsigned int auiArg2)
+void BSBezierCurve::GenerateCurve(unsigned __int64 aPointsA, unsigned int auiNumSamples)
 {
-	GenerateCurveHelper_BSScrapArrayAllocator(auiArg1, (unsigned int)auiArg2, this, &k18, this);
+	GenerateCurveHelper_BSScrapArrayAllocator(aPointsA, (unsigned int)auiNumSamples, this, &k18, this);
 }
 }   // namespace ns_BSBezierCurve_GenerateCurve_BSScrapArray
 
@@ -155,17 +155,17 @@ struct BSBezierCurve
 };
 
 
-void BSBezierCurve_GetTangentAtDistance(const BSBezierCurve* object, float value, NiPoint3* out)
+void BSBezierCurve_GetTangentAtDistance(const BSBezierCurve* object, float afDistance, NiPoint3* arTangent)
 {
     uint32_t count = object->SamplesA_iSize;
     float limit = 0.0f;
     if (count != 0)
         limit = object->SamplesA_pBuffer[count - 1].time;
 
-    if (value > limit)
-        value = limit;
-    else if (!(value >= 0.0f))
-        value = 0.0f;
+    if (afDistance > limit)
+        afDistance = limit;
+    else if (!(afDistance >= 0.0f))
+        afDistance = 0.0f;
 
     uint32_t index = 1;
     if (count <= 1)
@@ -174,7 +174,7 @@ void BSBezierCurve_GetTangentAtDistance(const BSBezierCurve* object, float value
     Object2* point = &object->SamplesA_pBuffer[1];
     while (index < count)
     {
-        if (value > point->time)
+        if (afDistance > point->time)
         {
             ++index;
             ++point;
@@ -184,7 +184,7 @@ void BSBezierCurve_GetTangentAtDistance(const BSBezierCurve* object, float value
         delta.x = point->x - object->SamplesA_pBuffer[index - 1].x;
         delta.y = point->y - object->SamplesA_pBuffer[index - 1].y;
         delta.z = point->z - object->SamplesA_pBuffer[index - 1].z;
-        *out = delta;
+        *arTangent = delta;
         return;
     }
 }
@@ -359,29 +359,29 @@ struct BSBezierCurve_SampleArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 // Sets the item count, growing the block when needed and constructing the new items (the items need no
 // destructor); false when the block could not grow.
-bool BSBezierCurve_SampleArray::SetSize(uint32_t newSize)
+bool BSBezierCurve_SampleArray::SetSize(uint32_t aiNewSize)
 {
     bool result = true;
-    if (newSize == 0) {
+    if (aiNewSize == 0) {
         if (data) {
             size = 0;
         }
-    } else if (newSize == size) {
+    } else if (aiNewSize == size) {
         result = true;
-    } else if (newSize > capacity) {
+    } else if (aiNewSize > capacity) {
         if (capacity == 0) {
-            result = BSTArrayHeapAllocator_Allocate(this, newSize, 16  /* sizeof(BSBezierCurve::Sample) */);
+            result = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 16  /* sizeof(BSBezierCurve::Sample) */);
         } else {
-            result = BSTArrayHeapAllocator_Reallocate(this, newSize, size, 0, 0, 16  /* sizeof(BSBezierCurve::Sample) */);
+            result = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 16  /* sizeof(BSBezierCurve::Sample) */);
         }
         if (result) {
-            BSTArray_ConstructDefaultItems_BSBezierCurve(size, newSize - size);
+            BSTArray_ConstructDefaultItems_BSBezierCurve(size, aiNewSize - size);
         }
-    } else if (newSize >= size) {
-        BSTArray_ConstructDefaultItems_BSBezierCurve(size, newSize - size);
+    } else if (aiNewSize >= size) {
+        BSTArray_ConstructDefaultItems_BSBezierCurve(size, aiNewSize - size);
     }
     if (result) {
-        size = newSize;
+        size = aiNewSize;
     }
     return result;
 }

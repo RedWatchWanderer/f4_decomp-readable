@@ -1324,8 +1324,8 @@ void Actor::CreateBlood(float, const HitData& arHitData)
     if (pImpactData && pImpactData->GetModel() && *pImpactData->GetModel())
     {
         NiAVObject* pTarget = 0;
-        NiPointer<TESObjectREFR> spSource = GetHandleSmartPtr(arHitData.hSourceRef);
-        Projectile* pProjectile = spSource ? spSource->GetProjectile() : 0;
+        NiPointer<TESObjectREFR> spsourceRef = GetHandleSmartPtr(arHitData.hSourceRef);
+        Projectile* pProjectile = spsourceRef ? spsourceRef->GetProjectile() : 0;
         // Assigned after construction so the 16-byte SIMD copy runs in place.
         AlignedPoint3A kNormal;
         kNormal = arHitData.ImpactData.kNormal;

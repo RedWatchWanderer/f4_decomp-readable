@@ -180,16 +180,16 @@ public:
 void hkbAttachmentManager::detachCharacter(hkbCharacter *character)
 {
   const int count = m_attachments.getSize();
-  hkLocalArray<hkbAttachmentInstance *> toDetach(count);
+  hkLocalArray<hkbAttachmentInstance *> detachments(count);
   for (int i = 0; i < count; i++) {
     hkbAttachmentInstance *attachment = m_attachments[i];
     if (attachment->m_characterA == character || attachment->m_characterB == character) {
-      toDetach.pushBack(attachment);
+      detachments.pushBack(attachment);
     }
   }
-  const int num = toDetach.getSize();
+  const int num = detachments.getSize();
   for (int i = 0; i < num; i++) {
-    detach(toDetach[i], false);
+    detach(detachments[i], false);
   }
 }
 }   // namespace ns_hkbAttachmentManager_detachCharacter

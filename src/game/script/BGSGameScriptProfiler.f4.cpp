@@ -1527,14 +1527,14 @@ extern void GameScript_Profiler_RegisterStackForProfile(Profiler* self, uint32_t
 extern void GameScript_Profiler_EvaluateStackMessage(Profiler* self, const char* msg, uint32_t id, uint32_t flag, QueueItem1343c50* item);
 
 // src: PC_PDB_2019 0x141343c50
-void LocalFn(Profiler* self, uint32_t id, uint32_t flag, RefObj1343c50** ppObj) {
-    QueueItem1343c50 item(*ppObj);
+void LocalFn(Profiler* self, uint32_t aStackID, uint32_t aFrameNumber, RefObj1343c50** aFuncCallQuery) {
+    QueueItem1343c50 translator(*aFuncCallQuery);
     {
         BSAutoLock<BSSpinLock> guard(self->lock8);
-        if (!flag && GameScript_Profiler_MatchesStackRoots(self, &item)) {
-            GameScript_Profiler_RegisterStackForProfile(self, id);
+        if (!aFrameNumber && GameScript_Profiler_MatchesStackRoots(self, &translator)) {
+            GameScript_Profiler_RegisterStackForProfile(self, aStackID);
         }
-        GameScript_Profiler_EvaluateStackMessage(self, "QUEUE_PUSH", id, flag, &item);
+        GameScript_Profiler_EvaluateStackMessage(self, "QUEUE_PUSH", aStackID, aFrameNumber, &translator);
     }
 }
 }   // namespace ns_GameScript_Profiler_StackFramePushQueued

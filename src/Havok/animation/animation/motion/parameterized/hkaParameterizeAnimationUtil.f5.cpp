@@ -32,27 +32,27 @@ void hkaParameterizeAnimationUtil_projectPointOntoCircle(const hkVector4f& point
 
 
 // src: shared symbol map, 0x142013880
-hkBool hkaParameterizeAnimationUtil::computeTurnParameters(const hkaAnimatedReferenceFrame* motion, float step,
-    const hkVector4f& side, const hkVector4f& forward, const hkVector4f& up, float& angleOut, float& radiusOut,
-    hkVector4f& directionOut)
+hkBool hkaParameterizeAnimationUtil::computeTurnParameters(const hkaAnimatedReferenceFrame* referenceFrame, float sampleRate,
+    const hkVector4f& sideAxis, const hkVector4f& forwardAxis, const hkVector4f& upAxis, float& outRotationAngle, float& outRadius,
+    hkVector4f& outRadiusDir)
 {
-    int numPoints = static_cast<int>(motion->getDuration() / step);
+    int numPoints = static_cast<int>(referenceFrame->getDuration() / sampleRate);
     hkLocalBuffer<hkVector4f> points(numPoints);
     for (int i = 0; i < numPoints; ++i) {
-        hkQsTransformf frame;
-        motion->getReferenceFrame(i * step, frame);
-        points.data[i] = frame.m_translation;
+        hkQsTransformf motion;
+        referenceFrame->getReferenceFrame(i * sampleRate, motion);
+        points.data[i] = motion.m_translation;
     }
     hkSimdFloat32 length;
     {
         hkVector4f center;
         center.setZero();
-        if (fitCircle(points.data, numPoints, side, forward, center, radiusOut) == HK_FAILURE)
+        if (fitCircle(points.data, numPoints, sideAxis, forwardAxis, center, outRadius) == HK_FAILURE)
             return false;
 
-        directionOut.setNormalizedEnsureUnitLength<3>(center);
+        outRadiusDir.setNormalizedEnsureUnitLength<3>(center);
         length.setZero();
-        float radius = radiusOut;
+        float radius = outRadius;
         hkVector4f previous;
         hkaParameterizeAnimationUtil_projectPointOntoCircle(points.data[0], center, radius, previous);
         for (int i = 1; i < numPoints; ++i) {
@@ -68,11 +68,11 @@ hkBool hkaParameterizeAnimationUtil::computeTurnParameters(const hkaAnimatedRefe
     sum.setZero();
     previousAngle.setZero();
     for (int i = 0; i < numPoints; ++i) {
-        hkQsTransformf frame;
-        motion->getReferenceFrame(i * step, frame);
-        hkQuaternionf rest;
+        hkQsTransformf motion;
+        referenceFrame->getReferenceFrame(i * sampleRate, motion);
+        hkQuaternionf restOut;
         hkSimdFloat32 angle;
-        frame.m_rotation.decomposeRestAxis(up, rest, angle);
+        motion.m_rotation.decomposeRestAxis(upAxis, restOut, angle);
         const hkSimdFloat32 pi = hkSimdFloat32::getConstant<HK_QUADREAL_PI>();
         const hkSimdFloat32 turn = hkSimdFloat32::getConstant<HK_QUADREAL_TWO_PI>();
         while ((angle - previousAngle).isGreater(pi))
@@ -84,7 +84,7 @@ hkBool hkaParameterizeAnimationUtil::computeTurnParameters(const hkaAnimatedRefe
     }
     hkSimdFloat32 sign;
     sign.setFlipSign(hkSimdFloat32::getConstant<HK_QUADREAL_1>(), sum.lessEqualZero());
-    angleOut = ((length / hkSimdFloat32::fromFloat(radiusOut)) * sign).getReal();
+    outRotationAngle = ((length / hkSimdFloat32::fromFloat(outRadius)) * sign).getReal();
     return true;
 }
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")

@@ -1004,20 +1004,20 @@ struct hkcdGskImpl : public hkcdGskBase
 // src: PC_PDB_2019 (Geometry/Internal/Algorithms/Gsk/hkcdGskImpl.inl)
 template <class SHAPE_INTERFACE>
 // Q14: getClosestPointImpl keeps the handlePenetration call inside the failure branch at PDB lines 945-968 (before the 979-985 support call), transforms the simplex through a const transform reference, and computes the final distance by copying vertex A and then subtracting B.
-hkcdGsk::GetClosestPointStatus hkcdGskImpl<SHAPE_INTERFACE>::getClosestPointImpl( const SHAPE_INTERFACE* shapeInterface, const void* shapeA, const void* shapeB, const hkcdGsk::GetClosestPointInput& input, const hkVector4* __restrict verticesBinB, hkPadSpu<int>& dimAInOut, hkPadSpu<int>& dimBInOut, hkcdGsk::GetClosestPointOutput& output )
+hkcdGsk::GetClosestPointStatus hkcdGskImpl<SHAPE_INTERFACE>::getClosestPointImpl( const SHAPE_INTERFACE* shapeInterface, const void* shapeA, const void* shapeB, const hkcdGsk::GetClosestPointInput& input, const hkVector4* __restrict vertsBinB, hkPadSpu<int>& dimAInout, hkPadSpu<int>& dimBInout, hkcdGsk::GetClosestPointOutput& output )
 {
 	const hkTransform& aTb = input.m_aTb;
-	hkPadSpu<int> dimA = dimAInOut.val();
-	hkPadSpu<int> dimB = dimBInOut.val();
+	hkPadSpu<int> dimA = dimAInout.val();
+	hkPadSpu<int> dimB = dimBInout.val();
 
 	hkVector4 closestPointSupport; closestPointSupport.setZero();
 
 	// Transform B's simplex into A's space and preserve the vertex id in w.
 	// src: Havok 2014.1 Common/Base/Math/Vector/hkVector4Util.inl
-	hkVector4Util::transformPoints( aTb, verticesBinB, dimB, m_verticesBinA );
-	m_verticesBinA[0].setXYZ_W( m_verticesBinA[0], verticesBinB[0] );
-	m_verticesBinA[1].setXYZ_W( m_verticesBinA[1], verticesBinB[1] );
-	m_verticesBinA[2].setXYZ_W( m_verticesBinA[2], verticesBinB[2] );
+	hkVector4Util::transformPoints( aTb, vertsBinB, dimB, m_verticesBinA );
+	m_verticesBinA[0].setXYZ_W( m_verticesBinA[0], vertsBinB[0] );
+	m_verticesBinA[1].setXYZ_W( m_verticesBinA[1], vertsBinB[1] );
+	m_verticesBinA[2].setXYZ_W( m_verticesBinA[2], vertsBinB[2] );
 
 	hkSimdReal terminationEps = hkSimdReal::fromFloat( 1e-5f );
 
@@ -1182,8 +1182,8 @@ hkcdGsk::GetClosestPointStatus hkcdGskImpl<SHAPE_INTERFACE>::getClosestPointImpl
 	}
 
 END_AND_EXPORT_CACHE:
-	dimAInOut = dimA;
-	dimBInOut = dimB;
+	dimAInout = dimA;
+	dimBInout = dimB;
 	return result;
 }
 

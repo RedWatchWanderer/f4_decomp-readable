@@ -420,51 +420,51 @@ void MovementUtils_ComputeTimeAndDistanceToStop(float, float, float *, float *);
 float NiPoint3_GetZAngleFromVector(const FollowVector *);
 // src: MovementAgentPathFollowerStandard virtual table and IMovementState
 // interface
-bool MovementAgentPathFollowerStandard_CalculateMaximumSpeedToFollowPath(MovementAgentPathFollowerStandard *query, float requestedSpeed, float turn,
-                   float turnSpeed, float acceleration, float limit,
-                   float maxDistance, float *result) {
+bool MovementAgentPathFollowerStandard_CalculateMaximumSpeedToFollowPath(MovementAgentPathFollowerStandard *query, float aSpeedToTestFor, float aYawRotationSpeedC,
+                   float aRotationAccelerationC, float aMaxDecelerationC, float aMaxTurnSpeedC,
+                   float aDistanceToGoalC, float *arOutSpeed) {
   bool success;
   if (query->canSample() && query->path && query->path->count) {
     PathFollowerStandard *follower = static_cast<PathFollowerStandard *>(query);
     float speed = follower->agent->methods->movementSpeed(follower->agent);
-    if ((speed >= 5.f || requestedSpeed >= 5.f) && limit > 0.f &&
-        acceleration > 0.f) {
+    if ((speed >= 5.f || aSpeedToTestFor >= 5.f) && aMaxTurnSpeedC > 0.f &&
+        aMaxDecelerationC > 0.f) {
       success = true;
 
-      float time = 0, distance = 0;
-      MovementUtils_ComputeTimeAndDistanceToStop(speed, acceleration, &time, &distance);
+      float unusedTime = 0, distance = 0;
+      MovementUtils_ComputeTimeAndDistanceToStop(speed, aMaxDecelerationC, &unusedTime, &distance);
       float minimum = follower->agent->methods->pathingRadius(follower->agent);
       minimum = minimum > 10.f ? minimum : 10.f;
       if (!(distance > minimum))
         distance = minimum;
-      if (distance > maxDistance)
-        distance = maxDistance;
+      if (distance > aDistanceToGoalC)
+        distance = aDistanceToGoalC;
       unsigned samples = static_cast<unsigned>(distance / minimum);
       samples = samples < 5 ? samples : 5u;
-      *result = FLT_MAX;
+      *arOutSpeed = FLT_MAX;
       float step = distance / samples;
-      float turnStep = step / speed * turnSpeed;
+      float turnStep = step / speed * aRotationAccelerationC;
       float parameter = query->parameter;
       for (unsigned i = 0; i < samples && success; ++i) {
-        float next = parameter;
-        FollowVector position, direction;
-        success = query->path->BSPathingSolution_FindPointOnPath(parameter, step, true, &next,
-                                             &position, 1.f) &&
-                  query->path->BSPathingSolution_FindTangentOnPath(parameter, &direction) &&
-                  (direction.x != 0.f || direction.y != 0.f);
+        float forwardParameter = parameter;
+        FollowVector pointUnused, currentTangent;
+        success = query->path->BSPathingSolution_FindPointOnPath(parameter, step, true, &forwardParameter,
+                                             &pointUnused, 1.f) &&
+                  query->path->BSPathingSolution_FindTangentOnPath(parameter, &currentTangent) &&
+                  (currentTangent.x != 0.f || currentTangent.y != 0.f);
         if (success) {
           SamplePath *path = query->path;
-          float previous = *result;
-          float value = path->BSPathingSolution_FindMaximumSpeedAtParameter(NiPoint3_GetZAngleFromVector(&direction), next,
-                                            step, turn, turnSpeed, limit);
-          *result = value < previous ? value : previous;
-          parameter = next;
-          if (turn >= 0.f) {
-            turn -= turnStep;
-            turn = turn > 0.f ? turn : 0.f;
+          float previous = *arOutSpeed;
+          float value = path->BSPathingSolution_FindMaximumSpeedAtParameter(NiPoint3_GetZAngleFromVector(&currentTangent), forwardParameter,
+                                            step, aYawRotationSpeedC, aRotationAccelerationC, aMaxTurnSpeedC);
+          *arOutSpeed = value < previous ? value : previous;
+          parameter = forwardParameter;
+          if (aYawRotationSpeedC >= 0.f) {
+            aYawRotationSpeedC -= turnStep;
+            aYawRotationSpeedC = aYawRotationSpeedC > 0.f ? aYawRotationSpeedC : 0.f;
           } else {
-            turn += turnStep;
-            turn = turn < 0.f ? turn : 0.f;
+            aYawRotationSpeedC += turnStep;
+            aYawRotationSpeedC = aYawRotationSpeedC < 0.f ? aYawRotationSpeedC : 0.f;
           }
         }
       }
@@ -929,25 +929,25 @@ static float distanceSquared(__m128 difference) {
     return _mm_cvtss_f32(_mm_shuffle_ps(squares, squares, 0));
 }
 
-void MovementAgentPathFollowerStandard::StartMovingTowardsGoal(const PathFollowerStateUpdateData& position) {
+void MovementAgentPathFollowerStandard::StartMovingTowardsGoal(const PathFollowerStateUpdateData& arUpdateData) {
     float parameter = this->parameter;
     if (spRequest && spPath && !spRequest->isDirect()) {
-        PathFollowerStateUpdateData sampled(NiPoint3_ZERO), end(NiPoint3_ZERO);
-        float tolerance = 10.f;
-        float result = parameter;
-        if (spPath->BSPathingSolution_FindPointOnPath(parameter, 10.f, false, &result, &sampled, 1.f)) {
-            parameter = result;
-        } else if (endpoint.ops->get(&endpoint, end, tolerance)) {
+        PathFollowerStateUpdateData unusedPointOnPath(NiPoint3_ZERO), goalLocation(NiPoint3_ZERO);
+        float distFromLastNodeToPointOnRadius = 10.f;
+        float newSplinePoint = parameter;
+        if (spPath->BSPathingSolution_FindPointOnPath(parameter, 10.f, false, &newSplinePoint, &unusedPointOnPath, 1.f)) {
+            parameter = newSplinePoint;
+        } else if (endpoint.ops->get(&endpoint, goalLocation, distFromLastNodeToPointOnRadius)) {
             float distance;
             if (IMovementState_IsCharacterStateGroundBased(pMovementState)) {
-                __m128 delta = _mm_sub_ps(end.packed(), position.packed());
+                __m128 delta = _mm_sub_ps(goalLocation.packed(), arUpdateData.packed());
                 float y = delta.m128_f32[1];
                 float x = delta.m128_f32[0];
                 distance = y * y + x * x;
             } else {
-                distance = distanceSquared(_mm_sub_ps(end.packed(), position.packed()));
+                distance = distanceSquared(_mm_sub_ps(goalLocation.packed(), arUpdateData.packed()));
             }
-            if (distance < (tolerance + 10.f) * (tolerance + 10.f))
+            if (distance < (distFromLastNodeToPointOnRadius + 10.f) * (distFromLastNodeToPointOnRadius + 10.f))
                 parameter = 0.f;
         }
     }
@@ -955,7 +955,7 @@ void MovementAgentPathFollowerStandard::StartMovingTowardsGoal(const PathFollowe
     float limit = float(spPath->CurrentPathingNodes_iSize - 1);
     if (spRequest && !spRequest->isDirect())
         limit = this->parameter;
-    PathFollowerStateFollowPathToParameter_Init_PathFollowerStateUpdateData_float(step, position, speed, bNextActionNormalized, limit, &GoalReachedFunctor, true);
+    PathFollowerStateFollowPathToParameter_Init_PathFollowerStateUpdateData_float(step, arUpdateData, speed, bNextActionNormalized, limit, &GoalReachedFunctor, true);
     pCurrentState = step;
     eState = 13;
 }
@@ -1201,14 +1201,14 @@ class MovementAgentPathFollowerStandard : public MovementAgent,
 };
 
 // src: PC_PDB_2019 0x142508810
-void MovementAgentPathFollowerStandard::StartRotateTowardsPathState(const PathFollowerStateUpdateData& update)
+void MovementAgentPathFollowerStandard::StartRotateTowardsPathState(const PathFollowerStateUpdateData& arUpdateData)
 {
-    NiPoint3A direction(NiPoint3_ZERO);
+    NiPoint3A pathDirection(NiPoint3_ZERO);
     PathFollowerStateFollowPathToParameter::ComputeCurrentPathDirection(
-        *solution, pathStart - update.position, request->GetActorRadius(), currentParameter, pathStart, direction);
+        *solution, pathStart - arUpdateData.position, request->GetActorRadius(), currentParameter, pathStart, pathDirection);
 
     const float tolerance = DEG_TO_RAD_MovementAgentPathFollowerStandard * fRotateTowardsPathThreshold_uValue_str;
-    const float angle = direction.x == 0.0f && direction.y == 0.0f ? update.yaw : direction.GetZAngleFromVector();
+    const float angle = pathDirection.x == 0.0f && pathDirection.y == 0.0f ? arUpdateData.yaw : pathDirection.GetZAngleFromVector();
     const BSPathingFaceTarget faceTarget(angle, tolerance, tolerance);
     turnToAngle.Init(faceTarget);
     activeState = &turnToAngle;
@@ -1266,28 +1266,28 @@ public:
     uint32_t StartRotateDuringPathState(const PathFollowerStateUpdateData& data);
 };
 
-uint32_t MovementAgentPathFollowerStandard::StartRotateDuringPathState(const PathFollowerStateUpdateData& data)
+uint32_t MovementAgentPathFollowerStandard::StartRotateDuringPathState(const PathFollowerStateUpdateData& arUpdateData)
 {
-    NiPoint3A direction;
-    direction.x = NiPoint3_ZERO;
-    direction.y = NiPoint3_ZERO_y;
-    direction.z = NiPoint3_ZERO_z;
-    PathFollowerStateFollowPathToParameter::ComputeCurrentMovementDirection(data, direction);
+    NiPoint3A pathDirection;
+    pathDirection.x = NiPoint3_ZERO;
+    pathDirection.y = NiPoint3_ZERO_y;
+    pathDirection.z = NiPoint3_ZERO_z;
+    PathFollowerStateFollowPathToParameter::ComputeCurrentMovementDirection(arUpdateData, pathDirection);
 
     float turnSpeed = DEG_TO_RAD_MovementAgentPathFollowerStandard * fRotateTowardsPathThreshold_uValue_str;
-    float angle = (direction.x == 0.0f && direction.y == 0.0f) ? data.angle : direction.GetZAngleFromVector();
+    float angle = (pathDirection.x == 0.0f && pathDirection.y == 0.0f) ? arUpdateData.angle : pathDirection.GetZAngleFromVector();
 
-    BSPathingFaceTarget target;
-    target.type = 1;
-    target.location.x = NiPoint3_INFINITY_POINT3;
-    target.location.y = NiPoint3_INFINITY_POINT3_y;
-    target.location.z = NiPoint3_INFINITY_POINT3_z;
-    target.angle = angle;
-    target.minSpeed = turnSpeed;
-    target.maxSpeed = turnSpeed;
+    BSPathingFaceTarget faceTarget;
+    faceTarget.type = 1;
+    faceTarget.location.x = NiPoint3_INFINITY_POINT3;
+    faceTarget.location.y = NiPoint3_INFINITY_POINT3_y;
+    faceTarget.location.z = NiPoint3_INFINITY_POINT3_z;
+    faceTarget.angle = angle;
+    faceTarget.minSpeed = turnSpeed;
+    faceTarget.maxSpeed = turnSpeed;
 
     PathFollowerStateTurnToAngle* turnState = &turnToAngle;
-    turnState->Init(target);
+    turnState->Init(faceTarget);
 
     uint32_t nextState = state != 4 ? 0x11 : 0x10;
     currentState = turnState;
@@ -1777,37 +1777,37 @@ float fmodf_2(float, float);
 
 void MovementAgentPathFollowerStandard::ResetLastMovementEuler()
 {
-    StackObj20 tmp;
-    StackObj30 tmp2;
+    StackObj20 movementRotation_BS;
+    StackObj30 actorRotation_WS;
     IMovementState* value = pMovementState;
-    tmp.m0 = NiPoint3_ZERO;
-    tmp.m4 = NiPoint3_ZERO_y;
-    tmp.m8 = NiPoint3_ZERO_z;
-    tmp2.m0 = NiPoint3_ZERO;
-    tmp2.m4 = NiPoint3_ZERO_y;
-    tmp2.m8 = NiPoint3_ZERO_z;
-    value->DoGetMovementRotation(&tmp, NiPoint3_ZERO);
-    pMovementState->DoGetEulerAngles(&tmp2);
+    movementRotation_BS.m0 = NiPoint3_ZERO;
+    movementRotation_BS.m4 = NiPoint3_ZERO_y;
+    movementRotation_BS.m8 = NiPoint3_ZERO_z;
+    actorRotation_WS.m0 = NiPoint3_ZERO;
+    actorRotation_WS.m4 = NiPoint3_ZERO_y;
+    actorRotation_WS.m8 = NiPoint3_ZERO_z;
+    value->DoGetMovementRotation(&movementRotation_BS, NiPoint3_ZERO);
+    pMovementState->DoGetEulerAngles(&actorRotation_WS);
     unsigned char result3 = IMovementState_RequestedMoving(pMovementState);
     float value5;
     if (result3 != 0)
     {
-        value5 = tmp.m8;
+        value5 = movementRotation_BS.m8;
     }
     else
     {
         value5 = 0.0f;
     }
-    LastMovementEuler_z = value5 + tmp2.m8;
-    if ((value5 + tmp2.m8) > 3.1415927f)
+    LastMovementEuler_z = value5 + actorRotation_WS.m8;
+    if ((value5 + actorRotation_WS.m8) > 3.1415927f)
     {
-        float result4 = fmodf_2((value5 + tmp2.m8) - -3.1415927f, 6.2831855f);
+        float result4 = fmodf_2((value5 + actorRotation_WS.m8) - -3.1415927f, 6.2831855f);
         LastMovementEuler_z = result4 - 3.1415927f;
         return;
     }
-    if ((value5 + tmp2.m8) < -3.1415927f)
+    if ((value5 + actorRotation_WS.m8) < -3.1415927f)
     {
-        float result5 = fmodf_2((value5 + tmp2.m8) - -3.1415927f, 6.2831855f);
+        float result5 = fmodf_2((value5 + actorRotation_WS.m8) - -3.1415927f, 6.2831855f);
         LastMovementEuler_z = result5 + 3.1415927f;
     }
 }

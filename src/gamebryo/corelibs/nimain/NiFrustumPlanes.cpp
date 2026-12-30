@@ -99,53 +99,53 @@ private:
 };
 
 // src: PC_PDB_2019 0x141bab570
-void NiFrustumPlanes::Set(const NiFrustum& frustum, const NiTransform& world)
+void NiFrustumPlanes::Set(const NiFrustum& kFrust, const NiTransform& kXform)
 {
-    NiPoint3 point;
-    const NiPoint3 eye = world.translate;
-    NiPoint3 direction, up, right;
-    world.rotate.GetCol(0, direction);
-    world.rotate.GetCol(1, up);
-    world.rotate.GetCol(2, right);
+    NiPoint3 kPoint;
+    const NiPoint3 kLoc = kXform.translate;
+    NiPoint3 kDVector, kUVector, kRVector;
+    kXform.rotate.GetCol(0, kDVector);
+    kXform.rotate.GetCol(1, kUVector);
+    kXform.rotate.GetCol(2, kRVector);
 
-    SetPointOnAxis(point, direction, frustum.nearDist, eye);
-    planes[kNear] = NiPlane(direction, point);
-    SetPointOnAxis(point, direction, frustum.farDist, eye);
-    planes[kFar] = NiPlane(-direction, point);
-    if (frustum.ortho) {
-        SetPointOnAxis(point, right, frustum.left, eye);
-        planes[kLeft] = NiPlane(right, point);
-        SetPointOnAxis(point, right, frustum.right, eye);
-        planes[kRight] = NiPlane(-right, point);
-        SetPointOnAxis(point, up, frustum.top, eye);
-        planes[kTop] = NiPlane(-up, point);
-        SetPointOnAxis(point, up, frustum.bottom, eye);
-        planes[kBottom] = NiPlane(up, point);
+    SetPointOnAxis(kPoint, kDVector, kFrust.nearDist, kLoc);
+    planes[kNear] = NiPlane(kDVector, kPoint);
+    SetPointOnAxis(kPoint, kDVector, kFrust.farDist, kLoc);
+    planes[kFar] = NiPlane(-kDVector, kPoint);
+    if (kFrust.ortho) {
+        SetPointOnAxis(kPoint, kRVector, kFrust.left, kLoc);
+        planes[kLeft] = NiPlane(kRVector, kPoint);
+        SetPointOnAxis(kPoint, kRVector, kFrust.right, kLoc);
+        planes[kRight] = NiPlane(-kRVector, kPoint);
+        SetPointOnAxis(kPoint, kUVector, kFrust.top, kLoc);
+        planes[kTop] = NiPlane(-kUVector, kPoint);
+        SetPointOnAxis(kPoint, kUVector, kFrust.bottom, kLoc);
+        planes[kBottom] = NiPlane(kUVector, kPoint);
     } else {
-        NiPoint3 normal;
-        float invLength = 1.0f / sqrtf(frustum.left * frustum.left + 1.0f);
-        float axial = frustum.left * invLength;
-        const NiPoint3 leftSide = right * invLength;
-        SetPointOnAxis(normal, direction, -axial, leftSide);
-        planes[kLeft] = NiPlane(normal, eye);
+        NiPoint3 kNormal;
+        float invLength = 1.0f / sqrtf(kFrust.left * kFrust.left + 1.0f);
+        float axial = kFrust.left * invLength;
+        const NiPoint3 leftSide = kRVector * invLength;
+        SetPointOnAxis(kNormal, kDVector, -axial, leftSide);
+        planes[kLeft] = NiPlane(kNormal, kLoc);
 
-        invLength = 1.0f / sqrtf(frustum.right * frustum.right + 1.0f);
-        axial = frustum.right * invLength;
-        const NiPoint3 rightSide = right * -invLength;
-        SetPointOnAxis(normal, direction, axial, rightSide);
-        planes[kRight] = NiPlane(normal, eye);
+        invLength = 1.0f / sqrtf(kFrust.right * kFrust.right + 1.0f);
+        axial = kFrust.right * invLength;
+        const NiPoint3 rightSide = kRVector * -invLength;
+        SetPointOnAxis(kNormal, kDVector, axial, rightSide);
+        planes[kRight] = NiPlane(kNormal, kLoc);
 
-        invLength = 1.0f / sqrtf(frustum.top * frustum.top + 1.0f);
-        axial = frustum.top * invLength;
-        const NiPoint3 topSide = up * -invLength;
-        SetPointOnAxis(normal, direction, axial, topSide);
-        planes[kTop] = NiPlane(normal, eye);
+        invLength = 1.0f / sqrtf(kFrust.top * kFrust.top + 1.0f);
+        axial = kFrust.top * invLength;
+        const NiPoint3 topSide = kUVector * -invLength;
+        SetPointOnAxis(kNormal, kDVector, axial, topSide);
+        planes[kTop] = NiPlane(kNormal, kLoc);
 
-        invLength = 1.0f / sqrtf(frustum.bottom * frustum.bottom + 1.0f);
-        axial = frustum.bottom * invLength;
-        const NiPoint3 bottomSide = up * invLength;
-        SetPointOnAxis(normal, direction, -axial, bottomSide);
-        planes[kBottom] = NiPlane(normal, eye);
+        invLength = 1.0f / sqrtf(kFrust.bottom * kFrust.bottom + 1.0f);
+        axial = kFrust.bottom * invLength;
+        const NiPoint3 bottomSide = kUVector * invLength;
+        SetPointOnAxis(kNormal, kDVector, -axial, bottomSide);
+        planes[kBottom] = NiPlane(kNormal, kLoc);
     }
 }
 

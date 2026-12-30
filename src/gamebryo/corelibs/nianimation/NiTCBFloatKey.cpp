@@ -167,13 +167,13 @@ struct NiStream {
     NiBinaryStream* m_pkOstr;
 };
 
-void NiTCBFloatKey_SaveToStream(NiStream& owner, Record* records, uint32_t count)
+void NiTCBFloatKey_SaveToStream(NiStream& owner, Record* pkKeys, uint32_t uiNumKeys)
 {
-    if (count == 0)
+    if (uiNumKeys == 0)
         return;
 
-    uint64_t remaining = count;
-    Record* record = records;
+    uint64_t remaining = uiNumKeys;
+    Record* record = pkKeys;
     do {
         NiFloatKey_SaveBinary(&owner, record);
 
@@ -257,15 +257,15 @@ struct DataBlock7
     uint32_t field18;
 };
 
-extern "C" void NiTCBFloatKey_Copy(DataBlock7* dest, DataBlock7* src)
+extern "C" void NiTCBFloatKey_Copy(DataBlock7* pkNewKey, DataBlock7* pkOrigKey)
 {
-    dest->field00 = src->field00;
-    dest->field04 = src->field04;
-    dest->field08 = src->field08;
-    dest->field0c = src->field0c;
-    dest->field10 = src->field10;
-    dest->field14 = src->field14;
-    dest->field18 = src->field18;
+    pkNewKey->field00 = pkOrigKey->field00;
+    pkNewKey->field04 = pkOrigKey->field04;
+    pkNewKey->field08 = pkOrigKey->field08;
+    pkNewKey->field0c = pkOrigKey->field0c;
+    pkNewKey->field10 = pkOrigKey->field10;
+    pkNewKey->field14 = pkOrigKey->field14;
+    pkNewKey->field18 = pkOrigKey->field18;
 }
 }   // namespace ns_NiTCBFloatKey_Copy
 
@@ -277,11 +277,11 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void NiTCBFloatKey_DeleteArray(NiAnimationKey* apArg1)
+void NiTCBFloatKey_DeleteArray(NiAnimationKey* pkKeyArray)
 {
-    if (apArg1 != 0)
+    if (pkKeyArray != 0)
     {
-        void* rbx = reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(apArg1) - 4);
+        void* rbx = reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(pkKeyArray) - 4);
         if (MemoryManager_Instance_uiinitFence != 2)
         {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -315,12 +315,12 @@ struct BlendInputB {
 float NiInterpScalar_TCB(float a, float b, float c, float d, float e);
 
 // Packs fields of two inputs with a pass-through scalar and stores the result.
-void NiTCBFloatKey_Interpolate(float value, const BlendInputA* a, const BlendInputB* b, float* out) {
-    const float b14 = b->f14;
-    const float b4 = b->f04;
-    const float a4 = a->f04;
-    const float a18 = a->f18;
-    *out = NiInterpScalar_TCB(value, a4, a18, b4, b14);
+void NiTCBFloatKey_Interpolate(float fTime, const BlendInputA* pKey0, const BlendInputB* pKey1, float* pResult) {
+    const float b14 = pKey1->f14;
+    const float b4 = pKey1->f04;
+    const float a4 = pKey0->f04;
+    const float a18 = pKey0->f18;
+    *pResult = NiInterpScalar_TCB(fTime, a4, a18, b4, b14);
 }
 }   // namespace ns_NiTCBFloatKey_Interpolate
 

@@ -460,8 +460,8 @@ public:
 // src: PC_PDB_2019 0x140882c70
 void CombatMovementRequestFollowActor::Update()
 {
-    ActorPtr spActor(hActor);
-    if (spActor && spActor->IsMobile() && !spActor->GetMobilityCrippled())
+    ActorPtr spactor(hActor);
+    if (spactor && spactor->IsMobile() && !spactor->GetMobilityCrippled())
     {
         if (GetStatus() == 1)
         {
@@ -515,14 +515,14 @@ CombatBehaviorTreeNode* CombatBehaviorTree_CreateConditionalNode_CombatBlackboar
 void CombatBehaviorTreeNode_AddChild(CombatBehaviorTreeNode* node, Context* context);
 void CombatBehaviorTree_AddNode(Result* result, const char* name, Context* context);
 
-Result* CombatBehaviorTree_AddConditionalSequenceNode_CombatBehaviorMemberFunc1(Result* result, const char* name, Creator* creator, Context* context)
+Result* CombatBehaviorTree_AddConditionalSequenceNode_CombatBehaviorMemberFunc1(Result* result, const char* apName, Creator* arCondition, Context* apNode)
 {
-    CombatBehaviorTreeNode* node = CombatBehaviorTree_CreateConditionalNode_CombatBlackboard(creator, 0);
-    char text[0x104];
-    FormatTextBuffer(text, sizeof(text), str_ConditionalNode_s, name);
-    node->Name.BSFixedString_operator_assign_2(BSFixedString(text));
-    CombatBehaviorTreeNode_AddChild(node, context);
-    CombatBehaviorTree_AddNode(result, name, context);
+    CombatBehaviorTreeNode* node = CombatBehaviorTree_CreateConditionalNode_CombatBlackboard(arCondition, 0);
+    char pname[0x104];
+    FormatTextBuffer(pname, sizeof(pname), str_ConditionalNode_s, apName);
+    node->Name.BSFixedString_operator_assign_2(BSFixedString(pname));
+    CombatBehaviorTreeNode_AddChild(node, apNode);
+    CombatBehaviorTree_AddNode(result, apName, apNode);
     return result;
 }
 }   // namespace ns_CombatBehaviorTree_AddConditionalSequenceNode_CombatBehaviorMemberFunc1

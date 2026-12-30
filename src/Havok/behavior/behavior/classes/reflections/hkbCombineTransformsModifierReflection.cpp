@@ -31,9 +31,9 @@ struct Object
 };
 
 
-void cleanupLoadedObjecthkbCombineTransformsModifier(Object* apArg1)
+void cleanupLoadedObjecthkbCombineTransformsModifier(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkbCombineTransformsModifier
 
@@ -63,8 +63,8 @@ void* getVtablehkbCombineTransformsModifier()
 {
 	hkFinishLoadedObjectFlag flag;
 	flag.m_flag = 0;
-	hkbCombineTransformsModifier obj(flag);
-	return *(void**)(&obj);
+	hkbCombineTransformsModifier u(flag);
+	return *(void**)(&u);
 }
 }   // namespace ns_getVtablehkbCombineTransformsModifier
 

@@ -110,21 +110,21 @@ private:
 };
 
 // src: PC_PDB_2019 0x141e16a50
-int bhkQuadOrientationController::AdjustCastBasedOnSupportImpl(bhkCharacterController& controller,
-                                                               const hkVector4f& position, hkVector4f& castPosition)
+int bhkQuadOrientationController::AdjustCastBasedOnSupportImpl(bhkCharacterController& arCharCon,
+                                                               const hkVector4f& arContactPosC, hkVector4f& arCastFrom)
 {
-    hkTransformf transform;
-    controller.GetTransform(transform);
-    SupportQueryPosA_WS[0].setTransformedPos(transform, SupportQueryPosA_BS[0]);
-    SupportQueryPosA_WS[0](2) += controller.GetStepHeight();
-    SupportQueryPosA_WS[1].setTransformedPos(transform, SupportQueryPosA_BS[1]);
-    SupportQueryPosA_WS[1](2) += controller.GetStepHeight();
+    hkTransformf transf;
+    arCharCon.GetTransform(transf);
+    SupportQueryPosA_WS[0].setTransformedPos(transf, SupportQueryPosA_BS[0]);
+    SupportQueryPosA_WS[0](2) += arCharCon.GetStepHeight();
+    SupportQueryPosA_WS[1].setTransformedPos(transf, SupportQueryPosA_BS[1]);
+    SupportQueryPosA_WS[1](2) += arCharCon.GetStepHeight();
 
-    const hkSimdFloat32 firstDistance = position.distanceToSquared(SupportQueryPosA_WS[0]);
-    const hkSimdFloat32 secondDistance = position.distanceToSquared(SupportQueryPosA_WS[1]);
+    const hkSimdFloat32 firstDistance = arContactPosC.distanceToSquared(SupportQueryPosA_WS[0]);
+    const hkSimdFloat32 secondDistance = arContactPosC.distanceToSquared(SupportQueryPosA_WS[1]);
     const bool useSecondPoint = firstDistance.isGreaterEqual(secondDistance) != 0;
     const int index = useSecondPoint;
-    castPosition = SupportQueryPosA_WS[index];
+    arCastFrom = SupportQueryPosA_WS[index];
     return index;
 }
 }   // namespace ns_bhkQuadOrientationController_AdjustCastBasedOnSupportImpl
@@ -296,28 +296,28 @@ extern BSFixedString StabilityRightC;			// StabilityRightC
 // Scene visitor: when the object is one of the named stability nodes, stores its translation
 // scaled to Havok units in the matching slot. Always continues the visit.
 // src: PC_PDB_2019 0x141e17b00
-int bhkQuadOrientationController_lambda_39e30753_operator_call(StabilityPointVisitor* self, NiAVObject* const& object)
+int bhkQuadOrientationController_lambda_39e30753_operator_call(StabilityPointVisitor* self, NiAVObject* const& aspParent)
 {
-	if (object && BSFixedString_QLength(&object->name))
+	if (aspParent && BSFixedString_QLength(&aspParent->name))
 	{
 		hkVector4 pos;
-		pos.m_quad.m128_f32[0] = object->translate[0] * fBS2HkScaleSC_bhkQuadOrientationController;
-		pos.m_quad.m128_f32[1] = object->translate[1] * fBS2HkScaleSC_bhkQuadOrientationController;
-		pos.m_quad.m128_f32[2] = object->translate[2] * fBS2HkScaleSC_bhkQuadOrientationController;
+		pos.m_quad.m128_f32[0] = aspParent->translate[0] * fBS2HkScaleSC_bhkQuadOrientationController;
+		pos.m_quad.m128_f32[1] = aspParent->translate[1] * fBS2HkScaleSC_bhkQuadOrientationController;
+		pos.m_quad.m128_f32[2] = aspParent->translate[2] * fBS2HkScaleSC_bhkQuadOrientationController;
 		pos.m_quad.m128_f32[3] = 0.0f;
-		if (object->name.pData == StabilityFrontC.pData)
+		if (aspParent->name.pData == StabilityFrontC.pData)
 		{
 			self->points->front.m_quad = pos.m_quad;
 		}
-		else if (object->name.pData == StabilityBackC.pData)
+		else if (aspParent->name.pData == StabilityBackC.pData)
 		{
 			self->points->back.m_quad = pos.m_quad;
 		}
-		else if (object->name.pData == StabilityLeftC.pData)
+		else if (aspParent->name.pData == StabilityLeftC.pData)
 		{
 			self->points->left.m_quad = pos.m_quad;
 		}
-		else if (object->name.pData == StabilityRightC.pData)
+		else if (aspParent->name.pData == StabilityRightC.pData)
 		{
 			self->points->right.m_quad = pos.m_quad;
 		}
@@ -339,11 +339,11 @@ struct ElementList {
 int bhkQuadOrientationController_lambda_39e30753_operator_call(void* context, void** element);
 
 // Applies a check to every element of a list; stops at the first result that is not 1.
-int BSTArray_ForEach_lambda_39e30753(ElementList* list, void* context)
+int BSTArray_ForEach_lambda_39e30753(ElementList* list, void* functor)
 {
     int result = 1;
     for (void*& element : *list) {
-        result = bhkQuadOrientationController_lambda_39e30753_operator_call(context, &element);
+        result = bhkQuadOrientationController_lambda_39e30753_operator_call(functor, &element);
         if (result != 1)
             break;
     }

@@ -567,15 +567,15 @@ struct hknpActivateBodyCommand {
     void printCommand(hknpWorld* unusedArg, void* logger) const;
 };
 
-void hknpActivateBodyCommand::printCommand(hknpWorld* unusedArg, void* logger) const
+void hknpActivateBodyCommand::printCommand(hknpWorld* world, void* out) const
 {
     int id = m_bodyId;
     void* stream;
 
     if (m_active)
-        stream = hkOstream_operator_shl_char_2(logger, str_activateBody_Id);
+        stream = hkOstream_operator_shl_char_2(out, str_activateBody_Id);
     else
-        stream = hkOstream_operator_shl_char_2(logger, str_deactivateBody_Id);
+        stream = hkOstream_operator_shl_char_2(out, str_deactivateBody_Id);
 
     hkOstream_operator_shl_uint(stream, id);
 }
@@ -756,11 +756,11 @@ struct hknpCreateBodyCommand
     void printCommand(hknpWorld* unused, void* stream);
 };
 
-void hknpCreateBodyCommand::printCommand(hknpWorld* unused, void* stream)
+void hknpCreateBodyCommand::printCommand(hknpWorld* world, void* out)
 {
     uint32_t bodyId = m_motionId;
     uint32_t motionId = m_bodyId;
-    void* result = hkOstream_operator_shl_char_2(stream, "createBody Id=");
+    void* result = hkOstream_operator_shl_char_2(out, "createBody Id=");
     result = hkOstream_operator_shl_uint(result, motionId);
     result = hkOstream_operator_shl_char_2(result, " motionId=");
     hkOstream_operator_shl_uint(result, bodyId);
@@ -799,10 +799,10 @@ void* hkOstream_operator_shl_char_2(void* stream, const char* text);
 void* hkOstream_operator_shl_uint(void* stream, uint32_t value);
 void hkOstream_operator_shl_int(void* stream, uint32_t value);
 
-void hknpDetachBodyCommand::printCommand(hknpWorld* unused, void* stream)
+void hknpDetachBodyCommand::printCommand(hknpWorld* world, void* out)
 {
     uint32_t bodyId = m_bodyId;
-    void* result = hkOstream_operator_shl_char_2(stream, "detachBody Id=");
+    void* result = hkOstream_operator_shl_char_2(out, "detachBody Id=");
     result = hkOstream_operator_shl_uint(result, bodyId);
     result = hkOstream_operator_shl_char_2(result, " updateInertia=");
     hkOstream_operator_shl_int(result, m_updateInertia);
@@ -863,10 +863,10 @@ struct hknpReintegrateBodyCommand
     void* printCommand(hknpWorld* unused, void* logger);
 };
 
-void* hknpReintegrateBodyCommand::printCommand(hknpWorld* unused, void* logger)
+void* hknpReintegrateBodyCommand::printCommand(hknpWorld* world, void* out)
 {
     uint32_t id = m_bodyId;
-    void* result = hkOstream_operator_shl_char_2(logger, "reintegrateBody Id=");
+    void* result = hkOstream_operator_shl_char_2(out, "reintegrateBody Id=");
     result = hkOstream_operator_shl_uint(result, id);
     result = hkOstream_operator_shl_char_2(result, str_t);
     return hkOstream_operator_shl_float(result, m_t);
@@ -1271,12 +1271,12 @@ void* hkOstream_operator_shl_char_2(void* stream, const char* text);
 void* hkOstream_operator_shl_uint(void* stream, uint32_t value);
 void hkOstream_operator_shl_ushort(void* stream, uint16_t value);
 
-void hknpSetBodyMotionPropertiesCommand::printCommand(hknpWorld* unused, void* stream)
+void hknpSetBodyMotionPropertiesCommand::printCommand(hknpWorld* world, void* out)
 {
     uint16_t propertiesId = m_motionProperties;
     uint32_t bodyId = m_bodyId;
 
-    void* result = hkOstream_operator_shl_char_2(stream, "setBodyMotionProperties Id=");
+    void* result = hkOstream_operator_shl_char_2(out, "setBodyMotionProperties Id=");
     result = hkOstream_operator_shl_uint(result, bodyId);
     result = hkOstream_operator_shl_char_2(result, " propertiesId=");
     hkOstream_operator_shl_ushort(result, propertiesId);

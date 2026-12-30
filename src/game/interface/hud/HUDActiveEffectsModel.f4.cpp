@@ -66,24 +66,24 @@ public:
 };
 
 // src: PC_PDB_2019 0x140a0a030
-void PlayerActiveEffectIcons::GetIconArray(BSScrapArray<ActiveEffectIcon>& arIcons) const
+void PlayerActiveEffectIcons::GetIconArray(BSScrapArray<ActiveEffectIcon>& arOutArray) const
 {
     uint64_t uiAll = 0;
     for (uint32_t i = 0; i < 4; ++i)
         uiAll |= uiIconFlags[i];
-    ActiveEffectIcon kIcon;
+    ActiveEffectIcon newIcon;
     for (uint32_t i = 0; i < 64; ++i)
     {
         uint64_t uiBit = 1ull << i;
         if (uiAll & uiBit)
         {
-            kIcon.uiIcon = i;
+            newIcon.uiIcon = i;
             for (uint32_t j = 0; j < 4; ++j)
             {
                 if (uiIconFlags[j] & uiBit)
-                    kIcon.eSource = j;
+                    newIcon.eSource = j;
             }
-            arIcons.Add(kIcon);
+            arOutArray.Add(newIcon);
         }
     }
 }
@@ -191,15 +191,15 @@ extern void BSTArray_RemoveFast_PlayerActiveEffectData(EffectArray* self, unsign
 void HUDActiveEffectsModel::UpdateHUDModel()
 {
     BSAutoLock<BSSpinLock> update(PlayerActiveEffectsLock);
-    EffectsSummary summary;
-    HUDActiveEffectsModel* owner = this;
-    EffectsVisitor visit = {&summary, &owner, this};
+    EffectsSummary nextIcons;
+    HUDActiveEffectsModel* logPlayerActiveEffects = this;
+    EffectsVisitor calculateIconIDAndRemoveInactive = {&nextIcons, &logPlayerActiveEffects, this};
     EffectIterator iter = PlayerActiveEffectsA.begin();
     unsigned action = 1;
     while (iter != PlayerActiveEffectsA.end() && action == 1)
     {
         bool erase = false;
-        action = HUDActiveEffectsModel_lambda_f09adf5e_operator_call(&visit, iter.current, &erase);
+        action = HUDActiveEffectsModel_lambda_f09adf5e_operator_call(&calculateIconIDAndRemoveInactive, iter.current, &erase);
         if (erase)
         {
             unsigned position = static_cast<unsigned>(iter.current - PlayerActiveEffectsA.data());
@@ -211,7 +211,7 @@ void HUDActiveEffectsModel::UpdateHUDModel()
             ++iter.current;
         }
     }
-    CurrentActiveEffectIcons.SetValue(summary);
+    CurrentActiveEffectIcons.SetValue(nextIcons);
 }
 }   // namespace ns_HUDActiveEffectsModel_UpdateHUDModel
 
@@ -615,20 +615,20 @@ struct RecordVisitor
 	RecordSink* sink;  // 00
 };
 
-uint32_t RecordVisitor::HUDActiveEffectsModel_lambda_7136aa7d_operator_call(const BSTSmartPointer<Entity>& a_entity)
+uint32_t RecordVisitor::HUDActiveEffectsModel_lambda_7136aa7d_operator_call(const BSTSmartPointer<Entity>& arspEffect)
 {
-	EntityRecord record(a_entity);
-	record.first = record.nsPipboyStatsData_GetEffectIconID();
-	record.second = nsHUDActiveEffects_CalculateIconColor(a_entity);
-	if (record.nsPipboyStatsData_ShouldStoreEffectData_PipboyInventoryData(record.first)) {
+	EntityRecord effectData(arspEffect);
+	effectData.first = effectData.nsPipboyStatsData_GetEffectIconID();
+	effectData.second = nsHUDActiveEffects_CalculateIconColor(arspEffect);
+	if (effectData.nsPipboyStatsData_ShouldStoreEffectData_PipboyInventoryData(effectData.first)) {
 		float total = 0.0f;
-		if (record.entity.ptr && record.entity.ptr->holder) {
-			ValueHolder* holder = record.entity.ptr->holder;
+		if (effectData.entity.ptr && effectData.entity.ptr->holder) {
+			ValueHolder* holder = effectData.entity.ptr->holder;
 			float base = (holder->base->flags & 0x600) == 0 ? holder->base->value : 0.0f;
 			total = static_cast<float>(holder->EffectItem_GetDuration()) + base;
 		}
-		if (record.nsPipboyStatsData_ShouldDisplayEffect(total))
-			sink->HUDActiveEffectsModel_AddActiveEffect(record);
+		if (effectData.nsPipboyStatsData_ShouldDisplayEffect(total))
+			sink->HUDActiveEffectsModel_AddActiveEffect(effectData);
 	}
 	return 1;
 }
@@ -812,10 +812,10 @@ public:
     BSSpinLock lock;
 };
 
-int ValueEventSource::BSTValueEventSource_PlayerActiveEffectIconsEvent_ProcessEvent(EventSink** sinkPtr)
+int ValueEventSource::BSTValueEventSource_PlayerActiveEffectIconsEvent_ProcessEvent(EventSink** arEvent)
 {
     BSAutoLock guard(&lock);
-    EventSink* sink = *sinkPtr;
+    EventSink* sink = *arEvent;
     sink->Receive(value.hasValue ? OptionalEvent(value) : OptionalEvent(), 0);
     return 0;
 }

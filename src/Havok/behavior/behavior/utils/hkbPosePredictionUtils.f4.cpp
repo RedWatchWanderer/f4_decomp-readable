@@ -80,30 +80,30 @@ public:
 // src: PC_PDB_2019 0x141a895b0
 void hkbPosePredictionUtils::predictWorldFromModelWithBone(const hkbCharacter &character, hkReal timeOffset,
                                                            hkQsTransformf &predictedWorldFromModel,
-                                                           hkInt32 boneIndex, hkQsTransformf *boneFromModel) {
+                                                           hkInt32 boneIndex, hkQsTransformf *modelFromBone) {
   const hkbGeneratorOutput *current = character.m_generatorOutput;
   int numPoseLocal = current->hasTrack(2) ? current->m_tracks->m_trackHeaders[2].m_numData : 0;
   int numTracks = 2;
-  if (!boneFromModel)
+  if (!modelFromBone)
     numPoseLocal = 0;
   else if (boneIndex >= 0)
     numTracks = 3;
-  hkbContext context(const_cast<hkbCharacter *>(&character), 0, 0);
+  hkbContext tmpContext(const_cast<hkbCharacter *>(&character), 0, 0);
   hkbGeneratorOutput::OutputSetup setup;
   setup.m_numPoseLocal = numPoseLocal;
   setup.m_numTracks = numTracks;
   hkbGeneratorOutput output(setup);
-  hkbBehaviorGraph_generate_bool(character.m_behaviorGraph, context, output, false, timeOffset, false);
+  hkbBehaviorGraph_generate_bool(character.m_behaviorGraph, tmpContext, output, false, timeOffset, false);
   predictedWorldFromModel = *reinterpret_cast<const hkQsTransformf *>(
       reinterpret_cast<const char *>(output.m_tracks) + output.m_tracks->m_trackHeaders[0].m_dataOffset);
-  if (boneFromModel) {
+  if (modelFromBone) {
     if (boneIndex >= 0 && output.hasTrack(2)) {
       hkaSkeletonUtils_transformLocalBoneToModelBone(boneIndex, character.m_setup->m_skeleton->m_parentIndices,
                     reinterpret_cast<const hkQsTransformf *>(reinterpret_cast<const char *>(output.m_tracks) +
                                                              output.m_tracks->m_trackHeaders[2].m_dataOffset),
-                    *boneFromModel);
+                    *modelFromBone);
     } else {
-      boneFromModel->setIdentity();
+      modelFromBone->setIdentity();
     }
   }
 }

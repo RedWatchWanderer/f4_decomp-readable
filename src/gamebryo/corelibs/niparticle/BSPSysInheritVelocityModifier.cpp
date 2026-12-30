@@ -34,13 +34,13 @@ struct Arg1
 
 void NiPSysModifier_CopyMembers();
 
-void BSPSysInheritVelocityModifier::CopyMembers(Arg1* apArg1)
+void BSPSysInheritVelocityModifier::CopyMembers(Arg1* apDest)
 {
 	NiPSysModifier_CopyMembers();
-	apArg1->u54 = u54;
-	apArg1->u58 = u58;
+	apDest->u54 = u54;
+	apDest->u58 = u58;
 	unsigned int u5c2 = fVelocityVariation;
-	apArg1->u5c = u5c2;
+	apDest->u5c = u5c2;
 }
 }   // namespace ns_BSPSysInheritVelocityModifier_CopyMembers
 
@@ -104,11 +104,11 @@ struct BSPSysInheritVelocityModifier
 unsigned __int64 NiPSysModifier_LinkObject();
 unsigned __int64 NiStream_GetObjectFromLinkID(unsigned __int64);
 
-void BSPSysInheritVelocityModifier_LinkObject(BSPSysInheritVelocityModifier* apThis, unsigned __int64 auiArg1)
+void BSPSysInheritVelocityModifier_LinkObject(BSPSysInheritVelocityModifier* apThis, unsigned __int64 arStream)
 {
 	unsigned __int64 linkObject = NiPSysModifier_LinkObject();
 	unsigned __int64 v0 = linkObject;
-	unsigned __int64 objectFromLinkID = NiStream_GetObjectFromLinkID(auiArg1);
+	unsigned __int64 objectFromLinkID = NiStream_GetObjectFromLinkID(arStream);
 	unsigned __int64 v1 = objectFromLinkID;
 	apThis->pEmitter = v1;
 }
@@ -332,9 +332,9 @@ float BSRandom_Float(float low, float high);  // a random number in [low, high] 
 // src: modding community (NiPSysModifier::Initialize(data, index), slot 41, overridden by BSPSysInheritVelocityModifier)
 // and RTTI. With the chance at +0x54 (percent), adds the velocity at +0x44 times a random factor around +0x58 (varied by
 // the fraction at +0x5C, the low end clamped to [0, FLT_MAX]) to the new particle's velocity.
-void Initialize(BSPSysInheritVelocityModifier* modifier, NiPSysData* data, unsigned short index)
+void Initialize(BSPSysInheritVelocityModifier* modifier, NiPSysData* apData, unsigned short ausNewParticle)
 {
-    NiPoint3& velocity = data->m_pkParticleInfo[index].velocity;
+    NiPoint3& velocity = apData->m_pkParticleInfo[ausNewParticle].velocity;
     if (!(BSRandom_Float(0.0f, 100.0f) >= modifier->value54)) {
         float variation = modifier->value58 * modifier->value5C;
         float low = modifier->value58 - variation;

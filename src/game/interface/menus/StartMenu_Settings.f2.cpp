@@ -126,70 +126,70 @@ unsigned StartMenuBase_GetMenuDifficultyLevel(void*);
 
 // Populates the gameplay settings shown in the options menu.
 // src: difficulty guide text and autosave interval choices
-void StartMenuBase_SendGameplayOptions(StartMenuBase* menu, const Value* options)
+void StartMenuBase_SendGameplayOptions(StartMenuBase* menu, const Value* arOptionArray)
 {
-    OptionList list;
-    list.option.pObjectInterface = nullptr;
-    list.option.type = Value::Undefined;
+    OptionList optionObj;
+    optionObj.option.pObjectInterface = nullptr;
+    optionObj.option.type = Value::Undefined;
     uint32_t difficulty = StartMenuBase_GetMenuDifficultyLevel(menu);
-    list.Get(options, 0, 0);
-    list.Set("value", difficulty);
-    list.Set("defaultVal", 2.0);
-    list.Set("guideText", bStroud_uValue_str ? "$SettingDifficultyGuideText_HC" : "$SettingDifficultyGuideText");
-    list.Set("difficultyUpdate", true);
-    list.Get(options, 1, 1);
-    list.Set("value", bInvertYValues_G_uValue_str ? 1.0 : 0.0);
-    list.Set("defaultVal", 0.0);
-    list.Get(options, 2, 2);
+    optionObj.Get(arOptionArray, 0, 0);
+    optionObj.Set("value", difficulty);
+    optionObj.Set("defaultVal", 2.0);
+    optionObj.Set("guideText", bStroud_uValue_str ? "$SettingDifficultyGuideText_HC" : "$SettingDifficultyGuideText");
+    optionObj.Set("difficultyUpdate", true);
+    optionObj.Get(arOptionArray, 1, 1);
+    optionObj.Set("value", bInvertYValues_G_uValue_str ? 1.0 : 0.0);
+    optionObj.Set("defaultVal", 0.0);
+    optionObj.Get(arOptionArray, 2, 2);
     if (BSInputDeviceManager_IsGamepadConnected(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager)) {
-        list.Set("value", double(Normalize(fGamepadHeadingSensitivity_G_uValue_str, fGamepadHeadingSensitivityMin_uValue_str, fGamepadHeadingSensitivityMax_uValue_str)));
-        list.Set("defaultVal", double(Normalize(fGamepadHeadingSensitivityDefault_uValue_str, fGamepadHeadingSensitivityMin_uValue_str, fGamepadHeadingSensitivityMax_uValue_str)));
+        optionObj.Set("value", double(Normalize(fGamepadHeadingSensitivity_G_uValue_str, fGamepadHeadingSensitivityMin_uValue_str, fGamepadHeadingSensitivityMax_uValue_str)));
+        optionObj.Set("defaultVal", double(Normalize(fGamepadHeadingSensitivityDefault_uValue_str, fGamepadHeadingSensitivityMin_uValue_str, fGamepadHeadingSensitivityMax_uValue_str)));
     } else {
-        list.Set("value", double(Normalize(fMouseHeadingSensitivity_G_uValue_str, fMouseHeadingSensitivityMin_uValue_str, fMouseHeadingSensitivityMax_uValue_str)));
-        list.Set("defaultVal", double(Normalize(fMouseHeadingSensitivityDefault_uValue_str, fMouseHeadingSensitivityMin_uValue_str, fMouseHeadingSensitivityMax_uValue_str)));
+        optionObj.Set("value", double(Normalize(fMouseHeadingSensitivity_G_uValue_str, fMouseHeadingSensitivityMin_uValue_str, fMouseHeadingSensitivityMax_uValue_str)));
+        optionObj.Set("defaultVal", double(Normalize(fMouseHeadingSensitivityDefault_uValue_str, fMouseHeadingSensitivityMin_uValue_str, fMouseHeadingSensitivityMax_uValue_str)));
     }
-    list.Get(options, 3, 3);
-    list.Set("value", bGamePadRumble_G_uValue_str ? 1.0 : 0.0);
-    list.Set("defaultVal", 1.0);
-    list.Get(options, 4, 4);
-    list.Set("value", bGamepadEnable_G_uValue_str ? 1.0 : 0.0);
-    list.Set("defaultVal", 1.0);
+    optionObj.Get(arOptionArray, 3, 3);
+    optionObj.Set("value", bGamePadRumble_G_uValue_str ? 1.0 : 0.0);
+    optionObj.Set("defaultVal", 1.0);
+    optionObj.Get(arOptionArray, 4, 4);
+    optionObj.Set("value", bGamepadEnable_G_uValue_str ? 1.0 : 0.0);
+    optionObj.Set("defaultVal", 1.0);
 
     bool allowSaving = difficulty != 6;
-    list.Read(options, 5);
+    optionObj.Read(arOptionArray, 5);
     if (allowSaving) {
-        list.Set("ID", 5u);
-        list.Set("value", bSaveOnRest_uValue_str ? 1.0 : 0.0);
-        list.Set("defaultVal", 1.0);
+        optionObj.Set("ID", 5u);
+        optionObj.Set("value", bSaveOnRest_uValue_str ? 1.0 : 0.0);
+        optionObj.Set("defaultVal", 1.0);
     }
-    list.Read(options, 6);
+    optionObj.Read(arOptionArray, 6);
     if (allowSaving) {
-        list.Set("ID", 6u);
-        list.Set("value", bSaveOnWait_uValue_str ? 1.0 : 0.0);
-        list.Set("defaultVal", 1.0);
+        optionObj.Set("ID", 6u);
+        optionObj.Set("value", bSaveOnWait_uValue_str ? 1.0 : 0.0);
+        optionObj.Set("defaultVal", 1.0);
     }
-    list.Read(options, 7);
+    optionObj.Read(arOptionArray, 7);
     if (allowSaving) {
-        list.Set("ID", 7u);
-        list.Set("value", bSaveOnTravel_uValue_str ? 1.0 : 0.0);
-        list.Set("defaultVal", 1.0);
+        optionObj.Set("ID", 7u);
+        optionObj.Set("value", bSaveOnTravel_uValue_str ? 1.0 : 0.0);
+        optionObj.Set("defaultVal", 1.0);
     }
-    list.Read(options, 8);
+    optionObj.Read(arOptionArray, 8);
     if (allowSaving) {
-        list.Set("ID", 8u);
-        if (!bSaveOnPause_uValue_str) list.Set("value", 6.0);
-        else if (fAutosaveEveryXMins_uValue_str == 5.0f) list.Set("value", 0.0);
-        else if (fAutosaveEveryXMins_uValue_str == 10.0f) list.Set("value", 1.0);
-        else if (fAutosaveEveryXMins_uValue_str == 15.0f) list.Set("value", 2.0);
-        else if (fAutosaveEveryXMins_uValue_str == 30.0f) list.Set("value", 3.0);
-        else if (fAutosaveEveryXMins_uValue_str == 45.0f) list.Set("value", 4.0);
-        else if (fAutosaveEveryXMins_uValue_str == 60.0f) list.Set("value", 5.0);
-        list.Set("defaultVal", 1.0);
+        optionObj.Set("ID", 8u);
+        if (!bSaveOnPause_uValue_str) optionObj.Set("value", 6.0);
+        else if (fAutosaveEveryXMins_uValue_str == 5.0f) optionObj.Set("value", 0.0);
+        else if (fAutosaveEveryXMins_uValue_str == 10.0f) optionObj.Set("value", 1.0);
+        else if (fAutosaveEveryXMins_uValue_str == 15.0f) optionObj.Set("value", 2.0);
+        else if (fAutosaveEveryXMins_uValue_str == 30.0f) optionObj.Set("value", 3.0);
+        else if (fAutosaveEveryXMins_uValue_str == 45.0f) optionObj.Set("value", 4.0);
+        else if (fAutosaveEveryXMins_uValue_str == 60.0f) optionObj.Set("value", 5.0);
+        optionObj.Set("defaultVal", 1.0);
     }
-    list.Get(options, 9, 9);
-    list.Set("value", bPipboyCompanionEnabled_uValue_str ? 1.0 : 0.0);
-    list.Set("defaultVal", 0.0);
-    list.option.Release();
+    optionObj.Get(arOptionArray, 9, 9);
+    optionObj.Set("value", bPipboyCompanionEnabled_uValue_str ? 1.0 : 0.0);
+    optionObj.Set("defaultVal", 0.0);
+    optionObj.option.Release();
 }
 }   // namespace ns_StartMenuBase_SendGameplayOptions
 
@@ -303,75 +303,75 @@ inline float Normalize(float current, float min, float max)
     return result;
 }
 
-void StartMenuBase_SendDisplayOptions(void*, const MovieValue* options)
+void StartMenuBase_SendDisplayOptions(void*, const MovieValue* arOptionArray)
 {
-    OptionList list;
-    list.option.objectInterface = nullptr;
-    list.option.type = MovieValue::Undefined;
+    OptionList optionObj;
+    optionObj.option.objectInterface = nullptr;
+    optionObj.option.type = MovieValue::Undefined;
 
-    list.Get(options, 0, 10);
-    list.Set("value", static_cast<double>(Normalize(fLODFadeOutMultActors_uValue_str, fActorLODMin_uValue_str, fActorLODMax_uValue_str)));
-    list.Set("defaultVal", 0.3077);
-    list.Get(options, 1, 11);
-    list.Set("value", static_cast<double>(Normalize(fLODFadeOutMultItems_uValue_str, fItemLODMin_uValue_str, fItemLODMax_uValue_str)));
-    list.Set("defaultVal", 0.2857);
-    list.Get(options, 2, 12);
-    list.Set("value", static_cast<double>(Normalize(fLODFadeOutMultObjects_uValue_str, fObjectLODMin_uValue_str, fObjectLODMax_uValue_str)));
-    list.Set("defaultVal", 0.3571);
-    list.Get(options, 3, 13);
-    list.Set("value", static_cast<double>(Normalize(fGrassStartFadeDistance_uValue_str, fGrassMinStartFadeDistance_uValue_str, fGrassMaxStartFadeDistance_uValue_str)));
-    list.Set("defaultVal", 0.53);
+    optionObj.Get(arOptionArray, 0, 10);
+    optionObj.Set("value", static_cast<double>(Normalize(fLODFadeOutMultActors_uValue_str, fActorLODMin_uValue_str, fActorLODMax_uValue_str)));
+    optionObj.Set("defaultVal", 0.3077);
+    optionObj.Get(arOptionArray, 1, 11);
+    optionObj.Set("value", static_cast<double>(Normalize(fLODFadeOutMultItems_uValue_str, fItemLODMin_uValue_str, fItemLODMax_uValue_str)));
+    optionObj.Set("defaultVal", 0.2857);
+    optionObj.Get(arOptionArray, 2, 12);
+    optionObj.Set("value", static_cast<double>(Normalize(fLODFadeOutMultObjects_uValue_str, fObjectLODMin_uValue_str, fObjectLODMax_uValue_str)));
+    optionObj.Set("defaultVal", 0.3571);
+    optionObj.Get(arOptionArray, 3, 13);
+    optionObj.Set("value", static_cast<double>(Normalize(fGrassStartFadeDistance_uValue_str, fGrassMinStartFadeDistance_uValue_str, fGrassMaxStartFadeDistance_uValue_str)));
+    optionObj.Set("defaultVal", 0.53);
 
-    list.Get(options, 4, 14);
-    list.Set("value", static_cast<double>(bCrosshairEnabled_uValue_str ? 1.0 : 0.0));
-    list.Set("defaultVal", 1.0);
-    list.Get(options, 5, 15);
-    list.Set("value", static_cast<double>(bDialogueCameraEnable_uValue_str ? 1.0 : 0.0));
-    list.Set("defaultVal", 1.0);
-    list.Get(options, 6, 16);
-    list.Set("value", static_cast<double>(SubtitleManager_GetDialogueSubtitlesEnabled(BSTSingletonSDMBase_pinstanceS_SubtitleManager) ? 1.0 : 0.0));
-    list.Set("defaultVal", 0.0);
-    list.Get(options, 7, 17);
-    list.Set("value", static_cast<double>(SubtitleManager_GetGeneralSubtitlesEnabled(BSTSingletonSDMBase_pinstanceS_SubtitleManager) ? 1.0 : 0.0));
-    list.Set("defaultVal", 0.0);
-    list.Get(options, 8, 18);
-    list.Set("value", static_cast<double>(bShowFloatingQuestMarkers_uValue_str ? 1.0 : 0.0));
-    list.Set("defaultVal", 1.0);
-    list.Get(options, 9, 19);
-    list.Set("value", nsHUDActiveEffects_GetCurrentSetting());
-    list.Set("defaultVal", nsHUDActiveEffects_GetDefaultSetting());
-    list.Get(options, 10, 20);
-    list.Set("value", static_cast<double>(fHUDOpacity_uValue_str));
-    list.Set("defaultVal", 1.0);
+    optionObj.Get(arOptionArray, 4, 14);
+    optionObj.Set("value", static_cast<double>(bCrosshairEnabled_uValue_str ? 1.0 : 0.0));
+    optionObj.Set("defaultVal", 1.0);
+    optionObj.Get(arOptionArray, 5, 15);
+    optionObj.Set("value", static_cast<double>(bDialogueCameraEnable_uValue_str ? 1.0 : 0.0));
+    optionObj.Set("defaultVal", 1.0);
+    optionObj.Get(arOptionArray, 6, 16);
+    optionObj.Set("value", static_cast<double>(SubtitleManager_GetDialogueSubtitlesEnabled(BSTSingletonSDMBase_pinstanceS_SubtitleManager) ? 1.0 : 0.0));
+    optionObj.Set("defaultVal", 0.0);
+    optionObj.Get(arOptionArray, 7, 17);
+    optionObj.Set("value", static_cast<double>(SubtitleManager_GetGeneralSubtitlesEnabled(BSTSingletonSDMBase_pinstanceS_SubtitleManager) ? 1.0 : 0.0));
+    optionObj.Set("defaultVal", 0.0);
+    optionObj.Get(arOptionArray, 8, 18);
+    optionObj.Set("value", static_cast<double>(bShowFloatingQuestMarkers_uValue_str ? 1.0 : 0.0));
+    optionObj.Set("defaultVal", 1.0);
+    optionObj.Get(arOptionArray, 9, 19);
+    optionObj.Set("value", nsHUDActiveEffects_GetCurrentSetting());
+    optionObj.Set("defaultVal", nsHUDActiveEffects_GetDefaultSetting());
+    optionObj.Get(arOptionArray, 10, 20);
+    optionObj.Set("value", static_cast<double>(fHUDOpacity_uValue_str));
+    optionObj.Set("defaultVal", 1.0);
 
     const float channelScale = 1.0f / 255.0f;
-    list.Get(options, 11, 21);
-    list.Set("value", static_cast<double>(iHUDColorR_uValue_str * channelScale));
-    list.Set("defaultVal", static_cast<double>(18.0 / 255.0));
-    list.Set("hudColorUpdate", true);
-    list.Get(options, 12, 22);
-    list.Set("value", static_cast<double>(iHUDColorG_uValue_str * channelScale));
-    list.Set("defaultVal", 1.0);
-    list.Set("hudColorUpdate", true);
-    list.Get(options, 13, 23);
-    list.Set("value", static_cast<double>(iHUDColorB_uValue_str * channelScale));
-    list.Set("defaultVal", static_cast<double>(21.0 / 255.0));
-    list.Set("hudColorUpdate", true);
+    optionObj.Get(arOptionArray, 11, 21);
+    optionObj.Set("value", static_cast<double>(iHUDColorR_uValue_str * channelScale));
+    optionObj.Set("defaultVal", static_cast<double>(18.0 / 255.0));
+    optionObj.Set("hudColorUpdate", true);
+    optionObj.Get(arOptionArray, 12, 22);
+    optionObj.Set("value", static_cast<double>(iHUDColorG_uValue_str * channelScale));
+    optionObj.Set("defaultVal", 1.0);
+    optionObj.Set("hudColorUpdate", true);
+    optionObj.Get(arOptionArray, 13, 23);
+    optionObj.Set("value", static_cast<double>(iHUDColorB_uValue_str * channelScale));
+    optionObj.Set("defaultVal", static_cast<double>(21.0 / 255.0));
+    optionObj.Set("hudColorUpdate", true);
 
-    list.Get(options, 14, 24);
-    list.Set("value", static_cast<double>(fPipboyEffectColorR_uValue_str));
-    list.Set("defaultVal", static_cast<double>(0.08f));
-    list.Set("pipboyColorUpdate", true);
-    list.Get(options, 15, 25);
-    list.Set("value", static_cast<double>(fPipboyEffectColorG_uValue_str));
-    list.Set("defaultVal", 1.0);
-    list.Set("pipboyColorUpdate", true);
-    list.Get(options, 16, 26);
-    list.Set("value", static_cast<double>(fPipboyEffectColorB_uValue_str));
-    list.Set("defaultVal", static_cast<double>(0.09f));
-    list.Set("pipboyColorUpdate", true);
+    optionObj.Get(arOptionArray, 14, 24);
+    optionObj.Set("value", static_cast<double>(fPipboyEffectColorR_uValue_str));
+    optionObj.Set("defaultVal", static_cast<double>(0.08f));
+    optionObj.Set("pipboyColorUpdate", true);
+    optionObj.Get(arOptionArray, 15, 25);
+    optionObj.Set("value", static_cast<double>(fPipboyEffectColorG_uValue_str));
+    optionObj.Set("defaultVal", 1.0);
+    optionObj.Set("pipboyColorUpdate", true);
+    optionObj.Get(arOptionArray, 16, 26);
+    optionObj.Set("value", static_cast<double>(fPipboyEffectColorB_uValue_str));
+    optionObj.Set("defaultVal", static_cast<double>(0.09f));
+    optionObj.Set("pipboyColorUpdate", true);
 
-    list.option.Release();
+    optionObj.option.Release();
 }
 }   // namespace ns_StartMenuBase_SendDisplayOptions
 
@@ -656,9 +656,9 @@ void StartMenuBase::OnSettingsValueChange(unsigned int auiSettingID, double adNe
     default: {
         TESForm *form = TESForm::GetFormByNumericID(auiSettingID);
         if (form && form->formType == 0x86) {
-            BSSoundCategoryHandle h;
-            BSSoundCategoryHandle_ctor(&h, (BSISoundCategory *)form->category);
-            h.SetVolume(BSAudioUtil::AudioSliderToVolume((float)adNewValue));
+            BSSoundCategoryHandle catHandle;
+            BSSoundCategoryHandle_ctor(&catHandle, (BSISoundCategory *)form->category);
+            catHandle.SetVolume(BSAudioUtil::AudioSliderToVolume((float)adNewValue));
         }
         break;
     }

@@ -641,14 +641,14 @@ public:
 };
 
 // src: PC_PDB_2019 0x1423f3760
-void TreeText::SetFont(const char* fontName, size_t start, size_t end)
+void TreeText::SetFont(const char* pfontName, size_t startPos, size_t endPos)
 {
     const NodeData* data = static_cast<const NodeData*>(GetReadOnlyData());
     if (data->pDocView) {
-        Text::TextFormat format(data->pDocView->GetHeap());
-        format.SetFontName(fontName, size_t(-1));
-        data->pDocView->SetTextFormat(format, start, end);
-        data->pDocView->SetDefaultTextFormat(format);
+        Text::TextFormat fmt(data->pDocView->GetHeap());
+        fmt.SetFontName(pfontName, size_t(-1));
+        data->pDocView->SetTextFormat(fmt, startPos, endPos);
+        data->pDocView->SetDefaultTextFormat(fmt);
     }
     static_cast<NodeData*>(getWritableData(Change_Text))->Flags |= LayoutDirty;
     AddToPropagate();
@@ -963,31 +963,31 @@ public:
 };
 
 // src: PC_PDB_2019 0x1423f3a10
-void TreeText::SetFontStyle(FontStyle style, size_t start, size_t end)
+void TreeText::SetFontStyle(FontStyle fontStyle, size_t startPos, size_t endPos)
 {
     const NodeData* data = static_cast<const NodeData*>(GetReadOnlyData());
     if (data->pDocView) {
-        Text::TextFormat format(data->pDocView->GetHeap());
-        switch (style) {
+        Text::TextFormat fmt(data->pDocView->GetHeap());
+        switch (fontStyle) {
         case Normal:
-            format.SetBold(false);
-            format.SetItalic(false);
+            fmt.SetBold(false);
+            fmt.SetItalic(false);
             break;
         case Bold:
-            format.SetBold(true);
-            format.SetItalic(false);
+            fmt.SetBold(true);
+            fmt.SetItalic(false);
             break;
         case Italic:
-            format.SetBold(false);
-            format.SetItalic(true);
+            fmt.SetBold(false);
+            fmt.SetItalic(true);
             break;
         case BoldItalic:
-            format.SetBold(true);
-            format.SetItalic(true);
+            fmt.SetBold(true);
+            fmt.SetItalic(true);
             break;
         }
-        data->pDocView->SetTextFormat(format, start, end);
-        data->pDocView->SetDefaultTextFormat(format);
+        data->pDocView->SetTextFormat(fmt, startPos, endPos);
+        data->pDocView->SetDefaultTextFormat(fmt);
     }
     static_cast<NodeData*>(getWritableData(Change_Text))->Flags |= LayoutDirty;
     AddToPropagate();
@@ -1177,7 +1177,7 @@ struct DisplayPage
 
 // Builds a trace text for the entry's movie and hands it to the script VM, then sets bit 0 in the entry's
 // kind 0x400 block and calls Scaleform_Render_ContextImpl_Entry_addToPropagateImpl when unk28 is empty.
-void TreeText::Scaleform_Render_TreeText_SetUnderline(bool enabled, void* source, void* target)
+void TreeText::Scaleform_Render_TreeText_SetUnderline(bool underline, void* startPos, void* endPos)
 {
     DisplayPage* page = reinterpret_cast<DisplayPage*>(reinterpret_cast<uintptr_t>(this) & ~static_cast<uintptr_t>(0xFFF));
     uint32_t index = static_cast<uint32_t>(this - page->entries);
@@ -1185,11 +1185,11 @@ void TreeText::Scaleform_Render_TreeText_SetUnderline(bool enabled, void* source
     if (root->vm)
     {
         LogTarget* log = root->vm->state->GetLogTarget();
-        TextFormat text(log);
-        text.Scaleform_Render_Text_TextFormat_SetUnderline(enabled);
-        root->vm->Scaleform_Render_Text_DocView_SetTextFormat(text, source, target);
+        TextFormat fmt(log);
+        fmt.Scaleform_Render_Text_TextFormat_SetUnderline(underline);
+        root->vm->Scaleform_Render_Text_DocView_SetTextFormat(fmt, startPos, endPos);
         ScriptVM* vm = root->vm;
-        vm->state->Scaleform_Render_Text_StyledText_SetDefaultTextFormat(vm->state->GetFormatter()->Scaleform_Render_Text_TextFormat_Merge(text));
+        vm->state->Scaleform_Render_Text_StyledText_SetDefaultTextFormat(vm->state->GetFormatter()->Scaleform_Render_Text_TextFormat_Merge(fmt));
     }
     Scaleform_Render_ContextImpl_Entry_getWritableData(0x400)->flags |= 1;
     if (!unk28)

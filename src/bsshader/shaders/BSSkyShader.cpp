@@ -98,7 +98,7 @@ struct BSSkyShader {
 
 void BSShader_EndTechnique(BSSkyShader* shader);
 
-void BSSkyShader::RestoreTechnique(uint32_t technique)
+void BSSkyShader::RestoreTechnique(uint32_t auiCurrentPass)
 {
     {
         RenderStateBlock& state = StateOf(BSGraphics_pCurContext);
@@ -207,14 +207,14 @@ unsigned BSSkyShaderMacros_GetPixelShaderID(unsigned);
 bool BSShader_BeginTechnique(BSSkyShader*, unsigned, unsigned, unsigned, unsigned);
 
 // src: RTTI BSSkyShader, shader setup in virtual slot 2.
-bool BSSkyShader::SetupTechnique(unsigned mode) {
-    unsigned vertex = BSSkyShaderMacros_GetVertexShaderID(mode);
-    unsigned pixel = BSSkyShaderMacros_GetPixelShaderID(mode);
+bool BSSkyShader::SetupTechnique(unsigned auiCurrentPass) {
+    unsigned vertex = BSSkyShaderMacros_GetVertexShaderID(auiCurrentPass);
+    unsigned pixel = BSSkyShaderMacros_GetPixelShaderID(auiCurrentPass);
     bool success = BSShader_BeginTechnique(this, vertex, 0, 0, pixel);
     if (success) {
-        technique = mode;
+        technique = auiCurrentPass;
         setDepthMode(1);
-        switch (mode) {
+        switch (auiCurrentPass) {
         case 0:
             setWriteMode(0);
             break;
@@ -467,7 +467,7 @@ static inline void finishSkyState(int type) {
 }
 
 // src: RTTI BSSkyShader and BSShader virtual slot 7
-void BSSkyShader::SetupGeometry(BSRenderPass *pass) {
+void BSSkyShader::SetupGeometry(BSRenderPass *apCurrentPass) {
     SkyLayout *layout = BSShader_pCurrentVertexShader;
     BSGraphics_CheckCurrentThread();
     SkyGroup *vertex = BSGraphics_Context_GetConstantBuffer_VertexShader(BSGraphics_pCurContext, layout, 2);
@@ -478,11 +478,11 @@ void BSSkyShader::SetupGeometry(BSRenderPass *pass) {
     mapGroup(pixel);
     unsigned mode = technique;
     NiTransform worldSource, previousSource;
-    worldSource = pass->geometry->getWorld();
-    previousSource = pass->geometry->getPrevious();
+    worldSource = apCurrentPass->geometry->getWorld();
+    previousSource = apCurrentPass->geometry->getPrevious();
     SkyTransform world = worldSource.packed();
     SkyTransform previous = previousSource.packed();
-    SkyProperty *property = pass->property;
+    SkyProperty *property = apCurrentPass->property;
     SkyMatrix *projected = 0;
     __m128 *rows = 0;
     __m128 *oldRows = 0;
@@ -678,34 +678,34 @@ public:
 };
 
 // src: reasoned name from the technique name strings; stand-in class declaration
-void BSSkyShader::GetTechniqueName(uint32_t techniqueID, char* buffer, uint32_t bufferSize) {
-    switch (techniqueID) {
+void BSSkyShader::GetTechniqueName(uint32_t auiTechniqueID, char* apBuffer, uint32_t auiBufferSize) {
+    switch (auiTechniqueID) {
         case 0:
-            BSsprintf_char_uint64(buffer, bufferSize, "BSSkySunOcclude");
+            BSsprintf_char_uint64(apBuffer, auiBufferSize, "BSSkySunOcclude");
             break;
         case 8:
-            BSsprintf_char_uint64(buffer, bufferSize, "BSSkySunGlare");
+            BSsprintf_char_uint64(apBuffer, auiBufferSize, "BSSkySunGlare");
             break;
         case 2:
-            BSsprintf_char_uint64(buffer, bufferSize, "BSSkyMoonAndStarsMask");
+            BSsprintf_char_uint64(apBuffer, auiBufferSize, "BSSkyMoonAndStarsMask");
             break;
         case 3:
-            BSsprintf_char_uint64(buffer, bufferSize, "BSSkyStars");
+            BSsprintf_char_uint64(apBuffer, auiBufferSize, "BSSkyStars");
             break;
         case 5:
-            BSsprintf_char_uint64(buffer, bufferSize, "BSSkyClouds");
+            BSsprintf_char_uint64(apBuffer, auiBufferSize, "BSSkyClouds");
             break;
         case 6:
-            BSsprintf_char_uint64(buffer, bufferSize, "BSSkyCloudsLerp");
+            BSsprintf_char_uint64(apBuffer, auiBufferSize, "BSSkyCloudsLerp");
             break;
         case 7:
-            BSsprintf_char_uint64(buffer, bufferSize, "BSSkyCloudsFade");
+            BSsprintf_char_uint64(apBuffer, auiBufferSize, "BSSkyCloudsFade");
             break;
         case 4:
-            BSsprintf_char_uint64(buffer, bufferSize, "BSSkyTexture");
+            BSsprintf_char_uint64(apBuffer, auiBufferSize, "BSSkyTexture");
             break;
         case 1:
-            BSsprintf_char_uint64(buffer, bufferSize, "BSSky");
+            BSsprintf_char_uint64(apBuffer, auiBufferSize, "BSSky");
             break;
     }
 }
@@ -745,10 +745,10 @@ namespace ns_BSSkyShader_lambda_d82c530f_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
-bool BSSkyShader_lambda_d82c530f_operator_call(unsigned int* apValue, void** appObject)
+bool BSSkyShader_lambda_d82c530f_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_BSSkyShader_lambda_d82c530f_operator_call
@@ -769,9 +769,9 @@ namespace ns_BSSkyShader_lambda_fdbdf0e6_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool BSSkyShader_lambda_fdbdf0e6_helper_func_cdecl(void* apArg)
+bool BSSkyShader_lambda_fdbdf0e6_helper_func_cdecl(void* aHandle)
 {
-	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, apArg);
+	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
 	return true;
 }
 }   // namespace ns_BSSkyShader_lambda_fdbdf0e6_helper_func_cdecl

@@ -23,9 +23,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool ActorMediator_lambda_3917b636_operator_call(HandleOwner* owner, void** handle)
+bool ActorMediator_lambda_3917b636_operator_call(HandleOwner* owner, void** aHandle)
 {
-    void* entry = *handle;
+    void* entry = *aHandle;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_NiNode((char*)BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, entry, owner->key);
@@ -136,20 +136,20 @@ bool ActorMediator_DoActionRunEvent(Context* context, BGSActionData* record);
 void ActorStateManager_SetStatesBeforeAction(BGSActionData* record);
 void ActorStateManager_SetStatesAfterAction(BGSActionData* record, int flags);
 
-bool ActorMediator_DoAction(Context* context, BGSActionData& record)
+bool ActorMediator_DoAction(Context* context, BGSActionData& arData)
 {
-    if (record.spRef != 0 && !IAnimationGraphManagerHolder_HasAnimationGraphManager(&record.spRef->unk48))
+    if (arData.spRef != 0 && !IAnimationGraphManagerHolder_HasAnimationGraphManager(&arData.spRef->unk48))
         return false;
 
-    bool success = ActorMediator_DoActionGetEvent(context, &record);
+    bool success = ActorMediator_DoActionGetEvent(context, &arData);
     if (success) {
-        if ((record.uiFlags & 1) != 0)
-            record.uiFlags = 2;
+        if ((arData.uiFlags & 1) != 0)
+            arData.uiFlags = 2;
         else
-            success = ActorMediator_DoActionRunEvent(context, &record);
-    } else if ((record.uiFlags & 1) == 0) {
-        ActorStateManager_SetStatesBeforeAction(&record);
-        ActorStateManager_SetStatesAfterAction(&record, 0);
+            success = ActorMediator_DoActionRunEvent(context, &arData);
+    } else if ((arData.uiFlags & 1) == 0) {
+        ActorStateManager_SetStatesBeforeAction(&arData);
+        ActorStateManager_SetStatesAfterAction(&arData, 0);
     }
 
     return success;
@@ -172,9 +172,9 @@ struct ActorMediator {
     void (*unk10)(void*, void*);
 };
 
-extern "C" void ActorMediator_ProcessEvent(ActorMediator* self, void* a, void* b)
+extern "C" void ActorMediator_ProcessEvent(ActorMediator* self, void* arEvent, void* apSource)
 {
-    void* rbx = BGSAnimationSequencer_TriggerNextAnim(a, b);
+    void* rbx = BGSAnimationSequencer_TriggerNextAnim(arEvent, apSource);
     if (rbx != nullptr) {
         ActorMediator_DoAction(self, rbx);
         void** vtbl = *reinterpret_cast<void***>(rbx);
@@ -182,7 +182,7 @@ extern "C" void ActorMediator_ProcessEvent(ActorMediator* self, void* a, void* b
     }
     void (*fn)(void*, void*) = self->unk10;
     if (fn != nullptr) {
-        fn(a, b);
+        fn(arEvent, apSource);
     }
 }
 }   // namespace ns_ActorMediator_ProcessEvent
@@ -214,17 +214,17 @@ class ActorMediator {
 };
 
 // src: PC_PDB_2019 0x140e21110
-bool ActorMediator::DoActionGetEvent(BGSActionData& action)
+bool ActorMediator::DoActionGetEvent(BGSActionData& arData)
 {
     bool success = true;
-    if (!action.HasEvent()) {
-        if (!ActorStateManager::TestAction(action))
+    if (!arData.HasEvent()) {
+        if (!ActorStateManager::TestAction(arData))
             success = false;
-        if (!ActionInterpreter::InterpretAction(action))
+        if (!ActionInterpreter::InterpretAction(arData))
             success = false;
-        else if (success && !ActorStateManager::TestInterpretedAction(action))
+        else if (success && !ActorStateManager::TestInterpretedAction(arData))
             success = false;
-        success &= BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager->InspectAction(action);
+        success &= BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager->InspectAction(arData);
     }
     return success;
 }
@@ -299,13 +299,13 @@ bool ActorMediator::DoActionRunEvent(BGSActionData& arData)
     if (BGSAnimationSequencer::EvaluateSequence(arData))
         bRunAgain = arData.kOutput.eSequenceType == 2;
 
-    bool bSynchronized = false;
-    bool bResult = BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager->EvaluateAction(arData, bSynchronized);
+    bool startedSyncScene = false;
+    bool bResult = BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager->EvaluateAction(arData, startedSyncScene);
     ActorStateManager::SetStatesBeforeAction(arData);
     if (bResult)
         bResult = BSTSingletonSDMBase_pinstanceS_AnimationGraph->ProcessEvent(arData);
     ActorStateManager::SetStatesAfterAction(arData, bResult);
-    if (bSynchronized)
+    if (startedSyncScene)
         BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager->PostEvaluateAction(arData, bResult);
 
     if (bRunAgain)
@@ -323,10 +323,10 @@ namespace ns_ActorMediator_lambda_1e4f6a86_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool ActorMediator_lambda_1e4f6a86_operator_call(unsigned int* apValue, void** appObject)
+bool ActorMediator_lambda_1e4f6a86_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_ActorMediator_lambda_1e4f6a86_operator_call
@@ -336,10 +336,10 @@ namespace ns_ActorMediator_lambda_a2de5a3f_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool ActorMediator_lambda_a2de5a3f_operator_call(unsigned int* apValue, void** appObject)
+bool ActorMediator_lambda_a2de5a3f_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_ActorMediator_lambda_a2de5a3f_operator_call
@@ -351,10 +351,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool ActorMediator_lambda_e38a322b_operator_call(void* context, ManagedObject* const& object)
+bool ActorMediator_lambda_e38a322b_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -371,10 +371,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool ActorMediator_lambda_e38a322b_helper_func_cdecl(ManagedObject* const& object)
+bool ActorMediator_lambda_e38a322b_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -390,9 +390,9 @@ namespace ns_ActorMediator_lambda_7b8d9b5c_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool ActorMediator_lambda_7b8d9b5c_operator_call(void*, void** handle)
+bool ActorMediator_lambda_7b8d9b5c_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_ActorMediator_lambda_7b8d9b5c_operator_call

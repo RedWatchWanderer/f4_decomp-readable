@@ -122,7 +122,7 @@ static __forceinline IPackageData* CreatePackageData(const BSFixedString& arName
 // src: PC_PDB_2019 0x1406b26e0
 void UnitTestBGSPackageDataTopic()
 {
-    BGSPackageDataList kList;
-    kList.Add(CreatePackageData(BGSPackageDataTopic_Type), 0xff);
-    kList.DeleteData();
+    BGSPackageDataList PackageDataList;
+    PackageDataList.Add(CreatePackageData(BGSPackageDataTopic_Type), 0xff);
+    PackageDataList.DeleteData();
 }

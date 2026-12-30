@@ -155,16 +155,16 @@ void hkErrStream_dtor(hkErrStream* stream);
 // src: PC_PDB_2019 0x1414d8660
 int hknpShape::calcSize() const
 {
-    hkErrStream assertBuf;
-    char ostr[0x200];
+    hkErrStream ostr;
+    char assertBuf[0x200];
 
-    hkErrStream_ctor(&assertBuf, ostr, 0x200);
-    hkOstream_operator_shl_char_2(&assertBuf, str_Not_implemented);
+    hkErrStream_ctor(&ostr, assertBuf, 0x200);
+    hkOstream_operator_shl_char_2(&ostr, str_Not_implemented);
 
-    if (hkError_messageError(0x2667021d, ostr, str_Collide_Shape_hknpShape_cpp, 0x2b))
+    if (hkError_messageError(0x2667021d, assertBuf, str_Collide_Shape_hknpShape_cpp, 0x2b))
         __debugbreak();
 
-    hkErrStream_dtor(&assertBuf);
+    hkErrStream_dtor(&ostr);
     return 0;
 }
 }   // namespace ns_hknpShape_calcSize
@@ -186,14 +186,14 @@ void hkErrStream_dtor(StringBuffer*);
 
 void hknpShape_calcAabb()
 {
-    MessageBuilder builder;
-    char buffer[0x200];
+    MessageBuilder ostr;
+    char assertBuf[0x200];
 
-    hkErrStream_ctor((StringBuffer*)&builder, buffer, 0x200);
-    hkOstream_operator_shl_char_2((StringBuffer*)&builder, "Not implemented");
-    if (hkError_messageError(0x7fe8e736, buffer, "Collide\\Shape\\hknpShape.cpp", 0x26))
+    hkErrStream_ctor((StringBuffer*)&ostr, assertBuf, 0x200);
+    hkOstream_operator_shl_char_2((StringBuffer*)&ostr, "Not implemented");
+    if (hkError_messageError(0x7fe8e736, assertBuf, "Collide\\Shape\\hknpShape.cpp", 0x26))
         __debugbreak();
-    hkErrStream_dtor((StringBuffer*)&builder);
+    hkErrStream_dtor((StringBuffer*)&ostr);
 }
 }   // namespace ns_hknpShape_calcAabb
 
@@ -247,16 +247,16 @@ void hkErrStream_dtor(StringBuffer*);
 
 int hknpShape_getSupportVertices()
 {
-    MessageBuffer buffer;
-    uint8_t storage[0x200];
+    MessageBuffer ostr;
+    uint8_t assertBuf[0x200];
 
-    hkErrStream_ctor((StringBuffer*)&buffer, storage, 0x200);
-    hkOstream_operator_shl_char_2((StringBuffer*)&buffer, str_Not_implemented);
+    hkErrStream_ctor((StringBuffer*)&ostr, assertBuf, 0x200);
+    hkOstream_operator_shl_char_2((StringBuffer*)&ostr, str_Not_implemented);
 
-    if (hkError_messageError(0x6c22654c, storage, str_Collide_Shape_hknpShape_cpp, 0x37))
+    if (hkError_messageError(0x6c22654c, assertBuf, str_Collide_Shape_hknpShape_cpp, 0x37))
         __debugbreak();
 
-    hkErrStream_dtor((StringBuffer*)&buffer);
+    hkErrStream_dtor((StringBuffer*)&ostr);
     return 0;
 }
 }   // namespace ns_hknpShape_getSupportVertices
@@ -311,16 +311,16 @@ void hkErrStream_dtor(StringBuffer*);
 
 int hknpShape_getNumberOfFaces()
 {
-    Object str;
-    Object2 buffer;
+    Object ostr;
+    Object2 assertBuf;
 
-    hkErrStream_ctor((StringBuffer*)&str, (void*)&buffer, 0x200);
-    hkOstream_operator_shl_char_2((StringBuffer*)&str, str_Not_implemented);
+    hkErrStream_ctor((StringBuffer*)&ostr, (void*)&assertBuf, 0x200);
+    hkOstream_operator_shl_char_2((StringBuffer*)&ostr, str_Not_implemented);
 
-    if (hkError_messageError(0x7205d788, (void*)&buffer, str_Collide_Shape_hknpShape_cpp, 0x47))
+    if (hkError_messageError(0x7205d788, (void*)&assertBuf, str_Collide_Shape_hknpShape_cpp, 0x47))
         __debugbreak();
 
-    hkErrStream_dtor((StringBuffer*)&str);
+    hkErrStream_dtor((StringBuffer*)&ostr);
     return 0;
 }
 }   // namespace ns_hknpShape_getNumberOfFaces
@@ -367,16 +367,16 @@ void hkErrStream_dtor(StringBuffer*);
 
 int hknpShape_getFaceVertices()
 {
-    MessageBuffer buffer;
-    uint8_t scratch[0x200];
+    MessageBuffer ostr;
+    uint8_t assertBuf[0x200];
 
-    hkErrStream_ctor((StringBuffer*)&buffer, scratch, 0x200);
-    hkOstream_operator_shl_char_2((StringBuffer*)&buffer, str_Not_implemented);
+    hkErrStream_ctor((StringBuffer*)&ostr, assertBuf, 0x200);
+    hkOstream_operator_shl_char_2((StringBuffer*)&ostr, str_Not_implemented);
 
-    if (hkError_messageError(0x480c7f47, scratch, str_Collide_Shape_hknpShape_cpp, 0x4d))
+    if (hkError_messageError(0x480c7f47, assertBuf, str_Collide_Shape_hknpShape_cpp, 0x4d))
         __debugbreak();
 
-    hkErrStream_dtor((StringBuffer*)&buffer);
+    hkErrStream_dtor((StringBuffer*)&ostr);
     return 0;
 }
 }   // namespace ns_hknpShape_getFaceVertices
@@ -426,13 +426,13 @@ struct Frame
 
 void hknpShape_getSignedDistances()
 {
-    Frame frame;
+    Frame ostr;
 
-    hkErrStream_ctor((StringBuffer*)&frame, frame.buffer, 0x200);
-    hkOstream_operator_shl_char_2((StringBuffer*)&frame, "Not implemented");
-    if (hkError_messageError(0x168b0b4f, frame.buffer, "Collide\\Shape\\hknpShape.cpp", 0x66))
+    hkErrStream_ctor((StringBuffer*)&ostr, ostr.buffer, 0x200);
+    hkOstream_operator_shl_char_2((StringBuffer*)&ostr, "Not implemented");
+    if (hkError_messageError(0x168b0b4f, ostr.buffer, "Collide\\Shape\\hknpShape.cpp", 0x66))
         __debugbreak();
-    hkErrStream_dtor((StringBuffer*)&frame);
+    hkErrStream_dtor((StringBuffer*)&ostr);
 }
 }   // namespace ns_hknpShape_getSignedDistances
 
@@ -461,16 +461,16 @@ void hkErrStream_dtor(hkErrStream* stream);
 // src: PC_PDB_2019 0x1414d9380
 hknpShapeKeyMask* hknpShape::createShapeKeyMask() const
 {
-    hkErrStream assertBuf;
-    char ostr[0x200];
+    hkErrStream ostr;
+    char assertBuf[0x200];
 
-    hkErrStream_ctor(&assertBuf, ostr, 0x200);
-    hkOstream_operator_shl_char_2(&assertBuf, str_Not_implemented);
+    hkErrStream_ctor(&ostr, assertBuf, 0x200);
+    hkOstream_operator_shl_char_2(&ostr, str_Not_implemented);
 
-    if (hkError_messageError(0xc26a7711, ostr, str_Collide_Shape_hknpShape_cpp, 0xcb))
+    if (hkError_messageError(0xc26a7711, assertBuf, str_Collide_Shape_hknpShape_cpp, 0xcb))
         __debugbreak();
 
-    hkErrStream_dtor(&assertBuf);
+    hkErrStream_dtor(&ostr);
     return nullptr;
 }
 }   // namespace ns_hknpShape_createShapeKeyMask
@@ -492,16 +492,16 @@ void hkErrStream_dtor(StringBuffer*);
 
 void hknpShape_castRayImpl()
 {
-    LocalStringBuffer message;
-    uint8_t buffer[0x200];
+    LocalStringBuffer ostr;
+    uint8_t assertBuf[0x200];
 
-    hkErrStream_ctor((StringBuffer*)&message, buffer, 0x200);
-    hkOstream_operator_shl_char_2((StringBuffer*)&message, str_Not_implemented);
+    hkErrStream_ctor((StringBuffer*)&ostr, assertBuf, 0x200);
+    hkOstream_operator_shl_char_2((StringBuffer*)&ostr, str_Not_implemented);
 
-    if (hkError_messageError(0x7ba2ada7, buffer, str_Collide_Shape_hknpShape_cpp, 0x9e))
+    if (hkError_messageError(0x7ba2ada7, assertBuf, str_Collide_Shape_hknpShape_cpp, 0x9e))
         __debugbreak();
 
-    hkErrStream_dtor((StringBuffer*)&message);
+    hkErrStream_dtor((StringBuffer*)&ostr);
 }
 }   // namespace ns_hknpShape_castRayImpl
 
@@ -566,16 +566,16 @@ void hkErrStream_dtor(StringBuffer*);
 
 void hknpShape_queryAabbImpl_hknpCollisionQueryCollector()
 {
-    uint8_t scratch[0x200];
-    LocalStringBuffer buffer;
+    uint8_t assertBuf[0x200];
+    LocalStringBuffer ostr;
 
-    hkErrStream_ctor((StringBuffer*)&buffer, scratch, 0x200);
-    hkOstream_operator_shl_char_2((StringBuffer*)&buffer, str_Not_implemented);
+    hkErrStream_ctor((StringBuffer*)&ostr, assertBuf, 0x200);
+    hkOstream_operator_shl_char_2((StringBuffer*)&ostr, str_Not_implemented);
 
-    if (hkError_messageError(0x249de87e, scratch, str_Collide_Shape_hknpShape_cpp, 0x96))
+    if (hkError_messageError(0x249de87e, assertBuf, str_Collide_Shape_hknpShape_cpp, 0x96))
         __debugbreak();
 
-    hkErrStream_dtor((StringBuffer*)&buffer);
+    hkErrStream_dtor((StringBuffer*)&ostr);
 }
 }   // namespace ns_hknpShape_queryAabbImpl_hknpCollisionQueryCollector
 
@@ -604,10 +604,10 @@ extern void hknpShapeUtil_buildAabbMassProperties(uint64_t, uint64_t, uint64_t, 
 void hknpShape_buildMassProperties(int64_t *self,uint64_t massConfig,uint64_t massPropertiesOut)
 {
   uint8_t buffer8 [8];
-  uint8_t buffer28 [32];
+  uint8_t aabb [32];
 
-  ((Callback3V)(*(uint64_t *)(*self + 0x30)))((uint64_t)(self), (uint64_t)(g_vectorfConstants_29_m128_f32_0), (uint64_t)(buffer28));
-  hknpShapeUtil_buildAabbMassProperties((uint64_t)(buffer8), (uint64_t)(massConfig), (uint64_t)(buffer28), (uint64_t)(massPropertiesOut));
+  ((Callback3V)(*(uint64_t *)(*self + 0x30)))((uint64_t)(self), (uint64_t)(g_vectorfConstants_29_m128_f32_0), (uint64_t)(aabb));
+  hknpShapeUtil_buildAabbMassProperties((uint64_t)(buffer8), (uint64_t)(massConfig), (uint64_t)(aabb), (uint64_t)(massPropertiesOut));
   return;
 }
 }   // namespace ns_hknpShape_buildMassProperties
@@ -819,15 +819,15 @@ struct hknpShape
 };
 
 
-Object* hknpShapeKeyIterator_256_ctor(Object* apArg1, void* apArg2, GetShapeKeysConfig* apArg3)
+Object* hknpShapeKeyIterator_256_ctor(Object* apArg1, void* shape, GetShapeKeysConfig* config)
 {
-    apArg1->m0 = (hknpShape*)apArg2;
+    apArg1->m0 = (hknpShape*)shape;
     Object3* sub;
     sub = (Object3*)&apArg1->m8;
-    sub->m0 = apArg3->m0;
-    sub->m8 = apArg3->m8;
+    sub->m0 = config->m0;
+    sub->m8 = config->m8;
     Object4* sub2 = (Object4*)&apArg1->m20;
-    sub->m10 = (&apArg3->m10)[0];
+    sub->m10 = (&config->m10)[0];
     (&sub2->m0)[0] = 0xffffffff;
     int result = apArg1->m0->getShapeKeys(sub2, 0x100, -1, sub);
     apArg1->m424 = 0;

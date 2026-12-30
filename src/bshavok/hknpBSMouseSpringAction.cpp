@@ -65,30 +65,30 @@ struct hknpBSMouseSpringAction
 extern __m128 g_vectorfConstants_34_m128_f32_0;
 extern unsigned char hknpBSMouseSpringAction_vftable[];
 
-hknpBSMouseSpringAction* hknpBSMouseSpringAction_ctor(hknpBSMouseSpringAction* apArg1, Cinfo* apArg2)
+hknpBSMouseSpringAction* hknpBSMouseSpringAction_ctor(hknpBSMouseSpringAction* apArg1, Cinfo* cInfo)
 {
-    int value = apArg2->m_bodyId;
+    int value = cInfo->m_bodyId;
     apArg1->m_memSizeAndRefCount = 0xffff0001;
     apArg1->m_userData = 0;
     apArg1->m_bodyId = value;
     apArg1->m0 = hknpBSMouseSpringAction_vftable;
-    __m128 value2 = apArg2->m10;
-    __m128 value3 = apArg2->m20;
-    __m128 value4 = apArg2->m30;
-    apArg1->m20 = apArg2->m0;
+    __m128 value2 = cInfo->m10;
+    __m128 value3 = cInfo->m20;
+    __m128 value4 = cInfo->m30;
+    apArg1->m20 = cInfo->m0;
     apArg1->m30 = value2;
     apArg1->m40 = value3;
     apArg1->m50 = value4;
-    apArg1->m60 = apArg2->m40;
-    apArg1->m70 = apArg2->m50;
-    apArg1->m80 = apArg2->m60;
-    apArg1->m90 = apArg2->m70;
-    apArg1->ma0 = apArg2->m80;
-    apArg1->m_maxRelativeForce = apArg2->m_maxRelativeForce;
-    apArg1->m_springElasticity = apArg2->m_springElasticity;
-    apArg1->m_springDamping = apArg2->m_springDamping;
-    apArg1->m_objectDamping = apArg2->m_objectDamping;
-    apArg1->m_collisionFlags = apArg2->m_collisionFlags;
+    apArg1->m60 = cInfo->m40;
+    apArg1->m70 = cInfo->m50;
+    apArg1->m80 = cInfo->m60;
+    apArg1->m90 = cInfo->m70;
+    apArg1->ma0 = cInfo->m80;
+    apArg1->m_maxRelativeForce = cInfo->m_maxRelativeForce;
+    apArg1->m_springElasticity = cInfo->m_springElasticity;
+    apArg1->m_springDamping = cInfo->m_springDamping;
+    apArg1->m_objectDamping = cInfo->m_objectDamping;
+    apArg1->m_collisionFlags = cInfo->m_collisionFlags;
     apArg1->mb0 = g_vectorfConstants_34_m128_f32_0;
     return apArg1;
 }
@@ -121,9 +121,9 @@ struct hknpBSMouseSpringAction
     void setWorldPosition(const __m128* value);
 };
 
-void hknpBSMouseSpringAction::setWorldPosition(const __m128* value)
+void hknpBSMouseSpringAction::setWorldPosition(const __m128* worldPosition)
 {
-    this->value = *value;
+    this->value = *worldPosition;
 }
 }   // namespace ns_hknpBSMouseSpringAction_setWorldPosition
 

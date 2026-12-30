@@ -37,7 +37,7 @@ struct NiPSysEmitterInitialRadiusCtlr
 	char pad08[0x60 - 8];
 };
 
-NiObject* NiPSysEmitterInitialRadiusCtlr_CreateClone(NiPSysEmitterInitialRadiusCtlr* self, NiCloningProcess& cloning)
+NiObject* NiPSysEmitterInitialRadiusCtlr_CreateClone(NiPSysEmitterInitialRadiusCtlr* self, NiCloningProcess& kCloning)
 {
 	ContextSave_NiPSysEmitterInitialRadiusCtlr_CreateClone save(0x3E);
 	if (MemoryManager_Instance_uiinitFence != 2)
@@ -50,7 +50,7 @@ NiObject* NiPSysEmitterInitialRadiusCtlr_CreateClone(NiPSysEmitterInitialRadiusC
 		clone->vtbl = &NiPSysEmitterInitialRadiusCtlr_vftable;
 	} else
 		clone = 0;
-	NiPSysModifierFloatCtlr_CopyMembers(self, clone, &cloning);
+	NiPSysModifierFloatCtlr_CopyMembers(self, clone, &kCloning);
 	save.Restore();
 	return (NiObject*)clone;
 }
@@ -194,9 +194,9 @@ struct NiPSysEmitterInitialRadiusCtlr
 };
 
 // Copies the inner object's value out.
-void NiPSysEmitterInitialRadiusCtlr::NiPSysEmitterInitialRadiusCtlr_GetTargetFloatValue(uint32_t* value) const
+void NiPSysEmitterInitialRadiusCtlr::NiPSysEmitterInitialRadiusCtlr_GetTargetFloatValue(uint32_t* fValue) const
 {
-    *value = inner->value;
+    *fValue = inner->value;
 }
 }   // namespace ns_NiPSysEmitterInitialRadiusCtlr_GetTargetFloatValue
 
@@ -237,9 +237,9 @@ struct NiPSysEmitterInitialRadiusCtlr {
     void NiPSysEmitterInitialRadiusCtlr_SetTargetFloatValue(float a_value);
 };
 
-void NiPSysEmitterInitialRadiusCtlr::NiPSysEmitterInitialRadiusCtlr_SetTargetFloatValue(float a_value)
+void NiPSysEmitterInitialRadiusCtlr::NiPSysEmitterInitialRadiusCtlr_SetTargetFloatValue(float fValue)
 {
-    inner->value = a_value;
+    inner->value = fValue;
 }
 }   // namespace ns_NiPSysEmitterInitialRadiusCtlr_SetTargetFloatValue
 

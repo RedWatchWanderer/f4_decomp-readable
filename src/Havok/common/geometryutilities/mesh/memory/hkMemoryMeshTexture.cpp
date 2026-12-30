@@ -235,9 +235,9 @@ struct hkMemoryMeshTexture
     char m_filterMode;
 };
 
-void hkMemoryMeshTexture_setHasMipMaps(hkMemoryMeshTexture* p, bool v)
+void hkMemoryMeshTexture_setHasMipMaps(hkMemoryMeshTexture* p, bool hasMipMaps)
 {
-    p->m_filterMode = v;
+    p->m_filterMode = hasMipMaps;
 }
 }   // namespace ns_hkMemoryMeshTexture_setHasMipMaps
 
@@ -255,9 +255,9 @@ struct hkMemoryMeshTexture
     char m_usageHint;
 };
 
-void hkMemoryMeshTexture_setFilterMode(hkMemoryMeshTexture* p, char v)
+void hkMemoryMeshTexture_setFilterMode(hkMemoryMeshTexture* p, char filterMode)
 {
-    p->m_usageHint = v;
+    p->m_usageHint = filterMode;
 }
 }   // namespace ns_hkMemoryMeshTexture_setFilterMode
 
@@ -286,9 +286,9 @@ struct hkMemoryMeshTexture
     char f;
 };
 
-void hkMemoryMeshTexture_setUsageHint(hkMemoryMeshTexture* p, char v)
+void hkMemoryMeshTexture_setUsageHint(hkMemoryMeshTexture* p, char hint)
 {
-    p->f = v;
+    p->f = hint;
 }
 }   // namespace ns_hkMemoryMeshTexture_setUsageHint
 
@@ -312,9 +312,9 @@ public:
     virtual void setTextureCoordChannel(int);
 };
 
-void hkMemoryMeshTexture::setTextureCoordChannel(int value)
+void hkMemoryMeshTexture::setTextureCoordChannel(int channelIndex)
 {
-    *reinterpret_cast<int*>(const_cast<char*>(reinterpret_cast<const char*>(this)) + 0x2c) = value;
+    *reinterpret_cast<int*>(const_cast<char*>(reinterpret_cast<const char*>(this)) + 0x2c) = channelIndex;
 }
 }   // namespace ns_hkMemoryMeshTexture_setTextureCoordChannel
 
@@ -532,10 +532,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkMemoryMeshTexture_Sampler_operator_new(unsigned long long value)
+void hkMemoryMeshTexture_Sampler_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkMemoryMeshTexture_Sampler_operator_new
 

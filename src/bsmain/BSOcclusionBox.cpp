@@ -49,11 +49,11 @@ inline void* AllocateOcclusionBox()
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(BSOcclusionBox), 16, true);
 }
 
-BSOcclusionBox* BSOcclusionBox::BSOcclusionBox_CreateClone(CloneContext& context) const
+BSOcclusionBox* BSOcclusionBox::BSOcclusionBox_CreateClone(CloneContext& arCloneData) const
 {
     void* memory = AllocateOcclusionBox();
     BSOcclusionBox* copy = memory ? BSOcclusionBox_ctor(memory) : 0;
-    BSOcclusionShape_CopyMembers(this, copy, context);
+    BSOcclusionShape_CopyMembers(this, copy, arCloneData);
     copy->kHalfExtents_x = kHalfExtents_x;
     copy->kHalfExtents_y = kHalfExtents_y;
     copy->kHalfExtents_z = kHalfExtents_z;
@@ -89,14 +89,14 @@ struct Arg1
 
 void BSOcclusionShape_CopyMembers();
 
-void BSOcclusionBox::CopyMembers(Arg1* apArg1)
+void BSOcclusionBox::CopyMembers(Arg1* pDest)
 {
 	BSOcclusionShape_CopyMembers();
-	apArg1->u60 = u60;
-	apArg1->u64 = u64;
+	pDest->u60 = u60;
+	pDest->u64 = u64;
 	unsigned int u682 = kHalfExtents_z;
-	apArg1->u68 = u682;
-	apArg1->u54 = 1;
+	pDest->u68 = u682;
+	pDest->u54 = 1;
 }
 }   // namespace ns_BSOcclusionBox_CopyMembers
 
@@ -125,12 +125,12 @@ struct BSOcclusionBox
 bool BSOcclusionBox_UpdateFrustumPlanes(BSOcclusionBox* self, void* argument);
 
 // Updates the object, then hands out copies of both value blocks; returns what the update returned.
-bool BSOcclusionBox::GetFrustumPlanes(void* argument, NiFrustumPlanes* first,
-                   NiFrustumPlanes* second)
+bool BSOcclusionBox::GetFrustumPlanes(void* aCamera, NiFrustumPlanes* akPlanes0,
+                   NiFrustumPlanes* akPlanes1)
 {
-    bool result = BSOcclusionBox_UpdateFrustumPlanes(this, argument);
-    *first = unk70;
-    *second = unke0;
+    bool result = BSOcclusionBox_UpdateFrustumPlanes(this, aCamera);
+    *akPlanes0 = unk70;
+    *akPlanes1 = unke0;
     return result;
 }
 }   // namespace ns_BSOcclusionBox_GetFrustumPlanes

@@ -1876,9 +1876,9 @@ public:
 };
 // src: PC_PDB_2019 0x140655d40
 void Sky::AddSkyStaticReference(BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> > ahRef) {
-    NiPointer<TESObjectREFR> reference;
-    BSPointerHandleManagerInterface<TESObjectREFR,HandleManager>::GetSmartPointer(ahRef,reference);
-    if(reference && reference->pBaseObject->cFormType==0x24) {
+    NiPointer<TESObjectREFR> spref;
+    BSPointerHandleManagerInterface<TESObjectREFR,HandleManager>::GetSmartPointer(ahRef,spref);
+    if(spref && spref->pBaseObject->cFormType==0x24) {
         const unsigned int index=SkyStaticRefDataA.Add(ahRef);
         const bool previous=(uiFlags>>22)&1;
         uiFlags&=~0x400000u;

@@ -386,12 +386,12 @@ class SegmentData : public HUDDataBase { public: unsigned alignStorage; unsigned
 class HUDActorValueMeterBase { protected: virtual bool ProcessHUDMessage(const HUDDataBase&); BSGFxObject display; };
 class HUDActionPointMeter : public HUDActorValueMeterBase { virtual bool ProcessHUDMessage(const HUDDataBase&); };
 // src: PC_PDB_2019 0x140a037a0
-bool HUDActionPointMeter::ProcessHUDMessage(const HUDDataBase& message) {
-    bool handled=HUDActorValueMeterBase::ProcessHUDMessage(message);
-    if(!handled && message.type==2) {
+bool HUDActionPointMeter::ProcessHUDMessage(const HUDDataBase& arHUDDataBase) {
+    bool handled=HUDActorValueMeterBase::ProcessHUDMessage(arHUDDataBase);
+    if(!handled && arHUDDataBase.type==2) {
         Scaleform::GFx::Value gfxsegmentArray;
         display.GetParentMovie().CreateArray(&gfxsegmentArray);
-        const SegmentData& segments=static_cast<const SegmentData&>(message);
+        const SegmentData& segments=static_cast<const SegmentData&>(arHUDDataBase);
         for(const float* i=segments.begin(), *end=segments.end();i!=end;++i) {
             Scaleform::GFx::Value gfxdata(*i);
             gfxsegmentArray.PushBack(gfxdata);

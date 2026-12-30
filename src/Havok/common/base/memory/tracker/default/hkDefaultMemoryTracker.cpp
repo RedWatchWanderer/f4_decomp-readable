@@ -498,14 +498,14 @@ struct Object
 extern void* hkDefaultMemoryTrackerAllocator_s_allocator;
 void hkMapBase_reserve_uint64(Object*, void*, int);
 
-void* hkMap_ctor_hkDefaultMemoryTrackerAllocator(Object* apArg1, int apArg2)
+void* hkMap_ctor_hkDefaultMemoryTrackerAllocator(Object* apArg1, int nelem)
 {
     apArg1->mc = 0xffffffff;
     apArg1->m0 = 0;
     apArg1->m8 = 0;
-    if (apArg2 != 0)
+    if (nelem != 0)
     {
-        hkMapBase_reserve_uint64(apArg1, hkDefaultMemoryTrackerAllocator_s_allocator, apArg2);
+        hkMapBase_reserve_uint64(apArg1, hkDefaultMemoryTrackerAllocator_s_allocator, nelem);
     }
     return apArg1;
 }
@@ -1094,17 +1094,17 @@ Object* hkCachedHashMap_isValid(void*, void*, void*);
 uint64_t hkCachedHashMap_getValue(void*, void*);
 void hkCachedHashMap_insert(void*, uint64_t, uint64_t);
 
-uint64_t hkCachedHashMap_getOrInsert_hkDefaultMemoryTrackerAllocator(void* apArg1, uint64_t apArg2, uint64_t apArg3)
+uint64_t hkCachedHashMap_getOrInsert_hkDefaultMemoryTrackerAllocator(void* apArg1, uint64_t key, uint64_t ifNotFound)
 {
     void* tmp;
-    void* result = hkCachedHashMap_findKey(apArg1, apArg2);
+    void* result = hkCachedHashMap_findKey(apArg1, key);
     Object* result2 = hkCachedHashMap_isValid(apArg1, &tmp, result);
     if (result2->m0 != 0)
     {
         return hkCachedHashMap_getValue(apArg1, result);
     }
-    hkCachedHashMap_insert(apArg1, apArg2, apArg3);
-    return apArg3;
+    hkCachedHashMap_insert(apArg1, key, ifNotFound);
+    return ifNotFound;
 }
 }   // namespace ns_hkCachedHashMap_getOrInsert_hkDefaultMemoryTrackerAllocator
 
@@ -1150,9 +1150,9 @@ protected:
 // src: reasoned name; sits with getIterator (0x141ac4480) and getNext (0x141ac44e0) of the same
 // hkStringMap instance, which forward to hkCachedHashMap in the same way.
 template <typename V, typename ALLOC>
-V hkStringMap<V, ALLOC>::getValue(Iterator it) const
+V hkStringMap<V, ALLOC>::getValue(Iterator i) const
 {
-    return (V)m_map.hkCachedHashMap_getValue(it);
+    return (V)m_map.hkCachedHashMap_getValue(i);
 }
 
 template const hkMemoryTracker::TypeDefinition*
@@ -1190,11 +1190,11 @@ namespace ns_hkCachedHashMap_hasKey {
 extern uint64_t hkCachedHashMap_findKey(uint64_t, uint64_t);
 extern void hkCachedHashMap_isValid(uint64_t, uint64_t, uint64_t);
 
-uint64_t hkCachedHashMap_hasKey(uint64_t argument1,uint64_t argument2,uint64_t argument3)
+uint64_t hkCachedHashMap_hasKey(uint64_t argument1,uint64_t argument2,uint64_t key)
 {
   uint64_t findKey;
 
-  findKey = hkCachedHashMap_findKey((uint64_t)(argument1), (uint64_t)(argument3));
+  findKey = hkCachedHashMap_findKey((uint64_t)(argument1), (uint64_t)(key));
   hkCachedHashMap_isValid((uint64_t)(argument1), (uint64_t)(argument2), (uint64_t)(findKey));
   return argument2;
 }
@@ -1250,7 +1250,7 @@ protected:
 
 // src: PC_PDB_2019 0x141ac4630
 template <class Operations, class Allocator>
-void hkCachedHashMap<Operations, Allocator>::insert(unsigned __int64 key, unsigned __int64 value)
+void hkCachedHashMap<Operations, Allocator>::insert(unsigned __int64 key, unsigned __int64 val)
 {
     unsigned __int64 hash = m_ops.hash(key);
     if (m_numElems + m_numElems > m_hashMod) {
@@ -1261,14 +1261,14 @@ void hkCachedHashMap<Operations, Allocator>::insert(unsigned __int64 key, unsign
         if (m_elem[i].hash == hash && m_ops.equal(key, m_elem[i].key)) {
             m_elem[i].hash = hash;
             m_elem[i].key = key;
-            m_elem[i].value = value;
+            m_elem[i].value = val;
             return;
         }
     }
     m_numElems += 1;
     m_elem[i].hash = hash;
     m_elem[i].key = key;
-    m_elem[i].value = value;
+    m_elem[i].value = val;
 }
 
 template void hkCachedHashMap<hkStringMapOperations, hkDefaultMemoryTrackerAllocator>::insert(unsigned __int64, unsigned __int64);
@@ -1401,9 +1401,9 @@ struct Object2
 };
 
 
-Object2* hkCachedHashMap_isValid(Object* apArg1, Object2* apArg2, int apArg3)
+Object2* hkCachedHashMap_isValid(Object* apArg1, Object2* apArg2, int it)
 {
-    apArg2->m0 = (apArg3 <= apArg1->mc);
+    apArg2->m0 = (it <= apArg1->mc);
     return apArg2;
 }
 }   // namespace ns_hkCachedHashMap_isValid
@@ -1518,10 +1518,10 @@ void* hkCachedHashMap_findKey(void*, void*, void*);
 Object* hkCachedHashMap_isValid(void*, void*, void*);
 void hkCachedHashMap_remove_Dummy(void*, void*);
 
-void* hkCachedHashMap_remove_uint64(void* apArg1, Object2* apArg2, void* apArg3)
+void* hkCachedHashMap_remove_uint64(void* apArg1, Object2* apArg2, void* key)
 {
     __int64 tmp;
-    void* result = hkCachedHashMap_findKey(apArg1, apArg3, apArg3);
+    void* result = hkCachedHashMap_findKey(apArg1, key, key);
     Object* result2 = hkCachedHashMap_isValid(apArg1, &tmp, result);
     if (result2->m0 != 0)
     {
@@ -1637,10 +1637,10 @@ void hkCachedHashMap_dtor(hkCachedHashMap* self);
 
 void hkStringMap_reset(void* object)
 {
-    hkCachedHashMap map;
-    hkCachedHashMap_ctor(&map, hkStringMapOperations());
-    hkCachedHashMap_swap(reinterpret_cast<hkCachedHashMap*>(object), &map);
-    hkCachedHashMap_dtor(&map);
+    hkCachedHashMap m_newMap;
+    hkCachedHashMap_ctor(&m_newMap, hkStringMapOperations());
+    hkCachedHashMap_swap(reinterpret_cast<hkCachedHashMap*>(object), &m_newMap);
+    hkCachedHashMap_dtor(&m_newMap);
 }
 }   // namespace ns_hkStringMap_reset
 

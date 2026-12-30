@@ -254,13 +254,13 @@ public:
 
 // src: PC_PDB_2019 0x1418b8ad0
 template <typename T, typename A>
-void hkArray<T, A>::pushBack(const T& t)
+void hkArray<T, A>::pushBack(const T& e)
 {
 	if (m_size == (m_capacityAndFlags & 0x3FFFFFFF))
 		hkArrayUtil::_reserveMore(hkContainerHeapAllocator_s_alloc, this, sizeof(T));
 	T* p = &m_data[m_size];
 	if (p)
-		*p = t;
+		*p = e;
 	++m_size;
 }
 

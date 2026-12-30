@@ -183,14 +183,14 @@ struct BGSOverridePackCollection {
   void InitComponent(TESForm *owner);
 };
 // src: RTTI BGSOverridePackCollection and the component initialization slot.
-void BGSOverridePackCollection::InitComponent(TESForm *owner) {
-  unsigned id;
-  linkList(lists[0], owner, id);
-  linkList(lists[1], owner, id);
-  linkList(lists[2], owner, id);
-  linkList(lists[3], owner, id);
-  linkList(lists[4], owner, id);
-  linkList(lists[5], owner, id);
+void BGSOverridePackCollection::InitComponent(TESForm *apOwner) {
+  unsigned uitempint;
+  linkList(lists[0], apOwner, uitempint);
+  linkList(lists[1], apOwner, uitempint);
+  linkList(lists[2], apOwner, uitempint);
+  linkList(lists[3], apOwner, uitempint);
+  linkList(lists[4], apOwner, uitempint);
+  linkList(lists[5], apOwner, uitempint);
   validateList(lists[0]);
   validateList(lists[1]);
   validateList(lists[2]);

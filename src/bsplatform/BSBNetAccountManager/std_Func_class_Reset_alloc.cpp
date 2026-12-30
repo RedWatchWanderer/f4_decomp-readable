@@ -35,10 +35,10 @@ inline void* operator new(size_t size)
 }
 
 // Stores a heap copy of a three-pointer closure in a callback wrapper.
-void std_Func_class_Reset_alloc_lambda_fb41d256(Callback* callback, Closure& closure)
+void std_Func_class_Reset_alloc_lambda_fb41d256(Callback* callback, Closure& _Val)
 {
     Implementation* object = std::allocator<Implementation>().allocate(1);
     object->vtable = &std_Func_impl_vftable_lambda_fb41d256;
-    object->closure = closure;
+    object->closure = _Val;
     callback->implementation = object;
 }

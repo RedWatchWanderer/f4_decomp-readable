@@ -30,9 +30,9 @@ namespace ns_GameScript_mem_ImageSpaceModifier_ApplyCrossFade {
 void ImageSpaceModifierInstanceForm_TriggerCrossFade(void* a_target, float a_value);
 
 // A callback whose first two arguments are not used: passes the third and the float fourth on to ImageSpaceModifierInstanceForm_TriggerCrossFade.
-void GameScript_mem_ImageSpaceModifier_ApplyCrossFade(void* a_context, void* a_source, void* a_target, float a_value)
+void GameScript_mem_ImageSpaceModifier_ApplyCrossFade(void* apVM, void* auiStackID, void* apSelf, float arg1)
 {
-	ImageSpaceModifierInstanceForm_TriggerCrossFade(a_target, a_value);
+	ImageSpaceModifierInstanceForm_TriggerCrossFade(apSelf, arg1);
 }
 }   // namespace ns_GameScript_mem_ImageSpaceModifier_ApplyCrossFade
 
@@ -41,10 +41,10 @@ namespace ns_GameScript_mem_ImageSpaceModifier_PopTo {
 uint64_t ImageSpaceModifierInstanceForm_Stop_TESImageSpaceModifier(uint64_t);
 uint64_t ImageSpaceModifierInstanceForm_Trigger(uint64_t, float, uint32_t);
 
-uint64_t GameScript_mem_ImageSpaceModifier_PopTo(uint64_t apVM, uint64_t auiStackID, uint64_t apSelf, uint64_t arg4, float arg5)
+uint64_t GameScript_mem_ImageSpaceModifier_PopTo(uint64_t apVM, uint64_t auiStackID, uint64_t apSelf, uint64_t arg1, float arg2)
 {
     ImageSpaceModifierInstanceForm_Stop_TESImageSpaceModifier(apSelf);
-    return ImageSpaceModifierInstanceForm_Trigger(arg4, arg5, 0);
+    return ImageSpaceModifierInstanceForm_Trigger(arg1, arg2, 0);
 }
 }   // namespace ns_GameScript_mem_ImageSpaceModifier_PopTo
 
@@ -65,9 +65,9 @@ struct Holder {
 };
 
 // Reports entry 93 as "ImageSpaceModifier".  src: STRING "ImageSpaceModifier"
-void GameScript_BindTESImageSpaceModifierTypeToScript(Holder* holder)
+void GameScript_BindTESImageSpaceModifierTypeToScript(Holder* apVM)
 {
-    holder->sink->Report(93, "ImageSpaceModifier");
+    apVM->sink->Report(93, "ImageSpaceModifier");
 }
 }   // namespace ns_GameScript_BindTESImageSpaceModifierTypeToScript
 
@@ -221,27 +221,27 @@ struct PopToNative : NativeFunctionBase {
   PopCallback callback;
 };
 
-void GameScript_BindTESImageSpaceModifierToScript(PapyrusVM **machine) {
+void GameScript_BindTESImageSpaceModifierToScript(PapyrusVM **apVM) {
   using namespace BSScript;
   const char *object = "ImageSpaceModifier";
   typedef NativeFunction1<TESImageSpaceModifier, void, float> Apply;
   typedef NativeFunction0<TESImageSpaceModifier, void> Remove;
   typedef NativeFunction1<StaticFunctionTag, void, float> StaticFade;
   MemoryContext registration(NativeRegistration);
-  (*machine)->methods->bindNativeMethod(
-      *machine, new Apply("Apply", object, GameScript_mem_ImageSpaceModifier_Apply, BSScript_NativeFunction1_TESImageSpaceModifier_void_float_vftable));
-  (*machine)->methods->bindNativeMethod(
-      *machine,
+  (*apVM)->methods->bindNativeMethod(
+      *apVM, new Apply("Apply", object, GameScript_mem_ImageSpaceModifier_Apply, BSScript_NativeFunction1_TESImageSpaceModifier_void_float_vftable));
+  (*apVM)->methods->bindNativeMethod(
+      *apVM,
       new Apply("ApplyCrossFade", object, GameScript_mem_ImageSpaceModifier_ApplyCrossFade, BSScript_NativeFunction1_TESImageSpaceModifier_void_float_vftable));
   void *memory = NativeFunctionBase::operator new(sizeof(PopToNative));
   NativeFunctionBase *pop =
-      memory ? BSScript_NativeFunction2_ctor_TESImageSpaceModifier(memory, "PopTo", object, GameScript_mem_ImageSpaceModifier_PopTo, machine)
+      memory ? BSScript_NativeFunction2_ctor_TESImageSpaceModifier(memory, "PopTo", object, GameScript_mem_ImageSpaceModifier_PopTo, apVM)
              : 0;
-  (*machine)->methods->bindNativeMethod(*machine, pop);
-  (*machine)->methods->bindNativeMethod(
-      *machine, new Remove("Remove", object, GameScript_mem_ImageSpaceModifier_Remove, BSScript_NativeFunction0_TESImageSpaceModifier_void_vftable));
-  (*machine)->methods->bindNativeMethod(
-      *machine, new StaticFade("RemoveCrossFade", object, GameScript_BindTESImageSpaceModifierToScript_st_ImageSpaceModifier_RemoveCrossFade_ImageSpaceModifie,
+  (*apVM)->methods->bindNativeMethod(*apVM, pop);
+  (*apVM)->methods->bindNativeMethod(
+      *apVM, new Remove("Remove", object, GameScript_mem_ImageSpaceModifier_Remove, BSScript_NativeFunction0_TESImageSpaceModifier_void_vftable));
+  (*apVM)->methods->bindNativeMethod(
+      *apVM, new StaticFade("RemoveCrossFade", object, GameScript_BindTESImageSpaceModifierToScript_st_ImageSpaceModifier_RemoveCrossFade_ImageSpaceModifie,
                                BSScript_NativeFunction1_BSScript_StaticFunctionTag_void_float_vftable, true));
   registration.restore();
 }
@@ -290,10 +290,10 @@ struct NativeFunction
 	void* pCallback;
 };
 
-NativeFunction* BSScript_NativeFunction0_TESImageSpaceModifier_void_ctor(NativeFunction* apThis, const char* apName, const char* apObject, void* apCallback)
+NativeFunction* BSScript_NativeFunction0_TESImageSpaceModifier_void_ctor(NativeFunction* apThis, const char* asName, const char* asObjName, void* apStub)
 {
-	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(apThis, apName, apObject, false, 0);
-	apThis->pCallback = apCallback;
+	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(apThis, asName, asObjName, false, 0);
+	apThis->pCallback = apStub;
 	apThis->vptr = BSScript_NativeFunction0_TESImageSpaceModifier_void_vftable;
 	{
 		ContextScope kScope(0x12);
@@ -339,10 +339,10 @@ struct NativeFunction
 	void* pCallback;
 };
 
-NativeFunction* BSScript_NativeFunction1_TESImageSpaceModifier_void_float_ctor(NativeFunction* apThis, const char* apName, const char* apObject, void* apCallback)
+NativeFunction* BSScript_NativeFunction1_TESImageSpaceModifier_void_float_ctor(NativeFunction* apThis, const char* asName, const char* asObjName, void* apStub)
 {
-	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(apThis, apName, apObject, false, 1);
-	apThis->pCallback = apCallback;
+	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(apThis, asName, asObjName, false, 1);
+	apThis->pCallback = apStub;
 	apThis->vptr = BSScript_NativeFunction1_TESImageSpaceModifier_void_float_vftable;
 	{
 		ContextScope kScope(0x12);
@@ -496,16 +496,16 @@ typedef void (*ItemCallback)(void* context, uint32_t argument, Item* item);
 
 Item* BSScript_TypeTraits_TESImageSpaceModifier_ExtractFromVariable(ItemSource* source, void* context);
 
-bool BSScript_NativeFunction0_StubHandler_CallStub_TESImageSpaceModifier(ItemSource* source, ItemCallback callback, void* context, uint32_t argument, Variable* result)
+bool BSScript_NativeFunction0_StubHandler_CallStub_TESImageSpaceModifier(ItemSource* arSelf, ItemCallback apStub, void* apVM, uint32_t auiStackID, Variable* arRetValue)
 {
     bool found = true;
-    Item* item = BSScript_TypeTraits_TESImageSpaceModifier_ExtractFromVariable(source, context);
+    Item* item = BSScript_TypeTraits_TESImageSpaceModifier_ExtractFromVariable(arSelf, apVM);
     if (item)
-        callback(context, argument, item);
+        apStub(apVM, auiStackID, item);
     else
         found = false;
     Variable empty(EmptyVariable());
-    empty.Swap(*result);
+    empty.Swap(*arRetValue);
     return found;
 }
 }   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESImageSpaceModifier
@@ -583,17 +583,17 @@ typedef void (*ItemCallback)(void* context, uint32_t argument, Item* item, float
 
 Item* BSScript_TypeTraits_TESImageSpaceModifier_ExtractFromVariable(ItemSource* source, void* context);
 
-bool BSScript_NativeFunction1_StubHandler_CallStub_TESImageSpaceModifier(ItemSource* source, ItemCallback callback, float extra, void* context, uint32_t argument,
-                   Variable* result)
+bool BSScript_NativeFunction1_StubHandler_CallStub_TESImageSpaceModifier(ItemSource* arSelf, ItemCallback apStub, float p1, void* apVM, uint32_t auiStackID,
+                   Variable* arRetValue)
 {
     bool found = true;
-    Item* item = BSScript_TypeTraits_TESImageSpaceModifier_ExtractFromVariable(source, context);
+    Item* item = BSScript_TypeTraits_TESImageSpaceModifier_ExtractFromVariable(arSelf, apVM);
     if (item)
-        callback(context, argument, item, extra);
+        apStub(apVM, auiStackID, item, p1);
     else
         found = false;
     Variable empty(EmptyVariable());
-    empty.Swap(*result);
+    empty.Swap(*arRetValue);
     return found;
 }
 }   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_TESImageSpaceModifier
@@ -672,17 +672,17 @@ typedef void (*ItemCallback)(void* context, uint32_t argument, Item* item, void*
 
 Item* BSScript_TypeTraits_TESImageSpaceModifier_ExtractFromVariable(ItemSource* source, void* context);
 
-bool BSScript_NativeFunction2_StubHandler_CallStub_TESImageSpaceModifier(ItemSource* source, ItemCallback callback, void* extra, float secondExtra, void* context, uint32_t argument,
-                   Variable* result)
+bool BSScript_NativeFunction2_StubHandler_CallStub_TESImageSpaceModifier(ItemSource* arSelf, ItemCallback apStub, void* p1, float p2, void* apVM, uint32_t auiStackID,
+                   Variable* arRetValue)
 {
     bool found = true;
-    Item* item = BSScript_TypeTraits_TESImageSpaceModifier_ExtractFromVariable(source, context);
+    Item* item = BSScript_TypeTraits_TESImageSpaceModifier_ExtractFromVariable(arSelf, apVM);
     if (item)
-        callback(context, argument, item, extra, secondExtra);
+        apStub(apVM, auiStackID, item, p1, p2);
     else
         found = false;
     Variable empty(EmptyVariable());
-    empty.Swap(*result);
+    empty.Swap(*arRetValue);
     return found;
 }
 }   // namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_TESImageSpaceModifier
@@ -729,10 +729,10 @@ void* BSScript_Stack_GetStackFrameVariable(void* stack, BSScriptStackFrame* fram
 void* BSScript_TypeTraits_TESImageSpaceModifier_ExtractFromVariable(void* variable, void* out);
 
 // src: reasoned name: fetch native-call argument <index> from the papyrus stack frame and unpack it (null past the end)
-void* UnpackStackFrameArgument(BSScriptStackFrame* frame, uint32_t index, uint32_t pageHint, void* out)
+void* UnpackStackFrameArgument(BSScriptStackFrame* akFrame, uint32_t auiIndex, uint32_t auiPageHint, void* arVM)
 {
-    if (index < frame->size) {
-        return BSScript_TypeTraits_TESImageSpaceModifier_ExtractFromVariable(BSScript_Stack_GetStackFrameVariable(frame->parent, frame, index, pageHint), out);
+    if (auiIndex < akFrame->size) {
+        return BSScript_TypeTraits_TESImageSpaceModifier_ExtractFromVariable(BSScript_Stack_GetStackFrameVariable(akFrame->parent, akFrame, auiIndex, auiPageHint), arVM);
     }
     return nullptr;
 }
@@ -858,11 +858,11 @@ namespace BSScript {
 
 // Calls the native function; it takes no arguments from the caller's stack frame.  src: modding community
 template <class Base, class R>
-bool NativeFunction0<Base, R>::MarshallAndDispatch(Variable& baseValue, IVirtualMachine& vm, uint32_t stackID,
-                                                   Variable& result, const StackFrame& frame) const
+bool NativeFunction0<Base, R>::MarshallAndDispatch(Variable& arSelf, IVirtualMachine& arVM, uint32_t auiStackID,
+                                                   Variable& arRetVal, const StackFrame& arStackFrame) const
 {
-    BSScript_Stack_GetPageForFrame(frame.parent, &frame);
-    return BSScript_NativeFunction0_StubHandler_CallStub_TESImageSpaceModifier(baseValue, callback, vm, stackID, result);
+    BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
+    return BSScript_NativeFunction0_StubHandler_CallStub_TESImageSpaceModifier(arSelf, callback, arVM, auiStackID, arRetVal);
 }
 
 template bool NativeFunction0<TESImageSpaceModifier, void>::MarshallAndDispatch(
@@ -944,12 +944,12 @@ namespace BSScript {
 
 // Reads the arguments from the caller's stack frame and calls the native function with them.  src: modding community
 template <class Base, class R, class A1>
-bool NativeFunction1<Base, R, A1>::MarshallAndDispatch(Variable& baseValue, IVirtualMachine& vm, uint32_t stackID,
-                                                       Variable& result, const StackFrame& frame) const
+bool NativeFunction1<Base, R, A1>::MarshallAndDispatch(Variable& arSelf, IVirtualMachine& arVM, uint32_t auiStackID,
+                                                       Variable& arRetVal, const StackFrame& arStackFrame) const
 {
-    uint32_t page = BSScript_Stack_GetPageForFrame(frame.parent, &frame);
-    A1 arg1 = 0 < frame.size ? UnpackFloat(BSScript_Stack_GetStackFrameVariable(frame.parent, &frame, 0, page)) : A1();
-    return BSScript_NativeFunction1_StubHandler_CallStub_TESImageSpaceModifier(baseValue, callback, arg1, vm, stackID, result);
+    uint32_t page = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
+    A1 arg1 = 0 < arStackFrame.size ? UnpackFloat(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 0, page)) : A1();
+    return BSScript_NativeFunction1_StubHandler_CallStub_TESImageSpaceModifier(arSelf, callback, arg1, arVM, auiStackID, arRetVal);
 }
 
 template bool NativeFunction1<TESImageSpaceModifier, void, float>::MarshallAndDispatch(
@@ -1023,16 +1023,16 @@ public:
 
 // src: RTTI
 bool BSScript::NativeFunction2<TESImageSpaceModifier, void, TESImageSpaceModifier*, float>::MarshallAndDispatch(
-    BSScript::Variable& baseValue,
-    BSScript::IVirtualMachine& vm,
-    uint32_t stackID,
-    BSScript::Variable& result,
-    const BSScript::StackFrame& frame) const
+    BSScript::Variable& arSelf,
+    BSScript::IVirtualMachine& arVM,
+    uint32_t auiStackID,
+    BSScript::Variable& arRetVal,
+    const BSScript::StackFrame& arStackFrame) const
 {
-    uint32_t page = BSScript_Stack_GetPageForFrame(frame.parent, &frame);
-    TESImageSpaceModifier* arg1 = 0 < frame.size ? BSScript_TypeTraits_TESImageSpaceModifier_ExtractFromVariable(BSScript_Stack_GetStackFrameVariable(frame.parent, &frame, 0, page), vm) : nullptr;
-    float arg2 = 1 < frame.size ? UnpackFloat(BSScript_Stack_GetStackFrameVariable(frame.parent, &frame, 1, page)) : 0.0f;
-    return BSScript_NativeFunction2_StubHandler_CallStub_TESImageSpaceModifier(baseValue, callback, arg1, arg2, vm, stackID, result);
+    uint32_t page = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
+    TESImageSpaceModifier* arg1 = 0 < arStackFrame.size ? BSScript_TypeTraits_TESImageSpaceModifier_ExtractFromVariable(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 0, page), arVM) : nullptr;
+    float arg2 = 1 < arStackFrame.size ? UnpackFloat(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 1, page)) : 0.0f;
+    return BSScript_NativeFunction2_StubHandler_CallStub_TESImageSpaceModifier(arSelf, callback, arg1, arg2, arVM, auiStackID, arRetVal);
 }
 }   // namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_TESImageSpaceModifier
 
@@ -1079,11 +1079,11 @@ extern "C" Mgr* BSScript_Object_pHandlePolicy;
 
 // Checks whether the entry passes slot validation via the manager callback.
 // src: reasoned name
-bool __fastcall CheckSlot(void* obj) {
-    bool ok = (BSScript_TypeInfo_GetRawType(obj) == 1);
+bool __fastcall CheckSlot(void* akVar) {
+    bool ok = (BSScript_TypeInfo_GetRawType(akVar) == 1);
     const bool& cond = ok;
     if (cond) {
-        void* sub = *BSScript_Variable_AsObjectReference(obj);
+        void* sub = *BSScript_Variable_AsObjectReference(akVar);
         if (sub && BSScript_Object_pHandlePolicy->Check(0x5d, BSScript_Object_GetHandle(sub))) {
             return true;
         }

@@ -103,13 +103,13 @@ struct Cls {
     float unk08;
 };
 
-extern "C" float GamePlayFormulas_GetExperienceReward(int a, int b, float c)
+extern "C" float GamePlayFormulas_GetExperienceReward(int aeActivity, int aeDifficulty, float afXPBase)
 {
     float xmm7 = 0.0f;
-    float xmm8 = c;
+    float xmm8 = afXPBase;
     if (xmm8 < xmm7) {
         Cls* p = *reinterpret_cast<Cls**>(
-            lambda_1472f570_operator_call_helper + static_cast<int64_t>(a) * 8 + 0x372d270);
+            lambda_1472f570_operator_call_helper + static_cast<int64_t>(aeActivity) * 8 + 0x372d270);
         if (p != nullptr) {
             xmm8 = p->unk08;
         }
@@ -120,13 +120,13 @@ extern "C" float GamePlayFormulas_GetExperienceReward(int a, int b, float c)
     void* instance2 = BSTSingletonImplicit_ActorValue_QInstance();
     if (rbx == *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(instance2) + 0xd8)) {
         Cls* p = *reinterpret_cast<Cls**>(
-            lambda_1472f570_operator_call_helper + static_cast<int64_t>(b) * 8 + 0x3729f50);
+            lambda_1472f570_operator_call_helper + static_cast<int64_t>(aeDifficulty) * 8 + 0x3729f50);
         xmm6 = p->unk08;
     } else {
         void* instance3 = BSTSingletonImplicit_ActorValue_QInstance();
         if (rbx == *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(instance3) + 0xd0)) {
             Cls* p = *reinterpret_cast<Cls**>(
-                lambda_1472f570_operator_call_helper + static_cast<int64_t>(b) * 8 + 0x3729f88);
+                lambda_1472f570_operator_call_helper + static_cast<int64_t>(aeDifficulty) * 8 + 0x3729f88);
             xmm6 = p->unk08;
         }
     }
@@ -150,11 +150,11 @@ extern "C" Item8* pDiffMultEffectMagnitude[];
 extern "C" Item8* pDiffMultEffectDuration[];
 
 // src: PC_PDB_2019 0x140664d40
-void target(int32_t idx, bool inv, float* out1, float* out2) {
+void target(int32_t aDifficulty, bool aHostile, float* arfMagnitudeMult, float* arfDurationMult) {
     float one = real_3f800000;
-    float val82 = pDiffMultEffectMagnitude[idx]->val8;
-    *out1 = (inv && val82 != 0.0f) ? (one / val82) : val82;
-    float val83 = pDiffMultEffectDuration[idx]->val8;
-    *out2 = (inv && val83 != 0.0f) ? (one / val83) : val83;
+    float val82 = pDiffMultEffectMagnitude[aDifficulty]->val8;
+    *arfMagnitudeMult = (aHostile && val82 != 0.0f) ? (one / val82) : val82;
+    float val83 = pDiffMultEffectDuration[aDifficulty]->val8;
+    *arfDurationMult = (aHostile && val83 != 0.0f) ? (one / val83) : val83;
 }
 }   // namespace ns_GamePlayFormulas_GetDifficultyEffectMultipliers

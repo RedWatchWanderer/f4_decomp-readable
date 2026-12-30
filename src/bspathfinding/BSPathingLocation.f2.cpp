@@ -41,9 +41,9 @@ struct BSPathingLocation {
     const BSPathingCell* spCell;
     unsigned short usTriangle;
 };
-bool BSPathingLocation_GetNavMeshZRange(const BSPathingLocation& location, float* heights) {
-    heights[0] = location.Location.z;
-    heights[1] = location.Location.z;
+bool BSPathingLocation_GetNavMeshZRange(const BSPathingLocation& location, float* arOutTriangleRange) {
+    arOutTriangleRange[0] = location.Location.z;
+    arOutTriangleRange[1] = location.Location.z;
     if (!location.pNavMesh || !location.pNavMesh->mesh)
         return false;
     const BSNavmesh* mesh = location.pNavMesh->mesh;
@@ -53,7 +53,7 @@ bool BSPathingLocation_GetNavMeshZRange(const BSPathingLocation& location, float
         return false;
 
     const float height = triangle->height > BSNavmeshTriangle_fMinHeightS ? triangle->height : BSNavmeshTriangle_fMinHeightS;
-    heights[1] = height < FLT_MAX ? location.Location.z + height : FLT_MAX;
+    arOutTriangleRange[1] = height < FLT_MAX ? location.Location.z + height : FLT_MAX;
     const NiPoint3 a = mesh->vertices[triangle->vertices[0]];
     const NiPoint3 b = mesh->vertices[triangle->vertices[1]];
     const NiPoint3 c = mesh->vertices[triangle->vertices[2]];
@@ -78,8 +78,8 @@ bool BSPathingLocation_GetNavMeshZRange(const BSPathingLocation& location, float
         float wc = (ax * by - ay * bx) / area;
         wc = clampWeight(wc);
 
-        heights[0] = (a.z * wa + b.z * wb + c.z * wc) / (wa + wb + wc);
-        heights[1] = height < FLT_MAX ? heights[0] + height : FLT_MAX;
+        arOutTriangleRange[0] = (a.z * wa + b.z * wb + c.z * wc) / (wa + wb + wc);
+        arOutTriangleRange[1] = height < FLT_MAX ? arOutTriangleRange[0] + height : FLT_MAX;
         return true;
     }
     return false;

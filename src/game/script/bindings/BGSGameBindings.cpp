@@ -40,10 +40,10 @@ namespace ns_BGSGameBindings_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSGameBindings_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
+bool BGSGameBindings_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_BGSGameBindings_lambda_3917b636_operator_call
@@ -55,10 +55,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSGameBindings_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool BGSGameBindings_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -122,10 +122,10 @@ struct StateOwner {
 // BGSGameBindings_lambda_8070c6ed_operator_call: 43 bytes.
 // If a flag is supplied, ask the probe to evaluate it and fold the
 // answer into the owner's flag byte. Always succeeds.
-int BGSGameBindings_lambda_8070c6ed_operator_call(StateOwner* self, void* unused, StateFlag* flag)
+int BGSGameBindings_lambda_8070c6ed_operator_call(StateOwner* self, void* unused, StateFlag* apSetting)
 {
-    if (flag)
-        self->flags->value &= self->probe->evaluate(flag);
+    if (apSetting)
+        self->flags->value &= self->probe->evaluate(apSetting);
     return true;
 }
 }   // namespace ns_BGSGameBindings_lambda_8070c6ed_operator_call
@@ -630,21 +630,21 @@ extern char BSScript_Internal_CachedErrorMessageImpl_char_vftable_2;
 
 // Papyrus native: formats an achievement message, posts it as a script error and awards the achievement
 // when the game's mod check passes.
-void GameScript_st_Game_AddAchievement(VirtualMachine* virtualMachine, unsigned int stackId, void* self, int achievementID)
+void GameScript_st_Game_AddAchievement(VirtualMachine* apVM, unsigned int auiStackID, void* self, int arg1)
 {
-    char message[0x400];
-    BSsprintf_char_uint64(message, 0x400, "*Achievement %d awarded - a winnar is you!*", achievementID);
+    char sbuffer[0x400];
+    BSsprintf_char_uint64(sbuffer, 0x400, "*Achievement %d awarded - a winnar is you!*", arg1);
     CachedErrorMessageImpl errorMessage;
     BSScript_ICachedErrorMessage_ctor(&errorMessage);
     errorMessage.vtable = &BSScript_Internal_CachedErrorMessageImpl_char_vftable_2;
-    errorMessage.message = message;
+    errorMessage.message = sbuffer;
     BSFixedString_ctor(&errorMessage.name);
-    virtualMachine->LogError(&errorMessage, 0);
+    apVM->LogError(&errorMessage, 0);
     BSFixedString_dtor(&errorMessage.name);
     BSScript_ICachedErrorMessage_dtor(&errorMessage);
     if (!TESDataHandler_CheckModsLoaded(BSTSingletonSDMBase_pinstanceS_TESDataHandler, true)) {
         BSAwardsSystemUtility* awards = BSAwardsSystemUtility_QInstance();
-        awards->AwardAchievement(achievementID);
+        awards->AwardAchievement(arg1);
     }
 }
 }   // namespace ns_GameScript_st_Game_AddAchievement
@@ -695,13 +695,13 @@ void PlayerCharacter_SetPerkCount(PlayerCharacter* apPlayer, uint8_t aucPerkPoin
 namespace GameScript {
 
 // src: STRING "AddPerkPoints" (native function of the script class Game)
-void st_Game_AddPerkPoints(BSScript::IVirtualMachine*, unsigned int, void*, int aiPoints)
+void st_Game_AddPerkPoints(BSScript::IVirtualMachine*, unsigned int, void*, int arg1)
 {
     const int iMaxPerkPoints = 255;
     const int iPerkPoints = pPlayer->ucPerkPoints;
-    if (iPerkPoints < iMaxPerkPoints && aiPoints > 0)
+    if (iPerkPoints < iMaxPerkPoints && arg1 > 0)
     {
-        const int iNewPoints = iPerkPoints + aiPoints;
+        const int iNewPoints = iPerkPoints + arg1;
         PlayerCharacter_SetPerkCount(pPlayer, iNewPoints > iMaxPerkPoints ? static_cast<uint8_t>(iMaxPerkPoints) : static_cast<uint8_t>(iNewPoints));
     }
 }
@@ -790,17 +790,17 @@ void BSFixedString_dtor(void*);
 void BSScript_ICachedErrorMessage_ctor(void*, int, void*, void*);
 void BSScript_ICachedErrorMessage_dtor(void*);
 
-void GameScript_st_Game_Error(Object* apArg1, int apArg2, void* apArg3, void* apArg4)
+void GameScript_st_Game_Error(Object* apArg1, int auiStackID, void* apArg3, void* arg1)
 {
     StackObj20 tmp;
     void* tmp2;
     unsigned char tmp3[16];
-    tmp2 = apArg4;
-    BSScript_ICachedErrorMessage_ctor(&tmp, apArg2, apArg3, apArg4);
+    tmp2 = arg1;
+    BSScript_ICachedErrorMessage_ctor(&tmp, auiStackID, apArg3, arg1);
     tmp.m0 = BSScript_Internal_CachedErrorMessageImpl_lambda_5d7495b6_vftable;
     tmp.m8 = &tmp2;
     BSFixedString_ctor(tmp3);
-    apArg1->unk1e0(&tmp, apArg2, 2);
+    apArg1->unk1e0(&tmp, auiStackID, 2);
     BSFixedString_dtor(tmp3);
     BSScript_ICachedErrorMessage_dtor(&tmp);
 }
@@ -820,9 +820,9 @@ void ShowFaderMenu(bool abFadingOut, bool abBlackFade, float afFadeDuration, boo
 namespace GameScript {
 
 // src: STRING "FadeOutGame" (native function of the script class Game)
-void st_Game_FadeOutGame(BSScript::IVirtualMachine*, unsigned int, void*, bool abFadingOut, bool abBlackFade, float afSecsBeforeFade, float afFadeDuration, bool abStayFaded)
+void st_Game_FadeOutGame(BSScript::IVirtualMachine*, unsigned int, void*, bool arg1, bool arg2, float arg3, float arg4, bool arg5)
 {
-    SendUIMessage::ShowFaderMenu(abFadingOut, abBlackFade, afFadeDuration, abStayFaded, afSecsBeforeFade, 0, true, 0);
+    SendUIMessage::ShowFaderMenu(arg1, arg2, arg4, arg5, arg3, 0, true, 0);
 }
 
 }
@@ -933,7 +933,7 @@ extern void* pPlayer_2;
 void* TESObjectREFR_GetHandle(void* obj, void** arg) throw();
 void PlayerCharacter_QueueFastTravel(void* a, void* b, int c);
 
-void GameScript_st_Game_FastTravel(BSScript::Logger* vm, uint32_t stackId, uint32_t unused, void* obj)
+void GameScript_st_Game_FastTravel(BSScript::Logger* apVM, uint32_t auiStackID, uint32_t unused, void* obj)
 {
     if (obj)
     {
@@ -943,7 +943,7 @@ void GameScript_st_Game_FastTravel(BSScript::Logger* vm, uint32_t stackId, uint3
         return;
     }
     BSScript::Internal::CachedErrorMessageImpl<const char*> msg("Cannot fast-travel to a None object's location");
-    vm->Log(&msg, stackId, 2);
+    apVM->Log(&msg, auiStackID, 2);
     BSFixedString_dtor(&msg.text);
     BSScript_ICachedErrorMessage_dtor(&msg);
 }
@@ -1054,13 +1054,13 @@ struct FormCollector {
 };
 
 // Collects forms that qualify; always continues.
-uint32_t FormCollector::BGSGameBindings_lambda_81d0e461_operator_call(TESForm* form) {
-    if (form && form->IsCollectible()) {
+uint32_t FormCollector::BGSGameBindings_lambda_81d0e461_operator_call(TESForm* apForm) {
+    if (apForm && apForm->IsCollectible()) {
         FormCollection* target = collection;
         uint32_t index = target->base.AddUninitialized(BSTArrayAllocatorFunctor<BSScrapArrayAllocator>(&target->allocator), target->allocator.capacity, sizeof(TESForm*));
         TESForm** slot = static_cast<TESForm**>(target->allocator.data) + index;
         if (slot) {
-            *slot = form;
+            *slot = apForm;
         }
     }
     return 1;
@@ -1395,9 +1395,9 @@ struct PlayerCharacter {
 extern PlayerCharacter* pPlayer_2;
 
 // src: PC_PDB_2019 0x1413c0dc0
-void GameScript_st_Game_ShowFirstPersonGeometry(void* vm, unsigned int stackId, void* formal, bool show) {
+void GameScript_st_Game_ShowFirstPersonGeometry(void* apVM, unsigned int auiStackID, void* formal, bool arg1) {
   PlayerCharacter* player = pPlayer_2;
-  if (show) {
+  if (arg1) {
     player->currentProcess->Set3DUpdateFlag(RESET_3D_MODEL);
   } else {
     BipedAnim** ref = player->GetBipedAnim(true);
@@ -1416,7 +1416,7 @@ void GameScript_st_Game_ShowFirstPersonGeometry(void* vm, unsigned int stackId, 
       }
     }
   }
-  pPlayer_2->firstPersonGeometryHidden = !show;
+  pPlayer_2->firstPersonGeometryHidden = !arg1;
 }
 }   // namespace ns_GameScript_st_Game_ShowFirstPersonGeometry
 
@@ -1445,7 +1445,7 @@ extern Manager* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
 int BGSGameBindings_lambda_94d793a7_operator_call(Param* param, Item* item);
 
-void GameScript_st_Game_ShowAllMapMarkers(void* unused1, void* unused2, void* unused3)
+void GameScript_st_Game_ShowAllMapMarkers(void* apVM, void* auiStackID, void* unused3)
 {
     Param param;
     Manager* manager = BSTSingletonSDMBase_pinstanceS_TESDataHandler;
@@ -1478,18 +1478,18 @@ TESForm* GameScript_st_Game_GetFormFromFile(void*, void*, void*, unsigned int au
 #else
 unsigned int TESForm_GetFormByNumericID(unsigned int);
 
-unsigned int GameScript_st_Game_GetFormFromFile(void*, void*, void*, unsigned int auiArg3, unsigned __int64 auiArg4)
+unsigned int GameScript_st_Game_GetFormFromFile(void*, void*, void*, unsigned int arg1, unsigned __int64 arg2)
 #endif
 {
-	unsigned __int64 string = BSFixedString_QString(auiArg4);
+	unsigned __int64 string = BSFixedString_QString(arg2);
 	unsigned __int64 listFile = TESDataHandler_GetListFile(BSTSingletonSDMBase_pinstanceS_TESDataHandler, string);
 	if (listFile)
 	{
 	unsigned char compiledFile = TESFile_IsCompiledFile(listFile);
 	if ((unsigned char)compiledFile)
 	{
-	TESFile_AdjustFormIDFileIndex(listFile, &auiArg3);
-	return TESForm_GetFormByNumericID(auiArg3);
+	TESFile_AdjustFormIDFileIndex(listFile, &arg1);
+	return TESForm_GetFormByNumericID(arg1);
 	}
 	}
 	return 0;
@@ -1548,11 +1548,11 @@ const char* BSFixedString_QString(BSFixedString* text);
 void GameScript_GetGameSettingValue_char(const char* text, int32_t typeCode, const char* typeName, VirtualMachine* virtualMachine, uint32_t stackId, const char** value);
 
 // Papyrus global native: returns the value of the named game setting as a string, or an empty string.
-BSFixedString GameScript_st_Game_GetGameSettingString(VirtualMachine* virtualMachine, uint32_t stackId, void* staticTag, BSFixedString* asGameSetting)
+BSFixedString GameScript_st_Game_GetGameSettingString(VirtualMachine* apVM, uint32_t auiStackID, void* staticTag, BSFixedString* arg1)
 {
-    const char* value = "";
-    GameScript_GetGameSettingValue_char(BSFixedString_QString(asGameSetting), 6, "string", virtualMachine, stackId, &value);
-    return BSFixedString(value);
+    const char* sretVal = "";
+    GameScript_GetGameSettingValue_char(BSFixedString_QString(arg1), 6, "string", apVM, auiStackID, &sretVal);
+    return BSFixedString(sretVal);
 }
 }   // namespace ns_GameScript_st_Game_GetGameSettingString
 
@@ -1603,20 +1603,20 @@ bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive
 struct VirtualMachine;
 
 // Papyrus native: returns the reference the player is holding, with its count restored.
-TESObjectREFR* GameScript_st_Game_GetPlayerGrabbedRef(VirtualMachine* virtualMachine, unsigned int stackId, void* self)
+TESObjectREFR* GameScript_st_Game_GetPlayerGrabbedRef(VirtualMachine* apVM, unsigned int auiStackID, void* self)
 {
     unsigned int handle = pPlayer_2->grabbedRefHandle;
-    SmartPtr target;
-    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&handle, target);
-    if (nullptr != target.object) {
+    SmartPtr spgrab;
+    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&handle, spgrab);
+    if (nullptr != spgrab.object) {
         RefCounterBase* counter;
-        counter = &target.object->counter;
+        counter = &spgrab.object->counter;
         uint32_t newRefCount = static_cast<uint64_t>(_InterlockedExchangeAdd(reinterpret_cast<long*>(&counter->refCount), -1)) - 1;
         if ((newRefCount & 0x3ff) == 0) {
             counter->Destroy();
         }
     }
-    return target.object;
+    return spgrab.object;
 }
 }   // namespace ns_GameScript_st_Game_GetPlayerGrabbedRef
 
@@ -2092,23 +2092,23 @@ extern void* pPlayer_2;
 extern char BSScript_Internal_CachedErrorMessageImpl_char_vftable;
 
 // Papyrus native: increments a skill on the player by aiCount.
-void GameScript_st_Game_IncrementSkill(IVirtualMachine* vm, unsigned int stackId, void* unused, ActorValueForm* skill, int aiCount)
+void GameScript_st_Game_IncrementSkill(IVirtualMachine* apVM, unsigned int auiStackID, void* unused, ActorValueForm* arg1, int arg2)
 {
-    if (skill == 0) {
+    if (arg1 == 0) {
         CachedErrorMessageImpl errorMessage;
         BSScript_ICachedErrorMessage_ctor(&errorMessage);
         errorMessage.vtable = &BSScript_Internal_CachedErrorMessageImpl_char_vftable;
         errorMessage.message = "Cannot increment a None skill";
         BSFixedString_ctor(&errorMessage.name);
-        vm->LogError(&errorMessage, stackId, 2);
+        apVM->LogError(&errorMessage, auiStackID, 2);
         BSFixedString_dtor(&errorMessage.name);
         BSScript_ICachedErrorMessage_dtor(&errorMessage);
         return;
     }
-    if (skill->formType != 2) {
-        return GameScript_LogFormError_TESForm(skill, "is not a skill", vm, stackId, 2);
+    if (arg1->formType != 2) {
+        return GameScript_LogFormError_TESForm(arg1, "is not a skill", apVM, auiStackID, 2);
     }
-    return PlayerCharacter_IncrementSkill(pPlayer_2, skill, aiCount);
+    return PlayerCharacter_IncrementSkill(pPlayer_2, arg1, arg2);
 }
 }   // namespace ns_GameScript_st_Game_IncrementSkill
 
@@ -2327,13 +2327,13 @@ bool GameScript_st_Game_IsFastTravelEnabled(char* apVM, uint32_t auiStackID)
         char* f0;
         uint32_t f8;
     };
-    Local20 out1;
+    Local20 failureMessage;
     char* value1 = pPlayer_2;
     uint32_t value2 = auiStackID | 0xffffffff;
-    out1.f0 = 0;
-    out1.f8 = 0;
-    bool result3 = PlayerCharacter_CanFastTravel(value1, value2, &out1);
-    char* value4 = out1.f0;
+    failureMessage.f0 = 0;
+    failureMessage.f8 = 0;
+    bool result3 = PlayerCharacter_CanFastTravel(value1, value2, &failureMessage);
+    char* value4 = failureMessage.f0;
     if (value4 != 0) {
         int value5 = MemoryManager_Instance_uiinitFence;
         if (value5 != 2) {
@@ -2460,9 +2460,9 @@ void* TESDataHandler_GetListFile(void*, void*);
 uint8_t TESFile_IsCompiledFile(void*);
 void* BSFixedString_QString(void*);
 
-bool GameScript_st_Game_IsPluginInstalled(void*, void*, void*, void* object)
+bool GameScript_st_Game_IsPluginInstalled(void*, void*, void*, void* arg1)
 {
-    void* result = TESDataHandler_GetListFile(BSTSingletonSDMBase_pinstanceS_TESDataHandler, BSFixedString_QString(object));
+    void* result = TESDataHandler_GetListFile(BSTSingletonSDMBase_pinstanceS_TESDataHandler, BSFixedString_QString(arg1));
     if (result != 0) {
         if (TESFile_IsCompiledFile(result) != 0) {
             return true;
@@ -2583,23 +2583,23 @@ void BSFixedString_ctor(BSFixedString* name);
 void BSFixedString_dtor(BSFixedString* name);
 
 // Papyrus global native: returns the value of a named misc stat; an unknown name reports an error and returns 0.
-int GameScript_st_Game_QueryStat(VirtualMachine* vm, unsigned int stackId, void*, const BSFixedString* statName)
+int GameScript_st_Game_QueryStat(VirtualMachine* apVM, unsigned int auiStackID, void*, const BSFixedString* arg1)
 {
-    int value;
-    if (!MiscStatManager_QueryStat(statName, &value)) {
-        char buffer[0x100];
-        FormatTextBuffer(buffer, sizeof(buffer), "Misc stat \"%s\" is not a stat.", BSFixedString_QString(statName));
+    int iunused;
+    if (!MiscStatManager_QueryStat(arg1, &iunused)) {
+        char smessageBuffer[0x100];
+        FormatTextBuffer(smessageBuffer, sizeof(smessageBuffer), "Misc stat \"%s\" is not a stat.", BSFixedString_QString(arg1));
         CachedErrorMessageBufferImpl errorMessage;
         BSScript_ICachedErrorMessage_ctor(&errorMessage);
         errorMessage.vtable = &BSScript_Internal_CachedErrorMessageImpl_char_vftable_2;
-        errorMessage.message = buffer;
+        errorMessage.message = smessageBuffer;
         BSFixedString_ctor(&errorMessage.name);
-        vm->LogError(&errorMessage, stackId, 2);
+        apVM->LogError(&errorMessage, auiStackID, 2);
         BSFixedString_dtor(&errorMessage.name);
         BSScript_ICachedErrorMessage_dtor(&errorMessage);
         return 0;
     }
-    return value;
+    return iunused;
 }
 }   // namespace ns_GameScript_st_Game_QueryStat
 
@@ -2847,9 +2847,9 @@ extern NiPointer<PlayerCharacter> pPlayer;
 namespace GameScript {
 
 // src: STRING "RewardPlayerXP" (native function of the script class Game)
-void st_Game_RewardPlayerXP(BSScript::IVirtualMachine*, unsigned int, void*, unsigned int auiXPAmount, bool abDirect)
+void st_Game_RewardPlayerXP(BSScript::IVirtualMachine*, unsigned int, void*, unsigned int arg1, bool arg2)
 {
-    pPlayer->RewardExperience(static_cast<float>(auiXPAmount), abDirect, 0, 0);
+    pPlayer->RewardExperience(static_cast<float>(arg1), arg2, 0, 0);
 }
 
 }
@@ -2880,11 +2880,11 @@ struct SceneReference
 extern SceneReference* pPlayer_2;
 void ShakeCamera(float intensity, const NiPoint3& position, float duration, float rangeScale);
 
-void GameScript_st_Game_ShakeCamera(void*, void*, uint32_t, const SceneReference* source,
-                  float intensity, float duration)
+void GameScript_st_Game_ShakeCamera(void*, void*, uint32_t, const SceneReference* arg1,
+                  float arg2, float arg3)
 {
     const float fullIntensity = 1.0f;
-    float strength = intensity;
+    float strength = arg2;
     if (strength > 0.0f)
     {
         if (strength > fullIntensity)
@@ -2893,19 +2893,19 @@ void GameScript_st_Game_ShakeCamera(void*, void*, uint32_t, const SceneReference
     else
         strength = 0.0f;
 
-    NiPoint3 position;
-    if (source)
+    NiPoint3 kshakePos;
+    if (arg1)
     {
-        position.Set(source->position.x, source->position.y, source->position.z);
+        kshakePos.Set(arg1->position.x, arg1->position.y, arg1->position.z);
     }
     else
     {
         const SceneReference* fallback = pPlayer_2;
-        position.x = fallback->position.x;
-        position.y = fallback->position.y;
-        position.z = fallback->position.z;
+        kshakePos.x = fallback->position.x;
+        kshakePos.y = fallback->position.y;
+        kshakePos.z = fallback->position.z;
     }
-    ShakeCamera(strength, position, duration, 1.0f);
+    ShakeCamera(strength, kshakePos, arg3, 1.0f);
 }
 }   // namespace ns_GameScript_st_Game_ShakeCamera
 
@@ -2945,12 +2945,12 @@ inline T Clamp(T arValue, T arMin, T arMax)
 	return arValue;
 }
 
-void GameScript_st_Game_ShakeController(BSScript::IVirtualMachine* apVM, unsigned int auiStackID, void* apSelf, float afSmallMotor, float afLargeMotor, float afDuration)
+void GameScript_st_Game_ShakeController(BSScript::IVirtualMachine* apVM, unsigned int auiStackID, void* apSelf, float arg1, float arg2, float arg3)
 {
-	afSmallMotor = Clamp(afSmallMotor, 0.0f, 1.0f);
-	afLargeMotor = Clamp(afLargeMotor, 0.0f, 1.0f);
-	Rumble::AddDiscreteRumble(Rumble::RUMBLE_SMALL, afSmallMotor, afDuration);
-	Rumble::AddDiscreteRumble(Rumble::RUMBLE_LARGE, afLargeMotor, afDuration);
+	arg1 = Clamp(arg1, 0.0f, 1.0f);
+	arg2 = Clamp(arg2, 0.0f, 1.0f);
+	Rumble::AddDiscreteRumble(Rumble::RUMBLE_SMALL, arg1, arg3);
+	Rumble::AddDiscreteRumble(Rumble::RUMBLE_LARGE, arg2, arg3);
 }
 }   // namespace ns_GameScript_st_Game_ShakeController
 
@@ -2962,9 +2962,9 @@ extern float DEG_TO_RAD_BGSGameBindings;
 extern void* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 void PlayerCamera_SetSittingRotation(void*, float);
 
-void GameScript_st_Game_SetSittingRotation(void* apArg1, void* apArg2, void* apArg3, float apArg4)
+void GameScript_st_Game_SetSittingRotation(void* apVM, void* auiStackID, void* apArg3, float arg1)
 {
-    PlayerCamera_SetSittingRotation(BSTSingletonSDMBase_pinstanceS_PlayerCamera, DEG_TO_RAD_BGSGameBindings * apArg4);
+    PlayerCamera_SetSittingRotation(BSTSingletonSDMBase_pinstanceS_PlayerCamera, DEG_TO_RAD_BGSGameBindings * arg1);
 }
 }   // namespace ns_GameScript_st_Game_SetSittingRotation
 
@@ -3019,23 +3019,23 @@ static inline void ReportMissing(MessageTarget* target, uint32_t code, const cha
     BSScript_ICachedErrorMessage_dtor(&message);
 }
 
-void GameScript_st_Game_PlayEventCamera(MessageTarget* target, uint32_t code, void* unused, void* cameraShot, void* attachRef)
+void GameScript_st_Game_PlayEventCamera(MessageTarget* apVM, uint32_t auiStackID, void* unused, void* arg1, void* arg2)
 {
-    if (cameraShot != 0)
+    if (arg1 != 0)
     {
-        if (attachRef != 0)
+        if (arg2 != 0)
         {
-            PlayerCamera_PlayDialogueCameraEventCam(BSTSingletonSDMBase_pinstanceS_PlayerCamera, cameraShot, attachRef, attachRef);
+            PlayerCamera_PlayDialogueCameraEventCam(BSTSingletonSDMBase_pinstanceS_PlayerCamera, arg1, arg2, arg2);
             return;
         }
     }
     else
     {
-        ReportMissing(target, code, str_Missing_CameraShot_for_PlayEventCamera);
-        if (attachRef != 0)
+        ReportMissing(apVM, auiStackID, str_Missing_CameraShot_for_PlayEventCamera);
+        if (arg2 != 0)
             return;
     }
-    ReportMissing(target, code, str_Missing_attach_reference_for_PlayEventCa);
+    ReportMissing(apVM, auiStackID, str_Missing_attach_reference_for_PlayEventCa);
 }
 }   // namespace ns_GameScript_st_Game_PlayEventCamera
 
@@ -3046,9 +3046,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_GameVM;
 void GameVM_LogMessage(void*, void*, uint32_t);
 void* BSFixedString_QString(void*);
 
-void GameScript_st_Game_Warning(void*, void*, void*, void* object)
+void GameScript_st_Game_Warning(void*, void*, void*, void* arg1)
 {
-    GameVM_LogMessage(BSTSingletonSDMBase_pinstanceS_GameVM, BSFixedString_QString(object), 1);
+    GameVM_LogMessage(BSTSingletonSDMBase_pinstanceS_GameVM, BSFixedString_QString(arg1), 1);
 }
 }   // namespace ns_GameScript_st_Game_Warning
 
@@ -3700,9 +3700,9 @@ void GameScript_BindGameToScript_st_Game_InitializeMarkerDistances_Game_Initiali
 namespace ns_GameScript_BindGameToScript_st_Game_IsPlayerInRadioRange_Game_IsPlayerInRadioRange {
 namespace RadioManager { bool IsPlayerInOuterRange(float); }
 
-bool GameScript_BindGameToScript_st_Game_IsPlayerInRadioRange_Game_IsPlayerInRadioRange(void*, void*, void*, float distance)
+bool GameScript_BindGameToScript_st_Game_IsPlayerInRadioRange_Game_IsPlayerInRadioRange(void*, void*, void*, float arg1)
 {
-    return RadioManager::IsPlayerInOuterRange(distance);
+    return RadioManager::IsPlayerInOuterRange(arg1);
 }
 }   // namespace ns_GameScript_BindGameToScript_st_Game_IsPlayerInRadioRange_Game_IsPlayerInRadioRange
 
@@ -3771,9 +3771,9 @@ void GameScript_BindGameToScript_st_Game_ServeTime_Game_ServeTime()
 namespace ns_GameScript_BindGameToScript_st_Game_SetCameraTarget_Game_SetCameraTarget {
 extern void* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 
-void GameScript_BindGameToScript_st_Game_SetCameraTarget_Game_SetCameraTarget(void*, void*, void*, Actor* target)
+void GameScript_BindGameToScript_st_Game_SetCameraTarget_Game_SetCameraTarget(void*, void*, void*, Actor* arg1)
 {
-    static_cast<PlayerCamera*>(BSTSingletonSDMBase_pinstanceS_PlayerCamera)->SetCameraTarget(target);
+    static_cast<PlayerCamera*>(BSTSingletonSDMBase_pinstanceS_PlayerCamera)->SetCameraTarget(arg1);
 }
 }   // namespace ns_GameScript_BindGameToScript_st_Game_SetCameraTarget_Game_SetCameraTarget
 
@@ -3811,10 +3811,10 @@ struct Object3
 
 extern Object* pPlayer_2;
 
-Object2* GameScript_BindGameToScript_st_Game_SetInChargen_Game_SetInChargen(void* apArg1, void* apArg2, void* apArg3, bool apArg4, bool apArg5, bool apArg6)
+Object2* GameScript_BindGameToScript_st_Game_SetInChargen_Game_SetInChargen(void* apArg1, void* apArg2, void* apArg3, bool arg1, bool arg2, bool arg3)
 {
     Object2* value3;
-    if (apArg4 != 0)
+    if (arg1 != 0)
     {
         Object2* sub = (Object2*)&pPlayer_2->mcf2;
         sub->m0 |= 1;
@@ -3826,7 +3826,7 @@ Object2* GameScript_BindGameToScript_st_Game_SetInChargen_Game_SetInChargen(void
         sub2->m0 &= -2;
         value3 = (Object2*)sub2;
     }
-    if (apArg5 != 0)
+    if (arg2 != 0)
     {
         value3->m0 |= 2;
     }
@@ -3834,7 +3834,7 @@ Object2* GameScript_BindGameToScript_st_Game_SetInChargen_Game_SetInChargen(void
     {
         value3->m0 &= -3;
     }
-    if (apArg6 != 0)
+    if (arg3 != 0)
     {
         value3->m0 |= 4;
         return value3;
@@ -3878,9 +3878,9 @@ namespace ns_GameScript_BindGameToScript_st_Game_SetPlayerOnElevator_Game_SetPla
 void PlayerCharacter_SetOnElevator(void*, bool);
 extern void* pPlayer_2;
 
-void GameScript_BindGameToScript_st_Game_SetPlayerOnElevator_Game_SetPlayerOnElevator(void*, void*, void*, bool enabled)
+void GameScript_BindGameToScript_st_Game_SetPlayerOnElevator_Game_SetPlayerOnElevator(void*, void*, void*, bool arg1)
 {
-    PlayerCharacter_SetOnElevator(pPlayer_2, enabled);
+    PlayerCharacter_SetOnElevator(pPlayer_2, arg1);
 }
 }   // namespace ns_GameScript_BindGameToScript_st_Game_SetPlayerOnElevator_Game_SetPlayerOnElevator
 
@@ -3888,9 +3888,9 @@ void GameScript_BindGameToScript_st_Game_SetPlayerOnElevator_Game_SetPlayerOnEle
 namespace ns_GameScript_BindGameToScript_st_Game_SetPlayerRadioFrequency_Game_SetPlayerRadioFrequency {
 namespace RadioManager { void TunePlayerRadio(float, bool); }
 
-void GameScript_BindGameToScript_st_Game_SetPlayerRadioFrequency_Game_SetPlayerRadioFrequency(void*, void*, void*, float frequency)
+void GameScript_BindGameToScript_st_Game_SetPlayerRadioFrequency_Game_SetPlayerRadioFrequency(void*, void*, void*, float arg1)
 {
-    RadioManager::TunePlayerRadio(frequency, false);
+    RadioManager::TunePlayerRadio(arg1, false);
 }
 }   // namespace ns_GameScript_BindGameToScript_st_Game_SetPlayerRadioFrequency_Game_SetPlayerRadioFrequency
 
@@ -3899,9 +3899,9 @@ namespace ns_GameScript_BindGameToScript_st_Game_SetPlayerReportCrime_Game_SetPl
 void PlayerCharacter_SetReportCrime(void*, bool);
 extern void* pPlayer_2;
 
-void GameScript_BindGameToScript_st_Game_SetPlayerReportCrime_Game_SetPlayerReportCrime(void*, void*, void*, bool enabled)
+void GameScript_BindGameToScript_st_Game_SetPlayerReportCrime_Game_SetPlayerReportCrime(void*, void*, void*, bool arg1)
 {
-    PlayerCharacter_SetReportCrime(pPlayer_2, enabled);
+    PlayerCharacter_SetReportCrime(pPlayer_2, arg1);
 }
 }   // namespace ns_GameScript_BindGameToScript_st_Game_SetPlayerReportCrime_Game_SetPlayerReportCrime
 
@@ -3966,9 +3966,9 @@ namespace ns_GameScript_BindGameToScript_st_Game_ShowRaceMenu_Game_ShowRaceMenu 
 class TESObjectREFR;
 namespace LooksMenuUtils { void ShowLooksMenu(TESObjectREFR*, unsigned, TESObjectREFR*, TESObjectREFR*, TESObjectREFR*); }
 
-void GameScript_BindGameToScript_st_Game_ShowRaceMenu_Game_ShowRaceMenu(void*, void*, void*, TESObjectREFR* target, unsigned mode, TESObjectREFR* first, TESObjectREFR* second, TESObjectREFR* third)
+void GameScript_BindGameToScript_st_Game_ShowRaceMenu_Game_ShowRaceMenu(void*, void*, void*, TESObjectREFR* arg1, unsigned arg2, TESObjectREFR* arg3, TESObjectREFR* arg4, TESObjectREFR* arg5)
 {
-    LooksMenuUtils::ShowLooksMenu(target, mode, first, second, third);
+    LooksMenuUtils::ShowLooksMenu(arg1, arg2, arg3, arg4, arg5);
 }
 }   // namespace ns_GameScript_BindGameToScript_st_Game_ShowRaceMenu_Game_ShowRaceMenu
 
@@ -4015,9 +4015,9 @@ extern NiPointer<PlayerCharacter> pPlayer;
 namespace GameScript
 {
 // src: reasoned name, the native Game.StartDialogueCameraOrCenterOnTarget
-void st_Game_StartDialogueCameraOrCenterOnTarget(BSScript::IVirtualMachine*, unsigned int, void*, TESObjectREFR* apTarget)
+void st_Game_StartDialogueCameraOrCenterOnTarget(BSScript::IVirtualMachine*, unsigned int, void*, TESObjectREFR* arg1)
 {
-    pPlayer->StartDialogueCameraOrCenterOnTarget(apTarget);
+    pPlayer->StartDialogueCameraOrCenterOnTarget(arg1);
 }
 }
 }   // namespace ns_GameScript_BindGameToScript_st_Game_StartDialogueCameraOrCenterOnTarget_Game_StartDialogueCameraOrCe
@@ -4029,9 +4029,9 @@ namespace ns_GameScript_BindGameToScript_st_Game_StopDialogueCamera_Game_StopDia
 extern void* pPlayer_2;
 void PlayerCharacter_StopDialogueCamera(void*, int, int, unsigned char);
 
-void GameScript_BindGameToScript_st_Game_StopDialogueCamera_Game_StopDialogueCamera(void* apArg1, void* apArg2, void* apArg3, bool apArg4, bool apArg5)
+void GameScript_BindGameToScript_st_Game_StopDialogueCamera_Game_StopDialogueCamera(void* apArg1, void* apArg2, void* apArg3, bool arg1, bool arg2)
 {
-    PlayerCharacter_StopDialogueCamera(pPlayer_2, apArg4, apArg5, apArg4);
+    PlayerCharacter_StopDialogueCamera(pPlayer_2, arg1, arg2, arg1);
 }
 }   // namespace ns_GameScript_BindGameToScript_st_Game_StopDialogueCamera_Game_StopDialogueCamera
 
@@ -4039,9 +4039,9 @@ void GameScript_BindGameToScript_st_Game_StopDialogueCamera_Game_StopDialogueCam
 namespace ns_GameScript_BindGameToScript_st_Game_TurnPlayerRadioOn_Game_TurnPlayerRadioOn {
 namespace RadioManager { void EnablePlayerRadio(bool, bool); }
 
-void GameScript_BindGameToScript_st_Game_TurnPlayerRadioOn_Game_TurnPlayerRadioOn(void*, void*, void*, bool enabled)
+void GameScript_BindGameToScript_st_Game_TurnPlayerRadioOn_Game_TurnPlayerRadioOn(void*, void*, void*, bool arg1)
 {
-    RadioManager::EnablePlayerRadio(enabled, true);
+    RadioManager::EnablePlayerRadio(arg1, true);
 }
 }   // namespace ns_GameScript_BindGameToScript_st_Game_TurnPlayerRadioOn_Game_TurnPlayerRadioOn
 
@@ -4067,9 +4067,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool BGSGameBindings_lambda_c9b04b66_operator_call(HandleOwner* owner, void** handle)
+bool BGSGameBindings_lambda_c9b04b66_operator_call(HandleOwner* owner, void** aHandle)
 {
-    void* entry = *handle;
+    void* entry = *aHandle;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB((char*)BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, entry, owner->key);
@@ -4083,10 +4083,10 @@ namespace ns_BGSGameBindings_lambda_64e8d56b_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSGameBindings_lambda_64e8d56b_operator_call(unsigned int* apValue, void** appObject)
+bool BGSGameBindings_lambda_64e8d56b_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_BGSGameBindings_lambda_64e8d56b_operator_call
@@ -4097,9 +4097,9 @@ namespace ns_BGSGameBindings_lambda_4621e94e_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool BGSGameBindings_lambda_4621e94e_operator_call(void*, void** handle)
+bool BGSGameBindings_lambda_4621e94e_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSGameBindings_lambda_4621e94e_operator_call
@@ -4109,9 +4109,9 @@ namespace ns_BGSGameBindings_lambda_4621e94e_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool BGSGameBindings_lambda_4621e94e_helper_func_cdecl(void* apArg)
+bool BGSGameBindings_lambda_4621e94e_helper_func_cdecl(void* aHandle)
 {
-	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, apArg);
+	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
 	return true;
 }
 }   // namespace ns_BGSGameBindings_lambda_4621e94e_helper_func_cdecl
@@ -4123,10 +4123,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSGameBindings_lambda_e164cd1f_operator_call(void* context, ManagedObject* const& object)
+bool BGSGameBindings_lambda_e164cd1f_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -4143,10 +4143,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSGameBindings_lambda_e164cd1f_helper_func_cdecl(ManagedObject* const& object)
+bool BGSGameBindings_lambda_e164cd1f_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -4338,7 +4338,7 @@ void BSScript_Internal_BindCObject_TESObjectREFR_BGSGameBindings(ObjectPointer* 
 
 // Builds the script variable for a game object of form type 0x40: finds the
 // script object bound to it, or creates and binds one, and returns it.
-Variable BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameBindings(const void* form, IVirtualMachine* vm)
+Variable BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameBindings(const void* form, IVirtualMachine* arVM)
 {
     Variable result;
     result.Clear();
@@ -4351,7 +4351,7 @@ Variable BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameBindings(cons
             TypeInfo found;
             TypeInfo fallback;
             const TypeInfo* source;
-            if (vm->GetScriptObjectType(0x40, typeInfo))
+            if (arVM->GetScriptObjectType(0x40, typeInfo))
                 source = BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&found, &typeInfo, false);
             else
             {
@@ -4364,17 +4364,17 @@ Variable BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameBindings(cons
         }
 
         ObjectTypeInfo* typeInfo = BSScript_TypeInfo_GetObjectTypeInfo(&type);
-        ObjectPointer object;
-        object.pointer = NULL;
-        uint64_t handle = vm->GetObjectHandlePolicy()->GetHandleForObject(0x40, form);
+        ObjectPointer pnewObj;
+        pnewObj.pointer = NULL;
+        uint64_t handle = arVM->GetObjectHandlePolicy()->GetHandleForObject(0x40, form);
         const char* className = BSFixedString_QString(&typeInfo->name);
-        if (!vm->FindBoundObject(handle, className, false, object, false)
-            && vm->CreateObject(typeInfo->name, object) && object.pointer)
+        if (!arVM->FindBoundObject(handle, className, false, pnewObj, false)
+            && arVM->CreateObject(typeInfo->name, pnewObj) && pnewObj.pointer)
         {
-            BSScript_Internal_BindCObject_TESObjectREFR_BGSGameBindings(&object, form, vm->GetObjectHandlePolicy(), vm);
+            BSScript_Internal_BindCObject_TESObjectREFR_BGSGameBindings(&pnewObj, form, arVM->GetObjectHandlePolicy(), arVM);
         }
 
-        if (object.pointer)
+        if (pnewObj.pointer)
         {
             TypeInfo objectType;
             const TypeInfo* newType = BSScript_TypeInfo_ctor_ObjectTypeInfo(&objectType, typeInfo, false);
@@ -4385,9 +4385,9 @@ Variable BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameBindings(cons
             previous.value = result.value;
             result.value = 0;
             BSScript_Variable_Cleanup(&previous);
-            BSScript_Variable_FromObject_BSScriptVariable(&result, &object);
+            BSScript_Variable_FromObject_BSScriptVariable(&result, &pnewObj);
         }
-        object.Release();
+        pnewObj.Release();
     }
     return result;
 }
@@ -4575,7 +4575,7 @@ void BSScript_Internal_BindCObject_Actor_BGSGameBindings(ObjectPointer* object, 
 
 // Builds the script variable for a game object of form type 0x41: finds the
 // script object bound to it, or creates and binds one, and returns it.
-Variable BSScript_Internal_CreateVarFromValue_Actor_BGSGameBindings(const void* form, IVirtualMachine* vm)
+Variable BSScript_Internal_CreateVarFromValue_Actor_BGSGameBindings(const void* form, IVirtualMachine* arVM)
 {
     Variable result;
     result.Clear();
@@ -4588,7 +4588,7 @@ Variable BSScript_Internal_CreateVarFromValue_Actor_BGSGameBindings(const void* 
             TypeInfo found;
             TypeInfo fallback;
             const TypeInfo* source;
-            if (vm->GetScriptObjectType(0x41, typeInfo))
+            if (arVM->GetScriptObjectType(0x41, typeInfo))
                 source = BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&found, &typeInfo, false);
             else
             {
@@ -4601,17 +4601,17 @@ Variable BSScript_Internal_CreateVarFromValue_Actor_BGSGameBindings(const void* 
         }
 
         ObjectTypeInfo* typeInfo = BSScript_TypeInfo_GetObjectTypeInfo(&type);
-        ObjectPointer object;
-        object.pointer = NULL;
-        uint64_t handle = vm->GetObjectHandlePolicy()->GetHandleForObject(0x41, form);
+        ObjectPointer pnewObj;
+        pnewObj.pointer = NULL;
+        uint64_t handle = arVM->GetObjectHandlePolicy()->GetHandleForObject(0x41, form);
         const char* className = BSFixedString_QString(&typeInfo->name);
-        if (!vm->FindBoundObject(handle, className, false, object, false)
-            && vm->CreateObject(typeInfo->name, object) && object.pointer)
+        if (!arVM->FindBoundObject(handle, className, false, pnewObj, false)
+            && arVM->CreateObject(typeInfo->name, pnewObj) && pnewObj.pointer)
         {
-            BSScript_Internal_BindCObject_Actor_BGSGameBindings(&object, form, vm->GetObjectHandlePolicy(), vm);
+            BSScript_Internal_BindCObject_Actor_BGSGameBindings(&pnewObj, form, arVM->GetObjectHandlePolicy(), arVM);
         }
 
-        if (object.pointer)
+        if (pnewObj.pointer)
         {
             TypeInfo objectType;
             const TypeInfo* newType = BSScript_TypeInfo_ctor_ObjectTypeInfo(&objectType, typeInfo, false);
@@ -4622,9 +4622,9 @@ Variable BSScript_Internal_CreateVarFromValue_Actor_BGSGameBindings(const void* 
             previous.value = result.value;
             result.value = 0;
             BSScript_Variable_Cleanup(&previous);
-            BSScript_Variable_FromObject_BSScriptVariable(&result, &object);
+            BSScript_Variable_FromObject_BSScriptVariable(&result, &pnewObj);
         }
-        object.Release();
+        pnewObj.Release();
     }
     return result;
 }
@@ -4651,11 +4651,11 @@ struct FormTypeFilter
     void** array;
 };
 
-uint32_t BGSGameBindings_lambda_4878ac00_operator_call(const FormTypeFilter* filter, TESForm* const& form)
+uint32_t BGSGameBindings_lambda_4878ac00_operator_call(const FormTypeFilter* filter, TESForm* const& arEquippedItem)
 {
-    if (form->formType == *filter->formType)
+    if (arEquippedItem->formType == *filter->formType)
     {
-        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*filter->array, form);
+        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*filter->array, arEquippedItem);
     }
     return 1;
 }
@@ -4768,7 +4768,7 @@ struct IVirtualMachine
 };
 
 // Looks up a value through a shared object and, if it is accepted, forwards it to a registry.
-void BSScript_Internal_BindCObject_TESObjectREFR_BGSGameBindings(Wrapper* wrapper, void* owner, IObjectHandlePolicy* allocator, IVirtualMachine* query)
+void BSScript_Internal_BindCObject_TESObjectREFR_BGSGameBindings(Wrapper* wrapper, void* akCObj, IObjectHandlePolicy* akHandlePolicy, IVirtualMachine* arVM)
 {
     ObjectTypeInfo* shared = 0;
     uint32_t value = 0;
@@ -4776,10 +4776,10 @@ void BSScript_Internal_BindCObject_TESObjectREFR_BGSGameBindings(Wrapper* wrappe
         shared = wrapper->node->shared;
         _InterlockedIncrement(reinterpret_cast<long*>(&shared->uiRefCount));
     }
-    if (query->slot_60(&shared->field_10, &value)) {
-        void* item = allocator->slot_38(0x40, owner);
-        if (allocator->slot_08(value, item) || item == allocator->slot_30()) {
-            BSScript_ObjectBindPolicy_BindObject(query->slot_1a8(), wrapper, item);
+    if (arVM->slot_60(&shared->field_10, &value)) {
+        void* item = akHandlePolicy->slot_38(0x40, akCObj);
+        if (akHandlePolicy->slot_08(value, item) || item == akHandlePolicy->slot_30()) {
+            BSScript_ObjectBindPolicy_BindObject(arVM->slot_1a8(), wrapper, item);
         }
     }
     if (shared) {
@@ -4854,7 +4854,7 @@ struct IVirtualMachine : Registry {
 
 void BSScript_ObjectBindPolicy_BindObject(void* manager, Owner* owner, void* item);
 
-void BSScript_Internal_BindCObject_TESForm_BGSGameBindings(Owner* owner, void* key, IObjectHandlePolicy* container, IVirtualMachine* registry)
+void BSScript_Internal_BindCObject_TESForm_BGSGameBindings(Owner* owner, void* akCObj, IObjectHandlePolicy* akHandlePolicy, IVirtualMachine* arVM)
 {
     uint32_t index = 0;
     NiObjectNET* object = 0;
@@ -4862,10 +4862,10 @@ void BSScript_Internal_BindCObject_TESForm_BGSGameBindings(Owner* owner, void* k
         object = owner->data->object;
         _InterlockedIncrement(&object->refCount);
     }
-    if (registry->Lookup(&object->name, &index)) {
-        void* item = container->Find(0, key);
-        if (container->IsValidIndex(index, item) || item == container->GetEnd()) {
-            BSScript_ObjectBindPolicy_BindObject(registry->GetManager(), owner, item);
+    if (arVM->Lookup(&object->name, &index)) {
+        void* item = akHandlePolicy->Find(0, akCObj);
+        if (akHandlePolicy->IsValidIndex(index, item) || item == akHandlePolicy->GetEnd()) {
+            BSScript_ObjectBindPolicy_BindObject(arVM->GetManager(), owner, item);
         }
     }
     if (object) {
@@ -4977,7 +4977,7 @@ struct IVirtualMachine {
 void BSScript_ObjectBindPolicy_BindObject(void* object, Holder* holder, void* item);
 
 // Generic: forwards a shared item through a sink when the probe accepts it.
-void BSScript_Internal_BindCObject_Actor_BGSGameBindings(Holder* holder, void* context, IObjectHandlePolicy* sink, IVirtualMachine* source)
+void BSScript_Internal_BindCObject_Actor_BGSGameBindings(Holder* holder, void* akCObj, IObjectHandlePolicy* akHandlePolicy, IVirtualMachine* arVM)
 {
     ObjectTypeInfo* held = 0;
     uint32_t value = 0;
@@ -4985,10 +4985,10 @@ void BSScript_Internal_BindCObject_Actor_BGSGameBindings(Holder* holder, void* c
         held = holder->pair->shared;
         _InterlockedIncrement(reinterpret_cast<long*>(&held->refCount));
     }
-    if (source->vtable->probe(source, &held->payload, &value)) {
-        void* item = sink->vtable->open(sink, 0x41, context);
-        if (sink->vtable->accept(sink, value, item) || item == sink->vtable->current(sink)) {
-            BSScript_ObjectBindPolicy_BindObject(source->vtable->target(source), holder, item);
+    if (arVM->vtable->probe(arVM, &held->payload, &value)) {
+        void* item = akHandlePolicy->vtable->open(akHandlePolicy, 0x41, akCObj);
+        if (akHandlePolicy->vtable->accept(akHandlePolicy, value, item) || item == akHandlePolicy->vtable->current(akHandlePolicy)) {
+            BSScript_ObjectBindPolicy_BindObject(arVM->vtable->target(arVM), holder, item);
         }
     }
     if (held) {
@@ -5054,17 +5054,17 @@ struct Self {
     void __fastcall ApplyValue(void* key, Ctx* ctx, Target* tgt);
 };
 
-void __fastcall Self::ApplyValue(void* key, Ctx* ctx, Target* tgt) {
+void __fastcall Self::ApplyValue(void* akCObj, Ctx* akHandlePolicy, Target* arVM) {
     Ref* sp = 0;
     uint32_t id = 0;
     if (holder->ref) {
         sp = holder->ref;
         _InterlockedIncrement(&sp->refCount);
     }
-    if (tgt->Resolve(sp->data, &id)) {
-        void* val = ctx->v7(0x62, key);
-        if (ctx->v1(id, val) || val == ctx->v6()) {
-            BSScript_ObjectBindPolicy_BindObject(tgt->GetTarget(), this, val);
+    if (arVM->Resolve(sp->data, &id)) {
+        void* val = akHandlePolicy->v7(0x62, akCObj);
+        if (akHandlePolicy->v1(id, val) || val == akHandlePolicy->v6()) {
+            BSScript_ObjectBindPolicy_BindObject(arVM->GetTarget(), this, val);
         }
     }
     if (sp && _InterlockedDecrement(&sp->refCount) == 0) {
@@ -5091,9 +5091,9 @@ struct Functor
     }
 };
 
-uint32_t BGSGameBindings_lambda_f5036393_operator_call(Functor* self, Form** form)
+uint32_t BGSGameBindings_lambda_f5036393_operator_call(Functor* self, Form** arEquippedItem)
 {
-    return (*self)(form);
+    return (*self)(arEquippedItem);
 }
 }   // namespace ns_BGSGameBindings_lambda_f5036393_operator_call
 
@@ -5142,11 +5142,11 @@ public:
     }
 };
 
-uint32_t AddUnique_Actor_BSScrapArrayAllocator(FunctorArray* array, ScriptFunctor* const& entry)
+uint32_t AddUnique_Actor_BSScrapArrayAllocator(FunctorArray* arArray, ScriptFunctor* const& arValue)
 {
-    uint32_t found = array->Find(entry);
+    uint32_t found = arArray->Find(arValue);
     if (found == UINT32_MAX)
-        found = array->Append(entry);
+        found = arArray->Append(arValue);
     return found;
 }
 }   // namespace ns_AddUnique_Actor_BSScrapArrayAllocator
@@ -5183,15 +5183,15 @@ struct PointerArray {
     uint32_t size;
 };
 
-int Find_Actor_BSScrapArrayAllocator_Actor(PointerArray* array, LookupKey* key)
+int Find_Actor_BSScrapArrayAllocator_Actor(PointerArray* arArray, LookupKey* arValue)
 {
     int found = -1;
-    for (unsigned int index = 0; index < array->size; ++index)
+    for (unsigned int index = 0; index < arArray->size; ++index)
     {
         if (found != -1)
             break;
-        const void** slot = array->items + index;
-        if (*slot == key->object)
+        const void** slot = arArray->items + index;
+        if (*slot == arValue->object)
             found = index;
     }
     return found;
@@ -5214,10 +5214,10 @@ struct TESDataHandler {
 
 int BGSGameBindings_lambda_94d793a7_operator_call(void* context, void* item);
 
-void TESDataHandler::ForEachFormOfType(int index, void* context)
-{    PointerArray& list = lists[index];
+void TESDataHandler::ForEachFormOfType(int aeType, void* arFunc)
+{    PointerArray& list = lists[aeType];
     for (void* item : list) {
-        if (item != nullptr && BGSGameBindings_lambda_94d793a7_operator_call(context, item) == 0) {
+        if (item != nullptr && BGSGameBindings_lambda_94d793a7_operator_call(arFunc, item) == 0) {
             break;
         }
     }
@@ -5462,14 +5462,14 @@ public:
 };
 
 // Constructs an empty array and reserves room for count items.
-TESBoundObjectPtrScrapArray* TESBoundObjectPtrScrapArray::BSScrapArray(uint32_t count)
+TESBoundObjectPtrScrapArray* TESBoundObjectPtrScrapArray::BSScrapArray(uint32_t auiReserveSize)
 {
     heap = nullptr;
     data = nullptr;
     capacity = 0;
     BSTArrayBase_ctor(this);
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_InitialReserve(this, functor, count, sizeof(TESBoundObject*));
+    BSTArrayBase_InitialReserve(this, functor, auiReserveSize, sizeof(TESBoundObject*));
     return this;
 }
 }   // namespace ns_BSScrapArray_TESBoundObject_ctor_BGSGameBindings
@@ -5506,14 +5506,14 @@ public:
 };
 
 // Constructs an empty array and reserves room for count items.
-TESBoundObjectPtrScrapBSTArray* TESBoundObjectPtrScrapBSTArray::BSTArray(uint32_t count)
+TESBoundObjectPtrScrapBSTArray* TESBoundObjectPtrScrapBSTArray::BSTArray(uint32_t aiReserveSize)
 {
     heap = nullptr;
     data = nullptr;
     capacity = 0;
     BSTArrayBase_ctor(this);
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_InitialReserve(this, functor, count, sizeof(TESBoundObject*));
+    BSTArrayBase_InitialReserve(this, functor, aiReserveSize, sizeof(TESBoundObject*));
     return this;
 }
 }   // namespace ns_BSTArray_TESBoundObject_BSScrapArrayAllocator_ctor_BGSGameBindings
@@ -5554,10 +5554,10 @@ struct CachedErrorMessageImpl {
     void* cachedMessage;
 };
 
-void* BSScript_Internal_CachedErrorMessageImpl_lambda_5d7495b6_ctor(CachedErrorMessageImpl* object, void* lambda)
+void* BSScript_Internal_CachedErrorMessageImpl_lambda_5d7495b6_ctor(CachedErrorMessageImpl* object, void* aFunctor)
 {
     BSScript_ICachedErrorMessage_ctor(object);
-    object->lambda = lambda;
+    object->lambda = aFunctor;
     object->vtable = &BSScript_Internal_CachedErrorMessageImpl_lambda_5d7495b6_vftable;
     BSFixedString_ctor(&object->cachedMessage);
     return object;
@@ -5791,11 +5791,11 @@ struct AllocationScope
     }
 };
 
-NativeFunction* BSScript_NativeFunction0_BSScript_StaticFunctionTag_bool_ctor(NativeFunction* function, const char* name,
-                              const char* className, StaticBoolCallback callback)
+NativeFunction* BSScript_NativeFunction0_BSScript_StaticFunctionTag_bool_ctor(NativeFunction* function, const char* asName,
+                              const char* asObjName, StaticBoolCallback apStub)
 {
-    BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(function, name, className, true, 0);
-    function->callback = callback;
+    BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(function, asName, asObjName, true, 0);
+    function->callback = apStub;
     function->vtable = BSScript_NativeFunction0_BSScript_StaticFunctionTag_bool_vftable;
 
     AllocationScope scope;
@@ -5844,10 +5844,10 @@ struct NativeFunction
 	void* pCallback;
 };
 
-NativeFunction* BSScript_NativeFunction1_ctor_int(NativeFunction* apThis, const char* apName, const char* apObject, void* apCallback)
+NativeFunction* BSScript_NativeFunction1_ctor_int(NativeFunction* apThis, const char* asName, const char* asObjName, void* apStub)
 {
-	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(apThis, apName, apObject, true, 1);
-	apThis->pCallback = apCallback;
+	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(apThis, asName, asObjName, true, 1);
+	apThis->pCallback = apStub;
 	apThis->vptr = BSScript_NativeFunction1_vftable_int;
 	{
 		ContextScope kScope(0x12);
@@ -5895,10 +5895,10 @@ struct NativeFunction
 	void* pCallback;
 };
 
-NativeFunction* BSScript_NativeFunction1_ctor_StaticFunctionTag_BGSGameBindings(NativeFunction* apThis, const char* apName, const char* apObject, void* apCallback)
+NativeFunction* BSScript_NativeFunction1_ctor_StaticFunctionTag_BGSGameBindings(NativeFunction* apThis, const char* asName, const char* asObjName, void* apStub)
 {
-	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(apThis, apName, apObject, true, 1);
-	apThis->pCallback = apCallback;
+	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(apThis, asName, asObjName, true, 1);
+	apThis->pCallback = apStub;
 	apThis->vptr = BSScript_NativeFunction1_vftable_StaticFunctionTag_uint;
 	{
 		ContextScope kScope(0x12);
@@ -5946,10 +5946,10 @@ struct NativeFunction
 	void* pCallback;
 };
 
-NativeFunction* BSScript_NativeFunction1_ctor_float_BSFixedString(NativeFunction* apThis, const char* apName, const char* apObject, void* apCallback)
+NativeFunction* BSScript_NativeFunction1_ctor_float_BSFixedString(NativeFunction* apThis, const char* asName, const char* asObjName, void* apStub)
 {
-	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(apThis, apName, apObject, true, 1);
-	apThis->pCallback = apCallback;
+	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(apThis, asName, asObjName, true, 1);
+	apThis->pCallback = apStub;
 	apThis->vptr = BSScript_NativeFunction1_vftable_float_BSFixedString;
 	{
 		ContextScope kScope(0x12);
@@ -5997,10 +5997,10 @@ struct NativeFunction
 	void* pCallback;
 };
 
-NativeFunction* BSScript_NativeFunction1_ctor_StaticFunctionTag_BSFixedString_BGSGameBindings(NativeFunction* apThis, const char* apName, const char* apObject, void* apCallback)
+NativeFunction* BSScript_NativeFunction1_ctor_StaticFunctionTag_BSFixedString_BGSGameBindings(NativeFunction* apThis, const char* asName, const char* asObjName, void* apStub)
 {
-	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(apThis, apName, apObject, true, 1);
-	apThis->pCallback = apCallback;
+	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(apThis, asName, asObjName, true, 1);
+	apThis->pCallback = apStub;
 	apThis->vptr = BSScript_NativeFunction1_vftable_StaticFunctionTag_BSFixedString_2;
 	{
 		ContextScope kScope(0x12);
@@ -6048,10 +6048,10 @@ struct NativeFunction
 	void* pCallback;
 };
 
-NativeFunction* BSScript_NativeFunction1_BSScript_StaticFunctionTag_void_int_ctor(NativeFunction* apThis, const char* apName, const char* apObject, void* apCallback)
+NativeFunction* BSScript_NativeFunction1_BSScript_StaticFunctionTag_void_int_ctor(NativeFunction* apThis, const char* asName, const char* asObjName, void* apStub)
 {
-	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(apThis, apName, apObject, true, 1);
-	apThis->pCallback = apCallback;
+	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(apThis, asName, asObjName, true, 1);
+	apThis->pCallback = apStub;
 	apThis->vptr = BSScript_NativeFunction1_BSScript_StaticFunctionTag_void_int_vftable;
 	{
 		ContextScope kScope(0x12);
@@ -6099,10 +6099,10 @@ struct NativeFunction
 	void* pCallback;
 };
 
-NativeFunction* BSScript_NativeFunction1_ctor_StaticFunctionTag_BGSGameBindings_2(NativeFunction* apThis, const char* apName, const char* apObject, void* apCallback)
+NativeFunction* BSScript_NativeFunction1_ctor_StaticFunctionTag_BGSGameBindings_2(NativeFunction* apThis, const char* asName, const char* asObjName, void* apStub)
 {
-	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(apThis, apName, apObject, true, 1);
-	apThis->pCallback = apCallback;
+	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(apThis, asName, asObjName, true, 1);
+	apThis->pCallback = apStub;
 	apThis->vptr = BSScript_NativeFunction1_vftable_StaticFunctionTag_uint_2;
 	{
 		ContextScope kScope(0x12);
@@ -6150,10 +6150,10 @@ struct NativeFunction
 	void* pCallback;
 };
 
-NativeFunction* BSScript_NativeFunction1_BSScript_StaticFunctionTag_void_float_ctor(NativeFunction* apThis, const char* apName, const char* apObject, void* apCallback)
+NativeFunction* BSScript_NativeFunction1_BSScript_StaticFunctionTag_void_float_ctor(NativeFunction* apThis, const char* asName, const char* asObjName, void* apStub)
 {
-	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(apThis, apName, apObject, true, 1);
-	apThis->pCallback = apCallback;
+	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(apThis, asName, asObjName, true, 1);
+	apThis->pCallback = apStub;
 	apThis->vptr = BSScript_NativeFunction1_BSScript_StaticFunctionTag_void_float_vftable;
 	{
 		ContextScope kScope(0x12);
@@ -6201,10 +6201,10 @@ struct NativeFunction
 	void* pCallback;
 };
 
-NativeFunction* BSScript_NativeFunction1_BSScript_StaticFunctionTag_bool_float_ctor(NativeFunction* apThis, const char* apName, const char* apObject, void* apCallback)
+NativeFunction* BSScript_NativeFunction1_BSScript_StaticFunctionTag_bool_float_ctor(NativeFunction* apThis, const char* asName, const char* asObjName, void* apStub)
 {
-	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(apThis, apName, apObject, true, 1);
-	apThis->pCallback = apCallback;
+	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(apThis, asName, asObjName, true, 1);
+	apThis->pCallback = apStub;
 	apThis->vptr = BSScript_NativeFunction1_BSScript_StaticFunctionTag_bool_float_vftable;
 	{
 		ContextScope kScope(0x12);
@@ -6289,11 +6289,11 @@ struct AllocationContext {
     }
 };
 
-NativeFunction* BSScript_NativeFunction2_ctor_int(NativeFunction* function, const char* name,
-    const char* scriptClass, ScriptCallback callback)
+NativeFunction* BSScript_NativeFunction2_ctor_int(NativeFunction* function, const char* asName,
+    const char* asObjName, ScriptCallback apStub)
 {
-    BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(function, name, scriptClass, true, 2);
-    function->callback = callback;
+    BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(function, asName, asObjName, true, 2);
+    function->callback = apStub;
     function->dispatch = BSScript_NativeFunction2_vftable_StaticFunctionTag_int;
 
     AllocationContext context;
@@ -6379,11 +6379,11 @@ struct AllocationContext {
     }
 };
 
-NativeFunction* BSScript_NativeFunction2_ctor_StaticFunctionTag_BSFixedString_float(NativeFunction* function, const char* name,
-    const char* scriptClass, ScriptCallback callback)
+NativeFunction* BSScript_NativeFunction2_ctor_StaticFunctionTag_BSFixedString_float(NativeFunction* function, const char* asName,
+    const char* asObjName, ScriptCallback apStub)
 {
-    BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(function, name, scriptClass, true, 2);
-    function->callback = callback;
+    BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(function, asName, asObjName, true, 2);
+    function->callback = apStub;
     function->dispatch = BSScript_NativeFunction2_vftable_StaticFunctionTag_BSFixedString_float;
 
     AllocationContext context;
@@ -6432,10 +6432,10 @@ struct NativeFunction
 	void* pCallback;
 };
 
-NativeFunction* BSScript_NativeFunction2_ctor_StaticFunctionTag_bool(NativeFunction* apThis, const char* apName, const char* apObject, void* apCallback)
+NativeFunction* BSScript_NativeFunction2_ctor_StaticFunctionTag_bool(NativeFunction* apThis, const char* asName, const char* asObjName, void* apStub)
 {
-	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(apThis, apName, apObject, true, 2);
-	apThis->pCallback = apCallback;
+	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(apThis, asName, asObjName, true, 2);
+	apThis->pCallback = apStub;
 	apThis->vptr = BSScript_NativeFunction2_vftable_StaticFunctionTag_uint_bool;
 	{
 		ContextScope kScope(0x12);
@@ -6484,10 +6484,10 @@ struct NativeFunction
 	void* pCallback;
 };
 
-NativeFunction* BSScript_NativeFunction2_BSScript_StaticFunctionTag_void_bool_bool_ctor(NativeFunction* apThis, const char* apName, const char* apObject, void* apCallback)
+NativeFunction* BSScript_NativeFunction2_BSScript_StaticFunctionTag_void_bool_bool_ctor(NativeFunction* apThis, const char* asName, const char* asObjName, void* apStub)
 {
-	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(apThis, apName, apObject, true, 2);
-	apThis->pCallback = apCallback;
+	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(apThis, asName, asObjName, true, 2);
+	apThis->pCallback = apStub;
 	apThis->vptr = BSScript_NativeFunction2_vftable_StaticFunctionTag_bool;
 	{
 		ContextScope kScope(0x12);
@@ -6536,10 +6536,10 @@ struct NativeFunction
 	void* pCallback;
 };
 
-NativeFunction* BSScript_NativeFunction3_ctor_StaticFunctionTag_float(NativeFunction* apThis, const char* apName, const char* apObject, void* apCallback)
+NativeFunction* BSScript_NativeFunction3_ctor_StaticFunctionTag_float(NativeFunction* apThis, const char* asName, const char* asObjName, void* apStub)
 {
-	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(apThis, apName, apObject, true, 3);
-	apThis->pCallback = apCallback;
+	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(apThis, asName, asObjName, true, 3);
+	apThis->pCallback = apStub;
 	apThis->vptr = BSScript_NativeFunction3_vftable_StaticFunctionTag_float;
 	{
 		ContextScope kScope(0x12);
@@ -6589,10 +6589,10 @@ struct NativeFunction
 	void* pCallback;
 };
 
-NativeFunction* BSScript_NativeFunction3_ctor_StaticFunctionTag_bool(NativeFunction* apThis, const char* apName, const char* apObject, void* apCallback)
+NativeFunction* BSScript_NativeFunction3_ctor_StaticFunctionTag_bool(NativeFunction* apThis, const char* asName, const char* asObjName, void* apStub)
 {
-	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(apThis, apName, apObject, true, 3);
-	apThis->pCallback = apCallback;
+	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(apThis, asName, asObjName, true, 3);
+	apThis->pCallback = apStub;
 	apThis->vptr = BSScript_NativeFunction3_vftable_StaticFunctionTag_bool;
 	{
 		ContextScope kScope(0x12);
@@ -6781,18 +6781,18 @@ struct MemoryContext {
 extern const NativeDispatch BSScript_NativeFunction5_vftable_StaticFunctionTag_uint;
 extern void BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(NativeFunction*, const char*, const char*, bool, unsigned) throw();
 
-NativeFunction* BSScript_NativeFunction5_ctor_StaticFunctionTag_TESObjectREFR(NativeFunction* function, const char* name, const char* object,
-                        NativeFunction::Callback callback, VirtualMachine** vm) {
-    BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(function, name, object, true, 5);
+NativeFunction* BSScript_NativeFunction5_ctor_StaticFunctionTag_TESObjectREFR(NativeFunction* function, const char* asName, const char* asObjName,
+                        NativeFunction::Callback apStub, VirtualMachine** apVM) {
+    BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(function, asName, asObjName, true, 5);
     function->dispatch = &BSScript_NativeFunction5_vftable_StaticFunctionTag_uint;
-    function->callback = callback;
+    function->callback = apStub;
     MemoryContext context(18);
     function->result = TypeInfo(None);
-    function->parameters.entries[0].type = formType<Reference>(*vm);
+    function->parameters.entries[0].type = formType<Reference>(*apVM);
     function->parameters.entries[1].type = TypeInfo(Integer);
-    function->parameters.entries[2].type = formType<Reference>(*vm);
-    function->parameters.entries[3].type = formType<Reference>(*vm);
-    function->parameters.entries[4].type = formType<Reference>(*vm);
+    function->parameters.entries[2].type = formType<Reference>(*apVM);
+    function->parameters.entries[3].type = formType<Reference>(*apVM);
+    function->parameters.entries[4].type = formType<Reference>(*apVM);
     context.restore();
     return function;
 }
@@ -6834,10 +6834,10 @@ struct NativeFunction
 	void* pCallback;
 };
 
-NativeFunction* BSScript_NativeFunction5_ctor_StaticFunctionTag_bool(NativeFunction* apThis, const char* apName, const char* apObject, void* apCallback)
+NativeFunction* BSScript_NativeFunction5_ctor_StaticFunctionTag_bool(NativeFunction* apThis, const char* asName, const char* asObjName, void* apStub)
 {
-	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(apThis, apName, apObject, true, 5);
-	apThis->pCallback = apCallback;
+	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(apThis, asName, asObjName, true, 5);
+	apThis->pCallback = apStub;
 	apThis->vptr = BSScript_NativeFunction5_vftable_StaticFunctionTag_bool;
 	{
 		ContextScope kScope(0x12);
@@ -6889,10 +6889,10 @@ struct NativeFunction
 	void* pCallback;
 };
 
-NativeFunction* BSScript_NativeFunction6_ctor_StaticFunctionTag(NativeFunction* apThis, const char* apName, const char* apObject, void* apCallback)
+NativeFunction* BSScript_NativeFunction6_ctor_StaticFunctionTag(NativeFunction* apThis, const char* asName, const char* asObjName, void* apStub)
 {
-	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(apThis, apName, apObject, true, 6);
-	apThis->pCallback = apCallback;
+	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(apThis, asName, asObjName, true, 6);
+	apThis->pCallback = apStub;
 	apThis->vptr = BSScript_NativeFunction6_vftable_StaticFunctionTag;
 	{
 		ContextScope kScope(0x12);
@@ -8011,9 +8011,9 @@ struct Variant {
 extern "C" uint32_t BSScript_TypeInfo_GetRawType(Variant* v);
 extern "C" void BSScript_Variable_Cleanup(Variant* v);
 
-bool BSScript_NativeFunction0_StubHandler_CallStub_StaticFunctionTag_int(void* unused, uint32_t (*fn)(void*, uint32_t, uint32_t), void* arg, uint32_t n, Variant* out)
+bool BSScript_NativeFunction0_StubHandler_CallStub_StaticFunctionTag_int(void* unused, uint32_t (*fn)(void*, uint32_t, uint32_t), void* apVM, uint32_t auiStackID, Variant* arRetValue)
 {
-    uint32_t r = fn(arg, n, 0);
+    uint32_t r = fn(apVM, auiStackID, 0);
     uint64_t t = 0;
     ((uint32_t*)&t)[0] = 3;
     Variant tmp;
@@ -8025,12 +8025,12 @@ bool BSScript_NativeFunction0_StubHandler_CallStub_StaticFunctionTag_int(void* u
     } else {
         val = tmp.b;
     }
-    uint64_t oldA = out->a;
-    out->a = tmp.a;
-    uint64_t oldB = out->b;
+    uint64_t oldA = arRetValue->a;
+    arRetValue->a = tmp.a;
+    uint64_t oldB = arRetValue->b;
     tmp.a = oldA;
     tmp.b = oldB;
-    out->b = val;
+    arRetValue->b = val;
     BSScript_Variable_Cleanup(&tmp);
     return true;
 }
@@ -8043,7 +8043,7 @@ struct Variable { TypeInfo count; void* link; };
 typedef int (*SwapCallback)(void* a, int b, void* c, void* d);
 int BSScript_TypeInfo_GetRawType(Variable* n);
 void BSScript_Variable_Cleanup(Variable* n);
-bool BSScript_NativeFunction1_StubHandler_CallStub_StaticFunctionTag_int_BSFixedString(void* unused, SwapCallback cb, void* p1, void* apVM, int auiStackID, Variable* head)
+bool BSScript_NativeFunction1_StubHandler_CallStub_StaticFunctionTag_int_BSFixedString(void* unused, SwapCallback cb, void* p1, void* apVM, int auiStackID, Variable* arRetValue)
 {
     int r = cb(apVM, auiStackID, nullptr, p1);
     TypeInfo tmp = {};
@@ -8054,12 +8054,12 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_StaticFunctionTag_int_BSFixed
     int st = BSScript_TypeInfo_GetRawType(&scratch);
     uint64_t nl = (st == 3) ? (uint64_t)(uint32_t)r : (uint64_t)scratch.link;
     uint64_t oc = *(uint64_t*)&scratch.count;
-    uint64_t hc = *(uint64_t*)&head->count;
-    *(uint64_t*)&head->count = oc;
+    uint64_t hc = *(uint64_t*)&arRetValue->count;
+    *(uint64_t*)&arRetValue->count = oc;
     *(uint64_t*)&scratch.count = hc;
-    uint64_t hl = (uint64_t)head->link;
+    uint64_t hl = (uint64_t)arRetValue->link;
     scratch.link = (void*)hl;
-    head->link = (void*)nl;
+    arRetValue->link = (void*)nl;
     BSScript_Variable_Cleanup(&scratch);
     return true;
 }
@@ -8106,18 +8106,18 @@ typedef void* (*Callback)(void* object, int index, void* extra, float a, float b
 Variable* BSScript_Internal_CreateVarFromValue_Actor_BGSGameBindings(Variable* out, void* value, void* object);
 void BSScript_Variable_Cleanup(Variable* handle);
 
-bool BSScript_NativeFunction4_StubHandler_CallStub_StaticFunctionTag(void* unused, Callback callback, float a, float b, float c, float d, void* object, int index, Variable* result)
+bool BSScript_NativeFunction4_StubHandler_CallStub_StaticFunctionTag(void* unused, Callback apStub, float p1, float p2, float p3, float p4, void* apVM, int auiStackID, Variable* arRetValue)
 {
-    void* value = callback(object, index, 0, a, b, c, d);
+    void* value = apStub(apVM, auiStackID, 0, p1, p2, p3, p4);
     Variable temp;
-    BSScript_Internal_CreateVarFromValue_Actor_BGSGameBindings(&temp, value, object);
-    uint64_t oldFirst = result->first;
-    result->first = temp.first;
-    uint64_t oldSecond = result->second;
+    BSScript_Internal_CreateVarFromValue_Actor_BGSGameBindings(&temp, value, apVM);
+    uint64_t oldFirst = arRetValue->first;
+    arRetValue->first = temp.first;
+    uint64_t oldSecond = arRetValue->second;
     temp.first = oldFirst;
     uint64_t tempSecond = temp.second;
     temp.second = oldSecond;
-    result->second = tempSecond;
+    arRetValue->second = tempSecond;
     BSScript_Variable_Cleanup(&temp);
     return true;
 }
@@ -8176,14 +8176,14 @@ typedef ScriptObject* (*NativeCallback)(ScriptVM*, uint32_t, void*, uint32_t,
 void BSScript_Internal_CreateVarFromValue_TESForm_BGSGameBindings(ScriptValue* value, ScriptObject* object, ScriptVM* vm);
 void BSScript_Variable_Cleanup(ScriptValue* value);
 
-bool BSScript_NativeFunction2_StubHandler_CallStub_StaticFunctionTag_TESForm(NativeFunction*, NativeCallback callback, uint32_t argumentCount,
-                   const NativeArguments* arguments, ScriptVM* vm, uint32_t stackId,
-                   ScriptValue* destination)
+bool BSScript_NativeFunction2_StubHandler_CallStub_StaticFunctionTag_TESForm(NativeFunction*, NativeCallback apStub, uint32_t p1,
+                   const NativeArguments* p2, ScriptVM* apVM, uint32_t auiStackID,
+                   ScriptValue* arRetValue)
 {
     ScriptValue value;
-    BSScript_Internal_CreateVarFromValue_TESForm_BGSGameBindings(&value, callback(vm, stackId, 0, argumentCount, arguments), vm);
-    std::swap(destination->type, value.type);
-    std::swap(value.payload, destination->payload);
+    BSScript_Internal_CreateVarFromValue_TESForm_BGSGameBindings(&value, apStub(apVM, auiStackID, 0, p1, p2), apVM);
+    std::swap(arRetValue->type, value.type);
+    std::swap(value.payload, arRetValue->payload);
     BSScript_Variable_Cleanup(&value);
     return true;
 }
@@ -8433,9 +8433,9 @@ __forceinline void PackVariable(PapyrusVariable* result, const PapyrusVariable& 
 typedef ReturnedVariable (*NativeFunction)(void* vm, uint32_t stackID, void* base);
 
 // src: reasoned name (calls the static native function pointer with no base object and moves the variable it returns into the result)
-bool CallNativeFunction(void* stack, NativeFunction function, void* vm, uint32_t stackID, PapyrusVariable* result)
+bool CallNativeFunction(void* stack, NativeFunction apStub, void* apVM, uint32_t auiStackID, PapyrusVariable* arRetValue)
 {
-    PackVariable(result, function(vm, stackID, 0));
+    PackVariable(arRetValue, apStub(apVM, auiStackID, 0));
     return true;
 }
 }   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_StaticFunctionTag_ArrayWrapper
@@ -8452,9 +8452,9 @@ extern "C" void BSScript_Variable_Cleanup(PapyrusVariable* variable);
 typedef void (*NativeFunction)(void* vm, uint32_t stackID, void* base, void* first, uint32_t second);
 
 // src: reasoned name (calls the static native function pointer with no base object and 2 arguments, then resets the result to none)
-bool CallNativeFunction(void* stack, NativeFunction function, void* first, uint32_t second, void* vm, uint32_t stackID, PapyrusVariable* result)
+bool CallNativeFunction(void* stack, NativeFunction apStub, void* p1, uint32_t p2, void* apVM, uint32_t auiStackID, PapyrusVariable* arRetValue)
 {
-    function(vm, stackID, 0, first, second);
+    apStub(apVM, auiStackID, 0, p1, p2);
     if (!(BSScript_Variable_QNoneValue_local_static_guard & 1)) {
         BSScript_Variable_QNoneValue_local_static_guard |= 1;
         BSScript_Variable_QNoneValue_noneVar.rawType = 0;
@@ -8464,12 +8464,12 @@ bool CallNativeFunction(void* stack, NativeFunction function, void* first, uint3
     }
     PapyrusVariable none;
     BSScript_Variable_Assign(&none, &BSScript_Variable_QNoneValue_noneVar);
-    uint64_t swapped = result->rawType;
-    result->rawType = none.rawType;
+    uint64_t swapped = arRetValue->rawType;
+    arRetValue->rawType = none.rawType;
     none.rawType = swapped;
     swapped = none.value;
-    none.value = result->value;
-    result->value = swapped;
+    none.value = arRetValue->value;
+    arRetValue->value = swapped;
     BSScript_Variable_Cleanup(&none);
     return true;
 }
@@ -8487,9 +8487,9 @@ extern "C" void BSScript_Variable_Cleanup(PapyrusVariable* variable);
 typedef void (*NativeFunction)(void* vm, uint32_t stackID, void* base, void* first, float second);
 
 // src: reasoned name (calls the static native function pointer with no base object and 2 arguments, then resets the result to none)
-bool CallNativeFunction(void* stack, NativeFunction function, void* first, float second, void* vm, uint32_t stackID, PapyrusVariable* result)
+bool CallNativeFunction(void* stack, NativeFunction apStub, void* p1, float p2, void* apVM, uint32_t auiStackID, PapyrusVariable* arRetValue)
 {
-    function(vm, stackID, 0, first, second);
+    apStub(apVM, auiStackID, 0, p1, p2);
     if (!(BSScript_Variable_QNoneValue_local_static_guard & 1)) {
         BSScript_Variable_QNoneValue_local_static_guard |= 1;
         BSScript_Variable_QNoneValue_noneVar.rawType = 0;
@@ -8499,12 +8499,12 @@ bool CallNativeFunction(void* stack, NativeFunction function, void* first, float
     }
     PapyrusVariable none;
     BSScript_Variable_Assign(&none, &BSScript_Variable_QNoneValue_noneVar);
-    uint64_t swapped = result->rawType;
-    result->rawType = none.rawType;
+    uint64_t swapped = arRetValue->rawType;
+    arRetValue->rawType = none.rawType;
     none.rawType = swapped;
     swapped = none.value;
-    none.value = result->value;
-    result->value = swapped;
+    none.value = arRetValue->value;
+    arRetValue->value = swapped;
     BSScript_Variable_Cleanup(&none);
     return true;
 }
@@ -8581,12 +8581,12 @@ static inline const Variable& EmptyVariable()
 
 typedef void (*ItemCallback)(void* context, uint32_t argument, Item* item, void* extra, void* secondExtra);
 
-bool BSScript_NativeFunction2_StubHandler_CallStub_BGSSoundDescriptorForm(ItemSource*, ItemCallback callback, void* extra, void* secondExtra, void* context, uint32_t argument,
-                   Variable* result)
+bool BSScript_NativeFunction2_StubHandler_CallStub_BGSSoundDescriptorForm(ItemSource*, ItemCallback apStub, void* p1, void* p2, void* apVM, uint32_t auiStackID,
+                   Variable* arRetValue)
 {
-    callback(context, argument, 0, extra, secondExtra);
+    apStub(apVM, auiStackID, 0, p1, p2);
     Variable empty(EmptyVariable());
-    empty.Swap(*result);
+    empty.Swap(*arRetValue);
     return true;
 }
 }   // namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_BGSSoundDescriptorForm
@@ -8603,9 +8603,9 @@ extern "C" void BSScript_Variable_Cleanup(PapyrusVariable* variable);
 typedef void (*NativeFunction)(void* vm, uint32_t stackID, void* base, uint32_t first);
 
 // src: reasoned name (calls the static native function pointer with no base object and one argument, then resets the result to none)
-bool CallNativeFunction(void* stack, NativeFunction function, uint32_t first, void* vm, uint32_t stackID, PapyrusVariable* result)
+bool CallNativeFunction(void* stack, NativeFunction apStub, uint32_t p1, void* apVM, uint32_t auiStackID, PapyrusVariable* arRetValue)
 {
-    function(vm, stackID, 0, first);
+    apStub(apVM, auiStackID, 0, p1);
     if (!(BSScript_Variable_QNoneValue_local_static_guard & 1)) {
         BSScript_Variable_QNoneValue_local_static_guard |= 1;
         BSScript_Variable_QNoneValue_noneVar.rawType = 0;
@@ -8615,12 +8615,12 @@ bool CallNativeFunction(void* stack, NativeFunction function, uint32_t first, vo
     }
     PapyrusVariable none;
     BSScript_Variable_Assign(&none, &BSScript_Variable_QNoneValue_noneVar);
-    uint64_t swapped = result->rawType;
-    result->rawType = none.rawType;
+    uint64_t swapped = arRetValue->rawType;
+    arRetValue->rawType = none.rawType;
     none.rawType = swapped;
     swapped = none.value;
-    none.value = result->value;
-    result->value = swapped;
+    none.value = arRetValue->value;
+    arRetValue->value = swapped;
     BSScript_Variable_Cleanup(&none);
     return true;
 }
@@ -8638,9 +8638,9 @@ extern "C" void BSScript_Variable_Cleanup(PapyrusVariable* variable);
 typedef void (*NativeFunction)(void* vm, uint32_t stackID, void* base, uint32_t first);
 
 // src: reasoned name (calls the static native function pointer with no base object and one argument, then resets the result to none)
-bool CallNativeFunction(void* stack, NativeFunction function, uint32_t first, void* vm, uint32_t stackID, PapyrusVariable* result)
+bool CallNativeFunction(void* stack, NativeFunction apStub, uint32_t p1, void* apVM, uint32_t auiStackID, PapyrusVariable* arRetValue)
 {
-    function(vm, stackID, 0, first);
+    apStub(apVM, auiStackID, 0, p1);
     if (!(BSScript_Variable_QNoneValue_local_static_guard & 1)) {
         BSScript_Variable_QNoneValue_local_static_guard |= 1;
         BSScript_Variable_QNoneValue_noneVar.rawType = 0;
@@ -8650,12 +8650,12 @@ bool CallNativeFunction(void* stack, NativeFunction function, uint32_t first, vo
     }
     PapyrusVariable none;
     BSScript_Variable_Assign(&none, &BSScript_Variable_QNoneValue_noneVar);
-    uint64_t swapped = result->rawType;
-    result->rawType = none.rawType;
+    uint64_t swapped = arRetValue->rawType;
+    arRetValue->rawType = none.rawType;
     none.rawType = swapped;
     swapped = none.value;
-    none.value = result->value;
-    result->value = swapped;
+    none.value = arRetValue->value;
+    arRetValue->value = swapped;
     BSScript_Variable_Cleanup(&none);
     return true;
 }
@@ -8768,9 +8768,9 @@ extern "C" void BSScript_Variable_Cleanup(PapyrusVariable* variable);
 typedef void (*NativeFunction)(void* vm, uint32_t stackID, void* base, float first);
 
 // src: reasoned name (calls the static native function pointer with no base object and one argument, then resets the result to none)
-bool CallNativeFunction(void* stack, NativeFunction function, float first, void* vm, uint32_t stackID, PapyrusVariable* result)
+bool CallNativeFunction(void* stack, NativeFunction apStub, float p1, void* apVM, uint32_t auiStackID, PapyrusVariable* arRetValue)
 {
-    function(vm, stackID, 0, first);
+    apStub(apVM, auiStackID, 0, p1);
     if (!(BSScript_Variable_QNoneValue_local_static_guard & 1)) {
         BSScript_Variable_QNoneValue_local_static_guard |= 1;
         BSScript_Variable_QNoneValue_noneVar.rawType = 0;
@@ -8780,12 +8780,12 @@ bool CallNativeFunction(void* stack, NativeFunction function, float first, void*
     }
     PapyrusVariable none;
     BSScript_Variable_Assign(&none, &BSScript_Variable_QNoneValue_noneVar);
-    uint64_t swapped = result->rawType;
-    result->rawType = none.rawType;
+    uint64_t swapped = arRetValue->rawType;
+    arRetValue->rawType = none.rawType;
     none.rawType = swapped;
     swapped = none.value;
-    none.value = result->value;
-    result->value = swapped;
+    none.value = arRetValue->value;
+    arRetValue->value = swapped;
     BSScript_Variable_Cleanup(&none);
     return true;
 }
@@ -8803,9 +8803,9 @@ extern "C" void BSScript_Variable_Cleanup(PapyrusVariable* variable);
 typedef void (*NativeFunction)(void* vm, uint32_t stackID, void* base, float first, float second, float third);
 
 // src: reasoned name (calls the static native function pointer with no base object and 3 arguments, then resets the result to none)
-bool CallNativeFunction(void* stack, NativeFunction function, float first, float second, float third, void* vm, uint32_t stackID, PapyrusVariable* result)
+bool CallNativeFunction(void* stack, NativeFunction apStub, float p1, float p2, float p3, void* apVM, uint32_t auiStackID, PapyrusVariable* arRetValue)
 {
-    function(vm, stackID, 0, first, second, third);
+    apStub(apVM, auiStackID, 0, p1, p2, p3);
     if (!(BSScript_Variable_QNoneValue_local_static_guard & 1)) {
         BSScript_Variable_QNoneValue_local_static_guard |= 1;
         BSScript_Variable_QNoneValue_noneVar.rawType = 0;
@@ -8815,12 +8815,12 @@ bool CallNativeFunction(void* stack, NativeFunction function, float first, float
     }
     PapyrusVariable none;
     BSScript_Variable_Assign(&none, &BSScript_Variable_QNoneValue_noneVar);
-    uint64_t swapped = result->rawType;
-    result->rawType = none.rawType;
+    uint64_t swapped = arRetValue->rawType;
+    arRetValue->rawType = none.rawType;
     none.rawType = swapped;
     swapped = none.value;
-    none.value = result->value;
-    result->value = swapped;
+    none.value = arRetValue->value;
+    arRetValue->value = swapped;
     BSScript_Variable_Cleanup(&none);
     return true;
 }
@@ -8897,12 +8897,12 @@ static inline const Variable& EmptyVariable()
 
 typedef void (*ItemCallback)(void* context, uint32_t argument, Item* item, void* extra);
 
-bool BSScript_NativeFunction1_StubHandler_CallStub_StaticFunctionTag_Actor_1(ItemSource*, ItemCallback callback, void* extra, void* context, uint32_t argument,
-                   Variable* result)
+bool BSScript_NativeFunction1_StubHandler_CallStub_StaticFunctionTag_Actor_1(ItemSource*, ItemCallback apStub, void* p1, void* apVM, uint32_t auiStackID,
+                   Variable* arRetValue)
 {
-    callback(context, argument, 0, extra);
+    apStub(apVM, auiStackID, 0, p1);
     Variable empty(EmptyVariable());
-    empty.Swap(*result);
+    empty.Swap(*arRetValue);
     return true;
 }
 }   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_StaticFunctionTag_Actor_1
@@ -8919,9 +8919,9 @@ extern "C" void BSScript_Variable_Cleanup(PapyrusVariable* variable);
 typedef void (*NativeFunction)(void* vm, uint32_t stackID, void* base, void* first, uint32_t second);
 
 // src: reasoned name (calls the static native function pointer with no base object and 2 arguments, then resets the result to none)
-bool CallNativeFunction(void* stack, NativeFunction function, void* first, uint32_t second, void* vm, uint32_t stackID, PapyrusVariable* result)
+bool CallNativeFunction(void* stack, NativeFunction apStub, void* p1, uint32_t p2, void* apVM, uint32_t auiStackID, PapyrusVariable* arRetValue)
 {
-    function(vm, stackID, 0, first, second);
+    apStub(apVM, auiStackID, 0, p1, p2);
     if (!(BSScript_Variable_QNoneValue_local_static_guard & 1)) {
         BSScript_Variable_QNoneValue_local_static_guard |= 1;
         BSScript_Variable_QNoneValue_noneVar.rawType = 0;
@@ -8931,12 +8931,12 @@ bool CallNativeFunction(void* stack, NativeFunction function, void* first, uint3
     }
     PapyrusVariable none;
     BSScript_Variable_Assign(&none, &BSScript_Variable_QNoneValue_noneVar);
-    uint64_t swapped = result->rawType;
-    result->rawType = none.rawType;
+    uint64_t swapped = arRetValue->rawType;
+    arRetValue->rawType = none.rawType;
     none.rawType = swapped;
     swapped = none.value;
-    none.value = result->value;
-    result->value = swapped;
+    none.value = arRetValue->value;
+    arRetValue->value = swapped;
     BSScript_Variable_Cleanup(&none);
     return true;
 }
@@ -9013,12 +9013,12 @@ static inline const Variable& EmptyVariable()
 
 typedef void (*ItemCallback)(void* context, uint32_t argument, Item* item, void* extra, void* secondExtra);
 
-bool BSScript_NativeFunction2_StubHandler_CallStub_BGSCameraShot(ItemSource*, ItemCallback callback, void* extra, void* secondExtra, void* context, uint32_t argument,
-                   Variable* result)
+bool BSScript_NativeFunction2_StubHandler_CallStub_BGSCameraShot(ItemSource*, ItemCallback apStub, void* p1, void* p2, void* apVM, uint32_t auiStackID,
+                   Variable* arRetValue)
 {
-    callback(context, argument, 0, extra, secondExtra);
+    apStub(apVM, auiStackID, 0, p1, p2);
     Variable empty(EmptyVariable());
-    empty.Swap(*result);
+    empty.Swap(*arRetValue);
     return true;
 }
 }   // namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_BGSCameraShot
@@ -9035,9 +9035,9 @@ extern "C" void BSScript_Variable_Cleanup(PapyrusVariable* variable);
 typedef void (*NativeFunction)(void* vm, uint32_t stackID, void* base, void* first, uint32_t second, void* third, void* fourth, void* fifth);
 
 // src: reasoned name (calls the static native function pointer with no base object and 5 arguments, then resets the result to none)
-bool CallNativeFunction(void* stack, NativeFunction function, void* first, uint32_t second, void* third, void* fourth, void* fifth, void* vm, uint32_t stackID, PapyrusVariable* result)
+bool CallNativeFunction(void* stack, NativeFunction apStub, void* p1, uint32_t p2, void* p3, void* p4, void* p5, void* apVM, uint32_t auiStackID, PapyrusVariable* arRetValue)
 {
-    function(vm, stackID, 0, first, second, third, fourth, fifth);
+    apStub(apVM, auiStackID, 0, p1, p2, p3, p4, p5);
     if (!(BSScript_Variable_QNoneValue_local_static_guard & 1)) {
         BSScript_Variable_QNoneValue_local_static_guard |= 1;
         BSScript_Variable_QNoneValue_noneVar.rawType = 0;
@@ -9047,12 +9047,12 @@ bool CallNativeFunction(void* stack, NativeFunction function, void* first, uint3
     }
     PapyrusVariable none;
     BSScript_Variable_Assign(&none, &BSScript_Variable_QNoneValue_noneVar);
-    uint64_t swapped = result->rawType;
-    result->rawType = none.rawType;
+    uint64_t swapped = arRetValue->rawType;
+    arRetValue->rawType = none.rawType;
     none.rawType = swapped;
     swapped = none.value;
-    none.value = result->value;
-    result->value = swapped;
+    none.value = arRetValue->value;
+    arRetValue->value = swapped;
     BSScript_Variable_Cleanup(&none);
     return true;
 }
@@ -9070,9 +9070,9 @@ extern "C" void BSScript_Variable_Cleanup(PapyrusVariable* variable);
 typedef void (*NativeFunction)(void* vm, uint32_t stackID, void* base, void* first, float second, float third);
 
 // src: reasoned name (calls the static native function pointer with no base object and 3 arguments, then resets the result to none)
-bool CallNativeFunction(void* stack, NativeFunction function, void* first, float second, float third, void* vm, uint32_t stackID, PapyrusVariable* result)
+bool CallNativeFunction(void* stack, NativeFunction apStub, void* p1, float p2, float p3, void* apVM, uint32_t auiStackID, PapyrusVariable* arRetValue)
 {
-    function(vm, stackID, 0, first, second, third);
+    apStub(apVM, auiStackID, 0, p1, p2, p3);
     if (!(BSScript_Variable_QNoneValue_local_static_guard & 1)) {
         BSScript_Variable_QNoneValue_local_static_guard |= 1;
         BSScript_Variable_QNoneValue_noneVar.rawType = 0;
@@ -9082,12 +9082,12 @@ bool CallNativeFunction(void* stack, NativeFunction function, void* first, float
     }
     PapyrusVariable none;
     BSScript_Variable_Assign(&none, &BSScript_Variable_QNoneValue_noneVar);
-    uint64_t swapped = result->rawType;
-    result->rawType = none.rawType;
+    uint64_t swapped = arRetValue->rawType;
+    arRetValue->rawType = none.rawType;
     none.rawType = swapped;
     swapped = none.value;
-    none.value = result->value;
-    result->value = swapped;
+    none.value = arRetValue->value;
+    arRetValue->value = swapped;
     BSScript_Variable_Cleanup(&none);
     return true;
 }
@@ -9105,9 +9105,9 @@ extern "C" void BSScript_Variable_Cleanup(PapyrusVariable* variable);
 typedef void (*NativeFunction)(void* vm, uint32_t stackID, void* base, bool first, bool second);
 
 // src: reasoned name (calls the static native function pointer with no base object and 2 arguments, then resets the result to none)
-bool CallNativeFunction(void* stack, NativeFunction function, bool first, bool second, void* vm, uint32_t stackID, PapyrusVariable* result)
+bool CallNativeFunction(void* stack, NativeFunction apStub, bool p1, bool p2, void* apVM, uint32_t auiStackID, PapyrusVariable* arRetValue)
 {
-    function(vm, stackID, 0, first, second);
+    apStub(apVM, auiStackID, 0, p1, p2);
     if (!(BSScript_Variable_QNoneValue_local_static_guard & 1)) {
         BSScript_Variable_QNoneValue_local_static_guard |= 1;
         BSScript_Variable_QNoneValue_noneVar.rawType = 0;
@@ -9117,12 +9117,12 @@ bool CallNativeFunction(void* stack, NativeFunction function, bool first, bool s
     }
     PapyrusVariable none;
     BSScript_Variable_Assign(&none, &BSScript_Variable_QNoneValue_noneVar);
-    uint64_t swapped = result->rawType;
-    result->rawType = none.rawType;
+    uint64_t swapped = arRetValue->rawType;
+    arRetValue->rawType = none.rawType;
     none.rawType = swapped;
     swapped = none.value;
-    none.value = result->value;
-    result->value = swapped;
+    none.value = arRetValue->value;
+    arRetValue->value = swapped;
     BSScript_Variable_Cleanup(&none);
     return true;
 }
@@ -9140,9 +9140,9 @@ extern "C" void BSScript_Variable_Cleanup(PapyrusVariable* variable);
 typedef void (*NativeFunction)(void* vm, uint32_t stackID, void* base, bool first, bool second, float third, float fourth, bool fifth);
 
 // src: reasoned name (calls the static native function pointer with no base object and 5 arguments, then resets the result to none)
-bool CallNativeFunction(void* stack, NativeFunction function, bool first, bool second, float third, float fourth, bool fifth, void* vm, uint32_t stackID, PapyrusVariable* result)
+bool CallNativeFunction(void* stack, NativeFunction apStub, bool p1, bool p2, float p3, float p4, bool p5, void* apVM, uint32_t auiStackID, PapyrusVariable* arRetValue)
 {
-    function(vm, stackID, 0, first, second, third, fourth, fifth);
+    apStub(apVM, auiStackID, 0, p1, p2, p3, p4, p5);
     if (!(BSScript_Variable_QNoneValue_local_static_guard & 1)) {
         BSScript_Variable_QNoneValue_local_static_guard |= 1;
         BSScript_Variable_QNoneValue_noneVar.rawType = 0;
@@ -9152,12 +9152,12 @@ bool CallNativeFunction(void* stack, NativeFunction function, bool first, bool s
     }
     PapyrusVariable none;
     BSScript_Variable_Assign(&none, &BSScript_Variable_QNoneValue_noneVar);
-    uint64_t swapped = result->rawType;
-    result->rawType = none.rawType;
+    uint64_t swapped = arRetValue->rawType;
+    arRetValue->rawType = none.rawType;
     none.rawType = swapped;
     swapped = none.value;
-    none.value = result->value;
-    result->value = swapped;
+    none.value = arRetValue->value;
+    arRetValue->value = swapped;
     BSScript_Variable_Cleanup(&none);
     return true;
 }
@@ -9175,9 +9175,9 @@ extern "C" void BSScript_Variable_Cleanup(PapyrusVariable* variable);
 typedef void (*NativeFunction)(void* vm, uint32_t stackID, void* base, bool first, bool second, bool third);
 
 // src: reasoned name (calls the static native function pointer with no base object and 3 arguments, then resets the result to none)
-bool CallNativeFunction(void* stack, NativeFunction function, bool first, bool second, bool third, void* vm, uint32_t stackID, PapyrusVariable* result)
+bool CallNativeFunction(void* stack, NativeFunction apStub, bool p1, bool p2, bool p3, void* apVM, uint32_t auiStackID, PapyrusVariable* arRetValue)
 {
-    function(vm, stackID, 0, first, second, third);
+    apStub(apVM, auiStackID, 0, p1, p2, p3);
     if (!(BSScript_Variable_QNoneValue_local_static_guard & 1)) {
         BSScript_Variable_QNoneValue_local_static_guard |= 1;
         BSScript_Variable_QNoneValue_noneVar.rawType = 0;
@@ -9187,12 +9187,12 @@ bool CallNativeFunction(void* stack, NativeFunction function, bool first, bool s
     }
     PapyrusVariable none;
     BSScript_Variable_Assign(&none, &BSScript_Variable_QNoneValue_noneVar);
-    uint64_t swapped = result->rawType;
-    result->rawType = none.rawType;
+    uint64_t swapped = arRetValue->rawType;
+    arRetValue->rawType = none.rawType;
     none.rawType = swapped;
     swapped = none.value;
-    none.value = result->value;
-    result->value = swapped;
+    none.value = arRetValue->value;
+    arRetValue->value = swapped;
     BSScript_Variable_Cleanup(&none);
     return true;
 }
@@ -9231,18 +9231,18 @@ struct Variable {
 // src: PC_PDB_2019 0x1413cbd40
 bool CallStub(
     Variable& self,
-    bool (*fn)(void*, uint32_t, void*),
-    void* vm,
-    uint32_t stackId,
-    Variable& outResult)
+    bool (*apStub)(void*, uint32_t, void*),
+    void* apVM,
+    uint32_t auiStackID,
+    Variable& arRetValue)
 {
     (void)self;
-    bool ret = fn(vm, stackId, nullptr);
+    bool ret = apStub(apVM, auiStackID, nullptr);
     Variable temp(TypeInfo(5));
     if (BSScript_TypeInfo_GetRawType(&temp) == 5) {
         temp.value = ret ? 1ull : 0ull;
     }
-    temp.Swap(outResult);
+    temp.Swap(arRetValue);
     return true;
 }
 }   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_StaticFunctionTag_bool_1
@@ -9296,15 +9296,15 @@ struct Owner
 };
 
 // Calls the getter and returns its answer as a boolean script variable.
-bool Owner::BSScript_NativeFunction1_StubHandler_CallStub_StaticFunctionTag_bool_float_1(Getter getter, float argument, void* object, uint32_t index, Variable* result)
+bool Owner::BSScript_NativeFunction1_StubHandler_CallStub_StaticFunctionTag_bool_float_1(Getter apStub, float p1, void* apVM, uint32_t auiStackID, Variable* arRetValue)
 {
-    uint8_t answer = getter(object, index, NULL, argument);
+    uint8_t answer = apStub(apVM, auiStackID, NULL, p1);
     Variable variable;
     variable.type = TypeInfo(5);
     variable.value = 0;
     variable.SetBool(answer != 0);
-    Swap(variable.type, result->type);
-    Swap(variable.value, result->value);
+    Swap(variable.type, arRetValue->type);
+    Swap(variable.value, arRetValue->value);
     variable.BSScript_Variable_Cleanup();
     return true;
 }
@@ -9497,11 +9497,11 @@ static inline bool IsObjectType(const void* var) {
 }
 
 // src: reasoned name (unpack Papyrus object variable to form pointer for form type 0x62)
-void* UnpackScriptForm(const void* var) {
+void* UnpackScriptForm(const void* akVar) {
     void* result = 0;
-    bool valid = IsObjectType(var);
+    bool valid = IsObjectType(akVar);
     if (valid) {
-        void* obj = BSScript_Variable_AsObjectReference(var)->obj;
+        void* obj = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj) {
             valid = BSScript_Object_pHandlePolicy->IsHandleObjectAvailable(0x62u, BSScript_Object_GetHandle(obj));
         } else {
@@ -9509,7 +9509,7 @@ void* UnpackScriptForm(const void* var) {
         }
     }
     if (valid) {
-        void* obj2 = BSScript_Variable_AsObjectReference(var)->obj;
+        void* obj2 = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj2) {
             uint64_t handle = BSScript_Object_GetHandle(obj2);
             if (BSScript_Object_pHandlePolicy->HandleIsType(handle)) {
@@ -9567,13 +9567,13 @@ extern BSScript::IObjectHandlePolicy* BSScript_Object_pHandlePolicy;  // the scr
 
 // Returns the game object of handle type 0x63 bound to a script variable, or null when the variable holds
 // no object, its handle is of another type, or the handle's object is not available.
-void* BSScript_TypeTraits_BGSCameraShot_ExtractFromVariable(const BSScript::Variable* variable)
+void* BSScript_TypeTraits_BGSCameraShot_ExtractFromVariable(const BSScript::Variable* akVar)
 {
     BSScript::Object* object = 0;
-    bool valid = variable->IsObject();
+    bool valid = akVar->IsObject();
     if (valid)
     {
-        object = variable->BSScript_Variable_AsObjectReference().object;
+        object = akVar->BSScript_Variable_AsObjectReference().object;
         if (!object)
             valid = false;
     }
@@ -9581,7 +9581,7 @@ void* BSScript_TypeTraits_BGSCameraShot_ExtractFromVariable(const BSScript::Vari
     {
         if (BSScript_Object_pHandlePolicy->HandleIsType(0x63, object->BSScript_Object_GetHandle()))
         {
-            BSScript::Object* bound = variable->BSScript_Variable_AsObjectReference().object;
+            BSScript::Object* bound = akVar->BSScript_Variable_AsObjectReference().object;
             if (bound)
             {
                 uint64_t handle = bound->BSScript_Object_GetHandle();
@@ -9607,11 +9607,11 @@ static inline bool IsObjectType(const void* var) {
 }
 
 // src: reasoned name (unpack Papyrus object variable to form pointer for form type 0x5e)
-void* UnpackScriptForm(const void* var) {
+void* UnpackScriptForm(const void* akVar) {
     void* result = 0;
-    bool valid = IsObjectType(var);
+    bool valid = IsObjectType(akVar);
     if (valid) {
-        void* obj = BSScript_Variable_AsObjectReference(var)->obj;
+        void* obj = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj) {
             valid = BSScript_Object_pHandlePolicy->IsHandleObjectAvailable(0x5eu, BSScript_Object_GetHandle(obj));
         } else {
@@ -9619,7 +9619,7 @@ void* UnpackScriptForm(const void* var) {
         }
     }
     if (valid) {
-        void* obj2 = BSScript_Variable_AsObjectReference(var)->obj;
+        void* obj2 = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj2) {
             uint64_t handle = BSScript_Object_GetHandle(obj2);
             if (BSScript_Object_pHandlePolicy->HandleIsType(handle)) {
@@ -9643,11 +9643,11 @@ static inline bool IsObjectType(const void* var) {
 }
 
 // src: reasoned name (unpack Papyrus object variable to form pointer for form type 0x84)
-void* UnpackScriptForm(const void* var) {
+void* UnpackScriptForm(const void* akVar) {
     void* result = 0;
-    bool valid = IsObjectType(var);
+    bool valid = IsObjectType(akVar);
     if (valid) {
-        void* obj = BSScript_Variable_AsObjectReference(var)->obj;
+        void* obj = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj) {
             valid = BSScript_Object_pHandlePolicy->IsHandleObjectAvailable(0x84u, BSScript_Object_GetHandle(obj));
         } else {
@@ -9655,7 +9655,7 @@ void* UnpackScriptForm(const void* var) {
         }
     }
     if (valid) {
-        void* obj2 = BSScript_Variable_AsObjectReference(var)->obj;
+        void* obj2 = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj2) {
             uint64_t handle = BSScript_Object_GetHandle(obj2);
             if (BSScript_Object_pHandlePolicy->HandleIsType(handle)) {
@@ -9706,10 +9706,10 @@ void* BSScript_Stack_GetStackFrameVariable(void* stack, BSScriptStackFrame* fram
 void* BSScript_TypeTraits_ActorValueInfo_ExtractFromVariable_BGSGameBindings(void* variable, void* out);
 
 // src: reasoned name: fetch native-call argument <index> from the papyrus stack frame and unpack it (null past the end)
-void* UnpackStackFrameArgument(BSScriptStackFrame* frame, uint32_t index, uint32_t pageHint, void* out)
+void* UnpackStackFrameArgument(BSScriptStackFrame* akFrame, uint32_t auiIndex, uint32_t auiPageHint, void* arVM)
 {
-    if (index < frame->size) {
-        return BSScript_TypeTraits_ActorValueInfo_ExtractFromVariable_BGSGameBindings(BSScript_Stack_GetStackFrameVariable(frame->parent, frame, index, pageHint), out);
+    if (auiIndex < akFrame->size) {
+        return BSScript_TypeTraits_ActorValueInfo_ExtractFromVariable_BGSGameBindings(BSScript_Stack_GetStackFrameVariable(akFrame->parent, akFrame, auiIndex, auiPageHint), arVM);
     }
     return nullptr;
 }
@@ -9723,10 +9723,10 @@ void* BSScript_Stack_GetStackFrameVariable(void* stack, BSScriptStackFrame* fram
 void* BSScript_TypeTraits_BGSCameraShot_ExtractFromVariable(void* variable, void* out);
 
 // src: reasoned name: fetch native-call argument <index> from the papyrus stack frame and unpack it (null past the end)
-void* UnpackStackFrameArgument(BSScriptStackFrame* frame, uint32_t index, uint32_t pageHint, void* out)
+void* UnpackStackFrameArgument(BSScriptStackFrame* akFrame, uint32_t auiIndex, uint32_t auiPageHint, void* arVM)
 {
-    if (index < frame->size) {
-        return BSScript_TypeTraits_BGSCameraShot_ExtractFromVariable(BSScript_Stack_GetStackFrameVariable(frame->parent, frame, index, pageHint), out);
+    if (auiIndex < akFrame->size) {
+        return BSScript_TypeTraits_BGSCameraShot_ExtractFromVariable(BSScript_Stack_GetStackFrameVariable(akFrame->parent, akFrame, auiIndex, auiPageHint), arVM);
     }
     return nullptr;
 }
@@ -9740,10 +9740,10 @@ void* BSScript_Stack_GetStackFrameVariable(void* stack, BSScriptStackFrame* fram
 void* BSScript_TypeTraits_BGSListForm_ExtractFromVariable(void* variable, void* out);
 
 // src: reasoned name: fetch native-call argument <index> from the papyrus stack frame and unpack it (null past the end)
-void* UnpackStackFrameArgument(BSScriptStackFrame* frame, uint32_t index, uint32_t pageHint, void* out)
+void* UnpackStackFrameArgument(BSScriptStackFrame* akFrame, uint32_t auiIndex, uint32_t auiPageHint, void* arVM)
 {
-    if (index < frame->size) {
-        return BSScript_TypeTraits_BGSListForm_ExtractFromVariable(BSScript_Stack_GetStackFrameVariable(frame->parent, frame, index, pageHint), out);
+    if (auiIndex < akFrame->size) {
+        return BSScript_TypeTraits_BGSListForm_ExtractFromVariable(BSScript_Stack_GetStackFrameVariable(akFrame->parent, akFrame, auiIndex, auiPageHint), arVM);
     }
     return nullptr;
 }
@@ -9769,10 +9769,10 @@ struct StackFrame
 ScriptVariable* BSScript_Stack_GetStackFrameVariable(ScriptVM* a_vm, StackFrame* a_array, unsigned int a_index, unsigned int a_part);
 void* BSScript_TypeTraits_BGSSoundDescriptorForm_ExtractFromVariable(ScriptVariable* a_variable, void* a_out);
 
-void* StackFrame::BSScript_TypeTraits_BGSSoundDescriptorForm_GetFromStackFrame(unsigned int a_index, unsigned int a_part, void* a_out)
+void* StackFrame::BSScript_TypeTraits_BGSSoundDescriptorForm_GetFromStackFrame(unsigned int auiIndex, unsigned int auiPageHint, void* arVM)
 {
-    if (a_index < uiSize) {
-        return BSScript_TypeTraits_BGSSoundDescriptorForm_ExtractFromVariable(BSScript_Stack_GetStackFrameVariable(vm, this, a_index, a_part), a_out);
+    if (auiIndex < uiSize) {
+        return BSScript_TypeTraits_BGSSoundDescriptorForm_ExtractFromVariable(BSScript_Stack_GetStackFrameVariable(vm, this, auiIndex, auiPageHint), arVM);
     }
     return 0;
 }
@@ -10377,11 +10377,11 @@ namespace BSScript {
 
 // Calls the native function; it takes no arguments from the caller's stack frame.  src: modding community
 template <class Base, class R>
-bool NativeFunction0<Base, R>::MarshallAndDispatch(Variable& baseValue, IVirtualMachine& vm, uint32_t stackID,
-                                                   Variable& result, const StackFrame& frame) const
+bool NativeFunction0<Base, R>::MarshallAndDispatch(Variable& arSelf, IVirtualMachine& arVM, uint32_t auiStackID,
+                                                   Variable& arRetVal, const StackFrame& arStackFrame) const
 {
-    BSScript_Stack_GetPageForFrame(frame.parent, &frame);
-    return BSScript_NativeFunction0_StubHandler_CallStub_StaticFunctionTag_int(baseValue, callback, vm, stackID, result);
+    BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
+    return BSScript_NativeFunction0_StubHandler_CallStub_StaticFunctionTag_int(arSelf, callback, arVM, auiStackID, arRetVal);
 }
 
 template bool NativeFunction0<BSScript::StaticFunctionTag, int>::MarshallAndDispatch(
@@ -10446,11 +10446,11 @@ namespace BSScript {
 
 // Calls the native function; it takes no arguments from the caller's stack frame.  src: modding community
 template <class Base, class R>
-bool NativeFunction0<Base, R>::MarshallAndDispatch(Variable& baseValue, IVirtualMachine& vm, uint32_t stackID,
-                                                   Variable& result, const StackFrame& frame) const
+bool NativeFunction0<Base, R>::MarshallAndDispatch(Variable& arSelf, IVirtualMachine& arVM, uint32_t auiStackID,
+                                                   Variable& arRetVal, const StackFrame& arStackFrame) const
 {
-    BSScript_Stack_GetPageForFrame(frame.parent, &frame);
-    return BSScript_NativeFunction0_StubHandler_CallStub_StaticFunctionTag_float(baseValue, callback, vm, stackID, result);
+    BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
+    return BSScript_NativeFunction0_StubHandler_CallStub_StaticFunctionTag_float(arSelf, callback, arVM, auiStackID, arRetVal);
 }
 
 template bool NativeFunction0<BSScript::StaticFunctionTag, float>::MarshallAndDispatch(
@@ -10535,15 +10535,15 @@ namespace BSScript {
 
 // Calls the static native function and stores its packed return value in result.  src: modding community
 template <class Base, class R>
-bool NativeFunction0<Base, R>::MarshallAndDispatch(Variable& baseValue, IVirtualMachine& vm, uint32_t stackID,
-                                                   Variable& result, const StackFrame& frame) const
+bool NativeFunction0<Base, R>::MarshallAndDispatch(Variable& arSelf, IVirtualMachine& arVM, uint32_t auiStackID,
+                                                   Variable& arRetVal, const StackFrame& arStackFrame) const
 {
-    BSScript_Stack_GetPageForFrame(frame.parent, &frame);
+    BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
     Callback function = callback;
-    R value = function(vm, stackID, 0);
-    Variable packed = BSScript_Internal_CreateVarFromValue_Actor_BGSGameBindings(value, vm);
-    std::swap(result.type, packed.type);
-    std::swap(packed.value.raw, result.value.raw);
+    R value = function(arVM, auiStackID, 0);
+    Variable packed = BSScript_Internal_CreateVarFromValue_Actor_BGSGameBindings(value, arVM);
+    std::swap(arRetVal.type, packed.type);
+    std::swap(packed.value.raw, arRetVal.value.raw);
     return true;
 }
 
@@ -10590,16 +10590,16 @@ struct NativeFunction
                        ScriptValue& result, const StackFrame& frame);
 };
 
-bool NativeFunction::BSScript_NativeFunction0_MarshallAndDispatch(const ScriptValue*, ScriptVM* vm, uint32_t stackId,
-                                  ScriptValue& result, const StackFrame& frame)
+bool NativeFunction::BSScript_NativeFunction0_MarshallAndDispatch(const ScriptValue*, ScriptVM* arVM, uint32_t auiStackID,
+                                  ScriptValue& arRetVal, const StackFrame& arStackFrame)
 {
-    BSScript_Stack_GetPageForFrame(frame.stack, &frame);
+    BSScript_Stack_GetPageForFrame(arStackFrame.stack, &arStackFrame);
 
     const NativeCallback invoke = callback;
     ScriptValue value;
-    BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameBindings(&value, invoke(vm, stackId, 0), vm);
-    std::swap(result.type, value.type);
-    std::swap(value.payload, result.payload);
+    BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameBindings(&value, invoke(arVM, auiStackID, 0), arVM);
+    std::swap(arRetVal.type, value.type);
+    std::swap(value.payload, arRetVal.payload);
     BSScript_Variable_Cleanup(&value);
     return true;
 }
@@ -10681,15 +10681,15 @@ namespace BSScript {
 
 // Calls the static native function and stores its packed return value in result.  src: modding community
 template <class Base, class R>
-bool NativeFunction0<Base, R>::MarshallAndDispatch(Variable& baseValue, IVirtualMachine& vm, uint32_t stackID,
-                                                   Variable& result, const StackFrame& frame) const
+bool NativeFunction0<Base, R>::MarshallAndDispatch(Variable& arSelf, IVirtualMachine& arVM, uint32_t auiStackID,
+                                                   Variable& arRetVal, const StackFrame& arStackFrame) const
 {
-    BSScript_Stack_GetPageForFrame(frame.parent, &frame);
+    BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
     Callback function = callback;
-    R value = function(vm, stackID, 0);
-    Variable packed = BSScript_Internal_CreateVarFromValue_ActorValueInfo_BGSGameBindings(value, vm);
-    std::swap(result.type, packed.type);
-    std::swap(packed.value.raw, result.value.raw);
+    R value = function(arVM, auiStackID, 0);
+    Variable packed = BSScript_Internal_CreateVarFromValue_ActorValueInfo_BGSGameBindings(value, arVM);
+    std::swap(arRetVal.type, packed.type);
+    std::swap(packed.value.raw, arRetVal.value.raw);
     return true;
 }
 
@@ -10718,10 +10718,10 @@ void BSScript_Stack_GetPageForFrame(void* first, ScriptStackFrameArgs* args);
 bool BSScript_NativeFunction0_StubHandler_CallStub_StaticFunctionTag_ArrayWrapper(void* vm, void* callback, void* stack, uint32_t stackId, void* policy);
 
 // src: reasoned name (prepares the argument frame, then forwards to the callback dispatcher)
-bool ScriptNativeCall::Run(void* vm, void* stack, uint32_t stackId, void* policy, ScriptStackFrameArgs* args)
+bool ScriptNativeCall::Run(void* arSelf, void* arVM, uint32_t auiStackID, void* arRetVal, ScriptStackFrameArgs* arStackFrame)
 {
-    BSScript_Stack_GetPageForFrame(args->first, args);
-    return BSScript_NativeFunction0_StubHandler_CallStub_StaticFunctionTag_ArrayWrapper(vm, callback, stack, stackId, policy);
+    BSScript_Stack_GetPageForFrame(arStackFrame->first, arStackFrame);
+    return BSScript_NativeFunction0_StubHandler_CallStub_StaticFunctionTag_ArrayWrapper(arSelf, callback, arVM, auiStackID, arRetVal);
 }
 }   // namespace ns_BSScript_NativeFunction0_MarshallAndDispatch_ArrayWrapper_Actor
 
@@ -10781,11 +10781,11 @@ namespace BSScript {
 
 // Calls the native function; it takes no arguments from the caller's stack frame.  src: modding community
 template <class Base, class R>
-bool NativeFunction0<Base, R>::MarshallAndDispatch(Variable& baseValue, IVirtualMachine& vm, uint32_t stackID,
-                                                   Variable& result, const StackFrame& frame) const
+bool NativeFunction0<Base, R>::MarshallAndDispatch(Variable& arSelf, IVirtualMachine& arVM, uint32_t auiStackID,
+                                                   Variable& arRetVal, const StackFrame& arStackFrame) const
 {
-    BSScript_Stack_GetPageForFrame(frame.parent, &frame);
-    return BSScript_NativeFunction0_StubHandler_CallStub_StaticFunctionTag_bool_1(baseValue, callback, vm, stackID, result);
+    BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
+    return BSScript_NativeFunction0_StubHandler_CallStub_StaticFunctionTag_bool_1(arSelf, callback, arVM, auiStackID, arRetVal);
 }
 
 template bool NativeFunction0<BSScript::StaticFunctionTag, bool>::MarshallAndDispatch(
@@ -10832,12 +10832,12 @@ void* BSScript_Stack_GetStackFrameVariable(void* object, StackFrame* block, int3
 void* BSScript_Variable_AsStringReference(void* object);
 uint64_t BSScript_NativeFunction1_StubHandler_CallStub_StaticFunctionTag_int_BSFixedString(void* first, void* handler, void* name, void* second, int32_t flag, void* last);
 
-uint64_t BSScript_NativeFunction1_MarshallAndDispatch_StaticFunctionTag_int(NativeFunctionOwner* owner, void* first, void* second, int32_t flag, void* last, StackFrame* block)
+uint64_t BSScript_NativeFunction1_MarshallAndDispatch_StaticFunctionTag_int(NativeFunctionOwner* owner, void* arSelf, void* arVM, int32_t auiStackID, void* arRetVal, StackFrame* arStackFrame)
 {
-    int32_t value = BSScript_Stack_GetPageForFrame(block->object, block);
+    int32_t value = BSScript_Stack_GetPageForFrame(arStackFrame->object, arStackFrame);
     BSFixedString* name;
-    if (block->uiSize > 0) {
-        name = static_cast<BSFixedString*>(BSScript_Variable_AsStringReference(BSScript_Stack_GetStackFrameVariable(block->object, block, 0, value)));
+    if (arStackFrame->uiSize > 0) {
+        name = static_cast<BSFixedString*>(BSScript_Variable_AsStringReference(BSScript_Stack_GetStackFrameVariable(arStackFrame->object, arStackFrame, 0, value)));
     } else {
         if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
             BSFixedString_QEmptyString_local_static_guard |= 1;
@@ -10846,7 +10846,7 @@ uint64_t BSScript_NativeFunction1_MarshallAndDispatch_StaticFunctionTag_int(Nati
         }
         name = &BSFixedString_QEmptyString_empty;
     }
-    return BSScript_NativeFunction1_StubHandler_CallStub_StaticFunctionTag_int_BSFixedString(first, owner->handler, name, second, flag, last);
+    return BSScript_NativeFunction1_StubHandler_CallStub_StaticFunctionTag_int_BSFixedString(arSelf, owner->handler, name, arVM, auiStackID, arRetVal);
 }
 }   // namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_StaticFunctionTag_int_BSFixedString
 
@@ -10875,13 +10875,13 @@ extern "C" int BSScript_NativeFunction1_StubHandler_CallStub_StaticFunctionTag_1
 
 // Picks the value the callback should see from the table and forwards everything to
 // the callback helper.  src: reasoned name
-int BSScript_NativeFunction1_MarshallAndDispatch_StaticFunctionTag_BGSGameBindings(CallbackOwner* self, void* a, void* d, int e, void* f, StackFrame* table)
+int BSScript_NativeFunction1_MarshallAndDispatch_StaticFunctionTag_BGSGameBindings(CallbackOwner* self, void* arSelf, void* arVM, int auiStackID, void* arRetVal, StackFrame* arStackFrame)
 {
-    int index = BSScript_Stack_GetPageForFrame(table->m_pOwner, table);
+    int index = BSScript_Stack_GetPageForFrame(arStackFrame->m_pOwner, arStackFrame);
     int value;
-    if (table->m_uiCount > 0)
+    if (arStackFrame->m_uiCount > 0)
     {
-        void* object = BSScript_Stack_GetStackFrameVariable(table->m_pOwner, table, 0, index);
+        void* object = BSScript_Stack_GetStackFrameVariable(arStackFrame->m_pOwner, arStackFrame, 0, index);
         if (BSScript_TypeInfo_GetRawType(object) == 3)
         {
             value = *(int*)((char*)object + 8);
@@ -10892,7 +10892,7 @@ int BSScript_NativeFunction1_MarshallAndDispatch_StaticFunctionTag_BGSGameBindin
     }
     else
         value = 0;
-    return BSScript_NativeFunction1_StubHandler_CallStub_StaticFunctionTag_1_BGSGameBindings(a, self->m_pCallback, value, d, e, f);
+    return BSScript_NativeFunction1_StubHandler_CallStub_StaticFunctionTag_1_BGSGameBindings(arSelf, self->m_pCallback, value, arVM, auiStackID, arRetVal);
 }
 }   // namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_StaticFunctionTag_BGSGameBindings
 
@@ -10930,13 +10930,13 @@ void atexit_BSFixedString_QEmptyString_empty_address();
 bool BSScript_NativeFunction1_StubHandler_CallStub_StaticFunctionTag_float_BSFixedString(VMState* vm, void* callback, FixedString* argument, VMHandle* handle, uint32_t stackID, void* result);
 
 // Call: unpacks the string argument (or an empty string when none was passed) and invokes the callback.
-bool BSScript_NativeFunction1_MarshallAndDispatch_StaticFunctionTag_float(NativeStringFunction* function, VMState* vm, VMHandle* handle, uint32_t stackID, void* result, StackFrame* stack)
+bool BSScript_NativeFunction1_MarshallAndDispatch_StaticFunctionTag_float(NativeStringFunction* function, VMState* arSelf, VMHandle* arVM, uint32_t auiStackID, void* arRetVal, StackFrame* arStackFrame)
 {
-    uint32_t offset = BSScript_Stack_GetPageForFrame(stack->frame, stack);
+    uint32_t offset = BSScript_Stack_GetPageForFrame(arStackFrame->frame, arStackFrame);
     FixedString* argument;
-    if (stack->argumentCount > 0)
+    if (arStackFrame->argumentCount > 0)
     {
-        argument = BSScript_Variable_AsStringReference(BSScript_Stack_GetStackFrameVariable(stack->frame, stack, 0, offset));
+        argument = BSScript_Variable_AsStringReference(BSScript_Stack_GetStackFrameVariable(arStackFrame->frame, arStackFrame, 0, offset));
     }
     else
     {
@@ -10948,7 +10948,7 @@ bool BSScript_NativeFunction1_MarshallAndDispatch_StaticFunctionTag_float(Native
             atexit_atonexit(atexit_BSFixedString_QEmptyString_empty_address);
         }
     }
-    return BSScript_NativeFunction1_StubHandler_CallStub_StaticFunctionTag_float_BSFixedString(vm, function->callback, argument, handle, stackID, result);
+    return BSScript_NativeFunction1_StubHandler_CallStub_StaticFunctionTag_float_BSFixedString(arSelf, function->callback, argument, arVM, auiStackID, arRetVal);
 }
 }   // namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_StaticFunctionTag_float_BSFixedString
 
@@ -11036,16 +11036,16 @@ namespace BSScript {
 
 // Reads the arguments, calls the static native function and stores its packed return value in result.  src: modding community
 template <class Base, class R, class A1>
-bool NativeFunction1<Base, R, A1>::MarshallAndDispatch(Variable& baseValue, IVirtualMachine& vm, uint32_t stackID,
-                                                       Variable& result, const StackFrame& frame) const
+bool NativeFunction1<Base, R, A1>::MarshallAndDispatch(Variable& arSelf, IVirtualMachine& arVM, uint32_t auiStackID,
+                                                       Variable& arRetVal, const StackFrame& arStackFrame) const
 {
-    uint32_t page = BSScript_Stack_GetPageForFrame(frame.parent, &frame);
-    A1 arg1 = 0 < frame.size ? UnpackInt(BSScript_Stack_GetStackFrameVariable(frame.parent, &frame, 0, page)) : A1();
+    uint32_t page = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
+    A1 arg1 = 0 < arStackFrame.size ? UnpackInt(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 0, page)) : A1();
     Callback function = callback;
-    R value = function(vm, stackID, 0, arg1);
-    Variable packed = BSScript_Internal_CreateVarFromValue_TESForm_BGSGameBindings(value, vm);
-    std::swap(result.type, packed.type);
-    std::swap(packed.value.raw, result.value.raw);
+    R value = function(arVM, auiStackID, 0, arg1);
+    Variable packed = BSScript_Internal_CreateVarFromValue_TESForm_BGSGameBindings(value, arVM);
+    std::swap(arRetVal.type, packed.type);
+    std::swap(packed.value.raw, arRetVal.value.raw);
     return true;
 }
 
@@ -11086,12 +11086,12 @@ struct NativeFunction {
 };
 
 // Unpacks the string argument (or an empty string when none was passed) and calls the native callback.
-bool NativeFunction::BSScript_NativeFunction1_MarshallAndDispatch_StaticFunctionTag_BSFixedString_BGSGameBindings(VirtualMachine* vm, void* registry, uint32_t stackID, void* result, StackFrame* frame)
+bool NativeFunction::BSScript_NativeFunction1_MarshallAndDispatch_StaticFunctionTag_BSFixedString_BGSGameBindings(VirtualMachine* arSelf, void* arVM, uint32_t auiStackID, void* arRetVal, StackFrame* arStackFrame)
 {
-    uint32_t offset = BSScript_Stack_GetPageForFrame(frame->parent, frame);
+    uint32_t offset = BSScript_Stack_GetPageForFrame(arStackFrame->parent, arStackFrame);
     BSFixedString* arg;
-    if (frame->argCount > 0) {
-        arg = BSScript_Variable_AsStringReference(BSScript_Stack_GetStackFrameVariable(frame->parent, frame, 0, offset));
+    if (arStackFrame->argCount > 0) {
+        arg = BSScript_Variable_AsStringReference(BSScript_Stack_GetStackFrameVariable(arStackFrame->parent, arStackFrame, 0, offset));
     } else {
         arg = &BSFixedString_QEmptyString_empty;
         if (!(BSFixedString_QEmptyString_local_static_guard & 1)) {
@@ -11100,7 +11100,7 @@ bool NativeFunction::BSScript_NativeFunction1_MarshallAndDispatch_StaticFunction
             atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
         }
     }
-    return BSScript_NativeFunction1_StubHandler_CallStub_StaticFunctionTag_BSFixedString_BGSGameBindings(vm, callback, arg, registry, stackID, result);
+    return BSScript_NativeFunction1_StubHandler_CallStub_StaticFunctionTag_BSFixedString_BGSGameBindings(arSelf, callback, arg, arVM, auiStackID, arRetVal);
 }
 }   // namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_StaticFunctionTag_BSFixedString_BGSGameBindings
 
@@ -11179,12 +11179,12 @@ namespace BSScript {
 
 // Reads the arguments from the caller's stack frame and calls the native function with them.  src: modding community
 template <class Base, class R, class A1>
-bool NativeFunction1<Base, R, A1>::MarshallAndDispatch(Variable& baseValue, IVirtualMachine& vm, uint32_t stackID,
-                                                       Variable& result, const StackFrame& frame) const
+bool NativeFunction1<Base, R, A1>::MarshallAndDispatch(Variable& arSelf, IVirtualMachine& arVM, uint32_t auiStackID,
+                                                       Variable& arRetVal, const StackFrame& arStackFrame) const
 {
-    uint32_t page = BSScript_Stack_GetPageForFrame(frame.parent, &frame);
-    A1 arg1 = 0 < frame.size ? UnpackInt(BSScript_Stack_GetStackFrameVariable(frame.parent, &frame, 0, page)) : A1();
-    return BSScript_NativeFunction1_StubHandler_CallStub_StaticFunctionTag_int(baseValue, callback, arg1, vm, stackID, result);
+    uint32_t page = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
+    A1 arg1 = 0 < arStackFrame.size ? UnpackInt(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 0, page)) : A1();
+    return BSScript_NativeFunction1_StubHandler_CallStub_StaticFunctionTag_int(arSelf, callback, arg1, arVM, auiStackID, arRetVal);
 }
 
 template bool NativeFunction1<BSScript::StaticFunctionTag, void, int>::MarshallAndDispatch(
@@ -11249,11 +11249,11 @@ inline uint32_t ReadUnsignedArgument(StackFrame* frame)
     return 0;
 }
 
-bool NativeFunction::BSScript_NativeFunction1_MarshallAndDispatch_StaticFunctionTag_BGSGameBindings_2(Variable* self, VM* vm, uint32_t stackId,
-                                  Variable* result, StackFrame* frame)
+bool NativeFunction::BSScript_NativeFunction1_MarshallAndDispatch_StaticFunctionTag_BGSGameBindings_2(Variable* arSelf, VM* arVM, uint32_t auiStackID,
+                                  Variable* arRetVal, StackFrame* arStackFrame)
 {
-    const uint32_t argument = ReadUnsignedArgument(frame);
-    return BSScript_NativeFunction1_StubHandler_CallStub_StaticFunctionTag_1_BGSGameBindings_2(self, callback, argument, vm, stackId, result);
+    const uint32_t argument = ReadUnsignedArgument(arStackFrame);
+    return BSScript_NativeFunction1_StubHandler_CallStub_StaticFunctionTag_1_BGSGameBindings_2(arSelf, callback, argument, arVM, auiStackID, arRetVal);
 }
 }   // namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_StaticFunctionTag_BGSGameBindings_2
 
@@ -11332,12 +11332,12 @@ namespace BSScript {
 
 // Reads the arguments from the caller's stack frame and calls the native function with them.  src: modding community
 template <class Base, class R, class A1>
-bool NativeFunction1<Base, R, A1>::MarshallAndDispatch(Variable& baseValue, IVirtualMachine& vm, uint32_t stackID,
-                                                       Variable& result, const StackFrame& frame) const
+bool NativeFunction1<Base, R, A1>::MarshallAndDispatch(Variable& arSelf, IVirtualMachine& arVM, uint32_t auiStackID,
+                                                       Variable& arRetVal, const StackFrame& arStackFrame) const
 {
-    uint32_t page = BSScript_Stack_GetPageForFrame(frame.parent, &frame);
-    A1 arg1 = 0 < frame.size ? UnpackFloat(BSScript_Stack_GetStackFrameVariable(frame.parent, &frame, 0, page)) : A1();
-    return BSScript_NativeFunction1_StubHandler_CallStub_StaticFunctionTag_float_BGSGameBindings(baseValue, callback, arg1, vm, stackID, result);
+    uint32_t page = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
+    A1 arg1 = 0 < arStackFrame.size ? UnpackFloat(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 0, page)) : A1();
+    return BSScript_NativeFunction1_StubHandler_CallStub_StaticFunctionTag_float_BGSGameBindings(arSelf, callback, arg1, arVM, auiStackID, arRetVal);
 }
 
 template bool NativeFunction1<BSScript::StaticFunctionTag, void, float>::MarshallAndDispatch(
@@ -11405,12 +11405,12 @@ namespace BSScript {
 
 // Reads the argument from the caller's stack frame and calls the native function with it.  src: modding community
 template <class Base, class R, class A1>
-bool NativeFunction1<Base, R, A1>::MarshallAndDispatch(Variable& baseValue, IVirtualMachine& vm, uint32_t stackID,
-                                                       Variable& result, const StackFrame& frame) const
+bool NativeFunction1<Base, R, A1>::MarshallAndDispatch(Variable& arSelf, IVirtualMachine& arVM, uint32_t auiStackID,
+                                                       Variable& arRetVal, const StackFrame& arStackFrame) const
 {
-    uint32_t page = BSScript_Stack_GetPageForFrame(frame.parent, &frame);
-    A1 arg1 = 0 < frame.size ? BSScript_TypeTraits_Actor_ExtractFromVariable(BSScript_Stack_GetStackFrameVariable(frame.parent, &frame, 0, page), vm) : A1();
-    return BSScript_NativeFunction1_StubHandler_CallStub_StaticFunctionTag_Actor_1(baseValue, callback, arg1, vm, stackID, result);
+    uint32_t page = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
+    A1 arg1 = 0 < arStackFrame.size ? BSScript_TypeTraits_Actor_ExtractFromVariable(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 0, page), arVM) : A1();
+    return BSScript_NativeFunction1_StubHandler_CallStub_StaticFunctionTag_Actor_1(arSelf, callback, arg1, arVM, auiStackID, arRetVal);
 }
 
 template bool NativeFunction1<BSScript::StaticFunctionTag, void, Actor*>::MarshallAndDispatch(
@@ -11494,12 +11494,12 @@ namespace BSScript {
 
 // Reads the arguments from the caller's stack frame and calls the native function with them.  src: modding community
 template <class Base, class R, class A1>
-bool NativeFunction1<Base, R, A1>::MarshallAndDispatch(Variable& baseValue, IVirtualMachine& vm, uint32_t stackID,
-                                                       Variable& result, const StackFrame& frame) const
+bool NativeFunction1<Base, R, A1>::MarshallAndDispatch(Variable& arSelf, IVirtualMachine& arVM, uint32_t auiStackID,
+                                                       Variable& arRetVal, const StackFrame& arStackFrame) const
 {
-    uint32_t page = BSScript_Stack_GetPageForFrame(frame.parent, &frame);
-    A1 arg1 = 0 < frame.size ? UnpackFloat(BSScript_Stack_GetStackFrameVariable(frame.parent, &frame, 0, page)) : A1();
-    return BSScript_NativeFunction1_StubHandler_CallStub_StaticFunctionTag_bool_float_1(baseValue, callback, arg1, vm, stackID, result);
+    uint32_t page = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
+    A1 arg1 = 0 < arStackFrame.size ? UnpackFloat(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 0, page)) : A1();
+    return BSScript_NativeFunction1_StubHandler_CallStub_StaticFunctionTag_bool_float_1(arSelf, callback, arg1, arVM, auiStackID, arRetVal);
 }
 
 template bool NativeFunction1<BSScript::StaticFunctionTag, bool, float>::MarshallAndDispatch(
@@ -11601,16 +11601,16 @@ static inline bool CallDirectObj(
 // Marshals script arguments from the stack frame and dispatches to the native function stub.
 // src: PC_PDB_2019 0x1413cd190
 bool NativeFunction::MarshallAndDispatch(
-    Variable& self,
-    void* vm,
-    uint32_t stackId,
-    Variable& outResult,
-    const StackFrame& frame) const
+    Variable& arSelf,
+    void* arVM,
+    uint32_t auiStackID,
+    Variable& arRetVal,
+    const StackFrame& arStackFrame) const
 {
-    uint32_t baseIdx = BSScript_Stack_GetPageForFrame(frame.parent, &frame);
-    uint32_t a0 = UnpackUInt(frame, 0, baseIdx);
-    const BSFixedString* a1 = UnpackString(frame, 1, baseIdx);
-    return CallDirectObj(reinterpret_cast<CbFn>(this->callback), a0, a1, vm, stackId, outResult);
+    uint32_t baseIdx = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
+    uint32_t a0 = UnpackUInt(arStackFrame, 0, baseIdx);
+    const BSFixedString* a1 = UnpackString(arStackFrame, 1, baseIdx);
+    return CallDirectObj(reinterpret_cast<CbFn>(this->callback), a0, a1, arVM, auiStackID, arRetVal);
 }
 }   // namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_StaticFunctionTag_TESForm
 
@@ -11659,12 +11659,12 @@ void BSFixedString_ctor_char(void* str, const char* text);
 uint32_t BSScript_TypeInfo_GetRawType(void* obj);
 bool BSScript_NativeFunction2_StubHandler_CallStub_StaticFunctionTag_int(void* target, void* field, void* text, uint32_t extra, uint64_t third, uint32_t fourth, void* fifth);
 
-bool BSScript_NativeFunction2_MarshallAndDispatch_StaticFunctionTag_int(SourceObject* source, void* target, uint64_t third, uint32_t fourth, void* fifth, StackFrame* ctx)
+bool BSScript_NativeFunction2_MarshallAndDispatch_StaticFunctionTag_int(SourceObject* source, void* arSelf, uint64_t arVM, uint32_t auiStackID, void* arRetVal, StackFrame* arStackFrame)
 {
-    uint32_t index = BSScript_Stack_GetPageForFrame(ctx->node, ctx);
+    uint32_t index = BSScript_Stack_GetPageForFrame(arStackFrame->node, arStackFrame);
     void* text;
-    if (ctx->count > 0) {
-        text = BSScript_Variable_AsStringReference(BSScript_Stack_GetStackFrameVariable(ctx->node, ctx, 0, index));
+    if (arStackFrame->count > 0) {
+        text = BSScript_Variable_AsStringReference(BSScript_Stack_GetStackFrameVariable(arStackFrame->node, arStackFrame, 0, index));
     } else {
         uint32_t flags = BSFixedString_QEmptyString_local_static_guard;
         text = BSFixedString_QEmptyString_empty;
@@ -11675,8 +11675,8 @@ bool BSScript_NativeFunction2_MarshallAndDispatch_StaticFunctionTag_int(SourceOb
         }
     }
     uint32_t extra;
-    if (ctx->count > 1) {
-        ResultObject* obj = (ResultObject*)BSScript_Stack_GetStackFrameVariable(ctx->node, ctx, 1, index);
+    if (arStackFrame->count > 1) {
+        ResultObject* obj = (ResultObject*)BSScript_Stack_GetStackFrameVariable(arStackFrame->node, arStackFrame, 1, index);
         if (BSScript_TypeInfo_GetRawType(obj) == 3) {
             extra = obj->value;
         } else {
@@ -11685,7 +11685,7 @@ bool BSScript_NativeFunction2_MarshallAndDispatch_StaticFunctionTag_int(SourceOb
     } else {
         extra = 0;
     }
-    return BSScript_NativeFunction2_StubHandler_CallStub_StaticFunctionTag_int(target, source->unk50, text, extra, third, fourth, fifth);
+    return BSScript_NativeFunction2_StubHandler_CallStub_StaticFunctionTag_int(arSelf, source->unk50, text, extra, arVM, auiStackID, arRetVal);
 }
 }   // namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_StaticFunctionTag_BSFixedString_int
 
@@ -11725,13 +11725,13 @@ void BSFixedString_ctor_char(void* str, const char* text);
 void BSScript_NativeFunction2_StubHandler_CallStub_StaticFunctionTag_BSFixedString_float_1(void* a, void* b, void* c, float d, uint64_t e, uint32_t f, uint64_t g);
 }
 
-extern "C" void BSScript_NativeFunction2_MarshallAndDispatch_StaticFunctionTag_float(Holder* first, void* second, void* third, uint32_t fourth, uint64_t fifth, StackFrame* state)
+extern "C" void BSScript_NativeFunction2_MarshallAndDispatch_StaticFunctionTag_float(Holder* first, void* arSelf, void* arVM, uint32_t auiStackID, uint64_t arRetVal, StackFrame* arStackFrame)
 {
-    uint32_t base = BSScript_Stack_GetPageForFrame(state->unk00, state);
+    uint32_t base = BSScript_Stack_GetPageForFrame(arStackFrame->unk00, arStackFrame);
     void* name;
-    if (state->count > 0)
+    if (arStackFrame->count > 0)
     {
-        void* entry = BSScript_Stack_GetStackFrameVariable(state->unk00, state, 0, base);
+        void* entry = BSScript_Stack_GetStackFrameVariable(arStackFrame->unk00, arStackFrame, 0, base);
         name = BSScript_Variable_AsStringReference(entry);
     }
     else
@@ -11747,9 +11747,9 @@ extern "C" void BSScript_NativeFunction2_MarshallAndDispatch_StaticFunctionTag_f
     }
 
     float value;
-    if (state->count > 1)
+    if (arStackFrame->count > 1)
     {
-        Item* item = (Item*)BSScript_Stack_GetStackFrameVariable(state->unk00, state, 1, base);
+        Item* item = (Item*)BSScript_Stack_GetStackFrameVariable(arStackFrame->unk00, arStackFrame, 1, base);
         if (BSScript_TypeInfo_GetRawType(item) == 4)
             value = item->unk08;
         else
@@ -11760,7 +11760,7 @@ extern "C" void BSScript_NativeFunction2_MarshallAndDispatch_StaticFunctionTag_f
         value = 0.0f;
     }
 
-    BSScript_NativeFunction2_StubHandler_CallStub_StaticFunctionTag_BSFixedString_float_1(second, first->unk50, name, value, (uint64_t)third, fourth, fifth);
+    BSScript_NativeFunction2_StubHandler_CallStub_StaticFunctionTag_BSFixedString_float_1(arSelf, first->unk50, name, value, (uint64_t)arVM, auiStackID, arRetVal);
 }
 }   // namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_StaticFunctionTag_BSFixedString_float
 
@@ -11816,17 +11816,17 @@ extern void (*atexit_BSFixedString_QEmptyString_empty)();
 // Marshals script arguments from the stack frame and dispatches to the native function stub.
 // src: PC_PDB_2019 0x1413cd4f0
 bool NativeFunction::MarshallAndDispatch(
-    Variable& self,
-    void* vm,
-    uint32_t stackId,
-    Variable& outResult,
-    const StackFrame& frame) const
+    Variable& arSelf,
+    void* arVM,
+    uint32_t auiStackID,
+    Variable& arRetVal,
+    const StackFrame& arStackFrame) const
 {
-    uint32_t baseIdx = BSScript_Stack_GetPageForFrame(frame.GetParent(), &frame);
+    uint32_t baseIdx = BSScript_Stack_GetPageForFrame(arStackFrame.GetParent(), &arStackFrame);
 
     const BSFixedString* a0;
-    if (0 < frame.GetSize()) {
-        a0 = BSScript_Variable_AsStringReference(BSScript_Stack_GetStackFrameVariable(frame.GetParent(), &frame, 0, baseIdx));
+    if (0 < arStackFrame.GetSize()) {
+        a0 = BSScript_Variable_AsStringReference(BSScript_Stack_GetStackFrameVariable(arStackFrame.GetParent(), &arStackFrame, 0, baseIdx));
     } else {
         if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
             BSFixedString_QEmptyString_local_static_guard |= 1;
@@ -11837,13 +11837,13 @@ bool NativeFunction::MarshallAndDispatch(
     }
 
     void* a1;
-    if (1 < frame.GetSize()) {
-        a1 = BSScript_TypeTraits_BGSSoundDescriptorForm_ExtractFromVariable(BSScript_Stack_GetStackFrameVariable(frame.GetParent(), &frame, 1, baseIdx), vm);
+    if (1 < arStackFrame.GetSize()) {
+        a1 = BSScript_TypeTraits_BGSSoundDescriptorForm_ExtractFromVariable(BSScript_Stack_GetStackFrameVariable(arStackFrame.GetParent(), &arStackFrame, 1, baseIdx), arVM);
     } else {
         a1 = 0;
     }
 
-    return BSScript_NativeFunction2_StubHandler_CallStub_BGSSoundDescriptorForm(&self, this->callback, a0, a1, vm, stackId, &outResult);
+    return BSScript_NativeFunction2_StubHandler_CallStub_BGSSoundDescriptorForm(&arSelf, this->callback, a0, a1, arVM, auiStackID, &arRetVal);
 }
 }   // namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_BGSSoundDescriptorForm
 
@@ -11877,12 +11877,12 @@ Entry* BSScript_Stack_GetStackFrameVariable(void* vm, StackFrame* args, uint32_t
 int BSScript_TypeInfo_GetRawType(Entry* entry);
 void BSScript_NativeFunction2_StubHandler_CallStub_StaticFunctionTag_bool_1_BGSGameBindings(void* a, void* target, uint32_t first, bool second, void* b, uint32_t c, void* d);
 
-void Owner::BSScript_NativeFunction2_MarshallAndDispatch_StaticFunctionTag_bool(void* a, void* b, uint32_t c, void* d, StackFrame* args)
+void Owner::BSScript_NativeFunction2_MarshallAndDispatch_StaticFunctionTag_bool(void* arSelf, void* arVM, uint32_t auiStackID, void* arRetVal, StackFrame* arStackFrame)
 {
-	uint32_t base = BSScript_Stack_GetPageForFrame(args->vm, args);
+	uint32_t base = BSScript_Stack_GetPageForFrame(arStackFrame->vm, arStackFrame);
 	uint32_t first;
-	if (args->count > 0) {
-		Entry* e = BSScript_Stack_GetStackFrameVariable(args->vm, args, 0, base);
+	if (arStackFrame->count > 0) {
+		Entry* e = BSScript_Stack_GetStackFrameVariable(arStackFrame->vm, arStackFrame, 0, base);
 		if (BSScript_TypeInfo_GetRawType(e) == 3) {
 			int32_t v = e->intValue;
 			first = v < 0 ? 0 : v;
@@ -11891,15 +11891,15 @@ void Owner::BSScript_NativeFunction2_MarshallAndDispatch_StaticFunctionTag_bool(
 	} else
 		first = 0;
 	bool second;
-	if (args->count > 1) {
-		Entry* e = BSScript_Stack_GetStackFrameVariable(args->vm, args, 1, base);
+	if (arStackFrame->count > 1) {
+		Entry* e = BSScript_Stack_GetStackFrameVariable(arStackFrame->vm, arStackFrame, 1, base);
 		if (BSScript_TypeInfo_GetRawType(e) == 5)
 			second = e->rawValue != 0;
 		else
 			second = false;
 	} else
 		second = false;
-	BSScript_NativeFunction2_StubHandler_CallStub_StaticFunctionTag_bool_1_BGSGameBindings(a, target, first, second, b, c, d);
+	BSScript_NativeFunction2_StubHandler_CallStub_StaticFunctionTag_bool_1_BGSGameBindings(arSelf, target, first, second, arVM, auiStackID, arRetVal);
 }
 }   // namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_StaticFunctionTag_bool_BGSGameBindings
 
@@ -11962,12 +11962,12 @@ inline uint32_t UnpackUInt(Variable* variable) {
 // src: RTTI
 template <>
 bool NativeFunction2<StaticFunctionTag, void, ActorValueInfo*, unsigned int>::MarshallAndDispatch(
-    Variable& baseValue, IVirtualMachine& vm, uint32_t stackID, Variable& resultValue, const StackFrame& frame) const {
-    uint32_t offset = BSScript_Stack_GetPageForFrame(frame.parent, frame);
-    ActorValueInfo* arg0 = frame.argCount > 0 ? BSScript_TypeTraits_ActorValueInfo_ExtractFromVariable_BGSGameBindings(BSScript_Stack_GetStackFrameVariable(frame.parent, frame, 0, offset), vm) : 0;
-    uint32_t arg1 = frame.argCount > 1 ? UnpackUInt(BSScript_Stack_GetStackFrameVariable(frame.parent, frame, 1, offset)) : 0;
+    Variable& arSelf, IVirtualMachine& arVM, uint32_t auiStackID, Variable& arRetVal, const StackFrame& arStackFrame) const {
+    uint32_t offset = BSScript_Stack_GetPageForFrame(arStackFrame.parent, arStackFrame);
+    ActorValueInfo* arg0 = arStackFrame.argCount > 0 ? BSScript_TypeTraits_ActorValueInfo_ExtractFromVariable_BGSGameBindings(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, arStackFrame, 0, offset), arVM) : 0;
+    uint32_t arg1 = arStackFrame.argCount > 1 ? UnpackUInt(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, arStackFrame, 1, offset)) : 0;
 
-    return BSScript_NativeFunction2_StubHandler_CallStub_StaticFunctionTag_ActorValueInfo(baseValue, callback, arg0, arg1, vm, stackID, resultValue);
+    return BSScript_NativeFunction2_StubHandler_CallStub_StaticFunctionTag_ActorValueInfo(arSelf, callback, arg0, arg1, arVM, auiStackID, arRetVal);
 }
 }   // namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_StaticFunctionTag_ActorValueInfo
 
@@ -12228,13 +12228,13 @@ static inline float ReadFloatArgument(StackFrame* state, uint32_t index, uint32_
 }
 
 // Forwards three optional float arguments from the frame to the bound implementation.
-bool BSScript_NativeFunction3_MarshallAndDispatch_StaticFunctionTag(NativeBinding* binding, void* context, void* extra, uint32_t mode, void* argument, StackFrame* state)
+bool BSScript_NativeFunction3_MarshallAndDispatch_StaticFunctionTag(NativeBinding* binding, void* arSelf, void* arVM, uint32_t auiStackID, void* arRetVal, StackFrame* arStackFrame)
 {
-    uint32_t offset = BSScript_Stack_GetPageForFrame(state->argList, state);
-    float first = ReadFloatArgument(state, 0, offset);
-    float second = ReadFloatArgument(state, 1, offset);
-    float third = ReadFloatArgument(state, 2, offset);
-    return BSScript_NativeFunction3_StubHandler_CallStub_StaticFunctionTag_float_1(context, binding->target, first, second, third, extra, mode, argument);
+    uint32_t offset = BSScript_Stack_GetPageForFrame(arStackFrame->argList, arStackFrame);
+    float first = ReadFloatArgument(arStackFrame, 0, offset);
+    float second = ReadFloatArgument(arStackFrame, 1, offset);
+    float third = ReadFloatArgument(arStackFrame, 2, offset);
+    return BSScript_NativeFunction3_StubHandler_CallStub_StaticFunctionTag_float_1(arSelf, binding->target, first, second, third, arVM, auiStackID, arRetVal);
 }
 }   // namespace ns_BSScript_NativeFunction3_MarshallAndDispatch_StaticFunctionTag_float
 
@@ -13530,17 +13530,17 @@ static inline bool UnpackBool(const Variable* var) {
 // Marshals script arguments from the stack frame and dispatches to the native function stub.
 // src: PC_PDB_2019 0x1413ce660
 bool NativeFunction::MarshallAndDispatch(
-    Variable& self,
-    void* vm,
-    uint32_t stackId,
-    Variable& outResult,
-    const StackFrame& frame) const
+    Variable& arSelf,
+    void* arVM,
+    uint32_t auiStackID,
+    Variable& arRetVal,
+    const StackFrame& arStackFrame) const
 {
-    uint32_t baseIdx = BSScript_Stack_GetPageForFrame(frame.GetParent(), &frame);
+    uint32_t baseIdx = BSScript_Stack_GetPageForFrame(arStackFrame.GetParent(), &arStackFrame);
 
     const BSFixedString* a0;
-    if (0 < frame.GetSize()) {
-        a0 = BSScript_Variable_AsStringReference(BSScript_Stack_GetStackFrameVariable(frame.GetParent(), &frame, 0, baseIdx));
+    if (0 < arStackFrame.GetSize()) {
+        a0 = BSScript_Variable_AsStringReference(BSScript_Stack_GetStackFrameVariable(arStackFrame.GetParent(), &arStackFrame, 0, baseIdx));
     } else {
         if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
             BSFixedString_QEmptyString_local_static_guard |= 1;
@@ -13551,41 +13551,41 @@ bool NativeFunction::MarshallAndDispatch(
     }
 
     bool a1;
-    if (1 < frame.GetSize()) {
-        a1 = UnpackBool(BSScript_Stack_GetStackFrameVariable(frame.GetParent(), &frame, 1, baseIdx));
+    if (1 < arStackFrame.GetSize()) {
+        a1 = UnpackBool(BSScript_Stack_GetStackFrameVariable(arStackFrame.GetParent(), &arStackFrame, 1, baseIdx));
     } else {
         a1 = false;
     }
 
     bool a2;
-    if (2 < frame.GetSize()) {
-        a2 = UnpackBool(BSScript_Stack_GetStackFrameVariable(frame.GetParent(), &frame, 2, baseIdx));
+    if (2 < arStackFrame.GetSize()) {
+        a2 = UnpackBool(BSScript_Stack_GetStackFrameVariable(arStackFrame.GetParent(), &arStackFrame, 2, baseIdx));
     } else {
         a2 = false;
     }
 
     bool a3;
-    if (3 < frame.GetSize()) {
-        a3 = UnpackBool(BSScript_Stack_GetStackFrameVariable(frame.GetParent(), &frame, 3, baseIdx));
+    if (3 < arStackFrame.GetSize()) {
+        a3 = UnpackBool(BSScript_Stack_GetStackFrameVariable(arStackFrame.GetParent(), &arStackFrame, 3, baseIdx));
     } else {
         a3 = false;
     }
 
     bool a4;
-    if (4 < frame.GetSize()) {
-        a4 = UnpackBool(BSScript_Stack_GetStackFrameVariable(frame.GetParent(), &frame, 4, baseIdx));
+    if (4 < arStackFrame.GetSize()) {
+        a4 = UnpackBool(BSScript_Stack_GetStackFrameVariable(arStackFrame.GetParent(), &arStackFrame, 4, baseIdx));
     } else {
         a4 = false;
     }
 
     bool a5;
-    if (5 < frame.GetSize()) {
-        a5 = UnpackBool(BSScript_Stack_GetStackFrameVariable(frame.GetParent(), &frame, 5, baseIdx));
+    if (5 < arStackFrame.GetSize()) {
+        a5 = UnpackBool(BSScript_Stack_GetStackFrameVariable(arStackFrame.GetParent(), &arStackFrame, 5, baseIdx));
     } else {
         a5 = false;
     }
 
-    return BSScript_NativeFunction6_StubHandler_CallStub_StaticFunctionTag(&self, this->callback, a0, a1, a2, a3, a4, a5, vm, stackId, &outResult);
+    return BSScript_NativeFunction6_StubHandler_CallStub_StaticFunctionTag(&arSelf, this->callback, a0, a1, a2, a3, a4, a5, arVM, auiStackID, &arRetVal);
 }
 }   // namespace ns_BSScript_NativeFunction6_MarshallAndDispatch_StaticFunctionTag
 
@@ -13629,12 +13629,12 @@ public:
 
 Variant BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(Counted** holder, uint32_t flag);
 
-Variant BSScript_TypeTraits_ActorValueInfo_QTypeInfo(IVirtualMachine* source)
+Variant BSScript_TypeTraits_ActorValueInfo_QTypeInfo(IVirtualMachine* arVM)
 {
-    Counted* held = 0;
-    bool ok = source->Get(0x62, &held);
-    Variant result = ok ? BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&held, 0) : Variant(1);
-    Counted* p = held;
+    Counted* pobjType = 0;
+    bool ok = arVM->Get(0x62, &pobjType);
+    Variant result = ok ? BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&pobjType, 0) : Variant(1);
+    Counted* p = pobjType;
     if (p && _InterlockedDecrement(&p->refCount) == 0)
         p->Destroy(1);
     return result;
@@ -13658,11 +13658,11 @@ extern "C" Mgr* BSScript_Object_pHandlePolicy;
 
 // Checks whether the entry passes slot validation via the manager callback.
 // src: reasoned name
-bool __fastcall CheckSlot(void* obj) {
-    bool ok = (BSScript_TypeInfo_GetRawType(obj) == 1);
+bool __fastcall CheckSlot(void* akVar) {
+    bool ok = (BSScript_TypeInfo_GetRawType(akVar) == 1);
     const bool& cond = ok;
     if (cond) {
-        void* sub = *BSScript_Variable_AsObjectReference(obj);
+        void* sub = *BSScript_Variable_AsObjectReference(akVar);
         if (sub && BSScript_Object_pHandlePolicy->Check(0x62, BSScript_Object_GetHandle(sub))) {
             return true;
         }
@@ -13688,11 +13688,11 @@ extern "C" Mgr* BSScript_Object_pHandlePolicy;
 
 // Checks whether the entry passes slot validation via the manager callback.
 // src: reasoned name
-bool __fastcall CheckSlot(void* obj) {
-    bool ok = (BSScript_TypeInfo_GetRawType(obj) == 1);
+bool __fastcall CheckSlot(void* akVar) {
+    bool ok = (BSScript_TypeInfo_GetRawType(akVar) == 1);
     const bool& cond = ok;
     if (cond) {
-        void* sub = *BSScript_Variable_AsObjectReference(obj);
+        void* sub = *BSScript_Variable_AsObjectReference(akVar);
         if (sub && BSScript_Object_pHandlePolicy->Check(0x63, BSScript_Object_GetHandle(sub))) {
             return true;
         }
@@ -13718,11 +13718,11 @@ extern "C" Mgr* BSScript_Object_pHandlePolicy;
 
 // Checks whether the entry passes slot validation via the manager callback.
 // src: reasoned name
-bool __fastcall CheckSlot(void* obj) {
-    bool ok = (BSScript_TypeInfo_GetRawType(obj) == 1);
+bool __fastcall CheckSlot(void* akVar) {
+    bool ok = (BSScript_TypeInfo_GetRawType(akVar) == 1);
     const bool& cond = ok;
     if (cond) {
-        void* sub = *BSScript_Variable_AsObjectReference(obj);
+        void* sub = *BSScript_Variable_AsObjectReference(akVar);
         if (sub && BSScript_Object_pHandlePolicy->Check(0x5e, BSScript_Object_GetHandle(sub))) {
             return true;
         }
@@ -13748,11 +13748,11 @@ extern "C" Mgr* BSScript_Object_pHandlePolicy;
 
 // Checks whether the entry passes slot validation via the manager callback.
 // src: reasoned name
-bool __fastcall CheckSlot(void* obj) {
-    bool ok = (BSScript_TypeInfo_GetRawType(obj) == 1);
+bool __fastcall CheckSlot(void* akVar) {
+    bool ok = (BSScript_TypeInfo_GetRawType(akVar) == 1);
     const bool& cond = ok;
     if (cond) {
-        void* sub = *BSScript_Variable_AsObjectReference(obj);
+        void* sub = *BSScript_Variable_AsObjectReference(akVar);
         if (sub && BSScript_Object_pHandlePolicy->Check(0x84, BSScript_Object_GetHandle(sub))) {
             return true;
         }

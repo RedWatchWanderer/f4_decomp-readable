@@ -118,14 +118,14 @@ extern uint32_t hkContainerHeapAllocator_s_alloc;
 
 void hkArrayUtil_reserveMore(void* lockBase, PointerArray* array, uint32_t allocatorTag);
 
-void hkXmlParser_putBack(hkXmlParser* owner, void* value)
+void hkXmlParser_putBack(hkXmlParser* owner, void* node)
 {
     PointerArray* array = (PointerArray*)&owner->unk10;
 
     if (array->unk08 == (owner->m_pendingNodes_m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, 8);
 
-    array->data[(int64_t)(int32_t)array->unk08] = value;
+    array->data[(int64_t)(int32_t)array->unk08] = node;
     array->unk08++;
 }
 }   // namespace ns_hkXmlParser_putBack
@@ -227,10 +227,10 @@ int hkXmlParser::translateEntities(char* dst, const char* src)
 				{
 					return -1;
 				}
-				char buf[16];
-				hkString::strNcpy(buf, start + 1, len);
-				buf[len] = 0;
-				*d++ = char(hkString::atoi(buf));
+				char num[16];
+				hkString::strNcpy(num, start + 1, len);
+				num[len] = 0;
+				*d++ = char(hkString::atoi(num));
 			}
 			else
 			{
@@ -428,11 +428,11 @@ struct Attribute {
     uint64_t value;
 };
 
-void hkArrayUtil_destruct_hkXmlParser_Attribute(Attribute* entries, int count)
+void hkArrayUtil_destruct_hkXmlParser_Attribute(Attribute* t, int n)
 {
-    for (int index = count - 1; index >= 0; --index)
+    for (int index = n - 1; index >= 0; --index)
     {
-        Attribute* entry = &entries[index];
+        Attribute* entry = &t[index];
         hkStringPtr_dtor(&entry->value);
         hkStringPtr_dtor(entry);
     }
@@ -850,10 +850,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkXmlParser_Characters_operator_new(unsigned long long value)
+void hkXmlParser_Characters_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkXmlParser_Characters_operator_new
 
@@ -880,10 +880,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkXmlParser_EndElement_operator_new(unsigned long long value)
+void hkXmlParser_EndElement_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkXmlParser_EndElement_operator_new
 
@@ -926,10 +926,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkXmlParser_StartElement_operator_new(unsigned long long value)
+void hkXmlParser_StartElement_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkXmlParser_StartElement_operator_new
 
@@ -1374,14 +1374,14 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_hkXmlParser_Node_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* allocator)
+void hkArrayBase_hkXmlParser_Node_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* alloc)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        allocator->Deallocate(buffer->data, bytes);
+        alloc->Deallocate(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
@@ -1454,16 +1454,16 @@ struct PairEntryArray
 void hkArrayUtil_reserveMore(void*,PointerArray*,uint32_t);
 void hkStringPtr_ctor_2(void* dest, const void* src);
 
-void hkArrayBase_hkXmlParser_Attribute_pushBack(PairEntryArray* array, void* lock, const Attribute* entry)
+void hkArrayBase_hkXmlParser_Attribute_pushBack(PairEntryArray* array, void* alloc, const Attribute* t)
 {
     if (array->size == (int32_t)(array->capacityBits & 0x3fffffff))
-        hkArrayUtil_reserveMore(lock, (PointerArray*)array, 0x10);
+        hkArrayUtil_reserveMore(alloc, (PointerArray*)array, 0x10);
 
     Attribute* slot = array->data + array->size;
     if (slot != 0)
     {
-        hkStringPtr_ctor_2(&slot->name, &entry->name);
-        hkStringPtr_ctor_2(&slot->value, &entry->value);
+        hkStringPtr_ctor_2(&slot->name, &t->name);
+        hkStringPtr_ctor_2(&slot->value, &t->value);
     }
 
     array->size++;
@@ -1628,9 +1628,9 @@ public:
 };
 
 template <class T, class ALLOC>
-void hkArray<T, ALLOC>::insertAt(int i, T const* t, int count)
+void hkArray<T, ALLOC>::insertAt(int i, T const* a, int numElems)
 {
-	_insertAt(hkContainerHeapAllocator_s_alloc, i, t, count);
+	_insertAt(hkContainerHeapAllocator_s_alloc, i, a, numElems);
 }
 
 template void hkArray<char, hkContainerHeapAllocator>::insertAt(int i, char const* t, int count);
@@ -1689,11 +1689,11 @@ public:
 void hkArrayUtil_reserveMore(hkMemoryAllocator& a, void* array, int sizeElem);   // hkArrayUtil::_reserveMore
 
 template <class T>
-void hkArray<T>::pushBack(const T& t)
+void hkArray<T>::pushBack(const T& e)
 {
     if (m_size == getCapacity())
         hkArrayUtil_reserveMore(ContainerAllocator(), this, sizeof(T));
-    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, t);
+    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, e);
     m_size++;
 }
 

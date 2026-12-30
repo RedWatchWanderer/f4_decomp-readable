@@ -269,11 +269,11 @@ void convexVsConvex(hknpCollisionQueryContext* queryContext,
                     hknpCollisionQueryCollector* collector)
 {
     const hknpConvexShape* convexA = query.m_shape->asConvexShape();
-    const hknpConvexShape* convexB = targetShape->asConvexShape();
+    const hknpConvexShape* convexTargetShape = targetShape->asConvexShape();
     const hkcdVertex* vertsA = convexA->m_vertices.begin();
-    const hkcdVertex* vertsB = convexB->m_vertices.begin();
+    const hkcdVertex* vertsB = convexTargetShape->m_vertices.begin();
     int numA = convexA->m_vertices.m_size;
-    int numB = convexB->m_vertices.m_size;
+    int numB = convexTargetShape->m_vertices.m_size;
 
     if (queryShapeInfo.m_shapeIsScaled) {
         vertsA = AllocScaledVerts(queryShapeInfo, vertsA, numA);
@@ -482,33 +482,33 @@ void hknpTriangleShape_setVertices(ChildShape* child, ChildData* data, ChildData
 void hknpCollisionQueryDispatcherBase_getClosestPoints(void* dispatcher, Walker* walker, hknpClosestPointsQuery* query, hknpShapeQueryInfo* context,
                    const Filter* filter, void* arg5, void* arg6, void* arg7, bool arg8, void* arg9);
 
-void hknpClosestPointFuncs_externMeshVsShape_InternalhknpCompressedMeshShapeInternals(Walker* walker, const hknpClosestPointsQuery& query, const hknpShapeQueryInfo& context,
-                   const Filter* filter, void* targetShapeFilterData, void* targetShapeInfo, void* queryToTarget, bool queryAndTargetSwapped, hknpCollisionQueryCollector* collector)
+void hknpClosestPointFuncs_externMeshVsShape_InternalhknpCompressedMeshShapeInternals(Walker* queryContext, const hknpClosestPointsQuery& query, const hknpShapeQueryInfo& queryShapeInfo,
+                   const Filter* targetShape, void* targetShapeFilterData, void* targetShapeInfo, void* queryToTarget, bool queryAndTargetSwapped, hknpCollisionQueryCollector* collector)
 {
-    Shape* shape = (Shape*)query.shape;
-    ChildCollection* children = shape->children;
-    for (int i = 0; i < children->GetCount(); ++i)
+    Shape* queryEms = (Shape*)query.shape;
+    ChildCollection* queryEmsSource = queryEms->children;
+    for (int i = 0; i < queryEmsSource->GetCount(); ++i)
     {
-        ChildData data;
-        children->GetChild(i, &data);
-        ChildShape* child = walker->childShape;
+        ChildData triangleVertices;
+        queryEmsSource->GetChild(i, &triangleVertices);
+        ChildShape* queryTriangleShape = queryContext->childShape;
         ChildBounds bounds;
-        hknpTriangleShape_setVertices(child, &data, &bounds.lower, &bounds.upper);
-        child->filterInfo = filter->filterInfo;
+        hknpTriangleShape_setVertices(queryTriangleShape, &triangleVertices, &bounds.lower, &bounds.upper);
+        queryTriangleShape->filterInfo = targetShape->filterInfo;
 
-        hknpShapeQueryInfo childContext(context);
-        childContext.path.Append(i, shape->keyBits);
+        hknpShapeQueryInfo triangleShapeInfo(queryShapeInfo);
+        triangleShapeInfo.path.Append(i, queryEms->keyBits);
 
         hknpClosestPointsQuery childQuery = query;
-        childQuery.shape = child;
+        childQuery.shape = queryTriangleShape;
 
-        if (walker->listener)
+        if (queryContext->listener)
         {
-            unsigned short childKey = children->GetChildKey(i);
-            walker->listener->OnChild(childKey, 4, context.unk00, context.unk08, shape, childContext.path.key, child,
+            unsigned short queryEmsTriangleShapeTag = queryEmsSource->GetChildKey(i);
+            queryContext->listener->OnChild(queryEmsTriangleShapeTag, 4, queryShapeInfo.unk00, queryShapeInfo.unk08, queryEms, triangleShapeInfo.path.key, queryTriangleShape,
                                       &childQuery.unk08);
         }
-        hknpCollisionQueryDispatcherBase_getClosestPoints(walker->dispatcher, walker, &childQuery, &childContext, filter, targetShapeFilterData, targetShapeInfo, queryToTarget, queryAndTargetSwapped, collector);
+        hknpCollisionQueryDispatcherBase_getClosestPoints(queryContext->dispatcher, queryContext, &childQuery, &triangleShapeInfo, targetShape, targetShapeFilterData, targetShapeInfo, queryToTarget, queryAndTargetSwapped, collector);
     }
 }
 }   // namespace ns_hknpClosestPointFuncs_externMeshVsShape_InternalhknpCompressedMeshShapeInternals
@@ -674,45 +674,45 @@ struct hknpCollisionQueryContext {
 };
 
 // src: reasoned name (Havok hknp: the shape query of a static compound shape, run against every instance in use)
-void hknpClosestPointFuncs_compoundVsShape_InternalhknpCompressedMeshShapeInternals(hknpCollisionQueryContext* context, const hknpClosestPointsQuery& target, const hknpShapeQueryInfo& targetInfo,
-    const hknpShape* query, const void* queryInfo, const void* queryFilterData, const hkTransformf& queryToTarget, bool swapped,
+void hknpClosestPointFuncs_compoundVsShape_InternalhknpCompressedMeshShapeInternals(hknpCollisionQueryContext* queryContext, const hknpClosestPointsQuery& query, const hknpShapeQueryInfo& queryShapeInfo,
+    const hknpShape* targetShape, const void* targetShapeFilterData, const void* targetShapeInfo, const hkTransformf& queryToTarget, bool queryAndTargetSwapped,
     hknpCollisionQueryCollector* collector)
 {
-    const hknpStaticCompoundShape* shape = (const hknpStaticCompoundShape*)target.m_shape;
-    for (hknpStaticCompoundShape::Iterator it(*shape); it.isValid(); it.next()) {
-        const hknpShapeInstance& instance = shape->m_instances[it.getIndex()];
+    const hknpStaticCompoundShape* queryCmp = (const hknpStaticCompoundShape*)query.m_shape;
+    for (hknpStaticCompoundShape::Iterator iter(*queryCmp); iter.isValid(); iter.next()) {
+        const hknpShapeInstance& queryChild = queryCmp->m_instances[iter.getIndex()];
 
-        hkTransformf queryToInstance;
-        queryToInstance.hkTransformf_setMul(queryToTarget, instance.m_transform);
+        hkTransformf queryChildToTarget;
+        queryChildToTarget.hkTransformf_setMul(queryToTarget, queryChild.m_transform);
 
-        hkTransformf instanceToWorld;
-        SetMul(instanceToWorld, *targetInfo.m_shapeToWorld, instance.m_transform);
+        hkTransformf queryChildToWorld;
+        SetMul(queryChildToWorld, *queryShapeInfo.m_shapeToWorld, queryChild.m_transform);
 
-        const hknpShape* childShape = instance.m_shape;
-        hknpShapeQueryInfo instanceInfo = targetInfo;
-        instanceInfo.m_shapeKeyPath.appendSubKey(it.getIndex(), shape->m_numShapeKeyBits);
-        instanceInfo.m_shapeToWorld = &instanceToWorld;
-        instanceInfo.m_shapeAabb = 0;
-        instanceInfo.m_shapeConvexRadius = childShape->m_convexRadius;
+        const hknpShape* childShape = queryChild.m_shape;
+        hknpShapeQueryInfo instanceShapeInfo = queryShapeInfo;
+        instanceShapeInfo.m_shapeKeyPath.appendSubKey(iter.getIndex(), queryCmp->m_numShapeKeyBits);
+        instanceShapeInfo.m_shapeToWorld = &queryChildToWorld;
+        instanceShapeInfo.m_shapeAabb = 0;
+        instanceShapeInfo.m_shapeConvexRadius = childShape->m_convexRadius;
 
-        __m128 diff = _mm_sub_ps(instance.m_scale.m_quad, g_vectorfConstants_3_m128_f32_0.m_quad);
+        __m128 diff = _mm_sub_ps(queryChild.m_scale.m_quad, g_vectorfConstants_3_m128_f32_0.m_quad);
         diff = _mm_castsi128_ps(_mm_srli_epi32(_mm_slli_epi32(_mm_castps_si128(diff), 1), 1));
-        __m128 scale = instance.m_scale.m_quad;
+        __m128 scale = queryChild.m_scale.m_quad;
         if ((_mm_movemask_ps(_mm_cmple_ps(diff, g_vectorfConstants_35_m128_f32_0.m_quad)) & 7) != 7) {
-            instanceInfo.m_shapeIsScaled = 1;
-            instanceInfo.m_shapeHasFlippedFaces = ~(instance.m_transform.m_col[0].m_quad.m128_u32[3] >> 5) & 1;
-            instanceInfo.m_shapeScale.m_quad = scale;
-            instanceInfo.m_shapeScaleOffset.m_quad = _mm_setzero_ps();
+            instanceShapeInfo.m_shapeIsScaled = 1;
+            instanceShapeInfo.m_shapeHasFlippedFaces = ~(queryChild.m_transform.m_col[0].m_quad.m128_u32[3] >> 5) & 1;
+            instanceShapeInfo.m_shapeScale.m_quad = scale;
+            instanceShapeInfo.m_shapeScaleOffset.m_quad = _mm_setzero_ps();
         }
 
-        hknpClosestPointsQuery instanceTarget = target;
-        instanceTarget.m_shape = childShape;
-        if (context->m_shapeTagCodec)
-            context->m_shapeTagCodec->decode(instance.m_shapeTag, 4, targetInfo.m_body, targetInfo.m_rootShape, shape,
-                instanceInfo.m_shapeKeyPath.m_key, childShape, &instanceTarget.m_filterData);
+        hknpClosestPointsQuery childQuery = query;
+        childQuery.m_shape = childShape;
+        if (queryContext->m_shapeTagCodec)
+            queryContext->m_shapeTagCodec->decode(queryChild.m_shapeTag, 4, queryShapeInfo.m_body, queryShapeInfo.m_rootShape, queryCmp,
+                instanceShapeInfo.m_shapeKeyPath.m_key, childShape, &childQuery.m_filterData);
 
-        context->m_dispatcher->hknpCollisionQueryDispatcherBase_getClosestPoints(context, instanceTarget, instanceInfo, query, queryInfo, queryFilterData,
-            queryToInstance, swapped, collector);
+        queryContext->m_dispatcher->hknpCollisionQueryDispatcherBase_getClosestPoints(queryContext, childQuery, instanceShapeInfo, targetShape, targetShapeFilterData, targetShapeInfo,
+            queryChildToTarget, queryAndTargetSwapped, collector);
     }
 }
 }   // namespace ns_hknpClosestPointFuncs_compoundVsShape_InternalhknpCompressedMeshShapeInternals
@@ -723,12 +723,12 @@ struct hknpCollisionQueryContext;
 void hknpClosestPointFuncs_getClosestPointsFlipped_InternalhknpCompressedMeshShapeInternals(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data);
 void hknpClosestPointFuncs_compoundVsShape_InternalhknpCompressedMeshShapeInternals(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data);
 
-void hknpClosestPointFuncs_compoundVsCompound_InternalhknpCompressedMeshShapeInternals(hknpCollisionQueryContext* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, bool mode, uint64_t data)
+void hknpClosestPointFuncs_compoundVsCompound_InternalhknpCompressedMeshShapeInternals(hknpCollisionQueryContext* queryContext, DispatchSource* query, void* queryShapeInfo, DispatchField* targetShape, uint64_t targetShapeFilterData, uint64_t targetShapeInfo, uint64_t queryToTarget, bool queryAndTargetSwapped, uint64_t collector)
 {
-    if (source->unknown020->unknown012 > context->unknown012)
-        hknpClosestPointFuncs_getClosestPointsFlipped_InternalhknpCompressedMeshShapeInternals(object, source, count, context, value, index, flags, mode, data);
+    if (query->unknown020->unknown012 > targetShape->unknown012)
+        hknpClosestPointFuncs_getClosestPointsFlipped_InternalhknpCompressedMeshShapeInternals(queryContext, query, queryShapeInfo, targetShape, targetShapeFilterData, targetShapeInfo, queryToTarget, queryAndTargetSwapped, collector);
     else
-        hknpClosestPointFuncs_compoundVsShape_InternalhknpCompressedMeshShapeInternals(object, source, count, context, value, index, flags, mode, data);
+        hknpClosestPointFuncs_compoundVsShape_InternalhknpCompressedMeshShapeInternals(queryContext, query, queryShapeInfo, targetShape, targetShapeFilterData, targetShapeInfo, queryToTarget, queryAndTargetSwapped, collector);
 }
 }   // namespace ns_hknpClosestPointFuncs_compoundVsCompound_InternalhknpCompressedMeshShapeInternals
 
@@ -1161,45 +1161,45 @@ void hknpCastShapeFuncs_castShapeConvex_InternalhknpCompressedMeshShapeInternals
     const hknpShapeCastQuery& query,
     const hknpShapeQueryInfo& queryShapeInfo,
     const hknpConvexShape* targetShape,
-    const hknpQueryFilterData& targetFilterData,
+    const hknpQueryFilterData& targetShapeFilterData,
     const hknpShapeQueryInfo& targetShapeInfo,
-    const hkTransformf& bToA,
+    const hkTransformf& queryToTarget,
     bool /*queryAndTargetSwapped*/,
     hknpCollisionQueryCollector* collector,
     hknpCollisionQueryCollector* startCollector)
 {
     bool hitFound = false;
     const hknpConvexShape* queryShape = query.m_shape;
-    hkTransformf curBToA = bToA;
-    hkSimdFloat32 bestFrac = hkSimdFloat32::getConstant<HK_QUADREAL_MAX>();
+    hkTransformf curBToA = queryToTarget;
+    hkSimdFloat32 distance = hkSimdFloat32::getConstant<HK_QUADREAL_MAX>();
     const hkcdVertex* queryVerts = queryShape->getVertices();
-    int numTargetVerts = targetShape->m_numVertices;
-    hkSimdFloat32 frac; frac.setZero();
+    int numTargetShapeVertices = targetShape->m_numVertices;
+    hkSimdFloat32 castFraction; castFraction.setZero();
     hkSimdFloat32 maxPen = byvalFromFloat(query.m_maxExtraPenetration);
-    hkFloat32 targetRadius = targetShape->m_convexRadius;
-    int numQueryVerts = queryShape->m_numVertices;
-    hkVector4f hitNormal; hitNormal.setZero();
+    hkFloat32 targetShapeConvexRadius = targetShape->m_convexRadius;
+    int numQueryShapeVertices = queryShape->m_numVertices;
+    hkVector4f normal; normal.setZero();
     hkSimdFloat32 zero; zero.setZero();
-    hkFloat32 queryRadius = queryShape->m_convexRadius;
-    hkVector4f hitPos; hitPos.setZero();
+    hkFloat32 queryShapeConvexRadius = queryShape->m_convexRadius;
+    hkVector4f point; point.setZero();
     const hkcdVertex* targetVerts = targetShape->getVertices();
-    hkSimdFloat32 startThresh = byvalFromFloat(query.m_startFraction);
+    hkSimdFloat32 startTolerance = byvalFromFloat(query.m_startFraction);
     if (queryShapeInfo.m_isScaled) {
-        queryVerts = scaleVerticesPtr(queryVerts, numQueryVerts, queryShapeInfo);
-        queryRadius = queryShapeInfo.m_scaledRadius;
+        queryVerts = scaleVerticesPtr(queryVerts, numQueryShapeVertices, queryShapeInfo);
+        queryShapeConvexRadius = queryShapeInfo.m_scaledRadius;
     }
     if (targetShapeInfo.m_isScaled) {
-        targetVerts = scaleVerticesPtr(targetVerts, numTargetVerts, targetShapeInfo);
-        targetRadius = targetShapeInfo.m_scaledRadius;
+        targetVerts = scaleVerticesPtr(targetVerts, numTargetShapeVertices, targetShapeInfo);
+        targetShapeConvexRadius = targetShapeInfo.m_scaledRadius;
     }
 
-    int iter = 0;
+    int iterations = 0;
     hkSimdFloat32 radB, combinedRadius;
-    loadBothRadiiSwapOrder(targetRadius, queryRadius, combinedRadius, radB);
+    loadBothRadiiSwapOrder(targetShapeConvexRadius, queryShapeConvexRadius, combinedRadius, radB);
 
     do {
-        if (numQueryVerts == 1 && numTargetVerts == 3) {
-            if (!sphereVsTriangleStep(curBToA, queryVerts, targetVerts, zero, combinedRadius, radB, bestFrac, hitPos, hitNormal)) {
+        if (numQueryShapeVertices == 1 && numTargetShapeVertices == 3) {
+            if (!sphereVsTriangleStep(curBToA, queryVerts, targetVerts, zero, combinedRadius, radB, distance, point, normal)) {
                 break;
             }
         } else {
@@ -1213,30 +1213,30 @@ void hknpCastShapeFuncs_castShapeConvex_InternalhknpCompressedMeshShapeInternals
             *reinterpret_cast<hkUint32*>(cache.m_data) = 0;
             cache.m_gskFlags = 0x41;
 
-            hkcdGsk::GetClosestPointOutput output;
+            hkcdGsk::GetClosestPointOutput result;
             hkcdGsk::GetClosestPointStatus st = hkcdGsk::getClosestPoint(
-                targetVerts, numTargetVerts,
-                queryVerts, numQueryVerts,
-                input, &cache, output);
+                targetVerts, numTargetShapeVertices,
+                queryVerts, numQueryShapeVertices,
+                input, &cache, result);
             hkSimdFloat32 dist;
-            dist.setSub(output.m_distance, combinedRadius);
-            if (st > 4 || dist >= bestFrac) {
+            dist.setSub(result.m_distance, combinedRadius);
+            if (st > 4 || dist >= distance) {
                 break;
             }
-            hitPos.setSubMul(output.m_closestPointOnA, output.m_normalInA, radB);
-            hitNormal.setNeg<4>(output.m_normalInA);
-            bestFrac = dist;
+            point.setSubMul(result.m_closestPointOnA, result.m_normalInA, radB);
+            normal.setNeg<4>(result.m_normalInA);
+            distance = dist;
         }
 
         hkSimdFloat32 accuracy = byvalFromFloat(query.m_accuracy);
         hkSimdFloat32 distWithAcc;
-        distWithAcc.setAdd(bestFrac, accuracy);
+        distWithAcc.setAdd(distance, accuracy);
 
-        if (iter == 0 && startCollector != 0 && bestFrac <= startThresh) {
+        if (iterations == 0 && startCollector != 0 && distance <= startTolerance) {
             hknpCollisionResult hit;
             fillCollisionResult(
-                hit, hitPos, hitNormal, bestFrac,
-                query, queryShapeInfo, targetShape, targetFilterData, targetShapeInfo, 4);
+                hit, point, normal, distance,
+                query, queryShapeInfo, targetShape, targetShapeFilterData, targetShapeInfo, 4);
             startCollector->addHit(hit);
         }
 
@@ -1245,31 +1245,31 @@ void hknpCastShapeFuncs_castShapeConvex_InternalhknpCompressedMeshShapeInternals
             break;
         }
         curBToA.getTranslation() = query.m_ray;
-        hkSimdFloat32 proj = curBToA.getTranslation().dot<3>(hitNormal);
-        if (proj >= zero) {
+        hkSimdFloat32 projCastDir = curBToA.getTranslation().dot<3>(normal);
+        if (projCastDir >= zero) {
             break;
         }
         hkSimdFloat32 step;
-        step.setDiv<HK_ACC_23_BIT, HK_DIV_IGNORE>(distWithAcc, proj);
+        step.setDiv<HK_ACC_23_BIT, HK_DIV_IGNORE>(distWithAcc, projCastDir);
         hkSimdFloat32 nextFrac;
-        nextFrac.setSub(frac, step);
+        nextFrac.setSub(castFraction, step);
         if (nextFrac > collector->m_earlyOutThreshold) {
             break;
         }
         curBToA.getTranslation().mul(nextFrac);
-        curBToA.getTranslation().add(bToA.getTranslation());
-        frac = nextFrac;
-        ++iter;
-    } while (iter < 0x100);
+        curBToA.getTranslation().add(queryToTarget.getTranslation());
+        castFraction = nextFrac;
+        ++iterations;
+    } while (iterations < 0x100);
 
-    freeScaledVertices(targetVerts, numTargetVerts, targetShapeInfo);
-    freeScaledVertices(queryVerts, numQueryVerts, queryShapeInfo);
+    freeScaledVertices(targetVerts, numTargetShapeVertices, targetShapeInfo);
+    freeScaledVertices(queryVerts, numQueryShapeVertices, queryShapeInfo);
 
     if (hitFound) {
         hknpCollisionResult hit;
         fillCollisionResult(
-            hit, hitPos, hitNormal, frac,
-            query, queryShapeInfo, targetShape, targetFilterData, targetShapeInfo, 2);
+            hit, point, normal, castFraction,
+            query, queryShapeInfo, targetShape, targetShapeFilterData, targetShapeInfo, 2);
         collector->addHit(hit);
     }
 }
@@ -1290,13 +1290,13 @@ struct CompressedMeshShapeData
     uint32_t unkB0;
 };
 
-void finishLoadedObjecthknpCompressedMeshShapeData(CompressedMeshShapeData* shape, int value)
+void finishLoadedObjecthknpCompressedMeshShapeData(CompressedMeshShapeData* p, int finishing)
 {
-    if (shape == 0)
+    if (p == 0)
         return;
-    shape->vtable = &hknpCompressedMeshShapeData_vftable;
-    hkcdStaticMeshTreeBase_ctor((char*)shape + 0x10);
-    hkcdSimdTree_ctor(&shape->unkB0, value);
+    p->vtable = &hknpCompressedMeshShapeData_vftable;
+    hkcdStaticMeshTreeBase_ctor((char*)p + 0x10);
+    hkcdSimdTree_ctor(&p->unkB0, finishing);
 }
 }   // namespace ns_finishLoadedObjecthknpCompressedMeshShapeData
 
@@ -1311,9 +1311,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthknpCompressedMeshShapeData(Object* apArg1)
+void cleanupLoadedObjecthknpCompressedMeshShapeData(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthknpCompressedMeshShapeData
 
@@ -1330,11 +1330,11 @@ struct Local
 
 void* getVtablehknpCompressedMeshShapeData()
 {
-    Local local;
-    void** vptr = (void**)local.data;
+    Local u;
+    void** vptr = (void**)u.data;
     *vptr = &hknpCompressedMeshShapeData_vftable;
-    hkcdStaticMeshTreeBase_ctor(local.data + 0x10, 0);
-    hkcdSimdTree_ctor(local.data + 0xb0, 0);
+    hkcdStaticMeshTreeBase_ctor(u.data + 0x10, 0);
+    hkcdSimdTree_ctor(u.data + 0xb0, 0);
     void* result = *vptr;
     return result;
 }
@@ -1364,9 +1364,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthknpCompressedMeshShapeInternalsKeyMask(Object* apArg1)
+void cleanupLoadedObjecthknpCompressedMeshShapeInternalsKeyMask(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthknpCompressedMeshShapeInternalsKeyMask
 
@@ -1557,12 +1557,12 @@ void hknpClosestPointFuncs_getClosestPointsFlipped_InternalhknpCompressedMeshSha
     const hknpShape* targetShape,
     const hknpQueryFilterData& targetShapeFilterData,
     const hknpShapeQueryInfo& targetShapeInfo,
-    const hkTransformf& targetToQuery,
+    const hkTransformf& queryToTarget,
     bool queryAndTargetSwapped,
     hknpCollisionQueryCollector* collector)
 {
-    hkTransformf queryToTarget;
-    queryToTarget.setInverse(targetToQuery);
+    hkTransformf targetToQuery;
+    targetToQuery.setInverse(queryToTarget);
 
     hknpClosestPointsQuery flippedQuery(query);
     flippedQuery.m_shape = targetShape;
@@ -1583,7 +1583,7 @@ void hknpClosestPointFuncs_getClosestPointsFlipped_InternalhknpCompressedMeshSha
         query.m_shape,
         query.m_filterData,
         queryShapeInfo,
-        queryToTarget,
+        targetToQuery,
         !queryAndTargetSwapped,
         &flippedCollector);
 

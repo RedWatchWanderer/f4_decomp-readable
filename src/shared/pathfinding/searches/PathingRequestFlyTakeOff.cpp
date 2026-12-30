@@ -273,18 +273,18 @@ bool BSTScatterTableKernel_SetAt_QuestPathingRequest(FactoryTable* table, Factor
                    const InsertionPolicy* policy);
 void BSTScatterTableBase_Rehash_BSPathingRequest_64(FactoryTable* table);
 
-PathRequestCreator* AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestFlyTakeOff(PathRequestCreator* factory, uint32_t typeId)
+PathRequestCreator* AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestFlyTakeOff(PathRequestCreator* factory, uint32_t aiIdentifier)
 {
     factory->dispatch = AutoRegisterFactory_vftable_PathingRequestFlyTakeOff;
     PathRequestCreator* creator = factory;
-    const uint32_t requestedType = typeId;
+    const uint32_t requestedType = aiIdentifier;
     FactoryTable& table = BSTSingletonImplicit_QInstance_BSPathingRequest()->table;
 
     uint32_t computedHash;
     BSCRC32_GenerateCRC_2(&computedHash, requestedType, 0);
     const uint32_t hash = computedHash;
     InsertionPolicy policy;
-    while (!BSTScatterTableKernel_SetAt_QuestPathingRequest(&table, table.entries, hash, &typeId, &creator, &policy))
+    while (!BSTScatterTableKernel_SetAt_QuestPathingRequest(&table, table.entries, hash, &aiIdentifier, &creator, &policy))
         BSTScatterTableBase_Rehash_BSPathingRequest_64(&table);
 
     factory->dispatch = AutoRegisterSmartPtrDerivedPathingType_vftable_PathingRequestFlyTakeOff;

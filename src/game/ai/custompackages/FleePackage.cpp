@@ -86,10 +86,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool FleePackage_lambda_4b841932_operator_call(void* context, Entry** item)
+bool FleePackage_lambda_4b841932_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -158,16 +158,16 @@ struct FleePackage
 };
 
 // Searches around the reference for the best candidate and stores its handle; returns whether one was found.
-bool FleePackage::FleePackage_FindTeleportDoor(TESObjectREFR* ref, TESObjectREFR* context)
+bool FleePackage::FleePackage_FindTeleportDoor(TESObjectREFR* apActor, TESObjectREFR* apThreat)
 {
     if (!bEvaluatePoint)
         return false;
-    if (!context)
+    if (!apThreat)
         return false;
-    pcombatActor_FleePackage = context;
-    if (TESObjectREFR_GetRefPersists(ref))
-        BSTSingletonSDMBase_pinstanceS_TESDataHandler->TESDataHandler_EnumReferencesCloseToPoint_TESObjectCELL(ref->parentCell, ref->position, real_457a0000, &ref->position, real_457a0000,
-                                     FleePackage_EvaluateReferenceforTeleportDoor, ref);
+    pcombatActor_FleePackage = apThreat;
+    if (TESObjectREFR_GetRefPersists(apActor))
+        BSTSingletonSDMBase_pinstanceS_TESDataHandler->TESDataHandler_EnumReferencesCloseToPoint_TESObjectCELL(apActor->parentCell, apActor->position, real_457a0000, &apActor->position, real_457a0000,
+                                     FleePackage_EvaluateReferenceforTeleportDoor, apActor);
     uint32_t handle;
     TESObjectREFR* best = spstaticTeleportDoor_FleePackage;
     if (best && (best->handleRefObject.refCount & 0x3FF) == 0)
@@ -429,14 +429,14 @@ struct FleePackage {
 };
 
 // Stores the target's handle, or the null handle for a target with none of flag bits 0x3ff.
-void FleePackage::FleePackage_SetRefFleeTo(TESObjectREFR* target)
+void FleePackage::FleePackage_SetRefFleeTo(TESObjectREFR* apRef)
 {
     FleePackage* self = this;
-    if (target && !(target->m_uiRefCount & 0x3ff)) {
+    if (apRef && !(apRef->m_uiRefCount & 0x3ff)) {
         self->hRefFleeTo = BSUntypedPointerHandle_21_5_hNull;
     } else {
         Handle made;
-        BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&made, target);
+        BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&made, apRef);
         self->hRefFleeTo = made;
     }
 }
@@ -545,9 +545,9 @@ struct FleePackage {
     int hTeleportDoor;
     void FleePackage_SetTeleportDoor(TESObjectREFR* obj);
 };
-void FleePackage::FleePackage_SetTeleportDoor(TESObjectREFR* obj) {
+void FleePackage::FleePackage_SetTeleportDoor(TESObjectREFR* apdoor) {
     int v;
-    if (obj && (obj->m_uiRefCount & 0x3ff) == 0) {
+    if (apdoor && (apdoor->m_uiRefCount & 0x3ff) == 0) {
         v = BSUntypedPointerHandle_21_5_hNull;
     } else {
         BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&v);
@@ -711,7 +711,7 @@ namespace ns_FleePackage_LoadGame {
 // src: checked FO4 Buffer field serialization reference; target offsets, array resize and element loop independently recovered.
 struct BGSLoadFormBuffer{void BGSLoadGameBuffer_LoadDataEndian(void*,unsigned,unsigned);void BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(unsigned*);unsigned BGSLoadGameBuffer_LoadVariableSizedValue();};struct Point{float x,y,z;};struct Array{unsigned* data;unsigned count,capacity;void BSTArray_SetSize_BGSProcedureStayAway(unsigned);};
 struct FleePackage{void* unk00;void* unk08;void* unk10;void* unk18;void* unk20;void* unk28;void* unk30;void* unk38;void* unk40;void* unk48;void* unk50;void* unk58;void* unk60;void* unk68;void* unk70;void* unk78;void* unk80;void* unk88;void* unk90;void* unk98;void* unka0;void* unka8;void* unkb0;void* unkb8;void* unkc0;Array array;void* unkD8;Point fieldE0;unsigned fieldEC,fieldF0,fieldF4;unsigned char fieldF8,fieldF9,fieldFA,fieldFB,fieldFC;void TESPackage_LoadGame(BGSLoadFormBuffer*);void FleePackage_LoadGame(BGSLoadFormBuffer*);};
-void FleePackage::FleePackage_LoadGame(BGSLoadFormBuffer* buffer){TESPackage_LoadGame(buffer);buffer->BGSLoadGameBuffer_LoadDataEndian(&fieldF8,1,1);buffer->BGSLoadGameBuffer_LoadDataEndian(&fieldF9,1,1);buffer->BGSLoadGameBuffer_LoadDataEndian(&fieldE0,12,4);buffer->BGSLoadGameBuffer_LoadDataEndian(&fieldEC,4,4);buffer->BGSLoadGameBuffer_LoadDataEndian(&fieldFA,1,1);buffer->BGSLoadGameBuffer_LoadDataEndian(&fieldFB,1,1);buffer->BGSLoadGameBuffer_LoadDataEndian(&fieldFC,1,1);buffer->BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(&fieldF0);buffer->BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(&fieldF4);unsigned n=buffer->BGSLoadGameBuffer_LoadVariableSizedValue();array.BSTArray_SetSize_BGSProcedureStayAway(n);for(unsigned i=0;i<n;++i)buffer->BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(&array.data[i]);}
+void FleePackage::FleePackage_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer){TESPackage_LoadGame(apLoadGameBuffer);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&fieldF8,1,1);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&fieldF9,1,1);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&fieldE0,12,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&fieldEC,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&fieldFA,1,1);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&fieldFB,1,1);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&fieldFC,1,1);apLoadGameBuffer->BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(&fieldF0);apLoadGameBuffer->BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(&fieldF4);unsigned n=apLoadGameBuffer->BGSLoadGameBuffer_LoadVariableSizedValue();array.BSTArray_SetSize_BGSProcedureStayAway(n);for(unsigned i=0;i<n;++i)apLoadGameBuffer->BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(&array.data[i]);}
 }   // namespace ns_FleePackage_LoadGame
 
 // @f4 0x140f55980
@@ -990,11 +990,11 @@ struct StaleActorCheck {
     int FleePackage_lambda_741ba3c7_operator_call(const uint32_t& handle, bool& stale);
 };
 
-int StaleActorCheck::FleePackage_lambda_741ba3c7_operator_call(const uint32_t& handle, bool& stale)
+int StaleActorCheck::FleePackage_lambda_741ba3c7_operator_call(const uint32_t& href, bool& stale)
 {
-    RefPointer reference = {0};
-    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(handle, reference);
-    TESObjectREFR* ref = reference.object;
+    RefPointer spref = {0};
+    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(href, spref);
+    TESObjectREFR* ref = spref.object;
     stale = !ref || ref->IsDead(false) || ref->IsDeleted();
     if (!stale && owner->IsEnabled()) {
         TESObjectREFR* actor = ref->formType == 0x41 ? ref : 0;
@@ -1035,10 +1035,10 @@ struct ReferenceVisitor
     bool FleePackage_lambda_de502824_operator_call(ObjectReference* const& entry) const;
 };
 
-bool ReferenceVisitor::FleePackage_lambda_de502824_operator_call(ObjectReference* const& entry) const
+bool ReferenceVisitor::FleePackage_lambda_de502824_operator_call(ObjectReference* const& aHandle) const
 {
-    if (entry)
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->registry, entry, group);
+    if (aHandle)
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->registry, aHandle, group);
     return false;
 }
 }   // namespace ns_FleePackage_lambda_de502824_operator_call
@@ -1130,9 +1130,9 @@ struct RecordVisitor {
 
 // Records the item, when there is one, with the visitor's value in the manager's registry; always returns false so
 // the walk goes on.
-bool RecordVisitor::FleePackage_lambda_b15994ca_operator_call(Item** item)
+bool RecordVisitor::FleePackage_lambda_b15994ca_operator_call(Item** aHandle)
 {
-    Item* current = *item;
+    Item* current = *aHandle;
     if (current) {
         BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->registry.BSResource_Streamer_RescheduleEntry_BSAnimationDBData(current, value);
     }
@@ -1146,9 +1146,9 @@ namespace ns_FleePackage_lambda_a9ba16e0_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool FleePackage_lambda_a9ba16e0_operator_call(void*, void** handle)
+bool FleePackage_lambda_a9ba16e0_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_FleePackage_lambda_a9ba16e0_operator_call
@@ -1170,10 +1170,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool FleePackage_lambda_30032062_operator_call(void* context, ManagedObject* const& object)
+bool FleePackage_lambda_30032062_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1214,10 +1214,10 @@ struct TypeMatcher {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int FleePackage_lambda_5217a6a1_operator_call(TypeMatcher* matcher, Form** slot)
+int FleePackage_lambda_5217a6a1_operator_call(TypeMatcher* matcher, Form** arEquippedItem)
 {
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, slot);
+    if ((*arEquippedItem)->formType == *matcher->type)
+        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
     return 1;
 }
 }   // namespace ns_FleePackage_lambda_5217a6a1_operator_call
@@ -1252,9 +1252,9 @@ struct Functor
     }
 };
 
-uint32_t FleePackage_lambda_528704a5_operator_call(Functor* self, Form** form)
+uint32_t FleePackage_lambda_528704a5_operator_call(Functor* self, Form** arEquippedItem)
 {
-    return (*self)(form);
+    return (*self)(arEquippedItem);
 }
 }   // namespace ns_FleePackage_lambda_528704a5_operator_call
 
@@ -1306,8 +1306,8 @@ struct UInt32EndIter {
 
 // Iterates array items with a callback and erases items flagged for removal.
 // src: reasoned name
-void UInt32Array::ForEachRemovable(void* ctx, bool fastRemove) {
-    bool removeItem = false;
+void UInt32Array::ForEachRemovable(void* aFunctor, bool abRemoveFast) {
+    bool bshouldDelete = false;
     uint32_t* it;
     if (size == 0) {
         it = 0;
@@ -1316,11 +1316,11 @@ void UInt32Array::ForEachRemovable(void* ctx, bool fastRemove) {
     }
     int result = 1;
     while (it != UInt32EndIter(this).ptr && result == 1) {
-        removeItem = false;
-        result = FleePackage_lambda_41e3272f_operator_call(ctx, it, &removeItem);
-        if (removeItem) {
+        bshouldDelete = false;
+        result = FleePackage_lambda_41e3272f_operator_call(aFunctor, it, &bshouldDelete);
+        if (bshouldDelete) {
             uint32_t idx = static_cast<uint32_t>(it - Data());
-            if (fastRemove) {
+            if (abRemoveFast) {
                 it = RemoveFastAt(idx);
             } else {
                 it = RemoveOrderedAt(idx);
@@ -1380,8 +1380,8 @@ struct UInt32EndIter {
 
 // Iterates array items with a callback and erases items flagged for removal.
 // src: reasoned name
-void UInt32Array::ForEachRemovable(void* ctx, bool fastRemove) {
-    bool removeItem = false;
+void UInt32Array::ForEachRemovable(void* aFunctor, bool abRemoveFast) {
+    bool bshouldDelete = false;
     uint32_t* it;
     if (size == 0) {
         it = 0;
@@ -1390,11 +1390,11 @@ void UInt32Array::ForEachRemovable(void* ctx, bool fastRemove) {
     }
     int result = 1;
     while (it != UInt32EndIter(this).ptr && result == 1) {
-        removeItem = false;
-        result = FleePackage_lambda_741ba3c7_operator_call(ctx, it, &removeItem);
-        if (removeItem) {
+        bshouldDelete = false;
+        result = FleePackage_lambda_741ba3c7_operator_call(aFunctor, it, &bshouldDelete);
+        if (bshouldDelete) {
             uint32_t idx = static_cast<uint32_t>(it - Data());
-            if (fastRemove) {
+            if (abRemoveFast) {
                 it = RemoveFastAt(idx);
             } else {
                 it = RemoveOrderedAt(idx);
@@ -1454,8 +1454,8 @@ struct UInt32EndIter {
 
 // Iterates array items with a callback and erases items flagged for removal.
 // src: reasoned name
-void UInt32Array::ForEachRemovable(void* ctx, bool fastRemove) {
-    bool removeItem = false;
+void UInt32Array::ForEachRemovable(void* aFunctor, bool abRemoveFast) {
+    bool bshouldDelete = false;
     uint32_t* it;
     if (size == 0) {
         it = 0;
@@ -1464,11 +1464,11 @@ void UInt32Array::ForEachRemovable(void* ctx, bool fastRemove) {
     }
     int result = 1;
     while (it != UInt32EndIter(this).ptr && result == 1) {
-        removeItem = false;
-        result = FleePackage_lambda_9205c370_operator_call(ctx, it, &removeItem);
-        if (removeItem) {
+        bshouldDelete = false;
+        result = FleePackage_lambda_9205c370_operator_call(aFunctor, it, &bshouldDelete);
+        if (bshouldDelete) {
             uint32_t idx = static_cast<uint32_t>(it - Data());
-            if (fastRemove) {
+            if (abRemoveFast) {
                 it = RemoveFastAt(idx);
             } else {
                 it = RemoveOrderedAt(idx);
@@ -1519,24 +1519,24 @@ struct BSPathingAvoidNodeArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 // Sets the item count, growing the block when needed (the items need no constructor or destructor); false when
 // the block could not grow.
-bool BSPathingAvoidNodeArray::SetSize(uint32_t newSize)
+bool BSPathingAvoidNodeArray::SetSize(uint32_t aiNewSize)
 {
     bool result = true;
-    if (newSize == 0) {
+    if (aiNewSize == 0) {
         if (data) {
             size = 0;
         }
-    } else if (newSize == size) {
+    } else if (aiNewSize == size) {
         result = true;
-    } else if (newSize > capacity) {
+    } else if (aiNewSize > capacity) {
         if (capacity == 0) {
-            result = BSTArrayHeapAllocator_Allocate(this, newSize, 36  /* sizeof(BSPathingAvoidNode) */);
+            result = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 36  /* sizeof(BSPathingAvoidNode) */);
         } else {
-            result = BSTArrayHeapAllocator_Reallocate(this, newSize, size, 0, 0, 36  /* sizeof(BSPathingAvoidNode) */);
+            result = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 36  /* sizeof(BSPathingAvoidNode) */);
         }
     }
     if (result) {
-        size = newSize;
+        size = aiNewSize;
     }
     return result;
 }

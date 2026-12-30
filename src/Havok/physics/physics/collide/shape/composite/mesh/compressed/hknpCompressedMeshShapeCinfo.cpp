@@ -205,9 +205,9 @@ struct hknpDefaultCompressedMeshShapeCinfo
     hknpDefaultCompressedMeshShapeCinfo_Data* data;
 };
 
-unsigned short hknpDefaultCompressedMeshShapeCinfo_getTriangleShapeTag(const hknpDefaultCompressedMeshShapeCinfo* object, int index)
+unsigned short hknpDefaultCompressedMeshShapeCinfo_getTriangleShapeTag(const hknpDefaultCompressedMeshShapeCinfo* object, int triangleIndex)
 {
-    return object->data->triangleShapeTags[index].triangleShapeTag;
+    return object->data->triangleShapeTags[triangleIndex].triangleShapeTag;
 }
 }   // namespace ns_hknpDefaultCompressedMeshShapeCinfo_getTriangleShapeTag
 

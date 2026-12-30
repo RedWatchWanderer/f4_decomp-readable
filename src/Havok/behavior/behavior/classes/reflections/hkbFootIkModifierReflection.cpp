@@ -23,11 +23,11 @@ struct hkbClipTrigger {
     hkRefObj* m_pntr;
 };
 
-void target(hkbClipTrigger* self) {
-    if (self->m_pntr) {
-        self->m_pntr->removeReference();
+void target(hkbClipTrigger* p) {
+    if (p->m_pntr) {
+        p->m_pntr->removeReference();
     }
-    self->m_pntr = nullptr;
+    p->m_pntr = nullptr;
 }
 }   // namespace ns_cleanupLoadedObjecthkbFootIkModifierLeg
 
@@ -55,9 +55,9 @@ struct Object
 };
 
 
-void cleanupLoadedObjecthkbFootIkModifier(Object* apArg1)
+void cleanupLoadedObjecthkbFootIkModifier(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkbFootIkModifier
 
@@ -83,8 +83,8 @@ private:
 void* getVtablehkbFootIkModifier()
 {
     hkFinishLoadedObjectFlag flag = { 0 };
-    hkbFootIkModifier shape(flag);
-    return *(void**)&shape;
+    hkbFootIkModifier u(flag);
+    return *(void**)&u;
 }
 }   // namespace ns_getVtablehkbFootIkModifier
 
@@ -111,13 +111,13 @@ typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
-void hkbFootIkModifier_Leg_operator_delete(int64_t argument1)
+void hkbFootIkModifier_Leg_operator_delete(int64_t p)
 {
   int64_t value1;
 
-  if (argument1 != 0) {
+  if (p != 0) {
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(argument1), (uint64_t)(0x90));
+    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(p), (uint64_t)(0x90));
   }
   return;
 }

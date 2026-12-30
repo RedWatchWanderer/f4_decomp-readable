@@ -105,12 +105,12 @@ private:
 };
 
 // src: PC_PDB_2019 0x141bd45f0
-NiObject* NiSpotLight::CreateClone(NiCloningProcess& process) {
+NiObject* NiSpotLight::CreateClone(NiCloningProcess& kCloning) {
     static_assert(sizeof(NiPointLight) == 0x190, "NiPointLight layout");
     static_assert(sizeof(NiSpotLight) == 0x1B0, "NiSpotLight layout");
     AutoMemContext context(kLightContext);
     NiSpotLight* clone = new NiSpotLight;
-    CopyMembers(clone, process);
+    CopyMembers(clone, kCloning);
     return clone;
 }
 }   // namespace ns_NiSpotLight_CreateClone

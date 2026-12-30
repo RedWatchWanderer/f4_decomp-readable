@@ -73,13 +73,13 @@ public:
 void TESDescription_LoadDescriptionFromFile(TESDescription* self, BSString* out, TESForm* parent);
 
 // Reads the description into `out`; the owning form is found from the component when not given.
-void TESDescription::Get(BSString* out, TESForm* parent)
+void TESDescription::Get(BSString* arOutString, TESForm* apForm)
 {
     if (BSTSingletonSDMBase_pinstanceS_TESDataHandler->loading)
         return;
-    if (!parent)
-        parent = dynamic_cast<TESForm*>(this);
-    TESDescription_LoadDescriptionFromFile(this, out, parent);
+    if (!apForm)
+        apForm = dynamic_cast<TESForm*>(this);
+    TESDescription_LoadDescriptionFromFile(this, arOutString, apForm);
 }
 }   // namespace ns_TESDescription_GetDescription
 
@@ -98,7 +98,7 @@ __int64 RTDynamicCast(__int64, int, __int64, __int64, int);
 
 void TESDescription_GetDescriptionFormatted(__int64 self, __int64 arBuffer, __int64 apBeginAngleBracketTag, __int64 apEndAngleBracketTag, __int64 apForm)
 {
-    struct { __int64 q[4]; } lframe;
+    struct { __int64 q[4]; } func;
     __int64 v1003;
     __int64 v1004;
     __int64 v1005;
@@ -123,11 +123,11 @@ void TESDescription_GetDescriptionFormatted(__int64 self, __int64 arBuffer, __in
     v1004 = (__int64)((__int64)(self));
     v1005 = (unsigned int)((unsigned int)0);
     v1006 = (__int64)((__int64)(arBuffer));
-    *(__int64*)((char*)((__int64)&lframe) + 16) = (__int64)((__int64)(apBeginAngleBracketTag));
-    *(__int64*)((char*)((__int64)&lframe) + 24) = (__int64)((__int64)(apEndAngleBracketTag));
-    *(__int64*)((char*)((__int64)&lframe)) = (__int64)(v1005);
+    *(__int64*)((char*)((__int64)&func) + 16) = (__int64)((__int64)(apBeginAngleBracketTag));
+    *(__int64*)((char*)((__int64)&func) + 24) = (__int64)((__int64)(apEndAngleBracketTag));
+    *(__int64*)((char*)((__int64)&func)) = (__int64)(v1005);
     std::atomic_signal_fence(std::memory_order_seq_cst);
-    *(int*)((char*)((__int64)&lframe) + 8) = (int)((unsigned int)(v1005));
+    *(int*)((char*)((__int64)&func) + 8) = (int)((unsigned int)(v1005));
     if ((unsigned char)*(unsigned char*)((char*)(v1003) + 4112) == (unsigned char)(v1005)) {
         v1007 = (__int64)((__int64)(apForm));
         if (v1007 == (__int64)0) {
@@ -142,10 +142,10 @@ void TESDescription_GetDescriptionFormatted(__int64 self, __int64 arBuffer, __in
         v1026 = (__int64)(v1004);
         TESDescription_LoadDescriptionFromFile((__int64)(v1026), (__int64)(v1025), (__int64)(v1024));
     }
-    v1040 = (__int64)((__int64)&lframe);
+    v1040 = (__int64)((__int64)&func);
     v1041 = (__int64)(v1006);
     ReplaceTagsWithText_DescriptionReplaceTagsFunc((__int64)(v1041), (__int64)(v1040));
-    v1055 = (__int64)(*(__int64*)((char*)((__int64)&lframe)));
+    v1055 = (__int64)(*(__int64*)((char*)((__int64)&func)));
     if (v1055 != (__int64)0) {
         if ((int)(*(int*)MemoryManager_Instance_uiinitFence) != (int)2) {
             v1056 = (__int64)((__int64)MemoryManager_Instance_uiinitFence);
@@ -168,10 +168,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool TESDescription_lambda_8b1b16eb_operator_call(const uint32_t& key, void* const& item)
+bool TESDescription_lambda_8b1b16eb_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -196,9 +196,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool TESDescription_lambda_3e6a09c2_helper_func_cdecl(void* const& item)
+bool TESDescription_lambda_3e6a09c2_helper_func_cdecl(void* const& aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_TESDescription_lambda_3e6a09c2_helper_func_cdecl
@@ -359,11 +359,11 @@ extern "C" const char str_empty[];
 
 // Rebuild the name from its stored prefix/suffix around the supplied text,
 // then hand back the resulting string or the empty fallback.
-const char* DescriptionReplaceTagsFunc_operator_call(BSString* self, const char* text)
+const char* DescriptionReplaceTagsFunc_operator_call(BSString* self, const char* apTag)
 {
     const char* fallback = str_empty;
     BSStringT_char_1_DynamicMemoryManagementPol_Set(self, fallback, 0);
-    FormatBSString(self, "%s%s%s", self->prefix, text, self->suffix);
+    FormatBSString(self, "%s%s%s", self->prefix, apTag, self->suffix);
     return self->value ? self->value : fallback;
 }
 }   // namespace ns_DescriptionReplaceTagsFunc_operator_call

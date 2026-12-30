@@ -827,12 +827,12 @@ private:
 };
 
 // src: PC_PDB_2019 0x14059c2d0
-bool BGSSceneActionPackage::IsPackageActive(BGSScene* scene, TESPackage* package, Actor* actor) const
+bool BGSSceneActionPackage::IsPackageActive(BGSScene* apParentScene, TESPackage* apPackage, Actor* apActor) const
 {
     bool active = false;
-    if (packages.size && packages[currentPackageIndex] == package) {
-        const SmartPtr reference = GetSmartPointer(scene->parentQuest->GetAliasedRef(actorAliasID));
-        if (reference.object == actor)
+    if (packages.size && packages[currentPackageIndex] == apPackage) {
+        const SmartPtr spref = GetSmartPointer(apParentScene->parentQuest->GetAliasedRef(actorAliasID));
+        if (spref.object == apActor)
             active = true;
     }
     return active;

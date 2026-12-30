@@ -575,12 +575,12 @@ struct PageMH {
 void Scaleform_HeapMH_GetMagicHeaders(void* container, Local* out);
 int64_t Scaleform_Heap_BitSet2_GetBlockSize(void* base, int64_t count);
 
-int64_t Scaleform_HeapMH_AllocBitSet2MH_GetUsableSize(void* unused, PageMH* source, uint8_t* ptr)
+int64_t Scaleform_HeapMH_AllocBitSet2MH_GetUsableSize(void* unused, PageMH* page, uint8_t* ptr)
 {
-    Local local;
-    Scaleform_HeapMH_GetMagicHeaders(source->container, &local);
-    int64_t count = (ptr - local.end) >> 4;
-    return Scaleform_Heap_BitSet2_GetBlockSize(local.base, count) << 4;
+    Local headers;
+    Scaleform_HeapMH_GetMagicHeaders(page->container, &headers);
+    int64_t count = (ptr - headers.end) >> 4;
+    return Scaleform_Heap_BitSet2_GetBlockSize(headers.base, count) << 4;
 }
 }   // namespace ns_Scaleform_HeapMH_AllocBitSet2MH_GetUsableSize
 
@@ -799,28 +799,28 @@ namespace Scaleform
     }
 }
 
-Scaleform::HeapMH::BinNodeMH* Scaleform_HeapMH_BinNodeMH_MakeNode(Scaleform::HeapMH::BinNodeMH* node, uint64_t count, Scaleform::HeapMH::PageMH* page)
+Scaleform::HeapMH::BinNodeMH* Scaleform_HeapMH_BinNodeMH_MakeNode(Scaleform::HeapMH::BinNodeMH* start, uint64_t bytes, Scaleform::HeapMH::PageMH* page)
 {
-    uint64_t* slots = &node->unknown000;
-    uint64_t value = node->unknown000;
-    uint64_t slot = count >> 4;
-    uint64_t index = count >> 3;
+    uint64_t* slots = &start->unknown000;
+    uint64_t value = start->unknown000;
+    uint64_t slot = bytes >> 4;
+    uint64_t index = bytes >> 3;
     value ^= slot;
     slot >>= 4;
     uint64_t tag = value & 0xf;
-    node->unknown000 ^= tag;
-    uint64_t first = node->unknown000;
+    start->unknown000 ^= tag;
+    uint64_t first = start->unknown000;
     slots[index - 2] = first;
-    uint64_t second = node->unknown008;
+    uint64_t second = start->unknown008;
     second &= 0xfffffffffffffff0;
     second |= slot;
-    node->unknown008 = second;
+    start->unknown008 = second;
     slots[index - 1] = second;
-    uint64_t combined = ((uint64_t)(uint32_t)node->unknown008 & 0xf) << 4;
-    combined |= (uint32_t)node->unknown000 & 0xf;
+    uint64_t combined = ((uint64_t)(uint32_t)start->unknown008 & 0xf) << 4;
+    combined |= (uint32_t)start->unknown000 & 0xf;
     if (combined > 2)
-        node->unknown010 = (uint64_t)page;
-    return node;
+        start->unknown010 = (uint64_t)page;
+    return start;
 }
 }   // namespace ns_Scaleform_HeapMH_BinNodeMH_MakeNode
 
@@ -1143,19 +1143,19 @@ struct Result
 void Scaleform_HeapMH_GetMagicHeaders(void*,Local*);
 void Scaleform_HeapMH_ListBinMH_Pull(void* manager, void* pointer);
 
-void Scaleform_HeapMH_AllocBitSet2MH_ReleasePage(void* manager, void* input)
+void Scaleform_HeapMH_AllocBitSet2MH_ReleasePage(void* manager, void* start)
 {
-    Result result;
-    Scaleform_HeapMH_GetMagicHeaders(input, (Local*)&result);
+    Result headers;
+    Scaleform_HeapMH_GetMagicHeaders(start, (Local*)&headers);
 
-    if (result.unk00 != 0)
-        Scaleform_HeapMH_ListBinMH_Pull(manager, result.unk18);
+    if (headers.unk00 != 0)
+        Scaleform_HeapMH_ListBinMH_Pull(manager, headers.unk18);
 
-    if (result.unk08 != 0)
+    if (headers.unk08 != 0)
     {
-        uint64_t capacity = result.unk28;
-        void* pointer = (char*)result.unk08 + 0x10;
-        if (result.unk10 > capacity)
+        uint64_t capacity = headers.unk28;
+        void* pointer = (char*)headers.unk08 + 0x10;
+        if (headers.unk10 > capacity)
             pointer = (char*)pointer + 0x40;
         Scaleform_HeapMH_ListBinMH_Pull(manager, pointer);
     }

@@ -86,9 +86,9 @@ struct BSPathingStreamWrite {
 
 // src: RTTI (slot 3 of MovementMessagePathEvent's vtable, shared by its path-complete, failed and cleared messages); the
 // function's name is not known. Hands the message's data (at +0x10) to the receiver's thirteenth virtual function.
-void MovementMessagePathEvent_Write(MovementMessagePathEvent* object, BSPathingStreamWrite* receiver)
+void MovementMessagePathEvent_Write(MovementMessagePathEvent* object, BSPathingStreamWrite* arStream)
 {
-    receiver->Receive(reinterpret_cast<char*>(object) + 0x10);
+    arStream->Receive(reinterpret_cast<char*>(object) + 0x10);
 }
 }   // namespace ns_MovementMessagePathEvent_Write
 
@@ -115,9 +115,9 @@ struct BSPathingStreamRead {
 
 // src: RTTI (slot 4 of MovementMessagePathEvent's vtable, shared by its path-complete, failed and cleared messages); the
 // function's name is not known. Hands the message's data (at +0x10) to the receiver's fourteenth virtual function.
-void MovementMessagePathEvent_Read(MovementMessagePathEvent* object, BSPathingStreamRead& receiver)
+void MovementMessagePathEvent_Read(MovementMessagePathEvent* object, BSPathingStreamRead& arStream)
 {
-    receiver.Receive(reinterpret_cast<char*>(object) + 0x10);
+    arStream.Receive(reinterpret_cast<char*>(object) + 0x10);
 }
 }   // namespace ns_MovementMessagePathEvent_Read
 
@@ -147,7 +147,7 @@ struct RefObj8 { void* vt; volatile long refCount; };
 struct PathEventPtr { RefObj8* p; PathEventPtr(const PathEventPtr& o) : p(o.p) { if (o.p) _InterlockedIncrement(&o.p->refCount); } };
 class MovementMessage { public: MovementMessage() : refCount(0) {} virtual ~MovementMessage(); uint32_t refCount; };
 class MovementMessagePathEvent : public MovementMessage { public: MovementMessagePathEvent(const PathEventPtr& d); virtual ~MovementMessagePathEvent(); PathEventPtr door; };
-MovementMessagePathEvent::MovementMessagePathEvent(const PathEventPtr& d) : door(d) {}
+MovementMessagePathEvent::MovementMessagePathEvent(const PathEventPtr& aspRequest) : door(aspRequest) {}
 }   // namespace ns_MovementMessagePathEvent_ctor_BSTSmartPointer
 
 // @f4 0x1425541f0
@@ -173,11 +173,11 @@ struct BSPathingStreamWrite {
 
 // src: RTTI (slot 3 of the vtables of MovementMessageNewPath and MovementMessageUpdateRequestImmediate); the
 // function's name is not known. Hands the message's path (+0x10) and data (+0x18) to the receiver.
-void MovementMessageNewPath_Write(MovementMessageNewPath* object, BSPathingStreamWrite* receiver)
+void MovementMessageNewPath_Write(MovementMessageNewPath* object, BSPathingStreamWrite* arStream)
 {
     char* bytes = reinterpret_cast<char*>(object);
-    receiver->ReceivePath(bytes + 0x10);
-    receiver->ReceiveData(bytes + 0x18);
+    arStream->ReceivePath(bytes + 0x10);
+    arStream->ReceiveData(bytes + 0x18);
 }
 }   // namespace ns_MovementMessageNewPath_Write
 
@@ -203,10 +203,10 @@ public:
     uint64_t second;    // 0x18
 };
 
-void MovementMessageNewPath::Read(BSPathingStreamRead& stream)
+void MovementMessageNewPath::Read(BSPathingStreamRead& arStream)
 {
-    stream.Serialize1(&first);
-    stream.Serialize2(&second);
+    arStream.Serialize1(&first);
+    arStream.Serialize2(&second);
 }
 }   // namespace ns_MovementMessageNewPath_Read
 
@@ -271,9 +271,9 @@ public:
 
 // Constructor.
 MovementMessagePathComplete* MovementMessagePathComplete::MovementMessagePathComplete_ctor(
-    const SmartPtr<MovementPathRef>& path, const SmartPtr<MovementOwnerRef>& owner)
+    const SmartPtr<MovementPathRef>& aspRequest, const SmartPtr<MovementOwnerRef>& aspPath)
 {
-    this->MovementMessagePathComplete::MovementMessagePathComplete(path, owner);
+    this->MovementMessagePathComplete::MovementMessagePathComplete(aspRequest, aspPath);
     return this;
 }
 }   // namespace ns_MovementMessagePathComplete_ctor
@@ -890,19 +890,19 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_MovementMessa
 void BSTScatterTableBase_Rehash_MovementMessage(FactoryManager* manager);
 
 // Registers the factory with the factory manager, retrying until the registration is accepted.
-Factory* AutoRegisterPathing_ctor_MovementMessageNewPath(Factory* factory, uint32_t id)
+Factory* AutoRegisterPathing_ctor_MovementMessageNewPath(Factory* factory, uint32_t aiIdentifier)
 {
     bool inserted;
     uint32_t hash;
     Factory* owner;
 
     owner = factory;
-    uint32_t key = id;
+    uint32_t key = aiIdentifier;
     factory->vtable = &AutoRegisterFactory_vftable_MovementMessageNewPath;
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_MovementMessage()->manager;
     BSCRC32_GenerateCRC_2(&hash, key, 0);
     uint32_t bucket = hash;
-    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_MovementMessage_MovementMessageActorCollision(manager, manager->registry, bucket, &id, &owner, &inserted)) {
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_MovementMessage_MovementMessageActorCollision(manager, manager->registry, bucket, &aiIdentifier, &owner, &inserted)) {
         BSTScatterTableBase_Rehash_MovementMessage(manager);
     }
     factory->vtable = &AutoRegisterPathing_vftable_MovementMessageNewPath;
@@ -932,19 +932,19 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_MovementMessa
 void BSTScatterTableBase_Rehash_MovementMessage(FactoryManager* manager);
 
 // Registers the factory with the factory manager, retrying until the registration is accepted.
-Factory* AutoRegisterPathing_ctor_MovementMessagePathComplete(Factory* factory, uint32_t id)
+Factory* AutoRegisterPathing_ctor_MovementMessagePathComplete(Factory* factory, uint32_t aiIdentifier)
 {
     bool inserted;
     uint32_t hash;
     Factory* owner;
 
     owner = factory;
-    uint32_t key = id;
+    uint32_t key = aiIdentifier;
     factory->vtable = &AutoRegisterFactory_vftable_MovementMessagePathComplete;
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_MovementMessage()->manager;
     BSCRC32_GenerateCRC_2(&hash, key, 0);
     uint32_t bucket = hash;
-    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_MovementMessage_MovementMessageActorCollision(manager, manager->registry, bucket, &id, &owner, &inserted)) {
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_MovementMessage_MovementMessageActorCollision(manager, manager->registry, bucket, &aiIdentifier, &owner, &inserted)) {
         BSTScatterTableBase_Rehash_MovementMessage(manager);
     }
     factory->vtable = &AutoRegisterPathing_vftable_MovementMessagePathComplete;
@@ -974,19 +974,19 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_MovementMessa
 void BSTScatterTableBase_Rehash_MovementMessage(FactoryManager* manager);
 
 // Registers the factory with the factory manager, retrying until the registration is accepted.
-Factory* AutoRegisterPathing_ctor_MovementMessagePathFailed(Factory* factory, uint32_t id)
+Factory* AutoRegisterPathing_ctor_MovementMessagePathFailed(Factory* factory, uint32_t aiIdentifier)
 {
     bool inserted;
     uint32_t hash;
     Factory* owner;
 
     owner = factory;
-    uint32_t key = id;
+    uint32_t key = aiIdentifier;
     factory->vtable = &AutoRegisterFactory_vftable_MovementMessagePathFailed;
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_MovementMessage()->manager;
     BSCRC32_GenerateCRC_2(&hash, key, 0);
     uint32_t bucket = hash;
-    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_MovementMessage_MovementMessageActorCollision(manager, manager->registry, bucket, &id, &owner, &inserted)) {
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_MovementMessage_MovementMessageActorCollision(manager, manager->registry, bucket, &aiIdentifier, &owner, &inserted)) {
         BSTScatterTableBase_Rehash_MovementMessage(manager);
     }
     factory->vtable = &AutoRegisterPathing_vftable_MovementMessagePathFailed;

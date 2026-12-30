@@ -261,20 +261,20 @@ class BSScaleformFileOpener {
 };
 
 // src: PC_PDB_2019 0x142114720
-Scaleform::File* BSScaleformFileOpener::OpenFileEx(const char* path, Scaleform::Log* log, int, int) {
+Scaleform::File* BSScaleformFileOpener::OpenFileEx(const char* purl, Scaleform::Log* plog, int, int) {
     ScopedMemoryContext context(0x43);
-    BSResource::ID id(path);
+    BSResource::ID urlID(purl);
     FileHandle handle;
-    BSFixedString args(path);
+    BSFixedString args(purl);
     Scaleform::File* result = 0;
     do {
-        if (BSTSingletonSDMBase_pinstanceS_ScaleformFile->base.Demand(handle, id, args) == BSResource::Success) {
+        if (BSTSingletonSDMBase_pinstanceS_ScaleformFile->base.Demand(handle, urlID, args) == BSResource::Success) {
             result = new ScaleformFile::MemoryFile(handle);
             break;
         }
-        if (BSResource::RescanFor(path, 0, true) != BSResource::Success) {
-            if (log)
-                log->LogError(str_Error_BSScaleformFileOpener_failed_to_op, path);
+        if (BSResource::RescanFor(purl, 0, true) != BSResource::Success) {
+            if (plog)
+                plog->LogError(str_Error_BSScaleformFileOpener_failed_to_op, purl);
             break;
         }
     } while (true);
@@ -698,8 +698,8 @@ public:
 template <>
 void BSResource::EntryDBBase<BSResource::EntryDBTraits<ScaleformFile::DBTraits, BSResource::EntryDB<ScaleformFile::DBTraits>>>::EmptyLoadQueue() {
     typedef EntryDBTraits<ScaleformFile::DBTraits, EntryDB<ScaleformFile::DBTraits>>::CArgs ArgsT;
-    ArgsT args;
-    while (EntryT* entry = streamer.PopBestRequest(args)) {
+    ArgsT cargs;
+    while (EntryT* entry = streamer.PopBestRequest(cargs)) {
         if (EntryDBBaseUtil::TryFailEntryAction(entry) == EntryDBBaseUtil::kAction1) {
             loadQueue.Push(entry);
         }
@@ -1004,18 +1004,18 @@ struct Streamer {
 
 // Pops the highest-priority stream request from the streamer queue.
 // src: PC_PDB_2019 0x1421188a0
-Entry* Streamer::PopBestRequest(CArgs* apArgs) {
+Entry* Streamer::PopBestRequest(CArgs* arArgsResult) {
     Entry* pResult = 0;
-    StreamRequest* pDeadHead = 0;
+    StreamRequest* pdead = 0;
 
-    BSResource_Streamer_ConsumeToSchedule_ScaleformFile(this, &pDeadHead);
+    BSResource_Streamer_ConsumeToSchedule_ScaleformFile(this, &pdead);
     do {
         {
             AutoLightLock guard(kLock);
-            StreamRequest* pReq = BSResource_Streamer_PruneHeadProcessed_ScaleformFile(this, &pDeadHead);
+            StreamRequest* pReq = BSResource_Streamer_PruneHeadProcessed_ScaleformFile(this, &pdead);
             if (pReq) {
                 pResult = pReq->pEntry;
-                *apArgs = aArgs[(uint32_t)(pReq - aRequests)];
+                *arArgsResult = aArgs[(uint32_t)(pReq - aRequests)];
                 pReq->pEntry = 0;
                 if (pReq == pBestNode) {
                     StreamRequest* right = pReq->pRight;
@@ -1042,16 +1042,16 @@ Entry* Streamer::PopBestRequest(CArgs* apArgs) {
                 BSTIntrusiveRBTree_Remove_ScaleformFile(pReq);
                 StreamRequest** ppSlot = pReq->ppSlot;
                 *ppSlot = pSentinel;
-                StreamRequest* oldHead = pDeadHead;
+                StreamRequest* oldHead = pdead;
                 pReq->ppSlot = 0;
                 --uiActiveCount;
-                pDeadHead = pReq;
+                pdead = pReq;
                 pReq->pRight = oldHead;
             }
         }
-    } while (!pResult && BSResource_Streamer_ConsumeToSchedule_ScaleformFile(this, &pDeadHead));
+    } while (!pResult && BSResource_Streamer_ConsumeToSchedule_ScaleformFile(this, &pdead));
 
-    BSResource_Streamer_ReleaseRequestList_ScaleformFile(this, pDeadHead);
+    BSResource_Streamer_ReleaseRequestList_ScaleformFile(this, pdead);
     return pResult;
 }
 
@@ -1245,18 +1245,18 @@ struct Streamer {
 
 // Pops the highest-priority stream request if its priority is at least as urgent as auiPriority.
 // src: PC_PDB_2019 0x142118b60
-Entry* Streamer::PopRequestIfSameOrBetter(uint32_t auiPriority, CArgs* apArgs) {
+Entry* Streamer::PopRequestIfSameOrBetter(uint32_t aPriority, CArgs* arArgsResult) {
     Entry* pResult = 0;
-    StreamRequest* pDeadHead = 0;
+    StreamRequest* pdead = 0;
 
-    BSResource_Streamer_ConsumeToSchedule_ScaleformFile(this, &pDeadHead);
+    BSResource_Streamer_ConsumeToSchedule_ScaleformFile(this, &pdead);
     do {
         {
             AutoLightLock guard(kLock);
-            StreamRequest* pReq = BSResource_Streamer_PruneHeadProcessed_ScaleformFile(this, &pDeadHead);
-            if (pReq && (uint32_t)(pReq->uiKey >> 32) <= auiPriority) {
+            StreamRequest* pReq = BSResource_Streamer_PruneHeadProcessed_ScaleformFile(this, &pdead);
+            if (pReq && (uint32_t)(pReq->uiKey >> 32) <= aPriority) {
                 pResult = pReq->pEntry;
-                *apArgs = aArgs[(uint32_t)(pReq - aRequests)];
+                *arArgsResult = aArgs[(uint32_t)(pReq - aRequests)];
                 pReq->pEntry = 0;
                 if (pReq == pBestNode) {
                     StreamRequest* right = pReq->pRight;
@@ -1283,16 +1283,16 @@ Entry* Streamer::PopRequestIfSameOrBetter(uint32_t auiPriority, CArgs* apArgs) {
                 BSTIntrusiveRBTree_Remove_ScaleformFile(pReq);
                 StreamRequest** ppSlot = pReq->ppSlot;
                 *ppSlot = pSentinel;
-                StreamRequest* oldHead = pDeadHead;
+                StreamRequest* oldHead = pdead;
                 pReq->ppSlot = 0;
                 --uiActiveCount;
-                pDeadHead = pReq;
+                pdead = pReq;
                 pReq->pRight = oldHead;
             }
         }
-    } while (!pResult && BSResource_Streamer_ConsumeToSchedule_ScaleformFile(this, &pDeadHead));
+    } while (!pResult && BSResource_Streamer_ConsumeToSchedule_ScaleformFile(this, &pdead));
 
-    BSResource_Streamer_ReleaseRequestList_ScaleformFile(this, pDeadHead);
+    BSResource_Streamer_ReleaseRequestList_ScaleformFile(this, pdead);
     return pResult;
 }
 

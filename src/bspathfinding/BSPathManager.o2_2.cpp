@@ -335,12 +335,12 @@ struct BSRayCastPathPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSRayCastPathPtrArray::Add(BSRayCastPath* const& item)
+uint32_t BSRayCastPathPtrArray::Add(BSRayCastPath* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSRayCastPath*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSRayCastPath**>(data)[index]) BSRayCastPath*(item);
+        new (&static_cast<BSRayCastPath**>(data)[index]) BSRayCastPath*(aValue);
     }
     return index;
 }
@@ -356,12 +356,12 @@ struct BSRayCastPathRequestPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSRayCastPathRequestPtrArray::Add(BSRayCastPathRequest* const& item)
+uint32_t BSRayCastPathRequestPtrArray::Add(BSRayCastPathRequest* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSRayCastPathRequest*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSRayCastPathRequest**>(data)[index]) BSRayCastPathRequest*(item);
+        new (&static_cast<BSRayCastPathRequest**>(data)[index]) BSRayCastPathRequest*(aValue);
     }
     return index;
 }
@@ -384,7 +384,7 @@ struct BSActorPathingMessage {
     BSPathingSolution* spSolution;
 };
 
-uint32_t BSTArray_BSActorPathingMessage_BSTSmallArrayHeapAllocator_24_Add(void* rcx, BSActorPathingMessage* rdx) {
+uint32_t BSTArray_BSActorPathingMessage_BSTSmallArrayHeapAllocator_24_Add(void* rcx, BSActorPathingMessage* aValue) {
     uint32_t cap = *(uint32_t*)rcx & 0x7FFFFFFFu;
     Functor functor;
     functor.vftable = &BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_24_vftable;
@@ -394,14 +394,14 @@ uint32_t BSTArray_BSActorPathingMessage_BSTSmallArrayHeapAllocator_24_Add(void* 
         void* buf = (*(uint32_t*)rcx & 0x80000000u) ? (void*)((char*)rcx + 8) : *(void**)((char*)rcx + 8);
         BSActorPathingMessage* dst = (BSActorPathingMessage*)((char*)buf + (uint64_t)idx * 0x18);
         if (dst) {
-            dst->msgType = rdx->msgType;
-            dst->spRequest = rdx->spRequest;
-            if (rdx->spRequest) {
-                _InterlockedIncrement((long*)((char*)rdx->spRequest + 8));
+            dst->msgType = aValue->msgType;
+            dst->spRequest = aValue->spRequest;
+            if (aValue->spRequest) {
+                _InterlockedIncrement((long*)((char*)aValue->spRequest + 8));
             }
-            dst->spSolution = rdx->spSolution;
-            if (rdx->spSolution) {
-                _InterlockedIncrement((long*)rdx->spSolution);
+            dst->spSolution = aValue->spSolution;
+            if (aValue->spSolution) {
+                _InterlockedIncrement((long*)aValue->spSolution);
             }
         }
     }
@@ -481,7 +481,7 @@ struct PathingTaskData
 	volatile long u0;
 };
 
-unsigned int BSTArray_PathManagerMessage_BSTArrayHeapAllocator_Add(Object* apThis, PathManagerMessage* apArg1)
+unsigned int BSTArray_PathManagerMessage_BSTArrayHeapAllocator_Add(Object* apThis, PathManagerMessage* aValue)
 {
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
@@ -492,13 +492,13 @@ unsigned int BSTArray_PathManagerMessage_BSTArrayHeapAllocator_Add(Object* apThi
 	Elem2_0* v2 = (Elem2_0*)&((Elem2_0*)apThis->k0.data)[(unsigned __int64)v1];
 	if (v2)
 	{
-	v2->p0 = apArg1->p0;
-	PathingTaskData* v3 = apArg1->p0;
+	v2->p0 = aValue->p0;
+	PathingTaskData* v3 = aValue->p0;
 	if (v3)
 	{
 	_InterlockedIncrement(&v3->u0);
 	}
-	v2->u8 = apArg1->u8;
+	v2->u8 = aValue->u8;
 	}
 	}
 	return v1;
@@ -521,14 +521,14 @@ struct Owner
 
 PathingTaskData** BSTObjectArena_Reserve_PathingTaskData(void* context);
 
-uint32_t BSTObjectArena_Add_PathingTaskData(Owner* owner, RefHolder* source)
+uint32_t BSTObjectArena_Add_PathingTaskData(Owner* owner, RefHolder* arElem)
 {
     PathingTaskData** slot = BSTObjectArena_Reserve_PathingTaskData(owner);
     if (slot)
     {
-        *slot = source->value;
-        if (source->value)
-            _InterlockedIncrement(&source->value->uiRefCount);
+        *slot = arElem->value;
+        if (arElem->value)
+            _InterlockedIncrement(&arElem->value->uiRefCount);
     }
     return owner->count - 1;
 }
@@ -730,13 +730,13 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
-void* BSTScatterTableHeapAllocator_Allocate_PathingTaskData(ArrayAllocator*, uint32_t count)
+void* BSTScatterTableHeapAllocator_Allocate_PathingTaskData(ArrayAllocator*, uint32_t auiCount)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     const size_t elementSize = 24;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
+    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_PathingTaskData
 
@@ -855,10 +855,10 @@ struct BSRayCastPathPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSRayCastPathPtrArray::Clear(bool freeMemory)
+void BSRayCastPathPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -876,10 +876,10 @@ struct BSRayCastPathRequestPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSRayCastPathRequestPtrArray::Clear(bool freeMemory)
+void BSRayCastPathRequestPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -903,7 +903,7 @@ struct Array {
     uint32_t size;
 };
 
-extern "C" void BSTArray_PathManagerMessage_BSTArrayHeapAllocator_Clear(Array* self, uint8_t deallocate)
+extern "C" void BSTArray_PathManagerMessage_BSTArrayHeapAllocator_Clear(Array* self, uint8_t abFreeMemory)
 {
     Element* data = self->data;
     if (data != nullptr) {
@@ -915,7 +915,7 @@ extern "C" void BSTArray_PathManagerMessage_BSTArrayHeapAllocator_Clear(Array* s
                 ++p;
             }
         }
-        if (deallocate != 0) {
+        if (abFreeMemory != 0) {
             reinterpret_cast<BSTArrayHeapAllocator*>(self)->Deallocate();
         }
         self->size = 0;
@@ -1014,7 +1014,7 @@ public:
 
 // Removes every item and page; with freePages, also frees the pages kept for reuse.  src: PC_PDB_2019 0x1424aadb0
 template <>
-void BSTObjectArena<BSTSmartPointer<PathingTaskData, BSTSmartPointerIntrusiveRefCount>, BSTObjectArenaScrapAlloc, 32>::Clear(bool freePages)
+void BSTObjectArena<BSTSmartPointer<PathingTaskData, BSTSmartPointerIntrusiveRefCount>, BSTObjectArenaScrapAlloc, 32>::Clear(bool abFreeMemory)
 {
     while (size) {
         front->~BSTSmartPointer();
@@ -1031,7 +1031,7 @@ void BSTObjectArena<BSTSmartPointer<PathingTaskData, BSTSmartPointerIntrusiveRef
             } else {
                 front = next->items;
             }
-            if (freePages) {
+            if (abFreeMemory) {
                 this->Deallocate(page);
                 head = next;
             } else {
@@ -1052,7 +1052,7 @@ void BSTObjectArena<BSTSmartPointer<PathingTaskData, BSTSmartPointerIntrusiveRef
         } else {
             front = next->items;
         }
-        if (freePages) {
+        if (abFreeMemory) {
             this->Deallocate(head);
         } else {
             head->next = this->freePages;
@@ -1064,7 +1064,7 @@ void BSTObjectArena<BSTSmartPointer<PathingTaskData, BSTSmartPointerIntrusiveRef
     back = 0;
     front = 0;
     tail = &head;
-    if (freePages) {
+    if (abFreeMemory) {
         while (this->freePages) {
             Page* next = this->freePages->next;
             this->Deallocate(this->freePages);
@@ -1125,7 +1125,7 @@ struct Container {
     uint32_t count;
 };
 
-void BSTObjectArena_ClearFront_PathingTaskData(Container* self, uint8_t flag)
+void BSTObjectArena_ClearFront_PathingTaskData(Container* self, uint8_t abFreeMemory)
 {
     long* obj = *self->cur;
     if (obj != nullptr)
@@ -1143,7 +1143,7 @@ void BSTObjectArena_ClearFront_PathingTaskData(Container* self, uint8_t flag)
     self->cur = self->cur + 1;
     if ((uint64_t)self->cur >= self->limit + 0x100)
     {
-        BSTObjectArena_RemoveHeadPage_PathingTaskData(self, flag);
+        BSTObjectArena_RemoveHeadPage_PathingTaskData(self, abFreeMemory);
     }
     self->count--;
 }

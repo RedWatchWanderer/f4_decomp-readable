@@ -361,16 +361,16 @@ public:
 };
 
 namespace hkaNURBS {
-    int DegreeLowerKnotVector(hkArray<float>& knots, int numKnots) {
+    int DegreeLowerKnotVector(hkArray<float>& U, int m) {
         int count = 0;
-        for (int i = 0; i < numKnots; ++i) {
-            if (knots.m_data[i] == knots.m_data[i + 1]) {
-                knots.m_data[count++] = knots.m_data[i];
+        for (int i = 0; i < m; ++i) {
+            if (U.m_data[i] == U.m_data[i + 1]) {
+                U.m_data[count++] = U.m_data[i];
             }
         }
-        knots.m_data[count] = knots.m_data[numKnots];
-        knots.setSize(count + 1);
-        return numKnots - count - 1;
+        U.m_data[count] = U.m_data[m];
+        U.setSize(count + 1);
+        return m - count - 1;
     }
 }
 }   // namespace ns_hkaNURBS_DegreeLowerKnotVector
@@ -433,11 +433,11 @@ struct WeightedPairs {
 };
 
 // Appends the pair with its weight; zero weights are skipped.
-void hkaSparseLSQMatrix_float_Set(WeightedPairs* pairs, int32_t first, int32_t second, float weight) {
-    if (weight != 0.0f) {
-        pairs->first.PushBack(first);
-        pairs->second.PushBack(second);
-        pairs->weights.PushBack(weight);
+void hkaSparseLSQMatrix_float_Set(WeightedPairs* pairs, int32_t i, int32_t j, float v) {
+    if (v != 0.0f) {
+        pairs->first.PushBack(i);
+        pairs->second.PushBack(j);
+        pairs->weights.PushBack(v);
     }
 }
 }   // namespace ns_hkaSparseLSQMatrix_float_Set

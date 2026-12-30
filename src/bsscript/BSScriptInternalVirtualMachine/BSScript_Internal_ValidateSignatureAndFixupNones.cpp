@@ -105,26 +105,26 @@ namespace {
 // src: PC_PDB_2019 0x14274b100
 bool ValidateSignatureAndFixupNones(
     const BSTSmartPointer<IFunction, BSTSmartPointerIntrusiveRefCount>
-        &function,
-    BSScrapArray<Variable> &arguments, char *errors, unsigned capacity) {
+        &apFunction,
+    BSScrapArray<Variable> &arguments, char *apErrors, unsigned auiStringSize) {
   MemoryContext context(18);
   bool valid = true;
   // Only a caller-supplied buffer is cleared before appending diagnostics.
-  char fallback[256];
-  char message[1024];
-  if (errors)
-    *errors = 0;
+  char perrors[256];
+  char serrorText[1024];
+  if (apErrors)
+    *apErrors = 0;
   else {
-    errors = fallback;
-    capacity = sizeof(fallback);
+    apErrors = perrors;
+    auiStringSize = sizeof(perrors);
   }
-  unsigned count = function->GetParamCount();
+  unsigned count = apFunction->GetParamCount();
   if (count == arguments.size) {
     for (unsigned i = 0; i < count; ++i) {
-      BSFixedString name;
+      BSFixedString sargName;
       TypeInfo expected;
       SetType(expected, kNone);
-      function->GetParam(i, name, expected);
+      apFunction->GetParam(i, sargName, expected);
 
       const unsigned int argumentNumber = i + 1;
       if (arguments[i].VarType.uData != expected.uData) {
@@ -134,25 +134,25 @@ bool ValidateSignatureAndFixupNones(
             Variable typedNone(expected);
             typedNone.swap(arguments[i]);
           } else {
-            FormatTextBuffer(message, sizeof(message),
+            FormatTextBuffer(serrorText, sizeof(serrorText),
                              "Passing NONE to non-object argument %u. ",
                              argumentNumber);
-            strcat_s(errors, capacity, message);
+            strcat_s(apErrors, auiStringSize, serrorText);
           }
         } else {
-          FormatTextBuffer(message, sizeof(message),
+          FormatTextBuffer(serrorText, sizeof(serrorText),
                            "Type mismatch for argument %u. ", argumentNumber);
-          strcat_s(errors, capacity, message);
+          strcat_s(apErrors, auiStringSize, serrorText);
           valid = false;
         }
       }
     }
   } else {
     FormatTextBuffer(
-        message, sizeof(message),
+        serrorText, sizeof(serrorText),
         "Incorrect number of arguments passed. Expected %u, got %u. ", count,
         arguments.size);
-    strcat_s(errors, capacity, message);
+    strcat_s(apErrors, auiStringSize, serrorText);
     valid = false;
   }
   context.restore();

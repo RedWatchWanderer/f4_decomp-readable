@@ -69,22 +69,22 @@ void BSLookAtModifierBoneData_GetFwdAxisMS(Node* obj, Node* other, hkVector4f* o
 void BSLookAtModifierBoneData_GetUpAxisMS(Node* obj, Node* other, hkVector4f* out);
 float GetVerticalPlaneAngleToTarget_hkVector4f(hkVector4f* a, hkVector4f* b);
 
-void BSLookAtModifierUtils_GetBoneAngleOffsetVert(Node* obj1, Node* obj2, Node* obj3, Node* obj4, float* out)
+void BSLookAtModifierUtils_GetBoneAngleOffsetVert(Node* arBoneC, Node* arBoneMSC, Node* arParentBoneC, Node* arParentBoneMSC, float* arAngleOffsetVert)
 {
-    hkVector4f a;
-    hkVector4f b;
-    hkVector4f c;
-    hkVector4f d;
+    hkVector4f fwdAxisMS;
+    hkVector4f parentUpAxisMS;
+    hkVector4f upAxisMS;
+    hkVector4f parentFwdAxisMS;
 
-    BSLookAtModifierBoneData_GetFwdAxisMS(obj3, obj4, &d);
-    BSLookAtModifierBoneData_GetUpAxisMS(obj3, obj4, &b);
-    BSLookAtModifierBoneData_GetFwdAxisMS(obj1, obj2, &a);
-    BSLookAtModifierBoneData_GetUpAxisMS(obj1, obj2, &c);
+    BSLookAtModifierBoneData_GetFwdAxisMS(arParentBoneC, arParentBoneMSC, &parentFwdAxisMS);
+    BSLookAtModifierBoneData_GetUpAxisMS(arParentBoneC, arParentBoneMSC, &parentUpAxisMS);
+    BSLookAtModifierBoneData_GetFwdAxisMS(arBoneC, arBoneMSC, &fwdAxisMS);
+    BSLookAtModifierBoneData_GetUpAxisMS(arBoneC, arBoneMSC, &upAxisMS);
 
-    float result = GetVerticalPlaneAngleToTarget_hkVector4f(&b, &a);
-    *out = result;
-    if (c.value < 0.0f)
-        *out = -result;
+    float result = GetVerticalPlaneAngleToTarget_hkVector4f(&parentUpAxisMS, &fwdAxisMS);
+    *arAngleOffsetVert = result;
+    if (upAxisMS.value < 0.0f)
+        *arAngleOffsetVert = -result;
 }
 }   // namespace ns_BSLookAtModifierUtils_GetBoneAngleOffsetVert
 
@@ -484,30 +484,30 @@ extern void BSLookAtModifierUtils_GetBoneAngleOffsetFwd(const BSLookAtModifierBo
                           const BSLookAtModifierBoneData &,
                           const hkQsTransformf &, float &);
 
-void GetBoneLimitsFwd(const BSLookAtModifier &modifier, const hkaPose &pose,
-                   int boneCount, const BSLookAtModifierBoneData &bone,
-                   float &upper, float &lower) {
-  hkVector4f up;
-  BSLookAtModifierBoneData_GetUpAxisMS(&bone, pose.getBoneModelSpace(bone.boneIndex), up);
-  float upAngle = bone.limitUp * 0.01745329252f;
-  float downAngle = bone.limitDown * 0.01745329252f;
-  bool inverted = up(2) < 0;
+void GetBoneLimitsFwd(const BSLookAtModifier &arModifierC, const hkaPose &arPoseC,
+                   int aiBoneCountC, const BSLookAtModifierBoneData &arBoneC,
+                   float &upper, float &aFwdPlaneLimitNeg) {
+  hkVector4f boneUpAxisMS;
+  BSLookAtModifierBoneData_GetUpAxisMS(&arBoneC, arPoseC.getBoneModelSpace(arBoneC.boneIndex), boneUpAxisMS);
+  float upAngle = arBoneC.limitUp * 0.01745329252f;
+  float downAngle = arBoneC.limitDown * 0.01745329252f;
+  bool inverted = boneUpAxisMS(2) < 0;
   upper = inverted ? downAngle : upAngle;
-  lower = inverted ? upAngle : downAngle;
-  if (modifier.adjustLimits) {
-    if (bone.angleOffset > 0)
-      upper = hkMath::max2(upper - hkMath::fabs(bone.angleOffset), 0.0f);
-    else if (bone.angleOffset < 0)
-      lower = hkMath::max2(lower - hkMath::fabs(bone.angleOffset), 0.0f);
+  aFwdPlaneLimitNeg = inverted ? upAngle : downAngle;
+  if (arModifierC.adjustLimits) {
+    if (arBoneC.angleOffset > 0)
+      upper = hkMath::max2(upper - hkMath::fabs(arBoneC.angleOffset), 0.0f);
+    else if (arBoneC.angleOffset < 0)
+      aFwdPlaneLimitNeg = hkMath::max2(aFwdPlaneLimitNeg - hkMath::fabs(arBoneC.angleOffset), 0.0f);
     float offset = 0;
-    const BSLookAtModifierBoneData &parent = GetBoneParent(modifier, bone);
-    if (parent.boneIndex >= 0 && parent.boneIndex < boneCount) {
-      BSLookAtModifierUtils_GetBoneAngleOffsetFwd(bone, pose.getBoneModelSpace(bone.boneIndex), parent,
-                    pose.getBoneModelSpace(parent.boneIndex), offset);
+    const BSLookAtModifierBoneData &parent = GetBoneParent(arModifierC, arBoneC);
+    if (parent.boneIndex >= 0 && parent.boneIndex < aiBoneCountC) {
+      BSLookAtModifierUtils_GetBoneAngleOffsetFwd(arBoneC, arPoseC.getBoneModelSpace(arBoneC.boneIndex), parent,
+                    arPoseC.getBoneModelSpace(parent.boneIndex), offset);
       if (offset > 0)
         upper = hkMath::max2(upper - hkMath::fabs(offset), 0.0f);
       else if (offset < 0)
-        lower = hkMath::max2(lower - hkMath::fabs(offset), 0.0f);
+        aFwdPlaneLimitNeg = hkMath::max2(aFwdPlaneLimitNeg - hkMath::fabs(offset), 0.0f);
     }
   }
 }
@@ -568,11 +568,11 @@ void GetBoneLimitsVert(const BSLookAtModifier &arModifierC,
                        const hkaPose &arPoseC, int aiBoneCountC,
                        const BSLookAtModifierBoneData &arBoneC,
                        float &aVertPlaneLimitPos, float &aVertPlaneLimitNeg) {
-  hkVector4f up;
-  BSLookAtModifierBoneData_GetUpAxisMS(&arBoneC, arPoseC.getBoneModelSpace(arBoneC.boneIndex), up);
+  hkVector4f boneUpAxisMS;
+  BSLookAtModifierBoneData_GetUpAxisMS(&arBoneC, arPoseC.getBoneModelSpace(arBoneC.boneIndex), boneUpAxisMS);
   float hi = arBoneC.limitUp * 0.017453292f,
         lo = arBoneC.limitDown * 0.017453292f;
-  bool inverted = up.m_quad.m128_f32[2] < 0;
+  bool inverted = boneUpAxisMS.m_quad.m128_f32[2] < 0;
   aVertPlaneLimitPos = inverted ? lo : hi;
   aVertPlaneLimitNeg = inverted ? hi : lo;
   if (arModifierC.useBoneGains) {
@@ -580,17 +580,17 @@ void GetBoneLimitsVert(const BSLookAtModifier &arModifierC,
       aVertPlaneLimitPos = reduceAngle(aVertPlaneLimitPos, arBoneC.angleVert);
     else if (arBoneC.angleHorz < 0)
       aVertPlaneLimitNeg = reduceAngle(aVertPlaneLimitNeg, arBoneC.angleVert);
-    float offset = 0;
+    float angleOffsetVert = 0;
     const BSLookAtModifierBoneData &parent =
         GetBoneParent(arModifierC, arBoneC);
     if (parent.boneIndex >= 0 && parent.boneIndex < aiBoneCountC) {
       BSLookAtModifierUtils_GetBoneAngleOffsetVert(arBoneC, arPoseC.getBoneModelSpace(arBoneC.boneIndex),
                     parent, arPoseC.getBoneModelSpace(parent.boneIndex),
-                    offset);
-      if (offset > 0)
-        aVertPlaneLimitPos = reduceAngle(aVertPlaneLimitPos, offset);
-      else if (offset < 0)
-        aVertPlaneLimitNeg = reduceAngle(aVertPlaneLimitNeg, offset);
+                    angleOffsetVert);
+      if (angleOffsetVert > 0)
+        aVertPlaneLimitPos = reduceAngle(aVertPlaneLimitPos, angleOffsetVert);
+      else if (angleOffsetVert < 0)
+        aVertPlaneLimitNeg = reduceAngle(aVertPlaneLimitNeg, angleOffsetVert);
     }
   }
 }
@@ -935,42 +935,42 @@ void DrawDebugBoneLimitsCone(BSLookAtModifierBoneData const& arBoneDataC, hkQsTr
     const bool flip = boneUpAxisMS(2) < 0.0f;
     hkQuaternionf q;
 
-    hkVector4f limitAxisUpMS;
-    q.setAxisAngle(boneUpAxisWS, (flip ? -arBoneDataC.m_limitAngleDegreesLeft : arBoneDataC.m_limitAngleDegreesLeft) * 0.017453292f);
-    limitAxisUpMS.setRotatedDir(q, boneFwdAxisWS);
-    limitAxisUpMS.setRotatedDir(arCharacterWorldFromModelC.m_rotation, limitAxisUpMS);
-    hkVector4f limitAxisEndPosUpWS;
-    limitAxisEndPosUpWS.setAddMul(bonePosWS, limitAxisUpMS, hkSimdFloat32(50.0f));
-
-    hkVector4f limitAxisDownMS;
-    q.setAxisAngle(boneUpAxisWS, (flip ? arBoneDataC.m_limitAngleDegreesRight : -arBoneDataC.m_limitAngleDegreesRight) * 0.017453292f);
-    limitAxisDownMS.setRotatedDir(q, boneFwdAxisWS);
-    limitAxisDownMS.setRotatedDir(arCharacterWorldFromModelC.m_rotation, limitAxisDownMS);
-    hkVector4f limitAxisEndPosDownWS;
-    limitAxisEndPosDownWS.setAddMul(bonePosWS, limitAxisDownMS, hkSimdFloat32(50.0f));
-
     hkVector4f limitAxisLeftMS;
-    q.setAxisAngle(boneSideAxisWS, (flip ? -arBoneDataC.m_limitAngleDegreesUp : arBoneDataC.m_limitAngleDegreesUp) * 0.017453292f);
+    q.setAxisAngle(boneUpAxisWS, (flip ? -arBoneDataC.m_limitAngleDegreesLeft : arBoneDataC.m_limitAngleDegreesLeft) * 0.017453292f);
     limitAxisLeftMS.setRotatedDir(q, boneFwdAxisWS);
     limitAxisLeftMS.setRotatedDir(arCharacterWorldFromModelC.m_rotation, limitAxisLeftMS);
     hkVector4f limitAxisEndPosLeftWS;
     limitAxisEndPosLeftWS.setAddMul(bonePosWS, limitAxisLeftMS, hkSimdFloat32(50.0f));
 
     hkVector4f limitAxisRightMS;
-    q.setAxisAngle(boneSideAxisWS, (flip ? arBoneDataC.m_limitAngleDegreesDown : -arBoneDataC.m_limitAngleDegreesDown) * 0.017453292f);
+    q.setAxisAngle(boneUpAxisWS, (flip ? arBoneDataC.m_limitAngleDegreesRight : -arBoneDataC.m_limitAngleDegreesRight) * 0.017453292f);
     limitAxisRightMS.setRotatedDir(q, boneFwdAxisWS);
     limitAxisRightMS.setRotatedDir(arCharacterWorldFromModelC.m_rotation, limitAxisRightMS);
     hkVector4f limitAxisEndPosRightWS;
     limitAxisEndPosRightWS.setAddMul(bonePosWS, limitAxisRightMS, hkSimdFloat32(50.0f));
 
-    hkSingleton_hkDebugDisplay_s_instance->displayLine(bonePosWS, limitAxisEndPosUpWS, 0xff7f7f7f, 0, hkDebugDisplayProcess_m_tag);
-    hkSingleton_hkDebugDisplay_s_instance->displayLine(bonePosWS, limitAxisEndPosDownWS, 0xff7f7f7f, 0, hkDebugDisplayProcess_m_tag);
+    hkVector4f limitAxisUpMS;
+    q.setAxisAngle(boneSideAxisWS, (flip ? -arBoneDataC.m_limitAngleDegreesUp : arBoneDataC.m_limitAngleDegreesUp) * 0.017453292f);
+    limitAxisUpMS.setRotatedDir(q, boneFwdAxisWS);
+    limitAxisUpMS.setRotatedDir(arCharacterWorldFromModelC.m_rotation, limitAxisUpMS);
+    hkVector4f limitAxisEndPosUpWS;
+    limitAxisEndPosUpWS.setAddMul(bonePosWS, limitAxisUpMS, hkSimdFloat32(50.0f));
+
+    hkVector4f limitAxisDownMS;
+    q.setAxisAngle(boneSideAxisWS, (flip ? arBoneDataC.m_limitAngleDegreesDown : -arBoneDataC.m_limitAngleDegreesDown) * 0.017453292f);
+    limitAxisDownMS.setRotatedDir(q, boneFwdAxisWS);
+    limitAxisDownMS.setRotatedDir(arCharacterWorldFromModelC.m_rotation, limitAxisDownMS);
+    hkVector4f limitAxisEndPosDownWS;
+    limitAxisEndPosDownWS.setAddMul(bonePosWS, limitAxisDownMS, hkSimdFloat32(50.0f));
+
     hkSingleton_hkDebugDisplay_s_instance->displayLine(bonePosWS, limitAxisEndPosLeftWS, 0xff7f7f7f, 0, hkDebugDisplayProcess_m_tag);
     hkSingleton_hkDebugDisplay_s_instance->displayLine(bonePosWS, limitAxisEndPosRightWS, 0xff7f7f7f, 0, hkDebugDisplayProcess_m_tag);
-    hkSingleton_hkDebugDisplay_s_instance->displayLine(limitAxisEndPosUpWS, limitAxisEndPosLeftWS, 0xff7f7f7f, 0, hkDebugDisplayProcess_m_tag);
-    hkSingleton_hkDebugDisplay_s_instance->displayLine(limitAxisEndPosLeftWS, limitAxisEndPosDownWS, 0xff7f7f7f, 0, hkDebugDisplayProcess_m_tag);
-    hkSingleton_hkDebugDisplay_s_instance->displayLine(limitAxisEndPosDownWS, limitAxisEndPosRightWS, 0xff7f7f7f, 0, hkDebugDisplayProcess_m_tag);
-    hkSingleton_hkDebugDisplay_s_instance->displayLine(limitAxisEndPosRightWS, limitAxisEndPosUpWS, 0xff7f7f7f, 0, hkDebugDisplayProcess_m_tag);
+    hkSingleton_hkDebugDisplay_s_instance->displayLine(bonePosWS, limitAxisEndPosUpWS, 0xff7f7f7f, 0, hkDebugDisplayProcess_m_tag);
+    hkSingleton_hkDebugDisplay_s_instance->displayLine(bonePosWS, limitAxisEndPosDownWS, 0xff7f7f7f, 0, hkDebugDisplayProcess_m_tag);
+    hkSingleton_hkDebugDisplay_s_instance->displayLine(limitAxisEndPosLeftWS, limitAxisEndPosUpWS, 0xff7f7f7f, 0, hkDebugDisplayProcess_m_tag);
+    hkSingleton_hkDebugDisplay_s_instance->displayLine(limitAxisEndPosUpWS, limitAxisEndPosRightWS, 0xff7f7f7f, 0, hkDebugDisplayProcess_m_tag);
+    hkSingleton_hkDebugDisplay_s_instance->displayLine(limitAxisEndPosRightWS, limitAxisEndPosDownWS, 0xff7f7f7f, 0, hkDebugDisplayProcess_m_tag);
+    hkSingleton_hkDebugDisplay_s_instance->displayLine(limitAxisEndPosDownWS, limitAxisEndPosLeftWS, 0xff7f7f7f, 0, hkDebugDisplayProcess_m_tag);
 }
 }
 }   // namespace ns_DrawDebugBoneLimitsCone

@@ -356,24 +356,24 @@ struct OverlapWrapper {
   hkAabb m_aabb;
 };
 
-void hknpExternMeshShape_queryAabbImpl_hkArray(const hknpExternMeshShape *shape, hknpCollisionQueryContext *context, const hknpAabbQuery &query,
-                   const void *queryInfo, const void *filter,
-                   const void *targetInfo, void *collector, hkAabb *nearMiss) {
-  hknpExternMeshShapeData *tree = shape->m_boundingVolumeData;
-  MeshQuery callback = {shape,      context,        &query, queryInfo,
-                        targetInfo, context->m_shapeTagCodec, filter, collector};
-  if (_mm_movemask_ps(_mm_cmple_ps(tree->m_simdTree.m_nodes->lx,
-                                   tree->m_simdTree.m_nodes->hx))) {
-    if (nearMiss)
-      hkcdSimdTree_aabbOverlapsNearMiss_hkArray(&tree->m_simdTree, query.bounds, &callback, *nearMiss, 1);
+void hknpExternMeshShape_queryAabbImpl_hkArray(const hknpExternMeshShape *shape, hknpCollisionQueryContext *queryContext, const hknpAabbQuery &query,
+                   const void *queryShapeInfo, const void *targetShapeFilterData,
+                   const void *targetShapeInfo, void *hits, hkAabb *nmpInOut) {
+  hknpExternMeshShapeData *data = shape->m_boundingVolumeData;
+  MeshQuery emsQuery = {shape,      queryContext,        &query, queryShapeInfo,
+                        targetShapeInfo, queryContext->m_shapeTagCodec, targetShapeFilterData, hits};
+  if (_mm_movemask_ps(_mm_cmple_ps(data->m_simdTree.m_nodes->lx,
+                                   data->m_simdTree.m_nodes->hx))) {
+    if (nmpInOut)
+      hkcdSimdTree_aabbOverlapsNearMiss_hkArray(&data->m_simdTree, query.bounds, &emsQuery, *nmpInOut, 1);
     else
-      hkcdSimdTree_aabbOverlaps_hkArray_hkContainerHeapAllocator_hkAabb(&tree->m_simdTree, query.bounds, &callback, 1);
-  } else if (nearMiss)
-    hkcdTreeQueries_aabbOverlapsNearMiss_hkcdStaticTree_DefaultTreeStorage6_hknpExternMeshShapeInternals_hkArray(tree->staticTree, query.bounds, &callback, *nearMiss);
+      hkcdSimdTree_aabbOverlaps_hkArray_hkContainerHeapAllocator_hkAabb(&data->m_simdTree, query.bounds, &emsQuery, 1);
+  } else if (nmpInOut)
+    hkcdTreeQueries_aabbOverlapsNearMiss_hkcdStaticTree_DefaultTreeStorage6_hknpExternMeshShapeInternals_hkArray(data->staticTree, query.bounds, &emsQuery, *nmpInOut);
   else {
-    OverlapWrapper wrapper = {callback, query.bounds};
+    OverlapWrapper wrapper = {emsQuery, query.bounds};
     hkLocalArray<TreeSlot> stack(64);
-    hkcdTreeQueries_unary_DefaultTreeStorage6_hknpExternMeshShapeInternals_hkArray(tree->staticTree, &stack, &wrapper);
+    hkcdTreeQueries_unary_DefaultTreeStorage6_hknpExternMeshShapeInternals_hkArray(data->staticTree, &stack, &wrapper);
   }
 }
 }   // namespace ns_hknpExternMeshShape_queryAabbImpl_hkArray
@@ -445,24 +445,24 @@ struct OverlapWrapper {
   hkAabb m_aabb;
 };
 
-void hknpExternMeshShape_queryAabbImpl_hknpCollisionQueryCollector(const hknpExternMeshShape *shape, hknpCollisionQueryContext *context, const hknpAabbQuery &query,
-                   const void *queryInfo, const void *filter,
-                   const void *targetInfo, hknpCollisionQueryCollector* collector, hkAabb *nearMiss) {
-  hknpExternMeshShapeData *tree = shape->m_boundingVolumeData;
-  MeshQuery callback = {shape,      context,        &query, queryInfo,
-                        targetInfo, context->m_shapeTagCodec, filter, collector};
-  if (_mm_movemask_ps(_mm_cmple_ps(tree->simdTree.m_nodes->lx,
-                                   tree->simdTree.m_nodes->hx))) {
-    if (nearMiss)
-      hkcdSimdTree_aabbOverlapsNearMiss_hknpCollisionQueryCollector(&tree->simdTree, query.bounds, &callback, *nearMiss, 1);
+void hknpExternMeshShape_queryAabbImpl_hknpCollisionQueryCollector(const hknpExternMeshShape *shape, hknpCollisionQueryContext *queryContext, const hknpAabbQuery &query,
+                   const void *queryShapeInfo, const void *targetShapeFilterData,
+                   const void *targetShapeInfo, hknpCollisionQueryCollector* collector, hkAabb *nmpInOut) {
+  hknpExternMeshShapeData *data = shape->m_boundingVolumeData;
+  MeshQuery emsQuery = {shape,      queryContext,        &query, queryShapeInfo,
+                        targetShapeInfo, queryContext->m_shapeTagCodec, targetShapeFilterData, collector};
+  if (_mm_movemask_ps(_mm_cmple_ps(data->simdTree.m_nodes->lx,
+                                   data->simdTree.m_nodes->hx))) {
+    if (nmpInOut)
+      hkcdSimdTree_aabbOverlapsNearMiss_hknpCollisionQueryCollector(&data->simdTree, query.bounds, &emsQuery, *nmpInOut, 1);
     else
-      hkcdSimdTree_aabbOverlaps_hknpCollisionQueryCollector_hkAabb(&tree->simdTree, query.bounds, &callback, 1);
-  } else if (nearMiss)
-    hkcdTreeQueries_aabbOverlapsNearMiss_hknpExternMeshShape(tree->staticTree, query.bounds, &callback, *nearMiss);
+      hkcdSimdTree_aabbOverlaps_hknpCollisionQueryCollector_hkAabb(&data->simdTree, query.bounds, &emsQuery, 1);
+  } else if (nmpInOut)
+    hkcdTreeQueries_aabbOverlapsNearMiss_hknpExternMeshShape(data->staticTree, query.bounds, &emsQuery, *nmpInOut);
   else {
-    OverlapWrapper wrapper = {callback, query.bounds};
+    OverlapWrapper wrapper = {emsQuery, query.bounds};
     hkLocalArray<TreeSlot> stack(64);
-    hkcdTreeQueries_unary_DefaultTreeStorage6_hknpExternMeshShapeInternals_hknpCollisionQueryCollector(tree->staticTree, &stack, &wrapper);
+    hkcdTreeQueries_unary_DefaultTreeStorage6_hknpExternMeshShapeInternals_hknpCollisionQueryCollector(data->staticTree, &stack, &wrapper);
   }
 }
 }   // namespace ns_hknpExternMeshShape_queryAabbImpl_hknpCollisionQueryCollector

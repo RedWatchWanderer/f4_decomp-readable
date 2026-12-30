@@ -67,13 +67,13 @@ public:
 static_assert(offsetof(hknpCapsuleShape,m_a) == 0x50, "capsule endpoint layout");
 
 // src: shared symbol map, 0x141658b00
-hkResult hknpCapsuleShape::buildSurfaceGeometry(const BuildSurfaceGeometryConfig&, hkGeometry* geometry) const {
-    hkVector4f ends[2] = {m_a, m_b};
+hkResult hknpCapsuleShape::buildSurfaceGeometry(const BuildSurfaceGeometryConfig&, hkGeometry* geometryOut) const {
+    hkVector4f centers[2] = {m_a, m_b};
     hkVector4f axis;
     axis.setSub(m_a, m_b);
     axis.normalize<3>();
-    hkQuaternionf rotation;
-    hkQuaternionfUtil::_computeShortestRotation(hkVector4f::getConstant<HK_QUADREAL_0010>(), axis, rotation);
+    hkQuaternionf rot;
+    hkQuaternionfUtil::_computeShortestRotation(hkVector4f::getConstant<HK_QUADREAL_0010>(), axis, rot);
     hkSimdFloat32 radius = hkSimdFloat32::fromFloat(m_convexRadius);
     hkArray<hkVector4f> vertices;
     const int resolution = 16;
@@ -85,17 +85,17 @@ hkResult hknpCapsuleShape::buildSurfaceGeometry(const BuildSurfaceGeometryConfig
         uv(0) = i * step;
         for (int j = 0; j < resolution; ++j) {
             uv(1) = j * step;
-            hkVector4f normal;
-            hkGeometryProcessing::octahedronToNormal(uv, normal);
-            normal._setRotatedDir(rotation, normal);
-            normal.mul(radius);
-            normal.add(ends[normal.dot<3>(axis).getReal() < 0.0f]);
-            vertices.pushBackUnchecked(normal);
+            hkVector4f n;
+            hkGeometryProcessing::octahedronToNormal(uv, n);
+            n._setRotatedDir(rot, n);
+            n.mul(radius);
+            n.add(centers[n.dot<3>(axis).getReal() < 0.0f]);
+            vertices.pushBackUnchecked(n);
         }
     }
     hkgpConvexHull hull;
     if (hull.build(hkStridedVertices(vertices.begin(), vertices.getSize()), hkgpConvexHull::BuildConfig()) == 3) {
-        hull.generateGeometry(hkgpConvexHull::ORIGINAL, *geometry, -1, true);
+        hull.generateGeometry(hkgpConvexHull::ORIGINAL, *geometryOut, -1, true);
         return HK_SUCCESS;
     }
     return HK_FAILURE;

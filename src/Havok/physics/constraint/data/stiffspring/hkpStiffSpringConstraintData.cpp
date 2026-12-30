@@ -134,9 +134,9 @@ struct hkpStiffSpringConstraintData
 
 void hkpConstraintData_getConstraintInfoUtil(void*, int, void*);
 
-void hkpStiffSpringConstraintData_getConstraintInfo(hkpStiffSpringConstraintData* apArg1, void* apArg2)
+void hkpStiffSpringConstraintData_getConstraintInfo(hkpStiffSpringConstraintData* apArg1, void* infoOut)
 {
-    hkpConstraintData_getConstraintInfoUtil(&apArg1->m20, 0x4c, apArg2);
+    hkpConstraintData_getConstraintInfoUtil(&apArg1->m20, 0x4c, infoOut);
 }
 }   // namespace ns_hkpStiffSpringConstraintData_getConstraintInfo
 

@@ -68,7 +68,7 @@ struct ThreadFlagGuard {
 
 // Creates a controller manager under the thread's busy flag and hands it to the
 // owner.  src: reasoned name
-void* NiControllerManager_CreateClone(NiControllerManager* self, void* arg)
+void* NiControllerManager_CreateClone(NiControllerManager* self, void* kCloning)
 {
     ThreadFlagGuard guard;
     guard.saved = etMemContextS;
@@ -80,7 +80,7 @@ void* NiControllerManager_CreateClone(NiControllerManager* self, void* arg)
     void* memory = reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer)->Allocate(0xc8, 0, false);
     void* manager = memory ? NiControllerManager_ctor(memory) : NULL;
 
-    NiControllerManager_CopyMembers(self, manager, arg);
+    NiControllerManager_CopyMembers(self, manager, kCloning);
 
     etMemContextS = guard.saved;
     return manager;
@@ -202,10 +202,10 @@ void* NiControllerManager_AddSequence(void*, void*, void*, int);
 void* atexit_atonexit(void (*)());
 void atexit_BSFixedString_QEmptyString_empty();
 
-void NiControllerManager::CopyMembers(Object2* apArg2, void* apArg3)
+void NiControllerManager::CopyMembers(Object2* pkDest, void* kCloning)
 {
-    NiTimeController_CopyMembers(this, apArg2, apArg3);
-    apArg2->ma8 = m_bCumulative;
+    NiTimeController_CopyMembers(this, pkDest, kCloning);
+    pkDest->ma8 = m_bCumulative;
     int value9 = 0;
     if (0 < m_kSequenceArray_m_usSize)
     {
@@ -215,14 +215,14 @@ void NiControllerManager::CopyMembers(Object2* apArg2, void* apArg3)
             if ((((void**)m_kSequenceArray_m_pBase)[(unsigned int)cur]) != 0)
             {
                 Object3* sub = (Object3*)(((void**)m_kSequenceArray_m_pBase)[(unsigned int)cur]);
-                void* result2 = sub->vf26(apArg3);
+                void* result2 = sub->vf26(kCloning);
                 if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
                 {
                     BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
                     BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, str_empty);
                     atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
                 }
-                NiControllerManager_AddSequence(apArg2, result2, BSFixedString_QEmptyString_empty, 0);
+                NiControllerManager_AddSequence(pkDest, result2, BSFixedString_QEmptyString_empty, 0);
             }
             cur = cur + 1;
         } while (((unsigned int)(cur)) < (unsigned int)m_kSequenceArray_m_usSize);
@@ -230,17 +230,17 @@ void NiControllerManager::CopyMembers(Object2* apArg2, void* apArg3)
     }
     if (m_spObjectPalette_m_pObject != 0)
     {
-        Object5* result6 = m_spObjectPalette_m_pObject->CreateClone(apArg3);
-        if (apArg2->mc0 != (void*)result6)
+        Object5* result6 = m_spObjectPalette_m_pObject->CreateClone(kCloning);
+        if (pkDest->mc0 != (void*)result6)
         {
-            Object6* value12 = apArg2->mc0;
+            Object6* value12 = pkDest->mc0;
             if (result6 != 0)
             {
-                void* value11 = apArg2->mc0;
+                void* value11 = pkDest->mc0;
                 _InterlockedIncrement((long*)&result6->m8);
                 value12 = (Object6*)value11;
             }
-            apArg2->mc0 = (Object6*)result6;
+            pkDest->mc0 = (Object6*)result6;
             if (value12 != 0)
             {
                 long count0 = _InterlockedDecrement((long*)&value12->m8);
@@ -334,10 +334,10 @@ void* NiTArray_SetSize_NiControllerSequence(void*, int);
 void* atexit_atonexit(void (*)());
 void atexit_BSFixedString_QEmptyString_empty();
 
-void NiControllerManager_LinkObject(NiControllerManager* apArg1, void* apArg2)
+void NiControllerManager_LinkObject(NiControllerManager* apArg1, void* kStream)
 {
-    NiTimeController_LinkObject(apArg1, apArg2);
-    int result2 = NiStream_GetNumberOfLinkIDs(apArg2);
+    NiTimeController_LinkObject(apArg1, kStream);
+    int result2 = NiStream_GetNumberOfLinkIDs(kStream);
     NiTArray_SetSize_NiControllerSequence(&apArg1->m48, result2);
     unsigned __int64 value9 = result2;
     if (result2 != 0)
@@ -346,7 +346,7 @@ void NiControllerManager_LinkObject(NiControllerManager* apArg1, void* apArg2)
         void* result4;
         do
         {
-            result4 = NiStream_GetObjectFromLinkID(apArg2);
+            result4 = NiStream_GetObjectFromLinkID(kStream);
             if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
             {
                 BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
@@ -408,8 +408,8 @@ void NiTimeController_SaveBinary(NiControllerManager* manager, NiStream& stream)
 void NiControllerManager::SaveBinary(NiStream& stream)
 {
     NiTimeController_SaveBinary(this, stream);
-    bool saveCumulative = cumulative;
-    stream.output->Write(&saveCumulative, 1);
+    bool bCumulative = cumulative;
+    stream.output->Write(&bCumulative, 1);
     uint32_t count = sequenceCount;
     stream.output->Write(&count, 4);
     for (uint32_t i = 0; i < count; ++i)
@@ -668,19 +668,19 @@ public:
 
 void NiControllerManager_RemoveSequence_NiPointer(NiControllerManager*, unsigned __int64, Arg2*);
 
-void NiControllerManager::RemoveSequence(const BSFixedString& apArg1, Arg2* apArg2)
+void NiControllerManager::RemoveSequence(const BSFixedString& kName, Arg2* aspControllerSequence)
 {
 	unsigned __int64 hv0;
-	bool r0 = Get(m_kStringMap, apArg1.pData, hv0);
+	bool r0 = Get(m_kStringMap, kName.pData, hv0);
 	if (r0)
 	{
-	NiControllerManager_RemoveSequence_NiPointer(this, hv0, apArg2);
+	NiControllerManager_RemoveSequence_NiPointer(this, hv0, aspControllerSequence);
 	return;
 	}
-	NiControllerSequence* v0 = apArg2->p0;
+	NiControllerSequence* v0 = aspControllerSequence->p0;
 	if (v0)
 	{
-	apArg2->p0 = 0;
+	aspControllerSequence->p0 = 0;
 	if (!_InterlockedDecrement(&v0->u8))
 	{
 	v0->DeleteThis();
@@ -1199,14 +1199,14 @@ struct NiControllerManager
 bool NiControllerSequence_Activate(Entry*, char, bool, float, float, void*, bool);  // NiControllerSequence::Activate (src: PDB 1.10.155)
 
 // src: PDB 1.10.155 (function name, parameter names, class names)
-bool NiControllerManager::CrossFade(NiControllerSequence* sourceSequence, Entry* destSequence, float duration, int priority, bool startOver, float weight, NiControllerSequence* timeSyncSeq)
+bool NiControllerManager::CrossFade(NiControllerSequence* pkSourceSequence, Entry* pkDestSequence, float fDuration, int iPriority, bool bStartOver, float fWeight, NiControllerSequence* pkTimeSyncSeq)
 {
     bool flag;
 
-    if (sourceSequence->m_eState != 0 && destSequence->unknown068 == 0)
+    if (pkSourceSequence->m_eState != 0 && pkDestSequence->unknown068 == 0)
     {
-        sourceSequence->Deactivate(duration, 0);
-        flag = NiControllerSequence_Activate(destSequence, (char)priority, startOver, weight, duration, timeSyncSeq, false);
+        pkSourceSequence->Deactivate(fDuration, 0);
+        flag = NiControllerSequence_Activate(pkDestSequence, (char)iPriority, bStartOver, fWeight, fDuration, pkTimeSyncSeq, false);
         return flag;
     }
     return false;
@@ -1588,10 +1588,10 @@ public:
 	virtual void V40(float, unsigned char);
 };
 
-unsigned char NiControllerManager_StopBlendFromSequence(void*, Arg1* apArg1, Arg2* apArg2, float afArg3)
+unsigned char NiControllerManager_StopBlendFromSequence(void*, Arg1* pkSourceSequence, Arg2* pkDestSequence, float fEaseOutTime)
 {
-	apArg1->V40(afArg3, 1);
-	apArg2->V40(afArg3, 1);
+	pkSourceSequence->V40(fEaseOutTime, 1);
+	pkDestSequence->V40(fEaseOutTime, 1);
 	return 1;
 }
 }   // namespace ns_NiControllerManager_StopBlendFromSequence_NiControllerSequence
@@ -2416,7 +2416,7 @@ struct NiControllerManager
 	bool m_bCumulative;           // A8
 };
 
-void NiControllerManager::NiControllerManager_SetAccumulatedTransform(void* a_argument)
+void NiControllerManager::NiControllerManager_SetAccumulatedTransform(void* kTransform)
 {
 	if (!m_bCumulative)
 		return;
@@ -2433,7 +2433,7 @@ void NiControllerManager::NiControllerManager_SetAccumulatedTransform(void* a_ar
 				return;
 			NiObject* cast = controller->IsKindOf(NiBlendAccumTransformInterpolator_ms_RTTI) ? controller : 0;
 			if (cast)
-				cast->NiBlendAccumTransformInterpolator_SetAccumulatedTransform(a_argument);
+				cast->NiBlendAccumTransformInterpolator_SetAccumulatedTransform(kTransform);
 			return;
 		}
 	}
@@ -2790,15 +2790,15 @@ void* BSFixedString_QString(void*);  // BSFixedString::QString (src: PDB 1.10.15
 void* NiControllerManager_CreateTempBlendSequence(void*, void*, void*);  // NiControllerManager::CreateTempBlendSequence (src: PDB 1.10.155)
 bool NiControllerSequence_StartBlend_char(void*, void*, float, void*, int, float, float, void*);  // NiControllerSequence::StartBlend (src: PDB 1.10.155)
 
-bool NiControllerManager_BlendFromPose_BSFixedString(NiControllerManager* object, NiControllerSequence* entry, void* node, float amount, int value, NiControllerSequence* item)
+bool NiControllerManager_BlendFromPose_BSFixedString(NiControllerManager* object, NiControllerSequence* pkSequence, void* kDestTextKey, float fDuration, int iPriority, NiControllerSequence* pkSequenceToSynchronize)
 {
     bool flag;
     void* record;
     void* element;
 
-    record = NiControllerManager_CreateTempBlendSequence(object, entry, item);
-    element = BSFixedString_QString(node);
-    flag = NiControllerSequence_StartBlend_char(record, entry, amount, element, value, 1.0, 1.0, NULL);
+    record = NiControllerManager_CreateTempBlendSequence(object, pkSequence, pkSequenceToSynchronize);
+    element = BSFixedString_QString(kDestTextKey);
+    flag = NiControllerSequence_StartBlend_char(record, pkSequence, fDuration, element, iPriority, 1.0, 1.0, NULL);
     return flag;
 }
 }   // namespace ns_NiControllerManager_BlendFromPose_NiControllerSequence_BSFixedString
@@ -2972,10 +2972,10 @@ extern float real_3f800000;
 
 bool NiControllerSequence_Activate(void* object, uint8_t flag, bool second, float weight, float scale, void* other, bool extra);
 
-bool NiControllerManager_Sum(NiControllerManager* unused, NiControllerSequence* first, NiControllerSequence* second, float weight, uint8_t flag, float scale)
+bool NiControllerManager_Sum(NiControllerManager* unused, NiControllerSequence* pkSourceSequence, NiControllerSequence* pkDestSequence, float fWeight, uint8_t iPriority, float fEaseInTime)
 {
-    if (NiControllerSequence_Activate(first, flag, false, weight, scale, second, false)
-        && NiControllerSequence_Activate(second, flag, true, real_3f800000 - weight, scale, 0, false))
+    if (NiControllerSequence_Activate(pkSourceSequence, iPriority, false, fWeight, fEaseInTime, pkDestSequence, false)
+        && NiControllerSequence_Activate(pkDestSequence, iPriority, true, real_3f800000 - fWeight, fEaseInTime, 0, false))
         return true;
     return false;
 }
@@ -3184,10 +3184,10 @@ public:
 	virtual void V40(float, unsigned int);
 };
 
-unsigned char NiControllerManager_StopSum(void*, Arg1* apArg1, Arg2* apArg2, float afArg3)
+unsigned char NiControllerManager_StopSum(void*, Arg1* pkSourceSequence, Arg2* pkDestSequence, float fEaseOutTime)
 {
-	apArg1->V40(afArg3, 0);
-	apArg2->V40(afArg3, 0);
+	pkSourceSequence->V40(fEaseOutTime, 0);
+	pkDestSequence->V40(fEaseOutTime, 0);
 	return 1;
 }
 }   // namespace ns_NiControllerManager_StopSum_NiControllerSequence
@@ -3245,7 +3245,7 @@ struct Inner {
     uint32_t unk68;
 };
 
-extern "C" void* NiControllerManager_FindControllerSequence(NiControllerManager* self, NiInterpolator* target, bool flag)
+extern "C" void* NiControllerManager_FindControllerSequence(NiControllerManager* self, NiInterpolator* apInterpolator, bool abActiveOnly)
 {
     uint32_t i = 0;
     if (i < self->m_kSequenceArray_m_usSize) {
@@ -3256,7 +3256,7 @@ extern "C" void* NiControllerManager_FindControllerSequence(NiControllerManager*
                 RefCounted* rc = reinterpret_cast<RefCounted*>(reinterpret_cast<uint8_t*>(rbx) + 8);
                 _InterlockedIncrement(&rc->refCount);
                 bool skip = false;
-                if (flag != 0) {
+                if (abActiveOnly != 0) {
                     Inner* inner = reinterpret_cast<Inner*>(rbx);
                     if (inner->unk68 == 0) {
                         skip = true;
@@ -3271,7 +3271,7 @@ extern "C" void* NiControllerManager_FindControllerSequence(NiControllerManager*
                         do {
                             void* rdx = *reinterpret_cast<void**>(rax);
                             if (rdx != nullptr) {
-                                if (rdx == target) {
+                                if (rdx == apInterpolator) {
                                     long old = _InterlockedDecrement(&rc->refCount);
                                     if (old == 0) {
                                         void** vtbl = *reinterpret_cast<void***>(rbx);
@@ -3313,7 +3313,7 @@ struct Elem {
     uint32_t field68;
 };
 
-extern "C" bool NiControllerManager_StopTransSourceSequence(NiControllerManager* self, float arg)
+extern "C" bool NiControllerManager_StopTransSourceSequence(NiControllerManager* self, float fEaseOutTime)
 {
     uint32_t i = 0;
     if (self->m_kActiveSequences_m_uiUsed > 0) {
@@ -3323,7 +3323,7 @@ extern "C" bool NiControllerManager_StopTransSourceSequence(NiControllerManager*
                 void** vt = static_cast<void**>(elem->vtable);
                 typedef void (*Fn)(Elem*, float, int);
                 Fn fn = reinterpret_cast<Fn>(vt[0x140 / 8]);
-                fn(elem, arg, 0);
+                fn(elem, fEaseOutTime, 0);
             }
             ++i;
         } while (i < self->m_kActiveSequences_m_uiUsed);
@@ -3962,7 +3962,7 @@ void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 
 // Runs a callback over each occupied slot, optionally frees the storage, then syncs the counters.
-void BSTScatterTableBase_KillTable_NiControllerSequence(Container* container, void (*callback)(Slot*, void**), bool release)
+void BSTScatterTableBase_KillTable_NiControllerSequence(Container* container, void (*aFunctor)(Slot*, void**), bool abFreeMemory)
 {
     Slot* slot = container->data;
     if (slot) {
@@ -3971,14 +3971,14 @@ void BSTScatterTableBase_KillTable_NiControllerSequence(Container* container, vo
             do {
                 --remaining;
                 if (slot->field_10) {
-                    callback(slot, &slot->field_08);
+                    aFunctor(slot, &slot->field_08);
                     slot->field_10 = 0;
                     BSFixedString_dtor(slot);
                 }
                 ++slot;
             } while (remaining != 0);
         }
-        if (release) {
+        if (abFreeMemory) {
             void* memory = container->data;
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -4051,19 +4051,19 @@ struct ScatterTable
 };
 
 // Inserts or overwrites the value for a key whose hash is given; moves an entry that sits outside its own chain.
-bool ScatterTable::BSTScatterTableKernel_SetAt_BSFixedString_NiControllerSequence_NoOpPreviousValueFunctor(ScatterEntry* a_entries, unsigned int a_hash, const BSFixedString& a_key, void* const& a_value)
+bool ScatterTable::BSTScatterTableKernel_SetAt_BSFixedString_NiControllerSequence_NoOpPreviousValueFunctor(ScatterEntry* a_entries, unsigned int auiHashValue, const BSFixedString& aKey, void* const& aValue)
 {
 	bool inserted = false;
 	if (a_entries) {
-		ScatterEntry* entry = &a_entries[a_hash & (m_size - 1)];
+		ScatterEntry* entry = &a_entries[auiHashValue & (m_size - 1)];
 		if (!entry->m_next) {
-			new (entry) ScatterEntry(a_key, a_value, m_eolPtr);
+			new (entry) ScatterEntry(aKey, aValue, m_eolPtr);
 			--m_free;
 			inserted = true;
 		} else {
-			ScatterEntry* found = Find(entry, a_key);
+			ScatterEntry* found = Find(entry, aKey);
 			if (found) {
-				found->m_value = a_value;
+				found->m_value = aValue;
 				inserted = true;
 			} else {
 				ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_NiControllerSequence(a_entries);
@@ -4072,7 +4072,7 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_BSFixedString_NiControllerSequenc
 					BSCRC32_GenerateCRC_uint64(&hash, (unsigned long long)entry->m_key.m_data, 0);
 					ScatterEntry* home = &a_entries[hash & (m_size - 1)];
 					if (entry == home) {
-						BSTScatterTableKernel_ConstructEntry_NiControllerSequence(freeEntry, entry->m_next, a_key, a_value);
+						BSTScatterTableKernel_ConstructEntry_NiControllerSequence(freeEntry, entry->m_next, aKey, aValue);
 						entry->m_next = freeEntry;
 					} else {
 						ScatterEntry* prev = home;
@@ -4081,7 +4081,7 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_BSFixedString_NiControllerSequenc
 						}
 						memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
 						prev->m_next = freeEntry;
-						BSTScatterTableKernel_ConstructEntry_NiControllerSequence(entry, m_eolPtr, a_key, a_value);
+						BSTScatterTableKernel_ConstructEntry_NiControllerSequence(entry, m_eolPtr, aKey, aValue);
 					}
 					inserted = true;
 				}
@@ -4099,12 +4099,12 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BSFixedString_NiControllerSequence_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
 
 // Inserts a key and value into the table, growing it until the insert succeeds.
-void BSTScatterTableBase_SetAtImpl_BSFixedString_NiControllerSequence_BSTScatterTableKernel(ScatterTable* table, const uint64_t* key, uint64_t value, uint64_t extra)
+void BSTScatterTableBase_SetAtImpl_BSFixedString_NiControllerSequence_BSTScatterTableKernel(ScatterTable* table, const uint64_t* aKey, uint64_t aValue, uint64_t arPreviousValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_BSFixedString_NiControllerSequence_NoOpPreviousValueFunctor(table, table->entries, keyHash, key, value, extra)) {
+    while (!BSTScatterTableKernel_SetAt_BSFixedString_NiControllerSequence_NoOpPreviousValueFunctor(table, table->entries, keyHash, aKey, aValue, arPreviousValue)) {
         BSTScatterTableBase_Rehash_NiControllerSequence(table);
     }
 }
@@ -4158,15 +4158,15 @@ extern const void* const NiTArray_vftable_NiControllerSequence[];
 void* NiTNewInterface_NiPointer_NiControllerSequence_Allocate(size_t count);
 
 // src: RTTI: constructor of NiTArray<NiPointer<NiControllerSequence>, NiTNewInterface<NiPointer<NiControllerSequence>>>(maxSize, growBy)
-NiTArray_NiPointer_NiControllerSequence* ConstructNiTArray_NiPointer_NiControllerSequence(NiTArray_NiPointer_NiControllerSequence* array, uint16_t maxSize, uint16_t growBy)
+NiTArray_NiPointer_NiControllerSequence* ConstructNiTArray_NiPointer_NiControllerSequence(NiTArray_NiPointer_NiControllerSequence* array, uint16_t uiMaxSize, uint16_t uiGrowBy)
 {
     array->vtable = NiTArray_vftable_NiControllerSequence;
-    array->m_usMaxSize = maxSize;
-    array->m_usGrowBy = growBy;
+    array->m_usMaxSize = uiMaxSize;
+    array->m_usGrowBy = uiGrowBy;
     array->m_usSize = 0;
     array->m_usESize = 0;
-    if (maxSize) {
-        array->m_pBase = (void**)NiTNewInterface_NiPointer_NiControllerSequence_Allocate(maxSize);
+    if (uiMaxSize) {
+        array->m_pBase = (void**)NiTNewInterface_NiPointer_NiControllerSequence_Allocate(uiMaxSize);
     } else {
         array->m_pBase = nullptr;
     }
@@ -4237,13 +4237,13 @@ public:
     uint32_t size;
 };
 
-SlotBuffer::SlotBuffer(uint32_t count) {
-    if (count) {
-        data = NiTNewInterface_NiPointer_NiControllerSequence_Allocate(count);
+SlotBuffer::SlotBuffer(uint32_t uiInitialSize) {
+    if (uiInitialSize) {
+        data = NiTNewInterface_NiPointer_NiControllerSequence_Allocate(uiInitialSize);
     } else {
         data = 0;
     }
-    capacity = count;
+    capacity = uiInitialSize;
     size = 0;
 }
 }   // namespace ns_NiTObjectSet_NiPointer_NiControllerSequence_ctor
@@ -4261,18 +4261,18 @@ struct Object
 
 unsigned __int64 NiMalloc_uint64(unsigned __int64);
 
-Object* NiTPrimitiveSet_NiControllerSequence_ctor(Object* apThis, unsigned int auiArg1)
+Object* NiTPrimitiveSet_NiControllerSequence_ctor(Object* apThis, unsigned int uiInitialSize)
 {
-	if ((unsigned int)auiArg1)
+	if ((unsigned int)uiInitialSize)
 	{
-	unsigned __int64 uint = NiMalloc_uint64((unsigned __int64)((unsigned int)auiArg1) << 3);
+	unsigned __int64 uint = NiMalloc_uint64((unsigned __int64)((unsigned int)uiInitialSize) << 3);
 	apThis->u0 = uint;
 	}
 	else
 	{
 	apThis->u0 = 0;
 	}
-	apThis->u8 = (unsigned int)auiArg1;
+	apThis->u8 = (unsigned int)uiInitialSize;
 	apThis->uc = 0;
 	return apThis;
 }
@@ -4291,12 +4291,12 @@ struct ArrayStorage {
 };
 
 // Initialises an array with room for count eight-byte elements.  src: layout shared with BSTArray.
-ArrayStorage* NiTSet_NiControllerSequence_NiTMallocInterface_NiControllerSequence_ctor(ArrayStorage* self, uint32_t count) {
-    if (count)
-        self->data = NiMalloc_uint64((uint64_t)count * 8);
+ArrayStorage* NiTSet_NiControllerSequence_NiTMallocInterface_NiControllerSequence_ctor(ArrayStorage* self, uint32_t uiInitialSize) {
+    if (uiInitialSize)
+        self->data = NiMalloc_uint64((uint64_t)uiInitialSize * 8);
     else
         self->data = 0;
-    self->capacity = count;
+    self->capacity = uiInitialSize;
     self->size = 0;
     return self;
 }
@@ -4315,11 +4315,11 @@ struct Object
 
 unsigned __int64 NiTNewInterface_NiPointer_NiControllerSequence_Allocate(unsigned int);
 
-Object* NiTSet_ctor(Object* apThis, unsigned int auiArg1)
+Object* NiTSet_ctor(Object* apThis, unsigned int uiInitialSize)
 {
-	if ((unsigned int)auiArg1)
+	if ((unsigned int)uiInitialSize)
 	{
-	unsigned __int64 allocate = NiTNewInterface_NiPointer_NiControllerSequence_Allocate((unsigned int)auiArg1);
+	unsigned __int64 allocate = NiTNewInterface_NiPointer_NiControllerSequence_Allocate((unsigned int)uiInitialSize);
 	unsigned __int64 v0 = allocate;
 	apThis->u0 = v0;
 	}
@@ -4327,7 +4327,7 @@ Object* NiTSet_ctor(Object* apThis, unsigned int auiArg1)
 	{
 	apThis->u0 = 0;
 	}
-	apThis->u8 = (unsigned int)auiArg1;
+	apThis->u8 = (unsigned int)uiInitialSize;
 	apThis->uc = 0;
 	return apThis;
 }
@@ -4420,11 +4420,11 @@ struct Object
 
 void BSFixedString_operator_assign();
 
-Object* BSTScatterTableEntry_operator_assign_NiControllerSequence(Object* apThis, Arg1* apArg1)
+Object* BSTScatterTableEntry_operator_assign_NiControllerSequence(Object* apThis, Arg1* aRhs)
 {
 	BSFixedString_operator_assign();
-	apThis->u8 = apArg1->u8;
-	apThis->u10 = apArg1->u10;
+	apThis->u8 = aRhs->u8;
+	apThis->u10 = aRhs->u10;
 	return apThis;
 }
 }   // namespace ns_BSTScatterTableEntry_operator_assign_NiControllerSequence
@@ -4721,7 +4721,7 @@ struct Object5
 
 void NiTSet_Realloc_NiPointer(Object*, int);
 
-void NiTSet_Add(Object* apArg1, Object3* apArg2)
+void NiTSet_Add(Object* apArg1, Object3* element)
 {
     if (apArg1->mc == apArg1->m8)
     {
@@ -4730,17 +4730,17 @@ void NiTSet_Add(Object* apArg1, Object3* apArg2)
     Object2* value4 = (Object2*)((int8_t*)apArg1->m0 + ((unsigned __int64)(unsigned int)apArg1->mc) * 8);
     auto t1 = apArg1->mc;
     apArg1->mc = t1 + 1;
-    if ((void*)value4->m0 != apArg2->m0)
+    if ((void*)value4->m0 != element->m0)
     {
         Object5* value8;
-        void* value7 = (&apArg2->m0)[0];
+        void* value7 = (&element->m0)[0];
 
         value8 = value4->m0;
-        if (apArg2->m0 != 0)
+        if (element->m0 != 0)
         {
             void* value5 = value4->m0;
-            void* value6 = apArg2->m0;
-            _InterlockedIncrement((long*)&apArg2->m0->m_uiRefCount);
+            void* value6 = element->m0;
+            _InterlockedIncrement((long*)&element->m0->m_uiRefCount);
             value7 = value6;
             value8 = (Object5*)value5;
         }
@@ -4853,13 +4853,13 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
-void* BSTScatterTableHeapAllocator_Allocate_NiControllerSequence(ArrayAllocator*, uint32_t count)
+void* BSTScatterTableHeapAllocator_Allocate_NiControllerSequence(ArrayAllocator*, uint32_t auiCount)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     const size_t elementSize = 24;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
+    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_NiControllerSequence
 
@@ -4940,13 +4940,13 @@ namespace ns_BSTScatterTableKernel_ConstructEntry_NiControllerSequence {
 void BSFixedString_ctor_2(ChainTarget* target, void* key);
 
 // Stores the key, links the target and copies the value the caller points at.
-void BSTScatterTableKernel_ConstructEntry_NiControllerSequence(ChainTarget* target, void* payload, void* key, void** link)
+void BSTScatterTableKernel_ConstructEntry_NiControllerSequence(ChainTarget* apEntry, void* apNext, void* aKey, void** aValue)
 {
-    if (target == 0)
+    if (apEntry == 0)
         return;
-    BSFixedString_ctor_2(target, key);
-    target->unk08 = *link;
-    target->unk10 = payload;
+    BSFixedString_ctor_2(apEntry, aKey);
+    apEntry->unk08 = *aValue;
+    apEntry->unk10 = apNext;
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_NiControllerSequence
 
@@ -4960,12 +4960,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_NiControllerSequence(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_NiControllerSequence(void*, void* apBlock)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_NiControllerSequence
 
@@ -5024,12 +5024,12 @@ struct HandleData
     TargetData* target;
 };
 
-void BSTHashMapBase_GetAt_NiControllerSequence_BSTScatterTableHeapAllocator(void* object, HandleData* handle, void* source, void** result)
+void BSTHashMapBase_GetAt_NiControllerSequence_BSTScatterTableHeapAllocator(void* object, HandleData* aWhere, void* aKey, void** aValue)
 {
-    if (handle->target != NULL)
+    if (aWhere->target != NULL)
     {
-        BSFixedString_operator_assign(source, handle->target);
-        *result = handle->target->unknown008;
+        BSFixedString_operator_assign(aKey, aWhere->target);
+        *aValue = aWhere->target->unknown008;
     }
 }
 }   // namespace ns_BSTHashMapBase_GetAt_NiControllerSequence_BSTScatterTableHeapAllocator
@@ -5049,12 +5049,12 @@ struct HandleData
     TargetData* target;
 };
 
-void BSTScatterTableBase_GetAtImpl_NiControllerSequence_ConstIterator(void* object, HandleData* handle, void* source, void** result)
+void BSTScatterTableBase_GetAtImpl_NiControllerSequence_ConstIterator(void* object, HandleData* aWhere, void* aKey, void** aValue)
 {
-    if (handle->target != NULL)
+    if (aWhere->target != NULL)
     {
-        BSFixedString_operator_assign(source, handle->target);
-        *result = handle->target->unknown008;
+        BSFixedString_operator_assign(aKey, aWhere->target);
+        *aValue = aWhere->target->unknown008;
     }
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_NiControllerSequence_ConstIterator
@@ -5158,12 +5158,12 @@ struct StandInStruct {
     uint64_t field8;
 };
 
-void BSTHashMapBase_GetValue_NiControllerSequence(uint64_t* a, StandInStruct* b, uint64_t* c)
+void BSTHashMapBase_GetValue_NiControllerSequence(uint64_t* a, StandInStruct* aWhere, uint64_t* aValue)
 {
-    uint64_t* ptr = (uint64_t*)b->field0;
+    uint64_t* ptr = (uint64_t*)aWhere->field0;
     if (ptr != 0)
     {
-        *c = ptr[1];
+        *aValue = ptr[1];
     }
 }
 }   // namespace ns_BSTHashMapBase_GetValue_NiControllerSequence
@@ -5175,12 +5175,12 @@ struct StandInStruct {
     uint64_t field8;
 };
 
-void BSTScatterTableBase_GetValueImpl_NiControllerSequence(uint64_t* a, StandInStruct* b, uint64_t* c)
+void BSTScatterTableBase_GetValueImpl_NiControllerSequence(uint64_t* a, StandInStruct* aWhere, uint64_t* aValue)
 {
-    uint64_t* ptr = (uint64_t*)b->field0;
+    uint64_t* ptr = (uint64_t*)aWhere->field0;
     if (ptr != 0)
     {
-        *c = ptr[1];
+        *aValue = ptr[1];
     }
 }
 }   // namespace ns_BSTScatterTableBase_GetValueImpl_NiControllerSequence
@@ -5206,14 +5206,14 @@ struct ArrayObject
     int32_t count;
 };
 
-void BSTScatterTableKernel_InitializeTable_NiControllerSequence(ArrayObject* obj, void** data)
+void BSTScatterTableKernel_InitializeTable_NiControllerSequence(ArrayObject* obj, void** apTable)
 {
-    if (!data)
+    if (!apTable)
         return;
     if (obj->count == 0)
         return;
 
-    void** p = (void**)((uint8_t*)data + 0x10);
+    void** p = (void**)((uint8_t*)apTable + 0x10);
     int count = obj->count;
     while (count--)
     {
@@ -5496,18 +5496,18 @@ public:
     uint16_t growBy;     // 0x16
 };
 
-NiPointer NiTArrayAV::NiTArray_RemoveAt_NiControllerSequence(uint32_t index) throw()
+NiPointer NiTArrayAV::NiTArray_RemoveAt_NiControllerSequence(uint32_t uiIndex) throw()
 {
-    if (index >= size)
+    if (uiIndex >= size)
         return NiPointer();
 
-    NiPointer element = base[index];
-    base[index].Reset();
+    NiPointer element = base[uiIndex];
+    base[uiIndex].Reset();
     if (element.object)
         --usedSize;
 
     uint32_t last = (uint16_t)(size - 1);
-    if (index == last)
+    if (uiIndex == last)
         size = (uint16_t)last;
 
     return element;
@@ -5629,10 +5629,10 @@ struct Object
 
 void BSFixedString_operator_assign();
 
-void BSTScatterTableDefaultKVStorage_BSFixedString_NiControllerSequence_Set_NiControllerManager(Object* apThis, Arg1* apArg1)
+void BSTScatterTableDefaultKVStorage_BSFixedString_NiControllerSequence_Set_NiControllerManager(Object* apThis, Arg1* aRhs)
 {
 	BSFixedString_operator_assign();
-	unsigned __int64 v0 = apArg1->u8;
+	unsigned __int64 v0 = aRhs->u8;
 	apThis->u8 = v0;
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_NiControllerSequence_Set_NiControllerManager
@@ -5655,10 +5655,10 @@ struct Object
 
 void BSFixedString_operator_assign();
 
-void BSTScatterTableDefaultKVStorage_BSFixedString_NiControllerSequence_Set_NiControllerManager_2(Object* apThis, void*, Arg2* apArg2)
+void BSTScatterTableDefaultKVStorage_BSFixedString_NiControllerSequence_Set_NiControllerManager_2(Object* apThis, void*, Arg2* aValue)
 {
 	BSFixedString_operator_assign();
-	unsigned __int64 v0 = apArg2->u0;
+	unsigned __int64 v0 = aValue->u0;
 	apThis->u8 = v0;
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_NiControllerSequence_Set_NiControllerManager_2
@@ -5686,13 +5686,13 @@ namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_NiControllerSequence_BSTS
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_NiControllerSequence(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
-bool BSTScatterTableKernel_SetAt_BSFixedString_NiControllerSequence_BSTScatterTableHeapAllocator(HashTable* table, HashEntry* entries, uint32_t hash, const HashEntry* entry)
+bool BSTScatterTableKernel_SetAt_BSFixedString_NiControllerSequence_BSTScatterTableHeapAllocator(HashTable* table, HashEntry* entries, uint32_t auiHashValue, const HashEntry* apEntry)
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
+        HashEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
         if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), entry, sizeof(*entry));
+            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
             bucket->next = table->chainEnd;
             --table->freeCount;
         } else {
@@ -5701,7 +5701,7 @@ bool BSTScatterTableKernel_SetAt_BSFixedString_NiControllerSequence_BSTScatterTa
             BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
             HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), entry, sizeof(*entry));
+                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
                 freeEntry->next = bucket->next;
                 bucket->next = freeEntry;
             } else {
@@ -5709,7 +5709,7 @@ bool BSTScatterTableKernel_SetAt_BSFixedString_NiControllerSequence_BSTScatterTa
                     home = home->next;
                 memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
                 home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), entry, sizeof(*entry));
+                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
                 bucket->next = table->chainEnd;
             }
         }
@@ -5815,14 +5815,14 @@ struct Object
 void NiTArray_SetSize_NiControllerSequence(Object* object, uint32_t index);
 void NiTArray_SetAt_NiControllerSequence(Object* object, uint32_t index, void* context);
 
-uint32_t NiTArray_SetAtGrow_NiControllerSequence(Object* object, uint32_t index, void* context)
+uint32_t NiTArray_SetAtGrow_NiControllerSequence(Object* object, uint32_t uiIndex, void* element)
 {
-    if (index >= object->count)
+    if (uiIndex >= object->count)
     {
-        NiTArray_SetSize_NiControllerSequence(object, object->offset + index);
+        NiTArray_SetSize_NiControllerSequence(object, object->offset + uiIndex);
     }
-    NiTArray_SetAt_NiControllerSequence(object, index, context);
-    return index;
+    NiTArray_SetAt_NiControllerSequence(object, uiIndex, element);
+    return uiIndex;
 }
 }   // namespace ns_NiTArray_SetAtGrow_NiControllerSequence
 
@@ -5854,9 +5854,9 @@ struct Value
     uint32_t elements[3];
 };
 
-void NiQuatTransform_SetTranslate(Value* destination, const Value* source)
+void NiQuatTransform_SetTranslate(Value* destination, const Value* kTranslate)
 {
-    *destination = *source;
+    *destination = *kTranslate;
 }
 }   // namespace ns_NiQuatTransform_SetTranslate
 
@@ -5875,9 +5875,9 @@ struct Object {
     void* ptr;
 };
 
-void BSTScatterTableDefaultKVStorage_SetValue_NiControllerSequence(Object* obj, void** ptr)
+void BSTScatterTableDefaultKVStorage_SetValue_NiControllerSequence(Object* obj, void** aValue)
 {
-    obj->ptr = *ptr;
+    obj->ptr = *aValue;
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_SetValue_NiControllerSequence
 
@@ -5888,9 +5888,9 @@ struct Object {
     void* ptr;
 };
 
-void BSTScatterTableEntry_SetValue_NiControllerSequence(Object* obj, void** ptr)
+void BSTScatterTableEntry_SetValue_NiControllerSequence(Object* obj, void** aValue)
 {
-    obj->ptr = *ptr;
+    obj->ptr = *aValue;
 }
 }   // namespace ns_BSTScatterTableEntry_SetValue_NiControllerSequence
 

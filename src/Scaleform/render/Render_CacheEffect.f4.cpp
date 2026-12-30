@@ -416,12 +416,12 @@ public:
 };
 
 // src: PC_PDB_2019 0x14244e7f0
-BlendModeEffect::BlendModeEffect(TreeCacheNode* source, const MatrixPoolImpl::HMatrix& bounds,
+BlendModeEffect::BlendModeEffect(TreeCacheNode* node, const MatrixPoolImpl::HMatrix& m,
                                  const BlendState& state, CacheEffect* next)
-    : CacheEffect(next, &Scaleform_Render_BlendModeEffect_vftable), StartEntry(source, SortKey(SortKey_BlendStart, state.GetBlendMode())),
-      EndEntry(source, SortKey(SortKey_BlendEnd, IsInValueSet2_7_13_14(state.GetBlendMode())
+    : CacheEffect(next, &Scaleform_Render_BlendModeEffect_vftable), StartEntry(node, SortKey(SortKey_BlendStart, state.GetBlendMode())),
+      EndEntry(node, SortKey(SortKey_BlendEnd, IsInValueSet2_7_13_14(state.GetBlendMode())
                                                    ? BlendMode_EndLayer : BlendMode_End)),
-      BoundsMatrix(bounds) {}
+      BoundsMatrix(m) {}
 }
 }
 }   // namespace ns_Scaleform_Render_BlendModeEffect_ctor
@@ -500,13 +500,13 @@ struct ViewMatrix3DEffect
     ViewMatrix3DEffect* Scaleform_Render_ViewMatrix3DEffect_ctor(void* owner, ViewMatrix3DState* source, void* context);
 };
 
-ViewMatrix3DEffect* ViewMatrix3DEffect::Scaleform_Render_ViewMatrix3DEffect_ctor(void* owner, ViewMatrix3DState* source, void* context)
+ViewMatrix3DEffect* ViewMatrix3DEffect::Scaleform_Render_ViewMatrix3DEffect_ctor(void* node, ViewMatrix3DState* state, void* next)
 {
-    pNext = context;
+    pNext = next;
     vtbl = Scaleform_Render_ViewMatrix3DEffect_vftable;
     unk10 = 0;
-    InitEntry(&first, Scaleform_Render_SortKey_ctor_Matrix3x4Ref(10, source->unk08), owner);
-    InitEntry(&second, Scaleform_Render_SortKey_ctor_Matrix3x4Ref(11, 0), owner);
+    InitEntry(&first, Scaleform_Render_SortKey_ctor_Matrix3x4Ref(10, state->unk08), node);
+    InitEntry(&second, Scaleform_Render_SortKey_ctor_Matrix3x4Ref(11, 0), node);
     return this;
 }
 }   // namespace ns_Scaleform_Render_ViewMatrix3DEffect_ctor
@@ -2452,10 +2452,10 @@ public:
 };
 
 // src: PC_PDB_2019 0x142450240
-bool ViewMatrix3DEffect::Update(const State* state)
+bool ViewMatrix3DEffect::Update(const State* stateArg)
 {
     StartEntry.ClearBundle();
-    StartEntry.SetKey(SortKey(SortKey_ViewMatrix3D, static_cast<const ViewMatrix3DState*>(state)->GetViewMatrix()));
+    StartEntry.SetKey(SortKey(SortKey_ViewMatrix3D, static_cast<const ViewMatrix3DState*>(stateArg)->GetViewMatrix()));
     return true;
 }
 }}

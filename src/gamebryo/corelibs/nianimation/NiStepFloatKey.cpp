@@ -75,8 +75,8 @@ extern void* NiAnimationKey_ms_inserts[];
 
 // Registers handler slot callbacks in global dispatch tables.
 // src: reasoned name
-void RegisterHandlerSlot(int a, int b) {
-    intptr_t idx = (intptr_t)a * 6 + b;
+void RegisterHandlerSlot(int eContent, int eType) {
+    intptr_t idx = (intptr_t)eContent * 6 + eType;
     NiAnimationKey_ms_interps[idx] = (void*)&NiStepFloatKey_Interpolate;
     NiAnimationKey_ms_curves[idx] = 0;
     NiAnimationKey_ms_equals[idx] = (void*)&NiStepFloatKey_Equal;
@@ -93,10 +93,10 @@ void ProcessElements(void* self, void** p, uint32_t count) { for (uint32_t i = 0
 
 // @f4 0x141c50f20
 namespace ns_NiStepFloatKey_Copy {
-void NiStepFloatKey_Copy(unsigned* dest, const unsigned* source)
+void NiStepFloatKey_Copy(unsigned* pkNewKey, const unsigned* pkOrigKey)
 {
-    dest[0] = source[0];
-    dest[1] = source[1];
+    pkNewKey[0] = pkOrigKey[0];
+    pkNewKey[1] = pkOrigKey[1];
 }
 }   // namespace ns_NiStepFloatKey_Copy
 
@@ -124,12 +124,12 @@ namespace ns_NiStepFloatKey_Interpolate {
 struct Entry { unsigned unknown; unsigned value; };
 extern const float real_3f800000;
 
-void NiStepFloatKey_Interpolate(float weight, const Entry* left, const Entry* right, unsigned* result)
+void NiStepFloatKey_Interpolate(float fTime, const Entry* pkKey0, const Entry* pkKey1, unsigned* pvResult)
 {
-    if (!(weight >= real_3f800000))
-        *result = left->value;
+    if (!(fTime >= real_3f800000))
+        *pvResult = pkKey0->value;
     else
-        *result = right->value;
+        *pvResult = pkKey1->value;
 }
 }   // namespace ns_NiStepFloatKey_Interpolate
 

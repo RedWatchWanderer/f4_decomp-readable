@@ -23,9 +23,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthclCompressibleLinkConstraintSet(Object* apArg1)
+void cleanupLoadedObjecthclCompressibleLinkConstraintSet(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthclCompressibleLinkConstraintSet
 
@@ -191,12 +191,12 @@ struct BlockArray
     void hkArrayBase_hclCompressibleLinkConstraintSet_Link_clearAndDeallocate(hkMemoryAllocator* allocator);
 };
 
-void BlockArray::hkArrayBase_hclCompressibleLinkConstraintSet_Link_clearAndDeallocate(hkMemoryAllocator* allocator)
+void BlockArray::hkArrayBase_hclCompressibleLinkConstraintSet_Link_clearAndDeallocate(hkMemoryAllocator* alloc)
 {
     int32_t capacity = capacityAndFlags;
     count = 0;
     if (capacity >= 0)
-        allocator->Free(entries, (capacity & 0x3fffffffu) * 16u);
+        alloc->Free(entries, (capacity & 0x3fffffffu) * 16u);
     entries = 0;
     capacityAndFlags = static_cast<int32_t>(0x80000000);
 }

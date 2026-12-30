@@ -83,12 +83,12 @@ struct ByteBuffer
 
 // Assignment from text: no cursor, flag clear, the vector emptied, then the text appended (bnet_impl_detail_FixedString_Append_char_64); returns
 // *this.
-ByteBuffer& ByteBuffer::bnet_impl_FixedString_64_1_1_bnet_impl_StdAllocator_char_operator_assign_BSModsManager(const char* a_string)
+ByteBuffer& ByteBuffer::bnet_impl_FixedString_64_1_1_bnet_impl_StdAllocator_char_operator_assign_BSModsManager(const char* ptr)
 {
 	m_cursor = 0;
 	m_flag = false;
 	m_data.clear();
-	bnet_impl_detail_FixedString_Append_char_64(a_string);
+	bnet_impl_detail_FixedString_Append_char_64(ptr);
 	return *this;
 }
 }   // namespace ns_bnet_impl_FixedString_64_1_1_bnet_impl_StdAllocator_char_operator_assign_BSModsManager
@@ -143,12 +143,12 @@ struct ByteBuffer
 
 // Assignment from text: no cursor, flag clear, the vector emptied, then the text appended (bnet_impl_detail_FixedString_Append_char_128); returns
 // *this.
-ByteBuffer& ByteBuffer::bnet_impl_FixedString_operator_assign_BSModsManager(const char* a_string)
+ByteBuffer& ByteBuffer::bnet_impl_FixedString_operator_assign_BSModsManager(const char* ptr)
 {
 	m_cursor = 0;
 	m_flag = false;
 	m_data.clear();
-	bnet_impl_detail_FixedString_Append_char_128(a_string);
+	bnet_impl_detail_FixedString_Append_char_128(ptr);
 	return *this;
 }
 }   // namespace ns_bnet_impl_FixedString_operator_assign_128_BSModsManager
@@ -203,12 +203,12 @@ struct ByteBuffer
 
 // Assignment from text: no cursor, flag clear, the vector emptied, then the text appended (bnet_impl_detail_FixedString_Append_char_10); returns
 // *this.
-ByteBuffer& ByteBuffer::bnet_impl_detail_FixedString_operator_assign_char_10_BSModsManager(const char* a_string)
+ByteBuffer& ByteBuffer::bnet_impl_detail_FixedString_operator_assign_char_10_BSModsManager(const char* other)
 {
 	m_cursor = 0;
 	m_flag = false;
 	m_data.clear();
-	bnet_impl_detail_FixedString_Append_char_10(a_string);
+	bnet_impl_detail_FixedString_Append_char_10(other);
 	return *this;
 }
 }   // namespace ns_bnet_impl_detail_FixedString_operator_assign_char_10_BSModsManager
@@ -263,12 +263,12 @@ struct ByteBuffer
 
 // Assignment from text: no cursor, flag clear, the vector emptied, then the text appended (bnet_impl_detail_FixedString_Append_char_256); returns
 // *this.
-ByteBuffer& ByteBuffer::bnet_impl_detail_FixedString_operator_assign_char_256(const char* a_string)
+ByteBuffer& ByteBuffer::bnet_impl_detail_FixedString_operator_assign_char_256(const char* other)
 {
 	m_cursor = 0;
 	m_flag = false;
 	m_data.clear();
-	bnet_impl_detail_FixedString_Append_char_256(a_string);
+	bnet_impl_detail_FixedString_Append_char_256(other);
 	return *this;
 }
 }   // namespace ns_bnet_impl_detail_FixedString_operator_assign_char_256
@@ -295,13 +295,13 @@ struct bnet_impl_detail_FixedString_operator_assign_char_512_1_0_T : std::_Conta
 };
 
 // Clears the collection and appends the supplied text.  // src: reasoned name from callee and field layout
-bnet_impl_detail_FixedString_operator_assign_char_512_1_0_T* bnet_impl_detail_FixedString_operator_assign_char_512_1_0(bnet_impl_detail_FixedString_operator_assign_char_512_1_0_T* self, const char* text) {
+bnet_impl_detail_FixedString_operator_assign_char_512_1_0_T* bnet_impl_detail_FixedString_operator_assign_char_512_1_0(bnet_impl_detail_FixedString_operator_assign_char_512_1_0_T* self, const char* other) {
     size_t* countOut = &self->count;
     *countOut = 0;
     self->dirty = false;
     self->_Orphan_all();
     self->last = self->first;
-    bnet_impl_detail_FixedString_Append_char_512_1_0(self, text);
+    bnet_impl_detail_FixedString_Append_char_512_1_0(self, other);
     return self;
 }
 }   // namespace ns_bnet_impl_detail_FixedString_operator_assign_char_512_BSModsManager
@@ -356,12 +356,12 @@ struct ByteBuffer
 
 // Assignment from text: no cursor, flag clear, the vector emptied, then the text appended (bnet_impl_detail_FixedString_Append_char_64); returns
 // *this.
-ByteBuffer& ByteBuffer::bnet_impl_detail_FixedString_operator_assign_char_64_BSModsManager(const char* a_string)
+ByteBuffer& ByteBuffer::bnet_impl_detail_FixedString_operator_assign_char_64_BSModsManager(const char* other)
 {
 	m_cursor = 0;
 	m_flag = false;
 	m_data.clear();
-	bnet_impl_detail_FixedString_Append_char_64(a_string);
+	bnet_impl_detail_FixedString_Append_char_64(other);
 	return *this;
 }
 }   // namespace ns_bnet_impl_detail_FixedString_operator_assign_char_64_BSModsManager
@@ -416,12 +416,12 @@ struct ByteBuffer
 
 // Assignment from text: no cursor, flag clear, the vector emptied, then the text appended (bnet_impl_detail_FixedString_Append_char_128); returns
 // *this.
-ByteBuffer& ByteBuffer::bnet_impl_detail_FixedString_operator_assign_char_128_BSModsManager(const char* a_string)
+ByteBuffer& ByteBuffer::bnet_impl_detail_FixedString_operator_assign_char_128_BSModsManager(const char* other)
 {
 	m_cursor = 0;
 	m_flag = false;
 	m_data.clear();
-	bnet_impl_detail_FixedString_Append_char_128(a_string);
+	bnet_impl_detail_FixedString_Append_char_128(other);
 	return *this;
 }
 }   // namespace ns_bnet_impl_detail_FixedString_operator_assign_char_128_BSModsManager
@@ -436,22 +436,22 @@ struct Handle
     ReleaseFunc release;
 };
 
-Handle* bnet_UniquePtr_operator_assign(Handle* left, Handle* right)
+Handle* bnet_UniquePtr_operator_assign(Handle* left, Handle* other)
 {
-    ReleaseFunc oldRightRelease = right->release;
+    ReleaseFunc oldRightRelease = other->release;
     ReleaseFunc oldLeftRelease = left->release;
     left->release = oldRightRelease;
 
-    void* oldRightObject = right->object;
-    right->release = oldLeftRelease;
+    void* oldRightObject = other->object;
+    other->release = oldLeftRelease;
     void* oldLeftObject = left->object;
     left->object = oldRightObject;
-    right->object = oldLeftObject;
+    other->object = oldLeftObject;
 
-    if (right->release != NULL)
-        right->release(right->object);
+    if (other->release != NULL)
+        other->release(other->object);
 
-    right->object = NULL;
+    other->object = NULL;
 
     return left;
 }
@@ -467,23 +467,23 @@ struct CallbackOwnedPointer {
 };
 
 // src: reasoned name from moving both ownership fields and releasing the old object.
-CallbackOwnedPointer* MoveCallbackOwnedPointer(CallbackOwnedPointer* destination, CallbackOwnedPointer* source)
+CallbackOwnedPointer* MoveCallbackOwnedPointer(CallbackOwnedPointer* destination, CallbackOwnedPointer* other)
 {
-    const CallbackOwnedPointer::Release sourceRelease = source->release;
+    const CallbackOwnedPointer::Release sourceRelease = other->release;
     const CallbackOwnedPointer::Release previousRelease = destination->release;
     destination->release = sourceRelease;
 
-    void* incoming = source->object;
-    source->release = previousRelease;
+    void* incoming = other->object;
+    other->release = previousRelease;
     void* previous = destination->object;
     destination->object = incoming;
 
-    const CallbackOwnedPointer::Release release = source->release;
-    source->object = previous;
+    const CallbackOwnedPointer::Release release = other->release;
+    other->object = previous;
     if (release) {
         release(previous);
     }
-    source->object = nullptr;
+    other->object = nullptr;
     return destination;
 }
 }   // namespace ns_bnet_UniquePtr_operator_assign_UgcContent
@@ -498,23 +498,23 @@ struct CallbackOwnedPointer {
 };
 
 // src: reasoned name from moving both ownership fields and releasing the old object.
-CallbackOwnedPointer* MoveCallbackOwnedPointer(CallbackOwnedPointer* destination, CallbackOwnedPointer* source)
+CallbackOwnedPointer* MoveCallbackOwnedPointer(CallbackOwnedPointer* destination, CallbackOwnedPointer* other)
 {
-    const CallbackOwnedPointer::Release sourceRelease = source->release;
+    const CallbackOwnedPointer::Release sourceRelease = other->release;
     const CallbackOwnedPointer::Release previousRelease = destination->release;
     destination->release = sourceRelease;
 
-    void* incoming = source->object;
-    source->release = previousRelease;
+    void* incoming = other->object;
+    other->release = previousRelease;
     void* previous = destination->object;
     destination->object = incoming;
 
-    const CallbackOwnedPointer::Release release = source->release;
-    source->object = previous;
+    const CallbackOwnedPointer::Release release = other->release;
+    other->object = previous;
     if (release) {
         release(previous);
     }
-    source->object = nullptr;
+    other->object = nullptr;
     return destination;
 }
 }   // namespace ns_bnet_UniquePtr_bnet_FileChunk_operator_assign
@@ -553,23 +553,23 @@ struct CallbackOwnedPointer {
 };
 
 // src: reasoned name from moving both ownership fields and releasing the old object.
-CallbackOwnedPointer* MoveCallbackOwnedPointer(CallbackOwnedPointer* destination, CallbackOwnedPointer* source)
+CallbackOwnedPointer* MoveCallbackOwnedPointer(CallbackOwnedPointer* destination, CallbackOwnedPointer* other)
 {
-    const CallbackOwnedPointer::Release sourceRelease = source->release;
+    const CallbackOwnedPointer::Release sourceRelease = other->release;
     const CallbackOwnedPointer::Release previousRelease = destination->release;
     destination->release = sourceRelease;
 
-    void* incoming = source->object;
-    source->release = previousRelease;
+    void* incoming = other->object;
+    other->release = previousRelease;
     void* previous = destination->object;
     destination->object = incoming;
 
-    const CallbackOwnedPointer::Release release = source->release;
-    source->object = previous;
+    const CallbackOwnedPointer::Release release = other->release;
+    other->object = previous;
     if (release) {
         release(previous);
     }
-    source->object = nullptr;
+    other->object = nullptr;
     return destination;
 }
 }   // namespace ns_bnet_UniquePtr_bnet_UgcContent_operator_assign
@@ -584,23 +584,23 @@ struct CallbackOwnedPointer {
 };
 
 // src: reasoned name from moving both ownership fields and releasing the old object.
-CallbackOwnedPointer* MoveCallbackOwnedPointer(CallbackOwnedPointer* destination, CallbackOwnedPointer* source)
+CallbackOwnedPointer* MoveCallbackOwnedPointer(CallbackOwnedPointer* destination, CallbackOwnedPointer* other)
 {
-    const CallbackOwnedPointer::Release sourceRelease = source->release;
+    const CallbackOwnedPointer::Release sourceRelease = other->release;
     const CallbackOwnedPointer::Release previousRelease = destination->release;
     destination->release = sourceRelease;
 
-    void* incoming = source->object;
-    source->release = previousRelease;
+    void* incoming = other->object;
+    other->release = previousRelease;
     void* previous = destination->object;
     destination->object = incoming;
 
-    const CallbackOwnedPointer::Release release = source->release;
-    source->object = previous;
+    const CallbackOwnedPointer::Release release = other->release;
+    other->object = previous;
     if (release) {
         release(previous);
     }
-    source->object = nullptr;
+    other->object = nullptr;
     return destination;
 }
 }   // namespace ns_bnet_UniquePtr_bnet_UgcCreationResult_operator_assign
@@ -615,23 +615,23 @@ struct CallbackOwnedPointer {
 };
 
 // src: reasoned name from moving both ownership fields and releasing the old object.
-CallbackOwnedPointer* MoveCallbackOwnedPointer(CallbackOwnedPointer* destination, CallbackOwnedPointer* source)
+CallbackOwnedPointer* MoveCallbackOwnedPointer(CallbackOwnedPointer* destination, CallbackOwnedPointer* other)
 {
-    const CallbackOwnedPointer::Release sourceRelease = source->release;
+    const CallbackOwnedPointer::Release sourceRelease = other->release;
     const CallbackOwnedPointer::Release previousRelease = destination->release;
     destination->release = sourceRelease;
 
-    void* incoming = source->object;
-    source->release = previousRelease;
+    void* incoming = other->object;
+    other->release = previousRelease;
     void* previous = destination->object;
     destination->object = incoming;
 
-    const CallbackOwnedPointer::Release release = source->release;
-    source->object = previous;
+    const CallbackOwnedPointer::Release release = other->release;
+    other->object = previous;
     if (release) {
         release(previous);
     }
-    source->object = nullptr;
+    other->object = nullptr;
     return destination;
 }
 }   // namespace ns_bnet_UniquePtr_bnet_UgcListCategoriesResult_operator_assign
@@ -676,12 +676,12 @@ struct Holder
     Holder* std_unique_ptr_operator_assign_uchar(Holder* other);
 };
 
-Holder* Holder::std_unique_ptr_operator_assign_uchar(Holder* other)
+Holder* Holder::std_unique_ptr_operator_assign_uchar(Holder* _Right)
 {
-    if (this != other)
+    if (this != _Right)
     {
-        void* incoming = other->data;
-        other->data = 0;
+        void* incoming = _Right->data;
+        _Right->data = 0;
         void* old = data;
         if (incoming != old)
         {
@@ -708,10 +708,10 @@ struct Ptr {
     Ptr* __fastcall MoveAssign(Ptr* rhs);
 };
 
-Ptr* __fastcall Ptr::MoveAssign(Ptr* rhs) {
-    if (this != rhs) {
-        Base* np = rhs->p;
-        rhs->p = 0;
+Ptr* __fastcall Ptr::MoveAssign(Ptr* _Right) {
+    if (this != _Right) {
+        Base* np = _Right->p;
+        _Right->p = 0;
         Base* cur = p;
         if (np != cur) {
             if (cur) {
@@ -736,9 +736,9 @@ struct Container {
     void* end;
 };
 
-extern "C" Container* std_vector_char_bnet_impl_StdAllocator_char_operator_assign(Container* self, Container* other)
+extern "C" Container* std_vector_char_bnet_impl_StdAllocator_char_operator_assign(Container* self, Container* _Right)
 {
-    if (self != other) {
+    if (self != _Right) {
         if (self->first != nullptr) {
             reinterpret_cast<void(*)(Container*)>(imp_Orphan_all_Container_base0_std_QEAAXXZ)(self);
             reinterpret_cast<void(*)(void*)>(bnet_impl_detail_ToValue_ctor_helper)(self->first);
@@ -746,13 +746,13 @@ extern "C" Container* std_vector_char_bnet_impl_StdAllocator_char_operator_assig
             self->last = nullptr;
             self->end = nullptr;
         }
-        reinterpret_cast<void(*)(Container*, Container*)>(imp_Swap_all_Container_base0_std_QEAAXAEAU12_Z)(self, other);
-        self->first = other->first;
-        self->last = other->last;
-        self->end = other->end;
-        other->first = nullptr;
-        other->last = nullptr;
-        other->end = nullptr;
+        reinterpret_cast<void(*)(Container*, Container*)>(imp_Swap_all_Container_base0_std_QEAAXAEAU12_Z)(self, _Right);
+        self->first = _Right->first;
+        self->last = _Right->last;
+        self->end = _Right->end;
+        _Right->first = nullptr;
+        _Right->last = nullptr;
+        _Right->end = nullptr;
     }
     return self;
 }
@@ -771,12 +771,12 @@ struct Virtual3
 	virtual void F2(void* apA, void* apB);
 };
 
-void std_Func_class_operator_call_BSStringT(char* apThis, int aiA, void* apB)
+void std_Func_class_operator_call_BSStringT(char* apThis, int _Vx0, void* _Vx1)
 {
 	Virtual3* pImpl = *reinterpret_cast<Virtual3**>(apThis + 0x18);
 	if (!pImpl)
 		std::_Xbad_function_call();
-	pImpl->F2(&aiA, &apB);
+	pImpl->F2(&_Vx0, &_Vx1);
 }
 }   // namespace ns_std_Func_class_operator_call_BSStringT
 
@@ -793,12 +793,12 @@ struct Virtual3
 	virtual void F2(void* apA, void* apB);
 };
 
-void std_Func_class_operator_call_BSTArray_BSUserContent(char* apThis, int aiA, void* apB)
+void std_Func_class_operator_call_BSTArray_BSUserContent(char* apThis, int _Vx0, void* _Vx1)
 {
 	Virtual3* pImpl = *reinterpret_cast<Virtual3**>(apThis + 0x18);
 	if (!pImpl)
 		std::_Xbad_function_call();
-	pImpl->F2(&aiA, &apB);
+	pImpl->F2(&_Vx0, &_Vx1);
 }
 }   // namespace ns_std_Func_class_operator_call_BSTArray_BSUserContent
 
@@ -815,12 +815,12 @@ struct Virtual3
 	virtual void F2(void* apA, void* apB);
 };
 
-void std_Func_class_operator_call_BSPlatform_BSUserContent(char* apThis, int aiA, void* apB)
+void std_Func_class_operator_call_BSPlatform_BSUserContent(char* apThis, int _Vx0, void* _Vx1)
 {
 	Virtual3* pImpl = *reinterpret_cast<Virtual3**>(apThis + 0x18);
 	if (!pImpl)
 		std::_Xbad_function_call();
-	pImpl->F2(&aiA, &apB);
+	pImpl->F2(&_Vx0, &_Vx1);
 }
 }   // namespace ns_std_Func_class_operator_call_BSPlatform_BSUserContent
 
@@ -864,12 +864,12 @@ struct Virtual3
 	virtual void F2(void* apA, void* apB);
 };
 
-void std_Func_class_operator_call_BSPlatform_BNetResult(char* apThis, int aiA, void* apB)
+void std_Func_class_operator_call_BSPlatform_BNetResult(char* apThis, int _Vx0, void* _Vx1)
 {
 	Virtual3* pImpl = *reinterpret_cast<Virtual3**>(apThis + 0x18);
 	if (!pImpl)
 		std::_Xbad_function_call();
-	pImpl->F2(&aiA, &apB);
+	pImpl->F2(&_Vx0, &_Vx1);
 }
 }   // namespace ns_std_Func_class_operator_call_BSPlatform_BNetResult
 
@@ -888,11 +888,11 @@ struct Callback
     Handler invoke;
 };
 
-void std_Pmf_wrap_operator_call_BSStringT_char_1_DynamicMemoryManagementPol(const Callback* callback, CallbackContext* context, uint32_t event,
-                   const RequestData* request, const CallbackData* data,
-                   CallbackResult* result, const CompletionData* completion)
+void std_Pmf_wrap_operator_call_BSStringT_char_1_DynamicMemoryManagementPol(const Callback* callback, CallbackContext* _Pfnobj, uint32_t _V0,
+                   const RequestData* _V1, const CallbackData* _V2,
+                   CallbackResult* _V3, const CompletionData* _V4)
 {
-    callback->invoke(context, event, request, data, result, completion);
+    callback->invoke(_Pfnobj, _V0, _V1, _V2, _V3, _V4);
 }
 }   // namespace ns_std_Pmf_wrap_operator_call_BSStringT_char_1_DynamicMemoryManagementPol
 
@@ -947,10 +947,10 @@ struct Callback {
 };
 
 // Forwards args 2-7 of the call to the callback stored at offset 0 of the holder.
-int std_Pmf_wrap_operator_call_char_BSStringT_1_DynamicMemoryManagementPol(Callback* self, void* a, int b, void* c,
-                  void* h, void* i, void* j) {
-    typedef int (*Fn)(void* a, int b, void* c, void* h, void* i, void* j);
-    return ((Fn)self->fn)(a, b, c, h, i, j);
+int std_Pmf_wrap_operator_call_char_BSStringT_1_DynamicMemoryManagementPol(Callback* self, void* _Pfnobj, int _V0, void* _V1,
+                  void* _V2, void* _V3, void* _V4) {
+    typedef int (*Fn)(void* _Pfnobj, int _V0, void* _V1, void* _V2, void* _V3, void* _V4);
+    return ((Fn)self->fn)(_Pfnobj, _V0, _V1, _V2, _V3, _V4);
 }
 }   // namespace ns_std_Pmf_wrap_operator_call_char_BSStringT_1_DynamicMemoryManagementPol
 
@@ -1411,7 +1411,7 @@ struct UgcEditInfo
 void bnet_impl_FixedVector_CopyStaticToDynamic_Platform_10(ArrayList* list, uint64_t count);
 void std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_push_back_BSModsManager_2(ArrayList* list, uint32_t* value);
 
-void UgcEditInfo::AddPublicPlatform(uint32_t value)
+void UgcEditInfo::AddPublicPlatform(uint32_t platform)
 {
     ArrayList* list = &this->list;
 
@@ -1424,14 +1424,14 @@ void UgcEditInfo::AddPublicPlatform(uint32_t value)
         {
             uint32_t* slot = &list->storage.slots[index];
             if (slot != 0)
-                *slot = value;
+                *slot = platform;
             ++list->count;
             changed = 1;
             return;
         }
     }
 
-    std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_push_back_BSModsManager_2(list, &value);
+    std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_push_back_BSModsManager_2(list, &platform);
     list->count = (list->end - list->begin) >> 2;
     changed = 1;
 }
@@ -1449,15 +1449,15 @@ size_t bnet_impl_StringUtil_CodePointLength_char(const char* str);
 void bnet_impl_detail_FixedString_Append_10_uint64(void* self, const char* src, size_t count);
 }
 
-void bnet_impl_detail_FixedString_Append_char_10(void* self, const char* src) {
-    if (!src) {
+void bnet_impl_detail_FixedString_Append_char_10(void* self, const char* pSrc) {
+    if (!pSrc) {
         if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0) {
             bnet_Logger_Log_bnet_BdkMemoryLogT(4, str_FixedString_Warning_s_Add_BNET_FIXED_STR, "Appending FixedString with nullptr");
         }
         return;
     }
-    size_t len = bnet_impl_StringUtil_CodePointLength_char(src);
-    bnet_impl_detail_FixedString_Append_10_uint64(self, src, len);
+    size_t len = bnet_impl_StringUtil_CodePointLength_char(pSrc);
+    bnet_impl_detail_FixedString_Append_10_uint64(self, pSrc, len);
 }
 }   // namespace ns_bnet_impl_detail_FixedString_Append_char_10
 
@@ -1543,15 +1543,15 @@ size_t bnet_impl_StringUtil_CodePointLength_char(const char* str);
 void bnet_impl_detail_FixedString_Append_256_uint64(void* self, const char* src, size_t count);
 }
 
-void bnet_impl_detail_FixedString_Append_char_256(void* self, const char* src) {
-    if (!src) {
+void bnet_impl_detail_FixedString_Append_char_256(void* self, const char* pSrc) {
+    if (!pSrc) {
         if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0) {
             bnet_Logger_Log_bnet_BdkMemoryLogT(4, str_FixedString_Warning_s_Add_BNET_FIXED_STR, "Appending FixedString with nullptr");
         }
         return;
     }
-    size_t len = bnet_impl_StringUtil_CodePointLength_char(src);
-    bnet_impl_detail_FixedString_Append_256_uint64(self, src, len);
+    size_t len = bnet_impl_StringUtil_CodePointLength_char(pSrc);
+    bnet_impl_detail_FixedString_Append_256_uint64(self, pSrc, len);
 }
 }   // namespace ns_bnet_impl_detail_FixedString_Append_char_256
 
@@ -1751,15 +1751,15 @@ size_t bnet_impl_StringUtil_CodePointLength_char(const char* str);
 void bnet_impl_detail_FixedString_Append_64_uint64(void* self, const char* src, size_t count);
 }
 
-void bnet_impl_detail_FixedString_Append_char_64(void* self, const char* src) {
-    if (!src) {
+void bnet_impl_detail_FixedString_Append_char_64(void* self, const char* pSrc) {
+    if (!pSrc) {
         if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0) {
             bnet_Logger_Log_bnet_BdkMemoryLogT(4, str_FixedString_Warning_s_Add_BNET_FIXED_STR, "Appending FixedString with nullptr");
         }
         return;
     }
-    size_t len = bnet_impl_StringUtil_CodePointLength_char(src);
-    bnet_impl_detail_FixedString_Append_64_uint64(self, src, len);
+    size_t len = bnet_impl_StringUtil_CodePointLength_char(pSrc);
+    bnet_impl_detail_FixedString_Append_64_uint64(self, pSrc, len);
 }
 }   // namespace ns_bnet_impl_detail_FixedString_Append_char_64
 
@@ -1846,17 +1846,17 @@ size_t bnet_impl_StringUtil_CodePointLength_char(const char* text);
 void bnet_impl_detail_FixedString_Append_128_uint64(FixedString* destination, const char* text, size_t length);
 void bnet_Logger_Log_bnet_BdkMemoryLogT(int32_t level, const char* category, const char* message, ...);
 
-void bnet_impl_detail_FixedString_Append_char_128(FixedString* destination, const char* suffix)
+void bnet_impl_detail_FixedString_Append_char_128(FixedString* destination, const char* pSrc)
 {
-    if (!suffix)
+    if (!pSrc)
     {
         if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0)
             bnet_Logger_Log_bnet_BdkMemoryLogT(4, str_FixedString_Warning_s_Add_BNET_FIXED_STR, "Appending FixedString with nullptr");
     }
     else
     {
-        const size_t length = bnet_impl_StringUtil_CodePointLength_char(suffix);
-        bnet_impl_detail_FixedString_Append_128_uint64(destination, suffix, length);
+        const size_t length = bnet_impl_StringUtil_CodePointLength_char(pSrc);
+        bnet_impl_detail_FixedString_Append_128_uint64(destination, pSrc, length);
     }
 }
 }   // namespace ns_bnet_impl_detail_FixedString_Append_char_128
@@ -3633,12 +3633,12 @@ struct DynArray {
     void MigrateToDynamic(size_t newCap);
 };
 
-void DynArray::MigrateToDynamic(size_t newCap) {
-    if (static_cast<size_t>(m_end - m_first) < newCap) {
-        if (newCap > static_cast<size_t>(0x2aaaaaaaaaaaaaaULL)) {
+void DynArray::MigrateToDynamic(size_t newSize) {
+    if (static_cast<size_t>(m_end - m_first) < newSize) {
+        if (newSize > static_cast<size_t>(0x2aaaaaaaaaaaaaaULL)) {
             std::_Xlength_error("vector<T> too long");
         }
-        std_vector_Reallocate_FixedString_64(this, newCap);
+        std_vector_Reallocate_FixedString_64(this, newSize);
     }
     for (size_t i = 0; i < m_inlineSize; ++i) {
         std_vector_push_back_FixedString_64(this, m_inlineBuf[i]);
@@ -3673,12 +3673,12 @@ extern "C" void __fastcall std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_
 extern "C" void __fastcall std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_Reserve(Holder* self, size_t n);
 
 // Reserves vector capacity and appends each stored item into the buffer.
-void Holder::ReserveAndCopy(size_t cap) {
-    if ((size_t)(myend - myfirst) < cap) {
-        if (cap > 0x3fffffffffffffffULL) {
+void Holder::ReserveAndCopy(size_t newSize) {
+    if ((size_t)(myend - myfirst) < newSize) {
+        if (newSize > 0x3fffffffffffffffULL) {
             std::_Xlength_error("vector<T> too long");
         }
-        std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_Reallocate(this, cap);
+        std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_Reallocate(this, newSize);
     }
     for (size_t i = 0; i < count; ++i) {
         const uint32_t* ptr = &items[i];
@@ -5883,7 +5883,7 @@ struct UgcAuthorFilterInfo {
 void bnet_impl_detail_FixedString_Append_char_64(void* self, void* arg);
 
 // Resets the container and forwards to the assignment helper.  src: reasoned name
-void UgcAuthorFilterInfo::SetAuthorName(void* arg)
+void UgcAuthorFilterInfo::SetAuthorName(void* authorName)
 {
     void*& slot = m_authorName_m_length;
     slot = NULL;
@@ -5892,7 +5892,7 @@ void UgcAuthorFilterInfo::SetAuthorName(void* arg)
     ((std::_Container_base0*)this)->_Orphan_all();
 
     m_authorName_m_dynamicBuffer__Mylast = m_authorName_m_dynamicBuffer__Myfirst;
-    bnet_impl_detail_FixedString_Append_char_64(this, arg);
+    bnet_impl_detail_FixedString_Append_char_64(this, authorName);
 }
 }   // namespace ns_bnet_detail_UgcAuthorFilterInfo_SetAuthorName
 
@@ -5996,7 +5996,7 @@ struct Container {
     uint8_t unk20;
 };
 
-extern "C" void bnet_detail_UgcFilterInfo_SetProduct(void* self, void* arg)
+extern "C" void bnet_detail_UgcFilterInfo_SetProduct(void* self, void* product)
 {
     Container* c = reinterpret_cast<Container*>(reinterpret_cast<uint8_t*>(self) + 0x11B0);
     c->unk18 = 0;
@@ -6004,7 +6004,7 @@ extern "C" void bnet_detail_UgcFilterInfo_SetProduct(void* self, void* arg)
     c->unk20 = 0;
     reinterpret_cast<void(__fastcall*)(void*)>(imp_Orphan_all_Container_base0_std_QEAAXXZ)(c);
     c->unk08 = c->unk00;
-    bnet_impl_detail_FixedString_Append_char_128(c, arg);
+    bnet_impl_detail_FixedString_Append_char_128(c, product);
 }
 }   // namespace ns_bnet_detail_UgcFilterInfo_SetProduct
 
@@ -6034,7 +6034,7 @@ struct UgcCreationInfo {
 
 void bnet_impl_detail_FixedString_Append_char_128(VectorData* self, void* arg);
 
-void UgcCreationInfo::SetProductName(void* arg)
+void UgcCreationInfo::SetProductName(void* productName)
 {
     VectorData* vec = &m_productName;
     m_productNameSet = 1;
@@ -6042,7 +6042,7 @@ void UgcCreationInfo::SetProductName(void* arg)
     (&vec->flag)[0] = 0;
     vec->_Orphan_all();
     vec->last = vec->first;
-    bnet_impl_detail_FixedString_Append_char_128(vec, arg);
+    bnet_impl_detail_FixedString_Append_char_128(vec, productName);
 }
 }   // namespace ns_bnet_UgcCreationInfo_SetProductName
 
@@ -6059,13 +6059,13 @@ struct UgcFilterInfo {
     uint8_t unk20;
 };
 
-extern "C" void bnet_detail_UgcFilterInfo_SetSearchText(UgcFilterInfo* self, void* arg)
+extern "C" void bnet_detail_UgcFilterInfo_SetSearchText(UgcFilterInfo* self, void* searchText)
 {
     self->m_searchText_m_length = 0;
     (&self->unk20)[0] = 0;
     reinterpret_cast<void(__fastcall*)(void*)>(imp_Orphan_all_Container_base0_std_QEAAXXZ)(self);
     self->m_searchText_m_dynamicBuffer__Mylast = self->m_searchText_m_dynamicBuffer__Myfirst;
-    bnet_impl_detail_FixedString_Append_char_256(self, arg);
+    bnet_impl_detail_FixedString_Append_char_256(self, searchText);
 }
 }   // namespace ns_bnet_detail_UgcFilterInfo_SetSearchText
 
@@ -6116,12 +6116,12 @@ struct UgcEditInfo {
 void bnet_impl_detail_FixedString_Append_char_128(UgcEditInfo *self, void *arg);
 
 // Empty the list, rebuild it from the argument, then mark it ready.
-void UgcEditInfo::SetTitle(void *arg)
+void UgcEditInfo::SetTitle(void *title)
 {
     m_title_m_length = 0;
     dirty = false;
     m_title.clear();
-    bnet_impl_detail_FixedString_Append_char_128(this, arg);
+    bnet_impl_detail_FixedString_Append_char_128(this, title);
     m_titleSet = true;
 }
 }   // namespace ns_bnet_UgcEditInfo_SetTitle
@@ -6138,10 +6138,10 @@ struct RecordArray {
 
 void BSTArrayInternal_SwapElements(Record16* first, Record16* second, Record16* result, uint64_t size);
 
-void BSTArray_Swap_BSStringT(RecordArray* object, uint32_t firstIndex, uint32_t secondIndex)
+void BSTArray_Swap_BSStringT(RecordArray* object, uint32_t aiIndex1, uint32_t aiIndex2)
 {
     Record16 result;
-    BSTArrayInternal_SwapElements(object->elements + firstIndex, object->elements + secondIndex, &result, sizeof(Record16));
+    BSTArrayInternal_SwapElements(object->elements + aiIndex1, object->elements + aiIndex2, &result, sizeof(Record16));
 }
 }   // namespace ns_BSTArray_Swap_BSStringT
 
@@ -6158,10 +6158,10 @@ struct Scratch {
 void BSTArrayInternal_SwapElements(Arg* a, Arg* b, Scratch* scratch, uint32_t count);
 
 // Forwards both arguments with scratch space and a fixed count.
-void BSTArrayInternal_SwapItems_Swap_BSStringT(Arg* a, Arg* b)
+void BSTArrayInternal_SwapItems_Swap_BSStringT(Arg* apItem1, Arg* apItem2)
 {
-    Scratch scratch;
-    BSTArrayInternal_SwapElements(a, b, &scratch, 16);
+    Scratch tempBuffer;
+    BSTArrayInternal_SwapElements(apItem1, apItem2, &tempBuffer, 16);
 }
 }   // namespace ns_BSTArrayInternal_SwapItems_Swap_BSStringT
 
@@ -6183,15 +6183,15 @@ struct PointerVector : std::_Container_base0 {
 };
 
 // src: reasoned name (std::vector move assignment: takes over the other vector's storage)
-void PointerVector::AssignMove(PointerVector& right)
+void PointerVector::AssignMove(PointerVector& _Right)
 {
-    _Swap_all(right);
-    first = right.first;
-    last = right.last;
-    end = right.end;
-    right.first = 0;
-    right.last = 0;
-    right.end = 0;
+    _Swap_all(_Right);
+    first = _Right.first;
+    last = _Right.last;
+    end = _Right.end;
+    _Right.first = 0;
+    _Right.last = 0;
+    _Right.end = 0;
 }
 }   // namespace ns_std_vector_char_bnet_impl_StdAllocator_char_Assign_rv
 
@@ -6217,17 +6217,17 @@ struct Object
 };
 extern void* std_Func_impl_vftable_Callable_obj_Bind_1_4[];
 
-Object* std_Func_impl_Copy_Callable_obj_Bind_1_BSModsManager(Object* apThis, void* apWhere)
+Object* std_Func_impl_Copy_Callable_obj_Bind_1_BSModsManager(Object* apThis, void* _Where)
 {
-	if (!apWhere)
+	if (!_Where)
 	{
 		if (MemoryManager_Instance_uiinitFence != 2)
 			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		apWhere = MemoryManager_Instance_cbuffer.Allocate(0x48, 0, false);
-		if (!apWhere)
+		_Where = MemoryManager_Instance_cbuffer.Allocate(0x48, 0, false);
+		if (!_Where)
 			std::_Xbad_alloc();
 	}
-	Object* pObject = static_cast<Object*>(apWhere);
+	Object* pObject = static_cast<Object*>(_Where);
 	pObject->pVtable = std_Func_impl_vftable_Callable_obj_Bind_1_4;
 	pObject->u8 = apThis->u8;
 	pObject->u10 = apThis->u10;
@@ -6259,17 +6259,17 @@ struct Object
 };
 extern void* std_Func_impl_vftable_Callable_obj_Bind_1_3[];
 
-Object* std_Func_impl_Copy_BSModsManager_BSUserContent(Object* apThis, void* apWhere)
+Object* std_Func_impl_Copy_BSModsManager_BSUserContent(Object* apThis, void* _Where)
 {
-	if (!apWhere)
+	if (!_Where)
 	{
 		if (MemoryManager_Instance_uiinitFence != 2)
 			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		apWhere = MemoryManager_Instance_cbuffer.Allocate(0x48, 0, false);
-		if (!apWhere)
+		_Where = MemoryManager_Instance_cbuffer.Allocate(0x48, 0, false);
+		if (!_Where)
 			std::_Xbad_alloc();
 	}
-	Object* pObject = static_cast<Object*>(apWhere);
+	Object* pObject = static_cast<Object*>(_Where);
 	pObject->pVtable = std_Func_impl_vftable_Callable_obj_Bind_1_3;
 	pObject->u8 = apThis->u8;
 	pObject->u10 = apThis->u10;
@@ -6308,21 +6308,21 @@ struct ModsManagerBoundCallback
 };
 
 // src: RTTI - std::_Func_impl<...>::_Copy, virtual slot 0: copy the callable into `where`, or a new heap block.
-ModsManagerBoundCallback* ModsManagerBoundCallback::Copy(void* where) const
+ModsManagerBoundCallback* ModsManagerBoundCallback::Copy(void* _Where) const
 {
-    if (where == NULL)
+    if (_Where == NULL)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
         {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        where = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(ModsManagerBoundCallback), 0, false);
-        if (where == NULL)
+        _Where = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(ModsManagerBoundCallback), 0, false);
+        if (_Where == NULL)
         {
             std::_Xbad_alloc();
         }
     }
-    ModsManagerBoundCallback* copy = static_cast<ModsManagerBoundCallback*>(where);
+    ModsManagerBoundCallback* copy = static_cast<ModsManagerBoundCallback*>(_Where);
     copy->vftable = std_Func_impl_vftable_Callable_obj_Bind_1_2;
     copy->method = method;
     copy->methodAdjust = methodAdjust;
@@ -6353,17 +6353,17 @@ struct Object
 };
 extern void* std_Func_impl_vftable_Pmf_wrap_BSModsManager[];
 
-Object* std_Func_impl_Copy_Pmf_wrap_BSModsManager(Object* apThis, void* apWhere)
+Object* std_Func_impl_Copy_Pmf_wrap_BSModsManager(Object* apThis, void* _Where)
 {
-	if (!apWhere)
+	if (!_Where)
 	{
 		if (MemoryManager_Instance_uiinitFence != 2)
 			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		apWhere = MemoryManager_Instance_cbuffer.Allocate(0x38, 0, false);
-		if (!apWhere)
+		_Where = MemoryManager_Instance_cbuffer.Allocate(0x38, 0, false);
+		if (!_Where)
 			std::_Xbad_alloc();
 	}
-	Object* pObject = static_cast<Object*>(apWhere);
+	Object* pObject = static_cast<Object*>(_Where);
 	pObject->pVtable = std_Func_impl_vftable_Pmf_wrap_BSModsManager;
 	pObject->u8 = apThis->u8;
 	pObject->u10 = apThis->u10;
@@ -6393,17 +6393,17 @@ struct Object
 };
 extern void* std_Func_impl_vftable_BSModsManager_3[];
 
-Object* std_Func_impl_Copy_BSModsManager_3(Object* apThis, void* apWhere)
+Object* std_Func_impl_Copy_BSModsManager_3(Object* apThis, void* _Where)
 {
-	if (!apWhere)
+	if (!_Where)
 	{
 		if (MemoryManager_Instance_uiinitFence != 2)
 			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		apWhere = MemoryManager_Instance_cbuffer.Allocate(0x40, 0, false);
-		if (!apWhere)
+		_Where = MemoryManager_Instance_cbuffer.Allocate(0x40, 0, false);
+		if (!_Where)
 			std::_Xbad_alloc();
 	}
-	Object* pObject = static_cast<Object*>(apWhere);
+	Object* pObject = static_cast<Object*>(_Where);
 	pObject->pVtable = std_Func_impl_vftable_BSModsManager_3;
 	pObject->u8 = apThis->u8;
 	pObject->u10 = apThis->u10;
@@ -6434,17 +6434,17 @@ struct Object
 };
 extern void* std_Func_impl_vftable_Callable_obj_Bind_1[];
 
-Object* std_Func_impl_Copy_Callable_obj_Bind_1_BSModsManager_2(Object* apThis, void* apWhere)
+Object* std_Func_impl_Copy_Callable_obj_Bind_1_BSModsManager_2(Object* apThis, void* _Where)
 {
-	if (!apWhere)
+	if (!_Where)
 	{
 		if (MemoryManager_Instance_uiinitFence != 2)
 			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		apWhere = MemoryManager_Instance_cbuffer.Allocate(0x48, 0, false);
-		if (!apWhere)
+		_Where = MemoryManager_Instance_cbuffer.Allocate(0x48, 0, false);
+		if (!_Where)
 			std::_Xbad_alloc();
 	}
-	Object* pObject = static_cast<Object*>(apWhere);
+	Object* pObject = static_cast<Object*>(_Where);
 	pObject->pVtable = std_Func_impl_vftable_Callable_obj_Bind_1;
 	pObject->u8 = apThis->u8;
 	pObject->u10 = apThis->u10;
@@ -6490,11 +6490,11 @@ struct ModsManagerStringArrayBindFuncImpl
     MemoryManagerAllocator allocator;
 };
 
-void ModsManagerStringArrayBindFuncImpl::_Delete_this(bool deallocate)
+void ModsManagerStringArrayBindFuncImpl::_Delete_this(bool _Deallocate)
 {
     MemoryManagerAllocator al = allocator;
     al.destroy(this);
-    if (deallocate)
+    if (_Deallocate)
         al.deallocate(this, 1);
 }
 }   // namespace ns_std_Func_impl_Delete_this_Callable_obj_Bind_1_BSModsManager
@@ -6535,11 +6535,11 @@ struct ModsManagerUserContentArrayBindFuncImpl
     MemoryManagerAllocator allocator;
 };
 
-void ModsManagerUserContentArrayBindFuncImpl::_Delete_this(bool deallocate)
+void ModsManagerUserContentArrayBindFuncImpl::_Delete_this(bool _Deallocate)
 {
     MemoryManagerAllocator al = allocator;
     al.destroy(this);
-    if (deallocate)
+    if (_Deallocate)
         al.deallocate(this, 1);
 }
 }   // namespace ns_std_Func_impl_Delete_this_Callable_obj_Bind_1_BSModsManager_2
@@ -6580,11 +6580,11 @@ struct ModsManagerUserContentBindFuncImpl
     MemoryManagerAllocator allocator;
 };
 
-void ModsManagerUserContentBindFuncImpl::_Delete_this(bool deallocate)
+void ModsManagerUserContentBindFuncImpl::_Delete_this(bool _Deallocate)
 {
     MemoryManagerAllocator al = allocator;
     al.destroy(this);
-    if (deallocate)
+    if (_Deallocate)
         al.deallocate(this, 1);
 }
 }   // namespace ns_std_Func_impl_Delete_this_Callable_obj_Bind_1_BSModsManager_3
@@ -6625,11 +6625,11 @@ struct ModsManagerResultBindFuncImpl
     MemoryManagerAllocator allocator;
 };
 
-void ModsManagerResultBindFuncImpl::_Delete_this(bool deallocate)
+void ModsManagerResultBindFuncImpl::_Delete_this(bool _Deallocate)
 {
     MemoryManagerAllocator al = allocator;
     al.destroy(this);
-    if (deallocate)
+    if (_Deallocate)
         al.deallocate(this, 1);
 }
 }   // namespace ns_std_Func_impl_Delete_this_Pmf_wrap_BSModsManager
@@ -6670,11 +6670,11 @@ struct ModsManagerStringBindFuncImpl
     MemoryManagerAllocator allocator;
 };
 
-void ModsManagerStringBindFuncImpl::_Delete_this(bool deallocate)
+void ModsManagerStringBindFuncImpl::_Delete_this(bool _Deallocate)
 {
     MemoryManagerAllocator al = allocator;
     al.destroy(this);
-    if (deallocate)
+    if (_Deallocate)
         al.deallocate(this, 1);
 }
 }   // namespace ns_std_Func_impl_Delete_this_BSModsManager_3
@@ -6715,11 +6715,11 @@ struct ModsManagerStringResultOutBindFuncImpl
     MemoryManagerAllocator allocator;
 };
 
-void ModsManagerStringResultOutBindFuncImpl::_Delete_this(bool deallocate)
+void ModsManagerStringResultOutBindFuncImpl::_Delete_this(bool _Deallocate)
 {
     MemoryManagerAllocator al = allocator;
     al.destroy(this);
-    if (deallocate)
+    if (_Deallocate)
         al.deallocate(this, 1);
 }
 }   // namespace ns_std_Func_impl_Delete_this_Callable_obj_Bind_1_BSModsManager_4
@@ -6754,11 +6754,11 @@ void DestroyRange(void* unused, Elem* cur, Elem* end);
 
 
 // Destroys and frees element buffers across [cur, end) with stride 0x30.
-void DestroyRange(void* unused, Elem* cur, Elem* end)
+void DestroyRange(void* unused, Elem* _First, Elem* _Last)
 {
-    for (; cur != end; ++cur) {
-        if (cur) {
-            cur->Destroy();
+    for (; _First != _Last; ++_First) {
+        if (_First) {
+            _First->Destroy();
         }
     }
 }
@@ -6794,11 +6794,11 @@ void DestroyRange(void* unused, Elem* cur, Elem* end);
 
 
 // Destroys and frees element buffers across [cur, end) with stride 0x40.
-void DestroyRange(void* unused, Elem* cur, Elem* end)
+void DestroyRange(void* unused, Elem* _First, Elem* _Last)
 {
-    for (; cur != end; ++cur) {
-        if (cur) {
-            cur->Destroy();
+    for (; _First != _Last; ++_First) {
+        if (_First) {
+            _First->Destroy();
         }
     }
 }
@@ -6834,11 +6834,11 @@ void DestroyRange(void* unused, Elem* cur, Elem* end);
 
 
 // Destroys and frees element buffers across [cur, end) with stride 0x60.
-void DestroyRange(void* unused, Elem* cur, Elem* end)
+void DestroyRange(void* unused, Elem* _First, Elem* _Last)
 {
-    for (; cur != end; ++cur) {
-        if (cur) {
-            cur->Destroy();
+    for (; _First != _Last; ++_First) {
+        if (_First) {
+            _First->Destroy();
         }
     }
 }
@@ -6874,11 +6874,11 @@ void DestroyRange(void* unused, Elem* cur, Elem* end);
 
 
 // Destroys and frees element buffers across [cur, end) with stride 0xa0.
-void DestroyRange(void* unused, Elem* cur, Elem* end)
+void DestroyRange(void* unused, Elem* _First, Elem* _Last)
 {
-    for (; cur != end; ++cur) {
-        if (cur) {
-            cur->Destroy();
+    for (; _First != _Last; ++_First) {
+        if (_First) {
+            _First->Destroy();
         }
     }
 }
@@ -6895,9 +6895,9 @@ struct Object {
     void* unknown038;
 };
 
-void std_Func_impl_Do_call_Callable_obj_Bind_1_BSModsManager(Object* object, const uint32_t& value, void* const& source, void* context)
+void std_Func_impl_Do_call_Callable_obj_Bind_1_BSModsManager(Object* object, const uint32_t& _V0, void* const& _V1, void* _V2)
 {
-    object->unknown008(object->unknown038, value, source, context, object->unknown018, object->unknown010);
+    object->unknown008(object->unknown038, _V0, _V1, _V2, object->unknown018, object->unknown010);
 }
 }   // namespace ns_std_Func_impl_Do_call_Callable_obj_Bind_1_BSModsManager
 
@@ -6912,9 +6912,9 @@ struct Object {
     void* unknown038;
 };
 
-void std_Func_impl_Do_call_Callable_obj_Bind_1_BSModsManager_2(Object* object, const uint32_t& value, void* const& source, void* context)
+void std_Func_impl_Do_call_Callable_obj_Bind_1_BSModsManager_2(Object* object, const uint32_t& _V0, void* const& _V1, void* _V2)
 {
-    object->unknown008(object->unknown038, value, source, context, object->unknown018, object->unknown010);
+    object->unknown008(object->unknown038, _V0, _V1, _V2, object->unknown018, object->unknown010);
 }
 }   // namespace ns_std_Func_impl_Do_call_Callable_obj_Bind_1_BSModsManager_2
 
@@ -6929,9 +6929,9 @@ struct Object {
     void* unknown038;
 };
 
-void std_Func_impl_Do_call_Callable_obj_Bind_1_BSModsManager_3(Object* object, const uint32_t& value, void* const& source, void* context)
+void std_Func_impl_Do_call_Callable_obj_Bind_1_BSModsManager_3(Object* object, const uint32_t& _V0, void* const& _V1, void* _V2)
 {
-    object->unknown008(object->unknown038, value, source, context, object->unknown018, object->unknown010);
+    object->unknown008(object->unknown038, _V0, _V1, _V2, object->unknown018, object->unknown010);
 }
 }   // namespace ns_std_Func_impl_Do_call_Callable_obj_Bind_1_BSModsManager_3
 
@@ -6981,9 +6981,9 @@ struct Object {
     void* unknown038;
 };
 
-void std_Func_impl_Do_call_Callable_obj_Bind_1_BSModsManager_4(Object* object, const uint32_t& value, void* const& source, void* const& context)
+void std_Func_impl_Do_call_Callable_obj_Bind_1_BSModsManager_4(Object* object, const uint32_t& _V0, void* const& _V1, void* const& _V2)
 {
-    object->unknown008(object->unknown038, value, source, context, object->unknown018, object->unknown010);
+    object->unknown008(object->unknown038, _V0, _V1, _V2, object->unknown018, object->unknown010);
 }
 }   // namespace ns_std_Func_impl_Do_call_Callable_obj_Bind_1_BSModsManager_4
 
@@ -7520,20 +7520,20 @@ struct ByteBuffer
     size_t std_vector_char_bnet_impl_StdAllocator_char_Grow_to(size_t minimum) const;
 };
 
-size_t ByteBuffer::std_vector_char_bnet_impl_StdAllocator_char_Grow_to(size_t minimum) const
+size_t ByteBuffer::std_vector_char_bnet_impl_StdAllocator_char_Grow_to(size_t _Count) const
 {
     size_t capacity = static_cast<size_t>(limit - begin);
     const size_t extra = capacity / 2;
     capacity = size_t(-1) - extra < capacity ? 0 : capacity + extra;
-    if (capacity < minimum)
-        capacity = minimum;
+    if (capacity < _Count)
+        capacity = _Count;
     return capacity;
 }
 }   // namespace ns_std_vector_char_bnet_impl_StdAllocator_char_Grow_to
 
 // @f4 0x142598660
 namespace ns_std_vector_Grow_to_FixedString_64 {
-size_t std_vector_Grow_to_FixedString_64(const uint8_t* const* vec, size_t count)
+size_t std_vector_Grow_to_FixedString_64(const uint8_t* const* vec, size_t _Count)
 {
     size_t cap = static_cast<size_t>((vec[2] - vec[0]) / 96);
     const size_t maxSize = 0x2aaaaaaaaaaaaaaULL;
@@ -7542,8 +7542,8 @@ size_t std_vector_Grow_to_FixedString_64(const uint8_t* const* vec, size_t count
     } else {
         cap += cap / 2;
     }
-    if (cap < count) {
-        cap = count;
+    if (cap < _Count) {
+        cap = _Count;
     }
     return cap;
 }
@@ -7591,7 +7591,7 @@ struct Obj {
     unsigned __int64 m_start;
     unsigned __int64 m_end;
 };
-bool std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_Inside(Obj* self, unsigned __int64 v) { bool a = v < self->m_end; bool b = self->m_start <= v; return a && b; }
+bool std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_Inside(Obj* self, unsigned __int64 _Ptr) { bool a = _Ptr < self->m_end; bool b = self->m_start <= _Ptr; return a && b; }
 }   // namespace ns_std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_Inside
 
 // @f4 0x142598740
@@ -7610,9 +7610,9 @@ struct Object
 };
 
 // Wraps the value.
-Result Object::std_vector_char_bnet_impl_StdAllocator_char_Make_iter(void* value)
+Result Object::std_vector_char_bnet_impl_StdAllocator_char_Make_iter(void* _Where)
 {
-    return Result(value);
+    return Result(_Where);
 }
 }   // namespace ns_std_vector_char_bnet_impl_StdAllocator_char_Make_iter
 
@@ -7630,10 +7630,10 @@ struct HandleFactory
 };
 
 // Wraps the given pointer in a handle.
-Handle HandleFactory::std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_Make_iter(void* value)
+Handle HandleFactory::std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_Make_iter(void* _Where)
 {
     Handle handle;
-    handle.value = value;
+    handle.value = _Where;
     return handle;
 }
 }   // namespace ns_std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_Make_iter
@@ -7660,17 +7660,17 @@ struct Object
 };
 extern void* std_Func_impl_vftable_Callable_obj_Bind_1_4[];
 
-Object* std_Func_impl_Move_Callable_obj_Bind_1_BSModsManager(Object* apThis, void* apWhere)
+Object* std_Func_impl_Move_Callable_obj_Bind_1_BSModsManager(Object* apThis, void* _Where)
 {
-	if (!apWhere)
+	if (!_Where)
 	{
 		if (MemoryManager_Instance_uiinitFence != 2)
 			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		apWhere = MemoryManager_Instance_cbuffer.Allocate(0x48, 0, false);
-		if (!apWhere)
+		_Where = MemoryManager_Instance_cbuffer.Allocate(0x48, 0, false);
+		if (!_Where)
 			std::_Xbad_alloc();
 	}
-	Object* pObject = static_cast<Object*>(apWhere);
+	Object* pObject = static_cast<Object*>(_Where);
 	pObject->pVtable = std_Func_impl_vftable_Callable_obj_Bind_1_4;
 	pObject->u8 = apThis->u8;
 	pObject->u10 = apThis->u10;
@@ -7706,25 +7706,25 @@ struct BoundCallable
 };
 
 // Moves the wrapped callable into a heap storage block, allocating one when needed.
-void* std_Func_impl_Move_Callable_obj_Bind_1_BSModsManager_2(BoundCallable* self, BoundCallable* where)
+void* std_Func_impl_Move_Callable_obj_Bind_1_BSModsManager_2(BoundCallable* self, BoundCallable* _Where)
 {
-    if (where == nullptr)
+    if (_Where == nullptr)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        where = (BoundCallable*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x48, 0, false);
-        if (where == nullptr)
+        _Where = (BoundCallable*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x48, 0, false);
+        if (_Where == nullptr)
         {
             std::_Xbad_alloc();
             __debugbreak();
         }
     }
-    where->vftable = std_Func_impl_vftable_Callable_obj_Bind_1_3;
-    where->memberFunction = self->memberFunction;
-    where->firstBoundArg = self->firstBoundArg;
-    where->secondBoundArg = self->secondBoundArg;
-    where->thirdBoundArg = self->thirdBoundArg;
-    return where;
+    _Where->vftable = std_Func_impl_vftable_Callable_obj_Bind_1_3;
+    _Where->memberFunction = self->memberFunction;
+    _Where->firstBoundArg = self->firstBoundArg;
+    _Where->secondBoundArg = self->secondBoundArg;
+    _Where->thirdBoundArg = self->thirdBoundArg;
+    return _Where;
 }
 }   // namespace ns_std_Func_impl_Move_Callable_obj_Bind_1_BSModsManager_2
 
@@ -7750,17 +7750,17 @@ struct Object
 };
 extern void* std_Func_impl_vftable_Callable_obj_Bind_1_2[];
 
-Object* std_Func_impl_Move_Callable_obj_Bind_1_BSModsManager_3(Object* apThis, void* apWhere)
+Object* std_Func_impl_Move_Callable_obj_Bind_1_BSModsManager_3(Object* apThis, void* _Where)
 {
-	if (!apWhere)
+	if (!_Where)
 	{
 		if (MemoryManager_Instance_uiinitFence != 2)
 			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		apWhere = MemoryManager_Instance_cbuffer.Allocate(0x48, 0, false);
-		if (!apWhere)
+		_Where = MemoryManager_Instance_cbuffer.Allocate(0x48, 0, false);
+		if (!_Where)
 			std::_Xbad_alloc();
 	}
-	Object* pObject = static_cast<Object*>(apWhere);
+	Object* pObject = static_cast<Object*>(_Where);
 	pObject->pVtable = std_Func_impl_vftable_Callable_obj_Bind_1_2;
 	pObject->u8 = apThis->u8;
 	pObject->u10 = apThis->u10;
@@ -7791,17 +7791,17 @@ struct Object
 };
 extern void* std_Func_impl_vftable_Pmf_wrap_BSModsManager[];
 
-Object* std_Func_impl_Move_Pmf_wrap_BSModsManager(Object* apThis, void* apWhere)
+Object* std_Func_impl_Move_Pmf_wrap_BSModsManager(Object* apThis, void* _Where)
 {
-	if (!apWhere)
+	if (!_Where)
 	{
 		if (MemoryManager_Instance_uiinitFence != 2)
 			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		apWhere = MemoryManager_Instance_cbuffer.Allocate(0x38, 0, false);
-		if (!apWhere)
+		_Where = MemoryManager_Instance_cbuffer.Allocate(0x38, 0, false);
+		if (!_Where)
 			std::_Xbad_alloc();
 	}
-	Object* pObject = static_cast<Object*>(apWhere);
+	Object* pObject = static_cast<Object*>(_Where);
 	pObject->pVtable = std_Func_impl_vftable_Pmf_wrap_BSModsManager;
 	pObject->u8 = apThis->u8;
 	pObject->u10 = apThis->u10;
@@ -7831,17 +7831,17 @@ struct Object
 };
 extern void* std_Func_impl_vftable_BSModsManager_3[];
 
-Object* std_Func_impl_Move_BSModsManager_3(Object* apThis, void* apWhere)
+Object* std_Func_impl_Move_BSModsManager_3(Object* apThis, void* _Where)
 {
-	if (!apWhere)
+	if (!_Where)
 	{
 		if (MemoryManager_Instance_uiinitFence != 2)
 			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		apWhere = MemoryManager_Instance_cbuffer.Allocate(0x40, 0, false);
-		if (!apWhere)
+		_Where = MemoryManager_Instance_cbuffer.Allocate(0x40, 0, false);
+		if (!_Where)
 			std::_Xbad_alloc();
 	}
-	Object* pObject = static_cast<Object*>(apWhere);
+	Object* pObject = static_cast<Object*>(_Where);
 	pObject->pVtable = std_Func_impl_vftable_BSModsManager_3;
 	pObject->u8 = apThis->u8;
 	pObject->u10 = apThis->u10;
@@ -7872,17 +7872,17 @@ struct Object
 };
 extern void* std_Func_impl_vftable_Callable_obj_Bind_1[];
 
-Object* std_Func_impl_Move_Callable_obj_Bind_1_BSModsManager_4(Object* apThis, void* apWhere)
+Object* std_Func_impl_Move_Callable_obj_Bind_1_BSModsManager_4(Object* apThis, void* _Where)
 {
-	if (!apWhere)
+	if (!_Where)
 	{
 		if (MemoryManager_Instance_uiinitFence != 2)
 			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		apWhere = MemoryManager_Instance_cbuffer.Allocate(0x48, 0, false);
-		if (!apWhere)
+		_Where = MemoryManager_Instance_cbuffer.Allocate(0x48, 0, false);
+		if (!_Where)
 			std::_Xbad_alloc();
 	}
-	Object* pObject = static_cast<Object*>(apWhere);
+	Object* pObject = static_cast<Object*>(_Where);
 	pObject->pVtable = std_Func_impl_vftable_Callable_obj_Bind_1;
 	pObject->u8 = apThis->u8;
 	pObject->u10 = apThis->u10;
@@ -8144,12 +8144,12 @@ struct char_bnet_impl_StdAllocator_char_Vector {
 };
 
 // Makes room for count more elements, growing the block exponentially.  src: modding community (Buffout 4 PDB)
-void char_bnet_impl_StdAllocator_char_Vector::_Reserve(size_t count)
+void char_bnet_impl_StdAllocator_char_Vector::_Reserve(size_t _Count)
 {
-    if (_Unused_capacity() < count) {
-        if (max_size() - size() < count)
+    if (_Unused_capacity() < _Count) {
+        if (max_size() - size() < _Count)
             std::_Xlength_error("vector<T> too long");
-        std_vector_char_bnet_impl_StdAllocator_char_Reallocate_BSModsManager(_Grow_to(size() + count));
+        std_vector_char_bnet_impl_StdAllocator_char_Reallocate_BSModsManager(_Grow_to(size() + _Count));
     }
 }
 }   // namespace ns_std_vector_char_bnet_impl_StdAllocator_char_Reserve_BSModsManager
@@ -8180,12 +8180,12 @@ struct bnet_impl_FixedString_64_1_1_bnet_impl_StdAllocator_char_bnet_impl_StdAll
 };
 
 // Makes room for count more elements, growing the block exponentially.  src: modding community (Buffout 4 PDB)
-void bnet_impl_FixedString_64_1_1_bnet_impl_StdAllocator_char_bnet_impl_StdAllocator_bnet_impl_FixedString_64_1_1_bnet_impl_StdAllocator_char_Vector::_Reserve(size_t count)
+void bnet_impl_FixedString_64_1_1_bnet_impl_StdAllocator_char_bnet_impl_StdAllocator_bnet_impl_FixedString_64_1_1_bnet_impl_StdAllocator_char_Vector::_Reserve(size_t _Count)
 {
-    if (_Unused_capacity() < count) {
-        if (max_size() - size() < count)
+    if (_Unused_capacity() < _Count) {
+        if (max_size() - size() < _Count)
             std::_Xlength_error("vector<T> too long");
-        std_vector_Reallocate_FixedString_64(std_vector_Grow_to_FixedString_64(size() + count));
+        std_vector_Reallocate_FixedString_64(std_vector_Grow_to_FixedString_64(size() + _Count));
     }
 }
 }   // namespace ns_std_vector_Reserve_FixedString_64
@@ -8204,12 +8204,12 @@ struct VectorBuffer {
 
 // Ensures vector buffer has space for at least count additional elements.
 // src: reasoned name
-void VectorBuffer::ReserveCapacity(uint64_t count) {
-    if ((uint64_t)(end - last) < count) {
-        if (0x3fffffffffffffffULL - (uint64_t)(last - first) < count) {
+void VectorBuffer::ReserveCapacity(uint64_t _Count) {
+    if ((uint64_t)(end - last) < _Count) {
+        if (0x3fffffffffffffffULL - (uint64_t)(last - first) < _Count) {
             std::_Xlength_error("vector<T> too long");
         }
-        uint64_t needed = (uint64_t)(last - first) + count;
+        uint64_t needed = (uint64_t)(last - first) + _Count;
         uint64_t cap = (uint64_t)(end - first);
         if (0x3fffffffffffffffULL - (cap >> 1) < cap) {
             cap = 0;
@@ -8236,23 +8236,23 @@ struct Node {
     uint64_t u10;
     Node* child;
 };
-void std_Func_class_Resetm_BSStringT(Node* dst, Node* src) {
-    Node* c = src->child;
+void std_Func_class_Resetm_BSStringT(Node* dst, Node* _Right) {
+    Node* c = _Right->child;
     if (!c) {
         dst->child = 0;
         return;
     }
-    if (c == src) {
+    if (c == _Right) {
         dst->child = c->Clone(dst);
-        Node* sc = src->child;
+        Node* sc = _Right->child;
         if (sc) {
-            sc->Destroy(sc != src);
-            src->child = 0;
+            sc->Destroy(sc != _Right);
+            _Right->child = 0;
         }
         return;
     }
     dst->child = c;
-    src->child = 0;
+    _Right->child = 0;
 }
 }   // namespace ns_std_Func_class_Resetm_BSStringT
 
@@ -8268,23 +8268,23 @@ struct Node {
     uint64_t u10;
     Node* child;
 };
-void std_Func_class_Resetm_BSTArray_BSUserContent(Node* dst, Node* src) {
-    Node* c = src->child;
+void std_Func_class_Resetm_BSTArray_BSUserContent(Node* dst, Node* _Right) {
+    Node* c = _Right->child;
     if (!c) {
         dst->child = 0;
         return;
     }
-    if (c == src) {
+    if (c == _Right) {
         dst->child = c->Clone(dst);
-        Node* sc = src->child;
+        Node* sc = _Right->child;
         if (sc) {
-            sc->Destroy(sc != src);
-            src->child = 0;
+            sc->Destroy(sc != _Right);
+            _Right->child = 0;
         }
         return;
     }
     dst->child = c;
-    src->child = 0;
+    _Right->child = 0;
 }
 }   // namespace ns_std_Func_class_Resetm_BSTArray_BSUserContent
 
@@ -8300,23 +8300,23 @@ struct Node {
     uint64_t u10;
     Node* child;
 };
-void std_Func_class_Resetm_BSPlatform_BSUserContent(Node* dst, Node* src) {
-    Node* c = src->child;
+void std_Func_class_Resetm_BSPlatform_BSUserContent(Node* dst, Node* _Right) {
+    Node* c = _Right->child;
     if (!c) {
         dst->child = 0;
         return;
     }
-    if (c == src) {
+    if (c == _Right) {
         dst->child = c->Clone(dst);
-        Node* sc = src->child;
+        Node* sc = _Right->child;
         if (sc) {
-            sc->Destroy(sc != src);
-            src->child = 0;
+            sc->Destroy(sc != _Right);
+            _Right->child = 0;
         }
         return;
     }
     dst->child = c;
-    src->child = 0;
+    _Right->child = 0;
 }
 }   // namespace ns_std_Func_class_Resetm_BSPlatform_BSUserContent
 
@@ -8332,23 +8332,23 @@ struct Node {
     uint64_t u10;
     Node* child;
 };
-void std_Func_class_Resetm_BSPlatform_char(Node* dst, Node* src) {
-    Node* c = src->child;
+void std_Func_class_Resetm_BSPlatform_char(Node* dst, Node* _Right) {
+    Node* c = _Right->child;
     if (!c) {
         dst->child = 0;
         return;
     }
-    if (c == src) {
+    if (c == _Right) {
         dst->child = c->Clone(dst);
-        Node* sc = src->child;
+        Node* sc = _Right->child;
         if (sc) {
-            sc->Destroy(sc != src);
-            src->child = 0;
+            sc->Destroy(sc != _Right);
+            _Right->child = 0;
         }
         return;
     }
     dst->child = c;
-    src->child = 0;
+    _Right->child = 0;
 }
 }   // namespace ns_std_Func_class_Resetm_BSPlatform_char
 
@@ -8364,23 +8364,23 @@ struct Node {
     uint64_t u10;
     Node* child;
 };
-void std_Func_class_Resetm_BSPlatform_BNetResult(Node* dst, Node* src) {
-    Node* c = src->child;
+void std_Func_class_Resetm_BSPlatform_BNetResult(Node* dst, Node* _Right) {
+    Node* c = _Right->child;
     if (!c) {
         dst->child = 0;
         return;
     }
-    if (c == src) {
+    if (c == _Right) {
         dst->child = c->Clone(dst);
-        Node* sc = src->child;
+        Node* sc = _Right->child;
         if (sc) {
-            sc->Destroy(sc != src);
-            src->child = 0;
+            sc->Destroy(sc != _Right);
+            _Right->child = 0;
         }
         return;
     }
     dst->child = c;
-    src->child = 0;
+    _Right->child = 0;
 }
 }   // namespace ns_std_Func_class_Resetm_BSPlatform_BNetResult
 
@@ -8681,12 +8681,12 @@ struct Allocator {
     Item* std_allocator_allocate_Func_impl_Callable_obj_Bind_BSModsManager(size_t a_count);
 };
 
-Item* Allocator::std_allocator_allocate_Func_impl_Callable_obj_Bind_BSModsManager(size_t a_count)
+Item* Allocator::std_allocator_allocate_Func_impl_Callable_obj_Bind_BSModsManager(size_t _Count)
 {
     void* block = 0;
-    if (a_count == 0) {
-    } else if (static_cast<size_t>(-1) / sizeof(Item) < a_count ||
-               (block = HeapAllocate(a_count * sizeof(Item))) == 0) {
+    if (_Count == 0) {
+    } else if (static_cast<size_t>(-1) / sizeof(Item) < _Count ||
+               (block = HeapAllocate(_Count * sizeof(Item))) == 0) {
         std::_Xbad_alloc();
     }
     return static_cast<Item*>(block);
@@ -8713,13 +8713,13 @@ inline void* Allocate(size_t bytes)
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, bytes, 0, false);
 }
 
-AllocatedEntry* std_allocator_allocate_Func_impl_Callable_obj_Bind_BSModsManager_2(Allocator*, size_t count)
+AllocatedEntry* std_allocator_allocate_Func_impl_Callable_obj_Bind_BSModsManager_2(Allocator*, size_t _Count)
 {
     AllocatedEntry* entries = 0;
-    if (count)
+    if (_Count)
     {
-        if (count > SIZE_MAX / sizeof(AllocatedEntry) ||
-            !(entries = static_cast<AllocatedEntry*>(Allocate(count * sizeof(AllocatedEntry)))))
+        if (_Count > SIZE_MAX / sizeof(AllocatedEntry) ||
+            !(entries = static_cast<AllocatedEntry*>(Allocate(_Count * sizeof(AllocatedEntry)))))
         {
             std::_Xbad_alloc();
         }
@@ -8764,12 +8764,12 @@ struct Allocator {
     Item* std_allocator_allocate_Func_impl_Callable_obj_Bind_BSModsManager_3(size_t a_count);
 };
 
-Item* Allocator::std_allocator_allocate_Func_impl_Callable_obj_Bind_BSModsManager_3(size_t a_count)
+Item* Allocator::std_allocator_allocate_Func_impl_Callable_obj_Bind_BSModsManager_3(size_t _Count)
 {
     void* block = 0;
-    if (a_count == 0) {
-    } else if (static_cast<size_t>(-1) / sizeof(Item) < a_count ||
-               (block = HeapAllocate(a_count * sizeof(Item))) == 0) {
+    if (_Count == 0) {
+    } else if (static_cast<size_t>(-1) / sizeof(Item) < _Count ||
+               (block = HeapAllocate(_Count * sizeof(Item))) == 0) {
         std::_Xbad_alloc();
     }
     return static_cast<Item*>(block);
@@ -8810,12 +8810,12 @@ struct Allocator {
     Item* std_allocator_allocate_Bind_BSModsManager(size_t a_count);
 };
 
-Item* Allocator::std_allocator_allocate_Bind_BSModsManager(size_t a_count)
+Item* Allocator::std_allocator_allocate_Bind_BSModsManager(size_t _Count)
 {
     void* block = 0;
-    if (a_count == 0) {
-    } else if (static_cast<size_t>(-1) / sizeof(Item) < a_count ||
-               (block = HeapAllocate(a_count * sizeof(Item))) == 0) {
+    if (_Count == 0) {
+    } else if (static_cast<size_t>(-1) / sizeof(Item) < _Count ||
+               (block = HeapAllocate(_Count * sizeof(Item))) == 0) {
         std::_Xbad_alloc();
     }
     return static_cast<Item*>(block);
@@ -8857,12 +8857,12 @@ struct Allocator {
     Item* std_allocator_allocate_BSModsManager_3(size_t a_count);
 };
 
-Item* Allocator::std_allocator_allocate_BSModsManager_3(size_t a_count)
+Item* Allocator::std_allocator_allocate_BSModsManager_3(size_t _Count)
 {
     void* block = 0;
-    if (a_count == 0) {
-    } else if (static_cast<size_t>(-1) / sizeof(Item) < a_count ||
-               (block = HeapAllocate(a_count * sizeof(Item))) == 0) {
+    if (_Count == 0) {
+    } else if (static_cast<size_t>(-1) / sizeof(Item) < _Count ||
+               (block = HeapAllocate(_Count * sizeof(Item))) == 0) {
         std::_Xbad_alloc();
     }
     return static_cast<Item*>(block);
@@ -8905,12 +8905,12 @@ struct Allocator {
     Item* std_allocator_allocate_Func_impl_Callable_obj_Bind_BSModsManager_4(size_t a_count);
 };
 
-Item* Allocator::std_allocator_allocate_Func_impl_Callable_obj_Bind_BSModsManager_4(size_t a_count)
+Item* Allocator::std_allocator_allocate_Func_impl_Callable_obj_Bind_BSModsManager_4(size_t _Count)
 {
     void* block = 0;
-    if (a_count == 0) {
-    } else if (static_cast<size_t>(-1) / sizeof(Item) < a_count ||
-               (block = HeapAllocate(a_count * sizeof(Item))) == 0) {
+    if (_Count == 0) {
+    } else if (static_cast<size_t>(-1) / sizeof(Item) < _Count ||
+               (block = HeapAllocate(_Count * sizeof(Item))) == 0) {
         std::_Xbad_alloc();
     }
     return static_cast<Item*>(block);
@@ -9248,9 +9248,9 @@ struct FixedString64 {
 	FixedString64(FixedString64 &other) { bnet_impl_detail_FixedString_ctor_char_64(this, &other); }
 };
 
-void bnet_impl_StdAllocator_construct_FixedString_64(void *allocator, FixedString64 *ptr, FixedString64 *value)
+void bnet_impl_StdAllocator_construct_FixedString_64(void *allocator, FixedString64 *ptr, FixedString64 *other)
 {
-	::new (ptr) FixedString64(*value);
+	::new (ptr) FixedString64(*other);
 }
 }   // namespace ns_bnet_impl_StdAllocator_construct_FixedString_64
 
@@ -9264,12 +9264,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void std_allocator_deallocate_Func_impl_Callable_obj_Bind_BSModsManager(void*, void* block)
+void std_allocator_deallocate_Func_impl_Callable_obj_Bind_BSModsManager(void*, void* _Ptr)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, _Ptr, false);
 }
 }   // namespace ns_std_allocator_deallocate_Func_impl_Callable_obj_Bind_BSModsManager
 
@@ -9283,12 +9283,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void std_allocator_deallocate_Func_impl_Callable_obj_Bind_BSModsManager_2(void*, void* block)
+void std_allocator_deallocate_Func_impl_Callable_obj_Bind_BSModsManager_2(void*, void* _Ptr)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, _Ptr, false);
 }
 }   // namespace ns_std_allocator_deallocate_Func_impl_Callable_obj_Bind_BSModsManager_2
 
@@ -9302,12 +9302,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void std_allocator_deallocate_Func_impl_Callable_obj_Bind_BSModsManager_3(void*, void* block)
+void std_allocator_deallocate_Func_impl_Callable_obj_Bind_BSModsManager_3(void*, void* _Ptr)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, _Ptr, false);
 }
 }   // namespace ns_std_allocator_deallocate_Func_impl_Callable_obj_Bind_BSModsManager_3
 
@@ -9321,12 +9321,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void std_allocator_deallocate_Bind_BSModsManager(void*, void* block)
+void std_allocator_deallocate_Bind_BSModsManager(void*, void* _Ptr)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, _Ptr, false);
 }
 }   // namespace ns_std_allocator_deallocate_Bind_BSModsManager
 
@@ -9340,12 +9340,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void std_allocator_deallocate_BSModsManager_3(void*, void* block)
+void std_allocator_deallocate_BSModsManager_3(void*, void* _Ptr)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, _Ptr, false);
 }
 }   // namespace ns_std_allocator_deallocate_BSModsManager_3
 
@@ -9359,12 +9359,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void std_allocator_deallocate_Func_impl_Callable_obj_Bind_BSModsManager_4(void*, void* block)
+void std_allocator_deallocate_Func_impl_Callable_obj_Bind_BSModsManager_4(void*, void* _Ptr)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, _Ptr, false);
 }
 }   // namespace ns_std_allocator_deallocate_Func_impl_Callable_obj_Bind_BSModsManager_4
 
@@ -9385,14 +9385,14 @@ struct PointerVector : std::_Container_base0 {
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* block);
 
 // src: reasoned name (releases a vector's storage and resets it to empty)
-void bnet_impl_StdAllocator_destroy_FixedString_10(void* owner, PointerVector* vector) {
-    if (vector) {
-        if (vector->first) {
-            vector->_Orphan_all();
-            bnet_impl_detail_ToValue_ctor_helper(vector->first);
-            vector->first = 0;
-            vector->last = 0;
-            vector->end = 0;
+void bnet_impl_StdAllocator_destroy_FixedString_10(void* owner, PointerVector* ptr) {
+    if (ptr) {
+        if (ptr->first) {
+            ptr->_Orphan_all();
+            bnet_impl_detail_ToValue_ctor_helper(ptr->first);
+            ptr->first = 0;
+            ptr->last = 0;
+            ptr->end = 0;
         }
     }
 }
@@ -9415,14 +9415,14 @@ struct PointerVector : std::_Container_base0 {
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* block);
 
 // src: reasoned name (releases a vector's storage and resets it to empty)
-void bnet_impl_StdAllocator_destroy_FixedString_32(void* owner, PointerVector* vector) {
-    if (vector) {
-        if (vector->first) {
-            vector->_Orphan_all();
-            bnet_impl_detail_ToValue_ctor_helper(vector->first);
-            vector->first = 0;
-            vector->last = 0;
-            vector->end = 0;
+void bnet_impl_StdAllocator_destroy_FixedString_32(void* owner, PointerVector* ptr) {
+    if (ptr) {
+        if (ptr->first) {
+            ptr->_Orphan_all();
+            bnet_impl_detail_ToValue_ctor_helper(ptr->first);
+            ptr->first = 0;
+            ptr->last = 0;
+            ptr->end = 0;
         }
     }
 }
@@ -9445,14 +9445,14 @@ struct PointerVector : std::_Container_base0 {
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* block);
 
 // src: reasoned name (releases a vector's storage and resets it to empty)
-void bnet_impl_StdAllocator_destroy_FixedString_64(void* owner, PointerVector* vector) {
-    if (vector) {
-        if (vector->first) {
-            vector->_Orphan_all();
-            bnet_impl_detail_ToValue_ctor_helper(vector->first);
-            vector->first = 0;
-            vector->last = 0;
-            vector->end = 0;
+void bnet_impl_StdAllocator_destroy_FixedString_64(void* owner, PointerVector* ptr) {
+    if (ptr) {
+        if (ptr->first) {
+            ptr->_Orphan_all();
+            bnet_impl_detail_ToValue_ctor_helper(ptr->first);
+            ptr->first = 0;
+            ptr->last = 0;
+            ptr->end = 0;
         }
     }
 }
@@ -9475,14 +9475,14 @@ struct PointerVector : std::_Container_base0 {
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* block);
 
 // src: reasoned name (releases a vector's storage and resets it to empty)
-void bnet_impl_StdAllocator_destroy_FixedString_128(void* owner, PointerVector* vector) {
-    if (vector) {
-        if (vector->first) {
-            vector->_Orphan_all();
-            bnet_impl_detail_ToValue_ctor_helper(vector->first);
-            vector->first = 0;
-            vector->last = 0;
-            vector->end = 0;
+void bnet_impl_StdAllocator_destroy_FixedString_128(void* owner, PointerVector* ptr) {
+    if (ptr) {
+        if (ptr->first) {
+            ptr->_Orphan_all();
+            bnet_impl_detail_ToValue_ctor_helper(ptr->first);
+            ptr->first = 0;
+            ptr->last = 0;
+            ptr->end = 0;
         }
     }
 }
@@ -9510,10 +9510,10 @@ struct ByteVec : std::_Container_base0 {
 // ByteVectorErase -- src: reasoned name; this is the release-mode
 // std::vector<char>::erase(first, last) body: erase everything, else copy the
 // tail down over the hole, and hand the returned iterator back through ret.
-Iter* ByteVectorErase(ByteVec* v, Iter* ret, Iter first, Iter last)
+Iter* ByteVectorErase(ByteVec* v, Iter* ret, Iter _First_arg, Iter _Last_arg)
 {
-    char* f = first.p;
-    char* l = last.p;
+    char* f = _First_arg.p;
+    char* l = _Last_arg.p;
     if (f == v->first && l == v->last) {
         v->_Orphan_all();
         v->last = v->first;
@@ -9522,7 +9522,7 @@ Iter* ByteVectorErase(ByteVec* v, Iter* ret, Iter first, Iter last)
         memmove(f, l, count);
         v->last = f + count;
     }
-    ret->p = first.p;
+    ret->p = _First_arg.p;
     return ret;
 }
 }   // namespace ns_std_vector_char_bnet_impl_StdAllocator_char_erase
@@ -9594,25 +9594,25 @@ struct Container {
     uint32_t inlineData[10];
 };
 
-extern "C" void bnet_impl_FixedVector_push_back_Platform_10(Container* self, void* value)
+extern "C" void bnet_impl_FixedVector_push_back_Platform_10(Container* self, void* val)
 {
     uint64_t* end = self->end;
     if (self->begin == end) {
         uint64_t newCount = self->count + 1;
         if (newCount > 10) {
             bnet_impl_FixedVector_CopyStaticToDynamic_Platform_10(self, newCount);
-            std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_push_back_BSModsManager(self, value);
+            std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_push_back_BSModsManager(self, val);
             self->count = ((uint8_t*)self->end - (uint8_t*)self->begin) >> 2;
             return;
         }
         uint32_t* slot = (uint32_t*)((uint8_t*)self + 0x1c + newCount * 4);
         if (slot != nullptr) {
-            *slot = *(uint32_t*)value;
+            *slot = *(uint32_t*)val;
         }
         ++self->count;
         return;
     }
-    std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_push_back_BSModsManager(self, value);
+    std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_push_back_BSModsManager(self, val);
     self->count = ((uint8_t*)self->end - (uint8_t*)self->begin) >> 2;
 }
 }   // namespace ns_bnet_impl_FixedVector_push_back_Platform_10_1_BSModsManager
@@ -9746,11 +9746,11 @@ struct UIntVector {
 void std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_Reserve(UIntVector* vector, size_t count);
 
 // src: VC11 <vector> - std::vector<uint32_t>::push_back (handles a value that lives inside the vector).
-void UIntVector::std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_push_back_BSModsManager(const uint32_t& value)
+void UIntVector::std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_push_back_BSModsManager(const uint32_t& _Val)
 {
-    if (&value < last && first <= &value)
+    if (&_Val < last && first <= &_Val)
     {
-        size_t index = &value - first;
+        size_t index = &_Val - first;
         if (last == end)
         {
             std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_Reserve(this, 1);
@@ -9764,7 +9764,7 @@ void UIntVector::std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_p
         {
             std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_Reserve(this, 1);
         }
-        new (last) uint32_t(value);
+        new (last) uint32_t(_Val);
         ++last;
     }
 }
@@ -9784,11 +9784,11 @@ struct UIntVector {
 void std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_Reserve(UIntVector* vector, size_t count);
 
 // src: VC11 <vector> - std::vector<uint32_t>::push_back (handles a value that lives inside the vector).
-void UIntVector::std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_push_back_BSModsManager_2(const uint32_t& value)
+void UIntVector::std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_push_back_BSModsManager_2(const uint32_t& _Val)
 {
-    if (&value < last && first <= &value)
+    if (&_Val < last && first <= &_Val)
     {
-        size_t index = &value - first;
+        size_t index = &_Val - first;
         if (last == end)
         {
             std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_Reserve(this, 1);
@@ -9802,7 +9802,7 @@ void UIntVector::std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_p
         {
             std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_Reserve(this, 1);
         }
-        new (last) uint32_t(value);
+        new (last) uint32_t(_Val);
         ++last;
     }
 }
@@ -9828,12 +9828,12 @@ struct Vec {
 
 
 // Reserves capacity for at least n elements if below current capacity.
-void Vec::Reserve(size_t n) {
-    if (static_cast<size_t>(end - first) < n) {
-        if (n > 0x2aaaaaaaaaaaaaaull) {
+void Vec::Reserve(size_t _Count) {
+    if (static_cast<size_t>(end - first) < _Count) {
+        if (_Count > 0x2aaaaaaaaaaaaaaull) {
             std::_Xlength_error("vector<T> too long");
         }
-        std_vector_Reallocate_FixedString_64(this, n);
+        std_vector_Reallocate_FixedString_64(this, _Count);
     }
 }
 }   // namespace ns_std_vector_reserve_FixedString_64
@@ -10127,15 +10127,15 @@ struct Cls {
     void* ptr;
 };
 
-extern "C" void std_unique_ptr_unsigned_char_0_std_default_delete_unsigned_char_0_reset(Cls* self, void* value)
+extern "C" void std_unique_ptr_unsigned_char_0_std_default_delete_unsigned_char_0_reset(Cls* self, void* _Ptr)
 {
     void* old = self->ptr;
-    if (value != old) {
+    if (_Ptr != old) {
         if (MemoryManager_Instance_uiinitFence != 2U) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, old, false);
-        self->ptr = value;
+        self->ptr = _Ptr;
     }
 }
 }   // namespace ns_std_unique_ptr_unsigned_char_0_std_default_delete_unsigned_char_0_reset

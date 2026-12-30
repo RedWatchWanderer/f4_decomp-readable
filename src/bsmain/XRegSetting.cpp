@@ -64,9 +64,9 @@ struct RegSettingCollection
 uint32_t Setting_DataSize(Setting* value);
 uint32_t Setting_DataType(const char* name);
 
-bool RegSettingCollection_WriteSetting(RegSettingCollection* keyObj, Setting& value)
+bool RegSettingCollection_WriteSetting(RegSettingCollection* keyObj, Setting& arSetting)
 {
-    const char* name = value.pKey;
+    const char* name = arSetting.pKey;
     bool succeeded = false;
 
     if (name != 0)
@@ -77,16 +77,16 @@ bool RegSettingCollection_WriteSetting(RegSettingCollection* keyObj, Setting& va
 
         if (keyObj->key != 0)
         {
-            uint32_t dataSize = Setting_DataSize(&value);
+            uint32_t dataSize = Setting_DataSize(&arSetting);
             uint32_t type = Setting_DataType(name);
             if (type == 1)
             {
-                char buffer[64];
-                strcpy_s(buffer, sizeof(buffer), name);
-                buffer[0] = 's';
-                name = buffer;
+                char ptempKey[64];
+                strcpy_s(ptempKey, sizeof(ptempKey), name);
+                ptempKey[0] = 's';
+                name = ptempKey;
             }
-            succeeded = RegSetValueExA(keyObj->key, name, 0, type, (const BYTE*)&value.uValue, dataSize) == ERROR_SUCCESS;
+            succeeded = RegSetValueExA(keyObj->key, name, 0, type, (const BYTE*)&arSetting.uValue, dataSize) == ERROR_SUCCESS;
         }
 
         if (needsOpen)

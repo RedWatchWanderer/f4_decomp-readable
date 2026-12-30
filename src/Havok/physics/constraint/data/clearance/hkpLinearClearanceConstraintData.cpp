@@ -377,8 +377,8 @@ void hkpLinearClearanceConstraintData::setInBodySpace(Type type, hkVector4f cons
 	transformB.getColumn(1).normalize3();
 	transformB.getColumn(2).setCross(transformB.getColumn(0), transformB.getColumn(1));
 
-	const hkInt8 axisIndex[3] = { 3, 2, 0 };
-	m_atoms.m_linLimitPad = axisIndex[type];
+	const hkInt8 ConstraintAxes[3] = { 3, 2, 0 };
+	m_atoms.m_linLimitPad = ConstraintAxes[type];
 }
 }   // namespace ns_hkpLinearClearanceConstraintData_setInBodySpace
 #pragma pop_macro("hkSse_floatHalf")

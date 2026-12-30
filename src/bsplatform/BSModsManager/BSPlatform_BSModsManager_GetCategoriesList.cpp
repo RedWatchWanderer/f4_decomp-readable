@@ -94,17 +94,17 @@ public:
 
 // Retrieves mod categories from cache if enabled, otherwise dispatches GetCategoriesListAsync and flushes.
 // src: PC_PDB_2019 0x1425820c0
-BNetResult BSModsManager::GetCategoriesList(BSTArray<BSStringT<char, -1, DynamicMemoryManagementPol>, BSTArrayHeapAllocator>& arOut, bool bUseCache) {
-    BNetResult eRes = static_cast<BNetResult>(4);
-    arOut.Clear();
+BNetResult BSModsManager::GetCategoriesList(BSTArray<BSStringT<char, -1, DynamicMemoryManagementPol>, BSTArrayHeapAllocator>& arCategories, bool abUseCacheIfAvailable) {
+    BNetResult eresult = static_cast<BNetResult>(4);
+    arCategories.Clear();
     BNetResult ret = kBNetResult_OK;
     if (IsReady()) {
-        if (cachedCategories.size != 0 && bUseCache) {
-            BSTArray_CopyTo_BSStringT(&cachedCategories, &arOut);
+        if (cachedCategories.size != 0 && abUseCacheIfAvailable) {
+            BSTArray_CopyTo_BSStringT(&cachedCategories, &arCategories);
         } else {
-            uint64_t reqId = GetCategoriesListAsync(std::bind(&BSModsManager::GetCategoriesListSyncCallback, this, std::placeholders::_1, std::placeholders::_2, std::placeholders::_3, &eRes, &arOut));
+            uint64_t reqId = GetCategoriesListAsync(std::bind(&BSModsManager::GetCategoriesListSyncCallback, this, std::placeholders::_1, std::placeholders::_2, std::placeholders::_3, &eresult, &arCategories));
             pPlatform->FlushRequest(reqId);
-            ret = eRes;
+            ret = eresult;
         }
     } else {
         ret = static_cast<BNetResult>(6);

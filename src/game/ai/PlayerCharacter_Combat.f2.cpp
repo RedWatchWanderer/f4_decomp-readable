@@ -746,7 +746,7 @@ extern float fIronSightsDOFRateOfChange_uValue_str; // Strength change rate.
 extern float fIronSightsDOFMinMult_uValue_str; // Minimum transition factor.
 
 // src: PC_PDB_2019 0x140eff740
-void PlayerCharacter::UpdateImageSpaceIronsights(float targetStrength)
+void PlayerCharacter::UpdateImageSpaceIronsights(float afPickDistance)
 {
     const unsigned int gunState = (actorState >> 14) & 0xf;
     const unsigned int raisedState = gunState - kGunRaised;
@@ -760,7 +760,7 @@ void PlayerCharacter::UpdateImageSpaceIronsights(float targetStrength)
         if (ironsightsModifier) {
             const float current = ironsightsModifier->strength;
             float elapsed = appTimer_fDelta;
-            if (!(targetStrength > current))
+            if (!(afPickDistance > current))
                 elapsed = -elapsed;
             const float maximum = fIronSightsDOFMaxDist_uValue_str;
             elapsed *= fIronSightsDOFRateOfChange_uValue_str;
@@ -770,7 +770,7 @@ void PlayerCharacter::UpdateImageSpaceIronsights(float targetStrength)
             if (minimum > fraction)
                 fraction = minimum;
             fraction *= fraction;
-            float remaining = fabsf(targetStrength - current);
+            float remaining = fabsf(afPickDistance - current);
             const float lower = -remaining;
             const float step = (fraction + minimum) * elapsed;
             if (!(step > remaining)) {
@@ -847,9 +847,9 @@ bool Actor_IsInCombatWithActor(Actor* actor, Actor* target);
 bool ShouldDisplayHUDMarker(ActorHandle ahActor, const NiPoint3& arPlayerPos, float aCompassDistSquare)
 {
     bool display = false;
-    ActorPointer spActor;
-    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(ahActor, spActor);
-    Actor* actor = spActor.pActor;
+    ActorPointer spactor;
+    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(ahActor, spactor);
+    Actor* actor = spactor.pActor;
     if (actor)
     {
         if (actor->GetCurrentProcess() && !actor->IsDead(false))

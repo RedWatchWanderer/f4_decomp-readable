@@ -26,9 +26,9 @@ struct ImageSpaceTexture
 };
 #pragma pack(pop)
 
-void ImageSpaceTexture::SetTextureRenderTarget(int auiArg1)
+void ImageSpaceTexture::SetTextureRenderTarget(int aiRenderTarget)
 {
-	iRenderTarget = (unsigned int)auiArg1;
+	iRenderTarget = (unsigned int)aiRenderTarget;
 	pTexture = 0;
 	u14 = 0xffffffffffffffff;
 }
@@ -47,12 +47,12 @@ struct ImageSpaceTexture {
 };
 
 // Initializes to the kind with no data and two invalid indices.
-void ImageSpaceTexture::SetTextureDepthBuffer(int kind)
+void ImageSpaceTexture::SetTextureDepthBuffer(int aiDepthBuffer)
 {
     iRenderTarget = -1;
     iStencilBuffer = -1;
     pTexture = 0;
-    iDepthBuffer = kind;
+    iDepthBuffer = aiDepthBuffer;
 }
 }   // namespace ns_ImageSpaceTexture_SetTextureDepthBuffer
 
@@ -69,11 +69,11 @@ struct ImageSpaceTexture
     void SetTextureStencilBuffer(int auiArg1);
 };
 
-void ImageSpaceTexture::SetTextureStencilBuffer(int auiArg1)
+void ImageSpaceTexture::SetTextureStencilBuffer(int aiStencilBuffer)
 {
 	u10 = 0xffffffffffffffff;
 	pTexture = 0;
-	iStencilBuffer = (unsigned int)auiArg1;
+	iStencilBuffer = (unsigned int)aiStencilBuffer;
 }
 }   // namespace ns_ImageSpaceTexture_SetTextureStencilBuffer
 
@@ -89,9 +89,9 @@ struct ImageSpaceTexture {
 };
 
 // Initializes with the data, an invalid handle and an invalid index.
-void ImageSpaceTexture::SetTexture(NiTexture* data)
+void ImageSpaceTexture::SetTexture(NiTexture* apTex)
 {
-    pTexture = data;
+    pTexture = apTex;
     handle = -1;
     iStencilBuffer = -1;
 }
@@ -110,7 +110,7 @@ struct ImageSpaceTexture {
     void GetDimensions(int32_t* outFirst, int32_t* outSecond);
 };
 
-void ImageSpaceTexture::GetDimensions(int32_t* outFirst, int32_t* outSecond)
+void ImageSpaceTexture::GetDimensions(int32_t* auiWidth_out, int32_t* auiHeight_out)
 {
     if (pTexture != 0)
         return;
@@ -118,27 +118,27 @@ void ImageSpaceTexture::GetDimensions(int32_t* outFirst, int32_t* outSecond)
     if (iRenderTarget >= 0)
     {
         int64_t index = (int64_t)iRenderTarget;
-        *outFirst = BSGraphics_gRenderTargetManager[index * 8];
+        *auiWidth_out = BSGraphics_gRenderTargetManager[index * 8];
         index = (int64_t)iRenderTarget;
-        *outSecond = BSGraphics_gRenderTargetManager[index * 8 + 1];
+        *auiHeight_out = BSGraphics_gRenderTargetManager[index * 8 + 1];
         return;
     }
 
     if (iDepthBuffer >= 0)
     {
         int64_t index = (int64_t)iDepthBuffer;
-        *outFirst = BSGraphics_gRenderTargetManager[index * 6 + 800];
+        *auiWidth_out = BSGraphics_gRenderTargetManager[index * 6 + 800];
         index = (int64_t)iDepthBuffer;
-        *outSecond = BSGraphics_gRenderTargetManager[index * 6 + 801];
+        *auiHeight_out = BSGraphics_gRenderTargetManager[index * 6 + 801];
         return;
     }
 
     if (iStencilBuffer >= 0)
     {
         int64_t index = (int64_t)iStencilBuffer;
-        *outFirst = BSGraphics_gRenderTargetManager[index * 6 + 800];
+        *auiWidth_out = BSGraphics_gRenderTargetManager[index * 6 + 800];
         index = (int64_t)iStencilBuffer;
-        *outSecond = BSGraphics_gRenderTargetManager[index * 6 + 801];
+        *auiHeight_out = BSGraphics_gRenderTargetManager[index * 6 + 801];
     }
 }
 }   // namespace ns_ImageSpaceTexture_GetDimensions
@@ -1381,17 +1381,17 @@ public:
 };
 
 // src: PC_PDB_2019 0x1428cdad0
-void ImageSpaceTexture::SetToDevice(uint32_t slot)
+void ImageSpaceTexture::SetToDevice(uint32_t auiStage)
 {
-    BSGraphics_gRenderer.SetTextureMode(slot, addressMode, filterMode);
+    BSGraphics_gRenderer.SetTextureMode(auiStage, addressMode, filterMode);
     if (renderTarget >= 0) {
-        BSGraphics_gRenderTargetManager.SetTextureRenderTarget(slot, renderTarget, false);
+        BSGraphics_gRenderTargetManager.SetTextureRenderTarget(auiStage, renderTarget, false);
     } else if (depthBuffer >= 0) {
-        BSGraphics_gRenderTargetManager.SetTextureDepth(slot, depthBuffer);
+        BSGraphics_gRenderTargetManager.SetTextureDepth(auiStage, depthBuffer);
     } else if (stencilBuffer >= 0) {
-        BSGraphics_gRenderTargetManager.SetTextureStencil(slot, stencilBuffer);
+        BSGraphics_gRenderTargetManager.SetTextureStencil(auiStage, stencilBuffer);
     } else {
-        BSGraphics_gRenderer.SetTexture(slot, texture->rendererTexture);
+        BSGraphics_gRenderer.SetTexture(auiStage, texture->rendererTexture);
     }
 }
 }   // namespace ns_ImageSpaceTexture_SetToDevice
@@ -1775,9 +1775,9 @@ inline TextureStageState& GetTextureStage()
 }
 
 struct Renderer;
-void BSGraphics_Renderer_SetCSTextureMode(Renderer*, uint32_t slot, uint32_t colorMode, uint32_t alphaMode)
+void BSGraphics_Renderer_SetCSTextureMode(Renderer*, uint32_t auiStage, uint32_t aeAddrMode, uint32_t aeFilterMode)
 {
-    GetTextureStage().SetModes(slot, colorMode, alphaMode);
+    GetTextureStage().SetModes(auiStage, aeAddrMode, aeFilterMode);
 }
 }   // namespace ns_BSGraphics_Renderer_SetCSTextureMode
 
@@ -1809,19 +1809,19 @@ struct Renderer {
 };
 
 // Binds a texture to a slot, marking the slot dirty when the resource or address mode changes.
-void Renderer::BSGraphics_Renderer_SetVSTexture(uint32_t slot, Texture* texture)
+void Renderer::BSGraphics_Renderer_SetVSTexture(uint32_t auiStage, Texture* apTexture)
 {
-    void* resource = texture ? texture->resource : nullptr;
+    void* resource = apTexture ? apTexture->resource : nullptr;
     RendererContext* context = BSGraphics_pCurContext;
     RendererState* state = context ? &context->state : &BSGraphics_pDefaultContext->state;
-    if (state->textures[slot] != resource) {
-        state->textures[slot] = resource;
-        uint32_t bit = 1 << slot;
+    if (state->textures[auiStage] != resource) {
+        state->textures[auiStage] = resource;
+        uint32_t bit = 1 << auiStage;
         state->dirtyTextures |= bit;
-        if (texture) {
-            uint32_t mode = texture->addressMode;
-            if (state->addressModes[slot] != mode) {
-                state->addressModes[slot] = mode;
+        if (apTexture) {
+            uint32_t mode = apTexture->addressMode;
+            if (state->addressModes[auiStage] != mode) {
+                state->addressModes[auiStage] = mode;
                 state->dirtyAddressModes |= bit;
             }
         }
@@ -1909,16 +1909,16 @@ struct Renderer {
 };
 
 // Sets a sampler slot's two modes, marking the slot dirty when either changes.
-void Renderer::BSGraphics_Renderer_SetVSTextureMode(uint32_t slot, uint32_t address, uint32_t filter)
+void Renderer::BSGraphics_Renderer_SetVSTextureMode(uint32_t auiStage, uint32_t aeAddrMode, uint32_t aeFilterMode)
 {
     ShaderState* state = GetShaderState();
-    if (state->addressMode[slot] != address) {
-        state->addressMode[slot] = address;
-        state->dirtyFlags |= 1 << slot;
+    if (state->addressMode[auiStage] != aeAddrMode) {
+        state->addressMode[auiStage] = aeAddrMode;
+        state->dirtyFlags |= 1 << auiStage;
     }
-    if (state->filterMode[slot] != filter) {
-        state->filterMode[slot] = filter;
-        state->dirtyFlags |= 1 << slot;
+    if (state->filterMode[auiStage] != aeFilterMode) {
+        state->filterMode[auiStage] = aeFilterMode;
+        state->dirtyFlags |= 1 << auiStage;
     }
 }
 }   // namespace ns_BSGraphics_Renderer_SetVSTextureMode

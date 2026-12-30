@@ -152,7 +152,7 @@ inline void ScriptVisitor::Reset()
 }
 
 // src: script and member wildcard listing, inferred from the console messages
-void PrintPapyrusValues_lambda_5aba31ef(uint64_t handle, const ScriptMachinePtr& machine, const char* pattern,
+void PrintPapyrusValues_lambda_5aba31ef(uint64_t ahObj, const ScriptMachinePtr& machine, const char* pattern,
                    ListHeader& printHeader)
 {
     // Q14: The local flag storage preserves the word initialization and the byte captures.
@@ -162,8 +162,8 @@ void PrintPapyrusValues_lambda_5aba31ef(uint64_t handle, const ScriptMachinePtr&
         bool foundMatch;
     };
     matchState = 0;
-    BSFixedString scriptFilter;
-    BSFixedString memberFilter;
+    BSFixedString sscriptMatch;
+    BSFixedString svarMatch;
 
     if (pattern && *pattern)
     {
@@ -174,8 +174,8 @@ void PrintPapyrusValues_lambda_5aba31ef(uint64_t handle, const ScriptMachinePtr&
             new ((BSFixedString_QEmptyString_local_static_guard = initFlags | 1, &BSFixedString_QEmptyString_empty)) BSFixedString(str_empty);
             atexit(atexit_BSFixedString_QEmptyString_empty);
         }
-        scriptFilter = BSFixedString_QEmptyString_empty;
-        memberFilter = pattern;
+        sscriptMatch = BSFixedString_QEmptyString_empty;
+        svarMatch = pattern;
 
         const char* separator = strchr(pattern, '.');
         if (separator)
@@ -185,12 +185,12 @@ void PrintPapyrusValues_lambda_5aba31ef(uint64_t handle, const ScriptMachinePtr&
             char* copy = static_cast<char*>(buffer.pPtr);
             strcpy_s(copy, length, pattern);
             copy[separator - pattern] = '\0';
-            scriptFilter = copy;
-            memberFilter = separator + 1;
+            sscriptMatch = copy;
+            svarMatch = separator + 1;
         }
 
-        MakeSubstringMatch(&scriptFilter);
-        MakeSubstringMatch(&memberFilter);
+        MakeSubstringMatch(&sscriptMatch);
+        MakeSubstringMatch(&svarMatch);
     }
 
     union
@@ -198,10 +198,10 @@ void PrintPapyrusValues_lambda_5aba31ef(uint64_t handle, const ScriptMachinePtr&
         unsigned int scriptFilterState;
         bool hasScriptFilter;
     };
-    hasScriptFilter = scriptFilter.QLength() != 0;
-    bool hasMemberFilter = memberFilter.QLength() != 0;
-    ListOutput output;
-    output.printHeader = &printHeader;
+    hasScriptFilter = sscriptMatch.QLength() != 0;
+    bool hasMemberFilter = svarMatch.QLength() != 0;
+    ListOutput printHeaderWrapper;
+    printHeaderWrapper.printHeader = &printHeader;
     foundMatch = false;
     union
     {
@@ -209,21 +209,21 @@ void PrintPapyrusValues_lambda_5aba31ef(uint64_t handle, const ScriptMachinePtr&
         bool printedHeader;
     };
     printedHeader = false;
-    output.printedHeader = &printedHeader;
+    printHeaderWrapper.printedHeader = &printedHeader;
 
     {
-        const ScriptVisitCaptures captures = {&hasScriptFilter, &scriptFilter, &foundMatch, &machine, &memberFilter, &output};
+        const ScriptVisitCaptures captures = {&hasScriptFilter, &sscriptMatch, &foundMatch, &machine, &svarMatch, &printHeaderWrapper};
         void* memory = MemoryManager::Instance().GetThreadScrapHeap()->Allocate(sizeof(ScriptVisitorImpl), 8);
         ScriptVisitor visitor(memory ? ScriptVisitorImpl::Bind(memory, captures) : nullptr);
-        machine.machine->ForEachBoundObject(handle, visitor);
+        machine.machine->ForEachBoundObject(ahObj, visitor);
         visitor.Reset();
     }
 
     if (!foundMatch)
     {
-        if (!*output.printedHeader)
+        if (!*printHeaderWrapper.printedHeader)
         {
-            *output.printedHeader = true;
+            *printHeaderWrapper.printedHeader = true;
             BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("--- Papyrus ---------------------------------");
         }
         const char* message =
@@ -231,6 +231,6 @@ void PrintPapyrusValues_lambda_5aba31ef(uint64_t handle, const ScriptMachinePtr&
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(message);
     }
 
-    BSFixedString_dtor(&memberFilter);
-    BSFixedString_dtor(&scriptFilter);
+    BSFixedString_dtor(&svarMatch);
+    BSFixedString_dtor(&sscriptMatch);
 }

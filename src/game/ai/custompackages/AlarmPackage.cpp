@@ -44,10 +44,10 @@ namespace ns_AlarmPackage_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool AlarmPackage_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
+bool AlarmPackage_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_AlarmPackage_lambda_3917b636_operator_call
@@ -65,10 +65,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool AlarmPackage_lambda_4b841932_operator_call(void* context, Entry** item)
+bool AlarmPackage_lambda_4b841932_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -811,34 +811,34 @@ struct Crime
 void AITimeStamp_LoadGame(uint32_t* field, BGSLoadGameBuffer* reader);
 void BSTArray_SetSize_Actor(FormIDArray* array, uint32_t count);
 
-void Crime::LoadGame(BGSLoadGameBuffer* reader)
+void Crime::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
 {
-    BGSLoadGameBuffer_LoadDataEndian(reader, &iRefCount, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(reader, &ecrime, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(reader, &breported, 1, 1);
-    BGSLoadGameBuffer_LoadDataEndian(reader, &iNumberstolen, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(reader, &iCrimeNumber, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(reader, &bguardrespond, 1, 1);
-    BGSLoadGameBuffer_LoadDataEndian(reader, &iCrimeStamp, 4, 4);
-    AITimeStamp_LoadGame(&fCrimeTimeStamp, reader);
-    BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(reader, &hCrimetarget);
-    BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(reader, &hCriminal);
-    pObjectStolen = dynamic_cast<TESBoundObject*>(ReadForm(reader));
-    pOwnership = ReadForm(reader);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &iRefCount, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &ecrime, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &breported, 1, 1);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &iNumberstolen, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &iCrimeNumber, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &bguardrespond, 1, 1);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &iCrimeStamp, 4, 4);
+    AITimeStamp_LoadGame(&fCrimeTimeStamp, apLoadGameBuffer);
+    BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(apLoadGameBuffer, &hCrimetarget);
+    BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(apLoadGameBuffer, &hCriminal);
+    pObjectStolen = dynamic_cast<TESBoundObject*>(ReadForm(apLoadGameBuffer));
+    pOwnership = ReadForm(apLoadGameBuffer);
 
-    uint32_t count = BGSLoadGameBuffer_LoadVariableSizedValue(reader);
+    uint32_t count = BGSLoadGameBuffer_LoadVariableSizedValue(apLoadGameBuffer);
     BSTArray_SetSize_Actor(&pActorsknowofCrime, count);
     for (uint32_t i = 0; i < count; ++i)
-        BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(reader, &((uint32_t*)pActorsknowofCrime.heap.data)[i]);
+        BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(apLoadGameBuffer, &((uint32_t*)pActorsknowofCrime.heap.data)[i]);
 
-    BGSLoadGameBuffer_LoadDataEndian(reader, &iCrimeGoldAdded, 4, 4);
-    pCrimeFaction = dynamic_cast<TESFaction*>(ReadForm(reader));
-    BGSLoadGameBuffer_LoadDataEndian(reader, &bCanNotRemove, 1, 1);
-    BGSLoadGameBuffer_LoadDataEndian(reader, &iNumberComments, 2, 2);
-    if (reader->GetVersion() >= 0x1B)
-        BGSLoadGameBuffer_LoadDataEndian(reader, &bProcessed, 1, 1);
-    if (reader->GetVersion() >= 0x22)
-        BGSLoadGameBuffer_LoadDataEndian(reader, &iCrimeDay, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &iCrimeGoldAdded, 4, 4);
+    pCrimeFaction = dynamic_cast<TESFaction*>(ReadForm(apLoadGameBuffer));
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &bCanNotRemove, 1, 1);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &iNumberComments, 2, 2);
+    if (apLoadGameBuffer->GetVersion() >= 0x1B)
+        BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &bProcessed, 1, 1);
+    if (apLoadGameBuffer->GetVersion() >= 0x22)
+        BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &iCrimeDay, 4, 4);
 }
 }   // namespace ns_Crime_LoadGame
 
@@ -901,14 +901,14 @@ extern void TESPackage_ctor(void *package);
 extern const void *const AlarmPackage_vftable[];
 
 // src: RTTI AlarmPackage; reasoned initialization of its optional reference.
-void *InitializeAlarmPackage(AlarmPackage* package, Crime* reference) {
+void *InitializeAlarmPackage(AlarmPackage* package, Crime* apcrime) {
   TESPackage_ctor(package);
   uint8_t *data = reinterpret_cast<uint8_t *>(package);
   *reinterpret_cast<const void *const **>(reinterpret_cast<char*>(package)) = AlarmPackage_vftable;
   package->Crimes.m_item = 0;
   package->Crimes.m_pkNext = 0;
-  if (reference)
-    *reinterpret_cast<void **>(data + 0xC8) = reference;
+  if (apcrime)
+    *reinterpret_cast<void **>(data + 0xC8) = apcrime;
   data[0xD8] = 0;
   return package;
 }
@@ -1079,9 +1079,9 @@ extern unsigned int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void*, void*);
 
-void AlarmPackage::AddCrime(unsigned __int64 auiArg1)
+void AlarmPackage::AddCrime(unsigned __int64 apcrime)
 {
-	if (auiArg1)
+	if (apcrime)
 	{
 	if (Crimes_m_item)
 	{
@@ -1105,10 +1105,10 @@ void AlarmPackage::AddCrime(unsigned __int64 auiArg1)
 	unsigned __int64 ud02 = Crimes_m_pkNext;
 	v1->u8 = ud02;
 	Crimes_m_pkNext = (unsigned __int64)v1;
-	Crimes_m_item = auiArg1;
+	Crimes_m_item = apcrime;
 	return;
 	}
-	Crimes_m_item = auiArg1;
+	Crimes_m_item = apcrime;
 	}
 }
 }   // namespace ns_AlarmPackage_AddCrime
@@ -1125,13 +1125,13 @@ extern void BSSimpleList_Crime_Remove(PendingPairStorage* pair, void** value, vo
 extern void Actor_EndInterruptPackage(void* receiver, void* value);
 
 // src: reasoned name; processes a pending pair and clears the receiver once both entries are empty.
-void ProcessPendingPairAndClearReceiver(void* owner, void* value, void* receiver)
+void ProcessPendingPairAndClearReceiver(void* owner, void* apcrime, void* apActor)
 {
     PendingPairStorage* pair = reinterpret_cast<PendingPairStorage*>(
         static_cast<char*>(owner) + 0xc8);
-    BSSimpleList_Crime_Remove(pair, &value, 0, 0);
+    BSSimpleList_Crime_Remove(pair, &apcrime, 0, 0);
     if (!pair->second && !pair->first)
-        Actor_EndInterruptPackage(receiver, 0);
+        Actor_EndInterruptPackage(apActor, 0);
 }
 }   // namespace ns_AlarmPackage_RemoveCrime
 
@@ -1431,10 +1431,10 @@ namespace ns_AlarmPackage_lambda_f73ad0f8_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool AlarmPackage_lambda_f73ad0f8_operator_call(unsigned int* apValue, void** appObject)
+bool AlarmPackage_lambda_f73ad0f8_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_AlarmPackage_lambda_f73ad0f8_operator_call
@@ -1445,9 +1445,9 @@ namespace ns_AlarmPackage_lambda_45567118_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool AlarmPackage_lambda_45567118_operator_call(void*, void** handle)
+bool AlarmPackage_lambda_45567118_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_AlarmPackage_lambda_45567118_operator_call
@@ -1457,9 +1457,9 @@ namespace ns_AlarmPackage_lambda_45567118_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
-bool AlarmPackage_lambda_45567118_helper_func_cdecl(void* entry)
+bool AlarmPackage_lambda_45567118_helper_func_cdecl(void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_AlarmPackage_lambda_45567118_helper_func_cdecl
@@ -1471,10 +1471,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool AlarmPackage_lambda_470832f2_operator_call(void* context, ManagedObject* const& object)
+bool AlarmPackage_lambda_470832f2_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1491,10 +1491,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool AlarmPackage_lambda_470832f2_helper_func_cdecl(ManagedObject* const& object)
+bool AlarmPackage_lambda_470832f2_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1517,10 +1517,10 @@ struct TypeMatcher {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int AlarmPackage_lambda_3e5c5e4e_operator_call(TypeMatcher* matcher, Form** slot)
+int AlarmPackage_lambda_3e5c5e4e_operator_call(TypeMatcher* matcher, Form** arEquippedItem)
 {
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, slot);
+    if ((*arEquippedItem)->formType == *matcher->type)
+        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
     return 1;
 }
 }   // namespace ns_AlarmPackage_lambda_3e5c5e4e_operator_call
@@ -1555,9 +1555,9 @@ struct Functor
     }
 };
 
-uint32_t AlarmPackage_lambda_085aacb3_operator_call(Functor* self, Form** form)
+uint32_t AlarmPackage_lambda_085aacb3_operator_call(Functor* self, Form** arEquippedItem)
 {
-    return (*self)(form);
+    return (*self)(arEquippedItem);
 }
 }   // namespace ns_AlarmPackage_lambda_085aacb3_operator_call
 
@@ -1690,11 +1690,11 @@ struct Cls {
     void* unk00;
 };
 
-extern "C" bool StopActorsRespondingToCrimeVisitor_operator_call(Cls* self, void* a)
+extern "C" bool StopActorsRespondingToCrimeVisitor_operator_call(Cls* self, void* hActor)
 {
-    void* result = nullptr;
-    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(a, &result);
-    void* ptr = result;
+    void* spactor = nullptr;
+    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(hActor, &spactor);
+    void* ptr = spactor;
     if (ptr != nullptr) {
         void* rax = Actor_GetCurrentPackage(ptr);
         if (rax != nullptr && *(reinterpret_cast<uint8_t*>(rax) + 0x24) == 0x15) {

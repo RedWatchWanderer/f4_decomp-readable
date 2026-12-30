@@ -184,25 +184,25 @@ void ExtraDataList_AddFactionChangesExtra(ExtraDataList* list);
 void ExtraFactionChanges_ExpelFromAllFactions(BSExtraData* extra, FactionSource_GameScript_mem_Actor_RemoveFromAllFactions* source);
 void Actor_UpdateCachedFactionData(GameScript_mem_Actor_RemoveFromAllFactions_* actor);
 
-void GameScript_mem_Actor_RemoveFromAllFactions(void* unused1, void* unused2, GameScript_mem_Actor_RemoveFromAllFactions_* actor)
+void GameScript_mem_Actor_RemoveFromAllFactions(void* apVM, void* auiStackID, GameScript_mem_Actor_RemoveFromAllFactions_* apSelf)
 {
-    actor->Unk0D(0x80000000);
-    TESNPC_GameScript_mem_Actor_RemoveFromAllFactions* npc = Actor_GetNPC(actor);
+    apSelf->Unk0D(0x80000000);
+    TESNPC_GameScript_mem_Actor_RemoveFromAllFactions* npc = Actor_GetNPC(apSelf);
     if (npc && npc->actorData.IsFlag5() && !npc->actorData.GetUsesLeveledTemplate(0xffffffff)) {
-        FactionSource_GameScript_mem_Actor_RemoveFromAllFactions* source = Actor_GetActorBase(actor);
-        FactionSmallArray factions;
-        FactionUtil_CopyFactionArray(&factions, &source->unkB8);
-        TESFaction** it = factions.begin();
-        TESFaction** end = factions.end();
+        FactionSource_GameScript_mem_Actor_RemoveFromAllFactions* source = Actor_GetActorBase(apSelf);
+        FactionSmallArray myfactionsA;
+        FactionUtil_CopyFactionArray(&myfactionsA, &source->unkB8);
+        TESFaction** it = myfactionsA.begin();
+        TESFaction** end = myfactionsA.end();
         for (; it != end; ++it)
             TESActorBaseData_SetFactionRank(&npc->actorData, *it, -1);
     } else {
-        BSExtraData* extra = GetFactionChangesExtraData(actor->extraList);
+        BSExtraData* extra = GetFactionChangesExtraData(apSelf->extraList);
         if (!extra) {
-            ExtraDataList_AddFactionChangesExtra(actor->extraList);
-            extra = GetFactionChangesExtraData(actor->extraList);
+            ExtraDataList_AddFactionChangesExtra(apSelf->extraList);
+            extra = GetFactionChangesExtraData(apSelf->extraList);
         }
-        ExtraFactionChanges_ExpelFromAllFactions(extra, Actor_GetActorBase(actor));
+        ExtraFactionChanges_ExpelFromAllFactions(extra, Actor_GetActorBase(apSelf));
     }
-    return Actor_UpdateCachedFactionData(actor);
+    return Actor_UpdateCachedFactionData(apSelf);
 }

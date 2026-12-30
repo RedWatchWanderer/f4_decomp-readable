@@ -451,10 +451,10 @@ inline void NiStrncpy(char* pcDest, size_t stDestSize, const char* pcSrc, size_t
 }
 
 // src: PC_PDB_2019 0x1429745c0
-NiString NiString::FromInt(int iValue)
+NiString NiString::FromInt(int i)
 {
     char acString[32];
-    FormatTextBuffer(acString, 32, "%d", iValue);
+    FormatTextBuffer(acString, 32, "%d", i);
     return NiString(acString);
 }
 }   // namespace ns_NiString_FromInt
@@ -511,9 +511,9 @@ protected:
 // src: PC_PDB_2019 0x1429763f0
 bool IsTrue(NiString strStr)
 {
-    bool bValue = false;
-    if (strStr.ToBool(bValue))
-        return bValue;
+    bool b = false;
+    if (strStr.ToBool(b))
+        return b;
     return false;
 }
 }   // namespace ns_IsTrue

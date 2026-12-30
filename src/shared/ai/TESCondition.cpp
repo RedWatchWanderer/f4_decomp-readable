@@ -29,9 +29,9 @@ struct B { void* p0; };
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* ctx, void* p, uint32_t v);
 // Forwards the held pointer and value to the global handler when present.
-bool TESCondition_lambda_3917b636_operator_call(A* a, B* b)
+bool TESCondition_lambda_3917b636_operator_call(A* a, B* aHandle)
 {
-    void* p = b->p0;
+    void* p = aHandle->p0;
     if (p)
         BSResource_Streamer_RescheduleEntry_NiNode((char*)BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, p, a->f0);
     return false;
@@ -45,10 +45,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool TESCondition_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool TESCondition_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -99,11 +99,11 @@ struct ConditionCheckParams {
 
 ConditionCheckParams* ConditionCheckParams_InitFromForm(ConditionCheckParams* record, void* arg);
 
-ConditionCheckParams* ConditionCheckParams_ctor_TESForm(ConditionCheckParams* record, TESObjectREFR* first, TESObjectREFR* second, void* arg)
+ConditionCheckParams* ConditionCheckParams_ctor_TESForm(ConditionCheckParams* record, TESObjectREFR* apActionRef, TESObjectREFR* apTargetRef, void* apScopeForm)
 {
     ConditionCheckParams* self = record;
-    self->pActionRef = first;
-    self->pTargetRef = second;
+    self->pActionRef = apActionRef;
+    self->pTargetRef = apTargetRef;
     uint64_t* slot = &self->pScopeQuest;
     slot[0] = 0;
     slot[1] = 0;
@@ -117,7 +117,7 @@ ConditionCheckParams* ConditionCheckParams_ctor_TESForm(ConditionCheckParams* re
     slot[8] = 0;
     slot[9] = 0;
     self->uiExtraFormCount = 0;
-    ConditionCheckParams_InitFromForm(self, arg);
+    ConditionCheckParams_InitFromForm(self, apScopeForm);
     return self;
 }
 }   // namespace ns_ConditionCheckParams_ctor_TESForm
@@ -321,22 +321,22 @@ struct ConditionCheckParams
     void InitFromForm(TESForm* form);
 };
 
-void ConditionCheckParams::InitFromForm(TESForm* form)
+void ConditionCheckParams::InitFromForm(TESForm* apScopeForm)
 {
-    if (!form)
+    if (!apScopeForm)
         return;
 
-    switch (form->formType)
+    switch (apScopeForm->formType)
     {
     case 0x4F:
-        pScopeQuest = static_cast<TESTopicInfo*>(form)->parentTopic->ownerQuest;
+        pScopeQuest = static_cast<TESTopicInfo*>(apScopeForm)->parentTopic->ownerQuest;
         break;
     case 0x50:
-        pScopeQuest = static_cast<TESQuest*>(form);
+        pScopeQuest = static_cast<TESQuest*>(apScopeForm);
         break;
     case 0x52:
         {
-            TESPackage* package = static_cast<TESPackage*>(form);
+            TESPackage* package = static_cast<TESPackage*>(apScopeForm);
             TESCustomPackageData* data = package->GetCustomPackageData();
             pScopeQuest = package->ownerQuest;
             if (data)
@@ -344,7 +344,7 @@ void ConditionCheckParams::InitFromForm(TESForm* form)
         }
         break;
     case 0x7E:
-        pScopeQuest = static_cast<BGSScene*>(form)->parentQuest;
+        pScopeQuest = static_cast<BGSScene*>(apScopeForm)->parentQuest;
         break;
     }
 
@@ -520,16 +520,16 @@ uint32_t TESFile_GetTESChunk(RecordReader* reader);
 TESConditionItem* TESConditionItem_ctor(void* storage);
 void TESConditionItem_Load(TESConditionItem* condition, RecordReader* reader);
 
-void TESCondition::Load(RecordReader* reader)
+void TESCondition::Load(RecordReader* apFile)
 {
     const uint32_t conditionDataTag = 'ADTC';
-    if (reader && TESFile_GetTESChunk(reader) == conditionDataTag)
+    if (apFile && TESFile_GetTESChunk(apFile) == conditionDataTag)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(TESConditionItem), 0, false);
         TESConditionItem* condition = storage ? TESConditionItem_ctor(storage) : 0;
-        TESConditionItem_Load(condition, reader);
+        TESConditionItem_Load(condition, apFile);
 
         TESConditionItem** link = &pHead;
         while (*link)
@@ -548,11 +548,11 @@ struct Node {
     Node* next;
 };
 
-extern "C" void TESCondition_InitItem(Node** head, TESForm* arg)
+extern "C" void TESCondition_InitItem(Node** head, TESForm* apOwner)
 {
     Node* node = *head;
     while (node != nullptr) {
-        TESConditionItem_InitItem(node, arg);
+        TESConditionItem_InitItem(node, apOwner);
         node = node->next;
     }
 }
@@ -592,20 +592,20 @@ TESConditionItem* TESConditionItem_ctor(void* memory);
 void TESConditionItem_Load(TESConditionItem* item, TESFile* file);
 
 // Reads the condition count, then loads every CTDA subrecord (tag read as the little-endian constant) and appends it to the list.
-void TESCondition_LoadCompact(TESConditionItem** head, TESFile* file)
+void TESCondition_LoadCompact(TESConditionItem** head, TESFile* apFile)
 {
-    uint32_t count = 0;
-    TESFile_GetChunkData_uint(file, &count, 4);
-    while (count)
+    uint32_t uicount = 0;
+    TESFile_GetChunkData_uint(apFile, &uicount, 4);
+    while (uicount)
     {
-        --count;
-        if (!TESFile_NextChunk(file))
+        --uicount;
+        if (!TESFile_NextChunk(apFile))
             break;
-        if (file && TESFile_GetTESChunk(file) == 'ADTC')
+        if (apFile && TESFile_GetTESChunk(apFile) == 'ADTC')
         {
             void* memory = GameHeapAlloc(sizeof(TESConditionItem));
             TESConditionItem* item = memory ? TESConditionItem_ctor(memory) : 0;
-            TESConditionItem_Load(item, file);
+            TESConditionItem_Load(item, apFile);
             TESConditionItem** link = head;
             while (*link)
                 link = &(*link)->next;
@@ -632,12 +632,12 @@ struct Node {
     Node* next;
 };
 
-void TESCondition_Copy(void** out, Node** source, TESForm* arg)
+void TESCondition_Copy(void** out, Node** apCopy, TESForm* apOwner)
 {
-    TESCondition_ClearAllConditionItems(out, source);
-    if (source && *source)
+    TESCondition_ClearAllConditionItems(out, apCopy);
+    if (apCopy && *apCopy)
     {
-        Node* item = *source;
+        Node* item = *apCopy;
         void** slot = out;
         while (item)
         {
@@ -645,7 +645,7 @@ void TESCondition_Copy(void** out, Node** source, TESForm* arg)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x38, 0, false);
             void* node = memory ? TESConditionItem_ctor(memory) : 0;
-            TESConditionItem_Copy(node, item, arg);
+            TESConditionItem_Copy(node, item, apOwner);
             *slot = node;
             item = item->next;
             slot = (void**)node;
@@ -688,7 +688,7 @@ void TESConditionItem_dtor(ListNode* node);
 void MemoryManager_UpdateInitState(uint64_t*,int*);
 void MemoryManager_Deallocate(uint64_t*,OwnedObject*,int);
 
-void TESCondition_RemoveConditionItem_TESConditionItem(ListNode* head, ListNode* target)
+void TESCondition_RemoveConditionItem_TESConditionItem(ListNode* head, ListNode* apCondItem)
 {
     ListNode* node = head->next;
     if (node == nullptr)
@@ -697,7 +697,7 @@ void TESCondition_RemoveConditionItem_TESConditionItem(ListNode* head, ListNode*
     ListNode* previous = head;
     do
     {
-        if (node == target)
+        if (node == apCondItem)
         {
             previous->next = node->next;
             TESConditionItem_dtor(node);
@@ -873,11 +873,11 @@ public:
 };
 
 // src: CommonLibF4 TESCondition.h (id 1275731)
-bool TESCondition::IsTrue(TESObjectREFR* actionRef, TESObjectREFR* targetRef) const
+bool TESCondition::IsTrue(TESObjectREFR* actionRef, TESObjectREFR* apTargetRef) const
 {
-    ConditionCheckParams paramData(actionRef, targetRef);
+    ConditionCheckParams paramdata(actionRef, apTargetRef);
     ConditionItemIsTrue isTrue;
-    return IsTrue(paramData, isTrue);
+    return IsTrue(paramdata, isTrue);
 }
 }   // namespace ns_TESCondition_IsTrue_TESObjectREFR
 
@@ -1036,17 +1036,17 @@ struct TESCondition
     void GetConditionItem(int count);
 };
 
-void TESCondition::GetConditionItem(int count)
+void TESCondition::GetConditionItem(int aiIndex)
 {
     TESConditionItem* node = pHead;
     if (!node)
         return;
     do
     {
-        if (!count)
+        if (!aiIndex)
             return;
         node = node->pNext;
-        --count;
+        --aiIndex;
     } while (node);
 }
 }   // namespace ns_TESCondition_GetConditionItem
@@ -1078,17 +1078,17 @@ struct TESCondition {
 };
 
 // Removes and frees the entry at index.
-void TESCondition::TESCondition_RemoveConditionItem_int(int32_t index) {
+void TESCondition::TESCondition_RemoveConditionItem_int(int32_t aiIndex) {
     TESConditionItem* previous = reinterpret_cast<TESConditionItem*>(this);
     int32_t i = 0;
     for (TESConditionItem* entry = pHead; entry; entry = entry->pNext, ++i) {
-        if (i == index) {
+        if (i == aiIndex) {
             previous->pNext = entry->pNext;
             TESConditionItem_dtor(entry);
             GetMemoryManager()->Deallocate(entry, false);
             return;
         }
-        if (i >= index) {
+        if (i >= aiIndex) {
             return;
         }
         previous = entry;
@@ -1235,9 +1235,9 @@ struct TESConditionItem
 extern "C" bool TESConditionItem_IsTrue_ConditionCheckParams(TESConditionItem* b, void* c);
 
 // Matches the id directly or falls back to the test.  src: reasoned name
-bool TESCondition_lambda_b348be30_operator_call(uint32_t* a, TESConditionItem* b, void* c)
+bool TESCondition_lambda_b348be30_operator_call(uint32_t* a, TESConditionItem* arItem, void* arParams)
 {
-    return (b->Data_FunctionData_iFunction == *a) || TESConditionItem_IsTrue_ConditionCheckParams(b, c);
+    return (arItem->Data_FunctionData_iFunction == *a) || TESConditionItem_IsTrue_ConditionCheckParams(arItem, arParams);
 }
 }   // namespace ns_TESCondition_lambda_b348be30_operator_call
 
@@ -1259,9 +1259,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool TESCondition_lambda_21a93c65_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *value, *key);
+bool TESCondition_lambda_21a93c65_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -1280,10 +1280,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool TESCondition_lambda_71f97289_operator_call(void* context, Entry** item)
+bool TESCondition_lambda_71f97289_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -1301,10 +1301,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool TESCondition_lambda_71f97289_helper_func_cdecl(ManagedObject* const& object)
+bool TESCondition_lambda_71f97289_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1320,9 +1320,9 @@ namespace ns_TESCondition_lambda_9f5a6668_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool TESCondition_lambda_9f5a6668_operator_call(void*, void** handle)
+bool TESCondition_lambda_9f5a6668_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_TESCondition_lambda_9f5a6668_operator_call
@@ -1352,10 +1352,10 @@ struct TypeMatcher {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int TESCondition_lambda_d8b929e0_operator_call(TypeMatcher* matcher, Form** slot)
+int TESCondition_lambda_d8b929e0_operator_call(TypeMatcher* matcher, Form** arEquippedItem)
 {
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, slot);
+    if ((*arEquippedItem)->formType == *matcher->type)
+        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
     return 1;
 }
 }   // namespace ns_TESCondition_lambda_d8b929e0_operator_call
@@ -1385,10 +1385,10 @@ struct TypeMatcher {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int TESCondition_lambda_0c7fb8cc_operator_call(TypeMatcher* matcher, Form** slot)
+int TESCondition_lambda_0c7fb8cc_operator_call(TypeMatcher* matcher, Form** arEquippedItem)
 {
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, slot);
+    if ((*arEquippedItem)->formType == *matcher->type)
+        BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
     return 1;
 }
 }   // namespace ns_TESCondition_lambda_0c7fb8cc_operator_call

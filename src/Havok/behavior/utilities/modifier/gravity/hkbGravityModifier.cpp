@@ -82,9 +82,9 @@ struct hkbGravityModifier
     float value;
 };
 
-void hkbGravityModifier_update(hkbGravityModifier* object, float unused, float delta)
+void hkbGravityModifier_update(hkbGravityModifier* object, float context, float timestep)
 {
-    object->value += delta;
+    object->value += timestep;
 }
 }   // namespace ns_hkbGravityModifier_update
 

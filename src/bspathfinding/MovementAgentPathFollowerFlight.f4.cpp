@@ -305,23 +305,23 @@ struct MovementAgentPathFollowerFlight
     bool MovementAgentPathFollowerFlight_CalculateAnticipatedLocation(float step, void* extra);
 };
 
-bool MovementAgentPathFollowerFlight::MovementAgentPathFollowerFlight_CalculateAnticipatedLocation(float step, void* extra)
+bool MovementAgentPathFollowerFlight::MovementAgentPathFollowerFlight_CalculateAnticipatedLocation(float afTime, void* arRetPoint)
 {
     BSAutoWriteLock guard(&Curve);
     bool result = false;
     if (state == 1 && path && path->count > 0)
     {
         Owner* owner = *(Owner**)((char*)this - 0x30);
-        float desired = owner->GetScale() * step + base;
+        float desired = owner->GetScale() * afTime + base;
         float limit = segment.BSBezierCurve_QApproximateLength();
         if (!(desired >= limit))
         {
-            segment.BSBezierCurve_GetPositionAtDistance(desired, extra);
+            segment.BSBezierCurve_GetPositionAtDistance(desired, arRetPoint);
         }
         else
         {
-            float out = 0.0f;
-            BSPathingSolution_ComputeApproxLocationForDistance(path, (float)(numPoints - 1), desired - limit, &out, extra);
+            float fignore = 0.0f;
+            BSPathingSolution_ComputeApproxLocationForDistance(path, (float)(numPoints - 1), desired - limit, &fignore, arRetPoint);
         }
         result = true;
     }
@@ -419,23 +419,23 @@ private:
 };
 
 // src: PC_PDB_2019 0x142540b00
-bool MovementAgentPathFollowerFlight::CalculateAnticipatedLocationAndDirection(float seconds, NiPoint3& location,
-                                                                                NiPoint3& direction) const
+bool MovementAgentPathFollowerFlight::CalculateAnticipatedLocationAndDirection(float afTime, NiPoint3& arRetPoint,
+                                                                                NiPoint3& arRetDirection) const
 {
     BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> readLock(lock);
     bool found = false;
     if (state == kFollowingPath && path && path->HasPath()) {
-        const float distance = movementState->GetCurrentSpeed() * seconds + curveDistance;
+        const float distance = movementState->GetCurrentSpeed() * afTime + curveDistance;
         const float length = curve.QApproximateLength();
         if (!(distance >= length)) {
-            curve.GetPositionAtDistance(distance, location);
-            curve.GetTangentAtDistance(distance, direction);
+            curve.GetPositionAtDistance(distance, arRetPoint);
+            curve.GetTangentAtDistance(distance, arRetDirection);
             found = true;
         } else {
-            float parameter = 0.0f;
+            float fnewParameter = 0.0f;
             path->ComputeApproxLocationForDistance(static_cast<float>(currentPathNodeIndex - 1), distance - length,
-                                                   parameter, location);
-            found = path->FindTangentOnPath(parameter, direction);
+                                                   fnewParameter, arRetPoint);
+            found = path->FindTangentOnPath(fnewParameter, arRetDirection);
         }
     }
     return found;
@@ -518,21 +518,21 @@ class Unknown_Target;
 void BSBezierCurve_GenerateCurve_BSScrapArray(Unknown_Target* target, BSTArray<Unknown_Record, BSScrapArrayAllocator>& records, uint32_t value);
 
 // Reads a counted list of three-value records and a trailing value, then hands them to the target.
-void ReadBezierCurve(Unknown_Reader* reader, Unknown_Target* target)
+void ReadBezierCurve(Unknown_Reader* reader, Unknown_Target* arCurve)
 {
     uint32_t count = 0;
     reader->ReadCount(&count);
-    BSTArray<Unknown_Record, BSScrapArrayAllocator> records(count, count);
+    BSTArray<Unknown_Record, BSScrapArrayAllocator> points(count, count);
     for (uint32_t i = 0; i < count; ++i) {
-        Unknown_Record& record = records[i];
+        Unknown_Record& record = points[i];
         reader->ReadValue(&record.first);
         reader->ReadValue(&record.second);
         reader->ReadValue(&record.third);
     }
-    uint32_t value = 0;
-    reader->ReadCount(&value);
+    uint32_t isampleCount = 0;
+    reader->ReadCount(&isampleCount);
     if (count > 0) {
-        BSBezierCurve_GenerateCurve_BSScrapArray(target, records, value);
+        BSBezierCurve_GenerateCurve_BSScrapArray(arCurve, points, isampleCount);
     }
 }
 }   // namespace ns_ReadBezierCurve

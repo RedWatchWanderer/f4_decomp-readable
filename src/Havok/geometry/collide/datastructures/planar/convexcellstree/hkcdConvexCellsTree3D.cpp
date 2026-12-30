@@ -53,11 +53,11 @@ void hkcdConvexCellsTree_ctor_hkcdConvexCellsCollection_Cell_CellIdDiscriminant_
 
 extern const char hkcdConvexCellsTree3D_vftable;
 
-hkcdConvexCellsTree3D* hkcdConvexCellsTree3D_ctor_hkcdPlanarGeometry_bool(hkcdConvexCellsTree3D* tree, uint8_t flag, bool flag2)
+hkcdConvexCellsTree3D* hkcdConvexCellsTree3D_ctor_hkcdPlanarGeometry_bool(hkcdConvexCellsTree3D* tree, uint8_t geom, bool withConnectivity)
 {
     hkcdConvexCellsTree_ctor_hkcdConvexCellsCollection_Cell_CellIdDiscriminant_hkcdConvexCellsTree3D_3(tree);
     tree->vtable = &hkcdConvexCellsTree3D_vftable;
-    tree->m_buildCellConnectivity = flag2;
+    tree->m_buildCellConnectivity = withConnectivity;
     tree->unk38 = 0;
     tree->unk30 = 0;
     tree->unk28 = 0;
@@ -100,17 +100,17 @@ struct Object2
 extern unsigned char hkcdConvexCellsTree3D_vftable[];
 void hkcdConvexCellsTree_ctor_hkcdConvexCellsCollection_Cell_CellIdDiscriminant_hkcdConvexCellsTree3D_2(void*, void*, void*, void*);
 
-void* hkcdConvexCellsTree3D_ctor_hkcdConvexCellsCollection_hkcdPlanarGeometry(hkcdConvexCellsTree3D* apArg1, hkcdConvexCellsCollection* apArg2, hkcdPlanarGeometry* apArg3, Object2* apArg4)
+void* hkcdConvexCellsTree3D_ctor_hkcdConvexCellsCollection_hkcdPlanarGeometry(hkcdConvexCellsTree3D* apArg1, hkcdConvexCellsCollection* cells, hkcdPlanarGeometry* geom, Object2* other)
 {
-    hkcdConvexCellsTree_ctor_hkcdConvexCellsCollection_Cell_CellIdDiscriminant_hkcdConvexCellsTree3D_2(apArg1, apArg2, apArg3, apArg4);
+    hkcdConvexCellsTree_ctor_hkcdConvexCellsCollection_Cell_CellIdDiscriminant_hkcdConvexCellsTree3D_2(apArg1, cells, geom, other);
     apArg1->m0 = hkcdConvexCellsTree3D_vftable;
-    apArg1->m_buildCellConnectivity = apArg4->m40;
-    apArg1->m28 = apArg4->m28;
-    apArg1->m2c = apArg4->m2c;
-    apArg1->m30 = apArg4->m30;
-    apArg1->m34 = apArg4->m34;
-    apArg1->m38 = apArg4->m38;
-    apArg1->m3c = apArg4->m3c;
+    apArg1->m_buildCellConnectivity = other->m40;
+    apArg1->m28 = other->m28;
+    apArg1->m2c = other->m2c;
+    apArg1->m30 = other->m30;
+    apArg1->m34 = other->m34;
+    apArg1->m38 = other->m38;
+    apArg1->m3c = other->m3c;
     return apArg1;
 }
 }   // namespace ns_hkcdConvexCellsTree3D_ctor_hkcdConvexCellsCollection_hkcdPlanarGeometry
@@ -163,17 +163,17 @@ struct Object2
 extern unsigned char hkcdConvexCellsTree3D_vftable[];
 void hkcdConvexCellsTree_ctor_hkcdConvexCellsCollection_Cell_CellIdDiscriminant_hkcdConvexCellsTree3D(void*, void*);
 
-void* hkcdConvexCellsTree3D_ctor(hkcdConvexCellsTree3D* apArg1, Object2* apArg2)
+void* hkcdConvexCellsTree3D_ctor(hkcdConvexCellsTree3D* apArg1, Object2* other)
 {
-    hkcdConvexCellsTree_ctor_hkcdConvexCellsCollection_Cell_CellIdDiscriminant_hkcdConvexCellsTree3D(apArg1, apArg2);
+    hkcdConvexCellsTree_ctor_hkcdConvexCellsCollection_Cell_CellIdDiscriminant_hkcdConvexCellsTree3D(apArg1, other);
     apArg1->m0 = hkcdConvexCellsTree3D_vftable;
-    apArg1->m_buildCellConnectivity = apArg2->m40;
-    apArg1->m28 = apArg2->m28;
-    apArg1->m2c = apArg2->m2c;
-    apArg1->m30 = apArg2->m30;
-    apArg1->m34 = apArg2->m34;
-    apArg1->m38 = apArg2->m38;
-    apArg1->m3c = apArg2->m3c;
+    apArg1->m_buildCellConnectivity = other->m40;
+    apArg1->m28 = other->m28;
+    apArg1->m2c = other->m2c;
+    apArg1->m30 = other->m30;
+    apArg1->m34 = other->m34;
+    apArg1->m38 = other->m38;
+    apArg1->m3c = other->m3c;
     return apArg1;
 }
 }   // namespace ns_hkcdConvexCellsTree3D_ctor
@@ -443,11 +443,11 @@ struct hkMemoryAllocator {
     virtual void* bufAlloc(int* value);
 };
 
-void* hkMemoryAllocator_bufAlloc_hkcdConvexCellsCollection(hkMemoryAllocator* object, int& value)
+void* hkMemoryAllocator_bufAlloc_hkcdConvexCellsCollection(hkMemoryAllocator* object, int& reqNumInOut)
 {
-    int scaled = value * 4;
+    int scaled = reqNumInOut * 4;
     void* result = object->bufAlloc(&scaled);
-    value = scaled / 4;
+    reqNumInOut = scaled / 4;
     return result;
 }
 }   // namespace ns_hkMemoryAllocator_bufAlloc_hkcdConvexCellsCollection
@@ -618,7 +618,7 @@ namespace hkAlgorithm
     // Keeps the first of each run of equal elements; returns the new count.
     // src: PC_PDB_2019 0x141fdb0a0
     template<typename T, typename EQUAL>
-    int removeDuplicatesFromSortedList(T* __restrict elements, int numElements, EQUAL equal)
+    int removeDuplicatesFromSortedList(T* __restrict elements, int numElements, EQUAL eq)
     {
         if (numElements == 0)
         {
@@ -627,7 +627,7 @@ namespace hkAlgorithm
         int unique = 0;
         for (int i = 1; i < numElements; i++)
         {
-            if (!equal(elements[unique], elements[i]))
+            if (!eq(elements[unique], elements[i]))
             {
                 unique++;
                 elements[unique] = elements[i];
@@ -680,18 +680,18 @@ struct ItemArray {
 };
 
 // Builds an array of count items in a block from the heap and returns it.
-ItemArray* hkArray_ctor_hkcdConvexCellsCollection(ItemArray* array, int count)
+ItemArray* hkArray_ctor_hkcdConvexCellsCollection(ItemArray* array, int n)
 {
     array->data = 0;
     array->size = 0;
     array->capacityAndFlags = static_cast<int>(ItemArray::kNotOwned);
-    int size = count;
-    uint32_t* block = count != 0
-        ? ItemArray::Allocate(*reinterpret_cast<BufferHeap*>(reinterpret_cast<Allocator*>(&hkContainerHeapAllocator_s_alloc)), count)
+    int size = n;
+    uint32_t* block = n != 0
+        ? ItemArray::Allocate(*reinterpret_cast<BufferHeap*>(reinterpret_cast<Allocator*>(&hkContainerHeapAllocator_s_alloc)), n)
         : 0;
     array->size = size;
     array->data = block;
-    array->capacityAndFlags = count != 0 ? count : static_cast<int>(ItemArray::kNotOwned);
+    array->capacityAndFlags = n != 0 ? n : static_cast<int>(ItemArray::kNotOwned);
     return array;
 }
 }   // namespace ns_hkArray_ctor_hkcdConvexCellsCollection
@@ -857,9 +857,9 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void* hkcdConvexCellsTree_ctor_hkcdConvexCellsCollection_Cell_CellIdDiscriminant_hkcdConvexCellsTree3D_3(Object2* apArg1, hkcdPlanarGeometry* apArg2)
+void* hkcdConvexCellsTree_ctor_hkcdConvexCellsCollection_Cell_CellIdDiscriminant_hkcdConvexCellsTree3D_3(Object2* apArg1, hkcdPlanarGeometry* geom)
 {
-    void* value = apArg2->m_debugger_m_pntr;
+    void* value = geom->m_debugger_m_pntr;
     apArg1->m8 = 0xffff0001;
     apArg1->m0 = hkcdPlanarEntity_vftable;
     if (value != 0)
@@ -869,8 +869,8 @@ void* hkcdConvexCellsTree_ctor_hkcdConvexCellsCollection_Cell_CellIdDiscriminant
     apArg1->m10 = value;
     apArg1->m0 = hkcdConvexCellsTree_vftable_hkcdConvexCellsCollection;
     (&apArg1->m18)[0] = 0;
-    HkAddReference(apArg2);
-    apArg1->m20 = apArg2;
+    HkAddReference(geom);
+    apArg1->m20 = geom;
     Object3* result = TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Object5* result2 = result->m58->vf1(0xd90);
     Object5* value6;
@@ -2216,9 +2216,9 @@ public:
 };
 
 // src: PC_PDB_2019 0x141fdcac0
-void hkcdConvexCellsCollection::freeCell(CellId cell)
+void hkcdConvexCellsCollection::freeCell(CellId cellId)
 {
-    const unsigned first = cell.value();
+    const unsigned first = cellId.value();
     unsigned end = first;
     const unsigned* words = m_storage.begin() + first;
     unsigned flags;
@@ -2252,12 +2252,12 @@ public:
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 template<>
-void hkArray<hkHandle<unsigned int, 0u, hkcdConvexCellsCollection::CellIdDiscriminant>, hkContainerHeapAllocator>::pushBack(const hkHandle<unsigned int, 0u, hkcdConvexCellsCollection::CellIdDiscriminant>& item)
+void hkArray<hkHandle<unsigned int, 0u, hkcdConvexCellsCollection::CellIdDiscriminant>, hkContainerHeapAllocator>::pushBack(const hkHandle<unsigned int, 0u, hkcdConvexCellsCollection::CellIdDiscriminant>& e)
 {
     if (m_size == (m_capacityAndFlags & 0x3fffffff)) {
         hkArrayUtil::_reserveMore(hkContainerHeapAllocator_s_alloc, this, sizeof(hkHandle<unsigned int, 0u, hkcdConvexCellsCollection::CellIdDiscriminant>));
     }
-    std::copy_n(&item, 1, m_data + m_size);
+    std::copy_n(&e, 1, m_data + m_size);
     ++m_size;
 }
 }   // namespace ns_hkArray_pushBack_hkcdConvexCellsCollection
@@ -2284,12 +2284,12 @@ public:
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 template<>
-void hkArray<hkHandle<unsigned int, 4294967295u, hkcdPlanarSolid::NodeIdDiscriminant>, hkContainerHeapAllocator>::pushBack(const hkHandle<unsigned int, 4294967295u, hkcdPlanarSolid::NodeIdDiscriminant>& item)
+void hkArray<hkHandle<unsigned int, 4294967295u, hkcdPlanarSolid::NodeIdDiscriminant>, hkContainerHeapAllocator>::pushBack(const hkHandle<unsigned int, 4294967295u, hkcdPlanarSolid::NodeIdDiscriminant>& e)
 {
     if (m_size == (m_capacityAndFlags & 0x3fffffff)) {
         hkArrayUtil::_reserveMore(hkContainerHeapAllocator_s_alloc, this, sizeof(hkHandle<unsigned int, 4294967295u, hkcdPlanarSolid::NodeIdDiscriminant>));
     }
-    std::copy_n(&item, 1, m_data + m_size);
+    std::copy_n(&e, 1, m_data + m_size);
     ++m_size;
 }
 }   // namespace ns_hkArray_pushBack_hkcdPlanarSolid
@@ -2319,11 +2319,11 @@ public:
 
 // src: PC_PDB_2019 0x141fdcf00
 template <>
-hkResult hkArray<Elem, LocalAlloc>::reserve(int n) {
+hkResult hkArray<Elem, LocalAlloc>::reserve(int size) {
     int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
+    if (cap < size) {
         int cap2 = 2 * cap;
-        int newCap = (n < cap2) ? cap2 : n;
+        int newCap = (size < cap2) ? cap2 : size;
         return hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
     }
     return hkResult(0);
@@ -2351,14 +2351,14 @@ public:
 
 // src: PC_PDB_2019 0x141fdd0e0
 template <>
-void hkArray<Elem, LocalAlloc>::setSize(int n) {
+void hkArray<Elem, LocalAlloc>::setSize(int size) {
     int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
+    if (cap < size) {
         int cap2 = 2 * cap;
-        int newCap = (n < cap2) ? cap2 : n;
+        int newCap = (size < cap2) ? cap2 : size;
         hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
     }
-    m_size = n;
+    m_size = size;
 }
 }   // namespace ns_hkArray_hkIntVector_hkContainerHeapAllocator_setSize_hkcdConvexCellsTree3D
 

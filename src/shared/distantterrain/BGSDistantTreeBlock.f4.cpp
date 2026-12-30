@@ -57,20 +57,20 @@ struct ContextGuard {
     ~ContextGuard() throw() { etMemContextS = saved; }
 };
 
-void BGSBttDB_DBTraits_Create(void* a, void* b, ArgsType* args, void** out)
+void BGSBttDB_DBTraits_Create(void* arspStream, void* b, ArgsType* arArgs, void** arpChunk)
 {
-    char stream[48];
+    char nibinaryStream[48];
     ContextGuard guard(0x53);
-    BSResourceNiBinaryStream_ctor_BSTSmartPointer(stream, a, (0x9c0) != 0, 0);
+    BSResourceNiBinaryStream_ctor_BSTSmartPointer(nibinaryStream, arspStream, (0x9c0) != 0, 0);
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* block = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x88, 0, false);
     if (block)
-        block = BGSDistantTreeBlock_ctor(block, args->p, args->v);
-    *out = block;
-    BGSDistantTreeBlock_Read(block, stream);
-    BGSDistantTreeBlock_OnLoadFinished(*out);
-    BSResourceNiBinaryStream_dtor(stream);
+        block = BGSDistantTreeBlock_ctor(block, arArgs->p, arArgs->v);
+    *arpChunk = block;
+    BGSDistantTreeBlock_Read(block, nibinaryStream);
+    BGSDistantTreeBlock_OnLoadFinished(*arpChunk);
+    BSResourceNiBinaryStream_dtor(nibinaryStream);
 }
 }   // namespace ns_BGSBttDB_DBTraits_Create
 
@@ -923,22 +923,22 @@ void BGSDistantTreeBlock::ReadTypes(NiBinaryStream& arInputFile)
     AutoMemContext kContext(0x53);
     BGSDistantTreeBlock_TreeTypes.clear();
 
-    unsigned int uiNumTypes = 0;
-    arInputFile.Read(&uiNumTypes, sizeof(uiNumTypes));
-    for (unsigned int i = 0; i < uiNumTypes; ++i) {
-        TreeType kNewType;
-        arInputFile.Read(&kNewType.unk00, sizeof(kNewType.unk00));
-        arInputFile.Read(&kNewType.unk04, sizeof(float));
-        arInputFile.Read(&kNewType.unk08, sizeof(float));
-        arInputFile.Read(&kNewType.unk0C, sizeof(float));
-        arInputFile.Read(&kNewType.unk10, sizeof(float));
-        arInputFile.Read(&kNewType.unk14, sizeof(float));
-        arInputFile.Read(&kNewType.unk18, sizeof(float));
-        arInputFile.Read(&kNewType.spUnk20, sizeof(kNewType.spUnk20));
+    unsigned int uinumTypes = 0;
+    arInputFile.Read(&uinumTypes, sizeof(uinumTypes));
+    for (unsigned int i = 0; i < uinumTypes; ++i) {
+        TreeType newType;
+        arInputFile.Read(&newType.unk00, sizeof(newType.unk00));
+        arInputFile.Read(&newType.unk04, sizeof(float));
+        arInputFile.Read(&newType.unk08, sizeof(float));
+        arInputFile.Read(&newType.unk0C, sizeof(float));
+        arInputFile.Read(&newType.unk10, sizeof(float));
+        arInputFile.Read(&newType.unk14, sizeof(float));
+        arInputFile.Read(&newType.unk18, sizeof(float));
+        arInputFile.Read(&newType.spUnk20, sizeof(newType.spUnk20));
         // Q14: the pointer value stored in the file is meaningless; the bytes are zeroed, then the pointer reset
-        memset(&kNewType.spUnk20, 0, sizeof(kNewType.spUnk20));
-        kNewType.spUnk20 = 0;
-        AddType(kNewType);
+        memset(&newType.spUnk20, 0, sizeof(newType.spUnk20));
+        newType.spUnk20 = 0;
+        AddType(newType);
     }
 }
 }   // namespace ns_BGSDistantTreeBlock_ReadTypes
@@ -1663,8 +1663,8 @@ public:
 template <>
 void BSResource::EntryDBBase<BSResource::EntryDBTraits<BGSBttDB::DBTraits, BSResource::EntryDB<BGSBttDB::DBTraits>>>::EmptyLoadQueue() {
     typedef EntryDBTraits<BGSBttDB::DBTraits, EntryDB<BGSBttDB::DBTraits>>::CArgs ArgsT;
-    ArgsT args;
-    while (EntryT* entry = streamer.PopBestRequest(args)) {
+    ArgsT cargs;
+    while (EntryT* entry = streamer.PopBestRequest(cargs)) {
         if (EntryDBBaseUtil::TryFailEntryAction(entry) == EntryDBBaseUtil::kAction1) {
             loadQueue.Push(entry);
         }
@@ -1979,18 +1979,18 @@ struct Streamer {
 
 // Pops the highest-priority stream request from the streamer queue.
 // src: PC_PDB_2019 0x1407b60e0
-Entry* Streamer::PopBestRequest(CArgs* apArgs) {
+Entry* Streamer::PopBestRequest(CArgs* arArgsResult) {
     Entry* pResult = 0;
-    StreamRequest* pDeadHead = 0;
+    StreamRequest* pdead = 0;
 
-    BSResource_Streamer_ConsumeToSchedule_BGSDistantTreeBlock(this, &pDeadHead);
+    BSResource_Streamer_ConsumeToSchedule_BGSDistantTreeBlock(this, &pdead);
     do {
         {
             AutoLightLock guard(kLock);
-            StreamRequest* pReq = BSResource_Streamer_PruneHeadProcessed_BGSDistantTreeBlock(this, &pDeadHead);
+            StreamRequest* pReq = BSResource_Streamer_PruneHeadProcessed_BGSDistantTreeBlock(this, &pdead);
             if (pReq) {
                 pResult = pReq->pEntry;
-                *apArgs = aArgs[(uint32_t)(pReq - aRequests)];
+                *arArgsResult = aArgs[(uint32_t)(pReq - aRequests)];
                 pReq->pEntry = 0;
                 if (pReq == pBestNode) {
                     StreamRequest* right = pReq->pRight;
@@ -2017,16 +2017,16 @@ Entry* Streamer::PopBestRequest(CArgs* apArgs) {
                 BSTIntrusiveRBTree_Remove_BGSDistantTreeBlock(pReq);
                 StreamRequest** ppSlot = pReq->ppSlot;
                 *ppSlot = pSentinel;
-                StreamRequest* oldHead = pDeadHead;
+                StreamRequest* oldHead = pdead;
                 pReq->ppSlot = 0;
                 --uiActiveCount;
-                pDeadHead = pReq;
+                pdead = pReq;
                 pReq->pRight = oldHead;
             }
         }
-    } while (!pResult && BSResource_Streamer_ConsumeToSchedule_BGSDistantTreeBlock(this, &pDeadHead));
+    } while (!pResult && BSResource_Streamer_ConsumeToSchedule_BGSDistantTreeBlock(this, &pdead));
 
-    BSResource_Streamer_ReleaseRequestList_BGSDistantTreeBlock(this, pDeadHead);
+    BSResource_Streamer_ReleaseRequestList_BGSDistantTreeBlock(this, pdead);
     return pResult;
 }
 
@@ -2131,18 +2131,18 @@ struct Streamer {
 
 // Pops the highest-priority stream request if its priority is at least as urgent as auiPriority.
 // src: PC_PDB_2019 0x1407b6390
-Entry* Streamer::PopRequestIfSameOrBetter(uint32_t auiPriority, CArgs* apArgs) {
+Entry* Streamer::PopRequestIfSameOrBetter(uint32_t aPriority, CArgs* arArgsResult) {
     Entry* pResult = 0;
-    StreamRequest* pDeadHead = 0;
+    StreamRequest* pdead = 0;
 
-    BSResource_Streamer_ConsumeToSchedule_BGSDistantTreeBlock(this, &pDeadHead);
+    BSResource_Streamer_ConsumeToSchedule_BGSDistantTreeBlock(this, &pdead);
     do {
         {
             AutoLightLock guard(kLock);
-            StreamRequest* pReq = BSResource_Streamer_PruneHeadProcessed_BGSDistantTreeBlock(this, &pDeadHead);
-            if (pReq && (uint32_t)(pReq->uiKey >> 32) <= auiPriority) {
+            StreamRequest* pReq = BSResource_Streamer_PruneHeadProcessed_BGSDistantTreeBlock(this, &pdead);
+            if (pReq && (uint32_t)(pReq->uiKey >> 32) <= aPriority) {
                 pResult = pReq->pEntry;
-                *apArgs = aArgs[(uint32_t)(pReq - aRequests)];
+                *arArgsResult = aArgs[(uint32_t)(pReq - aRequests)];
                 pReq->pEntry = 0;
                 if (pReq == pBestNode) {
                     StreamRequest* right = pReq->pRight;
@@ -2169,16 +2169,16 @@ Entry* Streamer::PopRequestIfSameOrBetter(uint32_t auiPriority, CArgs* apArgs) {
                 BSTIntrusiveRBTree_Remove_BGSDistantTreeBlock(pReq);
                 StreamRequest** ppSlot = pReq->ppSlot;
                 *ppSlot = pSentinel;
-                StreamRequest* oldHead = pDeadHead;
+                StreamRequest* oldHead = pdead;
                 pReq->ppSlot = 0;
                 --uiActiveCount;
-                pDeadHead = pReq;
+                pdead = pReq;
                 pReq->pRight = oldHead;
             }
         }
-    } while (!pResult && BSResource_Streamer_ConsumeToSchedule_BGSDistantTreeBlock(this, &pDeadHead));
+    } while (!pResult && BSResource_Streamer_ConsumeToSchedule_BGSDistantTreeBlock(this, &pdead));
 
-    BSResource_Streamer_ReleaseRequestList_BGSDistantTreeBlock(this, pDeadHead);
+    BSResource_Streamer_ReleaseRequestList_BGSDistantTreeBlock(this, pdead);
     return pResult;
 }
 

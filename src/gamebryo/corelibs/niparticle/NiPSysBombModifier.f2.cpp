@@ -32,16 +32,16 @@ struct NiPSysBombModifier
 
 bool NiPSysModifier_IsEqual(NiPSysBombModifier* self, NiPSysBombModifier* other);
 
-bool NiPSysBombModifier_IsEqual(NiPSysBombModifier* self, NiPSysBombModifier* other)
+bool NiPSysBombModifier_IsEqual(NiPSysBombModifier* self, NiPSysBombModifier* pkObject)
 {
-	return NiPSysModifier_IsEqual(self, other) && !(self->m_pkBombObj && !other->m_pkBombObj || !self->m_pkBombObj && other->m_pkBombObj) && (!self->m_pkBombObj || !other->m_pkBombObj || self->m_pkBombObj->IsEqual(other->m_pkBombObj))
-		&& self->m_kBombAxis_x == other->m_kBombAxis_x
-		&& self->m_kBombAxis_y == other->m_kBombAxis_y
-		&& self->m_kBombAxis_z == other->m_kBombAxis_z
-		&& self->m_fDecay == other->m_fDecay
-		&& self->m_fDeltaV == other->m_fDeltaV
-		&& self->m_eDecayType == other->m_eDecayType
-		&& self->m_eSymmType == other->m_eSymmType;
+	return NiPSysModifier_IsEqual(self, pkObject) && !(self->m_pkBombObj && !pkObject->m_pkBombObj || !self->m_pkBombObj && pkObject->m_pkBombObj) && (!self->m_pkBombObj || !pkObject->m_pkBombObj || self->m_pkBombObj->IsEqual(pkObject->m_pkBombObj))
+		&& self->m_kBombAxis_x == pkObject->m_kBombAxis_x
+		&& self->m_kBombAxis_y == pkObject->m_kBombAxis_y
+		&& self->m_kBombAxis_z == pkObject->m_kBombAxis_z
+		&& self->m_fDecay == pkObject->m_fDecay
+		&& self->m_fDeltaV == pkObject->m_fDeltaV
+		&& self->m_eDecayType == pkObject->m_eDecayType
+		&& self->m_eSymmType == pkObject->m_eSymmType;
 }
 }   // namespace ns_NiPSysBombModifier_IsEqual
 

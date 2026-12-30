@@ -73,7 +73,7 @@ extern const hkQuaternionf g_vectorfConstants_32_m128_f32_0;
 extern const hkVector4f g_vectorfConstants_3_m128_f32_0;
 
 // src: PC_PDB_2019 0x1418e0860
-void hkbReferencePoseGeneratorUtils::generateInternal(const hkQsTransformf& worldFromModel,
+void hkbReferencePoseGeneratorUtils::generateInternal(const hkQsTransformf& oldWorldFromModel,
                                                      const hkQsTransformf* referencePose, int,
                                                      hkbGeneratorOutput& output)
 {
@@ -89,7 +89,7 @@ void hkbReferencePoseGeneratorUtils::generateInternal(const hkQsTransformf& worl
         }
     }
 
-    *output.getTransformTrack(hkbGeneratorOutput::TRACK_WORLD_FROM_MODEL) = worldFromModel;
+    *output.getTransformTrack(hkbGeneratorOutput::TRACK_WORLD_FROM_MODEL) = oldWorldFromModel;
     output.setTrackOnFraction(hkbGeneratorOutput::TRACK_WORLD_FROM_MODEL, 1.0f);
     if (output.hasTrack(hkbGeneratorOutput::TRACK_EXTRACTED_MOTION)) {
         hkQsTransformf& motion = *output.getTransformTrack(hkbGeneratorOutput::TRACK_EXTRACTED_MOTION);

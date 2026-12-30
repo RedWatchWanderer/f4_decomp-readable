@@ -14,10 +14,10 @@ namespace ns_PipboyPlayerInfoMenu_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool PipboyPlayerInfoMenu_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
+bool PipboyPlayerInfoMenu_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_PipboyPlayerInfoMenu_lambda_3917b636_operator_call
@@ -35,10 +35,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool PipboyPlayerInfoMenu_lambda_4b841932_operator_call(void* context, Entry** item)
+bool PipboyPlayerInfoMenu_lambda_4b841932_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -313,54 +313,54 @@ void PipboyPlayerInfoMenu_UpdateData(PipboyPlayerInfoMenu* view)
         root->Set(PipboyPlayerInfoMenu_ScaleformCurrentHPGainKeySC, value);
         value.Release();
     }
-    MovieValue damages;
-    view->root->Read(BSFixedString_QString(&PipboyPlayerInfoData_TotalDamageKeySC), damages);
-    damages.ClearElements();
+    MovieValue rScaleformTotalDamageData;
+    view->root->Read(BSFixedString_QString(&PipboyPlayerInfoData_TotalDamageKeySC), rScaleformTotalDamageData);
+    rScaleformTotalDamageData.ClearElements();
     PipCollection* damageData = PipboyObject_GetMember_PipboyArray_PipboyLogMenu(player, &PipboyPlayerInfoData_TotalDamageKeySC);
     for (uint32_t i = 0; i < PipboyArray_GetSize(damageData); ++i) {
-        MovieValue item;
+        MovieValue scaleformEntry;
         PipObject* record = damageData->children.objects[i];
-        damages.CreateObject(item);
-        SetUInt(item, PipboyPlayerInfoMenu_ScaleformTypeKeySC, PipboyObject_GetPrimitiveMember_unsigned_int_PipboyMapMenu_2(record, &PipboyPlayerInfoData_TypeKeySC));
-        SetFloat(item, PipboyPlayerInfoMenu_ScaleformValueKeySC, PipboyObject_GetPrimitiveMember_float_ToggleRadioStationCommand(record, &PipboyPlayerInfoData_ValueKeySC));
-        damages.Append(item);
-        item.Release();
+        rScaleformTotalDamageData.CreateObject(scaleformEntry);
+        SetUInt(scaleformEntry, PipboyPlayerInfoMenu_ScaleformTypeKeySC, PipboyObject_GetPrimitiveMember_unsigned_int_PipboyMapMenu_2(record, &PipboyPlayerInfoData_TypeKeySC));
+        SetFloat(scaleformEntry, PipboyPlayerInfoMenu_ScaleformValueKeySC, PipboyObject_GetPrimitiveMember_float_ToggleRadioStationCommand(record, &PipboyPlayerInfoData_ValueKeySC));
+        rScaleformTotalDamageData.Append(scaleformEntry);
+        scaleformEntry.Release();
     }
-    MovieValue resistances;
-    MovieValue slots;
-    view->root->Read(BSFixedString_QString(&PipboyPlayerInfoData_TotalResistKeySC), resistances);
-    view->root->Read(BSFixedString_QString(&PipboyPlayerInfoData_SlotResistKeySC), slots);
-    resistances.ClearElements();
-    slots.ClearElements();
+    MovieValue rScaleformTotalResistData;
+    MovieValue rScaleformTotalSlotData;
+    view->root->Read(BSFixedString_QString(&PipboyPlayerInfoData_TotalResistKeySC), rScaleformTotalResistData);
+    view->root->Read(BSFixedString_QString(&PipboyPlayerInfoData_SlotResistKeySC), rScaleformTotalSlotData);
+    rScaleformTotalResistData.ClearElements();
+    rScaleformTotalSlotData.ClearElements();
     PipCollection* resistanceData = PipboyObject_GetMember_PipboyArray_PipboyLogMenu(player, &PipboyPlayerInfoData_TotalResistKeySC);
     PipCollection* slotData = PipboyObject_GetMember_PipboyArray_PipboyLogMenu(player, &PipboyPlayerInfoData_SlotResistKeySC);
     for (uint32_t i = 0; i < PipboyArray_GetSize(resistanceData); ++i) {
         PipObject* record = resistanceData->children.objects[i];
-        MovieValue item;
-        resistances.CreateObject(item);
-        SetUInt(item, PipboyPlayerInfoMenu_ScaleformTypeKeySC, PipboyObject_GetPrimitiveMember_unsigned_int_PipboyMapMenu_2(record, &PipboyPlayerInfoData_TypeKeySC));
-        SetFloat(item, PipboyPlayerInfoMenu_ScaleformValueKeySC, PipboyObject_GetPrimitiveMember_float_ToggleRadioStationCommand(record, &PipboyPlayerInfoData_ValueKeySC));
-        resistances.Append(item);
-        item.Release();
+        MovieValue scaleformEntry;
+        rScaleformTotalResistData.CreateObject(scaleformEntry);
+        SetUInt(scaleformEntry, PipboyPlayerInfoMenu_ScaleformTypeKeySC, PipboyObject_GetPrimitiveMember_unsigned_int_PipboyMapMenu_2(record, &PipboyPlayerInfoData_TypeKeySC));
+        SetFloat(scaleformEntry, PipboyPlayerInfoMenu_ScaleformValueKeySC, PipboyObject_GetPrimitiveMember_float_ToggleRadioStationCommand(record, &PipboyPlayerInfoData_ValueKeySC));
+        rScaleformTotalResistData.Append(scaleformEntry);
+        scaleformEntry.Release();
     }
-    MovieValue group, item;
+    MovieValue scaleformArray, scaleformEntry;
     for (uint32_t i = 0; i < PipboyArray_GetSize(slotData); ++i) {
         PipCollection* members = slotData->children.groups[i];
-        Scaleform_GFx_Movie_CreateArray(slots.objectInterface->movie, &group);
+        Scaleform_GFx_Movie_CreateArray(rScaleformTotalSlotData.objectInterface->movie, &scaleformArray);
         for (uint32_t j = 0; j < PipboyArray_GetSize(members); ++j) {
             PipObject* record = members->children.objects[j];
-            slots.CreateObject(item);
-            SetUInt(item, PipboyPlayerInfoMenu_ScaleformTypeKeySC, PipboyObject_GetPrimitiveMember_unsigned_int_PipboyMapMenu_2(record, &PipboyPlayerInfoData_TypeKeySC));
-            SetFloat(item, PipboyPlayerInfoMenu_ScaleformValueKeySC, PipboyObject_GetPrimitiveMember_float_ToggleRadioStationCommand(record, &PipboyPlayerInfoData_ValueKeySC));
-            group.Append(item);
+            rScaleformTotalSlotData.CreateObject(scaleformEntry);
+            SetUInt(scaleformEntry, PipboyPlayerInfoMenu_ScaleformTypeKeySC, PipboyObject_GetPrimitiveMember_unsigned_int_PipboyMapMenu_2(record, &PipboyPlayerInfoData_TypeKeySC));
+            SetFloat(scaleformEntry, PipboyPlayerInfoMenu_ScaleformValueKeySC, PipboyObject_GetPrimitiveMember_float_ToggleRadioStationCommand(record, &PipboyPlayerInfoData_ValueKeySC));
+            scaleformArray.Append(scaleformEntry);
         }
-        slots.Append(group);
+        rScaleformTotalSlotData.Append(scaleformArray);
     }
-    item.Release();
-    group.Release();
-    slots.Release();
-    resistances.Release();
-    damages.Release();
+    scaleformEntry.Release();
+    scaleformArray.Release();
+    rScaleformTotalSlotData.Release();
+    rScaleformTotalResistData.Release();
+    rScaleformTotalDamageData.Release();
     context.Leave();
 }
 }   // namespace ns_PipboyPlayerInfoMenu_UpdateData
@@ -370,10 +370,10 @@ namespace ns_PipboyPlayerInfoMenu_lambda_85331dbf_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool PipboyPlayerInfoMenu_lambda_85331dbf_operator_call(unsigned int* apValue, void** appObject)
+bool PipboyPlayerInfoMenu_lambda_85331dbf_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_PipboyPlayerInfoMenu_lambda_85331dbf_operator_call
@@ -383,10 +383,10 @@ namespace ns_PipboyPlayerInfoMenu_lambda_99b39168_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool PipboyPlayerInfoMenu_lambda_99b39168_operator_call(unsigned int* apValue, void** appObject)
+bool PipboyPlayerInfoMenu_lambda_99b39168_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_PipboyPlayerInfoMenu_lambda_99b39168_operator_call
@@ -397,9 +397,9 @@ namespace ns_PipboyPlayerInfoMenu_lambda_9d2f138e_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool PipboyPlayerInfoMenu_lambda_9d2f138e_operator_call(void*, void** handle)
+bool PipboyPlayerInfoMenu_lambda_9d2f138e_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_PipboyPlayerInfoMenu_lambda_9d2f138e_operator_call
@@ -413,9 +413,9 @@ extern EventSource* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(EventSource* source, EventSink* sink);
 
 // Hands the sink to the global source; always succeeds.
-bool PipboyPlayerInfoMenu_lambda_9d2f138e_helper_func_cdecl(EventSink* sink)
+bool PipboyPlayerInfoMenu_lambda_9d2f138e_helper_func_cdecl(EventSink* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, sink);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_PipboyPlayerInfoMenu_lambda_9d2f138e_helper_func_cdecl
@@ -427,10 +427,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool PipboyPlayerInfoMenu_lambda_6b9f353a_operator_call(void* context, ManagedObject* const& object)
+bool PipboyPlayerInfoMenu_lambda_6b9f353a_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -496,10 +496,10 @@ struct Owner {
 };
 
 // src: reasoned name (hash-table find returning the mapped value, or 0)
-void* ScatterTableFindValue(Owner* self, const uint64_t& key)
+void* ScatterTableFindValue(Owner* self, const uint64_t& arName)
 {
     void* value = 0;
-    ScatterEntry* e = self->table.find(key);
+    ScatterEntry* e = self->table.find(arName);
     if (e)
         value = e->value;
     return value;

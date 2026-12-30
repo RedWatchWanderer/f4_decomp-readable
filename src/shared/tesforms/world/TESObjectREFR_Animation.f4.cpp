@@ -361,13 +361,13 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject,
 bool TESObjectREFR::IsAnimationGraphInactive()
 {
     bool result = false;
-    ManagerPtr manager;
-    if (GetAnimationGraphManager(manager)) {
-        bool inactive = true;
-        InactiveGraphCheckFunctor check = { inactive };
-        AnimationSystemUtils::VisithkbGraphFunctor<InactiveGraphCheckFunctor> visitor = { check };
-        manager->ForEachAnimationGraph(visitor);
-        result = inactive;
+    ManagerPtr spmanager;
+    if (GetAnimationGraphManager(spmanager)) {
+        bool bisInactive = true;
+        InactiveGraphCheckFunctor graphVisitFunc = { bisInactive };
+        AnimationSystemUtils::VisithkbGraphFunctor<InactiveGraphCheckFunctor> hkbgraphVisitor = { graphVisitFunc };
+        spmanager->ForEachAnimationGraph(hkbgraphVisitor);
+        result = bisInactive;
     }
     return result;
 }

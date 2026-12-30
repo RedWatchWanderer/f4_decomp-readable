@@ -30,10 +30,10 @@ namespace ns_LockpickingMenu_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool LockpickingMenu_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
+bool LockpickingMenu_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_LockpickingMenu_lambda_3917b636_operator_call
@@ -45,10 +45,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool LockpickingMenu_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool LockpickingMenu_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -122,9 +122,9 @@ Owner* LocksPicked_QEventSource(Object* object);
 void BSTEventSource_LocksPicked_Event_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void LocksPicked_RegisterSink(Object* object)
+void LocksPicked_RegisterSink(Object* apSink)
 {
-    BSTEventSource_LocksPicked_Event_RegisterSink(LocksPicked_QEventSource(object), object);
+    BSTEventSource_LocksPicked_Event_RegisterSink(LocksPicked_QEventSource(apSink), apSink);
 }
 }   // namespace ns_LocksPicked_RegisterSink
 
@@ -136,9 +136,9 @@ Owner* LocksPicked_QEventSource(Object* object);
 void BSTEventSource_LocksPicked_Event_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void LocksPicked_UnregisterSink(Object* object)
+void LocksPicked_UnregisterSink(Object* apSink)
 {
-    BSTEventSource_LocksPicked_Event_UnregisterSink(LocksPicked_QEventSource(object), object);
+    BSTEventSource_LocksPicked_Event_UnregisterSink(LocksPicked_QEventSource(apSink), apSink);
 }
 }   // namespace ns_LocksPicked_UnregisterSink
 
@@ -293,15 +293,15 @@ struct LockpickingMenu {
 void LockpickingMenu_CreateSweetSpot(LockpickingMenu* menu) throw();
 int IMenu_ProcessMessage(LockpickingMenu* menu, UIMessage* message) throw();
 
-int LockpickingMenu::ProcessMessage(UIMessage& message)
+int LockpickingMenu::ProcessMessage(UIMessage& arMessage)
 {
     ScopedLockMenuMemory memory;
-    switch (message.eType) {
+    switch (arMessage.eType) {
     case 1:
         LockpickingMenu_CreateSweetSpot(this);
         return 0;
     default:
-        return IMenu_ProcessMessage(this, &message);
+        return IMenu_ProcessMessage(this, &arMessage);
     }
 }
 }   // namespace ns_LockpickingMenu_ProcessMessage
@@ -391,19 +391,19 @@ void LockpickingMenu_RotateLockInputHelper(LockpickingMenu* menu, float value); 
 // src: RTTI (slot 4 of LockpickingMenu's vtable for its input handler at +0x10); the function's name is not known.
 // Rotates the lock by the cubed thumbstick value (scaled by speed and frame time) for the rotate control, or turns the
 // pick for the pick control, and marks the event handled.
-void LockpickingMenu_HandleEvent_ThumbstickEvent(LockpickingInputHandler* handler, ThumbstickEvent* event)
+void LockpickingMenu_HandleEvent_ThumbstickEvent(LockpickingInputHandler* handler, ThumbstickEvent* apEvent)
 {
     if (!reinterpret_cast<LockpickingInputHandlerView*>(handler)->unk1A2 &&
-        *reinterpret_cast<const void* const*>(event->QUserEvent()) == strRotatePick) {
-        float value = event->fXValue;
+        *reinterpret_cast<const void* const*>(apEvent->QUserEvent()) == strRotatePick) {
+        float value = apEvent->fXValue;
         LockpickingMenu_RotateLockpick(reinterpret_cast<LockpickingMenu*>(reinterpret_cast<char*>(handler) - 0x10), value * value * value * fPickRotationSpeed_uValue_str * appTimer_fRealTimeDelta);
-        event->eHandled = 2;
+        apEvent->eHandled = 2;
         return;
     }
-    if (*reinterpret_cast<const void* const*>(event->QUserEvent()) == strRotateLock) {
-        LockpickingMenu_RotateLockInputHelper(reinterpret_cast<LockpickingMenu*>(reinterpret_cast<char*>(handler) - 0x10), event->fXValue);
+    if (*reinterpret_cast<const void* const*>(apEvent->QUserEvent()) == strRotateLock) {
+        LockpickingMenu_RotateLockInputHelper(reinterpret_cast<LockpickingMenu*>(reinterpret_cast<char*>(handler) - 0x10), apEvent->fXValue);
     }
-    event->eHandled = 2;
+    apEvent->eHandled = 2;
 }
 }   // namespace ns_LockpickingMenu_HandleEvent_ThumbstickEvent
 
@@ -444,15 +444,15 @@ void LockpickingMenu_RotateLockpick(LockpickingMenu* menu, float delta);  // tur
 
 // src: modding community (BSInputEventUser::OnMouseMoveEvent, slot 6) and RTTI (LockpickingMenu). Turns the pick by
 // the horizontal mouse move when the move is the pick control and the menu is not busy; the event stops here.
-void OnMouseMoveEvent(LockpickingMenuInputView* input, LockpickMouseMoveEvent* event)
+void OnMouseMoveEvent(LockpickingMenuInputView* input, LockpickMouseMoveEvent* apEvent)
 {
     if (!input->busy) {
-        if (event->GetUserEvent()->data == strRotatePick.data) {
+        if (apEvent->GetUserEvent()->data == strRotatePick.data) {
             LockpickingMenu_RotateLockpick(reinterpret_cast<LockpickingMenu*>(reinterpret_cast<char*>(input) - 0x10),
-                          (float)event->mouseInputX * fPickMouseRotationSpeed_uValue_str * appTimer_fRealTimeDelta);
+                          (float)apEvent->mouseInputX * fPickMouseRotationSpeed_uValue_str * appTimer_fRealTimeDelta);
         }
     }
-    event->handled = 2;
+    apEvent->handled = 2;
 }
 }   // namespace ns_LockpickingMenu_HandleEvent_MouseMoveEvent
 
@@ -483,15 +483,15 @@ void IMenu_HandleEvent(LockpickingInputHandler* handler, ButtonEvent* event);   
 
 // src: RTTI (slot 8 of LockpickingMenu's vtable for its input handler at +0x10); the function's name is not known.
 // For its control, turns the pick by the event's value and marks the event handled; other events go to the base.
-void LockpickingMenu_HandleEvent_ButtonEvent(LockpickingInputHandler* handler, ButtonEvent* event)
+void LockpickingMenu_HandleEvent_ButtonEvent(LockpickingInputHandler* handler, ButtonEvent* apEvent)
 {
-    if (*reinterpret_cast<const void* const*>(event->QUserEvent()) == strRotateLock) {
-        LockpickingMenu_RotateLockInputHelper(reinterpret_cast<LockpickingMenu*>(reinterpret_cast<char*>(handler) - 0x10), event->fValue);
-        event->eHandled = 2;
+    if (*reinterpret_cast<const void* const*>(apEvent->QUserEvent()) == strRotateLock) {
+        LockpickingMenu_RotateLockInputHelper(reinterpret_cast<LockpickingMenu*>(reinterpret_cast<char*>(handler) - 0x10), apEvent->fValue);
+        apEvent->eHandled = 2;
         return;
     }
-    if (IMenu_ShouldHandleEvent(handler, event)) {
-        IMenu_HandleEvent(handler, event);
+    if (IMenu_ShouldHandleEvent(handler, apEvent)) {
+        IMenu_HandleEvent(handler, apEvent);
     }
 }
 }   // namespace ns_LockpickingMenu_HandleEvent_ButtonEvent
@@ -735,23 +735,23 @@ struct LockpickingMenu
     void PlayAnimation(NiControllerManager* key, NiControllerSequence* obj);
 };
 
-void LockpickingMenu::PlayAnimation(NiControllerManager* key, NiControllerSequence* obj)
+void LockpickingMenu::PlayAnimation(NiControllerManager* apAnimManager, NiControllerSequence* apAnim)
 {
-    if (!key)
+    if (!apAnimManager)
         return;
-    if (!obj)
+    if (!apAnim)
         return;
 
-    NiControllerSequence_Activate(obj, 0, true, real_3f800000, 0.0f, 0, false);
+    NiControllerSequence_Activate(apAnim, 0, true, real_3f800000, 0.0f, 0, false);
 
-    if (key == pLockAnimManager)
+    if (apAnimManager == pLockAnimManager)
     {
-        pCurrLockAnim = obj;
+        pCurrLockAnim = apAnim;
         fCurrLockAnimElapsedSecs = 0;
     }
     else
     {
-        pCurrPickAnim = obj;
+        pCurrPickAnim = apAnim;
         fCurrPickAnimElapsedSecs = 0;
     }
     bAnimating = true;
@@ -844,22 +844,22 @@ struct Request
     uint32_t f18;
 };
 
-void LockpickingMenu::RotateLockModel(float angle)
+void LockpickingMenu::RotateLockModel(float afAngle)
 {
     if (!hLockModel || !hLockModel->target)
         return;
     NiControllerSequence* seq = pLockRotateAnim;
-    Request req;
-    *(float*)((char*)&req + 0x00) = 0.0f;
-    *(uint64_t*)((char*)&req + 0x08) = 0;
-    *(uint64_t*)((char*)&req + 0x10) = 1;
-    *(uint32_t*)((char*)&req + 0x18) = 0;
+    Request UpdateData;
+    *(float*)((char*)&UpdateData + 0x00) = 0.0f;
+    *(uint64_t*)((char*)&UpdateData + 0x08) = 0;
+    *(uint64_t*)((char*)&UpdateData + 0x10) = 1;
+    *(uint32_t*)((char*)&UpdateData + 0x18) = 0;
     if (!seq)
         return;
-    float ratio = angle / fLockMaxAngle_uValue_str;
+    float ratio = afAngle / fLockMaxAngle_uValue_str;
     float phase = (seq->m_fEndKeyTime - seq->m_fBeginKeyTime) * ratio + seq->m_fBeginKeyTime;
     NiControllerSequence_SetPhase(seq, phase, false);
-    NiAVObject_Update(hLockModel->target, &req);
+    NiAVObject_Update(hLockModel->target, &UpdateData);
 }
 }   // namespace ns_LockpickingMenu_RotateLockModel
 
@@ -1049,10 +1049,10 @@ namespace ns_LockpickingMenu_lambda_5e52271f_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool LockpickingMenu_lambda_5e52271f_operator_call(unsigned int* apValue, void** appObject)
+bool LockpickingMenu_lambda_5e52271f_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_LockpickingMenu_lambda_5e52271f_operator_call
@@ -1081,10 +1081,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool LockpickingMenu_lambda_cea219aa_operator_call(void* context, Entry** item)
+bool LockpickingMenu_lambda_cea219aa_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -1102,10 +1102,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool LockpickingMenu_lambda_cea219aa_helper_func_cdecl(ManagedObject* const& object)
+bool LockpickingMenu_lambda_cea219aa_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1121,9 +1121,9 @@ namespace ns_LockpickingMenu_lambda_c16bfc13_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool LockpickingMenu_lambda_c16bfc13_operator_call(void*, void** handle)
+bool LockpickingMenu_lambda_c16bfc13_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_LockpickingMenu_lambda_c16bfc13_operator_call
@@ -1133,9 +1133,9 @@ namespace ns_LockpickingMenu_lambda_c16bfc13_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
-bool LockpickingMenu_lambda_c16bfc13_helper_func_cdecl(void* entry)
+bool LockpickingMenu_lambda_c16bfc13_helper_func_cdecl(void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_LockpickingMenu_lambda_c16bfc13_helper_func_cdecl
@@ -1164,11 +1164,11 @@ struct PointerArray {
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_BSTEventSink_LocksPicked_Event(PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_LocksPicked_Event(PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (array->elements[i] == item) {
+    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
+        if (arArray->elements[i] == arValue) {
             index = i;
         }
     }
@@ -1191,11 +1191,11 @@ struct BSTEventSinkLocksPicked_EventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray(BSTEventSinkLocksPicked_EventPtrArray& array, BSTEventSinkLocksPicked_Event*& key, BSTEventSinkLocksPicked_EventEqualFunctor& equal)
+bool IsInArray(BSTEventSinkLocksPicked_EventPtrArray& arArray, BSTEventSinkLocksPicked_Event*& arValue, BSTEventSinkLocksPicked_EventEqualFunctor& arFunctor)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkLocksPicked_Event**>(array.data)[i], key)) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (arFunctor(static_cast<BSTEventSinkLocksPicked_Event**>(arArray.data)[i], arValue)) {
             index = i;
         }
     }
@@ -1213,11 +1213,11 @@ struct BSTEventSinkLocksPicked_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBa
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray(BSTEventSinkLocksPicked_EventPtrArray& array, BSTEventSinkLocksPicked_Event*& key)
+bool IsInArray(BSTEventSinkLocksPicked_EventPtrArray& arArray, BSTEventSinkLocksPicked_Event*& arValue)
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkLocksPicked_Event**>(array.data)[i] == key) {
+    for (uint32_t i = 0; i < arArray.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkLocksPicked_Event**>(arArray.data)[i] == arValue) {
             index = i;
         }
     }
@@ -1297,11 +1297,11 @@ Menu* TMenuFactory_LockpickingMenu_g_pLockpickingMenuNameA_CreateMenu(Argument* 
 void UI_RegisterMenu(UI* ui, const char* name, Menu* (*create)(Argument*), Argument* argument);
 
 // Registers the LockpickingMenu creator with the UI, creating the UI on first use.  src: STRING "LockpickingMenu"
-Registration* TMenuFactory_LockpickingMenu_g_pLockpickingMenuNameA_ctor(Registration* registration, Argument* argument)
+Registration* TMenuFactory_LockpickingMenu_g_pLockpickingMenuNameA_ctor(Registration* registration, Argument* apfStaticUpdate)
 {
     if (!BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer)
         BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer = UI_ctor(&BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
-    UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "LockpickingMenu", TMenuFactory_LockpickingMenu_g_pLockpickingMenuNameA_CreateMenu, argument);
+    UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "LockpickingMenu", TMenuFactory_LockpickingMenu_g_pLockpickingMenuNameA_CreateMenu, apfStaticUpdate);
     return registration;
 }
 }   // namespace ns_TMenuFactory_LockpickingMenu_g_pLockpickingMenuNameA_ctor
@@ -1406,12 +1406,12 @@ struct BSTEventSinkLocksPicked_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBa
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkLocksPicked_EventPtrArray::Add(BSTEventSinkLocksPicked_Event* const& item)
+uint32_t BSTEventSinkLocksPicked_EventPtrArray::Add(BSTEventSinkLocksPicked_Event* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkLocksPicked_Event*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkLocksPicked_Event**>(data)[index]) BSTEventSinkLocksPicked_Event*(item);
+        new (&static_cast<BSTEventSinkLocksPicked_Event**>(data)[index]) BSTEventSinkLocksPicked_Event*(aValue);
     }
     return index;
 }
@@ -1445,10 +1445,10 @@ struct BSTEventSinkLocksPicked_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBa
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkLocksPicked_EventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkLocksPicked_EventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -1485,9 +1485,9 @@ struct BSTEventSinkLocksPicked_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBa
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkLocksPicked_EventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkLocksPicked_EventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkLocksPicked_Event*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkLocksPicked_Event*));
 }
 }   // namespace ns_BSTArray_BSTEventSink_LocksPicked_Event_BSTArrayHeapAllocator_MoveItems
 
@@ -1601,7 +1601,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_LocksPicked_Event_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_LocksPicked_Event_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -1615,7 +1615,7 @@ void Unknown::BSTEventSource_LocksPicked_Event_Notify(const UnknownEvent* event)
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -1687,16 +1687,16 @@ struct RegistrationLists
 };
 
 // Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_LocksPicked_Event_RegisterSink(RegistrationLists* lists, void* item)
+void BSTEventSource_LocksPicked_Event_RegisterSink(RegistrationLists* lists, void* pSink)
 {
-	if (!item)
+	if (!pSink)
 		return;
 	BSSpinLock_Lock(&lists->lock, 0);
 	if (lists->useActive > 0)
-		lists->active.AddUnique(item);
+		lists->active.AddUnique(pSink);
 	else
-		lists->inactive.AddUnique(item);
-	uint32_t index = lists->pending.Find(item);
+		lists->inactive.AddUnique(pSink);
+	uint32_t index = lists->pending.Find(pSink);
 	if (index != 0xFFFFFFFF)
 		lists->pending.RemoveAt(index);
 	lists->lock.Unlock();
@@ -1758,15 +1758,15 @@ struct EventSinkLists
 void BSTArray_BSTEventSink_LocksPicked_Event_BSTArrayHeapAllocator_RemoveFast(SinkArray* list, uint32_t index, uint32_t count);
 
 // Removes a sink (or queues the removal while an event is being sent) and drops it from the pending additions.
-void BSTEventSource_LocksPicked_Event_UnregisterSink(EventSinkLists* source, void* sink)
+void BSTEventSource_LocksPicked_Event_UnregisterSink(EventSinkLists* source, void* pSink)
 {
-    if (!sink)
+    if (!pSink)
         return;
     BSSpinLock_Lock(&source->lock, 0);
     if (source->notifying > 0)
     {
         SinkArray* list = &source->pendingUnregisters;
-        if (source->pendingUnregisters.Find(sink) == 0xFFFFFFFF)
+        if (source->pendingUnregisters.Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -1774,18 +1774,18 @@ void BSTEventSource_LocksPicked_Event_UnregisterSink(EventSinkLists* source, voi
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
     else
     {
         SinkArray* list = &source->sinks;
-        uint32_t found = list->Find(sink);
+        uint32_t found = list->Find(pSink);
         if (found != 0xFFFFFFFF)
             BSTArray_BSTEventSink_LocksPicked_Event_BSTArrayHeapAllocator_RemoveFast(list, found, 1);
     }
-    uint32_t index = source->pendingRegisters.Find(sink);
+    uint32_t index = source->pendingRegisters.Find(pSink);
     if (index != 0xFFFFFFFF)
         source->pendingRegisters.RemoveAt(index);
     source->lock.Unlock();

@@ -35,10 +35,10 @@ struct LocalHknpBodyReference
     void** vtable;
 };
 
-void finishLoadedObjecthknpBodyReference(LocalHknpBodyReference* object)
+void finishLoadedObjecthknpBodyReference(LocalHknpBodyReference* p)
 {
-    if (object)
-        object->vtable = hknpBodyReference_vftable;
+    if (p)
+        p->vtable = hknpBodyReference_vftable;
 }
 }   // namespace ns_finishLoadedObjecthknpBodyReference
 

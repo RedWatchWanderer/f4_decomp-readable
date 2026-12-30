@@ -23,10 +23,10 @@ namespace ns_BleedoutCameraState_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool BleedoutCameraState_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
+bool BleedoutCameraState_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_BleedoutCameraState_lambda_3917b636_operator_call
@@ -44,10 +44,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool BleedoutCameraState_lambda_4b841932_operator_call(void* context, Entry** item)
+bool BleedoutCameraState_lambda_4b841932_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -336,30 +336,30 @@ void BleedoutCameraState::Update(BSTSmartPointer<TESCameraState> &) {
   bool found = false;
   for (unsigned i = 0; !found && i < 4; ++i) {
     if (i || cameraRotation == NiMatrix3_IDENTITY) {
-      NiQuaternion q;
+      NiQuaternion newRotation;
       if (!useActor) {
-        q.FromEulerAnglesXYZ(pitch, 0.0f, startHeading + 90.0f * i);
+        newRotation.FromEulerAnglesXYZ(pitch, 0.0f, startHeading + 90.0f * i);
       } else {
         NiPointer<Actor> actor;
         float actorHeading = camera->GetCameraTarget(actor)
                                  ? actor->methods->GetHeading(actor.ptr)
                                  : 0.0f;
-        q.FromEulerAnglesXYZ(pitch, 0.0f, actorHeading + headingOffset);
+        newRotation.FromEulerAnglesXYZ(pitch, 0.0f, actorHeading + headingOffset);
         actor.release();
       }
-      q.ToRotation(cameraRotation);
+      newRotation.ToRotation(cameraRotation);
     }
     found = UpdateTranslation(position, cameraRotation);
   }
   if (found) {
-    NiPointer<NiNode> node;
-    if (camera->TESCamera_GetCameraRoot(node)) {
-      node->local.rotate = cameraRotation;
-      node->local.translate = position;
+    NiPointer<NiNode> spcameraRoot;
+    if (camera->TESCamera_GetCameraRoot(spcameraRoot)) {
+      spcameraRoot->local.rotate = cameraRotation;
+      spcameraRoot->local.translate = position;
       NiUpdateData update;
-      node->NiAVObject_Update(update);
+      spcameraRoot->NiAVObject_Update(update);
     }
-    node.release();
+    spcameraRoot.release();
   }
 }
 }   // namespace ns_BleedoutCameraState_Update
@@ -420,23 +420,23 @@ inline void releaseActor(NiPointer<Actor>& p)
 }
 
 // src: PC_PDB_2019 0x141242b20
-void BleedoutCameraState::UpdateRotation(NiQuaternion& out, float angle) const
+void BleedoutCameraState::UpdateRotation(NiQuaternion& arRotation, float afHeadingOffset) const
 {
     const char* self = (const char*)this;
     if (!*(const bool*)(self + 0x190))
     {
-        float a = angle + *(const float*)(self + 0x17c);
-        out.FromEulerAnglesXYZ(*(const float*)(self + 0x174), 0.0f, a);
+        float a = afHeadingOffset + *(const float*)(self + 0x17c);
+        arRotation.FromEulerAnglesXYZ(*(const float*)(self + 0x174), 0.0f, a);
     }
     else
     {
         PlayerCamera* cam = *(PlayerCamera**)(self + 0x18);
-        NiPointer<Actor> target;
-        target.ptr = 0;
-        float y = cam->GetCameraTarget(target) ? target.ptr->vtable->getAngle(target.ptr) : 0.0f;
+        NiPointer<Actor> spTarget;
+        spTarget.ptr = 0;
+        float y = cam->GetCameraTarget(spTarget) ? spTarget.ptr->vtable->getAngle(spTarget.ptr) : 0.0f;
         float a = y + *(const float*)(self + 0x178);
-        out.FromEulerAnglesXYZ(*(const float*)(self + 0x174), 0.0f, a);
-        releaseActor(target);
+        arRotation.FromEulerAnglesXYZ(*(const float*)(self + 0x174), 0.0f, a);
+        releaseActor(spTarget);
     }
 }
 }   // namespace ns_BleedoutCameraState_UpdateRotation
@@ -457,10 +457,10 @@ namespace ns_BleedoutCameraState_lambda_8d940afe_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool BleedoutCameraState_lambda_8d940afe_operator_call(unsigned int* apValue, void** appObject)
+bool BleedoutCameraState_lambda_8d940afe_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_BleedoutCameraState_lambda_8d940afe_operator_call
@@ -481,9 +481,9 @@ namespace ns_BleedoutCameraState_lambda_bc19f360_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
-bool BleedoutCameraState_lambda_bc19f360_helper_func_cdecl(void* entry)
+bool BleedoutCameraState_lambda_bc19f360_helper_func_cdecl(void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BleedoutCameraState_lambda_bc19f360_helper_func_cdecl

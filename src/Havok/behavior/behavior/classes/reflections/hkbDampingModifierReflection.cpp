@@ -24,9 +24,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbDampingModifier(Object* apArg1)
+void cleanupLoadedObjecthkbDampingModifier(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkbDampingModifier
 
@@ -36,9 +36,9 @@ void hkbDampingModifier_ctor_hkFinishLoadedObjectFlag(void* out, int value);
 
 void* getVtablehkbDampingModifier()
 {
-    uint8_t buffer[0xb8];
-    hkbDampingModifier_ctor_hkFinishLoadedObjectFlag(buffer, 0);
-    return *(void**)buffer;
+    uint8_t u[0xb8];
+    hkbDampingModifier_ctor_hkFinishLoadedObjectFlag(u, 0);
+    return *(void**)u;
 }
 }   // namespace ns_getVtablehkbDampingModifier
 

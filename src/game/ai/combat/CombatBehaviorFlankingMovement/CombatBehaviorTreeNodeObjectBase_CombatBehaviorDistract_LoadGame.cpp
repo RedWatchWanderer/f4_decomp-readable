@@ -72,8 +72,8 @@ public:
 
 // Pushes a new CombatBehaviorDistract and loads its state.  src: modding community (Buffout 4 PDB)
 template <>
-void CombatBehaviorTreeNodeObjectBase<CombatBehaviorDistract>::LoadGame(CombatBehaviorThread* thread, BGSLoadFormBuffer* buffer)
+void CombatBehaviorTreeNodeObjectBase<CombatBehaviorDistract>::LoadGame(CombatBehaviorThread* apThread, BGSLoadFormBuffer* apLoadGameBuffer)
 {
-    thread->stack.Allocate<CombatBehaviorDistract>();
-    thread->GetObject<CombatBehaviorDistract>()->LoadGame(buffer);
+    apThread->stack.Allocate<CombatBehaviorDistract>();
+    apThread->GetObject<CombatBehaviorDistract>()->LoadGame(apLoadGameBuffer);
 }

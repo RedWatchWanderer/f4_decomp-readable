@@ -118,21 +118,21 @@ void CenterPlacementItem(const ContextData &arContext, NiPoint3 &arItemLoc, floa
     NiMatrix3 boundRotation;
     boundRotation.FromEulerAnglesZXY(arfItemZRot, 0, 0);
     NiPoint3 offset = boundRotation * Workshop_ItemBoundOffset;
-    NiTransform offsetTransfInv, offsetTransf;
-    offsetTransfInv.m_fScale = 1.0f;
+    NiTransform offsetTransf, offsetTransfInv;
     offsetTransf.m_fScale = 1.0f;
-    offsetTransfInv.MakeIdentity();
+    offsetTransfInv.m_fScale = 1.0f;
     offsetTransf.MakeIdentity();
+    offsetTransfInv.MakeIdentity();
     NiPoint3 inverted;
     inverted.x = -offset.x;
-    offsetTransf.m_Translate.x = offset.x;
+    offsetTransfInv.m_Translate.x = offset.x;
     inverted.y = -offset.y;
-    offsetTransf.m_Translate.y = offset.y;
+    offsetTransfInv.m_Translate.y = offset.y;
     inverted.z = -offset.z;
-    offsetTransf.m_Translate.z = offset.z;
-    offsetTransfInv.m_Translate.x = inverted.x;
-    offsetTransfInv.m_Translate.y = inverted.y;
-    offsetTransfInv.m_Translate.z = inverted.z;
+    offsetTransfInv.m_Translate.z = offset.z;
+    offsetTransf.m_Translate.x = inverted.x;
+    offsetTransf.m_Translate.y = inverted.y;
+    offsetTransf.m_Translate.z = inverted.z;
     NiTransform rotTransf;
     rotTransf.m_fScale = 1.0f;
     rotTransf.MakeIdentity();
@@ -144,7 +144,7 @@ void CenterPlacementItem(const ContextData &arContext, NiPoint3 &arItemLoc, floa
     finalTransf.m_Translate.z = NiPoint3::ZERO.z;
     finalTransf.m_Rotate.FromEulerAnglesZXY(relativeAngle, 0, 0);
     finalTransf.m_fScale = 1.0f;
-    AssignTransform(finalTransf, loadTransform(Compose(Compose(Compose(offsetTransf, rotTransf), offsetTransfInv),
+    AssignTransform(finalTransf, loadTransform(Compose(Compose(Compose(offsetTransfInv, rotTransf), offsetTransf),
                                                        finalTransf)));
     NiPoint3 finalRotEuler;
     finalTransf.m_Rotate.ToEulerAnglesZXY(finalRotEuler.z, finalRotEuler.x, finalRotEuler.y);

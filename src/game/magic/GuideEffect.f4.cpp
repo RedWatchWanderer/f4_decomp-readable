@@ -123,11 +123,11 @@ bool FindNearestObjective(ClosestQuestTarget& arResult)
     arResult.pQuest = 0;
     arResult.pTarget = 0;
     arResult.hTrackingRef = BSUntypedPointerHandle_21_5_hNull;
-    FindNearestObjectiveFunctor kFunctor;
-    kFunctor.pQuest = 0;
-    kFunctor.pTarget = 0;
-    kFunctor.hTrackingRef.uiHandle = 0;
-    kFunctor.fBestDistance = FLT_MAX;
+    FindNearestObjectiveFunctor functor;
+    functor.pQuest = 0;
+    functor.pTarget = 0;
+    functor.hTrackingRef.uiHandle = 0;
+    functor.fBestDistance = FLT_MAX;
     {
         PlayerCharacter* pPlayer = pPlayer_2;
         BSAutoLock<BSSpinLock> kLock(pPlayer->QuestTargetLock);
@@ -151,15 +151,15 @@ bool FindNearestObjective(ClosestQuestTarget& arResult)
         BSContainer::ForEachResult eResult = BSContainer::kContinue;
         while (pEntry != pEnd && eResult == BSContainer::kContinue)
         {
-            eResult = kFunctor(pEntry->pKey, pEntry->pValue);
+            eResult = functor(pEntry->pKey, pEntry->pValue);
             do
                 ++pEntry;
             while (pEntry < pTableEnd && !pEntry->pNext);
         }
     }
-    arResult.pQuest = kFunctor.pQuest;
-    arResult.pTarget = kFunctor.pTarget;
-    arResult.hTrackingRef = kFunctor.hTrackingRef;
+    arResult.pQuest = functor.pQuest;
+    arResult.pTarget = functor.pTarget;
+    arResult.hTrackingRef = functor.hTrackingRef;
     return arResult.pTarget != 0;
 }
 }
@@ -368,10 +368,10 @@ public:
 void GuideEffect::Finish()
 {
     for (uint32_t i = 0; i < hazardsA.size; ++i) {
-        NiPointer<Hazard> spHazard;
-        BSPointerHandleManagerInterface<Hazard, HandleManager>::GetSmartPointer(hazardsA[i], spHazard);
-        if (spHazard) {
-            spHazard->Kill();
+        NiPointer<Hazard> sphazard;
+        BSPointerHandleManagerInterface<Hazard, HandleManager>::GetSmartPointer(hazardsA[i], sphazard);
+        if (sphazard) {
+            sphazard->Kill();
         }
     }
 }

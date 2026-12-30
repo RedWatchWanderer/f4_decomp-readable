@@ -338,9 +338,9 @@ void TESObjectREFR::RebuildBendableSpline(bool abCreatePhysics, NiAVObject* apOb
       if (!pNode)
       {
       } else {
-        NiPointer<NiAVObject> spOldChild;
-        pNode->DetachChildAt(0, spOldChild);
-        spOldChild = 0;
+        NiPointer<NiAVObject> spobj;
+        pNode->DetachChildAt(0, spobj);
+        spobj = 0;
         BSTextureSet* pTexSet = pBase->m_pTextureSet
             ? static_cast<BSTextureSet*>(GetOptionalEmbeddedMember(pBase->m_pTextureSet))
             : 0;
@@ -349,33 +349,33 @@ void TESObjectREFR::RebuildBendableSpline(bool abCreatePhysics, NiAVObject* apOb
         if (abCreatePhysics)
         {
             bhkWorld::RemoveObjects(apObj, true, true);
-            hkVector4f vStart;
-            hkVector4f vMid;
-            hkVector4f vEnd;
-            SetScaledVector(vStart, params.m_start);
-            SetScaledVector(vEnd, params.m_end);
-            if (vStart.allEqual<3>(vEnd, xmm_3a83126f3a83126f3a83126f3a83126f))
+            hkVector4f start;
+            hkVector4f midpointHK;
+            hkVector4f end;
+            SetScaledVector(start, params.m_start);
+            SetScaledVector(end, params.m_end);
+            if (start.allEqual<3>(end, xmm_3a83126f3a83126f3a83126f3a83126f))
             {
-                vStart.add(xmm_000000003c23d70a3c23d70a3c23d70a);
+                start.add(xmm_000000003c23d70a3c23d70a3c23d70a);
             }
-            NiPoint3 midPoint;
-            BSProceduralGeometry::BendableSpline::GetMidpoint(params, midPoint);
-            SetScaledVector(vMid, midPoint);
+            NiPoint3 midpoint;
+            BSProceduralGeometry::BendableSpline::GetMidpoint(params, midpoint);
+            SetScaledVector(midpointHK, midpoint);
             // Q14: SSE zero stored to vMid.w (distinct from _mm_xor_ps in NiUpdateData) to emit the game's unhoisted xorps; movss without CSE
-            vMid(3) = _mm_cvtss_f32(_mm_set1_ps(0.0f));
+            midpointHK(3) = _mm_cvtss_f32(_mm_set1_ps(0.0f));
             hknpCapsuleShape* pCap1;
-            pCap1 = hknpCapsuleShape::createCapsuleShape(vStart, vMid, (params.m_fThickness + params.m_fSlack) * fBS2HkScaleSC_TESObjectREFR);
-            hknpCapsuleShape* pCap2 = hknpCapsuleShape::createCapsuleShape(vMid, vEnd, (params.m_fSlack + params.m_fThickness) * fBS2HkScaleSC_TESObjectREFR);
-            hkLocalArray<hknpShapeInstance> shapes(2);
-            shapes.expandOne().setShape(pCap1);
+            pCap1 = hknpCapsuleShape::createCapsuleShape(start, midpointHK, (params.m_fThickness + params.m_fSlack) * fBS2HkScaleSC_TESObjectREFR);
+            hknpCapsuleShape* pCap2 = hknpCapsuleShape::createCapsuleShape(midpointHK, end, (params.m_fSlack + params.m_fThickness) * fBS2HkScaleSC_TESObjectREFR);
+            hkLocalArray<hknpShapeInstance> shapeInstanceA(2);
+            shapeInstanceA.expandOne().setShape(pCap1);
             pCap1->removeReference();
-            shapes.expandOne().setShape(pCap2);
+            shapeInstanceA.expandOne().setShape(pCap2);
             pCap2->removeReference();
-            hknpCompoundShapeCinfo cinfo;
-            cinfo.m_instances = shapes.begin();
-            cinfo.m_numInstances = shapes.getSize();
-            cinfo.m_capacity = shapes.getSize();
-            hknpDynamicCompoundShape* pCompound = new hknpDynamicCompoundShape(cinfo);
+            hknpCompoundShapeCinfo csInfo;
+            csInfo.m_instances = shapeInstanceA.begin();
+            csInfo.m_numInstances = shapeInstanceA.getSize();
+            csInfo.m_capacity = shapeInstanceA.getSize();
+            hknpDynamicCompoundShape* pCompound = new hknpDynamicCompoundShape(csInfo);
             hknpPhysicsSystemData* pSystemData = new hknpPhysicsSystemData();
             hknpBodyCinfo& bodyInfo = pSystemData->m_bodyCinfos.expandOne();
             bodyInfo.m_collisionFilterInfo = 0x30001;
@@ -397,8 +397,8 @@ void TESObjectREFR::RebuildBendableSpline(bool abCreatePhysics, NiAVObject* apOb
                 bhkNPCollisionObject* pCollision = new bhkNPCollisionObject(0, *pPhysSys);
                 pCollision->SetSceneObject(apObj);
                 {
-                  NiUpdateData updateData;
-                  pNode->Update(updateData);
+                  NiUpdateData UpdateData;
+                  pNode->Update(UpdateData);
                 }
                 if (pParentCell)
                 {
@@ -410,8 +410,8 @@ void TESObjectREFR::RebuildBendableSpline(bool abCreatePhysics, NiAVObject* apOb
                 }
             }
         }
-        NiUpdateData updateData;
-        pNode->Update(updateData);
+        NiUpdateData UpdateData;
+        pNode->Update(UpdateData);
       }
     } else {
         return;

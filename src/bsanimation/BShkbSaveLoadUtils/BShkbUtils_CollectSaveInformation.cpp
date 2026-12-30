@@ -1565,12 +1565,12 @@ void BShkbUtils::CollectSaveInformation(hkbCharacter& arCharacter, bool abSaveCl
                                             poseMatchingGenName);
                 hkbPoseMatchingGeneratorInternalState interalState;
                 pGenerator->getInternalState(interalState);
-                SavedPoseMatchingGenData poseMatcherData(interalState.m_currentMatch, interalState.m_bestMatch,
+                SavedPoseMatchingGenData saveData(interalState.m_currentMatch, interalState.m_bestMatch,
                                                          interalState.m_timeSinceBetterMatch, interalState.m_error,
                                                          pGenerator->m_mode, interalState.m_resetCurrentMatchLocalTime);
-                BSTTuple<BSFixedString, SavedPoseMatchingGenData> saveData(BSFixedString(poseMatchingGenName.QString()),
-                                                                           poseMatcherData);
-                arData.PoseMatchGeneratorData.Push(saveData);
+                BSTTuple<BSFixedString, SavedPoseMatchingGenData> poseMatcherData(BSFixedString(poseMatchingGenName.QString()),
+                                                                           saveData);
+                arData.PoseMatchGeneratorData.Push(poseMatcherData);
             }
         } else if (iType == HKB_NODE_TYPE_LAYER_GENERATOR) {
             hkbLayerGenerator* pGenerator = static_cast<hkbLayerGenerator*>(pNodeClone);

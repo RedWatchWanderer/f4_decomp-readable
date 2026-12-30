@@ -120,11 +120,11 @@ public:
     MovementMessageJump(float jumpHeight, unsigned char flags);
 };
 
-MovementMessageJump::MovementMessageJump(float jumpHeight, unsigned char flags)
+MovementMessageJump::MovementMessageJump(float afJumpHeight, unsigned char abClampJumpDistance)
     : MovementMessage()
 {
-    this->jumpHeight = jumpHeight;
-    this->flags = flags;
+    this->jumpHeight = afJumpHeight;
+    this->flags = abClampJumpDistance;
 }
 }   // namespace ns_MovementMessageJump_ctor_bool
 
@@ -413,19 +413,19 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_MovementMessa
 void BSTScatterTableBase_Rehash_MovementMessage(FactoryManager* manager);
 
 // Registers the factory with the factory manager, retrying until the registration is accepted.
-Factory* AutoRegisterPathing_ctor_MovementMessageJump(Factory* factory, uint32_t id)
+Factory* AutoRegisterPathing_ctor_MovementMessageJump(Factory* factory, uint32_t aiIdentifier)
 {
     bool inserted;
     uint32_t hash;
     Factory* owner;
 
     owner = factory;
-    uint32_t key = id;
+    uint32_t key = aiIdentifier;
     factory->vtable = &AutoRegisterFactory_vftable_MovementMessageJump;
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_MovementMessage()->manager;
     BSCRC32_GenerateCRC_2(&hash, key, 0);
     uint32_t bucket = hash;
-    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_MovementMessage_MovementMessageActorCollision(manager, manager->registry, bucket, &id, &owner, &inserted)) {
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_MovementMessage_MovementMessageActorCollision(manager, manager->registry, bucket, &aiIdentifier, &owner, &inserted)) {
         BSTScatterTableBase_Rehash_MovementMessage(manager);
     }
     factory->vtable = &AutoRegisterPathing_vftable_MovementMessageJump;

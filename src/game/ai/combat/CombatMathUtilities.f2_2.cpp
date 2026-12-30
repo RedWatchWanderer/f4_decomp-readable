@@ -3706,10 +3706,10 @@ public:
 
 float CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoint3(const Point* a, const Point* b);
 
-float CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Point_Capsule(const Sphere* self, const Sphere* other)
+float CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Point_Capsule(const Sphere* arShape1, const Sphere* arShape2)
 {
-    float distSq = CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoint3(&other->center, &self->center);
-    float r = other->radius;
+    float distSq = CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoint3(&arShape2->center, &arShape1->center);
+    float r = arShape2->radius;
     if (distSq <= r * r)
         return 0.0f;
     return sqrtf(distSq) - r;
@@ -3977,10 +3977,10 @@ struct Sphere {
 
 extern float CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(const void* bound, const float* point);
 
-float CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Sphere_AABB(const Sphere* sphere, const void* bound)
+float CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Sphere_AABB(const Sphere* arShape1, const void* arShape2)
 {
-    float distanceSquared = CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(bound, sphere->center);
-    float radius = sphere->radius;
+    float distanceSquared = CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(arShape2, arShape1->center);
+    float radius = arShape1->radius;
     if (!(distanceSquared > radius * radius)) {
         return 0.0f;
     }
@@ -3998,10 +3998,10 @@ struct Sphere {
 
 extern float CombatMathUtilities_CalculateDistanceSquared_Box(const void* bound, const float* point);
 
-float CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Sphere_Box(const Sphere* sphere, const void* bound)
+float CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Sphere_Box(const Sphere* arShape1, const void* arShape2)
 {
-    float distanceSquared = CombatMathUtilities_CalculateDistanceSquared_Box(bound, sphere->center);
-    float radius = sphere->fRadius;
+    float distanceSquared = CombatMathUtilities_CalculateDistanceSquared_Box(arShape2, arShape1->center);
+    float radius = arShape1->fRadius;
     if (!(distanceSquared > radius * radius)) {
         return 0.0f;
     }
@@ -4033,10 +4033,10 @@ struct Sphere {
 
 extern float CombatMathUtilities_CalculateDistanceSquared_Cone(const void* bound, const float* point);
 
-float CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Sphere_Cone(const Sphere* sphere, const void* bound)
+float CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Sphere_Cone(const Sphere* arShape1, const void* arShape2)
 {
-    float distanceSquared = CombatMathUtilities_CalculateDistanceSquared_Cone(bound, sphere->center);
-    float radius = sphere->fRadius;
+    float distanceSquared = CombatMathUtilities_CalculateDistanceSquared_Cone(arShape2, arShape1->center);
+    float radius = arShape1->fRadius;
     if (!(distanceSquared > radius * radius)) {
         return 0.0f;
     }
@@ -4167,21 +4167,21 @@ struct QueryData {
 
 // Swept capsule against a shape: returns the penetration depth past the
 // combined radii, or zero when the shapes do not reach each other.
-float CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_Capsule_3(const CapsuleQuery* capsule, const Capsule* target)
+float CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_Capsule_3(const CapsuleQuery* arShape1, const Capsule* arShape2)
 {
     QueryData query;
     query.flags = 0;
     query.mode = CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
     query.reserved = 0;
 
-    float x = capsule->startX;
-    float y = capsule->startY;
-    float z = capsule->startZ;
+    float x = arShape1->startX;
+    float y = arShape1->startY;
+    float z = arShape1->startZ;
 
-    float dx = (x + capsule->endX) - x;
-    float dy = (y + capsule->endY) - y;
-    float dz = (z + capsule->endZ) - z;
-    float radius = capsule->radius;
+    float dx = (x + arShape1->endX) - x;
+    float dy = (y + arShape1->endY) - y;
+    float dz = (z + arShape1->endZ) - z;
+    float radius = arShape1->radius;
 
     query.origin[0] = x;
     query.origin[1] = y;
@@ -4192,8 +4192,8 @@ float CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptSh
     query.directionLengthSquared = dy * dy + dx * dx + dz * dz;
     query.radius = radius;
 
-    float distance = CombatMathUtilities_CalculateDistanceSquared_LineSegment(query.origin, target->values);
-    float combined = radius + target->radius;
+    float distance = CombatMathUtilities_CalculateDistanceSquared_LineSegment(query.origin, arShape2->values);
+    float combined = radius + arShape2->radius;
     if (distance <= combined * combined)
         return 0.0f;
     return sqrtf(distance) - combined;
@@ -4435,11 +4435,11 @@ struct Capsule
 };
 
 // The distance between the surfaces of this sphere and a capsule; 0 when they touch or overlap.
-float Capsule::CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Capsule_SweptShape(const CapsuleInput* a_capsule)
+float Capsule::CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Capsule_SweptShape(const CapsuleInput* arShape2)
 {
-	float capsuleRadius = a_capsule->m_radius;
-	NiPoint3 start = a_capsule->m_start;
-	CapsuleShape capsule(start, start + a_capsule->m_toEnd, capsuleRadius);
+	float capsuleRadius = arShape2->m_radius;
+	NiPoint3 start = arShape2->m_start;
+	CapsuleShape capsule(start, start + arShape2->m_toEnd, capsuleRadius);
 	float distanceSquared = CombatMathUtilities_CalculateDistanceSquared_LineSegment(&m_centre, &capsule.m_segment);
 	float radius = capsuleRadius + m_radius;
 	if (distanceSquared <= radius * radius)
@@ -4638,10 +4638,10 @@ struct Sphere {
 
 extern float CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(const void* bound, const float* point);
 
-float CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Sphere_AABB(const Sphere* sphere, const void* bound)
+float CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Sphere_AABB(const Sphere* arShape1, const void* arShape2)
 {
-    float distanceSquared = CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(bound, sphere->center);
-    float radius = sphere->fRadius;
+    float distanceSquared = CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(arShape2, arShape1->center);
+    float radius = arShape1->fRadius;
     if (!(distanceSquared > radius * radius)) {
         return 0.0f;
     }
@@ -4659,10 +4659,10 @@ struct Sphere {
 
 extern float CombatMathUtilities_CalculateDistanceSquared_Box(const void* bound, const float* point);
 
-float CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Sphere_Box(const Sphere* sphere, const void* bound)
+float CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Sphere_Box(const Sphere* arShape1, const void* arShape2)
 {
-    float distanceSquared = CombatMathUtilities_CalculateDistanceSquared_Box(bound, sphere->center);
-    float radius = sphere->fRadius;
+    float distanceSquared = CombatMathUtilities_CalculateDistanceSquared_Box(arShape2, arShape1->center);
+    float radius = arShape1->fRadius;
     if (!(distanceSquared > radius * radius)) {
         return 0.0f;
     }
@@ -4694,10 +4694,10 @@ struct Sphere {
 
 extern float CombatMathUtilities_CalculateDistanceSquared_Cone(const void* bound, const float* point);
 
-float CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Sphere_Cone(const Sphere* sphere, const void* bound)
+float CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Sphere_Cone(const Sphere* arShape1, const void* arShape2)
 {
-    float distanceSquared = CombatMathUtilities_CalculateDistanceSquared_Cone(bound, sphere->center);
-    float radius = sphere->fRadius;
+    float distanceSquared = CombatMathUtilities_CalculateDistanceSquared_Cone(arShape2, arShape1->center);
+    float radius = arShape1->fRadius;
     if (!(distanceSquared > radius * radius)) {
         return 0.0f;
     }
@@ -4780,9 +4780,9 @@ struct Sphere {
 float CombatMathUtilities_CalculateDistanceSquared_LineSegment(const Vec3* a, const Vec3* b);
 
 // src: reasoned name - gap between two bounding spheres (distance minus sum of radii), clamped to zero.
-float ComputeSphereGap(const Sphere* a, const Sphere* b) {
-    float distSq = CombatMathUtilities_CalculateDistanceSquared_LineSegment(&a->center, &b->center);
-    float sum = a->radius + b->radius;
+float ComputeSphereGap(const Sphere* arShape1, const Sphere* arShape2) {
+    float distSq = CombatMathUtilities_CalculateDistanceSquared_LineSegment(&arShape1->center, &arShape2->center);
+    float sum = arShape1->radius + arShape2->radius;
     float sumSq = sum * sum;
     if (distSq <= sumSq)
         return 0.0f;
@@ -4880,10 +4880,10 @@ public:
 
 // src: reasoned name (named versions of CalculateDistanceDispatcher<ShapeA, ShapeB>::CalculateDistance fill the same table; the pair follows from the entry)
 template <>
-float CalculateDistanceDispatcher<HalfSpace, Sphere>::CalculateDistance(const Shape& shapeA, const Shape& shapeB)
+float CalculateDistanceDispatcher<HalfSpace, Sphere>::CalculateDistance(const Shape& arShape1, const Shape& arShape2)
 {
-    const HalfSpace& halfSpace = static_cast<const HalfSpace&>(shapeA);
-    const Sphere& sphere = static_cast<const Sphere&>(shapeB);
+    const HalfSpace& halfSpace = static_cast<const HalfSpace&>(arShape1);
+    const Sphere& sphere = static_cast<const Sphere&>(arShape2);
     const float distance = halfSpace.normal.x * sphere.center.x + halfSpace.normal.y * sphere.center.y +
                            halfSpace.normal.z * sphere.center.z - halfSpace.distance;
     if (distance <= sphere.radius)
@@ -4973,10 +4973,10 @@ public:
 
 // src: reasoned name (named versions of CalculateDistanceDispatcher<ShapeA, ShapeB>::CalculateDistance fill the same table; the pair follows from the entry)
 template <>
-float CalculateDistanceDispatcher<Point, Sphere>::CalculateDistance(const Shape& shapeA, const Shape& shapeB)
+float CalculateDistanceDispatcher<Point, Sphere>::CalculateDistance(const Shape& arShape1, const Shape& arShape2)
 {
-    const Point& point = static_cast<const Point&>(shapeA);
-    const Sphere& sphere = static_cast<const Sphere&>(shapeB);
+    const Point& point = static_cast<const Point&>(arShape1);
+    const Sphere& sphere = static_cast<const Sphere&>(arShape2);
     const float offsetX = point.position.x - sphere.center.x;
     const float offsetY = point.position.y - sphere.center.y;
     const float offsetZ = point.position.z - sphere.center.z;
@@ -5019,10 +5019,10 @@ public:
 
 // src: reasoned name (named versions of CalculateDistanceDispatcher<ShapeA, ShapeB>::CalculateDistance fill the same table; the pair follows from the entry)
 template <>
-float CalculateDistanceDispatcher<Sphere, Sphere>::CalculateDistance(const Shape& shapeA, const Shape& shapeB)
+float CalculateDistanceDispatcher<Sphere, Sphere>::CalculateDistance(const Shape& arShape1, const Shape& arShape2)
 {
-    const Sphere& sphere = static_cast<const Sphere&>(shapeA);
-    const Sphere& otherSphere = static_cast<const Sphere&>(shapeB);
+    const Sphere& sphere = static_cast<const Sphere&>(arShape1);
+    const Sphere& otherSphere = static_cast<const Sphere&>(arShape2);
     const float offsetX = sphere.center.x - otherSphere.center.x;
     const float offsetY = sphere.center.y - otherSphere.center.y;
     const float offsetZ = sphere.center.z - otherSphere.center.z;
@@ -5046,10 +5046,10 @@ struct SphereBound {
 
 extern float CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(const void* bound, const float* point);
 
-float CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Sphere_AABB(const SphereBound* sphere, const void* bound)
+float CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Sphere_AABB(const SphereBound* arShape1, const void* arShape2)
 {
-    float distanceSquared = CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(bound, sphere->center);
-    float radius = sphere->radius;
+    float distanceSquared = CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(arShape2, arShape1->center);
+    float radius = arShape1->radius;
     if (!(distanceSquared > radius * radius)) {
         return 0.0f;
     }
@@ -5067,10 +5067,10 @@ struct SphereBound {
 
 extern float CombatMathUtilities_CalculateDistanceSquared_Box(const void* bound, const float* point);
 
-float CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Sphere_Box(const SphereBound* sphere, const void* bound)
+float CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Sphere_Box(const SphereBound* arShape1, const void* arShape2)
 {
-    float distanceSquared = CombatMathUtilities_CalculateDistanceSquared_Box(bound, sphere->center);
-    float radius = sphere->radius;
+    float distanceSquared = CombatMathUtilities_CalculateDistanceSquared_Box(arShape2, arShape1->center);
+    float radius = arShape1->radius;
     if (!(distanceSquared > radius * radius)) {
         return 0.0f;
     }
@@ -5102,10 +5102,10 @@ struct SphereBound {
 
 extern float CombatMathUtilities_CalculateDistanceSquared_Cone(const void* bound, const float* point);
 
-float CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Sphere_Cone(const SphereBound* sphere, const void* bound)
+float CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Sphere_Cone(const SphereBound* arShape1, const void* arShape2)
 {
-    float distanceSquared = CombatMathUtilities_CalculateDistanceSquared_Cone(bound, sphere->center);
-    float radius = sphere->radius;
+    float distanceSquared = CombatMathUtilities_CalculateDistanceSquared_Cone(arShape2, arShape1->center);
+    float radius = arShape1->radius;
     if (!(distanceSquared > radius * radius)) {
         return 0.0f;
     }
@@ -5150,10 +5150,10 @@ public:
 
 // src: reasoned name (named versions of CalculateDistanceDispatcher<ShapeA, ShapeB>::CalculateDistance fill the same table; the pair follows from the entry)
 template <>
-float CalculateDistanceDispatcher<Sphere, HalfSpace>::CalculateDistance(const Shape& shapeA, const Shape& shapeB)
+float CalculateDistanceDispatcher<Sphere, HalfSpace>::CalculateDistance(const Shape& arShape1, const Shape& arShape2)
 {
-    const HalfSpace& halfSpace = static_cast<const HalfSpace&>(shapeB);
-    const Sphere& sphere = static_cast<const Sphere&>(shapeA);
+    const HalfSpace& halfSpace = static_cast<const HalfSpace&>(arShape2);
+    const Sphere& sphere = static_cast<const Sphere&>(arShape1);
     const float distance = halfSpace.normal.Dot(sphere.center) - halfSpace.distance;
     const float radius = sphere.radius;
     if (distance <= radius)
@@ -5199,10 +5199,10 @@ public:
 
 // src: reasoned name (named versions of CalculateDistanceDispatcher<ShapeA, ShapeB>::CalculateDistance fill the same table; the pair follows from the entry)
 template <>
-float CalculateDistanceDispatcher<Sphere, Point>::CalculateDistance(const Shape& shapeA, const Shape& shapeB)
+float CalculateDistanceDispatcher<Sphere, Point>::CalculateDistance(const Shape& arShape1, const Shape& arShape2)
 {
-    const Sphere& sphere = static_cast<const Sphere&>(shapeA);
-    const Point& point = static_cast<const Point&>(shapeB);
+    const Sphere& sphere = static_cast<const Sphere&>(arShape1);
+    const Point& point = static_cast<const Point&>(arShape2);
     const float offsetX = point.position.x - sphere.center.x;
     const float offsetY = point.position.y - sphere.center.y;
     const float offsetZ = point.position.z - sphere.center.z;
@@ -5270,10 +5270,10 @@ struct Sphere {
 
 extern float CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(const void* bound, const float* point);
 
-float CombatMathUtilities_CalculateDistance_Sphere_AABB(const Sphere* sphere, const void* bound)
+float CombatMathUtilities_CalculateDistance_Sphere_AABB(const Sphere* arSphere, const void* arAABB)
 {
-    float distanceSquared = CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(bound, sphere->center);
-    float radius = sphere->fRadius;
+    float distanceSquared = CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(arAABB, arSphere->center);
+    float radius = arSphere->fRadius;
     if (!(distanceSquared > radius * radius)) {
         return 0.0f;
     }
@@ -5291,10 +5291,10 @@ struct Sphere {
 
 extern float CombatMathUtilities_CalculateDistanceSquared_Box(const void* bound, const float* point);
 
-float CombatMathUtilities_CalculateDistance_Sphere_Box(const Sphere* sphere, const void* bound)
+float CombatMathUtilities_CalculateDistance_Sphere_Box(const Sphere* arSphere, const void* arBox)
 {
-    float distanceSquared = CombatMathUtilities_CalculateDistanceSquared_Box(bound, sphere->center);
-    float radius = sphere->fRadius;
+    float distanceSquared = CombatMathUtilities_CalculateDistanceSquared_Box(arBox, arSphere->center);
+    float radius = arSphere->fRadius;
     if (!(distanceSquared > radius * radius)) {
         return 0.0f;
     }
@@ -5326,10 +5326,10 @@ struct Sphere {
 
 extern float CombatMathUtilities_CalculateDistanceSquared_Cone(const void* bound, const float* point);
 
-float CombatMathUtilities_CalculateDistance_Sphere_Cone(const Sphere* sphere, const void* bound)
+float CombatMathUtilities_CalculateDistance_Sphere_Cone(const Sphere* arSphere, const void* arCone)
 {
-    float distanceSquared = CombatMathUtilities_CalculateDistanceSquared_Cone(bound, sphere->center);
-    float radius = sphere->fRadius;
+    float distanceSquared = CombatMathUtilities_CalculateDistanceSquared_Cone(arCone, arSphere->center);
+    float radius = arSphere->fRadius;
     if (!(distanceSquared > radius * radius)) {
         return 0.0f;
     }
@@ -5372,10 +5372,10 @@ public:
 
 // src: reasoned name (named versions of CheckIntersectionDispatcher<ShapeA, ShapeB>::CheckIntersection fill the same table; the pair follows from the entry)
 template <>
-bool CheckIntersectionDispatcher<AABB, Point>::CheckIntersection(const Shape& shapeA, const Shape& shapeB)
+bool CheckIntersectionDispatcher<AABB, Point>::CheckIntersection(const Shape& arShape1, const Shape& arShape2)
 {
-    const AABB& box = static_cast<const AABB&>(shapeA);
-    const Point& point = static_cast<const Point&>(shapeB);
+    const AABB& box = static_cast<const AABB&>(arShape1);
+    const Point& point = static_cast<const Point&>(arShape2);
     return point.position.x >= box.minimum.x && point.position.x <= box.maximum.x &&
            point.position.y >= box.minimum.y && point.position.y <= box.maximum.y &&
            point.position.z >= box.minimum.z && point.position.z <= box.maximum.z;
@@ -5420,10 +5420,10 @@ public:
 
 // src: reasoned name (named versions of CheckIntersectionDispatcher<ShapeA, ShapeB>::CheckIntersection fill the same table; the pair follows from the entry)
 template <>
-bool CheckIntersectionDispatcher<HalfSpace, Point>::CheckIntersection(const Shape& shapeA, const Shape& shapeB)
+bool CheckIntersectionDispatcher<HalfSpace, Point>::CheckIntersection(const Shape& arShape1, const Shape& arShape2)
 {
-    const HalfSpace& halfSpace = static_cast<const HalfSpace&>(shapeA);
-    const Point& point = static_cast<const Point&>(shapeB);
+    const HalfSpace& halfSpace = static_cast<const HalfSpace&>(arShape1);
+    const Point& point = static_cast<const Point&>(arShape2);
     return halfSpace.normal.Dot(point.position) <= halfSpace.distance;
 }
 
@@ -5495,10 +5495,10 @@ public:
 
 // src: reasoned name (named versions of CheckIntersectionDispatcher<ShapeA, ShapeB>::CheckIntersection fill the same table; the pair follows from the entry)
 template <>
-bool CheckIntersectionDispatcher<Point, AABB>::CheckIntersection(const Shape& shapeA, const Shape& shapeB)
+bool CheckIntersectionDispatcher<Point, AABB>::CheckIntersection(const Shape& arShape1, const Shape& arShape2)
 {
-    const Point& point = static_cast<const Point&>(shapeA);
-    const AABB& box = static_cast<const AABB&>(shapeB);
+    const Point& point = static_cast<const Point&>(arShape1);
+    const AABB& box = static_cast<const AABB&>(arShape2);
     return point.position.x >= box.minimum.x && point.position.x <= box.maximum.x &&
            point.position.y >= box.minimum.y && point.position.y <= box.maximum.y &&
            point.position.z >= box.minimum.z && point.position.z <= box.maximum.z;
@@ -5543,10 +5543,10 @@ public:
 
 // src: reasoned name (named versions of CheckIntersectionDispatcher<ShapeA, ShapeB>::CheckIntersection fill the same table; the pair follows from the entry)
 template <>
-bool CheckIntersectionDispatcher<Point, HalfSpace>::CheckIntersection(const Shape& shapeA, const Shape& shapeB)
+bool CheckIntersectionDispatcher<Point, HalfSpace>::CheckIntersection(const Shape& arShape1, const Shape& arShape2)
 {
-    const Point& point = static_cast<const Point&>(shapeA);
-    const HalfSpace& halfSpace = static_cast<const HalfSpace&>(shapeB);
+    const Point& point = static_cast<const Point&>(arShape1);
+    const HalfSpace& halfSpace = static_cast<const HalfSpace&>(arShape2);
     return halfSpace.normal.Dot(point.position) <= halfSpace.distance;
 }
 
@@ -5592,10 +5592,10 @@ public:
 
 // src: reasoned name (named versions of CheckIntersectionDispatcher<ShapeA, ShapeB>::CheckIntersection fill the same table; the pair follows from the entry)
 template <>
-bool CheckIntersectionDispatcher<Sphere, HalfSpace>::CheckIntersection(const Shape& shapeA, const Shape& shapeB)
+bool CheckIntersectionDispatcher<Sphere, HalfSpace>::CheckIntersection(const Shape& arShape1, const Shape& arShape2)
 {
-    const HalfSpace& halfSpace = static_cast<const HalfSpace&>(shapeB);
-    const Sphere& sphere = static_cast<const Sphere&>(shapeA);
+    const HalfSpace& halfSpace = static_cast<const HalfSpace&>(arShape2);
+    const Sphere& sphere = static_cast<const Sphere&>(arShape1);
     return halfSpace.GetDistance(sphere.center) <= sphere.radius;
 }
 

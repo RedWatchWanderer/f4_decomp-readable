@@ -28,10 +28,10 @@ public:
 };
 
 // src: PC_PDB_2019 0x142422cd0
-bool FileReader::MatchFormat(File* file, unsigned char* header, size_t headerSize) const
+bool FileReader::MatchFormat(File* file, unsigned char* headerArg, size_t headerArgSize) const
 {
-    FileHeaderReader<4> reader(file, header, headerSize);
-    const unsigned char* signature = reader.pHeader;
+    FileHeaderReader<4> header(file, headerArg, headerArgSize);
+    const unsigned char* signature = header.pHeader;
     return signature && signature[0] == 'S' && signature[1] == 'I' &&
            signature[2] == 'F' && signature[3] == ' ';
 }

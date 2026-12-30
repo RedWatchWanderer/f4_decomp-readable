@@ -207,14 +207,14 @@ struct Arg1
 
 void NiTransformInterpolator_CopyMembers();
 
-void BSRotAccumTransfInterpolator::CopyMembers(Arg1* apArg1)
+void BSRotAccumTransfInterpolator::CopyMembers(Arg1* pkDest)
 {
 	NiTransformInterpolator_CopyMembers();
-	apArg1->u48 = u48;
-	apArg1->u4c = u4c;
-	apArg1->u50 = u50;
+	pkDest->u48 = u48;
+	pkDest->u4c = u4c;
+	pkDest->u50 = u50;
 	unsigned int u542 = PrevKeyRot_m_fZ;
-	apArg1->u54 = u542;
+	pkDest->u54 = u542;
 }
 }   // namespace ns_BSRotAccumTransfInterpolator_CopyMembers
 
@@ -318,8 +318,8 @@ public:
     BSRotAccumTransfInterpolator_ctor_NiTransformInterpolator(NiTransformInterpolator* pkInterp);
 };
 
-BSRotAccumTransfInterpolator_ctor_NiTransformInterpolator::BSRotAccumTransfInterpolator_ctor_NiTransformInterpolator(NiTransformInterpolator* pkInterp)
-    : NiTransformInterpolator(pkInterp->m_spData)
+BSRotAccumTransfInterpolator_ctor_NiTransformInterpolator::BSRotAccumTransfInterpolator_ctor_NiTransformInterpolator(NiTransformInterpolator* apTransInterp)
+    : NiTransformInterpolator(apTransInterp->m_spData)
 {
     vtbl = BSRotAccumTransfInterpolator_vftable;
     unsigned int uiNumKeys;

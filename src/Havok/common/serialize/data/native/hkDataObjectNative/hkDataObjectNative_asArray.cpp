@@ -76,7 +76,7 @@ hkDataArrayImpl *
 hkDataObjectNative::asArray(const _hkDataObject_MemberHandle *handle) {
   typedef hkClassMember M;
   const M &member = *reinterpret_cast<const M *>(handle);
-  hkClassMemberAccessor accessor(m_object, &member);
+  hkClassMemberAccessor acc(m_object, &member);
   void *address;
   int count, stride;
   M::Type type;
@@ -85,11 +85,11 @@ hkDataObjectNative::asArray(const _hkDataObject_MemberHandle *handle) {
   switch (member.getType()) {
   case M::TYPE_HOMOGENEOUSARRAY: {
     HomogeneousArray *a =
-        static_cast<HomogeneousArray *>(hkClassMemberAccessor_getAddress(&accessor));
+        static_cast<HomogeneousArray *>(hkClassMemberAccessor_getAddress(&acc));
     array = &a->array;
     address = array->data;
     count = array->size;
-    klass = static_cast<HomogeneousArray *>(hkClassMemberAccessor_getAddress(&accessor))->klass;
+    klass = static_cast<HomogeneousArray *>(hkClassMemberAccessor_getAddress(&acc))->klass;
     if (klass) {
       stride = klass->getObjectSize();
       type = M::TYPE_STRUCT;
@@ -101,7 +101,7 @@ hkDataObjectNative::asArray(const _hkDataObject_MemberHandle *handle) {
   }
   case M::TYPE_ARRAY:
   case M::TYPE_SIMPLEARRAY: {
-    array = static_cast<NativeArray *>(hkClassMemberAccessor_getAddress(&accessor));
+    array = static_cast<NativeArray *>(hkClassMemberAccessor_getAddress(&acc));
     address = array->data;
     count = array->size;
     klass = member.getClass();
@@ -115,7 +115,7 @@ hkDataObjectNative::asArray(const _hkDataObject_MemberHandle *handle) {
     break;
   }
   case M::TYPE_RELARRAY: {
-    RelativeArray *a = static_cast<RelativeArray *>(hkClassMemberAccessor_getAddress(&accessor));
+    RelativeArray *a = static_cast<RelativeArray *>(hkClassMemberAccessor_getAddress(&acc));
     address = reinterpret_cast<char *>(a) + a->offset;
     count = a->size;
     klass = member.getClass();
@@ -150,8 +150,8 @@ hkDataObjectNative::asArray(const _hkDataObject_MemberHandle *handle) {
   case M::TYPE_STRUCT:
   case M::TYPE_ULONG:
   case M::TYPE_HALF:
-    address = hkClassMemberAccessor_getAddress(&accessor);
-    count = accessor.getClassMember().getCstyleArraySize();
+    address = hkClassMemberAccessor_getAddress(&acc);
+    count = acc.getClassMember().getCstyleArraySize();
     type = member.getType();
     klass = member.getClass();
     stride = type == M::TYPE_STRUCT

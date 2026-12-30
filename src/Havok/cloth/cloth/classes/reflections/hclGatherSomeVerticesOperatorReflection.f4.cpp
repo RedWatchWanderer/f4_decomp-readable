@@ -16,7 +16,7 @@ public:
     virtual ~hclGatherSomeVerticesOperator();
 };
 
-void finishLoadedObjecthclGatherSomeVerticesOperator(void* a_object, int a_flag)
+void finishLoadedObjecthclGatherSomeVerticesOperator(void* p, int finishing)
 {
-    ::new (a_object) hclGatherSomeVerticesOperator(a_flag);
+    ::new (p) hclGatherSomeVerticesOperator(finishing);
 }

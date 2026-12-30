@@ -365,12 +365,12 @@ struct Container
     NiPSysCollider* object;
 };
 
-void* NiPSysCollider_Resolve(Container* container, double first, double second, double third, uint16_t value, void* pointer)
+void* NiPSysCollider_Resolve(Container* container, double fInitialTime, double fCollisionTime, double pkData, uint16_t usCurParticle, void* arPosition)
 {
     NiPSysCollider* object = container->object;
     if (object != nullptr)
     {
-        void* result = object->unknown140(first, second, third, value, pointer);
+        void* result = object->unknown140(fInitialTime, fCollisionTime, pkData, usCurParticle, arPosition);
         if (result != nullptr)
             return result;
     }
@@ -491,15 +491,15 @@ struct NiPSysCollider {
     void Update(void* unused, NiPSysData* handler, uint16_t idx, NiPoint3* out, NiPoint3* unused2, NiColorA* extra);
 };
 
-void NiPSysCollider::Update(void* unused, NiPSysData* handler, uint16_t idx, NiPoint3* out, NiPoint3* unused2, NiColorA* extra)
+void NiPSysCollider::Update(void* fTime, NiPSysData* pkData, uint16_t usCurParticle, NiPoint3* apVerts, NiPoint3* unused2, NiColorA* apColors)
 {
-    out[idx].x = pos[0];
-    out[idx].y = pos[1];
-    out[idx].z = pos[2];
+    apVerts[usCurParticle].x = pos[0];
+    apVerts[usCurParticle].y = pos[1];
+    apVerts[usCurParticle].z = pos[2];
     if (notifyListener && listener)
-        listener->Notify(body, radius, idx, body->shapeKey, out, extra);
+        listener->Notify(body, radius, usCurParticle, body->shapeKey, apVerts, apColors);
     if (notifyHandler)
-        handler->Finish(idx);
+        pkData->Finish(usCurParticle);
 }
 }   // namespace ns_NiPSysCollider_Update
 

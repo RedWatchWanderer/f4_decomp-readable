@@ -246,11 +246,11 @@ void hclBendStiffnessConstraintSetMx::_solveBatchesRestPoseConfig(
             weightC.load<4>(batch.m_weightsC + i);
             weightD.load<4>(batch.m_weightsD + i);
 
-            hkMxRealf<4> mxWeightA, mxWeightB, mxWeightC, mxWeightD;
-            mxWeightA.setBroadcast(weightA);
-            mxWeightB.setBroadcast(weightB);
-            mxWeightC.setBroadcast(weightC);
-            mxWeightD.setBroadcast(weightD);
+            hkMxRealf<4> mxBendWeightA, mxBendWeightB, mxBendWeightC, mxBendWeightD;
+            mxBendWeightA.setBroadcast(weightA);
+            mxBendWeightB.setBroadcast(weightB);
+            mxBendWeightC.setBroadcast(weightC);
+            mxBendWeightD.setBroadcast(weightD);
 
             hkMxVectorf<4> positionsA, positionsB, positionsC, positionsD;
             positionsA.gather<16>(positions, batch.m_particlesA + i);
@@ -275,32 +275,32 @@ void hclBendStiffnessConstraintSetMx::_solveBatchesRestPoseConfig(
 
             // Q14: Alternate accumulation with scaling and broadcasting each correction weight.
             hkMxVectorf<4> bendingVector;
-            hkMxRealf<4> mxBendWeightA, mxBendWeightB, mxBendWeightC, mxBendWeightD;
-            bendingVector.setMul(mxWeightA, positionsA);
-            bendingVector.addMul(mxWeightB, positionsB);
+            hkMxRealf<4> mxWeightA, mxWeightB, mxWeightC, mxWeightD;
+            bendingVector.setMul(mxBendWeightA, positionsA);
+            bendingVector.addMul(mxBendWeightB, positionsB);
             weightA.mul(bendStiffness);
             weightA.mul(invMassA);
-            mxBendWeightA.setBroadcast(weightA);
+            mxWeightA.setBroadcast(weightA);
 
-            bendingVector.addMul(mxWeightC, positionsC);
+            bendingVector.addMul(mxBendWeightC, positionsC);
             weightB.mul(bendStiffness);
             weightB.mul(invMassB);
-            mxBendWeightB.setBroadcast(weightB);
+            mxWeightB.setBroadcast(weightB);
 
-            bendingVector.addMul(mxWeightD, positionsD);
+            bendingVector.addMul(mxBendWeightD, positionsD);
             weightC.mul(bendStiffness);
             weightC.mul(invMassC);
-            mxBendWeightC.setBroadcast(weightC);
+            mxWeightC.setBroadcast(weightC);
 
             bendingVector.addMul(restOffsetFactor, restOffset);
             weightD.mul(bendStiffness);
             weightD.mul(invMassD);
-            mxBendWeightD.setBroadcast(weightD);
+            mxWeightD.setBroadcast(weightD);
 
-            positionsA.addMul(mxBendWeightA, bendingVector);
-            positionsB.addMul(mxBendWeightB, bendingVector);
-            positionsC.addMul(mxBendWeightC, bendingVector);
-            positionsD.addMul(mxBendWeightD, bendingVector);
+            positionsA.addMul(mxWeightA, bendingVector);
+            positionsB.addMul(mxWeightB, bendingVector);
+            positionsC.addMul(mxWeightC, bendingVector);
+            positionsD.addMul(mxWeightD, bendingVector);
 
             positionsA.scatter<16>(positions, batch.m_particlesA + i);
             positionsB.scatter<16>(positions, batch.m_particlesB + i);

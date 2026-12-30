@@ -107,8 +107,8 @@ public:
 };
 
 // src: modding community (Buffout 4 PDB)
-NonActorMagicTarget::NonActorMagicTarget(TESObjectREFR* ref) : BSExtraData(0x32), processing(false)
+NonActorMagicTarget::NonActorMagicTarget(TESObjectREFR* apTargetObject) : BSExtraData(0x32), processing(false)
 {
-    this->ref = ref;
+    this->ref = apTargetObject;
 }
 }   // namespace ns_NonActorMagicTarget_ctor_TESObjectREFR

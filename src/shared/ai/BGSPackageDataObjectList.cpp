@@ -86,9 +86,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSPackageDataObjectList_lambda_3917b636_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *value, *key);
+bool BGSPackageDataObjectList_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -110,8 +110,8 @@ extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record* record);
 
-bool BGSPackageDataObjectList_lambda_4b841932_operator_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
+bool BGSPackageDataObjectList_lambda_4b841932_operator_call(void* unused, Record** aHandle) {
+    Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
@@ -366,16 +366,16 @@ public:
 };
 
 // reasoned name: returns the cached base object, else the base form of the target reference
-TESForm* ObjectListItem::GetTargetBaseObject(void* a_context)
+TESForm* ObjectListItem::GetTargetBaseObject(void* arContext)
 {
     TESForm* base = baseObject;
     if (!base) {
         ObjectRefHandle handle;
-        const ObjectRefHandle& target = GetTargetHandle(handle, a_context);
-        NiPointer<TESObjectREFR> ref;
-        BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(target, ref);
-        if (ref) {
-            base = ref->baseForm;
+        const ObjectRefHandle& target = GetTargetHandle(handle, arContext);
+        NiPointer<TESObjectREFR> spref;
+        BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(target, spref);
+        if (spref) {
+            base = spref->baseForm;
         }
     }
     return base;
@@ -569,11 +569,11 @@ struct Value
     float component2;
 };
 
-bool ObjectListItem_operator_lt(const Value& left, const Value& right)
+bool ObjectListItem_operator_lt(const Value& left, const Value& arThat)
 {
-    if (left.component1 != right.component1)
-        return left.component1 < right.component1;
-    return !(left.component2 >= right.component2);
+    if (left.component1 != arThat.component1)
+        return left.component1 < arThat.component1;
+    return !(left.component2 >= arThat.component2);
 }
 }   // namespace ns_ObjectListItem_operator_lt
 
@@ -586,11 +586,11 @@ struct Value
     float component2;
 };
 
-bool ObjectListItem_operator_le(const Value& left, const Value& right)
+bool ObjectListItem_operator_le(const Value& left, const Value& arThat)
 {
-    if (left.component1 != right.component1)
-        return left.component1 <= right.component1;
-    return !(left.component2 > right.component2);
+    if (left.component1 != arThat.component1)
+        return left.component1 <= arThat.component1;
+    return !(left.component2 > arThat.component2);
 }
 }   // namespace ns_ObjectListItem_operator_le
 
@@ -766,17 +766,17 @@ struct ObjectListItem {
 };
 
 // Loads the object reference and its four values from a save.
-void ObjectListItem::ObjectListItem_LoadGame(SaveStream* stream) {
-    BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(stream, header);
+void ObjectListItem::ObjectListItem_LoadGame(SaveStream* apLoadGameBuffer) {
+    BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(apLoadGameBuffer, header);
     {
         uint32_t formID = 0;
-        BGSLoadGameBuffer_LoadFormID(stream, &formID);
+        BGSLoadGameBuffer_LoadFormID(apLoadGameBuffer, &formID);
         object = dynamic_cast<TESBoundObject*>(TESForm_GetFormByNumericID(formID));
     }
-    BGSLoadGameBuffer_LoadDataEndian(stream, &values[0], 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(stream, &values[1], 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(stream, &values[2], 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(stream, &values[3], 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &values[0], 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &values[1], 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &values[2], 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &values[3], 4, 4);
 }
 }   // namespace ns_ObjectListItem_LoadGame
 
@@ -942,15 +942,15 @@ private:
 };
 
 // src: PC_PDB_2019 0x1406aeee0
-void BGSPackageDataObjectList::Load(TESFile* file)
+void BGSPackageDataObjectList::Load(TESFile* apFile)
 {
-    BGSNamedPackageData<IAITarget>::Load(file);
-    if (file->GetTESChunk() == kCNAM) {
-        float chunkValue;
-        memset(&chunkValue, 0, sizeof(chunkValue));
-        file->GetChunkData(&chunkValue, sizeof(chunkValue));
-        file->NextChunk();
-        value = chunkValue;
+    BGSNamedPackageData<IAITarget>::Load(apFile);
+    if (apFile->GetTESChunk() == kCNAM) {
+        float dataStruct;
+        memset(&dataStruct, 0, sizeof(dataStruct));
+        apFile->GetChunkData(&dataStruct, sizeof(dataStruct));
+        apFile->NextChunk();
+        value = dataStruct;
     }
 }
 }   // namespace ns_BGSPackageDataObjectList_Load
@@ -1108,10 +1108,10 @@ struct BGSPackageDataObjectList {
 };
 int Find_ObjectListItem(Table* table, void* key, void* hint, void* out);
 
-bool BGSPackageDataObjectList_IsValidTarget(BGSPackageDataObjectList* owner, void* b, void* c)
+bool BGSPackageDataObjectList_IsValidTarget(BGSPackageDataObjectList* owner, void* b, void* apRef)
 {
     uint64_t out;
-    return Find_ObjectListItem(&owner->Array, c, NULL, &out) != -1;
+    return Find_ObjectListItem(&owner->Array, apRef, NULL, &out) != -1;
 }
 }   // namespace ns_BGSPackageDataObjectList_IsValidTarget
 
@@ -1420,13 +1420,13 @@ struct BGSPackageDataObjectList
 
 void BGSSaveGameBuffer_SaveVariableSizedValue(SaveBuffer* buffer, uint32_t count);
 // Writes the entry count, then each entry's value.
-void BGSPackageDataObjectList::BGSPackageDataObjectList_SaveGame(SaveBuffer* buffer)
+void BGSPackageDataObjectList::BGSPackageDataObjectList_SaveGame(SaveBuffer* apSaveGameBuffer)
 {
     const ObjectListArray* list = &entries;
     uint32_t count = list ? entries.count() : 0;
-    BGSSaveGameBuffer_SaveVariableSizedValue(buffer, count);
+    BGSSaveGameBuffer_SaveVariableSizedValue(apSaveGameBuffer, count);
     for (uint32_t i = 0; i < count; ++i)
-        list->items()[i].data.SaveGame(buffer);
+        list->items()[i].data.SaveGame(apSaveGameBuffer);
 }
 }   // namespace ns_BGSPackageDataObjectList_SaveGame
 
@@ -1441,9 +1441,9 @@ struct BGSPackageDataObjectList {
     void** IterInterface;
 };
 
-extern "C" void BGSPackageDataObjectList_LoadGame(BGSPackageDataObjectList* self, BGSLoadFormBuffer* arg)
+extern "C" void BGSPackageDataObjectList_LoadGame(BGSPackageDataObjectList* self, BGSLoadFormBuffer* apLoadGameBuffer)
 {
-    uint32_t count = BGSLoadGameBuffer_LoadVariableSizedValue(arg);
+    uint32_t count = BGSLoadGameBuffer_LoadVariableSizedValue(apLoadGameBuffer);
     BSTArray_ObjectListItem_BSTArrayHeapAllocator_SetSize(&self->IterInterface, count);
     if (count != 0) {
         uint64_t n = count;
@@ -1451,7 +1451,7 @@ extern "C" void BGSPackageDataObjectList_LoadGame(BGSPackageDataObjectList* self
         do {
             uint8_t* p = reinterpret_cast<uint8_t*>(self->IterInterface) + 8 + offset;
             void** vtbl = *reinterpret_cast<void***>(p);
-            reinterpret_cast<void(*)(void*, void*)>(vtbl[8])(p, arg);
+            reinterpret_cast<void(*)(void*, void*)>(vtbl[8])(p, apLoadGameBuffer);
             offset += 0x30;
             --n;
         } while (n != 0);
@@ -1540,11 +1540,11 @@ inline FactoryEntry* FindEntry(PackageFactoryManager& factory, const FixedName& 
 // src: PC_PDB_2019 0x1406af7d0
 void UnitTestBGSPackageDataObjectListFactory(TESObjectREFR& arRef)
 {
-	BGSPackageDataList list;
+	BGSPackageDataList PackageDataList;
 	PackageDataContext context;
 	unsigned int crc;
 	char out[8];
-	BGSPackageDataList_ctor(&list);
+	BGSPackageDataList_ctor(&PackageDataList);
 	context.ref = &arRef;
 	context.data = 0;
 	PackageFactoryManager& factory = BSTSingletonImplicit_QInstance_IPackageData();
@@ -1558,8 +1558,8 @@ void UnitTestBGSPackageDataObjectListFactory(TESObjectREFR& arRef)
 	}
 	data->Load(&out, &context);
 	data->Finish(&context);
-	BGSPackageDataList_DeleteData(&list);
-	BGSPackageDataList_dtor(&list);
+	BGSPackageDataList_DeleteData(&PackageDataList);
+	BGSPackageDataList_dtor(&PackageDataList);
 }
 }   // namespace ns_UnitTestBGSPackageDataObjectListFactory
 
@@ -1569,9 +1569,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSPackageDataObjectList_lambda_09a08ddd_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
+bool BGSPackageDataObjectList_lambda_09a08ddd_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -1583,9 +1583,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSPackageDataObjectList_lambda_426b0707_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *value, *key);
+bool BGSPackageDataObjectList_lambda_426b0707_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -1607,8 +1607,8 @@ extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
 
-bool BGSPackageDataObjectList_lambda_69890d89_operator_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
+bool BGSPackageDataObjectList_lambda_69890d89_operator_call(void* unused, Record** aHandle) {
+    Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
@@ -1626,10 +1626,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSPackageDataObjectList_lambda_69890d89_helper_func_cdecl(ManagedObject* const& object)
+bool BGSPackageDataObjectList_lambda_69890d89_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1645,9 +1645,9 @@ namespace ns_BGSPackageDataObjectList_lambda_aebb8c10_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool BGSPackageDataObjectList_lambda_aebb8c10_operator_call(void*, void** handle)
+bool BGSPackageDataObjectList_lambda_aebb8c10_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSPackageDataObjectList_lambda_aebb8c10_operator_call
@@ -1659,9 +1659,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool BGSPackageDataObjectList_lambda_aebb8c10_helper_func_cdecl(void* const& item)
+bool BGSPackageDataObjectList_lambda_aebb8c10_helper_func_cdecl(void* const& aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSPackageDataObjectList_lambda_aebb8c10_helper_func_cdecl
@@ -1671,12 +1671,12 @@ namespace ns_BGSPackageDataObjectList_lambda_50f0fde8_operator_call {
 uint32_t BSTArray_EquippedItem_BSScrapArrayAllocator_Add(FormEntryArray* output, const FormEntry* entry);
 
 // src: reasoned name from comparing the form type before appending its entry.
-int CollectMatchingFormType(FormTypeCollector* collector, const FormEntry& entry)
+int CollectMatchingFormType(FormTypeCollector* collector, const FormEntry& arEquippedItem)
 {
     const uint8_t wantedType = *collector->formType;
-    const uint8_t entryType = reinterpret_cast<const uint8_t*>(entry.form)[0x1a];
+    const uint8_t entryType = reinterpret_cast<const uint8_t*>(arEquippedItem.form)[0x1a];
     if (entryType == wantedType) {
-        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*collector->output, &entry);
+        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*collector->output, &arEquippedItem);
     }
     return 1;
 }
@@ -1707,10 +1707,10 @@ struct TypeMatcher {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int BGSPackageDataObjectList_lambda_83c66faa_operator_call(TypeMatcher* matcher, Form** slot)
+int BGSPackageDataObjectList_lambda_83c66faa_operator_call(TypeMatcher* matcher, Form** arEquippedItem)
 {
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, slot);
+    if ((*arEquippedItem)->formType == *matcher->type)
+        BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
     return 1;
 }
 }   // namespace ns_BGSPackageDataObjectList_lambda_83c66faa_operator_call
@@ -1959,17 +1959,17 @@ struct HandleArray
 
 void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(void* handle, ReferencePtr* reference);
 
-uint32_t HandleArray::Find_ObjectListItem(TESObjectREFR* target, uint32_t start)
+uint32_t HandleArray::Find_ObjectListItem(TESObjectREFR* arValue, uint32_t aiStartIndex)
 {
     uint32_t found = (uint32_t)-1;
     uint32_t count = size;
-    for (uint32_t i = start; i < count && found == (uint32_t)-1; ++i)
+    for (uint32_t i = aiStartIndex; i < count && found == (uint32_t)-1; ++i)
     {
         ReferencePtr ref;
         ref.pointer = 0;
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&((HandleEntry*)(data + 0x10))[i], &ref);
         TESObjectREFR* r = ref.pointer;
-        bool same = r == target;
+        bool same = r == arValue;
         if (r)
         {
             HandleRefObject* h = &r->handleRef;
@@ -1996,9 +1996,9 @@ void FindFirstGreaterEqualSorted_ObjectListItem_ArrayQuickSortFunctor(void* apA,
 namespace ns_IsInArray_ObjectListItem {
 int Find_ObjectListItem(void* self, void* arg0, int arg1, void* arg2);
 
-bool IsInArray_ObjectListItem(void* self, void* arValue, void* arFunctor)
+bool IsInArray_ObjectListItem(void* arArray, void* arValue, void* arFunctor)
 {
-    return Find_ObjectListItem(self, arValue, 0, arFunctor) != -1;
+    return Find_ObjectListItem(arArray, arValue, 0, arFunctor) != -1;
 }
 }   // namespace ns_IsInArray_ObjectListItem
 
@@ -2007,12 +2007,12 @@ namespace ns_SortedInsert_ObjectListItem {
 extern "C" int32_t FindFirstGreaterEqualSorted_ObjectListItem_bool(void* self, void* param_rdx, void* param_r8, void** out);
 extern "C" void BSTArray_ObjectListItem_BSTArrayHeapAllocator_Insert(void* self, uint32_t index, void* value);
 
-extern "C" int32_t SortedInsert_ObjectListItem(void* self, void* arValue, void* arFunctor)
+extern "C" int32_t SortedInsert_ObjectListItem(void* arArray, void* arValue, void* arFunctor)
 {
     void* local;
-    int32_t index = FindFirstGreaterEqualSorted_ObjectListItem_bool(self, arValue, arFunctor, &local);
+    int32_t index = FindFirstGreaterEqualSorted_ObjectListItem_bool(arArray, arValue, arFunctor, &local);
     if (index != -1) {
-        BSTArray_ObjectListItem_BSTArrayHeapAllocator_Insert(self, (uint32_t)index, arValue);
+        BSTArray_ObjectListItem_BSTArrayHeapAllocator_Insert(arArray, (uint32_t)index, arValue);
     }
     return index;
 }
@@ -2092,11 +2092,11 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreat
 // src: RTTI AutoRegisterCreator<BGSPackageDataObjectList, BSTCreateFactoryManager<BSFixedString, IPackageData, 256>>
 // (constructor): the AutoRegisterFactory base registers the creator under its key with the IPackageData
 // factory manager, then the derived vtable is installed.
-const void** AutoRegisterCreator_BGSPackageDataObjectList(const void** creator, const BSFixedString& key)
+const void** AutoRegisterCreator_BGSPackageDataObjectList(const void** creator, const BSFixedString& arIdentifier)
 {
     *creator = &AutoRegisterFactory_vftable_BGSPackageDataObjectList;
     const void* self = creator;
-    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData_2(static_cast<char*>(BSTSingletonImplicit_QInstance_IPackageData()) + 8, key, &self);
+    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData_2(static_cast<char*>(BSTSingletonImplicit_QInstance_IPackageData()) + 8, arIdentifier, &self);
     *creator = &AutoRegisterCreator_vftable_BGSPackageDataObjectList;
     return creator;
 }
@@ -2114,11 +2114,11 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreat
 
 // src: RTTI AutoRegisterFactory<BSTDerivedCreator<BGSPackageDataObjectList, IPackageData>, BSTCreateFactoryManager<BSFixedString, IPackageData, 256>>
 // (constructor): registers the creator under its key with the IPackageData factory manager.
-const void** AutoRegisterFactory_BGSPackageDataObjectList(const void** creator, const BSFixedString& key)
+const void** AutoRegisterFactory_BGSPackageDataObjectList(const void** creator, const BSFixedString& aIdentifier)
 {
     *creator = &AutoRegisterFactory_vftable_BGSPackageDataObjectList;
     const void* self = creator;
-    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData_2(static_cast<char*>(BSTSingletonImplicit_QInstance_IPackageData()) + 8, key, &self);
+    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData_2(static_cast<char*>(BSTSingletonImplicit_QInstance_IPackageData()) + 8, aIdentifier, &self);
     return creator;
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BGSPackageDataObjectList
@@ -2225,13 +2225,13 @@ struct Owner
     bool ObjectListValidTargetFunctor_operator_call(Holder* holder, Reference* target);
 };
 
-bool Owner::ObjectListValidTargetFunctor_operator_call(Holder* holder, Reference* target)
+bool Owner::ObjectListValidTargetFunctor_operator_call(Holder* holder, Reference* arRef)
 {
     ReferencePtr ref;
     ref.pointer = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(holder->handle, &ref);
     Reference* r = ref.pointer;
-    bool same = r == target;
+    bool same = r == arRef;
     if (r)
     {
         HandleRefObject* h = &r->handleRef;
@@ -2519,7 +2519,7 @@ struct Array {
     uint32_t size;
 };
 
-extern "C" void BSTArray_ObjectListItem_BSTArrayHeapAllocator_Clear(Array* self, uint8_t deallocate)
+extern "C" void BSTArray_ObjectListItem_BSTArrayHeapAllocator_Clear(Array* self, uint8_t abFreeMemory)
 {
     Element* data = self->data;
     if (data != nullptr) {
@@ -2534,7 +2534,7 @@ extern "C" void BSTArray_ObjectListItem_BSTArrayHeapAllocator_Clear(Array* self,
                 p = reinterpret_cast<Element*>(reinterpret_cast<uint8_t*>(p) + 0x30);
             }
         }
-        if (deallocate != 0) {
+        if (abFreeMemory != 0) {
             BSTArrayHeapAllocator_Deallocate(self);
         }
         self->size = 0;
@@ -2649,10 +2649,10 @@ struct ElementOwner
     Element48* elements;
 };
 
-void BSTArray_ObjectListItem_BSTArrayHeapAllocator_DestructItems(ElementOwner* owner, uint32_t index, uint32_t count)
+void BSTArray_ObjectListItem_BSTArrayHeapAllocator_DestructItems(ElementOwner* owner, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    Element48* element = &owner->elements[index];
-    for (uint32_t i = 0; i < count; ++i)
+    Element48* element = &owner->elements[aiStartIndex];
+    for (uint32_t i = 0; i < aiCount; ++i)
     {
         element->unk00(0);
         ++element;
@@ -2707,16 +2707,16 @@ struct ObjectList : public BSTArrayHeapAllocator
 
 bool BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor* functor, void* data, uint32_t capacity, uint32_t index, uint32_t itemSize);
 
-bool BSTArray_ObjectListItem_BSTArrayHeapAllocator_Insert(ObjectList* array, uint32_t index, const ObjectListItem* item)
+bool BSTArray_ObjectListItem_BSTArrayHeapAllocator_Insert(ObjectList* array, uint32_t aiIndex, const ObjectListItem* aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(array);
     void* data = array->data;
     uint32_t cap = array->capacity;
-    bool ok = BSTArrayBase_InsertUninitialized(&array->base, &functor, data, cap, index, sizeof(ObjectListItem));
+    bool ok = BSTArrayBase_InsertUninitialized(&array->base, &functor, data, cap, aiIndex, sizeof(ObjectListItem));
     if (ok) {
-        ObjectListItem* slot = (ObjectListItem*)array->data + index;
+        ObjectListItem* slot = (ObjectListItem*)array->data + aiIndex;
         if (slot)
-            new (slot) ObjectListItem(*item);
+            new (slot) ObjectListItem(*aValue);
     }
     return ok;
 }
@@ -2733,12 +2733,12 @@ public:
 void BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, void* data, uint32_t capacity, uint32_t count, uint32_t itemSize);
 
 // Changes the array to the count, growing through the allocator.
-void Array::BSTArray_ObjectListItem_BSTArrayHeapAllocator_InsertUninitialized(uint32_t count)
+void Array::BSTArray_ObjectListItem_BSTArrayHeapAllocator_InsertUninitialized(uint32_t aiIndex)
 {
     uint32_t oldCapacity = capacity;
     void* oldData = data;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_InsertUninitialized(this, functor, oldData, oldCapacity, count, 48);
+    BSTArrayBase_InsertUninitialized(this, functor, oldData, oldCapacity, aiIndex, 48);
 }
 }   // namespace ns_BSTArray_ObjectListItem_BSTArrayHeapAllocator_InsertUninitialized
 
@@ -2758,9 +2758,9 @@ struct ObjectListItemArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void ObjectListItemArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void ObjectListItemArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, 48  /* sizeof(ObjectListItem) */);
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 48  /* sizeof(ObjectListItem) */);
 }
 }   // namespace ns_BSTArray_ObjectListItem_BSTArrayHeapAllocator_MoveItems
 
@@ -2808,9 +2808,9 @@ struct Arr {
     BSTArrayBase base;
 };
 
-void BSTArray_ObjectListItem_BSTArrayHeapAllocator_Remove(Arr* arr, uint32_t index, uint32_t count) {
+void BSTArray_ObjectListItem_BSTArrayHeapAllocator_Remove(Arr* arr, uint32_t aiIndex, uint32_t aiHowMany) {
     uint32_t size = arr->base.size;
-    if (count == size) {
+    if (aiHowMany == size) {
         Item* it = arr->data;
         if (it) {
             if (size) {
@@ -2825,18 +2825,18 @@ void BSTArray_ObjectListItem_BSTArrayHeapAllocator_Remove(Arr* arr, uint32_t ind
         }
         return;
     }
-    Item* it = arr->data + index;
-    if (count) {
-        size_t i = count;
+    Item* it = arr->data + aiIndex;
+    if (aiHowMany) {
+        size_t i = aiHowMany;
         do {
             it->Destroy(false);
             ++it;
             --i;
         } while (i);
     }
-    uint32_t moveCount = arr->base.size - index - count;
-    arr->base.MoveItems(arr->data, index, index + count, moveCount, sizeof(Item));
-    arr->base.size -= count;
+    uint32_t moveCount = arr->base.size - aiIndex - aiHowMany;
+    arr->base.MoveItems(arr->data, aiIndex, aiIndex + aiHowMany, moveCount, sizeof(Item));
+    arr->base.size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_ObjectListItem_BSTArrayHeapAllocator_Remove
 
@@ -2857,11 +2857,11 @@ public:
 void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
 
 // Resizes to the count, growing through the allocator.
-void Array::BSTArray_ObjectListItem_BSTArrayHeapAllocator_SetAllocSize(uint32_t count)
+void Array::BSTArray_ObjectListItem_BSTArrayHeapAllocator_SetAllocSize(uint32_t aiAllocSize)
 {
     uint32_t oldCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, count, 48);
+    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 48);
 }
 }   // namespace ns_BSTArray_ObjectListItem_BSTArrayHeapAllocator_SetAllocSize
 
@@ -2912,28 +2912,28 @@ struct DynArray : public ArrAlloc {
     bool BSTArray_ObjectListItem_BSTArrayHeapAllocator_SetSize(uint32_t newSize);
 };
 
-bool DynArray::BSTArray_ObjectListItem_BSTArrayHeapAllocator_SetSize(uint32_t newSize) {
+bool DynArray::BSTArray_ObjectListItem_BSTArrayHeapAllocator_SetSize(uint32_t aiNewSize) {
     bool ok = true;
-    if (newSize == 0) {
+    if (aiNewSize == 0) {
         Clear();
-    } else if (newSize == size) {
+    } else if (aiNewSize == size) {
         ok = true;
-    } else if (newSize > capacity) {
+    } else if (aiNewSize > capacity) {
         if (capacity == 0) {
-            ok = BSTArrayHeapAllocator_Allocate(this, newSize, sizeof(ArrElem));
+            ok = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(ArrElem));
         } else {
-            ok = BSTArrayHeapAllocator_Reallocate(this, newSize, size, 0, 0, sizeof(ArrElem));
+            ok = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(ArrElem));
         }
         if (ok) {
-            BSTArray_ObjectListItem_BSTArrayHeapAllocator_ConstructDefaultItems(this, size, newSize - size);
+            BSTArray_ObjectListItem_BSTArrayHeapAllocator_ConstructDefaultItems(this, size, aiNewSize - size);
         }
-    } else if (newSize < size) {
-        BSTArray_ObjectListItem_BSTArrayHeapAllocator_DestructItems(this, newSize, size - newSize);
+    } else if (aiNewSize < size) {
+        BSTArray_ObjectListItem_BSTArrayHeapAllocator_DestructItems(this, aiNewSize, size - aiNewSize);
     } else {
-        BSTArray_ObjectListItem_BSTArrayHeapAllocator_ConstructDefaultItems(this, size, newSize - size);
+        BSTArray_ObjectListItem_BSTArrayHeapAllocator_ConstructDefaultItems(this, size, aiNewSize - size);
     }
     if (ok) {
-        size = newSize;
+        size = aiNewSize;
     }
     return ok;
 }

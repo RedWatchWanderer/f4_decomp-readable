@@ -35,9 +35,9 @@ struct Object
 };
 
 
-void cleanupLoadedObjecthkbLayerGenerator(Object* apArg1)
+void cleanupLoadedObjecthkbLayerGenerator(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkbLayerGenerator
 
@@ -47,9 +47,9 @@ void hkbLayerGenerator_ctor_hkFinishLoadedObjectFlag(void* pObject, int flag);
 
 void* getVtablehkbLayerGenerator()
 {
-    char object[0xc0];
-    hkbLayerGenerator_ctor_hkFinishLoadedObjectFlag(object, 0);
-    return *(void**)object;
+    char u[0xc0];
+    hkbLayerGenerator_ctor_hkFinishLoadedObjectFlag(u, 0);
+    return *(void**)u;
 }
 }   // namespace ns_getVtablehkbLayerGenerator
 

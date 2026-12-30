@@ -350,11 +350,11 @@ void RectPacker::Pack()
             PackTree.PushBack(n);
             packRects(0, 0);
             if (NumPacked > before) {
-                PackType p;
-                p.Start = (unsigned)PackedRects.Size;
+                PackType pack;
+                pack.Start = (unsigned)PackedRects.Size;
                 emitPacked();
-                p.Count = (unsigned)PackedRects.Size - p.Start;
-                Packs.PushBack(p);
+                pack.Count = (unsigned)PackedRects.Size - pack.Start;
+                Packs.PushBack(pack);
             }
         } while (NumPacked < SrcRects.Size);
     }
@@ -385,13 +385,13 @@ struct ChunkedList {
 
 void Scaleform_ArrayPagedBase_allocatePage_NodeType(ChunkedList* list, uint64_t chunk);
 
-void Scaleform_ArrayPagedBase_PushBack_NodeType(ChunkedList* self, const NodeType* value)
+void Scaleform_ArrayPagedBase_PushBack_NodeType(ChunkedList* self, const NodeType* val)
 {
     uint64_t chunk = self->count >> 8;
     if (chunk >= self->chunkCount)
         Scaleform_ArrayPagedBase_allocatePage_NodeType(self, chunk);
     NodeType* slot = self->chunks[chunk] + (uint8_t)self->count;
-    *slot = *value;
+    *slot = *val;
     ++self->count;
 }
 }   // namespace ns_Scaleform_ArrayPagedBase_PushBack_NodeType
@@ -412,14 +412,14 @@ struct BlockList {
 void Scaleform_ArrayPagedBase_allocatePage_PackType(BlockList* list, uint64_t block);
 
 // Append `item`, adding a block when the last one is full.
-void BlockList::Scaleform_ArrayPagedBase_PushBack_PackType(void* const& item)
+void BlockList::Scaleform_ArrayPagedBase_PushBack_PackType(void* const& val)
 {
     uint64_t block = count >> 4;
     if (block >= blockCount)
     {
         Scaleform_ArrayPagedBase_allocatePage_PackType(this, block);
     }
-    blocks[block][count & 0xf] = item;
+    blocks[block][count & 0xf] = val;
     ++count;
 }
 }   // namespace ns_Scaleform_ArrayPagedBase_PushBack_PackType
@@ -544,10 +544,10 @@ struct BlockTable {
 };
 
 // src: reasoned name for allocating and recording a block at the requested index.
-void AllocateTableBlock(BlockTable* table, size_t index)
+void AllocateTableBlock(BlockTable* table, size_t nb)
 {
     int alignment;
-    if (index >= table->capacity) {
+    if (nb >= table->capacity) {
         void* storage;
         if (table->blocks) {
             storage = Scaleform_Memory_pGlobalHeap->Resize(table->blocks, table->capacity * 8 + 128);
@@ -559,7 +559,7 @@ void AllocateTableBlock(BlockTable* table, size_t index)
         table->blocks = static_cast<void**>(storage);
     }
     alignment = 2;
-    table->blocks[index] = Scaleform_Memory_pGlobalHeap->Allocate(table, 128, &alignment);
+    table->blocks[nb] = Scaleform_Memory_pGlobalHeap->Allocate(table, 128, &alignment);
     ++table->count;
 }
 }   // namespace ns_Scaleform_ArrayPagedBase_allocatePage_PackType
@@ -729,11 +729,11 @@ private:
 };
 
 // src: PC_PDB_2019 0x1424519e0
-void RectPacker::packRects(unsigned nodeIndex, unsigned firstRect)
+void RectPacker::packRects(unsigned nodeIdx, unsigned start)
 {
-    NodeType* node = &Nodes[nodeIndex];
+    NodeType* node = &Nodes[nodeIdx];
     while (node->w >= MinWidth && node->h >= MinHeight) {
-        size_t rectIndex = firstRect;
+        size_t rectIndex = start;
         RectType* rect;
         for (;; ++rectIndex) {
             if (rectIndex >= Rects.GetSize())
@@ -742,13 +742,13 @@ void RectPacker::packRects(unsigned nodeIndex, unsigned firstRect)
             if (!(rect->id & PackedFlag) && rect->w <= node->w && rect->h <= node->h)
                 break;
         }
-        splitSpace(nodeIndex, *rect);
+        splitSpace(nodeIdx, *rect);
         rect->id |= PackedFlag;
         ++NumPacked;
-        firstRect = static_cast<unsigned>(rectIndex);
-        packRects(node->left, firstRect);
-        nodeIndex = node->right;
-        node = &Nodes[nodeIndex];
+        start = static_cast<unsigned>(rectIndex);
+        packRects(node->left, start);
+        nodeIdx = node->right;
+        node = &Nodes[nodeIdx];
     }
 }
 } }

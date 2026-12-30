@@ -130,16 +130,16 @@ public:
     virtual ObjectBindPolicy& GetObjectBindPolicy();
 };
 
-void BSScript_Internal_BindCObject_TESQuest_BGSBGSBaseAliasBindings(const BSTSmartPointer<Object>& object, const void* source, IObjectHandlePolicy& policy,
-                   IVirtualMachine& vm)
+void BSScript_Internal_BindCObject_TESQuest_BGSBGSBaseAliasBindings(const BSTSmartPointer<Object>& object, const void* akCObj, IObjectHandlePolicy& akHandlePolicy,
+                   IVirtualMachine& arVM)
 {
     uint32_t typeID = 0;
     BSTSmartPointer<ObjectTypeInfo> typeInfo(object->type);
-    if (vm.GetTypeIDForScriptObject(typeInfo->name, typeID))
+    if (arVM.GetTypeIDForScriptObject(typeInfo->name, typeID))
     {
-        size_t handle = policy.GetHandleForObject(0x50, source);   // kQUST (CommonLibF4 TESForms.h)
-        if (policy.HandleIsType(typeID, handle) || handle == policy.EmptyHandle())
-            vm.GetObjectBindPolicy().BindObject(object, handle);
+        size_t handle = akHandlePolicy.GetHandleForObject(0x50, akCObj);   // kQUST (CommonLibF4 TESForms.h)
+        if (akHandlePolicy.HandleIsType(typeID, handle) || handle == akHandlePolicy.EmptyHandle())
+            arVM.GetObjectBindPolicy().BindObject(object, handle);
     }
 }
 }   // namespace ns_BSScript_Internal_BindCObject_TESQuest_BGSBGSBaseAliasBindings

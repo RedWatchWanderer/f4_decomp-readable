@@ -16,7 +16,7 @@ public:
     virtual ~hclVolumeConstraint();
 };
 
-void finishLoadedObjecthclVolumeConstraint(void* a_object, int a_flag)
+void finishLoadedObjecthclVolumeConstraint(void* p, int finishing)
 {
-    ::new (a_object) hclVolumeConstraint(a_flag);
+    ::new (p) hclVolumeConstraint(finishing);
 }

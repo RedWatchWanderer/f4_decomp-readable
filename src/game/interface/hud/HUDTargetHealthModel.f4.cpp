@@ -452,107 +452,107 @@ inline bool PreferCandidateCapture::operator()() const { return candidate->Get()
 // src: PC_PDB_2019 0x140ad9b30
 void HUDTargetHealthModel::UpdateHUDModel()
 {
-    DEFER(ModelTest, graceExpired, this);
-    DEFER(RefEvent, vatsEvent, this);
-    DEFER(VATSReleasedTest, vatsReleased, this, &vatsEvent);
-    DEFER(RefEvent, autoAimEvent, this);
-    DEFER(RefEventTest, autoAimChanged, &autoAimEvent);
-    DEFER(RefEventTest, autoAimHasHandle, &autoAimEvent);
-    DEFER(AutoAimClearedTest, autoAimCleared, this, &autoAimChanged, &autoAimHasHandle);
-    DEFER(OldTargetQuery, clearOldTarget, this, &graceExpired, &vatsReleased);
-    if (clearOldTarget.evaluate()) {
+    DEFER(ModelTest, currentHealthTargetExpired, this);
+    DEFER(RefEvent, copyVatsEvent, this);
+    DEFER(VATSReleasedTest, vatsTargetCleared, this, &copyVatsEvent);
+    DEFER(RefEvent, copyAutoAimEvent, this);
+    DEFER(RefEventTest, receivedAutoAimEvent, &copyAutoAimEvent);
+    DEFER(RefEventTest, haveAutoAimHandle, &copyAutoAimEvent);
+    DEFER(AutoAimClearedTest, autoAimTargetCleared, this, &receivedAutoAimEvent, &haveAutoAimHandle);
+    DEFER(OldTargetQuery, clearCurrentHealthTarget, this, &currentHealthTargetExpired, &vatsTargetCleared);
+    if (clearCurrentHealthTarget.evaluate()) {
         target.Clear();
         targetSource = kNoTarget;
         graceActive = false;
     }
 
-    DEFER(RefEvent, activationEvent, this);
-    DEFER(EventHandle, vatsHandle, &vatsEvent);
-    DEFER(EventHandle, autoAimHandle, &autoAimEvent);
-    DEFER(EventHandle, activationHandle, &activationEvent);
-    DEFER(EventRef, vatsRef, &vatsHandle);
-    DEFER(EventRef, autoAimRef, &autoAimHandle);
-    DEFER(ActivationRef, activationRef, &activationHandle);
-    DEFER(EventRefTest, validVATS, &vatsEvent, &vatsRef);
-    DEFER(EventRefTest, validAutoAim, &autoAimEvent, &autoAimRef);
-    DEFER(PickActor, activationActor, &activationRef);
-    DEFER(PickActorTest, activationIsCommandable, &activationActor);
-    DEFER(CommandedActor, commandedActor);
-    DEFER(PickMatchesCommandTest, activationMatchesCommand, &activationActor, &commandedActor);
-    DEFER(PickActorTest, activationCanDoFavor, &activationActor);
-    DEFER(PickActorTest, activationIsOrderTarget, &activationActor);
-    DEFER(PickCommandAvailabilityTest, commandAvailable, &activationMatchesCommand, &activationIsCommandable,
-          &activationCanDoFavor);
-    DEFER(PickCommandTargetTest, commandTarget, &commandAvailable, &activationIsOrderTarget);
-    DEFER(ActivationPickTest, validActivationPick, &activationEvent, &activationRef, &commandTarget);
+    DEFER(RefEvent, copyActivateEvent, this);
+    DEFER(EventHandle, hVatsTarget, &copyVatsEvent);
+    DEFER(EventHandle, hAutoAimTarget, &copyAutoAimEvent);
+    DEFER(EventHandle, hActivateTarget, &copyActivateEvent);
+    DEFER(EventRef, spVatsTarget, &hVatsTarget);
+    DEFER(EventRef, spAutoAimTarget, &hAutoAimTarget);
+    DEFER(ActivationRef, spActivateTarget, &hActivateTarget);
+    DEFER(EventRefTest, hasVatsTarget, &copyVatsEvent, &spVatsTarget);
+    DEFER(EventRefTest, hasAutoAimTarget, &copyAutoAimEvent, &spAutoAimTarget);
+    DEFER(PickActor, pickRefActor, &spActivateTarget);
+    DEFER(PickActorTest, pickRefActorIsTeammate, &pickRefActor);
+    DEFER(CommandedActor, actorDoingPlayerCommand);
+    DEFER(PickMatchesCommandTest, targetIsActorDoingPlayerCommand, &pickRefActor, &actorDoingPlayerCommand);
+    DEFER(PickActorTest, targetActorCanDoFavor, &pickRefActor);
+    DEFER(PickActorTest, targetIsEssentialDown, &pickRefActor);
+    DEFER(PickCommandAvailabilityTest, validPickRefActor, &targetIsActorDoingPlayerCommand, &pickRefActorIsTeammate,
+          &targetActorCanDoFavor);
+    DEFER(PickCommandTargetTest, allowPickRefTarget, &validPickRefActor, &targetIsEssentialDown);
+    DEFER(ActivationPickTest, hasActivateTarget, &copyActivateEvent, &spActivateTarget, &allowPickRefTarget);
 
-    const CandidateSourceCapture resolveCandidate = {
-        &validVATS, &validAutoAim, &validActivationPick, &autoAimRef, &activationRef
+    const CandidateSourceCapture nextTargetTypeCandidate = {
+        &hasVatsTarget, &hasAutoAimTarget, &hasActivateTarget, &spAutoAimTarget, &spActivateTarget
     };
-    DEFER(CandidateSource, candidate, &resolveCandidate);
-    DEFER(PreferCandidateTest, preferCandidate, &candidate, this);
-    CandidateHandleCapture candidateHandle = { &candidate, &vatsHandle, &autoAimHandle, &activationHandle };
-    if (preferCandidate.Get()) {
-        targetSource = candidate.Get();
+    DEFER(CandidateSource, nextPossibleType, &nextTargetTypeCandidate);
+    DEFER(PreferCandidateTest, updateHealthTarget, &nextPossibleType, this);
+    CandidateHandleCapture getNextHealthTarget = { &nextPossibleType, &hVatsTarget, &hAutoAimTarget, &hActivateTarget };
+    if (updateHealthTarget.Get()) {
+        targetSource = nextPossibleType.Get();
     }
 
-    DEFER(ReplaceTargetTest, targetChanged, &preferCandidate, this, &candidateHandle);
-    targetChanged.Get();
+    DEFER(ReplaceTargetTest, healthTargetChanged, &updateHealthTarget, this, &getNextHealthTarget);
+    healthTargetChanged.Get();
 
-    DEFER(SelectedRef, selectedRef, this);
-    DEFER(SelectedActor, selectedActor, &selectedRef);
-    DEFER(SelectedActorTest, inCombat, &selectedActor);
-    DEFER(SelectedActorTest, hostileToPlayer, &selectedActor);
-    DEFER(SelectedActorTest, actorIsDead, &selectedActor);
-    DEFER(SelectedAngle, selectedAngle, this, &selectedActor);
-    DEFER(AngleTest, outsideAngle, &selectedAngle);
-    DEFER(CrosshairHandle, crosshairHandle);
-    DEFER(SelectedNode, selectedNode, &selectedActor);
-    DEFER(SelectedNodeTest, interactionNode, &crosshairHandle, this, &selectedNode);
-    DEFER(ModelTest, vatsSelected, this);
-    const VisibilityTarget visibilityTarget = { this, &selectedActor, &vatsSelected, &actorIsDead };
-    const VisibilityPredicates visibilityPredicates = { &outsideAngle, &interactionNode, &inCombat, &validActivationPick };
-    ShowTargetTest showTarget(visibilityTarget, visibilityPredicates);
-    DEFER(SelectedName, selectedName, &selectedActor);
-    DEFER(RecomputeHostilityTest, recomputeHostility, this, &targetChanged, &preferCandidate, &actorIsDead);
-    DEFER(Hostility, hostility, &vatsSelected, &hostileToPlayer, &inCombat);
+    DEFER(SelectedRef, spCurrentHealthTarget, this);
+    DEFER(SelectedActor, pactor, &spCurrentHealthTarget);
+    DEFER(SelectedActorTest, inCombat, &pactor);
+    DEFER(SelectedActorTest, isHostileToPlayer, &pactor);
+    DEFER(SelectedActorTest, isDead, &pactor);
+    DEFER(SelectedAngle, angleToPlayer_Degrees, this, &pactor);
+    DEFER(AngleTest, playerTurnedAway, &angleToPlayer_Degrees);
+    DEFER(CrosshairHandle, currentSpeaker);
+    DEFER(SelectedNode, currentScene, &pactor);
+    DEFER(SelectedNodeTest, isSpeechTarget, &currentSpeaker, this, &currentScene);
+    DEFER(ModelTest, isVatsTarget, this);
+    const VisibilityTarget visibilityTarget = { this, &pactor, &isVatsTarget, &isDead };
+    const VisibilityPredicates visibilityPredicates = { &playerTurnedAway, &isSpeechTarget, &inCombat, &hasActivateTarget };
+    ShowTargetTest enableWidget(visibilityTarget, visibilityPredicates);
+    DEFER(SelectedName, nextTargetName, &pactor);
+    DEFER(RecomputeHostilityTest, evaluateColor, this, &healthTargetChanged, &updateHealthTarget, &isDead);
+    DEFER(Hostility, calculateColor, &isVatsTarget, &isHostileToPlayer, &inCombat);
     typedef OneShotQuery<bool, DisplayHostilityCapture> HostilityQuery;
-    DEFER(HostilityQuery, displayHostility, &recomputeHostility, &hostility, this);
-    DEFER(ActorHealth, actorHealth, &actorIsDead, &selectedActor);
-    DEFER(ScaledHealth, scaledHealth, &actorHealth);
-    DEFER(HealthEvent, forcedHealthEvent, this);
-    DEFER(ForcedHealth, forcedHealth, &forcedHealthEvent);
-    DEFER(ForcedHealthPresent, forcedHealthPresent, &forcedHealthEvent);
-    DEFER(UseForcedHealthTest, useForcedHealth, &vatsSelected, &forcedHealthPresent);
+    DEFER(HostilityQuery, nextColor, &evaluateColor, &calculateColor, this);
+    DEFER(ActorHealth, healthActorValuePercentage, &isDead, &pactor);
+    DEFER(ScaledHealth, calculatedEnemyHealth, &healthActorValuePercentage);
+    DEFER(HealthEvent, copyForcedHealthEvent, this);
+    DEFER(ForcedHealth, forcedHealthPercent, &copyForcedHealthEvent);
+    DEFER(ForcedHealthPresent, hasForcedHealthPercent, &copyForcedHealthEvent);
+    DEFER(UseForcedHealthTest, useForcedHealth, &isVatsTarget, &hasForcedHealthPercent);
     typedef OneShotQuery<float, DisplayHealthCapture> DisplayHealthQuery;
     typedef OneShotQuery<float, ActualHealthCapture> ActualHealthQuery;
-    DEFER(DisplayHealthQuery, displayHealth, &useForcedHealth, &forcedHealth, &scaledHealth);
-    DEFER(ActualHealthQuery, actualHealth, &useForcedHealth, &scaledHealth);
+    DEFER(DisplayHealthQuery, nextEnemyHealth, &useForcedHealth, &forcedHealthPercent, &calculatedEnemyHealth);
+    DEFER(ActualHealthQuery, nextBackgroundHealth, &useForcedHealth, &calculatedEnemyHealth);
 
-    DEFER(ClearGraceTest, clearGrace, &showTarget, &vatsSelected, this, &validAutoAim, &autoAimChanged);
+    DEFER(ClearGraceTest, deactivateTimer, &enableWidget, &isVatsTarget, this, &hasAutoAimTarget, &receivedAutoAimEvent);
     typedef OneShotQuery<bool, RestartGraceCapture> RestartGraceQuery;
-    DEFER(RestartGraceQuery, restartGrace, &clearGrace, &preferCandidate, &autoAimCleared);
-    if (restartGrace.evaluate()) {
+    DEFER(RestartGraceQuery, refreshTimer, &deactivateTimer, &updateHealthTarget, &autoAimTargetCleared);
+    if (refreshTimer.evaluate()) {
         const uint64_t start = appTimer_uiLastTime;
         const uint32_t duration = static_cast<uint32_t>(iEnemyHealthDisplayTime.uValue.i);
         graceStart = start;
         graceEnd = appTimer_uiLastTime + duration;
         graceActive = true;
-    } else if (graceActive && clearGrace.Get()) {
+    } else if (graceActive && deactivateTimer.Get()) {
         graceActive = false;
     }
 
     typedef OneShotQuery<bool, SelectedActorCapture> HighLevelQuery;
-    DEFER(HighLevelQuery, highLevel, &selectedActor);
-    if (showTarget.Get()) {
-        HUDEnemyHealthDisplayData data;
-        data.name = BSTCachedCalculation_lambda_db3130bb_operator_call(&selectedName);
-        data.healthPercent = displayHealth.evaluate();
-        data.actualHealthPercent = actualHealth.evaluate();
-        data.hostile = displayHostility.evaluate();
-        data.legendary = ActorUtils::IsLegendaryNPC(*selectedActor.Get());
-        data.highLevel = HUDTargetHealthModel_lambda_c802a36f_operator_call(&highLevel.evaluate);
-        displayEvent.SetValueIfDifferent(data);
+    DEFER(HighLevelQuery, showSkullIcon, &pactor);
+    if (enableWidget.Get()) {
+        HUDEnemyHealthDisplayData nextHealthData;
+        nextHealthData.name = BSTCachedCalculation_lambda_db3130bb_operator_call(&nextTargetName);
+        nextHealthData.healthPercent = nextEnemyHealth.evaluate();
+        nextHealthData.actualHealthPercent = nextBackgroundHealth.evaluate();
+        nextHealthData.hostile = nextColor.evaluate();
+        nextHealthData.legendary = ActorUtils::IsLegendaryNPC(*pactor.Get());
+        nextHealthData.highLevel = HUDTargetHealthModel_lambda_c802a36f_operator_call(&showSkullIcon.evaluate);
+        displayEvent.SetValueIfDifferent(nextHealthData);
     } else {
         target.Clear();
         targetSource = kNoTarget;

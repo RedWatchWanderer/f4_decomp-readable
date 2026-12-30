@@ -29,12 +29,12 @@ public:
 };
 
 // Builds the array with room for the requested number of records and returns it.
-RecordArray* BSTArray_ctor_VirtualToPhysicalEntry(RecordArray* array, uint32_t initialCapacity)
+RecordArray* BSTArray_ctor_VirtualToPhysicalEntry(RecordArray* array, uint32_t aiReserveSize)
 {
     BSTArrayHeapAllocator_ctor(array);
     BSTArrayBase_ctor(&array->base);
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> reserve(array);
-    BSTArrayBase_InitialReserve(&array->base, &reserve, initialCapacity, 32);
+    BSTArrayBase_InitialReserve(&array->base, &reserve, aiReserveSize, 32);
     return array;
 }
 }   // namespace ns_BSTArray_ctor_VirtualToPhysicalEntry
@@ -279,14 +279,14 @@ struct ScrapPointerArray : BSScrapArrayAllocator, BSTArrayBase
 };
 
 // Appends one element and hands back its index, or -1 when the array could not grow.
-uint32_t BSTArray_BSTextureArray_MasterTexture_BSScrapArrayAllocator_Add(ScrapPointerArray* array, void* const& value)
+uint32_t BSTArray_BSTextureArray_MasterTexture_BSScrapArrayAllocator_Add(ScrapPointerArray* array, void* const& aValue)
 {
     const uint32_t available = array->capacity;
     ScrapAllocatorFunctor allocator(array);
-    const uint32_t index = array->AddUninitialized(allocator, available, sizeof(value));
+    const uint32_t index = array->AddUninitialized(allocator, available, sizeof(aValue));
     if (index != uint32_t(-1))
     {
-        new (array->elements + index) void*(value);
+        new (array->elements + index) void*(aValue);
     }
     return index;
 }
@@ -304,12 +304,12 @@ struct BSTEventSinkAnimationDataCleanupEventPtrArray : BSTArrayHeapAllocator, BS
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkAnimationDataCleanupEventPtrArray::BSTArray_BSTextureArray_MasterTexture_BSTArrayHeapAllocator_Add(BSTEventSinkAnimationDataCleanupEvent* const& item)
+uint32_t BSTEventSinkAnimationDataCleanupEventPtrArray::BSTArray_BSTextureArray_MasterTexture_BSTArrayHeapAllocator_Add(BSTEventSinkAnimationDataCleanupEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkAnimationDataCleanupEvent*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkAnimationDataCleanupEvent**>(data)[index]) BSTEventSinkAnimationDataCleanupEvent*(item);
+        new (&static_cast<BSTEventSinkAnimationDataCleanupEvent**>(data)[index]) BSTEventSinkAnimationDataCleanupEvent*(aValue);
     }
     return index;
 }
@@ -613,10 +613,10 @@ struct ScrapPointerArray {
 };
 
 // Reserve room for `capacity` pointers.
-bool ScrapPointerArray::BSTArray_InitialReserve_BSTextureArray_MasterTexture(uint32_t capacity)
+bool ScrapPointerArray::BSTArray_InitialReserve_BSTextureArray_MasterTexture(uint32_t aiReserveSize)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    return BSTArrayBase_InitialReserve(&base, functor, capacity, sizeof(void*));
+    return BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, sizeof(void*));
 }
 }   // namespace ns_BSTArray_InitialReserve_BSTextureArray_MasterTexture
 
@@ -633,10 +633,10 @@ struct Array {
 void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
 
 // Reserves room for the count, growing through the allocator.
-void Array::BSTArray_InitialReserve_VirtualToPhysicalEntry(uint32_t count)
+void Array::BSTArray_InitialReserve_VirtualToPhysicalEntry(uint32_t aiReserveSize)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, count, 32);
+    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 32);
 }
 }   // namespace ns_BSTArray_InitialReserve_VirtualToPhysicalEntry
 
@@ -662,11 +662,11 @@ struct IdArray_BSTextureArray_MasterTexture_RecycleVirtual : BSTArrayHeapAllocat
 bool BSBTreeFile_BPTree_CursorGoto_MasterTexture(Container_BSTextureArray_MasterTexture_RecycleVirtual* container, void* sub, void* entry);
 void BSBTreeFile_BPTree_CursorRemoveAt_BSTextureArray(Container_BSTextureArray_MasterTexture_RecycleVirtual* container, void* sub, IDToVirtualEntry* key);
 
-void BSTextureArray_MasterTexture_RecycleVirtual(void* self, uint32_t id) {
+void BSTextureArray_MasterTexture_RecycleVirtual(void* self, uint32_t auiIndex) {
     uint8_t* me = (uint8_t*)self;
     Container_BSTextureArray_MasterTexture_RecycleVirtual* container = (Container_BSTextureArray_MasterTexture_RecycleVirtual*)(me + 0x108);
     void* sub = me + 0x60;
-    if (!BSBTreeFile_BPTree_CursorGoto_MasterTexture(container, sub, container->data + (uint64_t)id * 32)) {
+    if (!BSBTreeFile_BPTree_CursorGoto_MasterTexture(container, sub, container->data + (uint64_t)auiIndex * 32)) {
         return;
     }
     {
@@ -685,7 +685,7 @@ void BSTextureArray_MasterTexture_RecycleVirtual(void* self, uint32_t id) {
     if (index != 0xffffffff) {
         uint32_t* slot = (uint32_t*)array->data + index;
         if (slot) {
-            *slot = id;
+            *slot = auiIndex;
         }
     }
 }

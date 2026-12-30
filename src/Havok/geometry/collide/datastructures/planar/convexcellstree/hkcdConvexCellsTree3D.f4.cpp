@@ -106,25 +106,25 @@ private:
 
 // src: PC_PDB_2019 0x141fd8e80
 hkcdPlanarSolid* hkcdConvexCellsTree3D::buildSolidFromSubsetOfCells(
-    const hkArray<hkcdConvexCellsCollection::CellId>& cellIds)
+    const hkArray<hkcdConvexCellsCollection::CellId>& cellIdsIn)
 {
-    hkArray<hkcdPlanarGeometryPolygonCollection::PolygonId> polygonIds;
+    hkArray<hkcdPlanarGeometryPolygonCollection::PolygonId> boundaryPolygonIds;
     hkRefPtr<hkcdPlanarGeometry> geometry;
     if (m_hasConnectivity) {
         geometry.setAndDontIncrementRefCount(
             new hkcdPlanarGeometry(m_geometry->getPlanesCollection(), 0, m_geometry->getDebugger()));
-        extractBoundaryPolygonsFromCellIds(cellIds, *geometry, polygonIds);
+        extractBoundaryPolygonsFromCellIds(cellIdsIn, *geometry, boundaryPolygonIds);
     } else {
         geometry = m_geometry;
-        getUniquePolygonIdsFromCellIds(cellIds, polygonIds);
+        getUniquePolygonIdsFromCellIds(cellIdsIn, boundaryPolygonIds);
     }
 
-    if (polygonIds.getSize() != 0) {
+    if (boundaryPolygonIds.getSize() != 0) {
         hkcdPlanarSolid* solid = new hkcdPlanarSolid(geometry->getPlanesCollection(), 0, geometry->getDebugger());
         hkArray<hkcdPlanarGeometryPrimitives::PlaneId> planeIds;
-        geometry->getAllPolygonsPlanes(polygonIds, planeIds, false);
-        hkPseudoRandomGenerator random(13);
-        solid->buildTree(*geometry, random, planeIds, polygonIds, false, 0);
+        geometry->getAllPolygonsPlanes(boundaryPolygonIds, planeIds, false);
+        hkPseudoRandomGenerator rng(13);
+        solid->buildTree(*geometry, rng, planeIds, boundaryPolygonIds, false, 0);
         return solid;
     }
     return 0;
@@ -270,10 +270,10 @@ void hkcdConvexCellsTree3D::markBoundaryCells(
 
     for (int i = originalBoundaryPolygonIds.getSize() - 1; i >= 0; --i)
     {
-        const PolygonId& polygonId = originalBoundaryPolygonIds[i];
+        const PolygonId& polyId = originalBoundaryPolygonIds[i];
         const hkcdPlanarGeometryPolygonCollection::Polygon& polygon =
-            originalGeom.m_polys->getPolygon(polygonId);
-        planeIdToPolyIds[polygon.getSupportPlaneIndex()].pushBack(polygonId);
+            originalGeom.m_polys->getPolygon(polyId);
+        planeIdToPolyIds[polygon.getSupportPlaneIndex()].pushBack(polyId);
     }
 
     hkArray<CellId> leafIds;
@@ -284,14 +284,14 @@ void hkcdConvexCellsTree3D::markBoundaryCells(
 
     for (int i = polyToCheckIds.getSize() - 1; i >= 0; --i)
     {
-        const PolygonId polygonId = polyToCheckIds[i];
-        if (this->m_mesh->m_polys->accessPolygon(polygonId).getMaterialId() == POLY_SURFACE_INVALID)
+        const PolygonId polyId = polyToCheckIds[i];
+        if (this->m_mesh->m_polys->accessPolygon(polyId).getMaterialId() == POLY_SURFACE_INVALID)
         {
             continue;
         }
 
         hkcdPlanarGeometryPolygonCollection::Polygon& polygon =
-            this->m_mesh->m_polys->accessPolygon(polygonId);
+            this->m_mesh->m_polys->accessPolygon(polyId);
         const hkcdPlanarGeometryPrimitives::PlaneId supportPlaneId = polygon.getSupportPlaneId();
         const int planeIndex = (int)(supportPlaneId.value() &
             ~(hkUint32)hkcdPlanarGeometryPrimitives::FLIPPED_PLANE_FLAG);
@@ -300,9 +300,9 @@ void hkcdConvexCellsTree3D::markBoundaryCells(
 
         for (int j = polysOnPlane.getSize() - 1; j >= 0; --j)
         {
-            const PolygonId candidateId = polysOnPlane[j];
+            const PolygonId candPolyId = polysOnPlane[j];
             const hkcdPlanarGeometryPolygonCollection::Polygon& candidate =
-                originalGeom.m_polys->getPolygon(candidateId);
+                originalGeom.m_polys->getPolygon(candPolyId);
 
             const bool samePlane = (supportPlaneId == candidate.getSupportPlaneId());
 
@@ -318,7 +318,7 @@ void hkcdConvexCellsTree3D::markBoundaryCells(
                 continue;
             }
 
-            if (hkcdPlanarGeometry_check2dIntersection(originalGeom, candidateId, *this->m_mesh, polygonId))
+            if (hkcdPlanarGeometry_check2dIntersection(originalGeom, candPolyId, *this->m_mesh, polyId))
             {
                 polygon.setMaterialId(samePlane ? POLY_SURFACE_DIRECT : POLY_SURFACE_INDIRECT);
             }

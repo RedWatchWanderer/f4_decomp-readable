@@ -387,9 +387,9 @@ struct StringReader {
 
 void Scaleform_GFx_Stream_PopulateBuffer(void* stream, int amount);
 
-void StringReader::InitString(uint8_t* output, uint64_t count)
+void StringReader::InitString(uint8_t* pbuffer, uint64_t size)
 {
-    for (uint64_t i = 0; i < count; ++i)
+    for (uint64_t i = 0; i < size; ++i)
     {
         Stream* stream = pStream;
         uint32_t endPos = stream->endPos;
@@ -398,7 +398,7 @@ void StringReader::InitString(uint8_t* output, uint64_t count)
         if (available < 1)
             Scaleform_GFx_Stream_PopulateBuffer(stream, 1);
         uint8_t value = stream->buffer[stream->readPos++];
-        output[i] = value;
+        pbuffer[i] = value;
     }
 }
 }   // namespace ns_Scaleform_GFx_Stream_ReadStringWithLength_StringReader_InitString
@@ -3105,25 +3105,25 @@ public:
     virtual int32_t unknown070(uint32_t position, uint8_t mode);
 };
 
-void Stream::SetPosition(int position)
+void Stream::SetPosition(int pos)
 {
     flag029 = 0;
     uint32_t available = field054 - field050;
-    if (position < (int32_t)available || position >= (int32_t)field054)
+    if (pos < (int32_t)available || pos >= (int32_t)field054)
     {
-        if (flag058 == 0 && field04c + available == (uint32_t)position)
+        if (flag058 == 0 && field04c + available == (uint32_t)pos)
             return;
-        int32_t result = source->unknown070(position, 0);
+        int32_t result = source->unknown070(pos, 0);
         if (result >= 0)
         {
             flag058 = 0;
-            field054 = position;
+            field054 = pos;
             field04c = 0;
             field050 = 0;
         }
         return;
     }
-    field04c = field050 - field054 + position;
+    field04c = field050 - field054 + pos;
 }
 }   // namespace ns_Scaleform_GFx_Stream_SetPosition
 

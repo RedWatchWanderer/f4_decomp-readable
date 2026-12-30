@@ -27,9 +27,9 @@ extern TaskQueueInterface* TaskQueueInterface_pInstance;   // the task queue
 namespace GameScript {
 
 // src: STRING "ForceActive" (native function of the script class Weather)
-void mem_Weather_ForceActive(BSScript::IVirtualMachine*, unsigned int, TESWeather* apWeather, bool abOverride)
+void mem_Weather_ForceActive(BSScript::IVirtualMachine*, unsigned int, TESWeather* apSelf, bool arg1)
 {
-    TaskQueueInterface_pInstance->QueueForceWeather(apWeather, abOverride);
+    TaskQueueInterface_pInstance->QueueForceWeather(apSelf, arg1);
 }
 
 }
@@ -41,9 +41,9 @@ void* Sky_GetInstance(void* object);
 void* Sky_SetWeatherExternal(void* resolved, void* value, bool a, bool b);
 
 // src: reasoned; Sky_SetWeatherExternal on what Sky_GetInstance resolves, with the value and both flags. Name unknown.
-void* GameScript_mem_Weather_SetActive(void* object, void* unused, void* value, bool a, bool b)
+void* GameScript_mem_Weather_SetActive(void* apVM, void* auiStackID, void* apSelf, bool arg1, bool arg2)
 {
-    return Sky_SetWeatherExternal(Sky_GetInstance(object), value, a, b);
+    return Sky_SetWeatherExternal(Sky_GetInstance(apVM), apSelf, arg1, arg2);
 }
 }   // namespace ns_GameScript_mem_Weather_SetActive
 
@@ -60,21 +60,21 @@ struct Object
 };
 
 
-int GameScript_mem_Weather_GetClassification(void* apArg1, void* apArg2, Object* apArg3)
+int GameScript_mem_Weather_GetClassification(void* apVM, void* auiStackID, Object* apSelf)
 {
-    if ((apArg3->ma77 & 1) != 0)
+    if ((apSelf->ma77 & 1) != 0)
     {
         return 0;
     }
-    if ((apArg3->ma77 & 2) != 0)
+    if ((apSelf->ma77 & 2) != 0)
     {
         return 1;
     }
-    if ((apArg3->ma77 & 4) != 0)
+    if ((apSelf->ma77 & 4) != 0)
     {
         return 2;
     }
-    return ((apArg3->ma77 & 8) != 0 ? 3 : 0xffffffff);
+    return ((apSelf->ma77 & 8) != 0 ? 3 : 0xffffffff);
 }
 }   // namespace ns_GameScript_mem_Weather_GetClassification
 
@@ -313,21 +313,21 @@ inline NativeFunction* NewFunction2(const char* name, const char* scriptClass, b
     return function ? ConstructFunction2(function, name, scriptClass, isStatic, callback, dispatch, result, first, second) : 0;
 }
 
-void GameScript_BindTESWeatherToScript(VirtualMachine*& machine)
+void GameScript_BindTESWeatherToScript(VirtualMachine*& apVM)
 {
     AllocationContext context;
     context.Enter(0x17);
 
-    machine->BindNativeMethod(NewFunction1("EnableAmbientParticles", "Weather", true, GameScript_BindTESWeatherToScript_st_Weather_EnableAmbientParticles_Weather_EnableAmbientParticles, BSScript_NativeFunction1_BSScript_StaticFunctionTag_void_bool_vftable, ScriptType::kNone, ScriptType::kBoolean));
-    machine->BindNativeMethod(NewObjectFunction(BSScript_NativeFunction1_ctor_TESWeather, "FindWeather", "Weather", GameScript_BindTESWeatherToScript_st_Weather_FindWeather_Weather_FindWeather, machine));
-    machine->BindNativeMethod(NewFunction1("ForceActive", "Weather", false, GameScript_mem_Weather_ForceActive, BSScript_NativeFunction1_TESWeather_void_bool_vftable, ScriptType::kNone, ScriptType::kBoolean));
-    machine->BindNativeMethod(NewFunction0("GetClassification", "Weather", false, GameScript_mem_Weather_GetClassification_address, BSScript_NativeFunction0_TESWeather_int_vftable, ScriptType::kInteger));
-    machine->BindNativeMethod(NewObjectFunction(BSScript_NativeFunction0_BSScript_StaticFunctionTag_TESWeather_ctor, "GetCurrentWeather", "Weather", GameScript_BindTESWeatherToScript_st_Weather_GetCurrentWeather_Weather_GetCurrentWeather, machine));
-    machine->BindNativeMethod(NewFunction0("GetCurrentWeatherTransition", "Weather", true, GameScript_BindTESWeatherToScript_st_Weather_GetCurrentWeatherTransition_Weather_GetCurrentWeatherTransition, BSScript_NativeFunction0_BSScript_StaticFunctionTag_float_vftable, ScriptType::kFloat));
-    machine->BindNativeMethod(NewObjectFunction(BSScript_NativeFunction0_BSScript_StaticFunctionTag_TESWeather_ctor, "GetOutgoingWeather", "Weather", GameScript_BindTESWeatherToScript_st_Weather_GetOutgoingWeather_Weather_GetOutgoingWeather, machine));
-    machine->BindNativeMethod(NewFunction0("GetSkyMode", "Weather", true, GameScript_BindTESWeatherToScript_st_Weather_GetSkyMode_Weather_GetSkyMode, BSScript_NativeFunction0_BSScript_StaticFunctionTag_unsigned_int_vftable, ScriptType::kInteger));
-    machine->BindNativeMethod(NewFunction0("ReleaseOverride", "Weather", true, GameScript_BindTESWeatherToScript_st_Weather_ReleaseOverride_Weather_ReleaseOverride, BSScript_NativeFunction0_BSScript_StaticFunctionTag_void_vftable, ScriptType::kNone));
-    machine->BindNativeMethod(NewFunction2("SetActive", "Weather", false, GameScript_mem_Weather_SetActive, BSScript_NativeFunction2_TESWeather_void_bool_bool_vftable, ScriptType::kNone, ScriptType::kBoolean, ScriptType::kBoolean));
+    apVM->BindNativeMethod(NewFunction1("EnableAmbientParticles", "Weather", true, GameScript_BindTESWeatherToScript_st_Weather_EnableAmbientParticles_Weather_EnableAmbientParticles, BSScript_NativeFunction1_BSScript_StaticFunctionTag_void_bool_vftable, ScriptType::kNone, ScriptType::kBoolean));
+    apVM->BindNativeMethod(NewObjectFunction(BSScript_NativeFunction1_ctor_TESWeather, "FindWeather", "Weather", GameScript_BindTESWeatherToScript_st_Weather_FindWeather_Weather_FindWeather, apVM));
+    apVM->BindNativeMethod(NewFunction1("ForceActive", "Weather", false, GameScript_mem_Weather_ForceActive, BSScript_NativeFunction1_TESWeather_void_bool_vftable, ScriptType::kNone, ScriptType::kBoolean));
+    apVM->BindNativeMethod(NewFunction0("GetClassification", "Weather", false, GameScript_mem_Weather_GetClassification_address, BSScript_NativeFunction0_TESWeather_int_vftable, ScriptType::kInteger));
+    apVM->BindNativeMethod(NewObjectFunction(BSScript_NativeFunction0_BSScript_StaticFunctionTag_TESWeather_ctor, "GetCurrentWeather", "Weather", GameScript_BindTESWeatherToScript_st_Weather_GetCurrentWeather_Weather_GetCurrentWeather, apVM));
+    apVM->BindNativeMethod(NewFunction0("GetCurrentWeatherTransition", "Weather", true, GameScript_BindTESWeatherToScript_st_Weather_GetCurrentWeatherTransition_Weather_GetCurrentWeatherTransition, BSScript_NativeFunction0_BSScript_StaticFunctionTag_float_vftable, ScriptType::kFloat));
+    apVM->BindNativeMethod(NewObjectFunction(BSScript_NativeFunction0_BSScript_StaticFunctionTag_TESWeather_ctor, "GetOutgoingWeather", "Weather", GameScript_BindTESWeatherToScript_st_Weather_GetOutgoingWeather_Weather_GetOutgoingWeather, apVM));
+    apVM->BindNativeMethod(NewFunction0("GetSkyMode", "Weather", true, GameScript_BindTESWeatherToScript_st_Weather_GetSkyMode_Weather_GetSkyMode, BSScript_NativeFunction0_BSScript_StaticFunctionTag_unsigned_int_vftable, ScriptType::kInteger));
+    apVM->BindNativeMethod(NewFunction0("ReleaseOverride", "Weather", true, GameScript_BindTESWeatherToScript_st_Weather_ReleaseOverride_Weather_ReleaseOverride, BSScript_NativeFunction0_BSScript_StaticFunctionTag_void_vftable, ScriptType::kNone));
+    apVM->BindNativeMethod(NewFunction2("SetActive", "Weather", false, GameScript_mem_Weather_SetActive, BSScript_NativeFunction2_TESWeather_void_bool_bool_vftable, ScriptType::kNone, ScriptType::kBoolean, ScriptType::kBoolean));
 
     context.Leave();
 }
@@ -337,9 +337,9 @@ void GameScript_BindTESWeatherToScript(VirtualMachine*& machine)
 namespace ns_GameScript_BindTESWeatherToScript_st_Weather_EnableAmbientParticles_Weather_EnableAmbientParticles {
 extern unsigned char Sky_EffectsEnabled;
 
-void GameScript_BindTESWeatherToScript_st_Weather_EnableAmbientParticles_Weather_EnableAmbientParticles(void*, void*, void*, bool value)
+void GameScript_BindTESWeatherToScript_st_Weather_EnableAmbientParticles_Weather_EnableAmbientParticles(void*, void*, void*, bool arg1)
 {
-    Sky_EffectsEnabled = value;
+    Sky_EffectsEnabled = arg1;
 }
 }   // namespace ns_GameScript_BindTESWeatherToScript_st_Weather_EnableAmbientParticles_Weather_EnableAmbientParticles
 
@@ -350,9 +350,9 @@ void* Sky_GetInstance(void* object);
 void* Sky_FindWeatherOfType(void* object, unsigned int value);
 
 // src: reasoned; resolves the first argument with Sky_GetInstance and passes the fourth to Sky_FindWeatherOfType. Name unknown.
-void* GameScript_BindTESWeatherToScript_st_Weather_FindWeather_Weather_FindWeather(void* object, void* unused1, void* unused2, unsigned int value)
+void* GameScript_BindTESWeatherToScript_st_Weather_FindWeather_Weather_FindWeather(void* object, void* unused1, void* unused2, unsigned int arg1)
 {
-    return Sky_FindWeatherOfType(Sky_GetInstance(object), value);
+    return Sky_FindWeatherOfType(Sky_GetInstance(object), arg1);
 }
 }   // namespace ns_GameScript_BindTESWeatherToScript_st_Weather_FindWeather_Weather_FindWeather
 
@@ -441,9 +441,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool BGSTESWeatherBindings_lambda_47ed4aaa_operator_call(HandleOwner* owner, void** handle)
+bool BGSTESWeatherBindings_lambda_47ed4aaa_operator_call(HandleOwner* owner, void** aHandle)
 {
-    void* entry = *handle;
+    void* entry = *aHandle;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_BSAnimationDBData((char*)BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, entry, owner->key);
@@ -481,10 +481,10 @@ struct RegisterVisitor
 };
 
 // Registers the object (if any) and keeps visiting.
-bool RegisterVisitor::BGSTESWeatherBindings_lambda_adf8c747_operator_call(TargetObject** object)
+bool RegisterVisitor::BGSTESWeatherBindings_lambda_adf8c747_operator_call(TargetObject** aHandle)
 {
-    if (*object)
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->registry, *object, id);
+    if (*aHandle)
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->registry, *aHandle, id);
     return false;
 }
 }   // namespace ns_BGSTESWeatherBindings_lambda_adf8c747_operator_call
@@ -502,10 +502,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool BGSTESWeatherBindings_lambda_7197cb3c_operator_call(void* context, Entry** item)
+bool BGSTESWeatherBindings_lambda_7197cb3c_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -523,10 +523,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSTESWeatherBindings_lambda_7197cb3c_helper_func_cdecl(ManagedObject* const& object)
+bool BGSTESWeatherBindings_lambda_7197cb3c_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -542,9 +542,9 @@ namespace ns_BGSTESWeatherBindings_lambda_b2c7a77a_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool BGSTESWeatherBindings_lambda_b2c7a77a_operator_call(void*, void** handle)
+bool BGSTESWeatherBindings_lambda_b2c7a77a_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSTESWeatherBindings_lambda_b2c7a77a_operator_call
@@ -744,7 +744,7 @@ void BSScript_Internal_BindCObject_TESWeather(ObjectPointer* object, const void*
 
 // Builds the script variable for a game object of form type 0x39: finds the
 // script object bound to it, or creates and binds one, and returns it.
-Variable BSScript_Internal_CreateVarFromValue_TESWeather(const void* form, IVirtualMachine* vm)
+Variable BSScript_Internal_CreateVarFromValue_TESWeather(const void* form, IVirtualMachine* arVM)
 {
     Variable result;
     result.Clear();
@@ -757,7 +757,7 @@ Variable BSScript_Internal_CreateVarFromValue_TESWeather(const void* form, IVirt
             TypeInfo found;
             TypeInfo fallback;
             const TypeInfo* source;
-            if (vm->GetScriptObjectType(0x39, typeInfo))
+            if (arVM->GetScriptObjectType(0x39, typeInfo))
                 source = BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&found, &typeInfo, false);
             else
             {
@@ -770,17 +770,17 @@ Variable BSScript_Internal_CreateVarFromValue_TESWeather(const void* form, IVirt
         }
 
         ObjectTypeInfo* typeInfo = BSScript_TypeInfo_GetObjectTypeInfo(&type);
-        ObjectPointer object;
-        object.pointer = NULL;
-        uint64_t handle = vm->GetObjectHandlePolicy()->GetHandleForObject(0x39, form);
+        ObjectPointer pnewObj;
+        pnewObj.pointer = NULL;
+        uint64_t handle = arVM->GetObjectHandlePolicy()->GetHandleForObject(0x39, form);
         const char* className = BSFixedString_QString(&typeInfo->name);
-        if (!vm->FindBoundObject(handle, className, false, object, false)
-            && vm->CreateObject(typeInfo->name, object) && object.pointer)
+        if (!arVM->FindBoundObject(handle, className, false, pnewObj, false)
+            && arVM->CreateObject(typeInfo->name, pnewObj) && pnewObj.pointer)
         {
-            BSScript_Internal_BindCObject_TESWeather(&object, form, vm->GetObjectHandlePolicy(), vm);
+            BSScript_Internal_BindCObject_TESWeather(&pnewObj, form, arVM->GetObjectHandlePolicy(), arVM);
         }
 
-        if (object.pointer)
+        if (pnewObj.pointer)
         {
             TypeInfo objectType;
             const TypeInfo* newType = BSScript_TypeInfo_ctor_ObjectTypeInfo(&objectType, typeInfo, false);
@@ -791,9 +791,9 @@ Variable BSScript_Internal_CreateVarFromValue_TESWeather(const void* form, IVirt
             previous.value = result.value;
             result.value = 0;
             BSScript_Variable_Cleanup(&previous);
-            BSScript_Variable_FromObject_BSScriptVariable(&result, &object);
+            BSScript_Variable_FromObject_BSScriptVariable(&result, &pnewObj);
         }
-        object.Release();
+        pnewObj.Release();
     }
     return result;
 }
@@ -892,8 +892,8 @@ extern void BSScript_ObjectBindPolicy_BindObject(void* service, PayloadLink** ow
 
 // src: reasoned name. Resolves the payload held by the owner's link, validates it against
 // the owning object, and forwards the resolved handle to the service when it is accepted.
-void BSScript_Internal_BindCObject_TESWeather(PayloadLink** self, void* key, IObjectHandlePolicy* resolver,
-                   IVirtualMachine* source)
+void BSScript_Internal_BindCObject_TESWeather(PayloadLink** self, void* akCObj, IObjectHandlePolicy* akHandlePolicy,
+                   IVirtualMachine* arVM)
 {
     int id = 0;
     Payload* held = 0;
@@ -902,10 +902,10 @@ void BSScript_Internal_BindCObject_TESWeather(PayloadLink** self, void* key, IOb
         _InterlockedIncrement(&held->references);
     }
 
-    if (source->vm12(&held->value, &id)) {
-        void* handle = resolver->vm07(0x39, key);
-        if (resolver->vm01(id, handle) || handle == resolver->vm06()) {
-            BSScript_ObjectBindPolicy_BindObject(source->vm53(), self, handle);
+    if (arVM->vm12(&held->value, &id)) {
+        void* handle = akHandlePolicy->vm07(0x39, akCObj);
+        if (akHandlePolicy->vm01(id, handle) || handle == akHandlePolicy->vm06()) {
+            BSScript_ObjectBindPolicy_BindObject(arVM->vm53(), self, handle);
         }
     }
 
@@ -975,11 +975,11 @@ struct AllocationScope
     }
 };
 
-NativeFunction* BSScript_NativeFunction0_BSScript_StaticFunctionTag_unsigned_int_ctor(NativeFunction* function, const char* name,
-                              const char* className, StaticUIntCallback callback)
+NativeFunction* BSScript_NativeFunction0_BSScript_StaticFunctionTag_unsigned_int_ctor(NativeFunction* function, const char* asName,
+                              const char* asObjName, StaticUIntCallback apStub)
 {
-    BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(function, name, className, true, 0);
-    function->callback = callback;
+    BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(function, asName, asObjName, true, 0);
+    function->callback = apStub;
     function->vtable = BSScript_NativeFunction0_BSScript_StaticFunctionTag_unsigned_int_vftable;
 
     AllocationScope scope;
@@ -1028,10 +1028,10 @@ struct NativeFunction
 	void* pCallback;
 };
 
-NativeFunction* BSScript_NativeFunction0_TESWeather_int_ctor(NativeFunction* apThis, const char* apName, const char* apObject, void* apCallback)
+NativeFunction* BSScript_NativeFunction0_TESWeather_int_ctor(NativeFunction* apThis, const char* asName, const char* asObjName, void* apStub)
 {
-	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(apThis, apName, apObject, false, 0);
-	apThis->pCallback = apCallback;
+	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(apThis, asName, asObjName, false, 0);
+	apThis->pCallback = apStub;
 	apThis->vptr = BSScript_NativeFunction0_TESWeather_int_vftable;
 	{
 		ContextScope kScope(0x12);
@@ -1090,11 +1090,11 @@ struct AllocationTagScope {
 void BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(ScopeObject* object, void* first, void* second, void* third, int flag);
 
 // Constructs the object, then fills two type descriptors under a tag scope.
-ScopeObject* BSScript_NativeFunction1_TESWeather_void_bool_ctor(ScopeObject* object, void* first, void* second, void* extra)
+ScopeObject* BSScript_NativeFunction1_TESWeather_void_bool_ctor(ScopeObject* object, void* asName, void* asObjName, void* apStub)
 {
-    BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(object, first, second, 0, 1);
+    BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(object, asName, asObjName, 0, 1);
     object->vtable = &BSScript_NativeFunction1_TESWeather_void_bool_vftable;
-    object->field_50 = extra;
+    object->field_50 = apStub;
     AllocationTagScope scope(0x12);
     object->field_28 = TypeInfo(0);
     SlotOwner* owner = object->field_30;
@@ -1139,10 +1139,10 @@ struct NativeFunction
 	void* pCallback;
 };
 
-NativeFunction* BSScript_NativeFunction2_TESWeather_void_bool_bool_ctor(NativeFunction* apThis, const char* apName, const char* apObject, void* apCallback)
+NativeFunction* BSScript_NativeFunction2_TESWeather_void_bool_bool_ctor(NativeFunction* apThis, const char* asName, const char* asObjName, void* apStub)
 {
-	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(apThis, apName, apObject, false, 2);
-	apThis->pCallback = apCallback;
+	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(apThis, asName, asObjName, false, 2);
+	apThis->pCallback = apStub;
 	apThis->vptr = BSScript_NativeFunction2_TESWeather_void_bool_bool_vftable;
 	{
 		ContextScope kScope(0x12);
@@ -1314,12 +1314,12 @@ typedef int (*Callback)(void* obj, uint32_t arg, uint32_t zero);
 
 struct Variable { uint64_t type; int64_t value; };
 
-bool BSScript_NativeFunction0_StubHandler_CallStub_BGSTESWeatherBindings(void* unused, Callback fn, void* obj, uint32_t arg, Variable* out)
+bool BSScript_NativeFunction0_StubHandler_CallStub_BGSTESWeatherBindings(void* unused, Callback apStub, void* apVM, uint32_t auiStackID, Variable* arRetValue)
 {
-    int result = fn(obj, arg, 0);
+    int result = apStub(apVM, auiStackID, 0);
     Variant v(TypeInfo(3));
     if (BSScript_TypeInfo_GetRawType(&v) == 3) v.value = (uint32_t)result;
-    Variable* o = out;
+    Variable* o = arRetValue;
     uint64_t t = o->type; uint64_t nt = v.info.raw; int64_t nv = v.value;
     o->type = nt; v.info.raw = t; v.value = o->value; o->value = nv;
     BSScript_Variable_Cleanup(&v);
@@ -1447,13 +1447,13 @@ struct Variable {
 typedef void (*BSScriptVisitor)(void* entry, int32_t index, void* found, bool flag);
 
 // Visits one entry's value and stores the empty script value in the caller's result.
-bool BSScript_NativeFunction1_StubHandler_CallStub_TESWeather_bool(void* owner, BSScriptVisitor visit, bool flag, void* entry, int32_t index,
-                   Variable* result)
+bool BSScript_NativeFunction1_StubHandler_CallStub_TESWeather_bool(void* arSelf, BSScriptVisitor apStub, bool p1, void* apVM, int32_t auiStackID,
+                   Variable* arRetValue)
 {
     bool visited = true;
-    void* found = BSScript_TypeTraits_TESWeather_ExtractFromVariable(owner, entry);
+    void* found = BSScript_TypeTraits_TESWeather_ExtractFromVariable(arSelf, apVM);
     if (found != 0)
-        visit(entry, index, found, flag);
+        apStub(apVM, auiStackID, found, p1);
     else
         visited = false;
 
@@ -1467,7 +1467,7 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_TESWeather_bool(void* owner, 
         atexit_atonexit(reinterpret_cast<void (__cdecl*)(void)>(&atexit_BSScript_Variable_QNoneValue_noneVar));
     }
 
-    result->Assign(BSScript_Variable_QNoneValue_noneVar);
+    arRetValue->Assign(BSScript_Variable_QNoneValue_noneVar);
     return visited;
 }
 }   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_TESWeather_bool
@@ -1545,17 +1545,17 @@ typedef void (*ItemCallback)(void* context, uint32_t argument, Item* item, bool 
 
 Item* BSScript_TypeTraits_TESWeather_ExtractFromVariable(ItemSource* source, void* context);
 
-bool BSScript_NativeFunction2_StubHandler_CallStub_TESWeather(ItemSource* source, ItemCallback callback, bool extra, bool secondExtra, void* context, uint32_t argument,
-                   Variable* result)
+bool BSScript_NativeFunction2_StubHandler_CallStub_TESWeather(ItemSource* arSelf, ItemCallback apStub, bool p1, bool p2, void* apVM, uint32_t auiStackID,
+                   Variable* arRetValue)
 {
     bool found = true;
-    Item* item = BSScript_TypeTraits_TESWeather_ExtractFromVariable(source, context);
+    Item* item = BSScript_TypeTraits_TESWeather_ExtractFromVariable(arSelf, apVM);
     if (item)
-        callback(context, argument, item, extra, secondExtra);
+        apStub(apVM, auiStackID, item, p1, p2);
     else
         found = false;
     Variable empty(EmptyVariable());
-    empty.Swap(*result);
+    empty.Swap(*arRetValue);
     return found;
 }
 }   // namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_TESWeather
@@ -1755,11 +1755,11 @@ namespace BSScript {
 
 // Calls the native function; it takes no arguments from the caller's stack frame.  src: modding community
 template <class Base, class R>
-bool NativeFunction0<Base, R>::MarshallAndDispatch(Variable& baseValue, IVirtualMachine& vm, uint32_t stackID,
-                                                   Variable& result, const StackFrame& frame) const
+bool NativeFunction0<Base, R>::MarshallAndDispatch(Variable& arSelf, IVirtualMachine& arVM, uint32_t auiStackID,
+                                                   Variable& arRetVal, const StackFrame& arStackFrame) const
 {
-    BSScript_Stack_GetPageForFrame(frame.parent, &frame);
-    return BSScript_NativeFunction0_StubHandler_CallStub_BGSTESWeatherBindings(baseValue, callback, vm, stackID, result);
+    BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
+    return BSScript_NativeFunction0_StubHandler_CallStub_BGSTESWeatherBindings(arSelf, callback, arVM, auiStackID, arRetVal);
 }
 
 template bool NativeFunction0<BSScript::StaticFunctionTag, unsigned int>::MarshallAndDispatch(
@@ -1844,15 +1844,15 @@ namespace BSScript {
 
 // Calls the static native function and stores its packed return value in result.  src: modding community
 template <class Base, class R>
-bool NativeFunction0<Base, R>::MarshallAndDispatch(Variable& baseValue, IVirtualMachine& vm, uint32_t stackID,
-                                                   Variable& result, const StackFrame& frame) const
+bool NativeFunction0<Base, R>::MarshallAndDispatch(Variable& arSelf, IVirtualMachine& arVM, uint32_t auiStackID,
+                                                   Variable& arRetVal, const StackFrame& arStackFrame) const
 {
-    BSScript_Stack_GetPageForFrame(frame.parent, &frame);
+    BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
     Callback function = callback;
-    R value = function(vm, stackID, 0);
-    Variable packed = BSScript_Internal_CreateVarFromValue_TESWeather(value, vm);
-    std::swap(result.type, packed.type);
-    std::swap(packed.value.raw, result.value.raw);
+    R value = function(arVM, auiStackID, 0);
+    Variable packed = BSScript_Internal_CreateVarFromValue_TESWeather(value, arVM);
+    std::swap(arRetVal.type, packed.type);
+    std::swap(packed.value.raw, arRetVal.value.raw);
     return true;
 }
 
@@ -1916,11 +1916,11 @@ namespace BSScript {
 
 // Calls the native function; it takes no arguments from the caller's stack frame.  src: modding community
 template <class Base, class R>
-bool NativeFunction0<Base, R>::MarshallAndDispatch(Variable& baseValue, IVirtualMachine& vm, uint32_t stackID,
-                                                   Variable& result, const StackFrame& frame) const
+bool NativeFunction0<Base, R>::MarshallAndDispatch(Variable& arSelf, IVirtualMachine& arVM, uint32_t auiStackID,
+                                                   Variable& arRetVal, const StackFrame& arStackFrame) const
 {
-    BSScript_Stack_GetPageForFrame(frame.parent, &frame);
-    return BSScript_NativeFunction0_StubHandler_CallStub_TESWeather_int(baseValue, callback, vm, stackID, result);
+    BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
+    return BSScript_NativeFunction0_StubHandler_CallStub_TESWeather_int(arSelf, callback, arVM, auiStackID, arRetVal);
 }
 
 template bool NativeFunction0<TESWeather, int>::MarshallAndDispatch(
@@ -2002,12 +2002,12 @@ namespace BSScript {
 
 // Reads the arguments from the caller's stack frame and calls the native function with them.  src: modding community
 template <class Base, class R, class A1>
-bool NativeFunction1<Base, R, A1>::MarshallAndDispatch(Variable& baseValue, IVirtualMachine& vm, uint32_t stackID,
-                                                       Variable& result, const StackFrame& frame) const
+bool NativeFunction1<Base, R, A1>::MarshallAndDispatch(Variable& arSelf, IVirtualMachine& arVM, uint32_t auiStackID,
+                                                       Variable& arRetVal, const StackFrame& arStackFrame) const
 {
-    uint32_t page = BSScript_Stack_GetPageForFrame(frame.parent, &frame);
-    A1 arg1 = 0 < frame.size ? UnpackBool(BSScript_Stack_GetStackFrameVariable(frame.parent, &frame, 0, page)) : A1();
-    return BSScript_NativeFunction1_StubHandler_CallStub_TESWeather_bool(baseValue, callback, arg1, vm, stackID, result);
+    uint32_t page = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
+    A1 arg1 = 0 < arStackFrame.size ? UnpackBool(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 0, page)) : A1();
+    return BSScript_NativeFunction1_StubHandler_CallStub_TESWeather_bool(arSelf, callback, arg1, arVM, auiStackID, arRetVal);
 }
 
 template bool NativeFunction1<TESWeather, void, bool>::MarshallAndDispatch(
@@ -2080,16 +2080,16 @@ public:
 
 // src: RTTI
 bool BSScript::NativeFunction2<TESWeather, void, bool, bool>::MarshallAndDispatch(
-    BSScript::Variable& baseValue,
-    BSScript::IVirtualMachine& vm,
-    uint32_t stackID,
-    BSScript::Variable& result,
-    const BSScript::StackFrame& frame) const
+    BSScript::Variable& arSelf,
+    BSScript::IVirtualMachine& arVM,
+    uint32_t auiStackID,
+    BSScript::Variable& arRetVal,
+    const BSScript::StackFrame& arStackFrame) const
 {
-    uint32_t page = BSScript_Stack_GetPageForFrame(frame.parent, &frame);
-    bool arg1 = 0 < frame.size ? UnpackBool(BSScript_Stack_GetStackFrameVariable(frame.parent, &frame, 0, page)) : false;
-    bool arg2 = 1 < frame.size ? UnpackBool(BSScript_Stack_GetStackFrameVariable(frame.parent, &frame, 1, page)) : false;
-    return BSScript_NativeFunction2_StubHandler_CallStub_TESWeather(baseValue, callback, arg1, arg2, vm, stackID, result);
+    uint32_t page = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
+    bool arg1 = 0 < arStackFrame.size ? UnpackBool(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 0, page)) : false;
+    bool arg2 = 1 < arStackFrame.size ? UnpackBool(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 1, page)) : false;
+    return BSScript_NativeFunction2_StubHandler_CallStub_TESWeather(arSelf, callback, arg1, arg2, arVM, auiStackID, arRetVal);
 }
 }   // namespace ns_BSScript_NativeFunction2_TESWeather_void_bool_bool_MarshallAndDispatch
 
@@ -2207,13 +2207,13 @@ public:
 extern ObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 
 // True when the variable holds a script object bound to a form of type 0x39.
-bool BSScript_TypeTraits_TESWeather_TypeMatches(const ScriptVariable* variable)
+bool BSScript_TypeTraits_TESWeather_TypeMatches(const ScriptVariable* akVar)
 {
     ScriptObject* object = 0;
-    bool valid = variable->IsObject();
+    bool valid = akVar->IsObject();
     if (valid)
     {
-        object = variable->BSScript_Variable_AsObjectReference().object;
+        object = akVar->BSScript_Variable_AsObjectReference().object;
         if (!object)
             valid = false;
     }

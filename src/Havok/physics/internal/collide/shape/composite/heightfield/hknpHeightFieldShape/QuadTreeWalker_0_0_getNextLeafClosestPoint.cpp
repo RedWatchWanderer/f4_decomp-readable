@@ -206,7 +206,7 @@ public:
 // src: PC_PDB_2019 0x1414fc380
 template <>
 QuadTreeWalkerStackElement* QuadTreeWalker<0, 0>::getNextLeafClosestPoint(
-    const hknpCollisionQueryCollector& collector, const hkVector4f& halfExtent, const hkVector4f& center,
+    const hknpCollisionQueryCollector& collector, const hkVector4f& cvxHalfExtent, const hkVector4f& cvxCenter,
     const hkVector4f& intToFloatScale, const hkTransformf& heightfieldToWorld) {
   while (m_stackSize) {
     const QuadTreeWalkerStackElement& node = (m_stack + m_stackSize)[-1];
@@ -223,12 +223,12 @@ QuadTreeWalkerStackElement* QuadTreeWalker<0, 0>::getNextLeafClosestPoint(
       }
       --m_stackSize;
     } else {
-      hkSimdFloat32 maxDistance;
-      maxDistance.setMax(hkSimdFloat32::getConstant<HK_QUADREAL_0>(), collector.m_earlyOutThreshold);
-      maxDistance.mul(maxDistance);
-      hkSimdFloat32 distance;
-      distance.load<1>(&m_stack[m_stackSize - 1].m_minSquaredDist);
-      if (distance > maxDistance) {
+      hkSimdFloat32 maxSquaredDist;
+      maxSquaredDist.setMax(hkSimdFloat32::getConstant<HK_QUADREAL_0>(), collector.m_earlyOutThreshold);
+      maxSquaredDist.mul(maxSquaredDist);
+      hkSimdFloat32 minNodeDistSq;
+      minNodeDistSq.load<1>(&m_stack[m_stackSize - 1].m_minSquaredDist);
+      if (minNodeDistSq > maxSquaredDist) {
         --m_stackSize;
         continue;
       }
@@ -241,7 +241,7 @@ QuadTreeWalkerStackElement* QuadTreeWalker<0, 0>::getNextLeafClosestPoint(
       const QuadTreeWalkerStackElement& parent = (m_stack + m_stackSize)[-1];
       hknpHeightFieldShapeUtils::descendQuadTreeWithClosestPoint<0>(
           m_stack, m_stackSize, m_stack[m_stackSize - 1].m_aabb, minY, maxY, parent.m_x, parent.m_z,
-          parent.m_level - 1, maxDistance, halfExtent, center, intToFloatScale, heightfieldToWorld);
+          parent.m_level - 1, maxSquaredDist, cvxHalfExtent, cvxCenter, intToFloatScale, heightfieldToWorld);
     }
   }
   return 0;

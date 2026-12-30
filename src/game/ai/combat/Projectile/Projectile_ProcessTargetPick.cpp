@@ -615,20 +615,20 @@ bool Projectile::ProcessTargetPick(bhkPickData& arPickData, Projectile* apProjec
             hknpAllHitsCollector sgRayCollector;
             for (int32_t i = 0; i < arPickData.GetAllCollectorRayHitSize(); ++i)
             {
-                hknpRayCastQueryResult hit;
-                arPickData.GetAllCollectorRayHitAt(i, hit);
-                CFilter hitFilter = {hit.m_hitBodyInfo.m_shapeCollisionFilterInfo};
-                if (!processedBounds.policy.Find(hit.m_hitBodyInfo.m_bodyId) &&
-                    arPickData.IsHitTriggerVolume(hit) && (hitFilter.filter & 0x7F) == kTrigger)
+                hknpRayCastQueryResult point;
+                arPickData.GetAllCollectorRayHitAt(i, point);
+                CFilter hitFilter = {point.m_hitBodyInfo.m_shapeCollisionFilterInfo};
+                if (!processedBounds.policy.Find(point.m_hitBodyInfo.m_bodyId) &&
+                    arPickData.IsHitTriggerVolume(point) && (hitFilter.filter & 0x7F) == kTrigger)
                 {
-                    hknpBodyId bodyId = hit.m_hitBodyInfo.m_bodyId;
+                    hknpBodyId bodyId = point.m_hitBodyInfo.m_bodyId;
                     processedBounds.policy.SetAtImpl(bodyId, bodyId);
                     CFilter filter = {arPickData.npCastQuery.m_filterData.m_collisionFilterInfo};
                     bhkPickData actorPick(filter, from, to);
                     sgRayCollector.reset();
                     actorPick.pnpCollector = &sgRayCollector;
                     actorPick.eCollectorType = bhkPickData::kAllHits;
-                    NiAVObject* obj = arPickData.GetNiAVObject(hit);
+                    NiAVObject* obj = arPickData.GetNiAVObject(point);
                     bool hitFound = collectTrigger(obj, actorPick, false);
                     actorPick.SortAllCollectorHits();
                     if (hitFound)
@@ -650,9 +650,9 @@ bool Projectile::ProcessTargetPick(bhkPickData& arPickData, Projectile* apProjec
         RayPoint length;
         for (int32_t i = 0; hitCount < maxHits && i < totalHits; ++i)
         {
-            hknpRayCastQueryResult hit;
-            arPickData.GetAllCollectorRayHitAt(i, hit);
-            hknpBodyId bodyId = hit.m_hitBodyInfo.m_bodyId;
+            hknpRayCastQueryResult point;
+            arPickData.GetAllCollectorRayHitAt(i, point);
+            hknpBodyId bodyId = point.m_hitBodyInfo.m_bodyId;
             if (processedBounds.policy.Find(bodyId))
             {
                 continue;
@@ -664,35 +664,35 @@ bool Projectile::ProcessTargetPick(bhkPickData& arPickData, Projectile* apProjec
                 continue;
             }
 
-            CFilter contactFilter = {hit.m_hitBodyInfo.m_shapeCollisionFilterInfo};
-            const hknpBody& body = getBody(world->world, hit.m_hitBodyInfo.m_bodyId);
+            CFilter contactFilter = {point.m_hitBodyInfo.m_shapeCollisionFilterInfo};
+            const hknpBody& body = getBody(world->world, point.m_hitBodyInfo.m_bodyId);
             bhkNPCollisionObject* colObj = bhkNPCollisionObject::Getbhk(body);
             NiAVObject* avObj = colObj ? colObj->sceneObject : nullptr;
             NiPointer<TESObjectREFR> ref = TESObjectREFR_FindReferenceFor3D(avObj);
             if (!avObj || !ref || !lastActor || lastActor != asActor(ref))
             {
-                float frac = arPickData.GetHitFraction(hit);
+                float frac = arPickData.GetHitFraction(point);
                 length = scalePoint(pickLength, frac);
-                RayPoint point;
-                point = sumPoints(pickOrigin, length);
-                bodyId = hit.m_hitBodyInfo.m_bodyId;
-                CFilter hitFilter = {hit.m_hitBodyInfo.m_shapeCollisionFilterInfo};
+                RayPoint contact;
+                contact = sumPoints(pickOrigin, length);
+                bodyId = point.m_hitBodyInfo.m_bodyId;
+                CFilter hitFilter = {point.m_hitBodyInfo.m_shapeCollisionFilterInfo};
 
                 if (Projectile::IsValidImpact(ref, hitFilter, apProjectile, bodyId))
                 {
                     hitPlayer = hitPlayer || (ref == pPlayer_2);
                     if (apProjectile)
                     {
-                        const __m128 hitNormal = hit.m_normal.m_quad;
+                        const __m128 hitNormal = point.m_normal.m_quad;
                         RayPoint normal = hitNormal;
                         bool isBackface = false;
                         if (uint8_t(apProjectile->uiFlags) & 1)
                         {
-                            isBackface = bhkUtilFunctions::IsRaycastResultBackfaceHit(hit, *world);
+                            isBackface = bhkUtilFunctions::IsRaycastResultBackfaceHit(point, *world);
                             if (isBackface)
                             {
                                 normal = _mm_mul_ps(hitNormal, xmm_bf800000bf800000bf800000bf800000);
-                                hit.m_normal.m_quad = _mm_mul_ps(hit.m_normal.m_quad, xmm_bf800000bf800000bf800000bf800000);
+                                point.m_normal.m_quad = _mm_mul_ps(point.m_normal.m_quad, xmm_bf800000bf800000bf800000bf800000);
                             }
                             float dist = Length3(length);
                             if (hitCount > 0 && !lastWasBackface && !lastActor &&
@@ -711,18 +711,18 @@ bool Projectile::ProcessTargetPick(bhkPickData& arPickData, Projectile* apProjec
                             apProjectile->fDistanceMoved = dist;
                             apProjectile->MovementDirection = length;
                         }
-                        Projectile::ImpactCreation impact(ref, hit, false);
-                        impact.backface = isBackface;
+                        Projectile::ImpactCreation impactCData(ref, point, false);
+                        impactCData.backface = isBackface;
                         if (ref && apProjectile->pSpell)
                         {
                             BGSMaterialType* mat = apProjectile->GetMaterialAtImpact(
-                                ref, point, impact.filter, impact.bodyId, impact.shapeKey, nullptr,
+                                ref, contact, impactCData.filter, impactCData.bodyId, impactCData.shapeKey, nullptr,
                                 BGSBodyPartDefs::kNone);
                             uint32_t matId = mat ? mat->materialID : 0;
-                            impact.spellCollision = apProjectile->HandleSpellCollision(
-                                ref, point, normal, (COL_LAYER)(contactFilter.filter & 0x7F), matId);
+                            impactCData.spellCollision = apProjectile->HandleSpellCollision(
+                                ref, contact, normal, (COL_LAYER)(contactFilter.filter & 0x7F), matId);
                         }
-                        if (apProjectile->ApplyImpact(impact) != -1)
+                        if (apProjectile->ApplyImpact(impactCData) != -1)
                         {
                             ++hitCount;
                             result = true;
@@ -741,7 +741,7 @@ bool Projectile::ProcessTargetPick(bhkPickData& arPickData, Projectile* apProjec
                 if (apProjectile && (contactFilter.filter & 0x7F) == kWater)
                 {
                     apProjectile->uiFlags |= 0x10000000000ULL;
-                    TaskQueueInterface_pInstance->QueueWaterSplashEffects(fProjectileDefaultWaterSplashSize.Float(), point);
+                    TaskQueueInterface_pInstance->QueueWaterSplashEffects(fProjectileDefaultWaterSplashSize.Float(), contact);
                 }
             }
         }

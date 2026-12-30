@@ -57,9 +57,9 @@ void BSDirectAtCapturePoseModifier_ctor_hkFinishLoadedObjectFlag(Result* result,
 // Builds the result with no flags and returns its value.
 void* getVtableBSDirectAtCapturePoseModifier()
 {
-    Result result;
-    BSDirectAtCapturePoseModifier_ctor_hkFinishLoadedObjectFlag(&result, 0);
-    return result.value;
+    Result u;
+    BSDirectAtCapturePoseModifier_ctor_hkFinishLoadedObjectFlag(&u, 0);
+    return u.value;
 }
 }   // namespace ns_getVtableBSDirectAtCapturePoseModifier
 

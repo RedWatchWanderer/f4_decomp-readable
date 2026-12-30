@@ -88,11 +88,11 @@ void GameVM::Update(float dt) {
     }
     if (!frozen) {
         uint32_t c0 = 0;
-        uint32_t c1 = 0;
-        uint32_t c2 = 0;
+        uint32_t uilosCount = 0;
+        uint32_t uidistanceCount = 0;
         GameScript_TimerEventHandler_Update(BSTSingletonSDMBase_pinstanceS_TimerEventHandler, c0);
-        GameScript_LOSEventHandler_Update(BSTSingletonSDMBase_pinstanceS_LOSEventHandler, c1);
-        GameScript_DistanceEventHandler_Update(BSTSingletonSDMBase_pinstanceS_DistanceEventHandler, c2);
+        GameScript_LOSEventHandler_Update(BSTSingletonSDMBase_pinstanceS_LOSEventHandler, uilosCount);
+        GameScript_DistanceEventHandler_Update(BSTSingletonSDMBase_pinstanceS_DistanceEventHandler, uidistanceCount);
         uint32_t e = kLoggerCount_ec;
         uint32_t d;
         {
@@ -101,8 +101,8 @@ void GameVM::Update(float dt) {
         }
         StatsEvent ev;
         ev.a = c0;
-        ev.b = c1;
-        ev.c = c2;
+        ev.b = uilosCount;
+        ev.c = uidistanceCount;
         ev.d = d;
         ev.e = e;
         BSTEventSource_GameScript_StatsEvent_Notify(statsSource, ev);

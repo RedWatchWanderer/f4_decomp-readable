@@ -11,11 +11,11 @@ struct BufferHolder
 
 void* Scaleform_HeapPT_Starter_Alloc(void* allocator, uint32_t size, uint32_t count);
 
-bool Scaleform_HeapPT_HeapHeader_Scaleform_HeapPT_HeapHeader1_256_AddRef(BufferHolder* holder, void* allocator)
+bool Scaleform_HeapPT_HeapHeader_Scaleform_HeapPT_HeapHeader1_256_AddRef(BufferHolder* holder, void* starter)
 {
     if (holder->buffer == 0)
     {
-        uint8_t* buffer = (uint8_t*)Scaleform_HeapPT_Starter_Alloc(allocator, 0x800, 0x800);
+        uint8_t* buffer = (uint8_t*)Scaleform_HeapPT_Starter_Alloc(starter, 0x800, 0x800);
         holder->buffer = buffer;
         if (buffer == 0)
             return false;
@@ -36,10 +36,10 @@ struct ArrayState
 
 void* Scaleform_HeapPT_Starter_Alloc(void* allocator, uint32_t count, uint32_t itemSize);
 
-bool Scaleform_HeapPT_HeapHeader_AddRef_HeapPT_PageTable(ArrayState* state, void* allocator)
+bool Scaleform_HeapPT_HeapHeader_AddRef_HeapPT_PageTable(ArrayState* state, void* starter)
 {
     if (state->buffer == 0) {
-        state->buffer = Scaleform_HeapPT_Starter_Alloc(allocator, 0x1000, 0x800);
+        state->buffer = Scaleform_HeapPT_Starter_Alloc(starter, 0x1000, 0x800);
         if (state->buffer == 0)
             return false;
         memset(state->buffer, 0, 0x1000);
@@ -58,10 +58,10 @@ struct BufferHolder {
 
 void* Scaleform_HeapPT_Starter_Alloc(void* allocator, uint32_t count, uint32_t size);
 
-bool Scaleform_HeapPT_HeapHeader_AddRef_4096_HeapPT_PageTable(BufferHolder* holder, void* allocator)
+bool Scaleform_HeapPT_HeapHeader_AddRef_4096_HeapPT_PageTable(BufferHolder* holder, void* starter)
 {
     if (holder->buffer == 0) {
-        uint8_t* buffer = (uint8_t*)Scaleform_HeapPT_Starter_Alloc(allocator, 0x10000, 0x8000);
+        uint8_t* buffer = (uint8_t*)Scaleform_HeapPT_Starter_Alloc(starter, 0x10000, 0x8000);
         holder->buffer = buffer;
         if (buffer == 0) {
             return false;
@@ -82,10 +82,10 @@ struct BufferHolder {
 
 void* Scaleform_HeapPT_Starter_Alloc(void* allocator, uint32_t count, uint32_t size);
 
-bool Scaleform_HeapPT_HeapHeader_AddRef_4096_HeapPT_PageTable_2(BufferHolder* holder, void* allocator)
+bool Scaleform_HeapPT_HeapHeader_AddRef_4096_HeapPT_PageTable_2(BufferHolder* holder, void* starter)
 {
     if (holder->buffer == 0) {
-        uint8_t* buffer = (uint8_t*)Scaleform_HeapPT_Starter_Alloc(allocator, 0x10000, 0x8000);
+        uint8_t* buffer = (uint8_t*)Scaleform_HeapPT_Starter_Alloc(starter, 0x10000, 0x8000);
         holder->buffer = buffer;
         if (buffer == 0) {
             return false;
@@ -296,11 +296,11 @@ struct RefHolder
 
 void Scaleform_HeapPT_Starter_Free(void* destination, void* source, uint32_t flags, uint32_t size);
 
-void Scaleform_HeapPT_HeapHeader_Scaleform_HeapPT_HeapHeader1_256_Release(RefHolder* holder, void* destination)
+void Scaleform_HeapPT_HeapHeader_Scaleform_HeapPT_HeapHeader1_256_Release(RefHolder* holder, void* starter)
 {
     if (--holder->refCount == 0)
     {
-        Scaleform_HeapPT_Starter_Free(destination, holder->object, 0x800, 0x800);
+        Scaleform_HeapPT_Starter_Free(starter, holder->object, 0x800, 0x800);
         holder->object = 0;
     }
 }
@@ -331,10 +331,10 @@ struct RefCounted {
 
 void Scaleform_HeapPT_Starter_Free(void* target, void* data, uint32_t size, uint32_t flags);
 
-void Scaleform_HeapPT_HeapHeader_Release_4096_HeapPT_PageTable(RefCounted* self, void* target)
+void Scaleform_HeapPT_HeapHeader_Release_4096_HeapPT_PageTable(RefCounted* self, void* starter)
 {
     if (--self->refCount == 0) {
-        Scaleform_HeapPT_Starter_Free(target, self->data, 0x10000, 0x8000);
+        Scaleform_HeapPT_Starter_Free(starter, self->data, 0x10000, 0x8000);
         self->data = 0;
     }
 }
@@ -349,10 +349,10 @@ struct RefCounted {
 
 void Scaleform_HeapPT_Starter_Free(void* target, void* data, uint32_t size, uint32_t flags);
 
-void Scaleform_HeapPT_HeapHeader_Release_4096_HeapPT_PageTable_2(RefCounted* self, void* target)
+void Scaleform_HeapPT_HeapHeader_Release_4096_HeapPT_PageTable_2(RefCounted* self, void* starter)
 {
     if (--self->refCount == 0) {
-        Scaleform_HeapPT_Starter_Free(target, self->data, 0x10000, 0x8000);
+        Scaleform_HeapPT_Starter_Free(starter, self->data, 0x10000, 0x8000);
         self->data = 0;
     }
 }

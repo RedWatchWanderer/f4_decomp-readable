@@ -4278,14 +4278,14 @@ struct PointerArray {
 };
 
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_BSTEventSink_HUDCommmandModeEvent_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& item) {
+uint32_t BSTArray_BSTEventSink_HUDCommmandModeEvent_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
         void** slot = &elements[index];
         if (slot) {
-            *slot = item;
+            *slot = aValue;
         }
     }
     return index;
@@ -4301,14 +4301,14 @@ struct PointerArray {
 };
 
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_BSTEventSink_HUDReinitializedEvent_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& item) {
+uint32_t BSTArray_BSTEventSink_HUDReinitializedEvent_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
         void** slot = &elements[index];
         if (slot) {
-            *slot = item;
+            *slot = aValue;
         }
     }
     return index;
@@ -4324,14 +4324,14 @@ struct PointerArray {
 };
 
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_Add_BSTValueRequestEvent_AutoLoadDoorRolloverEvent(PointerArray* array, void* const& item) {
+uint32_t BSTArray_Add_BSTValueRequestEvent_AutoLoadDoorRolloverEvent(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
         void** slot = &elements[index];
         if (slot) {
-            *slot = item;
+            *slot = aValue;
         }
     }
     return index;
@@ -4347,14 +4347,14 @@ struct PointerArray {
 };
 
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_Add_HUDCommmandModeEvent(PointerArray* array, void* const& item) {
+uint32_t BSTArray_Add_HUDCommmandModeEvent(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
         void** slot = &elements[index];
         if (slot) {
-            *slot = item;
+            *slot = aValue;
         }
     }
     return index;
@@ -4370,14 +4370,14 @@ struct PointerArray {
 };
 
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_Add_HUDReinitializedEvent(PointerArray* array, void* const& item) {
+uint32_t BSTArray_Add_HUDReinitializedEvent(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
         void** slot = &elements[index];
         if (slot) {
-            *slot = item;
+            *slot = aValue;
         }
     }
     return index;
@@ -4393,14 +4393,14 @@ struct PointerArray {
 };
 
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_Add_PickRefStateChangedEvent(PointerArray* array, void* const& item) {
+uint32_t BSTArray_Add_PickRefStateChangedEvent(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
         void** slot = &elements[index];
         if (slot) {
-            *slot = item;
+            *slot = aValue;
         }
     }
     return index;
@@ -4416,14 +4416,14 @@ struct PointerArray {
 };
 
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_Add_CompanionMenuEnabled(PointerArray* array, void* const& item) {
+uint32_t BSTArray_Add_CompanionMenuEnabled(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
         void** slot = &elements[index];
         if (slot) {
-            *slot = item;
+            *slot = aValue;
         }
     }
     return index;
@@ -4439,14 +4439,14 @@ struct PointerArray {
 };
 
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_Add_InventoryUpdateEvent(PointerArray* array, void* const& item) {
+uint32_t BSTArray_Add_InventoryUpdateEvent(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
         void** slot = &elements[index];
         if (slot) {
-            *slot = item;
+            *slot = aValue;
         }
     }
     return index;
@@ -4462,14 +4462,14 @@ struct PointerArray {
 };
 
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_Add_PlayerCommandTypeEvent(PointerArray* array, void* const& item) {
+uint32_t BSTArray_Add_PlayerCommandTypeEvent(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
         void** slot = &elements[index];
         if (slot) {
-            *slot = item;
+            *slot = aValue;
         }
     }
     return index;
@@ -4485,14 +4485,14 @@ struct PointerArray {
 };
 
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_Add_BSTValueRequestEvent_QuickContainerStateRequiresUpdate(PointerArray* array, void* const& item) {
+uint32_t BSTArray_Add_BSTValueRequestEvent_QuickContainerStateRequiresUpdate(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
         void** slot = &elements[index];
         if (slot) {
-            *slot = item;
+            *slot = aValue;
         }
     }
     return index;
@@ -4508,14 +4508,14 @@ struct PointerArray {
 };
 
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_BSTEventSink_InventoryUpdateEvent_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& item) {
+uint32_t BSTArray_BSTEventSink_InventoryUpdateEvent_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
         void** slot = &elements[index];
         if (slot) {
-            *slot = item;
+            *slot = aValue;
         }
     }
     return index;
@@ -4531,14 +4531,14 @@ struct PointerArray {
 };
 
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_BSTEventSink_PipboyLightEvent_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& item) {
+uint32_t BSTArray_BSTEventSink_PipboyLightEvent_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
         void** slot = &elements[index];
         if (slot) {
-            *slot = item;
+            *slot = aValue;
         }
     }
     return index;
@@ -4554,14 +4554,14 @@ struct PointerArray {
 };
 
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_BSTEventSink_PlayerCommandTypeEvent_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& item) {
+uint32_t BSTArray_BSTEventSink_PlayerCommandTypeEvent_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
         void** slot = &elements[index];
         if (slot) {
-            *slot = item;
+            *slot = aValue;
         }
     }
     return index;
@@ -5040,10 +5040,10 @@ struct BSTEventSinkHUDCommmandModeEventPtrArray : BSTArrayHeapAllocator, BSTArra
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkHUDCommmandModeEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkHUDCommmandModeEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -5061,10 +5061,10 @@ struct BSTEventSinkHUDReinitializedEventPtrArray : BSTArrayHeapAllocator, BSTArr
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkHUDReinitializedEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkHUDReinitializedEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -5082,10 +5082,10 @@ struct BSTEventSinkBSTValueRequestEventAutoLoadDoorRolloverEventPtrArray : BSTAr
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkBSTValueRequestEventAutoLoadDoorRolloverEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkBSTValueRequestEventAutoLoadDoorRolloverEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -5103,10 +5103,10 @@ struct BSTEventSinkBSTValueRequestEventHUDCommmandModeEventPtrArray : BSTArrayHe
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkBSTValueRequestEventHUDCommmandModeEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkBSTValueRequestEventHUDCommmandModeEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -5124,10 +5124,10 @@ struct BSTEventSinkBSTValueRequestEventHUDReinitializedEventPtrArray : BSTArrayH
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkBSTValueRequestEventHUDReinitializedEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkBSTValueRequestEventHUDReinitializedEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -5145,10 +5145,10 @@ struct BSTEventSinkBSTValueRequestEventPickRefStateChangedEventPtrArray : BSTArr
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkBSTValueRequestEventPickRefStateChangedEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkBSTValueRequestEventPickRefStateChangedEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -5166,10 +5166,10 @@ struct BSTEventSinkBSTValueRequestEventCompanionMenuEnabledPtrArray : BSTArrayHe
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkBSTValueRequestEventCompanionMenuEnabledPtrArray::Clear(bool freeMemory)
+void BSTEventSinkBSTValueRequestEventCompanionMenuEnabledPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -5187,10 +5187,10 @@ struct BSTEventSinkBSTValueRequestEventInventoryUpdateEventPtrArray : BSTArrayHe
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkBSTValueRequestEventInventoryUpdateEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkBSTValueRequestEventInventoryUpdateEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -5208,10 +5208,10 @@ struct BSTEventSinkBSTValueRequestEventPlayerCommandTypeEventPtrArray : BSTArray
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkBSTValueRequestEventPlayerCommandTypeEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkBSTValueRequestEventPlayerCommandTypeEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -5229,10 +5229,10 @@ struct BSTEventSinkBSTValueRequestEventQuickContainerStateRequiresUpdatePtrArray
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkBSTValueRequestEventQuickContainerStateRequiresUpdatePtrArray::Clear(bool freeMemory)
+void BSTEventSinkBSTValueRequestEventQuickContainerStateRequiresUpdatePtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -5250,10 +5250,10 @@ struct BSTEventSinkInventoryUpdateEventPtrArray : BSTArrayHeapAllocator, BSTArra
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkInventoryUpdateEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkInventoryUpdateEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -5271,10 +5271,10 @@ struct BSTEventSinkPipboyLightEventPtrArray : BSTArrayHeapAllocator, BSTArrayBas
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkPipboyLightEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkPipboyLightEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -5292,10 +5292,10 @@ struct BSTEventSinkPlayerCommandTypeEventPtrArray : BSTArrayHeapAllocator, BSTAr
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkPlayerCommandTypeEventPtrArray::Clear(bool freeMemory)
+void BSTEventSinkPlayerCommandTypeEventPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -6022,11 +6022,11 @@ struct BSTOptional_BSTOptional_BGSLocalizedString_Create_Struct {
     uint8_t unk10;
 };
 
-extern "C" void BSTOptional_BSTOptional_BGSLocalizedString_Create(BSTOptional_BSTOptional_BGSLocalizedString_Create_Struct* self, BSTOptional_BSTOptional_BGSLocalizedString_Create_Struct* other)
+extern "C" void BSTOptional_BSTOptional_BGSLocalizedString_Create(BSTOptional_BSTOptional_BGSLocalizedString_Create_Struct* self, BSTOptional_BSTOptional_BGSLocalizedString_Create_Struct* arValue)
 {
     if (self != nullptr) {
         self->unk08 = 0;
-        if (other->unk08 != 0) {
+        if (arValue->unk08 != 0) {
             BSFixedStringCS_ctor_2(self);
             self->unk08 = 1;
             self->unk10 = 1;
@@ -6213,11 +6213,11 @@ struct LockedLatch_28_20 {
 
 // src: reasoned name (one instance of a template). Under the lock, reads the latch and clears it when the mode is 1;
 // returns what it was.
-bool BSTValueEventSink_AutoLoadDoorRolloverEvent_GetEventReceived(LockedLatch_28_20* owner, int32_t mode)
+bool BSTValueEventSink_AutoLoadDoorRolloverEvent_GetEventReceived(LockedLatch_28_20* owner, int32_t eActionFlag)
 {
     BSAutoSpinLock locker(&owner->lock);
     bool latched = owner->latch;
-    if (mode == 1) {
+    if (eActionFlag == 1) {
         owner->latch = false;
     }
     return latched;
@@ -6264,11 +6264,11 @@ struct ValueEventSinkFields {
 // src: reasoned name (one instance of the BSTValueEventSink<Event> template for a one-byte event; which event this
 // copy belongs to is not recorded anywhere it can be read from). Under the sink's lock, returns whether the value
 // changed since it was last taken; mode 1 also clears the changed flag.
-bool BSTValueEventSink_HUDReinitializedEvent_GetEventReceived(ValueEventSinkFields<uint8_t>* sink, uint32_t mode)
+bool BSTValueEventSink_HUDReinitializedEvent_GetEventReceived(ValueEventSinkFields<uint8_t>* sink, uint32_t eActionFlag)
 {
     BSAutoSpinLock locker(&sink->lock);
     bool changed = sink->changed;
-    if (mode == 1) {
+    if (eActionFlag == 1) {
         sink->changed = false;
     }
     return changed;
@@ -6315,11 +6315,11 @@ struct ValueEventSinkFields {
 // src: reasoned name (one instance of the BSTValueEventSink<Event> template for a one-byte event; which event this
 // copy belongs to is not recorded anywhere it can be read from). Under the sink's lock, returns whether the value
 // changed since it was last taken; mode 1 also clears the changed flag.
-bool BSTValueEventSink_PickRefStateChangedEvent_GetEventReceived(ValueEventSinkFields<uint8_t>* sink, uint32_t mode)
+bool BSTValueEventSink_PickRefStateChangedEvent_GetEventReceived(ValueEventSinkFields<uint8_t>* sink, uint32_t eActionFlag)
 {
     BSAutoSpinLock locker(&sink->lock);
     bool changed = sink->changed;
-    if (mode == 1) {
+    if (eActionFlag == 1) {
         sink->changed = false;
     }
     return changed;
@@ -6366,11 +6366,11 @@ struct ValueEventSinkFields {
 // src: reasoned name (one instance of the BSTValueEventSink<Event> template for a one-byte event; which event this
 // copy belongs to is not recorded anywhere it can be read from). Under the sink's lock, returns whether the value
 // changed since it was last taken; mode 1 also clears the changed flag.
-bool BSTValueEventSink_CompanionMenuEnabled_GetEventReceived(ValueEventSinkFields<uint8_t>* sink, uint32_t mode)
+bool BSTValueEventSink_CompanionMenuEnabled_GetEventReceived(ValueEventSinkFields<uint8_t>* sink, uint32_t eActionFlag)
 {
     BSAutoSpinLock locker(&sink->lock);
     bool changed = sink->changed;
-    if (mode == 1) {
+    if (eActionFlag == 1) {
         sink->changed = false;
     }
     return changed;
@@ -6417,11 +6417,11 @@ struct ValueEventSinkFields {
 // src: reasoned name (one instance of the BSTValueEventSink<Event> template for a four-byte event; which event this
 // copy belongs to is not recorded anywhere it can be read from). Under the sink's lock, returns whether the value
 // changed since it was last taken; mode 1 also clears the changed flag.
-bool BSTValueEventSink_InventoryUpdateEvent_GetEventReceived(ValueEventSinkFields<uint32_t>* sink, uint32_t mode)
+bool BSTValueEventSink_InventoryUpdateEvent_GetEventReceived(ValueEventSinkFields<uint32_t>* sink, uint32_t eActionFlag)
 {
     BSAutoSpinLock locker(&sink->lock);
     bool changed = sink->changed;
-    if (mode == 1) {
+    if (eActionFlag == 1) {
         sink->changed = false;
     }
     return changed;
@@ -6468,11 +6468,11 @@ struct ValueEventSinkFields {
 // src: reasoned name (one instance of the BSTValueEventSink<Event> template for a one-byte event; which event this
 // copy belongs to is not recorded anywhere it can be read from). Under the sink's lock, returns whether the value
 // changed since it was last taken; mode 1 also clears the changed flag.
-bool BSTValueEventSink_IsPipboyActiveEvent_GetEventReceived(ValueEventSinkFields<uint8_t>* sink, uint32_t mode)
+bool BSTValueEventSink_IsPipboyActiveEvent_GetEventReceived(ValueEventSinkFields<uint8_t>* sink, uint32_t eActionFlag)
 {
     BSAutoSpinLock locker(&sink->lock);
     bool changed = sink->changed;
-    if (mode == 1) {
+    if (eActionFlag == 1) {
         sink->changed = false;
     }
     return changed;
@@ -6519,11 +6519,11 @@ struct ValueEventSinkFields {
 // src: reasoned name (one instance of the BSTValueEventSink<Event> template for a four-byte event; which event this
 // copy belongs to is not recorded anywhere it can be read from). Under the sink's lock, returns whether the value
 // changed since it was last taken; mode 1 also clears the changed flag.
-bool BSTValueEventSink_MultiActivateUseRolloverEvent_GetEventReceived(ValueEventSinkFields<uint32_t>* sink, uint32_t mode)
+bool BSTValueEventSink_MultiActivateUseRolloverEvent_GetEventReceived(ValueEventSinkFields<uint32_t>* sink, uint32_t eActionFlag)
 {
     BSAutoSpinLock locker(&sink->lock);
     bool changed = sink->changed;
-    if (mode == 1) {
+    if (eActionFlag == 1) {
         sink->changed = false;
     }
     return changed;
@@ -6570,11 +6570,11 @@ struct ValueEventSinkFields {
 // src: reasoned name (one instance of the BSTValueEventSink<Event> template for a four-byte event; which event this
 // copy belongs to is not recorded anywhere it can be read from). Under the sink's lock, returns whether the value
 // changed since it was last taken; mode 1 also clears the changed flag.
-bool BSTValueEventSink_PlayerCommandTypeEvent_GetEventReceived(ValueEventSinkFields<uint32_t>* sink, uint32_t mode)
+bool BSTValueEventSink_PlayerCommandTypeEvent_GetEventReceived(ValueEventSinkFields<uint32_t>* sink, uint32_t eActionFlag)
 {
     BSAutoSpinLock locker(&sink->lock);
     bool changed = sink->changed;
-    if (mode == 1) {
+    if (eActionFlag == 1) {
         sink->changed = false;
     }
     return changed;
@@ -6617,11 +6617,11 @@ struct LockedLatch_d0_c8 {
 
 // src: reasoned name (one instance of a template). Under the lock, reads the latch and clears it when the mode is 1;
 // returns what it was.
-bool BSTValueEventSink_QuickContainerStateEvent_GetEventReceived(LockedLatch_d0_c8* owner, int32_t mode)
+bool BSTValueEventSink_QuickContainerStateEvent_GetEventReceived(LockedLatch_d0_c8* owner, int32_t eActionFlag)
 {
     BSAutoSpinLock locker(&owner->lock);
     bool latched = owner->latch;
-    if (mode == 1) {
+    if (eActionFlag == 1) {
         owner->latch = false;
     }
     return latched;
@@ -6668,11 +6668,11 @@ struct ValueEventSinkFields {
 // src: reasoned name (one instance of the BSTValueEventSink<Event> template for a one-byte event; which event this
 // copy belongs to is not recorded anywhere it can be read from). Under the sink's lock, returns whether the value
 // changed since it was last taken; mode 1 also clears the changed flag.
-bool BSTValueEventSink_QuickContainerStateRequiresUpdate_GetEventReceived(ValueEventSinkFields<uint8_t>* sink, uint32_t mode)
+bool BSTValueEventSink_QuickContainerStateRequiresUpdate_GetEventReceived(ValueEventSinkFields<uint8_t>* sink, uint32_t eActionFlag)
 {
     BSAutoSpinLock locker(&sink->lock);
     bool changed = sink->changed;
-    if (mode == 1) {
+    if (eActionFlag == 1) {
         sink->changed = false;
     }
     return changed;
@@ -6719,11 +6719,11 @@ struct ValueEventSinkFields {
 // src: reasoned name (one instance of the BSTValueEventSink<Event> template for a one-byte event; which event this
 // copy belongs to is not recorded anywhere it can be read from). Under the sink's lock, returns whether the value
 // changed since it was last taken; mode 1 also clears the changed flag.
-bool BSTValueEventSink_RolloverSuppressedEvent_GetEventReceived(ValueEventSinkFields<uint8_t>* sink, uint32_t mode)
+bool BSTValueEventSink_RolloverSuppressedEvent_GetEventReceived(ValueEventSinkFields<uint8_t>* sink, uint32_t eActionFlag)
 {
     BSAutoSpinLock locker(&sink->lock);
     bool changed = sink->changed;
-    if (mode == 1) {
+    if (eActionFlag == 1) {
         sink->changed = false;
     }
     return changed;
@@ -6766,11 +6766,11 @@ struct LockedLatch_50_48 {
 
 // src: reasoned name (one instance of a template). Under the lock, reads the latch and clears it when the mode is 1;
 // returns what it was.
-bool BSTValueEventSink_ViewCasterUpdateEvent_GetEventReceived(LockedLatch_50_48* owner, int32_t mode)
+bool BSTValueEventSink_ViewCasterUpdateEvent_GetEventReceived(LockedLatch_50_48* owner, int32_t eActionFlag)
 {
     BSAutoSpinLock locker(&owner->lock);
     bool latched = owner->latch;
-    if (mode == 1) {
+    if (eActionFlag == 1) {
         owner->latch = false;
     }
     return latched;
@@ -7467,9 +7467,9 @@ struct BSTEventSinkHUDCommmandModeEventPtrArray : BSTArrayHeapAllocator, BSTArra
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkHUDCommmandModeEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkHUDCommmandModeEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkHUDCommmandModeEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkHUDCommmandModeEvent*));
 }
 }   // namespace ns_BSTArray_MoveItems_BSTEventSink_HUDCommmandModeEvent
 
@@ -7483,9 +7483,9 @@ struct BSTEventSinkHUDReinitializedEventPtrArray : BSTArrayHeapAllocator, BSTArr
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkHUDReinitializedEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkHUDReinitializedEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkHUDReinitializedEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkHUDReinitializedEvent*));
 }
 }   // namespace ns_BSTArray_MoveItems_BSTEventSink_HUDReinitializedEvent
 
@@ -7499,9 +7499,9 @@ struct BSTEventSinkBSTValueRequestEventAutoLoadDoorRolloverEventPtrArray : BSTAr
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkBSTValueRequestEventAutoLoadDoorRolloverEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkBSTValueRequestEventAutoLoadDoorRolloverEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkBSTValueRequestEventAutoLoadDoorRolloverEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkBSTValueRequestEventAutoLoadDoorRolloverEvent*));
 }
 }   // namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_AutoLoadDoorRolloverEvent
 
@@ -7515,9 +7515,9 @@ struct BSTEventSinkBSTValueRequestEventHUDCommmandModeEventPtrArray : BSTArrayHe
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkBSTValueRequestEventHUDCommmandModeEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkBSTValueRequestEventHUDCommmandModeEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkBSTValueRequestEventHUDCommmandModeEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkBSTValueRequestEventHUDCommmandModeEvent*));
 }
 }   // namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_HUDCommmandModeEvent
 
@@ -7531,9 +7531,9 @@ struct BSTEventSinkBSTValueRequestEventHUDReinitializedEventPtrArray : BSTArrayH
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkBSTValueRequestEventHUDReinitializedEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkBSTValueRequestEventHUDReinitializedEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkBSTValueRequestEventHUDReinitializedEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkBSTValueRequestEventHUDReinitializedEvent*));
 }
 }   // namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_HUDReinitializedEvent
 
@@ -7547,9 +7547,9 @@ struct BSTEventSinkBSTValueRequestEventPickRefStateChangedEventPtrArray : BSTArr
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkBSTValueRequestEventPickRefStateChangedEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkBSTValueRequestEventPickRefStateChangedEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkBSTValueRequestEventPickRefStateChangedEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkBSTValueRequestEventPickRefStateChangedEvent*));
 }
 }   // namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_PickRefStateChangedEvent
 
@@ -7563,9 +7563,9 @@ struct BSTEventSinkBSTValueRequestEventCompanionMenuEnabledPtrArray : BSTArrayHe
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkBSTValueRequestEventCompanionMenuEnabledPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkBSTValueRequestEventCompanionMenuEnabledPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkBSTValueRequestEventCompanionMenuEnabled*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkBSTValueRequestEventCompanionMenuEnabled*));
 }
 }   // namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_CompanionMenuEnabled
 
@@ -7579,9 +7579,9 @@ struct BSTEventSinkBSTValueRequestEventInventoryUpdateEventPtrArray : BSTArrayHe
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkBSTValueRequestEventInventoryUpdateEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkBSTValueRequestEventInventoryUpdateEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkBSTValueRequestEventInventoryUpdateEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkBSTValueRequestEventInventoryUpdateEvent*));
 }
 }   // namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_InventoryUpdateEvent
 
@@ -7595,9 +7595,9 @@ struct BSTEventSinkBSTValueRequestEventPlayerCommandTypeEventPtrArray : BSTArray
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkBSTValueRequestEventPlayerCommandTypeEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkBSTValueRequestEventPlayerCommandTypeEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkBSTValueRequestEventPlayerCommandTypeEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkBSTValueRequestEventPlayerCommandTypeEvent*));
 }
 }   // namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_PlayerCommandTypeEvent
 
@@ -7611,9 +7611,9 @@ struct BSTEventSinkBSTValueRequestEventQuickContainerStateRequiresUpdatePtrArray
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkBSTValueRequestEventQuickContainerStateRequiresUpdatePtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkBSTValueRequestEventQuickContainerStateRequiresUpdatePtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkBSTValueRequestEventQuickContainerStateRequiresUpdate*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkBSTValueRequestEventQuickContainerStateRequiresUpdate*));
 }
 }   // namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_QuickContainerStateRequiresUpdate
 
@@ -7627,9 +7627,9 @@ struct BSTEventSinkInventoryUpdateEventPtrArray : BSTArrayHeapAllocator, BSTArra
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkInventoryUpdateEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkInventoryUpdateEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkInventoryUpdateEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkInventoryUpdateEvent*));
 }
 }   // namespace ns_BSTArray_MoveItems_BSTEventSink_InventoryUpdateEvent
 
@@ -7643,9 +7643,9 @@ struct BSTEventSinkPipboyLightEventPtrArray : BSTArrayHeapAllocator, BSTArrayBas
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkPipboyLightEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkPipboyLightEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkPipboyLightEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkPipboyLightEvent*));
 }
 }   // namespace ns_BSTArray_BSTEventSink_PipboyLightEvent_BSTArrayHeapAllocator_MoveItems
 
@@ -7659,9 +7659,9 @@ struct BSTEventSinkPlayerCommandTypeEventPtrArray : BSTArrayHeapAllocator, BSTAr
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkPlayerCommandTypeEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTEventSinkPlayerCommandTypeEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkPlayerCommandTypeEvent*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkPlayerCommandTypeEvent*));
 }
 }   // namespace ns_BSTArray_MoveItems_BSTEventSink_PlayerCommandTypeEvent
 
@@ -7775,7 +7775,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_HUDCommmandModeEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_HUDCommmandModeEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -7789,7 +7789,7 @@ void Unknown::BSTEventSource_HUDCommmandModeEvent_Notify(const UnknownEvent* eve
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -7917,7 +7917,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_HUDRolloverIsCrime_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_HUDRolloverIsCrime_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -7931,7 +7931,7 @@ void Unknown::BSTEventSource_HUDRolloverIsCrime_Notify(const UnknownEvent* event
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -8059,7 +8059,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_BSTValueRequestEvent_AutoLoadDoorRolloverEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_BSTValueRequestEvent_AutoLoadDoorRolloverEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -8073,7 +8073,7 @@ void Unknown::BSTEventSource_BSTValueRequestEvent_AutoLoadDoorRolloverEvent_Noti
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -8201,7 +8201,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_BSTValueRequestEvent_HUDReinitializedEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_BSTValueRequestEvent_HUDReinitializedEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -8215,7 +8215,7 @@ void Unknown::BSTEventSource_BSTValueRequestEvent_HUDReinitializedEvent_Notify(c
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -8343,7 +8343,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_BSTValueRequestEvent_PickRefStateChangedEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_BSTValueRequestEvent_PickRefStateChangedEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -8357,7 +8357,7 @@ void Unknown::BSTEventSource_BSTValueRequestEvent_PickRefStateChangedEvent_Notif
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -8485,7 +8485,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_BSTValueRequestEvent_CompanionMenuEnabled_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_BSTValueRequestEvent_CompanionMenuEnabled_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -8499,7 +8499,7 @@ void Unknown::BSTEventSource_BSTValueRequestEvent_CompanionMenuEnabled_Notify(co
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -8627,7 +8627,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_BSTValueRequestEvent_InventoryUpdateEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_BSTValueRequestEvent_InventoryUpdateEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -8641,7 +8641,7 @@ void Unknown::BSTEventSource_BSTValueRequestEvent_InventoryUpdateEvent_Notify(co
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -8769,7 +8769,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_BSTValueRequestEvent_PlayerCommandTypeEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_BSTValueRequestEvent_PlayerCommandTypeEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -8783,7 +8783,7 @@ void Unknown::BSTEventSource_BSTValueRequestEvent_PlayerCommandTypeEvent_Notify(
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -8911,7 +8911,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_Notify_QuickContainerStateRequiresUpdate(const UnknownEvent* event)
+void Unknown::BSTEventSource_Notify_QuickContainerStateRequiresUpdate(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -8925,7 +8925,7 @@ void Unknown::BSTEventSource_Notify_QuickContainerStateRequiresUpdate(const Unkn
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -9053,7 +9053,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_BSTValueRequestEvent_RolloverSuppressedEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_BSTValueRequestEvent_RolloverSuppressedEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -9067,7 +9067,7 @@ void Unknown::BSTEventSource_BSTValueRequestEvent_RolloverSuppressedEvent_Notify
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -9195,7 +9195,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_HUDRolloverStateEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_HUDRolloverStateEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -9209,7 +9209,7 @@ void Unknown::BSTEventSource_HUDRolloverStateEvent_Notify(const UnknownEvent* ev
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -9337,7 +9337,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_PipboyLightEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_PipboyLightEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -9351,7 +9351,7 @@ void Unknown::BSTEventSource_PipboyLightEvent_Notify(const UnknownEvent* event)
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -9479,7 +9479,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_PlayerActivatePickRefEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_PlayerActivatePickRefEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -9493,7 +9493,7 @@ void Unknown::BSTEventSource_PlayerActivatePickRefEvent_Notify(const UnknownEven
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -9621,7 +9621,7 @@ public:
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_PlayerCrosshairModeEvent_Notify(const UnknownEvent* event)
+void Unknown::BSTEventSource_PlayerCrosshairModeEvent_Notify(const UnknownEvent* arEvent)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -9635,7 +9635,7 @@ void Unknown::BSTEventSource_PlayerCrosshairModeEvent_Notify(const UnknownEvent*
     ++notifying;
     for (auto& sink : sinks) {
         if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
+            if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
@@ -9697,10 +9697,10 @@ struct HUDReinitializedEvent {
 
 // src: reasoned name (BSTValueEventSink<HUDReinitializedEvent>, called from its ProcessEvent at 0x140ad0290). Stores the value
 // sent and marks it changed, under the sink's lock.
-void BSTValueEventSink_HUDReinitializedEvent_OnEventReceived(ValueEventSinkFields<HUDReinitializedEvent>* sink, const OptionalEventValue<HUDReinitializedEvent>* value)
+void BSTValueEventSink_HUDReinitializedEvent_OnEventReceived(ValueEventSinkFields<HUDReinitializedEvent>* sink, const OptionalEventValue<HUDReinitializedEvent>* arRHS)
 {
     BSAutoSpinLock locker(&sink->lock);
-    sink->value = *value;
+    sink->value = *arRHS;
     sink->changed = true;
 }
 }   // namespace ns_BSTValueEventSink_HUDReinitializedEvent_OnEventReceived
@@ -9749,10 +9749,10 @@ struct PickRefStateChangedEvent {
 
 // src: reasoned name (BSTValueEventSink<PickRefStateChangedEvent>, called from its ProcessEvent at 0x140ad02a0). Stores the value
 // sent and marks it changed, under the sink's lock.
-void BSTValueEventSink_PickRefStateChangedEvent_OnEventReceived(ValueEventSinkFields<PickRefStateChangedEvent>* sink, const OptionalEventValue<PickRefStateChangedEvent>* value)
+void BSTValueEventSink_PickRefStateChangedEvent_OnEventReceived(ValueEventSinkFields<PickRefStateChangedEvent>* sink, const OptionalEventValue<PickRefStateChangedEvent>* arRHS)
 {
     BSAutoSpinLock locker(&sink->lock);
-    sink->value = *value;
+    sink->value = *arRHS;
     sink->changed = true;
 }
 }   // namespace ns_BSTValueEventSink_PickRefStateChangedEvent_OnEventReceived
@@ -9802,10 +9802,10 @@ public:
 
 // src: reasoned name (BSTValueEventSink<CompanionMenuEnabled>, called from its ProcessEvent at 0x140ad02b0). Stores the value
 // sent and marks it changed, under the sink's lock.
-void BSTValueEventSink_CompanionMenuEnabled_OnEventReceived(ValueEventSinkFields<CompanionMenuEnabled>* sink, const OptionalEventValue<CompanionMenuEnabled>* value)
+void BSTValueEventSink_CompanionMenuEnabled_OnEventReceived(ValueEventSinkFields<CompanionMenuEnabled>* sink, const OptionalEventValue<CompanionMenuEnabled>* arRHS)
 {
     BSAutoSpinLock locker(&sink->lock);
-    sink->value = *value;
+    sink->value = *arRHS;
     sink->changed = true;
 }
 }   // namespace ns_BSTValueEventSink_CompanionMenuEnabled_OnEventReceived
@@ -9862,10 +9862,10 @@ public:
 
 // src: reasoned name (BSTValueEventSink<InventoryUpdateEvent>, called from its ProcessEvent at 0x140ad02c0). Stores the value
 // sent and marks it changed, under the sink's lock.
-void BSTValueEventSink_InventoryUpdateEvent_OnEventReceived(ValueEventSinkFields<HandleEventValue>* sink, const OptionalEventValue<HandleEventValue>* value)
+void BSTValueEventSink_InventoryUpdateEvent_OnEventReceived(ValueEventSinkFields<HandleEventValue>* sink, const OptionalEventValue<HandleEventValue>* arRHS)
 {
     BSAutoSpinLock locker(&sink->lock);
-    sink->value = *value;
+    sink->value = *arRHS;
     sink->changed = true;
 }
 }   // namespace ns_BSTValueEventSink_InventoryUpdateEvent_OnEventReceived
@@ -9946,11 +9946,11 @@ struct SelectionState
     void BSTValueEventSink_PlayerCommandTypeEvent_OnEventReceived(const OptionalSelection& source);
 };
 
-void SelectionState::BSTValueEventSink_PlayerCommandTypeEvent_OnEventReceived(const OptionalSelection& source)
+void SelectionState::BSTValueEventSink_PlayerCommandTypeEvent_OnEventReceived(const OptionalSelection& arRHS)
 {
     ScopedLock guard;
     guard.Enter(&lock);
-    selection.Assign(source);
+    selection.Assign(arRHS);
     updated = true;
     guard.Leave();
 }
@@ -10001,10 +10001,10 @@ public:
 
 // src: reasoned name (BSTValueEventSink<QuickContainerStateRequiresUpdate>, called from its ProcessEvent at 0x140ad02e0). Stores the value
 // sent and marks it changed, under the sink's lock.
-void BSTValueEventSink_QuickContainerStateRequiresUpdate_OnEventReceived(ValueEventSinkFields<QuickContainerStateRequiresUpdate>* sink, const OptionalEventValue<QuickContainerStateRequiresUpdate>* value)
+void BSTValueEventSink_QuickContainerStateRequiresUpdate_OnEventReceived(ValueEventSinkFields<QuickContainerStateRequiresUpdate>* sink, const OptionalEventValue<QuickContainerStateRequiresUpdate>* arRHS)
 {
     BSAutoSpinLock locker(&sink->lock);
-    sink->value = *value;
+    sink->value = *arRHS;
     sink->changed = true;
 }
 }   // namespace ns_BSTValueEventSink_QuickContainerStateRequiresUpdate_OnEventReceived
@@ -10048,10 +10048,10 @@ struct ValueEventSinkFields {
 
 // src: reasoned name (BSTValueEventSink<RolloverSuppressedEvent>, called from its ProcessEvent at 0x140ad02f0). Stores the value
 // sent and marks it changed, under the sink's lock.
-void BSTValueEventSink_RolloverSuppressedEvent_OnEventReceived(ValueEventSinkFields<RolloverSuppressedEvent>* sink, const OptionalEventValue<RolloverSuppressedEvent>* value)
+void BSTValueEventSink_RolloverSuppressedEvent_OnEventReceived(ValueEventSinkFields<RolloverSuppressedEvent>* sink, const OptionalEventValue<RolloverSuppressedEvent>* arRHS)
 {
     BSAutoSpinLock locker(&sink->lock);
-    sink->value = *value;
+    sink->value = *arRHS;
     sink->changed = true;
 }
 }   // namespace ns_BSTValueEventSink_RolloverSuppressedEvent_OnEventReceived
@@ -10206,10 +10206,10 @@ public:
 // src: RTTI (slot 1 of BSTValueEventSource<HUDCommmandModeEvent>'s vtable, its ProcessEvent for value requests, written out as a
 // free function). Under the lock, sends the current value (or "none") straight to the sink that asked; returns
 // 0 (continue).
-uint32_t BSTValueEventSource_HUDCommmandModeEvent_ProcessEvent(BSTValueEventSource<HUDCommmandModeEvent>* source, const BSTValueRequestEvent<HUDCommmandModeEvent>* request)
+uint32_t BSTValueEventSource_HUDCommmandModeEvent_ProcessEvent(BSTValueEventSource<HUDCommmandModeEvent>* source, const BSTValueRequestEvent<HUDCommmandModeEvent>* arEvent)
 {
     BSAutoSpinLock locker(&source->lock);
-    ValueEventReceiver<HUDCommmandModeEvent>* requester = static_cast<ValueEventReceiver<HUDCommmandModeEvent>*>(request->requester);
+    ValueEventReceiver<HUDCommmandModeEvent>* requester = static_cast<ValueEventReceiver<HUDCommmandModeEvent>*>(arEvent->requester);
     if (source->value.present) {
         ValueEventReceiver<HUDCommmandModeEvent>::Send(requester, BSTValueEvent<HUDCommmandModeEvent>(source->value.value), 0);
     } else {
@@ -10278,10 +10278,10 @@ public:
 // src: RTTI (slot 1 of BSTValueEventSource<HUDRolloverIsCrime>'s vtable, its ProcessEvent for value requests, written out as a
 // free function). Under the lock, sends the current value (or "none") straight to the sink that asked; returns
 // 0 (continue).
-uint32_t BSTValueEventSource_HUDRolloverIsCrime_ProcessEvent(BSTValueEventSource<HUDRolloverIsCrime>* source, const BSTValueRequestEvent<HUDRolloverIsCrime>* request)
+uint32_t BSTValueEventSource_HUDRolloverIsCrime_ProcessEvent(BSTValueEventSource<HUDRolloverIsCrime>* source, const BSTValueRequestEvent<HUDRolloverIsCrime>* arEvent)
 {
     BSAutoSpinLock locker(&source->lock);
-    ValueEventReceiver<HUDRolloverIsCrime>* requester = static_cast<ValueEventReceiver<HUDRolloverIsCrime>*>(request->requester);
+    ValueEventReceiver<HUDRolloverIsCrime>* requester = static_cast<ValueEventReceiver<HUDRolloverIsCrime>*>(arEvent->requester);
     if (source->value.present) {
         ValueEventReceiver<HUDRolloverIsCrime>::Send(requester, BSTValueEvent<HUDRolloverIsCrime>(source->value.value), 0);
     } else {
@@ -10339,10 +10339,10 @@ extern BSTGlobalEvent::EventSource<HUDCommmandModeEvent >* BSTSingletonSDMBase_p
 
 // src: modding community (Buffout 4 PDB)
 template <>
-BSEventNotifyControl BSTGlobalEvent::EventSource<HUDCommmandModeEvent >::ProcessEvent(KillSDMEvent& event,
-                                                                     BSTEventSource<KillSDMEvent>* source)
+BSEventNotifyControl BSTGlobalEvent::EventSource<HUDCommmandModeEvent >::ProcessEvent(KillSDMEvent& arEvent,
+                                                                     BSTEventSource<KillSDMEvent>* apEventSource)
 {
-    source->UnregisterSink(this);
+    apEventSource->UnregisterSink(this);
     if (BSTSingletonSDMBase_pinstanceS_EventSource_HUDCommmandModeEvent) {
         BSTSingletonSDMBase_pinstanceS_EventSource_HUDCommmandModeEvent->~EventSource();
         BSTSingletonSDMBase_pinstanceS_EventSource_HUDCommmandModeEvent = nullptr;
@@ -10399,10 +10399,10 @@ extern BSTGlobalEvent::EventSource<HUDReinitializedEvent >* BSTSingletonSDMBase_
 
 // src: modding community (Buffout 4 PDB)
 template <>
-BSEventNotifyControl BSTGlobalEvent::EventSource<HUDReinitializedEvent >::ProcessEvent(KillSDMEvent& event,
-                                                                     BSTEventSource<KillSDMEvent>* source)
+BSEventNotifyControl BSTGlobalEvent::EventSource<HUDReinitializedEvent >::ProcessEvent(KillSDMEvent& arEvent,
+                                                                     BSTEventSource<KillSDMEvent>* apEventSource)
 {
-    source->UnregisterSink(this);
+    apEventSource->UnregisterSink(this);
     if (BSTSingletonSDMBase_pinstanceS_EventSource_HUDReinitializedEvent) {
         BSTSingletonSDMBase_pinstanceS_EventSource_HUDReinitializedEvent->~EventSource();
         BSTSingletonSDMBase_pinstanceS_EventSource_HUDReinitializedEvent = nullptr;
@@ -10461,10 +10461,10 @@ extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<AutoLoadDoorRolloverEven
 
 // src: modding community (Buffout 4 PDB)
 template <>
-BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<AutoLoadDoorRolloverEvent > >::ProcessEvent(KillSDMEvent& event,
-                                                                     BSTEventSource<KillSDMEvent>* source)
+BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<AutoLoadDoorRolloverEvent > >::ProcessEvent(KillSDMEvent& arEvent,
+                                                                     BSTEventSource<KillSDMEvent>* apEventSource)
 {
-    source->UnregisterSink(this);
+    apEventSource->UnregisterSink(this);
     if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_AutoLoadDoorRolloverEvent) {
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_AutoLoadDoorRolloverEvent->~EventSource();
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_AutoLoadDoorRolloverEvent = nullptr;
@@ -10523,10 +10523,10 @@ extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDCommmandModeEvent > >
 
 // src: modding community (Buffout 4 PDB)
 template <>
-BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDCommmandModeEvent > >::ProcessEvent(KillSDMEvent& event,
-                                                                     BSTEventSource<KillSDMEvent>* source)
+BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDCommmandModeEvent > >::ProcessEvent(KillSDMEvent& arEvent,
+                                                                     BSTEventSource<KillSDMEvent>* apEventSource)
 {
-    source->UnregisterSink(this);
+    apEventSource->UnregisterSink(this);
     if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDCommmandModeEvent) {
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDCommmandModeEvent->~EventSource();
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDCommmandModeEvent = nullptr;
@@ -10585,10 +10585,10 @@ extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDReinitializedEvent > 
 
 // src: modding community (Buffout 4 PDB)
 template <>
-BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDReinitializedEvent > >::ProcessEvent(KillSDMEvent& event,
-                                                                     BSTEventSource<KillSDMEvent>* source)
+BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDReinitializedEvent > >::ProcessEvent(KillSDMEvent& arEvent,
+                                                                     BSTEventSource<KillSDMEvent>* apEventSource)
 {
-    source->UnregisterSink(this);
+    apEventSource->UnregisterSink(this);
     if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDReinitializedEvent) {
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDReinitializedEvent->~EventSource();
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDReinitializedEvent = nullptr;
@@ -10647,10 +10647,10 @@ extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<PickRefStateChangedEvent
 
 // src: modding community (Buffout 4 PDB)
 template <>
-BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<PickRefStateChangedEvent > >::ProcessEvent(KillSDMEvent& event,
-                                                                     BSTEventSource<KillSDMEvent>* source)
+BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<PickRefStateChangedEvent > >::ProcessEvent(KillSDMEvent& arEvent,
+                                                                     BSTEventSource<KillSDMEvent>* apEventSource)
 {
-    source->UnregisterSink(this);
+    apEventSource->UnregisterSink(this);
     if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PickRefStateChangedEvent) {
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PickRefStateChangedEvent->~EventSource();
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PickRefStateChangedEvent = nullptr;
@@ -10709,10 +10709,10 @@ extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<CompanionMenuEnabled > >
 
 // src: modding community (Buffout 4 PDB)
 template <>
-BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<CompanionMenuEnabled > >::ProcessEvent(KillSDMEvent& event,
-                                                                     BSTEventSource<KillSDMEvent>* source)
+BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<CompanionMenuEnabled > >::ProcessEvent(KillSDMEvent& arEvent,
+                                                                     BSTEventSource<KillSDMEvent>* apEventSource)
 {
-    source->UnregisterSink(this);
+    apEventSource->UnregisterSink(this);
     if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CompanionMenuEnabled) {
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CompanionMenuEnabled->~EventSource();
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CompanionMenuEnabled = nullptr;
@@ -10771,10 +10771,10 @@ extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<InventoryUpdateEvent > >
 
 // src: modding community (Buffout 4 PDB)
 template <>
-BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<InventoryUpdateEvent > >::ProcessEvent(KillSDMEvent& event,
-                                                                     BSTEventSource<KillSDMEvent>* source)
+BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<InventoryUpdateEvent > >::ProcessEvent(KillSDMEvent& arEvent,
+                                                                     BSTEventSource<KillSDMEvent>* apEventSource)
 {
-    source->UnregisterSink(this);
+    apEventSource->UnregisterSink(this);
     if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_InventoryUpdateEvent) {
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_InventoryUpdateEvent->~EventSource();
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_InventoryUpdateEvent = nullptr;
@@ -10833,10 +10833,10 @@ extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerCommandTypeEvent >
 
 // src: modding community (Buffout 4 PDB)
 template <>
-BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerCommandTypeEvent > >::ProcessEvent(KillSDMEvent& event,
-                                                                     BSTEventSource<KillSDMEvent>* source)
+BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerCommandTypeEvent > >::ProcessEvent(KillSDMEvent& arEvent,
+                                                                     BSTEventSource<KillSDMEvent>* apEventSource)
 {
-    source->UnregisterSink(this);
+    apEventSource->UnregisterSink(this);
     if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerCommandTypeEvent) {
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerCommandTypeEvent->~EventSource();
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerCommandTypeEvent = nullptr;
@@ -10895,10 +10895,10 @@ extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<QuickContainerStateRequi
 
 // src: modding community (Buffout 4 PDB)
 template <>
-BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<QuickContainerStateRequiresUpdate > >::ProcessEvent(KillSDMEvent& event,
-                                                                     BSTEventSource<KillSDMEvent>* source)
+BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<QuickContainerStateRequiresUpdate > >::ProcessEvent(KillSDMEvent& arEvent,
+                                                                     BSTEventSource<KillSDMEvent>* apEventSource)
 {
-    source->UnregisterSink(this);
+    apEventSource->UnregisterSink(this);
     if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_QuickContainerStateRequiresUpdate) {
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_QuickContainerStateRequiresUpdate->~EventSource();
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_QuickContainerStateRequiresUpdate = nullptr;
@@ -10955,10 +10955,10 @@ extern BSTGlobalEvent::EventSource<InventoryUpdateEvent >* BSTSingletonSDMBase_p
 
 // src: modding community (Buffout 4 PDB)
 template <>
-BSEventNotifyControl BSTGlobalEvent::EventSource<InventoryUpdateEvent >::ProcessEvent(KillSDMEvent& event,
-                                                                     BSTEventSource<KillSDMEvent>* source)
+BSEventNotifyControl BSTGlobalEvent::EventSource<InventoryUpdateEvent >::ProcessEvent(KillSDMEvent& arEvent,
+                                                                     BSTEventSource<KillSDMEvent>* apEventSource)
 {
-    source->UnregisterSink(this);
+    apEventSource->UnregisterSink(this);
     if (BSTSingletonSDMBase_pinstanceS_EventSource_InventoryUpdateEvent) {
         BSTSingletonSDMBase_pinstanceS_EventSource_InventoryUpdateEvent->~EventSource();
         BSTSingletonSDMBase_pinstanceS_EventSource_InventoryUpdateEvent = nullptr;
@@ -11015,10 +11015,10 @@ extern BSTGlobalEvent::EventSource<PipboyLightEvent >* BSTSingletonSDMBase_pinst
 
 // src: modding community (Buffout 4 PDB)
 template <>
-BSEventNotifyControl BSTGlobalEvent::EventSource<PipboyLightEvent >::ProcessEvent(KillSDMEvent& event,
-                                                                     BSTEventSource<KillSDMEvent>* source)
+BSEventNotifyControl BSTGlobalEvent::EventSource<PipboyLightEvent >::ProcessEvent(KillSDMEvent& arEvent,
+                                                                     BSTEventSource<KillSDMEvent>* apEventSource)
 {
-    source->UnregisterSink(this);
+    apEventSource->UnregisterSink(this);
     if (BSTSingletonSDMBase_pinstanceS_EventSource_PipboyLightEvent) {
         BSTSingletonSDMBase_pinstanceS_EventSource_PipboyLightEvent->~EventSource();
         BSTSingletonSDMBase_pinstanceS_EventSource_PipboyLightEvent = nullptr;
@@ -11075,10 +11075,10 @@ extern BSTGlobalEvent::EventSource<PlayerCommandTypeEvent >* BSTSingletonSDMBase
 
 // src: modding community (Buffout 4 PDB)
 template <>
-BSEventNotifyControl BSTGlobalEvent::EventSource<PlayerCommandTypeEvent >::ProcessEvent(KillSDMEvent& event,
-                                                                     BSTEventSource<KillSDMEvent>* source)
+BSEventNotifyControl BSTGlobalEvent::EventSource<PlayerCommandTypeEvent >::ProcessEvent(KillSDMEvent& arEvent,
+                                                                     BSTEventSource<KillSDMEvent>* apEventSource)
 {
-    source->UnregisterSink(this);
+    apEventSource->UnregisterSink(this);
     if (BSTSingletonSDMBase_pinstanceS_EventSource_PlayerCommandTypeEvent) {
         BSTSingletonSDMBase_pinstanceS_EventSource_PlayerCommandTypeEvent->~EventSource();
         BSTSingletonSDMBase_pinstanceS_EventSource_PlayerCommandTypeEvent = nullptr;
@@ -11255,24 +11255,24 @@ public:
     void RegisterSink(BSTEventSink* sink);
 };
 
-void BSTEventSource::RegisterSink(BSTEventSink* sink) {
-    if (!sink) {
+void BSTEventSource::RegisterSink(BSTEventSink* pSink) {
+    if (!pSink) {
         return;
     }
 
     LockSpinLock(lock);
 
     if (notifying > 0) {
-        if (pendingRegisters.Find(sink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingRegisters.Push(sink);
+        if (pendingRegisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pendingRegisters.Push(pSink);
         }
     } else {
-        if (sinks.Find(sink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            sinks.Push(sink);
+        if (sinks.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            sinks.Push(pSink);
         }
     }
 
-    uint32_t unregIdx = pendingUnregisters.Find(sink);
+    uint32_t unregIdx = pendingUnregisters.Find(pSink);
     if (unregIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
         pendingUnregisters.RemoveFast(unregIdx);
     }
@@ -11335,16 +11335,16 @@ struct RegistrationLists
 };
 
 // Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_HUDReinitializedEvent_RegisterSink(RegistrationLists* lists, void* item)
+void BSTEventSource_HUDReinitializedEvent_RegisterSink(RegistrationLists* lists, void* pSink)
 {
-	if (!item)
+	if (!pSink)
 		return;
 	BSSpinLock_Lock(&lists->lock, 0);
 	if (lists->useActive > 0)
-		lists->active.AddUnique(item);
+		lists->active.AddUnique(pSink);
 	else
-		lists->inactive.AddUnique(item);
-	uint32_t index = lists->pending.Find(item);
+		lists->inactive.AddUnique(pSink);
+	uint32_t index = lists->pending.Find(pSink);
 	if (index != 0xFFFFFFFF)
 		lists->pending.RemoveAt(index);
 	lists->lock.Unlock();
@@ -11405,16 +11405,16 @@ struct RegistrationLists
 };
 
 // Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_PickRefStateChangedEvent_RegisterSink(RegistrationLists* lists, void* item)
+void BSTEventSource_PickRefStateChangedEvent_RegisterSink(RegistrationLists* lists, void* pSink)
 {
-	if (!item)
+	if (!pSink)
 		return;
 	BSSpinLock_Lock(&lists->lock, 0);
 	if (lists->useActive > 0)
-		lists->active.AddUnique(item);
+		lists->active.AddUnique(pSink);
 	else
-		lists->inactive.AddUnique(item);
-	uint32_t index = lists->pending.Find(item);
+		lists->inactive.AddUnique(pSink);
+	uint32_t index = lists->pending.Find(pSink);
 	if (index != 0xFFFFFFFF)
 		lists->pending.RemoveAt(index);
 	lists->lock.Unlock();
@@ -11475,16 +11475,16 @@ struct RegistrationLists
 };
 
 // Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_BSTValueRequestEvent_HUDCommmandModeEvent_RegisterSink(RegistrationLists* lists, void* item)
+void BSTEventSource_BSTValueRequestEvent_HUDCommmandModeEvent_RegisterSink(RegistrationLists* lists, void* pSink)
 {
-	if (!item)
+	if (!pSink)
 		return;
 	BSSpinLock_Lock(&lists->lock, 0);
 	if (lists->useActive > 0)
-		lists->active.AddUnique(item);
+		lists->active.AddUnique(pSink);
 	else
-		lists->inactive.AddUnique(item);
-	uint32_t index = lists->pending.Find(item);
+		lists->inactive.AddUnique(pSink);
+	uint32_t index = lists->pending.Find(pSink);
 	if (index != 0xFFFFFFFF)
 		lists->pending.RemoveAt(index);
 	lists->lock.Unlock();
@@ -11545,16 +11545,16 @@ struct RegistrationLists
 };
 
 // Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_BSTValueRequestEvent_HUDRolloverIsCrime_RegisterSink(RegistrationLists* lists, void* item)
+void BSTEventSource_BSTValueRequestEvent_HUDRolloverIsCrime_RegisterSink(RegistrationLists* lists, void* pSink)
 {
-	if (!item)
+	if (!pSink)
 		return;
 	BSSpinLock_Lock(&lists->lock, 0);
 	if (lists->useActive > 0)
-		lists->active.AddUnique(item);
+		lists->active.AddUnique(pSink);
 	else
-		lists->inactive.AddUnique(item);
-	uint32_t index = lists->pending.Find(item);
+		lists->inactive.AddUnique(pSink);
+	uint32_t index = lists->pending.Find(pSink);
 	if (index != 0xFFFFFFFF)
 		lists->pending.RemoveAt(index);
 	lists->lock.Unlock();
@@ -11630,24 +11630,24 @@ public:
     void RegisterSink(BSTEventSink* sink);
 };
 
-void BSTEventSource::RegisterSink(BSTEventSink* sink) {
-    if (!sink) {
+void BSTEventSource::RegisterSink(BSTEventSink* pSink) {
+    if (!pSink) {
         return;
     }
 
     LockSpinLock(lock);
 
     if (notifying > 0) {
-        if (pendingRegisters.Find(sink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingRegisters.Push(sink);
+        if (pendingRegisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pendingRegisters.Push(pSink);
         }
     } else {
-        if (sinks.Find(sink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            sinks.Push(sink);
+        if (sinks.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            sinks.Push(pSink);
         }
     }
 
-    uint32_t unregIdx = pendingUnregisters.Find(sink);
+    uint32_t unregIdx = pendingUnregisters.Find(pSink);
     if (unregIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
         pendingUnregisters.RemoveFast(unregIdx);
     }
@@ -11679,9 +11679,9 @@ struct EntryQueue
 // Waits for the lock and takes it.
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t spinCount);
 
-void BSTEventSource_RegisterSink_PlayerActivatePickRefEvent(EntryQueue* queue, void* item)
+void BSTEventSource_RegisterSink_PlayerActivatePickRefEvent(EntryQueue* queue, void* pSink)
 {
-    if (!item)
+    if (!pSink)
         return;
 
     BSSpinLock_Lock(&queue->lock, 0);
@@ -11691,7 +11691,7 @@ void BSTEventSource_RegisterSink_PlayerActivatePickRefEvent(EntryQueue* queue, v
         uint32_t index = (uint32_t)-1;
         for (uint32_t i = 0; i < list->base.size && index == (uint32_t)-1; ++i)
         {
-            if (static_cast<void* const*>(list->storage.data)[i] == item)
+            if (static_cast<void* const*>(list->storage.data)[i] == pSink)
                 index = i;
         }
         if (index == (uint32_t)-1)
@@ -11702,7 +11702,7 @@ void BSTEventSource_RegisterSink_PlayerActivatePickRefEvent(EntryQueue* queue, v
             {
                 void** slot = static_cast<void**>(list->storage.data) + index;
                 if (slot)
-                    *slot = item;
+                    *slot = pSink;
             }
         }
     }
@@ -11712,7 +11712,7 @@ void BSTEventSource_RegisterSink_PlayerActivatePickRefEvent(EntryQueue* queue, v
         uint32_t index = (uint32_t)-1;
         for (uint32_t i = 0; i < list->base.size && index == (uint32_t)-1; ++i)
         {
-            if (static_cast<void* const*>(list->storage.data)[i] == item)
+            if (static_cast<void* const*>(list->storage.data)[i] == pSink)
                 index = i;
         }
         if (index == (uint32_t)-1)
@@ -11723,7 +11723,7 @@ void BSTEventSource_RegisterSink_PlayerActivatePickRefEvent(EntryQueue* queue, v
             {
                 void** slot = static_cast<void**>(list->storage.data) + index;
                 if (slot)
-                    *slot = item;
+                    *slot = pSink;
             }
         }
     }
@@ -11733,7 +11733,7 @@ void BSTEventSource_RegisterSink_PlayerActivatePickRefEvent(EntryQueue* queue, v
     uint32_t pendingIndex = (uint32_t)-1;
     for (uint32_t i = 0; i < pendingCount && pendingIndex == (uint32_t)-1; ++i)
     {
-        if (static_cast<void* const*>(pending.storage.data)[i] == item)
+        if (static_cast<void* const*>(pending.storage.data)[i] == pSink)
             pendingIndex = i;
     }
     if (pendingIndex != (uint32_t)-1)
@@ -11813,16 +11813,16 @@ struct RegistrationLists
 };
 
 // Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_RegisterSink_PlayerCrosshairModeEvent(RegistrationLists* lists, void* item)
+void BSTEventSource_RegisterSink_PlayerCrosshairModeEvent(RegistrationLists* lists, void* pSink)
 {
-	if (!item)
+	if (!pSink)
 		return;
 	BSSpinLock_Lock(&lists->lock, 0);
 	if (lists->useActive > 0)
-		lists->active.AddUnique(item);
+		lists->active.AddUnique(pSink);
 	else
-		lists->inactive.AddUnique(item);
-	uint32_t index = lists->pending.Find(item);
+		lists->inactive.AddUnique(pSink);
+	uint32_t index = lists->pending.Find(pSink);
 	if (index != 0xFFFFFFFF)
 		lists->pending.RemoveAt(index);
 	lists->lock.Unlock();
@@ -11883,16 +11883,16 @@ struct RegistrationLists
 };
 
 // Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_CompanionMenuEnabled_RegisterSink(RegistrationLists* lists, void* item)
+void BSTEventSource_CompanionMenuEnabled_RegisterSink(RegistrationLists* lists, void* pSink)
 {
-	if (!item)
+	if (!pSink)
 		return;
 	BSSpinLock_Lock(&lists->lock, 0);
 	if (lists->useActive > 0)
-		lists->active.AddUnique(item);
+		lists->active.AddUnique(pSink);
 	else
-		lists->inactive.AddUnique(item);
-	uint32_t index = lists->pending.Find(item);
+		lists->inactive.AddUnique(pSink);
+	uint32_t index = lists->pending.Find(pSink);
 	if (index != 0xFFFFFFFF)
 		lists->pending.RemoveAt(index);
 	lists->lock.Unlock();
@@ -11953,16 +11953,16 @@ struct RegistrationLists
 };
 
 // Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_InventoryUpdateEvent_RegisterSink(RegistrationLists* lists, void* item)
+void BSTEventSource_InventoryUpdateEvent_RegisterSink(RegistrationLists* lists, void* pSink)
 {
-	if (!item)
+	if (!pSink)
 		return;
 	BSSpinLock_Lock(&lists->lock, 0);
 	if (lists->useActive > 0)
-		lists->active.AddUnique(item);
+		lists->active.AddUnique(pSink);
 	else
-		lists->inactive.AddUnique(item);
-	uint32_t index = lists->pending.Find(item);
+		lists->inactive.AddUnique(pSink);
+	uint32_t index = lists->pending.Find(pSink);
 	if (index != 0xFFFFFFFF)
 		lists->pending.RemoveAt(index);
 	lists->lock.Unlock();
@@ -12038,24 +12038,24 @@ public:
     void RegisterSink(BSTEventSink* sink);
 };
 
-void BSTEventSource::RegisterSink(BSTEventSink* sink) {
-    if (!sink) {
+void BSTEventSource::RegisterSink(BSTEventSink* pSink) {
+    if (!pSink) {
         return;
     }
 
     LockSpinLock(lock);
 
     if (notifying > 0) {
-        if (pendingRegisters.Find(sink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingRegisters.Push(sink);
+        if (pendingRegisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pendingRegisters.Push(pSink);
         }
     } else {
-        if (sinks.Find(sink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            sinks.Push(sink);
+        if (sinks.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            sinks.Push(pSink);
         }
     }
 
-    uint32_t unregIdx = pendingUnregisters.Find(sink);
+    uint32_t unregIdx = pendingUnregisters.Find(pSink);
     if (unregIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
         pendingUnregisters.RemoveFast(unregIdx);
     }
@@ -12118,16 +12118,16 @@ struct RegistrationLists
 };
 
 // Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_QuickContainerStateRequiresUpdate_RegisterSink(RegistrationLists* lists, void* item)
+void BSTEventSource_QuickContainerStateRequiresUpdate_RegisterSink(RegistrationLists* lists, void* pSink)
 {
-	if (!item)
+	if (!pSink)
 		return;
 	BSSpinLock_Lock(&lists->lock, 0);
 	if (lists->useActive > 0)
-		lists->active.AddUnique(item);
+		lists->active.AddUnique(pSink);
 	else
-		lists->inactive.AddUnique(item);
-	uint32_t index = lists->pending.Find(item);
+		lists->inactive.AddUnique(pSink);
+	uint32_t index = lists->pending.Find(pSink);
 	if (index != 0xFFFFFFFF)
 		lists->pending.RemoveAt(index);
 	lists->lock.Unlock();
@@ -12261,18 +12261,18 @@ void BSTArray_RemoveFast_BSTEventSink_HUDCommmandModeEvent(void* storage, uint32
 
 // @f4 0x140ad2a30
 namespace ns_BSTArray_RemoveFast_BSTEventSink_HUDReinitializedEvent {
-void BSTArray_RemoveFast_BSTEventSink_HUDReinitializedEvent(void* storage, uint32_t first, uint32_t count)
+void BSTArray_RemoveFast_BSTEventSink_HUDReinitializedEvent(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
         BSTArrayBase elements;
     };
     ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
+    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
+    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
+    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
                               moved, 8);
-    array->elements.size -= count;
+    array->elements.size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_RemoveFast_BSTEventSink_HUDReinitializedEvent
 
@@ -12293,18 +12293,18 @@ void BSTArray_RemoveFast_BSTValueRequestEvent_AutoLoadDoorRolloverEvent(void* st
 
 // @f4 0x140ad2af0
 namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_HUDCommmandModeEvent {
-void BSTArray_RemoveFast_BSTValueRequestEvent_HUDCommmandModeEvent(void* storage, uint32_t first, uint32_t count)
+void BSTArray_RemoveFast_BSTValueRequestEvent_HUDCommmandModeEvent(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
         BSTArrayBase elements;
     };
     ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
+    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
+    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
+    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
                               moved, 8);
-    array->elements.size -= count;
+    array->elements.size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_HUDCommmandModeEvent
 
@@ -12400,18 +12400,18 @@ void BSTArray_RemoveFast_BSTValueRequestEvent_QuickContainerStateRequiresUpdate(
 
 // @f4 0x140ad2d90
 namespace ns_BSTArray_RemoveFast_BSTEventSink_InventoryUpdateEvent {
-void BSTArray_RemoveFast_BSTEventSink_InventoryUpdateEvent(void* storage, uint32_t first, uint32_t count)
+void BSTArray_RemoveFast_BSTEventSink_InventoryUpdateEvent(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
         BSTArrayBase elements;
     };
     ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
+    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
+    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
+    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
                               moved, 8);
-    array->elements.size -= count;
+    array->elements.size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_RemoveFast_BSTEventSink_InventoryUpdateEvent
 
@@ -12432,18 +12432,18 @@ void BSTArray_BSTEventSink_PipboyLightEvent_BSTArrayHeapAllocator_RemoveFast(voi
 
 // @f4 0x140ad2e50
 namespace ns_BSTArray_RemoveFast_BSTEventSink_PlayerCommandTypeEvent {
-void BSTArray_RemoveFast_BSTEventSink_PlayerCommandTypeEvent(void* storage, uint32_t first, uint32_t count)
+void BSTArray_RemoveFast_BSTEventSink_PlayerCommandTypeEvent(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
         BSTArrayBase elements;
     };
     ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
+    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
+    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
+    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
                               moved, 8);
-    array->elements.size -= count;
+    array->elements.size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_RemoveFast_BSTEventSink_PlayerCommandTypeEvent
 
@@ -12459,10 +12459,10 @@ struct BSTOptional_AutoLoadDoorRolloverData_SetValue_Struct {
     uint8_t unk10;
 };
 
-extern "C" void BSTOptional_AutoLoadDoorRolloverData_SetValue(BSTOptional_AutoLoadDoorRolloverData_SetValue_Struct* self, uint32_t* src)
+extern "C" void BSTOptional_AutoLoadDoorRolloverData_SetValue(BSTOptional_AutoLoadDoorRolloverData_SetValue_Struct* self, uint32_t* arValue)
 {
-    uint32_t value = *src;
-    uint8_t* p = reinterpret_cast<uint8_t*>(src) + 8;
+    uint32_t value = *arValue;
+    uint8_t* p = reinterpret_cast<uint8_t*>(arValue) + 8;
     self->unk00 = value;
     if (self->unk10 != 0) {
         BSFixedStringCS_operator_assign(reinterpret_cast<uint8_t*>(self) + 8, p);
@@ -12533,12 +12533,12 @@ void BSFixedStringCS_ctor_2(OptionalAssignedF8* optional, const void* value);  /
 
 // src: reasoned name (one instance of an optional assignment template). Assigns over the held value, or
 // constructs it and marks it held when the optional is empty.
-void BSTOptional_BGSLocalizedString_SetValue(OptionalAssignedF8* optional, const void* value)
+void BSTOptional_BGSLocalizedString_SetValue(OptionalAssignedF8* optional, const void* arValue)
 {
     if (optional->present) {
-        BSFixedStringCS_operator_assign(optional, value);
+        BSFixedStringCS_operator_assign(optional, arValue);
     } else {
-        BSFixedStringCS_ctor_2(optional, value);
+        BSFixedStringCS_ctor_2(optional, arValue);
         optional->present = true;
     }
 }
@@ -12557,12 +12557,12 @@ void BGSObjectInstance_ctor(OptionalAssignedF10* optional, const void* value);  
 
 // src: reasoned name (one instance of an optional assignment template). Assigns over the held value, or
 // constructs it and marks it held when the optional is empty.
-void BSTOptional_BGSObjectInstance_SetValue(OptionalAssignedF10* optional, const void* value)
+void BSTOptional_BGSObjectInstance_SetValue(OptionalAssignedF10* optional, const void* arValue)
 {
     if (optional->present) {
-        BGSObjectInstance_operator_assign(optional, value);
+        BGSObjectInstance_operator_assign(optional, arValue);
     } else {
-        BGSObjectInstance_ctor(optional, value);
+        BGSObjectInstance_ctor(optional, arValue);
         optional->present = true;
     }
 }
@@ -12702,13 +12702,13 @@ void BSTValueEventSource_HUDCommmandModeEvent_BroadcastEvent(ValueSourceFields1*
 
 // src: reasoned name (one instance of the BSTValueEventSource<Event> template; which event is not recorded where
 // it can be read). Under the lock, stores the value (marking it held) and sends it to the sinks.
-void BSTValueEventSource_HUDCommmandModeEvent_SetValue(ValueSourceFields1* source, const uint8_t* value)
+void BSTValueEventSource_HUDCommmandModeEvent_SetValue(ValueSourceFields1* source, const uint8_t* arValue)
 {
     BSAutoSpinLock locker(&source->lock);
     if (source->present) {
-        source->value = *value;
+        source->value = *arValue;
     } else {
-        source->value = *value;
+        source->value = *arValue;
         source->present = true;
     }
     BSTValueEventSource_HUDCommmandModeEvent_BroadcastEvent(source);
@@ -12850,10 +12850,10 @@ void BSTValueEventSource_HUDRolloverStateEvent_BroadcastEvent(LockedValueOwner38
 
 // src: reasoned name (one instance of a template). Under the lock, stores the value and, when it changed, tells
 // the listeners; returns whether it changed.
-bool BSTValueEventSource_HUDRolloverStateEvent_SetValueIfDifferent(LockedValueOwner38* owner, const void* newValue)
+bool BSTValueEventSource_HUDRolloverStateEvent_SetValueIfDifferent(LockedValueOwner38* owner, const void* arValue)
 {
     BSAutoSpinLock locker(&owner->lock);
-    bool changed = BSTOptional_ShowRolloverParameters_SetValueIfDifferent(owner->value, newValue);
+    bool changed = BSTOptional_ShowRolloverParameters_SetValueIfDifferent(owner->value, arValue);
     if (changed) {
         BSTValueEventSource_HUDRolloverStateEvent_BroadcastEvent(owner);
     }
@@ -12943,25 +12943,25 @@ public:
     void UnregisterSink(BSTEventSink* sink);
 };
 
-void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
-    if (!sink) {
+void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
+    if (!pSink) {
         return;
     }
 
     LockSpinLock(lock);
 
     if (notifying > 0) {
-        if (pendingUnregisters.Find(sink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingUnregisters.Push(sink);
+        if (pendingUnregisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pendingUnregisters.Push(pSink);
         }
     } else {
-        uint32_t sinkIdx = sinks.Find(sink);
+        uint32_t sinkIdx = sinks.Find(pSink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
             BSTArray_RemoveFast_BSTEventSink_AutoLoadDoorRolloverEvent(&sinks, sinkIdx, 1);
         }
     }
 
-    uint32_t regIdx = pendingRegisters.Find(sink);
+    uint32_t regIdx = pendingRegisters.Find(pSink);
     if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
         pendingRegisters.RemoveFast(regIdx);
     }
@@ -13023,21 +13023,21 @@ struct EventSource {
     void BSTEventSource_HUDReinitializedEvent_UnregisterSink(EventSink* sink);
 };
 
-void EventSource::BSTEventSource_HUDReinitializedEvent_UnregisterSink(EventSink* sink)
+void EventSource::BSTEventSource_HUDReinitializedEvent_UnregisterSink(EventSink* pSink)
 {
-    if (sink) {
+    if (pSink) {
         BSSpinLock_Lock(&lock, 0);
         if (notifying > 0) {
-            if (pendingUnregisters.Find(sink) == 0xFFFFFFFF) {
-                pendingUnregisters.PushBack(sink);
+            if (pendingUnregisters.Find(pSink) == 0xFFFFFFFF) {
+                pendingUnregisters.PushBack(pSink);
             }
         } else {
-            uint32_t index = sinks.Find(sink);
+            uint32_t index = sinks.Find(pSink);
             if (index != 0xFFFFFFFF) {
                 sinks.BSTArray_RemoveFast_BSTEventSink_HUDReinitializedEvent(index, 1);
             }
         }
-        uint32_t index = pendingRegisters.Find(sink);
+        uint32_t index = pendingRegisters.Find(pSink);
         if (index != 0xFFFFFFFF) {
             pendingRegisters.RemoveFast(index, 1);
         }
@@ -13135,25 +13135,25 @@ public:
     void UnregisterSink(BSTEventSink* sink);
 };
 
-void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
-    if (!sink) {
+void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
+    if (!pSink) {
         return;
     }
 
     LockSpinLock(lock);
 
     if (notifying > 0) {
-        if (pendingUnregisters.Find(sink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingUnregisters.Push(sink);
+        if (pendingUnregisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pendingUnregisters.Push(pSink);
         }
     } else {
-        uint32_t sinkIdx = sinks.Find(sink);
+        uint32_t sinkIdx = sinks.Find(pSink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
             BSTArray_RemoveFast_BSTEventSink_PickRefStateChangedEvent(&sinks, sinkIdx, 1);
         }
     }
 
-    uint32_t regIdx = pendingRegisters.Find(sink);
+    uint32_t regIdx = pendingRegisters.Find(pSink);
     if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
         pendingRegisters.RemoveFast(regIdx);
     }
@@ -13244,25 +13244,25 @@ public:
     void UnregisterSink(BSTEventSink* sink);
 };
 
-void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
-    if (!sink) {
+void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
+    if (!pSink) {
         return;
     }
 
     LockSpinLock(lock);
 
     if (notifying > 0) {
-        if (pendingUnregisters.Find(sink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingUnregisters.Push(sink);
+        if (pendingUnregisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pendingUnregisters.Push(pSink);
         }
     } else {
-        uint32_t sinkIdx = sinks.Find(sink);
+        uint32_t sinkIdx = sinks.Find(pSink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
             BSTArray_RemoveFast_BSTValueRequestEvent_HUDCommmandModeEvent(&sinks, sinkIdx, 1);
         }
     }
 
-    uint32_t regIdx = pendingRegisters.Find(sink);
+    uint32_t regIdx = pendingRegisters.Find(pSink);
     if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
         pendingRegisters.RemoveFast(regIdx);
     }
@@ -13353,25 +13353,25 @@ public:
     void UnregisterSink(BSTEventSink* sink);
 };
 
-void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
-    if (!sink) {
+void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
+    if (!pSink) {
         return;
     }
 
     LockSpinLock(lock);
 
     if (notifying > 0) {
-        if (pendingUnregisters.Find(sink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingUnregisters.Push(sink);
+        if (pendingUnregisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pendingUnregisters.Push(pSink);
         }
     } else {
-        uint32_t sinkIdx = sinks.Find(sink);
+        uint32_t sinkIdx = sinks.Find(pSink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
             BSTArray_RemoveFast_BSTValueRequestEvent_HUDRolloverIsCrime(&sinks, sinkIdx, 1);
         }
     }
 
-    uint32_t regIdx = pendingRegisters.Find(sink);
+    uint32_t regIdx = pendingRegisters.Find(pSink);
     if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
         pendingRegisters.RemoveFast(regIdx);
     }
@@ -13462,25 +13462,25 @@ public:
     void UnregisterSink(BSTEventSink* sink);
 };
 
-void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
-    if (!sink) {
+void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
+    if (!pSink) {
         return;
     }
 
     LockSpinLock(lock);
 
     if (notifying > 0) {
-        if (pendingUnregisters.Find(sink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingUnregisters.Push(sink);
+        if (pendingUnregisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pendingUnregisters.Push(pSink);
         }
     } else {
-        uint32_t sinkIdx = sinks.Find(sink);
+        uint32_t sinkIdx = sinks.Find(pSink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
             BSTArray_RemoveFast_BSTValueRequestEvent_HUDRolloverStateEvent(&sinks, sinkIdx, 1);
         }
     }
 
-    uint32_t regIdx = pendingRegisters.Find(sink);
+    uint32_t regIdx = pendingRegisters.Find(pSink);
     if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
         pendingRegisters.RemoveFast(regIdx);
     }
@@ -13564,25 +13564,25 @@ public:
     void UnregisterSink(BSTEventSink* sink);
 };
 
-void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
-    if (!sink) {
+void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
+    if (!pSink) {
         return;
     }
 
     LockSpinLock(lock);
 
     if (notifying > 0) {
-        if (pendingUnregisters.Find(sink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingUnregisters.Push(sink);
+        if (pendingUnregisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pendingUnregisters.Push(pSink);
         }
     } else {
-        uint32_t sinkIdx = sinks.Find(sink);
+        uint32_t sinkIdx = sinks.Find(pSink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
             BSTArray_RemoveFast_BSTValueRequestEvent_PlayerActivatePickRefEvent(&sinks, sinkIdx, 1);
         }
     }
 
-    uint32_t regIdx = pendingRegisters.Find(sink);
+    uint32_t regIdx = pendingRegisters.Find(pSink);
     if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
         pendingRegisters.RemoveFast(regIdx);
     }
@@ -13666,25 +13666,25 @@ public:
     void UnregisterSink(BSTEventSink* sink);
 };
 
-void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
-    if (!sink) {
+void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
+    if (!pSink) {
         return;
     }
 
     LockSpinLock(lock);
 
     if (notifying > 0) {
-        if (pendingUnregisters.Find(sink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingUnregisters.Push(sink);
+        if (pendingUnregisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pendingUnregisters.Push(pSink);
         }
     } else {
-        uint32_t sinkIdx = sinks.Find(sink);
+        uint32_t sinkIdx = sinks.Find(pSink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
             BSTArray_RemoveFast_BSTValueRequestEvent_PlayerCrosshairModeEvent(&sinks, sinkIdx, 1);
         }
     }
 
-    uint32_t regIdx = pendingRegisters.Find(sink);
+    uint32_t regIdx = pendingRegisters.Find(pSink);
     if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
         pendingRegisters.RemoveFast(regIdx);
     }
@@ -13768,25 +13768,25 @@ public:
     void UnregisterSink(BSTEventSink* sink);
 };
 
-void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
-    if (!sink) {
+void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
+    if (!pSink) {
         return;
     }
 
     LockSpinLock(lock);
 
     if (notifying > 0) {
-        if (pendingUnregisters.Find(sink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingUnregisters.Push(sink);
+        if (pendingUnregisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pendingUnregisters.Push(pSink);
         }
     } else {
-        uint32_t sinkIdx = sinks.Find(sink);
+        uint32_t sinkIdx = sinks.Find(pSink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
             BSTArray_RemoveFast_BSTEventSink_CompanionMenuEnabled(&sinks, sinkIdx, 1);
         }
     }
 
-    uint32_t regIdx = pendingRegisters.Find(sink);
+    uint32_t regIdx = pendingRegisters.Find(pSink);
     if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
         pendingRegisters.RemoveFast(regIdx);
     }
@@ -13852,23 +13852,23 @@ struct EventSource {
 };
 
 // Removes a sink: deferred while events are being sent, at once otherwise; a pending registration is dropped.
-void EventSource::BSTEventSource_InventoryUpdateEvent_UnregisterSink(BSTEventSink* sink)
+void EventSource::BSTEventSource_InventoryUpdateEvent_UnregisterSink(BSTEventSink* pSink)
 {
-    if (!sink) {
+    if (!pSink) {
         return;
     }
     BSSpinLock_Lock(&lock, 0);
     if (notifying > 0) {
-        if (pendingUnregisters.GetItemIndex(sink) == 0xFFFFFFFF) {
-            pendingUnregisters.PushBack(sink);
+        if (pendingUnregisters.GetItemIndex(pSink) == 0xFFFFFFFF) {
+            pendingUnregisters.PushBack(pSink);
         }
     } else {
-        uint32_t index = sinks.GetItemIndex(sink);
+        uint32_t index = sinks.GetItemIndex(pSink);
         if (index != 0xFFFFFFFF) {
             sinks.BSTArray_RemoveFast_BSTEventSink_InventoryUpdateEvent(index, 1);
         }
     }
-    uint32_t pending = pendingRegisters.GetItemIndex(sink);
+    uint32_t pending = pendingRegisters.GetItemIndex(pSink);
     if (pending != 0xFFFFFFFF) {
         pendingRegisters.RemoveFast(pending, 1);
     }
@@ -13951,25 +13951,25 @@ public:
     void UnregisterSink(BSTEventSink* sink);
 };
 
-void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
-    if (!sink) {
+void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
+    if (!pSink) {
         return;
     }
 
     LockSpinLock(lock);
 
     if (notifying > 0) {
-        if (pendingUnregisters.Find(sink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingUnregisters.Push(sink);
+        if (pendingUnregisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pendingUnregisters.Push(pSink);
         }
     } else {
-        uint32_t sinkIdx = sinks.Find(sink);
+        uint32_t sinkIdx = sinks.Find(pSink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
             BSTArray_RemoveFast_BSTEventSink_PlayerCommandTypeEvent(&sinks, sinkIdx, 1);
         }
     }
 
-    uint32_t regIdx = pendingRegisters.Find(sink);
+    uint32_t regIdx = pendingRegisters.Find(pSink);
     if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
         pendingRegisters.RemoveFast(regIdx);
     }
@@ -14053,25 +14053,25 @@ public:
     void UnregisterSink(BSTEventSink* sink);
 };
 
-void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
-    if (!sink) {
+void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
+    if (!pSink) {
         return;
     }
 
     LockSpinLock(lock);
 
     if (notifying > 0) {
-        if (pendingUnregisters.Find(sink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingUnregisters.Push(sink);
+        if (pendingUnregisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pendingUnregisters.Push(pSink);
         }
     } else {
-        uint32_t sinkIdx = sinks.Find(sink);
+        uint32_t sinkIdx = sinks.Find(pSink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
             BSTArray_RemoveFast_BSTEventSink_QuickContainerStateRequiresUpdate(&sinks, sinkIdx, 1);
         }
     }
 
-    uint32_t regIdx = pendingRegisters.Find(sink);
+    uint32_t regIdx = pendingRegisters.Find(pSink);
     if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
         pendingRegisters.RemoveFast(regIdx);
     }
@@ -14155,25 +14155,25 @@ public:
     void UnregisterSink(BSTEventSink* sink);
 };
 
-void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
-    if (!sink) {
+void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
+    if (!pSink) {
         return;
     }
 
     LockSpinLock(lock);
 
     if (notifying > 0) {
-        if (pendingUnregisters.Find(sink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingUnregisters.Push(sink);
+        if (pendingUnregisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pendingUnregisters.Push(pSink);
         }
     } else {
-        uint32_t sinkIdx = sinks.Find(sink);
+        uint32_t sinkIdx = sinks.Find(pSink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
             BSTArray_RemoveFast_BSTEventSink_RolloverSuppressedEvent(&sinks, sinkIdx, 1);
         }
     }
 
-    uint32_t regIdx = pendingRegisters.Find(sink);
+    uint32_t regIdx = pendingRegisters.Find(pSink);
     if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
         pendingRegisters.RemoveFast(regIdx);
     }

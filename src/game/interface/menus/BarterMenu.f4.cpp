@@ -554,7 +554,7 @@ public:
 };
 
 // src: PC_PDB_2019 0x140af9e70
-void BarterMenu::OpenBarterMenu(Actor& vendor)
+void BarterMenu::OpenBarterMenu(Actor& arBarterRef)
 {
     UIMessageQueue* queue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
     if (queue->HasMessage(InterfaceStrings::QBarterMenu(), kShow))
@@ -566,10 +566,10 @@ void BarterMenu::OpenBarterMenu(Actor& vendor)
 
     const unsigned interfaceContext = 0x42;
     AutoMemContext context(interfaceContext);
-    vendor.StopCurrentDialogue(false);
-    std::unique_ptr<OpenBarterMenuMessage> message(new OpenBarterMenuMessage(vendor));
+    arBarterRef.StopCurrentDialogue(false);
+    std::unique_ptr<OpenBarterMenuMessage> pdata(new OpenBarterMenuMessage(arBarterRef));
     queue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
-    queue->AddMessage(InterfaceStrings::QBarterMenu(), kShow, message);
+    queue->AddMessage(InterfaceStrings::QBarterMenu(), kShow, pdata);
 }
 }   // namespace ns_BarterMenu_OpenBarterMenu
 
@@ -1043,19 +1043,19 @@ private:
 // lists), closing it (the container is closed again), and inventory updates (new items are marked, or the lists
 // are rebuilt).
 // src: PC_PDB_2019 0x140afa980
-UI_MESSAGE_RESULTS BarterMenu::ProcessMessage(UIMessage& message)
+UI_MESSAGE_RESULTS BarterMenu::ProcessMessage(UIMessage& arMessage)
 {
     MemoryContextScope context(0x42);
     UI_MESSAGE_RESULTS result = kMessageResult_Handled;
-    switch (message.type) {
+    switch (arMessage.type) {
     default:
         if (!bMenuSuppressed) {
-            result = IMenu::ProcessMessage(message);
+            result = IMenu::ProcessMessage(arMessage);
         }
         break;
     case kMessage_InventoryUpdate:
-        if (message.QData()) {
-            InventoryUpdateData* data = static_cast<InventoryUpdateData*>(message.QData());
+        if (arMessage.QData()) {
+            InventoryUpdateData* data = static_cast<InventoryUpdateData*>(arMessage.QData());
             unsigned int handle = data->inventoryRef.iHandle;
             if (handle == hPlayer_2.iHandle || handle == containerRef.iHandle) {
                 TESBoundObject* item = const_cast<TESBoundObject*>(data->baseObj);
@@ -1096,7 +1096,7 @@ UI_MESSAGE_RESULTS BarterMenu::ProcessMessage(UIMessage& message)
         break;
     }
     case kMessage_Show: {
-        hVendorActor = static_cast<RefHandleUIData*>(message.QData())->refHandle;
+        hVendorActor = static_cast<RefHandleUIData*>(arMessage.QData())->refHandle;
         GamePlayFormulas::SetBarterRef(hVendorActor);
         NiPointer<Actor> spvendorActor;
         {
@@ -1122,8 +1122,8 @@ UI_MESSAGE_RESULTS BarterMenu::ProcessMessage(UIMessage& message)
             UpdateList(false);
             UpdateList(true);
             menuObj.Invoke("InvalidateLists", 0, 0, 0);
-            Scaleform::GFx::Value containerList(false);
-            menuObj.Invoke("SwitchToContainerList", 0, &containerList, 1);
+            Scaleform::GFx::Value playSound(false);
+            menuObj.Invoke("SwitchToContainerList", 0, &playSound, 1);
             Scaleform::GFx::Value canInvest(GetInvestableCaps() != 0);
             menuObj.SetMember("canInvest", canInvest);
         }
@@ -2352,8 +2352,8 @@ class BarterMenu {
 };
 
 // src: PC_PDB_2019 0x140afc6a0
-void BarterMenu::UpdateBarterPropertiesOnList(const InventoryInterface::Handle& handle,
-                                            const ItemBarterData* barterData)
+void BarterMenu::UpdateBarterPropertiesOnList(const InventoryInterface::Handle& arhItem,
+                                            const ItemBarterData* apBarterData)
 {
     using Scaleform::GFx::Value;
     Value containerListArray;
@@ -2364,15 +2364,15 @@ void BarterMenu::UpdateBarterPropertiesOnList(const InventoryInterface::Handle& 
     const unsigned int containerSize = containerInventory.entries.size();
     for (unsigned int i = 0; i < containerSize; ++i) {
         const InventoryUserUIInterfaceEntry& entry = containerInventory.entries[i];
-        if (entry.hInvHandle == handle) {
+        if (entry.hInvHandle == arhItem) {
             int barterCount = 0;
             Value itemObj;
             for (unsigned int stackID : entry.usStackIndexA) {
                 int quantity = 0;
-                barterData->GetAt(stackID, quantity);
+                apBarterData->GetAt(stackID, quantity);
                 if (itemObj.IsUndefinedOrNull()) {
-                    Value args[] = {false, static_cast<unsigned int>(entry.hInvHandle), stackID};
-                    menuObj.Invoke("GetItemObject", &itemObj, args, 3);
+                    Value pargs[] = {false, static_cast<unsigned int>(entry.hInvHandle), stackID};
+                    menuObj.Invoke("GetItemObject", &itemObj, pargs, 3);
                 }
                 barterCount += quantity;
             }
@@ -2384,15 +2384,15 @@ void BarterMenu::UpdateBarterPropertiesOnList(const InventoryInterface::Handle& 
     const unsigned int playerSize = playerInventory.entries.size();
     for (unsigned int i = 0; i < playerSize; ++i) {
         const InventoryUserUIInterfaceEntry& entry = playerInventory.entries[i];
-        if (entry.hInvHandle == handle) {
+        if (entry.hInvHandle == arhItem) {
             int barterCount = 0;
             Value itemObj;
             for (unsigned int stackID : entry.usStackIndexA) {
                 int quantity = 0;
-                barterData->GetAt(stackID, quantity);
+                apBarterData->GetAt(stackID, quantity);
                 if (itemObj.IsUndefinedOrNull()) {
-                    Value args[] = {true, static_cast<unsigned int>(entry.hInvHandle), stackID};
-                    menuObj.Invoke("GetItemObject", &itemObj, args, 3);
+                    Value pargs[] = {true, static_cast<unsigned int>(entry.hInvHandle), stackID};
+                    menuObj.Invoke("GetItemObject", &itemObj, pargs, 3);
                 }
                 barterCount -= quantity;
             }
@@ -2491,13 +2491,13 @@ class BarterMenu
 };
 
 // src: PC_PDB_2019 0x140afccf0
-void BarterMenu::PopulateMenuObjBarterProperties(Scaleform::GFx::Value& menuObj, bool resetCount, int barterCount)
+void BarterMenu::PopulateMenuObjBarterProperties(Scaleform::GFx::Value& arMenuObj, bool abMarkTentative, int aiBarterCount)
 {
-    if (resetCount)
+    if (abMarkTentative)
     {
-        menuObj.SetMember("count", Scaleform::GFx::Value(0u));
+        arMenuObj.SetMember("count", Scaleform::GFx::Value(0u));
     }
-    menuObj.SetMember("barterCount", Scaleform::GFx::Value(barterCount));
+    arMenuObj.SetMember("barterCount", Scaleform::GFx::Value(aiBarterCount));
 }
 }   // namespace ns_BarterMenu_PopulateMenuObjBarterProperties
 
@@ -2568,9 +2568,9 @@ struct AppendLambda
     unsigned* index;                // 08
 };
 
-BSContainer::ForEachResult AppendLambda::BarterMenu_lambda_e5130195_operator_call(void* item, unsigned value) const
+BSContainer::ForEachResult AppendLambda::BarterMenu_lambda_e5130195_operator_call(void* item, unsigned aTestStackID) const
 {
-    Scaleform::GFx::Value element(value);
+    Scaleform::GFx::Value element(aTestStackID);
     array->SetElement((*index)++, element);
     return BSContainer::kContinue;
 }
@@ -3548,12 +3548,12 @@ struct SpinLockGuard {
 };
 
 // Hands an object to a helper, then appends it to the container's array under the lock.
-void UIMessageQueue::AddMessage(void* source, int count, Object** objectSlot)
+void UIMessageQueue::AddMessage(void* arMenu, int aeType, Object** aspMessage)
 {
     SpinLockGuard guard(&lock);
-    UIMessage_SetMenuAndType(*objectSlot, source, count);
-    Object* object = *objectSlot;
-    *objectSlot = 0;
+    UIMessage_SetMenuAndType(*aspMessage, arMenu, aeType);
+    Object* object = *aspMessage;
+    *aspMessage = 0;
     SmallArray* array = &MessagesA;
     BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<512> > functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity & 0x7fffffff, 8);
@@ -3609,12 +3609,12 @@ struct SpinLockGuard {
 };
 
 // Hands an object to a helper, then appends it to the container's array under the lock.
-void UIMessageQueue::AddMessage(void* source, int count, Object** objectSlot)
+void UIMessageQueue::AddMessage(void* arMenu, int aeType, Object** aspMessage)
 {
     SpinLockGuard guard(&lock);
-    UIMessage_SetMenuAndType(*objectSlot, source, count);
-    Object* object = *objectSlot;
-    *objectSlot = 0;
+    UIMessage_SetMenuAndType(*aspMessage, arMenu, aeType);
+    Object* object = *aspMessage;
+    *aspMessage = 0;
     SmallArray* array = &MessagesA;
     BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<512> > functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity & 0x7fffffff, 8);
@@ -3669,17 +3669,17 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR::ForEachInventoryItem(void* value, bool skip) {
+void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalContainer) {
     BGSInventoryList* owner = pInventoryList;
     if (owner) {
         LockHold hold(&owner->RWLock);
-        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_36ca881a(&owner->DataA, value);
-    } else if (!skip) {
+        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_36ca881a(&owner->DataA, arFunctor);
+    } else if (!abSkipIfOriginalContainer) {
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
             Pair pair;
             pair.first = BGSInventoryItem_GetScratchItem();
-            pair.second = value;
+            pair.second = arFunctor;
             TESContainer_ForEachContainerObject_lambda_a97532ab(manager, &pair);
         }
     }
@@ -3727,17 +3727,17 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR::ForEachInventoryItem(void* value, bool skip) {
+void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalContainer) {
     BGSInventoryList* owner = pInventoryList;
     if (owner) {
         LockHold hold(&owner->RWLock);
-        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_6c362d60(&owner->DataA, value);
-    } else if (!skip) {
+        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_6c362d60(&owner->DataA, arFunctor);
+    } else if (!abSkipIfOriginalContainer) {
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
             Pair pair;
             pair.first = BGSInventoryItem_GetScratchItem();
-            pair.second = value;
+            pair.second = arFunctor;
             TESContainer_ForEachContainerObject_lambda_3f65c370(manager, &pair);
         }
     }
@@ -3995,12 +3995,12 @@ public:
 
 // Allocates and constructs a BarterMenu.  src: modding community (Buffout 4 PDB)
 template <>
-IMenu* TMenuFactory<BarterMenu, &g_pBarterMenuName>::CreateMenu(UIMessage& message)
+IMenu* TMenuFactory<BarterMenu, &g_pBarterMenuName>::CreateMenu(UIMessage& arMessage)
 {
     MemoryContextScope context(66);
     void* memory = Scaleform_Memory_pGlobalHeap->Alloc(0x580);  // sizeof(BarterMenu)
     if (memory) {
-        return static_cast<BarterMenu*>(memory)->BarterMenu_ctor(message);
+        return static_cast<BarterMenu*>(memory)->BarterMenu_ctor(arMessage);
     }
     return 0;
 }

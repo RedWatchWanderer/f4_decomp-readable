@@ -169,15 +169,15 @@ class PlayerCharacter : public Actor {};
 extern PlayerCharacter* pPlayer_2;
 
 // src: PC_PDB_2019 0x140d77690
-void Actor::SetPosition(const NiPoint3& position, bool updateController)
+void Actor::SetPosition(const NiPoint3& arPos, bool abUpdateCharController)
 {
-    SetLocationOnReference(position);
-    if (updateController) {
+    SetLocationOnReference(arPos);
+    if (abUpdateCharController) {
         const AutoMemContext context(kCharacterPositionContext);
         if (currentProcess) {
             if (bhkCharacterController* controller = currentProcess->GetCharController()) {
                 const bhkWorldLock lock(bhkNPCollisionObject_GetWorld(controller));
-                controller->SetPosition(position);
+                controller->SetPosition(arPos);
                 controller->SetLinearVelocity(g_vectorfConstants_2_m128_f32_0);
                 controller->SetAngularVelocity(g_vectorfConstants_2_m128_f32_0);
                 controller->ResetFallState();
@@ -186,7 +186,7 @@ void Actor::SetPosition(const NiPoint3& position, bool updateController)
     }
     if (NiAVObject* object = Get3D()) {
         if (object != pPlayer_2->Get3D(true))
-            object->localTranslation = position;
+            object->localTranslation = arPos;
     }
 }
 }   // namespace ns_Actor_SetPosition
@@ -1420,11 +1420,11 @@ public:
 };
 
 // src: PC_PDB_2019 0x140d8c470
-bool Actor::ChangeProcessLevel(PROCESS_TYPE newLevel)
+bool Actor::ChangeProcessLevel(PROCESS_TYPE aeProcessLevel)
 {
     ChangeProcessLock.Lock();
     bool changed = false;
-    if (newLevel == PROCESS_TYPE_NONE) {
+    if (aeProcessLevel == PROCESS_TYPE_NONE) {
         if (currentProcess) {
             PROCESS_TYPE oldLevel = currentProcess->GetProcessLevel();
             changed = true;
@@ -1439,7 +1439,7 @@ bool Actor::ChangeProcessLevel(PROCESS_TYPE newLevel)
             BSTSingletonSDMBase_pinstanceS_ProcessLists->AddReference(GetHandle(), PROCESS_TYPE_LOW);
         }
         PROCESS_TYPE oldLevel = GetCurrentProcessLevel();
-        if (oldLevel != newLevel) {
+        if (oldLevel != aeProcessLevel) {
             if (oldLevel == PROCESS_TYPE_HIGH) {
                 if (currentProcess->GetCurrentRetrieveTarget()) {
                     TESObjectREFR* target = currentProcess->GetCurrentRetrieveTarget()->AsReference();
@@ -1449,12 +1449,12 @@ bool Actor::ChangeProcessLevel(PROCESS_TYPE newLevel)
                 }
             }
             if ((oldLevel == PROCESS_TYPE_HIGH || oldLevel == PROCESS_TYPE_MIDDLE_HIGH) &&
-                (newLevel == PROCESS_TYPE_MIDDLE_LOW || newLevel == PROCESS_TYPE_LOW)) {
+                (aeProcessLevel == PROCESS_TYPE_MIDDLE_LOW || aeProcessLevel == PROCESS_TYPE_LOW)) {
                 if (!GetEditorDead() && Get3D()) {
                     Set3D(0, true);
                 }
             }
-            switch (newLevel) {
+            switch (aeProcessLevel) {
             case PROCESS_TYPE_HIGH:
                 changed = MovetoHigh();
                 break;

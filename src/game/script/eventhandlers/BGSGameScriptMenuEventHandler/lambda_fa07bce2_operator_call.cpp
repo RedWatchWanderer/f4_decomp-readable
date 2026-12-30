@@ -272,12 +272,12 @@ struct EventClosure
 };
 
 // src: PC_PDB_2019 0x141338dd0
-BSContainer::ForEachResult EventClosure::BGSGameScriptMenuEventHandler_lambda_fa07bce2_operator_call(ObjectPtr aspObj) const
+BSContainer::ForEachResult EventClosure::BGSGameScriptMenuEventHandler_lambda_fa07bce2_operator_call(ObjectPtr apObj) const
 {
 	ArgsClosure kArgs = { pCapture1, this };
 	ScrapFunction kFunc(kArgs, BSTThreadScrapSTLAllocator<void>());
 	BSScript::IVirtualMachine* pVM = pHandler->pVM;
 	BSTSmartPointer<BSScript::IStackCallbackFunctor> spCallback;
-	pVM->DispatchMethodCall(aspObj, sOnLooksMenuEventC, kFunc, spCallback);
+	pVM->DispatchMethodCall(apObj, sOnLooksMenuEventC, kFunc, spCallback);
 	return BSContainer::Continue;
 }

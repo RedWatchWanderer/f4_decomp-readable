@@ -11,11 +11,11 @@ struct ResourceBindData
     void* pBinding;
 };
 
-void Scaleform_DestructArray_Scaleform_GFx_ResourceBindData(ResourceBindData* items, uint64_t count)
+void Scaleform_DestructArray_Scaleform_GFx_ResourceBindData(ResourceBindData* pobj, uint64_t count)
 {
     if (count == 0)
         return;
-    ResourceBindData* cursor = items;
+    ResourceBindData* cursor = pobj;
     do {
         void* item = cursor->pResource;
         if (item != 0)
@@ -46,19 +46,19 @@ struct Object2
 void Scaleform_GFx_Resource_AddRef(void*, Object2*);
 void Scaleform_GFx_Resource_Release(void*);
 
-void* Scaleform_GFx_ResourceBindData_ctor(ResourceBindData* apArg1, Object2* apArg2)
+void* Scaleform_GFx_ResourceBindData_ctor(ResourceBindData* apArg1, Object2* src)
 {
     apArg1->pResource = 0;
-    if (apArg2->m0 != 0)
+    if (src->m0 != 0)
     {
-        Scaleform_GFx_Resource_AddRef(apArg2->m0, apArg2);
+        Scaleform_GFx_Resource_AddRef(src->m0, src);
     }
     if (0 != apArg1->pResource)
     {
         Scaleform_GFx_Resource_Release(apArg1->pResource);
     }
-    apArg1->pResource = apArg2->m0;
-    apArg1->pBinding = apArg2->m8;
+    apArg1->pResource = src->m0;
+    apArg1->pBinding = src->m8;
     return apArg1;
 }
 }   // namespace ns_Scaleform_GFx_ResourceBindData_ctor
@@ -82,9 +82,9 @@ struct ResourceBinding
 
 void Scaleform_Lock_ctor(void*, int);
 
-ResourceBinding* Scaleform_GFx_ResourceBinding_ctor(ResourceBinding* apArg1, void* apArg2)
+ResourceBinding* Scaleform_GFx_ResourceBinding_ctor(ResourceBinding* apArg1, void* pheap)
 {
-    apArg1->pHeap = apArg2;
+    apArg1->pHeap = pheap;
     Scaleform_Lock_ctor(&apArg1->m18, 0);
     apArg1->pResources = 0;
     apArg1->ResourceCount = 0;

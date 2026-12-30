@@ -760,17 +760,17 @@ void DialogueMenuUtils_SetButtonText(uint8_t byButtonID,uint8_t *astrButtonText,
     uint64_t *v2;
     uint8_t *v3;
     char *v4;
-    uint64_t *s28 [2];
+    uint64_t *pdata [2];
 
     MemoryContextScope ctx0(0x42);
     if ((byButtonID < 4) && (abyChallengeValue < 8)) {
-        UIMessageDataFactory_CreateT_DialogueMenuUtils_DialogueMessageData ((uint8_t *)s28);
-        v2 = s28[0];
+        UIMessageDataFactory_CreateT_DialogueMenuUtils_DialogueMessageData ((uint8_t *)pdata);
+        v2 = pdata[0];
         v4 = "";
         if (*(char **)astrButtonText != (char *)0x0) {
             v4 = *(char **)astrButtonText;
         }
-        ((BSString *)((uint8_t *)(s28[0] + 4)))->Set((char const *)(v4), 0);
+        ((BSString *)((uint8_t *)(pdata[0] + 4)))->Set((char const *)(v4), 0);
         *(uint8_t *)(v2 + 3) = byButtonID;
         v3 = ((uint8_t *)&(InterfaceStrings::QDialogueSetButtonText()));
         BSFixedString_operator_assign((uint8_t *)(v2 + 6),v3);
@@ -778,9 +778,9 @@ void DialogueMenuUtils_SetButtonText(uint8_t byButtonID,uint8_t *astrButtonText,
         *(bool *)((int64_t)v2 + 0x39) = abAlreadySaid;
         w_self.v = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
         v3 = ((uint8_t *)&(InterfaceStrings::QDialogueMenu()));
-        UIMessageQueue_AddMessage_DialogueMenuUtils_DialogueMessageData (w_self.v,v3,6, (uint8_t *)s28);
-        if (s28[0] != (uint64_t *)0x0) {
-            (*(void (**)(uint64_t *, uint64_t))*s28[0])(s28[0],1);
+        UIMessageQueue_AddMessage_DialogueMenuUtils_DialogueMessageData (w_self.v,v3,6, (uint8_t *)pdata);
+        if (pdata[0] != (uint64_t *)0x0) {
+            (*(void (**)(uint64_t *, uint64_t))*pdata[0])(pdata[0],1);
         }
     }
     return;
@@ -1145,12 +1145,12 @@ struct SpinLockGuard {
 };
 
 // Hands an object to a helper, then appends it to the container's array under the lock.
-void UIMessageQueue_AddMessage_FaderData(UIMessageQueue* self, void* source, int count, Object** objectSlot)
+void UIMessageQueue_AddMessage_FaderData(UIMessageQueue* self, void* arMenu, int aeType, Object** aspMessage)
 {
     SpinLockGuard guard(&self->lock);
-    UIMessage_SetMenuAndType(*objectSlot, source, count);
-    Object* object = *objectSlot;
-    *objectSlot = 0;
+    UIMessage_SetMenuAndType(*aspMessage, arMenu, aeType);
+    Object* object = *aspMessage;
+    *aspMessage = 0;
     SmallArray* array = &self->MessagesA;
     BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<512> > functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity & 0x7fffffff, 8);
@@ -1205,12 +1205,12 @@ struct SpinLockGuard {
 };
 
 // Hands an object to a helper, then appends it to the container's array under the lock.
-void UIMessageQueue_AddMessage_DialogueMenuUtils_DialogueMessageData(UIMessageQueue* self, void* source, int count, Object** objectSlot)
+void UIMessageQueue_AddMessage_DialogueMenuUtils_DialogueMessageData(UIMessageQueue* self, void* arMenu, int aeType, Object** aspMessage)
 {
     SpinLockGuard guard(&self->lock);
-    UIMessage_SetMenuAndType(*objectSlot, source, count);
-    Object* object = *objectSlot;
-    *objectSlot = 0;
+    UIMessage_SetMenuAndType(*aspMessage, arMenu, aeType);
+    Object* object = *aspMessage;
+    *aspMessage = 0;
     SmallArray* array = &self->MessagesA;
     BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<512> > functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity & 0x7fffffff, 8);
@@ -1266,12 +1266,12 @@ struct SpinLockGuard {
 };
 
 // Hands an object to a helper, then appends it to the container's array under the lock.
-void UIMessageQueue::AddMessage(void* source, int count, Object** objectSlot)
+void UIMessageQueue::AddMessage(void* arMenu, int aeType, Object** aspMessage)
 {
     SpinLockGuard guard(&lock);
-    UIMessage_SetMenuAndType(*objectSlot, source, count);
-    Object* object = *objectSlot;
-    *objectSlot = 0;
+    UIMessage_SetMenuAndType(*aspMessage, arMenu, aeType);
+    Object* object = *aspMessage;
+    *aspMessage = 0;
     SmallArray* array = &MessagesA;
     BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<512> > functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity & 0x7fffffff, 8);
@@ -1327,12 +1327,12 @@ struct SpinLockGuard {
 };
 
 // Hands an object to a helper, then appends it to the container's array under the lock.
-void UIMessageQueue::AddMessage(void* source, int count, Object** objectSlot)
+void UIMessageQueue::AddMessage(void* arMenu, int aeType, Object** aspMessage)
 {
     SpinLockGuard guard(&lock);
-    UIMessage_SetMenuAndType(*objectSlot, source, count);
-    Object* object = *objectSlot;
-    *objectSlot = 0;
+    UIMessage_SetMenuAndType(*aspMessage, arMenu, aeType);
+    Object* object = *aspMessage;
+    *aspMessage = 0;
     SmallArray* array = &MessagesA;
     BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<512> > functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity & 0x7fffffff, 8);
@@ -1388,12 +1388,12 @@ struct SpinLockGuard {
 };
 
 // Hands an object to a helper, then appends it to the container's array under the lock.
-void UIMessageQueue::AddMessage(void* source, int count, Object** objectSlot)
+void UIMessageQueue::AddMessage(void* arMenu, int aeType, Object** aspMessage)
 {
     SpinLockGuard guard(&lock);
-    UIMessage_SetMenuAndType(*objectSlot, source, count);
-    Object* object = *objectSlot;
-    *objectSlot = 0;
+    UIMessage_SetMenuAndType(*aspMessage, arMenu, aeType);
+    Object* object = *aspMessage;
+    *aspMessage = 0;
     SmallArray* array = &MessagesA;
     BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<512> > functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity & 0x7fffffff, 8);

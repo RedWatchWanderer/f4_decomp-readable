@@ -27,11 +27,11 @@ extern uint16_t Workshop_uiCurrentRow;
 
 bool Workshop_GetSelectedItemHasVariants()
 {
-    uint32_t outputValue1;
+    uint32_t uicolumn;
     bool result;
     const uint16_t value41 = Workshop_uiCurrentRow;
-    outputValue1 = 0;
-    const uint64_t callResult241 = Workshop_GetSelectedWorkshopMenuNode(static_cast<uint32_t>(value41), reinterpret_cast<uintptr_t>(&outputValue1));
+    uicolumn = 0;
+    const uint64_t callResult241 = Workshop_GetSelectedWorkshopMenuNode(static_cast<uint32_t>(value41), reinterpret_cast<uintptr_t>(&uicolumn));
     if (!(callResult241 == 0)) {
         const uint64_t value341 = *reinterpret_cast<const uint64_t*>(callResult241 + 0x28);
         if (!(value341 == 0)) {
@@ -67,16 +67,16 @@ void Workshop_SendItemScrappedEvent()
 extern "C" void* BGSNavmeshableObject_GetAsNavmeshableObject(void* self);
 extern "C" void BGSNavmeshableObject_GetEmbeddedNavmesh(void* self, void* arg);
 
-extern "C" void Workshop_GetEmbeddedNavmesh(TESObjectREFR* self, void* arg)
+extern "C" void Workshop_GetEmbeddedNavmesh(TESObjectREFR* apRef, void* arspOUTEmbeddedNavmesh)
 {
-    if (self == nullptr) {
+    if (apRef == nullptr) {
         return;
     }
-    void* p = self->data.pObjectReference;
+    void* p = apRef->data.pObjectReference;
     if (p != nullptr) {
         void* r = BGSNavmeshableObject_GetAsNavmeshableObject(p);
         if (r != nullptr) {
-            BGSNavmeshableObject_GetEmbeddedNavmesh(r, arg);
+            BGSNavmeshableObject_GetEmbeddedNavmesh(r, arspOUTEmbeddedNavmesh);
         }
     }
 }
@@ -513,9 +513,9 @@ void convexVsConvex(hknpCollisionQueryContext* queryContext,
 
 void hknpCompressedMeshShapeUtil_getClosestPointsToConvex(void* apA, void* apB, void* apC, void* apD, void* apE, void* apF, void* apG, bool abH);
 
-void hknpClosestPointFuncs_convexVsCompressedMesh_Workshop(void* apA, void* apB, void* apC, void* apD, void* apE, void* apF, void* apG, bool abH)
+void hknpClosestPointFuncs_convexVsCompressedMesh_Workshop(void* queryContext, void* query, void* queryShapeInfo, void* targetShape, void* targetShapeFilterData, void* targetShapeInfo, void* queryToTarget, bool queryAndTargetSwapped)
 {
-	hknpCompressedMeshShapeUtil_getClosestPointsToConvex(apA, apB, apC, apD, apE, apF, apG, abH);
+	hknpCompressedMeshShapeUtil_getClosestPointsToConvex(queryContext, query, queryShapeInfo, targetShape, targetShapeFilterData, targetShapeInfo, queryToTarget, queryAndTargetSwapped);
 }
 
 // @f4 0x1401f9d60
@@ -523,9 +523,9 @@ void hknpClosestPointFuncs_convexVsCompressedMesh_Workshop(void* apA, void* apB,
 
 void hknpExternMeshShapeUtil_getClosestPointsToConvex(void* apA, void* apB, void* apC, void* apD, void* apE, void* apF, void* apG, bool abH);
 
-void hknpClosestPointFuncs_convexVsExternMesh_Workshop(void* apA, void* apB, void* apC, void* apD, void* apE, void* apF, void* apG, bool abH)
+void hknpClosestPointFuncs_convexVsExternMesh_Workshop(void* queryContext, void* query, void* queryShapeInfo, void* targetShape, void* targetShapeFilterData, void* targetShapeInfo, void* queryToTarget, bool queryAndTargetSwapped)
 {
-	hknpExternMeshShapeUtil_getClosestPointsToConvex(apA, apB, apC, apD, apE, apF, apG, abH);
+	hknpExternMeshShapeUtil_getClosestPointsToConvex(queryContext, query, queryShapeInfo, targetShape, targetShapeFilterData, targetShapeInfo, queryToTarget, queryAndTargetSwapped);
 }
 
 // @f4 0x1401f9d80
@@ -533,9 +533,9 @@ void hknpClosestPointFuncs_convexVsExternMesh_Workshop(void* apA, void* apB, voi
 
 void hknpHeightFieldShape_getClosestPointsImpl(void* apA, void* apB, void* apC, void* apD, void* apE, void* apF, void* apG, bool abH);
 
-void hknpClosestPointFuncs_convexVsHeightField_Workshop(void* apA, void* apB, void* apC, void* apD, void* apE, void* apF, void* apG, bool abH)
+void hknpClosestPointFuncs_convexVsHeightField_Workshop(void* queryContext, void* query, void* queryShapeInfo, void* targetShape, void* targetShapeFilterData, void* targetShapeInfo, void* queryToTarget, bool queryAndTargetSwapped)
 {
-	hknpHeightFieldShape_getClosestPointsImpl(apA, apB, apC, apD, apE, apF, apG, abH);
+	hknpHeightFieldShape_getClosestPointsImpl(queryContext, query, queryShapeInfo, targetShape, targetShapeFilterData, targetShapeInfo, queryToTarget, queryAndTargetSwapped);
 }
 
 // @f4 0x1401f9da0
@@ -543,9 +543,9 @@ void hknpClosestPointFuncs_convexVsHeightField_Workshop(void* apA, void* apB, vo
 
 void hknpStaticCompoundShape_getClosestPointsImpl(void* apA, void* apB, void* apC, void* apD, void* apE, void* apF, void* apG, bool abH);
 
-void hknpClosestPointFuncs_convexVsStaticCompound_Workshop(void* apA, void* apB, void* apC, void* apD, void* apE, void* apF, void* apG, bool abH)
+void hknpClosestPointFuncs_convexVsStaticCompound_Workshop(void* queryContext, void* query, void* queryShapeInfo, void* targetShape, void* targetShapeFilterData, void* targetShapeInfo, void* queryToTarget, bool queryAndTargetSwapped)
 {
-	hknpStaticCompoundShape_getClosestPointsImpl(apA, apB, apC, apD, apE, apF, apG, abH);
+	hknpStaticCompoundShape_getClosestPointsImpl(queryContext, query, queryShapeInfo, targetShape, targetShapeFilterData, targetShapeInfo, queryToTarget, queryAndTargetSwapped);
 }
 
 // @f4 0x1401f9dc0
@@ -553,9 +553,9 @@ void hknpClosestPointFuncs_convexVsStaticCompound_Workshop(void* apA, void* apB,
 
 void hknpDynamicCompoundShape_getClosestPointsImpl(void* apA, void* apB, void* apC, void* apD, void* apE, void* apF, void* apG, bool abH);
 
-void hknpClosestPointFuncs_convexVsDynamicCompound_Workshop(void* apA, void* apB, void* apC, void* apD, void* apE, void* apF, void* apG, bool abH)
+void hknpClosestPointFuncs_convexVsDynamicCompound_Workshop(void* queryContext, void* query, void* queryShapeInfo, void* targetShape, void* targetShapeFilterData, void* targetShapeInfo, void* queryToTarget, bool queryAndTargetSwapped)
 {
-	hknpDynamicCompoundShape_getClosestPointsImpl(apA, apB, apC, apD, apE, apF, apG, abH);
+	hknpDynamicCompoundShape_getClosestPointsImpl(queryContext, query, queryShapeInfo, targetShape, targetShapeFilterData, targetShapeInfo, queryToTarget, queryAndTargetSwapped);
 }
 
 // @f4 0x1401f9de0
@@ -563,9 +563,9 @@ void hknpClosestPointFuncs_convexVsDynamicCompound_Workshop(void* apA, void* apB
 
 void hknpCompressedMeshShapeUtil_getClosestPointsToCompressedMesh(void* apA, void* apB, void* apC, void* apD, void* apE, void* apF, void* apG, bool abH);
 
-void hknpClosestPointFuncs_compressedMeshVsCompressedMesh_Workshop(void* apA, void* apB, void* apC, void* apD, void* apE, void* apF, void* apG, bool abH)
+void hknpClosestPointFuncs_compressedMeshVsCompressedMesh_Workshop(void* queryContext, void* query, void* queryShapeInfo, void* targetShape, void* targetShapeFilterData, void* targetShapeInfo, void* queryToTarget, bool queryAndTargetSwapped)
 {
-	hknpCompressedMeshShapeUtil_getClosestPointsToCompressedMesh(apA, apB, apC, apD, apE, apF, apG, abH);
+	hknpCompressedMeshShapeUtil_getClosestPointsToCompressedMesh(queryContext, query, queryShapeInfo, targetShape, targetShapeFilterData, targetShapeInfo, queryToTarget, queryAndTargetSwapped);
 }
 
 // @f4 0x1401f9e00
@@ -573,9 +573,9 @@ void hknpClosestPointFuncs_compressedMeshVsCompressedMesh_Workshop(void* apA, vo
 
 void hknpCompressedMeshShapeUtil_getClosestPointsToHeightfield(void* apA, void* apB, void* apC, void* apD, void* apE, void* apF, void* apG, bool abH);
 
-void hknpClosestPointFuncs_heightFieldVsCompressedMesh_Workshop(void* apA, void* apB, void* apC, void* apD, void* apE, void* apF, void* apG, bool abH)
+void hknpClosestPointFuncs_heightFieldVsCompressedMesh_Workshop(void* queryContext, void* query, void* queryShapeInfo, void* targetShape, void* targetShapeFilterData, void* targetShapeInfo, void* queryToTarget, bool queryAndTargetSwapped)
 {
-	hknpCompressedMeshShapeUtil_getClosestPointsToHeightfield(apA, apB, apC, apD, apE, apF, apG, abH);
+	hknpCompressedMeshShapeUtil_getClosestPointsToHeightfield(queryContext, query, queryShapeInfo, targetShape, targetShapeFilterData, targetShapeInfo, queryToTarget, queryAndTargetSwapped);
 }
 
 // @f4 0x1401f9e20
@@ -583,9 +583,9 @@ void hknpClosestPointFuncs_heightFieldVsCompressedMesh_Workshop(void* apA, void*
 
 void hknpHeightFieldShape_getClosestPointsToHeightfieldImpl(void* apA, void* apB, void* apC, void* apD, void* apE, void* apF, void* apG, bool abH);
 
-void hknpClosestPointFuncs_heightFieldVsHeightfield_Workshop(void* apA, void* apB, void* apC, void* apD, void* apE, void* apF, void* apG, bool abH)
+void hknpClosestPointFuncs_heightFieldVsHeightfield_Workshop(void* queryContext, void* query, void* queryShapeInfo, void* targetShape, void* targetShapeFilterData, void* targetShapeInfo, void* queryToTarget, bool queryAndTargetSwapped)
 {
-	hknpHeightFieldShape_getClosestPointsToHeightfieldImpl(apA, apB, apC, apD, apE, apF, apG, abH);
+	hknpHeightFieldShape_getClosestPointsToHeightfieldImpl(queryContext, query, queryShapeInfo, targetShape, targetShapeFilterData, targetShapeInfo, queryToTarget, queryAndTargetSwapped);
 }
 
 // @f4 0x1401f9e40
@@ -648,32 +648,32 @@ void hknpTriangleShape_setVertices(ChildShape* child, ChildData* data, ChildData
 void hknpCollisionQueryDispatcherBase_getClosestPoints(void* dispatcher, Walker* walker, Query* query, Context* context,
                    const Filter* filter, void* arg5, void* arg6, void* arg7, bool arg8, void* arg9);
 
-void hknpClosestPointFuncs_externMeshVsShape_Workshop(Walker* walker, const Query* query, const Context* context,
-                   const Filter* filter, void* targetShapeFilterData, void* targetShapeInfo, void* queryToTarget, bool queryAndTargetSwapped, hknpCollisionQueryCollector* collector)
+void hknpClosestPointFuncs_externMeshVsShape_Workshop(Walker* queryContext, const Query* query, const Context* queryShapeInfo,
+                   const Filter* targetShape, void* targetShapeFilterData, void* targetShapeInfo, void* queryToTarget, bool queryAndTargetSwapped, hknpCollisionQueryCollector* collector)
 {
     Shape* shape = (Shape*)query->shape;
     ChildCollection* children = shape->children;
     for (int i = 0; i < children->GetCount(); ++i)
     {
-        ChildData data;
-        children->GetChild(i, &data);
-        ChildShape* child = walker->childShape;
+        ChildData triangleVertices;
+        children->GetChild(i, &triangleVertices);
+        ChildShape* child = queryContext->childShape;
         ChildBounds bounds;
-        hknpTriangleShape_setVertices(child, &data, &bounds.lower, &bounds.upper);
-        child->filterInfo = filter->filterInfo;
+        hknpTriangleShape_setVertices(child, &triangleVertices, &bounds.lower, &bounds.upper);
+        child->filterInfo = targetShape->filterInfo;
 
-        Context childContext(*context);
-        childContext.path.Append(i, shape->keyBits);
+        Context triangleShapeInfo(*queryShapeInfo);
+        triangleShapeInfo.path.Append(i, shape->keyBits);
 
         Query childQuery = *query;
         childQuery.shape = child;
 
-        if (walker->listener)
+        if (queryContext->listener)
         {
             unsigned short childKey = children->GetChildKey(i);
-            walker->listener->OnChild(childKey, 4, context->unk00, context->unk08, shape, childContext.path.key, child,
+            queryContext->listener->OnChild(childKey, 4, queryShapeInfo->unk00, queryShapeInfo->unk08, shape, triangleShapeInfo.path.key, child,
                                       &childQuery.unk08);
         }
-        hknpCollisionQueryDispatcherBase_getClosestPoints(walker->dispatcher, walker, &childQuery, &childContext, filter, targetShapeFilterData, targetShapeInfo, queryToTarget, queryAndTargetSwapped, collector);
+        hknpCollisionQueryDispatcherBase_getClosestPoints(queryContext->dispatcher, queryContext, &childQuery, &triangleShapeInfo, targetShape, targetShapeFilterData, targetShapeInfo, queryToTarget, queryAndTargetSwapped, collector);
     }
 }

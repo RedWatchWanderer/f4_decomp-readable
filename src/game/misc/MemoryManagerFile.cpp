@@ -274,11 +274,11 @@ struct MemoryManagerFileFactory {
 };
 
 // Opens the file in the factory's own storage when it is not in use yet; false when it is.
-bool MemoryManagerFileFactory::OpenSingletonFile(const char* path, MemoryManagerFile** file) throw()
+bool MemoryManagerFileFactory::OpenSingletonFile(const char* apFileName, MemoryManagerFile** apResult) throw()
 {
     bool claimed = inUse.TryClaim();
     if (claimed) {
-        *file = new (storage) MemoryManagerFile(path);
+        *apResult = new (storage) MemoryManagerFile(apFileName);
     }
     return claimed;
 }

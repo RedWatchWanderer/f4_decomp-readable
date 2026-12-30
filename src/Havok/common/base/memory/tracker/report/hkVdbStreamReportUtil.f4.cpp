@@ -152,10 +152,10 @@ struct LocationContext
 // src: PC_PDB_2019 0x141a9cfa0
 void hkVdbStreamReportUtil::generateReport( const hkTrackerScanSnapshot* scanSnapshot, hkOstream& stream )
 {
-	hkPointerMap<const hkTrackerTypeTreeNode*, int> typeMap;
-	hkPointerMap<hkUlong, int> locationMap;
-	ParentMap parentMap;
-	hkPointerMap<int, int> callStackMap;
+	hkPointerMap<const hkTrackerTypeTreeNode*, int> seenTypes;
+	hkPointerMap<hkUlong, int> seenAddresses;
+	ParentMap seenLocations;
+	hkPointerMap<int, int> seenCallstacks;
 	hkStackTracer tracer;
 
 	const hkMemorySnapshot& rawSnapshot = scanSnapshot->getRawSnapshot();
@@ -210,7 +210,7 @@ void hkVdbStreamReportUtil::generateReport( const hkTrackerScanSnapshot* scanSna
 	{
 		const hkMemorySnapshot::Allocation& alloc = rawSnapshot.m_allocations[i];
 
-		if ( alloc.m_traceId != -1 && callStackMap.getWithDefault( alloc.m_traceId, 0 ) == 0 )
+		if ( alloc.m_traceId != -1 && seenCallstacks.getWithDefault( alloc.m_traceId, 0 ) == 0 )
 		{
 			hkArray<hkUlong> callStack;
 			const int size = callTree.getCallStackSize( alloc.m_traceId );
@@ -225,11 +225,11 @@ void hkVdbStreamReportUtil::generateReport( const hkTrackerScanSnapshot* scanSna
 				{
 					stream << ',';
 				}
-				locationMap.insert( callStack[j], 0 );
+				seenAddresses.insert( callStack[j], 0 );
 			}
 			stream << "] )\n";
 
-			callStackMap.insert( alloc.m_traceId, 1 );
+			seenCallstacks.insert( alloc.m_traceId, 1 );
 		}
 
 		stream.printf( "Allocation( addr=0x%p, size=%i, provId=%i, status=%i", alloc.m_start, alloc.m_size, alloc.m_sourceId, int(alloc.m_status) );
@@ -246,13 +246,13 @@ void hkVdbStreamReportUtil::generateReport( const hkTrackerScanSnapshot* scanSna
 		const hkTrackerTypeTreeNode* type = block->m_type;
 
 		int typeId;
-		if ( typeMap.get( type, &typeId ) != HK_SUCCESS )
+		if ( seenTypes.get( type, &typeId ) != HK_SUCCESS )
 		{
-			typeId = typeMap.getSize();
+			typeId = seenTypes.getSize();
 			stream << "Type( id=" << typeId << ", name='";
 			hkTrackerTypeTreeNode::dumpType( block->m_type, stream );
 			stream << "' )\n";
-			typeMap.insert( type, typeId );
+			seenTypes.insert( type, typeId );
 		}
 
 		stream << "Block( id=" << i << ", typeId=" << typeId << ", addr=0x" << (const void*)block->m_start << ", size=" << hkUint32( block->m_size ) << " )\n";
@@ -260,10 +260,10 @@ void hkVdbStreamReportUtil::generateReport( const hkTrackerScanSnapshot* scanSna
 
 	{
 		hkArray<hkUlong> locations;
-		locations.reserve( locationMap.getSize() );
-		for ( hkPointerMap<hkUlong, int>::Iterator it = locationMap.getIterator(); locationMap.isValid( it ); it = locationMap.getNext( it ) )
+		locations.reserve( seenAddresses.getSize() );
+		for ( hkPointerMap<hkUlong, int>::Iterator it = seenAddresses.getIterator(); seenAddresses.isValid( it ); it = seenAddresses.getNext( it ) )
 		{
-			locations.pushBack( locationMap.getKey( it ) );
+			locations.pushBack( seenAddresses.getKey( it ) );
 		}
 
 		if ( locations.getSize() )

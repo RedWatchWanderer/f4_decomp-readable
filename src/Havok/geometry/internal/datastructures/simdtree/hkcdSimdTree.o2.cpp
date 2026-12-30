@@ -1449,16 +1449,16 @@ template <>
 void hkcdSimdTreeUtils::Build::RefitT<hkcdSimdTreeUtils::Build::GetLeafAabbFromAabbs16>::refitNode(
 	const hkVector4f* points,
 	int log2ClusterSize,
-	const hkcdSimdTree::Node* base,
+	const hkcdSimdTree::Node* nodes,
 	hkcdSimdTree::Node* __restrict node) const
 {
 	if (log2ClusterSize != 0)
 	{
-		_refitNode(GetClusterAabb<hkcdSimdTreeUtils::Build::GetLeafAabbFromAabbs16>(m_getLeafAabb, points, log2ClusterSize), base, node);
+		_refitNode(GetClusterAabb<hkcdSimdTreeUtils::Build::GetLeafAabbFromAabbs16>(m_getLeafAabb, points, log2ClusterSize), nodes, node);
 	}
 	else
 	{
-		_refitNode(m_getLeafAabb, base, node);
+		_refitNode(m_getLeafAabb, nodes, node);
 	}
 }
 }   // namespace ns_hkcdSimdTreeUtils_Build_RefitT_refitNode_GetLeafAabbFromAabbs16
@@ -1701,16 +1701,16 @@ template <>
 void hkcdSimdTreeUtils::Build::RefitT<hkcdSimdTreeUtils::Build::GetLeafAabbFromAabbs>::refitNode(
 	const hkVector4f* points,
 	int log2ClusterSize,
-	const hkcdSimdTree::Node* base,
+	const hkcdSimdTree::Node* nodes,
 	hkcdSimdTree::Node* __restrict node) const
 {
 	if (log2ClusterSize != 0)
 	{
-		_refitNode(GetClusterAabb<hkcdSimdTreeUtils::Build::GetLeafAabbFromAabbs>(m_getLeafAabb, points, log2ClusterSize), base, node);
+		_refitNode(GetClusterAabb<hkcdSimdTreeUtils::Build::GetLeafAabbFromAabbs>(m_getLeafAabb, points, log2ClusterSize), nodes, node);
 	}
 	else
 	{
-		_refitNode(m_getLeafAabb, base, node);
+		_refitNode(m_getLeafAabb, nodes, node);
 	}
 }
 }   // namespace ns_hkcdSimdTreeUtils_Build_RefitT_refitNode_GetLeafAabbFromAabbs
@@ -1952,16 +1952,16 @@ template <>
 void hkcdSimdTreeUtils::Build::RefitT<hkcdSimdTreeUtils::Build::GetLeafAabbFromICustomRefit>::refitNode(
 	const hkVector4f* points,
 	int log2ClusterSize,
-	const hkcdSimdTree::Node* base,
+	const hkcdSimdTree::Node* nodes,
 	hkcdSimdTree::Node* __restrict node) const
 {
 	if (log2ClusterSize != 0)
 	{
-		_refitNode(GetClusterAabb<hkcdSimdTreeUtils::Build::GetLeafAabbFromICustomRefit>(m_getLeafAabb, points, log2ClusterSize), base, node);
+		_refitNode(GetClusterAabb<hkcdSimdTreeUtils::Build::GetLeafAabbFromICustomRefit>(m_getLeafAabb, points, log2ClusterSize), nodes, node);
 	}
 	else
 	{
-		_refitNode(m_getLeafAabb, base, node);
+		_refitNode(m_getLeafAabb, nodes, node);
 	}
 }
 }   // namespace ns_hkcdSimdTreeUtils_Build_RefitT_refitNode_GetLeafAabbFromICustomRefit
@@ -2203,16 +2203,16 @@ template <>
 void hkcdSimdTreeUtils::Build::RefitT<hkcdSimdTreeUtils::Build::GetLeafAabbFromSpheres>::refitNode(
 	const hkVector4f* points,
 	int log2ClusterSize,
-	const hkcdSimdTree::Node* base,
+	const hkcdSimdTree::Node* nodes,
 	hkcdSimdTree::Node* __restrict node) const
 {
 	if (log2ClusterSize != 0)
 	{
-		_refitNode(GetClusterAabb<hkcdSimdTreeUtils::Build::GetLeafAabbFromSpheres>(m_getLeafAabb, points, log2ClusterSize), base, node);
+		_refitNode(GetClusterAabb<hkcdSimdTreeUtils::Build::GetLeafAabbFromSpheres>(m_getLeafAabb, points, log2ClusterSize), nodes, node);
 	}
 	else
 	{
-		_refitNode(m_getLeafAabb, base, node);
+		_refitNode(m_getLeafAabb, nodes, node);
 	}
 }
 }   // namespace ns_hkcdSimdTreeUtils_Build_RefitT_refitNode_GetLeafAabbFromSpheres

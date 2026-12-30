@@ -663,15 +663,15 @@ struct KeyQueue
 };
 
 
-void KeyQueue::Put(short apArg2, unsigned char apArg3, unsigned long apArg4, int apArg5, unsigned char apArg6)
+void KeyQueue::Put(short code, unsigned char ascii, unsigned long wcharCode, int event, unsigned char specialKeysState)
 {
     if (m648 < 0x64)
     {
-        (*(unsigned short*)((uint8_t*)this + (((unsigned __int64)(unsigned int)m640) + ((unsigned __int64)(unsigned int)m640)) * 8 + 0x4)) = apArg2;
-        (*(unsigned char*)((uint8_t*)this + (((unsigned __int64)(unsigned int)m640) + ((unsigned __int64)(unsigned int)m640)) * 8 + 0xc)) = apArg3;
-        (*(int*)((uint8_t*)this + (((unsigned __int64)(unsigned int)m640) + ((unsigned __int64)(unsigned int)m640)) * 8)) = apArg4;
-        (*(int*)((uint8_t*)this + (((unsigned __int64)(unsigned int)m640) + ((unsigned __int64)(unsigned int)m640)) * 8 + 0x8)) = apArg5;
-        (*(unsigned char*)((uint8_t*)this + (((unsigned __int64)(unsigned int)m640) + ((unsigned __int64)(unsigned int)m640)) * 8 + 0xd)) = apArg6;
+        (*(unsigned short*)((uint8_t*)this + (((unsigned __int64)(unsigned int)m640) + ((unsigned __int64)(unsigned int)m640)) * 8 + 0x4)) = code;
+        (*(unsigned char*)((uint8_t*)this + (((unsigned __int64)(unsigned int)m640) + ((unsigned __int64)(unsigned int)m640)) * 8 + 0xc)) = ascii;
+        (*(int*)((uint8_t*)this + (((unsigned __int64)(unsigned int)m640) + ((unsigned __int64)(unsigned int)m640)) * 8)) = wcharCode;
+        (*(int*)((uint8_t*)this + (((unsigned __int64)(unsigned int)m640) + ((unsigned __int64)(unsigned int)m640)) * 8 + 0x8)) = event;
+        (*(unsigned char*)((uint8_t*)this + (((unsigned __int64)(unsigned int)m640) + ((unsigned __int64)(unsigned int)m640)) * 8 + 0xd)) = specialKeysState;
         ++m640;
         int value2 = (m640 >= 0x64 ? 0 : m640);
         ++m648;
@@ -834,14 +834,14 @@ private:
 
 }}
 
-void Scaleform::GFx::KeyboardState::SetKeyDown(int key, unsigned char character, Scaleform::KeyModifiers modifiers, bool down)
+void Scaleform::GFx::KeyboardState::SetKeyDown(int code, unsigned char ascii, Scaleform::KeyModifiers mods, bool putInQueue)
 {
-    if ((unsigned int)key > 0xe4)
+    if ((unsigned int)code > 0xe4)
         return;
-    int byteIndex = key >> 3;
-    keyDown[byteIndex] |= (uint8_t)(1 << (key - (byteIndex << 3)));
-    if (down)
-        queue.Put((short)key, character, 0, Scaleform::GFx::Event::EventType_KeyDown, modifiers);
+    int byteIndex = code >> 3;
+    keyDown[byteIndex] |= (uint8_t)(1 << (code - (byteIndex << 3)));
+    if (putInQueue)
+        queue.Put((short)code, ascii, 0, Scaleform::GFx::Event::EventType_KeyDown, mods);
 }
 }   // namespace ns_Scaleform_GFx_KeyboardState_SetKeyDown
 
@@ -856,18 +856,18 @@ struct KeyboardState
     void SetKeyToggled(int type, bool value);
 };
 
-void KeyboardState::SetKeyToggled(int type, bool value)
+void KeyboardState::SetKeyToggled(int code, bool toggle)
 {
-    switch (type)
+    switch (code)
     {
     case 0x14:
-        field683 = value;
+        field683 = toggle;
         break;
     case 0x90:
-        field682 = value;
+        field682 = toggle;
         break;
     case 0x91:
-        field684 = value;
+        field684 = toggle;
         break;
     }
 }
@@ -914,15 +914,15 @@ namespace Scaleform
     }
 }
 
-void Scaleform::GFx::KeyboardState::SetKeyUp(int key, unsigned char charCode, Scaleform::KeyModifiers modifiers, bool queueEvent)
+void Scaleform::GFx::KeyboardState::SetKeyUp(int code, unsigned char ascii, Scaleform::KeyModifiers mods, bool putInQueue)
 {
-    if ((unsigned int)key <= 0xe4)
+    if ((unsigned int)code <= 0xe4)
     {
-        int byteIndex = key >> 3;
-        unsigned char bitMask = (unsigned char)~(1 << (key - byteIndex * 8));
+        int byteIndex = code >> 3;
+        unsigned char bitMask = (unsigned char)~(1 << (code - byteIndex * 8));
         keyDown[byteIndex] &= bitMask;
-        if (queueEvent)
-            keyStateDown.Put((short)key, charCode, 0, Event::EventType_KeyUp, modifiers);
+        if (putInQueue)
+            keyStateDown.Put((short)code, ascii, 0, Event::EventType_KeyUp, mods);
     }
 }
 }   // namespace ns_Scaleform_GFx_KeyboardState_SetKeyUp
@@ -1021,7 +1021,7 @@ public:
     ListenerNode* listener;
 };
 
-void KeyboardState::UpdateListeners(const EventId& event)
+void KeyboardState::UpdateListeners(const EventId& evt)
 {
     ListenerNode* node = listener;
     if (node != NULL)

@@ -24,12 +24,12 @@ struct Object
 
 extern unsigned char hclCapsuleShape_vftable[];
 
-void finishLoadedObjecthclCapsuleShape(Object* apArg1)
+void finishLoadedObjecthclCapsuleShape(Object* p)
 {
-    if (apArg1 != 0)
+    if (p != 0)
     {
-        apArg1->m10 = 2;
-        apArg1->m0 = hclCapsuleShape_vftable;
+        p->m10 = 2;
+        p->m0 = hclCapsuleShape_vftable;
     }
 }
 }   // namespace ns_finishLoadedObjecthclCapsuleShape
@@ -45,9 +45,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthclCapsuleShape(Object* apArg1)
+void cleanupLoadedObjecthclCapsuleShape(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthclCapsuleShape
 
@@ -171,10 +171,10 @@ public:
     void hclShape_operator_delete(uint64_t a2);
 };
 
-void Cls::hclShape_operator_delete(uint64_t a2)
+void Cls::hclShape_operator_delete(uint64_t nbytes)
 {
     uint16_t w = f0a;
-    uint64_t idx = a2;
+    uint64_t idx = nbytes;
     if (w != 0xffff) {
         idx = w;
     }

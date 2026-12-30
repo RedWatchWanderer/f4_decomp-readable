@@ -48,11 +48,11 @@ void hkCompressedMassProperties::unpack(hkMassProperties& props) const // src: P
 	hkRotationf r;
 	r.set(q);
 
-	hkRotationf scaled;
-	scaled.getColumn<0>().setMul(inertia.getComponent<0>(), r.getColumn<0>());
-	scaled.getColumn<1>().setMul(inertia.getComponent<1>(), r.getColumn<1>());
-	scaled.getColumn<2>().setMul(inertia.getComponent<2>(), r.getColumn<2>());
-	props.m_inertiaTensor.setMulInverse(scaled, r);
+	hkRotationf r2;
+	r2.getColumn<0>().setMul(inertia.getComponent<0>(), r.getColumn<0>());
+	r2.getColumn<1>().setMul(inertia.getComponent<1>(), r.getColumn<1>());
+	r2.getColumn<2>().setMul(inertia.getComponent<2>(), r.getColumn<2>());
+	props.m_inertiaTensor.setMulInverse(r2, r);
 
 	props.m_volume = m_volume;
 	m_centerOfMass.unpack(props.m_centerOfMass);

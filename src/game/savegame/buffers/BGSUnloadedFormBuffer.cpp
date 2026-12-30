@@ -95,7 +95,7 @@ void BGSSaveLoadBuffer_AllocateBuffer(BGSSaveLoadBuffer* buffer, uint32_t size);
 void SaveGameSizeToBuffer(uint8_t* dest, uint32_t size, uint32_t sizeType);
 
 // src: PC_PDB_2019 0x140d0aa30
-void BGSUnloadedFormBuffer::Load(Object* file)
+void BGSUnloadedFormBuffer::Load(Object* apFile)
 {
     Header header;
     header.unk00 = 0;
@@ -104,13 +104,13 @@ void BGSUnloadedFormBuffer::Load(Object* file)
     *(uint32_t*)&header.unk03 = 0;
     *(uint16_t*)&header.unk07 = 0;
 
-    BGSSaveLoadFile_Read(file, &header, 9);
+    BGSSaveLoadFile_Read(apFile, &header, 9);
     uint32_t sizeType = header.unk07[0] >> 6;
 
     uint32_t uidataSize = 0;
     uint32_t uiuncompressedSize = 0;
-    uint32_t width = LoadGameSizeFromFile(file, uidataSize, sizeType);
-    LoadGameSizeFromFile(file, uiuncompressedSize, sizeType);
+    uint32_t width = LoadGameSizeFromFile(apFile, uidataSize, sizeType);
+    LoadGameSizeFromFile(apFile, uiuncompressedSize, sizeType);
 
     BGSSaveLoadBuffer_AllocateBuffer(&Buffer, uidataSize + 2 + width * 2);
 
@@ -123,7 +123,7 @@ void BGSUnloadedFormBuffer::Load(Object* file)
     SaveGameSizeToBuffer(cursor, uiuncompressedSize, sizeType);
 
     if (uidataSize)
-        BGSSaveLoadFile_Read(file, cursor + width, uidataSize);
+        BGSSaveLoadFile_Read(apFile, cursor + width, uidataSize);
 }
 }   // namespace ns_BGSUnloadedFormBuffer_Load
 

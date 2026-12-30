@@ -613,31 +613,31 @@ struct RemoveInvalidFunctor {
 
 // Removes invalid object mods whose attach parents are no longer satisfied.
 // src: PC_PDB_2019 0x14003c640
-unsigned int BGSObjectInstanceExtra::RemoveInvalidMods(const BGSAttachParentArray* apBaseParents)
+unsigned int BGSObjectInstanceExtra::RemoveInvalidMods(const BGSAttachParentArray* apBaseObjectParentA)
 {
-    unsigned int removedCount = 0;
-    bool removedAny = true;
+    unsigned int removed = 0;
+    bool bcheckagain = true;
     VisitModFunctor visitModFunctor;
     const VisitModWrapper visitModWrapper = { visitModFunctor };
 
-    while (removedAny) {
-        removedAny = false;
-        BSScrapArray<BGSKeyword*> keywords;
-        AttachParentMap parentMap;
-        const BGSAttachParentArray* currentParent = 0;
+    while (bcheckagain) {
+        bcheckagain = false;
+        BSScrapArray<BGSKeyword*> parentA;
+        AttachParentMap ownermap;
+        const BGSAttachParentArray* pcurrarray = 0;
 
-        CollectParentsFunctor collectFunctor = { keywords, currentParent, parentMap };
-        if (apBaseParents) {
-            currentParent = apBaseParents;
-            BGSTypedKeywordValueArray_2_ForEachKeyword_lambda_c646a596(&apBaseParents->attachPoints, &collectFunctor);
-            currentParent = 0;
+        CollectParentsFunctor collectparentsfunc = { parentA, pcurrarray, ownermap };
+        if (apBaseObjectParentA) {
+            pcurrarray = apBaseObjectParentA;
+            BGSTypedKeywordValueArray_2_ForEachKeyword_lambda_c646a596(&apBaseObjectParentA->attachPoints, &collectparentsfunc);
+            pcurrarray = 0;
         }
 
-        visitModFunctor.currentParent = &currentParent;
-        visitModFunctor.collectFunctor = &collectFunctor;
+        visitModFunctor.currentParent = &pcurrarray;
+        visitModFunctor.collectFunctor = &collectparentsfunc;
         BGSObjectInstanceExtra_ForEachModIndexData_lambda_2ce7cdb6(this, &visitModWrapper);
 
-        RemoveInvalidFunctor removeFunctor = { keywords, this, removedCount, removedAny, parentMap };
+        RemoveInvalidFunctor removeFunctor = { parentA, this, removed, bcheckagain, ownermap };
         if (values) {
             const ModIndexData* items;
             uint32_t count;
@@ -650,7 +650,7 @@ unsigned int BGSObjectInstanceExtra::RemoveInvalidMods(const BGSAttachParentArra
         }
     }
 
-    return removedCount;
+    return removed;
 }
 }   // namespace ns_BGSObjectInstanceExtra_RemoveInvalidMods
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -1007,10 +1007,10 @@ private:
 };
 
 // src: reasoned name; obtains the extra-data entry of the requested type under a read lock.
-BSExtraData* ExtraDataList::GetByType(uint8_t type)
+BSExtraData* ExtraDataList::GetByType(uint8_t acType)
 {
     ExtraDataReadGuard guard(&lock);
-    return BaseExtraList_GetExtraData(&list, type);
+    return BaseExtraList_GetExtraData(&list, acType);
 }
 }   // namespace ns_ExtraDataList_GetExtraData
 

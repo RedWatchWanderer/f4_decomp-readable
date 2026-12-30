@@ -95,9 +95,9 @@ public:
 
 void Scaleform_GFx_AS3_InstanceTraits_fl_external_ExtensionContext_MakeObject(void* self,
                    Scaleform::GFx::AS3::Value* result,
-                   Scaleform::GFx::AS3::InstanceTraits::Traits* traits)
+                   Scaleform::GFx::AS3::InstanceTraits::Traits* t)
 {
     Scaleform::GFx::AS3::InstanceTraits::fl_external::ExtensionContext* context =
-        new (traits->Alloc()) Scaleform::GFx::AS3::InstanceTraits::fl_external::ExtensionContext(*traits);
+        new (t->Alloc()) Scaleform::GFx::AS3::InstanceTraits::fl_external::ExtensionContext(*t);
     result->Pick((Scaleform::GFx::AS3::Object*)context);
 }

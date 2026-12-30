@@ -266,20 +266,20 @@ extern uint64_t reticuleController_uiNextUpdate;
 extern "C" __declspec(dllimport) unsigned __int64 __stdcall GetTickCount64();
 
 // src: PC_PDB_2019 0x140c52c60
-void ActorMagicCaster::Update(float deltaTime) {
+void ActorMagicCaster::Update(float afDelta) {
     CheckAttachCastingArt();
     MagicItem* spell = currentSpell;
     if (spell && actor) {
         bool isPlayer = actor == TESObjectREFR_pPlayerRefr;
         if (spell->GetCastingType() == MagicSystem::kConcentration && state == kCasting) {
             if (spell->GetDelivery() == MagicSystem::kAimed) {
-                if (!(projectileTimer - deltaTime > 0.0f) && isPlayer) {
+                if (!(projectileTimer - afDelta > 0.0f) && isPlayer) {
                     BSTSingletonSDMBase_pinstanceS_VATS->ProcessSpell(*this);
                 }
             } else {
                 MagicItem::SkillUsageData use = { 0, 0, 0.0f, false };
                 if (spell->GetSkillUsageData(use) && !use.customSkillUse) {
-                    use.magnitude *= deltaTime;
+                    use.magnitude *= afDelta;
                     actor->UseSkill(use.skill, use.magnitude, 0);
                 }
             }
@@ -290,14 +290,14 @@ void ActorMagicCaster::Update(float deltaTime) {
             const bool usesResourceWhileCasting = MagicUtilities::UsesResourceWhileCasting(spell, castingSource);
             float drain = 0.0f;
             if (usesResourceWhileCasting && state == kCasting) {
-                drain = GetCurrentSpellCost() * deltaTime;
+                drain = GetCurrentSpellCost() * afDelta;
                 const float available = actor->actorValues.GetActorValue(*resource);
                 if (drain >= available) {
                     drain = available;
                 }
             } else if (MagicUtilities::UsesResourceWhileCharging(spell, castingSource) && state == kCharging) {
                 const float cost = GetCurrentSpellCost();
-                drain = cost * deltaTime;
+                drain = cost * afDelta;
                 if (!usesResourceWhileCasting) {
                     drain /= spell->GetChargeTime();
                 }
@@ -323,25 +323,25 @@ void ActorMagicCaster::Update(float deltaTime) {
             if (reticuleController.count && reticuleController.data()[0] == source &&
                 GetTickCount64() >= reticuleController_uiNextUpdate) {
                 reticuleController_uiNextUpdate = GetTickCount64() + 200;
-                bhkPickData pick;
-                NiPoint3 position;
-                TESObjectCELL* cell;
-                FindPickTarget(position, &cell, pick);
-                MagicItemDataCollector collector(*spell);
-                collector.GatherPlacementEffects(*spell);
-                bool canPlace = !pick.invalidPlacement && pick.HasHit();
-                for (uint32_t i = 0; canPlace && i < collector.placementEffects.size; ++i) {
-                    canPlace = TestProjectilePlacement(*collector.placementEffects[i], pick);
+                bhkPickData pickData;
+                NiPoint3 targetLocation;
+                TESObjectCELL* ptargetCell;
+                FindPickTarget(targetLocation, &ptargetCell, pickData);
+                MagicItemDataCollector dc(*spell);
+                dc.GatherPlacementEffects(*spell);
+                bool canPlace = !pickData.invalidPlacement && pickData.HasHit();
+                for (uint32_t i = 0; canPlace && i < dc.placementEffects.size; ++i) {
+                    canPlace = TestProjectilePlacement(*dc.placementEffects[i], pickData);
                 }
             }
         }
     }
 
     if (!castingArt) {
-        BSAnimationUpdateData animationUpdate = { deltaTime, 0, 0, false, false, false, true, true, true };
-        UpdateAnimationGraphManager(animationUpdate);
+        BSAnimationUpdateData updateData = { afDelta, 0, 0, false, false, false, true, true, true };
+        UpdateAnimationGraphManager(updateData);
     }
-    MagicCaster::Update(deltaTime);
+    MagicCaster::Update(afDelta);
 }
 }   // namespace ns_ActorMagicCaster_Update
 

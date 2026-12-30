@@ -406,25 +406,25 @@ struct Cls {
     uint32_t inlineData[1];
 };
 
-extern "C" void bnet_impl_FixedVector_int_16_1_bnet_impl_StdAllocator_int_push_back(Cls* self, uint32_t* value)
+extern "C" void bnet_impl_FixedVector_int_16_1_bnet_impl_StdAllocator_int_push_back(Cls* self, uint32_t* val)
 {
     void* end = self->end;
     if (self->begin == end) {
         uint64_t next = self->count + 1;
         if (next > 0x10) {
             bnet_impl_FixedVector_CopyStaticToDynamic_int_16(self, next);
-            std_vector_int_bnet_impl_StdAllocator_int_push_back_BSBNetAccountManager_2(self, value);
+            std_vector_int_bnet_impl_StdAllocator_int_push_back_BSBNetAccountManager_2(self, val);
             self->count = (reinterpret_cast<uint8_t*>(self->end) - self->begin) >> 2;
             return;
         }
         uint32_t* slot = reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self) + 0x1c + next * 4);
         if (slot != nullptr) {
-            *slot = *value;
+            *slot = *val;
         }
         self->count += 1;
         return;
     }
-    std_vector_int_bnet_impl_StdAllocator_int_push_back_BSBNetAccountManager_2(self, value);
+    std_vector_int_bnet_impl_StdAllocator_int_push_back_BSBNetAccountManager_2(self, val);
     self->count = (reinterpret_cast<uint8_t*>(self->end) - self->begin) >> 2;
 }
 }   // namespace ns_bnet_impl_FixedVector_int_16_1_bnet_impl_StdAllocator_int_push_back
@@ -443,11 +443,11 @@ struct UIntVector {
 void std_vector_int_bnet_impl_StdAllocator_int_Reserve(UIntVector* vector, size_t count);
 
 // src: VC11 <vector> - std::vector<uint32_t>::push_back (handles a value that lives inside the vector).
-void UIntVector::std_vector_int_bnet_impl_StdAllocator_int_push_back_BSBNetAccountManager(const uint32_t& value)
+void UIntVector::std_vector_int_bnet_impl_StdAllocator_int_push_back_BSBNetAccountManager(const uint32_t& _Val)
 {
-    if (&value < last && first <= &value)
+    if (&_Val < last && first <= &_Val)
     {
-        size_t index = &value - first;
+        size_t index = &_Val - first;
         if (last == end)
         {
             std_vector_int_bnet_impl_StdAllocator_int_Reserve(this, 1);
@@ -461,7 +461,7 @@ void UIntVector::std_vector_int_bnet_impl_StdAllocator_int_push_back_BSBNetAccou
         {
             std_vector_int_bnet_impl_StdAllocator_int_Reserve(this, 1);
         }
-        new (last) uint32_t(value);
+        new (last) uint32_t(_Val);
         ++last;
     }
 }
@@ -481,11 +481,11 @@ struct UIntVector {
 void std_vector_int_bnet_impl_StdAllocator_int_Reserve(UIntVector* vector, size_t count);
 
 // src: VC11 <vector> - std::vector<uint32_t>::push_back (handles a value that lives inside the vector).
-void UIntVector::std_vector_int_bnet_impl_StdAllocator_int_push_back_BSBNetAccountManager_2(const uint32_t& value)
+void UIntVector::std_vector_int_bnet_impl_StdAllocator_int_push_back_BSBNetAccountManager_2(const uint32_t& _Val)
 {
-    if (&value < last && first <= &value)
+    if (&_Val < last && first <= &_Val)
     {
-        size_t index = &value - first;
+        size_t index = &_Val - first;
         if (last == end)
         {
             std_vector_int_bnet_impl_StdAllocator_int_Reserve(this, 1);
@@ -499,7 +499,7 @@ void UIntVector::std_vector_int_bnet_impl_StdAllocator_int_push_back_BSBNetAccou
         {
             std_vector_int_bnet_impl_StdAllocator_int_Reserve(this, 1);
         }
-        new (last) uint32_t(value);
+        new (last) uint32_t(_Val);
         ++last;
     }
 }

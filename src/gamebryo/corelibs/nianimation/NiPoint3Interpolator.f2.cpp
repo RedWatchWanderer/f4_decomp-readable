@@ -33,16 +33,16 @@ bool NiKeyBasedInterpolator_IsEqual(NiPoint3Interpolator* interpolator, NiPoint3
 
 // src: modding community (NiObject::IsEqual, slot 31, overridden by NiPoint3Interpolator) and RTTI. Equal when the
 // base is equal, the constant point matches and both hold equal position data or neither holds any.
-bool IsEqual(NiPoint3Interpolator* interpolator, NiPoint3Interpolator* other)
+bool IsEqual(NiPoint3Interpolator* interpolator, NiPoint3Interpolator* pkObject)
 {
-    if (!NiKeyBasedInterpolator_IsEqual(interpolator, other) || interpolator->valueX != other->valueX ||
-        interpolator->valueY != other->valueY || interpolator->valueZ != other->valueZ) {
+    if (!NiKeyBasedInterpolator_IsEqual(interpolator, pkObject) || interpolator->valueX != pkObject->valueX ||
+        interpolator->valueY != pkObject->valueY || interpolator->valueZ != pkObject->valueZ) {
         return false;
     }
-    if ((interpolator->posData && !other->posData) || (!interpolator->posData && other->posData)) {
+    if ((interpolator->posData && !pkObject->posData) || (!interpolator->posData && pkObject->posData)) {
         return false;
     }
-    if (interpolator->posData && !interpolator->posData->IsEqual(other->posData)) {
+    if (interpolator->posData && !interpolator->posData->IsEqual(pkObject->posData)) {
         return false;
     }
     return true;

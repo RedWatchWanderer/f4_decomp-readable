@@ -513,12 +513,12 @@ public:
 
 // Allocates and constructs a LoadingMenu.  src: modding community (Buffout 4 PDB)
 template <>
-IMenu* TMenuFactory<LoadingMenu, &g_pLoadingMenuName>::CreateMenu(UIMessage& message)
+IMenu* TMenuFactory<LoadingMenu, &g_pLoadingMenuName>::CreateMenu(UIMessage& arMessage)
 {
     MemoryContextScope context(66);
     void* memory = Scaleform_Memory_pGlobalHeap->Alloc(0x280);  // sizeof(LoadingMenu)
     if (memory) {
-        return static_cast<LoadingMenu*>(memory)->LoadingMenu_ctor(message);
+        return static_cast<LoadingMenu*>(memory)->LoadingMenu_ctor(arMessage);
     }
     return 0;
 }

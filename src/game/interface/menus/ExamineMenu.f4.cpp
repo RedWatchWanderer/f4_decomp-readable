@@ -604,8 +604,8 @@ void ExamineMenu::AdvanceMovie(float afTimeDelta, unsigned __int64 auiTime)
         ShutdownMenu();
         bQueueHide = false;
         bHiding = true;
-        BSFixedString menuName(GetMenuName());
-        BSTSingletonSDMBase_pinstanceS_UIMessageQueue->AddMessage(menuName, kMessage_Hide);
+        BSFixedString cmenuName(GetMenuName());
+        BSTSingletonSDMBase_pinstanceS_UIMessageQueue->AddMessage(cmenuName, kMessage_Hide);
     }
     bool justOpened = ExamineConfirmMenu_ConfirmDebounce;
     ExamineConfirmMenu_ConfirmDebounce = false;
@@ -1830,12 +1830,12 @@ void ExamineMenu::Call(const Scaleform::GFx::FunctionHandler::Params& arParams)
                 if (arParams.ArgCount > 0 && arParams.pArgs[0].IsString() && (pNewName = arParams.pArgs[0].GetString()) != 0 && *pNewName)
                 {
                     const size_t uiLength = strlen(arParams.pArgs[0].GetString());
-                    MemoryManager::AutoScrapBuffer cleanedNameBuf(uiLength + 1, 8);
-                    char* pSource = static_cast<char*>(cleanedNameBuf.pPtr);
-                    strcpy_s(pSource, uiLength + 1, arParams.pArgs[0].GetString());
                     MemoryManager::AutoScrapBuffer nameBuf(uiLength + 1, 8);
+                    char* pSource = static_cast<char*>(nameBuf.pPtr);
+                    strcpy_s(pSource, uiLength + 1, arParams.pArgs[0].GetString());
+                    MemoryManager::AutoScrapBuffer cleanedNameBuf(uiLength + 1, 8);
                     // Q14: the cleaned text is written back into the first buffer, as the game does
-                    char* pDest = static_cast<char*>(cleanedNameBuf.pPtr);
+                    char* pDest = static_cast<char*>(nameBuf.pPtr);
                      bool bInTag = false;
                     unsigned int uiDest = 0;
                     for (unsigned int i = 0; i < uiLength; ++i)
@@ -2195,8 +2195,8 @@ struct Scope {
     ~Scope() { etMemContextS = saved; }
 };
 
-void ExamineMenu_ShowInspectMenu(Source* source, void* params, uint32_t value,
-                   bool flag, bool extra1, bool extra2)
+void ExamineMenu_ShowInspectMenu(Source* ahOwner, void* ahItem, uint32_t aStackID,
+                   bool aSingleItemOnly, bool aForFeaturedItem, bool aShowFeaturedItemMessage)
 {
     Scope scope(0x42);
     void* manager = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
@@ -2204,9 +2204,9 @@ void ExamineMenu_ShowInspectMenu(Source* source, void* params, uint32_t value,
     if (UI_GetMenuOpen_BSFixedString(manager, handle)) {
         Global* global = BSTSingletonSDMBase_pinstanceS_PipboyManager;
         Local local;
-        void* item = InventoryInterface_Handle_ctor_BGSInventoryInterface(&local, params);
+        void* item = InventoryInterface_Handle_ctor_BGSInventoryInterface(&local, ahItem);
         InventoryInterface_Handle_operator_assign(&global->id, item);
-        global->value = value;
+        global->value = aStackID;
         InventoryInterface_Handle_dtor(item);
         PipboyManager_LowerPipboy(BSTSingletonSDMBase_pinstanceS_PipboyManager, 3);
     } else {
@@ -2214,13 +2214,13 @@ void ExamineMenu_ShowInspectMenu(Source* source, void* params, uint32_t value,
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         void* memory = MemoryManager_Instance_cbuffer.Allocate(0x28, 0, false);
         Object* object = memory ? WorkbenchMenuBase_InitParams_ctor(memory) : 0;
-        object->formId = source->formId;
-        InventoryInterface_Handle_operator_assign((uint32_t*)&object->handle, params);
-        object->flag3 = extra1;
-        object->value = value;
+        object->formId = ahOwner->formId;
+        InventoryInterface_Handle_operator_assign((uint32_t*)&object->handle, ahItem);
+        object->flag3 = aForFeaturedItem;
+        object->value = aStackID;
         object->flag1 = 1;
-        object->flag2 = flag;
-        object->flag4 = extra2;
+        object->flag2 = aSingleItemOnly;
+        object->flag4 = aShowFeaturedItemMessage;
         void* context = InterfaceStrings_QExamineMenu();
         BSUIMessageData_SendUIPtrMessage(context, 1, object);
     }
@@ -2796,8 +2796,8 @@ public:
 // Ends the name edit after the virtual keyboard was cancelled.
 void ExamineMenu::OnVirtualKeyboardCancel()
 {
-    Scaleform::GFx::Value arg(editName);
-    menuObj.Invoke("CancelVirtualKeyboardNameEdit", 0, &arg, 1);
+    Scaleform::GFx::Value argsA(editName);
+    menuObj.Invoke("CancelVirtualKeyboardNameEdit", 0, &argsA, 1);
     virtualKeyboardOpen = false;
     BSTSingletonSDMBase_pinstanceS_ControlMap->SetTextEntryMode(false);
 }
@@ -3169,9 +3169,9 @@ struct ExamineMenu {
 
 // Returns the list's selectedIndex, or -1.
 int32_t ExamineMenu::ExamineMenu_GetSelectedIndex() {
-    Scaleform::GFx::Value value;
-    list.GetMember("selectedIndex", &value);
-    return value.IsInt() ? value.GetInt() : -1;
+    Scaleform::GFx::Value selectedIndex;
+    list.GetMember("selectedIndex", &selectedIndex);
+    return selectedIndex.IsInt() ? selectedIndex.GetInt() : -1;
 }
 }   // namespace ns_ExamineMenu_GetSelectedIndex
 
@@ -3510,16 +3510,16 @@ public:
 // src: PC_PDB_2019 0x140b1b310
 void ExamineMenu::FindWeaponMods(TESBoundObject* apObj, Scaleform::GFx::Value& arModList)
 {
-    SlotSortLambda lambda;
-    KeywordNodeClosure sortedInsertFunctor = { this, &lambda };
+    SlotSortLambda sortedInsertFunctor;
+    KeywordNodeClosure lambda = { this, &sortedInsertFunctor };
     BGSAttachParentArray* parray = TESForm_GetFormComponent_2(apObj, ATTACH_PARENT_ARRAY_COMPONENT);
     if (parray)
-        parray->kKeywords.ForEachKeyword(sortedInsertFunctor);
+        parray->kKeywords.ForEachKeyword(lambda);
     BGSObjectInstanceExtra* pextra = unresolved_vfunc_38();
     if (pextra)
     {
         bool bfound = false;
-        ModKeywordLambda keywordLambda = { &parray, &sortedInsertFunctor };
+        ModKeywordLambda keywordLambda = { &parray, &lambda };
         ModDataLambda dataLambda = { &bfound, &keywordLambda };
         ModIndexLambda indexLambda = { &dataLambda };
         pextra->ForEachModIndexData(indexLambda);
@@ -7099,13 +7099,13 @@ void ExamineMenu::UpdateModSlotList()
         } else if (type == kWEAP || type == kARMO) {
             Scaleform::GFx::Value* list = InspectMode ? &CurrentModsList : &ModSlotList;
             FindWeaponMods(object, *list);
-            Scaleform::GFx::Value weapIndex;
-            Scaleform::GFx::Value currentSlotObjectIndex(uiSlotObjectIndex);
-            if (list->GetMember(str_selectedIndex, &weapIndex) && weapIndex.IsInt() && weapIndex.GetInt() == -1) {
-                currentSlotObjectIndex = Scaleform::GFx::Value(0u);
-                list->SetMember(str_selectedIndex, currentSlotObjectIndex);
+            Scaleform::GFx::Value currentSlotObjectIndex;
+            Scaleform::GFx::Value weapIndex(uiSlotObjectIndex);
+            if (list->GetMember(str_selectedIndex, &currentSlotObjectIndex) && currentSlotObjectIndex.IsInt() && currentSlotObjectIndex.GetInt() == -1) {
+                weapIndex = Scaleform::GFx::Value(0u);
+                list->SetMember(str_selectedIndex, weapIndex);
             }
-            list->Invoke(str_RequestUpdate, 0, &currentSlotObjectIndex, 1);
+            list->Invoke(str_RequestUpdate, 0, &weapIndex, 1);
             if (InspectMode) {
                 menuObj.Invoke(str_RepositionCurrentModsList);
             }
@@ -7659,12 +7659,12 @@ public:
 // src: PC_PDB_2019 0x140b211b0
 void ExamineMenu::VerifyComponents(const Scaleform::GFx::FunctionHandler::Params& arParams)
 {
-    Scaleform::GFx::Value categoryList(arParams.pArgs[0]);
-    Scaleform::GFx::Value requirementsEntryList1(arParams.pArgs[1]);
-    Scaleform::GFx::Value entryList;
-    RequirementsList.GetMember("entryList", &entryList);
-    ComponentCountVerifyFunc componentCountVerify1(requirementsEntryList1, entryList);
-    categoryList.VisitElements(&componentCountVerify1);
+    Scaleform::GFx::Value entryList(arParams.pArgs[0]);
+    Scaleform::GFx::Value categoryList(arParams.pArgs[1]);
+    Scaleform::GFx::Value requirementsEntryList1;
+    RequirementsList.GetMember("entryList", &requirementsEntryList1);
+    ComponentCountVerifyFunc componentCountVerify1(categoryList, requirementsEntryList1);
+    entryList.VisitElements(&componentCountVerify1);
     RequirementsList.Invoke("RefreshList");
 }
 }   // namespace ns_ExamineMenu_VerifyComponents
@@ -8303,8 +8303,8 @@ namespace ExamineMenu {
 
 // Builds the menu's movie parts from the movie's named clips, then registers them for the shader effects.
 // src: PC_PDB_2019 0x140b21c70
-ExamineMenu::FXExamineMenu::FXExamineMenu(const Scaleform::GFx::Value& value)
-    : BSGFxShaderFXTarget(value),
+ExamineMenu::FXExamineMenu::FXExamineMenu(const Scaleform::GFx::Value& arFlashObject)
+    : BSGFxShaderFXTarget(arFlashObject),
       inventoryBase(*GetChildElement(this, GFxValue(), str_InventoryBase_mc)),
       perkPanel0(*GetChildElement(this, GFxValue(), str_PerkPanel0_mc)),
       perkPanel1(*GetChildElement(this, GFxValue(), str_PerkPanel1_mc)),
@@ -8474,7 +8474,7 @@ public:
 };
 
 // src: PC_PDB_2019 0x140b22470
-void ExamineMenu::FXExamineMenu::ShowFeaturedItemVaultBoy(const BSFixedStringCS& swfPath)
+void ExamineMenu::FXExamineMenu::ShowFeaturedItemVaultBoy(const BSFixedStringCS& arSwfName)
 {
     showingFeaturedItemVaultBoy.SetValueIfDifferent(true);
 
@@ -8483,7 +8483,7 @@ void ExamineMenu::FXExamineMenu::ShowFeaturedItemVaultBoy(const BSFixedStringCS&
     waitTimer.remainingSeconds = seconds;
     waitTimer.initialSeconds = seconds;
 
-    featuredItemVaultBoy.InvokeT("SWFLoad", swfPath.QString());
+    featuredItemVaultBoy.InvokeT("SWFLoad", arSwfName.QString());
 }
 }   // namespace ns_ExamineMenu_FXExamineMenu_ShowFeaturedItemVaultBoy
 
@@ -8637,8 +8637,8 @@ namespace ExamineMenu {
 }
 
 // Builds the brackets from the movie's clip and registers them for the shader effects.  src: PC_PDB_2019 0x140b225b0
-ExamineMenu::FXExamineMenu::FXExamineSubMenu::FXExamineSubMenu(const Scaleform::GFx::Value& value)
-    : BSGFxShaderFXTarget(value),
+ExamineMenu::FXExamineMenu::FXExamineSubMenu::FXExamineSubMenu(const Scaleform::GFx::Value& arFlashObject)
+    : BSGFxShaderFXTarget(arFlashObject),
       brackets(*GetChildElement(this, GFxValue(), str_Brackets_mc))
 {
     brackets.EnableShadedBackground(kBackgroundColorStandard, real_3f800000);
@@ -8751,15 +8751,15 @@ struct TextArrayBuilder
 	Value*      array;  // 08
 };
 
-uint32_t TextArrayBuilder::ExamineMenu_lambda_889f7d8b_operator_call(TextEntry* a_entry)
+uint32_t TextArrayBuilder::ExamineMenu_lambda_889f7d8b_operator_call(TextEntry* atuple)
 {
-	Value object;
-	menu->movie->CreateObject(&object, 0, 0, 0);
+	Value obj;
+	menu->movie->CreateObject(&obj, 0, 0, 0);
 	{
-		Value text(a_entry->owner->text.GetText());
-		object.SetMember("text", text);
+		Value text(atuple->owner->text.GetText());
+		obj.SetMember("text", text);
 	}
-	array->PushBack(object);
+	array->PushBack(obj);
 	return 1;
 }
 }   // namespace ns_ExamineMenu_lambda_889f7d8b_operator_call
@@ -9537,37 +9537,37 @@ struct PerkListBuilder
 
 int PerkListBuilder::ExamineMenu_lambda_fe293f0f_operator_call(ModChoiceData* entry)
 {
-    BGSPerk* perk = entry->perk;
-    Value object;
-    Value nullModValue;
-    Scaleform_GFx_Movie_CreateObject(menu->pUIMovie, &object, 0, 0, 0);
-    nullModValue.SetBoolean(perk->keywords.BGSTypedKeywordValueArray_4_HasKeyword(BSTSingletonImplicit_BGSDefaultObjectManager_QInstance()->nullModKeyword));
-    object.Set(str_nullMod, nullModValue);
+    BGSPerk* pmod = entry->perk;
+    Value tmpObj;
+    Value nullMod;
+    Scaleform_GFx_Movie_CreateObject(menu->pUIMovie, &tmpObj, 0, 0, 0);
+    nullMod.SetBoolean(pmod->keywords.BGSTypedKeywordValueArray_4_HasKeyword(BSTSingletonImplicit_BGSDefaultObjectManager_QInstance()->nullModKeyword));
+    tmpObj.Set(str_nullMod, nullMod);
     uint8_t rank = entry->rank;
-    char buffer[260];
-    memset(buffer, 0, sizeof(buffer));
-    if (rank > 1 && !nullModValue.GetBool())
+    char ptemp[260];
+    memset(ptemp, 0, sizeof(ptemp));
+    if (rank > 1 && !nullMod.GetBool())
     {
-        BGSPerk* form = perk;
+        BGSPerk* form = pmod;
         const char* rankText = menu->GetRankText(rank);
-        FormatTextBuffer(buffer, sizeof(buffer), str_s_s_5, form->fullName.GetFullName(), rankText);
+        FormatTextBuffer(ptemp, sizeof(ptemp), str_s_s_5, form->fullName.GetFullName(), rankText);
     }
     else
-        strcpy_s(buffer, sizeof(buffer), perk->fullName.GetFullName());
-    Value textValue;
-    UIUtils_CreateManagedString(menu->pUIMovie, &textValue, strlen(buffer) ? buffer : perk->GetEditorName());
-    object.Set(str_text, textValue);
+        strcpy_s(ptemp, sizeof(ptemp), pmod->fullName.GetFullName());
+    Value str;
+    UIUtils_CreateManagedString(menu->pUIMovie, &str, strlen(ptemp) ? ptemp : pmod->GetEditorName());
+    tmpObj.Set(str_text, str);
     {
         Value noScroll(true);
-        object.Set(str_noScroll, noScroll);
+        tmpObj.Set(str_noScroll, noScroll);
     }
-    bool found = false;
+    bool looseModFound = false;
     {
     RankVisitor visitor;
     visitor.entry = entry;
     visitor.builder = this;
-    visitor.object = &object;
-    visitor.found = &found;
+    visitor.object = &tmpObj;
+    visitor.found = &looseModFound;
     BGSInventoryList* rankList = menu->spSharedContainerRef->rankList;
     if (rankList)
     {
@@ -9593,39 +9593,39 @@ int PerkListBuilder::ExamineMenu_lambda_fe293f0f_operator_call(ModChoiceData* en
     }
     {
         Value rankValue((uint32_t)rank);
-        object.Set(str_rank, rankValue);
+        tmpObj.Set(str_rank, rankValue);
     }
-    BSString description;
-    perk->description.Get(&description, 0);
+    BSString modDescription;
+    pmod->description.Get(&modDescription, 0);
     {
-        Value descriptionValue(description.c_str());
-        object.Set(str_description, descriptionValue);
+        Value descriptionValue(modDescription.c_str());
+        tmpObj.Set(str_description, descriptionValue);
     }
     menu->Refresh();
     bool hasRequired = (BGSConstructibleObject_ListHasRequiredItems(entry->owner, menu->requirementList, 0, 0)
         && (!entry->link || !entry->link->Conditions
             || ((ConditionList*)&entry->link->Conditions)->TESCondition_IsTrue_TESObjectREFR(pPlayer_2, pPlayer_2)))
-        || found;
+        || looseModFound;
     {
         Value hasRequiredValue(hasRequired);
-        object.Set(str_hasRequired, hasRequiredValue);
+        tmpObj.Set(str_hasRequired, hasRequiredValue);
     }
     PerkSearch* search = BSTSingletonSDMBase_pinstanceS_FavoritesManager;
     nsUIUtils_pModdedObject = 0;
     nsUIUtils_pModdedInstanceData = 0;
-    Value taggedValue;
-    taggedValue.SetBoolean(search->FavoritesManager_IsModFavorite(entry->link));
-    object.Set(str_modTaggedForSearch, taggedValue);
-    Value perkData;
-    Scaleform_GFx_Movie_CreateArray(menu->pUIMovie, &perkData);
+    Value tmpVal;
+    tmpVal.SetBoolean(search->FavoritesManager_IsModFavorite(entry->link));
+    tmpObj.Set(str_modTaggedForSearch, tmpVal);
+    Value tmpArray;
+    Scaleform_GFx_Movie_CreateArray(menu->pUIMovie, &tmpArray);
     if (entry->link)
-        ExamineMenu_FillPerkArrayForRecipe(menu, entry, &perkData);
-    object.Set(str_perkData, perkData);
-    list->PushBack(object);
+        ExamineMenu_FillPerkArrayForRecipe(menu, entry, &tmpArray);
+    tmpObj.Set(str_perkData, tmpArray);
+    list->PushBack(tmpObj);
     if (*source && *selectIndex == -1)
     {
         LinkVisitor linkVisitor;
-        linkVisitor.perk = &perk;
+        linkVisitor.perk = &pmod;
         linkVisitor.rank = &rank;
         linkVisitor.entry = entry;
         linkVisitor.selectIndex = selectIndex;
@@ -9931,20 +9931,20 @@ int ExamineMenu_lambda_b7609155_operator_call(AddLooseMod* context, InventoryEnt
     TESObjectMISC* form = entry->form;
     if (form && form->cFormType == 0x23 && (static_cast<uint8_t>(form->iFormFlags >> 7) & 1))
     {
-        Mod* mod = TESObjectMISC_GetDefaultMod(form);
+        Mod* pmod = TESObjectMISC_GetDefaultMod(form);
         void* slotPoint = context->menu->Slots()[context->menu->SlotIndex()].point;
-        if (BGSKeyword_GetTypedKeywordByIndex(2, mod->AttachPoint()) == slotPoint)
+        if (BGSKeyword_GetTypedKeywordByIndex(2, pmod->AttachPoint()) == slotPoint)
         {
-            if (BGSMod_Attachment_Mod_CanBeUsedOnForm(mod, context->menu->unkf0(), context->menu->unk138()))
+            if (BGSMod_Attachment_Mod_CanBeUsedOnForm(pmod, context->menu->unkf0(), context->menu->unk138()))
             {
                 if (FindKnownMod(context, entry) == -1)
                 {
-                    ModValue row;
+                    ModValue tmpObj;
                     ModValue nullMod;
-                    Scaleform_GFx_Movie_CreateObject(context->menu->View(), &row, 0, 0, 0);
+                    Scaleform_GFx_Movie_CreateObject(context->menu->View(), &tmpObj, 0, 0, 0);
                     void* player = *reinterpret_cast<void**>(BSTSingletonImplicit_BGSDefaultObjectManager_QInstance() + 0xb18);
-                    nullMod.SetBoolean(BGSTypedKeywordValueArray_4_HasKeyword(mod->Requirements(), player));
-                    row.SetMember("nullMod", nullMod);
+                    nullMod.SetBoolean(BGSTypedKeywordValueArray_4_HasKeyword(pmod->Requirements(), player));
+                    tmpObj.SetMember("nullMod", nullMod);
 
                     uint32_t rank = 0;
                     ExtraNode* node = entry->extra;
@@ -9956,39 +9956,39 @@ int ExamineMenu_lambda_b7609155_operator_call(AddLooseMod* context, InventoryEnt
                         node = node->next;
                     } while (!rank);
 
-                    char name[260];
-                    memset(name, 0, sizeof(name));
+                    char ptemp[260];
+                    memset(ptemp, 0, sizeof(ptemp));
                     if (rank > 1 && !nullMod.boolean)
                     {
-                        Mod* named = mod;
+                        Mod* named = pmod;
                         const char* rankName = context->menu->unk200(rank);
-                        BSsprintf_char_uint64(name, sizeof(name), "%s %s", named->NamePart()->unk40(), rankName);
+                        BSsprintf_char_uint64(ptemp, sizeof(ptemp), "%s %s", named->NamePart()->unk40(), rankName);
                     }
                     else
                     {
-                        strcpy_s(name, sizeof(name), mod->NamePart()->unk40());
+                        strcpy_s(ptemp, sizeof(ptemp), pmod->NamePart()->unk40());
                     }
 
-                    ModValue text;
-                    UIUtils_CreateManagedString(context->menu->View(), &text, name);
-                    row.SetMember("text", text);
-                    row.SetMember("hasLooseMod", ModValue(true));
-                    row.SetMember("looseModRank", ModValue(rank));
-                    row.SetMember("rank", ModValue(rank));
+                    ModValue str;
+                    UIUtils_CreateManagedString(context->menu->View(), &str, ptemp);
+                    tmpObj.SetMember("text", str);
+                    tmpObj.SetMember("hasLooseMod", ModValue(true));
+                    tmpObj.SetMember("looseModRank", ModValue(rank));
+                    tmpObj.SetMember("rank", ModValue(rank));
 
-                    BSString description;
-                    mod->Description()->Get(&description, 0);
-                    row.SetMember("description", ModValue(TextOrEmpty(description)));
-                    row.SetMember("hasRequired", ModValue(true));
+                    BSString modDescription;
+                    pmod->Description()->Get(&modDescription, 0);
+                    tmpObj.SetMember("description", ModValue(TextOrEmpty(modDescription)));
+                    tmpObj.SetMember("hasRequired", ModValue(true));
 
                     uint8_t rankByte = static_cast<uint8_t>(rank);
-                    if (context->menu->unk220(mod, rankByte))
-                        context->list->PushBack(row);
+                    if (context->menu->unk220(pmod, rankByte))
+                        context->list->PushBack(tmpObj);
 
                     void* selection = *context->selection;
                     if (selection && *context->index == static_cast<uint32_t>(-1))
                     {
-                        SelectContext selectContext = { &mod, &rankByte, context->index, context->field20, context->field28 };
+                        SelectContext selectContext = { &pmod, &rankByte, context->index, context->field20, context->field28 };
                         bool found = false;
                         SelectResult result = { &found, &selectContext };
                         SelectVisitor visitor = { &result };
@@ -12720,17 +12720,17 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR::ForEachInventoryItem(void* value, bool skip) {
+void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalContainer) {
     BGSInventoryList* owner = pInventoryList;
     if (owner) {
         LockHold hold(&owner->RWLock);
-        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_0f881832(&owner->DataA, value);
-    } else if (!skip) {
+        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_0f881832(&owner->DataA, arFunctor);
+    } else if (!abSkipIfOriginalContainer) {
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
             Pair pair;
             pair.first = BGSInventoryItem_GetScratchItem();
-            pair.second = value;
+            pair.second = arFunctor;
             TESContainer_ForEachContainerObject_lambda_826a0cd1(manager, &pair);
         }
     }
@@ -12779,17 +12779,17 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR::ForEachInventoryItem(void* value, bool skip) {
+void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalContainer) {
     BGSInventoryList* owner = pInventoryList;
     if (owner) {
         LockHold hold(&owner->RWLock);
-        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_5fbeff62(&owner->DataA, value);
-    } else if (!skip) {
+        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_5fbeff62(&owner->DataA, arFunctor);
+    } else if (!abSkipIfOriginalContainer) {
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
             Pair pair;
             pair.first = BGSInventoryItem_GetScratchItem();
-            pair.second = value;
+            pair.second = arFunctor;
             TESContainer_ForEachContainerObject_lambda_fad52c7d(manager, &pair);
         }
     }
@@ -12838,17 +12838,17 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR::ForEachInventoryItem(void* value, bool skip) {
+void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalContainer) {
     BGSInventoryList* owner = pInventoryList;
     if (owner) {
         LockHold hold(&owner->RWLock);
-        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_9bab4bf8(&owner->DataA, value);
-    } else if (!skip) {
+        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_9bab4bf8(&owner->DataA, arFunctor);
+    } else if (!abSkipIfOriginalContainer) {
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
             Pair pair;
             pair.first = BGSInventoryItem_GetScratchItem();
-            pair.second = value;
+            pair.second = arFunctor;
             TESContainer_ForEachContainerObject_lambda_17bbcc4d(manager, &pair);
         }
     }
@@ -12897,17 +12897,17 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR::ForEachInventoryItem(void* value, bool skip) {
+void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalContainer) {
     BGSInventoryList* owner = pInventoryList;
     if (owner) {
         LockHold hold(&owner->RWLock);
-        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_b7609155(&owner->DataA, value);
-    } else if (!skip) {
+        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_b7609155(&owner->DataA, arFunctor);
+    } else if (!abSkipIfOriginalContainer) {
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
             Pair pair;
             pair.first = BGSInventoryItem_GetScratchItem();
-            pair.second = value;
+            pair.second = arFunctor;
             TESContainer_ForEachContainerObject_lambda_57f086bd(manager, &pair);
         }
     }
@@ -12956,17 +12956,17 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR::ForEachInventoryItem(void* value, bool skip) {
+void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalContainer) {
     BGSInventoryList* owner = pInventoryList;
     if (owner) {
         LockHold hold(&owner->RWLock);
-        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_bbb8598a(&owner->DataA, value);
-    } else if (!skip) {
+        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_bbb8598a(&owner->DataA, arFunctor);
+    } else if (!abSkipIfOriginalContainer) {
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
             Pair pair;
             pair.first = BGSInventoryItem_GetScratchItem();
-            pair.second = value;
+            pair.second = arFunctor;
             TESContainer_ForEachContainerObject_lambda_e5f0aa51(manager, &pair);
         }
     }
@@ -13015,17 +13015,17 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR::ForEachInventoryItem(void* value, bool skip) {
+void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalContainer) {
     BGSInventoryList* owner = pInventoryList;
     if (owner) {
         LockHold hold(&owner->RWLock);
-        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_ddde4887(&owner->DataA, value);
-    } else if (!skip) {
+        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_ddde4887(&owner->DataA, arFunctor);
+    } else if (!abSkipIfOriginalContainer) {
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
             Pair pair;
             pair.first = BGSInventoryItem_GetScratchItem();
-            pair.second = value;
+            pair.second = arFunctor;
             TESContainer_ForEachContainerObject_lambda_673420cd(manager, &pair);
         }
     }
@@ -13074,17 +13074,17 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR::ForEachInventoryItem(void* value, bool skip) {
+void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalContainer) {
     BGSInventoryList* owner = pInventoryList;
     if (owner) {
         LockHold hold(&owner->RWLock);
-        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_MiscItemFinder(&owner->DataA, value);
-    } else if (!skip) {
+        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_MiscItemFinder(&owner->DataA, arFunctor);
+    } else if (!abSkipIfOriginalContainer) {
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
             Pair pair;
             pair.first = BGSInventoryItem_GetScratchItem();
-            pair.second = value;
+            pair.second = arFunctor;
             TESContainer_ForEachContainerObject_lambda_56d307b5(manager, &pair);
         }
     }
@@ -13835,14 +13835,14 @@ namespace
         for (uint32_t i = 0; i < CategoryList.GetArraySize(); ++i)
         {
             Scaleform::GFx::Value accountedFor;
-            Scaleform::GFx::Value currComponent;
-            CategoryList.GetElement(i, &currComponent);
-            accountedFor.SetUInt(0);
-            currComponent.SetMember("accountedFor", accountedFor);
-            CategoryList.SetElement(i, currComponent);
             Scaleform::GFx::Value currObj;
-            ComponentsEntryList.GetElement(i, &currObj);
+            CategoryList.GetElement(i, &currObj);
+            accountedFor.SetUInt(0);
             currObj.SetMember("accountedFor", accountedFor);
+            CategoryList.SetElement(i, currObj);
+            Scaleform::GFx::Value currComponent;
+            ComponentsEntryList.GetElement(i, &currComponent);
+            currComponent.SetMember("accountedFor", accountedFor);
         }
     }
 }
@@ -14350,12 +14350,12 @@ public:
 
 // Allocates and constructs a ExamineMenu.  src: modding community (Buffout 4 PDB)
 template <>
-IMenu* TMenuFactory<ExamineMenu, &g_pExamineMenuName>::CreateMenu(UIMessage& message)
+IMenu* TMenuFactory<ExamineMenu, &g_pExamineMenuName>::CreateMenu(UIMessage& arMessage)
 {
     MemoryContextScope context(66);
     void* memory = Scaleform_Memory_pGlobalHeap->Alloc(0x810);  // sizeof(ExamineMenu)
     if (memory) {
-        return static_cast<ExamineMenu*>(memory)->ExamineMenu_ctor_UIMessage(message);
+        return static_cast<ExamineMenu*>(memory)->ExamineMenu_ctor_UIMessage(arMessage);
     }
     return 0;
 }
@@ -14405,10 +14405,10 @@ struct LockScope {
 };
 
 // Sends the source's current value (or an empty event when it has none) to one sink under the source's lock.
-int BSTValueEventSource_ShowingFeaturedItemVaultBoyEvent_ProcessEvent(ValueSource* self, ValueSink** sink)
+int BSTValueEventSource_ShowingFeaturedItemVaultBoyEvent_ProcessEvent(ValueSource* self, ValueSink** arEvent)
 {
     LockScope guard(&self->lock);
-    ValueSink* target = *sink;
+    ValueSink* target = *arEvent;
     if (self->hasValue) {
         target->ProcessEvent(ValueEvent(self->value), 0);
     } else {
@@ -14454,13 +14454,13 @@ inline bool Matches(const LockedValue* object, uint8_t hasValue, uint8_t newValu
 }
 
 // Sets a cached byte under its lock; returns whether the value changed.
-bool BSTValueEventSource_ShowingFeaturedItemVaultBoyEvent_SetValueIfDifferent(LockedValue* object, const uint8_t* newValue)
+bool BSTValueEventSource_ShowingFeaturedItemVaultBoyEvent_SetValueIfDifferent(LockedValue* object, const uint8_t* arValue)
 {
     SpinLockGuard guard(&object->lock);
     uint8_t hadValue = object->hasValue;
-    bool changed = !Matches(object, hadValue, *newValue);
+    bool changed = !Matches(object, hadValue, *arValue);
     if (changed) {
-        object->value = *newValue;
+        object->value = *arValue;
         if (!hadValue)
             object->hasValue = 1;
         BSTValueEventSource_ShowingFeaturedItemVaultBoyEvent_BroadcastEvent(object);
@@ -14563,24 +14563,24 @@ struct RemoveUsedCountFunc
     void Visit(unsigned int index, Scaleform::GFx::Value* entry);
 };
 
-void RemoveUsedCountFunc::Visit(unsigned int index, Scaleform::GFx::Value* entry)
+void RemoveUsedCountFunc::Visit(unsigned int uiIndex, Scaleform::GFx::Value* val)
 {
-    Scaleform::GFx::Value filterFlag;
-    if (entry->GetMember("filterFlag", &filterFlag) && (iFilter & filterFlag.GetUInt()))
+    Scaleform::GFx::Value filter;
+    if (val->GetMember("filterFlag", &filter) && (iFilter & filter.GetUInt()))
     {
         Scaleform::GFx::Value invCount;
         Scaleform::GFx::Value usedCount;
         Scaleform::GFx::Value accountedFor;
-        Scaleform::GFx::Value element;
-        ItemList.GetElement(index, &element);
-        entry->GetMember("invCount", &invCount);
-        entry->GetMember("usedCount", &usedCount);
+        Scaleform::GFx::Value currElement;
+        ItemList.GetElement(uiIndex, &currElement);
+        val->GetMember("invCount", &invCount);
+        val->GetMember("usedCount", &usedCount);
         invCount.SetUInt(invCount.GetUInt() + usedCount.GetUInt());
         usedCount.SetUInt(0);
         Root.GetMember("accountedFor", &accountedFor);
         accountedFor.SetUInt(accountedFor.GetUInt() - uiCurrentlyProvided);
-        element.SetMember("usedCount", usedCount);
-        element.SetMember("invCount", invCount);
+        currElement.SetMember("usedCount", usedCount);
+        currElement.SetMember("invCount", invCount);
         Root.SetMember("accountedFor", accountedFor);
     }
 }

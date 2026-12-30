@@ -24,12 +24,12 @@ void NiFile_DefaultFileCreateFunc();
 extern void (*NiFile_ms_pfnFileCreateFunc)();
 
 // src: reasoned; installs the callback, or NiFile_DefaultFileCreateFunc when none is given. Name unknown.
-void NiFile_SetFileCreateFunc(void (*callback)())
+void NiFile_SetFileCreateFunc(void (*pfnFunc)())
 {
-    if (!callback) {
-        callback = NiFile_DefaultFileCreateFunc;
+    if (!pfnFunc) {
+        pfnFunc = NiFile_DefaultFileCreateFunc;
     }
-    NiFile_ms_pfnFileCreateFunc = callback;
+    NiFile_ms_pfnFileCreateFunc = pfnFunc;
 }
 }   // namespace ns_NiFile_SetFileCreateFunc
 
@@ -85,11 +85,11 @@ extern "C" {
     extern void NiFile_DefaultCreateDirectoryFunc();
 }
 
-void NiFile_SetCreateDirectoryFunc(void* obj)
+void NiFile_SetCreateDirectoryFunc(void* pfnFunc)
 {
-    void* result = obj;
+    void* result = pfnFunc;
 
-    if (obj == nullptr)
+    if (pfnFunc == nullptr)
     {
         result = NiFile_DefaultCreateDirectoryFunc;
     }
@@ -121,28 +121,28 @@ namespace ns_NiFile_CreateDirectoryRecursive {
 extern bool (*NiFile_ms_pfnDirExistsFunc)(const char*);
 extern bool (*NiFile_ms_pfnCreateDirFunc)(const char*);
 void NiPath_Standardize(char* path);
-bool NiFile_CreateDirectoryRecursive(const char* path)
+bool NiFile_CreateDirectoryRecursive(const char* pcFullPath)
 {
-    if(NiFile_ms_pfnDirExistsFunc(path))return true;
-    if(strlen(path)>0x104)return false;
-    char buffer[0x104];
-    strcpy_s(buffer,0x104,path);
-    NiPath_Standardize(buffer);
+    if(NiFile_ms_pfnDirExistsFunc(pcFullPath))return true;
+    if(strlen(pcFullPath)>0x104)return false;
+    char acFullPathCopy[0x104];
+    strcpy_s(acFullPathCopy,0x104,pcFullPath);
+    NiPath_Standardize(acFullPathCopy);
     unsigned int start=0;
-    if(buffer[1]==':')start=2;
-    while(start<0x104 && (buffer[start]=='\\' || buffer[start]=='/'))++start;
+    if(acFullPathCopy[1]==':')start=2;
+    while(start<0x104 && (acFullPathCopy[start]=='\\' || acFullPathCopy[start]=='/'))++start;
     for(unsigned int i=start;i<0x104;++i)
     {
-        char separator=buffer[i];
+        char separator=acFullPathCopy[i];
         if(separator=='/' || separator=='\\')
         {
-            buffer[i]=0;
-            if(!NiFile_ms_pfnDirExistsFunc(buffer))
-                if(!NiFile_ms_pfnCreateDirFunc(buffer))return false;
-            buffer[i]=separator;
+            acFullPathCopy[i]=0;
+            if(!NiFile_ms_pfnDirExistsFunc(acFullPathCopy))
+                if(!NiFile_ms_pfnCreateDirFunc(acFullPathCopy))return false;
+            acFullPathCopy[i]=separator;
         }
     }
-    if(NiFile_ms_pfnDirExistsFunc(buffer) || NiFile_ms_pfnCreateDirFunc(buffer))return true;
+    if(NiFile_ms_pfnDirExistsFunc(acFullPathCopy) || NiFile_ms_pfnCreateDirFunc(acFullPathCopy))return true;
     return false;
 }
 }   // namespace ns_NiFile_CreateDirectoryRecursive
@@ -185,9 +185,9 @@ public:
 };
 
 // src: reasoned; vtable slot 7 with the value and the global default flags. Name unknown.
-void* NiFile_Seek(NiFile* target, void* value)
+void* NiFile_Seek(NiFile* target, void* iNumBytes)
 {
-    return target->Slot07(value, NiFile_ms_iSeekCur);
+    return target->Slot07(iNumBytes, NiFile_ms_iSeekCur);
 }
 }   // namespace ns_NiFile_Seek
 
@@ -230,15 +230,15 @@ struct BufferInfo {
     void* uiStreamPos;
 };
 
-extern "C" void NiFile_GetBufferInfo(NiFile* self, BufferInfo* out)
+extern "C" void NiFile_GetBufferInfo(NiFile* self, BufferInfo* aInfo)
 {
-    out->pvBuffer = self->m_pBuffer;
+    aInfo->pvBuffer = self->m_pBuffer;
     void* result = reinterpret_cast<void*(*)(NiFile*)>(self->vtable[8])(self);
-    out->uiTotalSize = result;
-    out->f10 = self->m_uiBufferAllocSize;
-    out->f18 = self->m_uiBufferReadSize;
-    out->f20 = self->m_uiPos;
-    out->uiStreamPos = reinterpret_cast<void*(*)(NiFile*)>(self->vtable[3])(self);
+    aInfo->uiTotalSize = result;
+    aInfo->f10 = self->m_uiBufferAllocSize;
+    aInfo->f18 = self->m_uiBufferReadSize;
+    aInfo->f20 = self->m_uiPos;
+    aInfo->uiStreamPos = reinterpret_cast<void*(*)(NiFile*)>(self->vtable[3])(self);
 }
 }   // namespace ns_NiFile_GetBufferInfo
 
@@ -250,14 +250,14 @@ extern "C" void* NiFile_ctor_char(void* mem, void* src, uint32_t a, uint64_t b);
 extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" char MemoryManager_Instance_cbuffer;
 
-extern "C" void* NiFile_DefaultFileCreateFunc(void* src, uint32_t a, uint32_t b)
+extern "C" void* NiFile_DefaultFileCreateFunc(void* pcName, uint32_t eMode, uint32_t uiSize)
 {
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     void* mem = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x50, 0, false);
     if (mem != nullptr) {
-        return NiFile_ctor_char(mem, src, a, b);
+        return NiFile_ctor_char(mem, pcName, eMode, uiSize);
     }
     return nullptr;
 }
@@ -276,12 +276,12 @@ struct File {
 };
 
 // src: reasoned; true when the path opens with the mode (constructs and destroys a NiFile). Name unknown.
-bool NiFile_DefaultFileAccessFunc(const char* path, unsigned int mode)
+bool NiFile_DefaultFileAccessFunc(const char* pcName, unsigned int eMode)
 {
-    File file;
-    NiFile_ctor_char(&file, path, mode, 0);
-    bool open = file.open;
-    NiFile_dtor(&file);
+    File kFile;
+    NiFile_ctor_char(&kFile, pcName, eMode, 0);
+    bool open = kFile.open;
+    NiFile_dtor(&kFile);
     return open;
 }
 }   // namespace ns_NiFile_DefaultFileAccessFunc

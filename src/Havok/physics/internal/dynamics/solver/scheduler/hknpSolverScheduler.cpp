@@ -123,41 +123,41 @@ struct hknpSolverSchedulerTask : public hkTask
 void hknpSolverSchedulerTask::getName(hkStringBuf& nameOut, hkStringBuf* nodeAttributesOut) const
 {
     const char* attributes = "shape=box";
-    const char* name;
+    const char* type;
     switch (m_data.m_stage) {
     case 0:
         switch (m_data.m_stageType) {
         case 0:
-            name = "JC";
+            type = "JC";
             attributes = "shape=diamond,style=rounded";
             break;
         case 1:
-            name = "MC";
+            type = "MC";
             attributes = "shape=ellipse";
             break;
         case 2:
-            name = "FC";
+            type = "FC";
             attributes = "shape=ellipse";
             break;
         default:
-            name = "?C";
+            type = "?C";
             break;
         }
         break;
     case 1:
-        name = "IN";
+        type = "IN";
         break;
     case 2:
-        name = "GC";
+        type = "GC";
         break;
     case 3:
-        name = "AB";
+        type = "AB";
         break;
     default:
-        name = "??";
+        type = "??";
         break;
     }
-    nameOut.printf("%s(%d,%d)", name, m_data.m_firstIndex, m_data.m_secondIndex);
+    nameOut.printf("%s(%d,%d)", type, m_data.m_firstIndex, m_data.m_secondIndex);
     if (nodeAttributesOut)
         *nodeAttributesOut = attributes;
 }
@@ -211,13 +211,13 @@ public:
 };
 
 // src: PC_PDB_2019 0x1419e1720
-void hknpSolverScheduler::addNonSolverTasks(hkTaskGraph*, hkArray<hknpSolverSchedulerTask>& tasks, int numTypes,
-                                           const hknpSolverSchedulerTaskData::ProcessType* types,
-                                           hknpSolverStepInfo* stepInfo)
+void hknpSolverScheduler::addNonSolverTasks(hkTaskGraph*, hkArray<hknpSolverSchedulerTask>& tasks, int numTaskTypes,
+                                           const hknpSolverSchedulerTaskData::ProcessType* taskTypes,
+                                           hknpSolverStepInfo* solverStepInfo)
 {
-    for (int i = 0; i < numTypes; ++i) {
-        const hknpSolverSchedulerTaskData::ProcessType type = types[i];
-        new (&tasks._expandOne(hkContainerHeapAllocator_s_alloc)) hknpSolverSchedulerTask(type, stepInfo);
+    for (int i = 0; i < numTaskTypes; ++i) {
+        const hknpSolverSchedulerTaskData::ProcessType taskType = taskTypes[i];
+        new (&tasks._expandOne(hkContainerHeapAllocator_s_alloc)) hknpSolverSchedulerTask(taskType, solverStepInfo);
     }
 }
 }   // namespace ns_hknpSolverScheduler_addNonSolverTasks
@@ -265,37 +265,37 @@ public:
     static bool executeTask(const hknpSimulationThreadContext& threadCtx, hknpSolverStepInfo* __restrict stepInfo, int a, int b, int c, const hknpSolverSchedulerTaskData& taskData);
 };
 
-bool hknpSolverScheduler::executeTask(const hknpSimulationThreadContext& threadCtx, hknpSolverStepInfo* __restrict stepInfo, int a, int b, int c, const hknpSolverSchedulerTaskData& taskData) {
-    bool isFirst = (a == 0 && b == 0);
-    bool isLast = (b == stepInfo->m_f28->m_f0bc - 1);
-    unsigned char f4 = taskData.m_cellB;
-    unsigned char f3 = taskData.m_cellA;
+bool hknpSolverScheduler::executeTask(const hknpSimulationThreadContext& tl, hknpSolverStepInfo* __restrict solverInfo, int iStep, int microStep, int threadIdx, const hknpSolverSchedulerTaskData& taskData) {
+    bool doNonSolver = (iStep == 0 && microStep == 0);
+    bool doSubIntegrate = (microStep == solverInfo->m_f28->m_f0bc - 1);
+    unsigned char cellB = taskData.m_cellB;
+    unsigned char cellA = taskData.m_cellA;
     switch (taskData.m_type) {
     case 0:
-        hknpStepConstraintJacobianProcess(threadCtx, a, b, c, taskData.m_grid, taskData.m_gridEntryIndex, f3, f4, stepInfo);
+        hknpStepConstraintJacobianProcess(tl, iStep, microStep, threadIdx, taskData.m_grid, taskData.m_gridEntryIndex, cellA, cellB, solverInfo);
         break;
     case 1:
-        if (isLast) {
-            hknpSubIntegrateProcess(threadCtx, a, b, c, f3, stepInfo);
+        if (doSubIntegrate) {
+            hknpSubIntegrateProcess(tl, iStep, microStep, threadIdx, cellA, solverInfo);
         }
         break;
     case 2:
-        if (isFirst) {
-            hknpGarbageCollectInactiveCachesProcess(threadCtx, f3);
+        if (doNonSolver) {
+            hknpGarbageCollectInactiveCachesProcess(tl, cellA);
         }
         break;
     case 3:
-        if (isFirst) {
-            hknpAddActiveBodyPairsProcess(stepInfo->m_solverData, threadCtx.m_deactivationStepInfo_m_storage, threadCtx.m_cellIdxToGlobalSolverId_m_storage);
+        if (doNonSolver) {
+            hknpAddActiveBodyPairsProcess(solverInfo->m_solverData, tl.m_deactivationStepInfo_m_storage, tl.m_cellIdxToGlobalSolverId_m_storage);
         }
         break;
     }
-    if (isLast) {
+    if (doSubIntegrate) {
         if (taskData.m_flags & 1) {
-            hknpSubIntegrateProcess(threadCtx, a, b, c, f3, stepInfo);
+            hknpSubIntegrateProcess(tl, iStep, microStep, threadIdx, cellA, solverInfo);
         }
         if (taskData.m_flags & 2) {
-            hknpSubIntegrateProcess(threadCtx, a, b, c, f4, stepInfo);
+            hknpSubIntegrateProcess(tl, iStep, microStep, threadIdx, cellB, solverInfo);
         }
     }
     return false;
@@ -434,15 +434,15 @@ extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(StackAlloc* self, int size);
 
 void* hkAllocateStack_hkTaskGraph_Dependency(int n, const char*) {
-    StackAlloc* s = reinterpret_cast<StackAlloc*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+    StackAlloc* mem = reinterpret_cast<StackAlloc*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     int sz = (n * 4 + 0x7f) & ~0x7f;
-    char* p = s->cur;
+    char* p = mem->cur;
     char* next = p + sz;
-    if (sz <= s->maxSize && next <= s->end) {
-        s->cur = next;
+    if (sz <= mem->maxSize && next <= mem->end) {
+        mem->cur = next;
         return p;
     }
-    return hkLifoAllocator_allocateFromNewSlab(s, sz);
+    return hkLifoAllocator_allocateFromNewSlab(mem, sz);
 }
 }   // namespace ns_hkAllocateStack_hkTaskGraph_Dependency
 
@@ -793,14 +793,14 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_CellInfo_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* allocator)
+void hkArrayBase_CellInfo_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* alloc)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
     if (count >= 0)
     {
-        uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        allocator->Deallocate(buffer->data, bytes);
+        uint32_t numBytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
+        alloc->Deallocate(buffer->data, numBytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
@@ -832,10 +832,10 @@ extern uint8_t hknpSolverSchedulerTask_vftable;
 
 void hkArrayUtil_reserveMore(void* lock, void* owner, int size);
 
-hknpSolverSchedulerTask* hkArrayBase_hknpSolverSchedulerTask_expandOne(TaskEntryArray* array, void* lock)
+hknpSolverSchedulerTask* hkArrayBase_hknpSolverSchedulerTask_expandOne(TaskEntryArray* array, void* alloc)
 {
     if (array->size == (int32_t)(array->capacityBits & 0x3fffffff))
-        hkArrayUtil_reserveMore(lock, array, 0x30);
+        hkArrayUtil_reserveMore(alloc, array, 0x30);
 
     hknpSolverSchedulerTask* slot = array->data + array->size;
     if (slot != 0)
@@ -865,15 +865,15 @@ struct LocalHashTable
 
 void hkArrayUtil_reserve(LocalHashSlot* slot, void* key, LocalHashTable* table, int capacity, int mode);
 
-LocalHashSlot* hkArrayBase_CellInfo_reserve(LocalHashTable* table, LocalHashSlot* slot, void* key, int capacity)
+LocalHashSlot* hkArrayBase_CellInfo_reserve(LocalHashTable* table, LocalHashSlot* slot, void* alloc, int n)
 {
-    const int count = table->count & 0x3FFFFFFF;
-    if (count < capacity)
+    const int capacity = table->count & 0x3FFFFFFF;
+    if (capacity < n)
     {
-        const int doubled = count * 2;
-        if (capacity < doubled)
-            capacity = doubled;
-        hkArrayUtil_reserve(slot, key, table, capacity, 8);
+        const int cap2 = capacity * 2;
+        if (n < cap2)
+            n = cap2;
+        hkArrayUtil_reserve(slot, alloc, table, n, 8);
     }
     else
     {
@@ -974,15 +974,15 @@ struct HashTable
 extern void* hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserve(LocalHashSlot*,void*,LocalHashTable*,int,int);
 
-HashSlot* hkArray_CellInfo_hkContainerHeapAllocator_reserve(HashTable* table, HashSlot* slot, int capacity)
+HashSlot* hkArray_CellInfo_hkContainerHeapAllocator_reserve(HashTable* table, HashSlot* slot, int size)
 {
     const int count = table->count & 0x3FFFFFFF;
-    if (count < capacity)
+    if (count < size)
     {
         const int doubled = count * 2;
-        if (capacity < doubled)
-            capacity = doubled;
-        hkArrayUtil_reserve((LocalHashSlot*)slot, &hkContainerHeapAllocator_s_alloc, (LocalHashTable*)table, capacity, 8);
+        if (size < doubled)
+            size = doubled;
+        hkArrayUtil_reserve((LocalHashSlot*)slot, &hkContainerHeapAllocator_s_alloc, (LocalHashTable*)table, size, 8);
     }
     else
     {

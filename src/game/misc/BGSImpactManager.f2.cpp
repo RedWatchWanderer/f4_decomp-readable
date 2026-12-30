@@ -98,15 +98,15 @@ float BGSSoundDescriptorForm_GetMaxAudibleDistance(PositionTestTag* a1);
 }
 
 // ImpactSoundDistanceTest: tests whether a 3-component position is within an object's tolerance of the current position.
-bool ImpactSoundDistanceTest(PositionTestTag* self, float* target)
+bool ImpactSoundDistanceTest(PositionTestTag* arSound, float* arLoc)
 {
-    bool result = BGSSoundDescriptorForm_GetIsLoop(self, target);
+    bool result = BGSSoundDescriptorForm_GetIsLoop(arSound, arLoc);
     if (!result) {
         float* current = BSAudioManager_GetListenerPosition(BSAudioManager_QInstance());
-        float epsilon = BGSSoundDescriptorForm_GetMaxAudibleDistance(self);
-        result = (fabsf(target[0] - current[0]) < epsilon &&
-                  fabsf(target[1] - current[1]) < epsilon &&
-                  fabsf(target[2] - current[2]) < epsilon);
+        float epsilon = BGSSoundDescriptorForm_GetMaxAudibleDistance(arSound);
+        result = (fabsf(arLoc[0] - current[0]) < epsilon &&
+                  fabsf(arLoc[1] - current[1]) < epsilon &&
+                  fabsf(arLoc[2] - current[2]) < epsilon);
     }
     return result;
 }

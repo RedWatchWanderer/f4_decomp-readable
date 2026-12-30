@@ -124,7 +124,7 @@ struct Actor
 
 uint32_t CombatObjectBase_GenerateClassType(const char* className);
 
-uint8_t* CombatPathT_GetPathDestination_CombatCoverUtilities(Actor* object, uint32_t typeID)
+uint8_t* CombatPathT_GetPathDestination_CombatCoverUtilities(Actor* object, uint32_t auiType)
 {
     uint32_t cachedTypeID = CombatPathDestinationNone_GetClassType_local_static_guard;
     if ((cachedTypeID & 1) == 0)
@@ -137,7 +137,7 @@ uint8_t* CombatPathT_GetPathDestination_CombatCoverUtilities(Actor* object, uint
     {
         cachedTypeID = CombatPathDestinationNone_GetClassType_uiclassType;
     }
-    if (cachedTypeID == typeID && object != NULL)
+    if (cachedTypeID == auiType && object != NULL)
         return &object->unknown100;
     return NULL;
 }
@@ -162,7 +162,7 @@ struct Derived : Base {
 // Looks up cached RTTI/type id for "CombatPathDestinationNone" and casts obj with offset adjustment.
 // src: reasoned name
 // src: RTTI
-Derived* Cast(void* obj, uint32_t typeId) {
+Derived* Cast(void* obj, uint32_t auiType) {
     uint32_t guard = CombatPathDestinationNone_GetClassType_local_static_guard;
     uint32_t id;
     if (!(guard & 1)) {
@@ -172,7 +172,7 @@ Derived* Cast(void* obj, uint32_t typeId) {
     } else {
         id = CombatPathDestinationNone_GetClassType_uiclassType;
     }
-    return (id == typeId && obj) ? (Derived*)((uint8_t*)obj + 0xc8) : 0;
+    return (id == auiType && obj) ? (Derived*)((uint8_t*)obj + 0xc8) : 0;
 }
 }   // namespace ns_CombatPathT_GetPathDestination_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover
 
@@ -192,7 +192,7 @@ struct Actor
 
 uint32_t CombatObjectBase_GenerateClassType(const char* className);
 
-uint8_t* CombatPathT_GetPathDestination_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover(Actor* object, uint32_t typeId)
+uint8_t* CombatPathT_GetPathDestination_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover(Actor* object, uint32_t auiType)
 {
     uint32_t cachedTypeId;
     if ((CombatPathDestinationNone_GetClassType_local_static_guard & 1) == 0)
@@ -205,7 +205,7 @@ uint8_t* CombatPathT_GetPathDestination_CombatCoveredPath_CombatPathRequestGener
     {
         cachedTypeId = CombatPathDestinationNone_GetClassType_uiclassType;
     }
-    if (cachedTypeId == typeId && object != NULL)
+    if (cachedTypeId == auiType && object != NULL)
         return &object->unknown0a8;
     return NULL;
 }
@@ -240,9 +240,9 @@ inline uint32_t GetDestinationType()
     return CombatPathDestinationNone_GetClassType_uiclassType;
 }
 
-EmptyPathDestination* CombatPathT_GetPathDestination_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover(PathRequest* request, uint32_t type)
+EmptyPathDestination* CombatPathT_GetPathDestination_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover(PathRequest* request, uint32_t auiType)
 {
-    if (GetDestinationType() == type && request)
+    if (GetDestinationType() == auiType && request)
         return &request->destination;
     return 0;
 }
@@ -258,9 +258,9 @@ struct Actor
 
 uint32_t CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFindCover(Actor* object, uint32_t typeId);
 
-uint8_t* CombatPathT_GetPathRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover(Actor* object, uint32_t typeId)
+uint8_t* CombatPathT_GetPathRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover(Actor* object, uint32_t auiType)
 {
-    if (CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFindCover(object, typeId) == typeId && object != NULL)
+    if (CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFindCover(object, auiType) == auiType && object != NULL)
         return &object->unknown0d0;
     return NULL;
 }
@@ -658,10 +658,10 @@ struct Array {
     BSTArrayBase base;  // 10
 };
 
-void Array::BSTArray_CombatCoverEdge_BSTArrayHeapAllocator_InitialReserve(uint32_t a_count)
+void Array::BSTArray_CombatCoverEdge_BSTArrayHeapAllocator_InitialReserve(uint32_t aiReserveSize)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, a_count, 88);
+    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 88);
 }
 }   // namespace ns_BSTArray_CombatCoverEdge_BSTArrayHeapAllocator_InitialReserve
 
@@ -680,10 +680,10 @@ struct Array {
     BSTArrayBase base;  // 10
 };
 
-void Array::BSTArray_CombatCoverEdgeLocation_BSTArrayHeapAllocator_InitialReserve(uint32_t a_count)
+void Array::BSTArray_CombatCoverEdgeLocation_BSTArrayHeapAllocator_InitialReserve(uint32_t aiReserveSize)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, a_count, 8);
+    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 8);
 }
 }   // namespace ns_BSTArray_CombatCoverEdgeLocation_BSTArrayHeapAllocator_InitialReserve
 
@@ -702,10 +702,10 @@ struct Array {
     BSTArrayBase base;  // 10
 };
 
-void Array::BSTArray_CombatCoverEdgeSegment_BSTArrayHeapAllocator_InitialReserve(uint32_t a_count)
+void Array::BSTArray_CombatCoverEdgeSegment_BSTArrayHeapAllocator_InitialReserve(uint32_t aiReserveSize)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, a_count, 24);
+    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 24);
 }
 }   // namespace ns_BSTArray_CombatCoverEdgeSegment_BSTArrayHeapAllocator_InitialReserve
 
@@ -951,15 +951,15 @@ struct RefCounted {
     long refCount;
 };
 
-extern "C" void CombatBlackboardMember_LoadObject_NiPointer(void* self, void* arg, RefCounted** slot)
+extern "C" void CombatBlackboardMember_LoadObject_NiPointer(void* self, void* apLoadGameBuffer, RefCounted** apObject)
 {
-    RefCounted* obj = static_cast<RefCounted*>(CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(arg));
-    RefCounted* old = *slot;
+    RefCounted* obj = static_cast<RefCounted*>(CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer));
+    RefCounted* old = *apObject;
     if (old != obj) {
         if (obj != nullptr) {
             _InterlockedIncrement(&obj->refCount);
         }
-        *slot = obj;
+        *apObject = obj;
         if (old != nullptr) {
             if (_InterlockedDecrement(&old->refCount) == 0) {
                 void** vtbl = reinterpret_cast<void**>(old->vtable);
@@ -1319,9 +1319,9 @@ struct CombatCoverSearch
 };
 
 // Returns the address of entry a_index.
-void** CombatCoverSearch::CombatCoverSearch_QCoverEdgeLocation(unsigned int a_index)
+void** CombatCoverSearch::CombatCoverSearch_QCoverEdgeLocation(unsigned int auiIndex)
 {
-	return &CoverEdgeLocationArray_pBuffer[a_index];
+	return &CoverEdgeLocationArray_pBuffer[auiIndex];
 }
 }   // namespace ns_CombatCoverSearch_QCoverEdgeLocation
 
@@ -1363,8 +1363,8 @@ unsigned int CombatCoverSearch_QCoverEdgeLocationCount(C* self)
 // @f4 0x141020720
 namespace ns_CombatCoverSearch_QCoverEdgeSegment {
 // src: REASONED returns the address of the indexed entry in the referenced array.
-const uint64_t* GetQwordArrayEntryAtA0Stride18(const uint64_t* const* fields, uint32_t index) {
-    return fields[20] + static_cast<size_t>(index) * 3;
+const uint64_t* GetQwordArrayEntryAtA0Stride18(const uint64_t* const* fields, uint32_t auiIndex) {
+    return fields[20] + static_cast<size_t>(auiIndex) * 3;
 }
 }   // namespace ns_CombatCoverSearch_QCoverEdgeSegment
 
@@ -1628,9 +1628,9 @@ struct CombatCoverData
     uint16_t Flags; // 0x06
 };
 
-bool CombatCoverData::CombatCoverData_QFlags(uint16_t mask) const
+bool CombatCoverData::CombatCoverData_QFlags(uint16_t aFlags) const
 {
-    return (Flags & mask) == mask;
+    return (Flags & aFlags) == aFlags;
 }
 }   // namespace ns_CombatCoverData_QFlags
 
@@ -1806,9 +1806,9 @@ struct BSNavmeshCoverEdge
     uint32_t uiData; // 0x04
 };
 
-uint32_t BSNavmeshCoverEdge::BSNavmeshCoverEdge_QHasLOS_uint(uint32_t index) const
+uint32_t BSNavmeshCoverEdge::BSNavmeshCoverEdge_QHasLOS_uint(uint32_t auiDirection) const
 {
-    return BSNavmeshCoverEdgeBase_LOS_MASK[index].mask & uiData;
+    return BSNavmeshCoverEdgeBase_LOS_MASK[auiDirection].mask & uiData;
 }
 }   // namespace ns_BSNavmeshCoverEdge_QHasLOS_uint
 
@@ -2342,8 +2342,8 @@ unsigned int CombatNavmeshSearchNode::QUserData() {
 // @f4 0x141020be0
 namespace ns_BSNavmeshCoverEdge_QVertex {
 // src: REASONED loads a word at the given unsigned index.
-uint16_t ReadIndexedWord(const uint16_t* words, uint32_t index) {
-    return words[index];
+uint16_t ReadIndexedWord(const uint16_t* words, uint32_t auiDirection) {
+    return words[auiDirection];
 }
 }   // namespace ns_BSNavmeshCoverEdge_QVertex
 
@@ -2357,9 +2357,9 @@ Point3* CombatCoverEdge_QVertex(Point3* a_points, unsigned int a_index)
 // @f4 0x141020c00
 namespace ns_CombatNavmeshCoverEdge_QVertex {
 // Returns the address of element a_index of a run of points.
-Point3* CombatNavmeshCoverEdge_QVertex(Point3* a_points, unsigned int a_index)
+Point3* CombatNavmeshCoverEdge_QVertex(Point3* a_points, unsigned int auiIndex)
 {
-	return &a_points[a_index];
+	return &a_points[auiIndex];
 }
 }   // namespace ns_CombatNavmeshCoverEdge_QVertex
 
@@ -2532,17 +2532,17 @@ struct Manager
 
 extern Manager* BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS;
 
-uint8_t BSPathingStream_Trait_BSNavmeshInfo_Read_CombatCoverUtilities(BSPathingStreamRead* object, void** result)
+uint8_t BSPathingStream_Trait_BSNavmeshInfo_Read_CombatCoverUtilities(BSPathingStreamRead* object, void** arpVal)
 {
     uint32_t value = 0;
     uint8_t success = object->unknown060(&value);
     if (value != 0)
     {
-        *result = BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS->unknown010(value);
+        *arpVal = BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS->unknown010(value);
     }
     else
     {
-        *result = NULL;
+        *arpVal = NULL;
     }
     return success;
 }
@@ -2707,18 +2707,18 @@ void PathingStreamSaveGame_dtor(Handler* handler);
 // Builds a handler and invokes it with a counted reference to the holder's object.
 void CombatPathRequest_SaveGame_CombatPathingGoalPolicyFindCover(Holder* holder)
 {
-    Handler handler;
-    PathingStreamSaveGame_ctor(&handler);
+    Handler stream;
+    PathingStreamSaveGame_ctor(&stream);
     CombatPathingRequest* reference = holder->reference;
     if (reference)
         _InterlockedIncrement(&reference->uiRefCount);
-    handler.vtable->invoke(&handler, &reference);
+    stream.vtable->invoke(&stream, &reference);
     CombatPathingRequest* object = reference;
     if (object) {
         if (_InterlockedDecrement(&object->uiRefCount) == 0)
             object->DeleteThis(1);
     }
-    PathingStreamSaveGame_dtor(&handler);
+    PathingStreamSaveGame_dtor(&stream);
 }
 }   // namespace ns_CombatPathRequest_SaveGame_CombatPathingGoalPolicyFindCover
 
@@ -2738,17 +2738,17 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint32_t MemoryManager_Instance_cbuffer;
 }
 
-void CombatPathT_SaveGame_CombatSharedPathT_CombatCoveredPath_CombatPathingGoalPolicyFindCover(uint8_t* self, void* arg)
+void CombatPathT_SaveGame_CombatSharedPathT_CombatCoveredPath_CombatPathingGoalPolicyFindCover(uint8_t* self, void* apSaveGameBuffer)
 {
-    CombatSharedPathT_CombatCoveredPath_SaveGame(self, arg);
-    CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyFindCover(self + 208, arg);
+    CombatSharedPathT_CombatCoveredPath_SaveGame(self, apSaveGameBuffer);
+    CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyFindCover(self + 208, apSaveGameBuffer);
     if (*reinterpret_cast<uint32_t*>(self + 184) == 8) {
         typedef void (*VFn)(void*, void**);
-        VFn* tmp[2];
-        PathingStreamSaveGame_ctor(tmp, arg);
+        VFn* stream[2];
+        PathingStreamSaveGame_ctor(stream, apSaveGameBuffer);
         void* p = nullptr;
         CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, self, &p);
-        tmp[0][0x68 / 8](tmp, &p);
+        stream[0][0x68 / 8](stream, &p);
         long* q = static_cast<long*>(p);
         if (q && _InterlockedDecrement(q) == 0) {
             BSPathingSolution_dtor(q);
@@ -2757,7 +2757,7 @@ void CombatPathT_SaveGame_CombatSharedPathT_CombatCoveredPath_CombatPathingGoalP
             }
             MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, q, 0);
         }
-        PathingStreamSaveGame_dtor(tmp);
+        PathingStreamSaveGame_dtor(stream);
     }
 }
 }   // namespace ns_CombatPathT_SaveGame_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover
@@ -2816,17 +2816,17 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint32_t MemoryManager_Instance_cbuffer;
 }
 
-void CombatPathT_SaveGame_CombatCoveredPath_CombatPathingGoalPolicyFindCover_CombatPathDestinationNone(uint8_t* self, void* arg)
+void CombatPathT_SaveGame_CombatCoveredPath_CombatPathingGoalPolicyFindCover_CombatPathDestinationNone(uint8_t* self, void* apSaveGameBuffer)
 {
-    CombatCoveredPath_SaveGame(self, arg);
-    CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyFindCover(self + 120, arg);
+    CombatCoveredPath_SaveGame(self, apSaveGameBuffer);
+    CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyFindCover(self + 120, apSaveGameBuffer);
     if (*reinterpret_cast<uint32_t*>(self + 64) == 8) {
         typedef void (*VFn)(void*, void**);
-        VFn* tmp[2];
-        PathingStreamSaveGame_ctor(tmp, arg);
+        VFn* stream[2];
+        PathingStreamSaveGame_ctor(stream, apSaveGameBuffer);
         void* p = nullptr;
         CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, self, &p);
-        tmp[0][0x68 / 8](tmp, &p);
+        stream[0][0x68 / 8](stream, &p);
         long* q = static_cast<long*>(p);
         if (q && _InterlockedDecrement(q) == 0) {
             BSPathingSolution_dtor(q);
@@ -2835,7 +2835,7 @@ void CombatPathT_SaveGame_CombatCoveredPath_CombatPathingGoalPolicyFindCover_Com
             }
             MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, q, 0);
         }
-        PathingStreamSaveGame_dtor(tmp);
+        PathingStreamSaveGame_dtor(stream);
     }
 }
 }   // namespace ns_CombatPathT_SaveGame_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover
@@ -2898,11 +2898,11 @@ void CombatPathingRequest_SaveGame();
 void CombatObjectT_Save_CombatObject(unsigned __int64, unsigned __int64);
 void CombatPathingSearchPolicyStandard_SaveGame(void*, unsigned __int64);
 
-void CombatPathingRequestGeneric_SaveGame_CombatPathingGoalPolicyFindCover(Object* apThis, unsigned __int64 auiArg1)
+void CombatPathingRequestGeneric_SaveGame_CombatPathingGoalPolicyFindCover(Object* apThis, unsigned __int64 apSaveGameBuffer)
 {
 	CombatPathingRequest_SaveGame();
-	CombatObjectT_Save_CombatObject(auiArg1, apThis->u170);
-	CombatPathingSearchPolicyStandard_SaveGame(&apThis->k178, auiArg1);
+	CombatObjectT_Save_CombatObject(apSaveGameBuffer, apThis->u170);
+	CombatPathingSearchPolicyStandard_SaveGame(&apThis->k178, apSaveGameBuffer);
 }
 }   // namespace ns_CombatPathingRequestGeneric_SaveGame_CombatPathingGoalPolicyFindCover
 
@@ -2912,9 +2912,9 @@ void CombatObjectT_Save_CombatObject(void* a_target, void* a_value);
 
 // A callback whose first argument is not used: passes the target and the value read through the reference on to
 // CombatObjectT_Save_CombatObject.
-void CombatBlackboardMember_SaveObject_NiPointer(void* a_context, void* a_target, void* const& a_value)
+void CombatBlackboardMember_SaveObject_NiPointer(void* a_context, void* apSaveGameBuffer, void* const& apObject)
 {
-	CombatObjectT_Save_CombatObject(a_target, a_value);
+	CombatObjectT_Save_CombatObject(apSaveGameBuffer, apObject);
 }
 }   // namespace ns_CombatBlackboardMember_SaveObject_NiPointer
 
@@ -3436,11 +3436,11 @@ public:
 void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
 
 // Resizes to the count, growing through the allocator.
-void Array::BSTArray_SetAllocSize_bhkCollisionQueryResultHandle(uint32_t count)
+void Array::BSTArray_SetAllocSize_bhkCollisionQueryResultHandle(uint32_t aiAllocSize)
 {
     uint32_t oldCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, count, 16);
+    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 16);
 }
 }   // namespace ns_BSTArray_SetAllocSize_bhkCollisionQueryResultHandle
 
@@ -3453,22 +3453,22 @@ public:
 bool BSTArrayHeapAllocator_Allocate(CountedArray* self, uint32_t count, uint32_t itemSize);
 bool BSTArrayHeapAllocator_Reallocate(CountedArray* self, uint32_t count, uint32_t oldCount,
                    uint32_t frontCount, uint32_t backCount, uint32_t itemSize);
-bool CountedArray::BSTArray_SetSize_EdgeData(uint32_t count)
+bool CountedArray::BSTArray_SetSize_EdgeData(uint32_t aiNewSize)
 {
     bool ok = true;
-    if (count == 0) {
+    if (aiNewSize == 0) {
         if (this->data != nullptr)
-            this->size = count;
-    } else if (count == this->size) {
+            this->size = aiNewSize;
+    } else if (aiNewSize == this->size) {
         ok = true;
-    } else if (count > this->capacity) {
+    } else if (aiNewSize > this->capacity) {
         if (this->capacity == 0)
-            ok = BSTArrayHeapAllocator_Allocate(this, count, 0x24);
+            ok = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 0x24);
         else
-            ok = BSTArrayHeapAllocator_Reallocate(this, count, this->size, 0, 0, 0x24);
+            ok = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, this->size, 0, 0, 0x24);
     }
     if (ok)
-        this->size = count;
+        this->size = aiNewSize;
     return ok;
 }
 }   // namespace ns_BSTArray_SetSize_EdgeData
@@ -3628,11 +3628,11 @@ struct Cls {
     void* unk_188;
 };
 
-extern "C" bool CombatPathingRequestGeneric_SetupSearch_CombatPathingGoalPolicyFindCover(Cls* self, void* sink)
+extern "C" bool CombatPathingRequestGeneric_SetupSearch_CombatPathingGoalPolicyFindCover(Cls* self, void* apSearch)
 {
-    bool result = CombatPathingRequest_SetupSearch(self, sink);
+    bool result = CombatPathingRequest_SetupSearch(self, apSearch);
     if (result) {
-        void* p1 = CombatNavmeshSearch_GetGoalPolicy_CombatPathingGoalPolicyFindCover(sink);
+        void* p1 = CombatNavmeshSearch_GetGoalPolicy_CombatPathingGoalPolicyFindCover(apSearch);
         if (p1 != nullptr) {
             *reinterpret_cast<void**>(p1) = self->unk_168;
             void* old = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(p1) + 8);
@@ -3650,7 +3650,7 @@ extern "C" bool CombatPathingRequestGeneric_SetupSearch_CombatPathingGoalPolicyF
                 }
             }
         }
-        void* p2 = CombatNavmeshSearch_GetSearchPolicy_CombatPathingSearchPolicyStandard(sink);
+        void* p2 = CombatNavmeshSearch_GetSearchPolicy_CombatPathingSearchPolicyStandard(apSearch);
         if (p2 != nullptr) {
             *reinterpret_cast<void**>(p2) = self->unk_178;
             *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(p2) + 8) = self->unk_180;
@@ -4054,15 +4054,15 @@ public:
 
 
 // Writes the record: the object's identifier (zero when none), the kind, then the value.
-bool BSPathingStream_Trait_BSNavmeshEdgeHandle_Write(BSPathingStreamWrite* stream, const BSNavmeshEdgeHandle* record)
+bool BSPathingStream_Trait_BSNavmeshEdgeHandle_Write(BSPathingStreamWrite* arStream, const BSNavmeshEdgeHandle* arVal)
 {
-    BSNavmeshInfo* object = record->pNavMeshInfo;
+    BSNavmeshInfo* object = arVal->pNavMeshInfo;
     uint32_t id = 0;
     if (object)
         id = object->NavMeshID;
-    stream->WriteID(id);
-    stream->WriteUInt16(record->usTriangle);
-    stream->WriteUInt32(record->iEdgeIndex);
+    arStream->WriteID(id);
+    arStream->WriteUInt16(arVal->usTriangle);
+    arStream->WriteUInt32(arVal->iEdgeIndex);
     return true;
 }
 }   // namespace ns_BSPathingStream_Trait_BSNavmeshEdgeHandle_Write
@@ -4089,15 +4089,15 @@ struct BSNavmeshTriHandle {
     uint16_t usTriangle;
 };
 
-extern "C" bool BSPathingStream_Trait_BSNavmeshTriHandle_Write(BSPathingStreamWrite* self, BSNavmeshTriHandle* param)
+extern "C" bool BSPathingStream_Trait_BSNavmeshTriHandle_Write(BSPathingStreamWrite* arStream, BSNavmeshTriHandle* arVal)
 {
-    uint32_t* p = param->pNavMeshInfo;
+    uint32_t* p = arVal->pNavMeshInfo;
     uint32_t value = 0;
     if (p != nullptr) {
         value = *p;
     }
-    self->DoWriteNumericID(value);
-    self->vf30(param->usTriangle);
+    arStream->DoWriteNumericID(value);
+    arStream->vf30(arVal->usTriangle);
     return true;
 }
 }   // namespace ns_BSPathingStream_Trait_BSNavmeshTriHandle_Write

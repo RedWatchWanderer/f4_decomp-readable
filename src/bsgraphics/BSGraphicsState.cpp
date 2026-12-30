@@ -384,7 +384,7 @@ static inline BSGraphics::RendererShadowState* GetShadowState()
 }
 
 // src: PC_PDB_2019 0x141d218d0
-void BSGraphics::State::SetScreenSpaceCameraData(const NiRect<float>* apViewPort)
+void BSGraphics::State::SetScreenSpaceCameraData(const NiRect<float>* apPort)
 {
     float fWidth = static_cast<float>(uiBackBufferWidth);
     float fHeight = static_cast<float>(uiBackBufferHeight);
@@ -431,15 +431,15 @@ void BSGraphics::State::SetScreenSpaceCameraData(const NiRect<float>* apViewPort
     pState->kProjMat.m[2][3] = 0.0f;
     pState->kProjMat.m[3][3] = 1.0f;
 
-    if (apViewPort) {
-        SetCameraViewPort(*apViewPort, 0.0f, 1.0f);
+    if (apPort) {
+        SetCameraViewPort(*apPort, 0.0f, 1.0f);
     } else {
-        NiRect<float> kDefaultPort;
-        kDefaultPort.m_left = 0.0f;
-        kDefaultPort.m_right = fWidth;
-        kDefaultPort.m_top = 0.0f;
-        kDefaultPort.m_bottom = fHeight;
-        SetCameraViewPort(kDefaultPort, 0.0f, 1.0f);
+        NiRect<float> port;
+        port.m_left = 0.0f;
+        port.m_right = fWidth;
+        port.m_top = 0.0f;
+        port.m_bottom = fHeight;
+        SetCameraViewPort(port, 0.0f, 1.0f);
     }
 
     pState->kViewProjMat = DirectX::XMMatrixMultiply(pState->kViewMat, pState->kProjMat);
@@ -496,11 +496,11 @@ struct State {
 };
 
 void State::BSGraphics_State_SetCameraViewPort(
-    const NiRectFloat& arPort,
+    const NiRectFloat& kPort,
     float afNearDepth,
     float afFarDepth) {
     RendererShadowState& rkState = GetShadowState();
-    rkState.kViewPort = arPort;
+    rkState.kViewPort = kPort;
     rkState.fNearDepth = afNearDepth;
     rkState.fFarDepth = afFarDepth;
 
@@ -754,31 +754,31 @@ static __forceinline BSGraphics::RendererShadowState* GetCurrentShadowState() {
 }
 
 void BSGraphics::Renderer::SetCameraState(
-    const CameraStateData* cameraState,
-    const NiRect<float>* viewport,
-    float depthMin,
-    float depthMax) {
+    const CameraStateData* arCameraStateData,
+    const NiRect<float>* arViewport,
+    float aDepthNear,
+    float aDepthFar) {
     RendererShadowState* shadow = GetCurrentShadowState();
-    shadow->viewData.viewMat = cameraState->viewData.viewMat;
-    shadow->viewData.projMat = cameraState->viewData.projMat;
-    shadow->viewData.viewProjMat = cameraState->viewData.viewProjMat;
-    shadow->viewData.viewUp = cameraState->viewData.viewUp;
-    shadow->viewData.viewRight = cameraState->viewData.viewRight;
-    shadow->viewData.viewForward = cameraState->viewData.viewForward;
-    shadow->viewData.previousViewProjMat = cameraState->viewData.previousViewProjMat;
-    shadow->viewData.viewProjUnjittered = cameraState->viewData.viewProjUnjittered;
+    shadow->viewData.viewMat = arCameraStateData->viewData.viewMat;
+    shadow->viewData.projMat = arCameraStateData->viewData.projMat;
+    shadow->viewData.viewProjMat = arCameraStateData->viewData.viewProjMat;
+    shadow->viewData.viewUp = arCameraStateData->viewData.viewUp;
+    shadow->viewData.viewRight = arCameraStateData->viewData.viewRight;
+    shadow->viewData.viewForward = arCameraStateData->viewData.viewForward;
+    shadow->viewData.previousViewProjMat = arCameraStateData->viewData.previousViewProjMat;
+    shadow->viewData.viewProjUnjittered = arCameraStateData->viewData.viewProjUnjittered;
 
     RendererShadowState* shadowPrev = GetCurrentShadowState();
-    shadowPrev->previousPosAdjust.x = cameraState->previousPosAdjust.x;
-    shadowPrev->previousPosAdjust.y = cameraState->previousPosAdjust.y;
-    shadowPrev->previousPosAdjust.z = cameraState->previousPosAdjust.z;
+    shadowPrev->previousPosAdjust.x = arCameraStateData->previousPosAdjust.x;
+    shadowPrev->previousPosAdjust.y = arCameraStateData->previousPosAdjust.y;
+    shadowPrev->previousPosAdjust.z = arCameraStateData->previousPosAdjust.z;
 
     RendererShadowState* shadowPos = GetCurrentShadowState();
-    shadowPos->posAdjust.x = cameraState->posAdjust.x;
-    shadowPos->posAdjust.y = cameraState->posAdjust.y;
-    shadowPos->posAdjust.z = cameraState->posAdjust.z;
+    shadowPos->posAdjust.x = arCameraStateData->posAdjust.x;
+    shadowPos->posAdjust.y = arCameraStateData->posAdjust.y;
+    shadowPos->posAdjust.z = arCameraStateData->posAdjust.z;
 
-    BSGraphics_State_SetCameraViewPort(this, viewport, depthMin, depthMax);
+    BSGraphics_State_SetCameraViewPort(this, arViewport, aDepthNear, aDepthFar);
     BSGraphics_Renderer_SetPerFrameConstants(BSGraphics_gRenderer);
 }
 }   // namespace ns_BSGraphics_State_ApplyCameraStateData
@@ -1024,35 +1024,35 @@ public:
 };
 
 // src: PC_PDB_2019 0x141d23310
-void BSGraphics::CreateDefaultTexture(NiPointer<NiTexture>& texture, const char* name, uint32_t width, uint32_t height,
-                                      CreateDefaultTextureMode mode, uint32_t red, uint32_t green, uint32_t blue,
-                                      uint32_t alpha, uint32_t* values)
+void BSGraphics::CreateDefaultTexture(NiPointer<NiTexture>& aNiTexture, const char* apName, uint32_t auiWidth, uint32_t auiHeight,
+                                      CreateDefaultTextureMode aeMode, uint32_t r, uint32_t g, uint32_t b,
+                                      uint32_t a, uint32_t* auiPattern)
 {
-    NiTexture* newTexture = NiTexture::CreateEmpty(BSFixedString(name), false, false);
-    MemoryManager::AutoScrapBuffer buffer(width * height * 4, 8);
+    NiTexture* newTexture = NiTexture::CreateEmpty(BSFixedString(apName), false, false);
+    MemoryManager::AutoScrapBuffer buffer(auiWidth * auiHeight * 4, 8);
     uint8_t* pixel = static_cast<uint8_t*>(buffer.data);
-    for (uint32_t y = 0; y < height; ++y)
+    for (uint32_t y = 0; y < auiHeight; ++y)
     {
-        for (uint32_t x = 0; x < width; ++x)
+        for (uint32_t x = 0; x < auiWidth; ++x)
         {
-            if (mode == CREATE_DEFAULT_TEXTURE_MODE_RANDOM)
+            if (aeMode == CREATE_DEFAULT_TEXTURE_MODE_RANDOM)
             {
-                red = green = blue = alpha = BSRandom::UnsignedInt(0, 256);
+                r = g = b = a = BSRandom::UnsignedInt(0, 256);
             }
-            else if (mode == CREATE_DEFAULT_TEXTURE_MODE_VALUES)
+            else if (aeMode == CREATE_DEFAULT_TEXTURE_MODE_VALUES)
             {
-                red = green = blue = alpha = values[y * width + x];
+                r = g = b = a = auiPattern[y * auiWidth + x];
             }
-            pixel[0] = (uint8_t)red;
-            pixel[1] = (uint8_t)green;
-            pixel[2] = (uint8_t)blue;
-            pixel[3] = (uint8_t)alpha;
+            pixel[0] = (uint8_t)r;
+            pixel[1] = (uint8_t)g;
+            pixel[2] = (uint8_t)b;
+            pixel[3] = (uint8_t)a;
             pixel += 4;
         }
     }
-    newTexture->rendererTexture = BSGraphics_gRenderer.CreateTextureFromBuffer(width, height, static_cast<char*>(buffer.data),
+    newTexture->rendererTexture = BSGraphics_gRenderer.CreateTextureFromBuffer(auiWidth, auiHeight, static_cast<char*>(buffer.data),
                                                                         false, false, USAGE_DEFAULT, FORMAT_1C, false);
-    texture = newTexture;
+    aNiTexture = newTexture;
 }
 }   // namespace ns_BSGraphics_CreateDefaultTexture
 
@@ -1363,10 +1363,10 @@ struct BSGraphics_CameraStateDataArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSGraphics_CameraStateDataArray::Clear(bool freeMemory)
+void BSGraphics_CameraStateDataArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -1396,10 +1396,10 @@ struct Array
     bool BSTArray_BSGraphics_CameraStateData_BSTArrayHeapAllocator_SetAllocSize(uint32_t allocSize);
 };
 
-bool Array::BSTArray_BSGraphics_CameraStateData_BSTArrayHeapAllocator_SetAllocSize(uint32_t allocSize)
+bool Array::BSTArray_BSGraphics_CameraStateData_BSTArrayHeapAllocator_SetAllocSize(uint32_t aiAllocSize)
 {
     Functor f(&allocator);
-    return BSTArrayBase_SetAllocSize(&base, f.functor, allocator.capacity, allocSize, 0x250);
+    return BSTArrayBase_SetAllocSize(&base, f.functor, allocator.capacity, aiAllocSize, 0x250);
 }
 }   // namespace ns_BSTArray_BSGraphics_CameraStateData_BSTArrayHeapAllocator_SetAllocSize
 

@@ -63,10 +63,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool TESLevCharacter_lambda_3917b636_operator_call(const uint32_t& key, void* const& item)
+bool TESLevCharacter_lambda_3917b636_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -79,10 +79,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool TESLevCharacter_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool TESLevCharacter_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -343,41 +343,41 @@ struct AllocationContext
     void Leave() { etMemContextS = previous; }
 };
 
-bool TESLevCharacter::TESLevCharacter_Load(TESFile* file) {
-    if(TESFile_GetTESForm(file)!=46) return false;
-    TESForm_LoadForm(this,file);
+bool TESLevCharacter::TESLevCharacter_Load(TESFile* apFile) {
+    if(TESFile_GetTESForm(apFile)!=46) return false;
+    TESForm_LoadForm(this,apFile);
     typedef void (*ReadComponent)(TESLevCharacter*, TESFile*);
     typedef void (*SetEditorID)(TESLevCharacter*, const char*);
     typedef void* (*GetObjectTemplate)(TESLevCharacter*);
     do {
-        switch(TESFile_GetTESChunk(file)) {
+        switch(TESFile_GetTESChunk(apFile)) {
         case kVMAD:
-            TESForm_LoadVMData(this, file);
+            TESForm_LoadVMData(this, apFile);
             break;
                 case kMODC: {
-            float colorRemap = 0.0f;
-            TESFile_GetChunkData_uint(file, &colorRemap, sizeof(colorRemap));
-            static_cast<ModelComponent*>(this)->colorRemapScale = colorRemap;
+            float fval = 0.0f;
+            TESFile_GetChunkData_uint(apFile, &fval, sizeof(fval));
+            static_cast<ModelComponent*>(this)->colorRemapScale = fval;
             break;
         }
                 case kMODD:
         case kMODL:
         case kMODT:
         case kMOSD:
-            TESModel_LoadModelChunk(this, file);
+            TESModel_LoadModelChunk(this, apFile);
             break;
         case kOBND:
-            reinterpret_cast<ReadComponent>(ObjectForm::dispatch[43])(this, file);
+            reinterpret_cast<ReadComponent>(ObjectForm::dispatch[43])(this, apFile);
             break;
         case kEDID: {
             AllocationContext context;
             context.Enter(98);
-            ScratchChunk text;
-            MemoryManager_AutoScrapBuffer_ctor_uint64(&text, file->m_actualChunkSize, 8);
-            char* name = static_cast<char*>(text.data);
-            TESFile_GetChunkData_uint(file, name, file->m_actualChunkSize);
+            ScratchChunk buffer;
+            MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, apFile->m_actualChunkSize, 8);
+            char* name = static_cast<char*>(buffer.data);
+            TESFile_GetChunkData_uint(apFile, name, apFile->m_actualChunkSize);
             reinterpret_cast<SetEditorID>(ObjectForm::dispatch[59])(this, name);
-            MemoryManager_AutoScrapBuffer_dtor(&text);
+            MemoryManager_AutoScrapBuffer_dtor(&buffer);
             context.Leave();
             break;
         }
@@ -386,36 +386,36 @@ bool TESLevCharacter::TESLevCharacter_Load(TESFile* file) {
         case kOBML: {
             void* objectTemplate = reinterpret_cast<GetObjectTemplate>(ObjectForm::dispatch[68])(this);
             if (objectTemplate)
-                BGSMod_Template_Items_Load(objectTemplate, file);
+                BGSMod_Template_Items_Load(objectTemplate, apFile);
             break;
         }
         case kMODS: {
             uint32_t materialSwapID = 0;
-            TESFile_GetChunkData_uint(file, &materialSwapID, sizeof(materialSwapID));
+            TESFile_GetChunkData_uint(apFile, &materialSwapID, sizeof(materialSwapID));
             static_cast<ModelComponent*>(this)->colorRemapIndex = materialSwapID;
             break;
         }
         case kSTCP:
-            TESForm_LoadSoundTagComponent(this, file);
+            TESForm_LoadSoundTagComponent(this, apFile);
             break;
         case kPTRN:
-            reinterpret_cast<ReadComponent>(ObjectForm::dispatch[45])(this, file);
+            reinterpret_cast<ReadComponent>(ObjectForm::dispatch[45])(this, apFile);
             break;
 
-        case kLLKC: BGSTypedFormValuePair_Load(&list.conditionState,file); break;
-        case kLVLD: { unsigned char chance=0; TESFile_GetChunkData_uint(file,&chance,1); TESLeveledList_SetChanceNone(&list,chance); break; }
-        case kLVLF: TESFile_GetChunkData_uint(file,&list.flags,1); break;
-        case kLVLM: TESFile_GetChunkData_uint(file,&list.maxCount,1); break;
-        case kLVLG: { unsigned id=0; TESFile_GetChunkData_uint(file,&id,4); list.global=id; break; }
-        case kLVSG: { unsigned id=0; TESFile_GetChunkData_uint(file,&id,4); TESLeveledList_SetSpecialGlobal(&list,id); break; }
+        case kLLKC: BGSTypedFormValuePair_Load(&list.conditionState,apFile); break;
+        case kLVLD: { unsigned char chance=0; TESFile_GetChunkData_uint(apFile,&chance,1); TESLeveledList_SetChanceNone(&list,chance); break; }
+        case kLVLF: TESFile_GetChunkData_uint(apFile,&list.flags,1); break;
+        case kLVLM: TESFile_GetChunkData_uint(apFile,&list.maxCount,1); break;
+        case kLVLG: { unsigned id=0; TESFile_GetChunkData_uint(apFile,&id,4); list.global=id; break; }
+        case kLVSG: { unsigned id=0; TESFile_GetChunkData_uint(apFile,&id,4); TESLeveledList_SetSpecialGlobal(&list,id); break; }
         case kLLCT: case kLVLO: case kCOED: case kCTDA: case kLLOF:
-            switch(TESFile_GetTESChunk(file)) {
-            case kLLCT: { unsigned char count=0; TESFile_GetChunkData_uint(file,&count,1); TESLeveledList_AllocateNewLeveledListArray(&list,count); break; }
+            switch(TESFile_GetTESChunk(apFile)) {
+            case kLLCT: { unsigned char count=0; TESFile_GetChunkData_uint(apFile,&count,1); TESLeveledList_AllocateNewLeveledListArray(&list,count); break; }
             case kLVLO: {
-                EntryData record={};
-                TESFile_GetChunkData_uint(file,&record,sizeof(record));
-                if(file->m_currentform_sFormVersion<69) record.chance=0;
-                plastload_TESLevCharacter=TESLeveledList_AddLeveledObject(&list,record.level,record.count,record.chance,record.form,0);
+                EntryData fileLevObj={};
+                TESFile_GetChunkData_uint(apFile,&fileLevObj,sizeof(fileLevObj));
+                if(apFile->m_currentform_sFormVersion<69) fileLevObj.chance=0;
+                plastload_TESLevCharacter=TESLeveledList_AddLeveledObject(&list,fileLevObj.level,fileLevObj.count,fileLevObj.chance,fileLevObj.form,0);
                 break;
             }
             case kCOED:
@@ -425,7 +425,7 @@ bool TESLevCharacter::TESLevCharacter_Load(TESFile* file) {
                     if(MemoryManager_Instance_uiinitFence!=2) MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer,&MemoryManager_Instance_uiinitFence);
                     void* memory=MemoryManager_Allocate(&MemoryManager_Instance_cbuffer,24,0,false);
                     void* ownership=memory ? ContainerItemExtra_ctor(memory) : 0;
-                    ContainerItemExtra_Load(ownership,file);
+                    ContainerItemExtra_Load(ownership,apFile);
                     plastload_TESLevCharacter->ownership=ownership;
                     allocation.Leave();
                 }
@@ -433,7 +433,7 @@ bool TESLevCharacter::TESLevCharacter_Load(TESFile* file) {
             }
             break;
         }
-    } while(TESFile_NextChunk(file));
+    } while(TESFile_NextChunk(apFile));
     TESForm_SetInitialized(this,false);
     return true;
 }
@@ -483,10 +483,10 @@ struct TESLevCharacter {
     bool GetLevel(unsigned int value);
 };
 
-bool TESLevCharacter::GetLevel(unsigned int value)
+bool TESLevCharacter::GetLevel(unsigned int aucType)
 {
     bool result = false;
-    if ((value - 0x2d) <= 1)
+    if ((aucType - 0x2d) <= 1)
         result = true;
     return result;
 }
@@ -543,10 +543,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool TESLevCharacter_lambda_7d23d084_operator_call(const uint32_t& key, void* const& item)
+bool TESLevCharacter_lambda_7d23d084_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -557,9 +557,9 @@ namespace ns_TESLevCharacter_lambda_2be00a2a_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool TESLevCharacter_lambda_2be00a2a_operator_call(void*, void* entry)
+bool TESLevCharacter_lambda_2be00a2a_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_TESLevCharacter_lambda_2be00a2a_operator_call
@@ -570,9 +570,9 @@ namespace ns_TESLevCharacter_lambda_2be00a2a_helper_func_cdecl {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool TESLevCharacter_lambda_2be00a2a_helper_func_cdecl(void** handle)
+bool TESLevCharacter_lambda_2be00a2a_helper_func_cdecl(void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_TESLevCharacter_lambda_2be00a2a_helper_func_cdecl
@@ -584,10 +584,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool TESLevCharacter_lambda_34809c82_operator_call(void* context, ManagedObject* const& object)
+bool TESLevCharacter_lambda_34809c82_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -604,10 +604,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool TESLevCharacter_lambda_34809c82_helper_func_cdecl(ManagedObject* const& object)
+bool TESLevCharacter_lambda_34809c82_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);

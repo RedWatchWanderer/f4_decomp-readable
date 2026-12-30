@@ -372,50 +372,50 @@ static inline uint32_t ValueFormID(uint32_t index)
     return 0;
 }
 
-bool EffectSetting::Load(TESFile* file)
+bool EffectSetting::Load(TESFile* apFile)
 {
-    if (TESFile_GetTESForm(file) != 0x15)
+    if (TESFile_GetTESForm(apFile) != 0x15)
         return false;
-    LoadForm(file);
-    int32_t chunk = TESFile_GetTESChunk(file);
+    LoadForm(apFile);
+    int32_t chunk = TESFile_GetTESChunk(apFile);
     while (chunk) {
         switch (chunk) {
         case 'DAMV':
-            LoadVMData(file);
+            LoadVMData(apFile);
             break;
         case 'BODM':
             {
-                uint32_t value = 0;
-                TESFile_GetChunkData_uint(file, &value, 4);
-                debrisValue = value;
+                uint32_t uitempint = 0;
+                TESFile_GetChunkData_uint(apFile, &uitempint, 4);
+                debrisValue = uitempint;
             }
             break;
         case 'ATAD':
             {
-                EffectSettingDataSaveStruct fileData;
-                fileData.header = FileDataHeader();
-                TESFile_GetChunkData_uint(file, &fileData, sizeof(fileData));
+                EffectSettingDataSaveStruct savedData;
+                savedData.header = FileDataHeader();
+                TESFile_GetChunkData_uint(apFile, &savedData, sizeof(savedData));
                 memset(&data, 0, sizeof(data));
-                if (file->version < 0x4e) {
-                    fileData.uiPrimaryAV = ValueFormID(fileData.uiPrimaryAV);
-                    fileData.uiSecondaryAV = ValueFormID(fileData.uiSecondaryAV);
-                    fileData.uiResistVariable = ValueFormID(fileData.uiResistVariable);
-                    fileData.uiAssociatedSkill = ValueFormID(fileData.uiAssociatedSkill);
+                if (apFile->version < 0x4e) {
+                    savedData.uiPrimaryAV = ValueFormID(savedData.uiPrimaryAV);
+                    savedData.uiSecondaryAV = ValueFormID(savedData.uiSecondaryAV);
+                    savedData.uiResistVariable = ValueFormID(savedData.uiResistVariable);
+                    savedData.uiAssociatedSkill = ValueFormID(savedData.uiAssociatedSkill);
                 }
-                EffectSettingDataSaveStruct_CopyTo(&fileData, &data);
+                EffectSettingDataSaveStruct_CopyTo(&savedData, &data);
                 SetKnownFlag(0);
             }
             break;
         case 'ADTC':
-            TESCondition_Load(conditions, file);
+            TESCondition_Load(conditions, apFile);
             break;
         case 'DDNS':
             {
-                uint32_t count = file->chunkSize >> 3;
+                uint32_t count = apFile->chunkSize >> 3;
                 if (MemoryManager_Instance_uiinitFence != 2)
                     MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
                 SoundPair* pairs = (SoundPair*)ScrapHeap_Allocate(MemoryManager_Instance_cbuffer.GetThreadScrapHeap(), uint64_t(count) << 4, 8);
-                TESFile_GetChunkDataStructArrayStream_EffectSetting_SoundPair(file, pairs, count);
+                TESFile_GetChunkDataStructArrayStream_EffectSetting_SoundPair(apFile, pairs, count);
                 for (uint32_t i = 0; i < count; ++i) {
                     uint32_t size = sounds.size;
                     void* found = 0;
@@ -439,23 +439,23 @@ bool EffectSetting::Load(TESFile* file)
             {
                 ContextSave context(0x62);
                 AutoScrapBuffer buffer;
-                MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, file->chunkSize, 8);
+                MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, apFile->chunkSize, 8);
                 char* text = buffer.pPtr;
-                TESFile_GetChunkData_uint(file, text, file->chunkSize);
+                TESFile_GetChunkData_uint(apFile, text, apFile->chunkSize);
                 SetFormEditorID(text);
                 MemoryManager_AutoScrapBuffer_dtor(&buffer);
                 context.Restore();
             }
             break;
         case 'DNBO':
-            LoadBounds(file);
+            LoadBounds(apFile);
             break;
         case 'ECSE':
             {
-                uint32_t formID;
-                TESFile_GetChunkData_uint(file, &formID, 4);
-                TESForm::AddCompileIndex(formID, file);
-                EffectSetting* effect = dynamic_cast<EffectSetting*>(TESForm_GetFormByNumericID(formID));
+                uint32_t uiID;
+                TESFile_GetChunkData_uint(apFile, &uiID, 4);
+                TESForm::AddCompileIndex(uiID, apFile);
+                EffectSetting* effect = dynamic_cast<EffectSetting*>(TESForm_GetFormByNumericID(uiID));
                 if (effect) {
                     CounterEffectNode* list = &counterEffects;
                     if (list->item) {
@@ -490,28 +490,28 @@ bool EffectSetting::Load(TESFile* file)
             {
                 void* objectTemplate = GetObjectTemplate();
                 if (objectTemplate)
-                    BGSMod_Template_Items_Load(objectTemplate, file);
+                    BGSMod_Template_Items_Load(objectTemplate, apFile);
             }
             break;
         case 'MAND':
-            BGSLocalizedString_LoadChunk(description, file);
+            BGSLocalizedString_LoadChunk(description, apFile);
             break;
         case 'LLUF':
-            TESFullName_LoadFullNameChunk(this, file);
+            TESFullName_LoadFullNameChunk(this, apFile);
             break;
         case 'NRTP':
-            LoadPattern(file);
+            LoadPattern(apFile);
             break;
         case 'PCTS':
-            LoadSoundTagComponent(file);
+            LoadSoundTagComponent(apFile);
             break;
         case 'ZISK':
-            keywords.BGSKeywordForm_Load(file);
+            keywords.BGSKeywordForm_Load(apFile);
             break;
         }
-        if (!TESFile_NextChunk(file))
+        if (!TESFile_NextChunk(apFile))
             break;
-        chunk = TESFile_GetTESChunk(file);
+        chunk = TESFile_GetTESChunk(apFile);
     }
     return true;
 }
@@ -865,13 +865,13 @@ static_assert(sizeof(EffectSettingData) == 0x100, "Effect setting data layout");
 static_assert(sizeof(EffectSetting) == 0x1b0, "Effect setting layout");
 
 // src: CommonLibF4 EffectSetting and TESForm copy interface.
-void EffectSetting::Copy(TESForm* form)
+void EffectSetting::Copy(TESForm* apCopy)
 {
-    const auto* source = dynamic_cast<EffectSetting*>(form);
+    const auto* source = dynamic_cast<EffectSetting*>(apCopy);
     if (!source)
         return;
 
-    TESForm_CopyAllComponents(this, form);
+    TESForm_CopyAllComponents(this, apCopy);
     auto& target = data;
     const auto& from = source->data;
     const uint32_t noDurationOrMagnitude = (1u << 9) | (1u << 10);
@@ -1009,10 +1009,10 @@ public:
 };
 
 // src: PC_PDB_2019 0x14006f8c0
-bool EffectSetting::ShouldNegateMagnitude(const ActorValueInfo& actorValue)
+bool EffectSetting::ShouldNegateMagnitude(const ActorValueInfo& arActorValue)
 {
     const bool detrimental = (flags & kDetrimental) != 0;
-    const bool damageIncreasesValue = (actorValue.flags & ActorValueInfo::kDamageIncreasesValue) != 0;
+    const bool damageIncreasesValue = (arActorValue.flags & ActorValueInfo::kDamageIncreasesValue) != 0;
     return (detrimental && !damageIncreasesValue) || (!detrimental && damageIncreasesValue);
 }
 }   // namespace ns_EffectSetting_ShouldNegateMagnitude
@@ -1256,20 +1256,20 @@ struct EffectSetting
 
 // EffectSetting::FilterCompare (this = the candidate); the low byte of the 0/1 result is returned.
 // src: PC_PDB_2019 0x14006fb70
-uint8_t EffectSetting::FilterCompare(EffectSetting* filter,
-                   bool matchAnyFlag, uint32_t excludedFlags)
+uint8_t EffectSetting::FilterCompare(EffectSetting* apFilter,
+                   bool abAnyFlags, uint32_t aiFlagsNotSet)
 {
-    if (!filter)
+    if (!apFilter)
         return true;
 
     uint32_t accepted = 0;
-    if (!filter->validateFilter || filter->validateFilter(this, filter->filterContext))
+    if (!apFilter->validateFilter || apFilter->validateFilter(this, apFilter->filterContext))
     {
-        const uint32_t requiredFlags = filter->properties.iFlags;
+        const uint32_t requiredFlags = apFilter->properties.iFlags;
         bool flagsMatch = true;
         if (requiredFlags)
         {
-            if (matchAnyFlag)
+            if (abAnyFlags)
                 flagsMatch = (properties.iFlags & requiredFlags) != 0;
             else
                 flagsMatch = (properties.iFlags & requiredFlags) == requiredFlags;
@@ -1278,13 +1278,13 @@ uint8_t EffectSetting::FilterCompare(EffectSetting* filter,
         if (flagsMatch)
         {
             uint32_t passesExclusion = 1;
-            if (excludedFlags)
-                passesExclusion = (properties.iFlags & excludedFlags) != excludedFlags;
+            if (aiFlagsNotSet)
+                passesExclusion = (properties.iFlags & aiFlagsNotSet) != aiFlagsNotSet;
 
             if (passesExclusion)
-                accepted = properties.pAssociatedSkill == filter->properties.pAssociatedSkill &&
-                    properties.eCastingType == filter->properties.eCastingType &&
-                    properties.eDelivery == filter->properties.eDelivery;
+                accepted = properties.pAssociatedSkill == apFilter->properties.pAssociatedSkill &&
+                    properties.eCastingType == apFilter->properties.eCastingType &&
+                    properties.eDelivery == apFilter->properties.eDelivery;
         }
     }
     return static_cast<uint8_t>(accepted);
@@ -1339,10 +1339,10 @@ struct EffectSetting {
     void* GetImpactData(bool useAlt, unsigned int c);
 };
 
-void* EffectSetting::GetImpactData(bool useAlt, unsigned int c)
+void* EffectSetting::GetImpactData(bool abDualCasting, unsigned int aehkMatType)
 {
     void* result = data_pImpactDataSet;
-    if (useAlt) {
+    if (abDualCasting) {
         BGSDualCastData* o = data_pDualCastData;
         if (o) {
             void* alt = o->Data_pImpactDataSet;
@@ -1351,7 +1351,7 @@ void* EffectSetting::GetImpactData(bool useAlt, unsigned int c)
         }
     }
     if (result)
-        return BGSImpactDataSet_GetImpactData_uint(result, c);
+        return BGSImpactDataSet_GetImpactData_uint(result, aehkMatType);
     return 0;
 }
 }   // namespace ns_EffectSetting_GetImpactData
@@ -1400,15 +1400,15 @@ struct EffectSetting
 bool BGSKeywordForm_HasKeyword(const EffectSetting* effect, const BGSKeyword* keyword, const KeywordQueryContext* context);
 uint32_t EffectArchetypes_GetAssociatedFormType(int32_t archetype);
 
-bool EffectSetting::HasKeyword(const BGSKeyword* keyword, const KeywordQueryContext* context) const
+bool EffectSetting::HasKeyword(const BGSKeyword* apKeyword, const KeywordQueryContext* apData) const
 {
-    bool hasKeyword = BGSKeywordForm_HasKeyword(this, keyword, context);
-    if (!hasKeyword && EffectArchetypes_GetAssociatedFormType(GetArchetype()) == 4 && keyword)
+    bool hasKeyword = BGSKeywordForm_HasKeyword(this, apKeyword, apData);
+    if (!hasKeyword && EffectArchetypes_GetAssociatedFormType(GetArchetype()) == 4 && apKeyword)
     {
         const BGSKeyword* associated = GetAssociatedForm();
         if (!associated || associated->cFormType != 4)
             associated = 0;
-        hasKeyword = keyword == associated;
+        hasKeyword = apKeyword == associated;
     }
     return hasKeyword;
 }
@@ -1423,7 +1423,7 @@ struct EffectSetting {
     uint32_t EffectSounds_iSize;
 };
 
-extern "C" void* EffectSetting_GetSound(const EffectSetting* self, uint32_t key)
+extern "C" void* EffectSetting_GetSound(const EffectSetting* self, uint32_t aeID)
 {
     uint32_t count = self->EffectSounds_iSize;
     void* result = nullptr;
@@ -1433,7 +1433,7 @@ extern "C" void* EffectSetting_GetSound(const EffectSetting* self, uint32_t key)
             break;
         }
         uint64_t idx = static_cast<uint64_t>(i) + static_cast<uint64_t>(i);
-        if (*reinterpret_cast<uint32_t*>(self->EffectSounds_pBuffer + idx * 8) == key) {
+        if (*reinterpret_cast<uint32_t*>(self->EffectSounds_pBuffer + idx * 8) == aeID) {
             result = *reinterpret_cast<void**>(self->EffectSounds_pBuffer + idx * 8 + 8);
         }
         ++i;
@@ -1521,10 +1521,10 @@ struct EffectSetting {
     void* GetProjectile(bool useAlt);
 };
 
-void* EffectSetting::GetProjectile(bool useAlt)
+void* EffectSetting::GetProjectile(bool abDualCasting)
 {
     void* result = data_pProjectileBase;
-    if (useAlt) {
+    if (abDualCasting) {
         BGSDualCastData* o = data_pDualCastData;
         if (o) {
             void* alt = o->Data_pProjectile;
@@ -1552,10 +1552,10 @@ struct EffectSetting {
     void* GetExplosion(bool useAlt);
 };
 
-void* EffectSetting::GetExplosion(bool useAlt)
+void* EffectSetting::GetExplosion(bool abDualCasting)
 {
     void* result = data_pExplosion;
-    if (useAlt) {
+    if (abDualCasting) {
         BGSDualCastData* o = data_pDualCastData;
         if (o) {
             void* alt = o->Data_pExplosion;
@@ -1589,14 +1589,14 @@ struct EffectSetting {
     void* GetEffectShader(bool useAlt);
 };
 
-void* EffectSetting::GetEffectShader(bool useAlt)
+void* EffectSetting::GetEffectShader(bool abDualCasting)
 {
     void* result;
     if (data_pHitVisuals)
         result = data_pHitVisuals->tData_pEffectShader;
     else
         result = data_pEffectShader;
-    if (useAlt) {
+    if (abDualCasting) {
         BGSDualCastData* o = data_pDualCastData;
         if (o) {
             void* alt = o->Data_pEffectShader;
@@ -1631,14 +1631,14 @@ struct EffectSetting {
     void* GetHitEffectArt(bool useAlt);
 };
 
-void* EffectSetting::GetHitEffectArt(bool useAlt)
+void* EffectSetting::GetHitEffectArt(bool abDualCasting)
 {
     void* result;
     if (data_pHitVisuals)
         result = data_pHitVisuals->tData_pArtObject;
     else
         result = data_pHitEffectArt;
-    if (useAlt) {
+    if (abDualCasting) {
         BGSDualCastData* o = data_pDualCastData;
         if (o) {
             void* alt = o->Data_pHitEffectArt;
@@ -1666,10 +1666,10 @@ struct EffectSetting {
     void* GetImpactDataSet(bool useAlt);
 };
 
-void* EffectSetting::GetImpactDataSet(bool useAlt)
+void* EffectSetting::GetImpactDataSet(bool abDualCasting)
 {
     void* result = data_pImpactDataSet;
-    if (useAlt) {
+    if (abDualCasting) {
         BGSDualCastData* o = data_pDualCastData;
         if (o) {
             void* alt = o->Data_pImpactDataSet;
@@ -2091,46 +2091,46 @@ struct EffectSettingDataSaveStruct {
     float fAIDelayTime;
 };
 
-EffectSettingDataSaveStruct* EffectSettingDataSaveStruct_ctor(EffectSettingDataSaveStruct* record, const EffectSettingData* data)
+EffectSettingDataSaveStruct* EffectSettingDataSaveStruct_ctor(EffectSettingDataSaveStruct* record, const EffectSettingData* apData)
 {
-    record->iFlags = data->flags;
-    record->fBaseCost = data->baseCost;
-    record->uiAssociatedForm = data->associatedForm ? data->associatedForm->formID : 0;
-    record->uiAssociatedSkill = data->associatedSkill ? data->associatedSkill->formID : 0;
-    record->uiResistVariable = data->resistVariable ? data->resistVariable->formID : 0;
-    record->iNumCounterEffects = data->numCounterEffects;
-    record->uiLight = data->light ? data->light->formID : 0;
-    record->fTaperWeight = data->taperWeight;
-    record->uiEffectShader = data->effectShader ? data->effectShader->formID : 0;
-    record->uiEnchantEffect = data->enchantEffect ? data->enchantEffect->formID : 0;
-    record->iMinimumSkill = data->minimumSkill;
-    record->iSpellmakingArea = data->spellmakingArea;
-    record->fSpellmakingChargeTime = data->spellmakingChargeTime;
-    record->fTaperCurve = data->taperCurve;
-    record->fTaperDuration = data->taperDuration;
-    record->fSecondaryAVWeight = data->secondaryAVWeight;
-    record->eArchetype = data->archetype;
-    record->uiPrimaryAV = data->primaryAV ? data->primaryAV->formID : 0;
-    record->uiProjectileBase = data->projectileBase ? data->projectileBase->formID : 0;
-    record->uiExplosion = data->explosion ? data->explosion->formID : 0;
-    record->eCastingType = data->castingType;
-    record->eDelivery = data->delivery;
-    record->uiSecondaryAV = data->secondaryAV ? data->secondaryAV->formID : 0;
-    record->uiCastingArt = data->castingArt ? data->castingArt->formID : 0;
-    record->uiHitEffectArt = data->hitEffectArt ? data->hitEffectArt->formID : 0;
-    record->uiImpactDataSet = data->impactDataSet ? data->impactDataSet->formID : 0;
-    record->fSkillUsageMult = data->skillUsageMult;
-    record->uiDualCastData = data->dualCastData ? data->dualCastData->formID : 0;
-    record->fDualCastScale = data->dualCastScale;
-    record->uiEnchantEffectArt = data->enchantEffectArt ? data->enchantEffectArt->formID : 0;
-    record->uiHitVisuals = data->hitVisuals ? data->hitVisuals->formID : 0;
-    record->uiEnchantVisuals = data->enchantVisuals ? data->enchantVisuals->formID : 0;
-    record->uiEquipAbility = data->equipAbility ? data->equipAbility->formID : 0;
-    record->uiImageSpaceMod = data->imageSpaceMod ? data->imageSpaceMod->formID : 0;
-    record->uiPerk = data->perk ? data->perk->formID : 0;
-    record->eCastingSoundLevel = data->castingSoundLevel;
-    record->fAIScore = data->aiScore;
-    record->fAIDelayTime = data->aiDelayTime;
+    record->iFlags = apData->flags;
+    record->fBaseCost = apData->baseCost;
+    record->uiAssociatedForm = apData->associatedForm ? apData->associatedForm->formID : 0;
+    record->uiAssociatedSkill = apData->associatedSkill ? apData->associatedSkill->formID : 0;
+    record->uiResistVariable = apData->resistVariable ? apData->resistVariable->formID : 0;
+    record->iNumCounterEffects = apData->numCounterEffects;
+    record->uiLight = apData->light ? apData->light->formID : 0;
+    record->fTaperWeight = apData->taperWeight;
+    record->uiEffectShader = apData->effectShader ? apData->effectShader->formID : 0;
+    record->uiEnchantEffect = apData->enchantEffect ? apData->enchantEffect->formID : 0;
+    record->iMinimumSkill = apData->minimumSkill;
+    record->iSpellmakingArea = apData->spellmakingArea;
+    record->fSpellmakingChargeTime = apData->spellmakingChargeTime;
+    record->fTaperCurve = apData->taperCurve;
+    record->fTaperDuration = apData->taperDuration;
+    record->fSecondaryAVWeight = apData->secondaryAVWeight;
+    record->eArchetype = apData->archetype;
+    record->uiPrimaryAV = apData->primaryAV ? apData->primaryAV->formID : 0;
+    record->uiProjectileBase = apData->projectileBase ? apData->projectileBase->formID : 0;
+    record->uiExplosion = apData->explosion ? apData->explosion->formID : 0;
+    record->eCastingType = apData->castingType;
+    record->eDelivery = apData->delivery;
+    record->uiSecondaryAV = apData->secondaryAV ? apData->secondaryAV->formID : 0;
+    record->uiCastingArt = apData->castingArt ? apData->castingArt->formID : 0;
+    record->uiHitEffectArt = apData->hitEffectArt ? apData->hitEffectArt->formID : 0;
+    record->uiImpactDataSet = apData->impactDataSet ? apData->impactDataSet->formID : 0;
+    record->fSkillUsageMult = apData->skillUsageMult;
+    record->uiDualCastData = apData->dualCastData ? apData->dualCastData->formID : 0;
+    record->fDualCastScale = apData->dualCastScale;
+    record->uiEnchantEffectArt = apData->enchantEffectArt ? apData->enchantEffectArt->formID : 0;
+    record->uiHitVisuals = apData->hitVisuals ? apData->hitVisuals->formID : 0;
+    record->uiEnchantVisuals = apData->enchantVisuals ? apData->enchantVisuals->formID : 0;
+    record->uiEquipAbility = apData->equipAbility ? apData->equipAbility->formID : 0;
+    record->uiImageSpaceMod = apData->imageSpaceMod ? apData->imageSpaceMod->formID : 0;
+    record->uiPerk = apData->perk ? apData->perk->formID : 0;
+    record->eCastingSoundLevel = apData->castingSoundLevel;
+    record->fAIScore = apData->aiScore;
+    record->fAIDelayTime = apData->aiDelayTime;
     return record;
 }
 }   // namespace ns_EffectSettingDataSaveStruct_ctor_EffectSetting
@@ -2237,10 +2237,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool EffectSetting_lambda_eec18c97_operator_call(const uint32_t& key, void* const& item)
+bool EffectSetting_lambda_eec18c97_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -2253,10 +2253,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool EffectSetting_lambda_b83466ef_operator_call(const uint32_t& key, void* const& item)
+bool EffectSetting_lambda_b83466ef_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -2267,9 +2267,9 @@ namespace ns_EffectSetting_lambda_df349516_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool EffectSetting_lambda_df349516_operator_call(void*, void* entry)
+bool EffectSetting_lambda_df349516_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_EffectSetting_lambda_df349516_operator_call
@@ -2280,9 +2280,9 @@ namespace ns_EffectSetting_lambda_df349516_helper_func_cdecl {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool EffectSetting_lambda_df349516_helper_func_cdecl(void** handle)
+bool EffectSetting_lambda_df349516_helper_func_cdecl(void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_EffectSetting_lambda_df349516_helper_func_cdecl
@@ -2294,10 +2294,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool EffectSetting_lambda_eb52168d_operator_call(void* context, ManagedObject* const& object)
+bool EffectSetting_lambda_eb52168d_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -2314,10 +2314,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool EffectSetting_lambda_eb52168d_helper_func_cdecl(ManagedObject* const& object)
+bool EffectSetting_lambda_eb52168d_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -2345,7 +2345,7 @@ struct Elem1_0
 	unsigned __int64 u8;
 };
 
-unsigned int BSTArray_Add_EffectSetting(Object* apThis, unsigned int auiArg1, unsigned __int64 auiArg2)
+unsigned int BSTArray_Add_EffectSetting(Object* apThis, unsigned int aP0, unsigned __int64 aP1)
 {
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
@@ -2355,8 +2355,8 @@ unsigned int BSTArray_Add_EffectSetting(Object* apThis, unsigned int auiArg1, un
 	Elem1_0* v1 = (Elem1_0*)&((Elem1_0*)apThis->k0.data)[(unsigned __int64)((unsigned int)r0)];
 	if (v1)
 	{
-	v1->u0 = (unsigned int)auiArg1;
-	v1->u8 = auiArg2;
+	v1->u0 = (unsigned int)aP0;
+	v1->u8 = aP1;
 	}
 	}
 	return r0;
@@ -2418,29 +2418,29 @@ void BSStreamer_ScrapAllocator_Allocate(BufferedSubrecord* buffer);
 void BSStreamer_ScrapAllocator_Free(BufferedSubrecord* buffer);
 bool TESFile_GetChunkData_uint(PluginFile* file, void* buffer, uint32_t size);
 
-bool TESFile_GetChunkDataStructArrayStream_EffectSetting_SoundPair(PluginFile* file, SoundPair* entries, uint32_t count)
+bool TESFile_GetChunkDataStructArrayStream_EffectSetting_SoundPair(PluginFile* file, SoundPair* apData, uint32_t auiCount)
 {
     const SubrecordHeader& subrecord = *reinterpret_cast<const SubrecordHeader*>(
         reinterpret_cast<const uint8_t*>(file) + 0x2b0);
-    BufferedSubrecord buffer;
-    buffer.storage.size = subrecord.size;
-    BSStreamer_ScrapAllocator_Allocate(&buffer);
+    BufferedSubrecord streamer;
+    streamer.storage.size = subrecord.size;
+    BSStreamer_ScrapAllocator_Allocate(&streamer);
 
-    buffer.reader.cursor = buffer.storage.data;
-    buffer.reader.recordTag = subrecord.recordTag;
-    bool loaded = TESFile_GetChunkData_uint(file, buffer.storage.data, subrecord.size);
+    streamer.reader.cursor = streamer.storage.data;
+    streamer.reader.recordTag = subrecord.recordTag;
+    bool loaded = TESFile_GetChunkData_uint(file, streamer.storage.data, subrecord.size);
     if (loaded)
     {
-        for (uint32_t index = 0; index < count; ++index)
+        for (uint32_t index = 0; index < auiCount; ++index)
         {
             uint32_t identifier = 0;
-            buffer.reader.ReadWord(entries[index].payload);
-            buffer.reader.ReadWord(&identifier);
-            entries[index].pSound = identifier;
+            streamer.reader.ReadWord(apData[index].payload);
+            streamer.reader.ReadWord(&identifier);
+            apData[index].pSound = identifier;
         }
     }
 
-    BSStreamer_ScrapAllocator_Free(&buffer);
+    BSStreamer_ScrapAllocator_Free(&streamer);
     return loaded;
 }
 }   // namespace ns_TESFile_GetChunkDataStructArrayStream_EffectSetting_SoundPair
@@ -2481,17 +2481,17 @@ union FormIdSlot
 // The form stored in the slot is looked up through its own file's compile index,
 // which the caller also gets back. Returns false when nothing was found, true when
 // there was nothing to look up.
-bool TESForm_InitItemT_TESForm(FormIdSlot* slot, uint32_t* outIndex, void* form)
+bool TESForm_InitItemT_TESForm(FormIdSlot* apData, uint32_t* auiID, void* apOwner)
 {
-    uint32_t index = slot->formId;
-    *outIndex = index;
-    if (index == 0 || form == nullptr)
+    uint32_t index = apData->formId;
+    *auiID = index;
+    if (index == 0 || apOwner == nullptr)
         return true;
 
-    void* file = TESForm_GetFile(form, -1);
-    TESForm_AddCompileIndex(*outIndex, file);
-    void* result = TESForm_GetFormByNumericID(*outIndex);
-    slot->form = result;
+    void* file = TESForm_GetFile(apOwner, -1);
+    TESForm_AddCompileIndex(*auiID, file);
+    void* result = TESForm_GetFormByNumericID(*auiID);
+    apData->form = result;
     return result != 0;
 }
 }   // namespace ns_TESForm_InitItemT_TESForm_EffectSetting_2
@@ -2511,14 +2511,14 @@ union ActorValueReference
     ActorValueInfo* value;
 };
 
-bool TESForm_InitItemTT_ActorValueInfo(ActorValueReference* reference, uint32_t* formId, PluginFile* file)
+bool TESForm_InitItemTT_ActorValueInfo(ActorValueReference* apData, uint32_t* auiID, PluginFile* apOwner)
 {
-    *formId = reference->formId;
-    if (*formId && file)
+    *auiID = apData->formId;
+    if (*auiID && apOwner)
     {
-        TESForm_AddCompileIndex(formId, TESForm_GetFile(file, -1));
-        ActorValueInfo* resolved = dynamic_cast<ActorValueInfo*>(TESForm_GetFormByNumericID(*formId));
-        reference->value = resolved;
+        TESForm_AddCompileIndex(auiID, TESForm_GetFile(apOwner, -1));
+        ActorValueInfo* resolved = dynamic_cast<ActorValueInfo*>(TESForm_GetFormByNumericID(*auiID));
+        apData->value = resolved;
         return resolved ? true : false;
     }
     return true;
@@ -2548,15 +2548,15 @@ extern TESFile* TESForm_GetFile(TESForm* owner, int index);
 extern void TESForm_AddCompileIndex(uint32_t& id, TESFile* file);
 extern TESForm* TESForm_GetFormByNumericID(uint32_t id);
 
-bool TESForm_InitItemTT_BGSDualCastData(FormReference<BGSDualCastData>& reference, uint32_t& id, TESForm* owner)
+bool TESForm_InitItemTT_BGSDualCastData(FormReference<BGSDualCastData>& apData, uint32_t& auiID, TESForm* apOwner)
 {
     bool resolved = true;
-    id = reference.id;
-    if (id && owner) {
-        TESForm_AddCompileIndex(id, TESForm_GetFile(owner, -1));
-        TESForm* form = TESForm_GetFormByNumericID(id);
-        reference.form = dynamic_cast<BGSDualCastData*>(form);
-        resolved = reference.form != 0;
+    auiID = apData.id;
+    if (auiID && apOwner) {
+        TESForm_AddCompileIndex(auiID, TESForm_GetFile(apOwner, -1));
+        TESForm* form = TESForm_GetFormByNumericID(auiID);
+        apData.form = dynamic_cast<BGSDualCastData*>(form);
+        resolved = apData.form != 0;
     }
     return resolved;
 }
@@ -2586,15 +2586,15 @@ extern TESFile* TESForm_GetFile(TESForm* owner, int index);
 extern void TESForm_AddCompileIndex(uint32_t& id, TESFile* file);
 extern TESForm* TESForm_GetFormByNumericID(uint32_t id);
 
-bool TESForm_InitItemTT_BGSPerk_TESForm_DefaultFormIDResolver_BGSPerk(FormReference<BGSPerk>& reference, uint32_t& id, TESForm* owner)
+bool TESForm_InitItemTT_BGSPerk_TESForm_DefaultFormIDResolver_BGSPerk(FormReference<BGSPerk>& apData, uint32_t& auiID, TESForm* apOwner)
 {
     bool resolved = true;
-    id = reference.id;
-    if (id && owner) {
-        TESForm_AddCompileIndex(id, TESForm_GetFile(owner, -1));
-        TESForm* form = TESForm_GetFormByNumericID(id);
-        reference.form = dynamic_cast<BGSPerk*>(form);
-        resolved = reference.form != 0;
+    auiID = apData.id;
+    if (auiID && apOwner) {
+        TESForm_AddCompileIndex(auiID, TESForm_GetFile(apOwner, -1));
+        TESForm* form = TESForm_GetFormByNumericID(auiID);
+        apData.form = dynamic_cast<BGSPerk*>(form);
+        resolved = apData.form != 0;
     }
     return resolved;
 }
@@ -2624,15 +2624,15 @@ extern TESFile* TESForm_GetFile(TESForm* owner, int index);
 extern void TESForm_AddCompileIndex(uint32_t& id, TESFile* file);
 extern TESForm* TESForm_GetFormByNumericID(uint32_t id);
 
-bool TESForm_InitItemTT_BGSReferenceEffect(FormReference<BGSReferenceEffect>& reference, uint32_t& id, TESForm* owner)
+bool TESForm_InitItemTT_BGSReferenceEffect(FormReference<BGSReferenceEffect>& apData, uint32_t& auiID, TESForm* apOwner)
 {
     bool resolved = true;
-    id = reference.id;
-    if (id && owner) {
-        TESForm_AddCompileIndex(id, TESForm_GetFile(owner, -1));
-        TESForm* form = TESForm_GetFormByNumericID(id);
-        reference.form = dynamic_cast<BGSReferenceEffect*>(form);
-        resolved = reference.form != 0;
+    auiID = apData.id;
+    if (auiID && apOwner) {
+        TESForm_AddCompileIndex(auiID, TESForm_GetFile(apOwner, -1));
+        TESForm* form = TESForm_GetFormByNumericID(auiID);
+        apData.form = dynamic_cast<BGSReferenceEffect*>(form);
+        resolved = apData.form != 0;
     }
     return resolved;
 }
@@ -2658,13 +2658,13 @@ LoadBuffer* TESForm_GetFile(LoadContext* context, int32_t sourceIndex);
 void TESForm_AddCompileIndex(uint32_t* id, LoadBuffer* buffer);
 Form* TESForm_GetFormByNumericID(uint32_t id);
 
-bool TESForm::TESForm_InitItemTT_TESForm_TESForm_DefaultFormIDResolver_TESForm(uint32_t& id, LoadContext* context)
+bool TESForm::TESForm_InitItemTT_TESForm_TESForm_DefaultFormIDResolver_TESForm(uint32_t& auiID, LoadContext* apOwner)
 {
-    id = serializedId;
-    if (id && context)
+    auiID = serializedId;
+    if (auiID && apOwner)
     {
-        TESForm_AddCompileIndex(&id, TESForm_GetFile(context, -1));
-        Form* resolved = TESForm_GetFormByNumericID(id);
+        TESForm_AddCompileIndex(&auiID, TESForm_GetFile(apOwner, -1));
+        Form* resolved = TESForm_GetFormByNumericID(auiID);
         form = resolved;
         return resolved != 0;
     }
@@ -2695,15 +2695,15 @@ extern TESFile* TESForm_GetFile(TESForm* owner, int index);
 extern void TESForm_AddCompileIndex(uint32_t& id, TESFile* file);
 extern TESForm* TESForm_GetFormByNumericID(uint32_t id);
 
-bool TESForm_InitItemTT_TESImageSpaceModifier(FormReference<TESImageSpaceModifier>& reference, uint32_t& id, TESForm* owner)
+bool TESForm_InitItemTT_TESImageSpaceModifier(FormReference<TESImageSpaceModifier>& apData, uint32_t& auiID, TESForm* apOwner)
 {
     bool resolved = true;
-    id = reference.id;
-    if (id && owner) {
-        TESForm_AddCompileIndex(id, TESForm_GetFile(owner, -1));
-        TESForm* form = TESForm_GetFormByNumericID(id);
-        reference.form = dynamic_cast<TESImageSpaceModifier*>(form);
-        resolved = reference.form != 0;
+    auiID = apData.id;
+    if (auiID && apOwner) {
+        TESForm_AddCompileIndex(auiID, TESForm_GetFile(apOwner, -1));
+        TESForm* form = TESForm_GetFormByNumericID(auiID);
+        apData.form = dynamic_cast<TESImageSpaceModifier*>(form);
+        resolved = apData.form != 0;
     }
     return resolved;
 }
@@ -2734,15 +2734,15 @@ extern TESFile* TESForm_GetFile(TESForm* owner, int index);
 extern void TESForm_AddCompileIndex(uint32_t& id, TESFile* file);
 extern TESForm* TESForm_GetFormByNumericID(uint32_t id);
 
-bool TESForm_InitItemTT_TESObjectLIGH(FormReference<TESObjectLIGH>& reference, uint32_t& id, TESForm* owner)
+bool TESForm_InitItemTT_TESObjectLIGH(FormReference<TESObjectLIGH>& apData, uint32_t& auiID, TESForm* apOwner)
 {
     bool resolved = true;
-    id = reference.id;
-    if (id && owner) {
-        TESForm_AddCompileIndex(id, TESForm_GetFile(owner, -1));
-        TESForm* form = TESForm_GetFormByNumericID(id);
-        reference.form = dynamic_cast<TESObjectLIGH*>(form);
-        resolved = reference.form != 0;
+    auiID = apData.id;
+    if (auiID && apOwner) {
+        TESForm_AddCompileIndex(auiID, TESForm_GetFile(apOwner, -1));
+        TESForm* form = TESForm_GetFormByNumericID(auiID);
+        apData.form = dynamic_cast<TESObjectLIGH*>(form);
+        resolved = apData.form != 0;
     }
     return resolved;
 }
@@ -3024,10 +3024,10 @@ class ActorValueInfo : public TESForm {};
 extern TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 
 // src: RTTI for TESForm and ActorValueInfo; looks up a form and checks the requested type.
-ActorValueInfo* LookupActorValueInfo(void* context, const uint32_t* formID)
+ActorValueInfo* LookupActorValueInfo(void* context, const uint32_t* auiID)
 {
     (void)context;
-    return dynamic_cast<ActorValueInfo*>(TESForm_GetFormByNumericID(*formID));
+    return dynamic_cast<ActorValueInfo*>(TESForm_GetFormByNumericID(*auiID));
 }
 }   // namespace ns_TESForm_DefaultFormIDResolver_ActorValueInfo_operator_call
 
@@ -3037,10 +3037,10 @@ class BGSDualCastData : public TESForm {};
 extern TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 
 // src: RTTI for TESForm and BGSDualCastData; looks up a form and checks the requested type.
-BGSDualCastData* LookupDualCastData(void* context, const uint32_t* formID)
+BGSDualCastData* LookupDualCastData(void* context, const uint32_t* auiID)
 {
     (void)context;
-    return dynamic_cast<BGSDualCastData*>(TESForm_GetFormByNumericID(*formID));
+    return dynamic_cast<BGSDualCastData*>(TESForm_GetFormByNumericID(*auiID));
 }
 }   // namespace ns_TESForm_DefaultFormIDResolver_BGSDualCastData_operator_call
 
@@ -3049,10 +3049,10 @@ namespace ns_TESForm_DefaultFormIDResolver_BGSPerk_operator_call {
 extern TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 
 // src: RTTI for TESForm and BGSPerk; looks up a form and checks the requested type.
-BGSPerk* LookupPerk(void* context, const uint32_t* formID)
+BGSPerk* LookupPerk(void* context, const uint32_t* auiID)
 {
     (void)context;
-    return dynamic_cast<BGSPerk*>(TESForm_GetFormByNumericID(*formID));
+    return dynamic_cast<BGSPerk*>(TESForm_GetFormByNumericID(*auiID));
 }
 }   // namespace ns_TESForm_DefaultFormIDResolver_BGSPerk_operator_call
 
@@ -3066,9 +3066,9 @@ struct FormID
 
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 
-BGSReferenceEffect* TESForm_DefaultFormIDResolver_BGSReferenceEffect_operator_call(const void* resolver, const FormID& formID)
+BGSReferenceEffect* TESForm_DefaultFormIDResolver_BGSReferenceEffect_operator_call(const void* resolver, const FormID& auiID)
 {
-    return dynamic_cast<BGSReferenceEffect*>(TESForm_GetFormByNumericID(formID.value));
+    return dynamic_cast<BGSReferenceEffect*>(TESForm_GetFormByNumericID(auiID.value));
 }
 }   // namespace ns_TESForm_DefaultFormIDResolver_BGSReferenceEffect_operator_call
 
@@ -3078,10 +3078,10 @@ class TESImageSpaceModifier : public TESForm {};
 extern TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 
 // src: RTTI for TESForm and TESImageSpaceModifier; looks up a form and checks the requested type.
-TESImageSpaceModifier* LookupImageSpaceModifier(void* context, const uint32_t* formID)
+TESImageSpaceModifier* LookupImageSpaceModifier(void* context, const uint32_t* auiID)
 {
     (void)context;
-    return dynamic_cast<TESImageSpaceModifier*>(TESForm_GetFormByNumericID(*formID));
+    return dynamic_cast<TESImageSpaceModifier*>(TESForm_GetFormByNumericID(*auiID));
 }
 }   // namespace ns_TESForm_DefaultFormIDResolver_TESImageSpaceModifier_operator_call
 
@@ -3091,10 +3091,10 @@ class TESObjectLIGH : public TESForm {};
 extern TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 
 // src: RTTI for TESForm and TESObjectLIGH; looks up a form and checks the requested type.
-TESObjectLIGH* LookupLightForm(void* context, const uint32_t* formID)
+TESObjectLIGH* LookupLightForm(void* context, const uint32_t* auiID)
 {
     (void)context;
-    return dynamic_cast<TESObjectLIGH*>(TESForm_GetFormByNumericID(*formID));
+    return dynamic_cast<TESObjectLIGH*>(TESForm_GetFormByNumericID(*auiID));
 }
 }   // namespace ns_TESForm_DefaultFormIDResolver_TESObjectLIGH_operator_call
 
@@ -3244,12 +3244,12 @@ struct PairEntryArray : BSTArrayHeapAllocator, BSTArrayBase
 };
 
 // Appends a copy of the element and hands back its index, or -1 when the array could not grow.
-uint32_t BSTArray_EffectSetting_SoundPair_BSTArrayHeapAllocator_Add(PairEntryArray* array, const SoundPair& value)
+uint32_t BSTArray_EffectSetting_SoundPair_BSTArrayHeapAllocator_Add(PairEntryArray* array, const SoundPair& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
-    const uint32_t index = array->AddUninitialized(allocator, array->capacity, sizeof(value));
+    const uint32_t index = array->AddUninitialized(allocator, array->capacity, sizeof(aValue));
     if (index != uint32_t(-1))
-        ::new (static_cast<SoundPair*>(array->data) + index) SoundPair(value);
+        ::new (static_cast<SoundPair*>(array->data) + index) SoundPair(aValue);
     return index;
 }
 }   // namespace ns_BSTArray_EffectSetting_SoundPair_BSTArrayHeapAllocator_Add
@@ -3280,22 +3280,22 @@ inline void* AllocateEffectNode()
 
 typedef EffectNode* (*MakeEffectNode)(Effect* previous, void* context);
 
-void BSSimpleList_EffectSetting_AddHead(EffectNode* head, const EffectNode& replacement,
-                    MakeEffectNode makeNode, void* context)
+void BSSimpleList_EffectSetting_AddHead(EffectNode* head, const EffectNode& item,
+                    MakeEffectNode apAllocateFn, void* apArg)
 {
-    Effect* incoming = replacement.effect;
+    Effect* incoming = item.effect;
     if (incoming)
     {
         if (head->effect)
         {
             EffectNode* saved;
-            if (makeNode)
-                saved = makeNode(head->effect, context);
+            if (apAllocateFn)
+                saved = apAllocateFn(head->effect, apArg);
             else
                 saved = new (AllocateEffectNode()) EffectNode(head->effect);
             saved->next = head->next;
             head->next = saved;
-            incoming = replacement.effect;
+            incoming = item.effect;
         }
         head->effect = incoming;
     }
@@ -3330,10 +3330,10 @@ struct EffectSetting_SoundPairArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void EffectSetting_SoundPairArray::Clear(bool freeMemory)
+void EffectSetting_SoundPairArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -3613,9 +3613,9 @@ bool TESForm_IsBoundObject()
 namespace ns_BGSDualCastData_IsFlagSet {
 class EffectSetting;
 
-bool BGSDualCastData_IsFlagSet(const EffectSetting* setting, uint32_t mask)
+bool BGSDualCastData_IsFlagSet(const EffectSetting* setting, uint32_t aeFlag)
 {
-    return (*reinterpret_cast<const uint32_t*>(reinterpret_cast<const uint8_t*>(setting) + 0x90) & mask) != 0;
+    return (*reinterpret_cast<const uint32_t*>(reinterpret_cast<const uint8_t*>(setting) + 0x90) & aeFlag) != 0;
 }
 }   // namespace ns_BGSDualCastData_IsFlagSet
 
@@ -3623,9 +3623,9 @@ bool BGSDualCastData_IsFlagSet(const EffectSetting* setting, uint32_t mask)
 namespace ns_BGSExplosion_IsFlagSet {
 class EffectSetting;
 
-bool BGSExplosion_IsFlagSet(const EffectSetting* setting, uint32_t mask)
+bool BGSExplosion_IsFlagSet(const EffectSetting* setting, uint32_t aeFlag)
 {
-    return (*reinterpret_cast<const uint32_t*>(reinterpret_cast<const uint8_t*>(setting) + 0x134) & mask) != 0;
+    return (*reinterpret_cast<const uint32_t*>(reinterpret_cast<const uint8_t*>(setting) + 0x134) & aeFlag) != 0;
 }
 }   // namespace ns_BGSExplosion_IsFlagSet
 
@@ -3634,10 +3634,10 @@ namespace ns_EffectSetting_IsFlagSetAll {
 class EffectSetting;
 
 // src: reasoned name; requires every requested base-effect flag.
-bool HasAllEffectFlags(const EffectSetting* setting, uint32_t mask)
+bool HasAllEffectFlags(const EffectSetting* setting, uint32_t aiFlags)
 {
     uint32_t flags = *reinterpret_cast<const uint32_t*>(reinterpret_cast<const uint8_t*>(setting) + 0x70);
-    return (flags & mask) == mask;
+    return (flags & aiFlags) == aiFlags;
 }
 }   // namespace ns_EffectSetting_IsFlagSetAll
 
@@ -3701,15 +3701,15 @@ struct EffectSetting_SoundPairArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void EffectSetting_SoundPairArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void EffectSetting_SoundPairArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, 16  /* sizeof(EffectSetting::SoundPair) */);
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 16  /* sizeof(EffectSetting::SoundPair) */);
 }
 }   // namespace ns_BSTArray_EffectSetting_SoundPair_BSTArrayHeapAllocator_MoveItems
 
 // @f4 0x140071e80
 namespace ns_BSTArray_EffectSetting_SoundPair_BSTArrayHeapAllocator_Remove {
-void BSTArray_EffectSetting_SoundPair_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
+void BSTArray_EffectSetting_SoundPair_BSTArrayHeapAllocator_Remove(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
@@ -3717,13 +3717,13 @@ void BSTArray_EffectSetting_SoundPair_BSTArrayHeapAllocator_Remove(void* storage
     };
     ArrayStorage* array = static_cast<ArrayStorage*>(storage);
 
-    if (count == array->elements.size) {
+    if (aiHowMany == array->elements.size) {
         if (array->allocator.data)
             array->elements.size = 0;
     } else {
-        array->elements.MoveItems(array->allocator.data, first, first + count,
-                                  array->elements.size - first - count, 16);
-        array->elements.size -= count;
+        array->elements.MoveItems(array->allocator.data, aiIndex, aiIndex + aiHowMany,
+                                  array->elements.size - aiIndex - aiHowMany, 16);
+        array->elements.size -= aiHowMany;
     }
 }
 }   // namespace ns_BSTArray_EffectSetting_SoundPair_BSTArrayHeapAllocator_Remove
@@ -3744,15 +3744,15 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void BSSimpleList_EffectSetting_RemoveAll(void** self, void (*fn)(void*, void*), void* ctx) {
+void BSSimpleList_EffectSetting_RemoveAll(void** self, void (*apDeallocateFn)(void*, void*), void* apArg) {
     if (self[1] != nullptr) {
         void* next;
         do {
             void** node = static_cast<void**>(self[1]);
             next = node[1];
             node[1] = nullptr;
-            if (fn != nullptr) {
-                fn(self[1], ctx);
+            if (apDeallocateFn != nullptr) {
+                apDeallocateFn(self[1], apArg);
             } else {
                 void* p = self[1];
                 if (p != nullptr) {

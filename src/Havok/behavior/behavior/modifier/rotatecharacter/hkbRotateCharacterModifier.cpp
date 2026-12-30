@@ -338,10 +338,10 @@ public:
   virtual ~hkbRotateCharacterModifier();
   hkbRotateCharacterModifier(hkFinishLoadedObjectFlag f);
 };
-hkbRotateCharacterModifier::hkbRotateCharacterModifier(hkFinishLoadedObjectFlag f)
-  : hkbModifier(f)
+hkbRotateCharacterModifier::hkbRotateCharacterModifier(hkFinishLoadedObjectFlag flag)
+  : hkbModifier(flag)
 {
-  if (f.m_finishing) m_flagByte = 0x57;
+  if (flag.m_finishing) m_flagByte = 0x57;
 }
 }   // namespace ns_hkbRotateCharacterModifier_ctor_hkFinishLoadedObjectFlag
 
@@ -368,10 +368,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkbRotateCharacterModifier_operator_new(unsigned long long value)
+void hkbRotateCharacterModifier_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkbRotateCharacterModifier_operator_new
 

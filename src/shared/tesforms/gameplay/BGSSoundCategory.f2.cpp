@@ -12,17 +12,17 @@ struct BGSSoundCategory
     void SetMinFrequencyMult(float value);
 };
 
-void BGSSoundCategory::SetMinFrequencyMult(float value)
+void BGSSoundCategory::SetMinFrequencyMult(float afMultiplier)
 {
-    if (value > real_3f800000)
+    if (afMultiplier > real_3f800000)
     {
         fMinFrequencyMult = real_3f800000;
         return;
     }
-    if (value < real_3dcccccd)
+    if (afMultiplier < real_3dcccccd)
     {
         fMinFrequencyMult = real_3dcccccd;
         return;
     }
-    fMinFrequencyMult = value;
+    fMinFrequencyMult = afMultiplier;
 }

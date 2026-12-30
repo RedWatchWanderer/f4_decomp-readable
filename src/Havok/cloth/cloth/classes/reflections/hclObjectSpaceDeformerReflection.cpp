@@ -107,15 +107,15 @@ struct ThreadContext
     DeferredTask* unk58;
 };
 
-void hclObjectSpaceDeformer_operator_delete(DeferredTask* task)
+void hclObjectSpaceDeformer_operator_delete(DeferredTask* p)
 {
-    if (task == 0)
+    if (p == 0)
         return;
     void* tls = ((void* (*)(uint32_t))imp_TlsGetValue)(hkMemoryRouter_s_memoryRouter);
     ThreadContext* context = (ThreadContext*)tls;
     DeferredTask* queue = context->unk58;
     void** vtable = *(void***)queue;
-    ((void (__stdcall *)(DeferredTask*, DeferredTask*, uint32_t))vtable[2])(queue, task, 0x58);
+    ((void (__stdcall *)(DeferredTask*, DeferredTask*, uint32_t))vtable[2])(queue, p, 0x58);
 }
 }   // namespace ns_hclObjectSpaceDeformer_operator_delete
 

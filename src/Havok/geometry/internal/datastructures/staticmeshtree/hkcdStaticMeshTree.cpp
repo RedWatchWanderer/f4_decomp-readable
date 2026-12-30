@@ -140,16 +140,16 @@ hkcdStaticMeshTreeBase::Edge hkcdStaticMeshTreeBase::Connectivity::link(const Ed
                 }
                 keyIdx += side;
             }
-            const uint8_t lnk = locals[keyIdx];
-            const uint32_t lnkKey = (lnk & 0x80)
-                ? globals[lnk & 0x7f]
-                : (static_cast<uint32_t>(section << 8) | (static_cast<uint32_t>(lnk) << 1));
+            const uint8_t index = locals[keyIdx];
+            const uint32_t lnkKey = (index & 0x80)
+                ? globals[index & 0x7f]
+                : (static_cast<uint32_t>(section << 8) | (static_cast<uint32_t>(index) << 1));
             if (lnkKey != 0xffffffffu) {
                 const uint8_t edgeData = static_cast<uint8_t>((locals[4] >> (keyIdx * 2)) & 3);
                 if (isQuad(lnkKey)) {
-                    const uint32_t lnkSide = edgeData >> 1;
-                    const uint32_t lnkIdx = (edgeData & 1) + lnkSide;
-                    return Edge(lnkKey | lnkSide, lnkIdx);
+                    const uint32_t lnkTriangle = edgeData >> 1;
+                    const uint32_t lnkIdx = (edgeData & 1) + lnkTriangle;
+                    return Edge(lnkKey | lnkTriangle, lnkIdx);
                 }
                 return Edge(lnkKey, edgeData);
             }
@@ -655,15 +655,15 @@ public:
 // src: PC_PDB_2019 0x14186f980
 bool hkcdStaticMeshTreeBase::getSectionFilter(const hkArray& filter, int section) const
 {
-    const unsigned int* bits = filter.m_data + section * 8;
-    unsigned int value = bits[7];
-    value |= bits[6];
-    value |= bits[5];
-    value |= bits[4];
-    value |= bits[3];
-    value |= bits[2];
-    value |= bits[1];
-    value |= bits[0];
+    const unsigned int* data = filter.m_data + section * 8;
+    unsigned int value = data[7];
+    value |= data[6];
+    value |= data[5];
+    value |= data[4];
+    value |= data[3];
+    value |= data[2];
+    value |= data[1];
+    value |= data[0];
     return value != 0;
 }
 }   // namespace ns_hkcdStaticMeshTreeBase_getSectionFilter

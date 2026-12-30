@@ -10,8 +10,8 @@
 
 // @f4 0x141bae200
 // src: REASONED initializes selected object fields from the argument and defaults.
-uint8_t* InitializeFieldsFromArgumentAt18And0And8And10(uint8_t* fields, uint8_t value) {
-    fields[24] = value;
+uint8_t* InitializeFieldsFromArgumentAt18And0And8And10(uint8_t* fields, uint8_t bOrtho) {
+    fields[24] = bOrtho;
     *reinterpret_cast<uint64_t*>(fields + 0) = 0;
     *reinterpret_cast<uint64_t*>(fields + 8) = 0;
     *reinterpret_cast<uint64_t*>(fields + 16) = 0;
@@ -20,14 +20,14 @@ uint8_t* InitializeFieldsFromArgumentAt18And0And8And10(uint8_t* fields, uint8_t 
 
 // @f4 0x141bae220
 
-NiFrustum* NiFrustum_ctor_float(NiFrustum* object, float value000, float value004, float value008, float value00c, float value010, float value014, bool value018)
+NiFrustum* NiFrustum_ctor_float(NiFrustum* object, float fLeft, float fRight, float fTop, float fBottom, float fNear, float fFar, bool bOrtho)
 {
-    object->m_fLeft = value000;
-    object->m_fRight = value004;
-    object->m_fTop = value008;
-    object->m_fBottom = value00c;
-    object->m_fNear = value010;
-    object->m_fFar = value014;
-    object->m_bOrtho = value018;
+    object->m_fLeft = fLeft;
+    object->m_fRight = fRight;
+    object->m_fTop = fTop;
+    object->m_fBottom = fBottom;
+    object->m_fNear = fNear;
+    object->m_fFar = fFar;
+    object->m_bOrtho = bOrtho;
     return object;
 }

@@ -31,13 +31,13 @@ extern "C" void* BSAudioManager_QInstance(void* self);
 extern "C" void BSAudioManager_PlayAfter(void* self, uint32_t id, void* ptr);
 
 
-extern "C" bool BSSoundHandle_PlayAfter(BSSoundHandle* self, void* ptr)
+extern "C" bool BSSoundHandle_PlayAfter(BSSoundHandle* self, void* aiDelay)
 {
     uint32_t id = self->iSoundID;
     if (id != 0xFFFFFFFF) {
         self->eState = 1;
         void* obj = BSAudioManager_QInstance(self);
-        BSAudioManager_PlayAfter(obj, id, ptr);
+        BSAudioManager_PlayAfter(obj, id, aiDelay);
         return true;
     }
     return false;
@@ -287,11 +287,11 @@ struct BSSoundHandle {
 void BSAudioManager_SetEffectChain(void* manager, int id, void* value);
 
 // src: reasoned; passes the value to the manager for the handle (BSAudioManager_SetEffectChain). Name unknown.
-void BSSoundHandle::SetEffectChain(void* value) const
+void BSSoundHandle::SetEffectChain(void* apEffectChain) const
 {
     int id = iSoundID;
     if (id != -1) {
-        BSAudioManager_SetEffectChain(BSAudioManager_QInstance(), id, value);
+        BSAudioManager_SetEffectChain(BSAudioManager_QInstance(), id, apEffectChain);
     }
 }
 }   // namespace ns_BSSoundHandle_SetEffectChain
@@ -302,11 +302,11 @@ void* BSAudioManager_QInstance();
 void BSAudioManager_SetReverbIndex(void* manager, uint32_t id, bool enable);
 
 // Passes the handle's id and the flag to the manager from BSAudioManager_QInstance, unless the id is invalid (-1).
-void BSSoundHandle_SetReverbIndex(const uint32_t* handle, bool enable)
+void BSSoundHandle_SetReverbIndex(const uint32_t* handle, bool aucDesiredReverb)
 {
     uint32_t id = *handle;
     if (id != 0xffffffff)
-        BSAudioManager_SetReverbIndex(BSAudioManager_QInstance(), id, enable);
+        BSAudioManager_SetReverbIndex(BSAudioManager_QInstance(), id, aucDesiredReverb);
 }
 }   // namespace ns_BSSoundHandle_SetReverbIndex
 
@@ -341,11 +341,11 @@ struct BSSoundHandle {
 void BSAudioManager_SetVolume(void* manager, int id, float value);
 
 // src: reasoned; passes the float value to the manager for the handle (BSAudioManager_SetVolume); false for an empty handle. Name unknown.
-bool BSSoundHandle::SetVolume(float value) const
+bool BSSoundHandle::SetVolume(float aiNewVolume) const
 {
     int id = iSoundID;
     if (id != -1) {
-        BSAudioManager_SetVolume(BSAudioManager_QInstance(), id, value);
+        BSAudioManager_SetVolume(BSAudioManager_QInstance(), id, aiNewVolume);
         return true;
     }
     return false;
@@ -367,11 +367,11 @@ struct BSSoundHandle {
 void BSAudioManager_FadeVolume(void* manager, int id, float value, unsigned short a, unsigned short b, unsigned short c);
 
 // src: reasoned; passes the value and three 16-bit parameters to the manager for the handle (BSAudioManager_FadeVolume). Name unknown.
-bool BSSoundHandle::FadeVolume(float value, unsigned short a, unsigned short b, unsigned short c) const
+bool BSSoundHandle::FadeVolume(float afTargetVolume, unsigned short ausFadeDurMS, unsigned short ausDuckDurMS, unsigned short ausReturnDurMS) const
 {
     int id = iSoundID;
     if (id != -1) {
-        BSAudioManager_FadeVolume(BSAudioManager_QInstance(), id, value, a, b, c);
+        BSAudioManager_FadeVolume(BSAudioManager_QInstance(), id, afTargetVolume, ausFadeDurMS, ausDuckDurMS, ausReturnDurMS);
         return true;
     }
     return false;
@@ -393,11 +393,11 @@ struct BSSoundHandle {
 void BSAudioManager_SetFrequency(void* manager, int id, float value);
 
 // src: reasoned; passes the float value to the manager for the handle (BSAudioManager_SetFrequency); false for an empty handle. Name unknown.
-bool BSSoundHandle::SetFrequency(float value) const
+bool BSSoundHandle::SetFrequency(float afNewFrequency) const
 {
     int id = iSoundID;
     if (id != -1) {
-        BSAudioManager_SetFrequency(BSAudioManager_QInstance(), id, value);
+        BSAudioManager_SetFrequency(BSAudioManager_QInstance(), id, afNewFrequency);
         return true;
     }
     return false;
@@ -434,11 +434,11 @@ struct BSSoundHandle {
 void BSAudioManager_SetStaticAttenuation(void* manager, int id, unsigned short value);
 
 // src: reasoned; passes the 16-bit value to the manager for the handle (BSAudioManager_SetStaticAttenuation); false for an empty handle. Name unknown.
-bool BSSoundHandle::SetStaticAttenuation(unsigned short value) const
+bool BSSoundHandle::SetStaticAttenuation(unsigned short aiStaticAttenuation) const
 {
     int id = iSoundID;
     if (id != -1) {
-        BSAudioManager_SetStaticAttenuation(BSAudioManager_QInstance(), id, value);
+        BSAudioManager_SetStaticAttenuation(BSAudioManager_QInstance(), id, aiStaticAttenuation);
         return true;
     }
     return false;
@@ -520,11 +520,11 @@ struct BSSoundHandle {
 void BSAudioManager_SetPosition(void* manager, int id, void* value);
 
 // src: reasoned; passes the pointer value to the manager for the handle (BSAudioManager_SetPosition); false for an empty handle. Name unknown.
-bool BSSoundHandle::SetPosition(void* value) const
+bool BSSoundHandle::SetPosition(void* arPos) const
 {
     int id = iSoundID;
     if (id != -1) {
-        BSAudioManager_SetPosition(BSAudioManager_QInstance(), id, value);
+        BSAudioManager_SetPosition(BSAudioManager_QInstance(), id, arPos);
         return true;
     }
     return false;
@@ -544,12 +544,12 @@ struct HandleHolder {
     bool TryRegister(void* data);
 };
 
-bool HandleHolder::TryRegister(void* data)
+bool HandleHolder::TryRegister(void* arPos)
 {
     int handle = this->handle;
     if (handle != -1) {
         void* manager = BSAudioManager_QInstance();
-        BSAudioManager_SetBeamEnd(manager, handle, data);
+        BSAudioManager_SetBeamEnd(manager, handle, arPos);
         return true;
     }
     return false;
@@ -576,12 +576,12 @@ struct BSSoundHandle
 };
 
 // For a valid id and data: runs the optional prepare callback, then hands the data to the manager under this id.
-void BSSoundHandle::BSSoundHandle_SetObjectToFollow(NiAVObject* data)
+void BSSoundHandle::BSSoundHandle_SetObjectToFollow(NiAVObject* apObj)
 {
-    if (iSoundID != -1 && data) {
+    if (iSoundID != -1 && apObj) {
         if (BSSoundHandle_pfnAddMovingSoundCallback)
-            BSSoundHandle_pfnAddMovingSoundCallback(data);
-        BSAudioManager_SetObjectToFollow(BSAudioManager_QInstance(), iSoundID, data);
+            BSSoundHandle_pfnAddMovingSoundCallback(apObj);
+        BSAudioManager_SetObjectToFollow(BSAudioManager_QInstance(), iSoundID, apObj);
     }
 }
 }   // namespace ns_BSSoundHandle_SetObjectToFollow
@@ -606,11 +606,11 @@ struct BSSoundHandle {
 void BSAudioManager_Seek(void* manager, int id, void* value);
 
 // src: reasoned; passes the value to the manager for the handle (BSAudioManager_Seek). Name unknown.
-void BSSoundHandle::Seek(void* value) const
+void BSSoundHandle::Seek(void* aiMilliseconds) const
 {
     int id = iSoundID;
     if (id != -1) {
-        BSAudioManager_Seek(BSAudioManager_QInstance(), id, value);
+        BSAudioManager_Seek(BSAudioManager_QInstance(), id, aiMilliseconds);
     }
 }
 }   // namespace ns_BSSoundHandle_Seek
@@ -657,10 +657,10 @@ struct BSSoundHandle
 };
 
 
-void BSSoundHandle::BSSoundHandle_SetFollowsListener(bool flag)
+void BSSoundHandle::BSSoundHandle_SetFollowsListener(bool abFollowsListener)
 {
     if (iSoundID != 0xffffffff)
-        BSAudioManager_QInstance()->BSAudioManager_SetAtListener(iSoundID, flag);
+        BSAudioManager_QInstance()->BSAudioManager_SetAtListener(iSoundID, abFollowsListener);
 }
 }   // namespace ns_BSSoundHandle_SetFollowsListener
 
@@ -753,14 +753,14 @@ struct BSSoundHandle {
 };
 
 // Calls the function at once unless the manager is deferring, then registers it for the target when there is one.
-void BSSoundHandle::BSSoundHandle_SetCompletionCallback(NotifyFunction function, void* context) const
+void BSSoundHandle::BSSoundHandle_SetCompletionCallback(NotifyFunction apfnCallback, void* apContext) const
 {
-    if (!(BSAudioManager_QInstance()->flags & CallbackManager::Deferring) && function) {
-        function(context, 0);
+    if (!(BSAudioManager_QInstance()->flags & CallbackManager::Deferring) && apfnCallback) {
+        apfnCallback(apContext, 0);
     }
     uint32_t target = iSoundID;
     if (target != 0xFFFFFFFF) {
-        BSAudioManager_QInstance()->BSAudioManager_SetCompletionCallback(target, function, context);
+        BSAudioManager_QInstance()->BSAudioManager_SetCompletionCallback(target, apfnCallback, apContext);
     }
 }
 }   // namespace ns_BSSoundHandle_SetCompletionCallback
@@ -778,13 +778,13 @@ struct BSSoundHandle
 unsigned __int64 BSAudioManager_QInstance();
 unsigned __int64 BSAudioManager_Release(unsigned __int64, unsigned int, unsigned int);
 
-unsigned char BSSoundHandle::Release(bool auiArg1)
+unsigned char BSSoundHandle::Release(bool abImmediate)
 {
 	unsigned int v0 = iSoundID;
 	if (v0 != 0xffffffff)
 	{
 	unsigned __int64 instance = BSAudioManager_QInstance();
-	unsigned __int64 release = BSAudioManager_Release(instance, v0, (unsigned char)((unsigned char)auiArg1));
+	unsigned __int64 release = BSAudioManager_Release(instance, v0, (unsigned char)((unsigned char)abImmediate));
 	unsigned __int64 v1 = release;
 	iSoundID = 0xffffffff;
 	return 1;
@@ -806,13 +806,13 @@ struct BSSoundHandle
 unsigned __int64 BSAudioManager_QInstance();
 unsigned __int64 BSAudioManager_NonForwardingRelease(unsigned __int64, unsigned int, unsigned int);
 
-unsigned char BSSoundHandle::NonForwardingRelease(bool auiArg1)
+unsigned char BSSoundHandle::NonForwardingRelease(bool abImmediate)
 {
 	unsigned int v0 = iSoundID;
 	if (v0 != 0xffffffff)
 	{
 	unsigned __int64 instance = BSAudioManager_QInstance();
-	unsigned __int64 nonForwardingRelease = BSAudioManager_NonForwardingRelease(instance, v0, (unsigned char)((unsigned char)auiArg1));
+	unsigned __int64 nonForwardingRelease = BSAudioManager_NonForwardingRelease(instance, v0, (unsigned char)((unsigned char)abImmediate));
 	unsigned __int64 v1 = nonForwardingRelease;
 	iSoundID = 0xffffffff;
 	return 1;
@@ -836,11 +836,11 @@ struct BSSoundHandle {
 void BSAudioManager_FadeTo(void* manager, int id, unsigned short a, unsigned short b, int extra);
 
 // src: reasoned; passes two 16-bit parameters (and 0) to the manager for the handle (BSAudioManager_FadeTo). Name unknown.
-bool BSSoundHandle::FadeTo(unsigned short a, unsigned short b) const
+bool BSSoundHandle::FadeTo(unsigned short ausTargetAttenuation, unsigned short ausMilliseconds) const
 {
     int id = iSoundID;
     if (id != -1) {
-        BSAudioManager_FadeTo(BSAudioManager_QInstance(), id, a, b, 0);
+        BSAudioManager_FadeTo(BSAudioManager_QInstance(), id, ausTargetAttenuation, ausMilliseconds, 0);
         return true;
     }
     return false;
@@ -863,7 +863,7 @@ unsigned __int64 BSAudioManager_QInstance();
 void BSAudioManager_Play(unsigned __int64, unsigned int);
 void BSAudioManager_FadeInPlay(unsigned __int64, unsigned int, unsigned int);
 
-unsigned char BSSoundHandle::FadeInPlay(unsigned short auiArg1)
+unsigned char BSSoundHandle::FadeInPlay(unsigned short ausMilliseconds)
 {
 	unsigned int v0 = iSoundID;
 	if (v0 != 0xffffffff)
@@ -871,12 +871,12 @@ unsigned char BSSoundHandle::FadeInPlay(unsigned short auiArg1)
 	eState = 1;
 	unsigned __int64 instance = BSAudioManager_QInstance();
 	unsigned __int64 v1 = instance;
-	if (!(unsigned short)((unsigned short)auiArg1))
+	if (!(unsigned short)((unsigned short)ausMilliseconds))
 	{
 	BSAudioManager_Play(v1, v0);
 	return 1;
 	}
-	BSAudioManager_FadeInPlay(v1, v0, (unsigned short)((unsigned short)auiArg1));
+	BSAudioManager_FadeInPlay(v1, v0, (unsigned short)((unsigned short)ausMilliseconds));
 	return 1;
 	}
 	return 0;
@@ -923,7 +923,7 @@ bool BSSoundHandle::FadeOutAndRelease(unsigned short ausMilliseconds)
 
 // @f4 0x141ac8ae0
 namespace ns_BSSoundHandle_SetPriority {
-struct Manager{void BSAudioManager_SetPriority(unsigned,unsigned char);};Manager* BSAudioManager_QInstance();struct BSSoundHandle{unsigned id;void BSSoundHandle_SetPriority(unsigned char);};void BSSoundHandle::BSSoundHandle_SetPriority(unsigned char value){if(id!=0xffffffffu)BSAudioManager_QInstance()->BSAudioManager_SetPriority(id,value);}
+struct Manager{void BSAudioManager_SetPriority(unsigned,unsigned char);};Manager* BSAudioManager_QInstance();struct BSSoundHandle{unsigned id;void BSSoundHandle_SetPriority(unsigned char);};void BSSoundHandle::BSSoundHandle_SetPriority(unsigned char aiPriority){if(id!=0xffffffffu)BSAudioManager_QInstance()->BSAudioManager_SetPriority(id,aiPriority);}
 }   // namespace ns_BSSoundHandle_SetPriority
 
 // @f4 0x141ac8b20
@@ -941,11 +941,11 @@ struct BSSoundHandle {
 void BSAudioManager_CloneSound(void* manager, unsigned int value, int id);
 
 // src: reasoned; passes the value to the manager for the handle (BSAudioManager_CloneSound, value first). Name unknown.
-void BSSoundHandle::CloneState(unsigned int value) const
+void BSSoundHandle::CloneState(unsigned int auiIDToClone) const
 {
     int id = iSoundID;
     if (id != -1) {
-        BSAudioManager_CloneSound(BSAudioManager_QInstance(), value, id);
+        BSAudioManager_CloneSound(BSAudioManager_QInstance(), auiIDToClone, id);
     }
 }
 }   // namespace ns_BSSoundHandle_CloneState

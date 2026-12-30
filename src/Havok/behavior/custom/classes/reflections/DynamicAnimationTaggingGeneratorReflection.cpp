@@ -24,9 +24,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjectDynamicAnimationTaggingGenerator(Object* apArg1)
+void cleanupLoadedObjectDynamicAnimationTaggingGenerator(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjectDynamicAnimationTaggingGenerator
 
@@ -47,8 +47,8 @@ private:
 void* getVtableDynamicAnimationTaggingGenerator()
 {
     hkFinishLoadedObjectFlag flag = { 0 };
-    DynamicAnimationTaggingGenerator shape(flag);
-    return *(void**)&shape;
+    DynamicAnimationTaggingGenerator u(flag);
+    return *(void**)&u;
 }
 }   // namespace ns_getVtableDynamicAnimationTaggingGenerator
 

@@ -74,96 +74,96 @@ inline void SampleTint(NiFloatInterpolator* track, float time, float weight, Col
 
 // Samples the two image-space modifier layers and applies their weighted camera effects.
 // src: reasoned from the HDR, tint, radial blur and focus tracks
-void TESImageSpaceModifier::Apply(float elapsed, float weight, NiAVObject* camera) {
+void TESImageSpaceModifier::Apply(float afAge, float weight, NiAVObject* apTarget) {
     if (animated) {
-        elapsed /= duration;
-        if (elapsed > 1.0f) elapsed = 1.0f;
-        else if (elapsed < 0.0f) elapsed = 0.0f;
-    } else elapsed = 0.0f;
-    ImageLayer layers[2];
+        afAge /= duration;
+        if (afAge > 1.0f) afAge = 1.0f;
+        else if (afAge < 0.0f) afAge = 0.0f;
+    } else afAge = 0.0f;
+    ImageLayer kbaseData[2];
     for (int i = 0; i < 9; ++i) {
         for (int layer = 0; layer < 2; ++layer) {
             NiFloatInterpolator* track = hdr[i][layer];
-            if (track) track->methods->FloatAt(track, elapsed, 0, &layers[layer].hdr[i]);
-            else layers[layer].hdr[i] = TESImageSpaceModifier_fOpDefault[layer];
+            if (track) track->methods->FloatAt(track, afAge, 0, &kbaseData[layer].hdr[i]);
+            else kbaseData[layer].hdr[i] = TESImageSpaceModifier_fOpDefault[layer];
         }
     }
     for (int i = 0; i < 3; ++i) {
         for (int layer = 0; layer < 2; ++layer) {
             NiFloatInterpolator* track = cinema[i][layer];
-            if (track) track->methods->FloatAt(track, elapsed, 0, &layers[layer].cinema[i]);
-            else layers[layer].cinema[i] = TESImageSpaceModifier_fOpDefault[layer];
+            if (track) track->methods->FloatAt(track, afAge, 0, &kbaseData[layer].cinema[i]);
+            else kbaseData[layer].cinema[i] = TESImageSpaceModifier_fOpDefault[layer];
         }
     }
-    Color color = {0.0f, 0.0f, 0.0f, 0.0f};
-    Effects effects;
-    SampleTint(tint, elapsed, weight, color, layers[0].tint);
-    SampleTint(fade, elapsed, weight, color, effects.fade);
-    float blur, doubleVision, radialStrength, rampUp, startRadius, rampDown, downStart;
-    float focusStrength, focusX, focusY, focusDistance, focusRange, focusRadius;
-    NiFloatInterpolator::Sample(this->blur, elapsed, blur);
-    NiFloatInterpolator::Sample(this->doubleVision, elapsed, doubleVision);
-    NiFloatInterpolator::Sample(this->radialStrength, elapsed, radialStrength);
-    NiFloatInterpolator::Sample(this->rampUp, elapsed, rampUp);
-    NiFloatInterpolator::Sample(this->startRadius, elapsed, startRadius);
-    NiFloatInterpolator::Sample(this->rampDown, elapsed, rampDown);
-    NiFloatInterpolator::Sample(this->downStart, elapsed, downStart);
-    NiFloatInterpolator::Sample(this->focusStrength, elapsed, focusStrength);
-    NiFloatInterpolator::Sample(this->focusX, elapsed, focusX);
-    NiFloatInterpolator::Sample(this->focusY, elapsed, focusY);
-    NiFloatInterpolator::Sample(this->focusDistance, elapsed, focusDistance);
-    NiFloatInterpolator::Sample(this->focusRange, elapsed, focusRange);
-    NiFloatInterpolator::Sample(this->focusRadius, elapsed, focusRadius);
+    Color colval = {0.0f, 0.0f, 0.0f, 0.0f};
+    Effects kmodData;
+    SampleTint(tint, afAge, weight, colval, kbaseData[0].tint);
+    SampleTint(fade, afAge, weight, colval, kmodData.fade);
+    float blur, fdoubleval, fradialblurstr, fradialblurrampup, fradialblurstart, fradialblurrampdown, fradialblurdownstart;
+    float fdofstrength, fdofdistance, fdofrange, fdofvignetteradius, fdofvignettestrength, fmbstr;
+    NiFloatInterpolator::Sample(this->blur, afAge, blur);
+    NiFloatInterpolator::Sample(this->doubleVision, afAge, fdoubleval);
+    NiFloatInterpolator::Sample(this->radialStrength, afAge, fradialblurstr);
+    NiFloatInterpolator::Sample(this->rampUp, afAge, fradialblurrampup);
+    NiFloatInterpolator::Sample(this->startRadius, afAge, fradialblurstart);
+    NiFloatInterpolator::Sample(this->rampDown, afAge, fradialblurrampdown);
+    NiFloatInterpolator::Sample(this->downStart, afAge, fradialblurdownstart);
+    NiFloatInterpolator::Sample(this->focusStrength, afAge, fdofstrength);
+    NiFloatInterpolator::Sample(this->focusX, afAge, fdofdistance);
+    NiFloatInterpolator::Sample(this->focusY, afAge, fdofrange);
+    NiFloatInterpolator::Sample(this->focusDistance, afAge, fdofvignetteradius);
+    NiFloatInterpolator::Sample(this->focusRange, afAge, fdofvignettestrength);
+    NiFloatInterpolator::Sample(this->focusRadius, afAge, fmbstr);
     blur *= weight;
     if (blur > 7.0f) blur = 7.0f;
     else if (blur < 0.0f) blur = 0.0f;
-    effects.blur = blur;
-    effects.doubleVision = doubleVision * weight;
-    Point center = this->center;
-    if (useTarget && camera) {
-        camera->methods->Update(camera);
-        ImageSpaceManager_GetRadialBlurCenterFromWorldBound(&camera->projection, &center);
+    kmodData.blur = blur;
+    kmodData.doubleVision = fdoubleval * weight;
+    Point kcenter = this->center;
+    if (useTarget && apTarget) {
+        apTarget->methods->Update(apTarget);
+        ImageSpaceManager_GetRadialBlurCenterFromWorldBound(&apTarget->projection, &kcenter);
     } else if (useTarget) {
         Point middle = {0.5f, 0.5f};
-        center = middle;
+        kcenter = middle;
     }
-    effects.radialStrength = radialStrength * weight;
-    effects.rampUp = rampUp;
-    effects.startRadius = startRadius;
-    effects.rampDown = rampDown;
-    effects.downStart = downStart;
-    effects.center.x = center.x;
-    effects.center.y = center.y;
-    Point focus = {focusX, focusY};
-    center = focus;
-    if (useFocusTarget && camera) {
-        camera->methods->Update(camera);
-        Projection& p = camera->projection;
+    kmodData.radialStrength = fradialblurstr * weight;
+    kmodData.rampUp = fradialblurrampup;
+    kmodData.startRadius = fradialblurstart;
+    kmodData.rampDown = fradialblurrampdown;
+    kmodData.downStart = fradialblurdownstart;
+    kmodData.center.x = kcenter.x;
+    kmodData.center.y = kcenter.y;
+    Point focus = {fdofdistance, fdofrange};
+    kcenter = focus;
+    if (useFocusTarget && apTarget) {
+        apTarget->methods->Update(apTarget);
+        Projection& p = apTarget->projection;
         if ((p.position[0] != NiPoint3_ZERO || p.position[1] != NiPoint3_ZERO_y || p.position[2] != NiPoint3_ZERO_z)
-            && p.scale != 0.0f && !PlayerCamera_QCameraEquals(BSTSingletonSDMBase_pinstanceS_PlayerCamera, 12)) ImageSpaceManager_GetDepthOfFieldParamsFromWorldBound(&p, &center);
-        else ImageSpaceManager_GetDepthOfFieldParamsFromPoint(&camera->view, &center);
+            && p.scale != 0.0f && !PlayerCamera_QCameraEquals(BSTSingletonSDMBase_pinstanceS_PlayerCamera, 12)) ImageSpaceManager_GetDepthOfFieldParamsFromWorldBound(&p, &kcenter);
+        else ImageSpaceManager_GetDepthOfFieldParamsFromPoint(&apTarget->view, &kcenter);
     } else if (useFocusTarget) {
         Point bottom = {0.0f, 1.0f};
-        center = bottom;
-        focusStrength = 0.0f;
+        kcenter = bottom;
+        fdofstrength = 0.0f;
     }
-    effects.focusStrength = focusStrength * weight;
-    effects.flags = static_cast<float>(flags);
-    effects.focus.x = center.x;
-    effects.focus.y = center.y;
-    effects.focusDistance = focusDistance;
-    effects.focusRange = focusRange;
-    effects.focusRadius = focusRadius;
-    ImageSpaceManager_ApplyModifier(ImageSpaceManager_pInstance, &layers[0], &layers[1], &effects, weight);
+    kmodData.focusStrength = fdofstrength * weight;
+    kmodData.flags = static_cast<float>(flags);
+    kmodData.focus.x = kcenter.x;
+    kmodData.focus.y = kcenter.y;
+    kmodData.focusDistance = fdofvignetteradius;
+    kmodData.focusRange = fdofvignettestrength;
+    kmodData.focusRadius = fmbstr;
+    ImageSpaceManager_ApplyModifier(ImageSpaceManager_pInstance, &kbaseData[0], &kbaseData[1], &kmodData, weight);
 }
 
 // @f4 0x14039be20
-extern "C" bool NiColorA_operator_eq(const float* self, const float* other)
+extern "C" bool NiColorA_operator_eq(const float* self, const float* c)
 {
-    if (self[0] == other[0] &&
-        self[1] == other[1] &&
-        self[2] == other[2] &&
-        self[3] == other[3])
+    if (self[0] == c[0] &&
+        self[1] == c[1] &&
+        self[2] == c[2] &&
+        self[3] == c[3])
     {
         return true;
     }

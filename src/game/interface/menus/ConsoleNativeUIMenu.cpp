@@ -67,7 +67,7 @@ void TMenuFactory_ConsoleNativeUIMenu_g_pConsoleNativeUIMenuNameA_CreateMenu();
 
 struct Registrar_TMenuFactory_ConsoleNativeUIMenu_g_pConsoleNativeUIMenuNameA_ctor { void* pad; };
 
-Registrar_TMenuFactory_ConsoleNativeUIMenu_g_pConsoleNativeUIMenuNameA_ctor* TMenuFactory_ConsoleNativeUIMenu_g_pConsoleNativeUIMenuNameA_ctor(Registrar_TMenuFactory_ConsoleNativeUIMenu_g_pConsoleNativeUIMenuNameA_ctor* self, void* userData)
+Registrar_TMenuFactory_ConsoleNativeUIMenu_g_pConsoleNativeUIMenuNameA_ctor* TMenuFactory_ConsoleNativeUIMenu_g_pConsoleNativeUIMenuNameA_ctor(Registrar_TMenuFactory_ConsoleNativeUIMenu_g_pConsoleNativeUIMenuNameA_ctor* self, void* apfStaticUpdate)
 {
     void* registry = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
     if (!registry)
@@ -75,7 +75,7 @@ Registrar_TMenuFactory_ConsoleNativeUIMenu_g_pConsoleNativeUIMenuNameA_ctor* TMe
         registry = UI_ctor(&BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
         BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer = registry;
     }
-    UI_RegisterMenu(registry, "ConsoleNativeUIMenu", (void*)&TMenuFactory_ConsoleNativeUIMenu_g_pConsoleNativeUIMenuNameA_CreateMenu, userData);
+    UI_RegisterMenu(registry, "ConsoleNativeUIMenu", (void*)&TMenuFactory_ConsoleNativeUIMenu_g_pConsoleNativeUIMenuNameA_CreateMenu, apfStaticUpdate);
     return self;
 }
 }   // namespace ns_TMenuFactory_ConsoleNativeUIMenu_g_pConsoleNativeUIMenuNameA_ctor

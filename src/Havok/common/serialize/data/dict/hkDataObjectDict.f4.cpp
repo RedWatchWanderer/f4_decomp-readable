@@ -1263,8 +1263,8 @@ public:
     };
 };
 // src: PC_PDB_2019 0x1417cbf90
-hkDataWorldDict::ObjectTracker::ObjectTracker(hkMemoryAllocator* allocator)
-    :m_allocator(allocator),m_topLevelObject(0) {}
+hkDataWorldDict::ObjectTracker::ObjectTracker(hkMemoryAllocator* mall)
+    :m_allocator(mall),m_topLevelObject(0) {}
 }   // namespace ns_hkDataWorldDict_ObjectTracker_ctor
 
 // @f4 0x1417cc040

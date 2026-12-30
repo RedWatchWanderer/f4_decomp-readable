@@ -102,12 +102,12 @@ public:
 void BGSFootIkRaycastInterfaceDB::QueryFootIKGraphVar(TESObjectREFR& arRefr, bool& arbSync, bool& arbCastResults, bool& arbFootIKEnable)
 {
     BSAutoLock<BSSpinLock> lock(CachedCharacterMapLockS);
-    BSTSmartPointer<BSAnimationGraphManager> spManager;
-    if (arRefr.GetAnimationGraphManagerHolder()->GetAnimationGraphManagerImpl(spManager))
+    BSTSmartPointer<BSAnimationGraphManager> spmanager;
+    if (arRefr.GetAnimationGraphManagerHolder()->GetAnimationGraphManagerImpl(spmanager))
     {
-        QueryFootIKGraphVarFunctor query = { CharacterCastM, CachedRaycastA, &arbSync, &arbCastResults, &arbFootIKEnable };
-        VisithkbGraphFunctor<QueryFootIKGraphVarFunctor> visitor = { &query };
-        spManager->ForEachAnimationGraph(visitor);
+        QueryFootIKGraphVarFunctor queryFootIKGraphVarFunctor = { CharacterCastM, CachedRaycastA, &arbSync, &arbCastResults, &arbFootIKEnable };
+        VisithkbGraphFunctor<QueryFootIKGraphVarFunctor> hkbgraphVisitor = { &queryFootIKGraphVarFunctor };
+        spmanager->ForEachAnimationGraph(hkbgraphVisitor);
     }
 }
 }   // namespace ns_BGSFootIkRaycastInterfaceDB_QueryFootIKGraphVar
@@ -819,15 +819,15 @@ public:
 // src: PC_PDB_2019 0x1408082d0
 void CachedRaycastData::ExtractCastInfo(BSPointerHandle<TESObjectREFR> ahRefr)
 {
-    NiPointer<TESObjectREFR> spRef;
-    BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(ahRefr, spRef);
+    NiPointer<TESObjectREFR> spref;
+    BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(ahRefr, spref);
     bIgnoreRef = true;
     hRef = BSUntypedPointerHandle_21_5_hNull;
     pWorld = 0;
     uiCollisionGroup = 0;
-    if (spRef)
+    if (spref)
     {
-        Actor* pActor = spRef->cFormType == FORM_TYPE_ACHR ? static_cast<Actor*>(spRef.m_pObject) : 0;
+        Actor* pActor = spref->cFormType == FORM_TYPE_ACHR ? static_cast<Actor*>(spref.m_pObject) : 0;
         bhkCharacterController* pController;
         if (pActor && (pController = pActor->GetCharController()) != 0)
         {
@@ -838,7 +838,7 @@ void CachedRaycastData::ExtractCastInfo(BSPointerHandle<TESObjectREFR> ahRefr)
         else
         {
             bIgnoreRef = true;
-            NiAVObject* p3D = spRef->Get3D(false);
+            NiAVObject* p3D = spref->Get3D(false);
             if (p3D)
             {
                 bhkNPCollisionObject* pCollisionObject = bhkUtilFunctions::FindFirstCollisionObject(p3D);

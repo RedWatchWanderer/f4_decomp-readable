@@ -173,9 +173,9 @@ BSFaceGenMorphDataHead::BSFaceGenMorphDataHead(const FffTriFileDataS& arFaceGenT
         count = 0xb0;
     }
     for (uint32_t i = 0; i < count; ++i) {
-        CompactingStore::Accessor accessor;
+        CompactingStore::Accessor access;
 
-        const FffTriDiffMorphS* morph = arFaceGenTri.GetDiffMorph(accessor, i);
+        const FffTriDiffMorphS* morph = arFaceGenTri.GetDiffMorph(access, i);
         uint32_t vertCount = morph->uiVertCount;
         uint8_t index = 0xff;
         for (uint8_t j = 0; j < 54 && index == 0xff; ++j) {
@@ -314,14 +314,14 @@ BSFaceGenBaseMorphExtraData::BSFaceGenBaseMorphExtraData(BSGeometry *apMesh, con
         iVertsModelCount = mesh->numVertices;
         iVertsCount = iVertsModelCount + extra;
         BSFaceGenBaseMorphExtraData_AllocateBaseVerts(this);
-        CompactingStore::Accessor bvaccess;
+        CompactingStore::Accessor maccess;
         NiPoint3 *dest = pBaseVerts;
         const unsigned short *vertices = static_cast<const unsigned short *>(BSDynamicTriShape_LockDynamicDataForRead(mesh));
         BSGraphics_Utility_ConvertHALFToNiPoint3Stream(vertices, dest, iVertsCount, mesh->DynamicStride());
         BSDynamicTriShape_UnlockDynamicData(mesh);
         if (extra) {
-            CompactingStore::Accessor maccess;
             CompactingStore::Accessor accessor;
+            CompactingStore::Accessor bvaccess;
             memcpy(dest + iVertsModelCount, arData.additionalCount ? arData.additionalVerts : 0, extra * sizeof(NiPoint3));
         }
     } else {

@@ -81,15 +81,15 @@ void NiTCBPosKey_Equal();
 void NiTCBPosKey_FillDerivedVals();
 void NiTCBPosKey_Insert();
 
-void NiTCBPosKey_RegisterSupportedFunctions(unsigned int auiArg0, unsigned int auiArg1)
+void NiTCBPosKey_RegisterSupportedFunctions(unsigned int eContent, unsigned int eType)
 {
-	NiAnimationKey_ms_curves[(int)((unsigned int)auiArg1) + (((int)((unsigned int)auiArg0) * 3) * 2)] = NiTCBPosKey_ComputeMaxCurvature;
-	NiAnimationKey_ms_interps[(int)((unsigned int)auiArg1) + (((int)((unsigned int)auiArg0) * 3) * 2)] = NiTCBPosKey_Interpolate;
-	NiAnimationKey_ms_interpd1s[(int)((unsigned int)auiArg1) + (((int)((unsigned int)auiArg0) * 3) * 2)] = NiTCBPosKey_InterpolateD1;
-	NiAnimationKey_ms_interpd2s[(int)((unsigned int)auiArg1) + (((int)((unsigned int)auiArg0) * 3) * 2)] = NiTCBPosKey_InterpolateD2;
-	NiAnimationKey_ms_equals[(int)((unsigned int)auiArg1) + (((int)((unsigned int)auiArg0) * 3) * 2)] = NiTCBPosKey_Equal;
-	NiAnimationKey_ms_fillderived[(int)((unsigned int)auiArg1) + (((int)((unsigned int)auiArg0) * 3) * 2)] = NiTCBPosKey_FillDerivedVals;
-	NiAnimationKey_ms_inserts[(int)((unsigned int)auiArg1) + (((int)((unsigned int)auiArg0) * 3) * 2)] = NiTCBPosKey_Insert;
+	NiAnimationKey_ms_curves[(int)((unsigned int)eType) + (((int)((unsigned int)eContent) * 3) * 2)] = NiTCBPosKey_ComputeMaxCurvature;
+	NiAnimationKey_ms_interps[(int)((unsigned int)eType) + (((int)((unsigned int)eContent) * 3) * 2)] = NiTCBPosKey_Interpolate;
+	NiAnimationKey_ms_interpd1s[(int)((unsigned int)eType) + (((int)((unsigned int)eContent) * 3) * 2)] = NiTCBPosKey_InterpolateD1;
+	NiAnimationKey_ms_interpd2s[(int)((unsigned int)eType) + (((int)((unsigned int)eContent) * 3) * 2)] = NiTCBPosKey_InterpolateD2;
+	NiAnimationKey_ms_equals[(int)((unsigned int)eType) + (((int)((unsigned int)eContent) * 3) * 2)] = NiTCBPosKey_Equal;
+	NiAnimationKey_ms_fillderived[(int)((unsigned int)eType) + (((int)((unsigned int)eContent) * 3) * 2)] = NiTCBPosKey_FillDerivedVals;
+	NiAnimationKey_ms_inserts[(int)((unsigned int)eType) + (((int)((unsigned int)eContent) * 3) * 2)] = NiTCBPosKey_Insert;
 }
 }   // namespace ns_NiTCBPosKey_RegisterSupportedFunctions
 
@@ -143,11 +143,11 @@ struct Record {
 
 void NiPosKey_SaveBinary(NiStream* loader, Record* record);
 
-void NiTCBPosKey_SaveToStream(NiStream& loader, Record* records, uint32_t count)
+void NiTCBPosKey_SaveToStream(NiStream& loader, Record* pkKeys, uint32_t uiNumKeys)
 {
-    for (uint32_t i = 0; i < count; i++)
+    for (uint32_t i = 0; i < uiNumKeys; i++)
     {
-        Record* record = &records[i];
+        Record* record = &pkKeys[i];
         NiPosKey_SaveBinary(&loader, record);
         NiBinaryStream* stream = loader.m_pkOstr;
         stream->m_uiAbsoluteCurrentPos += stream->Read(&record->first, 4);
@@ -311,10 +311,10 @@ protected:
 };
 
 // src: TABLE (Interpolate slot of the interpolation table of the animation keys; the other functions of the class are in the same row)
-void NiTCBPosKey::Interpolate(float fraction, const NiAnimationKey* startKey, const NiAnimationKey* /*endKey*/, void* result)
+void NiTCBPosKey::Interpolate(float fTime, const NiAnimationKey* pKey0, const NiAnimationKey* /*endKey*/, void* pResult)
 {
-    const NiTCBPosKey& start = *static_cast<const NiTCBPosKey*>(startKey);
-    *static_cast<NiPoint3*>(result) = ((start.thirdCoefficient * fraction + start.secondCoefficient) * fraction + start.firstCoefficient) * fraction + start.position;
+    const NiTCBPosKey& start = *static_cast<const NiTCBPosKey*>(pKey0);
+    *static_cast<NiPoint3*>(pResult) = ((start.thirdCoefficient * fTime + start.secondCoefficient) * fTime + start.firstCoefficient) * fTime + start.position;
 }
 }   // namespace ns_NiTCBPosKey_Interpolate
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -401,24 +401,24 @@ void NiTCBPosKey_CalculateDVals(NiTCBPosKey *key, const NiPoint3 &previous, cons
                    float previousInterval, float nextInterval);
 
 // src: reasoned from the registered TCB position-key tangent and coefficient calculations.
-void FillTCBPositionCoefficients(NiTCBPosKey *keys, unsigned count) {
-    const unsigned last = count - 1;
-    if (count >= 2) {
-        NiTCBPosKey_CalculateDVals(keys, keys[0].m_Pos * 2.0f - keys[1].m_Pos, keys[1].m_Pos, 1.0f, 1.0f);
+void FillTCBPositionCoefficients(NiTCBPosKey *pkKeys, unsigned uiNumKeys) {
+    const unsigned last = uiNumKeys - 1;
+    if (uiNumKeys >= 2) {
+        NiTCBPosKey_CalculateDVals(pkKeys, pkKeys[0].m_Pos * 2.0f - pkKeys[1].m_Pos, pkKeys[1].m_Pos, 1.0f, 1.0f);
         for (unsigned i = 1, previousIndex = 0; i < last; ++i, ++previousIndex) {
-            NiTCBPosKey &center = keys[i];
-            const NiTCBPosKey &previous = keys[previousIndex];
-            const NiTCBPosKey &following = keys[i + 1];
+            NiTCBPosKey &center = pkKeys[i];
+            const NiTCBPosKey &previous = pkKeys[previousIndex];
+            const NiTCBPosKey &following = pkKeys[i + 1];
             NiTCBPosKey_CalculateDVals(&center, previous.m_Pos, following.m_Pos, center.m_fTime - previous.m_fTime,
                           following.m_fTime - center.m_fTime);
         }
-        const unsigned penultimate = count - 2;
-        NiTCBPosKey_CalculateDVals(&keys[last], keys[penultimate].m_Pos,
-                      keys[last].m_Pos * 2.0f - keys[penultimate].m_Pos, 1.0f, 1.0f);
+        const unsigned penultimate = uiNumKeys - 2;
+        NiTCBPosKey_CalculateDVals(&pkKeys[last], pkKeys[penultimate].m_Pos,
+                      pkKeys[last].m_Pos * 2.0f - pkKeys[penultimate].m_Pos, 1.0f, 1.0f);
     }
     for (unsigned i = 0; i < last; ++i) {
-        NiTCBPosKey &left = keys[i];
-        const NiTCBPosKey &right = keys[i + 1];
+        NiTCBPosKey &left = pkKeys[i];
+        const NiTCBPosKey &right = pkKeys[i + 1];
         const NiPoint3 &start = left.m_Pos;
         left.quadratic = (right.m_Pos - start) * 3.0f - (left.outgoing * 2.0f + right.incoming);
         left.cubic = (left.outgoing + right.incoming) - (right.m_Pos - start) * 2.0f;
@@ -478,11 +478,11 @@ struct NiTCBPosKey {
     void CalculateDVals(const NiPoint3& previous, const NiPoint3& next, float previousInterval, float nextInterval);
 };
 
-void NiTCBPosKey::CalculateDVals(const NiPoint3& previous, const NiPoint3& next,
-                   float previousInterval, float nextInterval)
+void NiTCBPosKey::CalculateDVals(const NiPoint3& ptSub1, const NiPoint3& ptPlus1,
+                   float fPreLen, float fNextLen)
 {
-    NiPoint3 before = m_Pos - previous;
-    NiPoint3 after = next - m_Pos;
+    NiPoint3 before = m_Pos - ptSub1;
+    NiPoint3 after = ptPlus1 - m_Pos;
 
     float plusBias = 1.0f + bias;
     float minusBias = 1.0f - bias;
@@ -493,9 +493,9 @@ void NiTCBPosKey::CalculateDVals(const NiPoint3& previous, const NiPoint3& next,
     incoming = before * (minusContinuity * plusBias) + after * (plusContinuity * minusBias);
     outgoing = before * (plusContinuity * plusBias) + after * (minusContinuity * minusBias);
 
-    float invTime = 2.0f / (previousInterval + nextInterval);
-    incoming *= previousInterval * invTime;
-    outgoing *= nextInterval * invTime;
+    float invTime = 2.0f / (fPreLen + fNextLen);
+    incoming *= fPreLen * invTime;
+    outgoing *= fNextLen * invTime;
 }
 }   // namespace ns_NiTCBPosKey_CalculateDVals
 

@@ -87,12 +87,12 @@ struct Object_2ed980 : public Scaleform::RefCountImplCore
     unsigned char m20;
     Object_2ed980(void* apArg2, int apArg3, int apArg4);
 };
-Object_2ed980::Object_2ed980(void* apArg2, int apArg3, int apArg4)
+Object_2ed980::Object_2ed980(void* name, int flags, int dataSize)
 {
         *(void***)this = Scaleform_GFx_AS3_AbcDataBuffer_vftable;
-        Scaleform_String_ctor_SF_String(&m10, apArg2, apArg3, apArg4);
-        m18 = apArg4;
-        m1c = (unsigned char)apArg3;
+        Scaleform_String_ctor_SF_String(&m10, name, flags, dataSize);
+        m18 = dataSize;
+        m1c = (unsigned char)flags;
         Scaleform_StringLH_ctor_SF_String(&m20);
 }
 }   // namespace ns_Scaleform_GFx_AS3_AbcDataBuffer_ctor
@@ -207,62 +207,62 @@ public:
 } // namespace Scaleform
 using namespace Scaleform::GFx;
 using namespace Scaleform::GFx::AS3;
-void *Scaleform_GFx_AS3Support_CreateCharacterInstance(void *, Movie *movie, const CharacterCreateInfo &info,
-                    InteractiveObject *parent, ResourceId id, int kind) {
-  if (!kind)
-    kind = info.definition->methods->getType(info.definition);
-  switch (kind) {
+void *Scaleform_GFx_AS3Support_CreateCharacterInstance(void *, Movie *proot, const CharacterCreateInfo &ccinfo,
+                    InteractiveObject *pparent, ResourceId rid, int type) {
+  if (!type)
+    type = ccinfo.definition->methods->getType(ccinfo.definition);
+  switch (type) {
   case 1:
-    return new (movie->heap->allocate(sizeof(ShapeObject)))
-        ShapeObject(info.definition, movie->root, parent, id);
+    return new (proot->heap->allocate(sizeof(ShapeObject)))
+        ShapeObject(ccinfo.definition, proot->root, pparent, rid);
   case 3: {
     char *storage = static_cast<char *>(
-        movie->heap->allocate(sizeof(Sprite) + sizeof(AvmMovieClip)));
+        proot->heap->allocate(sizeof(Sprite) + sizeof(AvmMovieClip)));
     Sprite *display =
-        new (storage) Sprite(static_cast<TimelineDef *>(info.definition),
-                             info.binding, movie->root, parent, id, false);
+        new (storage) Sprite(static_cast<TimelineDef *>(ccinfo.definition),
+                             ccinfo.binding, proot->root, pparent, rid, false);
     new (storage + sizeof(Sprite)) AvmMovieClip(display);
     return display;
   }
   case 9: {
     char *storage = static_cast<char *>(
-        movie->heap->allocate(sizeof(Sprite) + sizeof(AvmSprite)));
+        proot->heap->allocate(sizeof(Sprite) + sizeof(AvmSprite)));
     Sprite *display =
-        new (storage) Sprite(static_cast<TimelineDef *>(info.definition),
-                             info.binding, movie->root, parent, id, false);
+        new (storage) Sprite(static_cast<TimelineDef *>(ccinfo.definition),
+                             ccinfo.binding, proot->root, pparent, rid, false);
     new (storage + sizeof(Sprite)) AvmSprite(display);
     return display;
   }
   case 6: {
     char *storage = static_cast<char *>(
-        movie->heap->allocate(sizeof(Button) + sizeof(AvmButton)));
+        proot->heap->allocate(sizeof(Button) + sizeof(AvmButton)));
     Button *display =
-        new (storage) Button(static_cast<ButtonDef *>(info.definition),
-                             info.binding, movie->root, parent, id);
+        new (storage) Button(static_cast<ButtonDef *>(ccinfo.definition),
+                             ccinfo.binding, proot->root, pparent, rid);
     new (storage + sizeof(Button)) AvmButton(display);
     return display;
   }
   case 4: {
     char *storage = static_cast<char *>(
-        movie->heap->allocate(sizeof(TextField) + sizeof(AvmTextField)));
+        proot->heap->allocate(sizeof(TextField) + sizeof(AvmTextField)));
     TextField *display =
-        new (storage) TextField(static_cast<TextFieldDef *>(info.definition),
-                                info.binding, movie->root, parent, id);
+        new (storage) TextField(static_cast<TextFieldDef *>(ccinfo.definition),
+                                ccinfo.binding, proot->root, pparent, rid);
     new (storage + sizeof(TextField)) AvmTextField(display);
     return display;
   }
   case 5: {
-    char *storage = static_cast<char *>(movie->heap->allocate(
+    char *storage = static_cast<char *>(proot->heap->allocate(
         sizeof(StaticTextCharacter) + sizeof(AvmStaticText)));
     StaticTextCharacter *display = new (storage)
-        StaticTextCharacter(static_cast<StaticTextDef *>(info.definition),
-                            info.binding, movie->root, parent, id);
+        StaticTextCharacter(static_cast<StaticTextDef *>(ccinfo.definition),
+                            ccinfo.binding, proot->root, pparent, rid);
     new (storage + sizeof(StaticTextCharacter)) AvmStaticText(display);
     return display;
   }
   case 8:
-    return new (movie->heap->allocate(sizeof(AvmBitmap)))
-        AvmBitmap(movie->root, info, parent, id);
+    return new (proot->heap->allocate(sizeof(AvmBitmap)))
+        AvmBitmap(proot->root, ccinfo, pparent, rid);
   default:
     return 0;
   }

@@ -199,15 +199,15 @@ public:
 };
 
 // src: PC_PDB_2019 0x140c6bdd0
-bool MagicTarget::HasEffectWithKeyword(const BGSKeyword* keyword, MagicItem** item)
+bool MagicTarget::HasEffectWithKeyword(const BGSKeyword* apKeyword, MagicItem** apSpellOUT)
 {
-    FindEffectKeywordOnTargetFunctor find(keyword);
+    FindEffectKeywordOnTargetFunctor checkKeyword(apKeyword);
     ActiveEffectList* list = GetActiveEffectList();
     if (list)
-        list->ForEach(find);
-    if (item)
-        *item = find.magicItem;
-    return find.result.index < UINT32_MAX;
+        list->ForEach(checkKeyword);
+    if (apSpellOUT)
+        *apSpellOUT = checkKeyword.magicItem;
+    return checkKeyword.result.index < UINT32_MAX;
 }
 }   // namespace ns_MagicTarget_HasEffectWithKeyword
 
@@ -1073,15 +1073,15 @@ public:
 // The active effect with a unique ID, or null.
 ActiveEffect* MagicTarget::FindActiveEffectByID(unsigned short ausID)
 {
-    FindActiveEffectByIDFunctor kFunctor(ausID);
+    FindActiveEffectByIDFunctor findEffect(ausID);
     ActiveEffectList* pList = GetActiveEffectList();
     if (pList)
     {
         ++pList->ucIterating;
-        pList->ForEach(kFunctor);
+        pList->ForEach(findEffect);
         --pList->ucIterating;
     }
-    return kFunctor.spEffect.pPtr;
+    return findEffect.spEffect.pPtr;
 }
 }   // namespace ns_MagicTarget_FindActiveEffectByID
 

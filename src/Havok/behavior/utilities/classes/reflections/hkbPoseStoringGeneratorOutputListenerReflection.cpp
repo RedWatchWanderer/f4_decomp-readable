@@ -38,9 +38,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbPoseStoringGeneratorOutputListenerStoredPose(Object* apArg1)
+void cleanupLoadedObjecthkbPoseStoringGeneratorOutputListenerStoredPose(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkbPoseStoringGeneratorOutputListenerStoredPose
 
@@ -56,10 +56,10 @@ void* getVtablehkbPoseStoringGeneratorOutputListenerStoredPose()
 namespace ns_finishLoadedObjecthkbPoseStoringGeneratorOutputListener {
 void hkbPoseStoringGeneratorOutputListener_ctor(void* object);
 
-void finishLoadedObjecthkbPoseStoringGeneratorOutputListener(void* object)
+void finishLoadedObjecthkbPoseStoringGeneratorOutputListener(void* p)
 {
-    if (object != 0)
-        hkbPoseStoringGeneratorOutputListener_ctor(object);
+    if (p != 0)
+        hkbPoseStoringGeneratorOutputListener_ctor(p);
 }
 }   // namespace ns_finishLoadedObjecthkbPoseStoringGeneratorOutputListener
 
@@ -73,9 +73,9 @@ struct Object
 };
 
 
-void cleanupLoadedObjecthkbPoseStoringGeneratorOutputListener(Object* apArg1)
+void cleanupLoadedObjecthkbPoseStoringGeneratorOutputListener(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkbPoseStoringGeneratorOutputListener
 
@@ -264,14 +264,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkbGeneratorOutputListener_operator_delete(GameObject* object, uint64_t index)
+void hkbGeneratorOutputListener_operator_delete(GameObject* p, uint64_t nbytes)
 {
-    uint16_t stored = object->storedIndex;
+    uint16_t stored = p->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->unknown010(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkbGeneratorOutputListener_operator_delete
 
@@ -389,14 +389,14 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_clearAndDeallocate_hkbPoseStoringGeneratorOutputListener(ValueBuffer* buffer, hkMemoryAllocator* allocator)
+void hkArrayBase_clearAndDeallocate_hkbPoseStoringGeneratorOutputListener(ValueBuffer* buffer, hkMemoryAllocator* alloc)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        allocator->Deallocate(buffer->data, bytes);
+        alloc->Deallocate(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);

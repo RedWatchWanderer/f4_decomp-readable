@@ -65,12 +65,12 @@ struct Destination
     uint8_t unknown028;
 };
 
-void hkbComputeDirectionModifier_getInternalState(const hkbComputeDirectionModifier* source, Destination* destination)
+void hkbComputeDirectionModifier_getInternalState(const hkbComputeDirectionModifier* source, Destination* internalStateOut)
 {
-    destination->unknown010 = source->unknown070;
-    destination->unknown020 = source->m_groundAngleOut;
-    destination->unknown024 = source->m_upAngleOut;
-    destination->unknown028 = source->m_computedOutput;
+    internalStateOut->unknown010 = source->unknown070;
+    internalStateOut->unknown020 = source->m_groundAngleOut;
+    internalStateOut->unknown024 = source->m_upAngleOut;
+    internalStateOut->unknown028 = source->m_computedOutput;
 }
 }   // namespace ns_hkbComputeDirectionModifier_getInternalState
 
@@ -95,13 +95,13 @@ struct hkbComputeDirectionModifier
     uint8_t m_computedOutput;
 };
 
-void hkbComputeDirectionModifier_setInternalState(hkbComputeDirectionModifier* dest, Source* src)
+void hkbComputeDirectionModifier_setInternalState(hkbComputeDirectionModifier* dest, Source* internalStateIn)
 {
-    __m128 vec = _mm_load_ps((const float*)&src->vec10[0]);
+    __m128 vec = _mm_load_ps((const float*)&internalStateIn->vec10[0]);
     _mm_store_ps((float*)&dest->vec70[0], vec);
-    dest->m_groundAngleOut = src->unk20;
-    dest->m_upAngleOut = src->unk24;
-    dest->m_computedOutput = src->unk28;
+    dest->m_groundAngleOut = internalStateIn->unk20;
+    dest->m_upAngleOut = internalStateIn->unk24;
+    dest->m_computedOutput = internalStateIn->unk28;
 }
 }   // namespace ns_hkbComputeDirectionModifier_setInternalState
 
@@ -146,9 +146,9 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkbComputeDirectionModifierInternalState_operator_new_2(unsigned long long value)
+void hkbComputeDirectionModifierInternalState_operator_new_2(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkbComputeDirectionModifierInternalState_operator_new_2

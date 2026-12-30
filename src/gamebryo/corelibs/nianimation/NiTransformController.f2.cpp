@@ -152,18 +152,18 @@ public:
 };
 
 // src: PC_PDB_2019 0x141c26390
-void NiTransformController::Update(NiUpdateData& kUpdateData)
+void NiTransformController::Update(NiUpdateData& UpdateData)
 {
     if (GetManagerControlled()) {
         m_fScaledTime = NiInterpController_INVALID_TIME;
-    } else if (DontDoUpdate(kUpdateData.fTime) && (!m_spInterpolator || !m_spInterpolator->AlwaysUpdate())) {
+    } else if (DontDoUpdate(UpdateData.fTime) && (!m_spInterpolator || !m_spInterpolator->AlwaysUpdate())) {
         return;
     }
 
     if (m_spInterpolator && m_pkTarget) {
         NiQuatTransform kTransform;
         if (m_spInterpolator->Update(m_fScaledTime, m_pkTarget, kTransform)) {
-            kUpdateData.Flags |= 0x100000;
+            UpdateData.Flags |= 0x100000;
             NiAVObject* pkTarget = reinterpret_cast<NiAVObject*>(m_pkTarget);
             if (kTransform.IsTranslateValid()) {
                 pkTarget->SetTranslate(kTransform.m_kTranslate);

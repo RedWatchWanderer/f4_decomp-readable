@@ -112,20 +112,20 @@ static __forceinline hkVector4f closestPointOnTriangle(hkVector4fParameter point
 namespace hknpConvexPolytopeShapeUtils {
 
 // src: PC_PDB_2019 0x141656f30
-float findFaceSupportAngle(hknpConvexPolytopeShape::Face* faces, int numFaces,
+float findFaceSupportAngle(hknpConvexPolytopeShape::Face* faceInfo, int numFaceInfos,
                            int* indices, hkVector4f* vertices, int faceIndex,
                            const hkVector4f& faceNormal)
 {
     hkSimdFloat32 minSupportDot = hkSimdFloat32::getConstant<HK_QUADREAL_1>();
-    const hknpConvexPolytopeShape::Face& face = faces[faceIndex];
+    const hknpConvexPolytopeShape::Face& face = faceInfo[faceIndex];
     const int* faceIndices = indices + face.m_firstIndex;
     const int numFaceIndices = face.m_numIndices;
 
-    for (int otherFaceIndex = 0; otherFaceIndex < numFaces; ++otherFaceIndex) {
+    for (int otherFaceIndex = 0; otherFaceIndex < numFaceInfos; ++otherFaceIndex) {
         if (otherFaceIndex == faceIndex) {
             continue;
         }
-        const hknpConvexPolytopeShape::Face& otherFace = faces[otherFaceIndex];
+        const hknpConvexPolytopeShape::Face& otherFace = faceInfo[otherFaceIndex];
         const int* otherIndices = indices + otherFace.m_firstIndex;
         const int numOtherIndices = otherFace.m_numIndices;
         for (int current = 0, previous = numOtherIndices - 1; current < numOtherIndices;

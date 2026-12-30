@@ -155,16 +155,16 @@ void ActorMover_SetLookAtTarget_NiPoint3_2(ActorMover* query, void* target, floa
 
 // Replaces the default radius with the owner's scaled one, then runs the query
 // src: reasoned name
-void ActorMover::SetLookAtTarget(void* target, float radius, float minValue, float maxValue)
+void ActorMover::SetLookAtTarget(void* arPoint, float afTolerance, float afNormalizedRotationSpeed, float afNormalizedRotationAcceleration)
 {
-    if (radius == real_00800000) {
+    if (afTolerance == real_00800000) {
         if (pActor->vtbl->GetRadiusSource(pActor)) {
-            radius = DEG_TO_RAD_ActorMover * pActor->vtbl->GetRadiusSource(pActor)->baseRadius;
+            afTolerance = DEG_TO_RAD_ActorMover * pActor->vtbl->GetRadiusSource(pActor)->baseRadius;
         } else {
-            radius = fDefaultAngleTolerance_uValue_str;
+            afTolerance = fDefaultAngleTolerance_uValue_str;
         }
     }
-    ActorMover_SetLookAtTarget_NiPoint3_2(this, target, radius, radius, minValue, maxValue);
+    ActorMover_SetLookAtTarget_NiPoint3_2(this, arPoint, afTolerance, afTolerance, afNormalizedRotationSpeed, afNormalizedRotationAcceleration);
 }
 }   // namespace ns_ActorMover_SetLookAtTarget_NiPoint3
 

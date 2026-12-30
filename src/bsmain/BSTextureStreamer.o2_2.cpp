@@ -28,14 +28,14 @@ struct RefArray : BSTArrayHeapAllocator {
     RefObject** items() { return (RefObject**)data; }
 };
 
-uint32_t BSTArray_Add_Stream(RefArray* self, RefObject** item) {
+uint32_t BSTArray_Add_Stream(RefArray* self, RefObject** aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(self);
     uint32_t index = self->base.AddUninitialized(functor, self->capacity, 8);
     if (index != 0xFFFFFFFF) {
         RefObject** slot = self->items() + index;
         if (slot) {
-            *slot = *item;
-            RefObject* obj = *item;
+            *slot = *aValue;
+            RefObject* obj = *aValue;
             if (obj)
                 obj->AddRef();
         }

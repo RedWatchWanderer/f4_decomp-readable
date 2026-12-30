@@ -49,9 +49,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSProcedureUseIdleMarker_lambda_3917b636_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *value, *key);
+bool BGSProcedureUseIdleMarker_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -74,9 +74,9 @@ extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record* record);
 
 // Passes a record of kind 0x10000000 or 0x20000000 to the dispatcher's sink; always reports success.
-bool BGSProcedureUseIdleMarker_lambda_4b841932_operator_call(void* unused, Record** recordSlot)
+bool BGSProcedureUseIdleMarker_lambda_4b841932_operator_call(void* unused, Record** aHandle)
 {
-    Record* record = *recordSlot;
+    Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
@@ -344,19 +344,19 @@ public:
 };
 
 // Uses the idle marker once its handle is valid (refreshing it once if needed), otherwise marks the procedure failed.
-void BGSProcedureUseIdleMarker::Process(BGSProcessContext& context)
+void BGSProcedureUseIdleMarker::Process(BGSProcessContext& arContext)
 {
-    BGSProcedureUseIdleMarkerExecState* rExecState = context.rExecState;
+    BGSProcedureUseIdleMarkerExecState* rExecState = arContext.rExecState;
     if (IsHandleValid(rExecState->markerHandle))
     {
-        BGSProcedureUseIdleMarkerExecState_Process(rExecState, &context);
+        BGSProcedureUseIdleMarkerExecState_Process(rExecState, &arContext);
         return;
     }
-    BGSProcedureUseIdleMarker_InitExecState(&context);
+    BGSProcedureUseIdleMarker_InitExecState(&arContext);
     if (IsHandleValid(rExecState->markerHandle))
-        BGSProcedureUseIdleMarkerExecState_Process(rExecState, &context);
+        BGSProcedureUseIdleMarkerExecState_Process(rExecState, &arContext);
     else
-        BGSProcessContext_SetNodeFailed(&context);
+        BGSProcessContext_SetNodeFailed(&arContext);
 }
 }   // namespace ns_BGSProcedureUseIdleMarker_Process
 
@@ -739,24 +739,24 @@ public:
     float nextTime;             // 0x30
 };
 
-int BGSProcedureUseIdleMarkerExecState::ProcessEvent(TESPickNewIdleEvent* ev, void* __formal)
+int BGSProcedureUseIdleMarkerExecState::ProcessEvent(TESPickNewIdleEvent* arEvt, void* __formal)
 {
-    RefPtr marker;
-    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&markerHandle, &marker);
-    TESObjectREFR* markerRef = marker.ptr;
+    RefPtr spactor;
+    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&markerHandle, &spactor);
+    TESObjectREFR* markerRef = spactor.ptr;
     if (markerRef)
     {
-        if (markerRef == ev->spSubject)
+        if (markerRef == arEvt->spSubject)
         {
-            RefPtr actor;
-            BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&actorHandle, &actor);
+            RefPtr sptarget;
+            BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&actorHandle, &sptarget);
             float gameTime;
-                    if (actor.ptr && nextTime > real_ff7fffff && !(nextTime - (gameTime = _mm_cvtss_f32(_mm_load_ss(&AITimer_fTimer))) > 0.0f))
+                    if (sptarget.ptr && nextTime > real_ff7fffff && !(nextTime - (gameTime = _mm_cvtss_f32(_mm_load_ss(&AITimer_fTimer))) > 0.0f))
             {
                 TESObjectREFR* furniture = markerRef->cFormType == 0x41 ? markerRef : 0;
                 if (furniture)
                 {
-                    float delay = actor.ptr->data_pObjectReference ? actor.ptr->data_pObjectReference->delay : 0.0f;
+                    float delay = sptarget.ptr->data_pObjectReference ? sptarget.ptr->data_pObjectReference->delay : 0.0f;
                     std::atomic_signal_fence(std::memory_order_seq_cst);
                     nextTime = (delay > 0.0f ? delay : real_bf800000) + gameTime;
                 }
@@ -1500,9 +1500,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSProcedureUseIdleMarker_lambda_fe16c2ac_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
+bool BGSProcedureUseIdleMarker_lambda_fe16c2ac_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -1514,9 +1514,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSProcedureUseIdleMarker_lambda_57df57c8_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *value, *key);
+bool BGSProcedureUseIdleMarker_lambda_57df57c8_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -1535,10 +1535,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool BGSProcedureUseIdleMarker_lambda_fdd39f85_operator_call(void* context, Entry** item)
+bool BGSProcedureUseIdleMarker_lambda_fdd39f85_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -1573,9 +1573,9 @@ namespace ns_BGSProcedureUseIdleMarker_lambda_8f6aa29f_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool BGSProcedureUseIdleMarker_lambda_8f6aa29f_operator_call(void*, void** handle)
+bool BGSProcedureUseIdleMarker_lambda_8f6aa29f_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSProcedureUseIdleMarker_lambda_8f6aa29f_operator_call
@@ -1587,9 +1587,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool BGSProcedureUseIdleMarker_lambda_8f6aa29f_helper_func_cdecl(void* const& item)
+bool BGSProcedureUseIdleMarker_lambda_8f6aa29f_helper_func_cdecl(void* const& aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSProcedureUseIdleMarker_lambda_8f6aa29f_helper_func_cdecl
@@ -1607,10 +1607,10 @@ struct TypeMatcher {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int BGSProcedureUseIdleMarker_lambda_f1740ad7_operator_call(TypeMatcher* matcher, Form** slot)
+int BGSProcedureUseIdleMarker_lambda_f1740ad7_operator_call(TypeMatcher* matcher, Form** arEquippedItem)
 {
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, slot);
+    if ((*arEquippedItem)->formType == *matcher->type)
+        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
     return 1;
 }
 }   // namespace ns_BGSProcedureUseIdleMarker_lambda_f1740ad7_operator_call
@@ -1640,10 +1640,10 @@ struct TypeMatcher {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int BGSProcedureUseIdleMarker_lambda_af51ae24_operator_call(TypeMatcher* matcher, Form** slot)
+int BGSProcedureUseIdleMarker_lambda_af51ae24_operator_call(TypeMatcher* matcher, Form** arEquippedItem)
 {
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, slot);
+    if ((*arEquippedItem)->formType == *matcher->type)
+        BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
     return 1;
 }
 }   // namespace ns_BGSProcedureUseIdleMarker_lambda_af51ae24_operator_call
@@ -1748,11 +1748,11 @@ extern void* AutoRegisterFactory_vftable_BGSProcedureUseIdleMarker;
 FactoryBase* BSTSingletonImplicit_QInstance_IProcedure(AutoRegisterFactory* object);
 void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(void* subobject, void* manager, AutoRegisterFactory** owner);
 
-AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureUseIdleMarker(AutoRegisterFactory* object, void* manager) {
+AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureUseIdleMarker(AutoRegisterFactory* object, void* aIdentifier) {
     object->vtable = &AutoRegisterFactory_vftable_BGSProcedureUseIdleMarker;
     AutoRegisterFactory* self = object;
     FactoryBase* base = BSTSingletonImplicit_QInstance_IProcedure(object);
-    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(&base->field_08, manager, &self);
+    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(&base->field_08, aIdentifier, &self);
     return object;
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BGSProcedureUseIdleMarker
@@ -1858,12 +1858,12 @@ public:
     ArrayBase_BSTArrayBase_ctor base;   // 0x18
 };
 
-ScrapArray::ScrapArray(uint32_t a, uint32_t count)
+ScrapArray::ScrapArray(uint32_t aiReserveSize, uint32_t aiInitialSize)
 {
     base.size = 0;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    if (BSTArrayBase_InitialReserve(&base, functor, a > count ? a : count, 8) && count)
-        base.size = count;
+    if (BSTArrayBase_InitialReserve(&base, functor, aiReserveSize > aiInitialSize ? aiReserveSize : aiInitialSize, 8) && aiInitialSize)
+        base.size = aiInitialSize;
 }
 }   // namespace ns_BSTArray_TESIdleForm_BSScrapArrayAllocator_ctor_BGSProcedureUseIdleMarker
 
@@ -2246,10 +2246,10 @@ public:
     void BSTArray_TESIdleForm_BSScrapArrayAllocator_Clear_BGSProcedureUseIdleMarker(bool enable);
 };
 
-void NiCamera::BSTArray_TESIdleForm_BSScrapArrayAllocator_Clear_BGSProcedureUseIdleMarker(bool enable)
+void NiCamera::BSTArray_TESIdleForm_BSScrapArrayAllocator_Clear_BGSProcedureUseIdleMarker(bool abFreeMemory)
 {
     if (unk08) {
-        if (enable) {
+        if (abFreeMemory) {
             BSScrapArrayAllocator_Deallocate(this);
         }
         *((uint32_t*)this + 6) = 0;
@@ -2302,9 +2302,9 @@ struct Entry18b
 };
 extern Entry18b kProcedureUseIdleMarkerParamTypes_0_bRequired[];
 
-unsigned char BGSProcedureTyped_GetParamRequired_kProcedureUseIdleMarkerParamTypes(void* apThis, unsigned int auiIndex)
+unsigned char BGSProcedureTyped_GetParamRequired_kProcedureUseIdleMarkerParamTypes(void* apThis, unsigned int iparamIndex)
 {
-	return kProcedureUseIdleMarkerParamTypes_0_bRequired[auiIndex].ucValue;
+	return kProcedureUseIdleMarkerParamTypes_0_bRequired[iparamIndex].ucValue;
 }
 }   // namespace ns_BGSProcedureTyped_GetParamRequired_kProcedureUseIdleMarkerParamTypes
 
@@ -2322,10 +2322,10 @@ struct ScrapPointerArray {
 };
 
 // Reserve room for `capacity` pointers.
-bool ScrapPointerArray::BSTArray_TESIdleForm_BSScrapArrayAllocator_InitialReserve_BGSProcedureUseIdleMarker(uint32_t capacity)
+bool ScrapPointerArray::BSTArray_TESIdleForm_BSScrapArrayAllocator_InitialReserve_BGSProcedureUseIdleMarker(uint32_t aiReserveSize)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    return BSTArrayBase_InitialReserve(&base, functor, capacity, sizeof(void*));
+    return BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, sizeof(void*));
 }
 }   // namespace ns_BSTArray_TESIdleForm_BSScrapArrayAllocator_InitialReserve_BGSProcedureUseIdleMarker
 
@@ -2335,13 +2335,13 @@ extern const void* const BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[
 extern bool BSTArrayBase_InitialReserve(BSTArrayBase*, void*, uint32_t, uint32_t);
 
 // src: REASONED resets the count and reserves at least the new count before restoring it on success.
-void ResetAndReserveScrapArrayFor8ByteEntries(uint8_t* fields, uint32_t minimum, uint32_t count) {
-    uint32_t capacity = minimum > count ? minimum : count;
+void ResetAndReserveScrapArrayFor8ByteEntries(uint8_t* fields, uint32_t aiReserveSize, uint32_t aiInitialSize) {
+    uint32_t capacity = aiReserveSize > aiInitialSize ? aiReserveSize : aiInitialSize;
     BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x18);
     entries->size = 0;
     const void* callback[] = {BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable, fields};
-    if (BSTArrayBase_InitialReserve(entries, callback, capacity, 0x8) && count) {
-        entries->size = count;
+    if (BSTArrayBase_InitialReserve(entries, callback, capacity, 0x8) && aiInitialSize) {
+        entries->size = aiInitialSize;
     }
 }
 }   // namespace ns_BSTArray_TESIdleForm_BSScrapArrayAllocator_InitialSetup
@@ -2390,9 +2390,9 @@ struct Object {
     void BGSProcedureTyped_QExpectedParamTypeName_kProcedureUseIdleMarkerParamTypes(uint32_t a_index);
 };
 
-void Object::BGSProcedureTyped_QExpectedParamTypeName_kProcedureUseIdleMarkerParamTypes(uint32_t a_index)
+void Object::BGSProcedureTyped_QExpectedParamTypeName_kProcedureUseIdleMarkerParamTypes(uint32_t iparamIndex)
 {
-    kProcedureUseIdleMarkerParamTypes_0_pTypeCheck[a_index].object->Unk01();
+    kProcedureUseIdleMarkerParamTypes_0_pTypeCheck[iparamIndex].object->Unk01();
 }
 }   // namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureUseIdleMarkerParamTypes
 

@@ -179,16 +179,16 @@ extern BSReadWriteLock Interface3D_RenderersRWLock;
 extern RendererArray Interface3D_Renderers;
 
 // src: PC_PDB_2019 0x140ae5ca0
-Interface3D::Renderer* Interface3D::Renderer::GetByName(const BSFixedString& name) {
+Interface3D::Renderer* Interface3D::Renderer::GetByName(const BSFixedString& astrName) {
     MemoryContext context(0x42);
-    Renderer* result = nullptr;
-    const FindByName find = {result, name};
+    Renderer* pr = nullptr;
+    const FindByName find = {pr, astrName};
     {
         const ReadLock guard(Interface3D_RenderersRWLock);
         for (unsigned int index = 0; index < Interface3D_Renderers.size; ++index)
             find(Interface3D_Renderers[index]);
     }
-    return result;
+    return pr;
 }
 }   // namespace ns_Interface3D_Renderer_GetByName
 
@@ -513,20 +513,20 @@ public:
 };
 
 // Builds a new item from the arguments and queues it as a kind 2 request.
-void Renderer::Interface3D_Renderer_Offscreen_AddLight(const Unknown_Point& position, const Unknown_Point& unkB, const Unknown_Point& unkC, float unkD)
+void Renderer::Interface3D_Renderer_Offscreen_AddLight(const Unknown_Point& aTranslation, const Unknown_Point& aDiffuse, const Unknown_Point& aSpecular, float afDimmerVal)
 {
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     void* memory = MemoryManager_Instance_cbuffer.Allocate(0x190, 0x10, true);
     UnknownCopy* item = memory ? NiPointLight_ctor(memory) : nullptr;
-    Unknown_Request request(2);
-    item->unk60 = Unknown_Point(position.x, position.y, position.z);
-    item->unk12c = unkB;
-    item->unk138 = unkC;
-    item->unk144 = unkD;
-    request.SetObject(item);
-    BSTArray_Interface3D_Renderer_LightParams_BSTArrayHeapAllocator_Add(&unk1e0, &request);
+    Unknown_Request params(2);
+    item->unk60 = Unknown_Point(aTranslation.x, aTranslation.y, aTranslation.z);
+    item->unk12c = aDiffuse;
+    item->unk138 = aSpecular;
+    item->unk144 = afDimmerVal;
+    params.SetObject(item);
+    BSTArray_Interface3D_Renderer_LightParams_BSTArrayHeapAllocator_Add(&unk1e0, &params);
     unk5a = true;
 }
 }   // namespace ns_Interface3D_Renderer_Offscreen_AddLight

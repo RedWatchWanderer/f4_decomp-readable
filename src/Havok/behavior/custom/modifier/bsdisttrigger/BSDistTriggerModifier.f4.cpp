@@ -94,16 +94,16 @@ public:
     hkbEventProperty triggerEvent;   // +0x78
 };
 
-BSDistTriggerModifier::BSDistTriggerModifier(const BSDistTriggerModifier& o)
-    : hkbModifier(o)
+BSDistTriggerModifier::BSDistTriggerModifier(const BSDistTriggerModifier& mod)
+    : hkbModifier(mod)
 {
-    targetPosition = o.targetPosition;
-    distance = o.distance;
-    distanceTrigger = o.distanceTrigger;
-    triggerEvent.id = o.triggerEvent.id;
+    targetPosition = mod.targetPosition;
+    distance = mod.distance;
+    distanceTrigger = mod.distanceTrigger;
+    triggerEvent.id = mod.triggerEvent.id;
     triggerEvent.payload.pntr = 0;
     {
-        hkReferencedObject* e = o.triggerEvent.payload.pntr;
+        hkReferencedObject* e = mod.triggerEvent.payload.pntr;
         if (e)
             AddReference(e);
         if (triggerEvent.payload.pntr)

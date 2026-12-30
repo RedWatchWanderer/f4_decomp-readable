@@ -3905,27 +3905,27 @@ template <>
 AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle>*
 CombatNavmeshSearchT<CombatPathingGoalPolicyFindFlankCover, CombatPathingSearchPolicyTunnel<CombatPathingSearchPolicyStandard> >::AddNode(
     const CombatNavmeshSearchNode& arNode,
-    const BSFastNavmeshEdgeHandle& arEdge,
-    AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle>* apParent,
-    float afCostMultiplier)
+    const BSFastNavmeshEdgeHandle& arLink,
+    AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle>* apParentNode,
+    float afCostMult)
 {
-    const CombatNavmeshSearchNode& rParent = apParent->kNode;
+    const CombatNavmeshSearchNode& rParent = apParentNode->kNode;
     NiPoint3 diff = rParent.kPoint - arNode.kPoint;
-    float fCost = kSearchPolicy.CalculateCost(rParent, arNode, arEdge, diff.Length());
+    float fCost = kSearchPolicy.CalculateCost(rParent, arNode, arLink, diff.Length());
     if (fCost > 1073741824.0f) {
         fCost = 1073741824.0f;
     } else if (fCost < 0.0f) {
         fCost = 0.0f;
     }
-    float fParentCost = apParent->fCost;
+    float fParentCost = apParentNode->fCost;
     uint32_t uiKey = (arNode.pNavmesh->GetNavmeshID() << 16) | arNode.usTriangle;
     float fHeur = kGoalPolicy.GetHeuristic(arNode);
     AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle>* pNew =
         AStarSearch<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle, 3>::AddNode(
-            uiKey, arNode, fCost * afCostMultiplier + fParentCost, fHeur);
+            uiKey, arNode, fCost * afCostMult + fParentCost, fHeur);
     if (pNew) {
-        pNew->pParent = apParent;
-        pNew->kEdge = arEdge;
+        pNew->pParent = apParentNode;
+        pNew->kEdge = arLink;
     }
     return pNew;
 }
@@ -4044,27 +4044,27 @@ template <>
 AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle>*
 CombatNavmeshSearchT<CombatPathingGoalPolicyFindFlankCover, CombatPathingSearchPolicyStandard >::AddNode(
     const CombatNavmeshSearchNode& arNode,
-    const BSFastNavmeshEdgeHandle& arEdge,
-    AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle>* apParent,
-    float afCostMultiplier)
+    const BSFastNavmeshEdgeHandle& arLink,
+    AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle>* apParentNode,
+    float afCostMult)
 {
-    const CombatNavmeshSearchNode& rParent = apParent->kNode;
+    const CombatNavmeshSearchNode& rParent = apParentNode->kNode;
     NiPoint3 diff = rParent.kPoint - arNode.kPoint;
-    float fCost = kSearchPolicy.CalculateCost(rParent, arNode, arEdge, diff.Length());
+    float fCost = kSearchPolicy.CalculateCost(rParent, arNode, arLink, diff.Length());
     if (fCost > 1073741824.0f) {
         fCost = 1073741824.0f;
     } else if (fCost < 0.0f) {
         fCost = 0.0f;
     }
-    float fParentCost = apParent->fCost;
+    float fParentCost = apParentNode->fCost;
     uint32_t uiKey = (arNode.pNavmesh->GetNavmeshID() << 16) | arNode.usTriangle;
     float fHeur = kGoalPolicy.GetHeuristic(arNode);
     AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle>* pNew =
         AStarSearch<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle, 3>::AddNode(
-            uiKey, arNode, fCost * afCostMultiplier + fParentCost, fHeur);
+            uiKey, arNode, fCost * afCostMult + fParentCost, fHeur);
     if (pNew) {
-        pNew->pParent = apParent;
-        pNew->kEdge = arEdge;
+        pNew->pParent = apParentNode;
+        pNew->kEdge = arLink;
     }
     return pNew;
 }
@@ -4203,25 +4203,25 @@ static NodeUpdate improve(SearchNode *&node, float cost) {
 }
 // src: RTTI on the calling combat tunnel search specialization.
 SearchNode *CombatNavmeshSearchT_CreateNode_CombatPathingGoalPolicyFindFlankCover_CombatPathingSearchPolicyTunnel(TunnelSearchFindFlankCover *search,
-                          SearchNode *source, const CombatNavmeshSearchNode &dest,
-                          const BSFastNavmeshEdgeHandle &edge) {
+                          SearchNode *source, const CombatNavmeshSearchNode &arNode,
+                          const BSFastNavmeshEdgeHandle &arLink) {
   SearchNode *node = 0;
   if (source) {
     SearchLimits *limits = search->limits;
     if (limits->radius >= real_7f7fffff ||
-        dest.position.squaredDistance(limits->center) <=
+        arNode.position.squaredDistance(limits->center) <=
             limits->radius * limits->radius) {
       float length =
-          sqrtf(dest.position.squaredDistance(source->location.position));
+          sqrtf(arNode.position.squaredDistance(source->location.position));
       float distance = length + source->location.distance;
       if (distance <= limits->distance) {
         float cost =
-            search->policy.evaluateCost(source->location, dest, edge, length);
+            search->policy.evaluateCost(source->location, arNode, arLink, length);
         if (cost < real_7f7fffff) {
           Frontier &frontier = search->frontierState;
           cost += source->cost;
-          PathKey key = (dest.surface.mesh->GetID() << 16) |
-                        static_cast<PathKey>(dest.surface.triangle);
+          PathKey key = (arNode.surface.mesh->GetID() << 16) |
+                        static_cast<PathKey>(arNode.surface.triangle);
           NodeUpdate status;
           if (search->frontierState.index.find(key, node)) {
             status = improve(node, cost);
@@ -4235,14 +4235,14 @@ SearchNode *CombatNavmeshSearchT_CreateNode_CombatPathingGoalPolicyFindFlankCove
           }
           switch (status) {
           case Created:
-            node->location = dest;
+            node->location = arNode;
             node->location.distance = distance;
-            node->heuristic = CombatPathingGoalPolicyFindCover_GetHeuristic(search->goal, dest);
-            node->entry = edge;
+            node->heuristic = CombatPathingGoalPolicyFindCover_GetHeuristic(search->goal, arNode);
+            node->entry = arLink;
             break;
           case Improved:
-            node->entry = edge;
-            node->location.position = dest.position;
+            node->entry = arLink;
+            node->location.position = arNode.position;
             node->location.distance = distance;
             break;
           default:
@@ -4384,25 +4384,25 @@ static NodeUpdate improve(SearchNode *&node, float cost) {
 }
 // src: RTTI on the calling combat tunnel search specialization.
 SearchNode *CombatNavmeshSearchT_CreateNode_CombatPathingGoalPolicyFindFlankCover_CombatPathingSearchPolicyStandard(TunnelSearchFindFlankCover *search,
-                          SearchNode *source, const CombatNavmeshSearchNode &dest,
-                          const BSFastNavmeshEdgeHandle &edge) {
+                          SearchNode *source, const CombatNavmeshSearchNode &arNode,
+                          const BSFastNavmeshEdgeHandle &arLink) {
   SearchNode *node = 0;
   if (source) {
     SearchLimits *limits = search->limits;
     if (limits->radius >= real_7f7fffff ||
-        dest.position.squaredDistance(limits->center) <=
+        arNode.position.squaredDistance(limits->center) <=
             limits->radius * limits->radius) {
       float length =
-          sqrtf(dest.position.squaredDistance(source->location.position));
+          sqrtf(arNode.position.squaredDistance(source->location.position));
       float distance = length + source->location.distance;
       if (distance <= limits->distance) {
         float cost =
-            CombatPathingSearchPolicyStandard_CalculateCost(search->policy, source->location, dest, edge, length);
+            CombatPathingSearchPolicyStandard_CalculateCost(search->policy, source->location, arNode, arLink, length);
         if (cost < real_7f7fffff) {
           Frontier &frontier = search->frontierState;
           cost += source->cost;
-          PathKey key = (dest.surface.mesh->GetID() << 16) |
-                        static_cast<PathKey>(dest.surface.triangle);
+          PathKey key = (arNode.surface.mesh->GetID() << 16) |
+                        static_cast<PathKey>(arNode.surface.triangle);
           NodeUpdate status;
           if (search->frontierState.index.find(key, node)) {
             status = improve(node, cost);
@@ -4416,14 +4416,14 @@ SearchNode *CombatNavmeshSearchT_CreateNode_CombatPathingGoalPolicyFindFlankCove
           }
           switch (status) {
           case Created:
-            node->location = dest;
+            node->location = arNode;
             node->location.distance = distance;
-            node->heuristic = CombatPathingGoalPolicyFindCover_GetHeuristic(search->goal, dest);
-            node->entry = edge;
+            node->heuristic = CombatPathingGoalPolicyFindCover_GetHeuristic(search->goal, arNode);
+            node->entry = arLink;
             break;
           case Improved:
-            node->entry = edge;
-            node->location.position = dest.position;
+            node->entry = arLink;
+            node->location.position = arNode.position;
             node->location.distance = distance;
             break;
           default:
@@ -6171,26 +6171,26 @@ void TESObjectREFR_SetAngleOnReferenceZ(Actor* node, float value);
 void CombatChangePositionPathController_Update(CombatChangePositionPathController* controller, CombatPath* source)
 {
     uint32_t handle = source->hActor;
-    Temp temp;
-    temp.node = 0;
-    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(&handle, &temp.node);
-    Actor* node = temp.node;
+    Temp pathTangent;
+    pathTangent.node = 0;
+    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(&handle, &pathTangent.node);
+    Actor* node = pathTangent.node;
     if (!node)
         return;
     Wrapper* wrapper = Actor_QMovementControllerNPC(node);
     Target* target = wrapper->iface->find(&IMovementQueryPathFollowing_TypeString);
     if (!target)
         goto release;
-    if (!target->getPoint(&temp.point))
+    if (!target->getPoint(&pathTangent.point))
         goto release;
-    if (temp.point.x == 0.0f && temp.point.y == 0.0f)
+    if (pathTangent.point.x == 0.0f && pathTangent.point.y == 0.0f)
         goto release;
     {
         __m128 signv = _mm_load_ss(&xmm_80000000800000008000000080000000);
         __m128 offv = _mm_load_ss(&DEG_90_CombatBehaviorUseCover);
         if (controller->uiDirection)
             offv = _mm_xor_ps(offv, signv);
-        float adjusted = NiPoint3_GetZAngleFromVector(&temp.point) + _mm_cvtss_f32(offv);
+        float adjusted = NiPoint3_GetZAngleFromVector(&pathTangent.point) + _mm_cvtss_f32(offv);
         float current = node->getCurrent();
         float value = GetAngleDelta_BGSProcedureActivate(current, adjusted);
 

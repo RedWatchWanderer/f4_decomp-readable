@@ -14,10 +14,10 @@
 namespace ns_finishLoadedObjecthkMonitorStreamColorTableColorPair {
 void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void* object);
 
-void finishLoadedObjecthkMonitorStreamColorTableColorPair(void* object)
+void finishLoadedObjecthkMonitorStreamColorTableColorPair(void* p)
 {
-    if (object != 0)
-        hkStringPtr_ctor_hkFinishLoadedObjectFlag(object);
+    if (p != 0)
+        hkStringPtr_ctor_hkFinishLoadedObjectFlag(p);
 }
 }   // namespace ns_finishLoadedObjecthkMonitorStreamColorTableColorPair
 
@@ -53,9 +53,9 @@ struct Object
 };
 
 
-void cleanupLoadedObjecthkMonitorStreamColorTable(Object* apArg1)
+void cleanupLoadedObjecthkMonitorStreamColorTable(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkMonitorStreamColorTable
 
@@ -71,9 +71,9 @@ void* getVtablehkMonitorStreamColorTable()
 namespace ns_finishLoadedObjecthkMonitorStreamFrameInfo {
 extern void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void* obj);
 
-void finishLoadedObjecthkMonitorStreamFrameInfo(void* obj) {
-    if (obj) {
-        hkStringPtr_ctor_hkFinishLoadedObjectFlag(obj);
+void finishLoadedObjecthkMonitorStreamFrameInfo(void* p) {
+    if (p) {
+        hkStringPtr_ctor_hkFinishLoadedObjectFlag(p);
     }
 }
 }   // namespace ns_finishLoadedObjecthkMonitorStreamFrameInfo
@@ -108,9 +108,9 @@ struct Object
 
 void hkStringPtr_dtor(void*);
 
-void cleanupLoadedObjecthkMonitorStreamStringMapStringMap(Object* apArg1)
+void cleanupLoadedObjecthkMonitorStreamStringMapStringMap(Object* p)
 {
-    hkStringPtr_dtor(&apArg1->m8);
+    hkStringPtr_dtor(&p->m8);
 }
 }   // namespace ns_cleanupLoadedObjecthkMonitorStreamStringMapStringMap
 
@@ -164,10 +164,10 @@ public:
 };
 
 template <typename T>
-void hkArrayUtil::destruct(T* p, int n, hkTrait::TraitBool<0>)
+void hkArrayUtil::destruct(T* t, int n, hkTrait::TraitBool<0>)
 {
 	for (int i = n - 1; i >= 0; --i)
-		p[i].~ColorPair();
+		t[i].~ColorPair();
 }
 
 template void hkArrayUtil::destruct<hkMonitorStreamColorTable::ColorPair>(hkMonitorStreamColorTable::ColorPair* p, int n, hkTrait::TraitBool<0> aTrait);

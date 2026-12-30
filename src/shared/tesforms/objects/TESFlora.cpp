@@ -68,10 +68,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool TESFlora_lambda_3917b636_operator_call(const uint32_t& key, void* const& item)
+bool TESFlora_lambda_3917b636_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -84,10 +84,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool TESFlora_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool TESFlora_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -290,35 +290,35 @@ inline uintptr_t ReadFormId(PluginFile* file)
     return formId;
 }
 
-bool TESFlora::Load(PluginFile* file)
+bool TESFlora::Load(PluginFile* apFile)
 {
-    TESForm_LoadForm(this, file);
+    TESForm_LoadForm(this, apFile);
     TESForm_SetInitialized(this, false);
-    uint32_t chunk = TESFile_GetTESChunk(file);
+    uint32_t chunk = TESFile_GetTESChunk(apFile);
     while (chunk)
     {
         switch (chunk)
         {
         default:
-            TESObjectACTI_LoadActivatorData(this, file);
+            TESObjectACTI_LoadActivatorData(this, apFile);
             break;
         case HarvestSound:
-            harvestSound = ReadFormId(file);
+            harvestSound = ReadFormId(apFile);
             break;
         case Ingredient:
-            ingredient = ReadFormId(file);
+            ingredient = ReadFormId(apFile);
             break;
         case HarvestChances:
-            uint32_t chances;
-            TESFile_GetChunkData_uint(file, &chances, sizeof(chances));
-            harvestChances = chances;
+            uint32_t tempChances;
+            TESFile_GetChunkData_uint(apFile, &tempChances, sizeof(tempChances));
+            harvestChances = tempChances;
             break;
         }
-        if (!TESFile_NextChunk(file))
+        if (!TESFile_NextChunk(apFile))
         {
             break;
         }
-        chunk = TESFile_GetTESChunk(file);
+        chunk = TESFile_GetTESChunk(apFile);
     }
     return true;
 }
@@ -403,19 +403,19 @@ const char* TESObjectREFR_GetDisplayFullName(TESObjectREFR* reference);
 bool TESObjectACTI_GetActivateText(TESFlora* flora, TESObjectREFR* reference, BSString& text);
 
 // Builds the activation prompt for flora that still has something to harvest.
-bool TESFlora::GetActivateText(TESObjectREFR* reference, BSString& text)
+bool TESFlora::GetActivateText(TESObjectREFR* apItemActivated, BSString& arstrResultString)
 {
-    if (produce && !reference->IsHarvested())
+    if (produce && !apItemActivated->IsHarvested())
     {
-        if (TESObjectREFR_IsCrimeToActivate(reference))
+        if (TESObjectREFR_IsCrimeToActivate(apItemActivated))
         {
-            FormatBSString(&text, str_s_s_2, TESObjectREFR_GetDisplayFullName(reference), sSteal_uValue_str);
+            FormatBSString(&arstrResultString, str_s_s_2, TESObjectREFR_GetDisplayFullName(apItemActivated), sSteal_uValue_str);
             return true;
         }
-        if (TESObjectACTI_GetActivateText(this, reference, text) && text.length != 0)
+        if (TESObjectACTI_GetActivateText(this, apItemActivated, arstrResultString) && arstrResultString.length != 0)
             return true;
-        const char* verb = TESObjectREFR_IsCrimeToActivate(reference) ? sSteal_uValue_str : sHarvest_uValue_str;
-        FormatBSString(&text, str_s_s_2, TESObjectREFR_GetDisplayFullName(reference), verb);
+        const char* verb = TESObjectREFR_IsCrimeToActivate(apItemActivated) ? sSteal_uValue_str : sHarvest_uValue_str;
+        FormatBSString(&arstrResultString, str_s_s_2, TESObjectREFR_GetDisplayFullName(apItemActivated), verb);
         return true;
     }
     return false;
@@ -487,17 +487,17 @@ struct Object
 
 void* GetComponentsTESObjectACTI(Object*, int);
 
-void* GetComponentsFLOR(Object* apArg1, int apArg2)
+void* GetComponentsFLOR(Object* apForm, int auiType)
 {
-    if (apArg2 == 0x44525043)
+    if (auiType == 0x44525043)
     {
-        if (apArg1 != 0)
+        if (apForm != 0)
         {
-            return &apArg1->m148;
+            return &apForm->m148;
         }
         return 0;
     }
-    return GetComponentsTESObjectACTI(apArg1, apArg2);
+    return GetComponentsTESObjectACTI(apForm, auiType);
 }
 }   // namespace ns_GetComponentsFLOR
 
@@ -522,10 +522,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool TESFlora_lambda_f90c4816_operator_call(const uint32_t& key, void* const& item)
+bool TESFlora_lambda_f90c4816_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -536,9 +536,9 @@ namespace ns_TESFlora_lambda_2c39b7c3_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool TESFlora_lambda_2c39b7c3_operator_call(void*, void* entry)
+bool TESFlora_lambda_2c39b7c3_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_TESFlora_lambda_2c39b7c3_operator_call
@@ -549,9 +549,9 @@ namespace ns_TESFlora_lambda_2c39b7c3_helper_func_cdecl {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool TESFlora_lambda_2c39b7c3_helper_func_cdecl(void** handle)
+bool TESFlora_lambda_2c39b7c3_helper_func_cdecl(void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_TESFlora_lambda_2c39b7c3_helper_func_cdecl
@@ -563,10 +563,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool TESFlora_lambda_1f134bb2_operator_call(void* context, ManagedObject* const& object)
+bool TESFlora_lambda_1f134bb2_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -583,10 +583,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool TESFlora_lambda_1f134bb2_helper_func_cdecl(ManagedObject* const& object)
+bool TESFlora_lambda_1f134bb2_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -601,12 +601,12 @@ namespace ns_TESFlora_lambda_209c9c3b_operator_call {
 uint32_t BSTArray_EquippedItem_BSScrapArrayAllocator_Add(FormEntryArray* output, const FormEntry* entry);
 
 // src: reasoned name from comparing the form type before appending its entry.
-int CollectMatchingFormType(FormTypeCollector* collector, const FormEntry& entry)
+int CollectMatchingFormType(FormTypeCollector* collector, const FormEntry& arEquippedItem)
 {
     const uint8_t wantedType = *collector->formType;
-    const uint8_t entryType = reinterpret_cast<const uint8_t*>(entry.form)[0x1a];
+    const uint8_t entryType = reinterpret_cast<const uint8_t*>(arEquippedItem.form)[0x1a];
     if (entryType == wantedType) {
-        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*collector->output, &entry);
+        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*collector->output, &arEquippedItem);
     }
     return 1;
 }
@@ -637,10 +637,10 @@ struct TypeMatcher {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int TESFlora_lambda_8bacbaaf_operator_call(TypeMatcher* matcher, Form** slot)
+int TESFlora_lambda_8bacbaaf_operator_call(TypeMatcher* matcher, Form** arEquippedItem)
 {
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, slot);
+    if ((*arEquippedItem)->formType == *matcher->type)
+        BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, arEquippedItem);
     return 1;
 }
 }   // namespace ns_TESFlora_lambda_8bacbaaf_operator_call

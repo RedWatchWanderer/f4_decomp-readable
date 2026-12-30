@@ -363,10 +363,10 @@ Scaleform::Render::Image* BSScaleformImageLoader::LoadProtocolImage(const Scalef
 {
     Scaleform::Render::Image* pimage = 0;
     if (pTextureManager && pTextureManager->CanCreateTextureCurrentThread()) {
-        Scaleform::String path(url);
+        Scaleform::String texURL(url);
         unsigned int uicrc = 0;
-        path.StripProtocol();
-        BSCRC32::GenerateCRC(uicrc, path.ToCStr(), BSCRC32::kForceLower, 0);
+        texURL.StripProtocol();
+        BSCRC32::GenerateCRC(uicrc, texURL.ToCStr(), BSCRC32::kForceLower, 0);
         TextureEntry textureData;
         if (TextureDataMap.GetAt(uicrc, textureData)) {
             Scaleform::Render::Texture* ptexture = textureData.spTexture.pObject;

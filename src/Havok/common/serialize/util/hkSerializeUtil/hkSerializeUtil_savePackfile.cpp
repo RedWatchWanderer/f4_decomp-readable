@@ -55,32 +55,32 @@ struct SaveFlags {
     inline int get(int mask) const { return m_storage & mask; }
 };
 
-hkResult savePackfile(const void* object, const hkClass& klass, hkStreamWriter* writer, const hkPackfileWriter::Options& packFileOptions, hkPackfileWriter::AddObjectListener* userListener, SaveFlags flags) {
+hkResult savePackfile(const void* object, const hkClass& klass, hkStreamWriter* writer, const hkPackfileWriter::Options& packFileOptions, hkPackfileWriter::AddObjectListener* userListener, SaveFlags options) {
     if (writer) {
-        hkPackfileWriter::Options opts(packFileOptions);
+        hkPackfileWriter::Options localPackFileOptions(packFileOptions);
         hkVariant v;
         v.m_object = const_cast<void*>(object);
         v.m_class = &klass;
         for (hkPackfilePatchNode* node = hkContentPredicate_m_head; node != 0; node = node->m_next) {
             if (node->m_predicate(v)) {
                 hkUint16 tag = node->m_tag;
-                opts.m_tags.pushBack(tag);
+                localPackFileOptions.m_tags.pushBack(tag);
             }
         }
 
-        if (flags.get(2)) {
-            opts.m_writeSerialized = true;
+        if (options.get(2)) {
+            localPackFileOptions.m_writeSerialized = true;
         }
-        if (flags.get(1)) {
-            char buf[512];
-            hkErrStream err(buf, 512);
+        if (options.get(1)) {
+            char assertBuf[512];
+            hkErrStream err(assertBuf, 512);
             err << "hkSerializeUtil::savePackfile will not save an Xml Packfile as this format can lose data precision, writing a binary packfile instead. Use the deprecated packfile writer if you need an Xml Packfile";
-            hkError_messageWarning(0x1d29011f, buf, "Util\\hkSerializeUtil.cpp", 0x27b);
+            hkError_messageWarning(0x1d29011f, assertBuf, "Util\\hkSerializeUtil.cpp", 0x27b);
         }
 
-        hkBinaryPackfileWriter pw(opts);
+        hkBinaryPackfileWriter pw(localPackFileOptions);
         pw.setContents(object, klass, userListener);
-        return pw.save(writer, opts);
+        return pw.save(writer, localPackFileOptions);
     }
     return HK_FAILURE;
 }

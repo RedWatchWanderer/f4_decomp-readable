@@ -26,12 +26,12 @@ bool NiExtraData_IsEqual(BSBound* bound, BSBound* other);  // the base IsEqual
 
 // src: modding community (NiObject::IsEqual, slot 31, overridden by BSBound) and RTTI. Equal when the base part is
 // equal and the bound's geometry matches.
-bool IsEqual(BSBound* bound, BSBound* other)
+bool IsEqual(BSBound* bound, BSBound* apObject)
 {
-    bool equal = NiExtraData_IsEqual(bound, other);
+    bool equal = NiExtraData_IsEqual(bound, apObject);
     if (equal) {
-        equal = SamePoint(bound->center, other->center);
-        equal &= SamePoint(bound->extents, other->extents);
+        equal = SamePoint(bound->center, apObject->center);
+        equal &= SamePoint(bound->extents, apObject->extents);
     }
     return equal;
 }

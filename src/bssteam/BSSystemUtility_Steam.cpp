@@ -200,10 +200,10 @@ struct CCallResultView {
 };
 
 // src: RTTI (slot 1 of CCallResult<BSSteamSystemUtility, EncryptedAppTicketResponse_t>; Steamworks CCallResult::Run(void*))
-void CCallResult_BSSteamSystemUtility_EncryptedAppTicketResponse_t_Run_BSSystemUtility_Steam(CCallResultView* call, void* result)
+void CCallResult_BSSteamSystemUtility_EncryptedAppTicketResponse_t_Run_BSSystemUtility_Steam(CCallResultView* call, void* pvParam)
 {
     call->apiCall = 0;
-    (call->object->*call->func)(result, false);
+    (call->object->*call->func)(pvParam, false);
 }
 }   // namespace ns_CCallResult_BSSteamSystemUtility_EncryptedAppTicketResponse_t_Run_BSSystemUtility_Steam
 
@@ -222,11 +222,11 @@ struct CCallResultView {
 };
 
 // src: RTTI (slot 0 of CCallResult<BSSteamSystemUtility, EncryptedAppTicketResponse_t>; Steamworks CCallResult::Run(void*, bool, SteamAPICall_t))
-void CCallResult_BSSteamSystemUtility_EncryptedAppTicketResponse_t_Run_bool(CCallResultView* call, void* result, bool ioFailure, unsigned long long apiCall)
+void CCallResult_BSSteamSystemUtility_EncryptedAppTicketResponse_t_Run_bool(CCallResultView* call, void* pvParam, bool bIOFailure, unsigned long long hSteamAPICall)
 {
-    if (apiCall == call->apiCall) {
+    if (hSteamAPICall == call->apiCall) {
         call->apiCall = 0;
-        (call->object->*call->func)(result, ioFailure);
+        (call->object->*call->func)(pvParam, bIOFailure);
     }
 }
 }   // namespace ns_CCallResult_BSSteamSystemUtility_EncryptedAppTicketResponse_t_Run_bool

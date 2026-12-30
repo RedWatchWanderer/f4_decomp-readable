@@ -107,18 +107,18 @@ void hkMeshVertexBufferUtil_convertFloat32ToArgb32(const VertexBuffer&, const Ve
 int hkError_messageWarning(int id, const char* description, const char* file, int line); // hkError warning.
 
 // src: registered symbol
-void hkMeshVertexBufferUtil::convert(const Buffer& src, const Buffer& dst, int numVertices)
+void hkMeshVertexBufferUtil::convert(const Buffer& srcBuffer, const Buffer& dstBuffer, int numVertices)
 {
-    const hkUint8 srcType = src.m_element.m_dataType.val();
-    const hkUint8 dstType = dst.m_element.m_dataType.val();
+    const hkUint8 srcType = srcBuffer.m_element.m_dataType.val();
+    const hkUint8 dstType = dstBuffer.m_element.m_dataType.val();
 
     if (srcType == dstType)
     {
-        const hkUint8 numValues = src.m_element.m_numValues;
-        if (numValues == dst.m_element.m_numValues)
+        const hkUint8 numValues = srcBuffer.m_element.m_numValues;
+        if (numValues == dstBuffer.m_element.m_numValues)
         {
             const int size = srcType == hkVertexFormat::TYPE_ARGB32 ? 4 : hkVertexFormat_s_dataTypeToSize[srcType] * numValues;
-            return stridedCopy(src.m_start, src.m_stride, dst.m_start, dst.m_stride, (size + 3) & ~3,
+            return stridedCopy(srcBuffer.m_start, srcBuffer.m_stride, dstBuffer.m_start, dstBuffer.m_stride, (size + 3) & ~3,
                                numVertices);
         }
     }
@@ -126,17 +126,17 @@ void hkMeshVertexBufferUtil::convert(const Buffer& src, const Buffer& dst, int n
     if ((srcType == hkVertexFormat::TYPE_INT16 || srcType == hkVertexFormat::TYPE_UINT16) &&
         (dstType == hkVertexFormat::TYPE_INT16 || dstType == hkVertexFormat::TYPE_UINT16))
     {
-        copy(src, dst, numVertices);
+        copy(srcBuffer, dstBuffer, numVertices);
         return;
     }
 
     if (srcType == dstType)
     {
-        const hkUint8 numValues = dst.m_element.m_numValues;
-        if (src.m_element.m_numValues >= numValues)
+        const hkUint8 numValues = dstBuffer.m_element.m_numValues;
+        if (srcBuffer.m_element.m_numValues >= numValues)
         {
             const int size = dstType == hkVertexFormat::TYPE_ARGB32 ? 4 : hkVertexFormat_s_dataTypeToSize[dstType] * numValues;
-            return stridedCopy(src.m_start, src.m_stride, dst.m_start, dst.m_stride, (size + 3) & ~3,
+            return stridedCopy(srcBuffer.m_start, srcBuffer.m_stride, dstBuffer.m_start, dstBuffer.m_stride, (size + 3) & ~3,
                                numVertices);
         }
     }
@@ -146,40 +146,40 @@ void hkMeshVertexBufferUtil::convert(const Buffer& src, const Buffer& dst, int n
         switch (dstType)
         {
         case hkVertexFormat::TYPE_UINT8:
-            return hkMeshVertexBufferUtil_convertUint8DwordToUint8(src, dst, numVertices);
+            return hkMeshVertexBufferUtil_convertUint8DwordToUint8(srcBuffer, dstBuffer, numVertices);
         case hkVertexFormat::TYPE_INT16:
-            return hkMeshVertexBufferUtil_convertUint8DwordToInt16(src, dst, numVertices);
+            return hkMeshVertexBufferUtil_convertUint8DwordToInt16(srcBuffer, dstBuffer, numVertices);
         case hkVertexFormat::TYPE_ARGB32:
-            return hkMeshVertexBufferUtil_convertUint8DwordToArgb32(src, dst, numVertices);
+            return hkMeshVertexBufferUtil_convertUint8DwordToArgb32(srcBuffer, dstBuffer, numVertices);
         case hkVertexFormat::TYPE_FLOAT32:
-            return hkMeshVertexBufferUtil_convertUint8DwordToFloat32(src, dst, numVertices);
+            return hkMeshVertexBufferUtil_convertUint8DwordToFloat32(srcBuffer, dstBuffer, numVertices);
         }
     }
     else if (srcType == hkVertexFormat::TYPE_UINT8)
     {
-        switch (dst.m_element.m_dataType)
+        switch (dstBuffer.m_element.m_dataType)
         {
         case hkVertexFormat::TYPE_INT16:
-            return hkMeshVertexBufferUtil_convertUint8ToInt16(src, dst, numVertices);
+            return hkMeshVertexBufferUtil_convertUint8ToInt16(srcBuffer, dstBuffer, numVertices);
         case hkVertexFormat::TYPE_UINT16:
-            return hkMeshVertexBufferUtil_convertUint8ToUint16(src, dst, numVertices);
+            return hkMeshVertexBufferUtil_convertUint8ToUint16(srcBuffer, dstBuffer, numVertices);
         case hkVertexFormat::TYPE_UINT8_DWORD:
         case hkVertexFormat::TYPE_ARGB32:
-            return hkMeshVertexBufferUtil_convertUint8ToUint8Dword(src, dst, numVertices);
+            return hkMeshVertexBufferUtil_convertUint8ToUint8Dword(srcBuffer, dstBuffer, numVertices);
         case hkVertexFormat::TYPE_FLOAT32:
-            return hkMeshVertexBufferUtil_convertUint8ToFloat32(src, dst, numVertices);
+            return hkMeshVertexBufferUtil_convertUint8ToFloat32(srcBuffer, dstBuffer, numVertices);
         }
     }
     else if (srcType == hkVertexFormat::TYPE_INT16 || srcType == hkVertexFormat::TYPE_UINT16)
     {
-        switch (dst.m_element.m_dataType)
+        switch (dstBuffer.m_element.m_dataType)
         {
         case hkVertexFormat::TYPE_UINT8:
-            hkMeshVertexBufferUtil_convertInt16ToUint8(src, dst, numVertices);
+            hkMeshVertexBufferUtil_convertInt16ToUint8(srcBuffer, dstBuffer, numVertices);
             break;
         case hkVertexFormat::TYPE_UINT8_DWORD:
         case hkVertexFormat::TYPE_ARGB32:
-            return hkMeshVertexBufferUtil_convertInt16ToUint8Dword(src, dst, numVertices);
+            return hkMeshVertexBufferUtil_convertInt16ToUint8Dword(srcBuffer, dstBuffer, numVertices);
         }
     }
     else if (srcType == hkVertexFormat::TYPE_FLOAT32)
@@ -187,59 +187,59 @@ void hkMeshVertexBufferUtil::convert(const Buffer& src, const Buffer& dst, int n
         switch (dstType)
         {
         case hkVertexFormat::TYPE_UINT8:
-            return hkMeshVertexBufferUtil_convertFloat32ToUint8(src, dst, numVertices);
+            return hkMeshVertexBufferUtil_convertFloat32ToUint8(srcBuffer, dstBuffer, numVertices);
         case hkVertexFormat::TYPE_ARGB32:
-            return hkMeshVertexBufferUtil_convertFloat32ToArgb32(src, dst, numVertices);
+            return hkMeshVertexBufferUtil_convertFloat32ToArgb32(srcBuffer, dstBuffer, numVertices);
         case hkVertexFormat::TYPE_FLOAT32:
-            return hkMeshVertexBufferUtil_convertFloat323FloatsToFloat324Floats(src, dst, numVertices);
+            return hkMeshVertexBufferUtil_convertFloat323FloatsToFloat324Floats(srcBuffer, dstBuffer, numVertices);
         case hkVertexFormat::TYPE_VECTOR4:
-            return hkMeshVertexBufferUtil_convertFloat32ToVector4(src, dst, numVertices);
+            return hkMeshVertexBufferUtil_convertFloat32ToVector4(srcBuffer, dstBuffer, numVertices);
         }
     }
-    else if (src.m_element.m_dataType == hkVertexFormat::TYPE_VECTOR4 &&
-             dst.m_element.m_dataType == hkVertexFormat::TYPE_FLOAT32 && src.m_element.m_numValues == 1)
+    else if (srcBuffer.m_element.m_dataType == hkVertexFormat::TYPE_VECTOR4 &&
+             dstBuffer.m_element.m_dataType == hkVertexFormat::TYPE_FLOAT32 && srcBuffer.m_element.m_numValues == 1)
     {
-        return hkMeshVertexBufferUtil_convertVector4ToFloat32Floats(src, dst, dst.m_element.m_numValues, numVertices);
+        return hkMeshVertexBufferUtil_convertVector4ToFloat32Floats(srcBuffer, dstBuffer, dstBuffer.m_element.m_numValues, numVertices);
     }
     else
     {
-        if (src.m_element.m_dataType == hkVertexFormat::TYPE_UINT32)
+        if (srcBuffer.m_element.m_dataType == hkVertexFormat::TYPE_UINT32)
         {
-            if (src.m_element.m_numValues == 1 && dstType == hkVertexFormat::TYPE_ARGB32)
+            if (srcBuffer.m_element.m_numValues == 1 && dstType == hkVertexFormat::TYPE_ARGB32)
             {
-                return stridedCopy(src.m_start, src.m_stride, dst.m_start, dst.m_stride, 4, numVertices);
+                return stridedCopy(srcBuffer.m_start, srcBuffer.m_stride, dstBuffer.m_start, dstBuffer.m_stride, 4, numVertices);
             }
-            if (src.m_element.m_numValues == 1 && src.m_element.m_usage == hkVertexFormat::USAGE_COLOR &&
+            if (srcBuffer.m_element.m_numValues == 1 && srcBuffer.m_element.m_usage == hkVertexFormat::USAGE_COLOR &&
                 dstType == hkVertexFormat::TYPE_FLOAT32)
             {
-                Buffer color = src;
+                Buffer color = srcBuffer;
                 color.m_element.m_dataType = hkVertexFormat::TYPE_ARGB32;
-                return hkMeshVertexBufferUtil_convertArgb32ToToFloat32(color, dst, numVertices);
+                return hkMeshVertexBufferUtil_convertArgb32ToToFloat32(color, dstBuffer, numVertices);
             }
         }
 
-        if (srcType == hkVertexFormat::TYPE_ARGB32 && src.m_element.m_numValues == 1 &&
+        if (srcType == hkVertexFormat::TYPE_ARGB32 && srcBuffer.m_element.m_numValues == 1 &&
             dstType == hkVertexFormat::TYPE_UINT32)
         {
-            return stridedCopy(src.m_start, src.m_stride, dst.m_start, dst.m_stride, 4, numVertices);
+            return stridedCopy(srcBuffer.m_start, srcBuffer.m_stride, dstBuffer.m_start, dstBuffer.m_stride, 4, numVertices);
         }
-        else if (srcType == hkVertexFormat::TYPE_ARGB32 && src.m_element.m_numValues == 1 &&
+        else if (srcType == hkVertexFormat::TYPE_ARGB32 && srcBuffer.m_element.m_numValues == 1 &&
                  dstType == hkVertexFormat::TYPE_FLOAT32)
         {
-            return hkMeshVertexBufferUtil_convertArgb32ToToFloat32(src, dst, numVertices);
+            return hkMeshVertexBufferUtil_convertArgb32ToToFloat32(srcBuffer, dstBuffer, numVertices);
         }
-        else if (srcType == hkVertexFormat::TYPE_ARGB32 && src.m_element.m_numValues == 4 &&
+        else if (srcType == hkVertexFormat::TYPE_ARGB32 && srcBuffer.m_element.m_numValues == 4 &&
                  dstType == hkVertexFormat::TYPE_UINT8)
         {
-            return hkMeshVertexBufferUtil_convertUint8DwordToUint8(src, dst, numVertices);
+            return hkMeshVertexBufferUtil_convertUint8DwordToUint8(srcBuffer, dstBuffer, numVertices);
         }
         else
         {
-            char message[512];
-            hkErrStream stream(message, sizeof(message));
-            stream << "Cannot convert vertex format from " << int(src.m_element.m_dataType) << " to "
-                   << int(dst.m_element.m_dataType);
-            hkError_messageWarning(0xabba4523, message, "Mesh\\Utils\\VertexBufferUtil\\hkMeshVertexBufferUtil.cpp", 1794);
+            char assertBuf[512];
+            hkErrStream stream(assertBuf, sizeof(assertBuf));
+            stream << "Cannot convert vertex format from " << int(srcBuffer.m_element.m_dataType) << " to "
+                   << int(dstBuffer.m_element.m_dataType);
+            hkError_messageWarning(0xabba4523, assertBuf, "Mesh\\Utils\\VertexBufferUtil\\hkMeshVertexBufferUtil.cpp", 1794);
         }
     }
 }

@@ -48,7 +48,7 @@ struct ContextSave_NiPSysBoundUpdateModifier_CreateClone
 	uint32_t old;
 };
 
-NiObject* NiPSysBoundUpdateModifier_CreateClone(NiPSysBoundUpdateModifier* self, NiCloningProcess& cloning)
+NiObject* NiPSysBoundUpdateModifier_CreateClone(NiPSysBoundUpdateModifier* self, NiCloningProcess& kCloning)
 {
 	ContextSave_NiPSysBoundUpdateModifier_CreateClone save(0x3E);
 	if (MemoryManager_Instance_uiinitFence != 2)
@@ -64,7 +64,7 @@ NiObject* NiPSysBoundUpdateModifier_CreateClone(NiPSysBoundUpdateModifier* self,
 		clone->system = 0;
 	} else
 		clone = 0;
-	NiPSysModifier_CopyMembers(self, clone, &cloning);
+	NiPSysModifier_CopyMembers(self, clone, &kCloning);
 	NiPSysBoundUpdateModifier_SetUpdateSkip(clone, self->updateSkip);
 	save.Restore();
 	return (NiObject*)clone;
@@ -85,10 +85,10 @@ struct NiPSysBoundUpdateModifier
 void NiPSysModifier_CopyMembers();
 void NiPSysBoundUpdateModifier_SetUpdateSkip(unsigned __int64, unsigned int);
 
-void NiPSysBoundUpdateModifier::CopyMembers(unsigned __int64 auiArg1)
+void NiPSysBoundUpdateModifier::CopyMembers(unsigned __int64 pkDest)
 {
 	NiPSysModifier_CopyMembers();
-	NiPSysBoundUpdateModifier_SetUpdateSkip(auiArg1, m_sUpdateSkip);
+	NiPSysBoundUpdateModifier_SetUpdateSkip(pkDest, m_sUpdateSkip);
 }
 }   // namespace ns_NiPSysBoundUpdateModifier_CopyMembers
 
@@ -215,11 +215,11 @@ struct NiPSysBoundUpdateModifier
 
 bool NiPSysModifier_IsEqual(NiPSysBoundUpdateModifier* self, NiPSysBoundUpdateModifier* other);
 
-bool NiPSysBoundUpdateModifier_IsEqual(NiPSysBoundUpdateModifier* self, NiPSysBoundUpdateModifier* other)
+bool NiPSysBoundUpdateModifier_IsEqual(NiPSysBoundUpdateModifier* self, NiPSysBoundUpdateModifier* pkObject)
 {
-	if (!NiPSysModifier_IsEqual(self, other))
+	if (!NiPSysModifier_IsEqual(self, pkObject))
 		return false;
-	if (other->updateSkip != self->updateSkip)
+	if (pkObject->updateSkip != self->updateSkip)
 		return false;
 	return true;
 }
@@ -318,13 +318,13 @@ public:
 
 void NiPSysBoundUpdateModifier_SetUpdateSkip(NiPSysBoundUpdateModifier* self, uint16_t order) throw();
 
-NiPSysBoundUpdateModifier::NiPSysBoundUpdateModifier(const char* name, uint16_t order) throw()
-	: NiPSysModifier_ctor_BSFixedString_(BSFixedString(name), 0x1b58)
+NiPSysBoundUpdateModifier::NiPSysBoundUpdateModifier(const char* pcName, uint16_t sUpdateSkip) throw()
+	: NiPSysModifier_ctor_BSFixedString_(BSFixedString(pcName), 0x1b58)
 {
 	counter = 0;
 	bound = 0;
-	updateSkip = order;
-	NiPSysBoundUpdateModifier_SetUpdateSkip(this, order);
+	updateSkip = sUpdateSkip;
+	NiPSysBoundUpdateModifier_SetUpdateSkip(this, sUpdateSkip);
 }
 }   // namespace ns_NiPSysBoundUpdateModifier_ctor_char
 
@@ -511,9 +511,9 @@ struct WrappedRange
 };
 
 // src: reasoned name (next index, wrapped into [0, count) with a non-negative modulo)
-int WrappedRange_Next(const WrappedRange* range, int index)
+int WrappedRange_Next(const WrappedRange* range, int aiIndex)
 {
-    int wrapped = (index + 1) % range->count;
+    int wrapped = (aiIndex + 1) % range->count;
     if (wrapped < 0)
         wrapped += range->count;
     return wrapped;
@@ -536,9 +536,9 @@ struct WrappedRange
 };
 
 // src: reasoned name (index wrapped into [0, count) with a non-negative modulo)
-int WrappedRange_Wrap(const WrappedRange* range, int index)
+int WrappedRange_Wrap(const WrappedRange* range, int aiIndex)
 {
-    int wrapped = index % range->count;
+    int wrapped = aiIndex % range->count;
     if (wrapped < 0)
         wrapped += range->count;
     return wrapped;
@@ -614,10 +614,10 @@ struct NiPSysBoundUpdateModifier {
     void SetUpdateSkip(short updateSkip);
 };
 
-void NiPSysBoundUpdateModifier::SetUpdateSkip(short updateSkip) {
-    this->updateSkip = updateSkip;
+void NiPSysBoundUpdateModifier::SetUpdateSkip(short sUpdateSkip) {
+    this->updateSkip = sUpdateSkip;
     delete[] bounds;
-    short count = updateSkip > 1 ? updateSkip : short(1);
+    short count = sUpdateSkip > 1 ? sUpdateSkip : short(1);
     bounds = new NiBound[count];
     for (int i = 0; i < count; ++i)
         bounds[i].clear();

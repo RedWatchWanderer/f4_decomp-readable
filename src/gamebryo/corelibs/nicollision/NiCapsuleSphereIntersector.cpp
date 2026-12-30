@@ -39,8 +39,8 @@ public:
     float contactTime;            // 0x54
 };
 
-NiCapsuleSphereIntersector::NiCapsuleSphereIntersector(NiCapsuleBV* capsuleShape, Sphere* sphereShape, float time0, float time1, float time2, uint32_t flags)
-    : NiIntersector_ctor_(time0, time1, time2, flags), capsule(capsuleShape), sphere(sphereShape)
+NiCapsuleSphereIntersector::NiCapsuleSphereIntersector(NiCapsuleBV* kCapsule, Sphere* kSphere, float fMaxTime, float fDerivativeTimeStep, float fPseudodistanceThreshold, uint32_t iMaxIterations)
+    : NiIntersector_ctor_(fMaxTime, fDerivativeTimeStep, fPseudodistanceThreshold, iMaxIterations), capsule(kCapsule), sphere(kSphere)
 {
     float m_kCapsule_m_fRadius = capsule->m_kCapsule_m_fRadius + sphere->radius;
     inverseRadiusSquared = 1.0f / (m_kCapsule_m_fRadius * m_kCapsule_m_fRadius);

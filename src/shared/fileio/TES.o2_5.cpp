@@ -35,14 +35,14 @@ struct ArrayStorage {
 #endif
 
 // Initialize empty backing storage, then allocate space for the requested element count.
-ArrayStorage<BSScrapArrayAllocator>* BSScrapArray_TESObjectCELL_ctor_uint(ArrayStorage<BSScrapArrayAllocator>* storage, uint32_t count)
+ArrayStorage<BSScrapArrayAllocator>* BSScrapArray_TESObjectCELL_ctor_uint(ArrayStorage<BSScrapArrayAllocator>* storage, uint32_t auiReserveSize)
 {
     storage->allocator.heap = 0;
     storage->allocator.data = 0;
     storage->allocator.capacity = 0;
     BSTArrayBase_ctor(&storage->array);
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocate(&storage->allocator);
-    BSTArrayBase_InitialReserve(&storage->array, allocate, count, 8);
+    BSTArrayBase_InitialReserve(&storage->array, allocate, auiReserveSize, 8);
     return storage;
 }
 }   // namespace ns_BSScrapArray_TESObjectCELL_ctor_uint
@@ -64,14 +64,14 @@ class PointerScrapArray : public BSScrapArrayAllocator, public BSTArrayBase
 };
 
 // Builds an empty array with room for the requested number of items and returns it.
-PointerScrapArray* BSScrapArray_NiPointer_TESObjectREFR_ctor_uint(PointerScrapArray* array, uint32_t capacity)
+PointerScrapArray* BSScrapArray_NiPointer_TESObjectREFR_ctor_uint(PointerScrapArray* array, uint32_t auiReserveSize)
 {
     array->heap = nullptr;
     array->data = nullptr;
     array->capacity = 0;
     BSTArrayBase_ctor(&array->size);
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(array);
-    BSTArrayBase_InitialReserve(&array->size, &functor, capacity, 0x8);
+    BSTArrayBase_InitialReserve(&array->size, &functor, auiReserveSize, 0x8);
     return array;
 }
 }   // namespace ns_BSScrapArray_NiPointer_TESObjectREFR_ctor_uint
@@ -162,7 +162,7 @@ uint32_t* BSTArrayBase_ctor(uint32_t* size);
 bool BSTArrayBase_InitialReserve(uint32_t* size, AllocatorFunctor* allocator,
                    uint32_t capacity, uint32_t elementSize);
 
-ScrapReferenceArray* BSTArray_TESObjectCELL_BSScrapArrayAllocator_ctor_uint(ScrapReferenceArray* array, uint32_t capacity)
+ScrapReferenceArray* BSTArray_TESObjectCELL_BSScrapArrayAllocator_ctor_uint(ScrapReferenceArray* array, uint32_t aiReserveSize)
 {
     array->storage.heap = 0;
     array->storage.entries = 0;
@@ -170,7 +170,7 @@ ScrapReferenceArray* BSTArray_TESObjectCELL_BSScrapArrayAllocator_ctor_uint(Scra
     BSTArrayBase_ctor(&array->size);
 
     AllocatorFunctor allocator = { &BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable, array };
-    BSTArrayBase_InitialReserve(&array->size, &allocator, capacity, sizeof(TESObjectREFR*));
+    BSTArrayBase_InitialReserve(&array->size, &allocator, aiReserveSize, sizeof(TESObjectREFR*));
     return array;
 }
 }   // namespace ns_BSTArray_TESObjectCELL_BSScrapArrayAllocator_ctor_uint
@@ -242,14 +242,14 @@ struct ArrayStorage {
 #endif
 
 // Initialize empty backing storage, then allocate space for the requested element count.
-ArrayStorage<BSScrapArrayAllocator>* BSTArray_NiPointer_TESObjectREFR_BSScrapArrayAllocator_ctor_uint(ArrayStorage<BSScrapArrayAllocator>* storage, uint32_t count)
+ArrayStorage<BSScrapArrayAllocator>* BSTArray_NiPointer_TESObjectREFR_BSScrapArrayAllocator_ctor_uint(ArrayStorage<BSScrapArrayAllocator>* storage, uint32_t aiReserveSize)
 {
     storage->allocator.heap = 0;
     storage->allocator.data = 0;
     storage->allocator.capacity = 0;
     BSTArrayBase_ctor(&storage->array);
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocate(&storage->allocator);
-    BSTArrayBase_InitialReserve(&storage->array, allocate, count, 8);
+    BSTArrayBase_InitialReserve(&storage->array, allocate, aiReserveSize, 8);
     return storage;
 }
 }   // namespace ns_BSTArray_NiPointer_TESObjectREFR_BSScrapArrayAllocator_ctor_uint
@@ -428,10 +428,10 @@ extern Type* SettingT_INIPrefSettingCollection_pCollection;
 extern void* SettingT_INIPrefSettingCollection_vftable[];
 void SettingT_INIPrefSettingCollection_InitCollection();
 
-Object* SettingT_INIPrefSettingCollection_ctor_float(Object* apThis, unsigned __int64 auiArg1, float afArg2)
+Object* SettingT_INIPrefSettingCollection_ctor_float(Object* apThis, unsigned __int64 apID, float afValue)
 {
-	apThis->u10 = auiArg1;
-	apThis->f8 = afArg2;
+	apThis->u10 = apID;
+	apThis->f8 = afValue;
 	apThis->pVtable = SettingT_INIPrefSettingCollection_vftable;
 	unsigned int v0 = etMemContextS;
 	etMemContextS = 0x63;

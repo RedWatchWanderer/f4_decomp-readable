@@ -397,7 +397,7 @@ void* hknpMultithreadedSimulation_process2ndRoundNarrowPhaseResults(void*, void*
 void* hknpConstraintAtomSolverSetup_ConstraintStates_clearAndDeallocate(void*);
 extern "C" __declspec(dllimport) Object* __stdcall TlsGetValue(int);
 
-hknpSolverData* hknpMultithreadedSimulation::collideStage3(const hknpSimulationThreadContext& apArg2, void* apArg3)
+hknpSolverData* hknpMultithreadedSimulation::collideStage3(const hknpSimulationThreadContext& threadContext, void* simulationContext)
 {
     Object* result = TlsGetValue(hkMonitorStream_m_instance);
     if (result->m8 < result->m18)
@@ -408,18 +408,18 @@ hknpSolverData* hknpMultithreadedSimulation::collideStage3(const hknpSimulationT
         value2->m8 = (int)__rdtsc();
         result->m8 = (Object2*)&value2->m18;
     }
-    hknpWorld* value3 = apArg2.m_world;
-    hknpCollisionCacheManager* value4 = apArg2.m_world->m_collisionCacheManager;
-    hknpMultithreadedSimulation_processNarrowPhaseResults(this, apArg3, apArg2.m_world->m_collisionCacheManager, m_solverData);
-    hknpMultithreadedSimulation_process2ndRoundNarrowPhaseResults(this, apArg3, value4, m_solverData);
+    hknpWorld* value3 = threadContext.m_world;
+    hknpCollisionCacheManager* value4 = threadContext.m_world->m_collisionCacheManager;
+    hknpMultithreadedSimulation_processNarrowPhaseResults(this, simulationContext, threadContext.m_world->m_collisionCacheManager, m_solverData);
+    hknpMultithreadedSimulation_process2ndRoundNarrowPhaseResults(this, simulationContext, value4, m_solverData);
     hknpThreadSafetyCheck_acquireReadAccess(&value3->m690);
     hknpThreadSafetyCheck_releaseReadAccess(&value3->m690);
     if (value4->m_crossGridCacheStream_m_numTotalElements != 0)
     {
-        hkBlockStreamBase_Stream_append(&value4->m400, apArg2.m_heapAllocator, &value4->ma00);
-        hkBlockStreamBase_Stream_append(&value4->m500, apArg2.m_heapAllocator, &value4->mb00);
-        hkBlockStreamBase_Stream_reset(&value4->ma00, apArg2.m_heapAllocator);
-        hkBlockStreamBase_Stream_reset(&value4->mb00, apArg2.m_heapAllocator);
+        hkBlockStreamBase_Stream_append(&value4->m400, threadContext.m_heapAllocator, &value4->ma00);
+        hkBlockStreamBase_Stream_append(&value4->m500, threadContext.m_heapAllocator, &value4->mb00);
+        hkBlockStreamBase_Stream_reset(&value4->ma00, threadContext.m_heapAllocator);
+        hkBlockStreamBase_Stream_reset(&value4->mb00, threadContext.m_heapAllocator);
     }
     hknpConstraintAtomSolverSetup_ConstraintStates_clearAndDeallocate(&m110);
     int value14 = m_activeConstraintGroups_m_capacityAndFlags;
@@ -517,7 +517,7 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void hknpMultithreadedSimulation::solveStage1(hknpSimulationThreadContext* apArg2, void* apArg3, hknpSolverData* apArg4)
+void hknpMultithreadedSimulation::solveStage1(hknpSimulationThreadContext* threadContext, void* simulationContext, hknpSolverData* solverData)
 {
     Object* result = TlsGetValue(hkMonitorStream_m_instance);
     if (result->m8 < result->m18)
@@ -532,7 +532,7 @@ void hknpMultithreadedSimulation::solveStage1(hknpSimulationThreadContext* apArg
     void* value7;
     if (result3 != 0)
     {
-        void* result4 = hknpSolverTask_ctor(result3, apArg3, apArg4);
+        void* result4 = hknpSolverTask_ctor(result3, simulationContext, solverData);
         value7 = result4;
     }
     else
@@ -1451,10 +1451,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hknpBuildConstraintJacobiansTask_operator_new(unsigned long long value)
+void hknpBuildConstraintJacobiansTask_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hknpBuildConstraintJacobiansTask_operator_new
 
@@ -1481,10 +1481,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hknpNarrowPhaseTask_operator_new(unsigned long long value)
+void hknpNarrowPhaseTask_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hknpNarrowPhaseTask_operator_new
 
@@ -1511,10 +1511,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hknpPrepare2ndRoundNarrowPhaseTask_operator_new(unsigned long long value)
+void hknpPrepare2ndRoundNarrowPhaseTask_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hknpPrepare2ndRoundNarrowPhaseTask_operator_new
 
@@ -1541,10 +1541,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hknpPrepareConstraintsTask_operator_new(unsigned long long value)
+void hknpPrepareConstraintsTask_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hknpPrepareConstraintsTask_operator_new
 
@@ -1571,10 +1571,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hknpPrepareNarrowPhaseTask_operator_new(unsigned long long value)
+void hknpPrepareNarrowPhaseTask_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hknpPrepareNarrowPhaseTask_operator_new
 
@@ -1601,10 +1601,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hknpSolverTask_operator_new(unsigned long long value)
+void hknpSolverTask_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hknpSolverTask_operator_new
 
@@ -1625,15 +1625,15 @@ struct Object
     virtual void unk10(void* object, uint32_t size);
 };
 
-void hknpNarrowPhaseTask_ThreadOutput_operator_delete(void* object)
+void hknpNarrowPhaseTask_ThreadOutput_operator_delete(void* p)
 {
-    if (object != 0)
+    if (p != 0)
     {
         void* tls = TlsGetValue(hkMemoryRouter_s_memoryRouter);
         ThreadContext* context = (ThreadContext*)tls;
         Object* allocator = (Object*)context->unk58;
         void* vtable = *(void**)allocator;
-        ((void (*)(Object*, void*, uint32_t))*(void**)((char*)vtable + 0x10))(allocator, object, 0x710);
+        ((void (*)(Object*, void*, uint32_t))*(void**)((char*)vtable + 0x10))(allocator, p, 0x710);
     }
 }
 }   // namespace ns_hknpNarrowPhaseTask_ThreadOutput_operator_delete
@@ -1644,13 +1644,13 @@ typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
-void hknpMultithreadedSimulation_operator_delete(int64_t argument1)
+void hknpMultithreadedSimulation_operator_delete(int64_t p)
 {
   int64_t value1;
 
-  if (argument1 != 0) {
+  if (p != 0) {
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(argument1), (uint64_t)(0x1a0));
+    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(p), (uint64_t)(0x1a0));
   }
   return;
 }
@@ -1662,14 +1662,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hknpNarrowPhaseTask_operator_delete(GameObject* object, uint64_t index)
+void hknpNarrowPhaseTask_operator_delete(GameObject* p, uint64_t nbytes)
 {
-    uint16_t stored = object->storedIndex;
+    uint16_t stored = p->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->unknown010(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hknpNarrowPhaseTask_operator_delete
 
@@ -1909,14 +1909,14 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_hkBlockStreamBase_Range_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* allocator)
+void hkArrayBase_hkBlockStreamBase_Range_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* alloc)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        allocator->Deallocate(buffer->data, bytes);
+        alloc->Deallocate(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
@@ -1937,14 +1937,14 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_hknpCsContactJacRange_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* allocator)
+void hkArrayBase_hknpCsContactJacRange_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* alloc)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        allocator->Deallocate(buffer->data, bytes);
+        alloc->Deallocate(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
@@ -1993,14 +1993,14 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_clearAndDeallocate_hknpConstraintAtomSolverSetup(ValueBuffer* buffer, hkMemoryAllocator* allocator)
+void hkArrayBase_clearAndDeallocate_hknpConstraintAtomSolverSetup(ValueBuffer* buffer, hkMemoryAllocator* alloc)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        allocator->Deallocate(buffer->data, bytes);
+        alloc->Deallocate(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
@@ -2029,10 +2029,10 @@ struct hkArrayBase {
     int m_size;
     int m_capacityAndFlags;
 
-    void _clearAndDeallocate(hkMemoryAllocator& a) {
+    void _clearAndDeallocate(hkMemoryAllocator& alloc) {
         m_size = 0;
         if ((m_capacityAndFlags & 0x80000000) == 0) {
-            a.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
+            alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
         }
         m_data = nullptr;
         m_capacityAndFlags = 0x80000000;
@@ -2064,10 +2064,10 @@ struct hkArrayBase {
     int m_size;
     int m_capacityAndFlags;
 
-    void _clearAndDeallocate(hkMemoryAllocator& a) {
+    void _clearAndDeallocate(hkMemoryAllocator& alloc) {
         m_size = 0;
         if ((m_capacityAndFlags & 0x80000000) == 0) {
-            a.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
+            alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
         }
         m_data = nullptr;
         m_capacityAndFlags = 0x80000000;
@@ -2140,10 +2140,10 @@ struct IntArray
 };
 void hkArrayUtil_reserveMore(void*,LocalIntArray*,uint32_t);
 
-int32_t* hkArrayBase_hkTaskGraph_Dependency_expandOne(IntArray* array, void* lock)
+int32_t* hkArrayBase_hkTaskGraph_Dependency_expandOne(IntArray* array, void* alloc)
 {
     if (array->size == (int32_t)(array->flags & 0x3fffffff))
-        hkArrayUtil_reserveMore(lock, (LocalIntArray*)array, 4);
+        hkArrayUtil_reserveMore(alloc, (LocalIntArray*)array, 4);
 
     return array->data + array->size++;
 }

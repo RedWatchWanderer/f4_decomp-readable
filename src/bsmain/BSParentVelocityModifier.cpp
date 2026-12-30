@@ -38,7 +38,7 @@ void MemoryManager_UpdateInitState(void*, void*);
 Result2* BSParentVelocityModifier_ctor(unsigned __int64);
 void NiPSysModifier_CopyMembers(BSParentVelocityModifier*, Result2*, unsigned __int64);
 
-Result2* BSParentVelocityModifier_CreateClone(BSParentVelocityModifier* apThis, unsigned __int64 auiArg1)
+Result2* BSParentVelocityModifier_CreateClone(BSParentVelocityModifier* apThis, unsigned __int64 arCloneData)
 {
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
@@ -55,7 +55,7 @@ Result2* BSParentVelocityModifier_CreateClone(BSParentVelocityModifier* apThis, 
 	{
 	v0 = 0;
 	}
-	NiPSysModifier_CopyMembers(apThis, v0, auiArg1);
+	NiPSysModifier_CopyMembers(apThis, v0, arCloneData);
 	v0->u38 = apThis->u38;
 	return v0;
 }
@@ -81,11 +81,11 @@ struct Arg1
 
 void NiPSysModifier_CopyMembers();
 
-void BSParentVelocityModifier::CopyMembers(Arg1* apArg1)
+void BSParentVelocityModifier::CopyMembers(Arg1* apDest)
 {
 	NiPSysModifier_CopyMembers();
 	unsigned int u382 = fDamping;
-	apArg1->u38 = u382;
+	apDest->u38 = u382;
 }
 }   // namespace ns_BSParentVelocityModifier_CopyMembers
 
@@ -119,10 +119,10 @@ struct BSParentVelocityModifier {
 void NiPSysModifier_LoadBinary(BSParentVelocityModifier* record, NiStream* file);
 
 // Reads the field from the file after the shared setup.
-void BSParentVelocityModifier::BSParentVelocityModifier_LoadBinary(NiStream& file)
+void BSParentVelocityModifier::BSParentVelocityModifier_LoadBinary(NiStream& arStream)
 {
-    NiPSysModifier_LoadBinary(this, &file);
-    NiBinaryStream* s = file.m_pkIstr;
+    NiPSysModifier_LoadBinary(this, &arStream);
+    NiBinaryStream* s = arStream.m_pkIstr;
     s->m_uiAbsoluteCurrentPos += s->Read(&fDamping, 4);
 }
 }   // namespace ns_BSParentVelocityModifier_LoadBinary
@@ -176,10 +176,10 @@ struct BSParentVelocityModifier {
 void NiPSysModifier_SaveBinary(BSParentVelocityModifier* record, NiStream* file);
 
 // Reads the field from the file after the shared setup.
-void BSParentVelocityModifier::BSParentVelocityModifier_SaveBinary(NiStream& file)
+void BSParentVelocityModifier::BSParentVelocityModifier_SaveBinary(NiStream& arStream)
 {
-    NiPSysModifier_SaveBinary(this, &file);
-    NiBinaryStream* s = file.m_pkOstr;
+    NiPSysModifier_SaveBinary(this, &arStream);
+    NiBinaryStream* s = arStream.m_pkOstr;
     s->m_uiAbsoluteCurrentPos += s->Read(&fDamping, 4);
 }
 }   // namespace ns_BSParentVelocityModifier_SaveBinary
@@ -297,8 +297,8 @@ public:
 };
 #pragma pack(pop)
 
-BSParentVelocityModifier::BSParentVelocityModifier(const char* name) throw()
-	: NiPSysModifier_ctor_BSFixedString_(BSFixedString(name), 3000)
+BSParentVelocityModifier::BSParentVelocityModifier(const char* pcName) throw()
+	: NiPSysModifier_ctor_BSFixedString_(BSFixedString(pcName), 3000)
 {
 	a[0] = NiPoint3_ZERO;
 	a[1] = NiPoint3_ZERO_y;

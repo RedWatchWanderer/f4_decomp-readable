@@ -61,16 +61,16 @@ public:
 
 // Dispatches Login synchronously and flushes the platform request.
 // src: PC_PDB_2019 0x1425b29b0
-BNetResult BSBNetAccountManager::Login(const char* apUser, const char* apPass) {
-    BNetResult eRes = static_cast<BNetResult>(4);
+BNetResult BSBNetAccountManager::Login(const char* apUsername, const char* apPassword) {
+    BNetResult eresult = static_cast<BNetResult>(4);
     if (pfnSessionCleanup) {
         pfnSessionCleanup(pSession);
     }
     pSession = 0;
     if (pPlatform && pPlatform->bInitialized) {
-        uint64_t reqId = LoginAsync(apUser, apPass, std::bind(&BSBNetAccountManager::LoginSyncCallback, this, std::placeholders::_1, std::placeholders::_2, &eRes));
+        uint64_t reqId = LoginAsync(apUsername, apPassword, std::bind(&BSBNetAccountManager::LoginSyncCallback, this, std::placeholders::_1, std::placeholders::_2, &eresult));
         pPlatform->FlushRequest(reqId);
-        return eRes;
+        return eresult;
     }
     return static_cast<BNetResult>(6);
 }

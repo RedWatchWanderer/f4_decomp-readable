@@ -726,9 +726,9 @@ void CreationClub::HandleAsyncRequests(AsyncModRequest* apRequest, Scaleform::GF
                 } else {
                     bcOwned = false;
                     bcDownloaded = false;
-                    BSPlatform::BSCreation bundleCreation;
-                    BSTSingletonSDMBase_pinstanceS_BSPlatform->GetCreation(req->_Children[i].strContentID.c_str(), bundleCreation);
-                    AddCreationInfoToMap(bundleCreation);
+                    BSPlatform::BSCreation out;
+                    BSTSingletonSDMBase_pinstanceS_BSPlatform->GetCreation(req->_Children[i].strContentID.c_str(), out);
+                    AddCreationInfoToMap(out);
                 }
             }
             if (bcOwned) bundleObj.SetMember("owned", Scaleform::GFx::Value(true));

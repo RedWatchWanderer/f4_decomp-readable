@@ -217,19 +217,19 @@ struct Ctx {
 
 // Dispatches an optional script parameter call and writes the resulting array to the stack.
 // src: reasoned name
-void InvokeScriptArrayMethod(void* self, LocalVM* vm, Handler* handler, Stack* stack, uint32_t count, void* args) {
+void InvokeScriptArrayMethod(void* self, LocalVM* vm, Handler* handler, Stack* result, uint32_t argc, void* argv) {
     uint8_t* obj = handler->obj;
-    Ctx ctx;
-    ctx.vm = vm;
-    ctx.stack = stack;
-    ctx.val = 0;
-    if (count > 0) {
+    Ctx args;
+    args.vm = vm;
+    args.stack = result;
+    args.val = 0;
+    if (argc > 0) {
         Var v;
-        Scaleform_GFx_AS3_Impl_CoerceInternal(vm, &Scaleform_GFx_AS3_fl_geom_Vector3DTI, &v, args);
-        ctx.val = v.val10;
+        Scaleform_GFx_AS3_Impl_CoerceInternal(vm, &Scaleform_GFx_AS3_fl_geom_Vector3DTI, &v, argv);
+        args.val = v.val10;
     }
     if (!vm->flag) {
-        Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_12(obj + Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_12_at_8, &ctx.res.ptr, ctx.val);
+        Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_12(obj + Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_12_at_8, &args.res.ptr, args.val);
     }
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Vector3D_12
@@ -274,16 +274,16 @@ struct Variant {
 void Scaleform_GFx_AS3_Impl_CoerceInternal(Subject* subject, void* table, Variant* result, void* argument);
 
 // Optionally fetches a tagged value for the subject, then forwards it through a global callback.
-void Scaleform_GFx_AS3_ThunkFunc1_Func_Vector3D_13(void* unused, Subject* subject, Value* source, void* argument, uint32_t count, void* extra)
+void Scaleform_GFx_AS3_ThunkFunc1_Func_Vector3D_13(void* unused, Subject* vm, Value* obj, void* argument, uint32_t argc, void* argv)
 {
-    int64_t base = source->base;
+    int64_t base = obj->base;
     void* value = 0;
-    if (count > 0) {
+    if (argc > 0) {
         Variant result;
-        Scaleform_GFx_AS3_Impl_CoerceInternal(subject, &Scaleform_GFx_AS3_fl_geom_Vector3DTI, &result, extra);
+        Scaleform_GFx_AS3_Impl_CoerceInternal(vm, &Scaleform_GFx_AS3_fl_geom_Vector3DTI, &result, argv);
         value = result.value;
     }
-    if (!subject->skip) {
+    if (!vm->skip) {
         Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_13(Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_13_at_8 + base, argument, value);
     }
 }
@@ -674,9 +674,9 @@ struct ThunkFunc1 {
 };
 
 template <>
-void ThunkFunc1<Instances::fl_geom::Vector3D, 14, double, Instances::fl_geom::Vector3D*>::Func(ThunkInfo& info, VM& vm, Value& thisValue, Value& result, uint32_t argc, Value* argv)
+void ThunkFunc1<Instances::fl_geom::Vector3D, 14, double, Instances::fl_geom::Vector3D*>::Func(ThunkInfo& info, VM& vm, Value& obj, Value& result, uint32_t argc, Value* argv)
 {
-    Instances::fl_geom::Vector3D* object = static_cast<Instances::fl_geom::Vector3D*>(thisValue.GetObject());
+    Instances::fl_geom::Vector3D* object = static_cast<Instances::fl_geom::Vector3D*>(obj.GetObject());
     UnboxArgV1<double, Instances::fl_geom::Vector3D*> args(vm, result, argc, argv);
     if (!vm.IsException()) {
         (object->*Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_14)(args.r, args.a0);
@@ -787,19 +787,19 @@ struct Ctx {
 
 // Dispatches an optional script parameter call and writes the resulting array to the stack.
 // src: reasoned name
-void InvokeScriptArrayMethod(void* self, LocalVM* vm, Handler* handler, Stack* stack, uint32_t count, void* args) {
+void InvokeScriptArrayMethod(void* self, LocalVM* vm, Handler* handler, Stack* result, uint32_t argc, void* argv) {
     uint8_t* obj = handler->obj;
-    Ctx ctx;
-    ctx.vm = vm;
-    ctx.stack = stack;
-    ctx.val = 0;
-    if (count > 0) {
+    Ctx args;
+    args.vm = vm;
+    args.stack = result;
+    args.val = 0;
+    if (argc > 0) {
         Var v;
-        Scaleform_GFx_AS3_Impl_CoerceInternal(vm, &Scaleform_GFx_AS3_fl_geom_Vector3DTI, &v, args);
-        ctx.val = v.val10;
+        Scaleform_GFx_AS3_Impl_CoerceInternal(vm, &Scaleform_GFx_AS3_fl_geom_Vector3DTI, &v, argv);
+        args.val = v.val10;
     }
     if (!vm->flag) {
-        Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix3D_22(obj + Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix3D_22_at_8, &ctx.res.ptr, ctx.val);
+        Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix3D_22(obj + Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix3D_22_at_8, &args.res.ptr, args.val);
     }
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Matrix3D_22
@@ -1173,16 +1173,16 @@ struct Variant {
 void Scaleform_GFx_AS3_Impl_CoerceInternal(Subject* subject, void* table, Variant* result, void* argument);
 
 // Optionally fetches a tagged value for the subject, then forwards it through a global callback.
-void Scaleform_GFx_AS3_ThunkFunc1_Func_9_Point(void* unused, Subject* subject, Value* source, void* argument, uint32_t count, void* extra)
+void Scaleform_GFx_AS3_ThunkFunc1_Func_9_Point(void* unused, Subject* vm, Value* obj, void* argument, uint32_t argc, void* argv)
 {
-    int64_t base = source->value_VNumber;
+    int64_t base = obj->value_VNumber;
     void* value = 0;
-    if (count > 0) {
+    if (argc > 0) {
         Variant result;
-        Scaleform_GFx_AS3_Impl_CoerceInternal(subject, &Scaleform_GFx_AS3_fl_geom_PointTI, &result, extra);
+        Scaleform_GFx_AS3_Impl_CoerceInternal(vm, &Scaleform_GFx_AS3_fl_geom_PointTI, &result, argv);
         value = result.value;
     }
-    if (!subject->skip) {
+    if (!vm->skip) {
         Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_9_Point(Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_9_Point_at_8 + base, argument, value);
     }
 }
@@ -1228,16 +1228,16 @@ struct Variant {
 void Scaleform_GFx_AS3_Impl_CoerceInternal(Subject* subject, void* table, Variant* result, void* argument);
 
 // Optionally fetches a tagged value for the subject, then forwards it through a global callback.
-void Scaleform_GFx_AS3_ThunkFunc1_Func_Vector3D_16(void* unused, Subject* subject, Value* source, void* argument, uint32_t count, void* extra)
+void Scaleform_GFx_AS3_ThunkFunc1_Func_Vector3D_16(void* unused, Subject* vm, Value* obj, void* argument, uint32_t argc, void* argv)
 {
-    int64_t base = source->value_VNumber;
+    int64_t base = obj->value_VNumber;
     void* value = 0;
-    if (count > 0) {
+    if (argc > 0) {
         Variant result;
-        Scaleform_GFx_AS3_Impl_CoerceInternal(subject, &Scaleform_GFx_AS3_fl_geom_Vector3DTI, &result, extra);
+        Scaleform_GFx_AS3_Impl_CoerceInternal(vm, &Scaleform_GFx_AS3_fl_geom_Vector3DTI, &result, argv);
         value = result.value;
     }
-    if (!subject->skip) {
+    if (!vm->skip) {
         Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_16(Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_16_at_8 + base, argument, value);
     }
 }
@@ -1397,16 +1397,16 @@ struct Variant {
 void Scaleform_GFx_AS3_Impl_CoerceInternal(Subject* subject, void* table, Variant* result, void* argument);
 
 // Optionally fetches a tagged value for the subject, then forwards it through a global callback.
-void Scaleform_GFx_AS3_ThunkFunc1_Func_13_Point(void* unused, Subject* subject, Value* source, void* argument, uint32_t count, void* extra)
+void Scaleform_GFx_AS3_ThunkFunc1_Func_13_Point(void* unused, Subject* vm, Value* obj, void* argument, uint32_t argc, void* argv)
 {
-    int64_t base = source->base;
+    int64_t base = obj->base;
     void* value = 0;
-    if (count > 0) {
+    if (argc > 0) {
         Variant result;
-        Scaleform_GFx_AS3_Impl_CoerceInternal(subject, &Scaleform_GFx_AS3_fl_geom_PointTI, &result, extra);
+        Scaleform_GFx_AS3_Impl_CoerceInternal(vm, &Scaleform_GFx_AS3_fl_geom_PointTI, &result, argv);
         value = result.value;
     }
-    if (!subject->skip) {
+    if (!vm->skip) {
         Scaleform_GFx_AS3_ThunkFunc1_Method_13_Point(Scaleform_GFx_AS3_ThunkFunc1_Method_13_Point_at_8 + base, argument, value);
     }
 }
@@ -1735,8 +1735,8 @@ struct ThunkFunc3 {
 template <class T, int N, class R, class A1, class A2, class A3>
 void ThunkFunc3<T, N, R, A1, A2, A3>::Func(const ThunkInfo&, VM& vm, const Value& obj, Value& result, unsigned int argc, const Value* argv) {
     T* pThis = static_cast<T*>(obj.pObj);
-    DefArgs3<A1, A2, A3> def;
-    UnboxArgV3<R, A1, A2, A3> args(vm, result, argc, argv, def, def.a3);
+    DefArgs3<A1, A2, A3> def_ags;
+    UnboxArgV3<R, A1, A2, A3> args(vm, result, argc, argv, def_ags, def_ags.a3);
     if (!vm.IsException()) {
         (pThis->*Scaleform_GFx_AS3_ThunkFunc3_Method_Point)(args.res, args.a1, args.a2, args.a3);
     }
@@ -2156,19 +2156,19 @@ struct Ctx {
 
 // Dispatches an optional script parameter call and writes the resulting array to the stack.
 // src: reasoned name
-void InvokeScriptArrayMethod(void* self, LocalVM* vm, Handler* handler, Stack* stack, uint32_t count, void* args) {
+void InvokeScriptArrayMethod(void* self, LocalVM* vm, Handler* handler, Stack* result, uint32_t argc, void* argv) {
     uint8_t* obj = handler->obj;
-    Ctx ctx;
-    ctx.vm = vm;
-    ctx.stack = stack;
-    ctx.val = 0;
-    if (count > 0) {
+    Ctx args;
+    args.vm = vm;
+    args.stack = result;
+    args.val = 0;
+    if (argc > 0) {
         Var v;
-        Scaleform_GFx_AS3_Impl_CoerceInternal(vm, &Scaleform_GFx_AS3_fl_geom_Vector3DTI, &v, args);
-        ctx.val = v.val10;
+        Scaleform_GFx_AS3_Impl_CoerceInternal(vm, &Scaleform_GFx_AS3_fl_geom_Vector3DTI, &v, argv);
+        args.val = v.val10;
     }
     if (!vm->flag) {
-        Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_22(obj + Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_22_at_8, &ctx.res.ptr, ctx.val);
+        Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_22(obj + Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_22_at_8, &args.res.ptr, args.val);
     }
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Vector3D_22
@@ -2358,9 +2358,9 @@ struct ThunkFunc1 {
 };
 
 template <>
-void ThunkFunc1<Instances::fl_geom::Rectangle, 16, bool, Instances::fl_geom::Point*>::Func(ThunkInfo& info, VM& vm, Value& thisValue, Value& result, uint32_t argc, Value* argv)
+void ThunkFunc1<Instances::fl_geom::Rectangle, 16, bool, Instances::fl_geom::Point*>::Func(ThunkInfo& info, VM& vm, Value& obj, Value& result, uint32_t argc, Value* argv)
 {
-    Instances::fl_geom::Rectangle* object = static_cast<Instances::fl_geom::Rectangle*>(thisValue.GetObject());
+    Instances::fl_geom::Rectangle* object = static_cast<Instances::fl_geom::Rectangle*>(obj.GetObject());
     UnboxArgV1<bool, Instances::fl_geom::Point*> args(vm, result, argc, argv);
     if (!vm.IsException()) {
         (object->*Scaleform_GFx_AS3_ThunkFunc1_Method_16_Point)(args.r, args.a0);
@@ -2550,9 +2550,9 @@ struct ThunkFunc1 {
 };
 
 template <>
-void ThunkFunc1<Instances::fl_geom::Rectangle, 18, bool, Instances::fl_geom::Rectangle*>::Func(ThunkInfo& info, VM& vm, Value& thisValue, Value& result, uint32_t argc, Value* argv)
+void ThunkFunc1<Instances::fl_geom::Rectangle, 18, bool, Instances::fl_geom::Rectangle*>::Func(ThunkInfo& info, VM& vm, Value& obj, Value& result, uint32_t argc, Value* argv)
 {
-    Instances::fl_geom::Rectangle* object = static_cast<Instances::fl_geom::Rectangle*>(thisValue.GetObject());
+    Instances::fl_geom::Rectangle* object = static_cast<Instances::fl_geom::Rectangle*>(obj.GetObject());
     UnboxArgV1<bool, Instances::fl_geom::Rectangle*> args(vm, result, argc, argv);
     if (!vm.IsException()) {
         (object->*Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_18)(args.r, args.a0);
@@ -2604,16 +2604,16 @@ struct Variant {
 void Scaleform_GFx_AS3_Impl_CoerceInternal(Subject* subject, void* table, Variant* result, void* argument);
 
 // Optionally fetches a tagged value for the subject, then forwards it through a global callback.
-void Scaleform_GFx_AS3_ThunkFunc1_Func_Transform_ColorTransform(void* unused, Subject* subject, Value* source, void* argument, uint32_t count, void* extra)
+void Scaleform_GFx_AS3_ThunkFunc1_Func_Transform_ColorTransform(void* unused, Subject* vm, Value* obj, void* argument, uint32_t argc, void* argv)
 {
-    int64_t base = source->base;
+    int64_t base = obj->base;
     void* value = 0;
-    if (count > 0) {
+    if (argc > 0) {
         Variant result;
-        Scaleform_GFx_AS3_Impl_CoerceInternal(subject, &Scaleform_GFx_AS3_fl_geom_ColorTransformTI, &result, extra);
+        Scaleform_GFx_AS3_Impl_CoerceInternal(vm, &Scaleform_GFx_AS3_fl_geom_ColorTransformTI, &result, argv);
         value = result.value;
     }
-    if (!subject->skip) {
+    if (!vm->skip) {
         Scaleform_GFx_AS3_ThunkFunc1_Method_Transform_ColorTransform(Scaleform_GFx_AS3_ThunkFunc1_Method_Transform_ColorTransform_at_8 + base, argument, value);
     }
 }
@@ -2718,19 +2718,19 @@ struct Ctx {
 
 // Dispatches an optional script parameter call and writes the resulting array to the stack.
 // src: reasoned name
-void InvokeScriptArrayMethod(void* self, LocalVM* vm, Handler* handler, Stack* stack, uint32_t count, void* args) {
+void InvokeScriptArrayMethod(void* self, LocalVM* vm, Handler* handler, Stack* result, uint32_t argc, void* argv) {
     uint8_t* obj = handler->obj;
-    Ctx ctx;
-    ctx.vm = vm;
-    ctx.stack = stack;
-    ctx.val = 0;
-    if (count > 0) {
+    Ctx args;
+    args.vm = vm;
+    args.stack = result;
+    args.val = 0;
+    if (argc > 0) {
         Var v;
-        Scaleform_GFx_AS3_Impl_CoerceInternal(vm, &Scaleform_GFx_AS3_fl_geom_RectangleTI, &v, args);
-        ctx.val = v.val10;
+        Scaleform_GFx_AS3_Impl_CoerceInternal(vm, &Scaleform_GFx_AS3_fl_geom_RectangleTI, &v, argv);
+        args.val = v.val10;
     }
     if (!vm->flag) {
-        Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_21(obj + Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_21_at_8, &ctx.res.ptr, ctx.val);
+        Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_21(obj + Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_21_at_8, &args.res.ptr, args.val);
     }
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Rectangle_21
@@ -2775,16 +2775,16 @@ struct Variant {
 void Scaleform_GFx_AS3_Impl_CoerceInternal(Subject* subject, void* table, Variant* result, void* argument);
 
 // Optionally fetches a tagged value for the subject, then forwards it through a global callback.
-void Scaleform_GFx_AS3_ThunkFunc1_Func_PerspectiveProjection_Point(void* unused, Subject* subject, Value* source, void* argument, uint32_t count, void* extra)
+void Scaleform_GFx_AS3_ThunkFunc1_Func_PerspectiveProjection_Point(void* unused, Subject* vm, Value* obj, void* argument, uint32_t argc, void* argv)
 {
-    int64_t base = source->base;
+    int64_t base = obj->base;
     void* value = 0;
-    if (count > 0) {
+    if (argc > 0) {
         Variant result;
-        Scaleform_GFx_AS3_Impl_CoerceInternal(subject, &Scaleform_GFx_AS3_fl_geom_PointTI, &result, extra);
+        Scaleform_GFx_AS3_Impl_CoerceInternal(vm, &Scaleform_GFx_AS3_fl_geom_PointTI, &result, argv);
         value = result.value;
     }
-    if (!subject->skip) {
+    if (!vm->skip) {
         Scaleform_GFx_AS3_ThunkFunc1_Method_PerspectiveProjection_Point(Scaleform_GFx_AS3_ThunkFunc1_Method_PerspectiveProjection_Point_at_8 + base, argument, value);
     }
 }
@@ -2970,9 +2970,9 @@ struct ThunkFunc1 {
 };
 
 template <>
-void ThunkFunc1<Instances::fl_geom::Rectangle, 18, bool, Instances::fl_geom::Rectangle*>::Func(ThunkInfo& info, VM& vm, Value& thisValue, Value& result, uint32_t argc, Value* argv)
+void ThunkFunc1<Instances::fl_geom::Rectangle, 18, bool, Instances::fl_geom::Rectangle*>::Func(ThunkInfo& info, VM& vm, Value& obj, Value& result, uint32_t argc, Value* argv)
 {
-    Instances::fl_geom::Rectangle* object = static_cast<Instances::fl_geom::Rectangle*>(thisValue.GetObject());
+    Instances::fl_geom::Rectangle* object = static_cast<Instances::fl_geom::Rectangle*>(obj.GetObject());
     UnboxArgV1<bool, Instances::fl_geom::Rectangle*> args(vm, result, argc, argv);
     if (!vm.IsException()) {
         (object->*Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_22)(args.r, args.a0);
@@ -3024,16 +3024,16 @@ struct Variant {
 void Scaleform_GFx_AS3_Impl_CoerceInternal(Subject* subject, void* table, Variant* result, void* argument);
 
 // Optionally fetches a tagged value for the subject, then forwards it through a global callback.
-void Scaleform_GFx_AS3_ThunkFunc1_Func_Transform_Matrix(void* unused, Subject* subject, Value* source, void* argument, uint32_t count, void* extra)
+void Scaleform_GFx_AS3_ThunkFunc1_Func_Transform_Matrix(void* unused, Subject* vm, Value* obj, void* argument, uint32_t argc, void* argv)
 {
-    int64_t base = source->base;
+    int64_t base = obj->base;
     void* value = 0;
-    if (count > 0) {
+    if (argc > 0) {
         Variant result;
-        Scaleform_GFx_AS3_Impl_CoerceInternal(subject, &Scaleform_GFx_AS3_fl_geom_MatrixTI, &result, extra);
+        Scaleform_GFx_AS3_Impl_CoerceInternal(vm, &Scaleform_GFx_AS3_fl_geom_MatrixTI, &result, argv);
         value = result.value;
     }
-    if (!subject->skip) {
+    if (!vm->skip) {
         Scaleform_GFx_AS3_ThunkFunc1_Method_Transform_Matrix(Scaleform_GFx_AS3_ThunkFunc1_Method_Transform_Matrix_at_8 + base, argument, value);
     }
 }
@@ -3079,16 +3079,16 @@ struct Variant {
 void Scaleform_GFx_AS3_Impl_CoerceInternal(Subject* subject, void* table, Variant* result, void* argument);
 
 // Optionally fetches a tagged value for the subject, then forwards it through a global callback.
-void Scaleform_GFx_AS3_ThunkFunc1_Func_fl_geom_Matrix(void* unused, Subject* subject, Value* source, void* argument, uint32_t count, void* extra)
+void Scaleform_GFx_AS3_ThunkFunc1_Func_fl_geom_Matrix(void* unused, Subject* vm, Value* obj, void* argument, uint32_t argc, void* argv)
 {
-    int64_t base = source->base;
+    int64_t base = obj->base;
     void* value = 0;
-    if (count > 0) {
+    if (argc > 0) {
         Variant result;
-        Scaleform_GFx_AS3_Impl_CoerceInternal(subject, &Scaleform_GFx_AS3_fl_geom_MatrixTI, &result, extra);
+        Scaleform_GFx_AS3_Impl_CoerceInternal(vm, &Scaleform_GFx_AS3_fl_geom_MatrixTI, &result, argv);
         value = result.value;
     }
-    if (!subject->skip) {
+    if (!vm->skip) {
         Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix_1(Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix_1_at_8 + base, argument, value);
     }
 }
@@ -3134,16 +3134,16 @@ struct Variant {
 void Scaleform_GFx_AS3_Impl_CoerceInternal(Subject* subject, void* table, Variant* result, void* argument);
 
 // Optionally fetches a tagged value for the subject, then forwards it through a global callback.
-void Scaleform_GFx_AS3_ThunkFunc1_Func_25_Point(void* unused, Subject* subject, Value* source, void* argument, uint32_t count, void* extra)
+void Scaleform_GFx_AS3_ThunkFunc1_Func_25_Point(void* unused, Subject* vm, Value* obj, void* argument, uint32_t argc, void* argv)
 {
-    int64_t base = source->base;
+    int64_t base = obj->base;
     void* value = 0;
-    if (count > 0) {
+    if (argc > 0) {
         Variant result;
-        Scaleform_GFx_AS3_Impl_CoerceInternal(subject, &Scaleform_GFx_AS3_fl_geom_PointTI, &result, extra);
+        Scaleform_GFx_AS3_Impl_CoerceInternal(vm, &Scaleform_GFx_AS3_fl_geom_PointTI, &result, argv);
         value = result.value;
     }
-    if (!subject->skip) {
+    if (!vm->skip) {
         Scaleform_GFx_AS3_ThunkFunc1_Method_25_Point(Scaleform_GFx_AS3_ThunkFunc1_Method_25_Point_at_8 + base, argument, value);
     }
 }
@@ -3189,16 +3189,16 @@ struct Variant {
 void Scaleform_GFx_AS3_Impl_CoerceInternal(Subject* subject, void* table, Variant* result, void* argument);
 
 // Optionally fetches a tagged value for the subject, then forwards it through a global callback.
-void Scaleform_GFx_AS3_ThunkFunc1_Func_Transform_Matrix3D(void* unused, Subject* subject, Value* source, void* argument, uint32_t count, void* extra)
+void Scaleform_GFx_AS3_ThunkFunc1_Func_Transform_Matrix3D(void* unused, Subject* vm, Value* obj, void* argument, uint32_t argc, void* argv)
 {
-    int64_t base = source->base;
+    int64_t base = obj->base;
     void* value = 0;
-    if (count > 0) {
+    if (argc > 0) {
         Variant result;
-        Scaleform_GFx_AS3_Impl_CoerceInternal(subject, &Scaleform_GFx_AS3_fl_geom_Matrix3DTI, &result, extra);
+        Scaleform_GFx_AS3_Impl_CoerceInternal(vm, &Scaleform_GFx_AS3_fl_geom_Matrix3DTI, &result, argv);
         value = result.value;
     }
-    if (!subject->skip) {
+    if (!vm->skip) {
         Scaleform_GFx_AS3_ThunkFunc1_Method_Transform_7_Matrix3D(Scaleform_GFx_AS3_ThunkFunc1_Method_Transform_7_Matrix3D_at_8 + base, argument, value);
     }
 }
@@ -3244,16 +3244,16 @@ struct Variant {
 void Scaleform_GFx_AS3_Impl_CoerceInternal(Subject* subject, void* table, Variant* result, void* argument);
 
 // Optionally fetches a tagged value for the subject, then forwards it through a global callback.
-void Scaleform_GFx_AS3_ThunkFunc1_Func_Matrix3D_Vector3D(void* unused, Subject* subject, Value* source, void* argument, uint32_t count, void* extra)
+void Scaleform_GFx_AS3_ThunkFunc1_Func_Matrix3D_Vector3D(void* unused, Subject* vm, Value* obj, void* argument, uint32_t argc, void* argv)
 {
-    int64_t base = source->base;
+    int64_t base = obj->base;
     void* value = 0;
-    if (count > 0) {
+    if (argc > 0) {
         Variant result;
-        Scaleform_GFx_AS3_Impl_CoerceInternal(subject, &Scaleform_GFx_AS3_fl_geom_Vector3DTI, &result, extra);
+        Scaleform_GFx_AS3_Impl_CoerceInternal(vm, &Scaleform_GFx_AS3_fl_geom_Vector3DTI, &result, argv);
         value = result.value;
     }
-    if (!subject->skip) {
+    if (!vm->skip) {
         Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix3D_2_Vector3D(Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix3D_2_Vector3D_at_8 + base, argument, value);
     }
 }
@@ -3299,16 +3299,16 @@ struct Variant {
 void Scaleform_GFx_AS3_Impl_CoerceInternal(Subject* subject, void* table, Variant* result, void* argument);
 
 // Optionally fetches a tagged value for the subject, then forwards it through a global callback.
-void Scaleform_GFx_AS3_ThunkFunc1_Func_Transform_PerspectiveProjection(void* unused, Subject* subject, Value* source, void* argument, uint32_t count, void* extra)
+void Scaleform_GFx_AS3_ThunkFunc1_Func_Transform_PerspectiveProjection(void* unused, Subject* vm, Value* obj, void* argument, uint32_t argc, void* argv)
 {
-    int64_t base = source->base;
+    int64_t base = obj->base;
     void* value = 0;
-    if (count > 0) {
+    if (argc > 0) {
         Variant result;
-        Scaleform_GFx_AS3_Impl_CoerceInternal(subject, &Scaleform_GFx_AS3_fl_geom_PerspectiveProjectionTI, &result, extra);
+        Scaleform_GFx_AS3_Impl_CoerceInternal(vm, &Scaleform_GFx_AS3_fl_geom_PerspectiveProjectionTI, &result, argv);
         value = result.value;
     }
-    if (!subject->skip) {
+    if (!vm->skip) {
         Scaleform_GFx_AS3_ThunkFunc1_Method_Transform_PerspectiveProjection(Scaleform_GFx_AS3_ThunkFunc1_Method_Transform_PerspectiveProjection_at_8 + base, argument, value);
     }
 }
@@ -3413,19 +3413,19 @@ struct Ctx {
 
 // Dispatches an optional script parameter call and writes the resulting array to the stack.
 // src: reasoned name
-void InvokeScriptArrayMethod(void* self, LocalVM* vm, Handler* handler, Stack* stack, uint32_t count, void* args) {
+void InvokeScriptArrayMethod(void* self, LocalVM* vm, Handler* handler, Stack* result, uint32_t argc, void* argv) {
     uint8_t* obj = handler->obj;
-    Ctx ctx;
-    ctx.vm = vm;
-    ctx.stack = stack;
-    ctx.val = 0;
-    if (count > 0) {
+    Ctx args;
+    args.vm = vm;
+    args.stack = result;
+    args.val = 0;
+    if (argc > 0) {
         Var v;
-        Scaleform_GFx_AS3_Impl_CoerceInternal(vm, &Scaleform_GFx_AS3_fl_geom_RectangleTI, &v, args);
-        ctx.val = v.val10;
+        Scaleform_GFx_AS3_Impl_CoerceInternal(vm, &Scaleform_GFx_AS3_fl_geom_RectangleTI, &v, argv);
+        args.val = v.val10;
     }
     if (!vm->flag) {
-        Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_28(obj + Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_28_at_8, &ctx.res.ptr, ctx.val);
+        Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_28(obj + Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_28_at_8, &args.res.ptr, args.val);
     }
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Rectangle_28
@@ -3529,19 +3529,19 @@ struct Ctx {
 
 // Dispatches an optional script parameter call and writes the resulting array to the stack.
 // src: reasoned name
-void InvokeScriptArrayMethod(void* self, LocalVM* vm, Handler* handler, Stack* stack, uint32_t count, void* args) {
+void InvokeScriptArrayMethod(void* self, LocalVM* vm, Handler* handler, Stack* result, uint32_t argc, void* argv) {
     uint8_t* obj = handler->obj;
-    Ctx ctx;
-    ctx.vm = vm;
-    ctx.stack = stack;
-    ctx.val = 0;
-    if (count > 0) {
+    Ctx args;
+    args.vm = vm;
+    args.stack = result;
+    args.val = 0;
+    if (argc > 0) {
         Var v;
-        Scaleform_GFx_AS3_Impl_CoerceInternal(vm, &Scaleform_GFx_AS3_fl_geom_PointTI, &v, args);
-        ctx.val = v.val10;
+        Scaleform_GFx_AS3_Impl_CoerceInternal(vm, &Scaleform_GFx_AS3_fl_geom_PointTI, &v, argv);
+        args.val = v.val10;
     }
     if (!vm->flag) {
-        Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix_4(obj + Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix_4_at_8, &ctx.res.ptr, ctx.val);
+        Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix_4(obj + Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix_4_at_8, &args.res.ptr, args.val);
     }
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Matrix_4
@@ -3586,16 +3586,16 @@ struct Variant {
 void Scaleform_GFx_AS3_Impl_CoerceInternal(Subject* subject, void* table, Variant* result, void* argument);
 
 // Optionally fetches a tagged value for the subject, then forwards it through a global callback.
-void Scaleform_GFx_AS3_ThunkFunc1_Func_Matrix3D_Vector_double(void* unused, Subject* subject, Value* source, void* argument, uint32_t count, void* extra)
+void Scaleform_GFx_AS3_ThunkFunc1_Func_Matrix3D_Vector_double(void* unused, Subject* vm, Value* obj, void* argument, uint32_t argc, void* argv)
 {
-    int64_t base = source->base;
+    int64_t base = obj->base;
     void* value = 0;
-    if (count > 0) {
+    if (argc > 0) {
         Variant result;
-        Scaleform_GFx_AS3_Impl_CoerceInternal(subject, &Scaleform_GFx_AS3_fl_vec_Vector_doubleTI, &result, extra);
+        Scaleform_GFx_AS3_Impl_CoerceInternal(vm, &Scaleform_GFx_AS3_fl_vec_Vector_doubleTI, &result, argv);
         value = result.value;
     }
-    if (!subject->skip) {
+    if (!vm->skip) {
         Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix3D_Vector_double(Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix3D_Vector_double_at_8 + base, argument, value);
     }
 }
@@ -3791,16 +3791,16 @@ struct Variant {
 void Scaleform_GFx_AS3_Impl_CoerceInternal(Subject* subject, void* table, Variant* result, void* argument);
 
 // Optionally fetches a tagged value for the subject, then forwards it through a global callback.
-void Scaleform_GFx_AS3_ThunkFunc1_Func_Matrix3D_5(void* unused, Subject* subject, Value* source, void* argument, uint32_t count, void* extra)
+void Scaleform_GFx_AS3_ThunkFunc1_Func_Matrix3D_5(void* unused, Subject* vm, Value* obj, void* argument, uint32_t argc, void* argv)
 {
-    int64_t base = source->base;
+    int64_t base = obj->base;
     void* value = 0;
-    if (count > 0) {
+    if (argc > 0) {
         Variant result;
-        Scaleform_GFx_AS3_Impl_CoerceInternal(subject, &Scaleform_GFx_AS3_fl_geom_Matrix3DTI, &result, extra);
+        Scaleform_GFx_AS3_Impl_CoerceInternal(vm, &Scaleform_GFx_AS3_fl_geom_Matrix3DTI, &result, argv);
         value = result.value;
     }
-    if (!subject->skip) {
+    if (!vm->skip) {
         Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix3D_5(Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix3D_5_at_8 + base, argument, value);
     }
 }
@@ -3905,19 +3905,19 @@ struct Ctx {
 
 // Dispatches an optional script parameter call and writes the resulting array to the stack.
 // src: reasoned name
-void InvokeScriptArrayMethod(void* self, LocalVM* vm, Handler* handler, Stack* stack, uint32_t count, void* args) {
+void InvokeScriptArrayMethod(void* self, LocalVM* vm, Handler* handler, Stack* result, uint32_t argc, void* argv) {
     uint8_t* obj = handler->obj;
-    Ctx ctx;
-    ctx.vm = vm;
-    ctx.stack = stack;
-    ctx.val = 0;
-    if (count > 0) {
+    Ctx args;
+    args.vm = vm;
+    args.stack = result;
+    args.val = 0;
+    if (argc > 0) {
         Var v;
-        Scaleform_GFx_AS3_Impl_CoerceInternal(vm, &Scaleform_GFx_AS3_fl_display_DisplayObjectTI, &v, args);
-        ctx.val = v.val10;
+        Scaleform_GFx_AS3_Impl_CoerceInternal(vm, &Scaleform_GFx_AS3_fl_display_DisplayObjectTI, &v, argv);
+        args.val = v.val10;
     }
     if (!vm->flag) {
-        Scaleform_GFx_AS3_ThunkFunc1_Method_Transform_11_Matrix3D(obj + Scaleform_GFx_AS3_ThunkFunc1_Method_Transform_11_Matrix3D_at_8, &ctx.res.ptr, ctx.val);
+        Scaleform_GFx_AS3_ThunkFunc1_Method_Transform_11_Matrix3D(obj + Scaleform_GFx_AS3_ThunkFunc1_Method_Transform_11_Matrix3D_at_8, &args.res.ptr, args.val);
     }
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Transform_11_Matrix3D
@@ -4282,19 +4282,19 @@ struct Ctx {
 
 // Dispatches an optional script parameter call and writes the resulting array to the stack.
 // src: reasoned name
-void InvokeScriptArrayMethod(void* self, LocalVM* vm, Handler* handler, Stack* stack, uint32_t count, void* args) {
+void InvokeScriptArrayMethod(void* self, LocalVM* vm, Handler* handler, Stack* result, uint32_t argc, void* argv) {
     uint8_t* obj = handler->obj;
-    Ctx ctx;
-    ctx.vm = vm;
-    ctx.stack = stack;
-    ctx.val = 0;
-    if (count > 0) {
+    Ctx args;
+    args.vm = vm;
+    args.stack = result;
+    args.val = 0;
+    if (argc > 0) {
         Var v;
-        Scaleform_GFx_AS3_Impl_CoerceInternal(vm, &Scaleform_GFx_AS3_fl_geom_PointTI, &v, args);
-        ctx.val = v.val10;
+        Scaleform_GFx_AS3_Impl_CoerceInternal(vm, &Scaleform_GFx_AS3_fl_geom_PointTI, &v, argv);
+        args.val = v.val10;
     }
     if (!vm->flag) {
-        Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix_10(obj + Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix_10_at_8, &ctx.res.ptr, ctx.val);
+        Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix_10(obj + Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix_10_at_8, &args.res.ptr, args.val);
     }
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Matrix_10
@@ -4588,19 +4588,19 @@ struct Ctx {
 
 // Dispatches an optional script parameter call and writes the resulting array to the stack.
 // src: reasoned name
-void InvokeScriptArrayMethod(void* self, LocalVM* vm, Handler* handler, Stack* stack, uint32_t count, void* args) {
+void InvokeScriptArrayMethod(void* self, LocalVM* vm, Handler* handler, Stack* result, uint32_t argc, void* argv) {
     uint8_t* obj = handler->obj;
-    Ctx ctx;
-    ctx.vm = vm;
-    ctx.stack = stack;
-    ctx.val = 0;
-    if (count > 0) {
+    Ctx args;
+    args.vm = vm;
+    args.stack = result;
+    args.val = 0;
+    if (argc > 0) {
         Var v;
-        Scaleform_GFx_AS3_Impl_CoerceInternal(vm, &Scaleform_GFx_AS3_fl_geom_Vector3DTI, &v, args);
-        ctx.val = v.val10;
+        Scaleform_GFx_AS3_Impl_CoerceInternal(vm, &Scaleform_GFx_AS3_fl_geom_Vector3DTI, &v, argv);
+        args.val = v.val10;
     }
     if (!vm->flag) {
-        Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix3D_11_Vector3D(obj + Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix3D_11_Vector3D_at_8, &ctx.res.ptr, ctx.val);
+        Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix3D_11_Vector3D(obj + Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix3D_11_Vector3D_at_8, &args.res.ptr, args.val);
     }
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Matrix3D_11_Vector3D
@@ -4645,16 +4645,16 @@ struct Variant {
 void Scaleform_GFx_AS3_Impl_CoerceInternal(Subject* subject, void* table, Variant* result, void* argument);
 
 // Optionally fetches a tagged value for the subject, then forwards it through a global callback.
-void Scaleform_GFx_AS3_ThunkFunc1_Func_ColorTransform_2(void* unused, Subject* subject, Value* source, void* argument, uint32_t count, void* extra)
+void Scaleform_GFx_AS3_ThunkFunc1_Func_ColorTransform_2(void* unused, Subject* vm, Value* obj, void* argument, uint32_t argc, void* argv)
 {
-    int64_t base = source->base;
+    int64_t base = obj->base;
     void* value = 0;
-    if (count > 0) {
+    if (argc > 0) {
         Variant result;
-        Scaleform_GFx_AS3_Impl_CoerceInternal(subject, &Scaleform_GFx_AS3_fl_geom_ColorTransformTI, &result, extra);
+        Scaleform_GFx_AS3_Impl_CoerceInternal(vm, &Scaleform_GFx_AS3_fl_geom_ColorTransformTI, &result, argv);
         value = result.value;
     }
-    if (!subject->skip) {
+    if (!vm->skip) {
         Scaleform_GFx_AS3_ThunkFunc1_Method_ColorTransform_2(Scaleform_GFx_AS3_ThunkFunc1_Method_ColorTransform_2_at_8 + base, argument, value);
     }
 }
@@ -4759,19 +4759,19 @@ struct Ctx {
 
 // Dispatches an optional script parameter call and writes the resulting array to the stack.
 // src: reasoned name
-void InvokeScriptArrayMethod(void* self, LocalVM* vm, Handler* handler, Stack* stack, uint32_t count, void* args) {
+void InvokeScriptArrayMethod(void* self, LocalVM* vm, Handler* handler, Stack* result, uint32_t argc, void* argv) {
     uint8_t* obj = handler->obj;
-    Ctx ctx;
-    ctx.vm = vm;
-    ctx.stack = stack;
-    ctx.val = 0;
-    if (count > 0) {
+    Ctx args;
+    args.vm = vm;
+    args.stack = result;
+    args.val = 0;
+    if (argc > 0) {
         Var v;
-        Scaleform_GFx_AS3_Impl_CoerceInternal(vm, &Scaleform_GFx_AS3_fl_geom_PointTI, &v, args);
-        ctx.val = v.val10;
+        Scaleform_GFx_AS3_Impl_CoerceInternal(vm, &Scaleform_GFx_AS3_fl_geom_PointTI, &v, argv);
+        args.val = v.val10;
     }
     if (!vm->flag) {
-        Scaleform_GFx_AS3_ThunkFunc1_Method_Point_SPtr(obj + Scaleform_GFx_AS3_ThunkFunc1_Method_Point_SPtr_at_8, &ctx.res.ptr, ctx.val);
+        Scaleform_GFx_AS3_ThunkFunc1_Method_Point_SPtr(obj + Scaleform_GFx_AS3_ThunkFunc1_Method_Point_SPtr_at_8, &args.res.ptr, args.val);
     }
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Point_SPtr
@@ -5155,9 +5155,9 @@ struct ThunkFunc1 {
 };
 
 template <>
-void ThunkFunc1<Instances::fl_geom::Rectangle, 18, bool, Instances::fl_geom::Rectangle*>::Func(ThunkInfo& info, VM& vm, Value& thisValue, Value& result, uint32_t argc, Value* argv)
+void ThunkFunc1<Instances::fl_geom::Rectangle, 18, bool, Instances::fl_geom::Rectangle*>::Func(ThunkInfo& info, VM& vm, Value& obj, Value& result, uint32_t argc, Value* argv)
 {
-    Instances::fl_geom::Rectangle* object = static_cast<Instances::fl_geom::Rectangle*>(thisValue.GetObject());
+    Instances::fl_geom::Rectangle* object = static_cast<Instances::fl_geom::Rectangle*>(obj.GetObject());
     UnboxArgV1<bool, Instances::fl_geom::Rectangle*> args(vm, result, argc, argv);
     if (!vm.IsException()) {
         (object->*Scaleform_GFx_AS3_ThunkFunc1_Method_Point_3)(args.r, args.a0);
@@ -5209,16 +5209,16 @@ struct Variant {
 void Scaleform_GFx_AS3_Impl_CoerceInternal(Subject* subject, void* table, Variant* result, void* argument);
 
 // Optionally fetches a tagged value for the subject, then forwards it through a global callback.
-void Scaleform_GFx_AS3_ThunkFunc1_Func_Matrix3D_17(void* unused, Subject* subject, Value* source, void* argument, uint32_t count, void* extra)
+void Scaleform_GFx_AS3_ThunkFunc1_Func_Matrix3D_17(void* unused, Subject* vm, Value* obj, void* argument, uint32_t argc, void* argv)
 {
-    int64_t base = source->base;
+    int64_t base = obj->base;
     void* value = 0;
-    if (count > 0) {
+    if (argc > 0) {
         Variant result;
-        Scaleform_GFx_AS3_Impl_CoerceInternal(subject, &Scaleform_GFx_AS3_fl_geom_Matrix3DTI, &result, extra);
+        Scaleform_GFx_AS3_Impl_CoerceInternal(vm, &Scaleform_GFx_AS3_fl_geom_Matrix3DTI, &result, argv);
         value = result.value;
     }
-    if (!subject->skip) {
+    if (!vm->skip) {
         Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix3D_17(Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix3D_17_at_8 + base, argument, value);
     }
 }
@@ -5323,19 +5323,19 @@ struct Ctx {
 
 // Dispatches an optional script parameter call and writes the resulting array to the stack.
 // src: reasoned name
-void InvokeScriptArrayMethod(void* self, LocalVM* vm, Handler* handler, Stack* stack, uint32_t count, void* args) {
+void InvokeScriptArrayMethod(void* self, LocalVM* vm, Handler* handler, Stack* result, uint32_t argc, void* argv) {
     uint8_t* obj = handler->obj;
-    Ctx ctx;
-    ctx.vm = vm;
-    ctx.stack = stack;
-    ctx.val = 0;
-    if (count > 0) {
+    Ctx args;
+    args.vm = vm;
+    args.stack = result;
+    args.val = 0;
+    if (argc > 0) {
         Var v;
-        Scaleform_GFx_AS3_Impl_CoerceInternal(vm, &Scaleform_GFx_AS3_fl_geom_Vector3DTI, &v, args);
-        ctx.val = v.val10;
+        Scaleform_GFx_AS3_Impl_CoerceInternal(vm, &Scaleform_GFx_AS3_fl_geom_Vector3DTI, &v, argv);
+        args.val = v.val10;
     }
     if (!vm->flag) {
-        Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_10(obj + Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_10_at_8, &ctx.res.ptr, ctx.val);
+        Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_10(obj + Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_10_at_8, &args.res.ptr, args.val);
     }
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Vector3D_10
@@ -5380,16 +5380,16 @@ struct Variant {
 void Scaleform_GFx_AS3_Impl_CoerceInternal(Subject* subject, void* table, Variant* result, void* argument);
 
 // Optionally fetches a tagged value for the subject, then forwards it through a global callback.
-void Scaleform_GFx_AS3_ThunkFunc1_Func_Rectangle_Point(void* unused, Subject* subject, Value* source, void* argument, uint32_t count, void* extra)
+void Scaleform_GFx_AS3_ThunkFunc1_Func_Rectangle_Point(void* unused, Subject* vm, Value* obj, void* argument, uint32_t argc, void* argv)
 {
-    int64_t base = source->base;
+    int64_t base = obj->base;
     void* value = 0;
-    if (count > 0) {
+    if (argc > 0) {
         Variant result;
-        Scaleform_GFx_AS3_Impl_CoerceInternal(subject, &Scaleform_GFx_AS3_fl_geom_PointTI, &result, extra);
+        Scaleform_GFx_AS3_Impl_CoerceInternal(vm, &Scaleform_GFx_AS3_fl_geom_PointTI, &result, argv);
         value = result.value;
     }
-    if (!subject->skip) {
+    if (!vm->skip) {
         Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_3_Point(Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_3_Point_at_8 + base, argument, value);
     }
 }
@@ -5494,19 +5494,19 @@ struct Ctx {
 
 // Dispatches an optional script parameter call and writes the resulting array to the stack.
 // src: reasoned name
-void InvokeScriptArrayMethod(void* self, LocalVM* vm, Handler* handler, Stack* stack, uint32_t count, void* args) {
+void InvokeScriptArrayMethod(void* self, LocalVM* vm, Handler* handler, Stack* result, uint32_t argc, void* argv) {
     uint8_t* obj = handler->obj;
-    Ctx ctx;
-    ctx.vm = vm;
-    ctx.stack = stack;
-    ctx.val = 0;
-    if (count > 0) {
+    Ctx args;
+    args.vm = vm;
+    args.stack = result;
+    args.val = 0;
+    if (argc > 0) {
         Var v;
-        Scaleform_GFx_AS3_Impl_CoerceInternal(vm, &Scaleform_GFx_AS3_fl_geom_PointTI, &v, args);
-        ctx.val = v.val10;
+        Scaleform_GFx_AS3_Impl_CoerceInternal(vm, &Scaleform_GFx_AS3_fl_geom_PointTI, &v, argv);
+        args.val = v.val10;
     }
     if (!vm->flag) {
-        Scaleform_GFx_AS3_ThunkFunc1_Method_Point_6(obj + Scaleform_GFx_AS3_ThunkFunc1_Method_Point_6_at_8, &ctx.res.ptr, ctx.val);
+        Scaleform_GFx_AS3_ThunkFunc1_Method_Point_6(obj + Scaleform_GFx_AS3_ThunkFunc1_Method_Point_6_at_8, &args.res.ptr, args.val);
     }
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Point_6
@@ -8402,14 +8402,14 @@ struct Vector3D {
 };
 
 // Adds other's offset, or resets through the world when there is none.
-void Vector3D::Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_incrementBy(void* unused, const Vector3D* other) {
-    if (!other) {
+void Vector3D::Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_incrementBy(void* result, const Vector3D* v) {
+    if (!v) {
         World* world = owner->world;
         Scaleform_GFx_AS3_VM_ThrowTypeError(world, Scaleform_GFx_AS3_VM_Error_ctor(0x3f1, world));
     } else {
-        x = other->x + x;
-        y = other->y + y;
-        z = other->z + z;
+        x = v->x + x;
+        y = v->y + y;
+        z = v->z + z;
     }
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_incrementBy
@@ -9658,13 +9658,13 @@ extern "C" void Scaleform_GFx_AS3_VM_constructBuiltinObject(void* object, void* 
 
 // Looks the point up on the script object and leaves the result in the caller's
 // out value.  src: reasoned name
-void Rectangle::topLeftGet(void* argument)
+void Rectangle::topLeftGet(void* result)
 {
-    GFxValue values[2];
-    values[0].SetNumber(x);
-    values[1].SetNumber(y);
+    GFxValue args[2];
+    args[0].SetNumber(x);
+    args[1].SetNumber(y);
 
     void* out;
-    Scaleform_GFx_AS3_VM_constructBuiltinObject(pTraits->pVM, &out, argument, str_flash_geom_Point, 2, values);
+    Scaleform_GFx_AS3_VM_constructBuiltinObject(pTraits->pVM, &out, result, str_flash_geom_Point, 2, args);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_topLeftGet_SPtr

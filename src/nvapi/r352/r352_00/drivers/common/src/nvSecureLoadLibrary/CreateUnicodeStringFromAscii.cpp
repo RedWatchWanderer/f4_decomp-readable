@@ -4,22 +4,22 @@ __declspec(dllimport) void* __stdcall LocalAlloc(unsigned int uFlags, size_t uBy
 size_t __cdecl strlen(const char* psz);
 
 /* src: reasoned name (nvapi secure-load helpers: LocalAlloc'd wide copy of an ANSI string, null for a null input) */
-wchar_t* CreateUnicodeStringFromAscii(const char* pszString)
+wchar_t* CreateUnicodeStringFromAscii(const char* szAscii)
 {
     unsigned int i;
-    wchar_t* pszWideString = 0;
+    wchar_t* pResult = 0;
 
-    if (pszString)
+    if (szAscii)
     {
-        pszWideString = LocalAlloc(0x40, (strlen(pszString) + 1) * sizeof(wchar_t));
-        if (pszWideString)
+        pResult = LocalAlloc(0x40, (strlen(szAscii) + 1) * sizeof(wchar_t));
+        if (pResult)
         {
-            for (i = 0; i < strlen(pszString); i++)
+            for (i = 0; i < strlen(szAscii); i++)
             {
-                pszWideString[i] = pszString[i];
+                pResult[i] = szAscii[i];
             }
         }
     }
 
-    return pszWideString;
+    return pResult;
 }

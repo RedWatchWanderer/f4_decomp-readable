@@ -371,29 +371,29 @@ void hkbnpRagdollInterface::scalePhysicsData(hknpPhysicsSystemData *data, hkReal
     hkSimdFloat32 scale = hkSimdFloat32::fromFloat(scaleBy);
     hkSimdFloat32 scale2;
     scale2.m_real = _mm_mul_ps(scale.m_real, scale.m_real);
-    hkSimdFloat32 scale3;
-    scale3.setMul(scale2, scale);
-    hkSimdFloat32 invScale3, invScale5;
-    invScale3.setReciprocal(scale3);
-    hkSimdFloat32 scale5 = scale3 * scale2;
-    invScale5.setReciprocal(scale5);
-    hkVector4f shapeScale;
-    shapeScale.setAll(scale);
+    hkSimdFloat32 s_3;
+    s_3.setMul(scale2, scale);
+    hkSimdFloat32 s_3_inv, s_5_inv;
+    s_3_inv.setReciprocal(s_3);
+    hkSimdFloat32 s_5 = s_3 * scale2;
+    s_5_inv.setReciprocal(s_5);
+    hkVector4f uniformScaleBy;
+    uniformScaleBy.setAll(scale);
     {
-        hkPointerMap<const hknpShape *, hknpShape *> scaledShapes;
+        hkPointerMap<const hknpShape *, hknpShape *> localDoneShapes;
         for (int i = 0; i < data->m_bodyCinfos.getSize(); ++i) {
             hknpBodyCinfo &body = data->m_bodyCinfos[i];
             hknpShape *scaled = 0;
             if (!body.m_shape)
                 continue;
-            if (scaledShapes.hasKey(body.m_shape)) {
-                scaledShapes.get(body.m_shape, &scaled);
+            if (localDoneShapes.hasKey(body.m_shape)) {
+                localDoneShapes.get(body.m_shape, &scaled);
             } else {
                 if (body.m_shape->getType() == hknpShapeType::SCALED_CONVEX) {
                     hknpScaledConvexShape *shape =
                         static_cast<hknpScaledConvexShape *>(const_cast<hknpShape *>(body.m_shape));
                     hkVector4f newScale;
-                    newScale.setMul(shape->getScale(), shapeScale);
+                    newScale.setMul(shape->getScale(), uniformScaleBy);
                     shape->setScale(newScale);
                     shape->addReference();
                     scaled = shape;
@@ -402,18 +402,18 @@ void hkbnpRagdollInterface::scalePhysicsData(hknpPhysicsSystemData *data, hkReal
                     if (original->isConvex()) {
                         scaled =
                             new hknpScaledConvexShape(static_cast<const hknpConvexShape *>(original),
-                                                      shapeScale, hknpShape::SCALE_SURFACE);
+                                                      uniformScaleBy, hknpShape::SCALE_SURFACE);
                     } else if (original->getType() == hknpShapeType::DYNAMIC_COMPOUND) {
                         hknpDynamicCompoundShape *compound = static_cast<hknpDynamicCompoundShape *>(
                             const_cast<hknpShape *>(body.m_shape));
-                        hkArray<hknpShapeInstanceId> ids;
-                        compound->getAllInstanceIds(ids);
-                        for (int j = 0; j < ids.getSize(); ++j) {
-                            hknpShapeInstance instance = compound->getInstance(ids[j]);
+                        hkArray<hknpShapeInstanceId> instancesOut;
+                        compound->getAllInstanceIds(instancesOut);
+                        for (int j = 0; j < instancesOut.getSize(); ++j) {
+                            hknpShapeInstance shapeInstance = compound->getInstance(instancesOut[j]);
                             hkVector4f newScale;
-                            newScale.setMul(instance.getScale(), shapeScale);
-                            instance.setScale(newScale, hknpShape::SCALE_SURFACE);
-                            compound->updateInstances(&ids[j], 1, &instance);
+                            newScale.setMul(shapeInstance.getScale(), uniformScaleBy);
+                            shapeInstance.setScale(newScale, hknpShape::SCALE_SURFACE);
+                            compound->updateInstances(&instancesOut[j], 1, &shapeInstance);
                         }
                         compound->optimize();
                         compound->addReference();
@@ -422,55 +422,55 @@ void hkbnpRagdollInterface::scalePhysicsData(hknpPhysicsSystemData *data, hkReal
                         continue;
                 }
                 if (hknpShapeMassProperties *mass = scaled->getMassProperties()) {
-                    hkDiagonalizedMassProperties props;
-                    mass->m_compressedMassProperties.unpack(&props);
-                    props.m_centerOfMass.mul(scale);
-                    scaled->setMassProperties(props);
+                    hkDiagonalizedMassProperties massProperties;
+                    mass->m_compressedMassProperties.unpack(&massProperties);
+                    massProperties.m_centerOfMass.mul(scale);
+                    scaled->setMassProperties(massProperties);
                 } else {
-                    hknpShape::MassConfig config;
+                    hknpShape::MassConfig massConfig;
 
-                    hkDiagonalizedMassProperties props;
-                    scaled->buildMassProperties(config, props);
-                    scaled->setMassProperties(props);
+                    hkDiagonalizedMassProperties massProperties;
+                    scaled->buildMassProperties(massConfig, massProperties);
+                    scaled->setMassProperties(massProperties);
                 }
                 m_scaledObjects.pushBack(scaled);
-                scaledShapes.insert(body.m_shape, scaled);
+                localDoneShapes.insert(body.m_shape, scaled);
             }
             body.m_shape = scaled;
             if (!body.m_motionId.isValid()) {
-                hknpMotionCinfo motion;
-                motion.initializeAsKeyFramed(&body, 1);
-                motion.m_motionPropertiesId = hknpMotionPropertiesId::invalid();
+                hknpMotionCinfo newCinfo;
+                newCinfo.initializeAsKeyFramed(&body, 1);
+                newCinfo.m_motionPropertiesId = hknpMotionPropertiesId::invalid();
                 body.m_motionId = hknpMotionId(data->m_motionCinfos.getSize());
-                data->m_motionCinfos.expandOne() = motion;
+                data->m_motionCinfos.expandOne() = newCinfo;
             } else {
-                hknpMotionCinfo &motion = data->m_motionCinfos[body.m_motionId.value()];
-                if (motion.m_inverseMass != 0.0f) {
-                    motion.m_inverseMass *= invScale3.getReal();
-                    motion.m_inverseInertiaLocal.mul(invScale5);
+                hknpMotionCinfo &newCinfo = data->m_motionCinfos[body.m_motionId.value()];
+                if (newCinfo.m_inverseMass != 0.0f) {
+                    newCinfo.m_inverseMass *= s_3_inv.getReal();
+                    newCinfo.m_inverseInertiaLocal.mul(s_5_inv);
                 }
                 hkTransformf transform;
                 transform.setRotation(body.m_orientation);
                 transform.setTranslation(body.m_position);
-                hkVector4f center;
-                center.setTransformedInversePos(transform, motion.m_centerOfMassWorld);
-                center.mul(scale);
+                hkVector4f comLocal;
+                comLocal.setTransformedInversePos(transform, newCinfo.m_centerOfMassWorld);
+                comLocal.mul(scale);
                 transform.getTranslation().mul(scale);
-                motion.m_centerOfMassWorld.setTransformedPos(transform, center);
+                newCinfo.m_centerOfMassWorld.setTransformedPos(transform, comLocal);
             }
             body.m_position.mul(scale);
             if (body.m_localFrame) {
-                hkArray<hkLocalFrame *> frames;
-                frames.pushBack(body.m_localFrame);
-                while (frames.getSize()) {
-                    hkLocalFrame *frame = frames.back();
-                    frames.popBack();
+                hkArray<hkLocalFrame *> lfStack;
+                lfStack.pushBack(body.m_localFrame);
+                while (lfStack.getSize()) {
+                    hkLocalFrame *frame = lfStack.back();
+                    lfStack.popBack();
                     hkTransformf transform;
                     frame->getTransform(transform);
                     transform.getTranslation().mul(scale);
                     frame->setTransform(transform);
                     for (int child = 0; child < frame->getNumChildFrames(); ++child)
-                        frames.pushBack(frame->getChildFrame(child));
+                        lfStack.pushBack(frame->getChildFrame(child));
                 }
             }
         }

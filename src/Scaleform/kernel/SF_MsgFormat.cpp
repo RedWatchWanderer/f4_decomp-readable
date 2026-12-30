@@ -855,11 +855,11 @@ struct Object2
 };
 
 
-Object2* Scaleform_HashNode_ctor_int(Object2* apArg1, Object* apArg2)
+Object2* Scaleform_HashNode_ctor_int(Object2* apArg1, Object* src)
 {
-    apArg1->m0 = apArg2->m0;
-    apArg1->m8 = apArg2->m8;
-    apArg1->m10 = apArg2->m10;
+    apArg1->m0 = src->m0;
+    apArg1->m8 = src->m8;
+    apArg1->m10 = src->m10;
     return apArg1;
 }
 }   // namespace ns_Scaleform_HashNode_ctor_int
@@ -897,11 +897,11 @@ struct StringDataPtr
 };
 
 
-Object3* Scaleform_HashNode_ctor_int_StringDataPtr_FixedSizeHash_NodeRef(Object3* apArg1, Object* apArg2)
+Object3* Scaleform_HashNode_ctor_int_StringDataPtr_FixedSizeHash_NodeRef(Object3* apArg1, Object* src)
 {
-    apArg1->m0 = apArg2->m0->m0;
-    StringDataPtr* value3 = apArg2->m8;
-    apArg1->m8 = apArg2->m8->m0;
+    apArg1->m0 = src->m0->m0;
+    StringDataPtr* value3 = src->m8;
+    apArg1->m8 = src->m8->m0;
     apArg1->m10 = value3->m8;
     return apArg1;
 }
@@ -986,12 +986,12 @@ struct StringDataPtr
 };
 
 
-Object* Scaleform_HashsetCachedNodeEntry_ctor_int_StringDataPtr_NodeRef(Object* apArg1, Object2* apArg2, void* apArg3)
+Object* Scaleform_HashsetCachedNodeEntry_ctor_int_StringDataPtr_NodeRef(Object* apArg1, Object2* keyRef, void* next)
 {
-    apArg1->m0 = apArg3;
-    apArg1->m10 = apArg2->m0->m0;
-    StringDataPtr* value3 = apArg2->m8;
-    apArg1->m18 = apArg2->m8->m0;
+    apArg1->m0 = next;
+    apArg1->m10 = keyRef->m0->m0;
+    StringDataPtr* value3 = keyRef->m8;
+    apArg1->m18 = keyRef->m8->m0;
     apArg1->m20 = value3->m8;
     return apArg1;
 }
@@ -1023,13 +1023,13 @@ struct Object2
 };
 
 
-Object2* Scaleform_HashsetCachedNodeEntry_ctor_int_StringDataPtr_FixedSizeHash(Object2* apArg1, Object* apArg2)
+Object2* Scaleform_HashsetCachedNodeEntry_ctor_int_StringDataPtr_FixedSizeHash(Object2* apArg1, Object* e)
 {
-    apArg1->m0 = apArg2->m0;
-    apArg1->m8 = apArg2->m8;
-    apArg1->m10 = apArg2->m10;
-    apArg1->m18 = apArg2->m18;
-    apArg1->m20 = apArg2->m20;
+    apArg1->m0 = e->m0;
+    apArg1->m8 = e->m8;
+    apArg1->m10 = e->m10;
+    apArg1->m18 = e->m18;
+    apArg1->m20 = e->m20;
     return apArg1;
 }
 }   // namespace ns_Scaleform_HashsetCachedNodeEntry_ctor_HashNode_int_StringDataPtr_FixedSizeHash
@@ -1091,11 +1091,11 @@ struct Args
 };
 
 
-Args* Scaleform_FormatterFactory_Args_ctor(Args* apArg1, void* apArg2, void* apArg3, void* apArg4)
+Args* Scaleform_FormatterFactory_Args_ctor(Args* apArg1, void* f, void* n, void* v)
 {
-    apArg1->m0 = apArg2;
-    apArg1->m8 = apArg3;
-    apArg1->m10 = apArg4;
+    apArg1->m0 = f;
+    apArg1->m8 = n;
+    apArg1->m10 = v;
     return apArg1;
 }
 }   // namespace ns_Scaleform_FormatterFactory_Args_ctor
@@ -1233,7 +1233,7 @@ extern unsigned char Scaleform_Formatter_vftable[];
 extern unsigned char Scaleform_DoubleFormatter_vftable_Formatter[];
 extern unsigned char Scaleform_DoubleFormatter_vftable_String[];
 
-DoubleFormatter* Scaleform_DoubleFormatter_ctor(DoubleFormatter* apArg1, double apArg2)
+DoubleFormatter* Scaleform_DoubleFormatter_ctor(DoubleFormatter* apArg1, double v)
 {
     apArg1->m0 = Scaleform_Formatter_vftable;
     apArg1->pParentFmt = 0;
@@ -1247,7 +1247,7 @@ DoubleFormatter* Scaleform_DoubleFormatter_ctor(DoubleFormatter* apArg1, double 
     apArg1->m26 = (value & 0xf1) | 1;
     (&apArg1->Type)[0] = 0;
     (&apArg1->Len)[0] = 0;
-    (&apArg1->Value)[0] = apArg2;
+    (&apArg1->Value)[0] = v;
     apArg1->m0 = Scaleform_DoubleFormatter_vftable_Formatter;
     apArg1->m18 = Scaleform_DoubleFormatter_vftable_String;
     apArg1->ValueStr = &apArg1->m1a3;
@@ -1290,9 +1290,9 @@ struct Formatter
 
 extern unsigned char Scaleform_Formatter_vftable[];
 
-Formatter* Scaleform_Formatter_ctor_MsgFormat(Formatter* apArg1, void* apArg2)
+Formatter* Scaleform_Formatter_ctor_MsgFormat(Formatter* apArg1, void* f)
 {
-    apArg1->m8 = apArg2;
+    apArg1->m8 = f;
     apArg1->m10 = 0;
     apArg1->m0 = Scaleform_Formatter_vftable;
     return apArg1;
@@ -1649,9 +1649,9 @@ extern unsigned char Scaleform_Formatter_vftable[];
 extern unsigned char Scaleform_LongFormatter_vftable_Formatter[];
 extern unsigned char Scaleform_LongFormatter_vftable_String[];
 
-LongFormatter* Scaleform_LongFormatter_ctor_MsgFormat_ulong(LongFormatter* apArg1, void* apArg2, unsigned long apArg3)
+LongFormatter* Scaleform_LongFormatter_ctor_MsgFormat_ulong(LongFormatter* apArg1, void* f, unsigned long v)
 {
-    apArg1->m8 = apArg2;
+    apArg1->m8 = f;
     apArg1->m10 = 0;
     apArg1->m0 = Scaleform_Formatter_vftable;
     int value = (&apArg1->m26)[0];
@@ -1667,7 +1667,7 @@ LongFormatter* Scaleform_LongFormatter_ctor_MsgFormat_ulong(LongFormatter* apArg
     apArg1->m34 &= -4;
     apArg1->m0 = Scaleform_LongFormatter_vftable_Formatter;
     apArg1->m18 = Scaleform_LongFormatter_vftable_String;
-    apArg1->m38 = (void*)(unsigned __int64)(unsigned int)apArg3;
+    apArg1->m38 = (void*)(unsigned __int64)(unsigned int)v;
     apArg1->m28 = &apArg1->m5c;
     Object2* sub = (Object2*)&apArg1->m5c;
     sub->m0 = 0;
@@ -1710,9 +1710,9 @@ extern unsigned char Scaleform_Formatter_vftable[];
 extern unsigned char Scaleform_LongFormatter_vftable_Formatter[];
 extern unsigned char Scaleform_LongFormatter_vftable_String[];
 
-LongFormatter* Scaleform_LongFormatter_ctor_MsgFormat_int64(LongFormatter* apArg1, void* apArg2, void* apArg3)
+LongFormatter* Scaleform_LongFormatter_ctor_MsgFormat_int64(LongFormatter* apArg1, void* f, void* v)
 {
-    apArg1->m8 = apArg2;
+    apArg1->m8 = f;
     apArg1->m10 = 0;
     apArg1->m0 = Scaleform_Formatter_vftable;
     int value = (&apArg1->m26)[0];
@@ -1726,7 +1726,7 @@ LongFormatter* Scaleform_LongFormatter_ctor_MsgFormat_int64(LongFormatter* apArg
     apArg1->m30 &= -0x16;
     apArg1->m30 |= 0xa;
     apArg1->m34 |= 3;
-    apArg1->m38 = apArg3;
+    apArg1->m38 = v;
     apArg1->m0 = Scaleform_LongFormatter_vftable_Formatter;
     apArg1->m18 = Scaleform_LongFormatter_vftable_String;
     apArg1->m28 = &apArg1->m5c;
@@ -1771,9 +1771,9 @@ extern unsigned char Scaleform_Formatter_vftable[];
 extern unsigned char Scaleform_LongFormatter_vftable_Formatter[];
 extern unsigned char Scaleform_LongFormatter_vftable_String[];
 
-LongFormatter* Scaleform_LongFormatter_ctor_MsgFormat_uint64(LongFormatter* apArg1, void* apArg2, void* apArg3)
+LongFormatter* Scaleform_LongFormatter_ctor_MsgFormat_uint64(LongFormatter* apArg1, void* f, void* v)
 {
-    apArg1->m8 = apArg2;
+    apArg1->m8 = f;
     apArg1->m10 = 0;
     apArg1->m0 = Scaleform_Formatter_vftable;
     int value = (&apArg1->m26)[0];
@@ -1789,7 +1789,7 @@ LongFormatter* Scaleform_LongFormatter_ctor_MsgFormat_uint64(LongFormatter* apAr
     apArg1->m30 |= 0xa;
     apArg1->m34 |= 2;
     apArg1->m0 = Scaleform_LongFormatter_vftable_Formatter;
-    apArg1->m38 = apArg3;
+    apArg1->m38 = v;
     apArg1->m18 = Scaleform_LongFormatter_vftable_String;
     apArg1->m28 = &apArg1->m5c;
     Object2* sub = (Object2*)&apArg1->m5c;
@@ -1833,7 +1833,7 @@ extern unsigned char Scaleform_Formatter_vftable[];
 extern unsigned char Scaleform_LongFormatter_vftable_Formatter[];
 extern unsigned char Scaleform_LongFormatter_vftable_String[];
 
-LongFormatter* Scaleform_LongFormatter_ctor_int(LongFormatter* apArg1, int apArg2)
+LongFormatter* Scaleform_LongFormatter_ctor_int(LongFormatter* apArg1, int v)
 {
     apArg1->m0 = Scaleform_Formatter_vftable;
     apArg1->pParentFmt = 0;
@@ -1851,7 +1851,7 @@ LongFormatter* Scaleform_LongFormatter_ctor_int(LongFormatter* apArg1, int apArg
     apArg1->m0 = Scaleform_LongFormatter_vftable_Formatter;
     apArg1->m18 = Scaleform_LongFormatter_vftable_String;
     (&apArg1->m34)[0] = (apArg1->m34 & 0xfd) | 1;
-    apArg1->Value = (__int64)apArg2;
+    apArg1->Value = (__int64)v;
     apArg1->ValueStr = &apArg1->m5c;
     Object2* sub = (Object2*)&apArg1->m5c;
     sub->m0 = 0;
@@ -2273,7 +2273,7 @@ extern unsigned char Scaleform_Formatter_vftable[];
 extern unsigned char Scaleform_LongFormatter_vftable_Formatter[];
 extern unsigned char Scaleform_LongFormatter_vftable_String[];
 
-LongFormatter* Scaleform_LongFormatter_ctor_uint64(LongFormatter* apArg1, void* apArg2)
+LongFormatter* Scaleform_LongFormatter_ctor_uint64(LongFormatter* apArg1, void* v)
 {
     apArg1->m0 = Scaleform_Formatter_vftable;
     (&apArg1->m8)[0] = 0;
@@ -2291,7 +2291,7 @@ LongFormatter* Scaleform_LongFormatter_ctor_uint64(LongFormatter* apArg1, void* 
     apArg1->m30 |= 0xa;
     apArg1->m34 |= 2;
     (&apArg1->m0)[0] = Scaleform_LongFormatter_vftable_Formatter;
-    (&apArg1->m38)[0] = apArg2;
+    (&apArg1->m38)[0] = v;
     apArg1->m18 = Scaleform_LongFormatter_vftable_String;
     (&apArg1->m28)[0] = &apArg1->m5c;
     Object2* sub = (Object2*)&apArg1->m5c;
@@ -2571,10 +2571,10 @@ struct Object
 };
 
 
-Object* Scaleform_HashNode_NodeRef_ctor_int(Object* apArg1, void* apArg2, void* apArg3)
+Object* Scaleform_HashNode_NodeRef_ctor_int(Object* apArg1, void* f, void* s)
 {
-    apArg1->m0 = apArg2;
-    apArg1->m8 = apArg3;
+    apArg1->m0 = f;
+    apArg1->m8 = s;
     return apArg1;
 }
 }   // namespace ns_Scaleform_HashNode_NodeRef_ctor_int
@@ -2657,21 +2657,21 @@ struct ResourceFormatter {
     uint64_t unk40;
 };
 
-ResourceFormatter* Scaleform_ResourceFormatter_ctor(ResourceFormatter* result, MsgFormat* owner, ValueType* source)
+ResourceFormatter* Scaleform_ResourceFormatter_ctor(ResourceFormatter* result, MsgFormat* f, ValueType* v)
 {
-    result->unk08 = owner;
+    result->unk08 = f;
     result->unk10 = 0;
     result->vtable = &Scaleform_ResourceFormatter_vftable;
-    result->unk18 = source->unk00;
-    result->unk20 = source->unk08;
-    result->unk28 = source->unk10;
+    result->unk18 = v->unk00;
+    result->unk20 = v->unk08;
+    result->unk28 = v->unk10;
     result->value = 0;
     result->unk38 = 0;
     result->unk40 = 0;
-    result->value = (void*)source->unk10;
+    result->value = (void*)v->unk10;
     if (result->value == 0)
     {
-        LocaleProvider* provider = owner->provider;
+        LocaleProvider* provider = f->provider;
         if (provider != 0)
             result->value = provider->unk18();
     }
@@ -2715,13 +2715,13 @@ struct Object2
 
 extern void* Scaleform_StrFormatter_vftable;
 
-StrFormatter* Scaleform_StrFormatter_ctor_MsgFormat_StringDataPtr(StrFormatter* apArg1, Object2* apArg2, Object2* apArg3)
+StrFormatter* Scaleform_StrFormatter_ctor_MsgFormat_StringDataPtr(StrFormatter* apArg1, Object2* f, Object2* v)
 {
-    apArg1->m8 = apArg2;
+    apArg1->m8 = f;
     apArg1->m10 = 0;
     ((void**)apArg1)[0] = &Scaleform_StrFormatter_vftable;
-    apArg1->m18 = apArg3->m0;
-    apArg1->m20 = apArg3->m8;
+    apArg1->m18 = v->m0;
+    apArg1->m20 = v->m8;
     return apArg1;
 }
 }   // namespace ns_Scaleform_StrFormatter_ctor_MsgFormat_StringDataPtr
@@ -2740,16 +2740,16 @@ struct StrFormatter
     uint64_t length;
 };
 
-StrFormatter* Scaleform_StrFormatter_ctor_MsgFormat_char(StrFormatter* self, void* arg, const char* text)
+StrFormatter* Scaleform_StrFormatter_ctor_MsgFormat_char(StrFormatter* self, void* f, const char* v)
 {
     self->vtable = &Scaleform_StrFormatter_vftable;
-    self->unk08 = arg;
+    self->unk08 = f;
     self->unk10 = 0;
-    (&self->text)[0] = text;
+    (&self->text)[0] = v;
 
-    if (text != 0)
+    if (v != 0)
     {
-        self->length = strlen(text);
+        self->length = strlen(v);
     }
     else
     {
@@ -2797,13 +2797,13 @@ struct StrFormatter
 
 extern uint64_t Scaleform_StrFormatter_vftable;
 
-StrFormatter* Scaleform_StrFormatter_ctor_StringDataPtr(StrFormatter* apArg1, const StringDataPtr& apArg2)
+StrFormatter* Scaleform_StrFormatter_ctor_StringDataPtr(StrFormatter* apArg1, const StringDataPtr& v)
 {
     apArg1->m8 = 0;
     apArg1->m10 = 0;
     ((void**)apArg1)[0] = &Scaleform_StrFormatter_vftable;
-    apArg1->m18 = apArg2.ptr;
-    apArg1->m20 = apArg2.ptr2;
+    apArg1->m18 = v.ptr;
+    apArg1->m20 = v.ptr2;
     return apArg1;
 }
 }   // namespace ns_Scaleform_StrFormatter_ctor_StringDataPtr
@@ -2850,12 +2850,12 @@ struct SwitchFormatter
     uint64_t slots[5];
 };
 
-SwitchFormatter* Scaleform_SwitchFormatter_ctor(SwitchFormatter* object, void* owner, uint32_t* source)
+SwitchFormatter* Scaleform_SwitchFormatter_ctor(SwitchFormatter* object, void* f, uint32_t* v)
 {
-    object->pParentFmt = owner;
+    object->pParentFmt = f;
     object->IsConverted = 0;
     object->vtable = &Scaleform_SwitchFormatter_vftable;
-    object->Value = *source;
+    object->Value = *v;
     for (uint32_t i = 0; i < 5; ++i)
         object->slots[i] = 0;
     return object;
@@ -2998,11 +2998,11 @@ struct ValueType
 };
 
 
-ValueType* Scaleform_ResourceFormatter_ValueType_ctor_ResouceProvider(ValueType* apArg1, void* apArg2, void* apArg3)
+ValueType* Scaleform_ResourceFormatter_ValueType_ctor_ResouceProvider(ValueType* apArg1, void* rc, void* provider)
 {
     apArg1->m8 = 1;
-    apArg1->m10 = apArg3;
-    apArg1->m0 = apArg2;
+    apArg1->m10 = provider;
+    apArg1->m0 = rc;
     return apArg1;
 }
 }   // namespace ns_Scaleform_ResourceFormatter_ValueType_ctor_char_ResouceProvider
@@ -3020,11 +3020,11 @@ struct ValueType
 };
 
 
-ValueType* Scaleform_ResourceFormatter_ValueType_ctor_uint64(ValueType* apArg1, void* apArg2)
+ValueType* Scaleform_ResourceFormatter_ValueType_ctor_uint64(ValueType* apArg1, void* rc)
 {
     apArg1->m8 = 0;
     apArg1->m10 = 0;
-    apArg1->m0 = apArg2;
+    apArg1->m0 = rc;
     return apArg1;
 }
 }   // namespace ns_Scaleform_ResourceFormatter_ValueType_ctor_uint64
@@ -3106,11 +3106,11 @@ struct fmt_value
 };
 
 
-fmt_record* Scaleform_MsgFormat_fmt_record_ctor(fmt_record* apArg1, int apArg2, fmt_value* apArg3)
+fmt_record* Scaleform_MsgFormat_fmt_record_ctor(fmt_record* apArg1, int type, fmt_value* value)
 {
-    apArg1->m0 = apArg2;
-    apArg1->m8 = apArg3->m0;
-    apArg1->m10 = apArg3->m8;
+    apArg1->m0 = type;
+    apArg1->m8 = value->m0;
+    apArg1->m10 = value->m8;
     return apArg1;
 }
 }   // namespace ns_Scaleform_MsgFormat_fmt_record_ctor
@@ -3902,10 +3902,10 @@ public:
 
 void MsgFormat::AddFormatterRecord(Formatter* f, bool allocated)
 {
-    RecValue rv;
-    rv.Formatter.Formatter = f;
-    rv.Formatter.Allocated = allocated;
-    Data.PushBack(fmt_record(eFmtType, rv));
+    RecValue value;
+    value.Formatter.Formatter = f;
+    value.Formatter.Allocated = allocated;
+    Data.PushBack(fmt_record(eFmtType, value));
 }
 
 }
@@ -4228,7 +4228,7 @@ struct DoubleFormatter {
 };
 char* Scaleform_AppendCharLeft(char*,char*,uint32_t);
 
-void DoubleFormatter::AppendSignCharLeft(bool plus, bool minus)
+void DoubleFormatter::AppendSignCharLeft(bool negative, bool show_sign)
 {
     Source* source = pParentFmt;
     if (source != 0)
@@ -4237,12 +4237,12 @@ void DoubleFormatter::AppendSignCharLeft(bool plus, bool minus)
         if (inner != 0)
         {
             uint8_t* info = (uint8_t*)inner->unk10();
-            if (plus)
+            if (negative)
             {
                 ValueStr = Scaleform_AppendCharLeft((char*)&unk48, ValueStr, *(uint32_t*)(info + 0x24));
                 return;
             }
-            if (minus)
+            if (show_sign)
             {
                 ValueStr = Scaleform_AppendCharLeft((char*)&unk48, ValueStr, *(uint32_t*)(info + 0x20));
                 return;
@@ -4251,13 +4251,13 @@ void DoubleFormatter::AppendSignCharLeft(bool plus, bool minus)
         }
     }
 
-    if (plus)
+    if (negative)
     {
         char* cursor = --ValueStr;
         *cursor = '-';
         return;
     }
-    if (minus)
+    if (show_sign)
     {
         char* cursor = --ValueStr;
         *cursor = '+';
@@ -4304,7 +4304,7 @@ struct LongFormatter {
 };
 char* Scaleform_AppendCharLeft(char*, char*, uint32_t);
 
-void LongFormatter::AppendSignCharLeft(bool forceSign)
+void LongFormatter::AppendSignCharLeft(bool negative)
 {
     Inner* inner = this->inner;
     if (inner != 0)
@@ -4313,7 +4313,7 @@ void LongFormatter::AppendSignCharLeft(bool forceSign)
         if (source != 0)
         {
             Value* value = (Value*)source->unk10();
-            if (forceSign)
+            if (negative)
             {
                 cursor = Scaleform_AppendCharLeft(reinterpret_cast<char*>(&buffer), cursor, value->unk24);
                 return;
@@ -4327,7 +4327,7 @@ void LongFormatter::AppendSignCharLeft(bool forceSign)
         }
     }
 
-    if (forceSign)
+    if (negative)
     {
         --cursor;
         *cursor = '-';
@@ -4477,19 +4477,19 @@ struct Container
 
 void Scaleform_HashSetBase_setRawCapacity_StringDataPtr(Container* object, void* context, uint64_t size);
 
-void Scaleform_HashSetBase_CheckExpand_StringDataPtr(Container* object, void* context)
+void Scaleform_HashSetBase_CheckExpand_StringDataPtr(Container* object, void* pmemAddr)
 {
     Data* data = object->data;
     if (data == NULL)
     {
-        Scaleform_HashSetBase_setRawCapacity_StringDataPtr(object, context, 8);
+        Scaleform_HashSetBase_setRawCapacity_StringDataPtr(object, pmemAddr, 8);
         return;
     }
     uint64_t capacity = data->capacity;
     uint64_t count = data->count;
     if (count * 5 <= capacity * 4 + 4)
         return;
-    Scaleform_HashSetBase_setRawCapacity_StringDataPtr(object, context, capacity * 2 + 2);
+    Scaleform_HashSetBase_setRawCapacity_StringDataPtr(object, pmemAddr, capacity * 2 + 2);
 }
 }   // namespace ns_Scaleform_HashSetBase_CheckExpand_StringDataPtr
 
@@ -5399,7 +5399,7 @@ struct StringDataPtr {
 };
 int64_t Scaleform_HashSetBase_findIndexAlt_StringDataPtr(Container*);
 
-bool Scaleform_Hash_Get_int(Table* table, void* unused, StringDataPtr* out)
+bool Scaleform_Hash_Get_int(Table* table, void* key, StringDataPtr* pvalue)
 {
     int64_t index = Scaleform_HashSetBase_findIndexAlt_StringDataPtr((Container*)table);
     if (index >= 0)
@@ -5407,9 +5407,9 @@ bool Scaleform_Hash_Get_int(Table* table, void* unused, StringDataPtr* out)
         Object* entry = (Object*)((unsigned char*)table->entries + (index * 5 + 4) * 8);
         if (entry != 0)
         {
-            if (out != 0) {
-                out->first = entry->unk08;
-                out->second = entry->unk10;
+            if (pvalue != 0) {
+                pvalue->first = entry->unk08;
+                pvalue->second = entry->unk10;
             }
             return true;
         }
@@ -6413,8 +6413,8 @@ namespace Scaleform
                             const Formatter* const formatter = value.Formatter.Formatter;
                             if (formatter)
                             {
-                                StringDataPtr text = formatter->GetResult();
-                                buffer.AppendString(text.ToCStr(), text.GetSize());
+                                StringDataPtr r = formatter->GetResult();
+                                buffer.AppendString(r.ToCStr(), r.GetSize());
                             }
                         }
                         break;
@@ -6427,12 +6427,12 @@ namespace Scaleform
         case Sink::tDataPtr:
             {
                 const Sink::StrDataType& target = Result.SinkData.DataPtr;
-                char* text = const_cast<char*>(target.pStr);
-                InitString(text, target.Size);
+                char* r = const_cast<char*>(target.pStr);
+                InitString(r, target.Size);
 
                 // the text always ends with a zero
                 const unsigned __int64 size = Alg::Min(target.Size - 1, GetStrSize());
-                text[size] = '\0';
+                r[size] = '\0';
             }
             break;
         }
@@ -6557,8 +6557,8 @@ bool MsgFormat::NextFormatter() {
     for (size_t i = UnboundFmtrInd; i < size; ++i) {
         const StackData& d = Data[i];
         if (d.Type == 1) {
-            ParamInfo p = d.Value;
-            if (p.ArgNum == FirstArgNum) {
+            ParamInfo sp = d.Value;
+            if (sp.ArgNum == FirstArgNum) {
                 if (bFirstFmtr) {
                     ++UnboundFmtrInd;
                 }
@@ -7401,17 +7401,17 @@ struct Container {
 
 void Scaleform_ArrayData_PushBack_MsgFormat(void* overflow, const fmt_record* item);
 
-void Scaleform_MsgFormat_StackArray_PushBack(Container* container, const fmt_record* item)
+void Scaleform_MsgFormat_StackArray_PushBack(Container* container, const fmt_record* val)
 {
     uint64_t index = container->count;
     if (index < 16) {
         fmt_record* slot = &container->items[index];
-        slot->unk00 = item->unk00;
-        slot->unk08 = item->unk08;
-        slot->unk10 = item->unk10;
+        slot->unk00 = val->unk00;
+        slot->unk08 = val->unk08;
+        slot->unk10 = val->unk10;
         container->count++;
     } else {
-        Scaleform_ArrayData_PushBack_MsgFormat(&container->unk08, item);
+        Scaleform_ArrayData_PushBack_MsgFormat(&container->unk08, val);
         container->count++;
     }
 }
@@ -7620,9 +7620,9 @@ struct Object
 };
 
 
-int Scaleform_FmtResource_Reflect(void* apArg1, Object* apArg2)
+int Scaleform_FmtResource_Reflect(void* apArg1, Object* attrs)
 {
-    apArg2->m0 = 0;
+    attrs->m0 = 0;
     return 0;
 }
 }   // namespace ns_Scaleform_FmtResource_Reflect
@@ -8044,10 +8044,10 @@ struct NumericBase
     void SetPrefixChar(char value);
 };
 
-void NumericBase::SetPrefixChar(char value)
+void NumericBase::SetPrefixChar(char prefix)
 {
     flags &= 0x80;
-    flags |= value & 0x7f;
+    flags |= prefix & 0x7f;
 }
 }   // namespace ns_Scaleform_NumericBase_SetPrefixChar
 
@@ -8065,10 +8065,10 @@ struct DoubleFormatter
     DoubleFormatter* SetSeparatorChar(uint8_t value);
 };
 
-DoubleFormatter* DoubleFormatter::SetSeparatorChar(uint8_t value)
+DoubleFormatter* DoubleFormatter::SetSeparatorChar(uint8_t sep)
 {
     flags &= 0x80;
-    flags |= value & 0x7f;
+    flags |= sep & 0x7f;
     return this;
 }
 }   // namespace ns_Scaleform_DoubleFormatter_SetSeparatorChar
@@ -8082,10 +8082,10 @@ struct LongFormatter
     LongFormatter* SetSeparatorChar(uint8_t value);
 };
 
-LongFormatter* LongFormatter::SetSeparatorChar(uint8_t value)
+LongFormatter* LongFormatter::SetSeparatorChar(uint8_t sep)
 {
     flags &= 0x80;
-    flags |= value & 0x7f;
+    flags |= sep & 0x7f;
     return this;
 }
 }   // namespace ns_Scaleform_LongFormatter_SetSeparatorChar
@@ -8103,10 +8103,10 @@ struct NumericBase
     void SetSeparatorChar(char value);
 };
 
-void NumericBase::SetSeparatorChar(char value)
+void NumericBase::SetSeparatorChar(char sep)
 {
     flags &= 0x80;
-    flags |= value & 0x7f;
+    flags |= sep & 0x7f;
 }
 }   // namespace ns_Scaleform_NumericBase_SetSeparatorChar
 
@@ -8124,10 +8124,10 @@ struct NumericBase
     void SetSharpSign(bool value);
 };
 
-void NumericBase::SetSharpSign(bool value)
+void NumericBase::SetSharpSign(bool flag)
 {
     flags06 &= 0xf7;
-    flags06 |= (uint8_t)((value & 1) << 3);
+    flags06 |= (uint8_t)((flag & 1) << 3);
 }
 }   // namespace ns_Scaleform_NumericBase_SetSharpSign
 
@@ -8144,10 +8144,10 @@ struct NumericBase
     void SetShowSign(bool value);
 };
 
-void NumericBase::SetShowSign(bool value)
+void NumericBase::SetShowSign(bool flag)
 {
     flags &= 0x7f;
-    flags |= (uint8_t)(value << 7);
+    flags |= (uint8_t)(flag << 7);
 }
 }   // namespace ns_Scaleform_NumericBase_SetShowSign
 

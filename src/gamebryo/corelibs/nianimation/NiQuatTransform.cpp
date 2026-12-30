@@ -315,31 +315,31 @@ struct NiQuatTransform {
   NiQuatTransform HierApply(const NiQuatTransform &) const;
 };
 NiQuatTransform
-NiQuatTransform::HierApply(const NiQuatTransform &other) const {
+NiQuatTransform::HierApply(const NiQuatTransform &kTransform) const {
   NiQuatTransform result;
   float factor = 1.0f;
-  if (scale != -FLT_MAX && other.scale != -FLT_MAX) {
-    factor = scale * other.scale;
+  if (scale != -FLT_MAX && kTransform.scale != -FLT_MAX) {
+    factor = scale * kTransform.scale;
     result.scale = factor;
   } else
     result.scale = -FLT_MAX;
 
-  NiMatrix3 matrix = NiMatrix3_IDENTITY;
-  if (rotation.x != -FLT_MAX && other.rotation.x != -FLT_MAX) {
+  NiMatrix3 kRotate = NiMatrix3_IDENTITY;
+  if (rotation.x != -FLT_MAX && kTransform.rotation.x != -FLT_MAX) {
     NiQuaternion product = rotation;
-    NiQuaternion q = product.NiQuaternion_operator_mul_assign(other.rotation);
+    NiQuaternion q = product.NiQuaternion_operator_mul_assign(kTransform.rotation);
     float inverse = 1.0f / sqrtf(q.x * q.x + q.w * q.w + q.y * q.y + q.z * q.z);
     result.rotation.w = q.w * inverse;
     result.rotation.x = q.x * inverse;
     result.rotation.y = q.y * inverse;
     result.rotation.z = q.z * inverse;
-    rotation.ToRotation(matrix);
+    rotation.ToRotation(kRotate);
   } else
     result.rotation.x = -FLT_MAX;
 
-  if (translation.x != -FLT_MAX && other.translation.x != -FLT_MAX) {
+  if (translation.x != -FLT_MAX && kTransform.translation.x != -FLT_MAX) {
     __m128 rotated;
-    matrix.rotate(other.translation, rotated);
+    kRotate.rotate(kTransform.translation, rotated);
     __m128 scaled =
         _mm_mul_ps(_mm_load_ps(rotated.m128_f32), _mm_set1_ps(factor));
     NiPoint3 translated = {translation.x + scaled.m128_f32[0],

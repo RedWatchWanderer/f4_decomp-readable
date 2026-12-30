@@ -167,20 +167,20 @@ void BSFaceGenManager::BSFaceGenManager_UpdatePendingCustomizationTextures()
     _mm_mfence();
     switch (state) {
     case 0: {
-        ManagerRef ref = { this };
+        ManagerRef popItem = { this };
         if (next.actor && next.unk08) {
             BSFaceGenManager_PendingCustomizationData_operator_assign(&current, &next);
             PendingCustomizationData empty;
             BSFaceGenManager_PendingCustomizationData_operator_assign(&next, &empty);
             BSFaceGenManager_PendingCustomizationData_dtor(&empty);
-        } else if (!BSFaceGenManager_lambda_dbaf74d6_operator_call(&ref, &current)) {
+        } else if (!BSFaceGenManager_lambda_dbaf74d6_operator_call(&popItem, &current)) {
             goto list;
         }
         if (current.actor && current.unk08) {
             if (current.merged) {
                 uint32_t extra = PendingCustomizationOverflowA_Size;
                 for (uint32_t n = BSTCommonStaticMessageQueue_QCount(unk0080) + extra; n; --n) {
-                    if (!BSFaceGenManager_lambda_dbaf74d6_operator_call(&ref, &next))
+                    if (!BSFaceGenManager_lambda_dbaf74d6_operator_call(&popItem, &next))
                         break;
                     if (next.actor != current.actor)
                         break;
@@ -191,17 +191,17 @@ void BSFaceGenManager::BSFaceGenManager_UpdatePendingCustomizationTextures()
                     current.merged = true;
                 }
             }
-            TintArray tints;
-            InitTints(&tints);
+            TintArray tintingArray;
+            InitTints(&tintingArray);
             Actor* actor = current.actor;
-            GatherTints(&tints, actor);
+            GatherTints(&tintingArray, actor);
             if (current.merged) {
-                BSFaceGenUtils_GenerateFaceCustomizationForNPC(current.actor, &tints, 0, 0);
+                BSFaceGenUtils_GenerateFaceCustomizationForNPC(current.actor, &tintingArray, 0, 0);
                 BSFaceGenManager_OnFinishUpdateCustomization(this, &current);
                 PendingCustomizationData empty;
                 BSFaceGenManager_PendingCustomizationData_operator_assign(&current, &empty);
                 BSFaceGenManager_PendingCustomizationData_dtor(&empty);
-            } else if (BSFaceGenUtils_StartFaceCustomizationGenerationForNPC(current.actor, &tints, current.builder, target, 0, false)) {
+            } else if (BSFaceGenUtils_StartFaceCustomizationGenerationForNPC(current.actor, &tintingArray, current.builder, target, 0, false)) {
                 state = 1;
                 isPlayer = current.actor == Actor_GetNPC(pPlayer_2);
             } else {
@@ -211,18 +211,18 @@ void BSFaceGenManager::BSFaceGenManager_UpdatePendingCustomizationTextures()
                 BSFaceGenManager_PendingCustomizationData_dtor(&empty);
             }
             {
-                TintIterator it(tints.size == 0 ? 0 : (TintEntry**)tints.data);
-                TintIterator end(tints.size == 0 ? 0 : (TintEntry**)tints.data + tints.size);
+                TintIterator it(tintingArray.size == 0 ? 0 : (TintEntry**)tintingArray.data);
+                TintIterator end(tintingArray.size == 0 ? 0 : (TintEntry**)tintingArray.data + tintingArray.size);
                 auto destroy = [&]() {
                     if (*it)
                         delete *it;
                 };
                 for (; it != end; ++it)
                     destroy();
-                ClearTints(&tints);
-                ClearTints(&tints);
-                BSTArrayBase_dtor(&tints);
-                BSTArrayHeapAllocator_dtor(&tints);
+                ClearTints(&tintingArray);
+                ClearTints(&tintingArray);
+                BSTArrayBase_dtor(&tintingArray);
+                BSTArrayHeapAllocator_dtor(&tintingArray);
             }
             break;
         }
@@ -231,24 +231,24 @@ void BSFaceGenManager::BSFaceGenManager_UpdatePendingCustomizationTextures()
             uiCurrentPresetPreloading = BSFaceGenManager_GetNextPreloadingIndex(this, uiCurrentPresetPreloading);
             if (uiCurrentPresetPreloading != -1) {
                 Actor* actor = CachedNPCsA_pBuffer[(uint32_t)uiCurrentPresetPreloading];
-                TintArray tints;
-                InitTints(&tints);
-                GatherTints(&tints, actor);
-                BSFaceGenUtils_StartFaceCustomizationGenerationForNPC(actor, &tints, listBuilder, target, 0, true);
+                TintArray tintingArray;
+                InitTints(&tintingArray);
+                GatherTints(&tintingArray, actor);
+                BSFaceGenUtils_StartFaceCustomizationGenerationForNPC(actor, &tintingArray, listBuilder, target, 0, true);
                 state = 3;
                 {
-                TintIterator it(tints.size == 0 ? 0 : (TintEntry**)tints.data);
-                TintIterator end(tints.size == 0 ? 0 : (TintEntry**)tints.data + tints.size);
+                TintIterator it(tintingArray.size == 0 ? 0 : (TintEntry**)tintingArray.data);
+                TintIterator end(tintingArray.size == 0 ? 0 : (TintEntry**)tintingArray.data + tintingArray.size);
                 auto destroy = [&]() {
                     if (*it)
                         delete *it;
                 };
                 for (; it != end; ++it)
                     destroy();
-                ClearTints(&tints);
-                ClearTints(&tints);
-                BSTArrayBase_dtor(&tints);
-                BSTArrayHeapAllocator_dtor(&tints);
+                ClearTints(&tintingArray);
+                ClearTints(&tintingArray);
+                BSTArrayBase_dtor(&tintingArray);
+                BSTArrayHeapAllocator_dtor(&tintingArray);
             }
             }
         } else {
@@ -424,10 +424,10 @@ public:
 void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
 
 // Resizes to the count, growing through the allocator.
-void Array::BSTArray_TESNPC_BSTArrayHeapAllocator_SetAllocSize(uint32_t count)
+void Array::BSTArray_TESNPC_BSTArrayHeapAllocator_SetAllocSize(uint32_t aiAllocSize)
 {
     uint32_t oldCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, count, 8);
+    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 8);
 }
 }   // namespace ns_BSTArray_TESNPC_BSTArrayHeapAllocator_SetAllocSize

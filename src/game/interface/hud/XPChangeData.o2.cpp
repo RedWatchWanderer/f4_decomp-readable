@@ -11,11 +11,11 @@
 
 // @f4 0x140ae5770
 
-XPChangeData* XPChangeData_ctor(XPChangeData* self, uint32_t id, float a, float b, bool flag)
+XPChangeData* XPChangeData_ctor(XPChangeData* self, uint32_t aPlayerLevel, float aIntialExperiencePoints, float aExperiencePointsAdded, bool aSyncedXP)
 {
-    self->PlayerLevel = id;
-    self->InitialExperiencePoints = a;
-    self->ExperiencePointsAdded = b;
-    self->SyncedXP = flag;
+    self->PlayerLevel = aPlayerLevel;
+    self->InitialExperiencePoints = aIntialExperiencePoints;
+    self->ExperiencePointsAdded = aExperiencePointsAdded;
+    self->SyncedXP = aSyncedXP;
     return self;
 }

@@ -79,30 +79,30 @@ void hkbFootIkModifier::adjustHipOrientation(const hkbContext &context, hkbGener
                                              const hkVector4f &upVector, float hipOrientationGain)
 {
   if (hipOrientationGain > 0.0f) {
-    hkVector4f modelUp;
-    modelUp.setRotatedDir(worldFromModel(inOut).m_rotation, context.m_character->m_setup->m_data->m_modelUpMS);
-    modelUp.normalize<3>();
+    hkVector4f currentUp;
+    currentUp.setRotatedDir(worldFromModel(inOut).m_rotation, context.m_character->m_setup->m_data->m_modelUpMS);
+    currentUp.normalize<3>();
 
     hkSimdFloat32 eps(0.001f);
-    if (!modelUp.allEqual<3>(upVector, eps)) {
-      hkQuaternionf rot;
-      hkQuaternionUtil::_computeShortestRotation(modelUp, upVector, rot);
+    if (!currentUp.allEqual<3>(upVector, eps)) {
+      hkQuaternionf rotation;
+      hkQuaternionUtil::_computeShortestRotation(currentUp, upVector, rotation);
 
       for (int i = 0; i < m_legs.getSize(); ++i) {
         const int& hipIndex = m_legs[i].m_hipIndex;
-        hkQuaternionf hipRot;
+        hkQuaternionf worldFromBone;
         const hkQuaternionf &hipModelRot = pose.getBoneModelSpace(hipIndex).m_rotation;
         const hkQuaternionf &wfmRot = worldFromModel(inOut).m_rotation;
-        hipRot.setMul(wfmRot, hipModelRot);
-        if (rot.hasValidAxis()) {
-          hkVector4f axis;
-          rot.getAxis(axis);
-          hkVector4f localAxis;
-          localAxis.setRotatedInverseDir(hipRot, axis);
-          hkQuaternionf delta;
-          delta.setAxisAngle(localAxis, hipOrientationGain * rot.getAngleSr().getReal());
+        worldFromBone.setMul(wfmRot, hipModelRot);
+        if (rotation.hasValidAxis()) {
+          hkVector4f rotationAxisInWS;
+          rotation.getAxis(rotationAxisInWS);
+          hkVector4f rotationAxisInLS;
+          rotationAxisInLS.setRotatedInverseDir(worldFromBone, rotationAxisInWS);
+          hkQuaternionf rotationInLS;
+          rotationInLS.setAxisAngle(rotationAxisInLS, hipOrientationGain * rotation.getAngleSr().getReal());
           hkQsTransformf &local = pose.accessBoneLocalSpace(hipIndex);
-          local.m_rotation.mul(delta);
+          local.m_rotation.mul(rotationInLS);
         }
       }
     }

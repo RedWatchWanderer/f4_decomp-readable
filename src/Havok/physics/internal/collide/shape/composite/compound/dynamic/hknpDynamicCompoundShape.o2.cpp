@@ -271,9 +271,9 @@ typedef hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16>::SAHBin::Sorter
 
 // src: reasoned name, from the decorated specialization at 0x141528fc0
 template <>
-void explicitStackQuickSort(hkUint16* values, int count, NodeSorter less)
+void explicitStackQuickSort(hkUint16* base, int numMem, NodeSorter cmpLess)
 {
-    _explicitStackQuickSort(values, count, less);
+    _explicitStackQuickSort(base, numMem, cmpLess);
 }
 }
 }   // namespace ns_hkAlgorithm_explicitStackQuickSort_ushort_hkcdDynamicTree_Tree_hknpDynamicCompoundShape_2

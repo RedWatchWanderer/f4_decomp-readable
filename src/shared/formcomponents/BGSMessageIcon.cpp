@@ -114,9 +114,9 @@ struct BGSMessageIcon
 
 void TESTexture_LoadTextureChunk(void*);
 
-void BGSMessageIcon_LoadMessageIcon(BGSMessageIcon* apArg1)
+void BGSMessageIcon_LoadMessageIcon(BGSMessageIcon* apIcon)
 {
-    TESTexture_LoadTextureChunk(&apArg1->m8);
+    TESTexture_LoadTextureChunk(&apIcon->m8);
 }
 }   // namespace ns_BGSMessageIcon_LoadMessageIcon
 
@@ -144,9 +144,9 @@ void* BSFixedString_operator_shl(void*, void*);
 void* BSFixedString_QString(void*);
 Object* RTDynamicCast(void*, int, void*, void*, int);
 
-void BGSMessageIcon_CopyComponent(BGSMessageIcon* apArg1, BaseFormComponent* apArg2)
+void BGSMessageIcon_CopyComponent(BGSMessageIcon* apArg1, BaseFormComponent* apCopyFC)
 {
-    Object* result = (Object*)(RTDynamicCast(apArg2, 0, BaseFormComponent_RTTI_Type_Descriptor, BGSMessageIcon_RTTI_Type_Descriptor, 0));
+    Object* result = (Object*)(RTDynamicCast(apCopyFC, 0, BaseFormComponent_RTTI_Type_Descriptor, BGSMessageIcon_RTTI_Type_Descriptor, 0));
     if (result != 0)
     {
         void* result2 = BSFixedString_QString(&result->m10);
@@ -165,10 +165,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSMessageIcon_lambda_4e7ab1e1_operator_call(const uint32_t& key, void* const& item)
+bool BGSMessageIcon_lambda_4e7ab1e1_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -181,10 +181,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSMessageIcon_lambda_78b26265_operator_call(const uint32_t& key, void* const& item)
+bool BGSMessageIcon_lambda_78b26265_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -197,9 +197,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager (the first argument is not used); always returns true.
-bool BGSMessageIcon_lambda_4555c93c_operator_call(void* context, void* const& item)
+bool BGSMessageIcon_lambda_4555c93c_operator_call(void* context, void* const& aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSMessageIcon_lambda_4555c93c_operator_call
@@ -223,10 +223,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSMessageIcon_lambda_ae903c19_operator_call(void* context, ManagedObject* const& object)
+bool BGSMessageIcon_lambda_ae903c19_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -243,10 +243,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSMessageIcon_lambda_ae903c19_helper_func_cdecl(ManagedObject* const& object)
+bool BGSMessageIcon_lambda_ae903c19_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);

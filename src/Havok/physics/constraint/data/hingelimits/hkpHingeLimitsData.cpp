@@ -213,23 +213,23 @@ struct hkpHingeLimitsData
     void setInBodySpace(const hkVector4f& axisAValue, const hkVector4f& axisCValue, const hkVector4f& axisBValue, const hkVector4f& axisDValue);
 };
 
-void hkpHingeLimitsData::setInBodySpace(const hkVector4f& axisAValue,
-                   const hkVector4f& axisCValue, const hkVector4f& axisBValue,
-                   const hkVector4f& axisDValue)
+void hkpHingeLimitsData::setInBodySpace(const hkVector4f& axisA,
+                   const hkVector4f& axisB, const hkVector4f& axisAPerp,
+                   const hkVector4f& axisBPerp)
 {
-    __m128 a = axisAValue.data;
+    __m128 a = axisA.data;
     __m128 zero = _mm_setzero_ps();
     m_atoms_m_rotations_m_rotationA.data = a;
     a = normalize(a, zero);
     m_atoms_m_rotations_m_rotationA.data = a;
 
-    __m128 b = axisBValue.data;
+    __m128 b = axisAPerp.data;
     m_atoms_m_rotations_m_rotationA_m_col1.data = b;
     b = normalize(b, zero);
     m_atoms_m_rotations_m_rotationA_m_col1.data = b;
 
-    __m128 bv = axisBValue.data;
-    __m128 av = axisAValue.data;
+    __m128 bv = axisAPerp.data;
+    __m128 av = axisA.data;
     __m128 shufA = _mm_shuffle_ps(av, av, 0xc9);
     __m128 termA = _mm_mul_ps(shufA, bv);
     __m128 shufB = _mm_shuffle_ps(bv, bv, 0xc9);
@@ -237,18 +237,18 @@ void hkpHingeLimitsData::setInBodySpace(const hkVector4f& axisAValue,
     __m128 crossAB = _mm_sub_ps(termB, termA);
     m_atoms_m_rotations_m_rotationA_m_col2.data = _mm_shuffle_ps(crossAB, crossAB, 0xc9);
 
-    __m128 c = axisCValue.data;
+    __m128 c = axisB.data;
     m_atoms_m_rotations_m_rotationB.data = c;
     c = normalize(c, zero);
     m_atoms_m_rotations_m_rotationB.data = c;
 
-    __m128 d = axisDValue.data;
+    __m128 d = axisBPerp.data;
     m_atoms_m_rotations_m_rotationB_m_col1.data = d;
     d = normalize(d, zero);
     m_atoms_m_rotations_m_rotationB_m_col1.data = d;
 
-    __m128 cv = axisCValue.data;
-    __m128 dv = axisDValue.data;
+    __m128 cv = axisB.data;
+    __m128 dv = axisBPerp.data;
     __m128 shufD = _mm_shuffle_ps(dv, dv, 0xc9);
     __m128 termD = _mm_mul_ps(shufD, cv);
     __m128 shufC = _mm_shuffle_ps(cv, cv, 0xc9);
@@ -372,9 +372,9 @@ struct hkpHingeLimitsData
 
 void hkpConstraintData_getConstraintInfoUtil(void*, int, void*);
 
-void hkpHingeLimitsData_getConstraintInfo(hkpHingeLimitsData* apArg1, void* apArg2)
+void hkpHingeLimitsData_getConstraintInfo(hkpHingeLimitsData* apArg1, void* infoOut)
 {
-    hkpConstraintData_getConstraintInfoUtil(&apArg1->m20, 0x90, apArg2);
+    hkpConstraintData_getConstraintInfoUtil(&apArg1->m20, 0x90, infoOut);
 }
 }   // namespace ns_hkpHingeLimitsData_getConstraintInfo
 
@@ -390,10 +390,10 @@ struct RuntimeInfo
 };
 
 
-void hkpHingeLimitsData_getRuntimeInfo(const hkpHingeLimitsData* apArg1, void* apArg2, RuntimeInfo* apArg3)
+void hkpHingeLimitsData_getRuntimeInfo(const hkpHingeLimitsData* apArg1, void* wantRuntime, RuntimeInfo* infoOut)
 {
-    apArg3->m_numSolverResults = 3;
-    apArg3->m_sizeOfExternalRuntime = 0x1c;
+    infoOut->m_numSolverResults = 3;
+    infoOut->m_sizeOfExternalRuntime = 0x1c;
 }
 }   // namespace ns_hkpHingeLimitsData_getRuntimeInfo
 

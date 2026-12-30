@@ -235,7 +235,7 @@ private:
 };
 
 // src: PC_PDB_2019 0x1412c8c60
-bool LatentAnimationCallback::Save(BSStorage& storage) const
+bool LatentAnimationCallback::Save(BSStorage& arkStorage) const
 {
     const GameVM::VMPtr vm = BSTSingletonSDMBase_pinstanceS_GameVM->GetVM();
     if (pVM.get() != vm.get()) {
@@ -243,20 +243,20 @@ bool LatentAnimationCallback::Save(BSStorage& storage) const
     }
 
     const unsigned int events = pendingEvents;
-    if (storage.UsesStreamBuffer()) {
-        if (!storage.WriteBuffered(events)) {
+    if (arkStorage.UsesStreamBuffer()) {
+        if (!arkStorage.WriteBuffered(events)) {
             return false;
         }
-    } else if (!storage.WriteDirect(events)) {
+    } else if (!arkStorage.WriteDirect(events)) {
         return false;
     }
 
     const unsigned int id = stackID;
-    if (storage.UsesStreamBuffer()) {
-        if (!storage.WriteBuffered(id)) {
+    if (arkStorage.UsesStreamBuffer()) {
+        if (!arkStorage.WriteBuffered(id)) {
             return false;
         }
-    } else if (!storage.WriteDirect(id)) {
+    } else if (!arkStorage.WriteDirect(id)) {
         return false;
     }
     return true;
@@ -818,17 +818,17 @@ private:
 };
 
 // src: PC_PDB_2019 0x1412c9190
-bool AnimationEventCallback::Load(const BSScript::IVMSaveLoadInterface& saveLoad, const BSStorage& storage,
-    bool& keepRegistration)
+bool AnimationEventCallback::Load(const BSScript::IVMSaveLoadInterface& aSaveLoadInterface, const BSStorage& aStorage,
+    bool& arValidObject)
 {
     bool readSucceeded;
-    const uint64_t id = storage.ReadValue<uint64_t>(readSucceeded);
-    if (readSucceeded && !saveLoad.GetObjectBySaveHandle(id, pTargetObj)) {
-        keepRegistration = false;
-        char message[1024];
-        FormatTextBuffer(message, sizeof(message), str_Object_with_save_ID_0x_016I64X_is_missin, id);
+    const uint64_t id = aStorage.ReadValue<uint64_t>(readSucceeded);
+    if (readSucceeded && !aSaveLoadInterface.GetObjectBySaveHandle(id, pTargetObj)) {
+        arValidObject = false;
+        char errorBuffer[1024];
+        FormatTextBuffer(errorBuffer, sizeof(errorBuffer), str_Object_with_save_ID_0x_016I64X_is_missin, id);
         const GameVM::VMPtr vm = BSTSingletonSDMBase_pinstanceS_GameVM->GetVM();
-        const BSScript::Internal::CachedErrorMessageImpl<char*> error(message);
+        const BSScript::Internal::CachedErrorMessageImpl<char*> error(errorBuffer);
         vm->PostCachedErrorToLogger(error, BSScript::ErrorLogger::kError);
     }
     return readSucceeded;
@@ -3242,11 +3242,11 @@ private:
 };
 
 bool AnimCallbackMgr::AddLatent(
-    const BSTArray<AnimEvent, BSTArrayHeapAllocator>& arEvents,
+    const BSTArray<AnimEvent, BSTArrayHeapAllocator>& akEvents,
     BSScript::IVirtualMachine* apVM,
     uint32_t auiStackID) {
     AutoMemContext kMemContext(0x12);
-    BSTSmartPointer<Internal::AnimationCallbacks, BSTSmartPointerIntrusiveRefCount> spCallbacks;
+    BSTSmartPointer<Internal::AnimationCallbacks, BSTSmartPointerIntrusiveRefCount> kcallbacks;
 
     struct LatentHandle {
         Internal::LatentAnimationCallback* pPtr;
@@ -3260,18 +3260,18 @@ bool AnimCallbackMgr::AddLatent(
         }
     };
     Internal::LatentAnimationCallback* pLatent =
-        new Internal::LatentAnimationCallback(arEvents.size, auiStackID, apVM);
-    BSTSmartPointer<Internal::LatentAnimationCallback, BSTSmartPointerIntrusiveRefCount> spLatent;
-    spLatent.pPtr = pLatent;
+        new Internal::LatentAnimationCallback(akEvents.size, auiStackID, apVM);
+    BSTSmartPointer<Internal::LatentAnimationCallback, BSTSmartPointerIntrusiveRefCount> klatent;
+    klatent.pPtr = pLatent;
     LatentHandle hLatent(pLatent);
 
     bool bSuccess = true;
     BSAutoLock<BSSpinLock> kAutoLock(kLock);
-    for (uint32_t i = 0; i < arEvents.size && bSuccess; ++i) {
-        const AnimEvent* pEvents = reinterpret_cast<const AnimEvent*>(arEvents.data);
-        bSuccess = GetOrCreateCallback(pEvents[i].uiHandle, spCallbacks) && spCallbacks;
+    for (uint32_t i = 0; i < akEvents.size && bSuccess; ++i) {
+        const AnimEvent* pEvents = reinterpret_cast<const AnimEvent*>(akEvents.data);
+        bSuccess = GetOrCreateCallback(pEvents[i].uiHandle, kcallbacks) && kcallbacks;
         if (bSuccess) {
-            spCallbacks->AddLatent(reinterpret_cast<const AnimEvent*>(arEvents.data)[i].sEventName, spLatent);
+            kcallbacks->AddLatent(reinterpret_cast<const AnimEvent*>(akEvents.data)[i].sEventName, klatent);
         }
     }
     return bSuccess;
@@ -3687,36 +3687,36 @@ private:
 };
 
 // src: reasoned name from the locked state update and reference management.
-void UpdateTarget::UpdateResourceState(const ResourceHandle& source)
+void UpdateTarget::UpdateResourceState(const ResourceHandle& apTargetObj)
 {
     ScopedMemoryContext memoryContext(0x12);
 
-    UpdateBuffer buffer;
-    BSTObjectArenaScrapAllocBase_ctor(&buffer.allocator);
-    buffer.bounds = _mm_setzero_si128();
-    ReferencedResource* incomingResource = source.resource;
-    buffer.inlineStorage = nullptr;
-    buffer.overflow = nullptr;
-    buffer.entries = nullptr;
-    buffer.storage = &buffer.inlineStorage;
-    buffer.count = 0;
-    buffer.resource = incomingResource;
-    if (buffer.resource)
-        BSScript_Object_IncRef(buffer.resource);
+    UpdateBuffer functor;
+    BSTObjectArenaScrapAllocBase_ctor(&functor.allocator);
+    functor.bounds = _mm_setzero_si128();
+    ReferencedResource* incomingResource = apTargetObj.resource;
+    functor.inlineStorage = nullptr;
+    functor.overflow = nullptr;
+    functor.entries = nullptr;
+    functor.storage = &functor.inlineStorage;
+    functor.count = 0;
+    functor.resource = incomingResource;
+    if (functor.resource)
+        BSScript_Object_IncRef(functor.resource);
 
     {
         ScopedStateLock stateLock(&lock);
-        BSTScatterTableBase_ConditionalRemoveImpl_AnimationCallbacks(&state, &buffer);
+        BSTScatterTableBase_ConditionalRemoveImpl_AnimationCallbacks(&state, &functor);
     }
 
-    ReferencedResource* resource = buffer.resource;
+    ReferencedResource* resource = functor.resource;
     if (resource && BSScript_Object_DecRef(resource) == 0) {
         BSScript_Object_dtor(resource);
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         MemoryManager_Instance_cbuffer.Deallocate(resource, false);
     }
-    BSTObjectArena_dtor_GameScript(&buffer);
+    BSTObjectArena_dtor_GameScript(&functor);
     memoryContext.Restore();
 }
 }   // namespace ns_GameScript_AnimCallbackMgr_RemoveAllEvents
@@ -5270,7 +5270,7 @@ static inline void ResetVar(Variable* v, const VarType& t) {
 
 // Binds a script object of VM type 0x40 and stores it in the output variable.
 // src: reasoned name
-Variable* BindScriptObject(Variable* out, void* obj, LocalVM* vm) {
+Variable* BindScriptObject(Variable* out, void* obj, LocalVM* arVM) {
     InitType(&out->type);
     out->value = 0;
     if (obj) {
@@ -5280,7 +5280,7 @@ Variable* BindScriptObject(Variable* out, void* obj, LocalVM* vm) {
             VarType tmp;
             VarType def;
             VarType* p;
-            if (vm->ResolveType(0x40, &tp.ptr)) {
+            if (arVM->ResolveType(0x40, &tp.ptr)) {
                 p = BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&tmp, &tp, false);
             } else {
                 def.raw64 = 0;
@@ -5291,11 +5291,11 @@ Variable* BindScriptObject(Variable* out, void* obj, LocalVM* vm) {
         }
         uint8_t* info = BSScript_TypeInfo_GetObjectTypeInfo(&vt);
         ObjPtr objPtr;
-        void* handle = vm->GetPolicy()->GetHandle(0x40, obj);
+        void* handle = arVM->GetPolicy()->GetHandle(0x40, obj);
         const char* clsName = BSFixedString_QString(info + 0x10);
-        if (!vm->FindBoundObject(handle, clsName, 0, &objPtr.ptr, false)) {
-            if (vm->CreateObject(info + 0x10, &objPtr.ptr) && objPtr.ptr) {
-                BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptAnimCallbackMgr(&objPtr.ptr, obj, vm->GetPolicy(), vm);
+        if (!arVM->FindBoundObject(handle, clsName, 0, &objPtr.ptr, false)) {
+            if (arVM->CreateObject(info + 0x10, &objPtr.ptr) && objPtr.ptr) {
+                BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptAnimCallbackMgr(&objPtr.ptr, obj, arVM->GetPolicy(), arVM);
             }
         }
         if (objPtr.ptr) {
@@ -5347,14 +5347,14 @@ struct ScatterTable {
 };
 
 // src: PC_PDB_2019 0x1412cd030
-bool ScatterTable::ConditionalRemoveAt(ScatterEntry* entries, uint32_t hash, const BSFixedString* key, AlwaysMatch* pred) {
+bool ScatterTable::ConditionalRemoveAt(ScatterEntry* apTable, uint32_t auiHashValue, const BSFixedString* arKey, AlwaysMatch* arFunctor) {
     bool removed = false;
-    if (entries) {
-        ScatterEntry* cur = &entries[hash & (capacity - 1)];
+    if (apTable) {
+        ScatterEntry* cur = &apTable[auiHashValue & (capacity - 1)];
         if (cur->next) {
             ScatterEntry* prev = 0;
             do {
-                if (cur->key.pData == key->pData) {
+                if (cur->key.pData == arKey->pData) {
                     ScatterEntry* next = cur->next;
                     removed = true;
                     if (next == sentinel) {

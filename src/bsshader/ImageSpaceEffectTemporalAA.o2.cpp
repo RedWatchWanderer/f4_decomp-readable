@@ -193,7 +193,7 @@ extern float fTAASharpness_uValue_str, fTAALowFreq_uValue_str, fTAAHighFreq_uVal
 void ImageSpaceEffect_SetEffectInputs_5(ImageSpaceEffectTemporalAA*, unsigned, unsigned, unsigned, unsigned, unsigned, unsigned, unsigned, unsigned, unsigned, unsigned, unsigned);
 void ImageSpaceEffect_SetEffect_2(ImageSpaceEffectTemporalAA*, unsigned, ImageSpaceEffect&, ShaderPass*, unsigned, unsigned);
 
-void ImageSpaceEffectTemporalAA_Setup(ImageSpaceEffectTemporalAA* effect, ImageSpaceManager* manager) {
+void ImageSpaceEffectTemporalAA_Setup(ImageSpaceEffectTemporalAA* effect, ImageSpaceManager* apManager) {
     ImageSpaceEffectTemporalAA_SharpnessS = fTAASharpness_uValue_str;
     ImageSpaceEffectTemporalAA_LowFreqS = fTAALowFreq_uValue_str;
     ImageSpaceEffectTemporalAA_HighFreqS = fTAAHighFreq_uValue_str;
@@ -233,7 +233,7 @@ void ImageSpaceEffectTemporalAA_Setup(ImageSpaceEffectTemporalAA* effect, ImageS
     }
     {
         ShaderPass* pass = NewShaderPass();
-        ImageShader* shader = static_cast<ImageShader*>(manager->effects[190]);
+        ImageShader* shader = static_cast<ImageShader*>(apManager->effects[190]);
         shader->enabled = true;
         ImageSpaceShaderParam_ResizeConstantGroup(pass, shader->textureCount - 1, shader->targetCount);
         effect->passes.SetAt(0, pass);
@@ -242,7 +242,7 @@ void ImageSpaceEffectTemporalAA_Setup(ImageSpaceEffectTemporalAA* effect, ImageS
     }
     {
         ShaderPass* pass = NewShaderPass();
-        ImageShader* shader = static_cast<ImageShader*>(manager->effects[191]);
+        ImageShader* shader = static_cast<ImageShader*>(apManager->effects[191]);
         shader->enabled = true;
         ImageSpaceShaderParam_ResizeConstantGroup(pass, shader->textureCount - 1, shader->targetCount);
         effect->passes.SetAt(2, pass);
@@ -251,7 +251,7 @@ void ImageSpaceEffectTemporalAA_Setup(ImageSpaceEffectTemporalAA* effect, ImageS
     }
     {
         ShaderPass* pass = NewShaderPass();
-        ImageShader* shader = static_cast<ImageShader*>(manager->effects[192]);
+        ImageShader* shader = static_cast<ImageShader*>(apManager->effects[192]);
         shader->enabled = true;
         ImageSpaceShaderParam_ResizeConstantGroup(pass, shader->textureCount - 1, shader->targetCount);
         effect->passes.SetAt(4, pass);
@@ -260,7 +260,7 @@ void ImageSpaceEffectTemporalAA_Setup(ImageSpaceEffectTemporalAA* effect, ImageS
     }
     {
         ShaderPass* pass = NewShaderPass();
-        ImageShader* shader = static_cast<ImageShader*>(manager->effects[190]);
+        ImageShader* shader = static_cast<ImageShader*>(apManager->effects[190]);
         shader->enabled = true;
         ImageSpaceShaderParam_ResizeConstantGroup(pass, shader->textureCount - 1, shader->targetCount);
         effect->passes.SetAt(1, pass);
@@ -269,7 +269,7 @@ void ImageSpaceEffectTemporalAA_Setup(ImageSpaceEffectTemporalAA* effect, ImageS
     }
     {
         ShaderPass* pass = NewShaderPass();
-        ImageShader* shader = static_cast<ImageShader*>(manager->effects[191]);
+        ImageShader* shader = static_cast<ImageShader*>(apManager->effects[191]);
         shader->enabled = true;
         ImageSpaceShaderParam_ResizeConstantGroup(pass, shader->textureCount - 1, shader->targetCount);
         effect->passes.SetAt(3, pass);
@@ -278,7 +278,7 @@ void ImageSpaceEffectTemporalAA_Setup(ImageSpaceEffectTemporalAA* effect, ImageS
     }
     {
         ShaderPass* pass = NewShaderPass();
-        ImageShader* shader = static_cast<ImageShader*>(manager->effects[192]);
+        ImageShader* shader = static_cast<ImageShader*>(apManager->effects[192]);
         shader->enabled = true;
         ImageSpaceShaderParam_ResizeConstantGroup(pass, shader->textureCount - 1, shader->targetCount);
         effect->passes.SetAt(5, pass);

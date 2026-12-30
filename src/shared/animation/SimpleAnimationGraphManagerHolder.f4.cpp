@@ -236,7 +236,7 @@ extern "C" void BSTArrayBase_dtor(BSTArrayBase* base);                       // 
 extern "C" void BSFixedString_dtor(BSFixedString* str);                       // BSFixedString::~BSFixedString  // src: PDB 1.10.155
 
 // SimpleAnimationGraphManagerHolder::CreateBackgroundSimpleManager  src: PDB 1.10.155
-bool SimpleAnimationGraphManagerHolder_CreateBackgroundSimpleManager_NiAVObject(SimpleAnimationGraphManagerHolder* holder, void* ar3DForInfo, int priority)
+bool SimpleAnimationGraphManagerHolder_CreateBackgroundSimpleManager_NiAVObject(SimpleAnimationGraphManagerHolder* holder, void* ar3DForInfo, int aePriority)
 {
     TagGuard guard;
     bool result = false;
@@ -270,7 +270,7 @@ bool SimpleAnimationGraphManagerHolder_CreateBackgroundSimpleManager_NiAVObject(
             }
         }
 
-        result = SimpleAnimationGraphManagerHolder_CreateBackgroundSimpleManager_BSScrapArray(holder, &filePathA, priority);
+        result = SimpleAnimationGraphManagerHolder_CreateBackgroundSimpleManager_BSScrapArray(holder, &filePathA, aePriority);
     }
 
     if (filePathA.pBuffer != nullptr)

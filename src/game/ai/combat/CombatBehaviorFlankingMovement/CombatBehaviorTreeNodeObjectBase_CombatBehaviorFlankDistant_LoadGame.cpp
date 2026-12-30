@@ -66,8 +66,8 @@ public:
 
 // Pushes a new CombatBehaviorFlankDistant and loads its state.  src: modding community (Buffout 4 PDB)
 template <>
-void CombatBehaviorTreeNodeObjectBase<CombatBehaviorFlankDistant>::LoadGame(CombatBehaviorThread* thread, BGSLoadFormBuffer* buffer)
+void CombatBehaviorTreeNodeObjectBase<CombatBehaviorFlankDistant>::LoadGame(CombatBehaviorThread* apThread, BGSLoadFormBuffer* apLoadGameBuffer)
 {
-    thread->stack.Allocate<CombatBehaviorFlankDistant>();
-    thread->GetObject<CombatBehaviorFlankDistant>()->LoadGame(buffer);
+    apThread->stack.Allocate<CombatBehaviorFlankDistant>();
+    apThread->GetObject<CombatBehaviorFlankDistant>()->LoadGame(apLoadGameBuffer);
 }

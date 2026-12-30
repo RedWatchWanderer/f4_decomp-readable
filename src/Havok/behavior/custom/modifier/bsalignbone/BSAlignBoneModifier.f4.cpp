@@ -158,10 +158,10 @@ public:
     __m128 vd0;
 };
 
-BSAlignBoneModifier::BSAlignBoneModifier(const BSAlignBoneModifier& other)
-    : hkbModifier(other), m_context_m_storage(other.m_context_m_storage), m_boneIndex(other.m_boneIndex), member(other.member), m_rotation_m_bool(other.m_rotation_m_bool), m_translation_m_bool(other.m_translation_m_bool),
-      m_mirrored_m_bool(other.m_mirrored_m_bool), m_weaponBoneIndex(other.m_weaponBoneIndex), m_weaponMirroredBoneIndex(other.m_weaponMirroredBoneIndex), m_debugVisuals_m_bool(other.m_debugVisuals_m_bool), m_debugMode_m_bool(other.m_debugMode_m_bool), v80(other.v80), v90(other.v90),
-      m_hasTarget_m_bool(other.m_hasTarget_m_bool), vb0(other.vb0), vc0(other.vc0), vd0(other.vd0)
+BSAlignBoneModifier::BSAlignBoneModifier(const BSAlignBoneModifier& mod)
+    : hkbModifier(mod), m_context_m_storage(mod.m_context_m_storage), m_boneIndex(mod.m_boneIndex), member(mod.member), m_rotation_m_bool(mod.m_rotation_m_bool), m_translation_m_bool(mod.m_translation_m_bool),
+      m_mirrored_m_bool(mod.m_mirrored_m_bool), m_weaponBoneIndex(mod.m_weaponBoneIndex), m_weaponMirroredBoneIndex(mod.m_weaponMirroredBoneIndex), m_debugVisuals_m_bool(mod.m_debugVisuals_m_bool), m_debugMode_m_bool(mod.m_debugMode_m_bool), v80(mod.v80), v90(mod.v90),
+      m_hasTarget_m_bool(mod.m_hasTarget_m_bool), vb0(mod.vb0), vc0(mod.vc0), vd0(mod.vd0)
 {
 }
 }   // namespace ns_BSAlignBoneModifier_ctor_2

@@ -216,7 +216,7 @@ extern "C" void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern "C" uint32_t BSTArrayBase_AddUninitialized(void* self, void* functor, uint32_t capacity, uint32_t itemSize);
 
 // Appends a copy of the value and returns whether it worked.
-extern "C" uint32_t BGSRefCollectionAlias_lambda_d437f942_operator_call(Holder* self, uint32_t* value)
+extern "C" uint32_t BGSRefCollectionAlias_lambda_d437f942_operator_call(Holder* self, uint32_t* ahRef)
 {
     ScrapArray* array = self->array;
     uint32_t capacity = array->capacity;
@@ -230,7 +230,7 @@ extern "C" uint32_t BGSRefCollectionAlias_lambda_d437f942_operator_call(Holder* 
     {
         uint32_t* slot = &((uint32_t*)array->data)[index];
         if (slot != 0)
-            *slot = *value;
+            *slot = *ahRef;
     }
     return 1;
 }
@@ -243,10 +243,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSRefCollectionAlias_lambda_fc954950_operator_call(const uint32_t& key, void* const& item)
+bool BGSRefCollectionAlias_lambda_fc954950_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -259,10 +259,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSRefCollectionAlias_lambda_adbc509b_operator_call(const uint32_t& key, void* const& item)
+bool BGSRefCollectionAlias_lambda_adbc509b_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -275,10 +275,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSRefCollectionAlias_lambda_a6711633_operator_call(void* context, ManagedObject* const& object)
+bool BGSRefCollectionAlias_lambda_a6711633_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -311,9 +311,9 @@ namespace ns_BGSRefCollectionAlias_lambda_5d6c2aef_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool BGSRefCollectionAlias_lambda_5d6c2aef_operator_call(void*, void* entry)
+bool BGSRefCollectionAlias_lambda_5d6c2aef_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSRefCollectionAlias_lambda_5d6c2aef_operator_call
@@ -324,9 +324,9 @@ namespace ns_BGSRefCollectionAlias_lambda_5d6c2aef_helper_func_cdecl {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool BGSRefCollectionAlias_lambda_5d6c2aef_helper_func_cdecl(void** handle)
+bool BGSRefCollectionAlias_lambda_5d6c2aef_helper_func_cdecl(void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSRefCollectionAlias_lambda_5d6c2aef_helper_func_cdecl
@@ -372,12 +372,12 @@ struct IdArray
     uint32_t count;
 };
 
-int32_t Find_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSScrapArrayAllocator(const IdArray* array, const uint32_t* id)
+int32_t Find_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSScrapArrayAllocator(const IdArray* arArray, const uint32_t* arValue)
 {
     int32_t found = -1;
-    for (uint32_t index = 0; index < array->count && found == -1; ++index)
+    for (uint32_t index = 0; index < arArray->count && found == -1; ++index)
     {
-        if (array->entries[index] == *id)
+        if (arArray->entries[index] == *arValue)
             found = index;
     }
     return found;
@@ -416,7 +416,7 @@ struct SmallUIntArray  // src: reasoned
 	int BSTArray_ForEach_lambda_1a7bc838( void* target );  // src: reasoned
 };
 
-int SmallUIntArray::BSTArray_ForEach_lambda_1a7bc838( void* target )
+int SmallUIntArray::BSTArray_ForEach_lambda_1a7bc838( void* functor )
 {
 	uint32_t* it = begin();
 	uint32_t* stop = end();
@@ -424,7 +424,7 @@ int SmallUIntArray::BSTArray_ForEach_lambda_1a7bc838( void* target )
 	while ( it != stop )
 	{
 		uint32_t value = *it;
-		status = BGSRefCollectionAlias_lambda_1a7bc838_operator_call( target, &value );
+		status = BGSRefCollectionAlias_lambda_1a7bc838_operator_call( functor, &value );
 		if ( status != 1 )
 		{
 			break;
@@ -613,9 +613,9 @@ extern unsigned __int64 BGSRefAlias_CollType;
 unsigned int TESQuest_GetAliasIndex_uint(TESQuest*, unsigned int);
 void BSTArray_ForEach_lambda_1a7bc838(unsigned __int64, unsigned __int64);
 
-void TESQuest::ForEachRefInCollection(unsigned __int64 auiArg1, unsigned int auiArg2)
+void TESQuest::ForEachRefInCollection(unsigned __int64 arFunc, unsigned int auiAliasID)
 {
-	unsigned int uint = TESQuest_GetAliasIndex_uint(this, (unsigned int)auiArg2);
+	unsigned int uint = TESQuest_GetAliasIndex_uint(this, (unsigned int)auiAliasID);
 	if ((unsigned int)uint != 0xffffffff)
 	{
 	unsigned int v0 = (unsigned int)uint;
@@ -625,7 +625,7 @@ void TESQuest::ForEachRefInCollection(unsigned __int64 auiArg1, unsigned int aui
 	Result1* r1 = v1->V3();
 	if (r1->u0 == BGSRefAlias_CollType)
 	{
-	BSTArray_ForEach_lambda_1a7bc838(hAliasedHandlesA_pBuffer + (((unsigned __int64)v0 * 3) * 8), auiArg1);
+	BSTArray_ForEach_lambda_1a7bc838(hAliasedHandlesA_pBuffer + (((unsigned __int64)v0 * 3) * 8), arFunc);
 	}
 	}
 	}
@@ -672,9 +672,9 @@ extern unsigned __int64 BGSRefAlias_CollType;
 unsigned int TESQuest_GetAliasIndex_uint(TESQuest*, unsigned int);
 void BSTArray_ForEach_lambda_d437f942(unsigned __int64, unsigned __int64);
 
-void TESQuest::ForEachRefInCollection(unsigned __int64 auiArg1, unsigned int auiArg2)
+void TESQuest::ForEachRefInCollection(unsigned __int64 arFunc, unsigned int auiAliasID)
 {
-	unsigned int uint = TESQuest_GetAliasIndex_uint(this, (unsigned int)auiArg2);
+	unsigned int uint = TESQuest_GetAliasIndex_uint(this, (unsigned int)auiAliasID);
 	if ((unsigned int)uint != 0xffffffff)
 	{
 	unsigned int v0 = (unsigned int)uint;
@@ -684,7 +684,7 @@ void TESQuest::ForEachRefInCollection(unsigned __int64 auiArg1, unsigned int aui
 	Result1* r1 = v1->V3();
 	if (r1->u0 == BGSRefAlias_CollType)
 	{
-	BSTArray_ForEach_lambda_d437f942(hAliasedHandlesA_pBuffer + (((unsigned __int64)v0 * 3) * 8), auiArg1);
+	BSTArray_ForEach_lambda_d437f942(hAliasedHandlesA_pBuffer + (((unsigned __int64)v0 * 3) * 8), arFunc);
 	}
 	}
 	}
@@ -716,14 +716,14 @@ struct ArrayStorage {
 #endif
 
 // Initialize empty backing storage, then allocate space for the requested element count.
-ArrayStorage<BSScrapArrayAllocator>* BSScrapArray_ctor_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint(ArrayStorage<BSScrapArrayAllocator>* storage, uint32_t count)
+ArrayStorage<BSScrapArrayAllocator>* BSScrapArray_ctor_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint(ArrayStorage<BSScrapArrayAllocator>* storage, uint32_t auiReserveSize)
 {
     storage->allocator.heap = 0;
     storage->allocator.data = 0;
     storage->allocator.capacity = 0;
     BSTArrayBase_ctor(&storage->array);
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocate(&storage->allocator);
-    BSTArrayBase_InitialReserve(&storage->array, allocate, count, 4);
+    BSTArrayBase_InitialReserve(&storage->array, allocate, auiReserveSize, 4);
     return storage;
 }
 }   // namespace ns_BSScrapArray_ctor_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint
@@ -755,14 +755,14 @@ struct ArrayStorage {
 #endif
 
 // Initialize empty backing storage, then allocate space for the requested element count.
-ArrayStorage<BSScrapArrayAllocator>* BSTArray_ctor_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSScrapArrayAllocator_uint(ArrayStorage<BSScrapArrayAllocator>* storage, uint32_t count)
+ArrayStorage<BSScrapArrayAllocator>* BSTArray_ctor_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSScrapArrayAllocator_uint(ArrayStorage<BSScrapArrayAllocator>* storage, uint32_t aiReserveSize)
 {
     storage->allocator.heap = 0;
     storage->allocator.data = 0;
     storage->allocator.capacity = 0;
     BSTArrayBase_ctor(&storage->array);
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocate(&storage->allocator);
-    BSTArrayBase_InitialReserve(&storage->array, allocate, count, 4);
+    BSTArrayBase_InitialReserve(&storage->array, allocate, aiReserveSize, 4);
     return storage;
 }
 }   // namespace ns_BSTArray_ctor_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSScrapArrayAllocator_uint
@@ -823,10 +823,10 @@ struct Array {
 void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
 
 // Reserves room for the count, growing through the allocator.
-void Array::BSTArray_InitialReserve_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSScrapArrayAllocator(uint32_t count)
+void Array::BSTArray_InitialReserve_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSScrapArrayAllocator(uint32_t aiReserveSize)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, count, 4);
+    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 4);
 }
 }   // namespace ns_BSTArray_InitialReserve_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSScrapArrayAllocator
 
@@ -845,13 +845,13 @@ struct BGSBaseAlias {
     VTable* vtable;
 };
 
-extern "C" void* BGSRefCollectionAlias_IsRefCollectionAlias(BGSBaseAlias* obj)
+extern "C" void* BGSRefCollectionAlias_IsRefCollectionAlias(BGSBaseAlias* apBase)
 {
     void* result = nullptr;
-    if (obj != nullptr) {
-        void* type = obj->vtable->getType(obj);
+    if (apBase != nullptr) {
+        void* type = apBase->vtable->getType(apBase);
         if (*reinterpret_cast<void**>(type) == BGSRefAlias_CollType) {
-            result = obj;
+            result = apBase;
         }
     }
     return result;

@@ -112,22 +112,22 @@ public:
 
 // src: NiString conversion family and three consecutive coordinate outputs
 bool NiString::ToPoint3(NiPoint3 &point) {
-  char separators[sizeof(str_empty_79)];
-  memcpy(separators, str_empty_79, sizeof(separators));
+  char acSeps[sizeof(str_empty_79)];
+  memcpy(acSeps, str_empty_79, sizeof(acSeps));
   char *buffer = NiString_AllocateAndCopyHandle(handle);
-  char *context;
-  NiString x(strtok_s(buffer, separators, &context));
+  char *pcContext;
+  NiString x(strtok_s(buffer, acSeps, &pcContext));
   if (!x.ToFloat(point.x)) {
     freeBuffer(buffer);
     return false;
   }
-  NiString y(strtok_s(0, separators, &context));
-  if (!y.ToFloat(point.y)) {
+  NiString kString2(strtok_s(0, acSeps, &pcContext));
+  if (!kString2.ToFloat(point.y)) {
     freeBuffer(buffer);
     return false;
   }
-  NiString z(strtok_s(0, separators, &context));
-  if (!z.ToFloat(point.z)) {
+  NiString kString3(strtok_s(0, acSeps, &pcContext));
+  if (!kString3.ToFloat(point.z)) {
     freeBuffer(buffer);
     return false;
   }
@@ -216,32 +216,32 @@ public:
 };
 
 // src: NiString conversion family and the RGB token
-bool NiString::ToRGB(NiColor &color) {
-  char separators[sizeof(str_empty_79)];
-  memcpy(separators, str_empty_79, sizeof(separators));
+bool NiString::ToRGB(NiColor &kColor) {
+  char acSeps[sizeof(str_empty_79)];
+  memcpy(acSeps, str_empty_79, sizeof(acSeps));
   char *buffer = NiString_AllocateAndCopyHandle(handle);
-  char *context;
-  NiString prefix(strtok_s(buffer, separators, &context));
-  if (!prefix.equals("#RGB")) {
+  char *pcContext;
+  NiString kColorString(strtok_s(buffer, acSeps, &pcContext));
+  if (!kColorString.equals("#RGB")) {
     freeBuffer(buffer);
     return false;
   }
-  NiString red(strtok_s(0, separators, &context));
-  if (!red.ToFloat(color.r) || color.r < 0.0f || color.r > 1.0f) {
+  NiString kString(strtok_s(0, acSeps, &pcContext));
+  if (!kString.ToFloat(kColor.r) || kColor.r < 0.0f || kColor.r > 1.0f) {
     freeBuffer(buffer);
     return false;
   }
-  NiString green(strtok_s(0, separators, &context));
-  if (!green.ToFloat(color.g) || color.g < 0.0f || color.g > 1.0f) {
+  NiString kString2(strtok_s(0, acSeps, &pcContext));
+  if (!kString2.ToFloat(kColor.g) || kColor.g < 0.0f || kColor.g > 1.0f) {
     freeBuffer(buffer);
     return false;
   }
-  NiString blue(strtok_s(0, separators, &context));
-  if (!blue.ToFloat(color.b)) {
+  NiString kString3(strtok_s(0, acSeps, &pcContext));
+  if (!kString3.ToFloat(kColor.b)) {
     freeBuffer(buffer);
     return false;
   }
-  if (color.b < 0.0f || color.b > 1.0f) {
+  if (kColor.b < 0.0f || kColor.b > 1.0f) {
     freeBuffer(buffer);
     return false;
   }
@@ -330,33 +330,33 @@ public:
 };
 
 // src: twin of NiString::ToRGB (0x142973c40), "#RGBA" token
-bool NiString::ToRGBA(NiColorA &color) {
-  char separators[sizeof(str_empty_79)];
-  memcpy(separators, str_empty_79, sizeof(separators));
+bool NiString::ToRGBA(NiColorA &kColor) {
+  char acSeps[sizeof(str_empty_79)];
+  memcpy(acSeps, str_empty_79, sizeof(acSeps));
   char *buffer = NiString_AllocateAndCopyHandle(handle);
-  char *context;
-  NiString prefix(strtok_s(buffer, separators, &context));
-  if (!prefix.equals("#RGBA")) {
+  char *pcContext;
+  NiString kColorString(strtok_s(buffer, acSeps, &pcContext));
+  if (!kColorString.equals("#RGBA")) {
     freeBuffer(buffer);
     return false;
   }
-  NiString red(strtok_s(0, separators, &context));
-  if (!red.ToFloat(color.r) || color.r < 0.0f || color.r > 1.0f) {
+  NiString kString(strtok_s(0, acSeps, &pcContext));
+  if (!kString.ToFloat(kColor.r) || kColor.r < 0.0f || kColor.r > 1.0f) {
     freeBuffer(buffer);
     return false;
   }
-  NiString green(strtok_s(0, separators, &context));
-  if (!green.ToFloat(color.g) || color.g < 0.0f || color.g > 1.0f) {
+  NiString kString2(strtok_s(0, acSeps, &pcContext));
+  if (!kString2.ToFloat(kColor.g) || kColor.g < 0.0f || kColor.g > 1.0f) {
     freeBuffer(buffer);
     return false;
   }
-  NiString blue(strtok_s(0, separators, &context));
-  if (!blue.ToFloat(color.b) || color.b < 0.0f || color.b > 1.0f) {
+  NiString kString3(strtok_s(0, acSeps, &pcContext));
+  if (!kString3.ToFloat(kColor.b) || kColor.b < 0.0f || kColor.b > 1.0f) {
     freeBuffer(buffer);
     return false;
   }
-  NiString alpha(strtok_s(0, separators, &context));
-  if (!alpha.ToFloat(color.a) || color.a < 0.0f || color.a > 1.0f) {
+  NiString kString4(strtok_s(0, acSeps, &pcContext));
+  if (!kString4.ToFloat(kColor.a) || kColor.a < 0.0f || kColor.a > 1.0f) {
     freeBuffer(buffer);
     return false;
   }

@@ -23,10 +23,10 @@ namespace ns_CustomPackage_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool CustomPackage_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
+bool CustomPackage_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_CustomPackage_lambda_3917b636_operator_call
@@ -38,10 +38,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool CustomPackage_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool CustomPackage_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -84,14 +84,14 @@ public:
 };
 
 // Constructor: copies the package's data when there is some.
-CustomActorPackageData* CustomActorPackageData::CustomActorPackageData_ctor(CustomActorPackageData_Package* package)
+CustomActorPackageData* CustomActorPackageData::CustomActorPackageData_ctor(CustomActorPackageData_Package* apPackage)
 {
     vtable = CustomActorPackageData_vftable;
     data.BGSPackageDataList_ctor();
     pProcedureExecState = NULL;
-    if (package)
+    if (apPackage)
     {
-        CustomActorPackageData_Source* source = TESPackage_GetCustomPackageData(package);
+        CustomActorPackageData_Source* source = TESPackage_GetCustomPackageData(apPackage);
         if (source)
             data.BGSPackageDataList_Copy(&source->data);
     }
@@ -170,40 +170,40 @@ void BGSSaveGameBuffer_SaveString(void*, const char*, unsigned int);
 void BGSSaveGameBuffer_ExpandBuffer(void*, unsigned int);
 void* BSFixedString_QString(void*);
 
-void CustomActorPackageData_SaveGame(char* thisPtr, BGSSaveFormBuffer* buffer)
+void CustomActorPackageData_SaveGame(char* thisPtr, BGSSaveFormBuffer* apSaveGameBuffer)
 {
-    void* form = buffer->s1();
+    void* form = apSaveGameBuffer->s1();
     PackageData* pkg = (PackageData*)TESPackage_GetCustomPackageData(form);
     unsigned int uiversion = pkg->m38;
     VersionSink sink;
     sink.value = uiversion;
-    unsigned int size = buffer->iBufferPosition + 4;
-    if (size > buffer->iBufferSize)
+    unsigned int size = apSaveGameBuffer->iBufferPosition + 4;
+    if (size > apSaveGameBuffer->iBufferSize)
     {
-        BGSSaveGameBuffer_ExpandBuffer(buffer, size);
+        BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, size);
     }
-    unsigned int offset = buffer->iBufferPosition;
-    char* data = buffer->Buffer;
+    unsigned int offset = apSaveGameBuffer->iBufferPosition;
+    char* data = apSaveGameBuffer->Buffer;
     *(unsigned int*)(data + offset) = uiversion;
-    buffer->iBufferPosition = size;
+    apSaveGameBuffer->iBufferPosition = size;
     if (TESForm_IsCreated(form))
     {
-        BGSPackageDataList_SaveGameAllData(thisPtr + 8, buffer);
+        BGSPackageDataList_SaveGameAllData(thisPtr + 8, apSaveGameBuffer);
     }
     else
     {
-        BGSPackageDataList_SaveGame(thisPtr + 8, buffer, (char*)pkg + 8);
+        BGSPackageDataList_SaveGame(thisPtr + 8, apSaveGameBuffer, (char*)pkg + 8);
     }
     if (*(void* *)&((fields::CustomActorPackageData *)thisPtr)->pProcedureExecState != 0)
     {
         void* name = ((ProcState*)*(void* *)&((fields::CustomActorPackageData *)thisPtr)->pProcedureExecState)->s5();
         const char* str = (const char*)BSFixedString_QString(name);
-        BGSSaveGameBuffer_SaveString(buffer, str, 0);
-        ((ProcState*)*(void* *)&((fields::CustomActorPackageData *)thisPtr)->pProcedureExecState)->s6(buffer, thisPtr);
+        BGSSaveGameBuffer_SaveString(apSaveGameBuffer, str, 0);
+        ((ProcState*)*(void* *)&((fields::CustomActorPackageData *)thisPtr)->pProcedureExecState)->s6(apSaveGameBuffer, thisPtr);
     }
     else
     {
-        BGSSaveGameBuffer_SaveString(buffer, (const char*)str_empty, 0);
+        BGSSaveGameBuffer_SaveString(apSaveGameBuffer, (const char*)str_empty, 0);
     }
 }
 }   // namespace ns_CustomActorPackageData_SaveGame
@@ -289,9 +289,9 @@ typedef void (*SetFormFn)(void* object, TESForm* form);
 typedef bool (*AcceptStateFn)(void* object, IProcedureTreeExecState* state);
 typedef const char* (*GetFormNameFn)(void* object);
 
-void CustomActorPackageData_InitLoadGame(CustomActorPackageData* self, ActorPackageLoadFormBuffer* data)
+void CustomActorPackageData_InitLoadGame(CustomActorPackageData* self, ActorPackageLoadFormBuffer* apCustomLoadGameBuffer)
 {
-    TESPackage* package = data->pPackage;
+    TESPackage* package = apCustomLoadGameBuffer->pPackage;
     TESCustomPackageData* custom = package ? package->GetCustomPackageData() : 0;
 
     if (package->type == 0x30)
@@ -303,7 +303,7 @@ void CustomActorPackageData_InitLoadGame(CustomActorPackageData* self, ActorPack
 
     if (self->execState)
     {
-        ((SetFormFn)self->execState->vtable->fn[8])(self->execState, data->pBuffer);
+        ((SetFormFn)self->execState->vtable->fn[8])(self->execState, apCustomLoadGameBuffer->pBuffer);
 
         if (!package->IsCreated() && custom && LinkedNode_GetFinalValue(custom))
         {
@@ -354,8 +354,8 @@ struct CustomActorPackageData {
     void* pProcedureExecState;
 };
 
-void CustomActorPackageData_SetProcedureExecState(CustomActorPackageData* self, void* value) {
-    self->pProcedureExecState = value;
+void CustomActorPackageData_SetProcedureExecState(CustomActorPackageData* self, void* apProcedureExecState) {
+    self->pProcedureExecState = apProcedureExecState;
 }
 }   // namespace ns_CustomActorPackageData_SetProcedureExecState
 
@@ -432,10 +432,10 @@ namespace ns_CustomPackage_lambda_9f491239_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool CustomPackage_lambda_9f491239_operator_call(unsigned int* apValue, void** appObject)
+bool CustomPackage_lambda_9f491239_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_CustomPackage_lambda_9f491239_operator_call
@@ -445,10 +445,10 @@ namespace ns_CustomPackage_lambda_07d9a14d_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool CustomPackage_lambda_07d9a14d_operator_call(unsigned int* apValue, void** appObject)
+bool CustomPackage_lambda_07d9a14d_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_CustomPackage_lambda_07d9a14d_operator_call
@@ -460,10 +460,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool CustomPackage_lambda_6d721d22_operator_call(void* context, ManagedObject* const& object)
+bool CustomPackage_lambda_6d721d22_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -480,10 +480,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool CustomPackage_lambda_6d721d22_helper_func_cdecl(ManagedObject* const& object)
+bool CustomPackage_lambda_6d721d22_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -499,9 +499,9 @@ namespace ns_CustomPackage_lambda_c50e543d_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool CustomPackage_lambda_c50e543d_operator_call(void*, void** handle)
+bool CustomPackage_lambda_c50e543d_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_CustomPackage_lambda_c50e543d_operator_call
@@ -511,9 +511,9 @@ namespace ns_CustomPackage_lambda_c50e543d_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
-bool CustomPackage_lambda_c50e543d_helper_func_cdecl(void* entry)
+bool CustomPackage_lambda_c50e543d_helper_func_cdecl(void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_CustomPackage_lambda_c50e543d_helper_func_cdecl
@@ -531,10 +531,10 @@ struct TypeMatcher {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int CustomPackage_lambda_ba67d884_operator_call(TypeMatcher* matcher, Form** slot)
+int CustomPackage_lambda_ba67d884_operator_call(TypeMatcher* matcher, Form** arEquippedItem)
 {
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, slot);
+    if ((*arEquippedItem)->formType == *matcher->type)
+        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
     return 1;
 }
 }   // namespace ns_CustomPackage_lambda_ba67d884_operator_call
@@ -569,9 +569,9 @@ struct Functor
     }
 };
 
-uint32_t CustomPackage_lambda_f1ff24dc_operator_call(Functor* self, Form** form)
+uint32_t CustomPackage_lambda_f1ff24dc_operator_call(Functor* self, Form** arEquippedItem)
 {
-    return (*self)(form);
+    return (*self)(arEquippedItem);
 }
 }   // namespace ns_CustomPackage_lambda_f1ff24dc_operator_call
 

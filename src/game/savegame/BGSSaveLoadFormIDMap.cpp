@@ -453,15 +453,15 @@ struct BGSSaveLoadFormIDMap
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 unsigned char TESDataHandler_IsFormIDCreated(unsigned __int64);
 
-unsigned int BGSSaveLoadFormIDMap::GetFormID(unsigned int auiArg1)
+unsigned int BGSSaveLoadFormIDMap::GetFormID(unsigned int aiFormIDIndex)
 {
 	unsigned char formIDCreated = TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_TESDataHandler);
 	if ((unsigned char)formIDCreated)
 	{
-	return (unsigned int)auiArg1;
+	return (unsigned int)aiFormIDIndex;
 	}
 	unsigned int hv0;
-	bool r1 = Get(IndexToFormIDMap, (unsigned int)auiArg1, hv0);
+	bool r1 = Get(IndexToFormIDMap, (unsigned int)aiFormIDIndex, hv0);
 	if (r1)
 	{
 	return hv0;
@@ -540,10 +540,10 @@ inline void WriteId(SaveWriter* writer, uint32_t id)
     SaveGameDataToFileFunction(writer, &id, sizeof(id));
 }
 
-void BGSSaveLoadFormIDMap::BGSSaveLoadFormIDMap_Save(SaveWriter* writer) const
+void BGSSaveLoadFormIDMap::BGSSaveLoadFormIDMap_Save(SaveWriter* apFile) const
 {
-    const uint32_t count = iCurrentIndex - 1;
-    SaveGameDataToFileFunction(writer, &count, sizeof(count));
+    const uint32_t icount = iCurrentIndex - 1;
+    SaveGameDataToFileFunction(apFile, &icount, sizeof(icount));
     for (uint32_t id = 1; id < iCurrentIndex; ++id)
     {
         uint32_t mappedId;
@@ -554,7 +554,7 @@ void BGSSaveLoadFormIDMap::BGSSaveLoadFormIDMap_Save(SaveWriter* writer) const
             if (!FindMappedId(id, mappedId))
                 mappedId = 0;
         }
-        WriteId(writer, mappedId);
+        WriteId(apFile, mappedId);
     }
 }
 }   // namespace ns_BGSSaveLoadFormIDMap_Save
@@ -606,20 +606,20 @@ inline uint32_t ResolveID(uint32_t formID)
     return formID;
 }
 
-void BGSSaveLoadFormIDMap::Load(Stream* stream)
+void BGSSaveLoadFormIDMap::Load(Stream* apFile)
 {
     BGSSaveLoadFormIDMap_Clear(this);
-    uint32_t count = 0;
-    LoadGameDataFromFileFunction(stream, &count, 4);
-    for (uint32_t i = 0; i < count; ++i)
+    uint32_t icount = 0;
+    LoadGameDataFromFileFunction(apFile, &icount, 4);
+    for (uint32_t i = 0; i < icount; ++i)
     {
-        uint32_t formID = 0;
-        LoadGameDataFromFileFunction(stream, &formID, 4);
-        uint32_t id = ResolveID(formID);
+        uint32_t iformID = 0;
+        LoadGameDataFromFileFunction(apFile, &iformID, 4);
+        uint32_t iconvertedFormID = ResolveID(iformID);
         bool inserted;
-        if (id)
-            idToIndex.Insert(id, iCurrentIndex, inserted);
-        indexToId.Insert(iCurrentIndex, id, inserted);
+        if (iconvertedFormID)
+            idToIndex.Insert(iconvertedFormID, iCurrentIndex, inserted);
+        indexToId.Insert(iCurrentIndex, iconvertedFormID, inserted);
         ++iCurrentIndex;
     }
 }
@@ -688,10 +688,10 @@ namespace ns_BGSSaveLoadFormIDMap_lambda_7b450ed6_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSSaveLoadFormIDMap_lambda_7b450ed6_operator_call(unsigned int* apValue, void** appObject)
+bool BGSSaveLoadFormIDMap_lambda_7b450ed6_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_BGSSaveLoadFormIDMap_lambda_7b450ed6_operator_call
@@ -712,9 +712,9 @@ namespace ns_BGSSaveLoadFormIDMap_lambda_06bb739e_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool BGSSaveLoadFormIDMap_lambda_06bb739e_helper_func_cdecl(void* apArg)
+bool BGSSaveLoadFormIDMap_lambda_06bb739e_helper_func_cdecl(void* aHandle)
 {
-	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, apArg);
+	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
 	return true;
 }
 }   // namespace ns_BGSSaveLoadFormIDMap_lambda_06bb739e_helper_func_cdecl

@@ -26,10 +26,10 @@ namespace ns_ActorStateManager_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool ActorStateManager_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
+bool ActorStateManager_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_ActorStateManager_lambda_3917b636_operator_call
@@ -47,10 +47,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool ActorStateManager_lambda_4b841932_operator_call(void* context, Entry** item)
+bool ActorStateManager_lambda_4b841932_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -696,9 +696,9 @@ uint32_t ActorStateManager_lambda_90ece5ea_operator_call(CountCallback* self, Co
             sink.value = &scale;
             BGSInventoryItem_ForEachStack_lambda_81e8e7cb(entry, &sink);
             float multiplier = real_3f800000;
-            BGSObjectInstance source;
-            BGSObjectInstance_ctor_TESForm(&source, target, 0);
-            BGSEntryPoint_HandleEntryPoint(0x7d, *self->actor, &source, &multiplier);
+            BGSObjectInstance ammoInstance;
+            BGSObjectInstance_ctor_TESForm(&ammoInstance, target, 0);
+            BGSEntryPoint_HandleEntryPoint(0x7d, *self->actor, &ammoInstance, &multiplier);
             uint32_t allowed = (uint32_t)(multiplier * scale * (float)target->count);
             if (args->owner)
             {
@@ -707,7 +707,7 @@ uint32_t ActorStateManager_lambda_90ece5ea_operator_call(CountCallback* self, Co
                     allowed = cap;
             }
             *self->result = allowed > args->limit->amount;
-            TBO_InstanceData* object = source.spInstanceData;
+            TBO_InstanceData* object = ammoInstance.spInstanceData;
             if (object && _InterlockedDecrement(&object->uiRefCount) == 0)
                 object->DeleteThis(1);
         }
@@ -757,9 +757,9 @@ struct HealthMaxFunctor {
     }
 };
 
-int ActorStateManager_lambda_81e8e7cb_operator_call(HealthMaxFunctor* self, StackEntry* entry)
+int ActorStateManager_lambda_81e8e7cb_operator_call(HealthMaxFunctor* self, StackEntry* arStack)
 {
-    return (*self)(entry);
+    return (*self)(arStack);
 }
 }   // namespace ns_ActorStateManager_lambda_81e8e7cb_operator_call
 
@@ -768,10 +768,10 @@ namespace ns_ActorStateManager_lambda_0021e69d_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool ActorStateManager_lambda_0021e69d_operator_call(unsigned int* apValue, void** appObject)
+bool ActorStateManager_lambda_0021e69d_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_ActorStateManager_lambda_0021e69d_operator_call
@@ -781,10 +781,10 @@ namespace ns_ActorStateManager_lambda_1c49c661_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
-bool ActorStateManager_lambda_1c49c661_operator_call(unsigned int* apValue, void** appObject)
+bool ActorStateManager_lambda_1c49c661_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_ActorStateManager_lambda_1c49c661_operator_call
@@ -794,10 +794,10 @@ namespace ns_ActorStateManager_lambda_5c083000_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_Streamer_RescheduleEntry_BSShaderData(void* apList, void* apObject, unsigned int auiValue);
 
-bool ActorStateManager_lambda_5c083000_operator_call(unsigned int* apValue, void** appObject)
+bool ActorStateManager_lambda_5c083000_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSShaderData(BSTSingletonSDMBase_pinstanceS_BSMaterialDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSShaderData(BSTSingletonSDMBase_pinstanceS_BSMaterialDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_ActorStateManager_lambda_5c083000_operator_call
@@ -807,10 +807,10 @@ namespace ns_ActorStateManager_lambda_191be328_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool ActorStateManager_lambda_191be328_operator_call(unsigned int* apValue, void** appObject)
+bool ActorStateManager_lambda_191be328_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_ActorStateManager_lambda_191be328_operator_call
@@ -820,10 +820,10 @@ namespace ns_ActorStateManager_lambda_d7f2caee_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool ActorStateManager_lambda_d7f2caee_operator_call(unsigned int* apValue, void** appObject)
+bool ActorStateManager_lambda_d7f2caee_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_ActorStateManager_lambda_d7f2caee_operator_call
@@ -841,10 +841,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool ActorStateManager_lambda_c741ead7_operator_call(void* context, Entry** item)
+bool ActorStateManager_lambda_c741ead7_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -862,10 +862,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool ActorStateManager_lambda_c741ead7_helper_func_cdecl(ManagedObject* const& object)
+bool ActorStateManager_lambda_c741ead7_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -881,9 +881,9 @@ namespace ns_ActorStateManager_lambda_13e161d1_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool ActorStateManager_lambda_13e161d1_operator_call(void*, void** handle)
+bool ActorStateManager_lambda_13e161d1_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
     return true;
 }
 }   // namespace ns_ActorStateManager_lambda_13e161d1_operator_call
@@ -893,9 +893,9 @@ namespace ns_ActorStateManager_lambda_13e161d1_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool ActorStateManager_lambda_13e161d1_helper_func_cdecl(void* apArg)
+bool ActorStateManager_lambda_13e161d1_helper_func_cdecl(void* aHandle)
 {
-	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, apArg);
+	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
 	return true;
 }
 }   // namespace ns_ActorStateManager_lambda_13e161d1_helper_func_cdecl
@@ -906,9 +906,9 @@ namespace ns_ActorStateManager_lambda_1ffa3c48_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 extern void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* database, void** handle);
 
-bool ActorStateManager_lambda_1ffa3c48_operator_call(void*, void** handle)
+bool ActorStateManager_lambda_1ffa3c48_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, handle);
+    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, aHandle);
     return true;
 }
 }   // namespace ns_ActorStateManager_lambda_1ffa3c48_operator_call
@@ -918,9 +918,9 @@ namespace ns_ActorStateManager_lambda_1ffa3c48_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool ActorStateManager_lambda_1ffa3c48_helper_func_cdecl(void* apArg)
+bool ActorStateManager_lambda_1ffa3c48_helper_func_cdecl(void* aHandle)
 {
-	BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, apArg);
+	BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, aHandle);
 	return true;
 }
 }   // namespace ns_ActorStateManager_lambda_1ffa3c48_helper_func_cdecl
@@ -932,10 +932,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool ActorStateManager_lambda_824ecf8d_operator_call(void* context, ManagedObject* const& object)
+bool ActorStateManager_lambda_824ecf8d_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -952,10 +952,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool ActorStateManager_lambda_824ecf8d_helper_func_cdecl(ManagedObject* const& object)
+bool ActorStateManager_lambda_824ecf8d_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -981,9 +981,9 @@ namespace ns_ActorStateManager_lambda_1c552f97_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool ActorStateManager_lambda_1c552f97_helper_func_cdecl(void* apArg)
+bool ActorStateManager_lambda_1c552f97_helper_func_cdecl(void* aHandle)
 {
-	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, apArg);
+	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
 	return true;
 }
 }   // namespace ns_ActorStateManager_lambda_1c552f97_helper_func_cdecl
@@ -1001,10 +1001,10 @@ struct TypeMatcher {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int ActorStateManager_lambda_ae3f6e45_operator_call(TypeMatcher* matcher, Form** slot)
+int ActorStateManager_lambda_ae3f6e45_operator_call(TypeMatcher* matcher, Form** arEquippedItem)
 {
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, slot);
+    if ((*arEquippedItem)->formType == *matcher->type)
+        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
     return 1;
 }
 }   // namespace ns_ActorStateManager_lambda_ae3f6e45_operator_call
@@ -1039,9 +1039,9 @@ struct Functor
     }
 };
 
-uint32_t ActorStateManager_lambda_ffd01c54_operator_call(Functor* self, Form** form)
+uint32_t ActorStateManager_lambda_ffd01c54_operator_call(Functor* self, Form** arEquippedItem)
 {
-    return (*self)(form);
+    return (*self)(arEquippedItem);
 }
 }   // namespace ns_ActorStateManager_lambda_ffd01c54_operator_call
 
@@ -1090,12 +1090,12 @@ struct ItemArray
     BSTArrayBase base;
 };
 
-uint32_t ItemArray::BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_7536d0e8(TypeFilter& filter)
+uint32_t ItemArray::BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_7536d0e8(TypeFilter& functor)
 {
     uint32_t result = 1;
     for (Item& item : *this)
     {
-        result = filter(item);
+        result = functor(item);
         if (result != 1)
             break;
     }
@@ -1157,7 +1157,7 @@ struct AIProcess
 };
 
 // Under the owner's lock, visits every entry whose target has this type until the visitor stops (result other than 1).
-int AIProcess::AIProcess_ForEachEquippedItem_lambda_febc7d42(uint8_t type, Visitor** visitor)
+int AIProcess::AIProcess_ForEachEquippedItem_lambda_febc7d42(uint8_t aeFormType, Visitor** arFunctor)
 {
     BSAutoLock guard(AIProcess_GetEquippedItemArrayLock());
     EntryArray* entries = AIProcess_GetEquippedItemArray();
@@ -1168,7 +1168,7 @@ int AIProcess::AIProcess_ForEachEquippedItem_lambda_febc7d42(uint8_t type, Visit
         Entry* last = entries->end();
         for (; it != last; ++it)
         {
-            result = it->target->type == type ? ActorStateManager_lambda_90ece5ea_operator_call(*visitor, it) : 1;
+            result = it->target->type == aeFormType ? ActorStateManager_lambda_90ece5ea_operator_call(*arFunctor, it) : 1;
             if (result != 1)
                 break;
         }
@@ -1323,11 +1323,11 @@ struct HandlePairList {
 };
 
 // Appends a copy of pair; returns its index.
-uint32_t HandlePairList::BSTArray_IDLE_REPLAY_DELAY_BSTSmallArrayHeapAllocator_16_Add(const IDLE_REPLAY_DELAY* pair) {
+uint32_t HandlePairList::BSTArray_IDLE_REPLAY_DELAY_BSTSmallArrayHeapAllocator_16_Add(const IDLE_REPLAY_DELAY* aValue) {
     BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<16> > functor(&allocator);
     uint32_t index = base.AddUninitialized(functor, allocator.GetCapacity(), sizeof(IDLE_REPLAY_DELAY));
     if (index != 0xffffffff) {
-        new (&static_cast<IDLE_REPLAY_DELAY*>(allocator.GetData())[index]) IDLE_REPLAY_DELAY(*pair);
+        new (&static_cast<IDLE_REPLAY_DELAY*>(allocator.GetData())[index]) IDLE_REPLAY_DELAY(*aValue);
     }
     return index;
 }

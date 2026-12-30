@@ -55,14 +55,14 @@ SingletonObj* BSTSingletonImplicit_ActorValue_QInstance();
 float MagicItem_GetCost(IngredientItem* self, uint32_t arg);
 }
 
-bool IngredientItem::IngredientItem_GetSkillUsageData(SkillUsageData* out) {
+bool IngredientItem::IngredientItem_GetSkillUsageData(SkillUsageData* arData) {
     if (!IsInvalid()) {
-        out->pSkill = BSTSingletonImplicit_ActorValue_QInstance()->unk28;
+        arData->pSkill = BSTSingletonImplicit_ActorValue_QInstance()->unk28;
         float scale = IngredientItem_fSkillUseModifier;
         if (scale == real_bf800000) {
             scale = fDefaultIngredientSkillUseModifier_uValue_str;
         }
-        out->fMagnitude = MagicItem_GetCost(this, 0) * scale;
+        arData->fMagnitude = MagicItem_GetCost(this, 0) * scale;
         return true;
     }
     return false;

@@ -33,9 +33,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbExtrapolatingTransitionEffect(Object* apArg1)
+void cleanupLoadedObjecthkbExtrapolatingTransitionEffect(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkbExtrapolatingTransitionEffect
 
@@ -45,9 +45,9 @@ void hkbExtrapolatingTransitionEffect_ctor_hkFinishLoadedObjectFlag(void* pObjec
 
 void* getVtablehkbExtrapolatingTransitionEffect()
 {
-    char object[0x2b0];
-    hkbExtrapolatingTransitionEffect_ctor_hkFinishLoadedObjectFlag(object, 0);
-    return *(void**)object;
+    char u[0x2b0];
+    hkbExtrapolatingTransitionEffect_ctor_hkFinishLoadedObjectFlag(u, 0);
+    return *(void**)u;
 }
 }   // namespace ns_getVtablehkbExtrapolatingTransitionEffect
 

@@ -65,9 +65,9 @@ struct hkbDetectCloseToGroundModifier
     void getInternalState(hkbDetectCloseToGroundModifierOutput* out) const;
 };
 
-void hkbDetectCloseToGroundModifier::getInternalState(hkbDetectCloseToGroundModifierOutput* out) const
+void hkbDetectCloseToGroundModifier::getInternalState(hkbDetectCloseToGroundModifierOutput* internalStateOut) const
 {
-    out->value = value;
+    internalStateOut->value = value;
 }
 }   // namespace ns_hkbDetectCloseToGroundModifier_getInternalState
 
@@ -88,9 +88,9 @@ struct hkbDetectCloseToGroundModifier
     void setInternalState(const hkbDetectCloseToGroundModifierRecord* in);
 };
 
-void hkbDetectCloseToGroundModifier::setInternalState(const hkbDetectCloseToGroundModifierRecord* in)
+void hkbDetectCloseToGroundModifier::setInternalState(const hkbDetectCloseToGroundModifierRecord* internalStateIn)
 {
-    value = in->value;
+    value = internalStateIn->value;
 }
 }   // namespace ns_hkbDetectCloseToGroundModifier_setInternalState
 
@@ -135,9 +135,9 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkbDetectCloseToGroundModifierInternalState_operator_new(unsigned long long value)
+void hkbDetectCloseToGroundModifierInternalState_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkbDetectCloseToGroundModifierInternalState_operator_new_2

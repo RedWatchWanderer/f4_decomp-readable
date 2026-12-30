@@ -423,7 +423,7 @@ void MemoryManager_UpdateInitState(void*, void*);
 void BSTArrayBase_ctor(void*);
 void BSTArray_NiPointer_QueuedFile_BSTSmallArrayHeapAllocator_40_Add(void*, void*);
 
-void QueuedFile::AddChild(Object3* apArg2)
+void QueuedFile::AddChild(Object3* apChild)
 {
     void* tmp;
     if (pChildren == 0)
@@ -447,14 +447,14 @@ void QueuedFile::AddChild(Object3* apArg2)
         }
         pChildren = (QueuedChildren*)value5;
     }
-    tmp = apArg2;
-    if (apArg2 != 0)
+    tmp = apChild;
+    if (apChild != 0)
     {
-        _InterlockedIncrement((long*)&apArg2->m30);
+        _InterlockedIncrement((long*)&apChild->m30);
         BSTArray_NiPointer_QueuedFile_BSTSmallArrayHeapAllocator_40_Add(&pChildren->m8, &tmp);
-        if (_InterlockedDecrement((long*)&apArg2->m30) == 0)
+        if (_InterlockedDecrement((long*)&apChild->m30) == 0)
         {
-            apArg2->vf0(1);
+            apChild->vf0(1);
         }
     }
 }
@@ -872,12 +872,12 @@ struct RefCounted {
     volatile long refCount;
 };
 
-extern "C" void QueuedChildren_Add(QueuedChildren* self, RefCounted** slot)
+extern "C" void QueuedChildren_Add(QueuedChildren* self, RefCounted** pthing)
 {
-    if (*slot != nullptr) {
+    if (*pthing != nullptr) {
         BSTArray_NiPointer_QueuedFile_BSTSmallArrayHeapAllocator_40_Add(reinterpret_cast<uint8_t*>(self) + 8);
     }
-    RefCounted* obj = *slot;
+    RefCounted* obj = *pthing;
     if (obj != nullptr) {
         if (_InterlockedDecrement(&obj->refCount) == 0) {
             obj->Release(1);
@@ -1042,13 +1042,13 @@ struct Owner {
 void QueuedFile_AddChild(QueuedFile* object, Owner* owner);
 
 // Replaces the owner's counted object and attaches the new one to the owner.
-void QueuedFile_SetParent(Owner* owner, QueuedFile* object)
+void QueuedFile_SetParent(Owner* owner, QueuedFile* apParent)
 {
     QueuedFile* old = owner->object;
-    if (old != object) {
-        if (object)
-            _InterlockedIncrement(&object->refCount);
-        owner->object = object;
+    if (old != apParent) {
+        if (apParent)
+            _InterlockedIncrement(&apParent->refCount);
+        owner->object = apParent;
         if (old && _InterlockedDecrement(&old->refCount) == 0)
             delete old;
     }

@@ -748,26 +748,26 @@ private:
 
 // src: PC_PDB_2019 0x1402af6d0
 void BGSDismembermentManager::AddFinalizeDismembermentPhysicsLoad(
-    ObjectRefHandle actorHandle,
-    BSTObjectArena<HavokBodySaveLoad, BSTObjectArenaScrapAlloc, 32>& havokBodies)
+    ObjectRefHandle ahActor,
+    BSTObjectArena<HavokBodySaveLoad, BSTObjectArenaScrapAlloc, 32>& arCachedPhysicsLoadData)
 {
-    FinalizeDismembermentData* found = 0;
+    FinalizeDismembermentData* pfinalizeData = 0;
     FinalizeDismembermentData* data;
     BSAutoLock<BSNonReentrantSpinLock> lock(FinalizeDismembermentMapLock);
-    if (FinalizeDismembermentMap.table.Contains(actorHandle))
+    if (FinalizeDismembermentMap.table.Contains(ahActor))
     {
-        FinalizeDismembermentMap.table.GetAt(actorHandle, found);
-        data = found;
+        FinalizeDismembermentMap.table.GetAt(ahActor, pfinalizeData);
+        data = pfinalizeData;
     }
     else
     {
         data = new FinalizeDismembermentData();
-        found = data;
-        FinalizeDismembermentMap.table.SetAt(actorHandle, found);
+        pfinalizeData = data;
+        FinalizeDismembermentMap.table.SetAt(ahActor, pfinalizeData);
     }
     BSTObjectArena<HavokBodySaveLoad, BSTObjectArenaHeapAlloc, 16>& dst = data->havokBodies;
     dst.Clear(true);
-    havokBodies.CopyTo(dst);
+    arCachedPhysicsLoadData.CopyTo(dst);
 }
 }   // namespace ns_BGSDismembermentManager_AddFinalizeDismembermentPhysicsLoad
 
@@ -2125,9 +2125,9 @@ private:
     void CheckLargeSize() const;
 };
 
-NiExtraData* NiExtraDataContainer::GetOrCreate(const BSFixedString& name) {
+NiExtraData* NiExtraDataContainer::GetOrCreate(const BSFixedString& arKey) {
     BSAutoLock<BSReadWriteLock, BSAutoWriteLockPolicy> guard(lock);
-    int idx = FindIndex(name);
+    int idx = FindIndex(arKey);
     if (idx >= 0) {
         return data[static_cast<unsigned int>(idx)];
     }
@@ -2200,10 +2200,10 @@ void NiExtraDataContainer_CheckLargeSize(NiExtraDataContainer* a_registry);
 
 // Under the write lock: returns the entry found for the key or, when there is none, a new one from the game's memory
 // manager, added to the array, which is then put back in order.
-RegistryEntry* NiExtraDataContainer::NiExtraDataContainer_GetOrCreate_lambda_fef31736(void* a_key)
+RegistryEntry* NiExtraDataContainer::NiExtraDataContainer_GetOrCreate_lambda_fef31736(void* arKey)
 {
 	WriteLockGuard guard(&lock);
-	int index = NiExtraDataContainer_FindIndex(this, a_key);
+	int index = NiExtraDataContainer_FindIndex(this, arKey);
 	if (index >= 0)
 		return static_cast<RegistryEntry**>(allocator.data)[static_cast<uint32_t>(index)];
 	if (MemoryManager_Instance_uiinitFence != 2)
@@ -2649,11 +2649,11 @@ public:
 // entry, the old root on its left and the node split off on its right.
 template <class T_Key, class T_Value, class T_Entry, class T_Allocator, unsigned int N, bool B>
 template <class T_Functor>
-bool BSTBTreePolicy<T_Key, T_Value, T_Entry, T_Allocator, N, B>::InsertEntry(Node*& arpNode, const T_Key& arKey, const T_Value& arValue, T_Functor& arFunctor, bool abRequireUnique)
+bool BSTBTreePolicy<T_Key, T_Value, T_Entry, T_Allocator, N, B>::InsertEntry(Node*& arpNode, const T_Key& arKey, const T_Value& arValue, T_Functor& arPreviousValue, bool abRequireUnique)
 {
     EntryAccum accum;
     unsigned int uiheightModified = 0;
-    PreviousValueInvokedDetect<T_Functor> pvhid(arFunctor);
+    PreviousValueInvokedDetect<T_Functor> pvhid(arPreviousValue);
 
     Node* pOldRoot = arpNode;
     bool bInserted = this->template InsertEntry<PreviousValueInvokedDetect<T_Functor> >(pOldRoot, uiheightModified, accum, arKey, arValue, pvhid, abRequireUnique);
@@ -2773,23 +2773,23 @@ private:
 // src: PC_PDB_2019 0x1402ba0d0
 template <class Key, class Value, class Entry, class Allocator, unsigned int NodeSize, unsigned int Flags>
 template <class Functor>
-bool BSTBTreePolicy<Key, Value, Entry, Allocator, NodeSize, Flags>::InsertEntry(Node*& root, const Key& key, const Value& value, Functor& functor, bool replace)
+bool BSTBTreePolicy<Key, Value, Entry, Allocator, NodeSize, Flags>::InsertEntry(Node*& arpNode, const Key& arKey, const Value& arValue, Functor& arPreviousValue, bool abRequireUnique)
 {
     EntryAccum accum;
-    unsigned int promoted = 0;
-    Node* oldRoot = root;
-    PreviousValueInvokedDetect<Functor> detect(functor);
-    bool result = InsertEntry(oldRoot, promoted, accum, key, value, detect, replace);
-    if (promoted)
+    unsigned int uiheightModified = 0;
+    Node* oldRoot = arpNode;
+    PreviousValueInvokedDetect<Functor> pvhid(arPreviousValue);
+    bool result = InsertEntry(oldRoot, uiheightModified, accum, arKey, arValue, pvhid, abRequireUnique);
+    if (uiheightModified)
     {
         Node* newRoot = NewNode();
         newRoot->count = 1;
         newRoot->children[0] = oldRoot;
         new (&newRoot->entries[0]) Entry(accum.entry);
         newRoot->children[1] = accum.right;
-        root = newRoot;
+        arpNode = newRoot;
     }
-    size += detect.added;
+    size += pvhid.added;
     return result;
 }
 

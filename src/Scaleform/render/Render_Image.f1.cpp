@@ -39,12 +39,12 @@ void Scaleform::Render::Image::GetUVGenMatrix(Matrix2x4<float>* mat, TextureMana
     Scaleform::Render::Texture* r = ((Scaleform::Render::GetTextureFn)(*(void***)this)[21])(this, manager);
     if (r)
     {
-        Scaleform::Render::Matrix2x4<float> uvGenMatrix;
         Scaleform::Render::Matrix2x4<float> invImageMatrix;
-        if (((Scaleform::Render::GetUvOverrideFn)(*(void***)this)[16])(this, &uvGenMatrix))
+        Scaleform::Render::Matrix2x4<float> uvGenMatrix;
+        if (((Scaleform::Render::GetUvOverrideFn)(*(void***)this)[16])(this, &invImageMatrix))
         {
-            ((Scaleform::Render::GetMatrixFn)(*(void***)r)[7])(r, &invImageMatrix);
-            Scaleform_Render_Matrix2x4_float_SetToAppend_2(mat, &uvGenMatrix, &invImageMatrix);
+            ((Scaleform::Render::GetMatrixFn)(*(void***)r)[7])(r, &uvGenMatrix);
+            Scaleform_Render_Matrix2x4_float_SetToAppend_2(mat, &invImageMatrix, &uvGenMatrix);
         }
         else
         {

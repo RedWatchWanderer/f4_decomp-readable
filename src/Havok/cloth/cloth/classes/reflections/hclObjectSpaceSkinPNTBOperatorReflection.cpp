@@ -14,9 +14,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthclObjectSpaceSkinPNTBOperator(Object* apArg1)
+void cleanupLoadedObjecthclObjectSpaceSkinPNTBOperator(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthclObjectSpaceSkinPNTBOperator
 

@@ -289,7 +289,7 @@ void FillDamageTypeInfo(const BGSInventoryItem &arItem,
       weapInstance.spInstanceData
           ? static_cast<TESObjectWEAP::InstanceData *>(weapInstance.spInstanceData)->pAmmo
           : static_cast<TESObjectWEAP *>(weapInstance.pObject)->WeaponData.pAmmo;
-  float fDamage = CombatFormulas_GetWeaponDisplayDamage(
+  float fdamage = CombatFormulas_GetWeaponDisplayDamage(
       weapInstance, ammo,
       apStack ? ExtraDataList_GetHealthPerc(apStack->spExtra) : 1.0f);
   if (InventoryUserUIUtils_GetNumDamagePositions()) {
@@ -332,14 +332,14 @@ void FillDamageTypeInfo(const BGSInventoryItem &arItem,
       }
     } while (++key - 1 < InventoryUserUIUtils_GetNumDamagePositions());
   }
-  if (fabsf(fDamage) > 0.0001f)
+  if (fabsf(fdamage) > 0.0001f)
     aDamageValuesPerType.AddDamage(
-        InventoryUserUIUtils_GetDamageTypePosition_ActorValueInfo(*BSTSingletonImplicit_ActorValue_QInstance().pDAMAGE_RESISTANCE), fDamage);
+        InventoryUserUIUtils_GetDamageTypePosition_ActorValueInfo(*BSTSingletonImplicit_ActorValue_QInstance().pDAMAGE_RESISTANCE), fdamage);
   if (data) {
     float generalDamageMult = 1.0f;
     BGSObjectInstance playerInstance(pPlayer, 0);
     BGSEntryPoint_HandleEntryPoint(0x23, pPlayer, &weapInstance, 0, &generalDamageMult);
-    VisitDamage visit = {weapInstance, generalDamageMult, fDamage, // Q14: the damage-type visit captures, kept for the bytes (the PDB lists no such local); 1113 B with it (exact), 1112 B without it with 537 bytes differing
+    VisitDamage visit = {weapInstance, generalDamageMult, fdamage, // Q14: the damage-type visit captures, kept for the bytes (the PDB lists no such local); 1113 B with it (exact), 1112 B without it with 537 bytes differing
                          aDamageValuesPerType};
     auto types = data->pDamageTypesA; // the damage-type array
     if (types) {

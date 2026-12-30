@@ -308,25 +308,25 @@ struct Blob
 
 void DirectX_Blob_Release(Blob* buffer);
 
-int32_t Blob::DirectX_Blob_Initialize(size_t bytes)
+int32_t Blob::DirectX_Blob_Initialize(size_t size)
 {
     const int32_t invalidArgument = static_cast<int32_t>(0x80070057u);
     const int32_t outOfMemory = static_cast<int32_t>(0x8007000eu);
-    if (!bytes)
+    if (!size)
         return invalidArgument;
 
     DirectX_Blob_Release(this);
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    _buffer = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, bytes, 16, true);
+    _buffer = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 16, true);
     if (!_buffer)
     {
         DirectX_Blob_Release(this);
         return outOfMemory;
     }
 
-    _size = bytes;
+    _size = size;
     return 0;
 }
 }   // namespace ns_DirectX_Blob_Initialize

@@ -43,16 +43,16 @@ struct BGSStoryManagerQuestNode
 };
 
 // Adds the entry once: appended when no position is given, otherwise inserted there.
-void BGSStoryManagerQuestNode::BGSStoryManagerQuestNode_AddChild(Entry* entry, int position)
+void BGSStoryManagerQuestNode::BGSStoryManagerQuestNode_AddChild(Entry* apChild, int aiAtIndex)
 {
-    if (entry)
+    if (apChild)
     {
-        if (entries.Find(entry) == 0xFFFFFFFF)
+        if (entries.Find(apChild) == 0xFFFFFFFF)
         {
-            if (position == -1)
-                entries.PushBack(entry);
+            if (aiAtIndex == -1)
+                entries.PushBack(apChild);
             else
-                entries.BSTArray_TESQuest_BSTArrayHeapAllocator_Insert(position, entry);
+                entries.BSTArray_TESQuest_BSTArrayHeapAllocator_Insert(aiAtIndex, apChild);
         }
     }
 }
@@ -128,14 +128,14 @@ struct ItemArray {
 
 bool BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& allocator, void* block, uint32_t capacity, uint32_t index, uint32_t itemSize);
 
-bool BSTArray_TESQuest_BSTArrayHeapAllocator_Insert(ItemArray* array, uint32_t index, void* const* value)
+bool BSTArray_TESQuest_BSTArrayHeapAllocator_Insert(ItemArray* array, uint32_t aiIndex, void* const* aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    bool grown = BSTArrayBase_InsertUninitialized(&array->base, functor, array->allocator.data, array->allocator.capacity, index, sizeof(void*));
+    bool grown = BSTArrayBase_InsertUninitialized(&array->base, functor, array->allocator.data, array->allocator.capacity, aiIndex, sizeof(void*));
     if (grown) {
-        void** element = static_cast<void**>(array->allocator.data) + index;
+        void** element = static_cast<void**>(array->allocator.data) + aiIndex;
         if (element != nullptr) {
-            *element = *value;
+            *element = *aValue;
         }
     }
     return grown;
@@ -153,11 +153,11 @@ public:
 void BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, void* data, uint32_t capacity, uint32_t count, uint32_t itemSize);
 
 // Changes the array to the count, growing through the allocator.
-void Array::BSTArray_TESQuest_BSTArrayHeapAllocator_InsertUninitialized(uint32_t count)
+void Array::BSTArray_TESQuest_BSTArrayHeapAllocator_InsertUninitialized(uint32_t aiIndex)
 {
     uint32_t oldCapacity = capacity;
     void* oldData = data;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_InsertUninitialized(this, functor, oldData, oldCapacity, count, 8);
+    BSTArrayBase_InsertUninitialized(this, functor, oldData, oldCapacity, aiIndex, 8);
 }
 }   // namespace ns_BSTArray_TESQuest_BSTArrayHeapAllocator_InsertUninitialized

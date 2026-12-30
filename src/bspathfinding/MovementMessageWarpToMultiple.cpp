@@ -157,13 +157,13 @@ public:
     BSTArrayBase targetCount;        // 20
 };
 
-void MovementMessageWarpToMultiple::Write(BSPathingStreamWrite& stream)
+void MovementMessageWarpToMultiple::Write(BSPathingStreamWrite& arStream)
 {
     uint32_t count = targetCount.size;
-    stream.WriteCount(count);
+    arStream.WriteCount(count);
     for (uint32_t i = 0; i < count; ++i) {
         WarpTarget& target = ((WarpTarget*)targets.data)[i];
-        target.Write(stream);
+        target.Write(arStream);
     }
 }
 }   // namespace ns_MovementMessageWarpToMultiple_Write
@@ -176,7 +176,7 @@ struct MovementMessageWarpToMultiple {
 };
 
 extern "C" void BSPathingStream_Trait_Read_MovementMessageWarpToLocation(unsigned __int64, void*);
-void MovementMessageWarpToMultiple_Read(MovementMessageWarpToMultiple* self, unsigned __int64 a) { BSPathingStream_Trait_Read_MovementMessageWarpToLocation(a, self->m_arr); }
+void MovementMessageWarpToMultiple_Read(MovementMessageWarpToMultiple* self, unsigned __int64 arStream) { BSPathingStream_Trait_Read_MovementMessageWarpToLocation(arStream, self->m_arr); }
 }   // namespace ns_MovementMessageWarpToMultiple_Read
 
 // @f4 0x142535f00
@@ -230,10 +230,10 @@ struct Owner50
     Entry50* entries;
 };
 
-void BSTArray_ConstructItems_MovementMessageWarpToLocation(Owner50* owner, uint32_t index, uint32_t count, void* aP0, void* aP1)
+void BSTArray_ConstructItems_MovementMessageWarpToLocation(Owner50* owner, uint32_t aiStartIndex, uint32_t aiCount, void* aP0, void* aP1)
 {
-    Entry50* entry = &owner->entries[index];
-    for (uint32_t i = 0; i < count; ++i)
+    Entry50* entry = &owner->entries[aiStartIndex];
+    for (uint32_t i = 0; i < aiCount; ++i)
     {
         if (entry)
             MovementMessageWarpToLocation_ctor_BSPathingLocation(entry, aP0, aP1);
@@ -307,11 +307,11 @@ struct LocalAutoRegisterCreator {
 };
 
 // src: RTTI - AutoRegisterCreator<ZeroPitchHandler, ...> constructor: register this creator under `name`.
-LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_MovementMessageWarpToMultiple(const FixedString& name)
+LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_MovementMessageWarpToMultiple(const FixedString& arIdentifier)
 {
     vftable = AutoRegisterFactory_vftable_MovementMessageWarpToMultiple;
     void* self = this;
-    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_MovementMessageActorCollision_2(BSTSingletonImplicit_QInstance_MovementMessage()->factories, name, self);
+    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_MovementMessageActorCollision_2(BSTSingletonImplicit_QInstance_MovementMessage()->factories, arIdentifier, self);
     vftable = AutoRegisterCreator_vftable_MovementMessageWarpToMultiple;
     return this;
 }
@@ -359,19 +359,19 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_MovementMessa
 void BSTScatterTableBase_Rehash_MovementMessage(FactoryManager* manager);
 
 // Registers the factory with the factory manager, retrying until the registration is accepted.
-Factory* AutoRegisterPathing_ctor_MovementMessageWarpToMultiple(Factory* factory, uint32_t id)
+Factory* AutoRegisterPathing_ctor_MovementMessageWarpToMultiple(Factory* factory, uint32_t aiIdentifier)
 {
     bool inserted;
     uint32_t hash;
     Factory* owner;
 
     owner = factory;
-    uint32_t key = id;
+    uint32_t key = aiIdentifier;
     factory->vtable = &AutoRegisterFactory_vftable_MovementMessageWarpToMultiple;
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_MovementMessage()->manager;
     BSCRC32_GenerateCRC_2(&hash, key, 0);
     uint32_t bucket = hash;
-    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_MovementMessage_MovementMessageActorCollision(manager, manager->registry, bucket, &id, &owner, &inserted)) {
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_MovementMessage_MovementMessageActorCollision(manager, manager->registry, bucket, &aiIdentifier, &owner, &inserted)) {
         BSTScatterTableBase_Rehash_MovementMessage(manager);
     }
     factory->vtable = &AutoRegisterPathing_vftable_MovementMessageWarpToMultiple;
@@ -669,10 +669,10 @@ struct MovementMessageWarpToLocationArray : BSTArrayHeapAllocator, BSTArrayBase 
 };
 
 // Default-constructs count items from start, in place (placement new: the address is tested for null first).
-void MovementMessageWarpToLocationArray::ConstructDefaultItems(uint32_t start, uint32_t count)
+void MovementMessageWarpToLocationArray::ConstructDefaultItems(uint32_t aiStartIndex, uint32_t aiCount)
 {
-    MovementMessageWarpToLocation* item = &static_cast<MovementMessageWarpToLocation*>(data)[start];
-    for (uint32_t i = 0; i < count; i++) {
+    MovementMessageWarpToLocation* item = &static_cast<MovementMessageWarpToLocation*>(data)[aiStartIndex];
+    for (uint32_t i = 0; i < aiCount; i++) {
         if (item) {
             item->MovementMessageWarpToLocation_ctor();
         }
@@ -709,10 +709,10 @@ struct ElementArray
     Element* elements;
 };
 
-void BSTArray_DestructItems_MovementMessageWarpToLocation(ElementArray* array, uint32_t start, uint32_t count)
+void BSTArray_DestructItems_MovementMessageWarpToLocation(ElementArray* array, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    Element* element = &array->elements[start];
-    for (uint32_t i = 0; i < count; ++i)
+    Element* element = &array->elements[aiStartIndex];
+    for (uint32_t i = 0; i < aiCount; ++i)
     {
         element->unk00(0);
         ++element;
@@ -733,17 +733,17 @@ struct Arr {
     Elem* data;
 };
 
-extern "C" bool BSPathingStream_Trait_Read_MovementMessageWarpToLocation(BSPathingStreamRead* self, Arr* arr)
+extern "C" bool BSPathingStream_Trait_Read_MovementMessageWarpToLocation(BSPathingStreamRead* self, Arr* arRetVal)
 {
     uint32_t count;
     void** vtbl = *reinterpret_cast<void***>(self);
     reinterpret_cast<void(*)(BSPathingStreamRead*, uint32_t*)>(vtbl[4])(self, &count);
-    BSTArray_MovementMessageWarpToLocation_BSTArrayHeapAllocator_SetSize(arr, count);
+    BSTArray_MovementMessageWarpToLocation_BSTArrayHeapAllocator_SetSize(arRetVal, count);
     uint32_t i = 0;
     if (count > 0) {
         do {
             Elem* elem = reinterpret_cast<Elem*>(
-                reinterpret_cast<uint8_t*>(arr->data) + static_cast<uint64_t>(i) * 0x50);
+                reinterpret_cast<uint8_t*>(arRetVal->data) + static_cast<uint64_t>(i) * 0x50);
             void** evtbl = *reinterpret_cast<void***>(elem);
             reinterpret_cast<void(*)(Elem*, BSPathingStreamRead*)>(evtbl[4])(elem, self);
             ++i;
@@ -764,9 +764,9 @@ struct MovementMessageWarpToLocation {
 };
 
 // Lets the visitor it is given visit the object (the visitor's virtual function 4) and answers true.
-bool BSPathingStream_Trait_MovementMessageWarpToLocation_Read(void* object, MovementMessageWarpToLocation* visitor)
+bool BSPathingStream_Trait_MovementMessageWarpToLocation_Read(void* arStream, MovementMessageWarpToLocation* arVal)
 {
-    visitor->Visit(object);
+    arVal->Visit(arStream);
     return true;
 }
 }   // namespace ns_BSPathingStream_Trait_MovementMessageWarpToLocation_Read
@@ -818,28 +818,28 @@ struct DynArray : public ArrAlloc {
     bool BSTArray_MovementMessageWarpToLocation_BSTArrayHeapAllocator_SetSize(uint32_t newSize);
 };
 
-bool DynArray::BSTArray_MovementMessageWarpToLocation_BSTArrayHeapAllocator_SetSize(uint32_t newSize) {
+bool DynArray::BSTArray_MovementMessageWarpToLocation_BSTArrayHeapAllocator_SetSize(uint32_t aiNewSize) {
     bool ok = true;
-    if (newSize == 0) {
+    if (aiNewSize == 0) {
         Clear();
-    } else if (newSize == size) {
+    } else if (aiNewSize == size) {
         ok = true;
-    } else if (newSize > capacity) {
+    } else if (aiNewSize > capacity) {
         if (capacity == 0) {
-            ok = BSTArrayHeapAllocator_Allocate(this, newSize, sizeof(ArrElem));
+            ok = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(ArrElem));
         } else {
-            ok = BSTArrayHeapAllocator_Reallocate(this, newSize, size, 0, 0, sizeof(ArrElem));
+            ok = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(ArrElem));
         }
         if (ok) {
-            BSTArray_ConstructDefaultItems_MovementMessageWarpToLocation(this, size, newSize - size);
+            BSTArray_ConstructDefaultItems_MovementMessageWarpToLocation(this, size, aiNewSize - size);
         }
-    } else if (newSize < size) {
-        BSTArray_DestructItems_MovementMessageWarpToLocation(this, newSize, size - newSize);
+    } else if (aiNewSize < size) {
+        BSTArray_DestructItems_MovementMessageWarpToLocation(this, aiNewSize, size - aiNewSize);
     } else {
-        BSTArray_ConstructDefaultItems_MovementMessageWarpToLocation(this, size, newSize - size);
+        BSTArray_ConstructDefaultItems_MovementMessageWarpToLocation(this, size, aiNewSize - size);
     }
     if (ok) {
-        size = newSize;
+        size = aiNewSize;
     }
     return ok;
 }
@@ -880,17 +880,17 @@ struct ElementArray {
 };
 
 // Applies every element of the array.  src: reasoned name
-bool BSPathingStream_Trait_Write_MovementMessageWarpToLocation(BSPathingStreamWrite* self, ElementArray* array)
+bool BSPathingStream_Trait_Write_MovementMessageWarpToLocation(BSPathingStreamWrite* arStream, ElementArray* arVal)
 {
-    uint32_t count = array->count;
-    self->vtable->reserve(self, count);
+    uint32_t count = arVal->count;
+    arStream->vtable->reserve(arStream, count);
 
     if (count) {
         uint64_t offset = 0;
         uint64_t remaining = count;
         do {
-            Element* element = (Element*)((char*)array->data + offset);
-            element->vtable->apply(element, self);
+            Element* element = (Element*)((char*)arVal->data + offset);
+            element->vtable->apply(element, arStream);
             offset += 0x50;
         } while (--remaining);
     }
@@ -908,9 +908,9 @@ struct MovementMessageWarpToLocation {
 };
 
 // Lets the visitor it is given visit the object (the visitor's virtual function 3) and answers true.
-bool BSPathingStream_Trait_MovementMessageWarpToLocation_Write(void* object, MovementMessageWarpToLocation* visitor)
+bool BSPathingStream_Trait_MovementMessageWarpToLocation_Write(void* arStream, MovementMessageWarpToLocation* arVal)
 {
-    visitor->Visit(object);
+    arVal->Visit(arStream);
     return true;
 }
 }   // namespace ns_BSPathingStream_Trait_MovementMessageWarpToLocation_Write

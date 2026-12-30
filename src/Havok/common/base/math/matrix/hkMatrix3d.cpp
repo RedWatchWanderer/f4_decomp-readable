@@ -35,12 +35,12 @@ public:
 };
 
 // src: PC_PDB_2019 0x141ab0a60
-bool hkMatrix3d::isApproximatelyEqual(const hkMatrix3d& arOther, double adEpsilon) const
+bool hkMatrix3d::isApproximatelyEqual(const hkMatrix3d& m, double zero) const
 {
-    __m128d eps = _mm_load1_pd(&adEpsilon);
-    if (col0.allEqual3(arOther.col0, eps) &&
-        col1.allEqual3(arOther.col1, eps) &&
-        col2.allEqual3(arOther.col2, eps)) {
+    __m128d eps = _mm_load1_pd(&zero);
+    if (col0.allEqual3(m.col0, eps) &&
+        col1.allEqual3(m.col1, eps) &&
+        col2.allEqual3(m.col2, eps)) {
         return true;
     }
     return false;
@@ -225,11 +225,11 @@ struct __declspec(align(32)) hkMatrix3d
 void hkMatrix3d_setMulInverse(hkMatrix3d* state, void* first, void* second);
 void hkMatrix3d_setMul(void* first, void* second, hkMatrix3d* state);
 
-void hkMatrix3d::changeBasis(void* second)
+void hkMatrix3d::changeBasis(void* r)
 {
-    hkMatrix3d state;
-    hkMatrix3d_setMulInverse(&state, this, second);
-    hkMatrix3d_setMul(this, second, &state);
+    hkMatrix3d temp;
+    hkMatrix3d_setMulInverse(&temp, this, r);
+    hkMatrix3d_setMul(this, r, &temp);
 }
 }   // namespace ns_hkMatrix3d_changeBasis
 
@@ -423,9 +423,9 @@ public:
     hkVector4d m_col2;
 };
 
-hkSimdDouble64 frobeniusNormSqr_hkMatrix3d(const hkMatrix3d& m)
+hkSimdDouble64 frobeniusNormSqr_hkMatrix3d(const hkMatrix3d& M)
 {
-    return m.m_col0.lengthSquared3() + m.m_col1.lengthSquared3() + m.m_col2.lengthSquared3();
+    return M.m_col0.lengthSquared3() + M.m_col1.lengthSquared3() + M.m_col2.lengthSquared3();
 }
 }   // namespace ns_frobeniusNormSqr_hkMatrix3d
 
@@ -522,10 +522,10 @@ struct hkVector4UtilImpl {
 
 // src: PC_PDB_2019 0x141ab4520
 template <>
-void hkVector4UtilImpl<double>::rotatePoints(const hkMatrix3d& matrix, const hkVector4d* vectorsIn, int numVectors, hkVector4d* vectorsOut) {
-    hkVector4d c0 = matrix.m_col0;
-    hkVector4d c1 = matrix.m_col1;
-    hkVector4d c2 = matrix.m_col2;
+void hkVector4UtilImpl<double>::rotatePoints(const hkMatrix3d& t, const hkVector4d* vectorsIn, int numVectors, hkVector4d* vectorsOut) {
+    hkVector4d c0 = t.m_col0;
+    hkVector4d c1 = t.m_col1;
+    hkVector4d c2 = t.m_col2;
     int i = numVectors - 1;
     do {
         const hkVector4d& v = vectorsIn[i];

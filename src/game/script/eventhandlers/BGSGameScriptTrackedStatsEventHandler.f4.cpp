@@ -42,21 +42,21 @@ struct LockGuard {
     BSSpinLock* target;
 };
 
-bool __fastcall GameScript_TrackedStatsEventHandler_LoadGame(TrackedStatsEventHandler* self, void* aSaveLoadInterface, void* aHandleReaderWriter, uint16_t ver, BSStorage* storage, void* arDataValid) {
+bool __fastcall GameScript_TrackedStatsEventHandler_LoadGame(TrackedStatsEventHandler* self, void* aSaveLoadInterface, void* aHandleReaderWriter, uint16_t ver, BSStorage* aStorage, void* arDataValid) {
     LockGuard guard(&self->lock_18);
     if (ver <= 0xb) {
         uint32_t tmpCount;
-        int err = storage->Read(4, &tmpCount);
+        int err = aStorage->Read(4, &tmpCount);
         uint32_t count = (err == 0) ? tmpCount : 0;
         bool ok = (err == 0);
         for (uint32_t i = 0; i < count && ok; ++i) {
             uint64_t dummy;
-            ok = storage->Read(8, &dummy) == 0;
+            ok = aStorage->Read(8, &dummy) == 0;
         }
         return ok;
     }
-    BSStorage* s = storage;
-    return GameScript_LoadMap_StatsEventList(&self->sub_20, &s, aSaveLoadInterface, aHandleReaderWriter, storage, arDataValid);
+    BSStorage* s = aStorage;
+    return GameScript_LoadMap_StatsEventList(&self->sub_20, &s, aSaveLoadInterface, aHandleReaderWriter, aStorage, arDataValid);
 }
 }   // namespace ns_GameScript_TrackedStatsEventHandler_LoadGame
 
@@ -145,13 +145,13 @@ public:
     Unknown_EntryArray entries;
 };
 
-void Unknown_List::SetValue(const Unknown_Ref& key, uint32_t value)
+void Unknown_List::SetValue(const Unknown_Ref& aspObject, uint32_t aThreshold)
 {
-    uint32_t index = entries.Find(key);
+    uint32_t index = entries.Find(aspObject);
     if (index != 0xFFFFFFFF) {
-        static_cast<Unknown_Entry*>(entries.allocator.data)[index].value = value;
+        static_cast<Unknown_Entry*>(entries.allocator.data)[index].value = aThreshold;
     } else {
-        entries.Add(Unknown_Entry(Unknown_Ref(key.object), value));
+        entries.Add(Unknown_Entry(Unknown_Ref(aspObject.object), aThreshold));
     }
 }
 }   // namespace ns_GameScript_Internal_StatsEventList_Register
@@ -723,18 +723,18 @@ namespace GameScript
     void AddToMapAndCall(StatsEventMap& arMap, const BSFixedString& arKeyToAdd, const RegisterStatsFunctor& aFunctor)
     {
         StatsEventMapTable& kTable = arMap.kTable;
-        StatsEventListPtr spList;
-        if (!kTable.GetAt(arKeyToAdd, spList) || !spList)
+        StatsEventListPtr pvalue;
+        if (!kTable.GetAt(arKeyToAdd, pvalue) || !pvalue)
         {
-            spList = new GameScript::Internal::StatsEventList();
+            pvalue = new GameScript::Internal::StatsEventList();
             unsigned int uiHash;
             BSCRC32::GenerateCRC(uiHash, *reinterpret_cast<const unsigned __int64*>(&arKeyToAdd), 0);
             unsigned int uiSavedHash = uiHash;
             NoOpPreviousValueFunctor kFunctor;
-            while (!kTable.BSTScatterTableKernel_SetAt_BGSGameScriptTrackedStatsEventHandler(kTable.pEntries, uiSavedHash, arKeyToAdd, spList, kFunctor))
+            while (!kTable.BSTScatterTableKernel_SetAt_BGSGameScriptTrackedStatsEventHandler(kTable.pEntries, uiSavedHash, arKeyToAdd, pvalue, kFunctor))
                 kTable.BSTScatterTableBase_Rehash_StatsEventList();
         }
-        aFunctor(*spList);
+        aFunctor(*pvalue);
     }
 }
 }   // namespace ns_GameScript_AddToMapAndCall_StatsEventList
@@ -937,14 +937,14 @@ struct ScatterTable {
 };
 
 // src: PC_PDB_2019 0x141476c20
-bool ScatterTable::ConditionalRemoveAt(ScatterEntry* entries, uint32_t hash, const BSFixedString* key, AlwaysMatch* pred) {
+bool ScatterTable::ConditionalRemoveAt(ScatterEntry* apTable, uint32_t auiHashValue, const BSFixedString* arKey, AlwaysMatch* arFunctor) {
     bool removed = false;
-    if (entries) {
-        ScatterEntry* cur = &entries[hash & (capacity - 1)];
+    if (apTable) {
+        ScatterEntry* cur = &apTable[auiHashValue & (capacity - 1)];
         if (cur->next) {
             ScatterEntry* prev = 0;
             do {
-                if (cur->key.pData == key->pData) {
+                if (cur->key.pData == arKey->pData) {
                     ScatterEntry* next = cur->next;
                     removed = true;
                     if (next == sentinel) {

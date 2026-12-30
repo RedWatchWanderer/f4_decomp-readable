@@ -36,9 +36,9 @@ struct Object
 };
 
 
-void cleanupLoadedObjecthknpDestructionShapeProperties(Object* apArg1)
+void cleanupLoadedObjecthknpDestructionShapeProperties(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthknpDestructionShapeProperties
 
@@ -48,9 +48,9 @@ void hknpDestructionShapeProperties_ctor(void* pObject, int flag);
 
 void* getVtablehknpDestructionShapeProperties()
 {
-    char object[0x60];
-    hknpDestructionShapeProperties_ctor(object, 0);
-    return *(void**)object;
+    char u[0x60];
+    hknpDestructionShapeProperties_ctor(u, 0);
+    return *(void**)u;
 }
 }   // namespace ns_getVtablehknpDestructionShapeProperties
 

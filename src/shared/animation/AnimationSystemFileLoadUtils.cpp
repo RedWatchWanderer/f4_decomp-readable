@@ -17,9 +17,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool AnimationSystemFileLoadUtils_lambda_3917b636_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *value, *key);
+bool AnimationSystemFileLoadUtils_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -48,9 +48,9 @@ struct AssetManager
 extern AssetManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(AssetRegistry* registry, Asset* asset);
 
-bool AnimationSystemFileLoadUtils_lambda_4b841932_operator_call(const void*, Asset* const& entry)
+bool AnimationSystemFileLoadUtils_lambda_4b841932_operator_call(const void*, Asset* const& aHandle)
 {
-    Asset* asset = entry;
+    Asset* asset = aHandle;
     AssetManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     const uint32_t kind = asset->referenceState & 0x70000000u;
     if (kind == 0x10000000u || kind == 0x20000000u)
@@ -116,14 +116,14 @@ struct QueuedReferenceAnimationTask
 };
 
 QueuedReferenceAnimationTask* QueuedReferenceAnimationTask::AnimationSystemUtils_QueuedReferenceAnimationTask_ctor_BSScrapArray(
-    const ReferencePointer& reference, const AnimationTaskData* data, uint32_t flags)
+    const ReferencePointer& aspRefrAnimToLoad, const AnimationTaskData* arProjectFilenameA, uint32_t aePriority)
 {
-    IAnimationGraphManagerLoadingTask_ctor_BSScrapArray(this, data, flags);
+    IAnimationGraphManagerLoadingTask_ctor_BSScrapArray(this, arProjectFilenameA, aePriority);
     dispatch = AnimationSystemUtils_QueuedReferenceAnimationTask_vftable_QueuedFile;
     secondaryDispatch = AnimationSystemUtils_QueuedReferenceAnimationTask_vftable_BSResource;
-    target.ReferencePointer::ReferencePointer(reference);
+    target.ReferencePointer::ReferencePointer(aspRefrAnimToLoad);
 
-    TESObjectREFR* object = reference.reference;
+    TESObjectREFR* object = aspRefrAnimToLoad.reference;
     if (object)
     {
         IAnimationGraphManagerHolder_ClearAnimationGraphManager(object->AnimationGraph());
@@ -168,26 +168,26 @@ extern unsigned char AnimationSystemUtils_QueuedReferenceAnimationTask_vftable_B
 void IAnimationGraphManagerHolder_ClearAnimationGraphManager(void*);
 void IAnimationGraphManagerLoadingTask_ctor_uint(void*, void*, int, int);
 
-void* AnimationSystemUtils_QueuedReferenceAnimationTask_ctor_uint(QueuedReferenceAnimationTask* apArg1, Object2* apArg2, void* apArg3, unsigned int apArg4, int apArg5)
+void* AnimationSystemUtils_QueuedReferenceAnimationTask_ctor_uint(QueuedReferenceAnimationTask* apArg1, Object2* aspRefrAnimToLoad, void* apProjectFilenameA, unsigned int auiCount, int aePriority)
 {
-    IAnimationGraphManagerLoadingTask_ctor_uint(apArg1, apArg3, apArg4, apArg5);
+    IAnimationGraphManagerLoadingTask_ctor_uint(apArg1, apProjectFilenameA, auiCount, aePriority);
     apArg1->m0 = AnimationSystemUtils_QueuedReferenceAnimationTask_vftable_QueuedFile;
     apArg1->m60 = AnimationSystemUtils_QueuedReferenceAnimationTask_vftable_BSResource;
-    apArg1->m318 = apArg2->m0;
-    void* value2 = apArg2->m0;
-    if (apArg2->m0 != 0)
+    apArg1->m318 = aspRefrAnimToLoad->m0;
+    void* value2 = aspRefrAnimToLoad->m0;
+    if (aspRefrAnimToLoad->m0 != 0)
     {
-        void* value = apArg2->m0;
-        _InterlockedIncrement((long*)&apArg2->m0->m_uiRefCount);
+        void* value = aspRefrAnimToLoad->m0;
+        _InterlockedIncrement((long*)&aspRefrAnimToLoad->m0->m_uiRefCount);
         value2 = value;
     }
     apArg1->m318 = value2;
-    if (apArg2->m0 != 0)
+    if (aspRefrAnimToLoad->m0 != 0)
     {
-        IAnimationGraphManagerHolder_ClearAnimationGraphManager(&apArg2->m0->m48);
+        IAnimationGraphManagerHolder_ClearAnimationGraphManager(&aspRefrAnimToLoad->m0->m48);
         return apArg1;
     }
-    IAnimationGraphManagerHolder_ClearAnimationGraphManager(apArg2->m0);
+    IAnimationGraphManagerHolder_ClearAnimationGraphManager(aspRefrAnimToLoad->m0);
     return apArg1;
 }
 }   // namespace ns_AnimationSystemUtils_QueuedReferenceAnimationTask_ctor_uint
@@ -320,9 +320,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool AnimationSystemFileLoadUtils_lambda_a08261ca_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
+bool AnimationSystemFileLoadUtils_lambda_a08261ca_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -334,9 +334,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool AnimationSystemFileLoadUtils_lambda_227f9f1e_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *value, *key);
+bool AnimationSystemFileLoadUtils_lambda_227f9f1e_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -349,10 +349,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool AnimationSystemFileLoadUtils_lambda_c9ed5910_operator_call(void* context, ManagedObject* const& object)
+bool AnimationSystemFileLoadUtils_lambda_c9ed5910_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -369,10 +369,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool AnimationSystemFileLoadUtils_lambda_c9ed5910_helper_func_cdecl(ManagedObject* const& object)
+bool AnimationSystemFileLoadUtils_lambda_c9ed5910_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -387,9 +387,9 @@ namespace ns_AnimationSystemFileLoadUtils_lambda_d8f0bb22_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool AnimationSystemFileLoadUtils_lambda_d8f0bb22_operator_call(void*, void* entry)
+bool AnimationSystemFileLoadUtils_lambda_d8f0bb22_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_AnimationSystemFileLoadUtils_lambda_d8f0bb22_operator_call
@@ -401,9 +401,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool AnimationSystemFileLoadUtils_lambda_d8f0bb22_helper_func_cdecl(void* const& item)
+bool AnimationSystemFileLoadUtils_lambda_d8f0bb22_helper_func_cdecl(void* const& aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_AnimationSystemFileLoadUtils_lambda_d8f0bb22_helper_func_cdecl
@@ -429,7 +429,7 @@ struct Item {
     uint32_t state;
 };
 
-uint32_t BSQueuedResourceCollection_ProcessBusyHandles_lambda_a08261ca(Group* self, uint32_t* value)
+uint32_t BSQueuedResourceCollection_ProcessBusyHandles_lambda_a08261ca(Group* self, uint32_t* aFunctor)
 {
     uint32_t* link = &self->index;
     uint32_t idx = *link;
@@ -445,7 +445,7 @@ uint32_t BSQueuedResourceCollection_ProcessBusyHandles_lambda_a08261ca(Group* se
                 Element* d2 = (self->flags & 0x80000000u) ? (Element*)&self->array : (Element*)self->array;
                 void* item2 = d2[idx].item;
                 if (item2) {
-                    BSResource_Streamer_RescheduleEntry_BSAnimationDBData((char*)BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, item2, *value);
+                    BSResource_Streamer_RescheduleEntry_BSAnimationDBData((char*)BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, item2, *aFunctor);
                 }
                 std::atomic_thread_fence(std::memory_order_acquire);
                 Element* d3 = (self->flags & 0x80000000u) ? (Element*)&self->array : (Element*)self->array;

@@ -127,12 +127,12 @@ private:
 BSEventNotifyControl HUDNotificationsModel::ProcessEvent(const HUDNotificationEvent& arEvent, BSTEventSource<HUDNotificationEvent>*)
 {
     BSAutoLock<BSSpinLock> lock(NotificationsArrayLock);
-    bool bHandled = false;
+    bool addToExisting = false;
     if (nsHUDNotifications::IsObjectiveNotification(arEvent.MessageType)) {
-        Unknown_Captures captures = { this, &arEvent, &bHandled };
-        NotificationsA.BSTArray_ForEachReverse_nsHUDTypes(captures);
+        Unknown_Captures findMatchFunctor = { this, &arEvent, &addToExisting };
+        NotificationsA.BSTArray_ForEachReverse_nsHUDTypes(findMatchFunctor);
     }
-    if (!bHandled) {
+    if (!addToExisting) {
         NotificationsA.BSTArray_Add_NotificationInfo(arEvent);
     }
     return BSEventNotify_Continue;
@@ -645,18 +645,18 @@ struct ParamArray {
 };
 
 // Copies value into count slots from start, then destroys the by-value argument.
-void ParamArray::BSTArray_ConstructItems_nsHUDTypes(uint32_t start, uint32_t count, ScriptParam& value) {
-    ScriptParam* item = &data[start];
-    if (count) {
-        uint64_t remaining = count;
+void ParamArray::BSTArray_ConstructItems_nsHUDTypes(uint32_t aiStartIndex, uint32_t aiCount, ScriptParam& aP0) {
+    ScriptParam* item = &data[aiStartIndex];
+    if (aiCount) {
+        uint64_t remaining = aiCount;
         do {
             if (item) {
-                nsHUDTypes_NotificationInfo_ctor(item, value);
+                nsHUDTypes_NotificationInfo_ctor(item, aP0);
             }
             ++item;
         } while (--remaining);
     }
-    value.~ScriptParam();
+    aP0.~ScriptParam();
 }
 }   // namespace ns_BSTArray_ConstructItems_NotificationInfo
 
@@ -2782,10 +2782,10 @@ public:
 
 // Sends the held value (or none) to the sink that asked.  src: modding community (Buffout 4 PDB)
 template <>
-BSEventNotifyControl BSTValueEventSource<HUDNotificationDisplayEvent>::ProcessEvent(const BSTValueRequestEvent<HUDNotificationDisplayEvent>& event, BSTEventSource<BSTValueRequestEvent<HUDNotificationDisplayEvent> >* source)
+BSEventNotifyControl BSTValueEventSource<HUDNotificationDisplayEvent>::ProcessEvent(const BSTValueRequestEvent<HUDNotificationDisplayEvent>& arEvent, BSTEventSource<BSTValueRequestEvent<HUDNotificationDisplayEvent> >* source)
 {
     BSAutoLock locker(dataLock);
-    BSTEventSink<BSTValueEvent<HUDNotificationDisplayEvent> >* requester = event.requester;
+    BSTEventSink<BSTValueEvent<HUDNotificationDisplayEvent> >* requester = arEvent.requester;
     if (optionalValue.HasValue()) {
         requester->ProcessEvent(BSTValueEvent<HUDNotificationDisplayEvent>(optionalValue.GetValue()), 0);
     } else {
@@ -2944,10 +2944,10 @@ public:
 
 // Sends the held value (or none) to the sink that asked.  src: modding community (Buffout 4 PDB)
 template <>
-BSEventNotifyControl BSTValueEventSource<HUDObjectiveDisplayEvent>::ProcessEvent(const BSTValueRequestEvent<HUDObjectiveDisplayEvent>& event, BSTEventSource<BSTValueRequestEvent<HUDObjectiveDisplayEvent> >* source)
+BSEventNotifyControl BSTValueEventSource<HUDObjectiveDisplayEvent>::ProcessEvent(const BSTValueRequestEvent<HUDObjectiveDisplayEvent>& arEvent, BSTEventSource<BSTValueRequestEvent<HUDObjectiveDisplayEvent> >* source)
 {
     BSAutoLock locker(dataLock);
-    BSTEventSink<BSTValueEvent<HUDObjectiveDisplayEvent> >* requester = event.requester;
+    BSTEventSink<BSTValueEvent<HUDObjectiveDisplayEvent> >* requester = arEvent.requester;
     if (optionalValue.HasValue()) {
         requester->ProcessEvent(BSTValueEvent<HUDObjectiveDisplayEvent>(optionalValue.GetValue()), 0);
     } else {
@@ -3080,10 +3080,10 @@ public:
 
 // Sends the held value (or none) to the sink that asked.  src: modding community (Buffout 4 PDB)
 template <>
-BSEventNotifyControl BSTValueEventSource<HUDQuestVaultBoySwfName>::ProcessEvent(const BSTValueRequestEvent<HUDQuestVaultBoySwfName>& event, BSTEventSource<BSTValueRequestEvent<HUDQuestVaultBoySwfName> >* source)
+BSEventNotifyControl BSTValueEventSource<HUDQuestVaultBoySwfName>::ProcessEvent(const BSTValueRequestEvent<HUDQuestVaultBoySwfName>& arEvent, BSTEventSource<BSTValueRequestEvent<HUDQuestVaultBoySwfName> >* source)
 {
     BSAutoLock locker(dataLock);
-    BSTEventSink<BSTValueEvent<HUDQuestVaultBoySwfName> >* requester = event.requester;
+    BSTEventSink<BSTValueEvent<HUDQuestVaultBoySwfName> >* requester = arEvent.requester;
     if (optionalValue.HasValue()) {
         requester->ProcessEvent(BSTValueEvent<HUDQuestVaultBoySwfName>(optionalValue.GetValue()), 0);
     } else {
@@ -3216,10 +3216,10 @@ public:
 
 // Sends the held value (or none) to the sink that asked.  src: modding community (Buffout 4 PDB)
 template <>
-BSEventNotifyControl BSTValueEventSource<HUDTutorialTextEvent>::ProcessEvent(const BSTValueRequestEvent<HUDTutorialTextEvent>& event, BSTEventSource<BSTValueRequestEvent<HUDTutorialTextEvent> >* source)
+BSEventNotifyControl BSTValueEventSource<HUDTutorialTextEvent>::ProcessEvent(const BSTValueRequestEvent<HUDTutorialTextEvent>& arEvent, BSTEventSource<BSTValueRequestEvent<HUDTutorialTextEvent> >* source)
 {
     BSAutoLock locker(dataLock);
-    BSTEventSink<BSTValueEvent<HUDTutorialTextEvent> >* requester = event.requester;
+    BSTEventSink<BSTValueEvent<HUDTutorialTextEvent> >* requester = arEvent.requester;
     if (optionalValue.HasValue()) {
         requester->ProcessEvent(BSTValueEvent<HUDTutorialTextEvent>(optionalValue.GetValue()), 0);
     } else {
@@ -3353,10 +3353,10 @@ public:
 
 // Stores the value and sends it.  src: modding community (Buffout 4 PDB)
 template <>
-void BSTValueEventSource<HUDNotificationDisplayEvent>::SetValue(ValueType& value)
+void BSTValueEventSource<HUDNotificationDisplayEvent>::SetValue(ValueType& arValue)
 {
     BSAutoLock locker(dataLock);
-    optionalValue = value;
+    optionalValue = arValue;
     BroadcastEvent();
 }
 }   // namespace ns_BSTValueEventSource_HUDNotificationDisplayEvent_SetValue
@@ -3489,10 +3489,10 @@ public:
 
 // Stores the value and sends it.  src: modding community (Buffout 4 PDB)
 template <>
-void BSTValueEventSource<HUDObjectiveDisplayEvent>::SetValue(ValueType& value)
+void BSTValueEventSource<HUDObjectiveDisplayEvent>::SetValue(ValueType& arValue)
 {
     BSAutoLock locker(dataLock);
-    optionalValue = value;
+    optionalValue = arValue;
     BroadcastEvent();
 }
 }   // namespace ns_BSTValueEventSource_HUDObjectiveDisplayEvent_SetValue
@@ -3602,10 +3602,10 @@ public:
 
 // Stores the value and sends it.  src: modding community (Buffout 4 PDB)
 template <>
-void BSTValueEventSource<HUDQuestVaultBoySwfName>::SetValue(const ValueType& value)
+void BSTValueEventSource<HUDQuestVaultBoySwfName>::SetValue(const ValueType& arValue)
 {
     BSAutoLock locker(dataLock);
-    optionalValue = value;
+    optionalValue = arValue;
     BroadcastEvent();
 }
 }   // namespace ns_BSTValueEventSource_HUDQuestVaultBoySwfName_SetValue
@@ -3715,12 +3715,12 @@ public:
 
 // Stores the value and sends it when it differs from the one held; true when it did.  src: modding community (Buffout 4 PDB)
 template <>
-bool BSTValueEventSource<HUDTutorialTextEvent>::SetValueIfDifferent(const ValueType& value)
+bool BSTValueEventSource<HUDTutorialTextEvent>::SetValueIfDifferent(const ValueType& arValue)
 {
     BSAutoLock locker(dataLock);
-    bool changed = !(optionalValue == value);
+    bool changed = !(optionalValue == arValue);
     if (changed) {
-        optionalValue = value;
+        optionalValue = arValue;
         BroadcastEvent();
     }
     return changed;
@@ -3763,13 +3763,13 @@ inline bool Matches(const LockedValue* object, uint8_t hasValue, uint8_t newValu
 }
 
 // Sets a cached byte under its lock; returns whether the value changed.
-bool BSTValueEventSource_ShowingExperienceEvent_SetValueIfDifferent(LockedValue* object, const uint8_t* newValue)
+bool BSTValueEventSource_ShowingExperienceEvent_SetValueIfDifferent(LockedValue* object, const uint8_t* arValue)
 {
     SpinLockGuard guard(&object->lock);
     uint8_t hadValue = object->hasValue;
-    bool changed = !Matches(object, hadValue, *newValue);
+    bool changed = !Matches(object, hadValue, *arValue);
     if (changed) {
-        object->value = *newValue;
+        object->value = *arValue;
         if (!hadValue)
             object->hasValue = 1;
         BSTValueEventSource_ShowingExperienceEvent_BroadcastEvent(object);

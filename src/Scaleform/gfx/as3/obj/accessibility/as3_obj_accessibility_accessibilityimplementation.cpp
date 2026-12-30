@@ -1528,11 +1528,11 @@ struct Result {
     uint8_t unk44;
 };
 
-extern "C" Result** Scaleform_GFx_AS3_InstanceTraits_fl_accessibility_AccessibilityImplementation_MakeInstance(Result** out, void* param)
+extern "C" Result** Scaleform_GFx_AS3_InstanceTraits_fl_accessibility_AccessibilityImplementation_MakeInstance(Result** out, void* t)
 {
-    void* obj = Scaleform_GFx_AS3_Traits_Alloc(param);
+    void* obj = Scaleform_GFx_AS3_Traits_Alloc(t);
     if (obj != nullptr) {
-        Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(obj, param);
+        Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(obj, t);
         Result* result = static_cast<Result*>(obj);
         result->unk40 = 0;
         result->vtable = &Scaleform_GFx_AS3_Instances_fl_accessibility_AccessibilityImplementation_vftable;
@@ -1573,12 +1573,12 @@ struct Cls {
     uint8_t unk44;
 };
 
-extern "C" void Scaleform_GFx_AS3_InstanceTraits_fl_accessibility_AccessibilityImplementation_MakeObject(void* self, void* a, void* b)
+extern "C" void Scaleform_GFx_AS3_InstanceTraits_fl_accessibility_AccessibilityImplementation_MakeObject(void* self, void* a, void* t)
 {
-    void* result = Scaleform_GFx_AS3_Traits_Alloc(b);
+    void* result = Scaleform_GFx_AS3_Traits_Alloc(t);
     Cls* obj = static_cast<Cls*>(result);
     if (obj != nullptr) {
-        Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(obj, b);
+        Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(obj, t);
         obj->vtable = &Scaleform_GFx_AS3_Instances_fl_accessibility_AccessibilityImplementation_vftable;
         obj->unk40 = 0;
         obj->unk44 = 0;

@@ -75,10 +75,10 @@ namespace ns_PauseMenu_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool PauseMenu_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
+bool PauseMenu_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_PauseMenu_lambda_3917b636_operator_call
@@ -90,10 +90,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool PauseMenu_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool PauseMenu_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -684,26 +684,26 @@ struct PauseMenu
 
 void PauseMenu::PauseMenu_CheckIfSaveLoadPossible()
 {
-    Value args[2];
-    args[0].SetBoolean(!BGSSaveLoadManager_IsSavingAllowed(pSaveLoadManager) || PlayerCharacter_GetDifficultyLevel(pPlayer_2) == 6);
-    args[1].SetBoolean(!BGSSaveLoadManager_IsLoadingAllowed(pSaveLoadManager) || !BGSSaveLoadManager_HasSaveGames(pSaveLoadManager));
+    Value params[2];
+    params[0].SetBoolean(!BGSSaveLoadManager_IsSavingAllowed(pSaveLoadManager) || PlayerCharacter_GetDifficultyLevel(pPlayer_2) == 6);
+    params[1].SetBoolean(!BGSSaveLoadManager_IsLoadingAllowed(pSaveLoadManager) || !BGSSaveLoadManager_HasSaveGames(pSaveLoadManager));
 
     {
         TlsGuard guard(0x42);
 
-        movie.Invoke("afterSaveLoadCheck", 0, args, 2);
+        movie.Invoke("afterSaveLoadCheck", 0, params, 2);
 
         if (bStroud_uValue_str != 0 && StartMenuBase_DLC_DataVersion >= 1)
         {
-            uint32_t count = 0;
-            MiscStatManager_QueryStat(&TESTrackedEvents_strSurvivalDenied, &count);
-            Value val(count == 0);
+            uint32_t isurvivalDenied = 0;
+            MiscStatManager_QueryStat(&TESTrackedEvents_strSurvivalDenied, &isurvivalDenied);
+            Value val(isurvivalDenied == 0);
             movie.SetMember("isSurvivalAvailable", val);
             val.Destroy();
         }
     }
 
-    DestroyArray(args, 2);
+    DestroyArray(params, 2);
 }
 }   // namespace ns_PauseMenu_CheckIfSaveLoadPossible
 
@@ -732,16 +732,16 @@ void UISaveLoadManager_OverwriteSave(unsigned __int64, unsigned int);
 unsigned __int64 InterfaceStrings_QPauseMenu();
 void UIMessageQueue_AddMessage(unsigned __int64, unsigned __int64, unsigned int);
 
-void PauseMenu_DoSaveGame(void*, int auiArg1)
+void PauseMenu_DoSaveGame(void*, int aiSaveIndex)
 {
 	unsigned __int64 v0 = BSTSingletonSDMBase_pinstanceS_UISaveLoadManager;
-	if (!(unsigned int)auiArg1)
+	if (!(unsigned int)aiSaveIndex)
 	{
 	UISaveLoadManager_SaveNewGame(v0);
 	}
 	else
 	{
-	UISaveLoadManager_OverwriteSave(v0, (unsigned int)auiArg1 - 1);
+	UISaveLoadManager_OverwriteSave(v0, (unsigned int)aiSaveIndex - 1);
 	}
 	unsigned __int64 v1 = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 	unsigned __int64 pauseMenu = InterfaceStrings_QPauseMenu();
@@ -869,18 +869,18 @@ struct PauseMenu {
     void PopulateHelpTopics(Value* arg);
 };
 
-void PauseMenu::PopulateHelpTopics(Value* arg) {
+void PauseMenu::PopulateHelpTopics(Value* arHelpList) {
     int32_t objIdx = BSInputDeviceManager_IsGamepadConnected(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager) ? 0xE5 : 0xE4;
     FormList* list = BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance().objects[objIdx];
-    if (list && (arg->flags08 & 0x8F) == 9) {
-        nsPauseMenu::PopulateHelpFunctor fn;
-        fn.unk00 = pUIMovie;
-        fn.unk08 = arg;
-        fn.unk10 = 0;
+    if (list && (arHelpList->flags08 & 0x8F) == 9) {
+        nsPauseMenu::PopulateHelpFunctor func;
+        func.unk00 = pUIMovie;
+        func.unk08 = arHelpList;
+        func.unk10 = 0;
         TESForm** it = list->forms.begin();
         TESForm** end = list->forms.end();
         for (; it != end; ++it) {
-            if (fn(*it) == BSContainer::kAbort) {
+            if (func(*it) == BSContainer::kAbort) {
                 break;
             }
         }
@@ -1059,11 +1059,11 @@ extern "C" void* InterfaceStrings_QRefreshMenu();
 extern "C" void* InterfaceStrings_QPauseMenu();
 extern "C" void BSUIMessageData_SendUIStringMessage(void*, uint32_t, void*);
 
-void SetToSurvivalConfirm(uint8_t mode)
+void SetToSurvivalConfirm(uint8_t acButtonPressed)
 {
-    if (mode == 1)
+    if (acButtonPressed == 1)
     {
-        PlayerCharacter_SetDifficultyLevel(pPlayer_2, 6, 0, mode);
+        PlayerCharacter_SetDifficultyLevel(pPlayer_2, 6, 0, acButtonPressed);
 
         LocalState local;
         BGSObjectInstance_ctor_TESForm(&local, 0, 0);
@@ -1115,9 +1115,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool PauseMenu_lambda_e13a1ee2_operator_call(HandleOwner* owner, void** handle)
+bool PauseMenu_lambda_e13a1ee2_operator_call(HandleOwner* owner, void** aHandle)
 {
-    void* entry = *handle;
+    void* entry = *aHandle;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB((char*)BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, entry, owner->key);
@@ -1131,10 +1131,10 @@ namespace ns_PauseMenu_lambda_18b7d32f_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool PauseMenu_lambda_18b7d32f_operator_call(unsigned int* apValue, void** appObject)
+bool PauseMenu_lambda_18b7d32f_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_PauseMenu_lambda_18b7d32f_operator_call
@@ -1144,10 +1144,10 @@ namespace ns_PauseMenu_lambda_b2b5d316_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool PauseMenu_lambda_b2b5d316_operator_call(unsigned int* apValue, void** appObject)
+bool PauseMenu_lambda_b2b5d316_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_PauseMenu_lambda_b2b5d316_operator_call
@@ -1157,10 +1157,10 @@ namespace ns_PauseMenu_lambda_915b11d6_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
-bool PauseMenu_lambda_915b11d6_operator_call(unsigned int* apValue, void** appObject)
+bool PauseMenu_lambda_915b11d6_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_PauseMenu_lambda_915b11d6_operator_call
@@ -1170,10 +1170,10 @@ namespace ns_PauseMenu_lambda_72221f39_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_Streamer_RescheduleEntry_BSShaderData(void* apList, void* apObject, unsigned int auiValue);
 
-bool PauseMenu_lambda_72221f39_operator_call(unsigned int* apValue, void** appObject)
+bool PauseMenu_lambda_72221f39_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSShaderData(BSTSingletonSDMBase_pinstanceS_BSMaterialDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSShaderData(BSTSingletonSDMBase_pinstanceS_BSMaterialDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_PauseMenu_lambda_72221f39_operator_call
@@ -1184,9 +1184,9 @@ namespace ns_PauseMenu_lambda_2bb5805a_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool PauseMenu_lambda_2bb5805a_operator_call(void*, void** handle)
+bool PauseMenu_lambda_2bb5805a_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_PauseMenu_lambda_2bb5805a_operator_call
@@ -1200,9 +1200,9 @@ extern EventSource* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(EventSource* source, EventSink* sink);
 
 // Hands the sink to the global source; always succeeds.
-bool PauseMenu_lambda_2bb5805a_helper_func_cdecl(EventSink* sink)
+bool PauseMenu_lambda_2bb5805a_helper_func_cdecl(EventSink* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, sink);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_PauseMenu_lambda_2bb5805a_helper_func_cdecl
@@ -1214,10 +1214,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool PauseMenu_lambda_34ce40a1_operator_call(void* context, ManagedObject* const& object)
+bool PauseMenu_lambda_34ce40a1_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1252,10 +1252,10 @@ extern ResourceManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* queue, ResourceEntry* entry);
 
 // Visitor: requeues entries whose state is 1 or 2; always continues.
-bool PauseMenu_lambda_34ce40a1_helper_func_cdecl(ResourceEntry** entryPointer)
+bool PauseMenu_lambda_34ce40a1_helper_func_cdecl(ResourceEntry** aHandle)
 {
     ResourceManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    ResourceEntry* entry = *entryPointer;
+    ResourceEntry* entry = *aHandle;
     uint32_t state = entry->GetState();
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -1273,10 +1273,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool PauseMenu_lambda_c2b34ffc_operator_call(void* context, ManagedObject* const& object)
+bool PauseMenu_lambda_c2b34ffc_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -1293,10 +1293,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool PauseMenu_lambda_c2b34ffc_helper_func_cdecl(ManagedObject* const& object)
+bool PauseMenu_lambda_c2b34ffc_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -1312,9 +1312,9 @@ namespace ns_PauseMenu_lambda_b5c3790d_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool PauseMenu_lambda_b5c3790d_operator_call(void*, void** handle)
+bool PauseMenu_lambda_b5c3790d_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
     return true;
 }
 }   // namespace ns_PauseMenu_lambda_b5c3790d_operator_call
@@ -1328,9 +1328,9 @@ extern EventSource* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(EventSource* source, EventSink* sink);
 
 // Hands the sink to the global source; always succeeds.
-bool PauseMenu_lambda_b5c3790d_helper_func_cdecl(EventSink* sink)
+bool PauseMenu_lambda_b5c3790d_helper_func_cdecl(EventSink* aHandle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, sink);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
     return true;
 }
 }   // namespace ns_PauseMenu_lambda_b5c3790d_helper_func_cdecl
@@ -1341,9 +1341,9 @@ namespace ns_PauseMenu_lambda_213a5019_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 extern void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* database, void** handle);
 
-bool PauseMenu_lambda_213a5019_operator_call(void*, void** handle)
+bool PauseMenu_lambda_213a5019_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, handle);
+    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, aHandle);
     return true;
 }
 }   // namespace ns_PauseMenu_lambda_213a5019_operator_call
@@ -1357,9 +1357,9 @@ extern EventSource* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(EventSource* source, EventSink* sink);
 
 // Hands the sink to the global source; always succeeds.
-bool PauseMenu_lambda_213a5019_helper_func_cdecl(EventSink* sink)
+bool PauseMenu_lambda_213a5019_helper_func_cdecl(EventSink* aHandle)
 {
-    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, sink);
+    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, aHandle);
     return true;
 }
 }   // namespace ns_PauseMenu_lambda_213a5019_helper_func_cdecl
@@ -1381,13 +1381,13 @@ struct BGSListForm
 };
 
 // Hands each entry to the visitor in turn, stopping at the first one it rejects.
-void BGSListForm::BGSListForm_ForEachInList_nsPauseMenu_PopulateHelpFunctor(Visitor* visitor)
+void BGSListForm::BGSListForm_ForEachInList_nsPauseMenu_PopulateHelpFunctor(Visitor* arFunc)
 {
     Entry** it = entryCount.size == 0 ? NULL : (Entry**)entries.data;
     Entry** end = entryCount.size == 0 ? NULL : (Entry**)entries.data + entryCount.size;
     for (; it != end; ++it)
     {
-        if (!nsPauseMenu_PopulateHelpFunctor_operator_call(visitor, *it))
+        if (!nsPauseMenu_PopulateHelpFunctor_operator_call(arFunc, *it))
         {
             break;
         }
@@ -1428,12 +1428,12 @@ void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool
 BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* first, void* second);
 
 // Replaces the owned object of a holder with a newly created one.
-void BSGFxObject_make_unique_ptr_Value_25(Holder* target, void* first, void* second)
+void BSGFxObject_make_unique_ptr_Value_25(Holder* arPointer, void* arParam1, void* arParam2)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
-    target->Replace(Holder(memory ? BSGFxShaderFXTarget_ctor_Value_char(memory, first, second) : 0));
+    arPointer->Replace(Holder(memory ? BSGFxShaderFXTarget_ctor_Value_char(memory, arParam1, arParam2) : 0));
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_Value_25
 
@@ -1470,12 +1470,12 @@ void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool
 BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* first, void* second);
 
 // Replaces the owned object of a holder with a newly created one.
-void BSGFxObject_make_unique_ptr_Value_33(Holder* target, void* first, void* second)
+void BSGFxObject_make_unique_ptr_Value_33(Holder* arPointer, void* arParam1, void* arParam2)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
-    target->Replace(Holder(memory ? BSGFxShaderFXTarget_ctor_Value_char(memory, first, second) : 0));
+    arPointer->Replace(Holder(memory ? BSGFxShaderFXTarget_ctor_Value_char(memory, arParam1, arParam2) : 0));
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_Value_33
 
@@ -1512,12 +1512,12 @@ void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool
 BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* first, void* second);
 
 // Replaces the owned object of a holder with a newly created one.
-void BSGFxObject_make_unique_ptr_Value_43(Holder* target, void* first, void* second)
+void BSGFxObject_make_unique_ptr_Value_43(Holder* arPointer, void* arParam1, void* arParam2)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
-    target->Replace(Holder(memory ? BSGFxShaderFXTarget_ctor_Value_char(memory, first, second) : 0));
+    arPointer->Replace(Holder(memory ? BSGFxShaderFXTarget_ctor_Value_char(memory, arParam1, arParam2) : 0));
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_Value_43
 
@@ -1554,12 +1554,12 @@ void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool
 BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* first, void* second);
 
 // Replaces the owned object of a holder with a newly created one.
-void BSGFxObject_make_unique_ptr_Value_45(Holder* target, void* first, void* second)
+void BSGFxObject_make_unique_ptr_Value_45(Holder* arPointer, void* arParam1, void* arParam2)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
-    target->Replace(Holder(memory ? BSGFxShaderFXTarget_ctor_Value_char(memory, first, second) : 0));
+    arPointer->Replace(Holder(memory ? BSGFxShaderFXTarget_ctor_Value_char(memory, arParam1, arParam2) : 0));
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_Value_45
 
@@ -1596,12 +1596,12 @@ void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool
 BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* first, void* second);
 
 // Replaces the owned object of a holder with a newly created one.
-void BSGFxObject_make_unique_ptr_Value_48(Holder* target, void* first, void* second)
+void BSGFxObject_make_unique_ptr_Value_48(Holder* arPointer, void* arParam1, void* arParam2)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
-    target->Replace(Holder(memory ? BSGFxShaderFXTarget_ctor_Value_char(memory, first, second) : 0));
+    arPointer->Replace(Holder(memory ? BSGFxShaderFXTarget_ctor_Value_char(memory, arParam1, arParam2) : 0));
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_Value_48
 
@@ -1638,12 +1638,12 @@ void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool
 BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* first, void* second);
 
 // Replaces the owned object of a holder with a newly created one.
-void BSGFxObject_make_unique_ptr_Value_55(Holder* target, void* first, void* second)
+void BSGFxObject_make_unique_ptr_Value_55(Holder* arPointer, void* arParam1, void* arParam2)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
-    target->Replace(Holder(memory ? BSGFxShaderFXTarget_ctor_Value_char(memory, first, second) : 0));
+    arPointer->Replace(Holder(memory ? BSGFxShaderFXTarget_ctor_Value_char(memory, arParam1, arParam2) : 0));
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_Value_55
 
@@ -1662,11 +1662,11 @@ Menu* TMenuFactory_PauseMenu_g_pPauseMenuNameA_CreateMenu(Argument* argument);
 void UI_RegisterMenu(UI* ui, const char* name, Menu* (*create)(Argument*), Argument* argument);
 
 // Registers the PauseMenu creator with the UI, creating the UI on first use.  src: STRING "PauseMenu"
-Registration* TMenuFactory_PauseMenu_g_pPauseMenuNameA_ctor(Registration* registration, Argument* argument)
+Registration* TMenuFactory_PauseMenu_g_pPauseMenuNameA_ctor(Registration* registration, Argument* apfStaticUpdate)
 {
     if (!BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer)
         BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer = UI_ctor(&BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
-    UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "PauseMenu", TMenuFactory_PauseMenu_g_pPauseMenuNameA_CreateMenu, argument);
+    UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "PauseMenu", TMenuFactory_PauseMenu_g_pPauseMenuNameA_CreateMenu, apfStaticUpdate);
     return registration;
 }
 }   // namespace ns_TMenuFactory_PauseMenu_g_pPauseMenuNameA_ctor
@@ -2097,10 +2097,10 @@ extern "C" void BGSObjectInstance_ctor_TESForm(void* out, void* a, void* b);
 
 // Leaves survival mode: refreshes the menus, applies the INI name and commits.
 // src: reasoned name
-void ExitSurvivalModeCallback_operator_call(void* self, bool flag)
+void ExitSurvivalModeCallback_operator_call(void* self, bool acButtonPressed)
 {
-    if (flag == true) {
-        PlayerCharacter_SetDifficultyLevel(pPlayer_2, *((int*)((char*)self + 0x10)), 0, flag);
+    if (acButtonPressed == true) {
+        PlayerCharacter_SetDifficultyLevel(pPlayer_2, *((int*)((char*)self + 0x10)), 0, acButtonPressed);
         MiscStatManager_SetVal(TESTrackedEvents_strSurvivalDenied, 1);
 
         void* first = InterfaceStrings_QRefreshMenu();
@@ -2145,16 +2145,16 @@ uint64_t BSUIMessageData_SendUIStringMessage(uint64_t, uint32_t, uint64_t);
 
 extern uint8_t bQuitConfirmed;
 
-void NoExitSaveQuitConfirmCallBack_operator_call(uint64_t arg1, uint64_t arg2)
+void NoExitSaveQuitConfirmCallBack_operator_call(uint64_t arg1, uint64_t acButtonPressed)
 {
-    if (!(static_cast<uint8_t>(arg2) != 0)) {
+    if (!(static_cast<uint8_t>(acButtonPressed) != 0)) {
         bQuitConfirmed = 1;
         const uint64_t callResult201 = InterfaceStrings_QMainMenu();
         const uint64_t callResult281 = InterfaceStrings_QPauseMenu();
         BSUIMessageData_SendUIStringMessage(callResult281, 6, callResult201);
     } else {
         const uint8_t value581 = bQuitConfirmed;
-        bQuitConfirmed = static_cast<uint8_t>((static_cast<uint8_t>(arg2) == 1) ? 0 : static_cast<uint32_t>(value581));
+        bQuitConfirmed = static_cast<uint8_t>((static_cast<uint8_t>(acButtonPressed) == 1) ? 0 : static_cast<uint32_t>(value581));
     }
 }
 }   // namespace ns_NoExitSaveQuitConfirmCallBack_operator_call
@@ -2236,29 +2236,29 @@ void Scaleform_GFx_Value_ObjectInterface_SetMember(void* objectInterface, uint64
 void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* objectInterface, Value* value, uint64_t data);
 void Scaleform_GFx_Value_ObjectInterface_PushBack(void* arrayInterface, uint64_t arrayData, const Value* value);
 
-int nsPauseMenu_PopulateHelpFunctor_operator_call(ListBuilder* builder, ListEntry* entry)
+int nsPauseMenu_PopulateHelpFunctor_operator_call(ListBuilder* builder, ListEntry* apForm)
 {
-    Value root;
-    Scaleform_GFx_Movie_CreateObject(builder->movie, &root, 0, 0, 0);
+    Value newTopic;
+    Scaleform_GFx_Movie_CreateObject(builder->movie, &newTopic, 0, 0, 0);
 
     {
-        Value value(GetTextAfterLocalizationId(entry->text));
-        Scaleform_GFx_Value_ObjectInterface_SetMember(root.objectInterface, root.mValue, "text", &value, (root.type & 0x8f) == 0xa);
+        Value value(GetTextAfterLocalizationId(apForm->text));
+        Scaleform_GFx_Value_ObjectInterface_SetMember(newTopic.objectInterface, newTopic.mValue, "text", &value, (newTopic.type & 0x8f) == 0xa);
         if (value.IsManaged()) {
             Scaleform_GFx_Value_ObjectInterface_ObjectRelease(value.objectInterface, &value, value.mValue);
         }
     }
     {
         Value value(builder->nextIndex++);
-        Scaleform_GFx_Value_ObjectInterface_SetMember(root.objectInterface, root.mValue, "index", &value, (root.type & 0x8f) == 0xa);
+        Scaleform_GFx_Value_ObjectInterface_SetMember(newTopic.objectInterface, newTopic.mValue, "index", &value, (newTopic.type & 0x8f) == 0xa);
         if (value.IsManaged()) {
             Scaleform_GFx_Value_ObjectInterface_ObjectRelease(value.objectInterface, &value, value.mValue);
         }
     }
 
-    Scaleform_GFx_Value_ObjectInterface_PushBack(builder->items->arrayInterface, builder->items->arrayData, &root);
-    if (root.IsManaged()) {
-        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(root.objectInterface, &root, root.mValue);
+    Scaleform_GFx_Value_ObjectInterface_PushBack(builder->items->arrayInterface, builder->items->arrayData, &newTopic);
+    if (newTopic.IsManaged()) {
+        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(newTopic.objectInterface, &newTopic, newTopic.mValue);
     }
     return 1;
 }

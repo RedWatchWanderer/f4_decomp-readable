@@ -15,7 +15,7 @@ extern void (*g_nvapi_callReturn)(unsigned int id, unsigned __int64 start, int s
 
 _NvAPI_Status ValidateModuleHandle(_NVAPI_MODULE_ID moduleId);
 
-_NvAPI_Status NvAPI_Mosaic_GetSupportedTopoInfo(NV_GPU_TOPOLOGIES* pTopology, unsigned long flags)
+_NvAPI_Status NvAPI_Mosaic_GetSupportedTopoInfo(NV_GPU_TOPOLOGIES* pSupportedTopoInfo, unsigned long type)
 {
     _NVAPI_MODULE_ID nvapiModuleId = NVAPI_MODULE_ID_0;
     _NvAPI_Status retCode;
@@ -38,7 +38,7 @@ _NvAPI_Status NvAPI_Mosaic_GetSupportedTopoInfo(NV_GPU_TOPOLOGIES* pTopology, un
     callStart = 0;
     if (g_nvapi_callStart != 0)
         g_nvapi_callStart(0xFDB63C81, &callStart);
-    retCode = cast(pTopology, flags);
+    retCode = cast(pSupportedTopoInfo, type);
     if (g_nvapi_callReturn != 0)
         g_nvapi_callReturn(0xFDB63C81, callStart, retCode);
     g_module_numApiInUse[nvapiModuleId] = g_module_numApiInUse[nvapiModuleId] - 1;

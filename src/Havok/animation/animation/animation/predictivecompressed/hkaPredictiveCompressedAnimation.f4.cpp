@@ -29,10 +29,10 @@ public:
 };
 
 // src: PC_PDB_2019 0x142016390
-hkaPredictiveCompressedAnimation::CompressionParams::CompressionParams(float afST, float afSR, float afSS, float afSF, float afDT, float afDR, float afDS, float afDF)
+hkaPredictiveCompressedAnimation::CompressionParams::CompressionParams(float staticTranslationTolerance, float staticRotationTolerance, float staticScaleTolerance, float staticFloatTolerance, float dynamicTranslationTolerance, float dynamicRotationTolerance, float dynamicScaleTolerance, float dynamicFloatTolerance)
 {
-    TrackCompressionParams kDefault;
-    m_parameterPalette.pushBack(TrackCompressionParams(afST, afSR, afSS, afSF, afDT, afDR, afDS, afDF));
+    TrackCompressionParams params;
+    m_parameterPalette.pushBack(TrackCompressionParams(staticTranslationTolerance, staticRotationTolerance, staticScaleTolerance, staticFloatTolerance, dynamicTranslationTolerance, dynamicRotationTolerance, dynamicScaleTolerance, dynamicFloatTolerance));
 }
 }   // namespace ns_hkaPredictiveCompressedAnimation_CompressionParams_ctor_float
 

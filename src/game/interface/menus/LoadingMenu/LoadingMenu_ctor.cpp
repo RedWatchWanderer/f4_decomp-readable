@@ -284,10 +284,10 @@ LoadingMenu::LoadingMenu(const UIMessage&)
     depthPriority = 14;
     if (BSTSingletonSDMBase_pinstanceS_BSScaleformManager->LoadMovie(*this, uiMovie, str_LoadingMenu, str_root1_FilterHolder_mc_Menu_mc, static_cast<Movie::ScaleModeType>(1), 0.0f)) {
         if (fabsf(real_3fcccccd - float(BSGraphics_gState_uiBackBufferWidth) / float(BSGraphics_gState_uiBackBufferHeight)) <= 0.0001f) {
-            ScopedValue rect;
-            if (Scaleform_GFx_Value_ObjectInterface_GetMember(menuObj.pObjectInterface, menuObj.mValue.pData, "BlackRect_mc", &rect, displayObject(menuObj))) {
-                rect.setNumber("height", 800.0);
-                rect.setNumber("y", -40.0);
+            ScopedValue blackBackground;
+            if (Scaleform_GFx_Value_ObjectInterface_GetMember(menuObj.pObjectInterface, menuObj.mValue.pData, "BlackRect_mc", &blackBackground, displayObject(menuObj))) {
+                blackBackground.setNumber("height", 800.0);
+                blackBackground.setNumber("y", -40.0);
             }
         }
         BSGFxObject_make_unique_ptr_Movie_22(filterHolder, *uiMovie, "root1.FilterHolder_mc");

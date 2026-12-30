@@ -74,10 +74,10 @@ public:
     BGSPerk* pParent;     // 0x28
 };
 
-BGSPerkEntry* BGSPerkEntry_CreatePerkEntryOfType(uint32_t a_type, BGSPerk* a_arg)
+BGSPerkEntry* BGSPerkEntry_CreatePerkEntryOfType(uint32_t aePerkEntryType, BGSPerk* apParent)
 {
     BGSPerkEntry* entry = 0;
-    switch (a_type)
+    switch (aePerkEntryType)
     {
     case 0:
         entry = new BGSQuestPerkEntry;
@@ -90,6 +90,6 @@ BGSPerkEntry* BGSPerkEntry_CreatePerkEntryOfType(uint32_t a_type, BGSPerk* a_arg
         break;
     }
     if (entry)
-        entry->Initialize(a_arg);
+        entry->Initialize(apParent);
     return entry;
 }

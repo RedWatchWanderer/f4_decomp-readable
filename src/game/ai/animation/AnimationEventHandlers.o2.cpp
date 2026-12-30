@@ -24,11 +24,11 @@ HandlerFactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 void BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(HandlerRegistry* registry, const BSFixedString& name,
                    KillMoveEndRegistration* const& creator);
 
-KillMoveEndRegistration* AutoRegisterFactory_ctor_KillMoveEndHandler(KillMoveEndRegistration* registration, const BSFixedString& name)
+KillMoveEndRegistration* AutoRegisterFactory_ctor_KillMoveEndHandler(KillMoveEndRegistration* registration, const BSFixedString& aIdentifier)
 {
     registration->vtable = AutoRegisterFactory_vftable_KillMoveEndHandler;
     KillMoveEndRegistration* creator = registration;
-    BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(&BSTSingletonImplicit_QInstance_IHandlerFunctor()->handlers, name, creator);
+    BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(&BSTSingletonImplicit_QInstance_IHandlerFunctor()->handlers, aIdentifier, creator);
     return registration;
 }
 }   // namespace ns_AutoRegisterFactory_ctor_KillMoveEndHandler
@@ -813,12 +813,12 @@ extern "C" char AutoRegisterFactory_vftable_PipboyBootSequenceHandler[];
 extern "C" void* BSTSingletonImplicit_QInstance_IHandlerFunctor(void* self);
 extern "C" void BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(void* obj, void* arg, void** selfOut);
 
-void* PipboyBootFactoryAutoRegisterCtor(void* self, void* arg)
+void* PipboyBootFactoryAutoRegisterCtor(void* self, void* aIdentifier)
 {
     *(void**)self = &AutoRegisterFactory_vftable_PipboyBootSequenceHandler;
     void* local = self;
     void* p = BSTSingletonImplicit_QInstance_IHandlerFunctor(self);
-    BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256((void*)((uintptr_t)p + 8), arg, &local);
+    BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256((void*)((uintptr_t)p + 8), aIdentifier, &local);
     return self;
 }
 }   // namespace ns_AutoRegisterFactory_ctor_PipboyBootSequenceHandler
@@ -1115,11 +1115,11 @@ void BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(void* factories, const ch
 extern void* AutoRegisterFactory_vftable_PlayerFurnitureExitHandler[];
 
 // Constructor: sets the vtable and registers this creator with the factory manager under the given name.
-AutoRegisterFactory_ctor_PlayerFurnitureExitHandler_Registrar* AutoRegisterFactory_ctor_PlayerFurnitureExitHandler(AutoRegisterFactory_ctor_PlayerFurnitureExitHandler_Registrar* self, const char* name)
+AutoRegisterFactory_ctor_PlayerFurnitureExitHandler_Registrar* AutoRegisterFactory_ctor_PlayerFurnitureExitHandler(AutoRegisterFactory_ctor_PlayerFurnitureExitHandler_Registrar* self, const char* aIdentifier)
 {
     AutoRegisterFactory_ctor_PlayerFurnitureExitHandler_Registrar* creator = self;
     self->vtable = AutoRegisterFactory_vftable_PlayerFurnitureExitHandler;
-    BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSTSingletonImplicit_QInstance_IHandlerFunctor()->factories, name, &creator);
+    BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSTSingletonImplicit_QInstance_IHandlerFunctor()->factories, aIdentifier, &creator);
     return self;
 }
 }   // namespace ns_AutoRegisterFactory_ctor_PlayerFurnitureExitHandler
@@ -1531,13 +1531,13 @@ extern "C" FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();    
 extern "C" void BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(void* table, const BSFixedString* id, Creator** outCreator); // src: PDB 1.10.155 - SetAtImpl
 
 // AutoRegisterFactory<BSTDerivedCreator<ReevaluateGraphStateHandler,...>,...>::AutoRegisterFactory // src: PDB 1.10.155
-Creator* AutoRegisterFactory_ctor_ReevaluateGraphStateHandler(Creator* thisObj, const BSFixedString* arIdentifier)
+Creator* AutoRegisterFactory_ctor_ReevaluateGraphStateHandler(Creator* thisObj, const BSFixedString* aIdentifier)
 {
     thisObj->vftable = AutoRegisterFactory_vftable_ReevaluateGraphStateHandler;
     Creator* registeredCreator = thisObj;
 
     FactoryManager* instance = BSTSingletonImplicit_QInstance_IHandlerFunctor();
-    BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(&instance->factories, arIdentifier, &registeredCreator);
+    BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(&instance->factories, aIdentifier, &registeredCreator);
 
     return thisObj;
 }
@@ -1837,11 +1837,11 @@ HandlerFactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 void BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(HandlerRegistry* registry, const BSFixedString& name,
                    RightHandSpellFireRegistration* const& creator);
 
-RightHandSpellFireRegistration* AutoRegisterFactory_ctor_RightHandSpellFireHandler(RightHandSpellFireRegistration* registration, const BSFixedString& name)
+RightHandSpellFireRegistration* AutoRegisterFactory_ctor_RightHandSpellFireHandler(RightHandSpellFireRegistration* registration, const BSFixedString& aIdentifier)
 {
     registration->vtable = AutoRegisterFactory_vftable_RightHandSpellFireHandler;
     RightHandSpellFireRegistration* creator = registration;
-    BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(&BSTSingletonImplicit_QInstance_IHandlerFunctor()->handlers, name, creator);
+    BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(&BSTSingletonImplicit_QInstance_IHandlerFunctor()->handlers, aIdentifier, creator);
     return registration;
 }
 }   // namespace ns_AutoRegisterFactory_ctor_RightHandSpellFireHandler
@@ -1893,9 +1893,9 @@ typedef AutoRegisterFactory<
 
 // Constructs the factory for the Sandman kill handler and registers it under key.
 template <>
-SandManKillFactory* SandManKillFactory::AutoRegisterFactory_ctor_SandManKillHandler(const BSFixedString& key)
+SandManKillFactory* SandManKillFactory::AutoRegisterFactory_ctor_SandManKillHandler(const BSFixedString& aIdentifier)
 {
-    this->AutoRegisterFactory::AutoRegisterFactory(key);
+    this->AutoRegisterFactory::AutoRegisterFactory(aIdentifier);
     return this;
 }
 }   // namespace ns_AutoRegisterFactory_ctor_SandManKillHandler
@@ -2636,11 +2636,11 @@ HandlerFactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 void BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(HandlerRegistry* registry, const BSFixedString& name,
                    StealthBoyRegistration* const& creator);
 
-StealthBoyRegistration* AutoRegisterFactory_ctor_UseStealthBoyHandler(StealthBoyRegistration* registration, const BSFixedString& name)
+StealthBoyRegistration* AutoRegisterFactory_ctor_UseStealthBoyHandler(StealthBoyRegistration* registration, const BSFixedString& aIdentifier)
 {
     registration->vtable = AutoRegisterFactory_vftable_UseStealthBoyHandler;
     StealthBoyRegistration* creator = registration;
-    BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(&BSTSingletonImplicit_QInstance_IHandlerFunctor()->handlers, name, creator);
+    BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(&BSTSingletonImplicit_QInstance_IHandlerFunctor()->handlers, aIdentifier, creator);
     return registration;
 }
 }   // namespace ns_AutoRegisterFactory_ctor_UseStealthBoyHandler
@@ -2984,11 +2984,11 @@ uint8_t* BSTSingletonImplicit_QInstance_IHandlerFunctor(uint8_t* object);
 void BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(uint8_t* subobject, uint8_t* arg, uint8_t** owner);
 
 // Installs the factory's vtable, runs the base setup, then registers the object through its subobject at offset 8.
-uint8_t* AutoRegisterFactory_ctor_WeaponDetachHandler(uint8_t* self, uint8_t* arg) {
+uint8_t* AutoRegisterFactory_ctor_WeaponDetachHandler(uint8_t* self, uint8_t* aIdentifier) {
     *reinterpret_cast<void**>(self) = AutoRegisterFactory_vftable_WeaponDetachHandler;
     uint8_t* owner = self;
     uint8_t* base = BSTSingletonImplicit_QInstance_IHandlerFunctor(self);
-    BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(base + 8, arg, &owner);
+    BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(base + 8, aIdentifier, &owner);
     return self;
 }
 }   // namespace ns_AutoRegisterFactory_ctor_WeaponDetachHandler
@@ -3016,11 +3016,11 @@ struct LocalAutoRegisterFactory {
 };
 
 // src: RTTI - AutoRegisterFactory constructor: register this factory under `key`.
-LocalAutoRegisterFactory* LocalAutoRegisterFactory::AutoRegisterFactory_ctor_WeaponDrawHandler(const BSFixedString& key)
+LocalAutoRegisterFactory* LocalAutoRegisterFactory::AutoRegisterFactory_ctor_WeaponDrawHandler(const BSFixedString& aIdentifier)
 {
     vftable = AutoRegisterFactory_vftable_WeaponDrawHandler;
     void* self = this;
-    BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSTSingletonImplicit_QInstance_IHandlerFunctor()->factories, key, self);
+    BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSTSingletonImplicit_QInstance_IHandlerFunctor()->factories, aIdentifier, self);
     return this;
 }
 }   // namespace ns_AutoRegisterFactory_ctor_WeaponDrawHandler
@@ -3097,11 +3097,11 @@ void BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(void* factories, const ch
 extern void* AutoRegisterFactory_vftable_WeaponSheatheHandler[];
 
 // Constructor: sets the vtable and registers this creator with the factory manager under the given name.
-AutoRegisterFactory_ctor_WeaponSheatheHandler_Registrar* AutoRegisterFactory_ctor_WeaponSheatheHandler(AutoRegisterFactory_ctor_WeaponSheatheHandler_Registrar* self, const char* name)
+AutoRegisterFactory_ctor_WeaponSheatheHandler_Registrar* AutoRegisterFactory_ctor_WeaponSheatheHandler(AutoRegisterFactory_ctor_WeaponSheatheHandler_Registrar* self, const char* aIdentifier)
 {
     AutoRegisterFactory_ctor_WeaponSheatheHandler_Registrar* creator = self;
     self->vtable = AutoRegisterFactory_vftable_WeaponSheatheHandler;
-    BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSTSingletonImplicit_QInstance_IHandlerFunctor()->factories, name, &creator);
+    BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSTSingletonImplicit_QInstance_IHandlerFunctor()->factories, aIdentifier, &creator);
     return self;
 }
 }   // namespace ns_AutoRegisterFactory_ctor_WeaponSheatheHandler
@@ -3220,10 +3220,10 @@ AutoRegisterFactory<BSTDerivedCreator<ZeroPitchHandler, IHandlerFunctor<Actor, B
 namespace ns_BSTScatterTableDefaultKVStorage_ctor_IBSTCreator_IHandlerFunctor_Actor {
 void BSFixedString_ctor_2(void*, void*, void*);
 
-void* BSTScatterTableDefaultKVStorage_ctor_IHandlerFunctor(void* apArg1, void* apArg2, void* apArg3)
+void* BSTScatterTableDefaultKVStorage_ctor_IHandlerFunctor(void* apArg1, void* aKey, void* aValue)
 {
-    BSFixedString_ctor_2(apArg1, apArg2, apArg3);
-    *(void**)((uint8_t*)apArg1 + 8) = *(void**)(apArg3);
+    BSFixedString_ctor_2(apArg1, aKey, aValue);
+    *(void**)((uint8_t*)apArg1 + 8) = *(void**)(aValue);
     return apArg1;
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_ctor_IBSTCreator_IHandlerFunctor_Actor

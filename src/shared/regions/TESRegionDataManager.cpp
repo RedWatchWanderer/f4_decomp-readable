@@ -121,11 +121,11 @@ public:
 };
 
 // src: reasoned name (vtable slot 2 of TESRegionDataManager; the types follow the getters in slots 4-8)
-TESRegionData* TESRegionDataManager::CreateData(uint32_t type)
+TESRegionData* TESRegionDataManager::CreateData(uint32_t aType)
 {
     FormTypeScope scope(0x62);
     TESRegionData* data = 0;
-    switch (type) {
+    switch (aType) {
     case 3: {
         void* memory = GetMemoryManager().Allocate(0x20, 0, false);
         if (memory)
@@ -422,14 +422,14 @@ public:
 };
 
 // src: reasoned name (vtable slot 9 of TESRegionDataManager)
-bool TESRegionDataManager::LoadData(TESFile* file, TESRegion* region)
+bool TESRegionDataManager::LoadData(TESFile* file, TESRegion* apRegion)
 {
     FormTypeScope scope(0x62);
-    if (!file || !region) {
+    if (!file || !apRegion) {
         scope.Restore();
         return false;
     }
-    m_region = region;
+    m_region = apRegion;
     switch (file->TESFile_GetTESChunk()) {
     case CHUNK_RDAT: {
         RegionDataHeader header = {};
@@ -437,14 +437,14 @@ bool TESRegionDataManager::LoadData(TESFile* file, TESRegion* region)
         pRegData = CreateData(header.m_type);
         if (pRegData) {
             pRegData->LoadHeader(&header);
-            region->m_dataList->PushFront(pRegData);
+            apRegion->m_dataList->PushFront(pRegData);
         }
         break;
     }
     case CHUNK_RDWT: {
         TESRegionDataWeather* weather = GetWeatherData(pRegData);
         if (weather)
-            weather->Load(file, region);
+            weather->Load(file, apRegion);
         break;
     }
     case CHUNK_RDMP: {

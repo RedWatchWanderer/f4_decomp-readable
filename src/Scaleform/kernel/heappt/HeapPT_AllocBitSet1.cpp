@@ -93,30 +93,30 @@ struct AllocBitSet1 {
 
 // Takes the best-fitting free block for the request, returns an oversized tail to the free bin and marks the first
 // and last block of the allocation in the segment's bit set.
-void* AllocBitSet1::Scaleform_HeapPT_AllocBitSet1_Alloc(size_t size, HeapSegment** allocSegment)
+void* AllocBitSet1::Scaleform_HeapPT_AllocBitSet1_Alloc(size_t bytes, HeapSegment** allocSeg)
 {
     size_t shift = minAlignShift;
-    size_t blocks = size >> shift;
+    size_t blocks = bytes >> shift;
     FreeNode* best = bin.PullBest(blocks);
     if (best) {
         HeapSegment* segment = best->segment;
         size_t tailBlocks = best->GetBlocks() - blocks;
         size_t tailBytes = tailBlocks << shift;
         if (tailBytes >= 0x20) {
-            FreeNode* tail = reinterpret_cast<FreeNode*>(reinterpret_cast<uint8_t*>(best) + size);
+            FreeNode* tail = reinterpret_cast<FreeNode*>(reinterpret_cast<uint8_t*>(best) + bytes);
             SetFreeBlocks(tail, tailBytes, tailBlocks);
             tail->segment = segment;
             bin.Push(tail);
-            size_t start = ((reinterpret_cast<uint8_t*>(best) - segment->data) + size) >> shift;
+            size_t start = ((reinterpret_cast<uint8_t*>(best) - segment->data) + bytes) >> shift;
             ClearBit(segment->bitSet, start);
             ClearBit(segment->bitSet, start + tailBlocks - 1);
         } else {
-            size += tailBytes;
+            bytes += tailBytes;
         }
         ptrdiff_t first = (reinterpret_cast<uint8_t*>(best) - segment->data) >> shift;
         SetBit(segment->bitSet, first);
-        SetBit(segment->bitSet, first + (size >> shift) - 1);
-        *allocSegment = segment;
+        SetBit(segment->bitSet, first + (bytes >> shift) - 1);
+        *allocSeg = segment;
     }
     return best;
 }

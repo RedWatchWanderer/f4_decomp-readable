@@ -324,20 +324,20 @@ public:
 };
 
 // src: DetectionState RTTI, caller in ActorKnowledge and the paired level/time serializers.
-void DetectionState::SaveGame(BGSSaveGameBuffer& buffer) const
+void DetectionState::SaveGame(BGSSaveGameBuffer& apSaveGameBuffer) const
 {
-    DetectionLevels_SaveGame(&level, buffer);
-    buffer.WriteByte((flags >> 2) & 1);
-    buffer.WriteByte((flags >> 3) & 1);
-    buffer.WriteByte((flags >> 4) & 7);
-    buffer.WriteByte(flags & 3);
-    buffer.Write(locations[0]);
-    buffer.Write(locations[1]);
-    buffer.Write(locations[2]);
-    buffer.Write(locations[3]);
-    AITimeStamp_SaveGame(&times[0], buffer);
-    AITimeStamp_SaveGame(&times[1], buffer);
-    AITimeStamp_SaveGame(&times[2], buffer);
+    DetectionLevels_SaveGame(&level, apSaveGameBuffer);
+    apSaveGameBuffer.WriteByte((flags >> 2) & 1);
+    apSaveGameBuffer.WriteByte((flags >> 3) & 1);
+    apSaveGameBuffer.WriteByte((flags >> 4) & 7);
+    apSaveGameBuffer.WriteByte(flags & 3);
+    apSaveGameBuffer.Write(locations[0]);
+    apSaveGameBuffer.Write(locations[1]);
+    apSaveGameBuffer.Write(locations[2]);
+    apSaveGameBuffer.Write(locations[3]);
+    AITimeStamp_SaveGame(&times[0], apSaveGameBuffer);
+    AITimeStamp_SaveGame(&times[1], apSaveGameBuffer);
+    AITimeStamp_SaveGame(&times[2], apSaveGameBuffer);
 }
 }   // namespace ns_DetectionState_SaveGame
 

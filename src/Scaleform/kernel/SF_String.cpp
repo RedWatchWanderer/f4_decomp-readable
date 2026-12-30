@@ -237,10 +237,10 @@ extern void* Scaleform_String_NullData;
 extern long Scaleform_String_NullData_RefCount;
 extern Object* Scaleform_Memory_pGlobalHeap;
 
-StringData** Scaleform_String_ctor_StringBuffer(StringData** out, const StringBuffer* source)
+StringData** Scaleform_String_ctor_StringBuffer(StringData** out, const StringBuffer* src)
 {
-    const char* name = source->name;
-    size_t length = source->length;
+    const char* name = src->name;
+    size_t length = src->length;
     const char* text = name != 0 ? name : &str_empty;
 
     StringData* data;
@@ -331,11 +331,11 @@ extern Object* Scaleform_Memory_pGlobalHeap;
 extern long Scaleform_String_NullData_RefCount;
 extern void* Scaleform_String_NullData;
 
-String** Scaleform_String_ctor_char_SF_String_2(String** out, const char* str)
+String** Scaleform_String_ctor_char_SF_String_2(String** out, const char* pdata)
 {
     size_t length;
-    if (str != 0)
-        length = strlen(str);
+    if (pdata != 0)
+        length = strlen(pdata);
     else
         length = 0;
 
@@ -353,7 +353,7 @@ String** Scaleform_String_ctor_char_SF_String_2(String** out, const char* str)
         result = reinterpret_cast<String*>(&Scaleform_String_NullData);
     }
 
-    memcpy(result->data, str, length);
+    memcpy(result->data, pdata, length);
     *out = result;
     return out;
 }
@@ -389,22 +389,22 @@ extern Object* Scaleform_Memory_pGlobalHeap;
 extern void* Scaleform_String_NullData;
 extern long Scaleform_String_NullData_RefCount;
 
-StringObject** Scaleform_String_ctor_uint64(StringObject** out, const void* source, uint64_t length)
+StringObject** Scaleform_String_ctor_uint64(StringObject** out, const void* pdata, uint64_t size)
 {
     StringObject* result;
-    if (length == 0)
+    if (size == 0)
     {
         _InterlockedExchangeAdd(&Scaleform_String_NullData_RefCount, 1);
         result = reinterpret_cast<StringObject*>(&Scaleform_String_NullData);
     }
     else
     {
-        result = (StringObject*)(*reinterpret_cast<Allocator**>(&Scaleform_Memory_pGlobalHeap))->unk50(length + 0x10, 0);
-        result->data[length] = 0;
+        result = (StringObject*)(*reinterpret_cast<Allocator**>(&Scaleform_Memory_pGlobalHeap))->unk50(size + 0x10, 0);
+        result->data[size] = 0;
         result->refCount = 1;
-        result->length = length;
+        result->length = size;
     }
-    memcpy(result->data, source, length);
+    memcpy(result->data, pdata, size);
     *out = result;
     return out;
 }
@@ -421,11 +421,11 @@ struct String {
     void *vftable;
 };
 
-String *Scaleform_String_ctor_wchar_t(String *object, void *tag)
+String *Scaleform_String_ctor_wchar_t(String *object, void *data)
 {
     object->vftable = &Scaleform_String_NullData;
     _InterlockedExchangeAdd(&Scaleform_String_NullData_RefCount, 1);
-    if (tag != 0)
+    if (data != 0)
         Scaleform_String_operator_assign_wchar_t();
     return object;
 }
@@ -467,10 +467,10 @@ extern Object* Scaleform_Memory_pGlobalHeap;
 extern void* Scaleform_String_NullData;
 extern long Scaleform_String_NullData_RefCount;
 
-StringObject** Scaleform_String_ctor_StringDataPtr(StringObject** out, const StringView* view)
+StringObject** Scaleform_String_ctor_StringDataPtr(StringObject** out, const StringView* src)
 {
-    size_t length = view->length;
-    const char* text = view->text;
+    size_t length = src->length;
+    const char* text = src->text;
     StringObject* object;
 
     if (length == 0) {
@@ -533,22 +533,22 @@ struct Target {
 
 void Scaleform_StringBuffer_AppendString_char(Target* target, const char* name, uint64_t arg);
 
-Target* Scaleform_StringBuffer_ctor_SF_String(Target* target, StringBuffer* source, uint64_t arg)
+Target* Scaleform_StringBuffer_ctor_SF_String(Target* target, StringBuffer* src, uint64_t pheap)
 {
     Target* self = target;
     self->unk18 = 0x200;
-    self->unk28 = arg;
+    self->unk28 = pheap;
     self->unk00 = 0;
     self->unk08 = 0;
     self->unk10 = 0;
     self->flag = 0;
 
-    const char* name = source->name;
-    uint64_t extra = source->unk08;
+    const char* name = src->name;
+    uint64_t extra = src->unk08;
     const char* chosen = name != 0 ? name : &str_empty;
     Scaleform_StringBuffer_AppendString_char(self, chosen, extra);
 
-    self->flag = source->flag;
+    self->flag = src->flag;
     return self;
 }
 }   // namespace ns_Scaleform_StringBuffer_ctor_SF_String
@@ -651,15 +651,15 @@ struct StringBuffer
 
 void Scaleform_StringBuffer_AppendString_char(StringBuffer*, void*, void*, void*);
 
-void* Scaleform_StringBuffer_ctor_char(StringBuffer* apArg1, void* apArg2, void* apArg3, void* apArg4)
+void* Scaleform_StringBuffer_ctor_char(StringBuffer* apArg1, void* data, void* dataSize, void* pheap)
 {
     apArg1->m18 = 0x200;
     apArg1->m0 = 0;
     apArg1->m8 = 0;
     apArg1->m10 = 0;
     apArg1->m20 = 0;
-    apArg1->m28 = apArg4;
-    Scaleform_StringBuffer_AppendString_char(apArg1, apArg2, apArg3, apArg4);
+    apArg1->m28 = pheap;
+    Scaleform_StringBuffer_AppendString_char(apArg1, data, dataSize, pheap);
     return apArg1;
 }
 }   // namespace ns_Scaleform_StringBuffer_ctor_char_uint64
@@ -706,25 +706,25 @@ struct StringBuffer
 
 uint8_t Scaleform_Alg_UpperBit(uint32_t value);
 
-StringBuffer* Scaleform_StringBuffer_ctor_uint64(StringBuffer* table, uint64_t count, void* allocator)
+StringBuffer* Scaleform_StringBuffer_ctor_uint64(StringBuffer* table, uint64_t growSize, void* pheap)
 {
     table->capacity = 0x200;
-    table->unk28 = allocator;
+    table->unk28 = pheap;
     table->unk00 = 0;
     table->unk08 = 0;
     table->unk10 = 0;
     table->unk20 = 0;
 
-    if (count <= 0x10)
+    if (growSize <= 0x10)
     {
         table->capacity = 0x10;
         return table;
     }
 
-    uint8_t shift = Scaleform_Alg_UpperBit((uint32_t)(count - 1));
+    uint8_t shift = Scaleform_Alg_UpperBit((uint32_t)(growSize - 1));
     int64_t rounded = (int64_t)(1 << shift);
-    if (rounded == (int64_t)count)
-        rounded = (int64_t)count;
+    if (rounded == (int64_t)growSize)
+        rounded = (int64_t)growSize;
     table->capacity = (uint64_t)rounded;
     return table;
 }
@@ -854,22 +854,22 @@ extern long Scaleform_String_NullData_RefCount;
 void* Scaleform_String_AllocDataCopy2(StringDH* result, void* owner, size_t totalLength, uint32_t flags,
                     const char* first, size_t firstLength, const char* second, size_t secondLength);
 
-StringDH* Scaleform_StringDH_ctor_MemoryHeap_char_SF_String(StringDH* result, void* owner,
-                                            const char* first, const char* second, const char* third)
+StringDH* Scaleform_StringDH_ctor_MemoryHeap_char_SF_String(StringDH* result, void* pheap,
+                                            const char* pdata1, const char* pdata2, const char* pdata3)
 {
     result->encodedBuffer = &Scaleform_String_NullData;
     _InterlockedExchangeAdd(&Scaleform_String_NullData_RefCount, 1);
 
-    size_t firstLength = first ? strlen(first) : 0;
-    size_t secondLength = second ? strlen(second) : 0;
-    size_t thirdLength = third ? strlen(third) : 0;
+    size_t firstLength = pdata1 ? strlen(pdata1) : 0;
+    size_t secondLength = pdata2 ? strlen(pdata2) : 0;
+    size_t thirdLength = pdata3 ? strlen(pdata3) : 0;
 
-    void* buffer = Scaleform_String_AllocDataCopy2(result, owner, firstLength + secondLength + thirdLength, 0,
-                                 first, firstLength, second, secondLength);
-    memcpy((char*)buffer + secondLength + (firstLength + 12), third, thirdLength);
+    void* buffer = Scaleform_String_AllocDataCopy2(result, pheap, firstLength + secondLength + thirdLength, 0,
+                                 pdata1, firstLength, pdata2, secondLength);
+    memcpy((char*)buffer + secondLength + (firstLength + 12), pdata3, thirdLength);
 
     void* encoded = (void*)((uintptr_t)buffer | 2);
-    result->owner = owner;
+    result->owner = pheap;
     result->encodedBuffer = encoded;
     return result;
 }
@@ -974,18 +974,18 @@ public:
 }
 extern Scaleform::String::DataDesc Scaleform_String_NullData;
 // src: PC_PDB_2019 0x1421233d0
-Scaleform::StringDH::StringDH(MemoryHeap* heap,const char* source,size_t size):String(NoConstructor()),pHeap(heap) {
+Scaleform::StringDH::StringDH(MemoryHeap* pheap,const char* pdata,size_t size):String(NoConstructor()),pHeap(pheap) {
     DataDesc* data;
     if(size==0){
         _InterlockedExchangeAdd(&Scaleform_String_NullData.RefCount,1);
         data=&Scaleform_String_NullData;
     } else {
-        data=static_cast<DataDesc*>(heap->Alloc(sizeof(DataDesc)+size,0));
+        data=static_cast<DataDesc*>(pheap->Alloc(sizeof(DataDesc)+size,0));
         data->Data[size]=0;
         data->RefCount=1;
         data->Size=size;
     }
-    memcpy(data->Data,source,size);
+    memcpy(data->Data,pdata,size);
     HeapTypeBits=reinterpret_cast<uintptr_t>(data)|2;
 }
 }   // namespace ns_Scaleform_StringDH_ctor_char_uint64
@@ -1003,14 +1003,14 @@ struct StringDH
     void* unk08;
 };
 
-StringDH* Scaleform_StringDH_ctor_wchar_t(StringDH* object, void* arg, void* extra)
+StringDH* Scaleform_StringDH_ctor_wchar_t(StringDH* object, void* pheap, void* pdata)
 {
     object->vftable = &Scaleform_String_NullData;
     long oldValue = 1;
     _InterlockedExchangeAdd(&Scaleform_String_NullData_RefCount, oldValue);
-    object->unk08 = arg;
-    if (extra != 0)
-        Scaleform_String_operator_assign_wchar_t(object, extra);
+    object->unk08 = pheap;
+    if (pdata != 0)
+        Scaleform_String_operator_assign_wchar_t(object, pdata);
     return object;
 }
 }   // namespace ns_Scaleform_StringDH_ctor_wchar_t
@@ -1255,11 +1255,11 @@ struct StringLH {
     void *vftable;
 };
 
-StringLH *Scaleform_StringLH_ctor_wchar_t(StringLH *object, void *tag)
+StringLH *Scaleform_StringLH_ctor_wchar_t(StringLH *object, void *pdata)
 {
     object->vftable = &Scaleform_String_NullData;
     _InterlockedExchangeAdd(&Scaleform_String_NullData_RefCount, 1);
-    if (tag != 0)
+    if (pdata != 0)
         Scaleform_String_operator_assign_wchar_t();
     return object;
 }
@@ -1962,9 +1962,9 @@ struct StringBuilder
 
 void Scaleform_StringBuffer_Resize(StringBuilder* self, size_t length);
 
-void Scaleform_StringBuffer_operator_assign_char(StringBuilder* self, const char* text)
+void Scaleform_StringBuffer_operator_assign_char(StringBuilder* self, const char* pstr)
 {
-    const char* source = text ? text : &str_empty;
+    const char* source = pstr ? pstr : &str_empty;
     size_t length = strlen(source);
     Scaleform_StringBuffer_Resize(self, length);
     memcpy(self->data, source, length);
@@ -2188,17 +2188,17 @@ struct String
 extern long Scaleform_String_NullData_RefCount;
 extern Scaleform::String::DataDesc Scaleform_String_NullData;
 
-Scaleform::String::DataDesc* Scaleform_String_AllocData(Scaleform::String* object, Scaleform::MemoryHeap* heap, uint64_t count, uint64_t flags)
+Scaleform::String::DataDesc* Scaleform_String_AllocData(Scaleform::String* object, Scaleform::MemoryHeap* pheap, uint64_t size, uint64_t lengthIsSize)
 {
-    if (count == 0)
+    if (size == 0)
     {
         _InterlockedExchangeAdd(&Scaleform_String_NullData_RefCount, 1);
         return &Scaleform_String_NullData;
     }
-    Scaleform::String::DataDesc* data = (Scaleform::String::DataDesc*)heap->unknown050(count + 0x10, 0);
-    data->chars[count] = 0;
+    Scaleform::String::DataDesc* data = (Scaleform::String::DataDesc*)pheap->unknown050(size + 0x10, 0);
+    data->chars[size] = 0;
     data->refCount = 1;
-    data->sizeAndFlags = count | flags;
+    data->sizeAndFlags = size | lengthIsSize;
     return data;
 }
 }   // namespace ns_Scaleform_String_AllocData
@@ -4226,13 +4226,13 @@ struct StringBuffer
 
 extern Allocator* Scaleform_Memory_pGlobalHeap;
 
-void StringBuffer::Reserve(uint64_t count)
+void StringBuffer::Reserve(uint64_t _size)
 {
-    if (count < capacity)
+    if (_size < capacity)
         return;
     uint64_t oldLength = length;
     void* oldData = data;
-    uint64_t newCapacity = (count + oldLength) & ~(oldLength - 1);
+    uint64_t newCapacity = (_size + oldLength) & ~(oldLength - 1);
     capacity = newCapacity;
     if (oldData == NULL)
     {
@@ -4322,18 +4322,18 @@ struct StringBuffer {
 
 uint8_t Scaleform_Alg_UpperBit(uint32_t value);
 
-void StringBuffer::SetGrowSize(uint64_t requested)
+void StringBuffer::SetGrowSize(uint64_t growSize)
 {
-    if (requested <= 0x10)
+    if (growSize <= 0x10)
     {
         GrowSize = 0x10;
         return;
     }
 
-    uint8_t shift = Scaleform_Alg_UpperBit((uint32_t)(requested - 1));
+    uint8_t shift = Scaleform_Alg_UpperBit((uint32_t)(growSize - 1));
     int64_t rounded = (int64_t)(1 << shift);
-    if (rounded == (int64_t)requested)
-        rounded = (int64_t)requested;
+    if (rounded == (int64_t)growSize)
+        rounded = (int64_t)growSize;
     GrowSize = (uint64_t)rounded;
 }
 }   // namespace ns_Scaleform_StringBuffer_SetGrowSize

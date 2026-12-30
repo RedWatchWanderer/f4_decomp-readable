@@ -275,8 +275,8 @@ void GameScript::TimerEventHandler::CancelAllGameTimeTimers(const BSTSmartPointe
     if (apObject.ptr) {
         MemoryContextScope context(0x12);
         BSAutoLock<BSSpinLock> guard(lock);
-        void* object = apObject.ptr;
-        gameTimeTimers.BSTBinaryHeap_ConditionalRemoveImpl(object);
+        void* kfunctor = apObject.ptr;
+        gameTimeTimers.BSTBinaryHeap_ConditionalRemoveImpl(kfunctor);
     }
 }
 }   // namespace ns_GameScript_TimerEventHandler_CancelAllGameTimeTimers

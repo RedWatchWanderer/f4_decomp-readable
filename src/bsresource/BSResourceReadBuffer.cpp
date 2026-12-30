@@ -212,10 +212,10 @@ struct Block {
 extern Block* BSTSingletonSDMBase_pinstanceS_BufferDesc;
 
 // src: reasoned; true when the address lies inside the global block. Name unknown.
-bool BSResource_ReadBuffer_Contains(const char* address)
+bool BSResource_ReadBuffer_Contains(const char* apPtr)
 {
     Block* block = BSTSingletonSDMBase_pinstanceS_BufferDesc;
-    return address >= block->begin && address < block->end;
+    return apPtr >= block->begin && apPtr < block->end;
 }
 }   // namespace ns_BSResource_ReadBuffer_Contains
 
@@ -389,9 +389,9 @@ extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_BufferDesc;
 
-extern "C" void BSTSingletonSDMOpStaticBuffer_BufferDesc_Destroy(void* self)
+extern "C" void BSTSingletonSDMOpStaticBuffer_BufferDesc_Destroy(void* apPtr)
 {
-    void* ptr = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 8);
+    void* ptr = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(apPtr) + 8);
     if (ptr != nullptr) {
         if (MemoryManager_Instance_uiinitFence != 2U) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);

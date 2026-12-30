@@ -282,9 +282,9 @@ bool VirtualMachine::DispatchMethodCallImpl(const BSTSmartPointer<Object> &aspSe
                 MemoryContext context(0x12);
                 BSScrapArray<Variable> functionArguments;
                 if (aArguments(functionArguments)) {
-                    Variable selfVar = TypeTraits<BSTSmartPointer<Object> >::CreateVarFromValue(aspSelf, *this);
+                    Variable spself = TypeTraits<BSTSmartPointer<Object> >::CreateVarFromValue(aspSelf, *this);
                     BSTSmartPointer<IFuncCallQuery> sprawFuncQuery(new RawFuncCallQuery(
-                        IFuncCallQuery::kMethod, spobjType, aFuncName, selfVar, functionArguments));
+                        IFuncCallQuery::kMethod, spobjType, aFuncName, spself, functionArguments));
                     BSTSmartPointer<Stack> spstack;
                     {
                         BSTSmartPointer<Stack> result;

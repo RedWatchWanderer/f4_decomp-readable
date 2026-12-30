@@ -34,14 +34,14 @@ void BSXAudio2GameSound_SetupDefaultOutputMatrices() {
   pDefaultMonoOutputMatrix = new (sampleHeap) Sample[count];
   pDefaultStereoOutputMatrix = new (sampleHeap) Sample[count * 2];
   MixToSpeakerConfig(&DefaultMonoOutputC, BSXAudio2Audio_QChannelMask(BSXAudio2GameSound_pAudioImplementation), pDefaultMonoOutputMatrix);
-  ScratchSamples scratch;
-  MemoryManager_AutoScrapBuffer_ctor_uint64(&scratch, sizeof(Sample) * count, 8);
-  Sample *values = scratch.data;
-  MixToSpeakerConfig(&DefaultStereoOutputLeftC, BSXAudio2Audio_QChannelMask(BSXAudio2GameSound_pAudioImplementation), scratch.data);
+  ScratchSamples buffer;
+  MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, sizeof(Sample) * count, 8);
+  Sample *values = buffer.data;
+  MixToSpeakerConfig(&DefaultStereoOutputLeftC, BSXAudio2Audio_QChannelMask(BSXAudio2GameSound_pAudioImplementation), buffer.data);
   for (unsigned i = 0; i < count; ++i)
     pDefaultStereoOutputMatrix[2 * i] = values[i];
   MixToSpeakerConfig(&DefaultStereoOutputRightC, BSXAudio2Audio_QChannelMask(BSXAudio2GameSound_pAudioImplementation), values);
   for (unsigned i = 0; i < count; ++i)
     pDefaultStereoOutputMatrix[2 * i + 1] = values[i];
-  MemoryManager_AutoScrapBuffer_dtor(&scratch);
+  MemoryManager_AutoScrapBuffer_dtor(&buffer);
 }

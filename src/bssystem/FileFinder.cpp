@@ -43,7 +43,7 @@ extern "C" char FileFinder_AccessFile[];
 
 // Builds the singleton, registers its teardown and publishes the flag.
 // src: reasoned name
-void* FileFinder_ctor(FileFinder* self, void* unused1, void* unused2, bool flag)
+void* FileFinder_ctor(FileFinder* self, void* apBasePath, void* aiFileLogging, bool abUseDDXTextures)
 {
     SingletonObject* object = (SingletonObject*)self;
     BSTArrayHeapAllocator_ctor(object);
@@ -57,7 +57,7 @@ void* FileFinder_ctor(FileFinder* self, void* unused1, void* unused2, bool flag)
 
     NiFile_SetFileCreateFunc(FileFinder_GetFile_address);
     NiFile_SetFileAccessFunc(FileFinder_AccessFile);
-    FileFinder_bUseDDXTextures = flag;
+    FileFinder_bUseDDXTextures = abUseDDXTextures;
 
     etMemContextS = savedTag;
     return self;
@@ -98,30 +98,30 @@ void FileFinder_PlatformBuildFileList(const char* path, const char* name, UnkRes
 void ArchiveManager_AddToFileList(UnkResult* result, const char* path, const char* name, uint32_t mode);
 void BSSimpleList_char_dtor_FileFinder(UnkResult* result);
 
-UnkResult* FileFinder_BuildFileList(const char* path, const char* name, uint32_t mode, UnkResult* result)
+UnkResult* FileFinder_BuildFileList(const char* apSearchName, const char* apBaseFilename, uint32_t aiArchiveType, UnkResult* apFileList)
 {
-    if (!path || !name) {
+    if (!apSearchName || !apBaseFilename) {
         return 0;
     }
-    if (!strstr(path, str_empty_4) && !strstr(path, str_empty_23)) {
-        return FileFinder_BuildSingleFileList(path, name, mode, result);
+    if (!strstr(apSearchName, str_empty_4) && !strstr(apSearchName, str_empty_23)) {
+        return FileFinder_BuildSingleFileList(apSearchName, apBaseFilename, aiArchiveType, apFileList);
     }
-    if (!result) {
-        result = new (AllocateDefaultAlignedBytes(sizeof(UnkResult))) UnkResult();
+    if (!apFileList) {
+        apFileList = new (AllocateDefaultAlignedBytes(sizeof(UnkResult))) UnkResult();
     }
     if (!ArchiveManager_bUseArchives || ArchiveManager_bInvalidateOlderFiles) {
-        FileFinder_PlatformBuildFileList(path, name, result);
+        FileFinder_PlatformBuildFileList(apSearchName, apBaseFilename, apFileList);
     }
-    ArchiveManager_AddToFileList(result, path, name, mode);
-    if (!result->unk08 && !result->unk00) {
-        BSSimpleList_char_dtor_FileFinder(result);
+    ArchiveManager_AddToFileList(apFileList, apSearchName, apBaseFilename, aiArchiveType);
+    if (!apFileList->unk08 && !apFileList->unk00) {
+        BSSimpleList_char_dtor_FileFinder(apFileList);
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        MemoryManager_Instance_cbuffer.Deallocate(result, false);
-        result = 0;
+        MemoryManager_Instance_cbuffer.Deallocate(apFileList, false);
+        apFileList = 0;
     }
-    return result;
+    return apFileList;
 }
 }   // namespace ns_FileFinder_BuildFileList
 
@@ -154,7 +154,7 @@ void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 void* BSSimpleList_char_dtor_FileFinder(void*);
 
-void FileFinder_DeleteFileNameList(Object* apArg1)
+void FileFinder_DeleteFileNameList(Object* apFilenameList)
 {
     void* value3;
     void* value;
@@ -171,29 +171,29 @@ void FileFinder_DeleteFileNameList(Object* apArg1)
     void* result6;
     void* result7;
     void* result8;
-    if (apArg1->m0 != 0)
+    if (apFilenameList->m0 != 0)
     {
         void* value11;
         void* value12;
         do
         {
-            if (!(apArg1->m0->m8 != 0 || apArg1->m0->m0 != 0))
+            if (!(apFilenameList->m0->m8 != 0 || apFilenameList->m0->m0 != 0))
             {
                 goto L_c4;
             }
-            value3 = apArg1->m0->m0;
+            value3 = apFilenameList->m0->m0;
             if (MemoryManager_Instance_uiinitFence != 2)
             {
-                value = apArg1->m0->m0;
+                value = apFilenameList->m0->m0;
                 result = MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
                 value3 = value;
             }
             result2 = MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value3, 0);
-            if (apArg1->m0->m8 != 0)
+            if (apFilenameList->m0->m8 != 0)
             {
-                value5 = apArg1->m0->m8;
-                value6 = apArg1->m0;
-                apArg1->m0->m8 = (Object3*)apArg1->m0->m8->m8;
+                value5 = apFilenameList->m0->m8;
+                value6 = apFilenameList->m0;
+                apFilenameList->m0->m8 = (Object3*)apFilenameList->m0->m8->m8;
                 value6->m0 = value5->m0;
                 value7 = value5->m0;
                 value5->m8 = 0;
@@ -205,16 +205,16 @@ void FileFinder_DeleteFileNameList(Object* apArg1)
                 result5 = MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value5, 0);
                 continue;
             }
-            value11 = apArg1->m0->m8;
-            value12 = apArg1->m0;
-            apArg1->m0->m0 = 0;
+            value11 = apFilenameList->m0->m8;
+            value12 = apFilenameList->m0;
+            apFilenameList->m0->m0 = 0;
         } while (1);
         L_c4: ;
-        value17 = apArg1->m0;
-        if (apArg1->m0 != 0)
+        value17 = apFilenameList->m0;
+        if (apFilenameList->m0 != 0)
         {
-            value13 = apArg1->m0;
-            result6 = BSSimpleList_char_dtor_FileFinder(apArg1->m0);
+            value13 = apFilenameList->m0;
+            result6 = BSSimpleList_char_dtor_FileFinder(apFilenameList->m0);
             if (MemoryManager_Instance_uiinitFence != 2)
             {
                 result7 = MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -223,7 +223,7 @@ void FileFinder_DeleteFileNameList(Object* apArg1)
             value17 = value13;
         }
     }
-    apArg1->m0 = 0;
+    apFilenameList->m0 = 0;
 }
 }   // namespace ns_FileFinder_DeleteFileNameList
 
@@ -290,12 +290,12 @@ struct Object
 };
 
 // Clears out, then queries the default entry (0xffff) target (or this object's own) for it.
-void Object::FileFinder_GetFileTime(_FILETIME* out)
+void Object::FileFinder_GetFileTime(_FILETIME* arFileTime)
 {
-    *out = _FILETIME();
+    *arFileTime = _FILETIME();
     Entry* entry = ArchiveManager_GetArchiveForFile(this, 0xffff);
     Target* target = entry ? (Target*)entry->target : (Target*)this->target;
-    FileFinder_PlatformGetFileTime(target, out);
+    FileFinder_PlatformGetFileTime(target, arFileTime);
 }
 }   // namespace ns_FileFinder_GetFileTime
 
@@ -327,12 +327,12 @@ struct Object
 };
 
 // Clears out, then queries the entry's target (or this object's own) for it.
-void Object::FileFinder_GetFileTime_uint(_FILETIME* out, int key)
+void Object::FileFinder_GetFileTime_uint(_FILETIME* arFileTime, int aiArchiveType)
 {
-    *out = _FILETIME();
-    Entry* entry = ArchiveManager_GetArchiveForFile(this, key);
+    *arFileTime = _FILETIME();
+    Entry* entry = ArchiveManager_GetArchiveForFile(this, aiArchiveType);
     Target* target = entry ? (Target*)entry->target : (Target*)this->target;
-    FileFinder_PlatformGetFileTime(target, out);
+    FileFinder_PlatformGetFileTime(target, arFileTime);
 }
 }   // namespace ns_FileFinder_GetFileTime_uint
 
@@ -454,13 +454,13 @@ public:
 };
 
 // Appends the pointer, growing the block when it is full, and returns its index.
-uint32_t BSTArray_char_BSTArrayHeapAllocator_Add_char(PointerArray* array, void* value)
+uint32_t BSTArray_char_BSTArrayHeapAllocator_Add_char(PointerArray* array, void* aP0)
 {
     const uint32_t available = array->capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
     const uint32_t index = array->base.AddUninitialized(allocator, available, sizeof(void*));
     if (index != uint32_t(-1))
-        new (static_cast<void**>(array->data) + index) void*(value);
+        new (static_cast<void**>(array->data) + index) void*(aP0);
     return index;
 }
 }   // namespace ns_BSTArray_char_BSTArrayHeapAllocator_Add_char
@@ -477,12 +477,12 @@ struct BSFixedStringArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Grows the block so that count more items fit.  src: modding community (Buffout 4 PDB)
-void AllocateSufficient(BSFixedStringArray& array, uint32_t count)
+void AllocateSufficient(BSFixedStringArray& arArray, uint32_t auiNumToAdd)
 {
-    uint32_t needed = array.size + count;
-    if (needed > array.capacity) {
-        BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array);
-        BSTArrayBase_SetAllocSize(array, allocator, array.capacity, needed, 8  /* sizeof(BSFixedString) */);
+    uint32_t needed = arArray.size + auiNumToAdd;
+    if (needed > arArray.capacity) {
+        BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&arArray);
+        BSTArrayBase_SetAllocSize(arArray, allocator, arArray.capacity, needed, 8  /* sizeof(BSFixedString) */);
     }
 }
 }   // namespace ns_AllocateSufficient_BSFixedString_BSTArrayHeapAllocator
@@ -604,10 +604,10 @@ struct BSTArrayOfPointerEntries : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array; the elements are plain pointers, so only the block may need freeing.
-void BSTArray_char_BSTArrayHeapAllocator_Clear(BSTArrayOfPointerEntries* self, bool freeMemory)
+void BSTArray_char_BSTArrayHeapAllocator_Clear(BSTArrayOfPointerEntries* self, bool abFreeMemory)
 {
     if (self->data != nullptr) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             self->Deallocate();
         }
         self->size = 0;
@@ -622,9 +622,9 @@ struct CharPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTArray_char_BSTArrayHeapAllocator_MoveItems(CharPtrArray* array, uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTArray_char_BSTArrayHeapAllocator_MoveItems(CharPtrArray* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    array->MoveItems(array->data, destIndex, srcIndex, count, sizeof(char*));
+    array->MoveItems(array->data, aiDestIndex, aiSrcIndex, aiCount, sizeof(char*));
 }
 }   // namespace ns_BSTArray_char_BSTArrayHeapAllocator_MoveItems_FileFinder
 
@@ -642,14 +642,14 @@ typedef void (*NodeCallback)(ListNode* node, void* context);
 void* BSSimpleList_char_scalar_deleting_dtor_FileFinder(ListNode* node, unsigned int flags);  // the node's deleting destructor
 
 // Unlinks every node, handing each to the callback or deleting it, and leaves the list empty.
-void BSSimpleList_char_RemoveAll_FileFinder(ItemList* list, NodeCallback callback, void* context)
+void BSSimpleList_char_RemoveAll_FileFinder(ItemList* list, NodeCallback apDeallocateFn, void* apArg)
 {
     while (list->head != NULL)
     {
         ListNode* next = list->head->next;
         list->head->next = NULL;
-        if (callback != NULL)
-            callback(list->head, context);
+        if (apDeallocateFn != NULL)
+            apDeallocateFn(list->head, apArg);
         else if (list->head != NULL)
             BSSimpleList_char_scalar_deleting_dtor_FileFinder(list->head, 1);
         list->head = next;
@@ -701,15 +701,15 @@ struct List {
     Node* tail;
 };
 
-extern "C" void BSSimpleList_char_RemoveHead_FileFinder(List* self, void (*callback)(void*, void*), void* arg)
+extern "C" void BSSimpleList_char_RemoveHead_FileFinder(List* self, void (*apDeallocateFn)(void*, void*), void* apArg)
 {
     Node* node = self->tail;
     if (node != nullptr) {
         self->tail = node->prev;
         self->head = node->next;
         node->prev = nullptr;
-        if (callback != nullptr) {
-            callback(node, arg);
+        if (apDeallocateFn != nullptr) {
+            apDeallocateFn(node, apArg);
             return;
         }
         BSSimpleList_char_dtor_FileFinder(node);
@@ -741,18 +741,18 @@ struct FileFinder
 };
 
 // Frees the element's memory and removes it from the array, keeping the order.
-void FileFinder::FileFinder_RemovePath(uint32_t index)
+void FileFinder::FileFinder_RemovePath(uint32_t aiIndex)
 {
-    void* memory = PathA_pBuffer[index];
+    void* memory = PathA_pBuffer[aiIndex];
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
     uint32_t size = base.size;
     uint32_t count = 1;
-    uint32_t remaining = size - index - 1;
+    uint32_t remaining = size - aiIndex - 1;
     if (remaining < count)
         count = remaining;
-    base.MoveItems(PathA_pBuffer, index, size - count, count, sizeof(void*));
+    base.MoveItems(PathA_pBuffer, aiIndex, size - count, count, sizeof(void*));
     --base.size;
 }
 }   // namespace ns_FileFinder_RemovePath

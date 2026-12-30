@@ -119,20 +119,20 @@ struct LockGuard {
 
 // src: reasoned name -- resolve a global object from the packed table key and
 // dispatch into its helper, taking the object's critical section when needed.
-void* LookupAndDispatchGlobal(void* /*context*/, uint64_t key, void* arg3, void* arg4)
+void* LookupAndDispatchGlobal(void* /*context*/, uint64_t thisPtr, void* size, void* align)
 {
-    TableBucket* level0 = (TableBucket*)Scaleform_HeapPT_GlobalPageTable[(key >> 52) & 0xfff].slots[1];
-    TableBucket* level1 = (TableBucket*)level0[(key >> 40) & 0xfff].slots[0];
-    TableBucket* level2 = (TableBucket*)level1[(key >> 28) & 0xfff].slots[0];
-    void** leaf = (void**)(level2[(key >> 20) & 0xff].slots[0]);
-    TableEntry* entry = (TableEntry*)leaf[(key >> 12) & 0xff];
+    TableBucket* level0 = (TableBucket*)Scaleform_HeapPT_GlobalPageTable[(thisPtr >> 52) & 0xfff].slots[1];
+    TableBucket* level1 = (TableBucket*)level0[(thisPtr >> 40) & 0xfff].slots[0];
+    TableBucket* level2 = (TableBucket*)level1[(thisPtr >> 28) & 0xfff].slots[0];
+    void** leaf = (void**)(level2[(thisPtr >> 20) & 0xff].slots[0]);
+    TableEntry* entry = (TableEntry*)leaf[(thisPtr >> 12) & 0xff];
     TableManager* manager = entry->manager;
 
     if (manager->useLock) {
         LockGuard guard(&manager->lockStorage);
-        return Scaleform_HeapPT_AllocEngine_Alloc(manager->helperTarget, arg3, arg4);
+        return Scaleform_HeapPT_AllocEngine_Alloc(manager->helperTarget, size, align);
     }
-    return Scaleform_HeapPT_AllocEngine_Alloc(manager->helperTarget, arg3, arg4);
+    return Scaleform_HeapPT_AllocEngine_Alloc(manager->helperTarget, size, align);
 }
 }   // namespace ns_Scaleform_MemoryHeapPT_AllocAutoHeap_HeapPT_MemoryHeap
 
@@ -262,7 +262,7 @@ extern void* Scaleform_Memory_pGlobalHeap;
 
 void* Scaleform_HeapPT_HeapRoot_CreateHeap(HeapRoot* manager, const char* name, int mode, HeapDesc* data);
 
-void* Scaleform_MemoryHeap_CreateRootHeapPT(const HeapDesc* source)
+void* Scaleform_MemoryHeap_CreateRootHeapPT(const HeapDesc* desc)
 {
     if (Scaleform_HeapPT_GlobalRoot != 0)
     {
@@ -273,9 +273,9 @@ void* Scaleform_MemoryHeap_CreateRootHeapPT(const HeapDesc* source)
             LeaveCriticalSection(criticalSection);
             return 0;
         }
-        HeapDesc data = *source;
-        data.HeapId = 1;
-        Scaleform_Memory_pGlobalHeap = Scaleform_HeapPT_HeapRoot_CreateHeap(Scaleform_HeapPT_GlobalRoot, "Global", 0, &data);
+        HeapDesc d2 = *desc;
+        d2.HeapId = 1;
+        Scaleform_Memory_pGlobalHeap = Scaleform_HeapPT_HeapRoot_CreateHeap(Scaleform_HeapPT_GlobalRoot, "Global", 0, &d2);
         LeaveCriticalSection(criticalSection);
         return Scaleform_Memory_pGlobalHeap;
     }
@@ -309,8 +309,8 @@ extern void *Scaleform_MemoryHeap_CreateRootHeapPT(const DisplayHeapDescriptor *
 
 // src: reasoned creation of the global display heap with its default descriptor.
 void *CreateDefaultDisplayHeap() {
-  DisplayHeapDescriptor descriptor;
-  return Scaleform_MemoryHeap_CreateRootHeapPT(&descriptor);
+  DisplayHeapDescriptor desc;
+  return Scaleform_MemoryHeap_CreateRootHeapPT(&desc);
 }
 }   // namespace ns_Scaleform_MemoryHeap_CreateRootHeapPT_HeapPT_MemoryHeap
 
@@ -420,12 +420,12 @@ extern unsigned __int64 Scaleform_HeapPT_GlobalRoot;
 extern Type* Scaleform_Memory_pGlobalHeap;
 void Scaleform_HeapPT_HeapRoot_GetStats(unsigned __int64);
 
-void Scaleform_MemoryHeapPT_GetRootStats(void*, Arg1* apArg1)
+void Scaleform_MemoryHeapPT_GetRootStats(void*, Arg1* stats)
 {
 	Scaleform_HeapPT_HeapRoot_GetStats(Scaleform_HeapPT_GlobalRoot);
-	apArg1->u40 = 0;
-	apArg1->u48 = 0;
-	Scaleform_Memory_pGlobalHeap->V34(apArg1);
+	stats->u40 = 0;
+	stats->u48 = 0;
+	Scaleform_Memory_pGlobalHeap->V34(stats);
 }
 }   // namespace ns_Scaleform_MemoryHeapPT_GetRootStats
 
@@ -535,12 +535,12 @@ extern void* Scaleform_HeapPT_GlobalRoot;
 void Scaleform_HeapPT_PageTable_Init(void*);
 void Scaleform_HeapPT_HeapRoot_ctor(void*, void*);
 
-void Scaleform_MemoryHeap_InitPT(void* object)
+void Scaleform_MemoryHeap_InitPT(void* sysAlloc)
 {
     if (Scaleform_HeapPT_GlobalPageTable == 0) {
         if (Scaleform_HeapPT_GlobalRoot == 0) {
-            Scaleform_HeapPT_PageTable_Init(object);
-            Scaleform_HeapPT_HeapRoot_ctor(RootMem, object);
+            Scaleform_HeapPT_PageTable_Init(sysAlloc);
+            Scaleform_HeapPT_HeapRoot_ctor(RootMem, sysAlloc);
         }
     }
 }
@@ -640,10 +640,10 @@ struct MemoryHeapPT
     void Scaleform_MemoryHeapPT_VisitMem(void* a, uint32_t b);
 };
 
-void MemoryHeapPT::Scaleform_MemoryHeapPT_VisitMem(void* a, uint32_t b)
+void MemoryHeapPT::Scaleform_MemoryHeapPT_VisitMem(void* visitor, uint32_t flags)
 {
     ScopedCS guard(lock);
-    Scaleform_HeapPT_AllocEngine_VisitMem(pEngine, a, b);
+    Scaleform_HeapPT_AllocEngine_VisitMem(pEngine, visitor, flags);
 }
 }   // namespace ns_Scaleform_MemoryHeapPT_VisitMem
 
@@ -668,9 +668,9 @@ struct Object
 
 void Scaleform_HeapPT_AllocEngine_Alloc(unsigned __int64, unsigned __int64, unsigned __int64);
 
-void Scaleform_MemoryHeapPT_allocMem_HeapPT_MemoryHeap(Object* apThis, void*, unsigned __int64 auiArg2, unsigned __int64 auiArg3)
+void Scaleform_MemoryHeapPT_allocMem_HeapPT_MemoryHeap(Object* apThis, void*, unsigned __int64 size, unsigned __int64 align)
 {
-	Scaleform_HeapPT_AllocEngine_Alloc(apThis->uc8, auiArg2, auiArg3);
+	Scaleform_HeapPT_AllocEngine_Alloc(apThis->uc8, size, align);
 }
 }   // namespace ns_Scaleform_MemoryHeapPT_allocMem_HeapPT_MemoryHeap
 
@@ -686,9 +686,9 @@ struct Object
 
 void Scaleform_HeapPT_AllocEngine_Alloc_2(unsigned __int64, unsigned __int64);
 
-void Scaleform_MemoryHeapPT_allocMem_HeapPT_MemoryHeap_2(Object* apThis, void*, unsigned __int64 auiArg2)
+void Scaleform_MemoryHeapPT_allocMem_HeapPT_MemoryHeap_2(Object* apThis, void*, unsigned __int64 size)
 {
-	Scaleform_HeapPT_AllocEngine_Alloc_2(apThis->uc8, auiArg2);
+	Scaleform_HeapPT_AllocEngine_Alloc_2(apThis->uc8, size);
 }
 }   // namespace ns_Scaleform_MemoryHeapPT_allocMem_HeapPT_MemoryHeap_2
 
@@ -730,9 +730,9 @@ struct MemoryHeapPT
 };
 
 // Allocates through the allocator held at +0xC8 (size and alignment passed on).
-void* MemoryHeapPT::Scaleform_MemoryHeapPT_allocMem_HeapPT_MemoryHeap_3(size_t a_size, size_t a_alignment)
+void* MemoryHeapPT::Scaleform_MemoryHeapPT_allocMem_HeapPT_MemoryHeap_3(size_t size, size_t align)
 {
-	return Scaleform_HeapPT_AllocEngine_Alloc(pEngine, a_size, a_alignment);
+	return Scaleform_HeapPT_AllocEngine_Alloc(pEngine, size, align);
 }
 }   // namespace ns_Scaleform_MemoryHeapPT_allocMem_HeapPT_MemoryHeap_3
 

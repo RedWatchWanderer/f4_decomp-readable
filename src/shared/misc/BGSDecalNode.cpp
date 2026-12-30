@@ -70,9 +70,9 @@ struct BGSDecalNode
     void RemoveTempDecals(uint64_t value);
 };
 
-void BGSDecalNode::RemoveTempDecals(uint64_t value)
+void BGSDecalNode::RemoveTempDecals(uint64_t apAVObj)
 {
-    uint64_t output = value;
+    uint64_t output = apAVObj;
     RemoveFromDecalsListsWithFunctor_RemoveTempDecalFunctor(&DecalA_pBuffer, &DecalCreationFrameA_pBuffer, &output, bSkinnedNode);
 }
 }   // namespace ns_BGSDecalNode_RemoveTempDecals
@@ -92,9 +92,9 @@ struct BGSDecalNode
     void RemoveFromDecalList(uint64_t value);
 };
 
-void BGSDecalNode::RemoveFromDecalList(uint64_t value)
+void BGSDecalNode::RemoveFromDecalList(uint64_t apDecal)
 {
-    uint64_t output = value;
+    uint64_t output = apDecal;
     RemoveFromDecalsListsWithFunctor_RemoveDecalFunctor(&DecalA_pBuffer, &DecalCreationFrameA_pBuffer, &output, bSkinnedNode);
 }
 }   // namespace ns_BGSDecalNode_RemoveFromDecalList
@@ -318,7 +318,7 @@ Result0* BSFadeNode_FindParentFadeNode();
 void RemoveFromDecalsListsWithFunctor_RemoveDecalFunctor(void*, void*, void*, unsigned int);
 unsigned __int64 NiNode_DetachChild_NiPointer(BGSDecalNode*, unsigned __int64, unsigned __int64);
 
-void BGSDecalNode::DetachChildEffect(BSTempEffect* apArg1, unsigned __int64 auiArg2)
+void BGSDecalNode::DetachChildEffect(BSTempEffect* apDecal, unsigned __int64 aspAVObject)
 {
 	Local8 kLocal8;
 	Result0* parentFadeNode = BSFadeNode_FindParentFadeNode();
@@ -328,10 +328,10 @@ void BGSDecalNode::DetachChildEffect(BSTempEffect* apArg1, unsigned __int64 auiA
 	parentFadeNode->u108 = parentFadeNode->u108 & 0xffffffffbfffffff;
 	}
 	unsigned char u1702 = bSkinnedNode;
-	kLocal8.p0 = apArg1;
+	kLocal8.p0 = apDecal;
 	RemoveFromDecalsListsWithFunctor_RemoveDecalFunctor(&DecalA, &DecalCreationFrameA, &kLocal8, u1702);
-	unsigned __int64 r2 = apArg1->Get3D();
-	unsigned __int64 niPointer = NiNode_DetachChild_NiPointer(this, r2, auiArg2);
+	unsigned __int64 r2 = apDecal->Get3D();
+	unsigned __int64 niPointer = NiNode_DetachChild_NiPointer(this, r2, aspAVObject);
 	unsigned __int64 v2;
 	v2 = niPointer;
 	if (parentFadeNode)
@@ -442,9 +442,9 @@ extern uint32_t BGSDecalManager_iMaxSkinDecals_uValue_str;
 extern uint32_t BSShaderManager_St_uiFrameCount;
 void BGSDecalManager_FadeOldestSkinnedDecal();
 
-void BGSDecalNode::AddDecal(BSTempEffect* object)
+void BGSDecalNode::AddDecal(BSTempEffect* apDecal)
 {
-    if (bSkinnedNode && object && object->GetRTTI() == &BSTempEffectGeometryDecal_ms_RTTI) {
+    if (bSkinnedNode && apDecal && apDecal->GetRTTI() == &BSTempEffectGeometryDecal_ms_RTTI) {
         if (BSTSingletonSDMBase_pinstanceS_BGSDecalManager->count >= BGSDecalManager_iMaxSkinDecals_uValue_str) {
             BGSDecalManager_FadeOldestSkinnedDecal();
         }
@@ -457,9 +457,9 @@ void BGSDecalNode::AddDecal(BSTempEffect* object)
     if (index != (uint32_t)-1) {
         BSTempEffect** slot = (BSTempEffect**)objects->data + index;
         if (slot) {
-            *slot = object;
-            if (object) {
-                _InterlockedIncrement(&object->m_uiRefCount);
+            *slot = apDecal;
+            if (apDecal) {
+                _InterlockedIncrement(&apDecal->m_uiRefCount);
             }
         }
     }
@@ -547,15 +547,15 @@ struct BGSDecalNode {
     uint8_t bSkinnedNode;
 };
 
-extern "C" void BGSDecalNode_FadeSkinnedDecalAtIndex(BGSDecalNode* self, uint32_t index)
+extern "C" void BGSDecalNode_FadeSkinnedDecalAtIndex(BGSDecalNode* self, uint32_t aIndex)
 {
     if (self->bSkinnedNode == 0) {
         return;
     }
-    if (self->DecalA_iSize <= index) {
+    if (self->DecalA_iSize <= aIndex) {
         return;
     }
-    void** slot = &self->DecalA_pBuffer[index];
+    void** slot = &self->DecalA_pBuffer[aIndex];
     void* obj = *slot;
     if (obj == nullptr) {
         return;
@@ -836,12 +836,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void NiAVObject_operator_delete(void* block)
+void NiAVObject_operator_delete(void* ptr)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, true);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ptr, true);
 }
 }   // namespace ns_NiAVObject_operator_delete
 
@@ -856,17 +856,17 @@ struct VObject {
 extern unsigned char BSTempEffectGeometryDecal_ms_RTTI[];
 void BSTempEffectGeometryDecal_DetachFromWorld(__int64);
 
-int RemoveTempDecalFunctor_operator_call(__int64 obj, __int64 obj2, __int64 obj3)
+int RemoveTempDecalFunctor_operator_call(__int64 obj, __int64 arEffectPtr, __int64 arbShouldDelete)
 {
     __int64 ptr;
     __int64 value;
     __int64 ptr2;
     unsigned int value2;
-    ptr = *(__int64*)obj2;
+    ptr = *(__int64*)arEffectPtr;
     if (ptr != 0) {
         if (((VObject*)ptr)->Unk_02() == (__int64)BSTempEffectGeometryDecal_ms_RTTI) {
             value = *(__int64*)obj;
-            ptr2 = *(__int64*)obj2;
+            ptr2 = *(__int64*)arEffectPtr;
             if (value != 0) {
                 if (value != *(__int64*)(ptr2 + 0x48)) {
                     value2 = 0;
@@ -875,7 +875,7 @@ int RemoveTempDecalFunctor_operator_call(__int64 obj, __int64 obj2, __int64 obj3
             }
             value2 = 1;
             done:
-            *(unsigned char*)obj3 = (unsigned char)value2;
+            *(unsigned char*)arbShouldDelete = (unsigned char)value2;
             if ((unsigned char)value2 != 0) {
                 BSTempEffectGeometryDecal_DetachFromWorld(ptr2);
             }
@@ -914,12 +914,12 @@ struct UintArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Moves item to the end of the array (growing the block when needed); returns its index.
-uint32_t UintArray::Add(uint32_t&& item)
+uint32_t UintArray::Add(uint32_t&& amValue)
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(uint32_t));
-    new (&static_cast<uint32_t*>(data)[index]) uint32_t(item);
+    new (&static_cast<uint32_t*>(data)[index]) uint32_t(amValue);
     return index;
 }
 }   // namespace ns_BSTArray_unsigned_int_BSTArrayHeapAllocator_Add_BGSDecalNode
@@ -1012,9 +1012,9 @@ struct UintArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void UintArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void UintArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, 4  /* sizeof(uint) */);
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 4  /* sizeof(uint) */);
 }
 }   // namespace ns_BSTArray_unsigned_int_BSTArrayHeapAllocator_MoveItems
 
@@ -1026,12 +1026,12 @@ struct UintArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void UintArray::BSTArray_unsigned_int_BSTArrayHeapAllocator_RemoveFast(uint32_t index, uint32_t count)
+void UintArray::BSTArray_unsigned_int_BSTArrayHeapAllocator_RemoveFast(uint32_t aiIndex, uint32_t aiHowMany)
 {
-    uint32_t remaining = size - index - count;
-    uint32_t moveCount = remaining < count ? remaining : count;
-    MoveItems(data, index, size - moveCount, moveCount, 4  /* sizeof(uint) */);
-    size -= count;
+    uint32_t remaining = size - aiIndex - aiHowMany;
+    uint32_t moveCount = remaining < aiHowMany ? remaining : aiHowMany;
+    MoveItems(data, aiIndex, size - moveCount, moveCount, 4  /* sizeof(uint) */);
+    size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_unsigned_int_BSTArrayHeapAllocator_RemoveFast_BGSDecalNode
 

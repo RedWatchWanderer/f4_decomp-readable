@@ -115,10 +115,10 @@ struct BSBNetEnvironment
     BSPlatform_BSBNetEnvironment_SetToDevelopment_String extra2;   // 0x60
 };
 
-void BSBNetEnvironment::BSPlatform_BSBNetEnvironment_SetToDevelopment(bool alternate)
+void BSBNetEnvironment::BSPlatform_BSBNetEnvironment_SetToDevelopment(bool abEditor)
 {
     eEnvironment = 1;
-    name.BSStringT_char_1_DynamicMemoryManagementPol_Set(alternate ? szDevelopmentEditorKey : szDevelopmentClientKey, 0);
+    name.BSStringT_char_1_DynamicMemoryManagementPol_Set(abEditor ? szDevelopmentEditorKey : szDevelopmentClientKey, 0);
     path.BSStringT_char_1_DynamicMemoryManagementPol_Set(szDevelopmentOAuthId, 0);
     iEntitlementsProductId = 5;
     iMotdProductId = 6;

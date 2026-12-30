@@ -273,19 +273,19 @@ float CombatFormulas::CalcResistedPercentage(const ActorValueInfo& arResistance,
 {
     float fResult = 1.0f;
     float fReduction = 0.0f;
-    ResistanceFactors kFactors;
-    if (afDamage > 0.0f && GetResistanceFactors(arResistance, kFactors))
+    ResistanceFactors factors;
+    if (afDamage > 0.0f && GetResistanceFactors(arResistance, factors))
     {
         if (afResistancePoints > 0.0f)
         {
-            float fDenominator = kFactors.fResistanceFactor * afResistancePoints + kFactors.fResistanceBase;
+            float fDenominator = factors.fResistanceFactor * afResistancePoints + factors.fResistanceBase;
             if (fDenominator != 0.0f)
-                fReduction = powf((kFactors.fDamageFactor * afDamage + kFactors.fDamageBase) / fDenominator, kFactors.fReductionExp);
-            if (fReduction >= kFactors.fMaxDamageReduction)
-                fReduction = kFactors.fMaxDamageReduction;
-            if (fReduction > kFactors.fMinDamageReduction)
+                fReduction = powf((factors.fDamageFactor * afDamage + factors.fDamageBase) / fDenominator, factors.fReductionExp);
+            if (fReduction >= factors.fMaxDamageReduction)
+                fReduction = factors.fMaxDamageReduction;
+            if (fReduction > factors.fMinDamageReduction)
                 return fReduction;
-            return kFactors.fMinDamageReduction;
+            return factors.fMinDamageReduction;
         }
     }
     else

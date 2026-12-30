@@ -114,9 +114,9 @@ static inline void SetBlendMode(uint32_t mode)
 
 // src: ImageSpaceEffectVLSLight Render slot and CommonLibF4 ImageSpaceEffect layout.
 // Render the light accumulation pass, then composite it with blending enabled.
-void ImageSpaceEffectVLSLight::Render(BSTriShape* geometry, ImageSpaceEffectParam*)
+void ImageSpaceEffectVLSLight::Render(BSTriShape* apGeometry, ImageSpaceEffectParam*)
 {
-    ImageSpaceTexture sceneDepth, input, scratch, lightDepth;
+    ImageSpaceTexture psrc, pdst, pdst2, depthtex;
     ImageSpaceShaderParam* constants = static_cast<ImageSpaceShaderParam*>(effectParamList.data[7]);
     ImageSpaceShaderParam_SetPixelConstant(constants, 0, lightConstants[0]);
     ImageSpaceShaderParam_SetPixelConstant(constants, 1, lightConstants[1]);
@@ -136,23 +136,23 @@ void ImageSpaceEffectVLSLight::Render(BSTriShape* geometry, ImageSpaceEffectPara
     ImageSpaceShaderParam_SetPixelConstant(constants, 15, lightConstants[15]);
     constants->clearColor.Set(0);
     constants->clearTarget = true;
-    ImageSpaceTexture_SetTextureDepthBuffer(&lightDepth, 1);
-    ImageSpaceTexture_SetTextureDepthBuffer(&sceneDepth, BSGraphics_RenderTargetManager_QShadowMapArrayDepthStencil(&BSGraphics_gRenderTargetManager));
+    ImageSpaceTexture_SetTextureDepthBuffer(&depthtex, 1);
+    ImageSpaceTexture_SetTextureDepthBuffer(&psrc, BSGraphics_RenderTargetManager_QShadowMapArrayDepthStencil(&BSGraphics_gRenderTargetManager));
     ImageSpaceEffect* pass = effectList.data[7];
-    ImageSpaceEffect_SetTexture(pass, 0, &input, 0);
-    ImageSpaceEffect_SetTexture(pass, 2, &sceneDepth, 0);
-    ImageSpaceEffect_SetTexture(pass, 3, &lightDepth, 0);
-    pass->Render(geometry, constants);
+    ImageSpaceEffect_SetTexture(pass, 0, &pdst, 0);
+    ImageSpaceEffect_SetTexture(pass, 2, &psrc, 0);
+    ImageSpaceEffect_SetTexture(pass, 3, &depthtex, 0);
+    pass->Render(apGeometry, constants);
     SetBlendMode(2);
     constants = static_cast<ImageSpaceShaderParam*>(effectParamList.data[8]);
     ImageSpaceShaderParam_SetPixelConstant(constants, 2, compositeConstants);
     constants->clearTarget = ImageSpaceEffectVLSLight_bNewFrame;
     ImageSpaceEffectVLSLight_bNewFrame = false;
     pass = effectList.data[8];
-    ImageSpaceEffect_SetTexture(pass, 0, &input, 0);
-    ImageSpaceEffect_SetTexture(pass, 1, &sceneDepth, 0);
-    ImageSpaceEffect_SetTexture(pass, 3, &lightDepth, 0);
-    pass->Render(geometry, effectParamList.data[8]);
+    ImageSpaceEffect_SetTexture(pass, 0, &pdst, 0);
+    ImageSpaceEffect_SetTexture(pass, 1, &psrc, 0);
+    ImageSpaceEffect_SetTexture(pass, 3, &depthtex, 0);
+    pass->Render(apGeometry, effectParamList.data[8]);
     SetBlendMode(0);
 }
 
@@ -391,14 +391,14 @@ void ImageSpaceEffectVLS::Render(BSTriShape* apGeometry, ImageSpaceEffectParam* 
     BSGraphics::SetDepthStencilDepthMode(5);
 
     ImageSpaceEffect* shader = kEffects.m_pBase[0];
-    ImageSpaceTexture source;
-    ImageSpaceTexture destination;
-    ImageSpaceTexture depth;
-    depth.SetTextureDepthBuffer(1);
-    ImageSpaceTexture_SetTextureRenderTarget(&destination, 1);
-    shader->SetTexture(0, &destination, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
-    shader->SetTexture(1, &source, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
-    shader->SetTexture(2, &depth, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
+    ImageSpaceTexture psrc;
+    ImageSpaceTexture pdst;
+    ImageSpaceTexture depthtex;
+    depthtex.SetTextureDepthBuffer(1);
+    ImageSpaceTexture_SetTextureRenderTarget(&pdst, 1);
+    shader->SetTexture(0, &pdst, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
+    shader->SetTexture(1, &psrc, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
+    shader->SetTexture(2, &depthtex, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
     shader->Render(apGeometry, kEffectParams.m_pBase[0]);
 
     BSGraphics::SetDepthStencilDepthMode(0);

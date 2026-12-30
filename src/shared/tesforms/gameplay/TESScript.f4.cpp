@@ -82,9 +82,9 @@ private:
 };
 
 // src: PC_PDB_2019 0x1404e2a60
-bool Script::CompilePartialScript(ScriptCompiler* compiler, COMPILER_NAME name, TESObjectREFR* ref) {
+bool Script::CompilePartialScript(ScriptCompiler* apCompiler, COMPILER_NAME aeCompilerIndex, TESObjectREFR* apOwnerObject) {
     AutoMemContext context(kScriptContext, false, __FILE__, __LINE__);
-    return compiler->CompilePartialScript(this, ref, name, false) && header.dataSize != 0;
+    return apCompiler->CompilePartialScript(this, apOwnerObject, aeCompilerIndex, false) && header.dataSize != 0;
 }
 }   // namespace ns_Script_CompilePartialScript
 

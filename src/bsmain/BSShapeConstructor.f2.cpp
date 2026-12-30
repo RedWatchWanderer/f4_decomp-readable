@@ -105,66 +105,66 @@ class BSOrientedBoxConstructor : public BSShapeConstructor
     virtual bool CreateWireData(ShapePoints &points, void *attributes, ShapeEdges &edges) const;
 };
 
-bool BSOrientedBoxConstructor::CreateTriangleData(ShapePoints &points, void *, ShapeIndices &indices) const
+bool BSOrientedBoxConstructor::CreateTriangleData(ShapePoints &arVertexArray, void *, ShapeIndices &arIndicesArray) const
 {
-    points.setSize(8);
-    indices.setSize(36);
+    arVertexArray.setSize(8);
+    arIndicesArray.setSize(36);
     NiPoint3 up(0.0f, 0.0f, 1.0f);
     NiPoint3 side = (start - end).cross(up);
     side.z = 0.0f;
     side.unitize();
     side = side * halfWidth;
     NiPoint3 lift(0.0f, 0.0f, height);
-    points[0] = end - side + lift;
-    points[1] = end + side + lift;
-    points[2] = end - side;
-    points[3] = end + side;
-    points[4] = start - side + lift;
-    points[5] = start + side + lift;
-    points[6] = start - side;
-    points[7] = start + side;
+    arVertexArray[0] = end - side + lift;
+    arVertexArray[1] = end + side + lift;
+    arVertexArray[2] = end - side;
+    arVertexArray[3] = end + side;
+    arVertexArray[4] = start - side + lift;
+    arVertexArray[5] = start + side + lift;
+    arVertexArray[6] = start - side;
+    arVertexArray[7] = start + side;
 
-    indices[0] = 4;
-    indices[1] = 6;
-    indices[2] = 0;
-    indices[3] = 0;
-    indices[4] = 6;
-    indices[5] = 2;
+    arIndicesArray[0] = 4;
+    arIndicesArray[1] = 6;
+    arIndicesArray[2] = 0;
+    arIndicesArray[3] = 0;
+    arIndicesArray[4] = 6;
+    arIndicesArray[5] = 2;
 
-    indices[6] = 1;
-    indices[7] = 3;
-    indices[8] = 5;
-    indices[9] = 5;
-    indices[10] = 3;
-    indices[11] = 7;
+    arIndicesArray[6] = 1;
+    arIndicesArray[7] = 3;
+    arIndicesArray[8] = 5;
+    arIndicesArray[9] = 5;
+    arIndicesArray[10] = 3;
+    arIndicesArray[11] = 7;
 
-    indices[12] = 5;
-    indices[13] = 7;
-    indices[14] = 4;
-    indices[15] = 4;
-    indices[16] = 7;
-    indices[17] = 6;
+    arIndicesArray[12] = 5;
+    arIndicesArray[13] = 7;
+    arIndicesArray[14] = 4;
+    arIndicesArray[15] = 4;
+    arIndicesArray[16] = 7;
+    arIndicesArray[17] = 6;
 
-    indices[18] = 0;
-    indices[19] = 2;
-    indices[20] = 1;
-    indices[21] = 1;
-    indices[22] = 2;
-    indices[23] = 3;
+    arIndicesArray[18] = 0;
+    arIndicesArray[19] = 2;
+    arIndicesArray[20] = 1;
+    arIndicesArray[21] = 1;
+    arIndicesArray[22] = 2;
+    arIndicesArray[23] = 3;
 
-    indices[24] = 5;
-    indices[25] = 4;
-    indices[26] = 1;
-    indices[27] = 1;
-    indices[28] = 4;
-    indices[29] = 0;
+    arIndicesArray[24] = 5;
+    arIndicesArray[25] = 4;
+    arIndicesArray[26] = 1;
+    arIndicesArray[27] = 1;
+    arIndicesArray[28] = 4;
+    arIndicesArray[29] = 0;
 
-    indices[30] = 6;
-    indices[31] = 7;
-    indices[32] = 2;
-    indices[33] = 2;
-    indices[34] = 7;
-    indices[35] = 3;
+    arIndicesArray[30] = 6;
+    arIndicesArray[31] = 7;
+    arIndicesArray[32] = 2;
+    arIndicesArray[33] = 2;
+    arIndicesArray[34] = 7;
+    arIndicesArray[35] = 3;
     return true;
 }
 }   // namespace ns_BSOrientedBoxConstructor_CreateTriangleData
@@ -263,7 +263,7 @@ class BSOrientedBoxConstructor : public BSShapeConstructor
     virtual bool CreateWireData(ShapePoints &points, void *attributes, ShapeEdges &edges) const;
 };
 
-bool BSOrientedBoxConstructor::CreateWireData(ShapePoints &points, void *, ShapeEdges &edges) const
+bool BSOrientedBoxConstructor::CreateWireData(ShapePoints &arVertexArray, void *, ShapeEdges &arBoolArray) const
 {
     NiPoint3 up(0.0f, 0.0f, 1.0f);
     NiPoint3 side = (start - end).cross(up);
@@ -271,43 +271,43 @@ bool BSOrientedBoxConstructor::CreateWireData(ShapePoints &points, void *, Shape
     side.unitize();
     side = side * halfWidth;
     NiPoint3 lift(0.0f, 0.0f, height);
-    points.setSize(16);
-    edges.setSize(16);
+    arVertexArray.setSize(16);
+    arBoolArray.setSize(16);
 
     // Trace the top and bottom outlines, then the remaining vertical edges.
-    points[0] = start + side + lift;
-    points[1] = end + side + lift;
-    points[2] = end - side + lift;
-    points[3] = start - side + lift;
-    points[4] = points[0];
-    points[5] = start + side;
-    points[6] = start - side;
-    points[7] = end - side;
-    points[8] = end + side;
-    points[9] = points[5];
-    points[10] = points[3];
-    points[11] = points[6];
-    points[12] = points[1];
-    points[13] = points[8];
-    points[14] = points[2];
-    points[15] = points[7];
+    arVertexArray[0] = start + side + lift;
+    arVertexArray[1] = end + side + lift;
+    arVertexArray[2] = end - side + lift;
+    arVertexArray[3] = start - side + lift;
+    arVertexArray[4] = arVertexArray[0];
+    arVertexArray[5] = start + side;
+    arVertexArray[6] = start - side;
+    arVertexArray[7] = end - side;
+    arVertexArray[8] = end + side;
+    arVertexArray[9] = arVertexArray[5];
+    arVertexArray[10] = arVertexArray[3];
+    arVertexArray[11] = arVertexArray[6];
+    arVertexArray[12] = arVertexArray[1];
+    arVertexArray[13] = arVertexArray[8];
+    arVertexArray[14] = arVertexArray[2];
+    arVertexArray[15] = arVertexArray[7];
 
-    edges[0] = true;
-    edges[1] = true;
-    edges[2] = true;
-    edges[3] = true;
-    edges[4] = true;
-    edges[5] = true;
-    edges[6] = true;
-    edges[7] = true;
-    edges[8] = true;
-    edges[9] = false;
-    edges[10] = true;
-    edges[11] = false;
-    edges[12] = true;
-    edges[13] = false;
-    edges[14] = true;
-    edges[15] = false;
+    arBoolArray[0] = true;
+    arBoolArray[1] = true;
+    arBoolArray[2] = true;
+    arBoolArray[3] = true;
+    arBoolArray[4] = true;
+    arBoolArray[5] = true;
+    arBoolArray[6] = true;
+    arBoolArray[7] = true;
+    arBoolArray[8] = true;
+    arBoolArray[9] = false;
+    arBoolArray[10] = true;
+    arBoolArray[11] = false;
+    arBoolArray[12] = true;
+    arBoolArray[13] = false;
+    arBoolArray[14] = true;
+    arBoolArray[15] = false;
     return true;
 }
 }   // namespace ns_BSOrientedBoxConstructor_CreateWireData

@@ -90,8 +90,8 @@ extern NiExtraData *NiObjectNET_GetExtraData(NiAVObject *, const BSFixedString &
 extern bool TESBoundObject_CalcBoundingBox(TESBoundObject *, NiAVObject *, NiPoint3 &,
                           NiPoint3 &, const NiPoint3 &, const NiMatrix3 &,
                           const float &);
-void TESBoundObject::SetBoundMinMax(NiAVObject *node) {
-  if (!node)
+void TESBoundObject::SetBoundMinMax(NiAVObject *apData3D) {
+  if (!apData3D)
     return;
   if (low.x != -32768) {
     if (!(low == high))
@@ -105,27 +105,27 @@ void TESBoundObject::SetBoundMinMax(NiAVObject *node) {
     if (!(low == NiNPShortPoint3_GetZERO_ZERO))
       return;
   }
-  NiPoint3 lo, hi;
-  lo.setAll(FLT_MAX);
-  hi.setAll(-FLT_MAX);
-  NiExtraData *extra = NiObjectNET_GetExtraData(node, BSBound_TagS);
+  NiPoint3 boundMin, boundMax;
+  boundMin.setAll(FLT_MAX);
+  boundMax.setAll(-FLT_MAX);
+  NiExtraData *extra = NiObjectNET_GetExtraData(apData3D, BSBound_TagS);
   BSBound *bound =
       extra ? (extra->isKindOf(&BSBound_ms_RTTI) ? static_cast<BSBound *>(extra)
                                                : 0)
             : 0;
   if (bound) {
-    lo = bound->center;
-    lo -= bound->extents;
-    hi = bound->center;
-    hi += bound->extents;
-  } else if (!TESBoundObject_CalcBoundingBox(this, node, lo, hi, NiPoint3_ZERO, NiMatrix3_IDENTITY,
+    boundMin = bound->center;
+    boundMin -= bound->extents;
+    boundMax = bound->center;
+    boundMax += bound->extents;
+  } else if (!TESBoundObject_CalcBoundingBox(this, apData3D, boundMin, boundMax, NiPoint3_ZERO, NiMatrix3_IDENTITY,
                             1.0f)) {
-    lo = NiPoint3_ZERO;
-    hi = NiPoint3_ZERO;
+    boundMin = NiPoint3_ZERO;
+    boundMax = NiPoint3_ZERO;
   }
-  if (lo.fitsShort() && hi.fitsShort()) {
-    low.set(lo);
-    high.set(hi);
+  if (boundMin.fitsShort() && boundMax.fitsShort()) {
+    low.set(boundMin);
+    high.set(boundMax);
   }
 }
 }   // namespace ns_TESBoundObject_SetBoundMinMax

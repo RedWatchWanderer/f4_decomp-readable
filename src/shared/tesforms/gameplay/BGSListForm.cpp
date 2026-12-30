@@ -340,21 +340,21 @@ struct BGSListForm {
     TESForm* GetItemAtIndex(uint32_t index);
 };
 
-TESForm* BGSListForm::GetItemAtIndex(uint32_t index)
+TESForm* BGSListForm::GetItemAtIndex(uint32_t auiIndex)
 {
     TESForm* form = 0;
     uint32_t count = 0;
     if (pScriptAddedTempFormA) {
         count = pScriptAddedTempFormA->size();
-        if (index < count) {
-            form = TESForm_GetFormByNumericID((*pScriptAddedTempFormA)[index]);
+        if (auiIndex < count) {
+            form = TESForm_GetFormByNumericID((*pScriptAddedTempFormA)[auiIndex]);
             if (form)
                 return form;
         }
     }
-    index -= count;
-    if (index < forms.size())
-        form = forms[index];
+    auiIndex -= count;
+    if (auiIndex < forms.size())
+        form = forms[auiIndex];
     return form;
 }
 }   // namespace ns_BGSListForm_GetItemAtIndex
@@ -383,21 +383,21 @@ struct BGSListForm {
     TESForm* GetItemAtIndex(uint32_t index);
 };
 
-TESForm* BGSListForm::GetItemAtIndex(uint32_t index)
+TESForm* BGSListForm::GetItemAtIndex(uint32_t auiIndex)
 {
     TESForm* form = 0;
     uint32_t count = 0;
     if (addedIDs) {
         count = addedIDs->size();
-        if (index < count) {
-            form = TESForm_GetFormByNumericID((*addedIDs)[index]);
+        if (auiIndex < count) {
+            form = TESForm_GetFormByNumericID((*addedIDs)[auiIndex]);
             if (form)
                 return form;
         }
     }
-    index -= count;
-    if (index < forms.size())
-        form = forms[index];
+    auiIndex -= count;
+    if (auiIndex < forms.size())
+        form = forms[auiIndex];
     return form;
 }
 }   // namespace ns_BGSListForm_GetItemAtIndex_2
@@ -451,11 +451,11 @@ public:
     FormArray forms;                   // +0x20
 };
 
-bool BGSListForm::ContainsOnlyType(uint32_t type) const
+bool BGSListForm::ContainsOnlyType(uint32_t aeType) const
 {
     bool result = !forms.empty();
     for (TESForm* form : forms) {
-        result = form->formType == type;
+        result = form->formType == aeType;
         if (!result)
             break;
     }
@@ -859,21 +859,21 @@ struct BGSListForm {
     TESForm* FindItemAtIndex(uint32_t index);
 };
 
-TESForm* BGSListForm::FindItemAtIndex(uint32_t index)
+TESForm* BGSListForm::FindItemAtIndex(uint32_t auiIndex)
 {
     TESForm* form = 0;
     uint32_t count = 0;
     if (pScriptAddedTempFormA) {
         count = pScriptAddedTempFormA->size();
-        if (index < count) {
-            form = TESForm_GetFormByNumericID((*pScriptAddedTempFormA)[index]);
+        if (auiIndex < count) {
+            form = TESForm_GetFormByNumericID((*pScriptAddedTempFormA)[auiIndex]);
             if (form)
                 return form;
         }
     }
-    index -= count;
-    if (index < forms.size())
-        form = forms[index];
+    auiIndex -= count;
+    if (auiIndex < forms.size())
+        form = forms[auiIndex];
     return form;
 }
 }   // namespace ns_BGSListForm_FindItemAtIndex
@@ -898,16 +898,16 @@ void* TESForm_GetFile(SaveReader* reader, int32_t index);
 void TESForm_AddCompileIndex(uint32_t* formId, void* mapping);
 Form* TESForm_GetFormByNumericID(uint32_t formId);
 
-int BGSListForm_lambda_ececaa8c_operator_call(LoadContext* context, FormReference* reference, bool* missing)
+int BGSListForm_lambda_ececaa8c_operator_call(LoadContext* context, FormReference* it, bool* abRemove)
 {
-    uint32_t formId = reference->formId;
+    uint32_t formId = it->formId;
     void* mapping = TESForm_GetFile(context->reader, -1);
     TESForm_AddCompileIndex(&formId, mapping);
     Form* form = TESForm_GetFormByNumericID(formId);
     if (form)
-        reference->form = form;
+        it->form = form;
     else
-        *missing = true;
+        *abRemove = true;
     return 1;
 }
 }   // namespace ns_BGSListForm_lambda_ececaa8c_operator_call
@@ -955,13 +955,13 @@ struct LocalEndIter {
     __forceinline ~LocalEndIter() {}
 };
 
-void RemovableArr::BSTArray_TESForm_BSTArrayHeapAllocator_ConditionalRemove_lambda_ececaa8c(CtxPair* ctx, bool fastRemove) {
+void RemovableArr::BSTArray_TESForm_BSTArrayHeapAllocator_ConditionalRemove_lambda_ececaa8c(CtxPair* aFunctor, bool abRemoveFast) {
     uint64_t* it;
     if (size == 0) { it = 0; } else { it = Data(); }
     int result = 1;
     while (it != LocalEndIter(this).ptr && result == 1) {
         uint32_t id = static_cast<uint32_t>(*it);
-        void* f = TESForm_GetFile(ctx->p00, -1);
+        void* f = TESForm_GetFile(aFunctor->p00, -1);
         TESForm_AddCompileIndex(&id, f);
         void* form = TESForm_GetFormByNumericID(id);
         if (form) {
@@ -969,7 +969,7 @@ void RemovableArr::BSTArray_TESForm_BSTArrayHeapAllocator_ConditionalRemove_lamb
             ++it;
         } else {
             uint32_t idx = static_cast<uint32_t>(it - Data());
-            it = fastRemove ? RemoveFastAt(idx) : RemoveOrderedAt(idx);
+            it = abRemoveFast ? RemoveFastAt(idx) : RemoveOrderedAt(idx);
         }
     }
 }

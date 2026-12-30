@@ -26,11 +26,11 @@ struct hkbClipTrigger {
     hkRefObj* m_pntr;
 };
 
-void target(hkbClipTrigger* self) {
-    if (self->m_pntr) {
-        self->m_pntr->removeReference();
+void target(hkbClipTrigger* p) {
+    if (p->m_pntr) {
+        p->m_pntr->removeReference();
     }
-    self->m_pntr = nullptr;
+    p->m_pntr = nullptr;
 }
 }   // namespace ns_cleanupLoadedObjecthkbFootIkControlsModifierLeg
 
@@ -56,9 +56,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbFootIkControlsModifier(Object* apArg1)
+void cleanupLoadedObjecthkbFootIkControlsModifier(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkbFootIkControlsModifier
 
@@ -85,8 +85,8 @@ public:
 void *getVtablehkbFootIkControlsModifier()
 {
     hkFinishLoadedObjectFlag flag = { 0 };
-    hkbFootIkControlsModifier tmp(flag);
-    return tmp.m_first;
+    hkbFootIkControlsModifier u(flag);
+    return u.m_first;
 }
 }   // namespace ns_getVtablehkbFootIkControlsModifier
 
@@ -128,14 +128,14 @@ struct Allocator
     virtual void unk10(void* object, uint32_t size);
 };
 
-void hkbFootIkControlsModifier_Leg_operator_delete(void* object)
+void hkbFootIkControlsModifier_Leg_operator_delete(void* p)
 {
-    if (object != nullptr)
+    if (p != nullptr)
     {
         void* tls = TlsGetValue(hkMemoryRouter_s_memoryRouter);
         ThreadData* threadData = (ThreadData*)tls;
         Allocator* allocator = (Allocator*)threadData->unk58;
-        allocator->unk10(object, 0x30);
+        allocator->unk10(p, 0x30);
     }
 }
 }   // namespace ns_hkbFootIkControlsModifier_Leg_operator_delete

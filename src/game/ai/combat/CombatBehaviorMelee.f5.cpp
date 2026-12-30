@@ -344,20 +344,20 @@ public:
 // src: PC_PDB_2019 0x1411665f0
 void CombatBehaviorContextMelee::CalculateAnimationData()
 {
-	CombatHandlePtr<Actor> spAttacker(GetCombatController()->GetAttacker());
-	SubgraphIdentifier equipmentSet = spAttacker->GetCurrentEquipmentSet();
+	CombatHandlePtr<Actor> spattacker(GetCombatController()->GetAttacker());
+	SubgraphIdentifier equipmentSet = spattacker->GetCurrentEquipmentSet();
 	if (CurrentEquipmentSet != equipmentSet || fMaxAttackDistance == -3.402823466e38f)
 	{
 		BSScrapArray<InteractionUtils::InteractionCombatData> attackAnimationArray;
-		if (spAttacker->GetAttackArray(attackAnimationArray))
+		if (spattacker->GetAttackArray(attackAnimationArray))
 		{
 			CurrentEquipmentSet = equipmentSet;
 			fMinAttackDistance = 3.402823466e38f;
 			fMaxAttackDistance = -1.0f;
-			float fScale = spAttacker->GetScale();
+			float fScale = spattacker->GetScale();
 			for (CombatAttackData& attackData : AttackDataArray)
 			{
-				float fAttackTime = 0.0f;
+				float fattackTime = 0.0f;
 				NiPoint3 attackVector = NiPoint3::ZERO;
 				NiPoint3 attackTranslation = NiPoint3::ZERO;
 				float fDistance = 0.0f;
@@ -367,13 +367,13 @@ void CombatBehaviorContextMelee::CalculateAnimationData()
 					if (!attackData.spAttackData->QFlag(3))
 					{
 						const InteractionUtils::InteractionCombatData& attackAnimation = attackAnimationArray[uiIndex];
-						BGSAttackData::GetAttackClipData(attackAnimation, fAttackTime, attackVector, attackTranslation);
+						BGSAttackData::GetAttackClipData(attackAnimation, fattackTime, attackVector, attackTranslation);
 						if (attackAnimation.bMotionDriven)
 							fDistance = -1.0f;
 						else
 							fDistance = attackVector.Length();
 						if (attackData.spAttackData->QFlag(5))
-							fAttackTime = fPOWER_ATTACK_TIME;
+							fattackTime = fPOWER_ATTACK_TIME;
 					}
 					else
 					{
@@ -384,7 +384,7 @@ void CombatBehaviorContextMelee::CalculateAnimationData()
 						{
 							const InteractionUtils::InteractionCombatData& attackAnimation = attackAnimationArray[uiFirst];
 							const InteractionUtils::InteractionCombatData& chargeAnimation = attackAnimationArray[uiSecond];
-							fAttackTime = attackAnimation.ClipData.pAnimData->fDuration;
+							fattackTime = attackAnimation.ClipData.pAnimData->fDuration;
 							attackVector = attackAnimation.ClipData.pAnimData->TranslationData.GetEnd();
 							attackTranslation = attackVector;
 							if (attackAnimation.bMotionDriven)
@@ -392,16 +392,16 @@ void CombatBehaviorContextMelee::CalculateAnimationData()
 							else
 								fDistance = attackVector.Length();
 							NiPoint3 chargeAttackVector = NiPoint3::ZERO;
-							float fChargeAttackTime = 0.0f;
+							float fchargeAttackTime = 0.0f;
 							NiPoint3 chargeAttackTranslation = NiPoint3::ZERO;
-							BGSAttackData::GetAttackClipData(chargeAnimation, fChargeAttackTime, chargeAttackVector, chargeAttackTranslation);
+							BGSAttackData::GetAttackClipData(chargeAnimation, fchargeAttackTime, chargeAttackVector, chargeAttackTranslation);
 							float fChargeDistance;
 							if (chargeAnimation.bMotionDriven)
 								fChargeDistance = -1.0f;
 							else
 								fChargeDistance = chargeAttackVector.Length();
 							CombatAttackData& chargeAttackData = ChargeAttackDataArray[uiCharge];
-							chargeAttackData.fAttackTime = fChargeAttackTime;
+							chargeAttackData.fAttackTime = fchargeAttackTime;
 							chargeAttackData.fAttackDistance = fChargeDistance;
 							chargeAttackData.AttackVector = chargeAttackVector;
 							chargeAttackData.AttackTranslation = chargeAttackTranslation;
@@ -410,7 +410,7 @@ void CombatBehaviorContextMelee::CalculateAnimationData()
 				}
 				NiPoint3 scaledAttackTranslation = attackTranslation * fScale;
 				attackData.fAttackDistance = fDistance;
-				attackData.fAttackTime = fAttackTime;
+				attackData.fAttackTime = fattackTime;
 				attackData.AttackVector = attackVector * fScale;
 				attackData.AttackTranslation = scaledAttackTranslation;
 				fMinAttackDistance = IsAttackUsable(attackData) ? Min(fMinAttackDistance, Max(fDistance, attackData.spAttackData->QFlag(3) ? fCHARGE_ATTACK_MIN_DISTANCE : 0.0f)) : fMinAttackDistance;

@@ -124,23 +124,23 @@ extern bool CombatMathUtilities_CalculateIntersection_Line_Sphere(const PathSegm
 extern const float real_7f7fffff; // Maximum path cost for an impassable segment.
 extern float fCombatPathingPreferredAreaExitCost_uValue_str, fCombatPathingPreferredAreaCostMult_uValue_str;
 
-float CombatPathingSearchPolicyStandard_CalculateCost(const CombatCostPolicy &policy, const PathNodeLocation &from, const PathNodeLocation &to,
-                    const PathTriangle &, float length)
+float CombatPathingSearchPolicyStandard_CalculateCost(const CombatCostPolicy &policy, const PathNodeLocation &arStartLocation, const PathNodeLocation &arEndLocation,
+                    const PathTriangle &, float afDistance)
 {
-    float cost = length;
+    float cost = afDistance;
     const AvoidanceAreas *areas = policy.areas();
     if (areas)
     {
-        PathSegment segment(from.position, to.position);
+        PathSegment movementSegment(arStartLocation.position, arEndLocation.position);
         for (unsigned i = 0; i < areas->size; ++i)
         {
             const AvoidanceArea &area = (*areas)[i];
-            PathSphere sphere(area.center, area.radius);
-            if (area.radius <= 0.0f || !CombatMathUtilities_CheckIntersection_LineSegment_Sphere(segment, sphere))
+            PathSphere avoidNodeSphere(area.center, area.radius);
+            if (area.radius <= 0.0f || !CombatMathUtilities_CheckIntersection_LineSegment_Sphere(movementSegment, avoidNodeSphere))
                 continue;
-            PathInterval interval;
-            CombatMathUtilities_CalculateIntersection_Line_Sphere(segment, sphere, interval.start, interval.end);
-            const PathPoint direction(segment.delta);
+            PathInterval fintersectionMults;
+            CombatMathUtilities_CalculateIntersection_Line_Sphere(movementSegment, avoidNodeSphere, fintersectionMults.start, fintersectionMults.end);
+            const PathPoint direction(movementSegment.delta);
             float weight = area.weight;
             bool blocked = false;
             if (weight < real_7f7fffff && area.type == 2)
@@ -154,8 +154,8 @@ float CombatPathingSearchPolicyStandard_CalculateCost(const CombatCostPolicy &po
                 blocked = true;
             if (blocked)
             {
-                const PathPoint offset = from.position - sphere.center;
-                if (policy.reverse && interval.end >= 1.0f)
+                const PathPoint offset = arStartLocation.position - avoidNodeSphere.center;
+                if (policy.reverse && fintersectionMults.end >= 1.0f)
                 {
                     if ((direction.x * offset.x + direction.y * offset.y) < 0.0f)
                     {
@@ -163,7 +163,7 @@ float CombatPathingSearchPolicyStandard_CalculateCost(const CombatCostPolicy &po
                         weight = 1.0f;
                     }
                 }
-                else if (!policy.reverse && interval.start <= 0.0f)
+                else if (!policy.reverse && fintersectionMults.start <= 0.0f)
                 {
                     if ((direction.x * offset.x + direction.y * offset.y) > 0.0f)
                     {
@@ -179,22 +179,22 @@ float CombatPathingSearchPolicyStandard_CalculateCost(const CombatCostPolicy &po
             }
 
             // Compute the extra length of the spherical arc over the part inside the segment.
-            const PathPoint first = segment.at(interval.start) - sphere.center;
-            const PathPoint last = segment.at(interval.end) - sphere.center;
-            float angle = first.dot(last) / (sphere.radius * sphere.radius);
+            const PathPoint first = movementSegment.at(fintersectionMults.start) - avoidNodeSphere.center;
+            const PathPoint last = movementSegment.at(fintersectionMults.end) - avoidNodeSphere.center;
+            float angle = first.dot(last) / (avoidNodeSphere.radius * avoidNodeSphere.radius);
             angle = angle > -1.0f ? (angle < 1.0f ? acosf(angle) : 0.0f) : 3.14159265358979323846f;
-            const float arc = sphere.radius * angle;
+            const float arc = avoidNodeSphere.radius * angle;
             const float clipped =
-                (interval.end < 1.0f ? interval.end : 1.0f) - (interval.start > 0.0f ? interval.start : 0.0f);
-            const float detour = clipped / (interval.end - interval.start) * arc - clipped * length;
+                (fintersectionMults.end < 1.0f ? fintersectionMults.end : 1.0f) - (fintersectionMults.start > 0.0f ? fintersectionMults.start : 0.0f);
+            const float detour = clipped / (fintersectionMults.end - fintersectionMults.start) * arc - clipped * afDistance;
             cost += (detour > 0.0f ? detour : 0.0f) * weight;
         }
     }
     if (cost < real_7f7fffff)
     {
-        if (from.hasTraversalFlag() && !to.hasTraversalFlag())
+        if (arStartLocation.hasTraversalFlag() && !arEndLocation.hasTraversalFlag())
             cost += fCombatPathingPreferredAreaExitCost_uValue_str;
-        else if (to.hasTraversalFlag())
+        else if (arEndLocation.hasTraversalFlag())
             cost *= fCombatPathingPreferredAreaCostMult_uValue_str;
     }
     return cost;

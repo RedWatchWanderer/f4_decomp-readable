@@ -20,18 +20,18 @@ extern void Writer_ctor(uint64_t, uint64_t, uint64_t, uint64_t);
 extern void Writer_dtor(uint64_t);
 extern void Writer_writeObjectTree(uint64_t, uint64_t, uint64_t);
 
-uint32_t * hkBinaryTagfileWriter_save(uint64_t argument1,uint32_t *argument2,uint64_t argument3,int64_t *argument4, uint64_t argument5,uint64_t argument6)
+uint32_t * hkBinaryTagfileWriter_save(uint64_t argument1,uint32_t *argument2,uint64_t obj,int64_t *stream, uint64_t userListener,uint64_t options)
 {
   char *value1;
   uint8_t buffer10 [8];
-  uint8_t bufferc8 [192];
+  uint8_t writer [192];
 
-  Writer_ctor((uint64_t)(bufferc8), (uint64_t)(argument4), (uint64_t)(argument5), (uint64_t)(argument6));
-  Writer_writeObjectTree((uint64_t)(bufferc8), (uint64_t)(buffer10), (uint64_t)(argument3));
-  ((Callback1V)(*(uint64_t *)(*argument4 + 0x30)))((uint64_t)(argument4));
-  value1 = (char *)((Callback2R)(*(uint64_t *)(*argument4 + 0x20)))((uint64_t)(argument4), (uint64_t)(buffer10));
+  Writer_ctor((uint64_t)(writer), (uint64_t)(stream), (uint64_t)(userListener), (uint64_t)(options));
+  Writer_writeObjectTree((uint64_t)(writer), (uint64_t)(buffer10), (uint64_t)(obj));
+  ((Callback1V)(*(uint64_t *)(*stream + 0x30)))((uint64_t)(stream));
+  value1 = (char *)((Callback2R)(*(uint64_t *)(*stream + 0x20)))((uint64_t)(stream), (uint64_t)(buffer10));
   *argument2 = (uint32_t)(*value1 == '\0');
-  Writer_dtor((uint64_t)(bufferc8));
+  Writer_dtor((uint64_t)(writer));
   return argument2;
 }
 }   // namespace ns_hkBinaryTagfileWriter_save
@@ -49,14 +49,14 @@ struct State
     uint32_t unk0C;
 };
 
-State* hkMap_ctor_hkDataObject_Handle_Writer_HandleOps_hkBinaryTagfileWriter(State* self, uint32_t length)
+State* hkMap_ctor_hkDataObject_Handle_Writer_HandleOps_hkBinaryTagfileWriter(State* self, uint32_t nelem)
 {
     self->unk0C = 0xffffffff;
     self->unk00 = 0;
     self->unk08 = 0;
 
-    if (length != 0)
-        hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_reserve(self, &hkContainerHeapAllocator_s_alloc, length);
+    if (nelem != 0)
+        hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_reserve(self, &hkContainerHeapAllocator_s_alloc, nelem);
 
     return self;
 }
@@ -386,13 +386,13 @@ typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
-void hkDataObject_operator_delete(int64_t argument1)
+void hkDataObject_operator_delete(int64_t p)
 {
   int64_t value1;
 
-  if (argument1 != 0) {
+  if (p != 0) {
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(argument1), (uint64_t)(8));
+    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(p), (uint64_t)(8));
   }
   return;
 }
@@ -532,14 +532,14 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_hkDataObject_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* allocator)
+void hkArrayBase_hkDataObject_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* alloc)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        allocator->Deallocate(buffer->data, bytes);
+        alloc->Deallocate(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
@@ -751,15 +751,15 @@ struct HashTable
 };
 void hkArrayUtil_reserve(LocalHashSlot*,void*,LocalHashTable*,int,int);
 
-HashSlot* hkArrayBase_Writer_ObjectDetails_reserve(HashTable* table, HashSlot* slot, void* key, int capacity)
+HashSlot* hkArrayBase_Writer_ObjectDetails_reserve(HashTable* table, HashSlot* slot, void* alloc, int n)
 {
     const int count = table->count & 0x3FFFFFFF;
-    if (count < capacity)
+    if (count < n)
     {
         const int doubled = count * 2;
-        if (capacity < doubled)
-            capacity = doubled;
-        hkArrayUtil_reserve((LocalHashSlot*)slot, key, (LocalHashTable*)table, capacity, 0x18);
+        if (n < doubled)
+            n = doubled;
+        hkArrayUtil_reserve((LocalHashSlot*)slot, alloc, (LocalHashTable*)table, n, 0x18);
     }
     else
     {
@@ -783,15 +783,15 @@ struct HashTable
 };
 void hkArrayUtil_reserve(LocalHashSlot*, void*, LocalHashTable*, int, int);
 
-HashSlot* hkArrayBase_Writer_TodoItem_reserve(HashTable* table, HashSlot* slot, void* key, int capacity)
+HashSlot* hkArrayBase_Writer_TodoItem_reserve(HashTable* table, HashSlot* slot, void* alloc, int n)
 {
     const int count = table->count & 0x3FFFFFFF;
-    if (count < capacity)
+    if (count < n)
     {
         const int doubled = count * 2;
-        if (capacity < doubled)
-            capacity = doubled;
-        hkArrayUtil_reserve(reinterpret_cast<LocalHashSlot*>(slot), key, reinterpret_cast<LocalHashTable*>(table), capacity, 0x18);
+        if (n < doubled)
+            n = doubled;
+        hkArrayUtil_reserve(reinterpret_cast<LocalHashSlot*>(slot), alloc, reinterpret_cast<LocalHashTable*>(table), n, 0x18);
     }
     else
     {
@@ -974,12 +974,12 @@ struct Entry
 
 void hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_clear();
 
-void hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_clearAndDeallocate(Object* object, Entry* entry)
+void hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_clearAndDeallocate(Object* object, Entry* alloc)
 {
     hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_clear();
     if ((object->unknown008 & 0x80000000) == 0)
     {
-        entry->unknown010(object->unknown000, (object->unknown00c + 1) * 0x18);
+        alloc->unknown010(object->unknown000, (object->unknown00c + 1) * 0x18);
     }
     object->unknown00c = 0xffffffff;
     object->unknown000 = 0;
@@ -1194,9 +1194,9 @@ public:
 // src: PC_PDB_2019 0x1417ea530
 
 // src: PC_PDB_2019 0x1417ea530
-void Map::hkMap_findOrInsertKey_Writer(hkDataObject_Handle key, int value)
+void Map::hkMap_findOrInsertKey_Writer(hkDataObject_Handle key, int def)
 {
-    hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_findOrInsertKey(hkContainerHeapAllocator_s_alloc, key, value);
+    hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_findOrInsertKey(hkContainerHeapAllocator_s_alloc, key, def);
 }
 }   // namespace ns_hkMap_findOrInsertKey_Writer
 
@@ -1478,9 +1478,9 @@ struct Writer
 
 long long hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(long long* slot, long long key, long long notFound);
 
-long long Writer::getWrittenClassId(LookupSource** source)
+long long Writer::getWrittenClassId(LookupSource** klass)
 {
-    LookupSource* provider = *source;
+    LookupSource* provider = *klass;
     if (provider == 0)
         return 0;
 
@@ -1821,11 +1821,11 @@ public:
 
 // src: PC_PDB_2019 0x1417eafd0
 template <>
-hkResult hkArray<Elem, LocalAlloc>::reserve(int n) {
+hkResult hkArray<Elem, LocalAlloc>::reserve(int size) {
     int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
+    if (cap < size) {
         int cap2 = 2 * cap;
-        int newCap = (n < cap2) ? cap2 : n;
+        int newCap = (size < cap2) ? cap2 : size;
         return hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
     }
     return hkResult(0);
@@ -1857,11 +1857,11 @@ public:
 
 // src: PC_PDB_2019 0x1417eb030
 template <>
-hkResult hkArray<Elem, LocalAlloc>::reserve(int n) {
+hkResult hkArray<Elem, LocalAlloc>::reserve(int size) {
     int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
+    if (cap < size) {
         int cap2 = 2 * cap;
-        int newCap = (n < cap2) ? cap2 : n;
+        int newCap = (size < cap2) ? cap2 : size;
         return hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
     }
     return hkResult(0);
@@ -1965,9 +1965,9 @@ class hkArray : public hkArrayBase<T>
 {
 public:
     // src: PC_PDB_2019 0x1417ebea0
-    void setSize(int n, const T& fill)
+    void setSize(int size, const T& fill)
     {
-        this->_setSize(Allocator::get(this), n, fill);
+        this->_setSize(Allocator::get(this), size, fill);
     }
 };
 
@@ -2052,9 +2052,9 @@ public:
 };
 
 // src: PC_PDB_2019 0x1417ec080
-unsigned int Map::hkMap_tryInsert_Writer(hkDataObject_Handle key, int value, hkResult& result)
+unsigned int Map::hkMap_tryInsert_Writer(hkDataObject_Handle key, int val, hkResult& res)
 {
-    return hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_tryInsert(hkContainerHeapAllocator_s_alloc, key, value, result);
+    return hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_tryInsert(hkContainerHeapAllocator_s_alloc, key, val, res);
 }
 }   // namespace ns_hkMap_tryInsert_Writer
 
@@ -2086,7 +2086,7 @@ struct ValuePair
 GrowResult* hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_resizeTable(Container* container, GrowContext* context, void* key, uint32_t newCapacity);
 uint32_t hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_insert(Container* container, void* key, ValuePair value, uint32_t arg4);
 
-uint32_t hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_tryInsert(Container* container, void* key, const ValuePair* value, uint32_t val, uint32_t* out)
+uint32_t hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_tryInsert(Container* container, void* alloc, const ValuePair* key, uint32_t val, uint32_t* res)
 {
     int32_t doubled = static_cast<int32_t>(container->countAndFlag & 0x7fffffff) * 2;
     int32_t capacity = static_cast<int32_t>(container->capacity);
@@ -2094,15 +2094,15 @@ uint32_t hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_tryInsert(Container*
     if (doubled > capacity)
     {
         GrowContext context;
-        uint32_t status = hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_resizeTable(container, &context, key, capacity * 2 + 2)->status;
-        *out = status;
+        uint32_t status = hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_resizeTable(container, &context, alloc, capacity * 2 + 2)->status;
+        *res = status;
         if (status != 0)
             return 0;
     }
     else
-        *out = 0;
+        *res = 0;
 
-    return hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_insert(container, key, *value, val);
+    return hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_insert(container, alloc, *key, val);
 }
 }   // namespace ns_hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_tryInsert
 
@@ -2348,11 +2348,11 @@ __int64 Writer_scanObjectTree(Owner*, Table*, Source**, int);
 void Writer_writeHeader(Owner*);
 void Writer_writeObjectReal(Owner*, Ref**);
 
-int* Writer_writeObjectTree(Owner* self, int* result, Source** src)
+int* Writer_writeObjectTree(Owner* self, int* result, Source** topObj)
 {
-    Table* table = (*src)->GetInner()->GetTable();
+    Table* table = (*topObj)->GetInner()->GetTable();
     Writer_writeHeader(self);
-    Writer_scanObjectTree(self, table, src, 0);
+    Writer_scanObjectTree(self, table, topObj, 0);
     for (int i = 1; i < self->count; ++i) {
         Entry* e = &self->entries[i];
         if (e->id != -1) {

@@ -309,45 +309,45 @@ using namespace BSScript;
 using namespace BSScript::Internal;
 
 // src: PC_PDB_2019 0x142779580
-bool BSScript::Internal::CodeTasklet::GetArrayElement(Variable& arArray, int aiIndex, Variable*& arpElement) const
+bool BSScript::Internal::CodeTasklet::GetArrayElement(Variable& arkArrayVar, int aiElementIndex, Variable*& arpVariable) const
 {
     bool bResult = false;
-    arpElement = 0;
-    if (arArray.GetType().IsArray())
+    arpVariable = 0;
+    if (arkArrayVar.GetType().IsArray())
     {
-        BSTSmartPointer<Array, BSTSmartPointerIntrusiveRefCount> sparray(arArray.AsArrayReference());
+        BSTSmartPointer<Array, BSTSmartPointerIntrusiveRefCount> sparray(arkArrayVar.AsArrayReference());
         if (sparray)
         {
             unsigned int uiSize = sparray->Elements.size;
-            if (aiIndex >= 0 && (unsigned int)aiIndex < uiSize)
+            if (aiElementIndex >= 0 && (unsigned int)aiElementIndex < uiSize)
             {
                 bResult = true;
-                arpElement = &sparray->Elements.QData()[(unsigned int)aiIndex];
+                arpVariable = &sparray->Elements.QData()[(unsigned int)aiElementIndex];
             }
             else
             {
                 unsigned int uiMax = 0;
                 if (uiSize)
                     uiMax = uiSize - 1;
-                char serrorText[1024];
-                FormatTextBuffer(serrorText, sizeof(serrorText), "Array index %d is out of range (0-%u)", aiIndex, uiMax);
                 char serror[1024];
-                FormatError(pStack, serrorText, ErrorLogger::ERR_ERROR, serror, sizeof(serror));
-                PostTextError(rkErrorLogger, BSScript_Internal_CachedErrorMessageImpl_char_vftable_2, serror);
+                FormatTextBuffer(serror, sizeof(serror), "Array index %d is out of range (0-%u)", aiElementIndex, uiMax);
+                char serrorText[1024];
+                FormatError(pStack, serror, ErrorLogger::ERR_ERROR, serrorText, sizeof(serrorText));
+                PostTextError(rkErrorLogger, BSScript_Internal_CachedErrorMessageImpl_char_vftable_2, serrorText);
             }
         }
         else
         {
-            char serror[1024];
-            FormatError(pStack, "Cannot access an element of a None array", ErrorLogger::ERR_ERROR, serror, sizeof(serror));
-            PostTextError(rkErrorLogger, BSScript_Internal_CachedErrorMessageImpl_char_vftable_2, serror);
+            char serrorText[1024];
+            FormatError(pStack, "Cannot access an element of a None array", ErrorLogger::ERR_ERROR, serrorText, sizeof(serrorText));
+            PostTextError(rkErrorLogger, BSScript_Internal_CachedErrorMessageImpl_char_vftable_2, serrorText);
         }
     }
     else
     {
-        char serror[1024];
-        FormatError(pStack, "Cannot access an element of a non-array variable", ErrorLogger::ERR_ERROR, serror, sizeof(serror));
-        PostTextError(rkErrorLogger, BSScript_Internal_CachedErrorMessageImpl_char_vftable_2, serror);
+        char serrorText[1024];
+        FormatError(pStack, "Cannot access an element of a non-array variable", ErrorLogger::ERR_ERROR, serrorText, sizeof(serrorText));
+        PostTextError(rkErrorLogger, BSScript_Internal_CachedErrorMessageImpl_char_vftable_2, serrorText);
         bResult = false;
     }
     return bResult;

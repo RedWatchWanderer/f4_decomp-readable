@@ -22,12 +22,12 @@ void NiCompUtility::DecompressFloatArray(short const* psSrcArray,
 
 // @f4 0x142972200
 // NiCompUtility::GetMinMax  // src: PDB 1.10.155
-void NiCompUtility_GetMinMax(const float* pfArray, int uiCount, float* pfMin, float* pfMax)
+void NiCompUtility_GetMinMax(const float* pfArray, int uiCount, float* fMin, float* fMax)
 {
     unsigned int uiProcessed = 0;
-    *pfMin = FLT_MAX;
+    *fMin = FLT_MAX;
     const float* pfBase = pfArray;
-    *pfMax = -FLT_MAX;
+    *fMax = -FLT_MAX;
     unsigned long long ullOffset = uiProcessed;
 
     if (uiCount >= 4)
@@ -40,14 +40,14 @@ void NiCompUtility_GetMinMax(const float* pfArray, int uiCount, float* pfMin, fl
 
         do
         {
-            if (!(pfBlock[-2] >= *pfMin)) *pfMin = pfBlock[-2];
-            if (pfBlock[-2] > *pfMax) *pfMax = pfBlock[-2];
-            if (!(pfBlock[-1] >= *pfMin)) *pfMin = pfBlock[-1];
-            if (pfBlock[-1] > *pfMax) *pfMax = pfBlock[-1];
-            if (!(pfBlock[0] >= *pfMin)) *pfMin = pfBlock[0];
-            if (pfBlock[0] > *pfMax) *pfMax = pfBlock[0];
-            if (!(pfBlock[1] >= *pfMin)) *pfMin = pfBlock[1];
-            if (pfBlock[1] > *pfMax) *pfMax = pfBlock[1];
+            if (!(pfBlock[-2] >= *fMin)) *fMin = pfBlock[-2];
+            if (pfBlock[-2] > *fMax) *fMax = pfBlock[-2];
+            if (!(pfBlock[-1] >= *fMin)) *fMin = pfBlock[-1];
+            if (pfBlock[-1] > *fMax) *fMax = pfBlock[-1];
+            if (!(pfBlock[0] >= *fMin)) *fMin = pfBlock[0];
+            if (pfBlock[0] > *fMax) *fMax = pfBlock[0];
+            if (!(pfBlock[1] >= *fMin)) *fMin = pfBlock[1];
+            if (pfBlock[1] > *fMax) *fMax = pfBlock[1];
             pfBlock += 4;
             --uiRemaining;
         } while (uiRemaining != 0);
@@ -60,8 +60,8 @@ void NiCompUtility_GetMinMax(const float* pfArray, int uiCount, float* pfMin, fl
         size_t uiTailCount = uiTail;
         do
         {
-            if (!(*pfTail >= *pfMin)) *pfMin = *pfTail;
-            if (*pfTail > *pfMax) *pfMax = *pfTail;
+            if (!(*pfTail >= *fMin)) *fMin = *pfTail;
+            if (*pfTail > *fMax) *fMax = *pfTail;
             ++pfTail;
             --uiTailCount;
         } while (uiTailCount != 0);

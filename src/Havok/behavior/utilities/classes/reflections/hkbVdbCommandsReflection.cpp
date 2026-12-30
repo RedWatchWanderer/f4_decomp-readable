@@ -299,9 +299,9 @@ struct Object
 };
 
 
-void cleanupLoadedObjecthkbAiControlCancelPathCommand(Object* apArg1)
+void cleanupLoadedObjecthkbAiControlCancelPathCommand(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkbAiControlCancelPathCommand
 
@@ -338,9 +338,9 @@ struct Object
 };
 
 
-void cleanupLoadedObjecthkbAiControlPathToCommand(Object* apArg1)
+void cleanupLoadedObjecthkbAiControlPathToCommand(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkbAiControlPathToCommand
 
@@ -364,9 +364,9 @@ struct Object
 };
 
 
-void cleanupLoadedObjecthkbAuxiliaryNodeInfo(Object* apArg1)
+void cleanupLoadedObjecthkbAuxiliaryNodeInfo(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkbAuxiliaryNodeInfo
 
@@ -430,9 +430,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbBehaviorEventsInfo(Object* apArg1)
+void cleanupLoadedObjecthkbBehaviorEventsInfo(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkbBehaviorEventsInfo
 
@@ -469,9 +469,9 @@ struct Object
 };
 
 
-void cleanupLoadedObjecthkbBehaviorGraphInternalStateInfo(Object* apArg1)
+void cleanupLoadedObjecthkbBehaviorGraphInternalStateInfo(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkbBehaviorGraphInternalStateInfo
 
@@ -520,10 +520,10 @@ struct Object
 
 void hkStringPtr_dtor(void*);
 
-void cleanupLoadedObjecthkbBehaviorInfoIdToNamePair(Object* apArg1)
+void cleanupLoadedObjecthkbBehaviorInfoIdToNamePair(Object* p)
 {
-    hkStringPtr_dtor(&apArg1->m8);
-    hkStringPtr_dtor(apArg1);
+    hkStringPtr_dtor(&p->m8);
+    hkStringPtr_dtor(p);
 }
 }   // namespace ns_cleanupLoadedObjecthkbBehaviorInfoIdToNamePair
 
@@ -553,9 +553,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbBehaviorInfo(Object* apArg1)
+void cleanupLoadedObjecthkbBehaviorInfo(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkbBehaviorInfo
 
@@ -592,9 +592,9 @@ struct Object
 };
 
 
-void cleanupLoadedObjecthkbCameraVariablesChangedCommand(Object* apArg1)
+void cleanupLoadedObjecthkbCameraVariablesChangedCommand(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkbCameraVariablesChangedCommand
 
@@ -630,16 +630,16 @@ struct Object
 extern unsigned char hkbCharacterAddedInfo_vftable[];
 void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void*, int);
 
-void finishLoadedObjecthkbCharacterAddedInfo(Object* apArg1, int apArg2)
+void finishLoadedObjecthkbCharacterAddedInfo(Object* p, int finishing)
 {
-    if (apArg1 != 0)
+    if (p != 0)
     {
-        apArg1->m0 = hkbCharacterAddedInfo_vftable;
-        hkStringPtr_ctor_hkFinishLoadedObjectFlag(&apArg1->m18, apArg2);
-        hkStringPtr_ctor_hkFinishLoadedObjectFlag(&apArg1->m20, apArg2);
-        hkStringPtr_ctor_hkFinishLoadedObjectFlag(&apArg1->m28, apArg2);
-        hkStringPtr_ctor_hkFinishLoadedObjectFlag(&apArg1->m30, apArg2);
-        hkStringPtr_ctor_hkFinishLoadedObjectFlag(&apArg1->m38, apArg2);
+        p->m0 = hkbCharacterAddedInfo_vftable;
+        hkStringPtr_ctor_hkFinishLoadedObjectFlag(&p->m18, finishing);
+        hkStringPtr_ctor_hkFinishLoadedObjectFlag(&p->m20, finishing);
+        hkStringPtr_ctor_hkFinishLoadedObjectFlag(&p->m28, finishing);
+        hkStringPtr_ctor_hkFinishLoadedObjectFlag(&p->m30, finishing);
+        hkStringPtr_ctor_hkFinishLoadedObjectFlag(&p->m38, finishing);
     }
 }
 }   // namespace ns_finishLoadedObjecthkbCharacterAddedInfo
@@ -655,9 +655,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbCharacterAddedInfo(Object* apArg1)
+void cleanupLoadedObjecthkbCharacterAddedInfo(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkbCharacterAddedInfo
 
@@ -686,14 +686,14 @@ struct Object {
 
 void* getVtablehkbCharacterAddedInfo()
 {
-    Object obj;
-    obj.vptr = hkbCharacterAddedInfo_vftable;
-    hkStringPtr_ctor_hkFinishLoadedObjectFlag(&obj.item0, 0);
-    hkStringPtr_ctor_hkFinishLoadedObjectFlag(&obj.item1, 0);
-    hkStringPtr_ctor_hkFinishLoadedObjectFlag(&obj.item2, 0);
-    hkStringPtr_ctor_hkFinishLoadedObjectFlag(&obj.item3, 0);
-    hkStringPtr_ctor_hkFinishLoadedObjectFlag(&obj.item4, 0);
-    return obj.vptr;
+    Object u;
+    u.vptr = hkbCharacterAddedInfo_vftable;
+    hkStringPtr_ctor_hkFinishLoadedObjectFlag(&u.item0, 0);
+    hkStringPtr_ctor_hkFinishLoadedObjectFlag(&u.item1, 0);
+    hkStringPtr_ctor_hkFinishLoadedObjectFlag(&u.item2, 0);
+    hkStringPtr_ctor_hkFinishLoadedObjectFlag(&u.item3, 0);
+    hkStringPtr_ctor_hkFinishLoadedObjectFlag(&u.item4, 0);
+    return u.vptr;
 }
 }   // namespace ns_getVtablehkbCharacterAddedInfo
 
@@ -723,9 +723,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbCharacterControlCommand(Object* apArg1)
+void cleanupLoadedObjecthkbCharacterControlCommand(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkbCharacterControlCommand
 
@@ -762,9 +762,9 @@ struct Object
 };
 
 
-void cleanupLoadedObjecthkbCharacterInfo(Object* apArg1)
+void cleanupLoadedObjecthkbCharacterInfo(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkbCharacterInfo
 
@@ -801,9 +801,9 @@ struct Object
 };
 
 
-void cleanupLoadedObjecthkbCharacterSelectedInfo(Object* apArg1)
+void cleanupLoadedObjecthkbCharacterSelectedInfo(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkbCharacterSelectedInfo
 
@@ -840,9 +840,9 @@ struct Object
 };
 
 
-void cleanupLoadedObjecthkbCharacterSkinInfo(Object* apArg1)
+void cleanupLoadedObjecthkbCharacterSkinInfo(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkbCharacterSkinInfo
 
@@ -879,9 +879,9 @@ struct Object
 };
 
 
-void cleanupLoadedObjecthkbCharacterSteppedInfo(Object* apArg1)
+void cleanupLoadedObjecthkbCharacterSteppedInfo(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkbCharacterSteppedInfo
 
@@ -905,9 +905,9 @@ struct Object
 };
 
 
-void cleanupLoadedObjecthkbEventRaisedInfo(Object* apArg1)
+void cleanupLoadedObjecthkbEventRaisedInfo(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkbEventRaisedInfo
 
@@ -971,9 +971,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbLinkedSymbolInfo(Object* apArg1)
+void cleanupLoadedObjecthkbLinkedSymbolInfo(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkbLinkedSymbolInfo
 
@@ -1010,9 +1010,9 @@ struct Object
 };
 
 
-void cleanupLoadedObjecthkbRaiseEventCommand(Object* apArg1)
+void cleanupLoadedObjecthkbRaiseEventCommand(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkbRaiseEventCommand
 
@@ -1049,9 +1049,9 @@ struct Object
 };
 
 
-void cleanupLoadedObjecthkbRebuildScriptsCommand(Object* apArg1)
+void cleanupLoadedObjecthkbRebuildScriptsCommand(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkbRebuildScriptsCommand
 
@@ -1110,9 +1110,9 @@ struct Object
 };
 
 
-void cleanupLoadedObjecthkbSetBehaviorCommand(Object* apArg1)
+void cleanupLoadedObjecthkbSetBehaviorCommand(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkbSetBehaviorCommand
 
@@ -1149,9 +1149,9 @@ struct Object
 };
 
 
-void cleanupLoadedObjecthkbSetLocalTimeOfClipGeneratorCommand(Object* apArg1)
+void cleanupLoadedObjecthkbSetLocalTimeOfClipGeneratorCommand(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkbSetLocalTimeOfClipGeneratorCommand
 
@@ -1205,9 +1205,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbSetNodePropertyCommand(Object* apArg1)
+void cleanupLoadedObjecthkbSetNodePropertyCommand(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkbSetNodePropertyCommand
 
@@ -1229,11 +1229,11 @@ struct NodePropertyCommand
 
 void* getVtablehkbSetNodePropertyCommand()
 {
-    NodePropertyCommand info;
-    info.vtable = &hkbSetNodePropertyCommand_vftable;
-    hkStringPtr_ctor_hkFinishLoadedObjectFlag(&info.s1, 0);
-    hkStringPtr_ctor_hkFinishLoadedObjectFlag(&info.s2, 0);
-    return info.vtable;
+    NodePropertyCommand u;
+    u.vtable = &hkbSetNodePropertyCommand_vftable;
+    hkStringPtr_ctor_hkFinishLoadedObjectFlag(&u.s1, 0);
+    hkStringPtr_ctor_hkFinishLoadedObjectFlag(&u.s2, 0);
+    return u.vtable;
 }
 }   // namespace ns_getVtablehkbSetNodePropertyCommand
 
@@ -1263,9 +1263,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbSetSelectedCharacterCommand(Object* apArg1)
+void cleanupLoadedObjecthkbSetSelectedCharacterCommand(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkbSetSelectedCharacterCommand
 
@@ -1323,9 +1323,9 @@ struct Object
 };
 
 
-void cleanupLoadedObjecthkbSetWordVariableCommand(Object* apArg1)
+void cleanupLoadedObjecthkbSetWordVariableCommand(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkbSetWordVariableCommand
 
@@ -1393,9 +1393,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbSimulationControlCommand(Object* apArg1)
+void cleanupLoadedObjecthkbSimulationControlCommand(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkbSimulationControlCommand
 
@@ -1432,9 +1432,9 @@ struct Object
 };
 
 
-void cleanupLoadedObjecthkbSimulationStateInfo(Object* apArg1)
+void cleanupLoadedObjecthkbSimulationStateInfo(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkbSimulationStateInfo
 
@@ -1463,11 +1463,11 @@ struct IdToNamePair {
     uint64_t unk10;
 };
 
-void hkArrayUtil_destruct_hkbBehaviorInfo_IdToNamePair(IdToNamePair* entries, int count)
+void hkArrayUtil_destruct_hkbBehaviorInfo_IdToNamePair(IdToNamePair* t, int n)
 {
-    for (int index = count - 1; index >= 0; --index)
+    for (int index = n - 1; index >= 0; --index)
     {
-        IdToNamePair* entry = &entries[index];
+        IdToNamePair* entry = &t[index];
         hkStringPtr_dtor(&entry->unk08);
         hkStringPtr_dtor(entry);
     }
@@ -2157,14 +2157,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkbAiControlCancelPathCommand_operator_delete(GameObject* object, uint64_t index)
+void hkbAiControlCancelPathCommand_operator_delete(GameObject* p, uint64_t nbytes)
 {
-    uint16_t stored = object->storedIndex;
+    uint16_t stored = p->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->unknown010(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkbAiControlCancelPathCommand_operator_delete
 
@@ -2174,14 +2174,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkbAiControlPathToCommand_operator_delete(GameObject* object, uint64_t index)
+void hkbAiControlPathToCommand_operator_delete(GameObject* p, uint64_t nbytes)
 {
-    uint16_t stored = object->storedIndex;
+    uint16_t stored = p->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->unknown010(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkbAiControlPathToCommand_operator_delete
 
@@ -2191,14 +2191,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkbAuxiliaryNodeInfo_operator_delete(GameObject* object, uint64_t index)
+void hkbAuxiliaryNodeInfo_operator_delete(GameObject* p, uint64_t nbytes)
 {
-    uint16_t stored = object->storedIndex;
+    uint16_t stored = p->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->unknown010(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkbAuxiliaryNodeInfo_operator_delete
 
@@ -2208,14 +2208,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkbBehaviorEventsInfo_operator_delete(GameObject* object, uint64_t index)
+void hkbBehaviorEventsInfo_operator_delete(GameObject* p, uint64_t nbytes)
 {
-    uint16_t stored = object->storedIndex;
+    uint16_t stored = p->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->unknown010(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkbBehaviorEventsInfo_operator_delete
 
@@ -2225,14 +2225,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkbBehaviorGraphInternalStateInfo_operator_delete(GameObject* object, uint64_t index)
+void hkbBehaviorGraphInternalStateInfo_operator_delete(GameObject* p, uint64_t nbytes)
 {
-    uint16_t stored = object->storedIndex;
+    uint16_t stored = p->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->unknown010(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkbBehaviorGraphInternalStateInfo_operator_delete
 
@@ -2242,14 +2242,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkbBehaviorInfo_operator_delete(GameObject* object, uint64_t index)
+void hkbBehaviorInfo_operator_delete(GameObject* p, uint64_t nbytes)
 {
-    uint16_t stored = object->storedIndex;
+    uint16_t stored = p->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->unknown010(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkbBehaviorInfo_operator_delete
 
@@ -2259,14 +2259,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkbCameraVariablesChangedCommand_operator_delete(GameObject* object, uint64_t index)
+void hkbCameraVariablesChangedCommand_operator_delete(GameObject* p, uint64_t nbytes)
 {
-    uint16_t stored = object->storedIndex;
+    uint16_t stored = p->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->unknown010(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkbCameraVariablesChangedCommand_operator_delete
 
@@ -2276,14 +2276,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkbCharacterAddedInfo_operator_delete(GameObject* object, uint64_t index)
+void hkbCharacterAddedInfo_operator_delete(GameObject* p, uint64_t nbytes)
 {
-    uint16_t stored = object->storedIndex;
+    uint16_t stored = p->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->unknown010(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkbCharacterAddedInfo_operator_delete
 
@@ -2293,14 +2293,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkbCharacterControlCommand_operator_delete(GameObject* object, uint64_t index)
+void hkbCharacterControlCommand_operator_delete(GameObject* p, uint64_t nbytes)
 {
-    uint16_t stored = object->storedIndex;
+    uint16_t stored = p->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->unknown010(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkbCharacterControlCommand_operator_delete
 
@@ -2310,14 +2310,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkbCharacterInfo_operator_delete(GameObject* object, uint64_t index)
+void hkbCharacterInfo_operator_delete(GameObject* p, uint64_t nbytes)
 {
-    uint16_t stored = object->storedIndex;
+    uint16_t stored = p->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->unknown010(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkbCharacterInfo_operator_delete
 
@@ -2327,14 +2327,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkbCharacterSelectedInfo_operator_delete(GameObject* object, uint64_t index)
+void hkbCharacterSelectedInfo_operator_delete(GameObject* p, uint64_t nbytes)
 {
-    uint16_t stored = object->storedIndex;
+    uint16_t stored = p->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->unknown010(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkbCharacterSelectedInfo_operator_delete
 
@@ -2344,14 +2344,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkbCharacterSkinInfo_operator_delete(GameObject* object, uint64_t index)
+void hkbCharacterSkinInfo_operator_delete(GameObject* p, uint64_t nbytes)
 {
-    uint16_t stored = object->storedIndex;
+    uint16_t stored = p->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->unknown010(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkbCharacterSkinInfo_operator_delete
 
@@ -2361,14 +2361,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkbCharacterSteppedInfo_operator_delete(GameObject* object, uint64_t index)
+void hkbCharacterSteppedInfo_operator_delete(GameObject* p, uint64_t nbytes)
 {
-    uint16_t stored = object->storedIndex;
+    uint16_t stored = p->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->unknown010(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkbCharacterSteppedInfo_operator_delete
 
@@ -2378,14 +2378,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkbEventRaisedInfo_operator_delete(GameObject* object, uint64_t index)
+void hkbEventRaisedInfo_operator_delete(GameObject* p, uint64_t nbytes)
 {
-    uint16_t stored = object->storedIndex;
+    uint16_t stored = p->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->unknown010(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkbEventRaisedInfo_operator_delete
 
@@ -2395,14 +2395,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkbLinkedSymbolInfo_operator_delete(GameObject* object, uint64_t index)
+void hkbLinkedSymbolInfo_operator_delete(GameObject* p, uint64_t nbytes)
 {
-    uint16_t stored = object->storedIndex;
+    uint16_t stored = p->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->unknown010(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkbLinkedSymbolInfo_operator_delete
 
@@ -2412,14 +2412,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkbRaiseEventCommand_operator_delete(GameObject* object, uint64_t index)
+void hkbRaiseEventCommand_operator_delete(GameObject* p, uint64_t nbytes)
 {
-    uint16_t stored = object->storedIndex;
+    uint16_t stored = p->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->unknown010(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkbRaiseEventCommand_operator_delete
 
@@ -2429,14 +2429,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkbRebuildScriptsCommand_operator_delete(GameObject* object, uint64_t index)
+void hkbRebuildScriptsCommand_operator_delete(GameObject* p, uint64_t nbytes)
 {
-    uint16_t stored = object->storedIndex;
+    uint16_t stored = p->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->unknown010(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkbRebuildScriptsCommand_operator_delete
 
@@ -2446,14 +2446,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkbSetBehaviorCommand_operator_delete(GameObject* object, uint64_t index)
+void hkbSetBehaviorCommand_operator_delete(GameObject* p, uint64_t nbytes)
 {
-    uint16_t stored = object->storedIndex;
+    uint16_t stored = p->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->unknown010(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkbSetBehaviorCommand_operator_delete
 
@@ -2499,14 +2499,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkbSetNodePropertyCommand_operator_delete(GameObject* object, uint64_t index)
+void hkbSetNodePropertyCommand_operator_delete(GameObject* p, uint64_t nbytes)
 {
-    uint16_t stored = object->storedIndex;
+    uint16_t stored = p->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->unknown010(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkbSetNodePropertyCommand_operator_delete
 
@@ -2516,14 +2516,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkbSetSelectedCharacterCommand_operator_delete(GameObject* object, uint64_t index)
+void hkbSetSelectedCharacterCommand_operator_delete(GameObject* p, uint64_t nbytes)
 {
-    uint16_t stored = object->storedIndex;
+    uint16_t stored = p->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->unknown010(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkbSetSelectedCharacterCommand_operator_delete
 
@@ -2533,14 +2533,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkbSetWordVariableCommand_operator_delete(GameObject* object, uint64_t index)
+void hkbSetWordVariableCommand_operator_delete(GameObject* p, uint64_t nbytes)
 {
-    uint16_t stored = object->storedIndex;
+    uint16_t stored = p->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->unknown010(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkbSetWordVariableCommand_operator_delete
 
@@ -2550,14 +2550,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkbSimulationControlCommand_operator_delete(GameObject* object, uint64_t index)
+void hkbSimulationControlCommand_operator_delete(GameObject* p, uint64_t nbytes)
 {
-    uint16_t stored = object->storedIndex;
+    uint16_t stored = p->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->unknown010(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkbSimulationControlCommand_operator_delete
 
@@ -2567,14 +2567,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkbSimulationStateInfo_operator_delete(GameObject* object, uint64_t index)
+void hkbSimulationStateInfo_operator_delete(GameObject* p, uint64_t nbytes)
 {
-    uint16_t stored = object->storedIndex;
+    uint16_t stored = p->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->unknown010(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkbSimulationStateInfo_operator_delete
 

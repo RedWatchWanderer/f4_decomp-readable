@@ -5,4 +5,4 @@
 #define hkSse_floatThree hkMath_hkSse_floatThree
 #define hkSse_floatHalf hkMath_hkSse_floatHalf
 #include "hkPlanarPrelude.h"
-void hkVector4f::setRotatedInverseDir(const hkMatrix3f& r, hkVector4fParameter b) { _setRotatedInverseDir(r, b); }
+void hkVector4f::setRotatedInverseDir(const hkMatrix3f& a, hkVector4fParameter b) { _setRotatedInverseDir(a, b); }

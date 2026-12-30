@@ -148,13 +148,13 @@ void hkbRagdollModifierUtils::poweredRagdollControlsModifierModify(
     if (trackExists(inOut, 0xf))
     {
         int numData = 0;
-        hkbGeneratorOutput::Tracks::Track track = accessTrack(inOut, 0xf);
-        const int numPalette = track.m_header->m_capacity;
+        hkbGeneratorOutput::Tracks::Track trackInOut = accessTrack(inOut, 0xf);
+        const int numPalette = trackInOut.m_header->m_capacity;
         if (numPalette == 0)
         {
             return;
         }
-        const int dataBytes = (track.m_header->m_elementSizeBytes * numPalette + 15) & ~15;
+        const int dataBytes = (trackInOut.m_header->m_elementSizeBytes * numPalette + 15) & ~15;
         hkLocalBuffer<char> bufferStorage(dataBytes + numPalette);
         char* buffer = bufferStorage.m_data;
         hkbPoweredRagdollControlData* palette = reinterpret_cast<hkbPoweredRagdollControlData*>(buffer);
@@ -164,22 +164,22 @@ void hkbRagdollModifierUtils::poweredRagdollControlsModifierModify(
             const int n = (numWeights < numPalette) ? numWeights : numPalette;
             const int mapBytes = hkPointerMap<int, int>::getSizeInBytesFor(n);
             hkLocalBuffer<char> mapStorage(mapBytes);
-            hkInfoIndexMap weightToIndex;
-            hkMapBase_ctor_uint64(&weightToIndex, mapStorage.m_data, mapBytes);
+            hkInfoIndexMap weightToPaletteIndex;
+            hkMapBase_ctor_uint64(&weightToPaletteIndex, mapStorage.m_data, mapBytes);
             hkLocalBuffer<hkReal> uniqueWeights(n + 1);
             if (n < numPalette)
             {
                 uniqueWeights.m_data[0] = 1.0f;
-                weightToIndex.insert(WeightKey(uniqueWeights.m_data[0]).bits, 0);
+                weightToPaletteIndex.insert(WeightKey(uniqueWeights.m_data[0]).bits, 0);
                 numData = 1;
             }
             for (int i = 0; i < n; i++)
             {
                 const hkReal weight = mod.m_boneWeights->m_boneWeights[i];
-                if (!weightToIndex.isValid(weightToIndex.findKey(*reinterpret_cast<const int*>(&weight))))
+                if (!weightToPaletteIndex.isValid(weightToPaletteIndex.findKey(*reinterpret_cast<const int*>(&weight))))
                 {
                     uniqueWeights.m_data[numData] = weight;
-                    weightToIndex.insert(WeightKey(weight).bits, numData);
+                    weightToPaletteIndex.insert(WeightKey(weight).bits, numData);
                     numData++;
                 }
             }
@@ -198,7 +198,7 @@ void hkbRagdollModifierUtils::poweredRagdollControlsModifierModify(
                         weight = mod.m_boneWeights->m_boneWeights[i];
                     }
                     boneIdx[i] =
-                        static_cast<hkUint8>(weightToIndex.getWithDefault(WeightKey(weight).bits, -1));
+                        static_cast<hkUint8>(weightToPaletteIndex.getWithDefault(WeightKey(weight).bits, -1));
                 }
             }
         }
@@ -226,16 +226,16 @@ void hkbRagdollModifierUtils::poweredRagdollControlsModifierModify(
             header.m_type = 0;
             header.m_numData = static_cast<hkInt16>(numData);
             header.m_onFraction = 1.0f;
-            hkbGeneratorOutput::Tracks::ConstTrack source(&header, buffer);
-            hkbGeneratorOutputUtils_overlayPaletteTrack(source, track);
-            track.m_header->m_onFraction = 1.0f;
+            hkbGeneratorOutput::Tracks::ConstTrack trackIn(&header, buffer);
+            hkbGeneratorOutputUtils_overlayPaletteTrack(trackIn, trackInOut);
+            trackInOut.m_header->m_onFraction = 1.0f;
         }
     }
     if (trackExists(inOut, 0x10) && mod.m_worldFromModelModeData.m_mode != 3)
     {
-        hkbGeneratorOutput::Tracks::Track track = accessTrack(inOut, 0x10);
-        hkString_memCpy(track.m_data, &mod.m_worldFromModelModeData, 8);
-        track.m_header->m_onFraction = 1.0f;
+        hkbGeneratorOutput::Tracks::Track trackInOut = accessTrack(inOut, 0x10);
+        hkString_memCpy(trackInOut.m_data, &mod.m_worldFromModelModeData, 8);
+        trackInOut.m_header->m_onFraction = 1.0f;
     }
     setRealTrackData(inOut, 0x13, mod.m_animationBlendFraction);
 }

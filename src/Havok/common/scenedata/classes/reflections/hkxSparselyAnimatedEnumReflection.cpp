@@ -18,10 +18,10 @@
 namespace ns_finishLoadedObjecthkxEnumItem {
 void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void* ptr);
 
-void finishLoadedObjecthkxEnumItem(void* object)
+void finishLoadedObjecthkxEnumItem(void* p)
 {
-    if (object != 0)
-        hkStringPtr_ctor_hkFinishLoadedObjectFlag((uint8_t*)object + 8);
+    if (p != 0)
+        hkStringPtr_ctor_hkFinishLoadedObjectFlag((uint8_t*)p + 8);
 }
 }   // namespace ns_finishLoadedObjecthkxEnumItem
 
@@ -37,9 +37,9 @@ struct Object
 
 void hkStringPtr_dtor(void*);
 
-void cleanupLoadedObjecthkxEnumItem(Object* apArg1)
+void cleanupLoadedObjecthkxEnumItem(Object* p)
 {
-    hkStringPtr_dtor(&apArg1->m8);
+    hkStringPtr_dtor(&p->m8);
 }
 }   // namespace ns_cleanupLoadedObjecthkxEnumItem
 
@@ -64,9 +64,9 @@ struct Object
 };
 
 
-void cleanupLoadedObjecthkxEnum(Object* apArg1)
+void cleanupLoadedObjecthkxEnum(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkxEnum
 
@@ -101,9 +101,9 @@ struct Object
 };
 
 
-void cleanupLoadedObjecthkxSparselyAnimatedEnum(Object* apArg1)
+void cleanupLoadedObjecthkxSparselyAnimatedEnum(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkxSparselyAnimatedEnum
 
@@ -130,11 +130,11 @@ struct Item {
     hkStringPtr entries[1];
 };
 
-void hkArrayUtil_destruct_hkxEnum_Item(Item* table, int count)
+void hkArrayUtil_destruct_hkxEnum_Item(Item* t, int n)
 {
-    for (int index = count - 1; index >= 0; --index)
+    for (int index = n - 1; index >= 0; --index)
     {
-        hkStringPtr_dtor(&table->entries[index]);
+        hkStringPtr_dtor(&t->entries[index]);
     }
 }
 }   // namespace ns_hkArrayUtil_destruct_hkxEnum_Item
@@ -332,14 +332,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkxSparselyAnimatedEnum_operator_delete(GameObject* object, uint64_t index)
+void hkxSparselyAnimatedEnum_operator_delete(GameObject* p, uint64_t nbytes)
 {
-    uint16_t stored = object->storedIndex;
+    uint16_t stored = p->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->unknown010(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkxSparselyAnimatedEnum_operator_delete
 

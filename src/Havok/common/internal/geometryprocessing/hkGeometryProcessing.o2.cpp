@@ -240,13 +240,13 @@ struct TJunctionsQuery
     int m_vertexIndices[3];
     hkVector4f m_vertices[3];
 
-    __forceinline bool processLeaf(const hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage32>::NodeContext& context)
+    __forceinline bool processLeaf(const hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage32>::NodeContext& leaf)
     {
         if (m_found) {
             return false;
         }
 
-        const int vertexIndex = context.m_node->m_data;
+        const int vertexIndex = leaf.m_node->m_data;
         if (vertexIndex == m_vertexIndices[0] || vertexIndex == m_vertexIndices[1] ||
             vertexIndex == m_vertexIndices[2]) {
             return true;

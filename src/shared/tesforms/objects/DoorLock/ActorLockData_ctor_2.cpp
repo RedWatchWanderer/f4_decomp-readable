@@ -201,35 +201,35 @@ ActorLockData::ActorLockData(Actor* apActor) : pActorBase(apActor->GetActorBase(
     bHasLockPick = false;
     bIsAlarmed = apActor->IsAlarmed();
     bIsGuard = ((apActor->m_uFlags >> 30) & 1) != 0;
-    GatherKeysFunctor kGather;
-    kGather.pKeyType = BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance().pObject40;
+    GatherKeysFunctor gatherKeys;
+    gatherKeys.pKeyType = BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance().pObject40;
     BGSInventoryList* pInventory = apActor->inventoryList;
     if (pInventory) {
         BSAutoReadLock kLock(&pInventory->rwLock);
-        pInventory->data.ForEach(kGather);
+        pInventory->data.ForEach(gatherKeys);
     } else {
         TESContainer* pContainer = apActor->HasContainer();
         if (pContainer) {
-            _lambda_2172e9858ef6486668f2dbb48b30a270_ kLambda = { BGSInventoryItem::GetScratchItem(), kGather };
+            _lambda_2172e9858ef6486668f2dbb48b30a270_ kLambda = { BGSInventoryItem::GetScratchItem(), gatherKeys };
             pContainer->ForEachContainerObject(kLambda);
         }
     }
-    switch (kGather.kKeys.size) {
+    switch (gatherKeys.kKeys.size) {
     case 0:
         break;
     case 1:
-        pKey1 = kGather.kKeys[0];
+        pKey1 = gatherKeys.kKeys[0];
         break;
     case 2:
-        pKey2 = kGather.kKeys[1];
-        pKey1 = kGather.kKeys[0];
+        pKey2 = gatherKeys.kKeys[1];
+        pKey1 = gatherKeys.kKeys[0];
         break;
     default:
-        cOtherKeyCount = uint8_t(kGather.kKeys.size - 2);
+        cOtherKeyCount = uint8_t(gatherKeys.kKeys.size - 2);
         pOtherKeysA = new TESKey*[cOtherKeyCount];
-        memcpy_s(pOtherKeysA, cOtherKeyCount * sizeof(TESKey*), &kGather.kKeys[2], cOtherKeyCount * sizeof(TESKey*));
-        pKey2 = kGather.kKeys[1];
-        pKey1 = kGather.kKeys[0];
+        memcpy_s(pOtherKeysA, cOtherKeyCount * sizeof(TESKey*), &gatherKeys.kKeys[2], cOtherKeyCount * sizeof(TESKey*));
+        pKey2 = gatherKeys.kKeys[1];
+        pKey1 = gatherKeys.kKeys[0];
         break;
     }
 }

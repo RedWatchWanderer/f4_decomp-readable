@@ -53,9 +53,9 @@ void* Scaleform_AtomicOps_Scaleform_GFx_ImportData_Load_Acquire(Obj* p)
 namespace ns_Scaleform_AtomicOpsRaw_DefImpl_Load_Acquire {
 // Scaleform_AtomicOpsRaw_DefImpl_Load_Acquire: reads a 32-bit value at the object's first field and
 // returns it.
-int Scaleform_AtomicOpsRaw_DefImpl_Load_Acquire(int* self)
+int Scaleform_AtomicOpsRaw_DefImpl_Load_Acquire(int* p)
 {
-    return *self;
+    return *p;
 }
 }   // namespace ns_Scaleform_AtomicOpsRaw_DefImpl_Load_Acquire
 
@@ -185,21 +185,21 @@ static inline int ToLowerAscii(char c) {
     return ch;
 }
 
-bool ComparePaths(const String& s1, const String& s2) {
-    int i2 = static_cast<int>(s2.GetData()->Size) - 1;
-    int i1 = static_cast<int>(s1.GetData()->Size) - 1;
+bool ComparePaths(const String& path1, const String& path2) {
+    int i2 = static_cast<int>(path2.GetData()->Size) - 1;
+    int i1 = static_cast<int>(path1.GetData()->Size) - 1;
     if ((i1 < 0 || i2 < 0) && i1 != i2) {
         return false;
     }
     while (i1 >= 0 && i2 >= 0) {
-        char c1 = s1[i1];
+        char c1 = path1[i1];
         if (c1 == '\\' || c1 == '/') {
-            char c2 = s2[i2];
+            char c2 = path2[i2];
             if (c2 == '\\' || c2 == '/') {
                 return true;
             }
         }
-        if (ToLowerAscii(c1) != ToLowerAscii(s2[i2])) {
+        if (ToLowerAscii(c1) != ToLowerAscii(path2[i2])) {
             return false;
         }
         --i1;
@@ -208,7 +208,7 @@ bool ComparePaths(const String& s1, const String& s2) {
     if (i2 == i1) {
         return true;
     }
-    char c = (i2 < i1) ? s1[i1] : s2[i2];
+    char c = (i2 < i1) ? path1[i1] : path2[i2];
     return c == '\\' || c == '/';
 }
 
@@ -495,15 +495,15 @@ struct Object
 void Scaleform_ArrayDataBase_ResizeNoConstruct_Ptr_MovieDefImpl(Object* object, Object* target, uint64_t count);
 void Scaleform_GFx_Resource_AddRef(void* source);
 
-void Scaleform_ArrayBase_PushBack_Ptr_MovieDefImpl(Object* object, void* const& source)
+void Scaleform_ArrayBase_PushBack_Ptr_MovieDefImpl(Object* object, void* const& val)
 {
     Scaleform_ArrayDataBase_ResizeNoConstruct_Ptr_MovieDefImpl(object, object, object->count + 1);
     void** last = &object->items[object->count - 1];
     if (last != NULL)
     {
-        if (source != NULL)
-            Scaleform_GFx_Resource_AddRef(source);
-        *last = source;
+        if (val != NULL)
+            Scaleform_GFx_Resource_AddRef(val);
+        *last = val;
     }
 }
 }   // namespace ns_Scaleform_ArrayBase_PushBack_Ptr_MovieDefImpl
@@ -519,15 +519,15 @@ struct Object
 void Scaleform_ArrayDataBase_ResizeNoConstruct_Ptr_MovieDefImpl_AllocatorGH_264(Object* object, Object* target, uint64_t count);
 void Scaleform_GFx_Resource_AddRef(void* source);
 
-void Scaleform_ArrayBase_PushBack_Ptr_MovieDefImpl_AllocatorGH_264(Object* object, void* const& source)
+void Scaleform_ArrayBase_PushBack_Ptr_MovieDefImpl_AllocatorGH_264(Object* object, void* const& val)
 {
     Scaleform_ArrayDataBase_ResizeNoConstruct_Ptr_MovieDefImpl_AllocatorGH_264(object, object, object->count + 1);
     void** last = &object->items[object->count - 1];
     if (last != NULL)
     {
-        if (source != NULL)
-            Scaleform_GFx_Resource_AddRef(source);
-        *last = source;
+        if (val != NULL)
+            Scaleform_GFx_Resource_AddRef(val);
+        *last = val;
     }
 }
 }   // namespace ns_Scaleform_ArrayBase_PushBack_Ptr_MovieDefImpl_AllocatorGH_264
@@ -543,15 +543,15 @@ struct Object
 void Scaleform_ArrayDataBase_ResizeNoConstruct_Ptr_GFx_MovieDefImpl_264(Object* object, Object* target, uint64_t count);
 void Scaleform_GFx_Resource_AddRef(void* source);
 
-void Scaleform_ArrayBase_PushBack_Ptr_MovieDefImpl_AllocatorLH_264(Object* object, void* const& source)
+void Scaleform_ArrayBase_PushBack_Ptr_MovieDefImpl_AllocatorLH_264(Object* object, void* const& val)
 {
     Scaleform_ArrayDataBase_ResizeNoConstruct_Ptr_GFx_MovieDefImpl_264(object, object, object->count + 1);
     void** last = &object->items[object->count - 1];
     if (last != NULL)
     {
-        if (source != NULL)
-            Scaleform_GFx_Resource_AddRef(source);
-        *last = source;
+        if (val != NULL)
+            Scaleform_GFx_Resource_AddRef(val);
+        *last = val;
     }
 }
 }   // namespace ns_Scaleform_ArrayBase_PushBack_Ptr_MovieDefImpl_AllocatorLH_264
@@ -788,15 +788,15 @@ struct Object
 void Scaleform_ArrayDataBase_ResizeNoConstruct_Ptr_MovieDefImpl(Object* object, Object* target, uint64_t count);
 void Scaleform_GFx_Resource_AddRef(void* source);
 
-void Scaleform_ArrayData_PushBack_Ptr_MovieDefImpl(Object* object, void* const& source)
+void Scaleform_ArrayData_PushBack_Ptr_MovieDefImpl(Object* object, void* const& val)
 {
     Scaleform_ArrayDataBase_ResizeNoConstruct_Ptr_MovieDefImpl(object, object, object->count + 1);
     void** last = &object->items[object->count - 1];
     if (last != NULL)
     {
-        if (source != NULL)
-            Scaleform_GFx_Resource_AddRef(source);
-        *last = source;
+        if (val != NULL)
+            Scaleform_GFx_Resource_AddRef(val);
+        *last = val;
     }
 }
 }   // namespace ns_Scaleform_ArrayData_PushBack_Ptr_MovieDefImpl
@@ -812,15 +812,15 @@ struct Object
 void Scaleform_ArrayDataBase_ResizeNoConstruct_Ptr_MovieDefImpl_AllocatorGH_264(Object* object, Object* target, uint64_t count);
 void Scaleform_GFx_Resource_AddRef(void* source);
 
-void Scaleform_ArrayData_PushBack_Ptr_MovieDefImpl_AllocatorGH_264(Object* object, void* const& source)
+void Scaleform_ArrayData_PushBack_Ptr_MovieDefImpl_AllocatorGH_264(Object* object, void* const& val)
 {
     Scaleform_ArrayDataBase_ResizeNoConstruct_Ptr_MovieDefImpl_AllocatorGH_264(object, object, object->count + 1);
     void** last = &object->items[object->count - 1];
     if (last != NULL)
     {
-        if (source != NULL)
-            Scaleform_GFx_Resource_AddRef(source);
-        *last = source;
+        if (val != NULL)
+            Scaleform_GFx_Resource_AddRef(val);
+        *last = val;
     }
 }
 }   // namespace ns_Scaleform_ArrayData_PushBack_Ptr_MovieDefImpl_AllocatorGH_264
@@ -836,15 +836,15 @@ struct Object
 void Scaleform_ArrayDataBase_ResizeNoConstruct_Ptr_GFx_MovieDefImpl_264(Object* object, Object* target, uint64_t count);
 void Scaleform_GFx_Resource_AddRef(void* source);
 
-void Scaleform_ArrayData_PushBack_Ptr_GFx_MovieDefImpl_264(Object* object, void* const& source)
+void Scaleform_ArrayData_PushBack_Ptr_GFx_MovieDefImpl_264(Object* object, void* const& val)
 {
     Scaleform_ArrayDataBase_ResizeNoConstruct_Ptr_GFx_MovieDefImpl_264(object, object, object->count + 1);
     void** last = &object->items[object->count - 1];
     if (last != NULL)
     {
-        if (source != NULL)
-            Scaleform_GFx_Resource_AddRef(source);
-        *last = source;
+        if (val != NULL)
+            Scaleform_GFx_Resource_AddRef(val);
+        *last = val;
     }
 }
 }   // namespace ns_Scaleform_ArrayData_PushBack_Ptr_MovieDefImpl_AllocatorLH_264
@@ -871,9 +871,9 @@ void Scaleform_ArrayData_PushBack_String(int64_t *self,uint64_t val)
 namespace ns_Scaleform_GFx_GFxMovieDataDefFileKeyInterface_Release {
 void Scaleform_RefCountImpl_Release(void*, void*);
 
-void Scaleform_GFx_GFxMovieDataDefFileKeyInterface_Release(void* apArg1, void* apArg2)
+void Scaleform_GFx_GFxMovieDataDefFileKeyInterface_Release(void* apArg1, void* hdata)
 {
-    Scaleform_RefCountImpl_Release(apArg2, apArg2);
+    Scaleform_RefCountImpl_Release(hdata, hdata);
 }
 }   // namespace ns_Scaleform_GFx_GFxMovieDataDefFileKeyInterface_Release
 
@@ -881,9 +881,9 @@ void Scaleform_GFx_GFxMovieDataDefFileKeyInterface_Release(void* apArg1, void* a
 namespace ns_Scaleform_GFx_GFxMovieDefImplKeyInterface_Release {
 void Scaleform_RefCountImpl_Release(void*, void*);
 
-void Scaleform_GFx_GFxMovieDefImplKeyInterface_Release(void* apArg1, void* apArg2)
+void Scaleform_GFx_GFxMovieDefImplKeyInterface_Release(void* apArg1, void* hdata)
 {
-    Scaleform_RefCountImpl_Release(apArg2, apArg2);
+    Scaleform_RefCountImpl_Release(hdata, hdata);
 }
 }   // namespace ns_Scaleform_GFx_GFxMovieDefImplKeyInterface_Release
 
@@ -1953,13 +1953,13 @@ void Scaleform::ArrayData<Scaleform::GFx::TimelineDef::Frame, Scaleform::Allocat
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_FontResource {
 extern "C" void Scaleform_ArrayDataBase_Reserve_FontResource(ArrData* self, void* heap, uint64_t newCap);
 
-void target(ArrData* self, void* heap, uint64_t newSize) {
+void target(ArrData* self, void* pheapAddr, uint64_t newSize) {
     if (newSize < self->size) {
         if (newSize < (self->cap >> 1)) {
-            Scaleform_ArrayDataBase_Reserve_FontResource(self, heap, newSize);
+            Scaleform_ArrayDataBase_Reserve_FontResource(self, pheapAddr, newSize);
         }
     } else if (newSize > self->cap) {
-        Scaleform_ArrayDataBase_Reserve_FontResource(self, heap, newSize + (newSize >> 2));
+        Scaleform_ArrayDataBase_Reserve_FontResource(self, pheapAddr, newSize + (newSize >> 2));
     }
     self->size = newSize;
 }
@@ -1969,13 +1969,13 @@ void target(ArrData* self, void* heap, uint64_t newSize) {
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_TimelineDef_Frame_AllocatorLH {
 extern "C" void Scaleform_ArrayDataBase_Reserve_TimelineDef_Frame(ArrData* self, void* heap, uint64_t newCap);
 
-void target(ArrData* self, void* heap, uint64_t newSize) {
+void target(ArrData* self, void* pheapAddr, uint64_t newSize) {
     if (newSize < self->size) {
         if (newSize < (self->cap >> 1)) {
-            Scaleform_ArrayDataBase_Reserve_TimelineDef_Frame(self, heap, newSize);
+            Scaleform_ArrayDataBase_Reserve_TimelineDef_Frame(self, pheapAddr, newSize);
         }
     } else if (newSize > self->cap) {
-        Scaleform_ArrayDataBase_Reserve_TimelineDef_Frame(self, heap, newSize + (newSize >> 2));
+        Scaleform_ArrayDataBase_Reserve_TimelineDef_Frame(self, pheapAddr, newSize + (newSize >> 2));
     }
     self->size = newSize;
 }
@@ -2552,12 +2552,12 @@ struct StackObj20
 
 void Scaleform_HashSetBase_Set_ShapeMeshProvider(void*, void*, void*);
 
-void Scaleform_Hash_Set_ShapeMeshProvider(void* apArg1, void* apArg2, void* apArg3)
+void Scaleform_Hash_Set_ShapeMeshProvider(void* apArg1, void* key, void* value)
 {
-    StackObj20 tmp;
-    tmp.m8 = apArg3;
-    tmp.m0 = apArg2;
-    Scaleform_HashSetBase_Set_ShapeMeshProvider(apArg1, apArg1, &tmp);
+    StackObj20 e;
+    e.m8 = value;
+    e.m0 = key;
+    Scaleform_HashSetBase_Set_ShapeMeshProvider(apArg1, apArg1, &e);
 }
 }   // namespace ns_Scaleform_Hash_Set_ShapeMeshProvider
 
@@ -2571,12 +2571,12 @@ struct StackObj20
 
 void Scaleform_HashSetBase_Set_ResourceId_StringLH(void*, void*, void*);
 
-void Scaleform_Hash_Set_StringLH(void* apArg1, void* apArg2, void* apArg3)
+void Scaleform_Hash_Set_StringLH(void* apArg1, void* key, void* value)
 {
-    StackObj20 tmp;
-    tmp.m8 = apArg3;
-    tmp.m0 = apArg2;
-    Scaleform_HashSetBase_Set_ResourceId_StringLH(apArg1, apArg1, &tmp);
+    StackObj20 e;
+    e.m8 = value;
+    e.m0 = key;
+    Scaleform_HashSetBase_Set_ResourceId_StringLH(apArg1, apArg1, &e);
 }
 }   // namespace ns_Scaleform_Hash_Set_StringLH
 
@@ -2617,18 +2617,18 @@ struct BindTaskData
     void SetBindState(unsigned int state);
 };
 
-void BindTaskData::SetBindState(unsigned int state)
+void BindTaskData::SetBindState(unsigned int newState)
 {
     TaskSystem* taskSystem = this->taskSystem;
     if (taskSystem)
     {
         taskSystem->mutex.DoLock();
-        bindState = state;
+        bindState = newState;
         this->taskSystem->condition.NotifyAll();
         taskSystem->mutex.Unlock();
     }
     else
-        bindState = state;
+        bindState = newState;
 }
 }   // namespace ns_Scaleform_GFx_MovieDefImpl_BindTaskData_SetBindState
 
@@ -3532,10 +3532,10 @@ struct BindTaskData
 };
 
 
-void BindTaskData::UpdateBindingFrame(unsigned int apArg2, unsigned long apArg3)
+void BindTaskData::UpdateBindingFrame(unsigned int frame, unsigned long bytesLoaded)
 {
-    BytesLoaded = apArg3;
-    BindingFrame = apArg2;
+    BytesLoaded = bytesLoaded;
+    BindingFrame = frame;
 }
 }   // namespace ns_Scaleform_GFx_MovieDefImpl_BindTaskData_UpdateBindingFrame
 

@@ -174,11 +174,11 @@ extern Dispatch hkContainerTempAllocator_s_alloc;
 
 void hkStringBuf_operator_add_assign(void* target, void* value);
 
-void hkResourceContainer::getPath(void* target)
+void hkResourceContainer::getPath(void* pathOut)
 {
     hkResourceContainer* child = getParent();
     if (child != 0)
-        child->getPath(target);
+        child->getPath(pathOut);
 
     Request request;
     request.buffer = &request.data;
@@ -188,8 +188,8 @@ void hkResourceContainer::getPath(void* target)
 
     void* result = getName(&request);
 
-    hkStringBuf_operator_add_assign(target, &str_empty_39);
-    hkStringBuf_operator_add_assign(target, result);
+    hkStringBuf_operator_add_assign(pathOut, &str_empty_39);
+    hkStringBuf_operator_add_assign(pathOut, result);
 
     uint32_t flags = request.flags;
     request.count = 0;
@@ -241,25 +241,25 @@ extern uint8_t hkContainerHeapAllocator_s_alloc;
 
 void hkResourceContainer_findAllResourceRecursively(void* source, Object* array);
 
-void hkResourceContainer_tryToResolveLinks(hkResourceContainer* source, void* arg)
+void hkResourceContainer_tryToResolveLinks(hkResourceContainer* source, void* map)
 {
-    Object array;
-    array.data = 0;
-    array.size = 0;
-    array.capacity = 0x80000000;
+    Object handles;
+    handles.data = 0;
+    handles.size = 0;
+    handles.capacity = 0x80000000;
 
-    hkResourceContainer_findAllResourceRecursively(source, &array);
+    hkResourceContainer_findAllResourceRecursively(source, &handles);
 
-    for (int index = 0; index < (int)array.size; ++index) {
-        hkResourceHandle* element = array.data[index];
-        element->tryToResolveLinks(arg);
+    for (int index = 0; index < (int)handles.size; ++index) {
+        hkResourceHandle* element = handles.data[index];
+        element->tryToResolveLinks(map);
     }
 
-    uint32_t capacity = array.capacity;
-    array.size = 0;
+    uint32_t capacity = handles.capacity;
+    handles.size = 0;
     if ((int)capacity >= 0) {
         Allocator* allocator = reinterpret_cast<Allocator*>(reinterpret_cast<uint8_t*>(&hkContainerHeapAllocator_s_alloc));
-        allocator->unk20(array.data, (capacity & 0x3fffffff) * 8);
+        allocator->unk20(handles.data, (capacity & 0x3fffffff) * 8);
     }
 }
 }   // namespace ns_hkResourceContainer_tryToResolveLinks
@@ -294,7 +294,7 @@ public:
     virtual char const* getName(hkStringBuf& string) const;
 };
 
-char const* hkMemoryResourceHandle_getName(hkMemoryResourceHandle const* object, hkStringBuf& string)
+char const* hkMemoryResourceHandle_getName(hkMemoryResourceHandle const* object, hkStringBuf& buffer)
 {
     uint64_t name = object->m_name_m_stringAndFlag & 0xfffffffffffffffeull;
     if (name != 0)
@@ -394,7 +394,7 @@ void hkArrayUtil_reserveMore(void*,PairEntryArray*,uint32_t);
 void hkStringPtr_ctor(void* dst);
 void hkStringPtr_operator_assign_char(void*,const char*);
 
-void hkMemoryResourceHandle_addExternalLink(hkMemoryResourceHandle* owner, const void* first, const void* second)
+void hkMemoryResourceHandle_addExternalLink(hkMemoryResourceHandle* owner, const void* memberName, const void* externalId)
 {
     PairArray* array = &owner->m_references;
 
@@ -410,8 +410,8 @@ void hkMemoryResourceHandle_addExternalLink(hkMemoryResourceHandle* owner, const
 
     ExternalLink* entry = array->data + array->size;
     array->size++;
-    hkStringPtr_operator_assign_char(&entry->m_memberName, (const char*)first);
-    hkStringPtr_operator_assign_char(&entry->m_externalId, (const char*)second);
+    hkStringPtr_operator_assign_char(&entry->m_memberName, (const char*)memberName);
+    hkStringPtr_operator_assign_char(&entry->m_externalId, (const char*)externalId);
 }
 }   // namespace ns_hkMemoryResourceHandle_addExternalLink
 
@@ -578,17 +578,17 @@ struct hkContainerResourceMap
 
 extern "C" Result* hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(hkContainerResourceMap* source, void* arg, uint32_t flags);
 
-void* hkContainerResourceMap_findObjectByName(hkContainerResourceMap* source, void* arg, void** outValue)
+void* hkContainerResourceMap_findObjectByName(hkContainerResourceMap* source, void* objectName, void** klassOut)
 {
-    if (outValue)
-        *outValue = 0;
+    if (klassOut)
+        *klassOut = 0;
 
-    Result* result = hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(source + 1, arg, 0);
+    Result* result = hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(source + 1, objectName, 0);
     if (!result)
         return 0;
 
-    if (outValue)
-        *outValue = result->unk40();
+    if (klassOut)
+        *klassOut = result->unk40();
 
     return result->unk38();
 }
@@ -1073,10 +1073,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkMemoryResourceContainer_operator_new(unsigned long long value)
+void hkMemoryResourceContainer_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkMemoryResourceContainer_operator_new
 
@@ -1103,10 +1103,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkMemoryResourceHandle_operator_new(unsigned long long value)
+void hkMemoryResourceHandle_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkMemoryResourceHandle_operator_new
 
@@ -1116,13 +1116,13 @@ typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
-void hkContainerResourceMap_operator_delete(int64_t argument1)
+void hkContainerResourceMap_operator_delete(int64_t p)
 {
   int64_t value1;
 
-  if (argument1 != 0) {
+  if (p != 0) {
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(argument1), (uint64_t)(0x20));
+    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(p), (uint64_t)(0x20));
   }
   return;
 }
@@ -1209,13 +1209,13 @@ typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
-void hkResourceMap_operator_delete(int64_t argument1)
+void hkResourceMap_operator_delete(int64_t p)
 {
   int64_t value1;
 
-  if (argument1 != 0) {
+  if (p != 0) {
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(argument1), (uint64_t)(8));
+    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(p), (uint64_t)(8));
   }
   return;
 }
@@ -1488,14 +1488,14 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_hkResourceHandle_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* allocator)
+void hkArrayBase_hkResourceHandle_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* alloc)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        allocator->Deallocate(buffer->data, bytes);
+        alloc->Deallocate(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
@@ -1517,10 +1517,10 @@ struct hkArrayBase {
     int m_size;
     int m_capacityAndFlags;
 
-    void _clearAndDeallocate(hkMemoryAllocator& a) {
+    void _clearAndDeallocate(hkMemoryAllocator& alloc) {
         m_size = 0;
         if ((m_capacityAndFlags & 0x80000000) == 0) {
-            a.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
+            alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
         }
         m_data = nullptr;
         m_capacityAndFlags = 0x80000000;
@@ -1680,10 +1680,10 @@ struct PairEntryArray
 void hkArrayUtil_reserveMore(void* lock, PairEntryArray* array, uint32_t count);
 void hkStringPtr_ctor(void* item);
 
-ExternalLink* hkArrayBase_hkMemoryResourceHandle_ExternalLink_expandOne(PairEntryArray* array, void* lock)
+ExternalLink* hkArrayBase_hkMemoryResourceHandle_ExternalLink_expandOne(PairEntryArray* array, void* alloc)
 {
     if (array->size == (int32_t)(array->flags & 0x3fffffff))
-        hkArrayUtil_reserveMore(lock, array, 0x10);
+        hkArrayUtil_reserveMore(alloc, array, 0x10);
 
     ExternalLink* entry = array->data + array->size;
     if (entry != 0)
@@ -2567,7 +2567,7 @@ public:
     int indexOf(T* const& value, int startIdx, int endIdx) const;
 };
 
-int hkArrayBase_hkRefPtr_hkMemoryResourceContainer_indexOf(const hkArrayBase<hkRemoteObjectServerSideListener>* object, hkRemoteObjectServerSideListener* const& value, int startIdx, int endIdx)
+int hkArrayBase_hkRefPtr_hkMemoryResourceContainer_indexOf(const hkArrayBase<hkRemoteObjectServerSideListener>* object, hkRemoteObjectServerSideListener* const& t, int startIdx, int endIdx)
 {
     if (endIdx < 0)
         endIdx = object->m_size;
@@ -2575,7 +2575,7 @@ int hkArrayBase_hkRefPtr_hkMemoryResourceContainer_indexOf(const hkArrayBase<hkR
     int index = startIdx;
     for (int i = startIdx; i < endIdx; ++i)
     {
-        if (object->m_data[i] == value)
+        if (object->m_data[i] == t)
             return i;
     }
     return -1;
@@ -2599,7 +2599,7 @@ public:
     int indexOf(T* const& value, int startIdx, int endIdx) const;
 };
 
-int hkArrayBase_hkRefPtr_hkMemoryResourceHandle_indexOf(const hkArrayBase<hkRemoteObjectServerSideListener>* object, hkRemoteObjectServerSideListener* const& value, int startIdx, int endIdx)
+int hkArrayBase_hkRefPtr_hkMemoryResourceHandle_indexOf(const hkArrayBase<hkRemoteObjectServerSideListener>* object, hkRemoteObjectServerSideListener* const& t, int startIdx, int endIdx)
 {
     if (endIdx < 0)
         endIdx = object->m_size;
@@ -2607,7 +2607,7 @@ int hkArrayBase_hkRefPtr_hkMemoryResourceHandle_indexOf(const hkArrayBase<hkRemo
     int index = startIdx;
     for (int i = startIdx; i < endIdx; ++i)
     {
-        if (object->m_data[i] == value)
+        if (object->m_data[i] == t)
             return i;
     }
     return -1;
@@ -2632,9 +2632,9 @@ struct Obj
     void hkArrayBase_hkResourceHandle_Link_popBack(int v);
 };
 
-void Obj::hkArrayBase_hkResourceHandle_Link_popBack(int v)
+void Obj::hkArrayBase_hkResourceHandle_Link_popBack(int numToRemove)
 {
-    f -= v;
+    f -= numToRemove;
 }
 }   // namespace ns_hkArrayBase_hkResourceHandle_Link_popBack
 
@@ -2691,11 +2691,11 @@ public:
 void hkArrayUtil_reserveMore(hkMemoryAllocator& a, void* array, int sizeElem);   // hkArrayUtil::_reserveMore
 
 template <class T>
-void hkArray<T>::pushBack(const T& t)
+void hkArray<T>::pushBack(const T& e)
 {
     if (m_size == getCapacity())
         hkArrayUtil_reserveMore(ContainerAllocator(), this, sizeof(T));
-    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, t);
+    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, e);
     m_size++;
 }
 
@@ -2755,11 +2755,11 @@ public:
 void hkArrayUtil_reserveMore(hkMemoryAllocator& a, void* array, int sizeElem);   // hkArrayUtil::_reserveMore
 
 template <class T>
-void hkArray<T>::pushBack(const T& t)
+void hkArray<T>::pushBack(const T& e)
 {
     if (m_size == getCapacity())
         hkArrayUtil_reserveMore(ContainerAllocator(), this, sizeof(T));
-    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, t);
+    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, e);
     m_size++;
 }
 
@@ -2821,13 +2821,13 @@ public:
 
 // src: PC_PDB_2019 0x141efb180
 template <typename T, typename A>
-void hkArray<T, A>::pushBack(const T& t)
+void hkArray<T, A>::pushBack(const T& e)
 {
 	if (m_size == (m_capacityAndFlags & 0x3FFFFFFF))
 		hkArrayUtil::_reserveMore(hkContainerHeapAllocator_s_alloc, this, sizeof(T));
 	T* p = &m_data[m_size];
 	if (p)
-		*p = t;
+		*p = e;
 	++m_size;
 }
 
@@ -2889,13 +2889,13 @@ public:
 
 // src: PC_PDB_2019 0x141efb210
 template <typename T, typename A>
-void hkArray<T, A>::pushBack(const T& t)
+void hkArray<T, A>::pushBack(const T& e)
 {
 	if (m_size == (m_capacityAndFlags & 0x3FFFFFFF))
 		hkArrayUtil::_reserveMore(hkContainerHeapAllocator_s_alloc, this, sizeof(T));
 	T* p = &m_data[m_size];
 	if (p)
-		*p = t;
+		*p = e;
 	++m_size;
 }
 

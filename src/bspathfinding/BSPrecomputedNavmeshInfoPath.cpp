@@ -325,19 +325,19 @@ extern void BSPathingStream_Trait_Write_BSTHashMap_BSNavmeshInfo(BSPathingStream
 
 // src: reasoned name; serializes the collection count, reference entries and metadata.
 void SerializeReferenceCollection(ReferenceCollectionStorage* collection,
-                                  BSPathingStreamWrite* writer)
+                                  BSPathingStreamWrite* arStream)
 {
     unsigned int count = collection->base.size;
-    writer->WriteCount(count);
+    arStream->WriteCount(count);
     if (count) {
         unsigned __int64 offset = 0;
         unsigned __int64 remaining = count;
         do {
-            BSPathingStream_Trait_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_Write_BSPrecomputedNavmeshInfoPath(writer, static_cast<char*>(collection->allocator.data) + offset);
+            BSPathingStream_Trait_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_Write_BSPrecomputedNavmeshInfoPath(arStream, static_cast<char*>(collection->allocator.data) + offset);
             offset += 8;
         } while (--remaining);
     }
-    BSPathingStream_Trait_Write_BSTHashMap_BSNavmeshInfo(writer, &collection->metadata);
+    BSPathingStream_Trait_Write_BSTHashMap_BSNavmeshInfo(arStream, &collection->metadata);
 }
 }   // namespace ns_BSPrecomputedNavmeshInfoPathMap_Write
 
@@ -529,12 +529,12 @@ struct Array : public BSTArrayHeapAllocator, public BSTArrayBase {
 void BSTArray_ForEach_BSPrecomputedNavmeshInfoPath(Array* array, uint32_t* scratch);
 
 // Empties the array: runs BSTArray_ForEach_BSPrecomputedNavmeshInfoPath on it, then frees the block when asked and sets the size to 0.
-void ClearArray_BSNavmeshInfo(Array* array, bool release)
+void ClearArray_BSNavmeshInfo(Array* array, bool abFreeMemory)
 {
     uint32_t scratch;
     BSTArray_ForEach_BSPrecomputedNavmeshInfoPath(array, &scratch);
     if (array->data) {
-        if (release) {
+        if (abFreeMemory) {
             array->Deallocate();
         }
         array->size = 0;
@@ -797,12 +797,12 @@ struct Table {
 
 // Iterates occupied hash-table entries and invokes the entry visitor.
 // src: PC_PDB_2019 0x142516630
-void TraverseEntries(Table* table, Visitor** visitorPtr) {
+void TraverseEntries(Table* table, Visitor** aFunctor) {
     Iter it = table->Begin();
     Entry* end = table->End();
     uint32_t cont = 1;
     while (it.cur != end && cont == 1) {
-        cont = (*visitorPtr)->Visit(it.cur->key);
+        cont = (*aFunctor)->Visit(it.cur->key);
         it.Advance();
     }
 }
@@ -865,12 +865,12 @@ struct Table {
 
 // Iterates occupied hash-table entries and invokes the entry visitor.
 // src: PC_PDB_2019 0x1425166d0
-void TraverseEntries(Table* table, Visitor* visitor) {
-    Iter it = table->Begin();
-    Entry* end = table->End();
+void TraverseEntries(Table* arHashMap, Visitor* arFunctor) {
+    Iter it = arHashMap->Begin();
+    Entry* end = arHashMap->End();
     uint32_t cont = 1;
     while (it.cur != end && cont == 1) {
-        cont = visitor->Visit(it.cur->key);
+        cont = arFunctor->Visit(it.cur->key);
         it.Advance();
     }
 }
@@ -892,14 +892,14 @@ struct Table {
 };
 
 // Looks up a key in a chained table and copies the found value out.
-bool BSTScatterTableKernel_GetAt_BSPrecomputedNavmeshInfoPath(Table* table, TableEntry* entries, uint32_t hash, void** key, uint32_t* result)
+bool BSTScatterTableKernel_GetAt_BSPrecomputedNavmeshInfoPath(Table* table, TableEntry* apTable, uint32_t auiHashValue, void** aKey, uint32_t* aValue)
 {
     TableEntry* found = 0;
-    if (entries) {
-        TableEntry* node = &entries[(table->size - 1) & hash];
+    if (apTable) {
+        TableEntry* node = &apTable[(table->size - 1) & auiHashValue];
         if (node && node->next) {
             do {
-                if (node->key == *key) {
+                if (node->key == *aKey) {
                     found = node;
                     break;
                 }
@@ -909,7 +909,7 @@ bool BSTScatterTableKernel_GetAt_BSPrecomputedNavmeshInfoPath(Table* table, Tabl
     }
     bool hit = found != 0;
     if (hit) {
-        *result = found->value;
+        *aValue = found->value;
     }
     return hit;
 }
@@ -925,7 +925,7 @@ extern PoolAllocator MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(PoolAllocator* allocator, int* state);
 void MemoryManager_Deallocate(PoolAllocator* allocator, void* block, int flags);
 
-void BSTScatterTableBase_KillTable_BSNavmeshInfo_uint(PoolOwner* owner, void (*release)(PoolEntry*, void*), bool freeEntries)
+void BSTScatterTableBase_KillTable_BSNavmeshInfo_uint(PoolOwner* owner, void (*aFunctor)(PoolEntry*, void*), bool abFreeMemory)
 {
     PoolEntry* entry = owner->entries;
     if (entry != 0) {
@@ -933,12 +933,12 @@ void BSTScatterTableBase_KillTable_BSNavmeshInfo_uint(PoolOwner* owner, void (*r
         while (remaining != 0) {
             remaining--;
             if (entry->handle != 0) {
-                release(entry, entry->payload);
+                aFunctor(entry, entry->payload);
                 entry->handle = 0;
             }
             entry++;
         }
-        if (freeEntries) {
+        if (abFreeMemory) {
             PoolEntry* block = owner->entries;
             if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -976,12 +976,12 @@ struct ElementList {
 extern void BSTArray_SetSize_BSNavmeshInfo(void* list, uint32_t count);
 extern void BSPathingStream_Trait_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_Read(void* target, void* item);
 
-bool BSPathingStreamRead_Read_BSNavmeshInfo(BSPathingStreamRead* target, ElementList* list) {
+bool BSPathingStreamRead_Read_BSNavmeshInfo(BSPathingStreamRead* target, ElementList* arRetVal) {
     uint32_t count;
     target->GetCount(&count);
-    BSTArray_SetSize_BSNavmeshInfo(list, count);
+    BSTArray_SetSize_BSNavmeshInfo(arRetVal, count);
     for (uint32_t i = 0; i < count; ++i) {
-        BSPathingStream_Trait_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_Read(target, &list->items[i]);
+        BSPathingStream_Trait_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_Read(target, &arRetVal->items[i]);
     }
     return true;
 }
@@ -1028,19 +1028,19 @@ inline HashEntry* Find(HashTable* table, HashEntry* start, const uint64_t* key)
 }
 
 // Inserts a key and value into a chained scatter table, or updates the value of an existing key.
-bool BSTScatterTableKernel_SetAt_BSNavmeshInfo_NoOpPreviousValueFunctor(HashTable* table, HashEntry* entries, uint32_t hash, const uint64_t* key, const uint32_t* value)
+bool BSTScatterTableKernel_SetAt_BSNavmeshInfo_NoOpPreviousValueFunctor(HashTable* table, HashEntry* entries, uint32_t auiHashValue, const uint64_t* aKey, const uint32_t* aValue)
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
+        HashEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
         if (!bucket->next) {
-            Construct(bucket, key, value, table->chainEnd);
+            Construct(bucket, aKey, aValue, table->chainEnd);
             --table->freeCount;
             inserted = true;
         } else {
-            HashEntry* found = Find(table, bucket, key);
+            HashEntry* found = Find(table, bucket, aKey);
             if (found) {
-                found->value = *value;
+                found->value = *aValue;
                 inserted = true;
             } else {
                 HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSNavmeshInfo_uint(table, entries);
@@ -1049,7 +1049,7 @@ bool BSTScatterTableKernel_SetAt_BSNavmeshInfo_NoOpPreviousValueFunctor(HashTabl
                     BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
                     HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
                     if (bucket == home) {
-                        Construct(freeEntry, key, value, bucket->next);
+                        Construct(freeEntry, aKey, aValue, bucket->next);
                         bucket->next = freeEntry;
                     } else {
                         while (home->next != bucket) {
@@ -1057,7 +1057,7 @@ bool BSTScatterTableKernel_SetAt_BSNavmeshInfo_NoOpPreviousValueFunctor(HashTabl
                         }
                         memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
                         home->next = freeEntry;
-                        Construct(bucket, key, value, table->chainEnd);
+                        Construct(bucket, aKey, aValue, table->chainEnd);
                     }
                     inserted = true;
                 }
@@ -1075,12 +1075,12 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BSNavmeshInfo_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
 
 // Inserts a key and value into the table, growing it until the insert succeeds.
-void BSTScatterTableBase_SetAtImpl_BSNavmeshInfo_uint_BSTScatterTableKernel(ScatterTable* table, const uint64_t* key, uint64_t value, uint64_t extra)
+void BSTScatterTableBase_SetAtImpl_BSNavmeshInfo_uint_BSTScatterTableKernel(ScatterTable* table, const uint64_t* aKey, uint64_t aValue, uint64_t arPreviousValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_BSNavmeshInfo_NoOpPreviousValueFunctor(table, table->entries, keyHash, key, value, extra)) {
+    while (!BSTScatterTableKernel_SetAt_BSNavmeshInfo_NoOpPreviousValueFunctor(table, table->entries, keyHash, aKey, aValue, arPreviousValue)) {
         BSTScatterTableBase_Rehash_BSNavmeshInfo_uint(table);
     }
 }
@@ -1106,12 +1106,12 @@ struct ItemList
 
 void BSPathingStream_Trait_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_Write_BSPrecomputedNavmeshInfoPath(BSPathingStreamWrite* object, void* entry);
 
-bool BSPathingStreamWrite_Write_BSNavmeshInfo(BSPathingStreamWrite* object, ItemList* list)
+bool BSPathingStreamWrite_Write_BSNavmeshInfo(BSPathingStreamWrite* object, ItemList* arVal)
 {
-    uint32_t count = list->count;
+    uint32_t count = arVal->count;
     object->unknown020(count);
     for (uint32_t i = 0; i < count; ++i)
-        BSPathingStream_Trait_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_Write_BSPrecomputedNavmeshInfoPath(object, &list->entries[i]);
+        BSPathingStream_Trait_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_Write_BSPrecomputedNavmeshInfoPath(object, &arVal->entries[i]);
     return true;
 }
 }   // namespace ns_BSPathingStreamWrite_Write_BSNavmeshInfo
@@ -1127,16 +1127,16 @@ struct Cls_arg {
     uint32_t count;
 };
 
-extern "C" bool BSPathingStreamWrite_Write_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator(BSPathingStreamWrite* self, Cls_arg* arg)
+extern "C" bool BSPathingStreamWrite_Write_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator(BSPathingStreamWrite* self, Cls_arg* arVal)
 {
-    uint32_t count = arg->count;
+    uint32_t count = arVal->count;
     void** vtbl = self->vtable;
     reinterpret_cast<void(*)(BSPathingStreamWrite*, uint32_t)>(vtbl[4])(self, count);
     if (count != 0) {
         uint64_t offset = 0;
         uint64_t rsi = count;
         do {
-            void** data = *reinterpret_cast<void***>(arg);
+            void** data = *reinterpret_cast<void***>(arVal);
             void* item = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(data) + offset);
             uint32_t value = 0;
             if (item != nullptr) {
@@ -1306,18 +1306,18 @@ struct RecordArray {
 
 // Destroys the array and frees its storage.
 // src: reasoned name
-int DestroyRecordArray(void* unused, RecordArray* array)
+int DestroyRecordArray(void* unused, RecordArray* apThing)
 {
-    if (array != NULL) {
-        if (array->allocator.data != NULL) {
-            array->allocator.Deallocate();
-            array->base.size = 0;
+    if (apThing != NULL) {
+        if (apThing->allocator.data != NULL) {
+            apThing->allocator.Deallocate();
+            apThing->base.size = 0;
         }
-        BSTArrayBase_dtor(&array->base);
-        BSTArrayHeapAllocator_dtor(array);
+        BSTArrayBase_dtor(&apThing->base);
+        BSTArrayHeapAllocator_dtor(apThing);
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, array, false);
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apThing, false);
     }
     return 1;
 }
@@ -1421,12 +1421,12 @@ struct BSTEventSinkAnimationDataCleanupEventPtrArray : BSTArrayHeapAllocator, BS
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkAnimationDataCleanupEventPtrArray::BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_Add_BSPrecomputedNavmeshInfoPath(BSTEventSinkAnimationDataCleanupEvent* const& item)
+uint32_t BSTEventSinkAnimationDataCleanupEventPtrArray::BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_Add_BSPrecomputedNavmeshInfoPath(BSTEventSinkAnimationDataCleanupEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkAnimationDataCleanupEvent*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkAnimationDataCleanupEvent**>(data)[index]) BSTEventSinkAnimationDataCleanupEvent*(item);
+        new (&static_cast<BSTEventSinkAnimationDataCleanupEvent**>(data)[index]) BSTEventSinkAnimationDataCleanupEvent*(aValue);
     }
     return index;
 }
@@ -1457,15 +1457,15 @@ public:
     BSTArrayBase base;          // 0x18
 };
 
-uint32_t BSTArray_Add_BSPrecomputedNavmeshInfoPath(ScrapArray* array, DoorPtr&& value)
+uint32_t BSTArray_Add_BSPrecomputedNavmeshInfoPath(ScrapArray* array, DoorPtr&& amValue)
 {
     uint32_t capacity = array->capacity;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(array);
     uint32_t index = array->base.AddUninitialized(functor, capacity, sizeof(DoorPtr));
     DoorPtr* slot = array->data + index;
     if (slot) {
-        slot->ptr = value.ptr;
-        value.ptr = 0;
+        slot->ptr = amValue.ptr;
+        amValue.ptr = 0;
     }
     return index;
 }
@@ -1486,18 +1486,18 @@ struct Array : public BSTArrayHeapAllocator
     BSTArrayBase base;          // 0x10
 };
 
-uint32_t BSTArray_AddN(Array* self, const Elem& value, uint32_t count)
+uint32_t BSTArray_AddN(Array* self, const Elem& aValue, uint32_t aiHowMany)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(self);
     uint32_t oldSize = self->base.size;
     uint32_t result;
-    if (!BSTArrayBase_SetAllocSize(&self->base, functor, self->capacity, oldSize + count, 8)) {
+    if (!BSTArrayBase_SetAllocSize(&self->base, functor, self->capacity, oldSize + aiHowMany, 8)) {
         result = 0xffffffff;
     } else {
         Elem* item = (Elem*)self->data + self->base.size;
-        for (uint32_t i = 0; i < count; ++i, ++item)
-            new (item) Elem(value);
-        self->base.size += count;
+        for (uint32_t i = 0; i < aiHowMany; ++i, ++item)
+            new (item) Elem(aValue);
+        self->base.size += aiHowMany;
         result = oldSize;
     }
     return result;
@@ -1514,13 +1514,13 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
-void* BSTScatterTableHeapAllocator_Allocate_BSNavmeshInfo_BSTScatterTableDefaultKVStorage(ArrayAllocator*, uint32_t count)
+void* BSTScatterTableHeapAllocator_Allocate_BSNavmeshInfo_BSTScatterTableDefaultKVStorage(ArrayAllocator*, uint32_t auiCount)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     const size_t elementSize = 24;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
+    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BSNavmeshInfo_BSTScatterTableDefaultKVStorage
 
@@ -1534,10 +1534,10 @@ struct BSTArrayBSNavmeshInfoBSTArrayHeapAllocatorArray : BSTArrayHeapAllocator, 
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTArrayBSNavmeshInfoBSTArrayHeapAllocatorArray::Clear(bool freeMemory)
+void BSTArrayBSNavmeshInfoBSTArrayHeapAllocatorArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -1553,10 +1553,10 @@ struct BSTArrayOfKeywordPointers : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array; the elements are plain pointers, so only the block may need freeing.
-void BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_Clear(BSTArrayOfKeywordPointers* self, bool freeMemory)
+void BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_Clear(BSTArrayOfKeywordPointers* self, bool abFreeMemory)
 {
     if (self->data != nullptr) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             self->Deallocate();
         }
         self->size = 0;
@@ -1573,12 +1573,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_BSNavmeshInfo_uint(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_BSNavmeshInfo_uint(void*, void* apBlock)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSNavmeshInfo_uint
 
@@ -1593,12 +1593,12 @@ struct HashTable {
     TableEntry* BSTScatterTableKernel_GetAt_BSPrecomputedNavmeshInfoPath_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
 };
 
-TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSPrecomputedNavmeshInfoPath_2(TableEntry* table, uint32_t hash, const uint64_t& key) const {
+TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSPrecomputedNavmeshInfoPath_2(TableEntry* apTable, uint32_t aHashValue, const uint64_t& aKey) const {
     TableEntry* res = 0;
-    if (table) {
-        TableEntry* entry = &table[hash & (capacity - 1)];
+    if (apTable) {
+        TableEntry* entry = &apTable[aHashValue & (capacity - 1)];
         if (entry && entry->next) {
-            uint64_t k = key;
+            uint64_t k = aKey;
             do {
                 if (entry->key == k) {
                     res = entry;
@@ -1687,15 +1687,15 @@ struct BSNavmeshInfoUintEntryKernel {
 };
 
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-BSNavmeshInfoUintEntry* BSNavmeshInfoUintEntryKernel::GetNewEntry(BSNavmeshInfoUintEntry* entries)
+BSNavmeshInfoUintEntry* BSNavmeshInfoUintEntryKernel::GetNewEntry(BSNavmeshInfoUintEntry* apTable)
 {
     BSNavmeshInfoUintEntry* entry = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
-            if (!entries[freeIndex].next) {
-                entry = &entries[freeIndex];
+            if (!apTable[freeIndex].next) {
+                entry = &apTable[freeIndex];
             }
         } while (!entry);
         --freeCount;
@@ -1817,13 +1817,13 @@ void BSPathingStream_Trait_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_Read(Ite
 void BSTArray_SetSize_BSNavmeshInfo(ItemArray* array, uint32_t count);
 
 // src: reasoned from the call graph -- gathers item pointers from a source into an array.
-bool CollectItemPointers(ItemCollector* self, ItemArray* array)
+bool CollectItemPointers(ItemCollector* self, ItemArray* arRetVal)
 {
     uint32_t count;
     self->GetItemCount(&count);
-    BSTArray_SetSize_BSNavmeshInfo(array, count);
+    BSTArray_SetSize_BSNavmeshInfo(arRetVal, count);
     for (uint32_t i = 0; i < count; ++i)
-        BSPathingStream_Trait_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_Read(self, &array->items[i]);
+        BSPathingStream_Trait_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_Read(self, &arRetVal->items[i]);
     return true;
 }
 }   // namespace ns_BSPathingStream_Trait_Read_BSTArray_BSNavmeshInfo
@@ -2134,11 +2134,11 @@ public:
 void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
 
 // Resizes to the count, growing through the allocator.
-void Array::BSTArray_SetAllocSize_BSNavmeshInfo(uint32_t count)
+void Array::BSTArray_SetAllocSize_BSNavmeshInfo(uint32_t aiAllocSize)
 {
     uint32_t oldCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, count, 8);
+    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 8);
 }
 }   // namespace ns_BSTArray_SetAllocSize_BSNavmeshInfo
 
@@ -2153,11 +2153,11 @@ public:
 void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
 
 // Resizes to the count, growing through the allocator.
-void Array::BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_SetAllocSize_BSPrecomputedNavmeshInfoPath(uint32_t count)
+void Array::BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_SetAllocSize_BSPrecomputedNavmeshInfoPath(uint32_t aiAllocSize)
 {
     uint32_t oldCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, count, 8);
+    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 8);
 }
 }   // namespace ns_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_SetAllocSize_BSPrecomputedNavmeshInfoPath
 
@@ -2176,13 +2176,13 @@ extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSNavmeshInfo_uint(Scatte
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BSNavmeshInfo_BSTScatterTableHeapAllocator(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
+bool BSTScatterTableKernel_SetAt_BSNavmeshInfo_BSTScatterTableHeapAllocator(ScatterTable* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
+        ScatterEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
         if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), source, sizeof(*source));
+            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
             bucket->next = table->chainEnd;
             --table->freeCount;
             inserted = true;
@@ -2192,7 +2192,7 @@ bool BSTScatterTableKernel_SetAt_BSNavmeshInfo_BSTScatterTableHeapAllocator(Scat
             BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
             ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), source, sizeof(*source));
+                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
                 freeEntry->next = bucket->next;
                 bucket->next = freeEntry;
             } else {
@@ -2201,7 +2201,7 @@ bool BSTScatterTableKernel_SetAt_BSNavmeshInfo_BSTScatterTableHeapAllocator(Scat
                 }
                 memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
                 home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), source, sizeof(*source));
+                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
                 bucket->next = table->chainEnd;
             }
             inserted = true;
@@ -2217,13 +2217,13 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSNavmeshInfo_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_BSNavmeshInfo_uint(HashMap* map);
 
-void BSTScatterTableBase_SetAtImpl_BSNavmeshInfo_uint_BSTScatterTableHeapAllocator(HashMap* map, void** key, void** value)
+void BSTScatterTableBase_SetAtImpl_BSNavmeshInfo_uint_BSTScatterTableHeapAllocator(HashMap* map, void** aKey, void** aValue)
 {
     bool result;
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_BSNavmeshInfo_NoOpPreviousValueFunctor(map, map->entries, keyHash, key, value, &result))
+    while (!BSTScatterTableKernel_SetAt_BSNavmeshInfo_NoOpPreviousValueFunctor(map, map->entries, keyHash, aKey, aValue, &result))
         BSTScatterTableBase_Rehash_BSNavmeshInfo_uint(map);
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSNavmeshInfo_uint_BSTScatterTableHeapAllocator
@@ -2240,24 +2240,24 @@ struct PointerArray {
 };
 
 // Sets the element count, growing the block when needed.
-bool BSTArray_SetSize_BSNavmeshInfo(PointerArray* array, uint32_t count)
+bool BSTArray_SetSize_BSNavmeshInfo(PointerArray* array, uint32_t aiNewSize)
 {
     bool ok = true;
-    if (count == 0) {
+    if (aiNewSize == 0) {
         if (array->allocator.data) {
             array->base.size = 0;
         }
-    } else if (count == array->base.size) {
+    } else if (aiNewSize == array->base.size) {
         ok = true;
-    } else if (count > array->allocator.capacity) {
+    } else if (aiNewSize > array->allocator.capacity) {
         if (array->allocator.capacity == 0) {
-            ok = BSTArrayHeapAllocator_Allocate(&array->allocator, count, 8);
+            ok = BSTArrayHeapAllocator_Allocate(&array->allocator, aiNewSize, 8);
         } else {
-            ok = BSTArrayHeapAllocator_Reallocate(&array->allocator, count, array->base.size, 0, 0, 8);
+            ok = BSTArrayHeapAllocator_Reallocate(&array->allocator, aiNewSize, array->base.size, 0, 0, 8);
         }
     }
     if (ok) {
-        array->base.size = count;
+        array->base.size = aiNewSize;
     }
     return ok;
 }
@@ -2277,32 +2277,32 @@ bool BSTArrayHeapAllocator_Allocate(PointerArray* array, uint32_t capacity, uint
 bool BSTArrayHeapAllocator_Reallocate(PointerArray* array, uint32_t capacity, uint32_t size,
                   uint32_t start, uint32_t offset, uint32_t entrySize);
 
-bool BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_SetSize_BSPrecomputedNavmeshInfoPath(PointerArray* array, uint32_t requestedSize)
+bool BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_SetSize_BSPrecomputedNavmeshInfoPath(PointerArray* array, uint32_t aiNewSize)
 {
     const uint32_t entrySize = sizeof(*array->entries);
     bool success = true;
-    if (!requestedSize)
+    if (!aiNewSize)
     {
         if (array->entries)
-            array->size = requestedSize;
+            array->size = aiNewSize;
     }
     else
     {
         const uint32_t size = array->size;
-        if (requestedSize == size)
+        if (aiNewSize == size)
         {
-            success = requestedSize == size;
+            success = aiNewSize == size;
         }
-        else if (requestedSize > array->capacity)
+        else if (aiNewSize > array->capacity)
         {
             if (!array->capacity)
-                success = BSTArrayHeapAllocator_Allocate(array, requestedSize, entrySize);
+                success = BSTArrayHeapAllocator_Allocate(array, aiNewSize, entrySize);
             else
-                success = BSTArrayHeapAllocator_Reallocate(array, requestedSize, size, 0, 0, entrySize);
+                success = BSTArrayHeapAllocator_Reallocate(array, aiNewSize, size, 0, 0, entrySize);
         }
     }
     if (success)
-        array->size = requestedSize;
+        array->size = aiNewSize;
     return success;
 }
 }   // namespace ns_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_SetSize_BSPrecomputedNavmeshInfoPath
@@ -2343,33 +2343,33 @@ public:
 
 void BSPathingStreamWrite_Write_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator(BSPathingStreamWrite* self, void* source) throw();
 
-bool BSPathingStream_Trait_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_Write_BSPrecomputedNavmeshInfoPath(BSPathingStreamWrite* self, void** source)
+bool BSPathingStream_Trait_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_Write_BSPrecomputedNavmeshInfoPath(BSPathingStreamWrite* arStream, void** arVal)
 {
-    void* src = *source;
+    void* src = *arVal;
     bool result = src != 0;
     if (result) {
-        BSPathingStreamWrite_Write_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator(self, src);
+        BSPathingStreamWrite_Write_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator(arStream, src);
         return result;
     }
     result = src != 0;
-    Array items;
-    BSTArrayHeapAllocator_ctor(&items);
-    BSTArrayBase_ctor(&items.base);
-    uint32_t count = items.base.size;
-    self->Reserve(count);
+    Array dummy;
+    BSTArrayHeapAllocator_ctor(&dummy);
+    BSTArrayBase_ctor(&dummy.base);
+    uint32_t count = dummy.base.size;
+    arStream->Reserve(count);
     for (uint32_t i = 0; i < count; ++i) {
-        Item* item = ((Item**)items.data)[i];
+        Item* item = ((Item**)dummy.data)[i];
         uint32_t id = 0;
         if (item)
             id = item->id;
-        self->Add(id);
+        arStream->Add(id);
     }
-    if (items.data) {
-        items.Deallocate();
-        items.base.size = 0;
+    if (dummy.data) {
+        dummy.Deallocate();
+        dummy.base.size = 0;
     }
-    BSTArrayBase_dtor(&items.base);
-    BSTArrayHeapAllocator_dtor(&items);
+    BSTArrayBase_dtor(&dummy.base);
+    BSTArrayHeapAllocator_dtor(&dummy);
     return result;
 }
 }   // namespace ns_BSPathingStream_Trait_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_Write_BSPrecomputedNavmeshInfoPath
@@ -2394,12 +2394,12 @@ struct ItemList
 
 void BSPathingStream_Trait_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_Write_BSPrecomputedNavmeshInfoPath(BSPathingStreamWrite* object, void* entry);
 
-bool BSPathingStream_Trait_Write_BSTArray_BSNavmeshInfo(BSPathingStreamWrite* object, ItemList* list)
+bool BSPathingStream_Trait_Write_BSTArray_BSNavmeshInfo(BSPathingStreamWrite* arStream, ItemList* arVal)
 {
-    uint32_t count = list->count;
-    object->unknown020(count);
+    uint32_t count = arVal->count;
+    arStream->unknown020(count);
     for (uint32_t i = 0; i < count; ++i)
-        BSPathingStream_Trait_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_Write_BSPrecomputedNavmeshInfoPath(object, &list->entries[i]);
+        BSPathingStream_Trait_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_Write_BSPrecomputedNavmeshInfoPath(arStream, &arVal->entries[i]);
     return true;
 }
 }   // namespace ns_BSPathingStream_Trait_Write_BSTArray_BSNavmeshInfo
@@ -2435,12 +2435,12 @@ public:
 };
 
 // Writes the array: its count, then the id of every item (0 for a missing one). Always returns true.
-bool BSPathingStreamWrite::BSPathingStream_Trait_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_Write_BSPrecomputedNavmeshInfoPath_2(const ItemArray& items)
+bool BSPathingStreamWrite::BSPathingStream_Trait_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_Write_BSPrecomputedNavmeshInfoPath_2(const ItemArray& arVal)
 {
-    uint32_t count = items.size;
+    uint32_t count = arVal.size;
     WriteCount(count);
     for (uint32_t i = 0; i < count; ++i) {
-        IdentifiedItem* item = items[i];
+        IdentifiedItem* item = arVal[i];
         uint32_t id = 0;
         if (item) {
             id = item->id;

@@ -83,10 +83,10 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
 
 // BSCRC32_CRC_BSThread_BSHavok: hash a 64-bit value with the supplied seed.
-uint32_t BSCRC32_CRC_BSThread_BSHavok(uint64_t* value, uint32_t seed)
+uint32_t BSCRC32_CRC_BSThread_BSHavok(uint64_t* aData, uint32_t aInitialValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
+    BSCRC32_GenerateCRC_uint64(&hash, *aData, aInitialValue);
     return hash;
 }
 }   // namespace ns_BSCRC32_CRC_BSThread_BSHavok
@@ -95,11 +95,11 @@ uint32_t BSCRC32_CRC_BSThread_BSHavok(uint64_t* value, uint32_t seed)
 namespace ns_BSCRC32_CRC_BSThread_BSIntToType {
 void BSCRC32_GenerateCRC_uint64(uint32_t*, uint64_t, uint32_t);
 
-uint32_t BSCRC32_CRC_BSThread_BSIntToType(uint64_t* source, uint32_t scale, uint32_t count)
+uint32_t BSCRC32_CRC_BSThread_BSIntToType(uint64_t* aData, uint32_t aInitialValue, uint32_t count)
 {
-    uint32_t value;
-    BSCRC32_GenerateCRC_uint64(&value, *source, scale);
-    return value;
+    uint32_t uiCRC;
+    BSCRC32_GenerateCRC_uint64(&uiCRC, *aData, aInitialValue);
+    return uiCRC;
 }
 }   // namespace ns_BSCRC32_CRC_BSThread_BSIntToType
 
@@ -269,16 +269,16 @@ struct ValueSlot {
     uint32_t unk08;
 };
 
-bool BSTScatterTableKernel_GetAt_BSThread(HashTable* table, HashNode* buckets, uint32_t hash, uint64_t* key, ValueSlot* out)
+bool BSTScatterTableKernel_GetAt_BSThread(HashTable* table, HashNode* apTable, uint32_t auiHashValue, uint64_t* aKey, ValueSlot* aValue)
 {
     HashNode* found = 0;
 
-    if (buckets) {
-        uint64_t index = (uint64_t)(table->mask - 1) & (uint64_t)hash;
-        HashNode* node = (HashNode*)((char*)buckets + index * 32);
+    if (apTable) {
+        uint64_t index = (uint64_t)(table->mask - 1) & (uint64_t)auiHashValue;
+        HashNode* node = (HashNode*)((char*)apTable + index * 32);
         if (node && node->next) {
             do {
-                if (node->key == *key) {
+                if (node->key == *aKey) {
                     found = node;
                     break;
                 }
@@ -292,9 +292,9 @@ bool BSTScatterTableKernel_GetAt_BSThread(HashTable* table, HashNode* buckets, u
     bool result = found != 0;
     if (result) {
         ValueSlot* slot = (ValueSlot*)&found->unk08;
-        if (slot != (ValueSlot*)(out + 0)) {
-            BSTSmartPointer_operator_assign_BSHavok(out, slot);
-            out->unk08 = slot->unk08;
+        if (slot != (ValueSlot*)(aValue + 0)) {
+            BSTSmartPointer_operator_assign_BSHavok(aValue, slot);
+            aValue->unk08 = slot->unk08;
         }
     }
 
@@ -330,7 +330,7 @@ struct Table {
 
 typedef void (*Callback)(Object*, void** value);
 
-void BSTScatterTableBase_KillTable_BSThread(Table* table, Callback callback, bool freeEntries)
+void BSTScatterTableBase_KillTable_BSThread(Table* table, Callback aFunctor, bool abFreeMemory)
 {
     Object* entry = table->entries;
     if (entry != nullptr)
@@ -340,7 +340,7 @@ void BSTScatterTableBase_KillTable_BSThread(Table* table, Callback callback, boo
         {
             if (entry->unk18 != 0)
             {
-                callback(entry, &entry->value);
+                aFunctor(entry, &entry->value);
                 void* object = entry->value;
                 entry->unk18 = 0;
                 if (object != nullptr && _InterlockedDecrement((long*)object) == 0)
@@ -353,7 +353,7 @@ void BSTScatterTableBase_KillTable_BSThread(Table* table, Callback callback, boo
             }
             ++entry;
         }
-        if (freeEntries)
+        if (abFreeMemory)
         {
             table->count = 0;
             table->entries = nullptr;
@@ -790,9 +790,9 @@ void bhkThreadMemoryRouter_dtor(Counted* object);
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 
 // Reference-counted handle assignment: shares the other handle's object and releases the old one.
-Handle* BSTSmartPointer_operator_assign_BSHavok(Handle* handle, Handle* other)
+Handle* BSTSmartPointer_operator_assign_BSHavok(Handle* handle, Handle* aRhs)
 {
-    Counted* incoming = other->pointer;
+    Counted* incoming = aRhs->pointer;
     Counted* previous = handle->pointer;
     if (incoming != previous) {
         if (incoming)
@@ -829,14 +829,14 @@ struct RefCountedPtr
     RefCountedObject* ptr;
 };
 
-RefCountedPtr* BSTSmartPointer_operator_assign_BSHavok_2(RefCountedPtr* a_this, RefCountedObject* a_rhs)
+RefCountedPtr* BSTSmartPointer_operator_assign_BSHavok_2(RefCountedPtr* a_this, RefCountedObject* apRhs)
 {
     RefCountedObject* old = a_this->ptr;
-    if (a_rhs != old) {
-        if (a_rhs) {
-            _InterlockedIncrement(&a_rhs->refCount);
+    if (apRhs != old) {
+        if (apRhs) {
+            _InterlockedIncrement(&apRhs->refCount);
         }
-        a_this->ptr = a_rhs;
+        a_this->ptr = apRhs;
         if (old && _InterlockedDecrement(&old->refCount) == 0) {
             bhkThreadMemoryRouter_dtor(old);
             if (MemoryManager_Instance_uiinitFence != 2) {
@@ -869,12 +869,12 @@ void BSTSmartPointer_operator_assign_BSHavok(void* target, const void* source);
 
 // Assigns the source to the object the holder points to (BSTSmartPointer_operator_assign_BSHavok and the 32-bit value at +0x8), unless it is
 // that object; answers true.
-bool BSTScatterTableKernel_AlwaysMatchExtractValueFunctor_operator_call_BSThread(char** holder, void* unused, const char* source)
+bool BSTScatterTableKernel_AlwaysMatchExtractValueFunctor_operator_call_BSThread(char** holder, void* unused, const char* arValue)
 {
     char* target = *holder;
-    if (source != target) {
-        BSTSmartPointer_operator_assign_BSHavok(target, source);
-        *reinterpret_cast<uint32_t*>(target + 8) = *reinterpret_cast<const uint32_t*>(source + 8);
+    if (arValue != target) {
+        BSTSmartPointer_operator_assign_BSHavok(target, arValue);
+        *reinterpret_cast<uint32_t*>(target + 8) = *reinterpret_cast<const uint32_t*>(arValue + 8);
     }
     return true;
 }
@@ -1011,12 +1011,12 @@ struct Local8
 void BSCRC32_GenerateCRC_uint64(void*, unsigned __int64, unsigned int);
 void BSTScatterTableKernel_GetAt_BSThread(void*, unsigned __int64, unsigned int, Arg1*, unsigned __int64);
 
-void BSTHashMapBase_GetAt_BSThread(Object* apThis, Arg1* apArg1, unsigned __int64 auiArg2)
+void BSTHashMapBase_GetAt_BSThread(Object* apThis, Arg1* aKey, unsigned __int64 aValue)
 {
 	Member8_Object* t = &apThis->k8;
 	Local8 kLocal8;
-	BSCRC32_GenerateCRC_uint64(&kLocal8, apArg1->u0, 0);
-	BSTScatterTableKernel_GetAt_BSThread(t, t->u1018, kLocal8.u0, apArg1, auiArg2);
+	BSCRC32_GenerateCRC_uint64(&kLocal8, aKey->u0, 0);
+	BSTScatterTableKernel_GetAt_BSThread(t, t->u1018, kLocal8.u0, aKey, aValue);
 }
 }   // namespace ns_BSTHashMapBase_GetAt_BSThread
 
@@ -1045,7 +1045,7 @@ struct HashEntry
 
 
 // Finds an unused entry by scanning the table backwards from its free cursor; returns it, or null when none are free.
-HashEntry* BSTScatterTableKernel_GetNewEntry_BSThread(HashTable* table, HashEntry* entries)
+HashEntry* BSTScatterTableKernel_GetNewEntry_BSThread(HashTable* table, HashEntry* apTable)
 {
     HashEntry* found = 0;
     uint32_t count = table->freeCount;
@@ -1053,7 +1053,7 @@ HashEntry* BSTScatterTableKernel_GetNewEntry_BSThread(HashTable* table, HashEntr
         uint32_t mask = table->capacity - 1;
         do {
             table->freeCursor = (table->freeCursor - 1) & mask;
-            HashEntry* entry = &entries[table->freeCursor];
+            HashEntry* entry = &apTable[table->freeCursor];
             if (!entry->next)
                 found = entry;
         } while (!found);
@@ -1067,10 +1067,10 @@ HashEntry* BSTScatterTableKernel_GetNewEntry_BSThread(HashTable* table, HashEntr
 namespace ns_BSTScatterTableDefaultHashPolicy_BSThread_Hash {
 void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t value, uint32_t seed);
 
-uint32_t BSTScatterTableDefaultHashPolicy_BSThread_Hash(void* unused, const uint64_t* value)
+uint32_t BSTScatterTableDefaultHashPolicy_BSThread_Hash(void* unused, const uint64_t* aKey)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *value, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
     return hash;
 }
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_BSThread_Hash
@@ -1226,14 +1226,14 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* storage, bool aligned);
 
 // src: reasoned name from destroying and freeing the resource after its last reference.
-void ReleaseReferencedResourceStorage(bhkThreadMemoryRouter* resource)
+void ReleaseReferencedResourceStorage(bhkThreadMemoryRouter* apPtr)
 {
-    if (resource && _InterlockedDecrement(&resource->referenceCount) == 0) {
-        bhkThreadMemoryRouter_dtor(resource);
+    if (apPtr && _InterlockedDecrement(&apPtr->referenceCount) == 0) {
+        bhkThreadMemoryRouter_dtor(apPtr);
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, resource, false);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apPtr, false);
     }
 }
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_bhkThreadMemoryRouter_Release
@@ -1258,13 +1258,13 @@ public:
 void BSCRC32_GenerateCRC_uint64(uint32_t* result, void* key, int flag);
 void* BSTScatterTableKernel_ConditionalRemoveAt_BSThread(Sub* self, void* table, uint32_t hash, void** key, void** value);
 
-void* Owner::BSTHashMapBase_RemoveAt_BSThread(void** key, void* value)
+void* Owner::BSTHashMapBase_RemoveAt_BSThread(void** aKey, void* value)
 {
     Sub* s = &sub;
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
     void* v = value;
-    return BSTScatterTableKernel_ConditionalRemoveAt_BSThread(s, s->table, hash, key, &v);
+    return BSTScatterTableKernel_ConditionalRemoveAt_BSThread(s, s->table, hash, aKey, &v);
 }
 }   // namespace ns_BSTHashMapBase_RemoveAt_BSThread
 
@@ -1328,10 +1328,10 @@ struct Object
 
 void BSTSmartPointer_operator_assign_BSHavok();
 
-void BSTTuple_Set(Object* apThis, Arg1* apArg1)
+void BSTTuple_Set(Object* apThis, Arg1* aRhs)
 {
 	BSTSmartPointer_operator_assign_BSHavok();
-	unsigned int v0 = apArg1->u8;
+	unsigned int v0 = aRhs->u8;
 	apThis->u8 = v0;
 }
 }   // namespace ns_BSTTuple_Set
@@ -1373,12 +1373,12 @@ inline SetEntry* GetFreeEntry(SetTable* table, SetEntry* entries)
 }
 
 // Inserts a copy of value at its hash slot; a slot held by another chain's entry is moved to a free slot first.
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSThread_BSTTuple_BSHavok_2(SetTable* table, SetEntry* entries, uint32_t hash, const SetEntry* value)
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSThread_BSTTuple_BSHavok_2(SetTable* table, SetEntry* entries, uint32_t auiHashValue, const SetEntry* apEntry)
 {
     if (entries) {
-    SetEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
+    SetEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
     if (!bucket->next) {
-        memcpy_s(bucket, sizeof(*bucket), value, sizeof(*value));
+        memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
         bucket->next = table->chainEnd;
         --table->freeCount;
         return true;
@@ -1388,7 +1388,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSThread_BSTTuple_BSHavok
     BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
     SetEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
     if (bucket == home) {
-        memcpy_s(freeEntry, sizeof(*freeEntry), value, sizeof(*value));
+        memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
         freeEntry->next = bucket->next;
         bucket->next = freeEntry;
     } else {
@@ -1397,7 +1397,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSThread_BSTTuple_BSHavok
         }
         memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
         home->next = freeEntry;
-        memcpy_s(bucket, sizeof(*bucket), value, sizeof(*value));
+        memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
         bucket->next = table->chainEnd;
     }
     return true;
@@ -1498,12 +1498,12 @@ void BSTSmartPointer_operator_assign_BSHavok(void* target, const void* source);
 
 // Assigns the source to the object's member at +0x8 (BSTSmartPointer_operator_assign_BSHavok plus its 32-bit value at +0x8), unless it is that
 // member already.
-void BSTScatterTableDefaultKVStorage_SetValue_BSThread(char* object, const char* source)
+void BSTScatterTableDefaultKVStorage_SetValue_BSThread(char* object, const char* aValue)
 {
     char* member = object + 8;
-    if (source != member) {
-        BSTSmartPointer_operator_assign_BSHavok(member, source);
-        *reinterpret_cast<uint32_t*>(member + 8) = *reinterpret_cast<const uint32_t*>(source + 8);
+    if (aValue != member) {
+        BSTSmartPointer_operator_assign_BSHavok(member, aValue);
+        *reinterpret_cast<uint32_t*>(member + 8) = *reinterpret_cast<const uint32_t*>(aValue + 8);
     }
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_SetValue_BSThread
@@ -1514,12 +1514,12 @@ void BSTSmartPointer_operator_assign_BSHavok(void* target, const void* source);
 
 // Copies the source into the object's member at +0x8 (BSTSmartPointer_operator_assign_BSHavok and the 32-bit value at +0x8), unless it is that
 // member already.
-void BSTScatterTableEntry_SetValue_BSThread(char* object, const char* source)
+void BSTScatterTableEntry_SetValue_BSThread(char* object, const char* aValue)
 {
     char* member = object + 8;
-    if (source != member) {
-        BSTSmartPointer_operator_assign_BSHavok(member, source);
-        *reinterpret_cast<uint32_t*>(member + 8) = *reinterpret_cast<const uint32_t*>(source + 8);
+    if (aValue != member) {
+        BSTSmartPointer_operator_assign_BSHavok(member, aValue);
+        *reinterpret_cast<uint32_t*>(member + 8) = *reinterpret_cast<const uint32_t*>(aValue + 8);
     }
 }
 }   // namespace ns_BSTScatterTableEntry_SetValue_BSThread

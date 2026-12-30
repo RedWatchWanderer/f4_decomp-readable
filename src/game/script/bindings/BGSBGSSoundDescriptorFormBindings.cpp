@@ -420,28 +420,28 @@ BSAudioManager* BSAudioManager_QInstance() throw();
 
 namespace GameScript {
 namespace {
-bool latentMem_Sound_PlayAndWait(BSScript::IVirtualMachine* vm, unsigned int stackId, BGSSoundDescriptorForm* self, TESObjectREFR* source) throw()
+bool latentMem_Sound_PlayAndWait(BSScript::IVirtualMachine* apVM, unsigned int auiStackID, BGSSoundDescriptorForm* apSelf, TESObjectREFR* source) throw()
 {
     if (source) {
         NiAVObject* object3D = source->Get3D();
         if (object3D) {
-            if (GameScript_mem_Sound_Play_data && TESAudio::SoundDistanceTest(*self, *source, 0)) {
+            if (GameScript_mem_Sound_Play_data && TESAudio::SoundDistanceTest(*apSelf, *source, 0)) {
                 BSSoundHandle handle;
                 float distance = BSAudioManager_QInstance()->GetListenerDistance(source->location);
-                BSAudioManager_QInstance()->GetSoundHandle(handle, *self, distance, 0x11, 0);
+                BSAudioManager_QInstance()->GetSoundHandle(handle, *apSelf, distance, 0x11, 0);
                 handle.SetObjectToFollow(object3D);
-                if (BSTSingletonSDMBase_pinstanceS_SoundCallbackMgr->WaitForSoundFinished(handle, stackId, vm)) {
+                if (BSTSingletonSDMBase_pinstanceS_SoundCallbackMgr->WaitForSoundFinished(handle, auiStackID, apVM)) {
                     handle.Play();
                     return true;
                 }
-                vm->PostErrorToLogger("Failed to set up sound callback", stackId, BSScript::ErrorLogger::kError);
+                apVM->PostErrorToLogger("Failed to set up sound callback", auiStackID, BSScript::ErrorLogger::kError);
             }
         } else {
-            vm->PostErrorToLogger("Object reference has no 3D", stackId, BSScript::ErrorLogger::kError);
+            apVM->PostErrorToLogger("Object reference has no 3D", auiStackID, BSScript::ErrorLogger::kError);
         }
     } else {
         BSScript::Internal::CachedErrorMessageImpl<const char*> error("Cannot play a sound from a None object");
-        vm->ReportError(error, stackId, BSScript::ErrorLogger::kError);
+        apVM->ReportError(error, auiStackID, BSScript::ErrorLogger::kError);
     }
     {
         BSScript::Variable result;
@@ -449,7 +449,7 @@ bool latentMem_Sound_PlayAndWait(BSScript::IVirtualMachine* vm, unsigned int sta
         if (result.type.GetRawType() == BSScript::TypeInfo::kBool) {
             result.data = 0;
         }
-        vm->SetReturn(stackId, result);
+        apVM->SetReturn(auiStackID, result);
     }
     return true;
 }
@@ -718,17 +718,17 @@ template<class Callback> struct StaticSoundNative : NativeFunctionBase {
     }
 };
 
-void GameScript_BindBGSSoundDescriptorFormToScript(PapyrusVM** machine) {
+void GameScript_BindBGSSoundDescriptorFormToScript(PapyrusVM** apVM) {
     MemoryContext registration(NativeRegistration);
     if (!BSTSingletonSDMBase_pinstanceS_SoundCallbackMgr)
         BSTSingletonSDMBase_pinstanceS_SoundCallbackMgr = GameScript_SoundCallbackMgr_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_SoundCallbackMgr);
     void* storage = NativeFunctionBase::operator new(sizeof(PlayNative));
-    NativeFunctionBase* play = storage ? BSScript_NativeFunction1_ctor_BGSSoundDescriptorForm(storage, "Play", "Sound", GameScript_mem_Sound_Play, machine) : 0;
-    (*machine)->methods->bindNativeMethod(*machine, play);
-    (*machine)->methods->bindNativeMethod(*machine, new WaitNative(machine));
-    (*machine)->methods->bindNativeMethod(*machine,
+    NativeFunctionBase* play = storage ? BSScript_NativeFunction1_ctor_BGSSoundDescriptorForm(storage, "Play", "Sound", GameScript_mem_Sound_Play, apVM) : 0;
+    (*apVM)->methods->bindNativeMethod(*apVM, play);
+    (*apVM)->methods->bindNativeMethod(*apVM, new WaitNative(apVM));
+    (*apVM)->methods->bindNativeMethod(*apVM,
         new StaticSoundNative<decltype(&GameScript_st_Sound_StopInstance)>("StopInstance", GameScript_st_Sound_StopInstance, BSScript_NativeFunction1_vftable_StaticFunctionTag_uint_2, 1));
-    (*machine)->methods->bindNativeMethod(*machine,
+    (*apVM)->methods->bindNativeMethod(*apVM,
         new StaticSoundNative<decltype(&GameScript_st_Sound_SetInstanceVolume)>("SetInstanceVolume", GameScript_st_Sound_SetInstanceVolume, BSScript_NativeFunction2_vftable_uint_float, 2));
     registration.restore();
 }
@@ -771,10 +771,10 @@ namespace ns_BGSBGSSoundDescriptorFormBindings_lambda_07344c47_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSBGSSoundDescriptorFormBindings_lambda_07344c47_operator_call(unsigned int* apValue, void** appObject)
+bool BGSBGSSoundDescriptorFormBindings_lambda_07344c47_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_BGSBGSSoundDescriptorFormBindings_lambda_07344c47_operator_call
@@ -784,10 +784,10 @@ namespace ns_BGSBGSSoundDescriptorFormBindings_lambda_3a6ba85f_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSBGSSoundDescriptorFormBindings_lambda_3a6ba85f_operator_call(unsigned int* apValue, void** appObject)
+bool BGSBGSSoundDescriptorFormBindings_lambda_3a6ba85f_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_BGSBGSSoundDescriptorFormBindings_lambda_3a6ba85f_operator_call
@@ -799,10 +799,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSBGSSoundDescriptorFormBindings_lambda_2a0b12d4_operator_call(void* context, ManagedObject* const& object)
+bool BGSBGSSoundDescriptorFormBindings_lambda_2a0b12d4_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -836,9 +836,9 @@ namespace ns_BGSBGSSoundDescriptorFormBindings_lambda_1265a8ba_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool BGSBGSSoundDescriptorFormBindings_lambda_1265a8ba_operator_call(void*, void** handle)
+bool BGSBGSSoundDescriptorFormBindings_lambda_1265a8ba_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSBGSSoundDescriptorFormBindings_lambda_1265a8ba_operator_call
@@ -851,9 +851,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* registry, void* item);
 
 // Registers the caller's object with the engine-wide registry and reports success.
-bool BGSBGSSoundDescriptorFormBindings_lambda_1265a8ba_helper_func_cdecl(void* item)
+bool BGSBGSSoundDescriptorFormBindings_lambda_1265a8ba_helper_func_cdecl(void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSBGSSoundDescriptorFormBindings_lambda_1265a8ba_helper_func_cdecl
@@ -894,10 +894,10 @@ struct NativeFunction
 	void* pCallback;
 };
 
-NativeFunction* BSScript_NativeFunction2_ctor_BGSBGSSoundDescriptorFormBindings(NativeFunction* apThis, const char* apName, const char* apObject, void* apCallback)
+NativeFunction* BSScript_NativeFunction2_ctor_BGSBGSSoundDescriptorFormBindings(NativeFunction* apThis, const char* asName, const char* asObjName, void* apStub)
 {
-	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(apThis, apName, apObject, true, 2);
-	apThis->pCallback = apCallback;
+	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(apThis, asName, asObjName, true, 2);
+	apThis->pCallback = apStub;
 	apThis->vptr = BSScript_NativeFunction2_vftable_uint_float;
 	{
 		ContextScope kScope(0x12);
@@ -957,12 +957,12 @@ void BSScript_NativeFunction1_BGSSoundDescriptorForm_bool_TESObjectREFR_ctor(BSS
 namespace BSScript {
 
 // src: RTTI (BSScript::NativeLatentFunction1<BGSSoundDescriptorForm, bool, TESObjectREFR*> vtable); bool is script type 5
-BGSSoundDescriptorFormLatentNativeFunction1::BGSSoundDescriptorFormLatentNativeFunction1(const char* name, const char* className, Callback callback, TypeInfo extra)
+BGSSoundDescriptorFormLatentNativeFunction1::BGSSoundDescriptorFormLatentNativeFunction1(const char* asName, const char* asObjName, Callback apStub, TypeInfo apVM)
 {
-    BSScript_NativeFunction1_BGSSoundDescriptorForm_bool_TESObjectREFR_ctor(this, name, className, callback, extra);
+    BSScript_NativeFunction1_BGSSoundDescriptorForm_bool_TESObjectREFR_ctor(this, asName, asObjName, apStub, apVM);
     vtable = &BSScript_NativeLatentFunction1_vftable_BGSSoundDescriptorForm;
-    extra = TypeInfo(5); // the forwarded argument is dead here and holds the latent return type
-    latentReturnType = extra;
+    apVM = TypeInfo(5); // the forwarded argument is dead here and holds the latent return type
+    latentReturnType = apVM;
     isLatent = true;
 }
 }
@@ -1083,10 +1083,10 @@ extern void BSScript_Variable_Cleanup(SwapNode* node);
 extern void atexit_atonexit(void* cleanup);
 extern void atexit_BSScript_Variable_QNoneValue_noneVar_address();
 
-bool BSScript_NativeFunction2_StubHandler_CallStub_BGSBGSSoundDescriptorFormBindings(void* arg1, void (*callback)(void*, int, int, int, float),
-                   int arg3, float arg4, void* arg5, int arg6, SwapNode* arg7)
+bool BSScript_NativeFunction2_StubHandler_CallStub_BGSBGSSoundDescriptorFormBindings(void* arg1, void (*apStub)(void*, int, int, int, float),
+                   int p1, float p2, void* apVM, int auiStackID, SwapNode* arRetValue)
 {
-    callback(arg5, arg6, 0, arg3, arg4);
+    apStub(apVM, auiStackID, 0, p1, p2);
 
     if (!(BSScript_Variable_QNoneValue_local_static_guard & 1)) {
         BSScript_Variable_QNoneValue_noneVar.head.whole = 0;
@@ -1102,14 +1102,14 @@ bool BSScript_NativeFunction2_StubHandler_CallStub_BGSBGSSoundDescriptorFormBind
     local.tail = 0;
     BSScript_Variable_Assign(&local, &BSScript_Variable_QNoneValue_noneVar);
 
-    uint64_t oldFirst = arg7->head.whole;
-    arg7->head.whole = local.head.whole;
+    uint64_t oldFirst = arRetValue->head.whole;
+    arRetValue->head.whole = local.head.whole;
     local.head.whole = oldFirst;
 
-    uint64_t incoming = arg7->tail;
+    uint64_t incoming = arRetValue->tail;
     uint64_t outgoing = local.tail;
     local.tail = incoming;
-    arg7->tail = outgoing;
+    arRetValue->tail = outgoing;
 
     BSScript_Variable_Cleanup(&local);
     return true;
@@ -1388,12 +1388,12 @@ namespace BSScript {
 
 // Reads the argument from the caller's stack frame and calls the native function with it.  src: modding community
 template <class Base, class R, class A1>
-bool NativeFunction1<Base, R, A1>::MarshallAndDispatch(Variable& baseValue, IVirtualMachine& vm, uint32_t stackID,
-                                                       Variable& result, const StackFrame& frame) const
+bool NativeFunction1<Base, R, A1>::MarshallAndDispatch(Variable& arSelf, IVirtualMachine& arVM, uint32_t auiStackID,
+                                                       Variable& arRetVal, const StackFrame& arStackFrame) const
 {
-    uint32_t page = BSScript_Stack_GetPageForFrame(frame.parent, &frame);
-    A1 arg1 = 0 < frame.size ? BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(BSScript_Stack_GetStackFrameVariable(frame.parent, &frame, 0, page), vm) : A1();
-    return BSScript_NativeFunction1_StubHandler_CallStub_BGSSoundDescriptorForm_TESObjectREFR_0(baseValue, callback, arg1, vm, stackID, result);
+    uint32_t page = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
+    A1 arg1 = 0 < arStackFrame.size ? BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 0, page), arVM) : A1();
+    return BSScript_NativeFunction1_StubHandler_CallStub_BGSSoundDescriptorForm_TESObjectREFR_0(arSelf, callback, arg1, arVM, auiStackID, arRetVal);
 }
 
 template bool NativeFunction1<BGSSoundDescriptorForm, unsigned int, TESObjectREFR*>::MarshallAndDispatch(
@@ -1454,13 +1454,13 @@ struct NativeFunction
 
 // MarshallAndDispatch  // src: PDB 1.10.155
 bool BSScript_NativeFunction1_MarshallAndDispatch_BGSSoundDescriptorForm(NativeFunction *self, __int64 arSelf, __int64 arVM,
-                   unsigned int auiStackID, __int64 arRetVal, const StackFrame *frame)
+                   unsigned int auiStackID, __int64 arRetVal, const StackFrame *arStackFrame)
 {
-    int page = BSScript_Stack_GetPageForFrame(frame->rkParent, frame);
+    int page = BSScript_Stack_GetPageForFrame(arStackFrame->rkParent, arStackFrame);
     __int64 refr;
-    if (frame->uiSize > 0)
+    if (arStackFrame->uiSize > 0)
     {
-        __int64 variable = BSScript_Stack_GetStackFrameVariable(frame->rkParent, frame, 0, page);
+        __int64 variable = BSScript_Stack_GetStackFrameVariable(arStackFrame->rkParent, arStackFrame, 0, page);
         refr = BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(variable, arVM);
     }
     else
@@ -1538,16 +1538,16 @@ public:
 
 // src: RTTI
 bool BSScript::NativeFunction2<BSScript::StaticFunctionTag, void, unsigned int, float>::MarshallAndDispatch(
-    BSScript::Variable& baseValue,
-    BSScript::IVirtualMachine& vm,
-    uint32_t stackID,
-    BSScript::Variable& result,
-    const BSScript::StackFrame& frame) const
+    BSScript::Variable& arSelf,
+    BSScript::IVirtualMachine& arVM,
+    uint32_t auiStackID,
+    BSScript::Variable& arRetVal,
+    const BSScript::StackFrame& arStackFrame) const
 {
-    uint32_t page = BSScript_Stack_GetPageForFrame(frame.parent, &frame);
-    uint32_t arg1 = 0 < frame.size ? UnpackUInt(BSScript_Stack_GetStackFrameVariable(frame.parent, &frame, 0, page)) : 0u;
-    float arg2 = 1 < frame.size ? UnpackFloat(BSScript_Stack_GetStackFrameVariable(frame.parent, &frame, 1, page)) : 0.0f;
-    return BSScript_NativeFunction2_StubHandler_CallStub_BGSBGSSoundDescriptorFormBindings(baseValue, callback, arg1, arg2, vm, stackID, result);
+    uint32_t page = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
+    uint32_t arg1 = 0 < arStackFrame.size ? UnpackUInt(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 0, page)) : 0u;
+    float arg2 = 1 < arStackFrame.size ? UnpackFloat(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 1, page)) : 0.0f;
+    return BSScript_NativeFunction2_StubHandler_CallStub_BGSBGSSoundDescriptorFormBindings(arSelf, callback, arg1, arg2, arVM, auiStackID, arRetVal);
 }
 }   // namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_BGSBGSSoundDescriptorFormBindings
 

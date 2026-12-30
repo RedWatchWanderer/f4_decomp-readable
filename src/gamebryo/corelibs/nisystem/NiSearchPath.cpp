@@ -73,15 +73,15 @@ struct NiSearchPath {
     void SetReferencePath(const char* name);
 };
 
-void NiSearchPath::SetReferencePath(const char* name)
+void NiSearchPath::SetReferencePath(const char* pcReferencePath)
 {
-    if (name != nullptr && *name != 0)
+    if (pcReferencePath != nullptr && *pcReferencePath != 0)
     {
-        uint8_t buf[0x410];
-        NiFilename_ctor(buf);
-        imp_strcpy_s((char*)buf + 0x203, 0x100, &str_empty);
-        imp_strcpy_s((char*)buf + 0x103, 0x100, &str_empty);
-        NiFilename_GetFullPath(buf, path, 0x104);
+        uint8_t kSearchPath[0x410];
+        NiFilename_ctor(kSearchPath);
+        imp_strcpy_s((char*)kSearchPath + 0x203, 0x100, &str_empty);
+        imp_strcpy_s((char*)kSearchPath + 0x103, 0x100, &str_empty);
+        NiFilename_GetFullPath(kSearchPath, path, 0x104);
         NiPath_Standardize(path);
     }
     else

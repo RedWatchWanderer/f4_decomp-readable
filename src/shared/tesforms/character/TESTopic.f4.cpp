@@ -737,8 +737,8 @@ bool TESTopic::GetAllMatchingInfos(BSTArray<TESTopicInfo*, BSTArrayHeapAllocator
     bool bResult = false;
     if (!static_cast<bool>((iFormFlags >> 5) & 1) && pInfoTree) {
         const TESQuest* pQuest = pOwnerQuest;
-        ConditionCheckParams kParams(apSpeaker, apTarget, pQuest);
-        if (apSpeaker == TESObjectREFR_pPlayerRefr || pQuest->GetConditions()->IsTrue(kParams))
+        ConditionCheckParams conditionParams(apSpeaker, apTarget, pQuest);
+        if (apSpeaker == TESObjectREFR_pPlayerRefr || pQuest->GetConditions()->IsTrue(conditionParams))
             bResult = GetAllMatchingInfosHelper(apAddToArray, abDispositionFailure, apSpeaker, apTarget, abIsConversation, apPreviousTopic, 0);
     }
     return bResult;
@@ -767,11 +767,11 @@ struct TESTopic
 };
 
 // Sets the name; true when it was already that name.
-bool TESTopic::TESTopic_SetFormEditorID(const char* text)
+bool TESTopic::TESTopic_SetFormEditorID(const char* apEditorID)
 {
-    BSFixedString value(text);
-    bool same = name.data == value.data;
-    BSFixedString_operator_assign(&name, value);
+    BSFixedString newstring(apEditorID);
+    bool same = name.data == newstring.data;
+    BSFixedString_operator_assign(&name, newstring);
     return same;
 }
 }   // namespace ns_TESTopic_SetFormEditorID
@@ -826,15 +826,15 @@ void TESTopic::InitSDM()
     do {
         uint64_t prefix = e->prefix;
         int64_t idx = e->idx;
-        struct { char *f0; uint32_t f1; } s;
-        s.f0 = 0;
-        s.f1 = 0;
-        FormatBSString((BSString *)((uint8_t *)&s.f0), (char const *)("sTopicSubtypeText%s%s"), table[idx * 2], prefix);
+        struct { char *f0; uint32_t f1; } csettingName;
+        csettingName.f0 = 0;
+        csettingName.f1 = 0;
+        FormatBSString((BSString *)((uint8_t *)&csettingName.f0), (char const *)("sTopicSubtypeText%s%s"), table[idx * 2], prefix);
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
         }
         uint8_t *self = ((uint8_t *)(((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(8, 0, false)));
-        char *str = s.f0;
+        char *str = csettingName.f0;
         e->fs = self ? BSFixedString_ctor_char(self,str ? str : (char *)"") : 0;
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
@@ -866,7 +866,7 @@ void TESTopic::InitSDM()
                 MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
             }
             ((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Deallocate((void *)(str), false);
-            s.f0 = 0;
+            csettingName.f0 = 0;
         }
         ++e;
         ++n;

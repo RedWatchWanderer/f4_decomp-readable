@@ -20,11 +20,11 @@ protected:
 };
 
 // src: TABLE (Interpolate slot of the interpolation table of the animation keys; the other functions of the class are in the same row)
-void NiStepPosKey::Interpolate(float fraction, const NiAnimationKey* startKey, const NiAnimationKey* endKey, void* result)
+void NiStepPosKey::Interpolate(float fTime, const NiAnimationKey* pkKey0, const NiAnimationKey* pkKey1, void* pvResult)
 {
-    if (fraction < 1.0f)
-        *static_cast<NiPoint3*>(result) = static_cast<const NiStepPosKey*>(startKey)->position;
+    if (fTime < 1.0f)
+        *static_cast<NiPoint3*>(pvResult) = static_cast<const NiStepPosKey*>(pkKey0)->position;
     else
-        *static_cast<NiPoint3*>(result) = static_cast<const NiStepPosKey*>(endKey)->position;
+        *static_cast<NiPoint3*>(pvResult) = static_cast<const NiStepPosKey*>(pkKey1)->position;
 }
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")

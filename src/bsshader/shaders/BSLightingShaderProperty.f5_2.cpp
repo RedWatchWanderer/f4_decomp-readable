@@ -475,17 +475,17 @@ BSShaderProperty::RenderPassArray* BSLightingShaderProperty::GetRenderPasses(
                         distance = 1.0f;
                     else if (distance < 0.0f)
                         distance = 0.0f;
-                    float decalFade = 1.0f;
-                    if (!ProcessFadingLODFeature(distance, BSLightingShaderProperty_fDecalLODFadeStart, BSLightingShaderProperty_fDecalLODFadeEnd, decalFade))
+                    float fdecalFade = 1.0f;
+                    if (!ProcessFadingLODFeature(distance, BSLightingShaderProperty_fDecalLODFadeStart, BSLightingShaderProperty_fDecalLODFadeEnd, fdecalFade))
                         fade = 0.0f;
                     else
-                        fade *= decalFade;
+                        fade *= fdecalFade;
                 } else {
-                    float decalFade;
-                    if (!ProcessFadingLODFeature(current, previous, BSLightingShaderProperty_fDecalLODFadeStart, BSLightingShaderProperty_fDecalLODFadeEnd, decalFade, iLastRenderPassState))
+                    float fdecalFade;
+                    if (!ProcessFadingLODFeature(current, previous, BSLightingShaderProperty_fDecalLODFadeStart, BSLightingShaderProperty_fDecalLODFadeEnd, fdecalFade, iLastRenderPassState))
                         fade = 0.0f;
                     else
-                        fade *= decalFade;
+                        fade *= fdecalFade;
                 }
                 if (fade == 0.0f) {
                     passes->Clear();

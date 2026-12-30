@@ -405,33 +405,33 @@ struct NiPSysBoundUpdateModifier {
   void UpdateMeshBounds(float, const NiMeshPSysData &data);
 };
 void NiPSysBoundUpdateModifier::UpdateMeshBounds(float,
-                                              const NiMeshPSysData &data) {
-  unsigned short active = data.active;
-  NiNode *node = data.m_spParticleMeshes;
+                                              const NiMeshPSysData &pkMeshData) {
+  unsigned short active = pkMeshData.active;
+  NiNode *node = pkMeshData.m_spParticleMeshes;
   if (updateSkip == -1)
-    SetUpdateSkip(static_cast<short>(data.capacity / 20 + 1));
+    SetUpdateSkip(static_cast<short>(pkMeshData.capacity / 20 + 1));
   int requested = active / 20 + 1;
   int capped = updateSkip < requested ? updateSkip : requested;
   int stride = capped > 1 ? capped : 1;
-  NiBound bound = node->m_kChildren_m_pBase[0]->worldBound;
+  NiBound kTotal = node->m_kChildren_m_pBase[0]->worldBound;
   for (unsigned short index = updateIndex; index < active;
        index += static_cast<unsigned short>(stride)) {
-    bound.Merge(node->m_kChildren_m_pBase[index]->worldBound);
+    kTotal.Merge(node->m_kChildren_m_pBase[index]->worldBound);
   }
-  bounds[updateIndex].center = bound.center;
-  bounds[updateIndex].radius = bound.radius;
+  bounds[updateIndex].center = kTotal.center;
+  bounds[updateIndex].radius = kTotal.radius;
   for (int index = stride; index < updateSkip; ++index) {
     bounds[index].center = NiPoint3_ZERO;
     bounds[index].radius = 0;
   }
   for (int index = 1; index < stride; ++index) {
     if (bounds[index].radius != 0.0f)
-      bound.Merge(bounds[index]);
+      kTotal.Merge(bounds[index]);
   }
-  float radius = bound.radius;
+  float radius = kTotal.radius;
   if (radius == 0.0f)
-    radius = data.radii[0] * data.m_pfSizes[0];
-  node->worldBound.center = bound.center;
+    radius = pkMeshData.radii[0] * pkMeshData.m_pfSizes[0];
+  node->worldBound.center = kTotal.center;
   node->worldBound.radius = radius;
   if (++updateIndex >= stride)
     updateIndex = 0;
@@ -682,14 +682,14 @@ void NiPSysBoundUpdateModifier::UpdateStripBounds(float, BSStripPSysData *pkStri
             m_pkSkipBounds[clearIndex].SetCenter(NiPoint3_ZERO);
             m_pkSkipBounds[clearIndex].SetRadius(0.0f);
         }
-        NiBound total;
-        total.SetCenter(m_pkSkipBounds[m_usUpdateCount].m_kCenter);
-        total.SetRadius(m_pkSkipBounds[m_usUpdateCount].m_fRadius);
+        NiBound kTotal;
+        kTotal.SetCenter(m_pkSkipBounds[m_usUpdateCount].m_kCenter);
+        kTotal.SetRadius(m_pkSkipBounds[m_usUpdateCount].m_fRadius);
         for (unsigned int mergeIndex = 1; mergeIndex < step; ++mergeIndex)
             if (m_pkSkipBounds[mergeIndex].m_fRadius != 0.0f)
-                total.Merge(&m_pkSkipBounds[mergeIndex]);
-        pkStripData->m_kBound.SetCenter(total.m_kCenter);
-        pkStripData->m_kBound.SetRadius(total.m_fRadius);
+                kTotal.Merge(&m_pkSkipBounds[mergeIndex]);
+        pkStripData->m_kBound.SetCenter(kTotal.m_kCenter);
+        pkStripData->m_kBound.SetRadius(kTotal.m_fRadius);
         if (pkStripData->m_kBound.m_fRadius == 0.0f)
             pkStripData->m_kBound.m_fRadius = 1.0f;
     }

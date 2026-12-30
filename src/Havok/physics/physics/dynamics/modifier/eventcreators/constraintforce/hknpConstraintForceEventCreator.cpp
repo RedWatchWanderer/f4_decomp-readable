@@ -32,13 +32,13 @@ class hknpWorld;
 class hknpDeactivationThreadData;
 class hknpSolverStepInfo;
 
-void hknpConstraintForceEventCreator_postConstraintExport(void* unused, hknpSimulationThreadContext* context, uint32_t* valuePtr)
+void hknpConstraintForceEventCreator_postConstraintExport(void* unused, hknpSimulationThreadContext* tl, uint32_t* input)
 {
-    hkBlockStreamCommandWriter* target = context->m_commandWriter;
-    Object command;
-    command.unk02 = 0x0300;
-    command.unk04 = 0x0015;
-    command.type = 0x10;
-    command.value = *valuePtr;
-    target->exec(&command);
+    hkBlockStreamCommandWriter* target = tl->m_commandWriter;
+    Object event;
+    event.unk02 = 0x0300;
+    event.unk04 = 0x0015;
+    event.type = 0x10;
+    event.value = *input;
+    target->exec(&event);
 }

@@ -77,17 +77,17 @@ public:
 };
 
 // src: PC_PDB_2019 0x1424d64d0
-float BSPathingSpline::FindCurvatureOnSpline(float parameter) const
+float BSPathingSpline::FindCurvatureOnSpline(float afParameter) const
 {
-    NiPoint3 v1;
-    NiPoint3 v2;
-    FindTangentAndAccelerationOnSpline(parameter, v1, v2);
-    float second = v1.y * v2.x;
-    float first = v2.y * v1.x;
+    NiPoint3 tangent;
+    NiPoint3 acceleration;
+    FindTangentAndAccelerationOnSpline(afParameter, tangent, acceleration);
+    float second = tangent.y * acceleration.x;
+    float first = acceleration.y * tangent.x;
     float det = first - second;
     if (fabsf(det) > real_3dcccccd)
     {
-        float s = v1.Length();
+        float s = tangent.Length();
         float t = s * s * s / det;
         return real_3f800000 / fabsf(t);
     }

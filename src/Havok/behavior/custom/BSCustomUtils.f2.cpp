@@ -88,13 +88,13 @@ extern "C" float real_40c90fdb;
 extern "C" float real_40490fdb;
 extern "C" float real_c0c90fdb;
 struct hkVector4f { float x, y, z; };
-float BSCustomUtils_ComputePitchOffsetBetweenVectors(const hkVector4f& self, const hkVector4f* from)
+float BSCustomUtils_ComputePitchOffsetBetweenVectors(const hkVector4f& self, const hkVector4f* arVectorTo)
 {
-    float len2 = from->x * from->x + from->y * from->y;
+    float len2 = arVectorTo->x * arVectorTo->x + arVectorTo->y * arVectorTo->y;
     __m128 sv = _mm_load_ss(&len2);
     sv = _mm_sqrt_ss(sv);
     float len = _mm_cvtss_f32(sv);
-    float a = atan2f(from->z, len);
+    float a = atan2f(arVectorTo->z, len);
     float b = atan2f(self.z, len);
     float d = a - b;
     if (d < real_c0490fdb) d = real_40c90fdb + d;

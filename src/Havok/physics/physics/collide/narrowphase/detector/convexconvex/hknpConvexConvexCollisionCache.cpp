@@ -501,7 +501,7 @@ struct hknpContactPointSolverProperties {
 };
 
 // src: PC_PDB_2019 0x1418eb820
-void hknpContactPointSolverProperties::relocate(int offset, int numContactPoints)
+void hknpContactPointSolverProperties::relocate(int shiftInBytes, int numContactPoints)
 {
     const int pointsPerQuad = 4;
     const int paddedPointCount = (numContactPoints + pointsPerQuad - 1) & ~(pointsPerQuad - 1);
@@ -509,7 +509,7 @@ void hknpContactPointSolverProperties::relocate(int offset, int numContactPoints
     const int propertyBytes = propertiesPerPoint * static_cast<int>(sizeof(hkReal)) * paddedPointCount;
     const int numQuads = propertyBytes >> 4;
     const SolverPropertyQuad* source = reinterpret_cast<const SolverPropertyQuad*>(this);
-    SolverPropertyQuad* destination = reinterpret_cast<SolverPropertyQuad*>(hkAddByteOffset(this, offset));
+    SolverPropertyQuad* destination = reinterpret_cast<SolverPropertyQuad*>(hkAddByteOffset(this, shiftInBytes));
 
     // The new property storage can overlap the old storage at a higher address.
     for (int i = numQuads - 1; i >= 0; --i)
@@ -671,10 +671,10 @@ struct __declspec(align(16)) Entry {
     uint64_t unk08;
 };
 
-void hkString_memCpy16Backwards(Entry* dest, Entry* src, int count)
+void hkString_memCpy16Backwards(Entry* dst, Entry* src, int numQuads)
 {
-    for (int index = count - 1; index >= 0; --index)
-        dest[index] = src[index];
+    for (int index = numQuads - 1; index >= 0; --index)
+        dst[index] = src[index];
 }
 }   // namespace ns_hkString_memCpy16Backwards
 

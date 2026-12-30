@@ -30,9 +30,9 @@ public:
 };
 
 // Scores actor against its own lookup result into score.
-void ActorLeftWeaponSpeedChannel_Actor_float_operator_call(void* unused1, void* unused2, void* unused3, ScoredActor* actor, float* score) {
-    LookupResult result = actor->Actor_GetCurrentWeapon(1);
-    *score = actor->CombatFormulas_CalcWeaponAnimationSpeed(result, 1);
+void ActorLeftWeaponSpeedChannel_Actor_float_operator_call(void* unused1, void* unused2, void* unused3, ScoredActor* arActorC, float* arfVal) {
+    LookupResult result = arActorC->Actor_GetCurrentWeapon(1);
+    *arfVal = arActorC->CombatFormulas_CalcWeaponAnimationSpeed(result, 1);
 }
 
 // @f4 0x140f64360

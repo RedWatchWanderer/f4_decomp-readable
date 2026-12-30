@@ -136,24 +136,24 @@ private:
 };
 
 // src: PC_PDB_2019 0x141f7b900
-void hclBendStiffnessConstraintSetMx::apply(hclSimClothInstance* simCloth, const hclClothInstance*, int,
-                                           float stiffness, bool) const
+void hclBendStiffnessConstraintSetMx::apply(hclSimClothInstance* simClothInstance, const hclClothInstance*, int,
+                                           float constraintStiffness, bool) const
 {
-    if (!(stiffness > 0.0f)) {
+    if (!(constraintStiffness > 0.0f)) {
         return;
     }
 
-    hkVector4f* positions = simCloth->getPositions();
+    hkVector4f* positions = simClothInstance->getPositions();
     hkMonitorStream& monitor = hkMonitorStream::getInstance();
     monitor.addTimerCommand("TtBend Stiffness MX");
 
     typedef hclMxBatchReaderCpu<Batch> BatchReader;
     if (!m_useRestPoseConfig) {
-        _solveBatches<BatchReader>(positions, hkSimdFloat32(stiffness));
-        _solveSingles(positions, hkSimdFloat32(stiffness));
+        _solveBatches<BatchReader>(positions, hkSimdFloat32(constraintStiffness));
+        _solveSingles(positions, hkSimdFloat32(constraintStiffness));
     } else {
-        _solveBatchesRestPoseConfig<BatchReader>(positions, hkSimdFloat32(stiffness));
-        _solveSinglesRestPoseConfig(positions, hkSimdFloat32(stiffness));
+        _solveBatchesRestPoseConfig<BatchReader>(positions, hkSimdFloat32(constraintStiffness));
+        _solveSinglesRestPoseConfig(positions, hkSimdFloat32(constraintStiffness));
     }
 
     monitor.addTimerCommand("Et");

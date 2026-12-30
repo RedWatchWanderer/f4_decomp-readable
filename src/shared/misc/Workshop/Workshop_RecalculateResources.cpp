@@ -174,8 +174,8 @@ void RecalculateResources(TESObjectREFR& arWorkshop)
     ActorValueInfo* pInfo2 = CastInfo(Workshop_WorkshopMissingSafetyAVObject_pForm, 0x62);
     ActorValueInfo* pInfo3 = CastInfo(WorkshopPopulation_DO_pForm, 0x62);
     ActorValueInfo* pInfo4 = CastInfo(WorkshopPopulationNoBed_DO_pForm, 0x62);
-    ActorValueInfo* pFoodKeyword = CastInfo(BSTSingletonImplicit_BGSDefaultObjectManager_QInstance()->pKeyword, 4);
-    ActorValueInfo* pWaterKeyword = CastInfo(Workshop_ObjectTypeWaterKeyword_DO_pForm, 4);
+    ActorValueInfo* pfoodKeyword = CastInfo(BSTSingletonImplicit_BGSDefaultObjectManager_QInstance()->pKeyword, 4);
+    ActorValueInfo* pwaterKeyword = CastInfo(Workshop_ObjectTypeWaterKeyword_DO_pForm, 4);
 
     uint32_t storedFood = 0;
     uint32_t storedWater = 0;
@@ -189,7 +189,7 @@ void RecalculateResources(TESObjectREFR& arWorkshop)
         TESObjectREFR* pItem = (**pit2).m_pObject;
         if (pItem) pItem->IncRefCount();
         BGSInventoryList* pList = pItem->pInventoryList;
-        InventoryLambda args = { pFoodKeyword, storedFood, pWaterKeyword, storedWater };
+        InventoryLambda args = { pfoodKeyword, storedFood, pwaterKeyword, storedWater };
         if (pList) {
             ReadLocker lock(&pList->kLock);
             BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_b936e10c(pList->arInventoryItems, &args);

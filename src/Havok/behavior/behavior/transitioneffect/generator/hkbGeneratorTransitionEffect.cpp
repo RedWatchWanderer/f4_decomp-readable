@@ -510,9 +510,9 @@ struct hkbCharacterSetup
 
 void hkbGeneratorTransitionEffectUtils_generateInternal(void*, void*);
 
-void hkbGeneratorTransitionEffect_generate(void* apArg1, hkbContext* apArg2)
+void hkbGeneratorTransitionEffect_generate(void* apArg1, hkbContext* context)
 {
-    hkbGeneratorTransitionEffectUtils_generateInternal(apArg1, apArg2->m_character->m_setup->m_animationSkeleton);
+    hkbGeneratorTransitionEffectUtils_generateInternal(apArg1, context->m_character->m_setup->m_animationSkeleton);
 }
 }   // namespace ns_hkbGeneratorTransitionEffect_generate
 
@@ -746,10 +746,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkbGeneratorTransitionEffect_operator_new(unsigned long long value)
+void hkbGeneratorTransitionEffect_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkbGeneratorTransitionEffect_operator_new
 
@@ -835,13 +835,13 @@ struct Object2
 
 Object2* hkbBehaviorGraph_getNodeClone(void*, hkbGenerator*);
 
-void* hkbBehaviorGraph_getSyncInfoIsCloneIffIsTransitionEffect(void* apArg1, hkbGenerator* apArg2)
+void* hkbBehaviorGraph_getSyncInfoIsCloneIffIsTransitionEffect(void* apArg1, hkbGenerator* gen)
 {
-    if (((unsigned char)(apArg2->m_type - 0x30)) <= 0xf)
+    if (((unsigned char)(gen->m_type - 0x30)) <= 0xf)
     {
-        return apArg2->m_syncInfo;
+        return gen->m_syncInfo;
     }
-    return (hkbBehaviorGraph_getNodeClone(apArg1, apArg2))->m78;
+    return (hkbBehaviorGraph_getNodeClone(apArg1, gen))->m78;
 }
 }   // namespace ns_hkbBehaviorGraph_getSyncInfoIsCloneIffIsTransitionEffect
 

@@ -83,11 +83,11 @@ struct StringDataPtr
 };
 
 
-NamespaceInfo* Scaleform_GFx_AS3_Abc_NamespaceInfo_ctor_NamespaceKind(NamespaceInfo* apArg1, int apArg2, StringDataPtr* apArg3)
+NamespaceInfo* Scaleform_GFx_AS3_Abc_NamespaceInfo_ctor_NamespaceKind(NamespaceInfo* apArg1, int k, StringDataPtr* uri)
 {
-    apArg1->m0 = apArg2;
-    apArg1->m8 = apArg3->m0;
-    apArg1->m10 = apArg3->m8;
+    apArg1->m0 = k;
+    apArg1->m8 = uri->m0;
+    apArg1->m10 = uri->m8;
     return apArg1;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Abc_NamespaceInfo_ctor_NamespaceKind
@@ -136,8 +136,8 @@ private:
 
 unsigned __int64 Scaleform::GFx::AS3::Abc::NamespaceSetInfo::GetSize() const
 {
-    const unsigned char* p = m_pData;
-    return static_cast<unsigned int>(Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char(p));
+    const unsigned char* ptr = m_pData;
+    return static_cast<unsigned int>(Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char(ptr));
 }
 }   // namespace ns_Scaleform_GFx_AS3_Abc_NamespaceSetInfo_GetSize
 

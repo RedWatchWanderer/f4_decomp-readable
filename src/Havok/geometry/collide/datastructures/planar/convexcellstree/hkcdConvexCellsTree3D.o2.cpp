@@ -91,24 +91,24 @@ private:
 };
 
 // src: PC_PDB_2019 0x141fdc600
-void hkcdConvexCellsTree3D::createSplittingPolygon(PlaneId planeId, PlaneId* boundaryPlaneIdsOut) const
+void hkcdConvexCellsTree3D::createSplittingPolygon(PlaneId splitPlaneId, PlaneId* boundsOut) const
 {
     Plane plane;
-    m_mesh->getPlane(planeId, plane);
+    m_mesh->getPlane(splitPlaneId, plane);
 
     hkInt64Vector4 normal;
     plane.getExactNormal(normal);
     const hkVector4fComparison negative = normal.lessZero();
-    hkInt64Vector4 absNormal;
-    absNormal.setFlipSign(normal, negative);
-    const int axis = absNormal.getIndexOfMaxComponent<3>();
+    hkInt64Vector4 absN;
+    absN.setFlipSign(normal, negative);
+    const int axis = absN.getIndexOfMaxComponent<3>();
     const int face = (2 * axis) | ((negative.getMask() >> axis) & 1);
     const hkcdPlanarGeometryPolygonCollection::PolygonId polygonId = m_boundaryPolygons[face];
 
     const hkcdPlanarGeometryPolygonCollection& polygons = m_mesh->getPolygons();
     const hkUint32* polygon = polygons.getPolygonWords(polygonId);
     for (int i = 0; i < 4; ++i) {
-        boundaryPlaneIdsOut[i] = hkcdPlanarGeometryPolygonCollection::getBoundaryPlaneId(polygon, i);
+        boundsOut[i] = hkcdPlanarGeometryPolygonCollection::getBoundaryPlaneId(polygon, i);
     }
 }
 #pragma pop_macro("HK_MASKTOCMP_F")

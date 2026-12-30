@@ -74,17 +74,17 @@ hkaSkeleton* createSkeletonFromPhysicsSystem(const hknpPhysicsSystemData* system
         hkUint16 parent = i == 0 ? hkUint16(-1) : hkUint16(system->m_constraintCinfos[i-1].m_bodyB);
         skeleton->m_parentIndices.expandOne() = parent;
         const hknpBodyCinfo& body = system->m_bodyCinfos[i];
-        hkQsTransformf bodyTransform(hkQsTransformf::IDENTITY);
-        bodyTransform.m_rotation = body.m_orientation;
-        bodyTransform.m_translation = body.m_position;
+        hkQsTransformf worldToBone(hkQsTransformf::IDENTITY);
+        worldToBone.m_rotation = body.m_orientation;
+        worldToBone.m_translation = body.m_position;
         if (i == 0) {
-            skeleton->m_referencePose.expandOne() = bodyTransform;
+            skeleton->m_referencePose.expandOne() = worldToBone;
         } else {
             const hknpBodyCinfo& parentBody = system->m_bodyCinfos[parent];
-            hkQsTransformf parentTransform(hkQsTransformf::IDENTITY);
-            parentTransform.m_rotation = parentBody.m_orientation;
-            parentTransform.m_translation = parentBody.m_position;
-            skeleton->m_referencePose.expandOne().setMulInverseMul(parentTransform, bodyTransform);
+            hkQsTransformf worldToParent(hkQsTransformf::IDENTITY);
+            worldToParent.m_rotation = parentBody.m_orientation;
+            worldToParent.m_translation = parentBody.m_position;
+            skeleton->m_referencePose.expandOne().setMulInverseMul(worldToParent, worldToBone);
         }
         hkaBone& bone = skeleton->m_bones.expandOne();
         bone.m_lockTranslation = (i != 0);

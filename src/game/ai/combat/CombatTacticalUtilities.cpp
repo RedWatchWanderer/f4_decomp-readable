@@ -26,9 +26,9 @@ void BSResource_Streamer_RescheduleEntry_NiNode(void* table, RegistryItem* item,
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool CombatTacticalUtilities_lambda_3917b636_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool CombatTacticalUtilities_lambda_3917b636_operator_call(const RegistryKey* key, RegistryItem* const& aHandle)
 {
-    RegistryItem* entry = item;
+    RegistryItem* entry = aHandle;
     if (entry) {
         BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB->table, entry, key->id);
     }
@@ -210,11 +210,11 @@ void CombatBlackboard_Remove_CombatSuppressiveFireBehavior(Blackboard* bb, const
 
 void CombatSuppressiveFireBehavior::ClearSuppressor() {
     if (hSuppressor) {
-        Pair pr;
+        Pair spsuppressor;
         uint32_t h = hSuppressor;
-        pr.sp.m_pObject = 0;
-        BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(h, pr.sp);
-        Actor* actor = pr.sp.m_pObject;
+        spsuppressor.sp.m_pObject = 0;
+        BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(h, spsuppressor.sp);
+        Actor* actor = spsuppressor.sp.m_pObject;
         if (actor) {
             if (actor->controller) {
                 CombatBlackboard_Remove_CombatSuppressiveFireBehavior(actor->controller->pCombatBlackboard, CombatSuppressiveFireBehaviorKey);

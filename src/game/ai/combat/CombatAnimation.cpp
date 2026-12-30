@@ -37,10 +37,10 @@ namespace ns_CombatAnimation_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatAnimation_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
+bool CombatAnimation_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_CombatAnimation_lambda_3917b636_operator_call
@@ -58,10 +58,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool CombatAnimation_lambda_4b841932_operator_call(void* context, Entry** item)
+bool CombatAnimation_lambda_4b841932_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -356,7 +356,7 @@ struct Localm18
 unsigned char Actor_SetupTweenerForNextIdleTargetLocAndOrient(TESObjectREFR*, unsigned __int64, unsigned __int64, void*);
 void Actor_ClearTweenerData(TESObjectREFR*);
 
-unsigned char CombatAnimation::ExecuteTween(unsigned __int64 auiArg1)
+unsigned char CombatAnimation::ExecuteTween(unsigned __int64 arLocation)
 {
 	Localm18 kLocalm18;
 	float r0 = ActionData_spRef->V199();
@@ -364,7 +364,7 @@ unsigned char CombatAnimation::ExecuteTween(unsigned __int64 auiArg1)
 	TESObjectREFR* v1 = ActionData_spRef;
 	kLocalm18.f8 = r0;
 	kLocalm18.u0 = 0;
-	unsigned char setupTweenerForNextIdleTargetLocAndOrient = Actor_SetupTweenerForNextIdleTargetLocAndOrient(v1, u482, auiArg1, &kLocalm18);
+	unsigned char setupTweenerForNextIdleTargetLocAndOrient = Actor_SetupTweenerForNextIdleTargetLocAndOrient(v1, u482, arLocation, &kLocalm18);
 	if ((unsigned char)setupTweenerForNextIdleTargetLocAndOrient)
 	{
 	unsigned char r2 = V5();
@@ -415,10 +415,10 @@ struct CombatAnimation
 bool AnimationSystemUtils_GetEventTimeFromClipData(void* table, void* key, void* value, int flags);
 
 // Adds the entry to the table at 0x60 when the source is ready for it.
-bool CombatAnimation::CombatAnimation_GetEventData(void* key, void* value)
+bool CombatAnimation::CombatAnimation_GetEventData(void* arEvent, void* arfTime)
 {
     if (CombatAnimation_LoadClipData())
-        return AnimationSystemUtils_GetEventTimeFromClipData(table, key, value, 0);
+        return AnimationSystemUtils_GetEventTimeFromClipData(table, arEvent, arfTime, 0);
     return false;
 }
 }   // namespace ns_CombatAnimation_GetEventData
@@ -526,14 +526,14 @@ bool CombatAnimation_LoadClipData(CombatAnimation* self);
 bool AnimationSystemUtils_GetAnimationTranslation(Sub* sub, Vector3* v);
 float TESObjectREFR_GetScale(Owner* owner);
 
-bool CombatAnimation::GetTranslation(Vector3* v)
+bool CombatAnimation::GetTranslation(Vector3* arTranslation)
 {
-    if (CombatAnimation_LoadClipData(this) && AnimationSystemUtils_GetAnimationTranslation(&ClipData, v))
+    if (CombatAnimation_LoadClipData(this) && AnimationSystemUtils_GetAnimationTranslation(&ClipData, arTranslation))
     {
         float scale = TESObjectREFR_GetScale(ActionData_spRef);
-        v->x *= scale;
-        v->y *= scale;
-        v->z *= scale;
+        arTranslation->x *= scale;
+        arTranslation->y *= scale;
+        arTranslation->z *= scale;
         return true;
     }
     return false;
@@ -818,9 +818,9 @@ struct SearchBounds
 
 bool CombatAnimation_FindAnimation_lambda_a537aee3(SearchState* search, const SearchBounds& bounds);
 
-bool CombatAnimation_FindAnimation_float(SearchState* search, float centerX, float centerY, float centerZ, float radius)
+bool CombatAnimation_FindAnimation_float(SearchState* search, float afMinDistance, float afMaxDistance, float afDirection, float afDirectionThreshold)
 {
-    const SearchBounds bounds = { &centerX, &centerY, &centerZ, &radius };
+    const SearchBounds bounds = { &afMinDistance, &afMaxDistance, &afDirection, &afDirectionThreshold };
     return CombatAnimation_FindAnimation_lambda_a537aee3(search, bounds);
 }
 }   // namespace ns_CombatAnimation_FindAnimation_float
@@ -1210,9 +1210,9 @@ private:
 extern "C" const NiPoint3 NiPoint3_ZERO;
 
 // src: PC_PDB_2019 0x140ffa940
-bool CombatMovementAnimation::FindAnimation(float minDistance, float maxDistance, float directionAngle, float maxAngleDelta)
+bool CombatMovementAnimation::FindAnimation(float afMinDistance, float afMaxDistance, float afDirection, float afDirectionThreshold)
 {
-    const bool found = SelectAnimation(minDistance, maxDistance, directionAngle, maxAngleDelta);
+    const bool found = SelectAnimation(afMinDistance, afMaxDistance, afDirection, afDirectionThreshold);
     destination = found ? actor->position + direction * GetDistance()
                         : NiPoint3(NiPoint3_ZERO.x, NiPoint3_ZERO.y, NiPoint3_ZERO.z);
     return found;
@@ -1240,9 +1240,9 @@ void CombatMovementAnimation::Execute()
 namespace ns_CombatAnimation_lambda_0dd91ace_operator_call {
 extern void CombatAnimation_LoadClipData(void* value);
 
-void CombatAnimation_lambda_0dd91ace_operator_call(void*, void* value)
+void CombatAnimation_lambda_0dd91ace_operator_call(void*, void* arAnim)
 {
-    CombatAnimation_LoadClipData(value);
+    CombatAnimation_LoadClipData(arAnim);
 }
 }   // namespace ns_CombatAnimation_lambda_0dd91ace_operator_call
 
@@ -1305,10 +1305,10 @@ namespace ns_CombatAnimation_lambda_628fd897_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatAnimation_lambda_628fd897_operator_call(unsigned int* apValue, void** appObject)
+bool CombatAnimation_lambda_628fd897_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_CombatAnimation_lambda_628fd897_operator_call
@@ -1330,9 +1330,9 @@ namespace ns_CombatAnimation_lambda_57eace99_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool CombatAnimation_lambda_57eace99_operator_call(void*, void** handle)
+bool CombatAnimation_lambda_57eace99_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_CombatAnimation_lambda_57eace99_operator_call
@@ -1360,10 +1360,10 @@ extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool CombatAnimation_lambda_316b6163_operator_call(void* context, Entry** item)
+bool CombatAnimation_lambda_316b6163_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    Entry* entry = *item;
+    Entry* entry = *aHandle;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
@@ -1381,10 +1381,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool CombatAnimation_lambda_316b6163_helper_func_cdecl(ManagedObject* const& object)
+bool CombatAnimation_lambda_316b6163_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1409,13 +1409,13 @@ struct Owner
     Entry* entries;
 };
 
-void BSTArray_ConstructItems_AnimationSystemUtils(Owner* owner, uint32_t index, uint32_t count, void* context)
+void BSTArray_ConstructItems_AnimationSystemUtils(Owner* owner, uint32_t aiStartIndex, uint32_t aiCount, void* aP0)
 {
-    Entry* entry = &owner->entries[index];
-    for (uint32_t i = 0; i < count; ++i)
+    Entry* entry = &owner->entries[aiStartIndex];
+    for (uint32_t i = 0; i < aiCount; ++i)
     {
         if (entry != 0)
-            AnimationSystemUtils_UtilsClipData_ctor(entry, context);
+            AnimationSystemUtils_UtilsClipData_ctor(entry, aP0);
         ++entry;
     }
 }
@@ -1685,7 +1685,7 @@ struct Array {
     uint8_t m_o18[8];
 };
 
-uint32_t BSTArray_AnimationSystemUtils_UtilsClipData_BSScrapArrayAllocator_Add(Array* a_this, const void* a_src) {
+uint32_t BSTArray_AnimationSystemUtils_UtilsClipData_BSScrapArrayAllocator_Add(Array* a_this, const void* aValue) {
     Functor functor;
     functor.vftable = &BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
     functor.m_allocator = a_this;
@@ -1694,7 +1694,7 @@ uint32_t BSTArray_AnimationSystemUtils_UtilsClipData_BSScrapArrayAllocator_Add(A
     if (idx != 0xFFFFFFFF) {
         uint8_t* elem = a_this->m_o08 + (static_cast<uint64_t>(idx) << 5);
         if (elem) {
-            AnimationSystemUtils_UtilsClipData_ctor(elem, a_src);
+            AnimationSystemUtils_UtilsClipData_ctor(elem, aValue);
         }
     }
     return idx;

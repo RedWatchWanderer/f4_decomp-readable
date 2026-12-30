@@ -106,8 +106,8 @@ extern void* BaseExtraList_GetExtraData(void* sub, uint8_t key);
 extern void* ExtraInitActions_Find(void* entry, uint32_t idx);
 
 // src: PC_PDB_2019 0x140057120
-bool LocalFn(Obj0057120* self) {
-    Inner100* inner = self->inner100;
+bool LocalFn(Obj0057120* arReference) {
+    Inner100* inner = arReference->inner100;
     void* s = nullptr;
     void* e;
     {
@@ -159,8 +159,8 @@ extern void* BaseExtraList_GetExtraData(void* sub, uint8_t key);
 extern Sub30* ExtraInitActions_Find(void* entry, uint32_t idx);
 
 // src: PC_PDB_2019 0x140057380
-bool LocalFn(Obj0057380* self) {
-    Inner100* inner = self->inner100;
+bool LocalFn(Obj0057380* arReference) {
+    Inner100* inner = arReference->inner100;
     void* e;
     {
         ScopedReadLock guard(&inner->lock20);
@@ -693,13 +693,13 @@ uint32_t ConveyorBelt::BGSConveyorBelt_ConveyorBelt_OnInit(Actor* actor) {
     uint32_t result = 1;
     Process* process = actor->GetProcess();
     if (process) {
-        BSFlattenedBoneRef handle;
-        handle.iBone = -1;
-        if (BSFlattenedBoneTree_GetBoneByName(process, key, &handle)) {
+        BSFlattenedBoneRef refData;
+        refData.iBone = -1;
+        if (BSFlattenedBoneTree_GetBoneByName(process, key, &refData)) {
             QueryContext context;
             context.query = this;
             context.result = &result;
-            BSVisit_TraverseScenegraphNPCollision_lambda_fc2cdbda(handle.item.get(), &context);
+            BSVisit_TraverseScenegraphNPCollision_lambda_fc2cdbda(refData.item.get(), &context);
             if (result == 1) {
                 result = 2;
             }

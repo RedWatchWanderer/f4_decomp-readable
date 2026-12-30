@@ -77,25 +77,25 @@ private:
 };
 
 // src: PC_PDB_2019 0x14128ba20
-void Inventory3DManager::HandleEvent(const MouseMoveEvent* event)
+void Inventory3DManager::HandleEvent(const MouseMoveEvent* apEvent)
 {
-    NiPoint2 look(static_cast<float>(event->mouseX), static_cast<float>(event->mouseY));
-    if (look != NiPoint2_ZERO && previousLook == NiPoint2_ZERO)
+    NiPoint2 input(static_cast<float>(apEvent->mouseX), static_cast<float>(apEvent->mouseY));
+    if (input != NiPoint2_ZERO && previousLook == NiPoint2_ZERO)
         flags |= kLookInputActive;
-    if (previousLook != NiPoint2_ZERO && look == NiPoint2_ZERO)
+    if (previousLook != NiPoint2_ZERO && input == NiPoint2_ZERO)
         flags &= ~kLookInputActive;
-    previousLook = look;
+    previousLook = input;
 
     if (mouseRotationEnabled) {
-        look.x = -look.x;
+        input.x = -input.x;
         const float scale = appTimer_fRealTimeDelta * fInventory3DItemRotMouseSpeed_uValue_str;
-        look.x *= scale;
-        look.y *= scale;
-        BSTSingletonSDMBase_pinstanceS_PlayerControls->ProcessLookInput(look, nullptr);
+        input.x *= scale;
+        input.y *= scale;
+        BSTSingletonSDMBase_pinstanceS_PlayerControls->ProcessLookInput(input, nullptr);
         if (bInvertYValues_G_uValue_str)
-            look.y *= real_bf800000;
-        RotateModel(look);
-        event->MarkHandled();
+            input.y *= real_bf800000;
+        RotateModel(input);
+        apEvent->MarkHandled();
     }
 }
 }   // namespace ns_Inventory3DManager_HandleEvent_MouseMoveEvent

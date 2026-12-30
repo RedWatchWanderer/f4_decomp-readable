@@ -98,9 +98,9 @@ BSFaceGenDB::FG::CoordData* BSFaceGenDB_CreateData_BSFaceGenDB_FG_CoordData(BSTS
 	{
 		unsigned char acBuffer[sizeof(BSResourceFaceGenBinaryFile)];
 		void* pAlign;
-	} kStorage;
-	InitializeBSResourceFaceGenBinaryFile(kStorage.acBuffer, &arID);
-	BSResourceFaceGenBinaryFile& kFile = *reinterpret_cast<BSResourceFaceGenBinaryFile*>(kStorage.acBuffer);
+	} facegenFile;
+	InitializeBSResourceFaceGenBinaryFile(facegenFile.acBuffer, &arID);
+	BSResourceFaceGenBinaryFile& kFile = *reinterpret_cast<BSResourceFaceGenBinaryFile*>(facegenFile.acBuffer);
 	if (kFile.openForRead(std::string(apNameText), arspStream))
 	{
 		pData = new BSFaceGenDB::FG::CoordData(kFile);

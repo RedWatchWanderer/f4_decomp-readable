@@ -251,12 +251,12 @@ struct SaveGameClosure {
 bool GameScript::CustomEventHandler::SaveGame(const BSScript::IVMSaveLoadInterface& aSaveLoadInterface, BSStorage& arStorage) const {
     AutoMemContext kContext(kScriptContext);
     BSAutoLock<BSSpinLock> kLocker(CustomEventLock);
-    bool bResult = arStorage.SaveData(CustomEventRelays.size()) == BSStorageDefs::kSuccess;
-    if (bResult) {
-        SaveGameClosure kSaver = { bResult, arStorage, aSaveLoadInterface };
-        CustomEventRelays.ForEach(kSaver);
+    bool bretVal = arStorage.SaveData(CustomEventRelays.size()) == BSStorageDefs::kSuccess;
+    if (bretVal) {
+        SaveGameClosure saveFunctor = { bretVal, arStorage, aSaveLoadInterface };
+        CustomEventRelays.ForEach(saveFunctor);
     }
-    return bResult;
+    return bretVal;
 }
 }   // namespace ns_GameScript_CustomEventHandler_SaveGame
 
@@ -1606,60 +1606,60 @@ public:
     virtual void PostError(const ErrorMessage_BSScript_ICachedErrorMessage_dtor& error, int severity);
 };
 
-bool GameScript_Internal_CustomEventRelay_Load(BSStorage* stream, IVMSaveLoadInterface* context, IVirtualMachine* log, bool* outOk, TypeMapPtr* outMap)
+bool GameScript_Internal_CustomEventRelay_Load(BSStorage* aStorage, IVMSaveLoadInterface* aSaveLoadInterface, IVirtualMachine* arVM, bool* arbDataValid, TypeMapPtr* arpNewRelay)
 {
     uint32_t count = 0;
-    bool ok = ReadValue(stream, count);
-    TypeMap map(count);
+    bool ok = ReadValue(aStorage, count);
+    TypeMap eventsMap(count);
     for (uint32_t i = 0; i < count; ++i) {
         if (!ok)
             break;
-        CachedString_BSFixedString_ctor name;
+        CachedString_BSFixedString_ctor seventName;
         uint32_t typeCount = 0;
-        ok = BSScript_Internal_ReadableStringTable_ReadString(context->GetStrings(), stream, &name) && ReadValue(stream, typeCount);
-        TypeSet set(typeCount);
+        ok = BSScript_Internal_ReadableStringTable_ReadString(aSaveLoadInterface->GetStrings(), aStorage, &seventName) && ReadValue(aStorage, typeCount);
+        TypeSet targetSet(typeCount);
         for (uint32_t j = 0; j < typeCount; ++j) {
             if (!ok)
                 break;
-            uint64_t typeID = 0;
-            ok = ReadValue(stream, typeID);
+            uint64_t uiobjHandle = 0;
+            ok = ReadValue(aStorage, uiobjHandle);
             if (ok) {
-                TypePtr type;
-                if (context->GetTypeInfo(typeID, &type)) {
+                TypePtr ptarget;
+                if (aSaveLoadInterface->GetTypeInfo(uiobjHandle, &ptarget)) {
                     uint32_t hash;
-                    BSCRC32_GenerateCRC_uint64(&hash, type.ptr, 0);
+                    BSCRC32_GenerateCRC_uint64(&hash, ptarget.ptr, 0);
                     for (;;) {
-                        TypeEntry* entries = set.base.entries;
+                        TypeEntry* entries = targetSet.base.entries;
                         if (entries) {
-                            uint32_t mask = set.base.capacity - 1;
+                            uint32_t mask = targetSet.base.capacity - 1;
                             TypeEntry* e = &entries[hash & mask];
                             if (!e->next) {
-                                new (&e->key) TypePtr(type);
-                                e->next = set.base.sentinel;
-                                --set.base.free;
+                                new (&e->key) TypePtr(ptarget);
+                                e->next = targetSet.base.sentinel;
+                                --targetSet.base.free;
                                 break;
                             }
                             TypeEntry* p = e;
                             do {
-                                if (p->key.ptr == type.ptr)
+                                if (p->key.ptr == ptarget.ptr)
                                     goto found;
                                 p = p->next;
-                            } while (p != set.base.sentinel);
+                            } while (p != targetSet.base.sentinel);
                             TypeEntry* slot = 0;
-                            if (set.base.free) {
+                            if (targetSet.base.free) {
                                 do {
-                                    set.base.good = (set.base.good - 1) & mask;
-                                    TypeEntry* c = &entries[set.base.good];
+                                    targetSet.base.good = (targetSet.base.good - 1) & mask;
+                                    TypeEntry* c = &entries[targetSet.base.good];
                                     if (!c->next)
                                         slot = c;
                                 } while (!slot);
-                                --set.base.free;
+                                --targetSet.base.free;
                                 uint32_t homeHash;
                                 BSCRC32_GenerateCRC_uint64(&homeHash, e->key.ptr, 0);
-                                TypeEntry* home = &entries[homeHash & (set.base.capacity - 1)];
+                                TypeEntry* home = &entries[homeHash & (targetSet.base.capacity - 1)];
                                 if (e == home) {
                                     TypeEntry* next = e->next;
-                                    new (&slot->key) TypePtr(type);
+                                    new (&slot->key) TypePtr(ptarget);
                                     slot->next = next;
                                     e->next = slot;
                                 } else {
@@ -1668,43 +1668,43 @@ bool GameScript_Internal_CustomEventRelay_Load(BSStorage* stream, IVMSaveLoadInt
                                         prev = prev->next;
                                     memcpy_s(slot, sizeof(TypeEntry), e, sizeof(TypeEntry));
                                     prev->next = slot;
-                                    new (&e->key) TypePtr(type);
-                                    e->next = set.base.sentinel;
+                                    new (&e->key) TypePtr(ptarget);
+                                    e->next = targetSet.base.sentinel;
                                 }
                                 break;
                             }
                         }
-                        BSTScatterTableBase_Rehash_Object_BSTSetKeyValuePolicy(&set.base);
+                        BSTScatterTableBase_Rehash_Object_BSTSetKeyValuePolicy(&targetSet.base);
                     }
                 found:;
                 } else {
-                    LambdaCapture cap(typeID);
-                    { LambdaErrorMessage msg(cap); log->PostError(*reinterpret_cast<const ErrorMessage_BSScript_ICachedErrorMessage_dtor*>(&msg), 2); }
-                    *outOk = false;
+                    LambdaCapture cap(uiobjHandle);
+                    { LambdaErrorMessage msg(cap); arVM->PostError(*reinterpret_cast<const ErrorMessage_BSScript_ICachedErrorMessage_dtor*>(&msg), 2); }
+                    *arbDataValid = false;
                 }
             }
         }
         if (ok) {
-            if (set.base.capacity != set.base.free) {
+            if (targetSet.base.capacity != targetSet.base.free) {
                 void* memory = HeapAllocate(sizeof(TypeSetHolder));
                 TypeSetHolder* holder = memory ? new (memory) TypeSetHolder : 0;
-                TypeSetPtr value(holder);
-                set.base.Swap(value->set.base);
+                TypeSetPtr pnewTargetList(holder);
+                targetSet.base.Swap(pnewTargetList->set.base);
                 uint32_t hash;
-                BSCRC32_GenerateCRC_uint64(&hash, name.str.data, 0);
+                BSCRC32_GenerateCRC_uint64(&hash, seventName.str.data, 0);
                 bool inserted;
-                while (!BSTScatterTableKernel_SetAt_BGSGameScriptCustomEventHandler(&map.base, map.base.entries, hash, &name, &value, &inserted))
-                    BSTScatterTableBase_Rehash_CustomEventTargets(&map.base);
+                while (!BSTScatterTableKernel_SetAt_BGSGameScriptCustomEventHandler(&eventsMap.base, eventsMap.base.entries, hash, &seventName, &pnewTargetList, &inserted))
+                    BSTScatterTableBase_Rehash_CustomEventTargets(&eventsMap.base);
             }
         } else {
-            log->PostError(BSScript::Internal::CachedErrorMessageImpl<const char*>(str_Failed_to_load_event_target_list_for_eve), 2);
+            arVM->PostError(BSScript::Internal::CachedErrorMessageImpl<const char*>(str_Failed_to_load_event_target_list_for_eve), 2);
         }
     }
-    if (ok && (map.base.capacity - map.base.free) != 0) {
+    if (ok && (eventsMap.base.capacity - eventsMap.base.free) != 0) {
         void* memory = HeapAllocate(sizeof(CustomEventRelay));
         CustomEventRelay* holder = memory ? new (memory) CustomEventRelay : 0;
-        outMap->Assign(holder);
-        map.base.Swap(outMap->ptr->EventsMap.base);
+        arpNewRelay->Assign(holder);
+        eventsMap.base.Swap(arpNewRelay->ptr->EventsMap.base);
     }
     return ok;
 }

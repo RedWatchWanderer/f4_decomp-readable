@@ -10,7 +10,7 @@ struct compCharStar {
 }
 
 // src: PC_PDB_2019 0x140272170
-template<> void std::_Sort_heap(const char** first, const char** last, NVFlex::compCharStar pred) {
-    for (; last - first > 1; --last)
-        std::_Pop_heap(first, last, pred);
+template<> void std::_Sort_heap(const char** _First, const char** _Last, NVFlex::compCharStar _Pred) {
+    for (; _Last - _First > 1; --_Last)
+        std::_Pop_heap(_First, _Last, _Pred);
 }

@@ -110,18 +110,18 @@ bool ScriptCompiler::MessageBoxCompile(unsigned short, const SCRIPT_PARAMETER *a
     apScriptLine->offset = 0;
     *reinterpret_cast<unsigned short *>(&apScriptLine->output[apScriptLine->outputSize]) = 1;
     apScriptLine->outputSize += 2;
-    ScriptToken message;
+    ScriptToken messageText;
     BGSMessage *form = 0;
     int size = 0;
     if (abStringOnly) {
-        size = ScriptCompiler_GetNextWord(apCompileData, &message, apScriptLine->line, apScriptLine->offset, false, false);
+        size = ScriptCompiler_GetNextWord(apCompileData, &messageText, apScriptLine->line, apScriptLine->offset, false, false);
         if (!size) {
             ScriptCompiler_ScriptError(apCompileData, "No message text.");
             return false;
         }
         *reinterpret_cast<unsigned short *>(&apScriptLine->output[apScriptLine->outputSize]) = static_cast<unsigned short>(size);
         apScriptLine->outputSize += 2;
-        memcpy(&apScriptLine->output[apScriptLine->outputSize], &message, size);
+        memcpy(&apScriptLine->output[apScriptLine->outputSize], &messageText, size);
         apScriptLine->outputSize += size;
     } else {
         ScriptToken word;
@@ -151,13 +151,13 @@ bool ScriptCompiler::MessageBoxCompile(unsigned short, const SCRIPT_PARAMETER *a
         apScriptLine->outputSize += 2;
     }
 
-    BSString description;
+    BSString messtext;
     const char *text;
     if (abStringOnly) {
-        text = message.text;
+        text = messageText.text;
     } else if (form) {
-        form->description.GetDescription(description, 0);
-        text = description.text ? description.text : "";
+        form->description.GetDescription(messtext, 0);
+        text = messtext.text ? messtext.text : "";
     } else {
         text = 0;
     }
@@ -214,10 +214,10 @@ bool ScriptCompiler::MessageBoxCompile(unsigned short, const SCRIPT_PARAMETER *a
     }
     if (!abStringOnly) {
         if (abIsMessageBox) {
-            ScriptToken words[10];
+            ScriptToken buttonWords[10];
             int buttons = 0;
             do {
-                size = ScriptCompiler_GetNextWord(apCompileData, &words[buttons], apScriptLine->line, apScriptLine->offset, false, false);
+                size = ScriptCompiler_GetNextWord(apCompileData, &buttonWords[buttons], apScriptLine->line, apScriptLine->offset, false, false);
                 if (size > 0)
                     buttons++;
             } while (size > 0 && buttons < 10);
@@ -226,10 +226,10 @@ bool ScriptCompiler::MessageBoxCompile(unsigned short, const SCRIPT_PARAMETER *a
             for (int j = 0; j < buttons; j++) {
                 *reinterpret_cast<unsigned short *>(&apScriptLine->output[apScriptLine->outputSize]) = 1;
                 apScriptLine->outputSize += 2;
-                size = static_cast<int>(strlen(words[j].text));
+                size = static_cast<int>(strlen(buttonWords[j].text));
                 *reinterpret_cast<unsigned short *>(&apScriptLine->output[apScriptLine->outputSize]) = static_cast<unsigned short>(size);
                 apScriptLine->outputSize += 2;
-                memcpy(&apScriptLine->output[apScriptLine->outputSize], &words[j], size);
+                memcpy(&apScriptLine->output[apScriptLine->outputSize], &buttonWords[j], size);
                 apScriptLine->outputSize += size;
             }
         } else {

@@ -328,20 +328,20 @@ static __forceinline int intersectFour(hkFourTransposedPointsf &a, hkFourTranspo
 
 // src: PC_PDB_2019 0x1417a0130
 bool RayCastVisitor::visit(const BroadPhaseTree::LeafData &leafData) {
-    hknpShapeQueryInfo targetInfo;
-    hknpQueryFilterData targetFilter;
-    const int count = leafData.m_numAabbs;
+    hknpShapeQueryInfo targetShapeInfo;
+    hknpQueryFilterData targetShapeFilterData;
+    const int numNodesInLeaf = leafData.m_numAabbs;
     // Visit the last packet first, then scan the remaining boxes from the start of the leaf.
-    int index = hkMath::max2(count - 4, 0);
-    for (int done = 0; done < count; done += 4) {
+    int l = hkMath::max2(numNodesInLeaf - 4, 0);
+    for (int k = 0; k < numNodesInLeaf; k += 4) {
         hkFourTransposedPointsf lower, upper;
-        unpackBounds(&leafData.m_aabbs[index], lower, upper);
+        unpackBounds(&leafData.m_aabbs[l], lower, upper);
         int mask = intersectFour(lower, upper, m_rayInTreeSpace, m_hitFraction);
         if (mask) {
-            for (int lane = 0; lane < 4; mask >>= 1, ++lane) {
-                if (!(mask & 1) || lane >= count - done)
+            for (int m = 0; m < 4; mask >>= 1, ++m) {
+                if (!(mask & 1) || m >= numNodesInLeaf - k)
                     continue;
-                const hkAabb16 &box = leafData.m_aabbs[index + lane];
+                const hkAabb16 &box = leafData.m_aabbs[l + m];
                 const hknpBody &body = m_bodies[(unsigned(box.m_key1) << 16) | box.m_key];
                 if (!body.isAddedToWorld())
                     continue;
@@ -349,26 +349,26 @@ bool RayCastVisitor::visit(const BroadPhaseTree::LeafData &leafData) {
                     !m_targetQuery.m_filter->isCollisionEnabled(hknpCollisionQueryType::CAST_RAY,
                                                                 m_targetQuery.m_filterData, body))
                     continue;
-                hkVector4f origin, direction;
-                origin._setTransformedInversePos(body.m_transform, m_rayStartPoint);
-                direction._setRotatedInverseDir(body.m_transform.getRotation(), m_rayDirection);
-                hknpRayCastQuery::setOriginDirection(m_targetQuery.m_ray, origin, direction, m_hitFraction);
-                const hknpShape *shape = body.m_shape;
-                targetInfo.m_body = &body;
-                targetInfo.m_rootShape = shape;
-                targetInfo.m_shapeToWorld = &body.m_transform;
-                targetInfo.m_shapeConvexRadius = shape->m_convexRadius;
-                targetFilter.setFromBody(body);
+                hkVector4f startBodySpace, dirBodySpace;
+                startBodySpace._setTransformedInversePos(body.m_transform, m_rayStartPoint);
+                dirBodySpace._setRotatedInverseDir(body.m_transform.getRotation(), m_rayDirection);
+                hknpRayCastQuery::setOriginDirection(m_targetQuery.m_ray, startBodySpace, dirBodySpace, m_hitFraction);
+                const hknpShape *targetShape = body.m_shape;
+                targetShapeInfo.m_body = &body;
+                targetShapeInfo.m_rootShape = targetShape;
+                targetShapeInfo.m_shapeToWorld = &body.m_transform;
+                targetShapeInfo.m_shapeConvexRadius = targetShape->m_convexRadius;
+                targetShapeFilterData.setFromBody(body);
                 m_queryContext.m_shapeTagCodec->overrideInitialFilterData(hknpCollisionQueryType::CAST_RAY, &body,
-                                                                          shape, &targetFilter);
-                hknpShapeQueryInterface::castRay(&m_queryContext, m_targetQuery, shape, targetFilter, targetInfo,
+                                                                          targetShape, &targetShapeFilterData);
+                hknpShapeQueryInterface::castRay(&m_queryContext, m_targetQuery, targetShape, targetShapeFilterData, targetShapeInfo,
                                                  m_collector);
                 m_hitFraction = m_collector->m_earlyOutThreshold;
                 if (m_stopAtFirstHit && m_collector->hasHit())
                     return false;
             }
         }
-        index = done;
+        l = k;
     }
     return true;
 }

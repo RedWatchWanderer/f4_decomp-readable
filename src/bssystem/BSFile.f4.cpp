@@ -329,7 +329,7 @@ public:
 };
 
 // src: PC_PDB_2019 0x141b55170
-bool BSFile::Open(bool self, bool a2)
+bool BSFile::Open(bool self, bool abTextMode)
 {
     if (systemFile.errorCode == 0 || systemFile.errorCode == 3) {
         return true;
@@ -364,8 +364,8 @@ bool BSFile::Open(bool self, bool a2)
         open = BSSystemFile::kOpenAlways;
         break;
     }
-    BSSystemFile file(fileName, access, open, false, 0, false);
-    systemFile = file;
+    BSSystemFile newfile(fileName, access, open, false, 0, false);
+    systemFile = newfile;
     CheckIsGood();
     return good;
 }

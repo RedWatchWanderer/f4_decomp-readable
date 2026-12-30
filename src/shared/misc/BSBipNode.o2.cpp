@@ -40,15 +40,15 @@ extern "C" uint16_t NiInterpController_INVALID_INDEX;
 
 // Removes the element from the owner's array and walks its children the same
 // way.  src: reasoned name
-extern "C" void BSTransCon_RemoveControlledItems(BSTransCon* self, NiAVObject* element)
+extern "C" void BSTransCon_RemoveControlledItems(BSTransCon* self, NiAVObject* apObject)
 {
-    if (element == NULL)
+    if (apObject == NULL)
         return;
 
     uint16_t m_usNumInterps = self->m_usNumInterps;
     for (uint16_t i = 0; i < m_usNumInterps; ++i)
     {
-        if (self->m_ppkTargets[i] == element)
+        if (self->m_ppkTargets[i] == apObject)
         {
             if (i != NiInterpController_INVALID_INDEX)
                 self->m_ppkTargets[i] = NULL;
@@ -56,7 +56,7 @@ extern "C" void BSTransCon_RemoveControlledItems(BSTransCon* self, NiAVObject* e
         }
     }
 
-    ChildHolder* holder = element->GetChildren();
+    ChildHolder* holder = apObject->GetChildren();
     if (holder != NULL)
     {
         for (uint32_t j = 0; j < holder->count; ++j)
@@ -126,15 +126,15 @@ extern uint16_t NiInterpController_INVALID_INDEX;
 uint16_t BSMultiTargetTreadTransfController_GetInterpolatorTargetIndex(AnimationTargets* targets, NiAVObject* object);
 void BSMultiTargetTreadTransfController_SetInterpolatorTarget(AnimationTargets* targets, uint16_t index, NiAVObject* replacement);
 
-void BSTransCon_RemoveTreadControlledItems(AnimationTargets* targets, NiAVObject* object)
+void BSTransCon_RemoveTreadControlledItems(AnimationTargets* targets, NiAVObject* apObject)
 {
-    if (object)
+    if (apObject)
     {
-        const uint16_t index = BSMultiTargetTreadTransfController_GetInterpolatorTargetIndex(targets, object);
+        const uint16_t index = BSMultiTargetTreadTransfController_GetInterpolatorTargetIndex(targets, apObject);
         if (index != NiInterpController_INVALID_INDEX)
             BSMultiTargetTreadTransfController_SetInterpolatorTarget(targets, index, 0);
 
-        if (NiNode* node = object->IsNode())
+        if (NiNode* node = apObject->IsNode())
         {
             for (uint32_t child = 0; child < node->children.length; ++child)
                 BSTransCon_RemoveTreadControlledItems(targets, node->children.entries[child]);

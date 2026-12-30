@@ -161,30 +161,30 @@ struct Arg1
 extern void* TESRegionObject_vftable[];
 unsigned __int64 TESRegionObjectList_Copy(unsigned __int64, unsigned int);
 
-TESRegionObject* TESRegionObject_ctor(TESRegionObject* apThis, Arg1* apArg1)
+TESRegionObject* TESRegionObject_ctor(TESRegionObject* apThis, Arg1* aObject)
 {
 	apThis->pVtable = TESRegionObject_vftable;
-	apThis->u8 = apArg1->u8;
-	apThis->u10 = apArg1->u10;
-	apThis->u14 = (unsigned char)apArg1->u14;
-	apThis->u15 = (unsigned char)apArg1->u15;
-	apThis->u16 = (unsigned char)apArg1->u16;
-	apThis->u18 = (unsigned short)apArg1->u18;
-	apThis->u1a = (unsigned short)apArg1->u1a;
-	apThis->u1c = apArg1->u1c;
-	apThis->u20 = apArg1->u20;
-	apThis->u24 = apArg1->u24;
-	apThis->u28 = apArg1->u28;
-	apThis->u2c = apArg1->u2c;
-	apThis->u17 = (unsigned char)apArg1->u17;
-	apThis->u38 = apArg1->u38;
-	apThis->u30 = (unsigned short)apArg1->u30;
-	apThis->u32 = (unsigned short)apArg1->u32;
-	apThis->u34 = (unsigned short)apArg1->u34;
-	unsigned short u342 = apArg1->u34;
-	unsigned __int64 copy = TESRegionObjectList_Copy(apArg1->u40, 0);
+	apThis->u8 = aObject->u8;
+	apThis->u10 = aObject->u10;
+	apThis->u14 = (unsigned char)aObject->u14;
+	apThis->u15 = (unsigned char)aObject->u15;
+	apThis->u16 = (unsigned char)aObject->u16;
+	apThis->u18 = (unsigned short)aObject->u18;
+	apThis->u1a = (unsigned short)aObject->u1a;
+	apThis->u1c = aObject->u1c;
+	apThis->u20 = aObject->u20;
+	apThis->u24 = aObject->u24;
+	apThis->u28 = aObject->u28;
+	apThis->u2c = aObject->u2c;
+	apThis->u17 = (unsigned char)aObject->u17;
+	apThis->u38 = aObject->u38;
+	apThis->u30 = (unsigned short)aObject->u30;
+	apThis->u32 = (unsigned short)aObject->u32;
+	apThis->u34 = (unsigned short)aObject->u34;
+	unsigned short u342 = aObject->u34;
+	unsigned __int64 copy = TESRegionObjectList_Copy(aObject->u40, 0);
 	apThis->u40 = copy;
-	apThis->u48 = apArg1->u48;
+	apThis->u48 = aObject->u48;
 	return apThis;
 }
 }   // namespace ns_TESRegionObject_ctor
@@ -358,19 +358,19 @@ struct TESRegionObject
 
 void TESRegionObject_ConstrainData(TESRegionObject* node);
 
-bool TESRegionObject::SetMaxSlopeDegrees(uint8_t upperLimit)
+bool TESRegionObject::SetMaxSlopeDegrees(uint8_t acMaxSlopeDegrees)
 {
     const TESRegionObject* parent = this->parent;
     if (parent)
     {
-        upperLimit = parent->upperLimit < upperLimit ? parent->upperLimit : upperLimit;
+        acMaxSlopeDegrees = parent->upperLimit < acMaxSlopeDegrees ? parent->upperLimit : acMaxSlopeDegrees;
     }
-    if (upperLimit > 90 || upperLimit < lowerLimit || upperLimit == this->upperLimit)
+    if (acMaxSlopeDegrees > 90 || acMaxSlopeDegrees < lowerLimit || acMaxSlopeDegrees == this->upperLimit)
     {
         return false;
     }
 
-    this->upperLimit = upperLimit;
+    this->upperLimit = acMaxSlopeDegrees;
     RangeLink* link = children ? &children->first : nullptr;
     if (parent)
     {
@@ -598,10 +598,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool TESRegionObject_lambda_336fdb56_operator_call(const uint32_t& key, void* const& item)
+bool TESRegionObject_lambda_336fdb56_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -623,9 +623,9 @@ namespace ns_TESRegionObject_lambda_b9dde23c_helper_func_cdecl {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool TESRegionObject_lambda_b9dde23c_helper_func_cdecl(void** handle)
+bool TESRegionObject_lambda_b9dde23c_helper_func_cdecl(void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_TESRegionObject_lambda_b9dde23c_helper_func_cdecl
@@ -865,10 +865,10 @@ struct TESRegionObject {
     void SetColorFalloff(uint32_t v);
 };
 
-void TESRegionObject::SetColorFalloff(uint32_t v)
+void TESRegionObject::SetColorFalloff(uint32_t aiIn)
 {
     uint32_t cur = Data_dVertexColor;
-    Data_dVertexColor = ((v << 24) | 0xffffff) & (cur | 0xff000000);
+    Data_dVertexColor = ((aiIn << 24) | 0xffffff) & (cur | 0xff000000);
 }
 }   // namespace ns_TESRegionObject_SetColorFalloff
 
@@ -898,8 +898,8 @@ struct TESRegionObject {
     void SetParent(TESRegionObject* value);
 };
 
-void TESRegionObject::SetParent(TESRegionObject* value) {
-    pParent = value;
+void TESRegionObject::SetParent(TESRegionObject* apNewParent) {
+    pParent = apNewParent;
 }
 }   // namespace ns_TESRegionObject_SetParent
 
@@ -911,9 +911,9 @@ struct TESRegionObject {
     void SetVertColor(uint32_t v);
 };
 
-void TESRegionObject::SetVertColor(uint32_t v)
+void TESRegionObject::SetVertColor(uint32_t adIN)
 {
     uint32_t cur = Data_dVertexColor;
-    Data_dVertexColor = (v | 0xff000000) & (cur | 0xffffff);
+    Data_dVertexColor = (adIN | 0xff000000) & (cur | 0xffffff);
 }
 }   // namespace ns_TESRegionObject_SetVertColor

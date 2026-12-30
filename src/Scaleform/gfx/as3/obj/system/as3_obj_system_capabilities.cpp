@@ -254,9 +254,9 @@ struct Value
 extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_fl_system_IME_4_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_system_IME_4)(uint64_t, void*, Value*, void*);
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_IME(int32_t first, void* second, Value* object, void* value)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_IME(int32_t first, void* vm, Value* obj, void* result)
 {
-    Scaleform_GFx_AS3_ThunkFunc0_Method_fl_system_IME_4(Scaleform_GFx_AS3_ThunkFunc0_Method_fl_system_IME_4_at_8 + object->value_VNumber, value, object, value);
+    Scaleform_GFx_AS3_ThunkFunc0_Method_fl_system_IME_4(Scaleform_GFx_AS3_ThunkFunc0_Method_fl_system_IME_4_at_8 + obj->value_VNumber, result, obj, result);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_system_IME_4
 
@@ -562,9 +562,9 @@ struct Value
 extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_Classes_fl_system_System_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_Classes_fl_system_System)(uint64_t, void*, Value*, void*);
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_system_System_0(int32_t first, void* second, Value* object, void* value)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_system_System_0(int32_t first, void* vm, Value* obj, void* result)
 {
-    Scaleform_GFx_AS3_ThunkFunc0_Method_Classes_fl_system_System(Scaleform_GFx_AS3_ThunkFunc0_Method_Classes_fl_system_System_at_8 + object->value_VNumber, value, object, value);
+    Scaleform_GFx_AS3_ThunkFunc0_Method_Classes_fl_system_System(Scaleform_GFx_AS3_ThunkFunc0_Method_Classes_fl_system_System_at_8 + obj->value_VNumber, result, obj, result);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Classes_fl_system_System
 
@@ -786,9 +786,9 @@ struct Value
 extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_fl_system_System_3_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_system_System_3)(uint64_t, void*, Value*, void*);
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_system_System_3(int32_t first, void* second, Value* object, void* value)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_system_System_3(int32_t first, void* vm, Value* obj, void* result)
 {
-    Scaleform_GFx_AS3_ThunkFunc0_Method_fl_system_System_3(Scaleform_GFx_AS3_ThunkFunc0_Method_fl_system_System_3_at_8 + object->unknown010, value, object, value);
+    Scaleform_GFx_AS3_ThunkFunc0_Method_fl_system_System_3(Scaleform_GFx_AS3_ThunkFunc0_Method_fl_system_System_3_at_8 + obj->unknown010, result, obj, result);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_system_System_3
 
@@ -803,9 +803,9 @@ struct Value
 extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_fl_system_System_4_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_system_System_4)(uint64_t, void*, Value*, void*);
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_system_System_4(int32_t first, void* second, Value* object, void* value)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_system_System_4(int32_t first, void* vm, Value* obj, void* result)
 {
-    Scaleform_GFx_AS3_ThunkFunc0_Method_fl_system_System_4(Scaleform_GFx_AS3_ThunkFunc0_Method_fl_system_System_4_at_8 + object->unknown010, value, object, value);
+    Scaleform_GFx_AS3_ThunkFunc0_Method_fl_system_System_4(Scaleform_GFx_AS3_ThunkFunc0_Method_fl_system_System_4_at_8 + obj->unknown010, result, obj, result);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_system_System_4
 
@@ -820,9 +820,9 @@ struct Value
 extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_System_5_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_System_5)(uint64_t, void*, Value*, void*);
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_system_System_5(int32_t first, void* second, Value* object, void* value)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_system_System_5(int32_t first, void* vm, Value* obj, void* result)
 {
-    Scaleform_GFx_AS3_ThunkFunc0_Method_System_5(Scaleform_GFx_AS3_ThunkFunc0_Method_System_5_at_8 + object->unknown010, value, object, value);
+    Scaleform_GFx_AS3_ThunkFunc0_Method_System_5(Scaleform_GFx_AS3_ThunkFunc0_Method_System_5_at_8 + obj->unknown010, result, obj, result);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_System_5
 
@@ -3233,12 +3233,12 @@ extern unsigned char Scaleform_GFx_AS3_Instances_fl_system_LoaderContext_vftable
 Object* Scaleform_GFx_AS3_Traits_Alloc(void*, void*);
 void Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(Object*, void*);
 
-void* Scaleform_GFx_AS3_InstanceTraits_fl_system_LoaderContext_MakeInstance(Object2* apArg1, void* apArg2)
+void* Scaleform_GFx_AS3_InstanceTraits_fl_system_LoaderContext_MakeInstance(Object2* apArg1, void* t)
 {
-    Object* result = Scaleform_GFx_AS3_Traits_Alloc(apArg2, apArg2);
+    Object* result = Scaleform_GFx_AS3_Traits_Alloc(t, t);
     if (result != 0)
     {
-        Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(result, apArg2);
+        Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(result, t);
         result->m40 = 0;
         result->m0 = Scaleform_GFx_AS3_Instances_fl_system_LoaderContext_vftable;
         apArg1->m0 = result;
@@ -3271,12 +3271,12 @@ extern unsigned char Scaleform_GFx_AS3_Instances_fl_system_SecurityDomain_vftabl
 Object2* Scaleform_GFx_AS3_Traits_Alloc(void*, void*);
 void Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(Object2*, void*);
 
-void* Scaleform_GFx_AS3_InstanceTraits_fl_system_SecurityDomain_MakeInstance(Object* apArg1, void* apArg2)
+void* Scaleform_GFx_AS3_InstanceTraits_fl_system_SecurityDomain_MakeInstance(Object* apArg1, void* t)
 {
-    Object2* result = Scaleform_GFx_AS3_Traits_Alloc(apArg2, apArg2);
+    Object2* result = Scaleform_GFx_AS3_Traits_Alloc(t, t);
     if (result != 0)
     {
-        Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(result, apArg2);
+        Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(result, t);
         apArg1->m0 = result;
         result->m0 = Scaleform_GFx_AS3_Instances_fl_system_SecurityDomain_vftable;
         return apArg1;
@@ -3320,9 +3320,9 @@ struct Obj : Base {
     }
 };
 
-uint8_t* Scaleform_GFx_AS3_InstanceTraits_fl_system_ApplicationDomain_MakeInstanceS(uint8_t* self, uint8_t* a1, uint8_t* a2)
+uint8_t* Scaleform_GFx_AS3_InstanceTraits_fl_system_ApplicationDomain_MakeInstanceS(uint8_t* self, uint8_t* a1, uint8_t* t)
 {
-    Obj* r0 = new (Scaleform_GFx_AS3_Traits_Alloc(a2)) Obj(a2);
+    Obj* r0 = new (Scaleform_GFx_AS3_Traits_Alloc(t)) Obj(t);
     *(Obj**)(a1) = r0;
     return a1;
 }
@@ -3389,13 +3389,13 @@ extern unsigned char Scaleform_GFx_AS3_Instances_fl_system_LoaderContext_vftable
 Object* Scaleform_GFx_AS3_Traits_Alloc(void*, void*, void*);
 void Scaleform_GFx_AS3_Value_Pick_Object(void*, Object*);
 void* Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(Object*, void*) throw();
-void Scaleform_GFx_AS3_InstanceTraits_fl_system_LoaderContext_MakeObject(void* apArg1, void* apArg2, void* apArg3)
+void Scaleform_GFx_AS3_InstanceTraits_fl_system_LoaderContext_MakeObject(void* apArg1, void* apArg2, void* t)
 {
-    Object* result = (Object*)(Scaleform_GFx_AS3_Traits_Alloc(apArg3, apArg2, apArg3));
+    Object* result = (Object*)(Scaleform_GFx_AS3_Traits_Alloc(t, apArg2, t));
     Object* value4;
     if (result != 0)
     {
-        Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(result, apArg3);
+        Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(result, t);
         result->m40 = 0;
         result->m0 = Scaleform_GFx_AS3_Instances_fl_system_LoaderContext_vftable;
         (&result->m48)[0] = 0;
@@ -3855,9 +3855,9 @@ struct Object
 };
 
 
-void Scaleform_GFx_AS3_Classes_fl_system_Capabilities_hasAccessibilityGet(void* apArg1, Object* apArg2)
+void Scaleform_GFx_AS3_Classes_fl_system_Capabilities_hasAccessibilityGet(void* apArg1, Object* result)
 {
-    apArg2->m0 = 0;
+    result->m0 = 0;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_system_Capabilities_hasAccessibilityGet
 
@@ -4052,9 +4052,9 @@ void Scaleform_GFx_AS3_Value_ReleaseWeakRef(Value* variant);
 void Scaleform_GFx_AS3_Value_ReleaseInternal(Value* variant);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RefObject* object);
 
-void ApplicationDomain::hasDefinition(bool* result, ASString* stringHolder)
+void ApplicationDomain::hasDefinition(bool* result, ASString* name)
 {
-    const char* text = stringHolder->entry->text;
+    const char* text = name->entry->text;
     StringDataPtr view;
     view.text = text;
     if (text)
@@ -4806,9 +4806,9 @@ struct Object2
 
 extern Object* Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_GFx_AS3_Classes_fl_system_System_totalMemoryGet(void* apArg1, Object2* apArg2)
+void Scaleform_GFx_AS3_Classes_fl_system_System_totalMemoryGet(void* apArg1, Object2* result)
 {
-    apArg2->m0 = Scaleform_Memory_pGlobalHeap->vf21(apArg2);
+    result->m0 = Scaleform_Memory_pGlobalHeap->vf21(result);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_system_System_totalMemoryGet
 

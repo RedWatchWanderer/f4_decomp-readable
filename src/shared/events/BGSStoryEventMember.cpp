@@ -38,9 +38,9 @@ CodedEntry::CodedEntry(int32_t entryId, SourceBuffer* source, const int8_t* code
     BSStringT_char_1_DynamicMemoryManagementPol_Set(&attachment, source, 0);
 }
 
-CodedEntry* CodedEntry::BGSStoryEventMember_ctor(int32_t entryId, SourceBuffer* source, const int8_t* codeBytes)
+CodedEntry* CodedEntry::BGSStoryEventMember_ctor(int32_t aeType, SourceBuffer* apName, const int8_t* apUniqueID)
 {
-    this->CodedEntry::CodedEntry(entryId, source, codeBytes);
+    this->CodedEntry::CodedEntry(aeType, apName, apUniqueID);
     return this;
 }
 
@@ -70,8 +70,8 @@ struct Object
 	signed char u1;
 };
 
-unsigned int BGSStoryEventMember_ConvertStringIDToUniqueID(Object* apThis)
+unsigned int BGSStoryEventMember_ConvertStringIDToUniqueID(Object* apUniqueID)
 {
 
-	return (apThis->u1 << 8) + apThis->u0;
+	return (apUniqueID->u1 << 8) + apUniqueID->u0;
 }

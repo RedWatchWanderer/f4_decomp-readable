@@ -129,12 +129,12 @@ struct hknpVehicleDefaultTransmission
     void** vtable;
 };
 
-float hknpVehicleDefaultTransmission_calcMainTransmittedTorque(hknpVehicleDefaultTransmission* object, const hknpVehicleInstance* source, TransmissionOutput* holder)
+float hknpVehicleDefaultTransmission_calcMainTransmittedTorque(hknpVehicleDefaultTransmission* object, const hknpVehicleInstance* vehicle, TransmissionOutput* transmissionOut)
 {
-    if (holder->flag)
+    if (transmissionOut->flag)
         return 0.0f;
 
-    float scale = source->m_torque;
+    float scale = vehicle->m_torque;
     typedef float (*GetBaseScaleFn)(hknpVehicleDefaultTransmission*);
     float baseScale = ((GetBaseScaleFn)object->vtable[0x48 / sizeof(void*)])(object);
     return baseScale * scale;

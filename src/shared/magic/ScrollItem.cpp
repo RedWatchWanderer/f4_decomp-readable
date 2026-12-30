@@ -159,50 +159,50 @@ void BGSDestructibleObjectForm_LoadChunk(BGSDestructibleObjectForm* destructible
 void TESModel_LoadModelChunk(TESModel* model, void* file);
 
 // Loads one record chunk of a scroll.
-void ScrollItem_LoadMagicItemChunk(ScrollItem* item, TESFile* file, int32_t chunk)
+void ScrollItem_LoadMagicItemChunk(ScrollItem* item, TESFile* apFile, int32_t chunk)
 {
-	SpellItem_LoadMagicItemChunk(item, file, chunk);
+	SpellItem_LoadMagicItemChunk(item, apFile, chunk);
 	switch (chunk)
 	{
 	case 'CDOM':
 		{
 			float remap = 0.0f;
-			TESFile_GetChunkData_uint(file, &remap, 4);
+			TESFile_GetChunkData_uint(apFile, &remap, 4);
 			static_cast<TESModel*>(item)->colorRemapIndex = remap;
 		}
 		break;
 	case 'ATAD':
-		TESForm_LoadData(item, file, 0, 0);
+		TESForm_LoadData(item, apFile, 0, 0);
 		break;
 	case 'CMAD':
 	case 'DTSD':
 	case 'TSED':
-		BGSDestructibleObjectForm_LoadChunk(item, file);
+		BGSDestructibleObjectForm_LoadChunk(item, apFile);
 		break;
 	case 'LDOM':
 	case 'DDOM':
 	case 'DSOM':
 	case 'TDOM':
-		TESModel_LoadModelChunk(item, file);
+		TESModel_LoadModelChunk(item, apFile);
 		break;
 	case 'SDOM':
 		{
 			uint32_t formID = 0;
-			TESFile_GetChunkData_uint(file, &formID, 4);
+			TESFile_GetChunkData_uint(apFile, &formID, 4);
 			static_cast<TESModel*>(item)->materialSwap = formID;
 		}
 		break;
 	case 'MANZ':
 		{
 			uint32_t formID = 0;
-			TESFile_GetChunkData_uint(file, &formID, 4);
+			TESFile_GetChunkData_uint(apFile, &formID, 4);
 			item->putdownSound = formID;
 		}
 		break;
 	case 'MANY':
 		{
 			uint32_t formID = 0;
-			TESFile_GetChunkData_uint(file, &formID, 4);
+			TESFile_GetChunkData_uint(apFile, &formID, 4);
 			item->pickupSound = formID;
 		}
 		break;
@@ -217,10 +217,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool ScrollItem_lambda_fec70dff_operator_call(const uint32_t& key, void* const& item)
+bool ScrollItem_lambda_fec70dff_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -245,9 +245,9 @@ namespace ns_ScrollItem_lambda_8fe6ef03_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool ScrollItem_lambda_8fe6ef03_operator_call(void*, void* entry)
+bool ScrollItem_lambda_8fe6ef03_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_ScrollItem_lambda_8fe6ef03_operator_call
@@ -270,10 +270,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool ScrollItem_lambda_e1f14d73_operator_call(void* context, ManagedObject* const& object)
+bool ScrollItem_lambda_e1f14d73_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);

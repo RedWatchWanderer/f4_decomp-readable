@@ -37,11 +37,11 @@ extern const char* MAX_JSON_NAME;
 extern const char* SLIDER_JSON_NAME;
 extern const char* PRECISION_JSON_NAME;
 
-Json::Value& BGSJSONUtil_AddSliderData(Json::Value& parent, float value, float min, unsigned int id) {
-    Json::Value slider;
-    slider[MIN_JSON_NAME] = (double)value;
-    slider[MAX_JSON_NAME] = (double)min;
-    slider[PRECISION_JSON_NAME] = id;
-    parent[SLIDER_JSON_NAME] = slider;
-    return parent;
+Json::Value& BGSJSONUtil_AddSliderData(Json::Value& arValue, float afMin, float afMax, unsigned int auiPrec) {
+    Json::Value wip;
+    wip[MIN_JSON_NAME] = (double)afMin;
+    wip[MAX_JSON_NAME] = (double)afMax;
+    wip[PRECISION_JSON_NAME] = auiPrec;
+    arValue[SLIDER_JSON_NAME] = wip;
+    return arValue;
 }

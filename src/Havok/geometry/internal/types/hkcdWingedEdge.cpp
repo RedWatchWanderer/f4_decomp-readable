@@ -104,19 +104,19 @@ public:
 // src: PC_PDB_2019 0x1419465f0
 void hkcdWingedEdge::Triangle::calculateTriangleData()
 {
-    const hkVector4f& first = m_edge[0].m_start->m_position;
-    const hkVector4f& position = m_edge[1].m_start->m_position;
+    const hkVector4f& v1 = m_edge[0].m_start->m_position;
+    const hkVector4f& v2 = m_edge[1].m_start->m_position;
     const hkVector4f& position2 = m_edge[2].m_start->m_position;
     hkVector4f a;
-    a.setSub(first, position);
+    a.setSub(v1, v2);
     hkVector4f b;
-    b.setSub(position, position2);
+    b.setSub(v2, position2);
 
     hkVector4f normal;
     normal.setCross(a, b);
     normal.normalize<3>();
     m_normal = normal;
-    normal.dot<3>(first).store<1>(&m_distanceToOrigin);
+    normal.dot<3>(v1).store<1>(&m_distanceToOrigin);
 }
 }   // namespace ns_hkcdWingedEdge_Triangle_calculateTriangleData
 #pragma pop_macro("hkSse_floatHalf")
@@ -296,78 +296,78 @@ void hkcdWingedEdge::find2ClosestMultiTriangles(hkcdWingedEdge &we0,
                                                 hkVector4f &directionOut,
                                                 Triangle *&nearestTriangle0,
                                                 Triangle *&nearestTriangle1) {
-  hkSimdFloat32 best = hkSimdFloat32::getConstant<HK_QUADREAL_MAX>();
-  hkSimdFloat32 bestA, bestB;
-  bestA.setZero();
-  bestB.setZero();
+  hkSimdFloat32 bestDistanceSqrd = hkSimdFloat32::getConstant<HK_QUADREAL_MAX>();
+  hkSimdFloat32 bestNormalWeight0, bestNormalWeight1;
+  bestNormalWeight0.setZero();
+  bestNormalWeight1.setZero();
   const hkSimdFloat32 one = hkSimdFloat32::getConstant<HK_QUADREAL_1>();
   const hkSimdFloat32 zero = hkSimdFloat32::getConstant<HK_QUADREAL_0>();
   const hkSimdFloat32 half = hkSimdFloat32::getConstant<HK_QUADREAL_INV_2>();
   const hkSimdFloat32 eps = hkSimdFloat32::getConstant<HK_QUADREAL_EPS>();
-  for (int i = we0.m_numTriangles - 1; i >= 0; --i) {
-    Triangle &t0 = we0.m_triangles[i];
-    hkSimdFloat32 a = hkSimdFloat32::fromFloat(t0.m_distanceToOrigin);
+  for (int i0 = we0.m_numTriangles - 1; i0 >= 0; --i0) {
+    Triangle &t0 = we0.m_triangles[i0];
+    hkSimdFloat32 distanceToOrigin0 = hkSimdFloat32::fromFloat(t0.m_distanceToOrigin);
     const hkVector4f &n0 = t0.m_normal;
-    hkSimdFloat32 aa = a * a;
-    if (aa > best)
+    hkSimdFloat32 aa = distanceToOrigin0 * distanceToOrigin0;
+    if (aa > bestDistanceSqrd)
       continue;
-    for (int j = we1.m_numTriangles - 1; j >= 1; --j) {
-      Triangle &t1 = we1.m_triangles[j];
-      hkSimdFloat32 b = hkSimdFloat32::fromFloat(t1.m_distanceToOrigin);
-      hkSimdFloat32 bb = b * b;
-      if (bb > best)
+    for (int i1 = we1.m_numTriangles - 1; i1 >= 1; --i1) {
+      Triangle &t1 = we1.m_triangles[i1];
+      hkSimdFloat32 distanceToOrigin1 = hkSimdFloat32::fromFloat(t1.m_distanceToOrigin);
+      hkSimdFloat32 bb = distanceToOrigin1 * distanceToOrigin1;
+      if (bb > bestDistanceSqrd)
         continue;
-      hkSimdFloat32 c = n0.dot<3>(t1.m_normal);
-      if (c < -half)
+      hkSimdFloat32 n0n1 = n0.dot<3>(t1.m_normal);
+      if (n0n1 < -half)
         continue;
-      hkSimdFloat32 da = a - b * c, db = b - a * c;
-      hkSimdFloat32 w0, w1, dist;
-      if (da > eps) {
-        if (db > eps) {
-          hkSimdFloat32 p, q;
-          if (da > db) {
-            hkSimdFloat32 ratio = db / da;
-            w0.setReciprocal(one + ratio * c);
-            w1 = w0 * ratio;
-            p = w0 * a;
-            q = p * ratio;
+      hkSimdFloat32 r0 = distanceToOrigin0 - distanceToOrigin1 * n0n1, r1 = distanceToOrigin1 - distanceToOrigin0 * n0n1;
+      hkSimdFloat32 normalWeight0, normalWeight1, dist;
+      if (r0 > eps) {
+        if (r1 > eps) {
+          hkSimdFloat32 l0, l1;
+          if (r0 > r1) {
+            hkSimdFloat32 h1div0 = r1 / r0;
+            normalWeight0.setReciprocal(one + h1div0 * n0n1);
+            normalWeight1 = normalWeight0 * h1div0;
+            l0 = normalWeight0 * distanceToOrigin0;
+            l1 = l0 * h1div0;
           } else {
-            hkSimdFloat32 ratio = da / db;
-            w1.setReciprocal(one + ratio * c);
-            w0 = w1 * ratio;
-            q = w1 * b;
-            p = q * ratio;
+            hkSimdFloat32 h1div0 = r0 / r1;
+            normalWeight1.setReciprocal(one + h1div0 * n0n1);
+            normalWeight0 = normalWeight1 * h1div0;
+            l1 = normalWeight1 * distanceToOrigin1;
+            l0 = l1 * h1div0;
           }
-          p.addMul(q, c);
-          const hkSimdFloat32 &projection = p;
-          dist = projection * projection + (one - c * c) * q * q;
+          l0.addMul(l1, n0n1);
+          const hkSimdFloat32 &projection = l0;
+          dist = projection * projection + (one - n0n1 * n0n1) * l1 * l1;
         } else {
-          hkVector4fComparison active = b.greaterZero();
-          w0.setSelect(active, one, half);
-          w1.setSelect(active, zero, half);
-          dist.setSelect(active, aa, -c * c);
+          hkVector4fComparison active = distanceToOrigin1.greaterZero();
+          normalWeight0.setSelect(active, one, half);
+          normalWeight1.setSelect(active, zero, half);
+          dist.setSelect(active, aa, -n0n1 * n0n1);
         }
       } else {
-        hkVector4fComparison active = a.greater(eps);
-        w0.setSelect(active, zero, half);
-        w1.setSelect(active, one, half);
-        dist.setSelect(active, bb, -c * c);
+        hkVector4fComparison active = distanceToOrigin0.greater(eps);
+        normalWeight0.setSelect(active, zero, half);
+        normalWeight1.setSelect(active, one, half);
+        dist.setSelect(active, bb, -n0n1 * n0n1);
       }
-      if (dist < best) {
+      if (dist < bestDistanceSqrd) {
         nearestTriangle0 = &t0;
         nearestTriangle1 = &t1;
-        bestA = w0;
-        bestB = w1;
-        best = dist;
+        bestNormalWeight0 = normalWeight0;
+        bestNormalWeight1 = normalWeight1;
+        bestDistanceSqrd = dist;
       }
     }
   }
-  hkSimdFloat32 positive;
-  positive.setMax(zero, best);
-  directionOut.setMul(nearestTriangle0->m_normal, bestA);
-  directionOut.addMul(nearestTriangle1->m_normal, bestB);
+  hkSimdFloat32 maxD2;
+  maxD2.setMax(zero, bestDistanceSqrd);
+  directionOut.setMul(nearestTriangle0->m_normal, bestNormalWeight0);
+  directionOut.addMul(nearestTriangle1->m_normal, bestNormalWeight1);
   directionOut.normalize<3>();
-  directionOut.setW(positive.sqrt());
+  directionOut.setW(maxD2.sqrt());
 }
 }   // namespace ns_hkcdWingedEdge_find2ClosestMultiTriangles
 #pragma pop_macro("g_vectorfConstants")

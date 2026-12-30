@@ -696,24 +696,24 @@ void BGSSceneFillerSingleton::UpdateSceneFillers() {
     uint32_t uiIndex = 0;
     bool bRemove = false;
     for (auto& rData : SceneFillers) {
-        NiPointer<Actor> spActor;
-        BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(rData.hActor, spActor);
-        if (!spActor) {
+        NiPointer<Actor> spactor;
+        BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(rData.hActor, spactor);
+        if (!spactor) {
             bRemove = true;
             break;
         }
-        if (spActor->IsDisabled()) {
-            spActor->Enable(true);
+        if (spactor->IsDisabled()) {
+            spactor->Enable(true);
             rData.fTimer = AITimer_fTimer + fSceneFillerSecondsAfterRepositionBeforeNextReposition_uValue_str;
         } else {
             float fNow = AITimer_fTimer;
             float fElapsed = fNow - rData.fTimer;
             if (fElapsed >= 0.0f) {
-                if ((uint8_t)(spActor->uiBoolBits >> 21) & 1) {
+                if ((uint8_t)(spactor->uiBoolBits >> 21) & 1) {
                     rData.fTimer = fNow;
                 } else if (fElapsed > fSceneFillerSecondsOffscreenBeforeReposition_uValue_str) {
                     rData.bStarted = true;
-                    spActor->StartSceneFiller();
+                    spactor->StartSceneFiller();
                 }
             }
         }

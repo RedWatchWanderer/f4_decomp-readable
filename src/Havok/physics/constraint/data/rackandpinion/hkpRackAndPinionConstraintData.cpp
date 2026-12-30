@@ -248,9 +248,9 @@ struct hkpRackAndPinionConstraintData
 
 void hkpConstraintData_getConstraintInfoUtil(void*, int, void*);
 
-void hkpRackAndPinionConstraintData_getConstraintInfo(hkpRackAndPinionConstraintData* apArg1, void* apArg2)
+void hkpRackAndPinionConstraintData_getConstraintInfo(hkpRackAndPinionConstraintData* apArg1, void* infoOut)
 {
-    hkpConstraintData_getConstraintInfoUtil(&apArg1->m20, 0xa0, apArg2);
+    hkpConstraintData_getConstraintInfoUtil(&apArg1->m20, 0xa0, infoOut);
 }
 }   // namespace ns_hkpRackAndPinionConstraintData_getConstraintInfo
 
@@ -266,10 +266,10 @@ struct RuntimeInfo
 };
 
 
-void hkpRackAndPinionConstraintData_getRuntimeInfo(const hkpRackAndPinionConstraintData* apArg1, void* apArg2, RuntimeInfo* apArg3)
+void hkpRackAndPinionConstraintData_getRuntimeInfo(const hkpRackAndPinionConstraintData* apArg1, void* wantRuntime, RuntimeInfo* infoOut)
 {
-    apArg3->m_numSolverResults = 1;
-    apArg3->m_sizeOfExternalRuntime = 0x14;
+    infoOut->m_numSolverResults = 1;
+    infoOut->m_sizeOfExternalRuntime = 0x14;
 }
 }   // namespace ns_hkpRackAndPinionConstraintData_getRuntimeInfo
 

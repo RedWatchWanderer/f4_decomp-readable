@@ -409,8 +409,8 @@ public:
 void bhkNPCollisionObject::ForceNoSync()
 {
     flags |= 0xc0;
-    ForceNoSyncArgs args = { 0.0f, 0, 0, 0 };
-    UpdateWorldData(&args);
+    ForceNoSyncArgs ud = { 0.0f, 0, 0, 0 };
+    UpdateWorldData(&ud);
     flags &= 0xffbf;
     bool synced = (flags >> 11) & 1;
     unsigned short* p = &flags;
@@ -440,17 +440,17 @@ struct bhkNPCollisionObject
 extern unsigned char bhkNPCollisionObject_vftable[];
 void NiCollisionObject_ctor(void*, int, void*);
 
-void* bhkNPCollisionObject_ctor(bhkNPCollisionObject* apArg1, unsigned int apArg2, bhkPhysicsSystem* apArg3)
+void* bhkNPCollisionObject_ctor(bhkNPCollisionObject* apArg1, unsigned int auiSystemBodyIdx, bhkPhysicsSystem* arSystem)
 {
-    NiCollisionObject_ctor(apArg1, apArg2, apArg3);
+    NiCollisionObject_ctor(apArg1, auiSystemBodyIdx, arSystem);
     apArg1->m_uFlags = 0;
     apArg1->m0 = bhkNPCollisionObject_vftable;
-    (&apArg1->spSystem)[0] = apArg3;
-    if (apArg3 != 0)
+    (&apArg1->spSystem)[0] = arSystem;
+    if (arSystem != 0)
     {
-        _InterlockedIncrement((long*)&apArg3->m_uiRefCount);
+        _InterlockedIncrement((long*)&arSystem->m_uiRefCount);
     }
-    (&apArg1->uiSystemBodyIdx)[0] = apArg2;
+    (&apArg1->uiSystemBodyIdx)[0] = auiSystemBodyIdx;
     apArg1->m_uFlags &= 0xffbf;
     apArg1->m_uFlags |= 0x80;
     return apArg1;

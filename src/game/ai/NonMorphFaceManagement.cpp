@@ -47,14 +47,14 @@ struct Cls {
     void* ptr;
 };
 
-extern "C" Cls* NonMorphFaceManagement_InstanceData_operator_assign(Cls* self, Cls* other)
+extern "C" Cls* NonMorphFaceManagement_InstanceData_operator_assign(Cls* self, Cls* arData)
 {
     if (bInitialized_3 != 0) {
         ReleaseInternalHandle_NMFM_InternalInstanceData(self->ptr);
-        self->ptr = other->ptr;
-        other->ptr = nullptr;
+        self->ptr = arData->ptr;
+        arData->ptr = nullptr;
     } else {
-        other->ptr = nullptr;
+        arData->ptr = nullptr;
     }
     return self;
 }
@@ -291,13 +291,13 @@ namespace NonMorphFaceManagement
     };
 
     // src: PC_PDB_2019 0x1409c45e0
-    void SpeakSound(InstanceData& data, const LipHandle& animation, BSSoundHandle sound)
+    void SpeakSound(InstanceData& arIntoInstance, const LipHandle& ahAnim, BSSoundHandle ahSound)
     {
         if (bInitialized_3) {
-            FaceInstance* instance = data.instance;
+            FaceInstance* instance = arIntoInstance.instance;
             if (instance) {
-                instance->animation = animation;
-                instance->sound = sound;
+                instance->animation = ahAnim;
+                instance->sound = ahSound;
                 instance->elapsedTime = 0.0f;
             }
         }
@@ -517,9 +517,9 @@ void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, Registry
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool NonMorphFaceManagement_lambda_74b4fbc4_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool NonMorphFaceManagement_lambda_74b4fbc4_operator_call(const RegistryKey* key, RegistryItem* const& aHandle)
 {
-    RegistryItem* entry = item;
+    RegistryItem* entry = aHandle;
     if (entry) {
         BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->table, entry, key->id);
     }
@@ -534,10 +534,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool NonMorphFaceManagement_lambda_9d90c14a_operator_call(void* context, ManagedObject* const& object)
+bool NonMorphFaceManagement_lambda_9d90c14a_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -554,10 +554,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool NonMorphFaceManagement_lambda_9d90c14a_helper_func_cdecl(ManagedObject* const& object)
+bool NonMorphFaceManagement_lambda_9d90c14a_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);

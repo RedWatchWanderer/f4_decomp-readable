@@ -106,16 +106,16 @@ struct BSShaderPropertyLightData {
 
 void BSLight_RemoveFadeNode(void* item, void* arg);
 
-void BSShaderPropertyLightData::RemoveFromLights(BSFadeNode* arg)
+void BSShaderPropertyLightData::RemoveFromLights(BSFadeNode* apFadeNode)
 {
-    if (!arg)
+    if (!apFadeNode)
         return;
 
     void** items = lLightList.first();
     void** end = lLightList.last();
 
     for (void** it = items; it != end; ++it) {
-        BSLight_RemoveFadeNode(*it, arg);
+        BSLight_RemoveFadeNode(*it, apFadeNode);
         uiLightListFence = -1;
     }
 
@@ -242,10 +242,10 @@ struct BSShaderPropertyLightData {
 };
 
 // When the id is unset, drops the item from the array and resets the field at +0x08.
-void BSShaderPropertyLightData::BSShaderPropertyLightData_RemoveLight(Item* item)
+void BSShaderPropertyLightData::BSShaderPropertyLightData_RemoveLight(Item* apSSLight)
 {
     if (uiLightListFence == -1) {
-        items.RemoveFirstEqual_BSLight_BSTArrayHeapAllocator_BSLight(item);
+        items.RemoveFirstEqual_BSLight_BSTArrayHeapAllocator_BSLight(apSSLight);
         uiLightListChanged = BSShaderManager_St_uiFrameCount;
     }
 }
@@ -357,7 +357,7 @@ struct BSShaderPropertyLightData
     void BSShaderPropertyLightData_RemoveFencedLights(BSFadeNode* context);
 };
 
-void BSShaderPropertyLightData::BSShaderPropertyLightData_RemoveFencedLights(BSFadeNode* context)
+void BSShaderPropertyLightData::BSShaderPropertyLightData_RemoveFencedLights(BSFadeNode* apFadeNode)
 {
     if (uiLightListFence != 0xffffffff)
         uiLightListChanged = BSShaderManager_St_uiFrameCount;
@@ -368,7 +368,7 @@ void BSShaderPropertyLightData::BSShaderPropertyLightData_RemoveFencedLights(BSF
         {
             if (i < uiLightListFence || i == 0xffffffff)
                 break;
-            BSLight_RemoveFadeNode(((Item**)items.allocator.data)[i], context);
+            BSLight_RemoveFadeNode(((Item**)items.allocator.data)[i], apFadeNode);
             items.RemoveAt(i);
             --i;
         } while (items.base.size > 0);
@@ -437,9 +437,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool BSShaderPropertyLightData_lambda_2ce9f3be_operator_call(HandleOwner* owner, void** handle)
+bool BSShaderPropertyLightData_lambda_2ce9f3be_operator_call(HandleOwner* owner, void** aHandle)
 {
-    void* entry = *handle;
+    void* entry = *aHandle;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_NiTexture((char*)BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, entry, owner->key);
@@ -454,9 +454,9 @@ namespace ns_BSShaderPropertyLightData_lambda_c06ad7b4_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool BSShaderPropertyLightData_lambda_c06ad7b4_operator_call(void*, void** handle)
+bool BSShaderPropertyLightData_lambda_c06ad7b4_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
     return true;
 }
 }   // namespace ns_BSShaderPropertyLightData_lambda_c06ad7b4_operator_call
@@ -480,23 +480,23 @@ struct PointerArray {
 };
 
 // Removes the first entry equal to the given pointer; returns whether one was found.
-bool RemoveFirstEqual_BSLight(PointerArray* array, void** target)
+bool RemoveFirstEqual_BSLight(PointerArray* arArray, void** arValue)
 {
     uint32_t index = 0xFFFFFFFF;
-    for (int i = 0; static_cast<uint32_t>(i) < array->base.size && index == 0xFFFFFFFF; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *target) {
+    for (int i = 0; static_cast<uint32_t>(i) < arArray->base.size && index == 0xFFFFFFFF; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
     if (index != 0xFFFFFFFF) {
-        if (array->base.size == 1) {
-            if (array->allocator.data) {
-                array->base.size = 0;
+        if (arArray->base.size == 1) {
+            if (arArray->allocator.data) {
+                arArray->base.size = 0;
             }
         } else {
-            uint32_t count = array->base.size - index - 1;
-            array->base.MoveItems(array->allocator.data, index, index + 1, count, sizeof(void*));
-            --array->base.size;
+            uint32_t count = arArray->base.size - index - 1;
+            arArray->base.MoveItems(arArray->allocator.data, index, index + 1, count, sizeof(void*));
+            --arArray->base.size;
         }
     }
     return index != 0xFFFFFFFF;
@@ -512,23 +512,23 @@ struct PointerArray {
 };
 
 // Removes the first entry equal to the given pointer; returns whether one was found.
-bool RemoveFirstEqual_BSLight_BSTArrayHeapAllocator_BSLight(PointerArray* array, void** target)
+bool RemoveFirstEqual_BSLight_BSTArrayHeapAllocator_BSLight(PointerArray* arArray, void** arValue)
 {
     uint32_t index = 0xFFFFFFFF;
-    for (int i = 0; static_cast<uint32_t>(i) < array->base.size && index == 0xFFFFFFFF; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *target) {
+    for (int i = 0; static_cast<uint32_t>(i) < arArray->base.size && index == 0xFFFFFFFF; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
     if (index != 0xFFFFFFFF) {
-        if (array->base.size == 1) {
-            if (array->allocator.data) {
-                array->base.size = 0;
+        if (arArray->base.size == 1) {
+            if (arArray->allocator.data) {
+                arArray->base.size = 0;
             }
         } else {
-            uint32_t count = array->base.size - index - 1;
-            array->base.MoveItems(array->allocator.data, index, index + 1, count, sizeof(void*));
-            --array->base.size;
+            uint32_t count = arArray->base.size - index - 1;
+            arArray->base.MoveItems(arArray->allocator.data, index, index + 1, count, sizeof(void*));
+            --arArray->base.size;
         }
     }
     return index != 0xFFFFFFFF;
@@ -545,14 +545,14 @@ struct BSTArray_BSLight_BSTArrayHeapAllocator_Insert_Array {
 bool BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& allocator, void* data, uint32_t capacity, uint32_t index, uint32_t itemSize);
 
 // Inserts an 8-byte value at the given index of the heap-allocated array; returns whether room was made.
-bool BSTArray_BSLight_BSTArrayHeapAllocator_Insert(BSTArray_BSLight_BSTArrayHeapAllocator_Insert_Array* array, uint32_t index, const uint64_t* value)
+bool BSTArray_BSLight_BSTArrayHeapAllocator_Insert(BSTArray_BSLight_BSTArrayHeapAllocator_Insert_Array* array, uint32_t aiIndex, const uint64_t* aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    bool inserted = BSTArrayBase_InsertUninitialized(&array->base, functor, array->allocator.data, array->allocator.capacity, index, 8);
+    bool inserted = BSTArrayBase_InsertUninitialized(&array->base, functor, array->allocator.data, array->allocator.capacity, aiIndex, 8);
     if (inserted) {
-        uint64_t* slot = (uint64_t*)array->allocator.data + index;
+        uint64_t* slot = (uint64_t*)array->allocator.data + aiIndex;
         if (slot) {
-            *slot = *value;
+            *slot = *aValue;
         }
     }
     return inserted;
@@ -570,12 +570,12 @@ public:
 void BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, void* data, uint32_t capacity, uint32_t count, uint32_t itemSize);
 
 // Changes the array to the count, growing through the allocator.
-void Array::BSTArray_BSLight_BSTArrayHeapAllocator_InsertUninitialized(uint32_t count)
+void Array::BSTArray_BSLight_BSTArrayHeapAllocator_InsertUninitialized(uint32_t aiIndex)
 {
     uint32_t oldCapacity = capacity;
     void* oldData = data;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_InsertUninitialized(this, functor, oldData, oldCapacity, count, 8);
+    BSTArrayBase_InsertUninitialized(this, functor, oldData, oldCapacity, aiIndex, 8);
 }
 }   // namespace ns_BSTArray_BSLight_BSTArrayHeapAllocator_InsertUninitialized
 

@@ -16,11 +16,11 @@ public:
     virtual void unk08(float value);
 };
 
-void Movement_MaxSpeeds_Write(const float* values, FloatSink* sink)
+void Movement_MaxSpeeds_Write(const float* values, FloatSink* arStream)
 {
     for (uint64_t outer = 7; outer != 0; --outer) {
         for (uint64_t inner = 4; inner != 0; --inner) {
-            sink->unk08(*values);
+            arStream->unk08(*values);
             values += 1;
         }
     }
@@ -36,13 +36,13 @@ public:
     virtual void unk08(void* dest);
 };
 
-void Movement_MaxSpeeds_Read(void* dest, Source* source)
+void Movement_MaxSpeeds_Read(void* dest, Source* arStream)
 {
     uint32_t* out = (uint32_t*)dest;
     for (int i = 0; i < 7; ++i)
     {
         for (int j = 0; j < 4; ++j)
-            source->unk08(&out[j]);
+            arStream->unk08(&out[j]);
         out += 4;
     }
 }
@@ -60,22 +60,22 @@ struct Vtbl {
     void (*unk08)(void* self, float value);
 };
 
-extern "C" void Movement_TypeData_Write(TypeData* self, Vtbl** obj)
+extern "C" void Movement_TypeData_Write(TypeData* self, Vtbl** arStream)
 {
-    Vtbl* v = *obj;
-    v->unk00(obj, self);
+    Vtbl* v = *arStream;
+    v->unk00(arStream, self);
     float* p = self->unk08;
     for (int i = 0; i < 7; ++i) {
         for (int j = 0; j < 4; ++j) {
-            Vtbl* v2 = *obj;
-            v2->unk08(obj, *p);
+            Vtbl* v2 = *arStream;
+            v2->unk08(arStream, *p);
             ++p;
         }
     }
-    Vtbl* v3 = *obj;
-    v3->unk08(obj, self->fFloatHeight);
-    Vtbl* v4 = *obj;
-    v4->unk08(obj, self->fFlightAngleGain);
+    Vtbl* v3 = *arStream;
+    v3->unk08(arStream, self->fFloatHeight);
+    Vtbl* v4 = *arStream;
+    v4->unk08(arStream, self->fFlightAngleGain);
 }
 
 // @f4 0x14255acb0
@@ -142,14 +142,14 @@ struct IdleThresholds_Write_Target {
     IdleThresholds_Write_VTable* vtable;
 };
 
-extern "C" void IdleThresholds_Write(IdleThresholds_Write_Struct* self, IdleThresholds_Write_Target* target)
+extern "C" void IdleThresholds_Write(IdleThresholds_Write_Struct* self, IdleThresholds_Write_Target* arStream)
 {
-    IdleThresholds_Write_VTable* vtable = target->vtable;
-    vtable->unk08(target, self->unk00);
-    vtable = target->vtable;
-    vtable->unk08(target, self->unk04);
-    vtable = target->vtable;
-    vtable->unk08(target, self->unk08);
+    IdleThresholds_Write_VTable* vtable = arStream->vtable;
+    vtable->unk08(arStream, self->unk00);
+    vtable = arStream->vtable;
+    vtable->unk08(arStream, self->unk04);
+    vtable = arStream->vtable;
+    vtable->unk08(arStream, self->unk08);
 }
 
 // @f4 0x14255adb0
@@ -159,11 +159,11 @@ struct Stream {
 };
 
 // Passes the record's three 32-bit values through the stream's second virtual function, one after the other.
-void IdleThresholds_Read(uint32_t* values, Stream* stream)
+void IdleThresholds_Read(uint32_t* values, Stream* arStream)
 {
-    stream->Transfer(values);
-    stream->Transfer(values + 1);
-    stream->Transfer(values + 2);
+    arStream->Transfer(values);
+    arStream->Transfer(values + 1);
+    arStream->Transfer(values + 2);
 }
 
 // @f4 0x14255ae00
@@ -178,11 +178,11 @@ public:
 
 // Walks seven groups of four consecutive 32-bit elements and offers each
 // element to the visitor. Always reports success.
-bool BSPathingStreamRead_Read_Movement_MaxSpeeds(ElementVisitor* self, int* p) {
+bool BSPathingStreamRead_Read_Movement_MaxSpeeds(ElementVisitor* self, int* arRetVal) {
     for (int i = 0; i < 7; ++i) {
         for (int j = 0; j < 4; ++j) {
-            self->v01(p);
-            ++p;
+            self->v01(arRetVal);
+            ++arRetVal;
         }
     }
     return true;
@@ -190,15 +190,15 @@ bool BSPathingStreamRead_Read_Movement_MaxSpeeds(ElementVisitor* self, int* p) {
 
 // @f4 0x14255ae70
 
-extern "C" bool BSPathingStreamWrite_Write_Movement_MaxSpeeds(BSPathingStreamWrite* self, float* values)
+extern "C" bool BSPathingStreamWrite_Write_Movement_MaxSpeeds(BSPathingStreamWrite* self, float* arVal)
 {
     for (int i = 0; i < 7; ++i) {
         for (int j = 0; j < 4; ++j) {
             void** vtbl = *reinterpret_cast<void***>(self);
-            float v = *values;
+            float v = *arVal;
             typedef void (*Fn)(BSPathingStreamWrite*, float);
             reinterpret_cast<Fn>(vtbl[1])(self, v);
-            ++values;
+            ++arVal;
         }
     }
     return true;
@@ -206,17 +206,17 @@ extern "C" bool BSPathingStreamWrite_Write_Movement_MaxSpeeds(BSPathingStreamWri
 
 // @f4 0x14255aee0
 
-extern "C" bool BSPathingStream_Trait_Movement_MaxSpeeds_Read(BSPathingStreamRead* self, uint32_t* data)
+extern "C" bool BSPathingStream_Trait_Movement_MaxSpeeds_Read(BSPathingStreamRead* arStream, uint32_t* arVal)
 {
-    uint32_t* rbx = data;
+    uint32_t* rbx = arVal;
     uint64_t ebp = 7;
     do {
         uint64_t edi = 4;
         do {
-            void** vtable = *reinterpret_cast<void***>(self);
+            void** vtable = *reinterpret_cast<void***>(arStream);
             typedef bool (*Fn)(BSPathingStreamRead*, uint32_t*);
             Fn fn = reinterpret_cast<Fn>(vtable[1]);
-            fn(self, rbx);
+            fn(arStream, rbx);
             rbx += 1;
             --edi;
         } while (edi != 0);
@@ -227,15 +227,15 @@ extern "C" bool BSPathingStream_Trait_Movement_MaxSpeeds_Read(BSPathingStreamRea
 
 // @f4 0x14255af50
 
-extern "C" bool BSPathingStream_Trait_Movement_MaxSpeeds_Write(BSPathingStreamWrite* self, float* values)
+extern "C" bool BSPathingStream_Trait_Movement_MaxSpeeds_Write(BSPathingStreamWrite* arStream, float* arVal)
 {
     for (int i = 0; i < 7; ++i) {
         for (int j = 0; j < 4; ++j) {
-            void** vtbl = *reinterpret_cast<void***>(self);
-            float v = *values;
+            void** vtbl = *reinterpret_cast<void***>(arStream);
+            float v = *arVal;
             typedef void (*Fn)(BSPathingStreamWrite*, float);
-            reinterpret_cast<Fn>(vtbl[1])(self, v);
-            ++values;
+            reinterpret_cast<Fn>(vtbl[1])(arStream, v);
+            ++arVal;
         }
     }
     return true;

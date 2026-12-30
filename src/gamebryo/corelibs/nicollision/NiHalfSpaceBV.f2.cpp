@@ -69,13 +69,13 @@ public:
 
 // src: modding community (NiBoundingVolume::operator==, slot 9, here NiHalfSpaceBV's) and RTTI. Equal when the other
 // volume is a half space with the same plane.
-bool IsEqual(NiHalfSpaceBV* bv, NiHalfSpaceBV* other)
+bool IsEqual(NiHalfSpaceBV* bv, NiHalfSpaceBV* kABV)
 {
-    if (other->Type() != 5) {
+    if (kABV->Type() != 5) {
         return false;
     }
-    if (other->plane.normal.x != bv->plane.normal.x || other->plane.normal.y != bv->plane.normal.y ||
-        other->plane.normal.z != bv->plane.normal.z || other->plane.constant != bv->plane.constant) {
+    if (kABV->plane.normal.x != bv->plane.normal.x || kABV->plane.normal.y != bv->plane.normal.y ||
+        kABV->plane.normal.z != bv->plane.normal.z || kABV->plane.constant != bv->plane.constant) {
         return false;
     }
     return true;
@@ -513,14 +513,14 @@ struct CollisionBox : CollisionVolume
     OrientedBox bounds;
 };
 
-bool NiHalfSpaceBV_HalfSpaceBoxFindIntersect(float duration, const CollisionHalfSpace& plane,
-                   const NiPoint3& planeVelocity, const CollisionBox& box,
-                   const NiPoint3& boxVelocity, float& contactTime,
-                   NiPoint3& contact, bool calcNormals,
-                   NiPoint3& planeNormal, NiPoint3& boxNormal)
+bool NiHalfSpaceBV_HalfSpaceBoxFindIntersect(float fTime, const CollisionHalfSpace& kABV0,
+                   const NiPoint3& kV0, const CollisionBox& kABV1,
+                   const NiPoint3& kV1, float& fIntrTime,
+                   NiPoint3& kIntrPt, bool bCalcNormals,
+                   NiPoint3& kNormal0, NiPoint3& kNormal1)
 {
-    const CollisionPlane& surface = plane.plane;
-    const OrientedBox& bounds = box.bounds;
+    const CollisionPlane& surface = kABV0.plane;
+    const OrientedBox& bounds = kABV1.bounds;
     const NiPoint3& center = bounds.center;
     float projection[3];
     for (int i = 0; i < 3; ++i)
@@ -529,44 +529,44 @@ bool NiHalfSpaceBV_HalfSpaceBoxFindIntersect(float duration, const CollisionHalf
     const float distance = surface.Distance(center);
 
     if (distance >= -radius) {
-        contactTime = 0.0f;
-        contact = surface.normal;
-        contact *= -distance;
-        contact += center;
-        if (calcNormals) {
-            boxNormal = surface.normal;
-            planeNormal = boxNormal;
-            planeNormal *= -1.0f;
+        fIntrTime = 0.0f;
+        kIntrPt = surface.normal;
+        kIntrPt *= -distance;
+        kIntrPt += center;
+        if (bCalcNormals) {
+            kNormal1 = surface.normal;
+            kNormal0 = kNormal1;
+            kNormal0 *= -1.0f;
         }
 
         return true;
     }
 
     NiPoint3 relative;
-    relative = boxVelocity;
-    relative -= planeVelocity;
+    relative = kV1;
+    relative -= kV0;
     const float speed = surface.normal.Dot(relative);
-    if (speed <= 0.0f || distance + speed * duration < -radius)
+    if (speed <= 0.0f || distance + speed * fTime < -radius)
         return false;
-    contactTime = (distance + radius) * (-1.0f / speed);
-    contact = boxVelocity;
-    contact *= contactTime;
-    contact += center;
+    fIntrTime = (distance + radius) * (-1.0f / speed);
+    kIntrPt = kV1;
+    kIntrPt *= fIntrTime;
+    kIntrPt += center;
 
     for (int i = 0; i < 3; ++i) {
         if (fabsf(projection[i]) > 0.001f) {
             if (projection[i] > 0.0f)
-                contact += bounds.axis[i] * bounds.extent[i];
+                kIntrPt += bounds.axis[i] * bounds.extent[i];
             else
-                contact -= bounds.axis[i] * bounds.extent[i];
+                kIntrPt -= bounds.axis[i] * bounds.extent[i];
         }
 
     }
-    if (calcNormals) {
-        planeNormal = surface.normal;
-        planeNormal *= -1.0f;
-        boxNormal = contact;
-        boxNormal -= center;
+    if (bCalcNormals) {
+        kNormal0 = surface.normal;
+        kNormal0 *= -1.0f;
+        kNormal1 = kIntrPt;
+        kNormal1 -= center;
     }
 
     return true;
@@ -645,55 +645,55 @@ struct CollisionHalfSpace : CollisionVolume
 };
 
 // src: reasoned from the moving half-space intersection and contact equations
-bool FindHalfSpaceHalfSpaceContact(float duration, const CollisionHalfSpace& first,
-                                   const CollisionVector& firstVelocity, const CollisionHalfSpace& second,
-                                   const CollisionVector& secondVelocity, float& contactTime,
-                                   CollisionVector& contact, bool calcNormals,
-                                   CollisionVector& firstNormal, CollisionVector& secondNormal)
+bool FindHalfSpaceHalfSpaceContact(float fTime, const CollisionHalfSpace& kABV0,
+                                   const CollisionVector& kV0, const CollisionHalfSpace& kABV1,
+                                   const CollisionVector& kV1, float& fIntrTime,
+                                   CollisionVector& kIntrPt, bool bCalcNormals,
+                                   CollisionVector& kNormal0, CollisionVector& kNormal1)
 {
-    const CollisionPlane& a = first.plane;
-    const CollisionPlane& b = second.plane;
+    const CollisionPlane& a = kABV0.plane;
+    const CollisionPlane& b = kABV1.plane;
     float dot = a.normal.Dot(b.normal);
     if (dot > -0.999999f) {
         float inverse = 1.0f / (1.0f - dot * dot);
         float weightA = (a.constant - dot * b.constant) * inverse;
         float weightB = (b.constant - dot * a.constant) * inverse;
-        contactTime = 0.0f;
-        contact = a.normal;
-        contact *= weightA;
-        contact += b.normal * weightB;
-        if (calcNormals) {
-            firstNormal = a.normal;
-            firstNormal *= -1.0f;
-            secondNormal = b.normal;
-            secondNormal *= -1.0f;
+        fIntrTime = 0.0f;
+        kIntrPt = a.normal;
+        kIntrPt *= weightA;
+        kIntrPt += b.normal * weightB;
+        if (bCalcNormals) {
+            kNormal0 = a.normal;
+            kNormal0 *= -1.0f;
+            kNormal1 = b.normal;
+            kNormal1 *= -1.0f;
         }
         return true;
     }
     if (a.constant <= -b.constant) {
-        contactTime = 0.0f;
+        fIntrTime = 0.0f;
         float separation = a.constant - b.constant;
-        contact = a.normal;
-        contact *= separation;
-        if (calcNormals) {
-            secondNormal = a.normal;
-            firstNormal = b.normal;
+        kIntrPt = a.normal;
+        kIntrPt *= separation;
+        if (bCalcNormals) {
+            kNormal1 = a.normal;
+            kNormal0 = b.normal;
         }
         return true;
     }
     CollisionVector relative;
-    relative = secondVelocity;
-    relative -= firstVelocity;
+    relative = kV1;
+    relative -= kV0;
     float speed = a.normal.Dot(relative);
-    if (speed <= 0.0f || a.constant > duration * speed - b.constant)
+    if (speed <= 0.0f || a.constant > fTime * speed - b.constant)
         return false;
-    contactTime = (a.constant + b.constant) / speed;
-    contact = firstVelocity;
-    contact *= contactTime;
-    contact += a.normal * a.constant;
-    if (calcNormals) {
-        secondNormal = a.normal;
-        firstNormal = b.normal;
+    fIntrTime = (a.constant + b.constant) / speed;
+    kIntrPt = kV0;
+    kIntrPt *= fIntrTime;
+    kIntrPt += a.normal * a.constant;
+    if (bCalcNormals) {
+        kNormal1 = a.normal;
+        kNormal0 = b.normal;
     }
     return true;
 }
@@ -764,85 +764,85 @@ struct CollisionHalfSpace : CollisionVolume
 
 
 // src: reasoned from the half-space and moving triangle contact test
-bool FindHalfSpaceTriangleContact(float duration, const CollisionHalfSpace& halfSpace,
-                                  const CollisionVector& planeVelocity, const CollisionVector& a,
-                                  const CollisionVector& b, const CollisionVector& c,
-                                  const CollisionVector& triangleVelocity, float& contactTime,
-                                  CollisionVector& contact, bool calcNormals,
-                                  CollisionVector& planeNormal, CollisionVector& triangleNormal)
+bool FindHalfSpaceTriangleContact(float fTime, const CollisionHalfSpace& kABV0,
+                                  const CollisionVector& kV0, const CollisionVector& kVert0,
+                                  const CollisionVector& kVert1, const CollisionVector& kVert2,
+                                  const CollisionVector& kV1, float& fIntrTime,
+                                  CollisionVector& kIntrPt, bool bCalcNormals,
+                                  CollisionVector& kNormal0, CollisionVector& kNormal1)
 {
-    const CollisionPlane& plane = halfSpace.plane;
-    float distanceA = plane.Distance(a);
+    const CollisionPlane& plane = kABV0.plane;
+    float distanceA = plane.Distance(kVert0);
     if (distanceA >= 0.0f) {
-        contactTime = 0.0f;
-        contact = a;
-        if (calcNormals) {
-            triangleNormal = plane.normal;
-            planeNormal = triangleNormal;
-            planeNormal *= -1.0f;
+        fIntrTime = 0.0f;
+        kIntrPt = kVert0;
+        if (bCalcNormals) {
+            kNormal1 = plane.normal;
+            kNormal0 = kNormal1;
+            kNormal0 *= -1.0f;
         }
         return true;
     }
-    float distanceB = plane.Distance(b);
+    float distanceB = plane.Distance(kVert1);
     if (distanceB >= 0.0f) {
-        contactTime = 0.0f;
-        contact = b;
-        if (calcNormals) {
-            triangleNormal = plane.normal;
-            planeNormal = triangleNormal;
-            planeNormal *= -1.0f;
+        fIntrTime = 0.0f;
+        kIntrPt = kVert1;
+        if (bCalcNormals) {
+            kNormal1 = plane.normal;
+            kNormal0 = kNormal1;
+            kNormal0 *= -1.0f;
         }
         return true;
     }
-    float distanceC = plane.Distance(c);
+    float distanceC = plane.Distance(kVert2);
     if (distanceC >= 0.0f) {
-        contactTime = 0.0f;
-        contact = c;
-        if (calcNormals) {
-            triangleNormal = plane.normal;
-            planeNormal = triangleNormal;
-            planeNormal *= -1.0f;
+        fIntrTime = 0.0f;
+        kIntrPt = kVert2;
+        if (bCalcNormals) {
+            kNormal1 = plane.normal;
+            kNormal0 = kNormal1;
+            kNormal0 *= -1.0f;
         }
         return true;
     }
 
     CollisionVector relative;
-    relative = triangleVelocity;
-    relative -= planeVelocity;
+    relative = kV1;
+    relative -= kV0;
     float speed = plane.normal.Dot(relative);
     if (speed <= 0.0f)
         return false;
-    float threshold = -(speed * duration);
+    float threshold = -(speed * fTime);
     if (distanceA < threshold && distanceB < threshold && distanceC < threshold)
         return false;
 
     if (distanceA >= distanceB) {
         if (distanceA >= distanceC) {
-            contactTime = -distanceA / speed;
-            contact = triangleVelocity;
-            contact *= duration;
-            contact += a;
+            fIntrTime = -distanceA / speed;
+            kIntrPt = kV1;
+            kIntrPt *= fTime;
+            kIntrPt += kVert0;
         } else {
-            contactTime = -distanceC / speed;
-            contact = triangleVelocity;
-            contact *= duration;
-            contact += c;
+            fIntrTime = -distanceC / speed;
+            kIntrPt = kV1;
+            kIntrPt *= fTime;
+            kIntrPt += kVert2;
         }
     } else if (distanceB >= distanceC) {
-        contactTime = -distanceB / speed;
-        contact = triangleVelocity;
-        contact *= duration;
-        contact += b;
+        fIntrTime = -distanceB / speed;
+        kIntrPt = kV1;
+        kIntrPt *= fTime;
+        kIntrPt += kVert1;
     } else {
-        contactTime = -distanceC / speed;
-        contact = triangleVelocity;
-        contact *= duration;
-        contact += c;
+        fIntrTime = -distanceC / speed;
+        kIntrPt = kV1;
+        kIntrPt *= fTime;
+        kIntrPt += kVert2;
     }
-    if (calcNormals) {
-        triangleNormal = plane.normal;
-        planeNormal = triangleNormal;
-        planeNormal *= -1.0f;
+    if (bCalcNormals) {
+        kNormal1 = plane.normal;
+        kNormal0 = kNormal1;
+        kNormal0 *= -1.0f;
     }
     return true;
 }

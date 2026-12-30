@@ -157,12 +157,12 @@ namespace BSTextureArray {
     void MasterTextureDB::UpdateMappings()
     {
         pendingMappingsLock.Lock();
-        BSTArray<MasterTexture*, BSScrapArrayAllocator> textures(pendingMappings);
+        BSTArray<MasterTexture*, BSScrapArrayAllocator> processMappingsA(pendingMappings);
         pendingMappings.clear();
         pendingMappingsLock.Unlock();
 
-        MasterTexture** it = textures.begin();
-        MasterTexture** last = textures.end();
+        MasterTexture** it = processMappingsA.begin();
+        MasterTexture** last = processMappingsA.end();
         for (; it != last; ++it) {
             (*it)->UpdateMapping();
         }

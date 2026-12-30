@@ -111,14 +111,14 @@ public:
     static void appendTriangleIndices(const hkMeshSection& section, hkArray<hkUint32>& indicesOut);
 };
 
-void hkMeshPrimitiveUtil::appendTriangleIndices(hkMeshSection::PrimitiveType type, int numIndices, int indexBase, hkArrayBase<hkUint16>& indicesOut, hkMemoryAllocator& alloc)
+void hkMeshPrimitiveUtil::appendTriangleIndices(hkMeshSection::PrimitiveType primType, int numVertices, int indexBase, hkArrayBase<hkUint16>& indicesOut, hkMemoryAllocator& a)
 {
-    switch (type)
+    switch (primType)
     {
         case hkMeshSection::PRIMITIVE_TYPE_TRIANGLE_LIST:
         {
-            hkUint16* dst = indicesOut._expandBy(alloc, numIndices);
-            for (int i = 0; i < numIndices; i++)
+            hkUint16* dst = indicesOut._expandBy(a, numVertices);
+            for (int i = 0; i < numVertices; i++)
             {
                 *dst++ = hkUint16(i + indexBase);
             }
@@ -126,9 +126,9 @@ void hkMeshPrimitiveUtil::appendTriangleIndices(hkMeshSection::PrimitiveType typ
         }
         case hkMeshSection::PRIMITIVE_TYPE_TRIANGLE_STRIP:
         {
-            const int numTriangles = numIndices - 2;
-            hkUint16* dst = indicesOut._expandBy(alloc, numTriangles * 3);
-            for (int i = 2; i < numIndices; i++)
+            const int numTriangles = numVertices - 2;
+            hkUint16* dst = indicesOut._expandBy(a, numTriangles * 3);
+            for (int i = 2; i < numVertices; i++)
             {
                 *dst++ = hkUint16(indexBase + i - 2);
                 if ((i & 1) == 0)
@@ -219,14 +219,14 @@ public:
     static void appendTriangleIndices(const hkMeshSection& section, hkArray<hkUint32>& indicesOut);
 };
 
-void hkMeshPrimitiveUtil::appendTriangleIndices(hkMeshSection::PrimitiveType type, int numIndices, int indexBase, hkArray<hkUint32>& indicesOut)
+void hkMeshPrimitiveUtil::appendTriangleIndices(hkMeshSection::PrimitiveType primType, int numVertices, int indexBase, hkArray<hkUint32>& indicesOut)
 {
-    switch (type)
+    switch (primType)
     {
         case hkMeshSection::PRIMITIVE_TYPE_TRIANGLE_LIST:
         {
-            hkUint32* dst = indicesOut.expandBy(numIndices);
-            for (int i = 0; i < numIndices; i++)
+            hkUint32* dst = indicesOut.expandBy(numVertices);
+            for (int i = 0; i < numVertices; i++)
             {
                 *dst++ = hkUint16(i + indexBase);
             }
@@ -234,9 +234,9 @@ void hkMeshPrimitiveUtil::appendTriangleIndices(hkMeshSection::PrimitiveType typ
         }
         case hkMeshSection::PRIMITIVE_TYPE_TRIANGLE_STRIP:
         {
-            const int numTriangles = numIndices - 2;
+            const int numTriangles = numVertices - 2;
             hkUint32* dst = indicesOut.expandBy(numTriangles * 3);
-            for (int i = 2; i < numIndices; i++)
+            for (int i = 2; i < numVertices; i++)
             {
                 *dst++ = hkUint32(indexBase + i - 2);
                 if ((i & 1) == 0)
@@ -330,9 +330,9 @@ public:
 // hkString::memCpy; the symbol map files this address under hkString::memSet (identical code was folded).
 void hkString_memCpy(void* dst, const void* src, int numBytes);
 
-void hkMeshPrimitiveUtil::appendTriangleIndices16(hkMeshSection::PrimitiveType type, const hkUint16* srcIndices, int numIndices, int indexBase, hkArray<hkUint16>& indicesOut)
+void hkMeshPrimitiveUtil::appendTriangleIndices16(hkMeshSection::PrimitiveType primType, const hkUint16* srcIndices, int numIndices, int indexBase, hkArray<hkUint16>& indicesOut)
 {
-    switch (type)
+    switch (primType)
     {
         case hkMeshSection::PRIMITIVE_TYPE_TRIANGLE_LIST:
         {
@@ -446,9 +446,9 @@ public:
     static void appendTriangleIndices(const hkMeshSection& section, hkArray<hkUint32>& indicesOut);
 };
 
-void hkMeshPrimitiveUtil::appendTriangleIndices32(hkMeshSection::PrimitiveType type, const hkUint32* srcIndices, int numIndices, int indexBase, hkArray<hkUint32>& indicesOut)
+void hkMeshPrimitiveUtil::appendTriangleIndices32(hkMeshSection::PrimitiveType primType, const hkUint32* srcIndices, int numIndices, int indexBase, hkArray<hkUint32>& indicesOut)
 {
-    switch (type)
+    switch (primType)
     {
         case hkMeshSection::PRIMITIVE_TYPE_TRIANGLE_LIST:
         {

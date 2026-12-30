@@ -43,7 +43,7 @@ void SendLoadingMenuMessage(::UI_MESSAGE_TYPE aeType, ::BSFixedString const & ar
     uint8_t *this_00;
     uint8_t *v2;
     bool v4;
-    uint8_t *s28 [2];
+    uint8_t *pdata [2];
 
     v4 = BSTSingletonSDMBase_pinstanceS_UIMessageQueue != (uint8_t *)0x0;
     MemoryContextScope ctx0(0x42);
@@ -60,15 +60,15 @@ void SendLoadingMenuMessage(::UI_MESSAGE_TYPE aeType, ::BSFixedString const & ar
         else {
             this_00 = (uint8_t *)0x0;
         }
-        s28[0] = this_00;
+        pdata[0] = this_00;
         BSFixedString_operator_assign((uint8_t *)(this_00 + 0x18),a2);
         *(uint8_t **)(this_00 + 0x20) = a3;
         this_00[0x28] = (uint8_t)abInterior;
         self = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
         v2 = ((uint8_t *)&(::InterfaceStrings::QLoadingMenu()));
-        UIMessageQueue_AddMessage_LoadingMenuData (self,v2,a1, (uint8_t *)s28);
-        if (s28[0] != (uint8_t *)0x0) {
-            (*(vfunc_t *)**(uint64_t **)s28[0])(s28[0],1);
+        UIMessageQueue_AddMessage_LoadingMenuData (self,v2,a1, (uint8_t *)pdata);
+        if (pdata[0] != (uint8_t *)0x0) {
+            (*(vfunc_t *)**(uint64_t **)pdata[0])(pdata[0],1);
         }
     }
     return;

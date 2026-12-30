@@ -194,18 +194,18 @@ void MainMenu::StartMenuBase_InitializeMovie()
     if (!BSScaleformManager_LoadMovie(BSTSingletonSDMBase_pinstanceS_BSScaleformManager, this, &uiMovie, "MainMenu", "root1.Menu_mc", 1, 0.0f))
         return;
 
-    Value version;
-    bool gotVersion = GetMember(&menuObj, "dataVersion", &version);
-    StartMenuBase_DLC_DataVersion = gotVersion ? version.data.uintValue : StartMenuBase_DLC_DataVersion;
+    Value dataVersionVal;
+    bool gotVersion = GetMember(&menuObj, "dataVersion", &dataVersionVal);
+    StartMenuBase_DLC_DataVersion = gotVersion ? dataVersionVal.data.uintValue : StartMenuBase_DLC_DataVersion;
 
     float aspect = (float)BSGraphics_gState_uiBackBufferWidth / (float)BSGraphics_gState_uiBackBufferHeight;
     if (fabsf(real_3fcccccd - aspect) <= real_38d1b717) {
-        Value loading;
-        if (GetMember(&menuObj, "BlackLoading_mc", &loading)) {
-            SetNumber(&loading, "height", real_4089100000000000);
-            SetNumber(&loading, str_y, real_c044000000000000);
+        Value blackBackground;
+        if (GetMember(&menuObj, "BlackLoading_mc", &blackBackground)) {
+            SetNumber(&blackBackground, "height", real_4089100000000000);
+            SetNumber(&blackBackground, str_y, real_c044000000000000);
         }
-        ReleaseValue(&loading);
+        ReleaseValue(&blackBackground);
     }
 
     BSGFxObject_make_unique_ptr_Movie_14(&buttonHintBar, uiMovie, "root1.Menu_mc");
@@ -292,5 +292,5 @@ void MainMenu::StartMenuBase_InitializeMovie()
     GameMenuBase_SetUpButtonBar(this, buttonHintBar.bar, "ButtonHintBar_mc", 3);
     OnMenuReady();
     Scaleform_GFx_Value_ObjectInterface_Invoke(menuObj.objectInterface, menuObj.data.object, 0, "InitMenu", 0, 0, menuObj.IsDisplayObject());
-    ReleaseValue(&version);
+    ReleaseValue(&dataVersionVal);
 }

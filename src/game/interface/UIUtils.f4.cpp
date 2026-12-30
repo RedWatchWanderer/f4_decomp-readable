@@ -493,7 +493,7 @@ public:
 
 namespace UIUtils {
 // src: PC_PDB_2019 0x1412c1230
-void CreateManagedString(Scaleform::GFx::Movie& movie, Scaleform::GFx::Value* value, const char* text)
+void CreateManagedString(Scaleform::GFx::Movie& arMovie, Scaleform::GFx::Value* apDestVal, const char* text)
 {
     const size_t length = std::strlen(text);
     bool valid = true;
@@ -518,17 +518,17 @@ transcode: {
         for (unsigned int i = 0; i < length; ++i) {
             encodedLength += GetUtf8SequenceLength(text[i] & 0xff);
         }
-        MemoryManager::AutoScrapBuffer buffer(encodedLength + 1, 8);
-        __int64 offset = 0;
+        MemoryManager::AutoScrapBuffer UTFString(encodedLength + 1, 8);
+        __int64 ioffset = 0;
         for (unsigned int i = 0; i < length; ++i)
-            Scaleform::UTF8Util::EncodeChar(buffer.GetBuffer(), &offset, text[i] & 0xff);
-        buffer.GetBuffer()[encodedLength] = '\0';
-        movie.CreateString(value, buffer.GetBuffer());
+            Scaleform::UTF8Util::EncodeChar(UTFString.GetBuffer(), &ioffset, text[i] & 0xff);
+        UTFString.GetBuffer()[encodedLength] = '\0';
+        arMovie.CreateString(apDestVal, UTFString.GetBuffer());
     }
     return;
 
 copyUtf8:
-    movie.CreateString(value, text);
+    arMovie.CreateString(apDestVal, text);
 }
 }
 }   // namespace ns_UIUtils_CreateManagedString
@@ -671,10 +671,10 @@ namespace UIUtils {
 void SetText(Scaleform::GFx::Value& object, const char* text, bool html, bool updateSize);
 
 // Sets the text of a text field of a movie.
-void SetText(Scaleform::GFx::Value& object, const char* text, bool html, bool updateSize)
+void SetText(Scaleform::GFx::Value& arTextField, const char* apText, bool abHTML, bool abCapitalize)
 {
-    Scaleform::GFx::Value args[3] = { text, html, updateSize };
-    object.Invoke("SetText", 0, args, 3);
+    Scaleform::GFx::Value args[3] = { apText, abHTML, abCapitalize };
+    arTextField.Invoke("SetText", 0, args, 3);
 }
 }
 }   // namespace ns_UIUtils_SetText
@@ -991,17 +991,17 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR::ForEachInventoryItem(void* value, bool skip) {
+void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalContainer) {
     BGSInventoryList* owner = pInventoryList;
     if (owner) {
         LockHold hold(&owner->RWLock);
-        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_d5ef2ffd(&owner->DataA, value);
-    } else if (!skip) {
+        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_d5ef2ffd(&owner->DataA, arFunctor);
+    } else if (!abSkipIfOriginalContainer) {
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
             Pair pair;
             pair.first = BGSInventoryItem_GetScratchItem();
-            pair.second = value;
+            pair.second = arFunctor;
             TESContainer_ForEachContainerObject_lambda_b99633af(manager, &pair);
         }
     }
@@ -1050,17 +1050,17 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR::ForEachInventoryItem(void* value, bool skip) {
+void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalContainer) {
     BGSInventoryList* owner = pInventoryList;
     if (owner) {
         LockHold hold(&owner->RWLock);
-        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_94c0b251(&owner->DataA, value);
-    } else if (!skip) {
+        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_94c0b251(&owner->DataA, arFunctor);
+    } else if (!abSkipIfOriginalContainer) {
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
             Pair pair;
             pair.first = BGSInventoryItem_GetScratchItem();
-            pair.second = value;
+            pair.second = arFunctor;
             TESContainer_ForEachContainerObject_lambda_486639bd(manager, &pair);
         }
     }

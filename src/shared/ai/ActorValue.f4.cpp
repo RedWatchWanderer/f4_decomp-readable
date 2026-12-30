@@ -137,7 +137,7 @@ extern void std_function_float_cdecl_ActorValueOwner_ActorValueInfo_operator_ass
 
 // ActorValue::RegisterActorValue  src: PDB 1.10.155
 ActorValueInfo* ActorValue::RegisterActorValue(int aiOldActorValue, const char* apEditorID, int aeAVType,
-                                               uint32_t auiSortIndex, uint32_t auFlags, DerivationFunction aDerivationFunction,
+                                               uint32_t auiSortIndex, uint32_t auFlags, DerivationFunction apDerivationFunction,
                                                uint32_t auiNumDependentActorValues, ...)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
@@ -151,7 +151,7 @@ ActorValueInfo* ActorValue::RegisterActorValue(int aiOldActorValue, const char* 
         info = nullptr;
 
     info->uiSortIndex = auiSortIndex;
-    std_function_float_cdecl_ActorValueOwner_ActorValueInfo_operator_assign(&info->pDerivationFunction, &aDerivationFunction);
+    std_function_float_cdecl_ActorValueOwner_ActorValueInfo_operator_assign(&info->pDerivationFunction, &apDerivationFunction);
 
     uint32_t uiDependentCount = auiNumDependentActorValues < 15 ? auiNumDependentActorValues : 15;
     info->uiNumDependentActorValues = uiDependentCount;
@@ -447,10 +447,10 @@ struct Obj
     int type;                   // 0x170
 };
 
-int ActorValue_lambda_c07e0742_operator_call(void* unused, Obj* obj)
+int ActorValue_lambda_c07e0742_operator_call(void* unused, Obj* apInfo)
 {
-    if (obj && obj->type == 5)
-        std_function_operator_assign_Actor(&obj->sub, Callback(Actor_ConditionModifiedCallback));
+    if (apInfo && apInfo->type == 5)
+        std_function_operator_assign_Actor(&apInfo->sub, Callback(Actor_ConditionModifiedCallback));
     return 1;
 }
 }   // namespace ns_ActorValue_lambda_c07e0742_operator_call

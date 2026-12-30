@@ -323,12 +323,12 @@ struct CountVisitContext { uint32_t* count; };
 extern void BSVisit_TraverseScenegraphGeometries_lambda_1124bcae(void* source, CountVisitContext* context);
 
 // src: reasoned name; accumulates the count produced by the source visitor.
-uint32_t CountVisitedObjects(void* source)
+uint32_t CountVisitedObjects(void* ap3D)
 {
-    uint32_t count = 0;
-    CountVisitContext context = { &count };
-    BSVisit_TraverseScenegraphGeometries_lambda_1124bcae(source, &context);
-    return count;
+    uint32_t uimaterialCount = 0;
+    CountVisitContext context = { &uimaterialCount };
+    BSVisit_TraverseScenegraphGeometries_lambda_1124bcae(ap3D, &context);
+    return uimaterialCount;
 }
 }   // namespace ns_BGSModelMaterialSwap_CountMaterials
 
@@ -399,9 +399,9 @@ struct KindCounter
 	int32_t BGSModelMaterialSwap_lambda_1124bcae_operator_call(CountTarget* a_target);
 };
 
-int32_t KindCounter::BGSModelMaterialSwap_lambda_1124bcae_operator_call(CountTarget* a_target)
+int32_t KindCounter::BGSModelMaterialSwap_lambda_1124bcae_operator_call(CountTarget* apGeometry)
 {
-	NiObject* object = a_target->object;
+	NiObject* object = apGeometry->object;
 	if (object && (object->IsKindOf(&BSLightingShaderProperty_ms_RTTI) || object->IsKindOf(&BSEffectShaderProperty_ms_RTTI))) {
 		if (BSFixedString_QLength(object->state))
 			++*count;
@@ -417,10 +417,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSModelMaterialSwap_lambda_684d543f_operator_call(const uint32_t& key, void* const& item)
+bool BGSModelMaterialSwap_lambda_684d543f_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -433,10 +433,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSModelMaterialSwap_lambda_d3f6a713_operator_call(const uint32_t& key, void* const& item)
+bool BGSModelMaterialSwap_lambda_d3f6a713_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -447,9 +447,9 @@ namespace ns_BGSModelMaterialSwap_lambda_464b474c_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool BGSModelMaterialSwap_lambda_464b474c_operator_call(void*, void* entry)
+bool BGSModelMaterialSwap_lambda_464b474c_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSModelMaterialSwap_lambda_464b474c_operator_call
@@ -460,9 +460,9 @@ namespace ns_BGSModelMaterialSwap_lambda_464b474c_helper_func_cdecl {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool BGSModelMaterialSwap_lambda_464b474c_helper_func_cdecl(void** handle)
+bool BGSModelMaterialSwap_lambda_464b474c_helper_func_cdecl(void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSModelMaterialSwap_lambda_464b474c_helper_func_cdecl
@@ -474,10 +474,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSModelMaterialSwap_lambda_d1d776fa_operator_call(void* context, ManagedObject* const& object)
+bool BGSModelMaterialSwap_lambda_d1d776fa_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -494,10 +494,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSModelMaterialSwap_lambda_d1d776fa_helper_func_cdecl(ManagedObject* const& object)
+bool BGSModelMaterialSwap_lambda_d1d776fa_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -587,15 +587,15 @@ extern TESFile* TESForm_GetFile(TESForm* owner, int index);
 extern void TESForm_AddCompileIndex(uint32_t& id, TESFile* file);
 extern TESForm* TESForm_GetFormByNumericID(uint32_t id);
 
-bool TESForm_InitItemTT_BGSMaterialSwap(FormReference<BGSMaterialSwap>& reference, uint32_t& id, TESForm* owner)
+bool TESForm_InitItemTT_BGSMaterialSwap(FormReference<BGSMaterialSwap>& apData, uint32_t& auiID, TESForm* apOwner)
 {
     bool resolved = true;
-    id = reference.id;
-    if (id && owner) {
-        TESForm_AddCompileIndex(id, TESForm_GetFile(owner, -1));
-        TESForm* form = TESForm_GetFormByNumericID(id);
-        reference.form = dynamic_cast<BGSMaterialSwap*>(form);
-        resolved = reference.form != 0;
+    auiID = apData.id;
+    if (auiID && apOwner) {
+        TESForm_AddCompileIndex(auiID, TESForm_GetFile(apOwner, -1));
+        TESForm* form = TESForm_GetFormByNumericID(auiID);
+        apData.form = dynamic_cast<BGSMaterialSwap*>(form);
+        resolved = apData.form != 0;
     }
     return resolved;
 }
@@ -633,13 +633,13 @@ struct Node {
 int BGSModelMaterialSwap_lambda_1124bcae_operator_call(void* visitor, Leaf* leaf);
 
 // Walks the object and its children depth first, handing every leaf to the visitor until it answers 1.
-int BSVisit_TraverseScenegraphGeometries_lambda_1124bcae(NiAVObject* object, void* visitor)
+int BSVisit_TraverseScenegraphGeometries_lambda_1124bcae(NiAVObject* apAVObject, void* visitor)
 {
     int result = 0;
-    if (object) {
-        if (Leaf* leaf = object->AsLeaf()) {
+    if (apAVObject) {
+        if (Leaf* leaf = apAVObject->AsLeaf()) {
             result = BGSModelMaterialSwap_lambda_1124bcae_operator_call(visitor, leaf);
-        } else if (Node* node = object->AsNode()) {
+        } else if (Node* node = apAVObject->AsNode()) {
             uint32_t count = node->count;
             for (uint32_t i = 0; i < count; ++i) {
                 if (result == 1)
@@ -683,13 +683,13 @@ struct Node {
 int BGSModelMaterialSwap_lambda_c3b424f4_operator_call(void* visitor, Leaf* leaf);
 
 // Walks the object and its children depth first, handing every leaf to the visitor until it answers 1.
-int BSVisit_TraverseScenegraphGeometries_lambda_c3b424f4(NiAVObject* object, void* visitor)
+int BSVisit_TraverseScenegraphGeometries_lambda_c3b424f4(NiAVObject* apAVObject, void* visitor)
 {
     int result = 0;
-    if (object) {
-        if (Leaf* leaf = object->AsLeaf()) {
+    if (apAVObject) {
+        if (Leaf* leaf = apAVObject->AsLeaf()) {
             result = BGSModelMaterialSwap_lambda_c3b424f4_operator_call(visitor, leaf);
-        } else if (Node* node = object->AsNode()) {
+        } else if (Node* node = apAVObject->AsNode()) {
             uint32_t count = node->count;
             for (uint32_t i = 0; i < count; ++i) {
                 if (result == 1)
@@ -812,10 +812,10 @@ namespace ns_TESForm_DefaultFormIDResolver_BGSMaterialSwap_operator_call {
 extern TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 
 // src: RTTI for TESForm and BGSMaterialSwap; looks up a form and checks the requested type.
-BGSMaterialSwap* LookupMaterialSwap(void* context, const uint32_t* formID)
+BGSMaterialSwap* LookupMaterialSwap(void* context, const uint32_t* auiID)
 {
     (void)context;
-    return dynamic_cast<BGSMaterialSwap*>(TESForm_GetFormByNumericID(*formID));
+    return dynamic_cast<BGSMaterialSwap*>(TESForm_GetFormByNumericID(*auiID));
 }
 }   // namespace ns_TESForm_DefaultFormIDResolver_BGSMaterialSwap_operator_call
 
@@ -969,11 +969,11 @@ public:
     virtual Node* getParent() { return 0; }
 };
 
-bool NiObject_IsKindOf_BGSModelMaterialSwap(Iface* self, Iface* target)
+bool NiObject_IsKindOf_BGSModelMaterialSwap(Iface* self, Iface* pkRTTI)
 {
     Node* p = self->getParent();
     while (p) {
-        if ((Iface*)p == target)
+        if ((Iface*)p == pkRTTI)
             return true;
         p = p->next;
     }
@@ -995,13 +995,13 @@ public:
     virtual Node* getParent() { return 0; }
 };
 
-bool NiObject_IsKindOf_BGSModelMaterialSwap_2(Iface* target, Iface* self)
+bool NiObject_IsKindOf_BGSModelMaterialSwap_2(Iface* pkRTTI, Iface* pkObject)
 {
-    if (!self)
+    if (!pkObject)
         return false;
-    Node* p = self->getParent();
+    Node* p = pkObject->getParent();
     while (p) {
-        if ((Iface*)p == target)
+        if ((Iface*)p == pkRTTI)
             return true;
         p = p->next;
     }
@@ -1056,9 +1056,9 @@ struct LinkQueue {
     LinkNode** tail;        // +0x10 slot the next node is linked into
 };
 
-void BSResource_EntryQueue_Push_BSShaderData(LinkQueue* queue, LinkNode* node)
+void BSResource_EntryQueue_Push_BSShaderData(LinkQueue* queue, LinkNode* apEntry)
 {
-    if (!node) return;
+    if (!apEntry) return;
 
     unsigned long count = 0;
     while (_InterlockedCompareExchange((long*)&queue->lock.owningThread, 1, 0) != 0) {
@@ -1071,8 +1071,8 @@ void BSResource_EntryQueue_Push_BSShaderData(LinkQueue* queue, LinkNode* node)
     }
 
     _mm_mfence();
-    *queue->tail = node;
-    queue->tail = &node->next;
+    *queue->tail = apEntry;
+    queue->tail = &apEntry->next;
     _mm_mfence();
 
     _InterlockedExchange((long*)&queue->lock.owningThread, 0);
@@ -1130,12 +1130,12 @@ struct PendingOwner
 };
 
 // Queues the node on the previous frame's list.
-void PendingOwner::BSResource_EntryDBBase_QueueRelease(PendingNode* node)
+void PendingOwner::BSResource_EntryDBBase_QueueRelease(PendingNode* apEntry)
 {
     PendingRing& ring = GetRing();
     uint32_t previous = ring.frame + 31;
     const uint32_t* index = &previous;
-    BSResource_EntryQueue_Push_BSShaderData(&ring.queues[*index & 31], node);
+    BSResource_EntryQueue_Push_BSShaderData(&ring.queues[*index & 31], apEntry);
 }
 }   // namespace ns_BSResource_EntryDBBase_QueueRelease
 

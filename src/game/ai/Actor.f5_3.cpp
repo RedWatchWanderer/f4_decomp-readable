@@ -359,10 +359,10 @@ void Actor::CalculateDetectionFormula(Actor& arTarget, DetectionData& arDetectio
                         eventDetectionData.fSoundDetectionDistance = range;
                         eventDetectionData.fVisualDetectionDistance = range;
                         if (d2 < range * range) {
-                            NiPointer<TESObjectREFR> spevent;
-                            BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(ev->hRef, spevent);
-                            if (spevent.m_pObject)
-                                eventDetectionData.b360LOS = CalculateLOS(spevent.m_pObject, rEventLocation, DEG_360_Actor);
+                            NiPointer<TESObjectREFR> speventRef;
+                            BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(ev->hRef, speventRef);
+                            if (speventRef.m_pObject)
+                                eventDetectionData.b360LOS = CalculateLOS(speventRef.m_pObject, rEventLocation, DEG_360_Actor);
                             else
                                 eventDetectionData.b360LOS = CalculateLOS(rEventLocation, DEG_360_Actor);
                             if (eventDetectionData.b360LOS) {

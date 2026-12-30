@@ -90,16 +90,16 @@ public:
 };
 
 // Splits a weight between two named nodes: the first gets weight, the second the rest of 1, neither below zero.
-bool NiControllerManager::NiControllerManager_SetSumWeight(const BSFixedString& first, const BSFixedString& second, float weight)
+bool NiControllerManager::NiControllerManager_SetSumWeight(const BSFixedString& kSourceSequenceName, const BSFixedString& kDestSequenceName, float fWeight)
 {
     NiControllerSequence* firstNode;
     NiControllerSequence* secondNode;
-    if (nodes.Find(first, firstNode) && nodes.Find(second, secondNode)) {
-        firstNode->weight = weight;
+    if (nodes.Find(kSourceSequenceName, firstNode) && nodes.Find(kDestSequenceName, secondNode)) {
+        firstNode->weight = fWeight;
         if (firstNode->weight < 0.0f) {
             firstNode->weight = 0.0f;
         }
-        secondNode->weight = 1.0f - weight;
+        secondNode->weight = 1.0f - fWeight;
         if (secondNode->weight < 0.0f) {
             secondNode->weight = 0.0f;
         }
@@ -142,27 +142,27 @@ struct NiBlendAccumTransformInterpolator
 };
 
 // src: reasoned name — copies the set values, skipping the unset sentinel.
-void NiBlendAccumTransformInterpolator::SetAccumulatedTransform(const NiQuatTransform& source)
+void NiBlendAccumTransformInterpolator::SetAccumulatedTransform(const NiQuatTransform& kTransform)
 {
-    float fField00 = source.m_kTranslate_x;
+    float fField00 = kTransform.m_kTranslate_x;
     float sentinel = real_ff7fffff;
     if (fField00 != sentinel)
     {
         m_kAccumulatedTransformValue_m_kTranslate_x = fField00;
-        m_kAccumulatedTransformValue_m_kTranslate_y = source.m_kTranslate_y;
-        m_kAccumulatedTransformValue_m_kTranslate_z = source.m_kTranslate_z;
+        m_kAccumulatedTransformValue_m_kTranslate_y = kTransform.m_kTranslate_y;
+        m_kAccumulatedTransformValue_m_kTranslate_z = kTransform.m_kTranslate_z;
     }
 
-    if (source.m_kRotate_m_fX != sentinel)
+    if (kTransform.m_kRotate_m_fX != sentinel)
     {
-        m_kAccumulatedTransformValue_m_kRotate_m_fW = source.m_kRotate_m_fW;
-        m_kAccumulatedTransformValue_m_kRotate_m_fX = source.m_kRotate_m_fX;
-        m_kAccumulatedTransformValue_m_kRotate_m_fY = source.m_kRotate_m_fY;
-        m_kAccumulatedTransformValue_m_kRotate_m_fZ = source.m_kRotate_m_fZ;
+        m_kAccumulatedTransformValue_m_kRotate_m_fW = kTransform.m_kRotate_m_fW;
+        m_kAccumulatedTransformValue_m_kRotate_m_fX = kTransform.m_kRotate_m_fX;
+        m_kAccumulatedTransformValue_m_kRotate_m_fY = kTransform.m_kRotate_m_fY;
+        m_kAccumulatedTransformValue_m_kRotate_m_fZ = kTransform.m_kRotate_m_fZ;
     }
 
-    if (source.m_fScale != sentinel)
-        m_kAccumulatedTransformValue_m_fScale = source.m_fScale;
+    if (kTransform.m_fScale != sentinel)
+        m_kAccumulatedTransformValue_m_fScale = kTransform.m_fScale;
 
     m_uField70 = 1;
 }

@@ -21,11 +21,11 @@
 // @f4 0x1402a2c30
 namespace ns_BGSCharacterMorph_Transform_operator_assign {
 struct LocalS { uint32_t f0,f1,f2,f3,f4,f5,f6,f7,f8; };
-void BGSCharacterMorph_Transform_operator_assign(LocalS* self, LocalS* src)
+void BGSCharacterMorph_Transform_operator_assign(LocalS* self, LocalS* arCopy)
 {
-    self->f0 = src->f0; self->f1 = src->f1; self->f2 = src->f2;
-    self->f3 = src->f3; self->f4 = src->f4; self->f5 = src->f5;
-    self->f6 = src->f6; self->f7 = src->f7; self->f8 = src->f8;
+    self->f0 = arCopy->f0; self->f1 = arCopy->f1; self->f2 = arCopy->f2;
+    self->f3 = arCopy->f3; self->f4 = arCopy->f4; self->f5 = arCopy->f5;
+    self->f6 = arCopy->f6; self->f7 = arCopy->f7; self->f8 = arCopy->f8;
 }
 }   // namespace ns_BGSCharacterMorph_Transform_operator_assign
 
@@ -387,10 +387,10 @@ static BSContainer::ForEachResult BGSCharacterMorph_lambda_8bf1454f_operator_cal
 // src: PC_PDB_2019 0x1402a35e0
 unsigned int BGSCharacterMorph::FacialBoneRegion::GetEffectiveAxes() const
 {
-    unsigned int uiAxes = 0;
-    const AxesCollector kCollector = { &uiAxes };
+    unsigned int uiaxes = 0;
+    const AxesCollector kCollector = { &uiaxes };
     BoneMinMaxMap.ForEach(kCollector);
-    return uiAxes;
+    return uiaxes;
 }
 }   // namespace ns_BGSCharacterMorph_FacialBoneRegion_GetEffectiveAxes
 
@@ -436,9 +436,9 @@ void* BGSCharacterMorph_lambda_8bf1454f_ctor(void** self, void* value) { *self =
 // @f4 0x1402a3840
 namespace ns_BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_cast_float {
 struct LocalS { char pad0[0x10]; char* p; };
-LocalS* BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_cast_float(LocalS* self, float v)
+LocalS* BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_cast_float(LocalS* self, float aValue)
 {
-    char* b = (char*)&v;
+    char* b = (char*)&aValue;
     *self->p++ = b[0];
     *self->p++ = b[1];
     *self->p++ = b[2];
@@ -700,13 +700,13 @@ struct HashTable
     }
 };
 
-bool BSTScatterTableKernel_GetAt_BGSCharacterMorph(const HashTable* table, HashEntry* entries, uint32_t hash,
-    const Key* const* key, Value** value)
+bool BSTScatterTableKernel_GetAt_BGSCharacterMorph(const HashTable* table, HashEntry* apTable, uint32_t auiHashValue,
+    const Key* const* aKey, Value** aValue)
 {
-    HashEntry* entry = table->Find(entries, hash, key);
+    HashEntry* entry = table->Find(apTable, auiHashValue, aKey);
     const bool found = entry != 0;
     if (found)
-        *value = entry->value;
+        *aValue = entry->value;
     return found;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BGSCharacterMorph
@@ -768,19 +768,19 @@ struct ScatterTable
 };
 
 // Inserts or overwrites the value for a key whose hash is given; moves an entry that sits outside its own chain.
-bool ScatterTable::BSTScatterTableKernel_SetAt_BSFixedString_BGSCharacterMorph_TransformMinMax_NoOpPreviousValueFunctor(ScatterEntry* a_entries, unsigned int a_hash, const BSFixedString& a_key, void* const& a_value)
+bool ScatterTable::BSTScatterTableKernel_SetAt_BSFixedString_BGSCharacterMorph_TransformMinMax_NoOpPreviousValueFunctor(ScatterEntry* a_entries, unsigned int auiHashValue, const BSFixedString& aKey, void* const& aValue)
 {
 	bool inserted = false;
 	if (a_entries) {
-		ScatterEntry* entry = &a_entries[a_hash & (m_size - 1)];
+		ScatterEntry* entry = &a_entries[auiHashValue & (m_size - 1)];
 		if (!entry->m_next) {
-			new (entry) ScatterEntry(a_key, a_value, m_eolPtr);
+			new (entry) ScatterEntry(aKey, aValue, m_eolPtr);
 			--m_free;
 			inserted = true;
 		} else {
-			ScatterEntry* found = Find(entry, a_key);
+			ScatterEntry* found = Find(entry, aKey);
 			if (found) {
-				found->m_value = a_value;
+				found->m_value = aValue;
 				inserted = true;
 			} else {
 				ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_TransformMinMax(a_entries);
@@ -789,7 +789,7 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_BSFixedString_BGSCharacterMorph_T
 					BSCRC32_GenerateCRC_uint64(&hash, (unsigned long long)entry->m_key.m_data, 0);
 					ScatterEntry* home = &a_entries[hash & (m_size - 1)];
 					if (entry == home) {
-						BSTScatterTableKernel_ConstructEntry_TransformMinMax(freeEntry, entry->m_next, a_key, a_value);
+						BSTScatterTableKernel_ConstructEntry_TransformMinMax(freeEntry, entry->m_next, aKey, aValue);
 						entry->m_next = freeEntry;
 					} else {
 						ScatterEntry* prev = home;
@@ -798,7 +798,7 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_BSFixedString_BGSCharacterMorph_T
 						}
 						memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
 						prev->m_next = freeEntry;
-						BSTScatterTableKernel_ConstructEntry_TransformMinMax(entry, m_eolPtr, a_key, a_value);
+						BSTScatterTableKernel_ConstructEntry_TransformMinMax(entry, m_eolPtr, aKey, aValue);
 					}
 					inserted = true;
 				}
@@ -955,9 +955,9 @@ struct BSFixedStringBGSCharacterMorph_TransformMinMaxEntryAllocator {
 };
 
 // Allocates the entry block for count entries.
-void* BSFixedStringBGSCharacterMorph_TransformMinMaxEntryAllocator::BSTScatterTableHeapAllocator_Allocate_TransformMinMax(uint32_t count)
+void* BSFixedStringBGSCharacterMorph_TransformMinMaxEntryAllocator::BSTScatterTableHeapAllocator_Allocate_TransformMinMax(uint32_t auiCount)
 {
-    return GetMemoryManager().Allocate(count * sizeof(BSFixedStringBGSCharacterMorph_TransformMinMaxEntry), 0, false);
+    return GetMemoryManager().Allocate(auiCount * sizeof(BSFixedStringBGSCharacterMorph_TransformMinMaxEntry), 0, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_TransformMinMax
 
@@ -1002,12 +1002,12 @@ struct HashTable {
     TableEntry* BSTScatterTableKernel_GetAt_BGSCharacterMorph_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
 };
 
-TableEntry* HashTable::BSTScatterTableKernel_GetAt_BGSCharacterMorph_2(TableEntry* table, uint32_t hash, const uint64_t& key) const {
+TableEntry* HashTable::BSTScatterTableKernel_GetAt_BGSCharacterMorph_2(TableEntry* apTable, uint32_t aHashValue, const uint64_t& aKey) const {
     TableEntry* res = 0;
-    if (table) {
-        TableEntry* entry = &table[hash & (capacity - 1)];
+    if (apTable) {
+        TableEntry* entry = &apTable[aHashValue & (capacity - 1)];
         if (entry && entry->next) {
-            uint64_t k = key;
+            uint64_t k = aKey;
             do {
                 if (entry->key == k) {
                     res = entry;
@@ -1043,10 +1043,10 @@ struct HashTable {
     HashEntry *buckets;   // +0x20
 };
 
-bool BSTScatterTableBase_GetAtImpl_TransformMinMax(HashTable *table, const void **key, uint64_t *out)
+bool BSTScatterTableBase_GetAtImpl_TransformMinMax(HashTable *table, const void **aKey, uint64_t *aValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
 
     HashEntry *found = 0;
     HashEntry *buckets = table->buckets;
@@ -1055,7 +1055,7 @@ bool BSTScatterTableBase_GetAtImpl_TransformMinMax(HashTable *table, const void 
         HashEntry *entry = &buckets[index];
         if (entry && entry->next) {
             do {
-                if (entry->key == *key) {
+                if (entry->key == *aKey) {
                     found = entry;
                     break;
                 }
@@ -1068,7 +1068,7 @@ bool BSTScatterTableBase_GetAtImpl_TransformMinMax(HashTable *table, const void 
 
     bool result = found != 0;
     if (result)
-        *out = found->value;
+        *aValue = found->value;
 
     return result;
 }
@@ -1095,15 +1095,15 @@ struct BSFixedStringBGSCharacterMorph_TransformMinMaxEntryKernel {
 };
 
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-BSFixedStringBGSCharacterMorph_TransformMinMaxEntry* BSFixedStringBGSCharacterMorph_TransformMinMaxEntryKernel::BSTScatterTableKernel_GetNewEntry_TransformMinMax(BSFixedStringBGSCharacterMorph_TransformMinMaxEntry* entries)
+BSFixedStringBGSCharacterMorph_TransformMinMaxEntry* BSFixedStringBGSCharacterMorph_TransformMinMaxEntryKernel::BSTScatterTableKernel_GetNewEntry_TransformMinMax(BSFixedStringBGSCharacterMorph_TransformMinMaxEntry* apTable)
 {
     BSFixedStringBGSCharacterMorph_TransformMinMaxEntry* entry = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
-            if (!entries[freeIndex].next) {
-                entry = &entries[freeIndex];
+            if (!apTable[freeIndex].next) {
+                entry = &apTable[freeIndex];
             }
         } while (!entry);
         --freeCount;

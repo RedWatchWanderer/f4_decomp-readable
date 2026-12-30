@@ -74,13 +74,13 @@ public:
                          hkStreamReader *reader, hkStreamWriter *writer);
 };
 hkServerProcessHandler::hkServerProcessHandler(
-    hkArray<hkProcessContext *> &contexts, hkStreamReader *reader,
-    hkStreamWriter *writer)
+    hkArray<hkProcessContext *> &contexts, hkStreamReader *inStream,
+    hkStreamWriter *outStream)
     : hkProcess(false) {
   m_commandRouter.registerProcess(this);
   m_contexts = contexts;
-  m_inStream = reader ? new hkDisplaySerializeIStream(reader) : 0;
-  m_outStream = writer ? new hkDisplaySerializeOStream(writer) : 0;
+  m_inStream = inStream ? new hkDisplaySerializeIStream(inStream) : 0;
+  m_outStream = outStream ? new hkDisplaySerializeOStream(outStream) : 0;
   hkServerDebugDisplayHandler *display =
       new hkServerDebugDisplayHandler(m_outStream, m_inStream);
   m_displayHandler = display;

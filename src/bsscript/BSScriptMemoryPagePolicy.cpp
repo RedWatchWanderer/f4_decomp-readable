@@ -186,19 +186,19 @@ struct SimpleAllocMemoryPagePolicy
 };
 
 // Returns a block to the pool: subtracts its size, clears it and frees it.
-void SimpleAllocMemoryPagePolicy::BSScript_SimpleAllocMemoryPagePolicy_DisposePage(BSScript_SimpleAllocMemoryPagePolicy_DisposePage_Block** block)
+void SimpleAllocMemoryPagePolicy::BSScript_SimpleAllocMemoryPagePolicy_DisposePage(BSScript_SimpleAllocMemoryPagePolicy_DisposePage_Block** apOldPage)
 {
     MemoryContextScope context(0x12);
-    if (*block)
+    if (*apOldPage)
     {
         Locker locker(&lock);
-        uiCurrentMemorySize -= (*block)->size;
-        if (*block)
-            (*block)->size = 0;
-        BSScript_SimpleAllocMemoryPagePolicy_DisposePage_Block* freed = *block;
+        uiCurrentMemorySize -= (*apOldPage)->size;
+        if (*apOldPage)
+            (*apOldPage)->size = 0;
+        BSScript_SimpleAllocMemoryPagePolicy_DisposePage_Block* freed = *apOldPage;
         if (freed)
         {
-            *block = NULL;
+            *apOldPage = NULL;
             MemoryManager::GetSingleton().Deallocate(freed, false);
         }
     }
@@ -225,12 +225,12 @@ extern int MemoryManager_Instance_uiinitFence;            // its construction st
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
 
 // Allocates base + extra bytes on the engine heap.
-void* BSScript_MemoryPage_operator_new(size_t base, uint32_t extra)
+void* BSScript_MemoryPage_operator_new(size_t auiObjectSize, uint32_t auiPageSizeInBytes)
 {
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, base + extra, 0, false);
+    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiObjectSize + auiPageSizeInBytes, 0, false);
 }
 }   // namespace ns_BSScript_MemoryPage_operator_new
 
@@ -242,11 +242,11 @@ extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager single
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 // Replaces the held block, freeing the old one on the engine heap.
-void** BSTSmartPointer_operator_assign_MemoryPage(void** holder, void* block)
+void** BSTSmartPointer_operator_assign_MemoryPage(void** holder, void* apRhs)
 {
     void* old = *holder;
-    if (block != old) {
-        *holder = block;
+    if (apRhs != old) {
+        *holder = apRhs;
         if (old) {
             if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -337,27 +337,27 @@ struct SizedBuffer
     char data[1];
 };
 
-bool BSScript_IMemoryPagePolicy_CreatePage(uint32_t size, SizedBuffer** out) throw()
+bool BSScript_IMemoryPagePolicy_CreatePage(uint32_t uiSizeInBytes, SizedBuffer** apNewPage) throw()
 {
     ScopedMemoryContext scope(0x12);
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    SizedBuffer* mem = (SizedBuffer*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)size + 4, 0, false);
+    SizedBuffer* mem = (SizedBuffer*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)uiSizeInBytes + 4, 0, false);
     SizedBuffer* buf;
     if (mem)
     {
-        mem->size = size;
-        memset(mem->data, 0, (size_t)size);
+        mem->size = uiSizeInBytes;
+        memset(mem->data, 0, (size_t)uiSizeInBytes);
         buf = mem;
     }
     else
     {
         buf = 0;
     }
-    SizedBuffer* old = *out;
+    SizedBuffer* old = *apNewPage;
     if (buf != old)
     {
-        *out = buf;
+        *apNewPage = buf;
         if (old)
         {
             if (MemoryManager_Instance_uiinitFence != 2)
@@ -365,7 +365,7 @@ bool BSScript_IMemoryPagePolicy_CreatePage(uint32_t size, SizedBuffer** out) thr
             MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, old, false);
         }
     }
-    return *out != 0;
+    return *apNewPage != 0;
 }
 }   // namespace ns_BSScript_IMemoryPagePolicy_CreatePage
 

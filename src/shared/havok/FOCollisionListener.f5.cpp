@@ -447,25 +447,25 @@ protected:
 };
 
 // src: PC_PDB_2019 0x1406314d0
-void FOCollisionListener::StoreObjectDamageHelper(float velocity, bhkNPCollisionObject* bodyA,
-    bhkNPCollisionObject* bodyB, TESObjectREFR* refA, TESObjectREFR* refB)
+void FOCollisionListener::StoreObjectDamageHelper(float fvelocity, bhkNPCollisionObject* apBodyA,
+    bhkNPCollisionObject* apBodyB, TESObjectREFR* apRefA, TESObjectREFR* apRefB)
 {
-    if (!refA || !refA->IsDestructible() || refA->IsDestroyed() || refA->GetDamageBlocker())
+    if (!apRefA || !apRefA->IsDestructible() || apRefA->IsDestroyed() || apRefA->GetDamageBlocker())
         return;
 
-    if (refB && refB->GetDamageBlocker())
+    if (apRefB && apRefB->GetDamageBlocker())
         return;
 
-    float mass = bodyB ? bhkNPCollisionObject_GetMass(bodyB) : 0.0f;
+    float mass = apBodyB ? bhkNPCollisionObject_GetMass(apBodyB) : 0.0f;
     if (mass == 0.0f)
         mass = real_461c4000;
-    const float damage = TESHavokUtilities_GetDamageForImpact(mass, velocity);
+    const float damage = TESHavokUtilities_GetDamageForImpact(mass, fvelocity);
     if (damage > 0.0f)
     {
         ObjectDamageImpactData data;
-        data.body.Reset(bodyA);
-        if (refB)
-            data.cause.Reset(refB->GetActorCause());
+        data.body.Reset(apBodyA);
+        if (apRefB)
+            data.cause.Reset(apRefB->GetActorCause());
         data.damage = damage;
     }
 }

@@ -33,9 +33,9 @@ struct Object
 };
 
 
-void cleanupLoadedObjecthknpCapsuleShape(Object* apArg1)
+void cleanupLoadedObjecthknpCapsuleShape(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthknpCapsuleShape
 
@@ -56,8 +56,8 @@ private:
 void* getVtablehknpCapsuleShape()
 {
     hkFinishLoadedObjectFlag flag = { 0 };
-    hknpCapsuleShape shape(flag);
-    return *(void**)&shape;
+    hknpCapsuleShape u(flag);
+    return *(void**)&u;
 }
 }   // namespace ns_getVtablehknpCapsuleShape
 

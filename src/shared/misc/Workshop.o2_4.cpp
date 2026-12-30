@@ -80,10 +80,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool Workshop_lambda_3917b636_operator_call(const uint32_t& key, void* const& item)
+bool Workshop_lambda_3917b636_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -96,10 +96,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool Workshop_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool Workshop_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -158,10 +158,10 @@ struct Callback {
     uint32_t Workshop_lambda_8070c6ed_operator_call(void* a_key, Item* a_item);
 };
 
-uint32_t Callback::Workshop_lambda_8070c6ed_operator_call(void* a_key, Item* a_item)
+uint32_t Callback::Workshop_lambda_8070c6ed_operator_call(void* a_key, Item* apSetting)
 {
-    if (a_item) {
-        *result &= checker->Unk04(a_item);
+    if (apSetting) {
+        *result &= checker->Unk04(apSetting);
     }
     return 1;
 }
@@ -226,13 +226,13 @@ struct Header
     uint8_t flag;
 };
 
-void* Workshop_StartNearbyWorkshop(Header* header)
+void* Workshop_StartNearbyWorkshop(Header* arStatus)
 {
     void* object = Workshop_FindNearbyWorkshop();
-    if (object != 0 && header->flag == 0)
+    if (object != 0 && arStatus->flag == 0)
     {
-        uint8_t buffer[0x30];
-        Workshop_ContextData_ctor(buffer, pPlayer_2);
+        uint8_t workshopContext[0x30];
+        Workshop_ContextData_ctor(workshopContext, pPlayer_2);
         if (Workshop_bEnabled == 0)
         {
             Workshop_StartWorkshop(object);
@@ -274,10 +274,10 @@ struct Object
 };
 
 // src: reasoned name
-int Workshop_GetGeneratedPower(TESObjectREFR* self)
+int Workshop_GetGeneratedPower(TESObjectREFR* arWorkshop)
 {
-    Object* object = (Object*)BSTSingletonImplicit_ActorValue_QInstance(self);
-    return (int)self->m_kField58.Method(object->m_uField0x340);
+    Object* object = (Object*)BSTSingletonImplicit_ActorValue_QInstance(arWorkshop);
+    return (int)arWorkshop->m_kField58.Method(object->m_uField0x340);
 }
 }   // namespace ns_Workshop_GetGeneratedPower
 
@@ -307,10 +307,10 @@ struct Object
 };
 
 // src: reasoned name
-int Workshop_GetFood(TESObjectREFR* self)
+int Workshop_GetFood(TESObjectREFR* arWorkshop)
 {
-    Object* object = (Object*)BSTSingletonImplicit_ActorValue_QInstance(self);
-    return (int)self->m_kField58.Method(object->m_uField0x358);
+    Object* object = (Object*)BSTSingletonImplicit_ActorValue_QInstance(arWorkshop);
+    return (int)arWorkshop->m_kField58.Method(object->m_uField0x358);
 }
 }   // namespace ns_Workshop_GetFood
 
@@ -340,10 +340,10 @@ struct Object
 };
 
 // src: reasoned name
-int Workshop_GetWater(TESObjectREFR* self)
+int Workshop_GetWater(TESObjectREFR* arWorkshop)
 {
-    Object* object = (Object*)BSTSingletonImplicit_ActorValue_QInstance(self);
-    return (int)self->m_kField58.Method(object->m_uField0x360);
+    Object* object = (Object*)BSTSingletonImplicit_ActorValue_QInstance(arWorkshop);
+    return (int)arWorkshop->m_kField58.Method(object->m_uField0x360);
 }
 }   // namespace ns_Workshop_GetWater
 
@@ -381,10 +381,10 @@ struct Object
 
 // Computes the inner object's value for the looked-up argument.
 // src: reasoned name
-int Workshop_GetBeds(TESObjectREFR* self)
+int Workshop_GetBeds(TESObjectREFR* arWorkshop)
 {
-    Object* obj = (Object*)BSTSingletonImplicit_ActorValue_QInstance(self);
-    float value = self->m_inner.m_pVtbl->m_pfn18(&self->m_inner, obj->m_p370);
+    Object* obj = (Object*)BSTSingletonImplicit_ActorValue_QInstance(arWorkshop);
+    float value = arWorkshop->m_inner.m_pVtbl->m_pfn18(&arWorkshop->m_inner, obj->m_p370);
     return (int)value;
 }
 }   // namespace ns_Workshop_GetBeds
@@ -423,10 +423,10 @@ struct Object
 
 // Computes the inner object's value for the looked-up argument.
 // src: reasoned name
-int Workshop_GetSafety(TESObjectREFR* self)
+int Workshop_GetSafety(TESObjectREFR* arWorkshop)
 {
-    Object* obj = (Object*)BSTSingletonImplicit_ActorValue_QInstance(self);
-    float value = self->m_inner.m_pVtbl->m_pfn8(&self->m_inner, obj->m_p368);
+    Object* obj = (Object*)BSTSingletonImplicit_ActorValue_QInstance(arWorkshop);
+    float value = arWorkshop->m_inner.m_pVtbl->m_pfn8(&arWorkshop->m_inner, obj->m_p368);
     return (int)value;
 }
 }   // namespace ns_Workshop_GetSafety
@@ -476,12 +476,12 @@ struct TESObjectREFR
 
 extern void* WorkshopHappiness_DO_pForm;
 
-int Workshop_GetHappiness(TESObjectREFR* object)
+int Workshop_GetHappiness(TESObjectREFR* arWorkshop)
 {
     void* callbackData = WorkshopHappiness_DO_pForm;
     if (callbackData != NULL)
     {
-        return (int)object->unknown058.unknown008(callbackData);
+        return (int)arWorkshop->unknown058.unknown008(callbackData);
     }
     return 0;
 }
@@ -503,12 +503,12 @@ struct TESObjectREFR
 
 extern void* WorkshopRatingHappinessTarget_DO_pForm;
 
-int Workshop_GetHappinessRatingTarget(TESObjectREFR* object)
+int Workshop_GetHappinessRatingTarget(TESObjectREFR* arWorkshop)
 {
     void* callbackData = WorkshopRatingHappinessTarget_DO_pForm;
     if (callbackData != NULL)
     {
-        return (int)object->unknown058.unknown008(callbackData);
+        return (int)arWorkshop->unknown058.unknown008(callbackData);
     }
     return 0;
 }
@@ -607,10 +607,10 @@ public:
 
 extern ValueContext* Workshop_WorkshopMissingFoodAVObject_pForm;
 
-int Workshop_GetFoodRating(TESObjectREFR* self)
+int Workshop_GetFoodRating(TESObjectREFR* arWorkshop)
 {
     ValueContext* context = Workshop_WorkshopMissingFoodAVObject_pForm;
-    float value = context ? self->source.GetValue(context) : 0.0f;
+    float value = context ? arWorkshop->source.GetValue(context) : 0.0f;
     return value > 0.0f ? -1 : 0;
 }
 }   // namespace ns_Workshop_GetFoodRating
@@ -636,10 +636,10 @@ public:
 
 extern ValueContext* Workshop_WorkshopMissingWaterAVObject_pForm;
 
-int Workshop_GetWaterRating(TESObjectREFR* self)
+int Workshop_GetWaterRating(TESObjectREFR* arWorkshop)
 {
     ValueContext* context = Workshop_WorkshopMissingWaterAVObject_pForm;
-    float value = context ? self->source.GetValue(context) : 0.0f;
+    float value = context ? arWorkshop->source.GetValue(context) : 0.0f;
     return value > 0.0f ? -1 : 0;
 }
 }   // namespace ns_Workshop_GetWaterRating
@@ -716,12 +716,12 @@ inline bool HasExcludedKeyword(Form* reference)
     return false;
 }
 
-Actor* Workshop_IsTurret(Form* reference)
+Actor* Workshop_IsTurret(Form* apItem)
 {
-    if (reference)
+    if (apItem)
     {
-        Actor* actor = AsActor(reference);
-        if (actor && Actor_IsImmobile(actor) && !HasExcludedKeyword(reference))
+        Actor* actor = AsActor(apItem);
+        if (actor && Actor_IsImmobile(actor) && !HasExcludedKeyword(apItem))
             return actor;
     }
     return 0;
@@ -746,11 +746,11 @@ struct Actor : Form
 extern Form* WorkshopArmorRackKeyword_DO_pForm;
 bool Actor_IsImmobile(Actor* actor);
 
-bool Workshop_IsMannequin(Form* reference)
+bool Workshop_IsMannequin(Form* apItem)
 {
-    if (reference)
+    if (apItem)
     {
-        Actor* actor = reference->formType == 0x41 ? static_cast<Actor*>(reference) : 0;
+        Actor* actor = apItem->formType == 0x41 ? static_cast<Actor*>(apItem) : 0;
         if (actor && Actor_IsImmobile(actor))
         {
             Form* keyword = WorkshopArmorRackKeyword_DO_pForm;
@@ -978,26 +978,26 @@ void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive
 bool TESObjectREFR_IsSpline(void*);
 Result Workshop_UpdateForegroundReference_Workshop_FindCurrentPowerGenerator(void*, bool);
 
-void Workshop_UpdateForegroundReferenceJob(void* arg)
+void Workshop_UpdateForegroundReferenceJob(void* arContext)
 {
-    void* out;
+    void* spworkshopRef;
     if (Workshop_bEnabled != 0)
     {
         if (Workshop_bEditMode != 0)
         {
             if (Workshop_hPlacementItem == BSUntypedPointerHandle_21_5_hNull || Workshop_bActiveEdit == 0)
             {
-                Workshop_UpdateForegroundReference_Workshop_FindWorkshopEditItem(arg, true);
+                Workshop_UpdateForegroundReference_Workshop_FindWorkshopEditItem(arContext, true);
             }
         }
-        out = nullptr;
-        BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&Workshop_hPlacementItem, &out);
-        void* obj = out;
+        spworkshopRef = nullptr;
+        BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&Workshop_hPlacementItem, &spworkshopRef);
+        void* obj = spworkshopRef;
         if (obj != nullptr)
         {
             if (TESObjectREFR_IsSpline(obj))
             {
-                Workshop_UpdateForegroundReference_Workshop_FindCurrentPowerGenerator(arg, false);
+                Workshop_UpdateForegroundReference_Workshop_FindCurrentPowerGenerator(arContext, false);
             }
             Inner* inner = (Inner*)((uint8_t*)obj + 0x20);
             if (((_InterlockedExchangeAdd(&inner->refCount, -1) - 1) & 0x3ff) == 0)
@@ -1025,10 +1025,10 @@ struct TESObjectREFR
 
 extern void* Workshop_WorkshopKeyword_pForm;
 
-bool Workshop_IsWorkshopActi(TESObjectREFR* object)
+bool Workshop_IsWorkshopActi(TESObjectREFR* arRefr)
 {
     void* pointer = Workshop_WorkshopKeyword_pForm;
-    if (pointer != NULL && object->unknown050.unknown008(pointer, 0))
+    if (pointer != NULL && arRefr->unknown050.unknown008(pointer, 0))
         return true;
     return false;
 }
@@ -1291,11 +1291,11 @@ struct TESObjectREFR {
     TESBoundObject* data_pObjectReference;
 };
 
-extern "C" bool Workshop_IsInventoryItem(TESObjectREFR* self)
+extern "C" bool Workshop_IsInventoryItem(TESObjectREFR* arRefr)
 {
-    void* result = reinterpret_cast<void*(*)(TESObjectREFR*)>(self->vtable[0x5a8 / 8])(self);
+    void* result = reinterpret_cast<void*(*)(TESObjectREFR*)>(arRefr->vtable[0x5a8 / 8])(arRefr);
     bool flag = (result == nullptr);
-    bool other = TESContainer_ContainerCanHoldForm(self->data_pObjectReference);
+    bool other = TESContainer_ContainerCanHoldForm(arRefr->data_pObjectReference);
     if (other && flag) {
         return true;
     }
@@ -1323,14 +1323,14 @@ extern unsigned int BSUntypedPointerHandle_21_5_hNull;
 extern unsigned int Workshop_hPlacementItem;
 Result0* TESObjectREFR_GetHandle(unsigned __int64, void*);
 
-unsigned char Workshop_IsActiveEditItem(unsigned __int64 auiArg0)
+unsigned char Workshop_IsActiveEditItem(unsigned __int64 arRefr)
 {
 	Local10 kLocal10;
 	if (Workshop_bActiveEdit)
 	{
 	if (Workshop_hPlacementItem != BSUntypedPointerHandle_21_5_hNull)
 	{
-	Result0* handle = TESObjectREFR_GetHandle(auiArg0, &kLocal10);
+	Result0* handle = TESObjectREFR_GetHandle(arRefr, &kLocal10);
 	if (Workshop_hPlacementItem == handle->u0)
 	{
 	return 1;
@@ -1348,10 +1348,10 @@ extern uint32_t Workshop_hPlacementItem;
 uint32_t* TESObjectREFR_GetHandle(void* object, uint32_t* handle);
 
 // True when the handle TESObjectREFR_GetHandle produces for the object equals Workshop_hPlacementItem.
-bool Workshop_IsSelectedWorkshopItem(void* object)
+bool Workshop_IsSelectedWorkshopItem(void* arRefr)
 {
     uint32_t handle;
-    return *TESObjectREFR_GetHandle(object, &handle) == Workshop_hPlacementItem;
+    return *TESObjectREFR_GetHandle(arRefr, &handle) == Workshop_hPlacementItem;
 }
 }   // namespace ns_Workshop_IsSelectedWorkshopItem
 
@@ -1405,9 +1405,9 @@ Owner* Workshop_QSource_Workshop_ItemPlacedEvent(Object* object);
 void BSTEventSource_Workshop_ItemPlacedEvent_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void Workshop_RegisterForItemPlaced(Object* object)
+void Workshop_RegisterForItemPlaced(Object* apSink)
 {
-    BSTEventSource_Workshop_ItemPlacedEvent_RegisterSink(Workshop_QSource_Workshop_ItemPlacedEvent(object), object);
+    BSTEventSource_Workshop_ItemPlacedEvent_RegisterSink(Workshop_QSource_Workshop_ItemPlacedEvent(apSink), apSink);
 }
 }   // namespace ns_Workshop_RegisterForItemPlaced
 
@@ -1419,9 +1419,9 @@ Owner* Workshop_QSource_Workshop_ItemPlacedEvent(Object* object);
 void BSTEventSource_Workshop_ItemPlacedEvent_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void Workshop_UnregisterForItemPlaced(Object* object)
+void Workshop_UnregisterForItemPlaced(Object* apSink)
 {
-    BSTEventSource_Workshop_ItemPlacedEvent_UnregisterSink(Workshop_QSource_Workshop_ItemPlacedEvent(object), object);
+    BSTEventSource_Workshop_ItemPlacedEvent_UnregisterSink(Workshop_QSource_Workshop_ItemPlacedEvent(apSink), apSink);
 }
 }   // namespace ns_Workshop_UnregisterForItemPlaced
 
@@ -1433,9 +1433,9 @@ Owner* Workshop_QSource_Workshop_ItemRepairedEvent(Object* object);
 void BSTEventSource_Workshop_ItemRepairedEvent_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void Workshop_RegisterForItemRepaired(Object* object)
+void Workshop_RegisterForItemRepaired(Object* apSink)
 {
-    BSTEventSource_Workshop_ItemRepairedEvent_RegisterSink(Workshop_QSource_Workshop_ItemRepairedEvent(object), object);
+    BSTEventSource_Workshop_ItemRepairedEvent_RegisterSink(Workshop_QSource_Workshop_ItemRepairedEvent(apSink), apSink);
 }
 }   // namespace ns_Workshop_RegisterForItemRepaired
 
@@ -1447,9 +1447,9 @@ Owner* Workshop_QSource_Workshop_ItemRepairedEvent(Object* object);
 void BSTEventSource_Workshop_ItemRepairedEvent_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void Workshop_UnregisterForItemRepaired(Object* object)
+void Workshop_UnregisterForItemRepaired(Object* apSink)
 {
-    BSTEventSource_Workshop_ItemRepairedEvent_UnregisterSink(Workshop_QSource_Workshop_ItemRepairedEvent(object), object);
+    BSTEventSource_Workshop_ItemRepairedEvent_UnregisterSink(Workshop_QSource_Workshop_ItemRepairedEvent(apSink), apSink);
 }
 }   // namespace ns_Workshop_UnregisterForItemRepaired
 
@@ -1461,9 +1461,9 @@ Owner* Workshop_QSource_Workshop_ItemDestroyedEvent(Object* object);
 void BSTEventSource_Workshop_ItemDestroyedEvent_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void Workshop_RegisterForItemDestroyed(Object* object)
+void Workshop_RegisterForItemDestroyed(Object* apSink)
 {
-    BSTEventSource_Workshop_ItemDestroyedEvent_RegisterSink(Workshop_QSource_Workshop_ItemDestroyedEvent(object), object);
+    BSTEventSource_Workshop_ItemDestroyedEvent_RegisterSink(Workshop_QSource_Workshop_ItemDestroyedEvent(apSink), apSink);
 }
 }   // namespace ns_Workshop_RegisterForItemDestroyed
 
@@ -1475,9 +1475,9 @@ Owner* Workshop_QSource_Workshop_ItemDestroyedEvent(Object* object);
 void BSTEventSource_Workshop_ItemDestroyedEvent_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void Workshop_UnregisterForItemDestroyed(Object* object)
+void Workshop_UnregisterForItemDestroyed(Object* apSink)
 {
-    BSTEventSource_Workshop_ItemDestroyedEvent_UnregisterSink(Workshop_QSource_Workshop_ItemDestroyedEvent(object), object);
+    BSTEventSource_Workshop_ItemDestroyedEvent_UnregisterSink(Workshop_QSource_Workshop_ItemDestroyedEvent(apSink), apSink);
 }
 }   // namespace ns_Workshop_UnregisterForItemDestroyed
 
@@ -1489,9 +1489,9 @@ Owner* Workshop_QSource_Workshop_ItemMovedEvent(Object* object);
 void BSTEventSource_Workshop_ItemMovedEvent_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void Workshop_RegisterForItemMoved(Object* object)
+void Workshop_RegisterForItemMoved(Object* apSink)
 {
-    BSTEventSource_Workshop_ItemMovedEvent_RegisterSink(Workshop_QSource_Workshop_ItemMovedEvent(object), object);
+    BSTEventSource_Workshop_ItemMovedEvent_RegisterSink(Workshop_QSource_Workshop_ItemMovedEvent(apSink), apSink);
 }
 }   // namespace ns_Workshop_RegisterForItemMoved
 
@@ -1503,9 +1503,9 @@ Owner* Workshop_QSource_Workshop_ItemMovedEvent(Object* object);
 void BSTEventSource_Workshop_ItemMovedEvent_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void Workshop_UnregisterForItemMoved(Object* object)
+void Workshop_UnregisterForItemMoved(Object* apSink)
 {
-    BSTEventSource_Workshop_ItemMovedEvent_UnregisterSink(Workshop_QSource_Workshop_ItemMovedEvent(object), object);
+    BSTEventSource_Workshop_ItemMovedEvent_UnregisterSink(Workshop_QSource_Workshop_ItemMovedEvent(apSink), apSink);
 }
 }   // namespace ns_Workshop_UnregisterForItemMoved
 
@@ -1517,9 +1517,9 @@ Owner* Workshop_QSource_Workshop_ItemGrabbedEvent(Object* object);
 void BSTEventSource_Workshop_ItemGrabbedEvent_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void Workshop_RegisterForItemGrabbed(Object* object)
+void Workshop_RegisterForItemGrabbed(Object* apSink)
 {
-    BSTEventSource_Workshop_ItemGrabbedEvent_RegisterSink(Workshop_QSource_Workshop_ItemGrabbedEvent(object), object);
+    BSTEventSource_Workshop_ItemGrabbedEvent_RegisterSink(Workshop_QSource_Workshop_ItemGrabbedEvent(apSink), apSink);
 }
 }   // namespace ns_Workshop_RegisterForItemGrabbed
 
@@ -1531,9 +1531,9 @@ Owner* Workshop_QSource_Workshop_ItemGrabbedEvent(Object* object);
 void BSTEventSource_Workshop_ItemGrabbedEvent_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void Workshop_UnregisterForItemGrabbed(Object* object)
+void Workshop_UnregisterForItemGrabbed(Object* apSink)
 {
-    BSTEventSource_Workshop_ItemGrabbedEvent_UnregisterSink(Workshop_QSource_Workshop_ItemGrabbedEvent(object), object);
+    BSTEventSource_Workshop_ItemGrabbedEvent_UnregisterSink(Workshop_QSource_Workshop_ItemGrabbedEvent(apSink), apSink);
 }
 }   // namespace ns_Workshop_UnregisterForItemGrabbed
 
@@ -1545,9 +1545,9 @@ Owner* Workshop_QSource_Workshop_PowerOnEvent(Object* object);
 void BSTEventSource_Workshop_PowerOnEvent_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void Workshop_RegisterForPowerOn(Object* object)
+void Workshop_RegisterForPowerOn(Object* apSink)
 {
-    BSTEventSource_Workshop_PowerOnEvent_RegisterSink(Workshop_QSource_Workshop_PowerOnEvent(object), object);
+    BSTEventSource_Workshop_PowerOnEvent_RegisterSink(Workshop_QSource_Workshop_PowerOnEvent(apSink), apSink);
 }
 }   // namespace ns_Workshop_RegisterForPowerOn
 
@@ -1559,9 +1559,9 @@ Owner* Workshop_QSource_Workshop_PowerOnEvent(Object* object);
 void BSTEventSource_Workshop_PowerOnEvent_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void Workshop_UnregisterForPowerOn(Object* object)
+void Workshop_UnregisterForPowerOn(Object* apSink)
 {
-    BSTEventSource_Workshop_PowerOnEvent_UnregisterSink(Workshop_QSource_Workshop_PowerOnEvent(object), object);
+    BSTEventSource_Workshop_PowerOnEvent_UnregisterSink(Workshop_QSource_Workshop_PowerOnEvent(apSink), apSink);
 }
 }   // namespace ns_Workshop_UnregisterForPowerOn
 
@@ -1573,15 +1573,15 @@ extern "C" void Workshop_RequestScrapRef(void* self, void* arg);
 extern "C" char Workshop_hPlacementItem;
 extern "C" uint8_t Workshop_MultiSelect;
 
-extern "C" bool Workshop_RequestScrapPlacementItem(void* arg)
+extern "C" bool Workshop_RequestScrapPlacementItem(void* arContext)
 {
-    void* result = nullptr;
-    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&Workshop_hPlacementItem, &result);
-    void* ptr = result;
+    void* spitem = nullptr;
+    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&Workshop_hPlacementItem, &spitem);
+    void* ptr = spitem;
     if (ptr != nullptr) {
         if (Workshop_MultiSelect == 0) {
             if (Workshop_WorkshopCanScrapRef(ptr, 0)) {
-                Workshop_RequestScrapRef(ptr, arg);
+                Workshop_RequestScrapRef(ptr, arContext);
             }
         }
         RefCounted* rc = reinterpret_cast<RefCounted*>(reinterpret_cast<uint8_t*>(ptr) + 0x20);
@@ -1614,15 +1614,15 @@ struct TESObjectREFR {
 };
 
 // Resolves the effect and forwards the arguments.  src: reasoned name
-void Workshop_AdjustScrapComponentCount_TESObjectREFR(TESObjectREFR* self, void* arRewardItem, uint32_t aCount)
+void Workshop_AdjustScrapComponentCount_TESObjectREFR(TESObjectREFR* arRef, void* arRewardItem, uint32_t aCount)
 {
-    TESObjectREFR* p = (self->cFormType == 0x41) ? self : 0;
+    TESObjectREFR* p = (arRef->cFormType == 0x41) ? arRef : 0;
     void* x;
 
     if (p)
-        x = TESObjectREFR_GetOriginalObjectReference(self);
+        x = TESObjectREFR_GetOriginalObjectReference(arRef);
     else
-        x = self->data_pObjectReference;
+        x = arRef->data_pObjectReference;
 
     Workshop_AdjustScrapComponentCount_TESBoundObject(x, arRewardItem, aCount);
 }
@@ -1761,16 +1761,16 @@ struct TESObjectREFR
 
 void* TESObjectREFR::Workshop_FindNearestValidWorkshop()
 {
-    void* result = 0;
-    void* pParentCell = this->pParentCell;
-    if (pParentCell) {
-        NiPoint3A position(data_Location);
+    void* pnearestWorkshop = 0;
+    void* prefCell = this->pParentCell;
+    if (prefCell) {
+        NiPoint3A refPosition(data_Location);
         float radius = real_7f7fffff;
-        Inner inner = { &position, &radius, this, &result };
-        Outer outer = { &pParentCell, &inner };
+        Inner findNearestWorkshopFunctor = { &refPosition, &radius, this, &pnearestWorkshop };
+        Outer outer = { &prefCell, &findNearestWorkshopFunctor };
         TES_ForEachLoadedCell_lambda_1b331e43(tes_2, &outer, 0);
     }
-    return result;
+    return pnearestWorkshop;
 }
 }   // namespace ns_Workshop_FindNearestValidWorkshop
 
@@ -1886,9 +1886,9 @@ namespace ns_Workshop_GetWorkshop {
 extern "C" void* Workshop_WorkshopItemKeyword_pForm;
 extern "C" void ExtraDataList_GetLinkedRef(void* rcx, void* rdx, uint8_t r8b);
 
-void Workshop_GetWorkshop(void* rcx) {
+void Workshop_GetWorkshop(void* arRefr) {
     void* rdx = Workshop_WorkshopItemKeyword_pForm;
-    void* ptr_100 = *(void**)((uint8_t*)rcx + 0x100);
+    void* ptr_100 = *(void**)((uint8_t*)arRefr + 0x100);
     uint8_t r8b = 1;
 
     ExtraDataList_GetLinkedRef(ptr_100, rdx, r8b);
@@ -1925,13 +1925,13 @@ struct Host {
 
 // Looks the host's object up and stores the result through the caller's slot when the
 // sub-object accepts the registration table.  src: reasoned name
-int* Workshop_GetMapMarkerFromWorkshop(int* result, Host* host)
+int* Workshop_GetMapMarkerFromWorkshop(int* result, Host* arRefr)
 {
-    void* object = TESObjectREFR_GetCurrentLocation(host);
+    void* object = TESObjectREFR_GetCurrentLocation(arRefr);
     *result = 0;
 
     if (object != NULL && Workshop_WorkshopKeyword_pForm != NULL) {
-        if (host->sub.vtable->check(&host->sub, Workshop_WorkshopKeyword_pForm, 0)) {
+        if (arRefr->sub.vtable->check(&arRefr->sub, Workshop_WorkshopKeyword_pForm, 0)) {
             int* slot = result;
             BGSLocation_ForEachSpecialRef_lambda_420da21a(object, &slot);
         }
@@ -1966,9 +1966,9 @@ extern void *sWireDisplayName_uValue_str;
 extern void *TESFullName_GetFullName_TESForm(void *state);
 // src: reasoned — resolves an object's state, using the shared default when
 // selected.
-void *ResolveObjectStateOrDefault(const void *object) {
+void *ResolveObjectStateOrDefault(const void *arRecipe) {
   void *state = *reinterpret_cast<void *const *>(
-      static_cast<const uint8_t *>(object) + 0x60);
+      static_cast<const uint8_t *>(arRecipe) + 0x60);
   if (pSplineEndpointMarker != state) {
     return TESFullName_GetFullName_TESForm(state);
   }
@@ -1995,10 +1995,10 @@ struct TESObjectREFR
 extern "C" TESBoundObject* TESObjectREFR_GetOriginalObjectReference(TESObjectREFR* self);
 extern "C" void* Workshop_GetRecipe_uint(uint32_t x);
 
-void* Workshop_GetRecipe_TESObjectREFR(TESObjectREFR* self)
+void* Workshop_GetRecipe_TESObjectREFR(TESObjectREFR* arItem)
 {
-    TESObjectREFR* q = (self->cFormType == 0x41) ? self : NULL;
-    TESBoundObject* p = q ? TESObjectREFR_GetOriginalObjectReference(self) : self->data_pObjectReference;
+    TESObjectREFR* q = (arItem->cFormType == 0x41) ? arItem : NULL;
+    TESBoundObject* p = q ? TESObjectREFR_GetOriginalObjectReference(arItem) : arItem->data_pObjectReference;
     return Workshop_GetRecipe_uint(p->iFormID);
 }
 }   // namespace ns_Workshop_GetRecipe_TESObjectREFR
@@ -2250,11 +2250,11 @@ extern uint32_t Workshop_RecalculateResourcesCurrentlyProcessing;
 uint32_t* TESObjectREFR_GetHandle(TESObjectREFR* reference, uint32_t* handle);
 
 // src: locked comparison of a reference handle with the stored handle.
-bool MatchesStoredReferenceHandle(TESObjectREFR* reference)
+bool MatchesStoredReferenceHandle(TESObjectREFR* arWorkshop)
 {
     BSReadWriteLock_LockForRead(&Workshop_RecalculateResourcesALock);
     uint32_t handle;
-    bool matches = Workshop_RecalculateResourcesCurrentlyProcessing == *TESObjectREFR_GetHandle(reference, &handle);
+    bool matches = Workshop_RecalculateResourcesCurrentlyProcessing == *TESObjectREFR_GetHandle(arWorkshop, &handle);
     BSReadWriteLock_UnlockRead(&Workshop_RecalculateResourcesALock);
     return matches;
 }
@@ -2401,8 +2401,8 @@ public:
 extern TESForm* pSplineEndpointMarker;
 namespace Workshop {
 // src: PC_PDB_2019 0x1401f6510
-bool CheckWire(BGSConstructibleObject* object) {
-    TESForm* createdItem = object ? object->GetCreatedItem() : 0;
+bool CheckWire(BGSConstructibleObject* apObj) {
+    TESForm* createdItem = apObj ? apObj->GetCreatedItem() : 0;
     return createdItem && createdItem == pSplineEndpointMarker;
 }
 }
@@ -2445,21 +2445,21 @@ struct TESObjectREFR {
     void* vtable50;
 };
 
-extern "C" void Workshop_InitWorkshopItem(TESObjectREFR& self)
+extern "C" void Workshop_InitWorkshopItem(TESObjectREFR& arRefr)
 {
-    if (TESForm_IsCreated(&self)) {
+    if (TESForm_IsCreated(&arRefr)) {
         return;
     }
     void* p = Workshop_WorkshopKeyword_pForm;
     if (p == nullptr) {
         return;
     }
-    void* vt = self.vtable50;
-    if (!reinterpret_cast<bool(__fastcall*)(void*, void*, uint32_t)>(reinterpret_cast<void**>(vt)[1])(&self.vtable50, p, 0)) {
+    void* vt = arRefr.vtable50;
+    if (!reinterpret_cast<bool(__fastcall*)(void*, void*, uint32_t)>(reinterpret_cast<void**>(vt)[1])(&arRefr.vtable50, p, 0)) {
         return;
     }
     uint8_t buf[8];
-    void* r = TESObjectREFR_GetHandle(&self, buf);
+    void* r = TESObjectREFR_GetHandle(&arRefr, buf);
     AddUnique_BSPointerHandle_TESObjectREFR(&AllWorkshopsA, r);
 }
 }   // namespace ns_Workshop_InitWorkshopItem
@@ -2643,25 +2643,25 @@ extern TESForm* Workshop_WorkshopSplineObject_pForm;
 
 // How many of the form the current workshop has stored.
 // src: PC_PDB_2019 0x1401f65f0
-unsigned int Workshop::GetStoredItemCount(const TESForm& arForm)
+unsigned int Workshop::GetStoredItemCount(const TESForm& arItem)
 {
-    unsigned int uiCount = 0;
+    unsigned int uicount = 0;
     {
-        NiPointer<TESObjectREFR> spWorkshop;
-        BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(Workshop_hCurrentWorkshop, spWorkshop);
-        if (spWorkshop)
+        NiPointer<TESObjectREFR> spworkshop;
+        BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(Workshop_hCurrentWorkshop, spworkshop);
+        if (spworkshop)
         {
-            const ExtraData* pExtra = reinterpret_cast<const ExtraData*>(spWorkshop->GetExtraDataLocked(ExtraData::EXTRA_TYPE));
+            const ExtraData* pExtra = reinterpret_cast<const ExtraData*>(spworkshop->GetExtraDataLocked(ExtraData::EXTRA_TYPE));
             if (pExtra)
             {
-                const TESForm* pForm = &arForm == pSplineEndpointMarker ? Workshop_WorkshopSplineObject_pForm : &arForm;
-                unsigned int uiFormID = pForm ? pForm->iFormID : arForm.iFormID;
+                const TESForm* pForm = &arItem == pSplineEndpointMarker ? Workshop_WorkshopSplineObject_pForm : &arItem;
+                unsigned int uiBuildFormID = pForm ? pForm->iFormID : arItem.iFormID;
                 pExtra->kDeletedItems.ForEach([&](DeletedItemInfo* const& arpItem) -> BSContainer::ForEachResult
                 {
-                    if (arpItem && arpItem->uiFormID == uiFormID)
+                    if (arpItem && arpItem->uiFormID == uiBuildFormID)
                     {
-                        uiCount = arpItem->uiCount;
-                        if (uiCount != 0)
+                        uicount = arpItem->uiCount;
+                        if (uicount != 0)
                             return BSContainer::Stop;
                     }
                     return BSContainer::Continue;
@@ -2669,7 +2669,7 @@ unsigned int Workshop::GetStoredItemCount(const TESForm& arForm)
             }
         }
     }
-    return uiCount;
+    return uicount;
 }
 }   // namespace ns_Workshop_GetStoredItemCount
 
@@ -2704,16 +2704,16 @@ void ExtraDataList_AddExtra(ExtraDataList* list, ExtraEntry* entry);
 void Workshop_ExtraData_AddDeletedItem_uint(ExtraEntry* entry, uint32_t formID, uint32_t count);
 
 // Records count (at least 1) of form in the reference's 0xbf extra data, creating the entry when missing.
-void Workshop_AddStoredItem(TESObjectREFR* reference, const TESForm* form, uint32_t count)
+void Workshop_AddStoredItem(TESObjectREFR* apWorkshop, const TESForm* apItem, uint32_t aCount)
 {
-    if (reference && Workshop_WorkshopKeyword_pForm && reference->query.Matches(Workshop_WorkshopKeyword_pForm, 0) && form) {
-        ExtraEntry* entry = TESObjectREFR_GetExtraData(reference, 0xbf);
+    if (apWorkshop && Workshop_WorkshopKeyword_pForm && apWorkshop->query.Matches(Workshop_WorkshopKeyword_pForm, 0) && apItem) {
+        ExtraEntry* entry = TESObjectREFR_GetExtraData(apWorkshop, 0xbf);
         if (!entry) {
             void* memory = AllocateDefaultAlignedBytes(0x58);
             entry = memory ? Workshop_ExtraData_ctor(memory) : 0;
-            ExtraDataList_AddExtra(reference->spExtraList, entry);
+            ExtraDataList_AddExtra(apWorkshop->spExtraList, entry);
         }
-        Workshop_ExtraData_AddDeletedItem_uint(entry, form->iFormID, count < 1 ? 1 : count);
+        Workshop_ExtraData_AddDeletedItem_uint(entry, apItem->iFormID, aCount < 1 ? 1 : aCount);
     }
 }
 }   // namespace ns_Workshop_AddStoredItem
@@ -2781,13 +2781,13 @@ struct GroupKey;
 EntryGroup* Workshop_ExtraData_GetPowerGrid(GroupDirectory* directory, const GroupKey* key);
 bool PowerUtils_PowerGrid_AreDirectlyConnected(EntryGroup* group, const GroupKey* first, const GroupKey* second);
 
-bool Workshop_ExtraData_AreDirectlyConnected(GroupDirectory* directory, const GroupKey* first, const GroupKey* second)
+bool Workshop_ExtraData_AreDirectlyConnected(GroupDirectory* directory, const GroupKey* arRefr0, const GroupKey* arRefr1)
 {
-    EntryGroup* firstGroup = Workshop_ExtraData_GetPowerGrid(directory, first);
-    EntryGroup* secondGroup = Workshop_ExtraData_GetPowerGrid(directory, second);
+    EntryGroup* firstGroup = Workshop_ExtraData_GetPowerGrid(directory, arRefr0);
+    EntryGroup* secondGroup = Workshop_ExtraData_GetPowerGrid(directory, arRefr1);
     bool result;
     if (firstGroup && firstGroup == secondGroup)
-        result = PowerUtils_PowerGrid_AreDirectlyConnected(firstGroup, first, second);
+        result = PowerUtils_PowerGrid_AreDirectlyConnected(firstGroup, arRefr0, arRefr1);
     else
         result = false;
     return result;
@@ -3039,13 +3039,13 @@ extern "C" void* TESObjectREFR_GetOriginalObjectReference(void* self);
 extern "C" void Workshop_ExtraData_AddDeletedItem_uint(void* self, uint32_t value, int flag);
 
 
-extern "C" void Workshop_ExtraData_AddDeletedItem_TESObjectREFR(void* self, TESObjectREFR* obj)
+extern "C" void Workshop_ExtraData_AddDeletedItem_TESObjectREFR(void* self, TESObjectREFR* arRefr)
 {
-    void* p = (obj->cFormType == 0x41) ? obj : nullptr;
+    void* p = (arRefr->cFormType == 0x41) ? arRefr : nullptr;
     if (p != nullptr) {
-        p = TESObjectREFR_GetOriginalObjectReference(obj);
+        p = TESObjectREFR_GetOriginalObjectReference(arRefr);
     } else {
-        p = obj->data.pObjectReference;
+        p = arRefr->data.pObjectReference;
     }
     uint32_t value = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(p) + 0x14);
     Workshop_ExtraData_AddDeletedItem_uint(self, value, 1);
@@ -3071,14 +3071,14 @@ struct ExtraData {
     uint32_t FindDeletedItem(uint32_t id);
 };
 
-uint32_t ExtraData::FindDeletedItem(uint32_t id)
+uint32_t ExtraData::FindDeletedItem(uint32_t auiFormID)
 {
     uint32_t index = 0;
     EntryArray* arr = &entries;
     Entry** it = arr->size == 0 ? 0 : arr->data;
     Entry** last = arr->size == 0 ? 0 : arr->data + arr->size;
     for (; it != last; ++it, ++index) {
-        if ((*it)->id == id) {
+        if ((*it)->id == auiFormID) {
             return index;
         }
     }
@@ -3757,10 +3757,10 @@ public:
 };
 
 // Gives an item to every power grid.
-void ExtraData::InitItem(TESForm* item)
+void ExtraData::InitItem(TESForm* apOwner)
 {
     for (PowerUtils::PowerGrid* grid : powerGrids) {
-        grid->InitItem(item);
+        grid->InitItem(apOwner);
     }
 }
 }
@@ -3803,7 +3803,7 @@ struct ContextData
     ContextData* Workshop_ContextData_ctor(Actor* source);
 };
 
-ContextData* ContextData::Workshop_ContextData_ctor(Actor* source)
+ContextData* ContextData::Workshop_ContextData_ctor(Actor* arActor)
 {
     minimum.x = NiPoint3_ZERO;
     minimum.y = NiPoint3_ZERO_y;
@@ -3811,10 +3811,10 @@ ContextData* ContextData::Workshop_ContextData_ctor(Actor* source)
     maximum.x = NiPoint3_UNIT_Y;
     maximum.y = NiPoint3_UNIT_Y_y;
     maximum.z = NiPoint3_UNIT_Y_z;
-    referenceFlags = source->referenceFlags;
-    cell = source->cell;
-    world = TESObjectREFR_GetWorldSpace(source);
-    source->dispatch->getBounds(source, &minimum, &maximum, false);
+    referenceFlags = arActor->referenceFlags;
+    cell = arActor->cell;
+    world = TESObjectREFR_GetWorldSpace(arActor);
+    arActor->dispatch->getBounds(arActor, &minimum, &maximum, false);
     return this;
 }
 }   // namespace ns_Workshop_ContextData_ctor
@@ -3875,10 +3875,10 @@ public:
 };
 
 // Adds every form of the list under this node.
-void WorkshopMenuNode::AddFormList(BGSListForm& list, uint16_t depth)
+void WorkshopMenuNode::AddFormList(BGSListForm& arList, uint16_t auiRow)
 {
-    AddForm add = { this, depth };
-    for (TESForm* form : list.forms) {
+    AddForm add = { this, auiRow };
+    for (TESForm* form : arList.forms) {
         if (!add.Workshop_lambda_73129c84_operator_call(form)) {
             break;
         }
@@ -3902,12 +3902,12 @@ struct Node
     void Workshop_WorkshopMenuNode_RenumberWorkshopNodes(uint16_t value);
 };
 
-void Node::Workshop_WorkshopMenuNode_RenumberWorkshopNodes(uint16_t value)
+void Node::Workshop_WorkshopMenuNode_RenumberWorkshopNodes(uint16_t auiRow)
 {
     for (uint16_t i = 0; i < childCount; ++i)
     {
-        children[i]->Workshop_WorkshopMenuNode_RenumberWorkshopNodes(value + 1);
-        children[i]->depth = value;
+        children[i]->Workshop_WorkshopMenuNode_RenumberWorkshopNodes(auiRow + 1);
+        children[i]->depth = auiRow;
         children[i]->index = i;
     }
 }
@@ -4018,7 +4018,7 @@ public:
 bool Workshop::WorkshopMenuNode::CheckForValidChildren(BGSListForm* apList)
 {
     Workshop::WorkshopMenuNode* pThis = this;
-    bool bValid = false;
+    bool bretVal = false;
     for (TESForm* const* ppIter = apList->begin(), *const* ppEnd = apList->end(); ppIter != ppEnd; ++ppIter)
     {
         TESForm* pForm = *ppIter;
@@ -4030,20 +4030,20 @@ bool Workshop::WorkshopMenuNode::CheckForValidChildren(BGSListForm* apList)
             if (pForm == pThis->pFilterKeyword)
                 continue;
             {
-                WorkshopRecipeFilterFunctor kFilter = { &pForm, &bValid };
+                WorkshopRecipeFilterFunctor kFilter = { &pForm, &bretVal };
                 BSTSingletonSDMBase_pinstanceS_TESDataHandler->ForEachFormOfType(ENUM_FORM_ID_COBJ, kFilter);
             }
             break;
         case 0x5E:
-            bValid |= pThis->CheckForValidChildren(static_cast<BGSListForm*>(pForm));
+            bretVal |= pThis->CheckForValidChildren(static_cast<BGSListForm*>(pForm));
             break;
         default:
             continue;
         }
-        if (bValid)
+        if (bretVal)
             break;
     }
-    return bValid;
+    return bretVal;
 }
 }   // namespace ns_Workshop_WorkshopMenuNode_CheckForValidChildren
 
@@ -4085,28 +4085,28 @@ struct WorkshopMenuNode
 void BSCRC32_GenerateCRC_2(int32_t* value, int32_t arg, int32_t flags);
 
 // Looks for the expected value in this node's subtree and records the slot of the match.
-bool WorkshopMenuNode::Workshop_WorkshopMenuNode_FindAndSetSelectedNode(uint16_t depth, unsigned int expected, uint16_t* result)
+bool WorkshopMenuNode::Workshop_WorkshopMenuNode_FindAndSetSelectedNode(uint16_t auiRow, unsigned int auiCRC, uint16_t* auiOUTRow)
 {
     bool found = false;
     uint16_t index = 0;
     while (!found && index < childCount)
     {
         WorkshopMenuNode** list = children;
-        found = list[index]->Workshop_WorkshopMenuNode_FindAndSetSelectedNode(depth + 1, expected, result);
+        found = list[index]->Workshop_WorkshopMenuNode_FindAndSetSelectedNode(auiRow + 1, auiCRC, auiOUTRow);
         index = index + 1;
     }
     if (!found)
     {
-        int32_t value = 0;
+        int32_t crc = 0;
         int32_t ownerSize = owner ? owner->size : 0;
         int32_t parentSize = parent ? parent->size : 0;
-        BSCRC32_GenerateCRC_2(&value, slot + parentSize + ownerSize, 0);
-        if (value != expected)
+        BSCRC32_GenerateCRC_2(&crc, slot + parentSize + ownerSize, 0);
+        if (crc != auiCRC)
         {
             return false;
         }
     }
-    return Record(result);
+    return Record(auiOUTRow);
 }
 }   // namespace ns_Workshop_WorkshopMenuNode_FindAndSetSelectedNode
 
@@ -4275,11 +4275,11 @@ struct Result0
 
 Result0* Workshop_GetSelectedWorkshopMenuNode(unsigned __int64, void*);
 
-unsigned char Workshop_GetSelectedNodeInRowHasChildren(unsigned __int64 auiArg0)
+unsigned char Workshop_GetSelectedNodeInRowHasChildren(unsigned __int64 auiRow)
 {
-	Local10 kLocal10;
-	kLocal10.u0 = 0;
-	Result0* selectedWorkshopMenuNode = Workshop_GetSelectedWorkshopMenuNode(auiArg0, &kLocal10);
+	Local10 uicolumn;
+	uicolumn.u0 = 0;
+	Result0* selectedWorkshopMenuNode = Workshop_GetSelectedWorkshopMenuNode(auiRow, &uicolumn);
 	if (selectedWorkshopMenuNode)
 	{
 	if (selectedWorkshopMenuNode->u20 > 0)
@@ -4328,12 +4328,12 @@ struct ActorValueOwner {
 };
 extern const void *BSTSingletonImplicit_ActorValue_QInstance();
 // src: reasoned integer value query through the embedded actor-value owner.
-int32_t QueryEmbeddedActorValue(void *actor) {
-  if (actor) {
+int32_t QueryEmbeddedActorValue(void *apRefr) {
+  if (apRefr) {
     const uint8_t *definitions = static_cast<const uint8_t *>(BSTSingletonImplicit_ActorValue_QInstance());
     const void *value = *reinterpret_cast<void *const *>(definitions + 0x408);
     ActorValueOwner *owner = reinterpret_cast<ActorValueOwner *>(
-        static_cast<uint8_t *>(actor) + 0x58);
+        static_cast<uint8_t *>(apRefr) + 0x58);
     return static_cast<int32_t>(owner->vtable->GetValue(owner, value));
   }
   return 0;
@@ -4586,7 +4586,7 @@ void* BSFixedString_ctor_char(void*, const char*);
 void* atexit_atonexit(void (*)());
 void atexit_anonymous_namespace_IsValidSnapPoint_parentNameStr();
 
-bool IsValidSnapPoint(Object* apArg1)
+bool IsValidSnapPoint(Object* arspItemConnectPoint)
 {
     if ((S26_Workshop & 1) == 0)
     {
@@ -4594,7 +4594,7 @@ bool IsValidSnapPoint(Object* apArg1)
         BSFixedString_ctor_char(&parentNameStr, "WorkshopConnectPoints");
         atexit_atonexit(atexit_anonymous_namespace_IsValidSnapPoint_parentNameStr);
     }
-    if (((((((apArg1->m0 != 0 && apArg1->m0->m10 != FixedStrings_strOriginPointString) && apArg1->m0->m10 != FixedStrings_strRotationPointString) && apArg1->m0->m10 != FixedStrings_strSinkMaxPointString) && apArg1->m0->m10 != FixedStrings_strForwardCastPointString) && apArg1->m0->m10 != FixedStrings_strWorkshopSnapPointString) && apArg1->m0->m10 != FixedStrings_strAttachLight) && apArg1->m0->m8 == parentNameStr)
+    if (((((((arspItemConnectPoint->m0 != 0 && arspItemConnectPoint->m0->m10 != FixedStrings_strOriginPointString) && arspItemConnectPoint->m0->m10 != FixedStrings_strRotationPointString) && arspItemConnectPoint->m0->m10 != FixedStrings_strSinkMaxPointString) && arspItemConnectPoint->m0->m10 != FixedStrings_strForwardCastPointString) && arspItemConnectPoint->m0->m10 != FixedStrings_strWorkshopSnapPointString) && arspItemConnectPoint->m0->m10 != FixedStrings_strAttachLight) && arspItemConnectPoint->m0->m8 == parentNameStr)
     {
         return true;
     }
@@ -4826,14 +4826,14 @@ void TESObjectREFR_SetLocationOnReference(TESObjectREFR* ref, void* object);
 void TESObjectREFR_SetAngleOnReferenceZ(TESObjectREFR* ref, float angle);
 const ObjectRefHandle& TESObjectREFR_GetHandle(TESObjectREFR* ref, ObjectRefHandle* handle);   // CreateRefHandle
 
-void UpdateReferenceTransform(TESObjectREFR* ref, void* object, float angle, bool useSecondList)
+void UpdateReferenceTransform(TESObjectREFR* ref, void* arTransl, float afZRotation, bool aMakeStatic)
 {
     if (ref) {
-        TESObjectREFR_SetLocationOnReference(ref, object);
-        TESObjectREFR_SetAngleOnReferenceZ(ref, angle);
+        TESObjectREFR_SetLocationOnReference(ref, arTransl);
+        TESObjectREFR_SetAngleOnReferenceZ(ref, afZRotation);
         ObjectRefHandle handle;
         const ObjectRefHandle& h = TESObjectREFR_GetHandle(ref, &handle);
-        if (useSecondList)
+        if (aMakeStatic)
             AddUnique_BSPointerHandle_TESObjectREFR(&Workshop_UpdatePositionAndMakeStaticItemsA, h);
         else
             AddUnique_BSPointerHandle_TESObjectREFR(&Workshop_UpdatePositionItemsA, h);
@@ -4869,13 +4869,13 @@ struct Functor
     int Workshop_lambda_a927b49a_operator_call(Object* object);
 };
 
-int Functor::Workshop_lambda_a927b49a_operator_call(Object* object)
+int Functor::Workshop_lambda_a927b49a_operator_call(Object* apColObj)
 {
     uint8_t applied = 0;
-    if (object)
+    if (apColObj)
     {
-        hknpShape* part = bhkNPCollisionObject_GetShape(object);
-        if (part && bhkNPCollisionObject_GetAabb(object, key))
+        hknpShape* part = bhkNPCollisionObject_GetShape(apColObj);
+        if (part && bhkNPCollisionObject_GetAabb(apColObj, key))
         {
             part->Apply(&g_vectorfConstants_29_m128_f32_0, value);
             applied = 1;
@@ -4930,12 +4930,12 @@ struct SnappedReferencePointStatus
 WorkshopReference* GetSnappedReference_SnappedReferencePointStatus(WorkshopReference* source, const ConnectionPoint& point,
                                 const ConnectionFilter& filter, SnappedReferencePointStatus& result, float radius);
 
-WorkshopReference* GetSnappedReference_Workshop(WorkshopReference* source, const ConnectionPoint& point,
-                                const ConnectionFilter& filter, float radius)
+WorkshopReference* GetSnappedReference_Workshop(WorkshopReference* arRefr, const ConnectionPoint& arConnectPointWS,
+                                const ConnectionFilter& arPhysicsWorld, float aRadius)
 {
-    SnappedReferencePointStatus result;
-    WorkshopReference* target = GetSnappedReference_SnappedReferencePointStatus(source, point, filter, result, radius);
-    result.ReleaseNames();
+    SnappedReferencePointStatus status;
+    WorkshopReference* target = GetSnappedReference_SnappedReferencePointStatus(arRefr, arConnectPointWS, arPhysicsWorld, status, aRadius);
+    status.ReleaseNames();
     return target;
 }
 }   // namespace ns_GetSnappedReference_Workshop
@@ -5256,10 +5256,10 @@ public:
 
 void ExtraDataList_AddPowerLink(unsigned __int64);
 
-void SplineUtils_AddPowerLink(TESObjectREFR* apThis)
+void SplineUtils_AddPowerLink(TESObjectREFR* arParent)
 {
-	ExtraDataList_AddPowerLink(apThis->spExtraList);
-	apThis->AddChange(0x200);
+	ExtraDataList_AddPowerLink(arParent->spExtraList);
+	arParent->AddChange(0x200);
 }
 }   // namespace ns_SplineUtils_AddPowerLink
 
@@ -5268,9 +5268,9 @@ namespace ns_SplineUtils_RebuildBendableSpline {
 extern unsigned __int64 TaskQueueInterface_pInstance;
 void TaskQueueInterface_QueueRebuildBendableSpline(unsigned __int64, unsigned __int64, unsigned int, unsigned __int64);
 
-void SplineUtils_RebuildBendableSpline(unsigned __int64 auiArg0, bool auiArg1, unsigned __int64 auiArg2)
+void SplineUtils_RebuildBendableSpline(unsigned __int64 arSpline, bool aCreatePhysics, unsigned __int64 apChildNode)
 {
-	TaskQueueInterface_QueueRebuildBendableSpline(TaskQueueInterface_pInstance, auiArg0, (unsigned char)auiArg1, auiArg2);
+	TaskQueueInterface_QueueRebuildBendableSpline(TaskQueueInterface_pInstance, arSpline, (unsigned char)aCreatePhysics, apChildNode);
 }
 }   // namespace ns_SplineUtils_RebuildBendableSpline
 
@@ -5292,9 +5292,9 @@ struct ClassifiedObject {
 };
 
 // Classifies the object and reports whether it is usable.  src: reasoned name
-bool SplineUtils_GetLinkTypeForSnapPoint(ClassifiedObject** self, uint32_t* out)
+bool SplineUtils_GetLinkTypeForSnapPoint(ClassifiedObject** arSnapPoint, uint32_t* arLinkType)
 {
-    void* kind = (*self)->m_pField10;
+    void* kind = (*arSnapPoint)->m_pField10;
     uint32_t v;
 
     if (kind == FixedStrings_strWorkshopPowerInputString)
@@ -5304,8 +5304,8 @@ bool SplineUtils_GetLinkTypeForSnapPoint(ClassifiedObject** self, uint32_t* out)
     else
         v = 0;
 
-    *out = v;
-    return v != 0 || (*self)->m_pField10 == FixedStrings_strWorkshopSnapPointString;
+    *arLinkType = v;
+    return v != 0 || (*arSnapPoint)->m_pField10 == FixedStrings_strWorkshopSnapPointString;
 }
 }   // namespace ns_SplineUtils_GetLinkTypeForSnapPoint
 
@@ -5324,9 +5324,9 @@ struct Object
     void*   type;
 };
 
-bool SplineUtils_SnapPointMatchesLinkType(Object* const* object, unsigned int kind)
+bool SplineUtils_SnapPointMatchesLinkType(Object* const* arSnapPoint, unsigned int aLinkType)
 {
-    void* type = (*object)->type;
+    void* type = (*arSnapPoint)->type;
     int k = 0;
     if (type == FixedStrings_strWorkshopPowerInputString)
     {
@@ -5338,7 +5338,7 @@ bool SplineUtils_SnapPointMatchesLinkType(Object* const* object, unsigned int ki
     }
     if (k || type == FixedStrings_strWorkshopSnapPointString)
     {
-        if (k == kind)
+        if (k == aLinkType)
         {
             return true;
         }
@@ -5373,7 +5373,7 @@ void BSFixedString_ctor_char(BSFixedString_200080* str, const char* text);
 void atexit_atonexit(void* fn);
 void BSTArray_ForEach_lambda_303ce1ae(void* target, void** args);
 
-void SplineUtils_GetSplineSnapPointLocation(TESObjectREFR* obj, unsigned int linkType, unsigned int* out)
+void SplineUtils_GetSplineSnapPointLocation(TESObjectREFR* obj, unsigned int aLinkType, unsigned int* out)
 {
     out[0] = obj->fD0;
     out[1] = obj->fD4;
@@ -5383,17 +5383,17 @@ void SplineUtils_GetSplineSnapPointLocation(TESObjectREFR* obj, unsigned int lin
     if (parent == 0)
         return;
 
-    NiTransform_200080 transform;
-    transform.scale = 1.0f;
-    TESObjectREFR_GetTransform(obj, &transform);
+    NiTransform_200080 transf;
+    transf.scale = 1.0f;
+    TESObjectREFR_GetTransform(obj, &transf);
 
     void* holder;
     void** args[5];
-    args[0] = (void**)&linkType;
+    args[0] = (void**)&aLinkType;
     args[1] = (void**)&parent;
     args[2] = (void**)obj;
     args[3] = (void**)out;
-    args[4] = (void**)&transform;
+    args[4] = (void**)&transf;
 
     (&holder)[0] = 0;
     TESObjectREFR* parent2 = ((TESObjectREFR* (*)(TESObjectREFR*))obj->vtbl[0x8c])(obj);
@@ -5471,10 +5471,10 @@ struct LinkedReferenceQuery
 bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(const ReferenceHandle* handle, ReferencePointer* resolved);
 void ExtraDataList_ForEachPowerLink_lambda_086cbaef(LinkedReferenceList* list, const LinkedReferenceQuery* query);
 
-bool SplineUtils_HasSplineBetweenReferences(const ReferenceHandle& source, const ReferenceHandle& target, uint32_t requiredMatches)
+bool SplineUtils_HasSplineBetweenReferences(const ReferenceHandle& source, const ReferenceHandle& target, uint32_t aCheckLinkType)
 {
-    uint32_t matches = 0;
-    uint32_t visited = 0;
+    uint32_t linkTypeA = 0;
+    uint32_t linkTypeB = 0;
     bool found = false;
     ReferenceHandle targetHandle = target;
     ReferenceHandle sourceHandle = source;
@@ -5484,12 +5484,12 @@ bool SplineUtils_HasSplineBetweenReferences(const ReferenceHandle& source, const
     if (object)
     {
         LinkedReferenceList* list = object->linkedReferences;
-        LinkedReferenceQuery query = { &sourceHandle, &targetHandle, &matches, &visited, &found };
+        LinkedReferenceQuery query = { &sourceHandle, &targetHandle, &linkTypeA, &linkTypeB, &found };
         ExtraDataList_ForEachPowerLink_lambda_086cbaef(list, &query);
     }
     const bool hasMatch = found;
     ReferencePointer::Release(object);
-    if (hasMatch && (!requiredMatches || matches == requiredMatches))
+    if (hasMatch && (!aCheckLinkType || linkTypeA == aCheckLinkType))
     {
         return true;
     }
@@ -5502,18 +5502,18 @@ namespace ns_SplineUtils_GetEndPointsForSpline {
 extern "C" uint32_t BSUntypedPointerHandle_21_5_hNull;
 extern "C" void ExtraDataList_ForEachPowerLink_lambda_f072903c(void* self, void* args);
 
-extern "C" void SplineUtils_GetEndPointsForSpline(const TESObjectREFR* self, uint32_t* out1, unsigned int& out2, uint32_t* out3, uint64_t arLinkType1)
+extern "C" void SplineUtils_GetEndPointsForSpline(const TESObjectREFR* arSpline, uint32_t* arhSplineAttachPoint0, unsigned int& arLinkType0, uint32_t* arhSplineAttachPoint1, uint64_t arLinkType1)
 {
     uint32_t value = BSUntypedPointerHandle_21_5_hNull;
-    uint64_t args[4];
-    args[0] = reinterpret_cast<uint64_t>(out1);
-    args[1] = reinterpret_cast<uint64_t>(&out2);
-    *out3 = value;
-    args[2] = reinterpret_cast<uint64_t>(out3);
-    *out1 = BSUntypedPointerHandle_21_5_hNull;
-    args[3] = arLinkType1;
-    void* target = self->spExtraList.pPtr;
-    ExtraDataList_ForEachPowerLink_lambda_f072903c(target, args);
+    uint64_t fn[4];
+    fn[0] = reinterpret_cast<uint64_t>(arhSplineAttachPoint0);
+    fn[1] = reinterpret_cast<uint64_t>(&arLinkType0);
+    *arhSplineAttachPoint1 = value;
+    fn[2] = reinterpret_cast<uint64_t>(arhSplineAttachPoint1);
+    *arhSplineAttachPoint0 = BSUntypedPointerHandle_21_5_hNull;
+    fn[3] = arLinkType1;
+    void* target = arSpline->spExtraList.pPtr;
+    ExtraDataList_ForEachPowerLink_lambda_f072903c(target, fn);
 }
 }   // namespace ns_SplineUtils_GetEndPointsForSpline
 
@@ -5670,12 +5670,12 @@ void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive
 void ExtraDataList_RemovePowerLink(void* parent, void* argument);
 
 // Visitor: for a handle that resolves, runs ExtraDataList_RemovePowerLink on its parent and sets flag 0x200. Always continues.
-int LocalVisitor::Workshop_lambda_29e03b88_operator_call(const uint32_t* handle, void* unused)
+int LocalVisitor::Workshop_lambda_29e03b88_operator_call(const uint32_t* ahChild, void* unused)
 {
-    ReferencePtr found;
-    found.pointer = 0;
-    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(handle, &found);
-    Reference* reference = found.pointer;
+    ReferencePtr spchild;
+    spchild.pointer = 0;
+    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(ahChild, &spchild);
+    Reference* reference = spchild.pointer;
     if (reference)
     {
         ExtraDataList_RemovePowerLink(reference->parent, argument);
@@ -5694,11 +5694,11 @@ extern uint8_t SendPoweredOnC;
 extern uint8_t SendPoweredOffC;
 // src: reasoned — selects one of two shared notifications for the embedded
 // interface.
-void DispatchSelectedNotification(void *object, bool first) {
-  void *component = static_cast<uint8_t *>(object) + 0x48;
+void DispatchSelectedNotification(void *arRefr, bool aPowered) {
+  void *component = static_cast<uint8_t *>(arRefr) + 0x48;
   typedef void (*Dispatch)(void *, const void *);
   Dispatch *methods = *static_cast<Dispatch **>(component);
-  if (first) {
+  if (aPowered) {
     methods[1](component, &SendPoweredOnC);
   } else {
     methods[1](component, &SendPoweredOffC);
@@ -5752,10 +5752,10 @@ struct VirtualObject {
   virtual float Slot18(void *value);
 };
 
-bool PowerUtils_ItemGeneratesPower(void *object) {
-  char *global = BSTSingletonImplicit_ActorValue_QInstance(object);
+bool PowerUtils_ItemGeneratesPower(void *arRefr) {
+  char *global = BSTSingletonImplicit_ActorValue_QInstance(arRefr);
   VirtualObject *nested =
-      reinterpret_cast<VirtualObject *>(static_cast<char *>(object) + 0x58);
+      reinterpret_cast<VirtualObject *>(static_cast<char *>(arRefr) + 0x58);
   void *value = *reinterpret_cast<void **>(global + 0x340);
   return nested->Slot18(value) > 0.0f;
 }
@@ -5766,11 +5766,11 @@ namespace ns_PowerUtils_ItemRadiatesPower {
 extern void *BSTSingletonImplicit_ActorValue_QInstance();
 
 // src: reasoned positive-value test for a registry property.
-bool HasPositiveRegistryScalar(void *object) {
+bool HasPositiveRegistryScalar(void *arRefr) {
   void *registry = BSTSingletonImplicit_ActorValue_QInstance();
   void *property = *reinterpret_cast<void **>(
       static_cast<uint8_t *>(registry) + 0x348);
-  void *component = static_cast<uint8_t *>(object) + 0x58;
+  void *component = static_cast<uint8_t *>(arRefr) + 0x58;
   typedef float (*Query)(void *, void *);
   return (*static_cast<Query **>(component))[3](component, property) > 0.0f;
 }
@@ -5814,19 +5814,19 @@ void* BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitiv
 void* ExtraDataList_ForEachPowerLink_lambda_086cbaef(void*, void*);
 void* TESObjectREFR_GetHandle(void*, void*);
 
-bool PowerUtils_IsConnectedToOutput(void* apThis, void* arLogicGate)
+bool PowerUtils_IsConnectedToOutput(void* arLogicGate, void* arChild)
 {
     unsigned char tmp[4];
-    int tmp2;
-    int tmp3;
+    int linkTypeA;
+    int linkTypeB;
     unsigned char tmp4[4];
     Object* tmp5;
     unsigned char tmp6;
     StackObj38 tmp7;
-    tmp2 = 0;
-    tmp3 = 0;
-    void* result = TESObjectREFR_GetHandle(arLogicGate, tmp);
-    void* result2 = TESObjectREFR_GetHandle(apThis, tmp4);
+    linkTypeA = 0;
+    linkTypeB = 0;
+    void* result = TESObjectREFR_GetHandle(arChild, tmp);
+    void* result2 = TESObjectREFR_GetHandle(arLogicGate, tmp4);
     tmp6 = 0;
     tmp5 = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(result2, &tmp5);
@@ -5834,9 +5834,9 @@ bool PowerUtils_IsConnectedToOutput(void* apThis, void* arLogicGate)
     if (tmp5 != 0)
     {
         void* value4 = tmp5->m100;
-        tmp7.m10 = &tmp2;
+        tmp7.m10 = &linkTypeA;
         tmp7.m0 = result2;
-        tmp7.m18 = &tmp3;
+        tmp7.m18 = &linkTypeB;
         tmp7.m8 = result;
         tmp7.m20 = &tmp6;
         Object2* value5 = (Object2*)tmp5;
@@ -5849,7 +5849,7 @@ bool PowerUtils_IsConnectedToOutput(void* apThis, void* arLogicGate)
         }
         value10 = value5;
     }
-    return (tmp2 == 2);
+    return (linkTypeA == 2);
 }
 }   // namespace ns_PowerUtils_IsConnectedToOutput
 
@@ -6054,18 +6054,18 @@ void* TESObjectREFR_SetAngleOnReferenceZ(void*, float);
 void* TESObjectREFR_SetLocationOnReference(void*, void*);
 void* TESObjectREFR_GetHandle(void*, void*);
 
-void PowerUtils_SyncSparks(void* apArg1, float apArg2)
+void PowerUtils_SyncSparks(void* arTransl, float afZRot)
 {
-    void* tmp;
+    void* spsparksRef;
     int tmp2;
-    tmp = 0;
-    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(PowerUtils_hSparksRefr, &tmp);
-    void* value10 = tmp;
-    if (tmp != 0)
+    spsparksRef = 0;
+    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(PowerUtils_hSparksRefr, &spsparksRef);
+    void* value10 = spsparksRef;
+    if (spsparksRef != 0)
     {
-        Object* value2 = (Object*)tmp;
-        TESObjectREFR_SetLocationOnReference(tmp, apArg1);
-        TESObjectREFR_SetAngleOnReferenceZ(value2, apArg2);
+        Object* value2 = (Object*)spsparksRef;
+        TESObjectREFR_SetLocationOnReference(spsparksRef, arTransl);
+        TESObjectREFR_SetAngleOnReferenceZ(value2, afZRot);
         void* result4 = TESObjectREFR_GetHandle(value2, &tmp2);
         AddUnique_BSPointerHandle_TESObjectREFR(Workshop_UpdatePositionItemsA, result4);
         Object2* sub = (Object2*)&value2->m20;
@@ -6104,13 +6104,13 @@ struct QueryResult {
 QueryResult* BSTSingletonImplicit_ActorValue_QInstance(TESObjectREFR* entity);
 float TESObjectREFR_GetModelBoundSize(TESObjectREFR* entity);
 
-bool PowerUtils_IsWithinRadiatorRange(TESObjectREFR& first, TESObjectREFR& second)
+bool PowerUtils_IsWithinRadiatorRange(TESObjectREFR& arRadiator, TESObjectREFR& arCheck)
 {
-    QueryResult* result = BSTSingletonImplicit_ActorValue_QInstance(&first);
-    float radius = first.unk58.unk18(result->unk348);
+    QueryResult* result = BSTSingletonImplicit_ActorValue_QInstance(&arRadiator);
+    float radius = arRadiator.unk58.unk18(result->unk348);
     if (radius > 0.0f) {
-        __m128 delta = _mm_sub_ps(first.unkd0, second.unkd0);
-        float reach = TESObjectREFR_GetModelBoundSize(&second) + radius;
+        __m128 delta = _mm_sub_ps(arRadiator.unkd0, arCheck.unkd0);
+        float reach = TESObjectREFR_GetModelBoundSize(&arCheck) + radius;
         float dy = delta.m128_f32[1];
         float dx = delta.m128_f32[0];
         float dz = delta.m128_f32[2];
@@ -6157,19 +6157,19 @@ struct Object
     void PowerUtils_UpdatePowerOnItems(Object* other, void* extra);
 };
 
-void Object::PowerUtils_UpdatePowerOnItems(Object* other, void* extra)
+void Object::PowerUtils_UpdatePowerOnItems(Object* arPowerItemAfterSet, void* apActionRef)
 {
     {
-        Capture1 capture = { other, &extra };
+        Capture1 capture = { arPowerItemAfterSet, &apActionRef };
         Functor1 functor = { &capture };
         if (list)
             BSTBTreePolicy_IterateNode_lambda_da5f5823(list, &functor);
     }
     {
-        Capture2 capture = { this, &extra };
+        Capture2 capture = { this, &apActionRef };
         Functor2 functor = { &capture };
-        if (other->list)
-            BSTBTreePolicy_IterateNode_lambda_7d192be0(other->list, &functor);
+        if (arPowerItemAfterSet->list)
+            BSTBTreePolicy_IterateNode_lambda_7d192be0(arPowerItemAfterSet->list, &functor);
     }
 }
 }   // namespace ns_PowerUtils_UpdatePowerOnItems
@@ -6399,14 +6399,14 @@ struct Holder
     ScrapArray* array;
 };
 
-int Workshop_lambda_b5d9fab4_operator_call(Holder* holder, void** value)
+int Workshop_lambda_b5d9fab4_operator_call(Holder* holder, void** arGridConnection)
 {
     ScrapArray* array = holder->array;
     uint32_t capacity = array->capacity;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(array);
     uint32_t index = array->base.AddUninitialized(functor, capacity, sizeof(void*));
     if (index != 0xffffffff)
-        new (array->data + index) void*(*value);
+        new (array->data + index) void*(*arGridConnection);
     return 1;
 }
 }   // namespace ns_Workshop_lambda_b5d9fab4_operator_call
@@ -6422,15 +6422,15 @@ extern bool PowerUtils_ItemInterruptsPower(TESForm *form);
 extern bool Workshop_lambda_58352a7c_operator_call(void *target, TESForm *form);
 // src: reasoned — reuses the cached processing decision for the same form
 // identifier.
-bool ProcessUncachedForm(FormProcessingContext *context, TESForm *form) {
+bool ProcessUncachedForm(FormProcessingContext *context, TESForm *arItem) {
   TESForm *cached = *context->cachedForm;
   bool processed;
-  if (cached && cached->iFormID == form->iFormID)
+  if (cached && cached->iFormID == arItem->iFormID)
     processed = *context->cachedResult;
   else
-    processed = PowerUtils_ItemInterruptsPower(form);
+    processed = PowerUtils_ItemInterruptsPower(arItem);
   if (!processed)
-    return Workshop_lambda_58352a7c_operator_call(context->target, form);
+    return Workshop_lambda_58352a7c_operator_call(context->target, arItem);
   return processed;
 }
 }   // namespace ns_Workshop_lambda_26acf42a_operator_call
@@ -6627,9 +6627,9 @@ struct RadiatorTargetCaptures
 };
 
 // src: PC_PDB_2019 0x140202d30
-ForEachResult Workshop_lambda_1e2e2f32_operator_call(const RadiatorTargetCaptures* apCaptures, const uint32_t& auiFormID)
+ForEachResult Workshop_lambda_1e2e2f32_operator_call(const RadiatorTargetCaptures* apCaptures, const uint32_t& arNode)
 {
-    TESObjectREFR* pRef = static_cast<TESObjectREFR*>(TESForm::GetFormByNumericID(auiFormID));
+    TESObjectREFR* pRef = static_cast<TESObjectREFR*>(TESForm::GetFormByNumericID(arNode));
     if (pRef && PowerUtils::IsWithinRadiatorRange(*pRef, *apCaptures->pRadiator))
     {
         uint32_t uiID = pRef->iFormID;
@@ -6748,9 +6748,9 @@ extern "C" void* TESForm_GetFormByNumericID(uint32_t id);
 extern "C" void* BSTSingletonImplicit_ActorValue_QInstance();
 extern "C" float real_bf800000;
 
-extern "C" int32_t Workshop_lambda_e0e04721_operator_call(void* self, uint32_t* idPtr)
+extern "C" int32_t Workshop_lambda_e0e04721_operator_call(void* self, uint32_t* arNode)
 {
-    void* obj = TESForm_GetFormByNumericID(*idPtr);
+    void* obj = TESForm_GetFormByNumericID(*arNode);
     if (obj != nullptr) {
         void* mgr = BSTSingletonImplicit_ActorValue_QInstance();
         uint64_t* vtable = *reinterpret_cast<uint64_t**>(reinterpret_cast<uint8_t*>(obj) + 0x58);
@@ -6806,9 +6806,9 @@ extern float real_bf800000;
 Actor* TESForm_GetFormByNumericID(uint32_t handle);
 ActorValues* BSTSingletonImplicit_ActorValue_QInstance();
 
-int Workshop_lambda_e0e04721_helper_func_cdecl(uint32_t* handle)
+int Workshop_lambda_e0e04721_helper_func_cdecl(uint32_t* arNode)
 {
-    Actor* actor = TESForm_GetFormByNumericID(*handle);
+    Actor* actor = TESForm_GetFormByNumericID(*arNode);
     if (actor)
     {
         void* first = BSTSingletonImplicit_ActorValue_QInstance()->first;
@@ -6869,9 +6869,9 @@ bool PowerUtils_ItemInterruptsPower(TESObjectREFR* provider);
 SettingCatalog* BSTSingletonImplicit_ActorValue_QInstance();
 bool PowerUtils_ItemCanBePowered(TESObjectREFR* provider);
 
-uint32_t TotalsVisitor::Workshop_lambda_8ecb0e8b_operator_call(const uint32_t& providerId)
+uint32_t TotalsVisitor::Workshop_lambda_8ecb0e8b_operator_call(const uint32_t& arNode)
 {
-    TESObjectREFR* provider = TESForm_GetFormByNumericID(providerId);
+    TESObjectREFR* provider = TESForm_GetFormByNumericID(arNode);
     if (provider && !PowerUtils_ItemInterruptsPower(provider))
     {
         const SettingKey* primary = BSTSingletonImplicit_ActorValue_QInstance()->keys[SettingCatalog::PrimaryValue];
@@ -7057,9 +7057,9 @@ struct FormVisitor
 };
 
 // Looks up the form and evaluates it unless nothing changed; keeps visiting while the result is false.
-bool FormVisitor::Workshop_lambda_a291ff69_operator_call(const uint32_t* formID)
+bool FormVisitor::Workshop_lambda_a291ff69_operator_call(const uint32_t* arGridConnection)
 {
-    Form* form = TESForm_GetFormByNumericID(*formID);
+    Form* form = TESForm_GetFormByNumericID(*arGridConnection);
     if (*first != *second || form != *current)
         *result = PowerUtils_PowerGrid_CollectNodesExcludingEdge(target, form, source, *second, *current, *flag);
     return !*result;
@@ -7266,16 +7266,16 @@ void* ExtraDataList_ForEachPowerLink_lambda_f072903c(void*, void*);
 unsigned char TESObjectREFR_IsSpline(void*) throw();
 Handle* TESObjectREFR_GetHandle(void*, void*);
 
-int VisitPowerLink::Workshop_lambda_8ba356db_operator_call(void* connector, int linkType) const
+int VisitPowerLink::Workshop_lambda_8ba356db_operator_call(void* ahChild, int aLinkType) const
 {
     Scratch scratch;
     Handle hendpoint2;
     Handle hendpoint1;
 
-    if (linkType == 1)
+    if (aLinkType == 1)
     {
         scratch.spconnector = 0;
-        BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(connector, &scratch.spconnector);
+        BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(ahChild, &scratch.spconnector);
         Object* object = scratch.spconnector;
         if (object != 0)
         {
@@ -7434,11 +7434,11 @@ struct GridConnectionLambda {
     BSContainer::ForEachResult Workshop_lambda_0fbe6c20_operator_call(const PowerUtils::GridConnection& conn) const;
 };
 
-BSContainer::ForEachResult GridConnectionLambda::Workshop_lambda_0fbe6c20_operator_call(const PowerUtils::GridConnection& conn) const
+BSContainer::ForEachResult GridConnectionLambda::Workshop_lambda_0fbe6c20_operator_call(const PowerUtils::GridConnection& arGridConnection) const
 {
     unsigned int key = *id;
-    unsigned int other = conn.first;
-    unsigned int extra = conn.second;
+    unsigned int other = arGridConnection.first;
+    unsigned int extra = arGridConnection.second;
     GridSaveLoadArena& arena = *this->arena;
     int index = 0;
     const GridSaveLoadArena::iterator& first = arena.begin();
@@ -7627,9 +7627,9 @@ struct Tree {
     uint32_t Visit(uint64_t key);
 };
 
-uint32_t Tree::Visit(uint64_t key)
+uint32_t Tree::Visit(uint64_t apRefr)
 {
-    if (key) {
+    if (apRefr) {
         Node* node = *(Node**)((uint8_t*)root + 0x10);
         while (node) {
             uint32_t count = *(uint32_t*)((uint8_t*)node + 0x68);
@@ -7637,21 +7637,21 @@ uint32_t Tree::Visit(uint64_t key)
             uint32_t hi = count;
             while (lo < hi) {
                 uint32_t mid = (hi + lo) >> 1;
-                if (!(key > ((uint64_t*)node)[mid])) {
+                if (!(apRefr > ((uint64_t*)node)[mid])) {
                     hi = mid;
                 } else {
                     lo = mid + 1;
                 }
             }
             if (hi < count) {
-                if (((uint64_t*)node)[hi] == key) {
+                if (((uint64_t*)node)[hi] == apRefr) {
                     return 1;
                 }
             }
             node = *(Node**)((uint8_t*)node + (uint64_t)hi * 8 + 0x30);
         }
-        if (key != *last) {
-            PowerUtils_UpdateReferencePower(key, 1);
+        if (apRefr != *last) {
+            PowerUtils_UpdateReferencePower(apRefr, 1);
         }
     }
     return 1;
@@ -7708,10 +7708,10 @@ struct ReleaseVisitor
 
 void PowerUtils_UpdateReferencePower(Resource* resource, bool deferred);
 
-uint32_t Workshop_lambda_7d192be0_operator_call(const ReleaseVisitor* visitor, Resource* resource)
+uint32_t Workshop_lambda_7d192be0_operator_call(const ReleaseVisitor* visitor, Resource* apRefr)
 {
-    if (resource && !visitor->retained->Contains(resource) && resource != visitor->exempt->resource)
-        PowerUtils_UpdateReferencePower(resource, false);
+    if (apRefr && !visitor->retained->Contains(apRefr) && apRefr != visitor->exempt->resource)
+        PowerUtils_UpdateReferencePower(apRefr, false);
     return 1;
 }
 }   // namespace ns_Workshop_lambda_7d192be0_operator_call
@@ -7801,9 +7801,9 @@ struct Object
 
 void PowerUtils_ConnectToRadiator(unsigned __int64, unsigned __int64, unsigned __int64);
 
-unsigned int Workshop_lambda_9c9d2e4e_operator_call(Object* apThis, unsigned __int64 auiArg1)
+unsigned int Workshop_lambda_9c9d2e4e_operator_call(Object* apThis, unsigned __int64 prefr)
 {
-	PowerUtils_ConnectToRadiator(apThis->u0, auiArg1, apThis->u8);
+	PowerUtils_ConnectToRadiator(apThis->u0, prefr, apThis->u8);
 	return 1;
 }
 }   // namespace ns_Workshop_lambda_9c9d2e4e_operator_call
@@ -7847,12 +7847,12 @@ struct MissingFormVisitor
 
 void BSTBTreePolicy_SetAtImpl_TESObjectREFR_BSTScrapSet(FormCollection* collection, TESForm** key, TESForm** value);
 
-uint32_t MissingFormVisitor::Workshop_lambda_9fa51917_operator_call(TESForm* form)
+uint32_t MissingFormVisitor::Workshop_lambda_9fa51917_operator_call(TESForm* apRefr)
 {
-    if (form)
+    if (apRefr)
     {
         FormCounts* counts = tracked;
-        const uint32_t formId = form->formId;
+        const uint32_t formId = apRefr->formId;
         const uint32_t count = counts->size;
         const uint32_t notFound = static_cast<uint32_t>(-1);
         uint32_t found = notFound;
@@ -7866,7 +7866,7 @@ uint32_t MissingFormVisitor::Workshop_lambda_9fa51917_operator_call(TESForm* for
         }
         if (found == notFound)
         {
-            BSTBTreePolicy_SetAtImpl_TESObjectREFR_BSTScrapSet(destination, &form, &form);
+            BSTBTreePolicy_SetAtImpl_TESObjectREFR_BSTScrapSet(destination, &apRefr, &apRefr);
         }
     }
     return 1;
@@ -7909,15 +7909,15 @@ void* BSSoundHandle_SetPosition(void*, void*);
 void* BSAudioManager_QInstance(BGSSoundDescriptorForm*, void*);
 void* BSAudioManager_GetSoundHandle(void*, void*, void*, float, int, __int64);
 
-void SoundUtils_PlaySound(BGSSoundDescriptorForm* apArg1, void* apArg2)
+void SoundUtils_PlaySound(BGSSoundDescriptorForm* apArg1, void* arLocation)
 {
     StackObj40 tmp;
     if (apArg1 != 0)
     {
         tmp.m0 = 0xffffffff;
         tmp.m4 = 0x0; (&tmp.m4_hi)[0] = 0x0;
-        BSAudioManager_GetSoundHandle((BSAudioManager_QInstance(apArg1, apArg2)), &tmp, &apArg1->m20, 0.0f, 0x10, 0);
-        BSSoundHandle_SetPosition(&tmp, apArg2);
+        BSAudioManager_GetSoundHandle((BSAudioManager_QInstance(apArg1, arLocation)), &tmp, &apArg1->m20, 0.0f, 0x10, 0);
+        BSSoundHandle_SetPosition(&tmp, arLocation);
         BSSoundHandle_Play(&tmp);
     }
 }
@@ -8360,11 +8360,11 @@ struct BGSKeyword {
 extern const char* sTerminalLinkKeywordPrefix_uValue_str;
 
 // Tests whether the object's name begins with a fixed prefix string (case-insensitive).
-bool TerminalUtils_IsTerminalLinkKeyword(BGSKeyword* object)
+bool TerminalUtils_IsTerminalLinkKeyword(BGSKeyword* apKeyword)
 {
-    if (object) {
+    if (apKeyword) {
         const char* prefix = sTerminalLinkKeywordPrefix_uValue_str;
-        if (_strnicmp(object->GetName(), prefix, strlen(prefix)) == 0) {
+        if (_strnicmp(apKeyword->GetName(), prefix, strlen(prefix)) == 0) {
             return true;
         }
     }
@@ -8406,25 +8406,25 @@ struct TESObjectREFR {
     KeywordOwner keywordSource;  // +0x50
 };
 
-void* TerminalUtils_GetTerminalLinkKeyword(TESObjectREFR& refr)
+void* TerminalUtils_GetTerminalLinkKeyword(TESObjectREFR& arRefr)
 {
     int zero = 0;
     Keyword* found = nullptr;
-    LocalArray keywords;
-    keywords.data = nullptr;
-    keywords.capacity = nullptr;
-    keywords.pad10 = (unsigned int)zero;
-    BSTArrayBase_ctor(&keywords.size);
+    LocalArray keywordA;
+    keywordA.data = nullptr;
+    keywordA.capacity = nullptr;
+    keywordA.pad10 = (unsigned int)zero;
+    BSTArrayBase_ctor(&keywordA.size);
 
-    void** vtable = *(void***)&refr.keywordSource;
-    ((void(__fastcall*)(void*, void*, int))vtable[2])(&refr.keywordSource, &keywords, 0);
+    void** vtable = *(void***)&arRefr.keywordSource;
+    ((void(__fastcall*)(void*, void*, int))vtable[2])(&arRefr.keywordSource, &keywordA, 0);
 
-    Keyword** begin = (Keyword**)keywords.capacity;
-    if (keywords.size == 0)
+    Keyword** begin = (Keyword**)keywordA.capacity;
+    if (keywordA.size == 0)
         begin = nullptr;
     Keyword** end = nullptr;
-    if (keywords.size != 0)
-        end = (Keyword**)keywords.capacity + keywords.size;
+    if (keywordA.size != 0)
+        end = (Keyword**)keywordA.capacity + keywordA.size;
     (void)zero;
     for (; begin != end; ++begin) {
         Keyword* keyword = *begin;
@@ -8441,11 +8441,11 @@ void* TerminalUtils_GetTerminalLinkKeyword(TESObjectREFR& refr)
         }
     }
 
-    if (keywords.capacity != nullptr) {
-        BSScrapArrayAllocator_Deallocate(&keywords);
-        keywords.size = 0;
+    if (keywordA.capacity != nullptr) {
+        BSScrapArrayAllocator_Deallocate(&keywordA);
+        keywordA.size = 0;
     }
-    BSTArrayBase_dtor(&keywords.size);
+    BSTArrayBase_dtor(&keywordA.size);
     return found;
 }
 }   // namespace ns_TerminalUtils_GetTerminalLinkKeyword
@@ -8469,9 +8469,9 @@ struct Result0
 
 Result0* TESForm_GetFormComponent_2(unsigned __int64, unsigned int);
 
-unsigned char TerminalUtils_IsTerminalLink(const TESObjectREFR& apThis)
+unsigned char TerminalUtils_IsTerminalLink(const TESObjectREFR& arRefr)
 {
-	Result0* formComponent = TESForm_GetFormComponent_2(apThis.data_pObjectReference, 0x52544e43);
+	Result0* formComponent = TESForm_GetFormComponent_2(arRefr.data_pObjectReference, 0x52544e43);
 	Result0* v0 = formComponent;
 	if (v0)
 	{
@@ -8551,12 +8551,12 @@ struct TESObjectREFR
 BGSKeyword* TerminalUtils_GetTerminalLinkKeyword(TESObjectREFR* reference);
 void TESObjectREFR_SetLinkedRef(TESObjectREFR* source, TESObjectREFR* target, BGSKeyword* keyword);
 
-void TerminalUtils_LinkToTerminal(TESObjectREFR& target, TESObjectREFR& source)
+void TerminalUtils_LinkToTerminal(TESObjectREFR& arTerminal, TESObjectREFR& arTerminalLink)
 {
-    BGSKeyword* keyword = TerminalUtils_GetTerminalLinkKeyword(&source);
-    if (target.baseObject->cFormType == 0x37 && keyword)
+    BGSKeyword* keyword = TerminalUtils_GetTerminalLinkKeyword(&arTerminalLink);
+    if (arTerminal.baseObject->cFormType == 0x37 && keyword)
     {
-        TESObjectREFR_SetLinkedRef(&source, &target, keyword);
+        TESObjectREFR_SetLinkedRef(&arTerminalLink, &arTerminal, keyword);
     }
 }
 }   // namespace ns_TerminalUtils_LinkToTerminal
@@ -8566,11 +8566,11 @@ namespace ns_TerminalUtils_UnlinkFromTerminal {
 void* TerminalUtils_GetTerminalLinkKeyword(void*);
 void TESObjectREFR_SetLinkedRef(void*, int, void*);
 
-void TerminalUtils_UnlinkFromTerminal(void* object)
+void TerminalUtils_UnlinkFromTerminal(void* arTerminalLink)
 {
-    void* result = TerminalUtils_GetTerminalLinkKeyword(object);
+    void* result = TerminalUtils_GetTerminalLinkKeyword(arTerminalLink);
     if (result != 0) {
-        TESObjectREFR_SetLinkedRef(object, 0, result);
+        TESObjectREFR_SetLinkedRef(arTerminalLink, 0, result);
     }
 }
 }   // namespace ns_TerminalUtils_UnlinkFromTerminal
@@ -8616,11 +8616,11 @@ public:
     RefList* listB;
 };
 
-int Visitor::Workshop_lambda_f54552cd_operator_call(const uint32_t* handle)
+int Visitor::Workshop_lambda_f54552cd_operator_call(const uint32_t* arhItem)
 {
-    Reference* found = 0;
-    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(handle, &found);
-    Reference* reference = found;
+    Reference* spitem = 0;
+    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(arhItem, &spitem);
+    Reference* reference = spitem;
     if (reference)
     {
         if (Workshop_ExtraData_GetPowerGrid(*context, reference))
@@ -8671,11 +8671,11 @@ namespace ns_Workshop_lambda_09033b36_operator_call {
 extern "C" bool IsValidSnapPoint(void* self, void* arg);
 extern "C" void BSTArray_Add_BSTSmartPointer_BipedAnim(void* self, void* arg);
 
-extern "C" int Workshop_lambda_09033b36_operator_call(void* self, void* arg)
+extern "C" int Workshop_lambda_09033b36_operator_call(void* self, void* snapPoint)
 {
-    if (IsValidSnapPoint(arg, arg)) {
+    if (IsValidSnapPoint(snapPoint, snapPoint)) {
         void* p = *reinterpret_cast<void**>(self);
-        BSTArray_Add_BSTSmartPointer_BipedAnim(reinterpret_cast<uint8_t*>(p) + 0x38, arg);
+        BSTArray_Add_BSTSmartPointer_BipedAnim(reinterpret_cast<uint8_t*>(p) + 0x38, snapPoint);
     }
     return 1;
 }
@@ -8694,11 +8694,11 @@ struct NumericSettingRequest
 
 void BSVisit_TraverseScenegraphGeometries_lambda_0ea8e36a(SettingReader* reader, NumericSettingRequest* request);
 
-void Workshop_Budget_Count(SettingReader* reader, uint32_t* result, const SettingKey* key)
+void Workshop_Budget_Count(SettingReader* ap3D, uint32_t* result, const SettingKey* arTriangleCount)
 {
     float value = 0.0f;
-    NumericSettingRequest request = { &value, key };
-    BSVisit_TraverseScenegraphGeometries_lambda_0ea8e36a(reader, &request);
+    NumericSettingRequest request = { &value, arTriangleCount };
+    BSVisit_TraverseScenegraphGeometries_lambda_0ea8e36a(ap3D, &request);
     const float zero = 0.0f;
     float rounded = static_cast<float>(static_cast<int32_t>(value));
     if (!(rounded - value >= zero))
@@ -8823,16 +8823,16 @@ struct LocalTotals {
 };
 
 // Adds one item to the totals; disabled items are skipped. Always continues.
-uint32_t LocalTotals::Workshop_lambda_0ea8e36a_operator_call(Item* apItem)
+uint32_t LocalTotals::Workshop_lambda_0ea8e36a_operator_call(Item* apGeometry)
 {
-    if (apItem && !(apItem->ucFlags & 1)) {
-        if (apItem->pHolder && apItem->pHolder->pMode->GetMode() == 1)
+    if (apGeometry && !(apGeometry->ucFlags & 1)) {
+        if (apGeometry->pHolder && apGeometry->pHolder->pMode->GetMode() == 1)
             *pfWeight = Workshop_Budget_fEffectShaderDrawCountPerGeometry_uValue_str + *pfWeight;
         else
             *pfWeight += 1.0f;
         bool bOwnValue = false;
-        if (apItem->GetBase()) {
-            switch (apItem->ucType) {
+        if (apGeometry->GetBase()) {
+            switch (apGeometry->ucType) {
             case 5:
             case 6:
             case 10:
@@ -8843,9 +8843,9 @@ uint32_t LocalTotals::Workshop_lambda_0ea8e36a_operator_call(Item* apItem)
             }
         }
         if (bOwnValue)
-            *piValue += apItem->iValue;
+            *piValue += apGeometry->iValue;
         else
-            *piValue += apItem->GetValue(3);
+            *piValue += apGeometry->GetValue(3);
     }
     return 0;
 }
@@ -8888,25 +8888,25 @@ extern uint32_t Workshop_Budget_MaxTriangles;
 extern uint32_t Workshop_Budget_DrawCount;
 extern uint32_t Workshop_Budget_TriangleCount;
 
-void Workshop_Budget_Initialize(TESObjectREFR& owner)
+void Workshop_Budget_Initialize(TESObjectREFR& arWorkshop)
 {
     SettingKey* firstKey = BSTSingletonImplicit_ActorValue_QInstance()->entries[SettingKeys::FirstValue];
-    uint32_t first = static_cast<uint32_t>(owner.reader.ReadSetting(firstKey));
+    uint32_t first = static_cast<uint32_t>(arWorkshop.reader.ReadSetting(firstKey));
     if (first == 0)
         first = Workshop_uWorkshopBudgetDrawCount_uValue_str;
     Workshop_Budget_MaxDraws = first;
 
     SettingKey* secondKey = BSTSingletonImplicit_ActorValue_QInstance()->entries[SettingKeys::SecondValue];
-    uint32_t second = static_cast<uint32_t>(owner.reader.ReadSetting(secondKey));
+    uint32_t second = static_cast<uint32_t>(arWorkshop.reader.ReadSetting(secondKey));
     if (second == 0)
         second = Workshop_uWorkshopBudgetTriangleCount_uValue_str;
     Workshop_Budget_MaxTriangles = second;
 
     SettingKey* thirdKey = BSTSingletonImplicit_ActorValue_QInstance()->entries[SettingKeys::ThirdValue];
-    Workshop_Budget_DrawCount = static_cast<uint32_t>(owner.reader.ReadSetting(thirdKey));
+    Workshop_Budget_DrawCount = static_cast<uint32_t>(arWorkshop.reader.ReadSetting(thirdKey));
 
     SettingKey* fourthKey = BSTSingletonImplicit_ActorValue_QInstance()->entries[SettingKeys::FourthValue];
-    Workshop_Budget_TriangleCount = static_cast<uint32_t>(owner.reader.ReadSetting(fourthKey));
+    Workshop_Budget_TriangleCount = static_cast<uint32_t>(arWorkshop.reader.ReadSetting(fourthKey));
 }
 }   // namespace ns_Workshop_Budget_Initialize
 
@@ -9272,10 +9272,10 @@ public:
 extern BGSKeyword* WorkshopStackedItemParentObject_pForm;
 
 // Whether the reference's linked reference under the keyword is the given one.
-bool TESObjectREFR::Workshop_IsDirectlyStackedOn(TESObjectREFR* other)
+bool TESObjectREFR::Workshop_IsDirectlyStackedOn(TESObjectREFR* arParent)
 {
     BGSKeyword* keyword = WorkshopStackedItemParentObject_pForm;
-    return keyword ? GetLinkedRef(keyword) == other : false;
+    return keyword ? GetLinkedRef(keyword) == arParent : false;
 }
 }   // namespace ns_Workshop_IsDirectlyStackedOn
 
@@ -9291,19 +9291,19 @@ bool Workshop_IsMannequin(const TESObjectREFR* ref);
 bool Workshop_WorkshopCanCreateRef(const TESObjectREFR* a, const TESObjectREFR* b);
 extern Keyword* WorkshopStackedItemParentObject_pForm;
 
-bool IsValidMultiSelectItem(TESObjectREFR* item)
+bool IsValidMultiSelectItem(TESObjectREFR* apItem)
 {
-    if (!item) goto fail;
-    if (!Workshop_IsWorkshopItem(*item)) goto fail;
-    if (TESObjectREFR_IsSpline(item)) goto fail;
-    if (WorkshopStackedItemParentObject_pForm && TESObjectREFR_GetLinkedRef(item, WorkshopStackedItemParentObject_pForm)) goto fail;
-    Actor* actor = item->cFormType == 0x41 ? (Actor*)item : nullptr;
+    if (!apItem) goto fail;
+    if (!Workshop_IsWorkshopItem(*apItem)) goto fail;
+    if (TESObjectREFR_IsSpline(apItem)) goto fail;
+    if (WorkshopStackedItemParentObject_pForm && TESObjectREFR_GetLinkedRef(apItem, WorkshopStackedItemParentObject_pForm)) goto fail;
+    Actor* actor = apItem->cFormType == 0x41 ? (Actor*)apItem : nullptr;
     if (actor)
     {
         if (!Actor_IsImmobile(actor)) goto fail;
-        if (Workshop_IsMannequin(item)) goto fail;
+        if (Workshop_IsMannequin(apItem)) goto fail;
     }
-    bool ok = Workshop_WorkshopCanCreateRef(nullptr, item);
+    bool ok = Workshop_WorkshopCanCreateRef(nullptr, apItem);
     if (ok) return true;
     goto fail;
 fail:
@@ -9366,15 +9366,15 @@ struct TESObjectREFR
 
 // Workshop::GetRestrictedBuildRadius
 // src: PC_PDB_2019 0x140205540
-float Workshop_GetRestrictedBuildRadius(TESObjectREFR* apRef)
+float Workshop_GetRestrictedBuildRadius(TESObjectREFR* arItem)
 {
     Actor* pActor;
-    if (apRef == nullptr)
+    if (arItem == nullptr)
         goto clearActor;
-    pActor = apRef->formType == 0x41 ? reinterpret_cast<Actor*>(apRef) : nullptr;
+    pActor = arItem->formType == 0x41 ? reinterpret_cast<Actor*>(arItem) : nullptr;
     if (pActor == nullptr)
         goto clearActor;
-    if (!pActor->IsImmobile() || Workshop_IsMannequin(apRef))
+    if (!pActor->IsImmobile() || Workshop_IsMannequin(arItem))
         goto clearActor;
     goto haveActor;
 
@@ -9386,9 +9386,9 @@ haveActor:
     float fLimit;
     if (!bStatic)
     {
-        if (!apRef->keywords.vtbl->HasKeyword(&apRef->keywords, Workshop_WorkshopUseMinimumBuildRadiusKW_pForm, bStatic))
+        if (!arItem->keywords.vtbl->HasKeyword(&arItem->keywords, Workshop_WorkshopUseMinimumBuildRadiusKW_pForm, bStatic))
         {
-            if (apRef->baseForm->formType == 0x29)
+            if (arItem->baseForm->formType == 0x29)
                 fLimit = Workshop_fWorkshopRestrictedBuildMaxFloraRadius_uValue_str;
             else
                 return 0.0f;
@@ -9399,7 +9399,7 @@ haveActor:
     else
         fLimit = Workshop_fWorkshopRestrictedBuildMaxTurretRadius_uValue_str;
 
-    float radius = apRef->vtbl->Get3D(apRef)->radius;
+    float radius = arItem->vtbl->Get3D(arItem)->radius;
     if (radius >= fLimit)
         radius = fLimit;
     return radius;
@@ -10185,11 +10185,11 @@ static inline void setDefaultColor() {
         ImageSpaceEffectVatsTarget_ClearOverrideColor();
 }
 
-void Workshop_ChangeVATSShaderBasedOnNewSelection(WorkshopHighlightController *controller) {
+void Workshop_ChangeVATSShaderBasedOnNewSelection(WorkshopHighlightController *apCell) {
     void *target;
     {
-        unsigned index = 0;
-        SelectionEntry *entry = Workshop_GetSelectedWorkshopMenuNode(Workshop_uiCurrentRow, &index);
+        unsigned uicolumn = 0;
+        SelectionEntry *entry = Workshop_GetSelectedWorkshopMenuNode(Workshop_uiCurrentRow, &uicolumn);
         target = entry && entry->owner ? entry->owner->target : 0;
     }
     if (target == pSplineEndpointMarker) {
@@ -10220,7 +10220,7 @@ void Workshop_ChangeVATSShaderBasedOnNewSelection(WorkshopHighlightController *c
             ImageSpaceEffectVatsTarget_ClearOverrideColor();
             break;
         }
-        Workshop_HighlightPowerConnections(controller);
+        Workshop_HighlightPowerConnections(apCell);
     } else {
         VatsEffectControl_Disable(true);
         HighlightMode mode = Default;
@@ -10472,14 +10472,14 @@ void Workshop_StartWorkshop(TESObjectREFR* workbench) throw()
     Workshop_BuildWorkShopMenuNodeTree();
     Workshop_hLastWorkshop = Workshop_hCurrentWorkshop;
 
-    NiPointer<TESObjectREFR> workshop;
-    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(Workshop_hCurrentWorkshop, workshop);
-    workshop->AddChange(0x80000000);
-    workshop->AddChange(0x200);
+    NiPointer<TESObjectREFR> spworkshop;
+    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(Workshop_hCurrentWorkshop, spworkshop);
+    spworkshop->AddChange(0x80000000);
+    spworkshop->AddChange(0x200);
 
     bool hasWorkshopExtra;
     {
-        ExtraDataList* list = workshop->extraList;
+        ExtraDataList* list = spworkshop->extraList;
         BSAutoReadLock locker(&list->lock);
         hasWorkshopExtra = BaseExtraList_HasExtra(&list->extra, kExtraType_Workshop);
     }
@@ -10488,22 +10488,22 @@ void Workshop_StartWorkshop(TESObjectREFR* workbench) throw()
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
         BSExtraData* extra = memory ? Workshop_ExtraData_ctor(memory) : 0;
-        ExtraDataList* list = workshop->extraList;
+        ExtraDataList* list = spworkshop->extraList;
         BSAutoWriteLock locker(&list->lock);
         BaseExtraList_AddExtra(&list->extra, extra);
     }
 
     bool flag = true;
     if (Workshop_WorkshopLinkedBuildAreaEdgeKeyword_pForm) {
-        VisitSetFlag(workshop->extraList, &flag, Workshop_WorkshopLinkedBuildAreaEdgeKeyword_pForm);
+        VisitSetFlag(spworkshop->extraList, &flag, Workshop_WorkshopLinkedBuildAreaEdgeKeyword_pForm);
     }
 
-    Workshop_CopyLinkedContainerContents(workshop);
-    Workshop_CreateSharedWorkshopContainer(workshop);
-    Workshop_Budget_Initialize(workshop);
+    Workshop_CopyLinkedContainerContents(spworkshop);
+    Workshop_CreateSharedWorkshopContainer(spworkshop);
+    Workshop_Budget_Initialize(spworkshop);
     WorkshopMenu_ShowWorkshopMenu();
-    Workshop_CalculatePowerRating(workshop);
-    Workshop_RecalculateResources(workshop);
+    Workshop_CalculatePowerRating(spworkshop);
+    Workshop_RecalculateResources(spworkshop);
 
     Workshop_bEditMode = true;
     Workshop_PlacementItemTranslLS = NiPoint3_ZERO;
@@ -10512,8 +10512,8 @@ void Workshop_StartWorkshop(TESObjectREFR* workbench) throw()
     Workshop_bEnabled = true;
     fPlayerOutsideBuildAreaTimer = 0.0f;
 
-    BSTEventSource_Workshop_WorkshopModeEvent_Notify(Workshop_QSource_Workshop_WorkshopModeEvent(), WorkshopModeEvent(workshop, true));
-    Workshop_CreatePhysicsForScrappableWorkshopReferences(workshop);
+    BSTEventSource_Workshop_WorkshopModeEvent_Notify(Workshop_QSource_Workshop_WorkshopModeEvent(), WorkshopModeEvent(spworkshop, true));
+    Workshop_CreatePhysicsForScrappableWorkshopReferences(spworkshop);
 }
 }   // namespace ns_Workshop_StartWorkshop
 
@@ -10523,10 +10523,10 @@ namespace ns_Workshop_RequestExitWorkshop {
 extern bool Workshop_ExitSignaled;
 extern uint8_t Workshop_AllowReentryOnExit;
 
-void Workshop_RequestExitWorkshop(bool value)
+void Workshop_RequestExitWorkshop(bool aAllowReentry)
 {
     Workshop_ExitSignaled = true;
-    Workshop_AllowReentryOnExit = value;
+    Workshop_AllowReentryOnExit = aAllowReentry;
 }
 }   // namespace ns_Workshop_RequestExitWorkshop
 
@@ -10642,10 +10642,10 @@ extern float Workshop_fItemHoldDistantSpeed_uValue_str;
 extern float Workshop_PlacementItemTranslLS_z;
 bool Workshop_CheckFreeMovePosition();
 
-void Workshop_UpdateItemVerticalDistance(void* self, bool increase, float delta) {
+void Workshop_UpdateItemVerticalDistance(void* arContext, bool abUp, float afGain) {
     float previous = Workshop_PlacementItemTranslLS_z;
-    float step = Workshop_fItemHoldDistantSpeed_uValue_str * delta;
-    if (!increase)
+    float step = Workshop_fItemHoldDistantSpeed_uValue_str * afGain;
+    if (!abUp)
         step = -step;
     Workshop_PlacementItemTranslLS_z = previous + step;
     if (!Workshop_CheckFreeMovePosition())
@@ -10739,10 +10739,10 @@ extern uint16_t Workshop_uiCurrentRow;
 
 bool Workshop_CanGoUp()
 {
-    uint32_t outputValue1;
+    uint32_t uicolumn;
     const uint16_t value1 = Workshop_uiCurrentRow;
-    outputValue1 = 0;
-    const uint64_t callResult1 = Workshop_GetSelectedWorkshopMenuNode((static_cast<uint32_t>(value1) + 1), reinterpret_cast<uintptr_t>(&outputValue1));
+    uicolumn = 0;
+    const uint64_t callResult1 = Workshop_GetSelectedWorkshopMenuNode((static_cast<uint32_t>(value1) + 1), reinterpret_cast<uintptr_t>(&uicolumn));
     return callResult1 != 0;
 }
 }   // namespace ns_Workshop_CanGoUp
@@ -10754,9 +10754,9 @@ extern "C" void* Workshop_GetSelectedWorkshopMenuNode(uint32_t id, uint32_t* out
 
 extern "C" bool Workshop_CanGoLeft()
 {
-    uint32_t value = 0;
-    void* result = Workshop_GetSelectedWorkshopMenuNode(Workshop_uiCurrentRow, &value);
-    if (result != nullptr && value > 0) {
+    uint32_t uicolumn = 0;
+    void* result = Workshop_GetSelectedWorkshopMenuNode(Workshop_uiCurrentRow, &uicolumn);
+    if (result != nullptr && uicolumn > 0) {
         return true;
     }
     return false;
@@ -10792,14 +10792,14 @@ Result0* Workshop_GetSelectedWorkshopMenuNode(unsigned int, void*);
 
 unsigned char Workshop_CanGoRight()
 {
-	Local8 kLocal8;
+	Local8 uicolumn;
 	unsigned int v0 = Workshop_uiCurrentRow;
-	kLocal8.u0 = 0;
-	Result0* selectedWorkshopMenuNode = Workshop_GetSelectedWorkshopMenuNode(v0, &kLocal8);
+	uicolumn.u0 = 0;
+	Result0* selectedWorkshopMenuNode = Workshop_GetSelectedWorkshopMenuNode(v0, &uicolumn);
 	if (selectedWorkshopMenuNode)
 	{
 	Type2_8* v1 = selectedWorkshopMenuNode->p8;
-	if (kLocal8.u0 < (selectedWorkshopMenuNode->p8->u20 - 1))
+	if (uicolumn.u0 < (selectedWorkshopMenuNode->p8->u20 - 1))
 	{
 	return 1;
 	}
@@ -10855,15 +10855,15 @@ extern uint32_t Workshop_hPlacementItem;                       // current placem
 namespace Workshop {
 
 // Moves selection left or right within the focused workshop row and updates the preview reference and VATS shader.
-bool ChangeFocusedRowSelection(bool abLeft, const ContextData& arContext)
+bool ChangeFocusedRowSelection(bool aRight, const ContextData& arContext)
 {
     bool bChanged = false;
     unsigned int uiIndex = 0;
     WorkshopMenuNode* pNode = GetSelectedWorkshopMenuNode(Workshop_uiCurrentRow, uiIndex);
     if (pNode) {
-        if ((!abLeft && uiIndex < pNode->pParent->uiChildCount - 1) || (abLeft && 0 != uiIndex)) {
+        if ((!aRight && uiIndex < pNode->pParent->uiChildCount - 1) || (aRight && 0 != uiIndex)) {
             bChanged = true;
-            unsigned int uiNewIndex = uiIndex + (abLeft ? -1 : 1);
+            unsigned int uiNewIndex = uiIndex + (aRight ? -1 : 1);
             pNode->bSelected = false;
             pNode->pParent->pChildren[uiNewIndex]->bSelected = true;
 
@@ -10956,10 +10956,10 @@ struct Ptr
 
 bool Workshop_CanPlaceItem()
 {
-    Ptr p;
-    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&Workshop_hPlacementItem, &p.entry);
+    Ptr spcurrentItem;
+    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&Workshop_hPlacementItem, &spcurrentItem.entry);
     bool result = false;
-    if (p.entry)
+    if (spcurrentItem.entry)
         result = Workshop_ExternalPlacementStatus == 1;
     return result;
 }
@@ -10976,17 +10976,17 @@ extern "C" uint32_t BSUntypedPointerHandle_21_5_hNull;
 extern "C" uint32_t Workshop_hPlacementItem;
 extern "C" uint8_t Workshop_CurrentPlacementItemData;
 
-extern "C" void Workshop_DestroyCurrentItem(void* self, bool flag)
+extern "C" void Workshop_DestroyCurrentItem(void* arContext, bool aPreExisting)
 {
     Workshop_PlacementItemData_Clear(&Workshop_CurrentPlacementItemData);
     if (Workshop_hPlacementItem != BSUntypedPointerHandle_21_5_hNull) {
         VatsEffectControl_Disable(1);
-        void* result = nullptr;
-        BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&Workshop_hPlacementItem, &result);
-        void* ptr = result;
+        void* spref = nullptr;
+        BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&Workshop_hPlacementItem, &spref);
+        void* ptr = spref;
         if (ptr != nullptr) {
             Workshop_FindAndRemoveHolotapeFromTerminal(ptr);
-            Workshop_DestroyItem(self, &result, flag, 0, 0);
+            Workshop_DestroyItem(arContext, &spref, aPreExisting, 0, 0);
             Workshop_hPlacementItem = BSUntypedPointerHandle_21_5_hNull;
             RefCounted* rc = reinterpret_cast<RefCounted*>(reinterpret_cast<uint8_t*>(ptr) + 0x20);
             long old = _InterlockedExchangeAdd(&rc->refCount, -1);
@@ -11109,13 +11109,13 @@ Handle* TESObjectREFR_GetHandle(TESObjectREFR* source, Handle* out);
 void ExtraDataList_ForEachPowerLink_Workshop_UpdateAllSplinesFunc(List* list, Pack* pack);
 
 // Visits the source's list with its handle; returns the visit result.
-bool Workshop_UpdateAttachedSplines(Owner* owner, TESObjectREFR* source)
+bool Workshop_UpdateAttachedSplines(Owner* owner, TESObjectREFR* apRef)
 {
     Handle handle;
-    Handle h = *TESObjectREFR_GetHandle(source, &handle);
-    Pack pack = { owner, h, true };
-    ExtraDataList_ForEachPowerLink_Workshop_UpdateAllSplinesFunc(source->spExtraList, &pack);
-    return pack.result;
+    Handle h = *TESObjectREFR_GetHandle(apRef, &handle);
+    Pack func = { owner, h, true };
+    ExtraDataList_ForEachPowerLink_Workshop_UpdateAllSplinesFunc(apRef->spExtraList, &func);
+    return func.result;
 }
 }   // namespace ns_Workshop_UpdateAttachedSplines
 
@@ -11140,24 +11140,24 @@ struct Sub {
     uint32_t unk198;
 };
 
-extern "C" void Workshop_SetFurnitureUsed(TESObjectREFR& self, bool flag)
+extern "C" void Workshop_SetFurnitureUsed(TESObjectREFR& arFurniture, bool aUsed)
 {
-    if (!TESObjectREFR_IsFurniture(&self)) {
+    if (!TESObjectREFR_IsFurniture(&arFurniture)) {
         return;
     }
-    TESObjectREFR_FreeUpAllMarkers(&self);
+    TESObjectREFR_FreeUpAllMarkers(&arFurniture);
     uint32_t i = 0;
-    void* resolved = (self.cFormType == 0x41) ? &self : nullptr;
+    void* resolved = (arFurniture.cFormType == 0x41) ? &arFurniture : nullptr;
     Sub* sub;
     if (resolved != nullptr) {
-        sub = static_cast<Sub*>(TESObjectREFR_GetOriginalObjectReference(&self));
+        sub = static_cast<Sub*>(TESObjectREFR_GetOriginalObjectReference(&arFurniture));
     } else {
-        sub = static_cast<Sub*>(self.data_pObjectReference);
+        sub = static_cast<Sub*>(arFurniture.data_pObjectReference);
     }
     if (sub->unk198 > 0) {
         do {
             void* r8 = pPlayer_2;
-            TESObjectREFR_SetMarkerUsed(&self, i, r8, flag, 1);
+            TESObjectREFR_SetMarkerUsed(&arFurniture, i, r8, aUsed, 1);
             ++i;
         } while (i < sub->unk198);
     }
@@ -12053,7 +12053,7 @@ extern "C" bool Workshop_IsWorkshopItem();
 extern "C" uint32_t* TESObjectREFR_GetHandle(void* self, void* out);
 extern "C" bool Workshop_IsMovingStackedItem(void* self);
 
-extern "C" bool Workshop_IsMovingItem(void* self)
+extern "C" bool Workshop_IsMovingItem(void* arItem)
 {
     uint32_t tmp;
     if (Workshop_bEnabled == 0) {
@@ -12066,9 +12066,9 @@ extern "C" bool Workshop_IsMovingItem(void* self)
         goto fail;
     }
     {
-        uint32_t* p = TESObjectREFR_GetHandle(self, &tmp);
+        uint32_t* p = TESObjectREFR_GetHandle(arItem, &tmp);
         if (*p != Workshop_hPlacementItem) {
-            if (!Workshop_IsMovingStackedItem(self)) {
+            if (!Workshop_IsMovingStackedItem(arItem)) {
                 goto fail;
             }
         }
@@ -12095,10 +12095,10 @@ struct TESObjectREFR
 
 extern void* Workshop_WorkshopBlockInteractionKeyword_pForm;
 
-bool Workshop_IsInteractionBlocked(TESObjectREFR* object)
+bool Workshop_IsInteractionBlocked(TESObjectREFR* arRefr)
 {
     void* pointer = Workshop_WorkshopBlockInteractionKeyword_pForm;
-    if (pointer != NULL && object->unknown050.unknown008(pointer, 0))
+    if (pointer != NULL && arRefr->unknown050.unknown008(pointer, 0))
         return true;
     return false;
 }
@@ -12146,15 +12146,15 @@ extern RateSubject* WorkshopPopulationNoBed_DO_pForm;
 // of the two subjects and the second. Without the first subject there is nothing to compare,
 // and without a difference - which needs the second subject to be set at all - there is
 // nothing to clear, so both cases are satisfied.
-bool Workshop_HasEnoughBeds(TESObjectREFR* owner)
+bool Workshop_HasEnoughBeds(TESObjectREFR* arWorkshop)
 {
     RateService* service = BSTSingletonImplicit_ActorValue_QInstance();
-    float own = owner->consumer.rate(service->subject);
+    float own = arWorkshop->consumer.rate(service->subject);
 
     if (WorkshopPopulation_DO_pForm != 0) {
-        float difference = owner->consumer.rate(WorkshopPopulation_DO_pForm);
+        float difference = arWorkshop->consumer.rate(WorkshopPopulation_DO_pForm);
         if (WorkshopPopulationNoBed_DO_pForm != 0) {
-            difference -= owner->consumer.rate(WorkshopPopulationNoBed_DO_pForm);
+            difference -= arWorkshop->consumer.rate(WorkshopPopulationNoBed_DO_pForm);
         }
 
         if (difference > 0.0f) {
@@ -12316,10 +12316,10 @@ namespace ns_Workshop_SetSnapInfo {
 extern uint32_t Workshop_hSnappedReference;
 uint32_t* TESObjectREFR_GetHandle(void*, void*);
 
-void Workshop_SetSnapInfo(void* a, void* b, void* c)
+void Workshop_SetSnapInfo(void* arSnappedRef, void* arspSnappedToPoint, void* arspSnappedFromPoint)
 {
     uint32_t d;
-    Workshop_hSnappedReference = *TESObjectREFR_GetHandle(a, &d);
+    Workshop_hSnappedReference = *TESObjectREFR_GetHandle(arSnappedRef, &d);
 }
 }   // namespace ns_Workshop_SetSnapInfo
 
@@ -12332,9 +12332,9 @@ extern "C" void* pPlayer_2;
 
 extern "C" bool Workshop_GetPlayerInPlayableArea()
 {
-    void* result = nullptr;
-    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&Workshop_hLastWorkshop, &result);
-    void* ptr = result;
+    void* spworkshopRef = nullptr;
+    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&Workshop_hLastWorkshop, &spworkshopRef);
+    void* ptr = spworkshopRef;
     if (ptr != nullptr) {
         bool r = Workshop_IsReferenceWithinBuildableArea(ptr, pPlayer_2);
         RefCounted* rc = reinterpret_cast<RefCounted*>(reinterpret_cast<uint8_t*>(ptr) + 0x20);
@@ -12378,10 +12378,10 @@ struct ResetValue {
     uint32_t Workshop_lambda_4ff8b408_operator_call(ActorValueInfo* apInfo);
 };
 
-uint32_t ResetValue::Workshop_lambda_4ff8b408_operator_call(ActorValueInfo* apInfo)
+uint32_t ResetValue::Workshop_lambda_4ff8b408_operator_call(ActorValueInfo* arInfo)
 {
-    pActor->ValueOwner.ModValue(apInfo, -pActor->ValueOwner.GetModifier(2, apInfo));
-    pActor->ValueOwner.SetValue(apInfo, 0.0f);
+    pActor->ValueOwner.ModValue(arInfo, -pActor->ValueOwner.GetModifier(2, arInfo));
+    pActor->ValueOwner.SetValue(arInfo, 0.0f);
     return 1;
 }
 }   // namespace ns_Workshop_lambda_4ff8b408_operator_call
@@ -12472,21 +12472,21 @@ struct Context
 
 void* ExtraDataList_GetInstanceData(void* key, void* scope);
 
-int Workshop_lambda_2a35e3c5_operator_call(Target* target, Context* context)
+int Workshop_lambda_2a35e3c5_operator_call(Target* target, Context* arStack)
 {
     uint32_t* destination;
     if (target->unk00->node->matcher.unk08(
             target->unk08->value,
-            ExtraDataList_GetInstanceData(context->unk18, context)))
+            ExtraDataList_GetInstanceData(arStack->unk18, arStack)))
         destination = target->unk10;
     else if (target->unk00->node->matcher.unk08(
             target->unk18->value,
-            ExtraDataList_GetInstanceData(context->unk18, target->unk00->node)))
+            ExtraDataList_GetInstanceData(arStack->unk18, target->unk00->node)))
         destination = target->unk20;
     else
         return 1;
 
-    *destination += context->amount;
+    *destination += arStack->amount;
     return 1;
 }
 }   // namespace ns_Workshop_lambda_2a35e3c5_operator_call
@@ -12533,12 +12533,12 @@ struct ReferencePtr
 
 void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(const uint32_t* handle, ReferencePtr* reference);
 
-int Visitor::Workshop_lambda_cd295c8a_operator_call(const uint32_t* handle)
+int Visitor::Workshop_lambda_cd295c8a_operator_call(const uint32_t* arhItem)
 {
-    ReferencePtr found;
-    found.pointer = 0;
-    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(handle, &found);
-    Reference* reference = found.pointer;
+    ReferencePtr spitem;
+    spitem.pointer = 0;
+    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(arhItem, &spitem);
+    Reference* reference = spitem.pointer;
     if (reference)
     {
         float value = reference->component.GetValue(2, argument);
@@ -12600,7 +12600,7 @@ uint32_t Workshop_lambda_5fc654ea_operator_call(uint64_t self, uint64_t apCObjFo
         uint64_t value1;
         uint64_t value2;
     };
-    LocalHelperState1 localState1;
+    LocalHelperState1 addNode;
     struct LocalHelperState2 {
         uint64_t value1;
         uint64_t value2;
@@ -12622,14 +12622,14 @@ uint32_t Workshop_lambda_5fc654ea_operator_call(uint64_t self, uint64_t apCObjFo
             *reinterpret_cast<uint8_t*>(value841) = 1;
             const uint64_t value911 = *reinterpret_cast<const uint64_t*>(self + 0x10);
             const uint64_t value951 = localState3;
-            localState1.value1 = value911;
+            addNode.value1 = value911;
             const uint64_t value1051 = *reinterpret_cast<const uint64_t*>(self + 0x18);
-            localState1.value2 = value1051;
+            addNode.value2 = value1051;
             const uint64_t value1141 = *reinterpret_cast<const uint64_t*>(value951 + 0x60);
             if ((value1141 == 0) || ((*reinterpret_cast<const uint8_t*>(value1141 + 0x1a)) != 0x5e)) {
-                Workshop_lambda_4835b2d0_operator_call(reinterpret_cast<uintptr_t>(&localState1), value951, 0, 0, value1141);
+                Workshop_lambda_4835b2d0_operator_call(reinterpret_cast<uintptr_t>(&addNode), value951, 0, 0, value1141);
             } else {
-                localState2.value1 = reinterpret_cast<uintptr_t>(&localState1);
+                localState2.value1 = reinterpret_cast<uintptr_t>(&addNode);
                 localState2.value2 = reinterpret_cast<uintptr_t>(&localState3);
                 BGSListForm_ForEachInList_lambda_42820167(value1141, reinterpret_cast<uintptr_t>(&localState2));
             }
@@ -12658,11 +12658,11 @@ struct RegisterFormFunctor {
 };
 
 // Registers the form under the matching slot.
-uint32_t RegisterFormFunctor::Workshop_lambda_42820167_operator_call(TESForm* form) {
-    if (form->formType == 4) {
-        Workshop_lambda_4835b2d0_operator_call(registry, *owner, form, *owner, 0);
+uint32_t RegisterFormFunctor::Workshop_lambda_42820167_operator_call(TESForm* apForm) {
+    if (apForm->formType == 4) {
+        Workshop_lambda_4835b2d0_operator_call(registry, *owner, apForm, *owner, 0);
     } else {
-        Workshop_lambda_4835b2d0_operator_call(registry, *owner, 0, *owner, form);
+        Workshop_lambda_4835b2d0_operator_call(registry, *owner, 0, *owner, apForm);
     }
     return 1;
 }
@@ -12700,58 +12700,58 @@ struct WorkshopMenuNode {
       strcpy_s(buffer, sizeof(buffer), TESFullName_GetFullName_TESForm(filterKeyword));
   }
 };
-int Workshop_lambda_2225447f_operator_call(void *, const WorkshopMenuNode &left,
-                  const WorkshopMenuNode &right) {
+int Workshop_lambda_2225447f_operator_call(void *, const WorkshopMenuNode &apItem1,
+                  const WorkshopMenuNode &apItem2) {
   TESForm *a =
-      left.sourceFormListRecipe ? left.sourceFormListRecipe->createdItem : 0;
+      apItem1.sourceFormListRecipe ? apItem1.sourceFormListRecipe->createdItem : 0;
   TESForm *b =
-      right.sourceFormListRecipe ? right.sourceFormListRecipe->createdItem : 0;
+      apItem2.sourceFormListRecipe ? apItem2.sourceFormListRecipe->createdItem : 0;
   int comparison = 0;
   if (a != b) {
     if (a && b) {
-      unsigned short y = right.sourceFormListRecipe->workshopPriority,
-                     x = left.sourceFormListRecipe->workshopPriority;
+      unsigned short y = apItem2.sourceFormListRecipe->workshopPriority,
+                     x = apItem1.sourceFormListRecipe->workshopPriority;
       if (x < y)
         return -1;
       comparison = x > y;
       if (!comparison) {
-        const char *first = TESFullName_GetFullName_TESForm(a);
-        const char *second = TESFullName_GetFullName_TESForm(b);
-        if (!first || !*first)
+        const char *name1 = TESFullName_GetFullName_TESForm(a);
+        const char *name2 = TESFullName_GetFullName_TESForm(b);
+        if (!name1 || !*name1)
           return -1;
-        if (!second || !*second)
+        if (!name2 || !*name2)
           return 1;
-        comparison = strcmp(first, second);
+        comparison = strcmp(name1, name2);
       }
     } else {
-      unsigned short x = left.recipe->workshopPriority,
-                     y = right.recipe->workshopPriority;
+      unsigned short x = apItem1.recipe->workshopPriority,
+                     y = apItem2.recipe->workshopPriority;
       if (x < y)
         return -1;
       comparison = x > y;
     }
   } else if (a) {
-    int x = BGSListForm_GetItemIndex(a, left.form);
-    int y = BGSListForm_GetItemIndex(b, right.form);
+    int x = BGSListForm_GetItemIndex(a, apItem1.form);
+    int y = BGSListForm_GetItemIndex(b, apItem2.form);
     if (x < y)
       return -1;
     comparison = x > y;
   }
   if (comparison)
     return comparison;
-  if (left.recipe && right.recipe) {
-    unsigned x = left.recipe->workshopPriority,
-             y = right.recipe->workshopPriority;
+  if (apItem1.recipe && apItem2.recipe) {
+    unsigned x = apItem1.recipe->workshopPriority,
+             y = apItem2.recipe->workshopPriority;
     if (x < y)
       return -1;
     if (x > y)
       return 1;
   }
-  char first[1024] = "\0";
-  left.copyName(first);
-  char second[1024] = "\0";
-  right.copyName(second);
-  return strncmp(first, second, sizeof(first));
+  char name1[1024] = "\0";
+  apItem1.copyName(name1);
+  char name2[1024] = "\0";
+  apItem2.copyName(name2);
+  return strncmp(name1, name2, sizeof(name1));
 }
 }   // namespace ns_Workshop_lambda_2225447f_operator_call
 
@@ -12765,13 +12765,13 @@ bool Workshop_IsActiveEditItem(Entity* entity);
 bool Workshop_WorkshopCanScrapRef(Entity* entity, bool includeDisabled);
 bool Workshop_WorkshopCanSelectRef(Entity* entity);
 
-bool Workshop_CanScrapPlacementRef(Entity* source, Entity* candidate, bool applyExtraFilter)
+bool Workshop_CanScrapPlacementRef(Entity* apWorkshop, Entity* apPlacementItem, bool aExcludeSelectableItems)
 {
-    if (source && !Workshop_MultiSelect && candidate
-        && (Workshop_IsReferenceWithinBuildableArea(source) || Workshop_IsActiveEditItem(candidate))
-        && Workshop_WorkshopCanScrapRef(candidate, false))
+    if (apWorkshop && !Workshop_MultiSelect && apPlacementItem
+        && (Workshop_IsReferenceWithinBuildableArea(apWorkshop) || Workshop_IsActiveEditItem(apPlacementItem))
+        && Workshop_WorkshopCanScrapRef(apPlacementItem, false))
     {
-        if (!applyExtraFilter || !Workshop_WorkshopCanSelectRef(candidate))
+        if (!aExcludeSelectableItems || !Workshop_WorkshopCanSelectRef(apPlacementItem))
             return true;
     }
     return false;
@@ -12982,21 +12982,21 @@ extern float Workshop_fWorkshopRepairComponentMult_uValue_str;
 void SendHUDMessage_ShowHUDMessage(const char* text, int a, bool b, bool c);
 void Workshop_RemoveItemFromWorkshopContainers(Target* target, int64_t value);
 
-int Workshop_lambda_74f91fcb_operator_call(void* unused, Request* req)
+int Workshop_lambda_74f91fcb_operator_call(void* unused, Request* arItem)
 {
     if (Workshop_bWorkshopShowItemsUsedMessage_uValue_str) {
         const char* prefix = Workshop_sWorkshopItemsUsed_uValue_str;
         if (prefix && *prefix) {
-            char text[0x104];
-            FormatTextBuffer(text, sizeof(text), "%s %s %u", prefix, req->target->GetName(), req->count);
-            SendHUDMessage_ShowHUDMessage(text, 0, true, true);
+            char ptemp[0x104];
+            FormatTextBuffer(ptemp, sizeof(ptemp), "%s %s %u", prefix, arItem->target->GetName(), arItem->count);
+            SendHUDMessage_ShowHUDMessage(ptemp, 0, true, true);
         }
     }
-    float seconds = (float)req->count * Workshop_fWorkshopRepairComponentMult_uValue_str;
+    float seconds = (float)arItem->count * Workshop_fWorkshopRepairComponentMult_uValue_str;
     float minimum = 1.0f;
     if (seconds >= minimum)
         minimum = seconds;
-    Workshop_RemoveItemFromWorkshopContainers(req->target, (int64_t)minimum);
+    Workshop_RemoveItemFromWorkshopContainers(arItem->target, (int64_t)minimum);
     return 1;
 }
 }   // namespace ns_Workshop_lambda_74f91fcb_operator_call
@@ -13162,23 +13162,23 @@ struct WorkshopRequirementLineFunctor
     BSContainer::ForEachResult Workshop_lambda_6ce5cb09_operator_call(TESBoundObject* apObject, uint32_t auiRequired) const;
 };
 
-BSContainer::ForEachResult WorkshopRequirementLineFunctor::Workshop_lambda_6ce5cb09_operator_call(TESBoundObject* apObject, uint32_t auiRequired) const
+BSContainer::ForEachResult WorkshopRequirementLineFunctor::Workshop_lambda_6ce5cb09_operator_call(TESBoundObject* apForm, uint32_t auiCount) const
 {
-    if (apObject && auiRequired) {
-        float fRequired = auiRequired * Workshop_fWorkshopRepairComponentMult_uValue_str;
+    if (apForm && auiCount) {
+        float fRequired = auiCount * Workshop_fWorkshopRepairComponentMult_uValue_str;
         float fMin = real_3f800000;
         if (fRequired >= fMin)
             fMin = fRequired;
         uint32_t uiRequired = (uint32_t)fMin;
         uint32_t uiCount = 0;
-        if (apObject->IsBoundObject()) {
+        if (apForm->IsBoundObject()) {
             const TESObjectREFR* pContainer = *ppContainer;
-            uiCount = pContainer->GetInventoryObjectCount(apObject);
+            uiCount = pContainer->GetInventoryObjectCount(apForm);
         }
-        if (apObject->formType == 8)
-            uiCount += (*ppContainer)->GetComponentItemCount(static_cast<BGSComponent*>(apObject), true);
+        if (apForm->formType == 8)
+            uiCount += (*ppContainer)->GetComponentItemCount(static_cast<BGSComponent*>(apForm), true);
         char cbuffer[256];
-        FormatTextBuffer(cbuffer, 256, str_s_u_u, TESFullName::GetFullName(apObject), uiCount, uiRequired);
+        FormatTextBuffer(cbuffer, 256, str_s_u_u, TESFullName::GetFullName(apForm), uiCount, uiRequired);
         strcat_s(pText, 1024, cbuffer);
     }
     return BSContainer::kContinue;
@@ -13203,18 +13203,18 @@ void* Workshop_QSource_PickRefUpdateEvent();
 void  BSTEventSource_PickRefUpdateEvent_Notify(void* target, Message* message);
 
 // Sets the value and sends a notification when it changed.
-void Workshop_SetPowerConnectionType(unsigned int value)
+void Workshop_SetPowerConnectionType(unsigned int aLinkType)
 {
     int32_t old = Workshop_CurrentPowerConnectionType;
-    Workshop_CurrentPowerConnectionType = value;
-    if (value != old)
+    Workshop_CurrentPowerConnectionType = aLinkType;
+    if (aLinkType != old)
     {
-        Message message;
-        message.value = BSUntypedPointerHandle_21_5_hNull;
-        message.unk04 = 0;
-        message.unk05 = 0;
-        message.notify = 1;
-        BSTEventSource_PickRefUpdateEvent_Notify(Workshop_QSource_PickRefUpdateEvent(), &message);
+        Message tempEvent;
+        tempEvent.value = BSUntypedPointerHandle_21_5_hNull;
+        tempEvent.unk04 = 0;
+        tempEvent.unk05 = 0;
+        tempEvent.notify = 1;
+        BSTEventSource_PickRefUpdateEvent_Notify(Workshop_QSource_PickRefUpdateEvent(), &tempEvent);
     }
 }
 }   // namespace ns_Workshop_SetPowerConnectionType
@@ -13263,17 +13263,17 @@ struct MatchMaterial {
 };
 
 // src: PC_PDB_2019 0x140214030
-bool IsMatchingMaterial(unsigned int materialID, const BGSDefaultObject& defaultObject)
+bool IsMatchingMaterial(unsigned int aeMaterial, const BGSDefaultObject& defaultObject)
 {
     bool matched = false;
-    BGSMaterialType* material = BGSMaterialType::GetMaterialFromID(materialID);
-    if (defaultObject.form && material) {
+    BGSMaterialType* ptestMaterial = BGSMaterialType::GetMaterialFromID(aeMaterial);
+    if (defaultObject.form && ptestMaterial) {
         if (defaultObject.form->formType == kFormList) {
-            MatchMaterial visit = { matched, material };
+            MatchMaterial visit = { matched, ptestMaterial };
             static_cast<BGSListForm*>(defaultObject.form)->ForEachInList(visit);
         } else {
             TESForm* form = defaultObject.form;
-            return material->IsDescendant(form->formType == kMaterialType ? static_cast<BGSMaterialType*>(form) : 0);
+            return ptestMaterial->IsDescendant(form->formType == kMaterialType ? static_cast<BGSMaterialType*>(form) : 0);
         }
     }
     return matched;
@@ -13302,9 +13302,9 @@ struct Closure
     int Workshop_lambda_eeac59fc_operator_call(Form* form);
 };
 
-int Closure::Workshop_lambda_eeac59fc_operator_call(Form* form)
+int Closure::Workshop_lambda_eeac59fc_operator_call(Form* apForm)
 {
-    Form* typed = form && form->type == 0x66 ? form : 0;
+    Form* typed = apForm && apForm->type == 0x66 ? apForm : 0;
     *result = (*target)->BGSMaterialType_IsDescendant(typed);
     return *result == 0;
 }
@@ -13523,18 +13523,18 @@ extern "C" void* BSTSingletonSDMBase_pinstanceS_bhkCollisionFilter;
 extern "C" bool bhkCollisionFilter_FindLayerByName(void* manager, BSFixedString* key, int* result);
 
 // Returns the cached "L_NAVCUT" value, resolving it on first use.
-extern "C" bool Workshop_GetNavcutCollisionLayer(int* result)
+extern "C" bool Workshop_GetNavcutCollisionLayer(int* arLayer)
 {
     if (layer == 0)
     {
         void* manager = BSTSingletonSDMBase_pinstanceS_bhkCollisionFilter;
         bool found = bhkCollisionFilter_FindLayerByName(manager, &BSFixedString("L_NAVCUT"), &layer);
         if (found)
-            *result = layer;
+            *arLayer = layer;
     }
     else
     {
-        *result = layer;
+        *arLayer = layer;
     }
     return layer != 0;
 }
@@ -13614,14 +13614,14 @@ struct Local18
 extern unsigned __int64 Workshop_WorkshopLinkedBuildAreaEdgeKeyword_pForm;
 void ExtraDataList_ForEachLinkedRefChild_lambda_7de2ebf9(unsigned __int64, void*, unsigned __int64);
 
-void Workshop_SetBuildableAreaVisible(TESObjectREFR& apThis, bool auiArg1)
+void Workshop_SetBuildableAreaVisible(TESObjectREFR& arWorkshop, bool aVisible)
 {
 	Local18 kLocal18;
 	unsigned __int64 v0 = Workshop_WorkshopLinkedBuildAreaEdgeKeyword_pForm;
 	if (v0)
 	{
-	unsigned __int64 u1002 = apThis.spExtraList;
-	kLocal18.p0 = &auiArg1;
+	unsigned __int64 u1002 = arWorkshop.spExtraList;
+	kLocal18.p0 = &aVisible;
 	ExtraDataList_ForEachLinkedRefChild_lambda_7de2ebf9(u1002, &kLocal18, v0);
 	}
 }
@@ -13636,11 +13636,11 @@ struct Cls {
     uint8_t* unk00;
 };
 
-extern "C" int Workshop_lambda_7de2ebf9_operator_call(Cls* self, void* arg)
+extern "C" int Workshop_lambda_7de2ebf9_operator_call(Cls* self, void* arhItem)
 {
-    void* result = nullptr;
-    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(arg, &result);
-    void* rbx = result;
+    void* spitem = nullptr;
+    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(arhItem, &spitem);
+    void* rbx = spitem;
     if (rbx != nullptr) {
         uint8_t* rax = self->unk00;
         if (*rax != 0) {
@@ -14129,17 +14129,17 @@ void Workshop_ForceCloseWorkshop() throw()
     Actor* actor = pPlayer_2;
     Workshop_ExitSignaled = 1;
     Workshop_AllowReentryOnExit = 0;
-    Params_Workshop_Update p;
-    p.a[0] = NiPoint3_ZERO;
-    p.a[1] = NiPoint3_ZERO_y;
-    p.a[2] = NiPoint3_ZERO_z;
-    p.b[0] = NiPoint3_UNIT_Y;
-    p.b[1] = NiPoint3_UNIT_Y_y;
-    p.b[2] = NiPoint3_UNIT_Y_z;
-    p.scale = actor->scale;
-    p.ref = actor->ref;
-    p.extra = TESObjectREFR_GetWorldSpace(actor);
-    actor->Apply(&p, p.b, 0);
+    Params_Workshop_Update workshopContext;
+    workshopContext.a[0] = NiPoint3_ZERO;
+    workshopContext.a[1] = NiPoint3_ZERO_y;
+    workshopContext.a[2] = NiPoint3_ZERO_z;
+    workshopContext.b[0] = NiPoint3_UNIT_Y;
+    workshopContext.b[1] = NiPoint3_UNIT_Y_y;
+    workshopContext.b[2] = NiPoint3_UNIT_Y_z;
+    workshopContext.scale = actor->scale;
+    workshopContext.ref = actor->ref;
+    workshopContext.extra = TESObjectREFR_GetWorldSpace(actor);
+    actor->Apply(&workshopContext, workshopContext.b, 0);
 }
 }   // namespace ns_Workshop_ForceCloseWorkshop
 
@@ -14161,13 +14161,13 @@ float fmodf_2(float value, float divisor);
 
 // Steps the selection index when a list is active, otherwise rotates the angle by the
 // scaled input amount and wraps it into [0, DEG_360_Workshop).
-void Workshop_UpdateItemZRot(bool positive, float amount, bool stepped)
+void Workshop_UpdateItemZRot(bool abClockwiseRotation, float afGain, bool aJump)
 {
     if (Workshop_hSnappedReference != BSUntypedPointerHandle_21_5_hNull) {
         unsigned int count = Workshop_SnapCandidateCount;
         if (count > 1) {
-            if (stepped) {
-                int index = Workshop_CurrentSnapCandidate + (positive ? 1 : -1);
+            if (aJump) {
+                int index = Workshop_CurrentSnapCandidate + (abClockwiseRotation ? 1 : -1);
                 if (index < 0) {
                     Workshop_bRotateOutsideUpdate = false;
                     Workshop_CurrentSnapCandidate = count - 1;
@@ -14180,20 +14180,20 @@ void Workshop_UpdateItemZRot(bool positive, float amount, bool stepped)
         }
     }
 
-    if (amount > 1.0f) {
-        amount = 1.0f;
-    } else if (!(amount >= 0.0f)) {
-        amount = 0.0f;
+    if (afGain > 1.0f) {
+        afGain = 1.0f;
+    } else if (!(afGain >= 0.0f)) {
+        afGain = 0.0f;
     }
     if (Workshop_bSnapMode) {
-        amount = 1.0f;
+        afGain = 1.0f;
     }
 
     float speed = DEG_TO_RAD_Workshop * Workshop_fItemRotationSpeed_uValue_str;
-    if (!positive) {
+    if (!abClockwiseRotation) {
         speed = -speed;
     }
-    float delta = speed * amount;
+    float delta = speed * afGain;
     Workshop_fItemZRotDelta = delta;
 
     float angle = fmodf_2(Workshop_fItemZRotation + delta, DEG_360_Workshop);
@@ -14215,9 +14215,9 @@ struct TargetObject {
     void* unk_field_0;
 };
 
-int32_t Workshop_lambda_de8d0b38_operator_call(TargetObject* self, void* value) {
-    if (value != nullptr) {
-        PowerUtils_PowerGrid_GatherCurrentlyPowered(value, self->unk_field_0);
+int32_t Workshop_lambda_de8d0b38_operator_call(TargetObject* self, void* apGrid) {
+    if (apGrid != nullptr) {
+        PowerUtils_PowerGrid_GatherCurrentlyPowered(apGrid, self->unk_field_0);
     }
 
     return 1;
@@ -14234,9 +14234,9 @@ struct TargetObject {
     void* unk_field_0;
 };
 
-int32_t Workshop_lambda_fe03292a_operator_call(TargetObject* self, void* value) {
-    if (value != nullptr) {
-        PowerUtils_PowerGrid_GatherAndCachePowered(value, self->unk_field_0);
+int32_t Workshop_lambda_fe03292a_operator_call(TargetObject* self, void* apGrid) {
+    if (apGrid != nullptr) {
+        PowerUtils_PowerGrid_GatherAndCachePowered(apGrid, self->unk_field_0);
     }
 
     return 1;
@@ -14271,20 +14271,20 @@ int BSsprintf_char_uint64(char* buffer, size_t capacity, const char* format, ...
 void SendHUDMessage_ShowHUDMessage(const char* command, void* target, bool silent, bool immediate);
 void Workshop_RemoveItemFromWorkshopContainers(Form* form, uint32_t value);
 
-int Workshop_lambda_9ba8b5ee_operator_call(CommandContext* context, FormCommand* request)
+int Workshop_lambda_9ba8b5ee_operator_call(CommandContext* context, FormCommand* arItem)
 {
     if (Workshop_bWorkshopShowItemsUsedMessage_uValue_str)
     {
         const char* commandName = Workshop_sWorkshopItemsUsed_uValue_str;
         if (commandName && commandName[0])
         {
-            char command[260];
-            BSsprintf_char_uint64(command, sizeof(command), "%s %s %u",
-                          commandName, request->form->GetName(), request->value);
-            SendHUDMessage_ShowHUDMessage(command, 0, true, true);
+            char ptemp[260];
+            BSsprintf_char_uint64(ptemp, sizeof(ptemp), "%s %s %u",
+                          commandName, arItem->form->GetName(), arItem->value);
+            SendHUDMessage_ShowHUDMessage(ptemp, 0, true, true);
         }
     }
-    Workshop_RemoveItemFromWorkshopContainers(request->form, request->value);
+    Workshop_RemoveItemFromWorkshopContainers(arItem->form, arItem->value);
     return 1;
 }
 }   // namespace ns_Workshop_lambda_9ba8b5ee_operator_call
@@ -14293,8 +14293,8 @@ int Workshop_lambda_9ba8b5ee_operator_call(CommandContext* context, FormCommand*
 namespace ns_Workshop_lambda_c8f80208_operator_call {
 extern "C" void BSTBTreePolicy_SetAtImpl_TESObjectREFR_BSTScrapSet(void* arg1, void* arg2, void* arg3);
 
-int Workshop_lambda_c8f80208_operator_call(void* self, void* arg) {
-    BSTBTreePolicy_SetAtImpl_TESObjectREFR_BSTScrapSet(*(void**)self, &arg, &arg);
+int Workshop_lambda_c8f80208_operator_call(void* self, void* arChild) {
+    BSTBTreePolicy_SetAtImpl_TESObjectREFR_BSTScrapSet(*(void**)self, &arChild, &arChild);
     return 1;
 }
 }   // namespace ns_Workshop_lambda_c8f80208_operator_call
@@ -14380,21 +14380,21 @@ int Workshop_lambda_e48c2df3_operator_call(LambdaState* self, RefrStub* apRefr)
 
     SetHightlightedItem(apRefr->vtbl->getCollision(apRefr));
 
-    Arena arena;
-    BSTObjectArenaScrapAllocBase_ctor(&arena);
-    arena.array.selfRef = &arena.array;
-    arena.array.data = nullptr;
-    arena.array.zeroInt[0]=0;
-    arena.array.zeroInt[1]=0;
-    arena.array.zeroInt[2]=0;
-    arena.array.zeroInt[3]=0;
-    arena.array.spare = nullptr;
-    arena.array.spare2 = nullptr;
-    arena.array.count = 0;
+    Arena scrapBodyA;
+    BSTObjectArenaScrapAllocBase_ctor(&scrapBodyA);
+    scrapBodyA.array.selfRef = &scrapBodyA.array;
+    scrapBodyA.array.data = nullptr;
+    scrapBodyA.array.zeroInt[0]=0;
+    scrapBodyA.array.zeroInt[1]=0;
+    scrapBodyA.array.zeroInt[2]=0;
+    scrapBodyA.array.zeroInt[3]=0;
+    scrapBodyA.array.spare = nullptr;
+    scrapBodyA.array.spare2 = nullptr;
+    scrapBodyA.array.count = 0;
 
-    bhkUtilFunctions_GatherNPCollisionObjects(apRefr->vtbl->getCollision(apRefr), &arena);
-    BSTObjectArena_AppendTo_bhkNPCollisionObject(&arena, &Workshop_CurrentPlacementItemData_BodyA_pBuffer);
-    BSTObjectArena_bhkNPCollisionObject_BSTObjectArenaScrapAlloc_32_dtor(&arena);
+    bhkUtilFunctions_GatherNPCollisionObjects(apRefr->vtbl->getCollision(apRefr), &scrapBodyA);
+    BSTObjectArena_AppendTo_bhkNPCollisionObject(&scrapBodyA, &Workshop_CurrentPlacementItemData_BodyA_pBuffer);
+    BSTObjectArena_bhkNPCollisionObject_BSTObjectArenaScrapAlloc_32_dtor(&scrapBodyA);
     return 1;
 }
 }   // namespace ns_Workshop_lambda_e48c2df3_operator_call
@@ -14421,14 +14421,14 @@ bool bhkNPCollisionObject_GetAabb(void* source, Vec4Pair* out);
 
 void hkArrayUtil_reserveMore(void* lock, void* owner, int size);
 
-int Workshop_lambda_c99006e5_operator_call(Vec4PairArray** arrayPtr, void* source)
+int Workshop_lambda_c99006e5_operator_call(Vec4PairArray** arrayPtr, void* apColObj)
 {
-    Vec4Pair bounds;
-    if (!bhkNPCollisionObject_GetAabb(source, &bounds))
+    Vec4Pair aabb;
+    if (!bhkNPCollisionObject_GetAabb(apColObj, &aabb))
         return 0;
 
-    bounds.max = _mm_add_ps(bounds.max, xmm_3dcccccd3dcccccd3dcccccd3dcccccd);
-    bounds.min = _mm_sub_ps(bounds.min, xmm_3dcccccd3dcccccd3dcccccd3dcccccd);
+    aabb.max = _mm_add_ps(aabb.max, xmm_3dcccccd3dcccccd3dcccccd3dcccccd);
+    aabb.min = _mm_sub_ps(aabb.min, xmm_3dcccccd3dcccccd3dcccccd3dcccccd);
 
     Vec4PairArray* array = *arrayPtr;
 
@@ -14438,8 +14438,8 @@ int Workshop_lambda_c99006e5_operator_call(Vec4PairArray** arrayPtr, void* sourc
     Vec4Pair* slot = array->data + array->size;
     if (slot != 0)
     {
-        slot->min = bounds.min;
-        slot->max = bounds.max;
+        slot->min = aabb.min;
+        slot->max = aabb.max;
     }
 
     array->size++;
@@ -14457,10 +14457,10 @@ struct Holder
 
 void Workshop_PrepareToMoveStackedItem(void* object, void* source, float value);
 
-int Workshop_lambda_842672ac_operator_call(Holder* object, void* source)
+int Workshop_lambda_842672ac_operator_call(Holder* object, void* arChild)
 {
     float* value = object->second;
-    Workshop_PrepareToMoveStackedItem(source, object->first, *value);
+    Workshop_PrepareToMoveStackedItem(arChild, object->first, *value);
     return 1;
 }
 }   // namespace ns_Workshop_lambda_842672ac_operator_call
@@ -14492,14 +14492,14 @@ extern unsigned char Workshop_bEnabled;
 extern unsigned int Workshop_hPlacementItem;
 Result0* TESObjectREFR_GetHandle(unsigned __int64, void*);
 
-unsigned char Workshop_IsNewWorkshopItem(unsigned __int64 auiArg0)
+unsigned char Workshop_IsNewWorkshopItem(unsigned __int64 arItem)
 {
 	Local10 kLocal10;
 	if (!Workshop_bEditMode)
 	{
 	if (Workshop_bEnabled)
 	{
-	Result0* handle = TESObjectREFR_GetHandle(auiArg0, &kLocal10);
+	Result0* handle = TESObjectREFR_GetHandle(arItem, &kLocal10);
 	if (handle->u0 == Workshop_hPlacementItem)
 	{
 	return 1;
@@ -14524,9 +14524,9 @@ extern uint32_t Workshop_hPlacementItem;
 extern bool Workshop_bEditMode;
 extern bool Workshop_bActiveEdit;
 
-bool Workshop_IsPlacementItem(TESObjectREFR& reference)
+bool Workshop_IsPlacementItem(TESObjectREFR& arItem)
 {
-    if (Workshop_bEnabled && reference.TESObjectREFR_GetHandle().value == Workshop_hPlacementItem)
+    if (Workshop_bEnabled && arItem.TESObjectREFR_GetHandle().value == Workshop_hPlacementItem)
     {
         if (!Workshop_bEditMode || Workshop_bActiveEdit)
             return true;
@@ -14546,11 +14546,11 @@ struct Cls {
     uint8_t* unk_e0;
 };
 
-extern "C" int Workshop_lambda_9b3c5070_operator_call(void** self, void* a)
+extern "C" int Workshop_lambda_9b3c5070_operator_call(void** self, void* arhItem)
 {
-    void* result = nullptr;
-    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(a, &result);
-    void* ptr = result;
+    void* spitem = nullptr;
+    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(arhItem, &spitem);
+    void* ptr = spitem;
     if (ptr != nullptr) {
         uint8_t* inner = *reinterpret_cast<uint8_t**>(reinterpret_cast<uint8_t*>(ptr) + 0xe0);
         if (inner[0x1a] == 0x2a) {
@@ -14628,9 +14628,9 @@ uint32_t AccumulateSceneObjectMeasurements(SceneTotals* totals, NiAVObject* obje
     }
 
     float amount;
-    uint32_t count = 0;
+    uint32_t triangles = 0;
     amount = 0.0f;
-    SceneMeasurements measurements = {&amount, &count};
+    SceneMeasurements measurements = {&amount, &triangles};
     BSVisit_TraverseScenegraphGeometries_lambda_0ea8e36a(object, &measurements);
 
     float rounded = static_cast<float>(static_cast<int32_t>(amount));
@@ -14642,7 +14642,7 @@ uint32_t AccumulateSceneObjectMeasurements(SceneTotals* totals, NiAVObject* obje
         nonnegative = rounded;
     }
     *totals->roundedTotal += static_cast<uint32_t>(nonnegative);
-    *totals->countTotal += count;
+    *totals->countTotal += triangles;
     return 0;
 }
 }   // namespace ns_Workshop_lambda_c4c3ab25_operator_call
@@ -14790,15 +14790,15 @@ extern unsigned __int64 MapMarkerRefType_DO_pForm;
 Result0* TESForm_GetFormByNumericID(unsigned int);
 Result1* TESObjectREFR_GetHandle(Result0*, void*);
 
-unsigned int Workshop_lambda_420da21a_operator_call(Object* apThis, Arg1* apArg1)
+unsigned int Workshop_lambda_420da21a_operator_call(Object* apThis, Arg1* arData)
 {
 	Local18 kLocal18;
 	unsigned __int64 v0 = MapMarkerRefType_DO_pForm;
 	if (v0)
 	{
-	if (apArg1->u0 == v0)
+	if (arData->u0 == v0)
 	{
-	Result0* r0 = TESForm_GetFormByNumericID(apArg1->u8);
+	Result0* r0 = TESForm_GetFormByNumericID(arData->u8);
 	if (r0)
 	{
 	if (r0->u1a == 0x40)
@@ -14938,13 +14938,13 @@ struct Other {
     uint32_t unk00;
 };
 
-extern "C" uint32_t Workshop_lambda_c37305b3_operator_call(Cls* self, Other* other)
+extern "C" uint32_t Workshop_lambda_c37305b3_operator_call(Cls* self, Other* arhItem)
 {
     uint32_t result = 0;
     uint32_t key = BSUntypedPointerHandle_21_5_hNull;
-    if (other->unk00 != key) {
+    if (arhItem->unk00 != key) {
         void* ptr = nullptr;
-        BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(other, &ptr);
+        BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(arhItem, &ptr);
         void* rbx = ptr;
         if (rbx != nullptr) {
             void* rax = BSTSingletonImplicit_ActorValue_QInstance();
@@ -15662,10 +15662,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool Workshop_lambda_bc3de99d_operator_call(const uint32_t& key, void* const& item)
+bool Workshop_lambda_bc3de99d_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -15678,10 +15678,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool Workshop_lambda_7eb145ea_operator_call(const uint32_t& key, void* const& item)
+bool Workshop_lambda_7eb145ea_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -15694,10 +15694,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool Workshop_lambda_0bc19485_operator_call(const uint32_t& key, void* const& item)
+bool Workshop_lambda_0bc19485_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -15710,10 +15710,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool Workshop_lambda_8d6556a1_operator_call(const uint32_t& key, void* const& item)
+bool Workshop_lambda_8d6556a1_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_NiTexture(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSTextureDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_NiTexture(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSTextureDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -15726,10 +15726,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_Streamer_RescheduleEntry_BSShaderData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool Workshop_lambda_cb12c6b5_operator_call(const uint32_t& key, void* const& item)
+bool Workshop_lambda_cb12c6b5_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSShaderData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSMaterialDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSShaderData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSMaterialDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -15742,10 +15742,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool Workshop_lambda_3f23b66f_operator_call(void* context, ManagedObject* const& object)
+bool Workshop_lambda_3f23b66f_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -15762,10 +15762,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool Workshop_lambda_3f23b66f_helper_func_cdecl(ManagedObject* const& object)
+bool Workshop_lambda_3f23b66f_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -15780,9 +15780,9 @@ namespace ns_Workshop_lambda_c65fb5ce_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool Workshop_lambda_c65fb5ce_operator_call(void*, void* entry)
+bool Workshop_lambda_c65fb5ce_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_Workshop_lambda_c65fb5ce_operator_call
@@ -15793,9 +15793,9 @@ namespace ns_Workshop_lambda_c65fb5ce_helper_func_cdecl {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool Workshop_lambda_c65fb5ce_helper_func_cdecl(void** handle)
+bool Workshop_lambda_c65fb5ce_helper_func_cdecl(void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_Workshop_lambda_c65fb5ce_helper_func_cdecl
@@ -15807,10 +15807,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool Workshop_lambda_156586a5_operator_call(void* context, ManagedObject* const& object)
+bool Workshop_lambda_156586a5_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -15827,10 +15827,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool Workshop_lambda_156586a5_helper_func_cdecl(ManagedObject* const& object)
+bool Workshop_lambda_156586a5_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -15846,9 +15846,9 @@ namespace ns_Workshop_lambda_10b961a4_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool Workshop_lambda_10b961a4_operator_call(void*, void** handle)
+bool Workshop_lambda_10b961a4_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
     return true;
 }
 }   // namespace ns_Workshop_lambda_10b961a4_operator_call
@@ -15859,9 +15859,9 @@ namespace ns_Workshop_lambda_10b961a4_helper_func_cdecl {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool Workshop_lambda_10b961a4_helper_func_cdecl(void** handle)
+bool Workshop_lambda_10b961a4_helper_func_cdecl(void** aHandle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
     return true;
 }
 }   // namespace ns_Workshop_lambda_10b961a4_helper_func_cdecl
@@ -15872,9 +15872,9 @@ namespace ns_Workshop_lambda_2060867f_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 extern void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* database, void** handle);
 
-bool Workshop_lambda_2060867f_operator_call(void*, void** handle)
+bool Workshop_lambda_2060867f_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, handle);
+    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, aHandle);
     return true;
 }
 }   // namespace ns_Workshop_lambda_2060867f_operator_call
@@ -15885,9 +15885,9 @@ namespace ns_Workshop_lambda_2060867f_helper_func_cdecl {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 extern void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* database, void** handle);
 
-bool Workshop_lambda_2060867f_helper_func_cdecl(void** handle)
+bool Workshop_lambda_2060867f_helper_func_cdecl(void** aHandle)
 {
-    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, handle);
+    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, aHandle);
     return true;
 }
 }   // namespace ns_Workshop_lambda_2060867f_helper_func_cdecl
@@ -15941,16 +15941,16 @@ extern bool ConnectPointNamesMatch(void* instance, void* payload);
 extern int Workshop_lambda_5a6045c1_operator_call(void* context, ObjectReference* reference);
 extern const void* anonymous_namespace_ForEachConnectPoint_lambda_5a6045c1_parentNameStr;
 
-int Workshop_lambda_6406f82a_operator_call(EvaluationState* state, ObjectReference* reference)
+int Workshop_lambda_6406f82a_operator_call(EvaluationState* state, ObjectReference* it)
 {
     if (!(state->handle->instance != 0 &&
-          reference->object->signature == anonymous_namespace_ForEachConnectPoint_lambda_5a6045c1_parentNameStr &&
-          ConnectPointNamesMatch(state->handle->instance, &reference->object->payload))) {
+          it->object->signature == anonymous_namespace_ForEachConnectPoint_lambda_5a6045c1_parentNameStr &&
+          ConnectPointNamesMatch(state->handle->instance, &it->object->payload))) {
         if (state->handle->instance == 0)
-            return Workshop_lambda_5a6045c1_operator_call(state->context, reference);
+            return Workshop_lambda_5a6045c1_operator_call(state->context, it);
         return 1;
     }
-    return Workshop_lambda_5a6045c1_operator_call(state->context, reference);
+    return Workshop_lambda_5a6045c1_operator_call(state->context, it);
 }
 }   // namespace ns_Workshop_lambda_6406f82a_operator_call
 
@@ -15982,12 +15982,12 @@ extern void* FixedStrings_strWorkshopSnapPointString;
 
 extern "C" uint8_t IsValidSnapPoint(SourceHandle* handle);
 
-int Workshop_lambda_2489579b_operator_call(ResultHolder* resultHolder, SourceHandle* handle)
+int Workshop_lambda_2489579b_operator_call(ResultHolder* resultHolder, SourceHandle* it)
 {
-    TrackedObject* object = handle->object;
+    TrackedObject* object = it->object;
     if (object->unk10 == FixedStrings_strWorkshopSnapPointString) {
         ResultSlot* slot = resultHolder->slot;
-        uint32_t compared = IsValidSnapPoint(handle);
+        uint32_t compared = IsValidSnapPoint(it);
         *slot->target = static_cast<uint8_t>(compared);
         return *slot->target == 0;
     }
@@ -16015,12 +16015,12 @@ extern void* anonymous_namespace_ForEachConnectPoint_lambda_4b299c8a_parentNameS
 extern bool ConnectPointNamesMatch(void* filter, void* key);
 extern bool IsValidSnapPoint(Item** item);
 
-uint32_t Workshop_lambda_e2140722_operator_call(Closure* self, Item** item)
+uint32_t Workshop_lambda_e2140722_operator_call(Closure* self, Item** it)
 {
     void* filter = *self->filter;
-    if ((filter && (*item)->type == anonymous_namespace_ForEachConnectPoint_lambda_4b299c8a_parentNameStr && ConnectPointNamesMatch(filter, (*item)->key)) || !*self->filter) {
+    if ((filter && (*it)->type == anonymous_namespace_ForEachConnectPoint_lambda_4b299c8a_parentNameStr && ConnectPointNamesMatch(filter, (*it)->key)) || !*self->filter) {
         bool** result = self->result;
-        **result = IsValidSnapPoint(item);
+        **result = IsValidSnapPoint(it);
         return **result == 0;
     }
     return 1;
@@ -16052,16 +16052,16 @@ extern bool ConnectPointNamesMatch(void* instance, void* payload);
 extern int Workshop_lambda_9dace970_operator_call(void* context, ObjectReference* reference);
 extern const void* anonymous_namespace_ForEachConnectPoint_lambda_9dace970_parentNameStr;
 
-int Workshop_lambda_a3ebd9f7_operator_call(EvaluationState* state, ObjectReference* reference)
+int Workshop_lambda_a3ebd9f7_operator_call(EvaluationState* state, ObjectReference* it)
 {
     if (!(state->handle->instance != 0 &&
-          reference->object->signature == anonymous_namespace_ForEachConnectPoint_lambda_9dace970_parentNameStr &&
-          ConnectPointNamesMatch(state->handle->instance, &reference->object->payload))) {
+          it->object->signature == anonymous_namespace_ForEachConnectPoint_lambda_9dace970_parentNameStr &&
+          ConnectPointNamesMatch(state->handle->instance, &it->object->payload))) {
         if (state->handle->instance == 0)
-            return Workshop_lambda_9dace970_operator_call(state->context, reference);
+            return Workshop_lambda_9dace970_operator_call(state->context, it);
         return 1;
     }
-    return Workshop_lambda_9dace970_operator_call(state->context, reference);
+    return Workshop_lambda_9dace970_operator_call(state->context, it);
 }
 }   // namespace ns_Workshop_lambda_a3ebd9f7_operator_call
 
@@ -16090,16 +16090,16 @@ extern bool ConnectPointNamesMatch(void* instance, void* payload);
 extern int Workshop_lambda_251b328c_operator_call(void* context, ObjectReference* reference);
 extern const void* anonymous_namespace_ForEachConnectPoint_lambda_251b328c_parentNameStr;
 
-int Workshop_lambda_aad38bcc_operator_call(EvaluationState* state, ObjectReference* reference)
+int Workshop_lambda_aad38bcc_operator_call(EvaluationState* state, ObjectReference* it)
 {
     if (!(state->handle->instance != 0 &&
-          reference->object->signature == anonymous_namespace_ForEachConnectPoint_lambda_251b328c_parentNameStr &&
-          ConnectPointNamesMatch(state->handle->instance, &reference->object->payload))) {
+          it->object->signature == anonymous_namespace_ForEachConnectPoint_lambda_251b328c_parentNameStr &&
+          ConnectPointNamesMatch(state->handle->instance, &it->object->payload))) {
         if (state->handle->instance == 0)
-            return Workshop_lambda_251b328c_operator_call(state->context, reference);
+            return Workshop_lambda_251b328c_operator_call(state->context, it);
         return 1;
     }
-    return Workshop_lambda_251b328c_operator_call(state->context, reference);
+    return Workshop_lambda_251b328c_operator_call(state->context, it);
 }
 }   // namespace ns_Workshop_lambda_aad38bcc_operator_call
 
@@ -16132,10 +16132,10 @@ struct FilteredCollect
 };
 
 // Collects the item when there is no filter, or when the filter accepts an item of the filtered kind; 1 continues.
-uint32_t FilteredCollect::Workshop_lambda_303ce1ae_operator_call(VisitedItem** item)
+uint32_t FilteredCollect::Workshop_lambda_303ce1ae_operator_call(VisitedItem** it)
 {
-    if ((*filter && (*item)->kind == anonymous_namespace_ForEachConnectPoint_lambda_711f7a2c_parentNameStr && ConnectPointNamesMatch(*filter, (*item)->payload)) || !*filter)
-        return Workshop_lambda_711f7a2c_operator_call(collector, item);
+    if ((*filter && (*it)->kind == anonymous_namespace_ForEachConnectPoint_lambda_711f7a2c_parentNameStr && ConnectPointNamesMatch(*filter, (*it)->payload)) || !*filter)
+        return Workshop_lambda_711f7a2c_operator_call(collector, it);
     return 1;
 }
 }   // namespace ns_Workshop_lambda_303ce1ae_operator_call
@@ -16165,16 +16165,16 @@ extern bool ConnectPointNamesMatch(void* instance, void* payload);
 extern int Workshop_lambda_7cb17451_operator_call(void* context, ObjectReference* reference);
 extern const void* anonymous_namespace_ForEachConnectPoint_lambda_7cb17451_parentNameStr;
 
-int Workshop_lambda_09da1860_operator_call(EvaluationState* state, ObjectReference* reference)
+int Workshop_lambda_09da1860_operator_call(EvaluationState* state, ObjectReference* it)
 {
     if (!(state->handle->instance != 0 &&
-          reference->object->signature == anonymous_namespace_ForEachConnectPoint_lambda_7cb17451_parentNameStr &&
-          ConnectPointNamesMatch(state->handle->instance, &reference->object->payload))) {
+          it->object->signature == anonymous_namespace_ForEachConnectPoint_lambda_7cb17451_parentNameStr &&
+          ConnectPointNamesMatch(state->handle->instance, &it->object->payload))) {
         if (state->handle->instance == 0)
-            return Workshop_lambda_7cb17451_operator_call(state->context, reference);
+            return Workshop_lambda_7cb17451_operator_call(state->context, it);
         return 1;
     }
-    return Workshop_lambda_7cb17451_operator_call(state->context, reference);
+    return Workshop_lambda_7cb17451_operator_call(state->context, it);
 }
 }   // namespace ns_Workshop_lambda_09da1860_operator_call
 
@@ -16193,12 +16193,12 @@ struct Lambda {
     int Workshop_lambda_d7600ad0_operator_call(Item* item);
 };
 
-int Lambda::Workshop_lambda_d7600ad0_operator_call(Item* item)
+int Lambda::Workshop_lambda_d7600ad0_operator_call(Item* it)
 {
-    if (item->inner->type == FixedStrings_strWorkshopSnapPointString) {
+    if (it->inner->type == FixedStrings_strWorkshopSnapPointString) {
         Owner* o = owner;
-        if (IsValidSnapPoint(item)) {
-            BSTArray_Add_BSTSmartPointer_BipedAnim(o->base + 0x38, item);
+        if (IsValidSnapPoint(it)) {
+            BSTArray_Add_BSTSmartPointer_BipedAnim(o->base + 0x38, it);
         }
     }
     return 1;
@@ -16217,11 +16217,11 @@ struct Cls {
     uint8_t* unk08;
 };
 
-extern "C" int Workshop_lambda_83bbf3b8_operator_call(Cls* self, void** arg)
+extern "C" int Workshop_lambda_83bbf3b8_operator_call(Cls* self, void** it)
 {
     void* rcx = *self->unk00;
     if (rcx != nullptr) {
-        void* rdx = *arg;
+        void* rdx = *it;
         if (*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rdx) + 8) == anonymous_namespace_ForEachConnectPoint_lambda_09033b36_parentNameStr) {
             if (ConnectPointNamesMatch(rcx, reinterpret_cast<uint8_t*>(rdx) + 0x10)) {
                 goto label_41;
@@ -16234,9 +16234,9 @@ extern "C" int Workshop_lambda_83bbf3b8_operator_call(Cls* self, void** arg)
 label_41:
     {
         uint8_t* rbx = self->unk08;
-        if (IsValidSnapPoint(arg)) {
+        if (IsValidSnapPoint(it)) {
             void* rcx2 = *reinterpret_cast<void**>(rbx);
-            BSTArray_Add_BSTSmartPointer_BipedAnim(reinterpret_cast<uint8_t*>(rcx2) + 0x38, arg);
+            BSTArray_Add_BSTSmartPointer_BipedAnim(reinterpret_cast<uint8_t*>(rcx2) + 0x38, it);
         }
     }
     return 1;
@@ -16289,19 +16289,19 @@ struct Closure
     BSScrapArray<BSTTuple<TESForm*, uint32_t>>* items;
 };
 
-bool Workshop_lambda_fff4f207_operator_call(Closure* self, Form* form, uint32_t count)
+bool Workshop_lambda_fff4f207_operator_call(Closure* self, Form* apForm, uint32_t aUseCount)
 {
-    Form* container = form;
+    Form* container = apForm;
 
-    if (form != 0 && form->formType == 0x23)
+    if (apForm != 0 && apForm->formType == 0x23)
     {
-        Array* entries = form->unk_158;
+        Array* entries = apForm->unk_158;
         BSScrapArray<BSTTuple<TESForm*, uint32_t>>& items = *self->items;
 
-        auto visit = [&items, &count](TESForm* item, uint32_t itemCount)
+        auto visit = [&items, &aUseCount](TESForm* item, uint32_t itemCount)
         {
             if (reinterpret_cast<Form*>(item)->formType == 8)
-                Workshop::AggregateItemAndCount(items, item, count > itemCount ? count : itemCount);
+                Workshop::AggregateItemAndCount(items, item, aUseCount > itemCount ? aUseCount : itemCount);
         };
 
         if (entries)
@@ -16479,9 +16479,9 @@ struct EntryQueue
 // Waits for the lock and takes it.
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t spinCount);
 
-void BSTEventSource_Workshop_BuildableAreaEvent_RegisterSink(EntryQueue* queue, void* item)
+void BSTEventSource_Workshop_BuildableAreaEvent_RegisterSink(EntryQueue* queue, void* pSink)
 {
-    if (!item)
+    if (!pSink)
         return;
 
     BSSpinLock_Lock(&queue->lock, 0);
@@ -16491,7 +16491,7 @@ void BSTEventSource_Workshop_BuildableAreaEvent_RegisterSink(EntryQueue* queue, 
         uint32_t index = (uint32_t)-1;
         for (uint32_t i = 0; i < list->base.size && index == (uint32_t)-1; ++i)
         {
-            if (static_cast<void* const*>(list->storage.data)[i] == item)
+            if (static_cast<void* const*>(list->storage.data)[i] == pSink)
                 index = i;
         }
         if (index == (uint32_t)-1)
@@ -16502,7 +16502,7 @@ void BSTEventSource_Workshop_BuildableAreaEvent_RegisterSink(EntryQueue* queue, 
             {
                 void** slot = static_cast<void**>(list->storage.data) + index;
                 if (slot)
-                    *slot = item;
+                    *slot = pSink;
             }
         }
     }
@@ -16512,7 +16512,7 @@ void BSTEventSource_Workshop_BuildableAreaEvent_RegisterSink(EntryQueue* queue, 
         uint32_t index = (uint32_t)-1;
         for (uint32_t i = 0; i < list->base.size && index == (uint32_t)-1; ++i)
         {
-            if (static_cast<void* const*>(list->storage.data)[i] == item)
+            if (static_cast<void* const*>(list->storage.data)[i] == pSink)
                 index = i;
         }
         if (index == (uint32_t)-1)
@@ -16523,7 +16523,7 @@ void BSTEventSource_Workshop_BuildableAreaEvent_RegisterSink(EntryQueue* queue, 
             {
                 void** slot = static_cast<void**>(list->storage.data) + index;
                 if (slot)
-                    *slot = item;
+                    *slot = pSink;
             }
         }
     }
@@ -16533,7 +16533,7 @@ void BSTEventSource_Workshop_BuildableAreaEvent_RegisterSink(EntryQueue* queue, 
     uint32_t pendingIndex = (uint32_t)-1;
     for (uint32_t i = 0; i < pendingCount && pendingIndex == (uint32_t)-1; ++i)
     {
-        if (static_cast<void* const*>(pending.storage.data)[i] == item)
+        if (static_cast<void* const*>(pending.storage.data)[i] == pSink)
             pendingIndex = i;
     }
     if (pendingIndex != (uint32_t)-1)
@@ -16597,15 +16597,15 @@ struct EventSinkLists
 };
 
 // Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_Workshop_ItemDestroyedEvent_RegisterSink(EventSinkLists* source, void* sink)
+void BSTEventSource_Workshop_ItemDestroyedEvent_RegisterSink(EventSinkLists* source, void* pSink)
 {
-    if (!sink)
+    if (!pSink)
         return;
     BSSpinLock_Lock(&source->lock, 0);
     if (source->notifying > 0)
     {
         SinkArray* list = &source->pendingRegisters;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -16613,14 +16613,14 @@ void BSTEventSource_Workshop_ItemDestroyedEvent_RegisterSink(EventSinkLists* sou
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
     else
     {
         SinkArray* list = &source->sinks;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -16628,11 +16628,11 @@ void BSTEventSource_Workshop_ItemDestroyedEvent_RegisterSink(EventSinkLists* sou
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
-    uint32_t index = source->pendingUnregisters.Find(sink);
+    uint32_t index = source->pendingUnregisters.Find(pSink);
     if (index != 0xFFFFFFFF)
         source->pendingUnregisters.RemoveAt(index);
     source->lock.Unlock();
@@ -16677,15 +16677,15 @@ struct EventSinkLists
 };
 
 // Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_Workshop_ItemGrabbedEvent_RegisterSink(EventSinkLists* source, void* sink)
+void BSTEventSource_Workshop_ItemGrabbedEvent_RegisterSink(EventSinkLists* source, void* pSink)
 {
-    if (!sink)
+    if (!pSink)
         return;
     BSSpinLock_Lock(&source->lock, 0);
     if (source->notifying > 0)
     {
         SinkArray* list = &source->pendingRegisters;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -16693,14 +16693,14 @@ void BSTEventSource_Workshop_ItemGrabbedEvent_RegisterSink(EventSinkLists* sourc
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
     else
     {
         SinkArray* list = &source->sinks;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -16708,11 +16708,11 @@ void BSTEventSource_Workshop_ItemGrabbedEvent_RegisterSink(EventSinkLists* sourc
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
-    uint32_t index = source->pendingUnregisters.Find(sink);
+    uint32_t index = source->pendingUnregisters.Find(pSink);
     if (index != 0xFFFFFFFF)
         source->pendingUnregisters.RemoveAt(index);
     source->lock.Unlock();
@@ -16757,15 +16757,15 @@ struct EventSinkLists
 };
 
 // Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_Workshop_ItemMovedEvent_RegisterSink(EventSinkLists* source, void* sink)
+void BSTEventSource_Workshop_ItemMovedEvent_RegisterSink(EventSinkLists* source, void* pSink)
 {
-    if (!sink)
+    if (!pSink)
         return;
     BSSpinLock_Lock(&source->lock, 0);
     if (source->notifying > 0)
     {
         SinkArray* list = &source->pendingRegisters;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -16773,14 +16773,14 @@ void BSTEventSource_Workshop_ItemMovedEvent_RegisterSink(EventSinkLists* source,
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
     else
     {
         SinkArray* list = &source->sinks;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -16788,11 +16788,11 @@ void BSTEventSource_Workshop_ItemMovedEvent_RegisterSink(EventSinkLists* source,
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
-    uint32_t index = source->pendingUnregisters.Find(sink);
+    uint32_t index = source->pendingUnregisters.Find(pSink);
     if (index != 0xFFFFFFFF)
         source->pendingUnregisters.RemoveAt(index);
     source->lock.Unlock();
@@ -16837,15 +16837,15 @@ struct EventSinkLists
 };
 
 // Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_Workshop_ItemPlacedEvent_RegisterSink(EventSinkLists* source, void* sink)
+void BSTEventSource_Workshop_ItemPlacedEvent_RegisterSink(EventSinkLists* source, void* pSink)
 {
-    if (!sink)
+    if (!pSink)
         return;
     BSSpinLock_Lock(&source->lock, 0);
     if (source->notifying > 0)
     {
         SinkArray* list = &source->pendingRegisters;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -16853,14 +16853,14 @@ void BSTEventSource_Workshop_ItemPlacedEvent_RegisterSink(EventSinkLists* source
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
     else
     {
         SinkArray* list = &source->sinks;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -16868,11 +16868,11 @@ void BSTEventSource_Workshop_ItemPlacedEvent_RegisterSink(EventSinkLists* source
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
-    uint32_t index = source->pendingUnregisters.Find(sink);
+    uint32_t index = source->pendingUnregisters.Find(pSink);
     if (index != 0xFFFFFFFF)
         source->pendingUnregisters.RemoveAt(index);
     source->lock.Unlock();
@@ -16933,16 +16933,16 @@ struct RegistrationLists
 };
 
 // Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_Workshop_ItemRepairedEvent_RegisterSink(RegistrationLists* lists, void* item)
+void BSTEventSource_Workshop_ItemRepairedEvent_RegisterSink(RegistrationLists* lists, void* pSink)
 {
-	if (!item)
+	if (!pSink)
 		return;
 	BSSpinLock_Lock(&lists->lock, 0);
 	if (lists->useActive > 0)
-		lists->active.AddUnique(item);
+		lists->active.AddUnique(pSink);
 	else
-		lists->inactive.AddUnique(item);
-	uint32_t index = lists->pending.Find(item);
+		lists->inactive.AddUnique(pSink);
+	uint32_t index = lists->pending.Find(pSink);
 	if (index != 0xFFFFFFFF)
 		lists->pending.RemoveAt(index);
 	lists->lock.Unlock();
@@ -16987,15 +16987,15 @@ struct EventSinkLists
 };
 
 // Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_Workshop_ItemScrappedEvent_RegisterSink(EventSinkLists* source, void* sink)
+void BSTEventSource_Workshop_ItemScrappedEvent_RegisterSink(EventSinkLists* source, void* pSink)
 {
-    if (!sink)
+    if (!pSink)
         return;
     BSSpinLock_Lock(&source->lock, 0);
     if (source->notifying > 0)
     {
         SinkArray* list = &source->pendingRegisters;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -17003,14 +17003,14 @@ void BSTEventSource_Workshop_ItemScrappedEvent_RegisterSink(EventSinkLists* sour
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
     else
     {
         SinkArray* list = &source->sinks;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -17018,11 +17018,11 @@ void BSTEventSource_Workshop_ItemScrappedEvent_RegisterSink(EventSinkLists* sour
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
-    uint32_t index = source->pendingUnregisters.Find(sink);
+    uint32_t index = source->pendingUnregisters.Find(pSink);
     if (index != 0xFFFFFFFF)
         source->pendingUnregisters.RemoveAt(index);
     source->lock.Unlock();
@@ -17083,16 +17083,16 @@ struct RegistrationLists
 };
 
 // Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_PickRefUpdateEvent_RegisterSink(RegistrationLists* lists, void* item)
+void BSTEventSource_PickRefUpdateEvent_RegisterSink(RegistrationLists* lists, void* pSink)
 {
-	if (!item)
+	if (!pSink)
 		return;
 	BSSpinLock_Lock(&lists->lock, 0);
 	if (lists->useActive > 0)
-		lists->active.AddUnique(item);
+		lists->active.AddUnique(pSink);
 	else
-		lists->inactive.AddUnique(item);
-	uint32_t index = lists->pending.Find(item);
+		lists->inactive.AddUnique(pSink);
+	uint32_t index = lists->pending.Find(pSink);
 	if (index != 0xFFFFFFFF)
 		lists->pending.RemoveAt(index);
 	lists->lock.Unlock();
@@ -17137,15 +17137,15 @@ struct EventSinkLists
 };
 
 // Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_Workshop_PlacementStatusEvent_RegisterSink(EventSinkLists* source, void* sink)
+void BSTEventSource_Workshop_PlacementStatusEvent_RegisterSink(EventSinkLists* source, void* pSink)
 {
-    if (!sink)
+    if (!pSink)
         return;
     BSSpinLock_Lock(&source->lock, 0);
     if (source->notifying > 0)
     {
         SinkArray* list = &source->pendingRegisters;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -17153,14 +17153,14 @@ void BSTEventSource_Workshop_PlacementStatusEvent_RegisterSink(EventSinkLists* s
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
     else
     {
         SinkArray* list = &source->sinks;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -17168,11 +17168,11 @@ void BSTEventSource_Workshop_PlacementStatusEvent_RegisterSink(EventSinkLists* s
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
-    uint32_t index = source->pendingUnregisters.Find(sink);
+    uint32_t index = source->pendingUnregisters.Find(pSink);
     if (index != 0xFFFFFFFF)
         source->pendingUnregisters.RemoveAt(index);
     source->lock.Unlock();
@@ -17233,16 +17233,16 @@ struct RegistrationLists
 };
 
 // Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_Workshop_PowerOffEvent_RegisterSink(RegistrationLists* lists, void* item)
+void BSTEventSource_Workshop_PowerOffEvent_RegisterSink(RegistrationLists* lists, void* pSink)
 {
-	if (!item)
+	if (!pSink)
 		return;
 	BSSpinLock_Lock(&lists->lock, 0);
 	if (lists->useActive > 0)
-		lists->active.AddUnique(item);
+		lists->active.AddUnique(pSink);
 	else
-		lists->inactive.AddUnique(item);
-	uint32_t index = lists->pending.Find(item);
+		lists->inactive.AddUnique(pSink);
+	uint32_t index = lists->pending.Find(pSink);
 	if (index != 0xFFFFFFFF)
 		lists->pending.RemoveAt(index);
 	lists->lock.Unlock();
@@ -17287,15 +17287,15 @@ struct EventSinkLists
 };
 
 // Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_Workshop_PowerOnEvent_RegisterSink(EventSinkLists* source, void* sink)
+void BSTEventSource_Workshop_PowerOnEvent_RegisterSink(EventSinkLists* source, void* pSink)
 {
-    if (!sink)
+    if (!pSink)
         return;
     BSSpinLock_Lock(&source->lock, 0);
     if (source->notifying > 0)
     {
         SinkArray* list = &source->pendingRegisters;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -17303,14 +17303,14 @@ void BSTEventSource_Workshop_PowerOnEvent_RegisterSink(EventSinkLists* source, v
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
     else
     {
         SinkArray* list = &source->sinks;
-        if (list->Find(sink) == 0xFFFFFFFF)
+        if (list->Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -17318,11 +17318,11 @@ void BSTEventSource_Workshop_PowerOnEvent_RegisterSink(EventSinkLists* source, v
             {
                 void** slot = &static_cast<void**>(list->data)[slotIndex];
                 if (slot)
-                    *slot = sink;
+                    *slot = pSink;
             }
         }
     }
-    uint32_t index = source->pendingUnregisters.Find(sink);
+    uint32_t index = source->pendingUnregisters.Find(pSink);
     if (index != 0xFFFFFFFF)
         source->pendingUnregisters.RemoveAt(index);
     source->lock.Unlock();
@@ -17340,11 +17340,11 @@ public:
 void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
 
 // Resizes to the count, growing through the allocator.
-void Array::BSTArray_Workshop_DeletedItemInfo_BSTArrayHeapAllocator_SetAllocSize(uint32_t count)
+void Array::BSTArray_Workshop_DeletedItemInfo_BSTArrayHeapAllocator_SetAllocSize(uint32_t aiAllocSize)
 {
     uint32_t oldCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, count, 8);
+    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 8);
 }
 }   // namespace ns_BSTArray_Workshop_DeletedItemInfo_BSTArrayHeapAllocator_SetAllocSize
 
@@ -17359,11 +17359,11 @@ public:
 void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
 
 // Resizes to the count, growing through the allocator.
-void Array::BSTArray_PowerUtils_PowerGrid_BSTArrayHeapAllocator_SetAllocSize(uint32_t count)
+void Array::BSTArray_PowerUtils_PowerGrid_BSTArrayHeapAllocator_SetAllocSize(uint32_t aiAllocSize)
 {
     uint32_t oldCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, count, 8);
+    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 8);
 }
 }   // namespace ns_BSTArray_PowerUtils_PowerGrid_BSTArrayHeapAllocator_SetAllocSize
 
@@ -17378,11 +17378,11 @@ public:
 void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
 
 // Resizes to the count, growing through the allocator.
-void Array::BSTArray_TESObjectREFR_BSTArrayHeapAllocator_SetAllocSize(uint32_t count)
+void Array::BSTArray_TESObjectREFR_BSTArrayHeapAllocator_SetAllocSize(uint32_t aiAllocSize)
 {
     uint32_t oldCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, count, 8);
+    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 8);
 }
 }   // namespace ns_BSTArray_TESObjectREFR_BSTArrayHeapAllocator_SetAllocSize
 
@@ -17397,11 +17397,11 @@ public:
 void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
 
 // Resizes to the count, growing through the allocator.
-void Array::BSTArray_bhkNPCollisionObject_BSTArrayHeapAllocator_SetAllocSize(uint32_t count)
+void Array::BSTArray_bhkNPCollisionObject_BSTArrayHeapAllocator_SetAllocSize(uint32_t aiAllocSize)
 {
     uint32_t oldCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, count, 8);
+    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 8);
 }
 }   // namespace ns_BSTArray_bhkNPCollisionObject_BSTArrayHeapAllocator_SetAllocSize
 
@@ -17416,11 +17416,11 @@ public:
 void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
 
 // Resizes to the count, growing through the allocator.
-void Array::BSTArray_SetAllocSize_BSTTuple_TESBoundObject(uint32_t count)
+void Array::BSTArray_SetAllocSize_BSTTuple_TESBoundObject(uint32_t aiAllocSize)
 {
     uint32_t oldCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, count, 16);
+    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 16);
 }
 }   // namespace ns_BSTArray_SetAllocSize_BSTTuple_TESBoundObject
 
@@ -17502,25 +17502,25 @@ public:
     void UnregisterSink(BSTEventSink* sink);
 };
 
-void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
-    if (!sink) {
+void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
+    if (!pSink) {
         return;
     }
 
     LockSpinLock(lock);
 
     if (notifying > 0) {
-        if (pendingUnregisters.Find(sink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingUnregisters.Push(sink);
+        if (pendingUnregisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pendingUnregisters.Push(pSink);
         }
     } else {
-        uint32_t sinkIdx = sinks.Find(sink);
+        uint32_t sinkIdx = sinks.Find(pSink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
             BSTArray_RemoveFast_BuildableAreaEvent(&sinks, sinkIdx, 1);
         }
     }
 
-    uint32_t regIdx = pendingRegisters.Find(sink);
+    uint32_t regIdx = pendingRegisters.Find(pSink);
     if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
         pendingRegisters.RemoveFast(regIdx);
     }
@@ -17607,25 +17607,25 @@ public:
     void UnregisterSink(BSTEventSink* sink);
 };
 
-void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
-    if (!sink) {
+void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
+    if (!pSink) {
         return;
     }
 
     LockSpinLock(lock);
 
     if (notifying > 0) {
-        if (pendingUnregisters.Find(sink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingUnregisters.Push(sink);
+        if (pendingUnregisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pendingUnregisters.Push(pSink);
         }
     } else {
-        uint32_t sinkIdx = sinks.Find(sink);
+        uint32_t sinkIdx = sinks.Find(pSink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
             BSTArray_RemoveFast_ItemDestroyedEvent(&sinks, sinkIdx, 1);
         }
     }
 
-    uint32_t regIdx = pendingRegisters.Find(sink);
+    uint32_t regIdx = pendingRegisters.Find(pSink);
     if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
         pendingRegisters.RemoveFast(regIdx);
     }
@@ -17712,25 +17712,25 @@ public:
     void UnregisterSink(BSTEventSink* sink);
 };
 
-void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
-    if (!sink) {
+void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
+    if (!pSink) {
         return;
     }
 
     LockSpinLock(lock);
 
     if (notifying > 0) {
-        if (pendingUnregisters.Find(sink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingUnregisters.Push(sink);
+        if (pendingUnregisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pendingUnregisters.Push(pSink);
         }
     } else {
-        uint32_t sinkIdx = sinks.Find(sink);
+        uint32_t sinkIdx = sinks.Find(pSink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
             BSTArray_RemoveFast_ItemGrabbedEvent(&sinks, sinkIdx, 1);
         }
     }
 
-    uint32_t regIdx = pendingRegisters.Find(sink);
+    uint32_t regIdx = pendingRegisters.Find(pSink);
     if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
         pendingRegisters.RemoveFast(regIdx);
     }
@@ -17817,25 +17817,25 @@ public:
     void UnregisterSink(BSTEventSink* sink);
 };
 
-void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
-    if (!sink) {
+void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
+    if (!pSink) {
         return;
     }
 
     LockSpinLock(lock);
 
     if (notifying > 0) {
-        if (pendingUnregisters.Find(sink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingUnregisters.Push(sink);
+        if (pendingUnregisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pendingUnregisters.Push(pSink);
         }
     } else {
-        uint32_t sinkIdx = sinks.Find(sink);
+        uint32_t sinkIdx = sinks.Find(pSink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
             BSTArray_RemoveFast_ItemMovedEvent(&sinks, sinkIdx, 1);
         }
     }
 
-    uint32_t regIdx = pendingRegisters.Find(sink);
+    uint32_t regIdx = pendingRegisters.Find(pSink);
     if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
         pendingRegisters.RemoveFast(regIdx);
     }
@@ -17922,25 +17922,25 @@ public:
     void UnregisterSink(BSTEventSink* sink);
 };
 
-void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
-    if (!sink) {
+void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
+    if (!pSink) {
         return;
     }
 
     LockSpinLock(lock);
 
     if (notifying > 0) {
-        if (pendingUnregisters.Find(sink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingUnregisters.Push(sink);
+        if (pendingUnregisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pendingUnregisters.Push(pSink);
         }
     } else {
-        uint32_t sinkIdx = sinks.Find(sink);
+        uint32_t sinkIdx = sinks.Find(pSink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
             BSTArray_RemoveFast_ItemPlacedEvent(&sinks, sinkIdx, 1);
         }
     }
 
-    uint32_t regIdx = pendingRegisters.Find(sink);
+    uint32_t regIdx = pendingRegisters.Find(pSink);
     if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
         pendingRegisters.RemoveFast(regIdx);
     }
@@ -18027,25 +18027,25 @@ public:
     void UnregisterSink(BSTEventSink* sink);
 };
 
-void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
-    if (!sink) {
+void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
+    if (!pSink) {
         return;
     }
 
     LockSpinLock(lock);
 
     if (notifying > 0) {
-        if (pendingUnregisters.Find(sink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingUnregisters.Push(sink);
+        if (pendingUnregisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pendingUnregisters.Push(pSink);
         }
     } else {
-        uint32_t sinkIdx = sinks.Find(sink);
+        uint32_t sinkIdx = sinks.Find(pSink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
             BSTArray_RemoveFast_ItemRepairedEvent(&sinks, sinkIdx, 1);
         }
     }
 
-    uint32_t regIdx = pendingRegisters.Find(sink);
+    uint32_t regIdx = pendingRegisters.Find(pSink);
     if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
         pendingRegisters.RemoveFast(regIdx);
     }
@@ -18139,25 +18139,25 @@ public:
     void UnregisterSink(BSTEventSink* sink);
 };
 
-void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
-    if (!sink) {
+void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
+    if (!pSink) {
         return;
     }
 
     LockSpinLock(lock);
 
     if (notifying > 0) {
-        if (pendingUnregisters.Find(sink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingUnregisters.Push(sink);
+        if (pendingUnregisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pendingUnregisters.Push(pSink);
         }
     } else {
-        uint32_t sinkIdx = sinks.Find(sink);
+        uint32_t sinkIdx = sinks.Find(pSink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
             BSTArray_RemoveFast_ItemScrappedEvent(&sinks, sinkIdx, 1);
         }
     }
 
-    uint32_t regIdx = pendingRegisters.Find(sink);
+    uint32_t regIdx = pendingRegisters.Find(pSink);
     if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
         pendingRegisters.RemoveFast(regIdx);
     }
@@ -18188,9 +18188,9 @@ struct ObjectLists {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 void BSTArray_RemoveFast_PickRefUpdateEvent(ListedObjectArray* array, uint32_t index, uint32_t count);
 
-void BSTEventSource_PickRefUpdateEvent_UnregisterSink(ObjectLists* lists, ListedObject* object)
+void BSTEventSource_PickRefUpdateEvent_UnregisterSink(ObjectLists* lists, ListedObject* pSink)
 {
-    if (!object) {
+    if (!pSink) {
         return;
     }
     BSSpinLock_Lock(&lists->lock, NULL);
@@ -18199,7 +18199,7 @@ void BSTEventSource_PickRefUpdateEvent_UnregisterSink(ObjectLists* lists, Listed
     if (lists->deferring > 0) {
         ListedObjectArray& deferred = lists->deferredObjects;
         for (uint32_t i = 0; i < deferred.base.size && index == 0xFFFFFFFF; ++i) {
-            if (static_cast<ListedObject**>(deferred.allocator.data)[i] == object) {
+            if (static_cast<ListedObject**>(deferred.allocator.data)[i] == pSink) {
                 index = i;
             }
         }
@@ -18209,14 +18209,14 @@ void BSTEventSource_PickRefUpdateEvent_UnregisterSink(ObjectLists* lists, Listed
             if (slot != 0xFFFFFFFF) {
                 ListedObject** entry = &static_cast<ListedObject**>(deferred.allocator.data)[slot];
                 if (entry) {
-                    *entry = object;
+                    *entry = pSink;
                 }
             }
         }
     } else {
         ListedObjectArray& active = lists->activeObjects;
         for (uint32_t i = 0; i < active.base.size && index == 0xFFFFFFFF; ++i) {
-            if (static_cast<ListedObject**>(active.allocator.data)[i] == object) {
+            if (static_cast<ListedObject**>(active.allocator.data)[i] == pSink) {
                 index = i;
             }
         }
@@ -18228,7 +18228,7 @@ void BSTEventSource_PickRefUpdateEvent_UnregisterSink(ObjectLists* lists, Listed
     ListedObjectArray& pending = lists->pendingObjects;
     uint32_t pendingIndex = 0xFFFFFFFF;
     for (int j = 0; static_cast<uint32_t>(j) < pending.base.size && pendingIndex == 0xFFFFFFFF; ++j) {
-        if (static_cast<ListedObject**>(pending.allocator.data)[j] == object) {
+        if (static_cast<ListedObject**>(pending.allocator.data)[j] == pSink) {
             pendingIndex = j;
         }
     }
@@ -18275,9 +18275,9 @@ struct ObjectLists {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 void BSTArray_RemoveFast_PlacementStatusEvent(ListedObjectArray* array, uint32_t index, uint32_t count);
 
-void BSTEventSource_Workshop_PlacementStatusEvent_UnregisterSink(ObjectLists* lists, ListedObject* object)
+void BSTEventSource_Workshop_PlacementStatusEvent_UnregisterSink(ObjectLists* lists, ListedObject* pSink)
 {
-    if (!object) {
+    if (!pSink) {
         return;
     }
     BSSpinLock_Lock(&lists->lock, NULL);
@@ -18286,7 +18286,7 @@ void BSTEventSource_Workshop_PlacementStatusEvent_UnregisterSink(ObjectLists* li
     if (lists->deferring > 0) {
         ListedObjectArray& deferred = lists->deferredObjects;
         for (uint32_t i = 0; i < deferred.base.size && index == 0xFFFFFFFF; ++i) {
-            if (static_cast<ListedObject**>(deferred.allocator.data)[i] == object) {
+            if (static_cast<ListedObject**>(deferred.allocator.data)[i] == pSink) {
                 index = i;
             }
         }
@@ -18296,14 +18296,14 @@ void BSTEventSource_Workshop_PlacementStatusEvent_UnregisterSink(ObjectLists* li
             if (slot != 0xFFFFFFFF) {
                 ListedObject** entry = &static_cast<ListedObject**>(deferred.allocator.data)[slot];
                 if (entry) {
-                    *entry = object;
+                    *entry = pSink;
                 }
             }
         }
     } else {
         ListedObjectArray& active = lists->activeObjects;
         for (uint32_t i = 0; i < active.base.size && index == 0xFFFFFFFF; ++i) {
-            if (static_cast<ListedObject**>(active.allocator.data)[i] == object) {
+            if (static_cast<ListedObject**>(active.allocator.data)[i] == pSink) {
                 index = i;
             }
         }
@@ -18315,7 +18315,7 @@ void BSTEventSource_Workshop_PlacementStatusEvent_UnregisterSink(ObjectLists* li
     ListedObjectArray& pending = lists->pendingObjects;
     uint32_t pendingIndex = 0xFFFFFFFF;
     for (int j = 0; static_cast<uint32_t>(j) < pending.base.size && pendingIndex == 0xFFFFFFFF; ++j) {
-        if (static_cast<ListedObject**>(pending.allocator.data)[j] == object) {
+        if (static_cast<ListedObject**>(pending.allocator.data)[j] == pSink) {
             pendingIndex = j;
         }
     }
@@ -18362,9 +18362,9 @@ struct ObjectLists {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 void BSTArray_RemoveFast_PowerOffEvent(ListedObjectArray* array, uint32_t index, uint32_t count);
 
-void BSTEventSource_Workshop_PowerOffEvent_UnregisterSink(ObjectLists* lists, ListedObject* object)
+void BSTEventSource_Workshop_PowerOffEvent_UnregisterSink(ObjectLists* lists, ListedObject* pSink)
 {
-    if (!object) {
+    if (!pSink) {
         return;
     }
     BSSpinLock_Lock(&lists->lock, NULL);
@@ -18373,7 +18373,7 @@ void BSTEventSource_Workshop_PowerOffEvent_UnregisterSink(ObjectLists* lists, Li
     if (lists->deferring > 0) {
         ListedObjectArray& deferred = lists->deferredObjects;
         for (uint32_t i = 0; i < deferred.base.size && index == 0xFFFFFFFF; ++i) {
-            if (static_cast<ListedObject**>(deferred.allocator.data)[i] == object) {
+            if (static_cast<ListedObject**>(deferred.allocator.data)[i] == pSink) {
                 index = i;
             }
         }
@@ -18383,14 +18383,14 @@ void BSTEventSource_Workshop_PowerOffEvent_UnregisterSink(ObjectLists* lists, Li
             if (slot != 0xFFFFFFFF) {
                 ListedObject** entry = &static_cast<ListedObject**>(deferred.allocator.data)[slot];
                 if (entry) {
-                    *entry = object;
+                    *entry = pSink;
                 }
             }
         }
     } else {
         ListedObjectArray& active = lists->activeObjects;
         for (uint32_t i = 0; i < active.base.size && index == 0xFFFFFFFF; ++i) {
-            if (static_cast<ListedObject**>(active.allocator.data)[i] == object) {
+            if (static_cast<ListedObject**>(active.allocator.data)[i] == pSink) {
                 index = i;
             }
         }
@@ -18402,7 +18402,7 @@ void BSTEventSource_Workshop_PowerOffEvent_UnregisterSink(ObjectLists* lists, Li
     ListedObjectArray& pending = lists->pendingObjects;
     uint32_t pendingIndex = 0xFFFFFFFF;
     for (int j = 0; static_cast<uint32_t>(j) < pending.base.size && pendingIndex == 0xFFFFFFFF; ++j) {
-        if (static_cast<ListedObject**>(pending.allocator.data)[j] == object) {
+        if (static_cast<ListedObject**>(pending.allocator.data)[j] == pSink) {
             pendingIndex = j;
         }
     }
@@ -18449,9 +18449,9 @@ struct ObjectLists {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 void BSTArray_RemoveFast_PowerOnEvent(ListedObjectArray* array, uint32_t index, uint32_t count);
 
-void BSTEventSource_Workshop_PowerOnEvent_UnregisterSink(ObjectLists* lists, ListedObject* object)
+void BSTEventSource_Workshop_PowerOnEvent_UnregisterSink(ObjectLists* lists, ListedObject* pSink)
 {
-    if (!object) {
+    if (!pSink) {
         return;
     }
     BSSpinLock_Lock(&lists->lock, NULL);
@@ -18460,7 +18460,7 @@ void BSTEventSource_Workshop_PowerOnEvent_UnregisterSink(ObjectLists* lists, Lis
     if (lists->deferring > 0) {
         ListedObjectArray& deferred = lists->deferredObjects;
         for (uint32_t i = 0; i < deferred.base.size && index == 0xFFFFFFFF; ++i) {
-            if (static_cast<ListedObject**>(deferred.allocator.data)[i] == object) {
+            if (static_cast<ListedObject**>(deferred.allocator.data)[i] == pSink) {
                 index = i;
             }
         }
@@ -18470,14 +18470,14 @@ void BSTEventSource_Workshop_PowerOnEvent_UnregisterSink(ObjectLists* lists, Lis
             if (slot != 0xFFFFFFFF) {
                 ListedObject** entry = &static_cast<ListedObject**>(deferred.allocator.data)[slot];
                 if (entry) {
-                    *entry = object;
+                    *entry = pSink;
                 }
             }
         }
     } else {
         ListedObjectArray& active = lists->activeObjects;
         for (uint32_t i = 0; i < active.base.size && index == 0xFFFFFFFF; ++i) {
-            if (static_cast<ListedObject**>(active.allocator.data)[i] == object) {
+            if (static_cast<ListedObject**>(active.allocator.data)[i] == pSink) {
                 index = i;
             }
         }
@@ -18489,7 +18489,7 @@ void BSTEventSource_Workshop_PowerOnEvent_UnregisterSink(ObjectLists* lists, Lis
     ListedObjectArray& pending = lists->pendingObjects;
     uint32_t pendingIndex = 0xFFFFFFFF;
     for (int j = 0; static_cast<uint32_t>(j) < pending.base.size && pendingIndex == 0xFFFFFFFF; ++j) {
-        if (static_cast<ListedObject**>(pending.allocator.data)[j] == object) {
+        if (static_cast<ListedObject**>(pending.allocator.data)[j] == pSink) {
             pendingIndex = j;
         }
     }
@@ -18536,9 +18536,9 @@ struct ObjectLists {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 void BSTArray_RemoveFast_WorkshopModeEvent(ListedObjectArray* array, uint32_t index, uint32_t count);
 
-void BSTEventSource_Workshop_WorkshopModeEvent_UnregisterSink(ObjectLists* lists, ListedObject* object)
+void BSTEventSource_Workshop_WorkshopModeEvent_UnregisterSink(ObjectLists* lists, ListedObject* pSink)
 {
-    if (!object) {
+    if (!pSink) {
         return;
     }
     BSSpinLock_Lock(&lists->lock, NULL);
@@ -18547,7 +18547,7 @@ void BSTEventSource_Workshop_WorkshopModeEvent_UnregisterSink(ObjectLists* lists
     if (lists->deferring > 0) {
         ListedObjectArray& deferred = lists->deferredObjects;
         for (uint32_t i = 0; i < deferred.base.size && index == 0xFFFFFFFF; ++i) {
-            if (static_cast<ListedObject**>(deferred.allocator.data)[i] == object) {
+            if (static_cast<ListedObject**>(deferred.allocator.data)[i] == pSink) {
                 index = i;
             }
         }
@@ -18557,14 +18557,14 @@ void BSTEventSource_Workshop_WorkshopModeEvent_UnregisterSink(ObjectLists* lists
             if (slot != 0xFFFFFFFF) {
                 ListedObject** entry = &static_cast<ListedObject**>(deferred.allocator.data)[slot];
                 if (entry) {
-                    *entry = object;
+                    *entry = pSink;
                 }
             }
         }
     } else {
         ListedObjectArray& active = lists->activeObjects;
         for (uint32_t i = 0; i < active.base.size && index == 0xFFFFFFFF; ++i) {
-            if (static_cast<ListedObject**>(active.allocator.data)[i] == object) {
+            if (static_cast<ListedObject**>(active.allocator.data)[i] == pSink) {
                 index = i;
             }
         }
@@ -18576,7 +18576,7 @@ void BSTEventSource_Workshop_WorkshopModeEvent_UnregisterSink(ObjectLists* lists
     ListedObjectArray& pending = lists->pendingObjects;
     uint32_t pendingIndex = 0xFFFFFFFF;
     for (int j = 0; static_cast<uint32_t>(j) < pending.base.size && pendingIndex == 0xFFFFFFFF; ++j) {
-        if (static_cast<ListedObject**>(pending.allocator.data)[j] == object) {
+        if (static_cast<ListedObject**>(pending.allocator.data)[j] == pSink) {
             pendingIndex = j;
         }
     }

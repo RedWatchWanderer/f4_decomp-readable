@@ -233,12 +233,12 @@ float CExpression::Eval(const char* sptr, TESObjectREFR* apFunctionOwner, TESObj
     char* tokenInPostfix;
     char* pscriptData = (char*)sptr;
     EXPRESSION_OPERATORS eOperator = EXP_COUNT;
-    ExpressionOperand reo;
     ExpressionOperand eo;
+    ExpressionOperand reo;
     ExpressionOperand leo;
 
-    reo.Type = 0;
-    reo.eoDouble = 0.0f;
+    eo.Type = 0;
+    eo.eoDouble = 0.0f;
     if (!postfixSize || m_ExpressionError != ERROR_EXPRESSION_NOERROR)
         return 0.0f;
     m_operandStack.top = m_operandStack.EmptyStack;
@@ -262,15 +262,15 @@ float CExpression::Eval(const char* sptr, TESObjectREFR* apFunctionOwner, TESObj
                 m_ExpressionError = ERROR_EXPRESSION_STACKUNDERFLOW;
                 return 0.0f;
             }
-            eo = m_operandStack.Pop();
+            reo = m_operandStack.Pop();
             if (eOperator == EXP_UNARYMINUS)
             {
-                if (!eo.Type)
-                    reo.eoLong = -eo.eoLong;
+                if (!reo.Type)
+                    eo.eoLong = -reo.eoLong;
                 else
-                    reo.eoDouble = -eo.eoDouble;
-                reo.Type = eo.Type;
-                m_operandStack.Push(reo);
+                    eo.eoDouble = -reo.eoDouble;
+                eo.Type = reo.Type;
+                m_operandStack.Push(eo);
             }
             else
             {
@@ -283,324 +283,324 @@ float CExpression::Eval(const char* sptr, TESObjectREFR* apFunctionOwner, TESObj
                 switch (eOperator)
                 {
                 case EXP_AND:
-                    reo.Type = 0;
+                    eo.Type = 0;
                     if (!leo.Type)
                     {
-                        if (!eo.Type)
-                            reo.eoLong = leo.eoLong && eo.eoLong;
+                        if (!reo.Type)
+                            eo.eoLong = leo.eoLong && reo.eoLong;
                         else
-                            reo.eoLong = leo.eoLong && eo.eoDouble;
+                            eo.eoLong = leo.eoLong && reo.eoDouble;
                     }
                     else
                     {
-                        if (!eo.Type)
-                            reo.eoLong = leo.eoDouble && eo.eoLong;
+                        if (!reo.Type)
+                            eo.eoLong = leo.eoDouble && reo.eoLong;
                         else
-                            reo.eoLong = leo.eoDouble && eo.eoDouble;
+                            eo.eoLong = leo.eoDouble && reo.eoDouble;
                     }
                     break;
                 case EXP_OR:
-                    reo.Type = 0;
+                    eo.Type = 0;
                     if (!leo.Type)
                     {
-                        if (!eo.Type)
-                            reo.eoLong = leo.eoLong || eo.eoLong;
+                        if (!reo.Type)
+                            eo.eoLong = leo.eoLong || reo.eoLong;
                         else
-                            reo.eoLong = leo.eoLong || eo.eoDouble;
+                            eo.eoLong = leo.eoLong || reo.eoDouble;
                     }
                     else
                     {
-                        if (!eo.Type)
-                            reo.eoLong = leo.eoDouble || eo.eoLong;
+                        if (!reo.Type)
+                            eo.eoLong = leo.eoDouble || reo.eoLong;
                         else
-                            reo.eoLong = leo.eoDouble || eo.eoDouble;
+                            eo.eoLong = leo.eoDouble || reo.eoDouble;
                     }
                     break;
                 case EXP_GREATER:
-                    reo.Type = 0;
+                    eo.Type = 0;
                     if (!leo.Type)
                     {
-                        if (!eo.Type)
-                            reo.eoLong = leo.eoLong > eo.eoLong;
+                        if (!reo.Type)
+                            eo.eoLong = leo.eoLong > reo.eoLong;
                         else
-                            reo.eoLong = leo.eoLong > eo.eoDouble;
+                            eo.eoLong = leo.eoLong > reo.eoDouble;
                     }
                     else
                     {
-                        if (!eo.Type)
-                            reo.eoLong = leo.eoDouble > eo.eoLong;
+                        if (!reo.Type)
+                            eo.eoLong = leo.eoDouble > reo.eoLong;
                         else
-                            reo.eoLong = leo.eoDouble > eo.eoDouble;
+                            eo.eoLong = leo.eoDouble > reo.eoDouble;
                     }
                     break;
                 case EXP_GREATEREQUAL:
-                    reo.Type = 0;
+                    eo.Type = 0;
                     if (!leo.Type)
                     {
-                        if (!eo.Type)
-                            reo.eoLong = leo.eoLong >= eo.eoLong;
+                        if (!reo.Type)
+                            eo.eoLong = leo.eoLong >= reo.eoLong;
                         else
-                            reo.eoLong = leo.eoLong >= eo.eoDouble;
+                            eo.eoLong = leo.eoLong >= reo.eoDouble;
                     }
                     else
                     {
-                        if (!eo.Type)
-                            reo.eoLong = leo.eoDouble >= eo.eoLong;
+                        if (!reo.Type)
+                            eo.eoLong = leo.eoDouble >= reo.eoLong;
                         else
-                            reo.eoLong = leo.eoDouble >= eo.eoDouble;
+                            eo.eoLong = leo.eoDouble >= reo.eoDouble;
                     }
                     break;
                 case EXP_LESS:
-                    reo.Type = 0;
+                    eo.Type = 0;
                     if (!leo.Type)
                     {
-                        if (!eo.Type)
-                            reo.eoLong = leo.eoLong < eo.eoLong;
+                        if (!reo.Type)
+                            eo.eoLong = leo.eoLong < reo.eoLong;
                         else
-                            reo.eoLong = leo.eoLong < eo.eoDouble;
+                            eo.eoLong = leo.eoLong < reo.eoDouble;
                     }
                     else
                     {
-                        if (!eo.Type)
-                            reo.eoLong = leo.eoDouble < eo.eoLong;
+                        if (!reo.Type)
+                            eo.eoLong = leo.eoDouble < reo.eoLong;
                         else
-                            reo.eoLong = leo.eoDouble < eo.eoDouble;
+                            eo.eoLong = leo.eoDouble < reo.eoDouble;
                     }
                     break;
                 case EXP_LESSEQUAL:
-                    reo.Type = 0;
+                    eo.Type = 0;
                     if (!leo.Type)
                     {
-                        if (!eo.Type)
-                            reo.eoLong = leo.eoLong <= eo.eoLong;
+                        if (!reo.Type)
+                            eo.eoLong = leo.eoLong <= reo.eoLong;
                         else
-                            reo.eoLong = leo.eoLong <= eo.eoDouble;
+                            eo.eoLong = leo.eoLong <= reo.eoDouble;
                     }
                     else
                     {
-                        if (!eo.Type)
-                            reo.eoLong = leo.eoDouble <= eo.eoLong;
+                        if (!reo.Type)
+                            eo.eoLong = leo.eoDouble <= reo.eoLong;
                         else
-                            reo.eoLong = leo.eoDouble <= eo.eoDouble;
+                            eo.eoLong = leo.eoDouble <= reo.eoDouble;
                     }
                     break;
                 case EXP_EQUAL:
-                    reo.Type = 0;
+                    eo.Type = 0;
                     if (!leo.Type)
                     {
-                        if (!eo.Type)
-                            reo.eoLong = leo.eoLong == eo.eoLong;
+                        if (!reo.Type)
+                            eo.eoLong = leo.eoLong == reo.eoLong;
                         else
-                            reo.eoLong = leo.eoLong == eo.eoDouble;
+                            eo.eoLong = leo.eoLong == reo.eoDouble;
                     }
                     else
                     {
-                        if (!eo.Type)
-                            reo.eoLong = leo.eoDouble == eo.eoLong;
+                        if (!reo.Type)
+                            eo.eoLong = leo.eoDouble == reo.eoLong;
                         else
-                            reo.eoLong = leo.eoDouble == eo.eoDouble;
+                            eo.eoLong = leo.eoDouble == reo.eoDouble;
                     }
                     break;
                 case EXP_NOTEQUAL:
-                    reo.Type = 0;
+                    eo.Type = 0;
                     if (!leo.Type)
                     {
-                        if (!eo.Type)
-                            reo.eoLong = leo.eoLong != eo.eoLong;
+                        if (!reo.Type)
+                            eo.eoLong = leo.eoLong != reo.eoLong;
                         else
-                            reo.eoLong = leo.eoLong != eo.eoDouble;
+                            eo.eoLong = leo.eoLong != reo.eoDouble;
                     }
                     else
                     {
-                        if (!eo.Type)
-                            reo.eoLong = leo.eoDouble != eo.eoLong;
+                        if (!reo.Type)
+                            eo.eoLong = leo.eoDouble != reo.eoLong;
                         else
-                            reo.eoLong = leo.eoDouble != eo.eoDouble;
+                            eo.eoLong = leo.eoDouble != reo.eoDouble;
                     }
                     break;
                 case EXP_SUBTRACT:
                     if (!leo.Type)
                     {
-                        if (!eo.Type)
+                        if (!reo.Type)
                         {
-                            reo.Type = 0;
-                            reo.eoLong = leo.eoLong - eo.eoLong;
+                            eo.Type = 0;
+                            eo.eoLong = leo.eoLong - reo.eoLong;
                         }
                         else
                         {
-                            reo.Type = 1;
-                            reo.eoDouble = leo.eoLong - eo.eoDouble;
+                            eo.Type = 1;
+                            eo.eoDouble = leo.eoLong - reo.eoDouble;
                         }
                     }
                     else
                     {
-                        reo.Type = 1;
-                        if (!eo.Type)
-                            reo.eoDouble = leo.eoDouble - eo.eoLong;
+                        eo.Type = 1;
+                        if (!reo.Type)
+                            eo.eoDouble = leo.eoDouble - reo.eoLong;
                         else
-                            reo.eoDouble = leo.eoDouble - eo.eoDouble;
+                            eo.eoDouble = leo.eoDouble - reo.eoDouble;
                     }
                     break;
                 case EXP_ADD:
                     if (!leo.Type)
                     {
-                        if (!eo.Type)
+                        if (!reo.Type)
                         {
-                            reo.Type = 0;
-                            reo.eoLong = leo.eoLong + eo.eoLong;
+                            eo.Type = 0;
+                            eo.eoLong = leo.eoLong + reo.eoLong;
                         }
                         else
                         {
-                            reo.Type = 1;
-                            reo.eoDouble = leo.eoLong + eo.eoDouble;
+                            eo.Type = 1;
+                            eo.eoDouble = leo.eoLong + reo.eoDouble;
                         }
                     }
                     else
                     {
-                        reo.Type = 1;
-                        if (!eo.Type)
-                            reo.eoDouble = leo.eoDouble + eo.eoLong;
+                        eo.Type = 1;
+                        if (!reo.Type)
+                            eo.eoDouble = leo.eoDouble + reo.eoLong;
                         else
-                            reo.eoDouble = leo.eoDouble + eo.eoDouble;
+                            eo.eoDouble = leo.eoDouble + reo.eoDouble;
                     }
                     break;
                 case EXP_MULTIPLY:
                     if (!leo.Type)
                     {
-                        if (!eo.Type)
+                        if (!reo.Type)
                         {
-                            reo.Type = 0;
-                            reo.eoLong = leo.eoLong * eo.eoLong;
+                            eo.Type = 0;
+                            eo.eoLong = leo.eoLong * reo.eoLong;
                         }
                         else
                         {
-                            reo.Type = 1;
-                            reo.eoDouble = leo.eoLong * eo.eoDouble;
+                            eo.Type = 1;
+                            eo.eoDouble = leo.eoLong * reo.eoDouble;
                         }
                     }
                     else
                     {
-                        reo.Type = 1;
-                        if (!eo.Type)
-                            reo.eoDouble = leo.eoDouble * eo.eoLong;
+                        eo.Type = 1;
+                        if (!reo.Type)
+                            eo.eoDouble = leo.eoDouble * reo.eoLong;
                         else
-                            reo.eoDouble = leo.eoDouble * eo.eoDouble;
+                            eo.eoDouble = leo.eoDouble * reo.eoDouble;
                     }
                     break;
                 case EXP_DIVIDE:
                 case EXP_MODULUS:
                     if (!leo.Type)
                     {
-                        if (!eo.Type)
+                        if (!reo.Type)
                         {
-                            if (eo.eoLong == 0)
+                            if (reo.eoLong == 0)
                             {
                                 if (!abEndian)
                                 {
                                     m_ExpressionError = ERROR_EXPRESSION_DIVIDEBYZERO;
                                     return 0.0f;
                                 }
-                                eo.eoDouble = 1.0f;
+                                reo.eoDouble = 1.0f;
                             }
-                            reo.Type = 0;
+                            eo.Type = 0;
                             if (eOperator == EXP_DIVIDE)
-                                reo.eoLong = leo.eoLong / eo.eoLong;
+                                eo.eoLong = leo.eoLong / reo.eoLong;
                             else
-                                reo.eoLong = leo.eoLong % eo.eoLong;
+                                eo.eoLong = leo.eoLong % reo.eoLong;
                         }
                         else
                         {
-                            if (eo.eoDouble == 0.0f)
+                            if (reo.eoDouble == 0.0f)
                             {
                                 if (!abEndian)
                                 {
                                     m_ExpressionError = ERROR_EXPRESSION_DIVIDEBYZERO;
                                     return 0.0f;
                                 }
-                                eo.eoDouble = 1.0f;
+                                reo.eoDouble = 1.0f;
                             }
-                            reo.Type = 1;
+                            eo.Type = 1;
                             if (eOperator == EXP_DIVIDE)
-                                reo.eoDouble = leo.eoLong / eo.eoDouble;
+                                eo.eoDouble = leo.eoLong / reo.eoDouble;
                             else
-                                reo.eoDouble = fmodf((float)leo.eoLong, eo.eoDouble);
+                                eo.eoDouble = fmodf((float)leo.eoLong, reo.eoDouble);
                         }
                     }
                     else
                     {
-                        if (!eo.Type)
+                        if (!reo.Type)
                         {
-                            if (eo.eoLong == 0)
+                            if (reo.eoLong == 0)
                             {
                                 if (!abEndian)
                                 {
                                     m_ExpressionError = ERROR_EXPRESSION_DIVIDEBYZERO;
                                     return 0.0f;
                                 }
-                                eo.eoDouble = 1.0f;
+                                reo.eoDouble = 1.0f;
                             }
-                            reo.Type = 1;
+                            eo.Type = 1;
                             if (eOperator == EXP_DIVIDE)
-                                reo.eoDouble = leo.eoDouble / eo.eoLong;
+                                eo.eoDouble = leo.eoDouble / reo.eoLong;
                             else
-                                reo.eoDouble = fmodf(leo.eoDouble, (float)eo.eoLong);
+                                eo.eoDouble = fmodf(leo.eoDouble, (float)reo.eoLong);
                         }
                         else
                         {
-                            if (eo.eoDouble == 0.0f)
+                            if (reo.eoDouble == 0.0f)
                             {
                                 if (!abEndian)
                                 {
                                     m_ExpressionError = ERROR_EXPRESSION_DIVIDEBYZERO;
                                     return 0.0f;
                                 }
-                                eo.eoDouble = 1.0f;
+                                reo.eoDouble = 1.0f;
                             }
-                            reo.Type = 1;
+                            eo.Type = 1;
                             if (eOperator == EXP_DIVIDE)
-                                reo.eoDouble = leo.eoDouble / eo.eoDouble;
+                                eo.eoDouble = leo.eoDouble / reo.eoDouble;
                             else
-                                reo.eoDouble = fmodf(leo.eoDouble, eo.eoDouble);
+                                eo.eoDouble = fmodf(leo.eoDouble, reo.eoDouble);
                         }
                     }
                     break;
                 default:
-                    reo.Type = 0;
-                    reo.eoLong = 0;
+                    eo.Type = 0;
+                    eo.eoLong = 0;
                     break;
                 }
-                m_operandStack.Push(reo);
+                m_operandStack.Push(eo);
             }
         }
         else
         {
             if (TESScript::IsAnInteger(tokenBuffer))
             {
-                reo.Type = 0;
-                reo.eoLong = atol(tokenBuffer);
+                eo.Type = 0;
+                eo.eoLong = atol(tokenBuffer);
             }
             else if (TESScript::IsAFloat(tokenBuffer))
             {
-                reo.Type = 1;
-                reo.eoDouble = (float)atof(tokenBuffer);
+                eo.Type = 1;
+                eo.eoDouble = (float)atof(tokenBuffer);
             }
             else
             {
-                reo.Type = 1;
+                eo.Type = 1;
                 unsigned int uiOffset = 0;
                 if (abEndian)
                 {
-                    Script::GetValue(reo.eoDouble, pCurrentData, uiOffset, apFunctionOwner, apContainer, script,
+                    Script::GetValue(eo.eoDouble, pCurrentData, uiOffset, apFunctionOwner, apContainer, script,
                                      scriptLocals, abEndian);
                 }
-                else if (!Script::GetValue(reo.eoDouble, tokenBuffer, uiOffset, apFunctionOwner, apContainer,
+                else if (!Script::GetValue(eo.eoDouble, tokenBuffer, uiOffset, apFunctionOwner, apContainer,
                                            script, scriptLocals, false))
                 {
                     m_ExpressionError = ERROR_EXPRESSION_SYNTAX;
                     return 0.0f;
                 }
             }
-            m_operandStack.Push(reo);
+            m_operandStack.Push(eo);
         }
         if (!uiTokenOffset)
             break;
@@ -610,12 +610,12 @@ float CExpression::Eval(const char* sptr, TESObjectREFR* apFunctionOwner, TESObj
 
     if (!m_operandStack.IsEmpty())
     {
-        reo = m_operandStack.Pop();
+        eo = m_operandStack.Pop();
         if (m_operandStack.IsEmpty())
         {
-            if (!reo.Type)
-                return (float)reo.eoLong;
-            return reo.eoDouble;
+            if (!eo.Type)
+                return (float)eo.eoLong;
+            return eo.eoDouble;
         }
     }
     m_ExpressionError = ERROR_EXPRESSION_SYNTAX;

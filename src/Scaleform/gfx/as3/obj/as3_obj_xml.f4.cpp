@@ -906,13 +906,13 @@ struct TraitsPointer
 };
 
 // Builds the class traits, attaches its instance traits and creates the class object.
-TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_UninitializedError_MakeClassTraits(VM* machine)
+TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_UninitializedError_MakeClassTraits(VM* vm)
 {
-    MemoryHeap* heap = machine->MHeap;
+    MemoryHeap* heap = vm->MHeap;
 
-    TraitsPointer classTraits(new (heap) ClassTraits(machine));
+    TraitsPointer classTraits(new (heap) ClassTraits(vm));
 
-    InstanceTraits* instanceTraits = new (heap) InstanceTraits(machine);
+    InstanceTraits* instanceTraits = new (heap) InstanceTraits(vm);
     Scaleform_GFx_AS3_ClassTraits_Traits_SetInstanceTraits(classTraits.pointer, instanceTraits);
 
     new (heap) LocalClass(classTraits.pointer);
@@ -1024,13 +1024,13 @@ struct TraitsPointer
 };
 
 // Builds the class traits, attaches its instance traits and creates the class object.
-TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_Error_MakeClassTraits(VM* machine)
+TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_Error_MakeClassTraits(VM* vm)
 {
-    MemoryHeap* heap = machine->heap;
+    MemoryHeap* heap = vm->heap;
 
-    TraitsPointer classTraits(new (heap) LocalClassTraits(machine));
+    TraitsPointer classTraits(new (heap) LocalClassTraits(vm));
 
-    LocalInstanceTraits* instanceTraits = new (heap) LocalInstanceTraits(machine);
+    LocalInstanceTraits* instanceTraits = new (heap) LocalInstanceTraits(vm);
     Scaleform_GFx_AS3_ClassTraits_Traits_SetInstanceTraits(reinterpret_cast<ClassTraits*>(classTraits.pointer), reinterpret_cast<InstanceTraits*>(instanceTraits));
 
     new (heap) ClassCopy(classTraits.pointer);
@@ -2180,13 +2180,13 @@ struct TraitsPointer
 };
 
 // Builds the class traits, attaches its instance traits and creates the class object.
-TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_ArgumentError_MakeClassTraits(VM* machine)
+TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_ArgumentError_MakeClassTraits(VM* vm)
 {
-    MemoryHeap* heap = machine->heap;
+    MemoryHeap* heap = vm->heap;
 
-    TraitsPointer classTraits(new (heap) LocalClassTraits(machine));
+    TraitsPointer classTraits(new (heap) LocalClassTraits(vm));
 
-    LocalInstanceTraits* instanceTraits = new (heap) LocalInstanceTraits(machine);
+    LocalInstanceTraits* instanceTraits = new (heap) LocalInstanceTraits(vm);
     Scaleform_GFx_AS3_ClassTraits_Traits_SetInstanceTraits(reinterpret_cast<ClassTraits*>(classTraits.pointer), reinterpret_cast<InstanceTraits*>(instanceTraits));
 
     new (heap) ClassCopy(classTraits.pointer);
@@ -5451,12 +5451,12 @@ struct BoolResult
 extern void (Object::* const Scaleform_GFx_AS3_ThunkFunc0_Method_RegExp_1)(bool&);
 
 // Calls the bound boolean getter on the script object and returns its result as a script value.
-void Scaleform_GFx_AS3_ThunkFunc0_Func_RegExp_1(const ThunkInfo&, Machine& machine, const Value& object,
+void Scaleform_GFx_AS3_ThunkFunc0_Func_RegExp_1(const ThunkInfo&, Machine& vm, const Value& obj,
                    Value& result, unsigned int, const Value*)
 {
-    Object* target = (Object*)object.GetObject();
-    BoolResult unboxed(machine, result);
-    (target->*Scaleform_GFx_AS3_ThunkFunc0_Method_RegExp_1)(unboxed.value);
+    Object* target = (Object*)obj.GetObject();
+    BoolResult args(vm, result);
+    (target->*Scaleform_GFx_AS3_ThunkFunc0_Method_RegExp_1)(args.value);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_RegExp_1
 
@@ -5990,12 +5990,12 @@ struct BoolResult
 extern void (Object::* const Scaleform_GFx_AS3_ThunkFunc0_Method_RegExp_2)(bool&);
 
 // Calls the bound boolean getter on the script object and returns its result as a script value.
-void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_RegExp_2(const ThunkInfo&, Machine& machine, const Value& object,
+void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_RegExp_2(const ThunkInfo&, Machine& vm, const Value& obj,
                    Value& result, unsigned int, const Value*)
 {
-    Object* target = (Object*)object.GetObject();
-    BoolResult unboxed(machine, result);
-    (target->*Scaleform_GFx_AS3_ThunkFunc0_Method_RegExp_2)(unboxed.value);
+    Object* target = (Object*)obj.GetObject();
+    BoolResult args(vm, result);
+    (target->*Scaleform_GFx_AS3_ThunkFunc0_Method_RegExp_2)(args.value);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_RegExp_2
 
@@ -6436,12 +6436,12 @@ struct BoolResult
 extern void (Object::* const Scaleform_GFx_AS3_ThunkFunc0_Method_RegExp_3)(bool&);
 
 // Calls the bound boolean getter on the script object and returns its result as a script value.
-void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_RegExp_3(const ThunkInfo&, Machine& machine, const Value& object,
+void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_RegExp_3(const ThunkInfo&, Machine& vm, const Value& obj,
                    Value& result, unsigned int, const Value*)
 {
-    Object* target = (Object*)object.GetObject();
-    BoolResult unboxed(machine, result);
-    (target->*Scaleform_GFx_AS3_ThunkFunc0_Method_RegExp_3)(unboxed.value);
+    Object* target = (Object*)obj.GetObject();
+    BoolResult args(vm, result);
+    (target->*Scaleform_GFx_AS3_ThunkFunc0_Method_RegExp_3)(args.value);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_RegExp_3
 
@@ -7139,8 +7139,8 @@ struct ThunkFunc1 {
 template <class T, int N, class R, class A1>
 void ThunkFunc1<T, N, R, A1>::Func(const ThunkInfo&, VM& vm, const Value& obj, Value& result, unsigned int argc, const Value* argv) {
     T* pThis = static_cast<T*>(obj.value.VObj);
-    DefArgs1 def(Value::GetUndefined());
-    UnboxArgV1<R, A1> args(vm, result, argc, argv, def);
+    DefArgs1 def_ags(Value::GetUndefined());
+    UnboxArgV1<R, A1> args(vm, result, argc, argv, def_ags);
     if (!vm.IsException()) {
         (pThis->*Scaleform_GFx_AS3_ThunkFunc1_Method_Date_0)(args.res, args.a1);
     }
@@ -7236,12 +7236,12 @@ struct BoolResult
 extern void (Object::* const Scaleform_GFx_AS3_ThunkFunc0_Method_RegExp_6)(bool&);
 
 // Calls the bound boolean getter on the script object and returns its result as a script value.
-void Scaleform_GFx_AS3_ThunkFunc0_Func_RegExp_6(const ThunkInfo&, Machine& machine, const Value& object,
+void Scaleform_GFx_AS3_ThunkFunc0_Func_RegExp_6(const ThunkInfo&, Machine& vm, const Value& obj,
                    Value& result, unsigned int, const Value*)
 {
-    Object* target = (Object*)object.GetObject();
-    BoolResult unboxed(machine, result);
-    (target->*Scaleform_GFx_AS3_ThunkFunc0_Method_RegExp_6)(unboxed.value);
+    Object* target = (Object*)obj.GetObject();
+    BoolResult args(vm, result);
+    (target->*Scaleform_GFx_AS3_ThunkFunc0_Method_RegExp_6)(args.value);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_RegExp_6
 
@@ -7349,13 +7349,13 @@ struct TraitsPointer
 };
 
 // Builds the class traits, attaches its instance traits and creates the class object.
-TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_DefinitionError_MakeClassTraits(VM* machine)
+TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_DefinitionError_MakeClassTraits(VM* vm)
 {
-    MemoryHeap* heap = machine->heap;
+    MemoryHeap* heap = vm->heap;
 
-    TraitsPointer classTraits(new (heap) LocalClassTraits(machine));
+    TraitsPointer classTraits(new (heap) LocalClassTraits(vm));
 
-    LocalInstanceTraits* instanceTraits = new (heap) LocalInstanceTraits(machine);
+    LocalInstanceTraits* instanceTraits = new (heap) LocalInstanceTraits(vm);
     Scaleform_GFx_AS3_ClassTraits_Traits_SetInstanceTraits(reinterpret_cast<ClassTraits*>(classTraits.pointer), reinterpret_cast<InstanceTraits*>(instanceTraits));
 
     new (heap) ClassCopy(classTraits.pointer);
@@ -7445,12 +7445,12 @@ struct BoolResult
 extern void (Object::* const Scaleform_GFx_AS3_ThunkFunc0_Method_RegExp_7)(bool&);
 
 // Calls the bound boolean getter on the script object and returns its result as a script value.
-void Scaleform_GFx_AS3_ThunkFunc0_Func_RegExp_7(const ThunkInfo&, Machine& machine, const Value& object,
+void Scaleform_GFx_AS3_ThunkFunc0_Func_RegExp_7(const ThunkInfo&, Machine& vm, const Value& obj,
                    Value& result, unsigned int, const Value*)
 {
-    Object* target = (Object*)object.GetObject();
-    BoolResult unboxed(machine, result);
-    (target->*Scaleform_GFx_AS3_ThunkFunc0_Method_RegExp_7)(unboxed.value);
+    Object* target = (Object*)obj.GetObject();
+    BoolResult args(vm, result);
+    (target->*Scaleform_GFx_AS3_ThunkFunc0_Method_RegExp_7)(args.value);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_RegExp_7
 
@@ -8274,13 +8274,13 @@ struct TraitsPointer
 };
 
 // Builds the class traits, attaches its instance traits and creates the class object.
-TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_EvalError_MakeClassTraits(VM* machine)
+TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_EvalError_MakeClassTraits(VM* vm)
 {
-    MemoryHeap* heap = machine->heap;
+    MemoryHeap* heap = vm->heap;
 
-    TraitsPointer classTraits(new (heap) LocalClassTraits(machine));
+    TraitsPointer classTraits(new (heap) LocalClassTraits(vm));
 
-    LocalInstanceTraits* instanceTraits = new (heap) LocalInstanceTraits(machine);
+    LocalInstanceTraits* instanceTraits = new (heap) LocalInstanceTraits(vm);
     Scaleform_GFx_AS3_ClassTraits_Traits_SetInstanceTraits(reinterpret_cast<ClassTraits*>(classTraits.pointer), reinterpret_cast<InstanceTraits*>(instanceTraits));
 
     new (heap) ClassCopy(classTraits.pointer);
@@ -8558,7 +8558,7 @@ public:
 
 extern "C" Scaleform::GFx::AS3::Class* Scaleform_GFx_AS3_VM_GetClassNumber(Scaleform::GFx::AS3::VM* vm);
 
-void Number_valueOf(void* thunk, Scaleform::GFx::AS3::VM& vm, Scaleform::GFx::AS3::Value& _this, Scaleform::GFx::AS3::Value& result) {
+void Number_valueOf(void* ti, Scaleform::GFx::AS3::VM& vm, Scaleform::GFx::AS3::Value& _this, Scaleform::GFx::AS3::Value& result) {
     if (_this.IsObject()) {
         void* obj = _this.VObj1;
         if (obj == &Scaleform_GFx_AS3_VM_GetClassNumber(&vm)->GetPrototype()) {
@@ -10943,13 +10943,13 @@ struct TraitsPointer
 };
 
 // Builds the class traits, attaches its instance traits and creates the class object.
-TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_RangeError_MakeClassTraits(VM* machine)
+TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_RangeError_MakeClassTraits(VM* vm)
 {
-    MemoryHeap* heap = machine->heap;
+    MemoryHeap* heap = vm->heap;
 
-    TraitsPointer classTraits(new (heap) LocalClassTraits(machine));
+    TraitsPointer classTraits(new (heap) LocalClassTraits(vm));
 
-    LocalInstanceTraits* instanceTraits = new (heap) LocalInstanceTraits(machine);
+    LocalInstanceTraits* instanceTraits = new (heap) LocalInstanceTraits(vm);
     Scaleform_GFx_AS3_ClassTraits_Traits_SetInstanceTraits(reinterpret_cast<ClassTraits*>(classTraits.pointer), reinterpret_cast<InstanceTraits*>(instanceTraits));
 
     new (heap) ClassCopy(classTraits.pointer);
@@ -11061,13 +11061,13 @@ struct TraitsPointer
 };
 
 // Builds the class traits, attaches its instance traits and creates the class object.
-TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_ReferenceError_MakeClassTraits(VM* machine)
+TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_ReferenceError_MakeClassTraits(VM* vm)
 {
-    MemoryHeap* heap = machine->heap;
+    MemoryHeap* heap = vm->heap;
 
-    TraitsPointer classTraits(new (heap) LocalClassTraits(machine));
+    TraitsPointer classTraits(new (heap) LocalClassTraits(vm));
 
-    LocalInstanceTraits* instanceTraits = new (heap) LocalInstanceTraits(machine);
+    LocalInstanceTraits* instanceTraits = new (heap) LocalInstanceTraits(vm);
     Scaleform_GFx_AS3_ClassTraits_Traits_SetInstanceTraits(reinterpret_cast<ClassTraits*>(classTraits.pointer), reinterpret_cast<InstanceTraits*>(instanceTraits));
 
     new (heap) ClassCopy(classTraits.pointer);
@@ -11331,13 +11331,13 @@ struct TraitsPointer
 };
 
 // Builds the class traits, attaches its instance traits and creates the class object.
-TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_Object_MakeClassTraits(VM* machine)
+TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_Object_MakeClassTraits(VM* vm)
 {
-    MemoryHeap* heap = machine->heap;
+    MemoryHeap* heap = vm->heap;
 
-    TraitsPointer classTraits(new (heap) LocalClassTraits(machine));
+    TraitsPointer classTraits(new (heap) LocalClassTraits(vm));
 
-    LocalInstanceTraits* instanceTraits = new (heap) LocalInstanceTraits(machine);
+    LocalInstanceTraits* instanceTraits = new (heap) LocalInstanceTraits(vm);
     Scaleform_GFx_AS3_ClassTraits_Traits_SetInstanceTraits(reinterpret_cast<ClassTraits*>(classTraits.pointer), reinterpret_cast<InstanceTraits*>(instanceTraits));
 
     new (heap) ClassCopy(classTraits.pointer);
@@ -11593,13 +11593,13 @@ struct TraitsPointer
 };
 
 // Builds the class traits, attaches its instance traits and creates the class object.
-TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_SecurityError_MakeClassTraits(VM* machine)
+TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_SecurityError_MakeClassTraits(VM* vm)
 {
-    MemoryHeap* heap = machine->heap;
+    MemoryHeap* heap = vm->heap;
 
-    TraitsPointer classTraits(new (heap) LocalClassTraits(machine));
+    TraitsPointer classTraits(new (heap) LocalClassTraits(vm));
 
-    LocalInstanceTraits* instanceTraits = new (heap) LocalInstanceTraits(machine);
+    LocalInstanceTraits* instanceTraits = new (heap) LocalInstanceTraits(vm);
     Scaleform_GFx_AS3_ClassTraits_Traits_SetInstanceTraits(reinterpret_cast<ClassTraits*>(classTraits.pointer), reinterpret_cast<InstanceTraits*>(instanceTraits));
 
     new (heap) ClassCopy(classTraits.pointer);
@@ -12299,13 +12299,13 @@ struct TraitsPointer
 };
 
 // Builds the class traits, attaches its instance traits and creates the class object.
-TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_SyntaxError_MakeClassTraits(VM* machine)
+TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_SyntaxError_MakeClassTraits(VM* vm)
 {
-    MemoryHeap* heap = machine->heap;
+    MemoryHeap* heap = vm->heap;
 
-    TraitsPointer classTraits(new (heap) LocalClassTraits(machine));
+    TraitsPointer classTraits(new (heap) LocalClassTraits(vm));
 
-    LocalInstanceTraits* instanceTraits = new (heap) LocalInstanceTraits(machine);
+    LocalInstanceTraits* instanceTraits = new (heap) LocalInstanceTraits(vm);
     Scaleform_GFx_AS3_ClassTraits_Traits_SetInstanceTraits(reinterpret_cast<ClassTraits*>(classTraits.pointer), reinterpret_cast<InstanceTraits*>(instanceTraits));
 
     new (heap) ClassCopy(classTraits.pointer);
@@ -13012,13 +13012,13 @@ struct TraitsPointer
 };
 
 // Builds the class traits, attaches its instance traits and creates the class object.
-TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_RegExp_MakeClassTraits(VM* machine)
+TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_RegExp_MakeClassTraits(VM* vm)
 {
-    MemoryHeap* heap = machine->heap;
+    MemoryHeap* heap = vm->heap;
 
-    TraitsPointer classTraits(new (heap) LocalClassTraits(machine));
+    TraitsPointer classTraits(new (heap) LocalClassTraits(vm));
 
-    LocalInstanceTraits* instanceTraits = new (heap) LocalInstanceTraits(machine);
+    LocalInstanceTraits* instanceTraits = new (heap) LocalInstanceTraits(vm);
     Scaleform_GFx_AS3_ClassTraits_Traits_SetInstanceTraits(reinterpret_cast<ClassTraits*>(classTraits.pointer), reinterpret_cast<InstanceTraits*>(instanceTraits));
 
     new (heap) ClassCopy(classTraits.pointer);
@@ -13330,19 +13330,19 @@ extern Value Scaleform_GFx_AS3_Value_ctor_Object(Object *);
 inline bool IsNullOrUndefined(const Value &v) {
   return v.kind() == 0 || v.IsNull();
 }
-void Scaleform_GFx_AS3_Instances_FunctionBase_call(const ThunkInfo &, VM &vm, const Value &function,
+void Scaleform_GFx_AS3_Instances_FunctionBase_call(const ThunkInfo &, VM &vm, const Value &_this,
                    Value &result, unsigned argc, const Value *argv) {
-  Value ret(Value::GetUndefined());
+  Value r(Value::GetUndefined());
   if (argc < 1)
-    vm.ExecuteUnsafe(function, Scaleform_GFx_AS3_Value_ctor_Object(vm.GetGlobalObject()), ret, argc,
+    vm.ExecuteUnsafe(_this, Scaleform_GFx_AS3_Value_ctor_Object(vm.GetGlobalObject()), r, argc,
                      argv);
   else
-    vm.ExecuteUnsafe(function,
+    vm.ExecuteUnsafe(_this,
                      IsNullOrUndefined(argv[0])
                          ? Scaleform_GFx_AS3_Value_ctor_Object(vm.GetGlobalObject())
                          : argv[0],
-                     ret, argc - 1, argv + 1);
-  result.Swap(ret);
+                     r, argc - 1, argv + 1);
+  result.Swap(r);
 }
 } // namespace AS3
 } // namespace GFx
@@ -13631,13 +13631,13 @@ struct TraitsPointer
 };
 
 // Builds the class traits, attaches its instance traits and creates the class object.
-TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_TypeError_MakeClassTraits(VM* machine)
+TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_TypeError_MakeClassTraits(VM* vm)
 {
-    MemoryHeap* heap = machine->heap;
+    MemoryHeap* heap = vm->heap;
 
-    TraitsPointer classTraits(new (heap) LocalClassTraits(machine));
+    TraitsPointer classTraits(new (heap) LocalClassTraits(vm));
 
-    LocalInstanceTraits* instanceTraits = new (heap) LocalInstanceTraits(machine);
+    LocalInstanceTraits* instanceTraits = new (heap) LocalInstanceTraits(vm);
     Scaleform_GFx_AS3_ClassTraits_Traits_SetInstanceTraits(reinterpret_cast<ClassTraits*>(classTraits.pointer), reinterpret_cast<InstanceTraits*>(instanceTraits));
 
     new (heap) ClassCopy(classTraits.pointer);
@@ -13919,13 +13919,13 @@ struct TraitsPointer
 };
 
 // Builds the class traits, attaches its instance traits and creates the class object.
-TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_Domain_MakeClassTraits(VM* machine)
+TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_Domain_MakeClassTraits(VM* vm)
 {
-    MemoryHeap* heap = machine->heap;
+    MemoryHeap* heap = vm->heap;
 
-    TraitsPointer classTraits(new (heap) LocalClassTraits(machine));
+    TraitsPointer classTraits(new (heap) LocalClassTraits(vm));
 
-    LocalInstanceTraits* instanceTraits = new (heap) LocalInstanceTraits(machine);
+    LocalInstanceTraits* instanceTraits = new (heap) LocalInstanceTraits(vm);
     Scaleform_GFx_AS3_ClassTraits_Traits_SetInstanceTraits(reinterpret_cast<ClassTraits*>(classTraits.pointer), reinterpret_cast<InstanceTraits*>(instanceTraits));
 
     new (heap) ClassCopy(classTraits.pointer);
@@ -14024,7 +14024,7 @@ public:
 
 extern "C" Scaleform::GFx::AS3::Class* Scaleform_GFx_AS3_VM_GetClassBoolean(Scaleform::GFx::AS3::VM* vm);
 
-void Boolean_toString(void* thunk, Scaleform::GFx::AS3::VM& vm, Scaleform::GFx::AS3::Value& _this, Scaleform::GFx::AS3::Value& result) {
+void Boolean_toString(void* ti, Scaleform::GFx::AS3::VM& vm, Scaleform::GFx::AS3::Value& _this, Scaleform::GFx::AS3::Value& result) {
     if (_this.IsObject()) {
         void* obj = _this.VObj1;
         if (obj == &Scaleform_GFx_AS3_VM_GetClassBoolean(&vm)->GetPrototype()) {
@@ -14144,13 +14144,13 @@ struct TraitsPointer
 };
 
 // Builds the class traits, attaches its instance traits and creates the class object.
-TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_URIError_MakeClassTraits(VM* machine)
+TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_URIError_MakeClassTraits(VM* vm)
 {
-    MemoryHeap* heap = machine->heap;
+    MemoryHeap* heap = vm->heap;
 
-    TraitsPointer classTraits(new (heap) LocalClassTraits(machine));
+    TraitsPointer classTraits(new (heap) LocalClassTraits(vm));
 
-    LocalInstanceTraits* instanceTraits = new (heap) LocalInstanceTraits(machine);
+    LocalInstanceTraits* instanceTraits = new (heap) LocalInstanceTraits(vm);
     Scaleform_GFx_AS3_ClassTraits_Traits_SetInstanceTraits(reinterpret_cast<ClassTraits*>(classTraits.pointer), reinterpret_cast<InstanceTraits*>(instanceTraits));
 
     new (heap) ClassCopy(classTraits.pointer);
@@ -14604,13 +14604,13 @@ struct TraitsPointer
 };
 
 // Builds the class traits, attaches its instance traits and creates the class object.
-TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_VerifyError_MakeClassTraits(VM* machine)
+TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_VerifyError_MakeClassTraits(VM* vm)
 {
-    MemoryHeap* heap = machine->heap;
+    MemoryHeap* heap = vm->heap;
 
-    TraitsPointer classTraits(new (heap) LocalClassTraits(machine));
+    TraitsPointer classTraits(new (heap) LocalClassTraits(vm));
 
-    LocalInstanceTraits* instanceTraits = new (heap) LocalInstanceTraits(machine);
+    LocalInstanceTraits* instanceTraits = new (heap) LocalInstanceTraits(vm);
     Scaleform_GFx_AS3_ClassTraits_Traits_SetInstanceTraits(reinterpret_cast<ClassTraits*>(classTraits.pointer), reinterpret_cast<InstanceTraits*>(instanceTraits));
 
     new (heap) ClassCopy(classTraits.pointer);
@@ -15386,11 +15386,11 @@ inline Value::~Value()
 }
 
 // Coerces a value to the wanted object type and stores the resulting object pointer.
-Coerce* Scaleform_GFx_AS3_Impl_Coerce_ctor_fl_utils(Coerce* self, Machine* machine, Target** to, const Value* from)
+Coerce* Scaleform_GFx_AS3_Impl_Coerce_ctor_fl_utils(Coerce* self, Machine* vm, Target** to, const Value* from)
 {
-    Value result;
-    Scaleform_GFx_AS3_Impl_CoerceInternal(machine, &Scaleform_GFx_AS3_fl_utils_ByteArrayTI, &result, from);
-    *to = result.object;
+    Value r;
+    Scaleform_GFx_AS3_Impl_CoerceInternal(vm, &Scaleform_GFx_AS3_fl_utils_ByteArrayTI, &r, from);
+    *to = r.object;
     return self;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Impl_Coerce_ctor_fl_utils
@@ -15558,11 +15558,11 @@ inline Value::~Value()
 }
 
 // Coerces a value to the wanted object type and stores the resulting object pointer.
-Coerce* Scaleform_GFx_AS3_Impl_Coerce_ctor_fl_net(Coerce* self, LocalMachine* machine, Target** to, const Value* from)
+Coerce* Scaleform_GFx_AS3_Impl_Coerce_ctor_fl_net(Coerce* self, LocalMachine* vm, Target** to, const Value* from)
 {
-    Value result;
-    Scaleform_GFx_AS3_Impl_CoerceInternal(reinterpret_cast<Machine*>(machine), &Scaleform_GFx_AS3_fl_net_URLRequestTI, &result, from);
-    *to = result.object;
+    Value r;
+    Scaleform_GFx_AS3_Impl_CoerceInternal(reinterpret_cast<Machine*>(vm), &Scaleform_GFx_AS3_fl_net_URLRequestTI, &r, from);
+    *to = r.object;
     return self;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Impl_Coerce_ctor_URLRequest
@@ -25158,13 +25158,13 @@ namespace Scaleform
                 if (arg.IsNullOrUndefined())
                     return vm.ThrowUninitializedError(VM::Error(VM::eInvalidArgumentError, vm));
 
-                Multiname mn(vm, arg);
-                mn.Kind |= Abc::MN_Attr;
+                Multiname prop_name(vm, arg);
+                prop_name.Kind |= Abc::MN_Attr;
                 if (vm.IsException())
                     return;
 
-                result = MakeXMLListInstance(mn);
-                GetAttributes(mn, result.pObject);
+                result = MakeXMLListInstance(prop_name);
+                GetAttributes(prop_name, result.pObject);
             }
         }
     }
@@ -26282,11 +26282,11 @@ public:
 };
 
 // src: PC_PDB_2019 0x142171f20
-void String::AS3charCodeAt(const ThunkInfo&, VM& vm, const Value& self,
+void String::AS3charCodeAt(const ThunkInfo&, VM& vm, const Value& _this,
                            Value& result, unsigned argc, const Value* argv)
 {
-    ASString text(vm.GetStringManager().GetManager().GetEmptyStringNode());
-    if (!self.Convert2String(text))
+    ASString thisStr(vm.GetStringManager().GetManager().GetEmptyStringNode());
+    if (!_this.Convert2String(thisStr))
         return;
 
     double number = 0;
@@ -26294,8 +26294,8 @@ void String::AS3charCodeAt(const ThunkInfo&, VM& vm, const Value& self,
         return;
 
     const int index = static_cast<int>(number);
-    if (index >= 0 && static_cast<unsigned>(index) < text.GetLength())
-        result.SetNumber(text.GetCharAt(index));
+    if (index >= 0 && static_cast<unsigned>(index) < thisStr.GetLength())
+        result.SetNumber(thisStr.GetCharAt(index));
     else
         result.Assign(NumberUtil::POSITIVE_INFINITY());
 }
@@ -27222,9 +27222,9 @@ namespace Scaleform
                     };
 
                     // src: PC_PDB_2019 0x1421721d0
-                    void XMLList::AS3child(SPtr<XMLList>& result, const Value& name)
+                    void XMLList::AS3child(SPtr<XMLList>& result, const Value& propertyName)
                     {
-                        if (name.IsNullOrUndefined())
+                        if (propertyName.IsNullOrUndefined())
                         {
                             VM& vm = GetVM();
                             return vm.ThrowUninitializedError(VM::Error(VM::eInvalidArgumentError, vm));
@@ -27233,10 +27233,10 @@ namespace Scaleform
                         Pickable<XMLList> list = MakeListX(GetInstanceTraits());
                         result = list;
 
-                        Multiname prop_name(GetVM().GetPublicNamespace(), name);
+                        Multiname mn(GetVM().GetPublicNamespace(), propertyName);
                         const UPInt size = List.GetSize();
                         for (UPInt i = 0; i < size; ++i)
-                            List[i]->GetElements(list.GetPtr(), prop_name);
+                            List[i]->GetElements(list.GetPtr(), mn);
                     }
                 }
             }
@@ -28318,16 +28318,16 @@ namespace GFx {
             void String::AS3concat(const ThunkInfo& ti, VM& vm, const Value& _this, Value& result, unsigned int argc, const Value* argv)
             {
                 StringManager& sm = vm.GetStringManager();
-                ASString str(sm.GetStringManager()->GetEmptyStringNode());
-                if (!_this.Convert2String(str))
+                ASString thisStr(sm.GetStringManager()->GetEmptyStringNode());
+                if (!_this.Convert2String(thisStr))
                     return;
-                ASString arg(sm.GetStringManager()->GetEmptyStringNode());
+                ASString value(sm.GetStringManager()->GetEmptyStringNode());
                 for (unsigned int i = 0; i < argc; ++i) {
-                    if (!argv[i].Convert2String(arg))
+                    if (!argv[i].Convert2String(value))
                         return;
-                    str.Append(arg);
+                    thisStr.Append(value);
                 }
-                result.Assign(str);
+                result.Assign(thisStr);
             }
 
         }  // namespace fl
@@ -47091,24 +47091,24 @@ public:
 void String::AS3substring(const ThunkInfo &ti, VM &vm, const Value &_this, Value &result,
                           unsigned argc, const Value *argv) {
     StringManager &strings = vm.StringManagerRef;
-    ASString str(strings.empty());
-    if (!_this.Convert2String(str).Result) return;
-    unsigned length = str.GetLength();
-    double start = 0.0, end = 2147483647.0;
-    if (argc >= 1 && !argv[0].Convert2Number(start).Result) return;
-    if (argc >= 2 && !argv[1].Convert2Number(end).Result) return;
-    Value startValue(start);
-    if (startValue.IsNaN()) start = Scaleform_GFx_NumberUtil_NEGATIVE_INFINITY();
-    Value endValue(end);
-    if (endValue.IsNaN()) end = Scaleform_GFx_NumberUtil_NEGATIVE_INFINITY();
-    if (end == start) {
+    ASString thisStr(strings.empty());
+    if (!_this.Convert2String(thisStr).Result) return;
+    unsigned length = thisStr.GetLength();
+    double startNumber = 0.0, endNumber = 2147483647.0;
+    if (argc >= 1 && !argv[0].Convert2Number(startNumber).Result) return;
+    if (argc >= 2 && !argv[1].Convert2Number(endNumber).Result) return;
+    Value vb(startNumber);
+    if (vb.IsNaN()) startNumber = Scaleform_GFx_NumberUtil_NEGATIVE_INFINITY();
+    Value ve(endNumber);
+    if (ve.IsNaN()) endNumber = Scaleform_GFx_NumberUtil_NEGATIVE_INFINITY();
+    if (endNumber == startNumber) {
         result.Assign(ASString(strings.empty()));
     } else {
-        int first = start > length ? static_cast<int>(length) : static_cast<int>(start);
-        int last = end > length ? static_cast<int>(length) : static_cast<int>(end);
+        int first = startNumber > length ? static_cast<int>(length) : static_cast<int>(startNumber);
+        int last = endNumber > length ? static_cast<int>(length) : static_cast<int>(endNumber);
         if (last < first) { int tmp = first; first = last; last = tmp; }
         if (first < 0) first = 0;
-        result.Assign(StringSubstring(strings, str, first, last - first));
+        result.Assign(StringSubstring(strings, thisStr, first, last - first));
     }
 }
 }}}}}
@@ -51721,10 +51721,10 @@ struct StringTraits {
 
 bool StringTraits::CoerceValue(const Value& value, Value& result) const {
     if (!value.IsNullOrUndefined()) {
-        ASString s(&pVM->pSub->pStringManager->EmptyStringNode);
-        if (!value.Convert2String(s))
+        ASString r(&pVM->pSub->pStringManager->EmptyStringNode);
+        if (!value.Convert2String(r))
             return false;
-        result.Assign(s);
+        result.Assign(r);
     } else {
         result.Assign(0);
     }
@@ -55540,7 +55540,7 @@ class XML {
 };
 
 // src: shared symbol map, 0x1421838b0
-void XML::Construct(Value &result, unsigned argc, const Value *argv, bool extCall) {
+void XML::Construct(Value &_this, unsigned argc, const Value *argv, bool extCall) {
     VM &vm = *pTraits->pVM;
     InstanceTraits::fl::XML *itraits = pTraits->ITraits;
     if (argc) {
@@ -55560,7 +55560,7 @@ void XML::Construct(Value &result, unsigned argc, const Value *argv, bool extCal
             case 4: {
                 ASString str(vm.EmptyNode());
                 argv->Convert2String(str);
-                result.Pick(MakeText(itraits, str));
+                _this.Pick(MakeText(itraits, str));
                 break;
             }
             case 5: {
@@ -55569,20 +55569,20 @@ void XML::Construct(Value &result, unsigned argc, const Value *argv, bool extCal
                 if (*ASUtils::SkipWhiteSpace(text.pStr, text.Size) != '<') {
                     if (IgnoreWhitespace)
                         str = ASString(str.TruncateWhitespaceNode());
-                    result.Pick(MakeText(pTraits->ITraits, str));
+                    _this.Pick(MakeText(pTraits->ITraits, str));
                 } else {
                     XMLParser parser(*itraits);
                     StringDataPtr data = {str.pNode->pData, str.pNode->Size};
                     size_t pos = 0;
                     if (parser.Parse(data, pos, false).Result)
-                        result.Assign(parser.pCurrElem);
+                        _this.Assign(parser.pCurrElem);
                     else {
                         Object *node;
                         {
                             InstanceTraits::fl::XML *traits = pTraits->ITraits;
                             node = MakeText(traits, ASString(vm.EmptyNode())).GetPtr();
                         }
-                        result.Pick(node);
+                        _this.Pick(node);
                     }
                 }
                 break;
@@ -55590,14 +55590,14 @@ void XML::Construct(Value &result, unsigned argc, const Value *argv, bool extCal
             case 13: {
                 Pickable<Object> copy;
                 argv->value.pXML->methods->DeepCopy(argv->value.pObject, &copy, 0);
-                result.Pick(copy.GetPtr());
+                _this.Pick(copy.GetPtr());
                 break;
             }
             case 14: {
                 Instances::fl::XMLList *list =
                     static_cast<Instances::fl::XMLList *>(argv->value.pObject);
                 if (list->count == 1)
-                    result.Assign(list->nodes[0]);
+                    _this.Assign(list->nodes[0]);
                 else {
                     if (!extCall)
                         vm.OpStack.PopBack(argc);
@@ -55606,13 +55606,13 @@ void XML::Construct(Value &result, unsigned argc, const Value *argv, bool extCal
                 break;
             }
             default:
-                result.Pick(MakeText(itraits, ASString(vm.EmptyNode())));
+                _this.Pick(MakeText(itraits, ASString(vm.EmptyNode())));
                 break;
             }
             return;
         }
     }
-    result.Pick(MakeText(itraits, ASString(vm.EmptyNode())));
+    _this.Pick(MakeText(itraits, ASString(vm.EmptyNode())));
 }
 } // namespace fl
 } // namespace Classes
@@ -59191,15 +59191,15 @@ public:
   virtual bool Call(size_t);
 };
 // src: community symbol map 0x142186d90
-PropRef XMLElement::FindDynamicSlot(const Multiname &name) {
-  if (name.IsAttr()) {
+PropRef XMLElement::FindDynamicSlot(const Multiname &mn) {
+  if (mn.IsAttr()) {
     AttrGetFirst attr(this);
-    if (ForEachAttr(name, attr))
+    if (ForEachAttr(mn, attr))
       return PropRef(this, attr.first);
     return PropRef();
   }
   ChildGetFirst child(this);
-  if (ForEachChild(name, child))
+  if (ForEachChild(mn, child))
     return PropRef(this, child.first);
   return PropRef();
 }
@@ -67411,9 +67411,9 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_FunctionBase(
     const ThunkInfo& ti,
     Value& result
 ) {
-    UnboxResult ur(vm, result);
+    UnboxResult args(vm, result);
     uint8_t* self = static_cast<uint8_t*>(ti.obj) + Scaleform_GFx_AS3_ThunkFunc0_Method_FunctionBase.adj;
-    Scaleform_GFx_AS3_ThunkFunc0_Method_FunctionBase.fn(self, ur.val);
+    Scaleform_GFx_AS3_ThunkFunc0_Method_FunctionBase.fn(self, args.val);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_FunctionBase
 
@@ -67466,9 +67466,9 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_GlobalObjectCPP(
     const ThunkInfo& ti,
     Value& result
 ) {
-    UnboxResult ur(vm, result);
+    UnboxResult args(vm, result);
     uint8_t* self = static_cast<uint8_t*>(ti.obj) + Scaleform_GFx_AS3_ThunkFunc0_Method_GlobalObjectCPP.adj;
-    Scaleform_GFx_AS3_ThunkFunc0_Method_GlobalObjectCPP.fn(self, ur.val);
+    Scaleform_GFx_AS3_ThunkFunc0_Method_GlobalObjectCPP.fn(self, args.val);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_GlobalObjectCPP
 
@@ -68280,9 +68280,9 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_XML_10(
     const ThunkInfo& ti,
     Value& result
 ) {
-    UnboxResult ur(vm, result);
+    UnboxResult args(vm, result);
     uint8_t* self = static_cast<uint8_t*>(ti.obj) + Scaleform_GFx_AS3_ThunkFunc0_Method_XML_10.adj;
-    Scaleform_GFx_AS3_ThunkFunc0_Method_XML_10.fn(self, ur.val);
+    Scaleform_GFx_AS3_ThunkFunc0_Method_XML_10.fn(self, args.val);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_XML_10
 
@@ -68397,11 +68397,11 @@ extern void (Instances::fl::XML::*Scaleform_GFx_AS3_ThunkFunc0_Method_XML_17)(bo
 
 // src: PC_PDB_2019 0x1421899a0
 template <>
-void ThunkFunc0<Instances::fl::XML, 17, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& _this, Value& result,
+void ThunkFunc0<Instances::fl::XML, 17, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& obj, Value& result,
                                                     unsigned argc, const Value* argv)
 {
     UnboxArgV0Bool args(vm, result);
-    (static_cast<Instances::fl::XML*>(_this.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_XML_17)(args.r);
+    (static_cast<Instances::fl::XML*>(obj.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_XML_17)(args.r);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_XML_17
 
@@ -68516,11 +68516,11 @@ extern void (Instances::fl::XML::*Scaleform_GFx_AS3_ThunkFunc0_Method_XML_18)(bo
 
 // src: PC_PDB_2019 0x142189a10
 template <>
-void ThunkFunc0<Instances::fl::XML, 18, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& _this, Value& result,
+void ThunkFunc0<Instances::fl::XML, 18, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& obj, Value& result,
                                     unsigned argc, const Value* argv)
 {
     UnboxArgV0Bool args(vm, result);
-    (static_cast<Instances::fl::XML*>(_this.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_XML_18)(args.r);
+    (static_cast<Instances::fl::XML*>(obj.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_XML_18)(args.r);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_XML_18
 
@@ -68741,9 +68741,9 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_XML_22(
     const ThunkInfo& ti,
     Value& result
 ) {
-    UnboxResult ur(vm, result);
+    UnboxResult args(vm, result);
     uint8_t* self = static_cast<uint8_t*>(ti.obj) + Scaleform_GFx_AS3_ThunkFunc0_Method_XML_22.adj;
-    Scaleform_GFx_AS3_ThunkFunc0_Method_XML_22.fn(self, ur.val);
+    Scaleform_GFx_AS3_ThunkFunc0_Method_XML_22.fn(self, args.val);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_XML_22
 
@@ -69952,9 +69952,9 @@ extern "C" int Scaleform_GFx_AS3_ThunkFunc0_Method_XML_40_at_8;
 
 // src: PC_PDB_2019 0x142189fd0
 template <>
-void ThunkFunc0<Instances::fl::XML, 40, DOPtr>::Func(const ThunkInfo&, VM& vm, const Value& _this, Value& result, unsigned, const Value*) {
+void ThunkFunc0<Instances::fl::XML, 40, DOPtr>::Func(const ThunkInfo&, VM& vm, const Value& obj, Value& result, unsigned, const Value*) {
     UnboxArgV0<DOPtr> args(vm, result);
-    Scaleform_GFx_AS3_ThunkFunc0_Method_XML_40(reinterpret_cast<char*>(_this.GetObject()) + Scaleform_GFx_AS3_ThunkFunc0_Method_XML_40_at_8, args.r);
+    Scaleform_GFx_AS3_ThunkFunc0_Method_XML_40(reinterpret_cast<char*>(obj.GetObject()) + Scaleform_GFx_AS3_ThunkFunc0_Method_XML_40_at_8, args.r);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_XML_40
 
@@ -71197,11 +71197,11 @@ extern void (Instances::fl::XMLList::*Scaleform_GFx_AS3_ThunkFunc0_Method_XMLLis
 
 // src: PC_PDB_2019 0x14218a510
 template <>
-void ThunkFunc0<Instances::fl::XMLList, 16, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& _this, Value& result,
+void ThunkFunc0<Instances::fl::XMLList, 16, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& obj, Value& result,
                                     unsigned argc, const Value* argv)
 {
     UnboxArgV0Bool args(vm, result);
-    (static_cast<Instances::fl::XMLList*>(_this.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_XMLList_16)(args.r);
+    (static_cast<Instances::fl::XMLList*>(obj.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_XMLList_16)(args.r);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_XMLList_16
 
@@ -71316,11 +71316,11 @@ extern void (Instances::fl::XMLList::*Scaleform_GFx_AS3_ThunkFunc0_Method_XMLLis
 
 // src: PC_PDB_2019 0x14218a580
 template <>
-void ThunkFunc0<Instances::fl::XMLList, 17, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& _this, Value& result,
+void ThunkFunc0<Instances::fl::XMLList, 17, bool>::Func(const ThunkInfo& ti, VM& vm, const Value& obj, Value& result,
                                     unsigned argc, const Value* argv)
 {
     UnboxArgV0Bool args(vm, result);
-    (static_cast<Instances::fl::XMLList*>(_this.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_XMLList_17)(args.r);
+    (static_cast<Instances::fl::XMLList*>(obj.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_XMLList_17)(args.r);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_XMLList_17
 
@@ -71761,9 +71761,9 @@ extern "C" int Scaleform_GFx_AS3_ThunkFunc0_Method_XMLList_22_at_8;
 
 // src: PC_PDB_2019 0x14218a770
 template <>
-void ThunkFunc0<Instances::fl::XMLList, 22, DOPtr>::Func(const ThunkInfo&, VM& vm, const Value& _this, Value& result, unsigned, const Value*) {
+void ThunkFunc0<Instances::fl::XMLList, 22, DOPtr>::Func(const ThunkInfo&, VM& vm, const Value& obj, Value& result, unsigned, const Value*) {
     UnboxArgV0<DOPtr> args(vm, result);
-    Scaleform_GFx_AS3_ThunkFunc0_Method_XMLList_22(reinterpret_cast<char*>(_this.GetObject()) + Scaleform_GFx_AS3_ThunkFunc0_Method_XMLList_22_at_8, args.r);
+    Scaleform_GFx_AS3_ThunkFunc0_Method_XMLList_22(reinterpret_cast<char*>(obj.GetObject()) + Scaleform_GFx_AS3_ThunkFunc0_Method_XMLList_22_at_8, args.r);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_XMLList_22
 
@@ -71960,9 +71960,9 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_XMLList_26(
     const ThunkInfo& ti,
     Value& result
 ) {
-    UnboxResult ur(vm, result);
+    UnboxResult args(vm, result);
     uint8_t* self = static_cast<uint8_t*>(ti.obj) + Scaleform_GFx_AS3_ThunkFunc0_Method_XMLList_26.adj;
-    Scaleform_GFx_AS3_ThunkFunc0_Method_XMLList_26.fn(self, ur.val);
+    Scaleform_GFx_AS3_ThunkFunc0_Method_XMLList_26.fn(self, args.val);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_XMLList_26
 
@@ -74361,8 +74361,8 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_GlobalObjectCPP_56(
     const Scaleform::GFx::AS3::Value* argv
 ) {
     void* obj = ti.obj;
-    Scaleform::GFx::AS3::Value defVal(PassRef(GetDef()));
-    UnboxArgV1 args(vm, result, argc, argv, defVal);
+    Scaleform::GFx::AS3::Value def_ags(PassRef(GetDef()));
+    UnboxArgV1 args(vm, result, argc, argv, def_ags);
     if (!vm.ExceptionThrown) {
         uint8_t* self = static_cast<uint8_t*>(obj) + Scaleform_GFx_AS3_ThunkFunc1_Method_GlobalObjectCPP_56.adj;
         Scaleform_GFx_AS3_ThunkFunc1_Method_GlobalObjectCPP_56.fn(self, args.arg, *args.v1);
@@ -74700,8 +74700,8 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_GlobalObjectCPP_85(
     const Scaleform::GFx::AS3::Value* argv
 ) {
     void* obj = ti.obj;
-    Scaleform::GFx::AS3::Value defVal(PassRef(GetDef()));
-    UnboxArgV1 args(vm, result, argc, argv, defVal);
+    Scaleform::GFx::AS3::Value def_ags(PassRef(GetDef()));
+    UnboxArgV1 args(vm, result, argc, argv, def_ags);
     if (!vm.ExceptionThrown) {
         uint8_t* self = static_cast<uint8_t*>(obj) + Scaleform_GFx_AS3_ThunkFunc1_Method_GlobalObjectCPP_85.adj;
         Scaleform_GFx_AS3_ThunkFunc1_Method_GlobalObjectCPP_85.fn(self, args.arg, *args.v1);
@@ -75144,8 +75144,8 @@ struct ThunkInfo {
 // src: PC_PDB_2019 0x14218c5b0
 void ThunkInfo::Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
     Target* obj = (Target*)_this.value.vptr.p1;
-    DefArgs defs = DefArgs(Value(Scaleform_GFx_AS3_Value_GetUndefined()));
-    UnboxArgV1 args(vm, result, argc, argv, defs);
+    DefArgs def_ags = DefArgs(Value(Scaleform_GFx_AS3_Value_GetUndefined()));
+    UnboxArgV1 args(vm, result, argc, argv, def_ags);
     if (!vm.handleException) {
         (obj->*Scaleform_GFx_AS3_ThunkFunc1_Method_GlobalObjectCPP_88)(args.r, *args.a1);
     }
@@ -75246,8 +75246,8 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_GlobalObjectCPP_89(
     const AS3Value* argv
 ) {
     void* obj = ti.obj;
-    AS3Value defVal(PassRef(GetDef()));
-    UnboxArgV1 args(vm, result, argc, argv, defVal);
+    AS3Value def_ags(PassRef(GetDef()));
+    UnboxArgV1 args(vm, result, argc, argv, def_ags);
     if (!vm.ExceptionThrown) {
         uint8_t* self = static_cast<uint8_t*>(obj) + Scaleform_GFx_AS3_ThunkFunc1_Method_GlobalObjectCPP_89.adj;
         Scaleform_GFx_AS3_ThunkFunc1_Method_GlobalObjectCPP_89.fn(self, *args.result, *args.v1);
@@ -75697,8 +75697,8 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_XML_2(
     const AS3Value* argv
 ) {
     void* obj = ti.obj;
-    AS3Value defVal(PassRef(GetDef()));
-    UnboxArgV1 args(vm, result, argc, argv, defVal);
+    AS3Value def_ags(PassRef(GetDef()));
+    UnboxArgV1 args(vm, result, argc, argv, def_ags);
     if (!vm.ExceptionThrown) {
         uint8_t* self = static_cast<uint8_t*>(obj) + Scaleform_GFx_AS3_ThunkFunc1_Method_XML_2.adj;
         Scaleform_GFx_AS3_ThunkFunc1_Method_XML_2.fn(self, *args.result, *args.v1);
@@ -75800,8 +75800,8 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_Classes_XML(
     const AS3Value* argv
 ) {
     void* obj = ti.obj;
-    AS3Value defVal(PassRef(GetDef()));
-    UnboxArgV1 args(vm, result, argc, argv, defVal);
+    AS3Value def_ags(PassRef(GetDef()));
+    UnboxArgV1 args(vm, result, argc, argv, def_ags);
     if (!vm.ExceptionThrown) {
         uint8_t* self = static_cast<uint8_t*>(obj) + Scaleform_GFx_AS3_ThunkFunc1_Method_Classes_XML_3.adj;
         Scaleform_GFx_AS3_ThunkFunc1_Method_Classes_XML_3.fn(self, *args.result, *args.v1);
@@ -76148,8 +76148,8 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_XML_5(
     const Scaleform::GFx::AS3::Value* argv
 ) {
     void* obj = ti.obj;
-    Scaleform::GFx::AS3::Value defVal(PassRef(GetDef()));
-    UnboxArgV1 args(vm, result, argc, argv, defVal);
+    Scaleform::GFx::AS3::Value def_ags(PassRef(GetDef()));
+    UnboxArgV1 args(vm, result, argc, argv, def_ags);
     if (!vm.ExceptionThrown) {
         uint8_t* self = static_cast<uint8_t*>(obj) + Scaleform_GFx_AS3_ThunkFunc1_Method_XML_5.adj;
         Scaleform_GFx_AS3_ThunkFunc1_Method_XML_5.fn(self, args.arg, *args.v1);
@@ -76316,8 +76316,8 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_XML_6(
     const Scaleform::GFx::AS3::Value* argv
 ) {
     void* obj = ti.obj;
-    Scaleform::GFx::AS3::Value defVal(PassRef(GetDef()));
-    UnboxArgV1 args(vm, result, argc, argv, defVal);
+    Scaleform::GFx::AS3::Value def_ags(PassRef(GetDef()));
+    UnboxArgV1 args(vm, result, argc, argv, def_ags);
     if (!vm.ExceptionThrown) {
         uint8_t* self = static_cast<uint8_t*>(obj) + Scaleform_GFx_AS3_ThunkFunc1_Method_XML_6.adj;
         Scaleform_GFx_AS3_ThunkFunc1_Method_XML_6.fn(self, args.arg, *args.v1);
@@ -76484,8 +76484,8 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_XML_XMLList(
     const Scaleform::GFx::AS3::Value* argv
 ) {
     void* obj = ti.obj;
-    Scaleform::GFx::AS3::Value defVal(PassRef(GetDef()));
-    UnboxArgV1 args(vm, result, argc, argv, defVal);
+    Scaleform::GFx::AS3::Value def_ags(PassRef(GetDef()));
+    UnboxArgV1 args(vm, result, argc, argv, def_ags);
     if (!vm.ExceptionThrown) {
         uint8_t* self = static_cast<uint8_t*>(obj) + Scaleform_GFx_AS3_ThunkFunc1_Method_XML_7_XMLList.adj;
         Scaleform_GFx_AS3_ThunkFunc1_Method_XML_7_XMLList.fn(self, args.arg, *args.v1);
@@ -76652,8 +76652,8 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_9_XMLList(
     const Scaleform::GFx::AS3::Value* argv
 ) {
     void* obj = ti.obj;
-    Scaleform::GFx::AS3::Value defVal(PassRef(GetDef()));
-    UnboxArgV1 args(vm, result, argc, argv, defVal);
+    Scaleform::GFx::AS3::Value def_ags(PassRef(GetDef()));
+    UnboxArgV1 args(vm, result, argc, argv, def_ags);
     if (!vm.ExceptionThrown) {
         uint8_t* self = static_cast<uint8_t*>(obj) + Scaleform_GFx_AS3_ThunkFunc1_Method_XML_9_XMLList.adj;
         Scaleform_GFx_AS3_ThunkFunc1_Method_XML_9_XMLList.fn(self, args.arg, *args.v1);
@@ -76820,8 +76820,8 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_XML_31(
     const Scaleform::GFx::AS3::Value* argv
 ) {
     void* obj = ti.obj;
-    Scaleform::GFx::AS3::Value defVal(PassRef(GetDef()));
-    UnboxArgV1 args(vm, result, argc, argv, defVal);
+    Scaleform::GFx::AS3::Value def_ags(PassRef(GetDef()));
+    UnboxArgV1 args(vm, result, argc, argv, def_ags);
     if (!vm.ExceptionThrown) {
         uint8_t* self = static_cast<uint8_t*>(obj) + Scaleform_GFx_AS3_ThunkFunc1_Method_XML_31.adj;
         Scaleform_GFx_AS3_ThunkFunc1_Method_XML_31.fn(self, args.arg, *args.v1);
@@ -76988,8 +76988,8 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_XML_32(
     const Scaleform::GFx::AS3::Value* argv
 ) {
     void* obj = ti.obj;
-    Scaleform::GFx::AS3::Value defVal(PassRef(GetDef()));
-    UnboxArgV1 args(vm, result, argc, argv, defVal);
+    Scaleform::GFx::AS3::Value def_ags(PassRef(GetDef()));
+    UnboxArgV1 args(vm, result, argc, argv, def_ags);
     if (!vm.ExceptionThrown) {
         uint8_t* self = static_cast<uint8_t*>(obj) + Scaleform_GFx_AS3_ThunkFunc1_Method_XML_32.adj;
         Scaleform_GFx_AS3_ThunkFunc1_Method_XML_32.fn(self, args.arg, *args.v1);
@@ -77156,8 +77156,8 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_XML_34(
     const Scaleform::GFx::AS3::Value* argv
 ) {
     void* obj = ti.obj;
-    Scaleform::GFx::AS3::Value defVal(PassRef(GetDef()));
-    UnboxArgV1 args(vm, result, argc, argv, defVal);
+    Scaleform::GFx::AS3::Value def_ags(PassRef(GetDef()));
+    UnboxArgV1 args(vm, result, argc, argv, def_ags);
     if (!vm.ExceptionThrown) {
         uint8_t* self = static_cast<uint8_t*>(obj) + Scaleform_GFx_AS3_ThunkFunc1_Method_XML_34.adj;
         Scaleform_GFx_AS3_ThunkFunc1_Method_XML_34.fn(self, args.arg, *args.v1);
@@ -77259,8 +77259,8 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_XML_35(
     const AS3Value* argv
 ) {
     void* obj = ti.obj;
-    AS3Value defVal(PassRef(GetDef()));
-    UnboxArgV1 args(vm, result, argc, argv, defVal);
+    AS3Value def_ags(PassRef(GetDef()));
+    UnboxArgV1 args(vm, result, argc, argv, def_ags);
     if (!vm.ExceptionThrown) {
         uint8_t* self = static_cast<uint8_t*>(obj) + Scaleform_GFx_AS3_ThunkFunc1_Method_XML_35.adj;
         Scaleform_GFx_AS3_ThunkFunc1_Method_XML_35.fn(self, *args.result, *args.v1);
@@ -77362,8 +77362,8 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_XML_36(
     const AS3Value* argv
 ) {
     void* obj = ti.obj;
-    AS3Value defVal(PassRef(GetDef()));
-    UnboxArgV1 args(vm, result, argc, argv, defVal);
+    AS3Value def_ags(PassRef(GetDef()));
+    UnboxArgV1 args(vm, result, argc, argv, def_ags);
     if (!vm.ExceptionThrown) {
         uint8_t* self = static_cast<uint8_t*>(obj) + Scaleform_GFx_AS3_ThunkFunc1_Method_XML_36.adj;
         Scaleform_GFx_AS3_ThunkFunc1_Method_XML_36.fn(self, *args.result, *args.v1);
@@ -77465,8 +77465,8 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_XML_37(
     const AS3Value* argv
 ) {
     void* obj = ti.obj;
-    AS3Value defVal(PassRef(GetDef()));
-    UnboxArgV1 args(vm, result, argc, argv, defVal);
+    AS3Value def_ags(PassRef(GetDef()));
+    UnboxArgV1 args(vm, result, argc, argv, def_ags);
     if (!vm.ExceptionThrown) {
         uint8_t* self = static_cast<uint8_t*>(obj) + Scaleform_GFx_AS3_ThunkFunc1_Method_XML_37.adj;
         Scaleform_GFx_AS3_ThunkFunc1_Method_XML_37.fn(self, *args.result, *args.v1);
@@ -77592,8 +77592,8 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_XML_13(
     const Scaleform::GFx::AS3::Value* argv
 ) {
     void* obj = ti.obj;
-    Scaleform::GFx::AS3::Value defVal(PassRef(GetDef()));
-    UnboxArgV1 args(vm, result, argc, argv, defVal);
+    Scaleform::GFx::AS3::Value def_ags(PassRef(GetDef()));
+    UnboxArgV1 args(vm, result, argc, argv, def_ags);
     if (!vm.ExceptionThrown) {
         uint8_t* self = static_cast<uint8_t*>(obj) + Scaleform_GFx_AS3_ThunkFunc1_Method_XML_13.adj;
         Scaleform_GFx_AS3_ThunkFunc1_Method_XML_13.fn(self, args.arg, *args.v1);
@@ -77760,8 +77760,8 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_XMLList_7(
     const Scaleform::GFx::AS3::Value* argv
 ) {
     void* obj = ti.obj;
-    Scaleform::GFx::AS3::Value defVal(PassRef(GetDef()));
-    UnboxArgV1 args(vm, result, argc, argv, defVal);
+    Scaleform::GFx::AS3::Value def_ags(PassRef(GetDef()));
+    UnboxArgV1 args(vm, result, argc, argv, def_ags);
     if (!vm.ExceptionThrown) {
         uint8_t* self = static_cast<uint8_t*>(obj) + Scaleform_GFx_AS3_ThunkFunc1_Method_XMLList_7.adj;
         Scaleform_GFx_AS3_ThunkFunc1_Method_XMLList_7.fn(self, args.arg, *args.v1);
@@ -77928,8 +77928,8 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_XMLList_9(
     const Scaleform::GFx::AS3::Value* argv
 ) {
     void* obj = ti.obj;
-    Scaleform::GFx::AS3::Value defVal(PassRef(GetDef()));
-    UnboxArgV1 args(vm, result, argc, argv, defVal);
+    Scaleform::GFx::AS3::Value def_ags(PassRef(GetDef()));
+    UnboxArgV1 args(vm, result, argc, argv, def_ags);
     if (!vm.ExceptionThrown) {
         uint8_t* self = static_cast<uint8_t*>(obj) + Scaleform_GFx_AS3_ThunkFunc1_Method_XMLList_9.adj;
         Scaleform_GFx_AS3_ThunkFunc1_Method_XMLList_9.fn(self, args.arg, *args.v1);
@@ -78096,8 +78096,8 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_XMLList_24(
     const Scaleform::GFx::AS3::Value* argv
 ) {
     void* obj = ti.obj;
-    Scaleform::GFx::AS3::Value defVal(PassRef(GetDef()));
-    UnboxArgV1 args(vm, result, argc, argv, defVal);
+    Scaleform::GFx::AS3::Value def_ags(PassRef(GetDef()));
+    UnboxArgV1 args(vm, result, argc, argv, def_ags);
     if (!vm.ExceptionThrown) {
         uint8_t* self = static_cast<uint8_t*>(obj) + Scaleform_GFx_AS3_ThunkFunc1_Method_XMLList_24.adj;
         Scaleform_GFx_AS3_ThunkFunc1_Method_XMLList_24.fn(self, args.arg, *args.v1);
@@ -78264,8 +78264,8 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_XMLList_25(
     const Scaleform::GFx::AS3::Value* argv
 ) {
     void* obj = ti.obj;
-    Scaleform::GFx::AS3::Value defVal(PassRef(GetDef()));
-    UnboxArgV1 args(vm, result, argc, argv, defVal);
+    Scaleform::GFx::AS3::Value def_ags(PassRef(GetDef()));
+    UnboxArgV1 args(vm, result, argc, argv, def_ags);
     if (!vm.ExceptionThrown) {
         uint8_t* self = static_cast<uint8_t*>(obj) + Scaleform_GFx_AS3_ThunkFunc1_Method_XMLList_25.adj;
         Scaleform_GFx_AS3_ThunkFunc1_Method_XMLList_25.fn(self, args.arg, *args.v1);
@@ -78432,8 +78432,8 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_XMLList_34(
     const Scaleform::GFx::AS3::Value* argv
 ) {
     void* obj = ti.obj;
-    Scaleform::GFx::AS3::Value defVal(PassRef(GetDef()));
-    UnboxArgV1 args(vm, result, argc, argv, defVal);
+    Scaleform::GFx::AS3::Value def_ags(PassRef(GetDef()));
+    UnboxArgV1 args(vm, result, argc, argv, def_ags);
     if (!vm.ExceptionThrown) {
         uint8_t* self = static_cast<uint8_t*>(obj) + Scaleform_GFx_AS3_ThunkFunc1_Method_XMLList_34.adj;
         Scaleform_GFx_AS3_ThunkFunc1_Method_XMLList_34.fn(self, args.arg, *args.v1);
@@ -78600,8 +78600,8 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_XMLList_35(
     const Scaleform::GFx::AS3::Value* argv
 ) {
     void* obj = ti.obj;
-    Scaleform::GFx::AS3::Value defVal(PassRef(GetDef()));
-    UnboxArgV1 args(vm, result, argc, argv, defVal);
+    Scaleform::GFx::AS3::Value def_ags(PassRef(GetDef()));
+    UnboxArgV1 args(vm, result, argc, argv, def_ags);
     if (!vm.ExceptionThrown) {
         uint8_t* self = static_cast<uint8_t*>(obj) + Scaleform_GFx_AS3_ThunkFunc1_Method_XMLList_35.adj;
         Scaleform_GFx_AS3_ThunkFunc1_Method_XMLList_35.fn(self, args.arg, *args.v1);
@@ -78768,8 +78768,8 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_XMLList_37(
     const Scaleform::GFx::AS3::Value* argv
 ) {
     void* obj = ti.obj;
-    Scaleform::GFx::AS3::Value defVal(PassRef(GetDef()));
-    UnboxArgV1 args(vm, result, argc, argv, defVal);
+    Scaleform::GFx::AS3::Value def_ags(PassRef(GetDef()));
+    UnboxArgV1 args(vm, result, argc, argv, def_ags);
     if (!vm.ExceptionThrown) {
         uint8_t* self = static_cast<uint8_t*>(obj) + Scaleform_GFx_AS3_ThunkFunc1_Method_XMLList_37.adj;
         Scaleform_GFx_AS3_ThunkFunc1_Method_XMLList_37.fn(self, args.arg, *args.v1);
@@ -78871,8 +78871,8 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_XMLList_38(
     const AS3Value* argv
 ) {
     void* obj = ti.obj;
-    AS3Value defVal(PassRef(GetDef()));
-    UnboxArgV1 args(vm, result, argc, argv, defVal);
+    AS3Value def_ags(PassRef(GetDef()));
+    UnboxArgV1 args(vm, result, argc, argv, def_ags);
     if (!vm.ExceptionThrown) {
         uint8_t* self = static_cast<uint8_t*>(obj) + Scaleform_GFx_AS3_ThunkFunc1_Method_XMLList_38.adj;
         Scaleform_GFx_AS3_ThunkFunc1_Method_XMLList_38.fn(self, *args.result, *args.v1);
@@ -78974,8 +78974,8 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_XMLList_39(
     const AS3Value* argv
 ) {
     void* obj = ti.obj;
-    AS3Value defVal(PassRef(GetDef()));
-    UnboxArgV1 args(vm, result, argc, argv, defVal);
+    AS3Value def_ags(PassRef(GetDef()));
+    UnboxArgV1 args(vm, result, argc, argv, def_ags);
     if (!vm.ExceptionThrown) {
         uint8_t* self = static_cast<uint8_t*>(obj) + Scaleform_GFx_AS3_ThunkFunc1_Method_XMLList_39.adj;
         Scaleform_GFx_AS3_ThunkFunc1_Method_XMLList_39.fn(self, *args.result, *args.v1);
@@ -79077,8 +79077,8 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_XMLList_40(
     const AS3Value* argv
 ) {
     void* obj = ti.obj;
-    AS3Value defVal(PassRef(GetDef()));
-    UnboxArgV1 args(vm, result, argc, argv, defVal);
+    AS3Value def_ags(PassRef(GetDef()));
+    UnboxArgV1 args(vm, result, argc, argv, def_ags);
     if (!vm.ExceptionThrown) {
         uint8_t* self = static_cast<uint8_t*>(obj) + Scaleform_GFx_AS3_ThunkFunc1_Method_XMLList_40.adj;
         Scaleform_GFx_AS3_ThunkFunc1_Method_XMLList_40.fn(self, *args.result, *args.v1);
@@ -79204,8 +79204,8 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_XMLList_12(
     const Scaleform::GFx::AS3::Value* argv
 ) {
     void* obj = ti.obj;
-    Scaleform::GFx::AS3::Value defVal(PassRef(GetDef()));
-    UnboxArgV1 args(vm, result, argc, argv, defVal);
+    Scaleform::GFx::AS3::Value def_ags(PassRef(GetDef()));
+    UnboxArgV1 args(vm, result, argc, argv, def_ags);
     if (!vm.ExceptionThrown) {
         uint8_t* self = static_cast<uint8_t*>(obj) + Scaleform_GFx_AS3_ThunkFunc1_Method_XMLList_12.adj;
         Scaleform_GFx_AS3_ThunkFunc1_Method_XMLList_12.fn(self, args.arg, *args.v1);
@@ -79512,8 +79512,8 @@ void Scaleform_GFx_AS3_ThunkFunc2_Func_Array_16(
     const Scaleform::GFx::AS3::Value* argv
 ) {
     void* obj = ti.obj;
-    DefPair defs(PassRef(GetDef1()), PassRef(GetDef2()));
-    UnboxArgV2 args(vm, result, argc, argv, defs.d1, defs.d2);
+    DefPair def_ags(PassRef(GetDef1()), PassRef(GetDef2()));
+    UnboxArgV2 args(vm, result, argc, argv, def_ags.d1, def_ags.d2);
     if (!vm.ExceptionThrown) {
         uint8_t* self = static_cast<uint8_t*>(obj) + Scaleform_GFx_AS3_ThunkFunc2_Method_Array_16.adj;
         Scaleform_GFx_AS3_ThunkFunc2_Method_Array_16.fn(self, args.arg, *args.v1, *args.v2);
@@ -79694,8 +79694,8 @@ void Scaleform_GFx_AS3_ThunkFunc2_Func_Array_18(
     const Scaleform::GFx::AS3::Value* argv
 ) {
     void* obj = ti.obj;
-    DefPair defs(PassRef(GetDef1()), PassRef(GetDef2()));
-    UnboxArgV2 args(vm, result, argc, argv, defs.d1, defs.d2);
+    DefPair def_ags(PassRef(GetDef1()), PassRef(GetDef2()));
+    UnboxArgV2 args(vm, result, argc, argv, def_ags.d1, def_ags.d2);
     if (!vm.ExceptionThrown) {
         uint8_t* self = static_cast<uint8_t*>(obj) + Scaleform_GFx_AS3_ThunkFunc2_Method_Array_18.adj;
         Scaleform_GFx_AS3_ThunkFunc2_Method_Array_18.fn(self, args.arg, *args.v1, *args.v2);
@@ -79832,8 +79832,8 @@ void Scaleform_GFx_AS3_ThunkFunc2_Func_19_bool(
     const Scaleform::GFx::AS3::Value* argv
 ) {
     void* obj = ti.obj;
-    DefPair defs(PassRef(GetDef1()), PassRef(GetDef2()));
-    UnboxArgV2 args(vm, result, argc, argv, defs.d1, defs.d2);
+    DefPair def_ags(PassRef(GetDef1()), PassRef(GetDef2()));
+    UnboxArgV2 args(vm, result, argc, argv, def_ags.d1, def_ags.d2);
     if (!vm.ExceptionThrown) {
         uint8_t* self = static_cast<uint8_t*>(obj) + Scaleform_GFx_AS3_ThunkFunc2_Method_Array_19.adj;
         Scaleform_GFx_AS3_ThunkFunc2_Method_Array_19.fn(self, args.arg, *args.v1, *args.v2);
@@ -80014,8 +80014,8 @@ void Scaleform_GFx_AS3_ThunkFunc2_Func_Array_12(
     const Scaleform::GFx::AS3::Value* argv
 ) {
     void* obj = ti.obj;
-    DefPair defs(PassRef(GetDef1()), PassRef(GetDef2()));
-    UnboxArgV2 args(vm, result, argc, argv, defs.d1, defs.d2);
+    DefPair def_ags(PassRef(GetDef1()), PassRef(GetDef2()));
+    UnboxArgV2 args(vm, result, argc, argv, def_ags.d1, def_ags.d2);
     if (!vm.ExceptionThrown) {
         uint8_t* self = static_cast<uint8_t*>(obj) + Scaleform_GFx_AS3_ThunkFunc2_Method_Array_12.adj;
         Scaleform_GFx_AS3_ThunkFunc2_Method_Array_12.fn(self, args.arg, *args.v1, *args.v2);
@@ -80116,8 +80116,8 @@ struct ThunkInfo {
 // src: PC_PDB_2019 0x142190210
 void ThunkInfo::Scaleform_GFx_AS3_ThunkFunc2_Func_13_long(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
     Target* obj = (Target*)_this.value.vptr.p1;
-    DefArgs defs(Value(Scaleform_GFx_AS3_Value_GetUndefined()), 0);
-    UnboxArgV2 args(vm, result, argc, argv, defs);
+    DefArgs def_ags(Value(Scaleform_GFx_AS3_Value_GetUndefined()), 0);
+    UnboxArgV2 args(vm, result, argc, argv, def_ags);
     if (!vm.handleException) {
         (obj->*Scaleform_GFx_AS3_ThunkFunc2_Method_Array_13)(args.r, *args.a1, args.a2);
     }
@@ -80217,8 +80217,8 @@ struct ThunkInfo {
 // src: PC_PDB_2019 0x1421903e0
 void ThunkInfo::Scaleform_GFx_AS3_ThunkFunc2_Func_14_long(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
     Target* obj = (Target*)_this.value.vptr.p1;
-    DefArgs defs(Value(Scaleform_GFx_AS3_Value_GetUndefined()), 0x7FFFFFFF);
-    UnboxArgV2 args(vm, result, argc, argv, defs);
+    DefArgs def_ags(Value(Scaleform_GFx_AS3_Value_GetUndefined()), 0x7FFFFFFF);
+    UnboxArgV2 args(vm, result, argc, argv, def_ags);
     if (!vm.handleException) {
         (obj->*Scaleform_GFx_AS3_ThunkFunc2_Method_Array_14)(args.r, *args.a1, args.a2);
     }
@@ -80354,8 +80354,8 @@ void Scaleform_GFx_AS3_ThunkFunc2_Func_15_bool(
     const Scaleform::GFx::AS3::Value* argv
 ) {
     void* obj = ti.obj;
-    DefPair defs(PassRef(GetDef1()), PassRef(GetDef2()));
-    UnboxArgV2 args(vm, result, argc, argv, defs.d1, defs.d2);
+    DefPair def_ags(PassRef(GetDef1()), PassRef(GetDef2()));
+    UnboxArgV2 args(vm, result, argc, argv, def_ags.d1, def_ags.d2);
     if (!vm.ExceptionThrown) {
         uint8_t* self = static_cast<uint8_t*>(obj) + Scaleform_GFx_AS3_ThunkFunc2_Method_Array_15.adj;
         Scaleform_GFx_AS3_ThunkFunc2_Method_Array_15.fn(self, args.arg, *args.v1, *args.v2);
@@ -80727,8 +80727,8 @@ namespace Scaleform
             {
                 T* obj = static_cast<T*>(_this.GetObject());
                 StringManager& sm = vm.GetStringManager();
-                DefArgs2<A0, A1> da(DefaultValue<A0>(sm), DefaultValue<A1>(sm));
-                UnboxArgV2<R, A0, A1> args(vm, result, argc, argv, da);
+                DefArgs2<A0, A1> def_ags(DefaultValue<A0>(sm), DefaultValue<A1>(sm));
+                UnboxArgV2<R, A0, A1> args(vm, result, argc, argv, def_ags);
                 if (!vm.IsException())
                     (obj->*GetMethod())(args.Result, args._0, args._1);
             }
@@ -81034,8 +81034,8 @@ void Scaleform_GFx_AS3_ThunkFunc2_Func_XML_33(
 ) {
     using namespace Scaleform::GFx::AS3;
     void* objp = obj.value.raw;
-    DefPair defs(Value::GetUndefined(), Value::GetUndefined());
-    UnboxArgV2 args(vm, result, argc, argv, defs.d1, defs.d2);
+    DefPair def_ags(Value::GetUndefined(), Value::GetUndefined());
+    UnboxArgV2 args(vm, result, argc, argv, def_ags.d1, def_ags.d2);
     if (!vm.ExceptionThrown) {
         void* self = reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(objp) + Scaleform_GFx_AS3_ThunkFunc2_Method_XML_33.adj);
         Scaleform_GFx_AS3_ThunkFunc2_Method_XML_33.fn(self, args.arg, *args.v1, *args.v2);
@@ -81216,8 +81216,8 @@ void Scaleform_GFx_AS3_ThunkFunc2_Func_36_XML(
     const Scaleform::GFx::AS3::Value* argv
 ) {
     void* obj = ti.obj;
-    DefPair defs(PassRef(GetDef1()), PassRef(GetDef2()));
-    UnboxArgV2 args(vm, result, argc, argv, defs.d1, defs.d2);
+    DefPair def_ags(PassRef(GetDef1()), PassRef(GetDef2()));
+    UnboxArgV2 args(vm, result, argc, argv, def_ags.d1, def_ags.d2);
     if (!vm.ExceptionThrown) {
         uint8_t* self = static_cast<uint8_t*>(obj) + Scaleform_GFx_AS3_ThunkFunc2_Method_XMLList_36.adj;
         Scaleform_GFx_AS3_ThunkFunc2_Method_XMLList_36.fn(self, args.arg, *args.v1, *args.v2);
@@ -83516,10 +83516,10 @@ namespace fl
             return false;
 
         HasOwnPropertyCallBack cb(*this);
-        Multiname prop_name(GetVM().GetPublicNamespace(), p);
-        if (prop_name.IsAttr())
-            return ForEachAttr(prop_name, cb) != 0;
-        return ForEachChild(prop_name, cb) != 0;
+        Multiname mn(GetVM().GetPublicNamespace(), p);
+        if (mn.IsAttr())
+            return ForEachAttr(mn, cb) != 0;
+        return ForEachChild(mn, cb) != 0;
     }
 }
 }
@@ -87705,12 +87705,12 @@ void SparseArray::MoveHashRight(UPInt first_ind, UPInt offset)
     Value v;
     for (UPInt i = ValueHHighInd + 1; i > first_ind; )
     {
-        UPInt ind = --i;
-        if (ValueH.Get(ind, &v))
+        UPInt ci = --i;
+        if (ValueH.Get(ci, &v))
         {
-            ValueH.Remove(ind);
-            ind += offset;
-            ValueH.Set(ind, v);
+            ValueH.Remove(ci);
+            ci += offset;
+            ValueH.Set(ci, v);
         }
     }
 }
@@ -98173,13 +98173,13 @@ namespace Scaleform
                     };
 
                     // src: PC_PDB_2019 0x1421a0460
-                    void Namespace::SetUri(const Value& uri)
+                    void Namespace::SetUri(const Value& value)
                     {
                         VM& vm = GetVM();
-                        const Traits& tr = vm.GetValueTraits(uri);
+                        const Traits& tr = vm.GetValueTraits(value);
                         if (tr.GetTraitsType() == Traits_QName && tr.IsNotSealed())
                         {
-                            QName* qn = static_cast<QName*>(uri.GetObject());
+                            QName* qn = static_cast<QName*>(value.GetObject());
                             if (qn == NULL)
                                 return;
                             Namespace* ns = qn->GetNamespace();
@@ -98189,7 +98189,7 @@ namespace Scaleform
                                 Uri = ns->GetUri();
                         }
                         else
-                            uri.Convert2String(Uri);
+                            value.Convert2String(Uri);
                     }
                 }
             }
@@ -104157,7 +104157,7 @@ public:
 } // namespace Scaleform
 
 void Scaleform::GFx::AS3::Instances::fl::Domain::loadBytes(
-    const Scaleform::GFx::AS3::Value& value,
+    const Scaleform::GFx::AS3::Value& result,
     Scaleform::GFx::AS3::Instances::fl_utils::ByteArray* byteArray)
 {
     UInt32 size = byteArray->Length;

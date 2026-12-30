@@ -87,10 +87,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool TESObjectARMA_lambda_3917b636_operator_call(const uint32_t& key, void* const& item)
+bool TESObjectARMA_lambda_3917b636_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -103,10 +103,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool TESObjectARMA_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool TESObjectARMA_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -444,27 +444,27 @@ public:
 
 // src: PC_PDB_2019 0x14032eb60
 void TESObjectARMA::InitItemImpl() {
-  unsigned uiID;
+  unsigned uiid;
   if (initialized())
     return;
   for (unsigned i = 0; i < 2; ++i) {
     bipedModel[i].InitItem(this);
     bipedModel1stPerson[i].InitItem(this);
     {
-      unsigned uiid =
+      unsigned uiID =
           static_cast<unsigned>(reinterpret_cast<uintptr_t>(pSkinTexturesA[i]));
-      if (uiid) {
-        AddCompileIndex(uiid, GetFile(-1));
-        pSkinTexturesA[i] = dynamic_cast<BGSTextureSet *>(TESForm_GetFormByNumericID(uiid));
+      if (uiID) {
+        AddCompileIndex(uiID, GetFile(-1));
+        pSkinTexturesA[i] = dynamic_cast<BGSTextureSet *>(TESForm_GetFormByNumericID(uiID));
       }
     }
     {
-      unsigned uiid = static_cast<unsigned>(
+      unsigned uiID = static_cast<unsigned>(
           reinterpret_cast<uintptr_t>(pSkinTextureSwapListsA[i]));
-      if (uiid) {
-        AddCompileIndex(uiid, GetFile(-1));
+      if (uiID) {
+        AddCompileIndex(uiID, GetFile(-1));
         pSkinTextureSwapListsA[i] =
-            dynamic_cast<BGSListForm *>(TESForm_GetFormByNumericID(uiid));
+            dynamic_cast<BGSListForm *>(TESForm_GetFormByNumericID(uiID));
       }
     }
   }
@@ -487,10 +487,10 @@ void TESObjectARMA::InitItemImpl() {
       pFootstepSet = static_cast<BGSFootstepSet *>(set);
   }
   {
-    uiID = static_cast<unsigned>(reinterpret_cast<uintptr_t>(pArtObject));
-    if (uiID) {
-      AddCompileIndex(uiID, GetFile(-1));
-      pArtObject = dynamic_cast<BGSArtObject *>(TESForm_GetFormByNumericID(uiID));
+    uiid = static_cast<unsigned>(reinterpret_cast<uintptr_t>(pArtObject));
+    if (uiid) {
+      AddCompileIndex(uiid, GetFile(-1));
+      pArtObject = dynamic_cast<BGSArtObject *>(TESForm_GetFormByNumericID(uiid));
     }
   }
   SetDwordBitAt10Mask8(reinterpret_cast<unsigned *>(this), true);
@@ -965,9 +965,9 @@ int BSFixedString_QLength(void* candidate);
 
 // Selects one of the two 64-byte records behind the header; request 1 falls
 // back to the first record when its candidate is unavailable.
-void* TESObjectARMA_GetBipedTESModel(char* self, int which)
+void* TESObjectARMA_GetBipedTESModel(char* self, int aSex)
 {
-    int index = which;
+    int index = aSex;
 
     if (index == 1) {
         if (BSFixedString_QLength(self + 0x98) == 0) {
@@ -997,12 +997,12 @@ struct TESObjectARMA {
     TESModel* TESObjectARMA_GetBipedTESModel1stPerson(int32_t index);
 };
 
-TESModel* TESObjectARMA::TESObjectARMA_GetBipedTESModel1stPerson(int32_t index)
+TESModel* TESObjectARMA::TESObjectARMA_GetBipedTESModel1stPerson(int32_t aSex)
 {
-    if (index == 1 && !BSFixedString_QLength(&models[1].cModel)) {
-        index = 0;
+    if (aSex == 1 && !BSFixedString_QLength(&models[1].cModel)) {
+        aSex = 0;
     }
-    return &models[index];
+    return &models[aSex];
 }
 }   // namespace ns_TESObjectARMA_GetBipedTESModel1stPerson
 
@@ -1060,13 +1060,13 @@ const char* TESObjectARMA::GetBipedModel(SEX aeSex)
 namespace ns_TESObjectARMA_GetFacebonesTESModel {
 int BSFixedString_QLength(void* entry);
 
-void* TESObjectARMA_GetFacebonesTESModel(uint8_t* base, int index)
+void* TESObjectARMA_GetFacebonesTESModel(uint8_t* base, int aSex)
 {
-    int slot = index;
+    int slot = aSex;
     int zero = 0;
     void* result = 0;
 
-    if (index == 1)
+    if (aSex == 1)
     {
         if (!BSFixedString_QLength(base + 0x118))
             slot = zero;
@@ -1105,11 +1105,11 @@ struct TESObjectARMA {
 extern "C" void TESObjectARMA_UpdateBipedFacebonesModel(void* pSelf, int index, bool bFlag);
 
 // Applies the element handler and then the follow-up.  src: reasoned name
-void TESObjectARMA::SetBipedModel(int index, void* pArg)
+void TESObjectARMA::SetBipedModel(int aeSex, void* apModelName)
 {
-    BGSModelMaterialSwap* pElement = &m_elements[index];
-    pElement->m_pVTable->Apply(pElement, pArg);
-    TESObjectARMA_UpdateBipedFacebonesModel(this, index, true);
+    BGSModelMaterialSwap* pElement = &m_elements[aeSex];
+    pElement->m_pVTable->Apply(pElement, apModelName);
+    TESObjectARMA_UpdateBipedFacebonesModel(this, aeSex, true);
 }
 }   // namespace ns_TESObjectARMA_SetBipedModel
 
@@ -1194,22 +1194,22 @@ public:
     void UpdateBipedFacebonesModel(int index, bool useChargen);
 };
 
-void TESObjectARMA::UpdateBipedFacebonesModel(int index, bool useChargen)
+void TESObjectARMA::UpdateBipedFacebonesModel(int aSex, bool aSearchResources)
 {
-    TESModel* model = &models[index];
+    TESModel* model = &models[aSex];
     const char* source = model->GetModelName();
     if (!source || !*source)
         return;
 
-    char name[260] = {0};
+    char faceBonesFile[260] = {0};
     bool exists = model->flags & 1;
-    if (useChargen)
+    if (aSearchResources)
     {
-        FixedStringBuffer260 path;
-        if (name[0] == 0)
-            TESNPC::GetChargenModelName(name, 260, source, false);
-        FormatFixedString260(&path, "Meshes\\%s", name);
-        const char* pathText = path.text;
+        FixedStringBuffer260 fullFaceBonesPath;
+        if (faceBonesFile[0] == 0)
+            TESNPC::GetChargenModelName(faceBonesFile, 260, source, false);
+        FormatFixedString260(&fullFaceBonesPath, "Meshes\\%s", faceBonesFile);
+        const char* pathText = fullFaceBonesPath.text;
         if (pathText == 0) pathText = "";
         BSResource::IEntryDB* db = BSTSingletonSDMBase_pinstanceS_BSModelDB;
         exists = db->ExistsIn(BSResource::ID(pathText));
@@ -1217,14 +1217,14 @@ void TESObjectARMA::UpdateBipedFacebonesModel(int index, bool useChargen)
 
     if (exists != false)
     {
-        if (!name[0])
-            TESNPC::GetChargenModelName(name, 260, source, false);
-        swaps[index].SetModelName(name);
+        if (!faceBonesFile[0])
+            TESNPC::GetChargenModelName(faceBonesFile, 260, source, false);
+        swaps[aSex].SetModelName(faceBonesFile);
         model->flags |= 1;
     }
     else
     {
-        swaps[index].SetModelName("");
+        swaps[aSex].SetModelName("");
         model->flags &= ~1;
     }
 }
@@ -1367,13 +1367,13 @@ bool TESObjectARMA::ImportBoneScaleModifiers(SEX aeSex, bool aClearIfNotFound) {
   BGSModelMaterialSwap &model = bipedModel[aeSex];
   const char *name = model.methods->GetModel(&model);
   if (name && *name) {
-    BSStaticStringT<260> cbuf, cext;
-    FilePathUtilities_SplitExt(name, cbuf, cext);
-    BSModelDB::NameContext ctx(cbuf.c_str());
-    char cpath[260];
-    FormatTextBuffer(cpath, sizeof(cpath), "%s.sclp", ctx.pName);
+    BSStaticStringT<260> cpath, cext;
+    FilePathUtilities_SplitExt(name, cpath, cext);
+    BSModelDB::NameContext ctx(cpath.c_str());
+    char cbuf[260];
+    FormatTextBuffer(cbuf, sizeof(cbuf), "%s.sclp", ctx.pName);
     Json::Value kroot(Json::nullValue);
-    if (ReadJSONFile(cpath, kroot) && kroot.size()) {
+    if (ReadJSONFile(cbuf, kroot) && kroot.size()) {
       delete pScaleModifiers[aeSex];
       pScaleModifiers[aeSex] = new ScaleMap;
       unsigned count = kroot.size();
@@ -1428,12 +1428,12 @@ void TESObjectARMA::TESObjectARMA_UpdateRangeValues()
         if (name && *name) {
             size_t len = strlen(name);
             if (name[len - 6] == '_') {
-                char buf[260];
-                FormatTextBuffer(buf, 260, "%s\\%s", "Meshes", name);
-                size_t n = strlen(buf);
+                char psearch[260];
+                FormatTextBuffer(psearch, 260, "%s\\%s", "Meshes", name);
+                size_t n = strlen(psearch);
                 for (count = 0; count <= 9; ++count) {
-                    buf[n - 5] = (char)('0' + count);
-                    if (!TESModelDB_ExistsIn(buf))
+                    psearch[n - 5] = (char)('0' + count);
+                    if (!TESModelDB_ExistsIn(psearch))
                         break;
                 }
             }
@@ -1452,9 +1452,9 @@ public:
     void* TESObjectARMA_GetTextureCount(int index);
 };
 
-void* TESObjectARMA::TESObjectARMA_GetTextureCount(int index)
+void* TESObjectARMA::TESObjectARMA_GetTextureCount(int aeSex)
 {
-    void* entry = ((void**)(this + 0x1e0))[index];
+    void* entry = ((void**)(this + 0x1e0))[aeSex];
     if (entry != nullptr)
     {
         return BGSListForm_QSizeOfArray(entry);
@@ -1506,10 +1506,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool TESObjectARMA_lambda_23ff41c2_operator_call(const uint32_t& key, void* const& item)
+bool TESObjectARMA_lambda_23ff41c2_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -1522,10 +1522,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool TESObjectARMA_lambda_682205f3_operator_call(const uint32_t& key, void* const& item)
+bool TESObjectARMA_lambda_682205f3_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -1538,10 +1538,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool TESObjectARMA_lambda_3145ecc9_operator_call(const uint32_t& key, void* const& item)
+bool TESObjectARMA_lambda_3145ecc9_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -1563,9 +1563,9 @@ namespace ns_TESObjectARMA_lambda_23f25ee9_helper_func_cdecl {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool TESObjectARMA_lambda_23f25ee9_helper_func_cdecl(void** handle)
+bool TESObjectARMA_lambda_23f25ee9_helper_func_cdecl(void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_TESObjectARMA_lambda_23f25ee9_helper_func_cdecl
@@ -1577,10 +1577,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool TESObjectARMA_lambda_2b61371f_operator_call(void* context, ManagedObject* const& object)
+bool TESObjectARMA_lambda_2b61371f_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1597,10 +1597,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool TESObjectARMA_lambda_2b61371f_helper_func_cdecl(ManagedObject* const& object)
+bool TESObjectARMA_lambda_2b61371f_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1617,10 +1617,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool TESObjectARMA_lambda_1e444ad6_operator_call(void* context, ManagedObject* const& object)
+bool TESObjectARMA_lambda_1e444ad6_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -1637,10 +1637,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool TESObjectARMA_lambda_1e444ad6_helper_func_cdecl(ManagedObject* const& object)
+bool TESObjectARMA_lambda_1e444ad6_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -1657,12 +1657,12 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BSFixedString_NiPoint3_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
 
 // Inserts a key and value into the table, growing it until the insert succeeds.
-void BSTScatterTableBase_SetAtImpl_BSFixedString_NiPoint3_BSTScatterTableKernel(ScatterTable* table, const uint64_t* key, uint64_t value, uint64_t extra)
+void BSTScatterTableBase_SetAtImpl_BSFixedString_NiPoint3_BSTScatterTableKernel(ScatterTable* table, const uint64_t* aKey, uint64_t aValue, uint64_t arPreviousValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_BSFixedString_NiPoint3_NoOpPreviousValueFunctor(table, table->entries, keyHash, key, value, extra)) {
+    while (!BSTScatterTableKernel_SetAt_BSFixedString_NiPoint3_NoOpPreviousValueFunctor(table, table->entries, keyHash, aKey, aValue, arPreviousValue)) {
         BSTScatterTableBase_Rehash_BSFixedString_NiPoint3(table);
     }
 }
@@ -1694,12 +1694,12 @@ struct Result {
     uint32_t unk10;
 };
 
-extern "C" Result* BSTScatterTableDefaultKVStorage_BSFixedString_NiPoint3_ctor(Result* self, const void* other, const uint32_t* src)
+extern "C" Result* BSTScatterTableDefaultKVStorage_BSFixedString_NiPoint3_ctor(Result* self, const void* aKey, const uint32_t* aValue)
 {
-    BSFixedString_ctor_2(&self->str, other);
-    self->unk08 = src[0];
-    self->unk0c = src[1];
-    self->unk10 = src[2];
+    BSFixedString_ctor_2(&self->str, aKey);
+    self->unk08 = aValue[0];
+    self->unk0c = aValue[1];
+    self->unk10 = aValue[2];
     return self;
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_NiPoint3_ctor
@@ -1719,12 +1719,12 @@ struct NamedPointEntry {
 
 // src: reasoned
 NamedPointEntry* BSTScatterTableEntry_ctor_NiPoint3(NamedPointEntry* self,
-                               void* owner,
-                               const char* nameText,
-                               const NiPoint3* position) {
-    BSFixedString_ctor_2(&self->name, nameText);
-    self->position = *position;
-    self->owner = owner;
+                               void* apNext,
+                               const char* aKey,
+                               const NiPoint3* aValue) {
+    BSFixedString_ctor_2(&self->name, aKey);
+    self->position = *aValue;
+    self->owner = apNext;
     return self;
 }
 }   // namespace ns_BSTScatterTableEntry_ctor_NiPoint3
@@ -1967,10 +1967,10 @@ struct TESRacePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void TESRacePtrArray::Clear(bool freeMemory)
+void TESRacePtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -2053,13 +2053,13 @@ struct Table {
     uint32_t freeCount;
     uint32_t cursor;
 };
-Entry* BSTScatterTableKernel_GetNewEntry_BSFixedString_NiPoint3(Table* t, Entry* entries) {
+Entry* BSTScatterTableKernel_GetNewEntry_BSFixedString_NiPoint3(Table* t, Entry* apTable) {
     Entry* found = 0;
     if (t->freeCount) {
         uint32_t mask = t->cap - 1;
         do {
             t->cursor = (t->cursor - 1) & mask;
-            Entry* e = &entries[t->cursor];
+            Entry* e = &apTable[t->cursor];
             if (!e->next) {
                 found = e;
             }
@@ -2155,9 +2155,9 @@ struct CharPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTArray_TESRace_BSTArrayHeapAllocator_MoveItems(CharPtrArray* array, uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTArray_TESRace_BSTArrayHeapAllocator_MoveItems(CharPtrArray* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    array->MoveItems(array->data, destIndex, srcIndex, count, sizeof(char*));
+    array->MoveItems(array->data, aiDestIndex, aiSrcIndex, aiCount, sizeof(char*));
 }
 }   // namespace ns_BSTArray_TESRace_BSTArrayHeapAllocator_MoveItems
 
@@ -2274,12 +2274,12 @@ inline SetEntry* GetFreeEntry(SetTable* table, SetEntry* entries)
 }
 
 // Inserts a copy of value at its hash slot; a slot held by another chain's entry is moved to a free slot first.
-bool BSTScatterTableKernel_SetAt_BSFixedString_NiPoint3_BSTScatterTableHeapAllocator(SetTable* table, SetEntry* entries, uint32_t hash, const SetEntry* value)
+bool BSTScatterTableKernel_SetAt_BSFixedString_NiPoint3_BSTScatterTableHeapAllocator(SetTable* table, SetEntry* entries, uint32_t auiHashValue, const SetEntry* apEntry)
 {
     if (entries) {
-    SetEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
+    SetEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
     if (!bucket->next) {
-        memcpy_s(bucket, sizeof(*bucket), value, sizeof(*value));
+        memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
         bucket->next = table->chainEnd;
         --table->freeCount;
         return true;
@@ -2289,7 +2289,7 @@ bool BSTScatterTableKernel_SetAt_BSFixedString_NiPoint3_BSTScatterTableHeapAlloc
     BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
     SetEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
     if (bucket == home) {
-        memcpy_s(freeEntry, sizeof(*freeEntry), value, sizeof(*value));
+        memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
         freeEntry->next = bucket->next;
         bucket->next = freeEntry;
     } else {
@@ -2298,7 +2298,7 @@ bool BSTScatterTableKernel_SetAt_BSFixedString_NiPoint3_BSTScatterTableHeapAlloc
         }
         memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
         home->next = freeEntry;
-        memcpy_s(bucket, sizeof(*bucket), value, sizeof(*value));
+        memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
         bucket->next = table->chainEnd;
     }
     return true;
@@ -2313,13 +2313,13 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSFixedString_NiPoint3_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_BSFixedString_NiPoint3(HashMap* map);
 
-void BSTScatterTableBase_SetAtImpl_BSFixedString_NiPoint3_BSTScatterTableHeapAllocator(HashMap* map, void** key, void** value)
+void BSTScatterTableBase_SetAtImpl_BSFixedString_NiPoint3_BSTScatterTableHeapAllocator(HashMap* map, void** aKey, void** aValue)
 {
     bool result;
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_BSFixedString_NiPoint3_NoOpPreviousValueFunctor(map, map->entries, keyHash, key, value, &result))
+    while (!BSTScatterTableKernel_SetAt_BSFixedString_NiPoint3_NoOpPreviousValueFunctor(map, map->entries, keyHash, aKey, aValue, &result))
         BSTScatterTableBase_Rehash_BSFixedString_NiPoint3(map);
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_NiPoint3_BSTScatterTableHeapAllocator

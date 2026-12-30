@@ -375,9 +375,9 @@ struct Object
 
 void Scaleform_Alg_UpperBoundSliced(void* object, void* reserved, void* data, void* source, void* context);
 
-void Scaleform_Alg_UpperBound(Object* object, void* source, void* context)
+void Scaleform_Alg_UpperBound(Object* arr, void* val, void* less)
 {
-    Scaleform_Alg_UpperBoundSliced(object, 0, object->unknown008, source, context);
+    Scaleform_Alg_UpperBoundSliced(arr, 0, arr->unknown008, val, less);
 }
 }   // namespace ns_Scaleform_Alg_UpperBound
 
@@ -560,15 +560,15 @@ struct NameTableRef {
 };
 
 // Returns the slot that holds name in the chain starting at home, or -1.
-int64_t Scaleform_HashSetBase_findIndexCore_StringLH_HashNode_uint(NameTableRef* ref, const uintptr_t* name, int64_t home) {
+int64_t Scaleform_HashSetBase_findIndexCore_StringLH_HashNode_uint(NameTableRef* ref, const uintptr_t* key, int64_t hashValue) {
     NameTable* table = ref->table;
-    NameSlot* slot = &table->slots[home];
-    int64_t index = home;
-    if (slot->next == -2 || slot->home != home) {
+    NameSlot* slot = &table->slots[hashValue];
+    int64_t index = hashValue;
+    if (slot->next == -2 || slot->home != hashValue) {
         return -1;
     }
     for (;;) {
-        if (slot->home == home && strcmp(GetText(slot->name), GetText(*name)) == 0) {
+        if (slot->home == hashValue && strcmp(GetText(slot->name), GetText(*key)) == 0) {
             return index;
         }
         index = slot->next;
@@ -684,7 +684,7 @@ struct SpriteDef
 };
 
 // src: placeholder name; the PDB names this Scaleform::GFx::SpriteDef::SpriteDef
-SpriteDef* Scaleform_GFx_SpriteDef_ctor(SpriteDef* object, void* source)
+SpriteDef* Scaleform_GFx_SpriteDef_ctor(SpriteDef* object, void* pmd)
 {
     object->vfptr = (void*)Scaleform_GFx_Resource_vftable;
 
@@ -696,7 +696,7 @@ SpriteDef* Scaleform_GFx_SpriteDef_ctor(SpriteDef* object, void* source)
 
     object->unk10 = 0;
     object->flags = 262144;
-    (&object->source)[0] = source;
+    (&object->source)[0] = pmd;
 
     (&object->vfptr)[0] = (void*)Scaleform_GFx_SpriteDef_vftable;
     object->unk28 = 0;
@@ -723,10 +723,10 @@ struct StreamContext
 	unsigned int u18;
 };
 
-StreamContext* Scaleform_GFx_StreamContext_ctor(StreamContext* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2)
+StreamContext* Scaleform_GFx_StreamContext_ctor(StreamContext* apThis, unsigned __int64 pdata, unsigned __int64 sz)
 {
-	apThis->u0 = auiArg1;
-	apThis->u8 = auiArg2;
+	apThis->u0 = pdata;
+	apThis->u8 = sz;
 	apThis->u10 = 0;
 	apThis->u18 = 0;
 	return apThis;
@@ -2762,9 +2762,9 @@ struct Stream
 
 int32_t Scaleform_GFx_Stream_GetTagEndPosition();
 
-int64_t Scaleform_GFx_PlaceObject2Tag_ComputeDataSize(Stream* object)
+int64_t Scaleform_GFx_PlaceObject2Tag_ComputeDataSize(Stream* pin)
 {
-    int32_t value = object->FilePos - object->DataSize + object->Pos;
+    int32_t value = pin->FilePos - pin->DataSize + pin->Pos;
     return Scaleform_GFx_Stream_GetTagEndPosition() - value;
 }
 }   // namespace ns_Scaleform_GFx_PlaceObject2Tag_ComputeDataSize
@@ -2781,9 +2781,9 @@ struct Stream
 
 int32_t Scaleform_GFx_Stream_GetTagEndPosition();
 
-int64_t Scaleform_GFx_PlaceObject3Tag_ComputeDataSize(Stream* object)
+int64_t Scaleform_GFx_PlaceObject3Tag_ComputeDataSize(Stream* pin)
 {
-    int32_t value = object->field054 - object->field050 + object->field04c;
+    int32_t value = pin->field054 - pin->field050 + pin->field04c;
     return Scaleform_GFx_Stream_GetTagEndPosition() - value;
 }
 }   // namespace ns_Scaleform_GFx_PlaceObject3Tag_ComputeDataSize
@@ -2800,9 +2800,9 @@ struct Stream
 
 int32_t Scaleform_GFx_Stream_GetTagEndPosition();
 
-int64_t Scaleform_GFx_PlaceObjectTag_ComputeDataSize(Stream* object)
+int64_t Scaleform_GFx_PlaceObjectTag_ComputeDataSize(Stream* pin)
 {
-    int32_t value = object->field054 - object->field050 + object->field04c;
+    int32_t value = pin->field054 - pin->field050 + pin->field04c;
     return Scaleform_GFx_Stream_GetTagEndPosition() - value;
 }
 }   // namespace ns_Scaleform_GFx_PlaceObjectTag_ComputeDataSize
@@ -2821,8 +2821,8 @@ struct SnapshotElement {
     int value;
 };
 
-int Scaleform_GFx_TimelineSnapshot_DepthLess(int x, const SnapshotElement* o) {
-    return x < o->value;
+int Scaleform_GFx_TimelineSnapshot_DepthLess(int depth, const SnapshotElement* pse) {
+    return depth < pse->value;
 }
 }   // namespace ns_Scaleform_GFx_TimelineSnapshot_DepthLess
 
@@ -2845,10 +2845,10 @@ struct LoadProcess
     void EnterSpriteDef(unsigned __int64 auiArg1);
 };
 
-void LoadProcess::EnterSpriteDef(unsigned __int64 auiArg1)
+void LoadProcess::EnterSpriteDef(unsigned __int64 psprite)
 {
 	u3b8 = 1;
-	u3c0 = auiArg1;
+	u3c0 = psprite;
 }
 }   // namespace ns_Scaleform_GFx_LoadProcess_EnterSpriteDef
 
@@ -2999,11 +2999,11 @@ struct GFxPlaceObjectUnpacked {
 ASStringManager* Scaleform_GFx_InteractiveObject_GetStringManager(DisplayObjContainer* obj);
 void Scaleform_GFx_ASStringNode_ReleaseNode(ASStringNode* c);
 
-void Scaleform_GFx_GFxPlaceObjectUnpacked_Execute(GFxPlaceObjectUnpacked* self, DisplayObjContainer* obj)
+void Scaleform_GFx_GFxPlaceObjectUnpacked_Execute(GFxPlaceObjectUnpacked* self, DisplayObjContainer* m)
 {
-    ASStringNode* held = &Scaleform_GFx_InteractiveObject_GetStringManager(obj)->EmptyStringNode;
+    ASStringNode* held = &Scaleform_GFx_InteractiveObject_GetStringManager(m)->EmptyStringNode;
     ++held->RefCount;
-    obj->Dispatch(&self->unk10, &held, 0, 0, -1, 4, 0, 0);
+    m->Dispatch(&self->unk10, &held, 0, 0, -1, 4, 0, 0);
     ASStringNode* part = held;
     if (--part->RefCount == 0)
         Scaleform_GFx_ASStringNode_ReleaseNode(part);
@@ -3034,10 +3034,10 @@ struct RemoveObjectTag
 
 void Scaleform_GFx_DisplayObjContainer_RemoveDisplayObject_int(uint64_t object, uint16_t first, uint32_t* out);
 
-void Scaleform_GFx_RemoveObjectTag_Execute(RemoveObjectTag* object, uint64_t value)
+void Scaleform_GFx_RemoveObjectTag_Execute(RemoveObjectTag* object, uint64_t m)
 {
     uint32_t result = object->unknown010;
-    Scaleform_GFx_DisplayObjContainer_RemoveDisplayObject_int(value, object->unknown008, &result);
+    Scaleform_GFx_DisplayObjContainer_RemoveDisplayObject_int(m, object->unknown008, &result);
 }
 }   // namespace ns_Scaleform_GFx_RemoveObjectTag_Execute
 
@@ -3577,9 +3577,9 @@ struct SnapshotElement {
     long long value;
 };
 
-long long Scaleform_List_GetNext_GFx_SpriteDef(SnapshotElement* self)
+long long Scaleform_List_GetNext_GFx_SpriteDef(SnapshotElement* p)
 {
-    return self->value;
+    return p->value;
 }
 }   // namespace ns_Scaleform_List_GetNext_GFx_SpriteDef
 
@@ -3698,9 +3698,9 @@ struct Object
     Entry* entries;
 };
 
-Entry* Scaleform_GFx_SpriteDef_GetPlaylist(Object* object, Entry* result, int32_t index)
+Entry* Scaleform_GFx_SpriteDef_GetPlaylist(Object* object, Entry* result, int32_t frameNumber)
 {
-    Entry* entry = &object->entries[index];
+    Entry* entry = &object->entries[frameNumber];
     result->value = entry->value;
     result->tag = entry->tag;
     return result;
@@ -3910,13 +3910,13 @@ struct PointerVector {
 };
 
 // Inserts item at index, shifting the tail up by one.
-void Scaleform_ArrayBase_InsertAt_TimelineSnapshot(PointerVector* vector, size_t index, void* const& item) {
+void Scaleform_ArrayBase_InsertAt_TimelineSnapshot(PointerVector* vector, size_t index, void* const& val) {
     Scaleform_ArrayDataDH_Resize_TimelineSnapshot(vector, vector->size + 1);
     size_t size = vector->size;
     if (index < size - 1) {
         memmove_2(&vector->data[index + 1], &vector->data[index], (size - index - 1) * sizeof(void*));
     }
-    vector->data[index] = item;
+    vector->data[index] = val;
 }
 }   // namespace ns_Scaleform_ArrayBase_InsertAt_TimelineSnapshot
 
@@ -3953,14 +3953,14 @@ struct TimelineDef {
     virtual void unk58(ElementArray* out, uint32_t index);
 };
 
-void Scaleform_GFx_TimelineSnapshot_MakeSnapshot(void* arg, TimelineDef* source, uint32_t startIndex, uint32_t endIndex)
+void Scaleform_GFx_TimelineSnapshot_MakeSnapshot(void* arg, TimelineDef* pdef, uint32_t startFrame, uint32_t endFrame)
 {
-    if (startIndex > endIndex)
+    if (startFrame > endFrame)
         return;
 
-    for (uint32_t index = startIndex; index <= endIndex; ++index) {
+    for (uint32_t index = startFrame; index <= endFrame; ++index) {
         ElementArray elements;
-        source->unk58(&elements, index);
+        pdef->unk58(&elements, index);
         for (uint32_t i = 0; i < elements.size; ++i) {
             elements.data[i]->unk30(arg, index);
         }
@@ -4598,16 +4598,16 @@ struct GrowBuffer
 
 void Scaleform_ArrayDataBase_Reserve_TimelineSnapshot(GrowBuffer* buffer, void* context, unsigned long long newCapacity);
 
-void Scaleform_ArrayDataBase_ResizeNoConstruct_TimelineSnapshot(GrowBuffer* buffer, void* context, unsigned long long count)
+void Scaleform_ArrayDataBase_ResizeNoConstruct_TimelineSnapshot(GrowBuffer* buffer, void* pheapAddr, unsigned long long newSize)
 {
-    if (count < buffer->size) {
-        if (count < (buffer->capacity >> 1)) {
-            Scaleform_ArrayDataBase_Reserve_TimelineSnapshot(buffer, context, count);
+    if (newSize < buffer->size) {
+        if (newSize < (buffer->capacity >> 1)) {
+            Scaleform_ArrayDataBase_Reserve_TimelineSnapshot(buffer, pheapAddr, newSize);
         }
-    } else if (count > buffer->capacity) {
-        Scaleform_ArrayDataBase_Reserve_TimelineSnapshot(buffer, context, count + (count >> 2));
+    } else if (newSize > buffer->capacity) {
+        Scaleform_ArrayDataBase_Reserve_TimelineSnapshot(buffer, pheapAddr, newSize + (newSize >> 2));
     }
-    buffer->size = count;
+    buffer->size = newSize;
 }
 }   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_TimelineSnapshot
 
@@ -4628,13 +4628,13 @@ void Scaleform_ArrayDataBase_Reserve_TimelineDef_264(Container* self, void* allo
 // Sets the item count, reallocating the block when the new count leaves too little
 // room (below half the capacity) or does not fit (above the capacity; the block then
 // grows by 25%).
-void Scaleform_ArrayDataBase_ResizeNoConstruct_TimelineDef(Container* self, void* allocator, uint64_t newSize)
+void Scaleform_ArrayDataBase_ResizeNoConstruct_TimelineDef(Container* self, void* pheapAddr, uint64_t newSize)
 {
     if (newSize < self->size) {
         if (newSize < (self->capacity >> 1))
-            Scaleform_ArrayDataBase_Reserve_TimelineDef_264(self, allocator, newSize);
+            Scaleform_ArrayDataBase_Reserve_TimelineDef_264(self, pheapAddr, newSize);
     } else if (newSize > self->capacity) {
-        Scaleform_ArrayDataBase_Reserve_TimelineDef_264(self, allocator, newSize + (newSize >> 2));
+        Scaleform_ArrayDataBase_Reserve_TimelineDef_264(self, pheapAddr, newSize + (newSize >> 2));
     }
     self->size = newSize;
 }

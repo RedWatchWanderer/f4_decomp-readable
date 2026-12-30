@@ -66,9 +66,9 @@ struct Object
 };
 
 
-void cleanupLoadedObjecthkbStringCondition(Object* apArg1)
+void cleanupLoadedObjecthkbStringCondition(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkbStringCondition
 
@@ -90,10 +90,10 @@ void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void* object, int arg);
 
 void* getVtablehkbStringCondition()
 {
-    Object object;
-    object.vtbl = &hkbStringCondition_vftable;
-    hkStringPtr_ctor_hkFinishLoadedObjectFlag(&object.subObject, 0);
-    return object.vtbl;
+    Object u;
+    u.vtbl = &hkbStringCondition_vftable;
+    hkStringPtr_ctor_hkFinishLoadedObjectFlag(&u.subObject, 0);
+    return u.vtbl;
 }
 }   // namespace ns_getVtablehkbStringCondition
 

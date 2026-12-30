@@ -124,9 +124,9 @@ struct Object2
 };
 
 
-void* hkDebugDisplayProcess_addGeometry(hkDebugDisplayProcess* apArg1, void* apArg2, void* apArg3, void* apArg4, void* apArg5, int apArg6, void* apArg7)
+void* hkDebugDisplayProcess_addGeometry(hkDebugDisplayProcess* apArg1, void* apArg2, void* geometries, void* transform, void* id, int tag, void* shapeIdHint)
 {
-    (((hkDebugDisplayProcess*)((uint8_t*)apArg1 - 0x10))->m0)->vf1(apArg2, apArg3, apArg4, apArg5, apArg6, apArg7, 0);
+    (((hkDebugDisplayProcess*)((uint8_t*)apArg1 - 0x10))->m0)->vf1(apArg2, geometries, transform, id, tag, shapeIdHint, 0);
     return apArg2;
 }
 }   // namespace ns_hkDebugDisplayProcess_addGeometry
@@ -150,9 +150,9 @@ struct Object2
 };
 
 
-void* hkDebugDisplayProcess_addGeometryInstance(Object* apArg1, void* apArg2, void* apArg3, void* apArg4, void* apArg5, int apArg6, void* apArg7)
+void* hkDebugDisplayProcess_addGeometryInstance(Object* apArg1, void* apArg2, void* instID, void* transform, void* id, int tag, void* shapeIdHint)
 {
-    (((Object*)((uint8_t*)apArg1 - 0x10))->m0)->vf3(apArg2, apArg3, apArg4, apArg5, apArg6, apArg7);
+    (((Object*)((uint8_t*)apArg1 - 0x10))->m0)->vf3(apArg2, instID, transform, id, tag, shapeIdHint);
     return apArg2;
 }
 }   // namespace ns_hkDebugDisplayProcess_addGeometryInstance
@@ -262,10 +262,10 @@ public:
 };
 
 // src: PC_PDB_2019 0x1418ea110
-unsigned __int64 hkDebugDisplayProcess::setGeometryTransparency(unsigned __int64 alphaBits, unsigned __int64 id, int tag, int extra)
+unsigned __int64 hkDebugDisplayProcess::setGeometryTransparency(unsigned __int64 alphaBits, unsigned __int64 color, int id, int tag)
 {
     Target* target = *(Target**)((char*)this - 0x10);
-    target->setGeometryTransparency(alphaBits, id, tag, extra);
+    target->setGeometryTransparency(alphaBits, color, id, tag);
     return alphaBits;
 }
 }   // namespace ns_hkDebugDisplayProcess_setGeometryColor
@@ -386,9 +386,9 @@ struct Object2
 };
 
 
-void* hkDebugDisplayProcess_skinGeometry(Object* apArg1, void* apArg2, void* apArg3, void* apArg4, void* apArg5, int apArg6, void* apArg7, int apArg8)
+void* hkDebugDisplayProcess_skinGeometry(Object* apArg1, void* apArg2, void* ids, void* numIds, void* poseModel, int numPoseModel, void* worldFromModel, int tag)
 {
-    (((Object*)((uint8_t*)apArg1 - 0x10))->m0)->vf11(apArg2, apArg3, apArg4, apArg5, apArg6, apArg7, apArg8);
+    (((Object*)((uint8_t*)apArg1 - 0x10))->m0)->vf11(apArg2, ids, numIds, poseModel, numPoseModel, worldFromModel, tag);
     return apArg2;
 }
 }   // namespace ns_hkDebugDisplayProcess_skinGeometry
@@ -613,9 +613,9 @@ struct Object2
 };
 
 
-void* hkDebugDisplayProcess_displayTriangle(Object* apArg1, void* apArg2, void* apArg3, void* apArg4, void* apArg5, int apArg6, int apArg7, int apArg8)
+void* hkDebugDisplayProcess_displayTriangle(Object* apArg1, void* apArg2, void* a, void* b, void* c, int color, int id, int tag)
 {
-    (((Object*)((uint8_t*)apArg1 - 0x10))->m0)->vf18(apArg2, apArg3, apArg4, apArg5, apArg6, apArg7, apArg8);
+    (((Object*)((uint8_t*)apArg1 - 0x10))->m0)->vf18(apArg2, a, b, c, color, id, tag);
     return apArg2;
 }
 }   // namespace ns_hkDebugDisplayProcess_displayTriangle
@@ -671,9 +671,9 @@ struct Object2
 };
 
 
-void* hkDebugDisplayProcess_displayLine2d(Object* apArg1, void* apArg2, void* apArg3, void* apArg4, int apArg5, int apArg6, int apArg7)
+void* hkDebugDisplayProcess_displayLine2d(Object* apArg1, void* apArg2, void* start, void* end, int color, int id, int tag)
 {
-    (((Object*)((uint8_t*)apArg1 - 0x10))->m0)->vf22(apArg2, apArg3, apArg4, apArg5, apArg6, apArg7);
+    (((Object*)((uint8_t*)apArg1 - 0x10))->m0)->vf22(apArg2, start, end, color, id, tag);
     return apArg2;
 }
 }   // namespace ns_hkDebugDisplayProcess_displayLine2d
@@ -890,9 +890,9 @@ struct Object2
 };
 
 
-void* hkDebugDisplayProcess_display3dText(Object* apArg1, void* apArg2, void* apArg3, void* apArg4, int apArg5, int apArg6, int apArg7)
+void* hkDebugDisplayProcess_display3dText(Object* apArg1, void* apArg2, void* text, void* pos, int color, int id, int tag)
 {
-    (((Object*)((uint8_t*)apArg1 - 0x10))->m0)->vf20(apArg2, apArg3, apArg4, apArg5, apArg6, apArg7);
+    (((Object*)((uint8_t*)apArg1 - 0x10))->m0)->vf20(apArg2, text, pos, color, id, tag);
     return apArg2;
 }
 }   // namespace ns_hkDebugDisplayProcess_display3dText
@@ -940,10 +940,10 @@ struct SubObject {
 };
 
 // src: PC_PDB_2019 0x1418ea570
-void* hkDebugDisplayProcess_displayAnnotation(SubObject* self, void* arg2, int arg3, int arg4, int arg5)
+void* hkDebugDisplayProcess_displayAnnotation(SubObject* self, void* arg2, int text, int id, int tag)
 {
     Holder* holder = (Holder*)((char*)self - 0x10);
-    holder->handler->v25(arg2, arg3, arg4, arg5);
+    holder->handler->v25(arg2, text, id, tag);
     return arg2;
 }
 }   // namespace ns_hkDebugDisplayProcess_displayAnnotation
@@ -996,9 +996,9 @@ struct Object2
 
 // src: PC_PDB_2019 names this hkDebugDisplayProcess::displayGeometry (the overload with a transform); that member
 // name is already bound to another address in the shared map, so the placeholder stays
-void* hkDebugDisplayProcess_displayGeometry_hkTransformf(Object* apArg1, void* apArg2, void* apArg3, void* apArg4, int apArg5, int apArg6, int apArg7)
+void* hkDebugDisplayProcess_displayGeometry_hkTransformf(Object* apArg1, void* apArg2, void* geometries, void* transform, int color, int id, int tag)
 {
-    (((Object*)((uint8_t*)apArg1 - 0x10))->m0)->vf28(apArg2, apArg3, apArg4, apArg5, apArg6, apArg7);
+    (((Object*)((uint8_t*)apArg1 - 0x10))->m0)->vf28(apArg2, geometries, transform, color, id, tag);
     return apArg2;
 }
 }   // namespace ns_hkDebugDisplayProcess_displayGeometry_hkTransformf
@@ -1009,9 +1009,9 @@ struct Target {
     virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7(); virtual void s8(); virtual void s9(); virtual void s10(); virtual void s11(); virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15(); virtual void s16(); virtual void s17(); virtual void s18(); virtual void s19(); virtual void s20(); virtual void s21(); virtual void s22(); virtual void s23(); virtual void s24(); virtual void s25(); virtual void s26();
     virtual hkResult* displayGeometry(hkResult* ret, const hkVector4f& position, unsigned int color, int id, int tag);
 };
-hkResult* hkDebugDisplayProcess_displayGeometry(char* thiz, hkResult* ret, const hkVector4f& position, unsigned int color, int id, int tag) {
+hkResult* hkDebugDisplayProcess_displayGeometry(char* thiz, hkResult* ret, const hkVector4f& geometries, unsigned int color, int id, int tag) {
     Target* t = *(Target**)(thiz - 0x10);
-    t->displayGeometry(ret, position, color, id, tag);
+    t->displayGeometry(ret, geometries, color, id, tag);
     return ret;
 }
 }   // namespace ns_hkDebugDisplayProcess_displayGeometry
@@ -1156,10 +1156,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkDebugDisplayProcess_operator_new(unsigned long long value)
+void hkDebugDisplayProcess_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkDebugDisplayProcess_operator_new
 
@@ -1184,13 +1184,13 @@ typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
-void hkProcess_operator_delete(int64_t argument1)
+void hkProcess_operator_delete(int64_t p)
 {
   int64_t value1;
 
-  if (argument1 != 0) {
+  if (p != 0) {
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(argument1), (uint64_t)(0x30));
+    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(p), (uint64_t)(0x30));
   }
   return;
 }
@@ -1466,10 +1466,10 @@ struct Object2
 };
 
 
-int hkProcess_getConsumableCommands(hkProcess* apArg1, Object* apArg2, Object2* apArg3)
+int hkProcess_getConsumableCommands(hkProcess* apArg1, Object* commands, Object2* numCommands)
 {
-    apArg2->m0 = 0;
-    apArg3->m0 = 0;
+    commands->m0 = 0;
+    numCommands->m0 = 0;
     return 0;
 }
 }   // namespace ns_hkProcess_getConsumableCommands

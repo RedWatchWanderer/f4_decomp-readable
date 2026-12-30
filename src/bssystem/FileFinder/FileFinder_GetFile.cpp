@@ -31,7 +31,7 @@ uint8_t * FileFinder_GetFile_2(char *apName,uint32_t aeMode,uint32_t aiSize,uint
     uint32_t FVar1;
     uint8_t *v2;
     uint8_t *v3;
-    char s318 [784];
+    char pfileName [784];
 
     v3 = (uint8_t *)0x0;
     if (FileFinder_pFinder != (uint8_t *)0x0) {
@@ -45,15 +45,15 @@ uint8_t * FileFinder_GetFile_2(char *apName,uint32_t aeMode,uint32_t aiSize,uint
             }
         }
         else {
-            FVar1 = ((uint32_t)(((::FileFinder *)(FileFinder_pFinder))->Exist((char const *)(apName), s318, 0, aiArchiveType)));
+            FVar1 = ((uint32_t)(((::FileFinder *)(FileFinder_pFinder))->Exist((char const *)(apName), pfileName, 0, aiArchiveType)));
             if (FVar1 != 0) {
                 if (FVar1 == 2) {
-                    v3 = (uint8_t *)((uint8_t *)(::ArchiveManager::GetFile((char const *)(s318), aiSize, (::ARCHIVE_TYPE)(aiArchiveType))));
+                    v3 = (uint8_t *)((uint8_t *)(::ArchiveManager::GetFile((char const *)(pfileName), aiSize, (::ARCHIVE_TYPE)(aiArchiveType))));
                 }
                 else {
                     v2 = ((uint8_t *)(::AllocateDefaultAlignedBytes(0x1b0)));
                     if (v2 != (uint8_t *)0x0) {
-                        v3 = (uint8_t *)BSFile_ctor_char(v2,s318,aeMode,(uint64_t)aiSize,false);
+                        v3 = (uint8_t *)BSFile_ctor_char(v2,pfileName,aeMode,(uint64_t)aiSize,false);
                     }
                     (*(vfunc_t *)(*(vfunc_t **)(*(int64_t *)v3 + 0x48)))(v3,0,0);
                 }

@@ -143,29 +143,29 @@ inline bool IsPairFlagSet_14099c200(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery_14099c200(const _14099c200_ShapeA* a, const _14099c200_ShapeB* b) {
-    if (IsPairFlagSet_14099c200(a->flags) && IsPairFlagSet_14099c200(b->flags)) {
-        float f08 = a->inner.f08;
-        float f0c = a->inner.f0c;
+uint64_t DispatchRelativeShapeQuery_14099c200(const _14099c200_ShapeA* arShape1, const _14099c200_ShapeB* arShape2) {
+    if (IsPairFlagSet_14099c200(arShape1->flags) && IsPairFlagSet_14099c200(arShape2->flags)) {
+        float f08 = arShape1->inner.f08;
+        float f0c = arShape1->inner.f0c;
         _14099c200_Vec3 diff;
-        diff.x = a->inner.pos.x - b->inner.pos.x;
-        diff.y = a->inner.pos.y - b->inner.pos.y;
-        diff.z = a->inner.pos.z - b->inner.pos.z;
+        diff.x = arShape1->inner.pos.x - arShape2->inner.pos.x;
+        diff.y = arShape1->inner.pos.y - arShape2->inner.pos.y;
+        diff.z = arShape1->inner.pos.z - arShape2->inner.pos.z;
         _14099c200_Query q;
         q.u03 = 0;
         q.u00 = 0;
         q.u02 = CombatMathUtilities_ShapeT_uiShapeType_Sphere_address;
-        q.u04 = a->inner.u04;
+        q.u04 = arShape1->inner.u04;
         q.f08 = f08;
         q.f0c = f0c;
-        q.f10 = a->inner.f10;
-        q.f14 = a->inner.f14;
+        q.f10 = arShape1->inner.f10;
+        q.f14 = arShape1->inner.f14;
         q.pos.x = diff.x;
         q.pos.y = diff.y;
         q.pos.z = diff.z;
-        return CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_SweptShape_Sphere_2(&q, &b->inner);
+        return CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_SweptShape_Sphere_2(&q, &arShape2->inner);
     }
-    return CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_2(a, b);
+    return CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_2(arShape1, arShape2);
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_4
 
@@ -227,29 +227,29 @@ inline bool IsPairFlagSet_14099c2c0(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery_14099c2c0(const _14099c2c0_ShapeA* a, const _14099c2c0_ShapeB* b) {
-    if (IsPairFlagSet_14099c2c0(a->flags) && IsPairFlagSet_14099c2c0(b->flags)) {
-        float f08 = a->inner.f08;
-        float f0c = a->inner.f0c;
+uint64_t DispatchRelativeShapeQuery_14099c2c0(const _14099c2c0_ShapeA* arShape1, const _14099c2c0_ShapeB* arShape2) {
+    if (IsPairFlagSet_14099c2c0(arShape1->flags) && IsPairFlagSet_14099c2c0(arShape2->flags)) {
+        float f08 = arShape1->inner.f08;
+        float f0c = arShape1->inner.f0c;
         _14099c2c0_Vec3 diff;
-        diff.x = a->inner.pos.x - b->inner.pos.x;
-        diff.y = a->inner.pos.y - b->inner.pos.y;
-        diff.z = a->inner.pos.z - b->inner.pos.z;
+        diff.x = arShape1->inner.pos.x - arShape2->inner.pos.x;
+        diff.y = arShape1->inner.pos.y - arShape2->inner.pos.y;
+        diff.z = arShape1->inner.pos.z - arShape2->inner.pos.z;
         _14099c2c0_Query q;
         q.u03 = 0;
         q.u00 = 0;
         q.u02 = CombatMathUtilities_ShapeT_uiShapeType_Sphere_address;
-        q.u04 = a->inner.u04;
+        q.u04 = arShape1->inner.u04;
         q.f08 = f08;
         q.f0c = f0c;
-        q.f10 = a->inner.f10;
-        q.f14 = a->inner.f14;
+        q.f10 = arShape1->inner.f10;
+        q.f14 = arShape1->inner.f14;
         q.pos.x = diff.x;
         q.pos.y = diff.y;
         q.pos.z = diff.z;
-        return CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_AABB_5(&q, &b->inner);
+        return CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_AABB_5(&q, &arShape2->inner);
     }
-    return CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_AABB(a, b);
+    return CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_AABB(arShape1, arShape2);
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_AABB_4
 
@@ -312,29 +312,29 @@ inline bool IsPairFlagSet_14099c380(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery_14099c380(const _14099c380_ShapeA* a, const _14099c380_ShapeB* b) {
-    if (IsPairFlagSet_14099c380(a->flags) && IsPairFlagSet_14099c380(b->flags)) {
-        float f08 = a->inner.f08;
-        float f0c = a->inner.f0c;
+uint64_t DispatchRelativeShapeQuery_14099c380(const _14099c380_ShapeA* arShape1, const _14099c380_ShapeB* arShape2) {
+    if (IsPairFlagSet_14099c380(arShape1->flags) && IsPairFlagSet_14099c380(arShape2->flags)) {
+        float f08 = arShape1->inner.f08;
+        float f0c = arShape1->inner.f0c;
         _14099c380_Vec3 diff;
-        diff.x = a->inner.pos.x - b->inner.pos.x;
-        diff.y = a->inner.pos.y - b->inner.pos.y;
-        diff.z = a->inner.pos.z - b->inner.pos.z;
+        diff.x = arShape1->inner.pos.x - arShape2->inner.pos.x;
+        diff.y = arShape1->inner.pos.y - arShape2->inner.pos.y;
+        diff.z = arShape1->inner.pos.z - arShape2->inner.pos.z;
         _14099c380_Query q;
         q.u03 = 0;
         q.u00 = 0;
         q.u02 = CombatMathUtilities_ShapeT_uiShapeType_Sphere_address;
-        q.u04 = a->inner.u04;
+        q.u04 = arShape1->inner.u04;
         q.f08 = f08;
         q.f0c = f0c;
-        q.f10 = a->inner.f10;
-        q.f14 = a->inner.f14;
+        q.f10 = arShape1->inner.f10;
+        q.f14 = arShape1->inner.f14;
         q.pos.x = diff.x;
         q.pos.y = diff.y;
         q.pos.z = diff.z;
-        return CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_Box_5(&q, &b->inner);
+        return CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_Box_5(&q, &arShape2->inner);
     }
-    return CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_Box(a, b);
+    return CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_Box(arShape1, arShape2);
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_Box_4
 
@@ -396,29 +396,29 @@ inline bool IsPairFlagSet_14099c440(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery_14099c440(const _14099c440_ShapeA* a, const _14099c440_ShapeB* b) {
-    if (IsPairFlagSet_14099c440(a->flags) && IsPairFlagSet_14099c440(b->flags)) {
-        float f08 = a->inner.f08;
-        float f0c = a->inner.f0c;
+uint64_t DispatchRelativeShapeQuery_14099c440(const _14099c440_ShapeA* arShape1, const _14099c440_ShapeB* arShape2) {
+    if (IsPairFlagSet_14099c440(arShape1->flags) && IsPairFlagSet_14099c440(arShape2->flags)) {
+        float f08 = arShape1->inner.f08;
+        float f0c = arShape1->inner.f0c;
         _14099c440_Vec3 diff;
-        diff.x = a->inner.pos.x - b->inner.pos.x;
-        diff.y = a->inner.pos.y - b->inner.pos.y;
-        diff.z = a->inner.pos.z - b->inner.pos.z;
+        diff.x = arShape1->inner.pos.x - arShape2->inner.pos.x;
+        diff.y = arShape1->inner.pos.y - arShape2->inner.pos.y;
+        diff.z = arShape1->inner.pos.z - arShape2->inner.pos.z;
         _14099c440_Query q;
         q.u03 = 0;
         q.u00 = 0;
         q.u02 = CombatMathUtilities_ShapeT_uiShapeType_Sphere_address;
-        q.u04 = a->inner.u04;
+        q.u04 = arShape1->inner.u04;
         q.f08 = f08;
         q.f0c = f0c;
-        q.f10 = a->inner.f10;
-        q.f14 = a->inner.f14;
+        q.f10 = arShape1->inner.f10;
+        q.f14 = arShape1->inner.f14;
         q.pos.x = diff.x;
         q.pos.y = diff.y;
         q.pos.z = diff.z;
-        return CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_Capsule_5(&q, &b->inner);
+        return CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_Capsule_5(&q, &arShape2->inner);
     }
-    return CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_Capsule(a, b);
+    return CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_Capsule(arShape1, arShape2);
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_Capsule_4
 
@@ -480,29 +480,29 @@ inline bool IsPairFlagSet_14099c500(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery_14099c500(const _14099c500_ShapeA* a, const _14099c500_ShapeB* b) {
-    if (IsPairFlagSet_14099c500(a->flags) && IsPairFlagSet_14099c500(b->flags)) {
-        float f08 = a->inner.f08;
-        float f0c = a->inner.f0c;
+uint64_t DispatchRelativeShapeQuery_14099c500(const _14099c500_ShapeA* arShape1, const _14099c500_ShapeB* arShape2) {
+    if (IsPairFlagSet_14099c500(arShape1->flags) && IsPairFlagSet_14099c500(arShape2->flags)) {
+        float f08 = arShape1->inner.f08;
+        float f0c = arShape1->inner.f0c;
         _14099c500_Vec3 diff;
-        diff.x = a->inner.pos.x - b->inner.pos.x;
-        diff.y = a->inner.pos.y - b->inner.pos.y;
-        diff.z = a->inner.pos.z - b->inner.pos.z;
+        diff.x = arShape1->inner.pos.x - arShape2->inner.pos.x;
+        diff.y = arShape1->inner.pos.y - arShape2->inner.pos.y;
+        diff.z = arShape1->inner.pos.z - arShape2->inner.pos.z;
         _14099c500_Query q;
         q.u03 = 0;
         q.u00 = 0;
         q.u02 = CombatMathUtilities_ShapeT_uiShapeType_Sphere_address;
-        q.u04 = a->inner.u04;
+        q.u04 = arShape1->inner.u04;
         q.f08 = f08;
         q.f0c = f0c;
-        q.f10 = a->inner.f10;
-        q.f14 = a->inner.f14;
+        q.f10 = arShape1->inner.f10;
+        q.f14 = arShape1->inner.f14;
         q.pos.x = diff.x;
         q.pos.y = diff.y;
         q.pos.z = diff.z;
-        return CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_Cone_5(&q, &b->inner);
+        return CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_Cone_5(&q, &arShape2->inner);
     }
-    return CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_Cone(a, b);
+    return CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_Cone(arShape1, arShape2);
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_Cone_4
 
@@ -564,29 +564,29 @@ inline bool IsPairFlagSet_14099c5c0(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery_14099c5c0(const _14099c5c0_ShapeA* a, const _14099c5c0_ShapeB* b) {
-    if (IsPairFlagSet_14099c5c0(a->flags) && IsPairFlagSet_14099c5c0(b->flags)) {
-        float f08 = a->inner.f08;
-        float f0c = a->inner.f0c;
+uint64_t DispatchRelativeShapeQuery_14099c5c0(const _14099c5c0_ShapeA* arShape1, const _14099c5c0_ShapeB* arShape2) {
+    if (IsPairFlagSet_14099c5c0(arShape1->flags) && IsPairFlagSet_14099c5c0(arShape2->flags)) {
+        float f08 = arShape1->inner.f08;
+        float f0c = arShape1->inner.f0c;
         _14099c5c0_Vec3 diff;
-        diff.x = a->inner.pos.x - b->inner.pos.x;
-        diff.y = a->inner.pos.y - b->inner.pos.y;
-        diff.z = a->inner.pos.z - b->inner.pos.z;
+        diff.x = arShape1->inner.pos.x - arShape2->inner.pos.x;
+        diff.y = arShape1->inner.pos.y - arShape2->inner.pos.y;
+        diff.z = arShape1->inner.pos.z - arShape2->inner.pos.z;
         _14099c5c0_Query q;
         q.u03 = 0;
         q.u00 = 0;
         q.u02 = CombatMathUtilities_ShapeT_uiShapeType_Sphere_address;
-        q.u04 = a->inner.u04;
+        q.u04 = arShape1->inner.u04;
         q.f08 = f08;
         q.f0c = f0c;
-        q.f10 = a->inner.f10;
-        q.f14 = a->inner.f14;
+        q.f10 = arShape1->inner.f10;
+        q.f14 = arShape1->inner.f14;
         q.pos.x = diff.x;
         q.pos.y = diff.y;
         q.pos.z = diff.z;
-        return CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_HalfSpace_5(&q, &b->inner);
+        return CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_HalfSpace_5(&q, &arShape2->inner);
     }
-    return CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_HalfSpace(a, b);
+    return CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_HalfSpace(arShape1, arShape2);
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_HalfSpace_4
 
@@ -648,29 +648,29 @@ inline bool IsPairFlagSet_14099c680(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery_14099c680(const _14099c680_ShapeA* a, const _14099c680_ShapeB* b) {
-    if (IsPairFlagSet_14099c680(a->flags) && IsPairFlagSet_14099c680(b->flags)) {
-        float f08 = a->inner.f08;
-        float f0c = a->inner.f0c;
+uint64_t DispatchRelativeShapeQuery_14099c680(const _14099c680_ShapeA* arShape1, const _14099c680_ShapeB* arShape2) {
+    if (IsPairFlagSet_14099c680(arShape1->flags) && IsPairFlagSet_14099c680(arShape2->flags)) {
+        float f08 = arShape1->inner.f08;
+        float f0c = arShape1->inner.f0c;
         _14099c680_Vec3 diff;
-        diff.x = a->inner.pos.x - b->inner.pos.x;
-        diff.y = a->inner.pos.y - b->inner.pos.y;
-        diff.z = a->inner.pos.z - b->inner.pos.z;
+        diff.x = arShape1->inner.pos.x - arShape2->inner.pos.x;
+        diff.y = arShape1->inner.pos.y - arShape2->inner.pos.y;
+        diff.z = arShape1->inner.pos.z - arShape2->inner.pos.z;
         _14099c680_Query q;
         q.u03 = 0;
         q.u00 = 0;
         q.u02 = CombatMathUtilities_ShapeT_uiShapeType_Sphere_address;
-        q.u04 = a->inner.u04;
+        q.u04 = arShape1->inner.u04;
         q.f08 = f08;
         q.f0c = f0c;
-        q.f10 = a->inner.f10;
-        q.f14 = a->inner.f14;
+        q.f10 = arShape1->inner.f10;
+        q.f14 = arShape1->inner.f14;
         q.pos.x = diff.x;
         q.pos.y = diff.y;
         q.pos.z = diff.z;
-        return CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_Point_5(&q, &b->inner);
+        return CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_Point_5(&q, &arShape2->inner);
     }
-    return CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_Point(a, b);
+    return CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_Point(arShape1, arShape2);
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_Point_4
 
@@ -732,29 +732,29 @@ inline bool IsPairFlagSet_14099c740(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery_14099c740(const _14099c740_ShapeA* a, const _14099c740_ShapeB* b) {
-    if (IsPairFlagSet_14099c740(a->flags) && IsPairFlagSet_14099c740(b->flags)) {
-        float f08 = a->inner.f08;
-        float f0c = a->inner.f0c;
+uint64_t DispatchRelativeShapeQuery_14099c740(const _14099c740_ShapeA* arShape1, const _14099c740_ShapeB* arShape2) {
+    if (IsPairFlagSet_14099c740(arShape1->flags) && IsPairFlagSet_14099c740(arShape2->flags)) {
+        float f08 = arShape1->inner.f08;
+        float f0c = arShape1->inner.f0c;
         _14099c740_Vec3 diff;
-        diff.x = a->inner.pos.x - b->inner.pos.x;
-        diff.y = a->inner.pos.y - b->inner.pos.y;
-        diff.z = a->inner.pos.z - b->inner.pos.z;
+        diff.x = arShape1->inner.pos.x - arShape2->inner.pos.x;
+        diff.y = arShape1->inner.pos.y - arShape2->inner.pos.y;
+        diff.z = arShape1->inner.pos.z - arShape2->inner.pos.z;
         _14099c740_Query q;
         q.u03 = 0;
         q.u00 = 0;
         q.u02 = CombatMathUtilities_ShapeT_uiShapeType_Sphere_address;
-        q.u04 = a->inner.u04;
+        q.u04 = arShape1->inner.u04;
         q.f08 = f08;
         q.f0c = f0c;
-        q.f10 = a->inner.f10;
-        q.f14 = a->inner.f14;
+        q.f10 = arShape1->inner.f10;
+        q.f14 = arShape1->inner.f14;
         q.pos.x = diff.x;
         q.pos.y = diff.y;
         q.pos.z = diff.z;
-        return CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_4(&q, &b->inner);
+        return CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_4(&q, &arShape2->inner);
     }
-    return CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_3(a, b);
+    return CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_3(arShape1, arShape2);
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_5
 
@@ -973,17 +973,17 @@ void CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptSha
 
 // When both are active, queries a capsule from the shape's start to its end placed relative to the target (header
 // kind 0, flag from the global setting); otherwise falls back to CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_Box_2.
-void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_Box_5(CapsuleQuery* a_shape, QueryTarget70* a_target)
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_Box_5(CapsuleQuery* arShape1, QueryTarget70* arShape2)
 {
-	if (a_shape->IsActive() && a_target->IsActive())
+	if (arShape1->IsActive() && arShape2->IsActive())
 	{
-		NiBound bound = a_shape->m_bound;
-		CapsuleShape capsule(bound.m_center, bound.m_center + (a_shape->m_end - a_target->m_position), bound.m_radius);
-		CombatMathUtilities_CalculateDistance_Capsule_Box(&capsule, &a_target->m_part);
+		NiBound bound = arShape1->m_bound;
+		CapsuleShape capsule(bound.m_center, bound.m_center + (arShape1->m_end - arShape2->m_position), bound.m_radius);
+		CombatMathUtilities_CalculateDistance_Capsule_Box(&capsule, &arShape2->m_part);
 	}
 	else
 	{
-		CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_Box_2(a_shape, a_target);
+		CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_Box_2(arShape1, arShape2);
 	}
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_Box_5
@@ -1046,29 +1046,29 @@ inline bool IsPairFlagSet_14099ca40(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery_14099ca40(const _14099ca40_ShapeA* a, const _14099ca40_ShapeB* b) {
-    if (IsPairFlagSet_14099ca40(a->flags) && IsPairFlagSet_14099ca40(b->flags)) {
-        float f08 = a->inner.f08;
-        float f0c = a->inner.f0c;
+uint64_t DispatchRelativeShapeQuery_14099ca40(const _14099ca40_ShapeA* arShape1, const _14099ca40_ShapeB* arShape2) {
+    if (IsPairFlagSet_14099ca40(arShape1->flags) && IsPairFlagSet_14099ca40(arShape2->flags)) {
+        float f08 = arShape1->inner.f08;
+        float f0c = arShape1->inner.f0c;
         _14099ca40_Vec3 diff;
-        diff.x = a->inner.pos.x - b->inner.pos.x;
-        diff.y = a->inner.pos.y - b->inner.pos.y;
-        diff.z = a->inner.pos.z - b->inner.pos.z;
+        diff.x = arShape1->inner.pos.x - arShape2->inner.pos.x;
+        diff.y = arShape1->inner.pos.y - arShape2->inner.pos.y;
+        diff.z = arShape1->inner.pos.z - arShape2->inner.pos.z;
         _14099ca40_Query q;
         q.u03 = 0;
         q.u00 = 0;
         q.u02 = CombatMathUtilities_ShapeT_uiShapeType_Sphere;
-        q.u04 = a->inner.u04;
+        q.u04 = arShape1->inner.u04;
         q.f08 = f08;
         q.f0c = f0c;
-        q.f10 = a->inner.f10;
-        q.f14 = a->inner.f14;
+        q.f10 = arShape1->inner.f10;
+        q.f14 = arShape1->inner.f14;
         q.pos.x = diff.x;
         q.pos.y = diff.y;
         q.pos.z = diff.z;
-        return CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_Capsule_3(&q, &b->inner);
+        return CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_Capsule_3(&q, &arShape2->inner);
     }
-    return CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_Capsule_2(a, b);
+    return CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_Capsule_2(arShape1, arShape2);
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_Capsule_5
 
@@ -1309,29 +1309,29 @@ inline bool IsPairFlagSet_14099cd40(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery_14099cd40(const _14099cd40_ShapeA* a, const _14099cd40_ShapeB* b) {
-    if (IsPairFlagSet_14099cd40(a->flags) && IsPairFlagSet_14099cd40(b->flags)) {
-        float f08 = a->inner.f08;
-        float f0c = a->inner.f0c;
+uint64_t DispatchRelativeShapeQuery_14099cd40(const _14099cd40_ShapeA* arShape1, const _14099cd40_ShapeB* arShape2) {
+    if (IsPairFlagSet_14099cd40(arShape1->flags) && IsPairFlagSet_14099cd40(arShape2->flags)) {
+        float f08 = arShape1->inner.f08;
+        float f0c = arShape1->inner.f0c;
         _14099cd40_Vec3 diff;
-        diff.x = a->inner.pos.x - b->inner.pos.x;
-        diff.y = a->inner.pos.y - b->inner.pos.y;
-        diff.z = a->inner.pos.z - b->inner.pos.z;
+        diff.x = arShape1->inner.pos.x - arShape2->inner.pos.x;
+        diff.y = arShape1->inner.pos.y - arShape2->inner.pos.y;
+        diff.z = arShape1->inner.pos.z - arShape2->inner.pos.z;
         _14099cd40_Query q;
         q.u03 = 0;
         q.u00 = 0;
         q.u02 = CombatMathUtilities_ShapeT_uiShapeType_Sphere_address;
-        q.u04 = a->inner.u04;
+        q.u04 = arShape1->inner.u04;
         q.f08 = f08;
         q.f0c = f0c;
-        q.f10 = a->inner.f10;
-        q.f14 = a->inner.f14;
+        q.f10 = arShape1->inner.f10;
+        q.f14 = arShape1->inner.f14;
         q.pos.x = diff.x;
         q.pos.y = diff.y;
         q.pos.z = diff.z;
-        return CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_Point_3(&q, &b->inner);
+        return CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_Point_3(&q, &arShape2->inner);
     }
-    return CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_Point_2(a, b);
+    return CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_Point_2(arShape1, arShape2);
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_Point_5
 
@@ -2371,10 +2371,10 @@ public:
 
 // src: reasoned name (named versions of CalculateDistanceDispatcher<ShapeA, ShapeB>::CalculateDistance fill the same table; the pair follows from the entry)
 template <>
-float CalculateDistanceDispatcher<HalfSpace, Point>::CalculateDistance(const Shape& shapeA, const Shape& shapeB)
+float CalculateDistanceDispatcher<HalfSpace, Point>::CalculateDistance(const Shape& arShape1, const Shape& arShape2)
 {
-    const HalfSpace& halfSpace = static_cast<const HalfSpace&>(shapeA);
-    const Point& point = static_cast<const Point&>(shapeB);
+    const HalfSpace& halfSpace = static_cast<const HalfSpace&>(arShape1);
+    const Point& point = static_cast<const Point&>(arShape2);
     const float distance = halfSpace.normal.Dot(point.position) - halfSpace.distance;
     return distance > 0.0f ? distance : 0.0f;
 }
@@ -2568,10 +2568,10 @@ public:
 
 // src: reasoned name (named versions of CalculateDistanceDispatcher<ShapeA, ShapeB>::CalculateDistance fill the same table; the pair follows from the entry)
 template <>
-float CalculateDistanceDispatcher<Point, HalfSpace>::CalculateDistance(const Shape& shapeA, const Shape& shapeB)
+float CalculateDistanceDispatcher<Point, HalfSpace>::CalculateDistance(const Shape& arShape1, const Shape& arShape2)
 {
-    const Point& point = static_cast<const Point&>(shapeA);
-    const HalfSpace& halfSpace = static_cast<const HalfSpace&>(shapeB);
+    const Point& point = static_cast<const Point&>(arShape1);
+    const HalfSpace& halfSpace = static_cast<const HalfSpace&>(arShape2);
     const float distance = halfSpace.normal.Dot(point.position) - halfSpace.distance;
     return distance > 0.0f ? distance : 0.0f;
 }
@@ -5130,9 +5130,9 @@ struct Sphere {
     float unk_10;
 };
 
-bool CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Sphere_Box(Sphere* self, void* arShape2) {
-    float result_val = CombatMathUtilities_CalculateDistanceSquared_Box(arShape2, (uint8_t*)self + 4);
-    float self_val = self->unk_10;
+bool CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Sphere_Box(Sphere* arShape1, void* arShape2) {
+    float result_val = CombatMathUtilities_CalculateDistanceSquared_Box(arShape2, (uint8_t*)arShape1 + 4);
+    float self_val = arShape1->unk_10;
     return (self_val * self_val) >= result_val;
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Sphere_Box
@@ -5166,9 +5166,9 @@ struct Capsule {
 float CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoint3(const float* capsule, const float* point);
 
 // No published symbol name is known at this address.
-bool CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Sphere_Capsule(const Sphere* point, const Capsule* capsule) {
-    float reach = capsule->radius + point->radius;
-    float distanceSq = CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoint3(&capsule->x, &point->x);
+bool CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Sphere_Capsule(const Sphere* arShape1, const Capsule* arShape2) {
+    float reach = arShape2->radius + arShape1->radius;
+    float distanceSq = CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoint3(&arShape2->x, &arShape1->x);
     return distanceSq <= reach * reach;
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Sphere_Capsule
@@ -5194,9 +5194,9 @@ struct Sphere
 };
 
 // True when the target lies within the radius of the center.
-bool Sphere::CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Sphere_Cone(Target* target)
+bool Sphere::CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Sphere_Cone(Target* arShape2)
 {
-    float distance = CombatMathUtilities_CalculateDistanceSquared_Cone(target, &center);
+    float distance = CombatMathUtilities_CalculateDistanceSquared_Cone(arShape2, &center);
     return radius * radius >= distance;
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Sphere_Cone
@@ -5307,18 +5307,18 @@ struct World;
 bool CombatMathUtilities_CheckIntersection_SweptShape_Capsule_4(World* world, SweepQuery* query);
 
 // Sweeps a sphere from the input's start along its offset.
-bool CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Capsule_Sphere(World* world, const SweepInput* input)
+bool CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Capsule_Sphere(World* arShape1, const SweepInput* arShape2)
 {
     SweepQuery query;
     query.flags = 0;
     query.useGlobalSetting = CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
     query.flag3 = false;
-    query.start = input->start;
-    NiPoint3 end = query.start + input->offset;
+    query.start = arShape2->start;
+    NiPoint3 end = query.start + arShape2->offset;
     query.delta = end - query.start;
     query.lengthSquared = query.delta.SqrLength();
-    query.radius = input->radius;
-    return CombatMathUtilities_CheckIntersection_SweptShape_Capsule_4(world, &query);
+    query.radius = arShape2->radius;
+    return CombatMathUtilities_CheckIntersection_SweptShape_Capsule_4(arShape1, &query);
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Capsule_Sphere
 
@@ -5366,19 +5366,19 @@ struct SearchContext;
 extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
 bool CombatMathUtilities_CheckIntersection_SweptShape_Cone_Capsule_3(SearchContext* context, const SearchQuery* query);
 
-bool CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Cone_Sphere(SearchContext* context, const SearchInput* input)
+bool CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Cone_Sphere(SearchContext* arShape1, const SearchInput* arShape2)
 {
-    const NiPoint3 origin = input->origin;
+    const NiPoint3 origin = arShape2->origin;
     SearchQuery query;
     query.reserved = 0;
     query.flags = 0;
     query.mode = CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
-    const NiPoint3 end = origin + input->offset;
+    const NiPoint3 end = origin + arShape2->offset;
     query.direction = end - origin;
     query.origin = origin;
     query.distanceSquared = query.direction.LengthSquared();
-    query.radius = input->radius;
-    return CombatMathUtilities_CheckIntersection_SweptShape_Cone_Capsule_3(context, &query);
+    query.radius = arShape2->radius;
+    return CombatMathUtilities_CheckIntersection_SweptShape_Cone_Capsule_3(arShape1, &query);
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Cone_Sphere
 
@@ -5456,19 +5456,19 @@ struct SearchContext;
 extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
 bool CombatMathUtilities_CheckIntersection_SweptShape_Point_Capsule_3(SearchContext* context, const SearchQuery* query);
 
-bool CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Point_Sphere(SearchContext* context, const SearchInput* input)
+bool CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Point_Sphere(SearchContext* arShape1, const SearchInput* arShape2)
 {
-    const NiPoint3 origin = input->origin;
+    const NiPoint3 origin = arShape2->origin;
     SearchQuery query;
     query.reserved = 0;
     query.flags = 0;
     query.mode = CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
-    const NiPoint3 end = origin + input->offset;
+    const NiPoint3 end = origin + arShape2->offset;
     query.direction = end - origin;
     query.origin = origin;
     query.distanceSquared = query.direction.LengthSquared();
-    query.radius = input->radius;
-    return CombatMathUtilities_CheckIntersection_SweptShape_Point_Capsule_3(context, &query);
+    query.radius = arShape2->radius;
+    return CombatMathUtilities_CheckIntersection_SweptShape_Point_Capsule_3(arShape1, &query);
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Point_Sphere
 
@@ -5546,19 +5546,19 @@ struct SearchContext;
 extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
 bool CombatMathUtilities_CheckIntersection_SweptShape_AABB_Capsule_6(SearchContext* context, const SearchQuery* query);
 
-bool CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_AABB_Sphere_2(SearchContext* context, const SearchInput* input)
+bool CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_AABB_Sphere_2(SearchContext* arShape1, const SearchInput* arShape2)
 {
-    const NiPoint3 origin = input->origin;
+    const NiPoint3 origin = arShape2->origin;
     SearchQuery query;
     query.reserved = 0;
     query.flags = 0;
     query.mode = CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
-    const NiPoint3 end = origin + input->offset;
+    const NiPoint3 end = origin + arShape2->offset;
     query.direction = end - origin;
     query.origin = origin;
     query.distanceSquared = query.direction.LengthSquared();
-    query.radius = input->radius;
-    return CombatMathUtilities_CheckIntersection_SweptShape_AABB_Capsule_6(context, &query);
+    query.radius = arShape2->radius;
+    return CombatMathUtilities_CheckIntersection_SweptShape_AABB_Capsule_6(arShape1, &query);
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_AABB_Sphere_2
 
@@ -5623,18 +5623,18 @@ struct QueryInput {
 extern "C" uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
 extern "C" void CombatMathUtilities_CheckIntersection_SweptShape_Cone_Capsule_6(void* self, QueryResult* result);
 
-void CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Cone_Sphere_2(void* self, const QueryInput* in)
+void CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Cone_Sphere_2(void* arShape1, const QueryInput* arShape2)
 {
-    float x = in->x;
-    float y = in->y;
-    float z = in->z;
-    float dx = (x + in->ex) - x;
-    float dy = (y + in->ey) - y;
-    float dz = (z + in->ez) - z;
+    float x = arShape2->x;
+    float y = arShape2->y;
+    float z = arShape2->z;
+    float dx = (x + arShape2->ex) - x;
+    float dy = (y + arShape2->ey) - y;
+    float dz = (z + arShape2->ez) - z;
     float distSq = dy * dy + dx * dx + dz * dz;
-    float extra = in->extra;
+    float extra = arShape2->extra;
     QueryResult r = {0, CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType, 0, x, y, z, dx, dy, dz, distSq, extra};
-    CombatMathUtilities_CheckIntersection_SweptShape_Cone_Capsule_6(self, &r);
+    CombatMathUtilities_CheckIntersection_SweptShape_Cone_Capsule_6(arShape1, &r);
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Cone_Sphere_2
 
@@ -5937,23 +5937,23 @@ void CombatMathUtilities_CheckIntersection_Capsule_SweptShape_AABB_2(PathingLoca
 
 // CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Sphere_AABB_2: builds the path query for a source location and starts the
 // path request.
-void CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Sphere_AABB_2(const PathingSource* source, void* target) {
+void CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Sphere_AABB_2(const PathingSource* arShape1, void* arShape2) {
     PathingLocation location;
     location.kind = 0;
     location.flags = 0;
     location.layer = CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
-    location.start = source->position;
+    location.start = arShape1->position;
     Vector3 end;
-    end.x = location.start.x + source->direction.x;
-    end.y = location.start.y + source->direction.y;
-    end.z = location.start.z + source->direction.z;
+    end.x = location.start.x + arShape1->direction.x;
+    end.y = location.start.y + arShape1->direction.y;
+    end.z = location.start.z + arShape1->direction.z;
     location.end.x = end.x - location.start.x;
     location.end.y = end.y - location.start.y;
     location.end.z = end.z - location.start.z;
     location.lengthSq = location.end.x * location.end.x + location.end.y * location.end.y +
                         location.end.z * location.end.z;
-    location.radius = source->radius;
-    CombatMathUtilities_CheckIntersection_Capsule_SweptShape_AABB_2(&location, target);
+    location.radius = arShape1->radius;
+    CombatMathUtilities_CheckIntersection_Capsule_SweptShape_AABB_2(&location, arShape2);
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Sphere_AABB_2
 
@@ -6677,9 +6677,9 @@ struct Sphere {
     float unk_10;
 };
 
-bool CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_Sphere_Box(Sphere* self, void* arShape2) {
-    float result_val = CombatMathUtilities_CalculateDistanceSquared_Box(arShape2, (uint8_t*)self + 4);
-    float self_val = self->unk_10;
+bool CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_Sphere_Box(Sphere* arShape1, void* arShape2) {
+    float result_val = CombatMathUtilities_CalculateDistanceSquared_Box(arShape2, (uint8_t*)arShape1 + 4);
+    float self_val = arShape1->unk_10;
     return (self_val * self_val) >= result_val;
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_Sphere_Box
@@ -6705,9 +6705,9 @@ struct Sphere {
     float unk_10;
 };
 
-bool CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_Sphere_Cone(Sphere* self, void* arShape2) {
-    float result_val = CombatMathUtilities_CalculateDistanceSquared_Cone(arShape2, (uint8_t*)self + 4);
-    float self_val = self->unk_10;
+bool CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_Sphere_Cone(Sphere* arShape1, void* arShape2) {
+    float result_val = CombatMathUtilities_CalculateDistanceSquared_Cone(arShape2, (uint8_t*)arShape1 + 4);
+    float self_val = arShape1->unk_10;
     return (self_val * self_val) >= result_val;
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_Sphere_Cone
@@ -6782,35 +6782,35 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
-    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
-        float f0c = a->inner.f0c;
-        float f10 = a->inner.f10;
+uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+    if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
+        float f0c = arShape1->inner.f0c;
+        float f10 = arShape1->inner.f10;
         Vec3 diff;
-        diff.x = a->inner.pos.x - b->inner.pos.x;
-        diff.y = a->inner.pos.y - b->inner.pos.y;
-        diff.z = a->inner.pos.z - b->inner.pos.z;
+        diff.x = arShape1->inner.pos.x - arShape2->inner.pos.x;
+        diff.y = arShape1->inner.pos.y - arShape2->inner.pos.y;
+        diff.z = arShape1->inner.pos.z - arShape2->inner.pos.z;
         Query q;
         q.u03 = 0;
         q.u00 = 0;
         q.u02 = CombatMathUtilities_ShapeT_uiShapeType_AABB_2;
-        q.u04 = a->inner.u04;
-        q.u08 = a->inner.u08;
+        q.u04 = arShape1->inner.u04;
+        q.u08 = arShape1->inner.u08;
         q.f0c = f0c;
         q.f10 = f10;
-        q.f14 = a->inner.f14;
-        q.f18 = a->inner.f18;
-        q.f1c = a->inner.f1c;
-        q.f20 = a->inner.f20;
-        q.f24 = a->inner.f24;
-        q.f28 = a->inner.f28;
-        q.f2c = a->inner.f2c;
+        q.f14 = arShape1->inner.f14;
+        q.f18 = arShape1->inner.f18;
+        q.f1c = arShape1->inner.f1c;
+        q.f20 = arShape1->inner.f20;
+        q.f24 = arShape1->inner.f24;
+        q.f28 = arShape1->inner.f28;
+        q.f2c = arShape1->inner.f2c;
         q.pos.x = diff.x;
         q.pos.y = diff.y;
         q.pos.z = diff.z;
-        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_2(&q, &b->inner);
+        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_2(&q, &arShape2->inner);
     }
-    return CombatMathUtilities_CheckIntersection_SweptShape_AABB(a, b);
+    return CombatMathUtilities_CheckIntersection_SweptShape_AABB(arShape1, arShape2);
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB
 
@@ -6885,35 +6885,35 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
-    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
-        float f0c = a->inner.f0c;
-        float f10 = a->inner.f10;
+uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+    if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
+        float f0c = arShape1->inner.f0c;
+        float f10 = arShape1->inner.f10;
         Vec3 diff;
-        diff.x = a->inner.pos.x - b->inner.pos.x;
-        diff.y = a->inner.pos.y - b->inner.pos.y;
-        diff.z = a->inner.pos.z - b->inner.pos.z;
+        diff.x = arShape1->inner.pos.x - arShape2->inner.pos.x;
+        diff.y = arShape1->inner.pos.y - arShape2->inner.pos.y;
+        diff.z = arShape1->inner.pos.z - arShape2->inner.pos.z;
         Query q;
         q.u03 = 0;
         q.u00 = 0;
         q.u02 = CombatMathUtilities_ShapeT_uiShapeType_AABB_2;
-        q.u04 = a->inner.u04;
-        q.u08 = a->inner.u08;
+        q.u04 = arShape1->inner.u04;
+        q.u08 = arShape1->inner.u08;
         q.f0c = f0c;
         q.f10 = f10;
-        q.f14 = a->inner.f14;
-        q.f18 = a->inner.f18;
-        q.f1c = a->inner.f1c;
-        q.f20 = a->inner.f20;
-        q.f24 = a->inner.f24;
-        q.f28 = a->inner.f28;
-        q.f2c = a->inner.f2c;
+        q.f14 = arShape1->inner.f14;
+        q.f18 = arShape1->inner.f18;
+        q.f1c = arShape1->inner.f1c;
+        q.f20 = arShape1->inner.f20;
+        q.f24 = arShape1->inner.f24;
+        q.f28 = arShape1->inner.f28;
+        q.f2c = arShape1->inner.f2c;
         q.pos.x = diff.x;
         q.pos.y = diff.y;
         q.pos.z = diff.z;
-        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Box_2(&q, &b->inner);
+        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Box_2(&q, &arShape2->inner);
     }
-    return CombatMathUtilities_CheckIntersection_SweptShape_AABB_Box(a, b);
+    return CombatMathUtilities_CheckIntersection_SweptShape_AABB_Box(arShape1, arShape2);
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Box
 
@@ -6987,35 +6987,35 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
-    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
-        float f0c = a->inner.f0c;
-        float f10 = a->inner.f10;
+uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+    if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
+        float f0c = arShape1->inner.f0c;
+        float f10 = arShape1->inner.f10;
         Vec3 diff;
-        diff.x = a->inner.pos.x - b->inner.pos.x;
-        diff.y = a->inner.pos.y - b->inner.pos.y;
-        diff.z = a->inner.pos.z - b->inner.pos.z;
+        diff.x = arShape1->inner.pos.x - arShape2->inner.pos.x;
+        diff.y = arShape1->inner.pos.y - arShape2->inner.pos.y;
+        diff.z = arShape1->inner.pos.z - arShape2->inner.pos.z;
         Query q;
         q.u03 = 0;
         q.u00 = 0;
         q.u02 = CombatMathUtilities_ShapeT_uiShapeType_AABB_2;
-        q.u04 = a->inner.u04;
-        q.u08 = a->inner.u08;
+        q.u04 = arShape1->inner.u04;
+        q.u08 = arShape1->inner.u08;
         q.f0c = f0c;
         q.f10 = f10;
-        q.f14 = a->inner.f14;
-        q.f18 = a->inner.f18;
-        q.f1c = a->inner.f1c;
-        q.f20 = a->inner.f20;
-        q.f24 = a->inner.f24;
-        q.f28 = a->inner.f28;
-        q.f2c = a->inner.f2c;
+        q.f14 = arShape1->inner.f14;
+        q.f18 = arShape1->inner.f18;
+        q.f1c = arShape1->inner.f1c;
+        q.f20 = arShape1->inner.f20;
+        q.f24 = arShape1->inner.f24;
+        q.f28 = arShape1->inner.f28;
+        q.f2c = arShape1->inner.f2c;
         q.pos.x = diff.x;
         q.pos.y = diff.y;
         q.pos.z = diff.z;
-        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Capsule_2(&q, &b->inner);
+        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Capsule_2(&q, &arShape2->inner);
     }
-    return CombatMathUtilities_CheckIntersection_SweptShape_AABB_Capsule(a, b);
+    return CombatMathUtilities_CheckIntersection_SweptShape_AABB_Capsule(arShape1, arShape2);
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Capsule
 
@@ -7089,35 +7089,35 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
-    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
-        float f0c = a->inner.f0c;
-        float f10 = a->inner.f10;
+uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+    if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
+        float f0c = arShape1->inner.f0c;
+        float f10 = arShape1->inner.f10;
         Vec3 diff;
-        diff.x = a->inner.pos.x - b->inner.pos.x;
-        diff.y = a->inner.pos.y - b->inner.pos.y;
-        diff.z = a->inner.pos.z - b->inner.pos.z;
+        diff.x = arShape1->inner.pos.x - arShape2->inner.pos.x;
+        diff.y = arShape1->inner.pos.y - arShape2->inner.pos.y;
+        diff.z = arShape1->inner.pos.z - arShape2->inner.pos.z;
         Query q;
         q.u03 = 0;
         q.u00 = 0;
         q.u02 = CombatMathUtilities_ShapeT_uiShapeType_AABB_2;
-        q.u04 = a->inner.u04;
-        q.u08 = a->inner.u08;
+        q.u04 = arShape1->inner.u04;
+        q.u08 = arShape1->inner.u08;
         q.f0c = f0c;
         q.f10 = f10;
-        q.f14 = a->inner.f14;
-        q.f18 = a->inner.f18;
-        q.f1c = a->inner.f1c;
-        q.f20 = a->inner.f20;
-        q.f24 = a->inner.f24;
-        q.f28 = a->inner.f28;
-        q.f2c = a->inner.f2c;
+        q.f14 = arShape1->inner.f14;
+        q.f18 = arShape1->inner.f18;
+        q.f1c = arShape1->inner.f1c;
+        q.f20 = arShape1->inner.f20;
+        q.f24 = arShape1->inner.f24;
+        q.f28 = arShape1->inner.f28;
+        q.f2c = arShape1->inner.f2c;
         q.pos.x = diff.x;
         q.pos.y = diff.y;
         q.pos.z = diff.z;
-        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Cone_2(&q, &b->inner);
+        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Cone_2(&q, &arShape2->inner);
     }
-    return CombatMathUtilities_CheckIntersection_SweptShape_AABB_Cone(a, b);
+    return CombatMathUtilities_CheckIntersection_SweptShape_AABB_Cone(arShape1, arShape2);
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Cone
 
@@ -7191,35 +7191,35 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
-    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
-        float f0c = a->inner.f0c;
-        float f10 = a->inner.f10;
+uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+    if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
+        float f0c = arShape1->inner.f0c;
+        float f10 = arShape1->inner.f10;
         Vec3 diff;
-        diff.x = a->inner.pos.x - b->inner.pos.x;
-        diff.y = a->inner.pos.y - b->inner.pos.y;
-        diff.z = a->inner.pos.z - b->inner.pos.z;
+        diff.x = arShape1->inner.pos.x - arShape2->inner.pos.x;
+        diff.y = arShape1->inner.pos.y - arShape2->inner.pos.y;
+        diff.z = arShape1->inner.pos.z - arShape2->inner.pos.z;
         Query q;
         q.u03 = 0;
         q.u00 = 0;
         q.u02 = CombatMathUtilities_ShapeT_uiShapeType_AABB_2;
-        q.u04 = a->inner.u04;
-        q.u08 = a->inner.u08;
+        q.u04 = arShape1->inner.u04;
+        q.u08 = arShape1->inner.u08;
         q.f0c = f0c;
         q.f10 = f10;
-        q.f14 = a->inner.f14;
-        q.f18 = a->inner.f18;
-        q.f1c = a->inner.f1c;
-        q.f20 = a->inner.f20;
-        q.f24 = a->inner.f24;
-        q.f28 = a->inner.f28;
-        q.f2c = a->inner.f2c;
+        q.f14 = arShape1->inner.f14;
+        q.f18 = arShape1->inner.f18;
+        q.f1c = arShape1->inner.f1c;
+        q.f20 = arShape1->inner.f20;
+        q.f24 = arShape1->inner.f24;
+        q.f28 = arShape1->inner.f28;
+        q.f2c = arShape1->inner.f2c;
         q.pos.x = diff.x;
         q.pos.y = diff.y;
         q.pos.z = diff.z;
-        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_HalfSpace_2(&q, &b->inner);
+        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_HalfSpace_2(&q, &arShape2->inner);
     }
-    return CombatMathUtilities_CheckIntersection_SweptShape_AABB_HalfSpace(a, b);
+    return CombatMathUtilities_CheckIntersection_SweptShape_AABB_HalfSpace(arShape1, arShape2);
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_HalfSpace
 
@@ -7293,35 +7293,35 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
-    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
-        float f0c = a->inner.f0c;
-        float f10 = a->inner.f10;
+uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+    if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
+        float f0c = arShape1->inner.f0c;
+        float f10 = arShape1->inner.f10;
         Vec3 diff;
-        diff.x = a->inner.pos.x - b->inner.pos.x;
-        diff.y = a->inner.pos.y - b->inner.pos.y;
-        diff.z = a->inner.pos.z - b->inner.pos.z;
+        diff.x = arShape1->inner.pos.x - arShape2->inner.pos.x;
+        diff.y = arShape1->inner.pos.y - arShape2->inner.pos.y;
+        diff.z = arShape1->inner.pos.z - arShape2->inner.pos.z;
         Query q;
         q.u03 = 0;
         q.u00 = 0;
         q.u02 = CombatMathUtilities_ShapeT_uiShapeType_AABB_2;
-        q.u04 = a->inner.u04;
-        q.u08 = a->inner.u08;
+        q.u04 = arShape1->inner.u04;
+        q.u08 = arShape1->inner.u08;
         q.f0c = f0c;
         q.f10 = f10;
-        q.f14 = a->inner.f14;
-        q.f18 = a->inner.f18;
-        q.f1c = a->inner.f1c;
-        q.f20 = a->inner.f20;
-        q.f24 = a->inner.f24;
-        q.f28 = a->inner.f28;
-        q.f2c = a->inner.f2c;
+        q.f14 = arShape1->inner.f14;
+        q.f18 = arShape1->inner.f18;
+        q.f1c = arShape1->inner.f1c;
+        q.f20 = arShape1->inner.f20;
+        q.f24 = arShape1->inner.f24;
+        q.f28 = arShape1->inner.f28;
+        q.f2c = arShape1->inner.f2c;
         q.pos.x = diff.x;
         q.pos.y = diff.y;
         q.pos.z = diff.z;
-        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Point_2(&q, &b->inner);
+        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Point_2(&q, &arShape2->inner);
     }
-    return CombatMathUtilities_CheckIntersection_SweptShape_AABB_Point(a, b);
+    return CombatMathUtilities_CheckIntersection_SweptShape_AABB_Point(arShape1, arShape2);
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Point
 
@@ -7395,35 +7395,35 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
-    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
-        float f0c = a->inner.f0c;
-        float f10 = a->inner.f10;
+uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+    if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
+        float f0c = arShape1->inner.f0c;
+        float f10 = arShape1->inner.f10;
         Vec3 diff;
-        diff.x = a->inner.pos.x - b->inner.pos.x;
-        diff.y = a->inner.pos.y - b->inner.pos.y;
-        diff.z = a->inner.pos.z - b->inner.pos.z;
+        diff.x = arShape1->inner.pos.x - arShape2->inner.pos.x;
+        diff.y = arShape1->inner.pos.y - arShape2->inner.pos.y;
+        diff.z = arShape1->inner.pos.z - arShape2->inner.pos.z;
         Query q;
         q.u03 = 0;
         q.u00 = 0;
         q.u02 = CombatMathUtilities_ShapeT_uiShapeType_AABB_2;
-        q.u04 = a->inner.u04;
-        q.u08 = a->inner.u08;
+        q.u04 = arShape1->inner.u04;
+        q.u08 = arShape1->inner.u08;
         q.f0c = f0c;
         q.f10 = f10;
-        q.f14 = a->inner.f14;
-        q.f18 = a->inner.f18;
-        q.f1c = a->inner.f1c;
-        q.f20 = a->inner.f20;
-        q.f24 = a->inner.f24;
-        q.f28 = a->inner.f28;
-        q.f2c = a->inner.f2c;
+        q.f14 = arShape1->inner.f14;
+        q.f18 = arShape1->inner.f18;
+        q.f1c = arShape1->inner.f1c;
+        q.f20 = arShape1->inner.f20;
+        q.f24 = arShape1->inner.f24;
+        q.f28 = arShape1->inner.f28;
+        q.f2c = arShape1->inner.f2c;
         q.pos.x = diff.x;
         q.pos.y = diff.y;
         q.pos.z = diff.z;
-        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Sphere_2(&q, &b->inner);
+        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Sphere_2(&q, &arShape2->inner);
     }
-    return CombatMathUtilities_CheckIntersection_SweptShape_AABB_Sphere(a, b);
+    return CombatMathUtilities_CheckIntersection_SweptShape_AABB_Sphere(arShape1, arShape2);
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Sphere
 
@@ -7497,35 +7497,35 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
-    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
-        float f0c = a->inner.f0c;
-        float f10 = a->inner.f10;
+uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+    if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
+        float f0c = arShape1->inner.f0c;
+        float f10 = arShape1->inner.f10;
         Vec3 diff;
-        diff.x = a->inner.pos.x - b->inner.pos.x;
-        diff.y = a->inner.pos.y - b->inner.pos.y;
-        diff.z = a->inner.pos.z - b->inner.pos.z;
+        diff.x = arShape1->inner.pos.x - arShape2->inner.pos.x;
+        diff.y = arShape1->inner.pos.y - arShape2->inner.pos.y;
+        diff.z = arShape1->inner.pos.z - arShape2->inner.pos.z;
         Query q;
         q.u03 = 0;
         q.u00 = 0;
         q.u02 = CombatMathUtilities_ShapeT_uiShapeType_AABB_2;
-        q.u04 = a->inner.u04;
-        q.u08 = a->inner.u08;
+        q.u04 = arShape1->inner.u04;
+        q.u08 = arShape1->inner.u08;
         q.f0c = f0c;
         q.f10 = f10;
-        q.f14 = a->inner.f14;
-        q.f18 = a->inner.f18;
-        q.f1c = a->inner.f1c;
-        q.f20 = a->inner.f20;
-        q.f24 = a->inner.f24;
-        q.f28 = a->inner.f28;
-        q.f2c = a->inner.f2c;
+        q.f14 = arShape1->inner.f14;
+        q.f18 = arShape1->inner.f18;
+        q.f1c = arShape1->inner.f1c;
+        q.f20 = arShape1->inner.f20;
+        q.f24 = arShape1->inner.f24;
+        q.f28 = arShape1->inner.f28;
+        q.f2c = arShape1->inner.f2c;
         q.pos.x = diff.x;
         q.pos.y = diff.y;
         q.pos.z = diff.z;
-        return CombatMathUtilities_CheckIntersection_SweptShape_AABB_3(&q, &b->inner);
+        return CombatMathUtilities_CheckIntersection_SweptShape_AABB_3(&q, &arShape2->inner);
     }
-    return CombatMathUtilities_CheckIntersection_SweptShape_AABB_2(a, b);
+    return CombatMathUtilities_CheckIntersection_SweptShape_AABB_2(arShape1, arShape2);
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_2
 
@@ -7572,23 +7572,23 @@ void CombatMathUtilities_CheckIntersection_SweptShape_AABB_Box_2(const ShapeTran
 void CombatMathUtilities_CheckIntersection_SweptShape_AABB_Box_3(const ShapeTransform* shape, const ShapeOrigin* origin);
 
 // When both are transformed, runs the query with the shape moved into the owner's origin space.
-void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Box_2(const ShapeTransform* shape, const Shape* owner)
+void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Box_2(const ShapeTransform* arShape1, const Shape* arShape2)
 {
-    if (shape->IsTransformed() && owner->IsTransformed())
+    if (arShape1->IsTransformed() && arShape2->IsTransformed())
     {
-        const ShapeOrigin* origin = owner->GetOrigin();
+        const ShapeOrigin* origin = arShape2->GetOrigin();
         const NiPoint3& center = GetOriginCenter(origin);
-        float x = shape->translate.x - center.x;
-        float y = shape->translate.y - center.y;
-        float z = shape->translate.z - center.z;
+        float x = arShape1->translate.x - center.x;
+        float y = arShape1->translate.y - center.y;
+        float z = arShape1->translate.z - center.z;
         ShapeTransform local;
         local.unk00 = 0;
         local.unk02 = CombatMathUtilities_ShapeT_uiShapeType_AABB_2;
         local.flags = 0;
-        local.unk04 = shape->unk04;
-        local.unk08 = shape->unk08;
+        local.unk04 = arShape1->unk04;
+        local.unk08 = arShape1->unk08;
         for (int i = 0; i < 9; ++i)
-            local.rotate[i] = shape->rotate[i];
+            local.rotate[i] = arShape1->rotate[i];
         local.translate.x = x;
         local.translate.y = y;
         local.translate.z = z;
@@ -7596,7 +7596,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
     }
     else
     {
-        CombatMathUtilities_CheckIntersection_SweptShape_AABB_Box_2(shape, owner);
+        CombatMathUtilities_CheckIntersection_SweptShape_AABB_Box_2(arShape1, arShape2);
     }
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Box_2
@@ -7671,35 +7671,35 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
-    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
-        float f0c = a->inner.f0c;
-        float f10 = a->inner.f10;
+uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+    if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
+        float f0c = arShape1->inner.f0c;
+        float f10 = arShape1->inner.f10;
         Vec3 diff;
-        diff.x = a->inner.pos.x - b->inner.pos.x;
-        diff.y = a->inner.pos.y - b->inner.pos.y;
-        diff.z = a->inner.pos.z - b->inner.pos.z;
+        diff.x = arShape1->inner.pos.x - arShape2->inner.pos.x;
+        diff.y = arShape1->inner.pos.y - arShape2->inner.pos.y;
+        diff.z = arShape1->inner.pos.z - arShape2->inner.pos.z;
         Query q;
         q.u03 = 0;
         q.u00 = 0;
         q.u02 = CombatMathUtilities_ShapeT_uiShapeType_AABB_2;
-        q.u04 = a->inner.u04;
-        q.u08 = a->inner.u08;
+        q.u04 = arShape1->inner.u04;
+        q.u08 = arShape1->inner.u08;
         q.f0c = f0c;
         q.f10 = f10;
-        q.f14 = a->inner.f14;
-        q.f18 = a->inner.f18;
-        q.f1c = a->inner.f1c;
-        q.f20 = a->inner.f20;
-        q.f24 = a->inner.f24;
-        q.f28 = a->inner.f28;
-        q.f2c = a->inner.f2c;
+        q.f14 = arShape1->inner.f14;
+        q.f18 = arShape1->inner.f18;
+        q.f1c = arShape1->inner.f1c;
+        q.f20 = arShape1->inner.f20;
+        q.f24 = arShape1->inner.f24;
+        q.f28 = arShape1->inner.f28;
+        q.f2c = arShape1->inner.f2c;
         q.pos.x = diff.x;
         q.pos.y = diff.y;
         q.pos.z = diff.z;
-        return CombatMathUtilities_CheckIntersection_SweptShape_AABB_Capsule_3(&q, &b->inner);
+        return CombatMathUtilities_CheckIntersection_SweptShape_AABB_Capsule_3(&q, &arShape2->inner);
     }
-    return CombatMathUtilities_CheckIntersection_SweptShape_AABB_Capsule_2(a, b);
+    return CombatMathUtilities_CheckIntersection_SweptShape_AABB_Capsule_2(arShape1, arShape2);
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Capsule_2
 
@@ -7773,35 +7773,35 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
-    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
-        float f0c = a->inner.f0c;
-        float f10 = a->inner.f10;
+uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+    if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
+        float f0c = arShape1->inner.f0c;
+        float f10 = arShape1->inner.f10;
         Vec3 diff;
-        diff.x = a->inner.pos.x - b->inner.pos.x;
-        diff.y = a->inner.pos.y - b->inner.pos.y;
-        diff.z = a->inner.pos.z - b->inner.pos.z;
+        diff.x = arShape1->inner.pos.x - arShape2->inner.pos.x;
+        diff.y = arShape1->inner.pos.y - arShape2->inner.pos.y;
+        diff.z = arShape1->inner.pos.z - arShape2->inner.pos.z;
         Query q;
         q.u03 = 0;
         q.u00 = 0;
         q.u02 = CombatMathUtilities_ShapeT_uiShapeType_AABB_2;
-        q.u04 = a->inner.u04;
-        q.u08 = a->inner.u08;
+        q.u04 = arShape1->inner.u04;
+        q.u08 = arShape1->inner.u08;
         q.f0c = f0c;
         q.f10 = f10;
-        q.f14 = a->inner.f14;
-        q.f18 = a->inner.f18;
-        q.f1c = a->inner.f1c;
-        q.f20 = a->inner.f20;
-        q.f24 = a->inner.f24;
-        q.f28 = a->inner.f28;
-        q.f2c = a->inner.f2c;
+        q.f14 = arShape1->inner.f14;
+        q.f18 = arShape1->inner.f18;
+        q.f1c = arShape1->inner.f1c;
+        q.f20 = arShape1->inner.f20;
+        q.f24 = arShape1->inner.f24;
+        q.f28 = arShape1->inner.f28;
+        q.f2c = arShape1->inner.f2c;
         q.pos.x = diff.x;
         q.pos.y = diff.y;
         q.pos.z = diff.z;
-        return CombatMathUtilities_CheckIntersection_SweptShape_AABB_Cone_3(&q, &b->inner);
+        return CombatMathUtilities_CheckIntersection_SweptShape_AABB_Cone_3(&q, &arShape2->inner);
     }
-    return CombatMathUtilities_CheckIntersection_SweptShape_AABB_Cone_2(a, b);
+    return CombatMathUtilities_CheckIntersection_SweptShape_AABB_Cone_2(arShape1, arShape2);
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Cone_2
 
@@ -7875,35 +7875,35 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
-    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
-        float f0c = a->inner.f0c;
-        float f10 = a->inner.f10;
+uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+    if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
+        float f0c = arShape1->inner.f0c;
+        float f10 = arShape1->inner.f10;
         Vec3 diff;
-        diff.x = a->inner.pos.x - b->inner.pos.x;
-        diff.y = a->inner.pos.y - b->inner.pos.y;
-        diff.z = a->inner.pos.z - b->inner.pos.z;
+        diff.x = arShape1->inner.pos.x - arShape2->inner.pos.x;
+        diff.y = arShape1->inner.pos.y - arShape2->inner.pos.y;
+        diff.z = arShape1->inner.pos.z - arShape2->inner.pos.z;
         Query q;
         q.u03 = 0;
         q.u00 = 0;
         q.u02 = CombatMathUtilities_ShapeT_uiShapeType_AABB_2;
-        q.u04 = a->inner.u04;
-        q.u08 = a->inner.u08;
+        q.u04 = arShape1->inner.u04;
+        q.u08 = arShape1->inner.u08;
         q.f0c = f0c;
         q.f10 = f10;
-        q.f14 = a->inner.f14;
-        q.f18 = a->inner.f18;
-        q.f1c = a->inner.f1c;
-        q.f20 = a->inner.f20;
-        q.f24 = a->inner.f24;
-        q.f28 = a->inner.f28;
-        q.f2c = a->inner.f2c;
+        q.f14 = arShape1->inner.f14;
+        q.f18 = arShape1->inner.f18;
+        q.f1c = arShape1->inner.f1c;
+        q.f20 = arShape1->inner.f20;
+        q.f24 = arShape1->inner.f24;
+        q.f28 = arShape1->inner.f28;
+        q.f2c = arShape1->inner.f2c;
         q.pos.x = diff.x;
         q.pos.y = diff.y;
         q.pos.z = diff.z;
-        return CombatMathUtilities_CheckIntersection_SweptShape_AABB_HalfSpace_3(&q, &b->inner);
+        return CombatMathUtilities_CheckIntersection_SweptShape_AABB_HalfSpace_3(&q, &arShape2->inner);
     }
-    return CombatMathUtilities_CheckIntersection_SweptShape_AABB_HalfSpace_2(a, b);
+    return CombatMathUtilities_CheckIntersection_SweptShape_AABB_HalfSpace_2(arShape1, arShape2);
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_HalfSpace_2
 
@@ -7977,35 +7977,35 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
-    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
-        float f0c = a->inner.f0c;
-        float f10 = a->inner.f10;
+uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+    if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
+        float f0c = arShape1->inner.f0c;
+        float f10 = arShape1->inner.f10;
         Vec3 diff;
-        diff.x = a->inner.pos.x - b->inner.pos.x;
-        diff.y = a->inner.pos.y - b->inner.pos.y;
-        diff.z = a->inner.pos.z - b->inner.pos.z;
+        diff.x = arShape1->inner.pos.x - arShape2->inner.pos.x;
+        diff.y = arShape1->inner.pos.y - arShape2->inner.pos.y;
+        diff.z = arShape1->inner.pos.z - arShape2->inner.pos.z;
         Query q;
         q.u03 = 0;
         q.u00 = 0;
         q.u02 = CombatMathUtilities_ShapeT_uiShapeType_AABB_2;
-        q.u04 = a->inner.u04;
-        q.u08 = a->inner.u08;
+        q.u04 = arShape1->inner.u04;
+        q.u08 = arShape1->inner.u08;
         q.f0c = f0c;
         q.f10 = f10;
-        q.f14 = a->inner.f14;
-        q.f18 = a->inner.f18;
-        q.f1c = a->inner.f1c;
-        q.f20 = a->inner.f20;
-        q.f24 = a->inner.f24;
-        q.f28 = a->inner.f28;
-        q.f2c = a->inner.f2c;
+        q.f14 = arShape1->inner.f14;
+        q.f18 = arShape1->inner.f18;
+        q.f1c = arShape1->inner.f1c;
+        q.f20 = arShape1->inner.f20;
+        q.f24 = arShape1->inner.f24;
+        q.f28 = arShape1->inner.f28;
+        q.f2c = arShape1->inner.f2c;
         q.pos.x = diff.x;
         q.pos.y = diff.y;
         q.pos.z = diff.z;
-        return CombatMathUtilities_CheckIntersection_SweptShape_AABB_Point_3(&q, &b->inner);
+        return CombatMathUtilities_CheckIntersection_SweptShape_AABB_Point_3(&q, &arShape2->inner);
     }
-    return CombatMathUtilities_CheckIntersection_SweptShape_AABB_Point_2(a, b);
+    return CombatMathUtilities_CheckIntersection_SweptShape_AABB_Point_2(arShape1, arShape2);
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Point_2
 
@@ -8079,35 +8079,35 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
-    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
-        float f0c = a->inner.f0c;
-        float f10 = a->inner.f10;
+uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+    if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
+        float f0c = arShape1->inner.f0c;
+        float f10 = arShape1->inner.f10;
         Vec3 diff;
-        diff.x = a->inner.pos.x - b->inner.pos.x;
-        diff.y = a->inner.pos.y - b->inner.pos.y;
-        diff.z = a->inner.pos.z - b->inner.pos.z;
+        diff.x = arShape1->inner.pos.x - arShape2->inner.pos.x;
+        diff.y = arShape1->inner.pos.y - arShape2->inner.pos.y;
+        diff.z = arShape1->inner.pos.z - arShape2->inner.pos.z;
         Query q;
         q.u03 = 0;
         q.u00 = 0;
         q.u02 = CombatMathUtilities_ShapeT_uiShapeType_AABB_2;
-        q.u04 = a->inner.u04;
-        q.u08 = a->inner.u08;
+        q.u04 = arShape1->inner.u04;
+        q.u08 = arShape1->inner.u08;
         q.f0c = f0c;
         q.f10 = f10;
-        q.f14 = a->inner.f14;
-        q.f18 = a->inner.f18;
-        q.f1c = a->inner.f1c;
-        q.f20 = a->inner.f20;
-        q.f24 = a->inner.f24;
-        q.f28 = a->inner.f28;
-        q.f2c = a->inner.f2c;
+        q.f14 = arShape1->inner.f14;
+        q.f18 = arShape1->inner.f18;
+        q.f1c = arShape1->inner.f1c;
+        q.f20 = arShape1->inner.f20;
+        q.f24 = arShape1->inner.f24;
+        q.f28 = arShape1->inner.f28;
+        q.f2c = arShape1->inner.f2c;
         q.pos.x = diff.x;
         q.pos.y = diff.y;
         q.pos.z = diff.z;
-        return CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_SweptShape_AABB_Sphere(&q, &b->inner);
+        return CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_SweptShape_AABB_Sphere(&q, &arShape2->inner);
     }
-    return CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_AABB_Sphere(a, b);
+    return CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_AABB_Sphere(arShape1, arShape2);
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Sphere_2
 
@@ -8384,16 +8384,16 @@ void CombatMathUtilities_CheckIntersection_SweptShape_Box_AABB(QueryShape90* a_s
 
 // When both are active, queries a copy of the shape placed relative to the target (kind 0, flag from the global
 // setting, active bit cleared); otherwise falls back to CombatMathUtilities_CheckIntersection_SweptShape_Box_AABB.
-void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_AABB(QueryShape90* a_shape, QueryTarget30* a_target)
+void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_AABB(QueryShape90* arShape1, QueryTarget30* arShape2)
 {
-	if (a_shape->IsActive() && a_target->IsActive())
+	if (arShape1->IsActive() && arShape2->IsActive())
 	{
-		QueryShape90 local(*a_shape, a_shape->m_position - a_target->m_position);
-		CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_AABB_2(&local, &a_target->m_part, a_shape);
+		QueryShape90 local(*arShape1, arShape1->m_position - arShape2->m_position);
+		CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_AABB_2(&local, &arShape2->m_part, arShape1);
 	}
 	else
 	{
-		CombatMathUtilities_CheckIntersection_SweptShape_Box_AABB(a_shape, a_target);
+		CombatMathUtilities_CheckIntersection_SweptShape_Box_AABB(arShape1, arShape2);
 	}
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_AABB
@@ -8519,16 +8519,16 @@ void CombatMathUtilities_CheckIntersection_SweptShape_Box_Capsule(QueryShape90* 
 
 // When both are active, queries a copy of the shape placed relative to the target (kind 0, flag from the global
 // setting, active bit cleared); otherwise falls back to CombatMathUtilities_CheckIntersection_SweptShape_Box_Capsule.
-void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_Capsule(QueryShape90* a_shape, QueryTarget38* a_target)
+void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_Capsule(QueryShape90* arShape1, QueryTarget38* arShape2)
 {
-	if (a_shape->IsActive() && a_target->IsActive())
+	if (arShape1->IsActive() && arShape2->IsActive())
 	{
-		QueryShape90 local(*a_shape, a_shape->m_position - a_target->m_position);
-		CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_Capsule_2(&local, &a_target->m_part, a_shape);
+		QueryShape90 local(*arShape1, arShape1->m_position - arShape2->m_position);
+		CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_Capsule_2(&local, &arShape2->m_part, arShape1);
 	}
 	else
 	{
-		CombatMathUtilities_CheckIntersection_SweptShape_Box_Capsule(a_shape, a_target);
+		CombatMathUtilities_CheckIntersection_SweptShape_Box_Capsule(arShape1, arShape2);
 	}
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_Capsule
@@ -8655,16 +8655,16 @@ void CombatMathUtilities_CheckIntersection_SweptShape_Box_Cone(QueryShape90* a_s
 
 // When both are active, queries a copy of the shape placed relative to the target (kind 0, flag from the global
 // setting, active bit cleared); otherwise falls back to CombatMathUtilities_CheckIntersection_SweptShape_Box_Cone.
-void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_Cone(QueryShape90* a_shape, QueryTarget3C* a_target)
+void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_Cone(QueryShape90* arShape1, QueryTarget3C* arShape2)
 {
-	if (a_shape->IsActive() && a_target->IsActive())
+	if (arShape1->IsActive() && arShape2->IsActive())
 	{
-		QueryShape90 local(*a_shape, a_shape->m_position - a_target->m_position);
-		CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_Cone_2(&local, &a_target->m_part, a_shape);
+		QueryShape90 local(*arShape1, arShape1->m_position - arShape2->m_position);
+		CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_Cone_2(&local, &arShape2->m_part, arShape1);
 	}
 	else
 	{
-		CombatMathUtilities_CheckIntersection_SweptShape_Box_Cone(a_shape, a_target);
+		CombatMathUtilities_CheckIntersection_SweptShape_Box_Cone(arShape1, arShape2);
 	}
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_Cone
@@ -8789,16 +8789,16 @@ void CombatMathUtilities_CheckIntersection_SweptShape_Box_HalfSpace(QueryShape90
 
 // When both are active, queries a copy of the shape placed relative to the target (kind 0, flag from the global
 // setting, active bit cleared); otherwise falls back to CombatMathUtilities_CheckIntersection_SweptShape_Box_HalfSpace.
-void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_HalfSpace(QueryShape90* a_shape, QueryTarget34* a_target)
+void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_HalfSpace(QueryShape90* arShape1, QueryTarget34* arShape2)
 {
-	if (a_shape->IsActive() && a_target->IsActive())
+	if (arShape1->IsActive() && arShape2->IsActive())
 	{
-		QueryShape90 local(*a_shape, a_shape->m_position - a_target->m_position);
-		CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_HalfSpace_2(&local, &a_target->m_part, a_shape);
+		QueryShape90 local(*arShape1, arShape1->m_position - arShape2->m_position);
+		CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_HalfSpace_2(&local, &arShape2->m_part, arShape1);
 	}
 	else
 	{
-		CombatMathUtilities_CheckIntersection_SweptShape_Box_HalfSpace(a_shape, a_target);
+		CombatMathUtilities_CheckIntersection_SweptShape_Box_HalfSpace(arShape1, arShape2);
 	}
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_HalfSpace
@@ -8919,16 +8919,16 @@ void CombatMathUtilities_CheckIntersection_SweptShape_Box_Point(QueryShape90* a_
 
 // When both are active, queries a copy of the shape placed relative to the target (kind 0, flag from the global
 // setting, active bit cleared); otherwise falls back to CombatMathUtilities_CheckIntersection_SweptShape_Box_Point.
-void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_Point(QueryShape90* a_shape, QueryTarget24* a_target)
+void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_Point(QueryShape90* arShape1, QueryTarget24* arShape2)
 {
-	if (a_shape->IsActive() && a_target->IsActive())
+	if (arShape1->IsActive() && arShape2->IsActive())
 	{
-		QueryShape90 local(*a_shape, a_shape->m_position - a_target->m_position);
-		CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_Point_2(&local, &a_target->m_part, a_shape);
+		QueryShape90 local(*arShape1, arShape1->m_position - arShape2->m_position);
+		CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_Point_2(&local, &arShape2->m_part, arShape1);
 	}
 	else
 	{
-		CombatMathUtilities_CheckIntersection_SweptShape_Box_Point(a_shape, a_target);
+		CombatMathUtilities_CheckIntersection_SweptShape_Box_Point(arShape1, arShape2);
 	}
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_Point
@@ -9050,16 +9050,16 @@ void CombatMathUtilities_CheckIntersection_SweptShape_Box_Sphere(QueryShape90* a
 
 // When both are active, queries a copy of the shape placed relative to the target (kind 0, flag from the global
 // setting, active bit cleared); otherwise falls back to CombatMathUtilities_CheckIntersection_SweptShape_Box_Sphere.
-void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_Sphere(QueryShape90* a_shape, QueryTarget28* a_target)
+void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_Sphere(QueryShape90* arShape1, QueryTarget28* arShape2)
 {
-	if (a_shape->IsActive() && a_target->IsActive())
+	if (arShape1->IsActive() && arShape2->IsActive())
 	{
-		QueryShape90 local(*a_shape, a_shape->m_position - a_target->m_position);
-		CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_Sphere_2(&local, &a_target->m_part, a_shape);
+		QueryShape90 local(*arShape1, arShape1->m_position - arShape2->m_position);
+		CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_Sphere_2(&local, &arShape2->m_part, arShape1);
 	}
 	else
 	{
-		CombatMathUtilities_CheckIntersection_SweptShape_Box_Sphere(a_shape, a_target);
+		CombatMathUtilities_CheckIntersection_SweptShape_Box_Sphere(arShape1, arShape2);
 	}
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_Sphere
@@ -9179,16 +9179,16 @@ void CombatMathUtilities_CheckIntersection_SweptShape_Box_AABB_2(QueryShape90* a
 
 // When both are active, queries a copy of the shape placed relative to the target (kind 0, flag from the global
 // setting, active bit cleared); otherwise falls back to CombatMathUtilities_CheckIntersection_SweptShape_Box_AABB_2.
-void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_AABB_2(QueryShape90* a_shape, QueryTarget20* a_target)
+void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_AABB_2(QueryShape90* arShape1, QueryTarget20* arShape2)
 {
-	if (a_shape->IsActive() && a_target->IsActive())
+	if (arShape1->IsActive() && arShape2->IsActive())
 	{
-		QueryShape90 local(*a_shape, a_shape->m_position - a_target->m_position);
-		CombatMathUtilities_CheckIntersection_SweptShape_Box_AABB_3(&local, &a_target->m_part, a_shape);
+		QueryShape90 local(*arShape1, arShape1->m_position - arShape2->m_position);
+		CombatMathUtilities_CheckIntersection_SweptShape_Box_AABB_3(&local, &arShape2->m_part, arShape1);
 	}
 	else
 	{
-		CombatMathUtilities_CheckIntersection_SweptShape_Box_AABB_2(a_shape, a_target);
+		CombatMathUtilities_CheckIntersection_SweptShape_Box_AABB_2(arShape1, arShape2);
 	}
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_AABB_2
@@ -9328,16 +9328,16 @@ void CombatMathUtilities_CheckIntersection_SweptShape_Box_2(QueryShape90* a_shap
 
 // When both are active, queries a copy of the shape placed relative to the target (kind 0, flag from the global
 // setting, active bit cleared); otherwise falls back to CombatMathUtilities_CheckIntersection_SweptShape_Box_2.
-void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_2(QueryShape90* a_shape, QueryTarget70* a_target)
+void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_2(QueryShape90* arShape1, QueryTarget70* arShape2)
 {
-	if (a_shape->IsActive() && a_target->IsActive())
+	if (arShape1->IsActive() && arShape2->IsActive())
 	{
-		QueryShape90 local(*a_shape, a_shape->m_position - a_target->m_position);
-		CombatMathUtilities_CheckIntersection_SweptShape_Box_3(&local, &a_target->m_part, a_shape);
+		QueryShape90 local(*arShape1, arShape1->m_position - arShape2->m_position);
+		CombatMathUtilities_CheckIntersection_SweptShape_Box_3(&local, &arShape2->m_part, arShape1);
 	}
 	else
 	{
-		CombatMathUtilities_CheckIntersection_SweptShape_Box_2(a_shape, a_target);
+		CombatMathUtilities_CheckIntersection_SweptShape_Box_2(arShape1, arShape2);
 	}
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_2
@@ -9459,16 +9459,16 @@ void CombatMathUtilities_CheckIntersection_SweptShape_Box_Capsule_2(QueryShape90
 
 // When both are active, queries a copy of the shape placed relative to the target (kind 0, flag from the global
 // setting, active bit cleared); otherwise falls back to CombatMathUtilities_CheckIntersection_SweptShape_Box_Capsule_2.
-void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_Capsule_2(QueryShape90* a_shape, QueryTarget28* a_target)
+void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_Capsule_2(QueryShape90* arShape1, QueryTarget28* arShape2)
 {
-	if (a_shape->IsActive() && a_target->IsActive())
+	if (arShape1->IsActive() && arShape2->IsActive())
 	{
-		QueryShape90 local(*a_shape, a_shape->m_position - a_target->m_position);
-		CombatMathUtilities_CheckIntersection_SweptShape_Box_Capsule_3(&local, &a_target->m_part, a_shape);
+		QueryShape90 local(*arShape1, arShape1->m_position - arShape2->m_position);
+		CombatMathUtilities_CheckIntersection_SweptShape_Box_Capsule_3(&local, &arShape2->m_part, arShape1);
 	}
 	else
 	{
-		CombatMathUtilities_CheckIntersection_SweptShape_Box_Capsule_2(a_shape, a_target);
+		CombatMathUtilities_CheckIntersection_SweptShape_Box_Capsule_2(arShape1, arShape2);
 	}
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_Capsule_2
@@ -9591,16 +9591,16 @@ void CombatMathUtilities_CheckIntersection_SweptShape_Box_Cone_2(QueryShape90* a
 
 // When both are active, queries a copy of the shape placed relative to the target (kind 0, flag from the global
 // setting, active bit cleared); otherwise falls back to CombatMathUtilities_CheckIntersection_SweptShape_Box_Cone_2.
-void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_Cone_2(QueryShape90* a_shape, QueryTarget2C* a_target)
+void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_Cone_2(QueryShape90* arShape1, QueryTarget2C* arShape2)
 {
-	if (a_shape->IsActive() && a_target->IsActive())
+	if (arShape1->IsActive() && arShape2->IsActive())
 	{
-		QueryShape90 local(*a_shape, a_shape->m_position - a_target->m_position);
-		CombatMathUtilities_CheckIntersection_SweptShape_Box_Cone_3(&local, &a_target->m_part, a_shape);
+		QueryShape90 local(*arShape1, arShape1->m_position - arShape2->m_position);
+		CombatMathUtilities_CheckIntersection_SweptShape_Box_Cone_3(&local, &arShape2->m_part, arShape1);
 	}
 	else
 	{
-		CombatMathUtilities_CheckIntersection_SweptShape_Box_Cone_2(a_shape, a_target);
+		CombatMathUtilities_CheckIntersection_SweptShape_Box_Cone_2(arShape1, arShape2);
 	}
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_Cone_2
@@ -9721,16 +9721,16 @@ void CombatMathUtilities_CheckIntersection_SweptShape_Box_HalfSpace_2(QueryShape
 
 // When both are active, queries a copy of the shape placed relative to the target (kind 0, flag from the global
 // setting, active bit cleared); otherwise falls back to CombatMathUtilities_CheckIntersection_SweptShape_Box_HalfSpace_2.
-void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_HalfSpace_2(QueryShape90* a_shape, QueryTarget24* a_target)
+void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_HalfSpace_2(QueryShape90* arShape1, QueryTarget24* arShape2)
 {
-	if (a_shape->IsActive() && a_target->IsActive())
+	if (arShape1->IsActive() && arShape2->IsActive())
 	{
-		QueryShape90 local(*a_shape, a_shape->m_position - a_target->m_position);
-		CombatMathUtilities_CheckIntersection_SweptShape_Box_HalfSpace_3(&local, &a_target->m_part, a_shape);
+		QueryShape90 local(*arShape1, arShape1->m_position - arShape2->m_position);
+		CombatMathUtilities_CheckIntersection_SweptShape_Box_HalfSpace_3(&local, &arShape2->m_part, arShape1);
 	}
 	else
 	{
-		CombatMathUtilities_CheckIntersection_SweptShape_Box_HalfSpace_2(a_shape, a_target);
+		CombatMathUtilities_CheckIntersection_SweptShape_Box_HalfSpace_2(arShape1, arShape2);
 	}
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_HalfSpace_2
@@ -9847,16 +9847,16 @@ void CombatMathUtilities_CheckIntersection_SweptShape_Box_Point_2(QueryShape90* 
 
 // When both are active, queries a copy of the shape placed relative to the target (kind 0, flag from the global
 // setting, active bit cleared); otherwise falls back to CombatMathUtilities_CheckIntersection_SweptShape_Box_Point_2.
-void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_Point_2(QueryShape90* a_shape, QueryTarget14* a_target)
+void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_Point_2(QueryShape90* arShape1, QueryTarget14* arShape2)
 {
-	if (a_shape->IsActive() && a_target->IsActive())
+	if (arShape1->IsActive() && arShape2->IsActive())
 	{
-		QueryShape90 local(*a_shape, a_shape->m_position - a_target->m_position);
-		CombatMathUtilities_CheckIntersection_SweptShape_Box_Point_3(&local, &a_target->m_part, a_shape);
+		QueryShape90 local(*arShape1, arShape1->m_position - arShape2->m_position);
+		CombatMathUtilities_CheckIntersection_SweptShape_Box_Point_3(&local, &arShape2->m_part, arShape1);
 	}
 	else
 	{
-		CombatMathUtilities_CheckIntersection_SweptShape_Box_Point_2(a_shape, a_target);
+		CombatMathUtilities_CheckIntersection_SweptShape_Box_Point_2(arShape1, arShape2);
 	}
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_Point_2
@@ -9974,16 +9974,16 @@ void CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptSha
 
 // When both are active, queries a copy of the shape placed relative to the target (kind 0, flag from the global
 // setting, active bit cleared); otherwise falls back to CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Box_Sphere.
-void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_Sphere_2(QueryShape90* a_shape, QueryTarget18* a_target)
+void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_Sphere_2(QueryShape90* arShape1, QueryTarget18* arShape2)
 {
-	if (a_shape->IsActive() && a_target->IsActive())
+	if (arShape1->IsActive() && arShape2->IsActive())
 	{
-		QueryShape90 local(*a_shape, a_shape->m_position - a_target->m_position);
-		CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_SweptShape_Box_Sphere(&local, &a_target->m_part, a_shape);
+		QueryShape90 local(*arShape1, arShape1->m_position - arShape2->m_position);
+		CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_SweptShape_Box_Sphere(&local, &arShape2->m_part, arShape1);
 	}
 	else
 	{
-		CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Box_Sphere(a_shape, a_target);
+		CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Box_Sphere(arShape1, arShape2);
 	}
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_Sphere_2
@@ -10115,15 +10115,15 @@ struct ShapeBound : BoundHeader
 bool CombatMathUtilities_CheckIntersection_SweptShape_Capsule_2(ShapeBound* a, BoundTarget* b);
 bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_2(ShapeBound* a, float* b);
 
-bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule(ShapeBound* self, BoundTarget* other)
+bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule(ShapeBound* arShape1, BoundTarget* arShape2)
 {
-    if (self->IsActive() && other->IsActive())
+    if (arShape1->IsActive() && arShape2->IsActive())
     {
-        Offset3 d(self->center[0] - other->center[0], self->center[1] - other->center[1], self->center[2] - other->center[2]);
-        ShapeBound local(*self, d);
-        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_2(&local, other->body);
+        Offset3 d(arShape1->center[0] - arShape2->center[0], arShape1->center[1] - arShape2->center[1], arShape1->center[2] - arShape2->center[2]);
+        ShapeBound local(*arShape1, d);
+        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_2(&local, arShape2->body);
     }
-    return CombatMathUtilities_CheckIntersection_SweptShape_Capsule_2(self, other);
+    return CombatMathUtilities_CheckIntersection_SweptShape_Capsule_2(arShape1, arShape2);
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule
 
@@ -10184,15 +10184,15 @@ struct ShapeBound : BoundHeader
 bool CombatMathUtilities_CheckIntersection_SweptShape_Capsule_AABB(ShapeBound* a, BoundTarget* b);
 bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_AABB_2(ShapeBound* a, float* b);
 
-bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_AABB(ShapeBound* self, BoundTarget* other)
+bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_AABB(ShapeBound* arShape1, BoundTarget* arShape2)
 {
-    if (self->IsActive() && other->IsActive())
+    if (arShape1->IsActive() && arShape2->IsActive())
     {
-        Offset3 d(self->center[0] - other->center[0], self->center[1] - other->center[1], self->center[2] - other->center[2]);
-        ShapeBound local(*self, d);
-        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_AABB_2(&local, other->body);
+        Offset3 d(arShape1->center[0] - arShape2->center[0], arShape1->center[1] - arShape2->center[1], arShape1->center[2] - arShape2->center[2]);
+        ShapeBound local(*arShape1, d);
+        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_AABB_2(&local, arShape2->body);
     }
-    return CombatMathUtilities_CheckIntersection_SweptShape_Capsule_AABB(self, other);
+    return CombatMathUtilities_CheckIntersection_SweptShape_Capsule_AABB(arShape1, arShape2);
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_AABB
 
@@ -10254,15 +10254,15 @@ struct ShapeBound : BoundHeader
 bool CombatMathUtilities_CheckIntersection_SweptShape_Capsule_Box(ShapeBound* a, BoundTarget* b);
 bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_Box_2(ShapeBound* a, float* b);
 
-bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_Box(ShapeBound* self, BoundTarget* other)
+bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_Box(ShapeBound* arShape1, BoundTarget* arShape2)
 {
-    if (self->IsActive() && other->IsActive())
+    if (arShape1->IsActive() && arShape2->IsActive())
     {
-        Offset3 d(self->center[0] - other->center[0], self->center[1] - other->center[1], self->center[2] - other->center[2]);
-        ShapeBound local(*self, d);
-        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_Box_2(&local, other->body);
+        Offset3 d(arShape1->center[0] - arShape2->center[0], arShape1->center[1] - arShape2->center[1], arShape1->center[2] - arShape2->center[2]);
+        ShapeBound local(*arShape1, d);
+        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_Box_2(&local, arShape2->body);
     }
-    return CombatMathUtilities_CheckIntersection_SweptShape_Capsule_Box(self, other);
+    return CombatMathUtilities_CheckIntersection_SweptShape_Capsule_Box(arShape1, arShape2);
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_Box
 
@@ -10323,15 +10323,15 @@ struct ShapeBound : BoundHeader
 bool CombatMathUtilities_CheckIntersection_SweptShape_Capsule_Cone(ShapeBound* a, BoundTarget* b);
 bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_Cone_2(ShapeBound* a, float* b);
 
-bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_Cone(ShapeBound* self, BoundTarget* other)
+bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_Cone(ShapeBound* arShape1, BoundTarget* arShape2)
 {
-    if (self->IsActive() && other->IsActive())
+    if (arShape1->IsActive() && arShape2->IsActive())
     {
-        Offset3 d(self->center[0] - other->center[0], self->center[1] - other->center[1], self->center[2] - other->center[2]);
-        ShapeBound local(*self, d);
-        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_Cone_2(&local, other->body);
+        Offset3 d(arShape1->center[0] - arShape2->center[0], arShape1->center[1] - arShape2->center[1], arShape1->center[2] - arShape2->center[2]);
+        ShapeBound local(*arShape1, d);
+        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_Cone_2(&local, arShape2->body);
     }
-    return CombatMathUtilities_CheckIntersection_SweptShape_Capsule_Cone(self, other);
+    return CombatMathUtilities_CheckIntersection_SweptShape_Capsule_Cone(arShape1, arShape2);
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_Cone
 
@@ -10392,15 +10392,15 @@ struct ShapeBound : BoundHeader
 bool CombatMathUtilities_CheckIntersection_SweptShape_Capsule_HalfSpace(ShapeBound* a, BoundTarget* b);
 bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_HalfSpace_2(ShapeBound* a, float* b);
 
-bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_HalfSpace(ShapeBound* self, BoundTarget* other)
+bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_HalfSpace(ShapeBound* arShape1, BoundTarget* arShape2)
 {
-    if (self->IsActive() && other->IsActive())
+    if (arShape1->IsActive() && arShape2->IsActive())
     {
-        Offset3 d(self->center[0] - other->center[0], self->center[1] - other->center[1], self->center[2] - other->center[2]);
-        ShapeBound local(*self, d);
-        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_HalfSpace_2(&local, other->body);
+        Offset3 d(arShape1->center[0] - arShape2->center[0], arShape1->center[1] - arShape2->center[1], arShape1->center[2] - arShape2->center[2]);
+        ShapeBound local(*arShape1, d);
+        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_HalfSpace_2(&local, arShape2->body);
     }
-    return CombatMathUtilities_CheckIntersection_SweptShape_Capsule_HalfSpace(self, other);
+    return CombatMathUtilities_CheckIntersection_SweptShape_Capsule_HalfSpace(arShape1, arShape2);
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_HalfSpace
 
@@ -10461,15 +10461,15 @@ struct ShapeBound : BoundHeader
 bool CombatMathUtilities_CheckIntersection_SweptShape_Capsule_Point(ShapeBound* a, BoundTarget* b);
 bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_Point_2(ShapeBound* a, float* b);
 
-bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_Point(ShapeBound* self, BoundTarget* other)
+bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_Point(ShapeBound* arShape1, BoundTarget* arShape2)
 {
-    if (self->IsActive() && other->IsActive())
+    if (arShape1->IsActive() && arShape2->IsActive())
     {
-        Offset3 d(self->center[0] - other->center[0], self->center[1] - other->center[1], self->center[2] - other->center[2]);
-        ShapeBound local(*self, d);
-        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_Point_2(&local, other->body);
+        Offset3 d(arShape1->center[0] - arShape2->center[0], arShape1->center[1] - arShape2->center[1], arShape1->center[2] - arShape2->center[2]);
+        ShapeBound local(*arShape1, d);
+        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_Point_2(&local, arShape2->body);
     }
-    return CombatMathUtilities_CheckIntersection_SweptShape_Capsule_Point(self, other);
+    return CombatMathUtilities_CheckIntersection_SweptShape_Capsule_Point(arShape1, arShape2);
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_Point
 
@@ -10530,15 +10530,15 @@ struct ShapeBound : BoundHeader
 bool CombatMathUtilities_CheckIntersection_SweptShape_Capsule_Sphere(ShapeBound* a, BoundTarget* b);
 bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_Sphere_2(ShapeBound* a, float* b);
 
-bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_Sphere(ShapeBound* self, BoundTarget* other)
+bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_Sphere(ShapeBound* arShape1, BoundTarget* arShape2)
 {
-    if (self->IsActive() && other->IsActive())
+    if (arShape1->IsActive() && arShape2->IsActive())
     {
-        Offset3 d(self->center[0] - other->center[0], self->center[1] - other->center[1], self->center[2] - other->center[2]);
-        ShapeBound local(*self, d);
-        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_Sphere_2(&local, other->body);
+        Offset3 d(arShape1->center[0] - arShape2->center[0], arShape1->center[1] - arShape2->center[1], arShape1->center[2] - arShape2->center[2]);
+        ShapeBound local(*arShape1, d);
+        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_Sphere_2(&local, arShape2->body);
     }
-    return CombatMathUtilities_CheckIntersection_SweptShape_Capsule_Sphere(self, other);
+    return CombatMathUtilities_CheckIntersection_SweptShape_Capsule_Sphere(arShape1, arShape2);
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_Sphere
 
@@ -10599,15 +10599,15 @@ struct ShapeBound : BoundHeader
 bool CombatMathUtilities_CheckIntersection_SweptShape_Capsule_AABB_2(ShapeBound* a, BoundTarget* b);
 bool CombatMathUtilities_CheckIntersection_SweptShape_Capsule_AABB_3(ShapeBound* a, float* b);
 
-bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_AABB_2(ShapeBound* self, BoundTarget* other)
+bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_AABB_2(ShapeBound* arShape1, BoundTarget* arShape2)
 {
-    if (self->IsActive() && other->IsActive())
+    if (arShape1->IsActive() && arShape2->IsActive())
     {
-        Offset3 d(self->center[0] - other->center[0], self->center[1] - other->center[1], self->center[2] - other->center[2]);
-        ShapeBound local(*self, d);
-        return CombatMathUtilities_CheckIntersection_SweptShape_Capsule_AABB_3(&local, other->body);
+        Offset3 d(arShape1->center[0] - arShape2->center[0], arShape1->center[1] - arShape2->center[1], arShape1->center[2] - arShape2->center[2]);
+        ShapeBound local(*arShape1, d);
+        return CombatMathUtilities_CheckIntersection_SweptShape_Capsule_AABB_3(&local, arShape2->body);
     }
-    return CombatMathUtilities_CheckIntersection_SweptShape_Capsule_AABB_2(self, other);
+    return CombatMathUtilities_CheckIntersection_SweptShape_Capsule_AABB_2(arShape1, arShape2);
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_AABB_2
 
@@ -10669,15 +10669,15 @@ struct ShapeBound : BoundHeader
 bool CombatMathUtilities_CheckIntersection_SweptShape_Capsule_Box_2(ShapeBound* a, BoundTarget* b);
 bool CombatMathUtilities_CheckIntersection_SweptShape_Capsule_Box_3(ShapeBound* a, float* b);
 
-bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_Box_2(ShapeBound* self, BoundTarget* other)
+bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_Box_2(ShapeBound* arShape1, BoundTarget* arShape2)
 {
-    if (self->IsActive() && other->IsActive())
+    if (arShape1->IsActive() && arShape2->IsActive())
     {
-        Offset3 d(self->center[0] - other->center[0], self->center[1] - other->center[1], self->center[2] - other->center[2]);
-        ShapeBound local(*self, d);
-        return CombatMathUtilities_CheckIntersection_SweptShape_Capsule_Box_3(&local, other->body);
+        Offset3 d(arShape1->center[0] - arShape2->center[0], arShape1->center[1] - arShape2->center[1], arShape1->center[2] - arShape2->center[2]);
+        ShapeBound local(*arShape1, d);
+        return CombatMathUtilities_CheckIntersection_SweptShape_Capsule_Box_3(&local, arShape2->body);
     }
-    return CombatMathUtilities_CheckIntersection_SweptShape_Capsule_Box_2(self, other);
+    return CombatMathUtilities_CheckIntersection_SweptShape_Capsule_Box_2(arShape1, arShape2);
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_Box_2
 
@@ -10738,15 +10738,15 @@ struct ShapeBound : BoundHeader
 bool CombatMathUtilities_CheckIntersection_SweptShape_Capsule_3(ShapeBound* a, BoundTarget* b);
 bool CombatMathUtilities_CheckIntersection_SweptShape_Capsule_4(ShapeBound* a, float* b);
 
-bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_2(ShapeBound* self, BoundTarget* other)
+bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_2(ShapeBound* arShape1, BoundTarget* arShape2)
 {
-    if (self->IsActive() && other->IsActive())
+    if (arShape1->IsActive() && arShape2->IsActive())
     {
-        Offset3 d(self->center[0] - other->center[0], self->center[1] - other->center[1], self->center[2] - other->center[2]);
-        ShapeBound local(*self, d);
-        return CombatMathUtilities_CheckIntersection_SweptShape_Capsule_4(&local, other->body);
+        Offset3 d(arShape1->center[0] - arShape2->center[0], arShape1->center[1] - arShape2->center[1], arShape1->center[2] - arShape2->center[2]);
+        ShapeBound local(*arShape1, d);
+        return CombatMathUtilities_CheckIntersection_SweptShape_Capsule_4(&local, arShape2->body);
     }
-    return CombatMathUtilities_CheckIntersection_SweptShape_Capsule_3(self, other);
+    return CombatMathUtilities_CheckIntersection_SweptShape_Capsule_3(arShape1, arShape2);
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_2
 
@@ -10807,15 +10807,15 @@ struct ShapeBound : BoundHeader
 bool CombatMathUtilities_CheckIntersection_SweptShape_Capsule_Cone_2(ShapeBound* a, BoundTarget* b);
 bool CombatMathUtilities_CheckIntersection_SweptShape_Capsule_Cone_3(ShapeBound* a, float* b);
 
-bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_Cone_2(ShapeBound* self, BoundTarget* other)
+bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_Cone_2(ShapeBound* arShape1, BoundTarget* arShape2)
 {
-    if (self->IsActive() && other->IsActive())
+    if (arShape1->IsActive() && arShape2->IsActive())
     {
-        Offset3 d(self->center[0] - other->center[0], self->center[1] - other->center[1], self->center[2] - other->center[2]);
-        ShapeBound local(*self, d);
-        return CombatMathUtilities_CheckIntersection_SweptShape_Capsule_Cone_3(&local, other->body);
+        Offset3 d(arShape1->center[0] - arShape2->center[0], arShape1->center[1] - arShape2->center[1], arShape1->center[2] - arShape2->center[2]);
+        ShapeBound local(*arShape1, d);
+        return CombatMathUtilities_CheckIntersection_SweptShape_Capsule_Cone_3(&local, arShape2->body);
     }
-    return CombatMathUtilities_CheckIntersection_SweptShape_Capsule_Cone_2(self, other);
+    return CombatMathUtilities_CheckIntersection_SweptShape_Capsule_Cone_2(arShape1, arShape2);
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_Cone_2
 
@@ -10876,15 +10876,15 @@ struct ShapeBound : BoundHeader
 bool CombatMathUtilities_CheckIntersection_SweptShape_Capsule_HalfSpace_2(ShapeBound* a, BoundTarget* b);
 bool CombatMathUtilities_CheckIntersection_SweptShape_Capsule_HalfSpace_3(ShapeBound* a, float* b);
 
-bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_HalfSpace_2(ShapeBound* self, BoundTarget* other)
+bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_HalfSpace_2(ShapeBound* arShape1, BoundTarget* arShape2)
 {
-    if (self->IsActive() && other->IsActive())
+    if (arShape1->IsActive() && arShape2->IsActive())
     {
-        Offset3 d(self->center[0] - other->center[0], self->center[1] - other->center[1], self->center[2] - other->center[2]);
-        ShapeBound local(*self, d);
-        return CombatMathUtilities_CheckIntersection_SweptShape_Capsule_HalfSpace_3(&local, other->body);
+        Offset3 d(arShape1->center[0] - arShape2->center[0], arShape1->center[1] - arShape2->center[1], arShape1->center[2] - arShape2->center[2]);
+        ShapeBound local(*arShape1, d);
+        return CombatMathUtilities_CheckIntersection_SweptShape_Capsule_HalfSpace_3(&local, arShape2->body);
     }
-    return CombatMathUtilities_CheckIntersection_SweptShape_Capsule_HalfSpace_2(self, other);
+    return CombatMathUtilities_CheckIntersection_SweptShape_Capsule_HalfSpace_2(arShape1, arShape2);
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_HalfSpace_2
 
@@ -10945,15 +10945,15 @@ struct ShapeBound : BoundHeader
 bool CombatMathUtilities_CheckIntersection_SweptShape_Capsule_Point_2(ShapeBound* a, BoundTarget* b);
 bool CombatMathUtilities_CheckIntersection_SweptShape_Capsule_Point_3(ShapeBound* a, float* b);
 
-bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_Point_2(ShapeBound* self, BoundTarget* other)
+bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_Point_2(ShapeBound* arShape1, BoundTarget* arShape2)
 {
-    if (self->IsActive() && other->IsActive())
+    if (arShape1->IsActive() && arShape2->IsActive())
     {
-        Offset3 d(self->center[0] - other->center[0], self->center[1] - other->center[1], self->center[2] - other->center[2]);
-        ShapeBound local(*self, d);
-        return CombatMathUtilities_CheckIntersection_SweptShape_Capsule_Point_3(&local, other->body);
+        Offset3 d(arShape1->center[0] - arShape2->center[0], arShape1->center[1] - arShape2->center[1], arShape1->center[2] - arShape2->center[2]);
+        ShapeBound local(*arShape1, d);
+        return CombatMathUtilities_CheckIntersection_SweptShape_Capsule_Point_3(&local, arShape2->body);
     }
-    return CombatMathUtilities_CheckIntersection_SweptShape_Capsule_Point_2(self, other);
+    return CombatMathUtilities_CheckIntersection_SweptShape_Capsule_Point_2(arShape1, arShape2);
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_Point_2
 
@@ -11014,15 +11014,15 @@ struct ShapeBound : BoundHeader
 bool CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Capsule_Sphere(ShapeBound* a, BoundTarget* b);
 bool CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_SweptShape_Capsule_Sphere(ShapeBound* a, float* b);
 
-bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_Sphere_2(ShapeBound* self, BoundTarget* other)
+bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_Sphere_2(ShapeBound* arShape1, BoundTarget* arShape2)
 {
-    if (self->IsActive() && other->IsActive())
+    if (arShape1->IsActive() && arShape2->IsActive())
     {
-        Offset3 d(self->center[0] - other->center[0], self->center[1] - other->center[1], self->center[2] - other->center[2]);
-        ShapeBound local(*self, d);
-        return CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_SweptShape_Capsule_Sphere(&local, other->body);
+        Offset3 d(arShape1->center[0] - arShape2->center[0], arShape1->center[1] - arShape2->center[1], arShape1->center[2] - arShape2->center[2]);
+        ShapeBound local(*arShape1, d);
+        return CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_SweptShape_Capsule_Sphere(&local, arShape2->body);
     }
-    return CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Capsule_Sphere(self, other);
+    return CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Capsule_Sphere(arShape1, arShape2);
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_Sphere_2
 
@@ -11154,15 +11154,15 @@ struct ShapeBound : BoundHeader
 bool CombatMathUtilities_CheckIntersection_SweptShape_Cone(ShapeBound* a, BoundTarget* b);
 bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_2(ShapeBound* a, float* b);
 
-bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone(ShapeBound* self, BoundTarget* other)
+bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone(ShapeBound* arShape1, BoundTarget* arShape2)
 {
-    if (self->IsActive() && other->IsActive())
+    if (arShape1->IsActive() && arShape2->IsActive())
     {
-        Offset3 d(self->center[0] - other->center[0], self->center[1] - other->center[1], self->center[2] - other->center[2]);
-        ShapeBound local(*self, d);
-        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_2(&local, other->body);
+        Offset3 d(arShape1->center[0] - arShape2->center[0], arShape1->center[1] - arShape2->center[1], arShape1->center[2] - arShape2->center[2]);
+        ShapeBound local(*arShape1, d);
+        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_2(&local, arShape2->body);
     }
-    return CombatMathUtilities_CheckIntersection_SweptShape_Cone(self, other);
+    return CombatMathUtilities_CheckIntersection_SweptShape_Cone(arShape1, arShape2);
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone
 
@@ -11224,15 +11224,15 @@ struct ShapeBound : BoundHeader
 bool CombatMathUtilities_CheckIntersection_SweptShape_Cone_AABB(ShapeBound* a, BoundTarget* b);
 bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_AABB_2(ShapeBound* a, float* b);
 
-bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_AABB(ShapeBound* self, BoundTarget* other)
+bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_AABB(ShapeBound* arShape1, BoundTarget* arShape2)
 {
-    if (self->IsActive() && other->IsActive())
+    if (arShape1->IsActive() && arShape2->IsActive())
     {
-        Offset3 d(self->center[0] - other->center[0], self->center[1] - other->center[1], self->center[2] - other->center[2]);
-        ShapeBound local(*self, d);
-        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_AABB_2(&local, other->body);
+        Offset3 d(arShape1->center[0] - arShape2->center[0], arShape1->center[1] - arShape2->center[1], arShape1->center[2] - arShape2->center[2]);
+        ShapeBound local(*arShape1, d);
+        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_AABB_2(&local, arShape2->body);
     }
-    return CombatMathUtilities_CheckIntersection_SweptShape_Cone_AABB(self, other);
+    return CombatMathUtilities_CheckIntersection_SweptShape_Cone_AABB(arShape1, arShape2);
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_AABB
 
@@ -11295,15 +11295,15 @@ struct ShapeBound : BoundHeader
 bool CombatMathUtilities_CheckIntersection_SweptShape_Cone_Box(ShapeBound* a, BoundTarget* b);
 bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_Box_2(ShapeBound* a, float* b);
 
-bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_Box(ShapeBound* self, BoundTarget* other)
+bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_Box(ShapeBound* arShape1, BoundTarget* arShape2)
 {
-    if (self->IsActive() && other->IsActive())
+    if (arShape1->IsActive() && arShape2->IsActive())
     {
-        Offset3 d(self->center[0] - other->center[0], self->center[1] - other->center[1], self->center[2] - other->center[2]);
-        ShapeBound local(*self, d);
-        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_Box_2(&local, other->body);
+        Offset3 d(arShape1->center[0] - arShape2->center[0], arShape1->center[1] - arShape2->center[1], arShape1->center[2] - arShape2->center[2]);
+        ShapeBound local(*arShape1, d);
+        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_Box_2(&local, arShape2->body);
     }
-    return CombatMathUtilities_CheckIntersection_SweptShape_Cone_Box(self, other);
+    return CombatMathUtilities_CheckIntersection_SweptShape_Cone_Box(arShape1, arShape2);
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_Box
 
@@ -11371,12 +11371,12 @@ extern uint8_t CombatMathUtilities_ShapeT_uiShapeType_Cone_2;
 bool CombatMathUtilities_CheckIntersection_SweptShape_Cone_Capsule(const PlacedShape* first, const TargetShape* second);
 bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_Capsule_2(const PlacedShape* first, const TargetPayload* second);
 
-bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_Capsule(const PlacedShape* first, const TargetShape* second)
+bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_Capsule(const PlacedShape* arShape1, const TargetShape* arShape2)
 {
-    if (first->header.HasLocalOrigin() && second->header.HasLocalOrigin())
+    if (arShape1->header.HasLocalOrigin() && arShape2->header.HasLocalOrigin())
     {
-        const TargetPayload& relativeTo = second->payload;
-        const ShapePayload& source = first->payload;
+        const TargetPayload& relativeTo = arShape2->payload;
+        const ShapePayload& source = arShape1->payload;
         const Point3 relativeOrigin = source.origin - relativeTo.origin;
         PlacedShape local =
         {
@@ -11393,7 +11393,7 @@ bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
         return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_Capsule_2(&local, &relativeTo);
     }
 
-    return CombatMathUtilities_CheckIntersection_SweptShape_Cone_Capsule(first, second);
+    return CombatMathUtilities_CheckIntersection_SweptShape_Cone_Capsule(arShape1, arShape2);
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_Capsule
 
@@ -11455,15 +11455,15 @@ struct ShapeBound : BoundHeader
 bool CombatMathUtilities_CheckIntersection_SweptShape_Cone_HalfSpace(ShapeBound* a, BoundTarget* b);
 bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_HalfSpace_2(ShapeBound* a, float* b);
 
-bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_HalfSpace(ShapeBound* self, BoundTarget* other)
+bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_HalfSpace(ShapeBound* arShape1, BoundTarget* arShape2)
 {
-    if (self->IsActive() && other->IsActive())
+    if (arShape1->IsActive() && arShape2->IsActive())
     {
-        Offset3 d(self->center[0] - other->center[0], self->center[1] - other->center[1], self->center[2] - other->center[2]);
-        ShapeBound local(*self, d);
-        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_HalfSpace_2(&local, other->body);
+        Offset3 d(arShape1->center[0] - arShape2->center[0], arShape1->center[1] - arShape2->center[1], arShape1->center[2] - arShape2->center[2]);
+        ShapeBound local(*arShape1, d);
+        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_HalfSpace_2(&local, arShape2->body);
     }
-    return CombatMathUtilities_CheckIntersection_SweptShape_Cone_HalfSpace(self, other);
+    return CombatMathUtilities_CheckIntersection_SweptShape_Cone_HalfSpace(arShape1, arShape2);
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_HalfSpace
 
@@ -11525,15 +11525,15 @@ struct ShapeBound : BoundHeader
 bool CombatMathUtilities_CheckIntersection_SweptShape_Cone_Point(ShapeBound* a, BoundTarget* b);
 bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_Point_2(ShapeBound* a, float* b);
 
-bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_Point(ShapeBound* self, BoundTarget* other)
+bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_Point(ShapeBound* arShape1, BoundTarget* arShape2)
 {
-    if (self->IsActive() && other->IsActive())
+    if (arShape1->IsActive() && arShape2->IsActive())
     {
-        Offset3 d(self->center[0] - other->center[0], self->center[1] - other->center[1], self->center[2] - other->center[2]);
-        ShapeBound local(*self, d);
-        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_Point_2(&local, other->body);
+        Offset3 d(arShape1->center[0] - arShape2->center[0], arShape1->center[1] - arShape2->center[1], arShape1->center[2] - arShape2->center[2]);
+        ShapeBound local(*arShape1, d);
+        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_Point_2(&local, arShape2->body);
     }
-    return CombatMathUtilities_CheckIntersection_SweptShape_Cone_Point(self, other);
+    return CombatMathUtilities_CheckIntersection_SweptShape_Cone_Point(arShape1, arShape2);
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_Point
 
@@ -11595,15 +11595,15 @@ struct ShapeBound : BoundHeader
 bool CombatMathUtilities_CheckIntersection_SweptShape_Cone_Sphere(ShapeBound* a, BoundTarget* b);
 bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_Sphere_2(ShapeBound* a, float* b);
 
-bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_Sphere(ShapeBound* self, BoundTarget* other)
+bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_Sphere(ShapeBound* arShape1, BoundTarget* arShape2)
 {
-    if (self->IsActive() && other->IsActive())
+    if (arShape1->IsActive() && arShape2->IsActive())
     {
-        Offset3 d(self->center[0] - other->center[0], self->center[1] - other->center[1], self->center[2] - other->center[2]);
-        ShapeBound local(*self, d);
-        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_Sphere_2(&local, other->body);
+        Offset3 d(arShape1->center[0] - arShape2->center[0], arShape1->center[1] - arShape2->center[1], arShape1->center[2] - arShape2->center[2]);
+        ShapeBound local(*arShape1, d);
+        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_Sphere_2(&local, arShape2->body);
     }
-    return CombatMathUtilities_CheckIntersection_SweptShape_Cone_Sphere(self, other);
+    return CombatMathUtilities_CheckIntersection_SweptShape_Cone_Sphere(arShape1, arShape2);
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_Sphere
 
@@ -11665,15 +11665,15 @@ struct ShapeBound : BoundHeader
 bool CombatMathUtilities_CheckIntersection_SweptShape_Cone_AABB_2(ShapeBound* a, BoundTarget* b);
 bool CombatMathUtilities_CheckIntersection_SweptShape_Cone_AABB_3(ShapeBound* a, float* b);
 
-bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_AABB_2(ShapeBound* self, BoundTarget* other)
+bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_AABB_2(ShapeBound* arShape1, BoundTarget* arShape2)
 {
-    if (self->IsActive() && other->IsActive())
+    if (arShape1->IsActive() && arShape2->IsActive())
     {
-        Offset3 d(self->center[0] - other->center[0], self->center[1] - other->center[1], self->center[2] - other->center[2]);
-        ShapeBound local(*self, d);
-        return CombatMathUtilities_CheckIntersection_SweptShape_Cone_AABB_3(&local, other->body);
+        Offset3 d(arShape1->center[0] - arShape2->center[0], arShape1->center[1] - arShape2->center[1], arShape1->center[2] - arShape2->center[2]);
+        ShapeBound local(*arShape1, d);
+        return CombatMathUtilities_CheckIntersection_SweptShape_Cone_AABB_3(&local, arShape2->body);
     }
-    return CombatMathUtilities_CheckIntersection_SweptShape_Cone_AABB_2(self, other);
+    return CombatMathUtilities_CheckIntersection_SweptShape_Cone_AABB_2(arShape1, arShape2);
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_AABB_2
 
@@ -11952,15 +11952,15 @@ struct ShapeBound : BoundHeader
 bool CombatMathUtilities_CheckIntersection_SweptShape_Cone_Capsule_2(ShapeBound* a, BoundTarget* b);
 bool CombatMathUtilities_CheckIntersection_SweptShape_Cone_Capsule_3(ShapeBound* a, float* b);
 
-bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_Capsule_2(ShapeBound* self, BoundTarget* other)
+bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_Capsule_2(ShapeBound* arShape1, BoundTarget* arShape2)
 {
-    if (self->IsActive() && other->IsActive())
+    if (arShape1->IsActive() && arShape2->IsActive())
     {
-        Offset3 d(self->center[0] - other->center[0], self->center[1] - other->center[1], self->center[2] - other->center[2]);
-        ShapeBound local(*self, d);
-        return CombatMathUtilities_CheckIntersection_SweptShape_Cone_Capsule_3(&local, other->body);
+        Offset3 d(arShape1->center[0] - arShape2->center[0], arShape1->center[1] - arShape2->center[1], arShape1->center[2] - arShape2->center[2]);
+        ShapeBound local(*arShape1, d);
+        return CombatMathUtilities_CheckIntersection_SweptShape_Cone_Capsule_3(&local, arShape2->body);
     }
-    return CombatMathUtilities_CheckIntersection_SweptShape_Cone_Capsule_2(self, other);
+    return CombatMathUtilities_CheckIntersection_SweptShape_Cone_Capsule_2(arShape1, arShape2);
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_Capsule_2
 
@@ -12239,15 +12239,15 @@ struct ShapeBound : BoundHeader
 bool CombatMathUtilities_CheckIntersection_SweptShape_Cone_HalfSpace_2(ShapeBound* a, BoundTarget* b);
 bool CombatMathUtilities_CheckIntersection_SweptShape_Cone_HalfSpace_3(ShapeBound* a, float* b);
 
-bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_HalfSpace_2(ShapeBound* self, BoundTarget* other)
+bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_HalfSpace_2(ShapeBound* arShape1, BoundTarget* arShape2)
 {
-    if (self->IsActive() && other->IsActive())
+    if (arShape1->IsActive() && arShape2->IsActive())
     {
-        Offset3 d(self->center[0] - other->center[0], self->center[1] - other->center[1], self->center[2] - other->center[2]);
-        ShapeBound local(*self, d);
-        return CombatMathUtilities_CheckIntersection_SweptShape_Cone_HalfSpace_3(&local, other->body);
+        Offset3 d(arShape1->center[0] - arShape2->center[0], arShape1->center[1] - arShape2->center[1], arShape1->center[2] - arShape2->center[2]);
+        ShapeBound local(*arShape1, d);
+        return CombatMathUtilities_CheckIntersection_SweptShape_Cone_HalfSpace_3(&local, arShape2->body);
     }
-    return CombatMathUtilities_CheckIntersection_SweptShape_Cone_HalfSpace_2(self, other);
+    return CombatMathUtilities_CheckIntersection_SweptShape_Cone_HalfSpace_2(arShape1, arShape2);
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_HalfSpace_2
 
@@ -12309,15 +12309,15 @@ struct ShapeBound : BoundHeader
 bool CombatMathUtilities_CheckIntersection_SweptShape_Cone_Point_2(ShapeBound* a, BoundTarget* b);
 bool CombatMathUtilities_CheckIntersection_SweptShape_Cone_Point_3(ShapeBound* a, float* b);
 
-bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_Point_2(ShapeBound* self, BoundTarget* other)
+bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_Point_2(ShapeBound* arShape1, BoundTarget* arShape2)
 {
-    if (self->IsActive() && other->IsActive())
+    if (arShape1->IsActive() && arShape2->IsActive())
     {
-        Offset3 d(self->center[0] - other->center[0], self->center[1] - other->center[1], self->center[2] - other->center[2]);
-        ShapeBound local(*self, d);
-        return CombatMathUtilities_CheckIntersection_SweptShape_Cone_Point_3(&local, other->body);
+        Offset3 d(arShape1->center[0] - arShape2->center[0], arShape1->center[1] - arShape2->center[1], arShape1->center[2] - arShape2->center[2]);
+        ShapeBound local(*arShape1, d);
+        return CombatMathUtilities_CheckIntersection_SweptShape_Cone_Point_3(&local, arShape2->body);
     }
-    return CombatMathUtilities_CheckIntersection_SweptShape_Cone_Point_2(self, other);
+    return CombatMathUtilities_CheckIntersection_SweptShape_Cone_Point_2(arShape1, arShape2);
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_Point_2
 
@@ -12379,15 +12379,15 @@ struct ShapeBound : BoundHeader
 bool CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Cone_Sphere(ShapeBound* a, BoundTarget* b);
 bool CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_SweptShape_Cone_Sphere(ShapeBound* a, float* b);
 
-bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_Sphere_2(ShapeBound* self, BoundTarget* other)
+bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_Sphere_2(ShapeBound* arShape1, BoundTarget* arShape2)
 {
-    if (self->IsActive() && other->IsActive())
+    if (arShape1->IsActive() && arShape2->IsActive())
     {
-        Offset3 d(self->center[0] - other->center[0], self->center[1] - other->center[1], self->center[2] - other->center[2]);
-        ShapeBound local(*self, d);
-        return CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_SweptShape_Cone_Sphere(&local, other->body);
+        Offset3 d(arShape1->center[0] - arShape2->center[0], arShape1->center[1] - arShape2->center[1], arShape1->center[2] - arShape2->center[2]);
+        ShapeBound local(*arShape1, d);
+        return CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_SweptShape_Cone_Sphere(&local, arShape2->body);
     }
-    return CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Cone_Sphere(self, other);
+    return CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Cone_Sphere(arShape1, arShape2);
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_Sphere_2
 
@@ -12533,36 +12533,36 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
-    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
-        float f0c = a->inner.f0c;
-        float f10 = a->inner.f10;
+uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+    if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
+        float f0c = arShape1->inner.f0c;
+        float f10 = arShape1->inner.f10;
         Vec3 diff;
-        diff.x = a->inner.pos.x - b->inner.pos.x;
-        diff.y = a->inner.pos.y - b->inner.pos.y;
-        diff.z = a->inner.pos.z - b->inner.pos.z;
+        diff.x = arShape1->inner.pos.x - arShape2->inner.pos.x;
+        diff.y = arShape1->inner.pos.y - arShape2->inner.pos.y;
+        diff.z = arShape1->inner.pos.z - arShape2->inner.pos.z;
         Query q;
         q.u03 = 0;
         q.u00 = 0;
         q.u02 = CombatMathUtilities_ShapeT_uiShapeType_HalfSpace_2_address;
-        q.u04 = a->inner.u04;
-        q.u08 = a->inner.u08;
+        q.u04 = arShape1->inner.u04;
+        q.u08 = arShape1->inner.u08;
         q.f0c = f0c;
         q.f10 = f10;
-        q.f14 = a->inner.f14;
-        q.f18 = a->inner.f18;
-        q.f1c = a->inner.f1c;
-        q.f20 = a->inner.f20;
-        q.f24 = a->inner.f24;
-        q.f28 = a->inner.f28;
-        q.f2c = a->inner.f2c;
-        q.f30 = a->inner.f30;
+        q.f14 = arShape1->inner.f14;
+        q.f18 = arShape1->inner.f18;
+        q.f1c = arShape1->inner.f1c;
+        q.f20 = arShape1->inner.f20;
+        q.f24 = arShape1->inner.f24;
+        q.f28 = arShape1->inner.f28;
+        q.f2c = arShape1->inner.f2c;
+        q.f30 = arShape1->inner.f30;
         q.pos.x = diff.x;
         q.pos.y = diff.y;
         q.pos.z = diff.z;
-        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_2(&q, &b->inner);
+        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_2(&q, &arShape2->inner);
     }
-    return CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace(a, b);
+    return CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace(arShape1, arShape2);
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace
 
@@ -12638,36 +12638,36 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
-    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
-        float f0c = a->inner.f0c;
-        float f10 = a->inner.f10;
+uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+    if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
+        float f0c = arShape1->inner.f0c;
+        float f10 = arShape1->inner.f10;
         Vec3 diff;
-        diff.x = a->inner.pos.x - b->inner.pos.x;
-        diff.y = a->inner.pos.y - b->inner.pos.y;
-        diff.z = a->inner.pos.z - b->inner.pos.z;
+        diff.x = arShape1->inner.pos.x - arShape2->inner.pos.x;
+        diff.y = arShape1->inner.pos.y - arShape2->inner.pos.y;
+        diff.z = arShape1->inner.pos.z - arShape2->inner.pos.z;
         Query q;
         q.u03 = 0;
         q.u00 = 0;
         q.u02 = CombatMathUtilities_ShapeT_uiShapeType_HalfSpace_2_address;
-        q.u04 = a->inner.u04;
-        q.u08 = a->inner.u08;
+        q.u04 = arShape1->inner.u04;
+        q.u08 = arShape1->inner.u08;
         q.f0c = f0c;
         q.f10 = f10;
-        q.f14 = a->inner.f14;
-        q.f18 = a->inner.f18;
-        q.f1c = a->inner.f1c;
-        q.f20 = a->inner.f20;
-        q.f24 = a->inner.f24;
-        q.f28 = a->inner.f28;
-        q.f2c = a->inner.f2c;
-        q.f30 = a->inner.f30;
+        q.f14 = arShape1->inner.f14;
+        q.f18 = arShape1->inner.f18;
+        q.f1c = arShape1->inner.f1c;
+        q.f20 = arShape1->inner.f20;
+        q.f24 = arShape1->inner.f24;
+        q.f28 = arShape1->inner.f28;
+        q.f2c = arShape1->inner.f2c;
+        q.f30 = arShape1->inner.f30;
         q.pos.x = diff.x;
         q.pos.y = diff.y;
         q.pos.z = diff.z;
-        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_AABB_2(&q, &b->inner);
+        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_AABB_2(&q, &arShape2->inner);
     }
-    return CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_AABB(a, b);
+    return CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_AABB(arShape1, arShape2);
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_AABB
 
@@ -12728,15 +12728,15 @@ struct ShapeBound : BoundHeader
 bool CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Box(ShapeBound* a, BoundTarget* b);
 bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_Box_2(ShapeBound* a, float* b);
 
-bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_Box(ShapeBound* self, BoundTarget* other)
+bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_Box(ShapeBound* arShape1, BoundTarget* arShape2)
 {
-    if (self->IsActive() && other->IsActive())
+    if (arShape1->IsActive() && arShape2->IsActive())
     {
-        Offset3 d(self->center[0] - other->center[0], self->center[1] - other->center[1], self->center[2] - other->center[2]);
-        ShapeBound local(*self, d);
-        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_Box_2(&local, other->body);
+        Offset3 d(arShape1->center[0] - arShape2->center[0], arShape1->center[1] - arShape2->center[1], arShape1->center[2] - arShape2->center[2]);
+        ShapeBound local(*arShape1, d);
+        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_Box_2(&local, arShape2->body);
     }
-    return CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Box(self, other);
+    return CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Box(arShape1, arShape2);
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_Box
 
@@ -12812,36 +12812,36 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
-    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
-        float f0c = a->inner.f0c;
-        float f10 = a->inner.f10;
+uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+    if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
+        float f0c = arShape1->inner.f0c;
+        float f10 = arShape1->inner.f10;
         Vec3 diff;
-        diff.x = a->inner.pos.x - b->inner.pos.x;
-        diff.y = a->inner.pos.y - b->inner.pos.y;
-        diff.z = a->inner.pos.z - b->inner.pos.z;
+        diff.x = arShape1->inner.pos.x - arShape2->inner.pos.x;
+        diff.y = arShape1->inner.pos.y - arShape2->inner.pos.y;
+        diff.z = arShape1->inner.pos.z - arShape2->inner.pos.z;
         Query q;
         q.u03 = 0;
         q.u00 = 0;
         q.u02 = CombatMathUtilities_ShapeT_uiShapeType_HalfSpace_2_address;
-        q.u04 = a->inner.u04;
-        q.u08 = a->inner.u08;
+        q.u04 = arShape1->inner.u04;
+        q.u08 = arShape1->inner.u08;
         q.f0c = f0c;
         q.f10 = f10;
-        q.f14 = a->inner.f14;
-        q.f18 = a->inner.f18;
-        q.f1c = a->inner.f1c;
-        q.f20 = a->inner.f20;
-        q.f24 = a->inner.f24;
-        q.f28 = a->inner.f28;
-        q.f2c = a->inner.f2c;
-        q.f30 = a->inner.f30;
+        q.f14 = arShape1->inner.f14;
+        q.f18 = arShape1->inner.f18;
+        q.f1c = arShape1->inner.f1c;
+        q.f20 = arShape1->inner.f20;
+        q.f24 = arShape1->inner.f24;
+        q.f28 = arShape1->inner.f28;
+        q.f2c = arShape1->inner.f2c;
+        q.f30 = arShape1->inner.f30;
         q.pos.x = diff.x;
         q.pos.y = diff.y;
         q.pos.z = diff.z;
-        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_Capsule_2(&q, &b->inner);
+        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_Capsule_2(&q, &arShape2->inner);
     }
-    return CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Capsule(a, b);
+    return CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Capsule(arShape1, arShape2);
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_Capsule
 
@@ -12917,36 +12917,36 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
-    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
-        float f0c = a->inner.f0c;
-        float f10 = a->inner.f10;
+uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+    if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
+        float f0c = arShape1->inner.f0c;
+        float f10 = arShape1->inner.f10;
         Vec3 diff;
-        diff.x = a->inner.pos.x - b->inner.pos.x;
-        diff.y = a->inner.pos.y - b->inner.pos.y;
-        diff.z = a->inner.pos.z - b->inner.pos.z;
+        diff.x = arShape1->inner.pos.x - arShape2->inner.pos.x;
+        diff.y = arShape1->inner.pos.y - arShape2->inner.pos.y;
+        diff.z = arShape1->inner.pos.z - arShape2->inner.pos.z;
         Query q;
         q.u03 = 0;
         q.u00 = 0;
         q.u02 = CombatMathUtilities_ShapeT_uiShapeType_HalfSpace_2_address;
-        q.u04 = a->inner.u04;
-        q.u08 = a->inner.u08;
+        q.u04 = arShape1->inner.u04;
+        q.u08 = arShape1->inner.u08;
         q.f0c = f0c;
         q.f10 = f10;
-        q.f14 = a->inner.f14;
-        q.f18 = a->inner.f18;
-        q.f1c = a->inner.f1c;
-        q.f20 = a->inner.f20;
-        q.f24 = a->inner.f24;
-        q.f28 = a->inner.f28;
-        q.f2c = a->inner.f2c;
-        q.f30 = a->inner.f30;
+        q.f14 = arShape1->inner.f14;
+        q.f18 = arShape1->inner.f18;
+        q.f1c = arShape1->inner.f1c;
+        q.f20 = arShape1->inner.f20;
+        q.f24 = arShape1->inner.f24;
+        q.f28 = arShape1->inner.f28;
+        q.f2c = arShape1->inner.f2c;
+        q.f30 = arShape1->inner.f30;
         q.pos.x = diff.x;
         q.pos.y = diff.y;
         q.pos.z = diff.z;
-        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_Cone_2(&q, &b->inner);
+        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_Cone_2(&q, &arShape2->inner);
     }
-    return CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Cone(a, b);
+    return CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Cone(arShape1, arShape2);
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_Cone
 
@@ -13022,36 +13022,36 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
-    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
-        float f0c = a->inner.f0c;
-        float f10 = a->inner.f10;
+uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+    if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
+        float f0c = arShape1->inner.f0c;
+        float f10 = arShape1->inner.f10;
         Vec3 diff;
-        diff.x = a->inner.pos.x - b->inner.pos.x;
-        diff.y = a->inner.pos.y - b->inner.pos.y;
-        diff.z = a->inner.pos.z - b->inner.pos.z;
+        diff.x = arShape1->inner.pos.x - arShape2->inner.pos.x;
+        diff.y = arShape1->inner.pos.y - arShape2->inner.pos.y;
+        diff.z = arShape1->inner.pos.z - arShape2->inner.pos.z;
         Query q;
         q.u03 = 0;
         q.u00 = 0;
         q.u02 = CombatMathUtilities_ShapeT_uiShapeType_HalfSpace_2_address;
-        q.u04 = a->inner.u04;
-        q.u08 = a->inner.u08;
+        q.u04 = arShape1->inner.u04;
+        q.u08 = arShape1->inner.u08;
         q.f0c = f0c;
         q.f10 = f10;
-        q.f14 = a->inner.f14;
-        q.f18 = a->inner.f18;
-        q.f1c = a->inner.f1c;
-        q.f20 = a->inner.f20;
-        q.f24 = a->inner.f24;
-        q.f28 = a->inner.f28;
-        q.f2c = a->inner.f2c;
-        q.f30 = a->inner.f30;
+        q.f14 = arShape1->inner.f14;
+        q.f18 = arShape1->inner.f18;
+        q.f1c = arShape1->inner.f1c;
+        q.f20 = arShape1->inner.f20;
+        q.f24 = arShape1->inner.f24;
+        q.f28 = arShape1->inner.f28;
+        q.f2c = arShape1->inner.f2c;
+        q.f30 = arShape1->inner.f30;
         q.pos.x = diff.x;
         q.pos.y = diff.y;
         q.pos.z = diff.z;
-        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_Point_2(&q, &b->inner);
+        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_Point_2(&q, &arShape2->inner);
     }
-    return CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Point(a, b);
+    return CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Point(arShape1, arShape2);
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_Point
 
@@ -13127,36 +13127,36 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
-    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
-        float f0c = a->inner.f0c;
-        float f10 = a->inner.f10;
+uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+    if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
+        float f0c = arShape1->inner.f0c;
+        float f10 = arShape1->inner.f10;
         Vec3 diff;
-        diff.x = a->inner.pos.x - b->inner.pos.x;
-        diff.y = a->inner.pos.y - b->inner.pos.y;
-        diff.z = a->inner.pos.z - b->inner.pos.z;
+        diff.x = arShape1->inner.pos.x - arShape2->inner.pos.x;
+        diff.y = arShape1->inner.pos.y - arShape2->inner.pos.y;
+        diff.z = arShape1->inner.pos.z - arShape2->inner.pos.z;
         Query q;
         q.u03 = 0;
         q.u00 = 0;
         q.u02 = CombatMathUtilities_ShapeT_uiShapeType_HalfSpace_2_address;
-        q.u04 = a->inner.u04;
-        q.u08 = a->inner.u08;
+        q.u04 = arShape1->inner.u04;
+        q.u08 = arShape1->inner.u08;
         q.f0c = f0c;
         q.f10 = f10;
-        q.f14 = a->inner.f14;
-        q.f18 = a->inner.f18;
-        q.f1c = a->inner.f1c;
-        q.f20 = a->inner.f20;
-        q.f24 = a->inner.f24;
-        q.f28 = a->inner.f28;
-        q.f2c = a->inner.f2c;
-        q.f30 = a->inner.f30;
+        q.f14 = arShape1->inner.f14;
+        q.f18 = arShape1->inner.f18;
+        q.f1c = arShape1->inner.f1c;
+        q.f20 = arShape1->inner.f20;
+        q.f24 = arShape1->inner.f24;
+        q.f28 = arShape1->inner.f28;
+        q.f2c = arShape1->inner.f2c;
+        q.f30 = arShape1->inner.f30;
         q.pos.x = diff.x;
         q.pos.y = diff.y;
         q.pos.z = diff.z;
-        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_Sphere_2(&q, &b->inner);
+        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_Sphere_2(&q, &arShape2->inner);
     }
-    return CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Sphere(a, b);
+    return CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Sphere(arShape1, arShape2);
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_Sphere
 
@@ -13232,36 +13232,36 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
-    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
-        float f0c = a->inner.f0c;
-        float f10 = a->inner.f10;
+uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+    if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
+        float f0c = arShape1->inner.f0c;
+        float f10 = arShape1->inner.f10;
         Vec3 diff;
-        diff.x = a->inner.pos.x - b->inner.pos.x;
-        diff.y = a->inner.pos.y - b->inner.pos.y;
-        diff.z = a->inner.pos.z - b->inner.pos.z;
+        diff.x = arShape1->inner.pos.x - arShape2->inner.pos.x;
+        diff.y = arShape1->inner.pos.y - arShape2->inner.pos.y;
+        diff.z = arShape1->inner.pos.z - arShape2->inner.pos.z;
         Query q;
         q.u03 = 0;
         q.u00 = 0;
         q.u02 = CombatMathUtilities_ShapeT_uiShapeType_HalfSpace_2_address;
-        q.u04 = a->inner.u04;
-        q.u08 = a->inner.u08;
+        q.u04 = arShape1->inner.u04;
+        q.u08 = arShape1->inner.u08;
         q.f0c = f0c;
         q.f10 = f10;
-        q.f14 = a->inner.f14;
-        q.f18 = a->inner.f18;
-        q.f1c = a->inner.f1c;
-        q.f20 = a->inner.f20;
-        q.f24 = a->inner.f24;
-        q.f28 = a->inner.f28;
-        q.f2c = a->inner.f2c;
-        q.f30 = a->inner.f30;
+        q.f14 = arShape1->inner.f14;
+        q.f18 = arShape1->inner.f18;
+        q.f1c = arShape1->inner.f1c;
+        q.f20 = arShape1->inner.f20;
+        q.f24 = arShape1->inner.f24;
+        q.f28 = arShape1->inner.f28;
+        q.f2c = arShape1->inner.f2c;
+        q.f30 = arShape1->inner.f30;
         q.pos.x = diff.x;
         q.pos.y = diff.y;
         q.pos.z = diff.z;
-        return CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_AABB_3(&q, &b->inner);
+        return CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_AABB_3(&q, &arShape2->inner);
     }
-    return CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_AABB_2(a, b);
+    return CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_AABB_2(arShape1, arShape2);
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_AABB_2
 
@@ -13338,36 +13338,36 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
-    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
-        float f0c = a->inner.f0c;
-        float f10 = a->inner.f10;
+uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+    if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
+        float f0c = arShape1->inner.f0c;
+        float f10 = arShape1->inner.f10;
         Vec3 diff;
-        diff.x = a->inner.pos.x - b->inner.pos.x;
-        diff.y = a->inner.pos.y - b->inner.pos.y;
-        diff.z = a->inner.pos.z - b->inner.pos.z;
+        diff.x = arShape1->inner.pos.x - arShape2->inner.pos.x;
+        diff.y = arShape1->inner.pos.y - arShape2->inner.pos.y;
+        diff.z = arShape1->inner.pos.z - arShape2->inner.pos.z;
         Query q;
         q.u03 = 0;
         q.u00 = 0;
         q.u02 = CombatMathUtilities_ShapeT_uiShapeType_HalfSpace_2;
-        q.u04 = a->inner.u04;
-        q.u08 = a->inner.u08;
+        q.u04 = arShape1->inner.u04;
+        q.u08 = arShape1->inner.u08;
         q.f0c = f0c;
         q.f10 = f10;
-        q.f14 = a->inner.f14;
-        q.f18 = a->inner.f18;
-        q.f1c = a->inner.f1c;
-        q.f20 = a->inner.f20;
-        q.f24 = a->inner.f24;
-        q.f28 = a->inner.f28;
-        q.f2c = a->inner.f2c;
-        q.f30 = a->inner.f30;
+        q.f14 = arShape1->inner.f14;
+        q.f18 = arShape1->inner.f18;
+        q.f1c = arShape1->inner.f1c;
+        q.f20 = arShape1->inner.f20;
+        q.f24 = arShape1->inner.f24;
+        q.f28 = arShape1->inner.f28;
+        q.f2c = arShape1->inner.f2c;
+        q.f30 = arShape1->inner.f30;
         q.pos.x = diff.x;
         q.pos.y = diff.y;
         q.pos.z = diff.z;
-        return CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Box_3(&q, &b->inner);
+        return CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Box_3(&q, &arShape2->inner);
     }
-    return CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Box_2(a, b);
+    return CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Box_2(arShape1, arShape2);
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_Box_2
 
@@ -13443,36 +13443,36 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
-    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
-        float f0c = a->inner.f0c;
-        float f10 = a->inner.f10;
+uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+    if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
+        float f0c = arShape1->inner.f0c;
+        float f10 = arShape1->inner.f10;
         Vec3 diff;
-        diff.x = a->inner.pos.x - b->inner.pos.x;
-        diff.y = a->inner.pos.y - b->inner.pos.y;
-        diff.z = a->inner.pos.z - b->inner.pos.z;
+        diff.x = arShape1->inner.pos.x - arShape2->inner.pos.x;
+        diff.y = arShape1->inner.pos.y - arShape2->inner.pos.y;
+        diff.z = arShape1->inner.pos.z - arShape2->inner.pos.z;
         Query q;
         q.u03 = 0;
         q.u00 = 0;
         q.u02 = CombatMathUtilities_ShapeT_uiShapeType_HalfSpace_2_address;
-        q.u04 = a->inner.u04;
-        q.u08 = a->inner.u08;
+        q.u04 = arShape1->inner.u04;
+        q.u08 = arShape1->inner.u08;
         q.f0c = f0c;
         q.f10 = f10;
-        q.f14 = a->inner.f14;
-        q.f18 = a->inner.f18;
-        q.f1c = a->inner.f1c;
-        q.f20 = a->inner.f20;
-        q.f24 = a->inner.f24;
-        q.f28 = a->inner.f28;
-        q.f2c = a->inner.f2c;
-        q.f30 = a->inner.f30;
+        q.f14 = arShape1->inner.f14;
+        q.f18 = arShape1->inner.f18;
+        q.f1c = arShape1->inner.f1c;
+        q.f20 = arShape1->inner.f20;
+        q.f24 = arShape1->inner.f24;
+        q.f28 = arShape1->inner.f28;
+        q.f2c = arShape1->inner.f2c;
+        q.f30 = arShape1->inner.f30;
         q.pos.x = diff.x;
         q.pos.y = diff.y;
         q.pos.z = diff.z;
-        return CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Capsule_3(&q, &b->inner);
+        return CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Capsule_3(&q, &arShape2->inner);
     }
-    return CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Capsule_2(a, b);
+    return CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Capsule_2(arShape1, arShape2);
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_Capsule_2
 
@@ -13515,36 +13515,36 @@ void CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Cone_2(Xform* se
 // Steps one trail segment between two transforms: the scratch transform takes
 // the header default, copies the ten floats and offsets its position by the
 // parameter triple.  Non-blended inputs go straight to the plain emitter.
-void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_Cone_2(Xform* self, float* other)
+void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_Cone_2(Xform* arShape1, float* arShape2)
 {
-    if (self->IsBlended() && ((const Xform*)other)->IsBlended()) {
-        ++other;
+    if (arShape1->IsBlended() && ((const Xform*)arShape2)->IsBlended()) {
+        ++arShape2;
         Vec3 delta;
-        delta.x = self->pos.x - other[10];
-        delta.y = self->pos.y - other[11];
-        delta.z = self->pos.z - other[12];
+        delta.x = arShape1->pos.x - arShape2[10];
+        delta.y = arShape1->pos.y - arShape2[11];
+        delta.z = arShape1->pos.z - arShape2[12];
 
         Xform x;
         x.m00 = 0;
         x.m02 = CombatMathUtilities_ShapeT_uiShapeType_HalfSpace_2_address;
         x.m03 = 0;
-        x.m04 = self->m04;
-        x.m08 = self->m08;
-        x.f0c = self->f0c;
-        x.f10 = self->f10;
-        x.f14 = self->f14;
-        x.f18 = self->f18;
-        x.f1c = self->f1c;
-        x.f20 = self->f20;
-        x.f24 = self->f24;
-        x.f28 = self->f28;
-        x.f2c = self->f2c;
-        x.f30 = self->f30;
+        x.m04 = arShape1->m04;
+        x.m08 = arShape1->m08;
+        x.f0c = arShape1->f0c;
+        x.f10 = arShape1->f10;
+        x.f14 = arShape1->f14;
+        x.f18 = arShape1->f18;
+        x.f1c = arShape1->f1c;
+        x.f20 = arShape1->f20;
+        x.f24 = arShape1->f24;
+        x.f28 = arShape1->f28;
+        x.f2c = arShape1->f2c;
+        x.f30 = arShape1->f30;
         x.pos = delta;
 
-        CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Cone_3(&x, other);
+        CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Cone_3(&x, arShape2);
     } else {
-        CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Cone_2(self, other);
+        CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Cone_2(arShape1, arShape2);
     }
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_Cone_2
@@ -13621,36 +13621,36 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
-    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
-        float f0c = a->inner.f0c;
-        float f10 = a->inner.f10;
+uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+    if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
+        float f0c = arShape1->inner.f0c;
+        float f10 = arShape1->inner.f10;
         Vec3 diff;
-        diff.x = a->inner.pos.x - b->inner.pos.x;
-        diff.y = a->inner.pos.y - b->inner.pos.y;
-        diff.z = a->inner.pos.z - b->inner.pos.z;
+        diff.x = arShape1->inner.pos.x - arShape2->inner.pos.x;
+        diff.y = arShape1->inner.pos.y - arShape2->inner.pos.y;
+        diff.z = arShape1->inner.pos.z - arShape2->inner.pos.z;
         Query q;
         q.u03 = 0;
         q.u00 = 0;
         q.u02 = CombatMathUtilities_ShapeT_uiShapeType_HalfSpace_2_address;
-        q.u04 = a->inner.u04;
-        q.u08 = a->inner.u08;
+        q.u04 = arShape1->inner.u04;
+        q.u08 = arShape1->inner.u08;
         q.f0c = f0c;
         q.f10 = f10;
-        q.f14 = a->inner.f14;
-        q.f18 = a->inner.f18;
-        q.f1c = a->inner.f1c;
-        q.f20 = a->inner.f20;
-        q.f24 = a->inner.f24;
-        q.f28 = a->inner.f28;
-        q.f2c = a->inner.f2c;
-        q.f30 = a->inner.f30;
+        q.f14 = arShape1->inner.f14;
+        q.f18 = arShape1->inner.f18;
+        q.f1c = arShape1->inner.f1c;
+        q.f20 = arShape1->inner.f20;
+        q.f24 = arShape1->inner.f24;
+        q.f28 = arShape1->inner.f28;
+        q.f2c = arShape1->inner.f2c;
+        q.f30 = arShape1->inner.f30;
         q.pos.x = diff.x;
         q.pos.y = diff.y;
         q.pos.z = diff.z;
-        return CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_3(&q, &b->inner);
+        return CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_3(&q, &arShape2->inner);
     }
-    return CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_2(a, b);
+    return CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_2(arShape1, arShape2);
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_2
 
@@ -13726,36 +13726,36 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
-    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
-        float f0c = a->inner.f0c;
-        float f10 = a->inner.f10;
+uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+    if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
+        float f0c = arShape1->inner.f0c;
+        float f10 = arShape1->inner.f10;
         Vec3 diff;
-        diff.x = a->inner.pos.x - b->inner.pos.x;
-        diff.y = a->inner.pos.y - b->inner.pos.y;
-        diff.z = a->inner.pos.z - b->inner.pos.z;
+        diff.x = arShape1->inner.pos.x - arShape2->inner.pos.x;
+        diff.y = arShape1->inner.pos.y - arShape2->inner.pos.y;
+        diff.z = arShape1->inner.pos.z - arShape2->inner.pos.z;
         Query q;
         q.u03 = 0;
         q.u00 = 0;
         q.u02 = CombatMathUtilities_ShapeT_uiShapeType_HalfSpace_2_address;
-        q.u04 = a->inner.u04;
-        q.u08 = a->inner.u08;
+        q.u04 = arShape1->inner.u04;
+        q.u08 = arShape1->inner.u08;
         q.f0c = f0c;
         q.f10 = f10;
-        q.f14 = a->inner.f14;
-        q.f18 = a->inner.f18;
-        q.f1c = a->inner.f1c;
-        q.f20 = a->inner.f20;
-        q.f24 = a->inner.f24;
-        q.f28 = a->inner.f28;
-        q.f2c = a->inner.f2c;
-        q.f30 = a->inner.f30;
+        q.f14 = arShape1->inner.f14;
+        q.f18 = arShape1->inner.f18;
+        q.f1c = arShape1->inner.f1c;
+        q.f20 = arShape1->inner.f20;
+        q.f24 = arShape1->inner.f24;
+        q.f28 = arShape1->inner.f28;
+        q.f2c = arShape1->inner.f2c;
+        q.f30 = arShape1->inner.f30;
         q.pos.x = diff.x;
         q.pos.y = diff.y;
         q.pos.z = diff.z;
-        return CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Point_3(&q, &b->inner);
+        return CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Point_3(&q, &arShape2->inner);
     }
-    return CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Point_2(a, b);
+    return CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Point_2(arShape1, arShape2);
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_Point_2
 
@@ -13831,36 +13831,36 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
-    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
-        float f0c = a->inner.f0c;
-        float f10 = a->inner.f10;
+uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+    if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
+        float f0c = arShape1->inner.f0c;
+        float f10 = arShape1->inner.f10;
         Vec3 diff;
-        diff.x = a->inner.pos.x - b->inner.pos.x;
-        diff.y = a->inner.pos.y - b->inner.pos.y;
-        diff.z = a->inner.pos.z - b->inner.pos.z;
+        diff.x = arShape1->inner.pos.x - arShape2->inner.pos.x;
+        diff.y = arShape1->inner.pos.y - arShape2->inner.pos.y;
+        diff.z = arShape1->inner.pos.z - arShape2->inner.pos.z;
         Query q;
         q.u03 = 0;
         q.u00 = 0;
         q.u02 = CombatMathUtilities_ShapeT_uiShapeType_HalfSpace_2_address;
-        q.u04 = a->inner.u04;
-        q.u08 = a->inner.u08;
+        q.u04 = arShape1->inner.u04;
+        q.u08 = arShape1->inner.u08;
         q.f0c = f0c;
         q.f10 = f10;
-        q.f14 = a->inner.f14;
-        q.f18 = a->inner.f18;
-        q.f1c = a->inner.f1c;
-        q.f20 = a->inner.f20;
-        q.f24 = a->inner.f24;
-        q.f28 = a->inner.f28;
-        q.f2c = a->inner.f2c;
-        q.f30 = a->inner.f30;
+        q.f14 = arShape1->inner.f14;
+        q.f18 = arShape1->inner.f18;
+        q.f1c = arShape1->inner.f1c;
+        q.f20 = arShape1->inner.f20;
+        q.f24 = arShape1->inner.f24;
+        q.f28 = arShape1->inner.f28;
+        q.f2c = arShape1->inner.f2c;
+        q.f30 = arShape1->inner.f30;
         q.pos.x = diff.x;
         q.pos.y = diff.y;
         q.pos.z = diff.z;
-        return CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_SweptShape_HalfSpace_Sphere(&q, &b->inner);
+        return CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_SweptShape_HalfSpace_Sphere(&q, &arShape2->inner);
     }
-    return CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_HalfSpace_Sphere(a, b);
+    return CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_HalfSpace_Sphere(arShape1, arShape2);
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_Sphere_2
 
@@ -13998,32 +13998,32 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
-    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
-        float f0c = a->inner.f0c;
-        float f10 = a->inner.f10;
+uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+    if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
+        float f0c = arShape1->inner.f0c;
+        float f10 = arShape1->inner.f10;
         Vec3 diff;
-        diff.x = a->inner.pos.x - b->inner.pos.x;
-        diff.y = a->inner.pos.y - b->inner.pos.y;
-        diff.z = a->inner.pos.z - b->inner.pos.z;
+        diff.x = arShape1->inner.pos.x - arShape2->inner.pos.x;
+        diff.y = arShape1->inner.pos.y - arShape2->inner.pos.y;
+        diff.z = arShape1->inner.pos.z - arShape2->inner.pos.z;
         Query q;
         q.u03 = 0;
         q.u00 = 0;
         q.u02 = CombatMathUtilities_ShapeT_uiShapeType_Point_2;
-        q.u04 = a->inner.u04;
-        q.u08 = a->inner.u08;
+        q.u04 = arShape1->inner.u04;
+        q.u08 = arShape1->inner.u08;
         q.f0c = f0c;
         q.f10 = f10;
-        q.f14 = a->inner.f14;
-        q.f18 = a->inner.f18;
-        q.f1c = a->inner.f1c;
-        q.f20 = a->inner.f20;
+        q.f14 = arShape1->inner.f14;
+        q.f18 = arShape1->inner.f18;
+        q.f1c = arShape1->inner.f1c;
+        q.f20 = arShape1->inner.f20;
         q.pos.x = diff.x;
         q.pos.y = diff.y;
         q.pos.z = diff.z;
-        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point_2(&q, &b->inner);
+        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point_2(&q, &arShape2->inner);
     }
-    return CombatMathUtilities_CheckIntersection_SweptShape_Point(a, b);
+    return CombatMathUtilities_CheckIntersection_SweptShape_Point(arShape1, arShape2);
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point
 
@@ -14091,32 +14091,32 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
-    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
-        float f0c = a->inner.f0c;
-        float f10 = a->inner.f10;
+uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+    if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
+        float f0c = arShape1->inner.f0c;
+        float f10 = arShape1->inner.f10;
         Vec3 diff;
-        diff.x = a->inner.pos.x - b->inner.pos.x;
-        diff.y = a->inner.pos.y - b->inner.pos.y;
-        diff.z = a->inner.pos.z - b->inner.pos.z;
+        diff.x = arShape1->inner.pos.x - arShape2->inner.pos.x;
+        diff.y = arShape1->inner.pos.y - arShape2->inner.pos.y;
+        diff.z = arShape1->inner.pos.z - arShape2->inner.pos.z;
         Query q;
         q.u03 = 0;
         q.u00 = 0;
         q.u02 = CombatMathUtilities_ShapeT_uiShapeType_Point_2;
-        q.u04 = a->inner.u04;
-        q.u08 = a->inner.u08;
+        q.u04 = arShape1->inner.u04;
+        q.u08 = arShape1->inner.u08;
         q.f0c = f0c;
         q.f10 = f10;
-        q.f14 = a->inner.f14;
-        q.f18 = a->inner.f18;
-        q.f1c = a->inner.f1c;
-        q.f20 = a->inner.f20;
+        q.f14 = arShape1->inner.f14;
+        q.f18 = arShape1->inner.f18;
+        q.f1c = arShape1->inner.f1c;
+        q.f20 = arShape1->inner.f20;
         q.pos.x = diff.x;
         q.pos.y = diff.y;
         q.pos.z = diff.z;
-        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point_AABB_2(&q, &b->inner);
+        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point_AABB_2(&q, &arShape2->inner);
     }
-    return CombatMathUtilities_CheckIntersection_SweptShape_Point_AABB(a, b);
+    return CombatMathUtilities_CheckIntersection_SweptShape_Point_AABB(arShape1, arShape2);
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point_AABB
 
@@ -14185,32 +14185,32 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
-    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
-        float f0c = a->inner.f0c;
-        float f10 = a->inner.f10;
+uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+    if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
+        float f0c = arShape1->inner.f0c;
+        float f10 = arShape1->inner.f10;
         Vec3 diff;
-        diff.x = a->inner.pos.x - b->inner.pos.x;
-        diff.y = a->inner.pos.y - b->inner.pos.y;
-        diff.z = a->inner.pos.z - b->inner.pos.z;
+        diff.x = arShape1->inner.pos.x - arShape2->inner.pos.x;
+        diff.y = arShape1->inner.pos.y - arShape2->inner.pos.y;
+        diff.z = arShape1->inner.pos.z - arShape2->inner.pos.z;
         Query q;
         q.u03 = 0;
         q.u00 = 0;
         q.u02 = CombatMathUtilities_ShapeT_uiShapeType_Point_2;
-        q.u04 = a->inner.u04;
-        q.u08 = a->inner.u08;
+        q.u04 = arShape1->inner.u04;
+        q.u08 = arShape1->inner.u08;
         q.f0c = f0c;
         q.f10 = f10;
-        q.f14 = a->inner.f14;
-        q.f18 = a->inner.f18;
-        q.f1c = a->inner.f1c;
-        q.f20 = a->inner.f20;
+        q.f14 = arShape1->inner.f14;
+        q.f18 = arShape1->inner.f18;
+        q.f1c = arShape1->inner.f1c;
+        q.f20 = arShape1->inner.f20;
         q.pos.x = diff.x;
         q.pos.y = diff.y;
         q.pos.z = diff.z;
-        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point_Box_2(&q, &b->inner);
+        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point_Box_2(&q, &arShape2->inner);
     }
-    return CombatMathUtilities_CheckIntersection_SweptShape_Point_Box(a, b);
+    return CombatMathUtilities_CheckIntersection_SweptShape_Point_Box(arShape1, arShape2);
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point_Box
 
@@ -14278,32 +14278,32 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
-    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
-        float f0c = a->inner.f0c;
-        float f10 = a->inner.f10;
+uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+    if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
+        float f0c = arShape1->inner.f0c;
+        float f10 = arShape1->inner.f10;
         Vec3 diff;
-        diff.x = a->inner.pos.x - b->inner.pos.x;
-        diff.y = a->inner.pos.y - b->inner.pos.y;
-        diff.z = a->inner.pos.z - b->inner.pos.z;
+        diff.x = arShape1->inner.pos.x - arShape2->inner.pos.x;
+        diff.y = arShape1->inner.pos.y - arShape2->inner.pos.y;
+        diff.z = arShape1->inner.pos.z - arShape2->inner.pos.z;
         Query q;
         q.u03 = 0;
         q.u00 = 0;
         q.u02 = CombatMathUtilities_ShapeT_uiShapeType_Point_2;
-        q.u04 = a->inner.u04;
-        q.u08 = a->inner.u08;
+        q.u04 = arShape1->inner.u04;
+        q.u08 = arShape1->inner.u08;
         q.f0c = f0c;
         q.f10 = f10;
-        q.f14 = a->inner.f14;
-        q.f18 = a->inner.f18;
-        q.f1c = a->inner.f1c;
-        q.f20 = a->inner.f20;
+        q.f14 = arShape1->inner.f14;
+        q.f18 = arShape1->inner.f18;
+        q.f1c = arShape1->inner.f1c;
+        q.f20 = arShape1->inner.f20;
         q.pos.x = diff.x;
         q.pos.y = diff.y;
         q.pos.z = diff.z;
-        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point_Capsule_2(&q, &b->inner);
+        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point_Capsule_2(&q, &arShape2->inner);
     }
-    return CombatMathUtilities_CheckIntersection_SweptShape_Point_Capsule(a, b);
+    return CombatMathUtilities_CheckIntersection_SweptShape_Point_Capsule(arShape1, arShape2);
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point_Capsule
 
@@ -14371,32 +14371,32 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
-    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
-        float f0c = a->inner.f0c;
-        float f10 = a->inner.f10;
+uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+    if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
+        float f0c = arShape1->inner.f0c;
+        float f10 = arShape1->inner.f10;
         Vec3 diff;
-        diff.x = a->inner.pos.x - b->inner.pos.x;
-        diff.y = a->inner.pos.y - b->inner.pos.y;
-        diff.z = a->inner.pos.z - b->inner.pos.z;
+        diff.x = arShape1->inner.pos.x - arShape2->inner.pos.x;
+        diff.y = arShape1->inner.pos.y - arShape2->inner.pos.y;
+        diff.z = arShape1->inner.pos.z - arShape2->inner.pos.z;
         Query q;
         q.u03 = 0;
         q.u00 = 0;
         q.u02 = CombatMathUtilities_ShapeT_uiShapeType_Point_2;
-        q.u04 = a->inner.u04;
-        q.u08 = a->inner.u08;
+        q.u04 = arShape1->inner.u04;
+        q.u08 = arShape1->inner.u08;
         q.f0c = f0c;
         q.f10 = f10;
-        q.f14 = a->inner.f14;
-        q.f18 = a->inner.f18;
-        q.f1c = a->inner.f1c;
-        q.f20 = a->inner.f20;
+        q.f14 = arShape1->inner.f14;
+        q.f18 = arShape1->inner.f18;
+        q.f1c = arShape1->inner.f1c;
+        q.f20 = arShape1->inner.f20;
         q.pos.x = diff.x;
         q.pos.y = diff.y;
         q.pos.z = diff.z;
-        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point_Cone_2(&q, &b->inner);
+        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point_Cone_2(&q, &arShape2->inner);
     }
-    return CombatMathUtilities_CheckIntersection_SweptShape_Point_Cone(a, b);
+    return CombatMathUtilities_CheckIntersection_SweptShape_Point_Cone(arShape1, arShape2);
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point_Cone
 
@@ -14464,32 +14464,32 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
-    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
-        float f0c = a->inner.f0c;
-        float f10 = a->inner.f10;
+uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+    if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
+        float f0c = arShape1->inner.f0c;
+        float f10 = arShape1->inner.f10;
         Vec3 diff;
-        diff.x = a->inner.pos.x - b->inner.pos.x;
-        diff.y = a->inner.pos.y - b->inner.pos.y;
-        diff.z = a->inner.pos.z - b->inner.pos.z;
+        diff.x = arShape1->inner.pos.x - arShape2->inner.pos.x;
+        diff.y = arShape1->inner.pos.y - arShape2->inner.pos.y;
+        diff.z = arShape1->inner.pos.z - arShape2->inner.pos.z;
         Query q;
         q.u03 = 0;
         q.u00 = 0;
         q.u02 = CombatMathUtilities_ShapeT_uiShapeType_Point_2;
-        q.u04 = a->inner.u04;
-        q.u08 = a->inner.u08;
+        q.u04 = arShape1->inner.u04;
+        q.u08 = arShape1->inner.u08;
         q.f0c = f0c;
         q.f10 = f10;
-        q.f14 = a->inner.f14;
-        q.f18 = a->inner.f18;
-        q.f1c = a->inner.f1c;
-        q.f20 = a->inner.f20;
+        q.f14 = arShape1->inner.f14;
+        q.f18 = arShape1->inner.f18;
+        q.f1c = arShape1->inner.f1c;
+        q.f20 = arShape1->inner.f20;
         q.pos.x = diff.x;
         q.pos.y = diff.y;
         q.pos.z = diff.z;
-        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point_HalfSpace_2(&q, &b->inner);
+        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point_HalfSpace_2(&q, &arShape2->inner);
     }
-    return CombatMathUtilities_CheckIntersection_SweptShape_Point_HalfSpace(a, b);
+    return CombatMathUtilities_CheckIntersection_SweptShape_Point_HalfSpace(arShape1, arShape2);
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point_HalfSpace
 
@@ -14557,32 +14557,32 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
-    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
-        float f0c = a->inner.f0c;
-        float f10 = a->inner.f10;
+uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+    if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
+        float f0c = arShape1->inner.f0c;
+        float f10 = arShape1->inner.f10;
         Vec3 diff;
-        diff.x = a->inner.pos.x - b->inner.pos.x;
-        diff.y = a->inner.pos.y - b->inner.pos.y;
-        diff.z = a->inner.pos.z - b->inner.pos.z;
+        diff.x = arShape1->inner.pos.x - arShape2->inner.pos.x;
+        diff.y = arShape1->inner.pos.y - arShape2->inner.pos.y;
+        diff.z = arShape1->inner.pos.z - arShape2->inner.pos.z;
         Query q;
         q.u03 = 0;
         q.u00 = 0;
         q.u02 = CombatMathUtilities_ShapeT_uiShapeType_Point_2;
-        q.u04 = a->inner.u04;
-        q.u08 = a->inner.u08;
+        q.u04 = arShape1->inner.u04;
+        q.u08 = arShape1->inner.u08;
         q.f0c = f0c;
         q.f10 = f10;
-        q.f14 = a->inner.f14;
-        q.f18 = a->inner.f18;
-        q.f1c = a->inner.f1c;
-        q.f20 = a->inner.f20;
+        q.f14 = arShape1->inner.f14;
+        q.f18 = arShape1->inner.f18;
+        q.f1c = arShape1->inner.f1c;
+        q.f20 = arShape1->inner.f20;
         q.pos.x = diff.x;
         q.pos.y = diff.y;
         q.pos.z = diff.z;
-        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point_Sphere_2(&q, &b->inner);
+        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point_Sphere_2(&q, &arShape2->inner);
     }
-    return CombatMathUtilities_CheckIntersection_SweptShape_Point_Sphere(a, b);
+    return CombatMathUtilities_CheckIntersection_SweptShape_Point_Sphere(arShape1, arShape2);
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point_Sphere
 
@@ -14650,32 +14650,32 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
-    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
-        float f0c = a->inner.f0c;
-        float f10 = a->inner.f10;
+uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+    if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
+        float f0c = arShape1->inner.f0c;
+        float f10 = arShape1->inner.f10;
         Vec3 diff;
-        diff.x = a->inner.pos.x - b->inner.pos.x;
-        diff.y = a->inner.pos.y - b->inner.pos.y;
-        diff.z = a->inner.pos.z - b->inner.pos.z;
+        diff.x = arShape1->inner.pos.x - arShape2->inner.pos.x;
+        diff.y = arShape1->inner.pos.y - arShape2->inner.pos.y;
+        diff.z = arShape1->inner.pos.z - arShape2->inner.pos.z;
         Query q;
         q.u03 = 0;
         q.u00 = 0;
         q.u02 = CombatMathUtilities_ShapeT_uiShapeType_Point_2;
-        q.u04 = a->inner.u04;
-        q.u08 = a->inner.u08;
+        q.u04 = arShape1->inner.u04;
+        q.u08 = arShape1->inner.u08;
         q.f0c = f0c;
         q.f10 = f10;
-        q.f14 = a->inner.f14;
-        q.f18 = a->inner.f18;
-        q.f1c = a->inner.f1c;
-        q.f20 = a->inner.f20;
+        q.f14 = arShape1->inner.f14;
+        q.f18 = arShape1->inner.f18;
+        q.f1c = arShape1->inner.f1c;
+        q.f20 = arShape1->inner.f20;
         q.pos.x = diff.x;
         q.pos.y = diff.y;
         q.pos.z = diff.z;
-        return CombatMathUtilities_CheckIntersection_SweptShape_Point_AABB_3(&q, &b->inner);
+        return CombatMathUtilities_CheckIntersection_SweptShape_Point_AABB_3(&q, &arShape2->inner);
     }
-    return CombatMathUtilities_CheckIntersection_SweptShape_Point_AABB_2(a, b);
+    return CombatMathUtilities_CheckIntersection_SweptShape_Point_AABB_2(arShape1, arShape2);
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point_AABB_2
 
@@ -14729,29 +14729,29 @@ void CombatMathUtilities_CheckIntersection_SweptShape_Point_Box_2(const PathLoca
 
 // src: reasoned name. When both sides are relative, re-expresses the location against the owner's space
 // before handing it on; otherwise passes it through unchanged.
-void ConvertPathLocation(const PathLocation* location, const PathSpaceOwner* owner)
+void ConvertPathLocation(const PathLocation* arShape1, const PathSpaceOwner* arShape2)
 {
-    if (location->IsRelative() && owner->IsRelative())
+    if (arShape1->IsRelative() && arShape2->IsRelative())
     {
-        NiPoint3 offset = location->position - owner->space.origin;
+        NiPoint3 offset = arShape1->position - arShape2->space.origin;
         PathLocation local;
         local.type = 0;
         local.space = CombatMathUtilities_ShapeT_uiShapeType_Point_2;
         local.flags = 0;
-        local.cellID = location->cellID;
-        local.worldID = location->worldID;
-        local.data[0] = location->data[0];
-        local.data[1] = location->data[1];
-        local.data[2] = location->data[2];
-        local.data[3] = location->data[3];
-        local.data[4] = location->data[4];
-        local.data[5] = location->data[5];
+        local.cellID = arShape1->cellID;
+        local.worldID = arShape1->worldID;
+        local.data[0] = arShape1->data[0];
+        local.data[1] = arShape1->data[1];
+        local.data[2] = arShape1->data[2];
+        local.data[3] = arShape1->data[3];
+        local.data[4] = arShape1->data[4];
+        local.data[5] = arShape1->data[5];
         local.position = offset;
-        CombatMathUtilities_CheckIntersection_SweptShape_Point_Box_3(&local, &owner->space);
+        CombatMathUtilities_CheckIntersection_SweptShape_Point_Box_3(&local, &arShape2->space);
     }
     else
     {
-        CombatMathUtilities_CheckIntersection_SweptShape_Point_Box_2(location, owner);
+        CombatMathUtilities_CheckIntersection_SweptShape_Point_Box_2(arShape1, arShape2);
     }
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point_Box_2
@@ -14820,32 +14820,32 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
-    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
-        float f0c = a->inner.f0c;
-        float f10 = a->inner.f10;
+uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+    if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
+        float f0c = arShape1->inner.f0c;
+        float f10 = arShape1->inner.f10;
         Vec3 diff;
-        diff.x = a->inner.pos.x - b->inner.pos.x;
-        diff.y = a->inner.pos.y - b->inner.pos.y;
-        diff.z = a->inner.pos.z - b->inner.pos.z;
+        diff.x = arShape1->inner.pos.x - arShape2->inner.pos.x;
+        diff.y = arShape1->inner.pos.y - arShape2->inner.pos.y;
+        diff.z = arShape1->inner.pos.z - arShape2->inner.pos.z;
         Query q;
         q.u03 = 0;
         q.u00 = 0;
         q.u02 = CombatMathUtilities_ShapeT_uiShapeType_Point_2;
-        q.u04 = a->inner.u04;
-        q.u08 = a->inner.u08;
+        q.u04 = arShape1->inner.u04;
+        q.u08 = arShape1->inner.u08;
         q.f0c = f0c;
         q.f10 = f10;
-        q.f14 = a->inner.f14;
-        q.f18 = a->inner.f18;
-        q.f1c = a->inner.f1c;
-        q.f20 = a->inner.f20;
+        q.f14 = arShape1->inner.f14;
+        q.f18 = arShape1->inner.f18;
+        q.f1c = arShape1->inner.f1c;
+        q.f20 = arShape1->inner.f20;
         q.pos.x = diff.x;
         q.pos.y = diff.y;
         q.pos.z = diff.z;
-        return CombatMathUtilities_CheckIntersection_SweptShape_Point_Capsule_3(&q, &b->inner);
+        return CombatMathUtilities_CheckIntersection_SweptShape_Point_Capsule_3(&q, &arShape2->inner);
     }
-    return CombatMathUtilities_CheckIntersection_SweptShape_Point_Capsule_2(a, b);
+    return CombatMathUtilities_CheckIntersection_SweptShape_Point_Capsule_2(arShape1, arShape2);
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point_Capsule_2
 
@@ -14913,32 +14913,32 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
-    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
-        float f0c = a->inner.f0c;
-        float f10 = a->inner.f10;
+uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+    if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
+        float f0c = arShape1->inner.f0c;
+        float f10 = arShape1->inner.f10;
         Vec3 diff;
-        diff.x = a->inner.pos.x - b->inner.pos.x;
-        diff.y = a->inner.pos.y - b->inner.pos.y;
-        diff.z = a->inner.pos.z - b->inner.pos.z;
+        diff.x = arShape1->inner.pos.x - arShape2->inner.pos.x;
+        diff.y = arShape1->inner.pos.y - arShape2->inner.pos.y;
+        diff.z = arShape1->inner.pos.z - arShape2->inner.pos.z;
         Query q;
         q.u03 = 0;
         q.u00 = 0;
         q.u02 = CombatMathUtilities_ShapeT_uiShapeType_Point_2;
-        q.u04 = a->inner.u04;
-        q.u08 = a->inner.u08;
+        q.u04 = arShape1->inner.u04;
+        q.u08 = arShape1->inner.u08;
         q.f0c = f0c;
         q.f10 = f10;
-        q.f14 = a->inner.f14;
-        q.f18 = a->inner.f18;
-        q.f1c = a->inner.f1c;
-        q.f20 = a->inner.f20;
+        q.f14 = arShape1->inner.f14;
+        q.f18 = arShape1->inner.f18;
+        q.f1c = arShape1->inner.f1c;
+        q.f20 = arShape1->inner.f20;
         q.pos.x = diff.x;
         q.pos.y = diff.y;
         q.pos.z = diff.z;
-        return CombatMathUtilities_CheckIntersection_SweptShape_Point_Cone_3(&q, &b->inner);
+        return CombatMathUtilities_CheckIntersection_SweptShape_Point_Cone_3(&q, &arShape2->inner);
     }
-    return CombatMathUtilities_CheckIntersection_SweptShape_Point_Cone_2(a, b);
+    return CombatMathUtilities_CheckIntersection_SweptShape_Point_Cone_2(arShape1, arShape2);
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point_Cone_2
 
@@ -15006,32 +15006,32 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
-    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
-        float f0c = a->inner.f0c;
-        float f10 = a->inner.f10;
+uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+    if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
+        float f0c = arShape1->inner.f0c;
+        float f10 = arShape1->inner.f10;
         Vec3 diff;
-        diff.x = a->inner.pos.x - b->inner.pos.x;
-        diff.y = a->inner.pos.y - b->inner.pos.y;
-        diff.z = a->inner.pos.z - b->inner.pos.z;
+        diff.x = arShape1->inner.pos.x - arShape2->inner.pos.x;
+        diff.y = arShape1->inner.pos.y - arShape2->inner.pos.y;
+        diff.z = arShape1->inner.pos.z - arShape2->inner.pos.z;
         Query q;
         q.u03 = 0;
         q.u00 = 0;
         q.u02 = CombatMathUtilities_ShapeT_uiShapeType_Point_2;
-        q.u04 = a->inner.u04;
-        q.u08 = a->inner.u08;
+        q.u04 = arShape1->inner.u04;
+        q.u08 = arShape1->inner.u08;
         q.f0c = f0c;
         q.f10 = f10;
-        q.f14 = a->inner.f14;
-        q.f18 = a->inner.f18;
-        q.f1c = a->inner.f1c;
-        q.f20 = a->inner.f20;
+        q.f14 = arShape1->inner.f14;
+        q.f18 = arShape1->inner.f18;
+        q.f1c = arShape1->inner.f1c;
+        q.f20 = arShape1->inner.f20;
         q.pos.x = diff.x;
         q.pos.y = diff.y;
         q.pos.z = diff.z;
-        return CombatMathUtilities_CheckIntersection_SweptShape_Point_HalfSpace_3(&q, &b->inner);
+        return CombatMathUtilities_CheckIntersection_SweptShape_Point_HalfSpace_3(&q, &arShape2->inner);
     }
-    return CombatMathUtilities_CheckIntersection_SweptShape_Point_HalfSpace_2(a, b);
+    return CombatMathUtilities_CheckIntersection_SweptShape_Point_HalfSpace_2(arShape1, arShape2);
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point_HalfSpace_2
 
@@ -15099,32 +15099,32 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
-    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
-        float f0c = a->inner.f0c;
-        float f10 = a->inner.f10;
+uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+    if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
+        float f0c = arShape1->inner.f0c;
+        float f10 = arShape1->inner.f10;
         Vec3 diff;
-        diff.x = a->inner.pos.x - b->inner.pos.x;
-        diff.y = a->inner.pos.y - b->inner.pos.y;
-        diff.z = a->inner.pos.z - b->inner.pos.z;
+        diff.x = arShape1->inner.pos.x - arShape2->inner.pos.x;
+        diff.y = arShape1->inner.pos.y - arShape2->inner.pos.y;
+        diff.z = arShape1->inner.pos.z - arShape2->inner.pos.z;
         Query q;
         q.u03 = 0;
         q.u00 = 0;
         q.u02 = CombatMathUtilities_ShapeT_uiShapeType_Point_2;
-        q.u04 = a->inner.u04;
-        q.u08 = a->inner.u08;
+        q.u04 = arShape1->inner.u04;
+        q.u08 = arShape1->inner.u08;
         q.f0c = f0c;
         q.f10 = f10;
-        q.f14 = a->inner.f14;
-        q.f18 = a->inner.f18;
-        q.f1c = a->inner.f1c;
-        q.f20 = a->inner.f20;
+        q.f14 = arShape1->inner.f14;
+        q.f18 = arShape1->inner.f18;
+        q.f1c = arShape1->inner.f1c;
+        q.f20 = arShape1->inner.f20;
         q.pos.x = diff.x;
         q.pos.y = diff.y;
         q.pos.z = diff.z;
-        return CombatMathUtilities_CheckIntersection_SweptShape_Point_3(&q, &b->inner);
+        return CombatMathUtilities_CheckIntersection_SweptShape_Point_3(&q, &arShape2->inner);
     }
-    return CombatMathUtilities_CheckIntersection_SweptShape_Point_2(a, b);
+    return CombatMathUtilities_CheckIntersection_SweptShape_Point_2(arShape1, arShape2);
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point_2
 
@@ -15192,32 +15192,32 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
-    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
-        float f0c = a->inner.f0c;
-        float f10 = a->inner.f10;
+uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+    if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
+        float f0c = arShape1->inner.f0c;
+        float f10 = arShape1->inner.f10;
         Vec3 diff;
-        diff.x = a->inner.pos.x - b->inner.pos.x;
-        diff.y = a->inner.pos.y - b->inner.pos.y;
-        diff.z = a->inner.pos.z - b->inner.pos.z;
+        diff.x = arShape1->inner.pos.x - arShape2->inner.pos.x;
+        diff.y = arShape1->inner.pos.y - arShape2->inner.pos.y;
+        diff.z = arShape1->inner.pos.z - arShape2->inner.pos.z;
         Query q;
         q.u03 = 0;
         q.u00 = 0;
         q.u02 = CombatMathUtilities_ShapeT_uiShapeType_Point_2;
-        q.u04 = a->inner.u04;
-        q.u08 = a->inner.u08;
+        q.u04 = arShape1->inner.u04;
+        q.u08 = arShape1->inner.u08;
         q.f0c = f0c;
         q.f10 = f10;
-        q.f14 = a->inner.f14;
-        q.f18 = a->inner.f18;
-        q.f1c = a->inner.f1c;
-        q.f20 = a->inner.f20;
+        q.f14 = arShape1->inner.f14;
+        q.f18 = arShape1->inner.f18;
+        q.f1c = arShape1->inner.f1c;
+        q.f20 = arShape1->inner.f20;
         q.pos.x = diff.x;
         q.pos.y = diff.y;
         q.pos.z = diff.z;
-        return CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_SweptShape_Point_Sphere(&q, &b->inner);
+        return CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_SweptShape_Point_Sphere(&q, &arShape2->inner);
     }
-    return CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Point_Sphere(a, b);
+    return CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Point_Sphere(arShape1, arShape2);
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point_Sphere_2
 
@@ -15357,33 +15357,33 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
-    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
-        float f0c = a->inner.f0c;
-        float f10 = a->inner.f10;
+uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+    if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
+        float f0c = arShape1->inner.f0c;
+        float f10 = arShape1->inner.f10;
         Vec3 diff;
-        diff.x = a->inner.pos.x - b->inner.pos.x;
-        diff.y = a->inner.pos.y - b->inner.pos.y;
-        diff.z = a->inner.pos.z - b->inner.pos.z;
+        diff.x = arShape1->inner.pos.x - arShape2->inner.pos.x;
+        diff.y = arShape1->inner.pos.y - arShape2->inner.pos.y;
+        diff.z = arShape1->inner.pos.z - arShape2->inner.pos.z;
         Query q;
         q.u03 = 0;
         q.u00 = 0;
         q.u02 = CombatMathUtilities_ShapeT_uiShapeType_Sphere_2;
-        q.u04 = a->inner.u04;
-        q.u08 = a->inner.u08;
+        q.u04 = arShape1->inner.u04;
+        q.u08 = arShape1->inner.u08;
         q.f0c = f0c;
         q.f10 = f10;
-        q.f14 = a->inner.f14;
-        q.f18 = a->inner.f18;
-        q.f1c = a->inner.f1c;
-        q.f20 = a->inner.f20;
-        q.f24 = a->inner.f24;
+        q.f14 = arShape1->inner.f14;
+        q.f18 = arShape1->inner.f18;
+        q.f1c = arShape1->inner.f1c;
+        q.f20 = arShape1->inner.f20;
+        q.f24 = arShape1->inner.f24;
         q.pos.x = diff.x;
         q.pos.y = diff.y;
         q.pos.z = diff.z;
-        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Sphere_2(&q, &b->inner);
+        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Sphere_2(&q, &arShape2->inner);
     }
-    return CombatMathUtilities_CheckIntersection_SweptShape_Sphere(a, b);
+    return CombatMathUtilities_CheckIntersection_SweptShape_Sphere(arShape1, arShape2);
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Sphere
 
@@ -15442,11 +15442,11 @@ extern uint8_t CombatMathUtilities_ShapeT_uiShapeType_Sphere_2;
 bool CombatMathUtilities_CheckIntersection_SweptShape_Sphere_AABB(const SourceShape*, const TargetShape*);
 bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Sphere_AABB_2(const SourceShape*, const TargetPayload*);
 
-bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Sphere_AABB(const SourceShape* first, const TargetShape* second)
+bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Sphere_AABB(const SourceShape* arShape1, const TargetShape* arShape2)
 {
-    if (first->header.HasLocalOrigin() && second->header.HasLocalOrigin()) {
-        const TargetPayload& relativeTo = second->payload;
-        const SourcePayload& source = first->payload;
+    if (arShape1->header.HasLocalOrigin() && arShape2->header.HasLocalOrigin()) {
+        const TargetPayload& relativeTo = arShape2->payload;
+        const SourcePayload& source = arShape1->payload;
         const Point3 relativeOrigin = source.origin - relativeTo.origin;
         SourceShape local = {
             { 0, CombatMathUtilities_ShapeT_uiShapeType_Sphere_2, 0 },
@@ -15460,7 +15460,7 @@ bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
         return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Sphere_AABB_2(&local, &relativeTo);
     }
 
-    return CombatMathUtilities_CheckIntersection_SweptShape_Sphere_AABB(first, second);
+    return CombatMathUtilities_CheckIntersection_SweptShape_Sphere_AABB(arShape1, arShape2);
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Sphere_AABB
 
@@ -15531,33 +15531,33 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
-    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
-        float f0c = a->inner.f0c;
-        float f10 = a->inner.f10;
+uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+    if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
+        float f0c = arShape1->inner.f0c;
+        float f10 = arShape1->inner.f10;
         Vec3 diff;
-        diff.x = a->inner.pos.x - b->inner.pos.x;
-        diff.y = a->inner.pos.y - b->inner.pos.y;
-        diff.z = a->inner.pos.z - b->inner.pos.z;
+        diff.x = arShape1->inner.pos.x - arShape2->inner.pos.x;
+        diff.y = arShape1->inner.pos.y - arShape2->inner.pos.y;
+        diff.z = arShape1->inner.pos.z - arShape2->inner.pos.z;
         Query q;
         q.u03 = 0;
         q.u00 = 0;
         q.u02 = CombatMathUtilities_ShapeT_uiShapeType_Sphere_2;
-        q.u04 = a->inner.u04;
-        q.u08 = a->inner.u08;
+        q.u04 = arShape1->inner.u04;
+        q.u08 = arShape1->inner.u08;
         q.f0c = f0c;
         q.f10 = f10;
-        q.f14 = a->inner.f14;
-        q.f18 = a->inner.f18;
-        q.f1c = a->inner.f1c;
-        q.f20 = a->inner.f20;
-        q.f24 = a->inner.f24;
+        q.f14 = arShape1->inner.f14;
+        q.f18 = arShape1->inner.f18;
+        q.f1c = arShape1->inner.f1c;
+        q.f20 = arShape1->inner.f20;
+        q.f24 = arShape1->inner.f24;
         q.pos.x = diff.x;
         q.pos.y = diff.y;
         q.pos.z = diff.z;
-        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Sphere_Box_2(&q, &b->inner);
+        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Sphere_Box_2(&q, &arShape2->inner);
     }
-    return CombatMathUtilities_CheckIntersection_SweptShape_Sphere_Box(a, b);
+    return CombatMathUtilities_CheckIntersection_SweptShape_Sphere_Box(arShape1, arShape2);
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Sphere_Box
 
@@ -15627,33 +15627,33 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
-    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
-        float f0c = a->inner.f0c;
-        float f10 = a->inner.f10;
+uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+    if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
+        float f0c = arShape1->inner.f0c;
+        float f10 = arShape1->inner.f10;
         Vec3 diff;
-        diff.x = a->inner.pos.x - b->inner.pos.x;
-        diff.y = a->inner.pos.y - b->inner.pos.y;
-        diff.z = a->inner.pos.z - b->inner.pos.z;
+        diff.x = arShape1->inner.pos.x - arShape2->inner.pos.x;
+        diff.y = arShape1->inner.pos.y - arShape2->inner.pos.y;
+        diff.z = arShape1->inner.pos.z - arShape2->inner.pos.z;
         Query q;
         q.u03 = 0;
         q.u00 = 0;
         q.u02 = CombatMathUtilities_ShapeT_uiShapeType_Sphere_2;
-        q.u04 = a->inner.u04;
-        q.u08 = a->inner.u08;
+        q.u04 = arShape1->inner.u04;
+        q.u08 = arShape1->inner.u08;
         q.f0c = f0c;
         q.f10 = f10;
-        q.f14 = a->inner.f14;
-        q.f18 = a->inner.f18;
-        q.f1c = a->inner.f1c;
-        q.f20 = a->inner.f20;
-        q.f24 = a->inner.f24;
+        q.f14 = arShape1->inner.f14;
+        q.f18 = arShape1->inner.f18;
+        q.f1c = arShape1->inner.f1c;
+        q.f20 = arShape1->inner.f20;
+        q.f24 = arShape1->inner.f24;
         q.pos.x = diff.x;
         q.pos.y = diff.y;
         q.pos.z = diff.z;
-        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Sphere_Capsule_2(&q, &b->inner);
+        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Sphere_Capsule_2(&q, &arShape2->inner);
     }
-    return CombatMathUtilities_CheckIntersection_SweptShape_Sphere_Capsule(a, b);
+    return CombatMathUtilities_CheckIntersection_SweptShape_Sphere_Capsule(arShape1, arShape2);
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Sphere_Capsule
 
@@ -15723,33 +15723,33 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
-    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
-        float f0c = a->inner.f0c;
-        float f10 = a->inner.f10;
+uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+    if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
+        float f0c = arShape1->inner.f0c;
+        float f10 = arShape1->inner.f10;
         Vec3 diff;
-        diff.x = a->inner.pos.x - b->inner.pos.x;
-        diff.y = a->inner.pos.y - b->inner.pos.y;
-        diff.z = a->inner.pos.z - b->inner.pos.z;
+        diff.x = arShape1->inner.pos.x - arShape2->inner.pos.x;
+        diff.y = arShape1->inner.pos.y - arShape2->inner.pos.y;
+        diff.z = arShape1->inner.pos.z - arShape2->inner.pos.z;
         Query q;
         q.u03 = 0;
         q.u00 = 0;
         q.u02 = CombatMathUtilities_ShapeT_uiShapeType_Sphere_2;
-        q.u04 = a->inner.u04;
-        q.u08 = a->inner.u08;
+        q.u04 = arShape1->inner.u04;
+        q.u08 = arShape1->inner.u08;
         q.f0c = f0c;
         q.f10 = f10;
-        q.f14 = a->inner.f14;
-        q.f18 = a->inner.f18;
-        q.f1c = a->inner.f1c;
-        q.f20 = a->inner.f20;
-        q.f24 = a->inner.f24;
+        q.f14 = arShape1->inner.f14;
+        q.f18 = arShape1->inner.f18;
+        q.f1c = arShape1->inner.f1c;
+        q.f20 = arShape1->inner.f20;
+        q.f24 = arShape1->inner.f24;
         q.pos.x = diff.x;
         q.pos.y = diff.y;
         q.pos.z = diff.z;
-        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Sphere_Cone_2(&q, &b->inner);
+        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Sphere_Cone_2(&q, &arShape2->inner);
     }
-    return CombatMathUtilities_CheckIntersection_SweptShape_Sphere_Cone(a, b);
+    return CombatMathUtilities_CheckIntersection_SweptShape_Sphere_Cone(arShape1, arShape2);
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Sphere_Cone
 
@@ -15819,33 +15819,33 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
-    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
-        float f0c = a->inner.f0c;
-        float f10 = a->inner.f10;
+uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+    if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
+        float f0c = arShape1->inner.f0c;
+        float f10 = arShape1->inner.f10;
         Vec3 diff;
-        diff.x = a->inner.pos.x - b->inner.pos.x;
-        diff.y = a->inner.pos.y - b->inner.pos.y;
-        diff.z = a->inner.pos.z - b->inner.pos.z;
+        diff.x = arShape1->inner.pos.x - arShape2->inner.pos.x;
+        diff.y = arShape1->inner.pos.y - arShape2->inner.pos.y;
+        diff.z = arShape1->inner.pos.z - arShape2->inner.pos.z;
         Query q;
         q.u03 = 0;
         q.u00 = 0;
         q.u02 = CombatMathUtilities_ShapeT_uiShapeType_Sphere_2;
-        q.u04 = a->inner.u04;
-        q.u08 = a->inner.u08;
+        q.u04 = arShape1->inner.u04;
+        q.u08 = arShape1->inner.u08;
         q.f0c = f0c;
         q.f10 = f10;
-        q.f14 = a->inner.f14;
-        q.f18 = a->inner.f18;
-        q.f1c = a->inner.f1c;
-        q.f20 = a->inner.f20;
-        q.f24 = a->inner.f24;
+        q.f14 = arShape1->inner.f14;
+        q.f18 = arShape1->inner.f18;
+        q.f1c = arShape1->inner.f1c;
+        q.f20 = arShape1->inner.f20;
+        q.f24 = arShape1->inner.f24;
         q.pos.x = diff.x;
         q.pos.y = diff.y;
         q.pos.z = diff.z;
-        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Sphere_HalfSpace_2(&q, &b->inner);
+        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Sphere_HalfSpace_2(&q, &arShape2->inner);
     }
-    return CombatMathUtilities_CheckIntersection_SweptShape_Sphere_HalfSpace(a, b);
+    return CombatMathUtilities_CheckIntersection_SweptShape_Sphere_HalfSpace(arShape1, arShape2);
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Sphere_HalfSpace
 
@@ -15915,33 +15915,33 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
-    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
-        float f0c = a->inner.f0c;
-        float f10 = a->inner.f10;
+uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+    if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
+        float f0c = arShape1->inner.f0c;
+        float f10 = arShape1->inner.f10;
         Vec3 diff;
-        diff.x = a->inner.pos.x - b->inner.pos.x;
-        diff.y = a->inner.pos.y - b->inner.pos.y;
-        diff.z = a->inner.pos.z - b->inner.pos.z;
+        diff.x = arShape1->inner.pos.x - arShape2->inner.pos.x;
+        diff.y = arShape1->inner.pos.y - arShape2->inner.pos.y;
+        diff.z = arShape1->inner.pos.z - arShape2->inner.pos.z;
         Query q;
         q.u03 = 0;
         q.u00 = 0;
         q.u02 = CombatMathUtilities_ShapeT_uiShapeType_Sphere_2;
-        q.u04 = a->inner.u04;
-        q.u08 = a->inner.u08;
+        q.u04 = arShape1->inner.u04;
+        q.u08 = arShape1->inner.u08;
         q.f0c = f0c;
         q.f10 = f10;
-        q.f14 = a->inner.f14;
-        q.f18 = a->inner.f18;
-        q.f1c = a->inner.f1c;
-        q.f20 = a->inner.f20;
-        q.f24 = a->inner.f24;
+        q.f14 = arShape1->inner.f14;
+        q.f18 = arShape1->inner.f18;
+        q.f1c = arShape1->inner.f1c;
+        q.f20 = arShape1->inner.f20;
+        q.f24 = arShape1->inner.f24;
         q.pos.x = diff.x;
         q.pos.y = diff.y;
         q.pos.z = diff.z;
-        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Sphere_Point_2(&q, &b->inner);
+        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Sphere_Point_2(&q, &arShape2->inner);
     }
-    return CombatMathUtilities_CheckIntersection_SweptShape_Sphere_Point(a, b);
+    return CombatMathUtilities_CheckIntersection_SweptShape_Sphere_Point(arShape1, arShape2);
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Sphere_Point
 
@@ -16011,33 +16011,33 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
-    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
-        float f0c = a->inner.f0c;
-        float f10 = a->inner.f10;
+uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+    if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
+        float f0c = arShape1->inner.f0c;
+        float f10 = arShape1->inner.f10;
         Vec3 diff;
-        diff.x = a->inner.pos.x - b->inner.pos.x;
-        diff.y = a->inner.pos.y - b->inner.pos.y;
-        diff.z = a->inner.pos.z - b->inner.pos.z;
+        diff.x = arShape1->inner.pos.x - arShape2->inner.pos.x;
+        diff.y = arShape1->inner.pos.y - arShape2->inner.pos.y;
+        diff.z = arShape1->inner.pos.z - arShape2->inner.pos.z;
         Query q;
         q.u03 = 0;
         q.u00 = 0;
         q.u02 = CombatMathUtilities_ShapeT_uiShapeType_Sphere_2;
-        q.u04 = a->inner.u04;
-        q.u08 = a->inner.u08;
+        q.u04 = arShape1->inner.u04;
+        q.u08 = arShape1->inner.u08;
         q.f0c = f0c;
         q.f10 = f10;
-        q.f14 = a->inner.f14;
-        q.f18 = a->inner.f18;
-        q.f1c = a->inner.f1c;
-        q.f20 = a->inner.f20;
-        q.f24 = a->inner.f24;
+        q.f14 = arShape1->inner.f14;
+        q.f18 = arShape1->inner.f18;
+        q.f1c = arShape1->inner.f1c;
+        q.f20 = arShape1->inner.f20;
+        q.f24 = arShape1->inner.f24;
         q.pos.x = diff.x;
         q.pos.y = diff.y;
         q.pos.z = diff.z;
-        return CombatMathUtilities_CheckIntersection_SweptShape_Sphere_AABB_3(&q, &b->inner);
+        return CombatMathUtilities_CheckIntersection_SweptShape_Sphere_AABB_3(&q, &arShape2->inner);
     }
-    return CombatMathUtilities_CheckIntersection_SweptShape_Sphere_AABB_2(a, b);
+    return CombatMathUtilities_CheckIntersection_SweptShape_Sphere_AABB_2(arShape1, arShape2);
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Sphere_AABB_2
 
@@ -16108,33 +16108,33 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
-    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
-        float f0c = a->inner.f0c;
-        float f10 = a->inner.f10;
+uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+    if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
+        float f0c = arShape1->inner.f0c;
+        float f10 = arShape1->inner.f10;
         Vec3 diff;
-        diff.x = a->inner.pos.x - b->inner.pos.x;
-        diff.y = a->inner.pos.y - b->inner.pos.y;
-        diff.z = a->inner.pos.z - b->inner.pos.z;
+        diff.x = arShape1->inner.pos.x - arShape2->inner.pos.x;
+        diff.y = arShape1->inner.pos.y - arShape2->inner.pos.y;
+        diff.z = arShape1->inner.pos.z - arShape2->inner.pos.z;
         Query q;
         q.u03 = 0;
         q.u00 = 0;
         q.u02 = CombatMathUtilities_ShapeT_uiShapeType_Sphere_2;
-        q.u04 = a->inner.u04;
-        q.u08 = a->inner.u08;
+        q.u04 = arShape1->inner.u04;
+        q.u08 = arShape1->inner.u08;
         q.f0c = f0c;
         q.f10 = f10;
-        q.f14 = a->inner.f14;
-        q.f18 = a->inner.f18;
-        q.f1c = a->inner.f1c;
-        q.f20 = a->inner.f20;
-        q.f24 = a->inner.f24;
+        q.f14 = arShape1->inner.f14;
+        q.f18 = arShape1->inner.f18;
+        q.f1c = arShape1->inner.f1c;
+        q.f20 = arShape1->inner.f20;
+        q.f24 = arShape1->inner.f24;
         q.pos.x = diff.x;
         q.pos.y = diff.y;
         q.pos.z = diff.z;
-        return CombatMathUtilities_CheckIntersection_SweptShape_Sphere_Box_3(&q, &b->inner);
+        return CombatMathUtilities_CheckIntersection_SweptShape_Sphere_Box_3(&q, &arShape2->inner);
     }
-    return CombatMathUtilities_CheckIntersection_SweptShape_Sphere_Box_2(a, b);
+    return CombatMathUtilities_CheckIntersection_SweptShape_Sphere_Box_2(arShape1, arShape2);
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Sphere_Box_2
 
@@ -16204,33 +16204,33 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
-    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
-        float f0c = a->inner.f0c;
-        float f10 = a->inner.f10;
+uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+    if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
+        float f0c = arShape1->inner.f0c;
+        float f10 = arShape1->inner.f10;
         Vec3 diff;
-        diff.x = a->inner.pos.x - b->inner.pos.x;
-        diff.y = a->inner.pos.y - b->inner.pos.y;
-        diff.z = a->inner.pos.z - b->inner.pos.z;
+        diff.x = arShape1->inner.pos.x - arShape2->inner.pos.x;
+        diff.y = arShape1->inner.pos.y - arShape2->inner.pos.y;
+        diff.z = arShape1->inner.pos.z - arShape2->inner.pos.z;
         Query q;
         q.u03 = 0;
         q.u00 = 0;
         q.u02 = CombatMathUtilities_ShapeT_uiShapeType_Sphere_2;
-        q.u04 = a->inner.u04;
-        q.u08 = a->inner.u08;
+        q.u04 = arShape1->inner.u04;
+        q.u08 = arShape1->inner.u08;
         q.f0c = f0c;
         q.f10 = f10;
-        q.f14 = a->inner.f14;
-        q.f18 = a->inner.f18;
-        q.f1c = a->inner.f1c;
-        q.f20 = a->inner.f20;
-        q.f24 = a->inner.f24;
+        q.f14 = arShape1->inner.f14;
+        q.f18 = arShape1->inner.f18;
+        q.f1c = arShape1->inner.f1c;
+        q.f20 = arShape1->inner.f20;
+        q.f24 = arShape1->inner.f24;
         q.pos.x = diff.x;
         q.pos.y = diff.y;
         q.pos.z = diff.z;
-        return CombatMathUtilities_CheckIntersection_SweptShape_Sphere_Capsule_3(&q, &b->inner);
+        return CombatMathUtilities_CheckIntersection_SweptShape_Sphere_Capsule_3(&q, &arShape2->inner);
     }
-    return CombatMathUtilities_CheckIntersection_SweptShape_Sphere_Capsule_2(a, b);
+    return CombatMathUtilities_CheckIntersection_SweptShape_Sphere_Capsule_2(arShape1, arShape2);
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Sphere_Capsule_2
 
@@ -16288,11 +16288,11 @@ extern uint8_t CombatMathUtilities_ShapeT_uiShapeType_Sphere_2;
 bool CombatMathUtilities_CheckIntersection_SweptShape_Sphere_Cone_2(const SourceShape*, const TargetShape*);
 bool CombatMathUtilities_CheckIntersection_SweptShape_Sphere_Cone_3(const SourceShape*, const TargetPayload*);
 
-bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Sphere_Cone_2(const SourceShape* first, const TargetShape* second)
+bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Sphere_Cone_2(const SourceShape* arShape1, const TargetShape* arShape2)
 {
-    if (first->header.HasLocalOrigin() && second->header.HasLocalOrigin()) {
-        const TargetPayload& relativeTo = second->payload;
-        const SourcePayload& source = first->payload;
+    if (arShape1->header.HasLocalOrigin() && arShape2->header.HasLocalOrigin()) {
+        const TargetPayload& relativeTo = arShape2->payload;
+        const SourcePayload& source = arShape1->payload;
         const Point3 relativeOrigin = source.origin - relativeTo.origin;
         SourceShape local = {
             { 0, CombatMathUtilities_ShapeT_uiShapeType_Sphere_2, 0 },
@@ -16306,7 +16306,7 @@ bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
         return CombatMathUtilities_CheckIntersection_SweptShape_Sphere_Cone_3(&local, &relativeTo);
     }
 
-    return CombatMathUtilities_CheckIntersection_SweptShape_Sphere_Cone_2(first, second);
+    return CombatMathUtilities_CheckIntersection_SweptShape_Sphere_Cone_2(arShape1, arShape2);
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Sphere_Cone_2
 
@@ -16376,33 +16376,33 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
-    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
-        float f0c = a->inner.f0c;
-        float f10 = a->inner.f10;
+uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+    if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
+        float f0c = arShape1->inner.f0c;
+        float f10 = arShape1->inner.f10;
         Vec3 diff;
-        diff.x = a->inner.pos.x - b->inner.pos.x;
-        diff.y = a->inner.pos.y - b->inner.pos.y;
-        diff.z = a->inner.pos.z - b->inner.pos.z;
+        diff.x = arShape1->inner.pos.x - arShape2->inner.pos.x;
+        diff.y = arShape1->inner.pos.y - arShape2->inner.pos.y;
+        diff.z = arShape1->inner.pos.z - arShape2->inner.pos.z;
         Query q;
         q.u03 = 0;
         q.u00 = 0;
         q.u02 = CombatMathUtilities_ShapeT_uiShapeType_Sphere_2;
-        q.u04 = a->inner.u04;
-        q.u08 = a->inner.u08;
+        q.u04 = arShape1->inner.u04;
+        q.u08 = arShape1->inner.u08;
         q.f0c = f0c;
         q.f10 = f10;
-        q.f14 = a->inner.f14;
-        q.f18 = a->inner.f18;
-        q.f1c = a->inner.f1c;
-        q.f20 = a->inner.f20;
-        q.f24 = a->inner.f24;
+        q.f14 = arShape1->inner.f14;
+        q.f18 = arShape1->inner.f18;
+        q.f1c = arShape1->inner.f1c;
+        q.f20 = arShape1->inner.f20;
+        q.f24 = arShape1->inner.f24;
         q.pos.x = diff.x;
         q.pos.y = diff.y;
         q.pos.z = diff.z;
-        return CombatMathUtilities_CheckIntersection_SweptShape_Sphere_HalfSpace_3(&q, &b->inner);
+        return CombatMathUtilities_CheckIntersection_SweptShape_Sphere_HalfSpace_3(&q, &arShape2->inner);
     }
-    return CombatMathUtilities_CheckIntersection_SweptShape_Sphere_HalfSpace_2(a, b);
+    return CombatMathUtilities_CheckIntersection_SweptShape_Sphere_HalfSpace_2(arShape1, arShape2);
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Sphere_HalfSpace_2
 
@@ -16472,33 +16472,33 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
-    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
-        float f0c = a->inner.f0c;
-        float f10 = a->inner.f10;
+uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+    if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
+        float f0c = arShape1->inner.f0c;
+        float f10 = arShape1->inner.f10;
         Vec3 diff;
-        diff.x = a->inner.pos.x - b->inner.pos.x;
-        diff.y = a->inner.pos.y - b->inner.pos.y;
-        diff.z = a->inner.pos.z - b->inner.pos.z;
+        diff.x = arShape1->inner.pos.x - arShape2->inner.pos.x;
+        diff.y = arShape1->inner.pos.y - arShape2->inner.pos.y;
+        diff.z = arShape1->inner.pos.z - arShape2->inner.pos.z;
         Query q;
         q.u03 = 0;
         q.u00 = 0;
         q.u02 = CombatMathUtilities_ShapeT_uiShapeType_Sphere_2;
-        q.u04 = a->inner.u04;
-        q.u08 = a->inner.u08;
+        q.u04 = arShape1->inner.u04;
+        q.u08 = arShape1->inner.u08;
         q.f0c = f0c;
         q.f10 = f10;
-        q.f14 = a->inner.f14;
-        q.f18 = a->inner.f18;
-        q.f1c = a->inner.f1c;
-        q.f20 = a->inner.f20;
-        q.f24 = a->inner.f24;
+        q.f14 = arShape1->inner.f14;
+        q.f18 = arShape1->inner.f18;
+        q.f1c = arShape1->inner.f1c;
+        q.f20 = arShape1->inner.f20;
+        q.f24 = arShape1->inner.f24;
         q.pos.x = diff.x;
         q.pos.y = diff.y;
         q.pos.z = diff.z;
-        return CombatMathUtilities_CheckIntersection_SweptShape_Sphere_Point_3(&q, &b->inner);
+        return CombatMathUtilities_CheckIntersection_SweptShape_Sphere_Point_3(&q, &arShape2->inner);
     }
-    return CombatMathUtilities_CheckIntersection_SweptShape_Sphere_Point_2(a, b);
+    return CombatMathUtilities_CheckIntersection_SweptShape_Sphere_Point_2(arShape1, arShape2);
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Sphere_Point_2
 
@@ -16568,33 +16568,33 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
-    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
-        float f0c = a->inner.f0c;
-        float f10 = a->inner.f10;
+uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+    if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
+        float f0c = arShape1->inner.f0c;
+        float f10 = arShape1->inner.f10;
         Vec3 diff;
-        diff.x = a->inner.pos.x - b->inner.pos.x;
-        diff.y = a->inner.pos.y - b->inner.pos.y;
-        diff.z = a->inner.pos.z - b->inner.pos.z;
+        diff.x = arShape1->inner.pos.x - arShape2->inner.pos.x;
+        diff.y = arShape1->inner.pos.y - arShape2->inner.pos.y;
+        diff.z = arShape1->inner.pos.z - arShape2->inner.pos.z;
         Query q;
         q.u03 = 0;
         q.u00 = 0;
         q.u02 = CombatMathUtilities_ShapeT_uiShapeType_Sphere_2;
-        q.u04 = a->inner.u04;
-        q.u08 = a->inner.u08;
+        q.u04 = arShape1->inner.u04;
+        q.u08 = arShape1->inner.u08;
         q.f0c = f0c;
         q.f10 = f10;
-        q.f14 = a->inner.f14;
-        q.f18 = a->inner.f18;
-        q.f1c = a->inner.f1c;
-        q.f20 = a->inner.f20;
-        q.f24 = a->inner.f24;
+        q.f14 = arShape1->inner.f14;
+        q.f18 = arShape1->inner.f18;
+        q.f1c = arShape1->inner.f1c;
+        q.f20 = arShape1->inner.f20;
+        q.f24 = arShape1->inner.f24;
         q.pos.x = diff.x;
         q.pos.y = diff.y;
         q.pos.z = diff.z;
-        return CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_SweptShape_Sphere(&q, &b->inner);
+        return CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_SweptShape_Sphere(&q, &arShape2->inner);
     }
-    return CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Sphere(a, b);
+    return CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Sphere(arShape1, arShape2);
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Sphere_2
 
@@ -16730,31 +16730,31 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
-    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
-        float f08 = a->inner.f08;
-        float f0c = a->inner.f0c;
+uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+    if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
+        float f08 = arShape1->inner.f08;
+        float f0c = arShape1->inner.f0c;
         Vec3 diff;
-        diff.x = a->inner.pos.x - b->inner.pos.x;
-        diff.y = a->inner.pos.y - b->inner.pos.y;
-        diff.z = a->inner.pos.z - b->inner.pos.z;
+        diff.x = arShape1->inner.pos.x - arShape2->inner.pos.x;
+        diff.y = arShape1->inner.pos.y - arShape2->inner.pos.y;
+        diff.z = arShape1->inner.pos.z - arShape2->inner.pos.z;
         Query q;
         q.u03 = 0;
         q.u00 = 0;
         q.u02 = CombatMathUtilities_ShapeT_uiShapeType_AABB;
-        q.u04 = a->inner.u04;
+        q.u04 = arShape1->inner.u04;
         q.f08 = f08;
         q.f0c = f0c;
-        q.f10 = a->inner.f10;
-        q.f14 = a->inner.f14;
-        q.f18 = a->inner.f18;
-        q.f1c = a->inner.f1c;
+        q.f10 = arShape1->inner.f10;
+        q.f14 = arShape1->inner.f14;
+        q.f18 = arShape1->inner.f18;
+        q.f1c = arShape1->inner.f1c;
         q.pos.x = diff.x;
         q.pos.y = diff.y;
         q.pos.z = diff.z;
-        return CombatMathUtilities_CheckIntersection_SweptShape_AABB_6(&q, &b->inner);
+        return CombatMathUtilities_CheckIntersection_SweptShape_AABB_6(&q, &arShape2->inner);
     }
-    return CombatMathUtilities_CheckIntersection_SweptShape_AABB_4(a, b);
+    return CombatMathUtilities_CheckIntersection_SweptShape_AABB_4(arShape1, arShape2);
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_4
 
@@ -16820,31 +16820,31 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
-    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
-        float f08 = a->inner.f08;
-        float f0c = a->inner.f0c;
+uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+    if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
+        float f08 = arShape1->inner.f08;
+        float f0c = arShape1->inner.f0c;
         Vec3 diff;
-        diff.x = a->inner.pos.x - b->inner.pos.x;
-        diff.y = a->inner.pos.y - b->inner.pos.y;
-        diff.z = a->inner.pos.z - b->inner.pos.z;
+        diff.x = arShape1->inner.pos.x - arShape2->inner.pos.x;
+        diff.y = arShape1->inner.pos.y - arShape2->inner.pos.y;
+        diff.z = arShape1->inner.pos.z - arShape2->inner.pos.z;
         Query q;
         q.u03 = 0;
         q.u00 = 0;
         q.u02 = CombatMathUtilities_ShapeT_uiShapeType_AABB;
-        q.u04 = a->inner.u04;
+        q.u04 = arShape1->inner.u04;
         q.f08 = f08;
         q.f0c = f0c;
-        q.f10 = a->inner.f10;
-        q.f14 = a->inner.f14;
-        q.f18 = a->inner.f18;
-        q.f1c = a->inner.f1c;
+        q.f10 = arShape1->inner.f10;
+        q.f14 = arShape1->inner.f14;
+        q.f18 = arShape1->inner.f18;
+        q.f1c = arShape1->inner.f1c;
         q.pos.x = diff.x;
         q.pos.y = diff.y;
         q.pos.z = diff.z;
-        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_4(&q, &b->inner);
+        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_4(&q, &arShape2->inner);
     }
-    return CombatMathUtilities_CheckIntersection_SweptShape_AABB_5(a, b);
+    return CombatMathUtilities_CheckIntersection_SweptShape_AABB_5(arShape1, arShape2);
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_5
 
@@ -16911,31 +16911,31 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
-    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
-        float f08 = a->inner.f08;
-        float f0c = a->inner.f0c;
+uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+    if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
+        float f08 = arShape1->inner.f08;
+        float f0c = arShape1->inner.f0c;
         Vec3 diff;
-        diff.x = a->inner.pos.x - b->inner.pos.x;
-        diff.y = a->inner.pos.y - b->inner.pos.y;
-        diff.z = a->inner.pos.z - b->inner.pos.z;
+        diff.x = arShape1->inner.pos.x - arShape2->inner.pos.x;
+        diff.y = arShape1->inner.pos.y - arShape2->inner.pos.y;
+        diff.z = arShape1->inner.pos.z - arShape2->inner.pos.z;
         Query q;
         q.u03 = 0;
         q.u00 = 0;
         q.u02 = CombatMathUtilities_ShapeT_uiShapeType_AABB;
-        q.u04 = a->inner.u04;
+        q.u04 = arShape1->inner.u04;
         q.f08 = f08;
         q.f0c = f0c;
-        q.f10 = a->inner.f10;
-        q.f14 = a->inner.f14;
-        q.f18 = a->inner.f18;
-        q.f1c = a->inner.f1c;
+        q.f10 = arShape1->inner.f10;
+        q.f14 = arShape1->inner.f14;
+        q.f18 = arShape1->inner.f18;
+        q.f1c = arShape1->inner.f1c;
         q.pos.x = diff.x;
         q.pos.y = diff.y;
         q.pos.z = diff.z;
-        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Box_5(&q, &b->inner);
+        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Box_5(&q, &arShape2->inner);
     }
-    return CombatMathUtilities_CheckIntersection_SweptShape_AABB_Box_4(a, b);
+    return CombatMathUtilities_CheckIntersection_SweptShape_AABB_Box_4(arShape1, arShape2);
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Box_4
 
@@ -17001,31 +17001,31 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
-    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
-        float f08 = a->inner.f08;
-        float f0c = a->inner.f0c;
+uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+    if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
+        float f08 = arShape1->inner.f08;
+        float f0c = arShape1->inner.f0c;
         Vec3 diff;
-        diff.x = a->inner.pos.x - b->inner.pos.x;
-        diff.y = a->inner.pos.y - b->inner.pos.y;
-        diff.z = a->inner.pos.z - b->inner.pos.z;
+        diff.x = arShape1->inner.pos.x - arShape2->inner.pos.x;
+        diff.y = arShape1->inner.pos.y - arShape2->inner.pos.y;
+        diff.z = arShape1->inner.pos.z - arShape2->inner.pos.z;
         Query q;
         q.u03 = 0;
         q.u00 = 0;
         q.u02 = CombatMathUtilities_ShapeT_uiShapeType_AABB;
-        q.u04 = a->inner.u04;
+        q.u04 = arShape1->inner.u04;
         q.f08 = f08;
         q.f0c = f0c;
-        q.f10 = a->inner.f10;
-        q.f14 = a->inner.f14;
-        q.f18 = a->inner.f18;
-        q.f1c = a->inner.f1c;
+        q.f10 = arShape1->inner.f10;
+        q.f14 = arShape1->inner.f14;
+        q.f18 = arShape1->inner.f18;
+        q.f1c = arShape1->inner.f1c;
         q.pos.x = diff.x;
         q.pos.y = diff.y;
         q.pos.z = diff.z;
-        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Capsule_5(&q, &b->inner);
+        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Capsule_5(&q, &arShape2->inner);
     }
-    return CombatMathUtilities_CheckIntersection_SweptShape_AABB_Capsule_4(a, b);
+    return CombatMathUtilities_CheckIntersection_SweptShape_AABB_Capsule_4(arShape1, arShape2);
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Capsule_4
 
@@ -17091,31 +17091,31 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
-    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
-        float f08 = a->inner.f08;
-        float f0c = a->inner.f0c;
+uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+    if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
+        float f08 = arShape1->inner.f08;
+        float f0c = arShape1->inner.f0c;
         Vec3 diff;
-        diff.x = a->inner.pos.x - b->inner.pos.x;
-        diff.y = a->inner.pos.y - b->inner.pos.y;
-        diff.z = a->inner.pos.z - b->inner.pos.z;
+        diff.x = arShape1->inner.pos.x - arShape2->inner.pos.x;
+        diff.y = arShape1->inner.pos.y - arShape2->inner.pos.y;
+        diff.z = arShape1->inner.pos.z - arShape2->inner.pos.z;
         Query q;
         q.u03 = 0;
         q.u00 = 0;
         q.u02 = CombatMathUtilities_ShapeT_uiShapeType_AABB;
-        q.u04 = a->inner.u04;
+        q.u04 = arShape1->inner.u04;
         q.f08 = f08;
         q.f0c = f0c;
-        q.f10 = a->inner.f10;
-        q.f14 = a->inner.f14;
-        q.f18 = a->inner.f18;
-        q.f1c = a->inner.f1c;
+        q.f10 = arShape1->inner.f10;
+        q.f14 = arShape1->inner.f14;
+        q.f18 = arShape1->inner.f18;
+        q.f1c = arShape1->inner.f1c;
         q.pos.x = diff.x;
         q.pos.y = diff.y;
         q.pos.z = diff.z;
-        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Cone_5(&q, &b->inner);
+        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Cone_5(&q, &arShape2->inner);
     }
-    return CombatMathUtilities_CheckIntersection_SweptShape_AABB_Cone_4(a, b);
+    return CombatMathUtilities_CheckIntersection_SweptShape_AABB_Cone_4(arShape1, arShape2);
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Cone_4
 
@@ -17181,31 +17181,31 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
-    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
-        float f08 = a->inner.f08;
-        float f0c = a->inner.f0c;
+uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+    if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
+        float f08 = arShape1->inner.f08;
+        float f0c = arShape1->inner.f0c;
         Vec3 diff;
-        diff.x = a->inner.pos.x - b->inner.pos.x;
-        diff.y = a->inner.pos.y - b->inner.pos.y;
-        diff.z = a->inner.pos.z - b->inner.pos.z;
+        diff.x = arShape1->inner.pos.x - arShape2->inner.pos.x;
+        diff.y = arShape1->inner.pos.y - arShape2->inner.pos.y;
+        diff.z = arShape1->inner.pos.z - arShape2->inner.pos.z;
         Query q;
         q.u03 = 0;
         q.u00 = 0;
         q.u02 = CombatMathUtilities_ShapeT_uiShapeType_AABB;
-        q.u04 = a->inner.u04;
+        q.u04 = arShape1->inner.u04;
         q.f08 = f08;
         q.f0c = f0c;
-        q.f10 = a->inner.f10;
-        q.f14 = a->inner.f14;
-        q.f18 = a->inner.f18;
-        q.f1c = a->inner.f1c;
+        q.f10 = arShape1->inner.f10;
+        q.f14 = arShape1->inner.f14;
+        q.f18 = arShape1->inner.f18;
+        q.f1c = arShape1->inner.f1c;
         q.pos.x = diff.x;
         q.pos.y = diff.y;
         q.pos.z = diff.z;
-        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_HalfSpace_5(&q, &b->inner);
+        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_HalfSpace_5(&q, &arShape2->inner);
     }
-    return CombatMathUtilities_CheckIntersection_SweptShape_AABB_HalfSpace_4(a, b);
+    return CombatMathUtilities_CheckIntersection_SweptShape_AABB_HalfSpace_4(arShape1, arShape2);
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_HalfSpace_4
 
@@ -17271,31 +17271,31 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
-    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
-        float f08 = a->inner.f08;
-        float f0c = a->inner.f0c;
+uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+    if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
+        float f08 = arShape1->inner.f08;
+        float f0c = arShape1->inner.f0c;
         Vec3 diff;
-        diff.x = a->inner.pos.x - b->inner.pos.x;
-        diff.y = a->inner.pos.y - b->inner.pos.y;
-        diff.z = a->inner.pos.z - b->inner.pos.z;
+        diff.x = arShape1->inner.pos.x - arShape2->inner.pos.x;
+        diff.y = arShape1->inner.pos.y - arShape2->inner.pos.y;
+        diff.z = arShape1->inner.pos.z - arShape2->inner.pos.z;
         Query q;
         q.u03 = 0;
         q.u00 = 0;
         q.u02 = CombatMathUtilities_ShapeT_uiShapeType_AABB;
-        q.u04 = a->inner.u04;
+        q.u04 = arShape1->inner.u04;
         q.f08 = f08;
         q.f0c = f0c;
-        q.f10 = a->inner.f10;
-        q.f14 = a->inner.f14;
-        q.f18 = a->inner.f18;
-        q.f1c = a->inner.f1c;
+        q.f10 = arShape1->inner.f10;
+        q.f14 = arShape1->inner.f14;
+        q.f18 = arShape1->inner.f18;
+        q.f1c = arShape1->inner.f1c;
         q.pos.x = diff.x;
         q.pos.y = diff.y;
         q.pos.z = diff.z;
-        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Point_5(&q, &b->inner);
+        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Point_5(&q, &arShape2->inner);
     }
-    return CombatMathUtilities_CheckIntersection_SweptShape_AABB_Point_4(a, b);
+    return CombatMathUtilities_CheckIntersection_SweptShape_AABB_Point_4(arShape1, arShape2);
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Point_4
 
@@ -17361,31 +17361,31 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
-    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
-        float f08 = a->inner.f08;
-        float f0c = a->inner.f0c;
+uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+    if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
+        float f08 = arShape1->inner.f08;
+        float f0c = arShape1->inner.f0c;
         Vec3 diff;
-        diff.x = a->inner.pos.x - b->inner.pos.x;
-        diff.y = a->inner.pos.y - b->inner.pos.y;
-        diff.z = a->inner.pos.z - b->inner.pos.z;
+        diff.x = arShape1->inner.pos.x - arShape2->inner.pos.x;
+        diff.y = arShape1->inner.pos.y - arShape2->inner.pos.y;
+        diff.z = arShape1->inner.pos.z - arShape2->inner.pos.z;
         Query q;
         q.u03 = 0;
         q.u00 = 0;
         q.u02 = CombatMathUtilities_ShapeT_uiShapeType_AABB;
-        q.u04 = a->inner.u04;
+        q.u04 = arShape1->inner.u04;
         q.f08 = f08;
         q.f0c = f0c;
-        q.f10 = a->inner.f10;
-        q.f14 = a->inner.f14;
-        q.f18 = a->inner.f18;
-        q.f1c = a->inner.f1c;
+        q.f10 = arShape1->inner.f10;
+        q.f14 = arShape1->inner.f14;
+        q.f18 = arShape1->inner.f18;
+        q.f1c = arShape1->inner.f1c;
         q.pos.x = diff.x;
         q.pos.y = diff.y;
         q.pos.z = diff.z;
-        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Sphere_5(&q, &b->inner);
+        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Sphere_5(&q, &arShape2->inner);
     }
-    return CombatMathUtilities_CheckIntersection_SweptShape_AABB_Sphere_2(a, b);
+    return CombatMathUtilities_CheckIntersection_SweptShape_AABB_Sphere_2(arShape1, arShape2);
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Sphere_4
 
@@ -17452,31 +17452,31 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
-    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
-        float f08 = a->inner.f08;
-        float f0c = a->inner.f0c;
+uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+    if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
+        float f08 = arShape1->inner.f08;
+        float f0c = arShape1->inner.f0c;
         Vec3 diff;
-        diff.x = a->inner.pos.x - b->inner.pos.x;
-        diff.y = a->inner.pos.y - b->inner.pos.y;
-        diff.z = a->inner.pos.z - b->inner.pos.z;
+        diff.x = arShape1->inner.pos.x - arShape2->inner.pos.x;
+        diff.y = arShape1->inner.pos.y - arShape2->inner.pos.y;
+        diff.z = arShape1->inner.pos.z - arShape2->inner.pos.z;
         Query q;
         q.u03 = 0;
         q.u00 = 0;
         q.u02 = CombatMathUtilities_ShapeT_uiShapeType_AABB;
-        q.u04 = a->inner.u04;
+        q.u04 = arShape1->inner.u04;
         q.f08 = f08;
         q.f0c = f0c;
-        q.f10 = a->inner.f10;
-        q.f14 = a->inner.f14;
-        q.f18 = a->inner.f18;
-        q.f1c = a->inner.f1c;
+        q.f10 = arShape1->inner.f10;
+        q.f14 = arShape1->inner.f14;
+        q.f18 = arShape1->inner.f18;
+        q.f1c = arShape1->inner.f1c;
         q.pos.x = diff.x;
         q.pos.y = diff.y;
         q.pos.z = diff.z;
-        return CombatMathUtilities_CheckIntersection_SweptShape_AABB_Box_6(&q, &b->inner);
+        return CombatMathUtilities_CheckIntersection_SweptShape_AABB_Box_6(&q, &arShape2->inner);
     }
-    return CombatMathUtilities_CheckIntersection_SweptShape_AABB_Box_5(a, b);
+    return CombatMathUtilities_CheckIntersection_SweptShape_AABB_Box_5(arShape1, arShape2);
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Box_5
 
@@ -17542,31 +17542,31 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
-    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
-        float f08 = a->inner.f08;
-        float f0c = a->inner.f0c;
+uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+    if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
+        float f08 = arShape1->inner.f08;
+        float f0c = arShape1->inner.f0c;
         Vec3 diff;
-        diff.x = a->inner.pos.x - b->inner.pos.x;
-        diff.y = a->inner.pos.y - b->inner.pos.y;
-        diff.z = a->inner.pos.z - b->inner.pos.z;
+        diff.x = arShape1->inner.pos.x - arShape2->inner.pos.x;
+        diff.y = arShape1->inner.pos.y - arShape2->inner.pos.y;
+        diff.z = arShape1->inner.pos.z - arShape2->inner.pos.z;
         Query q;
         q.u03 = 0;
         q.u00 = 0;
         q.u02 = CombatMathUtilities_ShapeT_uiShapeType_AABB;
-        q.u04 = a->inner.u04;
+        q.u04 = arShape1->inner.u04;
         q.f08 = f08;
         q.f0c = f0c;
-        q.f10 = a->inner.f10;
-        q.f14 = a->inner.f14;
-        q.f18 = a->inner.f18;
-        q.f1c = a->inner.f1c;
+        q.f10 = arShape1->inner.f10;
+        q.f14 = arShape1->inner.f14;
+        q.f18 = arShape1->inner.f18;
+        q.f1c = arShape1->inner.f1c;
         q.pos.x = diff.x;
         q.pos.y = diff.y;
         q.pos.z = diff.z;
-        return CombatMathUtilities_CheckIntersection_SweptShape_AABB_Capsule_6(&q, &b->inner);
+        return CombatMathUtilities_CheckIntersection_SweptShape_AABB_Capsule_6(&q, &arShape2->inner);
     }
-    return CombatMathUtilities_CheckIntersection_SweptShape_AABB_Capsule_5(a, b);
+    return CombatMathUtilities_CheckIntersection_SweptShape_AABB_Capsule_5(arShape1, arShape2);
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Capsule_5
 
@@ -17632,31 +17632,31 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
-    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
-        float f08 = a->inner.f08;
-        float f0c = a->inner.f0c;
+uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+    if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
+        float f08 = arShape1->inner.f08;
+        float f0c = arShape1->inner.f0c;
         Vec3 diff;
-        diff.x = a->inner.pos.x - b->inner.pos.x;
-        diff.y = a->inner.pos.y - b->inner.pos.y;
-        diff.z = a->inner.pos.z - b->inner.pos.z;
+        diff.x = arShape1->inner.pos.x - arShape2->inner.pos.x;
+        diff.y = arShape1->inner.pos.y - arShape2->inner.pos.y;
+        diff.z = arShape1->inner.pos.z - arShape2->inner.pos.z;
         Query q;
         q.u03 = 0;
         q.u00 = 0;
         q.u02 = CombatMathUtilities_ShapeT_uiShapeType_AABB;
-        q.u04 = a->inner.u04;
+        q.u04 = arShape1->inner.u04;
         q.f08 = f08;
         q.f0c = f0c;
-        q.f10 = a->inner.f10;
-        q.f14 = a->inner.f14;
-        q.f18 = a->inner.f18;
-        q.f1c = a->inner.f1c;
+        q.f10 = arShape1->inner.f10;
+        q.f14 = arShape1->inner.f14;
+        q.f18 = arShape1->inner.f18;
+        q.f1c = arShape1->inner.f1c;
         q.pos.x = diff.x;
         q.pos.y = diff.y;
         q.pos.z = diff.z;
-        return CombatMathUtilities_CheckIntersection_SweptShape_AABB_Cone_6(&q, &b->inner);
+        return CombatMathUtilities_CheckIntersection_SweptShape_AABB_Cone_6(&q, &arShape2->inner);
     }
-    return CombatMathUtilities_CheckIntersection_SweptShape_AABB_Cone_5(a, b);
+    return CombatMathUtilities_CheckIntersection_SweptShape_AABB_Cone_5(arShape1, arShape2);
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Cone_5
 
@@ -17722,31 +17722,31 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
-    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
-        float f08 = a->inner.f08;
-        float f0c = a->inner.f0c;
+uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+    if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
+        float f08 = arShape1->inner.f08;
+        float f0c = arShape1->inner.f0c;
         Vec3 diff;
-        diff.x = a->inner.pos.x - b->inner.pos.x;
-        diff.y = a->inner.pos.y - b->inner.pos.y;
-        diff.z = a->inner.pos.z - b->inner.pos.z;
+        diff.x = arShape1->inner.pos.x - arShape2->inner.pos.x;
+        diff.y = arShape1->inner.pos.y - arShape2->inner.pos.y;
+        diff.z = arShape1->inner.pos.z - arShape2->inner.pos.z;
         Query q;
         q.u03 = 0;
         q.u00 = 0;
         q.u02 = CombatMathUtilities_ShapeT_uiShapeType_AABB;
-        q.u04 = a->inner.u04;
+        q.u04 = arShape1->inner.u04;
         q.f08 = f08;
         q.f0c = f0c;
-        q.f10 = a->inner.f10;
-        q.f14 = a->inner.f14;
-        q.f18 = a->inner.f18;
-        q.f1c = a->inner.f1c;
+        q.f10 = arShape1->inner.f10;
+        q.f14 = arShape1->inner.f14;
+        q.f18 = arShape1->inner.f18;
+        q.f1c = arShape1->inner.f1c;
         q.pos.x = diff.x;
         q.pos.y = diff.y;
         q.pos.z = diff.z;
-        return CombatMathUtilities_CheckIntersection_SweptShape_AABB_HalfSpace_6(&q, &b->inner);
+        return CombatMathUtilities_CheckIntersection_SweptShape_AABB_HalfSpace_6(&q, &arShape2->inner);
     }
-    return CombatMathUtilities_CheckIntersection_SweptShape_AABB_HalfSpace_5(a, b);
+    return CombatMathUtilities_CheckIntersection_SweptShape_AABB_HalfSpace_5(arShape1, arShape2);
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_HalfSpace_5
 
@@ -17812,31 +17812,31 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
-    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
-        float f08 = a->inner.f08;
-        float f0c = a->inner.f0c;
+uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+    if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
+        float f08 = arShape1->inner.f08;
+        float f0c = arShape1->inner.f0c;
         Vec3 diff;
-        diff.x = a->inner.pos.x - b->inner.pos.x;
-        diff.y = a->inner.pos.y - b->inner.pos.y;
-        diff.z = a->inner.pos.z - b->inner.pos.z;
+        diff.x = arShape1->inner.pos.x - arShape2->inner.pos.x;
+        diff.y = arShape1->inner.pos.y - arShape2->inner.pos.y;
+        diff.z = arShape1->inner.pos.z - arShape2->inner.pos.z;
         Query q;
         q.u03 = 0;
         q.u00 = 0;
         q.u02 = CombatMathUtilities_ShapeT_uiShapeType_AABB;
-        q.u04 = a->inner.u04;
+        q.u04 = arShape1->inner.u04;
         q.f08 = f08;
         q.f0c = f0c;
-        q.f10 = a->inner.f10;
-        q.f14 = a->inner.f14;
-        q.f18 = a->inner.f18;
-        q.f1c = a->inner.f1c;
+        q.f10 = arShape1->inner.f10;
+        q.f14 = arShape1->inner.f14;
+        q.f18 = arShape1->inner.f18;
+        q.f1c = arShape1->inner.f1c;
         q.pos.x = diff.x;
         q.pos.y = diff.y;
         q.pos.z = diff.z;
-        return CombatMathUtilities_CheckIntersection_SweptShape_AABB_Point_6(&q, &b->inner);
+        return CombatMathUtilities_CheckIntersection_SweptShape_AABB_Point_6(&q, &arShape2->inner);
     }
-    return CombatMathUtilities_CheckIntersection_SweptShape_AABB_Point_5(a, b);
+    return CombatMathUtilities_CheckIntersection_SweptShape_AABB_Point_5(arShape1, arShape2);
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Point_5
 
@@ -17902,31 +17902,31 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
-    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
-        float f08 = a->inner.f08;
-        float f0c = a->inner.f0c;
+uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+    if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
+        float f08 = arShape1->inner.f08;
+        float f0c = arShape1->inner.f0c;
         Vec3 diff;
-        diff.x = a->inner.pos.x - b->inner.pos.x;
-        diff.y = a->inner.pos.y - b->inner.pos.y;
-        diff.z = a->inner.pos.z - b->inner.pos.z;
+        diff.x = arShape1->inner.pos.x - arShape2->inner.pos.x;
+        diff.y = arShape1->inner.pos.y - arShape2->inner.pos.y;
+        diff.z = arShape1->inner.pos.z - arShape2->inner.pos.z;
         Query q;
         q.u03 = 0;
         q.u00 = 0;
         q.u02 = CombatMathUtilities_ShapeT_uiShapeType_AABB;
-        q.u04 = a->inner.u04;
+        q.u04 = arShape1->inner.u04;
         q.f08 = f08;
         q.f0c = f0c;
-        q.f10 = a->inner.f10;
-        q.f14 = a->inner.f14;
-        q.f18 = a->inner.f18;
-        q.f1c = a->inner.f1c;
+        q.f10 = arShape1->inner.f10;
+        q.f14 = arShape1->inner.f14;
+        q.f18 = arShape1->inner.f18;
+        q.f1c = arShape1->inner.f1c;
         q.pos.x = diff.x;
         q.pos.y = diff.y;
         q.pos.z = diff.z;
-        return CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_SweptShape_AABB_Sphere_2(&q, &b->inner);
+        return CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_SweptShape_AABB_Sphere_2(&q, &arShape2->inner);
     }
-    return CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_AABB_Sphere_2(a, b);
+    return CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_AABB_Sphere_2(arShape1, arShape2);
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Sphere_5
 

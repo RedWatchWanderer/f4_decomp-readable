@@ -128,14 +128,14 @@ extern CounterTarget* TimerOverrideInstance;
 
 uint64_t Scaleform_Timer_GetRawTicks()
 {
-    LARGE_INTEGER counter;
-    QueryPerformanceCounter(&counter);
+    LARGE_INTEGER li;
+    QueryPerformanceCounter(&li);
 
     CounterTarget* target = TimerOverrideInstance;
     if (target != 0)
-        return target->unk10(counter.QuadPart);
+        return target->unk10(li.QuadPart);
 
-    return counter.QuadPart;
+    return li.QuadPart;
 }
 }   // namespace ns_Scaleform_Timer_GetRawTicks
 

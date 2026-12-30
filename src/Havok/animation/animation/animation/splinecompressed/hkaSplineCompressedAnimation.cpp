@@ -57,9 +57,9 @@ struct Bool {
 };
 
 // Answers (as a one-byte boolean returned by value) whether the kind is at most 5.
-Bool hkaSplineCompressedAnimation_TrackCompressionParams_validQuantization_RotationQuantization(uint32_t kind)
+Bool hkaSplineCompressedAnimation_TrackCompressionParams_validQuantization_RotationQuantization(uint32_t type)
 {
-    return Bool(kind <= 5);
+    return Bool(type <= 5);
 }
 }   // namespace ns_hkaSplineCompressedAnimation_TrackCompressionParams_validQuantization_RotationQuantization
 
@@ -71,9 +71,9 @@ struct Bool {
 };
 
 // Answers (as a one-byte boolean returned by value) whether the kind is 0 or 1.
-Bool hkaSplineCompressedAnimation_TrackCompressionParams_validQuantization_ScalarQuantization(uint32_t kind)
+Bool hkaSplineCompressedAnimation_TrackCompressionParams_validQuantization_ScalarQuantization(uint32_t type)
 {
-    return Bool(kind <= 1);
+    return Bool(type <= 1);
 }
 }   // namespace ns_hkaSplineCompressedAnimation_TrackCompressionParams_validQuantization_ScalarQuantization
 
@@ -956,7 +956,7 @@ __forceinline void hkaSplineCompressedAnimation::getBlockAndTime(hkUint32 frame,
 }
 
 // src: PC_PDB_2019 0x141ec4ed0
-void hkaSplineCompressedAnimation::getDataChunks(hkUint32 frame, hkReal delta, DataChunk* dataChunks, int m_numDataChunks) const
+void hkaSplineCompressedAnimation::getDataChunks(hkUint32 frame, hkReal delta, DataChunk* dataChunks, int numDataChunks) const
 {
 	dataChunks[0].setObject(this);
 
@@ -1481,27 +1481,27 @@ public:
     void readNURBSQuaternion(const hkUint8* __restrict& dataInOut, hkUint8 mask, float u, float u2, hkUint8 flags, hkQuaternionf& out) const;
 };
 
-void hkaSplineCompressedAnimation::readNURBSQuaternion(const hkUint8* __restrict& dataInOut, hkUint8 mask, float u, float u2, hkUint8 flags, hkQuaternionf& out) const {
-    if (flags & 0xf0) {
+void hkaSplineCompressedAnimation::readNURBSQuaternion(const hkUint8* __restrict& dataInOut, hkUint8 quantizedTime, float frameDuration, float u, hkUint8 mask, hkQuaternionf& out) const {
+    if (mask & 0xf0) {
         int n;
         int p;
         __declspec(align(16)) float U[6];
         hkQuaternionf P[4];
-        int span = readKnots(dataInOut, &n, &p, mask, u, U);
+        int span = readKnots(dataInOut, &n, &p, quantizedTime, frameDuration, U);
         int deg = p;
         readPackedQuaternions<1>(dataInOut, n, deg, span, P);
         switch (deg) {
         case 1:
-            evaluateSimple1(u2, 1, U, reinterpret_cast<const hkVector4f*>(P), out.m_vec);
+            evaluateSimple1(u, 1, U, reinterpret_cast<const hkVector4f*>(P), out.m_vec);
             break;
         case 2:
-            evaluateSimple2(u2, 2, U, reinterpret_cast<const hkVector4f*>(P), out.m_vec);
+            evaluateSimple2(u, 2, U, reinterpret_cast<const hkVector4f*>(P), out.m_vec);
             break;
         case 3:
-            evaluateSimple3(u2, 3, U, reinterpret_cast<const hkVector4f*>(P), out.m_vec);
+            evaluateSimple3(u, 3, U, reinterpret_cast<const hkVector4f*>(P), out.m_vec);
             break;
         }
-    } else if (flags & 0x0f) {
+    } else if (mask & 0x0f) {
         hkaSignedQuaternion::unpackSignedQuaternion40(dataInOut, &out);
         dataInOut += 5;
     } else {
@@ -1530,27 +1530,27 @@ public:
     void sampleRotation(const hkUint8* __restrict& dataInOut, hkUint8 mask, float u, float u2, hkUint8 flags, hkQuaternionf& out) const;
 };
 
-void hkaSplineCompressedAnimation::sampleRotation(const hkUint8* __restrict& dataInOut, hkUint8 mask, float u, float u2, hkUint8 flags, hkQuaternionf& out) const {
-    if (flags & 0xf0) {
+void hkaSplineCompressedAnimation::sampleRotation(const hkUint8* __restrict& dataInOut, hkUint8 quantizedTime, float frameDuration, float u, hkUint8 mask, hkQuaternionf& out) const {
+    if (mask & 0xf0) {
         int n;
         int p;
         __declspec(align(16)) float U[6];
         hkQuaternionf P[4];
-        int span = readKnots(dataInOut, &n, &p, mask, u, U);
+        int span = readKnots(dataInOut, &n, &p, quantizedTime, frameDuration, U);
         int deg = p;
         readPackedQuaternions<2>(dataInOut, n, deg, span, P);
         switch (deg) {
         case 1:
-            evaluateSimple1(u2, 1, U, reinterpret_cast<const hkVector4f*>(P), out.m_vec);
+            evaluateSimple1(u, 1, U, reinterpret_cast<const hkVector4f*>(P), out.m_vec);
             break;
         case 2:
-            evaluateSimple2(u2, 2, U, reinterpret_cast<const hkVector4f*>(P), out.m_vec);
+            evaluateSimple2(u, 2, U, reinterpret_cast<const hkVector4f*>(P), out.m_vec);
             break;
         case 3:
-            evaluateSimple3(u2, 3, U, reinterpret_cast<const hkVector4f*>(P), out.m_vec);
+            evaluateSimple3(u, 3, U, reinterpret_cast<const hkVector4f*>(P), out.m_vec);
             break;
         }
-    } else if (flags & 0x0f) {
+    } else if (mask & 0x0f) {
         dataInOut = reinterpret_cast<const hkUint8*>((reinterpret_cast<hkUlong>(dataInOut) + 1) & ~(hkUlong)1);
         hkaSignedQuaternion::unpackSignedQuaternion48(dataInOut, &out);
         dataInOut += 6;
@@ -1580,27 +1580,27 @@ public:
     void readNURBSQuaternion(const hkUint8* __restrict& dataInOut, hkUint8 mask, float u, float u2, hkUint8 flags, hkQuaternionf& out) const;
 };
 
-void hkaSplineCompressedAnimation::readNURBSQuaternion(const hkUint8* __restrict& dataInOut, hkUint8 mask, float u, float u2, hkUint8 flags, hkQuaternionf& out) const {
-    if (flags & 0xf0) {
+void hkaSplineCompressedAnimation::readNURBSQuaternion(const hkUint8* __restrict& dataInOut, hkUint8 quantizedTime, float frameDuration, float u, hkUint8 mask, hkQuaternionf& out) const {
+    if (mask & 0xf0) {
         int n;
         int p;
         __declspec(align(16)) float U[6];
         hkQuaternionf P[4];
-        int span = readKnots(dataInOut, &n, &p, mask, u, U);
+        int span = readKnots(dataInOut, &n, &p, quantizedTime, frameDuration, U);
         int deg = p;
         readPackedQuaternions<3>(dataInOut, n, deg, span, P);
         switch (deg) {
         case 1:
-            evaluateSimple1(u2, 1, U, reinterpret_cast<const hkVector4f*>(P), out.m_vec);
+            evaluateSimple1(u, 1, U, reinterpret_cast<const hkVector4f*>(P), out.m_vec);
             break;
         case 2:
-            evaluateSimple2(u2, 2, U, reinterpret_cast<const hkVector4f*>(P), out.m_vec);
+            evaluateSimple2(u, 2, U, reinterpret_cast<const hkVector4f*>(P), out.m_vec);
             break;
         case 3:
-            evaluateSimple3(u2, 3, U, reinterpret_cast<const hkVector4f*>(P), out.m_vec);
+            evaluateSimple3(u, 3, U, reinterpret_cast<const hkVector4f*>(P), out.m_vec);
             break;
         }
-    } else if (flags & 0x0f) {
+    } else if (mask & 0x0f) {
         hkaSignedQuaternion::unpackSignedQuaternion24(dataInOut, &out);
         dataInOut += 3;
     } else {
@@ -1629,27 +1629,27 @@ public:
     void readNURBSQuaternion(const hkUint8* __restrict& dataInOut, hkUint8 mask, float u, float u2, hkUint8 flags, hkQuaternionf& out) const;
 };
 
-void hkaSplineCompressedAnimation::readNURBSQuaternion(const hkUint8* __restrict& dataInOut, hkUint8 mask, float u, float u2, hkUint8 flags, hkQuaternionf& out) const {
-    if (flags & 0xf0) {
+void hkaSplineCompressedAnimation::readNURBSQuaternion(const hkUint8* __restrict& dataInOut, hkUint8 quantizedTime, float frameDuration, float u, hkUint8 mask, hkQuaternionf& out) const {
+    if (mask & 0xf0) {
         int n;
         int p;
         __declspec(align(16)) float U[6];
         hkQuaternionf P[4];
-        int span = readKnots(dataInOut, &n, &p, mask, u, U);
+        int span = readKnots(dataInOut, &n, &p, quantizedTime, frameDuration, U);
         int deg = p;
         readPackedQuaternions<4>(dataInOut, n, deg, span, P);
         switch (deg) {
         case 1:
-            evaluateSimple1(u2, 1, U, reinterpret_cast<const hkVector4f*>(P), out.m_vec);
+            evaluateSimple1(u, 1, U, reinterpret_cast<const hkVector4f*>(P), out.m_vec);
             break;
         case 2:
-            evaluateSimple2(u2, 2, U, reinterpret_cast<const hkVector4f*>(P), out.m_vec);
+            evaluateSimple2(u, 2, U, reinterpret_cast<const hkVector4f*>(P), out.m_vec);
             break;
         case 3:
-            evaluateSimple3(u2, 3, U, reinterpret_cast<const hkVector4f*>(P), out.m_vec);
+            evaluateSimple3(u, 3, U, reinterpret_cast<const hkVector4f*>(P), out.m_vec);
             break;
         }
-    } else if (flags & 0x0f) {
+    } else if (mask & 0x0f) {
         dataInOut = reinterpret_cast<const hkUint8*>((reinterpret_cast<hkUlong>(dataInOut) + 1) & ~(hkUlong)1);
         hkaSignedQuaternion::unpackSignedQuaternion16(dataInOut, &out);
         dataInOut += 2;
@@ -1938,10 +1938,10 @@ void hkaSplineCompressedAnimation::sampleFloat(hkReal time, hkUint8 quantizedTim
     {
         hkVector4f I;
         I.setZero();
-        hkVector4f value;
-        value.setZero();
-        readNURBSCurve<N>(dataInOut, quantizedTime, m_frameDuration, time, mask, I, value);
-        out = value.getComponent0();
+        hkVector4f vout;
+        vout.setZero();
+        readNURBSCurve<N>(dataInOut, quantizedTime, m_frameDuration, time, mask, I, vout);
+        out = vout.getComponent0();
     }
 
     // float tracks are 4-byte aligned

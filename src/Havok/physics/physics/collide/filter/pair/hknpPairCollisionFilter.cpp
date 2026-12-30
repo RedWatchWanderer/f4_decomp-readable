@@ -659,7 +659,7 @@ struct PairFilterCallback
     virtual bool unknown038() = 0;
 };
 
-bool hknpPairCollisionFilter_isCollisionEnabled_hknpQueryFilterData(const hknpPairCollisionFilter* object, hknpCollisionQueryType::Enum type, const hknpQueryFilterData& filterData, const hknpBody& body)
+bool hknpPairCollisionFilter_isCollisionEnabled_hknpQueryFilterData(const hknpPairCollisionFilter* object, hknpCollisionQueryType::Enum queryType, const hknpQueryFilterData& queryFilterData, const hknpBody& body)
 {
     PairFilterCallback* callback = (PairFilterCallback*)object->m_childFilter_m_pntr;
     if (callback != NULL)
@@ -728,14 +728,14 @@ struct State
     uint32_t unk0C;
 };
 
-State* hkMap_ctor_hknpPairCollisionFilter(State* self, uint32_t length)
+State* hkMap_ctor_hknpPairCollisionFilter(State* self, uint32_t nelem)
 {
     self->unk0C = 0xffffffff;
     self->unk00 = 0;
     self->unk08 = 0;
 
-    if (length != 0)
-        hkMapBase_reserve_hknpPairCollisionFilter(self, &hkContainerHeapAllocator_s_alloc, length);
+    if (nelem != 0)
+        hkMapBase_reserve_hknpPairCollisionFilter(self, &hkContainerHeapAllocator_s_alloc, nelem);
 
     return self;
 }
@@ -953,12 +953,12 @@ struct Buffer {
 
 void hkMapBase_clear_hknpPairCollisionFilter(Buffer* buffer, hkMemoryAllocator* allocator);
 
-void hkMapBase_clearAndDeallocate_hknpPairCollisionFilter(Buffer* buffer, hkMemoryAllocator* allocator)
+void hkMapBase_clearAndDeallocate_hknpPairCollisionFilter(Buffer* buffer, hkMemoryAllocator* alloc)
 {
-    hkMapBase_clear_hknpPairCollisionFilter(buffer, allocator);
+    hkMapBase_clear_hknpPairCollisionFilter(buffer, alloc);
     if ((buffer->flags & 0x80000000u) == 0) {
         uint32_t count = buffer->count;
-        allocator->blockFree(buffer->data, (count + 1) * 12);
+        alloc->blockFree(buffer->data, (count + 1) * 12);
     }
     buffer->count = 0xffffffff;
     buffer->data = 0;
@@ -1064,9 +1064,9 @@ struct Object2
 
 int hkMapBase_findKey_hknpPairCollisionFilter(void*, void*, void*);
 
-void* hkMapBase_hasKey_hknpPairCollisionFilter(Object* apArg1, Object2* apArg2, void* apArg3)
+void* hkMapBase_hasKey_hknpPairCollisionFilter(Object* apArg1, Object2* apArg2, void* key)
 {
-    apArg2->m0 = (hkMapBase_findKey_hknpPairCollisionFilter(apArg1, apArg3, apArg3) <= apArg1->mc);
+    apArg2->m0 = (hkMapBase_findKey_hknpPairCollisionFilter(apArg1, key, key) <= apArg1->mc);
     return apArg2;
 }
 }   // namespace ns_hkMapBase_hasKey_hknpPairCollisionFilter
@@ -1357,9 +1357,9 @@ template void hkMapBase<hknpPairCollisionFilter::Key, hkUint32, hknpPairCollisio
 namespace ns_hkMapBase_reserve_hknpPairCollisionFilter {
 struct hkMapBase { hkResult resizeTable(hkMemoryAllocator&, int); };
 
-void hkMapBase_reserve_hknpPairCollisionFilter(hkMapBase* self, hkMemoryAllocator& alloc, int n)
+void hkMapBase_reserve_hknpPairCollisionFilter(hkMapBase* self, hkMemoryAllocator& alloc, int numElements)
 {
-    int need = n + n;
+    int need = numElements + numElements;
     int cap = 8;
     while (cap < need) cap += cap;
     self->resizeTable(alloc, cap);

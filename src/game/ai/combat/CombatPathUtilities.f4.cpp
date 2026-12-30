@@ -108,9 +108,9 @@ public:
 };
 
 // src: PC_PDB_2019 0x1411f85f0
-CombatPath* CombatPathUtilities::CreateAnimatedPath(Actor* apActor, const NiPoint3& arPoint, CombatFlagsT<__int64> aFlags)
+CombatPath* CombatPathUtilities::CreateAnimatedPath(Actor* apActor, const NiPoint3& arDestination, CombatFlagsT<__int64> aParameters)
 {
-    return new CombatAnimatedPath(apActor, arPoint, aFlags);
+    return new CombatAnimatedPath(apActor, arDestination, aParameters);
 }
 }   // namespace ns_CombatPathUtilities_CreateAnimatedPath
 
@@ -213,11 +213,11 @@ protected:
 // Builds a path that orbits a world location at a radius.
 CombatPath* CombatPathUtilities::CreateOrbitPath(Actor* apActor, const BGSWorldLocation& arDestinationWorldLoc, float afOrbitRadius, CombatFlagsT<__int64> aParameters)
 {
-    CombatPathDestinationLocation kDestination(arDestinationWorldLoc);
-    CombatPathRequestOrbit kRequest(afOrbitRadius);
+    CombatPathDestinationLocation location(arDestinationWorldLoc);
+    CombatPathRequestOrbit orbitRequest(afOrbitRadius);
     CombatFlagsT<__int64> kParameters(aParameters);
     kParameters.Set(0x400);
-    return CreateCombatPath(apActor, kRequest, kDestination, kParameters);
+    return CreateCombatPath(apActor, orbitRequest, location, kParameters);
 }
 }   // namespace ns_CombatPathUtilities_CreateOrbitPath
 
@@ -1955,9 +1955,9 @@ public:
     virtual ~CombatPathBuilderT();
 };
 // src: reasoned name (creates a CombatPathBuilderT for an actor)
-CombatPathBuilderT<CombatPathBuilderStandard, CombatPathingGoalPolicyFollow, CombatPathingSearchPolicyStandard>* CombatPathBuilderUtilities_CreateBuilder_CombatPathingGoalPolicyFollow(Actor* actor, void* data)
+CombatPathBuilderT<CombatPathBuilderStandard, CombatPathingGoalPolicyFollow, CombatPathingSearchPolicyStandard>* CombatPathBuilderUtilities_CreateBuilder_CombatPathingGoalPolicyFollow(Actor* apRequest, void* arspSolution)
 {
-    return new CombatPathBuilderT<CombatPathBuilderStandard, CombatPathingGoalPolicyFollow, CombatPathingSearchPolicyStandard>(NiPointer<Actor>(actor), data);
+    return new CombatPathBuilderT<CombatPathBuilderStandard, CombatPathingGoalPolicyFollow, CombatPathingSearchPolicyStandard>(NiPointer<Actor>(apRequest), arspSolution);
 }
 }   // namespace ns_CombatPathBuilderUtilities_CreateBuilder_CombatPathingGoalPolicyFollow
 
@@ -3241,8 +3241,8 @@ public:
     NiPointer<NiRefObject> request;
 };
 
-CombatPathingRequestAdapter::CombatPathingRequestAdapter(NiRefObject* request) {
-    this->request = request;
+CombatPathingRequestAdapter::CombatPathingRequestAdapter(NiRefObject* apRequest) {
+    this->request = apRequest;
     BSPathingRequest_CopyTo(this->request.object, this);
 }
 }   // namespace ns_CombatPathingRequestAdapter_ctor_BSPathingRequest
@@ -3539,14 +3539,14 @@ bool CombatPathManager_SetPath(Handler* handler, void* argument, const SharedRef
 
 // Builds a new request and passes it, with the source's target, to the queue and then to the handler; true when
 // both accept it.
-bool CombatPathRequest_Build_CombatPathingGoalPolicyFollow(Source* source, void* argument)
+bool CombatPathRequest_Build_CombatPathingGoalPolicyFollow(Source* source, void* apPath)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
     RequestRef request(memory ? BSPathingSolution_ctor(memory) : 0);
     bool queued = BSPathing_BuildPath(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, source->target, request);
-    return queued ? CombatPathManager_SetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, argument, source->target, request) : false;
+    return queued ? CombatPathManager_SetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, apPath, source->target, request) : false;
 }
 }   // namespace ns_CombatPathRequest_Build_CombatPathingGoalPolicyFollow
 
@@ -3610,14 +3610,14 @@ bool CombatPathManager_SetPath(void* map, void* k, const RefPtr& a, NodePtr* n);
 
 // Allocates a tracking node and registers it in both global tables.
 // src: reasoned name
-bool RegisterTrackingNode(Ref** self, void* arg2) {
+bool RegisterTrackingNode(Ref** self, void* apPath) {
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     void* mem = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0xb0, 0, false);
     NodePtr node(mem ? (Node*)BSPathingSolution_ctor(mem) : 0);
     bool ok = BSPathing_BuildPath(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, *self, &node);
-    return ok ? CombatPathManager_SetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, arg2, *self, &node) : false;
+    return ok ? CombatPathManager_SetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, apPath, *self, &node) : false;
 }
 }   // namespace ns_CombatPathRequest_CombatPathingRequestMultiGoal_Build
 
@@ -3681,14 +3681,14 @@ bool CombatPathManager_SetPath(void* map, void* k, const RefPtr& a, NodePtr* n);
 
 // Allocates a tracking node and registers it in both global tables.
 // src: reasoned name
-bool RegisterTrackingNode(Ref** self, void* arg2) {
+bool RegisterTrackingNode(Ref** self, void* apPath) {
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     void* mem = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0xb0, 0, false);
     NodePtr node(mem ? (Node*)BSPathingSolution_ctor(mem) : 0);
     bool ok = BSPathing_BuildPath(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, *self, &node);
-    return ok ? CombatPathManager_SetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, arg2, *self, &node) : false;
+    return ok ? CombatPathManager_SetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, apPath, *self, &node) : false;
 }
 }   // namespace ns_CombatPathRequest_CombatPathingRequestStandard_Build
 
@@ -3762,7 +3762,7 @@ bool CombatPathManager_SetPath(void* map, void* k, const RefPtr& a, NodePtr* n);
 
 // Attaches owner sub-reference and registers tracking node in both global tables.
 // src: reasoned name
-bool RegisterOwnerTrackingNode(OwnerPtr* owner, void* arg2) {
+bool RegisterOwnerTrackingNode(OwnerPtr* owner, void* apPath) {
     Ref* r = owner->ptr->sub;
     RefPtr sub(r);
     BSPathingRequest_CopyTo(owner->ptr, r);
@@ -3772,7 +3772,7 @@ bool RegisterOwnerTrackingNode(OwnerPtr* owner, void* arg2) {
     void* mem = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0xb0, 0, false);
     NodePtr node(mem ? (Node*)BSPathingSolution_ctor(mem) : 0);
     bool ok = BSPathing_BuildPath(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, r, &node);
-    return ok ? CombatPathManager_SetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, arg2, r, &node) : false;
+    return ok ? CombatPathManager_SetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, apPath, r, &node) : false;
 }
 }   // namespace ns_CombatPathRequestAdapter_PathingRequestFly_Build
 
@@ -3922,14 +3922,14 @@ public:
     bool CombatPathRequestAdapter_PathingRequestFlyAction_Build(Unknown_Arg* arg);
 };
 
-bool Unknown::CombatPathRequestAdapter_PathingRequestFlyAction_Build(Unknown_Arg* arg)
+bool Unknown::CombatPathRequestAdapter_PathingRequestFlyAction_Build(Unknown_Arg* apPath)
 {
     Unknown_Ref object(unk00->unk168);
     BSPathingRequest_CopyTo(unk00, object.object);
     void* memory = GetMemoryManager().Allocate(0xb0, 0, false);
-    Unknown_DataRef data(memory ? BSPathingSolution_ctor(memory) : nullptr);
-    bool added = BSPathing_BuildPath(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, Unknown_Ref(object), &data);
-    return added ? CombatPathManager_SetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, arg, object.object, &data) : false;
+    Unknown_DataRef sppath(memory ? BSPathingSolution_ctor(memory) : nullptr);
+    bool added = BSPathing_BuildPath(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, Unknown_Ref(object), &sppath);
+    return added ? CombatPathManager_SetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, apPath, object.object, &sppath) : false;
 }
 }   // namespace ns_CombatPathRequestAdapter_PathingRequestFlyAction_Build
 
@@ -4003,7 +4003,7 @@ bool CombatPathManager_SetPath(void* map, void* k, const RefPtr& a, NodePtr* n);
 
 // Attaches owner sub-reference and registers tracking node in both global tables.
 // src: reasoned name
-bool RegisterOwnerTrackingNode(OwnerPtr* owner, void* arg2) {
+bool RegisterOwnerTrackingNode(OwnerPtr* owner, void* apPath) {
     Ref* r = owner->ptr->sub;
     RefPtr sub(r);
     BSPathingRequest_CopyTo(owner->ptr, r);
@@ -4013,7 +4013,7 @@ bool RegisterOwnerTrackingNode(OwnerPtr* owner, void* arg2) {
     void* mem = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0xb0, 0, false);
     NodePtr node(mem ? (Node*)BSPathingSolution_ctor(mem) : 0);
     bool ok = BSPathing_BuildPath(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, r, &node);
-    return ok ? CombatPathManager_SetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, arg2, r, &node) : false;
+    return ok ? CombatPathManager_SetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, apPath, r, &node) : false;
 }
 }   // namespace ns_CombatPathRequestAdapter_PathingRequestFlyHover_Build
 
@@ -4087,7 +4087,7 @@ bool CombatPathManager_SetPath(void* map, void* k, const RefPtr& a, NodePtr* n);
 
 // Attaches owner sub-reference and registers tracking node in both global tables.
 // src: reasoned name
-bool RegisterOwnerTrackingNode(OwnerPtr* owner, void* arg2) {
+bool RegisterOwnerTrackingNode(OwnerPtr* owner, void* apPath) {
     Ref* r = owner->ptr->sub;
     RefPtr sub(r);
     BSPathingRequest_CopyTo(owner->ptr, r);
@@ -4097,7 +4097,7 @@ bool RegisterOwnerTrackingNode(OwnerPtr* owner, void* arg2) {
     void* mem = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0xb0, 0, false);
     NodePtr node(mem ? (Node*)BSPathingSolution_ctor(mem) : 0);
     bool ok = BSPathing_BuildPath(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, r, &node);
-    return ok ? CombatPathManager_SetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, arg2, r, &node) : false;
+    return ok ? CombatPathManager_SetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, apPath, r, &node) : false;
 }
 }   // namespace ns_CombatPathRequestAdapter_PathingRequestFlyLand_Build
 
@@ -4171,7 +4171,7 @@ bool CombatPathManager_SetPath(void* map, void* k, const RefPtr& a, NodePtr* n);
 
 // Attaches owner sub-reference and registers tracking node in both global tables.
 // src: reasoned name
-bool RegisterOwnerTrackingNode(OwnerPtr* owner, void* arg2) {
+bool RegisterOwnerTrackingNode(OwnerPtr* owner, void* apPath) {
     Ref* r = owner->ptr->sub;
     RefPtr sub(r);
     BSPathingRequest_CopyTo(owner->ptr, r);
@@ -4181,7 +4181,7 @@ bool RegisterOwnerTrackingNode(OwnerPtr* owner, void* arg2) {
     void* mem = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0xb0, 0, false);
     NodePtr node(mem ? (Node*)BSPathingSolution_ctor(mem) : 0);
     bool ok = BSPathing_BuildPath(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, r, &node);
-    return ok ? CombatPathManager_SetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, arg2, r, &node) : false;
+    return ok ? CombatPathManager_SetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, apPath, r, &node) : false;
 }
 }   // namespace ns_CombatPathRequestAdapter_PathingRequestFlyOrbit_Build
 
@@ -4258,16 +4258,16 @@ struct Owner {
 int CombatPathingRequestGeneric_GetClassType_CombatPathingGoalPolicyFollow();
 bool CombatPathingRequestBuilder_BuildPath(void* member, const CountedPointer& pointer, SharedPointer& shared);
 
-bool AutoRegisterPathBuilderFactory_BuildPath_CombatPathingGoalPolicyFollow(Owner* owner, const CountedPointer& holder, SharedPointer& shared)
+bool AutoRegisterPathBuilderFactory_BuildPath_CombatPathingGoalPolicyFollow(Owner* owner, const CountedPointer& aspRequest, SharedPointer& aspRetSolution)
 {
     bool result;
-    if (holder.object && holder.object->GetType() == CombatPathingRequestGeneric_GetClassType_CombatPathingGoalPolicyFollow()) {
-        CountedPointer local(holder);
-        result = CombatPathingRequestBuilder_BuildPath(owner->member, CountedPointer(local), shared);
+    if (aspRequest.object && aspRequest.object->GetType() == CombatPathingRequestGeneric_GetClassType_CombatPathingGoalPolicyFollow()) {
+        CountedPointer local(aspRequest);
+        result = CombatPathingRequestBuilder_BuildPath(owner->member, CountedPointer(local), aspRetSolution);
     } else {
         result = false;
     }
-    shared.Release();
+    aspRetSolution.Release();
     return result;
 }
 }   // namespace ns_AutoRegisterPathBuilderFactory_BuildPath_CombatPathingGoalPolicyFollow
@@ -4345,16 +4345,16 @@ struct Owner {
 int CombatPathingRequestGeneric_GetClassType_CombatPathingGoalPolicyRetreat();
 bool CombatPathingRequestBuilder_BuildPath(void* member, const CountedPointer& pointer, SharedPointer& shared);
 
-bool AutoRegisterPathBuilderFactory_BuildPath_CombatPathingGoalPolicyRetreat(Owner* owner, const CountedPointer& holder, SharedPointer& shared)
+bool AutoRegisterPathBuilderFactory_BuildPath_CombatPathingGoalPolicyRetreat(Owner* owner, const CountedPointer& aspRequest, SharedPointer& aspRetSolution)
 {
     bool result;
-    if (holder.object && holder.object->GetType() == CombatPathingRequestGeneric_GetClassType_CombatPathingGoalPolicyRetreat()) {
-        CountedPointer local(holder);
-        result = CombatPathingRequestBuilder_BuildPath(owner->member, CountedPointer(local), shared);
+    if (aspRequest.object && aspRequest.object->GetType() == CombatPathingRequestGeneric_GetClassType_CombatPathingGoalPolicyRetreat()) {
+        CountedPointer local(aspRequest);
+        result = CombatPathingRequestBuilder_BuildPath(owner->member, CountedPointer(local), aspRetSolution);
     } else {
         result = false;
     }
-    shared.Release();
+    aspRetSolution.Release();
     return result;
 }
 }   // namespace ns_AutoRegisterPathBuilderFactory_BuildPath_CombatPathingGoalPolicyRetreat
@@ -4528,9 +4528,9 @@ struct SourceScope
 // Fetches a reference-counted object from a temporary source and stores it in a smart pointer.
 void CombatPathRequest_LoadGame_CombatPathingGoalPolicyFollow(RefPtr* destination)
 {
-    SourceScope scope;
+    SourceScope stream;
     RefPtr fetched;
-    scope.source.vtable->fetch(&scope.source, &fetched);
+    stream.source.vtable->fetch(&stream.source, &fetched);
     *destination = fetched;
 }
 
@@ -4611,9 +4611,9 @@ struct SourceScope
 // Fetches a reference-counted object from a temporary source and stores it in a smart pointer.
 void CombatPathRequest_CombatPathingRequestStandard_LoadGame(RefPtr* destination)
 {
-    SourceScope scope;
+    SourceScope stream;
     RefPtr fetched;
-    scope.source.vtable->fetch(&scope.source, &fetched);
+    stream.source.vtable->fetch(&stream.source, &fetched);
     *destination = fetched;
 }
 
@@ -4709,19 +4709,19 @@ struct CombatPathT {
 
 // Saves path state, smart-pointer reference, and optional target data to the save stream.
 // src: RTTI
-void CombatPathT::SaveGame(void* stream)
+void CombatPathT::SaveGame(void* apSaveGameBuffer)
 {
-    CombatSharedPathT_CombatCoveredPath_SaveGame(this, stream);
+    CombatSharedPathT_CombatCoveredPath_SaveGame(this, apSaveGameBuffer);
     {
-        SaveStream s1(stream);
+        SaveStream s1(apSaveGameBuffer);
         s1.WritePtr1(ptrObj);
     }
-    CombatPathDestinationActor_SaveGame(&subObj, stream);
+    CombatPathDestinationActor_SaveGame(&subObj, apSaveGameBuffer);
     if (state == 8) {
-        SaveStream s2(stream);
-        SmartPtr2 ptr2;
-        CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &ptr2);
-        s2.WritePtr2(&ptr2);
+        SaveStream stream(apSaveGameBuffer);
+        SmartPtr2 sppath;
+        CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &sppath);
+        stream.WritePtr2(&sppath);
     }
 }
 }   // namespace ns_CombatPathT_SaveGame_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationActor
@@ -4815,19 +4815,19 @@ struct CombatPathT {
 
 // Saves path state, smart-pointer reference, and optional target data to the save stream.
 // src: RTTI
-void CombatPathT::SaveGame(void* stream)
+void CombatPathT::SaveGame(void* apSaveGameBuffer)
 {
-    CombatSharedPathT_CombatCoveredPath_SaveGame(this, stream);
+    CombatSharedPathT_CombatCoveredPath_SaveGame(this, apSaveGameBuffer);
     {
-        SaveStream s1(stream);
+        SaveStream s1(apSaveGameBuffer);
         s1.WritePtr1(ptrObj);
     }
-    CombatPathDestinationLocation_SaveGame(&subObj, stream);
+    CombatPathDestinationLocation_SaveGame(&subObj, apSaveGameBuffer);
     if (state == 8) {
-        SaveStream s2(stream);
-        SmartPtr2 ptr2;
-        CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &ptr2);
-        s2.WritePtr2(&ptr2);
+        SaveStream stream(apSaveGameBuffer);
+        SmartPtr2 sppath;
+        CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &sppath);
+        stream.WritePtr2(&sppath);
     }
 }
 }   // namespace ns_CombatPathT_SaveGame_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationLocation
@@ -4922,19 +4922,19 @@ struct CombatPathT {
 
 // Saves path state, smart-pointer reference, and optional target data to the save stream.
 // src: RTTI
-void CombatPathT::SaveGame(void* stream)
+void CombatPathT::SaveGame(void* apSaveGameBuffer)
 {
-    CombatSharedPathT_CombatCoveredPath_SaveGame(this, stream);
+    CombatSharedPathT_CombatCoveredPath_SaveGame(this, apSaveGameBuffer);
     {
-        SaveStream s1(stream);
+        SaveStream s1(apSaveGameBuffer);
         s1.WritePtr1(ptrObj);
     }
-    CombatPathDestinationRef_SaveGame(&subObj, stream);
+    CombatPathDestinationRef_SaveGame(&subObj, apSaveGameBuffer);
     if (state == 8) {
-        SaveStream s2(stream);
-        SmartPtr2 ptr2;
-        CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &ptr2);
-        s2.WritePtr2(&ptr2);
+        SaveStream stream(apSaveGameBuffer);
+        SmartPtr2 sppath;
+        CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &sppath);
+        stream.WritePtr2(&sppath);
     }
 }
 }   // namespace ns_CombatPathT_SaveGame_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationRef
@@ -5028,19 +5028,19 @@ struct CombatPathT {
 
 // Saves path state, smart-pointer reference, and optional target data to the save stream.
 // src: RTTI
-void CombatPathT::SaveGame(void* stream)
+void CombatPathT::SaveGame(void* apSaveGameBuffer)
 {
-    CombatSharedPathT_CombatCoveredPath_SaveGame(this, stream);
+    CombatSharedPathT_CombatCoveredPath_SaveGame(this, apSaveGameBuffer);
     {
-        SaveStream s1(stream);
+        SaveStream s1(apSaveGameBuffer);
         s1.WritePtr1(ptrObj);
     }
-    CombatPathDestinationLocations_SaveGame(&subObj, stream);
+    CombatPathDestinationLocations_SaveGame(&subObj, apSaveGameBuffer);
     if (state == 8) {
-        SaveStream s2(stream);
-        SmartPtr2 ptr2;
-        CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &ptr2);
-        s2.WritePtr2(&ptr2);
+        SaveStream stream(apSaveGameBuffer);
+        SmartPtr2 sppath;
+        CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &sppath);
+        stream.WritePtr2(&sppath);
     }
 }
 }   // namespace ns_CombatPathT_SaveGame_CombatSharedPathT_CombatCoveredPath_CombatPathRequestMultiGoal_CombatPathDestinationLocations
@@ -5135,19 +5135,19 @@ struct CombatPathT {
 
 // Saves path state, smart-pointer reference, and optional target data to the save stream.
 // src: RTTI
-void CombatPathT::SaveGame(void* stream)
+void CombatPathT::SaveGame(void* apSaveGameBuffer)
 {
-    CombatSharedPathT_CombatCoveredPath_SaveGame(this, stream);
+    CombatSharedPathT_CombatCoveredPath_SaveGame(this, apSaveGameBuffer);
     {
-        SaveStream s1(stream);
+        SaveStream s1(apSaveGameBuffer);
         s1.WritePtr1(ptrObj);
     }
-    CombatPathDestinationRefs_SaveGame(&subObj, stream);
+    CombatPathDestinationRefs_SaveGame(&subObj, apSaveGameBuffer);
     if (state == 8) {
-        SaveStream s2(stream);
-        SmartPtr2 ptr2;
-        CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &ptr2);
-        s2.WritePtr2(&ptr2);
+        SaveStream stream(apSaveGameBuffer);
+        SmartPtr2 sppath;
+        CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &sppath);
+        stream.WritePtr2(&sppath);
     }
 }
 }   // namespace ns_CombatPathT_SaveGame_CombatSharedPathT_CombatCoveredPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs
@@ -5241,19 +5241,19 @@ struct CombatPathT {
 
 // Saves path state, smart-pointer reference, and optional target data to the save stream.
 // src: RTTI
-void CombatPathT::SaveGame(void* stream)
+void CombatPathT::SaveGame(void* apSaveGameBuffer)
 {
-    CombatSharedPathT_CombatCoveredPath_SaveGame(this, stream);
+    CombatSharedPathT_CombatCoveredPath_SaveGame(this, apSaveGameBuffer);
     {
-        SaveStream s1(stream);
+        SaveStream s1(apSaveGameBuffer);
         s1.WritePtr1(ptrObj);
     }
-    CombatPathDestinationLocation_SaveGame(&subObj, stream);
+    CombatPathDestinationLocation_SaveGame(&subObj, apSaveGameBuffer);
     if (state == 8) {
-        SaveStream s2(stream);
-        SmartPtr2 ptr2;
-        CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &ptr2);
-        s2.WritePtr2(&ptr2);
+        SaveStream stream(apSaveGameBuffer);
+        SmartPtr2 sppath;
+        CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &sppath);
+        stream.WritePtr2(&sppath);
     }
 }
 }   // namespace ns_CombatPathT_SaveGame_CombatSharedPathT_CombatCoveredPath_CombatPathRequestRotatePath
@@ -5348,19 +5348,19 @@ struct CombatPathT {
 
 // Saves path state, smart-pointer reference, and optional target data to the save stream.
 // src: RTTI
-void CombatPathT::SaveGame(void* stream)
+void CombatPathT::SaveGame(void* apSaveGameBuffer)
 {
-    CombatSharedPathT_CombatCoveredPath_SaveGame(this, stream);
+    CombatSharedPathT_CombatCoveredPath_SaveGame(this, apSaveGameBuffer);
     {
-        SaveStream s1(stream);
+        SaveStream s1(apSaveGameBuffer);
         s1.WritePtr1(ptrObj);
     }
-    CombatPathDestinationActor_SaveGame(&subObj, stream);
+    CombatPathDestinationActor_SaveGame(&subObj, apSaveGameBuffer);
     if (state == 8) {
-        SaveStream s2(stream);
-        SmartPtr2 ptr2;
-        CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &ptr2);
-        s2.WritePtr2(&ptr2);
+        SaveStream stream(apSaveGameBuffer);
+        SmartPtr2 sppath;
+        CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &sppath);
+        stream.WritePtr2(&sppath);
     }
 }
 }   // namespace ns_CombatPathT_SaveGame_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationActor
@@ -5454,19 +5454,19 @@ struct CombatPathT {
 
 // Saves path state, smart-pointer reference, and optional target data to the save stream.
 // src: RTTI
-void CombatPathT::SaveGame(void* stream)
+void CombatPathT::SaveGame(void* apSaveGameBuffer)
 {
-    CombatSharedPathT_CombatCoveredPath_SaveGame(this, stream);
+    CombatSharedPathT_CombatCoveredPath_SaveGame(this, apSaveGameBuffer);
     {
-        SaveStream s1(stream);
+        SaveStream s1(apSaveGameBuffer);
         s1.WritePtr1(ptrObj);
     }
-    CombatPathDestinationLocation_SaveGame(&subObj, stream);
+    CombatPathDestinationLocation_SaveGame(&subObj, apSaveGameBuffer);
     if (state == 8) {
-        SaveStream s2(stream);
-        SmartPtr2 ptr2;
-        CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &ptr2);
-        s2.WritePtr2(&ptr2);
+        SaveStream stream(apSaveGameBuffer);
+        SmartPtr2 sppath;
+        CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &sppath);
+        stream.WritePtr2(&sppath);
     }
 }
 }   // namespace ns_CombatPathT_SaveGame_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationLocation
@@ -5561,19 +5561,19 @@ struct CombatPathT {
 
 // Saves path state, smart-pointer reference, and optional target data to the save stream.
 // src: RTTI
-void CombatPathT::SaveGame(void* stream)
+void CombatPathT::SaveGame(void* apSaveGameBuffer)
 {
-    CombatSharedPathT_CombatCoveredPath_SaveGame(this, stream);
+    CombatSharedPathT_CombatCoveredPath_SaveGame(this, apSaveGameBuffer);
     {
-        SaveStream s1(stream);
+        SaveStream s1(apSaveGameBuffer);
         s1.WritePtr1(ptrObj);
     }
-    CombatPathDestinationRef_SaveGame(&subObj, stream);
+    CombatPathDestinationRef_SaveGame(&subObj, apSaveGameBuffer);
     if (state == 8) {
-        SaveStream s2(stream);
-        SmartPtr2 ptr2;
-        CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &ptr2);
-        s2.WritePtr2(&ptr2);
+        SaveStream stream(apSaveGameBuffer);
+        SmartPtr2 sppath;
+        CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &sppath);
+        stream.WritePtr2(&sppath);
     }
 }
 }   // namespace ns_CombatPathT_SaveGame_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationRef
@@ -5667,19 +5667,19 @@ struct CombatPathT {
 
 // Saves path state, smart-pointer reference, and optional target data to the save stream.
 // src: RTTI
-void CombatPathT::SaveGame(void* stream)
+void CombatPathT::SaveGame(void* apSaveGameBuffer)
 {
-    CombatSharedPathT_CombatCoveredPath_SaveGame(this, stream);
+    CombatSharedPathT_CombatCoveredPath_SaveGame(this, apSaveGameBuffer);
     {
-        SaveStream s1(stream);
+        SaveStream s1(apSaveGameBuffer);
         s1.WritePtr1(ptrObj);
     }
-    CombatPathDestinationLocation_SaveGame(&subObj, stream);
+    CombatPathDestinationLocation_SaveGame(&subObj, apSaveGameBuffer);
     if (state == 8) {
-        SaveStream s2(stream);
-        SmartPtr2 ptr2;
-        CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &ptr2);
-        s2.WritePtr2(&ptr2);
+        SaveStream stream(apSaveGameBuffer);
+        SmartPtr2 sppath;
+        CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &sppath);
+        stream.WritePtr2(&sppath);
     }
 }
 }   // namespace ns_CombatPathT_SaveGame_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStraightPath
@@ -5774,19 +5774,19 @@ struct CombatPathT {
 
 // Saves path state, smart-pointer reference, and optional target data to the save stream.
 // src: RTTI
-void CombatPathT::SaveGame(void* stream)
+void CombatPathT::SaveGame(void* apSaveGameBuffer)
 {
-    CombatSharedPathT_CombatPath_SaveGame(this, stream);
+    CombatSharedPathT_CombatPath_SaveGame(this, apSaveGameBuffer);
     {
-        SaveStream s1(stream);
+        SaveStream s1(apSaveGameBuffer);
         s1.WritePtr1(ptrObj);
     }
-    CombatPathDestinationActor_SaveGame(&subObj, stream);
+    CombatPathDestinationActor_SaveGame(&subObj, apSaveGameBuffer);
     if (state == 8) {
-        SaveStream s2(stream);
-        SmartPtr2 ptr2;
-        CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &ptr2);
-        s2.WritePtr2(&ptr2);
+        SaveStream stream(apSaveGameBuffer);
+        SmartPtr2 sppath;
+        CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &sppath);
+        stream.WritePtr2(&sppath);
     }
 }
 }   // namespace ns_CombatPathT_SaveGame_CombatSharedPathT_CombatPath_CombatPathRequestFlight_CombatPathDestinationActor
@@ -5880,19 +5880,19 @@ struct CombatPathT {
 
 // Saves path state, smart-pointer reference, and optional target data to the save stream.
 // src: RTTI
-void CombatPathT::SaveGame(void* stream)
+void CombatPathT::SaveGame(void* apSaveGameBuffer)
 {
-    CombatSharedPathT_CombatPath_SaveGame(this, stream);
+    CombatSharedPathT_CombatPath_SaveGame(this, apSaveGameBuffer);
     {
-        SaveStream s1(stream);
+        SaveStream s1(apSaveGameBuffer);
         s1.WritePtr1(ptrObj);
     }
-    CombatPathDestinationLocation_SaveGame(&subObj, stream);
+    CombatPathDestinationLocation_SaveGame(&subObj, apSaveGameBuffer);
     if (state == 8) {
-        SaveStream s2(stream);
-        SmartPtr2 ptr2;
-        CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &ptr2);
-        s2.WritePtr2(&ptr2);
+        SaveStream stream(apSaveGameBuffer);
+        SmartPtr2 sppath;
+        CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &sppath);
+        stream.WritePtr2(&sppath);
     }
 }
 }   // namespace ns_CombatPathT_SaveGame_CombatSharedPathT_CombatPath_CombatPathRequestFlight
@@ -5987,19 +5987,19 @@ struct CombatPathT {
 
 // Saves path state, smart-pointer reference, and optional target data to the save stream.
 // src: RTTI
-void CombatPathT::SaveGame(void* stream)
+void CombatPathT::SaveGame(void* apSaveGameBuffer)
 {
-    CombatSharedPathT_CombatPath_SaveGame(this, stream);
+    CombatSharedPathT_CombatPath_SaveGame(this, apSaveGameBuffer);
     {
-        SaveStream s1(stream);
+        SaveStream s1(apSaveGameBuffer);
         s1.WritePtr1(ptrObj);
     }
-    CombatPathDestinationRef_SaveGame(&subObj, stream);
+    CombatPathDestinationRef_SaveGame(&subObj, apSaveGameBuffer);
     if (state == 8) {
-        SaveStream s2(stream);
-        SmartPtr2 ptr2;
-        CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &ptr2);
-        s2.WritePtr2(&ptr2);
+        SaveStream stream(apSaveGameBuffer);
+        SmartPtr2 sppath;
+        CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &sppath);
+        stream.WritePtr2(&sppath);
     }
 }
 }   // namespace ns_CombatPathT_SaveGame_CombatSharedPathT_CombatPath_CombatPathRequestFlight_CombatPathDestinationRef
@@ -6093,19 +6093,19 @@ struct CombatPathT {
 
 // Saves path state, smart-pointer reference, and optional target data to the save stream.
 // src: RTTI
-void CombatPathT::SaveGame(void* stream)
+void CombatPathT::SaveGame(void* apSaveGameBuffer)
 {
-    CombatSharedPathT_CombatPath_SaveGame(this, stream);
+    CombatSharedPathT_CombatPath_SaveGame(this, apSaveGameBuffer);
     {
-        SaveStream s1(stream);
+        SaveStream s1(apSaveGameBuffer);
         s1.WritePtr1(ptrObj);
     }
-    CombatPathDestinationLocations_SaveGame(&subObj, stream);
+    CombatPathDestinationLocations_SaveGame(&subObj, apSaveGameBuffer);
     if (state == 8) {
-        SaveStream s2(stream);
-        SmartPtr2 ptr2;
-        CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &ptr2);
-        s2.WritePtr2(&ptr2);
+        SaveStream stream(apSaveGameBuffer);
+        SmartPtr2 sppath;
+        CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &sppath);
+        stream.WritePtr2(&sppath);
     }
 }
 }   // namespace ns_CombatPathT_SaveGame_CombatSharedPathT_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationLocations
@@ -6200,19 +6200,19 @@ struct CombatPathT {
 
 // Saves path state, smart-pointer reference, and optional target data to the save stream.
 // src: RTTI
-void CombatPathT::SaveGame(void* stream)
+void CombatPathT::SaveGame(void* apSaveGameBuffer)
 {
-    CombatSharedPathT_CombatPath_SaveGame(this, stream);
+    CombatSharedPathT_CombatPath_SaveGame(this, apSaveGameBuffer);
     {
-        SaveStream s1(stream);
+        SaveStream s1(apSaveGameBuffer);
         s1.WritePtr1(ptrObj);
     }
-    CombatPathDestinationRefs_SaveGame(&subObj, stream);
+    CombatPathDestinationRefs_SaveGame(&subObj, apSaveGameBuffer);
     if (state == 8) {
-        SaveStream s2(stream);
-        SmartPtr2 ptr2;
-        CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &ptr2);
-        s2.WritePtr2(&ptr2);
+        SaveStream stream(apSaveGameBuffer);
+        SmartPtr2 sppath;
+        CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &sppath);
+        stream.WritePtr2(&sppath);
     }
 }
 }   // namespace ns_CombatPathT_SaveGame_CombatSharedPathT_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs
@@ -6306,19 +6306,19 @@ struct CombatPathT {
 
 // Saves path state, smart-pointer reference, and optional target data to the save stream.
 // src: RTTI
-void CombatPathT::SaveGame(void* stream)
+void CombatPathT::SaveGame(void* apSaveGameBuffer)
 {
-    CombatSharedPathT_CombatPath_SaveGame(this, stream);
+    CombatSharedPathT_CombatPath_SaveGame(this, apSaveGameBuffer);
     {
-        SaveStream s1(stream);
+        SaveStream s1(apSaveGameBuffer);
         s1.WritePtr1(ptrObj);
     }
-    CombatPathDestinationLocation_SaveGame(&subObj, stream);
+    CombatPathDestinationLocation_SaveGame(&subObj, apSaveGameBuffer);
     if (state == 8) {
-        SaveStream s2(stream);
-        SmartPtr2 ptr2;
-        CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &ptr2);
-        s2.WritePtr2(&ptr2);
+        SaveStream stream(apSaveGameBuffer);
+        SmartPtr2 sppath;
+        CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &sppath);
+        stream.WritePtr2(&sppath);
     }
 }
 }   // namespace ns_CombatPathT_SaveGame_CombatSharedPathT_CombatPath_CombatPathRequestRotatePath
@@ -6413,19 +6413,19 @@ struct CombatPathT {
 
 // Saves path state, smart-pointer reference, and optional target data to the save stream.
 // src: RTTI
-void CombatPathT::SaveGame(void* stream)
+void CombatPathT::SaveGame(void* apSaveGameBuffer)
 {
-    CombatSharedPathT_CombatPath_SaveGame(this, stream);
+    CombatSharedPathT_CombatPath_SaveGame(this, apSaveGameBuffer);
     {
-        SaveStream s1(stream);
+        SaveStream s1(apSaveGameBuffer);
         s1.WritePtr1(ptrObj);
     }
-    CombatPathDestinationActor_SaveGame(&subObj, stream);
+    CombatPathDestinationActor_SaveGame(&subObj, apSaveGameBuffer);
     if (state == 8) {
-        SaveStream s2(stream);
-        SmartPtr2 ptr2;
-        CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &ptr2);
-        s2.WritePtr2(&ptr2);
+        SaveStream stream(apSaveGameBuffer);
+        SmartPtr2 sppath;
+        CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &sppath);
+        stream.WritePtr2(&sppath);
     }
 }
 }   // namespace ns_CombatPathT_SaveGame_CombatSharedPathT_CombatPath_CombatPathRequestStandard_CombatPathDestinationActor
@@ -6519,19 +6519,19 @@ struct CombatPathT {
 
 // Saves path state, smart-pointer reference, and optional target data to the save stream.
 // src: RTTI
-void CombatPathT::SaveGame(void* stream)
+void CombatPathT::SaveGame(void* apSaveGameBuffer)
 {
-    CombatSharedPathT_CombatPath_SaveGame(this, stream);
+    CombatSharedPathT_CombatPath_SaveGame(this, apSaveGameBuffer);
     {
-        SaveStream s1(stream);
+        SaveStream s1(apSaveGameBuffer);
         s1.WritePtr1(ptrObj);
     }
-    CombatPathDestinationLocation_SaveGame(&subObj, stream);
+    CombatPathDestinationLocation_SaveGame(&subObj, apSaveGameBuffer);
     if (state == 8) {
-        SaveStream s2(stream);
-        SmartPtr2 ptr2;
-        CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &ptr2);
-        s2.WritePtr2(&ptr2);
+        SaveStream stream(apSaveGameBuffer);
+        SmartPtr2 sppath;
+        CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &sppath);
+        stream.WritePtr2(&sppath);
     }
 }
 }   // namespace ns_CombatPathT_SaveGame_CombatSharedPathT_CombatPath_CombatPathRequestStandard_CombatPathDestinationLocation
@@ -6626,19 +6626,19 @@ struct CombatPathT {
 
 // Saves path state, smart-pointer reference, and optional target data to the save stream.
 // src: RTTI
-void CombatPathT::SaveGame(void* stream)
+void CombatPathT::SaveGame(void* apSaveGameBuffer)
 {
-    CombatSharedPathT_CombatPath_SaveGame(this, stream);
+    CombatSharedPathT_CombatPath_SaveGame(this, apSaveGameBuffer);
     {
-        SaveStream s1(stream);
+        SaveStream s1(apSaveGameBuffer);
         s1.WritePtr1(ptrObj);
     }
-    CombatPathDestinationRef_SaveGame(&subObj, stream);
+    CombatPathDestinationRef_SaveGame(&subObj, apSaveGameBuffer);
     if (state == 8) {
-        SaveStream s2(stream);
-        SmartPtr2 ptr2;
-        CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &ptr2);
-        s2.WritePtr2(&ptr2);
+        SaveStream stream(apSaveGameBuffer);
+        SmartPtr2 sppath;
+        CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &sppath);
+        stream.WritePtr2(&sppath);
     }
 }
 }   // namespace ns_CombatPathT_SaveGame_CombatSharedPathT_CombatPath_CombatPathRequestStandard_CombatPathDestinationRef
@@ -6732,19 +6732,19 @@ struct CombatPathT {
 
 // Saves path state, smart-pointer reference, and optional target data to the save stream.
 // src: RTTI
-void CombatPathT::SaveGame(void* stream)
+void CombatPathT::SaveGame(void* apSaveGameBuffer)
 {
-    CombatSharedPathT_CombatPath_SaveGame(this, stream);
+    CombatSharedPathT_CombatPath_SaveGame(this, apSaveGameBuffer);
     {
-        SaveStream s1(stream);
+        SaveStream s1(apSaveGameBuffer);
         s1.WritePtr1(ptrObj);
     }
-    CombatPathDestinationLocation_SaveGame(&subObj, stream);
+    CombatPathDestinationLocation_SaveGame(&subObj, apSaveGameBuffer);
     if (state == 8) {
-        SaveStream s2(stream);
-        SmartPtr2 ptr2;
-        CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &ptr2);
-        s2.WritePtr2(&ptr2);
+        SaveStream stream(apSaveGameBuffer);
+        SmartPtr2 sppath;
+        CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &sppath);
+        stream.WritePtr2(&sppath);
     }
 }
 }   // namespace ns_CombatPathT_SaveGame_CombatSharedPathT_CombatPath_CombatPathRequestStraightPath
@@ -6839,19 +6839,19 @@ struct CombatPathT {
 
 // Saves path state, smart-pointer reference, and optional target data to the save stream.
 // src: RTTI
-void CombatPathT::SaveGame(void* stream)
+void CombatPathT::SaveGame(void* apSaveGameBuffer)
 {
-    CombatCoveredPath_SaveGame(this, stream);
+    CombatCoveredPath_SaveGame(this, apSaveGameBuffer);
     {
-        SaveStream s1(stream);
+        SaveStream s1(apSaveGameBuffer);
         s1.WritePtr1(ptrObj);
     }
-    CombatPathDestinationActor_SaveGame(&subObj, stream);
+    CombatPathDestinationActor_SaveGame(&subObj, apSaveGameBuffer);
     if (state == 8) {
-        SaveStream s2(stream);
-        SmartPtr2 ptr2;
-        CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &ptr2);
-        s2.WritePtr2(&ptr2);
+        SaveStream stream(apSaveGameBuffer);
+        SmartPtr2 sppath;
+        CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &sppath);
+        stream.WritePtr2(&sppath);
     }
 }
 }   // namespace ns_CombatPathT_SaveGame_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationActor
@@ -6945,19 +6945,19 @@ struct CombatPathT {
 
 // Saves path state, smart-pointer reference, and optional target data to the save stream.
 // src: RTTI
-void CombatPathT::SaveGame(void* stream)
+void CombatPathT::SaveGame(void* apSaveGameBuffer)
 {
-    CombatCoveredPath_SaveGame(this, stream);
+    CombatCoveredPath_SaveGame(this, apSaveGameBuffer);
     {
-        SaveStream s1(stream);
+        SaveStream s1(apSaveGameBuffer);
         s1.WritePtr1(ptrObj);
     }
-    CombatPathDestinationLocation_SaveGame(&subObj, stream);
+    CombatPathDestinationLocation_SaveGame(&subObj, apSaveGameBuffer);
     if (state == 8) {
-        SaveStream s2(stream);
-        SmartPtr2 ptr2;
-        CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &ptr2);
-        s2.WritePtr2(&ptr2);
+        SaveStream stream(apSaveGameBuffer);
+        SmartPtr2 sppath;
+        CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &sppath);
+        stream.WritePtr2(&sppath);
     }
 }
 }   // namespace ns_CombatPathT_SaveGame_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationLocation
@@ -7052,19 +7052,19 @@ struct CombatPathT {
 
 // Saves path state, smart-pointer reference, and optional target data to the save stream.
 // src: RTTI
-void CombatPathT::SaveGame(void* stream)
+void CombatPathT::SaveGame(void* apSaveGameBuffer)
 {
-    CombatCoveredPath_SaveGame(this, stream);
+    CombatCoveredPath_SaveGame(this, apSaveGameBuffer);
     {
-        SaveStream s1(stream);
+        SaveStream s1(apSaveGameBuffer);
         s1.WritePtr1(ptrObj);
     }
-    CombatPathDestinationRef_SaveGame(&subObj, stream);
+    CombatPathDestinationRef_SaveGame(&subObj, apSaveGameBuffer);
     if (state == 8) {
-        SaveStream s2(stream);
-        SmartPtr2 ptr2;
-        CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &ptr2);
-        s2.WritePtr2(&ptr2);
+        SaveStream stream(apSaveGameBuffer);
+        SmartPtr2 sppath;
+        CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &sppath);
+        stream.WritePtr2(&sppath);
     }
 }
 }   // namespace ns_CombatPathT_SaveGame_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationRef
@@ -7158,19 +7158,19 @@ struct CombatPathT {
 
 // Saves path state, smart-pointer reference, and optional target data to the save stream.
 // src: RTTI
-void CombatPathT::SaveGame(void* stream)
+void CombatPathT::SaveGame(void* apSaveGameBuffer)
 {
-    CombatCoveredPath_SaveGame(this, stream);
+    CombatCoveredPath_SaveGame(this, apSaveGameBuffer);
     {
-        SaveStream s1(stream);
+        SaveStream s1(apSaveGameBuffer);
         s1.WritePtr1(ptrObj);
     }
-    CombatPathDestinationLocations_SaveGame(&subObj, stream);
+    CombatPathDestinationLocations_SaveGame(&subObj, apSaveGameBuffer);
     if (state == 8) {
-        SaveStream s2(stream);
-        SmartPtr2 ptr2;
-        CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &ptr2);
-        s2.WritePtr2(&ptr2);
+        SaveStream stream(apSaveGameBuffer);
+        SmartPtr2 sppath;
+        CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &sppath);
+        stream.WritePtr2(&sppath);
     }
 }
 }   // namespace ns_CombatPathT_SaveGame_CombatCoveredPath_CombatPathRequestMultiGoal_CombatPathDestinationLocations
@@ -7265,19 +7265,19 @@ struct CombatPathT {
 
 // Saves path state, smart-pointer reference, and optional target data to the save stream.
 // src: RTTI
-void CombatPathT::SaveGame(void* stream)
+void CombatPathT::SaveGame(void* apSaveGameBuffer)
 {
-    CombatCoveredPath_SaveGame(this, stream);
+    CombatCoveredPath_SaveGame(this, apSaveGameBuffer);
     {
-        SaveStream s1(stream);
+        SaveStream s1(apSaveGameBuffer);
         s1.WritePtr1(ptrObj);
     }
-    CombatPathDestinationRefs_SaveGame(&subObj, stream);
+    CombatPathDestinationRefs_SaveGame(&subObj, apSaveGameBuffer);
     if (state == 8) {
-        SaveStream s2(stream);
-        SmartPtr2 ptr2;
-        CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &ptr2);
-        s2.WritePtr2(&ptr2);
+        SaveStream stream(apSaveGameBuffer);
+        SmartPtr2 sppath;
+        CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &sppath);
+        stream.WritePtr2(&sppath);
     }
 }
 }   // namespace ns_CombatPathT_SaveGame_CombatCoveredPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs
@@ -7371,19 +7371,19 @@ struct CombatPathT {
 
 // Saves path state, smart-pointer reference, and optional target data to the save stream.
 // src: RTTI
-void CombatPathT::SaveGame(void* stream)
+void CombatPathT::SaveGame(void* apSaveGameBuffer)
 {
-    CombatCoveredPath_SaveGame(this, stream);
+    CombatCoveredPath_SaveGame(this, apSaveGameBuffer);
     {
-        SaveStream s1(stream);
+        SaveStream s1(apSaveGameBuffer);
         s1.WritePtr1(ptrObj);
     }
-    CombatPathDestinationLocation_SaveGame(&subObj, stream);
+    CombatPathDestinationLocation_SaveGame(&subObj, apSaveGameBuffer);
     if (state == 8) {
-        SaveStream s2(stream);
-        SmartPtr2 ptr2;
-        CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &ptr2);
-        s2.WritePtr2(&ptr2);
+        SaveStream stream(apSaveGameBuffer);
+        SmartPtr2 sppath;
+        CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &sppath);
+        stream.WritePtr2(&sppath);
     }
 }
 }   // namespace ns_CombatPathT_SaveGame_CombatCoveredPath_CombatPathRequestRotatePath_CombatPathDestinationLocation
@@ -7478,19 +7478,19 @@ struct CombatPathT {
 
 // Saves path state, smart-pointer reference, and optional target data to the save stream.
 // src: RTTI
-void CombatPathT::SaveGame(void* stream)
+void CombatPathT::SaveGame(void* apSaveGameBuffer)
 {
-    CombatCoveredPath_SaveGame(this, stream);
+    CombatCoveredPath_SaveGame(this, apSaveGameBuffer);
     {
-        SaveStream s1(stream);
+        SaveStream s1(apSaveGameBuffer);
         s1.WritePtr1(ptrObj);
     }
-    CombatPathDestinationActor_SaveGame(&subObj, stream);
+    CombatPathDestinationActor_SaveGame(&subObj, apSaveGameBuffer);
     if (state == 8) {
-        SaveStream s2(stream);
-        SmartPtr2 ptr2;
-        CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &ptr2);
-        s2.WritePtr2(&ptr2);
+        SaveStream stream(apSaveGameBuffer);
+        SmartPtr2 sppath;
+        CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &sppath);
+        stream.WritePtr2(&sppath);
     }
 }
 }   // namespace ns_CombatPathT_SaveGame_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationActor
@@ -7584,19 +7584,19 @@ struct CombatPathT {
 
 // Saves path state, smart-pointer reference, and optional target data to the save stream.
 // src: RTTI
-void CombatPathT::SaveGame(void* stream)
+void CombatPathT::SaveGame(void* apSaveGameBuffer)
 {
-    CombatCoveredPath_SaveGame(this, stream);
+    CombatCoveredPath_SaveGame(this, apSaveGameBuffer);
     {
-        SaveStream s1(stream);
+        SaveStream s1(apSaveGameBuffer);
         s1.WritePtr1(ptrObj);
     }
-    CombatPathDestinationLocation_SaveGame(&subObj, stream);
+    CombatPathDestinationLocation_SaveGame(&subObj, apSaveGameBuffer);
     if (state == 8) {
-        SaveStream s2(stream);
-        SmartPtr2 ptr2;
-        CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &ptr2);
-        s2.WritePtr2(&ptr2);
+        SaveStream stream(apSaveGameBuffer);
+        SmartPtr2 sppath;
+        CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &sppath);
+        stream.WritePtr2(&sppath);
     }
 }
 }   // namespace ns_CombatPathT_SaveGame_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationLocation
@@ -7691,19 +7691,19 @@ struct CombatPathT {
 
 // Saves path state, smart-pointer reference, and optional target data to the save stream.
 // src: RTTI
-void CombatPathT::SaveGame(void* stream)
+void CombatPathT::SaveGame(void* apSaveGameBuffer)
 {
-    CombatCoveredPath_SaveGame(this, stream);
+    CombatCoveredPath_SaveGame(this, apSaveGameBuffer);
     {
-        SaveStream s1(stream);
+        SaveStream s1(apSaveGameBuffer);
         s1.WritePtr1(ptrObj);
     }
-    CombatPathDestinationRef_SaveGame(&subObj, stream);
+    CombatPathDestinationRef_SaveGame(&subObj, apSaveGameBuffer);
     if (state == 8) {
-        SaveStream s2(stream);
-        SmartPtr2 ptr2;
-        CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &ptr2);
-        s2.WritePtr2(&ptr2);
+        SaveStream stream(apSaveGameBuffer);
+        SmartPtr2 sppath;
+        CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &sppath);
+        stream.WritePtr2(&sppath);
     }
 }
 }   // namespace ns_CombatPathT_SaveGame_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationRef
@@ -7797,19 +7797,19 @@ struct CombatPathT {
 
 // Saves path state, smart-pointer reference, and optional target data to the save stream.
 // src: RTTI
-void CombatPathT::SaveGame(void* stream)
+void CombatPathT::SaveGame(void* apSaveGameBuffer)
 {
-    CombatCoveredPath_SaveGame(this, stream);
+    CombatCoveredPath_SaveGame(this, apSaveGameBuffer);
     {
-        SaveStream s1(stream);
+        SaveStream s1(apSaveGameBuffer);
         s1.WritePtr1(ptrObj);
     }
-    CombatPathDestinationLocation_SaveGame(&subObj, stream);
+    CombatPathDestinationLocation_SaveGame(&subObj, apSaveGameBuffer);
     if (state == 8) {
-        SaveStream s2(stream);
-        SmartPtr2 ptr2;
-        CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &ptr2);
-        s2.WritePtr2(&ptr2);
+        SaveStream stream(apSaveGameBuffer);
+        SmartPtr2 sppath;
+        CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &sppath);
+        stream.WritePtr2(&sppath);
     }
 }
 }   // namespace ns_CombatPathT_SaveGame_CombatCoveredPath_CombatPathRequestStraightPath_CombatPathDestinationLocation
@@ -7903,19 +7903,19 @@ struct CombatPathT {
 
 // Saves path state, smart-pointer reference, and optional flight data to the save stream.
 // src: RTTI
-void CombatPathT::SaveGame(void* stream)
+void CombatPathT::SaveGame(void* apSaveGameBuffer)
 {
-    CombatPath_SaveGame(this, stream);
+    CombatPath_SaveGame(this, apSaveGameBuffer);
     {
-        SaveStream s1(stream);
+        SaveStream s1(apSaveGameBuffer);
         s1.WritePtr1(ptr40);
     }
-    CombatPathDestinationLocation_SaveGame(sub48, stream);
+    CombatPathDestinationLocation_SaveGame(sub48, apSaveGameBuffer);
     if (state == 8) {
-        SaveStream s2(stream);
-        SmartPtr2 ptr2;
-        CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &ptr2);
-        s2.WritePtr2(&ptr2);
+        SaveStream stream(apSaveGameBuffer);
+        SmartPtr2 sppath;
+        CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &sppath);
+        stream.WritePtr2(&sppath);
     }
 }
 }   // namespace ns_CombatPathT_SaveGame_CombatPath_CombatPathRequestFlight_CombatPathDestinationLocation
@@ -8010,19 +8010,19 @@ struct CombatPathT {
 
 // Saves path state, smart-pointer reference, and optional target data to the save stream.
 // src: RTTI
-void CombatPathT::SaveGame(void* stream)
+void CombatPathT::SaveGame(void* apSaveGameBuffer)
 {
-    CombatPath_SaveGame(this, stream);
+    CombatPath_SaveGame(this, apSaveGameBuffer);
     {
-        SaveStream s1(stream);
+        SaveStream s1(apSaveGameBuffer);
         s1.WritePtr1(ptrObj);
     }
-    CombatPathDestinationRef_SaveGame(&subObj, stream);
+    CombatPathDestinationRef_SaveGame(&subObj, apSaveGameBuffer);
     if (state == 8) {
-        SaveStream s2(stream);
-        SmartPtr2 ptr2;
-        CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &ptr2);
-        s2.WritePtr2(&ptr2);
+        SaveStream stream(apSaveGameBuffer);
+        SmartPtr2 sppath;
+        CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &sppath);
+        stream.WritePtr2(&sppath);
     }
 }
 }   // namespace ns_CombatPathT_SaveGame_CombatPath_CombatPathRequestFlight_CombatPathDestinationRef
@@ -8116,19 +8116,19 @@ struct CombatPathT {
 
 // Saves path state, smart-pointer reference, and optional target data to the save stream.
 // src: RTTI
-void CombatPathT::SaveGame(void* stream)
+void CombatPathT::SaveGame(void* apSaveGameBuffer)
 {
-    CombatPath_SaveGame(this, stream);
+    CombatPath_SaveGame(this, apSaveGameBuffer);
     {
-        SaveStream s1(stream);
+        SaveStream s1(apSaveGameBuffer);
         s1.WritePtr1(ptrObj);
     }
-    CombatPathDestinationLocations_SaveGame(&subObj, stream);
+    CombatPathDestinationLocations_SaveGame(&subObj, apSaveGameBuffer);
     if (state == 8) {
-        SaveStream s2(stream);
-        SmartPtr2 ptr2;
-        CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &ptr2);
-        s2.WritePtr2(&ptr2);
+        SaveStream stream(apSaveGameBuffer);
+        SmartPtr2 sppath;
+        CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &sppath);
+        stream.WritePtr2(&sppath);
     }
 }
 }   // namespace ns_CombatPathT_SaveGame_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationLocations
@@ -8223,19 +8223,19 @@ struct CombatPathT {
 
 // Saves path state, smart-pointer reference, and optional target data to the save stream.
 // src: RTTI
-void CombatPathT::SaveGame(void* stream)
+void CombatPathT::SaveGame(void* apSaveGameBuffer)
 {
-    CombatPath_SaveGame(this, stream);
+    CombatPath_SaveGame(this, apSaveGameBuffer);
     {
-        SaveStream s1(stream);
+        SaveStream s1(apSaveGameBuffer);
         s1.WritePtr1(ptrObj);
     }
-    CombatPathDestinationRefs_SaveGame(&subObj, stream);
+    CombatPathDestinationRefs_SaveGame(&subObj, apSaveGameBuffer);
     if (state == 8) {
-        SaveStream s2(stream);
-        SmartPtr2 ptr2;
-        CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &ptr2);
-        s2.WritePtr2(&ptr2);
+        SaveStream stream(apSaveGameBuffer);
+        SmartPtr2 sppath;
+        CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &sppath);
+        stream.WritePtr2(&sppath);
     }
 }
 }   // namespace ns_CombatPathT_SaveGame_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs
@@ -8329,19 +8329,19 @@ struct CombatPathT {
 
 // Saves path state, smart-pointer reference, and optional target data to the save stream.
 // src: RTTI
-void CombatPathT::SaveGame(void* stream)
+void CombatPathT::SaveGame(void* apSaveGameBuffer)
 {
-    CombatPath_SaveGame(this, stream);
+    CombatPath_SaveGame(this, apSaveGameBuffer);
     {
-        SaveStream s1(stream);
+        SaveStream s1(apSaveGameBuffer);
         s1.WritePtr1(ptrObj);
     }
-    CombatPathDestinationLocation_SaveGame(&subObj, stream);
+    CombatPathDestinationLocation_SaveGame(&subObj, apSaveGameBuffer);
     if (state == 8) {
-        SaveStream s2(stream);
-        SmartPtr2 ptr2;
-        CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &ptr2);
-        s2.WritePtr2(&ptr2);
+        SaveStream stream(apSaveGameBuffer);
+        SmartPtr2 sppath;
+        CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &sppath);
+        stream.WritePtr2(&sppath);
     }
 }
 }   // namespace ns_CombatPathT_SaveGame_CombatPath_CombatPathRequestRotatePath_CombatPathDestinationLocation
@@ -8436,19 +8436,19 @@ struct CombatPathT {
 
 // Saves path state, smart-pointer reference, and optional target data to the save stream.
 // src: RTTI
-void CombatPathT::SaveGame(void* stream)
+void CombatPathT::SaveGame(void* apSaveGameBuffer)
 {
-    CombatPath_SaveGame(this, stream);
+    CombatPath_SaveGame(this, apSaveGameBuffer);
     {
-        SaveStream s1(stream);
+        SaveStream s1(apSaveGameBuffer);
         s1.WritePtr1(ptrObj);
     }
-    CombatPathDestinationActor_SaveGame(&subObj, stream);
+    CombatPathDestinationActor_SaveGame(&subObj, apSaveGameBuffer);
     if (state == 8) {
-        SaveStream s2(stream);
-        SmartPtr2 ptr2;
-        CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &ptr2);
-        s2.WritePtr2(&ptr2);
+        SaveStream stream(apSaveGameBuffer);
+        SmartPtr2 sppath;
+        CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &sppath);
+        stream.WritePtr2(&sppath);
     }
 }
 }   // namespace ns_CombatPathT_SaveGame_CombatPath_CombatPathRequestStandard_CombatPathDestinationActor
@@ -8542,19 +8542,19 @@ struct CombatPathT {
 
 // Saves path state, smart-pointer reference, and optional target data to the save stream.
 // src: RTTI
-void CombatPathT::SaveGame(void* stream)
+void CombatPathT::SaveGame(void* apSaveGameBuffer)
 {
-    CombatPath_SaveGame(this, stream);
+    CombatPath_SaveGame(this, apSaveGameBuffer);
     {
-        SaveStream s1(stream);
+        SaveStream s1(apSaveGameBuffer);
         s1.WritePtr1(ptrObj);
     }
-    CombatPathDestinationLocation_SaveGame(&subObj, stream);
+    CombatPathDestinationLocation_SaveGame(&subObj, apSaveGameBuffer);
     if (state == 8) {
-        SaveStream s2(stream);
-        SmartPtr2 ptr2;
-        CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &ptr2);
-        s2.WritePtr2(&ptr2);
+        SaveStream stream(apSaveGameBuffer);
+        SmartPtr2 sppath;
+        CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &sppath);
+        stream.WritePtr2(&sppath);
     }
 }
 }   // namespace ns_CombatPathT_SaveGame_CombatPath_CombatPathRequestStandard_CombatPathDestinationLocation
@@ -8649,19 +8649,19 @@ struct CombatPathT {
 
 // Saves path state, smart-pointer reference, and optional target data to the save stream.
 // src: RTTI
-void CombatPathT::SaveGame(void* stream)
+void CombatPathT::SaveGame(void* apSaveGameBuffer)
 {
-    CombatPath_SaveGame(this, stream);
+    CombatPath_SaveGame(this, apSaveGameBuffer);
     {
-        SaveStream s1(stream);
+        SaveStream s1(apSaveGameBuffer);
         s1.WritePtr1(ptrObj);
     }
-    CombatPathDestinationRef_SaveGame(&subObj, stream);
+    CombatPathDestinationRef_SaveGame(&subObj, apSaveGameBuffer);
     if (state == 8) {
-        SaveStream s2(stream);
-        SmartPtr2 ptr2;
-        CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &ptr2);
-        s2.WritePtr2(&ptr2);
+        SaveStream stream(apSaveGameBuffer);
+        SmartPtr2 sppath;
+        CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &sppath);
+        stream.WritePtr2(&sppath);
     }
 }
 }   // namespace ns_CombatPathT_SaveGame_CombatPath_CombatPathRequestStandard_CombatPathDestinationRef
@@ -8755,19 +8755,19 @@ struct CombatPathT {
 
 // Saves path state, smart-pointer reference, and optional target data to the save stream.
 // src: RTTI
-void CombatPathT::SaveGame(void* stream)
+void CombatPathT::SaveGame(void* apSaveGameBuffer)
 {
-    CombatPath_SaveGame(this, stream);
+    CombatPath_SaveGame(this, apSaveGameBuffer);
     {
-        SaveStream s1(stream);
+        SaveStream s1(apSaveGameBuffer);
         s1.WritePtr1(ptrObj);
     }
-    CombatPathDestinationLocation_SaveGame(&subObj, stream);
+    CombatPathDestinationLocation_SaveGame(&subObj, apSaveGameBuffer);
     if (state == 8) {
-        SaveStream s2(stream);
-        SmartPtr2 ptr2;
-        CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &ptr2);
-        s2.WritePtr2(&ptr2);
+        SaveStream stream(apSaveGameBuffer);
+        SmartPtr2 sppath;
+        CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &sppath);
+        stream.WritePtr2(&sppath);
     }
 }
 }   // namespace ns_CombatPathT_SaveGame_CombatPath_CombatPathRequestStraightPath_CombatPathDestinationLocation

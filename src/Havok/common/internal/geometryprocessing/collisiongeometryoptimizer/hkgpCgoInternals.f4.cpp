@@ -911,8 +911,8 @@ void hkgpCgoInternal::analyze(hkArray<hkgpCgo::ClusterData>& clusters) const
     ErrorCollector collector;
     m_edgeQueue.traverseMinMax(collector);
 
-    hkArray<int> clusterIndices;
-    hkGeometryProcessing::generateClusters(collector.m_errors, 0, clusters.getSize(), clusterIndices, 512);
+    hkArray<int> clusterIds;
+    hkGeometryProcessing::generateClusters(collector.m_errors, 0, clusters.getSize(), clusterIds, 512);
 
     for (int i = 0; i < clusters.getSize(); ++i) {
         clusters[i].m_minError = kUnboundedError;
@@ -921,7 +921,7 @@ void hkgpCgoInternal::analyze(hkArray<hkgpCgo::ClusterData>& clusters) const
     }
 
     for (int i = 0; i < collector.m_errors.getSize(); ++i) {
-        hkgpCgo::ClusterData& cluster = clusters[clusterIndices[i]];
+        hkgpCgo::ClusterData& cluster = clusters[clusterIds[i]];
         cluster.m_minError = hkMath::min2(cluster.m_minError, collector.m_errors[i]);
         cluster.m_maxError = hkMath::max2(cluster.m_maxError, collector.m_errors[i]);
         ++cluster.m_count;
@@ -1488,11 +1488,11 @@ public:
 };
 
 // src: PC_PDB_2019 0x1419f3d20
-void hkgpCgoInternal::getPlanes(int self, int v1, hkArray<hkVector4f>& planes) const {
+void hkgpCgoInternal::getPlanes(int v0, int v1, hkArray<hkVector4f>& planes) const {
     hkArray<CgoFace*> ring;
-    computeUnionOfSortedArray_hkgpCgoInternal_HTriangle(m_vertices[self].m_ring, m_vertices[v1].m_ring, ring);
+    computeUnionOfSortedArray_hkgpCgoInternal_HTriangle(m_vertices[v0].m_ring, m_vertices[v1].m_ring, ring);
     hkArray<int> pidx;
-    computeUnionOfSortedArray_int(m_vertices[self].m_planes, m_vertices[v1].m_planes, pidx);
+    computeUnionOfSortedArray_int(m_vertices[v0].m_planes, m_vertices[v1].m_planes, pidx);
     planes.clear();
     planes.reserve(ring.getSize() + pidx.getSize());
     for (int i = 0; i < ring.getSize(); ++i)

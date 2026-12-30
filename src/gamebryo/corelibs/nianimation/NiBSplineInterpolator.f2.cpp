@@ -57,11 +57,11 @@ public:
     NiObject* basis;        // 0x28
 };
 
-bool NiBSplineInterpolator::IsEqual(NiObject* other)
+bool NiBSplineInterpolator::IsEqual(NiObject* pkOther)
 {
-    if (!NiInterpolator_IsEqual(other))
+    if (!NiInterpolator_IsEqual(pkOther))
         return false;
-    NiBSplineInterpolator* o = (NiBSplineInterpolator*)other;
+    NiBSplineInterpolator* o = (NiBSplineInterpolator*)pkOther;
     if (startTime == o->startTime && endTime == o->endTime)
         return true;
     if ((data && !o->data) || (!data && o->data))

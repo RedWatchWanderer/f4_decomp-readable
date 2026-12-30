@@ -690,10 +690,10 @@ bool TESRace::Load(TESFile* apFile)
                 apFile->GetChunkData(&pgroup->PresetsA[ipreset].bPlayable, sizeof(bool));
             break;
         case 'FLCH': {
-            SexPair uidata;
-            apFile->GetChunkData(&uidata, sizeof(uidata));
-            SetDefaultHairColor(SEX_MALE, AsPointer<BGSColorForm>(uidata.uiMale));
-            SetDefaultHairColor(SEX_FEMALE, AsPointer<BGSColorForm>(uidata.uiFemale));
+            SexPair ptempint;
+            apFile->GetChunkData(&ptempint, sizeof(ptempint));
+            SetDefaultHairColor(SEX_MALE, AsPointer<BGSColorForm>(ptempint.uiMale));
+            SetDefaultHairColor(SEX_FEMALE, AsPointer<BGSColorForm>(ptempint.uiFemale));
             break;
         }
         case 'FCHA': {
@@ -774,10 +774,10 @@ bool TESRace::Load(TESFile* apFile)
                 SetDefaultVoiceType(SEX_MALE, BGSVoiceType::QDefaultVoiceType(SEX_MALE));
                 SetDefaultVoiceType(SEX_FEMALE, BGSVoiceType::QDefaultVoiceType(SEX_FEMALE));
             } else if (apFile->chunkSize == 8) {
-                SexPair uidata;
-                apFile->GetChunkData(&uidata, apFile->chunkSize);
-                SetDefaultVoiceType(SEX_MALE, AsPointer<BGSVoiceType>(uidata.uiMale));
-                SetDefaultVoiceType(SEX_FEMALE, AsPointer<BGSVoiceType>(uidata.uiFemale));
+                SexPair ptempint;
+                apFile->GetChunkData(&ptempint, apFile->chunkSize);
+                SetDefaultVoiceType(SEX_MALE, AsPointer<BGSVoiceType>(ptempint.uiMale));
+                SetDefaultVoiceType(SEX_FEMALE, AsPointer<BGSVoiceType>(ptempint.uiFemale));
             }
             break;
         case 'MANA': {
@@ -811,17 +811,17 @@ bool TESRace::Load(TESFile* apFile)
             apFile->GetChunkData(&fClampFaceGeoValue2, sizeof(fClampFaceGeoValue2));
             break;
         case 'MANI': {
-            SexPair uidata;
-            apFile->GetChunkData(&uidata, sizeof(uidata));
-            AddDefaultHeadPartSimple(SEX_MALE, AsPointer<BGSHeadPart>(uidata.uiMale));
-            AddDefaultHeadPartSimple(SEX_FEMALE, AsPointer<BGSHeadPart>(uidata.uiFemale));
+            SexPair ptempint;
+            apFile->GetChunkData(&ptempint, sizeof(ptempint));
+            AddDefaultHeadPartSimple(SEX_MALE, AsPointer<BGSHeadPart>(ptempint.uiMale));
+            AddDefaultHeadPartSimple(SEX_FEMALE, AsPointer<BGSHeadPart>(ptempint.uiFemale));
             break;
         }
         case 'MANJ': {
-            SexPair uidata;
-            apFile->GetChunkData(&uidata, sizeof(uidata));
-            AddDefaultHeadPartSimple(SEX_MALE, AsPointer<BGSHeadPart>(uidata.uiMale));
-            AddDefaultHeadPartSimple(SEX_FEMALE, AsPointer<BGSHeadPart>(uidata.uiFemale));
+            SexPair ptempint;
+            apFile->GetChunkData(&ptempint, sizeof(ptempint));
+            AddDefaultHeadPartSimple(SEX_MALE, AsPointer<BGSHeadPart>(ptempint.uiMale));
+            AddDefaultHeadPartSimple(SEX_FEMALE, AsPointer<BGSHeadPart>(ptempint.uiFemale));
             break;
         }
         case 'MANF':

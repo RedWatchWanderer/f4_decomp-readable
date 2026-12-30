@@ -81,29 +81,29 @@ struct NiOBBox
     BoxFrame model, world;
 };
 
-void NiOBBox_Transform(NiOBBox& box, const NiTransform& transform)
+void NiOBBox_Transform(NiOBBox& box, const NiTransform& xform)
 {
     PackedBoxVector offset;
-    offset.coordinates[0] = transform.m_Translate.x;
-    offset.coordinates[1] = transform.m_Translate.y;
-    offset.coordinates[2] = transform.m_Translate.z;
+    offset.coordinates[0] = xform.m_Translate.x;
+    offset.coordinates[1] = xform.m_Translate.y;
+    offset.coordinates[2] = xform.m_Translate.z;
     PackedBoxVector rotated;
     const NiPoint3 point = box.model.center;
     rotated.coordinates[0] =
-        transform.m_Rotate.entry[0][0] * point.x + transform.m_Rotate.entry[1][0] * point.y +
-        transform.m_Rotate.entry[2][0] * point.z;
+        xform.m_Rotate.entry[0][0] * point.x + xform.m_Rotate.entry[1][0] * point.y +
+        xform.m_Rotate.entry[2][0] * point.z;
     rotated.coordinates[1] =
-        transform.m_Rotate.entry[0][1] * point.x + transform.m_Rotate.entry[1][1] * point.y +
-        transform.m_Rotate.entry[2][1] * point.z;
+        xform.m_Rotate.entry[0][1] * point.x + xform.m_Rotate.entry[1][1] * point.y +
+        xform.m_Rotate.entry[2][1] * point.z;
     rotated.coordinates[2] =
-        transform.m_Rotate.entry[0][2] * point.x + transform.m_Rotate.entry[1][2] * point.y +
-        transform.m_Rotate.entry[2][2] * point.z;
-    PackedBoxVector result = offset + rotated * transform.m_fScale;
+        xform.m_Rotate.entry[0][2] * point.x + xform.m_Rotate.entry[1][2] * point.y +
+        xform.m_Rotate.entry[2][2] * point.z;
+    PackedBoxVector result = offset + rotated * xform.m_fScale;
     __m128 center = result.packed;
     box.world.center = NiPoint3(center.m128_f32[0], center.m128_f32[1], center.m128_f32[2]);
-    box.world.axis[0] = transform.m_Rotate.rotate(box.model.axis[0]);
-    box.world.axis[1] = transform.m_Rotate.rotate(box.model.axis[1]);
-    box.world.axis[2] = transform.m_Rotate.rotate(box.model.axis[2]);
+    box.world.axis[0] = xform.m_Rotate.rotate(box.model.axis[0]);
+    box.world.axis[1] = xform.m_Rotate.rotate(box.model.axis[1]);
+    box.world.axis[2] = xform.m_Rotate.rotate(box.model.axis[2]);
     for (int axis = 0; axis < 3; ++axis)
-        box.world.extent[axis] = box.model.extent[axis] * transform.m_fScale;
+        box.world.extent[axis] = box.model.extent[axis] * xform.m_fScale;
 }

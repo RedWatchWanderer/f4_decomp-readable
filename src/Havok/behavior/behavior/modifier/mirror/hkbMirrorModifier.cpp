@@ -61,13 +61,13 @@ extern unsigned char hkbModifier_vftable[];
 extern unsigned char hkbMirrorModifier_vftable[];
 void hkbNode_ctor(void*, void*);
 
-void* hkbMirrorModifier_ctor_2(hkbMirrorModifier* apArg1, Object2* apArg2)
+void* hkbMirrorModifier_ctor_2(hkbMirrorModifier* apArg1, Object2* mod)
 {
-    hkbNode_ctor(apArg1, apArg2);
+    hkbNode_ctor(apArg1, mod);
     apArg1->m0 = hkbModifier_vftable;
-    apArg1->m50 = apArg2->m50;
+    apArg1->m50 = mod->m50;
     apArg1->m0 = hkbMirrorModifier_vftable;
-    apArg1->m58 = apArg2->m58;
+    apArg1->m58 = mod->m58;
     return apArg1;
 }
 }   // namespace ns_hkbMirrorModifier_ctor_2
@@ -223,10 +223,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkbMirrorModifier_operator_new(unsigned long long value)
+void hkbMirrorModifier_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkbMirrorModifier_operator_new
 

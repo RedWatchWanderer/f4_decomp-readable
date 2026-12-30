@@ -32,10 +32,10 @@ void NiPoint3_LoadBinary(NiPoint3* point, NiStream& stream);                    
 
 // src: modding community (NiObject::LoadBinary, slot 27, overridden by NiBlendPoint3Interpolator) and RTTI. Loads the
 // base part and the stored value, which counts as valid unless it is the invalid point.
-void LoadBinary(NiBlendPoint3Interpolator* interpolator, NiStream& stream)
+void LoadBinary(NiBlendPoint3Interpolator* interpolator, NiStream& kStream)
 {
-    NiBlendInterpolator_LoadBinary(interpolator, stream);
-    NiPoint3_LoadBinary(&interpolator->point3Value, stream);
+    NiBlendInterpolator_LoadBinary(interpolator, kStream);
+    NiPoint3_LoadBinary(&interpolator->point3Value, kStream);
     if (!(interpolator->point3Value == NiInterpolator_INVALID_POINT3)) {
         interpolator->validValue = true;
     }
@@ -74,14 +74,14 @@ bool NiBlendInterpolator_IsEqual(NiBlendPoint3Interpolator* object, NiBlendPoint
 
 // src: modding community (NiObject::IsEqual, slot 31, overridden by NiBlendPoint3Interpolator) and RTTI. Equal when the base class part is
 // equal and each of the class's own compared fields match.
-bool IsEqual(NiBlendPoint3Interpolator* object, NiBlendPoint3Interpolator* other)
+bool IsEqual(NiBlendPoint3Interpolator* object, NiBlendPoint3Interpolator* pkObject)
 {
-    if (!NiBlendInterpolator_IsEqual(object, other)) {
+    if (!NiBlendInterpolator_IsEqual(object, pkObject)) {
         return false;
     }
-    if (object->value48 != other->value48 ||
-        object->value4C != other->value4C ||
-        object->value50 != other->value50) {
+    if (object->value48 != pkObject->value48 ||
+        object->value4C != pkObject->value4C ||
+        object->value50 != pkObject->value50) {
         return false;
     }
     return true;
@@ -216,22 +216,22 @@ struct NiBlendPoint3Interpolator {
 };
 // src: RTTI identifies the point interpolator and its update dispatches here
 // for multiple inputs.
-bool NiBlendPoint3Interpolator::BlendValues(float time, NiObjectNET *target,
-                                            NiPoint3 &result) {
+bool NiBlendPoint3Interpolator::BlendValues(float fTime, NiObjectNET *pkInterpTarget,
+                                            NiPoint3 &kValue) {
   valid = false;
   value = NiPoint3_ZERO;
   float totalWeight = 1.0f;
   for (unsigned char i = 0; i < arraySize; ++i) {
     NiInterpolator *child = items[i].interpolator;
     if (child && items[i].normalizedWeight > 0.0f) {
-      NiPoint3 sample;
-      float sampleTime = time;
+      NiPoint3 kvalue2;
+      float sampleTime = fTime;
       if (!updateTime(i, sampleTime)) {
         totalWeight -= items[i].normalizedWeight;
         continue;
       }
-      if (child->methods->update(child, sampleTime, target, sample)) {
-        value += sample * items[i].normalizedWeight;
+      if (child->methods->update(child, sampleTime, pkInterpTarget, kvalue2)) {
+        value += kvalue2 * items[i].normalizedWeight;
         valid = true;
       } else {
         totalWeight -= items[i].normalizedWeight;
@@ -240,11 +240,11 @@ bool NiBlendPoint3Interpolator::BlendValues(float time, NiObjectNET *target,
   }
   if (!valid) {
     value = NiInterpolator_INVALID_POINT3;
-    result = value;
+    kValue = value;
     return false;
   }
   value *= 1.0f / totalWeight;
-  result = value;
+  kValue = value;
   return true;
 }
 }   // namespace ns_NiBlendPoint3Interpolator_BlendValues

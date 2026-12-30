@@ -41,9 +41,9 @@ namespace ns_BSShaderManager_GetShader {
 class BSShader;
 extern void* BSShaderManager_pspShader[];
 
-void* BSShaderManager_GetShader(int32_t index)
+void* BSShaderManager_GetShader(int32_t aiShaderIndex)
 {
-    return BSShaderManager_pspShader[index];
+    return BSShaderManager_pspShader[aiShaderIndex];
 }
 }   // namespace ns_BSShaderManager_GetShader
 
@@ -563,8 +563,8 @@ extern "C" void BSShaderManager_SetEmittanceRecurse(NiAVObject* apObject, void* 
 {
     if (apObject != nullptr)
     {
-        void* ptr = aColor;
-        BSVisit_TraverseScenegraphGeometries_SetEmittanceFunctor(apObject, &ptr);
+        void* setEmittance = aColor;
+        BSVisit_TraverseScenegraphGeometries_SetEmittanceFunctor(apObject, &setEmittance);
     }
 }
 }   // namespace ns_BSShaderManager_SetEmittanceRecurse
@@ -579,8 +579,8 @@ extern "C" void BSShaderManager_SetExternalEmittanceRecurse(NiAVObject* apObject
 {
     if (apObject != nullptr)
     {
-        void* ptr = apColor;
-        BSVisit_TraverseScenegraphGeometries_SetExternalEmittanceFunctor(apObject, &ptr);
+        void* setExternalEmittance = apColor;
+        BSVisit_TraverseScenegraphGeometries_SetExternalEmittanceFunctor(apObject, &setExternalEmittance);
     }
 }
 }   // namespace ns_BSShaderManager_SetExternalEmittanceRecurse
@@ -603,9 +603,9 @@ extern void* BSShaderManager_St[];
 void ShadowSceneNode_SetFogProperty(void* entry);
 
 // Calls ShadowSceneNode_SetFogProperty on slot index of the table at 0x146721b70.
-void BSShaderManager_SetFogProperty(int32_t index)
+void BSShaderManager_SetFogProperty(int32_t aiShadowSceneNode)
 {
-    ShadowSceneNode_SetFogProperty(BSShaderManager_St[index]);
+    ShadowSceneNode_SetFogProperty(BSShaderManager_St[aiShadowSceneNode]);
 }
 }   // namespace ns_BSShaderManager_SetFogProperty
 
@@ -615,9 +615,9 @@ class BSFogProperty;
 extern void* BSShaderManager_St[];
 
 // The pointer at +0x230 of entry index of the table at 0x146721b70.
-void* BSShaderManager_GetFogProperty(int32_t index)
+void* BSShaderManager_GetFogProperty(int32_t aiShadowSceneNode)
 {
-    return *reinterpret_cast<void**>(static_cast<char*>(BSShaderManager_St[index]) + 0x230);
+    return *reinterpret_cast<void**>(static_cast<char*>(BSShaderManager_St[aiShadowSceneNode]) + 0x230);
 }
 }   // namespace ns_BSShaderManager_GetFogProperty
 
@@ -761,12 +761,12 @@ extern NiColor BSShaderManager_St_AmbientSpecular_r;
 extern float BSShaderManager_St_AmbientSpecular_a;
 extern bool BSShaderManager_St_bAmbientSpecularEnabled;
 
-void BSShaderManager_SetDirectionalAmbientColors(const AxisLine* lines, const NiColor& weights, float scale)
+void BSShaderManager_SetDirectionalAmbientColors(const AxisLine* aColorA, const NiColor& arSpecularTint, float afFresnelTerm)
 {
     NiColor center = NiColor_BLACK;
     for (int i = 0; i < 3; ++i) {
-        const NiColor& start = lines[i].ends[0];
-        const NiColor& end = lines[i].ends[1];
+        const NiColor& start = aColorA[i].ends[0];
+        const NiColor& end = aColorA[i].ends[1];
         BSShaderManager_DirectionalAmbientColorsA[i].ends[0] = start;
         BSShaderManager_DirectionalAmbientColorsA[i].ends[1] = end;
         const NiColor sum = start + end;
@@ -777,11 +777,11 @@ void BSShaderManager_SetDirectionalAmbientColors(const AxisLine* lines, const Ni
     }
     BSShaderManager_St_DirectionalAmbientTransform_m_Rotate_m_pEntry_0_v_x.translation = center * (1.0f / 6.0f);
     BSShaderManager_St_DirectionalAmbientTransform_m_Rotate_m_pEntry_0_v_x.scale = 1.0f;
-    BSShaderManager_St_bAmbientSpecularEnabled = weights.x + weights.y + weights.z > 0.0f;
-    BSShaderManager_St_AmbientSpecular_r.x = weights.x;
-    BSShaderManager_St_AmbientSpecular_r.y = weights.y;
-    BSShaderManager_St_AmbientSpecular_r.z = weights.z;
-    BSShaderManager_St_AmbientSpecular_a = scale > 1.0f ? scale : 1.0f;
+    BSShaderManager_St_bAmbientSpecularEnabled = arSpecularTint.x + arSpecularTint.y + arSpecularTint.z > 0.0f;
+    BSShaderManager_St_AmbientSpecular_r.x = arSpecularTint.x;
+    BSShaderManager_St_AmbientSpecular_r.y = arSpecularTint.y;
+    BSShaderManager_St_AmbientSpecular_r.z = arSpecularTint.z;
+    BSShaderManager_St_AmbientSpecular_a = afFresnelTerm > 1.0f ? afFresnelTerm : 1.0f;
 }
 }   // namespace ns_BSShaderManager_SetDirectionalAmbientColors
 
@@ -825,35 +825,35 @@ extern AxisLine BSShaderManager_DirectionalAmbientColorsA[3];
 extern AxisTransform BSShaderManager_St_DirectionalAmbientTransform_m_Rotate_m_pEntry_0_v_x;
 extern AxisPoint NiPoint3_ZERO;
 
-void BSShaderManager_GetDirectionalAmbientColors(AxisLine *lines, bool cached) {
-    if (cached) {
+void BSShaderManager_GetDirectionalAmbientColors(AxisLine *aOutColorsA, bool abOriginalSettings) {
+    if (abOriginalSettings) {
         for (unsigned i = 0; i < 3; ++i)
             for (int j = 0; j < 2; ++j) {
-                lines[i].ends[j] = BSShaderManager_DirectionalAmbientColorsA[i].ends[j];
+                aOutColorsA[i].ends[j] = BSShaderManager_DirectionalAmbientColorsA[i].ends[j];
             }
         return;
     }
 
     for (unsigned axis = 0; axis < 3; ++axis) {
         for (unsigned end = 0; end < 2; ++end) {
-            AxisPoint unit = NiPoint3_ZERO;
-            unit[axis] = end ? 1.0f : -1.0f;
+            AxisPoint normal = NiPoint3_ZERO;
+            normal[axis] = end ? 1.0f : -1.0f;
             const AxisTransform &t = BSShaderManager_St_DirectionalAmbientTransform_m_Rotate_m_pEntry_0_v_x;
             AxisVector offset;
             offset.v[0] = t.translation.x;
             offset.v[1] = t.translation.y;
             offset.v[2] = t.translation.z;
             __declspec(align(16)) float rotated[4];
-            rotated[0] = t.basis[1][0] * unit.y + t.basis[0][0] * unit.x + t.basis[2][0] * unit.z;
-            rotated[1] = t.basis[1][1] * unit.y + t.basis[0][1] * unit.x + t.basis[2][1] * unit.z;
-            rotated[2] = t.basis[1][2] * unit.y + t.basis[0][2] * unit.x + t.basis[2][2] * unit.z;
+            rotated[0] = t.basis[1][0] * normal.y + t.basis[0][0] * normal.x + t.basis[2][0] * normal.z;
+            rotated[1] = t.basis[1][1] * normal.y + t.basis[0][1] * normal.x + t.basis[2][1] * normal.z;
+            rotated[2] = t.basis[1][2] * normal.y + t.basis[0][2] * normal.x + t.basis[2][2] * normal.z;
             AxisVector step;
             step.reg = _mm_mul_ps(_mm_load_ps(rotated), _mm_set1_ps(t.scale));
             AxisVector result = offset + step;
             __m128 point = result.reg;
-            lines[axis].ends[end].x = point.m128_f32[0];
-            lines[axis].ends[end].y = point.m128_f32[1];
-            lines[axis].ends[end].z = point.m128_f32[2];
+            aOutColorsA[axis].ends[end].x = point.m128_f32[0];
+            aOutColorsA[axis].ends[end].y = point.m128_f32[1];
+            aOutColorsA[axis].ends[end].z = point.m128_f32[2];
         }
     }
 }
@@ -903,12 +903,12 @@ extern AxisPoint NiColor_BLACK;
 extern AxisLine BSShaderManager_LocalDirectionalAmbientColorsA[3];
 extern AxisTransform BSShaderManager_St_LocalDirectionalAmbientTransform_m_Rotate_m_pEntry_0_v_x;
 
-void BSShaderManager_SetLocalDirectionalAmbientColors(const AxisLine* lines)
+void BSShaderManager_SetLocalDirectionalAmbientColors(const AxisLine* aColorA)
 {
     AxisPoint center = NiColor_BLACK;
     for (int i = 0; i < 3; ++i) {
-        const AxisPoint& start = lines[i].ends[0];
-        const AxisPoint& end = lines[i].ends[1];
+        const AxisPoint& start = aColorA[i].ends[0];
+        const AxisPoint& end = aColorA[i].ends[1];
         BSShaderManager_LocalDirectionalAmbientColorsA[i].ends[0] = start;
         BSShaderManager_LocalDirectionalAmbientColorsA[i].ends[1] = end;
         const AxisPoint sum = start + end;
@@ -976,11 +976,11 @@ extern AxisLine BSShaderManager_LocalDirectionalAmbientColorsA[3];
 extern AxisTransform BSShaderManager_St_LocalDirectionalAmbientTransform_m_Rotate_m_pEntry_0_v_x;
 extern AxisPoint NiPoint3_ZERO;
 
-void BSShaderManager_GetLocalDirectionalAmbientColors(AxisLine* lines, bool cached) {
-    if (cached) {
+void BSShaderManager_GetLocalDirectionalAmbientColors(AxisLine* aOutColorsA, bool abOriginalSettings) {
+    if (abOriginalSettings) {
         for (unsigned axis = 0; axis < 3; ++axis) {
             for (int end = 0; end < 2; ++end) {
-                lines[axis].ends[end] = BSShaderManager_LocalDirectionalAmbientColorsA[axis].ends[end];
+                aOutColorsA[axis].ends[end] = BSShaderManager_LocalDirectionalAmbientColorsA[axis].ends[end];
             }
         }
         return;
@@ -988,24 +988,24 @@ void BSShaderManager_GetLocalDirectionalAmbientColors(AxisLine* lines, bool cach
 
     for (unsigned axis = 0; axis < 3; ++axis) {
         for (unsigned end = 0; end < 2; ++end) {
-            AxisPoint unit = NiPoint3_ZERO;
-            unit[axis] = end ? 1.0f : -1.0f;
+            AxisPoint normal = NiPoint3_ZERO;
+            normal[axis] = end ? 1.0f : -1.0f;
             const AxisTransform& transform = BSShaderManager_St_LocalDirectionalAmbientTransform_m_Rotate_m_pEntry_0_v_x;
             AxisVector offset;
             offset.coordinates[0] = transform.translation.x;
             offset.coordinates[1] = transform.translation.y;
             offset.coordinates[2] = transform.translation.z;
             AxisVector rotated;
-            rotated.coordinates[0] = transform.basis[1][0] * unit.y + transform.basis[0][0] * unit.x +
-                                     transform.basis[2][0] * unit.z;
-            rotated.coordinates[1] = transform.basis[1][1] * unit.y + transform.basis[0][1] * unit.x +
-                                     transform.basis[2][1] * unit.z;
-            rotated.coordinates[2] = transform.basis[1][2] * unit.y + transform.basis[0][2] * unit.x +
-                                     transform.basis[2][2] * unit.z;
+            rotated.coordinates[0] = transform.basis[1][0] * normal.y + transform.basis[0][0] * normal.x +
+                                     transform.basis[2][0] * normal.z;
+            rotated.coordinates[1] = transform.basis[1][1] * normal.y + transform.basis[0][1] * normal.x +
+                                     transform.basis[2][1] * normal.z;
+            rotated.coordinates[2] = transform.basis[1][2] * normal.y + transform.basis[0][2] * normal.x +
+                                     transform.basis[2][2] * normal.z;
             const AxisVector result = offset + rotated * transform.scale;
-            lines[axis].ends[end].x = result.coordinates[0];
-            lines[axis].ends[end].y = result.coordinates[1];
-            lines[axis].ends[end].z = result.coordinates[2];
+            aOutColorsA[axis].ends[end].x = result.coordinates[0];
+            aOutColorsA[axis].ends[end].y = result.coordinates[1];
+            aOutColorsA[axis].ends[end].z = result.coordinates[2];
         }
     }
 }
@@ -1202,26 +1202,26 @@ struct Parent
 extern uint8_t BSLightingShaderProperty_ms_RTTI;
 extern uint8_t BSGrassShaderProperty_ms_RTTI;
 
-void BSShaderManager_RecursiveSetForcedDarkness(Parent* parent, float value)
+void BSShaderManager_RecursiveSetForcedDarkness(Parent* apObj, float afForcedDarkness)
 {
-    Holder* holder = parent->unk40();
+    Holder* holder = apObj->unk40();
     if (holder)
     {
         FloatTarget* target = holder->target;
         if (target)
         {
             if (target->unk10() == &BSLightingShaderProperty_ms_RTTI || target->unk10() == &BSGrassShaderProperty_ms_RTTI)
-                target->value = value;
+                target->value = afForcedDarkness;
         }
     }
 
-    if (parent->unk20())
+    if (apObj->unk20())
     {
-        for (uint32_t index = 0; index < parent->childCount; ++index)
+        for (uint32_t index = 0; index < apObj->childCount; ++index)
         {
-            Parent* child = parent->children[index];
+            Parent* child = apObj->children[index];
             if (child)
-                BSShaderManager_RecursiveSetForcedDarkness(child, value);
+                BSShaderManager_RecursiveSetForcedDarkness(child, afForcedDarkness);
         }
     }
 }
@@ -1260,10 +1260,10 @@ extern char BSShaderManager_IMap[];
 void* BSVisit_TraverseScenegraphAVObjects_DoAddToInstanceMap(void* object, void** value);
 
 // Calls BSVisit_TraverseScenegraphAVObjects_DoAddToInstanceMap with the address of the global at 0x1438c50c8.
-void* BSShaderManager_AddToMapForInstancing(NiNode* object)
+void* BSShaderManager_AddToMapForInstancing(NiNode* apSceneRoot)
 {
-    void* value = BSShaderManager_IMap;
-    return BSVisit_TraverseScenegraphAVObjects_DoAddToInstanceMap(object, &value);
+    void* addToInstanceMap = BSShaderManager_IMap;
+    return BSVisit_TraverseScenegraphAVObjects_DoAddToInstanceMap(apSceneRoot, &addToInstanceMap);
 }
 }   // namespace ns_BSShaderManager_AddToMapForInstancing
 
@@ -1546,10 +1546,10 @@ namespace ns_BSShaderManager_lambda_c2cd3784_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
-bool BSShaderManager_lambda_c2cd3784_operator_call(unsigned int* apValue, void** appObject)
+bool BSShaderManager_lambda_c2cd3784_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_BSShaderManager_lambda_c2cd3784_operator_call
@@ -1560,9 +1560,9 @@ namespace ns_BSShaderManager_lambda_641810c8_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool BSShaderManager_lambda_641810c8_operator_call(void*, void** handle)
+bool BSShaderManager_lambda_641810c8_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
     return true;
 }
 }   // namespace ns_BSShaderManager_lambda_641810c8_operator_call
@@ -1572,9 +1572,9 @@ namespace ns_BSShaderManager_lambda_641810c8_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool BSShaderManager_lambda_641810c8_helper_func_cdecl(void* apArg)
+bool BSShaderManager_lambda_641810c8_helper_func_cdecl(void* aHandle)
 {
-	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, apArg);
+	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
 	return true;
 }
 }   // namespace ns_BSShaderManager_lambda_641810c8_helper_func_cdecl
@@ -1596,13 +1596,13 @@ struct Map {
     bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BSTArray_BSShaderManager(Node* buckets, uint32_t hash, const uint64_t* key, uint64_t* outVal);
 };
 
-bool Map::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BSTArray_BSShaderManager(Node* buckets, uint32_t hash, const uint64_t* key, uint64_t* outVal) {
+bool Map::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BSTArray_BSShaderManager(Node* apTable, uint32_t auiHashValue, const uint64_t* aKey, uint64_t* aValue) {
     Node* found = 0;
-    if (buckets) {
-        Node* nd = &buckets[(capacity - 1) & hash];
+    if (apTable) {
+        Node* nd = &apTable[(capacity - 1) & auiHashValue];
         if (nd && nd->next) {
             do {
-                if (nd->key == *key) {
+                if (nd->key == *aKey) {
                     found = nd;
                     break;
                 }
@@ -1612,7 +1612,7 @@ bool Map::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BSTArray_BSSh
     }
     bool ok = (found != 0);
     if (ok) {
-        *outVal = found->val;
+        *aValue = found->val;
     }
     return ok;
 }
@@ -1643,7 +1643,7 @@ void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 
 // Runs a callback over each occupied slot, optionally frees the storage, then syncs the counters.
-void BSTScatterTableBase_KillTable_BSReloadShaderI(Container* container, void (*callback)(Slot*, void**), bool release)
+void BSTScatterTableBase_KillTable_BSReloadShaderI(Container* container, void (*aFunctor)(Slot*, void**), bool abFreeMemory)
 {
     Slot* slot = container->data;
     if (slot) {
@@ -1652,14 +1652,14 @@ void BSTScatterTableBase_KillTable_BSReloadShaderI(Container* container, void (*
             do {
                 --remaining;
                 if (slot->field_10) {
-                    callback(slot, &slot->field_08);
+                    aFunctor(slot, &slot->field_08);
                     slot->field_10 = 0;
                     BSFixedString_dtor(slot);
                 }
                 ++slot;
             } while (remaining != 0);
         }
-        if (release) {
+        if (abFreeMemory) {
             void* memory = container->data;
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -1685,7 +1685,7 @@ extern PoolAllocator MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(PoolAllocator* allocator, int* state);
 void MemoryManager_Deallocate(PoolAllocator* allocator, void* block, int flags);
 
-void BSTScatterTableBase_KillTable_uint64_BSGeometry(PoolOwner* owner, void (*release)(PoolEntry*, void*), bool freeEntries)
+void BSTScatterTableBase_KillTable_uint64_BSGeometry(PoolOwner* owner, void (*aFunctor)(PoolEntry*, void*), bool abFreeMemory)
 {
     PoolEntry* entry = owner->entries;
     if (entry != 0) {
@@ -1693,12 +1693,12 @@ void BSTScatterTableBase_KillTable_uint64_BSGeometry(PoolOwner* owner, void (*re
         while (remaining != 0) {
             remaining--;
             if (entry->handle != 0) {
-                release(entry, entry->payload);
+                aFunctor(entry, entry->payload);
                 entry->handle = 0;
             }
             entry++;
         }
-        if (freeEntries) {
+        if (abFreeMemory) {
             PoolEntry* block = owner->entries;
             if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -1749,7 +1749,7 @@ void MemoryManager_UpdateInitState(uint64_t* global, int* flag);
 void MemoryManager_Deallocate(uint64_t* global, OwnedObject* block, int mode);
 
 // Hands every chained entry to the owner, then frees the bucket block when asked to.
-void BSTScatterTableBase_KillTable_lambda_76939555(HashMap* map, EntryOwner* owner, bool freeBuckets)
+void BSTScatterTableBase_KillTable_lambda_76939555(HashMap* map, EntryOwner* aFunctor, bool abFreeMemory)
 {
     MapEntry* entry = map->buckets;
     if (entry != 0) {
@@ -1758,13 +1758,13 @@ void BSTScatterTableBase_KillTable_lambda_76939555(HashMap* map, EntryOwner* own
             do {
                 --remaining;
                 if (entry->next != 0) {
-                    BSShaderManager_lambda_76939555_operator_call(owner, entry->key, entry->value);
+                    BSShaderManager_lambda_76939555_operator_call(aFunctor, entry->key, entry->value);
                     entry->next = 0;
                 }
                 ++entry;
             } while (remaining != 0);
         }
-        if (freeBuckets) {
+        if (abFreeMemory) {
             entry = map->buckets;
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -1804,21 +1804,21 @@ struct BSTScatterTable {
 
 bool BSTScatterTable::BSTScatterTableKernel_SetAt_uint64_BSTArray_BSGeometry_NoOpPreviousValueFunctor(
     ScatterTableEntry* entries,
-    uint32_t           hash,
-    const uint64_t*    key,
-    const uint64_t*    value) {
+    uint32_t           auiHashValue,
+    const uint64_t*    aKey,
+    const uint64_t*    aValue) {
     bool result = false;
     if (entries) {
-        ScatterTableEntry* entry = &entries[hash & (capacity - 1)];
+        ScatterTableEntry* entry = &entries[auiHashValue & (capacity - 1)];
         if (!entry->next) {
-            entry->Set(*key, *value, sentinel);
+            entry->Set(*aKey, *aValue, sentinel);
             --freeCount;
             result = true;
         } else {
             ScatterTableEntry* cur = entry;
             do {
-                if (cur->key == *key) {
-                    cur->value = *value;
+                if (cur->key == *aKey) {
+                    cur->value = *aValue;
                     result     = true;
                     break;
                 }
@@ -1832,7 +1832,7 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_uint64_BSTArray_BSGeometry_NoO
                     BSCRC32_GenerateCRC_uint64(&existingHash, entry->key, 0);
                     ScatterTableEntry* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
-                        freeEntry->Set(*key, *value, entry->next);
+                        freeEntry->Set(*aKey, *aValue, entry->next);
                         entry->next = freeEntry;
                     } else {
                         while (home->next != entry) {
@@ -1844,7 +1844,7 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_uint64_BSTArray_BSGeometry_NoO
                             entry,
                             sizeof(ScatterTableEntry));
                         home->next = freeEntry;
-                        entry->Set(*key, *value, sentinel);
+                        entry->Set(*aKey, *aValue, sentinel);
                     }
                     result = true;
                 }
@@ -1862,12 +1862,12 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_uint64_BSTArray_BSGeometry_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
 
 // Inserts a key and value into the table, growing it until the insert succeeds.
-void BSTScatterTableBase_SetAtImpl_uint64_BSTArray_BSGeometry_BSTScatterTableKernel(ScatterTable* table, const uint64_t* key, uint64_t value, uint64_t extra)
+void BSTScatterTableBase_SetAtImpl_uint64_BSTArray_BSGeometry_BSTScatterTableKernel(ScatterTable* table, const uint64_t* aKey, uint64_t aValue, uint64_t arPreviousValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_uint64_BSTArray_BSGeometry_NoOpPreviousValueFunctor(table, table->entries, keyHash, key, value, extra)) {
+    while (!BSTScatterTableKernel_SetAt_uint64_BSTArray_BSGeometry_NoOpPreviousValueFunctor(table, table->entries, keyHash, aKey, aValue, arPreviousValue)) {
         BSTScatterTableBase_Rehash_BSTArray_BSGeometry(table);
     }
 }
@@ -1880,16 +1880,16 @@ struct TraversalVisitor;
 int DoAddToInstanceMap_operator_call(TraversalVisitor* visitor, TraversalNode* node);
 
 // Visit a node, then its children in order, stopping early on a result of 1; a result of 2 skips the node.
-int BSVisit_TraverseScenegraphAVObjects_DoAddToInstanceMap(TraversalNode* node, TraversalVisitor* visitor)
+int BSVisit_TraverseScenegraphAVObjects_DoAddToInstanceMap(TraversalNode* apAVObject, TraversalVisitor* visitor)
 {
     unsigned int index = 0;
     int result = 0;
-    if (node) {
-        result = DoAddToInstanceMap_operator_call(visitor, node);
+    if (apAVObject) {
+        result = DoAddToInstanceMap_operator_call(visitor, apAVObject);
         if (result == 2) {
             result = 0;
         } else {
-            TraversalChildren* group = node->GetChildren();
+            TraversalChildren* group = apAVObject->GetChildren();
             if (group) {
                 unsigned int count = group->childCount;
                 for (; index < count && result != 1; ++index) {
@@ -1933,13 +1933,13 @@ struct Node {
 int SetEmittanceFunctor_operator_call(void* visitor, Leaf* leaf);
 
 // Walks the object and its children depth first, handing every leaf to the visitor until it answers 1.
-int BSVisit_TraverseScenegraphGeometries_SetEmittanceFunctor(NiAVObject* object, void* visitor)
+int BSVisit_TraverseScenegraphGeometries_SetEmittanceFunctor(NiAVObject* apAVObject, void* visitor)
 {
     int result = 0;
-    if (object) {
-        if (Leaf* leaf = object->AsLeaf()) {
+    if (apAVObject) {
+        if (Leaf* leaf = apAVObject->AsLeaf()) {
             result = SetEmittanceFunctor_operator_call(visitor, leaf);
-        } else if (Node* node = object->AsNode()) {
+        } else if (Node* node = apAVObject->AsNode()) {
             uint32_t count = node->count;
             for (uint32_t i = 0; i < count; ++i) {
                 if (result == 1)
@@ -1983,13 +1983,13 @@ struct Node {
 int SetExternalEmittanceFunctor_operator_call(void* visitor, Leaf* leaf);
 
 // Walks the object and its children depth first, handing every leaf to the visitor until it answers 1.
-int BSVisit_TraverseScenegraphGeometries_SetExternalEmittanceFunctor(NiAVObject* object, void* visitor)
+int BSVisit_TraverseScenegraphGeometries_SetExternalEmittanceFunctor(NiAVObject* apAVObject, void* visitor)
 {
     int result = 0;
-    if (object) {
-        if (Leaf* leaf = object->AsLeaf()) {
+    if (apAVObject) {
+        if (Leaf* leaf = apAVObject->AsLeaf()) {
             result = SetExternalEmittanceFunctor_operator_call(visitor, leaf);
-        } else if (Node* node = object->AsNode()) {
+        } else if (Node* node = apAVObject->AsNode()) {
             uint32_t count = node->count;
             for (uint32_t i = 0; i < count; ++i) {
                 if (result == 1)
@@ -2075,8 +2075,8 @@ struct Setting {
     Setting(void* a2, void* a3);
 };
 
-Setting::Setting(void* a2, void* a3)
-    : defVal(a2), name(a3), vtbl(SettingT_INIPrefSettingCollection_vftable)
+Setting::Setting(void* apID, void* apString)
+    : defVal(apID), name(apString), vtbl(SettingT_INIPrefSettingCollection_vftable)
 {
     uint32_t saved = etMemContextS;
     etMemContextS = 0x63;
@@ -2389,18 +2389,18 @@ struct RefCell42a {
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BSInstanceGroup_operator_assign(RefCell42a* self, RefCounted42a* next)
+RefCell42a* NiPointer_BSInstanceGroup_operator_assign(RefCell42a* self, RefCounted42a* apObject)
 {
     RefCounted42a* prev = self->held;
 
-    if (prev != next) {
-        if (next != NULL) {
-            _InterlockedIncrement(&next->count);
+    if (prev != apObject) {
+        if (apObject != NULL) {
+            _InterlockedIncrement(&apObject->count);
         }
-        self->held = next;
+        self->held = apObject;
         if (prev != NULL) {
             if (_InterlockedDecrement(&prev->count) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(next));
+                prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -2426,18 +2426,18 @@ struct RefCell42a {
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BSShader_operator_assign(RefCell42a* self, RefCounted42a* next)
+RefCell42a* NiPointer_BSShader_operator_assign(RefCell42a* self, RefCounted42a* apObject)
 {
     RefCounted42a* prev = self->held;
 
-    if (prev != next) {
-        if (next != NULL) {
-            _InterlockedIncrement(&next->count);
+    if (prev != apObject) {
+        if (apObject != NULL) {
+            _InterlockedIncrement(&apObject->count);
         }
-        self->held = next;
+        self->held = apObject;
         if (prev != NULL) {
             if (_InterlockedDecrement(&prev->count) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(next));
+                prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -2603,60 +2603,60 @@ int DoAddToInstanceMap_operator_call(Batcher* self, Object* object)
                     if (textureSet)
                         _InterlockedIncrement(&textureSet->refCount);
 
-                    MaterialKey key;
-                    key.type = material->GetType();
+                    MaterialKey db;
+                    db.type = material->GetType();
                     if (textureSet) {
-                        BSCRC32_GenerateCRC_char_ForceCaseMode(&key.textures[0], textureSet->GetTexturePath(0), 2, 0);
-                        BSCRC32_GenerateCRC_char_ForceCaseMode(&key.textures[1], textureSet->GetTexturePath(1), 2, 0);
-                        BSCRC32_GenerateCRC_char_ForceCaseMode(&key.textures[2], textureSet->GetTexturePath(2), 2, 0);
-                        BSCRC32_GenerateCRC_char_ForceCaseMode(&key.textures[3], textureSet->GetTexturePath(7), 2, 0);
-                        BSCRC32_GenerateCRC_char_ForceCaseMode(&key.textures[4], textureSet->GetTexturePath(4), 2, 0);
-                        BSCRC32_GenerateCRC_char_ForceCaseMode(&key.textures[5], textureSet->GetTexturePath(2), 2, 0);
+                        BSCRC32_GenerateCRC_char_ForceCaseMode(&db.textures[0], textureSet->GetTexturePath(0), 2, 0);
+                        BSCRC32_GenerateCRC_char_ForceCaseMode(&db.textures[1], textureSet->GetTexturePath(1), 2, 0);
+                        BSCRC32_GenerateCRC_char_ForceCaseMode(&db.textures[2], textureSet->GetTexturePath(2), 2, 0);
+                        BSCRC32_GenerateCRC_char_ForceCaseMode(&db.textures[3], textureSet->GetTexturePath(7), 2, 0);
+                        BSCRC32_GenerateCRC_char_ForceCaseMode(&db.textures[4], textureSet->GetTexturePath(4), 2, 0);
+                        BSCRC32_GenerateCRC_char_ForceCaseMode(&db.textures[5], textureSet->GetTexturePath(2), 2, 0);
                     } else {
-                        key.textures[0] = 0;
-                        key.textures[1] = 0;
-                        key.textures[2] = 0;
-                        key.textures[3] = 0;
-                        key.textures[4] = 0;
-                        key.textures[5] = 0;
+                        db.textures[0] = 0;
+                        db.textures[1] = 0;
+                        db.textures[2] = 0;
+                        db.textures[3] = 0;
+                        db.textures[4] = 0;
+                        db.textures[5] = 0;
                     }
                     if (alpha) {
-                        key.blend = alpha->flags & 1;
-                        key.srcBlend = (alpha->flags >> 1) & 0xf;
-                        key.dstBlend = (alpha->flags >> 5) & 0xf;
+                        db.blend = alpha->flags & 1;
+                        db.srcBlend = (alpha->flags >> 1) & 0xf;
+                        db.dstBlend = (alpha->flags >> 5) & 0xf;
                     } else {
-                        key.blend = false;
-                        key.srcBlend = 6;
-                        key.dstBlend = 7;
+                        db.blend = false;
+                        db.srcBlend = 6;
+                        db.dstBlend = 7;
                     }
-                    key.flagA = (shader->flags & 0x4000000) > 0;
-                    key.flagB = (shader->flags & 0x1000) > 0;
-                    key.flagC = (shader->flags & 0x2000000000000000ULL) > 0;
+                    db.flagA = (shader->flags & 0x4000000) > 0;
+                    db.flagB = (shader->flags & 0x1000) > 0;
+                    db.flagC = (shader->flags & 0x2000000000000000ULL) > 0;
 
-                    uint32_t crc = 0;
-                    BSCRC32_GenerateCRC(&crc, &key, sizeof(key), 0);
-                    uint64_t id = ((uint64_t)crc << 32) | shape->vertexDesc;
+                    uint32_t uipropCRC = 0;
+                    BSCRC32_GenerateCRC(&uipropCRC, &db, sizeof(db), 0);
+                    uint64_t id = ((uint64_t)uipropCRC << 32) | shape->vertexDesc;
 
-                    uint64_t key2 = id;
+                    uint64_t ikey = id;
 
                     ShapeList* list;
-                    ShapeList* slot;
-                    if (self->table->map.Lookup(id, slot)) {
-                        list = slot;
+                    ShapeList* pgeomarray;
+                    if (self->table->map.Lookup(id, pgeomarray)) {
+                        list = pgeomarray;
                     } else {
                         list = (ShapeList*)AllocateDefaultAlignedBytes(sizeof(ShapeList));
                         if (list) {
                             BSTArrayHeapAllocator_ctor(list);
                             BSTArrayBase_ctor(static_cast<BSTArrayBase*>(list));
-                            slot = list;
+                            pgeomarray = list;
                         } else {
                             list = 0;
-                            slot = 0;
+                            pgeomarray = 0;
                         }
                         BatchMap* map = &self->table->map;
                         uint32_t hash = HashKey(id);
                         uint8_t out;
-                        while (!BSTScatterTableKernel_SetAt_uint64_BSTArray_BSGeometry_NoOpPreviousValueFunctor(map, map->entries, hash, &key2, &slot, &out))
+                        while (!BSTScatterTableKernel_SetAt_uint64_BSTArray_BSGeometry_NoOpPreviousValueFunctor(map, map->entries, hash, &ikey, &pgeomarray, &out))
                             BSTScatterTableBase_Rehash_BSTArray_BSGeometry(map);
                     }
                     uint32_t index = list->AddUninitialized(BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>(list), list->capacity, sizeof(Shape*));
@@ -2716,9 +2716,9 @@ struct Source
 extern "C" char BSLightingShaderProperty_ms_RTTI;
 
 // Copies the triple into a matching target of the right type.  src: reasoned name
-int32_t SetEmittanceFunctor_operator_call(Source* pSource, Arg* pArg)
+int32_t SetEmittanceFunctor_operator_call(Source* pSource, Arg* apGeometry)
 {
-    Target* pTarget = pArg->m_pTarget;
+    Target* pTarget = apGeometry->m_pTarget;
     if (pTarget != NULL)
     {
         uint64_t uiFlags = pTarget->m_uiFlags;
@@ -2960,12 +2960,12 @@ struct BSTEventSinkAnimationDataCleanupEventPtrArray : BSTArrayHeapAllocator, BS
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkAnimationDataCleanupEventPtrArray::BSTArray_BSGeometry_BSTArrayHeapAllocator_Add(BSTEventSinkAnimationDataCleanupEvent* const& item)
+uint32_t BSTEventSinkAnimationDataCleanupEventPtrArray::BSTArray_BSGeometry_BSTArrayHeapAllocator_Add(BSTEventSinkAnimationDataCleanupEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkAnimationDataCleanupEvent*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkAnimationDataCleanupEvent**>(data)[index]) BSTEventSinkAnimationDataCleanupEvent*(item);
+        new (&static_cast<BSTEventSinkAnimationDataCleanupEvent**>(data)[index]) BSTEventSinkAnimationDataCleanupEvent*(aValue);
     }
     return index;
 }
@@ -2981,12 +2981,12 @@ struct BSShaderTextureSetPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSShaderTextureSetPtrArray::Add(BSShaderTextureSet* const& item)
+uint32_t BSShaderTextureSetPtrArray::Add(BSShaderTextureSet* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSShaderTextureSet*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSShaderTextureSet**>(data)[index]) BSShaderTextureSet*(item);
+        new (&static_cast<BSShaderTextureSet**>(data)[index]) BSShaderTextureSet*(aValue);
     }
     return index;
 }
@@ -3079,13 +3079,13 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
-void* BSTScatterTableHeapAllocator_Allocate_BSTArray_BSGeometry(ArrayAllocator*, uint32_t count)
+void* BSTScatterTableHeapAllocator_Allocate_BSTArray_BSGeometry(ArrayAllocator*, uint32_t auiCount)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     const size_t elementSize = 24;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
+    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BSTArray_BSGeometry
 
@@ -3099,10 +3099,10 @@ struct BSGeometryPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSGeometryPtrArray::Clear(bool freeMemory)
+void BSGeometryPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -3120,10 +3120,10 @@ struct BSShaderTextureSetPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSShaderTextureSetPtrArray::Clear(bool freeMemory)
+void BSShaderTextureSetPtrArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -3151,7 +3151,7 @@ struct ScrapArr {
 };
 
 // src: reasoned name (clear 24-byte refcounted scrap array, optionally freeing buffer)
-void ScrapArr::BSTArray_NiPointer_BSInstanceGroup_BSTArrayHeapAllocator_Clear(bool freeMem) {
+void ScrapArr::BSTArray_NiPointer_BSInstanceGroup_BSTArrayHeapAllocator_Clear(bool abFreeMemory) {
     Elem8* p = data;
     if (p) {
         if (size) {
@@ -3164,7 +3164,7 @@ void ScrapArr::BSTArray_NiPointer_BSInstanceGroup_BSTArrayHeapAllocator_Clear(bo
                 --i;
             } while (i);
         }
-        if (freeMem) {
+        if (abFreeMemory) {
             BSTArrayHeapAllocator_Deallocate();
         }
         size = 0;
@@ -3182,12 +3182,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_BSReloadShaderI(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_BSReloadShaderI(void*, void* apBlock)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSReloadShaderI
 
@@ -3201,12 +3201,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_BSTArray_BSGeometry(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_BSTArray_BSGeometry(void*, void* apBlock)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSTArray_BSGeometry
 
@@ -3248,12 +3248,12 @@ struct HashTable {
     TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BSTArray_BSShaderManager_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
 };
 
-TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BSTArray_BSShaderManager_2(TableEntry* table, uint32_t hash, const uint64_t& key) const {
+TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BSTArray_BSShaderManager_2(TableEntry* apTable, uint32_t aHashValue, const uint64_t& aKey) const {
     TableEntry* res = 0;
-    if (table) {
-        TableEntry* entry = &table[hash & (capacity - 1)];
+    if (apTable) {
+        TableEntry* entry = &apTable[aHashValue & (capacity - 1)];
         if (entry && entry->next) {
-            uint64_t k = key;
+            uint64_t k = aKey;
             do {
                 if (entry->key == k) {
                     res = entry;
@@ -3282,16 +3282,16 @@ struct HashMap
     HashEntry* entries;
 };
 
-bool BSTScatterTableBase_GetAtImpl_BSTArray_BSGeometry(HashMap* map, const uint64_t* key, uint64_t* value)
+bool BSTScatterTableBase_GetAtImpl_BSTArray_BSGeometry(HashMap* map, const uint64_t* aKey, uint64_t* aValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
     HashEntry* found = nullptr;
     if (map->entries) {
         HashEntry* entry = &map->entries[hash & (map->capacity - 1)];
         if (entry && entry->next) {
             do {
-                if (entry->key == *key) {
+                if (entry->key == *aKey) {
                     found = entry;
                     break;
                 }
@@ -3301,7 +3301,7 @@ bool BSTScatterTableBase_GetAtImpl_BSTArray_BSGeometry(HashMap* map, const uint6
     }
     bool result = found != nullptr;
     if (result) {
-        *value = found->value;
+        *aValue = found->value;
     }
     return result;
 }
@@ -3558,13 +3558,13 @@ extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSTArray_BSGeometry(Scatt
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_uint64_BSTArray_BSGeometry_BSTScatterTableHeapAllocator(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
+bool BSTScatterTableKernel_SetAt_uint64_BSTArray_BSGeometry_BSTScatterTableHeapAllocator(ScatterTable* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
+        ScatterEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
         if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), source, sizeof(*source));
+            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
             bucket->next = table->chainEnd;
             --table->freeCount;
             inserted = true;
@@ -3574,7 +3574,7 @@ bool BSTScatterTableKernel_SetAt_uint64_BSTArray_BSGeometry_BSTScatterTableHeapA
             BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
             ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), source, sizeof(*source));
+                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
                 freeEntry->next = bucket->next;
                 bucket->next = freeEntry;
             } else {
@@ -3583,7 +3583,7 @@ bool BSTScatterTableKernel_SetAt_uint64_BSTArray_BSGeometry_BSTScatterTableHeapA
                 }
                 memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
                 home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), source, sizeof(*source));
+                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
                 bucket->next = table->chainEnd;
             }
             inserted = true;
@@ -3599,13 +3599,13 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_uint64_BSTArray_BSGeometry_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_BSTArray_BSGeometry(HashMap* map);
 
-void BSTScatterTableBase_SetAtImpl_uint64_BSTArray_BSGeometry_BSTScatterTableHeapAllocator(HashMap* map, void** key, void** value)
+void BSTScatterTableBase_SetAtImpl_uint64_BSTArray_BSGeometry_BSTScatterTableHeapAllocator(HashMap* map, void** aKey, void** aValue)
 {
     bool result;
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_uint64_BSTArray_BSGeometry_NoOpPreviousValueFunctor(map, map->entries, keyHash, key, value, &result))
+    while (!BSTScatterTableKernel_SetAt_uint64_BSTArray_BSGeometry_NoOpPreviousValueFunctor(map, map->entries, keyHash, aKey, aValue, &result))
         BSTScatterTableBase_Rehash_BSTArray_BSGeometry(map);
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_uint64_BSTArray_BSGeometry_BSTScatterTableHeapAllocator

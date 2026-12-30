@@ -382,12 +382,12 @@ public:
     NiTimeController* next;
 };
 
-bool NiTimeController::NiTimeController_RegisterStreamables(NiStream& stream)
+bool NiTimeController::NiTimeController_RegisterStreamables(NiStream& kStream)
 {
-    if (!NiObject::NiObject_RegisterStreamables(stream))
+    if (!NiObject::NiObject_RegisterStreamables(kStream))
         return false;
     if (next)
-        next->RegisterStreamables(stream);
+        next->RegisterStreamables(kStream);
     return true;
 }
 }   // namespace ns_NiTimeController_RegisterStreamables
@@ -578,12 +578,12 @@ public:
     float lastTime;
 };
 
-void NiTimeController::NiTimeController_Start(float time)
+void NiTimeController::NiTimeController_Start(float fTime)
 {
     flags.Set(kActive);
     lastTime = -FLT_MAX;
     if (flags.Test(kAppInit))
-        startTime = time;
+        startTime = fTime;
 }
 }   // namespace ns_NiTimeController_Start
 
@@ -668,21 +668,21 @@ struct Object4
 void NiObjectNET_PrependController(void*, void*);
 void NiObjectNET_RemoveController(void*, void*);
 
-void NiTimeController_SetTarget(NiTimeController* apArg1, Object3* apArg2)
+void NiTimeController_SetTarget(NiTimeController* apArg1, Object3* pkTarget)
 {
     void* value;
     Object4* cur;
-    if (apArg1->m_pkTarget != (void*)apArg2)
+    if (apArg1->m_pkTarget != (void*)pkTarget)
     {
         _InterlockedIncrement((long*)&apArg1->m_uiRefCount);
         if (apArg1->m_pkTarget != 0 && apArg1->m_pkTarget->m_spControllers != 0)
         {
             NiObjectNET_RemoveController(apArg1->m_pkTarget, apArg1);
         }
-        apArg1->m_pkTarget = (NiObjectNET*)apArg2;
-        if (apArg2 != 0)
+        apArg1->m_pkTarget = (NiObjectNET*)pkTarget;
+        if (pkTarget != 0)
         {
-            value = apArg2->m18;
+            value = pkTarget->m18;
             cur = (Object4*)value;
             while (cur != 0)
             {
@@ -692,7 +692,7 @@ void NiTimeController_SetTarget(NiTimeController* apArg1, Object3* apArg2)
                 }
                 cur = (Object4*)cur->m40;
             }
-            NiObjectNET_PrependController(apArg2, apArg1);
+            NiObjectNET_PrependController(pkTarget, apArg1);
         }
         L_5d: ;
         long count0 = _InterlockedDecrement((long*)&apArg1->m_uiRefCount);
@@ -706,7 +706,7 @@ void NiTimeController_SetTarget(NiTimeController* apArg1, Object3* apArg2)
 
 // @f4 0x141ba6a70
 namespace ns_NiTimeController_StartAnimations_float {
-extern const float real_ff7fffff;struct Controller{virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual void v4();virtual void v5();virtual void v6();virtual void v7();virtual void v8();virtual void v9();virtual void v10();virtual void v11();virtual void v12();virtual void v13();virtual void v14();virtual void v15();virtual void v16();virtual void v17();virtual void v18();virtual void v19();virtual void v20();virtual void v21();virtual void v22();virtual void v23();virtual void v24();virtual void v25();virtual void v26();virtual void v27();virtual void v28();virtual void v29();virtual void v30();virtual void v31();virtual void v32();virtual void v33();virtual void v34();virtual void v35();virtual void v36();virtual void v37();virtual void v38();virtual void v39();virtual void Update(float);void* p8;void* p10;void* p18;void* p20;void* p28;void* p30;void* p38;Controller* next;};struct Object;struct PairNode;struct Object{virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual Object* GetNode();virtual void v5();virtual void v6();virtual void v7();virtual PairNode* GetPair();void* p8;void* p10;Controller* controller;void* p20;void* p28;void* p30;void* p38;void* p40;void* p48;void* p50;void* p58;void* p60;void* p68;void* p70;void* p78;void* p80;void* p88;void* p90;void* p98;void* pa0;void* pa8;void* pb0;void* pb8;void* pc0;void* pc8;void* pd0;void* pd8;void* pe0;void* pe8;void* pf0;void* pf8;void* p100;void* p108;void* p110;void* p118;void* p120;Object** children;unsigned short capacity,end,count,grow;void NiTimeController_StartAnimations_float(float time);};struct PairNode{void* p0;void* p8;void* p10;void* p18;void* p20;void* p28;void* p30;void* p38;void* p40;void* p48;void* p50;void* p58;void* p60;void* p68;void* p70;void* p78;void* p80;void* p88;void* p90;void* p98;void* pa0;void* pa8;void* pb0;void* pb8;void* pc0;void* pc8;void* pd0;void* pd8;void* pe0;void* pe8;void* pf0;void* pf8;void* p100;void* p108;void* p110;void* p118;void* p120;void* p128;Object* first;Object* second;};void Object::NiTimeController_StartAnimations_float(float time){Controller* c=controller;while(c){c->Update(time);c=c->next;}PairNode* p=GetPair();if(p){if(p->second&&p->second->controller)p->second->NiTimeController_StartAnimations_float(time);if(p->first&&p->first->controller)p->first->NiTimeController_StartAnimations_float(time);}if(GetNode()){for(unsigned i=0;i<end;++i){Object* child=children[i];if(child)child->NiTimeController_StartAnimations_float(time);}}}
+extern const float real_ff7fffff;struct Controller{virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual void v4();virtual void v5();virtual void v6();virtual void v7();virtual void v8();virtual void v9();virtual void v10();virtual void v11();virtual void v12();virtual void v13();virtual void v14();virtual void v15();virtual void v16();virtual void v17();virtual void v18();virtual void v19();virtual void v20();virtual void v21();virtual void v22();virtual void v23();virtual void v24();virtual void v25();virtual void v26();virtual void v27();virtual void v28();virtual void v29();virtual void v30();virtual void v31();virtual void v32();virtual void v33();virtual void v34();virtual void v35();virtual void v36();virtual void v37();virtual void v38();virtual void v39();virtual void Update(float);void* p8;void* p10;void* p18;void* p20;void* p28;void* p30;void* p38;Controller* next;};struct Object;struct PairNode;struct Object{virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual Object* GetNode();virtual void v5();virtual void v6();virtual void v7();virtual PairNode* GetPair();void* p8;void* p10;Controller* controller;void* p20;void* p28;void* p30;void* p38;void* p40;void* p48;void* p50;void* p58;void* p60;void* p68;void* p70;void* p78;void* p80;void* p88;void* p90;void* p98;void* pa0;void* pa8;void* pb0;void* pb8;void* pc0;void* pc8;void* pd0;void* pd8;void* pe0;void* pe8;void* pf0;void* pf8;void* p100;void* p108;void* p110;void* p118;void* p120;Object** children;unsigned short capacity,end,count,grow;void NiTimeController_StartAnimations_float(float time);};struct PairNode{void* p0;void* p8;void* p10;void* p18;void* p20;void* p28;void* p30;void* p38;void* p40;void* p48;void* p50;void* p58;void* p60;void* p68;void* p70;void* p78;void* p80;void* p88;void* p90;void* p98;void* pa0;void* pa8;void* pb0;void* pb8;void* pc0;void* pc8;void* pd0;void* pd8;void* pe0;void* pe8;void* pf0;void* pf8;void* p100;void* p108;void* p110;void* p118;void* p120;void* p128;Object* first;Object* second;};void Object::NiTimeController_StartAnimations_float(float fTime){Controller* c=controller;while(c){c->Update(fTime);c=c->next;}PairNode* p=GetPair();if(p){if(p->second&&p->second->controller)p->second->NiTimeController_StartAnimations_float(fTime);if(p->first&&p->first->controller)p->first->NiTimeController_StartAnimations_float(fTime);}if(GetNode()){for(unsigned i=0;i<end;++i){Object* child=children[i];if(child)child->NiTimeController_StartAnimations_float(fTime);}}}
 }   // namespace ns_NiTimeController_StartAnimations_float
 
 // @f4 0x141ba6b50
@@ -947,11 +947,11 @@ public:
     NiTimeController* nextController;
 };
 
-void NiTimeController::NiTimeController_ProcessClone(NiCloningProcess& cloning)
+void NiTimeController::NiTimeController_ProcessClone(NiCloningProcess& kCloning)
 {
-    NiObject::NiObject_ProcessClone(cloning);
+    NiObject::NiObject_ProcessClone(kCloning);
     if (nextController)
-        nextController->ProcessClone(cloning);
+        nextController->ProcessClone(kCloning);
 }
 }   // namespace ns_NiTimeController_ProcessClone
 
@@ -968,9 +968,9 @@ struct NiBinaryStream
 	__int64 m_uiAbsoluteCurrentPos;
 };
 
-void NiBinaryStreamLoad_NiTFlags_unsigned_short_NiTimeController(NiBinaryStream* apThis, void* apValue, unsigned int auiCount)
+void NiBinaryStreamLoad_NiTFlags_unsigned_short_NiTimeController(NiBinaryStream* is, void* apValue, unsigned int auiNumEls)
 {
-	apThis->m_uiAbsoluteCurrentPos += apThis->Op(apValue, static_cast<unsigned __int64>(auiCount) * 2);
+	is->m_uiAbsoluteCurrentPos += is->Op(apValue, static_cast<unsigned __int64>(auiNumEls) * 2);
 }
 }   // namespace ns_NiBinaryStreamLoad_NiTFlags_unsigned_short_NiTimeController
 
@@ -992,10 +992,10 @@ struct Stream
     void NiBinaryStreamSave_NiTFlags_unsigned_short_NiTimeController(wchar_t* buffer, uint32_t characterCount);
 };
 
-void Stream::NiBinaryStreamSave_NiTFlags_unsigned_short_NiTimeController(wchar_t* buffer, uint32_t characterCount)
+void Stream::NiBinaryStreamSave_NiTFlags_unsigned_short_NiTimeController(wchar_t* pValue, uint32_t uiNumEls)
 {
-    const uint32_t byteCount = characterCount * sizeof(wchar_t);
-    position += dispatch->Transfer(this, buffer, byteCount);
+    const uint32_t byteCount = uiNumEls * sizeof(wchar_t);
+    position += dispatch->Transfer(this, pValue, byteCount);
 }
 }   // namespace ns_NiBinaryStreamSave_NiTFlags_unsigned_short_NiTimeController
 
@@ -1021,10 +1021,10 @@ struct Reader {
 };
 
 // Reads 2 bytes and moves the stream on by what was read.
-void Reader::NiStreamLoadBinary_NiTFlags_unsigned_short_NiTimeController(void* buffer)
+void Reader::NiStreamLoadBinary_NiTFlags_unsigned_short_NiTimeController(void* value)
 {
     Stream* s = stream;
-    s->position += s->Read(buffer, 2);
+    s->position += s->Read(value, 2);
 }
 }   // namespace ns_NiStreamLoadBinary_NiTFlags_unsigned_short_NiTimeController
 
@@ -1051,10 +1051,10 @@ struct Reader {
 };
 
 // Reads 2 bytes and moves the stream on by what was read.
-void Reader::NiStreamSaveBinary_NiTFlags_unsigned_short_NiTimeController(void* buffer)
+void Reader::NiStreamSaveBinary_NiTFlags_unsigned_short_NiTimeController(void* value)
 {
     Stream* s = stream;
-    s->position += s->Read(buffer, 2);
+    s->position += s->Read(value, 2);
 }
 }   // namespace ns_NiStreamSaveBinary_NiTFlags_unsigned_short_NiTimeController
 

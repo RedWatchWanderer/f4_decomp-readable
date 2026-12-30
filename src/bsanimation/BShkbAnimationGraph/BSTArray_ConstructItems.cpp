@@ -36,14 +36,14 @@ struct PushedSpeedContourArray {
 inline void* operator new(size_t, void* p) { return p; }
 inline void operator delete(void*, void*) {}
 
-void BSTArray_ConstructItems_PushedSpeedContourInfo(PushedSpeedContourArray* self, unsigned int index, unsigned int count,
-                   const PushedSpeedContourInfo& value)
+void BSTArray_ConstructItems_PushedSpeedContourInfo(PushedSpeedContourArray* self, unsigned int aiStartIndex, unsigned int aiCount,
+                   const PushedSpeedContourInfo& aP0)
 {
-    PushedSpeedContourInfo* dst = &self->data()[index];
-    if (count != 0) {
-        size_t n = count;
+    PushedSpeedContourInfo* dst = &self->data()[aiStartIndex];
+    if (aiCount != 0) {
+        size_t n = aiCount;
         do {
-            new (dst) PushedSpeedContourInfo(value);
+            new (dst) PushedSpeedContourInfo(aP0);
             ++dst;
         } while (--n != 0);
     }

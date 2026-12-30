@@ -98,7 +98,7 @@ namespace
             pName = pSubSetup->m_stringData->m_characterPropertyNames[iID].cString();
         else
             pName = str_empty;
-        BSFixedString kName(pName);
+        BSFixedString characterPropertyName(pName);
 
         hkbCharacter* pParent = pParentGraph->pCharacter;
         hkbCharacterStringData* pParentData;
@@ -109,7 +109,7 @@ namespace
         int iResult = -1;
         for (int i = 0; pParentData && i < pParentData->m_characterPropertyNames.getSize() && iResult == -1; ++i)
         {
-            if (kName == pParentData->m_characterPropertyNames[i].cString())
+            if (characterPropertyName == pParentData->m_characterPropertyNames[i].cString())
                 iResult = i;
         }
         return iResult;

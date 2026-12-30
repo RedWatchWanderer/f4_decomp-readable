@@ -136,17 +136,17 @@ public:
     void getBufferUsage(Context* context);
 };
 
-void hclMeshMeshDeformOperator::getBufferUsage(Context* context)
+void hclMeshMeshDeformOperator::getBufferUsage(Context* tracker)
 {
-    hclBufferUsageTracker_flagTrianglesRead(context, firstIndex);
-    hclBufferUsageTracker_flagAllVerticesRead(context, firstIndex, 0);
+    hclBufferUsageTracker_flagTrianglesRead(tracker, firstIndex);
+    hclBufferUsageTracker_flagAllVerticesRead(tracker, firstIndex, 0);
     uint32_t count = rangeEnd - rangeStart + 1;
     for (uint32_t i = 0; i < count; i++) {
         int index = (int)i;
         if (ranges[index + 1] - ranges[index] > 0) {
-            hclBufferUsageTracker_flagVertexWritten(context, secondIndex, index, 0);
+            hclBufferUsageTracker_flagVertexWritten(tracker, secondIndex, index, 0);
             if (secondPass)
-                hclBufferUsageTracker_flagVertexWritten(context, secondIndex, index, 1);
+                hclBufferUsageTracker_flagVertexWritten(tracker, secondIndex, index, 1);
         }
     }
 }

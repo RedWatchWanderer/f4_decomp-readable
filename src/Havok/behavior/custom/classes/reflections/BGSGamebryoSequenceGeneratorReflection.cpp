@@ -25,9 +25,9 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjectBGSGamebryoSequenceGenerator(Object* apArg1)
+void cleanupLoadedObjectBGSGamebryoSequenceGenerator(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjectBGSGamebryoSequenceGenerator
 
@@ -37,9 +37,9 @@ void BGSGamebryoSequenceGenerator_ctor_hkFinishLoadedObjectFlag(void* out, int v
 
 void* getVtableBGSGamebryoSequenceGenerator()
 {
-    uint8_t buffer[0xb8];
-    BGSGamebryoSequenceGenerator_ctor_hkFinishLoadedObjectFlag(buffer, 0);
-    return *(void**)buffer;
+    uint8_t u[0xb8];
+    BGSGamebryoSequenceGenerator_ctor_hkFinishLoadedObjectFlag(u, 0);
+    return *(void**)u;
 }
 }   // namespace ns_getVtableBGSGamebryoSequenceGenerator
 

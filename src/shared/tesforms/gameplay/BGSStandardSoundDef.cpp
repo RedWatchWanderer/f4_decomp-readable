@@ -23,10 +23,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSStandardSoundDef_lambda_3917b636_operator_call(const uint32_t& key, void* const& item)
+bool BGSStandardSoundDef_lambda_3917b636_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -48,8 +48,8 @@ extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record* record);
 
-bool BGSStandardSoundDef_lambda_4b841932_operator_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
+bool BGSStandardSoundDef_lambda_4b841932_operator_call(void* unused, Record** aHandle) {
+    Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
@@ -406,10 +406,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSStandardSoundDef_lambda_3489ad1b_operator_call(const uint32_t& key, void* const& item)
+bool BGSStandardSoundDef_lambda_3489ad1b_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -434,9 +434,9 @@ namespace ns_BGSStandardSoundDef_lambda_1d9efc76_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool BGSStandardSoundDef_lambda_1d9efc76_operator_call(void*, void* entry)
+bool BGSStandardSoundDef_lambda_1d9efc76_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSStandardSoundDef_lambda_1d9efc76_operator_call
@@ -469,8 +469,8 @@ extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
 
-bool BGSStandardSoundDef_lambda_38ec23ed_operator_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
+bool BGSStandardSoundDef_lambda_38ec23ed_operator_call(void* unused, Record** aHandle) {
+    Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
@@ -488,10 +488,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSStandardSoundDef_lambda_38ec23ed_helper_func_cdecl(ManagedObject* const& object)
+bool BGSStandardSoundDef_lambda_38ec23ed_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -526,12 +526,12 @@ extern const SoundCreatorMethods AutoRegisterCreator_vftable_BGSStandardSoundDef
 FactoryRegistry* BSTSingletonImplicit_QInstance_BGSSoundDescriptor();
 void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BGSAutoWeaponSoundDef_2(FactoryTable* factories, const uint32_t* key, SoundCreator* const* creator);
 
-SoundCreator* AutoRegisterCreator_ctor_BGSStandardSoundDef(SoundCreator* creator, const uint32_t& key)
+SoundCreator* AutoRegisterCreator_ctor_BGSStandardSoundDef(SoundCreator* creator, const uint32_t& arIdentifier)
 {
     creator->methods = &AutoRegisterFactory_vftable_BGSStandardSoundDef;
     SoundCreator* factory = creator;
     FactoryRegistry* registry = BSTSingletonImplicit_QInstance_BGSSoundDescriptor();
-    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BGSAutoWeaponSoundDef_2(&registry->soundFactories, &key, &factory);
+    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BGSAutoWeaponSoundDef_2(&registry->soundFactories, &arIdentifier, &factory);
     creator->methods = &AutoRegisterCreator_vftable_BGSStandardSoundDef;
     return creator;
 }
@@ -822,10 +822,10 @@ struct FormSmallArray : BSTSmallArrayHeapAllocator<0x18>, BSTArrayBase {
 };
 
 // Appends form; returns its index.
-uint32_t FormSmallArray::BSTArray_BSAudioMonitor_Request_BSTSmallArrayHeapAllocator_24_Add_BGSStandardSoundDef(TESForm* const& form) {
+uint32_t FormSmallArray::BSTArray_BSAudioMonitor_Request_BSTSmallArrayHeapAllocator_24_Add_BGSStandardSoundDef(TESForm* const& amValue) {
     BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<0x18> > functor(this);
     uint32_t index = AddUninitialized(functor, capacityFlags & 0x7fffffff, sizeof(TESForm*));
-    new (&static_cast<TESForm**>(Data())[index]) TESForm*(form);
+    new (&static_cast<TESForm**>(Data())[index]) TESForm*(amValue);
     return index;
 }
 }   // namespace ns_BSTArray_BSAudioMonitor_Request_BSTSmallArrayHeapAllocator_24_Add_BGSStandardSoundDef
@@ -883,9 +883,9 @@ public:
     void BSTDerivedCreator_BGSStandardSoundDef_BGSSoundDescriptor_Destroy(BGSStandardSoundDef* item);
 };
 
-void BGSStandardSoundDefCreator::BSTDerivedCreator_BGSStandardSoundDef_BGSSoundDescriptor_Destroy(BGSStandardSoundDef* item)
+void BGSStandardSoundDefCreator::BSTDerivedCreator_BGSStandardSoundDef_BGSSoundDescriptor_Destroy(BGSStandardSoundDef* apCreatedObject)
 {
-    delete item;
+    delete apCreatedObject;
 }
 }   // namespace ns_BSTDerivedCreator_BGSStandardSoundDef_BGSSoundDescriptor_Destroy
 

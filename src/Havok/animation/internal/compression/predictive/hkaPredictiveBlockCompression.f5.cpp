@@ -24,7 +24,7 @@ static bool hkaPredictiveBlockCompression_ScalarEncoder_fitsIn(int value, int nb
 // Encodes one channel's samples as pairs: a 4-bit width, then both samples at that width, into a 16-byte bit
 // buffer, copied to out in reverse byte order. Returns the byte count (the game keeps it in eax through the copy).
 int hkaPredictiveBlockCompression_ScalarEncoder_encodeSegment(short *data, int n, unsigned char *&out) {
-    unsigned char buffer[16] = {0};
+    unsigned char seg[16] = {0};
     int bitPos = 0;
     if (n % 2 != 0)
         data[n] = 0;
@@ -32,12 +32,12 @@ int hkaPredictiveBlockCompression_ScalarEncoder_encodeSegment(short *data, int n
         int nbits = 0;
         while (!hkaPredictiveBlockCompression_ScalarEncoder_fitsIn(data[i], nbits) || !hkaPredictiveBlockCompression_ScalarEncoder_fitsIn(data[i + 1], nbits))
             nbits++;
-        hkaPredictiveBlockCompression::ScalarEncoder::writeBits(buffer, bitPos, nbits, 4);
-        hkaPredictiveBlockCompression::ScalarEncoder::writeBits(buffer, bitPos, data[i], nbits);
-        hkaPredictiveBlockCompression::ScalarEncoder::writeBits(buffer, bitPos, data[i + 1], nbits);
+        hkaPredictiveBlockCompression::ScalarEncoder::writeBits(seg, bitPos, nbits, 4);
+        hkaPredictiveBlockCompression::ScalarEncoder::writeBits(seg, bitPos, data[i], nbits);
+        hkaPredictiveBlockCompression::ScalarEncoder::writeBits(seg, bitPos, data[i + 1], nbits);
     }
     int nbytes = (bitPos + 7) / 8;
     for (int k = 0; k < nbytes; k++)
-        *out++ = buffer[nbytes - 1 - k];
+        *out++ = seg[nbytes - 1 - k];
     return nbytes;
 }

@@ -75,12 +75,12 @@ public:
 
 // Dispatches DeleteUGC synchronously via DeleteUGCAsync and flushes the platform request.
 // src: PC_PDB_2019 0x14257e280
-BNetResult BSModsManager::DeleteUGC(const char* apId) {
-    BNetResult eRes = static_cast<BNetResult>(4);
+BNetResult BSModsManager::DeleteUGC(const char* apContentId) {
+    BNetResult eresult = static_cast<BNetResult>(4);
     if (IsReady()) {
-        uint64_t reqId = DeleteUGCAsync(apId, std::bind(&BSModsManager::DeleteUGCSyncCallback, this, std::placeholders::_1, std::placeholders::_2, &eRes));
+        uint64_t reqId = DeleteUGCAsync(apContentId, std::bind(&BSModsManager::DeleteUGCSyncCallback, this, std::placeholders::_1, std::placeholders::_2, &eresult));
         pPlatform->FlushRequest(reqId);
-        return eRes;
+        return eresult;
     }
     return static_cast<BNetResult>(7);
 }

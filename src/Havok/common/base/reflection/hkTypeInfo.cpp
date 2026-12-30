@@ -16,11 +16,11 @@ struct hkTypeInfo
     void cleanupLoadedObject(void* object) const;
 };
 
-void hkTypeInfo::cleanupLoadedObject(void* object) const
+void hkTypeInfo::cleanupLoadedObject(void* ptr) const
 {
     void (*callback)(void*) = cleanupFunction;
     if (callback != NULL)
-        callback(object);
+        callback(ptr);
 }
 }   // namespace ns_hkTypeInfo_cleanupLoadedObject
 

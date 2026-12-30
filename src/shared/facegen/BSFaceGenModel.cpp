@@ -32,9 +32,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BSFaceGenModel_lambda_3917b636_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *value, *key);
+bool BSFaceGenModel_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -56,8 +56,8 @@ extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record* record);
 
-bool BSFaceGenModel_lambda_4b841932_operator_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
+bool BSFaceGenModel_lambda_4b841932_operator_call(void* unused, Record** aHandle) {
+    Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
@@ -119,7 +119,7 @@ extern void* NiRefObject_vftable;
 extern void* BSFaceGenModel_vftable;
 extern long NiRefObject_ms_uiObjects;
 
-BSFaceGenModel* BSFaceGenModel_ctor_2(BSFaceGenModel* self, const BSFaceGenModel& source)
+BSFaceGenModel* BSFaceGenModel_ctor_2(BSFaceGenModel* self, const BSFaceGenModel& aRhs)
 {
     self->vtable = &NiRefObject_vftable;
     self->m_uiRefCount = 0;
@@ -127,8 +127,8 @@ BSFaceGenModel* BSFaceGenModel_ctor_2(BSFaceGenModel* self, const BSFaceGenModel
 
     self->vtable = &BSFaceGenModel_vftable;
 
-    self->spMeshData_pPtr = source.spMeshData_pPtr;
-    BSFaceGenModelMeshData* ref = source.spMeshData_pPtr;
+    self->spMeshData_pPtr = aRhs.spMeshData_pPtr;
+    BSFaceGenModelMeshData* ref = aRhs.spMeshData_pPtr;
     if (ref)
         _InterlockedIncrement(&ref->uiRefCount);
 
@@ -141,9 +141,9 @@ BSFaceGenModel* BSFaceGenModel_ctor_2(BSFaceGenModel* self, const BSFaceGenModel
 namespace ns_BSFaceGenModel_operator_assign {
 void BSTSmartPointer_operator_assign_BSFaceGenModel(unsigned __int64, unsigned __int64);
 
-unsigned __int64 BSFaceGenModel_operator_assign(unsigned __int64 auiArg0, unsigned __int64 auiArg1)
+unsigned __int64 BSFaceGenModel_operator_assign(unsigned __int64 auiArg0, unsigned __int64 aRhs)
 {
-	BSTSmartPointer_operator_assign_BSFaceGenModel(auiArg0 + 0x10, auiArg1 + 0x10);
+	BSTSmartPointer_operator_assign_BSFaceGenModel(auiArg0 + 0x10, aRhs + 0x10);
 	return auiArg0;
 }
 }   // namespace ns_BSFaceGenModel_operator_assign
@@ -593,9 +593,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_TRI;
 void BSResource_Streamer_RescheduleEntry_BSTSmartPointer(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BSFaceGenModel_lambda_c3ad1278_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSTSmartPointer(&BSTSingletonSDMBase_pinstanceS_TRI->field_0200, *value, *key);
+bool BSFaceGenModel_lambda_c3ad1278_operator_call(uint32_t* key, uint64_t* aHandle) {
+    if (*aHandle != 0) {
+        BSResource_Streamer_RescheduleEntry_BSTSmartPointer(&BSTSingletonSDMBase_pinstanceS_TRI->field_0200, *aHandle, *key);
     }
     return false;
 }
@@ -617,8 +617,8 @@ extern Dispatcher* BSTSingletonSDMBase_pinstanceS_TRI;
 
 void BSResource_EntryDBBase_ForceLoadEntry_ModelLoader(DispatchSink* sink, Record* record);
 
-bool BSFaceGenModel_lambda_d5d73ef8_operator_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
+bool BSFaceGenModel_lambda_d5d73ef8_operator_call(void* unused, Record** aHandle) {
+    Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_TRI;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
@@ -674,15 +674,15 @@ struct Object
 };
 
 // src: reasoned name (record constructor)
-Object::Object(unsigned char arg2, unsigned int arg3,
-                                   unsigned char arg4, unsigned char arg5,
-                                   const char* text)
-    : name(text)
+Object::Object(unsigned char abHair, unsigned int auiBaseVertexCount,
+                                   unsigned char abOverrideBaseVertexCount, unsigned char abHasWrinkleData,
+                                   const char* apWrinkleMapPath)
+    : name(apWrinkleMapPath)
 {
-    field08 = arg3;
-    field0C = arg2;
-    field0D = arg4;
-    field0E = arg5;
+    field08 = auiBaseVertexCount;
+    field0C = abHair;
+    field0D = abOverrideBaseVertexCount;
+    field0E = abHasWrinkleData;
 }
 }   // namespace ns_BSFaceGenDB_TRI_DBTraits_ArgsType_ctor_bool
 
@@ -781,9 +781,9 @@ void BSFaceGenModelMeshData_dtor(Counted* object);
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 
 // Reference-counted handle assignment: shares the other handle's object and releases the old one.
-Handle* BSTSmartPointer_operator_assign_BSFaceGenModel(Handle* handle, Handle* other)
+Handle* BSTSmartPointer_operator_assign_BSFaceGenModel(Handle* handle, Handle* aRhs)
 {
-    Counted* incoming = other->pointer;
+    Counted* incoming = aRhs->pointer;
     Counted* previous = handle->pointer;
     if (incoming != previous) {
         if (incoming)
@@ -915,13 +915,13 @@ struct RHandle
     RHandle* BSResource_RHandleType_operator_assign_BSFaceGenModel(RHandle* apRhs);
 };
 
-RHandle* RHandle::BSResource_RHandleType_operator_assign_BSFaceGenModel(RHandle* apRhs)
+RHandle* RHandle::BSResource_RHandleType_operator_assign_BSFaceGenModel(RHandle* arRhs)
 {
-    LocalEntryBase* pNew = apRhs->pEntry;
+    LocalEntryBase* pNew = arRhs->pEntry;
     LocalEntryBase* pOld = pEntry;
     if (pNew != pOld)
     {
-        apRhs->pEntry = 0;
+        arRhs->pEntry = 0;
         pEntry = pNew;
         if (pOld)
         {
@@ -1170,14 +1170,14 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* storage, bool aligned);
 
 // src: reasoned name from destroying and freeing the resource after its last reference.
-void ReleaseReferencedResourceStorage(BSFaceGenModelMeshData* resource)
+void ReleaseReferencedResourceStorage(BSFaceGenModelMeshData* apPtr)
 {
-    if (resource && _InterlockedDecrement(&resource->referenceCount) == 0) {
-        BSFaceGenModelMeshData_dtor(resource);
+    if (apPtr && _InterlockedDecrement(&apPtr->referenceCount) == 0) {
+        BSFaceGenModelMeshData_dtor(apPtr);
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, resource, false);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apPtr, false);
     }
 }
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_BSFaceGenModelMeshData_Release

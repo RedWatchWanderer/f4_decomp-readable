@@ -91,20 +91,20 @@ extern hkClass hkMonitorStreamFrameInfoClass;
 hkStatisticsProcess::hkStatisticsProcess(
     const hkArray<hkProcessContext *> &contexts)
     : hkProcess(true) {
-  hkMonitorStreamFrameInfo info;
-  info.m_heading = 0;
-  info.m_indexOfTimer1 = 1;
-  info.m_absoluteTimeCounter = 0;
-  info.m_indexOfTimer0 = 0;
-  info.m_timerFactor0 = 1000.0f / float(hkStopwatch_getTicksPerSecond());
-  info.m_timerFactor1 = 1.0f;
+  hkMonitorStreamFrameInfo frameInfo;
+  frameInfo.m_heading = 0;
+  frameInfo.m_indexOfTimer1 = 1;
+  frameInfo.m_absoluteTimeCounter = 0;
+  frameInfo.m_indexOfTimer0 = 0;
+  frameInfo.m_timerFactor0 = 1000.0f / float(hkStopwatch_getTicksPerSecond());
+  frameInfo.m_timerFactor1 = 1.0f;
   {
-    hkArray<hkObjectSerialize::GlobalFixup> fixups;
-    hkArrayStreamWriter writer(m_frameInfoBuffer);
+    hkArray<hkObjectSerialize::GlobalFixup> globalFixups;
+    hkArrayStreamWriter infoWriter(m_frameInfoBuffer);
     {
       hkStructureLayout layout(hkStructureLayout_MsvcWin32LayoutRules);
-      hkObjectSerialize::writeObject(&writer, layout, 1, &info, hkMonitorStreamFrameInfoClass,
-                                     fixups, 0, CopierFlags(2));
+      hkObjectSerialize::writeObject(&infoWriter, layout, 1, &frameInfo, hkMonitorStreamFrameInfoClass,
+                                     globalFixups, 0, CopierFlags(2));
     }
   }
   m_contexts = contexts;

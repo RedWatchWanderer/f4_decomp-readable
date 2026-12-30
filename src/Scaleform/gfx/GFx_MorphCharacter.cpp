@@ -527,7 +527,7 @@ struct FillStyleType {
     void* ptr08;
 };
 
-extern "C" void Scaleform_ArrayBase_PushBack_Render_FillStyleType_AllocatorGH(Cls* self, FillStyleType* item)
+extern "C" void Scaleform_ArrayBase_PushBack_Render_FillStyleType_AllocatorGH(Cls* self, FillStyleType* val)
 {
     uint64_t count = self->size + 1;
     Scaleform_ArrayDataBase_ResizeNoConstruct_FillStyleType_AllocatorGH(self, self, count);
@@ -535,12 +535,12 @@ extern "C" void Scaleform_ArrayBase_PushBack_Render_FillStyleType_AllocatorGH(Cl
     uint8_t* base = static_cast<uint8_t*>(self->data) - 0x10;
     FillStyleType* slot = reinterpret_cast<FillStyleType*>(base + (n << 4));
     if (slot != nullptr) {
-        slot->unk00 = item->unk00;
-        void* p = item->ptr08;
+        slot->unk00 = val->unk00;
+        void* p = val->ptr08;
         if (p != nullptr) {
             Scaleform_RefCountImpl_AddRef(p);
         }
-        slot->ptr08 = item->ptr08;
+        slot->ptr08 = val->ptr08;
     }
 }
 }   // namespace ns_Scaleform_ArrayBase_PushBack_Render_FillStyleType_AllocatorGH
@@ -583,10 +583,10 @@ struct NumberedObjectArray {
 };
 
 // Appends a copy of the value.
-void NumberedObjectArray::Scaleform_ArrayData_PushBack_FillStyleType(const FillStyleType& value)
+void NumberedObjectArray::Scaleform_ArrayData_PushBack_FillStyleType(const FillStyleType& val)
 {
     Scaleform_ArrayDataBase_ResizeNoConstruct_FillStyleType_AllocatorGH(this, size + 1);
-    new (&data[size - 1]) FillStyleType(value);
+    new (&data[size - 1]) FillStyleType(val);
 }
 }   // namespace ns_Scaleform_ArrayData_PushBack_Render_FillStyleType_AllocatorGH
 
@@ -913,14 +913,14 @@ struct ElementArray
 
 void Scaleform_ArrayDataBase_ResizeNoConstruct_StrokeStyleType_AllocatorGH(ElementArray* array, ElementArray* other, uint64_t count);
 
-void Scaleform_ArrayBase_Resize_StrokeStyleType_AllocatorGH(ElementArray* array, uint64_t count)
+void Scaleform_ArrayBase_Resize_StrokeStyleType_AllocatorGH(ElementArray* array, uint64_t newSize)
 {
     uint64_t oldCount = array->count;
-    Scaleform_ArrayDataBase_ResizeNoConstruct_StrokeStyleType_AllocatorGH(array, array, count);
-    if (count <= oldCount)
+    Scaleform_ArrayDataBase_ResizeNoConstruct_StrokeStyleType_AllocatorGH(array, array, newSize);
+    if (newSize <= oldCount)
         return;
     StrokeStyleType* element = array->elements + oldCount;
-    uint64_t remaining = count - oldCount;
+    uint64_t remaining = newSize - oldCount;
     while (remaining != 0)
     {
         if (element)
@@ -951,14 +951,14 @@ struct ElementArray
 
 void Scaleform_ArrayDataBase_ResizeNoConstruct_StrokeStyleType_AllocatorGH(ElementArray* array, ElementArray* other, uint64_t count);
 
-void Scaleform_ArrayData_Resize_StrokeStyleType_AllocatorGH(ElementArray* array, uint64_t count)
+void Scaleform_ArrayData_Resize_StrokeStyleType_AllocatorGH(ElementArray* array, uint64_t newSize)
 {
     uint64_t oldCount = array->count;
-    Scaleform_ArrayDataBase_ResizeNoConstruct_StrokeStyleType_AllocatorGH(array, array, count);
-    if (count <= oldCount)
+    Scaleform_ArrayDataBase_ResizeNoConstruct_StrokeStyleType_AllocatorGH(array, array, newSize);
+    if (newSize <= oldCount)
         return;
     StrokeStyleType* element = array->elements + oldCount;
-    uint64_t remaining = count - oldCount;
+    uint64_t remaining = newSize - oldCount;
     while (remaining != 0)
     {
         if (element)
@@ -993,7 +993,7 @@ struct Container
 };
 
 // src: reasoned name — resizes the array, releasing the removed elements.
-void Scaleform_ArrayDataBase_ResizeNoConstruct_FillStyleType_AllocatorGH(Container* self, void* allocator, size_t newSize)
+void Scaleform_ArrayDataBase_ResizeNoConstruct_FillStyleType_AllocatorGH(Container* self, void* pheapAddr, size_t newSize)
 {
     size_t size = self->m_uSize;
     if (newSize < size)
@@ -1009,13 +1009,13 @@ void Scaleform_ArrayDataBase_ResizeNoConstruct_FillStyleType_AllocatorGH(Contain
         }
 
         if (newSize < self->m_uCapacity / 2)
-            Scaleform_ArrayDataBase_Reserve_FillStyleType(self, allocator, newSize);
+            Scaleform_ArrayDataBase_Reserve_FillStyleType(self, pheapAddr, newSize);
 
         self->m_uSize = newSize;
     }
     else if (newSize > self->m_uCapacity)
     {
-        Scaleform_ArrayDataBase_Reserve_FillStyleType(self, allocator, newSize + newSize / 4);
+        Scaleform_ArrayDataBase_Reserve_FillStyleType(self, pheapAddr, newSize + newSize / 4);
         self->m_uSize = newSize;
     }
     else

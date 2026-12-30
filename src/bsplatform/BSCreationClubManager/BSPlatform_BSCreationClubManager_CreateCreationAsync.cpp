@@ -216,51 +216,51 @@ extern Operation bnet_Ugc_Create(void *, const bnet::UgcCreationInfo &,
                                const CreationCallback &);
 
 // src: SYMBOL_MAP 0x1425c7680
-uint64_t BSCreationClubManager::CreateCreationAsync(const BSCreation &creation,
-                                                    Completion callback) {
+uint64_t BSCreationClubManager::CreateCreationAsync(const BSCreation &arCreation,
+                                                    Completion aCallback) {
   uint64_t id = uint64_t(-1);
   if (pParent && pParent->initialized && pAccountManager &&
       pAccountManager->IsLoggedIn(true)) {
-    bnet::UgcCreationInfo info(
-        creation.title.c_str(), creation.description.c_str(),
-        bnet::Platform(BSPlatform_GetBDKPlatform(creation.platform)));
+    bnet::UgcCreationInfo ugcCreationInfo(
+        arCreation.title.c_str(), arCreation.description.c_str(),
+        bnet::Platform(BSPlatform_GetBDKPlatform(arCreation.platform)));
     const char *currency = BSPlatform_GetProductName();
-    info.hasProductName = true;
-    info.productName.clear();
-    bnet_impl_detail_FixedString_Append_char_128(&info.productName, currency);
-    if (info.isCreationClubContent.present)
-      bnet_detail_Optional_bool_GetRefData_BSModsManager(&info.isCreationClubContent) = true;
+    ugcCreationInfo.hasProductName = true;
+    ugcCreationInfo.productName.clear();
+    bnet_impl_detail_FixedString_Append_char_128(&ugcCreationInfo.productName, currency);
+    if (ugcCreationInfo.isCreationClubContent.present)
+      bnet_detail_Optional_bool_GetRefData_BSModsManager(&ugcCreationInfo.isCreationClubContent) = true;
     else {
-      info.isCreationClubContent.value = true;
-      info.isCreationClubContent.present = true;
+      ugcCreationInfo.isCreationClubContent.value = true;
+      ugcCreationInfo.isCreationClubContent.present = true;
     }
-    const char *email = creation.authorEmail.c_str();
-    info.authorEmail.clear();
-    bnet_impl_detail_FixedString_Append_char_96(&info.authorEmail, email);
+    const char *email = arCreation.authorEmail.c_str();
+    ugcCreationInfo.authorEmail.clear();
+    bnet_impl_detail_FixedString_Append_char_96(&ugcCreationInfo.authorEmail, email);
     Categories categories;
-    BSPlatform_BSCreation_GetCategories(&creation, &categories);
+    BSPlatform_BSCreation_GetCategories(&arCreation, &categories);
     {
-      CategoryIterator first = categories.BSTArray_begin_MainMenu_ModManager();
-      if (first.current != categories.BSTArray_end_MainMenu_ModManager().current) {
-        CreationString *cursor = first.current;
+      CategoryIterator it = categories.BSTArray_begin_MainMenu_ModManager();
+      if (it.current != categories.BSTArray_end_MainMenu_ModManager().current) {
+        CreationString *cursor = it.current;
         do {
-          info.AddCategory(cursor->c_str());
+          ugcCreationInfo.AddCategory(cursor->c_str());
           ++cursor;
         } while (cursor != categories.BSTArray_end_MainMenu_ModManager().current);
       }
     }
-    if (info.isBundle.present) {
-      info.isBundle.value = creation.isBundle;
+    if (ugcCreationInfo.isBundle.present) {
+      ugcCreationInfo.isBundle.value = arCreation.isBundle;
     } else {
-      info.isBundle.value = creation.isBundle;
-      info.isBundle.present = true;
+      ugcCreationInfo.isBundle.value = arCreation.isBundle;
+      ugcCreationInfo.isBundle.present = true;
     }
-    Operation op = bnet_Ugc_Create(pAccountManager->GetService(), info,
+    Operation asyncProxy = bnet_Ugc_Create(pAccountManager->GetService(), ugcCreationInfo,
                                  CreationCallback(this));
-    id = op.id;
+    id = asyncProxy.id;
     if (id != uint64_t(-1)) {
       typedef BSAsyncRequest<Completion> Request;
-      Request *request = new Request(op, std::move(callback));
+      Request *request = new Request(asyncProxy, std::move(aCallback));
       BSPlatform_BSBethesdaPlatform_AddRequest(pParent, id, request);
       BSPlatform_BSBNetLogger_SubmitRequestForLogging(id, str_bnet_Ugc_Create);
     }

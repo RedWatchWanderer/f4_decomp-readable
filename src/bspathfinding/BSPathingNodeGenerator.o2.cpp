@@ -63,18 +63,18 @@ struct Object
 
 // src: reasoned name unknown; kept as the placeholder.
 // Builds the array, reserves room for 0x20 entries, then stores the arguments (the rate scaled by a constant).
-Object::Object(void* owner, void* first, void* second, void* third, float value, float rate, uint8_t flag)
+Object::Object(void* arOutNodes, void* arStart, void* arEnd, void* arUnitDelta, float afActorRadius, float afActorHeight, uint8_t abCanFloat)
 {
     BSTArrayBase_ctor(&array);
     ScrapFunctor functor(&allocator);
     BSTArrayBase_InitialReserve(&array, functor, 0x20, 0x28);
-    unk20 = first;
-    unk28 = second;
-    unk30 = third;
-    unk38 = value;
-    unk3c = flag;
-    unk40 = fMaxDistanceFromNavmeshMultSC_uValue_str * rate;
-    unk48 = owner;
+    unk20 = arStart;
+    unk28 = arEnd;
+    unk30 = arUnitDelta;
+    unk38 = afActorRadius;
+    unk3c = abCanFloat;
+    unk40 = fMaxDistanceFromNavmeshMultSC_uValue_str * afActorHeight;
+    unk48 = arOutNodes;
 }
 }   // namespace ns_PathSmootherAddNodeForLargeZDeltaFunctor_ctor
 
@@ -122,16 +122,16 @@ public:
 
 void BSNavmesh_ComputeTriangleZForLocation(void* target, uint16_t id, const NiPoint3* pos, float* z);
 
-bool ScrapArray::PathSmootherAddNodeForLargeZDeltaFunctor_operator_call(const Request* request)
+bool ScrapArray::PathSmootherAddNodeForLargeZDeltaFunctor_operator_call(const Request* arSource)
 {
-    const NiPoint3* pp = &request->pos;
-    Element element(request->target, request->id, request->count, pp->x, pp->y, pp->z);
-    BSNavmesh_ComputeTriangleZForLocation(element.target, element.id, pp, &element.pos.z);
+    const NiPoint3* pp = &arSource->pos;
+    Element intersectionLoc(arSource->target, arSource->id, arSource->count, pp->x, pp->y, pp->z);
+    BSNavmesh_ComputeTriangleZForLocation(intersectionLoc.target, intersectionLoc.id, pp, &intersectionLoc.pos.z);
     uint32_t cap = capacity;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
     uint32_t index = base.AddUninitialized(functor, cap, sizeof(Element));
     if (index != 0xffffffff)
-        new (data + index) Element(element);
+        new (data + index) Element(intersectionLoc);
     return true;
 }
 }   // namespace ns_PathSmootherAddNodeForLargeZDeltaFunctor_operator_call
@@ -311,8 +311,8 @@ struct WaterNodeAndTangentModifyFunctor {
 bool WaterPathPathingNodeGenerator::AddPathingNode(const BSFastNavmeshEdgeLocation& arLocation, const NiPoint3& arTangent)
 {
     {
-        NiPoint3 tangent = { arTangent.x, arTangent.y, arTangent.z };
-        BSTArray_Add_BSPathingNode_BSScrapArrayAllocator_BSPathingLocation_NiPoint3(pNodes, BSPathingLocation(arLocation), tangent);
+        NiPoint3 waterModifier = { arTangent.x, arTangent.y, arTangent.z };
+        BSTArray_Add_BSPathingNode_BSScrapArrayAllocator_BSPathingLocation_NiPoint3(pNodes, BSPathingLocation(arLocation), waterModifier);
     }
 
     // Q14: Apply the modifier to the last node after both plane references are set.

@@ -860,10 +860,10 @@ public:
 
 // src: PC_PDB_2019 0x141f60730
 template <typename T>
-void hkArrayUtil::destruct(T* p, int n, hkTrait::TraitBool<0>)
+void hkArrayUtil::destruct(T* t, int n, hkTrait::TraitBool<0>)
 {
 	for (int i = n - 1; i >= 0; --i)
-		p[i].~T();
+		t[i].~T();
 }
 
 class RefHolder
@@ -1249,10 +1249,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkMultipleVertexBuffer_operator_new(unsigned long long value)
+void hkMultipleVertexBuffer_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkMultipleVertexBuffer_operator_new
 
@@ -1273,13 +1273,13 @@ struct ThreadData
     WorkItem* dispatcher;
 };
 
-void hkMeshVertexBuffer_LockedVertices_operator_delete(WorkItem* item)
+void hkMeshVertexBuffer_LockedVertices_operator_delete(WorkItem* p)
 {
-    if (item == 0)
+    if (p == 0)
         return;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     WorkItem* dispatcher = data->dispatcher;
-    dispatcher->unk10(item, 0x310);
+    dispatcher->unk10(p, 0x310);
 }
 }   // namespace ns_hkMeshVertexBuffer_LockedVertices_operator_delete
 
@@ -1830,14 +1830,14 @@ struct Object2 {
     int32_t count;
 };
 
-void hkArrayBase_hkMultipleVertexBuffer_LockedElement_clearAndDeallocate(Object2* buffer, hkMemoryAllocator* allocator)
+void hkArrayBase_hkMultipleVertexBuffer_LockedElement_clearAndDeallocate(Object2* buffer, hkMemoryAllocator* alloc)
 {
     int32_t count = buffer->count;
     buffer->field08 = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 7;
-        allocator->bufFree(buffer->data, bytes);
+        alloc->bufFree(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
@@ -1979,11 +1979,11 @@ public:
     };
 };
 
-extern "C" hkMultipleVertexBuffer::VertexBufferInfo& hkArrayBase_hkMultipleVertexBuffer_VertexBufferInfo_expandOne(hkArrayBase<hkMultipleVertexBuffer::VertexBufferInfo>* pArray, hkMemoryAllocator& arAlloc) {
+extern "C" hkMultipleVertexBuffer::VertexBufferInfo& hkArrayBase_hkMultipleVertexBuffer_VertexBufferInfo_expandOne(hkArrayBase<hkMultipleVertexBuffer::VertexBufferInfo>* pArray, hkMemoryAllocator& alloc) {
     const int iCapacity = pArray->m_capacityAndFlags & 0x3fffffff;
 
     if (pArray->m_size == iCapacity) {
-        hkArrayUtil::_reserveMore(arAlloc, pArray, 24);
+        hkArrayUtil::_reserveMore(alloc, pArray, 24);
     }
 
     hkMultipleVertexBuffer::VertexBufferInfo* pItem = &pArray->m_data[pArray->m_size];
@@ -2000,9 +2000,9 @@ extern "C" hkMultipleVertexBuffer::VertexBufferInfo& hkArrayBase_hkMultipleVerte
 namespace ns_hkMultipleVertexBuffer_less {
 struct LockedElement { unsigned char key, index; };
 
-int hkMultipleVertexBuffer_less(const LockedElement* left, const LockedElement* right)
+int hkMultipleVertexBuffer_less(const LockedElement* a, const LockedElement* b)
 {
-    return left->key != right->key ? left->key < right->key : left->index < right->index;
+    return a->key != b->key ? a->key < b->key : a->index < b->index;
 }
 }   // namespace ns_hkMultipleVertexBuffer_less
 
@@ -2023,15 +2023,15 @@ struct LocalHashTable
 
 void hkArrayUtil_reserve(LocalHashSlot* slot, void* key, LocalHashTable* table, int capacity, int mode);
 
-LocalHashSlot* hkArrayBase_hkMultipleVertexBuffer_ElementInfo_reserve(LocalHashTable* table, LocalHashSlot* slot, void* key, int capacity)
+LocalHashSlot* hkArrayBase_hkMultipleVertexBuffer_ElementInfo_reserve(LocalHashTable* table, LocalHashSlot* slot, void* alloc, int n)
 {
     const int count = table->count & 0x3FFFFFFF;
-    if (count < capacity)
+    if (count < n)
     {
         const int doubled = count * 2;
-        if (capacity < doubled)
-            capacity = doubled;
-        hkArrayUtil_reserve(slot, key, table, capacity, 2);
+        if (n < doubled)
+            n = doubled;
+        hkArrayUtil_reserve(slot, alloc, table, n, 2);
     }
     else
     {
@@ -2055,15 +2055,15 @@ struct HashTable
 };
 void hkArrayUtil_reserve(LocalHashSlot*,void*,LocalHashTable*,int,int);
 
-HashSlot* hkArrayBase_hkMultipleVertexBuffer_LockedElement_reserve(HashTable* table, HashSlot* slot, void* key, int capacity)
+HashSlot* hkArrayBase_hkMultipleVertexBuffer_LockedElement_reserve(HashTable* table, HashSlot* slot, void* alloc, int n)
 {
     const int count = table->count & 0x3FFFFFFF;
-    if (count < capacity)
+    if (count < n)
     {
         const int doubled = count * 2;
-        if (capacity < doubled)
-            capacity = doubled;
-        hkArrayUtil_reserve((LocalHashSlot*)slot, key, (LocalHashTable*)table, capacity, 7);
+        if (n < doubled)
+            n = doubled;
+        hkArrayUtil_reserve((LocalHashSlot*)slot, alloc, (LocalHashTable*)table, n, 7);
     }
     else
     {
@@ -2087,15 +2087,15 @@ struct HashTable
 };
 void hkArrayUtil_reserve(LocalHashSlot*,void*,LocalHashTable*,int,int);
 
-HashSlot* hkArrayBase_hkMultipleVertexBuffer_VertexBufferInfo_reserve(HashTable* table, HashSlot* slot, void* key, int capacity)
+HashSlot* hkArrayBase_hkMultipleVertexBuffer_VertexBufferInfo_reserve(HashTable* table, HashSlot* slot, void* alloc, int n)
 {
     const int count = table->count & 0x3FFFFFFF;
-    if (count < capacity)
+    if (count < n)
     {
         const int doubled = count * 2;
-        if (capacity < doubled)
-            capacity = doubled;
-        hkArrayUtil_reserve((LocalHashSlot*)slot, key, (LocalHashTable*)table, capacity, 0x18);
+        if (n < doubled)
+            n = doubled;
+        hkArrayUtil_reserve((LocalHashSlot*)slot, alloc, (LocalHashTable*)table, n, 0x18);
     }
     else
     {
@@ -2661,22 +2661,22 @@ public:
 template <>
 hkArrayBase<hkMultipleVertexBuffer::VertexBufferInfo>&
 hkArrayBase<hkMultipleVertexBuffer::VertexBufferInfo>::copyFromArray(
-    hkMemoryAllocator& a,
-    const hkArrayBase<hkMultipleVertexBuffer::VertexBufferInfo>& other,
+    hkMemoryAllocator& alloc,
+    const hkArrayBase<hkMultipleVertexBuffer::VertexBufferInfo>& a,
     hkTrait::TraitBool<false>)
 {
     int32_t oldSize = m_size;
-    int32_t newSize = other.m_size;
+    int32_t newSize = a.m_size;
     int32_t common = (newSize > oldSize) ? oldSize : newSize;
     int32_t cap = m_capacityAndFlags & 0x3fffffff;
     if (cap < newSize) {
         int32_t cap2 = 2 * cap;
         int32_t nextCap = (newSize < cap2) ? cap2 : newSize;
-        hkArrayUtil::_reserve(a, this, nextCap, sizeof(hkMultipleVertexBuffer::VertexBufferInfo));
+        hkArrayUtil::_reserve(alloc, this, nextCap, sizeof(hkMultipleVertexBuffer::VertexBufferInfo));
     }
     destruct(m_data + newSize, oldSize - newSize);
-    copy(m_data, other.m_data, common);
-    construct(m_data + common, other.m_data + common, newSize - common);
+    copy(m_data, a.m_data, common);
+    construct(m_data + common, a.m_data + common, newSize - common);
     m_size = newSize;
     return *this;
 }
@@ -2892,9 +2892,9 @@ struct hkMultipleVertexBuffer
 
 void hkVertexFormat_operator_assign(void*, void*);
 
-void hkMultipleVertexBuffer_getVertexFormat(hkMultipleVertexBuffer* apArg1, void* apArg2)
+void hkMultipleVertexBuffer_getVertexFormat(hkMultipleVertexBuffer* apArg1, void* formatOut)
 {
-    hkVertexFormat_operator_assign(apArg2, &apArg1->m10);
+    hkVertexFormat_operator_assign(formatOut, &apArg1->m10);
 }
 }   // namespace ns_hkMultipleVertexBuffer_getVertexFormat
 
@@ -2959,14 +2959,14 @@ public:
 
 // Sets the item count, growing the block when needed.  src: modding community (Buffout 4 PDB)
 template <>
-void hkArray<hkMultipleVertexBuffer::LockedElement, hkContainerHeapAllocator>::setSize(int n)
+void hkArray<hkMultipleVertexBuffer::LockedElement, hkContainerHeapAllocator>::setSize(int size)
 {
     int capacity = getCapacity();
-    if (capacity < n) {
+    if (capacity < size) {
         int doubled = capacity * 2;
-        int newCapacity = n < doubled ? doubled : n;
+        int newCapacity = size < doubled ? doubled : size;
         hkArrayUtil::hkArrayUtil_reserve(hkContainerHeapAllocator::get(), this, newCapacity, sizeof(hkMultipleVertexBuffer::LockedElement));
     }
-    m_size = n;
+    m_size = size;
 }
 }   // namespace ns_hkArray_setSize_hkMultipleVertexBuffer

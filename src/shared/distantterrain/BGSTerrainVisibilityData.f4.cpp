@@ -41,13 +41,13 @@ class BGSTerrainVisibilityData {
 public:
     void Load(TESFile*);
 };
-void BGSTerrainVisibilityData::Load(TESFile* file) {
-    if (file) {
-        unsigned bytes = file->chunkSize;
+void BGSTerrainVisibilityData::Load(TESFile* apFile) {
+    if (apFile) {
+        unsigned bytes = apFile->chunkSize;
         if (bytes) {
             if (field) field->BSBitField_BSBitFieldHeapAllocator_scalar_deleting_dtor(1);
             field = new BSBitField<BSBitFieldHeapAllocator>(bytes * 8);
-            file->GetChunkData(field->Data(), bytes / 4 * 4);
+            apFile->GetChunkData(field->Data(), bytes / 4 * 4);
         }
     }
 }

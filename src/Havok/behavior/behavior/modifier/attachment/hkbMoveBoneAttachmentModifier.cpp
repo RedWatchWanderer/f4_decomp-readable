@@ -78,15 +78,15 @@ extern unsigned char hkbMoveBoneAttachmentModifier_vftable[];
 void hkStringPtr_ctor_2(void*, void*);
 void hkbNode_ctor(void*, void*);
 
-void* hkbMoveBoneAttachmentModifier_ctor_2(Object2* apArg1, hkbMoveBoneAttachmentModifier* apArg2)
+void* hkbMoveBoneAttachmentModifier_ctor_2(Object2* apArg1, hkbMoveBoneAttachmentModifier* other)
 {
-    hkbNode_ctor(apArg1, apArg2);
+    hkbNode_ctor(apArg1, other);
     apArg1->m0 = hkbModifier_vftable;
-    apArg1->m50 = apArg2->m_enable_m_bool;
+    apArg1->m50 = other->m_enable_m_bool;
     apArg1->m0 = hkbMoveBoneAttachmentModifier_vftable;
-    apArg1->m58 = apArg2->m_activateEventId;
-    hkStringPtr_ctor_2(&apArg1->m60, &apArg2->m60);
-    hkStringPtr_ctor_2(&apArg1->m68, &apArg2->m68);
+    apArg1->m58 = other->m_activateEventId;
+    hkStringPtr_ctor_2(&apArg1->m60, &other->m60);
+    hkStringPtr_ctor_2(&apArg1->m68, &other->m68);
     return apArg1;
 }
 }   // namespace ns_hkbMoveBoneAttachmentModifier_ctor_2
@@ -250,10 +250,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkbMoveBoneAttachmentModifier_operator_new(unsigned long long value)
+void hkbMoveBoneAttachmentModifier_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkbMoveBoneAttachmentModifier_operator_new
 

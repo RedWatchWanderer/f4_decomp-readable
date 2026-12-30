@@ -146,13 +146,13 @@ void SysAllocGranulator::Init(SysAllocPaged* sysAlloc)
     else
         g = 0;
     pGranulator = g;
-    K2Info info;
-    memset(&info, 0, sizeof(info));
-    g->alloc->GetGranularity(&info);
-    SysDirectThreshold = info.sysDirect;
-    MaxAlign = info.maxAlign;
-    MaxHeapGranularity = info.maxGran;
-    MinAlign = info.minAlign;
+    K2Info i;
+    memset(&i, 0, sizeof(i));
+    g->alloc->GetGranularity(&i);
+    SysDirectThreshold = i.sysDirect;
+    MaxAlign = i.maxAlign;
+    MaxHeapGranularity = i.maxGran;
+    MinAlign = i.minAlign;
     if (!MinAlign)
         MinAlign = 1;
     if (!MaxAlign)

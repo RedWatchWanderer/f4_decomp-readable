@@ -323,8 +323,8 @@ void MovementPathManagerAgentAvoidBox::ClearPath()
     if (queryState == kPending) {
         MovementAvoidBoxManager* manager = BSTSingletonSDMBase_pinstanceS_MovementAvoidBoxManager;
         if (manager && !manager->RemoveOperation(agentId)) {
-            MovementAvoidBoxResultSignal::Result result;
-            resultSignal.TakeResult(result);
+            MovementAvoidBoxResultSignal::Result dummy;
+            resultSignal.TakeResult(dummy);
         }
     }
     queryState = kIdle;

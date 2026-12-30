@@ -406,12 +406,12 @@ void NiOBBNode_DivideTriangles(NiPoint3*,int,int,int*,int*,int*,int*);
 void NiOBBNode_CreateRecursive(NiOBBRoot*,const unsigned short*,const NiPoint3*,const NiPoint3*,float*,NiPoint3*,int,int,int*,int*,int);
 };
 struct Leaf_NiOBBLeaf_ctor:NiOBBNode{void* fielda0;void* fielda8;void* fieldb0;Leaf_NiOBBLeaf_ctor(void*,const unsigned short*,const NiPoint3*,const NiPoint3*,unsigned short) throw();};
-void NiOBBNode::NiOBBNode_CreateRecursive(NiOBBRoot* context,const unsigned short* indices,const NiPoint3* vertices,const NiPoint3* extra,float* bounds,NiPoint3* centers,int start,int end,int* scratch,int* order,int minimum){
-NiOBBNode_ComputeOBB(context,indices,vertices,bounds,centers,start,end,scratch);
-if(end-start<minimum){left=0;right=0;return;}
-int split,next;{int middle=0,rightStart=0;NiOBBNode_DivideTriangles(centers,start,end,scratch,&middle,&rightStart,order);split=middle;next=rightStart;}
-if(start<split){NiOBBNode* child=new NiOBBNode;left=child;child->NiOBBNode_CreateRecursive(context,indices,vertices,extra,bounds,centers,start,split,order,scratch,minimum);}else if(start==split){left=new Leaf_NiOBBLeaf_ctor(context,indices,vertices,extra,(unsigned short)order[start]);}
-if(next<end){NiOBBNode* child=new NiOBBNode;right=child;child->NiOBBNode_CreateRecursive(context,indices,vertices,extra,bounds,centers,next,end,order,scratch,minimum);}else if(next==end){right=new Leaf_NiOBBLeaf_ctor(context,indices,vertices,extra,(unsigned short)order[end]);}
+void NiOBBNode::NiOBBNode_CreateRecursive(NiOBBRoot* pRoot,const unsigned short* pTriList,const NiPoint3* pVertex,const NiPoint3* pWVertex,float* pArea,NiPoint3* pCentroid,int start,int i1,int* pISplit,int* pOSplit,int iBinSize){
+NiOBBNode_ComputeOBB(pRoot,pTriList,pVertex,pArea,pCentroid,start,i1,pISplit);
+if(i1-start<iBinSize){left=0;right=0;return;}
+int split,next;{int middle=0,j1=0;NiOBBNode_DivideTriangles(pCentroid,start,i1,pISplit,&middle,&j1,pOSplit);split=middle;next=j1;}
+if(start<split){NiOBBNode* child=new NiOBBNode;left=child;child->NiOBBNode_CreateRecursive(pRoot,pTriList,pVertex,pWVertex,pArea,pCentroid,start,split,pOSplit,pISplit,iBinSize);}else if(start==split){left=new Leaf_NiOBBLeaf_ctor(pRoot,pTriList,pVertex,pWVertex,(unsigned short)pOSplit[start]);}
+if(next<i1){NiOBBNode* child=new NiOBBNode;right=child;child->NiOBBNode_CreateRecursive(pRoot,pTriList,pVertex,pWVertex,pArea,pCentroid,next,i1,pOSplit,pISplit,iBinSize);}else if(next==i1){right=new Leaf_NiOBBLeaf_ctor(pRoot,pTriList,pVertex,pWVertex,(unsigned short)pOSplit[i1]);}
 }
 }   // namespace ns_NiOBBNode_CreateRecursive
 
@@ -586,39 +586,39 @@ inline ContactData* FindData(NiAVObject* object, NiAVObject* const& fallback)
     return data;
 }
 
-uint32_t NiOBBNode_CollisionCallback(NiOBBNode* dispatcher, Intersect& event)
+uint32_t NiOBBNode_CollisionCallback(NiOBBNode* dispatcher, Intersect& intr)
 {
     uint32_t firstResult = 0;
     uint32_t secondResult = 0;
-    if (event.pkRoot0)
+    if (intr.pkRoot0)
     {
-        ContactData* data = FindData(event.pkRoot0, event.pkObj0);
+        ContactData* data = FindData(intr.pkRoot0, intr.pkObj0);
         if (data)
         {
             ContactCallback callback = data->Callback();
             if (callback)
-                firstResult = callback(&event);
+                firstResult = callback(&intr);
         }
     }
 
-    NiAVObject* second = event.pkRoot1;
+    NiAVObject* second = intr.pkRoot1;
     if (second)
     {
-        ContactData* data = FindData(second, event.pkObj1);
+        ContactData* data = FindData(second, intr.pkObj1);
         if (data)
         {
             ContactCallback callback = data->Callback();
             if (callback)
             {
-                NiAVObject* first = event.pkRoot0;
-                event.pkRoot0 = second;
-                event.pkRoot1 = first;
+                NiAVObject* first = intr.pkRoot0;
+                intr.pkRoot0 = second;
+                intr.pkRoot1 = first;
 
                 NiPoint3 point;
-                point.CopyFrom(event.kNormal0);
-                event.kNormal0.CopyFrom(event.kNormal1);
-                event.kNormal1.CopyFrom(point);
-                secondResult = callback(&event);
+                point.CopyFrom(intr.kNormal0);
+                intr.kNormal0.CopyFrom(intr.kNormal1);
+                intr.kNormal1.CopyFrom(point);
+                secondResult = callback(&intr);
             }
         }
     }

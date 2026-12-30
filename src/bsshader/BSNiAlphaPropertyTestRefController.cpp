@@ -36,7 +36,7 @@ struct Obj {
 
 // Allocates a property under guarded TLS mode and attaches it to the target object.
 // src: RTTI
-void* CreateGuardedProperty(void* self, void* arg) {
+void* CreateGuardedProperty(void* self, void* kCloning) {
     Tls guard(0x3b);
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -48,7 +48,7 @@ void* CreateGuardedProperty(void* self, void* arg) {
     } else {
         obj = 0;
     }
-    NiFloatInterpController_CopyMembers(self, obj, arg);
+    NiFloatInterpController_CopyMembers(self, obj, kCloning);
     return obj;
 }
 }   // namespace ns_BSNiAlphaPropertyTestRefController_CreateClone
@@ -149,7 +149,7 @@ void* Create_BSNiAlphaPropertyTestRefController()
 
 // @f4 0x1428c68f0
 namespace ns_BSNiAlphaPropertyTestRefController_Update {
-extern float NiInterpController_INVALID_TIME;extern float real_437f0000;struct Target{void* field0;void* field8;void* field10;void* field18;void* field20;unsigned short field28;unsigned char value;};struct Interpolator{virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual void v4();virtual void v5();virtual void v6();virtual void v7();virtual void v8();virtual void v9();virtual void v10();virtual void v11();virtual void v12();virtual void v13();virtual void v14();virtual void v15();virtual void v16();virtual void v17();virtual void v18();virtual void v19();virtual void v20();virtual void v21();virtual void v22();virtual void v23();virtual void v24();virtual void v25();virtual void v26();virtual void v27();virtual void v28();virtual void v29();virtual void v30();virtual void v31();virtual void v32();virtual void v33();virtual void v34();virtual void v35();virtual void v36();virtual void v37();virtual void v38();virtual void v39();virtual void v40();virtual void v41();virtual void v42();virtual void v43();virtual bool Update(float,Target*,float&);virtual void v45();virtual void v46();virtual void v47();virtual void v48();virtual void v49();virtual void v50();virtual void v51();virtual void v52();virtual void v53();virtual void v54();virtual void v55();virtual void v56();virtual bool AlwaysUpdate();};struct BSNiAlphaPropertyTestRefController{void* vtable;void* field08;unsigned short flags;unsigned short field12;unsigned field14;void* field18;void* field20;void* field28;float time;unsigned field34;Target* target;void* field40;Interpolator* interpolator;bool NiTimeController_DontDoUpdate(float);void BSNiAlphaPropertyTestRefController_Update(float&);};void BSNiAlphaPropertyTestRefController::BSNiAlphaPropertyTestRefController_Update(float& input){bool b=(flags&0x20)!=0;if((unsigned char)b&1)time=NiInterpController_INVALID_TIME;else if(NiTimeController_DontDoUpdate(input)){if(!interpolator || !interpolator->AlwaysUpdate())return;}if(interpolator){float value;if(interpolator->Update(time,target,value)){if(target){float limit=255.0f;if(value>limit)value=limit;else if(!(value>=0))value=0;target->value=(unsigned char)value;}}}}
+extern float NiInterpController_INVALID_TIME;extern float real_437f0000;struct Target{void* field0;void* field8;void* field10;void* field18;void* field20;unsigned short field28;unsigned char value;};struct Interpolator{virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual void v4();virtual void v5();virtual void v6();virtual void v7();virtual void v8();virtual void v9();virtual void v10();virtual void v11();virtual void v12();virtual void v13();virtual void v14();virtual void v15();virtual void v16();virtual void v17();virtual void v18();virtual void v19();virtual void v20();virtual void v21();virtual void v22();virtual void v23();virtual void v24();virtual void v25();virtual void v26();virtual void v27();virtual void v28();virtual void v29();virtual void v30();virtual void v31();virtual void v32();virtual void v33();virtual void v34();virtual void v35();virtual void v36();virtual void v37();virtual void v38();virtual void v39();virtual void v40();virtual void v41();virtual void v42();virtual void v43();virtual bool Update(float,Target*,float&);virtual void v45();virtual void v46();virtual void v47();virtual void v48();virtual void v49();virtual void v50();virtual void v51();virtual void v52();virtual void v53();virtual void v54();virtual void v55();virtual void v56();virtual bool AlwaysUpdate();};struct BSNiAlphaPropertyTestRefController{void* vtable;void* field08;unsigned short flags;unsigned short field12;unsigned field14;void* field18;void* field20;void* field28;float time;unsigned field34;Target* target;void* field40;Interpolator* interpolator;bool NiTimeController_DontDoUpdate(float);void BSNiAlphaPropertyTestRefController_Update(float&);};void BSNiAlphaPropertyTestRefController::BSNiAlphaPropertyTestRefController_Update(float& arUpdateData){bool b=(flags&0x20)!=0;if((unsigned char)b&1)time=NiInterpController_INVALID_TIME;else if(NiTimeController_DontDoUpdate(arUpdateData)){if(!interpolator || !interpolator->AlwaysUpdate())return;}if(interpolator){float fvalue;if(interpolator->Update(time,target,fvalue)){if(target){float limit=255.0f;if(fvalue>limit)fvalue=limit;else if(!(fvalue>=0))fvalue=0;target->value=(unsigned char)fvalue;}}}}
 }   // namespace ns_BSNiAlphaPropertyTestRefController_Update
 
 // @f4 0x1428c69a0
@@ -159,9 +159,9 @@ extern TypeInfo NiAlphaProperty_ms_RTTI;
 struct NiObjectNET { virtual void slot0(); virtual void DeleteThis(); virtual TypeInfo* getType(); };
 struct BSNiAlphaPropertyTestRefController { bool BSNiAlphaPropertyTestRefController_InterpTargetIsCorrectType(NiObjectNET* object) const; };
 // Checks the object's runtime type and its ancestors.
-bool BSNiAlphaPropertyTestRefController::BSNiAlphaPropertyTestRefController_InterpTargetIsCorrectType(NiObjectNET* object) const {
- if(object) {
-  TypeInfo* type=object->getType();
+bool BSNiAlphaPropertyTestRefController::BSNiAlphaPropertyTestRefController_InterpTargetIsCorrectType(NiObjectNET* apTarget) const {
+ if(apTarget) {
+  TypeInfo* type=apTarget->getType();
   if(type) { do { if(type==&NiAlphaProperty_ms_RTTI) return true; type=type->parent; } while(type); }
  }
  return false;
@@ -184,12 +184,12 @@ public:
     void GetTargetFloatValue(float* out);
 };
 
-void BSNiAlphaPropertyTestRefController::GetTargetFloatValue(float* out) {
+void BSNiAlphaPropertyTestRefController::GetTargetFloatValue(float* arfValue) {
     NiAlphaPropertyStub* prop = alphaProperty;
     if (prop) {
-        *out = (float)prop->alpha;
+        *arfValue = (float)prop->alpha;
     } else {
-        *out = 0.0f;
+        *arfValue = 0.0f;
     }
 }
 }   // namespace ns_BSNiAlphaPropertyTestRefController_GetTargetFloatValue

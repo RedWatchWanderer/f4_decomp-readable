@@ -40,9 +40,9 @@ struct Object
 };
 
 
-void cleanupLoadedObjecthkxIndexBuffer(Object* apArg1)
+void cleanupLoadedObjecthkxIndexBuffer(Object* p)
 {
-    apArg1->vf0(0);
+    p->vf0(0);
 }
 }   // namespace ns_cleanupLoadedObjecthkxIndexBuffer
 

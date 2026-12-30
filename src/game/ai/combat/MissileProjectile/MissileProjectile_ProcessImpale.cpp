@@ -450,8 +450,8 @@ void MissileProjectile::ProcessImpale()
                         AIProcess_StoreDismemberedLimbNode(pactor->pCurrentProcess, rimpact.eDamageLimb, 0);
                         ProcessLists_RemoveParticleTempEffectsFor3D(BSTSingletonSDMBase_pinstanceS_ProcessLists, splimbNode);
                         splimbNode->VSlot045(false);
-                        NiUpdateData UpdateData;
-                        NiAVObject_Update(splimbNode, UpdateData);
+                        NiUpdateData updateData;
+                        NiAVObject_Update(splimbNode, updateData);
                         bhkWorld* pworld = TESObjectCELL_GetbhkWorld(pParentCell);
                         if (pworld)
                             pworld->AddObjects(splimbNode, true, false, 0, true, 0);
@@ -478,8 +478,8 @@ void MissileProjectile::ProcessImpale()
                             bhkWorld::SetCollisionGroup(splimbNode, GetCollisionLayer(), true, true);
                             bhkWorld::UpdatePosition(splimbNode, true, true);
                             bhkWorld::SetMotion(splimbNode, hknpMotionPropertiesId::PRESET_KEYFRAMED, true, true, true);
-                            NiUpdateData updateData;
-                            NiAVObject_Update(pprojNode, updateData);
+                            NiUpdateData UpdateData;
+                            NiAVObject_Update(pprojNode, UpdateData);
                             rimpact.bProcessed = true;
                         }
                     }

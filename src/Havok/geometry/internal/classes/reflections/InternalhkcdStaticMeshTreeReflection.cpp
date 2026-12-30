@@ -201,14 +201,14 @@ struct AllocatorVtable
     void (*unk10)(void* allocator, void* object, uint32_t size);
 };
 
-void hkcdStaticMeshTreeBase_operator_delete(void* object)
+void hkcdStaticMeshTreeBase_operator_delete(void* p)
 {
-    if (object != 0)
+    if (p != 0)
     {
         ThreadContext* context = (ThreadContext*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         void* allocator = context->allocator;
         AllocatorVtable* vtable = *(AllocatorVtable**)allocator;
-        vtable->unk10(allocator, object, 0x70);
+        vtable->unk10(allocator, p, 0x70);
     }
 }
 }   // namespace ns_hkcdStaticMeshTreeBase_operator_delete

@@ -63,20 +63,20 @@ struct AnimationBoneTransform {
 
 namespace AnimationStanceDataUtils {
 // src: PC_PDB_2019 0x1416adec0
-void ConvertTransformData(const AnimationBoneTransformData& source, AnimationBoneTransform& result)
+void ConvertTransformData(const AnimationBoneTransformData& arTransformData, AnimationBoneTransform& arTransform)
 {
     hkQsTransformf transform;
     transform.setIdentity();
-    auto bone = source.transforms.begin();
-    const auto end = source.transforms.end();
+    auto bone = arTransformData.transforms.begin();
+    const auto end = arTransformData.transforms.end();
     for (; bone != end; ++bone)
         transform.setMulEq(*bone);
 
     const hkVector4f& translation = transform.getTranslation();
-    result.translation.x = translation.getComponent(0).getReal();
-    result.translation.y = translation.getComponent(1).getReal();
-    result.translation.z = translation.getComponent(2).getReal();
-    result.rotation.Set(transform.getRotation());
+    arTransform.translation.x = translation.getComponent(0).getReal();
+    arTransform.translation.y = translation.getComponent(1).getReal();
+    arTransform.translation.z = translation.getComponent(2).getReal();
+    arTransform.rotation.Set(transform.getRotation());
 }
 }
 #pragma pop_macro("HK_MASKTOCMP_F")

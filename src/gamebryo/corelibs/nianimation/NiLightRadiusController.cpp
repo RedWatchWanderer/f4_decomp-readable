@@ -203,9 +203,9 @@ extern TypeInfo NiLight_ms_RTTI;
 struct NiObjectNET { virtual void slot0(); virtual void DeleteThis(); virtual TypeInfo* getType(); };
 struct NiLightRadiusController { bool NiLightRadiusController_InterpTargetIsCorrectType(NiObjectNET* object) const; };
 // Checks the object's runtime type and its ancestors.
-bool NiLightRadiusController::NiLightRadiusController_InterpTargetIsCorrectType(NiObjectNET* object) const {
- if(object) {
-  TypeInfo* type=object->getType();
+bool NiLightRadiusController::NiLightRadiusController_InterpTargetIsCorrectType(NiObjectNET* apTarget) const {
+ if(apTarget) {
+  TypeInfo* type=apTarget->getType();
   if(type) { do { if(type==&NiLight_ms_RTTI) return true; type=type->parent; } while(type); }
  }
  return false;

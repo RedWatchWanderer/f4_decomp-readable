@@ -59,11 +59,11 @@ public: // members
 };
 
 // src: RTTI (vtable slot of BSLightingShaderPropertyFloatController, NiObject clone)
-BSLightingShaderPropertyFloatController* BSLightingShaderPropertyFloatController::CreateClone(void* cloning)
+BSLightingShaderPropertyFloatController* BSLightingShaderPropertyFloatController::CreateClone(void* kCloning)
 {
     ScopedMemoryContext context(0x3b);
     BSLightingShaderPropertyFloatController* clone = new BSLightingShaderPropertyFloatController;
-    NiFloatInterpController_CopyMembers(this, clone, cloning);
+    NiFloatInterpController_CopyMembers(this, clone, kCloning);
     clone->controlledVariable = controlledVariable;
     return clone;
 }
@@ -152,10 +152,10 @@ struct NiStream {
 
 void NiFloatInterpController_LoadBinary(void* source, void* container);
 
-void BSLightingShaderPropertyFloatController_LoadBinary(BSLightingShaderPropertyFloatController* source, NiStream& container)
+void BSLightingShaderPropertyFloatController_LoadBinary(BSLightingShaderPropertyFloatController* source, NiStream& kStream)
 {
-    NiFloatInterpController_LoadBinary(source, &container);
-    NiBinaryStream* object = container.m_pkIstr;
+    NiFloatInterpController_LoadBinary(source, &kStream);
+    NiBinaryStream* object = kStream.m_pkIstr;
     object->m_uiAbsoluteCurrentPos += object->unknown028(&source->unknown050, 4);
 }
 }   // namespace ns_BSLightingShaderPropertyFloatController_LoadBinary
@@ -168,11 +168,11 @@ struct NiStream;
 extern __declspec(thread) unsigned int etMemContextS;
 void NiFloatInterpController_LinkObject(BSLightingShaderPropertyFloatController* controller, NiStream* stream) throw();
 
-void BSLightingShaderPropertyFloatController_LinkObject(BSLightingShaderPropertyFloatController* controller, NiStream& stream) {
+void BSLightingShaderPropertyFloatController_LinkObject(BSLightingShaderPropertyFloatController* controller, NiStream& kStream) {
     const unsigned int kShaderControllerContext = 0x1C;
     const unsigned int previousContext = etMemContextS;
     etMemContextS = kShaderControllerContext;
-    NiFloatInterpController_LinkObject(controller, &stream);
+    NiFloatInterpController_LinkObject(controller, &kStream);
     etMemContextS = previousContext;
 }
 }   // namespace ns_BSLightingShaderPropertyFloatController_LinkObject
@@ -214,10 +214,10 @@ struct NiStream {
 
 void NiFloatInterpController_SaveBinary(BSLightingShaderPropertyFloatController* object, NiStream* holder);
 
-void BSLightingShaderPropertyFloatController_SaveBinary(BSLightingShaderPropertyFloatController* object, NiStream& holder)
+void BSLightingShaderPropertyFloatController_SaveBinary(BSLightingShaderPropertyFloatController* object, NiStream& kStream)
 {
-    NiFloatInterpController_SaveBinary(object, &holder);
-    NiBinaryStream* accumulator = holder.m_pkOstr;
+    NiFloatInterpController_SaveBinary(object, &kStream);
+    NiBinaryStream* accumulator = kStream.m_pkOstr;
     void* buffer = &object->unknown050;
     uint64_t amount = accumulator->unknown030(buffer, 4);
     accumulator->m_uiAbsoluteCurrentPos += amount;
@@ -398,24 +398,24 @@ extern uint32_t BSShaderManager_St_uiTextureTransformFlipMode;
 extern uint32_t BSLightingShaderPropertyFloatController_uiFloatOffsetTableA[];
 bool NiTimeController_DontDoUpdate(BSLightingShaderPropertyFloatController* self, float time);
 
-void BSLightingShaderPropertyFloatController::Update(NiUpdateData& data)
+void BSLightingShaderPropertyFloatController::Update(NiUpdateData& UpdateData)
 {
     if ((bool)((flags >> 5) & 1))
     {
         scaledTime = NiInterpController_INVALID_TIME;
     }
-    else if (NiTimeController_DontDoUpdate(this, data.time))
+    else if (NiTimeController_DontDoUpdate(this, UpdateData.time))
     {
         if (!interp || !interp->vtbl->AlwaysUpdate(interp))
             return;
     }
-    float value;
-    if (interp && interp->vtbl->Update(interp, scaledTime, target, &value))
+    float fValue;
+    if (interp && interp->vtbl->Update(interp, scaledTime, target, &fValue))
     {
         uint32_t var = variable;
         if (var == 11)
         {
-            target->alpha = value;
+            target->alpha = fValue;
             return;
         }
         size_t slot;
@@ -436,7 +436,7 @@ void BSLightingShaderPropertyFloatController::Update(NiUpdateData& data)
                 return;
             slot = BSLightingShaderPropertyFloatController_uiFloatOffsetTableA[variable];
         }
-        ((float*)target->material)[slot] = value;
+        ((float*)target->material)[slot] = fValue;
     }
 }
 }   // namespace ns_BSLightingShaderPropertyFloatController_Update
@@ -491,11 +491,11 @@ struct BSLightingShaderPropertyFloatController
 {
     bool BSLightingShaderPropertyFloatController_InterpTargetIsCorrectType(NiObjectNET* target) const;
 };
-bool BSLightingShaderPropertyFloatController::BSLightingShaderPropertyFloatController_InterpTargetIsCorrectType(NiObjectNET* target) const
+bool BSLightingShaderPropertyFloatController::BSLightingShaderPropertyFloatController_InterpTargetIsCorrectType(NiObjectNET* pkTarget) const
 {
-    if (target)
+    if (pkTarget)
     {
-        const TypeInfo* type = target->GetType();
+        const TypeInfo* type = pkTarget->GetType();
         if (type)
         {
             do
@@ -575,10 +575,10 @@ namespace ns_BSLightingShaderPropertyFloatController_lambda_fb905be0_operator_ca
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
-bool BSLightingShaderPropertyFloatController_lambda_fb905be0_operator_call(unsigned int* apValue, void** appObject)
+bool BSLightingShaderPropertyFloatController_lambda_fb905be0_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 }   // namespace ns_BSLightingShaderPropertyFloatController_lambda_fb905be0_operator_call
@@ -602,9 +602,9 @@ struct ResourceEntry;
 extern ResourceRegistry* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(ResourceRegistry*, ResourceEntry* const&);
 
-bool BSLightingShaderPropertyFloatController_lambda_63340f6c_helper_func_cdecl(ResourceEntry* const& entry)
+bool BSLightingShaderPropertyFloatController_lambda_63340f6c_helper_func_cdecl(ResourceEntry* const& aHandle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, entry);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
     return true;
 }
 }   // namespace ns_BSLightingShaderPropertyFloatController_lambda_63340f6c_helper_func_cdecl

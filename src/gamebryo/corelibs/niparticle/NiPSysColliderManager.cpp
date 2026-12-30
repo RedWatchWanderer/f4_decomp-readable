@@ -199,10 +199,10 @@ struct NiPSysColliderManager
 
 void NiPSysModifier_SaveBinary();
 
-void NiPSysColliderManager_SaveBinary(NiPSysColliderManager* apThis, NiStream& apArg1)
+void NiPSysColliderManager_SaveBinary(NiPSysColliderManager* apThis, NiStream& kStream)
 {
 	NiPSysModifier_SaveBinary();
-	apArg1.SaveLinkID(apThis->m_spColliders);
+	kStream.SaveLinkID(apThis->m_spColliders);
 }
 }   // namespace ns_NiPSysColliderManager_SaveBinary
 
@@ -220,13 +220,13 @@ struct NiPSysColliderManager
 
 bool NiPSysModifier_IsEqual(NiPSysColliderManager* self, NiPSysColliderManager* other);
 
-bool NiPSysColliderManager_IsEqual(NiPSysColliderManager* self, NiPSysColliderManager* other)
+bool NiPSysColliderManager_IsEqual(NiPSysColliderManager* self, NiPSysColliderManager* pkObject)
 {
-	if (!NiPSysModifier_IsEqual(self, other))
+	if (!NiPSysModifier_IsEqual(self, pkObject))
 		return false;
-	if (self->colliders && !other->colliders || !self->colliders && other->colliders)
+	if (self->colliders && !pkObject->colliders || !self->colliders && pkObject->colliders)
 		return false;
-	if (self->colliders && other->colliders && !self->colliders->IsEqual(other->colliders))
+	if (self->colliders && pkObject->colliders && !self->colliders->IsEqual(pkObject->colliders))
 		return false;
 	return true;
 }
@@ -402,22 +402,22 @@ private:
 };
 
 // src: PC_PDB_2019 0x141c6d4f0
-bool NiPSysColliderManager::Update(float time, NiPSysData* data, NiPoint3* positions,
-                                   NiPoint3* velocities, NiColorA* colors)
+bool NiPSysColliderManager::Update(float fTime, NiPSysData* pkData, NiPoint3* apVerts,
+                                   NiPoint3* apNormals, NiColorA* apColors)
 {
-    if (m_spColliders && data->GetActiveVertexCount() > 0)
+    if (m_spColliders && pkData->GetActiveVertexCount() > 0)
         m_spColliders->SetResolveConstants();
 
-    for (unsigned short index = 0; index < data->GetActiveVertexCount(); ++index) {
+    for (unsigned short index = 0; index < pkData->GetActiveVertexCount(); ++index) {
         const float lastTime = m_pkTarget->GetLastTime();
-        float collisionTime = time;
+        float fCollisionTime = fTime;
         NiPSysCollider* collider;
         if (m_spColliders &&
-            (collider = m_spColliders->Resolve(lastTime, collisionTime, data, index, positions[index])))
-            collider->Update(time, data, index, positions, velocities, colors);
+            (collider = m_spColliders->Resolve(lastTime, fCollisionTime, pkData, index, apVerts[index])))
+            collider->Update(fTime, pkData, index, apVerts, apNormals, apColors);
         else
-            collisionTime = lastTime;
-        data->GetParticleInfo()[index].m_fLastUpdate = collisionTime;
+            fCollisionTime = lastTime;
+        pkData->GetParticleInfo()[index].m_fLastUpdate = fCollisionTime;
     }
     return true;
 }
@@ -687,16 +687,16 @@ struct NiPSysCollider
     void SetNext(RefCounted* source);
 };
 
-void NiPSysCollider::SetNext(RefCounted* source)
+void NiPSysCollider::SetNext(RefCounted* pkNext)
 {
     RefCounted* previous = m_spNext;
-    if (previous != source)
+    if (previous != pkNext)
     {
-        if (source != NULL)
+        if (pkNext != NULL)
         {
-            _InterlockedIncrement(&source->refCount);
+            _InterlockedIncrement(&pkNext->refCount);
         }
-        m_spNext = source;
+        m_spNext = pkNext;
         if (previous != NULL)
         {
             if (_InterlockedDecrement(&previous->refCount) == 0)

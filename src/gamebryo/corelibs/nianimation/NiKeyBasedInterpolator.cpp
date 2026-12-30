@@ -173,10 +173,10 @@ public:
 };
 
 // src: PC_PDB_2019 0x141c2c9f0
-uint32_t NiKeyBasedInterpolator::GetAllocatedSize(uint16_t channel) const
+uint32_t NiKeyBasedInterpolator::GetAllocatedSize(uint16_t usChannel) const
 {
-    if (GetKeyType(channel) == 4) {
-        UnkKeyData* data = GetKeyArray(channel);
+    if (GetKeyType(usChannel) == 4) {
+        UnkKeyData* data = GetKeyArray(usChannel);
         uint32_t size = 0;
         if (data) {
             size = 0x58;
@@ -186,7 +186,7 @@ uint32_t NiKeyBasedInterpolator::GetAllocatedSize(uint16_t channel) const
         }
         return size;
     }
-    return GetKeyStride(channel) * GetKeyCount(channel);
+    return GetKeyStride(usChannel) * GetKeyCount(usChannel);
 }
 }   // namespace ns_NiKeyBasedInterpolator_GetAllocatedSize
 
@@ -354,13 +354,13 @@ public:
 
 extern int (*NiAnimationKey_ms_fillderived[])(void* p, int a, uint8_t flag);
 
-int NiKeyBasedInterpolator::NiKeyBasedInterpolator_FillDerivedValues(uint16_t k)
+int NiKeyBasedInterpolator::NiKeyBasedInterpolator_FillDerivedValues(uint16_t usChannel)
 {
-    int a = GetA(k);
-    int b = GetB(k);
-    uint8_t flag = GetFlag(k);
-    void* p = GetPtr(k);
-    int c = GetC(k);
+    int a = GetA(usChannel);
+    int b = GetB(usChannel);
+    uint8_t flag = GetFlag(usChannel);
+    void* p = GetPtr(usChannel);
+    int c = GetC(usChannel);
     return NiAnimationKey_ms_fillderived[b + (int64_t)c * 6](p, a, flag);
 }
 }   // namespace ns_NiKeyBasedInterpolator_FillDerivedValues

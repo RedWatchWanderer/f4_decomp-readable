@@ -178,10 +178,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkReplayStreamReader_operator_new(unsigned long long value)
+void hkReplayStreamReader_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkReplayStreamReader_operator_new
 
@@ -289,9 +289,9 @@ struct Object2
 
 int hkMultiMap_findKey_hkMultiMapOperations(void*, int, unsigned char);
 
-void* hkPointerMultiMap_unsigned_char_hkProcess_hasKey(Object* apArg1, Object2* apArg2, unsigned char apArg3)
+void* hkPointerMultiMap_unsigned_char_hkProcess_hasKey(Object* apArg1, Object2* apArg2, unsigned char key)
 {
-    apArg2->m0 = (hkMultiMap_findKey_hkMultiMapOperations(apArg1, apArg3, apArg3) <= apArg1->mc);
+    apArg2->m0 = (hkMultiMap_findKey_hkMultiMapOperations(apArg1, key, key) <= apArg1->mc);
     return apArg2;
 }
 }   // namespace ns_hkPointerMultiMap_unsigned_char_hkProcess_hasKey

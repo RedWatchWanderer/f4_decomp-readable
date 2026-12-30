@@ -85,26 +85,26 @@ private:
 };
 
 // src: PC_PDB_2019 0x1403b8680
-TESObjectREFR* TESObjectCELL::PickRandomTeleportDoorInSpace(TESForm* source, TESForm* destination,
-                                                           TESObjectREFR** lastDoor) {
+TESObjectREFR* TESObjectCELL::PickRandomTeleportDoorInSpace(TESForm* apDoorSpace, TESForm* apTargetSpace,
+                                                           TESObjectREFR** appOutBackUp) {
     TESObjectREFR* choice = nullptr;
-    if (source && destination && lastDoor && source != destination) {
-        TeleportDoorArray matches;
-        TESObjectCELL* interior = dynamic_cast<TESObjectCELL*>(source);
+    if (apDoorSpace && apTargetSpace && appOutBackUp && apDoorSpace != apTargetSpace) {
+        TeleportDoorArray doorA;
+        TESObjectCELL* interior = dynamic_cast<TESObjectCELL*>(apDoorSpace);
         TESObjectCELL* cell = nullptr;
         if (interior) {
             cell = interior;
-        } else if (TESWorldSpace* world = dynamic_cast<TESWorldSpace*>(source)) {
+        } else if (TESWorldSpace* world = dynamic_cast<TESWorldSpace*>(apDoorSpace)) {
             if (world->GetPersistentCell()) {
                 cell = world->GetPersistentCell();
             }
         }
         TESObjectCELL_CellRefLockEnter(cell);
-        RandomTeleportDoorVisitor visitor = {destination, &matches};
-        TESObjectCELL_ForEachReference_PickRandomTeleportDoorInSpaceFunctor(cell, visitor);
+        RandomTeleportDoorVisitor func = {apTargetSpace, &doorA};
+        TESObjectCELL_ForEachReference_PickRandomTeleportDoorInSpaceFunctor(cell, func);
         cell->referenceLock.Unlock();
-        if (matches.GetSize()) {
-            choice = matches[BSRandom::Int(0, matches.GetSize())];
+        if (doorA.GetSize()) {
+            choice = doorA[BSRandom::Int(0, doorA.GetSize())];
         }
     }
     return choice;

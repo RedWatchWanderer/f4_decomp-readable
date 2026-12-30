@@ -101,21 +101,21 @@ int hkbLuaUser::hklua_hkbGetRagdollBalanceErrorModelSpace(hkbInternal::lua_State
     hkLocalBuffer<hkQsTransformf> pose(ragdoll->getNumBones());
     hkQsTransformf *bones = pose.begin();
     ragdoll->getPoseModelSpace(bones, output->m_tracks->worldFromModel());
-    hkVector4f goalCom, com;
-    hkbRagdollUtils_computeRagdollCenterOfMassFromModelPose(hkbContext_getPhysicsInterface(context), ragdoll, bones, output->m_tracks->worldFromModel(), com);
+    hkVector4f desiredCenterOfMassWorldSpace, centerOfMassWorldSpace;
+    hkbRagdollUtils_computeRagdollCenterOfMassFromModelPose(hkbContext_getPhysicsInterface(context), ragdoll, bones, output->m_tracks->worldFromModel(), centerOfMassWorldSpace);
     hkbRagdollUtils_computeRagdollBalancedCom(hkbContext_getPhysicsInterface(context), ragdoll, bones, output->m_tracks->worldFromModel(), leftFoot,
-                  rightFoot, 0.5f, goalCom);
-    hkVector4f offset, worldOffset;
-    offset = xmm_0000000000000000000000003c75c28f;
-    worldOffset.setRotatedDir(output->m_tracks->worldFromModel().m_rotation, offset);
-    goalCom.add(worldOffset);
-    hkVector4f planarCom = com;
-    hkVector4f planarGoal = goalCom;
-    planarCom(upAxis) = 0.0f;
-    planarGoal(upAxis) = 0.0f;
-    hkVector4f error, modelError;
-    error.setSub(planarCom, planarGoal);
-    modelError.setRotatedInverseDir(output->m_tracks->worldFromModel().m_rotation, error);
-    hkbLuaBase_hkVector4_push(L, modelError);
+                  rightFoot, 0.5f, desiredCenterOfMassWorldSpace);
+    hkVector4f biasMS, biasWS;
+    biasMS = xmm_0000000000000000000000003c75c28f;
+    biasWS.setRotatedDir(output->m_tracks->worldFromModel().m_rotation, biasMS);
+    desiredCenterOfMassWorldSpace.add(biasWS);
+    hkVector4f centerOfMass2D = centerOfMassWorldSpace;
+    hkVector4f desiredCenterOfMass2D = desiredCenterOfMassWorldSpace;
+    centerOfMass2D(upAxis) = 0.0f;
+    desiredCenterOfMass2D(upAxis) = 0.0f;
+    hkVector4f errWS, balanceErrMS;
+    errWS.setSub(centerOfMass2D, desiredCenterOfMass2D);
+    balanceErrMS.setRotatedInverseDir(output->m_tracks->worldFromModel().m_rotation, errWS);
+    hkbLuaBase_hkVector4_push(L, balanceErrMS);
     return 1;
 }

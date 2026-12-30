@@ -545,17 +545,17 @@ struct Options {
     uint32_t pConst;  // +0x38
     void* self;       // +0x40
 };
-uint32_t callLua(void* self, uint64_t* script, int n3, void* context, uint64_t output, uint64_t event, float f7)
+uint32_t callLua(void* callerName, uint64_t* script, int refId, void* context, uint64_t output, uint64_t event, float timestep)
 {
-    Options opts;
-    hkbLuaBase_LuaOptions_ctor(&opts, context);
-    opts.flags = *script & ~1ULL;
-    opts.p5 = output;
-    opts.p6 = event;
-    opts.f7 = f7;
-    opts.n3 = n3;
-    opts.pConst = 0x7344ee80u;
-    opts.self = self;
-    return hkbLuaBase_callLua(&opts, true, false);
+    Options options;
+    hkbLuaBase_LuaOptions_ctor(&options, context);
+    options.flags = *script & ~1ULL;
+    options.p5 = output;
+    options.p6 = event;
+    options.f7 = timestep;
+    options.n3 = refId;
+    options.pConst = 0x7344ee80u;
+    options.self = callerName;
+    return hkbLuaBase_callLua(&options, true, false);
 }
 }   // namespace ns_callLua

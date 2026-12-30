@@ -26,10 +26,10 @@ struct BSPSysStripUpdateModifier
 
 void NiPSysModifier_ctor_BSFixedString(BSPSysStripUpdateModifier* modifier, const BSFixedString& name, uint32_t order);
 
-BSPSysStripUpdateModifier* BSPSysStripUpdateModifier::BSPSysStripUpdateModifier_ctor_char(const char* name, float rate)
+BSPSysStripUpdateModifier* BSPSysStripUpdateModifier::BSPSysStripUpdateModifier_ctor_char(const char* apName, float afUpdateDeltaTime)
 {
-    NiPSysModifier_ctor_BSFixedString(this, BSFixedString(name), 0x1f40);
-    updateRate = rate;
+    NiPSysModifier_ctor_BSFixedString(this, BSFixedString(apName), 0x1f40);
+    updateRate = afUpdateDeltaTime;
     vtable = BSPSysStripUpdateModifier_vftable;
     return this;
 }

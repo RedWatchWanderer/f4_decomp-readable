@@ -16,7 +16,7 @@ extern int MemoryManager_Instance_uiinitFence;struct Heap{void MemoryManager_Upd
 extern void* BSPSysMultiTargetEmitterCtlr_vftable[];
 struct Base_NiPSysEmitterCtlr_ctor{void** vtable;char rest[0x78];Base_NiPSysEmitterCtlr_ctor();};
 struct BSPSysMultiTargetEmitterCtlr:Base_NiPSysEmitterCtlr_ctor {void* pointer;unsigned short flags;BSPSysMultiTargetEmitterCtlr(){vtable=BSPSysMultiTargetEmitterCtlr_vftable;pointer=0;flags=0;}static void* operator new(size_t size){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);return MemoryManager_Instance_cbuffer.MemoryManager_Allocate(size,0,false);}void NiPSysEmitterCtlr_CopyMembers(BSPSysMultiTargetEmitterCtlr*,void*);BSPSysMultiTargetEmitterCtlr* BSPSysMultiTargetEmitterCtlr_CreateClone(void*);};
-BSPSysMultiTargetEmitterCtlr* BSPSysMultiTargetEmitterCtlr::BSPSysMultiTargetEmitterCtlr_CreateClone(void* args){Context context(0x3b);BSPSysMultiTargetEmitterCtlr* result=new BSPSysMultiTargetEmitterCtlr;NiPSysEmitterCtlr_CopyMembers(result,args);result->flags=flags;return result;}
+BSPSysMultiTargetEmitterCtlr* BSPSysMultiTargetEmitterCtlr::BSPSysMultiTargetEmitterCtlr_CreateClone(void* kCloning){Context context(0x3b);BSPSysMultiTargetEmitterCtlr* result=new BSPSysMultiTargetEmitterCtlr;NiPSysEmitterCtlr_CopyMembers(result,kCloning);result->flags=flags;return result;}
 }   // namespace ns_BSPSysMultiTargetEmitterCtlr_CreateClone
 
 // @f4 0x141ce53a0

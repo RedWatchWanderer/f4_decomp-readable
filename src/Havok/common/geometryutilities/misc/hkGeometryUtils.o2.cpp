@@ -33,13 +33,13 @@ public:
 };
 
 // src: PC_PDB_2019 0x141834030
-hkResult hkGeometryUtils::getGeometryInsideAabb(const hkGeometry& input, hkGeometry& output, const hkAabb& aabb,
+hkResult hkGeometryUtils::getGeometryInsideAabb(const hkGeometry& input, hkGeometry& geometryOut, const hkAabb& aabb,
                                               hkArray<int>& vertexRemap, GetGeometryInsideAabbMode mode)
 {
     const int unmappedVertex = -1;
     vertexRemap.clear();
-    const hkResult reserveRemap = vertexRemap.reserve(input.m_vertices.getSize());
-    if (reserveRemap != HK_SUCCESS) {
+    const hkResult vertexRemapRes = vertexRemap.reserve(input.m_vertices.getSize());
+    if (vertexRemapRes != HK_SUCCESS) {
         return HK_FAILURE;
     }
     vertexRemap.setSize(input.m_vertices.getSize(), unmappedVertex);
@@ -48,13 +48,13 @@ hkResult hkGeometryUtils::getGeometryInsideAabb(const hkGeometry& input, hkGeome
     int numTriangles = 0;
     for (int i = 0; i < input.m_triangles.getSize(); ++i) {
         const hkGeometry::Triangle& triangle = input.m_triangles[i];
-        const hkVector4 vertices[3] = {
+        const hkVector4 verts[3] = {
             input.m_vertices[triangle.m_indices[0]],
             input.m_vertices[triangle.m_indices[1]],
             input.m_vertices[triangle.m_indices[2]],
         };
         hkAabb triangleBounds;
-        triangleBounds.setFromTriangle(vertices[0], vertices[1], vertices[2]);
+        triangleBounds.setFromTriangle(verts[0], verts[1], verts[2]);
         if (!triangleBounds.overlaps(aabb)) {
             continue;
         }
@@ -68,11 +68,11 @@ hkResult hkGeometryUtils::getGeometryInsideAabb(const hkGeometry& input, hkGeome
             vertexRemap[index] = numVertices;
             ++numVertices;
             if (mode == WRITE_OUTPUT) {
-                output.m_vertices.pushBack(vertices[corner]);
+                geometryOut.m_vertices.pushBack(verts[corner]);
             }
         }
         if (mode == WRITE_OUTPUT) {
-            hkGeometry::Triangle& remapped = output.m_triangles.expandOne();
+            hkGeometry::Triangle& remapped = geometryOut.m_triangles.expandOne();
             remapped.m_indices[0] = vertexRemap[triangle.m_indices[0]];
             remapped.m_indices[1] = vertexRemap[triangle.m_indices[1]];
             remapped.m_indices[2] = vertexRemap[triangle.m_indices[2]];
@@ -81,11 +81,11 @@ hkResult hkGeometryUtils::getGeometryInsideAabb(const hkGeometry& input, hkGeome
     }
 
     if (mode == RESERVE_OUTPUT) {
-        const hkResult reserveTriangles = output.m_triangles.reserve(numTriangles);
+        const hkResult reserveTriangles = geometryOut.m_triangles.reserve(numTriangles);
         if (reserveTriangles != HK_SUCCESS) {
             return HK_FAILURE;
         }
-        if (output.m_vertices.reserve(numVertices) != HK_SUCCESS) {
+        if (geometryOut.m_vertices.reserve(numVertices) != HK_SUCCESS) {
             return HK_FAILURE;
         }
     }

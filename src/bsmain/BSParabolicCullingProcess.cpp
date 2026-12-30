@@ -644,16 +644,16 @@ public:
 
 // src: RTTI (slot 27 of BSParabolicCullingProcess's vtable) and a reasoned name. Hands the object to the front and/or
 // back hemisphere culler, as the process is set up.
-void Process(BSParabolicCullingProcess* process, NiAVObject* object)
+void Process(BSParabolicCullingProcess* process, NiAVObject* kVisible)
 {
     if (process->hemispheres == 1 || process->hemispheres == 3) {
         if (process->frontCuller) {
-            process->frontCuller->Process(object);
+            process->frontCuller->Process(kVisible);
         }
     }
     if (process->hemispheres == 2 || process->hemispheres == 3) {
         if (process->backCuller) {
-            process->backCuller->Process(object);
+            process->backCuller->Process(kVisible);
         }
     }
 }
@@ -665,17 +665,17 @@ extern "C" int BSParabolicCullingProcess_TestParabolicCulling(void* self, void* 
 
 
 
-extern "C" void BSParabolicCullingProcess_DoParabolicCulling(BSParabolicCullingProcess* self, NiAVObject* arg)
+extern "C" void BSParabolicCullingProcess_DoParabolicCulling(BSParabolicCullingProcess* self, NiAVObject* apObject)
 {
-    int result = BSParabolicCullingProcess_TestParabolicCulling(self, reinterpret_cast<uint8_t*>(arg) + 0xb0);
+    int result = BSParabolicCullingProcess_TestParabolicCulling(self, reinterpret_cast<uint8_t*>(apObject) + 0xb0);
     self->uiAppendState = result;
     if (result != 0) {
-        void** vtable = *reinterpret_cast<void***>(arg);
+        void** vtable = *reinterpret_cast<void***>(apObject);
         typedef void (*Fn)(void*, void*);
         Fn fn = reinterpret_cast<Fn>(vtable[0x1c8 / 8]);
-        fn(arg, self);
+        fn(apObject, self);
         if (self->bUpdateAccumulateFlag != 0) {
-            arg->m_uFlags |= 0x40000000000ULL;
+            apObject->m_uFlags |= 0x40000000000ULL;
         }
     }
 }
@@ -718,16 +718,16 @@ static inline float largerExtent(Extents e) {
     return e.first > e.second ? e.first : e.second;
 }
 
-void BSParabolicCullingProcess::Process(const CullInput* input) {
-    float radius = largerExtent(input->extents);
+void BSParabolicCullingProcess::Process(const CullInput* aPlane) {
+    float radius = largerExtent(aPlane->extents);
 
-    CullSphere sphere;
-    sphere.x = input->position[0];
-    sphere.y = input->position[1];
-    sphere.z = input->position[2];
-    sphere.radius = radius;
+    CullSphere kbound;
+    kbound.x = aPlane->position[0];
+    kbound.y = aPlane->position[1];
+    kbound.z = aPlane->position[2];
+    kbound.radius = radius;
 
-    vtable->accept(this, sphere);
+    vtable->accept(this, kbound);
 }
 }   // namespace ns_BSParabolicCullingProcess_TestBaseVisibility_BSOcclusionPlane
 
@@ -844,15 +844,15 @@ public:
 
 // src: RTTI (slot 29 of BSParabolicCullingProcess's vtable); the function's name is not known. Builds the argument
 // object's query block from the start point (slot 46) and hands it to the process's slot 31.
-void BSParabolicCullingProcess_TestBaseVisibility_BSMultiBound(BSParabolicCullingProcess* process, BSMultiBound& argument)
+void BSParabolicCullingProcess_TestBaseVisibility_BSMultiBound(BSParabolicCullingProcess* process, BSMultiBound& aBound)
 {
-    ParabolicQuery query;
-    query.unk0C = 0;
-    query.center.x = NiPoint3_ZERO.x;
-    query.center.y = NiPoint3_ZERO.y;
-    query.center.z = NiPoint3_ZERO.z;
-    argument.spShape->GetNiBound(query);
-    process->Slot31(query);
+    ParabolicQuery kbound;
+    kbound.unk0C = 0;
+    kbound.center.x = NiPoint3_ZERO.x;
+    kbound.center.y = NiPoint3_ZERO.y;
+    kbound.center.z = NiPoint3_ZERO.z;
+    aBound.spShape->GetNiBound(kbound);
+    process->Slot31(kbound);
 }
 }   // namespace ns_BSParabolicCullingProcess_TestBaseVisibility_BSMultiBound
 

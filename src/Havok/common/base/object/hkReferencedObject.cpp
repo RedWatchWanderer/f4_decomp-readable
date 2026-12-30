@@ -465,10 +465,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkReferencedObjectLock_operator_new(unsigned long long value)
+void hkReferencedObjectLock_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkReferencedObjectLock_operator_new
 
@@ -478,14 +478,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkReferencedObjectLock_operator_delete(GameObject* object, uint64_t index)
+void hkReferencedObjectLock_operator_delete(GameObject* p, uint64_t nbytes)
 {
-    uint16_t stored = object->storedIndex;
+    uint16_t stored = p->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->unknown010(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkReferencedObjectLock_operator_delete
 
@@ -580,7 +580,7 @@ struct hkReferencedObjectLock {
     uint16_t unk10;
 };
 
-extern "C" void hkSingleton_hkReferencedObjectLock_replaceInstance(hkReferencedObjectLock* obj)
+extern "C" void hkSingleton_hkReferencedObjectLock_replaceInstance(hkReferencedObjectLock* t)
 {
     hkReferencedObjectLock* p = static_cast<hkReferencedObjectLock*>(hkSingleton_hkReferencedObjectLock_s_instance);
     if (p != nullptr && *reinterpret_cast<uint16_t*>(reinterpret_cast<uint8_t*>(p) + 0xa) != 0) {
@@ -598,7 +598,7 @@ extern "C" void hkSingleton_hkReferencedObjectLock_replaceInstance(hkReferencedO
             fn(p);
         }
     }
-    hkSingleton_hkReferencedObjectLock_s_instance = obj;
+    hkSingleton_hkReferencedObjectLock_s_instance = t;
 }
 }   // namespace ns_hkSingleton_hkReferencedObjectLock_replaceInstance
 

@@ -360,7 +360,7 @@ static_assert(sizeof(LocalMapCamera)==104,"camera layout");
 static_assert(sizeof(ImageSpaceShaderParam)==144,"shader param layout");
 static_assert(sizeof(LocalMapRenderer)==688,"renderer layout");
 // src: PC_PDB_2019 0x1401dcde0
-LocalMapRenderer::LocalMapRenderer(bool companion):Culler(0)
+LocalMapRenderer::LocalMapRenderer(bool abIsCompanionMap):Culler(0)
 {
  spFogOfWarOverlay.pObject=0;
  void* memory=MemoryManager::GetInstance()->Allocate(1424,0,false);
@@ -373,7 +373,7 @@ LocalMapRenderer::LocalMapRenderer(bool companion):Culler(0)
  Culler.m_bCameraRelatedUpdates=false;
  ImageSpaceParam.ResizeConstantGroup(0,1);
  iRenderMode=18;
- iRenderTarget=companion ? 20 : 19;
+ iRenderTarget=abIsCompanionMap ? 20 : 19;
 }
 }   // namespace ns_LocalMapRenderer_ctor
 
@@ -1128,8 +1128,8 @@ public:
 // src: PC_PDB_2019 0x1401dd040
 NiTexture* LocalMapRenderer::Render(bool aSaveToTexture) {
     ShadowSceneNode* pWorld = BSGraphics::GetWorld();
-    ScopedAppCull grass(pWorld->GetChild(3), true);
-    ScopedAppCull local(Sky::GetSingleton()->GetRoot(), false);
+    ScopedAppCull local(pWorld->GetChild(3), true);
+    ScopedAppCull grass(Sky::GetSingleton()->GetRoot(), false);
     BSDistantObjectInstanceRenderer_QInstance().SetEnabled(false);
     NiCamera* pCamera = GetCamera();
     NiCamera* pOldCamera = BSGraphics::GetCamera();

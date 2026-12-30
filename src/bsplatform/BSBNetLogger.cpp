@@ -89,16 +89,16 @@ struct EnvHolder
 
 extern EnvHolder* BSTSingletonSDMBase_pinstanceS_BSPlatform;
 
-void BSPlatform_BSBNetLogger_SubmitResponseForLogging_BNetErrorResult(void* source, bnet::BNetError error)
+void BSPlatform_BSBNetLogger_SubmitResponseForLogging_BNetErrorResult(void* aOperationId, bnet::BNetError aeErrorCode)
 {
     if (BSTSingletonSDMBase_pinstanceS_BSPlatform->enabled)
     {
-        BSPlatform::BNetResult result = BSPlatform::GetBNetResult(error);
+        BSPlatform::BNetResult result = BSPlatform::GetBNetResult(aeErrorCode);
         if (BSTSingletonSDMBase_pinstanceS_BSPlatform->env.QMinHttpResonseStatusToLog() < 0 || (result != 0x6b && result != 0xf && result != 0x78))
         {
-            char message[0x300] = { 0 };
-            BSPlatform::BSErrorLogInfo info(error, result, source);
-            BSPlatform::LogErrorToBNet(info, message);
+            char szLocalMessage[0x300] = { 0 };
+            BSPlatform::BSErrorLogInfo logErrorInfo(aeErrorCode, result, aOperationId);
+            BSPlatform::LogErrorToBNet(logErrorInfo, szLocalMessage);
         }
     }
 }
@@ -403,11 +403,11 @@ namespace ns_BSPlatform_BSBNetLogger_ShouldLogBNetResult {
 extern "C" void* BSTSingletonSDMBase_pinstanceS_BSPlatform;
 extern "C" int32_t BSPlatform_BSBNetEnvironment_QMinHttpResonseStatusToLog(void* self);
 
-extern "C" bool BSPlatform_BSBNetLogger_ShouldLogBNetResult(uint32_t code)
+extern "C" bool BSPlatform_BSBNetLogger_ShouldLogBNetResult(uint32_t aeResult)
 {
     int32_t result = BSPlatform_BSBNetEnvironment_QMinHttpResonseStatusToLog(reinterpret_cast<uint8_t*>(BSTSingletonSDMBase_pinstanceS_BSPlatform) + 0x10);
     if (result >= 0) {
-        if (code == 0xF || code == 0x6B || code == 0x78) {
+        if (aeResult == 0xF || aeResult == 0x6B || aeResult == 0x78) {
             return false;
         }
     }
@@ -448,44 +448,44 @@ extern void bnet_impl_Observer_Release(LogRequest *);
 extern void WriteLocalLogMessage_char_bool(const char *, bool);
 
 // src: LogErrorToBNet diagnostic and serialized error formats
-void BSPlatform_LogErrorToBNet(const BSErrorLogInfo &error, const char *message) {
+void BSPlatform_LogErrorToBNet(const BSErrorLogInfo &aErrorInfo, const char *apLocalOnlyMessage) {
   if (!BSTSingletonSDMBase_pinstanceS_BSPlatform->initialized)
     BSPlatform_LogLocalOnlyMessage("LogErrorToBNet: BNet not initialized");
   if (!BSTSingletonSDMBase_pinstanceS_BSPlatform->logErrors)
     return;
-  char report[1280] = "";
+  char szBuffer[1280] = "";
   __int64 timestamp =
-      error.iOperationTimestamp ? error.iOperationTimestamp : _Xtime_get_ticks() / 10000;
-  switch (error.eErrorType) {
+      aErrorInfo.iOperationTimestamp ? aErrorInfo.iOperationTimestamp : _Xtime_get_ticks() / 10000;
+  switch (aErrorInfo.eErrorType) {
   case 1:
   case 2:
   case 3:
-    BSsprintf_char_uint64(report, sizeof(report),
-                  "%u.%u.%I64i.%u.%d.%d.%u.%u.%I64u.%I64i", 1u, error.eErrorType,
-                  error.iErrorTypeParam, error.uCallNameCrc32, error.result, error.detail,
-                  error.service, error.eBdkResult, error.uBdkOperationId, timestamp);
+    BSsprintf_char_uint64(szBuffer, sizeof(szBuffer),
+                  "%u.%u.%I64i.%u.%d.%d.%u.%u.%I64u.%I64i", 1u, aErrorInfo.eErrorType,
+                  aErrorInfo.iErrorTypeParam, aErrorInfo.uCallNameCrc32, aErrorInfo.result, aErrorInfo.detail,
+                  aErrorInfo.service, aErrorInfo.eBdkResult, aErrorInfo.uBdkOperationId, timestamp);
     break;
   case 99:
-    BSsprintf_char_uint64(report, sizeof(report),
+    BSsprintf_char_uint64(szBuffer, sizeof(szBuffer),
                   "%u.%u.%I64i.%u.%I64u.%I64u.%I64u.%I64u.%I64u.%I64i", 1u,
-                  error.eErrorType, error.iErrorTypeParam, error.uCallNameCrc32, error.parameters[0],
-                  error.parameters[1], error.parameters[2], error.parameters[3],
-                  error.parameters[4], timestamp);
+                  aErrorInfo.eErrorType, aErrorInfo.iErrorTypeParam, aErrorInfo.uCallNameCrc32, aErrorInfo.parameters[0],
+                  aErrorInfo.parameters[1], aErrorInfo.parameters[2], aErrorInfo.parameters[3],
+                  aErrorInfo.parameters[4], timestamp);
     break;
   }
-  if (report[0]) {
+  if (szBuffer[0]) {
     LogRequest request;
-    bnet_EventLog_CollectErrorData(&request, report);
+    bnet_EventLog_CollectErrorData(&request, szBuffer);
     bnet_impl_Observer_Release(&request);
-    if (message && *message) {
-      char description[1280] = "";
-      strcat_s(description, sizeof(description), message);
-      strcat_s(description, sizeof(description), " (");
-      strcat_s(description, sizeof(description), report);
-      strcat_s(description, sizeof(description), ")");
-      WriteLocalLogMessage_char_bool(description, true);
+    if (apLocalOnlyMessage && *apLocalOnlyMessage) {
+      char szLocalBuffer[1280] = "";
+      strcat_s(szLocalBuffer, sizeof(szLocalBuffer), apLocalOnlyMessage);
+      strcat_s(szLocalBuffer, sizeof(szLocalBuffer), " (");
+      strcat_s(szLocalBuffer, sizeof(szLocalBuffer), szBuffer);
+      strcat_s(szLocalBuffer, sizeof(szLocalBuffer), ")");
+      WriteLocalLogMessage_char_bool(szLocalBuffer, true);
     } else {
-      WriteLocalLogMessage_char_bool(report, true);
+      WriteLocalLogMessage_char_bool(szBuffer, true);
     }
   }
 }

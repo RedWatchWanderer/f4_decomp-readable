@@ -15,9 +15,9 @@ struct Owner6 {
 };
 
 // QuestMenuUtils_lambda_e73b3edf_operator_call: notify the optional object, then report success.
-int QuestMenuUtils_lambda_e73b3edf_operator_call(void* self, Owner6* obj)
+int QuestMenuUtils_lambda_e73b3edf_operator_call(void* self, Owner6* apAlias)
 {
-    if (obj) obj->Notify();
+    if (apAlias) apAlias->Notify();
     return 1;
 }
 

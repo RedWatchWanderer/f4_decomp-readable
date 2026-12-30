@@ -59,10 +59,10 @@ public:
     float radius;                // 0x30
 };
 
-BSMultiBoundCapsule* BSMultiBoundCapsule::Clone(void* arg)
+BSMultiBoundCapsule* BSMultiBoundCapsule::Clone(void* arCloneData)
 {
     BSMultiBoundCapsule* clone = new BSMultiBoundCapsule();
-    BSMultiBoundShape_CopyMembers(this, clone, arg);
+    BSMultiBoundShape_CopyMembers(this, clone, arCloneData);
     clone->pointA = pointA;
     clone->pointB = pointB;
     clone->radius = radius;

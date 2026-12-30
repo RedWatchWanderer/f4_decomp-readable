@@ -105,11 +105,11 @@ struct JobList {
 };
 
 // src: reasoned; sets the mode and the count (capped at 32). Name unknown.
-void JobList::SetConcurrencyParameters(unsigned char mode, unsigned int count) const
+void JobList::SetConcurrencyParameters(unsigned char aPriority, unsigned int aNumThreads) const
 {
     JobListLocal* state = pJob;
-    state->mode = mode;
-    state->count = count < 0x20 ? count : 0x20;
+    state->mode = aPriority;
+    state->count = aNumThreads < 0x20 ? aNumThreads : 0x20;
 }
 }   // namespace ns_BSJobs_JobList_SetConcurrencyParameters
 
@@ -192,9 +192,9 @@ struct JobList
     void BSJobs_JobList_Submit(const JobList* other) const;
 };
 
-void JobList::BSJobs_JobList_Submit(const JobList* other) const
+void JobList::BSJobs_JobList_Submit(const JobList* apWaitForJobList) const
 {
-    BSJobs_JobListLocal_Submit(object, other ? other->object : NULL);
+    BSJobs_JobListLocal_Submit(object, apWaitForJobList ? apWaitForJobList->object : NULL);
 }
 }   // namespace ns_BSJobs_JobList_Submit
 
@@ -353,10 +353,10 @@ struct ThreadProperties
     void BSJobs_JobThread_InitThreads(uint32_t a_arg, uint32_t a_threadCount);
 };
 
-void ThreadProperties::BSJobs_InitSystem(uint32_t a_arg, uint32_t a_threadCount)
+void ThreadProperties::BSJobs_InitSystem(uint32_t auiNumProperties, uint32_t auiThreads)
 {
-    uint32_t threads = a_threadCount;
-    if (a_threadCount - 1 > 0x1f) {
+    uint32_t threads = auiThreads;
+    if (auiThreads - 1 > 0x1f) {
         threads = 0x20;
     }
     uint32_t workers;
@@ -367,7 +367,7 @@ void ThreadProperties::BSJobs_InitSystem(uint32_t a_arg, uint32_t a_threadCount)
         BSJobs_iNumCpuPackages = info.value00;
         workers = threads < info.processorCount ? threads : info.processorCount;
     }
-    BSJobs_JobThread_InitThreads(a_arg, workers);
+    BSJobs_JobThread_InitThreads(auiNumProperties, workers);
 }
 }   // namespace ns_BSJobs_InitSystem
 
@@ -386,9 +386,9 @@ void BSJobs_ShutdownSystem(void)
 namespace ns_BSJobs_SetCallback {
 extern void* BSJobs_pInitCallback;
 
-void BSJobs_SetCallback(void* rcx)
+void BSJobs_SetCallback(void* aFunc)
 {
-    BSJobs_pInitCallback = rcx;
+    BSJobs_pInitCallback = aFunc;
 }
 }   // namespace ns_BSJobs_SetCallback
 
@@ -421,10 +421,10 @@ extern unsigned int BSJobs_JobThread_uiNumJobThreads;
 extern BSThread BSJobs_JobThread_ThreadA[];
 
 // src: reasoned; the global slot for the index, or null past the count. Name unknown.
-BSThread* BSJobs_GetJobThread(unsigned int index)
+BSThread* BSJobs_GetJobThread(unsigned int auiIndex)
 {
-    if (index < BSJobs_JobThread_uiNumJobThreads) {
-        return &BSJobs_JobThread_ThreadA[index];
+    if (auiIndex < BSJobs_JobThread_uiNumJobThreads) {
+        return &BSJobs_JobThread_ThreadA[auiIndex];
     }
     return 0;
 }
@@ -493,14 +493,14 @@ struct Arg2
 
 void BSJobs_GetCPUInfo(void*);
 
-void BSJobs_GetCPUCount(Object* apThis, Arg1* apArg1, Arg2* apArg2)
+void BSJobs_GetCPUCount(Object* arLogicalNum, Arg1* arCoreNum, Arg2* arPackageNum)
 {
-	Localm48 kLocalm48;
-	BSJobs_GetCPUInfo(&kLocalm48);
-	apArg1->u0 = kLocalm48.u4;
-	apThis->u0 = kLocalm48.u8;
-	unsigned int v0 = kLocalm48.u0;
-	apArg2->u0 = v0;
+	Localm48 cpuInfo;
+	BSJobs_GetCPUInfo(&cpuInfo);
+	arCoreNum->u0 = cpuInfo.u4;
+	arLogicalNum->u0 = cpuInfo.u8;
+	unsigned int v0 = cpuInfo.u0;
+	arPackageNum->u0 = v0;
 }
 }   // namespace ns_BSJobs_GetCPUCount
 
@@ -927,10 +927,10 @@ bool JobThreadStartLambda::BSJobs_lambda_5220284c_operator_call(BSJobs::JobThrea
 namespace ns_BSJobs_lambda_20c53c2e_operator_call {
 void BSJobs_JobListLocal_Wait(void* ptr);
 
-int32_t BSJobs_lambda_20c53c2e_operator_call(void* unused, const void** value)
+int32_t BSJobs_lambda_20c53c2e_operator_call(void* unused, const void** apJobList)
 {
-    if (*value != nullptr)
-        BSJobs_JobListLocal_Wait(const_cast<void*>(*value));
+    if (*apJobList != nullptr)
+        BSJobs_JobListLocal_Wait(const_cast<void*>(*apJobList));
     return 1;
 }
 }   // namespace ns_BSJobs_lambda_20c53c2e_operator_call
@@ -944,9 +944,9 @@ struct JobList {
 };
 
 // src: reasoned; BSJobs_JobListLocal_Wait on the held state when there is one; returns 1. Name unknown.
-int BSJobs_lambda_20c53c2e_helper_func_cdecl(const JobList* handle)
+int BSJobs_lambda_20c53c2e_helper_func_cdecl(const JobList* apJobList)
 {
-    void* state = handle->state;
+    void* state = apJobList->state;
     if (state) {
         BSJobs_JobListLocal_Wait(state);
     }
@@ -964,14 +964,14 @@ public:
     uint32_t BSTArray_BSTAtomicValue_unsigned_int_BSTArrayHeapAllocator_Add_int(int value);
 };
 
-uint32_t IntArray::BSTArray_BSTAtomicValue_unsigned_int_BSTArrayHeapAllocator_Add_int(int value)
+uint32_t IntArray::BSTArray_BSTAtomicValue_unsigned_int_BSTArrayHeapAllocator_Add_int(int aP0)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
     uint32_t index = AddUninitialized(functor, capacity, sizeof(int));
     if (index != UINT32_MAX) {
         int* slot = static_cast<int*>(data) + index;
         if (slot)
-            *slot = value;
+            *slot = aP0;
     }
     return index;
 }
@@ -993,7 +993,7 @@ struct Elem1_0
 	unsigned __int64 u0;
 };
 
-unsigned int BSTArray_BSTAtomicValue_int64_BSTArrayHeapAllocator_Add_unsigned_int(Object* apThis, unsigned int auiArg1)
+unsigned int BSTArray_BSTAtomicValue_int64_BSTArrayHeapAllocator_Add_unsigned_int(Object* apThis, unsigned int aP0)
 {
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
@@ -1003,7 +1003,7 @@ unsigned int BSTArray_BSTAtomicValue_int64_BSTArrayHeapAllocator_Add_unsigned_in
 	Elem1_0* v1 = (Elem1_0*)&((Elem1_0*)apThis->k0.data)[(unsigned __int64)((unsigned int)r0)];
 	if (v1)
 	{
-	v1->u0 = (unsigned __int64)((unsigned int)auiArg1);
+	v1->u0 = (unsigned __int64)((unsigned int)aP0);
 	}
 	}
 	return r0;
@@ -1097,24 +1097,24 @@ public:
 
 // Copies the items of source into target, reusing target's items first and adding the rest; false when target
 // cannot be grown.
-bool BSTArray_CopyTo_BSTAtomicValue(const Unknown_Array* source, Unknown_Array* target)
+bool BSTArray_CopyTo_BSTAtomicValue(const Unknown_Array* source, Unknown_Array* arDestArray)
 {
     bool result = true;
-    if (target->size >= source->size) {
+    if (arDestArray->size >= source->size) {
         uint32_t i = 0;
         for (auto& item : *source) {
-            target->Data()[i++] = item;
+            arDestArray->Data()[i++] = item;
         }
-        target->BSTArray_BSTAtomicValue_int64_BSTArrayHeapAllocator_SetSize(source->size);
-    } else if (target->capacity >= source->size || target->Reserve(source->size)) {
+        arDestArray->BSTArray_BSTAtomicValue_int64_BSTArrayHeapAllocator_SetSize(source->size);
+    } else if (arDestArray->capacity >= source->size || arDestArray->Reserve(source->size)) {
         uint32_t i = 0;
-        uint32_t count = target->size;
+        uint32_t count = arDestArray->size;
         for (auto& item : *source) {
             if (i < count) {
-                target->Data()[i] = item;
+                arDestArray->Data()[i] = item;
                 ++i;
             } else {
-                target->Add(item);
+                arDestArray->Add(item);
             }
         }
     } else {
@@ -1258,10 +1258,10 @@ extern unsigned char BSJobs_JobListLocal_JobListA[];
 void BSFixedString_dtor(void*);
 void BSTArray_BSJobs_JobList_BSTArrayHeapAllocator_ForEach_lambda_037b9db9(void*, void*);
 
-void BSJobs_JobListLocal_ForEachJobList_lambda_037b9db9(void* apArg1)
+void BSJobs_JobListLocal_ForEachJobList_lambda_037b9db9(void* aFunc)
 {
-    BSTArray_BSJobs_JobList_BSTArrayHeapAllocator_ForEach_lambda_037b9db9(BSJobs_JobListLocal_JobListA, apArg1);
-    BSFixedString_dtor(apArg1);
+    BSTArray_BSJobs_JobList_BSTArrayHeapAllocator_ForEach_lambda_037b9db9(BSJobs_JobListLocal_JobListA, aFunc);
+    BSFixedString_dtor(aFunc);
 }
 }   // namespace ns_BSJobs_JobListLocal_ForEachJobList_lambda_037b9db9
 
@@ -1326,12 +1326,12 @@ extern SetupEntry BSJobs_DefaultThreadPropertiesA[];
 
 void BSJobs_JobThread_Start(void* target, uint32_t a, uint32_t b, uint32_t c, uint32_t index);
 
-void BSJobs_JobThread_ForEachThread_lambda_5220284c(SetupBlock* block)
+void BSJobs_JobThread_ForEachThread_lambda_5220284c(SetupBlock* aFunc)
 {
     for (uint32_t i = 0; i < BSJobs_JobThread_uiNumJobThreads; ++i) {
         SetupEntry* entry;
-        if (i < *block->count) {
-            entry = (*block->items) + i;
+        if (i < *aFunc->count) {
+            entry = (*aFunc->items) + i;
         } else {
             entry = BSJobs_DefaultThreadPropertiesA + i;
         }
@@ -1354,12 +1354,12 @@ bool BSTArrayBase_InitialReserve(BSTArrayBase* count, BSTArrayBase::IAllocatorFu
                    uint32_t capacity, uint32_t elementSize);
 
 // Builds an empty array of pointers with room for capacity elements.
-PointerEntryArray* BSTArray_BSJobs_JobList_BSTArrayHeapAllocator_ctor(PointerEntryArray* array, uint32_t capacity)
+PointerEntryArray* BSTArray_BSJobs_JobList_BSTArrayHeapAllocator_ctor(PointerEntryArray* array, uint32_t aiReserveSize)
 {
     BSTArrayHeapAllocator_ctor(array);
     BSTArrayBase_ctor(&array->count);
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> reserve(array);
-    BSTArrayBase_InitialReserve(&array->count, &reserve, capacity, sizeof(PointerEntry));
+    BSTArrayBase_InitialReserve(&array->count, &reserve, aiReserveSize, sizeof(PointerEntry));
     return array;
 }
 }   // namespace ns_BSTArray_BSJobs_JobList_BSTArrayHeapAllocator_ctor
@@ -1371,13 +1371,13 @@ extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator*);
 extern bool BSTArrayBase_InitialReserve(BSTArrayBase*, BSTArrayBase::IAllocatorFunctor*, uint32_t, uint32_t);
 
 // src: REASONED initializes the array and reserves storage with the allocator identified by RTTI.
-uint8_t* InitializeHeapArrayFor18ByteEntries(uint8_t* fields, uint32_t count) {
+uint8_t* InitializeHeapArrayFor18ByteEntries(uint8_t* fields, uint32_t aiReserveSize) {
     BSTArrayHeapAllocator* heap = reinterpret_cast<BSTArrayHeapAllocator*>(fields);
     BSTArrayHeapAllocator_ctor(heap);
     BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x10);
     BSTArrayBase_ctor(entries);
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> callback(heap);
-    BSTArrayBase_InitialReserve(entries, &callback, count, 0x18);
+    BSTArrayBase_InitialReserve(entries, &callback, aiReserveSize, 0x18);
     return fields;
 }
 }   // namespace ns_BSTArray_BSJobs_JobListLocal_JobInstance_BSTArrayHeapAllocator_ctor
@@ -1398,7 +1398,7 @@ struct LocalBSTArray {
     void* allocator;
 };
 
-extern "C" LocalBSTArray* BSTArray_BSTAtomicValue_unsigned_int_BSTArrayHeapAllocator_ctor(LocalBSTArray* self, uint32_t count)
+extern "C" LocalBSTArray* BSTArray_BSTAtomicValue_unsigned_int_BSTArrayHeapAllocator_ctor(LocalBSTArray* self, uint32_t aiReserveSize)
 {
     BSTArrayHeapAllocator_ctor(self);
     BSTArrayBase_ctor(&self->size);
@@ -1408,7 +1408,7 @@ extern "C" LocalBSTArray* BSTArray_BSTAtomicValue_unsigned_int_BSTArrayHeapAlloc
     } functor;
     functor.vtable = &BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     functor.allocator = self;
-    BSTArrayBase_InitialReserve(&self->size, &functor, count, 4);
+    BSTArrayBase_InitialReserve(&self->size, &functor, aiReserveSize, 4);
     return self;
 }
 }   // namespace ns_BSTArray_BSTAtomicValue_unsigned_int_BSTArrayHeapAllocator_ctor
@@ -1427,12 +1427,12 @@ bool BSTArrayBase_InitialReserve(BSTArrayBase* count, BSTArrayBase::IAllocatorFu
                    uint32_t capacity, uint32_t elementSize);
 
 // Builds an empty array of pointers with room for capacity elements.
-PointerEntryArray* BSTArray_BSTAtomicValue_int64_BSTArrayHeapAllocator_ctor_uint(PointerEntryArray* array, uint32_t capacity)
+PointerEntryArray* BSTArray_BSTAtomicValue_int64_BSTArrayHeapAllocator_ctor_uint(PointerEntryArray* array, uint32_t aiReserveSize)
 {
     BSTArrayHeapAllocator_ctor(array);
     BSTArrayBase_ctor(&array->count);
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> reserve(array);
-    BSTArrayBase_InitialReserve(&array->count, &reserve, capacity, sizeof(PointerEntry));
+    BSTArrayBase_InitialReserve(&array->count, &reserve, aiReserveSize, sizeof(PointerEntry));
     return array;
 }
 }   // namespace ns_BSTArray_BSTAtomicValue_int64_BSTArrayHeapAllocator_ctor_uint
@@ -1556,13 +1556,13 @@ namespace BSJobs {
 
 // Reserves room for the jobs, makes the sign-off event and decides whether the list runs in parallel.
 // src: PC_PDB_2019 0x141b52050
-BSJobs::JobListLocal::JobListLocal(const BSFixedString& arName, unsigned char aucPriority, unsigned int auiMaxThreads,
-    unsigned int auiExtraJobs, unsigned int auiMaxJobs, BSEventFlag* apDoneFlag, bool abForceParallel) :
-    JobA(auiMaxJobs * 2 + 1 + auiExtraJobs), SignalJobCountA(auiMaxJobs + 1), StalledJobCountA(auiMaxJobs + 1),
-    Name(arName), lpWaitForGuard(0), pEventFlag(apDoneFlag), NumSyncs(0), LastSignalJob(0), CurrentDoneGuard(0),
-    UsedThreads(auiMaxThreads < 32 ? auiMaxThreads : 32), Flags(0), OverallPriority(aucPriority)
+BSJobs::JobListLocal::JobListLocal(const BSFixedString& arName, unsigned char aPriority, unsigned int aNumThreads,
+    unsigned int auiMaxJobs, unsigned int auiMaxSyncs, BSEventFlag* apEventFlag, bool abFavorSecondaryIfAvailable) :
+    JobA(auiMaxSyncs * 2 + 1 + auiMaxJobs), SignalJobCountA(auiMaxSyncs + 1), StalledJobCountA(auiMaxSyncs + 1),
+    Name(arName), lpWaitForGuard(0), pEventFlag(apEventFlag), NumSyncs(0), LastSignalJob(0), CurrentDoneGuard(0),
+    UsedThreads(aNumThreads < 32 ? aNumThreads : 32), Flags(0), OverallPriority(aPriority)
 {
-    if (BSJobs_JobThread_uiNumJobThreads > 6 && (abForceParallel || UsedThreads > 6))
+    if (BSJobs_JobThread_uiNumJobThreads > 6 && (abFavorSecondaryIfAvailable || UsedThreads > 6))
         Flags = 0x40;
     else
         Flags = 0;
@@ -1904,12 +1904,12 @@ struct BSTEventSinkAnimationDataCleanupEventPtrArray : BSTArrayHeapAllocator, BS
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkAnimationDataCleanupEventPtrArray::BSTArray_BSJobs_JobList_BSTArrayHeapAllocator_Add(BSTEventSinkAnimationDataCleanupEvent* const& item)
+uint32_t BSTEventSinkAnimationDataCleanupEventPtrArray::BSTArray_BSJobs_JobList_BSTArrayHeapAllocator_Add(BSTEventSinkAnimationDataCleanupEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkAnimationDataCleanupEvent*));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkAnimationDataCleanupEvent**>(data)[index]) BSTEventSinkAnimationDataCleanupEvent*(item);
+        new (&static_cast<BSTEventSinkAnimationDataCleanupEvent**>(data)[index]) BSTEventSinkAnimationDataCleanupEvent*(aValue);
     }
     return index;
 }
@@ -1959,7 +1959,7 @@ struct HeapAllocatorFunctor {
 
 unsigned int BSTArrayBase_AddUninitialized(BSTArrayBase* base, HeapAllocatorFunctor* functor, unsigned int allocSize, unsigned int elemSize); // src: PDB 1.10.155
 
-unsigned int BSTArray_BSTAtomicValue_int64_BSTArrayHeapAllocator_Add_BSJobs(AtomicValueArray* array, const AtomicValue* value) // src: PDB 1.10.155
+unsigned int BSTArray_BSTAtomicValue_int64_BSTArrayHeapAllocator_Add_BSJobs(AtomicValueArray* array, const AtomicValue* aValue) // src: PDB 1.10.155
 {
     HeapAllocatorFunctor functor;
     functor.vftable = &BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
@@ -1969,7 +1969,7 @@ unsigned int BSTArray_BSTAtomicValue_int64_BSTArrayHeapAllocator_Add_BSJobs(Atom
     {
         AtomicValue* dest = &array->buffer[index];
         if (dest != nullptr)
-            dest->Value = value->Value;
+            dest->Value = aValue->Value;
     }
     return index;
 }
@@ -2188,9 +2188,9 @@ struct SubmitRingBuffer {
 };
 
 // src: reasoned; address of entry i (a byte index). Name unknown.
-SubmitRingBuffer* SubmitRingBuffer::BufferAt(unsigned char i)
+SubmitRingBuffer* SubmitRingBuffer::BufferAt(unsigned char aValue)
 {
-    return &this[i];
+    return &this[aValue];
 }
 }   // namespace ns_BSJobs_JobThread_SubmitRingBuffer_BufferAt
 
@@ -2222,11 +2222,11 @@ struct EntryArray
 
 void BSTArrayHeapAllocator_Deallocate(ArrayStorage* storage);
 
-void EntryArray::BSTArray_BSJobs_JobList_BSTArrayHeapAllocator_Clear(bool releaseStorage)
+void EntryArray::BSTArray_BSJobs_JobList_BSTArrayHeapAllocator_Clear(bool abFreeMemory)
 {
     if (storage.entries)
     {
-        if (releaseStorage)
+        if (abFreeMemory)
             BSTArrayHeapAllocator_Deallocate(&storage);
         count = 0;
     }
@@ -2243,10 +2243,10 @@ struct BSJobs_JobListLocal_JobInstanceArray : BSTArrayHeapAllocator, BSTArrayBas
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSJobs_JobListLocal_JobInstanceArray::Clear(bool freeMemory)
+void BSJobs_JobListLocal_JobInstanceArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -2264,10 +2264,10 @@ struct BSTAtomicValueUintArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTAtomicValueUintArray::Clear(bool freeMemory)
+void BSTAtomicValueUintArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -2285,10 +2285,10 @@ struct BSTAtomicValueInt64Array : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTAtomicValueInt64Array::Clear(bool freeMemory)
+void BSTAtomicValueInt64Array::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -2436,11 +2436,11 @@ extern uint32_t BSJobs_JobThread_uiNumJobThreads;
 
 void BSJobs_JobThread_Start(Slot* slot, uint32_t a, uint32_t b, uint32_t c, uint32_t index);
 
-void BSJobs_JobThread_InitThreads(ThreadProperties* entries, uint32_t count, uint32_t total)
+void BSJobs_JobThread_InitThreads(ThreadProperties* apThreadProperties, uint32_t auiNumProperties, uint32_t auiThreads)
 {
-    BSJobs_JobThread_uiNumJobThreads = total;
+    BSJobs_JobThread_uiNumJobThreads = auiThreads;
     for (uint32_t i = 0; i < BSJobs_JobThread_uiNumJobThreads; i++) {
-        const ThreadProperties* src = (i < count) ? &entries[i] : &BSJobs_DefaultThreadPropertiesA[i];
+        const ThreadProperties* src = (i < auiNumProperties) ? &apThreadProperties[i] : &BSJobs_DefaultThreadPropertiesA[i];
         BSJobs_JobThread_Start(&BSJobs_JobThread_ThreadA[i], src->eStackSize, src->uiAffinity, src->iPriority, i);
     }
 }
@@ -2459,10 +2459,10 @@ struct Array {
 void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
 
 // Reserves room for the count, growing through the allocator.
-void Array::BSTArray_BSJobs_JobList_BSTArrayHeapAllocator_InitialReserve(uint32_t count)
+void Array::BSTArray_BSJobs_JobList_BSTArrayHeapAllocator_InitialReserve(uint32_t aiReserveSize)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, count, 8);
+    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 8);
 }
 }   // namespace ns_BSTArray_BSJobs_JobList_BSTArrayHeapAllocator_InitialReserve
 
@@ -2479,10 +2479,10 @@ struct Array {
 void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
 
 // Reserves room for the count, growing through the allocator.
-void Array::BSTArray_InitialReserve_BSJobs(uint32_t count)
+void Array::BSTArray_InitialReserve_BSJobs(uint32_t aiReserveSize)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, count, 24);
+    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 24);
 }
 }   // namespace ns_BSTArray_InitialReserve_BSJobs
 
@@ -2499,10 +2499,10 @@ struct Array {
 void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
 
 // Reserves room for the count, growing through the allocator.
-void Array::BSTArray_InitialReserve_BSTAtomicValue(uint32_t count)
+void Array::BSTArray_InitialReserve_BSTAtomicValue(uint32_t aiReserveSize)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, count, 4);
+    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 4);
 }
 }   // namespace ns_BSTArray_InitialReserve_BSTAtomicValue
 
@@ -2519,10 +2519,10 @@ struct Array {
 void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
 
 // Reserves room for the count, growing through the allocator.
-void Array::BSTArray_BSTAtomicValue_int64_BSTArrayHeapAllocator_InitialReserve(uint32_t count)
+void Array::BSTArray_BSTAtomicValue_int64_BSTArrayHeapAllocator_InitialReserve(uint32_t aiReserveSize)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, count, 8);
+    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 8);
 }
 }   // namespace ns_BSTArray_BSTAtomicValue_int64_BSTArrayHeapAllocator_InitialReserve
 
@@ -2536,9 +2536,9 @@ struct BSJobs_JobListPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSJobs_JobListPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSJobs_JobListPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSJobs_JobList*));
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSJobs_JobList*));
 }
 }   // namespace ns_BSTArray_BSJobs_JobList_BSTArrayHeapAllocator_MoveItems
 
@@ -2933,9 +2933,9 @@ struct PointerArray {
     BSTArrayBase base;
 };
 
-Iterator PointerArray::BSTArray_BSJobs_JobList_BSTArrayHeapAllocator_RemoveAt(Iterator pos)
+Iterator PointerArray::BSTArray_BSJobs_JobList_BSTArrayHeapAllocator_RemoveAt(Iterator aWhere)
 {
-    uint32_t index = IndexOf(pos);
+    uint32_t index = IndexOf(aWhere);
     RemoveAt(index);
     if (base.size == 0) {
         return Iterator(0);
@@ -2964,9 +2964,9 @@ struct PointerArray {
     BSTArrayBase base;
 };
 
-Iterator PointerArray::BSTArray_BSJobs_JobList_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator(Iterator pos)
+Iterator PointerArray::BSTArray_BSJobs_JobList_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator(Iterator aWhere)
 {
-    uint32_t index = IndexOf(pos);
+    uint32_t index = IndexOf(aWhere);
     uint32_t count = base.size - index - 1;
     uint32_t moved = 1;
     if (count < moved) {
@@ -3095,11 +3095,11 @@ public:
 void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
 
 // Resizes to the count, growing through the allocator.
-void Array::BSTArray_BSTAtomicValue_int64_BSTArrayHeapAllocator_SetAllocSize(uint32_t count)
+void Array::BSTArray_BSTAtomicValue_int64_BSTArrayHeapAllocator_SetAllocSize(uint32_t aiAllocSize)
 {
     uint32_t oldCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, count, 8);
+    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 8);
 }
 }   // namespace ns_BSTArray_BSTAtomicValue_int64_BSTArrayHeapAllocator_SetAllocSize
 
@@ -3131,26 +3131,26 @@ static __forceinline void ConstructRange(uint64_t* a_start, uint32_t a_count) {
     }
 }
 
-bool __fastcall Array::Resize(uint32_t a_newSize) {
+bool __fastcall Array::Resize(uint32_t aiNewSize) {
     bool ok = true;
-    if (a_newSize == 0) {
+    if (aiNewSize == 0) {
         clear();
-    } else if (a_newSize == size) {
+    } else if (aiNewSize == size) {
         ok = true;
-    } else if (a_newSize > capacity) {
+    } else if (aiNewSize > capacity) {
         if (capacity == 0) {
-            ok = BSTArrayHeapAllocator_Allocate(this, a_newSize, sizeof(uint64_t));
+            ok = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(uint64_t));
         } else {
-            ok = BSTArrayHeapAllocator_Reallocate(this, a_newSize, size, 0, 0, sizeof(uint64_t));
+            ok = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(uint64_t));
         }
         if (ok) {
-            ConstructRange(reinterpret_cast<uint64_t*>(data) + size, a_newSize - size);
+            ConstructRange(reinterpret_cast<uint64_t*>(data) + size, aiNewSize - size);
         }
-    } else if (a_newSize >= size) {
-        ConstructRange(reinterpret_cast<uint64_t*>(data) + size, a_newSize - size);
+    } else if (aiNewSize >= size) {
+        ConstructRange(reinterpret_cast<uint64_t*>(data) + size, aiNewSize - size);
     }
     if (ok) {
-        size = a_newSize;
+        size = aiNewSize;
     }
     return ok;
 }
@@ -3215,24 +3215,24 @@ struct JobThread {
     uint32_t unk_a70;
 };
 
-extern "C" void BSJobs_JobThread_Start(JobThread* self, uint32_t a, int b, int c, uint32_t index)
+extern "C" void BSJobs_JobThread_Start(JobThread* self, uint32_t aeStackSize, int aiCore, int aiPriority, uint32_t aThreadNum)
 {
-    char buffer[0x20];
-    self->unk_a70 = index;
-    BSsprintf_char_uint64(buffer, 0x20, reinterpret_cast<const char*>(str_JobThread_u), index);
+    char threadNameA[0x20];
+    self->unk_a70 = aThreadNum;
+    BSsprintf_char_uint64(threadNameA, 0x20, reinterpret_cast<const char*>(str_JobThread_u), aThreadNum);
     void* fn = BSJobs_pInitCallback;
     if (fn != nullptr) {
-        reinterpret_cast<void(*)(JobThread*, uint32_t)>(fn)(self, index);
+        reinterpret_cast<void(*)(JobThread*, uint32_t)>(fn)(self, aThreadNum);
     }
-    if (index >= 6) {
+    if (aThreadNum >= 6) {
         self->unk_a58 = BSJobs_JobThread_SecondaryRingBuffer;
         self->unk_a50 = BSJobs_JobThread_SecondaryNewWorkSema;
     } else {
         self->unk_a58 = BSJobs_JobThread_PrimaryRingBuffer;
         self->unk_a50 = BSJobs_JobThread_PrimaryNewWorkSema;
     }
-    BSThread_Initialize(self, a, buffer);
-    BSThread_SetThreadPriority(self, c);
+    BSThread_Initialize(self, aeStackSize, threadNameA);
+    BSThread_SetThreadPriority(self, aiPriority);
 }
 }   // namespace ns_BSJobs_JobThread_Start
 

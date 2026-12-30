@@ -300,9 +300,9 @@ void BSScript::UnlinkedTypes::Function::SetFromFunction(const BSTSmartPointer<IF
     if (!apFunction)
         return;
 
-    BSFixedString sReturnTypeName;
-    TypeAsString(apFunction->GetReturnType(), sReturnTypeName);
-    sReturnType = sReturnTypeName;
+    BSFixedString stypeString;
+    TypeAsString(apFunction->GetReturnType(), stypeString);
+    sReturnType = stypeString;
     sDocString = apFunction->GetDocString();
     bIsNative = apFunction->GetIsNative();
     bIsStatic = apFunction->GetIsStatic();
@@ -352,11 +352,11 @@ void BSScript::UnlinkedTypes::Function::SetFromFunction(const BSTSmartPointer<IF
         }
 
         unsigned int uiInstructionCount = pScriptFunction->kInstructions.GetInstructionCount();
-        InstructionStream kStream(MemoryManager::Instance().GetThreadScrapHeap(), uiInstructionCount);
-        kStream.UnpackStream(pScriptFunction->kInstructions);
-        kStream.UnpackVariableIndices(rDescTable, apReverseMemberVariableLookupA, aErrorLogger, pScriptFunction->GetObjectTypeName(),
+        InstructionStream newStream(MemoryManager::Instance().GetThreadScrapHeap(), uiInstructionCount);
+        newStream.UnpackStream(pScriptFunction->kInstructions);
+        newStream.UnpackVariableIndices(rDescTable, apReverseMemberVariableLookupA, aErrorLogger, pScriptFunction->GetObjectTypeName(),
                                       pScriptFunction->GetName());
-        kStream.Swap(FunctionCode);
+        newStream.Swap(FunctionCode);
     }
     else
     {

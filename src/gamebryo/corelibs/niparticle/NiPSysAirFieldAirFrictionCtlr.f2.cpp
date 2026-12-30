@@ -37,14 +37,14 @@ struct NiPSysAirFieldModifier
     void NiPSysAirFieldModifier_SetAirFriction(float v);
 };
 
-void NiPSysAirFieldModifier::NiPSysAirFieldModifier_SetAirFriction(float v)
+void NiPSysAirFieldModifier::NiPSysAirFieldModifier_SetAirFriction(float fAirFriction)
 {
     float lo = 0.0f;
-    if (v < lo)
-        v = lo;
-    else if (v > real_3f800000)
-        v = real_3f800000;
-    m_fAirFriction = v;
+    if (fAirFriction < lo)
+        fAirFriction = lo;
+    else if (fAirFriction > real_3f800000)
+        fAirFriction = real_3f800000;
+    m_fAirFriction = fAirFriction;
 }
 }   // namespace ns_NiPSysAirFieldModifier_SetAirFriction
 

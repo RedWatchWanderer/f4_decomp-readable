@@ -77,18 +77,18 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void* hkbnpCharacterProxyController_ctor(hkbnpCharacterProxyController* apArg1, void* apArg2, hknpCharacterProxyCinfo& apArg3)
+void* hkbnpCharacterProxyController_ctor(hkbnpCharacterProxyController* apArg1, void* physicsInterface, hknpCharacterProxyCinfo& characterProxyCinfo)
 {
-    hkbnpCharacterController_ctor(apArg1, apArg2, &apArg3);
+    hkbnpCharacterController_ctor(apArg1, physicsInterface, &characterProxyCinfo);
     apArg1->m0 = hkbnpCharacterProxyController_vftable;
     apArg1->m_characterProxy = 0;
-    apArg3.m_presenceInWorld = 1;
+    characterProxyCinfo.m_presenceInWorld = 1;
     Object3* result2 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
     void* result3 = result2->m58->vf1(0x130);
     void* value5 = 0;
     if (result3 != 0)
     {
-        void* result4 = hknpCharacterProxy_ctor(result3, &apArg3);
+        void* result4 = hknpCharacterProxy_ctor(result3, &characterProxyCinfo);
         value5 = result4;
     }
     if (apArg1->m_characterProxy != 0 && apArg1->m_characterProxy != value5)
@@ -96,7 +96,7 @@ void* hkbnpCharacterProxyController_ctor(hkbnpCharacterProxyController* apArg1, 
         HkRemoveReference(apArg1->m_characterProxy);
     }
     apArg1->m_characterProxy = value5;
-    hknpWorld_commitAddBodies(apArg3.m_world);
+    hknpWorld_commitAddBodies(characterProxyCinfo.m_world);
     return apArg1;
 }
 }   // namespace ns_hkbnpCharacterProxyController_ctor
@@ -204,10 +204,10 @@ struct Inner
     __m128 value;
 };
 
-void hkbnpCharacterProxyController_getPosition(const hkbnpCharacterProxyController* holder, __m128* out)
+void hkbnpCharacterProxyController_getPosition(const hkbnpCharacterProxyController* holder, __m128* positionOut)
 {
     Inner* inner = (Inner*)holder->m_characterProxy;
-    *out = inner->value;
+    *positionOut = inner->value;
 }
 }   // namespace ns_hkbnpCharacterProxyController_getPosition
 
@@ -246,9 +246,9 @@ struct hkbnpCharacterProxyController
     uint8_t* m_characterProxy;
 };
 
-void hkbnpCharacterProxyController_getLinearVelocity(const hkbnpCharacterProxyController* holder, __m128* out)
+void hkbnpCharacterProxyController_getLinearVelocity(const hkbnpCharacterProxyController* holder, __m128* linearVelocityOut)
 {
-    *out = *(__m128*)(holder->m_characterProxy + 0xa0);
+    *linearVelocityOut = *(__m128*)(holder->m_characterProxy + 0xa0);
 }
 }   // namespace ns_hkbnpCharacterProxyController_getLinearVelocity
 
@@ -323,7 +323,7 @@ struct AllocatorVtbl
     void* bufFree;
 };
 
-bool hkbnpCharacterProxyController_checkSupport(hkbnpCharacterProxyController* context, void* arg, float timestep, hkVector4f& out)
+bool hkbnpCharacterProxyController_checkSupport(hkbnpCharacterProxyController* context, void* down, float timestep, hkVector4f& supportingNormalOut)
 {
     HitBuffer buffer;
     Collector collector;
@@ -361,7 +361,7 @@ bool hkbnpCharacterProxyController_checkSupport(hkbnpCharacterProxyController* c
 
     collector.unk28 = (unsigned int)zero;
     collector.vec10 = g_vectorfConstants_34_m128_f32_0;
-    hknpCharacterProxy_checkSupportWithCollector(context->m_characterProxy, arg, &context->m_groundInfo_m_isSurfaceDynamic, &collector);
+    hknpCharacterProxy_checkSupportWithCollector(context->m_characterProxy, down, &context->m_groundInfo_m_isSurfaceDynamic, &collector);
 
     int status = collector.status;
     collector.vtbl = &hknpAllHitsCollector_vftable;
@@ -377,7 +377,7 @@ bool hkbnpCharacterProxyController_checkSupport(hkbnpCharacterProxyController* c
 
     bool supported = context->m_groundInfo_m_supportedState != (unsigned char)zero;
     if (supported)
-        out.vector00 = context->vector30;
+        supportingNormalOut.vector00 = context->vector30;
     return supported;
 }
 }   // namespace ns_hkbnpCharacterProxyController_checkSupport
@@ -527,10 +527,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hknpCharacterProxy_operator_new(unsigned long long value)
+void hknpCharacterProxy_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hknpCharacterProxy_operator_new
 
@@ -635,13 +635,13 @@ static inline Allocator* GlobalAllocator()
 
 void hknpCharacterProxy_checkSupport(hknpCharacterProxy* self, void* direction, void* ground)
 {
-    hknpAllHitsCollector collector;
+    hknpAllHitsCollector startCollector;
     hknpCollisionResult hits[10];
-    void** vptrSlot = &collector.vptr;
+    void** vptrSlot = &startCollector.vptr;
 
-    collector.hits = hits;
-    collector.capacity = 0x8000000a;
-    collector.m_hints = 0;
+    startCollector.hits = hits;
+    startCollector.capacity = 0x8000000a;
+    startCollector.m_hints = 0;
     *vptrSlot = hknpAllHitsCollector_vftable;
 
     const __m128 zero = _mm_setzero_ps();
@@ -666,17 +666,17 @@ void hknpCharacterProxy_checkSupport(hknpCharacterProxy* self, void* direction, 
         ++current;
     } while (count >= 0);
 
-    collector.filter = g_vectorfConstants_34_m128_f32_0;
-    collector.size = 0;
-    hknpCharacterProxy_checkSupportWithCollector(self, direction, ground, &collector);
+    startCollector.filter = g_vectorfConstants_34_m128_f32_0;
+    startCollector.size = 0;
+    hknpCharacterProxy_checkSupportWithCollector(self, direction, ground, &startCollector);
 
-    uint32_t capacity = collector.capacity;
+    uint32_t capacity = startCollector.capacity;
     *vptrSlot = hknpAllHitsCollector_vftable;
-    collector.size = 0;
-    collector.filter = g_vectorfConstants_34_m128_f32_0;
+    startCollector.size = 0;
+    startCollector.filter = g_vectorfConstants_34_m128_f32_0;
 
     if ((int)capacity >= 0)
-        GlobalAllocator()->Free(collector.hits, (capacity & 0x3fffffff) * 96);
+        GlobalAllocator()->Free(startCollector.hits, (capacity & 0x3fffffff) * 96);
 }
 }   // namespace ns_hknpCharacterProxy_checkSupport
 

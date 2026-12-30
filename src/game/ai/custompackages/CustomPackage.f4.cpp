@@ -137,23 +137,23 @@ void CustomActorPackageData::CustomActorPackageData_LoadGame(ActorPackageLoadFor
     Actor* actor = 0;
     if (reference)
         actor = TESPackage_GetCustomPackageData(reference);
-    uint32_t ownerID = 0;
-    BGSLoadGameBuffer_LoadDataEndian(buffer, &ownerID, 4, 4);
+    uint32_t isavedVersion = 0;
+    BGSLoadGameBuffer_LoadDataEndian(buffer, &isavedVersion, 4, 4);
     BGSPackageDataList_LoadGame(data, buffer);
-    BSFixedString name;
-    BSFixedString_ctor(&name);
-    BGSLoadGameBuffer_LoadStringA_BSFixedString(buffer, &name);
+    BSFixedString string;
+    BSFixedString_ctor(&string);
+    BGSLoadGameBuffer_LoadStringA_BSFixedString(buffer, &string);
     IProcedureTreeExecState* created = 0;
     Registry* registry = BSTSingletonImplicit_QInstance_IProcedureTreeExecState();
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, name.data, 0);
-    Entry* entry = registry->Find(name.data, hash);
+    BSCRC32_GenerateCRC_uint64(&hash, string.data, 0);
+    Entry* entry = registry->Find(string.data, hash);
     if (entry && entry->value)
         created = entry->value->Create();
     pProcedureExecState = created;
     if (created)
         created->Load(buffer, this);
-    if (actor && !TESForm_IsCreated(reference) && !TESCustomPackageData_IsVersionCurrent(actor, ownerID))
+    if (actor && !TESForm_IsCreated(reference) && !TESCustomPackageData_IsVersionCurrent(actor, isavedVersion))
     {
         uint32_t formID = reference->iFormID;
         SaveGameWarning_char(&str_Resetting_out_of_date_exec_state_data_fr, reference->GetName(), formID);

@@ -255,17 +255,17 @@ public:
 
 // src: PC_PDB_2019 0x140c20a20
 void PipboyManager::RefreshPipboyRenderSurface() {
-    bool invisible = pPlayer_2->IsInvisible();
-    bool hasStealthScreen = false;
-    const UpdatePipboyGeometry update = {invisible, hasStealthScreen};
+    bool isInvisible = pPlayer_2->IsInvisible();
+    bool stealthSurfaceFound = false;
+    const UpdatePipboyGeometry update = {isInvisible, stealthSurfaceFound};
     BSVisit_TraverseScenegraphGeometries_lambda_500049ae(pPlayer_2->Get3D(), update);
 
-    const BSFixedString screen(invisible && hasStealthScreen ? stealthScreenGeomName : standardScreenGeomName);
-    const char* surface = screen.QString();
+    const BSFixedString screenGeomName(isInvisible && stealthSurfaceFound ? stealthScreenGeomName : standardScreenGeomName);
+    const char* surface = screenGeomName.QString();
     Interface3D::Renderer* renderer = Interface3D::Renderer::GetByName(InterfaceStrings::QPipboyMenu());
     renderer->Offscreen_SetDisplayMode(Interface3D::kRenderOnGeometry, surface, nullptr);
 
-    if (invisible)
+    if (isInvisible)
         ImageSpaceModifierInstanceForm::Stop(strPipboyIMod);
     else
         ImageSpaceModifierInstanceForm::Trigger(strPipboyIMod);
@@ -441,21 +441,21 @@ struct BSAnimationGraphManager
     void ForEachAnimationGraph(PipboyListeningFunctor* request);
 };
 
-void BSAnimationGraphManager::ForEachAnimationGraph(PipboyListeningFunctor* request)
+void BSAnimationGraphManager::ForEachAnimationGraph(PipboyListeningFunctor* arFunctor)
 {
     ScopedMemoryContext context(0x73);
     BSAutoLock<BSSpinLock> guard(graphsLock);
 
     for (uint32_t i = 0; i < graphs.size; ++i) {
         AnimationGraph* graph = static_cast<AnimationGraph**>(graphsAllocator.QBuffer())[i];
-        if (graph && !request->bThird) {
-            if (request->bListen) {
-                graph->animationGraphEventSource.RegisterSink(request->rPipboySink);
+        if (graph && !arFunctor->bThird) {
+            if (arFunctor->bListen) {
+                graph->animationGraphEventSource.RegisterSink(arFunctor->rPipboySink);
             } else {
-                graph->animationGraphEventSource.UnregisterSink(request->rPipboySink);
+                graph->animationGraphEventSource.UnregisterSink(arFunctor->rPipboySink);
             }
         }
-        request->bThird = false;
+        arFunctor->bThird = false;
     }
 }
 }   // namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_PipboyListeningFunctor
@@ -549,10 +549,10 @@ struct LockScope {
 };
 
 // Sends the source's current value (or an empty event when it has none) to one sink under the source's lock.
-int BSTValueEventSource_IsPipboyActiveEvent_ProcessEvent(ValueSource* self, ValueSink** sink)
+int BSTValueEventSource_IsPipboyActiveEvent_ProcessEvent(ValueSource* self, ValueSink** arEvent)
 {
     LockScope guard(&self->lock);
-    ValueSink* target = *sink;
+    ValueSink* target = *arEvent;
     if (self->hasValue) {
         target->ProcessEvent(ValueEvent(self->value), 0);
     } else {
@@ -598,13 +598,13 @@ inline bool Matches(const LockedValue* object, uint8_t hasValue, uint8_t newValu
 }
 
 // Sets a cached byte under its lock; returns whether the value changed.
-bool BSTValueEventSource_IsPipboyActiveEvent_SetValueIfDifferent(LockedValue* object, const uint8_t* newValue)
+bool BSTValueEventSource_IsPipboyActiveEvent_SetValueIfDifferent(LockedValue* object, const uint8_t* arValue)
 {
     SpinLockGuard guard(&object->lock);
     uint8_t hadValue = object->hasValue;
-    bool changed = !Matches(object, hadValue, *newValue);
+    bool changed = !Matches(object, hadValue, *arValue);
     if (changed) {
-        object->value = *newValue;
+        object->value = *arValue;
         if (!hadValue)
             object->hasValue = 1;
         BSTValueEventSource_IsPipboyActiveEvent_BroadcastEvent(object);

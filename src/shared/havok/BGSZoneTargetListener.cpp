@@ -581,10 +581,10 @@ struct BGSZoneTargetListener {
 };
 
 void BGSZoneTargetListener_RemoveTargetFromZone_ZoneEntry(BGSZoneTargetListener* self, ZoneEntry* node, int* value);
-ZoneEntry* BGSZoneTargetListener::RemoveTargetFromZone(int key, int* value) {
+ZoneEntry* BGSZoneTargetListener::RemoveTargetFromZone(int aZoneBodyId, int* ahTarget) {
     ZoneEntry* node = pZones;
     while (node) {
-        if (node->BodyId == key) {
+        if (node->BodyId == aZoneBodyId) {
             break;
         }
         node = node->pNext;
@@ -592,7 +592,7 @@ ZoneEntry* BGSZoneTargetListener::RemoveTargetFromZone(int key, int* value) {
     ZoneEntry* found = node;
     if (!node)
         return 0;
-    int copy = *value;
+    int copy = *ahTarget;
     BGSZoneTargetListener_RemoveTargetFromZone_ZoneEntry(this, found, &copy);
     return found;
 }
@@ -694,27 +694,27 @@ struct BGSZoneTargetListener {
 
 void ZoneEntry_RemoveTarget(ZoneEntry* node, uint32_t* value);
 
-void BGSZoneTargetListener::RemoveTargetFromZone(ZoneEntry* node, uint32_t* value)
+void BGSZoneTargetListener::RemoveTargetFromZone(ZoneEntry* apZone, uint32_t* value)
 {
     uint32_t v = *value;
     if (v == 0)
         return;
 
-    if (node->pTargets != 0)
+    if (apZone->pTargets != 0)
     {
         uint32_t local = v;
-        ZoneEntry_RemoveTarget(node, &local);
+        ZoneEntry_RemoveTarget(apZone, &local);
     }
 
-    if (node->pTargets != 0)
+    if (apZone->pTargets != 0)
         return;
 
     ZoneEntry* head = pZones;
     ZoneEntry* replacement;
 
-    if (node == head)
+    if (apZone == head)
     {
-        replacement = node->pNext;
+        replacement = apZone->pNext;
     }
     else
     {
@@ -723,7 +723,7 @@ void BGSZoneTargetListener::RemoveTargetFromZone(ZoneEntry* node, uint32_t* valu
         while (current)
         {
             ZoneEntry* next = current->pNext;
-            if (node == next)
+            if (apZone == next)
             {
                 current->pNext = next->pNext;
                 break;
@@ -733,7 +733,7 @@ void BGSZoneTargetListener::RemoveTargetFromZone(ZoneEntry* node, uint32_t* valu
     }
 
     pZones = replacement;
-    node->unk00(1);
+    apZone->unk00(1);
 }
 }   // namespace ns_BGSZoneTargetListener_RemoveTargetFromZone_ZoneEntry
 
@@ -756,10 +756,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSZoneTargetListener_lambda_d04ac3a2_operator_call(const uint32_t& key, void* const& item)
+bool BGSZoneTargetListener_lambda_d04ac3a2_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -781,8 +781,8 @@ extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
 
-bool BGSZoneTargetListener_lambda_8aece887_operator_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
+bool BGSZoneTargetListener_lambda_8aece887_operator_call(void* unused, Record** aHandle) {
+    Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
@@ -800,10 +800,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSZoneTargetListener_lambda_8aece887_helper_func_cdecl(ManagedObject* const& object)
+bool BGSZoneTargetListener_lambda_8aece887_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -818,9 +818,9 @@ namespace ns_BGSZoneTargetListener_lambda_fa282fbf_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool BGSZoneTargetListener_lambda_fa282fbf_operator_call(void*, void* entry)
+bool BGSZoneTargetListener_lambda_fa282fbf_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSZoneTargetListener_lambda_fa282fbf_operator_call
@@ -933,12 +933,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
-void* TargetEntry_operator_new(size_t bytes)
+void* TargetEntry_operator_new(size_t blocksize)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, bytes, 16, true);
+    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, blocksize, 16, true);
 }
 }   // namespace ns_TargetEntry_operator_new
 
@@ -952,12 +952,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void TargetEntry_operator_delete(void* block)
+void TargetEntry_operator_delete(void* ptr)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, true);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ptr, true);
 }
 }   // namespace ns_TargetEntry_operator_delete
 
@@ -1567,9 +1567,9 @@ struct ZoneEntry
 };
 
 // Removes and destroys the node with the given id.
-void ZoneEntry::ZoneEntry_RemoveTarget(const uint32_t& id)
+void ZoneEntry::ZoneEntry_RemoveTarget(const uint32_t& ahTarget)
 {
-    uint32_t key = id;
+    uint32_t key = ahTarget;
     TargetEntry* node = pTargets;
     while (node && node->hRef != key)
         node = node->pNext;
@@ -1634,12 +1634,12 @@ struct Record
 };
 
 // src: reasoned - sets or clears the supplied mask in the record's flags.
-void UpdateFlagMask(Record* record, unsigned int mask, bool enabled)
+void UpdateFlagMask(Record* record, unsigned int auiFlags, bool abTF)
 {
-    if (enabled)
-        record->flags |= mask;
+    if (abTF)
+        record->flags |= auiFlags;
     else
-        record->flags &= ~mask;
+        record->flags &= ~auiFlags;
 }
 }   // namespace ns_bhkTTNode_SetFlags
 
@@ -1661,8 +1661,8 @@ struct UnkObject {
     void* unk10;
 };
 
-void bhkTTNode_SetNext(UnkObject* self, void* value) {
-    self->unk10 = value;
+void bhkTTNode_SetNext(UnkObject* self, void* apNode) {
+    self->unk10 = apNode;
 }
 }   // namespace ns_bhkTTNode_SetNext
 
@@ -1677,9 +1677,9 @@ struct TargetEntry
     __m128 value;
     void SetPositionAtHit(const __m128* source);
 };
-void TargetEntry::SetPositionAtHit(const __m128* source)
+void TargetEntry::SetPositionAtHit(const __m128* arPos)
 {
-    value = *source;
+    value = *arPos;
 }
 }   // namespace ns_TargetEntry_SetPositionAtHit
 
@@ -1696,9 +1696,9 @@ struct TargetEntry
     __m128 value;
     void SetVelocityAtHit(const __m128* source);
 };
-void TargetEntry::SetVelocityAtHit(const __m128* source)
+void TargetEntry::SetVelocityAtHit(const __m128* arVel)
 {
-    value = *source;
+    value = *arVel;
 }
 }   // namespace ns_TargetEntry_SetVelocityAtHit
 

@@ -462,23 +462,23 @@ private:
 };
 
 // src: PC_PDB_2019 0x140c4e780
-void ActiveEffect::Adjust(float multiplier, bool hostileOnly)
+void ActiveEffect::Adjust(float afMultiplier, bool abOnlyHostile)
 {
     if (!magicItem || !magicItem->ShouldAdjustEffects() ||
-        (hostileOnly && !static_cast<unsigned char>(effect->GetHostileFlag())))
+        (abOnlyHostile && !static_cast<unsigned char>(effect->GetHostileFlag())))
         return;
 
     const unsigned int unscaled = (1u << EffectSetting::kNoDuration) | (1u << EffectSetting::kNoMagnitude);
-    if ((effect->pEffectSetting->flags & unscaled) == unscaled || multiplier == 1.0f || !(multiplier >= 0.0f))
+    if ((effect->pEffectSetting->flags & unscaled) == unscaled || afMultiplier == 1.0f || !(afMultiplier >= 0.0f))
         return;
 
     if (effect->pEffectSetting->HasFlag(EffectSetting::kNoMagnitude) ||
         (IsDualCast() && effect->pEffectSetting->HasFlag(EffectSetting::kPowerAffectsDuration))) {
-        duration *= multiplier;
+        duration *= afMultiplier;
         if (!IsDualCast() || !effect->pEffectSetting->HasFlag(EffectSetting::kPowerAffectsMagnitude))
             return;
     }
-    magnitude *= multiplier;
+    magnitude *= afMultiplier;
 }
 }   // namespace ns_ActiveEffect_Adjust
 
@@ -816,11 +816,11 @@ void ActiveEffect::EvaluateConditions(float afTimeDelta, bool abForceUpdate)
         return;
 
     BSPointerHandle<Actor> hCasterCopy = hCaster;
-    NiPointer<Actor> spCaster;
-    BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(hCasterCopy, spCaster);
+    NiPointer<Actor> spcaster;
+    BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(hCasterCopy, spcaster);
     const EffectItem* const pEffectItem = pEffect;
     ConditionStatus eStatus;
-    if (pEffectItem->kConditions.IsTrue(GetTargetReference(), spCaster)
+    if (pEffectItem->kConditions.IsTrue(GetTargetReference(), spcaster)
         && !CheckDisplacementSpellOnTarget())
         eStatus = CONDITION_STATUS_TRUE;
     else

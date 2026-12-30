@@ -38,10 +38,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSProcedureStayAway_lambda_3917b636_operator_call(const uint32_t& key, void* const& item)
+bool BGSProcedureStayAway_lambda_3917b636_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -54,10 +54,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSProcedureStayAway_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool BGSProcedureStayAway_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -916,9 +916,9 @@ struct BGSProcedureStayAwayExecState
 };
 
 // Removes the first occurrence of the ID, filling its slot from the end of the array.
-void BGSProcedureStayAwayExecState::BGSProcedureStayAwayExecState_RemoveAvoidedRef(const uint32_t& id)
+void BGSProcedureStayAwayExecState::BGSProcedureStayAwayExecState_RemoveAvoidedRef(const uint32_t& ahRef)
 {
-    uint32_t index = ids.Find(id);
+    uint32_t index = ids.Find(ahRef);
     if (index < ids.size)
         ids.RemoveFast(index, 1);
 }
@@ -1044,10 +1044,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSProcedureStayAway_lambda_19c585d7_operator_call(const uint32_t& key, void* const& item)
+bool BGSProcedureStayAway_lambda_19c585d7_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -1060,10 +1060,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSProcedureStayAway_lambda_3316f5d2_operator_call(void* context, ManagedObject* const& object)
+bool BGSProcedureStayAway_lambda_3316f5d2_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1080,10 +1080,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSProcedureStayAway_lambda_3316f5d2_helper_func_cdecl(ManagedObject* const& object)
+bool BGSProcedureStayAway_lambda_3316f5d2_helper_func_cdecl(ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1100,9 +1100,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager (the first argument is not used); always returns true.
-bool BGSProcedureStayAway_lambda_326c8701_operator_call(void* context, void* const& item)
+bool BGSProcedureStayAway_lambda_326c8701_operator_call(void* context, void* const& aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSProcedureStayAway_lambda_326c8701_operator_call
@@ -1114,9 +1114,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool BGSProcedureStayAway_lambda_326c8701_helper_func_cdecl(void* const& item)
+bool BGSProcedureStayAway_lambda_326c8701_helper_func_cdecl(void* const& aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 }   // namespace ns_BGSProcedureStayAway_lambda_326c8701_helper_func_cdecl
@@ -1126,12 +1126,12 @@ namespace ns_BGSProcedureStayAway_lambda_29b9aa74_operator_call {
 uint32_t BSTArray_EquippedItem_BSScrapArrayAllocator_Add(FormEntryArray* output, const FormEntry* entry);
 
 // src: reasoned name from comparing the form type before appending its entry.
-int CollectMatchingFormType(FormTypeCollector* collector, const FormEntry& entry)
+int CollectMatchingFormType(FormTypeCollector* collector, const FormEntry& arEquippedItem)
 {
     const uint8_t wantedType = *collector->formType;
-    const uint8_t entryType = reinterpret_cast<const uint8_t*>(entry.form)[0x1a];
+    const uint8_t entryType = reinterpret_cast<const uint8_t*>(arEquippedItem.form)[0x1a];
     if (entryType == wantedType) {
-        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*collector->output, &entry);
+        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*collector->output, &arEquippedItem);
     }
     return 1;
 }
@@ -1166,9 +1166,9 @@ struct Functor
     }
 };
 
-uint32_t BGSProcedureStayAway_lambda_fb5cd639_operator_call(Functor* self, Form** form)
+uint32_t BGSProcedureStayAway_lambda_fb5cd639_operator_call(Functor* self, Form** arEquippedItem)
 {
-    return (*self)(form);
+    return (*self)(arEquippedItem);
 }
 }   // namespace ns_BGSProcedureStayAway_lambda_fb5cd639_operator_call
 
@@ -1221,11 +1221,11 @@ namespace ns_Find_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_Arra
 
 struct Arr : BSTArrayHeapAllocator, BSTArrayBase {};
 
-int Find_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_ArrayEqualFunctor_BSTArray(const Arr* self, const uint32_t* key, uint32_t start)
+int Find_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_ArrayEqualFunctor_BSTArray(const Arr* arArray, const uint32_t* arValue, uint32_t aiStartIndex)
 {
     int index = -1;
-    for (uint32_t i = start; i < self->size && index == -1; ++i) {
-        if (((const uint32_t*)self->data)[i] == *key)
+    for (uint32_t i = aiStartIndex; i < arArray->size && index == -1; ++i) {
+        if (((const uint32_t*)arArray->data)[i] == *arValue)
             index = i;
     }
     return index;
@@ -1264,15 +1264,15 @@ struct IntArray {
     int count;
 };
 
-bool IsInArray_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_ArrayEqualFunctor_BGSProcedureStayAway(IntArray* arr, int* key)
+bool IsInArray_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_ArrayEqualFunctor_BGSProcedureStayAway(IntArray* arArray, int* arValue)
 {
-    unsigned int count = (unsigned int)arr->count;
+    unsigned int count = (unsigned int)arArray->count;
     int found = -1;
     unsigned int i = 0;
     if (count != 0) {
         do {
             if (found != -1) break;
-            if (arr->data[i] == *key) found = (int)i;
+            if (arArray->data[i] == *arValue) found = (int)i;
             i++;
         } while (i < count);
     }
@@ -1288,15 +1288,15 @@ struct IntArray {
     int count;
 };
 
-bool IsInArray_BGSProcedureStayAway(IntArray* arr, int* key)
+bool IsInArray_BGSProcedureStayAway(IntArray* arArray, int* arValue)
 {
-    unsigned int count = (unsigned int)arr->count;
+    unsigned int count = (unsigned int)arArray->count;
     int found = -1;
     unsigned int i = 0;
     if (count != 0) {
         do {
             if (found != -1) break;
-            if (arr->data[i] == *key) found = (int)i;
+            if (arArray->data[i] == *arValue) found = (int)i;
             i++;
         } while (i < count);
     }
@@ -1339,11 +1339,11 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreat
 
 // src: RTTI AutoRegisterFactory<BSTDerivedCreator<BGSProcedureStayAway, IProcedure>, BSTCreateFactoryManager<BSFixedString, IProcedure, 256>>
 // (constructor): registers the creator under its key with the IProcedure factory manager.
-const void** AutoRegisterFactory_BGSProcedureStayAway(const void** creator, const BSFixedString& key)
+const void** AutoRegisterFactory_BGSProcedureStayAway(const void** creator, const BSFixedString& aIdentifier)
 {
     *creator = &AutoRegisterFactory_vftable_BGSProcedureStayAway;
     const void* self = creator;
-    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(static_cast<char*>(BSTSingletonImplicit_QInstance_IProcedure()) + 8, key, &self);
+    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(static_cast<char*>(BSTSingletonImplicit_QInstance_IProcedure()) + 8, aIdentifier, &self);
     return creator;
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BGSProcedureStayAway
@@ -1409,12 +1409,12 @@ extern void BSTArrayBase_InitialReserve(BSTArrayBase* array,
 
 // src: reasoned name; initializes a heap-backed array and reserves four-byte elements.
 IntegerArrayStorage* InitializeIntegerArrayWithCapacity(
-    IntegerArrayStorage* array, unsigned int capacity)
+    IntegerArrayStorage* array, unsigned int aiReserveSize)
 {
     BSTArrayHeapAllocator_ctor(&array->allocator);
     BSTArrayBase_ctor(&array->base);
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->allocator);
-    BSTArrayBase_InitialReserve(&array->base, &allocator, capacity, 4);
+    BSTArrayBase_InitialReserve(&array->base, &allocator, aiReserveSize, 4);
     return array;
 }
 }   // namespace ns_BSTArray_ctor_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint
@@ -1954,10 +1954,10 @@ struct BSPointerHandleTESObjectREFRBSUntypedPointerHandle215Array : BSTArrayHeap
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSPointerHandleTESObjectREFRBSUntypedPointerHandle215Array::Clear(bool freeMemory)
+void BSPointerHandleTESObjectREFRBSUntypedPointerHandle215Array::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -1975,10 +1975,10 @@ struct BSPathingAvoidNodeArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSPathingAvoidNodeArray::Clear(bool freeMemory)
+void BSPathingAvoidNodeArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -2001,9 +2001,9 @@ struct BSTDerivedCreator<BGSProcedureStayAway, IProcedure> {
 };
 
 // src: RTTI identifies the creator specialization. Destroy is named for the virtual deletion.
-void BSTDerivedCreator<BGSProcedureStayAway, IProcedure>::Destroy(IProcedure* object)
+void BSTDerivedCreator<BGSProcedureStayAway, IProcedure>::Destroy(IProcedure* apCreatedObject)
 {
-    delete object;
+    delete apCreatedObject;
 }
 }   // namespace ns_BSTDerivedCreator_BGSProcedureStayAway_IProcedure_Destroy
 
@@ -2050,9 +2050,9 @@ public:
 };
 
 // Type of the given parameter of the stay-away procedure.
-uint8_t StayAwayProcedure::BGSProcedureTyped_GetParamRequired_kProcedureStayAwayParamTypes(uint32_t index) const
+uint8_t StayAwayProcedure::BGSProcedureTyped_GetParamRequired_kProcedureStayAwayParamTypes(uint32_t iparamIndex) const
 {
-    return kProcedureStayAwayParamTypes_0_bRequired[index].type;
+    return kProcedureStayAwayParamTypes_0_bRequired[iparamIndex].type;
 }
 }   // namespace ns_BGSProcedureTyped_GetParamRequired_kProcedureStayAwayParamTypes
 
@@ -2114,10 +2114,10 @@ void* BGSPackageDataTypeCheck_IAITarget_BGSPackageDataObjectList_GetTypeName()
 namespace ns_BSTArray_InitialReserve_BGSProcedureStayAway {
 void BSTArrayBase_InitialReserve(void*, void*, uint32_t, uint32_t);
 
-void BSTArray_InitialReserve_BGSProcedureStayAway(char* self, uint32_t count)
+void BSTArray_InitialReserve_BGSProcedureStayAway(char* self, uint32_t aiReserveSize)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> f((BSTArrayHeapAllocator*)self);
-    BSTArrayBase_InitialReserve(self + 0x10, &f, count, 4);
+    BSTArrayBase_InitialReserve(self + 0x10, &f, aiReserveSize, 4);
 }
 }   // namespace ns_BSTArray_InitialReserve_BGSProcedureStayAway
 
@@ -2131,9 +2131,9 @@ struct BSPointerHandleTESObjectREFRBSUntypedPointerHandle215Array : BSTArrayHeap
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSPointerHandleTESObjectREFRBSUntypedPointerHandle215Array::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSPointerHandleTESObjectREFRBSUntypedPointerHandle215Array::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, 4  /* sizeof(BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>) */);
+    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 4  /* sizeof(BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>) */);
 }
 }   // namespace ns_BSTArray_MoveItems_BGSProcedureStayAway
 
@@ -2147,9 +2147,9 @@ struct Entry
 
 extern Entry kProcedureStayAwayParamTypes_2[];
 
-void* BGSProcedureTyped_QExpectedParamName_kProcedureStayAwayParamTypes(void* object, uint32_t index)
+void* BGSProcedureTyped_QExpectedParamName_kProcedureStayAwayParamTypes(void* object, uint32_t iparamIndex)
 {
-    return kProcedureStayAwayParamTypes_2[index].unknown000;
+    return kProcedureStayAwayParamTypes_2[iparamIndex].unknown000;
 }
 }   // namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureStayAwayParamTypes
 
@@ -2174,10 +2174,10 @@ struct Entry
 
 extern Entry kProcedureStayAwayParamTypes_0_pTypeCheck[];
 
-void BGSProcedureTyped_QExpectedParamTypeName_kProcedureStayAwayParamTypes(void* context, uint32_t index)
+void BGSProcedureTyped_QExpectedParamTypeName_kProcedureStayAwayParamTypes(void* context, uint32_t iparamIndex)
 {
-    Object* object = kProcedureStayAwayParamTypes_0_pTypeCheck[index].object;
-    object->unknown008(index);
+    Object* object = kProcedureStayAwayParamTypes_0_pTypeCheck[iparamIndex].object;
+    object->unknown008(iparamIndex);
 }
 }   // namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureStayAwayParamTypes
 
@@ -2298,12 +2298,12 @@ struct BSPointerHandleTESObjectREFRBSUntypedPointerHandle215Array : BSTArrayHeap
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSPointerHandleTESObjectREFRBSUntypedPointerHandle215Array::BSTArray_RemoveFast_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint(uint32_t index, uint32_t count)
+void BSPointerHandleTESObjectREFRBSUntypedPointerHandle215Array::BSTArray_RemoveFast_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint(uint32_t aiIndex, uint32_t aiHowMany)
 {
-    uint32_t remaining = size - index - count;
-    uint32_t moveCount = remaining < count ? remaining : count;
-    MoveItems(data, index, size - moveCount, moveCount, 4  /* sizeof(BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>) */);
-    size -= count;
+    uint32_t remaining = size - aiIndex - aiHowMany;
+    uint32_t moveCount = remaining < aiHowMany ? remaining : aiHowMany;
+    MoveItems(data, aiIndex, size - moveCount, moveCount, 4  /* sizeof(BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>) */);
+    size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_RemoveFast_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint
 
@@ -2319,11 +2319,11 @@ struct BSPathingAvoidNodeArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Grows or shrinks the block to room for newSize items.
-void BSPathingAvoidNodeArray::SetAllocSize(uint32_t newSize)
+void BSPathingAvoidNodeArray::SetAllocSize(uint32_t aiAllocSize)
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    BSTArrayBase_SetAllocSize(*this, allocator, currentCapacity, newSize, 36  /* sizeof(BSPathingAvoidNode) */);
+    BSTArrayBase_SetAllocSize(*this, allocator, currentCapacity, aiAllocSize, 36  /* sizeof(BSPathingAvoidNode) */);
 }
 }   // namespace ns_BSTArray_BSPathingAvoidNode_BSTArrayHeapAllocator_SetAllocSize
 
@@ -2355,26 +2355,26 @@ static __forceinline void ConstructRange(uint32_t* a_start, uint32_t a_count) {
     }
 }
 
-bool __fastcall Array::Resize(uint32_t a_newSize) {
+bool __fastcall Array::Resize(uint32_t aiNewSize) {
     bool ok = true;
-    if (a_newSize == 0) {
+    if (aiNewSize == 0) {
         clear();
-    } else if (a_newSize == size) {
+    } else if (aiNewSize == size) {
         ok = true;
-    } else if (a_newSize > capacity) {
+    } else if (aiNewSize > capacity) {
         if (capacity == 0) {
-            ok = BSTArrayHeapAllocator_Allocate(this, a_newSize, sizeof(uint32_t));
+            ok = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(uint32_t));
         } else {
-            ok = BSTArrayHeapAllocator_Reallocate(this, a_newSize, size, 0, 0, sizeof(uint32_t));
+            ok = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(uint32_t));
         }
         if (ok) {
-            ConstructRange(reinterpret_cast<uint32_t*>(data) + size, a_newSize - size);
+            ConstructRange(reinterpret_cast<uint32_t*>(data) + size, aiNewSize - size);
         }
-    } else if (a_newSize >= size) {
-        ConstructRange(reinterpret_cast<uint32_t*>(data) + size, a_newSize - size);
+    } else if (aiNewSize >= size) {
+        ConstructRange(reinterpret_cast<uint32_t*>(data) + size, aiNewSize - size);
     }
     if (ok) {
-        size = a_newSize;
+        size = aiNewSize;
     }
     return ok;
 }

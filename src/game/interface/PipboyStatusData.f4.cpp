@@ -77,8 +77,8 @@ public:
     PipboyArray* colorArray;
 };
 
-PipboyStatusData::PipboyStatusData(PipboyDataGroupArg_PipboyDataGroup_ctor* manager, PipboyObject* parent)
-    : PipboyDataGroup(manager, parent), statusObject(parent)
+PipboyStatusData::PipboyStatusData(PipboyDataGroupArg_PipboyDataGroup_ctor* arThrottleManager, PipboyObject* arStatusObject)
+    : PipboyDataGroup(arThrottleManager, arStatusObject), statusObject(arStatusObject)
 {
     {
         PipboyObject* object = statusObject;
@@ -178,17 +178,17 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR::ForEachInventoryItem(void* value, bool skip) {
+void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalContainer) {
     BGSInventoryList* owner = pInventoryList;
     if (owner) {
         LockHold hold(&owner->RWLock);
-        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_bf5eea74(&owner->DataA, value);
-    } else if (!skip) {
+        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_bf5eea74(&owner->DataA, arFunctor);
+    } else if (!abSkipIfOriginalContainer) {
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
             Pair pair;
             pair.first = BGSInventoryItem_GetScratchItem();
-            pair.second = value;
+            pair.second = arFunctor;
             TESContainer_ForEachContainerObject_lambda_95757d19(manager, &pair);
         }
     }

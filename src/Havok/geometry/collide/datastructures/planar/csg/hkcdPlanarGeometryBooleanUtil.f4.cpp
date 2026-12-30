@@ -147,50 +147,50 @@ public:
 };
 
 // src: shared symbol map
-void hkcdPlanarGeometryBooleanUtil::compute(const hkcdPlanarCsgOperand* operandA, Operation operation,
+void hkcdPlanarGeometryBooleanUtil::compute(const hkcdPlanarCsgOperand* operandA, Operation op,
                                            const hkcdPlanarCsgOperand* operandB,
-                                           hkRefPtr<const hkcdPlanarCsgOperand>* result,
-                                           hkRefPtr<const hkcdPlanarCsgOperand>* dualResult, bool buildCellConnectivity,
-                                           bool reuseCollections,
-                                           CollectionManager<hkcdPlanarGeometryPolygonCollection>* polygonManager,
-                                           CollectionManager<hkcdConvexCellsCollection>* cellManager)
+                                           hkRefPtr<const hkcdPlanarCsgOperand>* resultOut,
+                                           hkRefPtr<const hkcdPlanarCsgOperand>* dualResultOut, bool manifoldCells,
+                                           bool dynamicSplit,
+                                           CollectionManager<hkcdPlanarGeometryPolygonCollection>* polysCollManager,
+                                           CollectionManager<hkcdConvexCellsCollection>* cellsCollManager)
 {
-    bool wantResult = result != nullptr;
-    bool wantDualResult = dualResult != nullptr;
+    bool wantResult = resultOut != nullptr;
+    bool wantDualResult = dualResultOut != nullptr;
     int resultIndex = 0;
-    if (operation == OP_DIFFERENCE)
+    if (op == OP_DIFFERENCE)
     {
         hkMath::swap(wantResult, wantDualResult);
         resultIndex = 1;
-        operation = OP_INTERSECTION;
+        op = OP_INTERSECTION;
     }
 
     const bool validA = operandA && operandA->getSolid() && operandA->getSolid()->isValid();
     const bool validB = operandB && operandB->getSolid() && operandB->getSolid()->isValid();
     if (validA && validB)
     {
-        const int resultMask = (result ? 1 << resultIndex : 0) | (dualResult ? 1 << (1 - resultIndex) : 0);
-        hkcdBspBooleanImpl bsp;
-        bsp.setOperands(operandA, operandB, resultMask, operation, buildCellConnectivity,
-                        reuseCollections ? polygonManager : nullptr, reuseCollections ? cellManager : nullptr);
-        bsp.merge(operation, wantResult, wantDualResult, !reuseCollections);
-        if (result)
+        const int resultMask = (resultOut ? 1 << resultIndex : 0) | (dualResultOut ? 1 << (1 - resultIndex) : 0);
+        hkcdBspBooleanImpl impl;
+        impl.setOperands(operandA, operandB, resultMask, op, manifoldCells,
+                        dynamicSplit ? polysCollManager : nullptr, dynamicSplit ? cellsCollManager : nullptr);
+        impl.merge(op, wantResult, wantDualResult, !dynamicSplit);
+        if (resultOut)
         {
-            *result = bsp.m_results[resultIndex].val();
+            *resultOut = impl.m_results[resultIndex].val();
         }
-        if (dualResult)
+        if (dualResultOut)
         {
-            *dualResult = (bsp.m_results + 1 - resultIndex)->val();
+            *dualResultOut = (impl.m_results + 1 - resultIndex)->val();
         }
     }
-    else if (result)
+    else if (resultOut)
     {
         const hkcdPlanarCsgOperand* fallback = nullptr;
-        if (operation != OP_INTERSECTION)
+        if (op != OP_INTERSECTION)
         {
             fallback = operandA ? operandA : operandB;
         }
-        *result = fallback;
+        *resultOut = fallback;
     }
 }
 }   // namespace ns_hkcdPlanarGeometryBooleanUtil_compute

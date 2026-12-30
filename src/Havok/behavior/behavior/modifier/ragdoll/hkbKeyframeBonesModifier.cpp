@@ -39,12 +39,12 @@ struct hkbBoneIndexArray
 };
 
 
-void hkbKeyframeBonesModifier_collectBindables(hkbKeyframeBonesModifier* apArg1, hkbBindableCollector& apArg2)
+void hkbKeyframeBonesModifier_collectBindables(hkbKeyframeBonesModifier* apArg1, hkbBindableCollector& collector)
 {
-    apArg2.collectBindable(apArg1);
+    collector.collectBindable(apArg1);
     if (apArg1->m_keyframedBonesList != 0)
     {
-        apArg1->m_keyframedBonesList->collectBindables(&apArg2);
+        apArg1->m_keyframedBonesList->collectBindables(&collector);
     }
 }
 }   // namespace ns_hkbKeyframeBonesModifier_collectBindables
@@ -243,10 +243,10 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkbKeyframeBonesModifier_operator_new(unsigned long long value)
+void hkbKeyframeBonesModifier_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
+    data->handler->Handle(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkbKeyframeBonesModifier_operator_new
 
@@ -651,22 +651,22 @@ public:
 template <>
 hkArrayBase<hkbKeyframeBonesModifier::KeyframeInfo>&
 hkArrayBase<hkbKeyframeBonesModifier::KeyframeInfo>::copyFromArray(
-    hkMemoryAllocator& a,
-    const hkArrayBase<hkbKeyframeBonesModifier::KeyframeInfo>& other,
+    hkMemoryAllocator& alloc,
+    const hkArrayBase<hkbKeyframeBonesModifier::KeyframeInfo>& a,
     hkTrait::TraitBool<false>)
 {
     int32_t oldSize = m_size;
-    int32_t newSize = other.m_size;
+    int32_t newSize = a.m_size;
     int32_t common = (newSize > oldSize) ? oldSize : newSize;
     int32_t cap = m_capacityAndFlags & 0x3fffffff;
     if (cap < newSize) {
         int32_t cap2 = 2 * cap;
         int32_t nextCap = (newSize < cap2) ? cap2 : newSize;
-        hkArrayUtil::_reserve(a, this, nextCap, sizeof(hkbKeyframeBonesModifier::KeyframeInfo));
+        hkArrayUtil::_reserve(alloc, this, nextCap, sizeof(hkbKeyframeBonesModifier::KeyframeInfo));
     }
     destruct(m_data + newSize, oldSize - newSize);
-    copy(m_data, other.m_data, common);
-    construct(m_data + common, other.m_data + common, newSize - common);
+    copy(m_data, a.m_data, common);
+    construct(m_data + common, a.m_data + common, newSize - common);
     m_size = newSize;
     return *this;
 }
