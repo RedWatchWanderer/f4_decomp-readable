@@ -43,7 +43,7 @@
 #include "enums/BSContainer.h"
 #include "enums/UI_MESSAGE_TYPE.h"
 
-// @f4 0x14125a680
+// @f4 0x14125a680  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Console_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -56,7 +56,7 @@ bool Console_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle
 }
 }   // namespace ns_Console_lambda_3917b636_operator_call
 
-// @f4 0x14125a6d0
+// @f4 0x14125a6d0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_Console_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -76,7 +76,7 @@ bool Console_lambda_4b841932_operator_call(void* context, ManagedObject* const& 
 }
 }   // namespace ns_Console_lambda_4b841932_operator_call
 
-// @f4 0x14125b370
+// @f4 0x14125b370  game/interface/menus/Console.cpp:744
 
 
 void SWFToCodeFunctionHandler_MapCodeMethodToASFunction(void*, const char*, int);
@@ -88,7 +88,7 @@ void Console::MapCodeObjectFunctions()
 }
 
 
-// @f4 0x14125bb30
+// @f4 0x14125bb30  game/interface/menus/Console.cpp:1694
 namespace ns_Console_SetTargetREFR {
 struct MemoryManager;
 struct MessageQueue;
@@ -195,7 +195,7 @@ void Console_SetTargetREFR(const uint32_t* commandId)
 }
 }   // namespace ns_Console_SetTargetREFR
 
-// @f4 0x14125bc80
+// @f4 0x14125bc80  game/interface/menus/Console.cpp:1708
 
 class TESQuest;
 extern void* Console_pScopeQuest;
@@ -206,7 +206,7 @@ void Console::SetScopeQuest(TESQuest* rcx)
 }
 
 
-// @f4 0x14125bc90
+// @f4 0x14125bc90  game/interface/menus/Console.cpp:1716
 namespace ns_Console_PickNextRef {
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
 template <int INDEX_BITS, int AGE_BITS>
@@ -290,7 +290,7 @@ BSPointerHandle<TESObjectREFR> Console::PickNextRef(bool abActorsOnly)
 }
 }   // namespace ns_Console_PickNextRef
 
-// @f4 0x14125bde0
+// @f4 0x14125bde0  game/interface/menus/Console.cpp:1750
 namespace ns_Console_CreateConsoleMenu {
 extern "C" void* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 extern "C" uint8_t Console_bCreated;
@@ -312,13 +312,13 @@ extern "C" void Console_CreateConsoleMenu()
 }
 }   // namespace ns_Console_CreateConsoleMenu
 
-// @f4 0x14125be50
+// @f4 0x14125be50  game/interface/menus/Console.cpp:1766
 // Does nothing (an empty override or callback).
 void Console_ToggleOpenConsoleToggles()
 {
 }
 
-// @f4 0x14125be60
+// @f4 0x14125be60  game/interface/menus/Console.cpp:698
 
 // src: PC_PDB_2019 0x14125be60
 extern "C" void ReadConsoleFiles(uint32_t unused);
@@ -347,7 +347,7 @@ void Console::InitSDM()
 }
 
 
-// @f4 0x14125bf00
+// @f4 0x14125bf00  game/interface/menus/Console.cpp:708
 namespace ns_Console_KillSDM {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -385,7 +385,7 @@ void Console_KillSDM()
 }
 }   // namespace ns_Console_KillSDM
 
-// @f4 0x14125bf90
+// @f4 0x14125bf90  game/interface/menus/Console.cpp:721
 
 extern void* BSTSingletonSDMBase_pinstanceS_BSInputEventQueue;
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleHotkeyManager;
@@ -397,7 +397,7 @@ void Console::ProcessHotkeyManagerInput()
 }
 
 
-// @f4 0x14125bfb0
+// @f4 0x14125bfb0  game/interface/menus/Console.cpp:1812
 namespace ns_Console_GetVMBridge {
 extern void* Console_pVMBridge;
 
@@ -407,7 +407,7 @@ void* Console_GetVMBridge()
 }
 }   // namespace ns_Console_GetVMBridge
 
-// @f4 0x14125d6c0
+// @f4 0x14125d6c0  game/ai/AIProcess.h:1380
 namespace ns_Console_lambda_60711d3d_operator_call {
 struct Target;
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
@@ -420,7 +420,7 @@ int Console_lambda_60711d3d_operator_call(Target** slot)
 }
 }   // namespace ns_Console_lambda_60711d3d_operator_call
 
-// @f4 0x14125d6f0
+// @f4 0x14125d6f0  game/ai/AIProcess.h:1395
 namespace ns_Console_lambda_0b2bd252_operator_call {
 struct Target;
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
@@ -433,7 +433,7 @@ int Console_lambda_0b2bd252_operator_call(Target** slot)
 }
 }   // namespace ns_Console_lambda_0b2bd252_operator_call
 
-// @f4 0x14125d710
+// @f4 0x14125d710  game/interface/menus/Console.cpp:111
 namespace ns_GetNextWord {
 bool BSStringUtilities_IsWhitespace(char c);
 
@@ -458,7 +458,7 @@ bool GetNextWord(const char** arpInput, char* apOutput, const char* apDelimiters
 }
 }   // namespace ns_GetNextWord
 
-// @f4 0x14125d850
+// @f4 0x14125d850  game/interface/menus/Console.cpp:280
 namespace ns_FindMacro_Console {
 struct NamedEntry
 {
@@ -487,7 +487,7 @@ uint32_t FindMacro_Console(const char* apMacro)
 }
 }   // namespace ns_FindMacro_Console
 
-// @f4 0x14125d8e0
+// @f4 0x14125d8e0  game/interface/menus/Console.cpp:281
 namespace ns_Console_lambda_bdaf523c_operator_call {
 // Default comparison name when the record does not supply one.
 extern char str_empty[];
@@ -499,7 +499,7 @@ bool Console_lambda_bdaf523c_operator_call(void* owner, const char** arMacro, co
 }
 }   // namespace ns_Console_lambda_bdaf523c_operator_call
 
-// @f4 0x14125d910
+// @f4 0x14125d910  game/interface/menus/Console.cpp:281
 namespace ns_Console_lambda_bdaf523c_helper_func_cdecl {
 extern char str_empty[];
 extern void* imp_stricmp;
@@ -515,7 +515,7 @@ bool Console_lambda_bdaf523c_helper_func_cdecl(char* arMacro)
 }
 }   // namespace ns_Console_lambda_bdaf523c_helper_func_cdecl
 
-// @f4 0x14125d950
+// @f4 0x14125d950  game/interface/menus/Console.cpp:289
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 namespace ns_FindMacro_bool {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
@@ -585,7 +585,7 @@ unsigned int FindMacro(const char* apMacro, bool abFindCommands)
 }   // namespace ns_FindMacro_bool
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 
-// @f4 0x14125da20
+// @f4 0x14125da20  game/interface/menus/Console.cpp:290
 namespace ns_Console_lambda_da4e898f_operator_call {
 // src: PC_PDB_2019 0x14125da20
 extern const char str_empty[];
@@ -607,7 +607,7 @@ bool Console_lambda_da4e898f_operator_call(const bool* const* usePrefixPtr, cons
 }
 }   // namespace ns_Console_lambda_da4e898f_operator_call
 
-// @f4 0x14125daa0
+// @f4 0x14125daa0  game/interface/menus/Console.cpp:297
 namespace ns_FindHotkey {
 // Finds a console hotkey by its name, ignoring case, and answers its index in the hotkey array (-1 when there is none).
 // Names from the PDB (src: PDB 1.10.155): FindHotkey, the ConsoleHotkey class and its members; the hotkey array is
@@ -674,7 +674,7 @@ uint32_t FindHotkey(const char* apHotkey)
 }
 }   // namespace ns_FindHotkey
 
-// @f4 0x14125db30
+// @f4 0x14125db30  game/interface/menus/Console.cpp:298
 namespace ns_Console_lambda_e1b042e3_operator_call {
 struct Name
 {
@@ -689,7 +689,7 @@ bool Console_lambda_e1b042e3_operator_call(void* self, const Name* arHotkey, con
 }
 }   // namespace ns_Console_lambda_e1b042e3_operator_call
 
-// @f4 0x14125db60
+// @f4 0x14125db60  game/interface/menus/Console.cpp:298
 extern char str_empty[];
 extern void* imp_stricmp;
 
@@ -703,7 +703,7 @@ bool Console_lambda_e1b042e3_helper_func_cdecl(char* arHotkey)
     return value4;
 }
 
-// @f4 0x14125e010
+// @f4 0x14125e010  game/interface/menus/Console.cpp:357
 namespace ns_ReadConsoleFile_2 {
 extern uint8_t bUseConsoleHotkeys_uValue_str;        // console INI files are read at startup
 extern const char* sConsoleNetworkPath_uValue_str;    // folder the user INI files live in
@@ -745,7 +745,7 @@ void ReadConsoleFile_2(const char* apFileName, const char* apUserName, bool abDe
 }
 }   // namespace ns_ReadConsoleFile_2
 
-// @f4 0x14125e120
+// @f4 0x14125e120  game/interface/menus/Console.cpp:378
 namespace ns_ReadConsoleFiles {
 extern uint64_t sConsoleINIFile_uValue_str;
 extern uint64_t sConsoleDefaultINIFile_uValue_str;
@@ -800,7 +800,7 @@ void ReadConsoleFiles(uint8_t *apUserName)
 }
 }   // namespace ns_ReadConsoleFiles
 
-// @f4 0x14125e210
+// @f4 0x14125e210  game/interface/menus/Console.cpp:393
 namespace ns_WriteConsoleFile {
 struct BSFile;
 struct FileMethods {
@@ -892,7 +892,7 @@ void WriteConsoleFile(const char *apFileName) {
 }
 }   // namespace ns_WriteConsoleFile
 
-// @f4 0x14125e510
+// @f4 0x14125e510  game/interface/menus/Console.cpp:446
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 namespace ns_ProcessMacros {
 // permuter: matched under flags: /O2 /GS- /MD /GR /fp:fast
@@ -1058,7 +1058,7 @@ unsigned int ProcessMacros(const char* apInput, char* apOutput, unsigned int aui
 }   // namespace ns_ProcessMacros
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 
-// @f4 0x14125f560
+// @f4 0x14125f560  game/interface/menus/Console.cpp:855
 namespace ns_Console_lambda_059ee313_operator_call {
 enum COMPILER_NAME
 {
@@ -1156,7 +1156,7 @@ BSContainer::ForEachResult RunOnReferenceLambda::Console_lambda_059ee313_operato
 }
 }   // namespace ns_Console_lambda_059ee313_operator_call
 
-// @f4 0x14125f680
+// @f4 0x14125f680  game/interface/menus/Console.cpp:1591
 namespace ns_Console_lambda_02321fea_operator_call {
 int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
 
@@ -1253,7 +1253,7 @@ uint32_t FormNameCollector::Console_lambda_02321fea_operator_call(TESForm* apFor
 }
 }   // namespace ns_Console_lambda_02321fea_operator_call
 
-// @f4 0x14125f710
+// @f4 0x14125f710  game/interface/menus/Console.cpp:1722
 namespace ns_Console_lambda_8a87c8c0_operator_call {
 struct Object;
 struct NiRefObject;
@@ -1309,7 +1309,7 @@ unsigned char Console_lambda_8a87c8c0_operator_call(void* apArg1, void* ahRef, v
 }
 }   // namespace ns_Console_lambda_8a87c8c0_operator_call
 
-// @f4 0x14125f780
+// @f4 0x14125f780  game/interface/menus/Console.cpp:1722
 namespace ns_Console_lambda_8a87c8c0_helper_func_cdecl {
 struct Object;
 struct NiRefObject;
@@ -1366,7 +1366,7 @@ unsigned char Console_lambda_8a87c8c0_helper_func_cdecl(void* ahRef, void* apArg
 }
 }   // namespace ns_Console_lambda_8a87c8c0_helper_func_cdecl
 
-// @f4 0x14125f810
+// @f4 0x14125f810  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Console_lambda_3a4036d5_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -1379,7 +1379,7 @@ bool Console_lambda_3a4036d5_operator_call(unsigned int* apValue, void** aHandle
 }
 }   // namespace ns_Console_lambda_3a4036d5_operator_call
 
-// @f4 0x14125f890
+// @f4 0x14125f890  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Console_lambda_ae3901e2_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -1392,7 +1392,7 @@ bool Console_lambda_ae3901e2_operator_call(unsigned int* apValue, void** aHandle
 }
 }   // namespace ns_Console_lambda_ae3901e2_operator_call
 
-// @f4 0x14125f920
+// @f4 0x14125f920  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_Console_lambda_89f8948f_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -1412,7 +1412,7 @@ bool Console_lambda_89f8948f_operator_call(void* context, ManagedObject* const& 
 }
 }   // namespace ns_Console_lambda_89f8948f_operator_call
 
-// @f4 0x14125f970
+// @f4 0x14125f970  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_Console_lambda_89f8948f_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -1432,7 +1432,7 @@ bool Console_lambda_89f8948f_helper_func_cdecl(ManagedObject* const& aHandle)
 }
 }   // namespace ns_Console_lambda_89f8948f_helper_func_cdecl
 
-// @f4 0x14125f9f0
+// @f4 0x14125f9f0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_Console_lambda_f21365fe_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -1445,7 +1445,7 @@ bool Console_lambda_f21365fe_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_Console_lambda_f21365fe_operator_call
 
-// @f4 0x14125fa10
+// @f4 0x14125fa10  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_Console_lambda_f21365fe_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
@@ -1457,7 +1457,7 @@ bool Console_lambda_f21365fe_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_Console_lambda_f21365fe_helper_func_cdecl
 
-// @f4 0x14125fac0
+// @f4 0x14125fac0  game/ai/AIProcess.h:1441
 namespace ns_Console_lambda_94d05c44_operator_call {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(void* receiver, const void* const* entry);
 
@@ -1473,7 +1473,7 @@ int Console_lambda_94d05c44_operator_call(const EntryFilter* self, const void* c
 }
 }   // namespace ns_Console_lambda_94d05c44_operator_call
 
-// @f4 0x14125fb00
+// @f4 0x14125fb00  game/ai/AIProcess.h:1453
 namespace ns_Console_lambda_31c0e77e_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
 
@@ -1485,7 +1485,7 @@ int Console_lambda_31c0e77e_operator_call(void* apArg1)
 }
 }   // namespace ns_Console_lambda_31c0e77e_operator_call
 
-// @f4 0x14125fb40
+// @f4 0x14125fb40  game/ai/AIProcess.h:1441
 namespace ns_Console_lambda_be43f16e_operator_call {
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
@@ -1509,7 +1509,7 @@ uint32_t Console_lambda_be43f16e_operator_call(Functor* self, Form** arEquippedI
 }
 }   // namespace ns_Console_lambda_be43f16e_operator_call
 
-// @f4 0x14125fb80
+// @f4 0x14125fb80  bscore/bstarrayalg.inl:49
 namespace ns_ArrayPartitionRecursive_lambda_18d7ce68 {
 // src: PC_PDB_2019 0x14125fe00
 
@@ -1572,7 +1572,7 @@ unsigned int ArrayPartitionRecursive(BSTArray<T, Allocator>& arArray, const Func
 template unsigned int ArrayPartitionRecursive<ConsoleMacro, MacroNameFunctor, BSTArrayHeapAllocator>(BSTArray<ConsoleMacro, BSTArrayHeapAllocator>&, const MacroNameFunctor&, unsigned int, unsigned int);
 }   // namespace ns_ArrayPartitionRecursive_lambda_18d7ce68
 
-// @f4 0x14125fcc0
+// @f4 0x14125fcc0  bscore/bstarrayalg.inl:49
 namespace ns_ArrayPartitionRecursive_lambda_56de112c {
 // src: PC_PDB_2019 0x14125fe00
 
@@ -1635,7 +1635,7 @@ unsigned int ArrayPartitionRecursive(BSTArray<T, Allocator>& arArray, const Func
 template unsigned int ArrayPartitionRecursive<ConsoleMacro, MacroNameFunctor, BSTArrayHeapAllocator>(BSTArray<ConsoleMacro, BSTArrayHeapAllocator>&, const MacroNameFunctor&, unsigned int, unsigned int);
 }   // namespace ns_ArrayPartitionRecursive_lambda_56de112c
 
-// @f4 0x14125fe00
+// @f4 0x14125fe00  bscore/bstarrayalg.inl:49
 namespace ns_ArrayPartitionRecursive_lambda_d8c81905 {
 // src: PC_PDB_2019 0x14125fe00
 
@@ -1698,7 +1698,7 @@ unsigned int ArrayPartitionRecursive(BSTArray<T, Allocator>& arArray, const Func
 template unsigned int ArrayPartitionRecursive<ConsoleMacro, MacroNameFunctor, BSTArrayHeapAllocator>(BSTArray<ConsoleMacro, BSTArrayHeapAllocator>&, const MacroNameFunctor&, unsigned int, unsigned int);
 }   // namespace ns_ArrayPartitionRecursive_lambda_d8c81905
 
-// @f4 0x14125ff40
+// @f4 0x14125ff40  bscore/bstarrayalg.inl:49
 namespace ns_ArrayPartitionRecursive_lambda_6eb8d344 {
 // src: PC_PDB_2019 0x14125ff40
 
@@ -1761,7 +1761,7 @@ unsigned int ArrayPartitionRecursive(BSTArray<T, Allocator>& arArray, const Func
 template unsigned int ArrayPartitionRecursive<ConsoleMacro, MacroNameFunctor, BSTArrayHeapAllocator>(BSTArray<ConsoleMacro, BSTArrayHeapAllocator>&, const MacroNameFunctor&, unsigned int, unsigned int);
 }   // namespace ns_ArrayPartitionRecursive_lambda_6eb8d344
 
-// @f4 0x141260080
+// @f4 0x141260080  bscore/bstarrayalg.inl:75
 namespace ns_ArrayQuickSortRecursive_lambda_18d7ce68 {
 unsigned int ArrayPartitionRecursive_lambda_18d7ce68(SortedRange* range, void* items, unsigned int low, unsigned int high);
 
@@ -1780,7 +1780,7 @@ void ArrayQuickSortRecursive_lambda_18d7ce68(SortedRange* arArray, void* arFunct
 }
 }   // namespace ns_ArrayQuickSortRecursive_lambda_18d7ce68
 
-// @f4 0x141260110
+// @f4 0x141260110  bscore/bstarrayalg.inl:75
 namespace ns_ArrayQuickSortRecursive_lambda_56de112c {
 unsigned int ArrayPartitionRecursive_lambda_56de112c(SortedRange* range, void* items, unsigned int low, unsigned int high);
 
@@ -1799,7 +1799,7 @@ void ArrayQuickSortRecursive_lambda_56de112c(SortedRange* arArray, void* arFunct
 }
 }   // namespace ns_ArrayQuickSortRecursive_lambda_56de112c
 
-// @f4 0x1412601a0
+// @f4 0x1412601a0  bscore/bstarrayalg.inl:75
 namespace ns_ArrayQuickSortRecursive_lambda_d8c81905 {
 unsigned int ArrayPartitionRecursive_lambda_d8c81905(SortedRange* range, void* items, unsigned int low, unsigned int high);
 
@@ -1818,7 +1818,7 @@ void ArrayQuickSortRecursive_lambda_d8c81905(SortedRange* arArray, void* arFunct
 }
 }   // namespace ns_ArrayQuickSortRecursive_lambda_d8c81905
 
-// @f4 0x141260230
+// @f4 0x141260230  bscore/bstarrayalg.inl:75
 namespace ns_ArrayQuickSortRecursive_lambda_6eb8d344 {
 unsigned int ArrayPartitionRecursive_lambda_6eb8d344(SortedRange* range, void* items, unsigned int low, unsigned int high);
 
@@ -1837,7 +1837,7 @@ void ArrayQuickSortRecursive_lambda_6eb8d344(SortedRange* arArray, void* arFunct
 }
 }   // namespace ns_ArrayQuickSortRecursive_lambda_6eb8d344
 
-// @f4 0x1412602c0
+// @f4 0x1412602c0  bscore/bstarrayalg.h:197
 namespace ns_Find_ConsoleHotkey_lambda_e1b042e3_BSTArrayHeapAllocator_char {
 // BSTArray<ConsoleHotkey,BSTArrayHeapAllocator>::Find  // src: PC_PDB_2019 0x1412602c0
 
@@ -1892,7 +1892,7 @@ done:
 }
 }   // namespace ns_Find_ConsoleHotkey_lambda_e1b042e3_BSTArrayHeapAllocator_char
 
-// @f4 0x141260350
+// @f4 0x141260350  bscore/bstarrayalg.h:197
 namespace ns_Find_ConsoleHotkey_lambda_678e5328_BSTArrayHeapAllocator_int {
 struct Item
 {
@@ -1962,7 +1962,7 @@ uint32_t Find_ConsoleHotkey_lambda_678e5328_BSTArrayHeapAllocator_int(Object* ar
 }
 }   // namespace ns_Find_ConsoleHotkey_lambda_678e5328_BSTArrayHeapAllocator_int
 
-// @f4 0x1412603d0
+// @f4 0x1412603d0  bscore/bstarrayalg.h:197
 namespace ns_Find_ConsoleMacro_lambda_da4e898f_BSTArrayHeapAllocator_char {
 struct BSFixedString {
     const char* data;
@@ -2003,7 +2003,7 @@ unsigned int Find_ConsoleMacro_lambda_da4e898f_BSTArrayHeapAllocator_char(const 
 }
 }   // namespace ns_Find_ConsoleMacro_lambda_da4e898f_BSTArrayHeapAllocator_char
 
-// @f4 0x1412604a0
+// @f4 0x1412604a0  bscore/bstarrayalg.h:197
 namespace ns_Find_ConsoleMacro_lambda_bdaf523c_BSTArrayHeapAllocator_char {
 // src: PC_PDB_2019 0x1412604a0
 
@@ -2052,7 +2052,7 @@ unsigned int Find_ConsoleMacro_lambda_bdaf523c_BSTArrayHeapAllocator_char(BSTArr
 }
 }   // namespace ns_Find_ConsoleMacro_lambda_bdaf523c_BSTArrayHeapAllocator_char
 
-// @f4 0x141260530
+// @f4 0x141260530  bscore/bstarrayalg.inl:262
 namespace ns_FindFirstGreaterEqualSorted_Console {
 
 template <uint32_t Bits, uint32_t Index>
@@ -2119,7 +2119,7 @@ uint32_t FindFirstGreaterEqualSorted<RefHandle, ArrayQuickSortFunctor<RefHandle>
 }
 }   // namespace ns_FindFirstGreaterEqualSorted_Console
 
-// @f4 0x1412605b0
+// @f4 0x1412605b0  bscore/bstarrayalg.inl:210
 namespace ns_FindFirstGreaterEqualSorted_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_ArrayQuickSortFunctor_bool {
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -2183,7 +2183,7 @@ template unsigned int FindFirstGreaterEqualSorted<SearchKey, CompareKeys, BSTArr
     const BSTArray<SearchKey, BSTArrayHeapAllocator>&, const SearchKey&, const CompareKeys&, bool&);
 }   // namespace ns_FindFirstGreaterEqualSorted_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_ArrayQuickSortFunctor_bool
 
-// @f4 0x141260650
+// @f4 0x141260650  bscore/BSTArray.h:700
 namespace ns_BSTArray_TESForm_BSTArrayHeapAllocator_ForEach_lambda_02321fea {
 // src: PC_PDB_2019 0x141260650
 // BSTArray<TESForm*, BSTArrayHeapAllocator>::ForEach<lambda> (Game/Interface/Menus/Console.cpp): appends
@@ -2273,7 +2273,7 @@ template BSContainer::ForEachResult BSTArray<TESForm*, BSTArrayHeapAllocator>::B
     const ConsoleFormListAppender& aFunctor) const;
 }   // namespace ns_BSTArray_TESForm_BSTArrayHeapAllocator_ForEach_lambda_02321fea
 
-// @f4 0x141260730
+// @f4 0x141260730  shared/misc/GridCell.h:118
 namespace ns_GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_059ee313 {
 class TESFileArray;
 
@@ -2311,7 +2311,7 @@ int GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_059ee313(GridC
 }
 }   // namespace ns_GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_059ee313
 
-// @f4 0x1412607e0
+// @f4 0x1412607e0  shared/fileio/TES.h:522
 namespace ns_TES_ForEachLoadedCell_ForEachReferenceFunc_lambda_059ee313 {
 // addr: 0x14053fd70
 // src: Fallout4 PC_PDB_2019 0x14053fd70 TES::ForEachLoadedCell
@@ -2349,7 +2349,7 @@ int TES::ForEachLoadedCell(ForEachReferenceFunc& arFunc) {
 }
 }   // namespace ns_TES_ForEachLoadedCell_ForEachReferenceFunc_lambda_059ee313
 
-// @f4 0x141260870
+// @f4 0x141260870  shared/fileio/TES.h:728
 namespace ns_TES_ForEachLoadedReference_lambda_059ee313 {
 struct GridDistantArray;
 struct NiDirectionalLight;
@@ -2422,7 +2422,7 @@ done:
 }
 }   // namespace ns_TES_ForEachLoadedReference_lambda_059ee313
 
-// @f4 0x141260900
+// @f4 0x141260900  shared/extradata/ExtraDataObjects.h:2650
 namespace ns_ExtraPromotedRef_ForEachOwner_lambda_02321fea {
 extern "C" {
 extern BSSpinLock ExtraPromotedRef_Lock;
@@ -2461,7 +2461,7 @@ void LockedUpdater::UpdateLocked(void* arFunc) {
 }
 }   // namespace ns_ExtraPromotedRef_ForEachOwner_lambda_02321fea
 
-// @f4 0x141260970
+// @f4 0x141260970  shared/tesforms/world/TESObjectCELL.h:780
 namespace ns_TESObjectCELL_ForEachReference_lambda_059ee313 {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name) throw();     // BSSpinLock::Lock
 int Console_lambda_059ee313_operator_call(void* context, void* item) throw();
@@ -2518,7 +2518,7 @@ int TESObjectCELL::TESObjectCELL_ForEachReference_lambda_059ee313(void* aFunc)
 }
 }   // namespace ns_TESObjectCELL_ForEachReference_lambda_059ee313
 
-// @f4 0x141260a10
+// @f4 0x141260a10  bscore/bstarrayalg.inl:99
 namespace ns_QuickSort_ConsoleHotkey_lambda_18d7ce68_BSTArrayHeapAllocator {
 uint32_t ArrayPartitionRecursive_lambda_18d7ce68(CountedList* list, void* key, uint32_t first, uint32_t last);
 void ArrayQuickSortRecursive_lambda_18d7ce68(CountedList* list, void* key, uint32_t first, uint32_t last);
@@ -2540,7 +2540,7 @@ void QuickSort_ConsoleHotkey_lambda_18d7ce68_BSTArrayHeapAllocator(CountedList* 
 }
 }   // namespace ns_QuickSort_ConsoleHotkey_lambda_18d7ce68_BSTArrayHeapAllocator
 
-// @f4 0x141260a90
+// @f4 0x141260a90  bscore/bstarrayalg.inl:99
 uint32_t ArrayPartitionRecursive_lambda_56de112c(CountedList* list, void* key, uint32_t first, uint32_t last);
 void ArrayQuickSortRecursive_lambda_56de112c(CountedList* list, void* key, uint32_t first, uint32_t last);
 
@@ -2560,7 +2560,7 @@ void QuickSort_ConsoleHotkey_lambda_56de112c_BSTArrayHeapAllocator(CountedList* 
     }
 }
 
-// @f4 0x141260b10
+// @f4 0x141260b10  bscore/bstarrayalg.inl:99
 namespace ns_QuickSort_ConsoleMacro_lambda_d8c81905_BSTArrayHeapAllocator {
 uint32_t ArrayPartitionRecursive_lambda_d8c81905(CountedList* list, void* key, uint32_t first, uint32_t last);
 void ArrayQuickSortRecursive_lambda_d8c81905(CountedList* list, void* key, uint32_t first, uint32_t last);
@@ -2582,7 +2582,7 @@ void QuickSort_ConsoleMacro_lambda_d8c81905_BSTArrayHeapAllocator(CountedList* a
 }
 }   // namespace ns_QuickSort_ConsoleMacro_lambda_d8c81905_BSTArrayHeapAllocator
 
-// @f4 0x141260b90
+// @f4 0x141260b90  bscore/bstarrayalg.inl:99
 namespace ns_QuickSort_ConsoleMacro_lambda_6eb8d344_BSTArrayHeapAllocator {
 uint32_t ArrayPartitionRecursive_lambda_6eb8d344(CountedList* list, void* key, uint32_t first, uint32_t last);
 void ArrayQuickSortRecursive_lambda_6eb8d344(CountedList* list, void* key, uint32_t first, uint32_t last);
@@ -2604,7 +2604,7 @@ void QuickSort_ConsoleMacro_lambda_6eb8d344_BSTArrayHeapAllocator(CountedList* a
 }
 }   // namespace ns_QuickSort_ConsoleMacro_lambda_6eb8d344_BSTArrayHeapAllocator
 
-// @f4 0x141260d60
+// @f4 0x141260d60  bscore/bstarrayalg.inl:372
 namespace ns_SortedFind_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_ArrayQuickSortFunctor {
 struct RefHandle
 {
@@ -2668,7 +2668,7 @@ unsigned int SortedFind_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_
 }
 }   // namespace ns_SortedFind_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_ArrayQuickSortFunctor
 
-// @f4 0x141260df0
+// @f4 0x141260df0  bscore/bstarrayalg.inl:381
 namespace ns_SortedFind_Console {
 struct RefHandle
 {
@@ -2732,7 +2732,7 @@ unsigned int SortedFind_Console(const RefArray& arArray, const RefHandle& arValu
 }
 }   // namespace ns_SortedFind_Console
 
-// @f4 0x141260e80
+// @f4 0x141260e80  bscore/bstarrayalg.inl:336
 namespace ns_SortedInsert_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_ArrayQuickSortFunctor {
 class SortedPointerArray;
 class ArrayEntry;
@@ -2750,7 +2750,7 @@ int32_t SortedInsert_TESObjectREFR(SortedPointerArray* arArray, ArrayEntry* cons
 }
 }   // namespace ns_SortedInsert_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_ArrayQuickSortFunctor
 
-// @f4 0x141260ec0
+// @f4 0x141260ec0  bscore/bstarrayalg.inl:346
 namespace ns_SortedInsert_Console {
 template<unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
 public:
@@ -2799,7 +2799,7 @@ unsigned SortedInsert(BSTArray<T, Allocator>& arArray, const T& arValue)
 template unsigned SortedInsert(BSTArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21,5> >, BSTArrayHeapAllocator>&, const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21,5> >&);
 }   // namespace ns_SortedInsert_Console
 
-// @f4 0x141261210
+// @f4 0x141261210  bscore/BSTArray.inl:43
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -2813,7 +2813,7 @@ void* BSTArray_ConsoleCommand_BSTArrayHeapAllocator_ctor(void* array)
     return array;
 }
 
-// @f4 0x141261230
+// @f4 0x141261230  bscore/BSTArray.inl:43
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -2827,7 +2827,7 @@ void* BSTArray_ConsoleHotkey_BSTArrayHeapAllocator_ctor(void* array)
     return array;
 }
 
-// @f4 0x141261250
+// @f4 0x141261250  bscore/BSTArray.inl:43
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -2841,7 +2841,7 @@ void* BSTArray_ConsoleMacro_BSTArrayHeapAllocator_ctor(void* array)
     return array;
 }
 
-// @f4 0x141261310
+// @f4 0x141261310  bsmenu/tmenufactory.h:39
 namespace ns_TMenuFactory_Console_g_pConsoleNameA_ctor {
 extern unsigned char g_pConsoleNameA[];
 extern void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
@@ -2861,7 +2861,7 @@ void* TMenuFactory_Console_g_pConsoleNameA_ctor(void* object, void* apfStaticUpd
 }
 }   // namespace ns_TMenuFactory_Console_g_pConsoleNameA_ctor
 
-// @f4 0x141261370
+// @f4 0x141261370  game/interface/menus/Console.cpp:671
 namespace ns_ConsoleCommand_ctor {
 void TESForm_SetTemporary(char*);
 void Script_ctor(char*);
@@ -2882,7 +2882,7 @@ char* ConsoleCommand_ctor(char* self)
 }
 }   // namespace ns_ConsoleCommand_ctor
 
-// @f4 0x141261560
+// @f4 0x141261560  game/interface/menus/Console.cpp:134
 namespace ns_ConsoleMacro_ctor {
 // Engine string with its own buffer (BSString): the text and its length/capacity word.
 struct OwnedString;
@@ -2939,7 +2939,7 @@ ConsoleMacro* ConsoleMacro::ConsoleMacro_ctor(const char* apMacro, const char* a
 }
 }   // namespace ns_ConsoleMacro_ctor
 
-// @f4 0x141261690
+// @f4 0x141261690  bscore/BSTArray.inl:155
 namespace ns_BSTArray_ConsoleCommand_BSTArrayHeapAllocator_dtor {
 void Script_dtor(uint64_t);
 void BSTArrayHeapAllocator_Deallocate(uint64_t);
@@ -2972,7 +2972,7 @@ void BSTArray_ConsoleCommand_BSTArrayHeapAllocator_dtor(int64_t *self)
 }
 }   // namespace ns_BSTArray_ConsoleCommand_BSTArrayHeapAllocator_dtor
 
-// @f4 0x141261710
+// @f4 0x141261710  bscore/BSTArray.inl:155
 namespace ns_BSTArray_ConsoleHotkey_BSTArrayHeapAllocator_dtor {
 void ConsoleHotkey_dtor(uint64_t);
 void BSTArrayHeapAllocator_Deallocate(uint64_t);
@@ -3004,7 +3004,7 @@ void BSTArray_ConsoleHotkey_BSTArrayHeapAllocator_dtor(int64_t *self)
 }
 }   // namespace ns_BSTArray_ConsoleHotkey_BSTArrayHeapAllocator_dtor
 
-// @f4 0x141261780
+// @f4 0x141261780  bscore/BSTArray.inl:155
 namespace ns_BSTArray_ConsoleMacro_BSTArrayHeapAllocator_dtor {
 void ConsoleMacro_dtor(uint64_t);
 void BSTArrayHeapAllocator_Deallocate(uint64_t);
@@ -3455,7 +3455,7 @@ void* IStringForwarder::IStringForwarder_scalar_deleting_dtor(unsigned int flags
 }
 }   // namespace ns_IStringForwarder_scalar_deleting_dtor
 
-// @f4 0x141261f30
+// @f4 0x141261f30  bscore/BSTArray.inl:616
 namespace ns_BSTArray_ConsoleHotkey_BSTArrayHeapAllocator_Add {
 // A key binding that starts unbound.  src: reasoned (-1 means no key)
 struct HotkeyBinding {
@@ -3494,7 +3494,7 @@ uint32_t ConsoleHotkeyArray::Add()
 }
 }   // namespace ns_BSTArray_ConsoleHotkey_BSTArrayHeapAllocator_Add
 
-// @f4 0x141261fa0
+// @f4 0x141261fa0  bscore/BSTArray.inl:616
 namespace ns_BSTArray_ConsoleMacro_BSTArrayHeapAllocator_Add {
 // `anonymous namespace'::ConsoleMacro  src: modding community (Buffout 4 PDB, name); layout src: reasoned (from the default constructor)
 struct ConsoleMacro {
@@ -3526,7 +3526,7 @@ uint32_t ConsoleMacroArray::Add()
 }
 }   // namespace ns_BSTArray_ConsoleMacro_BSTArrayHeapAllocator_Add
 
-// @f4 0x141262000
+// @f4 0x141262000  bscore/BSTArray.inl:731
 uint32_t BSTArrayBase_AddUninitialized(char*, void*, uint32_t, uint32_t);
 extern char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 
@@ -3545,7 +3545,7 @@ uint32_t BSTArray_ConsoleCommand_BSTArrayHeapAllocator_AddUninitialized(char* se
     return result2;
 }
 
-// @f4 0x141262040
+// @f4 0x141262040  bscore/BSTArray.inl:731
 namespace ns_BSTArray_ConsoleHotkey_BSTArrayHeapAllocator_AddUninitialized {
 struct Anonymous_namespace_ConsoleHotkey;  // `anonymous_namespace'::ConsoleHotkey
 
@@ -3563,7 +3563,7 @@ uint32_t Anonymous_namespace_ConsoleHotkeyArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_ConsoleHotkey_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x141262080
+// @f4 0x141262080  bscore/BSTArray.inl:731
 namespace ns_BSTArray_ConsoleMacro_BSTArrayHeapAllocator_AddUninitialized {
 struct Anonymous_namespace_ConsoleMacro;  // `anonymous_namespace'::ConsoleMacro
 
@@ -3581,7 +3581,7 @@ uint32_t Anonymous_namespace_ConsoleMacroArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_ConsoleMacro_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x141262140
+// @f4 0x141262140  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_ConsoleHotkey_BSTArrayHeapAllocator_Clear {
 // `anonymous_namespace'::ConsoleHotkey (48 bytes)
 struct Anonymous_namespace_ConsoleHotkey {
@@ -3613,7 +3613,7 @@ void Anonymous_namespace_ConsoleHotkeyArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_ConsoleHotkey_BSTArrayHeapAllocator_Clear
 
-// @f4 0x1412621b0
+// @f4 0x1412621b0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_ConsoleMacro_BSTArrayHeapAllocator_Clear {
 // `anonymous_namespace'::ConsoleMacro (48 bytes)
 struct Anonymous_namespace_ConsoleMacro {
@@ -3645,7 +3645,7 @@ void Anonymous_namespace_ConsoleMacroArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_ConsoleMacro_BSTArrayHeapAllocator_Clear
 
-// @f4 0x141262420
+// @f4 0x141262420  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_ConsoleCommand_BSTArrayHeapAllocator_DestructItems {
 void Script_dtor(void* member);
 
@@ -3672,7 +3672,7 @@ void BSTArray_ConsoleCommand_BSTArrayHeapAllocator_DestructItems(Owner* owner, u
 }
 }   // namespace ns_BSTArray_ConsoleCommand_BSTArrayHeapAllocator_DestructItems
 
-// @f4 0x141262470
+// @f4 0x141262470  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_ConsoleHotkey_BSTArrayHeapAllocator_DestructItems {
 // The same machine code as BSTArray<BSPathingLocation,BSTArrayHeapAllocator>::DestructItems(uint,uint) (0x140790860); the declarations below are named after that copy's types.
 
@@ -3700,7 +3700,7 @@ void BSPathingLocationArray::BSTArray_ConsoleHotkey_BSTArrayHeapAllocator_Destru
 }
 }   // namespace ns_BSTArray_ConsoleHotkey_BSTArrayHeapAllocator_DestructItems
 
-// @f4 0x1412624b0
+// @f4 0x1412624b0  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_ConsoleMacro_BSTArrayHeapAllocator_DestructItems {
 // The same machine code as BSTArray<BSPathingLocation,BSTArrayHeapAllocator>::DestructItems(uint,uint) (0x140790860); the declarations below are named after that copy's types.
 
@@ -3728,7 +3728,7 @@ void BSPathingLocationArray::BSTArray_ConsoleMacro_BSTArrayHeapAllocator_Destruc
 }
 }   // namespace ns_BSTArray_ConsoleMacro_BSTArrayHeapAllocator_DestructItems
 
-// @f4 0x141262510
+// @f4 0x141262510  game/interface/menus/Console.cpp:80
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 void ConsoleLog_PrintLine(void*, const char*, void*);
 
@@ -3737,7 +3737,7 @@ void ConsoleLogPrinter_Forward(void* apArg1, void* apArg2)
     ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "> %s", apArg2);
 }
 
-// @f4 0x141262530
+// @f4 0x141262530  bscore/BSTArray.inl:481
 namespace ns_BSTArray_ConsoleMacro_BSTArrayHeapAllocator_GetAt {
 struct ConsoleMacro
 {
@@ -3750,7 +3750,7 @@ ConsoleMacro* BSTArray_ConsoleMacro_BSTArrayHeapAllocator_GetAt(ConsoleMacro** i
 }
 }   // namespace ns_BSTArray_ConsoleMacro_BSTArrayHeapAllocator_GetAt
 
-// @f4 0x141262540
+// @f4 0x141262540  bsdevices/BSInputEvent.h:142
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t ButtonEvent_GetBSButtonCode(char* self)
 {
@@ -3761,7 +3761,7 @@ uint32_t ButtonEvent_GetBSButtonCode(char* self)
     return value4;
 }
 
-// @f4 0x141262560
+// @f4 0x141262560  bscore/BSTArray.inl:519
 struct UnkObject {
     uint64_t unk00;
     void* unk08;
@@ -3771,13 +3771,13 @@ void* BSTArray_GetFirst_BSStringT(UnkObject* self) {
     return self->unk08;
 }
 
-// @f4 0x141262570
+// @f4 0x141262570  gamebryo/corelibs/nicollision/NiPick.inl:86
 
 NiAVObject* NiPick::GetTarget() {
     return m_spRoot;
 }
 
-// @f4 0x141262580
+// @f4 0x141262580  shared/tesforms/gameplay/TESScript.h:203
 namespace ns_Script_GetTextLength {
 // Reasoned: the length of the name at 0x38, 0 without one.
 struct Script
@@ -3794,7 +3794,7 @@ size_t Script::Script_GetTextLength() const
 }
 }   // namespace ns_Script_GetTextLength
 
-// @f4 0x1412625a0
+// @f4 0x1412625a0  bscore/bstsingleton.h:184
 namespace ns_BSTSingletonSDM_InitSDM_ConsoleHotkeyManager {
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleHotkeyManager;
 extern void* BSTSingletonSDMOpStaticBuffer_ConsoleHotkeyManager_QBuffer_cBuffer;
@@ -3812,7 +3812,7 @@ void BSTSingletonSDM_InitSDM_ConsoleHotkeyManager()
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_ConsoleHotkeyManager
 
-// @f4 0x1412625e0
+// @f4 0x1412625e0  bscore/bstsingleton.h:101
 namespace ns_BSTSingletonSDMBase_InitSDM_ConsoleHotkeyManager {
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleHotkeyManager;
 extern void* BSTSingletonSDMOpStaticBuffer_ConsoleHotkeyManager_QBuffer_cBuffer;
@@ -3830,7 +3830,7 @@ void BSTSingletonSDMBase_InitSDM_ConsoleHotkeyManager()
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_ConsoleHotkeyManager
 
-// @f4 0x141262620
+// @f4 0x141262620  bscore/BSTArray.inl:745
 namespace ns_BSTArray_Insert_Console {
 // Inserts one 4-byte element into a heap-allocated BSTArray at the given index.
 
@@ -3857,7 +3857,7 @@ bool BSTArray_Insert_Console(BSTArrayInt* array, uint32_t aiIndex, const int* aV
 }
 }   // namespace ns_BSTArray_Insert_Console
 
-// @f4 0x141262710
+// @f4 0x141262710  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_ConsoleHotkey_BSTArrayHeapAllocator_MoveItems {
 struct Anonymous_namespace_ConsoleHotkey;  // `anonymous_namespace'::ConsoleHotkey
 
@@ -3873,7 +3873,7 @@ void Anonymous_namespace_ConsoleHotkeyArray::MoveItems(uint32_t aiDestIndex, uin
 }
 }   // namespace ns_BSTArray_ConsoleHotkey_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x141262740
+// @f4 0x141262740  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_ConsoleMacro_BSTArrayHeapAllocator_MoveItems {
 struct Anonymous_namespace_ConsoleMacro;  // `anonymous_namespace'::ConsoleMacro
 
@@ -3889,7 +3889,7 @@ void Anonymous_namespace_ConsoleMacroArray::MoveItems(uint32_t aiDestIndex, uint
 }
 }   // namespace ns_BSTArray_ConsoleMacro_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x141262a40
+// @f4 0x141262a40  bsdevices/UserEventDefines.h:150
 namespace ns_UserEvents_QPickNext {
 extern uint32_t UserEvents_QPickNext_local_static_guard;
 extern void* UserEvents_QPickNext_PickNextStr;
@@ -3909,7 +3909,7 @@ void** GetPickNextString()
 }
 }   // namespace ns_UserEvents_QPickNext
 
-// @f4 0x141262aa0
+// @f4 0x141262aa0  bsdevices/UserEventDefines.h:151
 namespace ns_UserEvents_QPickPrevious {
 extern int UserEvents_QPickPrevious_local_static_guard;
 extern unsigned char UserEvents_QPickPrevious_PickPreviousStr[];
@@ -3929,7 +3929,7 @@ void* UserEvents_QPickPrevious()
 }
 }   // namespace ns_UserEvents_QPickPrevious
 
-// @f4 0x141262b40
+// @f4 0x141262b40  bscore/BSTArray.inl:1040
 namespace ns_BSTArray_ConsoleHotkey_BSTArrayHeapAllocator_Remove {
 // BSTArray_ConsoleHotkey_BSTArrayHeapAllocator_Remove: removes a run of 0x30-byte records from an array, keeping the order. When the run is as long as the
 // array, every record is destroyed (ConsoleHotkey_dtor) and the size becomes 0; otherwise the run's records are destroyed,
@@ -3977,7 +3977,7 @@ void RecordArray::BSTArray_ConsoleHotkey_BSTArrayHeapAllocator_Remove(uint32_t a
 }
 }   // namespace ns_BSTArray_ConsoleHotkey_BSTArrayHeapAllocator_Remove
 
-// @f4 0x141262c00
+// @f4 0x141262c00  bscore/BSTArray.inl:1040
 namespace ns_BSTArray_ConsoleMacro_BSTArrayHeapAllocator_Remove {
 struct ArrayRecord {
     uint64_t state[6];
@@ -4026,7 +4026,7 @@ void RecordArray::BSTArray_ConsoleMacro_BSTArrayHeapAllocator_Remove(uint32_t ai
 }
 }   // namespace ns_BSTArray_ConsoleMacro_BSTArrayHeapAllocator_Remove
 
-// @f4 0x141262cd0
+// @f4 0x141262cd0  bscore/BSTArray.inl:1300
 namespace ns_BSTArray_ConsoleHotkey_BSTArrayHeapAllocator_Swap {
 struct Entry
 {
@@ -4049,7 +4049,7 @@ void BSTArray_ConsoleHotkey_BSTArrayHeapAllocator_Swap(Container* object, uint32
 }
 }   // namespace ns_BSTArray_ConsoleHotkey_BSTArrayHeapAllocator_Swap
 
-// @f4 0x141262d10
+// @f4 0x141262d10  bscore/BSTArray.inl:1300
 namespace ns_BSTArray_ConsoleMacro_BSTArrayHeapAllocator_Swap {
 struct Entry
 {
@@ -4072,7 +4072,7 @@ void BSTArray_ConsoleMacro_BSTArrayHeapAllocator_Swap(Container* object, uint32_
 }
 }   // namespace ns_BSTArray_ConsoleMacro_BSTArrayHeapAllocator_Swap
 
-// @f4 0x141262d50
+// @f4 0x141262d50  bscore/BSTArray.inl:1231
 namespace ns_BSTArrayInternal_SwapItems_ConsoleHotkey_48_Swap {
 void BSTArrayInternal_SwapElements(void* first, void* second, void* temporary, uint32_t itemSize);  // swaps two items through the temporary
 
@@ -4085,7 +4085,7 @@ void BSTArrayInternal_SwapItems_ConsoleHotkey_48_Swap(void* apItem1, void* apIte
 }
 }   // namespace ns_BSTArrayInternal_SwapItems_ConsoleHotkey_48_Swap
 
-// @f4 0x141262d70
+// @f4 0x141262d70  bscore/BSTArray.inl:1231
 namespace ns_BSTArrayInternal_SwapItems_ConsoleMacro_48_Swap {
 void BSTArrayInternal_SwapElements(void* first, void* second, void* temporary, uint32_t itemSize);  // swaps two items through the temporary
 
@@ -4098,7 +4098,7 @@ void BSTArrayInternal_SwapItems_ConsoleMacro_48_Swap(void* apItem1, void* apItem
 }
 }   // namespace ns_BSTArrayInternal_SwapItems_ConsoleMacro_48_Swap
 
-// @f4 0x142ac6f70
+// @f4 0x142ac6f70  game/interface/menus/Console.cpp:681
 namespace ns_init_Console_ConsolePickRefs {
 extern unsigned char Console_ConsolePickRefs[];
 extern unsigned char Console_ConsolePickRefs_iSize[];
@@ -4115,7 +4115,7 @@ void init_Console_ConsolePickRefs()
 }
 }   // namespace ns_init_Console_ConsolePickRefs
 
-// @f4 0x142ac7090
+// @f4 0x142ac7090  game/interface/menus/Console.cpp:694
 namespace ns_init_Console_QueuedCommandArray {
 extern unsigned char Console_QueuedCommandArray[];
 extern unsigned char Console_QueuedCommandArray_iSize[];
@@ -4132,7 +4132,7 @@ void init_Console_QueuedCommandArray()
 }
 }   // namespace ns_init_Console_QueuedCommandArray
 
-// @f4 0x142ac70c0
+// @f4 0x142ac70c0  game/interface/menus/Console.cpp:684
 namespace ns_init_Console_hPickRef {
 extern int BSUntypedPointerHandle_21_5_hNull;
 extern int Console_hPickRef;
@@ -4143,7 +4143,7 @@ void init_Console_hPickRef()
 }
 }   // namespace ns_init_Console_hPickRef
 
-// @f4 0x142ac70d0
+// @f4 0x142ac70d0  game/interface/menus/Console.cpp:682
 namespace ns_init_Console_spNonRefPick3D {
 void atexit_Console_spNonRefPick3D();
 void atexit_atonexit(void (*cleanup)());
@@ -4155,7 +4155,7 @@ void init_Console_spNonRefPick3D()
 }
 }   // namespace ns_init_Console_spNonRefPick3D
 
-// @f4 0x142ac70e0
+// @f4 0x142ac70e0  game/interface/menus/Console.cpp:212
 namespace ns_init_ConsoleHotkeyArray {
 extern unsigned char ConsoleHotkeyArray_2[];
 extern unsigned char ConsoleHotkeyArray_iSize[];
@@ -4172,7 +4172,7 @@ void init_ConsoleHotkeyArray()
 }
 }   // namespace ns_init_ConsoleHotkeyArray
 
-// @f4 0x142ac7110
+// @f4 0x142ac7110  game/interface/menus/Console.cpp:167
 namespace ns_init_ConsoleMacroArray {
 extern unsigned char ConsoleMacroArray[];
 extern unsigned char ConsoleMacroArray_iSize[];
@@ -4189,7 +4189,7 @@ void init_ConsoleMacroArray()
 }
 }   // namespace ns_init_ConsoleMacroArray
 
-// @f4 0x142ac7140
+// @f4 0x142ac7140  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_Console {
 extern float DEG_1_Console;
 extern float real_41700000;
@@ -4201,7 +4201,7 @@ void init_DEG_15_Console()
 }
 }   // namespace ns_init_DEG_15_Console
 
-// @f4 0x142ac7160
+// @f4 0x142ac7160  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_Console {
 extern float DEG_TO_RAD_Console;
 extern float DEG_1_Console;
@@ -4212,7 +4212,7 @@ void init_DEG_1_Console()
 }
 }   // namespace ns_init_DEG_1_Console
 
-// @f4 0x142ac7180
+// @f4 0x142ac7180  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_Console[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -4221,7 +4221,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_Console()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_Console, 0);
 }
 
-// @f4 0x142ac7190
+// @f4 0x142ac7190  game/interface/menus/Console.cpp:88
 namespace ns_init_bUseConsoleHotkeys {
 
 
@@ -4245,7 +4245,7 @@ void InitINISetting_bUseConsoleHotkeys_Menu()
 }
 }   // namespace ns_init_bUseConsoleHotkeys
 
-// @f4 0x142ac71f0
+// @f4 0x142ac71f0  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_Console {
 extern float fHk2BSScaleSC_Console;
 extern float fBS2HkScaleSC_Console;
@@ -4257,7 +4257,7 @@ float init_bhkConvert_fBS2HkScaleSC_Console()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_Console
 
-// @f4 0x142ac7210
+// @f4 0x142ac7210  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_Console {
 extern float DEG_15_Console;
 extern float fMaxAngleToConsiderForwardC_Console;
@@ -4268,7 +4268,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_Console()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_Console
 
-// @f4 0x142ac7230
+// @f4 0x142ac7230  bsanimation/AnimationSpeedInformation.h:148
 namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_Console {
 extern float DEG_15_Console;
 extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_Console;
@@ -4279,7 +4279,7 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 }
 }   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_Console
 
-// @f4 0x142ac7250
+// @f4 0x142ac7250  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_Console {
 extern float DEG_1_Console;
 extern float fSmallAngleS_Console;
@@ -4290,7 +4290,7 @@ void init_Movement_Constants_fSmallAngleS_Console()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_Console
 
-// @f4 0x142ac7270
+// @f4 0x142ac7270  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_Console {
 extern float DEG_1_Console;
 extern float fSmallAngleSpeedS_Console;
@@ -4301,7 +4301,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_Console()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_Console
 
-// @f4 0x142ac7290
+// @f4 0x142ac7290  game/interface/menus/Console.cpp:679
 namespace ns_init_g_ConsoleFactory {
 extern void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern char BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer;
@@ -4320,7 +4320,7 @@ uint64_t init_g_ConsoleFactory()
 }
 }   // namespace ns_init_g_ConsoleFactory
 
-// @f4 0x142ac72d0
+// @f4 0x142ac72d0  game/interface/menus/Console.cpp:71
 namespace ns_init_iConsoleHistoryCharBufferSize {
 
 
@@ -4344,7 +4344,7 @@ void InitINISetting_iConsoleHistoryCharBufferSize_Menu()
 }
 }   // namespace ns_init_iConsoleHistoryCharBufferSize
 
-// @f4 0x142ac7330
+// @f4 0x142ac7330  game/interface/menus/Console.cpp:72
 namespace ns_init_iConsoleSelectedRefColor {
 
 
@@ -4368,7 +4368,7 @@ void InitINISetting_iConsoleSelectedRefColor_Menu()
 }
 }   // namespace ns_init_iConsoleSelectedRefColor
 
-// @f4 0x142ac7390
+// @f4 0x142ac7390  game/interface/menus/Console.cpp:67
 namespace ns_init_iConsoleSizeScreenPercent {
 struct IniSetting;
 
@@ -4399,7 +4399,7 @@ int init_iConsoleSizeScreenPercent()
 }
 }   // namespace ns_init_iConsoleSizeScreenPercent
 
-// @f4 0x142ac73f0
+// @f4 0x142ac73f0  game/interface/menus/Console.cpp:69
 namespace ns_init_iConsoleTextSize {
 
 
@@ -4423,7 +4423,7 @@ void InitINISetting_iConsoleTextSize_Menu()
 }
 }   // namespace ns_init_iConsoleTextSize
 
-// @f4 0x142ac7450
+// @f4 0x142ac7450  game/interface/menus/Console.cpp:70
 namespace ns_init_rConsoleHistoryTextColor {
 
 
@@ -4447,7 +4447,7 @@ void InitINISetting_rConsoleHistoryTextColor_Menu()
 }
 }   // namespace ns_init_rConsoleHistoryTextColor
 
-// @f4 0x142ac74b0
+// @f4 0x142ac74b0  game/interface/menus/Console.cpp:68
 namespace ns_init_rConsoleTextColor {
 
 
@@ -4471,7 +4471,7 @@ void InitINISetting_rConsoleTextColor_Menu()
 }
 }   // namespace ns_init_rConsoleTextColor
 
-// @f4 0x142ac7510
+// @f4 0x142ac7510  game/interface/menus/Console.cpp:86
 namespace ns_init_sConsoleDefaultINIFile {
 struct IniSetting;
 struct IniSettingCollection
@@ -4500,7 +4500,7 @@ void init_sConsoleDefaultINIFile()
 }
 }   // namespace ns_init_sConsoleDefaultINIFile
 
-// @f4 0x142ac7570
+// @f4 0x142ac7570  game/interface/menus/Console.cpp:85
 namespace ns_init_sConsoleINIFile {
 
 
@@ -4524,7 +4524,7 @@ void InitINISetting_sConsoleINI_Menu()
 }
 }   // namespace ns_init_sConsoleINIFile
 
-// @f4 0x142ac75d0
+// @f4 0x142ac75d0  game/interface/menus/Console.cpp:87
 namespace ns_init_sConsoleNetworkPath {
 
 
@@ -4548,7 +4548,7 @@ void InitINISetting_sConsoleNetworkPath_Menu()
 }
 }   // namespace ns_init_sConsoleNetworkPath
 
-// @f4 0x142ac7630
+// @f4 0x142ac7630  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_Console {
 extern float fBS2HkScaleSC_Console;
 extern float vBS2HkScaleSC_Console;
@@ -4563,7 +4563,7 @@ void init_bhkConvert_vBS2HkScaleSC_Console()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_Console
 
-// @f4 0x142ac7660
+// @f4 0x142ac7660  bshavok/bhkconvert.h:55
 extern float fHk2BSScaleSC_Console;
 extern float vHk2BSScaleSC_Console;
 extern float vHk2BSScaleSC_m128_f32_1_Console;

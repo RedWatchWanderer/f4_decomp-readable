@@ -16,7 +16,7 @@
 #include "types/hkClassNameRegistry.h"
 #include "types/hkPackfileData.h"
 
-// @f4 0x1417db800
+// @f4 0x1417db800  Havok/common/serialize/data/util/hkDataObjectUtil.cpp:480
 namespace ns_hkDataObjectUtil_toResource {
 extern void* hkSingleton_hkBuiltinTypeRegistry_s_instance;
 
@@ -40,7 +40,7 @@ void hkDataObjectUtil_toResource(void* src, uint32_t destroyOnCopy)
 }
 }   // namespace ns_hkDataObjectUtil_toResource
 
-// @f4 0x1417dbac0
+// @f4 0x1417dbac0  Havok/common/serialize/data/util/hkDataObjectUtil.cpp:469
 namespace ns_hkDataObjectUtil_toObject {
 typedef uint64_t (*Callback1R)(uint64_t);
 extern int64_t * hkSingleton_hkBuiltinTypeRegistry_s_instance;
@@ -60,7 +60,7 @@ void hkDataObjectUtil_toObject(uint64_t src,uint32_t destroyOnCopy)
 }
 }   // namespace ns_hkDataObjectUtil_toObject
 
-// @f4 0x1417dbc10
+// @f4 0x1417dbc10  Havok/common/serialize/data/util/hkDataObjectUtil.cpp:562
 namespace ns_hkDataObjectUtil_getBasicType {
 class hkTypeManager
 {
@@ -120,7 +120,7 @@ hkTypeManager::Type* hkDataObjectUtil::getBasicType(hkTypeManager& typeManager, 
 }
 }   // namespace ns_hkDataObjectUtil_getBasicType
 
-// @f4 0x1417dbcd0
+// @f4 0x1417dbcd0  Havok/common/serialize/data/util/hkDataObjectUtil.cpp:681
 namespace ns_hkDataObjectUtil_getTypeFromMemberType {
 namespace hkClassMember
 {
@@ -148,7 +148,7 @@ hkTypeManager::Type* hkDataObjectUtil::getTypeFromMemberType(hkTypeManager& type
 }
 }   // namespace ns_hkDataObjectUtil_getTypeFromMemberType
 
-// @f4 0x1417dbd20
+// @f4 0x1417dbd20  Havok/common/serialize/data/util/hkDataObjectUtil.cpp:609
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkDataObjectUtil_getTypeFromMemberTypeClassName {
 // src: Havok 2014 SDK Common/Serialize/Data/Util/hkDataObjectUtil.h (declaration), Common/Serialize/TypeManager/hkTypeManager.h:109-298; shape and layouts from PDB (PC_PDB_2019 1.10.155)
@@ -272,7 +272,7 @@ hkTypeManager::Type* hkDataObjectUtil::getTypeFromMemberTypeClassName(hkTypeMana
 }   // namespace ns_hkDataObjectUtil_getTypeFromMemberTypeClassName
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1417dbe50
+// @f4 0x1417dbe50  Havok/common/serialize/data/util/hkDataObjectUtil.cpp:693
 namespace ns_hkDataObjectUtil_deepCopyWorld {
 extern char hkContainerHeapAllocator_s_alloc;
 
@@ -293,7 +293,7 @@ void* hkDataObjectUtil_deepCopyWorld(void* object)
 }
 }   // namespace ns_hkDataObjectUtil_deepCopyWorld
 
-// @f4 0x1417dc1c0
+// @f4 0x1417dc1c0  Havok/common/base/container/pointermap/hkMap.h:215
 namespace ns_hkMap_ctor_hkDataObjectUtil {
 extern char hkContainerHeapAllocator_s_alloc;
 
@@ -319,7 +319,7 @@ State* hkMap_ctor_hkDataObjectUtil(State* self, uint32_t nelem)
 }
 }   // namespace ns_hkMap_ctor_hkDataObjectUtil
 
-// @f4 0x1417dc200
+// @f4 0x1417dc200  Havok/common/base/container/pointermap/hkMap.h:215
 namespace ns_hkMap_ctor_hkDataObjectUtil_2 {
 extern char hkContainerHeapAllocator_s_alloc;
 
@@ -345,7 +345,7 @@ State* hkMap_ctor_hkDataObjectUtil_2(State* self, uint32_t nelem)
 }
 }   // namespace ns_hkMap_ctor_hkDataObjectUtil_2
 
-// @f4 0x1417dc240
+// @f4 0x1417dc240  Havok/common/base/container/pointermap/hkMap.h:220
 void hkMapBase_ctor_hkDataObjectUtil(void*);
 
 void* hkMap_ctor_hkDataObjectUtil_3(void* apArg1)
@@ -354,7 +354,7 @@ void* hkMap_ctor_hkDataObjectUtil_3(void* apArg1)
     return apArg1;
 }
 
-// @f4 0x1417dc270
+// @f4 0x1417dc270  Havok/common/base/container/pointermap/hkMap.h:215
 namespace ns_hkMap_ctor_Copier {
 extern char hkContainerHeapAllocator_s_alloc;
 
@@ -380,7 +380,7 @@ State* hkMap_ctor_Copier(State* self, uint32_t nelem)
 }
 }   // namespace ns_hkMap_ctor_Copier
 
-// @f4 0x1417dc2e0
+// @f4 0x1417dc2e0  Havok/common/base/container/pointermap/hkMap.cxx:33
 namespace ns_hkMapBase_ctor_hkDataObjectUtil {
 void hkMapBase_init_hkDataObjectUtil(void*);
 
@@ -391,7 +391,7 @@ void* hkMapBase_ctor_hkDataObjectUtil(void* apArg1)
 }
 }   // namespace ns_hkMapBase_ctor_hkDataObjectUtil
 
-// @f4 0x1417dc490
+// @f4 0x1417dc490  Havok/common/serialize/data/util/hkDataObjectToNative.h:59
 namespace ns_hkDataObjectToNative_CopyInfoOut_ctor {
 // src: PC_PDB_2019 0x1417dc490
 // hkDataObjectToNative::CopyInfoOut::CopyInfoOut() (Havok hkDataObjectUtil.cpp): two empty temp-allocator arrays,
@@ -471,7 +471,7 @@ hkDataObjectToNative::CopyInfoOut::CopyInfoOut()
 }
 }   // namespace ns_hkDataObjectToNative_CopyInfoOut_ctor
 
-// @f4 0x1417dc550
+// @f4 0x1417dc550  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkDataObjectToNative_Alloc_hkContainerTempAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x1417dc550)
 
@@ -502,7 +502,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkDataObjectToNative_Alloc_hkContainerTempAllocator_dtor
 
-// @f4 0x1417dc5b0
+// @f4 0x1417dc5b0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkDataObjectToNative_PointerInfo_hkContainerTempAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x1417dc5b0)
 
@@ -533,7 +533,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkDataObjectToNative_PointerInfo_hkContainerTempAllocator_dtor
 
-// @f4 0x1417dc610
+// @f4 0x1417dc610  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_hkDataObject_Handle {
 // src: PC_PDB_2019 0x1400653a0 (twin 0x1417dc610)
 
@@ -571,7 +571,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_dtor_hkDataObject_Handle
 
-// @f4 0x1417dc670
+// @f4 0x1417dc670  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkDataObject_Handle_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x1417dc670)
 
@@ -609,7 +609,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkDataObject_Handle_hkContainerHeapAllocator_dtor
 
-// @f4 0x1417dc770
+// @f4 0x1417dc770  Havok/common/base/types/hkrefptr.inl:61
 namespace ns_hkRefPtr_hkPackfileData_dtor {
 struct hkReferencedObject {
     virtual ~hkReferencedObject();
@@ -751,7 +751,7 @@ void hkDataObjectToNative_CopyInfoOut_dtor(CopyInfoOut* buffer)
 }
 }   // namespace ns_hkDataObjectToNative_CopyInfoOut_dtor
 
-// @f4 0x1417dca60
+// @f4 0x1417dca60  Havok/common/base/container/pointermap/hkMap.h:208
 namespace ns_hkMap_operator_new_hkDataObject_Handle_hkMapOperations {
 typedef unsigned char hkUint8;
 typedef unsigned short hkUint16;
@@ -775,7 +775,7 @@ void* hkMap_operator_new_hkDataObject_Handle_hkMapOperations()
 }
 }   // namespace ns_hkMap_operator_new_hkDataObject_Handle_hkMapOperations
 
-// @f4 0x1417dcaa0
+// @f4 0x1417dcaa0  Havok/common/base/container/pointermap/hkMap.h:57
 namespace ns_hkMapBase_operator_new_hkDataObject_Handle_hkMapOperations {
 typedef unsigned char hkUint8;
 typedef unsigned short hkUint16;
@@ -799,7 +799,7 @@ void* hkMapBase_operator_new_hkDataObject_Handle_hkMapOperations()
 }
 }   // namespace ns_hkMapBase_operator_new_hkDataObject_Handle_hkMapOperations
 
-// @f4 0x1417dcae0
+// @f4 0x1417dcae0  Havok/common/serialize/resource/hkObjectResource.h:20
 namespace ns_hkObjectResource_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -829,7 +829,7 @@ void hkObjectResource_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkObjectResource_operator_new
 
-// @f4 0x1417dcb10
+// @f4 0x1417dcb10  Havok/common/serialize/packfile/hkPackfileData.h:21
 namespace ns_hkPackfileData_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -859,7 +859,7 @@ void hkPackfileData_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkPackfileData_operator_new
 
-// @f4 0x1417dcb50
+// @f4 0x1417dcb50  Havok/common/base/container/pointermap/hkMap.h:208
 namespace ns_hkMap_operator_delete_hkDataObject_Handle_hkMapOperations {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -889,7 +889,7 @@ void hkMap_operator_delete_hkDataObject_Handle_hkMapOperations(void* p, uint64_t
 }
 }   // namespace ns_hkMap_operator_delete_hkDataObject_Handle_hkMapOperations
 
-// @f4 0x1417dcba0
+// @f4 0x1417dcba0  Havok/common/base/container/pointermap/hkMap.h:57
 namespace ns_hkMapBase_operator_delete_hkDataObject_Handle_hkMapOperations {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -919,7 +919,7 @@ void hkMapBase_operator_delete_hkDataObject_Handle_hkMapOperations(void* p, uint
 }
 }   // namespace ns_hkMapBase_operator_delete_hkDataObject_Handle_hkMapOperations
 
-// @f4 0x1417dcbe0
+// @f4 0x1417dcbe0  Havok/common/base/types/hkrefptr.inl:109
 namespace ns_hkRefPtr_hkPackfileData_operator_assign {
 
 class Obj : public hkReferencedObject {};
@@ -944,7 +944,7 @@ void hkRefPtr<Obj>::operator=(Obj* e) {
 }
 }   // namespace ns_hkRefPtr_hkPackfileData_operator_assign
 
-// @f4 0x1417dcce0
+// @f4 0x1417dcce0  Havok/common/serialize/data/hkDataObject.inl:154
 namespace ns_hkDataObject_operator_index_hkDataObjectUtil {
 struct Object;
 struct hkDataObjectImpl;
@@ -970,7 +970,7 @@ void* hkDataObject_operator_index_hkDataObjectUtil(Object* apArg1, void* apArg2)
 }
 }   // namespace ns_hkDataObject_operator_index_hkDataObjectUtil
 
-// @f4 0x1417dcd70
+// @f4 0x1417dcd70  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkDataObjectToNative_Alloc_clearAndDeallocate {
 // src: PC_PDB_2019 0x14005f6c0 (twin 0x1417dcd70)
 
@@ -1005,7 +1005,7 @@ struct hkArrayBase {
 template struct hkArrayBase<Elem>;
 }   // namespace ns_hkArrayBase_hkDataObjectToNative_Alloc_clearAndDeallocate
 
-// @f4 0x1417dcdd0
+// @f4 0x1417dcdd0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkDataObjectToNative_PointerInfo_clearAndDeallocate {
 // src: PC_PDB_2019 0x14005f6c0 (twin 0x1417dcdd0)
 
@@ -1033,7 +1033,7 @@ struct hkArrayBase {
 template struct hkArrayBase<Elem>;
 }   // namespace ns_hkArrayBase_hkDataObjectToNative_PointerInfo_clearAndDeallocate
 
-// @f4 0x1417dce30
+// @f4 0x1417dce30  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_clearAndDeallocate_hkDataObject_Handle {
 // src: PC_PDB_2019 0x1417dce30
 
@@ -1061,7 +1061,7 @@ void target(hkArrayBase* self, hkMemoryAllocator* alloc) {
 }
 }   // namespace ns_hkArrayBase_clearAndDeallocate_hkDataObject_Handle
 
-// @f4 0x1417dce80
+// @f4 0x1417dce80  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkDataObject_Handle_clearAndDeallocate {
 // src: PC_PDB_2019 0x14005f6c0 (twin 0x1417dce80)
 
@@ -1096,7 +1096,7 @@ struct hkArrayBase {
 template struct hkArrayBase<Elem>;
 }   // namespace ns_hkArrayBase_hkDataObject_Handle_clearAndDeallocate
 
-// @f4 0x1417dcee0
+// @f4 0x1417dcee0  Havok/common/base/container/array/hkarray.inl:361
 namespace ns_hkArrayBase_expandOne_hkDataObject_Handle {
 struct PointerArray;
 
@@ -1129,7 +1129,7 @@ Object* hkArrayBase_expandOne_hkDataObject_Handle(Table* table, void* alloc)
 }
 }   // namespace ns_hkArrayBase_expandOne_hkDataObject_Handle
 
-// @f4 0x1417dcf40
+// @f4 0x1417dcf40  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkPackfileData_Chunk_pushBack {
 // addr: 0x1417dcf40
 // src: reasoned name -- Havok array push-back for a 16-byte element type
@@ -1164,7 +1164,7 @@ void hkArrayBase_hkPackfileData_Chunk_pushBack(hkArray* array, hkMemoryAllocator
 }
 }   // namespace ns_hkArrayBase_hkPackfileData_Chunk_pushBack
 
-// @f4 0x1417dcfa0
+// @f4 0x1417dcfa0  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkDataObject_Handle_pushBack {
 struct PointerArray;
 
@@ -1190,7 +1190,7 @@ void hkArrayBase_hkDataObject_Handle_pushBack(TwoQwordEntryArray* array, void* a
 }
 }   // namespace ns_hkArrayBase_hkDataObject_Handle_pushBack
 
-// @f4 0x1417dd000
+// @f4 0x1417dd000  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkDataObjectToNative_PointerInfo_reserve {
 struct HashTable
 {
@@ -1220,7 +1220,7 @@ HashSlot* hkArrayBase_hkDataObjectToNative_PointerInfo_reserve(HashTable* table,
 }
 }   // namespace ns_hkArrayBase_hkDataObjectToNative_PointerInfo_reserve
 
-// @f4 0x1417dd050
+// @f4 0x1417dd050  Havok/common/serialize/data/util/hkDataObjectUtil.cpp:329
 namespace ns_Copier_abortDeepCopy {
 struct Object;
 struct Object2;
@@ -1255,7 +1255,7 @@ void* Copier_abortDeepCopy(Object* apArg1, Object2* apArg2)
 }
 }   // namespace ns_Copier_abortDeepCopy
 
-// @f4 0x1417dd0a0
+// @f4 0x1417dd0a0  Havok/common/serialize/packfile/hkPackfileData.h:69
 namespace ns_hkPackfileData_addAllocation {
 struct PointerArray {
     uint64_t* data;
@@ -1295,7 +1295,7 @@ void hkPackfileData::addAllocation(uint64_t p)
 }
 }   // namespace ns_hkPackfileData_addAllocation
 
-// @f4 0x1417dd0f0
+// @f4 0x1417dd0f0  Havok/common/serialize/packfile/hkPackfileData.h:75
 namespace ns_hkPackfileData_addChunk {
 class hkMemoryAllocator {
 public:
@@ -1389,7 +1389,7 @@ void hkPackfileData::addChunk(void* p, int n, HK_MEMORY_CLASS c) {
 }
 }   // namespace ns_hkPackfileData_addChunk
 
-// @f4 0x1417dd160
+// @f4 0x1417dd160  Havok/common/serialize/data/hkDataObject.inl:215
 namespace ns_hkDataObject_Value_asArray {
 typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 
@@ -1407,7 +1407,7 @@ int64_t * hkDataObject_Value_asArray(uint64_t *argument1,int64_t *argument2)
 }
 }   // namespace ns_hkDataObject_Value_asArray
 
-// @f4 0x1417dd200
+// @f4 0x1417dd200  Havok/common/base/container/pointermap/hkMap.cxx:56
 void hkMapBase_clear_int(int64_t *self)
 {
   int value1;
@@ -1428,7 +1428,7 @@ void hkMapBase_clear_int(int64_t *self)
   return;
 }
 
-// @f4 0x1417dd230
+// @f4 0x1417dd230  Havok/common/base/container/pointermap/hkMap.cxx:56
 namespace ns_hkMapBase_clear_hkDataObject_Handle_hkMapOperations {
 void hkMapBase_clear_hkDataObject_Handle_hkMapOperations(int64_t *self)
 {
@@ -1451,7 +1451,7 @@ void hkMapBase_clear_hkDataObject_Handle_hkMapOperations(int64_t *self)
 }
 }   // namespace ns_hkMapBase_clear_hkDataObject_Handle_hkMapOperations
 
-// @f4 0x1417dd260
+// @f4 0x1417dd260  Havok/common/base/container/pointermap/hkMap.cxx:56
 void hkMapBase_clear_Copier(int64_t *self)
 {
   int value1;
@@ -1472,7 +1472,7 @@ void hkMapBase_clear_Copier(int64_t *self)
   return;
 }
 
-// @f4 0x1417dd290
+// @f4 0x1417dd290  Havok/common/serialize/util/hkserializemultimap.inl:68
 namespace ns_hkSerializeMultiMap_clear_hkDataObject_Handle {
 struct Object;
 
@@ -1496,7 +1496,7 @@ void hkSerializeMultiMap_clear_hkDataObject_Handle(Object* apArg1)
 }
 }   // namespace ns_hkSerializeMultiMap_clear_hkDataObject_Handle
 
-// @f4 0x1417dd2c0
+// @f4 0x1417dd2c0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_Alloc {
 // src: PC_PDB_2019 0x140060630 (twin 0x1417dd2c0)
 
@@ -1527,7 +1527,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_Alloc
 
-// @f4 0x1417dd320
+// @f4 0x1417dd320  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_PointerInfo {
 // src: PC_PDB_2019 0x140060630 (twin 0x1417dd320)
 
@@ -1558,7 +1558,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_PointerInfo
 
-// @f4 0x1417dd380
+// @f4 0x1417dd380  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkDataObject_Handle {
 // src: PC_PDB_2019 0x1400653a0 (twin 0x1417dd380)
 
@@ -1596,7 +1596,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_hkDataObject_Handle
 
-// @f4 0x1417dd3e0
+// @f4 0x1417dd3e0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hkDataObject_Handle_hkContainerHeapAllocator_clearAndDeallocate {
 // src: PC_PDB_2019 0x140060630 (twin 0x1417dd3e0)
 
@@ -1634,7 +1634,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkDataObject_Handle_hkContainerHeapAllocator_clearAndDeallocate
 
-// @f4 0x1417dd440
+// @f4 0x1417dd440  Havok/common/base/container/pointermap/hkMap.cxx:67
 namespace ns_hkMapBase_clearAndDeallocate_int {
 // src: Havok 2014.1.0 SDK, Common/Base/Container/PointerMap/hkMap.h and hkMap.cxx,
 // Common/Base/Memory/Allocator/hkMemoryAllocator.h, Common/Serialize/Data/hkDataObjectDeclarations.h
@@ -1686,7 +1686,7 @@ template void hkMapBase<hkDataObject_Handle, int, hkMapOperations<hkDataObject_H
     hkMemoryAllocator& alloc);
 }   // namespace ns_hkMapBase_clearAndDeallocate_int
 
-// @f4 0x1417dd4a0
+// @f4 0x1417dd4a0  Havok/common/base/container/pointermap/hkMap.cxx:67
 namespace ns_hkMapBase_clearAndDeallocate_hkDataObject_Handle_hkMapOperations {
 struct hkMemoryAllocator {
     virtual void unk00();
@@ -1718,7 +1718,7 @@ void hkMapBase_clearAndDeallocate_hkDataObject_Handle_hkMapOperations(Buffer* bu
 }
 }   // namespace ns_hkMapBase_clearAndDeallocate_hkDataObject_Handle_hkMapOperations
 
-// @f4 0x1417dd4f0
+// @f4 0x1417dd4f0  Havok/common/base/container/pointermap/hkMap.cxx:67
 namespace ns_hkMapBase_clearAndDeallocate_Copier {
 struct BuilderState
 {
@@ -1752,7 +1752,7 @@ void hkMapBase_clearAndDeallocate_Copier(BuilderState* state, hkMemoryAllocator*
 }
 }   // namespace ns_hkMapBase_clearAndDeallocate_Copier
 
-// @f4 0x1417dd8e0
+// @f4 0x1417dd8e0  Havok/common/base/container/array/hkarray.h:351
 namespace ns_hkArray_expandOne_hkDataObject_Handle {
 struct PointerArray;
 
@@ -1787,7 +1787,7 @@ Object* hkArray_expandOne_hkDataObject_Handle(EntryArray* array)
 }
 }   // namespace ns_hkArray_expandOne_hkDataObject_Handle
 
-// @f4 0x1417dd950
+// @f4 0x1417dd950  Havok/common/base/container/pointermap/hkMap.cxx:149
 namespace ns_hkMapBase_findKey_int {
 typedef uint32_t hkUint32;
 typedef uint64_t hkUlong;
@@ -1857,7 +1857,7 @@ public:
 template Dummy* hkMapBase<hkDataObject_Handle, int, hkMapOperations<hkDataObject_Handle> >::findKey(hkDataObject_Handle key) const;
 }   // namespace ns_hkMapBase_findKey_int
 
-// @f4 0x1417dd9b0
+// @f4 0x1417dd9b0  Havok/common/base/container/pointermap/hkMap.cxx:149
 namespace ns_hkMapBase_findKey_hkDataObject_Handle_hkMapOperations {
 typedef uint32_t hkUint32;
 typedef uint64_t hkUlong;
@@ -1929,7 +1929,7 @@ public:
 template Dummy* hkMapBase<hkDataObject_Handle, hkDataObject_Handle, hkMapOperations<hkDataObject_Handle> >::findKey(hkDataObject_Handle key) const;
 }   // namespace ns_hkMapBase_findKey_hkDataObject_Handle_hkMapOperations
 
-// @f4 0x1417dda10
+// @f4 0x1417dda10  Havok/common/base/container/pointermap/hkMap.cxx:149
 namespace ns_hkMapBase_findKey_Copier {
 struct Slot {
     uint64_t key0;
@@ -1968,7 +1968,7 @@ int64_t hkMapBase_findKey_Copier(HashTable* table, const Key* key)
 }
 }   // namespace ns_hkMapBase_findKey_Copier
 
-// @f4 0x1417dda70
+// @f4 0x1417dda70  Havok/common/base/container/pointermap/hkMap.h:248
 namespace ns_hkMap_findOrInsertKey_hkDataObject_Handle_hkMapOperations {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
@@ -1999,7 +1999,7 @@ Dummy* hkMap_findOrInsertKey_hkDataObject_Handle_hkMapOperations(hkMap<hkDataObj
 }
 }   // namespace ns_hkMap_findOrInsertKey_hkDataObject_Handle_hkMapOperations
 
-// @f4 0x1417ddaa0
+// @f4 0x1417ddaa0  Havok/common/base/container/pointermap/hkMap.cxx:167
 namespace ns_hkMapBase_findOrInsertKey_hkDataObject_Handle_hkMapOperations {
 typedef uint32_t hkUint32;
 typedef uint64_t hkUlong;
@@ -2130,7 +2130,7 @@ public:
 template Dummy* hkMapBase<hkDataObject_Handle, hkDataObject_Handle, hkMapOperations<hkDataObject_Handle> >::findOrInsertKey(hkMemoryAllocator& alloc, hkDataObject_Handle key, hkDataObject_Handle def);
 }   // namespace ns_hkMapBase_findOrInsertKey_hkDataObject_Handle_hkMapOperations
 
-// @f4 0x1417dde40
+// @f4 0x1417dde40  Havok/common/base/container/pointermap/hkMap.cxx:200
 namespace ns_hkMapBase_get_hkDataObject_Handle_hkMapOperations {
 typedef uint32_t hkUint32;
 typedef uint64_t hkUlong;
@@ -2249,7 +2249,7 @@ public:
 template hkResult hkMapBase<hkDataObject_Handle, hkDataObject_Handle, hkMapOperations<hkDataObject_Handle> >::get(hkDataObject_Handle key, hkDataObject_Handle* out) const;
 }   // namespace ns_hkMapBase_get_hkDataObject_Handle_hkMapOperations
 
-// @f4 0x1417ddf20
+// @f4 0x1417ddf20  Havok/common/serialize/util/hkserializemultimap.inl:27
 namespace ns_hkSerializeMultiMap_getFirstIndex_hkDataObject_Handle {
 // src: PC_PDB_2019 0x1417ddf20
 
@@ -2274,7 +2274,7 @@ extern "C" int hkSerializeMultiMap_getFirstIndex_hkDataObject_Handle(const hkSer
 }
 }   // namespace ns_hkSerializeMultiMap_getFirstIndex_hkDataObject_Handle
 
-// @f4 0x1417ddf50
+// @f4 0x1417ddf50  Havok/common/serialize/util/hkserializemultimap.inl:10
 namespace ns_hkSerializeMultiMap_getFreeIndex_hkDataObject_Handle {
 class hkMemoryAllocator;
 
@@ -2348,7 +2348,7 @@ int hkSerializeMultiMap<hkDataObject_Handle, Copier::PointerPatch, hkMap<hkDataO
 }
 }   // namespace ns_hkSerializeMultiMap_getFreeIndex_hkDataObject_Handle
 
-// @f4 0x1417de200
+// @f4 0x1417de200  Havok/common/base/container/pointermap/hkMap.cxx:212
 namespace ns_hkMapBase_getWithDefault_int {
 typedef uint32_t hkUint32;
 typedef uint64_t hkUlong;
@@ -2412,7 +2412,7 @@ template int hkMapBase<hkDataObject_Handle, int, hkMapOperations<hkDataObject_Ha
     hkDataObject_Handle key, int def) const;
 }   // namespace ns_hkMapBase_getWithDefault_int
 
-// @f4 0x1417de290
+// @f4 0x1417de290  Havok/common/base/container/pointermap/hkMap.cxx:212
 namespace ns_hkMapBase_getWithDefault_hkDataObject_Handle_hkMapOperations {
 typedef uint32_t hkUint32;
 typedef uint64_t hkUlong;
@@ -2476,7 +2476,7 @@ template hkDataObject_Handle hkMapBase<hkDataObject_Handle, hkDataObject_Handle,
     hkDataObject_Handle key, hkDataObject_Handle def) const;
 }   // namespace ns_hkMapBase_getWithDefault_hkDataObject_Handle_hkMapOperations
 
-// @f4 0x1417de350
+// @f4 0x1417de350  Havok/common/base/container/pointermap/hkMap.h:125
 struct QueryContext
 {
     uint64_t unk00;
@@ -2494,7 +2494,7 @@ bool* hkMapBase_hasKey_hkDataObject_Handle(QueryContext* context, bool* output, 
     return output;
 }
 
-// @f4 0x1417de3f0
+// @f4 0x1417de3f0  Havok/common/base/container/pointermap/hkMap.cxx:39
 namespace ns_hkMapBase_init_hkDataObjectUtil {
 struct Slot {
     uint64_t unk00;
@@ -2526,7 +2526,7 @@ void hkMapBase_init_hkDataObjectUtil(Table* table, Slot* ptr, uint32_t sizeInByt
 }
 }   // namespace ns_hkMapBase_init_hkDataObjectUtil
 
-// @f4 0x1417de440
+// @f4 0x1417de440  Havok/common/base/container/pointermap/hkMap.h:237
 namespace ns_hkMap_insert_int_hkMapOperations {
 // src: PC_PDB_2019 0x1417de440
 
@@ -2540,7 +2540,7 @@ extern "C" unsigned int hkMap_insert_hkMapOperations(const void* self, hkDataObj
 }
 }   // namespace ns_hkMap_insert_int_hkMapOperations
 
-// @f4 0x1417de470
+// @f4 0x1417de470  Havok/common/base/container/pointermap/hkMap.h:237
 namespace ns_hkMap_insert_hkDataObject_Handle_hkMapOperations {
 typedef uint32_t hkUint32;
 typedef hkUint32 hkBool32;
@@ -2610,7 +2610,7 @@ public:
 template hkBool32 hkMap<hkDataObject_Handle, hkDataObject_Handle>::insert(hkDataObject_Handle key, hkDataObject_Handle val);
 }   // namespace ns_hkMap_insert_hkDataObject_Handle_hkMapOperations
 
-// @f4 0x1417de4a0
+// @f4 0x1417de4a0  Havok/common/base/container/pointermap/hkMap.h:237
 namespace ns_hkMap_insert_Copier {
 class hkMemoryAllocator {
 public:
@@ -2654,7 +2654,7 @@ unsigned int hkMap<hkDataObject_Handle, Copier::LiveObjectInfo, hkMapOperations<
 }
 }   // namespace ns_hkMap_insert_Copier
 
-// @f4 0x1417de4e0
+// @f4 0x1417de4e0  Havok/common/base/container/pointermap/hkMap.cxx:87
 namespace ns_hkMapBase_insert_int {
 
 
@@ -2706,7 +2706,7 @@ unsigned int hkMapBase<hkDataObject_Handle, int, hkMapOperations<hkDataObject_Ha
 }
 }   // namespace ns_hkMapBase_insert_int
 
-// @f4 0x1417de5c0
+// @f4 0x1417de5c0  Havok/common/base/container/pointermap/hkMap.cxx:87
 namespace ns_hkMapBase_insert_hkDataObject_Handle_hkMapOperations {
 
 
@@ -2758,7 +2758,7 @@ unsigned int hkMapBase<hkDataObject_Handle, hkDataObject_Handle, hkMapOperations
 }
 }   // namespace ns_hkMapBase_insert_hkDataObject_Handle_hkMapOperations
 
-// @f4 0x1417de6a0
+// @f4 0x1417de6a0  Havok/common/base/container/pointermap/hkMap.cxx:87
 namespace ns_hkMapBase_insert_Copier {
 typedef uint32_t hkUint32;
 typedef uint64_t hkUlong;
@@ -2901,7 +2901,7 @@ public:
 template hkUint32 hkMapBase<hkDataObject_Handle, Copier::LiveObjectInfo, hkMapOperations<hkDataObject_Handle> >::insert(hkMemoryAllocator& alloc, hkDataObject_Handle key, Copier::LiveObjectInfo val);
 }   // namespace ns_hkMapBase_insert_Copier
 
-// @f4 0x1417de7b0
+// @f4 0x1417de7b0  Havok/common/serialize/util/hkserializemultimap.inl:33
 namespace ns_hkSerializeMultiMap_insert_hkDataObject_Handle {
 typedef uint32_t hkUint32;
 typedef hkUint32 hkBool32;
@@ -3004,7 +3004,7 @@ public:
 template hkBool32 hkSerializeMultiMap<hkDataObject_Handle, Copier::PointerPatch, hkMap<hkDataObject_Handle, int, hkMapOperations<hkDataObject_Handle>, hkContainerHeapAllocator> >::insert(hkDataObject_Handle k, const Copier::PointerPatch& v);
 }   // namespace ns_hkSerializeMultiMap_insert_hkDataObject_Handle
 
-// @f4 0x1417de870
+// @f4 0x1417de870  Havok/common/base/container/pointermap/hkMap.cxx:371
 namespace ns_hkMapBase_isOk_hkDataObject_Handle_hkMapOperations {
 typedef uint32_t hkUint32;
 typedef uint64_t hkUlong;
@@ -3131,7 +3131,7 @@ public:
 template hkBool hkMapBase<hkDataObject_Handle, hkDataObject_Handle, hkMapOperations<hkDataObject_Handle> >::isOk() const;
 }   // namespace ns_hkMapBase_isOk_hkDataObject_Handle_hkMapOperations
 
-// @f4 0x1417de900
+// @f4 0x1417de900  Havok/common/serialize/data/util/hkDataObjectUtil.cpp:115
 extern uint8_t hkReferencedObjectClass_2[];
 extern uint64_t hkClass_isSuperClass(uint64_t, uint64_t, uint64_t);
 extern uint64_t hkClass_hasVtable(uint64_t, uint64_t);
@@ -3152,7 +3152,7 @@ uint64_t Copier_isReferencedObject(uint64_t self,uint64_t klass)
   return 0;
 }
 
-// @f4 0x1417dead0
+// @f4 0x1417dead0  Havok/common/serialize/data/util/hkDataObjectUtil.cpp:284
 namespace ns_Copier_postFinishObjects {
 typedef void (*Callback1V)(uint64_t);
 extern uint64_t hkClass_getAttribute(uint64_t, uint64_t);
@@ -3177,7 +3177,7 @@ void Copier_postFinishObjects(int64_t self)
 }
 }   // namespace ns_Copier_postFinishObjects
 
-// @f4 0x1417deb40
+// @f4 0x1417deb40  Havok/common/serialize/data/util/hkDataObjectUtil.cpp:300
 namespace ns_Copier_processPointersAndAllocations {
 // src: Havok 2013.2.0 SDK, Common/Serialize/Data/Util/hkDataObjectUtil.cpp
 
@@ -3380,7 +3380,7 @@ hkResult Copier::processPointersAndAllocations(const hkDataObjectToNative::CopyI
 }
 }   // namespace ns_Copier_processPointersAndAllocations
 
-// @f4 0x1417deca0
+// @f4 0x1417deca0  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_void_hkContainerHeapAllocator_pushBack_hkDataObjectUtil {
 // pushBack: appends an 8-byte element to an array, growing the buffer through the container allocator first
 // when it is full. Written after the Havok 2014.1.0 SDK headers (hkArray, hkArrayUtil, hkMemoryAllocator); private
@@ -3444,7 +3444,7 @@ void hkArray<T>::pushBack(const T& e)
 template void hkArray<uint64_t>::pushBack(const uint64_t& t);
 }   // namespace ns_hkArray_void_hkContainerHeapAllocator_pushBack_hkDataObjectUtil
 
-// @f4 0x1417ded00
+// @f4 0x1417ded00  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_hkPackfileData_Chunk_hkContainerHeapAllocator_pushBack {
 struct Chunk
 {
@@ -3477,7 +3477,7 @@ void hkArray_hkPackfileData_Chunk_hkContainerHeapAllocator_pushBack(Array* array
 }
 }   // namespace ns_hkArray_hkPackfileData_Chunk_hkContainerHeapAllocator_pushBack
 
-// @f4 0x1417ded60
+// @f4 0x1417ded60  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_hkDataObject_Handle_hkContainerHeapAllocator_pushBack {
 
 struct Array
@@ -3505,7 +3505,7 @@ void hkArray_hkDataObject_Handle_hkContainerHeapAllocator_pushBack(Array* array,
 }
 }   // namespace ns_hkArray_hkDataObject_Handle_hkContainerHeapAllocator_pushBack
 
-// @f4 0x1417dedc0
+// @f4 0x1417dedc0  Havok/common/base/container/pointermap/hkMap.cxx:236
 namespace ns_hkMapBase_remove_hkDataObject_Handle_int_Dummy {
 typedef uint32_t hkUint32;
 typedef uint64_t hkUlong;
@@ -3603,7 +3603,7 @@ public:
 template void hkMapBase<hkDataObject_Handle, int, hkMapOperations<hkDataObject_Handle> >::remove(Dummy* it);
 }   // namespace ns_hkMapBase_remove_hkDataObject_Handle_int_Dummy
 
-// @f4 0x1417deee0
+// @f4 0x1417deee0  Havok/common/base/container/pointermap/hkMap.cxx:304
 namespace ns_hkMapBase_remove_hkDataObject_Handle_hkMapOperations {
 // src: Havok 2014.1.0 SDK, Common/Base/Container/PointerMap/hkMap.h and hkMap.cxx,
 // Common/Base/Types/hkBaseTypes.h, Common/Base/Types/hkBaseDefs.h, Common/Serialize/Data/hkDataObjectDeclarations.h
@@ -3664,7 +3664,7 @@ template hkResult hkMapBase<hkDataObject_Handle, hkDataObject_Handle, hkMapOpera
     hkDataObject_Handle key);
 }   // namespace ns_hkMapBase_remove_hkDataObject_Handle_hkMapOperations
 
-// @f4 0x1417def40
+// @f4 0x1417def40  Havok/common/base/container/pointermap/hkMap.cxx:236
 namespace ns_hkMapBase_remove_hkDataObject_Handle_Dummy {
 typedef uint32_t hkUint32;
 typedef uint64_t hkUlong;
@@ -3762,7 +3762,7 @@ public:
 template void hkMapBase<hkDataObject_Handle, hkDataObject_Handle, hkMapOperations<hkDataObject_Handle> >::remove(Dummy* it);
 }   // namespace ns_hkMapBase_remove_hkDataObject_Handle_Dummy
 
-// @f4 0x1417df060
+// @f4 0x1417df060  Havok/common/serialize/util/hkserializemultimap.inl:147
 namespace ns_hkSerializeMultiMap_removeKey_hkDataObject_Handle {
 typedef uint32_t hkUint32;
 typedef hkUint32 hkBool32;
@@ -3850,7 +3850,7 @@ public:
 template void hkSerializeMultiMap<hkDataObject_Handle, Copier::PointerPatch, hkMap<hkDataObject_Handle, int, hkMapOperations<hkDataObject_Handle>, hkContainerHeapAllocator> >::removeKey(hkDataObject_Handle key);
 }   // namespace ns_hkSerializeMultiMap_removeKey_hkDataObject_Handle
 
-// @f4 0x1417df100
+// @f4 0x1417df100  Havok/common/base/container/array/hkarray.h:346
 namespace ns_hkArray_reserve_hkDataObjectToNative {
 class hkMemoryAllocator {};
 struct hkResult {
@@ -3886,7 +3886,7 @@ hkResult hkArray<Elem, LocalAlloc>::reserve(int size) {
 }
 }   // namespace ns_hkArray_reserve_hkDataObjectToNative
 
-// @f4 0x1417df190
+// @f4 0x1417df190  Havok/common/base/container/pointermap/hkMap.cxx:316
 namespace ns_hkMapBase_reserve_hkDataObject_Handle_hkMapOperations_hkDataObjectUtil {
 // src: PC_PDB_2019 0x1417df190
 // Reserves map space by doubling a starting capacity of eight until it covers twice
@@ -3920,7 +3920,7 @@ void hkMapBase_reserve_hkDataObject_Handle_hkMapOperations_hkDataObjectUtil(Map*
 }
 }   // namespace ns_hkMapBase_reserve_hkDataObject_Handle_hkMapOperations_hkDataObjectUtil
 
-// @f4 0x1417df1c0
+// @f4 0x1417df1c0  Havok/common/base/container/pointermap/hkMap.cxx:316
 namespace ns_hkMapBase_reserve_hkDataObject_Handle_hkMapOperations_hkDataObjectUtil_2 {
 // hkMapBase: open-addressing hash map; reserve grows the table so that it can hold the
 // requested number of elements without rehashing.
@@ -3990,7 +3990,7 @@ template void hkMapBase<hkDataObject_Handle, hkDataObject_Handle,
                         hkMapOperations<hkDataObject_Handle> >::reserve(hkMemoryAllocator&, int);
 }   // namespace ns_hkMapBase_reserve_hkDataObject_Handle_hkMapOperations_hkDataObjectUtil_2
 
-// @f4 0x1417df1f0
+// @f4 0x1417df1f0  Havok/common/base/container/pointermap/hkMap.cxx:316
 namespace ns_hkMapBase_reserve_Copier {
 class hkMemoryAllocator;
 struct hkResult { hkResult() {} int m_enum; };
@@ -4017,7 +4017,7 @@ void LiveMap::reserve(hkMemoryAllocator& alloc, int numElements) {
 }
 }   // namespace ns_hkMapBase_reserve_Copier
 
-// @f4 0x1417df220
+// @f4 0x1417df220  Havok/common/base/container/pointermap/hkMap.cxx:328
 namespace ns_hkMapBase_resizeTable_hkDataObject_Handle_hkMapOperations_hkDataObjectUtil {
 typedef uint32_t hkUint32;
 typedef uint64_t hkUlong;
@@ -4126,7 +4126,7 @@ public:
 template hkResult hkMapBase<hkDataObject_Handle, int, hkMapOperations<hkDataObject_Handle> >::resizeTable(hkMemoryAllocator& alloc, int newcap);
 }   // namespace ns_hkMapBase_resizeTable_hkDataObject_Handle_hkMapOperations_hkDataObjectUtil
 
-// @f4 0x1417df340
+// @f4 0x1417df340  Havok/common/base/container/pointermap/hkMap.cxx:328
 namespace ns_hkMapBase_resizeTable_hkDataObject_Handle_hkMapOperations_hkDataObjectUtil_2 {
 typedef uint32_t hkUint32;
 typedef uint64_t hkUlong;
@@ -4235,7 +4235,7 @@ public:
 template hkResult hkMapBase<hkDataObject_Handle, hkDataObject_Handle, hkMapOperations<hkDataObject_Handle> >::resizeTable(hkMemoryAllocator& alloc, int newcap);
 }   // namespace ns_hkMapBase_resizeTable_hkDataObject_Handle_hkMapOperations_hkDataObjectUtil_2
 
-// @f4 0x1417df460
+// @f4 0x1417df460  Havok/common/base/container/pointermap/hkMap.cxx:328
 namespace ns_hkMapBase_resizeTable_Copier {
 typedef uint32_t hkUint32;
 typedef uint64_t hkUlong;
@@ -4356,7 +4356,7 @@ public:
 template hkResult hkMapBase<hkDataObject_Handle, Copier::LiveObjectInfo, hkMapOperations<hkDataObject_Handle> >::resizeTable(hkMemoryAllocator& alloc, int newcap);
 }   // namespace ns_hkMapBase_resizeTable_Copier
 
-// @f4 0x1417df5a0
+// @f4 0x1417df5a0  Havok/common/serialize/data/util/hkDataObjectUtil.cpp:153
 namespace ns_Copier_resolvePointer {
 struct hkDataObject_Handle {
     void *p0, *p1;
@@ -4408,7 +4408,7 @@ hkResult Copier::resolvePointer(const PointerPatch& patch, const hkDataObject_Ha
 }
 }   // namespace ns_Copier_resolvePointer
 
-// @f4 0x1417df7d0
+// @f4 0x1417df7d0  Havok/common/base/types/hkrefptr.inl:139
 namespace ns_hkRefPtr_hkPackfileData_setAndDontIncrementRefCount {
 
 struct Obj : public hkReferencedObject {};
@@ -4430,7 +4430,7 @@ void hkRefPtr<Obj>::setAndDontIncrementRefCount(Obj* e) {
 }
 }   // namespace ns_hkRefPtr_hkPackfileData_setAndDontIncrementRefCount
 
-// @f4 0x1417df910
+// @f4 0x1417df910  Havok/common/serialize/data/util/hkDataObjectUtil.cpp:418
 namespace ns_Copier_toObject {
 class hkTypeInfoRegistry;
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -4556,7 +4556,7 @@ ObjectResource* Copier_toObject(Copier* copier, const void* obj, const hkTypeInf
 }
 }   // namespace ns_Copier_toObject
 
-// @f4 0x1417dfcc0
+// @f4 0x1417dfcc0  Havok/common/base/container/pointermap/hkMap.h:243
 namespace ns_hkMap_tryInsert_hkDataObject_Handle_hkMapOperations {
 typedef uint32_t hkUint32;
 typedef hkUint32 hkBool32;
@@ -4626,7 +4626,7 @@ public:
 template hkBool32 hkMap<hkDataObject_Handle, hkDataObject_Handle>::tryInsert(hkDataObject_Handle key, hkDataObject_Handle val, hkResult& res);
 }   // namespace ns_hkMap_tryInsert_hkDataObject_Handle_hkMapOperations
 
-// @f4 0x1417dfd00
+// @f4 0x1417dfd00  Havok/common/base/container/pointermap/hkMap.cxx:124
 namespace ns_hkMapBase_tryInsert_hkDataObject_Handle_hkMapOperations {
 typedef unsigned int hkBool32;
 

@@ -24,7 +24,7 @@
 #include "types/EquippedItemData.h"
 #include "types/BGSInventoryItem.h"
 
-// @f4 0x140e1c0b0
+// @f4 0x140e1c0b0  game/ai/ActorEquipManager.cpp:315
 namespace ns_ActorEquipManager_UnequipObject {
 class Actor;
 class TESBoundObject;
@@ -131,7 +131,7 @@ bool ActorEquipManager::UnequipObject(Actor* apActor, const BGSObjectInstance& a
 }
 }   // namespace ns_ActorEquipManager_UnequipObject
 
-// @f4 0x140e1c270
+// @f4 0x140e1c270  game/ai/ActorEquipManager.cpp:347
 namespace ns_ActorEquipManager_UnequipSpell_BGSEquipSlot {
 
 class SpellItem : public TESForm
@@ -189,7 +189,7 @@ void ActorEquipManager::UnequipSpell(Actor* apActor, SpellItem* apSpell, const B
 }
 }   // namespace ns_ActorEquipManager_UnequipSpell_BGSEquipSlot
 
-// @f4 0x140e1c390
+// @f4 0x140e1c390  game/ai/ActorEquipManager.cpp:376
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_ActorEquipManager_UnequipSlot {
@@ -318,7 +318,7 @@ bool ActorEquipManager::UnequipSlot(Actor* apActor, const BGSEquipSlot* apSlot, 
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140e1c690
+// @f4 0x140e1c690  game/ai/ActorEquipManager.cpp:451
 namespace ns_ActorEquipManager_UnequipFormType {
 namespace BSContainer
 {
@@ -432,7 +432,7 @@ void ActorEquipManager::UnequipFormType(Actor& arActor, ENUM_FORM_ID aeFormType,
 }
 }   // namespace ns_ActorEquipManager_UnequipFormType
 
-// @f4 0x140e1c750
+// @f4 0x140e1c750  game/ai/ActorEquipManager.cpp:467
 namespace ns_ActorEquipManager_ToggleEquipItem {
 class Actor;
 struct BGSInventoryInterface;
@@ -576,7 +576,7 @@ bool ActorEquipManager::ToggleEquipItem(Actor* apActor, const InventoryInterface
 }
 }   // namespace ns_ActorEquipManager_ToggleEquipItem
 
-// @f4 0x140e1d780
+// @f4 0x140e1d780  game/ai/ActorEquipManager.cpp:1067
 namespace ns_ActorEquipManager_DoUnequip {
 struct TESBoundObject
 {
@@ -662,7 +662,7 @@ void ActorEquipManager::DoUnequip(Actor* apEquipper, BGSObjectInstance aObject, 
 }
 }   // namespace ns_ActorEquipManager_DoUnequip
 
-// @f4 0x140e1fd50
+// @f4 0x140e1fd50  game/ai/AIProcess.h:1423
 namespace ns_AIProcess_ForEachEquippedItem_lambda_3891cba9 {
 // AIProcess_ForEachEquippedItem_lambda_3891cba9: under the owner's spin lock, hands the owner's container and the visitor to BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_3891cba9 and
 // returns its result; 1 when there is no container. The owner, the container and the visitor are
@@ -728,7 +728,7 @@ uint32_t AIProcess_ForEachEquippedItem_lambda_3891cba9(Owner* owner, Visitor& ar
 }
 }   // namespace ns_AIProcess_ForEachEquippedItem_lambda_3891cba9
 
-// @f4 0x140e1fe90
+// @f4 0x140e1fe90  shared/tesforms/world/TESObjectREFR.h:1031
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_cc268e97 {
 struct Manager;
 struct Inner {
@@ -786,7 +786,7 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
 }
 }   // namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_cc268e97
 
-// @f4 0x140e20060
+// @f4 0x140e20060  game/ai/ActorEquipManager.cpp:848
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_ActorEquipManager_Unequip_SpellItem_MagicEquipParams {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -1302,7 +1302,7 @@ void ActorEquipManager::Unequip<SpellItem*, MagicEquipParams>(Actor* apEquipper,
 }   // namespace ns_ActorEquipManager_Unequip_SpellItem_MagicEquipParams
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140e203a0
+// @f4 0x140e203a0  game/ai/ActorEquipManager.cpp:848
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_ActorEquipManager_Unequip {
@@ -1580,7 +1580,7 @@ void ActorEquipManager::Unequip<BGSObjectInstanceT<TESBoundObject>, ObjectEquipP
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140e20840
+// @f4 0x140e20840  game/ai/ActorEquipManager.cpp:427
 namespace ns_UnequipFormTypeFunctor_operator_call {
 namespace BSContainer
 {

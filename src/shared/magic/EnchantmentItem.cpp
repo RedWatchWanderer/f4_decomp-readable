@@ -15,7 +15,7 @@
 #include "types/BGSMaterialSwap.h"
 #include "types/EffectSetting.h"
 
-// @f4 0x140073520
+// @f4 0x140073520  shared/magic/EnchantmentItem.cpp:51
 namespace ns_EnchantmentItem_dtor {
 struct EnchantmentItem
 {
@@ -44,7 +44,7 @@ void EnchantmentItem_dtor(EnchantmentItem* apThis)
 }
 }   // namespace ns_EnchantmentItem_dtor
 
-// @f4 0x140073570
+// @f4 0x140073570  shared/magic/EnchantmentItem.cpp:57
 void MagicItem_InitializeData(void*);
 
 struct S3570 {
@@ -74,7 +74,7 @@ void EnchantmentItem_InitializeData(S3570* self)
     MagicItem_InitializeData(self);
 }
 
-// @f4 0x1400735d0
+// @f4 0x1400735d0  shared/magic/EnchantmentItem.cpp:89
 namespace ns_EnchantmentItem_ClearData {
 class EnchantmentItem;
 extern "C" void MagicItem_RemoveAllEffects(void* self);
@@ -82,7 +82,7 @@ extern "C" void MagicItem_RemoveAllEffects(void* self);
 void EnchantmentItem_ClearData(EnchantmentItem* self) { MagicItem_RemoveAllEffects(self); }
 }   // namespace ns_EnchantmentItem_ClearData
 
-// @f4 0x1400735e0
+// @f4 0x1400735e0  shared/magic/EnchantmentItem.cpp:68
 namespace ns_EnchantmentItem_InitItemImpl {
 class TESForm{public:virtual ~TESForm();unsigned f8,fc,flags,f14;bool IsDeleted()const{return (flags>>3)&1;}void* GetFile(int);};
 class EnchantmentItem:public TESForm{};void TESForm_AddCompileIndex(unsigned&,void*);TESForm* TESForm_GetFormByNumericID(unsigned);
@@ -90,7 +90,7 @@ class Object:public TESForm{public:char unknown18[0xd8];EnchantmentItem* enchant
 void Object::EnchantmentItem_InitItemImpl(){if(IsDeleted())return;MagicItem_InitItemImpl();EnchantmentItem* e=enchantment;unsigned uiID=(unsigned)(size_t)e;if(uiID){TESForm_AddCompileIndex(uiID,GetFile(-1));e=dynamic_cast<EnchantmentItem*>(TESForm_GetFormByNumericID(uiID));}enchantment=e;BGSListForm* l=list;uiID=(unsigned)(size_t)l;if(uiID){TESForm_AddCompileIndex(uiID,GetFile(-1));l=dynamic_cast<BGSListForm*>(TESForm_GetFormByNumericID(uiID));}list=l;}
 }   // namespace ns_EnchantmentItem_InitItemImpl
 
-// @f4 0x1400736c0
+// @f4 0x1400736c0  shared/magic/EnchantmentItem.cpp:130
 namespace ns_EnchantmentItem_IsValidEnchantForObject {
 class TESForm
 {
@@ -162,7 +162,7 @@ bool EnchantmentItem_IsValidEnchantForObject(const MagicItem* item, TESForm* apO
 }
 }   // namespace ns_EnchantmentItem_IsValidEnchantForObject
 
-// @f4 0x140073780
+// @f4 0x140073780  shared/magic/EnchantmentItem.cpp:174
 namespace ns_EnchantmentItem_CanAddEffect {
 // EffectArchetypes::ArchetypeID // src: PDB 1.10.155
 typedef int ArchetypeID;
@@ -237,7 +237,7 @@ bool __fastcall EnchantmentItem_CanAddEffect(EnchantmentItem* a_this, EffectSett
 }
 }   // namespace ns_EnchantmentItem_CanAddEffect
 
-// @f4 0x1400737f0
+// @f4 0x1400737f0  shared/magic/EnchantmentItem.cpp:199
 namespace ns_EnchantmentItem_EnchantmentItemFilterValidationFunction {
 // The flag word at +0x70: the 0x40000 bit is bit 18.
 struct EffectSettingData
@@ -321,7 +321,7 @@ bool EnchantmentItem_EnchantmentItemFilterValidationFunction(EffectSetting* apCh
 }
 }   // namespace ns_EnchantmentItem_EnchantmentItemFilterValidationFunction
 
-// @f4 0x140073860
+// @f4 0x140073860  shared/magic/EnchantmentItem.cpp:218
 // An object whose dword at 0xD8 is handed to the follow-up call.
 struct UnkHeldValueOwner
 {
@@ -365,7 +365,7 @@ void EnchantmentItem_SetCastingType(UnkHeldValueOwner* owner, uint32_t value)
     MagicItem_SetCastingType(owner, value);
 }
 
-// @f4 0x140073880
+// @f4 0x140073880  shared/magic/EnchantmentItem.cpp:226
 namespace ns_EnchantmentItem_SetDelivery {
 class EnchantmentItem {
 public:
@@ -491,7 +491,7 @@ void EnchantmentItem::SetDelivery(int32_t aeDelivery)
 }
 }   // namespace ns_EnchantmentItem_SetDelivery
 
-// @f4 0x1400738c0
+// @f4 0x1400738c0  shared/magic/EnchantmentItem.cpp:317
 extern "C" {
     void* BSTSingletonImplicit_ActorValue_QInstance();
 }
@@ -502,7 +502,7 @@ void* EnchantmentItem_GetAssociatedSkill()
     return *(void**)((char*)p + 0xb8);
 }
 
-// @f4 0x1400738e0
+// @f4 0x1400738e0  shared/magic/EnchantmentItem.cpp:237
 namespace ns_EnchantmentItem_GetChargeTime {
 // MagicItem::Data // src: PDB 1.10.155
 struct MagicItemData
@@ -637,7 +637,7 @@ float __fastcall EnchantmentItem_GetChargeTime(EnchantmentItem* a_this)
 }
 }   // namespace ns_EnchantmentItem_GetChargeTime
 
-// @f4 0x140073a60
+// @f4 0x140073a60  shared/magic/EnchantmentItem.cpp:118
 struct Flags_73a60 { char pad[4]; uint8_t flag : 1; uint8_t rest : 7; };
 struct S_73a60 { void* vt; char pad[0xd4]; uint32_t f_dc; };
 extern "C" void MagicItem_GetCost(void*, uint32_t);
@@ -652,7 +652,7 @@ int32_t EnchantmentItem_GetCharge(S_73a60* self)
     return (int)MagicFormulas_GetEnchantmentCharge();
 }
 
-// @f4 0x140073ab0
+// @f4 0x140073ab0  shared/magic/EnchantmentItem.cpp:265
 namespace ns_EnchantmentItem_ModEnchantments {
 class TESBoundObject;
 
@@ -846,7 +846,7 @@ restoreMemoryContext:
 }
 }   // namespace ns_EnchantmentItem_ModEnchantments
 
-// @f4 0x140073ca0
+// @f4 0x140073ca0  shared/magic/EnchantmentItem.cpp:310
 namespace ns_EnchantmentItem_InitFromChunk {
 void TESFile_GetChunkDataStructStream_EnchantmentItem_Data(void*, void*);
 
@@ -858,7 +858,7 @@ void FUN_140073CA0(SCA0* self, void* apFile)
 }
 }   // namespace ns_EnchantmentItem_InitFromChunk
 
-// @f4 0x140073cc0
+// @f4 0x140073cc0  shared/magic/EnchantmentItem.cpp:97
 // Private stand-in (Q5 debt): a tagged record with a scattered field block.
 struct TaggedRecord {
     char pad0000[0x1A];
@@ -895,7 +895,7 @@ void EnchantmentItem_CopyMagicItemData(TaggedRecord* dst, const TaggedRecord* sr
     }
 }
 
-// @f4 0x140073d50
+// @f4 0x140073d50  shared/magic/EnchantmentItem.cpp:324
 namespace ns_EnchantmentItem_Data_LoadFrom {
 struct Data {
     int cost;
@@ -945,7 +945,7 @@ void EnchantmentItem_Data_LoadFrom(Data* data, ScrapStreamer* arStreamer)
 }
 }   // namespace ns_EnchantmentItem_Data_LoadFrom
 
-// @f4 0x140073fb0
+// @f4 0x140073fb0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_EnchantmentItem_lambda_363ac66c_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -961,7 +961,7 @@ bool EnchantmentItem_lambda_363ac66c_operator_call(const uint32_t& key, void* co
 }
 }   // namespace ns_EnchantmentItem_lambda_363ac66c_operator_call
 
-// @f4 0x140074030
+// @f4 0x140074030  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_EnchantmentItem_lambda_4fc2fb53_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -977,7 +977,7 @@ bool EnchantmentItem_lambda_4fc2fb53_operator_call(const uint32_t& key, void* co
 }
 }   // namespace ns_EnchantmentItem_lambda_4fc2fb53_operator_call
 
-// @f4 0x1400740c0
+// @f4 0x1400740c0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_EnchantmentItem_lambda_dee671a6_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -989,7 +989,7 @@ bool EnchantmentItem_lambda_dee671a6_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_EnchantmentItem_lambda_dee671a6_operator_call
 
-// @f4 0x1400740e0
+// @f4 0x1400740e0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_EnchantmentItem_lambda_dee671a6_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -1002,7 +1002,7 @@ bool EnchantmentItem_lambda_dee671a6_helper_func_cdecl(void** aHandle)
 }
 }   // namespace ns_EnchantmentItem_lambda_dee671a6_helper_func_cdecl
 
-// @f4 0x140074110
+// @f4 0x140074110  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_EnchantmentItem_lambda_50ad5b6c_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -1022,7 +1022,7 @@ bool EnchantmentItem_lambda_50ad5b6c_operator_call(void* context, ManagedObject*
 }
 }   // namespace ns_EnchantmentItem_lambda_50ad5b6c_operator_call
 
-// @f4 0x140074160
+// @f4 0x140074160  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -1040,7 +1040,7 @@ bool EnchantmentItem_lambda_50ad5b6c_helper_func_cdecl(ManagedObject* const& obj
     return true;
 }
 
-// @f4 0x1400742e0
+// @f4 0x1400742e0  shared/fileio/TESFile.h:638
 namespace ns_TESFile_GetChunkDataStructStream_EnchantmentItem_Data {
 struct Key
 {
@@ -1081,7 +1081,7 @@ bool TESFile::TESFile_GetChunkDataStructStream_EnchantmentItem_Data(void* aStruc
 }
 }   // namespace ns_TESFile_GetChunkDataStructStream_EnchantmentItem_Data
 
-// @f4 0x1400743c0
+// @f4 0x1400743c0  shared/formcomponents/TESForm.h:1165
 #pragma push_macro("F4_FORM_REFERENCE_BASE_DEFINED")
 #pragma push_macro("F4_FORM_REFERENCE_BGSListForm_DEFINED")
 namespace ns_TESForm_InitItemTT_BGSListForm_TESForm_DefaultFormIDResolver_BGSListForm {
@@ -1119,7 +1119,7 @@ bool TESForm_InitItemTT_BGSListForm_TESForm_DefaultFormIDResolver_BGSListForm(Fo
 #pragma pop_macro("F4_FORM_REFERENCE_BASE_DEFINED")
 #pragma pop_macro("F4_FORM_REFERENCE_BGSListForm_DEFINED")
 
-// @f4 0x140074440
+// @f4 0x140074440  shared/formcomponents/TESForm.h:1165
 #pragma push_macro("F4_FORM_REFERENCE_BASE_DEFINED")
 #pragma push_macro("F4_FORM_REFERENCE_EnchantmentItem_DEFINED")
 namespace ns_TESForm_InitItemTT_EnchantmentItem {
@@ -1158,7 +1158,7 @@ bool TESForm_InitItemTT_EnchantmentItem(FormReference<EnchantmentItem>& apData, 
 #pragma pop_macro("F4_FORM_REFERENCE_BASE_DEFINED")
 #pragma pop_macro("F4_FORM_REFERENCE_EnchantmentItem_DEFINED")
 
-// @f4 0x1400744c0
+// @f4 0x1400744c0  bscore/bstarrayalg.h:428
 namespace ns_RemoveAllEqual_EnchantmentItem {
 // addr: 0x1402d7870
 // src: public symbol RemoveAllEqual for an array of BGSMaterialSwap pointers, PC_PDB_2019 0x1402d7870
@@ -1206,7 +1206,7 @@ uint32_t RemoveAllEqual_EnchantmentItem(MaterialSwapArray& arArray, BGSMaterialS
 }
 }   // namespace ns_RemoveAllEqual_EnchantmentItem
 
-// @f4 0x1400745e0
+// @f4 0x1400745e0  shared/formcomponents/TESForm.h:206
 namespace ns_ConcreteFormFactory_EnchantmentItem_24_ctor {
 class EnchantmentItem;
 extern void IFormFactory_RegisterFormFactory(uint8_t type, void* factory);
@@ -1229,7 +1229,7 @@ ConcreteFormFactory<EnchantmentItem, 24>::ConcreteFormFactory(const char* name) 
 }
 }   // namespace ns_ConcreteFormFactory_EnchantmentItem_24_ctor
 
-// @f4 0x140074610
+// @f4 0x140074610  shared/formcomponents/TESForm.h:231
 namespace ns_ConcreteObjectFormFactory_EnchantmentItem_24_16_2_ctor {
 class EnchantmentItem;
 extern void IFormFactory_RegisterFormFactory(uint8_t type, void* factory);
@@ -1258,7 +1258,7 @@ ConcreteObjectFormFactory<EnchantmentItem, 24, 16, 2>::ConcreteObjectFormFactory
 {}
 }   // namespace ns_ConcreteObjectFormFactory_EnchantmentItem_24_16_2_ctor
 
-// @f4 0x1400746b0
+// @f4 0x1400746b0  shared/formcomponents/TESForm.h:207
 namespace ns_ConcreteFormFactory_EnchantmentItem_24_dtor {
 class EnchantmentItem;
 extern void IFormFactory_RegisterFormFactory(uint8_t type, void* factory);
@@ -1313,7 +1313,7 @@ ConcreteObjectFormFactory<EnchantmentItem, 24, 16, 2>::~ConcreteObjectFormFactor
 {}
 }   // namespace ns_ConcreteObjectFormFactory_EnchantmentItem_24_16_2_dtor
 
-// @f4 0x1400747b0
+// @f4 0x1400747b0  shared/formcomponents/TESForm.h:1147
 namespace ns_TESForm_DefaultFormIDResolver_BGSListForm_operator_call {
 extern TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 
@@ -1325,7 +1325,7 @@ BGSListForm* LookupListForm(void* context, const uint32_t* auiID)
 }
 }   // namespace ns_TESForm_DefaultFormIDResolver_BGSListForm_operator_call
 
-// @f4 0x1400747e0
+// @f4 0x1400747e0  shared/formcomponents/TESForm.h:1147
 namespace ns_TESForm_DefaultFormIDResolver_EnchantmentItem_operator_call {
 class EnchantmentItem : public TESForm {};
 extern TESForm* TESForm_GetFormByNumericID(uint32_t formID);
@@ -1460,7 +1460,7 @@ EnchantmentItem* EnchantmentItem_ScalarDeletingDestructor(EnchantmentItem* objec
 }
 }   // namespace ns_EnchantmentItem_scalar_deleting_dtor
 
-// @f4 0x1400749b0
+// @f4 0x1400749b0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_EnchantmentItem_BSTArrayHeapAllocator_Add {
 struct EnchantmentItem;  // EnchantmentItem
 
@@ -1481,7 +1481,7 @@ uint32_t EnchantmentItemPtrArray::BSTArray_EnchantmentItem_BSTArrayHeapAllocator
 }
 }   // namespace ns_BSTArray_EnchantmentItem_BSTArrayHeapAllocator_Add
 
-// @f4 0x140074a10
+// @f4 0x140074a10  bscore/BSTArray.inl:731
 namespace ns_BSTArray_EnchantmentItem_BSTArrayHeapAllocator_AddUninitialized {
 struct EnchantmentItem;  // EnchantmentItem
 
@@ -1499,7 +1499,7 @@ uint32_t EnchantmentItemPtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_EnchantmentItem_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x140074a50
+// @f4 0x140074a50  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_EnchantmentItem_BSTArrayHeapAllocator_Clear {
 struct EnchantmentItem;  // EnchantmentItem
 
@@ -1520,7 +1520,7 @@ void EnchantmentItemPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_EnchantmentItem_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140074a80
+// @f4 0x140074a80  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_EnchantmentItem_24_Create {
 class MemoryManager;
 class EnchantmentItem;
@@ -1558,7 +1558,7 @@ EnchantmentItem* ConcreteFormFactory<EnchantmentItem, static_cast<ENUM_FORM_ID>(
 }
 }   // namespace ns_ConcreteFormFactory_EnchantmentItem_24_Create
 
-// @f4 0x140074ae0
+// @f4 0x140074ae0  shared/magic/EnchantmentItem.h:106
 namespace ns_EnchantmentItem_GetCastingType {
 class EnchantmentItem {
 public:
@@ -1575,7 +1575,7 @@ uint32_t EnchantmentItem::GetCastingType() const
 }
 }   // namespace ns_EnchantmentItem_GetCastingType
 
-// @f4 0x140074af0
+// @f4 0x140074af0  shared/magic/EnchantmentItem.h:159
 namespace ns_EnchantmentItem_GetChunkID {
 class EnchantmentItem;
 
@@ -1585,7 +1585,7 @@ unsigned int EnchantmentItem_GetChunkID(const EnchantmentItem*)
 }
 }   // namespace ns_EnchantmentItem_GetChunkID
 
-// @f4 0x140074b00
+// @f4 0x140074b00  shared/magic/EnchantmentItem.h:163
 namespace ns_EnchantmentItem_GetData {
 class EnchantmentItem {
 public:
@@ -1600,7 +1600,7 @@ void* EnchantmentItem::GetEmbeddedData()
 }
 }   // namespace ns_EnchantmentItem_GetData
 
-// @f4 0x140074b10
+// @f4 0x140074b10  shared/magic/EnchantmentItem.h:164
 namespace ns_EnchantmentItem_GetData_2 {
 class EnchantmentItem {
 public:
@@ -1617,7 +1617,7 @@ const void* EnchantmentItem::GetEmbeddedData() const
 }
 }   // namespace ns_EnchantmentItem_GetData_2
 
-// @f4 0x140074b20
+// @f4 0x140074b20  shared/magic/EnchantmentItem.h:168
 namespace ns_EnchantmentItem_GetDataSize {
 class EnchantmentItem;
 
@@ -1627,7 +1627,7 @@ unsigned int EnchantmentItem_GetDataSize(const EnchantmentItem*)
 }
 }   // namespace ns_EnchantmentItem_GetDataSize
 
-// @f4 0x140074b30
+// @f4 0x140074b30  shared/magic/EnchantmentItem.h:115
 namespace ns_EnchantmentItem_GetDelivery {
 class EnchantmentItem {
 public:
@@ -1644,7 +1644,7 @@ uint32_t EnchantmentItem::GetDelivery() const
 }
 }   // namespace ns_EnchantmentItem_GetDelivery
 
-// @f4 0x140074b40
+// @f4 0x140074b40  shared/tesforms/objects/BGSMod_Property.h:239
 struct LeadingPointer
 {
     void* pointer;    // 0x00
@@ -1656,7 +1656,7 @@ void* BGSMod_Property_Mod_GetForm(LeadingPointer* object)
     return object->pointer;
 }
 
-// @f4 0x140074b50
+// @f4 0x140074b50  shared/formcomponents/TESForm.h:219
 namespace ns_ConcreteFormFactory_EnchantmentItem_24_GetFormID {
 class IFormFactory;
 enum class ENUM_FORM_ID;
@@ -1668,7 +1668,7 @@ ENUM_FORM_ID GetEnchantmentItemFactoryFormID(const IFormFactory*)
 }
 }   // namespace ns_ConcreteFormFactory_EnchantmentItem_24_GetFormID
 
-// @f4 0x140074b60
+// @f4 0x140074b60  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_EnchantmentItem_24_GetFormName {
 class EnchantmentItem;
 
@@ -1691,7 +1691,7 @@ void *ConcreteFormFactory<EnchantmentItem, 24>::GetFormName()
 }
 }   // namespace ns_ConcreteFormFactory_EnchantmentItem_24_GetFormName
 
-// @f4 0x140074b70
+// @f4 0x140074b70  bscore/BSTArray.inl:865
 struct PointerIterator {
     void** position;
 };
@@ -1702,7 +1702,7 @@ int64_t DistanceBetweenPointerIterators(const PointerIterator* first, const Poin
     return last->position - first->position;
 }
 
-// @f4 0x140074b80
+// @f4 0x140074b80  shared/formcomponents/TESForm.h:235
 namespace ns_ConcreteObjectFormFactory_EnchantmentItem_24_16_2_GetObjectCategory {
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
@@ -1714,7 +1714,7 @@ OBJECT_CATEGORY_TYPE GetEnchantmentItemFactoryObjectCategory(const IFormFactory*
 }
 }   // namespace ns_ConcreteObjectFormFactory_EnchantmentItem_24_16_2_GetObjectCategory
 
-// @f4 0x140074b90
+// @f4 0x140074b90  shared/formcomponents/TESForm.h:233
 struct HolderE
 {
     void* unk00;
@@ -1726,7 +1726,7 @@ void* ConcreteObjectFormFactory_EnchantmentItem_24_16_2_GetObjectName(HolderE* s
     return self->unk08;
 }
 
-// @f4 0x140074ba0
+// @f4 0x140074ba0  shared/formcomponents/TESForm.h:234
 namespace ns_ConcreteObjectFormFactory_EnchantmentItem_24_16_2_GetObjectType {
 class IFormFactory;
 enum class OBJECT_TYPE;
@@ -1738,7 +1738,7 @@ OBJECT_TYPE GetEnchantmentItemFactoryObjectType(const IFormFactory*)
 }
 }   // namespace ns_ConcreteObjectFormFactory_EnchantmentItem_24_16_2_GetObjectType
 
-// @f4 0x140074bb0
+// @f4 0x140074bb0  shared/magic/EnchantmentItem.h:102
 namespace ns_EnchantmentItem_GetSpellType {
 class EnchantmentItem
 {
@@ -1766,7 +1766,7 @@ EnchantmentItem::SpellType EnchantmentItem::GetSpellType() const
 }
 }   // namespace ns_EnchantmentItem_GetSpellType
 
-// @f4 0x140074bc0
+// @f4 0x140074bc0  shared/magic/EnchantmentItem.h:202
 struct C {
     int f0;
     int f4;
@@ -1791,7 +1791,7 @@ void EnchantmentItem_Data_Initialize(C* self) {
     self->f28 = 0;
 }
 
-// @f4 0x140074c00
+// @f4 0x140074c00  shared/magic/EffectSetting.h:666
 namespace ns_EffectSetting_IsAssociatedFormUsed {
 class EffectSetting;
 extern uint32_t EffectArchetypes_GetAssociatedFormType(uint32_t archetype);
@@ -1804,14 +1804,14 @@ bool HasArchetypeCategory(const EffectSetting* setting)
 }
 }   // namespace ns_EffectSetting_IsAssociatedFormUsed
 
-// @f4 0x140074c30
+// @f4 0x140074c30  shared/magic/MagicItem.h:325
 // Always false (a trivial override).
 bool MagicItem_IsMedicine()
 {
     return false;
 }
 
-// @f4 0x140074c40
+// @f4 0x140074c40  shared/magic/MagicItem.h:315
 namespace ns_MagicItem_IsPoison {
 // MagicItem_IsPoison: 24 bytes.
 // Read it with `python3 f4check.py --disasm 0x140074c40` (from your own executable),
@@ -1837,7 +1837,7 @@ bool MagicItem_IsPoison(EnchantmentItem* item)
 }
 }   // namespace ns_MagicItem_IsPoison
 
-// @f4 0x140074c60
+// @f4 0x140074c60  shared/magic/EnchantmentItem.h:74
 namespace ns_EnchantmentItem_IsValidEnchantmentForWeapon {
 class MagicItem {
 public:
@@ -1960,7 +1960,7 @@ bool HasUnitMagicItemModes(const MagicItem* item)
 }
 }   // namespace ns_EnchantmentItem_IsValidEnchantmentForWeapon
 
-// @f4 0x140074ca0
+// @f4 0x140074ca0  shared/magic/EnchantmentItem.h:76
 namespace ns_EnchantmentItem_IsValidEnchantmentForWorn {
 class MagicItem {
 public:
@@ -2083,13 +2083,13 @@ bool HasZeroMagicItemModes(const MagicItem* item)
 }
 }   // namespace ns_EnchantmentItem_IsValidEnchantmentForWorn
 
-// @f4 0x140074ce0
+// @f4 0x140074ce0  shared/magic/MagicItem.h:452
 // Does nothing (an empty override or callback).
 void MagicItem_LoadMagicItemChunk()
 {
 }
 
-// @f4 0x140074cf0
+// @f4 0x140074cf0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_EnchantmentItem_BSTArrayHeapAllocator_MoveItems {
 struct EnchantmentItem;  // EnchantmentItem
 
@@ -2105,13 +2105,13 @@ void EnchantmentItemPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcInde
 }
 }   // namespace ns_BSTArray_EnchantmentItem_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x140074d90
+// @f4 0x140074d90  shared/ai/ActorValue.h:214
 namespace ns_ActorValue_QENCHANTING {
 extern "C" void* BSTSingletonImplicit_ActorValue_QInstance();
 void* ActorValue_QENCHANTING() { void* p = BSTSingletonImplicit_ActorValue_QInstance(); return *(void**)((char*)p + 0xb8); }
 }   // namespace ns_ActorValue_QENCHANTING
 
-// @f4 0x140074e10
+// @f4 0x140074e10  bscore/BSTArray.inl:1040
 void BSTArray_EnchantmentItem_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -2130,7 +2130,7 @@ void BSTArray_EnchantmentItem_BSTArrayHeapAllocator_Remove(void* storage, uint32
     }
 }
 
-// @f4 0x140074e70
+// @f4 0x140074e70  bscore/BSTArray.inl:1076
 namespace ns_BSTArray_EnchantmentItem_BSTArrayHeapAllocator_RemoveAt {
 struct Iterator {
     Iterator(void** p) : ptr(p) {}
@@ -2178,7 +2178,7 @@ Iterator PointerArray::Erase(Iterator aWhere)
 }
 }   // namespace ns_BSTArray_EnchantmentItem_BSTArrayHeapAllocator_RemoveAt
 
-// @f4 0x1429a4180
+// @f4 0x1429a4180  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_EnchantmentItem {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_EnchantmentItem();
 int atexit_atonexit(void (*fn)());
@@ -2190,7 +2190,7 @@ int init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_EnchantmentIte
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_EnchantmentItem
 
-// @f4 0x1429a4190
+// @f4 0x1429a4190  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_EnchantmentItem {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_EnchantmentItem();
 int atexit_atonexit(void (*fn)());
@@ -2202,7 +2202,7 @@ int init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_EnchantmentItem()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_EnchantmentItem
 
-// @f4 0x1429a41a0
+// @f4 0x1429a41a0  shared/magic/EnchantmentItem.cpp:37
 namespace ns_init_sEnchantmentFactory {
 extern void* sEnchantmentFactory;
 extern void* ConcreteObjectFormFactory_EnchantmentItem_24_16_2_vftable[];

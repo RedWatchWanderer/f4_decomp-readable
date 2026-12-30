@@ -7,7 +7,7 @@
 #include <stdint.h>
 #include <intrin.h>
 
-// @f4 0x1418904c0
+// @f4 0x1418904c0  Havok/geometry/internal/algorithms/distance/hkcdDistancePointConvex.cpp:20
 namespace ns_projectPointOntoThreePlanes {
 // src: PC_PDB_2019 0x1418904c0
 
@@ -88,7 +88,7 @@ void projectPointOntoThreePlanes(
 }
 }   // namespace ns_projectPointOntoThreePlanes
 
-// @f4 0x1418905d0
+// @f4 0x1418905d0  Havok/geometry/internal/algorithms/distance/hkcdDistancePointConvex.cpp:36
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 // src: PC_PDB_2019 0x1418905d0
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -140,7 +140,7 @@ void projectPointOntoTwoPlanes(
 }
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x142ae1fd0
+// @f4 0x142ae1fd0  Havok/geometry/internal/algorithms/distance/hkcdDistancePointConvex.cpp:13
 extern __m128 g_eps_addPlane;
 
 // Static initializer: all four lanes of the vector constant hold 0.0001f.

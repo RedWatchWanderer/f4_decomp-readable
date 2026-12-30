@@ -5,7 +5,7 @@
 #include <stddef.h>
 #include <stdint.h>
 
-// @f4 0x141c38790
+// @f4 0x141c38790  gamebryo/corelibs/nianimation/NiBSplineFloatInterpolator.cpp:189
 struct NiBSplineFloatInterpolator { char pad0[0x30]; float m_fValue; int m_nValue; };
 bool NiBSplineInterpolator_IsEqual(const NiBSplineFloatInterpolator* a, const NiBSplineFloatInterpolator* b);
 bool NiBSplineFloatInterpolator_IsEqual(NiBSplineFloatInterpolator* self, const NiBSplineFloatInterpolator* pkObject)
@@ -17,7 +17,7 @@ bool NiBSplineFloatInterpolator_IsEqual(NiBSplineFloatInterpolator* self, const 
     return (pkObject->m_nValue == self->m_nValue) ? true : false;
 }
 
-// @f4 0x141c38930
+// @f4 0x141c38930  gamebryo/corelibs/nianimation/NiBSplineFloatInterpolator.cpp:49
 struct NiBSplineData {
     void NiBSplineData_GetValueDegree3(float time,float* output,int dimension,void* data,unsigned int start);
 };

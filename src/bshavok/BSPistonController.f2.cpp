@@ -8,7 +8,7 @@
 #include "BSFixedString.h"
 #include "types/NiUpdateData.h"
 
-// @f4 0x141dce550
+// @f4 0x141dce550  bshavok/BSPistonController.cpp:54
 namespace ns_BSPistonController_ctor_NiAVObject {
 struct NiPoint4 {
   float x, y, z, w;
@@ -106,7 +106,7 @@ BSPistonController::BSPistonController(NiAVObject *apPiston, PistonTarget *apTar
 }
 }   // namespace ns_BSPistonController_ctor_NiAVObject
 
-// @f4 0x141dce7b0
+// @f4 0x141dce7b0  bshavok/BSPistonController.cpp:221
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_BSPistonController_UpdateWorldData {
 #define NIPOINT3_SPECIAL_MEMBERS

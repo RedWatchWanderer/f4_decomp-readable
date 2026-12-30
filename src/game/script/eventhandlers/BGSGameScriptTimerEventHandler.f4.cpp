@@ -7,7 +7,7 @@
 #include <intrin.h>
 #include <functional>
 
-// @f4 0x14146d2a0
+// @f4 0x14146d2a0  game/script/eventhandlers/BGSGameScriptTimerEventHandler.cpp:444
 namespace ns_GameScript_TimerEventHandler_LoadGame {
 extern __declspec(thread) unsigned int etMemContextS;
 
@@ -181,7 +181,7 @@ bool TimerEventHandler::LoadGame(const BSScript::IVMSaveLoadInterface& aSaveLoad
 }
 }   // namespace ns_GameScript_TimerEventHandler_LoadGame
 
-// @f4 0x14146df10
+// @f4 0x14146df10  game/script/eventhandlers/BGSGameScriptTimerEventHandler.cpp:629
 namespace ns_GameScript_TimerEventHandler_CancelAllTimers {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 
@@ -238,7 +238,7 @@ void TimerEventHandler::CancelAllTimers(const BSTSmartPointer<BSScript::Object, 
 }
 }   // namespace ns_GameScript_TimerEventHandler_CancelAllTimers
 
-// @f4 0x14146e360
+// @f4 0x14146e360  game/script/eventhandlers/BGSGameScriptTimerEventHandler.cpp:688
 namespace ns_GameScript_TimerEventHandler_CancelAllGameTimeTimers {
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -281,7 +281,7 @@ void GameScript::TimerEventHandler::CancelAllGameTimeTimers(const BSTSmartPointe
 }
 }   // namespace ns_GameScript_TimerEventHandler_CancelAllGameTimeTimers
 
-// @f4 0x14146e420
+// @f4 0x14146e420  game/script/eventhandlers/BGSGameScriptTimerEventHandler.cpp:700
 struct LockGuard {
     explicit LockGuard(BSSpinLock* l) : target(l) { target->Lock(); }
     ~LockGuard() { if (target) target->Unlock(); }
@@ -349,7 +349,7 @@ void __fastcall LocalTarget(Obj_146e420* self) {
     BSTArray_ForEach_lambda_be1fd3be(self->sub90, &tmp2);
 }
 
-// @f4 0x14146e560
+// @f4 0x14146e560  game/script/eventhandlers/BGSGameScriptTimerEventHandler.cpp:748
 namespace ns_GameScript_TimerEventHandler_ForEachTimer {
 namespace BSContainer {
     enum ForEachResult {
@@ -473,7 +473,7 @@ void GameScript::TimerEventHandler::ForEachTimer(
 }
 }   // namespace ns_GameScript_TimerEventHandler_ForEachTimer
 
-// @f4 0x14146e680
+// @f4 0x14146e680  game/script/eventhandlers/BGSGameScriptTimerEventHandler.cpp:758
 namespace ns_GameScript_TimerEventHandler_ForEachGameTimeTimer {
 namespace BSContainer {
     enum ForEachResult {

@@ -6,7 +6,7 @@
 #include "Actor.h"
 #include "types/MessageMenuManager.h"
 
-// @f4 0x1412c0e20
+// @f4 0x1412c0e20  game/interface/UIUtils.cpp:543
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BuildBotList")
 #pragma push_macro("CreateVariableButtons")

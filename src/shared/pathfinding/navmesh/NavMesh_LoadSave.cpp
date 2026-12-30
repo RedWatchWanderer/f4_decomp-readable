@@ -27,7 +27,7 @@
 #include "types/BSNavmeshCoverEdge.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x140749cb0
+// @f4 0x140749cb0  shared/pathfinding/navmesh/NavMesh_LoadSave.cpp:176
 // src: RTTI .?AVNavMesh@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
 // are not known yet, and parameters the bodies do not use are left out.
 class NavMesh {
@@ -43,7 +43,7 @@ void NavMesh::Save()
 {
 }
 
-// @f4 0x140749cc0
+// @f4 0x140749cc0  shared/pathfinding/navmesh/NavMesh_LoadSave.cpp:652
 namespace ns_NavMesh_SetDelete {
 extern "C" void* TESForm_GetFile(void* self, int a);
 extern "C" uint8_t TESFile_GetMaster(const uint8_t* p);
@@ -86,7 +86,7 @@ extern "C" void NavMesh_SetDelete(NavMesh* self, bool abDeleted)
 }
 }   // namespace ns_NavMesh_SetDelete
 
-// @f4 0x140749d70
+// @f4 0x140749d70  shared/pathfinding/navmesh/NavMesh_LoadSave.cpp:676
 namespace ns_NavMesh_SetAltered {
 // The object that carries the behaviour.  src: reasoned name
 struct Actor {
@@ -164,7 +164,7 @@ void NavMesh_SetAltered(NavMesh* self, bool abVal)
 }
 }   // namespace ns_NavMesh_SetAltered
 
-// @f4 0x140749dd0
+// @f4 0x140749dd0  shared/pathfinding/navmesh/NavMesh_LoadSave.cpp:732
 namespace ns_NavMesh_SavesBefore_TESForm {
 class NavMesh;
 
@@ -174,7 +174,7 @@ bool NavMesh_SavesBefore_TESForm(const NavMesh*)
 }
 }   // namespace ns_NavMesh_SavesBefore_TESForm
 
-// @f4 0x140749de0
+// @f4 0x140749de0  shared/pathfinding/navmesh/NavMesh_LoadSave.cpp:790
 namespace ns_NavMesh_SavesBefore_FORM {
 class NavMesh;
 
@@ -184,7 +184,7 @@ bool NavMesh_SavesBefore_FORM(const NavMesh*)
 }
 }   // namespace ns_NavMesh_SavesBefore_FORM
 
-// @f4 0x140749ea0
+// @f4 0x140749ea0  shared/pathfinding/navmesh/NavMesh_LoadSave.cpp:900
 namespace ns_NavMesh_CreateGroupData {
 struct Context;
 
@@ -240,7 +240,7 @@ void NavMesh_CreateGroupData(Context* context, FORM* apOutGroupFORM, FORM_GROUP*
 }
 }   // namespace ns_NavMesh_CreateGroupData
 
-// @f4 0x140749f70
+// @f4 0x140749f70  shared/pathfinding/navmesh/NavMesh_LoadSave.cpp:972
 namespace ns_NavMesh_ProcessBeforeSave {
 class NavMesh;
 
@@ -250,7 +250,7 @@ bool NavMesh_ProcessBeforeSave(const NavMesh*)
 }
 }   // namespace ns_NavMesh_ProcessBeforeSave
 
-// @f4 0x14074a340
+// @f4 0x14074a340  shared/pathfinding/navmesh/NavMesh_LoadSave.cpp:636
 namespace ns_NavMesh_GetFormDetailedString {
 extern "C" void* NavMesh_GetParentCell(void* self);
 extern "C" int BSsprintf_char_uint64(char* buffer, size_t size, const char* format, ...);
@@ -277,7 +277,7 @@ extern "C" int NavMesh_GetFormDetailedString(NavMesh* self, char* apDest, uint32
 }
 }   // namespace ns_NavMesh_GetFormDetailedString
 
-// @f4 0x14074a3d0
+// @f4 0x14074a3d0  shared/pathfinding/navmesh/NavMesh_LoadSave.cpp:1466
 void TESForm_FinishLoadGame();
 
 void NavMesh_FinishLoadGame(void)
@@ -286,7 +286,7 @@ void NavMesh_FinishLoadGame(void)
     return;
 }
 
-// @f4 0x14074a3e0
+// @f4 0x14074a3e0  shared/pathfinding/navmesh/NavMesh_LoadSave.cpp:1428
 namespace ns_NavMesh_ForceSetFormID {
 struct BSNavmeshInfoMap
 {
@@ -319,7 +319,7 @@ void NavMesh::NavMesh_ForceSetFormID(uint32_t aiID)
 }
 }   // namespace ns_NavMesh_ForceSetFormID
 
-// @f4 0x14074a7b0
+// @f4 0x14074a7b0  shared/pathfinding/navmesh/NavMesh_LoadSave.cpp:273
 namespace ns_NavMesh_LoadSave_lambda_fef6a1d2_operator_call {
 extern "C" void BSTArrayHeapAllocator_Deallocate(BSTArrayHeapAllocator* self);
 extern "C" void BSTArrayBase_dtor(void* self);
@@ -355,7 +355,7 @@ extern "C" int NavMesh_LoadSave_lambda_fef6a1d2_operator_call(Alloc* self, void*
 }
 }   // namespace ns_NavMesh_LoadSave_lambda_fef6a1d2_operator_call
 
-// @f4 0x14074a830
+// @f4 0x14074a830  shared/pathfinding/navmesh/NavMesh_LoadSave.cpp:276
 namespace ns_NavMesh_LoadSave_lambda_fef6a1d2_helper_func_cdecl {
 // NavMesh_LoadSave_lambda_fef6a1d2_helper_func_cdecl: deletes a heap array (its block goes back to its allocator, then the array to the heap) and returns
 // 1. The first argument is not used. The array uses include/ BSTArray.h; its base destructors (0x141b10fc0,
@@ -401,7 +401,7 @@ int NavMesh_LoadSave_lambda_fef6a1d2_helper_func_cdecl(void* context, HeapArray*
 }
 }   // namespace ns_NavMesh_LoadSave_lambda_fef6a1d2_helper_func_cdecl
 
-// @f4 0x14074a8d0
+// @f4 0x14074a8d0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_NavMesh_LoadSave_lambda_faefe99d_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
@@ -415,7 +415,7 @@ bool NavMesh_LoadSave_lambda_faefe99d_operator_call(uint32_t* key, uint64_t* aHa
 }
 }   // namespace ns_NavMesh_LoadSave_lambda_faefe99d_operator_call
 
-// @f4 0x14074a950
+// @f4 0x14074a950  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_NavMesh_LoadSave_lambda_5d3ea0cc_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
@@ -429,7 +429,7 @@ bool NavMesh_LoadSave_lambda_5d3ea0cc_operator_call(uint32_t* key, uint64_t* aHa
 }
 }   // namespace ns_NavMesh_LoadSave_lambda_5d3ea0cc_operator_call
 
-// @f4 0x14074aa20
+// @f4 0x14074aa20  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_NavMesh_LoadSave_lambda_9c339363_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -449,7 +449,7 @@ bool NavMesh_LoadSave_lambda_9c339363_operator_call(void* context, ManagedObject
 }
 }   // namespace ns_NavMesh_LoadSave_lambda_9c339363_operator_call
 
-// @f4 0x14074aa70
+// @f4 0x14074aa70  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -467,7 +467,7 @@ bool NavMesh_LoadSave_lambda_9c339363_helper_func_cdecl(ManagedObject* const& ob
     return true;
 }
 
-// @f4 0x14074aaf0
+// @f4 0x14074aaf0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_NavMesh_LoadSave_lambda_256f71bc_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -480,7 +480,7 @@ bool NavMesh_LoadSave_lambda_256f71bc_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_NavMesh_LoadSave_lambda_256f71bc_operator_call
 
-// @f4 0x14074ab10
+// @f4 0x14074ab10  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_NavMesh_LoadSave_lambda_256f71bc_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -494,7 +494,7 @@ bool NavMesh_LoadSave_lambda_256f71bc_helper_func_cdecl(void* const& aHandle)
 }
 }   // namespace ns_NavMesh_LoadSave_lambda_256f71bc_helper_func_cdecl
 
-// @f4 0x14074ab60
+// @f4 0x14074ab60  bscore/bstarrayalg.h:351
 namespace ns_AddUnique_unsigned_short_BSScrapArrayAllocator {
 
 template <class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase
@@ -536,7 +536,7 @@ template unsigned int AddUnique<unsigned short, BSScrapArrayAllocator>(BSTArray<
                                                                        const unsigned short& arValue);
 }   // namespace ns_AddUnique_unsigned_short_BSScrapArrayAllocator
 
-// @f4 0x14074ac10
+// @f4 0x14074ac10  bscore/bstarrayalg.inl:49
 namespace ns_ArrayPartitionRecursive_ushort {
 class BSScrapArrayAllocator {
 protected:
@@ -580,7 +580,7 @@ unsigned ArrayPartitionRecursive(BSTArray<unsigned short, BSScrapArrayAllocator>
 }
 }   // namespace ns_ArrayPartitionRecursive_ushort
 
-// @f4 0x14074ace0
+// @f4 0x14074ace0  bscore/bstarrayalg.inl:75
 namespace ns_ArrayQuickSortRecursive_ushort {
 uint32_t ArrayPartitionRecursive_ushort(Sorter* sorter, void* data, uint32_t low, uint32_t high);
 
@@ -600,7 +600,7 @@ void ArrayQuickSortRecursive_ushort(Sorter* arArray, void* arFunctor, uint32_t a
 }
 }   // namespace ns_ArrayQuickSortRecursive_ushort
 
-// @f4 0x14074ad70
+// @f4 0x14074ad70  bscore/bstarrayalg.h:197
 struct SearchObject
 {
     uint8_t unknown000[0x8];
@@ -628,7 +628,7 @@ int Find_ushort_BSScrapArrayAllocator(SearchObject* object, SearchKey* target, u
     return result;
 }
 
-// @f4 0x14074adc0
+// @f4 0x14074adc0  bscore/bstarrayalg.h:220
 uint32_t Find_unsigned_short_BSScrapArrayAllocator_unsigned_short(uint8_t* arr, const uint16_t* key)
 {
     uint32_t size = *reinterpret_cast<uint32_t*>(arr + 24);
@@ -642,7 +642,7 @@ uint32_t Find_unsigned_short_BSScrapArrayAllocator_unsigned_short(uint8_t* arr, 
     return idx;
 }
 
-// @f4 0x14074ae20
+// @f4 0x14074ae20  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_fef6a1d2 {
 struct HeapManager;
 extern HeapManager MemoryManager_Instance_cbuffer;
@@ -757,7 +757,7 @@ void EntryTable::BSTScatterTableBase_ForEachImpl_lambda_fef6a1d2()
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_fef6a1d2
 
-// @f4 0x14074af10
+// @f4 0x14074af10  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_BSTArray_ushort {
 struct PoolAllocator;
 
@@ -797,7 +797,7 @@ void BSTScatterTableBase_KillTable_BSTArray_ushort(PoolOwner* owner, void (*aFun
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_BSTArray_ushort
 
-// @f4 0x14074afd0
+// @f4 0x14074afd0  bscore/bstarrayalg.inl:99
 namespace ns_QuickSort_ushort {
 uint32_t ArrayPartitionRecursive_ushort(SortList* list, void* context, uint32_t low, uint32_t high);
 void ArrayQuickSortRecursive_ushort(SortList* list, void* context, uint32_t low, uint32_t high);
@@ -821,7 +821,7 @@ void QuickSort_ushort(SortList* arArray, void* arFunctor)
 }
 }   // namespace ns_QuickSort_ushort
 
-// @f4 0x14074b050
+// @f4 0x14074b050  bscore/bstarrayalg.inl:107
 namespace ns_QuickSort_unsigned_short_BSScrapArrayAllocator {
 
 // An array sorted in place; the element count sits at +0x18.  src: reasoned name
@@ -859,7 +859,7 @@ void SortedArray::QuickSort_unsigned_short_BSScrapArrayAllocator()
 }
 }   // namespace ns_QuickSort_unsigned_short_BSScrapArrayAllocator
 
-// @f4 0x14074b0d0
+// @f4 0x14074b0d0  bscore/BSScrapArray.inl:23
 namespace ns_BSScrapArray_unsigned_short_ctor_NavMesh_LoadSave {
 // Stand-in (Q5 flagged until include/ has the class).
 class Cls {
@@ -885,7 +885,7 @@ Cls* Cls::BSScrapArray_unsigned_short_ctor()
 }
 }   // namespace ns_BSScrapArray_unsigned_short_ctor_NavMesh_LoadSave
 
-// @f4 0x14074b100
+// @f4 0x14074b100  bscore/BSTArray.inl:43
 namespace ns_BSTArray_unsigned_short_BSScrapArrayAllocator_ctor_NavMesh_LoadSave {
 // Stand-in (Q5 flagged until include/ has the class).
 class Cls {
@@ -911,7 +911,7 @@ Cls* Cls::BSTArray_unsigned_short_BSScrapArrayAllocator_ctor()
 }
 }   // namespace ns_BSTArray_unsigned_short_BSScrapArrayAllocator_ctor_NavMesh_LoadSave
 
-// @f4 0x14074b130
+// @f4 0x14074b130  bscore/BSTArray.inl:43
 namespace ns_BSTArray_NavMeshWarningData_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -951,7 +951,7 @@ void AllocatorArray::BSScrapArray_unsigned_short_dtor()
 }
 }   // namespace ns_BSScrapArray_unsigned_short_dtor
 
-// @f4 0x14074b180
+// @f4 0x14074b180  bscore/BSTArray.inl:155
 namespace ns_BSTArray_unsigned_short_BSScrapArrayAllocator_dtor {
 struct AllocatorArray {
     void* allocator;
@@ -977,7 +977,7 @@ void AllocatorArray::BSTArray_unsigned_short_BSScrapArrayAllocator_dtor()
 }
 }   // namespace ns_BSTArray_unsigned_short_BSScrapArrayAllocator_dtor
 
-// @f4 0x14074b1b0
+// @f4 0x14074b1b0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_NavMeshWarningData_BSTArrayHeapAllocator_dtor {
 struct NavMeshWarningData;  // NavMeshWarningData
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -1078,7 +1078,7 @@ void* NavMeshWarningData_scalar_deleting_dtor(void* apArg1, unsigned char apArg2
     return apArg1;
 }
 
-// @f4 0x14074b370
+// @f4 0x14074b370  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_unsigned_short_BSScrapArrayAllocator_Clear {
 class NiAVObject {
 public:
@@ -1104,7 +1104,7 @@ void NiCamera::BSTArray_unsigned_short_BSScrapArrayAllocator_Clear(bool abFreeMe
 }
 }   // namespace ns_BSTArray_unsigned_short_BSScrapArrayAllocator_Clear
 
-// @f4 0x14074b3a0
+// @f4 0x14074b3a0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_NavMeshWarningData_BSTArrayHeapAllocator_Clear {
 struct NavMeshWarningData;  // NavMeshWarningData
 
@@ -1125,13 +1125,13 @@ void NavMeshWarningDataArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_NavMeshWarningData_BSTArrayHeapAllocator_Clear
 
-// @f4 0x14074b430
+// @f4 0x14074b430  bscore/BSTScatterTable.h:148
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_BSTArray_ushort()
 {
 }
 
-// @f4 0x14074b440
+// @f4 0x14074b440  bspathfinding/BSNavmeshCoverEdge.h:79
 namespace ns_BSNavmeshCoverEdge_QContinuous_uint {
 extern unsigned char BSNavmeshCoverEdgeBase_CONTINUOUS_MASK[];
 
@@ -1143,7 +1143,7 @@ uint32_t BSNavmeshCoverEdge_QContinuous_uint(const BSNavmeshCoverEdge* self, uin
 }
 }   // namespace ns_BSNavmeshCoverEdge_QContinuous_uint
 
-// @f4 0x14074b460
+// @f4 0x14074b460  bspathfinding/BSNavmeshCoverEdge.h:105
 struct Self {
     int f00;
     unsigned int value;
@@ -1155,7 +1155,7 @@ unsigned int BSNavmeshCoverEdge_QData(Self* self, const unsigned int* other)
     return self->value & *other;
 }
 
-// @f4 0x14074b470
+// @f4 0x14074b470  bspathfinding/BSNavmeshCoverEdge.h:73
 namespace ns_BSNavmeshCoverEdge_QVertexIndex {
 struct BSNavmeshCoverEdge_QVertexIndex_Field
 {
@@ -1189,7 +1189,7 @@ uint16_t BSNavmeshCoverEdge::BSNavmeshCoverEdge_QVertexIndex(uint32_t auiDirecti
 }
 }   // namespace ns_BSNavmeshCoverEdge_QVertexIndex
 
-// @f4 0x14074b4a0
+// @f4 0x14074b4a0  bscore/BSTArray.inl:1300
 // An object holding a block of 16-bit indices at +0x08.  src: reasoned name
 struct IndexList {
     void* owner;
@@ -1208,7 +1208,7 @@ void IndexList::BSTArray_unsigned_short_BSScrapArrayAllocator_Swap(uint32_t firs
     b = saved;
 }
 
-// @f4 0x14074b4d0
+// @f4 0x14074b4d0  bscore/BSTArray.inl:1258
 struct Arg1;
 struct Object;
 
@@ -1230,7 +1230,7 @@ void BSTArrayInternal_SwapItems_unsigned_short_2_Swap(Object* apThis, Arg1* apAr
 	apArg1->u0 = (unsigned short)v0;
 }
 
-// @f4 0x142a648f0
+// @f4 0x142a648f0  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_NavMesh_LoadSave {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_NavMesh_LoadSave();
@@ -1250,7 +1250,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_NavMes
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_NavMesh_LoadSave
 
-// @f4 0x142a64920
+// @f4 0x142a64920  bsmain/bspointerhandlemanager.h:614
 void BSReadWriteLock_ctor(void* object);
 extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 
@@ -1259,7 +1259,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_N
     BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142a64930
+// @f4 0x142a64930  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NavMesh_LoadSave {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NavMesh_LoadSave();
 void atexit_atonexit(void (*cleanup)());
@@ -1271,7 +1271,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NavMesh_LoadS
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NavMesh_LoadSave
 
-// @f4 0x142a64940
+// @f4 0x142a64940  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_NavMesh_LoadSave {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_NavMesh_LoadSave();
 void atexit_atonexit(void (*cleanup)());
@@ -1283,7 +1283,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_NavMesh
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_NavMesh_LoadSave
 
-// @f4 0x142a64950
+// @f4 0x142a64950  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NavMesh_LoadSave {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NavMesh_LoadSave();
 void atexit_atonexit(void (*cleanup)());
@@ -1295,7 +1295,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NavMesh_LoadSa
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NavMesh_LoadSave
 
-// @f4 0x142a64960
+// @f4 0x142a64960  bsresource/bsresourcestreamer.h:162
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_NavMesh_LoadSave();
 void atexit_atonexit(void (*cleanup)());
 
@@ -1305,7 +1305,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_NavMesh_LoadSave()
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_NavMesh_LoadSave);
 }
 
-// @f4 0x142a64970
+// @f4 0x142a64970  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_NavMesh_LoadSave {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_NavMesh_LoadSave();
 void atexit_atonexit(void (*cleanup)());
@@ -1317,7 +1317,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_NavMesh_LoadSave
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_NavMesh_LoadSave
 
-// @f4 0x142a64980
+// @f4 0x142a64980  shared/pathfinding/navmesh/NavMesh_LoadSave.cpp:312
 namespace ns_init_DeletedNavMeshIDs {
 void atexit_DeletedNavMeshIDs();
 void atexit_atonexit(void (*cleanup)());
@@ -1329,7 +1329,7 @@ void init_DeletedNavMeshIDs()
 }
 }   // namespace ns_init_DeletedNavMeshIDs
 
-// @f4 0x142a64990
+// @f4 0x142a64990  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_NavMesh_LoadSave[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1338,7 +1338,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_NavMesh_LoadSave()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_NavMesh_LoadSave, 0);
 }
 
-// @f4 0x142a64a60
+// @f4 0x142a64a60  bshavok/bhkconvert.h:58
 extern float fHk2BSScaleSC_NavMesh_LoadSave;
 extern float fBS2HkScaleSC_NavMesh_LoadSave;
 
@@ -1348,7 +1348,7 @@ void init_bhkConvert_fBS2HkScaleSC_NavMesh_LoadSave()
     fBS2HkScaleSC_NavMesh_LoadSave = 1.0f / fHk2BSScaleSC_NavMesh_LoadSave;
 }
 
-// @f4 0x142a64a80
+// @f4 0x142a64a80  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_NavMesh_LoadSave {
 extern float fBS2HkScaleSC_NavMesh_LoadSave;
 extern float vBS2HkScaleSC_NavMesh_LoadSave;
@@ -1364,7 +1364,7 @@ void init_bhkConvert_vBS2HkScaleSC_NavMesh_LoadSave()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_NavMesh_LoadSave
 
-// @f4 0x142a64ab0
+// @f4 0x142a64ab0  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_NavMesh_LoadSave {
 extern float fHk2BSScaleSC_NavMesh_LoadSave;
 extern float vHk2BSScaleSC_NavMesh_LoadSave;

@@ -11,7 +11,7 @@
 #include "types/NiTransformInterpolator.h"
 #include "types/NiRTTI.h"
 
-// @f4 0x141c49290
+// @f4 0x141c49290  gamebryo/corelibs/nianimation/BSRotAccumTransfInterpolator.cpp:61
 void NiTransformInterpolator_LoadBinary();
 
 void BSRotAccumTransfInterpolator_LoadBinary(void)
@@ -20,7 +20,7 @@ void BSRotAccumTransfInterpolator_LoadBinary(void)
     return;
 }
 
-// @f4 0x141c492a0
+// @f4 0x141c492a0  gamebryo/corelibs/nianimation/BSRotAccumTransfInterpolator.cpp:70
 __int64 NiTransformInterpolator_LinkObject();
 
 __int64 BSRotAccumTransfInterpolator_LinkObject(__int64 obj)
@@ -42,7 +42,7 @@ __int64 BSRotAccumTransfInterpolator_LinkObject(__int64 obj)
     return result;
 }
 
-// @f4 0x141c492f0
+// @f4 0x141c492f0  gamebryo/corelibs/nianimation/BSRotAccumTransfInterpolator.cpp:88
 void NiTransformInterpolator_RegisterStreamables();
 
 void BSRotAccumTransfInterpolator_RegisterStreamables(void)
@@ -51,7 +51,7 @@ void BSRotAccumTransfInterpolator_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x141c49300
+// @f4 0x141c49300  gamebryo/corelibs/nianimation/BSRotAccumTransfInterpolator.cpp:99
 namespace ns_BSRotAccumTransfInterpolator_SaveBinary {
 
 
@@ -68,7 +68,7 @@ void BSRotAccumTransfInterpolator::SaveBinary(NiStream& arStream)
 }
 }   // namespace ns_BSRotAccumTransfInterpolator_SaveBinary
 
-// @f4 0x141c49310
+// @f4 0x141c49310  gamebryo/corelibs/nianimation/BSRotAccumTransfInterpolator.cpp:109
 void NiTransformInterpolator_IsEqual();
 
 void BSRotAccumTransfInterpolator_IsEqual(void)
@@ -77,7 +77,7 @@ void BSRotAccumTransfInterpolator_IsEqual(void)
     return;
 }
 
-// @f4 0x141c49320
+// @f4 0x141c49320  gamebryo/corelibs/nianimation/BSRotAccumTransfInterpolator.cpp:54
 namespace ns_BSRotAccumTransfInterpolator_CreateObject {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -181,7 +181,7 @@ NiObject* BSRotAccumTransfInterpolator::CreateObject()
 }
 }   // namespace ns_BSRotAccumTransfInterpolator_CreateObject
 
-// @f4 0x141c49510
+// @f4 0x141c49510  gamebryo/corelibs/nianimation/BSRotAccumTransfInterpolator.cpp:124
 namespace ns_BSRotAccumTransfInterpolator_CopyMembers {
 struct BSRotAccumTransfInterpolator;
 struct Arg1;
@@ -218,7 +218,7 @@ void BSRotAccumTransfInterpolator::CopyMembers(Arg1* pkDest)
 }
 }   // namespace ns_BSRotAccumTransfInterpolator_CopyMembers
 
-// @f4 0x141c49550
+// @f4 0x141c49550  gamebryo/corelibs/nianimation/BSRotAccumTransfInterpolator.cpp:32
 namespace ns_BSRotAccumTransfInterpolator_ctor {
 struct BSRotAccumTransfInterpolator;
 
@@ -251,7 +251,7 @@ BSRotAccumTransfInterpolator* BSRotAccumTransfInterpolator_ctor(BSRotAccumTransf
 }
 }   // namespace ns_BSRotAccumTransfInterpolator_ctor
 
-// @f4 0x141c495a0
+// @f4 0x141c495a0  gamebryo/corelibs/nianimation/BSRotAccumTransfInterpolator.cpp:36
 namespace ns_BSRotAccumTransfInterpolator_ctor_NiTransformInterpolator {
 // src: PC_PDB_2019 0x141c495a0 BSRotAccumTransfInterpolator::BSRotAccumTransfInterpolator(NiTransformInterpolator*)
 
@@ -331,7 +331,7 @@ BSRotAccumTransfInterpolator_ctor_NiTransformInterpolator::BSRotAccumTransfInter
 }
 }   // namespace ns_BSRotAccumTransfInterpolator_ctor_NiTransformInterpolator
 
-// @f4 0x141c49600
+// @f4 0x141c49600  gamebryo/corelibs/nianimation/BSRotAccumTransfInterpolator.cpp:51
 namespace ns_BSRotAccumTransfInterpolator_dtor {
 class NiRefObject
 {
@@ -361,7 +361,7 @@ void BSRotAccumTransfInterpolator_dtor(BSRotAccumTransfInterpolator* apThis)
 }
 }   // namespace ns_BSRotAccumTransfInterpolator_dtor
 
-// @f4 0x141c499b0
+// @f4 0x141c499b0  gamebryo/corelibs/nianimation/BSRotAccumTransfInterpolator.cpp:54
 // Same code as 0x14019c020 (matched). Original name unknown.
 void BSRotAccumTransfInterpolator_CreateObject();
 
@@ -421,7 +421,7 @@ BSRotAccumTransfInterpolator* BSRotAccumTransfInterpolator::BSRotAccumTransfInte
 }
 }   // namespace ns_BSRotAccumTransfInterpolator_scalar_deleting_dtor
 
-// @f4 0x141c49a40
+// @f4 0x141c49a40  gamebryo/corelibs/nianimation/BSRotAccumTransfInterpolator.h:33
 namespace ns_BSRotAccumTransfInterpolator_GetRTTI {
 extern const NiRTTI BSRotAccumTransfInterpolator_ms_RTTI;
 
@@ -437,7 +437,7 @@ const NiRTTI* BSRotAccumTransfInterpolator::GetRTTI() const
 }
 }   // namespace ns_BSRotAccumTransfInterpolator_GetRTTI
 
-// @f4 0x141c49a50
+// @f4 0x141c49a50  gamebryo/corelibs/nianimation/BSRotAccumTransfInterpolator.h:47
 void NiInterpolator_Update();
 
 void BSRotAccumTransfInterpolator_Update(void)
@@ -446,7 +446,7 @@ void BSRotAccumTransfInterpolator_Update(void)
     return;
 }
 
-// @f4 0x141c49a60
+// @f4 0x141c49a60  gamebryo/corelibs/nianimation/BSRotAccumTransfInterpolator.h:49
 void NiInterpolator_Update_NiColorA();
 
 void BSRotAccumTransfInterpolator_Update_NiColorA(void)
@@ -455,7 +455,7 @@ void BSRotAccumTransfInterpolator_Update_NiColorA(void)
     return;
 }
 
-// @f4 0x141c49a70
+// @f4 0x141c49a70  gamebryo/corelibs/nianimation/BSRotAccumTransfInterpolator.h:48
 void NiInterpolator_Update_NiPoint3();
 
 void BSRotAccumTransfInterpolator_Update_NiPoint3(void)
@@ -464,7 +464,7 @@ void BSRotAccumTransfInterpolator_Update_NiPoint3(void)
     return;
 }
 
-// @f4 0x141c49a80
+// @f4 0x141c49a80  gamebryo/corelibs/nianimation/BSRotAccumTransfInterpolator.h:50
 void NiInterpolator_Update_NiQuaternion();
 
 void BSRotAccumTransfInterpolator_Update_NiQuaternion(void)
@@ -473,7 +473,7 @@ void BSRotAccumTransfInterpolator_Update_NiQuaternion(void)
     return;
 }
 
-// @f4 0x141c49a90
+// @f4 0x141c49a90  gamebryo/corelibs/nianimation/BSRotAccumTransfInterpolator.h:46
 void NiInterpolator_Update_bool();
 
 void BSRotAccumTransfInterpolator_Update_bool(void)
@@ -482,7 +482,7 @@ void BSRotAccumTransfInterpolator_Update_bool(void)
     return;
 }
 
-// @f4 0x142af1dd0
+// @f4 0x142af1dd0  gamebryo/corelibs/nianimation/BSRotAccumTransfInterpolator.cpp:25
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSRotAccumTransfInterpolator_ms_RTTI;

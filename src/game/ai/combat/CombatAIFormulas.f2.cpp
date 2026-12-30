@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "types/CombatAIFormulas.h"
 
-// @f4 0x14123ba50
+// @f4 0x14123ba50  game/ai/combat/CombatAIFormulas.cpp:138
 // Maps value from [inMin, inMax] onto [outMin, outMax], clamping to the output range.
 // src: reasoned name (a clamped linear range remap)
 float MapRangeClamped(float afValue, float afInputRangeMin, float afInputRangeMax, float afOutputRangeMin, float afOutputRangeMax)
@@ -15,7 +15,7 @@ float MapRangeClamped(float afValue, float afInputRangeMin, float afInputRangeMa
     return (afOutputRangeMax - afOutputRangeMin) * t + afOutputRangeMin;
 }
 
-// @f4 0x14123bad0
+// @f4 0x14123bad0  game/ai/combat/CombatAIFormulas.cpp:169
 extern float real_3f800000;
 
 float CombatAIFormulas::Interpolate(float afValue, float afMinValue, float afMidValue, float afMaxValue,

@@ -4,7 +4,7 @@
 #include <windows.h>
 #include <string.h>
 
-// @f4 0x142272200
+// @f4 0x142272200  Scaleform/gfx/GFx_PlayerTasks.cpp:248
 namespace ns_Scaleform_GFx_LoadQueueEntryMT_LoadBinary_ctor {
 // GFx::LoadQueueEntryMT_LoadBinary vftable
 extern const void* const Scaleform_GFx_LoadQueueEntryMT_LoadBinary_vftable[];
@@ -247,7 +247,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_LoadQueueEntryMT_LoadBinary_ctor
 
-// @f4 0x142272360
+// @f4 0x142272360  Scaleform/gfx/GFx_PlayerTasks.cpp:156
 namespace ns_Scaleform_GFx_LoadQueueEntryMT_LoadVars_ctor {
 // GFx::LoadQueueEntryMT_LoadVars vftable
 extern const void* const Scaleform_GFx_LoadQueueEntryMT_LoadVars_vftable[];
@@ -490,7 +490,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_LoadQueueEntryMT_LoadVars_ctor
 
-// @f4 0x1422724c0
+// @f4 0x1422724c0  Scaleform/gfx/GFx_PlayerTasks.cpp:102
 #pragma push_macro("SF_NOVTABLE")
 namespace ns_Scaleform_GFx_LoadVarsTask_ctor {
 // __declspec(novtable) (spelled as a macro so the lint sees these as class bodies)
@@ -613,7 +613,7 @@ namespace Scaleform
 }   // namespace ns_Scaleform_GFx_LoadVarsTask_ctor
 #pragma pop_macro("SF_NOVTABLE")
 
-// @f4 0x142272570
+// @f4 0x142272570  Scaleform/gfx/GFx_PlayerTasks.cpp:40
 #pragma push_macro("SF_NOVTABLE")
 namespace ns_Scaleform_GFx_MoviePreloadTask_ctor {
 #define SF_NOVTABLE __declspec(novtable)
@@ -1247,7 +1247,7 @@ LoadVarsTask::~LoadVarsTask()
 }}  // namespace Scaleform::GFx
 }   // namespace ns_Scaleform_GFx_LoadVarsTask_dtor
 
-// @f4 0x142272d00
+// @f4 0x142272d00  Scaleform/gfx/GFx_PlayerTasks.cpp:198
 namespace ns_Scaleform_GFx_LoadBinaryTask_Execute {
 // src: PC_PDB_2019 0x142272d00 (function name, class names)
 // src: PDB 1.10.155 (member, local and helper names, layouts, base classes, virtual slots, enum values, template arguments)
@@ -1558,7 +1558,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_LoadBinaryTask_Execute
 
-// @f4 0x142272e20
+// @f4 0x142272e20  Scaleform/gfx/GFx_PlayerTasks.cpp:106
 namespace ns_Scaleform_GFx_LoadVarsTask_Execute {
 // src: PC_PDB_2019 0x142272e20 (function name, class names)
 // src: PDB 1.10.155 (members, parameter and helper names, layouts, base classes, enum values, virtual slots)
@@ -1786,7 +1786,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_LoadVarsTask_Execute
 
-// @f4 0x142272f40
+// @f4 0x142272f40  Scaleform/gfx/GFx_PlayerTasks.cpp:53
 namespace ns_Scaleform_GFx_MoviePreloadTask_Execute {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_PlayerTasks.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -2277,7 +2277,7 @@ void MoviePreloadTask::Execute()
 }}
 }   // namespace ns_Scaleform_GFx_MoviePreloadTask_Execute
 
-// @f4 0x142273250
+// @f4 0x142273250  Scaleform/gfx/GFx_PlayerTasks.cpp:263
 namespace ns_Scaleform_GFx_LoadQueueEntryMT_LoadBinary_LoadFinished {
 namespace Scaleform
 {
@@ -2478,7 +2478,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_LoadQueueEntryMT_LoadBinary_LoadFinished
 
-// @f4 0x142273320
+// @f4 0x142273320  Scaleform/gfx/GFx_PlayerTasks.cpp:171
 namespace ns_Scaleform_GFx_LoadQueueEntryMT_LoadVars_LoadFinished {
 // src: PC_PDB_2019 0x142273320
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_PlayerTasks.cpp line 170 (LoadQueueEntryMT_LoadVars::LoadFinished)

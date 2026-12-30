@@ -8,7 +8,7 @@
 #include "shared/hkbEventProperty.h"
 #include "types/hkbEventPayload.h"
 
-// @f4 0x141748d10
+// @f4 0x141748d10  Havok/common/serialize/util/hkRootLevelContainer.cpp:18
 namespace ns_hkRootLevelContainer_NamedVariant_ctor_hkVariant {
 struct hkVariant;
 
@@ -92,7 +92,7 @@ hkRootLevelContainer::NamedVariant::NamedVariant(const char* name, const hkVaria
 }
 }   // namespace ns_hkRootLevelContainer_NamedVariant_ctor_hkVariant
 
-// @f4 0x141748e80
+// @f4 0x141748e80  Havok/common/serialize/util/hkRootLevelContainer.cpp:24
 namespace ns_hkRootLevelContainer_NamedVariant_ctor_hkFinishLoadedObjectFlag {
 // src: PC_PDB_2019 0x141748e80 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
@@ -118,7 +118,7 @@ hkRootLevelContainer::NamedVariant::NamedVariant(hkFinishLoadedObjectFlag f)
 }
 }   // namespace ns_hkRootLevelContainer_NamedVariant_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x1417490b0
+// @f4 0x1417490b0  Havok/common/base/container/array/hkArrayUtil.inl:66
 namespace ns_hkArrayUtil_destruct_hkRootLevelContainer_NamedVariant {
 
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
@@ -171,7 +171,7 @@ struct Elem
 template void hkArrayUtil::destruct<Elem>(Elem* p, int n, hkTrait::TraitBool<0> aTrait);
 }   // namespace ns_hkArrayUtil_destruct_hkRootLevelContainer_NamedVariant
 
-// @f4 0x1417491b0
+// @f4 0x1417491b0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkRootLevelContainer_NamedVariant_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x1417491b0
 class hkContainerHeapAllocator
@@ -238,7 +238,7 @@ hkArray<T, A>::~hkArray()
 template hkArray<Elem, hkContainerHeapAllocator>::~hkArray();
 }   // namespace ns_hkArray_hkRootLevelContainer_NamedVariant_hkContainerHeapAllocator_dtor
 
-// @f4 0x1417494a0
+// @f4 0x1417494a0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkRootLevelContainer_NamedVariant_clearAndDeallocate {
 typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
@@ -318,7 +318,7 @@ public:
 template void hkArrayBase<hkRootLevelContainer::NamedVariant>::_clearAndDeallocate(hkMemoryAllocator& alloc);
 }   // namespace ns_hkArrayBase_hkRootLevelContainer_NamedVariant_clearAndDeallocate
 
-// @f4 0x141749590
+// @f4 0x141749590  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hkRootLevelContainer_NamedVariant_clear {
 typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
@@ -371,7 +371,7 @@ public:
 template void hkArrayBase<hkRootLevelContainer::NamedVariant>::clear();
 }   // namespace ns_hkArrayBase_hkRootLevelContainer_NamedVariant_clear
 
-// @f4 0x141749660
+// @f4 0x141749660  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkRootLevelContainer {
 // src: PC_PDB_2019 0x141749660
 class hkContainerHeapAllocator

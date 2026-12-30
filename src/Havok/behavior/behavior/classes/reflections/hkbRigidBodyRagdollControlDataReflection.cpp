@@ -6,7 +6,7 @@
 #include <intrin.h>
 #include <cstdint>
 
-// @f4 0x141de9680
+// @f4 0x141de9680  Havok/behavior/behavior/classes/reflections/hkbRigidBodyRagdollControlDataReflection.cpp:257
 extern unsigned char hkbKeyFrameControlDataClass[];
 
 void* hkbKeyFrameControlData_staticClass()
@@ -14,7 +14,7 @@ void* hkbKeyFrameControlData_staticClass()
     return hkbKeyFrameControlDataClass;
 }
 
-// @f4 0x141de9690
+// @f4 0x141de9690  Havok/behavior/behavior/classes/reflections/hkbRigidBodyRagdollControlDataReflection.cpp:356
 extern unsigned char hkbRigidBodyRagdollControlDataClass[];
 
 void* hkbRigidBodyRagdollControlData_staticClass()
@@ -22,27 +22,27 @@ void* hkbRigidBodyRagdollControlData_staticClass()
     return hkbRigidBodyRagdollControlDataClass;
 }
 
-// @f4 0x141de96a0
+// @f4 0x141de96a0  Havok/behavior/behavior/classes/reflections/hkbRigidBodyRagdollControlDataReflection.cpp:264
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthkbKeyFrameControlData() {
 }
 
-// @f4 0x141de96b0
+// @f4 0x141de96b0  Havok/behavior/behavior/classes/reflections/hkbRigidBodyRagdollControlDataReflection.cpp:270
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkbKeyFrameControlData() {
 }
 
-// @f4 0x141de96c0
+// @f4 0x141de96c0  Havok/behavior/behavior/classes/reflections/hkbRigidBodyRagdollControlDataReflection.cpp:363
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthkbRigidBodyRagdollControlData() {
 }
 
-// @f4 0x141de96d0
+// @f4 0x141de96d0  Havok/behavior/behavior/classes/reflections/hkbRigidBodyRagdollControlDataReflection.cpp:369
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkbRigidBodyRagdollControlData() {
 }
 
-// @f4 0x141de96e0
+// @f4 0x141de96e0  Havok/behavior/behavior/modifier/ragdoll/hkbRigidBodyRagdollControlData.h:125
 struct Obj
 {
     void* hkbKeyFrameControlData_ctor();
@@ -53,7 +53,7 @@ void* Obj::hkbKeyFrameControlData_ctor()
     return this;
 }
 
-// @f4 0x141de96f0
+// @f4 0x141de96f0  Havok/behavior/behavior/modifier/ragdoll/hkbRigidBodyRagdollControlData.h:159
 namespace ns_hkbRigidBodyRagdollControlData_ctor {
 class hkbRigidBodyRagdollControlData {
 public:
@@ -65,7 +65,7 @@ hkbRigidBodyRagdollControlData::hkbRigidBodyRagdollControlData(class hkFinishLoa
 }
 }   // namespace ns_hkbRigidBodyRagdollControlData_ctor
 
-// @f4 0x141de9700
+// @f4 0x141de9700  Havok/behavior/behavior/modifier/ragdoll/hkbRigidBodyRagdollControlData.h:21
 namespace ns_hkbKeyFrameControlData_operator_new {
 // src: PC_PDB_2019 0x141de9700
 class hkbRigidBodyRagdollControlData {
@@ -79,13 +79,13 @@ void * hkbRigidBodyRagdollControlData::operator new(unsigned __int64, void * arg
 }
 }   // namespace ns_hkbKeyFrameControlData_operator_new
 
-// @f4 0x141de9710
+// @f4 0x141de9710  Havok/behavior/behavior/modifier/ragdoll/hkbRigidBodyRagdollControlData.h:134
 void* hkbRigidBodyRagdollControlData_operator_new(__int64, void* p)
 {
     return p;
 }
 
-// @f4 0x142b015b0
+// @f4 0x142b015b0  Havok/behavior/behavior/classes/reflections/hkbRigidBodyRagdollControlDataReflection.cpp:254
 extern unsigned char hkbKeyFrameControlDataClass_Members[];
 extern const char hkbKeyFrameControlData_Default[];
 extern unsigned char hkbKeyFrameControlDataClass[];
@@ -97,7 +97,7 @@ void init_hkbKeyFrameControlDataClass()
     hkClass_ctor(hkbKeyFrameControlDataClass, "hkbKeyFrameControlData", 0, 48, 0, 0, 0, 0, hkbKeyFrameControlDataClass_Members, 12, hkbKeyFrameControlData_Default, 0, 0, 0);
 }
 
-// @f4 0x142b01620
+// @f4 0x142b01620  Havok/behavior/behavior/classes/reflections/hkbRigidBodyRagdollControlDataReflection.cpp:353
 extern unsigned char hkbRigidBodyRagdollControlData_Default[];
 extern unsigned char hkbRigidBodyRagdollControlDataClass_Members[];
 extern unsigned char hkbRigidBodyRagdollControlDataClass[];

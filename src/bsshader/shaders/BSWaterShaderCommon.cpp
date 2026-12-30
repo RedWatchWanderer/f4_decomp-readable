@@ -5,7 +5,7 @@
 #include "MemoryManager.h"
 #include <stdlib.h>
 
-// @f4 0x1428dfbb0
+// @f4 0x1428dfbb0  bsshader/shaders/BSWaterShaderCommon.cpp:22
 // Returns the name of a water shader vertex constant by index.  src: a string in the executable (the default case
 // names the function)
 
@@ -36,7 +36,7 @@ namespace BSWaterShaderVertexConstants
 	}
 }
 
-// @f4 0x1428dfc40
+// @f4 0x1428dfc40  bsshader/shaders/BSWaterShaderCommon.cpp:42
 int BSWaterShaderVertexConstants_GetPerGeometryRegisterCount(unsigned int auiIndex)
 {
     switch (auiIndex)
@@ -62,7 +62,7 @@ int BSWaterShaderVertexConstants_GetPerGeometryRegisterCount(unsigned int auiInd
     }
 }
 
-// @f4 0x1428dfca0
+// @f4 0x1428dfca0  bsshader/shaders/BSWaterShaderCommon.cpp:62
 extern uint8_t str_SSLRParams0[];
 extern uint8_t str_SSLRParams1[];
 extern uint8_t str_VPOSOffset[];
@@ -152,7 +152,7 @@ uint8_t * BSWaterShaderPixelConstants_GetString(uint32_t auiIndex)
   }
 }
 
-// @f4 0x1428dfe10
+// @f4 0x1428dfe10  bsshader/shaders/BSWaterShaderCommon.cpp:103
 // BSWaterShaderPixelConstants_GetSize (src: reasoned from jump-table dispatch in the executable).
 // Returns a small category code for an unsigned selector.
 int BSWaterShaderPixelConstants_GetSize(unsigned int auiIndex)
@@ -189,7 +189,7 @@ int BSWaterShaderPixelConstants_GetSize(unsigned int auiIndex)
     }
 }
 
-// @f4 0x1428dfeb0
+// @f4 0x1428dfeb0  bsshader/shaders/BSWaterShaderCommon.cpp:144
 extern "C" char str_Add_your_constant_to_BSWaterShaderSample[];
 
 // BSWaterShaderSamplers_GetString (src: reasoned from the sampler-name jump table in the executable).
@@ -213,7 +213,7 @@ char const* BSWaterShaderSamplers_GetString(unsigned int auiIndex)
     }
 }
 
-// @f4 0x1428dff70
+// @f4 0x1428dff70  bsshader/shaders/BSWaterShaderCommon.cpp:176
 struct ShaderMacro {
     const char* name;
     const char* definition;
@@ -339,11 +339,11 @@ ShaderMacro* BSWaterShaderMacros_Get(unsigned auiTechniqueID, ShaderMacro* apMac
     return apMacros;
 }
 
-// @f4 0x1428e01c0
+// @f4 0x1428e01c0  bsshader/shaders/BSWaterShaderCommon.cpp:253
 // Returns argument 1 unchanged.
 int BSWaterShaderMacros_GetVertexShaderID(unsigned int auiID) { return auiID; }
 
-// @f4 0x1428e01d0
+// @f4 0x1428e01d0  bsshader/shaders/BSWaterShaderCommon.cpp:259
 // Keeps only the 4-bit field at bit 13 when it is 9 or 10; other values pass unchanged.
 uint32_t BSWaterShaderMacros_GetPixelShaderID(uint32_t auiID)
 {
@@ -354,5 +354,5 @@ uint32_t BSWaterShaderMacros_GetPixelShaderID(uint32_t auiID)
     return auiID;
 }
 
-// @f4 0x1428e01f0
+// @f4 0x1428e01f0  bsshader/shaders/BSWaterShaderCommon.cpp:270
 int BSWaterShaderMacros_GetShaderVersion(void* self) { return 26; }

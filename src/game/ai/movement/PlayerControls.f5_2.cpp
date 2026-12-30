@@ -15,7 +15,7 @@
 #include "types/BSInputEnableManager.h"
 #include "types/BGSSoundDescriptorForm.h"
 
-// @f4 0x140f49160
+// @f4 0x140f49160  game/ai/movement/PlayerControls.cpp:1090
 namespace ns_AttackBlockHandler_HandleEvent {
 // src: PC_PDB_2019 0x140f49160
 // AttackBlockHandler::HandleEvent: feeds one button event into the attack handlers. A debounced release is
@@ -291,7 +291,7 @@ void AttackBlockHandler::HandleEvent(const ButtonEvent* apEvent)
 }
 }   // namespace ns_AttackBlockHandler_HandleEvent
 
-// @f4 0x140f4a130
+// @f4 0x140f4a130  game/ai/movement/PlayerControls.cpp:2218
 namespace ns_SneakHandler_HandleEvent {
 class BSFixedString
 {
@@ -478,7 +478,7 @@ void SneakHandler::HandleEvent(const ButtonEvent* apEvent)
 }
 }   // namespace ns_SneakHandler_HandleEvent
 
-// @f4 0x140f4aac0
+// @f4 0x140f4aac0  game/ai/movement/PlayerControls.cpp:1931
 namespace ns_ActivateHandler_HandleNormalActivate {
 class InputEvent
 {

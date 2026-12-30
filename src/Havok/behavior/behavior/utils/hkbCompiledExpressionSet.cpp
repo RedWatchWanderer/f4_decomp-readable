@@ -13,7 +13,7 @@
 #include "shared/ValueBuffer.h"
 #include "shared/hkObj.h"
 
-// @f4 0x141a62470
+// @f4 0x141a62470  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:1199
 namespace ns_hkMath_quadSin_hkbCompiledExpressionSet {
 // src: PC_PDB_2019 0x14192d7a0
 // Source: the shared hkPlanarPrelude.h in the f4check kit defines hkMath::quadSin; this is
@@ -108,7 +108,7 @@ __m128 quadSin(const __m128& inX)
 }  // namespace hkMath
 }   // namespace ns_hkMath_quadSin_hkbCompiledExpressionSet
 
-// @f4 0x141a625c0
+// @f4 0x141a625c0  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:1415
 namespace ns_hkMath_quadCos_hkbCompiledExpressionSet {
 extern "C" __declspec(align(16)) const float hkMath_hkSse_sinCoeff0[4];
 extern "C" const __m128 hkMath_hkSse_sinCoeff1;
@@ -193,7 +193,7 @@ __m128 quadCos(const __m128& inX) {
 }  // namespace hkMath
 }   // namespace ns_hkMath_quadCos_hkbCompiledExpressionSet
 
-// @f4 0x141a626f0
+// @f4 0x141a626f0  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:1831
 // src: hkMath_quadAsin_hkbCompiledExpressionSet (248 B, weak-key family 6068755f4a10a7ec, 5 open members; members differ only in the
 // six polynomial constants, which sit in one 96-byte table per function).
 //
@@ -249,7 +249,7 @@ extern "C" __m128 hkMath_quadAsin_hkbCompiledExpressionSet(const __m128* apIn)
     return _mm_xor_ps(vResult, vSign);
 }
 
-// @f4 0x141a627f0
+// @f4 0x141a627f0  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:2043
 namespace ns_hkMath_quadAcos_hkbCompiledExpressionSet {
 extern "C" const __m128 hkMath_hkSse_signMask;
 extern "C" const __m128 hkMath_hkSse_piOver2;
@@ -302,7 +302,7 @@ __m128 quadAcos(__m128 xx) {
 }  // namespace hkMath
 }   // namespace ns_hkMath_quadAcos_hkbCompiledExpressionSet
 
-// @f4 0x141a62910
+// @f4 0x141a62910  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:2110
 namespace ns_hkMath_sin_hkbCompiledExpressionSet {
 extern "C" const __m128 hkMath_hkSse_sinCoeff0;
 extern "C" const __m128 hkMath_hkSse_sinCoeff1;
@@ -392,7 +392,7 @@ float sin(float r) {
 }  // namespace hkMath
 }   // namespace ns_hkMath_sin_hkbCompiledExpressionSet
 
-// @f4 0x141a62a60
+// @f4 0x141a62a60  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:2124
 namespace ns_hkMath_cos_hkbCompiledExpressionSet {
 extern "C" const __m128 hkMath_hkSse_sinCoeff0;
 extern "C" const __m128 hkMath_hkSse_sinCoeff1;
@@ -485,7 +485,7 @@ float cos(float r) {
 }  // namespace hkMath
 }   // namespace ns_hkMath_cos_hkbCompiledExpressionSet
 
-// @f4 0x141a62ba0
+// @f4 0x141a62ba0  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:2138
 namespace ns_hkMath_asin_hkbCompiledExpressionSet {
 // Reasoned: Havok's hkMath::asin(hkReal), the SSE quadAsin polynomial on lane 0 (the expression set's asin
 // operator): |x| clamped to 1; near 0 it returns x itself, above 0.5 it uses asin(x) = pi/2 - 2*asin(sqrt((1-x)/2)),
@@ -535,7 +535,7 @@ float hkMath::asin(float r)
 }
 }   // namespace ns_hkMath_asin_hkbCompiledExpressionSet
 
-// @f4 0x141a62cb0
+// @f4 0x141a62cb0  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:2156
 namespace ns_hkMath_acos_hkbCompiledExpressionSet {
 // src: PC_PDB_2019 0x14187a520
 
@@ -594,7 +594,7 @@ __m128 acos(float r)
 } // namespace hkMath
 }   // namespace ns_hkMath_acos_hkbCompiledExpressionSet
 
-// @f4 0x141a62df0
+// @f4 0x141a62df0  Havok/behavior/behavior/utils/hkbCompiledExpressionSet.cpp:117
 namespace ns_hkbCompiledExpressionSet_ctor {
 // Stand-in layouts for the Havok classes this constructor initialises.
 // hkbCompiledExpressionSet is 56 bytes with hkReferencedObject as its base at 0;
@@ -639,7 +639,7 @@ hkbCompiledExpressionSet::hkbCompiledExpressionSet()
 }
 }   // namespace ns_hkbCompiledExpressionSet_ctor
 
-// @f4 0x141a64ea0
+// @f4 0x141a64ea0  Havok/behavior/behavior/utils/hkbCompiledExpressionSet.cpp:1348
 namespace ns_hkbCompiledExpressionSet_getVariables {
 // src: PC_PDB_2019 0x141a64ea0
 class hkMemoryAllocator;
@@ -675,7 +675,7 @@ void hkbCompiledExpressionSet::getVariables(hkPointerMap<int, bool, hkContainerH
 }
 }   // namespace ns_hkbCompiledExpressionSet_getVariables
 
-// @f4 0x141a65260
+// @f4 0x141a65260  Havok/behavior/behavior/utils/hkbCompiledExpressionSet.cpp:966
 namespace ns_hkbCompiledExpressionSet_getNextOperatorToken {
 
 
@@ -877,7 +877,7 @@ bool hkbCompiledExpressionSet::getNextOperatorToken(const hkStringBuf& expressio
 }
 }   // namespace ns_hkbCompiledExpressionSet_getNextOperatorToken
 
-// @f4 0x141a654b0
+// @f4 0x141a654b0  Havok/behavior/behavior/utils/hkbCompiledExpressionSet.cpp:1111
 namespace ns_hkbCompiledExpressionSet_getNextFunctionOperatorToken {
 class hkStringBuf;
 struct StrBufView {
@@ -927,7 +927,7 @@ bool hkbCompiledExpressionSet::getNextFunctionOperatorToken(const hkStringBuf &e
 }
 }   // namespace ns_hkbCompiledExpressionSet_getNextFunctionOperatorToken
 
-// @f4 0x141a656f0
+// @f4 0x141a656f0  Havok/behavior/behavior/utils/hkbCompiledExpressionSet.cpp:1278
 namespace ns_hkbCompiledExpressionSet_isNextCharacterOperand {
 class hkbCompiledExpressionSet;
 extern void* OPERATORS_2;
@@ -961,7 +961,7 @@ bool hkbCompiledExpressionSet_isNextCharacterOperand(hkbCompiledExpressionSet* s
 }
 }   // namespace ns_hkbCompiledExpressionSet_isNextCharacterOperand
 
-// @f4 0x141a65750
+// @f4 0x141a65750  Havok/behavior/behavior/utils/hkbCompiledExpressionSet.cpp:1227
 namespace ns_hkbCompiledExpressionSet_isOperatorLeftAssociative {
 // src: PC_PDB_2019 0x141a65750
 class hkbCompiledExpressionSet
@@ -1078,7 +1078,7 @@ bool hkbCompiledExpressionSet::isOperatorLeftAssociative(Token::Operator op)
 }
 }   // namespace ns_hkbCompiledExpressionSet_isOperatorLeftAssociative
 
-// @f4 0x141a657c0
+// @f4 0x141a657c0  Havok/behavior/behavior/utils/hkbCompiledExpressionSet.cpp:1298
 bool hkbCompiledExpressionSet_isTokenFunction(unsigned int, int formType)
 {
     if ((unsigned int)formType > 0x2b)
@@ -1089,7 +1089,7 @@ bool hkbCompiledExpressionSet_isTokenFunction(unsigned int, int formType)
     return false;
 }
 
-// @f4 0x141a657f0
+// @f4 0x141a657f0  Havok/behavior/behavior/utils/hkbCompiledExpressionSet.cpp:1175
 class hkbCompiledExpressionSet {
 public:
   struct Token {
@@ -1201,7 +1201,7 @@ int hkbCompiledExpressionSet::getPrecedence(Token::Operator op) {
   }
 }
 
-// @f4 0x141a65890
+// @f4 0x141a65890  Havok/behavior/behavior/utils/hkbCompiledExpressionSet.cpp:1306
 int hkbCompiledExpressionSet_getFunctionArgumentCount(uint8_t *self,int op)
 {
     switch(op) {
@@ -1242,7 +1242,7 @@ int hkbCompiledExpressionSet_getFunctionArgumentCount(uint8_t *self,int op)
     }
 }
 
-// @f4 0x141a65920
+// @f4 0x141a65920  Havok/behavior/behavior/utils/hkbCompiledExpressionSet.cpp:550
 namespace ns_getVariableValue {
 // getVariableValue // src: reasoned -- hkbCompiledExpressionSet expression token evaluator
 typedef struct {
@@ -1280,7 +1280,7 @@ float getVariableValue(Tok** variableInfos, Holder const* variableValues, int co
 }
 }   // namespace ns_getVariableValue
 
-// @f4 0x141a659f0
+// @f4 0x141a659f0  Havok/common/base/container/array/hkArrayUtil.inl:15
 void hkArrayUtil_construct_hkbCompiledExpressionSet_Token(uint32_t *t,int n)
 {
   int64_t value1;
@@ -1299,7 +1299,7 @@ void hkArrayUtil_construct_hkbCompiledExpressionSet_Token(uint32_t *t,int n)
   return;
 }
 
-// @f4 0x141a65a20
+// @f4 0x141a65a20  Havok/common/base/container/array/hkArrayUtil.inl:33
 void hkArrayUtil_constructWithCopy_hkbCompiledExpressionSet_Token(uint64_t *t,int n,uint64_t *tcopy)
 {
   int64_t value1;
@@ -1317,18 +1317,18 @@ void hkArrayUtil_constructWithCopy_hkbCompiledExpressionSet_Token(uint64_t *t,in
   return;
 }
 
-// @f4 0x141a65a40
+// @f4 0x141a65a40  Havok/common/base/container/array/hkArrayUtil.inl:66
 void hkArrayUtil_destruct_hkbCompiledExpressionSet_Token()
 {
 }
 
-// @f4 0x141a65a50
+// @f4 0x141a65a50  Havok/common/base/types/hkBaseTypes.h:57
 // hkAddByteOffsetConst_hkbCompiledExpressionSet_Token: adds a byte offset to a buffer pointer.
 char* hkAddByteOffsetConst_hkbCompiledExpressionSet_Token(char* a, size_t b) {
     return a + b;
 }
 
-// @f4 0x141a65a60
+// @f4 0x141a65a60  Havok/common/base/algorithm/sort/hkSort.h:20
 void hkAlgorithm_swap_float(float* a, float* b)
 {
     float temp = *a;
@@ -1336,7 +1336,7 @@ void hkAlgorithm_swap_float(float* a, float* b)
     *b = temp;
 }
 
-// @f4 0x141a65a70
+// @f4 0x141a65a70  Havok/common/base/container/array/hkarray.h:308
 namespace ns_hkArray_hkbCompiledExpressionSet_Token_hkContainerHeapAllocator_ctor {
 struct Object;
 
@@ -1357,7 +1357,7 @@ Object* hkArray_hkbCompiledExpressionSet_Token_hkContainerHeapAllocator_ctor(Obj
 }
 }   // namespace ns_hkArray_hkbCompiledExpressionSet_Token_hkContainerHeapAllocator_ctor
 
-// @f4 0x141a65a90
+// @f4 0x141a65a90  Havok/common/base/container/array/hkarray.inl:114
 namespace ns_hkArrayBase_hkbCompiledExpressionSet_Token_ctor {
 struct Object;
 
@@ -1378,7 +1378,7 @@ Object* hkArrayBase_hkbCompiledExpressionSet_Token_ctor(Object* apArg1)
 }
 }   // namespace ns_hkArrayBase_hkbCompiledExpressionSet_Token_ctor
 
-// @f4 0x141a65ab0
+// @f4 0x141a65ab0  Havok/common/base/types/hkBaseTypes.h:753
 namespace ns_hkEnum_hkbCompiledExpressionSet_Token_Operator_signed_char_ctor {
 // src: PC_PDB_2019 0x141a65ab0
 // hkEnum<enum hkbCompiledExpressionSet::Token::TokenType, signed char>::hkEnum(e)
@@ -1396,7 +1396,7 @@ struct Token {
 template struct hkEnum<hkbCompiledExpressionSet::Token::TokenType, signed char>;
 }   // namespace ns_hkEnum_hkbCompiledExpressionSet_Token_Operator_signed_char_ctor
 
-// @f4 0x141a65ac0
+// @f4 0x141a65ac0  Havok/common/base/types/hkBaseTypes.h:753
 namespace ns_hkEnum_hkbCompiledExpressionSet_Token_TokenType_signed_char_ctor {
 // The original is the constructor of hkEnum<TokenType, signed char>: it stores the
 // enum value in its one-byte field and returns the object.
@@ -1421,7 +1421,7 @@ hkEnumStorage* hkEnum_hkbCompiledExpressionSet_Token_TokenType_signed_char_ctor(
 }
 }   // namespace ns_hkEnum_hkbCompiledExpressionSet_Token_TokenType_signed_char_ctor
 
-// @f4 0x141a65ad0
+// @f4 0x141a65ad0  Havok/behavior/behavior/utils/hkbCompiledExpressionSet.h:65
 namespace ns_hkbCompiledExpressionSet_Token_ctor {
 // src: PC_PDB_2019 0x141a65ad0 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
@@ -1460,7 +1460,7 @@ hkbCompiledExpressionSet::Token::Token()
 }
 }   // namespace ns_hkbCompiledExpressionSet_Token_ctor
 
-// @f4 0x141a65ae0
+// @f4 0x141a65ae0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkbCompiledExpressionSet_Token_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x141a65ae0)
 
@@ -1507,7 +1507,7 @@ void hkbCompiledExpressionSet_dtor(hkbCompiledExpressionSet* self)
 }
 }   // namespace ns_hkbCompiledExpressionSet_dtor
 
-// @f4 0x141a65bf0
+// @f4 0x141a65bf0  Havok/behavior/behavior/utils/hkbCompiledExpressionSet.h:32
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1551,7 +1551,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hkbCompiledExpressionSet_scalar_deleting_dtor
 
-// @f4 0x141a65d50
+// @f4 0x141a65d50  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkbCompiledExpressionSet_Token_clearAndDeallocate {
 // addr: 0x141505ed0
 // src: reasoned name
@@ -1579,7 +1579,7 @@ void hkArrayBase_hkbCompiledExpressionSet_Token_clearAndDeallocate(ValueBuffer* 
 }
 }   // namespace ns_hkArrayBase_hkbCompiledExpressionSet_Token_clearAndDeallocate
 
-// @f4 0x141a65db0
+// @f4 0x141a65db0  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkbCompiledExpressionSet_Token_pushBack {
 struct PtrArray {
     void** items;
@@ -1601,7 +1601,7 @@ void hkArrayBase_hkbCompiledExpressionSet_Token_pushBack(PtrArray* array, void* 
 }
 }   // namespace ns_hkArrayBase_hkbCompiledExpressionSet_Token_pushBack
 
-// @f4 0x141a65e10
+// @f4 0x141a65e10  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_bool_pushBack {
 // Havok's array base: storage, size and capacity with a "do not deallocate" flag; the allocator is passed
 // to every operation that allocates or frees.
@@ -1684,7 +1684,7 @@ void hkArrayBase<bool>::_pushBack(hkMemoryAllocator& alloc, bool const& t)
 }
 }   // namespace ns_hkArrayBase_bool_pushBack
 
-// @f4 0x141a65e60
+// @f4 0x141a65e60  Havok/common/base/container/array/hkarray.inl:76
 struct HashSlot;
 struct HashTable;
 
@@ -1719,7 +1719,7 @@ LocalHashSlot* hkArrayBase_hkbCompiledExpressionSet_Token_reserve(LocalHashTable
     return slot;
 }
 
-// @f4 0x141a65eb0
+// @f4 0x141a65eb0  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_hkbCompiledExpressionSet_Token_setSize {
 
 
@@ -1859,7 +1859,7 @@ public:
 template void hkArrayBase<hkbCompiledExpressionSet::Token>::_setSize(hkMemoryAllocator& alloc, int n);
 }   // namespace ns_hkArrayBase_hkbCompiledExpressionSet_Token_setSize
 
-// @f4 0x141a65f80
+// @f4 0x141a65f80  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkbCompiledExpressionSet {
 // src: PC_PDB_2019 0x140060630 (twin 0x141a65f80)
 
@@ -1874,7 +1874,7 @@ struct Elem {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_hkbCompiledExpressionSet
 
-// @f4 0x141a66030
+// @f4 0x141a66030  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_hkbCompiledExpressionSet_Token_hkContainerHeapAllocator_pushBack {
 // src: RTTI
 class Allocator;
@@ -1901,7 +1901,7 @@ void hkArray_hkbCompiledExpressionSet_Token_hkContainerHeapAllocator_pushBack(En
 }
 }   // namespace ns_hkArray_hkbCompiledExpressionSet_Token_hkContainerHeapAllocator_pushBack
 
-// @f4 0x141a66090
+// @f4 0x141a66090  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_bool_hkContainerHeapAllocator_pushBack {
 // Havok's array base: storage, size and capacity with a "do not deallocate" flag; the allocator is passed
 // to every operation that allocates or frees.
@@ -2090,7 +2090,7 @@ void hkArray<bool, hkContainerHeapAllocator>::pushBack(bool const& t)
 }
 }   // namespace ns_hkArray_bool_hkContainerHeapAllocator_pushBack
 
-// @f4 0x141a660e0
+// @f4 0x141a660e0  Havok/common/base/container/array/hkarray.h:348
 namespace ns_hkArray_hkbCompiledExpressionSet_Token_hkContainerHeapAllocator_setSize {
 class hkMemoryAllocator;
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;

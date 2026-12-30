@@ -4,7 +4,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x1419ab750
+// @f4 0x1419ab750  Havok/animation/animation/playback/control/hkaAnimationControl.cpp:16
 // Builds an animation control for a binding: empty weight arrays and listener list, full weight, then default track weights.
 
 
@@ -45,7 +45,7 @@ hkaAnimationControl::hkaAnimationControl(const hkaAnimationBinding* binding)
     initWeights();
 }
 
-// @f4 0x1419ab800
+// @f4 0x1419ab800  Havok/animation/animation/playback/control/hkaAnimationControl.cpp:25
 namespace ns_hkaAnimationControl_dtor {
 // src: PC_PDB_2019 0x1419ab800
 

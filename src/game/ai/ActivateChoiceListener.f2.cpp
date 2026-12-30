@@ -9,7 +9,7 @@
 #include "types/BGSEntryPointFunctionData.h"
 #include "types/MultiActivateManager.h"
 
-// @f4 0x1408329a0
+// @f4 0x1408329a0  game/ai/ActivateChoiceListener.cpp:54
 namespace ns_ActivateChoiceListener_PopulateData {
 class BSHandleRefObject {
 public:
@@ -231,7 +231,7 @@ void ActivateChoiceListener::PopulateData(MultiActivateManager::BUTTON_INDEX aIn
 }
 }   // namespace ns_ActivateChoiceListener_PopulateData
 
-// @f4 0x140832b40
+// @f4 0x140832b40  game/ai/ActivateChoiceListener.cpp:85
 namespace ns_ActivateChoiceListener_OnButtonRelease {
 class BSHandleRefObject {
 public:

@@ -4,7 +4,7 @@
 #include <xmmintrin.h>
 #include <new>
 
-// @f4 0x141834030
+// @f4 0x141834030  Havok/common/geometryutilities/misc/hkGeometryUtils.cpp:1559
 struct hkGeometry : public hkReferencedObject
 {
     struct Triangle

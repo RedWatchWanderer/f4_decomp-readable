@@ -4,7 +4,7 @@
 #include "hkPlanarPrelude.h"
 extern "C" const __declspec(align(16)) int hkVector4fComparison_maskToComparison_hkDebugDisplay[64];
 
-// @f4 0x1418e87f0
+// @f4 0x1418e87f0  Havok/common/visualize/hkDebugDisplay.cpp:442
 #pragma push_macro("HK_MASKTOCMP_F")
 #pragma push_macro("hkVector4Comparison_maskToLastIndex")
 

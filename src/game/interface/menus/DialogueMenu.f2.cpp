@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "enums/bnet_EventLogType.h"
 
-// @f4 0x14126b7c0
+// @f4 0x14126b7c0  game/interface/menus/DialogueMenu.cpp:387
 class BSFixedString
 {
 public:

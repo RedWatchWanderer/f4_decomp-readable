@@ -6,7 +6,7 @@
 #include "shared/hknpThreadSafetyCheck.h"
 #include "types/hkLocalFrame.h"
 
-// @f4 0x1418d73d0
+// @f4 0x1418d73d0  Havok/behavior/physicsbridge/hkbnpPhysicsInterface.cpp:1284
 #pragma push_macro("g_vectorfConstants")
 #define g_vectorfConstants g_vectorfConstants_2
 

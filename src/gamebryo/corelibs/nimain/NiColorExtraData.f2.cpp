@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 
-// @f4 0x141bd0f60
+// @f4 0x141bd0f60  gamebryo/corelibs/nimain/NiColorExtraData.cpp:89
 struct TargetStruct
 {
     uint8_t unk00[0x18];

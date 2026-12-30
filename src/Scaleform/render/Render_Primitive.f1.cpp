@@ -1,7 +1,7 @@
 // Functions of Scaleform/render/Render_Primitive in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x14232f270
+// @f4 0x14232f270  Scaleform/render/Render_Primitive.cpp:1037
 namespace ns_Scaleform_Render_FilterPrimitive_uncachePrimitive {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_Primitive.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -447,7 +447,7 @@ void FilterPrimitive::uncachePrimitive(UPInt index)
 }}
 }   // namespace ns_Scaleform_Render_FilterPrimitive_uncachePrimitive
 
-// @f4 0x14232f330
+// @f4 0x14232f330  Scaleform/render/Render_Primitive.cpp:875
 namespace ns_Scaleform_Render_ComplexMesh_updateFillMatrixCache {
 // src: PC_PDB_2019 0x14232f330 (function name, class names)
 // src: PDB 1.10.155 (member, parameter and helper names, layouts, base classes, template arguments, virtual slots)

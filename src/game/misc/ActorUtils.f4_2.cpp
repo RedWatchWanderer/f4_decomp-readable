@@ -11,7 +11,7 @@
 #include "shared/HandleManager.h"
 #include "shared/HandleRefObject.h"
 
-// @f4 0x140ca6be0
+// @f4 0x140ca6be0  game/misc/ActorUtils.cpp:814
 namespace ns_ActorUtils_GetSynchronizedAnimationPartner {
 template <uint32_t A, uint32_t B>
 class BSUntypedPointerHandle { public: uint32_t m_uiHandleValue; };

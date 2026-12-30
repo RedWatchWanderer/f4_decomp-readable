@@ -8,7 +8,7 @@
 #include "havok_base.h"
 #include "fields/hkVectorNf.h"
 
-// @f4 0x1419b8b90
+// @f4 0x1419b8b90  Havok/common/base/math/vector/hkVectorNf.cpp:435
 namespace ns_hkVectorNf_setSub {
 typedef float hkReal;
 
@@ -60,7 +60,7 @@ void hkVectorNf::setSub(const hkVectorNf& a, const hkVectorNf& b)
 }
 }   // namespace ns_hkVectorNf_setSub
 
-// @f4 0x1419b8c20
+// @f4 0x1419b8c20  Havok/common/base/math/vector/hkVectorNf.cpp:452
 namespace ns_hkVectorNf_setAdd {
 typedef float hkReal;
 
@@ -112,7 +112,7 @@ void hkVectorNf::setAdd(const hkVectorNf& a, const hkVectorNf& b)
 }
 }   // namespace ns_hkVectorNf_setAdd
 
-// @f4 0x1419b8d00
+// @f4 0x1419b8d00  Havok/common/base/math/vector/hkVectorNf.cpp:421
 namespace ns_hkVectorNf_sub {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -146,7 +146,7 @@ void hkVectorNf::sub(const hkVectorNf& a)
 }
 }   // namespace ns_hkVectorNf_sub
 
-// @f4 0x1419b8d50
+// @f4 0x1419b8d50  Havok/common/base/math/vector/hkVectorNf.cpp:480
 namespace ns_hkVectorNf_setMul {
 typedef float hkReal;
 
@@ -197,7 +197,7 @@ void hkVectorNf::setMul(const hkSimdFloat32& s, const hkVectorNf& v)
 }
 }   // namespace ns_hkVectorNf_setMul
 
-// @f4 0x1419b8dd0
+// @f4 0x1419b8dd0  Havok/common/base/math/vector/hkVectorNf.cpp:469
 // addr: 0x1419b8dd0
 // src: reasoned name
 
@@ -217,7 +217,7 @@ void hkVectorNf_mul(Struct* array, const float* factors)
     }
 }
 
-// @f4 0x1419b8e10
+// @f4 0x1419b8e10  Havok/common/base/math/vector/hkVectorNf.cpp:254
 namespace ns_hkVectorNf_dot {
 
 
@@ -249,7 +249,7 @@ hkSimdFloat32 hkVectorNf::dot(const hkVectorNf& rhs) const
 }
 }   // namespace ns_hkVectorNf_dot
 
-// @f4 0x1419b8e80
+// @f4 0x1419b8e80  Havok/common/base/math/vector/hkVectorNf.cpp:287
 namespace ns_hkVectorNf_equals {
 typedef float hkReal;
 
@@ -303,7 +303,7 @@ hkBool hkVectorNf::equals(const hkVectorNf& rhs, hkReal epsilon) const
 }
 }   // namespace ns_hkVectorNf_equals
 
-// @f4 0x1419b8f00
+// @f4 0x1419b8f00  Havok/common/base/math/vector/hkVectorNf.cpp:311
 namespace ns_hkVectorNf_equalsStrided {
 typedef float hkReal;
 
@@ -352,7 +352,7 @@ hkBool hkVectorNf::equalsStrided(const hkReal* ele, int size, int stride, hkReal
 }
 }   // namespace ns_hkVectorNf_equalsStrided
 
-// @f4 0x1419b8f70
+// @f4 0x1419b8f70  Havok/common/base/math/vector/hkVectorNf.cpp:228
 struct Vector4Array
 {
     __m128* data;
@@ -383,7 +383,7 @@ __m128* hkVectorNf_lengthSquared(Vector4Array* array, __m128* out)
     return out;
 }
 
-// @f4 0x1419b9160
+// @f4 0x1419b9160  Havok/common/base/math/vector/hkVectorNf.cpp:56
 namespace ns_hkVectorNf_set {
 struct hkVectorNf;
 
@@ -407,7 +407,7 @@ void hkVectorNf::set(void* v, int size)
 }
 }   // namespace ns_hkVectorNf_set
 
-// @f4 0x1419b91b0
+// @f4 0x1419b91b0  Havok/common/base/math/vector/hkVectorNf.cpp:107
 namespace ns_hkVectorNf_setSizeAndZero {
 void hkVectorNf_setZero(void*);
 void hkVectorNf_setSize(void*);
@@ -419,7 +419,7 @@ void hkVectorNf_setSizeAndZero(void* apArg1)
 }
 }   // namespace ns_hkVectorNf_setSizeAndZero
 
-// @f4 0x1419b91e0
+// @f4 0x1419b91e0  Havok/common/base/math/vector/hkVectorNf.cpp:113
 namespace ns_hkVectorNf_setZero {
 struct hkVectorNf
 {
@@ -445,7 +445,7 @@ void hkVectorNf::setZero()
 }
 }   // namespace ns_hkVectorNf_setZero
 
-// @f4 0x1419b9220
+// @f4 0x1419b9220  Havok/common/base/math/vector/hkVectorNf.cpp:127
 namespace ns_hkVectorNf_negate {
 class hkVectorNf {
 public:
@@ -467,7 +467,7 @@ void hkVectorNf::negate() {
 }
 }   // namespace ns_hkVectorNf_negate
 
-// @f4 0x1419b9360
+// @f4 0x1419b9360  Havok/common/base/math/vector/hkVectorNf.cpp:23
 namespace ns_hkVectorNf_ctor_int {
 extern "C" void* (__stdcall* imp_TlsGetValue)(unsigned long dwTlsIndex);   // TlsGetValue import
 extern unsigned long hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
@@ -491,7 +491,7 @@ hkVectorNf::hkVectorNf(int size) : m_size(size), m_flags(0) {
 }
 }   // namespace ns_hkVectorNf_ctor_int
 
-// @f4 0x1419b9460
+// @f4 0x1419b9460  Havok/common/base/math/vector/hkVectorNf.cpp:191
 namespace ns_hkVectorNf_ctor {
 
 class hkVectorNf {
@@ -543,7 +543,7 @@ hkVectorNf::hkVectorNf(hkVectorNf const& rhs)
 }
 }   // namespace ns_hkVectorNf_ctor
 
-// @f4 0x1419b9510
+// @f4 0x1419b9510  Havok/common/base/math/vector/hkVectorNf.cpp:213
 namespace ns_hkVectorNf_operator_assign {
 struct DestArray {
     __m128* data;
@@ -576,7 +576,7 @@ void hkVectorNf_operator_assign(DestArray* dest, SourceArray* rhs)
 }
 }   // namespace ns_hkVectorNf_operator_assign
 
-// @f4 0x1419b9580
+// @f4 0x1419b9580  Havok/common/base/math/vector/hkVectorNf.cpp:361
 namespace ns_hkVectorNf_alias {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
@@ -599,7 +599,7 @@ void hkVectorNf_alias(uint64_t *self,uint64_t vecs,int size)
 }
 }   // namespace ns_hkVectorNf_alias
 
-// @f4 0x1419b95f0
+// @f4 0x1419b95f0  Havok/common/base/math/vector/hkVectorNf.cpp:383
 namespace ns_hkVectorNf_unalias {
 extern "C" unsigned long hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
@@ -638,7 +638,7 @@ void hkVectorNf::unalias()
 }
 }   // namespace ns_hkVectorNf_unalias
 
-// @f4 0x1419b9690
+// @f4 0x1419b9690  Havok/common/base/math/vector/hkVectorNf.cpp:518
 namespace ns_hkVectorNf_calcUnitAxes {
 // src: PC_PDB_2019 0x1419b9690 (declaration types; members are read and written at byte offsets)
 
@@ -675,7 +675,7 @@ void hkVectorNf_calcUnitAxes(uint8_t* a, uint8_t* b, uint8_t* c, uint8_t* e1, ui
 }
 }   // namespace ns_hkVectorNf_calcUnitAxes
 
-// @f4 0x1419b9760
+// @f4 0x1419b9760  Havok/common/base/math/vector/hkVectorNf.cpp:535
 namespace ns_hkVectorNf_calcPlaneDistanceSquared {
 // src: PC_PDB_2019 0x1419b9760 (Havok/Common/Base/Math/Vector/hkVectorNf.cpp)
 // hkVectorNf::calcPlaneDistanceSquared: squared distance of p from the plane through planePoint spanned by the
@@ -730,7 +730,7 @@ hkSimdFloat32 hkVectorNf::calcPlaneDistanceSquared(const hkVectorNf& p, hkVector
 }
 }   // namespace ns_hkVectorNf_calcPlaneDistanceSquared
 
-// @f4 0x1419b9830
+// @f4 0x1419b9830  Havok/common/base/math/vector/hkVectorNf.cpp:65
 namespace ns_hkVectorNf_setValues {
 
 extern const int hkVectorNf_s_zeroMask[];     // table of mask indices by (size & 3)
@@ -762,7 +762,7 @@ void hkVectorNf::_setValues(hkVector4f* dst, const float* v, int size)
 }
 }   // namespace ns_hkVectorNf_setValues
 
-// @f4 0x1419b98c0
+// @f4 0x1419b98c0  Havok/common/base/math/vector/hkVectorNf.cpp:141
 namespace ns_hkVectorNf_setSize {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
@@ -805,7 +805,7 @@ done:
 }
 }   // namespace ns_hkVectorNf_setSize
 
-// @f4 0x1419b9980
+// @f4 0x1419b9980  Havok/common/base/math/vector/hkVectorNf.cpp:94
 namespace ns_hkVectorNf_setSizeAndZeroLast {
 // Lane-mask bits that keep the first n lanes, indexed by n (0..3).
 extern const int hkVectorNf_s_zeroMask[4];
@@ -839,7 +839,7 @@ void hkVectorNf::_setSizeAndZeroLast(int size)
 }
 }   // namespace ns_hkVectorNf_setSizeAndZeroLast
 
-// @f4 0x1419b9a00
+// @f4 0x1419b9a00  Havok/common/base/math/vector/hkVectorNf.inl:10
 namespace ns_hkVectorNf_dtor {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);

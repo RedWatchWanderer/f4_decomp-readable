@@ -5,7 +5,7 @@
 #include <intrin.h>
 #include <string.h>
 
-// @f4 0x1421ee6a0
+// @f4 0x1421ee6a0  Scaleform/kernel/sf_hash.h:741
 namespace ns_Scaleform_HashSetBase_add_ResourceId_StringLH_FixedSizeHash_HashsetCachedNodeEntry {
 namespace Scaleform {
 
@@ -289,7 +289,7 @@ void TargetHashSet::add<ValT >(void* pmemAddr, const ValT& key, uint64_t hashVal
 }
 }   // namespace ns_Scaleform_HashSetBase_add_ResourceId_StringLH_FixedSizeHash_HashsetCachedNodeEntry
 
-// @f4 0x1421ee810
+// @f4 0x1421ee810  Scaleform/kernel/sf_hash.h:741
 namespace ns_Scaleform_HashSetBase_add_HashNode_String_bool_GFx_MovieDef {
 namespace Scaleform {
 
@@ -571,7 +571,7 @@ void TargetHashSet::add<ValT >(void* pmemAddr, const ValT& key, uint64_t hashVal
 }
 }   // namespace ns_Scaleform_HashSetBase_add_HashNode_String_bool_GFx_MovieDef
 
-// @f4 0x1421ee960
+// @f4 0x1421ee960  Scaleform/kernel/sf_hash.h:741
 namespace ns_Scaleform_HashSetBase_add_StringLH_HashNode_uint_String_GFx_MovieDef {
 namespace Scaleform {
 
@@ -853,7 +853,7 @@ void TargetHashSet::add<ValT >(void* pmemAddr, const ValT& key, uint64_t hashVal
 }
 }   // namespace ns_Scaleform_HashSetBase_add_StringLH_HashNode_uint_String_GFx_MovieDef
 
-// @f4 0x1421eeab0
+// @f4 0x1421eeab0  Scaleform/kernel/sf_hash.h:741
 namespace ns_Scaleform_HashSetBase_add_StringLH_HashNode_GFx_ResourceHandle_GFx_MovieDef {
 namespace Scaleform {
 
@@ -1160,7 +1160,7 @@ void TargetHashSet::add<ValT >(void* pmemAddr, const ValT& key, uint64_t hashVal
 }
 }   // namespace ns_Scaleform_HashSetBase_add_StringLH_HashNode_GFx_ResourceHandle_GFx_MovieDef
 
-// @f4 0x1421eefd0
+// @f4 0x1421eefd0  Scaleform/kernel/sf_hash.h:741
 namespace ns_Scaleform_HashSetBase_add_ResourceId_StringLH_FixedSizeHash_NodeRef {
 namespace Scaleform {
 
@@ -1444,7 +1444,7 @@ void TargetHashSet::add<ValT::NodeRef >(void* pmemAddr, const ValT::NodeRef& key
 }
 }   // namespace ns_Scaleform_HashSetBase_add_ResourceId_StringLH_FixedSizeHash_NodeRef
 
-// @f4 0x1421ef180
+// @f4 0x1421ef180  Scaleform/kernel/sf_hash.h:741
 namespace ns_Scaleform_HashSetBase_add_HashNode_String_bool_GFx_MovieDef_2 {
 namespace Scaleform {
 
@@ -1726,7 +1726,7 @@ void TargetHashSet::add<ValT::NodeRef >(void* pmemAddr, const ValT::NodeRef& key
 }
 }   // namespace ns_Scaleform_HashSetBase_add_HashNode_String_bool_GFx_MovieDef_2
 
-// @f4 0x1421ef310
+// @f4 0x1421ef310  Scaleform/kernel/sf_hash.h:741
 namespace ns_Scaleform_HashSetBase_add_StringLH_HashNode_uint_String_GFx_MovieDef_2 {
 namespace Scaleform {
 
@@ -2008,7 +2008,7 @@ void TargetHashSet::add<ValT::NodeRef >(void* pmemAddr, const ValT::NodeRef& key
 }
 }   // namespace ns_Scaleform_HashSetBase_add_StringLH_HashNode_uint_String_GFx_MovieDef_2
 
-// @f4 0x1421ef4a0
+// @f4 0x1421ef4a0  Scaleform/kernel/sf_hash.h:741
 namespace ns_Scaleform_HashSetBase_add_StringLH_HashNode_GFx_ResourceHandle_GFx_MovieDef_2 {
 namespace Scaleform {
 
@@ -2314,7 +2314,7 @@ void TargetHashSet::add<ValT::NodeRef >(void* pmemAddr, const ValT::NodeRef& key
 }
 }   // namespace ns_Scaleform_HashSetBase_add_StringLH_HashNode_GFx_ResourceHandle_GFx_MovieDef_2
 
-// @f4 0x1421ef630
+// @f4 0x1421ef630  Scaleform/kernel/sf_hash.h:741
 namespace ns_Scaleform_HashSetBase_add_String_NoCaseHashFunctor_HashsetCachedEntry {
 namespace Scaleform {
 
@@ -2597,7 +2597,7 @@ void TargetHashSet::add<String >(void* pmemAddr, const String& key, uint64_t has
 }
 }   // namespace ns_Scaleform_HashSetBase_add_String_NoCaseHashFunctor_HashsetCachedEntry
 
-// @f4 0x1421ef780
+// @f4 0x1421ef780  Scaleform/kernel/sf_hash.h:741
 namespace ns_Scaleform_HashSetBase_add_String_StringLH {
 namespace Scaleform {
 
@@ -2880,7 +2880,7 @@ void TargetHashSet::add<StringLH >(void* pmemAddr, const StringLH& key, uint64_t
 }
 }   // namespace ns_Scaleform_HashSetBase_add_String_StringLH
 
-// @f4 0x1421f11d0
+// @f4 0x1421f11d0  Scaleform/gfx/GFx_MovieDef.cpp:1847
 #pragma push_macro("SF_NOVTABLE")
 namespace ns_Scaleform_GFx_MovieDefImpl_BindTaskData_ctor {
 #define SF_NOVTABLE __declspec(novtable)
@@ -3201,7 +3201,7 @@ namespace Scaleform
 }   // namespace ns_Scaleform_GFx_MovieDefImpl_BindTaskData_ctor
 #pragma pop_macro("SF_NOVTABLE")
 
-// @f4 0x1421f1600
+// @f4 0x1421f1600  Scaleform/gfx/GFx_MovieDef.cpp:1068
 namespace ns_Scaleform_GFx_GFxMovieDataDefFileKeyData_ctor {
 // src: PC_PDB_2019 0x1421f1600
 // Scaleform/GFx/GFx_MovieDef.cpp: the key of a loaded movie data definition (file name, modify time, file opener
@@ -3312,7 +3312,7 @@ namespace GFx
 }
 }   // namespace ns_Scaleform_GFx_GFxMovieDataDefFileKeyData_ctor
 
-// @f4 0x1421f16e0
+// @f4 0x1421f16e0  Scaleform/gfx/GFx_MovieDef.cpp:2271
 namespace ns_Scaleform_GFx_GFxMovieDefImplKey_ctor {
 extern void* Scaleform_GFx_GFxMovieDefImplKey_vftable;
 
@@ -3382,7 +3382,7 @@ GFxMovieDefImplKey::GFxMovieDefImplKey(MovieDataDef* pdataDef, MovieDefBindState
 }
 }   // namespace ns_Scaleform_GFx_GFxMovieDefImplKey_ctor
 
-// @f4 0x1421f18f0
+// @f4 0x1421f18f0  Scaleform/gfx/GFx_MovieDef.cpp:284
 #pragma push_macro("SF_NOVTABLE")
 namespace ns_Scaleform_GFx_MovieDataDef_LoadTaskData_ctor {
 #define SF_NOVTABLE __declspec(novtable)
@@ -3912,7 +3912,7 @@ namespace Scaleform
 }   // namespace ns_Scaleform_GFx_MovieDataDef_LoadTaskData_ctor
 #pragma pop_macro("SF_NOVTABLE")
 
-// @f4 0x1421f1dc0
+// @f4 0x1421f1dc0  Scaleform/gfx/GFx_MovieDef.cpp:1228
 namespace ns_Scaleform_GFx_MovieBindProcess_ctor {
 extern void* Scaleform_GFx_MovieBindProcess_vftable;
 
@@ -4225,7 +4225,7 @@ Scaleform::GFx::MovieBindProcess::MovieBindProcess(Scaleform::GFx::LoadStates* p
 }
 }   // namespace ns_Scaleform_GFx_MovieBindProcess_ctor
 
-// @f4 0x1421f2180
+// @f4 0x1421f2180  Scaleform/gfx/GFx_MovieDef.cpp:1178
 namespace ns_Scaleform_GFx_MovieDefImpl_ctor {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_MovieDef.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -5041,7 +5041,7 @@ MovieDefImpl::MovieDefImpl(MovieDataDef* pdataDef,
 }}
 }   // namespace ns_Scaleform_GFx_MovieDefImpl_ctor
 
-// @f4 0x1421f36e0
+// @f4 0x1421f36e0  Scaleform/gfx/GFx_MovieDef.cpp:156
 namespace ns_Scaleform_GFx_MovieDataDef_DefBindingData_dtor {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_MovieDef.cpp, MovieDataDef::DefBindingData::~DefBindingData
 // src: PC_PDB_2019 0x1421f36e0
@@ -5285,7 +5285,7 @@ MovieDataDef::DefBindingData::~DefBindingData()
 }}
 }   // namespace ns_Scaleform_GFx_MovieDataDef_DefBindingData_dtor
 
-// @f4 0x1421f39f0
+// @f4 0x1421f39f0  Scaleform/gfx/GFx_MovieDef.cpp:333
 #pragma push_macro("SF_NOVTABLE")
 namespace ns_Scaleform_GFx_MovieDataDef_LoadTaskData_dtor {
 #define SF_NOVTABLE __declspec(novtable)
@@ -5826,7 +5826,7 @@ namespace Scaleform
 }   // namespace ns_Scaleform_GFx_MovieDataDef_LoadTaskData_dtor
 #pragma pop_macro("SF_NOVTABLE")
 
-// @f4 0x1421f6700
+// @f4 0x1421f6700  Scaleform/gfx/GFx_MovieDef.cpp:2222
 namespace ns_Scaleform_GFx_MovieDefImpl_BindTaskData_AddShapeMeshProvider {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_MovieDef.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -6365,7 +6365,7 @@ void MovieDefImpl::BindTaskData::AddShapeMeshProvider(Render::ShapeMeshProvider*
 }}
 }   // namespace ns_Scaleform_GFx_MovieDefImpl_BindTaskData_AddShapeMeshProvider
 
-// @f4 0x1421f6b40
+// @f4 0x1421f6b40  Scaleform/gfx/GFx_MovieDef.cpp:1304
 namespace ns_Scaleform_GFx_MovieBindProcess_BindNextFrame {
 // src: PC_PDB_2019 0x1421f6b40 (function name, local names loadStack, loc, bd, fonts and rbd)
 // src: PDB 1.10.155 (class, struct, enumeration, member, method and enumerator names, layouts and template arguments of the stand-in types)
@@ -7785,7 +7785,7 @@ void MovieDefImpl::BindTaskData::SetBindState(unsigned int state)
 }
 }   // namespace ns_Scaleform_GFx_MovieBindProcess_BindNextFrame
 
-// @f4 0x1421f7cf0
+// @f4 0x1421f7cf0  Scaleform/kernel/sf_hash.h:236
 namespace ns_Scaleform_HashSetBase_Clear_StringLH_HashNode_ResourceHandle {
 namespace Scaleform
 {
@@ -7951,7 +7951,7 @@ void HashSetBase<ResourceNode, ResourceNode::NodeHashF, ResourceNode::NodeAltHas
 }
 }   // namespace ns_Scaleform_HashSetBase_Clear_StringLH_HashNode_ResourceHandle
 
-// @f4 0x1421f8190
+// @f4 0x1421f8190  Scaleform/gfx/GFx_MovieDef.cpp:1779
 namespace ns_Scaleform_GFx_MovieDefImpl_CreateInstance_MemoryParams {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_MovieDef.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -8625,7 +8625,7 @@ Movie* MovieDefImpl::CreateInstance(const MemoryParams& memParams, bool initFirs
 }}
 }   // namespace ns_Scaleform_GFx_MovieDefImpl_CreateInstance_MemoryParams
 
-// @f4 0x1421f8270
+// @f4 0x1421f8270  Scaleform/gfx/GFx_MovieDef.cpp:1796
 namespace ns_Scaleform_GFx_MovieDefImpl_CreateInstance_MemoryContext {
 // src: PC_PDB_2019 0x1421f8270 (function name, parameter names)
 // src: PDB 1.10.155 (class, struct, member and layout names of the stand-in types; gaps and unnamed virtual slots are named by offset)
@@ -9021,7 +9021,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_MovieDefImpl_CreateInstance_MemoryContext
 
-// @f4 0x1421f83a0
+// @f4 0x1421f83a0  Scaleform/gfx/GFx_MovieDef.cpp:1766
 namespace ns_Scaleform_GFx_MovieDefImpl_CreateMemoryContext {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_MovieDef.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -9749,7 +9749,7 @@ Ptr<ASSupport> MovieDefImpl::GetASSupport() const
 }}
 }   // namespace ns_Scaleform_GFx_MovieDefImpl_CreateMemoryContext
 
-// @f4 0x1421f8670
+// @f4 0x1421f8670  Scaleform/kernel/sf_allocator.h:365
 namespace ns_Scaleform_ConstructorMov_DestructArray_SceneInfo {
 // src: PC_PDB_2019 0x1421f8670
 // Scaleform ConstructorMov<GFx::MovieDataDef::SceneInfo>::DestructArray: destroys count scene records (their frame
@@ -9870,7 +9870,7 @@ void ConstructorMov<GFx::MovieDataDef::SceneInfo>::DestructArray(GFx::MovieDataD
 }
 }   // namespace ns_Scaleform_ConstructorMov_DestructArray_SceneInfo
 
-// @f4 0x1421f8f00
+// @f4 0x1421f8f00  Scaleform/gfx/GFx_MovieDef.cpp:1732
 namespace ns_Scaleform_GFx_MovieBindProcess_FinishBinding {
 extern "C" {
 extern void (__stdcall * imp_EnterCriticalSection)(void*);
@@ -10010,7 +10010,7 @@ void Scaleform::GFx::MovieBindProcess::FinishBinding()
 }
 }   // namespace ns_Scaleform_GFx_MovieBindProcess_FinishBinding
 
-// @f4 0x1421f8fe0
+// @f4 0x1421f8fe0  Scaleform/gfx/GFx_MovieDef.cpp:673
 namespace ns_Scaleform_GFx_MovieDataDef_LoadTaskData_FinishLoadingFrame {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_MovieDef.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)

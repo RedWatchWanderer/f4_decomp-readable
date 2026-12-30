@@ -9,7 +9,7 @@
 #include "types/NiCamera.h"
 #include "types/BGSCameraShot.h"
 
-// @f4 0x14083bbb0
+// @f4 0x14083bbb0  game/ai/camera/DialogueCameraState.cpp:670
 namespace ns_DialogueCameraState_UpdateCamera {
 class __declspec(align(16)) NiPoint4 {
 public:
@@ -201,31 +201,31 @@ void NiQuaternion::ToRotation(NiMatrix3 &rot) const throw() {
 }
 }   // namespace ns_DialogueCameraState_UpdateCamera
 
-// @f4 0x142a6ec80
+// @f4 0x142a6ec80  game/ai/camera/DialogueCameraState.cpp:71
 namespace ns_init_bDialgoueCameraPlayShootCameras {
 // src: PC_PDB_2019 0x142a6ec80: bDialgoueCameraPlayShootCameras. One definition, two functions: its dynamic initializer 0x142a6ec80 and its atexit
 // destructor 0x142bc3af0.
 SettingT<INISettingCollection> bDialgoueCameraPlayShootCameras("bDialogueCaemraPlayerShootCameras:Dialogue", false);
 }   // namespace ns_init_bDialgoueCameraPlayShootCameras
 
-// @f4 0x142a6ece0
+// @f4 0x142a6ece0  game/ai/camera/DialogueCameraState.cpp:68
 // src: PC_PDB_2019 0x142a6ece0: bDialogueCameraPlayerTooClose2ndWay. One definition, two functions: its dynamic initializer 0x142a6ece0 and its atexit
 // destructor 0x142bc3b30.
 SettingT<INISettingCollection> bDialogueCameraPlayerTooClose2ndWay("bDialogueCameraPlayerTooClose2ndWay:Dialogue", true);
 
-// @f4 0x142a6ed40
+// @f4 0x142a6ed40  game/ai/camera/DialogueCameraState.cpp:56
 namespace ns_init_bDialogueCameraSkipNPCtoNPCCamera {
 // src: PC_PDB_2019 0x142a6ed40: bDialogueCameraSkipNPCtoNPCCamera. One definition, two functions: its dynamic initializer 0x142a6ed40 and its atexit
 // destructor 0x142bc3b70.
 SettingT<INISettingCollection> bDialogueCameraSkipNPCtoNPCCamera("bDialogueCameraSkipNPCtoNPCCamera:Dialogue", false);
 }   // namespace ns_init_bDialogueCameraSkipNPCtoNPCCamera
 
-// @f4 0x142a6eda0
+// @f4 0x142a6eda0  game/ai/camera/DialogueCameraState.cpp:55
 // src: PC_PDB_2019 0x142a6eda0: bDialogueCameraSkipShortLineResetTimer. One definition, two functions: its dynamic initializer 0x142a6eda0 and its atexit
 // destructor 0x142bc3bb0.
 SettingT<INISettingCollection> bDialogueCameraSkipShortLineResetTimer("bDialogueCameraSkipShortLineResetTimer:Dialogue", false);
 
-// @f4 0x142a6f0c0
+// @f4 0x142a6f0c0  game/ai/camera/DialogueCameraState.cpp:61
 namespace ns_init_fDialogueCameraPlayerControlsDelay {
 // src: PC_PDB_2019 0x142a6f0c0: fDialogueCameraPlayerControlsDelay. One definition, two functions: its dynamic initializer 0x142a6f0c0 and its atexit
 // destructor 0x142bc3d70.

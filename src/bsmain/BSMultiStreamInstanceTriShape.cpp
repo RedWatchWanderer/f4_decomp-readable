@@ -25,7 +25,7 @@
 #include "types/IRendererResourceManager.h"
 #include "types/BSMultiStreamInstanceTriShape.h"
 
-// @f4 0x141cc2f80
+// @f4 0x141cc2f80  bsmain/BSMultiStreamInstanceTriShape.cpp:158
 extern "C" void BSTriShape_CopyMembers(void* self, void* other);
 
 
@@ -37,7 +37,7 @@ extern "C" void BSMultiStreamInstanceTriShape_CopyMembers(BSMultiStreamInstanceT
     other->fMaxFar = self->fMaxFar;
 }
 
-// @f4 0x141cc2fd0
+// @f4 0x141cc2fd0  bsmain/BSMultiStreamInstanceTriShape.cpp:147
 namespace ns_BSMultiStreamInstanceTriShape_ctor {
 extern "C" void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator*);
 extern "C" void BSTArrayBase_ctor(BSTArrayBase*);
@@ -93,7 +93,7 @@ BSMultiStreamInstanceTriShape::BSMultiStreamInstanceTriShape() :
 }
 }   // namespace ns_BSMultiStreamInstanceTriShape_ctor
 
-// @f4 0x141cc3380
+// @f4 0x141cc3380  bsmain/BSMultiStreamInstanceTriShape.cpp:668
 int BSMultiStreamInstanceTriShape_GetRenderableTris(int64_t self)
 
 {
@@ -136,7 +136,7 @@ int BSMultiStreamInstanceTriShape_GetRenderableTris(int64_t self)
 
 }
 
-// @f4 0x141cc33c0
+// @f4 0x141cc33c0  bsmain/BSMultiStreamInstanceTriShape.cpp:179
 namespace ns_BSMultiStreamInstanceTriShape_BeginAddingInstances {
 // The engine's heap.  src: modding community (MemoryManager)
 
@@ -170,7 +170,7 @@ void BSMultiStreamInstanceTriShape::BSMultiStreamInstanceTriShape_BeginAddingIns
 }
 }   // namespace ns_BSMultiStreamInstanceTriShape_BeginAddingInstances
 
-// @f4 0x141cc3430
+// @f4 0x141cc3430  bsmain/BSMultiStreamInstanceTriShape.cpp:192
 namespace ns_BSMultiStreamInstanceTriShape_AddInstances {
 // src: RTTI (.?AVBSMultiStreamInstanceTriShape@@); fields from this function
 class BSMultiStreamInstanceTriShape {
@@ -245,7 +245,7 @@ void AddInstances(BSMultiStreamInstanceTriShape* shape, uint32_t auiInstanceCoun
 }
 }   // namespace ns_BSMultiStreamInstanceTriShape_AddInstances
 
-// @f4 0x141cc3650
+// @f4 0x141cc3650  bsmain/BSMultiStreamInstanceTriShape.cpp:235
 struct Obj {
     char m_pad_0x0[0x198];
     void* m_value;
@@ -253,7 +253,7 @@ struct Obj {
 
 bool BSMultiStreamInstanceTriShape_GetIsAddingInstances(Obj* self) { return self->m_value != 0; }
 
-// @f4 0x141cc4400
+// @f4 0x141cc4400  bsmain/BSMultiStreamInstanceTriShape.cpp:518
 namespace ns_BSMultiStreamInstanceTriShape_RemoveGroup {
 // Sleep is the Win32 one, reached through the import table.
 extern "C" __declspec(dllimport) void Sleep(unsigned long milliseconds);
@@ -346,7 +346,7 @@ void RemoveItem(Owner* owner, uint32_t auiIndex)
 }
 }   // namespace ns_BSMultiStreamInstanceTriShape_RemoveGroup
 
-// @f4 0x141cc4510
+// @f4 0x141cc4510  bsmain/BSMultiStreamInstanceTriShape.cpp:531
 namespace ns_BSMultiStreamInstanceTriShape_SaveGroup {
 extern "C" void BSIOStreamTraits_Write(void* self, void* out, uint32_t size, uint32_t arg);
 
@@ -400,7 +400,7 @@ extern "C" void BSMultiStreamInstanceTriShape_SaveGroup(BSMultiStreamInstanceTri
 }
 }   // namespace ns_BSMultiStreamInstanceTriShape_SaveGroup
 
-// @f4 0x141cc4a00
+// @f4 0x141cc4a00  bsmain/BSMultiStreamInstanceTriShape.cpp:243
 namespace ns_BSMultiStreamInstanceTriShape_ProcessGroupAttachQueue {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
 
@@ -512,7 +512,7 @@ void BSMultiStreamInstanceTriShape::ProcessGroupAttachQueue() {
 }
 }   // namespace ns_BSMultiStreamInstanceTriShape_ProcessGroupAttachQueue
 
-// @f4 0x141cc4bd0
+// @f4 0x141cc4bd0  bsmain/BSMultiStreamInstanceTriShape.cpp:261
 namespace ns_BSMultiStreamInstanceTriShape_RemoveFromGroupAttachQueue {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
@@ -613,7 +613,7 @@ void BSMultiStreamInstanceTriShape::RemoveFromGroupAttachQueue()
 }
 }   // namespace ns_BSMultiStreamInstanceTriShape_RemoveFromGroupAttachQueue
 
-// @f4 0x141cc4e90
+// @f4 0x141cc4e90  bscore/BSTArray.inl:653
 namespace ns_BSTArray_Add_GroupAttachTask {
 struct Object;
 struct Elem1_0;
@@ -650,7 +650,7 @@ unsigned int BSTArray_Add_BSMultiStreamInstanceTriShape(Object* apThis, unsigned
 }
 }   // namespace ns_BSTArray_Add_GroupAttachTask
 
-// @f4 0x141cc4f80
+// @f4 0x141cc4f80  bscore/bstarrayalg.h:197
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
@@ -666,7 +666,7 @@ int32_t Find_BSMultiStreamInstanceTriShape(BSTPointerArray* array, void* const* 
     return index;
 }
 
-// @f4 0x141cc4fd0
+// @f4 0x141cc4fd0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSMultiStreamInstanceTriShape_InstanceGroup_BSTArray {
 struct BSMultiStreamInstanceTriShape_InstanceGroup;  // BSMultiStreamInstanceTriShape::InstanceGroup
 
@@ -688,7 +688,7 @@ uint32_t Find(BSMultiStreamInstanceTriShape_InstanceGroupPtrArray& arArray, BSMu
 }
 }   // namespace ns_Find_BSMultiStreamInstanceTriShape_InstanceGroup_BSTArray
 
-// @f4 0x141cc5020
+// @f4 0x141cc5020  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_InstanceGroup {
 // The allocator and the count are built by their own constructors, which the
 // shared headers do not declare yet: they are called by placeholder.
@@ -710,7 +710,7 @@ RecordArray* BSTArray_ctor_BSMultiStreamInstanceTriShape(RecordArray* self)
 }
 }   // namespace ns_BSTArray_ctor_InstanceGroup
 
-// @f4 0x141cc5040
+// @f4 0x141cc5040  bscore/BSTArray.inl:56
 namespace ns_BSTArray_ctor_GroupAttachTask {
 extern void BSTArrayBase_ctor(BSTArrayBase*);
 extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator*);
@@ -728,7 +728,7 @@ uint8_t* InitializeHeapArrayFor18ByteEntries(uint8_t* fields, uint32_t aiReserve
 }
 }   // namespace ns_BSTArray_ctor_GroupAttachTask
 
-// @f4 0x141cc50a0
+// @f4 0x141cc50a0  bsmain/BSInstanceTriShape.h:41
 namespace ns_BSInstanceTriShape_ctor_uint64 {
 struct BSInstanceTriShape;
 
@@ -748,7 +748,7 @@ BSInstanceTriShape* BSInstanceTriShape_ctor_uint64(BSInstanceTriShape* apThis, u
 }
 }   // namespace ns_BSInstanceTriShape_ctor_uint64
 
-// @f4 0x141cc50d0
+// @f4 0x141cc50d0  bsmain/BSInstanceTriShape.h:43
 namespace ns_BSInstanceTriShape_ctor_BSMultiStreamInstanceTriShape {
 extern const char BSInstanceTriShape_vftable[];
 void BSTriShape_ctor(DispatchObject* self);
@@ -761,7 +761,7 @@ DispatchObject* BSInstanceTriShape_ctor_BSMultiStreamInstanceTriShape(DispatchOb
 }
 }   // namespace ns_BSInstanceTriShape_ctor_BSMultiStreamInstanceTriShape
 
-// @f4 0x141cc5110
+// @f4 0x141cc5110  bsmain/BSMultiStreamInstanceTriShape.cpp:51
 namespace ns_BSMultiStreamInstanceTriShape_InstanceGroup_ctor_ushort {
 class IRendererResourceManager
 {
@@ -859,7 +859,7 @@ BSMultiStreamInstanceTriShape::InstanceGroup::InstanceGroup(const NiPoint3& arCe
 }
 }   // namespace ns_BSMultiStreamInstanceTriShape_InstanceGroup_ctor_ushort
 
-// @f4 0x141cc53d0
+// @f4 0x141cc53d0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_InstanceGroup {
 struct BSMultiStreamInstanceTriShape_InstanceGroup;  // BSMultiStreamInstanceTriShape::InstanceGroup
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -884,7 +884,7 @@ void BSMultiStreamInstanceTriShape_InstanceGroupPtrArray::BSTArray_dtor_Instance
 }
 }   // namespace ns_BSTArray_dtor_InstanceGroup
 
-// @f4 0x141cc5410
+// @f4 0x141cc5410  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_GroupAttachTask {
 struct BSMultiStreamInstanceTriShape_GroupAttachTask;  // BSMultiStreamInstanceTriShape::GroupAttachTask
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -909,7 +909,7 @@ void BSMultiStreamInstanceTriShape_GroupAttachTaskArray::BSTArray_dtor_GroupAtta
 }
 }   // namespace ns_BSTArray_dtor_GroupAttachTask
 
-// @f4 0x141cc5460
+// @f4 0x141cc5460  bsmain/BSMultiStreamInstanceTriShape.cpp:78
 namespace ns_BSMultiStreamInstanceTriShape_InstanceGroup_dtor {
 extern "C" void* IRendererResourceManager_pInstance;
 extern "C" long NiRefObject_ms_uiObjects;
@@ -1055,7 +1055,7 @@ void* BSMultiStreamInstanceTriShape_InstanceGroup_scalar_deleting_dtor(InstanceG
 }
 }   // namespace ns_BSMultiStreamInstanceTriShape_InstanceGroup_scalar_deleting_dtor
 
-// @f4 0x141cc5610
+// @f4 0x141cc5610  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_BSMultiStreamInstanceTriShape_InstanceGroup {
 struct BSMultiStreamInstanceTriShape_InstanceGroup;  // BSMultiStreamInstanceTriShape::InstanceGroup
 
@@ -1076,7 +1076,7 @@ uint32_t BSMultiStreamInstanceTriShape_InstanceGroupPtrArray::Add(BSMultiStreamI
 }
 }   // namespace ns_BSTArray_Add_BSMultiStreamInstanceTriShape_InstanceGroup
 
-// @f4 0x141cc5670
+// @f4 0x141cc5670  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_InstanceGroup {
 struct BSMultiStreamInstanceTriShape_InstanceGroup;  // BSMultiStreamInstanceTriShape::InstanceGroup
 
@@ -1094,7 +1094,7 @@ uint32_t BSMultiStreamInstanceTriShape_InstanceGroupPtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_InstanceGroup
 
-// @f4 0x141cc56b0
+// @f4 0x141cc56b0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_GroupAttachTask {
 struct BSMultiStreamInstanceTriShape_GroupAttachTask;  // BSMultiStreamInstanceTriShape::GroupAttachTask
 
@@ -1112,7 +1112,7 @@ uint32_t BSMultiStreamInstanceTriShape_GroupAttachTaskArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_GroupAttachTask
 
-// @f4 0x141cc56f0
+// @f4 0x141cc56f0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_InstanceGroup {
 struct BSMultiStreamInstanceTriShape_InstanceGroup;  // BSMultiStreamInstanceTriShape::InstanceGroup
 
@@ -1133,7 +1133,7 @@ void BSMultiStreamInstanceTriShape_InstanceGroupPtrArray::Clear(bool abFreeMemor
 }
 }   // namespace ns_BSTArray_Clear_InstanceGroup
 
-// @f4 0x141cc5720
+// @f4 0x141cc5720  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_GroupAttachTask {
 struct BSMultiStreamInstanceTriShape_GroupAttachTask;  // BSMultiStreamInstanceTriShape::GroupAttachTask
 
@@ -1154,7 +1154,7 @@ void BSMultiStreamInstanceTriShape_GroupAttachTaskArray::Clear(bool abFreeMemory
 }
 }   // namespace ns_BSTArray_Clear_GroupAttachTask
 
-// @f4 0x141cc5760
+// @f4 0x141cc5760  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_BSMultiStreamInstanceTriShape {
 // Does nothing (an empty override or callback).
 void BSTArray_DestructItems_BSMultiStreamInstanceTriShape()
@@ -1162,7 +1162,7 @@ void BSTArray_DestructItems_BSMultiStreamInstanceTriShape()
 }
 }   // namespace ns_BSTArray_DestructItems_BSMultiStreamInstanceTriShape
 
-// @f4 0x141cc5770
+// @f4 0x141cc5770  bsmain/BSInstanceTriShape.h:38
 namespace ns_BSInstanceTriShape_GetRTTI {
 struct NiRTTI;
 extern const NiRTTI BSInstanceTriShape_ms_RTTI;
@@ -1179,7 +1179,7 @@ const NiRTTI* BSInstanceTriShape::GetRTTI() const
 }
 }   // namespace ns_BSInstanceTriShape_GetRTTI
 
-// @f4 0x141cc5780
+// @f4 0x141cc5780  bsmain/BSMultiStreamInstanceTriShape.h:41
 namespace ns_BSMultiStreamInstanceTriShape_GetRTTI {
 struct NiRTTI;
 extern const NiRTTI BSMultiStreamInstanceTriShape_ms_RTTI;
@@ -1196,7 +1196,7 @@ const NiRTTI* BSMultiStreamInstanceTriShape::GetRTTI() const
 }
 }   // namespace ns_BSMultiStreamInstanceTriShape_GetRTTI
 
-// @f4 0x141cc5790
+// @f4 0x141cc5790  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_InitialReserve_BSMultiStreamInstanceTriShape {
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 struct Array {
@@ -1216,7 +1216,7 @@ void Array::BSTArray_InitialReserve_BSMultiStreamInstanceTriShape(uint32_t aiRes
 }
 }   // namespace ns_BSTArray_InitialReserve_BSMultiStreamInstanceTriShape
 
-// @f4 0x141cc57d0
+// @f4 0x141cc57d0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_BSMultiStreamInstanceTriShape {
 struct BSMultiStreamInstanceTriShape_GroupAttachTask;  // BSMultiStreamInstanceTriShape::GroupAttachTask
 
@@ -1232,7 +1232,7 @@ void BSMultiStreamInstanceTriShape_GroupAttachTaskArray::MoveItems(uint32_t aiDe
 }
 }   // namespace ns_BSTArray_MoveItems_BSMultiStreamInstanceTriShape
 
-// @f4 0x141cc5820
+// @f4 0x141cc5820  bscore/BSTArray.inl:1146
 void BSTArray_RemoveFast_BSMultiStreamInstanceTriShape(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -1247,7 +1247,7 @@ void BSTArray_RemoveFast_BSMultiStreamInstanceTriShape(void* storage, uint32_t f
     array->elements.size -= count;
 }
 
-// @f4 0x142af4980
+// @f4 0x142af4980  bsmain/BSMultiStreamInstanceTriShape.cpp:239
 void atexit_BSMultiStreamInstanceTriShape_AddGroupLock();
 void atexit_atonexit(void (*cleanup)());
 
@@ -1257,7 +1257,7 @@ void init_BSMultiStreamInstanceTriShape_AddGroupLock()
     atexit_atonexit(atexit_BSMultiStreamInstanceTriShape_AddGroupLock);
 }
 
-// @f4 0x142af4990
+// @f4 0x142af4990  bsmain/BSMultiStreamInstanceTriShape.cpp:36
 namespace ns_init_BSMultiStreamInstanceTriShape_GroupAttachQueue {
 struct StackObj20
 {
@@ -1288,7 +1288,7 @@ void init_BSMultiStreamInstanceTriShape_GroupAttachQueue()
 }
 }   // namespace ns_init_BSMultiStreamInstanceTriShape_GroupAttachQueue
 
-// @f4 0x142af49f0
+// @f4 0x142af49f0  bsmain/BSMultiStreamInstanceTriShape.cpp:33
 namespace ns_init_BSMultiStreamInstanceTriShape_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;

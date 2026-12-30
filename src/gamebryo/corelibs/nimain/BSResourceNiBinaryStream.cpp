@@ -6,7 +6,7 @@
 #include <stdint.h>
 #include <string.h>
 
-// @f4 0x141b93740
+// @f4 0x141b93740  gamebryo/corelibs/nimain/BSResourceNiBinaryStream.cpp:62
 namespace ns_BSResourceNiBinaryStream_ctor_char {
 namespace BSResource
 {
@@ -107,7 +107,7 @@ BSResourceNiBinaryStream* BSResourceNiBinaryStream::BSResourceNiBinaryStream_cto
 }
 }   // namespace ns_BSResourceNiBinaryStream_ctor_char
 
-// @f4 0x141b93b20
+// @f4 0x141b93b20  gamebryo/corelibs/nimain/BSResourceNiBinaryStream.cpp:186
 namespace ns_BSResourceNiBinaryStream_operator_cast_bool {
 // A binary stream over a resource file: the open stream at 0x10.  src: modding community (F4SE BSResourceNiBinaryStream)
 class BSResourceNiBinaryStream {
@@ -126,7 +126,7 @@ bool BSResourceNiBinaryStream::IsValid()
 }
 }   // namespace ns_BSResourceNiBinaryStream_operator_cast_bool
 
-// @f4 0x141b93b30
+// @f4 0x141b93b30  gamebryo/corelibs/nimain/BSResourceNiBinaryStream.cpp:192
 namespace ns_BSResourceNiBinaryStream_Seek {
 // The result of a stream operation.  src: modding community (CommonLibF4 BSResource::ErrorCode)
 enum ErrorCode {
@@ -185,7 +185,7 @@ void BSResourceNiBinaryStream::Seek(int64_t iNumBytes)
 }
 }   // namespace ns_BSResourceNiBinaryStream_Seek
 
-// @f4 0x141b93b90
+// @f4 0x141b93b90  gamebryo/corelibs/nimain/BSResourceNiBinaryStream.cpp:209
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -198,7 +198,7 @@ void* BSResourceNiBinaryStream_GetPosition(UnkObject* self) {
     return self->unk20;
 }
 
-// @f4 0x141b93ba0
+// @f4 0x141b93ba0  gamebryo/corelibs/nimain/BSResourceNiBinaryStream.cpp:269
 namespace ns_BSResourceNiBinaryStream_GetBufferInfo {
 struct SBTraits;
 
@@ -264,7 +264,7 @@ void BSResourceNiBinaryStream::BSResourceNiBinaryStream_GetBufferInfo(BufferInfo
 }
 }   // namespace ns_BSResourceNiBinaryStream_GetBufferInfo
 
-// @f4 0x141b93c40
+// @f4 0x141b93c40  gamebryo/corelibs/nimain/BSResourceNiBinaryStream.cpp:411
 struct Cls {
     void** vtbl;
     uint8_t unk08[8];
@@ -298,7 +298,7 @@ extern "C" uint32_t BSResourceNiBinaryStream_GetLine(Cls* self, char* dest, uint
     return written;
 }
 
-// @f4 0x141b93ce0
+// @f4 0x141b93ce0  gamebryo/corelibs/nimain/BSResourceNiBinaryStream.cpp:429
 namespace ns_BSResourceNiBinaryStream_GetSize {
 struct BSResourceNiBinaryStream {
     char m_pad_0x0[0x10];
@@ -309,7 +309,7 @@ struct BSResourceNiBinaryStream {
 int BSResourceNiBinaryStream::GetSize() { return spStream ? *(int*)(spStream + 0x8) : 0; }
 }   // namespace ns_BSResourceNiBinaryStream_GetSize
 
-// @f4 0x141b93d00
+// @f4 0x141b93d00  gamebryo/corelibs/nimain/BSResourceNiBinaryStream.cpp:220
 namespace ns_BSResourceNiBinaryStream_DoRead {
 class Stream
 {
@@ -382,7 +382,7 @@ BSResourceNiBinaryStream::BSResourceNiBinaryStream_DoRead(void* apBuffer, uint64
 }
 }   // namespace ns_BSResourceNiBinaryStream_DoRead
 
-// @f4 0x141b93d90
+// @f4 0x141b93d90  gamebryo/corelibs/nimain/BSResourceNiBinaryStream.cpp:246
 namespace ns_BSResourceNiBinaryStream_DoWrite {
 enum ErrorCode : int {
     EC_UNSUPPORTED = 8
@@ -445,7 +445,7 @@ unsigned __int64 BSResourceNiBinaryStream::DoWrite(const void* apBuffer, unsigne
 }
 }   // namespace ns_BSResourceNiBinaryStream_DoWrite
 
-// @f4 0x141b93e70
+// @f4 0x141b93e70  bsresource/bsresourcestream.h:270
 namespace ns_BSResource_StreamBuffer_BSResourceNiBinaryStreamPrivate_SBTraits_dtor {
 struct Stream
 {
@@ -629,7 +629,7 @@ void* Buffer::BSResourceNiBinaryStream_BufferType_scalar_deleting_dtor(uint32_t 
 }
 }   // namespace ns_BSResourceNiBinaryStream_BufferType_scalar_deleting_dtor
 
-// @f4 0x141b94010
+// @f4 0x141b94010  bsresource/bsresourcestream.h:430
 namespace ns_BSResource_StreamBuffer_BSResourceNiBinaryStreamPrivate_SBTraits_Fill {
 namespace BSResource {
 
@@ -719,7 +719,7 @@ ErrorCode StreamBuffer<BSResourceNiBinaryStreamPrivate::SBTraits>::Fill(void*& a
 } // namespace BSResource
 }   // namespace ns_BSResource_StreamBuffer_BSResourceNiBinaryStreamPrivate_SBTraits_Fill
 
-// @f4 0x141b940d0
+// @f4 0x141b940d0  bsresource/bsresourcestream.h:206
 struct Stream_141b940d0
 {
     virtual void S0();
@@ -764,7 +764,7 @@ int Obj_141b940d0::BSResource_StreamBuffer_BSResourceNiBinaryStreamPrivate_SBTra
     return 8;
 }
 
-// @f4 0x141b94170
+// @f4 0x141b94170  bsresource/bsresourcestream.h:287
 namespace ns_BSResource_StreamBuffer_LockAtRead {
 namespace BSResource
 {
@@ -887,7 +887,7 @@ BSResource::ErrorCode BSResource::StreamBuffer<BSResourceNiBinaryStreamPrivate::
 }
 }   // namespace ns_BSResource_StreamBuffer_LockAtRead
 
-// @f4 0x141b942e0
+// @f4 0x141b942e0  bsresource/bsresourcestream.h:355
 namespace ns_BSResource_StreamBuffer_LockAtWrite {
 typedef unsigned __int64 FilePosition;
 template<class T> class BSTSmartPointer;
@@ -992,7 +992,7 @@ template<> ErrorCode StreamBuffer<BSResourceNiBinaryStreamPrivate::SBTraits>::Lo
 }
 }   // namespace ns_BSResource_StreamBuffer_LockAtWrite
 
-// @f4 0x141b94510
+// @f4 0x141b94510  bsresource/bsresourcestream.h:462
 namespace ns_BSResource_StreamBuffer_BSResourceNiBinaryStreamPrivate_SBTraits_ReadAt {
 namespace BSResourceNiBinaryStreamPrivate
 {
@@ -1155,7 +1155,7 @@ BSResource::ErrorCode BSResource::StreamBuffer<BSResourceNiBinaryStreamPrivate::
 }
 }   // namespace ns_BSResource_StreamBuffer_BSResourceNiBinaryStreamPrivate_SBTraits_ReadAt
 
-// @f4 0x141b947b0
+// @f4 0x141b947b0  bsresource/bsresourcestream.h:531
 namespace ns_BSResource_StreamBuffer_BSResourceNiBinaryStreamPrivate_SBTraits_WriteAt {
 struct BSTSmartPointerIntrusiveRefCount;
 template<class T, class Policy = BSTSmartPointerIntrusiveRefCount> class BSTSmartPointer;

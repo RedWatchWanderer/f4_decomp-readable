@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <windows.h>
 
-// @f4 0x1422fd090
+// @f4 0x1422fd090  Scaleform/gfx/GFx_ImageCreator.cpp:60
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_ImageCreator.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
 // src: PC_PDB_2019 0x1422fd090

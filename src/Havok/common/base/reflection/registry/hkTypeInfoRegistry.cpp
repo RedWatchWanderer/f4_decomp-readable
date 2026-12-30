@@ -3,7 +3,7 @@
 #include "shared/hkStringMapOperations.h"
 #include "havok_base.h"
 
-// @f4 0x1417fb820
+// @f4 0x1417fb820  Havok/common/base/reflection/registry/hkTypeInfoRegistry.cpp:12
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;     // hkMemoryRouter::s_memoryRouter (TLS index)

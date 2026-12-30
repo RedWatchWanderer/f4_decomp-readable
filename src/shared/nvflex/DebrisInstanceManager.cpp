@@ -34,7 +34,7 @@
 #include "NiObject.h"
 #include "enums/BSVisit.h"
 
-// @f4 0x140263af0
+// @f4 0x140263af0  shared/nvflex/DebrisInstanceManager.cpp:35
 namespace ns_NVFlex_DebrisInstanceManager_ctor {
 struct NiNode {
     virtual void Unk_00();
@@ -155,7 +155,7 @@ __int64 NVFlex_DebrisInstanceManager_ctor(__int64 obj, __int64 unused, __int64 u
 }
 }   // namespace ns_NVFlex_DebrisInstanceManager_ctor
 
-// @f4 0x140263bf0
+// @f4 0x140263bf0  shared/nvflex/DebrisInstanceManager.cpp:44
 namespace ns_NVFlex_DebrisInstanceManager_dtor {
 extern long NiRefObject_ms_uiObjects;
 extern void* BSTSingletonSDMBase_pinstanceS_NVFlex;
@@ -202,7 +202,7 @@ NVFlex::DebrisInstanceManager::~DebrisInstanceManager() throw()
 }
 }   // namespace ns_NVFlex_DebrisInstanceManager_dtor
 
-// @f4 0x140263c60
+// @f4 0x140263c60  shared/nvflex/DebrisInstanceManager.cpp:52
 namespace ns_NVFlex_DebrisInstanceManager_Reset {
 struct DebrisInstanceManager;
 struct Object2;
@@ -287,7 +287,7 @@ void DebrisInstanceManager::Reset()
 }
 }   // namespace ns_NVFlex_DebrisInstanceManager_Reset
 
-// @f4 0x140264050
+// @f4 0x140264050  shared/nvflex/DebrisInstanceManager.cpp:101
 namespace ns_NVFlex_DebrisInstanceManager_RemoveDebrisInstance {
 struct Local18;
 
@@ -310,7 +310,7 @@ void NVFlex_DebrisInstanceManager_RemoveDebrisInstance(unsigned __int64 auiArg0,
 }
 }   // namespace ns_NVFlex_DebrisInstanceManager_RemoveDebrisInstance
 
-// @f4 0x140264090
+// @f4 0x140264090  shared/nvflex/DebrisInstanceManager.cpp:68
 namespace ns_DebrisInstanceManager_lambda_8bc22d20_operator_call {
 // An object whose reference count sits after its vtable.
 struct RefCountedObject
@@ -360,7 +360,7 @@ uint32_t DebrisInstanceManager_lambda_8bc22d20_operator_call(ArrayCollector* col
 }
 }   // namespace ns_DebrisInstanceManager_lambda_8bc22d20_operator_call
 
-// @f4 0x140264110
+// @f4 0x140264110  shared/nvflex/DebrisInstanceManager.cpp:105
 namespace ns_DebrisInstanceManager_lambda_1ae946bb_operator_call {
 
 
@@ -514,7 +514,7 @@ int lambda_1ae946bbfd6cd9a0091b8d83c51cf854::operator()(NiAVObject* node) const 
 }
 }   // namespace ns_DebrisInstanceManager_lambda_1ae946bb_operator_call
 
-// @f4 0x140264290
+// @f4 0x140264290  bscore/BSTArray.inl:629
 namespace ns_BSTArray_NiPointer_BSGeometry_BSScrapArrayAllocator_Add_BSGeometry {
 template <class T>
 class ScrapArray : public BSScrapArrayAllocator, public BSTArrayBase {
@@ -550,7 +550,7 @@ uint32_t BSTArray_NiPointer_BSGeometry_BSScrapArrayAllocator_Add_BSGeometry(Scra
 }
 }   // namespace ns_BSTArray_NiPointer_BSGeometry_BSScrapArrayAllocator_Add_BSGeometry
 
-// @f4 0x140264300
+// @f4 0x140264300  bscore/BSTScatterTable.h:606
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_DebrisInstanceGroup {
 // solved-twin starting_draft (f4decomp maintainers), ported by TW-twin-1 (kylechoidev)
 
@@ -628,7 +628,7 @@ bool ScatterTable::ConditionalRemoveAt(ScatterEntry* apTable, uint32_t auiHashVa
 }
 }   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_DebrisInstanceGroup
 
-// @f4 0x140264450
+// @f4 0x140264450  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_NiPointer_DebrisInstanceManager {
 // BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_NiPointer_DebrisInstanceManager: looks a 64-bit key up in the chain of the bucket of the given hash in a scatter table; when it is
 // there, assigns its value (a reference-counted pointer) to the caller's. Returns whether it was found.
@@ -684,7 +684,7 @@ bool ScatterTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_NiPo
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_NiPointer_DebrisInstanceManager
 
-// @f4 0x1402644f0
+// @f4 0x1402644f0  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_DebrisInstanceGroup {
 // The engine heap.  src: PC_PDB_2019
 class MemoryManager {
@@ -808,7 +808,7 @@ template void BSTScatterTableBase<TableTraits>::KillTable(
     void (&functor)(uint64_t const&, NiPointer<NVFlex::DebrisInstanceGroup> const&), bool freeEntries);
 }   // namespace ns_BSTScatterTableBase_KillTable_DebrisInstanceGroup
 
-// @f4 0x1402645c0
+// @f4 0x1402645c0  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_NiPointer_DebrisInstanceManager {
 
 struct NiPtr {
@@ -907,7 +907,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const uin
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_NiPointer_DebrisInstanceManager
 
-// @f4 0x140264790
+// @f4 0x140264790  bscore/BSTScatterTable.h:1058
 void BSTScatterTableBase_Rehash_DebrisInstanceGroup(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_NiPointer_DebrisInstanceManager(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -923,7 +923,7 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint64_NiPointer_Debris
     }
 }
 
-// @f4 0x140264820
+// @f4 0x140264820  bsmain/bsnodevisitation.h:165
 namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_8bc22d20 {
 struct Node;
 struct Leaf;
@@ -973,7 +973,7 @@ int BSVisit_TraverseScenegraphGeometries_lambda_8bc22d20(NiAVObject* apAVObject,
 }
 }   // namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_8bc22d20
 
-// @f4 0x1402648e0
+// @f4 0x1402648e0  bsmain/bsnodevisitation.h:92
 namespace ns_BSVisit_TraverseScenegraphNodes_lambda_1ae946bb {
 // BSVisit_TraverseScenegraphNodes_lambda_1ae946bb: walks a scene graph depth first. Each node is handed to DebrisInstanceManager_lambda_1ae946bb_operator_call with the visitor; its result 0
 // goes on, 1 stops the whole walk and 2 skips the node's children. Objects that are not nodes are passed over.
@@ -1044,7 +1044,7 @@ uint32_t BSVisit_TraverseScenegraphNodes_lambda_1ae946bb(NiAVObject* ap3D, Visit
 }
 }   // namespace ns_BSVisit_TraverseScenegraphNodes_lambda_1ae946bb
 
-// @f4 0x1402649a0
+// @f4 0x1402649a0  bscore/BSScrapArray.inl:23
 namespace ns_BSScrapArray_NiPointer_BSGeometry_ctor {
 // Stand-in (Q5 flagged until include/ has the class).
 class Cls {
@@ -1070,7 +1070,7 @@ Cls* Cls::BSScrapArray_NiPointer_BSGeometry_ctor()
 }
 }   // namespace ns_BSScrapArray_NiPointer_BSGeometry_ctor
 
-// @f4 0x1402649d0
+// @f4 0x1402649d0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_NiPointer_BSGeometry_BSScrapArrayAllocator_ctor {
 // Stand-in (Q5 flagged until include/ has the class).
 class Cls {
@@ -1096,7 +1096,7 @@ Cls* Cls::BSTArray_NiPointer_BSGeometry_BSScrapArrayAllocator_ctor()
 }
 }   // namespace ns_BSTArray_NiPointer_BSGeometry_BSScrapArrayAllocator_ctor
 
-// @f4 0x140264c60
+// @f4 0x140264c60  bscore/BSTArray.inl:155
 namespace ns_BSTArray_NiPointer_BSGeometry_BSScrapArrayAllocator_dtor {
 
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -1127,7 +1127,7 @@ void NiPointerBSGeometryArray::BSTArray_NiPointer_BSGeometry_BSScrapArrayAllocat
 }
 }   // namespace ns_BSTArray_NiPointer_BSGeometry_BSScrapArrayAllocator_dtor
 
-// @f4 0x140264d30
+// @f4 0x140264d30  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_DebrisInstanceGroup {
 // addr: 0x140364e60
 // src: reasoned from PC_PDB_2019 0x140364e60 (BSTScatterTableBase destructor, BSGeometry to NiPointer of BSFadeNode)
@@ -1208,7 +1208,7 @@ void BSTScatterTableBase_dtor_DebrisInstanceGroup(Table* apThis)
 }
 }   // namespace ns_BSTScatterTableBase_dtor_DebrisInstanceGroup
 
-// @f4 0x140264ef0
+// @f4 0x140264ef0  gamebryo/corelibs/nimain/nismartpointer.h:143
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_NVFlex_DebrisInstanceGroup_operator_assign_DebrisInstanceManager(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -1225,7 +1225,7 @@ OwnedRef** NiPointer_NVFlex_DebrisInstanceGroup_operator_assign_DebrisInstanceMa
     return destination;
 }
 
-// @f4 0x140264f30
+// @f4 0x140264f30  gamebryo/corelibs/nimain/nismartpointer.h:155
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -1411,7 +1411,7 @@ NVFlex::DebrisInstanceManager* NVFlex::DebrisInstanceManager::NVFlex_DebrisInsta
 }
 }   // namespace ns_NVFlex_DebrisInstanceManager_scalar_deleting_dtor
 
-// @f4 0x1402651b0
+// @f4 0x1402651b0  bscore/BSTArray.inl:731
 uint64_t BSTArrayBase_AddUninitialized(uint64_t, uint64_t, uint32_t, uint32_t);
 
 extern unsigned char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
@@ -1430,7 +1430,7 @@ uint64_t BSTArray_NiPointer_BSGeometry_BSScrapArrayAllocator_AddUninitialized(ui
     return callResult1;
 }
 
-// @f4 0x1402651f0
+// @f4 0x1402651f0  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_DebrisInstanceGroup {
 // MemoryManager: the game's heap.
 class MemoryManager {
@@ -1472,7 +1472,7 @@ void* Unsigned___int64NiPointerNVFlex_DebrisInstanceGroupEntryAllocator::BSTScat
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_DebrisInstanceGroup
 
-// @f4 0x140265240
+// @f4 0x140265240  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_NiPointer_BSGeometry_BSScrapArrayAllocator_Clear {
 struct NiRefObject {
     virtual void DeleteThis();
@@ -1520,7 +1520,7 @@ void BSTArray_NiPointer_BSGeometry_BSScrapArrayAllocator_Clear(RefCountedArray* 
 }
 }   // namespace ns_BSTArray_NiPointer_BSGeometry_BSScrapArrayAllocator_Clear
 
-// @f4 0x140265320
+// @f4 0x140265320  bscore/BSTScatterTable.h:1666
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -1537,12 +1537,12 @@ void BSTScatterTableHeapAllocator_Deallocate_DebrisInstanceGroup(void*, void* bl
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
 
-// @f4 0x140265380
+// @f4 0x140265380  bscore/BSTArray.inl:1452
 class RefCounted { public: virtual ~RefCounted(); virtual void DeleteThis(); volatile long refCount; };
 struct RefPtrArray { void* owner; RefCounted** data; void ReleaseRange(uint32_t index, uint32_t count); };
 void RefPtrArray::ReleaseRange(uint32_t index, uint32_t count) { RefCounted** p = data + index; for (uint32_t i = 0; i < count; i++) { RefCounted* o = p[i]; if (o && _InterlockedDecrement(&o->refCount) == 0) o->DeleteThis(); } }
 
-// @f4 0x1402653d0
+// @f4 0x1402653d0  bscore/bsthashmap.h:211
 namespace ns_BSTHashMapBase_GetAt_DebrisInstanceGroup {
 struct MappedValue;
 
@@ -1577,7 +1577,7 @@ bool BSTHashMapBase_GetAt_DebrisInstanceGroup(MapOwner* owner, const uint64_t* a
 }
 }   // namespace ns_BSTHashMapBase_GetAt_DebrisInstanceGroup
 
-// @f4 0x140265430
+// @f4 0x140265430  bscore/BSTScatterTable.h:301
 // Chain entry of a 64-bit keyed scatter table: key, mapped value and the next entry in the bucket chain.
 struct ScatterTableEntry64 {
     uint64_t key;
@@ -1614,7 +1614,7 @@ ScatterTableEntry64* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_Ni
     return found;
 }
 
-// @f4 0x140265490
+// @f4 0x140265490  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_DebrisInstanceGroup {
 struct HashTable;
 
@@ -1635,7 +1635,7 @@ bool BSTScatterTableBase_GetAtImpl_DebrisInstanceGroup(HashTable* table, void* c
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_DebrisInstanceGroup
 
-// @f4 0x1402654f0
+// @f4 0x1402654f0  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_DebrisInstanceGroup {
 // BSTScatterTableEntry<unsigned___int64, NiPointer<NVFlex::DebrisInstanceGroup>>: one slot of the hash table.
 struct Unsigned___int64NiPointerNVFlex_DebrisInstanceGroupEntry {
@@ -1673,12 +1673,12 @@ Unsigned___int64NiPointerNVFlex_DebrisInstanceGroupEntry* Unsigned___int64NiPoin
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_DebrisInstanceGroup
 
-// @f4 0x1402655c0
+// @f4 0x1402655c0  bscore/BSTScatterTable.h:148
 void BSTScatterTableKernel_NoOpFunctor_DebrisInstanceGroup()
 {
 }
 
-// @f4 0x1402655d0
+// @f4 0x1402655d0  bsshader/DebrisInstanceGroup.h:55
 namespace ns_NVFlex_DebrisInstanceGroup_QEmpty {
 // NVFlex_DebrisInstanceGroup_QEmpty: whether the 32-bit value at +0x1A0 is zero.
 // src: reasoned (name unknown)
@@ -1746,7 +1746,7 @@ bool DebrisInstanceGroup::NVFlex_DebrisInstanceGroup_QEmpty()
 }
 }   // namespace ns_NVFlex_DebrisInstanceGroup_QEmpty
 
-// @f4 0x1402655e0
+// @f4 0x1402655e0  bscore/bstsingleton.h:81
 // src: reasoned name
 
 extern unsigned char BSTSingletonSDMBase_pinstanceS_NVFlex[];
@@ -1756,19 +1756,19 @@ void* BSTSingletonSDMBase_QInstancePtr_NVFlex()
     return BSTSingletonSDMBase_pinstanceS_NVFlex;
 }
 
-// @f4 0x1402655f0
+// @f4 0x1402655f0  bscore/BSTScatterTable.h:1615
 void* BSTScatterTableDefaultKVStorage_QKey_DebrisInstanceGroup(void* value)
 {
     return value;
 }
 
-// @f4 0x140265600
+// @f4 0x140265600  bscore/BSTScatterTable.h:77
 void* BSTScatterTableEntry_QKey_DebrisInstanceGroup(void* value)
 {
     return value;
 }
 
-// @f4 0x140265610
+// @f4 0x140265610  bsshader/DebrisInstanceNode.h:40
 struct Obj {
     char m_pad_0x0[0x140];
     void* m_value;
@@ -1776,7 +1776,7 @@ struct Obj {
 
 void* NVFlex_DebrisInstanceNode_QKey(Obj* self) { return self->m_value; }
 
-// @f4 0x140265620
+// @f4 0x140265620  bscore/BSTScatterTable.h:163
 // src: reasoned name
 
 extern unsigned char BSTScatterTableKernel_deadbeef_DebrisInstanceGroup[];
@@ -1786,7 +1786,7 @@ void* BSTScatterTableKernel_QTerminatorAddr_DebrisInstanceGroup()
     return BSTScatterTableKernel_deadbeef_DebrisInstanceGroup;
 }
 
-// @f4 0x140265630
+// @f4 0x140265630  bscore/BSTScatterTable.h:1616
 namespace ns_BSTScatterTableDefaultKVStorage_QValue_DebrisInstanceGroup {
 struct UnkObject {
     uint64_t unk00;
@@ -1798,7 +1798,7 @@ void* BSTScatterTableDefaultKVStorage_QValue_DebrisInstanceGroup(UnkObject* self
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_DebrisInstanceGroup
 
-// @f4 0x140265640
+// @f4 0x140265640  bscore/BSTScatterTable.h:78
 namespace ns_BSTScatterTableEntry_QValue_DebrisInstanceGroup {
 struct UnkObject {
     uint64_t unk00;
@@ -1810,7 +1810,7 @@ void* BSTScatterTableEntry_QValue_DebrisInstanceGroup(UnkObject* self) {
 }
 }   // namespace ns_BSTScatterTableEntry_QValue_DebrisInstanceGroup
 
-// @f4 0x140265650
+// @f4 0x140265650  bscore/BSTScatterTable.h:916
 #pragma push_macro("F4_SCATTER_GROW_SLOT_DEFINED")
 #pragma push_macro("SCATTER_TABLE_COUNTS_DECLARED")
 namespace ns_BSTScatterTableBase_Rehash_DebrisInstanceGroup {
@@ -1871,7 +1871,7 @@ void BSTScatterTableBase_Rehash_DebrisInstanceGroup(unsigned char* table)
 #pragma pop_macro("F4_SCATTER_GROW_SLOT_DEFINED")
 #pragma pop_macro("SCATTER_TABLE_COUNTS_DECLARED")
 
-// @f4 0x1402657c0
+// @f4 0x1402657c0  bscore/bsthashmap.h:238
 namespace ns_BSTHashMapBase_Remove_DebrisInstanceGroup {
 struct UnkTable
 {
@@ -1901,7 +1901,7 @@ void BSTHashMapBase_Remove_DebrisInstanceGroup(UnkOwner* owner, uint64_t* aKey)
 }
 }   // namespace ns_BSTHashMapBase_Remove_DebrisInstanceGroup
 
-// @f4 0x140265810
+// @f4 0x140265810  bscore/BSTScatterTable.h:691
 namespace ns_BSTScatterTableKernel_Remove_DebrisInstanceGroup {
 // Removes a key from the chain of its bucket in a scatter table, for callers that do not want the removed key and
 // value back; returns whether the key was there.
@@ -1937,7 +1937,7 @@ bool ScatterTable::BSTScatterTableKernel_Remove_DebrisInstanceGroup(Entry* apTab
 }
 }   // namespace ns_BSTScatterTableKernel_Remove_DebrisInstanceGroup
 
-// @f4 0x140265830
+// @f4 0x140265830  bscore/BSTScatterTable.h:1159
 namespace ns_BSTScatterTableBase_RemoveImpl_DebrisInstanceGroup {
 struct HashedNameTable
 {
@@ -1958,7 +1958,7 @@ void InsertHashedName(HashedNameTable* table, const char** aKey)
 }
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_DebrisInstanceGroup
 
-// @f4 0x140265890
+// @f4 0x140265890  bscore/BSTScatterTable.h:370
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_DebrisInstanceGroup(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
@@ -1994,7 +1994,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_NiPointer_DebrisIn
     return inserted;
 }
 
-// @f4 0x1402659e0
+// @f4 0x1402659e0  bscore/BSTScatterTable.h:1077
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_NiPointer_DebrisInstanceManager(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_DebrisInstanceGroup(HashMap* map);

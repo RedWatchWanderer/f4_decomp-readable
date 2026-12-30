@@ -8,7 +8,7 @@
 #include <intrin.h>
 #include "shared/Sink.h"
 
-// @f4 0x1413fab90
+// @f4 0x1413fab90  game/script/bindings/BGSTESObjectLIGHBindings.cpp:20
 struct Holder {
     Sink* sink;
 };
@@ -19,7 +19,7 @@ void GameScript_BindTESObjectLIGHTypeToScript(Holder* holder)
     holder->sink->Report(34, "Light");
 }
 
-// @f4 0x142adba00
+// @f4 0x142adba00  bsscript/bsscriptconstants.h:46
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSTESObjectLIGHBindings {
 class BSFixedString;
 
@@ -35,7 +35,7 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSTESObjectLIGHBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSTESObjectLIGHBindings
 
-// @f4 0x142adba30
+// @f4 0x142adba30  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSTESObjectLIGHBindings {
 extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSTESObjectLIGHBindings[];
@@ -50,7 +50,7 @@ void init_BSScript_Constants_sEmptyStateNameC_BGSTESObjectLIGHBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSTESObjectLIGHBindings
 
-// @f4 0x142adba60
+// @f4 0x142adba60  bsscript/bsscriptconstants.h:45
 namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSTESObjectLIGHBindings {
 class BSFixedString;
 
@@ -66,7 +66,7 @@ void init_BSScript_Constants_sSelfVarNameC_BGSTESObjectLIGHBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSTESObjectLIGHBindings
 
-// @f4 0x142adba90
+// @f4 0x142adba90  bsscript/bsscriptconstants.h:44
 class BSFixedString;
 
 extern BSFixedString sStateVarNameC_BGSTESObjectLIGHBindings;
@@ -80,7 +80,7 @@ void init_BSScript_Constants_sStateVarNameC_BGSTESObjectLIGHBindings()
     atexit_atonexit(atexit_BSScript_Constants_sStateVarNameC_BGSTESObjectLIGHBindings);
 }
 
-// @f4 0x142adbac0
+// @f4 0x142adbac0  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESObjectLIGHBindings {
 extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSTESObjectLIGHBindings[];

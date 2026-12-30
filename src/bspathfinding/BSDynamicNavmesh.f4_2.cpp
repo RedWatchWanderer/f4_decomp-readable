@@ -14,7 +14,7 @@
 #include "TESForm.h"
 #include "types/BSNavmeshObstacleData.h"
 
-// @f4 0x1424d6ab0
+// @f4 0x1424d6ab0  bspathfinding/BSDynamicNavmesh.cpp:645
 namespace ns_DynamicNavmesh_dtor {
 class DynamicNavmesh;
 
@@ -107,7 +107,7 @@ DynamicNavmesh::~DynamicNavmesh() {
 }
 }   // namespace ns_DynamicNavmesh_dtor
 
-// @f4 0x1424d94f0
+// @f4 0x1424d94f0  bspathfinding/BSDynamicNavmesh.cpp:2423
 namespace ns_DynamicNavmesh_BuildThread_ctor {
 extern "C" __declspec(dllimport) void* __stdcall CreateEventA(void* apAttributes, int abManualReset, int abInitialState, const char* apName);
 
@@ -201,7 +201,7 @@ DynamicNavmesh::BuildThread::BuildThread() : Exiting(false)
 }
 }   // namespace ns_DynamicNavmesh_BuildThread_ctor
 
-// @f4 0x1424e55a0
+// @f4 0x1424e55a0  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_NavmeshReplacementRecord {
 extern void BSTArrayBase_dtor(BSTArrayBase*);
 extern void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator*);
@@ -267,7 +267,7 @@ void BSTArray<Replacement, BSTArrayHeapAllocator>::DestructItems(unsigned aiStar
 }
 }   // namespace ns_BSTArray_DestructItems_NavmeshReplacementRecord
 
-// @f4 0x1424e5690
+// @f4 0x1424e5690  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_OperationRecord {
 extern void BSTArrayBase_dtor(BSTArrayBase*);
 extern void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator*);

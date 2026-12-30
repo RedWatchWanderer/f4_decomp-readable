@@ -12,7 +12,7 @@
 #include "types/hknpBodyIdPair.h"
 #include "types/hkThreadLocalBlockStreamAllocator.h"
 
-// @f4 0x14176e300
+// @f4 0x14176e300  Havok/physics/physics/dynamics/world/cachemanager/hknpCollisionCacheManager.cpp:99
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpCollisionCacheManager_filterBodyPairs {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -84,7 +84,7 @@ void hknpCollisionCacheManager::filterBodyPairs(hknpWorld* world, hkArray<hknpBo
 }   // namespace ns_hknpCollisionCacheManager_filterBodyPairs
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x14176e450
+// @f4 0x14176e450  Havok/physics/physics/dynamics/world/cachemanager/hknpCollisionCacheManager.cpp:123
 namespace ns_hknpCollisionCacheManager_appendBodyPairsToStream {
 struct hknpBodyIdPair {
     int32_t m_bodyA;
@@ -145,7 +145,7 @@ void hknpCollisionCacheManager_appendBodyPairsToStream(void* threadBlockAllocato
 }
 }   // namespace ns_hknpCollisionCacheManager_appendBodyPairsToStream
 
-// @f4 0x14176e4f0
+// @f4 0x14176e4f0  Havok/physics/physics/dynamics/world/cachemanager/hknpCollisionCacheManager.cpp:19
 namespace ns_hknpCollisionCacheManager_ctor {
 // src: PC_PDB_2019 0x14176e4f0
 // hknpCollisionCacheManager: twelve collision cache block streams, the forced new body pairs and three link-cell
@@ -302,7 +302,7 @@ hknpCollisionCacheManager::hknpCollisionCacheManager(hkThreadLocalBlockStreamAll
 }
 }   // namespace ns_hknpCollisionCacheManager_ctor
 
-// @f4 0x14176ed70
+// @f4 0x14176ed70  Havok/physics/physics/dynamics/world/cachemanager/hknpCollisionCacheManager.cpp:47
 struct hknpCollisionCacheManager;
 
 struct hknpCollisionCacheManager
@@ -350,7 +350,7 @@ void hknpCollisionCacheManager::clear(hkThreadLocalBlockStreamAllocator* apArg2)
     hkBlockStreamBase_Stream_clear(&mb00, apArg2);
 }
 
-// @f4 0x14176ee40
+// @f4 0x14176ee40  Havok/physics/physics/dynamics/world/cachemanager/hknpCollisionCacheManager.cpp:65
 extern void hkBlockStreamBase_Writer_setToEndOfStream(uint64_t, uint64_t, uint64_t);
 extern void hkBlockStreamBase_Writer_finalize(uint64_t);
 extern void hknpCollisionDispatcher_dispatchBodyPairs(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
@@ -366,7 +366,7 @@ void hknpCollisionCacheManager_dispatchBodyPairs(int64_t self,int64_t world,uint
   return;
 }
 
-// @f4 0x14176eeb0
+// @f4 0x14176eeb0  Havok/physics/physics/dynamics/world/cachemanager/hknpCollisionCacheManager.cpp:73
 namespace ns_hknpCollisionCacheManager_sortNewCaches {
 
 namespace hkBlockStreamBase {
@@ -436,7 +436,7 @@ void hknpCollisionCacheManager::sortNewCaches(const hknpSimulationThreadContext&
 }
 }   // namespace ns_hknpCollisionCacheManager_sortNewCaches
 
-// @f4 0x14176f070
+// @f4 0x14176f070  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkBlockStreamBase_Range_hkContainerHeapAllocator_dtor_hknpCollisionCacheManager {
 // src: PC_PDB_2019 0x140060630 (twin 0x14176f070)
 
@@ -512,7 +512,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hknpGrid_hkBlockStreamBase_Range_dtor
 
-// @f4 0x14176f160
+// @f4 0x14176f160  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkBlockStreamBase_Range_clearAndDeallocate_hknpCollisionCacheManager {
 // src: PC_PDB_2019 0x14005f6c0 (twin 0x14176f160)
 
@@ -547,7 +547,7 @@ struct hkArrayBase {
 template struct hkArrayBase<Elem>;
 }   // namespace ns_hkArrayBase_hkBlockStreamBase_Range_clearAndDeallocate_hknpCollisionCacheManager
 
-// @f4 0x14176f1c0
+// @f4 0x14176f1c0  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkBlockStreamBase_Range_reserve {
 class hkMemoryAllocator {};
 struct hkResult {
@@ -582,7 +582,7 @@ hkResult hkArrayBase<Elem>::_reserve(hkMemoryAllocator& alloc, int n) {
 }
 }   // namespace ns_hkArrayBase_hkBlockStreamBase_Range_reserve
 
-// @f4 0x14176f210
+// @f4 0x14176f210  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_hkBlockStreamBase_Range_setSize {
 
 
@@ -723,7 +723,7 @@ public:
 template void hkArrayBase<hkBlockStreamBase::Range>::_setSize(hkMemoryAllocator& alloc, int n);
 }   // namespace ns_hkArrayBase_hkBlockStreamBase_Range_setSize
 
-// @f4 0x14176f2a0
+// @f4 0x14176f2a0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hknpCollisionCacheManager {
 // src: PC_PDB_2019 0x140060630 (twin 0x14176f2a0)
 
@@ -761,7 +761,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_hknpCollisionCacheManager
 
-// @f4 0x14176f310
+// @f4 0x14176f310  Havok/common/base/container/array/hkarray.h:348
 namespace ns_hkArray_hkBlockStreamBase_Range_hkContainerHeapAllocator_setSize {
 
 
@@ -924,7 +924,7 @@ public:
 template void hkArray<hkBlockStreamBase::Range, hkContainerHeapAllocator>::setSize(int n);
 }   // namespace ns_hkArray_hkBlockStreamBase_Range_hkContainerHeapAllocator_setSize
 
-// @f4 0x14176f390
+// @f4 0x14176f390  Havok/physics/physics/dynamics/world/grid/hknpgrid.inl:29
 struct Elem16 {
     void* m_ptr;
     int m_8;

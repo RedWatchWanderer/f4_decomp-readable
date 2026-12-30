@@ -1,7 +1,7 @@
 // Functions of Scaleform/render/Render_HAL in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x142333110
+// @f4 0x142333110  Scaleform/render/Render_HAL.cpp:257
 namespace ns_Scaleform_Render_StereoImplBase_GetStereoProj {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_HAL.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -231,7 +231,7 @@ void StereoImplBase::GetStereoProj(
 }}
 }   // namespace ns_Scaleform_Render_StereoImplBase_GetStereoProj
 
-// @f4 0x142336060
+// @f4 0x142336060  Scaleform/render/Render_HAL.cpp:1117
 namespace ns_Scaleform_Render_HAL_drawMaskClearRectangles {
 namespace Scaleform {
 namespace Render {
@@ -328,7 +328,7 @@ void HAL::drawMaskClearRectangles(const MatrixPoolImpl::HMatrix* matrices, size_
 } // namespace Scaleform
 }   // namespace ns_Scaleform_Render_HAL_drawMaskClearRectangles
 
-// @f4 0x142336420
+// @f4 0x142336420  Scaleform/render/Render_HAL.cpp:129
 namespace ns_Scaleform_Render_MatrixState_recalculateUVPOC {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_HAL.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)

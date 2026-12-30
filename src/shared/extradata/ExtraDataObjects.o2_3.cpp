@@ -5,7 +5,7 @@
 #include <cstdint>
 #include "BSScrapArray.h"
 
-// @f4 0x1400d8350
+// @f4 0x1400d8350  bscore/BSTArray.inl:584
 namespace ns_BSTArray_bool_BSScrapArrayAllocator_Add_ExtraDataObjects {
 class ScrapHeap;
 
@@ -27,7 +27,7 @@ uint32_t BoolArrayScrap::Add(const bool& aValue)
 }
 }   // namespace ns_BSTArray_bool_BSScrapArrayAllocator_Add_ExtraDataObjects
 
-// @f4 0x1400d83b0
+// @f4 0x1400d83b0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_float_BSTArrayHeapAllocator_AddUninitialized {
 // BSTArray<float, BSTArrayHeapAllocator>
 struct FloatArray : BSTArrayHeapAllocator, BSTArrayBase {
@@ -43,7 +43,7 @@ uint32_t FloatArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_float_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x1400d83f0
+// @f4 0x1400d83f0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSMagicShaderParticles {
 struct BSMagicShaderParticles;  // BSMagicShaderParticles
 
@@ -75,7 +75,7 @@ uint32_t BSMagicShaderParticlesPtrArraySmall40::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_BSMagicShaderParticles
 
-// @f4 0x1400d8430
+// @f4 0x1400d8430  bscore/BSTArray.inl:731
 namespace ns_BSTArray_DismemberedLimb_BSTArrayHeapAllocator_AddUninitialized {
 struct DismemberedLimb;  // DismemberedLimb
 
@@ -93,7 +93,7 @@ uint32_t DismemberedLimbPtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_DismemberedLimb_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x1400d8470
+// @f4 0x1400d8470  bscore/BSTArray.inl:731
 namespace ns_BSTArray_bhkNPCollisionObject_BSScrapArrayAllocator_AddUninitialized {
 struct BhkNPCollisionObject;  // bhkNPCollisionObject
 class ScrapHeap;
@@ -112,7 +112,7 @@ uint32_t BhkNPCollisionObjectPtrArrayScrap::AddUninitialized()
 }
 }   // namespace ns_BSTArray_bhkNPCollisionObject_BSScrapArrayAllocator_AddUninitialized
 
-// @f4 0x1400d84b0
+// @f4 0x1400d84b0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_IKeywordFormBase_BSScrapArrayAllocator_AddUninitialized {
 struct IKeywordFormBase;  // IKeywordFormBase
 class ScrapHeap;
@@ -131,7 +131,7 @@ uint32_t IKeywordFormBasePtrArrayScrap::AddUninitialized()
 }
 }   // namespace ns_BSTArray_IKeywordFormBase_BSScrapArrayAllocator_AddUninitialized
 
-// @f4 0x1400d84f0
+// @f4 0x1400d84f0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_BSTTuple_BGSKeyword_bool_BSTArrayHeapAllocator_AddUninitialized {
 struct BSTTupleBGSKeywordBool;  // BSTTuple<BGSKeyword*,bool>
 
@@ -149,7 +149,7 @@ uint32_t BSTTupleBGSKeywordBoolArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_BSTTuple_BGSKeyword_bool_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x1400d8530
+// @f4 0x1400d8530  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSTTuple_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint {
 struct BSTTupleBSPointerHandleTESObjectREFRBSUntypedPointerHandle215Uint;  // BSTTuple<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>,uint>
 
@@ -167,7 +167,7 @@ uint32_t BSTTupleBSPointerHandleTESObjectREFRBSUntypedPointerHandle215UintArray:
 }
 }   // namespace ns_BSTArray_AddUninitialized_BSTTuple_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint
 
-// @f4 0x1400d8570
+// @f4 0x1400d8570  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSFixedString_TESForm {
 struct BSTTupleBSFixedStringTESForm;  // BSTTuple<BSFixedString,TESForm*>
 
@@ -185,7 +185,7 @@ uint32_t BSTTupleBSFixedStringTESFormArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_BSFixedString_TESForm
 
-// @f4 0x1400d85b0
+// @f4 0x1400d85b0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSTTuple_BSFixedString {
 struct BSTTupleBSFixedStringBSFixedString;  // BSTTuple<BSFixedString,BSFixedString>
 
@@ -203,7 +203,7 @@ uint32_t BSTTupleBSFixedStringBSFixedStringArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_BSTTuple_BSFixedString
 
-// @f4 0x1400d85f0
+// @f4 0x1400d85f0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BreakableFXManager {
 struct BreakableFXManager_ActiveFX;  // BreakableFXManager::ActiveFX
 
@@ -221,7 +221,7 @@ uint32_t BreakableFXManager_ActiveFXArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_BreakableFXManager
 
-// @f4 0x1400d8630
+// @f4 0x1400d8630  bscore/BSTArray.inl:731
 namespace ns_BSTArray_FACTION_RANK_BSTArrayHeapAllocator_AddUninitialized {
 struct FACTION_RANK;  // FACTION_RANK
 
@@ -239,7 +239,7 @@ uint32_t FACTION_RANKArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_FACTION_RANK_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x1400d8670
+// @f4 0x1400d8670  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_ExtraGuardedRefData {
 struct ExtraGuardedRefData_GuardInfo;  // ExtraGuardedRefData::GuardInfo
 
@@ -257,7 +257,7 @@ uint32_t ExtraGuardedRefData_GuardInfoArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_ExtraGuardedRefData
 
-// @f4 0x1400d86b0
+// @f4 0x1400d86b0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_ExtraLinkedRef {
 struct ExtraLinkedRef_LinkedRef;  // ExtraLinkedRef::LinkedRef
 
@@ -289,7 +289,7 @@ uint32_t ExtraLinkedRef_LinkedRefArraySmall16::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_ExtraLinkedRef
 
-// @f4 0x1400d86f0
+// @f4 0x1400d86f0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_MarkerUsedData_BSTArrayHeapAllocator_AddUninitialized {
 struct MarkerUsedData;  // MarkerUsedData
 
@@ -307,7 +307,7 @@ uint32_t MarkerUsedDataArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_MarkerUsedData_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x1400d8730
+// @f4 0x1400d8730  bscore/BSTArray.inl:731
 namespace ns_BSTArray_SubGraphData_BSTSmallArrayHeapAllocator_112_AddUninitialized {
 struct SubGraphData;  // SubGraphData
 
@@ -339,7 +339,7 @@ uint32_t SubGraphDataArraySmall112::AddUninitialized()
 }
 }   // namespace ns_BSTArray_SubGraphData_BSTSmallArrayHeapAllocator_112_AddUninitialized
 
-// @f4 0x1400d8770
+// @f4 0x1400d8770  bscore/BSTArray.inl:731
 namespace ns_BSTArray_SubgraphHandle_BSTSmallArrayHeapAllocator_8_AddUninitialized {
 template <unsigned int N>
 class BSTSmallArrayHeapAllocator
@@ -363,7 +363,7 @@ uint32_t BSTArray_SubgraphHandle_BSTSmallArrayHeapAllocator_8_AddUninitialized(S
 }
 }   // namespace ns_BSTArray_SubgraphHandle_BSTSmallArrayHeapAllocator_8_AddUninitialized
 
-// @f4 0x1400d87b0
+// @f4 0x1400d87b0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_BSStaticStringT_260_BSScrapArrayAllocator_AddUninitialized {
 struct BSStaticStringT260;  // BSStaticStringT<260>
 class ScrapHeap;
@@ -382,7 +382,7 @@ uint32_t BSStaticStringT260ArrayScrap::AddUninitialized()
 }
 }   // namespace ns_BSTArray_BSStaticStringT_260_BSScrapArrayAllocator_AddUninitialized
 
-// @f4 0x1400d87f0
+// @f4 0x1400d87f0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AITimeStamp_BSTArrayHeapAllocator_AddUninitialized {
 struct AITimeStamp;  // AITimeStamp
 
@@ -400,7 +400,7 @@ uint32_t AITimeStampArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AITimeStamp_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x1400d8830
+// @f4 0x1400d8830  bscore/BSTArray.inl:731
 namespace ns_BSTArray_bool_BSScrapArrayAllocator_AddUninitialized {
 class ScrapHeap;
 

@@ -5,7 +5,7 @@
 #include <new>
 #include "hkPlanarPrelude.h"
 
-// @f4 0x1419b3410
+// @f4 0x1419b3410  Havok/behavior/behavior/condition/expression/hkbExpressionCondition.h:59
 // src: PC_PDB_2019 0x1419b3410 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
 

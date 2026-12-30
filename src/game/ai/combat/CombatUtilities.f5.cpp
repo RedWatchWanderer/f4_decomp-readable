@@ -43,7 +43,7 @@
 #include "types/EquippedItem.h"
 #include "types/BGSWorldLocation.h"
 
-// @f4 0x1410ae1c0
+// @f4 0x1410ae1c0  game/ai/combat/CombatUtilities.cpp:140
 namespace ns_CombatUtilities_GetFacingTarget {
 // src: PC_PDB_2019 (NiPointer<Actor>, the one member); the special members are the engine's usual intrusive
 // reference counting, written out here.
@@ -385,7 +385,7 @@ Actor* CombatUtilities::GetFacingTarget(Actor* apAttacker, float afRadius, BGSAt
 }
 }   // namespace ns_CombatUtilities_GetFacingTarget
 
-// @f4 0x1410ae6b0
+// @f4 0x1410ae6b0  game/ai/combat/CombatUtilities.cpp:221
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
 namespace ns_CombatUtilities_CalculateAnticipatedMeleeAttackResult {
 #define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
@@ -466,7 +466,7 @@ bool CombatUtilities::CalculateAnticipatedMeleeAttackResult(Actor *apAttacker, A
 }   // namespace ns_CombatUtilities_CalculateAnticipatedMeleeAttackResult
 #pragma pop_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
 
-// @f4 0x1410b0dc0
+// @f4 0x1410b0dc0  game/ai/combat/CombatUtilities.cpp:584
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
@@ -933,7 +933,7 @@ bool CombatUtilities::CalculateProjectileLOS(Actor* apActor, BGSProjectile* apPr
 #pragma pop_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 
-// @f4 0x1410b5890
+// @f4 0x1410b5890  game/ai/combat/CombatUtilities.cpp:2353
 namespace ns_CombatUtilities_CheckStraightPathNavmeshFast {
 extern const __m128 DirectX_g_XMInfinity;
 
@@ -1251,7 +1251,7 @@ bool CombatUtilities::CheckStraightPathNavmeshFast(TESObjectREFR* apRef, const N
 }
 }   // namespace ns_CombatUtilities_CheckStraightPathNavmeshFast
 
-// @f4 0x1410b6080
+// @f4 0x1410b6080  game/ai/combat/CombatUtilities.cpp:2416
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -1532,7 +1532,7 @@ bool CombatUtilities::CheckStraightPathObstacles(TESObjectREFR *apRef, const NiP
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x1410b9320
+// @f4 0x1410b9320  game/ai/combat/CombatUtilities.cpp:1625
 namespace ns_CalculateAnticipatedPathLocationAndDirection {
 // src: PDB 1.10.155 (the function's name, parameter and local names; class, member, method and parameter names,
 //      layouts; NiPoint3::ZERO and DEG_1)
@@ -1751,7 +1751,7 @@ bool CalculateAnticipatedPathLocationAndDirection(Actor* apActor, float afTime, 
 }
 }   // namespace ns_CalculateAnticipatedPathLocationAndDirection
 
-// @f4 0x1410b9b60
+// @f4 0x1410b9b60  game/ai/combat/CombatUtilities.cpp:3213
 namespace ns_CalculateActorRange_lambda_303410dd_lambda_45b2f58a {
 
 class TBO_InstanceData {
@@ -1853,7 +1853,7 @@ float CalculateActorRange(Actor* apActor, TESObjectREFR* apTarget,
 }
 }   // namespace ns_CalculateActorRange_lambda_303410dd_lambda_45b2f58a
 
-// @f4 0x1410b9df0
+// @f4 0x1410b9df0  game/ai/combat/CombatUtilities.cpp:3213
 namespace ns_CalculateActorRange_lambda_5479c1d4_lambda_cb0c6d3a {
 class AIProcess;
 class TESObjectWEAP : public TESForm {
@@ -1965,7 +1965,7 @@ float CalculateActorRange(Actor* apActor, TESObjectREFR* apTarget,
 }
 }   // namespace ns_CalculateActorRange_lambda_5479c1d4_lambda_cb0c6d3a
 
-// @f4 0x1410ba080
+// @f4 0x1410ba080  game/ai/combat/CombatUtilities.cpp:3213
 namespace ns_CalculateActorRange_lambda_563a82c3_lambda_ba5e8452 {
 class AIProcess;
 class TESObjectWEAP : public TESForm {

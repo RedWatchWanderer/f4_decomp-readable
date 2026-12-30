@@ -29,7 +29,7 @@
 #include "types/hknpMotionIdBaseDiscriminant.h"
 #include "types/hkpSolverElemTemp.h"
 
-// @f4 0x1418f6eb0
+// @f4 0x1418f6eb0  Havok/physics/internal/dynamics/solver/constraintatom/hknpConstraintAtomSolverSetup.cpp:520
 struct Object;
 
 struct Object
@@ -50,7 +50,7 @@ Object* hknpConstraintAtomSolverSetup_ConstraintStates_ctor(Object* apArg1)
     return apArg1;
 }
 
-// @f4 0x1418f6ed0
+// @f4 0x1418f6ed0  Havok/physics/internal/dynamics/solver/constraintatom/hknpConstraintAtomSolverSetup.cpp:523
 namespace ns_hknpConstraintAtomSolverSetup_ConstraintStates_clearAndDeallocate {
 extern hkContainerHeapAllocator::Allocator hkContainerHeapAllocator_s_alloc;
 
@@ -85,7 +85,7 @@ void hknpConstraintAtomSolverSetup::ConstraintStates::clearAndDeallocate()
 }
 }   // namespace ns_hknpConstraintAtomSolverSetup_ConstraintStates_clearAndDeallocate
 
-// @f4 0x1418f72c0
+// @f4 0x1418f72c0  Havok/physics/internal/dynamics/solver/constraintatom/hknpConstraintAtomSolverSetup.cpp:632
 namespace ns_hknpConstraintAtomSolverSetup_ConstraintStates_sortReactivated {
 // Timer stream (Havok hkMonitorStream), per-thread slot hkMonitorStream_m_instance.
 struct hkMonitorStreamCommand
@@ -209,7 +209,7 @@ void hknpConstraintAtomSolverSetup::ConstraintStates::sortReactivated(
 }
 }   // namespace ns_hknpConstraintAtomSolverSetup_ConstraintStates_sortReactivated
 
-// @f4 0x1418f74b0
+// @f4 0x1418f74b0  Havok/physics/internal/dynamics/solver/constraintatom/hknpConstraintAtomSolverSetup.cpp:672
 namespace ns_hknpConstraintAtomSolverSetup_ConstraintGroups_init {
 extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long tlsIndex);
 
@@ -353,7 +353,7 @@ void ConstraintGroups::init(hknpWorld* world, const ConstraintStates& states, in
 }
 }   // namespace ns_hknpConstraintAtomSolverSetup_ConstraintGroups_init
 
-// @f4 0x1418f76b0
+// @f4 0x1418f76b0  Havok/physics/internal/dynamics/solver/constraintatom/hknpConstraintAtomSolverSetup.cpp:128
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpConstraintAtomSolverSetup_setupConstraintStepInfo {
 // src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout
@@ -402,7 +402,7 @@ void setupConstraintStepInfo(hknpSolverInfo const & solverInfo, hkpConstraintQue
 }   // namespace ns_hknpConstraintAtomSolverSetup_setupConstraintStepInfo
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1418f7730
+// @f4 0x1418f7730  Havok/physics/internal/dynamics/solver/constraintatom/hknpConstraintAtomSolverSetup.cpp:186
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpConstraintAtomSolverSetup_buildJacobiansSt {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -657,7 +657,7 @@ void buildJacobiansSt(hknpWorld *world, hknpSolverInfo &solverInfo, hknpConstrai
 }   // namespace ns_hknpConstraintAtomSolverSetup_buildJacobiansSt
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1418f7c40
+// @f4 0x1418f7c40  Havok/physics/internal/dynamics/solver/constraintatom/hknpConstraintAtomSolverSetup.cpp:303
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_NULL")
 namespace ns_hknpConstraintAtomSolverSetup_buildJacobiansMt {
@@ -1358,7 +1358,7 @@ namespace hknpConstraintAtomSolverSetup
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_NULL")
 
-// @f4 0x1418f85f0
+// @f4 0x1418f85f0  Havok/common/base/algorithm/sort/hkSort.inl:155
 namespace ns_hkAlgorithm_explicitStackQuickSort_hknpConstraintAtomSolverSetup {
 // src: PC_PDB_2019 0x1418f85f0
 
@@ -1431,7 +1431,7 @@ void LocalFn(Elem* base, int numMem) {
 }
 }   // namespace ns_hkAlgorithm_explicitStackQuickSort_hknpConstraintAtomSolverSetup
 
-// @f4 0x1418f87b0
+// @f4 0x1418f87b0  Havok/common/base/algorithm/sort/hkSort.inl:155
 namespace ns_hkAlgorithm_explicitStackQuickSort_hknpConstraintAtomSolverSetup_2 {
 namespace hknpConstraintAtomSolverSetup
 {
@@ -1562,7 +1562,7 @@ void hkAlgorithm::_explicitStackQuickSort<hknpConstraintAtomSolverSetup::Constra
 }
 }   // namespace ns_hkAlgorithm_explicitStackQuickSort_hknpConstraintAtomSolverSetup_2
 
-// @f4 0x1418f89a0
+// @f4 0x1418f89a0  Havok/common/base/algorithm/sort/hkSort.inl:244
 namespace ns_hkAlgorithm_explicitStackQuickSort_hknpConstraintAtomSolverSetup_3 {
 // src: PC_PDB_2019 0x1418f89a0
 
@@ -1635,7 +1635,7 @@ void LocalFn(Elem* base, int numMem) {
 }
 }   // namespace ns_hkAlgorithm_explicitStackQuickSort_hknpConstraintAtomSolverSetup_3
 
-// @f4 0x1418f8b60
+// @f4 0x1418f8b60  Havok/common/base/algorithm/sort/hkSort.inl:244
 namespace ns_hkAlgorithm_explicitStackQuickSort_hknpConstraintAtomSolverSetup_4 {
 namespace hknpConstraintAtomSolverSetup
 {
@@ -1766,7 +1766,7 @@ void hkAlgorithm::explicitStackQuickSort<hknpConstraintAtomSolverSetup::Constrai
 }
 }   // namespace ns_hkAlgorithm_explicitStackQuickSort_hknpConstraintAtomSolverSetup_4
 
-// @f4 0x1418f8e90
+// @f4 0x1418f8e90  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_hknpConstraintAtomSolverSetup_ConstraintState_hkContainerTempAllocator {
 // src: PC_PDB_2019 0x140060630 (twin 0x1418f8e90)
 
@@ -1797,7 +1797,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_dtor_hknpConstraintAtomSolverSetup_ConstraintState_hkContainerTempAllocator
 
-// @f4 0x1418f8ff0
+// @f4 0x1418f8ff0  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hknpConstraintAtomSolverSetup_ConstraintGroup_reserve {
 struct HashSlot;
 struct HashTable;
@@ -1836,7 +1836,7 @@ HashSlotCopy* hkArrayBase_hknpConstraintAtomSolverSetup_ConstraintGroup_reserve(
 }
 }   // namespace ns_hkArrayBase_hknpConstraintAtomSolverSetup_ConstraintGroup_reserve
 
-// @f4 0x1418f9040
+// @f4 0x1418f9040  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hknpConstraintAtomSolverSetup_ConstraintState_reserve {
 struct LocalHashSlot;
 struct LocalHashTable;
@@ -1868,7 +1868,7 @@ HashSlot* hkArrayBase_hknpConstraintAtomSolverSetup_ConstraintState_reserve(Hash
 }
 }   // namespace ns_hkArrayBase_hknpConstraintAtomSolverSetup_ConstraintState_reserve
 
-// @f4 0x1418f9090
+// @f4 0x1418f9090  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_hknpConstraintAtomSolverSetup_ConstraintState_setSize {
 struct Elem {
     uint8_t unk00[8];
@@ -1895,7 +1895,7 @@ void hkArrayBase<Elem>::_setSize(hkMemoryAllocator& alloc, int n) {
 }
 }   // namespace ns_hkArrayBase_hknpConstraintAtomSolverSetup_ConstraintState_setSize
 
-// @f4 0x1418f90f0
+// @f4 0x1418f90f0  Havok/common/base/container/array/hkarray.inl:319
 namespace ns_hkArrayBase_hknpConstraintAtomSolverSetup_ConstraintState_setSize_2 {
 
 
@@ -1968,7 +1968,7 @@ public:
 template void hkArrayBase<hknpConstraintAtomSolverSetup::ConstraintState>::_setSize(hkMemoryAllocator& alloc, int n, hknpConstraintAtomSolverSetup::ConstraintState const& fill);
 }   // namespace ns_hkArrayBase_hknpConstraintAtomSolverSetup_ConstraintState_setSize_2
 
-// @f4 0x1418f91d0
+// @f4 0x1418f91d0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hknpConstraintAtomSolverSetup_ConstraintState_hkContainerTempAllocator {
 // src: PC_PDB_2019 0x140060630 (twin 0x1418f91d0)
 
@@ -1999,7 +1999,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_hknpConstraintAtomSolverSetup_ConstraintState_hkContainerTempAllocator
 
-// @f4 0x1418f9380
+// @f4 0x1418f9380  Havok/common/base/container/array/hkarray.h:346
 namespace ns_hkArray_reserve_ConstraintGroup {
 struct LocalHashSlot;
 struct LocalHashTable;
@@ -2033,7 +2033,7 @@ HashSlot* hkArray_reserve_ConstraintGroup(HashTable* table, HashSlot* slot, int 
 }
 }   // namespace ns_hkArray_reserve_ConstraintGroup
 
-// @f4 0x1418f93e0
+// @f4 0x1418f93e0  Havok/common/base/container/array/hkarray.h:346
 namespace ns_hkArray_reserve_ConstraintState {
 struct LocalHashSlot;
 struct LocalHashTable;
@@ -2067,7 +2067,7 @@ HashSlot* hkArray_reserve_ConstraintState(HashTable* table, HashSlot* slot, int 
 }
 }   // namespace ns_hkArray_reserve_ConstraintState
 
-// @f4 0x1418f9490
+// @f4 0x1418f9490  Havok/common/base/container/array/hkarray.h:348
 namespace ns_hkArray_setSize_hknpConstraintAtomSolverSetup_ConstraintState_hkContainerHeapAllocator {
 class hkMemoryAllocator {};
 struct hkArrayUtil {
@@ -2099,7 +2099,7 @@ void hkArray<Elem, LocalAlloc>::setSize(int size) {
 }
 }   // namespace ns_hkArray_setSize_hknpConstraintAtomSolverSetup_ConstraintState_hkContainerHeapAllocator
 
-// @f4 0x1418f94f0
+// @f4 0x1418f94f0  Havok/common/base/container/array/hkarray.h:349
 namespace ns_hkArray_setSize_hknpConstraintAtomSolverSetup_ConstraintState_hkContainerTempAllocator {
 class hkMemoryAllocator {
 public:

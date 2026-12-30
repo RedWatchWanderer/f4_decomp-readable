@@ -3,7 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include "types/hkStreamReader.h"
 
-// @f4 0x1417c9470
+// @f4 0x1417c9470  Havok/common/base/system/io/istream/hkIstream.cpp:33
 
 // Havok 2014.1 hkFileSystem.h
 class hkFileSystem : public hkReferencedObject
@@ -40,7 +40,7 @@ hkIstream::hkIstream(const char* fname)
     m_streamReader = hkSingleton_hkFileSystem_s_instance->openReader(fname);
 }
 
-// @f4 0x1417c9c00
+// @f4 0x1417c9c00  Havok/common/base/system/io/istream/hkIstream.cpp:370
 namespace ns_hkIstream_operator_shr_hkStringPtr {
 // src: PC_PDB_2019 0x1417c9c00
 // hkIstream& hkIstream::operator>>(hkStringPtr& str)

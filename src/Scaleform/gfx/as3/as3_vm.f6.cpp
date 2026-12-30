@@ -6,7 +6,7 @@
 #include <new>
 #include <stdlib.h>
 
-// @f4 0x1420516c0
+// @f4 0x1420516c0  Scaleform/kernel/SF_MsgFormat.h:1768
 namespace ns_Scaleform_AsString_long {
 extern const char str_0_3[];
 namespace Scaleform {
@@ -48,7 +48,7 @@ template String AsString<long>(const long&);
 }
 }   // namespace ns_Scaleform_AsString_long
 
-// @f4 0x142051800
+// @f4 0x142051800  Scaleform/kernel/SF_MsgFormat.h:1768
 namespace ns_Scaleform_AsString_double {
 namespace Scaleform
 {
@@ -134,7 +134,7 @@ template <> String AsString<double>(const double& v)
 }  // namespace Scaleform
 }   // namespace ns_Scaleform_AsString_double
 
-// @f4 0x1420520c0
+// @f4 0x1420520c0  Scaleform/kernel/SF_MsgFormat.h:1237
 namespace ns_Scaleform_Format_int {
 struct Sink;
 struct MsgFormat;
@@ -168,7 +168,7 @@ uint64_t Scaleform_Format_int(const Sink& result, const char* fmt, const int& v1
 }
 }   // namespace ns_Scaleform_Format_int
 
-// @f4 0x142052300
+// @f4 0x142052300  Scaleform/kernel/SF_MsgFormat.h:1237
 namespace ns_Scaleform_Format_char {
 // src: PC_PDB_2019 0x142052300
 namespace Scaleform {
@@ -209,7 +209,7 @@ template unsigned __int64 Format<const char*>(const MsgFormat::Sink& result, con
 }
 }   // namespace ns_Scaleform_Format_char
 
-// @f4 0x142052390
+// @f4 0x142052390  Scaleform/kernel/SF_MsgFormat.h:1272
 namespace ns_Scaleform_Format_Scaleform_StringDataPtr_char {
 // src: PC_PDB_2019 0x142052390
 namespace Scaleform {
@@ -263,7 +263,7 @@ template unsigned __int64 Format<StringDataPtr, const char*>(const MsgFormat::Si
 }
 }   // namespace ns_Scaleform_Format_Scaleform_StringDataPtr_char
 
-// @f4 0x142072630
+// @f4 0x142072630  Scaleform/gfx/as3/as3_aotc2.cpp:25
 namespace ns_Scaleform_operator_shl_int {
 namespace Scaleform
 {
@@ -322,7 +322,7 @@ void* Scaleform_operator_shl_int(Scaleform::StringBuffer* sb, int v)
 }
 }   // namespace ns_Scaleform_operator_shl_int
 
-// @f4 0x142080860
+// @f4 0x142080860  Scaleform/gfx/as3/as3_asstring.cpp:105
 namespace ns_Scaleform_GFx_AS3_AsString_Value {
 // src: PC_PDB_2019 0x142080860 (function name, parameter names, the locals r and result)
 // src: PDB 1.10.155 (class, struct, union, enumeration, member, method and enumerator names, layouts and template arguments of the stand-in types)
@@ -944,7 +944,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_AS3_AsString_Value
 
-// @f4 0x1420ba0e0
+// @f4 0x1420ba0e0  Scaleform/gfx/as3/as3_avmtextfield.cpp:269
 namespace ns_Scaleform_GFx_AS3_AvmTextField_OnEditorInsertingText {
 // src: PC_PDB_2019 0x1420ba0e0 (function name, parameter names, the locals evt and params)
 // src: PDB 1.10.155 (class, struct, enumeration, member, method and enumerator names, layouts and template arguments of the stand-in types)
@@ -1751,7 +1751,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_AS3_AvmTextField_OnEditorInsertingText
 
-// @f4 0x1420bc060
+// @f4 0x1420bc060  Scaleform/gfx/as3/as3_avmtextfield.cpp:153
 namespace ns_Scaleform_GFx_AS3_AvmTextField_OnLinkEventEx {
 // src: PC_PDB_2019 0x1420bc060 (function name, parameter names, the locals ptextFmt, evtEx and params)
 // src: PDB 1.10.155 (class, struct, union, enumeration, member, method and enumerator names, layouts and template arguments of the stand-in types)
@@ -2819,7 +2819,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_AS3_AvmTextField_OnLinkEventEx
 
-// @f4 0x1420bc440
+// @f4 0x1420bc440  Scaleform/gfx/as3/as3_avmtextfield.cpp:66
 namespace ns_Scaleform_GFx_AS3_AvmTextField_OnMouseEvent {
 // src: PC_PDB_2019 0x1420bc440 (function name, parameter name, the locals p, ptextFmt, evt and params)
 // src: PDB 1.10.155 (class, struct, union, enumeration, member, method and enumerator names, layouts and template arguments of the stand-in types)
@@ -4038,7 +4038,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_AS3_AvmTextField_OnMouseEvent
 
-// @f4 0x1420bf030
+// @f4 0x1420bf030  Scaleform/gfx/as3/as3_avmtextfield.cpp:306
 namespace ns_Scaleform_GFx_AS3_AvmTextField_ProceedImageSubstitution {
 // src: Scaleform GFx 4.3.28, Src/GFx/AS3/AS3_AvmTextField.cpp, AvmTextField::ProceedImageSubstitution (line 305)
 // src: Scaleform GFx 4.3.28, AS3_Value.h/.cpp (Value, CheckResult), AS3_Object.h/.cpp (Multiname),
@@ -5624,7 +5624,7 @@ void AvmTextField::ProceedImageSubstitution(VM& vm, int idx, const Value& ve)
 }}} // Scaleform::GFx::AS3
 }   // namespace ns_Scaleform_GFx_AS3_AvmTextField_ProceedImageSubstitution
 
-// @f4 0x1420c0320
+// @f4 0x1420c0320  Scaleform/gfx/as3/as3_movieroot.cpp:3570
 namespace ns_Scaleform_GFx_AS3_MovieRoot_ProcessLoadQueueEntry {
 // src: PC_PDB_2019 0x1420c0320 (function name, parameter names, the locals data, fileLen, binaryData, fileName, loc, rootPath, buf, url, urlStrGfx, bilinearImage, stripped, icinfo, rh, ccinfo and appDomain)
 // src: PDB 1.10.155 (class, struct, enumeration, member, method names, layouts and template arguments of the stand-in types)
@@ -7529,7 +7529,7 @@ loadDone:;
 }
 }   // namespace ns_Scaleform_GFx_AS3_MovieRoot_ProcessLoadQueueEntry
 
-// @f4 0x1420d68a0
+// @f4 0x1420d68a0  Scaleform/gfx/as3/as3_tracer.cpp:6035
 namespace ns_Scaleform_GFx_AS3_Tracer_SubstituteOpCode {
 // src: PDB 1.10.155 (class, struct, union, enumeration, member, method and enumerator names, layouts and template arguments of the stand-in types)
 namespace Scaleform
@@ -10135,7 +10135,7 @@ void Value::Assign(const Value& other)
 }
 }   // namespace ns_Scaleform_GFx_AS3_Tracer_SubstituteOpCode
 
-// @f4 0x1420de180
+// @f4 0x1420de180  Scaleform/gfx/as3/as3_vm.cpp:2806
 #pragma push_macro("SF_INLINE")
 namespace ns_Scaleform_GFx_AS3_VM_exec_callmethod {
 // Scaleform's SF_INLINE (Kernel/SF_Types.h) is __forceinline under MSVC
@@ -10919,7 +10919,7 @@ namespace Scaleform
 }   // namespace ns_Scaleform_GFx_AS3_VM_exec_callmethod
 #pragma pop_macro("SF_INLINE")
 
-// @f4 0x1420de360
+// @f4 0x1420de360  Scaleform/gfx/as3/as3_vm.cpp:3034
 #pragma push_macro("SF_INLINE")
 namespace ns_Scaleform_GFx_AS3_VM_exec_callobject {
 namespace Scaleform
@@ -11493,7 +11493,7 @@ namespace Scaleform
 }   // namespace ns_Scaleform_GFx_AS3_VM_exec_callobject
 #pragma pop_macro("SF_INLINE")
 
-// @f4 0x1420e1110
+// @f4 0x1420e1110  Scaleform/gfx/as3/as3_vm.cpp:3107
 #pragma push_macro("SF_INLINE")
 namespace ns_Scaleform_GFx_AS3_VM_exec_construct {
 namespace Scaleform
@@ -12082,7 +12082,7 @@ namespace Scaleform
 }   // namespace ns_Scaleform_GFx_AS3_VM_exec_construct
 #pragma pop_macro("SF_INLINE")
 
-// @f4 0x1420e12c0
+// @f4 0x1420e12c0  Scaleform/gfx/as3/as3_vm.cpp:3182
 namespace ns_Scaleform_GFx_AS3_VM_exec_constructprop {
 // src: Scaleform GFx 4.3.28, Src/GFx/AS3/AS3_VM.cpp, VM::exec_constructprop
 // src: PC_PDB_2019 0x1420e12c0
@@ -12699,7 +12699,7 @@ void VM::exec_constructprop(VMFile& file, const Abc::Multiname& mn, unsigned lon
 } } }
 }   // namespace ns_Scaleform_GFx_AS3_VM_exec_constructprop
 
-// @f4 0x1420e1800
+// @f4 0x1420e1800  Scaleform/gfx/as3/as3_tracer.cpp:266
 namespace ns_Scaleform_GFx_AS3_TR_State_exec_constructsuper {
 namespace Scaleform {
 
@@ -12938,7 +12938,7 @@ void TR::State::exec_constructsuper(unsigned long arg_count)
 }
 }   // namespace ns_Scaleform_GFx_AS3_TR_State_exec_constructsuper
 
-// @f4 0x1420e1900
+// @f4 0x1420e1900  Scaleform/gfx/as3/as3_vm.cpp:3145
 #pragma push_macro("SF_INLINE")
 namespace ns_Scaleform_GFx_AS3_VM_exec_constructsuper {
 // Scaleform's SF_INLINE (Kernel/SF_Types.h) is __forceinline under MSVC

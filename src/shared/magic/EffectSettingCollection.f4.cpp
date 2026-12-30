@@ -3,7 +3,7 @@
 #include "shared/TESDataHandler.h"
 #include "MemoryManager.h"
 
-// @f4 0x140072d40
+// @f4 0x140072d40  shared/magic/EffectSettingCollection.cpp:249
 class ActorValueInfo;
 namespace MagicSystem { enum CastingType { FireAndForget }; enum Delivery { Self }; }
 extern char MemoryManager_Instance_cbuffer[];

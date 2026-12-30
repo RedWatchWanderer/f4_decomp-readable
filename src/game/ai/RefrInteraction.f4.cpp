@@ -20,7 +20,7 @@
 #include "types/LOADED_REF_DATA.h"
 #include "OBJ_REFR.h"
 
-// @f4 0x140f1c740
+// @f4 0x140f1c740  game/ai/RefrInteraction.cpp:427
 namespace ns_RefrInteraction_IsInteractionTarget {
 
 // A smart pointer that holds a reference.  src: PC_PDB_2019 (NiPointer)
@@ -167,7 +167,7 @@ bool RefrInteraction::IsInteractionTarget(const TESObjectREFR* apTargetRefr) con
 }
 }   // namespace ns_RefrInteraction_IsInteractionTarget
 
-// @f4 0x140f1c960
+// @f4 0x140f1c960  game/ai/RefrInteraction.cpp:240
 namespace ns_RefrInteraction_GetTargetAsActor {
 
 class Actor;
@@ -233,7 +233,7 @@ bool RefrInteraction::GetTargetAsActor(NiPointer<Actor>& arspActor) const
 }
 }   // namespace ns_RefrInteraction_GetTargetAsActor
 
-// @f4 0x140f1d170
+// @f4 0x140f1d170  game/ai/RefrInteraction.cpp:414
 namespace ns_RefrInteraction_EndInteractionFinalize {
 struct BSReadLock;
 void BSReadWriteLock_LockForRead(BSReadLock* lock);
@@ -322,7 +322,7 @@ void TESObjectREFR::RefrInteraction_EndInteractionFinalize() {
 }
 }   // namespace ns_RefrInteraction_EndInteractionFinalize
 
-// @f4 0x140f1d730
+// @f4 0x140f1d730  game/ai/RefrInteraction.cpp:217
 namespace ns_RefrInteraction_GetTargetHas3D {
 // The base of every form.  src: RTTI (TESForm), PC_PDB_2019 (layout)
 class TESFileArray;
@@ -673,7 +673,7 @@ bool RefrInteraction::GetTargetHas3D() const
 }
 }   // namespace ns_RefrInteraction_GetTargetHas3D
 
-// @f4 0x140f1d7b0
+// @f4 0x140f1d7b0  game/ai/RefrInteraction.cpp:91
 namespace ns_RefrInteraction_ClearHelper {
 class ExtraDataList;
 class RefrInteraction;
@@ -895,7 +895,7 @@ void RefrInteraction::ClearHelper(bool abEventSent)
 }
 }   // namespace ns_RefrInteraction_ClearHelper
 
-// @f4 0x140f1dc80
+// @f4 0x140f1dc80  game/ai/RefrInteraction.cpp:161
 namespace ns_RefrInteraction_lambda_e333792d_operator_call {
 class TESWorldSpace;
 struct lambda_e333792d86dc21fcea4eec1ed8ab9cd5;

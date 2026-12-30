@@ -39,7 +39,7 @@
 #include "types/BSFadeNode.h"
 #include "types/NiProperty.h"
 
-// @f4 0x140685a60
+// @f4 0x140685a60  shared/facegen/BSFaceGenNiNode.cpp:231
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 namespace ns_BSFaceGenNiNode_UpdateAllChildrenMorphData {

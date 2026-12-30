@@ -8,7 +8,7 @@
 #include "BSHandleRefObject.h"
 #include "shared/CombatBehaviorContext.h"
 
-// @f4 0x141188850
+// @f4 0x141188850  game/ai/combat/CombatBehaviorRangedBow.cpp:95
 namespace ns_CombatBehaviorContextBow_BowDrawn {
 class HandleManager;
 

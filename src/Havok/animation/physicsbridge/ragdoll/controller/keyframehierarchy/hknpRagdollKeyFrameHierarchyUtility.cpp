@@ -24,7 +24,7 @@
 #include "types/hkBlockStreamAllocator.h"
 #include "types/hkCriticalSection.h"
 
-// @f4 0x141a75410
+// @f4 0x141a75410  Havok/animation/physicsbridge/ragdoll/controller/keyframehierarchy/hknpRagdollKeyFrameHierarchyUtility.cpp:100
 namespace ns_hknpRagdollKeyFrameHierarchyUtility_initialize_hknpWorld {
 struct hknpBodyId
 {
@@ -73,7 +73,7 @@ void hknpRagdollKeyFrameHierarchyUtility::initialize(const hknpWorld* npWorld, h
 }
 }   // namespace ns_hknpRagdollKeyFrameHierarchyUtility_initialize_hknpWorld
 
-// @f4 0x141a75490
+// @f4 0x141a75490  Havok/animation/physicsbridge/ragdoll/controller/keyframehierarchy/hknpRagdollKeyFrameHierarchyUtility.cpp:108
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpRagdollKeyFrameHierarchyUtility_initialize_RagdollControl {
 // permuter: matched under flags: /O2 /GS- /MD /GR /fp:fast
@@ -616,7 +616,7 @@ void initialize(const RagdollControl& control, WorkElem* workElements)
 }   // namespace ns_hknpRagdollKeyFrameHierarchyUtility_initialize_RagdollControl
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141a75530
+// @f4 0x141a75530  Havok/animation/physicsbridge/ragdoll/controller/keyframehierarchy/hknpRagdollKeyFrameHierarchyUtility.cpp:121
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_DISABLE_OLD_VECTOR4_INTERFACE")
@@ -951,7 +951,7 @@ namespace hknpRagdollKeyFrameHierarchyUtility
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_DISABLE_OLD_VECTOR4_INTERFACE")
 
-// @f4 0x141a75e70
+// @f4 0x141a75e70  Havok/animation/physicsbridge/ragdoll/controller/keyframehierarchy/hknpRagdollKeyFrameHierarchyUtility.cpp:357
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("g_vectorfConstants")
 namespace ns_hknpRagdollKeyFrameHierarchyUtility_calcComPoseUsingHierarchy {
@@ -1081,7 +1081,7 @@ void calcComPoseUsingHierarchy(const hkQsTransformf *desiredPoseLocalSpace, cons
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x141a76380
+// @f4 0x141a76380  Havok/common/base/memory/router/hkMemoryRouter.h:372
 namespace ns_hkAllocateStack_hknpRagdollKeyFrameHierarchyUtility_MatrixCache {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -1114,7 +1114,7 @@ MatrixCache* hkAllocateStack_hknpRagdollKeyFrameHierarchyUtility_MatrixCache(int
 }
 }   // namespace ns_hkAllocateStack_hknpRagdollKeyFrameHierarchyUtility_MatrixCache
 
-// @f4 0x141a763d0
+// @f4 0x141a763d0  Havok/common/base/memory/router/hkMemoryRouter.h:385
 namespace ns_hkDeallocateStack_hknpRagdollKeyFrameHierarchyUtility_MatrixCache {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
@@ -1150,7 +1150,7 @@ void hkDeallocateStack_hknpRagdollKeyFrameHierarchyUtility_MatrixCache(void* ptr
 }
 }   // namespace ns_hkDeallocateStack_hknpRagdollKeyFrameHierarchyUtility_MatrixCache
 
-// @f4 0x141a76450
+// @f4 0x141a76450  Havok/common/base/container/localarray/hklocalbuffer.h:69
 namespace ns_hkLocalBuffer_hknpRagdollKeyFrameHierarchyUtility_MatrixCache_ctor {
 // src: PC_PDB_2019 0x141a76450
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
@@ -1185,7 +1185,7 @@ hkLocalBuffer* hkLocalBuffer_hknpRagdollKeyFrameHierarchyUtility_MatrixCache_cto
 }
 }   // namespace ns_hkLocalBuffer_hknpRagdollKeyFrameHierarchyUtility_MatrixCache_ctor
 
-// @f4 0x141a764d0
+// @f4 0x141a764d0  Havok/common/base/container/localarray/hklocalbuffer.h:76
 namespace ns_hkLocalBuffer_hknpRagdollKeyFrameHierarchyUtility_MatrixCache_dtor {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long a_index);
 
@@ -1232,7 +1232,7 @@ void ScrapBlocka764d0::hkLocalBuffer_hknpRagdollKeyFrameHierarchyUtility_MatrixC
 }
 }   // namespace ns_hkLocalBuffer_hknpRagdollKeyFrameHierarchyUtility_MatrixCache_dtor
 
-// @f4 0x141a76650
+// @f4 0x141a76650  Havok/animation/physicsbridge/ragdoll/controller/keyframehierarchy/hknpRagdollKeyFrameHierarchyUtility.cpp:431
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")

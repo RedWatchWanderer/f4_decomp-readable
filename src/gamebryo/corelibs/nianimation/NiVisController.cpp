@@ -7,7 +7,7 @@
 #include <intrin.h>
 #include <float.h>
 
-// @f4 0x141c25d40
+// @f4 0x141c25d40  gamebryo/corelibs/nianimation/NiVisController.cpp:70
 extern "C" {
 extern __declspec(thread) uint32_t etMemContextS;
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -51,7 +51,7 @@ void* CreateGuardedProperty(void* self, void* arg) {
     return obj;
 }
 
-// @f4 0x141c25e20
+// @f4 0x141c25e20  gamebryo/corelibs/nianimation/NiVisController.cpp:85
 void NiBoolInterpController_LoadBinary();
 
 void NiVisController_LoadBinary(void)
@@ -60,7 +60,7 @@ void NiVisController_LoadBinary(void)
     return;
 }
 
-// @f4 0x141c25e30
+// @f4 0x141c25e30  gamebryo/corelibs/nianimation/NiVisController.cpp:90
 void NiBoolInterpController_LinkObject();
 
 void NiVisController_LinkObject(void)
@@ -69,7 +69,7 @@ void NiVisController_LinkObject(void)
     return;
 }
 
-// @f4 0x141c25e40
+// @f4 0x141c25e40  gamebryo/corelibs/nianimation/NiVisController.cpp:95
 void NiBoolInterpController_RegisterStreamables();
 
 void NiVisController_RegisterStreamables(void)
@@ -78,7 +78,7 @@ void NiVisController_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x141c25e50
+// @f4 0x141c25e50  gamebryo/corelibs/nianimation/NiVisController.cpp:100
 void NiBoolInterpController_SaveBinary();
 
 void NiVisController_SaveBinary(void)
@@ -87,7 +87,7 @@ void NiVisController_SaveBinary(void)
     return;
 }
 
-// @f4 0x141c25e60
+// @f4 0x141c25e60  gamebryo/corelibs/nianimation/NiVisController.cpp:105
 void NiBoolInterpController_IsEqual();
 
 void NiVisController_IsEqual(void)
@@ -96,7 +96,7 @@ void NiVisController_IsEqual(void)
     return;
 }
 
-// @f4 0x141c25e70
+// @f4 0x141c25e70  gamebryo/corelibs/nianimation/NiVisController.cpp:82
 namespace ns_NiVisController_CreateObject {
 extern "C" uint8_t MemoryManager_Instance_cbuffer;
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
@@ -143,7 +143,7 @@ void* Create_NiVisController()
 }
 }   // namespace ns_NiVisController_CreateObject
 
-// @f4 0x141c25f20
+// @f4 0x141c25f20  gamebryo/corelibs/nianimation/NiVisController.cpp:27
 namespace ns_NiVisController_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const NiVisController_vftable[];
@@ -165,7 +165,7 @@ CombatInventoryItem* CombatInventoryItem::NiVisController_ctor()
 }
 }   // namespace ns_NiVisController_ctor
 
-// @f4 0x141c25f50
+// @f4 0x141c25f50  gamebryo/corelibs/nianimation/NiVisController.cpp:41
 // src: Gamebryo (NiAVObject: slot 45 SetAppCulled; the flags word at +0x108, bit 0 app-culled)
 class NiVisTarget {
 public:
@@ -331,7 +331,7 @@ void Update(NiVisControllerView* controller, NiVisUpdateData& data)
     }
 }
 
-// @f4 0x141c26010
+// @f4 0x141c26010  gamebryo/corelibs/nianimation/NiVisController.cpp:31
 // addr: 0x141c26010
 // src: reasoned from listing: virtual slot-2 getter, linked-list walk to a static sentinel
 
@@ -366,7 +366,7 @@ bool NiVisController_InterpTargetIsCorrectType(void* unused, QueryObj* p)
     return false;
 }
 
-// @f4 0x141c26060
+// @f4 0x141c26060  gamebryo/corelibs/nianimation/NiVisController.cpp:36
 struct Target {
     uint64_t unk00;
     uint64_t unk08;
@@ -420,7 +420,7 @@ void NiVisController_GetTargetBoolValue(const Node* node, uint8_t* out)
     *out = ~node->target->flag & 1;
 }
 
-// @f4 0x141c26080
+// @f4 0x141c26080  gamebryo/corelibs/nianimation/NiVisController.cpp:82
 void NiVisController_CreateObject();
 
 void CreateNS_NiVisController_Create(void)
@@ -522,7 +522,7 @@ void* ScalarDeletingDestructor(NiVisControllerDtorView* object, unsigned int fla
 }
 }   // namespace ns_NiVisController_scalar_deleting_dtor
 
-// @f4 0x141c26160
+// @f4 0x141c26160  gamebryo/corelibs/nianimation/NiVisController.h:22
 namespace ns_NiVisController_GetRTTI {
 struct NiRTTI;
 extern const NiRTTI NiVisController_ms_RTTI;
@@ -539,7 +539,7 @@ const NiRTTI* NiVisController::GetRTTI() const
 }
 }   // namespace ns_NiVisController_GetRTTI
 
-// @f4 0x142af0c50
+// @f4 0x142af0c50  gamebryo/corelibs/nianimation/NiVisController.cpp:23
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiVisController_ms_RTTI;

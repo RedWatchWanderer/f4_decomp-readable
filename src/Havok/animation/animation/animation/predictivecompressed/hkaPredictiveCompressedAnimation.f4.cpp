@@ -3,7 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include "types/hkaAnimatedReferenceFrame.h"
 
-// @f4 0x142016390
+// @f4 0x142016390  Havok/animation/animation/animation/predictivecompressed/hkaPredictiveCompressedAnimation.cpp:36
 namespace ns_hkaPredictiveCompressedAnimation_CompressionParams_ctor_float {
 class hkaPredictiveCompressedAnimation {
 public:
@@ -36,7 +36,7 @@ hkaPredictiveCompressedAnimation::CompressionParams::CompressionParams(float sta
 }
 }   // namespace ns_hkaPredictiveCompressedAnimation_CompressionParams_ctor_float
 
-// @f4 0x1420164e0
+// @f4 0x1420164e0  Havok/animation/animation/animation/predictivecompressed/hkaPredictiveCompressedAnimation.cpp:964
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatTwo")
 namespace ns_hkaPredictiveCompressedAnimation_sampleTracks {
@@ -169,7 +169,7 @@ void hkaPredictiveCompressedAnimation::sampleTracks(
 #pragma pop_macro("g_vectorfConstants")
 #pragma pop_macro("hkSse_floatTwo")
 
-// @f4 0x142019540
+// @f4 0x142019540  Havok/animation/animation/animation/predictivecompressed/hkaPredictiveCompressedAnimation.cpp:910
 namespace ns_hkaPredictiveCompressedAnimation_samplePartialWithDataChunks {
 
 class hkaAnnotationTrack;

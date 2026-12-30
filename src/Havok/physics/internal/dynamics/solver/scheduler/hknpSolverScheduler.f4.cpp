@@ -6,7 +6,7 @@
 #include "types/hkBlockStreamAllocator.h"
 #include "hknpCollisionTypes.h"
 
-// @f4 0x1419e0980
+// @f4 0x1419e0980  Havok/physics/internal/dynamics/solver/scheduler/hknpSolverScheduler.cpp:315
 namespace ns_hknpSolverScheduler_addSolverTasks {
 // src: Havok 2014.1.0 SDK, Common/Base/Container/BlockStream/hkBlockStreamBaseRange.h
 namespace hkBlockStreamBase
@@ -514,7 +514,7 @@ void hknpSolverScheduler::addSolverTasks(hkArray<hkHandle<unsigned short, 65535,
 }
 }   // namespace ns_hknpSolverScheduler_addSolverTasks
 
-// @f4 0x1419e2080
+// @f4 0x1419e2080  Havok/common/base/container/localarray/hklocalarray.h:35
 namespace ns_hkLocalArray_hkTaskGraph_Dependency_ctor {
 // Havok array with an initial buffer taken from the thread's stack allocator: construction takes room for
 // the requested capacity from the stack allocator (none for a capacity of zero).
@@ -587,7 +587,7 @@ hkLocalArray<hkTaskGraph::Dependency>::hkLocalArray(int capacity) : m_initialCap
 }
 }   // namespace ns_hkLocalArray_hkTaskGraph_Dependency_ctor
 
-// @f4 0x1419e2360
+// @f4 0x1419e2360  Havok/common/base/container/localarray/hklocalarray.h:54
 namespace ns_hkLocalArray_hkTaskGraph_Dependency_dtor {
 // Havok array with an initial buffer taken from the thread's stack allocator: on destruction the local
 // buffer goes back to the stack allocator, then the heap buffer (if the array grew) is freed.

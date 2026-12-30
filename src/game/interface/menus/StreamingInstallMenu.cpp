@@ -17,7 +17,7 @@
 #include "types/StreamingInstallMenu.h"
 #include "enums/UI_MESSAGE_TYPE.h"
 
-// @f4 0x140bc58b0
+// @f4 0x140bc58b0  game/interface/menus/StreamingInstallMenu.cpp:124
 namespace ns_StreamingInstallMenu_dtor {
 void BSTArray_dtor_CreationClubMenu(char*);
 void GameMenuBase_dtor(char*);
@@ -64,7 +64,7 @@ void StreamingInstallMenu_dtor(char* self)
 }
 }   // namespace ns_StreamingInstallMenu_dtor
 
-// @f4 0x140bc5980
+// @f4 0x140bc5980  game/interface/menus/StreamingInstallMenu.cpp:347
 namespace ns_StreamingInstallMenu_ProcessMessage {
 namespace Scaleform {
 namespace GFx {
@@ -291,7 +291,7 @@ UI_MESSAGE_RESULTS StreamingInstallMenu::ProcessMessage(UIMessage& arMessage)
 }
 }   // namespace ns_StreamingInstallMenu_ProcessMessage
 
-// @f4 0x140bc5b70
+// @f4 0x140bc5b70  game/interface/menus/StreamingInstallMenu.cpp:143
 namespace ns_StreamingInstallMenu_AdvanceMovie {
 struct ObjectInterface;
 
@@ -524,7 +524,7 @@ void StreamingInstallMenu_AdvanceMovie(StreamingInstallMenu* menu, float afTimeD
 }
 }   // namespace ns_StreamingInstallMenu_AdvanceMovie
 
-// @f4 0x140bc5e90
+// @f4 0x140bc5e90  game/interface/menus/StreamingInstallMenu.cpp:325
 void SWFToCodeFunctionHandler_MapCodeMethodToASFunction(void* target, const char* name, int argument);
 
 // Calls SWFToCodeFunctionHandler_MapCodeMethodToASFunction on target with the name "RequestRefreshInstallProgress" and 0.  src: STRING "RequestRefreshInstallProgress"
@@ -533,7 +533,7 @@ void CallRequestRefreshInstallProgress(void* target)
     SWFToCodeFunctionHandler_MapCodeMethodToASFunction(target, "RequestRefreshInstallProgress", 0);
 }
 
-// @f4 0x140bc5fb0
+// @f4 0x140bc5fb0  game/interface/menus/StreamingInstallMenu.cpp:135
 
 extern void* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 
@@ -547,7 +547,7 @@ void StreamingInstallMenu::OpenStreamingInstallMenu()
 }
 
 
-// @f4 0x140bc5fe0
+// @f4 0x140bc5fe0  game/interface/menus/StreamingInstallMenu.cpp:227
 namespace ns_StreamingInstallMenu_OnThreadVideoLoaded {
 struct BSGameStreamUtility; // src: PDB 1.10.155
 
@@ -590,7 +590,7 @@ void __fastcall StreamingInstallMenu_OnThreadVideoLoaded(void)
 }
 }   // namespace ns_StreamingInstallMenu_OnThreadVideoLoaded
 
-// @f4 0x140bc63d0
+// @f4 0x140bc63d0  game/interface/menus/StreamingInstallMenu.cpp:389
 namespace ns_StreamingInstallMenu_InitializeMovieSources {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -645,7 +645,7 @@ void StreamingInstallMenu::StreamingInstallMenu_InitializeMovieSources()
 }
 }   // namespace ns_StreamingInstallMenu_InitializeMovieSources
 
-// @f4 0x140bc64a0
+// @f4 0x140bc64a0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_StreamingInstallMenu_lambda_57a8c7e3_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -658,7 +658,7 @@ bool StreamingInstallMenu_lambda_57a8c7e3_operator_call(unsigned int* apValue, v
 }
 }   // namespace ns_StreamingInstallMenu_lambda_57a8c7e3_operator_call
 
-// @f4 0x140bc6520
+// @f4 0x140bc6520  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_StreamingInstallMenu_lambda_b0f77f72_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -671,7 +671,7 @@ bool StreamingInstallMenu_lambda_b0f77f72_operator_call(unsigned int* apValue, v
 }
 }   // namespace ns_StreamingInstallMenu_lambda_b0f77f72_operator_call
 
-// @f4 0x140bc65b0
+// @f4 0x140bc65b0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_StreamingInstallMenu_lambda_798da265_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -684,7 +684,7 @@ bool StreamingInstallMenu_lambda_798da265_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_StreamingInstallMenu_lambda_798da265_operator_call
 
-// @f4 0x140bc65d0
+// @f4 0x140bc65d0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_StreamingInstallMenu_lambda_798da265_helper_func_cdecl {
 struct EventSource;
 struct EventSink;
@@ -700,7 +700,7 @@ bool StreamingInstallMenu_lambda_798da265_helper_func_cdecl(EventSink* aHandle)
 }
 }   // namespace ns_StreamingInstallMenu_lambda_798da265_helper_func_cdecl
 
-// @f4 0x140bc6620
+// @f4 0x140bc6620  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_StreamingInstallMenu_lambda_71253a6e_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -720,7 +720,7 @@ bool StreamingInstallMenu_lambda_71253a6e_operator_call(void* context, ManagedOb
 }
 }   // namespace ns_StreamingInstallMenu_lambda_71253a6e_operator_call
 
-// @f4 0x140bc6670
+// @f4 0x140bc6670  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_StreamingInstallMenu_lambda_71253a6e_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -740,7 +740,7 @@ bool StreamingInstallMenu_lambda_71253a6e_helper_func_cdecl(ManagedObject* const
 }
 }   // namespace ns_StreamingInstallMenu_lambda_71253a6e_helper_func_cdecl
 
-// @f4 0x140bc6990
+// @f4 0x140bc6990  bsmenu/components/BSGFxObject.h:91
 namespace ns_BSGFxObject_make_unique_ptr_Movie_30 {
 struct BSGFxShaderFXTarget {
     virtual void* Destroy(uint32_t flags);
@@ -782,7 +782,7 @@ void BSGFxObject_make_unique_ptr_Movie_30(Holder* arPointer, void* arParam1, voi
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_Movie_30
 
-// @f4 0x140bc6a50
+// @f4 0x140bc6a50  bsmenu/tmenufactory.h:39
 namespace ns_TMenuFactory_StreamingInstallMenu_g_pStreamingInstallMenuNameA_ctor {
 struct UI;
 struct UIPool;
@@ -829,7 +829,7 @@ void *StreamingInstallMenu::StreamingInstallMenu_scalar_deleting_dtor(unsigned i
 }
 }   // namespace ns_StreamingInstallMenu_scalar_deleting_dtor
 
-// @f4 0x140bc6b00
+// @f4 0x140bc6b00  bscore/BSTArray.inl:602
 namespace ns_BSTArray_Add_StreamingInstallMenu {
 struct Tag {};
 
@@ -864,7 +864,7 @@ uint32_t BSTArray_Add_StreamingInstallMenu(ValueArray* array, Value* amValue, Ta
 }
 }   // namespace ns_BSTArray_Add_StreamingInstallMenu
 
-// @f4 0x142a8be00
+// @f4 0x142a8be00  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_StreamingInstallMenu {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_StreamingInstallMenu();
@@ -884,7 +884,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Stream
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_StreamingInstallMenu
 
-// @f4 0x142a8be30
+// @f4 0x142a8be30  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -893,7 +893,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_S
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142a8be40
+// @f4 0x142a8be40  bsresource/BSResourceEntryDB.h:534
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -907,7 +907,7 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
 
-// @f4 0x142a8be90
+// @f4 0x142a8be90  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_StreamingInstallMenu {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_StreamingInstallMenu();
@@ -918,7 +918,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_StreamingInst
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_StreamingInstallMenu
 
-// @f4 0x142a8bea0
+// @f4 0x142a8bea0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_StreamingInstallMenu {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_StreamingInstallMenu();
@@ -929,7 +929,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_StreamingInsta
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_StreamingInstallMenu
 
-// @f4 0x142a8beb0
+// @f4 0x142a8beb0  game/interface/menus/StreamingInstallMenu.cpp:69
 namespace ns_init_StreamingInstallMenu_MsgThreadHasFinishedPreLoadingVideo {
 class BSFixedString;
 
@@ -946,7 +946,7 @@ void InitializeMsgFinishedPreLoadingVideoFixedString()
 }
 }   // namespace ns_init_StreamingInstallMenu_MsgThreadHasFinishedPreLoadingVideo
 
-// @f4 0x142a8bee0
+// @f4 0x142a8bee0  game/interface/menus/StreamingInstallMenu.cpp:65
 namespace ns_init_StreamingInstallMenu_VideoToPlay {
 extern unsigned char str_empty[];
 extern unsigned char StreamingInstallMenu_VideoToPlay[];
@@ -961,7 +961,7 @@ void init_StreamingInstallMenu_VideoToPlay()
 }
 }   // namespace ns_init_StreamingInstallMenu_VideoToPlay
 
-// @f4 0x142a8bf10
+// @f4 0x142a8bf10  game/interface/menus/StreamingInstallMenu.cpp:66
 namespace ns_init_StreamingInstallMenu_VideoToPlaySuffixToTry {
 extern unsigned char str_empty[];
 extern unsigned char StreamingInstallMenu_VideoToPlaySuffixToTry[];
@@ -976,7 +976,7 @@ void init_StreamingInstallMenu_VideoToPlaySuffixToTry()
 }
 }   // namespace ns_init_StreamingInstallMenu_VideoToPlaySuffixToTry
 
-// @f4 0x142a8bf40
+// @f4 0x142a8bf40  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_StreamingInstallMenu[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -985,7 +985,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_StreamingInstallMenu()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_StreamingInstallMenu, 0);
 }
 
-// @f4 0x142a8bfb0
+// @f4 0x142a8bfb0  game/interface/menus/StreamingInstallMenu.cpp:41
 namespace ns_init_g_StreamingInstallMenuFactory {
 extern void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern char BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer;

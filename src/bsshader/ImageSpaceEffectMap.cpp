@@ -4,7 +4,7 @@
 #include "NiPoint3.h"
 #include <stdlib.h>
 
-// @f4 0x1428d4e00
+// @f4 0x1428d4e00  bsshader/ImageSpaceEffectMap.cpp:19
 namespace ns_ImageSpaceEffectMap_ctor {
 // src: RTTI vtable ??_7ImageSpaceEffectMap@@6B@ (ImageSpaceEffectMap's virtual function table)
 extern void* ImageSpaceEffectMap_vftable[];
@@ -26,7 +26,7 @@ ImageSpaceEffectMap* ImageSpaceEffectMap_ctor(ImageSpaceEffectMap* self)
 }
 }   // namespace ns_ImageSpaceEffectMap_ctor
 
-// @f4 0x1428d4e30
+// @f4 0x1428d4e30  bsshader/ImageSpaceEffectMap.cpp:24
 namespace ns_ImageSpaceEffectMap_dtor {
 // An object held in an image space effect's array, deleted through its virtual destructor.  src: reasoned
 class ImageSpaceEffectParam {
@@ -81,7 +81,7 @@ void DestroyImageSpaceEffectMap(ImageSpaceEffectMap_Object* effect)
 }
 }   // namespace ns_ImageSpaceEffectMap_dtor
 
-// @f4 0x1428d4fe0
+// @f4 0x1428d4fe0  bsshader/ImageSpaceEffectMap.cpp:47
 // src: reasoned layout from this function: the effect's input texture holder (the texture at +8)
 struct MapEffectInput {
     void* unk00;
@@ -139,7 +139,7 @@ void* ImageSpaceEffectMap_scalar_deleting_dtor(void* apArg1, int apArg2)
     return apArg1;
 }
 
-// @f4 0x1428d50b0
+// @f4 0x1428d50b0  bsshader/ImageSpaceEffectMap.h:44
 class Target {
 public:
     virtual void Unk00();

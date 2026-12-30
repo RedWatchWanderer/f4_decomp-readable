@@ -1,7 +1,7 @@
 // Functions of Scaleform/render/Render_HAL in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x142335e50
+// @f4 0x142335e50  Scaleform/render/Render_HAL.cpp:502
 namespace Scaleform
 {
 class String

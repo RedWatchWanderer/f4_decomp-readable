@@ -30,7 +30,7 @@
 #include "types/BGSPerkRankArray.h"
 #include "types/BGSNativeTerminalForm.h"
 
-// @f4 0x140306f60
+// @f4 0x140306f60  shared/tesforms/objects/BGSTerminal.cpp:641
 namespace ns_BGSTerminal_MenuItem_ctor_2 {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -163,7 +163,7 @@ BGSTerminal::MenuItem::MenuItem(const MenuItem& arSourceItem) :
 }
 }   // namespace ns_BGSTerminal_MenuItem_ctor_2
 
-// @f4 0x1403071f0
+// @f4 0x1403071f0  shared/tesforms/objects/BGSTerminal.cpp:743
 namespace ns_BGSTerminal_MenuItem_SetDisplayResult_TESTexture {
 class BSFixedString
 {
@@ -233,7 +233,7 @@ void BGSTerminal::MenuItem::SetDisplayResult(const TESTexture* apTexture)
 }
 }   // namespace ns_BGSTerminal_MenuItem_SetDisplayResult_TESTexture
 
-// @f4 0x140307480
+// @f4 0x140307480  shared/tesforms/objects/BGSTerminal.cpp:90
 namespace ns_BGSTerminal_dtor {
 // Reference: FNV tesobjectclot.cpp and local task-0981 component adapters. src: this target RTTI/vtables identify TESActorBase and each component.
 // Inline constructor adapters invoke the separately verified original component constructors; novtable avoids duplicating their vptr initialization.
@@ -319,7 +319,7 @@ struct BGSTerminal:TESFurniture_dtor_ {Member_BSTArray_BGSTerminal_BodyTextItem_
 BGSTerminal::~BGSTerminal(){BGSTerminal_ClearData();}
 }   // namespace ns_BGSTerminal_dtor
 
-// @f4 0x140307650
+// @f4 0x140307650  shared/tesforms/objects/BGSTerminal.cpp:212
 namespace ns_BGSTerminal_Load {
 
 class TESFile {
@@ -741,7 +741,7 @@ bool BGSTerminal::BGSTerminal_Load(TESFile* apFile)
 }
 }   // namespace ns_BGSTerminal_Load
 
-// @f4 0x140308e00
+// @f4 0x140308e00  shared/formcomponents/TESForm.h:231
 namespace ns_ConcreteObjectFormFactory_BGSTerminal_55_116_3_ctor {
 // The constructor of ConcreteObjectFormFactory<BGSTerminal, 55, 116, 3>: its ConcreteFormFactory part stores the name
 // and registers the factory for form type 55 (0x37); then it sets its own vtable.  src: RTTI (the vtables it stores)
@@ -817,28 +817,28 @@ void ConcreteFormFactory<T, FORM_TYPE>::ConcreteObjectFormFactory_BGSTerminal_55
 template void ConcreteFormFactory<BGSTerminal, 55>::ConcreteObjectFormFactory_BGSTerminal_55_116_3_dtor();
 }   // namespace ns_ConcreteObjectFormFactory_BGSTerminal_55_116_3_dtor
 
-// @f4 0x1429c2c40
+// @f4 0x1429c2c40  shared/tesforms/objects/BGSTerminal.cpp:47
 namespace ns_init_fHackLevelMult {
 // src: PC_PDB_2019 0x1429c2c40: fHackLevelMult. One definition, two functions: its dynamic initializer 0x1429c2c40 and its atexit
 // destructor 0x142b638a0.
 SettingT<GameSettingCollection> fHackLevelMult("fHackLevelMult", 0.25f);
 }   // namespace ns_init_fHackLevelMult
 
-// @f4 0x1429c2d30
+// @f4 0x1429c2d30  shared/tesforms/objects/BGSTerminal.cpp:51
 namespace ns_init_sHackIneligible {
 // src: PC_PDB_2019 0x1429c2d30: sHackIneligible. One definition, two functions: its dynamic initializer 0x1429c2d30 and its atexit
 // destructor 0x142b638e0.
 SettingT<GameSettingCollection> sHackIneligible("sHackIneligible", "A %s skill of %d is required to hack this terminal.");
 }   // namespace ns_init_sHackIneligible
 
-// @f4 0x1429c2d90
+// @f4 0x1429c2d90  shared/tesforms/objects/BGSTerminal.cpp:52
 namespace ns_init_sTerminalActivateText {
 // src: PC_PDB_2019 0x1429c2d90: sTerminalActivateText. One definition, two functions: its dynamic initializer 0x1429c2d90 and its atexit
 // destructor 0x142b63920.
 SettingT<GameSettingCollection> sTerminalActivateText("sTerminalActivateText", "$Use");
 }   // namespace ns_init_sTerminalActivateText
 
-// @f4 0x1429c2df0
+// @f4 0x1429c2df0  shared/tesforms/objects/BGSTerminal.cpp:50
 namespace ns_init_sTerminalHeader {
 // src: PC_PDB_2019 0x1429c2df0: sTerminalHeader. One definition, two functions: its dynamic initializer 0x1429c2df0 and its atexit
 // destructor 0x142b63960.

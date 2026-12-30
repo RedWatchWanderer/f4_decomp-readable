@@ -6,7 +6,7 @@
 #include "NiPoint3.h"
 #include "shared/NiBinaryStream.h"
 
-// @f4 0x141c52340
+// @f4 0x141c52340  gamebryo/corelibs/nianimation/NiTCBFloatKey.cpp:206
 namespace ns_NiTCBFloatKey_CreateFromStream {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern long MemoryManager_Instance_uiinitFence;
@@ -64,7 +64,7 @@ TCBFloatKey* NiTCBFloatKey_CreateFromStream(NiStream& stream, uint32_t uiNumKeys
 }
 }   // namespace ns_NiTCBFloatKey_CreateFromStream
 
-// @f4 0x141c526a0
+// @f4 0x141c526a0  gamebryo/corelibs/nianimation/NiTCBFloatKey.cpp:81
 extern "C" {
     extern uint32_t MemoryManager_Instance_uiinitFence;
     extern uint8_t MemoryManager_Instance_cbuffer[];

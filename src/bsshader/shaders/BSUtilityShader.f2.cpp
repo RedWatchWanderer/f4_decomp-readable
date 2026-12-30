@@ -17,7 +17,7 @@
 #include "types/NiTimeController.h"
 #include "enums/BSGraphics.h"
 
-// @f4 0x1428bab50
+// @f4 0x1428bab50  bsshader/shaders/BSUtilityShader.cpp:761
 namespace ns_BSUtilityShader_SetupGeometry {
 
 // Classes the shared headers do not declare yet. Names and offsets are the PDB layouts of these classes, cut down to
@@ -894,7 +894,7 @@ void BSUtilityShader::SetupGeometry(BSRenderPass* apCurrentPass)
 }
 }   // namespace ns_BSUtilityShader_SetupGeometry
 
-// @f4 0x1428bbb10
+// @f4 0x1428bbb10  bsshader/shaders/BSUtilityShader.cpp:438
 namespace ns_BSUtilityShader_CreateCommandBuffer {
 class BSRenderPass;
 struct NiAlphaProperty;

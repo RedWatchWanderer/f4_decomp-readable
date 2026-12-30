@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 
-// @f4 0x140da9970
+// @f4 0x140da9970  game/ai/Actor.cpp:24145
 class TESForm
 {
 public:

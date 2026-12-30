@@ -3,7 +3,7 @@
 #include <d3d11.h>
 #include <new>
 
-// @f4 0x14233aa30
+// @f4 0x14233aa30  Scaleform/render/d3d1x/D3D1x_Shader.cpp:138
 namespace ns_Scaleform_Render_D3D1x_SysVertexFormat_ctor {
 namespace Scaleform {
 
@@ -126,7 +126,7 @@ __forceinline void SysVertexFormat::Initialize(ID3D11Device* pdevice, const Vert
 } // namespace Scaleform
 }   // namespace ns_Scaleform_Render_D3D1x_SysVertexFormat_ctor
 
-// @f4 0x14233bce0
+// @f4 0x14233bce0  Scaleform/render/render_shader.h:559
 namespace ns_Scaleform_Render_StaticShaderManager_MapVertexFormat {
 // src: PC_PDB_2019 0x14233bce0 (function name, parameter names)
 // src: PDB 1.10.155 (class, struct and member names, template arguments and layouts of the stand-in types; unused slots and gaps are named by offset)

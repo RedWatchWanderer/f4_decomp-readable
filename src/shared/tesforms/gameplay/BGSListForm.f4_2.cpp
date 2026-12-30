@@ -13,7 +13,7 @@
 #include "shared/BSTSmallArrayHeapAllocatorCore.h"
 #include "MemoryManager.h"
 
-// @f4 0x1404b0270
+// @f4 0x1404b0270  shared/tesforms/gameplay/BGSListForm.cpp:51
 namespace ns_BGSListForm_dtor {
 // src: PC_PDB_2019 0x1404b0270
 // BGSListForm::~BGSListForm() (Shared/TESForms/Gameplay/BGSListForm.cpp): clears the list data, frees the form array,
@@ -107,7 +107,7 @@ BGSListForm::~BGSListForm()
 }
 }   // namespace ns_BGSListForm_dtor
 
-// @f4 0x1404b0ac0
+// @f4 0x1404b0ac0  shared/tesforms/gameplay/BGSListForm.cpp:288
 namespace ns_BGSListForm_AddScriptAddedForm {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
@@ -200,7 +200,7 @@ void BGSListForm::AddScriptAddedForm(TESForm *apAddedForm) {
 }
 }   // namespace ns_BGSListForm_AddScriptAddedForm
 
-// @f4 0x1404b15a0
+// @f4 0x1404b15a0  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSListForm_94_Create {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;

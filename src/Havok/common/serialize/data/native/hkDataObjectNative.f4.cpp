@@ -14,7 +14,7 @@
 #include "havok_base.h"
 #include "types/hkClassNameRegistry.h"
 
-// @f4 0x1417d8860
+// @f4 0x1417d8860  Havok/common/serialize/data/native/hkDataObjectNative.cpp:848
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hkDataWorldNative_ctor {
 // Havok's forced inlining.  src: modding community (Havok headers)
@@ -270,7 +270,7 @@ hkDataWorldNative::hkDataWorldNative(hkBool accessSerializeIgnored) : m_accessSe
 }   // namespace ns_hkDataWorldNative_ctor
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x1417d8a60
+// @f4 0x1417d8a60  Havok/common/serialize/data/native/hkDataObjectNative.cpp:857
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hkDataWorldNative_dtor {
 // Havok's forced inlining.  src: modding community (Havok headers)
@@ -502,7 +502,7 @@ hkDataWorldNative::~hkDataWorldNative()
 }   // namespace ns_hkDataWorldNative_dtor
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x1417d9680
+// @f4 0x1417d9680  Havok/common/serialize/data/native/hkDataObjectNative.cpp:465
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hkDataObjectNative_dtor {
 // Havok's forced inlining.  src: modding community (Havok headers)

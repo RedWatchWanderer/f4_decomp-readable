@@ -11,7 +11,7 @@
 #include "types/ScrapHeap.h"
 #include "types/TESSleepStartEvent.h"
 
-// @f4 0x14147fa60
+// @f4 0x14147fa60  game/script/eventhandlers/BGSGameScriptWaitEventHandler.cpp:103
 namespace ns_GameScript_WaitEventHandler_ProcessEvent_TESWaitStartEvent {
 // src: PC_PDB_2019 0x141353e70
 // GameScript::WaitEventHandler::ProcessEvent (Game/Script/EventHandlers/BGSGameScriptWaitEventHandler.cpp): sends
@@ -217,7 +217,7 @@ BSEventNotifyControl GameScript::WaitEventHandler::ProcessEvent(const TESWaitSta
 }
 }   // namespace ns_GameScript_WaitEventHandler_ProcessEvent_TESWaitStartEvent
 
-// @f4 0x14147fb50
+// @f4 0x14147fb50  game/script/eventhandlers/BGSGameScriptWaitEventHandler.cpp:122
 namespace ns_GameScript_WaitEventHandler_ProcessEvent_TESWaitStopEvent {
 // src: PC_PDB_2019 0x141353e70
 // GameScript::WaitEventHandler::ProcessEvent (Game/Script/EventHandlers/BGSGameScriptWaitEventHandler.cpp): sends
@@ -428,7 +428,7 @@ BSEventNotifyControl GameScript::WaitEventHandler::ProcessEvent(const TESWaitSto
 }
 }   // namespace ns_GameScript_WaitEventHandler_ProcessEvent_TESWaitStopEvent
 
-// @f4 0x14147fd60
+// @f4 0x14147fd60  game/script/eventhandlers/BGSGameScriptWaitEventHandler.cpp:105
 namespace ns_BGSGameScriptWaitEventHandler_lambda_4d6e63e2_operator_call {
 namespace BSScript
 {
@@ -532,7 +532,7 @@ bool WaitEventArgsFunctor::BGSGameScriptWaitEventHandler_lambda_4d6e63e2_operato
 }
 }   // namespace ns_BGSGameScriptWaitEventHandler_lambda_4d6e63e2_operator_call
 
-// @f4 0x14147fea0
+// @f4 0x14147fea0  game/script/eventhandlers/BGSGameScriptWaitEventHandler.cpp:124
 namespace ns_BGSGameScriptWaitEventHandler_lambda_4c3a9600_operator_call {
 class BSScrapArrayAllocator {
 public:

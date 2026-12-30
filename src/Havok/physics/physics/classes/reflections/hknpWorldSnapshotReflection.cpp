@@ -11,7 +11,7 @@
 #include "types/hknpShapeTagCodec.h"
 #include "types/hknpConstraintCinfo.h"
 
-// @f4 0x141e0a0e0
+// @f4 0x141e0a0e0  Havok/physics/physics/classes/reflections/hknpWorldSnapshotReflection.cpp:78
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hknpWorldSnapshot_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -22,7 +22,7 @@ void finishLoadedObjecthknpWorldSnapshot(void* apThis)
 		hknpWorldSnapshot_ctor_hkFinishLoadedObjectFlag(apThis);
 }
 
-// @f4 0x141e0a100
+// @f4 0x141e0a100  Havok/physics/physics/classes/reflections/hknpWorldSnapshotReflection.cpp:84
 namespace ns_cleanupLoadedObjecthknpWorldSnapshot {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -39,7 +39,7 @@ void cleanupLoadedObjecthknpWorldSnapshot(hknpWorldSnapshot* p)
 }
 }   // namespace ns_cleanupLoadedObjecthknpWorldSnapshot
 
-// @f4 0x141e0a110
+// @f4 0x141e0a110  Havok/physics/physics/classes/reflections/hknpWorldSnapshotReflection.cpp:88
 namespace ns_getVtablehknpWorldSnapshot {
 // src: PC_PDB_2019 0x141e0a110
 
@@ -104,7 +104,7 @@ void* getVtablehknpWorldSnapshot()
 }
 }   // namespace ns_getVtablehknpWorldSnapshot
 
-// @f4 0x142b12eb0
+// @f4 0x142b12eb0  Havok/physics/physics/classes/reflections/hknpWorldSnapshotReflection.cpp:68
 extern unsigned char hknpWorldSnapshot_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hknpWorldSnapshotClass[];
@@ -116,7 +116,7 @@ void init_hknpWorldSnapshotClass()
     hkClass_ctor(hknpWorldSnapshotClass, "hknpWorldSnapshot", hkReferencedObjectClass_2, 336, 0, 0, 0, 0, hknpWorldSnapshot_Members, 5, 0, 0, 0, 0);
 }
 
-// @f4 0x142b12f20
+// @f4 0x142b12f20  Havok/physics/physics/classes/reflections/hknpWorldSnapshotReflection.cpp:110
 namespace ns_init_hknpWorldSnapshotTypeInfo {
 // Run-time type record of a serialisable class: names, load hooks, vtable and size.
 struct TypeRecord {

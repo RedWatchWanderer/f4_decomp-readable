@@ -12,7 +12,7 @@
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
 
-// @f4 0x1418e9ea0
+// @f4 0x1418e9ea0  Havok/common/visualize/process/hkDebugDisplayProcess.cpp:33
 namespace ns_hkDebugDisplayProcess_ctor {
 extern int hkDebugDisplayProcess_m_tag;
 extern void* hkSingleton_hkDebugDisplay_s_instance;
@@ -51,7 +51,7 @@ hkDebugDisplayProcess* hkDebugDisplayProcess_ctor(hkDebugDisplayProcess* object)
 }
 }   // namespace ns_hkDebugDisplayProcess_ctor
 
-// @f4 0x1418e9f10
+// @f4 0x1418e9f10  Havok/common/visualize/process/hkDebugDisplayProcess.cpp:47
 extern uint8_t hkBaseObject_vftable[];
 extern uint8_t hkDebugDisplayHandler_vftable[];
 extern uint8_t hkProcess_vftable[];
@@ -73,7 +73,7 @@ void hkDebugDisplayProcess_dtor(uint64_t *self)
   return;
 }
 
-// @f4 0x1418e9f80
+// @f4 0x1418e9f80  Havok/common/visualize/process/hkDebugDisplayProcess.cpp:27
 namespace ns_hkDebugDisplayProcess_create {
 typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -96,7 +96,7 @@ int64_t hkDebugDisplayProcess_create(void)
 }
 }   // namespace ns_hkDebugDisplayProcess_create
 
-// @f4 0x1418e9fd0
+// @f4 0x1418e9fd0  Havok/common/visualize/process/hkDebugDisplayProcess.cpp:42
 extern int hkDebugDisplayProcess_m_tag;
 extern void* hkSingleton_hkProcessFactory_s_instance;
 void hkDebugDisplayProcess_create();
@@ -107,7 +107,7 @@ void hkDebugDisplayProcess_registerProcess()
     hkDebugDisplayProcess_m_tag = hkProcessFactory_registerProcess(hkSingleton_hkProcessFactory_s_instance, "Debug Display", hkDebugDisplayProcess_create);
 }
 
-// @f4 0x1418ea000
+// @f4 0x1418ea000  Havok/common/visualize/process/hkDebugDisplayProcess.cpp:52
 namespace ns_hkDebugDisplayProcess_addGeometry {
 struct hkDebugDisplayProcess;
 struct hkDebugDisplayHandler;
@@ -131,7 +131,7 @@ void* hkDebugDisplayProcess_addGeometry(hkDebugDisplayProcess* apArg1, void* apA
 }
 }   // namespace ns_hkDebugDisplayProcess_addGeometry
 
-// @f4 0x1418ea050
+// @f4 0x1418ea050  Havok/common/visualize/process/hkDebugDisplayProcess.cpp:57
 namespace ns_hkDebugDisplayProcess_addGeometryInstance {
 struct Object;
 struct hkDebugDisplayHandler;
@@ -157,7 +157,7 @@ void* hkDebugDisplayProcess_addGeometryInstance(Object* apArg1, void* apArg2, vo
 }
 }   // namespace ns_hkDebugDisplayProcess_addGeometryInstance
 
-// @f4 0x1418ea0a0
+// @f4 0x1418ea0a0  Havok/common/visualize/process/hkDebugDisplayProcess.cpp:62
 namespace ns_hkDebugDisplayProcess_setGeometryPickable {
 // src: PC_PDB_2019 0x1418ea0a0
 // hkDebugDisplayProcess::setGeometryPickable: pass the request on to the display
@@ -205,7 +205,7 @@ hkResult hkDebugDisplayHandler::setGeometryPickable(hkBool isPickable, unsigned 
 }
 }   // namespace ns_hkDebugDisplayProcess_setGeometryPickable
 
-// @f4 0x1418ea0d0
+// @f4 0x1418ea0d0  Havok/common/visualize/process/hkDebugDisplayProcess.cpp:78
 namespace ns_hkDebugDisplayProcess_setGeometryVisibility {
 
 
@@ -242,7 +242,7 @@ hkResult hkDebugDisplayProcess::setGeometryVisibility(int geometryIndex, bool is
 }
 }   // namespace ns_hkDebugDisplayProcess_setGeometryVisibility
 
-// @f4 0x1418ea110
+// @f4 0x1418ea110  Havok/common/visualize/process/hkDebugDisplayProcess.cpp:83
 namespace ns_hkDebugDisplayProcess_setGeometryColor {
 struct hkDebugDisplayHandler
 {
@@ -270,7 +270,7 @@ unsigned __int64 hkDebugDisplayProcess::setGeometryTransparency(unsigned __int64
 }
 }   // namespace ns_hkDebugDisplayProcess_setGeometryColor
 
-// @f4 0x1418ea140
+// @f4 0x1418ea140  Havok/common/visualize/process/hkDebugDisplayProcess.cpp:88
 namespace ns_hkDebugDisplayProcess_setGeometryTransparency {
 struct Result
 {
@@ -306,7 +306,7 @@ Result hkDebugDisplayProcess::hkDebugDisplayProcess_setGeometryTransparency(floa
 }
 }   // namespace ns_hkDebugDisplayProcess_setGeometryTransparency
 
-// @f4 0x1418ea170
+// @f4 0x1418ea170  Havok/common/visualize/process/hkDebugDisplayProcess.cpp:93
 // src: PC_PDB_2019 0x1418ea170
 // Forwards a geometry update to the wrapped display handler.
 
@@ -339,7 +339,7 @@ void* hkDebugDisplayProcess_updateGeometry_hkTransformf(char* self, hkMatrix4f c
     return (void*)&transform;
 }
 
-// @f4 0x1418ea1a0
+// @f4 0x1418ea1a0  Havok/common/visualize/process/hkDebugDisplayProcess.cpp:98
 struct VObj {
     virtual void f0() {}
     virtual void f1() {}
@@ -359,7 +359,7 @@ void* hkDebugDisplayProcess_updateGeometry_hkMatrix4f(char* p, void* a2, __int64
     return a2;
 }
 
-// @f4 0x1418ea1d0
+// @f4 0x1418ea1d0  Havok/common/visualize/process/hkDebugDisplayProcess.cpp:103
 namespace ns_hkDebugDisplayProcess_skinGeometry {
 struct Object;
 struct hkDebugDisplayHandler;
@@ -393,7 +393,7 @@ void* hkDebugDisplayProcess_skinGeometry(Object* apArg1, void* apArg2, void* ids
 }
 }   // namespace ns_hkDebugDisplayProcess_skinGeometry
 
-// @f4 0x1418ea220
+// @f4 0x1418ea220  Havok/common/visualize/process/hkDebugDisplayProcess.cpp:108
 namespace ns_hkDebugDisplayProcess_removeGeometry {
 // src: PC_PDB_2019 0x1418ea220
 
@@ -459,7 +459,7 @@ unsigned __int64 hkDebugDisplayProcess::removeGeometry(unsigned __int64 id, int 
 }
 }   // namespace ns_hkDebugDisplayProcess_removeGeometry
 
-// @f4 0x1418ea260
+// @f4 0x1418ea260  Havok/common/visualize/process/hkDebugDisplayProcess.cpp:113
 namespace ns_hkDebugDisplayProcess_updateCamera {
 
 
@@ -508,7 +508,7 @@ hkResult hkDebugDisplayProcess::updateCamera(const hkVector4f& from, const hkVec
 }
 }   // namespace ns_hkDebugDisplayProcess_updateCamera
 
-// @f4 0x1418ea2d0
+// @f4 0x1418ea2d0  Havok/common/visualize/process/hkDebugDisplayProcess.cpp:118
 namespace ns_hkDebugDisplayProcess_displayPoint {
 struct hkDebugDisplayHandler {
     virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7();
@@ -522,7 +522,7 @@ hkResult* hkDebugDisplayProcess_displayPoint(char* thiz, hkResult* ret, const hk
 }
 }   // namespace ns_hkDebugDisplayProcess_displayPoint
 
-// @f4 0x1418ea310
+// @f4 0x1418ea310  Havok/common/visualize/process/hkDebugDisplayProcess.cpp:123
 namespace ns_hkDebugDisplayProcess_displayLine {
 // generated by the f4d team's rule-based decompiler (v46), checked and named by kylechoidev
 
@@ -579,7 +579,7 @@ hkResult hkDebugDisplayProcess::displayLine(const hkVector4f& start, const hkVec
 }
 }   // namespace ns_hkDebugDisplayProcess_displayLine
 
-// @f4 0x1418ea360
+// @f4 0x1418ea360  Havok/common/visualize/process/hkDebugDisplayProcess.cpp:128
 namespace ns_hkDebugDisplayProcess_displayTriangle {
 struct Object;
 struct hkDebugDisplayHandler;
@@ -620,7 +620,7 @@ void* hkDebugDisplayProcess_displayTriangle(Object* apArg1, void* apArg2, void* 
 }
 }   // namespace ns_hkDebugDisplayProcess_displayTriangle
 
-// @f4 0x1418ea3b0
+// @f4 0x1418ea3b0  Havok/common/visualize/process/hkDebugDisplayProcess.cpp:133
 namespace ns_hkDebugDisplayProcess_displayPoint2d {
 struct hkDebugDisplayHandler {
     virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7(); virtual void s8(); virtual void s9(); virtual void s10(); virtual void s11(); virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15(); virtual void s16(); virtual void s17(); virtual void s18(); virtual void s19(); virtual void s20();
@@ -633,7 +633,7 @@ hkResult* hkDebugDisplayProcess_displayPoint2d(char* thiz, hkResult* ret, const 
 }
 }   // namespace ns_hkDebugDisplayProcess_displayPoint2d
 
-// @f4 0x1418ea3f0
+// @f4 0x1418ea3f0  Havok/common/visualize/process/hkDebugDisplayProcess.cpp:138
 namespace ns_hkDebugDisplayProcess_displayLine2d {
 struct Object;
 struct hkDebugDisplayHandler;
@@ -678,7 +678,7 @@ void* hkDebugDisplayProcess_displayLine2d(Object* apArg1, void* apArg2, void* st
 }
 }   // namespace ns_hkDebugDisplayProcess_displayLine2d
 
-// @f4 0x1418ea440
+// @f4 0x1418ea440  Havok/common/visualize/process/hkDebugDisplayProcess.cpp:143
 namespace ns_hkDebugDisplayProcess_displayTriangle2d {
 
 
@@ -735,7 +735,7 @@ hkResult hkDebugDisplayProcess::displayTriangle2d(const hkVector4f& a, const hkV
 }
 }   // namespace ns_hkDebugDisplayProcess_displayTriangle2d
 
-// @f4 0x1418ea490
+// @f4 0x1418ea490  Havok/common/visualize/process/hkDebugDisplayProcess.cpp:148
 namespace ns_hkDebugDisplayProcess_displayText2d {
 
 
@@ -793,7 +793,7 @@ hkResult hkDebugDisplayProcess::displayText2d(const char* text, const hkVector4f
 }
 }   // namespace ns_hkDebugDisplayProcess_displayText2d
 
-// @f4 0x1418ea4e0
+// @f4 0x1418ea4e0  Havok/common/visualize/process/hkDebugDisplayProcess.cpp:153
 namespace ns_hkDebugDisplayProcess_displayText {
 // hkDebugDisplayProcess::displayText: forwards the text to the process's display handler.
 // src: symbol map (?displayText@hkDebugDisplayProcess@@UEAA?AUhkResult@@PEBDIHH@Z)
@@ -854,7 +854,7 @@ hkResult hkDebugDisplayProcess::displayText(const char* text, unsigned int color
 }
 }   // namespace ns_hkDebugDisplayProcess_displayText
 
-// @f4 0x1418ea520
+// @f4 0x1418ea520  Havok/common/visualize/process/hkDebugDisplayProcess.cpp:158
 namespace ns_hkDebugDisplayProcess_display3dText {
 struct Object;
 struct hkDebugDisplayHandler;
@@ -897,7 +897,7 @@ void* hkDebugDisplayProcess_display3dText(Object* apArg1, void* apArg2, void* te
 }
 }   // namespace ns_hkDebugDisplayProcess_display3dText
 
-// @f4 0x1418ea570
+// @f4 0x1418ea570  Havok/common/visualize/process/hkDebugDisplayProcess.cpp:163
 namespace ns_hkDebugDisplayProcess_displayAnnotation {
 // Virtual handler reached through a back-pointer stored 0x10 before this
 // sub-object; the forwarded method lives at vtable byte offset 0xc8 (slot 25).
@@ -948,7 +948,7 @@ void* hkDebugDisplayProcess_displayAnnotation(SubObject* self, void* arg2, int t
 }
 }   // namespace ns_hkDebugDisplayProcess_displayAnnotation
 
-// @f4 0x1418ea5a0
+// @f4 0x1418ea5a0  Havok/common/visualize/process/hkDebugDisplayProcess.cpp:68
 namespace ns_hkDebugDisplayProcess_displayGeometry_hkTransformf {
 // generated by the f4d team's rule-based decompiler (v46), checked and named by kylechoidev
 
@@ -1003,7 +1003,7 @@ void* hkDebugDisplayProcess_displayGeometry_hkTransformf(Object* apArg1, void* a
 }
 }   // namespace ns_hkDebugDisplayProcess_displayGeometry_hkTransformf
 
-// @f4 0x1418ea5f0
+// @f4 0x1418ea5f0  Havok/common/visualize/process/hkDebugDisplayProcess.cpp:73
 namespace ns_hkDebugDisplayProcess_displayGeometry {
 struct hkDebugDisplayHandler {
     virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7(); virtual void s8(); virtual void s9(); virtual void s10(); virtual void s11(); virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15(); virtual void s16(); virtual void s17(); virtual void s18(); virtual void s19(); virtual void s20(); virtual void s21(); virtual void s22(); virtual void s23(); virtual void s24(); virtual void s25(); virtual void s26();
@@ -1016,7 +1016,7 @@ hkResult* hkDebugDisplayProcess_displayGeometry(char* thiz, hkResult* ret, const
 }
 }   // namespace ns_hkDebugDisplayProcess_displayGeometry
 
-// @f4 0x1418ea630
+// @f4 0x1418ea630  Havok/common/visualize/process/hkDebugDisplayProcess.cpp:168
 namespace ns_hkDebugDisplayProcess_sendMemStatsDump {
 
 class hkDebugDisplayHandler
@@ -1083,7 +1083,7 @@ hkResult hkDebugDisplayProcess::holdImmediate()
 }
 }   // namespace ns_hkDebugDisplayProcess_sendMemStatsDump
 
-// @f4 0x1418ea660
+// @f4 0x1418ea660  Havok/common/visualize/process/hkDebugDisplayProcess.cpp:173
 namespace ns_hkDebugDisplayProcess_holdImmediate {
 struct hkDebugDisplayHandler {
     virtual void unk00();
@@ -1133,7 +1133,7 @@ void* hkDebugDisplayProcess_holdImmediate(Holder* holder, void* arg)
 }
 }   // namespace ns_hkDebugDisplayProcess_holdImmediate
 
-// @f4 0x1418ea6d0
+// @f4 0x1418ea6d0  Havok/common/visualize/process/hkDebugDisplayProcess.h:22
 namespace ns_hkDebugDisplayProcess_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -1163,7 +1163,7 @@ void hkDebugDisplayProcess_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkDebugDisplayProcess_operator_new
 
-// @f4 0x1418ea700
+// @f4 0x1418ea700  Havok/common/visualize/process/hkDebugDisplayProcess.h:22
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1178,7 +1178,7 @@ void hkDebugDisplayProcess_operator_delete(GameObject* object, uint64_t index)
     handler->unknown010(object, (unsigned int)index);
 }
 
-// @f4 0x1418ea750
+// @f4 0x1418ea750  Havok/common/visualize/hkProcess.h:31
 namespace ns_hkProcess_operator_delete {
 typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -1355,7 +1355,7 @@ hkProcess* hkProcess_scalar_deleting_dtor(hkProcess* object, uint32_t flags)
 }
 }   // namespace ns_hkProcess_scalar_deleting_dtor
 
-// @f4 0x1418ea870
+// @f4 0x1418ea870  Havok/common/visualize/hkDebugDisplayHandler.h:214
 namespace ns_hkDebugDisplayHandler_addGeometryHash_hkAabb {
 struct Object;
 
@@ -1372,7 +1372,7 @@ Object* hkDebugDisplayHandler_addGeometryHash(void* apArg1, Object* apArg2)
 }
 }   // namespace ns_hkDebugDisplayHandler_addGeometryHash_hkAabb
 
-// @f4 0x1418ea880
+// @f4 0x1418ea880  Havok/common/visualize/hkDebugDisplayHandler.h:104
 namespace ns_hkDebugDisplayHandler_addTextureSearchPath {
 struct hkDebugDisplayHandler
 {
@@ -1384,7 +1384,7 @@ void hkDebugDisplayHandler::hkDebugDisplayHandler_addTextureSearchPath()
 }
 }   // namespace ns_hkDebugDisplayHandler_addTextureSearchPath
 
-// @f4 0x1418ea890
+// @f4 0x1418ea890  Havok/common/visualize/hkDebugDisplayHandler.h:107
 namespace ns_hkDebugDisplayHandler_clearTextureSearchPaths {
 struct hkDebugDisplayHandler
 {
@@ -1396,7 +1396,7 @@ void hkDebugDisplayHandler::hkDebugDisplayHandler_clearTextureSearchPaths()
 }
 }   // namespace ns_hkDebugDisplayHandler_clearTextureSearchPaths
 
-// @f4 0x1418ea8a0
+// @f4 0x1418ea8a0  Havok/common/visualize/hkProcess.h:70
 namespace ns_hkProcess_consumeCommand {
 struct hkProcess
 {
@@ -1408,7 +1408,7 @@ void hkProcess::hkProcess_consumeCommand()
 }
 }   // namespace ns_hkProcess_consumeCommand
 
-// @f4 0x1418ea8b0
+// @f4 0x1418ea8b0  Havok/common/visualize/hkDebugDisplayHandler.h:153
 namespace ns_hkDebugDisplayHandler_displayAnnotation {
 struct Object;
 
@@ -1425,7 +1425,7 @@ Object* hkDebugDisplayHandler_displayAnnotation(void* apArg1, Object* apArg2)
 }
 }   // namespace ns_hkDebugDisplayHandler_displayAnnotation
 
-// @f4 0x1418ea8c0
+// @f4 0x1418ea8c0  Havok/common/visualize/hkDebugDisplayHandler.h:156
 namespace ns_hkDebugDisplayHandler_displayBone {
 struct Object;
 
@@ -1442,14 +1442,14 @@ Object* hkDebugDisplayHandler_displayBone(void* apArg1, Object* apArg2)
 }
 }   // namespace ns_hkDebugDisplayHandler_displayBone
 
-// @f4 0x1418ea8d0
+// @f4 0x1418ea8d0  Havok/common/visualize/hkDebugDisplayHandler.h:205
 unsigned char* hkDebugDisplayHandler_doesSupportHashes(const void* context, unsigned char* value)
 {
     *value = 0;
     return value;
 }
 
-// @f4 0x1418ea8e0
+// @f4 0x1418ea8e0  Havok/common/visualize/hkProcess.h:66
 namespace ns_hkProcess_getConsumableCommands {
 class hkProcess;
 struct Object;
@@ -1474,7 +1474,7 @@ int hkProcess_getConsumableCommands(hkProcess* apArg1, Object* commands, Object2
 }
 }   // namespace ns_hkProcess_getConsumableCommands
 
-// @f4 0x1418ea8f0
+// @f4 0x1418ea8f0  Havok/common/base/object/hkSingleton.h:28
 extern void* hkSingleton_hkProcessFactory_s_instance;
 
 void* hkSingleton_hkProcessFactory_getInstance()
@@ -1482,13 +1482,13 @@ void* hkSingleton_hkProcessFactory_getInstance()
     return hkSingleton_hkProcessFactory_s_instance;
 }
 
-// @f4 0x1418ea900
+// @f4 0x1418ea900  Havok/common/visualize/process/hkDebugDisplayProcess.h:44
 const char* hkDebugDisplayProcess_getName()
 {
     return "Debug Display";
 }
 
-// @f4 0x1418ea910
+// @f4 0x1418ea910  Havok/common/visualize/process/hkDebugDisplayProcess.h:40
 namespace ns_hkDebugDisplayProcess_getProcessTag {
 // src: PC_PDB_2019 0x1418ea910
 // hkDebugDisplayProcess::getProcessTag() — virtual slot 1.
@@ -1507,14 +1507,14 @@ int hkDebugDisplayProcess::getProcessTag()
 }
 }   // namespace ns_hkDebugDisplayProcess_getProcessTag
 
-// @f4 0x1418ea920
+// @f4 0x1418ea920  Havok/common/visualize/hkProcess.h:44
 // src: PC_PDB_2019 0x1418ea920  virtual hkProcess::ProcessType hkProcess::getType() const
 int hkProcess_getType()
 {
     return -1;
 }
 
-// @f4 0x1418ea930
+// @f4 0x1418ea930  Havok/common/visualize/hkProcess.h:82
 namespace ns_hkProcess_init {
 // src: PC_PDB_2019 (hkDebugDisplayHandler), 8 bytes
 class hkDebugDisplayHandler {
@@ -1529,7 +1529,7 @@ void hkDebugDisplayHandler::lockForUpdate()
 }
 }   // namespace ns_hkProcess_init
 
-// @f4 0x1418ea940
+// @f4 0x1418ea940  Havok/common/visualize/hkProcess.h:74
 namespace ns_hkProcess_isOk {
 
 class hkOArchive {
@@ -1565,7 +1565,7 @@ bool hkProcess::isOk()
 }
 }   // namespace ns_hkProcess_isOk
 
-// @f4 0x1418ea970
+// @f4 0x1418ea970  Havok/common/visualize/hkDebugDisplayHandler.h:189
 namespace ns_hkDebugDisplayHandler_lockForUpdate {
 struct hkDebugDisplayHandler
 {
@@ -1577,7 +1577,7 @@ void hkDebugDisplayHandler::hkDebugDisplayHandler_lockForUpdate()
 }
 }   // namespace ns_hkDebugDisplayHandler_lockForUpdate
 
-// @f4 0x1418ea980
+// @f4 0x1418ea980  Havok/common/visualize/hkProcess.h:85
 namespace ns_hkProcess_step {
 struct hkProcess
 {
@@ -1589,7 +1589,7 @@ void hkProcess::hkProcess_step()
 }
 }   // namespace ns_hkProcess_step
 
-// @f4 0x1418ea990
+// @f4 0x1418ea990  Havok/common/visualize/hkDebugDisplayHandler.h:190
 namespace ns_hkDebugDisplayHandler_unlockForUpdate {
 struct hkDebugDisplayHandler
 {
@@ -1601,7 +1601,7 @@ void hkDebugDisplayHandler::hkDebugDisplayHandler_unlockForUpdate()
 }
 }   // namespace ns_hkDebugDisplayHandler_unlockForUpdate
 
-// @f4 0x1418ea9a0
+// @f4 0x1418ea9a0  Havok/common/visualize/hkDebugDisplayHandler.h:220
 namespace ns_hkDebugDisplayHandler_updateGeometryVerts {
 struct Object;
 

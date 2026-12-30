@@ -6,7 +6,7 @@
 #include "havok_base.h"
 #include "types/hkMemoryTrack.h"
 
-// @f4 0x14174cde0
+// @f4 0x14174cde0  Havok/common/base/system/io/ostream/hkOstream.cpp:61
 namespace ns_hkOstream_ctor_hkMemoryTrack {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 

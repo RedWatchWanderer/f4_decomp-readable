@@ -5,7 +5,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x141ddfdc0
+// @f4 0x141ddfdc0  Havok/behavior/behavior/classes/reflections/hkbBehaviorGraphInternalStateReflection.cpp:144
 namespace ns_finishLoadedObjecthkbNodeInternalStateInfo {
 // src: REASONED 0x141ddfdc0
 
@@ -42,7 +42,7 @@ void finishLoadedObjecthkbNodeInternalStateInfo(void* p, bool finishing)
 }
 }   // namespace ns_finishLoadedObjecthkbNodeInternalStateInfo
 
-// @f4 0x141ddfef0
+// @f4 0x141ddfef0  Havok/behavior/behavior/behaviorgraph/hkbBehaviorGraphInternalState.h:28
 namespace ns_hkbNodeInternalStateInfo_ctor_hkFinishLoadedObjectFlag {
 // src: PC_PDB_2019 0x141ddfef0 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)

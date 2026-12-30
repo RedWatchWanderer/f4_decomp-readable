@@ -24,7 +24,7 @@
 #include "TESObjectREFR.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x1409ff850
+// @f4 0x1409ff850  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CompanionListener_lambda_3917b636_operator_call {
 class RegistryItem;
 
@@ -44,7 +44,7 @@ bool CompanionListener_lambda_3917b636_operator_call(const RegistryKey* key, Reg
 }
 }   // namespace ns_CompanionListener_lambda_3917b636_operator_call
 
-// @f4 0x1409ff8a0
+// @f4 0x1409ff8a0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CompanionListener_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -71,7 +71,7 @@ bool CompanionListener_lambda_4b841932_operator_call(void* context, Entry** aHan
 }
 }   // namespace ns_CompanionListener_lambda_4b841932_operator_call
 
-// @f4 0x1409ff8f0
+// @f4 0x1409ff8f0  game/interface/CompanionListener.cpp:35
 namespace ns_CompanionListener_UpdatePickRef {
 enum COMMAND_TYPE {};
 class PlayerCharacter;
@@ -151,7 +151,7 @@ LAB:
 }
 }   // namespace ns_CompanionListener_UpdatePickRef
 
-// @f4 0x1409ffd90
+// @f4 0x1409ffd90  game/interface/CompanionListener.cpp:177
 namespace ns_CompanionListener_EndCompanionCommandState {
 struct BSHandleRefObject {
 	virtual void Destroy();
@@ -205,7 +205,7 @@ void CompanionListener::EndCompanionCommandState()
 }
 }   // namespace ns_CompanionListener_EndCompanionCommandState
 
-// @f4 0x1409ffe50
+// @f4 0x1409ffe50  game/ai/AIProcess.h:1380
 namespace ns_CompanionListener_lambda_331fc8b9_operator_call {
 class VisitedItem;
 
@@ -219,7 +219,7 @@ uint32_t CompanionListener_lambda_331fc8b9_operator_call(VisitedItem* const& ite
 }
 }   // namespace ns_CompanionListener_lambda_331fc8b9_operator_call
 
-// @f4 0x1409ffe80
+// @f4 0x1409ffe80  game/ai/AIProcess.h:1395
 namespace ns_CompanionListener_lambda_edcbb15f_operator_call {
 class VisitedItem;
 
@@ -233,7 +233,7 @@ uint32_t CompanionListener_lambda_edcbb15f_operator_call(VisitedItem* const& ite
 }
 }   // namespace ns_CompanionListener_lambda_edcbb15f_operator_call
 
-// @f4 0x1409ffeb0
+// @f4 0x1409ffeb0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CompanionListener_lambda_77fb6308_operator_call {
 class RegistryItem;
 
@@ -253,7 +253,7 @@ bool CompanionListener_lambda_77fb6308_operator_call(const RegistryKey* key, Reg
 }
 }   // namespace ns_CompanionListener_lambda_77fb6308_operator_call
 
-// @f4 0x1409fff30
+// @f4 0x1409fff30  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CompanionListener_lambda_7987a394_operator_call {
 class RegistryItem;
 
@@ -273,7 +273,7 @@ bool CompanionListener_lambda_7987a394_operator_call(const RegistryKey* key, Reg
 }
 }   // namespace ns_CompanionListener_lambda_7987a394_operator_call
 
-// @f4 0x1409fffb0
+// @f4 0x1409fffb0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CompanionListener_lambda_ad8cf89e_operator_call {
 class RegistryItem;
 
@@ -293,7 +293,7 @@ bool CompanionListener_lambda_ad8cf89e_operator_call(const RegistryKey* key, Reg
 }
 }   // namespace ns_CompanionListener_lambda_ad8cf89e_operator_call
 
-// @f4 0x140a00030
+// @f4 0x140a00030  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CompanionListener_lambda_ea2a1052_operator_call {
 class RegistryItem;
 
@@ -313,7 +313,7 @@ bool CompanionListener_lambda_ea2a1052_operator_call(const RegistryKey* key, Reg
 }
 }   // namespace ns_CompanionListener_lambda_ea2a1052_operator_call
 
-// @f4 0x140a000b0
+// @f4 0x140a000b0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CompanionListener_lambda_fe98326c_operator_call {
 class RegistryItem;
 
@@ -333,7 +333,7 @@ bool CompanionListener_lambda_fe98326c_operator_call(const RegistryKey* key, Reg
 }
 }   // namespace ns_CompanionListener_lambda_fe98326c_operator_call
 
-// @f4 0x140a00140
+// @f4 0x140a00140  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CompanionListener_lambda_300d56f4_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -360,7 +360,7 @@ bool CompanionListener_lambda_300d56f4_operator_call(void* context, Entry** aHan
 }
 }   // namespace ns_CompanionListener_lambda_300d56f4_operator_call
 
-// @f4 0x140a00190
+// @f4 0x140a00190  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CompanionListener_lambda_300d56f4_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -380,7 +380,7 @@ bool CompanionListener_lambda_300d56f4_helper_func_cdecl(ManagedObject* const& a
 }
 }   // namespace ns_CompanionListener_lambda_300d56f4_helper_func_cdecl
 
-// @f4 0x140a00210
+// @f4 0x140a00210  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CompanionListener_lambda_60618188_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -393,7 +393,7 @@ bool CompanionListener_lambda_60618188_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_CompanionListener_lambda_60618188_operator_call
 
-// @f4 0x140a00230
+// @f4 0x140a00230  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CompanionListener_lambda_60618188_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* object);
@@ -405,7 +405,7 @@ bool CompanionListener_lambda_60618188_helper_func_cdecl(void* aHandle) {
 }
 }   // namespace ns_CompanionListener_lambda_60618188_helper_func_cdecl
 
-// @f4 0x140a00260
+// @f4 0x140a00260  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CompanionListener_lambda_8b5f5f1d_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -432,7 +432,7 @@ bool CompanionListener_lambda_8b5f5f1d_operator_call(void* context, Entry** aHan
 }
 }   // namespace ns_CompanionListener_lambda_8b5f5f1d_operator_call
 
-// @f4 0x140a002b0
+// @f4 0x140a002b0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CompanionListener_lambda_8b5f5f1d_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -452,7 +452,7 @@ bool CompanionListener_lambda_8b5f5f1d_helper_func_cdecl(ManagedObject* const& a
 }
 }   // namespace ns_CompanionListener_lambda_8b5f5f1d_helper_func_cdecl
 
-// @f4 0x140a00310
+// @f4 0x140a00310  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CompanionListener_lambda_e1f8f28b_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
@@ -465,7 +465,7 @@ bool CompanionListener_lambda_e1f8f28b_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_CompanionListener_lambda_e1f8f28b_operator_call
 
-// @f4 0x140a00330
+// @f4 0x140a00330  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CompanionListener_lambda_e1f8f28b_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* manager, void* object);
@@ -477,7 +477,7 @@ bool CompanionListener_lambda_e1f8f28b_helper_func_cdecl(void* aHandle) {
 }
 }   // namespace ns_CompanionListener_lambda_e1f8f28b_helper_func_cdecl
 
-// @f4 0x140a00360
+// @f4 0x140a00360  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CompanionListener_lambda_8c5f02ce_operator_call {
 // The singleton is BSResource::EntryDB for BSMaterialDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
@@ -490,7 +490,7 @@ bool CompanionListener_lambda_8c5f02ce_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_CompanionListener_lambda_8c5f02ce_operator_call
 
-// @f4 0x140a00380
+// @f4 0x140a00380  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* manager, void* object);
 
@@ -500,7 +500,7 @@ bool CompanionListener_lambda_8c5f02ce_helper_func_cdecl(void* object) {
     return true;
 }
 
-// @f4 0x140a003f0
+// @f4 0x140a003f0  game/ai/AIProcess.h:1441
 namespace ns_CompanionListener_lambda_8aeb0580_operator_call {
 struct Target;
 
@@ -521,7 +521,7 @@ int CompanionListener_lambda_8aeb0580_operator_call(TypeMatcher* matcher, Form**
 }
 }   // namespace ns_CompanionListener_lambda_8aeb0580_operator_call
 
-// @f4 0x140a00430
+// @f4 0x140a00430  game/ai/AIProcess.h:1453
 namespace ns_CompanionListener_lambda_85167c06_operator_call {
 class VisitedItem;
 
@@ -536,7 +536,7 @@ uint32_t CompanionListener_lambda_85167c06_operator_call(VisitedItem* const* con
 }
 }   // namespace ns_CompanionListener_lambda_85167c06_operator_call
 
-// @f4 0x140a00470
+// @f4 0x140a00470  game/ai/AIProcess.h:1441
 namespace ns_CompanionListener_lambda_92deb7ab_operator_call {
 struct Target;
 
@@ -557,7 +557,7 @@ int CompanionListener_lambda_92deb7ab_operator_call(TypeMatcher* matcher, Form**
 }
 }   // namespace ns_CompanionListener_lambda_92deb7ab_operator_call
 
-// @f4 0x140a004e0
+// @f4 0x140a004e0  bscore/bstarrayalg.h:197
 namespace ns_Find_CompanionMenuEnabled_ArrayEqualFunctor {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -577,7 +577,7 @@ int32_t Find_CompanionMenuEnabled_ArrayEqualFunctor(const PointerArray* arArray,
 }
 }   // namespace ns_Find_CompanionMenuEnabled_ArrayEqualFunctor
 
-// @f4 0x140a00530
+// @f4 0x140a00530  bscore/bstarrayalg.h:220
 struct ListEntry;
 
 struct EntryList
@@ -607,7 +607,7 @@ int32_t EntryList::Find_BSTEventSink_CompanionMenuEnabled(ListEntry* const& entr
     return foundIndex;
 }
 
-// @f4 0x140a00580
+// @f4 0x140a00580  bscore/bstsingleton.h:186
 namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_CompanionMenuEnabled {
 struct LazyStatic;
 struct LazyResult;
@@ -628,7 +628,7 @@ void BSTSingletonSDM_InitSDM_BSTGlobalEvent_CompanionMenuEnabled(LazyArgument* a
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_CompanionMenuEnabled
 
-// @f4 0x140a005b0
+// @f4 0x140a005b0  bscore/bstsingleton.h:111
 namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_CompanionMenuEnabled {
 struct LazyStatic;
 struct LazyResult;
@@ -649,7 +649,7 @@ void BSTSingletonSDMBase_InitSDM_EventSource_CompanionMenuEnabled(LazyArgument* 
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_CompanionMenuEnabled
 
-// @f4 0x140a005e0
+// @f4 0x140a005e0  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_CompanionMenuEnabled_ArrayEqualFunctor {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -668,7 +668,7 @@ bool IsInArray_CompanionMenuEnabled_ArrayEqualFunctor(const PointerArray* arArra
 }
 }   // namespace ns_IsInArray_CompanionMenuEnabled_ArrayEqualFunctor
 
-// @f4 0x140a00640
+// @f4 0x140a00640  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_CompanionMenuEnabled {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -687,7 +687,7 @@ bool IsInArray_BSTEventSink_CompanionMenuEnabled(const PointerArray* arArray, vo
 }
 }   // namespace ns_IsInArray_BSTEventSink_CompanionMenuEnabled
 
-// @f4 0x140a006a0
+// @f4 0x140a006a0  bscore/BSTGlobalEvent.h:86
 namespace ns_BSTGlobalEvent_Notify_CompanionMenuEnabled {
 // 0x140a006a0: lazy singleton accessor; stand-ins bind data by DAT_ symbols (L1/L10).
 extern "C" void* BSTSingletonSDMBase_pinstanceS_EventSource_CompanionMenuEnabled;
@@ -706,7 +706,7 @@ void BSTGlobalEvent_Notify_CompanionMenuEnabled(void* arEvent) {
 }
 }   // namespace ns_BSTGlobalEvent_Notify_CompanionMenuEnabled
 
-// @f4 0x140a006f0
+// @f4 0x140a006f0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BSTEventSink_CompanionMenuEnabled_BSTArrayHeapAllocator_ctor {
 // BSTArrayHeapAllocator and BSTArrayBase constructors (not declared in BSTArray.h yet).  src: BSTArray.h note
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -729,7 +729,7 @@ ArrayHolder* ArrayHolder::BSTArray_BSTEventSink_CompanionMenuEnabled_BSTArrayHea
 }
 }   // namespace ns_BSTArray_BSTEventSink_CompanionMenuEnabled_BSTArrayHeapAllocator_ctor
 
-// @f4 0x140a00730
+// @f4 0x140a00730  bscore/bstevent.h:126
 namespace ns_BSTEventSource_CompanionMenuEnabled_ctor {
 // The array halves' constructors.  src: BSTArray.h note
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -772,7 +772,7 @@ LockedLists140A00730::LockedLists140A00730() : flag(false)
 }
 }   // namespace ns_BSTEventSource_CompanionMenuEnabled_ctor
 
-// @f4 0x140a00940
+// @f4 0x140a00940  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSTEventSink_CompanionMenuEnabled_BSTArrayHeapAllocator_dtor {
 struct BSTEventSinkCompanionMenuEnabled;  // BSTEventSink<CompanionMenuEnabled>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -913,7 +913,7 @@ LocalEventSource* LocalEventSource::BSTGlobalEvent_EventSource_CompanionMenuEnab
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_CompanionMenuEnabled_scalar_deleting_dtor
 
-// @f4 0x140a00b70
+// @f4 0x140a00b70  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSTEventSink_CompanionMenuEnabled_BSTArrayHeapAllocator_Add {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
@@ -936,7 +936,7 @@ uint32_t BSTArray_BSTEventSink_CompanionMenuEnabled_BSTArrayHeapAllocator_Add(Po
 }
 }   // namespace ns_BSTArray_BSTEventSink_CompanionMenuEnabled_BSTArrayHeapAllocator_Add
 
-// @f4 0x140a00bd0
+// @f4 0x140a00bd0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSTEventSink_CompanionMenuEnabled {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -952,7 +952,7 @@ uint32_t BSTArray_AddUninitialized_CompanionMenuEnabled(PointerArray* array)
 }
 }   // namespace ns_BSTArray_AddUninitialized_BSTEventSink_CompanionMenuEnabled
 
-// @f4 0x140a00c10
+// @f4 0x140a00c10  bscore/BSTValueEvent.h:412
 namespace ns_BSTValueEventSource_CompanionMenuEnabled_BroadcastEvent {
 struct BSSpinLock
 {
@@ -1062,7 +1062,7 @@ void StatePublisher::BSTValueEventSource_CompanionMenuEnabled_BroadcastEvent()
 }
 }   // namespace ns_BSTValueEventSource_CompanionMenuEnabled_BroadcastEvent
 
-// @f4 0x140a00ce0
+// @f4 0x140a00ce0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSTEventSink_CompanionMenuEnabled_BSTArrayHeapAllocator_Clear {
 struct BSTEventSinkCompanionMenuEnabled;  // BSTEventSink<CompanionMenuEnabled>
 
@@ -1083,7 +1083,7 @@ void BSTEventSinkCompanionMenuEnabledPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSTEventSink_CompanionMenuEnabled_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140a00d60
+// @f4 0x140a00d60  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_BSTGlobalEvent_CompanionMenuEnabled {
 // BSTGlobalEvent::EventSource<CompanionMenuEnabled>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceCompanionMenuEnabled {
@@ -1109,7 +1109,7 @@ void BSTGlobalEvent_EventSourceCompanionMenuEnabledSingleton::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_BSTGlobalEvent_CompanionMenuEnabled
 
-// @f4 0x140a00d90
+// @f4 0x140a00d90  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_EventSource_CompanionMenuEnabled {
 // BSTGlobalEvent::EventSource<CompanionMenuEnabled>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceCompanionMenuEnabled {
@@ -1135,7 +1135,7 @@ void BSTGlobalEvent_EventSourceCompanionMenuEnabledSDMBase::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_EventSource_CompanionMenuEnabled
 
-// @f4 0x140a00dc0
+// @f4 0x140a00dc0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_BSTEventSink_CompanionMenuEnabled {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -1149,7 +1149,7 @@ void BSTArray_MoveItems_CompanionMenuEnabled(PointerArray* array, uint32_t aiDes
 }
 }   // namespace ns_BSTArray_MoveItems_BSTEventSink_CompanionMenuEnabled
 
-// @f4 0x140a00df0
+// @f4 0x140a00df0  bscore/bstevent.h:207
 namespace ns_BSTEventSource_CompanionMenuEnabled_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -1291,7 +1291,7 @@ void Unknown::BSTEventSource_CompanionMenuEnabled_Notify(const UnknownEvent* arE
 }
 }   // namespace ns_BSTEventSource_CompanionMenuEnabled_Notify
 
-// @f4 0x140a010f0
+// @f4 0x140a010f0  bscore/BSTGlobalEvent.h:123
 namespace ns_BSTGlobalEvent_EventSource_CompanionMenuEnabled_ProcessEvent {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
@@ -1342,7 +1342,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<CompanionMenuEnabled >::Process
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_CompanionMenuEnabled_ProcessEvent
 
-// @f4 0x140a011b0
+// @f4 0x140a011b0  bscore/BSTArray.inl:1146
 void BSTArray_RemoveFast_BSTEventSink_CompanionMenuEnabled(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -1357,7 +1357,7 @@ void BSTArray_RemoveFast_BSTEventSink_CompanionMenuEnabled(void* storage, uint32
     array->elements.size -= count;
 }
 
-// @f4 0x140a01280
+// @f4 0x140a01280  bscore/BSTValueEvent.h:353
 namespace ns_BSTValueEventSource_CompanionMenuEnabled_SetValueIfDifferent {
 
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t spins);
@@ -1409,7 +1409,7 @@ bool CachedByte::BSTValueEventSource_CompanionMenuEnabled_SetValueIfDifferent(co
 }
 }   // namespace ns_BSTValueEventSource_CompanionMenuEnabled_SetValueIfDifferent
 
-// @f4 0x142a77550
+// @f4 0x142a77550  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CompanionListener {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CompanionListener();
@@ -1429,7 +1429,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Compan
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CompanionListener
 
-// @f4 0x142a77580
+// @f4 0x142a77580  bsmain/bspointerhandlemanager.h:614
 void BSReadWriteLock_ctor(void* object);
 extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 
@@ -1438,7 +1438,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
     BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142a77590
+// @f4 0x142a77590  bscore/bstsingleton.h:138
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -1452,7 +1452,7 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
 
-// @f4 0x142a775e0
+// @f4 0x142a775e0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CompanionListener {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CompanionListener;
@@ -1463,7 +1463,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CompanionList
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CompanionListener
 
-// @f4 0x142a775f0
+// @f4 0x142a775f0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CompanionListener {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CompanionListener;
@@ -1474,7 +1474,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CompanionListe
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CompanionListener
 
-// @f4 0x142a77600
+// @f4 0x142a77600  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_CompanionListener {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_CompanionListener;
@@ -1485,7 +1485,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_CompanionListener()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_CompanionListener
 
-// @f4 0x142a77610
+// @f4 0x142a77610  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CompanionListener {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CompanionListener;
@@ -1496,7 +1496,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CompanionListener()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CompanionListener
 
-// @f4 0x142a77620
+// @f4 0x142a77620  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_CompanionListener {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_CompanionListener;
@@ -1507,7 +1507,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_CompanionListen
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_CompanionListener
 
-// @f4 0x142a77630
+// @f4 0x142a77630  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_CompanionListener {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_CompanionListener;
@@ -1518,7 +1518,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_CompanionLis
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_CompanionListener
 
-// @f4 0x142a77640
+// @f4 0x142a77640  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_CompanionListener {
 extern float DEG_1_CompanionListener;
 extern float real_41700000;
@@ -1530,7 +1530,7 @@ void init_DEG_15_CompanionListener()
 }
 }   // namespace ns_init_DEG_15_CompanionListener
 
-// @f4 0x142a77660
+// @f4 0x142a77660  bscore/bscoremath.h:44
 extern float DEG_TO_RAD_CompanionListener;
 extern float DEG_1_CompanionListener;
 
@@ -1539,7 +1539,7 @@ void init_DEG_1_CompanionListener()
     DEG_1_CompanionListener = DEG_TO_RAD_CompanionListener;
 }
 
-// @f4 0x142a77680
+// @f4 0x142a77680  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_CompanionListener[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1548,7 +1548,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_CompanionListener()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CompanionListener, 0);
 }
 
-// @f4 0x142a77690
+// @f4 0x142a77690  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_CompanionListener {
 extern float fHk2BSScaleSC_CompanionListener;
 extern float fBS2HkScaleSC_CompanionListener;
@@ -1560,7 +1560,7 @@ float init_bhkConvert_fBS2HkScaleSC_CompanionListener()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_CompanionListener
 
-// @f4 0x142a776b0
+// @f4 0x142a776b0  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_CompanionListener {
 extern float DEG_15_CompanionListener;
 extern float fMaxAngleToConsiderForwardC_CompanionListener;
@@ -1571,7 +1571,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_CompanionListener()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_CompanionListener
 
-// @f4 0x142a776d0
+// @f4 0x142a776d0  bsanimation/AnimationSpeedInformation.h:148
 namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_CompanionListener {
 extern float DEG_15_CompanionListener;
 extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_CompanionListener;
@@ -1582,7 +1582,7 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 }
 }   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_CompanionListener
 
-// @f4 0x142a776f0
+// @f4 0x142a776f0  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_CompanionListener {
 extern float DEG_1_CompanionListener;
 extern float fSmallAngleS_CompanionListener;
@@ -1593,7 +1593,7 @@ void init_Movement_Constants_fSmallAngleS_CompanionListener()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_CompanionListener
 
-// @f4 0x142a77710
+// @f4 0x142a77710  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_CompanionListener {
 extern float DEG_1_CompanionListener;
 extern float fSmallAngleSpeedS_CompanionListener;
@@ -1604,7 +1604,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_CompanionListener()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_CompanionListener
 
-// @f4 0x142a77730
+// @f4 0x142a77730  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_CompanionListener {
 extern float fBS2HkScaleSC_CompanionListener;
 extern float vBS2HkScaleSC_CompanionListener;
@@ -1619,7 +1619,7 @@ void init_bhkConvert_vBS2HkScaleSC_CompanionListener()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_CompanionListener
 
-// @f4 0x142a77760
+// @f4 0x142a77760  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_CompanionListener {
 extern float fHk2BSScaleSC_CompanionListener;
 extern float vHk2BSScaleSC_CompanionListener;

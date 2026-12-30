@@ -11,7 +11,7 @@
 #include "types/NiPosData.h"
 #include "types/NiPoint3Interpolator.h"
 
-// @f4 0x141c42a00
+// @f4 0x141c42a00  gamebryo/corelibs/nianimation/NiPoint3Interpolator.cpp:234
 namespace ns_NiPoint3Interpolator_CopyMembers {
 
 
@@ -53,7 +53,7 @@ void NiPoint3Interpolator::CopyMembers(NiPoint3Interpolator* pkDest, NiCloningPr
 }
 }   // namespace ns_NiPoint3Interpolator_CopyMembers
 
-// @f4 0x141c42a70
+// @f4 0x141c42a70  gamebryo/corelibs/nianimation/NiPoint3Interpolator.cpp:249
 namespace ns_NiPoint3Interpolator_LoadBinary {
 uint64_t NiKeyBasedInterpolator_LoadBinary();
 uint64_t NiPoint3_LoadBinary(uint64_t, uint64_t);
@@ -97,7 +97,7 @@ uint64_t NiPoint3Interpolator_LoadBinary(uint64_t self, uint64_t kStream)
 }
 }   // namespace ns_NiPoint3Interpolator_LoadBinary
 
-// @f4 0x141c42ae0
+// @f4 0x141c42ae0  gamebryo/corelibs/nianimation/NiPoint3Interpolator.cpp:257
 void NiKeyBasedInterpolator_LinkObject();
 
 void NiPoint3Interpolator_LinkObject(void)
@@ -106,7 +106,7 @@ void NiPoint3Interpolator_LinkObject(void)
     return;
 }
 
-// @f4 0x141c42af0
+// @f4 0x141c42af0  gamebryo/corelibs/nianimation/NiPoint3Interpolator.cpp:262
 namespace ns_NiPoint3Interpolator_RegisterStreamables {
 struct NiPoint3Interpolator;
 class NiPosData;
@@ -171,7 +171,7 @@ unsigned char NiPoint3Interpolator_RegisterStreamables(NiPoint3Interpolator* apT
 }
 }   // namespace ns_NiPoint3Interpolator_RegisterStreamables
 
-// @f4 0x141c42b40
+// @f4 0x141c42b40  gamebryo/corelibs/nianimation/NiPoint3Interpolator.cpp:275
 namespace ns_NiPoint3Interpolator_SaveBinary {
 class NiStream {
 public:
@@ -210,7 +210,7 @@ void NiPoint3Interpolator::SaveBinary(NiStream& kStream)
 }
 }   // namespace ns_NiPoint3Interpolator_SaveBinary
 
-// @f4 0x141c42c10
+// @f4 0x141c42c10  gamebryo/corelibs/nianimation/NiPoint3Interpolator.cpp:246
 namespace ns_NiPoint3Interpolator_CreateObject {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -326,7 +326,7 @@ NiObject* NiPoint3Interpolator::CreateObject()
 }
 }   // namespace ns_NiPoint3Interpolator_CreateObject
 
-// @f4 0x141c42cf0
+// @f4 0x141c42cf0  gamebryo/corelibs/nianimation/NiPoint3Interpolator.cpp:26
 namespace ns_NiPoint3Interpolator_ctor_NiPosData {
 uint64_t NiKeyBasedInterpolator_ctor();
 struct InterlockedWord4At8 {
@@ -360,7 +360,7 @@ uint64_t NiPoint3Interpolator_ctor_NiPosData(NiPoint3Interpolator* self, uint64_
 }
 }   // namespace ns_NiPoint3Interpolator_ctor_NiPosData
 
-// @f4 0x141c42d60
+// @f4 0x141c42d60  gamebryo/corelibs/nianimation/NiPoint3Interpolator.cpp:32
 namespace ns_NiPoint3Interpolator_ctor_NiPoint3 {
 struct NiPoint3Interpolator;
 struct Arg1;
@@ -401,7 +401,7 @@ NiPoint3Interpolator* NiPoint3Interpolator_ctor_NiPoint3(NiPoint3Interpolator* a
 }
 }   // namespace ns_NiPoint3Interpolator_ctor_NiPoint3
 
-// @f4 0x141c42ed0
+// @f4 0x141c42ed0  gamebryo/corelibs/nianimation/NiPoint3Interpolator.cpp:36
 class NiPoint3Interpolator;
 
 bool NiPoint3Interpolator_IsPoint3ValueSupported(const NiPoint3Interpolator*)
@@ -409,7 +409,7 @@ bool NiPoint3Interpolator_IsPoint3ValueSupported(const NiPoint3Interpolator*)
     return true;
 }
 
-// @f4 0x141c42ee0
+// @f4 0x141c42ee0  gamebryo/corelibs/nianimation/NiPoint3Interpolator.cpp:159
 namespace ns_NiPoint3Interpolator_SetPoseValue {
 struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
@@ -442,7 +442,7 @@ uint32_t NiPoint3Interpolator_SetPoseValue(uint64_t self, uint64_t kPoseValue)
 }
 }   // namespace ns_NiPoint3Interpolator_SetPoseValue
 
-// @f4 0x141c42f30
+// @f4 0x141c42f30  gamebryo/corelibs/nianimation/NiPoint3Interpolator.cpp:41
 class NiPoint3Interpolator;
 
 unsigned int NiPoint3Interpolator_GetKeyChannelCount(const NiPoint3Interpolator*)
@@ -450,12 +450,12 @@ unsigned int NiPoint3Interpolator_GetKeyChannelCount(const NiPoint3Interpolator*
     return 1u;
 }
 
-// @f4 0x141c42f40
+// @f4 0x141c42f40  gamebryo/corelibs/nianimation/NiPoint3Interpolator.cpp:47
 struct Inner28 { uint64_t pad[2]; uint32_t v; };
 struct Outer28 { uint64_t pad[5]; Inner28* inner; };
 uint32_t NiPoint3Interpolator_GetKeyCount(const Outer28* o) { Inner28* p = o->inner; if (!p) return 0; return p->v; }
 
-// @f4 0x141c42f60
+// @f4 0x141c42f60  gamebryo/corelibs/nianimation/NiPoint3Interpolator.cpp:57
 struct LinkedData
 {
 	unsigned long long m_unk00;
@@ -484,7 +484,7 @@ unsigned int DataOwner::NiPoint3Interpolator_GetKeyType()
 	return m_data->m_value;
 }
 
-// @f4 0x141c42f80
+// @f4 0x141c42f80  gamebryo/corelibs/nianimation/NiPoint3Interpolator.cpp:71
 class NiPoint3Interpolator;
 
 unsigned int NiPoint3Interpolator_GetKeyContent(const NiPoint3Interpolator*)
@@ -492,12 +492,12 @@ unsigned int NiPoint3Interpolator_GetKeyContent(const NiPoint3Interpolator*)
     return 1u;
 }
 
-// @f4 0x141c42f90
+// @f4 0x141c42f90  gamebryo/corelibs/nianimation/NiPoint3Interpolator.cpp:78
 struct Inner28b { uint64_t pad[3]; void* v; };
 struct Outer28b { uint64_t pad[5]; Inner28b* inner; };
 void* NiPoint3Interpolator_GetKeyArray(const Outer28b* o) { Inner28b* p = o->inner; if (!p) return 0; return p->v; }
 
-// @f4 0x141c42fb0
+// @f4 0x141c42fb0  gamebryo/corelibs/nianimation/NiPoint3Interpolator.cpp:93
 namespace ns_NiPoint3Interpolator_GetKeyStride {
 // Flag record owned by the interpolator; the flag of interest sits at 0x24.
 struct NiPosData {
@@ -537,7 +537,7 @@ bool NiPoint3Interpolator::GetPoint3Valid() const {
 }
 }   // namespace ns_NiPoint3Interpolator_GetKeyStride
 
-// @f4 0x141c43150
+// @f4 0x141c43150  gamebryo/corelibs/nianimation/NiPoint3Interpolator.cpp:166
 struct Record
 {
     unsigned __int64 field00, field08, field10, field18, field20;
@@ -552,7 +552,7 @@ void UpdateOptionalData(Record* record, float first, float second)
         NiPosData_GuaranteeKeysAtStartAndEnd(record->data, first, second);
 }
 
-// @f4 0x141c43230
+// @f4 0x141c43230  gamebryo/corelibs/nianimation/NiPoint3Interpolator.cpp:246
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiPoint3Interpolator_CreateObject();
 
@@ -638,7 +638,7 @@ void* ScalarDeletingDestructor(NiPoint3InterpolatorDtorView* object, unsigned in
 }
 }   // namespace ns_NiPoint3Interpolator_scalar_deleting_dtor
 
-// @f4 0x141c43310
+// @f4 0x141c43310  gamebryo/corelibs/nianimation/NiPoint3Interpolator.h:27
 namespace ns_NiPoint3Interpolator_GetRTTI {
 struct NiRTTI;
 extern const NiRTTI NiPoint3Interpolator_ms_RTTI;
@@ -655,7 +655,7 @@ const NiRTTI* NiPoint3Interpolator::GetRTTI() const
 }
 }   // namespace ns_NiPoint3Interpolator_GetRTTI
 
-// @f4 0x141c43320
+// @f4 0x141c43320  gamebryo/corelibs/nianimation/NiPoint3Interpolator.inl:22
 struct RefObject {
     void* vtable;
     long refCount;
@@ -682,7 +682,7 @@ void NiPoint3Interpolator_SetPoint3Data(RefHolder* holder, RefObject* incoming)
     }
 }
 
-// @f4 0x141c43350
+// @f4 0x141c43350  gamebryo/corelibs/nianimation/NiPoint3Interpolator.h:76
 void NiInterpolator_Update();
 
 void NiPoint3Interpolator_Update(void)
@@ -691,7 +691,7 @@ void NiPoint3Interpolator_Update(void)
     return;
 }
 
-// @f4 0x141c43360
+// @f4 0x141c43360  gamebryo/corelibs/nianimation/NiPoint3Interpolator.h:77
 void NiInterpolator_Update_NiColorA();
 
 void NiPoint3Interpolator_Update_NiColorA(void)
@@ -700,7 +700,7 @@ void NiPoint3Interpolator_Update_NiColorA(void)
     return;
 }
 
-// @f4 0x141c43370
+// @f4 0x141c43370  gamebryo/corelibs/nianimation/NiPoint3Interpolator.h:75
 void NiInterpolator_Update_NiQuatTransform();
 
 void NiPoint3Interpolator_Update_NiQuatTransform(void)
@@ -709,7 +709,7 @@ void NiPoint3Interpolator_Update_NiQuatTransform(void)
     return;
 }
 
-// @f4 0x141c43380
+// @f4 0x141c43380  gamebryo/corelibs/nianimation/NiPoint3Interpolator.h:78
 void NiInterpolator_Update_NiQuaternion();
 
 void NiPoint3Interpolator_Update_NiQuaternion(void)
@@ -718,7 +718,7 @@ void NiPoint3Interpolator_Update_NiQuaternion(void)
     return;
 }
 
-// @f4 0x141c43390
+// @f4 0x141c43390  gamebryo/corelibs/nianimation/NiPoint3Interpolator.h:74
 void NiInterpolator_Update_bool();
 
 void NiPoint3Interpolator_Update_bool(void)
@@ -727,7 +727,7 @@ void NiPoint3Interpolator_Update_bool(void)
     return;
 }
 
-// @f4 0x142af1b40
+// @f4 0x142af1b40  gamebryo/corelibs/nianimation/NiPoint3Interpolator.cpp:20
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiPoint3Interpolator_ms_RTTI;

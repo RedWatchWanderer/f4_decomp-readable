@@ -8,7 +8,7 @@
 #include "shared/HkReferencedObject.h"
 #include "fields/hkcdPlanarGeometry.h"
 
-// @f4 0x1420372d0
+// @f4 0x1420372d0  Havok/common/base/math/largeint/sse/hksseint64vector4.inl:349
 // src: PC_PDB_2019 0x1420372d0
 
 extern "C" __m128i hkInt64Vector4Impl_vec2x64_max_hkcdConvexCellsTree2D(__m128i a, __m128i b)
@@ -27,7 +27,7 @@ extern "C" __m128i hkInt64Vector4Impl_vec2x64_max_hkcdConvexCellsTree2D(__m128i 
     return _mm_or_si128(_mm_andnot_si128(diffsign, r0), _mm_and_si128(r1, diffsign));
 }
 
-// @f4 0x142037ad0
+// @f4 0x142037ad0  Havok/geometry/collide/datastructures/planar/convexcellstree/hkcdconvexcellstree.inl:16
 namespace ns_hkcdConvexCellsTree_ctor_hkcdPlanarGeometryPolygonCollection {
 typedef uint64_t code_t(...);
 typedef void *LPVOID;
@@ -105,7 +105,7 @@ uint64_t * hkcdConvexCellsTree_ctor_hkcdPlanarGeometryPolygonCollection(uint64_t
 }
 }   // namespace ns_hkcdConvexCellsTree_ctor_hkcdPlanarGeometryPolygonCollection
 
-// @f4 0x142037c00
+// @f4 0x142037c00  Havok/geometry/collide/datastructures/planar/convexcellstree/hkcdconvexcellstree.h:28
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -120,7 +120,7 @@ void hkcdConvexCellsTree_operator_delete(GameObject* object, uint64_t index)
     handler->unknown010(object, (unsigned int)index);
 }
 
-// @f4 0x142037c50
+// @f4 0x142037c50  Havok/geometry/collide/datastructures/planar/convexcellstree/hkcdConvexCellsTree2D.h:21
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
